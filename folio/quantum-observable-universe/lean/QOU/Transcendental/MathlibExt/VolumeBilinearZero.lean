@@ -28,7 +28,8 @@ open MeasureTheory Set
 /-- **The zero set of a nonzero affine-bilinear function of two reals is null.** -/
 theorem volume_setOf_affineBilinear_eq_zero {K₀ K₁ K₂ K₃ : ℝ}
     (hK : ¬ (K₀ = 0 ∧ K₁ = 0 ∧ K₂ = 0 ∧ K₃ = 0)) :
-    (volume : Measure (ℝ × ℝ)) {q | K₀ + K₁ * q.2 + K₂ * q.1 + K₃ * (q.1 * q.2) = 0} = 0 := by
+    (MeasureTheory.volume : MeasureTheory.Measure (ℝ × ℝ))
+      {q | K₀ + K₁ * q.2 + K₂ * q.1 + K₃ * (q.1 * q.2) = 0} = 0 := by
   have hm : MeasurableSet {q : ℝ × ℝ | K₀ + K₁ * q.2 + K₂ * q.1 + K₃ * (q.1 * q.2) = 0} :=
     measurableSet_eq_fun (by fun_prop) measurable_const
   rw [Measure.volume_eq_prod, Measure.measure_prod_null hm]
@@ -37,7 +38,8 @@ theorem volume_setOf_affineBilinear_eq_zero {K₀ K₁ K₂ K₃ : ℝ}
     by_cases h3 : K₃ = 0
     · by_cases h2 : K₂ = 0
       · have : {s : ℝ | K₁ + K₃ * s = 0 ∧ K₀ + K₂ * s = 0} = ∅ := by
-          ext s; simp only [h3, h2, zero_mul, add_zero, mem_setOf_eq, mem_empty_iff_false, iff_false]
+          ext s; simp only [h3, h2, zero_mul, add_zero, mem_setOf_eq, mem_empty_iff_false,
+              iff_false]
           rintro ⟨h1, h0⟩; exact hK ⟨h0, h1, h2, h3⟩
         rw [this, measure_empty]
       · refine measure_mono_null (fun s hs => ?_) (measure_singleton (-K₀ / K₂))

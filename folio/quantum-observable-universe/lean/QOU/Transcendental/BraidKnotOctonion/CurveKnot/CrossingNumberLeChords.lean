@@ -16,7 +16,8 @@ along `v` (`shear v 1`) turns the projection along `v` into the vertical project
 knot has the knot type of `P` (`deltaEquiv_map_of_path`). Its diagram is regular, with one double
 point for each chord of `P` parallel to `v` (`chordDiagram`). Hence the crossing number of the
 type of `P` is at most the number of chords (`crossingNumber_knotOf_le_encard_chords`); when there
-are infinitely many chords the bound is trivial.
+are infinitely many chords the bound is trivial. The chords avoid the vertices and join
+distinct edges.
 
 Archimedean step: T3 crossingNumber_knotOf_le_encard_chords
 
@@ -37,7 +38,9 @@ theorem crossingNumber_knotOf_le_encard_chords {P : Polygon ℝ (Fin 3 → ℝ)}
     (htrip : ∀ x ∈ P.carrier, ∀ y ∈ P.carrier, ∀ z ∈ P.carrier, (∃ l : ℝ, y - x = l • v) →
       (∃ m : ℝ, z - x = m • v) → x = y ∨ x = z ∨ y = z) :
     (crossingNumber (⟦knotOf P hP⟧ : Quotient (deltaSetoid (𝕜 := ℝ) (E := Fin 3 → ℝ))) : ℕ∞) ≤
-      (chords P (shear v 1) (LinearMap.proj 2)).encard := by
+      (chords P (shear v 1) (LinearMap.proj 2)).encard ∧
+      ∀ q ∈ chords P (shear v 1) (LinearMap.proj 2),
+        Int.fract q.1 ≠ 0 ∧ Int.fract q.2 ≠ 0 ∧ P.idx q.1 ≠ P.idx q.2 := by
   -- two points have the same sheared shadow exactly when they differ by a multiple of `v`
   have hpar : ∀ x y : Fin 3 → ℝ, pr (shear v 1 x) = pr (shear v 1 y) →
       x - y = ((x 2 - y 2) / v 2) • v := by
@@ -50,12 +53,13 @@ theorem crossingNumber_knotOf_le_encard_chords {P : Polygon ℝ (Fin 3 → ℝ)}
     · show x 1 - y 1 = (x 2 - y 2) / v 2 * v 1; field_simp; linear_combination h1
     · show x 2 - y 2 = (x 2 - y 2) / v 2 * v 2; field_simp
   have hinj : Function.Injective (shear v 1) := shear_injective (by simpa using hv.ne')
-  obtain ⟨hreg, hdp, hinjOn, -⟩ := chordDiagram hP hinj (h := LinearMap.proj 2)
+  obtain ⟨hreg, hdp, hinjOn, hint⟩ := chordDiagram hP hinj (h := LinearMap.proj 2)
     (fun a ha h2 => by
       have := hpar a 0 (by rw [ha, map_zero, map_zero])
       simpa [show a 2 = 0 from h2] using this)
     (fun k y hy h => hvert k y hy _ (hpar y (P.v k) h))
-    (fun x hx y hy z hz hxy hxz => htrip x hx y hy z hz ⟨_, hpar y x hxy.symm⟩ ⟨_, hpar z x hxz.symm⟩)
+    (fun x hx y hy z hz hxy hxz =>
+      htrip x hx y hy z hz ⟨_, hpar y x hxy.symm⟩ ⟨_, hpar z x hxz.symm⟩)
   -- the sheared knot has the type of the knot
   have hpath : ∀ θ : Icc (0 : ℝ) 1, Function.Injective (shear v (θ : ℝ)) := fun θ =>
     shear_injective (by
@@ -80,8 +84,10 @@ theorem crossingNumber_knotOf_le_encard_chords {P : Polygon ℝ (Fin 3 → ℝ)}
   rw [h0] at hD
   have hK : (⟦(knotOf P hP).map (shear v 1) hinj⟧ :
       Quotient (deltaSetoid (𝕜 := ℝ) (E := Fin 3 → ℝ))) = ⟦knotOf P hP⟧ := Quotient.sound hD
+  refine ⟨?_, hint⟩
   by_cases hfin : (chords P (shear v 1) (LinearMap.proj 2)).Finite
-  · have hDg : ((knotOf P hP).map (shear v 1) hinj).IsDiagram := ⟨hreg, by rw [hdp]; exact hfin.image _⟩
+  · have hDg : ((knotOf P hP).map (shear v 1) hinj).IsDiagram :=
+      ⟨hreg, by rw [hdp]; exact hfin.image _⟩
     have hle := crossingNumber_le hK hDg
     rw [hdp, Set.ncard_image_of_injOn hinjOn] at hle
     rw [← hfin.cast_ncard_eq]; exact_mod_cast hle

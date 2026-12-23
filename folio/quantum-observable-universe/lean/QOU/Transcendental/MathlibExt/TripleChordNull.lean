@@ -67,7 +67,8 @@ theorem toSphere_setOf_tripleChord_eq_zero (a a' b b' c d : EuclideanSpace ℝ (
     have key : dt n' n' * dt n α = dt n n' * dt n' α - dt w n * dt d (cr n' α) +
         dt d n * dt w (cr n' α) := by
       subst hn'
-      simp only [dt, cr, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      simp only [dt, cr, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.cons_val_two,
         Matrix.head_cons, Matrix.tail_cons]
       ring
     rw [key, hdn, zero_mul, add_zero]
@@ -82,7 +83,8 @@ theorem toSphere_setOf_tripleChord_eq_zero (a a' b b' c d : EuclideanSpace ℝ (
     have hid : ∀ i, dt w w * v i = dt w v * w i + cr w (cr v w) i := by
       intro i; fin_cases i <;> simp [dt, cr] <;> ring
     have hlag : dt v v * dt w w = dt w v ^ 2 + dt (cr v w) (cr v w) := by
-      simp only [dt, cr, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]; ring
+      simp only [dt, cr, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+          Matrix.head_cons, Matrix.tail_cons]; ring
     have hc0 : ∀ i, cr w (cr v w) i = 0 := by
       intro i; rw [hc]; fin_cases i <;> simp [cr]
     have hvv : dt v v = 1 := by rw [← hsq, hv, one_pow]
@@ -95,7 +97,8 @@ theorem toSphere_setOf_tripleChord_eq_zero (a a' b b' c d : EuclideanSpace ℝ (
       field_simp; linarith
     rcases hk' with hk' | hk'
     · left; ext i; rw [hvi i, hk']; simp only [PiLp.smul_apply, smul_eq_mul]; field_simp
-    · right; ext i; rw [hvi i, hk']; simp only [PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul, norm_neg]
+    · right; ext i; rw [hvi i, hk']; simp only [PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul,
+        norm_neg]
       field_simp
   let e : ℝ → EuclideanSpace ℝ (Fin 3) := fun s => a + s • a'
   let f : ℝ → EuclideanSpace ℝ (Fin 3) := fun t => b + t • b'
@@ -103,7 +106,8 @@ theorem toSphere_setOf_tripleChord_eq_zero (a a' b b' c d : EuclideanSpace ℝ (
   let Z : Set (ℝ × ℝ) := {q | f q.2 ≠ e q.1 ∧ P q = 0 ∧
     dt (cr (c - e q.1) d) (cr (c - e q.1) d) ≠ 0 ∧ dt (cr (c - f q.2) d) (cr (c - f q.2) d) ≠ 0}
   have hZ : MeasurableSet Z := by
-    refine ((measurableSet_eq_fun ?_ ?_).compl).inter ((measurableSet_eq_fun ?_ measurable_const).inter
+    refine ((measurableSet_eq_fun ?_ ?_).compl).inter
+      ((measurableSet_eq_fun ?_ measurable_const).inter
       (((measurableSet_eq_fun ?_ measurable_const).compl).inter
         ((measurableSet_eq_fun ?_ measurable_const).compl))) <;>
     simp only [e, f, P, dt, cr, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
@@ -112,10 +116,13 @@ theorem toSphere_setOf_tripleChord_eq_zero (a a' b b' c d : EuclideanSpace ℝ (
   let bd := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det
   -- on `Z` either the Jacobian vanishes, or `Z` is null
   have hJ : ∫⁻ q in Z, ENNReal.ofReal (|bd ![a', b', f q.2 - e q.1]| / ‖f q.2 - e q.1‖ ^ 3) = 0 ∧
-      ∫⁻ q in Prod.swap ⁻¹' Z, ENNReal.ofReal (|bd ![b', a', e q.2 - f q.1]| / ‖e q.2 - f q.1‖ ^ 3) = 0 := by
+      ∫⁻ q in Prod.swap ⁻¹' Z,
+        ENNReal.ofReal (|bd ![b', a', e q.2 - f q.1]| / ‖e q.2 - f q.1‖ ^ 3) = 0 := by
     have hPs : ∀ s t : ℝ, P (s, t) = P (0, 0) + (P (0, 1) - P (0, 0)) * t +
         (P (1, 0) - P (0, 0)) * s + (P (1, 1) - P (1, 0) - P (0, 1) + P (0, 0)) * (s * t) := by
-      intro s t; simp only [P, e, f, dt, cr, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]; ring
+      intro s t; simp only [P, e, f, dt, cr, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply,
+          smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+          Matrix.head_cons, Matrix.tail_cons]; ring
     have hswap : (volume : Measure (ℝ × ℝ)) (Prod.swap ⁻¹' Z) = volume Z := by
       rw [Measure.volume_eq_prod]
       exact (Measure.measurePreserving_swap).measure_preimage hZ.nullMeasurableSet
@@ -129,14 +136,23 @@ theorem toSphere_setOf_tripleChord_eq_zero (a a' b b' c d : EuclideanSpace ℝ (
         intro q hq
         obtain ⟨_, _, hn, hn'⟩ := hq
         have hb : dt (cr (c - e q.1) d) b' = 0 := by
-          have : dt (cr (c - e q.1) d) b' = P (q.1, 1) - P (q.1, 0) := by simp only [P, e, f, dt, cr, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]; ring
+          have : dt (cr (c - e q.1) d) b' = P (q.1, 1) - P (q.1, 0) := by
+            simp only [P, e, f, dt, cr, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply,
+              smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+              Matrix.head_cons, Matrix.tail_cons]
+            ring
           rw [this, hP0, hP0, sub_zero]
-        have ha' : dt (cr (c - f q.2) d) a' = P (0, q.2) - P (1, q.2) := by simp only [P, e, f, dt, cr, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]; ring
+        have ha' : dt (cr (c - f q.2) d) a' = P (0, q.2) - P (1, q.2) := by
+          simp only [P, e, f, dt, cr, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply,
+            smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+            Matrix.head_cons, Matrix.tail_cons]
+          ring
         have hw : dt (cr (c - e q.1) d) (f q.2 - e q.1) = 0 := hP0 q.1 q.2
         have hwn : dt (f q.2 - e q.1) (cr (c - e q.1) d) = 0 := by
           rw [← hw]; simp only [dt]; ring
         have hdn : dt d (cr (c - e q.1) d) = 0 := by
-          simp only [dt, cr, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]; ring
+          simp only [dt, cr, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+              Matrix.head_cons, Matrix.tail_cons]; ring
         have hn'eq : (cr (c - f q.2) d : Fin 3 → ℝ) =
             cr (c - e q.1) d - cr (f q.2 - e q.1) d := by
           funext i; fin_cases i <;> simp [cr] <;> ring
