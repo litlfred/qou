@@ -2,14 +2,14 @@
 # qou-fccg
 $schema: bean/1.0.0
 title: 'Prove that the cubic lattice Green functions are squares of Heun functions (Guttmann 2010, eq. 20-23)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-formalisation
     - cited-result
 created_at: 2026-12-23T04:30:02Z
-updated_at: 2026-12-23T04:30:02Z
+updated_at: 2026-12-23T07:56:03Z
 parent: qou-fpjy
 ---
 
@@ -24,3 +24,5 @@ https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).
 - `QOU/Transcendental/MathlibExt/LatticeGreen/`: the integrals over the zone for |z| < 1.
 - (22) and (21) are misprinted in the source; corrected forms are proved, (22) as printed is refuted.
 - Next: ratchets, knowledge-graph check, owner card.
+
+2026-12-23: PR #18051 merged (fdaa85abbc99), issue #18042 closed.

@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - cited-result
 created_at: 2026-12-23T03:35:00Z
-updated_at: 2026-12-23T04:30:11Z
+updated_at: 2026-12-23T07:56:03Z
 parent: qou-fpjy
 ---
 
@@ -29,3 +29,5 @@ Each is a Lean theorem with standard axioms only, as general as it holds, and th
 - Next: ratchets, knowledge-graph check, owner card.
 
 2026-12-23: theorem 7 is proved too (every n, and the example: all but finitely many powers of s_1^-1 s_2 s_3), branch claude/jones-theorem-7-2026-12-23, which contains the first branch; ratchets 0 of 14, KG check PASS at 1dc813242d1d. One owner card for all is out. The other Jones 1985 thread holds theorems 2, 3, 5, 12, 14, 16, 19, 21, 22; no overlap.
+
+2026-12-23: PR #18050 merged (68c904c6e882), issue #18040 closed: Theorems 7, 8, 10 and Corollaries 9, 11 are on main. Still open, so the bean stays open: 8 and 9 are proved for closures up to the Markov moves; for links up to isotopy they need Markov's theorem, which has no Lean proof.

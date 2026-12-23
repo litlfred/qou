@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - cited-result
 created_at: 2026-12-23T05:15:54Z
-updated_at: 2026-12-23T06:22:12Z
+updated_at: 2026-12-23T07:56:03Z
 parent: qou-fpjy
 ---
 
@@ -26,3 +26,5 @@ https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).
 - Open: Proposition 2.2 for a general dual quasi-Hopf algebra, the categorical half of 2.5, section 6, section 7.
 
 2026-12-23 (session_01Qmmkt7PMZNBmBucEeLrTrE): sections 2, 6 and 7 of Albuquerque-Majid added on branch claude/quasi-associative-linear-algebra-2026-12-23 (a8ef840c9b), which contains the earlier branch claude/twisted-group-algebras-2026-12-23. All 29 numbered statements have Lean proofs. Corrected as printed: 4.4 (quartic term), 5.3 (two Hadamard matrices), 6.1/6.2/6.4/6.5 (no antipode in general, so bialgebra in place of Hopf algebra), 6.8 last sentence (the quasi-commutative quotient is not the commutative one). Waits on the owner's card; close after merge.
+
+2026-12-23: PR #18053 merged (e6f83dc8b8d4), issue #18045 closed. Follow-up under the owner's words of 07:17Z ("If a proof is over a field, reprove COMMRING r"): branch `claude/octonion-commutative-ring-2026-12-23` restates the simplicity results 3.6, 3.7, 4.4, 5.1, 5.3, 5.5 over a commutative ring (the coefficient ideals are all the ideals; simple if and only if the ring is a field). Checks pass; waits for the owner's card.
