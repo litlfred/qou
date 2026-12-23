@@ -1,7 +1,6 @@
 ---
 # qou-x4wf
-$schema: bean/1.0.0
-title: 'Formalise milnor1950 in Lean (prop:milnor-total-curvature-bridge, provedIn)'
+title: Formalise milnor1950 in Lean (prop:milnor-total-curvature-bridge, provedIn)
 status: scrapped
 type: task
 priority: normal
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-23T00:14:39Z
 parent: qou-pcit
 ---
 
@@ -31,3 +30,8 @@ Lean proves the statement milnor1950 gives at the locator above, in the form the
 
 ## 2026-12-22 — scrapped as a duplicate of qou-63xn (thread "Probe lattice stiffness and anisotropy")
 Same block and same cited source as qou-63xn; work continues there.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+Proved on branch lane2-wave9, see qou-63xn; waits for a reading and the owner's card.
