@@ -17,12 +17,7 @@ namespace LatticeWalk.Decay
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The sum of squares. -/
-def sq (θ : ι → ℝ) : ℝ := ∑ i, θ i ^ 2
-
-@[fun_prop] theorem continuous_sq : Continuous (sq (ι := ι)) := by unfold sq; fun_prop
-
-theorem sq_nonneg' (θ : ι → ℝ) : 0 ≤ sq θ := Finset.sum_nonneg fun _ _ => sq_nonneg _
+@[fun_prop] theorem continuous_sq : Continuous (sq (R := ℝ) (ι := ι)) := by unfold sq; fun_prop
 
 theorem sq_le (θ : ι → ℝ) : sq θ ≤ Fintype.card ι * ‖θ‖ ^ 2 := by
   rw [sq, ← nsmul_eq_mul, ← Finset.card_univ]
@@ -42,49 +37,7 @@ theorem integral_gauss {b : ℝ} (hb : 0 < b) :
 
 namespace Walk
 
-variable (W : Walk ι)
-
-theorem dot_smul (y : ι → ℤ) (c : ℝ) (θ : ι → ℝ) : dot y (c • θ) = c * dot y θ := by
-  simp only [dot, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun _ _ => by ring
-
-theorem quad_smul (c : ℝ) (θ : ι → ℝ) : W.quad (c • θ) = c ^ 2 * W.quad θ := by
-  simp only [quad, dot_smul, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun _ _ => by ring
-
-omit [Fintype ι] in
-/-- A property of the steps that passes to sums and negatives holds for all lattice vectors. -/
-theorem forall_of_support (P : AddSubgroup (ι → ℤ)) (h : ∀ y ∈ W.w.support, y ∈ P) (y : ι → ℤ) :
-    y ∈ P := by
-  have : AddSubgroup.closure (W.w.support : Set (ι → ℤ)) ≤ P := (AddSubgroup.closure_le _).2 h
-  rw [W.gen] at this
-  exact this trivial
-
-omit [Fintype ι] in
-theorem w_pos {y : ι → ℤ} (hy : y ∈ W.w.support) : 0 < W.w y :=
-  (W.nonneg y).lt_of_ne' (Finsupp.mem_support_iff.1 hy)
-
-theorem dot_single [DecidableEq ι] (i : ι) (θ : ι → ℝ) :
-    dot (Pi.single i 1 : ι → ℤ) θ = θ i := by
-  simp [dot, Pi.single_apply]
-
-theorem quad_pos [DecidableEq ι] {θ : ι → ℝ} (h : θ ≠ 0) : 0 < W.quad θ := by
-  refine (W.quad_nonneg θ).lt_of_ne' fun h0 => h ?_
-  rw [quad, Finset.sum_eq_zero_iff_of_nonneg
-    fun y _ => mul_nonneg (W.nonneg y) (sq_nonneg _)] at h0
-  have h1 := W.forall_of_support
-    { carrier := {y | dot y θ = 0}
-      zero_mem' := by simp [dot]
-      add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, dot, Pi.add_apply, Int.cast_add, add_mul,
-          Finset.sum_add_distrib] at ha hb ⊢
-        rw [ha, hb, add_zero]
-      neg_mem' := fun {a} ha => by
-        simp only [Set.mem_setOf_eq] at ha ⊢
-        rw [dot_neg, ha, neg_zero] }
-    (fun y hy => by simpa [(W.w_pos hy).ne'] using h0 y hy)
-  funext i
-  exact (dot_single i θ).symm.trans (h1 _)
+variable (W : Walk ℝ ι)
 
 theorem symb_pos [DecidableEq ι] {θ : ι → ℝ} (hθ : θ ∈ zone ι) (h : θ ≠ 0) : 0 < W.symb θ := by
   refine (W.symb_nonneg θ).lt_of_ne' fun h0 => h ?_

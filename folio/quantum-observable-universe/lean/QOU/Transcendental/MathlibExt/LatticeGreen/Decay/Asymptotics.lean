@@ -48,7 +48,7 @@ theorem integral_sqrt_inv {d : ℕ} (hd : 3 ≤ d) {b : ℝ} (hb : 0 < b) :
 
 namespace Walk
 
-variable (W : Walk ι)
+variable (W : Walk ℝ ι)
 
 /-- **The Green function** `(2π)^(-d) ∫ cos (x · θ) / ψ(θ) dθ`. -/
 noncomputable def green (x : ι → ℤ) : ℝ :=
@@ -150,7 +150,7 @@ noncomputable def gauss (s : ℝ) : ℝ := ((2 * π) ^ Fintype.card ι)⁻¹ *
 
 theorem rad_pow_mul_heat (x : ι → ℤ) (hx : 0 < F.rad x) (s : ℝ) :
     F.rad x ^ Fintype.card ι * W.heat (s * F.rad x ^ 2) x = ((2 * π) ^ Fintype.card ι)⁻¹ *
-      ∫ u, W.resc s (F.rad x) u * cos (pair ((F.rad x)⁻¹ • toReal x) u) := by
+      ∫ u, W.resc s (F.rad x) u * cos (pair ((F.rad x)⁻¹ • castVec x) u) := by
   have h := Measure.integral_comp_inv_smul (volume : Measure (ι → ℝ))
     (fun θ => (zone ι).indicator (fun θ => exp (-(s * F.rad x ^ 2 * W.symb θ))) θ *
       cos (dot x θ)) (F.rad x)
@@ -167,7 +167,7 @@ theorem rad_pow_mul_heat (x : ι → ℤ) (hx : 0 < F.rad x) (s : ℝ) :
   refine integral_congr_ae (ae_of_all _ fun u => ?_)
   simp only [resc, dot_eq_pair, pair_smul_left, pair_smul_right]
 
-theorem integrable_resc [DecidableEq ι] (W : Walk ι) {s r : ℝ} (hs : 0 < s) (hr : 0 < r) :
+theorem integrable_resc [DecidableEq ι] (W : Walk ℝ ι) {s r : ℝ} (hs : 0 < s) (hr : 0 < r) :
     Integrable (W.resc s r) := by
   obtain ⟨c, hc, h⟩ := W.symb_lower
   obtain ⟨hi, -⟩ := integral_gauss (ι := ι) (mul_pos hs hc)
@@ -180,16 +180,16 @@ theorem abs_sub_gauss_le [DecidableEq ι] {s : ℝ} (hs : 0 < s) (x : ι → ℤ
     |F.rad x ^ Fintype.card ι * W.heat (s * F.rad x ^ 2) x - F.gauss s| ≤
       ((2 * π) ^ Fintype.card ι)⁻¹ *
         ∫ u, |W.resc s (F.rad x) u - exp (-(s / 2 * W.quad u))| := by
-  have h1 : sq (F.B ((F.rad x)⁻¹ • toReal x)) = 1 := by
+  have h1 : sq (F.B ((F.rad x)⁻¹ • castVec x)) = 1 := by
     rw [map_smul, sq_smul, ← rad_sq, ← mul_pow, inv_mul_cancel₀ hx.ne', one_pow]
-  have h2 := F.integral_quad_cos hs ((F.rad x)⁻¹ • toReal x)
+  have h2 := F.integral_quad_cos hs ((F.rad x)⁻¹ • castVec x)
   rw [h1] at h2
   have hq : Integrable fun u => exp (-(s / 2 * W.quad u)) := W.integrable_quad hs
   have hr := integrable_resc W hs hx
   have hcos {f : (ι → ℝ) → ℝ} (hf : Integrable f) :
-      Integrable fun u => f u * cos (pair ((F.rad x)⁻¹ • toReal x) u) :=
+      Integrable fun u => f u * cos (pair ((F.rad x)⁻¹ • castVec x) u) :=
     hf.mono (hf.aestronglyMeasurable.mul (Continuous.aestronglyMeasurable
-      (f := fun u => cos (pair ((F.rad x)⁻¹ • toReal x) u)) (by fun_prop)))
+      (f := fun u => cos (pair ((F.rad x)⁻¹ • castVec x) u)) (by fun_prop)))
       (ae_of_all _ fun u => by
         rw [Pi.mul_apply, norm_mul]
         exact mul_le_of_le_one_right (norm_nonneg _) (abs_cos_le_one _))
@@ -209,19 +209,19 @@ theorem tendsto_rad [DecidableEq ι] : Tendsto F.rad cofinite atTop := by
   obtain ⟨N, hN⟩ := exists_nat_ge (C * R)
   refine (Finite.pi' fun _ : ι => finite_Icc (-(N : ℤ)) N).subset fun x hx => ?_
   have hx' : F.rad x < R := hx
-  have h1 : ‖F.B (toReal x)‖ ≤ F.rad x := by
+  have h1 : ‖F.B (castVec x)‖ ≤ F.rad x := by
     refine (pi_norm_le_iff_of_nonneg (F.rad_nonneg x)).2 fun i => abs_le_sqrt ?_
-    exact Finset.single_le_sum (f := fun i => F.B (toReal x) i ^ 2)
+    exact Finset.single_le_sum (f := fun i => F.B (castVec x) i ^ 2)
       (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
-  have h2 := hC.2 (F.B (toReal x))
-  have h3 : ‖toReal x‖ ≤ N := by
-    have e : F.B.symm.toLinearMap.toContinuousLinearMap (F.B (toReal x)) = toReal x :=
+  have h2 := hC.2 (F.B (castVec x))
+  have h3 : ‖(castVec x : ι → ℝ)‖ ≤ N := by
+    have e : F.B.symm.toLinearMap.toContinuousLinearMap (F.B (castVec x)) = castVec x :=
       F.B.symm_apply_apply _
     rw [e] at h2
     exact (h2.trans (mul_le_mul_of_nonneg_left (h1.trans hx'.le) hC.1.le)).trans hN
   have h4 (i : ι) : |x i| ≤ N := by
-    have := (norm_le_pi_norm (toReal x) i).trans h3
-    simp only [toReal, norm_eq_abs] at this
+    have := (norm_le_pi_norm (castVec x) i).trans h3
+    simp only [castVec, norm_eq_abs] at this
     exact_mod_cast this
   exact fun i => abs_le.1 (h4 i)
 

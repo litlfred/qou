@@ -1,3 +1,4 @@
+import MathlibExt.LatticeWalkFrame
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -23,9 +24,6 @@ namespace LatticeWalk.Decay
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The pairing of a lattice vector with an angle. -/
-def dot (y : ι → ℤ) (θ : ι → ℝ) : ℝ := ∑ i, y i * θ i
-
 /-- The Brillouin zone `[-π, π]^d`. -/
 def zone (ι : Type*) [Fintype ι] : Set (ι → ℝ) := Set.pi Set.univ fun _ => Set.Icc (-π) π
 
@@ -35,12 +33,12 @@ theorem zero_mem_zone : (0 : ι → ℝ) ∈ zone ι := fun _ _ => ⟨by simp [p
 
 theorem measurableSet_zone : MeasurableSet (zone ι) := isCompact_zone.measurableSet
 
-@[fun_prop] theorem continuous_dot (y : ι → ℤ) : Continuous (dot y) := by
+@[fun_prop] theorem continuous_dot (y : ι → ℤ) : Continuous (dot (R := ℝ) y) := by
   unfold dot; fun_prop
 
 /-- The complex character `y ↦ exp (y · (l + i θ))`. -/
 noncomputable def tiltChar (l θ : ι → ℝ) : Multiplicative (ι → ℤ) →* ℂ where
-  toFun y := Complex.exp (dot y.toAdd l + dot y.toAdd θ * Complex.I)
+  toFun y := Complex.exp ((dot y.toAdd l : ℝ) + (dot y.toAdd θ : ℝ) * Complex.I)
   map_one' := by simp [dot]
   map_mul' y z := by
     rw [← Complex.exp_add]; congr 1
@@ -48,7 +46,8 @@ noncomputable def tiltChar (l θ : ι → ℝ) : Multiplicative (ι → ℤ) →
     simp only [add_mul, Finset.sum_add_distrib]; ring
 
 theorem tiltChar_apply (l θ : ι → ℝ) (y : ι → ℤ) :
-    tiltChar l θ (Multiplicative.ofAdd y) = Complex.exp (dot y l + dot y θ * Complex.I) := rfl
+    tiltChar l θ (Multiplicative.ofAdd y) =
+      Complex.exp ((dot y l : ℝ) + (dot y θ : ℝ) * Complex.I) := rfl
 
 theorem integral_exp_int (n : ℤ) : ∫ x in Set.Icc (-π) π, Complex.exp (n * x * Complex.I) =
     if n = 0 then (2 * π : ℂ) else 0 := by
@@ -67,9 +66,9 @@ theorem integral_exp_int (n : ℤ) : ∫ x in Set.Icc (-π) π, Complex.exp (n *
 
 /-- Orthogonality of the characters of the torus. -/
 theorem integral_char [DecidableEq ι] (y : ι → ℤ) :
-    ∫ θ in zone ι, Complex.exp (dot y θ * Complex.I) =
+    ∫ θ in zone ι, Complex.exp ((dot y θ : ℝ) * Complex.I) =
       if y = 0 then (2 * π : ℂ) ^ Fintype.card ι else 0 := by
-  have e (θ : ι → ℝ) : Complex.exp (dot y θ * Complex.I) =
+  have e (θ : ι → ℝ) : Complex.exp ((dot y θ : ℝ) * Complex.I) =
       ∏ i, Complex.exp (y i * θ i * Complex.I) := by
     rw [← Complex.exp_sum, dot]; push_cast; rw [Finset.sum_mul]
   simp only [e]
@@ -86,7 +85,8 @@ noncomputable def tiltEval (l θ : ι → ℝ) : AddMonoidAlgebra ℂ (ι → �
   AddMonoidAlgebra.lift ℂ (ι → ℤ) ℂ (tiltChar l θ)
 
 theorem tiltEval_apply (l θ : ι → ℝ) (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
-    tiltEval l θ p = ∑ y ∈ p.support, p y * Complex.exp (dot y l + dot y θ * Complex.I) :=
+    tiltEval l θ p =
+      ∑ y ∈ p.support, p y * Complex.exp ((dot y l : ℝ) + (dot y θ : ℝ) * Complex.I) :=
   (AddMonoidAlgebra.lift_apply (tiltChar l θ) p).trans (Finset.sum_congr rfl fun _ _ => rfl)
 
 theorem continuous_tiltEval (l : ι → ℝ) (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
@@ -96,11 +96,11 @@ theorem continuous_tiltEval (l : ι → ℝ) (p : AddMonoidAlgebra ℂ (ι → �
 /-- **Coefficients are tilted Fourier coefficients**, for every tilt `l`. -/
 theorem integral_tiltEval [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
     (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
-    ∫ θ in zone ι, tiltEval l θ p * Complex.exp (-(dot x l + dot x θ * Complex.I)) =
+    ∫ θ in zone ι, tiltEval l θ p * Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I)) =
       (2 * π : ℂ) ^ Fintype.card ι * p x := by
-  have e (θ : ι → ℝ) : tiltEval l θ p * Complex.exp (-(dot x l + dot x θ * Complex.I)) =
-      ∑ y ∈ p.support, p y * Complex.exp (dot (y - x) l) *
-        Complex.exp (dot (y - x) θ * Complex.I) := by
+  have e (θ : ι → ℝ) : tiltEval l θ p * Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I)) =
+      ∑ y ∈ p.support, p y * Complex.exp ((dot (y - x) l : ℝ)) *
+        Complex.exp ((dot (y - x) θ : ℝ) * Complex.I) := by
     rw [tiltEval_apply, Finset.sum_mul]
     refine Finset.sum_congr rfl fun y _ => ?_
     rw [mul_assoc, mul_assoc, ← Complex.exp_add, ← Complex.exp_add]
@@ -121,11 +121,11 @@ theorem integral_exp_tiltEval [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
     (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
     HasSum (fun n : ℕ => (2 * π : ℂ) ^ Fintype.card ι * ((n.factorial : ℂ)⁻¹ • p ^ n) x)
       (∫ θ in zone ι, Complex.exp (tiltEval l θ p) *
-        Complex.exp (-(dot x l + dot x θ * Complex.I))) := by
+        Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I))) := by
   obtain ⟨C, hC⟩ := isCompact_zone.exists_bound_of_continuousOn
     (continuous_tiltEval (ι := ι) l p).continuousOn
   obtain ⟨D, hD⟩ := isCompact_zone.exists_bound_of_continuousOn
-    (f := fun θ : ι → ℝ => Complex.exp (-(dot x l + dot x θ * Complex.I)))
+    (f := fun θ : ι → ℝ => Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I)))
     (by fun_prop)
   have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 0 zero_mem_zone)
   simp only [← integral_tiltEval l]
@@ -150,25 +150,17 @@ theorem integral_exp_tiltEval [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
 theorem integral_exp_tilt_eq [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
     (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
     ∫ θ in zone ι, Complex.exp (tiltEval l θ p) *
-        Complex.exp (-(dot x l + dot x θ * Complex.I)) =
+        Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I)) =
       ∫ θ in zone ι, Complex.exp (tiltEval 0 θ p) *
-        Complex.exp (-(dot x 0 + dot x θ * Complex.I)) :=
+        Complex.exp (-((dot x 0 : ℝ) + (dot x θ : ℝ) * Complex.I)) :=
   (integral_exp_tiltEval l x p).unique (integral_exp_tiltEval 0 x p)
 
 
 /-! ### The heat kernel of a symmetric walk -/
 
-/-- A finitely supported symmetric nonnegative weight on `ℤ^d` whose support generates `ℤ^d`. -/
-structure Walk (ι : Type*) where
-  /-- the weight of a step -/
-  w : (ι → ℤ) →₀ ℝ
-  nonneg : ∀ y, 0 ≤ w y
-  symm : ∀ y, w (-y) = w y
-  gen : AddSubgroup.closure (w.support : Set (ι → ℤ)) = ⊤
-
 namespace Walk
 
-variable (W : Walk ι)
+variable (W : Walk ℝ ι)
 
 /-- The symbol `ψ(θ) = ∑ w(y) (1 - cos (y · θ))` of the Laplacian `∑ w(y) (f(x) - f(x + y))`. -/
 noncomputable def symb (θ : ι → ℝ) : ℝ := ∑ y ∈ W.w.support, W.w y * (1 - cos (dot y θ))
@@ -177,26 +169,12 @@ noncomputable def symb (θ : ι → ℝ) : ℝ := ∑ y ∈ W.w.support, W.w y *
 noncomputable def heat (t : ℝ) (x : ι → ℤ) : ℝ :=
   ((2 * π) ^ Fintype.card ι)⁻¹ * ∫ θ in zone ι, exp (-(t * W.symb θ)) * cos (dot x θ)
 
-/-- The quadratic form `∑ w(y) (y · θ)²`. -/
-noncomputable def quad (θ : ι → ℝ) : ℝ := ∑ y ∈ W.w.support, W.w y * dot y θ ^ 2
-
 @[fun_prop] theorem continuous_symb : Continuous W.symb := by unfold symb; fun_prop
 
 @[fun_prop] theorem continuous_quad : Continuous W.quad := by unfold quad; fun_prop
 
 theorem symb_nonneg (θ : ι → ℝ) : 0 ≤ W.symb θ :=
   Finset.sum_nonneg fun y _ => mul_nonneg (W.nonneg y) (by linarith [cos_le_one (dot y θ)])
-
-theorem quad_nonneg (θ : ι → ℝ) : 0 ≤ W.quad θ :=
-  Finset.sum_nonneg fun y _ => mul_nonneg (W.nonneg y) (sq_nonneg _)
-
-omit [Fintype ι] in
-theorem sum_neg {M : Type*} [AddCommMonoid M] (f : (ι → ℤ) → M) :
-    ∑ y ∈ W.w.support, f (-y) = ∑ y ∈ W.w.support, f y :=
-  Finset.sum_nbij' (fun y => -y) (fun y => -y)
-    (by simp [W.symm]) (by simp [W.symm]) (by simp) (by simp) (by simp)
-
-theorem dot_neg (y : ι → ℤ) (θ : ι → ℝ) : dot (-y) θ = -dot y θ := by simp [dot]
 
 /-- The Laurent polynomial `t (∑ w(y) z^y - ∑ w(y))`. -/
 noncomputable def poly (t : ℝ) : AddMonoidAlgebra ℂ (ι → ℤ) :=
@@ -205,7 +183,7 @@ noncomputable def poly (t : ℝ) : AddMonoidAlgebra ℂ (ι → ℤ) :=
 
 theorem tiltEval_poly (t : ℝ) (l θ : ι → ℝ) : tiltEval l θ (W.poly t) =
     ∑ y ∈ W.w.support, ((t * W.w y : ℝ) : ℂ) *
-      (Complex.exp (dot y l + dot y θ * Complex.I) - 1) := by
+      (Complex.exp ((dot y l : ℝ) + (dot y θ : ℝ) * Complex.I) - 1) := by
   rw [poly, map_sum]
   refine Finset.sum_congr rfl fun y _ => ?_
   rw [map_smul, map_sub, map_one, tiltEval, AddMonoidAlgebra.lift_of, tiltChar_apply, smul_eq_mul]
@@ -247,10 +225,10 @@ theorem tiltEval_zero_poly (t : ℝ) (θ : ι → ℝ) :
 
 theorem heat_eq (t : ℝ) (x : ι → ℤ) : W.heat t x = ((2 * π) ^ Fintype.card ι)⁻¹ *
     (∫ θ in zone ι, Complex.exp (tiltEval 0 θ (W.poly t)) *
-      Complex.exp (-(dot x 0 + dot x θ * Complex.I))).re := by
+      Complex.exp (-((dot x 0 : ℝ) + (dot x θ : ℝ) * Complex.I))).re := by
   rw [heat]; congr 1
   have hc : IntegrableOn (fun θ => Complex.exp (tiltEval 0 θ (W.poly t)) *
-      Complex.exp (-(dot x 0 + dot x θ * Complex.I))) (zone ι) :=
+      Complex.exp (-((dot x 0 : ℝ) + (dot x θ : ℝ) * Complex.I))) (zone ι) :=
     ((Complex.continuous_exp.comp (continuous_tiltEval 0 _)).mul
       (by fun_prop)).continuousOn.integrableOn_compact isCompact_zone
   refine Eq.trans ?_ (integral_re hc)

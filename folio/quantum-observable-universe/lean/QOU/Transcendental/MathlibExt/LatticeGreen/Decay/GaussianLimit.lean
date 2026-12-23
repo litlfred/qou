@@ -16,27 +16,7 @@ namespace LatticeWalk.Decay
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The real pairing. -/
-def pair (x θ : ι → ℝ) : ℝ := ∑ i, x i * θ i
-
-/-- A lattice vector as a real vector. -/
-def toReal (x : ι → ℤ) : ι → ℝ := fun i => x i
-
-theorem dot_eq_pair (x : ι → ℤ) (θ : ι → ℝ) : dot x θ = pair (toReal x) θ := rfl
-
 @[fun_prop] theorem continuous_pair (x : ι → ℝ) : Continuous (pair x) := by unfold pair; fun_prop
-
-theorem pair_smul_left (c : ℝ) (x θ : ι → ℝ) : pair (c • x) θ = c * pair x θ := by
-  simp [pair, Finset.mul_sum, mul_assoc]
-
-theorem pair_smul_right (c : ℝ) (x θ : ι → ℝ) : pair x (c • θ) = c * pair x θ := by
-  simp only [pair, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun _ _ => by ring
-
-theorem pair_self (x : ι → ℝ) : pair x x = sq x := by simp [pair, sq, pow_two]
-
-theorem sq_smul (c : ℝ) (x : ι → ℝ) : sq (c • x) = c ^ 2 * sq x := by
-  simp [sq, mul_pow, Finset.mul_sum]
 
 theorem abs_pair_le (x θ : ι → ℝ) : |pair x θ| ≤ √(sq x) * √(sq θ) := by
   rw [← sqrt_mul (sq_nonneg' x), ← sqrt_sq_eq_abs]
@@ -90,28 +70,18 @@ theorem integral_comp_linearEquiv [DecidableEq ι] (A : (ι → ℝ) ≃ₗ[ℝ]
 
 namespace Walk
 
-variable (W : Walk ι)
-
-/-- Coordinates in which the quadratic form of the walk is the sum of squares: `quad θ = |A θ|²`,
-with the dual map `B` on positions. -/
-structure Frame where
-  /-- the map on angles -/
-  A : (ι → ℝ) ≃ₗ[ℝ] (ι → ℝ)
-  /-- the dual map on positions -/
-  B : (ι → ℝ) ≃ₗ[ℝ] (ι → ℝ)
-  quad_eq : ∀ θ, W.quad θ = sq (A θ)
-  pair_eq : ∀ x θ, pair (B x) (A θ) = pair x θ
+variable (W : Walk ℝ ι)
 
 variable {W} (F : W.Frame)
 
 namespace Frame
 
 /-- The length of a lattice vector in the inverse of the quadratic form. -/
-noncomputable def rad (x : ι → ℤ) : ℝ := √(sq (F.B (toReal x)))
+noncomputable def rad (x : ι → ℤ) : ℝ := √(sq (F.B (castVec x)))
 
 theorem rad_nonneg (x : ι → ℤ) : 0 ≤ F.rad x := sqrt_nonneg _
 
-theorem rad_sq (x : ι → ℤ) : F.rad x ^ 2 = sq (F.B (toReal x)) := Real.sq_sqrt (sq_nonneg' _)
+theorem rad_sq (x : ι → ℤ) : F.rad x ^ 2 = sq (F.B (castVec x)) := Real.sq_sqrt (sq_nonneg' _)
 
 /-- The Fourier transform of the Gaussian of the walk. -/
 theorem integral_quad_cos [DecidableEq ι] {s : ℝ} (hs : 0 < s) (e : ι → ℝ) :
@@ -125,15 +95,15 @@ theorem integral_quad_cos [DecidableEq ι] {s : ℝ} (hs : 0 < s) (e : ι → �
 theorem abs_heat_le [DecidableEq ι] {t a M : ℝ} (ht : 0 ≤ t) (ha : 0 ≤ a) (x : ι → ℤ)
     (hM : ∀ y ∈ W.w.support, F.rad y ≤ M) (h1 : a * F.rad x * M ≤ 1) (h2 : a * t ≤ 1 / 2) :
     |W.heat t x| ≤ exp (-(a * F.rad x ^ 2 / 2)) * W.heat t 0 := by
-  obtain ⟨l, hl⟩ : ∃ l, l = a • F.A.symm (F.B (toReal x)) := ⟨_, rfl⟩
-  have e1 (y : ι → ℤ) : dot y l = a * pair (F.B (toReal y)) (F.B (toReal x)) := by
+  obtain ⟨l, hl⟩ : ∃ l, l = a • F.A.symm (F.B (castVec x)) := ⟨_, rfl⟩
+  have e1 (y : ι → ℤ) : dot y l = a * pair (F.B (castVec y)) (F.B (castVec x)) := by
     rw [dot_eq_pair, hl, pair_smul_right, ← F.pair_eq, F.A.apply_symm_apply]
   have e2 : W.quad l = a ^ 2 * F.rad x ^ 2 := by
     rw [hl, quad_smul, F.quad_eq, F.A.apply_symm_apply, rad_sq]
   refine (W.abs_heat_le ht x l fun y hy => ?_).trans
     (mul_le_mul_of_nonneg_right (exp_le_exp.2 ?_) (W.heat_zero_nonneg t))
   · rw [e1, abs_mul, abs_of_nonneg ha]
-    calc a * |pair (F.B (toReal y)) (F.B (toReal x))| ≤ a * (F.rad y * F.rad x) :=
+    calc a * |pair (F.B (castVec y)) (F.B (castVec x))| ≤ a * (F.rad y * F.rad x) :=
           mul_le_mul_of_nonneg_left (abs_pair_le _ _) ha
       _ ≤ a * (M * F.rad x) := by
           have := mul_le_mul_of_nonneg_right (hM y hy) (F.rad_nonneg x)
@@ -201,10 +171,10 @@ theorem tendsto_symb (u : ι → ℝ) :
   refine (this.congr fun r => by ring).trans (le_of_eq (by congr 1; ring))
 
 /-- The rescaled integrand. -/
-noncomputable def resc (W : Walk ι) (s r : ℝ) (u : ι → ℝ) : ℝ :=
+noncomputable def resc (W : Walk ℝ ι) (s r : ℝ) (u : ι → ℝ) : ℝ :=
   (zone ι).indicator (fun θ => exp (-(s * r ^ 2 * W.symb θ))) (r⁻¹ • u)
 
-theorem abs_resc_le (W : Walk ι) {s c : ℝ} (hs : 0 < s)
+theorem abs_resc_le (W : Walk ℝ ι) {s c : ℝ} (hs : 0 < s)
     (h : ∀ θ ∈ zone ι, c * sq θ ≤ W.symb θ) (r : ℝ) (hr : 0 < r) (u : ι → ℝ) :
     |W.resc s r u| ≤ exp (-(s * c * sq u)) := by
   rw [resc, Set.indicator]
@@ -216,7 +186,7 @@ theorem abs_resc_le (W : Walk ι) {s c : ℝ} (hs : 0 < s)
     field_simp
   · simpa using (exp_pos _).le
 
-theorem integrable_quad [DecidableEq ι] (W : Walk ι) {s : ℝ} (hs : 0 < s) :
+theorem integrable_quad [DecidableEq ι] (W : Walk ℝ ι) {s : ℝ} (hs : 0 < s) :
     Integrable fun u => exp (-(s / 2 * W.quad u)) := by
   obtain ⟨c, hc, h⟩ := W.quad_lower
   have hD : (0 : ℝ) < Fintype.card ι + 1 := by positivity
@@ -230,7 +200,7 @@ theorem integrable_quad [DecidableEq ι] (W : Walk ι) {s : ℝ} (hs : 0 < s) :
   nlinarith [sq_nonneg ‖u‖]
 
 /-- **The rescaled integrand tends to the Gaussian in `L¹`.** -/
-theorem tendsto_resc [DecidableEq ι] (W : Walk ι) {s : ℝ} (hs : 0 < s) :
+theorem tendsto_resc [DecidableEq ι] (W : Walk ℝ ι) {s : ℝ} (hs : 0 < s) :
     Tendsto (fun r : ℝ => ∫ u, |W.resc s r u - exp (-(s / 2 * W.quad u))|) atTop (𝓝 0) := by
   obtain ⟨c, hc, h⟩ := W.symb_lower
   obtain ⟨hi, -⟩ := integral_gauss (ι := ι) (mul_pos hs hc)
