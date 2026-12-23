@@ -213,6 +213,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref BraidKnotOctonion.r_matrix_braiding_structure resolves to lean/BraidKnotOctonion/r_matrix_braiding_structure.lean, which is 'intentionally empty' (no declarations); the sibling braids-and-knots/r-matrix-braiding-structure.lean:98 has 'def r_matrix_braiding_structure ... : Prop := YangBaxterHolds comp R12 R13 R23 ∧ BraidRelationHolds comp Rcheck1 Rcheck2' over caller-supplied arbitrary data -- a named proposition, not a theorem; its docstring says 'Stated here as a named proposition over an arbitrary system, not asserted'. No universal R-matrix is constructed, Yang-Baxter and the braid-group representation are never proved; RMatrixEigenData/su2_fundamental_r_matrix only records q + (-q^-1) and q*(-q^-1) = -1. The .md's YBE and braid-representation claims have no Lean proof: vacuous.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T06:09:48Z",
+        "reviewed_sha": "d0a4df8d4587830a0d1529dd6bcea57a8078ffba",
+        "field_hash": {
+          "md": "5ba5d3829f80",
+          "ts": "14aab2e0e72e",
+          "proof_md": "12b5e0918954"
+        },
+        "result": "pass",
+        "evidence": "Second read, after the fail at 1383c5e546. The Lean files are unchanged since then (the diff touches only the .md and -proof.md), so the compilation and axiom check of the first verdict stand: propext, Classical.choice, Quot.sound; the content sibling (one alias) and QOU.lean as a whole were not compiled by the reviewer. STATEMENT, read again in full: maps of weight algebras are now defined as in WtAlg.Hom; Delta, Delta (x) id and id (x) Delta are evaluation at X (x) Y, (X (x) Y, Z) and (X, Y (x) Z), as in comulHat, comulLeft and comulRight (the last up to associativity); U is the algebra over k with the generators and relations, as Uq. The four parts agree with uq_rMatrix_braiding_structure as before. PROOF: the reason for the fail is gone. The new part 'Finite-dimensional modules' proves that K is diagonalisable with eigenvalues eps q^m, with no cited step, by the route of MathlibExt/UqSl2CompleteReducibility.lean. Checked by hand against the Lean: nilpotency of E and F; (q - q^-1)^r E^r F^r x = [r]! A_0...A_(r-1) x on ker E (e_pow_f_pow); a highest-weight vector from the kernel of A_j (exists_hw_of_kOp); the Casimir values and their distinctness (casVal_inj); the splitting and induction on dimension (hwSpan_eq_top); K = eps q^n on ker E (k_of_ker_e) and, by the exchange, K = eps q^-n on ker F; r = n - i <= n (e_pow_eq_zero); the string step with factor [r]! eps^r [n]...[n-r+1], nonzero for r <= n (hwSpan_eq_top_of_nil); type 1 gives eps = 1 and the projections P_a (exists_wtRep). The nonvanishing of the quantum integers is stated and used in the PBW step. The other parts of the proof are unchanged and were checked in the first read. OPTIONAL, no new review needed for these two clauses alone: say that the exchange of E with F and K with K^-1 leaves C unchanged, which the step on ker F uses (cas_symm); say that -q^n is not an integer power of q because 2 != 0, where type 1 gives eps = 1."
       }
     ],
     "proof-rater-strategy-clarity": [
