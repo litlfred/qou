@@ -47,7 +47,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 set_compute_dps()
 
 try:
@@ -185,11 +185,11 @@ def main() -> int:
         tau_c = canon["tau"][r]; tau_s = stale["tau"][r]
         ginv_c = canon["ginv_diag_block"][block]
         ginv_s = stale["ginv_diag_block"][block]
-        tau_drift = float(mp.fabs((tau_c - tau_s) / tau_c) * 100) if tau_c != 0 else float("nan")
-        ginv_drift = float(mp.fabs((ginv_c - ginv_s) / ginv_c) * 100) if ginv_c != 0 else float("nan")
+        tau_drift = mp.fabs((tau_c - tau_s) / tau_c) * 100 if tau_c != 0 else mp.nan
+        ginv_drift = mp.fabs((ginv_c - ginv_s) / ginv_c) * 100 if ginv_c != 0 else mp.nan
         print(f"  {i:<2} {r:<4} {knot_type[r]:<18} {block:<9} "
               f"{mp.nstr(tau_c, 8):<13} {mp.nstr(ginv_c, 10):<22} "
-              f"τ:{tau_drift:.2e}% G⁻¹:{ginv_drift:.2e}%")
+              f"τ:{float(tau_drift):.2e}% G⁻¹:{float(ginv_drift):.2e}%")
         table_rows.append({
             "row_index": i,
             "nf_symbol": r,
@@ -198,12 +198,12 @@ def main() -> int:
             "wedderburn_block": block,
             "tau_canonical": mp.nstr(tau_c, 30),
             "tau_stale_muon_pin": mp.nstr(tau_s, 30),
-            "tau_pct_drift": tau_drift,
+            "tau_pct_drift": fmt(tau_drift),
             "ginv_diag_canonical": mp.nstr(ginv_c, 30),
             "ginv_diag_stale_muon_pin": mp.nstr(ginv_s, 30),
-            "ginv_diag_pct_drift": ginv_drift,
-            "q0_stable_to_compute_precision": (
-                tau_drift < 1e-10 and ginv_drift < 1e-10
+            "ginv_diag_pct_drift": fmt(ginv_drift),
+            "q0_stable_to_compute_precision": bool(
+                tau_drift < mp.mpf("1e-10") and ginv_drift < mp.mpf("1e-10")
             ),
         })
     print()
@@ -230,6 +230,7 @@ def main() -> int:
     print(f"  {'row':<4} {'invariant':<26} {'value at q₀':<16}  best candidate (residual)")
     print(f"  {'-'*4} {'-'*26} {'-'*16}  {'-'*45}")
     sweep_results = []
+    sweep_resids_mp = []
     for r in rows:
         block = canon["row_to_block"][r]
         # Candidate invariants per row: try BOTH τ(b_i) and G⁻¹_diag.
@@ -237,19 +238,20 @@ def main() -> int:
             (f"τ({r})", canon["tau"][r]),
             (f"G⁻¹_diag[{block}]", canon["ginv_diag_block"][block]),
         ]:
-            best_name, best_resid = None, float("inf")
+            best_name, best_resid = None, mp.inf
             for cname, cval in candidate_observables.items():
                 if cval == 0: continue
-                resid = float(mp.fabs((inv_val - cval) / cval) * 100)
+                resid = mp.fabs((inv_val - cval) / cval) * 100
                 if resid < best_resid:
                     best_resid = resid; best_name = cname
             print(f"  {r:<4} {inv_name:<26} {mp.nstr(inv_val, 12):<16}  "
-                  f"{best_name} ({best_resid:.2f}%)")
+                  f"{best_name} ({float(best_resid):.2f}%)")
+            sweep_resids_mp.append(best_resid)
             sweep_results.append({
                 "row": r, "invariant_kind": inv_name,
                 "invariant_value": mp.nstr(inv_val, 20),
                 "closest_candidate": best_name,
-                "closest_candidate_residual_pct": best_resid,
+                "closest_candidate_residual_pct": fmt(best_resid),
             })
     print()
 
@@ -258,8 +260,8 @@ def main() -> int:
     print(" VERDICT")
     print("=" * 78)
     all_stable = all(r["q0_stable_to_compute_precision"] for r in table_rows)
-    any_lt_1pct = any(s["closest_candidate_residual_pct"] < 1.0 for s in sweep_results)
-    any_lt_001pct = any(s["closest_candidate_residual_pct"] < 0.01 for s in sweep_results)
+    any_lt_1pct = any(res < mp.mpf("1") for res in sweep_resids_mp)
+    any_lt_001pct = any(res < mp.mpf("0.01") for res in sweep_resids_mp)
 
     print(f"""
   q₀-STABILITY: all 6 rows {'STABLE' if all_stable else 'DRIFT'} across pins to
@@ -329,7 +331,7 @@ def main() -> int:
     })
     builder.add_assertion(
         "structural_invariants_extracted",
-        computed=float(len(table_rows)), expected=6.0, tolerance=0.0,
+        computed=len(table_rows), expected=6, tolerance=0,
         source="All 6 H_3(q) NF basis rows have closed-form τ and G⁻¹_diag",
     )
     builder.save()

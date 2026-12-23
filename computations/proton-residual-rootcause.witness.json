@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T23:47:58.945888+00:00",
-  "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+  "computedAt": "2026-12-23T07:38:02.935413+00:00",
+  "commitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
   "assertions": [
     {
       "name": "phi_V0_product_expansion_converged",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 132,
   "computation": "proton-residual-rootcause",
   "scriptFile": "proton_residual_rootcause.py",
-  "scriptHash": "cf92602743de",
-  "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+  "scriptHash": "e52d0a57f480",
+  "scriptCommitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

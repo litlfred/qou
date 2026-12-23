@@ -36,13 +36,15 @@ Bean `qou-8d6i`.  Owner cards 2026-12-11 (verbatim): *"Yes, derive κ_W then 3 a
 
     32 · N_even · E = 8 z A Σ N_even + z A Δ (4S(S+1) − 4T(T+1)).
 
-So the isospin-dependent part of the contact energy is `−(zA Δ / (8 N_even)) · 4T(T+1)/4`.  With
-`N_even = A²/4 + O(A)` the leading term is
+So the isospin-dependent part of the contact energy is `−(zA Δ / (8 N_even)) · 4T(T+1)/4`.  The
+spin–isospin shape has at most four rows, so `c(λ) ≥ A²/8 − O(A)` and `N_even ≤ 3A²/16 + O(A)`, with
+equality to leading order on the balanced shape of four rows of length `A/4`.  There the leading
+term is
 
-    E_T = −κ_W · T(T+1) / A,     κ_W = z Δ / 2,
+    E_T = −κ_W · T(T+1) / A,     κ_W = 2 z Δ / 3,
 
 and with the channel split `12 Δ = 16 (w_pn − w_like)`, `kappa_W_from_edge_weights` gives
-`24 κ_W = 16 z (w_pn − w_like)`: `κ_W = 8 (w_pn − w_like)` at `z = 12`.  Nothing is fitted.
+`36 κ_W = 32 z (w_pn − w_like)`: `κ_W = (32/3) (w_pn − w_like)` at `z = 12`.  Nothing is fitted.
 
 The SU(4) strength `Σ` enters only through the constant `zAΣ/4` (the contacts are all even), so under
 fixed contact counting the isospin shape is `T(T+1)` and not the Casimir `T(T+4)`.  That is a consequence
@@ -98,12 +100,12 @@ theorem contact_energy (A S2 T2 c sumS sumT sumST nEven z Sig Del E evenSumF4 : 
     linear_combination hp.dirac_spin - hp.dirac_iso
   linear_combination 4 * hContact + 4 * z * A * hEvenF4 + z * A * Del * hd
 
-/-- **κ_W from the edge weights.**  With `κ_W = zΔ/2` (cleared: `2κ_W = zΔ`) and the channel split
-`12Δ = 16(w_pn − w_like)`: `24 κ_W = 16 z (w_pn − w_like)`, i.e. `3κ_W = 2z(w_pn − w_like)`. -/
+/-- **κ_W from the edge weights.**  With `κ_W = 2zΔ/3` (cleared: `3κ_W = 2zΔ`) and the channel split
+`12Δ = 16(w_pn − w_like)`: `36 κ_W = 32 z (w_pn − w_like)`, i.e. `9κ_W = 8z(w_pn − w_like)`. -/
 theorem kappa_W_from_edge_weights (z Del kW wPn wLike : R)
-    (hk : 2 * kW = z * Del) (hsplit : 12 * Del = 16 * (wPn - wLike)) :
-    24 * kW = 16 * z * (wPn - wLike) := by
-  linear_combination 12 * hk + z * hsplit
+    (hk : 3 * kW = 2 * z * Del) (hsplit : 12 * Del = 16 * (wPn - wLike)) :
+    36 * kW = 32 * z * (wPn - wLike) := by
+  linear_combination 12 * hk + 2 * z * hsplit
 
 /-! ### Like pairs: what contact counting gives for the odd–even term
 

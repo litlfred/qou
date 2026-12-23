@@ -9,7 +9,7 @@ _P.set_compute_dps()
 import composite_beta_error_split_probe as P
 import codata_constants as CC
 from q_parameter import q_at
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
 summ = json.load(open(os.path.join(COMPD, "mass-table-comprehensive.witness.json")))["data"]["summary"]
@@ -54,4 +54,4 @@ out["best_with_corpus_amplitude"] = bc; out["SH5_ratio"] = mp.nstr(ratio, 4); ou
 out["a_kin_MeV"] = mp.nstr(a_kin, 8); out["kappa"] = mp.nstr(kap, 8)
 print(json.dumps(out, indent=1))
 atomic_write_json(os.path.join(HERE, "beta-asymmetry-shape.witness.json"),
-    dict(description="Diagnostic: shape of the beta Q error against asymmetry; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out))
+    q0_stamped(dict(description="Diagnostic: shape of the beta Q error against asymmetry; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out), "proton"))

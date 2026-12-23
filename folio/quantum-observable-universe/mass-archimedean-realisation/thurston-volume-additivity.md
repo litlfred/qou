@@ -1,8 +1,8 @@
 **Thurston volume additivity**
 
-Every hyperbolic knot complement admits an ideal triangulation by tetrahedra with vertices on the sphere at infinity. A single complex shape parameter $z_i$ determines each tetrahedron up to isometry.
+Let the complement of a hyperbolic knot be given an ideal triangulation by tetrahedra with vertices on the sphere at infinity, whose shapes $z_i$ solve the gluing and completeness equations; a single complex shape $z_i$ determines each straightened tetrahedron up to isometry. (Whether every cusped hyperbolic 3-manifold has a geometric ideal triangulation, one with every $\operatorname{Im} z_i > 0$, is open.)
 
-*The hyperbolic volume of the knot complement $S^3 \setminus \mathcal{K}$ is the sum of its tetrahedral volumes:*
+*The hyperbolic volume of the knot complement $S^3 \setminus \mathcal{K}$ is the signed sum of its tetrahedral volumes, a negatively oriented tetrahedron counting negatively:*
 
 $$
   V(\mathcal{K})
@@ -12,7 +12,7 @@ $$
 
 *where $D(z_i)$ is the Bloch-Wigner dilogarithm evaluated at the shape parameter. Flat tetrahedra ($z_i \in \mathbb{R}$) contribute zero volume.*
 
-The sum does not depend on the ideal triangulation chosen. More generally, for any representation $\rho\colon \pi_1(M) \to \mathrm{Isom}^+(\mathbb{H}^3)$ of a cusped orientable 3-manifold $M$, the volume of $\rho$ is well defined and equals the volume obtained by straightening any ideal triangulation of $M$ \cite[§2]{francaviglia2003}.
+Among such triangulations the signed sum does not depend on the one chosen \cite{neumann-zagier1985}. More generally, for any representation $\rho\colon \pi_1(M) \to \mathrm{Isom}^+(\mathbb{H}^3)$ of a cusped orientable 3-manifold $M$, the volume of $\rho$ is well defined and equals the volume obtained by straightening any ideal triangulation of $M$ \cite[§2]{francaviglia2003}.
 
 **Diagrams and torus knots**
 
