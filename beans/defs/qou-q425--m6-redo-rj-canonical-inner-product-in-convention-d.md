@@ -198,3 +198,5 @@ Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
 Checked, stays open: its work is not a site count the audits close (a detector to build, a table or block to fix, a result to redo in convention D, or an owner ruling). Residue counts now live on qou-wgta.
 
 - 2026-12-22 (lane 3): proved for every r in convention-free form (`QOU.SchurWeyl.RossoJonesForm.canonical_bilinear_form`) in PR #17688 (issue #17657, DR-2047). Close or narrow after the merge: the statement no longer uses the convention-C parameter if the merged block says so.
+
+- 2026-12-23 (lane 3): PR #17688 merged 2026-12-22T23:23Z (canonical_bilinear_form, every r). Left open: the per-module form for s not a multiple of r and the Adams-operation form were not checked against the merged block; qou-rxun (another thread) carries the general-r Lean.
