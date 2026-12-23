@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular/AverageModular.lean",
+  "verdicts": {
+    "avM21_modular": {
+      "hash": "fb626366933e",
+      "pullback": {
+        "result": "done",
+        "to": "T0",
+        "route": "jfac_mul, actT_mul in QCalculus/GaroufalidisWheelerSlash.lean, over any field",
+        "evidence": "The product laws of c*tau+d and of the action use only c*tau+d != 0. That gamma keeps the upper half-plane is Mathlib's UpperHalfPlane action.",
+        "checked": "lean"
+      },
+      "simpler": {
+        "result": "done",
+        "route": "use those two lemmas and jfac_ne_zero_and_actT_im_pos",
+        "evidence": "Five local claims were proved again in Mexp_modular; both proofs now share one copy.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

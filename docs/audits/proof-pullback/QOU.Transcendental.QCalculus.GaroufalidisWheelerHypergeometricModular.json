@@ -3,14 +3,19 @@
   "file": "QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular.lean",
   "verdicts": {
     "Mexp_modular": {
-      "hash": "d54155469168",
+      "hash": "148feb40baa6",
       "pullback": {
-        "result": "no",
-        "evidence": "The statement is about theta functions on the upper half plane, so analysis is its content."
+        "result": "done",
+        "to": "T0",
+        "route": "jfac_mul, actT_mul in QCalculus/GaroufalidisWheelerSlash.lean, over any field",
+        "evidence": "Same five local claims as avM21_modular. The rest is the weight 1 law of theta quotients, which is analytic by content.",
+        "checked": "lean"
       },
       "simpler": {
-        "result": "unsure",
-        "evidence": "About 40 lines prove the action and cocycle rules of SL(2,Z) by hand. Mathlib has these for the upper half plane, but whether its coercions make the proof shorter was not tried."
+        "result": "done",
+        "route": "use those two lemmas and jfac_ne_zero_and_actT_im_pos",
+        "evidence": "The induction over the generators S and T is unchanged; only the action laws moved.",
+        "checked": "lean"
       },
       "reviewer": "agent:strangler-thread-2026-12-23",
       "reviewed_at": "2026-12-23"

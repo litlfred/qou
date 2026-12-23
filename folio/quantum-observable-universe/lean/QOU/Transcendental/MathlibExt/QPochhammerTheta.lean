@@ -158,13 +158,16 @@ theorem jacobiTheta_mul_q {t q : ℂ} (ht : t ≠ 0) (hq0 : q ≠ 0) (hq : ‖q�
   rw [← mul_assoc, inv_mul_cancel₀ hq0, one_mul] at h
   rw [eq_div_iff (mul_ne_zero hq0 ht), h]; ring
 
-/-- `θ(1; q) = 0`: the terms `k` and `−k−1` cancel. -/
+/-- **Reflection**: `θ(t⁻¹; q) = −t θ(t; q)`, from `k ↦ −k − 1`. -/
+theorem jacobiTheta_inv {t : ℂ} (ht : t ≠ 0) (q : ℂ) :
+    jacobiTheta t⁻¹ q = -t * jacobiTheta t q := by
+  rw [jacobiTheta, jacobiTheta, ← negSubOne.tsum_eq, ← tsum_mul_left]
+  exact tsum_congr fun k => jacobiThetaTermField_negSubOne ht.isUnit q k
+
+/-- `θ(1; q) = 0`: the reflection at `t = 1`. -/
 theorem jacobiTheta_one (q : ℂ) : jacobiTheta 1 q = 0 := by
-  have h : ∑' k, jacobiThetaTerm 1 q (negSubOne k) = ∑' k, -jacobiThetaTerm 1 q k := by
-    congr 1; funext k
-    simpa [jacobiThetaTerm, jacobiThetaTermField] using jacobiThetaTermField_negSubOne q k
-  rw [negSubOne.tsum_eq, tsum_neg] at h
-  unfold jacobiTheta
+  have h := jacobiTheta_inv one_ne_zero q
+  rw [inv_one] at h
   linear_combination h / 2
 
 /-- **The Jacobi triple product** (product side of Garoufalidis–Wheeler (46)), as a
