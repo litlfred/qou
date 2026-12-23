@@ -49,10 +49,10 @@ the derived category; the named hypothesis is meaningful only for the intended i
 §7c: the base ring is a field `k`, as in the source (`k`-algebras, `dim_k Fₙ A < ∞`); `A` is an
 arbitrary (noncommutative) ring, and the filtration is indexed by `ℤ` as in the source.
 
-**Proved case.** For an algebra that is finitely generated as a module over a field, or over a finite product of fields,
-part 1 is a theorem, with the dual of the Rees algebra over `R[t]` in degree `-1` in place of the balanced complex. The
-specialisation to `t = 1`, the shift and the rigidifying isomorphisms are proved over every commutative ring, for
-filtrations with projective quotients: `QOU.QuantumObservableUniverses.rees_rigid_dual`
+**Proved case.** For an algebra that is finitely generated as a module over a field, or over a commutative ring of finite
+global dimension, part 1 is a theorem, with the dual of the Rees algebra over `R[t]` in degree `-1` in place of the
+balanced complex. The specialisation to `t = 1`, the shift and the rigidifying isomorphisms are proved over every
+commutative ring, for filtrations with projective quotients: `QOU.QuantumObservableUniverses.rees_rigid_dual`
 (`MathlibExt/RigidDual/ReesDual.lean`, `MathlibExt/RigidDual/LineRigid.lean`).
 
 The cited result is the named hypothesis `YekutieliZhangThm62`; no axiom, no `sorry`.

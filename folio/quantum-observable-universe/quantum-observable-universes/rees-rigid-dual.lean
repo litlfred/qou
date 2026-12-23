@@ -28,8 +28,8 @@ filtration `Φ` is exhaustive with projective quotients `F n / F (n - 1)`.
    associated graded algebra at `0`, with both actions and the rigidifying isomorphisms.
 3. Over `R`, `Extⁱ` over the enveloping algebra from the Rees algebra to `Omega ⊗ Omega` is `Omega` for `i = 1`, linearly
    for the inner action, and zero for `i ≠ 1`; and `Extⁱ (M, Omega) = 0` for `i ≥ 2` and `M` projective over `R`.
-4. If `R` is semisimple, `Omega` in degree `-1` is a rigid dualizing complex of the Rees algebra over `R`, and the duals
-   of `A` and of the associated graded algebra in degree `0` are rigid dualizing complexes. -/
+4. If `R` has finite global dimension, `Omega` in degree `-1` is a rigid dualizing complex of the Rees algebra over `R`,
+   and the duals of `A` and of the associated graded algebra in degree `0` are rigid dualizing complexes. -/
 theorem rees_rigid_dual (R A : Type u) [CommRing R] [Ring A] [Algebra R A] [Module.Finite R A]
     (Φ : RingFiltration R A) (h : Φ.IsSplit) [HasExt.{w} (ModuleCat.{u} (Φ.Rees ⊗[R] Φ.Reesᵐᵒᵖ))]
     [HasExt.{w₁} (ModuleCat.{u} Φ.Rees)] [HasExt.{w₂} (ModuleCat.{u} Φ.Reesᵐᵒᵖ)] :
@@ -52,7 +52,7 @@ theorem rees_rigid_dual (R A : Type u) [CommRing R] [Ring A] [Algebra R A] [Modu
       ∀ (M : Type u) [AddCommGroup M] [Module R M] [Module R[X] M] [IsScalarTower R R[X] M] [Module Φ.Rees M]
         [IsScalarTower R[X] Φ.Rees M] [Module.Projective R M] (i : ℕ)
         (x : Ext (ModuleCat.of Φ.Rees M) (ModuleCat.of Φ.Rees (Omega R[X] Φ.Rees)) (i + 2)), x = 0) ∧
-    (IsSemisimpleRing R → IsRigidDualizing R Φ.Rees (Omega R[X] Φ.Rees) 1 ∧
+    ((∃ n, ∀ Y : ModuleCat.{u} R, HasProjectiveDimensionLT Y n) → IsRigidDualizing R Φ.Rees (Omega R[X] Φ.Rees) 1 ∧
       (∀ [HasExt.{w} (ModuleCat.{u} (A ⊗[R] Aᵐᵒᵖ))] [HasExt.{w₁} (ModuleCat.{u} A)] [HasExt.{w₂} (ModuleCat.{u} Aᵐᵒᵖ)],
         IsRigidDualizing R A (Omega R A) 0) ∧
       ∀ [HasExt.{w} (ModuleCat.{u} (Φ.Gr ⊗[R] Φ.Grᵐᵒᵖ))] [HasExt.{w₁} (ModuleCat.{u} Φ.Gr)]
@@ -65,8 +65,8 @@ theorem rees_rigid_dual (R A : Type u) [CommRing R] [Ring A] [Algebra R A] [Modu
     ⟨RingFiltration.exists_eq_of_evalAt_eq_zero u, ?_⟩⟩, Φ.grMk_surjective, Φ.grMk_eq_zero_iff_X,
     ⟨Φ.grEquiv, fun n a => Φ.grEquiv_lof n _⟩, gf, gp⟩,
     ⟨RingFiltration.exists_isDualFibre_unit h, hβ⟩, ⟨h0, h2, hθ, fun M _ _ _ _ _ _ _ i x =>
-      ext_omega_eq_zero_line (R := R) M i x⟩, fun _ => ⟨line_isRigidDualizing, fun {_ _ _} => omega_isRigidDualizing,
-        fun {_ _ _} => omega_isRigidDualizing⟩⟩
+      ext_omega_eq_zero_line (R := R) M i x⟩, fun hR => ⟨line_isRigidDualizing hR, fun {_ _ _} =>
+        omega_isRigidDualizing_of_dimension hR, fun {_ _ _} => omega_isRigidDualizing_of_dimension hR⟩⟩
   rintro ⟨y, rfl⟩
   rw [RingFiltration.evalAt_smul, eval_sub, eval_X, eval_C, sub_self, zero_smul]
 

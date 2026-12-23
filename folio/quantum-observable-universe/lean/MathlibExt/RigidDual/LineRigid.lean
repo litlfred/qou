@@ -1,13 +1,13 @@
-import MathlibExt.QuantumKoszul.RigidComplex
+import MathlibExt.RigidDual.FiniteDimension
 import MathlibExt.RigidDual.GroundRing
 import MathlibExt.RigidDual.LineCover
 
 /-!
 # The dual over a line is a rigid dualizing complex over the ground ring
 
-`L` is an algebra over `R[t]`, finite and projective as a module, where `R` is a semisimple commutative ring, for
-example a field. The dual `Omega R[t] L` over `R[t]`, placed in degree `-1`, is a rigid dualizing complex of the
-`R`-algebra `L` (`line_isRigidDualizing`). The shift comes from the line: `R[t]` has dimension one over `R`.
+`L` is an algebra over `R[t]`, finite and projective as a module, where `R` is a commutative ring of finite global
+dimension, for example a field or the integers. The dual `Omega R[t] L` over `R[t]`, placed in degree `-1`, is a rigid
+dualizing complex of the `R`-algebra `L` (`line_isRigidDualizing`). The shift comes from the line.
 -/
 
 set_option autoImplicit false
@@ -24,22 +24,31 @@ attribute [local instance] groundModule ground_tower_left ground_tower_right
 
 variable {R L : Type u} [CommRing R] [Ring L] [Algebra R[X] L]
 
-/-- The injective dimension of the dual over a line. -/
-theorem line_injectiveDimension [IsSemisimpleRing R] [Module.Projective R[X] L] :
-    HasInjectiveDimensionLT (ModuleCat.of L (Omega R[X] L)) 2 := by
-  letI := HasExt.standard (ModuleCat.{u} L)
-  refine HasInjectiveDimensionLT.mk (X := ModuleCat.of L (Omega R[X] L)) (n := 2) fun i hi Y e => ?_
-  obtain ⟨i, rfl⟩ : ∃ j, i = j + 2 := ⟨i - 2, by omega⟩
-  letI : Module R[X] Y := Module.compHom Y (algebraMap R[X] L)
-  letI : Module R Y := Module.compHom Y (algebraMap R R[X])
-  haveI : IsScalarTower R[X] L Y := ⟨fun r b m => by
-    rw [Algebra.smul_def, mul_smul]; rfl⟩
-  haveI : IsScalarTower R R[X] Y := ⟨fun r b m => by
-    rw [Algebra.smul_def, mul_smul]; rfl⟩
-  haveI : Module.Projective R Y := Module.projective_of_isSemisimpleRing R Y
-  exact ext_omega_eq_zero_line (R := R) Y i e
-
 variable [Algebra R L] [IsScalarTower R R[X] L]
+
+/-- A module that is projective over `R[t]` is projective over `R`. -/
+theorem projective_ground [Module.Projective R[X] L] : Module.Projective R L := by
+  obtain ⟨s, hs⟩ := Module.projective_def'.1 (inferInstanceAs (Module.Projective R[X] L))
+  haveI : Module.Projective R (L →₀ R[X]) := finsupp_projective L
+  exact Module.Projective.of_split (s.restrictScalars R)
+    ((Finsupp.linearCombination R[X] (id : L → L)).restrictScalars R) (LinearMap.ext fun x => LinearMap.congr_fun hs x)
+
+/-- The dual over a line has finite injective dimension over a ring of finite global dimension. -/
+theorem line_injectiveDimension [Module.Projective R[X] L]
+    (hR : ∃ n, ∀ Y : ModuleCat.{u} R, HasProjectiveDimensionLT Y n) :
+    ∃ n, HasInjectiveDimensionLT (ModuleCat.of L (Omega R[X] L)) n := by
+  haveI : Module.Projective R L := projective_ground
+  letI := HasExt.standard (ModuleCat.{u} L)
+  refine injectiveDimension_of_groundDimension (R := R) _ 1 (fun M _ _ _ _ _ i x => ?_) hR
+  letI : Module R[X] M := Module.compHom M (algebraMap R[X] L)
+  haveI : IsScalarTower R[X] L M := ⟨fun r b m => by
+    rw [Algebra.smul_def, mul_smul]; rfl⟩
+  haveI : IsScalarTower R R[X] M := ⟨fun r p m => by
+    change algebraMap R[X] L (r • p) • m = r • algebraMap R[X] L p • m
+    rw [← smul_assoc]
+    congr 1
+    rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, smul_assoc]⟩
+  exact ext_omega_eq_zero_line (R := R) M i x
 
 /-- Rigidity over the ground ring, in terms of the inner action `innerMap`. -/
 theorem exists_groundRigid_inner {R P L : Type u} [CommRing R] [CommRing P] [Algebra R P] [Ring L] [Algebra P L]
@@ -64,22 +73,16 @@ theorem exists_groundRigid_inner {R P L : Type u} [CommRing R] [CommRing P] [Alg
   | add z z' h h' => exact (map_add ρ _ _).trans ((congrArg₂ (· + ·) h h').trans (map_add (innerMap _ x y) _ _).symm)
   | tmul f g => exact hρ f g
 
-/-- **The dual over a line, in degree `-1`, is a rigid dualizing complex over the ground ring.** -/
-theorem line_isRigidDualizing [IsSemisimpleRing R] [Module.Finite R[X] L] [Module.Projective R[X] L]
-    [HasExt.{w} (ModuleCat.{u} (L ⊗[R] Lᵐᵒᵖ))] [HasExt.{w₁} (ModuleCat.{u} L)] [HasExt.{w₂} (ModuleCat.{u} Lᵐᵒᵖ)] :
-    IsRigidDualizing R L (Omega R[X] L) 1 := by
-  haveI : Module.Finite R[X] Lᵐᵒᵖ := Module.Finite.equiv (opLinearEquiv R[X] (M := L))
+/-- **The dual over a line, in degree `-1`, is a rigid dualizing complex over the ground ring**, if that ring has finite
+global dimension. -/
+theorem line_isRigidDualizing (hR : ∃ n, ∀ Y : ModuleCat.{u} R, HasProjectiveDimensionLT Y n) [Module.Finite R[X] L]
+    [Module.Projective R[X] L] [HasExt.{w} (ModuleCat.{u} (L ⊗[R] Lᵐᵒᵖ))] [HasExt.{w₁} (ModuleCat.{u} L)]
+    [HasExt.{w₂} (ModuleCat.{u} Lᵐᵒᵖ)] : IsRigidDualizing R L (Omega R[X] L) 1 := by
   haveI : Module.Projective R[X] Lᵐᵒᵖ := Module.Projective.of_equiv (opLinearEquiv R[X] (M := L))
-  haveI : Module.Finite R[X] (Omega R[X] L) := inferInstanceAs (Module.Finite R[X] (Module.Dual R[X] L))
-  haveI : Module.Projective R[X] (Omega R[X] L) := inferInstanceAs (Module.Projective R[X] (Module.Dual R[X] L))
-  have iso : ModuleCat.of Lᵐᵒᵖ (Omega R[X] Lᵐᵒᵖ) ≅ ModuleCat.of Lᵐᵒᵖ (Omega R[X] L) := (omegaOp R[X] L).toModuleIso
-  have hl : HasInjectiveDimensionLT (ModuleCat.of L (Omega R[X] L)) 2 := line_injectiveDimension
-  haveI : HasInjectiveDimensionLT (ModuleCat.of Lᵐᵒᵖ (Omega R[X] Lᵐᵒᵖ)) 2 := line_injectiveDimension
-  have hr : HasInjectiveDimensionLT (ModuleCat.of Lᵐᵒᵖ (Omega R[X] L)) 2 := hasInjectiveDimensionLT_of_iso iso 2
   obtain ⟨h0, h2, θ, hθ⟩ := exists_groundRigid_inner (L := L) (isDiagonal_line R)
   exact
-  { injective_left := ⟨2, hl⟩
-    injective_right := ⟨2, hr⟩
+  { injective_left := line_injectiveDimension hR
+    injective_right := injectiveDimension_of_iso (omegaOp R[X] L).toModuleIso (line_injectiveDimension (L := Lᵐᵒᵖ) hR)
     rigid_vanish := fun i hi x => by
       obtain _ | _ | i := i
       · obtain ⟨φ, rfl⟩ := (Ext.mk₀_bijective _ _).2 x
@@ -88,21 +91,9 @@ theorem line_isRigidDualizing [IsSemisimpleRing R] [Module.Finite R[X] L] [Modul
       · exact h2 i x
     rigid := ⟨θ.symm, fun z x y => by
       rw [AddEquiv.symm_apply_eq, hθ, AddEquiv.apply_symm_apply]⟩
-    dual_left_vanish := fun i x => ext_omega_eq_zero (R := R[X]) i (Omega R[X] L) x
+    dual_left_vanish := omega_dual_left_vanish
     dual_left := omega_isDualizing.balanced
-    dual_right_vanish := fun i x => by
-      let v := ModuleCat.ofHom (omegaOp R[X] L).symm.toLinearMap
-      let u := ModuleCat.ofHom (omegaOp R[X] L).toLinearMap
-      have h : x.comp (Ext.mk₀ v) (add_zero _) = 0 := ext_omega_eq_zero (R := R[X]) i (Omega R[X] L) _
-      have h2 := congrArg (fun y => y.comp (Ext.mk₀ u) (add_zero _)) h
-      have hvu : v ≫ u = 𝟙 _ := ModuleCat.hom_ext (LinearMap.ext (omegaOp R[X] L).apply_symm_apply)
-      simp only [Ext.zero_comp] at h2
-      rwa [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, hvu, Ext.comp_mk₀_id] at h2
-    dual_right := fun f => by
-      obtain ⟨c, hc, hu⟩ := (omega_isDualizing (R := R[X]) (A := Lᵐᵒᵖ)).balanced
-        ((omegaOp R[X] L).symm.toLinearMap ∘ₗ f ∘ₗ (omegaOp R[X] L).toLinearMap)
-      refine ⟨c.unop, fun m => ?_, fun x hx => ?_⟩
-      · exact congrArg (omegaOp R[X] L) (hc ((omegaOp R[X] L).symm m))
-      · exact congrArg unop (hu (op x) fun m => congrArg (omegaOp R[X] L).symm (hx (omegaOp R[X] L m))) }
+    dual_right_vanish := omega_dual_right_vanish
+    dual_right := omega_dual_right }
 
 end MathlibExt.RigidDual
