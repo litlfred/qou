@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2068",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Add the corrected Theorem 5.7 of the Foth–Leitner edition, with its proof and a note on what it does not say, and merge when the checks pass",
+  "decides": "Add the corrected Theorem 5.7 of the Foth–Leitner edition, with its proof and a note on what it does not say, and merge when the checks pass",
+  "statement": "Add the corrected Theorem 5.7 of the Foth–Leitner edition, with its proof and a note on what it does not say, and merge when the checks pass.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1834",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1834",
+      "quote": "Add it, merge when checks pass"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2jDALuASkVoLvW22GKXbuf"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-23",
+      "transition": "backfill",
+      "by": "agent:ledger-keeper",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1834"
+    }
+  ],
+  "summary": "Add the corrected Theorem 5.7 of the Foth–Leitner edition, with its proof and a note on what it does not say, and merge when the checks pass",
+  "createdAt": "2026-12-23",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1834",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
