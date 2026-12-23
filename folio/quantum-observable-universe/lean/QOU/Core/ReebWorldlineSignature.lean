@@ -1,8 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -37,14 +36,14 @@ leaves `reeb` an arbitrary endomorphism). Even then the cone speed would be the 
 `√(-τ(X²)/τ(Y²))`, not the weight ratio `c_q = q⁻¹/ℏ_q` alone, and the einbein mass `m` remains a
 separate input.
 
-Ground ring: an ordered field `K` (the signature statements need an order; no square roots).
+Ground ring: an ordered commutative ring `K` (the signature statements need an order; no square roots).
 -/
 
 namespace QOU.Core.ReebWorldlineSignature
 
 open Matrix BigOperators
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {n : Type*} [Fintype n]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
