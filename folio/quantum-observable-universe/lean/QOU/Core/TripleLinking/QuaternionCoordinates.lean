@@ -31,9 +31,7 @@ lemma vol3_quatI (u v w : Fin 3 → R) : vol3 (quatI u) (quatI v) (quatI w) = u 
   simp [quatI, crossProduct, dotProduct, Fin.sum_univ_three]; ring
 
 lemma quatI_rot (x : Fin 4 → R) (v : Fin 3 → R) : quatI (-rot x v) = quatF x * quatI v * star (quatF x) := by
-  ext <;> simp only [quatI, quatF, rot, Pi.neg_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
-    Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul, Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star, Quaternion.imK_star]
-    <;> ring
+  ext <;> simp [quatI, quatF, rot] <;> ring
 
 /-- The determinant of `f, f a, f b, f c` for imaginary `a, b, c`. -/
 lemma vol3_eq_detF {f a b c : ℍ[R]} (h : f.re ^ 2 + f.imI ^ 2 + f.imJ ^ 2 + f.imK ^ 2 = 1) (ha : IsIm a) (hb : IsIm b) (hc : IsIm c) :

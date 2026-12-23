@@ -19,6 +19,6 @@ open scoped Quaternion
 namespace QOU.TripleLinking
 
 /-- The square root of a unit quaternion. -/
-noncomputable def sqrtQ (q : ℍ[ℝ]) : ℍ[ℝ] := nrmQ (1 + q)
+noncomputable def uRoot (q : ℍ[ℝ]) : ℍ[ℝ] := nrmQ (1 + q)
 
 end QOU.TripleLinking
