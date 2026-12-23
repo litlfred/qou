@@ -35,7 +35,6 @@ namespace QOU.SchurWeyl.KnottedClosureDetection
 
 open PLDiagram QOU.SchurWeyl.GenericParameter QOU.SchurWeyl.JonesPolynomialClosure HeckeInclusion
 open QOU.Mathlib QOU.SchurWeyl.JonesMarkovTrace QOU.SchurWeyl.MarkovWeights
-open Matrix (trace_add trace_smul trace_one)
 open QOU.Torsion.MassTraceMarkov (signedLength)
 open QOU.BraidsAndKnots.KnotClosureDetection (coefA coefB pw pow_pw det_eq)
 
@@ -228,13 +227,12 @@ theorem exists_component_ne_zero {R : Type*} [CommRing R] [IsDomain R] [CharZero
   let ρ := SeminormalRep.seminormalRepOf (q : R) (↑q⁻¹ : R) (Units.mul_inv q) hq m ν.2
   let χ : Hecke R (q : R) (↑q⁻¹ : R) m →ₗ[R] R :=
     { toFun := fun x => (ρ x).trace
-      map_add' := fun x y => by rw [map_add, trace_add]
-      map_smul' := fun r x => by rw [map_smul, trace_smul]; rfl }
+      map_add' := fun x y => by simp
+      map_smul' := fun r x => by simp }
   haveI : Nonempty (StandardYoungTableau ν.1) := inferInstance
   have h1 : χ 1 ≠ 0 := by
     show (ρ 1).trace ≠ 0
-    rw [map_one, trace_one]
-    exact Nat.cast_ne_zero.2 Fintype.card_ne_zero
+    simp
   obtain ⟨c, hc⟩ := exists_runWord_ne_zero hqi ha m χ h1
   exact ⟨c, mul_ne_zero hu.ne_zero hc⟩
 
