@@ -319,6 +319,41 @@
    "pr": "#11438",
    "reason": "Springer correspondence for GL_n: nilpotent orbits over an algebraically closed field k and representations over an algebraically closed char-0 field C (IsAlgClosed)."
   },
+  "HeckeTemperleyLieb/HyperplaneCount.lean": {
+   "field-class": 1,
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "The statement counts hyperplanes over a field with q elements: theta*(q-1)+1 = q^(dim W - dim A). Over the ring Z/4 it fails: (Z/4)^2 has 3 maximal submodules, not (16-1)/(4-1) = 5."
+  },
+  "HeckeTemperleyLieb/NilpotentJordanType.lean": {
+   "field-class": 2,
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "Existence and uniqueness of the Jordan form. False over a ring: on Z^2 the nilpotents e2 -> e1 and e2 -> 2 e1 have the same ranks and are not conjugate."
+  },
+  "HeckeTemperleyLieb/SpechtSignCharacterisation.lean": {
+   "field-class": 1,
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "Characteristic 0 field: the proof and the statement need complete reducibility. Over Z, or in characteristic p <= n, a representation with the dimension and sign vectors of a Specht module need not be isomorphic to it (for example the dual lattice)."
+  },
+  "HeckeTemperleyLieb/SpringerCorrespondenceProof.lean": {
+   "field-class": 6,
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "Springer's theorem for GL_n: unipotents over an algebraically closed field k, representations over an algebraically closed field of characteristic 0, point counts over finite fields; the source's setting (as SpringerCorrespondenceGLn.lean)."
+  },
+  "HeckeTemperleyLieb/SpringerDataExists.lean": {
+   "field-class": 3,
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "An instance of SpringerData, whose fields are an algebraically closed k and an algebraically closed C of characteristic 0 (as SpringerCorrespondenceGLn.lean)."
+  },
+  "HeckeTemperleyLieb/StrictFlagCount.lean": {
+   "field-class": 2,
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "Jordan types by the dimensions of N^j W, and flag counts over F_q. Over a ring the images N^j W need not be free: on Z/4 the nilpotent 2 is non-zero and its image is not free, so no Young diagram records it."
+  },
+  "HeckeTemperleyLieb/StrictFlagDominance.lean": {
+   "field-class": 2,
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "Which flags a nilpotent of given Jordan type admits; the type is given by dimensions, and over Z/4 the nilpotent 2 on a free module of rank 1 has none (see NilpotentJordanType)."
+  },
   "HeckeTemperleyLieb/TLBraidedModular.lean": {
    "field-class": 1,
    "pr": "#11601",

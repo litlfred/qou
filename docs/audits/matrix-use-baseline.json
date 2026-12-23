@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 27813,
+  "type": 27767,
   "literal": 1866
  },
  "files": {
@@ -830,9 +830,6 @@
   },
   "lean/HeckeTemperleyLieb/SpechtIrreducible.lean": {
    "type": 5
-  },
-  "lean/HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
-   "type": 29
   },
   "lean/HeckeTemperleyLieb/SymmetricCoxeter.lean": {
    "type": 2
@@ -3139,9 +3136,6 @@
   "lean/QOU/Transcendental/FluidDynamics/BeltramiSteadyEuler.lean": {
    "type": 6,
    "literal": 3
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3.lean": {
-   "type": 1
   },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/AdjugateJacInvFun.lean": {
    "type": 5
