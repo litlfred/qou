@@ -25,7 +25,7 @@ Corpus results used and not repeated: the site-sum limit (`prop:fcc-site-sum-bal
 `QOU/Nuclear/UniformSphereVersusSites.lean`.
 
 * **Defect in the Lean statement.** The class `UniformSphereFccCharge` has no instance over any integral domain of characteristic zero, because its law is also asked at A = 0, where the radius is zero. `UniformSphereFccCharge.he3` was therefore vacuous there. Asking the law only for A ≥ 1 repairs this.
-* **The repaired premises make no claim about the model.** They can be met by defining the energy by the law, wherever the cell radius and cube roots exist. The energy must be a parameter.
+* **The repaired premises make no claim about the model.** They can be met by defining the energy by the law, wherever the cell radius, the cube roots and their inverses exist. The energy must be a parameter.
 * **Refuted for charge on packed sites, for A ≤ 10.** For at least two protons the sphere energy is strictly larger than that of any placement on sites at least one spacing apart, with any pair potential at most `1/r`. This includes the smeared potential of section 1.
 * **The bound is sharp.** From A = 11 on, two point charges on neighbouring sites exceed the sphere.
 

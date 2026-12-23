@@ -50,21 +50,17 @@ structure SphereLaw {K : Type*} [CommRing K] (κ ℓ r0 s : K) (R : ℕ → K) (
   radius_cube : ∀ A : ℕ, 1 ≤ A → R A ^ 3 = r0 ^ 3 * A
   coulomb_eq : ∀ Z A : ℕ, 1 ≤ A → 5 * (E Z A * R A) = 3 * ((Z : K) * ((Z : K) - 1))
 
-/-- Wherever the cell radius and the cube roots exist, some energy satisfies the repaired premises. -/
-theorem repaired_inhabited {K : Type*} [Field K] [CharZero K] (κ ℓ r0 s : K) (root : ℕ → K)
-    (hs : s * s = 2) (hcell : κ * r0 ^ 3 * s = ℓ ^ 3) (hr0 : r0 ≠ 0)
-    (hroot : ∀ A : ℕ, root A ^ 3 = A) :
+/-- Wherever the cell radius, the cube roots and the inverses `u A` of `5·r0·A^{1/3}` exist, some energy
+satisfies the repaired premises. -/
+theorem repaired_inhabited {K : Type*} [CommRing K] (κ ℓ r0 s : K) (root u : ℕ → K)
+    (hs : s * s = 2) (hcell : κ * r0 ^ 3 * s = ℓ ^ 3) (hroot : ∀ A : ℕ, root A ^ 3 = A)
+    (hu : ∀ A : ℕ, 1 ≤ A → 5 * (r0 * root A) * u A = 1) :
     ∃ E : ℕ → ℕ → K, SphereLaw κ ℓ r0 s (fun A => r0 * root A) E := by
-  refine ⟨fun Z A => 3 * ((Z : K) * (Z - 1)) / (5 * (r0 * root A)), hs, hcell, ?_, ?_⟩
+  refine ⟨fun Z A => 3 * ((Z : K) * (Z - 1)) * u A, hs, hcell, ?_, ?_⟩
   · intro A _
     rw [mul_pow, hroot]
   · intro Z A hA
-    have hA0 : root A ≠ 0 := by
-      intro h
-      have := hroot A
-      rw [h, zero_pow three_ne_zero] at this
-      exact absurd this.symm (Nat.cast_ne_zero.mpr (by omega))
-    field_simp
+    linear_combination (3 * ((Z : K) * (Z - 1))) * hu A hA
 
 end Carrier
 
