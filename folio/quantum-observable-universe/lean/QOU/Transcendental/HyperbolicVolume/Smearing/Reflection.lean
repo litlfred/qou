@@ -36,7 +36,7 @@ theorem exists_smulH_conjH (q : Fin 3 → H3) :
     ∃ g : SL2, ∀ j, smulH g (conjH (q j)) = q j := by
   -- a Hermitian matrix orthogonal to the three points
   obtain ⟨n, hn, hk⟩ := exists_lin_kill (Y := Fin.cons 0 (liftH ∘ q))
-    (det4.map_coord_zero (0 : Fin 4) rfl)
+    (det4_eq_zero_of_zero _ 0 rfl)
   have hq : ∀ j, n 0 * (‖(q j).z‖ ^ 2 + (q j).t ^ 2) + n 1 * (q j).z.re + n 2 * (q j).z.im + n 3 = 0 :=
     fun j => by simpa [lin, liftH] using hk j.succ
   set a := 2 * n 3 with ha

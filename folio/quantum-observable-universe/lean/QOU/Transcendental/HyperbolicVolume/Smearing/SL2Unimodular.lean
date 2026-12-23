@@ -19,6 +19,7 @@ open MeasureTheory Measure
 /-- **`SL₂(ℂ)` is unimodular.** -/
 theorem isMulRightInvariant_SL2 (μ : MeasureTheory.Measure SL2) [IsHaarMeasure μ] [InnerRegular μ] :
     μ.IsMulRightInvariant :=
-  MathlibExt.Smearing.isMulRightInvariant_of_forall_hom (fun χ g => map_SL2_eq_one χ g) μ
+  MathlibExt.Smearing.isMulRightInvariant_of_forall_hom (fun χ g => map_SLtwo_eq_one (Units.mk0 2 two_ne_zero)
+    (isUnit_iff_ne_zero.2 (by norm_num)) χ g) μ
 
 end QOU.HyperbolicVolume

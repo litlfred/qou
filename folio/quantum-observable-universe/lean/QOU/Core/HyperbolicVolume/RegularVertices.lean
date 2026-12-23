@@ -56,50 +56,10 @@ theorem normSq_of_sq_eq : normSq w = 1 := by
 theorem normSq_sub_one_of_sq_eq : normSq (w - 1) = 1 := by
   rw [← hw, map_pow, normSq_of_sq_eq hw, one_pow]
 
-theorem det4_regE_ne_zero : det4 (regE w) ≠ 0 := by
-  have hli : LinearIndependent ℝ (regE w) := by
-    refine Fintype.linearIndependent_iff.2 fun c hc => ?_
-    rw [Fin.sum_univ_four] at hc
-    have e0 : regE w 0 = (0, 0, 1) := by simp [regE, regV]
-    have e1 : regE w 1 = (1, 1, 1) := by simp [regE, regV]
-    have e2 : regE w 2 = (1, -w, 1) := by simp [regE, regV, normSq_of_sq_eq hw]
-    have e3 : regE w 3 = (1, w - 1, 1) := by simp [regE, regV, normSq_sub_one_of_sq_eq hw]
-    rw [e0, e1, e2, e3] at hc
-    have h0 := congrArg (fun X : ℝ × ℂ × ℝ => X.1) hc
-    have h1 := congrArg (fun X : ℝ × ℂ × ℝ => X.2.1.re) hc
-    have h2 := congrArg (fun X : ℝ × ℂ × ℝ => X.2.1.im) hc
-    have h3 := congrArg (fun X : ℝ × ℂ × ℝ => X.2.2) hc
-    simp at h0 h1 h2 h3
-    have h4 : (c 3 - c 2) * w.im = 0 := by linear_combination h2
-    have h5 := (mul_eq_zero.1 h4).resolve_right (im_ne_zero_of_sq_eq hw)
-    have h6 : c 3 = c 2 := sub_eq_zero.1 h5
-    rw [h6] at h0 h1 h3
-    have h7 : c 1 = c 2 := by linear_combination h1
-    have h8 : c 2 = 0 := by linarith
-    intro i
-    fin_cases i
-    · show c 0 = 0; linarith
-    · exact h7.trans h8
-    · exact h8
-    · exact h6.trans h8
-  exact (isUnit_det4_iff.2 ⟨hli, hli.span_eq_top_of_card_eq_finrank (by simp [finrank_V])⟩).ne_zero
-
-omit hw in
-theorem regV_one_sub (i : Fin 4) : regV (1 - w) i = regV w (Equiv.swap 2 3 i) := by
-  fin_cases i
-  · rfl
-  · rfl
-  · show -(1 - w) = w - 1; ring
-  · show 1 - w - 1 = -w; ring
-
-/-- One of the two sixth roots of unity gives a positively oriented tetrahedron. -/
-theorem exists_det4_regE_pos : ∃ w : ℂ, w ^ 2 = w - 1 ∧ 0 < det4 (regE w) := by
-  rcases lt_or_gt_of_ne (det4_regE_ne_zero hw) with h | h
-  · refine ⟨1 - w, by linear_combination hw, ?_⟩
-    have e : regE (1 - w) = regE w ∘ Equiv.swap 2 3 := funext fun i => by
-      simp only [regE, Function.comp_apply, regV_one_sub]
-    rw [e, det4.map_perm, Equiv.Perm.sign_swap (by decide)]
-    simpa using h
-  · exact ⟨w, hw, h⟩
+/-- **The orientation of the regular ideal tetrahedron.** -/
+theorem det4_regE : det4 (regE w) = 3 * w.im := by
+  have h2 : normSq (-w) = 1 := by rw [normSq_neg, normSq_of_sq_eq hw]
+  simp [det4, d4, regE, regV, h2, normSq_sub_one_of_sq_eq hw]
+  ring
 
 end QOU.HyperbolicVolume

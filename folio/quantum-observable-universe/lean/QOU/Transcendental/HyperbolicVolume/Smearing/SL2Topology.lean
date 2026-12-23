@@ -20,14 +20,14 @@ namespace QOU.HyperbolicVolume
 
 open Topology
 
-instance : TopologicalSpace SL2 := .induced entries inferInstance
+instance : TopologicalSpace SL2 := .induced (entries (R := ℂ)) inferInstance
 
 instance : MeasurableSpace SL2 := borel SL2
 
 instance : BorelSpace SL2 := ⟨rfl⟩
 
 /-- **`SL₂(ℂ)` is a closed subset of `ℂ⁴`.** -/
-theorem isClosed_range_entries : IsClosed (Set.range entries) := by
+theorem isClosed_range_entries : IsClosed (Set.range (entries (R := ℂ))) := by
   rw [range_entries]
   exact isClosed_eq (by fun_prop) continuous_const
 
@@ -42,7 +42,7 @@ instance : T2Space SL2 := (IsEmbedding.mk ⟨rfl⟩ entries_injective).t2Space
 instance : IsTopologicalGroup SL2 where
   continuous_mul := by
     refine continuous_induced_rng.2 ?_
-    have h0 : Continuous entries := continuous_induced_dom
+    have h0 : Continuous (entries (R := ℂ)) := continuous_induced_dom
     have h1 : Continuous fun x : (ℂ × ℂ × ℂ × ℂ) × (ℂ × ℂ × ℂ × ℂ) =>
         (x.1.1 * x.2.1 + x.1.2.1 * x.2.2.2.1, x.1.1 * x.2.2.1 + x.1.2.1 * x.2.2.2.2,
           x.1.2.2.1 * x.2.1 + x.1.2.2.2 * x.2.2.2.1, x.1.2.2.1 * x.2.2.1 + x.1.2.2.2 * x.2.2.2.2) := by

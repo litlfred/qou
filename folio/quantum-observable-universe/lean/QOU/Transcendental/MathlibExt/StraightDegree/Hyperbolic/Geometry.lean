@@ -1,5 +1,7 @@
 import MathlibExt.StraightDegree.Geometry
 import QOU.Transcendental.HyperbolicVolume.Cocycle
+import QOU.Transcendental.MathlibExt.StraightDegree.Hyperbolic.VolumeForm
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Hyperbolic 3-space as a geometry
@@ -40,9 +42,12 @@ def geom : Geom 3 (ℝ × ℂ × ℝ) H3 where
     have h2 : Continuous fun p : H3 => p.t := continuous_snd.comp hc
     exact .of_comp (((h1.norm.pow 2).add (h2.pow 2)).prodMk (h1.prodMk continuous_const)) hbc
       (hb ▸ H3.isOpenEmbedding_coords.isInducing)
-  rank := finrank_V
-  ω := det4
-  ω_ne := bV.det_ne_zero
+  rank := by
+    rw [Module.finrank_prod, Module.finrank_prod, Module.finrank_self, Complex.finrank_real_complex]
+  ω := volForm
+  ω_ne h := by
+    have h1 : det4 eV = 0 := congrArg (fun f => f eV) h
+    simp [det4, d4, eV] at h1
 
 /-- Hyperbolic 3-space fills the hyperplane locally. -/
 theorem full : geom.Full := fun p => by

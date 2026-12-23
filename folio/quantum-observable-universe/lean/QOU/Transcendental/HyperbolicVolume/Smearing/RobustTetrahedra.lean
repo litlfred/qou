@@ -35,12 +35,15 @@ open Complex Set Filter Topology MeasureTheory QOU.FluidDynamics MathlibExt.Stra
 /-- **The volume of tetrahedra has robust values up to `v₃`.** -/
 theorem robust_svol : Robust SL2 (Hyperbolic.geom.svol H3.vol univ)
     (ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)) := by
-  obtain ⟨w, hw, he⟩ : ∃ w : ℂ, w ^ 2 = w - 1 ∧ 0 < det4 (regE w) :=
-    exists_det4_regE_pos (w := ωReg) (by
-      have hs : ((Real.sqrt 3 : ℝ) : ℂ) ^ 2 = 3 := by
-        rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
-      rw [ω_eq]; push_cast
-      linear_combination (1 / 4 : ℂ) * hs * I ^ 2 + (3 / 4 : ℂ) * I_sq)
+  let w : ℂ := ωReg
+  have hw : w ^ 2 = w - 1 := by
+    have hs : ((Real.sqrt 3 : ℝ) : ℂ) ^ 2 = 3 := by
+      rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
+    show ωReg ^ 2 = ωReg - 1
+    rw [ω_eq]; push_cast
+    linear_combination (1 / 4 : ℂ) * hs * I ^ 2 + (3 / 4 : ℂ) * I_sq
+  have he : 0 < det4 (regE w) := by
+    rw [det4_regE hw]; exact mul_pos three_pos ω_im
   have hV : ENNReal.ofReal (ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)) ≤
       H3.vol (Hyperbolic.geom.inside (regE w)) := by
     rw [← vol_regV hw]

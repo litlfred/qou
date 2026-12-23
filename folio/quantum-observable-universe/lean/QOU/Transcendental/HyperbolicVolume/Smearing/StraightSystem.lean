@@ -23,8 +23,8 @@ def straightH3 {Γ : Type} [Group Γ] [MulAction Γ H3]
     Straight Γ H3 where
   S n v := ⟨straight (ι := Fin (n + 1)) v, continuous_straight (ι := Fin (n + 1)) v⟩
   face n i v t := straight_congr (by
-      show ∑ j : Fin (n + 2), ((∑ l : Fin (n + 1), t.1 l * (fv n i l).1 j : NNReal) : ℝ) • hyp (v j) =
-        ∑ l : Fin (n + 1), ((t.1 l : NNReal) : ℝ) • hyp (v (i.succAbove l))
+      show ∑ j : Fin (n + 2), ((∑ l : Fin (n + 1), t.1 l * (fv n i l).1 j : NNReal) : ℝ) • hypVec (v j) =
+        ∑ l : Fin (n + 1), ((t.1 l : NNReal) : ℝ) • hypVec (v (i.succAbove l))
       simp only [NNReal.coe_sum, Finset.sum_smul]
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun l _ => ?_

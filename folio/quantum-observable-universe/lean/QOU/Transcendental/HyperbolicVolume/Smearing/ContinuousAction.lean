@@ -24,7 +24,7 @@ theorem continuous_smulH_left (y : H3) : Continuous fun g : SL2 => smulH g y := 
         x.1 * (starRingEnd ℂ) x.2.2.2 * w + r' * (x.2.1 * (starRingEnd ℂ) x.2.2.2) : ℂ) := by
     intro r w r'
     fun_prop
-  have h : Continuous entries := continuous_induced_dom
+  have h : Continuous (entries (R := ℂ)) := continuous_induced_dom
   have h1 := continuous_fst.comp h
   have h2 := continuous_fst.comp (continuous_snd.comp h)
   have h3 := continuous_fst.comp (continuous_snd.comp (continuous_snd.comp h))
