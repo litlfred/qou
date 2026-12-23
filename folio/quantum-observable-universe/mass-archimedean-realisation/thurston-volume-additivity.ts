@@ -23,7 +23,7 @@ export default proposition({
   },
   uses: ["thm:wedderburn-mass-formula"],
   proofs: ["prf:thurston-volume-additivity"],
-  cites: ["francaviglia2003", "thurston1978", "milnor1982", "gromov1982"],
+  cites: ["francaviglia2003", "thurston1978", "milnor1982", "gromov1982", "neumann-zagier1985"],
   tracking: ["qou-9xlm", "qou-6cbt", "qou-730x"],
   provedIn: {
     cite: "thurston1978",

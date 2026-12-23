@@ -231,6 +231,22 @@
           "reviewed_at": "2026-12-11T17:03:45.571Z",
           "md": "225fe9140eb8"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b6fc7aa8e76d",
+          "ts": "571d6d5e96e8",
+          "lean": "a282786786d6",
+          "lean_statement": "40514c06d76f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
       }
     ],
     "proof-statement-integrity": [
