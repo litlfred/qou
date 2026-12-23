@@ -23,7 +23,7 @@ open Finset
 
 section Coordinates
 
-variable (R : Type*) [CommRing R] (N : ℕ)
+variable (R : Type*) [Ring R] (N : ℕ)
 
 /-- Extension by zero from the first `N` coordinates. -/
 noncomputable def levelIncl : (Fin N → R) →ₗ[R] (ℕ →₀ R) :=
@@ -176,7 +176,7 @@ end Coordinates
 
 section BaseChange
 
-variable {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
+variable {R S : Type*} [Ring R] [Ring S] (φ : R →+* S)
 
 /-- Apply `φ` to the coefficients of a vector. -/
 noncomputable def coeffMap : (ℕ →₀ R) →+ (ℕ →₀ S) := Finsupp.mapRange.addMonoidHom φ.toAddMonoidHom
