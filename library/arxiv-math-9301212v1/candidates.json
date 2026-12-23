@@ -37,10 +37,9 @@
    "in-paper": 6
   },
   "by_lean_status": {
-   "proved-here": 3,
-   "doc-cited-in-lean-unlinked-claim": 3
+   "doc-cited-in-lean-unlinked-claim": 6
   },
-  "needs_lean_proof": 3
+  "needs_lean_proof": 6
  },
  "candidates": [
   {
@@ -64,12 +63,11 @@
    "block_id": "thm-page-001-01",
    "block_iri": "library/arxiv-math-9301212v1/blocks/thm-page-001-01",
    "claim_id": "arxiv-math-9301212v1#theorem:A",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/FHWExponentWindow.lean:neg_two_mem_bfhwWindow",
-    "folio/quantum-observable-universe/lean/QOU/MobiusRegulator.lean:integral_inv_sq_of_pos"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result: `neg_two_mem_bfhwWindow`, `integral_inv_sq_of_pos`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -148,11 +146,11 @@
    "block_id": "thm-page-002-03",
    "block_iri": "library/arxiv-math-9301212v1/blocks/thm-page-002-03",
    "claim_id": "arxiv-math-9301212v1#theorem:D",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/FHWExponentWindow.lean:neg_two_mem_bfhwWindow"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `neg_two_mem_bfhwWindow`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",
@@ -203,11 +201,11 @@
    "block_id": "thm-page-002-05",
    "block_iri": "library/arxiv-math-9301212v1/blocks/thm-page-002-05",
    "claim_id": "arxiv-math-9301212v1#theorem:E",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/FHWExponentWindow.lean:neg_two_mem_bfhwWindow"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `neg_two_mem_bfhwWindow`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   }
  ]
 }

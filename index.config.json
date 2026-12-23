@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "7349210e5535e6f441baa2c9bf8ccff2af0d2b92",
+          "ref": "41ebb0c947307df19b5c2f5adc19f6501ea88990",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -195,8 +195,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-22",
-              "ref": "7349210e5535e6f441baa2c9bf8ccff2af0d2b92",
-              "evidence": "litlfred tapped \"Merge, then re-pin\" at 2026-12-22 12:41Z on the decision card \"Merge the chapter-PDF fix, then re-pin qou to it?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg7SnGeUSiZts7CDwWjvPxG8) in the QOU project thread \"Autogenerate README and fix failing build\": merge cat-harness-tools PR 2713 and re-pin qou to it"
+              "ref": "41ebb0c947307df19b5c2f5adc19f6501ea88990",
+              "evidence": "litlfred tapped \"Yes, merge, re-pin, switch\" at 2026-12-22 22:19Z on the decision card \"Merge cat-harness-tools PR 2715, then re-pin and switch qou?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCbb889empQMw9HSQ3zGZyA) in the QOU project thread \"Catch unresolved value tokens in rendering\": merge cat-harness-tools PR 2715 (session primer: first-parent ahead count, scripts/session-start.d) and re-pin qou to it"
             }
           }
         }
