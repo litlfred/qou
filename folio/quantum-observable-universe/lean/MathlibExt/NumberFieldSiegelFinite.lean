@@ -292,6 +292,14 @@ theorem exists_top (P : ℕ → Prop) (N : ℕ) (h : ∃ l < N, P l) :
       · exact hmax m hLm h
       · exact hN
 
+variable (K) in
+/-- The constant bounding the pairings of two Siegel frames, in `SiegelFrame.nap_dot_gs_le`. -/
+noncomputable def pairConst (N : ℕ) (ρ t c : ℝ) : ℝ :=
+  max 1 (ρ ^ 2 * (max t 1 ^ N * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^
+    Module.finrank ℚ K * max t 1 ^ N)))
+
+theorem one_le_pairConst (N : ℕ) (ρ t c : ℝ) : 1 ≤ pairConst K N ρ t c := le_max_left _ _
+
 section Two
 
 variable {N : ℕ} {ρ t c : ℝ} {v v' : ℕ → Fin N → mixedSpace K}
@@ -371,8 +379,8 @@ theorem SiegelFrame.nap_dot_gs_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame
     (hz : ∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {k j : ℕ}
     (hk : k < N) (hj : j < N) (w : InfinitePlace K) :
     normAtPlace w (dot (gs v' k) (gs v j)) ≤
-      max 1 (ρ ^ 2 * (max t 1 ^ N * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^
-        Module.finrank ℚ K * max t 1 ^ N))) * normAtPlace w (dot (gs v j) (gs v j)) := by
+      pairConst K N ρ t c * normAtPlace w (dot (gs v j) (gs v j)) := by
+  unfold pairConst
   set C := max t 1 ^ N * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^
     Module.finrank ℚ K * max t 1 ^ N)
   set C' := max 1 (ρ ^ 2 * C)
@@ -416,6 +424,116 @@ theorem SiegelFrame.nap_dot_gs_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame
         have := mul_nonneg (mul_nonneg (zero_le_one.trans hC') (mul_nonneg hdj hdj))
           (sub_nonneg.mpr hC')
         nlinarith
+
+/-- The Gram–Schmidt coefficients of `v'` along `v` are bounded at every place. -/
+theorem SiegelFrame.nap_coef_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame N ρ t c v')
+    (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c) (z : ℕ → ℕ → 𝓞 K)
+    (hz : ∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {l k : ℕ}
+    (hl : l < N) (hk : k < N) (w : InfinitePlace K) :
+    normAtPlace w (coef (gs v l) (v' k)) ≤ (1 + N * c) * pairConst K N ρ t c := by
+  set C' := pairConst K N ρ t c
+  have hC' : 1 ≤ C' := one_le_pairConst N ρ t c
+  set a := normAtPlace w (dot (gs v l) (gs v l))
+  have ha : 0 < a := normAtPlace_pos_of_isUnit (h.isUnit hl) w
+  have hpair : ∀ i < N, normAtPlace w (dot (gs v l) (gs v' i)) ≤ C' * a := by
+    intro i hi
+    rw [dot_swap, normAtPlace_star]
+    exact h.nap_dot_gs_le h' hρ ht hc z hz hi hl w
+  have hdot : normAtPlace w (dot (gs v l) (v' k)) ≤ (1 + N * c) * C' * a := by
+    rw [v_eq v' k, dot_add_right, dot_sum_right]
+    calc normAtPlace w (dot (gs v l) (gs v' k) +
+          ∑ i ∈ range k, dot (gs v l) (coef (gs v' i) (v' k) • gs v' i))
+        ≤ normAtPlace w (dot (gs v l) (gs v' k)) +
+          ∑ i ∈ range k, normAtPlace w (dot (gs v l) (coef (gs v' i) (v' k) • gs v' i)) :=
+          (normAtPlace_add_le w _ _).trans (add_le_add le_rfl (normAtPlace_sum_le w _ _))
+      _ ≤ C' * a + ∑ i ∈ range k, c * (C' * a) := by
+          refine add_le_add (hpair k hk) (Finset.sum_le_sum fun i hi => ?_)
+          have hik := Finset.mem_range.mp hi
+          rw [dot_smul_right, map_mul]
+          exact mul_le_mul (h'.2.2 k hk i hik w) (hpair i (by omega)) (normAtPlace_nonneg _ _)
+            hc
+      _ = (1 + k * c) * C' * a := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; ring
+      _ ≤ (1 + N * c) * C' * a := by
+          have : (k : ℝ) ≤ N := by exact_mod_cast hk.le
+          have h0 : 0 ≤ C' * a := by positivity
+          have := mul_nonneg (mul_nonneg (sub_nonneg.mpr this) hc) h0
+          nlinarith
+  have heq : normAtPlace w (coef (gs v l) (v' k)) * a = normAtPlace w (dot (gs v l) (v' k)) := by
+    rw [← map_mul, coef_mul_dot (h.isUnit hl)]
+  have := heq.le.trans hdot
+  exact le_of_mul_le_mul_right (by linarith) ha
+
+/-- The coordinates of `v'_k` in the frame `v` solve a triangular system. -/
+theorem coef_eq_coord (h : SiegelFrame N ρ t c v) (γ : ℕ → ℕ → 𝓞 K)
+    (hγ : ∀ k < N, v' k = ∑ l ∈ range N, mixedEmbedding K (γ l k : K) • v l) {l k : ℕ}
+    (hl : l < N) (hk : k < N) :
+    coef (gs v l) (v' k) = mixedEmbedding K (γ l k : K) +
+      ∑ m ∈ Ico (l + 1) N, mixedEmbedding K (γ m k : K) * coef (gs v l) (v m) := by
+  have hu : ∀ m < l + 1, IsUnit (dot (gs v m) (gs v m)) := fun m hm => h.isUnit (by omega)
+  rw [hγ k hk, coef_sum, ← Finset.sum_range_add_sum_Ico _ hl.le,
+    Finset.sum_eq_sum_Ico_succ_bot hl, coef_smul, coef_gs_v_self v hu, mul_one]
+  have e : ∑ m ∈ range l, coef (gs v l) (mixedEmbedding K (γ m k : K) • v m) = 0 :=
+    Finset.sum_eq_zero fun m hm => by
+      rw [coef_smul, coef_gs_v_of_lt v (fun i hi => hu i (by omega)) (Finset.mem_range.mp hm),
+        mul_zero]
+  rw [e, zero_add]
+  congr 1
+  exact Finset.sum_congr rfl fun m _ => coef_smul _ _ _
+
+/-- **Bounded coordinates.** Every entry of `γ` is bounded at every place. -/
+theorem SiegelFrame.nap_coord_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame N ρ t c v')
+    (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c) (γ z : ℕ → ℕ → 𝓞 K)
+    (hγ : ∀ k < N, v' k = ∑ l ∈ range N, mixedEmbedding K (γ l k : K) • v l)
+    (hz : ∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {l k : ℕ}
+    (hl : l < N) (hk : k < N) (w : InfinitePlace K) :
+    normAtPlace w (mixedEmbedding K (γ l k : K)) ≤
+      (1 + N * c) * pairConst K N ρ t c * (1 + N * c) ^ N := by
+  set Y := (1 + N * c) * pairConst K N ρ t c
+  have hY : 0 ≤ Y := by
+    have := one_le_pairConst (K := K) N ρ t c
+    positivity
+  set q := 1 + N * c
+  have hq : 1 ≤ q := by simp only [q]; nlinarith [hc]
+  have key : ∀ m l, N - m ≤ l → l < N →
+      normAtPlace w (mixedEmbedding K (γ l k : K)) ≤ Y * q ^ m := by
+    intro m
+    induction m with
+    | zero => intro l hl1 hl2; omega
+    | succ m ih =>
+      intro l hl1 hl2
+      have hcoef := coef_eq_coord h γ hγ hl2 hk
+      have hx : mixedEmbedding K (γ l k : K) = coef (gs v l) (v' k) -
+          ∑ m ∈ Ico (l + 1) N, mixedEmbedding K (γ m k : K) * coef (gs v l) (v m) := by
+        rw [hcoef]; ring
+      have hsum : ∑ m' ∈ Ico (l + 1) N, normAtPlace w (mixedEmbedding K (γ m' k : K) *
+          coef (gs v l) (v m')) ≤ ∑ m' ∈ Ico (l + 1) N, Y * q ^ m * c := by
+        refine Finset.sum_le_sum fun m' hm' => ?_
+        have hm'' := Finset.mem_Ico.mp hm'
+        rw [map_mul]
+        exact mul_le_mul (ih m' (by omega) hm''.2) (h.2.2 m' hm''.2 l (by omega) w)
+          (normAtPlace_nonneg _ _) (by positivity)
+      have hcard : ((Ico (l + 1) N).card : ℝ) ≤ N := by
+        rw [Nat.card_Ico]; exact_mod_cast Nat.sub_le _ _
+      rw [hx]
+      calc normAtPlace w (coef (gs v l) (v' k) -
+            ∑ m ∈ Ico (l + 1) N, mixedEmbedding K (γ m k : K) * coef (gs v l) (v m))
+          ≤ normAtPlace w (coef (gs v l) (v' k)) +
+            ∑ m' ∈ Ico (l + 1) N, normAtPlace w (mixedEmbedding K (γ m' k : K) *
+              coef (gs v l) (v m')) := by
+            rw [sub_eq_add_neg]
+            refine (normAtPlace_add_le w _ _).trans (add_le_add le_rfl ?_)
+            rw [normAtPlace_neg]
+            exact normAtPlace_sum_le w _ _
+        _ ≤ Y + ∑ m' ∈ Ico (l + 1) N, Y * q ^ m * c :=
+            add_le_add (h.nap_coef_le h' hρ ht hc z hz hl2 hk w) hsum
+        _ = Y + (Ico (l + 1) N).card * (Y * q ^ m * c) := by
+            rw [Finset.sum_const, nsmul_eq_mul]
+        _ ≤ Y * q ^ m + N * (Y * q ^ m * c) := by
+            have h1 : Y ≤ Y * q ^ m := le_mul_of_one_le_right hY (one_le_pow₀ hq)
+            have h2 : 0 ≤ Y * q ^ m * c := by positivity
+            nlinarith
+        _ = Y * q ^ (m + 1) := by simp only [q]; ring
+  exact key N l (by omega) hl
 
 end Two
 
