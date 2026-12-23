@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: high
 created_at: 2026-12-23T08:45:00Z
-updated_at: 2026-12-23T15:35:00Z
+updated_at: 2026-12-23T14:00:00Z
 ---
 
 Owner, 2026-12-23T07:17:13Z: "If a proof is over a field, reprove COMMRING r". Issue https://github.com/litlfred/qou/issues/18160, part of https://github.com/litlfred/qou/issues/18078.
