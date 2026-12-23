@@ -15,7 +15,7 @@ $$
 $$
 
 > **Scope.** The decomposition is quantum Schur--Weyl duality at $N = 3$
-> ([Proposition](#prop:schur-weyl-eightfold)), cited \cite{jimbo1986}, and the
+> ([Proposition](#prop:schur-weyl-eightfold)), and the
 > weight table below follows from it by the subtraction count in the proof.
 > What is proved about the weights starts from that table: the eight
 > octet weights have exactly one collision, at the origin, while the ten

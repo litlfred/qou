@@ -10,6 +10,7 @@ export default proposition({
     "prop:photons-cannot-hear-tl-kernel",
     "prop:gamma-gamma-endpoint-selection",
     "def:confined-particle",
+    "thm:explicit-central-idempotent-cross-checks",
   ],
   cites: ["wenzl1988"],
   tags: ["confinement", "ilp", "full-twist", "ribbon", "markov-trace", "wedderburn-blocks", "ring-first"],

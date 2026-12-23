@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
+import BraidKnotOctonion.ExplicitCentralIdempotentCentreBasis
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.Algebra.Hom
@@ -22,9 +23,9 @@ with `h = q − qi`; when `q·qi = 1` this is `σ_i ↦ −σ_i⁻¹`.
   independent over `K` when `A` has no zero `K`-divisors;
 * `fixed_iff_coeff_symm`: if an algebra map permutes a linearly independent family by an
   involution `τ`, then `Σ x_λ e_λ` is fixed iff `x_λ = x_{τ λ}`;
-* `shell_schur_weyl_self_duality`: the statement of the block. The cited input
-  `#e_λ = e_{λ*}` (the twist `(S^λ)^# ≅ (S^{λ*})^⊛` in the split semisimple case) is the
-  explicit hypothesis `hcited`; it is not proved here.
+* `hash_centralIdem`: `#e_λ = e_{λ*}` for the central idempotents at generic `q`, from
+  `CentralIdempotentInvolution.hashMap_centralIdem`;
+* `shell_schur_weyl_self_duality`: the statement of the block. Nothing is assumed.
 -- Ref: [mathas1999] Iwahori–Hecke algebras and Schur algebras, Ch. 3
 -- Ref: [dipper-james1986]
 -/
@@ -138,24 +139,59 @@ theorem fixed_iff_coeff_symm (φ : A →ₐ[k] A) (e : ι → A) (he : LinearInd
 end Fixed
 
 section Main
-open QOU.SchurWeyl
+open QOU.SchurWeyl QOU.BraidKnot.ExplicitCentralIdempotentGeneral
+  QOU.BraidKnot.CentralIdempotentInvolution
 
-/-- **`prop:shell-schur-weyl-self-duality`.** Over any commutative ring `K`:
+variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
+  (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
 
-1. `σ_i ↦ (q − qi) − σ_i` defines an algebra endomorphism `#` of `H_n(q)` with `# ∘ # = id`;
-2. for a linearly independent family `e_λ` (indexed by a finite set with an involution
-   `λ ↦ λ*`) and the **cited** input `#e_λ = e_{λ*}` (hypothesis `hcited`),
-   `#(Σ x_λ e_λ) = Σ x_λ e_λ ↔ ∀ λ, x_λ = x_{λ*}`. -/
-theorem shell_schur_weyl_self_duality (K : Type*) [CommRing K] (q qi : K) (n : ℕ) :
-    (∀ i, hash K q qi n (Hecke.σ K q qi n i) = algebraMap K _ (q - qi) - Hecke.σ K q qi n i) ∧
-    (hash K q qi n).comp (hash K q qi n) = AlgHom.id K _ ∧
-    (∀ {ι : Type*} [Fintype ι] (e : ι → Hecke K q qi n), LinearIndependent K e →
-      ∀ (star : ι ≃ ι), (∀ l, star (star l) = l) →
-      ∀ (_hcited : ∀ l, hash K q qi n (e l) = e (star l)) (x : ι → K),
-        hash K q qi n (∑ l, x l • e l) = ∑ l, x l • e l ↔ ∀ l, x l = x (star l)) :=
-  ⟨hash_σ K q qi n, hash_hash K q qi n,
-    fun e he star hstar hcited x =>
-      fixed_iff_coeff_symm (hash K q qi n) e he star hstar hcited x⟩
+/-- `#` is the sign twist `σ_i ↦ −σ_i⁻¹` of `CentralIdempotentInvolution`. -/
+theorem isHash_hash : IsHash q n (hash K q q⁻¹ n) :=
+  ⟨fun i => by
+    rw [hash_σ, Hecke.σInv, Algebra.algebraMap_eq_smul_one]
+    abel⟩
+
+include hq0 hq2 in
+/-- **`#e_λ = e_{λ*}`** for every `λ ⊢ n + 1`. -/
+theorem hash_centralIdem (lam : Nat.Partition (n + 1)) :
+    hash K q q⁻¹ n (centralIdem q n lam) = centralIdem q n (conjPart n lam) :=
+  IsHash.map_centralIdem q hq0 hq2 n (isHash_hash q n) lam
+
+/-- Conjugating a partition twice gives it back. -/
+theorem conjPart_conjPart (lam : Nat.Partition (n + 1)) : conjPart n (conjPart n lam) = lam :=
+  QOU.Mathlib.partitionShape_injective (by
+    rw [partitionShape_conjPart, partitionShape_conjPart, YoungDiagram.transpose_transpose])
+
+include hq0 hq2 in
+/-- The central idempotents `e_λ` are linearly independent. -/
+theorem linearIndependent_centralIdem : LinearIndependent K (centralIdem q n) := by
+  classical
+  refine linearIndependent_of_orthogonal_idempotents _ (fun lam mu => ?_)
+    (fun lam => centralIdem_ne_zero q hq0 hq2 n lam)
+  split_ifs with h
+  · subst h; exact centralIdem_idem q hq0 hq2 n lam
+  · exact centralIdem_orth q hq0 hq2 n h
+
+/-- **`prop:shell-schur-weyl-self-duality`.**
+
+1. Over any commutative ring, `σ_i ↦ (q − qi) − σ_i` defines an algebra endomorphism `#` of
+   `H_n(q)` with `# ∘ # = id`.
+2. Over a field, for `q ≠ 0` not a root of unity, `#` sends the central idempotent `e_λ` to
+   `e_{λ*}`, and `#(Σ x_λ e_λ) = Σ x_λ e_λ ↔ ∀ λ, x_λ = x_{λ*}`. -/
+theorem shell_schur_weyl_self_duality :
+    (∀ (R : Type*) [CommRing R] (q qi : R) (n : ℕ),
+      (∀ i, hash R q qi n (Hecke.σ R q qi n i) = algebraMap R _ (q - qi) - Hecke.σ R q qi n i) ∧
+      (hash R q qi n).comp (hash R q qi n) = AlgHom.id R _) ∧
+    (∀ (K : Type*) [Field K] (q : K), q ≠ 0 → GenericParameter.NotRootOfUnity q → ∀ n : ℕ,
+      (∀ lam, hash K q q⁻¹ n (centralIdem q n lam) = centralIdem q n (conjPart n lam)) ∧
+      ∀ x : Nat.Partition (n + 1) → K,
+        hash K q q⁻¹ n (∑ lam, x lam • centralIdem q n lam) = ∑ lam, x lam • centralIdem q n lam
+          ↔ ∀ lam, x lam = x (conjPart n lam)) :=
+  ⟨fun R _ q qi n => ⟨hash_σ R q qi n, hash_hash R q qi n⟩,
+    fun K _ q hq0 hq2 n => ⟨hash_centralIdem q hq0 hq2 n, fun x =>
+      fixed_iff_coeff_symm (hash K q q⁻¹ n) _ (linearIndependent_centralIdem q hq0 hq2 n)
+        ⟨conjPart n, conjPart n, conjPart_conjPart n, conjPart_conjPart n⟩
+        (conjPart_conjPart n) (hash_centralIdem q hq0 hq2 n) x⟩⟩
 
 end Main
 end QOU.BraidKnot.ShellSchurWeylSelfDuality

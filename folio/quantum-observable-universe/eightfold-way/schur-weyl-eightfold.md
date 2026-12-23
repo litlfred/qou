@@ -1,9 +1,9 @@
 *The eightfold-way multiplets --- decuplet ($\mathbf{10}$), octet
 ($\mathbf{8}$), and singlet ($\mathbf{1}$) --- are the quantum
 Schur--Weyl partners of the Hecke algebra $H_3(q)$ acting on
-$V^{\otimes 3}$, conditional on $\dim V = 3$, on quantum Schur--Weyl
-duality \cite{jimbo1986} and on the hook-content dimension formula
-\cite{fulton1997}, both cited.  What is proved is the row-cap arithmetic:
+$V^{\otimes 3}$, by [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality),
+conditional on $\dim V = 3$ and on the hook-content dimension formula
+\cite{fulton1997}, which is cited.  What is proved here is the row-cap arithmetic:
 the alternating channel $\dim V_{(1^3)} = \binom{N}{3}$ vanishes if and
 only if $N < 3$, and the channel sums close at $N = 2$ and $N = 3$.*
 
@@ -97,16 +97,13 @@ textbook.  The eightfold-way classification is not "approximately available"
 at $N = 2$ --- it is structurally unavailable.  This is a structural
 exclusion, and the invariant justifying it is the Schur--Weyl row cap.
 
-**The $N = 2$ half of the duality is proved.**
-The Jimbo action of $H_n(q)$ on
-$V^{\otimes n}$ with $\dim V = 2$ is constructed, and the following are proved over an ordered field
-at generic $q$: the induced trace is the Markov trace with
-$z = q^3/(q^2+1)$; the kernel of the action is
-exactly the trace radical, i.e. the blocks with three or more rows
-; and the image has dimension the Catalan
-number. Surjectivity onto the
-$\mathcal{U}_q(\mathfrak{sl}_2)$ commutant is not claimed, and no $N \geq 3$
-action is constructed, so the $N = 3$ statement above remains cited.
+**The duality itself is proved for every $N$.**
+Over any field, for $q \neq 0$ not a root of unity, the images of
+$\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ on $V^{\otimes n}$ are each other's commutants
+([quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)). For $\dim V = 2$ more is known:
+the induced trace is the Markov trace with $z = q^3/(q^2+1)$, the kernel of the action is
+exactly the trace radical, that is, the blocks with three or more rows, and the image has
+dimension the Catalan number ([Jones--Markov trace](#thm:jones-markov-trace)).
 
 The two pinning results above, from the decuplet and from the singlet, run from an
 *observed* channel dimension to $N = 3$; what the framework requires is

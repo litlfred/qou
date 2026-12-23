@@ -6,7 +6,7 @@ $$
 
 *extends to an algebra automorphism of $H_n(R, q)$, and $\# \circ \# = \mathrm{id}$.*
 
-*Let $e_\lambda$, for $\lambda \vdash A_{\mathrm{magic}}$, be linearly independent elements of $H_{A_{\mathrm{magic}}}(q)$ with $\#(e_\lambda) = e_{\lambda^*}$, where $\lambda^*$ is the conjugate partition. When the algebra is split semisimple, the central primitive idempotents $e_\lambda$ have both properties: nonzero orthogonal idempotents are linearly independent, and $\#(e_\lambda) = e_{\lambda^*}$ is the cited input of step 2 of the proof. Then for*
+*Let $R$ be a field and $q \neq 0$ not a root of unity, and let $e_\lambda$, for $\lambda \vdash A_{\mathrm{magic}}$, be the [central primitive idempotents](#thm:explicit-central-idempotent-cross-checks) of $H_{A_{\mathrm{magic}}}(q)$. Then $\#(e_\lambda) = e_{\lambda^*}$, where $\lambda^*$ is the conjugate partition, and for*
 
 $$
   \sigma_{\mathrm{shell}}

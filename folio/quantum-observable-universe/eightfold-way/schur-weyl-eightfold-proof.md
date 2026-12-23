@@ -16,7 +16,7 @@ $$
   V^{\otimes n} \cong \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le N}
   V_\lambda \otimes S^\lambda .
 $$
-This duality is a cited input. For $n = 3$ the partitions are
+For $n = 3$ the partitions are
 $(3)$, $(2,1)$, $(1^3)$, and $\dim S^\lambda$ is the number of standard
 Young tableaux of shape $\lambda$: $1, 2, 1$.
 
@@ -36,5 +36,5 @@ missing. At $N = 2$ they are $4, 2, 0$, and $4 \cdot 1 + 2 \cdot 2 + 0 = 8 =
 $\binom{N}{3} = 0$ exactly when $N < 3$. Conversely $\binom{N+2}{3} = 10$
 has the unique positive solution $N = 3$, and so does $\binom{N}{3} = 1$.
 
-The hook-content formula and Schur--Weyl duality enter as cited representation-theoretic inputs alongside the Frobenius--Schur $\mathrm{Sym}^2$ trichotomy and the complex type of the Günaydin--Gürsey colour triple. That an internal construction supplies $N = 3$ is not proved, and the proposition does
+The hook-content formula enters as a cited representation-theoretic input alongside the Frobenius--Schur $\mathrm{Sym}^2$ trichotomy and the complex type of the Günaydin--Gürsey colour triple. That an internal construction supplies $N = 3$ is not proved, and the proposition does
 not claim it. $\square$

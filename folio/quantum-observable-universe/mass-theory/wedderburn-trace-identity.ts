@@ -20,9 +20,9 @@ export default proposition({
     ref: "qou:QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity",
     validation: "leanok",
   },
-  uses: ["prop:three-parameters-wedderburn"],
+  uses: ["prop:three-parameters-wedderburn", "prop:hecke-semisimple-criterion"],
   proofs: ["prf:wedderburn-trace-identity"],
-  cites: ["wenzl1988", "jones1987", "geckpfeiffer2000"],
+  cites: ["wenzl1988", "jones1987"],
   authorNotes: [
     {
       kind: "status",

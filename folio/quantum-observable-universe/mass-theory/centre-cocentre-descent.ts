@@ -7,8 +7,8 @@ export default theorem({
   lean: {
     ref: "qou:QOU.MassCore.CentreCocentre.trace_eq_trace_desc",
   },
-  uses: ["def:hochschild-homology", "def:descent-involution"],
-  cites: ["geckpfeiffer2000", "dipper-james1986"],
+  uses: ["def:hochschild-homology", "def:descent-involution", "prop:hecke-semisimple-criterion"],
+  cites: [],
   tags: ["mass-endomorphism", "centre", "cocentre", "trace", "descent", "hecke-algebra"],
   authorNotes: [
     { kind: "caveat", date: "2026-12-01", body: "Lean pending (Hecke Wedderburn identification in item 6): the sibling .lean proves the matrix-algebra splitting $M_d(K) = K\\cdot 1 \\oplus [M_d(K), M_d(K)]$ with $\\pi_Z(x) = d^{-1}\\mathrm{tr}(x)\\cdot 1$ (centreSub_matrix_eq_span_one, commSpan_matrix_eq_ker_trace, isCompl_matrix_fin, desc_matrix_fin_eq) and the finite matrix-product formula $\\pi_Z(x) = \\sum_\\lambda d_\\lambda^{-1}\\chi^\\lambda(x)\\,e_\\lambda$ (isCompl_pi_matrix, desc_pi_matrix_eq) over any commutative ring in which the block dimensions are invertible; the classical split-semisimple isomorphism $H_n(q) \\cong \\bigoplus_\\lambda M_{d_\\lambda}(K)$ over $\\mathbb{Q}(q)$ (Dipper--James 1986; Geck--Pfeiffer 2000) remains cited." },

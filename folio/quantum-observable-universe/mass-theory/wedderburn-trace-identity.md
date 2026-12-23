@@ -10,7 +10,7 @@ $$
 3. *These numbers satisfy $\sum_{\lambda \vdash n} f^\lambda\, y_\lambda(q) = 1$ for every $q$ with $[2]_q$ invertible, roots of unity included.*
 
 Over a field of characteristic $0$ the splitting in (1) holds when
-$[k]_q \neq 0$ for $2 \le k \le n$ \cite{geckpfeiffer2000}, with the blocks
+$q^{2k} \neq 1$ for $1 \le k \le n$, by [the semisimplicity criterion](#prop:hecke-semisimple-criterion) (ii), with the blocks
 labelled by the partitions of $n$ and $d_\lambda = f^\lambda$. So the weights
 $y_\lambda$ partition the total Markov weight $\mathrm{tr}_M(\mathbf{1}) = 1$
 among the irreducibles.
