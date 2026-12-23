@@ -27,7 +27,7 @@
     "springer-fibre",
     "specht-module"
   ],
-  "leanRef": "qou:QOU.Springer.springerThm21_of_pointCounts",
+  "leanRef": "qou:QOU.Springer.springer_of_topCounts",
   "text": "springer-from-point-counts.md",
   "provenance": "authored"
 }
