@@ -188,7 +188,7 @@ abbrev SpringerData.top (S : SpringerData k n C) (x : Unipotent k n) :
   S.act x (2 * S.dim x)
 
 /-- `H ≅ S^μ` as `S_n`-modules, `S_n` acting on `M^μ` through `Fin n ≃ Fin |μ|`. -/
-def IsoToSpecht {V : Type} [AddCommGroup V] [Module C V]
+def IsoToSpecht {C : Type} [CommRing C] {V : Type} [AddCommGroup V] [Module C V]
     (ρ : Representation C (Equiv.Perm (Fin n)) V) (μ : YoungDiagram) (h : n = nOf μ) :
     Prop :=
   ∃ e : V ≃ₗ[C] SpechtSubmodule (k := C) μ, ∀ σ v,

@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.SpringerCorrespondenceProof
+import HeckeTemperleyLieb.SpechtFinrankWired
 
 /-!
 # Springer data with the right point counts exist
@@ -185,7 +186,7 @@ theorem modelData_pointCounts (ell : ℕ) (h1 : ell.Prime) (h2 : ringChar k ≠ 
     obtain ⟨t, rfl⟩ := exists_tableau_colFn (hν : nOf ν = n) hf
     obtain ⟨e, he⟩ := degRep_top C (ty_spec x).1
     have hJ := ((hasJordanType_iff x (ty x)).1 (ty_spec x)).2
-    refine (finrank_signVec_congr C e he _).trans ?_
+    refine (sign_iff_finrank _ _).2 ((finrank_signVec_congr C e he _).trans ?_)
     by_cases hne : ν = ty x
     · subst hne
       rw [finrank_signVec_specht_self _ _ fun a ha => (mul_eq_zero.1 ha).resolve_left
