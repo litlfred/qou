@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.ConnectedSum.Carry
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Carry
 
 set_option autoImplicit false
 
@@ -158,11 +158,10 @@ theorem slide (hab : (a, b) ∈ N.dedges) (hz : z ∈ openSegment ℝ a b)
   let zz : unitInterval → E := fun θ => lineMap z z' θ.1
   have hzz : ∀ θ, zz θ ∈ openSegment ℝ a b := fun θ =>
     (convex_openSegment a b).segment_subset hz hz' (mem_segment_iff_lineMap.2 ⟨θ.1, θ.2, rfl⟩)
-  have czz : Continuous zz := by
-    show Continuous fun θ : unitInterval => (lineMap z z' : ℝ →ᵃ[ℝ] E) θ.1
-    simp only [lineMap_apply_module']; fun_prop
-  obtain ⟨δ, hδ, hd⟩ := exists_ball_disjoint (isCompact_range czz) (isClosed_othersCarrier N a b)
-    (Set.disjoint_left.2 (by rintro _ ⟨θ, rfl⟩; exact not_mem_othersCarrier hab (hzz θ)))
+  have czz : Straight zz := ⟨z, z' - z, fun θ => by
+    simp only [zz, lineMap_apply_module']; abel⟩
+  obtain ⟨δ, hδ, hd⟩ := czz.exists_ball (isClosed_othersCarrier N a b)
+    fun θ => not_mem_othersCarrier hab (hzz θ)
   set r := min (min α β) (min (1 - α) (1 - β))
   have hr : 0 < r := lt_min (lt_min hα.1 hβ.1) (lt_min (by linarith [hα.2]) (by linarith [hβ.2]))
   have r1 : r ≤ α := (min_le_left _ _).trans (min_le_left _ _)
@@ -177,8 +176,8 @@ theorem slide (hab : (a, b) ∈ N.dedges) (hz : z ∈ openSegment ℝ a b)
   rw [← e1]
   refine h.transport (b := fun _ => b) (zz := zz) (sh := fun _ e => (e : Others N a b).1.1)
     (th := fun _ e => (e : Others N a b).1.2) (edgeSet_others N a b) (edgeSet_others N a b)
-    continuous_const (fun _ => continuous_const) (fun _ => continuous_const)
-    (fun _ => hostSystem hab) g (fun x => by simp [hg]) (fun x => by simp only [hg]; fun_prop)
+    (straight_const _) (fun _ => straight_const _) (fun _ => straight_const _)
+    (fun _ => hostSystem hab) g (fun x => by simp [hg]) (fun x => ⟨x, z' - z, fun θ => hg θ x⟩)
     (fun θ x y e => by simpa [hg] using e)
     (fun θ φ c => ⟨φ, c + φ (θ.1 • (z' - z)), 1, one_pos, fun x => by rw [hg, map_add]; ring⟩)
     (ε₀ := r * ‖b - a‖) (C := 1) (mul_pos hr hba) one_pos hδ ?_ ?_ ?_
@@ -201,7 +200,7 @@ theorem slide (hab : (a, b) ∈ N.dedges) (hz : z ∈ openSegment ℝ a b)
     rw [← this, mem_ball, hg, hg, dist_add_right, one_mul]
     exact hx
   · intro θ j
-    exact (hd _ ⟨θ, rfl⟩).mono_right (subset_iUnion (fun e : Others N a b => segment ℝ e.1.1 e.1.2) j)
+    exact (hd θ).mono_right (subset_iUnion (fun e : Others N a b => segment ℝ e.1.1 e.1.2) j)
 
 end Carries
 
@@ -268,13 +267,11 @@ theorem carries_delta_iff {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' c d e
     (isClosed_othersCarrier N a b).union
       ((((finite_singleton e).insert d).insert c).isCompact_convexHull.isClosed.union
         (isClosed_othersCarrier N' a b))
-  obtain ⟨δ, hδ, hd⟩ := exists_ball_disjoint (isCompact_singleton (x := z)) hc (by
-    rw [Set.disjoint_singleton_left]
+  obtain ⟨δ, hδ, hd⟩ := exists_ball_point hc (z := z) (by
     rintro (h1 | h1 | h1)
     · exact not_mem_othersCarrier hab hz h1
     · exact hzT h1
     · exact not_mem_othersCarrier hab' hz h1)
-  have hd := hd z rfl
   have d1 := hd.mono_right (subset_union_left)
   have d2 := hd.mono_right (subset_union_left.trans subset_union_right)
   have d3 := hd.mono_right (subset_union_right.trans subset_union_right)
@@ -314,13 +311,11 @@ theorem carries_insert_iff {M M₁ : PolygonalLink ℝ E} (hab : (a, b) ∈ N.de
     exact mem_openSegment_iff_lineMap.2 ⟨_, ⟨mul_pos hζ.1 hμ.1, by nlinarith [hζ.1, hζ.2, hμ.1, hμ.2]⟩, rfl⟩
   have hc : IsClosed (othersCarrier N a b ∪ (othersCarrier N' a m ∪ {m})) :=
     (isClosed_othersCarrier N a b).union ((isClosed_othersCarrier N' a m).union isClosed_singleton)
-  obtain ⟨δ, hδ, hd⟩ := exists_ball_disjoint (isCompact_singleton (x := lineMap a m ζ)) hc (by
-    rw [Set.disjoint_singleton_left]
+  obtain ⟨δ, hδ, hd⟩ := exists_ball_point hc (z := lineMap a m ζ) (by
     rintro (h1 | h1 | h1)
     · exact not_mem_othersCarrier hab hz' h1
     · exact not_mem_othersCarrier ham' hz h1
     · exact (openSegment_facts ham hz).2.1 h1)
-  have hd := hd _ rfl
   have d1 := hd.mono_right (subset_union_left)
   have d2 := hd.mono_right (subset_union_left.trans subset_union_right)
   have hdm : δ ≤ dist (lineMap a m ζ) m := by

@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.BraidsAndKnots.ConnectedSum.Host
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Host
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Triangle
 
 set_option autoImplicit false
@@ -243,18 +243,17 @@ theorem carries_turn {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b c) (hb
     (H : Carries M M₁ N₀ a (turnV a b c θ₀) (lineMap a (turnV a b c θ₀) (1 / 2 : ℝ))) :
     Carries M M₁ N₁ a (turnV a b c θ₁) (lineMap a (turnV a b c θ₁) (1 / 2 : ℝ)) := by
   let f : unitInterval → ℝ := fun θ => θ₀ + θ.1 * (θ₁ - θ₀)
-  have cf : Continuous f := by fun_prop
   have hf : ∀ θ, f θ ∈ Icc (0 : ℝ) 1 := fun ⟨θ, g0, g1⟩ => by
     constructor
     · show 0 ≤ θ₀ + θ * (θ₁ - θ₀); nlinarith [h0.1, h1.1]
     · show θ₀ + θ * (θ₁ - θ₀) ≤ 1; nlinarith [h0.2, h1.2]
   have f0 : f 0 = θ₀ := by simp [f]
   have f1 : f 1 = θ₁ := by simp [f]
-  have cV : Continuous fun θ => turnV a b c (f θ) := by unfold turnV; fun_prop
+  have cV : Straight fun θ => turnV a b c (f θ) :=
+    ⟨turnV a b c θ₀, ((θ₁ - θ₀) / 2) • (c - b), fun θ => by simp only [turnV, f]; module⟩
   let zz : unitInterval → E := fun θ => lineMap a (turnV a b c (f θ)) (1 / 2 : ℝ)
-  have czz : Continuous zz := by
-    show Continuous fun θ => (lineMap a (turnV a b c (f θ)) : ℝ →ᵃ[ℝ] E) (1 / 2 : ℝ)
-    simp only [lineMap_apply_module']; fun_prop
+  have czz : Straight zz := ⟨lineMap a (turnV a b c θ₀) (1 / 2 : ℝ), ((θ₁ - θ₀) / 4) • (c - b),
+    fun θ => by simp only [zz, lineMap_apply_module', turnV, f]; module⟩
   have hlz : ∀ θ, lam (zz θ - a) = 1 / 4 := fun θ => by
     have : zz θ - a = (1 / 2 : ℝ) • (turnV a b c (f θ) - a) := by
       simp only [zz, lineMap_apply_module']; abel
@@ -263,9 +262,8 @@ theorem carries_turn {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b c) (hb
   let Z : Set E := othersCarrier N a b ∪ {x | (1 / 2 : ℝ) ≤ lam (x - a)}
   have hZ : IsClosed Z := (isClosed_othersCarrier N a b).union
     (isClosed_le continuous_const (by fun_prop))
-  obtain ⟨δ, hδ, hd⟩ := exists_ball_disjoint (isCompact_range czz) hZ (by
-    rw [Set.disjoint_left]
-    rintro _ ⟨θ, rfl⟩ (hx | hx)
+  obtain ⟨δ, hδ, hd⟩ := czz.exists_ball hZ (by
+    rintro θ (hx | hx)
     · simp only [othersCarrier, mem_iUnion] at hx
       obtain ⟨e, hx⟩ := hx
       rcases h.tri_cases e.2 (turn_mem_triangle (hf θ) ⟨by norm_num, by norm_num⟩) hx with g | g
@@ -277,7 +275,6 @@ theorem carries_turn {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b c) (hb
       rw [hlz] at this; norm_num at this)
   have hhalf := convex_ge lam.toLinearMap a (1 / 2)
   let k : unitInterval → ℝ := fun θ => θ.1 * (θ₁ - θ₀)
-  have ck : Continuous k := by fun_prop
   have hk : ∀ θ, |k θ| ≤ 1 := fun ⟨θ, g0, g1⟩ => by
     rw [abs_le]
     constructor
@@ -298,15 +295,15 @@ theorem carries_turn {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b c) (hb
   rw [← f1] at e1 ⊢
   refine Carries.transport (b := fun θ => turnV a b c (f θ)) (zz := zz)
     (sh := fun θ => turnS N a b c (turnV a b c (f θ))) (th := fun _ => turnT N a b c)
-    H e0 e1 cV ?_ (fun _ => continuous_const) (fun θ => turn_system h hb hc (hf θ)) g ?_ ?_ ?_ ?_
+    H e0 e1 cV ?_ (fun _ => straight_const _) (fun θ => turn_system h hb hc (hf θ)) g ?_ ?_ ?_ ?_
     (ε₀ := 1) (C := C) one_pos (by positivity) hδ ?_ ?_ ?_
   · rintro (e | o)
-    · exact continuous_const
+    · exact straight_const _
     · cases o
       · exact cV
-      · exact continuous_const
+      · exact straight_const _
   · intro x; rw [hg]; simp [k]
-  · intro x; simp only [hg]; fun_prop
+  · exact fun x => ⟨x, ((θ₁ - θ₀) * lam (x - a)) • (c - b), fun θ => by simp only [hg, k]; module⟩
   · exact fun θ => shear_injective hcb
   · exact fun θ => shear_plane hcb
   · rintro θ p q - - ⟨α, β, g0, g1, g2, rfl, rfl⟩
@@ -333,7 +330,7 @@ theorem carries_turn {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b c) (hb
       _ = C * ‖x - z₀‖ := by rw [hC]; ring
       _ < C * ε := mul_lt_mul_of_pos_left hx (by positivity)
   · intro θ j
-    refine (hd _ ⟨θ, rfl⟩).mono_right ?_
+    refine (hd θ).mono_right ?_
     rcases j with e | o
     · exact (subset_iUnion (fun e : Others N a b => segment ℝ e.1.1 e.1.2) e).trans
         subset_union_left

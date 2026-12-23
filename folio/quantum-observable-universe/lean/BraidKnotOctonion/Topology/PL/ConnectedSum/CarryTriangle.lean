@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.ConnectedSum.TriangleHost
-import QOU.Transcendental.BraidKnotOctonion.ConnectedSum.Carry
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Carry
 
 set_option autoImplicit false
 
@@ -84,10 +84,9 @@ theorem Carries.triangle (h : Carries M M₁ N a b z) (hN : N \ {(a, b)} = {(b, 
     · exact not_mem_far hab rfl lb lw' lc rfl kb kw' hz (.inl rfl) (swap c w' a ▸ g)
     · exact not_mem_far hab rfl lb lw lc' rfl kb kw hz (.inr rfl) g
     · exact not_mem_far hab rfl kb kc' kw rfl lb lc' hz (.inl rfl) (swap w c' a ▸ g)
-  obtain ⟨δ, hδ, hd⟩ := exists_ball_disjoint (isCompact_singleton (x := z)) hZ
-    (Set.disjoint_singleton_left.2 hzZ)
+  obtain ⟨δ, hδ, hd⟩ := exists_ball_point hZ hzZ
   obtain ⟨n, s, t, p, q, K, K₁, hT, hP, hb, hK, eK, hK₁, eK₁⟩ := h δ hδ
-  have D : ∀ i, Disjoint (segment ℝ (s i) (t i)) Z := fun i => (hd z rfl).mono_left (hb i)
+  have D : ∀ i, Disjoint (segment ℝ (s i) (t i)) Z := fun i => hd.mono_left (hb i)
   have d1 : ∀ i, Disjoint (segment ℝ (s i) (t i)) (convexHull ℝ {w, b, c}) := fun i =>
     (D i).mono_right (subset_union_left.trans subset_union_left)
   have d2 : ∀ i, Disjoint (segment ℝ (s i) (t i)) (convexHull ℝ {c, w, a}) := fun i =>

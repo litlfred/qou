@@ -14,8 +14,9 @@ set_option autoImplicit false
 inserted on the edge `(a, b)`, as close to the point `z` of that edge as we like, and the arc
 closed by a segment is `M₁`.
 
-Archimedean step: `Carries.transport` moves the arc by a continuous family of affine maps while the
-host moves too. It uses the Δ-equivalence of the ends of a continuous family of edge systems.
+`Carries.transport` moves the arc by affine maps while the host moves too. Every point moves along
+a line at constant speed (`Straight`), and `EdgeSystem.deltaEquiv_of_straight` compares the two
+ends. Its archimedean step is `EdgeSystem.deltaEquiv_of_family`, behind the boundary.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -64,12 +65,37 @@ lemma IsTangle.edgeSet_closed (s t : Fin n → E) (p q : E) :
 
 end
 
-/-- The point `z` stays away from finitely many other segments, uniformly along a path. -/
-lemma exists_ball_disjoint {P Z : Set E} (hP : IsCompact P) (hZ : IsClosed Z)
-    (h : Disjoint P Z) : ∃ δ > 0, ∀ x ∈ P, Disjoint (ball x δ) Z := by
-  obtain ⟨δ, hδ, hd⟩ := h.exists_thickenings hP hZ
-  exact ⟨δ, hδ, fun x hx => (hd.mono_left (ball_subset_thickening hx δ)).mono_right
+/-- **A path that is a straight line run through at constant speed.** -/
+def Straight (f : unitInterval → E) : Prop := ∃ a v : E, ∀ θ, f θ = a + θ.1 • v
+
+lemma straight_const (a : E) : Straight fun _ => a := ⟨a, 0, fun _ => by simp⟩
+
+/-- A straight path that misses a closed set stays away from it. -/
+lemma Straight.exists_ball {f : unitInterval → E} (hf : Straight f) {Z : Set E} (hZ : IsClosed Z)
+    (h : ∀ θ, f θ ∉ Z) : ∃ δ > 0, ∀ θ, Disjoint (ball (f θ) δ) Z := by
+  obtain ⟨a, v, e⟩ := hf
+  have hd : Disjoint (range f) Z := by
+    rw [Set.disjoint_left]; rintro _ ⟨θ, rfl⟩; exact h θ
+  obtain ⟨δ, hδ, hd⟩ := hd.exists_thickenings (isCompact_range (by rw [funext e]; fun_prop)) hZ
+  exact ⟨δ, hδ, fun θ => (hd.mono_left (ball_subset_thickening (mem_range_self θ) δ)).mono_right
     (self_subset_thickening hδ Z)⟩
+
+/-- A point outside a closed set has a ball outside it. -/
+lemma exists_ball_point {z : E} {Z : Set E} (hZ : IsClosed Z) (h : z ∉ Z) :
+    ∃ δ > 0, Disjoint (ball z δ) Z := by
+  obtain ⟨δ, hδ, hd⟩ := (straight_const z).exists_ball hZ fun _ => h
+  exact ⟨δ, hδ, hd 0⟩
+
+/-- **The ends of a family of edge systems whose vertices move on straight lines are
+Δ-equivalent.** -/
+theorem EdgeSystem.deltaEquiv_of_straight {I : Type*} [Finite I] (s t : unitInterval → I → E)
+    (hs : ∀ i, Straight fun x => s x i) (ht : ∀ i, Straight fun x => t x i)
+    (h : ∀ x, EdgeSystem (s x) (t x)) {L L' : PolygonalLink ℝ E}
+    (hL : L.dedges = edgeSet (s 0) (t 0)) (hL' : L'.dedges = edgeSet (s 1) (t 1)) :
+    DeltaEquiv L L' :=
+  EdgeSystem.deltaEquiv_of_family s t
+    (fun i => by obtain ⟨a, v, e⟩ := hs i; rw [funext e]; fun_prop)
+    (fun i => by obtain ⟨a, v, e⟩ := ht i; rw [funext e]; fun_prop) h hL hL'
 
 lemma isClosed_segment (a b : E) : IsClosed (segment ℝ a b) := by
   rw [← convexHull_pair]
@@ -82,10 +108,10 @@ theorem Carries.transport {M M₁ : PolygonalLink ℝ E} {N N' : Set (E × E)} {
     {J : Type*} [Finite J] {b zz : unitInterval → E} {sh th : unitInterval → J → E}
     (h : Carries M M₁ N a (b 0) z)
     (hN : N \ {(a, b 0)} = edgeSet (sh 0) (th 0)) (hN' : N' \ {(a, b 1)} = edgeSet (sh 1) (th 1))
-    (cb : Continuous b) (cs : ∀ j, Continuous fun θ => sh θ j)
-    (ct : ∀ j, Continuous fun θ => th θ j)
+    (cb : Straight b) (cs : ∀ j, Straight fun θ => sh θ j)
+    (ct : ∀ j, Straight fun θ => th θ j)
     (H : ∀ θ, EdgeSystem (fun o : Option J => o.elim a (sh θ)) (fun o => o.elim (b θ) (th θ)))
-    (g : unitInterval → E →ᵃ[ℝ] E) (g0 : ∀ x, g 0 x = x) (cg : ∀ x, Continuous fun θ => g θ x)
+    (g : unitInterval → E →ᵃ[ℝ] E) (g0 : ∀ x, g 0 x = x) (cg : ∀ x, Straight fun θ => g θ x)
     (hg : ∀ θ, Function.Injective (g θ))
     (hpl : ∀ θ, ∀ φ : E →ₗ[ℝ] ℝ, ∀ c, ∃ (ψ : E →ₗ[ℝ] ℝ) (d k : ℝ), 0 < k ∧
       ∀ x, ψ (g θ x) - d = k * (φ x - c))
@@ -123,7 +149,7 @@ theorem Carries.transport {M M₁ : PolygonalLink ℝ E} {N N' : Set (E × E)} {
   obtain ⟨K₁', eK₁'⟩ := (T 1).sys.exists_link
   refine ⟨n, _, _, _, _, K', K₁', T 1, P 1, fun i => (seg 1 i).trans (ball_subset_ball h3),
     Relation.EqvGen.trans _ _ _ hK ?_, ?_, Relation.EqvGen.trans _ _ _ hK₁ ?_, ?_⟩
-  · refine EdgeSystem.deltaEquiv_of_family
+  · refine EdgeSystem.deltaEquiv_of_straight
       (fun θ => IsTangle.insS (sh θ) a (fun i => g θ (s i)) (g θ q))
       (fun θ => IsTangle.insT (th θ) (b θ) (fun i => g θ (t i)) (g θ p)) ?_ ?_ S ?_ eK'
     · rintro (j | i | o)
@@ -131,7 +157,7 @@ theorem Carries.transport {M M₁ : PolygonalLink ℝ E} {N N' : Set (E × E)} {
       · exact cg (s i)
       · cases o
         · exact cg q
-        · exact continuous_const
+        · exact straight_const _
     · rintro (j | i | o)
       · exact ct j
       · exact cg (t i)
@@ -141,7 +167,7 @@ theorem Carries.transport {M M₁ : PolygonalLink ℝ E} {N N' : Set (E × E)} {
     · rw [eK, IsTangle.edgeSet_ins, insEdges, hN]
       simp only [g0]
   · rw [eK', IsTangle.edgeSet_ins, insEdges, hN']
-  · refine EdgeSystem.deltaEquiv_of_family
+  · refine EdgeSystem.deltaEquiv_of_straight
       (fun θ => fun o : Option (Fin n) => o.elim (g θ q) fun i => g θ (s i))
       (fun θ => fun o : Option (Fin n) => o.elim (g θ p) fun i => g θ (t i)) ?_ ?_
       (fun θ => (T θ).sys) ?_ eK₁'
