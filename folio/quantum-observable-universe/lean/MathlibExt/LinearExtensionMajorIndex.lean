@@ -170,16 +170,20 @@ theorem smallSum_eq {f : Fin m → ℕ} {τ : Equiv.Perm (Fin m)} (hτ : Monoton
   have h : f ∘ Tuple.sort f = f ∘ τ := Tuple.unique_monotone (Tuple.monotone_sort f) hτ
   exact sum_congr rfl fun i _ => congrFun h i
 
-theorem smallSum_le {f : Fin m → ℕ} (k : ℕ) (π : Equiv.Perm (Fin m)) :
-    smallSum f k ≤ ∑ i ∈ firstPlaces m k, f (π i) := by
-  rw [smallSum, sum_perm, sum_perm]
-  refine sum_le_of_lower ?_ (by rw [card_map, card_map])
+theorem lower_sort (f : Fin m → ℕ) (k : ℕ) :
+    ∀ x ∈ (firstPlaces m k).map (Tuple.sort f).toEmbedding,
+      ∀ y ∉ (firstPlaces m k).map (Tuple.sort f).toEmbedding, f x ≤ f y := by
   intro x hx y hy
   obtain ⟨i, hi, rfl⟩ := mem_map.1 hx
   obtain ⟨j, rfl⟩ := (Tuple.sort f).surjective y
   have hj : ¬ (j : ℕ) < k := fun h =>
     hy (mem_map.2 ⟨j, mem_firstPlaces.2 h, rfl⟩)
   exact Tuple.monotone_sort f (Fin.le_def.2 (by have := mem_firstPlaces.1 hi; omega))
+
+theorem smallSum_le {f : Fin m → ℕ} (k : ℕ) (π : Equiv.Perm (Fin m)) :
+    smallSum f k ≤ ∑ i ∈ firstPlaces m k, f (π i) := by
+  rw [smallSum, sum_perm, sum_perm]
+  exact sum_le_of_lower (lower_sort f k) (by rw [card_map, card_map])
 
 theorem smallSum_lt {f : Fin m → ℕ} (hf : ∀ x, 1 ≤ f x) {k l : ℕ} (hkl : k < l) (hl : l ≤ m) :
     smallSum f k < smallSum f l := by
@@ -318,9 +322,13 @@ theorem sum_sort_le {π : Equiv.Perm (Fin m)} (hπ : π ∈ linearExtensions r) 
 
 /-! ### Equality -/
 
-/-- **Equality occurs**, for a linear extension with at most `k` descents. -/
-theorem exists_eq (hr : ∀ x y, r x y → x ≤ y) {k : ℕ} (hk : k ≤ m) :
-    ∃ π ∈ linearExtensions r, des (descent π) m ≤ k ∧ (smallSum (depth r) k : ℤ) =
+/-- Let `S` contain `k` elements, none deeper than an element outside `S`. List `S` first, by
+increasing depth and with decreasing labels in each depth, and then the others with increasing
+labels. This linear extension gives equality. -/
+theorem exists_of_lower (hr : ∀ x y, r x y → x ≤ y) {k : ℕ} (hk : k ≤ m) {S : Finset (Fin m)}
+    (hScard : S.card = k) (hS : ∀ x ∈ S, ∀ y ∉ S, depth r x ≤ depth r y) :
+    ∃ π ∈ linearExtensions r, (∀ i : Fin m, π i ∈ S ↔ (i : ℕ) < k) ∧
+      (∀ i, k ≤ i → descent π i = 0) ∧ (smallSum (depth r) k : ℤ) =
       maj (descent π) m - k * des (descent π) m + ((k + 1).choose 2 : ℕ) := by
   -- depth first, then decreasing labels
   let μ : Fin m → ℕ := fun x => depth r x * m + (m - 1 - x)
@@ -339,16 +347,6 @@ theorem exists_eq (hr : ∀ x y, r x y → x ≤ y) {k : ℕ} (hk : k ≤ m) :
     · exact absurd (hμ' x y hd hxy) (by rw [h]; exact lt_irrefl _)
     · exact hxy
     · exact absurd (hμ' y x hd.symm hxy) (by rw [h]; exact lt_irrefl _)
-  let S : Finset (Fin m) := (firstPlaces m k).map (Tuple.sort μ).toEmbedding
-  have hScard : S.card = k := by rw [card_map, card_firstPlaces hk]
-  have hS : ∀ x ∈ S, ∀ y ∉ S, μ x < μ y := by
-    intro x hx y hy
-    obtain ⟨i, hi, rfl⟩ := mem_map.1 hx
-    obtain ⟨j, rfl⟩ := (Tuple.sort μ).surjective y
-    have hj : ¬ (j : ℕ) < k := fun h => hy (mem_map.2 ⟨j, mem_firstPlaces.2 h, rfl⟩)
-    refine lt_of_le_of_ne (Tuple.monotone_sort μ (Fin.le_def.2 ?_)) fun h => hy ?_
-    · have := mem_firstPlaces.1 hi; omega
-    · rw [← hμinj h]; exact hx
   -- the elements of `S` first, then the others with increasing labels
   obtain ⟨B, hB⟩ : ∃ B, ∀ x, μ x < B := ⟨univ.sup μ + 1, fun x =>
     Nat.lt_succ_of_le (le_sup (mem_univ x))⟩
@@ -400,7 +398,7 @@ theorem exists_eq (hr : ∀ x y, r x y → x ≤ y) {k : ℕ} (hk : k ≤ m) :
       by_cases hi : π i ∈ S <;> by_cases hj : π j ∈ S
       · rwa [hκin _ hi, hκin _ hj]
       · rw [hκin _ hi, hκout _ hj]; have := hB (π i); omega
-      · exact absurd (hS _ hj _ hi) (not_lt.2 hd.le)
+      · exact absurd (hS _ hj _ hi) (not_le.2 (depth_lt h hij))
       · rw [hκout _ hi, hκout _ hj]; have := Fin.lt_def.1 h; omega
   have hlate : ∀ i, k ≤ i → descent π i = 0 := fun i hi => by
     unfold descent
@@ -437,28 +435,41 @@ theorem exists_eq (hr : ∀ x y, r x y → x ≤ y) {k : ℕ} (hk : k ≤ m) :
       · have := descent_le_one π j
         have h4 : descent π j = 1 := by omega
         rw [h4]; push_cast; omega
-  refine ⟨π, hext, ?_, le_antisymm (sum_sort_le hext hk) ?_⟩
-  · have h1 : des (descent π) m ≤ ∑ i ∈ range k, 1 := by
-      rw [des]
-      refine le_trans (sum_le_sum_of_ne_zero fun i _ hi => ?_)
-        (sum_le_sum fun i _ => descent_le_one π i)
-      exact mem_range.2 (not_le.1 fun h => hi (hlate i h))
-    simpa using h1
-  · rw [← (sum_block_le π hk).2 hlate, ← sum_firstPlaces hk]
-    refine le_trans (sum_le_sum fun i hi => hblock i i.2 (mem_firstPlaces.1 hi)) ?_
-    rw [← Nat.cast_sum]
-    refine Nat.cast_le.2 ?_
-    -- `S` has the smallest sum
-    have h1 : ∑ i ∈ firstPlaces m k, depth r (π i) = ∑ x ∈ S, depth r x := by
-      rw [sum_perm]
-      refine sum_congr ?_ fun _ _ => rfl
-      ext x
-      simp only [mem_map, mem_firstPlaces]
-      exact ⟨fun ⟨i, hi, h⟩ => h ▸ (hmem i).2 hi, fun hx =>
-        ⟨π.symm x, (hmem _).1 (by simpa using hx), by simp⟩⟩
-    show ∑ i ∈ firstPlaces m k, depth r (π i) ≤ _
-    rw [h1, smallSum, sum_perm]
-    exact sum_le_of_lower (fun x hx y hy => hμd _ _ (hS x hx y hy).le)
-      (by rw [hScard, card_map, card_firstPlaces hk])
+  refine ⟨π, hext, hmem, hlate, le_antisymm (sum_sort_le hext hk) ?_⟩
+  rw [← (sum_block_le π hk).2 hlate, ← sum_firstPlaces hk]
+  refine le_trans (sum_le_sum fun i hi => hblock i i.2 (mem_firstPlaces.1 hi)) ?_
+  rw [← Nat.cast_sum]
+  refine Nat.cast_le.2 ?_
+  -- `S` has the smallest sum
+  have h1 : ∑ i ∈ firstPlaces m k, depth r (π i) = ∑ x ∈ S, depth r x := by
+    rw [sum_perm]
+    refine sum_congr ?_ fun _ _ => rfl
+    ext x
+    simp only [mem_map, mem_firstPlaces]
+    exact ⟨fun ⟨i, hi, h⟩ => h ▸ (hmem i).2 hi, fun hx =>
+      ⟨π.symm x, (hmem _).1 (by simpa using hx), by simp⟩⟩
+  show ∑ i ∈ firstPlaces m k, depth r (π i) ≤ _
+  rw [h1, smallSum, sum_perm]
+  exact sum_le_of_lower hS
+    (by rw [hScard, card_map, card_firstPlaces hk])
+
+/-- A linear extension without a descent after the place `k` has at most `k` descents. -/
+theorem des_le_of_late {π : Equiv.Perm (Fin m)} {k : ℕ} (h : ∀ i, k ≤ i → descent π i = 0) :
+    des (descent π) m ≤ k := by
+  have h1 : des (descent π) m ≤ ∑ i ∈ range k, 1 := by
+    rw [des]
+    refine le_trans (sum_le_sum_of_ne_zero fun i _ hi => ?_)
+      (sum_le_sum fun i _ => descent_le_one π i)
+    exact mem_range.2 (not_le.1 fun h' => hi (h i h'))
+  simpa using h1
+
+/-- **Equality occurs**, for a linear extension with at most `k` descents. -/
+theorem exists_eq (hr : ∀ x y, r x y → x ≤ y) {k : ℕ} (hk : k ≤ m) :
+    ∃ π ∈ linearExtensions r, des (descent π) m ≤ k ∧ (smallSum (depth r) k : ℤ) =
+      maj (descent π) m - k * des (descent π) m + ((k + 1).choose 2 : ℕ) := by
+  obtain ⟨π, hπ, -, h, he⟩ := exists_of_lower (r := r) hr hk
+    (S := (firstPlaces m k).map (Tuple.sort (depth r)).toEmbedding)
+    (by rw [card_map, card_firstPlaces hk]) (lower_sort _ _)
+  exact ⟨π, hπ, des_le_of_late h, he⟩
 
 end MathlibExt.LinearExtensionMajorIndex

@@ -421,29 +421,44 @@ noncomputable def lowExp (π : Equiv.Perm (Fin m)) (k : ℕ) : ℤ :=
 
 variable {r : Fin m → Fin m → Prop} [DecidableRel r]
 
+/-- **Kim and Song, Lemma 4.3.** For `des π ≤ k ≤ m` the contribution of `π` to the coefficient of
+`x^k` starts at the exponent `maj π - k des π + k (k + 1) / 2`, with coefficient one. -/
+theorem term_lowest (π : Equiv.Perm (Fin m)) {k : ℕ} (hsk : des (descent π) m ≤ k) (hk : k ≤ m) :
+    Lead 1 ((term π).coeff k) (lowExp π k) 1 := by
+  have hs := des_le π
+  obtain ⟨h1, -⟩ := prod_low (des (descent π) m) (m - des (descent π) m) k (by omega)
+  rw [coeff_term]
+  have h3 := (lead_T 1 (maj (descent π) m)).mul (h1 hsk)
+  have h4 : (maj (descent π) m : ℤ) + (-((des (descent π) m).choose 2 : ℕ) +
+      ((k - des (descent π) m + 1).choose 2 : ℕ)) = lowExp π k := by
+    have h5 := two_mul_choose (des (descent π) m)
+    have h6 := two_mul_choose (k - des (descent π) m + 1)
+    have h7 := two_mul_choose (k + 1)
+    push_cast [Nat.cast_sub hsk] at h6 h7
+    rw [lowExp]
+    nlinarith
+  rwa [h4, one_mul] at h3
+
+/-- Every exponent in the contribution of `π` is at least `maj π - des π (des π - 1) / 2`. -/
+theorem term_lowest' (π : Equiv.Perm (Fin m)) {k : ℕ} (hk : k ≤ m) :
+    ∃ c, Lead 1 ((term π).coeff k) (maj (descent π) m - (des (descent π) m).choose 2) c := by
+  have hs := des_le π
+  obtain ⟨-, c, h2⟩ := prod_low (des (descent π) m) (m - des (descent π) m) k (by omega)
+  rw [coeff_term]
+  exact ⟨_, (lead_T 1 (maj (descent π) m)).mul h2⟩
+
 theorem term_low {π : Equiv.Perm (Fin m)} (hπ : π ∈ linearExtensions r) {k : ℕ} (hk : k ≤ m) :
     Lead 1 ((term π).coeff k) (smallSum (depth r) k)
       (if des (descent π) m ≤ k ∧ lowExp π k = smallSum (depth r) k then 1 else 0) := by
   have hs := des_le π
   have hsum := sum_sort_le hπ hk
-  obtain ⟨h1, c, h2⟩ := prod_low (des (descent π) m) (m - des (descent π) m) k (by omega)
-  rw [coeff_term]
   by_cases hsk : des (descent π) m ≤ k
-  · have h3 := (lead_T 1 (maj (descent π) m)).mul (h1 hsk)
-    have h4 : (maj (descent π) m : ℤ) + (-((des (descent π) m).choose 2 : ℕ) +
-        ((k - des (descent π) m + 1).choose 2 : ℕ)) = lowExp π k := by
-      have h5 := two_mul_choose (des (descent π) m)
-      have h6 := two_mul_choose (k - des (descent π) m + 1)
-      have h7 := two_mul_choose (k + 1)
-      push_cast [Nat.cast_sub hsk] at h6 h7
-      rw [lowExp]
-      nlinarith
-    rw [h4, one_mul] at h3
+  · have h3 := term_lowest π hsk hk
     split_ifs with h
     · rwa [h.2] at h3
     · exact h3.weaken_low (lt_of_le_of_ne hsum fun h' => h ⟨hsk, h'.symm⟩)
   · rw [if_neg fun h => hsk h.1]
-    have h3 := (lead_T 1 (maj (descent π) m)).mul h2
+    obtain ⟨c, h3⟩ := term_lowest' π hk
     refine h3.weaken_low ?_
     have h4 := sum_sort_le hπ (k := des (descent π) m) (by omega)
     have h5 := smallSum_lt (one_le_depth (r := r)) (not_le.1 hsk) (by omega)

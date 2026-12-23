@@ -173,7 +173,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQEhrhart.lean:kimSong"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "This entry is a sentence of the paper that cites Proposition 2.2, proved as `kimSong`.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -189,7 +196,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/ChapotonNewtonConjecture.lean:chapoton_conjecture_natural",
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeNewtonPolygon.lean:newton_numerator"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Both sides of the printed equivalence are proved, for every naturally labelled poset, with h' = m (m + 1) / 2 and h = h' - deg φ.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -230,7 +245,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionEquality.lean:exists_remove",
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionEquality.lean:exists_truncate"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every relation that respects the labels.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "lemma",
@@ -246,7 +269,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionEquality.lean:kimSong_partition"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "The printed lemma is corrected: the sets B_i must have k elements together, since empty sets are a counterexample otherwise. The equality case is proved in the same form.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -262,7 +292,17 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionMajorIndex.lean:sum_sort_le",
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionMajorIndex.lean:exists_eq",
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionEquality.lean:eq_iff_blocks",
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionEquality.lean:printed_equality_fails"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "The inequality and its attainment are proved as printed. The equality case is corrected: one must add that the first k entries lie in the first p blocks (`eq_iff_blocks`). `printed_equality_fails` is a counterexample with two incomparable elements, k = 2 and the identity.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "corollary",
@@ -278,7 +318,17 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionMajorIndex.lean:exists_eq",
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionMajorIndex.lean:sum_sort_le",
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionEquality.lean:exists_eq_with_descent_iff",
+        "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionEquality.lean:printed_descent_fails"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "The first half is proved as printed. The second half is corrected: a linear extension with 1 to k descents attains the minimum exactly when two elements have the same depth at most k (`exists_eq_with_descent_iff`). `printed_descent_fails` is a counterexample with three elements, 0 below 1 and 2, and k = 1. Theorem 2.5 of the paper is not affected.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "lemma",
@@ -294,7 +344,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeNewtonPolygon.lean:term_lowest"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for des π ≤ k ≤ m, with coefficient one at the lowest exponent (`term_lowest`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "lemma",
@@ -310,7 +367,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeLowestTerms.lean:lead_descents",
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeLowestTerms.lean:exists_descent_iff"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved with a positive coefficient at the lowest exponent (`lead_descents`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "lemma",
@@ -326,7 +391,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeNewtonPolygon.lean:term_lowest"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "This entry is a sentence of the paper that cites Lemma 4.3, proved as `term_lowest`.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     }
   ]
 }
