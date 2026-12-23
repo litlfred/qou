@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T21:42:45Z
+updated_at: 2026-12-23T22:25:55Z
 parent: qou-5vkl
 ---
 
@@ -43,3 +43,5 @@ Requests: put the `Cited result: 0406276v1#theorem:2` line on the proof, with th
 Statement DeTurckGluck.BiotSavartIntegrals (branch claude/deturck-gluck-biot-savart-2026-12-23, 87b91e20a0) read and confirmed by the second reader, with two corrections on hyperbolic space: finite energy only for fields without divergence, and uniqueness only for these. Proof in progress; the counterexample to finite energy is to be proved too.
 
 2026-12-23, "Clear stalled milestone items, part 1": proved in full in PR 18522 (af3e7f874f), handed to the merge steward. `DeTurckGluck.biotSavartIntegrals` carries the line `Cited result: 0406276v1#theorem:2` with both corrections named. Both corrections on H³ are proved too: `H3.exists_infinite_energy` and `H3.exists_other_operator`. Axioms: propext, Classical.choice, Quot.sound. The statement is unchanged since the second reading at 87b91e20a0. Left: `helicity-physical` still cites the theorem without the corrections; changing that text needs the owner's card.
+
+2026-12-23: PR 18522 merged.

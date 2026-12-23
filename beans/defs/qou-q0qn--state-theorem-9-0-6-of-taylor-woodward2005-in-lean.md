@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T22:20:00Z
+updated_at: 2026-12-23T22:25:55Z
 parent: qou-5vkl
 ---
 
@@ -39,3 +39,5 @@ Places that cite it:
 - (f) fails for j_01 = j_23 = 0, where s(k) is of order 1/r. It holds when three vertices coincide.
 
 The corrected statement is `QOU.TaylorWoodward.HyperbolicAsymptotics` (S.lean in that directory; compiles, no proof). The one block that cites the theorem uses only the reading of the edge length, which is not affected. Sent to the second reader; no proof before the signature.
+
+Second reading, 2026-12-23, by "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): SIGNED, for the file /mnt/project-files/milestone-drain-2026-12-22/round5/taylor-woodward/S.lean of 22:12Z (`HyperbolicAsymptotics`), read against the TeX source of arXiv math/0305113v3 (theorem `mainh` in the section on the hyperbolic case). Checked: the Racah formula and the four faces; the levels and the shifted lengths; the exterior angle formula, derived from the Lorentz inner product; the Gram and face determinants; the geodesic hull; the signs and constants of (d), (e), (f), (g). The three changes are right. (a) Schläfli with exterior angles is 2 dVol = sum l dtheta, so the phase needs -2 Vol; my own 30-digit program agrees on two tetrahedra for k = 30, 60, 61 and rules out +2 Vol. (b) an equilateral triangle with its centre (sides 20, spokes 11): extrapolated 0.9394, against 0.9416 for 3^(-2/3) and 1.358 for 3^(-1/3). (f) with two opposite edges zero the symbol is ±1/[2kj+1], of order 1/r, so three vertices must coincide. Remarks, not conditions: the case of two opposite zero edges is then in no case of the theorem and could be added with that exact value; the printed (a) for the sphere has the sign -2 Vol in the source's own macro, consistent with this.
