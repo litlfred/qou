@@ -1171,5 +1171,12 @@
     }
    ]
   }
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "atomic problem at classical coupling; the producer never reads q0",
+ "engine": "python",
+ "computedAt": "2026-12-22T23:11:59.481527+00:00",
+ "scriptFile": "one_valence_second_order.py",
+ "scriptHash": "f556df60b2a0",
+ "commitSha": "aed4e6b25ee91532d53c6bc1cc36a7f03f2b63e6"
 }

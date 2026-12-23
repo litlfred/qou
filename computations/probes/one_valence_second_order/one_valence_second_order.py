@@ -432,7 +432,7 @@ def main():
                 ip1 = -to_mpf(Fr(-Z * Z, 2 * n * n) + Z * C)
                 d2 = mpm.mpf(w["delta_E2"][f"{n}{L_LETTER[l]}"]["value"])
                 ip2 = ip1 - d2
-                ipo = (limit - obs[val]) / hartree_cm
+                ipo = to_mpf(limit - obs[val]) / hartree_cm
                 zion = Z - 2
                 rows.append({
                     "level": f"{n}{L_LETTER[l]}", "IP_obs": s(ipo, 10),

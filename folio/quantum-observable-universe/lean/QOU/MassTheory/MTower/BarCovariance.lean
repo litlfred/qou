@@ -29,9 +29,11 @@ theorem bar_tl_generator (q qi : R) (σ σinv : A)
     qi • (1 : A) - σinv = q • (1 : A) - σ := by
   rw [hinv]; module
 
-/-- One Markov step under bar: if `τ(x σ⁻¹) = z̄ τ(x)` with `z̄ = z − h`, then the bar image of
-`τ(x σ) = z τ(x)` is consistent: `bar(z) · bar(τ x) = (z − h) · bar(τ x)` exactly when
-`bar z = z − h`. -/
+/-- The scalar step of the Markov recursion under bar: when `bar z = z − h`, the bar image
+`bar(z) · bar(τ x)` of `τ(x σ) = z τ(x)` equals `(z − h) · bar(τ x)`, which is the value
+`τ(x σ⁻¹) = (z − h) τ(x)` takes on `bar x`. This is substitution of the hypothesis. The full
+statement, for every signed word on any number of strands, is
+`QOU.IwahoriHecke.MarkovTraceSymmetries.mirror_law`. -/
 theorem bar_markov_step (q qi z zbar tbar : R) (hz : zbar = z - (q - qi)) :
     zbar * tbar = (z - (q - qi)) * tbar := by
   rw [hz]

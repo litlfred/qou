@@ -1,4 +1,4 @@
-Let the ground ring be an integral domain in which $[2]_q = q + q^{-1} \neq 0$. The standard representation $V_{(2,1)}$ of $H_3(q)$ restricts to $H_2(q)$ as the direct sum of its two one-dimensional irreducible representations:
+Let the ground ring be an integral domain in which $[2]_q = q + q^{-1}$ is a unit (non-zero suffices for the distinctness of the two one-dimensional representations; the splitting idempotents $(\sigma \pm q^{\mp 1})/[2]_q$ need the unit). The standard representation $V_{(2,1)}$ of $H_3(q)$ restricts to $H_2(q)$ as the direct sum of its two one-dimensional irreducible representations:
 $$
   V_{(2,1)} \big\downarrow_{H_2}
   = V_{(2)} \oplus V_{(1,1)}.

@@ -8,7 +8,8 @@ import FothLeitner2003.Iwasawa
 Each statement here is used in [fothleitner2003, §2, §7] and is proved in the cited
 source, not in the paper. Each carries `sorry` with its `-- Ref:` (Bruhat existence and uniqueness, and Iwasawa, are now proved). The only other
 `sorry`s in the `FothLeitner2003` library are the errata's statements as printed
-(`lemma_3_6_as_printed`, `comm_S_E_as_printed`, `comm_S_H_as_printed`, `g_as_printed`),
+(`lemma_3_6_as_printed`, `comm_S_E_as_printed`, `comm_S_H_as_printed`, `g_as_printed`,
+`theorem_5_7_as_printed`, `lemma_5_5_as_printed`, `prop_5_1_as_printed`),
 each kept beside its proved correction (process `paper-erratum-formalisation`).
 
 | declaration | source |

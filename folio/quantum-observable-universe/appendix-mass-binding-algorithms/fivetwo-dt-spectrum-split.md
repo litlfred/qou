@@ -41,8 +41,8 @@ readings of the leading Stokes data are **four different integers**:
 the $\tau$-even sum $\mathrm{dt}^{+} + \mathrm{dt}^{-} = 7$, the two spectrum
 members $\mathrm{dt}^{+} = 4$ and $\mathrm{dt}^{-} = 3$, and the $\tau$-odd
 difference $\mathrm{dt}^{+} - \mathrm{dt}^{-} = 1$. These are pairwise
-distinct, so the amphichiral collapse — all four readings equal, as they are
-for $4_1$ — does not occur.
+distinct, so the amphichiral collapse, in which the two members agree and the
+odd difference vanishes (for $4_1$ the readings are $3, 3, 6, 0$), does not occur.
 
 > **The $7$ here is the $\tau$-even sum $4+3$ and nothing more.** It is not
 > identified with $\det(5_2) = 7$, and no such identification is claimed or

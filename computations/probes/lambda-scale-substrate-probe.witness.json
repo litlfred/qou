@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T17:08:53.770396+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2026-12-22T22:13:54.836116+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "probe_1_proton_within_10ppm",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 17,
   "computation": "lambda-scale-substrate-probe",
   "scriptFile": "lambda_scale_substrate_probe.py",
   "scriptHash": "0fbad7f5e087",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -28,13 +28,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
+    "cvxpy": "absent",
     "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
@@ -60,10 +60,10 @@
       "diff_ppm": "5.8314255319922447032"
     },
     "probe_2_neutron_common_form": {
-      "lambda_n_target": "2.463343117400780885468567",
+      "lambda_n_target": "2.46334311779404936794014",
       "5/2 - h²·G (same as proton)": "2.459966616732275056431413",
-      "Δ in λ (n - common form)": "0.00337650066850583",
-      "ΔS(n) implied (× m_e MeV)": "1.2878609 MeV",
+      "Δ in λ (n - common form)": "0.00337650106177431",
+      "ΔS(n) implied (× m_e MeV)": "1.287861 MeV",
       "interpretation": "If λ has common substrate value 5/2 − h²·G + small, the p/n split lives in S(B) Skein. ΔS(n) - ΔS(p) should equal the Δm_pn ≈ 1.293 MeV / m_e."
     },
     "probe_3_h4_correction": {

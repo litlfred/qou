@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-21T02:30:36.931450+00:00",
-  "commitSha": "0d9159ee04bc8b1dbc44d7a9236dab52fcbb9672",
+  "computedAt": "2026-12-22T22:15:31.923535+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "commutant_diagonal",
@@ -190,11 +190,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 106,
+  "durationMs": 119,
   "computation": "qbeta-yukawa-higgs-pairing",
   "scriptFile": "qbeta_yukawa_higgs_pairing_probe.py",
   "scriptHash": "cb791cfb5f52",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -203,14 +203,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ae1028699afd20c5"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -268,7 +268,7 @@
       "gap_compress_vev_d_over_b": "1.109978582751380807591669095610768879874",
       "gap_compress_vev_u_over_b": "-0.9009182839557414921608228824810939360147",
       "split_neutral_idempotent_normalisation": "1 (exact, q-independent; unit undetermined)",
-      "codata_Qbeta_over_me_comparison_only": "1.53098828921980775193047392987"
+      "codata_Qbeta_over_me_comparison_only": "1.53098858276248488943839400509"
     },
     "physics_note": "Arm 4 gives energy to ν, not e⁻ — opposite to the SM, where the 3-point vertex L̄Φe_R (right-handed singlet) makes e⁻ massive. The strand model has no right-handed singlet.",
     "premise_L": "assumed for arms 3-4 (undecided by owner); under ¬L only the object-level selection rule (vev pairs with neutral objects only) survives",

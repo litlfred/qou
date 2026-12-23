@@ -15,11 +15,8 @@
   "title": "Vanishing above the diagonal of the length-filtered limit page, at every $n$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence",
-    "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse"
-  ],
-  "cites": [
-    "references/dipper-james1986",
-    "references/weibel1994"
+    "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse",
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
   ],
   "tags": [
     "spectral-sequence",
@@ -27,7 +24,7 @@
     "coxeter-length",
     "shell-condensation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.FirstPage.PermLength.hecke_generic_limit_page",
+  "leanRef": "qou:QOU.BraidKnot.hecke_length_limit_page_vanishing",
   "text": "hecke-length-limit-page-vanishing.md",
   "provenance": "authored"
 }
