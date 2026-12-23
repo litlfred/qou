@@ -527,6 +527,23 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1a561086f1b6",
+          "ts": "664ab8222aa8",
+          "lean": "5a295aee480e"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q not a root of unity and beta_m supported on lambda, a photon times beta_m stays on lambda inside H_n(q); one strand further its support lies in the partitions containing lambda with one box more, and on the tensor power only those with at most two rows remain. Lean: pieri_photon_shift: the same three clauses for the photon itself, with support read as nonvanishing of the seminormal matrix of the block. The two readings of support agree through the isomorphism of the linked semisimplicity criterion; e_mu e_lambda recomputed exactly for the levels 2 to 3 and 3 to 4.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:12:43.000Z",
+        "reviewed_sha": "a1afaa8a0a67cd81ee74dc5b5a469241d0ecba28",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2356,6 +2373,23 @@
         "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
         "reviewed_at": "2026-12-23T04:04:29.000Z",
         "reviewed_sha": "d4ebc53d0e06aabbaeecec76a9d31880257b0e3e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "1a561086f1b6",
+          "ts": "664ab8222aa8",
+          "lean": "5a295aee480e"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q not a root of unity and beta_m supported on lambda, a photon times beta_m stays on lambda inside H_n(q); one strand further its support lies in the partitions containing lambda with one box more, and on the tensor power only those with at most two rows remain. Lean: pieri_photon_shift: the same three clauses for the photon itself, with support read as nonvanishing of the seminormal matrix of the block. The two readings of support agree through the isomorphism of the linked semisimplicity criterion; e_mu e_lambda recomputed exactly for the levels 2 to 3 and 3 to 4.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:12:43.000Z",
+        "reviewed_sha": "a1afaa8a0a67cd81ee74dc5b5a469241d0ecba28",
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-a49d84de",
