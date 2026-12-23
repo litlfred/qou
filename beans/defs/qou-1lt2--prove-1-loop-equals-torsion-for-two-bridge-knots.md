@@ -23,3 +23,5 @@ Route: both invariants as explicit determinants (Neumann-Zagier matrices of the 
 triangulation; the Hessian of the diagram potential), stated for any solution of the gluing
 equations where it holds, then flattening and variable reduction (GY section 4), then OT 1.1.
 Claimed by thread "Complete the surreals appendix results" (2026-12-23 06:4xZ, ALLOCATION.md).
+
+- 2026-12-23 08:03Z owner card: "Also build 3-manifold topology" (no cited triangulation fact). Proved so far on claude/one-loop-torsion-two-bridge (local, bundle in project files): Pivot, Reduction (GY L4.6), LogDeriv (L4.8 change of variables), Hessian. Next: combinatorial ideal triangulations (T1).
