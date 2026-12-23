@@ -75,3 +75,16 @@ Over prime fields, A + C + D + E prove the formula; B is needed for general F.
 - Gross–Koblitz thread confirmed (04:24Z) HD is this thread's; GK there is prime-field and analytic.
 
 - 2026-12-23 05:05Z: odd characteristic PROVED in Lean, standard axioms only. `HasseDavenport.hasse_Davenport_local` (local ring), `hasseDavenport_of_frob` (any char-0 domain), `hasseDavenport_complex` (ℂ, ringChar F ≠ 2), and `QOU…GammaGaussSpectralDual.hasseDavenportProduct_of_ringChar_ne_two`. Local branch `claude/hasse-davenport-stickelberger` (head b7676c4b7a), bundle at /mnt/project-files/hasse-davenport-lane/hasse-davenport-stickelberger.bundle (range b7b8dc177b..HEAD). Remaining: characteristic 2 sign (needs a mod-4 congruence), base-ring exceptions, gates, review, owner card. Waiting on the open-conjectures patch to land before any PR.
+
+## 2026-12-23: characteristic two proved; the formula now holds for every finite field
+
+`QOU.Transcendental.Zeta.GammaGaussSpectralDual.hasseDavenportProduct : HasseDavenportProduct F`
+holds with no hypothesis on F (standard axioms only). Characteristic two: Gauss sums mod 4
+(`MathlibExt/GaussSumModFour.lean`), the parity identity for the cyclic-run count
+(`MathlibExt/HasseDavenportSign.lean`), the exact formula in a local ring with maximal ideal 2O
+(`MathlibExt/HasseDavenportExactTwo.lean`), Witt vectors of F_q and the transfer to ℂ
+(`MathlibExt/HasseDavenportCharTwo.lean`). Strangler ratchets clean; one base-ring exception for
+`MathlibExt/CyclotomicDegree.lean` (field degree) needs review. Local branch
+`claude/hasse-davenport-stickelberger`, bundle in project files `hasse-davenport-lane/`. Waiting on:
+independent review, the open-conjectures Stickelberger PR landing, the owner card for a PR, and
+the owner's word on the content block that still calls this a cited theorem.
