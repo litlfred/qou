@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:04:07.279965+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:02:16.306449+00:00",
+  "commitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
   "assertions": [
     {
       "name": "all_weight_checks_pass",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 65,
   "computation": "weight-factor-audit",
   "scriptFile": "weight_factor_audit.py",
-  "scriptHash": "16074ce9619e",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "80f1c81ee75e",
+  "scriptCommitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +25,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -54,8 +52,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 2,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -63,8 +61,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 3,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -72,8 +70,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 4,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -81,8 +79,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 5,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -90,8 +88,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 6,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -99,8 +97,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 7,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -108,8 +106,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 8,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -117,8 +115,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 9,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -126,8 +124,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 10,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -135,8 +133,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 11,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -144,8 +142,8 @@
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": 12,
-        "computed": 1.0,
-        "expected": 1.0,
+        "computed": 1,
+        "expected": 1,
         "tolerance": "1e-12",
         "passed": true
       },
@@ -153,106 +151,106 @@
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 2,
-        "computed": 0.9945810912098311,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "0.994581091209831111991678463329739263696381460657027952697055",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 3,
-        "computed": 0.9874402297736877,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "0.987440229773687729117875218675544503499448071254581678588923",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 4,
-        "computed": 0.9821653238356108,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "0.982165323835610783872076092737614714004675076537149970300383",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 5,
-        "computed": 0.9822241482832541,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "0.982224148283254053452615576237827417930881915033070938957922",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 6,
-        "computed": 0.9910795236373502,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "0.991079523637350140711333719064374092128516167076286715838465",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 7,
-        "computed": 1.0124260879056353,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "1.01242608790563518029852827401751565129778957401602130898711",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 8,
-        "computed": 1.0505601475920447,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "1.05056014759204468186051942893970098473421544889097557595063",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 9,
-        "computed": 1.110923134957398,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "1.11092313495739793519940970273453586672159312269230123613067",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 10,
-        "computed": 1.2009058741164673,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "1.20090587411646723978223349098174829773813419959349815271604",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 11,
-        "computed": 1.3310773313416409,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "1.33107733134164094190544794037640940918302880566195802227827",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": 12,
-        "computed": 1.5171332137678588,
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
+        "computed": "1.51713321376785876032235615304042149175999670547910791885700",
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
         "passed_at_n12": true
       },
       {
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 2,
-        "computed": 2.0,
+        "computed": "2.00000000000000000000000000000000000000000000000000000000000",
         "well_defined_positive": true,
         "passed": true
       },
@@ -260,7 +258,7 @@
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 3,
-        "computed": 2.4972905456049155,
+        "computed": "2.49729054560491555599583923166486963184819073032851298592523",
         "well_defined_positive": true,
         "passed": true
       },
@@ -268,7 +266,7 @@
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 4,
-        "computed": 3.146400763219617,
+        "computed": "3.14640076321961733666367003827572440575632045128537416200949",
         "well_defined_positive": true,
         "passed": true
       },
@@ -276,7 +274,7 @@
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 5,
-        "computed": 3.0305252850370716,
+        "computed": "3.03052528503707153139117040392100089047732708876125176542550",
         "well_defined_positive": true,
         "passed": true
       },
@@ -284,7 +282,7 @@
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 6,
-        "computed": 3.2021340012217463,
+        "computed": "3.20213400122174624478768884572638244073518300589281225886129",
         "well_defined_positive": true,
         "passed": true
       },
@@ -292,7 +290,7 @@
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 7,
-        "computed": 2.8644515600238667,
+        "computed": "2.86445156002386688849477237337029837922547108487920844344346",
         "well_defined_positive": true,
         "passed": true
       },
@@ -300,7 +298,7 @@
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 8,
-        "computed": 2.7594270348313206,
+        "computed": "2.75942703483132065322831417865029832461363669719849594605265",
         "well_defined_positive": true,
         "passed": true
       },
@@ -308,7 +306,7 @@
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 9,
-        "computed": 2.5438838469814624,
+        "computed": "2.54388384698146237404142618324555388735371328742963996046804",
         "well_defined_positive": true,
         "passed": true
       },
@@ -316,7 +314,7 @@
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 10,
-        "computed": 2.4273321415960263,
+        "computed": "2.42733214159602630598237020625576599491593163780072770739525",
         "well_defined_positive": true,
         "passed": true
       },
@@ -324,7 +322,7 @@
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 11,
-        "computed": 2.313757440055206,
+        "computed": "2.31375744005520573395911824755979898426264074506410959920209",
         "well_defined_positive": true,
         "passed": true
       },
@@ -332,16 +330,16 @@
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": 12,
-        "computed": 2.251934048039023,
+        "computed": "2.25193404803902282357771923355792098445001384748233354846430",
         "well_defined_positive": true,
         "passed": true
       },
       {
         "check": "C8",
         "name": "Markov parameter z = q^3/(q^2 + 1) at q_0 (convention D)",
-        "computed_z": "0.612688037146465251595829863945899248026308391545064759724287",
-        "classical_limit_distance": "0.112688037146465251595829863945899248026308391545064759724287",
-        "expected": "0.612688037146465251595829863945899248026308391545064759724287",
+        "computed_z": "0.6126880371464652515958298639458992480263083915450647597242866851041912",
+        "classical_limit_distance": "0.1126880371464652515958298639458992480263083915450647597242866851041912",
+        "expected": "0.6126880371464652515958298639458992480263083915450647597242866851041912",
         "well_defined_positive": true,
         "passed": true
       }
