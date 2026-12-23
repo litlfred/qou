@@ -649,7 +649,8 @@ theorem filt_top_ker : HasNabla q h.top.ker := by
           change φ ((DP.univ q).E (k : ℕ) • x) = -(z q (-(k : ℤ)) * _) at this
           show z q k * φ ((DP.univ q).E (k : ℕ) • x) + φ ((DP.univ q).E ((k : ℤ) - 1) • y) = 0
           rw [this, mul_neg, ← mul_assoc, ← z_add, add_neg_cancel, z_zero, one_mul, neg_add_cancel]
-        · show z q _ * φ ((DP.univ q).E _ • x) + φ ((DP.univ q).E (((b + 1 + 1 : ℕ) : ℤ) - 1) • y) = 0
+        · show z q _ * φ ((DP.univ q).E _ • x)
+            + φ ((DP.univ q).E (((b + 1 + 1 : ℕ) : ℤ) - 1) • y) = 0
           rw [h.E _ (by push_cast; omega), mul_zero, zero_add,
             show ((b + 1 + 1 : ℕ) : ℤ) - 1 = ((b + 1 : ℕ) : ℤ) by push_cast; ring, hy2]
       refine ⟨⟨_, ht⟩, funext fun k => ?_⟩

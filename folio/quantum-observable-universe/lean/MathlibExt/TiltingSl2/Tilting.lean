@@ -137,7 +137,8 @@ theorem isDelta_triv : IsDelta q 0 (Triv q) := by
   · have h : ∀ c, comb (q := q) (M := Triv q) 0 (1 : A) c = c 0 := fun c => by
       rw [comb_apply]
       refine (Fin.sum_univ_one _).trans ((triv_sc _ _).trans ?_)
-      rw [show (DP.univ q).F (((0 : Fin (0 + 1)) : ℕ) : ℤ) • (show Triv q from (1 : A)) = (1 : A) from
+      rw [show (DP.univ q).F (((0 : Fin (0 + 1)) : ℕ) : ℤ) • (show Triv q from (1 : A))
+          = (1 : A) from
         (triv_gen (.F 0) _).trans (by simp [DP.onGen, DP.triv])]
       exact mul_one (c 0)
     refine ⟨fun c c' hc => funext fun k => ?_, fun x => ⟨fun _ => x, h _⟩⟩
@@ -208,8 +209,19 @@ theorem IsDelta.nonempty_equiv {a : ℕ} {C D : Type u} [AddCommGroup C] [Module
   obtain ⟨w, hw, hb'⟩ := hD
   obtain ⟨f, hf⟩ := exists_lift hv hb hw
   obtain ⟨g, hg⟩ := exists_lift hw hb' hv
-  exact ⟨LinearEquiv.ofLinear f g (hom_ext_of_comb hb'.2 (by rw [LinearMap.comp_apply, hg, hf]; rfl))
+  exact ⟨LinearEquiv.ofLinear f g
+    (hom_ext_of_comb hb'.2 (by rw [LinearMap.comp_apply, hg, hf]; rfl))
     (hom_ext_of_comb hb.2 (by rw [LinearMap.comp_apply, hf, hg]; rfl))⟩
+
+variable (q) in
+/-- There is a Weyl module `Δ(n)` for every `n`. -/
+theorem exists_isDelta (n : ℕ) :
+    ∃ (C : Type u) (_ : AddCommGroup C) (_ : Module (U q) C), IsDelta q n C := by
+  induction n with
+  | zero => exact ⟨Triv q, _, _, isDelta_triv⟩
+  | succ n ih =>
+    obtain ⟨C, _, _, v, hv, hb⟩ := ih
+    exact ⟨hv.top.span, _, _, isDelta_top hv hb⟩
 
 /-- `Δ(n)` is a submodule of `V^{⊗ n}`, and the quotient has a Weyl filtration. -/
 theorem exists_delta_tpow (n : ℕ) {D : Type u} [AddCommGroup D] [Module (U q) D]
@@ -266,12 +278,7 @@ theorem exists_delta_tpow (n : ℕ) {D : Type u} [AddCommGroup D] [Module (U q) 
           have : t ∈ LinearMap.range (Tw.map ι) := by rw [hex]; exact hx
           obtain ⟨y, rfl⟩ := this
           exact ⟨S.mkQ y, rfl⟩
-    clear ih hD
-    induction n with
-    | zero => exact ⟨Triv q, _, _, isDelta_triv⟩
-    | succ n ih =>
-      obtain ⟨C, _, _, v, hv, hb⟩ := ih
-      exact ⟨hv.top.span, _, _, isDelta_top hv hb⟩
+    exact exists_isDelta q n
 
 /-! ### The theorem -/
 

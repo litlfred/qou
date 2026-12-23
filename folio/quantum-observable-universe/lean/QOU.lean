@@ -9696,3 +9696,5 @@ import QOU.BraidsAndKnots.BraidClosureSurface
 import QOU.BraidsAndKnots.KashaevLinkModel
 import QOU.BraidsAndKnots.KashaevLinkTypes
 import QOU.BringsSurface.EmbeddabilityClosure
+import MathlibExt.TiltingSl2.Summand
+import HeckeTemperleyLieb.TiltingTemperleyLieb

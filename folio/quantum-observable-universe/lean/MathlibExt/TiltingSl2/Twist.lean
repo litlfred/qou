@@ -70,7 +70,8 @@ theorem F_mul_corner (a b : ℕ) :
     smul_mul_assoc, smul_mul_assoc, smul_smul, smul_smul, smul_smul, smul_smul, ← add_smul]
   congr 1
   have h := qBinom_pascal' q a (b + 1)
-  have e1 : z q (a : ℤ) * z q (2 * ((b + 1 : ℕ) : ℤ)) = z q ((b + 1 : ℕ) : ℤ) * z q (a + 1 + b) := by
+  have e1 : z q (a : ℤ) * z q (2 * ((b + 1 : ℕ) : ℤ))
+      = z q ((b + 1 : ℕ) : ℤ) * z q (a + 1 + b) := by
     rw [← z_add, ← z_add]; congr 1; push_cast; ring
   have e2 : z q (b : ℤ) = z q (-((a + 1 : ℕ) : ℤ)) * z q (a + 1 + b) := by
     rw [← z_add]; congr 1; push_cast; ring
@@ -160,7 +161,8 @@ theorem EF_corner₂₂ :
         + qbz q (ν - 1 + a - b) t • z q (-(a - t)) • (ρ.F (b - t) * ρ.E (a - t) * ρ.P ν) :=
     fun t => by rw [add_mul, h2, smul_add, mul_smul_comm, smul_mul_assoc]
   rw [Finset.sum_congr rfl fun t _ => h3 t, smul_mul_assoc, smul_mul_assoc, h1,
-    Finset.sum_add_distrib, Finset.sum_range_succ (fun t : ℕ => qbz q (ν - 1 + a - b) t • z q (b + t + 1 - 2 * a - ν) •
+    Finset.sum_add_distrib, Finset.sum_range_succ
+      (fun t : ℕ => qbz q (ν - 1 + a - b) t • z q (b + t + 1 - 2 * a - ν) •
       (ρ.F (b - t - 1) * ρ.E (a - t - 1) * ρ.P ν)) a, hlast, mul_zero, zero_mul,
     smul_zero, smul_zero, add_zero, Finset.sum_range_succ' _ a, Finset.sum_range_succ' _ a,
     ← add_assoc, ← Finset.sum_add_distrib, smul_add, Finset.smul_sum]

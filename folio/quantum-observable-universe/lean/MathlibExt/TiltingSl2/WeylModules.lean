@@ -165,7 +165,8 @@ noncomputable def Prim.span (h : Prim (q := q) a y) : Submodule (U q) M where
   smul_mem' u x hx := by
     change x ∈ (comb (q := q) a y).range at hx
     change u • x ∈ (comb (q := q) a y).range
-    have hu : u ∈ Algebra.adjoin A (Set.range (U.gen q)) := by rw [U.adjoin_gen]; exact Algebra.mem_top
+    have hu : u ∈ Algebra.adjoin A (Set.range (U.gen q)) := by
+      rw [U.adjoin_gen]; exact Algebra.mem_top
     induction hu using Algebra.adjoin_induction generalizing x with
     | mem u hu =>
       obtain ⟨g, rfl⟩ := hu
