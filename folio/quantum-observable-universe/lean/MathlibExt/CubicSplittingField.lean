@@ -11,7 +11,8 @@ Let `f ∈ ℚ[X]` be irreducible of degree `3`, `L` its splitting field, and `�
 * `[L : ℚ] = 6` (`finrank_splittingField_eq_six`);
 * the Galois group acts on the three roots as the full symmetric group
   (`galActionHom_bijective`);
-* `ℚ(δ)` is the only intermediate field of degree `2` (`finrank_eq_two_iff`).
+* `ℚ(δ)` is the only intermediate field of degree `2` (`finrank_eq_two_iff`);
+* if `σ` fixes a root `y` and `σ δ = -δ`, the `-1` eigenspace of `σ` is `ℚ(y)·δ` (`odd_iff`).
 
 The uniqueness needs no Galois correspondence: two different quadratic subfields would have a
 compositum of degree `4`, and `4 ∤ 6`.
@@ -169,5 +170,55 @@ theorem isSquare_or_of_sq_eq (hf : Irreducible f) (h3 : f.natDegree = 3)
     rw [div_mul_div_comm, eq_div_iff (mul_ne_zero hC hC)]
     rw [h] at hzero
     linear_combination hzero
+
+/-- **The odd part of a transposition.** Let `y` be a root of `f` and let `σ` fix `y` and send
+`δ` to `-δ`. The elements with `σ x = -x` are exactly the products of `δ` with elements of
+`ℚ(y)`. -/
+theorem odd_iff (hf : Irreducible f) (h3 : f.natDegree = 3)
+    {δ : f.SplittingField} {d : ℚ} (hδ : δ ^ 2 = algebraMap ℚ f.SplittingField d)
+    (hd : ¬ IsSquare d) {y : f.SplittingField} (hy : aeval y f = 0)
+    (σ : f.SplittingField ≃ₐ[ℚ] f.SplittingField) (hσy : σ y = y) (hσδ : σ δ = -δ)
+    (x : f.SplittingField) : σ x = -x ↔ ∃ z ∈ ℚ⟮y⟯, x = z * δ := by
+  have hδ0 : δ ≠ 0 := fun h => hd ⟨0, by
+    have : algebraMap ℚ f.SplittingField d = 0 := by rw [← hδ, h]; ring
+    rw [(map_eq_zero _).mp this, mul_zero]⟩
+  let F := fixedField (Subgroup.zpowers σ)
+  have hmem : ∀ {z : f.SplittingField}, σ z = z → z ∈ F := fun {z} hz => by
+    rintro ⟨τ, hτ⟩
+    have hle : Subgroup.zpowers σ ≤ MulAction.stabilizer (f.SplittingField ≃ₐ[ℚ] f.SplittingField) z :=
+      Subgroup.zpowers_le.mpr hz
+    exact hle hτ
+  have hFσ : ∀ {z : f.SplittingField}, z ∈ F → σ z = z := fun hz =>
+    hz ⟨σ, Subgroup.mem_zpowers σ⟩
+  have hyF : ℚ⟮y⟯ ≤ F := adjoin_simple_le_iff.mpr (hmem hσy)
+  have hy3 : finrank ℚ ℚ⟮y⟯ = 3 := by
+    rw [adjoin.finrank (Algebra.IsIntegral.isIntegral y),
+      ← minpoly.eq_of_irreducible hf hy, natDegree_mul_C (inv_ne_zero
+        (leadingCoeff_ne_zero.mpr hf.ne_zero)), h3]
+  have h6 := finrank_splittingField_eq_six hf h3 hδ hd
+  have hF6 : finrank ℚ F ∣ 6 := by
+    rw [← h6]; exact Dvd.intro _ (finrank_mul_finrank ℚ F f.SplittingField)
+  have hF3 : 3 ∣ finrank ℚ F := by rw [← hy3]; exact finrank_dvd_of_le_right hyF
+  have hFne : finrank ℚ F ≠ 6 := fun h => by
+    have hδF : δ ∈ F := by
+      have : F = ⊤ := eq_of_le_of_finrank_eq le_top (by rw [h, finrank_top', h6])
+      rw [this]; trivial
+    have h2 := hFσ hδF
+    rw [hσδ] at h2
+    exact hδ0 ((mul_eq_zero.mp (show (2 : f.SplittingField) * δ = 0 by
+      linear_combination -h2)).resolve_left two_ne_zero)
+  have hFy : ℚ⟮y⟯ = F := by
+    refine eq_of_le_of_finrank_eq hyF ?_
+    have h6' : finrank ℚ F ≤ 6 := Nat.le_of_dvd (by norm_num) hF6
+    have hpos : 0 < finrank ℚ F := finrank_pos
+    rw [hy3]
+    omega
+  constructor
+  · intro hx
+    refine ⟨x / δ, ?_, (div_mul_cancel₀ x hδ0).symm⟩
+    rw [hFy]
+    exact hmem (by rw [map_div₀, hx, hσδ, neg_div_neg_eq])
+  · rintro ⟨z, hz, rfl⟩
+    rw [map_mul, hσδ, hFσ (hyF hz), mul_neg]
 
 end MathlibExt.CubicSplittingField
