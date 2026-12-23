@@ -237,7 +237,7 @@ theorem markov_rossoJones_of_middle (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1))
         - (∑ m ∈ Finset.Ioo 0 (n + 1), (q ^ 2) ^ m) * q ^ (p * n) := by
   rw [markov_cox_eq_quantumTrace' hq hq1 hs t ht1 hcyc hmark hn p, ← gam,
     ← rossoJones_of_middle q n p h]
-  linear_combination q ^ (2 * p) * Matrix.trace (W q (n + 1) * gam q n ^ p) *
+  linear_combination q ^ (2 * p) * (W q (n + 1) * gam q n ^ p).trace *
     Ring.mul_inverse_cancel _ (hq1.pow (n + 1))
 
 end QOU.Archimedean.RossoJonesGeneral

@@ -135,6 +135,7 @@ theorem trace_eq_trace_ker_add {K V V' : Type*} [Field K] [AddCommGroup V] [Modu
 /-! ## 2. Quantum integers -/
 
 variable {R : Type*} [CommRing R]
+variable {𝕜 : Type*} [Field 𝕜]
 
 /-- The quantum integer `[k] = q^{k−1} + q^{k−3} + ⋯ + q^{1−k}`, by `[k+1] = q^k + q⁻¹[k]`. -/
 noncomputable def qn (q : R) : ℕ → R
@@ -877,7 +878,7 @@ theorem ones_le' {n : ℕ} (b : Fin (n + 1) → Fin 2) : ones b ≤ n + 1 := one
 
 /-- **`E` is surjective on the upper half**: from weight `m` onto weight `m + 1` when
 `r ≤ 2m + 1`. -/
-theorem El_surj {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ)
+theorem El_surj {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ)
     (hm : n + 1 ≤ 2 * m + 1) : Function.Surjective (El q n m) := by
   by_cases hmn : n + 1 < m + 1
   · intro y
@@ -890,7 +891,7 @@ theorem El_surj {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : Q
     intro u hu
     rw [LinearMap.mem_ker, Matrix.mulVecLin_apply] at hu
     rw [Submodule.mem_bot]
-    set v : (Fin (n + 1) → Fin 2) → R :=
+    set v : (Fin (n + 1) → Fin 2) → 𝕜 :=
       fun c => if h : ones (cmp c) = m + 1 then u ⟨cmp c, h⟩ else 0 with hv
     have hsv : Supp (n - m) v := by
       intro c hc
@@ -926,7 +927,7 @@ theorem El_surj {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : Q
     have := congrFun hv0 (cmp y.1)
     simp only [hv, cmp_cmp, y.2, dif_pos, Pi.zero_apply] at this
     exact this
-  have hrank : Module.finrank R (LinearMap.range (El q n m)) = Module.finrank R (St n (m + 1) → R) := by
+  have hrank : Module.finrank 𝕜 (LinearMap.range (El q n m)) = Module.finrank 𝕜 (St n (m + 1) → 𝕜) := by
     have h1 := Matrix.rank_transpose A
     unfold Matrix.rank at h1
     rw [LinearMap.finrank_range_of_inj hinj] at h1
@@ -936,8 +937,8 @@ theorem El_surj {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : Q
 
 /-- **One step of the split**: on the upper half, the weight-`m` trace is the trace on the
 kernel of `E` plus the weight-`(m+1)` trace. -/
-theorem trace_step {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
-    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
+theorem trace_step {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜} (hX : WP X)
     (hc : X * Em q n = Em q n * X) (m : ℕ) (hm : n + 1 ≤ 2 * m + 1) :
     (blk X m m).trace = trK q X hX hc m + (blk X (m + 1) (m + 1)).trace := by
   rw [← Matrix.trace_toLin'_eq, ← Matrix.trace_toLin'_eq, Matrix.toLin'_apply',
@@ -953,8 +954,8 @@ theorem trace_blk_empty {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 
 
 /-- **The split on the upper half.** For `s ≤ r` with `r ≤ 2(r − s) + 1`,
 `T_{r−s}(X) = Σ_{j ≤ s} tr(X | ker E at weight r − j)`. -/
-theorem trace_upper {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
-    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
+theorem trace_upper {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜} (hX : WP X)
     (hc : X * Em q n = Em q n * X) :
     ∀ s, s ≤ n + 1 → n + 1 ≤ 2 * (n + 1 - s) + 1 →
       (blk X (n + 1 - s) (n + 1 - s)).trace
@@ -1155,18 +1156,18 @@ theorem card_St (n m : ℕ) : Fintype.card (St n m) = (n + 1).choose m := by
   rw [Fintype.card_subtype, card_ones_eq]
 
 /-- `E^{r−2m} : V_m → V_{r−m}` is bijective for `2m ≤ r`. -/
-theorem Ec_bij {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ) (hm : 2 * m ≤ n + 1) :
+theorem Ec_bij {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ) (hm : 2 * m ≤ n + 1) :
     Function.Bijective (Ec q n m (n + 1 - 2 * m)) := by
   have hinj := Ec_inj hq hqn m (n + 1 - 2 * m) (by omega)
-  have hdim : Module.finrank R (St n m → R)
-      = Module.finrank R (St n (m + (n + 1 - 2 * m)) → R) := by
+  have hdim : Module.finrank 𝕜 (St n m → 𝕜)
+      = Module.finrank 𝕜 (St n (m + (n + 1 - 2 * m)) → 𝕜) := by
     rw [Module.finrank_fintype_fun_eq_card, Module.finrank_fintype_fun_eq_card, card_St, card_St,
       show m + (n + 1 - 2 * m) = n + 1 - m by omega, Nat.choose_symm (by omega)]
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinj⟩
 
 /-- **The lower half is isomorphic to the upper half**: `T_m(X) = T_{r−m}(X)` for `2m < r`. -/
-theorem trace_lower {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
-    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
+theorem trace_lower {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜} (hX : WP X)
     (hc : X * Em q n = Em q n * X) (m : ℕ) (hm : 2 * m < n + 1) :
     (blk X m m).trace = (blk X (n + 1 - m) (n + 1 - m)).trace := by
   set k := n + 1 - 2 * m with hk
@@ -1187,8 +1188,8 @@ theorem trace_lower {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn
 /-- **The Schur–Weyl trace split** (`r = n + 1`, `[k]_q ≠ 0` for `1 ≤ k ≤ r`). For every
 weight-preserving `X` commuting with `E`,
 `tr(X | V_m) = Σ_{j ≤ min(m, r − m)} tr(X | W_{r,j})`, `W_{r,j} = ker E ∩ V_{r−j}`. -/
-theorem trace_split {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
-    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
+theorem trace_split {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜} (hX : WP X)
     (hc : X * Em q n = Em q n * X) (m : ℕ) (hm : m ≤ n + 1) :
     (blk X m m).trace = ∑ j ∈ Finset.range (min m (n + 1 - m) + 1), trK q X hX hc (n + 1 - j) := by
   rcases Nat.lt_or_ge (2 * m) (n + 1) with h | h
@@ -1273,20 +1274,20 @@ noncomputable def gamW (hq : IsUnit q) (n p j : ℕ) : Module.End R (Wmod q n j)
 
 /-- **Schur–Weyl for the torus braid.** Each weight-space trace of `γ^p` is the sum of the
 traces of `γ^p` on the standard modules `W_{r,j}` with `j ≤ min(m, r − m)`. -/
-theorem T_gam_pow_split {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p m : ℕ)
+theorem T_gam_pow_split {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p m : ℕ)
     (hm : m ≤ n + 1) :
     T (gam q n ^ p) m = ∑ j ∈ Finset.range (min m (n + 1 - m) + 1),
-      LinearMap.trace R (Wmod q n j) (gamW hq n p j) := by
+      LinearMap.trace 𝕜 (Wmod q n j) (gamW hq n p j) := by
   rw [T_eq_trace_blk, trace_split hq hqn (WP_pow (WP_gam q n) p) (gam_pow_comm_Em hq n p) m hm]
   rfl
 
 /-- **The quantum trace of `γ^p` over the standard modules**:
 `tr(W γ^p) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · tr(γ^p | W_{r,j})`. -/
-theorem trace_W_gam_pow_split {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p : ℕ) :
+theorem trace_W_gam_pow_split {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p : ℕ) :
     Matrix.trace (W q (n + 1) * gam q n ^ p)
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
           (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
-            LinearMap.trace R (Wmod q n j) (gamW hq n p j) := by
+            LinearMap.trace 𝕜 (Wmod q n j) (gamW hq n p j) := by
   rw [trace_W_eq_sum_T]
   rw [Finset.sum_congr rfl fun m hm => by
     rw [T_gam_pow_split hq hqn p m (by simpa [Nat.lt_succ_iff] using hm), Finset.mul_sum]]
@@ -1379,7 +1380,7 @@ theorem Epow_smul (q : R) {n : ℕ} (k : ℕ) (c : R) (x : (Fin (n + 1) → Fin 
     Epow q n k (c • x) = c • Epow q n k x := by
   induction k with
   | zero => rfl
-  | succ k ih => rw [Epow_succ, Epow_succ, ih, Matrix.mulVec_smul]
+  | succ k ih => rw [Epow_succ, Epow_succ, ih, (Em q n).mulVec_smul]
 
 theorem Epow_zero_vec (q : R) {n : ℕ} (k : ℕ) :
     Epow q n k (0 : (Fin (n + 1) → Fin 2) → R) = 0 := by
@@ -1472,7 +1473,7 @@ theorem fullTwist_mulVec (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
     (Ec q n j (n + 1 - 2 * j)) (Ec_inj hq hqn j _ (by omega))
   have h := fullTwist_mulVec_of_range hq hqn j hj (w := c • w)
     (fun b hb => by rw [Pi.smul_apply, hw b hb, smul_zero])
-    (by rw [Matrix.mulVec_smul, hE, smul_zero]) (hr fun y => w y.1)
+    (by rw [(Em q n).mulVec_smul, hE, smul_zero]) (hr fun y => w y.1)
   rw [Matrix.mulVec_smul, smul_comm, ← sub_eq_zero, ← smul_sub] at h
   exact sub_eq_zero.mp (eq_zero_of_smul hc h)
 
@@ -1532,25 +1533,25 @@ theorem blk_one {n : ℕ} (m : ℕ) :
   ext a b
   simp only [blk, Matrix.of_apply, Matrix.one_apply, Subtype.ext_iff]
 
-theorem trK_one {R : Type*} [Field R] (q : R) {n : ℕ} (m : ℕ) (hX : WP (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R))
-    (hc : (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) * Em q n = Em q n * 1) :
-    trK q 1 hX hc m = Module.finrank R (LinearMap.ker (El q n m)) := by
+theorem trK_one (q : 𝕜) {n : ℕ} (m : ℕ) (hX : WP (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜))
+    (hc : (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜) * Em q n = Em q n * 1) :
+    trK q 1 hX hc m = Module.finrank 𝕜 (LinearMap.ker (El q n m)) := by
   rw [trK]
-  have : (Xl (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) m).restrict
+  have : (Xl (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜) m).restrict
       (ker_El_inv q hX hc m) = LinearMap.id := by
     apply LinearMap.ext; intro u; apply Subtype.ext
-    show (blk (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) m m).mulVecLin u.1 = u.1
+    show (blk (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜) m m).mulVecLin u.1 = u.1
     rw [blk_one, Matrix.mulVecLin_one]
     rfl
   rw [this, LinearMap.trace_id]
 
 /-- `C(r, m) = Σ_{j ≤ min(m, r−m)} dim W_{r,j}`. -/
-theorem choose_eq_sum_dim {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ)
+theorem choose_eq_sum_dim {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ)
     (hm : m ≤ n + 1) :
-    ((n + 1).choose m : R) = ∑ j ∈ Finset.range (min m (n + 1 - m) + 1),
-      (Module.finrank R (Wmod q n j) : R) := by
-  have hX := (WP_one : WP (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R))
-  have hc : (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) * Em q n = Em q n * 1 := by
+    ((n + 1).choose m : 𝕜) = ∑ j ∈ Finset.range (min m (n + 1 - m) + 1),
+      (Module.finrank 𝕜 (Wmod q n j) : 𝕜) := by
+  have hX := (WP_one : WP (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜))
+  have hc : (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜) * Em q n = Em q n * 1 := by
     rw [one_mul, mul_one]
   have h := trace_split hq hqn hX hc m hm
   rw [blk_one, Matrix.trace_one, card_St] at h
@@ -1560,9 +1561,9 @@ theorem choose_eq_sum_dim {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ
 
 /-- **The dimension of the standard module**: `dim W_{r,j} = C(r, j) − C(r, j − 1)` for
 `2j ≤ r` (`C(r, −1) = 0`). -/
-theorem finrank_Wmod {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) [CharZero R] (j : ℕ)
+theorem finrank_Wmod {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) [CharZero 𝕜] (j : ℕ)
     (hj : 2 * j ≤ n + 1) :
-    Module.finrank R (Wmod q n j) + (if j = 0 then 0 else (n + 1).choose (j - 1))
+    Module.finrank 𝕜 (Wmod q n j) + (if j = 0 then 0 else (n + 1).choose (j - 1))
       = (n + 1).choose j := by
   have h1 := choose_eq_sum_dim hq hqn j (by omega)
   rw [min_eq_left (by omega), Finset.sum_range_succ] at h1
@@ -1575,16 +1576,16 @@ theorem finrank_Wmod {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hq
     rw [min_eq_left (by omega), show j - 1 + 1 = j by omega] at h2
     rw [← h2] at h1
     rw [if_neg (by omega)]
-    exact_mod_cast (by rw [h1]; ring : ((Module.finrank R (Wmod q n j) : R)
-      + ((n + 1).choose (j - 1) : R)) = ((n + 1).choose j : R))
+    exact_mod_cast (by rw [h1]; ring : ((Module.finrank 𝕜 (Wmod q n j) : 𝕜)
+      + ((n + 1).choose (j - 1) : 𝕜)) = ((n + 1).choose j : 𝕜))
 
 /-- **Rosso–Jones per standard module, for the full twists `γ^{rt}`.**
 `tr(W γ^{rt}) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · (q^{r(r−1)−2j(r−j+1)})^t · dim W_{r,j}`. -/
-theorem trace_W_fullTwist {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (t : ℕ) :
+theorem trace_W_fullTwist {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (t : ℕ) :
     Matrix.trace (W q (n + 1) * gam q n ^ ((n + 1) * t))
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
           (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
-            (twistScalar q n j ^ t * (Module.finrank R (Wmod q n j) : R)) := by
+            (twistScalar q n j ^ t * (Module.finrank 𝕜 (Wmod q n j) : 𝕜)) := by
   rw [trace_W_gam_pow_split hq hqn]
   refine Finset.sum_congr rfl fun j hj => ?_
   have hj' : 2 * j ≤ n + 1 := by
@@ -1594,17 +1595,17 @@ theorem trace_W_fullTwist {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ
 /-- **The same for every Markov trace with `z_D`**: on any Hecke family, `n ≤ N`,
 `(q² + 1)^r t(Δ^{2t}) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · s_j^t · dim W_{r,j}`,
 `Δ² = (s₀ ⋯ s_{n−1})^{n+1}` the full twist. -/
-theorem markov_fullTwist {R : Type*} [Field R] {q : R} (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) {n : ℕ}
+theorem markov_fullTwist {q : 𝕜} (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) {n : ℕ}
     (hqn : QIntRegular q (n + 1))
-    {B : Type*} [Ring B] [Algebra R B] {N : ℕ} {s : ℕ → B}
-    (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N (q - Ring.inverse q) 1 s) (tr : B →ₗ[R] R)
+    {B : Type*} [Ring B] [Algebra 𝕜 B] {N : ℕ} {s : ℕ → B}
+    (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N (q - Ring.inverse q) 1 s) (tr : B →ₗ[𝕜] 𝕜)
     (ht1 : tr 1 = 1) (hcyc : ∀ x y : B, tr (x * y) = tr (y * x))
-    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), tr (x * s k) = zD q * tr x)
+    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin 𝕜 (s '' Set.Iio k), tr (x * s k) = zD q * tr x)
     (hn : n ≤ N) (t : ℕ) :
     (q ^ 2 + 1) ^ (n + 1) * tr (QOU.IwahoriHecke.JonesNormalForm.cox s n ^ ((n + 1) * t))
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
           (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
-            (twistScalar q n j ^ t * (Module.finrank R (Wmod q n j) : R)) := by
+            (twistScalar q n j ^ t * (Module.finrank 𝕜 (Wmod q n j) : 𝕜)) := by
   rw [markov_cox_eq_quantumTrace' hq hq1 hs tr ht1 hcyc hmark hn, ← gam,
     ← trace_W_fullTwist hq hqn t]
   exact Ring.mul_inverse_cancel_left _ _ (hq1.pow _)
@@ -1614,9 +1615,9 @@ theorem markov_fullTwist {R : Type*} [Field R] {q : R} (hq : IsUnit q) (hq1 : Is
 /-- **`tr(γ^p | W_{r,j})` for every `p`** (`2j ≤ r`): `q^{np}` on `W_{r,0}`, and
 `T_j(ρ^p) − T_{j−1}(ρ'^p)` on `W_{r,j}`, `j ≥ 1`, with the periodic-state closed forms `rhoTr`,
 `rho'Tr` of `RossoJonesTorusLink`. No coprimality. -/
-theorem trace_gamW {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p j : ℕ)
+theorem trace_gamW {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p j : ℕ)
     (hj : 2 * j ≤ n + 1) :
-    LinearMap.trace R (Wmod q n j) (gamW hq n p j)
+    LinearMap.trace 𝕜 (Wmod q n j) (gamW hq n p j)
       = if j = 0 then q ^ (n * p) else rhoTr q n p j - rho'Tr q n p (j - 1) := by
   rcases Nat.eq_zero_or_pos j with h0 | hpos
   · subst h0
@@ -1636,7 +1637,7 @@ theorem trace_gamW {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn 
 /-- **Rosso–Jones per standard module, for every torus link `T(r, p)`**:
 `tr(W γ^p) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · tr(γ^p | W_{r,j})`, with `tr(γ^p | W_{r,j})`
 given by `trace_gamW`. -/
-theorem trace_W_gam_pow_explicit {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p : ℕ) :
+theorem trace_W_gam_pow_explicit {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p : ℕ) :
     Matrix.trace (W q (n + 1) * gam q n ^ p)
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
           (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
@@ -1647,12 +1648,12 @@ theorem trace_W_gam_pow_explicit {R : Type*} [Field R] {q : R} (hq : IsUnit q) {
   rw [trace_gamW hq hqn p j hj']
 
 /-- The same for every Markov trace with `z_D`, on any Hecke family. -/
-theorem markov_gam_pow_explicit {R : Type*} [Field R] {q : R} (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) {n : ℕ}
+theorem markov_gam_pow_explicit {q : 𝕜} (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) {n : ℕ}
     (hqn : QIntRegular q (n + 1))
-    {B : Type*} [Ring B] [Algebra R B] {N : ℕ} {s : ℕ → B}
-    (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N (q - Ring.inverse q) 1 s) (tr : B →ₗ[R] R)
+    {B : Type*} [Ring B] [Algebra 𝕜 B] {N : ℕ} {s : ℕ → B}
+    (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N (q - Ring.inverse q) 1 s) (tr : B →ₗ[𝕜] 𝕜)
     (ht1 : tr 1 = 1) (hcyc : ∀ x y : B, tr (x * y) = tr (y * x))
-    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), tr (x * s k) = zD q * tr x)
+    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin 𝕜 (s '' Set.Iio k), tr (x * s k) = zD q * tr x)
     (hn : n ≤ N) (p : ℕ) :
     (q ^ 2 + 1) ^ (n + 1) * tr (QOU.IwahoriHecke.JonesNormalForm.cox s n ^ p)
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),

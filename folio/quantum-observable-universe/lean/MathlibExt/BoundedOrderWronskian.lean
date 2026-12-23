@@ -342,7 +342,7 @@ end GeneralM
 
 section TorsionFree
 
-variable {R : Type*} [CommRing R]
+variable {R : Type*} [CommRing R] [DecidableEq σ]
 
 /-- Forming a generalized Wronskian commutes with a map of coefficient rings. -/
 theorem map_mvGenWronskian {S : Type*} [CommRing S] (φ : R →+* S) {m : ℕ} (D : Fin m → List σ)
@@ -360,7 +360,6 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero [Nontrivial R
     [NoZeroSMulDivisors ℕ R] {m : ℕ} (hm : 0 < m) (f : Fin m → MvPolynomial σ R)
     (h : ∀ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) → mvGenWronskian D f = 0) :
     ∃ lam : Fin m → R, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
-  classical
   suffices H : ∃ μ : Fin m → R, μ ≠ 0 ∧ ∀ n, ∑ j, μ j * coeff n (f j) = 0 by
     obtain ⟨μ, hμ, hrel⟩ := H
     exact ⟨μ, hμ, by ext n; simpa [coeff_sum] using hrel n⟩
@@ -369,10 +368,10 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero [Nontrivial R
   intro K _ _ S φ C' hC'
   -- the family lives over `S`, and its Wronskians vanish there
   have hlift : ∀ j, ∃ g : MvPolynomial σ S, map (algebraMap S R) g = f j := fun j =>
-    RingHom.mem_range.mp <| mem_range_map_iff_coeffs_subset.mpr <| by
-      intro x hx
-      obtain ⟨n, -, rfl⟩ := mem_coeffs_iff.mp hx
-      exact ⟨C' j n, hC' j n⟩
+    ⟨∑ n ∈ (f j).support, monomial n (C' j n), by
+      rw [map_sum]
+      refine Eq.trans (Finset.sum_congr rfl fun n _ => ?_) (support_sum_monomial_coeff (f j))
+      rw [map_monomial]; exact congrArg _ (hC' j n)⟩
   choose g hg using hlift
   have hgR : ∀ j n, ((coeff n (g j) : S) : R) = coeff n (f j) := fun j n => by
     rw [← hg j, coeff_map]; rfl

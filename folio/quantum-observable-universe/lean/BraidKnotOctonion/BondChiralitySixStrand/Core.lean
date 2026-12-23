@@ -155,13 +155,13 @@ theorem word64_map {S : Type*} [CommRing S] (f : R →+* S) {q : R} (hq : IsUnit
     (w : List Letter) (s t : Fin 64) : f (word64 q w s t) = word64 (f q) w s t := by
   have hi := map_ringInverse f hq
   induction w generalizing s t with
-  | nil => simp only [word64, Matrix.one_apply, apply_ite f, map_one, map_zero]
+  | nil => simp only [word64, one_apply, apply_ite f, map_one, map_zero]
   | cons l w ih =>
     obtain ⟨i, b⟩ := l
     have hg : ∀ a c, f (g64 q (i, b) a c) = g64 (f q) (i, b) a c := fun a c => by
-      cases b <;> simp only [g64, gen64, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply,
+      cases b <;> simp only [g64, gen64, sub_apply, smul_apply, one_apply,
         smul_eq_mul, map_sub, map_mul, map_add, apply_ite f, map_one, map_zero, hi]
-    simp only [word64, Matrix.mul_apply, map_sum, map_mul, hg, ih]
+    simp only [word64, mul_apply, map_sum, map_mul, hg, ih]
 
 theorem wordW_nil (q : R) (idx : Fin d → Fin 64) : wordW q idx [] = 1 := rfl
 

@@ -474,7 +474,7 @@ theorem markov_rossoJones_torusLink (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1))
           (∑ j ∈ Finset.range (m + 1), rhoTr q n p j - ∑ j ∈ Finset.range m, rho'Tr q n p j) := by
   rw [markov_cox_eq_quantumTrace' hq hq1 hs t ht1 hcyc hmark hn p, ← gam,
     ← rossoJones_torusLink hq n p]
-  linear_combination Matrix.trace (W q (n + 1) * gam q n ^ p) *
+  linear_combination (W q (n + 1) * gam q n ^ p).trace *
     Ring.mul_inverse_cancel _ (hq1.pow (n + 1))
 
 end QOU.Archimedean.RossoJonesGeneral

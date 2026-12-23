@@ -35,6 +35,7 @@ open QOU.Mathlib (StandardYoungTableau)
 open QOU.SchurWeyl.QuantumGLRing (hwSpaceOf weightEnd raiseEnd endOf_apply weightEnd_apply)
 
 variable {R : Type*} [CommRing R]
+variable {𝕜 : Type*} [Field 𝕜]
 
 /-! ## The two models agree -/
 
@@ -180,15 +181,15 @@ theorem restrict_mem {q : R} {n j : ℕ} (hj : j ≤ n + 1) {f : (Fin (n + 1) �
   rfl
 
 /-- **`W_{r,j} ≅ HW_{(j, r−j)}` by extension by zero**, over any field. -/
-noncomputable def wmodEquiv {R : Type*} [Field R] (q : R) (n j : ℕ) (hj : j ≤ n + 1) :
-    Wmod q n j ≃ₗ[R] hwSpace (d := 2) q n (twoWeight n j) where
+noncomputable def wmodEquiv (q : 𝕜) (n j : ℕ) (hj : j ≤ n + 1) :
+    Wmod q n j ≃ₗ[𝕜] hwSpace (d := 2) q n (twoWeight n j) where
   toFun v := ⟨extZ n (n + 1 - j) v, by rw [← hwSpaceOf_inv_eq, ← Ring.inverse_eq_inv]; exact extZ_mem q hj v⟩
   invFun f := ⟨fun s => f.1 s.1, restrict_mem hj (by rw [Ring.inverse_eq_inv, hwSpaceOf_inv_eq]; exact f.2)⟩
   map_add' v v' := Subtype.ext (by
-    show extZ n (n + 1 - j) ((v + v' : Wmod q n j) : St n (n + 1 - j) → R) = _
+    show extZ n (n + 1 - j) ((v + v' : Wmod q n j) : St n (n + 1 - j) → 𝕜) = _
     rw [Submodule.coe_add, map_add]; rfl)
   map_smul' c v := Subtype.ext (by
-    show extZ n (n + 1 - j) ((c • v : Wmod q n j) : St n (n + 1 - j) → R) = _
+    show extZ n (n + 1 - j) ((c • v : Wmod q n j) : St n (n + 1 - j) → 𝕜) = _
     rw [Submodule.coe_smul, map_smul]; rfl)
   left_inv v := Subtype.ext (funext fun s => by simp [extZ_apply, s.2])
   right_inv f := Subtype.ext (funext fun b => by
@@ -198,8 +199,8 @@ noncomputable def wmodEquiv {R : Type*} [Field R] (q : R) (n j : ℕ) (hj : j �
     · rfl
     · exact (support_of_mem hj (by rw [Ring.inverse_eq_inv, hwSpaceOf_inv_eq]; exact f.2) b h).symm)
 
-@[simp] theorem wmodEquiv_apply_coe {R : Type*} [Field R] (q : R) {n j : ℕ} (hj : j ≤ n + 1) (v : Wmod q n j) :
-    (wmodEquiv q n j hj v : (Fin (n + 1) → Fin 2) → R) = extZ n (n + 1 - j) v := rfl
+@[simp] theorem wmodEquiv_apply_coe (q : 𝕜) {n j : ℕ} (hj : j ≤ n + 1) (v : Wmod q n j) :
+    (wmodEquiv q n j hj v : (Fin (n + 1) → Fin 2) → 𝕜) = extZ n (n + 1 - j) v := rfl
 
 /-! ## The Specht identification -/
 
@@ -230,11 +231,11 @@ a field of characteristic `0`, `q ≠ 0` not a root of unity, `2j ≤ r = n + 1`
 linear isomorphism `e : W_{r,j} ≃ S_{λ(μ)}` such that, for every `z ∈ H_r(q)` acting on
 `W_{r,j}` through the Jimbo braidings (the strand braidings `S` of the tensor model),
 `e (z · v) = ρ_{λ(μ)}(z) e(v)`. -/
-theorem wmod_equiv_specht {R : Type*} [Field R] [CharZero R] (q : R) (hq : q ≠ 0)
+theorem wmod_equiv_specht [CharZero 𝕜] (q : 𝕜) (hq : q ≠ 0)
     (hgen : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n j : ℕ) (hj : 2 * j ≤ n + 1) :
-    ∃ e : Wmod q n j ≃ₗ[R]
-        (StandardYoungTableau (rowDiagram (twoWeight n j) (isDom_twoWeight hj)) → R),
-      ∀ (z : QOU.SchurWeyl.Hecke R q q⁻¹ n) (v : Wmod q n j),
+    ∃ e : Wmod q n j ≃ₗ[𝕜]
+        (StandardYoungTableau (rowDiagram (twoWeight n j) (isDom_twoWeight hj)) → 𝕜),
+      ∀ (z : QOU.SchurWeyl.Hecke 𝕜 q q⁻¹ n) (v : Wmod q n j),
         e ((wmodEquiv q n j (by omega)).symm
             (hwAct q hq n (twoWeight n j) z (wmodEquiv q n j (by omega) v)))
           = (QOU.SchurWeyl.SeminormalRep.seminormalRep q hq hgen n

@@ -24,6 +24,7 @@ namespace QOU.Archimedean.SchurWeylTrace
 open QOU.Archimedean.RossoJonesGeneral QOU.IwahoriHecke.TensorMarkovModel
 
 variable {R : Type*} [CommRing R] {q : R}
+variable {𝕜 : Type*} [Field 𝕜]
 
 /-- `Σ_{m=j}^{j+k} q^{2m} = q^{2j+k} [k + 1]_q`. -/
 theorem sum_Icc_sq_pow (hq : IsUnit q) (j : ℕ) :
@@ -41,8 +42,8 @@ theorem sum_Icc_sq_pow (hq : IsUnit q) (j : ℕ) :
 
 /-- **The two-row split of the quantum trace** (`r = n + 1`). For every weight-preserving `X`
 commuting with `E`, `tr(W X) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · tr(X | W_{r,j})`. -/
-theorem trace_W_split {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
-    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
+theorem trace_W_split {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜} (hX : WP X)
     (hc : X * Em q n = Em q n * X) :
     Matrix.trace (W q (n + 1) * X)
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
@@ -59,8 +60,8 @@ theorem trace_W_split {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (h
 /-- **Part (i) in the tensor model.** The weight of the standard module `W_{r,j}` in the quantum
 trace is `q^r [r − 2j + 1]_q`, the quantum dimension of the two-row class `(r − j, j)` up to the
 factor `q^r`; classes with more than two rows do not occur. -/
-theorem trace_W_split_qdim {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
-    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
+theorem trace_W_split_qdim {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜} (hX : WP X)
     (hc : X * Em q n = Em q n * X) :
     Matrix.trace (W q (n + 1) * X)
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
@@ -78,8 +79,8 @@ theorem trace_W_split_qdim {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : �
 `q^r [r − 2j + 1]_q`. (iii) For `gcd(r, s) = 1`, the Rosso–Jones formula for the torus knot
 `T(r, s)`. The Markov form of (iii), for every Markov trace with `z = q^2/[2]_q`, is
 `QOU.Archimedean.RossoJonesGeneral.markov_rossoJones`. -/
-theorem rj_canonical_inner_product_general {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) :
-    (∀ (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) (hX : WP X)
+theorem rj_canonical_inner_product_general {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) :
+    (∀ (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜) (hX : WP X)
         (hc : X * Em q n = Em q n * X),
         Matrix.trace (W q (n + 1) * X)
           = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),

@@ -35,19 +35,18 @@ open scoped nonZeroDivisors
 
 universe u
 
-/-- **Clearing denominators.** A nonzero vector over the fraction field of a domain has a nonzero
-multiple with entries in the domain. -/
-theorem exists_ne_zero_integer_multiple {D K : Type*} [CommRing D] [IsDomain D] [Field K]
-    [Algebra D K] [IsFractionRing D K] {ι : Type*} [Finite ι] {lam : ι → K} (h : lam ≠ 0) :
-    ∃ (ν : ι → D) (b : D), ν ≠ 0 ∧ ∀ i, algebraMap D K (ν i) = algebraMap D K b * lam i := by
-  obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finite D⁰ lam
+/-- **Clearing denominators.** A nonzero vector over a localization `K` of a commutative ring `D`
+has a nonzero multiple with entries in `D`. -/
+theorem exists_ne_zero_integer_multiple {D K : Type*} [CommRing D] [CommRing K] [Algebra D K]
+    (M : Submonoid D) [IsLocalization M K] {ι : Type*} [Finite ι] {lam : ι → K} (h : lam ≠ 0) :
+    ∃ (ν : ι → D) (b : M), ν ≠ 0 ∧ ∀ i, algebraMap D K (ν i) = algebraMap D K b * lam i := by
+  obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finite M lam
   choose ν hν using hb
   refine ⟨ν, b, fun h0 => h ?_, fun i => by rw [hν i, Algebra.smul_def]⟩
   funext i
   have hi := hν i
   rw [h0, Pi.zero_apply, map_zero, Algebra.smul_def] at hi
-  exact (mul_eq_zero.mp hi.symm).resolve_left
-    (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors b.2)
+  exact (IsLocalization.map_units K b).mul_right_eq_zero.mp hi.symm
 
 /-- **Dependence over a torsion-free commutative ring is decided by fields of characteristic
 zero.** See the header of this file. -/
@@ -57,7 +56,6 @@ theorem exists_dependence_of_field {R : Type u} [CommRing R] [Nontrivial R]
     (H : ∀ (K : Type u) [Field K] [CharZero K] (S : Subalgebra ℤ R) (φ : S →+* K) (C' : ι → τ → S),
       (∀ j t, (C' j t : R) = C j t) → ∃ lam : ι → K, lam ≠ 0 ∧ ∀ t, ∑ j, lam j * φ (C' j t) = 0) :
     ∃ μ : ι → R, μ ≠ 0 ∧ ∀ t, ∑ j, μ j * C j t = 0 := by
-  classical
   replace hfin : (Set.range fun x : ι × τ => C x.1 x.2).Finite := by
     refine ((Set.finite_iUnion fun j => (hfin j).image (C j)).insert 0).subset ?_
     rintro _ ⟨⟨j, t⟩, rfl⟩
@@ -92,7 +90,7 @@ theorem exists_dependence_of_field {R : Type u} [CommRing R] [Nontrivial R]
   haveI : CharZero K := charZero_of_injective_algebraMap (IsFractionRing.injective (S ⧸ p) K)
   obtain ⟨lam, hlam, hrel⟩ := H K S ((algebraMap (S ⧸ p) K).comp (Ideal.Quotient.mk p)) C'
     fun _ _ => rfl
-  obtain ⟨ν, b, hν, hνb⟩ := exists_ne_zero_integer_multiple (D := S ⧸ p) hlam
+  obtain ⟨ν, b, hν, hνb⟩ := exists_ne_zero_integer_multiple (S ⧸ p)⁰ hlam
   choose n hn using fun j => Ideal.Quotient.mk_surjective (ν j)
   refine ⟨fun j => ((n j * a : S) : R), fun h0 => hν ?_, fun t => ?_⟩
   · funext j

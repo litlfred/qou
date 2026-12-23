@@ -26,7 +26,8 @@ and does it fail with infinitesimals?*
   `T ≤ S ≤ N·T` implies `|log S − log T| ≤ log N`. Real-valued (it uses `Real.log`).
 * `exists_halo_of_not_archimedean` and `archimedean_iff_modulus_limit_unique` —
   where the Archimedean property enters. A sequence controlled by the modulus
-  `1/(n+1)` has **at most one** limit point exactly when the field is Archimedean.
+  `1/(n+1)` has **at most one** limit point exactly when the field is Archimedean
+  (more generally, in an ordered commutative ring whose elements `≥ 1` are units).
   In a non-Archimedean field (hyperreals, surreals) the same estimate is satisfied
   by a whole halo of points around the intended limit. So the error estimate
   survives, and only the step from "error ≤ 1/(n+1) for every standard `n`" to "equal"
@@ -68,41 +69,48 @@ theorem abs_sub_le_of_squeeze_relaxed {α : Type*} [AddCommGroup α] [LinearOrde
 
 /-! ## 3. Where the Archimedean property enters: the halo -/
 
-/-- **The halo.** In a linearly ordered field that is not Archimedean there is a
-nonzero element smaller in absolute value than every `1/(n+1)`: a nonzero
-infinitesimal. -/
-theorem exists_halo_of_not_archimedean {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] (h : ¬ Archimedean K) :
-    ∃ L : K, L ≠ 0 ∧ ∀ n : ℕ, |L| ≤ 1 / ((n : K) + 1) := by
-  rw [archimedean_iff_nat_lt] at h
-  push_neg at h
-  obtain ⟨x, hx⟩ := h
-  have hx1 : (1 : K) ≤ x := by exact_mod_cast hx 1
-  have hxpos : 0 < x := lt_of_lt_of_le one_pos hx1
-  refine ⟨1 / x, by positivity, fun n => ?_⟩
-  rw [abs_of_pos (by positivity)]
-  have hn : (n : K) + 1 ≤ x := by exact_mod_cast hx (n + 1)
-  exact one_div_le_one_div_of_le (by positivity) hn
+/-- **The halo.** Take a linearly ordered commutative ring in which every element `≥ 1` is a unit
+(a field, or a convex subring of a field such as the finite hyperreals). If it is not Archimedean,
+it has a nonzero infinitesimal: `L ≠ 0` with `(n+1)·|L| ≤ 1` for every `n`.
 
-/-- In a non-Archimedean field the explicit-modulus squeeze does not pin a point: the
-constant sequence `0` satisfies the modulus `1/(n+1)` towards both `0` and a nonzero
-infinitesimal `L`. -/
-theorem modulus_limit_not_unique_of_not_archimedean {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] (h : ¬ Archimedean K) :
+The unit hypothesis is needed: `ℤ[x]` with `x` larger than every integer is not Archimedean, and
+there `(n+1)·|L| ≤ 1` for all `n` forces `L = 0`. -/
+theorem exists_halo_of_not_archimedean {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (hu : ∀ x : K, 1 ≤ x → IsUnit x) (h : ¬ Archimedean K) :
+    ∃ L : K, L ≠ 0 ∧ ∀ n : ℕ, ((n : K) + 1) * |L| ≤ 1 := by
+  have h' : ∃ y : K, 0 < y ∧ ∃ z : K, ∀ n : ℕ, n • y < z := by
+    by_contra hc
+    push_neg at hc
+    exact h ⟨fun z y hy => hc y hy z⟩
+  obtain ⟨y, hy, z, hz⟩ := h'
+  have hz0 : 0 < z := by simpa using hz 0
+  have hyz : ∀ n : ℕ, ((n : K) + 1) * y < z := fun n => by
+    have := hz (n + 1)
+    rwa [nsmul_eq_mul, Nat.cast_add_one] at this
+  rcases le_total 1 z with h1 | h1
+  · obtain ⟨u, rfl⟩ := hu z h1
+    have hpos : 0 < ((u⁻¹ : Kˣ) : K) :=
+      (mul_pos_iff_of_pos_left hz0).mp (by rw [Units.mul_inv]; exact one_pos)
+    refine ⟨y * ((u⁻¹ : Kˣ) : K), (mul_pos hy hpos).ne', fun n => ?_⟩
+    rw [abs_of_pos (mul_pos hy hpos), ← mul_assoc]
+    exact (mul_le_mul_of_nonneg_right (hyz n).le hpos.le).trans_eq u.mul_inv
+  · exact ⟨y, hy.ne', fun n => by rw [abs_of_pos hy]; exact (hyz n).le.trans h1⟩
+
+/-- When every element `≥ 1` is a unit and the ring is not Archimedean, the explicit-modulus
+squeeze does not pin a point: the constant sequence `0` satisfies the modulus `1/(n+1)` towards
+both `0` and a nonzero infinitesimal `L`. -/
+theorem modulus_limit_not_unique_of_not_archimedean {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (hu : ∀ x : K, 1 ≤ x → IsUnit x) (h : ¬ Archimedean K) :
     ∃ L L' : K, L ≠ L' ∧ ∀ n : ℕ,
-      |(0 : K) - L| ≤ 1 / ((n : K) + 1) ∧ |(0 : K) - L'| ≤ 1 / ((n : K) + 1) := by
-  obtain ⟨L, hL0, hL⟩ := exists_halo_of_not_archimedean h
-  refine ⟨0, L, fun h0 => hL0 h0.symm, fun n => ⟨?_, ?_⟩⟩
-  · simp only [sub_self, abs_zero]; positivity
-  · rw [zero_sub, abs_neg]; exact hL n
+      ((n : K) + 1) * |(0 : K) - L| ≤ 1 ∧ ((n : K) + 1) * |(0 : K) - L'| ≤ 1 := by
+  obtain ⟨L, hL0, hL⟩ := exists_halo_of_not_archimedean hu h
+  refine ⟨0, L, fun h0 => hL0 h0.symm, fun n => ⟨by simp, ?_⟩⟩
+  rw [zero_sub, abs_neg]; exact hL n
 
 /-- In an Archimedean ordered commutative ring a sequence has at most one limit with modulus
 `1/(n+1)`, the modulus being stated without division: if `(n+1)·|a n - L| ≤ 1` and
-`(n+1)·|a n - L'| ≤ 1` for every `n`, then `L = L'`.
-
-The converse needs inverses: `ℤ[x]` with `x` larger than every integer is not Archimedean, and
-there `(n+1)·|L| ≤ 1` for all `n` still forces `L = 0`. -/
-theorem modulus_limit_unique_of_archimedean_ring {K : Type*} [CommRing K] [LinearOrder K]
+`(n+1)·|a n - L'| ≤ 1` for every `n`, then `L = L'`. -/
+theorem modulus_limit_unique_of_archimedean {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] [Archimedean K] {a : ℕ → K} {L L' : K}
     (h : ∀ n : ℕ, ((n : K) + 1) * |a n - L| ≤ 1 ∧ ((n : K) + 1) * |a n - L'| ≤ 1) :
     L = L' := by
@@ -118,32 +126,21 @@ theorem modulus_limit_unique_of_archimedean_ring {K : Type*} [CommRing K] [Linea
   have := mul_le_mul_of_nonneg_left htri hn1
   linarith
 
-/-- In an Archimedean field a sequence has at most one limit with modulus
-`1/(n+1)`: if `a n` is within `1/(n+1)` of both `L` and `L'` for every `n`, then
-`L = L'`. -/
-theorem modulus_limit_unique_of_archimedean {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] [Archimedean K] {a : ℕ → K} {L L' : K}
-    (h : ∀ n : ℕ, |a n - L| ≤ 1 / ((n : K) + 1) ∧ |a n - L'| ≤ 1 / ((n : K) + 1)) :
-    L = L' := by
-  refine modulus_limit_unique_of_archimedean_ring (a := a) fun n => ?_
-  have hn1 : (0 : K) < (n : K) + 1 := by positivity
-  rw [← le_div_iff₀' hn1, ← le_div_iff₀' hn1]
-  exact h n
-
-/-- **The squeeze pins a point exactly in Archimedean fields.** For a linearly ordered
-field `K`, the following are equivalent: `K` is Archimedean; every sequence has at
-most one limit with explicit modulus `1/(n+1)`. -/
-theorem archimedean_iff_modulus_limit_unique {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] :
+/-- **The squeeze pins a point exactly in the Archimedean case.** For a linearly ordered
+commutative ring in which every element `≥ 1` is a unit, for example a field, the following are
+equivalent: `K` is Archimedean; every sequence has at most one limit with explicit modulus
+`1/(n+1)`. -/
+theorem archimedean_iff_modulus_limit_unique {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (hu : ∀ x : K, 1 ≤ x → IsUnit x) :
     Archimedean K ↔ ∀ (a : ℕ → K) (L L' : K),
-      (∀ n : ℕ, |a n - L| ≤ 1 / ((n : K) + 1) ∧ |a n - L'| ≤ 1 / ((n : K) + 1)) →
+      (∀ n : ℕ, ((n : K) + 1) * |a n - L| ≤ 1 ∧ ((n : K) + 1) * |a n - L'| ≤ 1) →
       L = L' := by
   constructor
   · intro _ a L L' h
     exact modulus_limit_unique_of_archimedean h
   · intro H
     by_contra hna
-    obtain ⟨L, L', hne, h⟩ := modulus_limit_not_unique_of_not_archimedean hna
+    obtain ⟨L, L', hne, h⟩ := modulus_limit_not_unique_of_not_archimedean hu hna
     exact hne (H (fun _ => 0) L L' h)
 
 end QOU.MathlibExt.SqueezeModulus

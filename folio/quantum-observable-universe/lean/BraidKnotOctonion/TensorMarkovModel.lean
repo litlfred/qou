@@ -165,7 +165,7 @@ theorem trace_markov (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) :
       have hP := peel_scalar_of_physical q (Ring.inverse q) (Ring.mul_inverse_cancel q hq) (wt q) (by simp [wt])
         (by simp [wt])
       rw [hS, W, trace_peel q (Ring.inverse q) (wt q) (q ^ 3) hP Y, ← W, hext, zD]
-      linear_combination -(q ^ 3 * Matrix.trace (W q (k + 1) * Y)) *
+      linear_combination -(q ^ 3 * (W q (k + 1) * Y).trace) *
         Ring.mul_inverse_cancel _ hq1
 
 /-! ## The model algebra and its normalised trace -/
@@ -325,7 +325,7 @@ theorem quantumTrace_cox_level (q : R) (hq1 : IsUnit (q ^ 2 + 1)) (n p : ℕ) :
     rw [← ih, ← extend_cox q n hN, ← map_pow, W, trace_extendSite, sum_wt, ← W]
     rw [pow_succ (q ^ 2 + 1) (N + 1), Ring.mul_inverse_rev]
     linear_combination Ring.inverse ((q ^ 2 + 1) ^ (N + 1)) *
-      Matrix.trace (W q (N + 1) * cox (S q N) n ^ p) * Ring.inverse_mul_cancel _ hq1
+      (W q (N + 1) * cox (S q N) n ^ p).trace * Ring.inverse_mul_cancel _ hq1
 
 /-- **The torus-braid value of every Markov trace with `z_D`, at `n + 1` sites.** -/
 theorem markov_cox_eq_quantumTrace' (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1))
