@@ -15,7 +15,7 @@ export default proposition({
     ref: "qou:QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling",
     validation: "leanok",
   },
-  uses: ["prop:thurston-volume-additivity", "thm:kummer-bloch-wigner-identity"],
+  uses: ["prop:artin-faithful-action", "prop:thurston-volume-additivity", "thm:kummer-bloch-wigner-identity"],
   proofs: ["prf:borromean-octahedral-tiling"],
   cites: ["thurston1978", "birman1974"],
   authorNotes: [

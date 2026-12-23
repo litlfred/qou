@@ -879,6 +879,7 @@ import QOU.BraidsAndKnots.CemeteryGroupInduction
 import QOU.BraidsAndKnots.ShuffleCharacter
 import QOU.BraidsAndKnots.HeckeLowerCentralFiltration
 import QOU.BraidsAndKnots.ArtinRepresentation
+import QOU.BraidsAndKnots.ArtinFaithful
 import QOU.BraidsAndKnots.PureBraidGenerators
 import QOU.BraidsAndKnots.HeckeTraceCommutator
 import QOU.BraidsAndKnots.HeckeTraceMarkovCycles
@@ -3399,6 +3400,7 @@ import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
 import QOU.StandardModel.HiggsSplitLinkBond
 import QOU.StandardModel.HiggsCPSymmetryTypes
+import QOU.StandardModel.BraidWordEquality
 import QOU.StandardModel.HiggsCPReadings
 import QOU.StandardModel.EWBringDifferentialsExact
 import QOU.StandardModel.EWQuotientFibreTilingN12

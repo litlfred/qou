@@ -17,6 +17,7 @@ and colours of the same component commute. So the $XY$ coefficient of a strand o
 $$
 w_{IJK}(x,y) = [x \in K,\, y \in J]\,\bigl(u_I(x) - u_I(y)\bigr) + [x \in K,\, y \in I]\, u_J(y) .
 $$
+A negative crossing undoes a positive one, so it adds $-w_{IJK}(x,y)$, where the labels of $x$ and $y$ are those after the crossing.
 
 **Dependence on the colouring.** For $\delta, \varepsilon \in R$ the map $z \mapsto z + \delta a + \varepsilon b$ on the $XY$ coefficient is an automorphism of the group of truncated series. It carries colourings to colourings and changes the coefficient of the longitude by $\delta\,\ell_{KI} + \varepsilon\,\ell_{KJ}$. If the coefficient does not depend on the colouring, both linking numbers therefore vanish in $R$. Conversely, let all three vanish in $R$. Then labels close up, and since they may be shifted by constants on components, they can be chosen to show the given colours. Let $x_0, x_1, \dots$ be the strands of $K$ in the order of the longitude, and put $h_n = 1 + u_I(x_n)X + u_J(x_n)Y$. The product collected on $x_n$ is $h_n^{-1}h_{n+1}$ times a series $1 + c_nXY$, and such series commute with everything. The $h_n$ cancel around the closure, so the longitude is $1 + rXY$ with $r = \sum_n c_n$, the total of $w_{IJK}$ over the crossings of the braid. Another choice of labels, shifted by constants $\delta_{E,D}$ in $u_D$ on $E$, changes the total by
 $$

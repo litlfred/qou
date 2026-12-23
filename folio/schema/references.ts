@@ -329,6 +329,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Milnor 1954 — link groups; μ̄-invariants defined mod gcd of pairwise linkings ──
   { id: "milnor1954" },
+  { id: "artin1925" },
 
   // ── Garoufalidis–Lê 2005 — colored Jones is q-holonomic (knots AND links) ──
   { id: "garoufalidis-le-2005" },

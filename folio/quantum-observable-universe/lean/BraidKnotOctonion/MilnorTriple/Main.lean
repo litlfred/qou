@@ -41,26 +41,31 @@ theorem milnor_triple_number :
           ((∀ t t' : Fin (m + 1) → Magnus R, IsColouring b T t → IsColouring b T t' →
             (longitude b t p).z = (longitude b t' p).z) ↔
               (lk b (T 2) (T 0) : R) = 0 ∧ (lk b (T 2) (T 1) : R) = 0)) ∧
-        ((∀ d e, d ≠ e → (lk b (T d) (T e) : R) = 0) ↔ Nonempty (ZMod (linkGcd b T) →+* R)) ∧
-        (∀ (φ : ZMod (linkGcd b T) →+* R) (t : Fin (m + 1) → Magnus R), IsColouring b T t →
-          longitude b t p = ⟨0, 0, φ (tripleNumber b T)⟩)) ∧
-      (∀ (R : Type) [CommRing R] (φ : ZMod (linkGcd b T) →+* R) (s : Equiv.Perm (Fin 3)) (r : R),
-        IsTriple b (T ∘ s) r ↔ r = ((Equiv.Perm.sign s : ℤ) : R) * φ (tripleNumber b T))) ∧
+        ((∀ d e, d ≠ e → (lk b (T d) (T e) : R) = 0) ↔ Nonempty (ZMod (linkGcd b T) →+* R))) ∧
+      ∃ μ : ZMod (linkGcd b T), ∀ (R : Type) [CommRing R] (φ : ZMod (linkGcd b T) →+* R),
+        (∀ (p : Fin (m + 1)), comp b p = T 2 → ∀ t : Fin (m + 1) → Magnus R, IsColouring b T t →
+          longitude b t p = ⟨0, 0, φ μ⟩) ∧
+        ∀ (s : Equiv.Perm (Fin 3)) (r : R),
+          IsTriple b (T ∘ s) r ↔ r = ((Equiv.Perm.sign s : ℤ) : R) * φ μ) ∧
     (∀ x y : AnyBraid, MarkovEquiv x y → ∃ e : Comp x.2 ≃ Comp y.2,
       (∀ I J, I ≠ J → lk y.2 (e I) (e J) = lk x.2 I J) ∧
       ∀ (R : Type) [CommRing R] (T : Fin 3 → Comp x.2), Function.Injective T → ∀ r : R,
         IsTriple y.2 (e ∘ T) r ↔ IsTriple x.2 T r) ∧
     (linkGcd borromean borromeanComp = 0 ∧
       ∃ r : ℤ, (r = 1 ∨ r = -1) ∧ IsTriple borromean borromeanComp r) := by
-  refine ⟨fun m b T hT => ⟨fun d e h => lk_symm b hT h, fun R _ p hp => ?_, fun R _ φ s r => ?_⟩,
-    fun x y h => transfer_of_markovEquiv h, borromean_triple ℤ⟩
-  · have key : (∀ d e, d ≠ e → (lk b (T d) (T e) : R) = 0) ↔ Nonempty (ZMod (linkGcd b T) →+* R) := by
-      rw [← exists_labelling_iff b hT, ← exists_triple_iff b hT]
-      exact ⟨fun ⟨t, ht⟩ => ⟨_, t, ht, rfl⟩, fun ⟨_, t, ht, _⟩ => ⟨t, ht⟩⟩
-    exact ⟨exists_colouring_iff b hT, fun t ht => longitude_eq hT ht hp,
-      fun hl => longitude_independent_iff hT hl hp, key,
-      fun φ t ht => longitude_triple hT (key.2 ⟨φ⟩) ht hp ((tripleNumber_spec b hT).map φ)⟩
-  · have h1 := ((tripleNumber_spec b hT).map φ).perm hT s
+  refine ⟨fun m b T hT => ?_, fun x y h => transfer_of_markovEquiv h, borromean_triple ℤ⟩
+  have key : ∀ (R : Type) [CommRing R],
+      (∀ d e, d ≠ e → (lk b (T d) (T e) : R) = 0) ↔ Nonempty (ZMod (linkGcd b T) →+* R) := by
+    intro R _
+    rw [← exists_labelling_iff b hT, ← exists_triple_iff b hT]
+    exact ⟨fun ⟨t, ht⟩ => ⟨_, t, ht, rfl⟩, fun ⟨_, t, ht, _⟩ => ⟨t, ht⟩⟩
+  obtain ⟨μ, hμ⟩ := exists_tripleNumber b hT
+  refine ⟨fun d e h => lk_symm b hT h, fun R _ p hp => ?_, μ, fun R _ φ => ⟨fun p hp t ht => ?_,
+    fun s r => ?_⟩⟩
+  · exact ⟨exists_colouring_iff b hT, fun t ht => longitude_eq hT ht hp,
+      fun hl => longitude_independent_iff hT hl hp, key R⟩
+  · exact longitude_triple hT ((key R).2 ⟨φ⟩) ht hp (hμ.map φ)
+  · have h1 := (hμ.map φ).perm hT s
     exact ⟨fun h => h.unique (hT.comp s.injective) h1, fun h => h ▸ h1⟩
 
 end BraidKnotOctonion.MilnorTriple

@@ -125,6 +125,8 @@ export default chapter({
             "gs-confluence",
             "gs-normal-form-basis",
             "gs-composition-diamond-converse",
+            "artin-faithful-action",
+            "artin-faithful-action-proof",
             "polygonal-link-type",
             "alexander-theorem",
             "markov-theorem",

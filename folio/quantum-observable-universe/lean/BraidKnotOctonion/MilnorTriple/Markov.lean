@@ -10,7 +10,7 @@ set_option autoImplicit false
 * `Transfer` : two braids whose closures have corresponding components, with the same linking
   numbers and the same triple values over every commutative ring.
 * `transfer_of_markovEquiv` : Markov equivalent braids are related in this way.
-* `tripleNumber` : the value in `ZMod Δ`, where Δ is the greatest common divisor of the three
+* `exists_tripleNumber` : the value exists in `ZMod Δ`, where Δ is the greatest common divisor of the three
   linking numbers.
 
 -- Ref: [milnor1954] Milnor, "Link groups", Ann. of Math. 59 (1954) 177–195
@@ -415,21 +415,17 @@ theorem IsTriple.map {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) {b
     simp only [tripleCocycle, tripleWt, f, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe]
     split_ifs <;> simp
 
-/-- **The triple linking number** of three components, an integer modulo the greatest common
-divisor of their linking numbers. -/
-noncomputable def tripleNumber (b : Braid m) (T : Fin 3 → Comp b) : ZMod (linkGcd b T) :=
-  Classical.epsilon (IsTriple b T)
-
-theorem tripleNumber_spec (b : Braid m) {T : Fin 3 → Comp b} (hT : Function.Injective T) :
-    IsTriple b T (tripleNumber b T) := by
+/-- **The triple linking number** of three components exists as an integer modulo the greatest
+common divisor of their linking numbers; it is unique by `IsTriple.unique`. -/
+theorem exists_tripleNumber (b : Braid m) {T : Fin 3 → Comp b} (hT : Function.Injective T) :
+    ∃ μ : ZMod (linkGcd b T), IsTriple b T μ := by
   obtain ⟨t, ht⟩ := (exists_labelling_iff (R := ZMod (linkGcd b T)) b hT).2
     ((linkGcd_cast_eq_zero_iff b hT _).1 (ZMod.natCast_self _))
-  exact Classical.epsilon_spec (p := IsTriple b T) ⟨_, t, ht, rfl⟩
+  exact ⟨_, t, ht, rfl⟩
 
 /-- **The greatest common divisor is the exact indeterminacy.** A commutative ring carries a triple
 value of the three components exactly when it receives a homomorphism from the integers modulo
-the greatest common divisor of the linking numbers, and the value is then the image of
-`tripleNumber`. -/
+the greatest common divisor of the linking numbers. -/
 theorem exists_triple_iff (b : Braid m) {T : Fin 3 → Comp b} (hT : Function.Injective T)
     (R : Type*) [CommRing R] :
     (∃ r : R, IsTriple b T r) ↔ Nonempty (ZMod (linkGcd b T) →+* R) := by
@@ -439,12 +435,14 @@ theorem exists_triple_iff (b : Braid m) {T : Fin 3 → Comp b} (hT : Function.In
     haveI := ringChar.charP R
     exact ⟨ZMod.castHom ((ringChar.spec R _).1 h) R⟩
   · rintro ⟨φ⟩
-    exact ⟨_, (tripleNumber_spec b hT).map φ⟩
+    obtain ⟨μ, hμ⟩ := exists_tripleNumber b hT
+    exact ⟨_, hμ.map φ⟩
 
+/-- The triple values over `R` are the images of the triple linking number. -/
 theorem isTriple_iff (b : Braid m) {T : Fin 3 → Comp b} (hT : Function.Injective T)
+    {μ : ZMod (linkGcd b T)} (hμ : IsTriple b T μ)
     {R : Type*} [CommRing R] (φ : ZMod (linkGcd b T) →+* R) (r : R) :
-    IsTriple b T r ↔ r = φ (tripleNumber b T) :=
-  ⟨fun h => h.unique hT ((tripleNumber_spec b hT).map φ),
-    fun h => h ▸ (tripleNumber_spec b hT).map φ⟩
+    IsTriple b T r ↔ r = φ μ :=
+  ⟨fun h => h.unique hT (hμ.map φ), fun h => h ▸ hμ.map φ⟩
 
 end BraidKnotOctonion.MilnorTriple
