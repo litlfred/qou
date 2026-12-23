@@ -1,0 +1,25 @@
+---
+# qou-1lt2
+$schema: bean/1.0.0
+title: 'Prove 1-loop equals torsion for hyperbolic 2-bridge knots (Garoufalidis-Yoon Thm 1.1, with Ohtsuki-Takata Thm 1.1)'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lean
+    - cited-proof
+created_at: 2026-12-23T06:45:00Z
+updated_at: 2026-12-23T06:45:00Z
+parent: qou-vwtg
+---
+
+library/arxiv-2411.03801v2#theorem:1.1 (lean_status doc-cited-in-lean-unlinked-claim). GY prove
+tau(T_D) = +-omega(D) (their Thm 4.1) for an open diagram D of a hyperbolic 2-bridge knot with twist
+regions, and combine it with Ohtsuki-Takata 2015 Thm 1.1 (omega^2(D) = +-T(K)/(2 sqrt(-1)), T the
+adjoint twisted Reidemeister torsion; folio/references/ohtsuki-takata-2015.json). Both are needed,
+so nothing stays cited.
+
+Route: both invariants as explicit determinants (Neumann-Zagier matrices of the collapsed octahedral
+triangulation; the Hessian of the diagram potential), stated for any solution of the gluing
+equations where it holds, then flattening and variable reduction (GY section 4), then OT 1.1.
+Claimed by thread "Complete the surreals appendix results" (2026-12-23 06:4xZ, ALLOCATION.md).
