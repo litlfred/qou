@@ -45,7 +45,7 @@ for p in (str(HERE / "substrate"), str(HERE)):
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from certified_roots import poly_roots  # noqa: E402
 
 set_compute_dps()
@@ -233,8 +233,8 @@ def main() -> int:
             "untouched). No fit; no wiring.")
         wb.add_data("branch_pairs", [[str(a), str(b)] for a, b in pairs])
         wb.add_data("pair_actions", [str(A) for A in actions])
-        wb.add_data("pair_action_abs", [float(abs(A)) for A in actions])
-        wb.add_data("abs_over_inv_sqrt2", [float(abs(A) / inv_sqrt2) for A in actions])
+        wb.add_data("pair_action_abs", [fmt(abs(A)) for A in actions])
+        wb.add_data("abs_over_inv_sqrt2", [fmt(abs(A) / inv_sqrt2) for A in actions])
         wb.add_data("colliding_pair_same_both_ends", bool(same_pair_ok))
         wb.add_data("res_infinity_n0", res_set)
         wb.add_data("jet_residues_n1_4_zero", bool(jets_zero))

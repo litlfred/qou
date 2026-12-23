@@ -46,7 +46,7 @@ namespace QOU.BraidKnot.Keystone
 open scoped BigOperators
 open QOU.BraidKnot (qIntGeo qFactorial)
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `[1]_q = 1` (the unbalanced q-integer `[k]_q = ∑_{i<k} q^i`). -/
 theorem qIntGeo_one' (q : R) : qIntGeo q 1 = 1 := by

@@ -14,12 +14,12 @@ slot transpositions and `C = P₁₂ P₂₃` (`cyc`).
 
 ## (A) `[Ω₁₂, Ω₂₃] = −F`, `F = −¼ (C − C²)`
 
-* `omega12_omega23_commutator` (any field): with `Ω_{ij} = (P_{ij} − 1/3)/2`,
+* `omega12_omega23_commutator` (any commutative ring): with `Ω_{ij} = (P_{ij} − 1/3)/2`,
   `[Ω₁₂, Ω₂₃] = ¼ (C − C²)`. The one non-formal input is the braid relation of the
   transpositions, `P₂₃ P₁₂ = C²`, checked on the 27 basis labels.
-* `gellMann i r`: the eight Gell-Mann generators `T^a = λ^a/2`, written over any field of
-  characteristic zero that contains `i` with `i² = −1` and `r` with `r² = 1/3` (`r` stands for
-  `1/√3` in `λ₈`). `gellMann_hyps_satisfiable` shows `ℂ` is such a field, so the hypotheses are not
+* `gellMann i r`: the eight Gell-Mann generators `T^a = λ^a/2`, written over any commutative
+  ring in which `2` is a unit and that contains `i` with `i² = −1` and `r` with `3r² = 1` (`r`
+  stands for `1/√3` in `λ₈`). `gellMann_hyps_satisfiable` shows `ℂ` is such a ring, so the hypotheses are not
   vacuous.
 * `fierz`: `Σ_a T^a_{ab} T^a_{cd} = ½ (δ_{ad} δ_{cb} − ⅓ δ_{ab} δ_{cd})` (81 cases).
   Hence `omega12GM_eq` etc.: the Casimir tensor `Σ_a T^a ⊗ T^a` on slots `ij` is `(P_{ij} − 1/3)/2`.
@@ -52,7 +52,7 @@ of `F` in the classical-`SU(3)` Haar average of `X`, expanded in its adapted bas
 * Comparisons from the probe: `fCoef_s0s1` (`σ₀σ₁`: the same `−(q+1)²/(2q)`),
   `fCoef_s1inv_s0` (`σ₁⁻¹σ₀`: `+(q+1)²/(2q)`), `fCoef_s0s1s0` (`σ₀σ₁σ₀`: `0` at every `q`).
 
-These are exact identities over any field with `q ≠ 0`, `2 ≠ 0`, `3 ≠ 0`.
+These are exact identities over any commutative ring in which `q`, `2` and `3` are units.
 
 **Not formalised.** (1) That the Haar average over `SU(3)` is the HS-orthogonal projection onto
 the commutant, and that the commutant of `SU(3)` on `V^{⊗3}` is spanned by the six permutation
@@ -62,7 +62,7 @@ two standard facts. (2) The numbers `f^{abc}` and `d^{abc}` themselves (see the 
 classical `SU(3)` and not `U_q`-covariant, as the probe states; nothing here selects a vertex, a
 coupling or a gluon (the gluon of `def:derived-atom` step 4 stays open).
 
-Base ring (§7c): generic fields throughout; only `gellMann_hyps_satisfiable` mentions `ℂ`.
+Base ring (§7c): a commutative ring throughout; `i² = −1` and `3r² = 1` are hypotheses; only `gellMann_hyps_satisfiable` mentions `ℂ`.
 
 -- Ref: [kassel1995] Kassel, *Quantum Groups*, ch. VIII (Jimbo `R`-matrix)
 -- Ref: [fulton-harris1991] Fulton–Harris, *Representation Theory*, §6 (Schur–Weyl), §15 (`sl₃`)
@@ -125,10 +125,10 @@ theorem permOp_one : (permOp 1 : Matrix Idx3 Idx3 R) = 1 := by
 end Perm
 
 section CommutatorPerm
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `Ω = (P − 1/3)/2` on the pair of slots exchanged by `σ`. -/
-def omegaP (σ : Equiv.Perm Idx3) : Matrix Idx3 Idx3 R := (2 : R)⁻¹ • (permOp σ - (3 : R)⁻¹ • 1)
+noncomputable def omegaP (σ : Equiv.Perm Idx3) : Matrix Idx3 Idx3 R := Ring.inverse (2 : R) • (permOp σ - Ring.inverse (3 : R) • 1)
 
 /-- The cyclic permutation operator `C = P₁₂ P₂₃`. -/
 def cyc : Matrix Idx3 Idx3 R := permOp swap12 * permOp swap23
@@ -148,88 +148,96 @@ lemma comm_shift {A : Type*} [Ring A] [Algebra R A] (t s : R) (a b : A) :
 /-- **(A), permutation form.** `[Ω₁₂, Ω₂₃] = ¼ (C − C²)` on `V^{⊗3}`. -/
 theorem omega12_omega23_commutator :
     (omegaP swap12 : Matrix Idx3 Idx3 R) * omegaP swap23 - omegaP swap23 * omegaP swap12
-      = (4 : R)⁻¹ • (cyc - cyc * cyc) := by
+      = Ring.inverse (4 : R) • (cyc - cyc * cyc) := by
   rw [cyc_sq, omegaP, omegaP, comm_shift, cyc]
-  congr 1; rw [← mul_inv]; norm_num
+  congr 1; rw [← Ring.mul_inverse_rev]; norm_num
 
 end CommutatorPerm
 
 section GellMann
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K]
 /-- The Gell-Mann generators `T^a = λ^a / 2`, `a = 1..8` (indexed `0..7`); `i` plays `√−1` and
 `r` plays `1/√3`. -/
-def gellMann (i r : K) : Fin 8 → Matrix (Fin 3) (Fin 3) K :=
-  ![(2 : K)⁻¹ • !![0, 1, 0; 1, 0, 0; 0, 0, 0],
-    (2 : K)⁻¹ • !![0, -i, 0; i, 0, 0; 0, 0, 0],
-    (2 : K)⁻¹ • !![1, 0, 0; 0, -1, 0; 0, 0, 0],
-    (2 : K)⁻¹ • !![0, 0, 1; 0, 0, 0; 1, 0, 0],
-    (2 : K)⁻¹ • !![0, 0, -i; 0, 0, 0; i, 0, 0],
-    (2 : K)⁻¹ • !![0, 0, 0; 0, 0, 1; 0, 1, 0],
-    (2 : K)⁻¹ • !![0, 0, 0; 0, 0, -i; 0, i, 0],
-    (2 : K)⁻¹ • !![r, 0, 0; 0, r, 0; 0, 0, -2 * r]]
+noncomputable def gellMann (i r : K) : Fin 8 → Matrix (Fin 3) (Fin 3) K :=
+  ![Ring.inverse (2 : K) • !![0, 1, 0; 1, 0, 0; 0, 0, 0],
+    Ring.inverse (2 : K) • !![0, -i, 0; i, 0, 0; 0, 0, 0],
+    Ring.inverse (2 : K) • !![1, 0, 0; 0, -1, 0; 0, 0, 0],
+    Ring.inverse (2 : K) • !![0, 0, 1; 0, 0, 0; 1, 0, 0],
+    Ring.inverse (2 : K) • !![0, 0, -i; 0, 0, 0; i, 0, 0],
+    Ring.inverse (2 : K) • !![0, 0, 0; 0, 0, 1; 0, 1, 0],
+    Ring.inverse (2 : K) • !![0, 0, 0; 0, 0, -i; 0, i, 0],
+    Ring.inverse (2 : K) • !![r, 0, 0; 0, r, 0; 0, 0, -2 * r]]
 
 set_option maxHeartbeats 1000000 in
 /-- **Fierz identity** for `sl₃`: `Σ_a T^a_{ab} T^a_{cd} = ½ (δ_{ad} δ_{cb} − ⅓ δ_{ab} δ_{cd})`. -/
-theorem fierz (i r : K) (hi : i ^ 2 = -1) (hr : r ^ 2 = (3 : K)⁻¹) (a b c d : Fin 3) :
+theorem fierz (i r : K) (hi : i ^ 2 = -1) (h2 : IsUnit (2 : K)) (hr : 3 * r ^ 2 = 1) (a b c d : Fin 3) :
     ∑ e, gellMann i r e a b * gellMann i r e c d
-      = (2 : K)⁻¹ * ((if a = d ∧ c = b then 1 else 0) - (3 : K)⁻¹ * (if a = b ∧ c = d then 1 else 0)) := by
-  simp only [Fin.sum_univ_eight, gellMann]
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
-    simp <;> ring_nf <;> simp only [hi, hr] <;> ring_nf
+      = Ring.inverse (2 : K) * ((if a = d ∧ c = b then 1 else 0) - Ring.inverse (3 : K) * (if a = b ∧ c = d then 1 else 0)) := by
+  have e2 := Ring.mul_inverse_cancel (2 : K) h2
+  have e3 : Ring.inverse (3 : K) = r ^ 2 := by
+    rw [← Ring.mul_inverse_cancel_left _ (r ^ 2) (isUnit_of_mul_eq_one _ _ hr)]
+    linear_combination -Ring.inverse (3 : K) * hr
+  simp only [Fin.sum_univ_eight, gellMann, e3]
+  generalize Ring.inverse (2 : K) = h at e2
+  have hu : IsUnit (12 : K) := isUnit_of_mul_eq_one _ (h ^ 2 * r ^ 2) (by
+    linear_combination 3 * r ^ 2 * (2 * h + 1) * e2 + hr)
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> simp <;>
+    refine hu.mul_left_cancel ?_ <;> grind
+
 /-- `A ⊗ B ⊗ C` on `V^{⊗3}`. -/
 def tens3 (A B C : Matrix (Fin 3) (Fin 3) K) : Matrix Idx3 Idx3 K :=
   fun x y => A x.1 y.1 * B x.2.1 y.2.1 * C x.2.2 y.2.2
 
-omit [CharZero K] in
 theorem tens3_mul (A B C A' B' C' : Matrix (Fin 3) (Fin 3) K) :
     tens3 A B C * tens3 A' B' C' = tens3 (A * A') (B * B') (C * C') := by
   ext ⟨x1, x2, x3⟩ ⟨y1, y2, y3⟩
   simp only [tens3, mul_apply, Fintype.sum_prod_type, Fin.sum_univ_three]
   ring
 
-omit [CharZero K] in
 theorem tens3_sub_right (A B C D : Matrix (Fin 3) (Fin 3) K) :
     tens3 A B (C - D) = tens3 A B C - tens3 A B D := by
   ext x y; simp [tens3, mul_sub]
 
 /-- `Ω₁₂ = Σ_a T^a ⊗ T^a ⊗ 1` built from the Gell-Mann generators. -/
-def omega12GM (i r : K) : Matrix Idx3 Idx3 K := ∑ e, tens3 (gellMann i r e) (gellMann i r e) 1
+noncomputable def omega12GM (i r : K) : Matrix Idx3 Idx3 K := ∑ e, tens3 (gellMann i r e) (gellMann i r e) 1
 /-- `Ω₂₃ = Σ_a 1 ⊗ T^a ⊗ T^a`. -/
-def omega23GM (i r : K) : Matrix Idx3 Idx3 K := ∑ e, tens3 1 (gellMann i r e) (gellMann i r e)
+noncomputable def omega23GM (i r : K) : Matrix Idx3 Idx3 K := ∑ e, tens3 1 (gellMann i r e) (gellMann i r e)
 /-- `Ω₁₃ = Σ_a T^a ⊗ 1 ⊗ T^a`. -/
-def omega13GM (i r : K) : Matrix Idx3 Idx3 K := ∑ e, tens3 (gellMann i r e) 1 (gellMann i r e)
+noncomputable def omega13GM (i r : K) : Matrix Idx3 Idx3 K := ∑ e, tens3 (gellMann i r e) 1 (gellMann i r e)
 
-theorem omega12GM_eq (i r : K) (hi : i ^ 2 = -1) (hr : r ^ 2 = (3 : K)⁻¹) :
+theorem omega12GM_eq (i r : K) (hi : i ^ 2 = -1) (h2 : IsUnit (2 : K))
+    (hr : 3 * r ^ 2 = 1) :
     omega12GM i r = omegaP swap12 := by
   ext ⟨x1, x2, x3⟩ ⟨y1, y2, y3⟩
-  simp only [omega12GM, Matrix.sum_apply, tens3, ← Finset.sum_mul, fierz i r hi hr]
+  simp only [omega12GM, Matrix.sum_apply, tens3, ← Finset.sum_mul, fierz i r hi h2 hr]
   simp only [omegaP, permOp, swap12, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
     Equiv.coe_fn_mk, Prod.mk.injEq, smul_eq_mul]
   by_cases h : x3 = y3 <;> simp [h]
 
-theorem omega23GM_eq (i r : K) (hi : i ^ 2 = -1) (hr : r ^ 2 = (3 : K)⁻¹) :
+theorem omega23GM_eq (i r : K) (hi : i ^ 2 = -1) (h2 : IsUnit (2 : K))
+    (hr : 3 * r ^ 2 = 1) :
     omega23GM i r = omegaP swap23 := by
   ext ⟨x1, x2, x3⟩ ⟨y1, y2, y3⟩
-  simp only [omega23GM, Matrix.sum_apply, tens3, mul_assoc, ← Finset.mul_sum, fierz i r hi hr]
+  simp only [omega23GM, Matrix.sum_apply, tens3, mul_assoc, ← Finset.mul_sum, fierz i r hi h2 hr]
   simp only [omegaP, permOp, swap23, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
     Equiv.coe_fn_mk, Prod.mk.injEq, smul_eq_mul]
   by_cases h : x1 = y1 <;> simp [h]
 
-theorem omega13GM_eq (i r : K) (hi : i ^ 2 = -1) (hr : r ^ 2 = (3 : K)⁻¹) :
+theorem omega13GM_eq (i r : K) (hi : i ^ 2 = -1) (h2 : IsUnit (2 : K))
+    (hr : 3 * r ^ 2 = 1) :
     omega13GM i r = omegaP swap13 := by
   ext ⟨x1, x2, x3⟩ ⟨y1, y2, y3⟩
   simp only [omega13GM, Matrix.sum_apply, tens3, mul_right_comm _ ((1 : Matrix (Fin 3) (Fin 3) K) _ _),
-    ← Finset.sum_mul, fierz i r hi hr]
+    ← Finset.sum_mul, fierz i r hi h2 hr]
   simp only [omegaP, permOp, swap13, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
     Equiv.coe_fn_mk, Prod.mk.injEq, smul_eq_mul]
   by_cases h : x2 = y2 <;> simp [h]
 
 /-- `F = Σ_{a,b} T^a ⊗ T^b ⊗ [T^a, T^b]`. -/
-def fGM (i r : K) : Matrix Idx3 Idx3 K :=
+noncomputable def fGM (i r : K) : Matrix Idx3 Idx3 K :=
   ∑ e, ∑ f, tens3 (gellMann i r e) (gellMann i r f)
     (gellMann i r e * gellMann i r f - gellMann i r f * gellMann i r e)
 
-omit [CharZero K] in
 theorem fGM_eq_commutator (i r : K) :
     fGM i r = omega13GM i r * omega23GM i r - omega23GM i r * omega13GM i r := by
   simp only [fGM, omega13GM, omega23GM, Finset.sum_mul_sum, tens3_mul, one_mul, mul_one,
@@ -238,20 +246,21 @@ theorem fGM_eq_commutator (i r : K) :
 
 
 /-- **(A), structure-constant form.** `F = i f^{abc} T^a ⊗ T^b ⊗ T^c = −¼ (C − C²)`. -/
-theorem fGM_eq_neg_quarter_cyc (i r : K) (hi : i ^ 2 = -1) (hr : r ^ 2 = (3 : K)⁻¹) :
-    fGM i r = -(4 : K)⁻¹ • (cyc - cyc * cyc) := by
-  rw [fGM_eq_commutator, omega13GM_eq i r hi hr, omega23GM_eq i r hi hr, omegaP, omegaP,
+theorem fGM_eq_neg_quarter_cyc (i r : K) (hi : i ^ 2 = -1) (h2 : IsUnit (2 : K))
+    (hr : 3 * r ^ 2 = 1) :
+    fGM i r = -Ring.inverse (4 : K) • (cyc - cyc * cyc) := by
+  rw [fGM_eq_commutator, omega13GM_eq i r hi h2 hr, omega23GM_eq i r hi h2 hr, omegaP, omegaP,
     comm_shift, permOp_mul, permOp_mul, swap13_mul_swap23, swap23_mul_swap13, cyc_eq, permOp_mul,
-    ← mul_inv]
-  norm_num
+    ← Ring.mul_inverse_rev, show (2 : K) * 2 = 4 by norm_num]
   module
 
 /-- **(A), the probe's M1.** `[Ω₁₂, Ω₂₃] = −F = −i f^{abc} T^a ⊗ T^b ⊗ T^c`, with `Ω` the
 Gell-Mann Casimir tensor `Σ_a T^a ⊗ T^a`. -/
-theorem omega_commutator_eq_neg_fGM (i r : K) (hi : i ^ 2 = -1) (hr : r ^ 2 = (3 : K)⁻¹) :
+theorem omega_commutator_eq_neg_fGM (i r : K) (hi : i ^ 2 = -1) (h2 : IsUnit (2 : K))
+    (hr : 3 * r ^ 2 = 1) :
     omega12GM i r * omega23GM i r - omega23GM i r * omega12GM i r = -fGM i r := by
-  rw [omega12GM_eq i r hi hr, omega23GM_eq i r hi hr, omega12_omega23_commutator,
-    fGM_eq_neg_quarter_cyc i r hi hr, neg_smul, neg_neg]
+  rw [omega12GM_eq i r hi h2 hr, omega23GM_eq i r hi h2 hr, omega12_omega23_commutator,
+    fGM_eq_neg_quarter_cyc i r hi h2 hr, neg_smul, neg_neg]
 
 end GellMann
 
@@ -570,11 +579,12 @@ theorem fCoef_s0s1s0 (q : K) : fCoef (s0s1s0 q) = 0 := by
 end Braid
 
 section Bridge
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K]
 
 /-- The Gell-Mann `F` of (A) is the `fOp` of (B). -/
-theorem fGM_eq_fOp (i r : K) (hi : i ^ 2 = -1) (hr : r ^ 2 = (3 : K)⁻¹) : fGM i r = fOp := by
-  rw [fGM_eq_neg_quarter_cyc i r hi hr, fOp, cyc_eq, permOp_mul, Ring.inverse_eq_inv']
+theorem fGM_eq_fOp (i r : K) (hi : i ^ 2 = -1) (h2 : IsUnit (2 : K))
+    (hr : 3 * r ^ 2 = 1) : fGM i r = fOp := by
+  rw [fGM_eq_neg_quarter_cyc i r hi h2 hr, fOp, cyc_eq, permOp_mul]
 
 end Bridge
 
@@ -582,8 +592,9 @@ end Bridge
 root of `1/3`, which exists because `ℂ` is algebraically closed (no `Real.sqrt`, transcendental
 boundary, owner ruling 2026-11-27). -/
 theorem gellMann_hyps_satisfiable :
-    ∃ i r : ℂ, i ^ 2 = -1 ∧ r ^ 2 = (3 : ℂ)⁻¹ := by
+    ∃ i r : ℂ, i ^ 2 = -1 ∧ IsUnit (2 : ℂ) ∧ 3 * r ^ 2 = 1 := by
   obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (3 : ℂ)⁻¹ two_pos
-  exact ⟨Complex.I, r, Complex.I_sq, hr⟩
+  exact ⟨Complex.I, r, Complex.I_sq, isUnit_iff_ne_zero.mpr two_ne_zero,
+    by rw [hr, mul_inv_cancel₀ three_ne_zero]⟩
 
 end QOU.Braiding.ColourStructureConstantCommutator

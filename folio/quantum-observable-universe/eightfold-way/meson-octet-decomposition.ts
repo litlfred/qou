@@ -20,13 +20,13 @@ export default proposition({
   // downstream of a conjecture.
   uses: ["prop:a2-from-three-strands"],
   cites: ["fulton-harris1991"],
-  // Lean backs the canonical splitting (complementary idempotents through
-  // coevaluation, killed by evaluation, in any k-linear category), [3]_q ≠ 0
-  // for real q ≠ 0, and the numeral 9 = 8 + 1 (adjointDim is defined as
-  // N² − 1). It does NOT formalise dim ker e = 8, the irreducibility of the
-  // octet (cited, fulton-harris1991), nor the weight table.
-  lean: { ref: "qou:QOU.Eightfold.MesonOctet.meson_octet_splitting" },
+  // Lean backs the splitting (idempotents, any linear category over a
+  // commutative ring), rank ker e = 8, and irreducibility for SL(V) over a
+  // commutative ring, SU(3) over C, and U_q(sl_3) at real q. The weight table
+  // is narrative.
+  lean: { ref: "qou:QOU.Eightfold.MesonOctet.meson_octet_decomposition" },
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Irreducibility of the octet is proved in Lean: `special_stable_iff` and `finrank_ker_trace` (`MathlibExt/AdjointUnits.lean`, any finite free module over a commutative ring whose rank is a unit), `special_unitary_irreducible` (`MathlibExt/AdjointUnitary.lean`, any finite-dimensional complex inner product space), `quantum_stable_iff`, `quantum_irreducible` and `finrank_ker_qtr` (`MathlibExt/AdjointQuantum.lean`, every $n$). `meson_octet_decomposition` bundles them at $n = 3$ with the idempotent splitting, now over a commutative ring. The adjoint action is written with the generators in the vector representation; that these operators satisfy the relations of $U_q(\\mathfrak{sl}_3)$ is `QOU.EightfoldWay.UqSl3FundamentalGenerators`. This supersedes the older notes below that call irreducibility cited." },
     { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): cited; its Lean statement is pending. | The machine-checked part is the idempotent algebra of the | table below are the narrative argument of the proof, not formalised." },
     { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): the italic headline asserted $\\mathbf{3} \\otimes \\bar{\\mathbf{3}} = \\mathbf{8} \\oplus \\mathbf{1}$ unscoped, while `meson_octet_splitting` proves the idempotent algebra and the numeral $9 = 8 + 1$ with `adjointDim` defined as $N^2 - 1$. The headline now states the canonical splitting $\\operatorname{im} c \\oplus \\ker e$ of dimensions $1$ and $8$ and marks irreducibility as the cited classical decomposition (fulton-harris1991); a Scope note says $\\dim \\ker e = 8$ and the weight table are narrative, not Lean. Proof now says the rank--nullity step is not formalised. Lean that would close the gap: finrank of the kernel of the trace on $3 \\times 3$ matrices equals $8$." },
     { kind: "note", date: "2026-12-07", body: "The Lean ref now points to `QOU.Eightfold.MesonOctet.meson_octet_splitting`, which bundles the canonical trace splitting (complementary idempotents through coevaluation and killed by evaluation, from `QOU.Eightfold.TraceSplitting`), $[3]_q \\neq 0$ for real $q \\neq 0$, and $9 = 8 + 1$. The previous ref `meson_octet_at_three` checked only the dimension count. Irreducibility of the octet is not formalised." },

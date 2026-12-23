@@ -1,4 +1,4 @@
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+import Mathlib.Geometry.Euclidean.Triangle
 
 /-!
 # Fenchel's theorem for closed polygons: total curvature is at least `2π`
@@ -35,8 +35,8 @@ Induction on the number of edges, merging two consecutive edges into one.
    `b = ∠(y,z)`, either `a + b ≥ π` or `cos (a + b) ≤ ⟪x, z⟫`; the second is Cauchy–Schwarz
    for the components of `x` and `z` orthogonal to `y`, whose lengths are `sin a` and `sin b`.
 2. **The sum of two vectors lies between them** (`angle_add_angle_add`):
-   `∠(u, u + v) + ∠(u + v, v) = ∠(u, v)` when `u, v, u + v` are nonzero. Both sides have the
-   same cosine, and both lie in `[0, π]`.
+   `∠(u, u + v) + ∠(u + v, v) = ∠(u, v)` when `v` is nonzero. This is the angle sum `π` of the
+   triangle with sides `u` and `-v`.
 3. **Merging two edges does not increase `K`** (`cycCurv_merge_le`). Replace consecutive
    edges `u, v` by `u + v`. The two new turning angles at `u + v` are bounded by the three old
    ones at `u` and `v`, by 1 and 2. If `u + v = 0`, delete both edges instead
@@ -133,65 +133,14 @@ theorem angle_le_angle_add_angle {x y z : V} (hx : x ≠ 0) (hy : y ≠ 0) (hz :
 
 /-! ## 2. The sum of two vectors lies between them -/
 
-/-- `∠(u, u + v) + ∠(u + v, v) = ∠(u, v)` for nonzero `u, v` with `u + v ≠ 0`. -/
-theorem angle_add_angle_add {u v : V} (hu : u ≠ 0) (hv : v ≠ 0) (huv : u + v ≠ 0) :
+/-- `∠(u, u + v) + ∠(u + v, v) = ∠(u, v)` for nonzero `v`: the angle sum of the triangle with
+sides `u` and `-v`. -/
+theorem angle_add_angle_add {u v : V} (hv : v ≠ 0) :
     angle u (u + v) + angle (u + v) v = angle u v := by
-  set p := ‖u‖
-  set r := ‖v‖
-  set N := ‖u + v‖
-  set k := ⟪u, v⟫
-  have hp : 0 < p := norm_pos_iff.mpr hu
-  have hr : 0 < r := norm_pos_iff.mpr hv
-  have hN : 0 < N := norm_pos_iff.mpr huv
-  have hN2 : N ^ 2 = p ^ 2 + 2 * k + r ^ 2 := norm_add_sq_real u v
-  have hk : |k| ≤ p * r := abs_real_inner_le_norm u v
-  have hk1 : -(p * r) ≤ k := neg_le_of_abs_le hk
-  have hk2 : k ≤ p * r := le_of_abs_le hk
-  set β := angle u (u + v)
-  set γ := angle (u + v) v
-  set α := angle u v
-  have hcβ : cos β = (p ^ 2 + k) / (p * N) := by
-    simp only [β]; rw [cos_angle, inner_add_right, real_inner_self_eq_norm_sq]
-  have hcγ : cos γ = (k + r ^ 2) / (N * r) := by
-    simp only [γ]; rw [cos_angle, inner_add_left, real_inner_self_eq_norm_sq]
-  have hcα : cos α = k / (p * r) := by simp only [α]; rw [cos_angle]
-  have hβ0 : 0 ≤ β := angle_nonneg _ _
-  have hγ0 : 0 ≤ γ := angle_nonneg _ _
-  have hβπ : β ≤ π := angle_le_pi _ _
-  have hγπ : γ ≤ π := angle_le_pi _ _
-  -- the product of the two sines, through its square
-  have hsβ : sin β ^ 2 = (p ^ 2 * r ^ 2 - k ^ 2) / (p ^ 2 * N ^ 2) := by
-    rw [sin_sq, hcβ]
-    field_simp
-    rw [hN2]; ring
-  have hsγ : sin γ ^ 2 = (p ^ 2 * r ^ 2 - k ^ 2) / (N ^ 2 * r ^ 2) := by
-    rw [sin_sq, hcγ]
-    field_simp
-    rw [hN2]; ring
-  have hD : 0 ≤ p ^ 2 * r ^ 2 - k ^ 2 := by nlinarith
-  have hss : sin β * sin γ = (p ^ 2 * r ^ 2 - k ^ 2) / (p * N ^ 2 * r) := by
-    have h0 : 0 ≤ sin β * sin γ :=
-      mul_nonneg (sin_nonneg_of_nonneg_of_le_pi hβ0 hβπ) (sin_nonneg_of_nonneg_of_le_pi hγ0 hγπ)
-    have h1 : 0 ≤ (p ^ 2 * r ^ 2 - k ^ 2) / (p * N ^ 2 * r) := by positivity
-    refine (pow_left_inj₀ h0 h1 two_ne_zero).mp ?_
-    rw [mul_pow, hsβ, hsγ]
-    field_simp
-  have hcos : cos (β + γ) = cos α := by
-    rw [cos_add, hcβ, hcγ, hss, hcα]
-    field_simp
-    rw [hN2]; ring
-  -- `β + γ ≤ π`, because `cos β + cos γ ≥ 0`
-  have hsum : β + γ ≤ π := by
-    have hnn : 0 ≤ cos β + cos γ := by
-      rw [hcβ, hcγ, div_add_div _ _ (by positivity) (by positivity)]
-      apply div_nonneg _ (by positivity)
-      nlinarith [mul_nonneg (add_pos hp hr).le (by linarith : (0 : ℝ) ≤ p * r + k)]
-    have h1 : cos (π - γ) ≤ cos β := by rw [cos_pi_sub]; linarith
-    have hm1 : π - γ ∈ Set.Icc 0 π := ⟨by linarith, by linarith⟩
-    have hm2 : β ∈ Set.Icc 0 π := ⟨hβ0, hβπ⟩
-    have := (strictAntiOn_cos.le_iff_ge hm1 hm2).mp h1
-    linarith
-  exact injOn_cos ⟨by linarith, hsum⟩ ⟨angle_nonneg u v, angle_le_pi u v⟩ hcos
+  have h := angle_add_angle_sub_add_angle_sub_eq_pi u (neg_ne_zero.2 hv)
+  rw [sub_neg_eq_add, angle_neg_right, show -v - u = -(u + v) by abel, angle_neg_neg,
+    angle_comm v] at h
+  linarith
 
 /-! ## 3. Total curvature of a closed polygon, and the merge step -/
 
@@ -245,7 +194,7 @@ theorem cycCurv_merge_le {a b r : V} (l : List V) (ha : a ≠ 0) (hb : b ≠ 0) 
   set z := (r :: l).getLast (List.cons_ne_nil _ _)
   have h1 : angle (a + b) r ≤ angle (a + b) b + angle b r := angle_le_angle_add_angle hab hb hr
   have h2 : angle z (a + b) ≤ angle z a + angle a (a + b) := angle_le_angle_add_angle hlast ha hab
-  have h3 := angle_add_angle_add ha hb hab
+  have h3 := angle_add_angle_add (u := a) hb
   linarith
 
 /-- **Deleting two opposite edges does not increase the total curvature.** -/

@@ -65,7 +65,11 @@ def lobsum(z):
 
 
 def main() -> int:
-    mp.dps = 60
+    with mp.workdps(60):
+        return _main_impl()
+
+
+def _main_impl() -> int:
     tol = mpf(10) ** -45
     gates = []
     thetas = [mpf(1) / 4, mpf(1), pi / 3, pi / 2, mpf(5) / 2, pi - mpf(1) / 8]

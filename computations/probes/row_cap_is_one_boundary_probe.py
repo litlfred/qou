@@ -487,62 +487,62 @@ def main() -> int:
     print("\n[4b] THE N=3 CONSTRUCTION IS NOT MISSING — IT IS THE NEXT MEMBER")
     print("-" * 78)
     import mpmath as mp
-    from q_parameter import Q_50_DIGIT_STR, Q_MP
-    mp.mp.dps = 40
-    q = Q_MP
+    with mp.workdps(40):
+        from q_parameter import Q_50_DIGIT_STR, Q_MP
+        q = Q_MP
 
-    def qint(N):
-        return (q ** N - q ** (-N)) / (q - 1 / q)
+        def qint(N):
+            return (q ** N - q ** (-N)) / (q - 1 / q)
 
-    zD = q ** 3 / (q ** 2 + 1)
-    zC = mp.sqrt(q) / (q + 1)
-    print("  The eightfold says of dim V = N = 3: 'the obstruction is proved;")
-    print("  the CONSTRUCTION IS MISSING'.  It is not missing.")
-    print()
-    print("  h3-markov-wenzl-weights-context.md records that the Ocneanu")
-    print("  parameter fixes the fibre dimension via z*[N]_q = q^N.  Solving:")
-    print("      z_N = q^N / [N]_q")
-    for N in range(1, 6):
-        zN = q ** N / qint(N)
-        tag = "   == CONVENTION D (canonical)" if abs(zN - zD) < TOLZ else ""
-        print(f"      N = {N}:  {mp.nstr(zN, 18):>22}{tag}")
-    assert abs(q ** 2 / qint(2) - zD) < TOLZ, "D must be the N=2 member exactly"
-    # Closed form (sdx8): with T = q^(2N), q^N/[N]_q = T*(q - 1/q)/(T - 1) = zC
-    # gives T = zC / (zC - (q - 1/q)), N = log(T) / (2 * log(q)).
-    h_q = q - mp.mpf(1) / q
-    NC = mp.log(zC / (zC - h_q)) / (2 * mp.log(q))
-    print(f"  Convention C is NOT an integer member: N = {mp.nstr(NC, 12)}")
-    assert abs(NC - mp.nint(NC)) > mp.mpf("1e-4"), "C must be non-integer"
+        zD = q ** 3 / (q ** 2 + 1)
+        zC = mp.sqrt(q) / (q + 1)
+        print("  The eightfold says of dim V = N = 3: 'the obstruction is proved;")
+        print("  the CONSTRUCTION IS MISSING'.  It is not missing.")
+        print()
+        print("  h3-markov-wenzl-weights-context.md records that the Ocneanu")
+        print("  parameter fixes the fibre dimension via z*[N]_q = q^N.  Solving:")
+        print("      z_N = q^N / [N]_q")
+        for N in range(1, 6):
+            zN = q ** N / qint(N)
+            tag = "   == CONVENTION D (canonical)" if abs(zN - zD) < TOLZ else ""
+            print(f"      N = {N}:  {mp.nstr(zN, 18):>22}{tag}")
+        assert abs(q ** 2 / qint(2) - zD) < TOLZ, "D must be the N=2 member exactly"
+        # Closed form (sdx8): with T = q^(2N), q^N/[N]_q = T*(q - 1/q)/(T - 1) = zC
+        # gives T = zC / (zC - (q - 1/q)), N = log(T) / (2 * log(q)).
+        h_q = q - mp.mpf(1) / q
+        NC = mp.log(zC / (zC - h_q)) / (2 * mp.log(q))
+        print(f"  Convention C is NOT an integer member: N = {mp.nstr(NC, 12)}")
+        assert abs(NC - mp.nint(NC)) > mp.mpf("1e-4"), "C must be non-integer"
 
-    # the 3x3 Markov system, validated against D's known closed form first
-    s1 = mp.matrix([[q, 1], [0, -1 / q]])
-    # Exact braid relation (s1*s2*s1 - s2*s1*s2)[0, 0] = (t - 1)*(q + 1/q) = 0 forces t = 1 (sdx8)
-    tt = mp.mpf(1)
-    s2 = mp.matrix([[-1 / q, 0], [tt, q]])
-    P = s1 * s2
-    X = mp.matrix([[1, 2, 1],
-                   [q, s1[0, 0] + s1[1, 1], -1 / q],
-                   [q ** 2, P[0, 0] + P[1, 1], 1 / q ** 2]])
+        # the 3x3 Markov system, validated against D's known closed form first
+        s1 = mp.matrix([[q, 1], [0, -1 / q]])
+        # Exact braid relation (s1*s2*s1 - s2*s1*s2)[0, 0] = (t - 1)*(q + 1/q) = 0 forces t = 1 (sdx8)
+        tt = mp.mpf(1)
+        s2 = mp.matrix([[-1 / q, 0], [tt, q]])
+        P = s1 * s2
+        X = mp.matrix([[1, 2, 1],
+                       [q, s1[0, 0] + s1[1, 1], -1 / q],
+                       [q ** 2, P[0, 0] + P[1, 1], 1 / q ** 2]])
 
-    def weights(z):
-        return mp.lu_solve(X, mp.matrix([1, z, z ** 2]))
+        def weights(z):
+            return mp.lu_solve(X, mp.matrix([1, z, z ** 2]))
 
-    wD, w3 = weights(zD), weights(q ** 3 / qint(3))
-    assert abs(wD[0] - qint(4) / qint(2) ** 3) < mp.mpf("1e-25"), "validate vs D"
-    assert abs(wD[1] - 1 / qint(2) ** 2) < mp.mpf("1e-25"), "validate vs D"
-    assert abs(wD[2]) < mp.mpf("1e-25"), "D must kill the 3-row block"
-    print()
-    print("  Same 3x3 Markov system that fixes D (validated against D's known")
-    print("  closed form ([4]/[2]^3, 1/[2]^2, 0) to 25 digits), solved at z_3:")
-    print(f"      {'lambda':>8} {'y at z_D':>24} {'y at z_3':>24}")
-    for nm, a, b in zip(("(3)", "(2,1)", "(1^3)"), wD, w3):
-        print(f"      {nm:>8} {mp.nstr(a, 16):>24} {mp.nstr(b, 18):>24}")
-    print(f"      3-row block ALIVE at z_3?  {abs(w3[2]) > mp.mpf('1e-12')}")
-    print(f"      all weights positive?      {all(x > 0 for x in w3)}")
-    print(f"      sum y*dim = {mp.nstr(w3[0] + 2 * w3[1] + w3[2], 12)}")
-    assert abs(w3[2]) > mp.mpf("1e-6"), "the N=3 member must keep the 3-row block"
-    assert all(x > 0 for x in w3), "and must be a POSITIVE trace"
-    assert abs(w3[0] + 2 * w3[1] + w3[2] - 1) < mp.mpf("1e-25"), "normalised"
+        wD, w3 = weights(zD), weights(q ** 3 / qint(3))
+        assert abs(wD[0] - qint(4) / qint(2) ** 3) < mp.mpf("1e-25"), "validate vs D"
+        assert abs(wD[1] - 1 / qint(2) ** 2) < mp.mpf("1e-25"), "validate vs D"
+        assert abs(wD[2]) < mp.mpf("1e-25"), "D must kill the 3-row block"
+        print()
+        print("  Same 3x3 Markov system that fixes D (validated against D's known")
+        print("  closed form ([4]/[2]^3, 1/[2]^2, 0) to 25 digits), solved at z_3:")
+        print(f"      {'lambda':>8} {'y at z_D':>24} {'y at z_3':>24}")
+        for nm, a, b in zip(("(3)", "(2,1)", "(1^3)"), wD, w3):
+            print(f"      {nm:>8} {mp.nstr(a, 16):>24} {mp.nstr(b, 18):>24}")
+        print(f"      3-row block ALIVE at z_3?  {abs(w3[2]) > mp.mpf('1e-12')}")
+        print(f"      all weights positive?      {all(x > 0 for x in w3)}")
+        print(f"      sum y*dim = {mp.nstr(w3[0] + 2 * w3[1] + w3[2], 12)}")
+        assert abs(w3[2]) > mp.mpf("1e-6"), "the N=3 member must keep the 3-row block"
+        assert all(x > 0 for x in w3), "and must be a POSITIVE trace"
+        assert abs(w3[0] + 2 * w3[1] + w3[2] - 1) < mp.mpf("1e-25"), "normalised"
     print()
     print("  So 'no q raises the row cap' is right and slightly misdirecting:")
     print("  no q raises it because the cap is set by z, NOT by q.  Moving to")

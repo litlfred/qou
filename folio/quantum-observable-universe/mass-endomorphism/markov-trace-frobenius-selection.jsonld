@@ -15,7 +15,10 @@
   "title": "Markov-trace selection on $H_3(R, q)$ — the row cap, not non-degeneracy",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-feynman-eigenbasis-decomposition",
-    "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
+    "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional",
+    "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge",
+    "papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel"
   ],
   "cites": [
     "references/jones1987",

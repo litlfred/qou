@@ -161,29 +161,40 @@ theorem darboux_jac_apply_x (p : K) :
   simp only [Derivation.smul_apply, Derivation.add_apply, hLU, hLV, hLW, hlevi, smul_eq_mul,
     mul_zero, add_zero, neg_neg, mul_one, Algebra.smul_def]
 
-/-- **The Jacobiator is non-zero in the Darboux model** whenever `p = q⁻¹` satisfies `p ≠ 0` and
-`p ≠ 1` over an integral domain. -/
-theorem darboux_jac_ne_zero [IsDomain K] (p : K) (hp0 : p ≠ 0) (hp1 : p ≠ 1) :
-    jac darbouxTheta darbouxReeb p darbouxU darbouxV darbouxW ≠ 0 := by
-  intro h
+/-- **The Jacobiator in the Darboux model** is non-zero exactly when `p(1 − p) ≠ 0`, over any
+commutative ring. -/
+theorem darboux_jac_ne_zero_iff (p : K) :
+    jac darbouxTheta darbouxReeb p darbouxU darbouxV darbouxW ≠ 0 ↔ p * (1 - p) ≠ 0 := by
+  rw [not_iff_not]
   have hx := darboux_jac_apply_x (K := K) p
-  rw [h, Derivation.zero_apply] at hx
-  have hinj : Function.Injective (algebraMap K (MvPolynomial (Fin 3) K)) := C_injective _ _
-  have h0 : -(p * (1 - p)) = 0 := hinj (by rw [← hx, map_zero])
-  have : p * (1 - p) = 0 := neg_eq_zero.mp h0
-  rcases mul_eq_zero.mp this with h' | h'
-  · exact hp0 h'
-  · exact hp1 (sub_eq_zero.mp h').symm
+  constructor
+  · intro h
+    rw [h, Derivation.zero_apply] at hx
+    exact neg_eq_zero.mp (C_injective (Fin 3) K (hx.symm.trans (map_zero C).symm))
+  · intro h
+    have hU : darbouxTheta (darbouxU : DarbouxField K) = 0 := by simp [darbouxTheta]; ring
+    have hV : darbouxTheta (darbouxV : DarbouxField K) = 0 := by simp [darbouxTheta]
+    have hW : darbouxTheta (darbouxW : DarbouxField K) = 0 := by simp [darbouxTheta]
+    rw [q_jacobiator darbouxTheta darbouxReeb p (fun a b => -darbouxTheta ⁅a, b⁆)
+      darbouxU darbouxV darbouxW hU hV hW (neg_neg _).symm (neg_neg _).symm (neg_neg _).symm,
+      h, neg_zero, zero_smul]
+
+/-- For a unit `q` and `p = q⁻¹` the condition is `q ≠ 1`. -/
+theorem darboux_jac_ne_zero (q : Kˣ) (hq : q ≠ 1) :
+    jac darbouxTheta darbouxReeb ((q⁻¹ : Kˣ) : K) darbouxU darbouxV darbouxW ≠ 0 := by
+  rw [darboux_jac_ne_zero_iff]
+  intro h
+  have h1 := (q⁻¹).isUnit.mul_right_eq_zero.mp h
+  exact hq (inv_eq_one.mp (Units.val_eq_one.mp (sub_eq_zero.mp h1).symm))
 
 end Darboux
 
 /-- **Bundled statement of `prop:q-jacobiator`.** Over any commutative ring: the `q`-bracket is
 antisymmetric, the Jacobiator of horizontal fields is `−p(1 − p) Σ_cyc dΘ(V, W) L_ξ U` with
-`p = q⁻¹`, and the Leibniz identity forces the Jacobiator to vanish. In the Darboux model over an
-integral domain, with `p ≠ 0, 1`, the Jacobiator of the horizontal fields `U = zV`, `V = ∂_x + y∂_z`,
+`p = q⁻¹`, and the Leibniz identity forces the Jacobiator to vanish. In the Darboux model over
+any commutative ring, for a unit `q ≠ 1`, the Jacobiator of the horizontal fields `U = zV`, `V = ∂_x + y∂_z`,
 `W = ∂_y` is non-zero, so the bracket satisfies neither the Jacobi nor the Leibniz identity. -/
-theorem q_jacobiator_statement {K' : Type*} [CommRing K'] [IsDomain K'] (p' : K')
-    (hp0 : p' ≠ 0) (hp1 : p' ≠ 1) :
+theorem q_jacobiator_statement {K' : Type*} [CommRing K'] (q : K'ˣ) (hq : q ≠ 1) :
     (∀ (Θ : M →ₗ[K] F) (L : M →ₗ[K] M) (p : K) (V W : M), qbr Θ L p W V = -qbr Θ L p V W) ∧
     (∀ (Θ : M →ₗ[K] F) (L : M →ₗ[K] M) (p : K) (levi : M → M → F) (U V W : M),
       Θ U = 0 → Θ V = 0 → Θ W = 0 →
@@ -194,14 +205,14 @@ theorem q_jacobiator_statement {K' : Type*} [CommRing K'] [IsDomain K'] (p' : K'
       (∀ a b c, qbr Θ L p a (qbr Θ L p b c)
         = qbr Θ L p (qbr Θ L p a b) c + qbr Θ L p b (qbr Θ L p a c)) →
       jac Θ L p U V W = 0) ∧
-    (jac darbouxTheta darbouxReeb p' darbouxU darbouxV darbouxW ≠ 0 ∧
+    (jac darbouxTheta darbouxReeb ((q⁻¹ : K'ˣ) : K') darbouxU darbouxV darbouxW ≠ 0 ∧
       ¬ ∀ a b c : DarbouxField K',
-        qbr darbouxTheta darbouxReeb p' a (qbr darbouxTheta darbouxReeb p' b c)
-          = qbr darbouxTheta darbouxReeb p' (qbr darbouxTheta darbouxReeb p' a b) c
-            + qbr darbouxTheta darbouxReeb p' b (qbr darbouxTheta darbouxReeb p' a c)) :=
+        qbr darbouxTheta darbouxReeb ((q⁻¹ : K'ˣ) : K') a (qbr darbouxTheta darbouxReeb ((q⁻¹ : K'ˣ) : K') b c)
+          = qbr darbouxTheta darbouxReeb ((q⁻¹ : K'ˣ) : K') (qbr darbouxTheta darbouxReeb ((q⁻¹ : K'ˣ) : K') a b) c
+            + qbr darbouxTheta darbouxReeb ((q⁻¹ : K'ˣ) : K') b (qbr darbouxTheta darbouxReeb ((q⁻¹ : K'ˣ) : K') a c)) :=
   ⟨qbr_antisymm,
     fun Θ L p levi U V W hU hV hW h1 h2 h3 => q_jacobiator Θ L p levi U V W hU hV hW h1 h2 h3,
-    jac_zero_of_leibniz, darboux_jac_ne_zero p' hp0 hp1,
-    not_leibniz _ _ p' _ _ _ (darboux_jac_ne_zero p' hp0 hp1)⟩
+    jac_zero_of_leibniz, darboux_jac_ne_zero q hq,
+    not_leibniz _ _ _ _ _ _ (darboux_jac_ne_zero q hq)⟩
 
 end QOU.QJacobiator

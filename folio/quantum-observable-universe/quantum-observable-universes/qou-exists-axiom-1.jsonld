@@ -29,7 +29,7 @@
     "non-degenerate",
     "woronowicz"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverse.Axiom1.exists_axiom_1_holds",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Axiom1.exists_axiom_1_full",
   "text": "qou-exists-axiom-1.md",
   "leanSource": "qou-exists-axiom-1.lean",
   "provenance": "authored"
