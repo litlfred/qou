@@ -3612,6 +3612,7 @@ import BraidKnotOctonion.Topology.PL.Braiding.SectorWall
 import BraidKnotOctonion.Topology.PL.Braiding.SectorMoveWord
 import BraidKnotOctonion.Topology.PL.Braiding.SectorRelabel
 import BraidKnotOctonion.Topology.PL.Braiding.AngularMove
+import BraidKnotOctonion.Topology.PL.Braiding.AngularInsert
 import QOU.BraidsAndKnots.GenBraid.MoveVertex
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollCones
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollSimple
