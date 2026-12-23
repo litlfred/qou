@@ -6,13 +6,13 @@
   "results": {
     "recurrence": {
       "form": "c_k (1−q^k)(1−q^{ν+k}) = −q^{k−1} c_{k−1}",
-      "max_residual_vs_closed_form": 5.795634610449096e-69,
+      "max_residual_vs_closed_form": "5.795634610449095915205836346168186739636819966809e-69",
       "order": "first-order q-difference (q-hypergeometric)"
     },
     "q_to_1_limit": {
       "scaled_ratio": "(1−q)² · c_k/c_{k−1}",
       "ordinary_bessel_ratio": "−1/(k(ν+k))",
-      "max_residual_at_q_1m_1e-12": 3.750000000003125e-13,
+      "max_residual_at_q_1m_1e-12": "0.00000000000037500000000031250000000015625000000001562499999995",
       "interpretation": "q-Bessel recurrence (★) degenerates to the ordinary Bessel coefficient recurrence as q→1 (the SU_q(2)→SU(2) / E_q(2)→E(2) contraction)."
     },
     "cfinite_contrast": {
@@ -20,18 +20,18 @@
       "reason": "(★) has q^k-dependent coefficients (q-holonomic); C-finite is the rational/q→1 degeneration only",
       "matches_1839": "no low-order constant recurrence fits c_2..c_10 (#1839) — the q-holonomic prediction; the pole survives as the dominant tail root",
       "tail": {
-        "inv_u_substrate": 117.40897634209196,
-        "tail_ratio_c10_over_c9": 117.4097638129516,
-        "rel_error": 6.707075422806199e-06,
+        "inv_u_substrate": "117.408976342091954927614463998",
+        "tail_ratio_c10_over_c9": "117.40976381295159580705136841055271371444823341367",
+        "rel_error": "0.0000067070754228061991927234211994252042481595718102147",
         "all_ratios": {
-          "c3/c2": 1.9759195528672064,
-          "c4/c3": 0.5689974402336719,
-          "c5/c4": 1.0694125217827755,
-          "c6/c5": -2.8600263024519235,
-          "c7/c6": 16.339736554487096,
-          "c8/c7": 133.84439643131643,
-          "c9/c8": 117.37419095703291,
-          "c10/c9": 117.4097638129516
+          "c3/c2": "1.9759195528672064052682903528055549594444505442616",
+          "c4/c3": "0.56899744023367194004578472565452768227984427041179",
+          "c5/c4": "1.0694125217827754743348880679530520363610066065307",
+          "c6/c5": "-2.8600263024519233903984468168948979995490040328171",
+          "c7/c6": "16.339736554487094868906136499571642192731519149266",
+          "c8/c7": "133.8443964313164344942074746266118324106975823283",
+          "c9/c8": "117.3741909570329120045268824057456571809115829849",
+          "c10/c9": "117.40976381295159580705136841055271371444823341367"
         }
       }
     }
@@ -45,11 +45,11 @@
   "allPassed": true,
   "verdict": "q-BESSEL RECURRENCE (★) PROVED (vs closed-form, <1e-40); q→1 CONTRACTION to ordinary Bessel PROVED; and (★)'s q^k-dependent (q-holonomic, NOT C-finite) structure DERIVES the #1839 phenomenology — no low-order constant recurrence, dominant tail root = 1/u_substrate (the q-difference pole). The c_k kernel R is the q-Bessel q-difference operator, not a rational degeneration. No fit; nothing wired; c_k cal-anchored.",
   "scriptFile": "qbeta_qbessel_contiguity_cfinite.py",
-  "scriptHash": "905f4f305f7f",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "scriptHash": "293a166054c8",
+  "scriptCommitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
+  "commitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "engine": "sympy",
-  "computedAt": "2026-12-22T16:54:16.690272+00:00",
+  "computedAt": "2026-12-23T07:34:48.482439+00:00",
   "durationMs": 0,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",

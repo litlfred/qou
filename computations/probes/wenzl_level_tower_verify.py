@@ -156,9 +156,13 @@ def numeric_leg(q):
 
 
 def solve_level(z_target, q, guess=2.5):
-    """Solve z_r = z_target for real r."""
-    f = lambda r: z_tower_mp(r, q) - z_target
-    return mp.findroot(f, mp.mpf(guess))
+    """Solve z_r = z_target for real r.
+
+    Closed form (sdx8): with T = q^(2r), z_r = T*(q - 1/q)/(T - 1), so
+    T = z_target / (z_target - (q - 1/q)) and r = log(T) / (2 * log(q)).
+    """
+    h = q - mp.mpf(1) / q
+    return mp.log(z_target / (z_target - h)) / (2 * mp.log(q))
 
 
 def main():

@@ -1,32 +1,32 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T16:46:55.831306+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T07:34:44.817387+00:00",
+  "commitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "assertions": [
     {
       "name": "v1_g_matches_dL",
-      "computed": 7.463837006313696e-38,
-      "expected": 0.0,
+      "computed": "7.4638370063136958109705218760970166557710001052055e-38",
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-12",
       "source": "term-wise product derivative == numeric dL/dphi"
     },
     {
       "name": "v2_reduction_consistent",
-      "computed": 9.124924642758281e-73,
-      "expected": 0.0,
+      "computed": "9.1249246427582810960694324218378132959292957413343e-73",
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-12",
       "source": "L(phi+2pi i) == L(phi) - log(1+e^((phi+i pi)/b^2))"
     }
   ],
   "allPassed": true,
-  "durationMs": 873,
+  "durationMs": 3876,
   "computation": "qbeta-c3-phib-quantum-saddle",
   "scriptFile": "qbeta_c3_phib_quantum_saddle_probe.py",
-  "scriptHash": "58f02b9f9a1a",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "1eeaedb22777",
+  "scriptCommitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

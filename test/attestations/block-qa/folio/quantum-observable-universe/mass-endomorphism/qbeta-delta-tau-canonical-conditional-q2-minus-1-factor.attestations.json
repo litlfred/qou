@@ -137,6 +137,23 @@
           "reviewed_at": "2026-12-09T23:26:57.050Z",
           "md": "f8d1c92512e6"
         }
+      },
+      {
+        "field_hash": {
+          "md": "23c6f8d50322",
+          "ts": "a088d583b728",
+          "lean": "1ef95925ba74"
+        },
+        "result": "pass",
+        "evidence": "Narrative: The weighted sum of the three given rational functions chi_lambda equals (q^2-1) times the weighted sum of explicit cofactors, hence vanishes at q=1; a statement about Delta_{T_beta} only under the conjecture. Lean: delta_tau_M_canonical_eq_factor: the same identity with the same three cofactors for q>0, for any instance of the weight class (three functions plus normalisation). Cofactors match the conjecture's closed forms. The example weights sum to 1 and give tr(sigma_1)=z and tr(sigma_1 sigma_2)=z^2 at z=q^3/(q^2+1).",
+        "notes": "Second independent read, by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T22:45:53.000Z",
+        "reviewed_sha": "cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a56f4df3",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -1107,6 +1124,25 @@
         "reviewed_sha": "5c28c86622bed6f4a44b0773b63c00c6654055b4",
         "evidence": "Short declarative sentences around displayed math.",
         "notes": "n/a"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "23c6f8d50322",
+          "ts": "a088d583b728",
+          "lean": "1ef95925ba74"
+        },
+        "result": "pass",
+        "evidence": "Narrative: The weighted sum of the three given rational functions chi_lambda equals (q^2-1) times the weighted sum of explicit cofactors, hence vanishes at q=1; a statement about Delta_{T_beta} only under the conjecture. Lean: delta_tau_M_canonical_eq_factor: the same identity with the same three cofactors for q>0, for any instance of the weight class (three functions plus normalisation). Cofactors match the conjecture's closed forms. The example weights sum to 1 and give tr(sigma_1)=z and tr(sigma_1 sigma_2)=z^2 at z=q^3/(q^2+1).",
+        "notes": "Second independent read, by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T22:45:53.000Z",
+        "reviewed_sha": "cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a56f4df3",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

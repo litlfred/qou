@@ -39,7 +39,8 @@ same proof. The norm bound is stated squared, `∫_Ω |BS V|² ≤ R² ∫_Ω |V
 
 **Proved here.** `helicity_bound_of_norm_bound`: the "hence" clause, `|H(V)| ≤ N |V|²`, follows
 from `|BS(V)|² ≤ N² |V|²` by Cauchy–Schwarz, for any `N ≥ 0`, given `BS(V), V ∈ L²(Ω)`. It is
-geometry-free, so it serves all three clauses.
+geometry-free, so it serves all three clauses: `abs_helicity_le` (`ℝ³`), `abs_helicity_le_S3`
+(`Sphere3/HelicityBound.lean`) and `abs_helicity_le_H3` (`HyperbolicSpace3/HelicityBound.lean`).
 
 ## The `S³` and `H³` clauses, over a foundation
 
@@ -54,7 +55,8 @@ the clause for it. The kernels and `N(R)` are explicit.
 
 **Vacuity.** The foundation fields are free data; a degenerate parallelisation (e.g. transport
 the identity on a space that is not `S³`) is excluded only as far as the ball-volume pin goes. The
-Prop is meaningful at the actual `S³`, `H³`.
+actual `S³` and `H³`, with their distance, volume, parallel transport and gradient of the distance, are
+`sphereSpace` (`Sphere3/DeTurckGluck.lean`) and `hyperbolicSpace` (`HyperbolicSpace3/DeTurckGluck.lean`).
 
 **Source note.** The report says the constants should be checked against the journal version;
 the `S³` and `H³` arguments are sketched only. No error found in the `ℝ³` constant `N(R) = R`.

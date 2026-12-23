@@ -1282,11 +1282,13 @@
    "block_id": "thm-sec-010-05",
    "block_iri": "library/arxiv-hep-th-9408113v2/blocks/thm-sec-010-05",
    "claim_id": "arxiv-hep-th-9408113v2#theorem:I",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/Li2qUniqueness.lean:li2q_at_zero"
+    "folio/quantum-observable-universe/lean/QCalculus/KirillovPentagon.lean:kirillov_theorem_I"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the pentagon (2.60) in the completed quantum plane over a commutative ring. Not proved: its limit q -> 1 is the five-term relation (2.56).",
+   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -1309,11 +1311,11 @@
    "block_id": "prop-sec-010-06",
    "block_iri": "library/arxiv-hep-th-9408113v2/blocks/prop-sec-010-06",
    "claim_id": "arxiv-hep-th-9408113v2#proposition:2",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `li2q_at_zero`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/QuantumDilogFunctionalEquation.lean:kirillov_prop_2"
+   ],
+   "needs_lean_proof": false
   },
   {
    "kind": "corollary",

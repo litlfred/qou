@@ -33,7 +33,7 @@ variable {K : Type*} [CommRing K]
 
 /-- **`prop:wenzl-qmn-synergy`.** Existence of the Markov trace at `z = q³/(q²+1)`, its character
 expansion with the Wenzl-bridge weights, and the closed form of those weights. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/wenzl-qmn-synergy.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/wenzl-qmn-synergy.md
 theorem markov_trace_character_expansion (q qi : K) (hqi : q * qi = 1)
     (hq2 : GenericParameter.GenericUnits q) (hq21 : IsUnit (q ^ 2 + 1)) :
     Nonempty (HeckeCoset.MarkovTraceFamily K q qi (q ^ 3 * Ring.inverse (q ^ 2 + 1))) ∧

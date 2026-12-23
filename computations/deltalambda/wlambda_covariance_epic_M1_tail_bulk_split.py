@@ -30,8 +30,8 @@ NO float64 (mpmath mpf end to end).  scope-(a); no fit; nothing wired; no c_k; L
 from __future__ import annotations
 import mpmath as mp
 
-mp.mp.dps = 40
-TARGET = 8 / mp.pi ** 2  # poissonized v_A (k>=1); the split is a structural check, anchor-agnostic
+with mp.workdps(max(40, mp.mp.dps)):
+    TARGET = 8 / mp.pi ** 2  # poissonized v_A (k>=1); the split is a structural check, anchor-agnostic
 
 
 def bessel_table(theta, M):
@@ -72,41 +72,42 @@ def split_variance(theta, Kcuts):
 
 
 def main():
-    print(f"# tail/bulk split of V_A = (1/2) sum (g(x)-g(y))^2 J(x,y)^2; dps={mp.mp.dps}; NO float64")
-    print(f"# x_cut(K) = 2 sqrt(theta) + K theta^(1/6); TAIL = max(|x|,|y|) > x_cut(K)")
-    Kcuts = [1, 2, 3, 4, 5, 6, 8, 10]
-    all_super = True
-    for theta in (mp.mpf(2000), mp.mpf(8000)):
-        V, tail = split_variance(theta, Kcuts)
-        rem = mp.mpf('0.068') / theta   # ~ |V_A/theta^2 - v_A| the theta^{-1} remainder scale
-        print(f"\n# theta={int(theta)}:  V_A={mp.nstr(V,10)}  V_A/theta^2={mp.nstr(V/theta**2,10)}  "
-              f"theta^-1 remainder scale ~ {mp.nstr(rem,3)} (in V_A/theta^2 units)")
-        prev = None
-        first_below = None
-        for K in Kcuts:
-            frac = tail[K] / V
-            ratio = f"  (x{mp.nstr(prev/tail[K],4)} drop)" if prev and tail[K] != 0 else ""
-            print(f"#   K={K:>2}: tail/V_A = {mp.nstr(frac,4):>12}{ratio}")
-            # super-exponential: each +1 in K should multiply the tail down by a growing factor
-            if prev is not None and tail[K] != 0 and prev / tail[K] < 2:
-                all_super = False
-            prev = tail[K]
-            if first_below is None and frac < rem:
-                first_below = K
-        print(f"#   -> tail/V_A drops below the theta^-1 remainder scale by K={first_below}"
-              f"  (tail is negligible vs the remainder for K>={first_below})")
+    with mp.workdps(max(40, mp.mp.dps)):
+        print(f"# tail/bulk split of V_A = (1/2) sum (g(x)-g(y))^2 J(x,y)^2; dps={mp.mp.dps}; NO float64")
+        print(f"# x_cut(K) = 2 sqrt(theta) + K theta^(1/6); TAIL = max(|x|,|y|) > x_cut(K)")
+        Kcuts = [1, 2, 3, 4, 5, 6, 8, 10]
+        all_super = True
+        for theta in (mp.mpf(2000), mp.mpf(8000)):
+            V, tail = split_variance(theta, Kcuts)
+            rem = mp.mpf('0.068') / theta   # ~ |V_A/theta^2 - v_A| the theta^{-1} remainder scale
+            print(f"\n# theta={int(theta)}:  V_A={mp.nstr(V,10)}  V_A/theta^2={mp.nstr(V/theta**2,10)}  "
+                  f"theta^-1 remainder scale ~ {mp.nstr(rem,3)} (in V_A/theta^2 units)")
+            prev = None
+            first_below = None
+            for K in Kcuts:
+                frac = tail[K] / V
+                ratio = f"  (x{mp.nstr(prev/tail[K],4)} drop)" if prev and tail[K] != 0 else ""
+                print(f"#   K={K:>2}: tail/V_A = {mp.nstr(frac,4):>12}{ratio}")
+                # super-exponential: each +1 in K should multiply the tail down by a growing factor
+                if prev is not None and tail[K] != 0 and prev / tail[K] < 2:
+                    all_super = False
+                prev = tail[K]
+                if first_below is None and frac < rem:
+                    first_below = K
+            print(f"#   -> tail/V_A drops below the theta^-1 remainder scale by K={first_below}"
+                  f"  (tail is negligible vs the remainder for K>={first_below})")
 
-    print()
-    print("# INTERPRETATION (rigorous, cited): the tail decays super-exponentially in K, matching")
-    print("#   Johansson 2001 Lemma 3.9 |J_x| <= C a^{-1/6} exp(-(1/4) min((1/4)a^{1/6},|xi|^{1/2})|xi|).")
-    print("#   poly weight x super-exp kernel => TAIL(K) <= poly(theta) exp(-(1/4)K^{3/2}) = o(theta^{-A}).")
-    print("#   The Olver-free CLASSICAL Bessel bound controls the tail; the wall is the BULK sine-kernel")
-    print("#   rate alone (Gorbunov sm10137 / Bufetov / Widom Toeplitz machinery).")
-    ok = all_super
-    print(f"RESULT: tail half controlled by cited classical Bessel decay (super-exp in K: {ok}); "
-          f"qou-k5r5 wall reduced to BULK. Gap OPEN.")
-    print("EXIT: 0")
-    return 0
+        print()
+        print("# INTERPRETATION (rigorous, cited): the tail decays super-exponentially in K, matching")
+        print("#   Johansson 2001 Lemma 3.9 |J_x| <= C a^{-1/6} exp(-(1/4) min((1/4)a^{1/6},|xi|^{1/2})|xi|).")
+        print("#   poly weight x super-exp kernel => TAIL(K) <= poly(theta) exp(-(1/4)K^{3/2}) = o(theta^{-A}).")
+        print("#   The Olver-free CLASSICAL Bessel bound controls the tail; the wall is the BULK sine-kernel")
+        print("#   rate alone (Gorbunov sm10137 / Bufetov / Widom Toeplitz machinery).")
+        ok = all_super
+        print(f"RESULT: tail half controlled by cited classical Bessel decay (super-exp in K: {ok}); "
+              f"qou-k5r5 wall reduced to BULK. Gap OPEN.")
+        print("EXIT: 0")
+        return 0
 
 
 if __name__ == "__main__":

@@ -61,7 +61,7 @@ import mpmath as mp
 
 from witness_base import WitnessBuilder
 from _li_2_q_util import li_2_q
-from q_parameter import Q as Q0, Q_INV as QI0
+from q_parameter import Q_MP as Q0, Q_INV_MP as QI0
 from mass_endomorphism import (
     Phi_q, additive_wedderburn_volumes,
     electron_cross, proton_cross, neutron_cross,
@@ -72,15 +72,15 @@ def mass_from_tower_F(vols, F_func):
     """𝔪 = |∏ V| + Σ F(|V|) + Σ_{i<j} z² F(|V_i V_j|), with F = q-dilog."""
     n = len(vols)
     z_mark = Q0**3 / (Q0**2 + 1)
-    desc = 1.0
+    desc = mp.mpf(1)
     for v in vols:
-        desc *= v["full"]
+        desc *= mp.mpf(str(v["full"]))
     desc = abs(desc)
-    single = sum(F_func(abs(v["full"])) for v in vols)
-    cross = 0.0
+    single = mp.fsum(mp.mpf(str(F_func(abs(v["full"])))) for v in vols)
+    cross = mp.mpf(0)
     for i in range(n):
         for j in range(i + 1, n):
-            cross += z_mark ** 2 * F_func(abs(vols[i]["full"] * vols[j]["full"]))
+            cross += z_mark ** 2 * mp.mpf(str(F_func(abs(vols[i]["full"] * vols[j]["full"]))))
     return desc, single, cross, desc + single + cross
 
 
@@ -91,9 +91,9 @@ def mass_from_tower_F(vols, F_func):
 # Gate: never_raises_dps_audit.py (bean qou-j6gb). Idempotent.
 set_compute_dps()
 
-def Li_2_q_f64(z_val: float) -> float:
-    """f64 wrapper around mpmath li_2_q for direct comparison with Phi_q."""
-    return float(li_2_q(mp.mpf(z_val), mp.mpf(Q0), mp.mpf(QI0)))
+def Li_2_q_mp(z_val) -> mp.mpf:
+    """High-precision mpmath li_2_q evaluated directly at Q_MP, Q_INV_MP."""
+    return li_2_q(mp.mpf(str(z_val)), Q0, QI0)
 
 
 def main() -> int:
@@ -110,51 +110,60 @@ def main() -> int:
 
     print(f"{'particle':<10} {'q-dilog':<10} {'desc':>8} {'single':>12} {'cross':>14} {'total':>14} {'m/m_e':>10}")
     results = {}
-    for F_name, F_func in (("Phi_q", Phi_q), ("Li_2_q", Li_2_q_f64)):
+    err_mp_mpf = {}
+    for F_name, F_func in (("Phi_q", Phi_q), ("Li_2_q", Li_2_q_mp)):
         results[F_name] = {}
+        totals = {}
         for label, vols in (("electron", electron_vols),
                              ("proton", proton_vols),
                              ("neutron", neutron_vols)):
             desc, sgl, cross, total = mass_from_tower_F(vols, F_func)
+            totals[label] = total
             results[F_name][label] = {
-                "desc": desc, "single": sgl, "cross": cross, "total": total
+                "desc": mp.nstr(desc, 17),
+                "single": mp.nstr(sgl, 17),
+                "cross": mp.nstr(cross, 17),
+                "total": mp.nstr(total, 17),
             }
-            print(f"  {label:<10} {F_name:<10} {desc:>8.4f} {sgl:>12.2f} "
-                  f"{cross:>14.2f} {total:>14.2f}")
+            print(f"  {label:<10} {F_name:<10} {mp.nstr(desc, 8):>8} {mp.nstr(sgl, 8):>12} "
+                  f"{mp.nstr(cross, 10):>14} {mp.nstr(total, 10):>14}")
 
-        e_total = results[F_name]["electron"]["total"]
-        p_total = results[F_name]["proton"]["total"]
-        n_total = results[F_name]["neutron"]["total"]
+        e_total = totals["electron"]
+        p_total = totals["proton"]
+        n_total = totals["neutron"]
         mp_me = p_total / e_total
         mn_me = n_total / e_total
-        results[F_name]["m_p/m_e"] = mp_me
-        results[F_name]["m_n/m_e"] = mn_me
-        results[F_name]["m_n/m_p"] = n_total / p_total
-        codata_mp_me = _NI.M_P_OVER_M_E_CODATA2022
-        codata_mn_me = _NI.M_N_OVER_M_E_CODATA2022
+        results[F_name]["m_p/m_e"] = mp.nstr(mp_me, 17)
+        results[F_name]["m_n/m_e"] = mp.nstr(mn_me, 17)
+        results[F_name]["m_n/m_p"] = mp.nstr(n_total / p_total, 17)
+        codata_mp_me = mp.mpf(str(_NI.M_P_OVER_M_E_CODATA2022))
+        codata_mn_me = mp.mpf(str(_NI.M_N_OVER_M_E_CODATA2022))
         err_mp = abs(mp_me - codata_mp_me) / codata_mp_me * 100
         err_mn = abs(mn_me - codata_mn_me) / codata_mn_me * 100
-        results[F_name]["err_pct_mp_me"] = err_mp
-        results[F_name]["err_pct_mn_me"] = err_mn
-        print(f"  m_p/m_e ({F_name}) = {mp_me:.4f}  (CODATA 1836.152, err {err_mp:.2f}%)")
-        print(f"  m_n/m_e ({F_name}) = {mn_me:.4f}  (CODATA 1838.684, err {err_mn:.2f}%)")
+        err_mp_mpf[F_name] = err_mp
+        results[F_name]["err_pct_mp_me"] = mp.nstr(err_mp, 17)
+        results[F_name]["err_pct_mn_me"] = mp.nstr(err_mn, 17)
+        print(f"  m_p/m_e ({F_name}) = {mp.nstr(mp_me, 10)}  (CODATA 1836.152, err {mp.nstr(err_mp, 5)}%)")
+        print(f"  m_n/m_e ({F_name}) = {mp.nstr(mn_me, 10)}  (CODATA 1838.684, err {mp.nstr(err_mn, 5)}%)")
         print()
 
     builder.add_data("results", results)
     builder.add_data("phi_q_err_mp_me_pct", results["Phi_q"]["err_pct_mp_me"])
     builder.add_data("li2q_err_mp_me_pct", results["Li_2_q"]["err_pct_mp_me"])
 
-    if results["Li_2_q"]["err_pct_mp_me"] < results["Phi_q"]["err_pct_mp_me"]:
-        verdict = (f"Li_2^q better: {results['Li_2_q']['err_pct_mp_me']:.2f}% "
-                   f"vs Φ_q {results['Phi_q']['err_pct_mp_me']:.2f}%. "
+    li2q_err_s = mp.nstr(err_mp_mpf["Li_2_q"], 5)
+    phiq_err_s = mp.nstr(err_mp_mpf["Phi_q"], 5)
+    if err_mp_mpf["Li_2_q"] < err_mp_mpf["Phi_q"]:
+        verdict = (f"Li_2^q better: {li2q_err_s}% "
+                   f"vs Φ_q {phiq_err_s}%. "
                    "Safe to deprecate Φ_q for m_p/m_e tower.")
-    elif results["Li_2_q"]["err_pct_mp_me"] < 5:
-        verdict = (f"Li_2^q acceptable: {results['Li_2_q']['err_pct_mp_me']:.2f}% "
-                   f"vs Φ_q {results['Phi_q']['err_pct_mp_me']:.2f}%. "
+    elif err_mp_mpf["Li_2_q"] < 5:
+        verdict = (f"Li_2^q acceptable: {li2q_err_s}% "
+                   f"vs Φ_q {phiq_err_s}%. "
                    "Acceptable deprecation (no major regression).")
     else:
-        verdict = (f"Li_2^q WORSE: {results['Li_2_q']['err_pct_mp_me']:.2f}% "
-                   f"vs Φ_q {results['Phi_q']['err_pct_mp_me']:.2f}%. "
+        verdict = (f"Li_2^q WORSE: {li2q_err_s}% "
+                   f"vs Φ_q {phiq_err_s}%. "
                    "Faddeev deprecation may require refining the formula "
                    "(structural change beyond F-substitution).")
     builder.add_data("verdict", verdict)
@@ -172,7 +181,7 @@ def main() -> int:
     # registry does not import cleanly from here as it stands — so the value
     # is recorded as data and the wiring left to that work.
     builder.add_data("codata_mp_me_reference", {
-        "value": _NI.M_P_OVER_M_E_CODATA2022,
+        "value": str(_NI.M_P_OVER_M_E_CODATA2022),
         "source": "CODATA 2022",
         "loaded_from_registry": False,
         "note": "local literal; wiring this to qou-mass's codata_constants "

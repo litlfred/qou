@@ -1,7 +1,7 @@
 {
   "computation": "markov-bond-rule-forces-pairwise",
   "scriptFile": "computations/probes/markov_bond_rule_forces_pairwise_probe.py",
-  "computedAt": "2026-12-22T16:37:40.829739+00:00",
+  "computedAt": "2026-12-22T20:14:57.027276+00:00",
   "contentBlock": "qou-edt7",
   "description": "The bond rule (qou-g8i1, completed: the Markov property applied at an interior GAP, so it covers the BOUND atom word rather than only the disjoint sector) makes the cluster trace a product over its bonds. Any map carrying products to sums then yields a bond functional, whose connected cumulants above order two vanish identically (PairwiseCumulantVanishing). So b3 = 0 is the TRACE's doing, not the assembly's, and qou-edt7's replacement must break the bond rule -- not merely change f or the edge set.",
   "bond_factors": {
@@ -72,9 +72,9 @@
     "probes/ursell-chain-mismatch.witness.json"
   ],
   "source": "AME2020; bean qou-g8i1 (bond rule); docs/audits/2026-08-08-binding-functional-attack-vectors-and-li2q-guard.md s10a",
-  "scriptHash": "3bc8a7d753df",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "scriptHash": "be2dedee4af3",
+  "scriptCommitSha": "b1c6cbfb5bda5451c87d35baf8cc7ae50bd66d2a",
+  "commitSha": "b1c6cbfb5bda5451c87d35baf8cc7ae50bd66d2a",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "proton",

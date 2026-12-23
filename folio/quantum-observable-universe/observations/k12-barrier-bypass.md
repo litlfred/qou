@@ -1,13 +1,13 @@
 The Hoefsmit matrix-evaluation programme ([the Wedderburn-weighted nuclear shell-structure conjecture](#conj:magic-numbers-from-q), [Hoefsmit seminormal-form evaluation](../braids-and-knots/hoefsmit-seminormal-form.md)) verifies the magic-number ladder at small partition sizes $k = 3, \dots, 10$ by direct computation of Wedderburn weights from seminormal-form matrices. At $k \geq 12$ the number of partitions $|\{\lambda \vdash k\}|$ — and hence the dimension of the Hecke algebra block-decomposition — grows combinatorially. This blocks the matrix-evaluation approach from confirming saturation at $\{50, 82, 126\}$.
 
-The homological formulation analytically bypasses this barrier. The homological-condensation conjecture ([Proposition (homological shell condensation): BB-stratified $E_\infty^{p,>0}(n) = 0$ at magic $n$](../mass-theory/homological-shell-condensation.md)) and the LR-fusion-rigidity conjecture ([Conjecture (diagrammatic double-magic): LR-fusion rigidity at $Z, N \in \mathfrak{M}$](#conj:diagrammatic-double-magic-lr-fusion)) predict the saturated-shell pattern by structural arguments about the Białynicki-Birula stratification and the LR-content-sum arithmetic on Young's lattice. Both arguments are partition-size agnostic. The proofs carry through verbatim at $n = 50, 82, 126$ once the underlying conjectures hold.
+The homological formulation analytically bypasses this barrier. The homological-condensation conjecture ([Proposition (homological shell condensation): BB-stratified $E_\infty^{p,>0}(n) = 0$ at magic $n$](../mass-archimedean-realisation/homological-shell-condensation.md)) and the LR-fusion-rigidity conjecture ([Conjecture (diagrammatic double-magic): LR-fusion rigidity at $Z, N \in \mathfrak{M}$](#conj:diagrammatic-double-magic-lr-fusion)) predict the saturated-shell pattern by structural arguments about the Białynicki-Birula stratification and the LR-content-sum arithmetic on Young's lattice. Both arguments are partition-size agnostic. The proofs carry through verbatim at $n = 50, 82, 126$ once the underlying conjectures hold.
 
 **Scope of the matrix-evaluation programme's verification**
 
 The matrix-evaluation programme produces, for each $n \leq 10$ and each $\lambda \vdash n$:
 
 * The seminormal-form matrices for $\sigma_1, \dots, \sigma_{n-1}$ acting on $V_\lambda$.
-* The full-twist eigenvalue $q^{c(\lambda)}$ via direct multiplication.
+* The full-twist eigenvalue $q^{2c(\lambda)}$ via direct multiplication.
 * The BB-stratified spectral-sequence entries $E_\infty^{p, q}(n)$ by computing the :refterm[descent]{#descent}-graded jet algebra at level $n$ and reading off cohomology.
 
 At $n \in \{2, 8\}$ (and partial coverage of $n = 20$ via branching-rule extrapolation from $n = 10$) the matrix-evaluation results agree with the predictions of the homological framework. $E_\infty^{p, q}(n) = 0$ for $q > 0$. The LR fusion at double-magic $(Z = 8, N = 8)$ collapses to a single $\nu$, and the full-twist acts as the identity on the saturated $\Phi_n$. Empirical computational verification holds at the small magic numbers.

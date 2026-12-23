@@ -48,18 +48,34 @@ The two formulas for the trace are two sides of quantum Schur–Weyl duality \ci
 
 *The radical.* On a block $\mathrm{End}(S_\lambda)$ the trace form $(a, b) \mapsto \mathrm{tr}_M(ab)$ is $y_\lambda$ times the non-degenerate matrix trace form. So the radical is exactly the sum of the blocks with $\ell(\lambda) \ge 3$: an element lies in it if and only if it acts as zero on every $S_\lambda$ with at most two rows.
 
-*The Temperley–Lieb quotient.* On $V \otimes V$ the operator $q - \check R$ is zero on $\mathrm{Sym}^2 V$ and $[2]_q$ on the line $\Lambda^2 V$. So on $V^{\otimes n}$ the operators $e_i = q - \check R_{i,i+1}$ satisfy $e_i^2 = [2]_q e_i$, and a direct computation on $V^{\otimes 3}$ gives $e_i e_{i \pm 1} e_i = e_i$. An element of $H_n$ that acts as zero on $V^{\otimes n}$ lies in the radical, since $\tau_n$ is computed on $V^{\otimes n}$. The Temperley–Lieb relations therefore hold in $H_n/\mathrm{rad}$ for the classes of $q - \sigma_i$, and there is a homomorphism $\mathrm{TL}_n(q) \to H_n/\mathrm{rad}$. It is surjective, because the $\sigma_i$ generate $H_n$. The dimensions agree: $\mathrm{TL}_n(q)$ has the Jones normal forms as a basis, and there are $C_n$ of them \cite{jones1987, temperley-lieb1971}, while $\dim H_n/\mathrm{rad} = \sum_{\ell(\lambda) \le 2} (\dim S_\lambda)^2$, and the two-row dimensions $\binom{n}{k} - \binom{n}{k-1}$ have squares summing to $C_n$. So the map is an isomorphism, and the dimensions are $2, 5, 14, 42, 132, 429$ for $n = 2, \dots, 7$.
+*The Temperley–Lieb quotient.* On $V \otimes V$ the operator $q - \check R$ is zero on $\mathrm{Sym}^2 V$ and $[2]_q$ on the line $\Lambda^2 V$. So on $V^{\otimes n}$ the operators $e_i = q - \check R_{i,i+1}$ satisfy $e_i^2 = [2]_q e_i$, and a direct computation on $V^{\otimes 3}$ gives $e_i e_{i \pm 1} e_i = e_i$. An element of $H_n$ that acts as zero on $V^{\otimes n}$ lies in the radical, since $\tau_n$ is computed on $V^{\otimes n}$. The Temperley–Lieb relations therefore hold in $H_n/\mathrm{rad}$ for the classes of $q - \sigma_i$, and there is a homomorphism $\mathrm{TL}_n(q) \to H_n/\mathrm{rad}$. It is surjective, because the $\sigma_i$ generate $H_n$. Its source has dimension at most the Catalan number $C_n$, because the Jones normal forms span $\mathrm{TL}_n(q)$. To see this, take a word in the $e_i$ that is as short as possible among the words equal to it up to a power of $[2]_q$, and let $e_m$ be its letter with the largest index.
 
-*Jones polynomial.* Conjugate braids have the same trace, by property 2. A positive stabilisation multiplies the trace by $z = q^2/[2]_q$, by property 3. For a negative one, $\sigma_n^{-1} = \sigma_n - (q - q^{-1})$ gives the factor $z - (q - q^{-1}) = q^{-2}/[2]_q$. The two factors differ only in the sign of the exponent of $q$, which is the sign of the crossing. So if $w(\beta)$ is the exponent sum of $\beta \in B_n$,
+- *The letter $e_m$ occurs once.* Suppose that $x$ stands between two neighbouring letters $e_m$. By induction on the index, $e_{m-1}$ occurs at most once in $x$. If it does not occur, then $e_m x e_m = [2]_q\, x e_m$. If $x = a\, e_{m-1}\, b$, then $a$ and $b$ commute with $e_m$ and $e_m x e_m = a\, e_m b$. In both cases a shorter word exists.
+- *Descending runs.* Letters to the right of $e_m$ that commute with it move to its left. Then $e_{m-1}$ is the next letter, if there is one, and the same step applies to it. So the word is a product of runs $e_{i_1} e_{i_1 - 1} \cdots e_{j_1} \cdots e_{i_k} e_{i_k - 1} \cdots e_{j_k}$ with $i_1 < \cdots < i_k$ and $j_r \leq i_r$.
+- *The feet increase too.* If $j_{r+1} \leq j_r$, then the last letter $e_j$ of the run $r$, $j = j_r$, moves to the right up to $e_{j+1}$ in the next run, and $e_j e_{j+1} e_j = e_j$ shortens the word. So $j_1 < \cdots < j_k$.
+
+The points $(i_r, j_r)$ are the corners at which a lattice path from $(0, 0)$ to $(n, n)$ that stays on one side of the diagonal turns in one of the two directions, and they determine the path. There are $C_n$ such paths. On the other side, $\dim H_n/\mathrm{rad} = \sum_{\ell(\lambda) \le 2} (\dim S_\lambda)^2$, and the two-row dimensions $\binom{n}{k} - \binom{n}{k-1}$ have squares summing to $C_n$: by the symmetry $k \mapsto n + 1 - k$ the sum is half of $\sum_{k=0}^{n+1}\bigl(\binom{n}{k} - \binom{n}{k-1}\bigr)^2 = 2\binom{2n}{n} - 2\binom{2n}{n+1} = 2C_n$. A surjection from a space of dimension at most $C_n$ onto one of dimension $C_n$ is injective. So the map is an isomorphism, and the dimensions are $2, 5, 14, 42, 132, 429$ for $n = 2, \dots, 7$.
+
+*Jones polynomial.* At $t = q^{-2}$, $\sqrt t = -q^{-1}$ the Jones polynomial $L \mapsto V_L$ is the function of oriented links that is $1$ on the unknot and satisfies the skein relation
 
 $$
-P(\beta) = [2]_q^{\,n-1}\, q^{-2 w(\beta)}\, \mathrm{tr}_M(\rho_n(\beta))
+q^2\, V_+ - q^{-2}\, V_- = (q - q^{-1})\, V_0
 $$
 
-does not change under either Markov move, and by Markov's theorem it is an invariant of the closed braid $\hat\beta$. It equals $1$ on the unknot. Three braids that differ at one place, by $\sigma_i$, $\sigma_i^{-1}$ and nothing, satisfy
+for three links that differ in one place, by a positive crossing, a negative crossing and no crossing \cite{jones1987}. Two things are to be shown: any function $L \mapsto V_L$ of oriented links with these two properties is given on closed braids by the formula in the statement, and such a function exists.
+
+Let $V$ denote such a function. For a braid $\beta \in B_n$ with exponent sum $w$ put $u_n(\beta) = q^{2w}\, V_{\hat\beta}$. The factor $q^{2w}$ absorbs the coefficients of the skein relation, which becomes
 
 $$
-q^2\, P_+ - q^{-2}\, P_- = (q - q^{-1})\, P_0 ,
+u_n(\beta \sigma_i \gamma) - u_n(\beta \sigma_i^{-1} \gamma) = (q - q^{-1})\, u_n(\beta\gamma).
 $$
 
-because $\sigma_i - \sigma_i^{-1} = q - q^{-1}$. This is the skein relation of the Jones polynomial $V(t)$ at $t = q^{-2}$, $\sqrt t = -q^{-1}$, and together with the value on the unknot it determines $V$ \cite{jones1987}. $\square$
+This is the relation $\sigma_i - \sigma_i^{-1} = q - q^{-1}$ of the Hecke algebra, so $u_n$ extends to a linear functional on $H_n(\mathbb{C}, q)$. Now compare closures.
+
+- The closures of $\alpha\beta$ and $\beta\alpha$ are the same link, so $u_n(\alpha\beta) = u_n(\beta\alpha)$.
+- The closures of $\beta\sigma_n$ and $\beta\sigma_n^{-1}$ on $n+1$ strands are $\hat\beta$, so $u_{n+1}(\beta\sigma_n) = q^2\, u_n(\beta)$.
+- The skein relation at that added crossing reads $(q^2 - q^{-2})\, V_{\hat\beta} = (q - q^{-1})\, V_{\hat\beta \sqcup \bigcirc}$. Dividing by $q - q^{-1}$ gives $u_{n+1}(\beta) = [2]_q\, u_n(\beta)$ for $\beta$ regarded as a braid on $n+1$ strands. In particular $u_n(1) = [2]_q^{\,n-1}$.
+
+So the functionals $[2]_q^{\,1-n}\, u_n$ are compatible with $H_n \subset H_{n+1}$, are $1$ at the identity, and have properties 2 and 3 with $z = q^2/[2]_q$. By uniqueness they are $\mathrm{tr}_M$, which is the formula.
+
+For existence, colour the edges of a link diagram by the two weight vectors of the fundamental module. Weight each positive crossing by the matrix entry of $\check R$, each negative crossing by that of $\check R^{-1}$, and each full turn of an edge by $K = \mathrm{diag}(q, q^{-1})$, and let $Z$ be the sum over all colourings of the products of the weights. The braid relation, the inverse pair $\check R$, $\check R^{-1}$ and the partial trace computed above make $Z$ invariant under the Reidemeister moves, except that a kink of sign $\pm 1$ multiplies it by $q^{\pm 2}$. So $q^{-2w} Z$, with $w$ the sum of the signs of the crossings, is a function of oriented links. It has the skein relation because $\check R - \check R^{-1} = q - q^{-1}$, and its value on the unknot is $\mathrm{Tr}(K) = [2]_q$. Divided by $[2]_q$, it has both defining properties. $\square$

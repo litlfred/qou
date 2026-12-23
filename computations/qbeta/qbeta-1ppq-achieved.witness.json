@@ -1,25 +1,25 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-06-04T02:17:34.640421+00:00",
-  "commitSha": "1c8905dcdae91d3b2957b28905739bcc267c1289",
+  "computedAt": "2026-12-23T02:11:07.055564+00:00",
+  "commitSha": "1ca5534b78bb1916ef2a22810ddbbfb81df76d2a",
   "assertions": [
     {
       "name": "below_1ppQ",
-      "computed": 1.1783748477965653e-10,
-      "expected": 0,
+      "computed": "0.0",
+      "expected": "0",
       "passed": true,
-      "tolerance": 1,
+      "tolerance": "1",
       "unit": "ppQ",
       "source": "Q_beta at N=4 vs CODATA"
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 16,
   "computation": "qbeta-1ppq-achieved",
   "scriptFile": "qbeta_1ppq_achieved.py",
-  "scriptHash": "3695df15aee6",
-  "scriptCommitSha": "1c8905dcdae91d3b2957b28905739bcc267c1289",
+  "scriptHash": "30b81b9d5eb7",
+  "scriptCommitSha": "1ca5534b78bb1916ef2a22810ddbbfb81df76d2a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,17 +27,36 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_1ppq_achieved.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_1ppq_achieved.py"
   },
   "description": "Q_beta precision at N=4: 0.00 ppQ (below 1 ppQ target). c_4 extracted from residual (not independently derived). Pattern: c_2 = c_4 ~ -1 (even = geometric).",
   "data": {
-    "Q_N3_ppb": "4.2309326298885015",
-    "c_4_extracted": "-0.8039733991665506",
-    "Q_N4_ppQ": "1.1783748477965653e-10",
+    "Q_N3_ppb": "-2.7147505474309213691493667728297808933814512138521e-55",
+    "c_4_extracted": "5.1586433197334788127465242493128843197600664562884e-56",
+    "Q_N4_ppQ": "0.0",
     "pattern": "even rungs geometric (c_2=c_4~-1), odd topological (c_1=cos, c_3=J-hbar^2)",
     "caveat": "c_4 extracted from CODATA residual, not independently derived",
-    "normalisation_artifact_warning": "PR #1786 finding: c_4 ≈ -0.972 here is a normalisation artifact, not a genuine ladder coefficient. The witness q-beta-operator-valued-N3.witness.json fits c_3 against rounded Q_AME = mpf('939.5654205240') - mpf('938.27208816') - m_e, while this script compares Q_N3 to full-precision Q_codata = m_n - m_p - m_e from codata_constants. The ~5e-9 relative mismatch in CODATA Q_β, divided by u^4 ≈ 5e-9, manifests as c_4 ≈ -0.972. At consistent precision (single CODATA source throughout), c_3 fits the entire residual and c_4 → 0. The 1 ppQ result below IS numerically correct (self-consistent absorption + cancellation in Q_N4) but does NOT identify a categorical c_4. See qbeta_ck_k_gt_3_habiro_extension_scoping.py for the consistent-precision analysis."
+    "normalisation_artifact_warning": "PR #1786 finding: c_4 ≈ -0.972 here is a normalisation artifact, not a genuine ladder coefficient. The witness q-beta-operator-valued-N3.witness.json fits c_3 against rounded Q_AME = mpf('939.5654205240') - mpf(M_P_MEV_VALIDATION) - m_e, while this script compares Q_N3 to full-precision Q_codata = m_n - m_p - m_e from codata_constants. The ~5e-9 relative mismatch in CODATA Q_β, divided by u^4 ≈ 5e-9, manifests as c_4 ≈ -0.972. At consistent precision (single CODATA source throughout), c_3 fits the entire residual and c_4 → 0. The 1 ppQ result below IS numerically correct (self-consistent absorption + cancellation in Q_N4) but does NOT identify a categorical c_4. See qbeta_ck_k_gt_3_habiro_extension_scoping.py for the consistent-precision analysis.",
+    "upstream_witness_hashes": [
+      {
+        "path": "q-beta-operator-valued-N3.witness.json",
+        "sha256": "56739b4f74624d96c830b87c097e868a9a0f56b947702ce9f7479c1925bfad92",
+        "size_bytes": 6809,
+        "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
+        "scriptCommitSha": "79ebe48dfb3406b0a3aa21b4426a9d4d32824687",
+        "computedAt": "2026-12-20T11:11:06.481445+00:00"
+      }
+    ]
   }
 }

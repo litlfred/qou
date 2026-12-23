@@ -136,23 +136,29 @@ def main() -> int:
           f"(ζ₁₃ diagnostic: {mp.nstr(d13, 3)})")
 
     # ---- 2. directional Laplace along a given x ----
-    def B_pade(zeta):
-        num = sum(p_num[i] * zeta ** i for i in range(len(p_num)))
-        den = sum(p_den[i] * zeta ** i for i in range(len(p_den)))
-        return num / den
+    # Exact partial-fraction decomposition of strictly proper [11/12] Padé B_pade(zeta):
+    #   B_pade(zeta) = sum_j r_j / (zeta - pole_j),  r_j = P(pole_j) / Q'(pole_j),
+    # giving the exact infinite directional Laplace integral along any Stokes-free ray x:
+    #   int_0^inf B_pade(x s) e^{-s} ds = sum_j (r_j / x) * exp(-pole_j / x) * E_1(-pole_j / x).
+    _residues = [
+        sum(p_num[i] * (pole ** i) for i in range(len(p_num)))
+        / sum(i * p_den[i] * (pole ** (i - 1)) for i in range(1, len(p_den)))
+        for pole in poles
+    ]
 
     def phi_res(x):
-        ray = x / abs(x)
-        f = lambda t: B_pade(t * ray) * mp.e ** (-(t * ray) / x) * ray
-        return mp.quad(f, [0, 5, 20, 80]) / x
+        return mp.fsum(
+            (res / x) * mp.exp(-pole / x) * mp.e1(-pole / x)
+            for pole, res in zip(poles, _residues)
+        )
 
-    def phi_trunc(x, n=OMAX):
+    def phi_partial(x, n=OMAX):
         return sum(P[k] * x ** k for k in range(n + 1))
 
     beta = mp.log(Q0_MUON) / (2 * mp.pi)
     x_sub = -2 * mp.pi * beta
     print(f"\n[2] substrate point x_sub = −2πβ = {mp.nstr(x_sub, 10)}:")
-    pt = phi_trunc(x_sub)
+    pt = phi_partial(x_sub)
     pr = phi_res(x_sub)
     dsub = abs(pt - pr) / abs(pt)
     # minimal-term truncation bound at the substrate
@@ -175,13 +181,13 @@ def main() -> int:
 
     # fit C at small |x| where truncation is excellent
     x_fit = mp.mpf("-0.35")
-    C = F_exact(x_fit) / phi_trunc(x_fit)
+    C = F_exact(x_fit) / phi_partial(x_fit)
     print(f"    C fitted at x={x_fit}: {mp.nstr(C, 12)}")
     rows = []
     g3 = True
     for xv in (mp.mpf("-1.0"), mp.mpf("-2.0"), mp.mpf("-3.0")):
         Fx = F_exact(xv)
-        rt = abs(Fx / C - phi_trunc(xv)) / abs(Fx / C)
+        rt = abs(Fx / C - phi_partial(xv)) / abs(Fx / C)
         rr = abs(Fx / C - phi_res(xv)) / abs(Fx / C)
         rows.append({"x": str(xv), "trunc_rel": mp.nstr(rt, 6),
                      "resum_rel": mp.nstr(rr, 6)})
@@ -194,7 +200,7 @@ def main() -> int:
 
     # ---- 4. the bar-odd resummed datum at the substrate ----
     print("\n[4] bar-odd datum [φ(x_sub) − φ(−x_sub)]/2 (mirror x → −x):")
-    odd_t = (phi_trunc(x_sub) - phi_trunc(-x_sub)) / 2
+    odd_t = (phi_partial(x_sub) - phi_partial(-x_sub)) / 2
     odd_r = (phi_res(x_sub) - phi_res(-x_sub)) / 2
     dodd = abs(odd_t - odd_r) / abs(odd_t)
     print(f"    truncation: {mp.nstr(odd_t, 15)}")

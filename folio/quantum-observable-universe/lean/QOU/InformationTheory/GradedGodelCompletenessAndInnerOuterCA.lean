@@ -7,6 +7,7 @@ import QOU.InformationTheory.QGameOfLife
 import QOU.InformationTheory.GeometryOfIncompleteness
 import QOU.InformationTheory.JetHorizon
 import QOU.Core.LawvereCut
+import QOU.Core.LawvereFixedPoint
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Finset.Image
@@ -832,6 +833,13 @@ not only on `boolJetTower`.
 theorem graded_observational_completeness :
     (∀ {S : Type u} {Obs : Type v} {U : CellularUniverse S} (O : OuterObserver U Obs) (N : ℕ)
         (s : S), (O.outerStep^[N]) (O.observe s) = O.observe ((U.step^[N]) s)) ∧
+    (∀ {𝒞 : Type u} [CategoryTheory.Category.{v} 𝒞] [CategoryTheory.Limits.HasBinaryProducts 𝒞]
+        [CategoryTheory.Limits.HasTerminal 𝒞] {A B : 𝒞}
+        (φ : CategoryTheory.Limits.prod A A ⟶ B), QOU.Lawvere.WeaklyPointSurjective φ →
+        ∀ f : B ⟶ B, ∃ b : CategoryTheory.Limits.terminal 𝒞 ⟶ B,
+          CategoryTheory.CategoryStruct.comp b f = b) ∧
+    (∀ {S_in : Type u} {Ω : Type v} {φ : S_in → S_in → Ω}, Function.Surjective φ →
+        ∀ f : Ω → Ω, ∃ ω, f ω = ω) ∧
     (∀ {S_in : Type u} {Ω : Type v} (neg : Ω → Ω), (∀ ω : Ω, neg ω ≠ ω) →
         ∀ predict : S_in → (S_in → Ω), ¬ Function.Surjective predict) ∧
     (∀ {Code : Type u} (evalPred : Code → Code → Bool),
@@ -873,7 +881,9 @@ theorem graded_observational_completeness :
               (BoundedCompleteness.Form.comap (T.restrict N) '' Γ) (φ.comap (T.restrict N)) ↔
             BoundedCompleteness.Derives (adm N) Γ φ) :=
   ⟨fun O N s => outer_observer_exact_trajectory O N s,
-   fun neg hno predict => (lawvere_diagonal_obstruction neg hno predict).2,
+   fun φ hφ f => QOU.Lawvere.fixed_point φ hφ f,
+   fun hφ f => Function.lawvere_fixed_point hφ f,
+   fun _ hno predict => Function.not_surjective_of_fixedPointFree hno predict,
    fun evalPred => inner_intent_cannot_self_decide evalPred,
    fun {_ _} τ {_ _} hMN {_ _} h => τ.indistinguishableAt_antitone hMN h,
    fun G => G.guarded_feedback_unique_consistent_jet,

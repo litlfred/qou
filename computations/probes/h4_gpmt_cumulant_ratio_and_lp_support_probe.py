@@ -63,7 +63,6 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 DPS = 80
 set_compute_dps(DPS)
-mp.mp.dps = DPS
 
 
 def _cycle_count(n: int, gens_zero_based: list[int]) -> int:
@@ -85,7 +84,6 @@ def _cycle_count(n: int, gens_zero_based: list[int]) -> int:
 def main() -> int:
     t0 = time.time()
     set_compute_dps(DPS)
-    mp.mp.dps = DPS
 
     q0 = mp.mpf(Q_50_DIGIT_STR)
 
