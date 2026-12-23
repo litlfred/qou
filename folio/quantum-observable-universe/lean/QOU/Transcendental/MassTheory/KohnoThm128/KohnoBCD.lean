@@ -27,9 +27,12 @@ algebra `𝔤 = formLie (d 1)` of the form with weights `d 1`, on `V^{⊗(n+2)}`
   computed, `q = e^{πiκ}`, for the trace form of `V`. No scalar factor is needed.
 * The conjugating operator `U` is analytic at `κ = 0`, and the conjugacy holds for `κ` near `0`. `U`
   does not depend on the basis or on the choice of the transports.
-* That `genE`, `genF`, `genK` satisfy the defining relations of `U_q(𝔤)` is not part of the
-  statement. On one factor `V`, `genF` and `genE` act by the operators `root a b` and `root b a`,
-  which lie in `𝔤` (`so_root_mem`, `sp_root_mem`).
+* The commutation is stated for the generators. That they satisfy the defining relations of
+  `U_q(𝔤)`, with `genE` multiplied by `s + s⁻¹` for the short root of `so(N)`, `N` odd, and that
+  `T(q)` commutes with the action of the whole algebra, is proved in
+  `BraidKnotOctonion/BMWVectorUqAction` (`so_commute_act`, `sp_commute_act`).
+  On one factor `V`, `genF` and `genE` act by the operators `root a b` and `root b a`, which lie in
+  `𝔤` (`so_root_mem`, `sp_root_mem`).
 
 -- Ref: [kohno1987] T. Kohno, *Monodromy representations of braid groups and Yang–Baxter
 --   equations*, Ann. Inst. Fourier 37 (1987) 139–160, Thm 1.2.8 and (1.2.7), p. 145–146.

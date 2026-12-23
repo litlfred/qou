@@ -95,6 +95,8 @@ import BraidKnotOctonion.KeystoneDefectGeneral
 import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWClassicalGenerators
+import BraidKnotOctonion.BMWVectorUqAction
+import BraidKnotOctonion.QuantumSerreBinomial
 import BraidKnotOctonion.LevelLocalPathSumSupport
 import BraidKnotOctonion.MarkovClosure
 import BraidKnotOctonion.MarkovGramDegenerate
