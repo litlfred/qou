@@ -25,5 +25,3 @@ Under the anti-parallel vortex-pair collision scenario of [the vortex-collision 
 
 **Conjecture (q-Aubin--Lions).**
 Under the hypotheses above, there exists a subsequence $q_n \to 1$ such that $v_{q_n} \to v^*$ weakly in $L^2$. $v^*$ is a weak solution of the Euler equation (of the Navier--Stokes equation with viscosity $\nu$ for the modified family of Step 6), satisfies the energy inequality, and is smooth off a singular set of Hausdorff dimension $\leq 1$.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic-to-archimedean wall. It invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

@@ -27,6 +27,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "Stated in sections/sec-004-4-another-formula-for-the-coeﬃcients-of-ωp.md (p. 12-17)",
     "claim_id": "agt-v3-n1-p17-p#theorem:4.5",
-    "lean_status": "proved-here"
+    "lean_status": "doc-cited-in-lean-unlinked-claim"
   }
 }

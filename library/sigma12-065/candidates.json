@@ -36,10 +36,9 @@
    "in-paper": 6
   },
   "by_lean_status": {
-   "proved-here": 2,
-   "doc-cited-in-lean-unlinked-claim": 4
+   "doc-cited-in-lean-unlinked-claim": 6
   },
-  "needs_lean_proof": 4
+  "needs_lean_proof": 6
  },
  "candidates": [
   {
@@ -67,8 +66,8 @@
    "claim_id": "sigma12-065#theorem:1",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringHauptmodulGate.lean:hauptmodul_sextic_root",
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/TrBIntegerTracePrune.lean:trace_intMatrix_eq_intCast"
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringHulekCraig.lean:dye_hulekCraig",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringHulekCraig.lean:dye_eq_zero_iff_inv"
    ],
    "needs_lean_proof": false
   },
@@ -93,11 +92,11 @@
    "block_id": "thm-sec-012-01",
    "block_iri": "library/sigma12-065/blocks/thm-sec-012-01",
    "claim_id": "sigma12-065#theorem:2",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `std_S4_fixed_is_one_dimensional`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "lemma",

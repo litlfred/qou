@@ -88,7 +88,7 @@ theorem finite_odd {n : ℕ} (hn : 2 ≤ n) :
 
 end StableGenerator
 
-variable (O : Type) [CommRing O] (r₁ r₂ : ℕ)
+variable (O : Type) [Ring O] (r₁ r₂ : ℕ)
 
 /-- The rational K-groups of `O` have the ranks in Borel's formula for `r₁` real and `r₂` complex
 places: `K_{2n}(O)_ℚ = 0` for `n ≥ 1`, and for `n ≥ 2` the space `K_{2n-1}(O)_ℚ` is
