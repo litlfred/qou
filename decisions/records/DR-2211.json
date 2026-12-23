@@ -3,7 +3,7 @@
   "id": "DR-2211",
   "status": "decided",
   "kind": "ruling",
-  "title": "Open and merge the pull requests for nine proved results of the universe chapter and the Foth–Leitner edition, with the new condition 3 (the dualizing property) in the definition of rigid dualizing complex",
+  "title": "Open and merge the pull requests for nine proved results, with the new condition 3 in the definition of rigid dualizing complex",
   "decides": "Open and merge the pull requests for nine proved results of the universe chapter and the Foth–Leitner edition, with the new condition 3 (the dualizing property) in the definition of rigid dualizing complex",
   "statement": "Open and merge the pull requests for nine proved results of the universe chapter and the Foth–Leitner edition, with the new condition 3 (the dualizing property) in the definition of rigid dualizing complex.",
   "topics": [
@@ -47,7 +47,7 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "Open and merge the pull requests for nine proved results of the universe chapter and the Foth–Leitner edition, with the new condition 3 (the dualizing property) in the definition of rigid dualizing complex",
+  "summary": "Open and merge the pull requests for nine proved results, with the new condition 3 in the definition of rigid dualizing complex",
   "createdAt": "2026-12-23",
   "priority": "high",
   "origin": "human",
