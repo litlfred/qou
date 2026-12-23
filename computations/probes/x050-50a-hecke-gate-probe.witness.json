@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T01:45:00.861345+00:00",
-  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "computedAt": "2026-12-23T14:42:33.829027+00:00",
+  "commitSha": "10e88b47b6b44da3cf4fe6adfd77548e8bf784a9",
   "assertions": [
     {
       "name": "j_invariant_exact",
@@ -51,11 +51,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 28,
   "computation": "x050-50a-hecke-gate-probe",
   "scriptFile": "x050_50a_hecke_gate_probe.py",
-  "scriptHash": "961f55e9cd0a",
-  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "scriptHash": "0302f7e71a98",
+  "scriptCommitSha": "10e88b47b6b44da3cf4fe6adfd77548e8bf784a9",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
