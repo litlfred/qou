@@ -321,4 +321,46 @@ theorem proj_sum_smul_v {k : ℕ} (hu : ∀ i < k, IsUnit (dot (gs v i) (gs v i)
   exact Finset.sum_eq_zero fun i hi => by
     rw [proj_smul, proj_v v hu (Finset.mem_range.mp hi), smul_zero]
 
+/-! ## Ring homomorphisms commuting with the involution -/
+
+section Map
+
+variable {B : Type*} [CommRing B] [StarRing B] (f : A →+* B) (hf : ∀ a, f (star a) = star (f a))
+include hf
+
+theorem map_dot (x y : n → A) : f (dot x y) = dot (fun i => f (x i)) (fun i => f (y i)) := by
+  simp only [dot, map_sum, map_mul, hf]
+
+theorem map_coef {o : n → A} (hu : IsUnit (dot o o)) (y : n → A) :
+    f (coef o y) = coef (fun i => f (o i)) (fun i => f (y i)) := by
+  obtain ⟨u, hu'⟩ := hu
+  have hfu : IsUnit (f (dot o o)) := hu'.symm ▸ (u.isUnit.map f)
+  rw [coef, coef, map_mul, ← map_dot f hf, ← map_dot f hf]
+  congr 1
+  rw [← hu']
+  rw [← hu'] at hfu
+  rw [Ring.inverse_unit, show f (u : A) = ((Units.map f.toMonoidHom u : Bˣ) : B) from rfl,
+    Ring.inverse_unit]
+  rfl
+
+/-- Gram–Schmidt commutes with a ring homomorphism that commutes with the involution, as long as
+the squared lengths are units. -/
+theorem map_gs (v : ℕ → n → A) {k : ℕ} (hu : ∀ i < k, IsUnit (dot (gs v i) (gs v i))) :
+    ∀ j ≤ k, (fun l => f (gs v j l)) = gs (fun i l => f (v i l)) j := by
+  intro j
+  induction j using Nat.strong_induction_on with
+  | _ j ih =>
+    intro hj
+    rw [gs_eq_proj (fun i l => f (v i l)) j, proj, gs_eq_proj v j, proj]
+    funext l
+    simp only [Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, map_sub, map_sum,
+      map_mul]
+    congr 1
+    refine Finset.sum_congr rfl fun i hi => ?_
+    have hi' := Finset.mem_range.mp hi
+    have e := ih i hi' (by omega)
+    rw [map_coef f hf (hu i (by omega)), e, ← congrFun e l]
+
+end Map
+
 end StarDot
