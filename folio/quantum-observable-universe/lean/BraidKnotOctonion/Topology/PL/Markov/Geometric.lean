@@ -160,7 +160,7 @@ def Tilted (t : ℝ) (L K : PolygonalLink ℝ (Fin 3 → ℝ)) : Prop :=
 
 lemma exists_tilted (t : ℝ) (L : PolygonalLink ℝ (Fin 3 → ℝ)) : ∃ K, Tilted t L K := by
   have h := L.edgeSystem
-  have h' : EdgeSystem (fun e : L.dedges => tilt t e.1.1) (fun e : L.dedges => tilt t e.1.2) := by
+  have h' : EdgeSystem ℝ (fun e : L.dedges => tilt t e.1.1) (fun e : L.dedges => tilt t e.1.2) := by
     refine ⟨fun i j u v hu hv e => h.inj i j u v hu hv ?_, fun i => ?_, fun i => ?_⟩
     · rw [← tilt_two (by ring), ← tilt_two (by ring)] at e
       exact tilt_injective t e

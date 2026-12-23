@@ -17,7 +17,7 @@ no numbering of vertices has to be given.
 
 ## What is a DEFINITION here
 
-* `EdgeSystem s t` : the edges `(s i, t i)`, `i` in a finite type, have jointly injective
+* `EdgeSystem 𝕜 s t` : the edges `(s i, t i)`, `i` in a finite type, have jointly injective
   half-open pieces, and their starts and their ends are the same points.
 
 ## What is a THEOREM here
@@ -28,6 +28,10 @@ no numbering of vertices has to be given.
 * `EdgeSystem.join` : two edge systems that share one edge, with opposite directions, and
   otherwise lie on the two sides of a plane, form one system when that edge is dropped.
 
+Scalars: any ordered commutative ring `𝕜` with a number strictly between `0` and `1`
+(`DenselyOrdered 𝕜`), such as `ℤ[1/2]`. Over `ℤ` the half-open edge `[a, b)` has only the point `a`,
+so `EdgeSystem` would allow edges that cross or have length zero, and `EdgeSystem.ne` is false.
+
 No `sorry`, no axiom, no empirical input.
 -/
 
@@ -35,12 +39,15 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E] {I : Type*}
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [DenselyOrdered 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] [NoZeroSMulDivisors 𝕜 E] {I : Type*}
 
 /-- **A finite system of directed edges** `(s i, t i)` that closes up. -/
-structure EdgeSystem (s t : I → E) : Prop where
+structure EdgeSystem (𝕜 : Type*) [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+    {E : Type*} [AddCommGroup E] [Module 𝕜 E] {I : Type*} (s t : I → E) : Prop where
   /-- The half-open edges have no point in common, and none meets itself. -/
-  inj : ∀ (i j : I) (u u' : ℝ), u ∈ Ico (0 : ℝ) 1 → u' ∈ Ico (0 : ℝ) 1 →
+  inj : ∀ (i j : I) (u u' : 𝕜), u ∈ Ico (0 : 𝕜) 1 → u' ∈ Ico (0 : 𝕜) 1 →
     (1 - u) • s i + u • t i = (1 - u') • s j + u' • t j → i = j ∧ u = u'
   /-- Every end is a start. -/
   ends : ∀ i, ∃ j, s j = t i
@@ -54,11 +61,17 @@ namespace EdgeSystem
 
 variable {s t : I → E}
 
-lemma start_injective (h : EdgeSystem s t) : Function.Injective s := fun i j e =>
+lemma start_injective (h : EdgeSystem 𝕜 s t) : Function.Injective s := fun i j e =>
   (h.inj i j 0 0 ⟨le_rfl, one_pos⟩ ⟨le_rfl, one_pos⟩ (by simpa using e)).1
 
+/-- The two ends of an edge differ. This uses a parameter strictly between `0` and `1`. -/
+lemma ne (h : EdgeSystem 𝕜 s t) (i : I) : s i ≠ t i := by
+  intro e
+  obtain ⟨θ, h0, h1⟩ := exists_between (zero_lt_one' 𝕜)
+  exact h0.ne (h.inj i i 0 θ ⟨le_rfl, one_pos⟩ ⟨h0.le, h1⟩ (by rw [e]; module)).2
+
 /-- **The successor map is a permutation.** -/
-theorem exists_perm [Finite I] (h : EdgeSystem s t) : ∃ σ : Equiv.Perm I, ∀ i, t i = s (σ i) := by
+theorem exists_perm [Finite I] (h : EdgeSystem 𝕜 s t) : ∃ σ : Equiv.Perm I, ∀ i, t i = s (σ i) := by
   choose f hf using h.ends
   have hsurj : Function.Surjective f := fun j => by
     obtain ⟨i, hi⟩ := h.starts j
@@ -66,7 +79,7 @@ theorem exists_perm [Finite I] (h : EdgeSystem s t) : ∃ σ : Equiv.Perm I, ∀
   exact ⟨Equiv.ofBijective f (Finite.injective_iff_bijective.1
     (Finite.injective_iff_surjective.2 hsurj)), fun i => (hf i).symm⟩
 
-lemma comp_equiv {J : Type*} (h : EdgeSystem s t) (e : J ≃ I) : EdgeSystem (s ∘ e) (t ∘ e) where
+lemma comp_equiv {J : Type*} (h : EdgeSystem 𝕜 s t) (e : J ≃ I) : EdgeSystem 𝕜 (s ∘ e) (t ∘ e) where
   inj i j u u' hu hu' he := by
     obtain ⟨h1, h2⟩ := h.inj (e i) (e j) u u' hu hu' he
     exact ⟨e.injective h1, h2⟩
@@ -87,8 +100,9 @@ open GenBraid (period period_pos pow_eq_of_period pow_period reps repOf repOf_me
 
 variable {n : ℕ} (V : Fin n → E) (σ : Equiv.Perm (Fin n))
 
+variable (𝕜) in
 /-- The half-open pieces `[V i, V (σ i))` are jointly injective. -/
-def CycInj : Prop := ∀ (i j : Fin n) (u u' : ℝ), u ∈ Ico (0 : ℝ) 1 → u' ∈ Ico (0 : ℝ) 1 →
+def CycInj : Prop := ∀ (i j : Fin n) (u u' : 𝕜), u ∈ Ico (0 : 𝕜) 1 → u' ∈ Ico (0 : 𝕜) 1 →
   (1 - u) • V i + u • V (σ i) = (1 - u') • V j + u' • V (σ j) → i = j ∧ u = u'
 
 /-- The vertices `V r, V (σ r), …` of the component through `r`. -/
@@ -96,31 +110,32 @@ noncomputable def cycVerts (r : Fin n) : Fin (period σ r - 3 + 3) → E := fun 
 
 variable {V σ}
 
-lemma CycInj.three_le (h : CycInj V σ) (r : Fin n) : 3 ≤ period σ r := by
+lemma CycInj.three_le (h : CycInj 𝕜 V σ) (r : Fin n) : 3 ≤ period σ r := by
   have hp := pow_period σ r
   have h0 := period_pos σ r
   by_contra hlt
   have : period σ r = 1 ∨ period σ r = 2 := by omega
-  have half : (1 / 2 : ℝ) ∈ Ico (0 : ℝ) 1 := by constructor <;> norm_num
+  -- a parameter strictly between `0` and `1`; there is none over `ℤ`
+  obtain ⟨θ, h0', h1'⟩ := exists_between (zero_lt_one' 𝕜)
+  have hθ : θ ∈ Ico (0 : 𝕜) 1 := ⟨h0'.le, h1'⟩
+  have hθ' : 1 - θ ∈ Ico (0 : 𝕜) 1 := ⟨by linarith, by linarith⟩
   rcases this with h1 | h1 <;> rw [h1] at hp
   · have e : σ r = r := by simpa using hp
-    have := (h r r 0 (1 / 2) ⟨le_rfl, one_pos⟩ half (by rw [e]; module)).2
-    norm_num at this
+    exact h0'.ne (h r r 0 θ ⟨le_rfl, one_pos⟩ hθ (by rw [e]; module)).2
   · have e : σ (σ r) = r := by simpa [pow_two] using hp
-    have h2 := (h r (σ r) (1 / 2) (1 / 2) half half (by rw [e]; module)).1
-    have := (h r r 0 (1 / 2) ⟨le_rfl, one_pos⟩ half (by rw [← h2]; module)).2
-    norm_num at this
+    have h2 := (h r (σ r) θ (1 - θ) hθ hθ' (by rw [e]; module)).1
+    exact h0'.ne (h r r 0 θ ⟨le_rfl, one_pos⟩ hθ (by rw [← h2]; module)).2
 
-lemma cyc_seg (h : CycInj V σ) (r : Fin n) (i : Fin ((polyOf ℝ (cycVerts V σ r)).n + 1)) :
-    (polyOf ℝ (cycVerts V σ r)).v i = V ((σ ^ i.val) r) ∧
-    (polyOf ℝ (cycVerts V σ r)).v ((polyOf ℝ (cycVerts V σ r)).next i) =
+lemma cyc_seg (h : CycInj 𝕜 V σ) (r : Fin n) (i : Fin ((polyOf 𝕜 (cycVerts V σ r)).n + 1)) :
+    (polyOf 𝕜 (cycVerts V σ r)).v i = V ((σ ^ i.val) r) ∧
+    (polyOf 𝕜 (cycVerts V σ r)).v ((polyOf 𝕜 (cycVerts V σ r)).next i) =
       V (σ ((σ ^ i.val) r)) := by
   have h3 := h.three_le r
   refine ⟨rfl, ?_⟩
-  show V ((σ ^ ((polyOf ℝ (cycVerts V σ r)).next i).val) r) = _
+  show V ((σ ^ ((polyOf 𝕜 (cycVerts V σ r)).next i).val) r) = _
   rw [Polygon.next_val, ← Equiv.Perm.mul_apply, ← pow_succ']
   split_ifs with hi
-  · have e : (polyOf ℝ (cycVerts V σ r)).n = period σ r - 3 + 2 := rfl
+  · have e : (polyOf 𝕜 (cycVerts V σ r)).n = period σ r - 3 + 2 := rfl
     rw [hi, e, show period σ r - 3 + 2 + 1 = period σ r by omega, pow_period, pow_zero]
     rfl
   · rfl
@@ -145,22 +160,22 @@ lemma exists_rep (σ : Equiv.Perm (Fin n)) (j : Fin n) :
   exact Function.iterate_mod_minimalPeriod_eq
 
 /-- **The link of a permutation of points** with jointly injective pieces. -/
-theorem CycInj.exists_link (h : CycInj V σ) : ∃ L : PolygonalLink ℝ E,
+theorem CycInj.exists_link (h : CycInj 𝕜 V σ) : ∃ L : PolygonalLink 𝕜 E,
     (∃ hk : (reps σ).card = L.k, ∀ a, L.comp (Fin.cast hk a) =
-      polyOf ℝ (cycVerts V σ (repOf σ a))) ∧ L.dedges = edgeSet V (V ∘ σ) := by
-  have hseg : ∀ (r : Fin n) (i : Fin ((polyOf ℝ (cycVerts V σ r)).n + 1)) (u : ℝ),
-      (polyOf ℝ (cycVerts V σ r)).seg i u =
+      polyOf 𝕜 (cycVerts V σ (repOf σ a))) ∧ L.dedges = edgeSet V (V ∘ σ) := by
+  have hseg : ∀ (r : Fin n) (i : Fin ((polyOf 𝕜 (cycVerts V σ r)).n + 1)) (u : 𝕜),
+      (polyOf 𝕜 (cycVerts V σ r)).seg i u =
         (1 - u) • V ((σ ^ i.val) r) + u • V (σ ((σ ^ i.val) r)) := fun r i u => by
     rw [Polygon.seg, (cyc_seg h r i).1, (cyc_seg h r i).2]
-  have hlt : ∀ (r : Fin n) (i : Fin ((polyOf ℝ (cycVerts V σ r)).n + 1)), i.val < period σ r :=
+  have hlt : ∀ (r : Fin n) (i : Fin ((polyOf 𝕜 (cycVerts V σ r)).n + 1)), i.val < period σ r :=
     fun r i => by
       have h3 := h.three_le r
       have := i.isLt
-      have e : (polyOf ℝ (cycVerts V σ r)).n = period σ r - 3 + 2 := rfl
+      have e : (polyOf 𝕜 (cycVerts V σ r)).n = period σ r - 3 + 2 := rfl
       have h4 : i.val < period σ r - 3 + 2 + 1 := e ▸ this
       omega
   refine ⟨PolygonalLink.ofPieceInjective (reps σ).card
-    (fun a => polyOf ℝ (cycVerts V σ (repOf σ a))) ?_ ?_, ⟨rfl, fun a => rfl⟩, ?_⟩
+    (fun a => polyOf 𝕜 (cycVerts V σ (repOf σ a))) ?_ ?_, ⟨rfl, fun a => rfl⟩, ?_⟩
   · intro a b i j u u' hu hu' he
     rw [hseg, hseg] at he
     have hp := (h _ _ u u' hu hu' he).1
@@ -184,7 +199,7 @@ theorem CycInj.exists_link (h : CycInj V σ) : ∃ L : PolygonalLink ℝ E,
     · rintro ⟨j, rfl⟩
       obtain ⟨a, m, hm, rfl⟩ := exists_rep σ j
       have h3 := h.three_le (repOf σ a)
-      have hm' : m < (polyOf ℝ (cycVerts V σ (repOf σ a))).n + 1 := by
+      have hm' : m < (polyOf 𝕜 (cycVerts V σ (repOf σ a))).n + 1 := by
         show m < period σ (repOf σ a) - 3 + 2 + 1
         omega
       exact ⟨a, ⟨m, hm'⟩, Prod.ext rfl (cyc_seg h (repOf σ a) ⟨m, hm'⟩).2.symm⟩
@@ -196,12 +211,12 @@ namespace EdgeSystem
 variable {s t : I → E}
 
 /-- **An edge system is the set of directed edges of a polygonal link.** -/
-theorem exists_link [Finite I] (h : EdgeSystem s t) :
-    ∃ L : PolygonalLink ℝ E, L.dedges = edgeSet s t := by
+theorem exists_link [Finite I] (h : EdgeSystem 𝕜 s t) :
+    ∃ L : PolygonalLink 𝕜 E, L.dedges = edgeSet s t := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin I
   have h' := h.comp_equiv e.symm
   obtain ⟨σ, hσ⟩ := h'.exists_perm
-  have hc : CycInj (s ∘ e.symm) σ := fun i j u u' hu hu' he =>
+  have hc : CycInj 𝕜 (s ∘ e.symm) σ := fun i j u u' hu hu' he =>
     h'.inj i j u u' hu hu' (by rw [hσ, hσ]; exact he)
   obtain ⟨L, -, hL⟩ := hc.exists_link
   refine ⟨L, hL.trans ?_⟩
@@ -215,9 +230,9 @@ theorem exists_link [Finite I] (h : EdgeSystem s t) :
     exact this.symm
 
 /-- A translated edge system is an edge system. -/
-theorem translate (h : EdgeSystem s t) (e : E) : EdgeSystem (fun i => s i + e) (fun i => t i + e) where
+theorem translate (h : EdgeSystem 𝕜 s t) (e : E) : EdgeSystem 𝕜 (fun i => s i + e) (fun i => t i + e) where
   inj i j u u' hu hu' he := h.inj i j u u' hu hu' (by
-    have h1 : ∀ (v : ℝ) (a b : E), (1 - v) • (a + e) + v • (b + e) =
+    have h1 : ∀ (v : 𝕜) (a b : E), (1 - v) • (a + e) + v • (b + e) =
         ((1 - v) • a + v • b) + e := fun v a b => by module
     rw [h1, h1] at he
     exact add_right_cancel he)
@@ -230,10 +245,10 @@ theorem translate (h : EdgeSystem s t) (e : E) : EdgeSystem (fun i => s i + e) (
 
 /-- **Inserting points on the edges of a system**: `d i` points `c i 1, …, c i (d i)` on the edge
 `i`, listed from its start to its end. -/
-theorem exists_refine (h : EdgeSystem s t) {L : PolygonalLink ℝ E} (hL : L.dedges = edgeSet s t)
+theorem exists_refine (h : EdgeSystem 𝕜 s t) {L : PolygonalLink 𝕜 E} (hL : L.dedges = edgeSet s t)
     (d : I → ℕ) (c : I → ℕ → E) (h0 : ∀ i, c i 0 = s i) (h1 : ∀ i, c i (d i + 1) = t i)
-    (hc : ∀ i j, 1 ≤ j → j ≤ d i → c i j ∈ openSegment ℝ (s i) (c i (j + 1))) :
-    ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
+    (hc : ∀ i j, 1 ≤ j → j ≤ d i → c i j ∈ openSegment 𝕜 (s i) (c i (j + 1))) :
+    ∃ L' : PolygonalLink 𝕜 E, DeltaEquiv L L' ∧
       L'.dedges = {x | ∃ i, x ∈ PolygonalLink.chainEdges (d i) (c i)} := by
   -- read `d` and `c` off the edges
   let e : I → E × E := fun i => (s i, t i)
@@ -265,24 +280,20 @@ theorem exists_refine (h : EdgeSystem s t) {L : PolygonalLink ℝ E} (hL : L.ded
 edge `(q, p)`, the second lies on the side `c ≤ φ` and has the edge `(p, q)`, and the other
 edges meet the plane `φ = c` only in `p` and `q`. Without these two edges, the two systems
 together are again a system. -/
-theorem join {J : Type*} {s' t' : J → E} (h : EdgeSystem s t) (h' : EdgeSystem s' t')
-    (φ : E →ₗ[ℝ] ℝ) (c : ℝ) {p q : E} (i₀ : I) (j₀ : J) (hi : s i₀ = q ∧ t i₀ = p)
+theorem join {J : Type*} {s' t' : J → E} (h : EdgeSystem 𝕜 s t) (h' : EdgeSystem 𝕜 s' t')
+    (φ : E →ₗ[𝕜] 𝕜) (c : 𝕜) {p q : E} (i₀ : I) (j₀ : J) (hi : s i₀ = q ∧ t i₀ = p)
     (hj : s' j₀ = p ∧ t' j₀ = q)
-    (hφ : ∀ i ≠ i₀, ∀ x ∈ segment ℝ (s i) (t i), φ x ≤ c ∧ (φ x = c → x = p ∨ x = q))
-    (hφ' : ∀ j ≠ j₀, ∀ x ∈ segment ℝ (s' j) (t' j), c ≤ φ x ∧ (φ x = c → x = p ∨ x = q)) :
-    EdgeSystem (Sum.elim (fun i : {i // i ≠ i₀} => s i) (fun j : {j // j ≠ j₀} => s' j))
+    (hφ : ∀ i ≠ i₀, ∀ x ∈ segment 𝕜 (s i) (t i), φ x ≤ c ∧ (φ x = c → x = p ∨ x = q))
+    (hφ' : ∀ j ≠ j₀, ∀ x ∈ segment 𝕜 (s' j) (t' j), c ≤ φ x ∧ (φ x = c → x = p ∨ x = q)) :
+    EdgeSystem 𝕜 (Sum.elim (fun i : {i // i ≠ i₀} => s i) (fun j : {j // j ≠ j₀} => s' j))
       (Sum.elim (fun i : {i // i ≠ i₀} => t i) (fun j : {j // j ≠ j₀} => t' j)) := by
-  have h01 : (0 : ℝ) ∈ Ico (0 : ℝ) 1 := ⟨le_rfl, one_pos⟩
-  have seg : ∀ (a b : E) {u : ℝ}, u ∈ Ico (0 : ℝ) 1 → (1 - u) • a + u • b ∈ segment ℝ a b :=
+  have h01 : (0 : 𝕜) ∈ Ico (0 : 𝕜) 1 := ⟨le_rfl, one_pos⟩
+  have seg : ∀ (a b : E) {u : 𝕜}, u ∈ Ico (0 : 𝕜) 1 → (1 - u) • a + u • b ∈ segment 𝕜 a b :=
     fun a b u hu => ⟨1 - u, u, by linarith [hu.2], hu.1, by ring, rfl⟩
-  have hpq : p ≠ q := by
-    intro e
-    have := (h.inj i₀ i₀ 0 (1 / 2) h01 (by constructor <;> norm_num)
-      (by rw [hi.1, hi.2, e]; module)).2
-    norm_num at this
+  have hpq : p ≠ q := fun e => h.ne i₀ (by rw [hi.1, hi.2, e])
   -- no point is on a half-open edge of both sides
-  have cross : ∀ (i : {i // i ≠ i₀}) (j : {j // j ≠ j₀}) (u u' : ℝ), u ∈ Ico (0 : ℝ) 1 →
-      u' ∈ Ico (0 : ℝ) 1 → (1 - u) • s i + u • t i ≠ (1 - u') • s' j + u' • t' j := by
+  have cross : ∀ (i : {i // i ≠ i₀}) (j : {j // j ≠ j₀}) (u u' : 𝕜), u ∈ Ico (0 : 𝕜) 1 →
+      u' ∈ Ico (0 : 𝕜) 1 → (1 - u) • s i + u • t i ≠ (1 - u') • s' j + u' • t' j := by
     rintro ⟨i, hii⟩ ⟨j, hjj⟩ u u' hu hu' he
     have h1 := hφ i hii _ (seg _ _ hu)
     have h2 := hφ' j hjj _ (seg _ _ hu')
