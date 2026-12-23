@@ -140,9 +140,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 import mpmath as mp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
 TOL = mp.mpf(10) ** -40
 
 
