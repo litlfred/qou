@@ -7,7 +7,7 @@
 
 **Where hypothesis (S) holds**
 
-In characteristic $0$, $H_n(q)$ is semisimple exactly when $[k]_q \neq 0$ for all $k \in \{2, 3, \ldots, n\}$ \cite{dipper-james1987}, where $[k]_q := (q^k - q^{-k}) / (q - q^{-1})$ is the symmetric quantum integer. The values of $q$ where (S) fails are therefore
+In characteristic $0$, $H_n(q)$ is semisimple exactly when $[k]_q \neq 0$ for all $k \in \{2, 3, \ldots, n\}$, by the [semisimplicity criterion](#prop:hecke-semisimple-criterion), where $[k]_q := (q^k - q^{-k}) / (q - q^{-1})$ is the symmetric quantum integer. The values of $q$ where (S) fails are therefore
 
 $$
   \bigl\{\, q \in \overline{\mathbb{Q}}^\times \,:\,

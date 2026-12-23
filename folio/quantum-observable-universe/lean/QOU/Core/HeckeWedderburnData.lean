@@ -66,10 +66,10 @@ def opS (i : {i : ℕ // i + 1 < n + 1}) (f : W (K := K) μ n) : W (K := K) μ n
     (⟨i.1, by have := i.2; omega⟩ : Fin n).succ f
 
 theorem opS_add (i : {i : ℕ // i + 1 < n + 1}) (f f' : W (K := K) μ n) :
-    opS D μ n i (f + f') = opS D μ n i f + opS D μ n i f' := gen_add D _ _ f f'
+    opS D μ n i (f + f') = opS D μ n i f + opS D μ n i f' := gen_add D.toSeminormalScalars _ _ f f'
 
 theorem opS_smul (i : {i : ℕ // i + 1 < n + 1}) (c : K) (f : W (K := K) μ n) :
-    opS D μ n i (c • f) = c • opS D μ n i f := gen_smul D _ _ c f
+    opS D μ n i (c • f) = c • opS D μ n i f := gen_smul D.toSeminormalScalars _ _ c f
 
 /-- Each defining relation of `H_{n+1}(q)` holds for Hoefsmit's operators on every vector. -/
 theorem opS_rel (a b : FreeAlgebra K {i : ℕ // i + 1 < n + 1})

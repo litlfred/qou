@@ -226,6 +226,8 @@ export default chapter({
         "q-casimir-normalisation",
         "hoefsmit-seminormal-form",
         "hoefsmit-seminormal-form-proof",
+        "hecke-semisimple-criterion",
+        "hecke-semisimple-criterion-proof",
         "murphy-basis",
         "murphy-basis-proof",
         "hoefsmit-ew-cell-content",

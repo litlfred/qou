@@ -18,8 +18,8 @@ export default proposition({
   // rem:vc-as-depth-2-instance dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
-  uses: [],
-  cites: ["dipper-james1987"],
+  uses: ["prop:hecke-semisimple-criterion"],
+  cites: [],
   tags: [
     "baer-star",
     "hecke-algebra",
