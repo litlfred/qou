@@ -599,7 +599,10 @@ import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.DeckInvolution
 import MathlibExt.DomainWallZeroMode
 import MathlibExt.BarParityCoupling
+import MathlibExt.ChartCell
 import MathlibExt.ChartCellGood
+import MathlibExt.DimensionZero
+import MathlibExt.CoefficientChange
 import MathlibExt.CompactVanishing
 import MathlibExt.HiggsZOrdering
 import MathlibExt.QuantumTorus
@@ -909,11 +912,13 @@ import MathlibExt.LocalClassExtension
 import MathlibExt.LocalMayerVietoris
 import MathlibExt.LocalSections
 import MathlibExt.LocalSmallChains
+import MathlibExt.Orientability
 import MathlibExt.PairPartitionWeight
 import MathlibExt.PairPatternWords
 import MathlibExt.QCommutationWord
 import MathlibExt.QPairWord
 import MathlibExt.RelativeCycleLift
+import MathlibExt.RelativeCycles
 import MathlibExt.RelativeMayerVietoris
 import MathlibExt.SymplecticLefschetz
 import MathlibExt.Tetrahedron.KunibaOkadoTriad
@@ -5781,7 +5786,7 @@ import QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification.IsChernCl
 import QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification.IsChernClassOneIff
 import QOU.Transcendental.MathlibExt.CechRealContraction
 import QOU.Transcendental.MathlibExt.CechCircleClassesH2.ExistsUniqueIsChernClass
-import QOU.Transcendental.MathlibExt.ChartCell
+import QOU.Transcendental.MathlibExt.ChartCellEquiv
 import QOU.Transcendental.MathlibExt.ChartCellCover
 import QOU.Transcendental.MathlibExt.ChartCellNhds
 import QOU.Transcendental.LiftingDescent.SmoothGluing
@@ -7313,7 +7318,9 @@ import QOU.Transcendental.MathlibExt.HermitianSquares
 import QOU.Transcendental.MathlibExt.ConeCohomology
 import QOU.Transcendental.MathlibExt.UnitaryInvariantForms
 import QOU.Transcendental.MathlibExt.DiscreteLinearGroup
+import QOU.Transcendental.MathlibExt.EuclideanCharts
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology
+import QOU.Transcendental.MathlibExt.SimplexConstant
 import QOU.Transcendental.MathlibExt.SimplexImageClosed
 import QOU.Transcendental.MathlibExt.SingularLebesgueLocal
 import QOU.Transcendental.MathlibExt.StarConvexRadial

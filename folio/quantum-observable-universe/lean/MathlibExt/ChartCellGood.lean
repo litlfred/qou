@@ -1,6 +1,7 @@
 import MathlibExt.LocalClassExtension
 import MathlibExt.SubspaceExcision
 import QOU.Transcendental.MathlibExt.ChartCellCover
+import QOU.Transcendental.MathlibExt.ChartCellEquiv
 
 /-!
 # Cells in a chart are good
@@ -11,7 +12,7 @@ point `x ∈ C`, the restriction `H_i(X, X ∖ C) → H_i(X, X ∖ x)` is an iso
 (`isIso_restrict_cell`), so `C` is good (`good_cell`).
 
 **Why.** A convex set is star-convex about each of its points, so `U ∖ C → U ∖ {x}` is a homotopy
-equivalence (`MathlibExt.ChartCell.cellEquiv`), and `MathlibExt.SubspaceExcision.isIso_restrictHS`
+equivalence (`MathlibExt.ChartCellEquiv.cellEquiv`), and `MathlibExt.SubspaceExcision.isIso_restrictHS`
 applies. The local homology at `x` vanishes away from degree `n + 1`.
 -/
 
@@ -23,10 +24,23 @@ namespace MathlibExt.ChartCellGood
 
 open Set CategoryTheory CategoryTheory.Limits Module MathlibExt.SingularNaturality
   MathlibExt.LocalHomology MathlibExt.ManifoldLocalHomology MathlibExt.CompactVanishing
-  MathlibExt.ChartCell MathlibExt.ChartCellNhds
+  MathlibExt.ChartCell MathlibExt.ChartCellNhds MathlibExt.ChartCellEquiv
 
 variable (k : Type) [CommRing k] {X : Type} [TopologicalSpace X] [T2Space X] {U : Set X}
   {E : Type} [NormedAddCommGroup E]
+
+omit [T2Space X] in
+theorem chartCells_subset [NormedSpace ℝ E] (h : U ≃ₜ E) (C : Set X) (hC : C ∈ chartCells h) : C ⊆ U := by
+  obtain ⟨S, -, -, rfl⟩ := hC
+  exact cell_subset h S
+
+omit [T2Space X] in
+theorem cellEquiv_apply [NormedSpace ℝ E] (h : U ≃ₜ E) {S : Set E} {x : X} (hx : x ∈ U) {R : ℝ} (hR : 0 < R)
+    (hS : StarConvex ℝ (h ⟨x, hx⟩) S) (hxS : h ⟨x, hx⟩ ∈ S)
+    (hb : S ⊆ Metric.ball (h ⟨x, hx⟩) R) (y : ↥(U ∩ (cell h S)ᶜ)) :
+    ((cellEquiv h hx hR hS hxS hb).toFun y : X) = y := by
+  change ((h.symm (h ⟨y, y.2.1⟩) : U) : X) = y
+  rw [h.symm_apply_apply]
 
 theorem isClosed_cell [NormedSpace ℝ E] (h : U ≃ₜ E) : ∀ C ∈ chartCells h, IsClosed C := by
   rintro _ ⟨S, -, hS, rfl⟩
