@@ -1,8 +1,10 @@
 import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.LHopital
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Convex.StrictConvexBetween
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Convex
@@ -12,6 +14,7 @@ import Mathlib.Geometry.Euclidean.Inversion.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.NormCoeEqMin
 import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcMem
@@ -35,7 +38,7 @@ import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveContinuousArcLeng
 
 Archimedean step: T3 `exists_bound`
 
--- Ref: [freedman1994] §2, Theorem 2.1
+-- Ref: [freedman1994] §2, Theorem 2.1 and Corollary 2.2
 -/
 
 open Filter Set Topology MeasureTheory

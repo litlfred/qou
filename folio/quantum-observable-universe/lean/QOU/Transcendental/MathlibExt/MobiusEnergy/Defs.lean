@@ -1,8 +1,10 @@
 import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.LHopital
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Convex.StrictConvexBetween
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Convex
@@ -12,6 +14,7 @@ import Mathlib.Geometry.Euclidean.Inversion.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Measure.OpenPos
 
 /-!
 # The Möbius energy of a closed curve
@@ -20,18 +23,26 @@ M. H. Freedman, Z.-X. He and Z. Wang, *Möbius energy of knots and unknots*, Ann
 energy of a closed regular curve `γ` of length `ℓ` is the double integral of
 `(1/|γ(s)-γ(t)|² - 1/D(s,t)²) |γ'(s)| |γ'(t)|`, with `D` the distance along the curve.
 
-It is invariant under Möbius maps (`energy_comp_mobius`). The proof has no cutoff. A Möbius map multiplies
-`|γ(s)-γ(t)|²` by `r(s) r(t)` and the speed by `r`, so it leaves the first term alone. For fixed `t` the second term has
-a primitive in `s`, so the two subtracted terms differ after one integration by `4|η'(t)|/ℓ(η) - 4|γ'(t)|/ℓ(γ)`
-(`Arc.integral_sub`). That integrates to `4 - 4 = 0`.
+* `energy_comp_mobius`: it is invariant under Möbius maps defined on the curve.
+* `openEnergy_comp_inversion`: a Möbius map that sends a point of the curve to infinity lowers it by `4`.
+* `IsClosedCurve.energy_eq`: the cosine formula of Doyle and Schramm, `4` plus the integral of a nonnegative density.
+* `IsClosedCurve.four_le_energy`, `IsClosedCurve.energy_eq_four_iff`: it is at least `4`, with equality exactly for round
+  circles. A knot type has no value `4` of its own: an ellipse is unknotted and has energy above `4`.
 
-The curves are of class `C²` in any real inner product space; the integrand is then bounded
+The proofs have no cutoff. A Möbius map multiplies `|γ(s)-γ(t)|²` by `r(s) r(t)` and the speed by `r`, so it leaves the
+first term alone. For fixed `t` the subtracted term has a primitive in `s`; its pole at `s = t` is `1/(s-t)` up to a
+constant, for every curve, so poles cancel and only the values `±2|γ'(t)|/ℓ` halfway round are left
+(`Arc.integral_sub`). The cosine formula compares the same primitive with the inversion of the curve centred at `γ(t)`,
+`view γ t`, projected on the tangent.
+
+The source has rectifiable curves in `ℝ³`. Here the curves are of class `C²`, in any real inner product space; the integrand is then bounded
 (`IsClosedCurve.exists_bound`) and the energy finite (`IsClosedCurve.integrable_integrand`).
 
 -- Ref: [freedman1994] §2, Theorem 2.1
 -/
 
 open Filter Set Topology MeasureTheory
+open scoped RealInnerProductSpace
 
 namespace MobiusEnergy
 
@@ -68,7 +79,7 @@ noncomputable def integrand (p : ℝ) (γ : ℝ → E) (t s : ℝ) : ℝ :=
 /-- The **Möbius energy** of a closed curve. -/
 noncomputable def energy (p : ℝ) (γ : ℝ → E) : ℝ := ∫ t in (0)..p, ∫ s in (0)..p, integrand p γ t s
 
-/-- Two curves over the same parameter whose chords satisfy `|γ'(s) - γ'(t)|² = r(s) r(t) |γ(s) - γ(t)|²`. This is
+/-- Two curves over the same parameter whose chords satisfy `|η(s) - η(t)|² = r(s) r(t) |γ(s) - γ(t)|²`. This is
 what a Möbius transformation does to a curve that avoids its pole. -/
 structure ChordRelated (γ : ℝ → E) (η : ℝ → F) (r : ℝ → ℝ) : Prop where
   pos : ∀ t, 0 < r t
@@ -81,5 +92,44 @@ inductive IsMobius : (E → E) → Set E → Prop
       IsMobius T univ
   | inversion (c : E) {R : ℝ} (hR : R ≠ 0) : IsMobius (EuclideanGeometry.inversion c R) {c}ᶜ
   | comp {T T' : E → E} {U U' : Set E} : IsMobius T U → IsMobius T' U' → IsMobius (T' ∘ T) (U ∩ T ⁻¹' U')
+
+/-- The curve seen from its point `γ t`: `(γ s - γ t) / |γ s - γ t|²`, the inversion centred at `γ t`. -/
+noncomputable def view (γ : ℝ → E) (t s : ℝ) : E := (‖γ s - γ t‖ ^ 2)⁻¹ • (γ s - γ t)
+
+/-- The integrand of the cosine formula: `(|γ'(s)| |γ'(t)| + ⟨γ'(s), γ'(t)⟩ - 2 ⟨γ'(s), u⟩ ⟨γ'(t), u⟩) / |γ(s)-γ(t)|²`, with
+`u` the unit vector along the chord. It is `(1 - cos α) |γ'(s)| |γ'(t)| / |γ(s)-γ(t)|²`, for `α` the angle at which the
+circle through `γ s` tangent to the curve at `γ t` meets the curve. -/
+noncomputable def defect (γ : ℝ → E) (t s : ℝ) : ℝ :=
+  (‖deriv γ s‖ * ‖deriv γ t‖ + ⟪deriv γ s, deriv γ t⟫) / ‖γ s - γ t‖ ^ 2
+    - 2 * ⟪deriv γ s, γ s - γ t⟫ * ⟪deriv γ t, γ s - γ t⟫ / ‖γ s - γ t‖ ^ 4
+
+/-- The circle with centre `c` and radius `ρ` in the plane through `c` spanned by the orthonormal vectors `e`, `f`. -/
+def circle (c e f : E) (ρ : ℝ) : Set E := {z | ∃ x y : ℝ, x ^ 2 + y ^ 2 = ρ ^ 2 ∧ z = c + (x • e + y • f)}
+
+/-- A round circle. -/
+def IsRoundCircle (C : Set E) : Prop :=
+  ∃ (c e f : E) (ρ : ℝ), 0 < ρ ∧ ‖e‖ = 1 ∧ ‖f‖ = 1 ∧ ⟪e, f⟫ = 0 ∧ C = circle c e f ρ
+
+/-- The Möbius energy of a curve given on an open interval, with infinite length at both ends: the distance along the
+curve is now the distance on the line. -/
+noncomputable def openIntegrand (η : ℝ → F) (x s : ℝ) : ℝ :=
+  (1 / ‖η s - η x‖ ^ 2 - 1 / (∫ u in x..s, ‖deriv η u‖) ^ 2) * (‖deriv η s‖ * ‖deriv η x‖)
+
+noncomputable def openEnergy (η : ℝ → F) (a b : ℝ) : ℝ := ∫ x in a..b, ∫ s in a..b, openIntegrand η x s
+
+/-- A regular curve of class `C²` on `(a, b)` that leaves every ball at both ends. -/
+structure IsOpenCurve (η : ℝ → F) (a b : ℝ) : Prop where
+  lt : a < b
+  smooth : ContDiffOn ℝ 2 η (Ioo a b)
+  regular : ∀ s ∈ Ioo a b, deriv η s ≠ 0
+  left : Tendsto (fun s => ‖η s‖) (𝓝[>] a) atTop
+  right : Tendsto (fun s => ‖η s‖) (𝓝[<] b) atTop
+
+/-- On the parameters `(t, t + p)`, the chords of `η` are those of `γ` times a factor of each end point. This is what a
+Möbius map does to a closed curve when it sends the point `γ t` to infinity. -/
+structure ChordRelatedOn (γ : ℝ → E) (η : ℝ → F) (r : ℝ → ℝ) (U : Set ℝ) : Prop where
+  pos : ∀ s ∈ U, 0 < r s
+  cont : ContinuousOn r U
+  chord : ∀ s ∈ U, ∀ x ∈ U, ‖η s - η x‖ ^ 2 = r s * r x * ‖γ s - γ x‖ ^ 2
 
 end MobiusEnergy

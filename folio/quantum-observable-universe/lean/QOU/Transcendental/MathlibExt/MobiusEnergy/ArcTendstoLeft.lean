@@ -1,8 +1,10 @@
 import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.LHopital
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Convex.StrictConvexBetween
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Convex
@@ -12,6 +14,7 @@ import Mathlib.Geometry.Euclidean.Inversion.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.TendstoInvPrimitive
 import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcStrictMono
@@ -22,7 +25,7 @@ import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcLengthPos
 
 Archimedean step: T3 `tendsto_left`
 
--- Ref: [freedman1994] §2, Theorem 2.1
+-- Ref: [freedman1994] §2, Theorem 2.1 and Corollary 2.2
 -/
 
 open Filter Set Topology MeasureTheory
@@ -36,7 +39,7 @@ include h
 
 theorem tendsto_left (t : ℝ) : Tendsto (fun s => v t * prim ℓ (S s - S t) + 1 / (s - (t + p))) (𝓝[<] (t + p))
     (𝓝 (deriv v t / 2 / v t - 2 * v t / ℓ)) := by
-  have h1 := (tendsto_inv_primitive h.hasDeriv (h.diff t).hasDerivAt (h.speed t)).mono_left
+  have h1 := (tendsto_inv_primitive (.of_forall h.hasDeriv) (h.diff t).hasDerivAt (h.speed t)).mono_left
     (nhdsWithin_mono t fun x (hx : x < t) => hx.ne)
   have ht : Tendsto (fun s => s - p) (𝓝[<] (t + p)) (𝓝[<] t) := by
     refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
