@@ -1712,14 +1712,16 @@ import QOU.Core.TrigStep
 import QOU.Core.TwistFillingNZAlgebra
 import QOU.Core.TwistFillingQuadratic
 import QOU.Core.TwoBlockUnits
+import QOU.Core.TwoBridgeArcEquations
 import QOU.Core.TwoBridgeCorners
 import QOU.Core.TwoBridgeDiagram
 import QOU.Core.TwoBridgeEdgeClasses
 import QOU.Core.TwoBridgeEdgeCount
 import QOU.Core.TwoBridgeEdgeGlue
 import QOU.Core.TwoBridgeEdges
-import QOU.Core.TwoBridgeSegments
 import QOU.Core.TwoBridgeGluingEquations
+import QOU.Core.TwoBridgeSegmentVariables
+import QOU.Core.TwoBridgeSegments
 import QOU.Core.TwoBridgeTable
 import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TwoRoutesProtonMassAlgebra
