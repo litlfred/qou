@@ -2189,6 +2189,10 @@ import QOU.Transcendental.SimplexGluing.TriangleCharts
 import QOU.Transcendental.SimplexGluing.EndTiling
 import QOU.Transcendental.SimplexGluing.ConeChart
 import QOU.Transcendental.SimplexGluing.ConeExtension
+import QOU.Transcendental.SimplexGluing.AlexanderIsotopy
+import QOU.Transcendental.SimplexGluing.ChartIsotopy
+import QOU.Transcendental.SimplexGluing.IsotopicMaps
+import QOU.Transcendental.SimplexGluing.FoldedIsotopy
 import QOU.Transcendental.SimplexGluing.CylinderChart
 import QOU.Transcendental.SimplexGluing.EndFold
 import QOU.Transcendental.SimplexGluing.EndRects
