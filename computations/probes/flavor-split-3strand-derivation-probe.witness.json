@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:53.147502+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 358,
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T21:35:26.728508+00:00",
+  "commitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+  "durationMs": 1631,
   "computation": "flavor-split-3strand-derivation-probe",
   "scriptFile": "flavor_split_3strand_derivation_probe.py",
-  "scriptHash": "a55cb22eb4be",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "1ea20cfda249",
+  "scriptCommitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -15,15 +15,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -32,7 +29,7 @@
     "reproduce": "python3 -u computations/probes/flavor_split_3strand_derivation_probe.py"
   },
   "description": "3-strand categorical correction to the p-n flavor split. Tests whether genuine H_3 / 3-strand Markov-trace objects (spectator strand braiding with the u↔d swap pair) reproduce the CODATA correction C_true = (Δm_pn/M_N)_CODATA/leading ≈ 1.0012784 that the 2-strand leading object (ℏ_q²·h_q·[2]_q/3) misses. Evaluated at BOTH proton- and muon-anchored q₀ (anti-flip-flop guard). NOT production-wired; honest negative/positive report, no fit to C_true−1. See docs/audits/2026-06-29-color-weighting-coverage-and-flavor-split-closed-form.md.",
-  "timestamp": "2026-12-16T07:30:53.117168+00:00",
+  "timestamp": "2026-12-22T21:35:26.666083+00:00",
   "C_DATA_Dm_over_MN": "0.00137747009757",
   "anchors": [
     {
@@ -348,8 +345,8 @@
     "summary": "The 3-strand SELF-INTERACTION candidate C = 1 + leading (equivalently leading/(1−leading), or [2]_q → [2]_q·(1+leading)) lands at ~0.0097% vs CODATA — a ~13× improvement over leading-only (0.128%) and a ~3× improvement over the posited production (1+ℏ_q³) (0.0305%). It is parameter-free (the correction scale IS the derived leading split, not a posited ℏ_q-power) and anchor-stable to ~12 digits (proton vs muon q₀). HOWEVER it is a NEAR-MATCH, not an exact closure: the exact factor is (C_true−1)/leading ≈ 0.929, not 1.000, so C=1+leading OVER-supplies the correction by ~7.6%. Per AGENTS.md §refuted/§open this is a scope-(a) numerical result: the second-order/self-interaction STRUCTURE is strongly indicated, but the exact 0.929 coefficient is NOT closed and must not be fit. Raw H_3 trace-ratio objects (spectator commutator, bracketed-swap, sym/mixed) give O(10–70%) corrections — far too large — confirming the correction is a DIFFERENCE/self-energy structure, not a raw trace ratio.",
     "best_candidate": "C8: 1+leading (3-strand self-interaction)",
     "best_err_vs_codata_pct": 0.00972,
-    "leading_only_err_pct": 0.12767,
-    "posited_production_err_pct": 0.03053,
+    "leading_only_err_pct": 0.12772,
+    "posited_production_err_pct": 0.03057,
     "exact_factor_C_true_minus_1_over_leading": "0.9292",
     "anchor_stable": true,
     "is_exact_closure": false,
