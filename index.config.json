@@ -77,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "2a48a9ce590dce9157b112ca316305d28f0eff51",
+          "ref": "71db940441b643351da4e45dfb53f7aae1b234a9",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -102,8 +102,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-22",
-              "ref": "2a48a9ce590dce9157b112ca316305d28f0eff51",
-              "evidence": "litlfred 2026-12-22 21:24Z in the QOU project thread \"Catch unresolved value tokens in rendering\" tapped \"Yes, merge both and re-pin\" on the decision card \"Merge sci PRs 328 and 332, then re-pin qou's sci?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgDb6Nsxfjc3VH7GHGAdGWvk): merge litlfred/folio-assistant-sci#328 (literature-formalisation-verdict/v1) and #332 (staged-conjecture-log/v1), then re-pin qou's folio-assistant-sci to them."
+              "ref": "71db940441b643351da4e45dfb53f7aae1b234a9",
+              "evidence": "litlfred tapped \"Yes, merge, re-pin, switch\" at 2026-12-22 23:07Z on the decision card \"Merge sci PR 336, then re-pin qou and retire its fork?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgKfa3zerazjgvGeM19cG2mb), and \"Yes, regenerate it\" at 23:05Z on \"Regenerate the paper's index of definitions to fix 61 broken links?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgAReqSFay3H54pBChUE2K1w), in the QOU project thread \"Catch unresolved value tokens in rendering\": merge litlfred/folio-assistant-sci#336 (refresh-authors-note) and #338 (generate-index --out/--headings) and re-pin qou's folio-assistant-sci to them (beans qou-aq9i, qou-bb2z)."
             }
           }
         }
