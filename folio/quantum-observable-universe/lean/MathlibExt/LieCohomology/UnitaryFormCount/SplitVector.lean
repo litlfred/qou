@@ -1,65 +1,91 @@
-import Mathlib.LinearAlgebra.Trace
 import MathlibExt.LieCohomology.BasicForms
+import MathlibExt.LieCohomology.EndTraceFrame
 import MathlibExt.LieCohomology.UnitaryFormCount.HasCount
 
 /-!
 # The scalars and the trace
 
-The real part of the trace, divided by its value at `1`, is a linear form on the self-adjoint
-elements of `∏ End(V i)`. It is invariant under the unitary groups, and it is `1` at `1`. So the
-self-adjoint elements are the sum of the real scalars and the elements of trace zero.
-The overview is in `MathlibExt.LieCohomology.UnitaryFormCount`.
+Let `A ≃ ∏ End(V i)` be as in `MathlibExt.LieCohomology.UnitaryFormCount`. The sum of the real parts of the
+traces (`placesTraceForm`) takes the same value on `x y` and `y x`, and its value at `1` is the sum `d` of
+the ranks of the `V i` (`placesTraceForm_one`).
+
+If a trace of a star algebra has a unit as its value at `1`, the self-adjoint elements are the sum of the
+scalars and the elements of trace zero (`isSplitVector_one`).
 -/
 
 set_option autoImplicit false
 
 namespace LieCohomology
 
+open Finset
+
 universe u
 
-variable {ι : Type} [Fintype ι] (𝕜 : ι → Type*) [∀ i, RCLike (𝕜 i)] (V : ι → Type u)
-variable [∀ i, NormedAddCommGroup (V i)] [∀ i, InnerProductSpace (𝕜 i) (V i)]
-variable [∀ i, FiniteDimensional (𝕜 i) (V i)] [∀ i, Module ℝ (V i)]
-variable [∀ i, IsScalarTower ℝ (𝕜 i) (V i)]
-variable {A : Type u} [Ring A] [StarRing A] [Algebra ℝ A] [StarModule ℝ A]
-variable (e : A ≃⋆ₐ[ℝ] ∀ i, Module.End (𝕜 i) (V i))
+section Trace
 
-/-- The sum of the real parts of the traces. -/
-noncomputable def reTraceSum : (∀ i, Module.End (𝕜 i) (V i)) →ₗ[ℝ] ℝ :=
-  ∑ i, (RCLike.reLm ∘ₗ (LinearMap.trace (𝕜 i) (V i)).restrictScalars ℝ) ∘ₗ LinearMap.proj i
+variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] {S : ι → Type*} [∀ i, CommRing (S i)]
+variable [∀ i, StarRing (S i)] [∀ i, Algebra R (S i)] {V : ι → Type*} [∀ i, AddCommGroup (V i)]
+variable [∀ i, Module (S i) (V i)] [∀ i, Module R (V i)] [∀ i, IsScalarTower R (S i) (V i)]
+variable [∀ i, StarRing (Module.End (S i) (V i))] {A : Type*} [Ring A] [StarRing A] [Algebra R A]
+variable (re : ∀ i, S i →ₗ[R] R) (e : A ≃⋆ₐ[R] ∀ i, Module.End (S i) (V i))
 
-variable (A) in
+/-- The sum of the real parts of the traces over the places. -/
+noncomputable def placesTraceForm : A →ₗ[R] R :=
+  (∑ i, reTrace (V i) (re i) ∘ₗ LinearMap.proj i) ∘ₗ
+    { toFun := e, map_add' := map_add e, map_smul' := map_smul e }
+
+omit [∀ i, StarRing (S i)] in
+theorem placesTraceForm_apply (x : A) :
+    placesTraceForm re e x = ∑ i, re i (LinearMap.trace (S i) (V i) (e x i)) := by
+  rw [placesTraceForm, LinearMap.comp_apply, LinearMap.sum_apply]
+  rfl
+
+omit [∀ i, StarRing (S i)] in
+theorem placesTraceForm_mul_comm (x y : A) :
+    placesTraceForm re e (x * y) = placesTraceForm re e (y * x) := by
+  rw [placesTraceForm_apply, placesTraceForm_apply, map_mul, map_mul]
+  exact sum_congr rfl fun i _ => congrArg (re i) (LinearMap.trace_mul_comm (S i) (e x i) (e y i))
+
+variable {re} {κ : ι → Type*} [∀ i, Fintype (κ i)] (b : ∀ i, Module.Basis (κ i) (S i) (V i))
+variable (hS : ∀ i, IsPlace (re i))
+include b hS
+
+omit [Fintype ι] [∀ i, StarRing (Module.End (S i) (V i))] [∀ i, Module R (V i)]
+  [∀ i, IsScalarTower R (S i) (V i)] in
+/-- The real part of the trace of the identity is the rank. -/
+theorem re_trace_one (i : ι) : re i (LinearMap.trace (S i) (V i) 1) = (Fintype.card (κ i) : R) := by
+  have : DecidableEq (κ i) := (Fintype.equivFin (κ i)).decidableEq
+  rw [LinearMap.trace_eq_matrix_trace (S i) (b i), LinearMap.toMatrix_one, Matrix.trace_one,
+    ← map_natCast (algebraMap R (S i)), (hS i).re_algebraMap]
+
+theorem placesTraceForm_one : placesTraceForm re e 1 = ((∑ i, Fintype.card (κ i) : ℕ) : R) := by
+  rw [placesTraceForm_apply, map_one, Nat.cast_sum]
+  exact sum_congr rfl fun i _ => re_trace_one b hS i
+
+end Trace
+
+variable {R : Type*} [CommRing R] [StarRing R] [TrivialStar R]
+
 /-- The self-adjoint element `1`. -/
-def hermOne : selfAdjoint.submodule ℝ A := ⟨1, star_one A⟩
+def hermOne (R A : Type*) [CommRing R] [StarRing R] [TrivialStar R] [Ring A] [StarRing A] [Algebra R A]
+    [StarModule R A] : selfAdjoint.submodule R A := ⟨1, star_one A⟩
 
-variable {𝕜 V} in
-/-- **The real scalars split off.** -/
-theorem isSplitVector_one [Nonempty ι] (hV : ∀ i, 0 < Module.finrank (𝕜 i) (V i)) :
-    IsSplitVector (commDer ℝ A) (unitarySubst ℝ A) (hermOne A)
-      ((reTraceSum 𝕜 V (e 1))⁻¹ • reTraceSum 𝕜 V ∘ₗ
-        { toFun := e, map_add' := map_add e, map_smul' := map_smul e } ∘ₗ Submodule.subtype _) := by
-  have hc : ∀ X Y : ∀ i, Module.End (𝕜 i) (V i),
-      reTraceSum 𝕜 V (X * Y) = reTraceSum 𝕜 V (Y * X) := fun X Y => by
-    simp only [reTraceSum, LinearMap.sum_apply]
-    exact Finset.sum_congr rfl fun i _ =>
-      congrArg RCLike.re (LinearMap.trace_mul_comm (𝕜 i) (X i) (Y i))
-  have h0 : reTraceSum 𝕜 V (e 1) ≠ 0 := by
-    rw [map_one]
-    simp only [reTraceSum, LinearMap.sum_apply]
-    refine (Finset.sum_pos (fun i _ => ?_) Finset.univ_nonempty).ne'
-    change 0 < RCLike.re (LinearMap.trace (𝕜 i) (V i) 1)
-    rw [LinearMap.trace_one, RCLike.natCast_re]
-    exact Nat.cast_pos.mpr (hV i)
-  refine ⟨inv_mul_cancel₀ h0, ?_, ?_, ?_, ?_⟩
+/-- **The scalars split off** from the self-adjoint elements, if there is a trace whose value at `1` is
+a unit. -/
+theorem isSplitVector_one {A : Type u} [Ring A] [StarRing A] [Algebra R A] [StarModule R A]
+    (τ : A →ₗ[R] R) (hτ : ∀ x y, τ (x * y) = τ (y * x)) {c : R} (hc : c * τ 1 = 1) :
+    IsSplitVector (commDer R A) (unitarySubst R A) (hermOne R A)
+      (c • τ ∘ₗ Submodule.subtype _) := by
+  refine ⟨hc, ?_, ?_, ?_, ?_⟩
   · rintro d ⟨x, -, hd⟩
     exact Subtype.ext ((hd _).trans ((congrArg₂ _ (mul_one x) (one_mul x)).trans (sub_self x)))
   · rintro a ⟨v, -, hv, ha⟩
     exact Subtype.ext ((ha _).trans ((congrArg (· * star v) (mul_one v)).trans hv))
   · rintro d ⟨x, -, hd⟩ y
-    change _ * reTraceSum 𝕜 V (e (d y)) = 0
-    rw [hd, map_sub, map_sub, map_mul e, map_mul e, hc, sub_self, mul_zero]
+    change c * τ (d y) = 0
+    rw [hd, map_sub, hτ, sub_self, mul_zero]
   · rintro a ⟨v, hv, -, ha⟩ y
-    change _ * reTraceSum 𝕜 V (e (a y)) = _ * reTraceSum 𝕜 V (e y)
-    rw [ha, map_mul e, hc, ← map_mul e, ← mul_assoc, hv, one_mul]
+    change c * τ (a y) = c * τ y
+    rw [ha, hτ, ← mul_assoc, hv, one_mul]
 
 end LieCohomology
