@@ -26,7 +26,7 @@ Let `𝔪` be a maximal ideal and `k = R/𝔪`. The hypothesis on `q` passes to 
 not `0` and not a root of unity, so the duality holds over `k`. The operators over `R` reduce to those
 over `k` (`red_rhoGL`, `red_raiseEnd`, `red_lowerEnd`, `red_cartanEnd`).
 
-1. `H` is a product of matrix algebras over `R`, so `End_H(V^{⊗(m+1)})` is the image of a projection of
+1. `H` is a product of the endomorphism algebras of free modules over `R`, so `End_H(V^{⊗(m+1)})` is the image of a projection of
    `End_R(V^{⊗(m+1)})` (`average`). Hence an element of it that is `0` mod `𝔪` is in `𝔪 · End_H`. By the
    duality over `k` every element of `End_H` is a sum of one of `uImage` and one of `𝔪 · End_H`, for
    every `𝔪`. By Nakayama's lemma `End_H = uImage`.
@@ -73,10 +73,6 @@ theorem le_of_forall_maximal {N S : Submodule R M} (hS : S.FG)
 
 end Nakayama
 
-/-- The entries of a matrix unit. -/
-theorem single_entry {R ι : Type*} [CommRing R] [DecidableEq ι] (a b i j : ι) :
-    Matrix.single a b (1 : R) i j = if a = i ∧ b = j then 1 else 0 := rfl
-
 /-! ### Reduction of operators along a ring map -/
 
 section Reduction
@@ -87,30 +83,35 @@ variable {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) {d n m : ℕ}
 noncomputable def red : Module.End R (Tensor R d n) →+* Module.End S (Tensor S d n) :=
   ((endOf S d n).toRingHom.comp φ.mapMatrix).comp (endOf R d n).symm.toRingHom
 
-theorem red_endOf (M : Matrix (Fin n → Fin d) (Fin n → Fin d) R) :
-    red φ (endOf R d n M) = endOf S d n (M.map φ) :=
-  congrArg (fun N => endOf S d n (φ.mapMatrix N)) ((endOf R d n).symm_apply_apply M)
+theorem ext_basis {x y : Module.End R (Tensor R d n)}
+    (h : ∀ a b, x (Pi.single b 1) a = y (Pi.single b 1) a) : x = y :=
+  LinearMap.pi_ext' fun b => LinearMap.ext_ring (funext fun a => h a b)
 
-theorem red_smul (r : R) (x : Module.End R (Tensor R d n)) : red φ (r • x) = φ r • red φ x := by
-  obtain ⟨M, rfl⟩ := (endOf R d n).surjective x
-  rw [← map_smul, red_endOf, red_endOf, ← map_smul]
-  congr 1
-  ext a b
-  exact map_mul φ _ _
+theorem endOf_single (M : (Fin n → Fin d) → (Fin n → Fin d) → R) (a b : Fin n → Fin d) :
+    endOf R d n M (Pi.single b 1) a = M a b := by
+  rw [endOf_apply, sum_eq_single b]
+  · rw [Pi.single_eq_same, mul_one]
+  · intro c _ hc; rw [Pi.single_eq_of_ne hc, mul_zero]
+  · exact fun h => absurd (mem_univ _) h
+
+theorem red_single_apply (x : Module.End R (Tensor R d n)) (a b : Fin n → Fin d) :
+    red φ x (Pi.single b 1) a = φ (x (Pi.single b 1) a) := by
+  refine (endOf_single _ a b).trans (congrArg φ ?_)
+  exact (endOf_single _ a b).symm.trans (congrArg (fun y : Module.End R (Tensor R d n) =>
+    y (Pi.single b 1) a) ((endOf R d n).apply_symm_apply x))
+
+theorem red_endOf (M : (Fin n → Fin d) → (Fin n → Fin d) → R) :
+    red φ (endOf R d n M) = endOf S d n fun a b => φ (M a b) :=
+  ext_basis fun a b => by rw [red_single_apply, endOf_single, endOf_single]
+
+theorem red_smul (r : R) (x : Module.End R (Tensor R d n)) : red φ (r • x) = φ r • red φ x :=
+  ext_basis fun a b => by
+    rw [red_single_apply, LinearMap.smul_apply, LinearMap.smul_apply, Pi.smul_apply, Pi.smul_apply,
+      red_single_apply, smul_eq_mul, smul_eq_mul, map_mul]
 
 theorem red_algebraMap (r : R) :
     red φ (algebraMap R (Module.End R (Tensor R d n)) r) = algebraMap S _ (φ r) := by
   rw [Algebra.algebraMap_eq_smul_one, red_smul, map_one, Algebra.algebraMap_eq_smul_one]
-
-theorem red_single_apply (x : Module.End R (Tensor R d n)) (a b : Fin n → Fin d) :
-    red φ x (Pi.single b 1) a = φ (x (Pi.single b 1) a) := by
-  obtain ⟨M, rfl⟩ := (endOf R d n).surjective x
-  rw [red_endOf, endOf_apply, endOf_apply, sum_eq_single b, sum_eq_single b]
-  · simp
-  · intro c _ hc; rw [Pi.single_eq_of_ne hc, mul_zero]
-  · exact fun h => absurd (mem_univ _) h
-  · intro c _ hc; rw [Pi.single_eq_of_ne hc, mul_zero]
-  · exact fun h => absurd (mem_univ _) h
 
 theorem red_eq_zero_iff {x : Module.End R (Tensor R d n)} :
     red φ x = 0 ↔ ∀ a b, φ (x (Pi.single b 1) a) = 0 := by
@@ -118,23 +119,22 @@ theorem red_eq_zero_iff {x : Module.End R (Tensor R d n)} :
   · intro h a b
     rw [← red_single_apply, h]; rfl
   · intro h
-    refine LinearMap.pi_ext' fun b => LinearMap.ext_ring (funext fun a => ?_)
-    exact (red_single_apply φ x a b).trans (h a b)
+    exact ext_basis fun a b => (red_single_apply φ x a b).trans (h a b)
 
 theorem red_raiseEnd (q qi : R) (i j : Fin d) :
     red φ (raiseEnd q qi n i j) = raiseEnd (φ q) (φ qi) n i j := by
-  rw [raiseEnd, red_endOf, raiseOp_map]; rfl
+  rw [raiseEnd, red_endOf]; exact congrArg (endOf S d n) (raiseOp_map φ q qi i j)
 
 theorem red_lowerEnd (q qi : R) (i j : Fin d) :
     red φ (lowerEnd q qi n i j) = lowerEnd (φ q) (φ qi) n i j := by
-  rw [lowerEnd, red_endOf, lowerOp_map]; rfl
+  rw [lowerEnd, red_endOf]; exact congrArg (endOf S d n) (lowerOp_map φ q qi i j)
 
 theorem red_cartanEnd (c : Fin d → R) : red φ (cartanEnd (n := n) c) = cartanEnd (φ ∘ c) := by
-  rw [← endOf_cartan, red_endOf, cartan_map, endOf_cartan]
+  rw [← endOf_cartan, red_endOf, ← endOf_cartan]; exact congrArg (endOf S d n) (cartan_map φ c)
 
 theorem red_braidEnd (q qi : R) (a : Fin m) :
     red φ (braidEnd (d := d) q qi a) = braidEnd (φ q) (φ qi) a := by
-  rw [braidEnd, red_endOf, strandBraid_map]; rfl
+  rw [braidEnd, red_endOf]; exact congrArg (endOf S d (m + 1)) (strandBraid_map φ q qi a)
 
 theorem map_mul_eq_one {q qi : R} (hqi : q * qi = 1) : φ q * φ qi = 1 := by
   rw [← map_mul, hqi, map_one]
@@ -211,10 +211,13 @@ end Images
 
 section Field
 
-variable {K : Type*} [Field K] {d m : ℕ} [NeZero d] {q qi : K}
+variable {K : Type*} [CommRing K] (hK : IsField K) {d m : ℕ} [NeZero d] {q qi : K}
+
+include hK
 
 theorem uImage_eq_centralizer_field (hqi : q * qi = 1) (hq : GenericUnits q) :
     uImage d q qi m = Subalgebra.centralizer K (Set.range (rhoGL (d := d) q qi hqi m)) := by
+  letI := hK.toField
   obtain rfl : qi = q⁻¹ := (inv_eq_of_mul_eq_one_right hqi).symm
   exact uqImage_eq_centralizer_notRoot (d := d) q (left_ne_zero_of_mul_eq_one hqi)
     (notRootOfUnity_iff_genericUnits.2 hq) m
@@ -222,34 +225,16 @@ theorem uImage_eq_centralizer_field (hqi : q * qi = 1) (hq : GenericUnits q) :
 theorem tabIdem_field_iff (hqi : q * qi = 1) (hq : GenericUnits q) (lam : Nat.Partition (m + 1)) :
     rhoGL (d := d) q qi hqi m (tabIdem q qi m (baseTab m lam)) = 0
       ↔ d < (partitionShape lam).colLen 0 := by
+  letI := hK.toField
   obtain rfl : qi = q⁻¹ := (inv_eq_of_mul_eq_one_right hqi).symm
   have hq0 := left_ne_zero_of_mul_eq_one hqi
   have hq2 := notRootOfUnity_iff_genericUnits.2 hq
   rw [← mult_eq_bot_iff_notRoot (d := d) q hq0 hq2 m lam]
-  have h : (AnyChar.heckeWedderburnF q hq0 hq2 m).symm
-      (Pi.single lam (Matrix.single (baseTab m lam) (baseTab m lam) 1))
-        = tabIdem q q⁻¹ m (baseTab m lam) := by
-    rw [AlgEquiv.symm_apply_eq]
-    refine funext fun mu => LinearMap.toMatrixAlgEquiv'.symm.injective ?_
-    have h1 := congrFun (heckeProductEndOf_tabIdem q q⁻¹ hqi hq m (baseTab m lam)) mu
-    refine Eq.trans ?_ h1.symm
-    by_cases hmu : mu = lam
-    · subst hmu
-      rw [Pi.single_eq_same, Pi.single_eq_same]
-      refine LinearMap.pi_ext' fun S => LinearMap.ext_ring (funext fun T => ?_)
-      change ∑ U, Matrix.single (baseTab m mu) (baseTab m mu) (1 : K) T U * (Pi.single S 1 : Tab mu → K) U
-        = (Pi.single (baseTab m mu) ((Pi.single S 1 : Tab mu → K) (baseTab m mu)) : Tab mu → K) T
-      rw [sum_eq_single S (fun U _ hU => by rw [Pi.single_eq_of_ne hU, mul_zero])
-        fun h => absurd (mem_univ _) h, Pi.single_eq_same, mul_one, single_entry]
-      by_cases h1 : baseTab m mu = S
-      · subst h1
-        by_cases h2 : baseTab m mu = T
-        · subst h2; simp
-        · rw [if_neg fun h => h2 h.1, Pi.single_eq_of_ne (Ne.symm h2)]
-      · rw [if_neg fun h => h1 h.2, Pi.single_eq_of_ne h1, Pi.single_zero, Pi.zero_apply]
-    · rw [Pi.single_eq_of_ne hmu, Pi.single_eq_of_ne hmu, map_zero]
-  rw [← h]
-  exact LinearMap.range_eq_bot.symm
+  have h : AnyChar.heckeWedderburnF q hq0 hq2 m = coords (heckeBlocks q q⁻¹ hqi hq m) :=
+    AlgEquiv.ext fun x => funext fun mu =>
+      (LinearMap.toMatrixAlgEquiv'.apply_symm_apply (heckeProductOf q q⁻¹ hqi hq m x mu)).symm
+  rw [mult, Module.SplitIsotypic.M, h, LinearMap.range_eq_bot]
+  exact Eq.congr_left (U_diag_eq _ _ (heckeBlocks_tabIdem q q⁻¹ hqi hq m (baseTab m lam))).symm
 
 end Field
 
@@ -259,64 +244,37 @@ section Ring
 
 variable {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1) (hq : GenericUnits q) {d m : ℕ}
 
-/-- The blocks of the Hecke algebra, as matrices. -/
-noncomputable def blocks (m : ℕ) : Hecke R q qi m ≃ₐ[R]
-    ∀ lam : Nat.Partition (m + 1), Matrix (Tab lam) (Tab lam) R :=
-  (heckeBlocks q qi hqi hq m).trans (AlgEquiv.piCongrRight fun _ => LinearMap.toMatrixAlgEquiv')
-
-theorem unitA_blocks (lam : Nat.Partition (m + 1)) (T : Tab lam) :
-    unitA (blocks hqi hq m) lam T T = tabIdem q qi m T := by
-  rw [unitA, AlgEquiv.symm_apply_eq]
-  funext mu
-  change _ = LinearMap.toMatrixAlgEquiv' (heckeBlocks q qi hqi hq m (tabIdem q qi m T) mu)
-  rw [heckeBlocks_tabIdem]
-  by_cases hmu : mu = lam
-  · subst hmu
-    rw [Pi.single_eq_same, Pi.single_eq_same]
-    ext S U
-    rw [LinearMap.toMatrixAlgEquiv'_apply, single_entry]
-    change _ = (Pi.single T ((if T = U then (1 : R) else 0)) : Tab mu → R) S
-    by_cases h1 : T = S
-    · subst h1; simp
-    · rw [if_neg fun h => h1 h.1, Pi.single_eq_of_ne (Ne.symm h1)]
-  · rw [Pi.single_eq_of_ne hmu, Pi.single_eq_of_ne hmu, map_zero]
-
 /-- The operator of the idempotent of the chosen tableau of shape `λ`. -/
 noncomputable abbrev corner (d : ℕ) (lam : Nat.Partition (m + 1)) :
     Module.End R (Tensor R d (m + 1)) :=
-  E (blocks hqi hq m) (rhoGL (d := d) q qi hqi m) lam (baseTab m lam) (baseTab m lam)
+  U (heckeBlocks q qi hqi hq m) (rhoGL (d := d) q qi hqi m) lam (baseTab m lam) (baseTab m lam)
 
 theorem corner_eq (lam : Nat.Partition (m + 1)) :
-    corner hqi hq d lam = rhoGL q qi hqi m (tabIdem q qi m (baseTab m lam)) := by
-  rw [corner, E, unitA_blocks]
+    corner hqi hq d lam = rhoGL q qi hqi m (tabIdem q qi m (baseTab m lam)) :=
+  U_diag_eq _ _ (heckeBlocks_tabIdem q qi hqi hq m _)
 
 /-- An operator that reduces to `0` mod `I` is in `I · End`. -/
 theorem mem_smul_top_of_red {I : Ideal R} {x : Module.End R (Tensor R d m)}
     (h : red (Ideal.Quotient.mk I) x = 0) :
     x ∈ I • (⊤ : Submodule R (Module.End R (Tensor R d m))) := by
   rw [red_eq_zero_iff] at h
-  have h1 : x = ∑ a, ∑ b, x (Pi.single b 1) a • endOf R d m (Matrix.single a b 1) := by
-    refine LinearMap.pi_ext' fun c => LinearMap.ext_ring (funext fun e => ?_)
-    change x (Pi.single c 1) e = (∑ a, ∑ b, x (Pi.single b 1) a • endOf R d m (Matrix.single a b 1))
-      (Pi.single c 1) e
-    simp only [LinearMap.sum_apply, Finset.sum_apply, LinearMap.smul_apply, Pi.smul_apply,
-      endOf_apply, single_entry, smul_eq_mul]
-    rw [sum_eq_single e, sum_eq_single c, sum_eq_single c]
+  have h1 : x = ∑ a, ∑ b, x (Pi.single b 1) a • coordUnit R a b := by
+    refine ext_basis fun e c => ?_
+    have h2 : ∀ a b, coordUnit R a b (Pi.single c 1) e = if a = e ∧ b = c then (1 : R) else 0 := by
+      intro a b
+      change (Pi.single a ((Pi.single c 1 : Tensor R d m) b) : Tensor R d m) e = _
+      by_cases h1 : a = e
+      · subst h1
+        rw [Pi.single_eq_same, Pi.single_apply]
+        simp
+      · rw [Pi.single_eq_of_ne (Ne.symm h1), if_neg fun h => h1 h.1]
+    simp only [LinearMap.sum_apply, Finset.sum_apply, LinearMap.smul_apply, Pi.smul_apply, h2,
+      smul_eq_mul, mul_ite, mul_one, mul_zero]
+    rw [sum_eq_single e, sum_eq_single c]
     · simp
-    · intro b _ hb; rw [Pi.single_eq_of_ne hb, mul_zero]
+    · exact fun b _ hb => if_neg fun h => hb h.2
     · exact fun h => absurd (mem_univ _) h
-    · intro b _ hb
-      rw [sum_eq_zero, mul_zero]
-      intro f _
-      by_cases hf : b = f
-      · subst hf; rw [Pi.single_eq_of_ne hb, mul_zero]
-      · rw [if_neg fun h => hf h.2, zero_mul]
-    · exact fun h => absurd (mem_univ _) h
-    · intro a _ ha
-      refine sum_eq_zero fun b _ => ?_
-      rw [sum_eq_zero, mul_zero]
-      intro f _
-      rw [if_neg fun h => ha h.1, zero_mul]
+    · exact fun a _ ha => sum_eq_zero fun b _ => if_neg fun h => ha h.1
     · exact fun h => absurd (mem_univ _) h
   rw [h1]
   exact Submodule.sum_mem _ fun a _ => Submodule.sum_mem _ fun b _ =>
@@ -327,9 +285,9 @@ variable [NeZero d]
 include hq in
 theorem red_corner_iff (I : Ideal R) [hI : I.IsMaximal] (lam : Nat.Partition (m + 1)) :
     red (Ideal.Quotient.mk I) (corner hqi hq d lam) = 0 ↔ d < (partitionShape lam).colLen 0 := by
-  letI := Ideal.Quotient.field I
+  have hK := (Ideal.Quotient.maximal_ideal_iff_isField_quotient I).1 hI
   rw [corner_eq, red_rhoGL, heckeMap_tabIdem _ hqi hq]
-  exact tabIdem_field_iff _ (genericUnits_map _ (isUnit_of_mul_eq_one q qi hqi) hq) lam
+  exact tabIdem_field_iff hK _ (genericUnits_map _ (isUnit_of_mul_eq_one q qi hqi) hq) lam
 
 /-- The idempotents of the shapes with more than `d` rows act by `0`. -/
 theorem corner_eq_zero {lam : Nat.Partition (m + 1)} (h : d < (partitionShape lam).colLen 0) :
@@ -400,8 +358,8 @@ the image of `U_q(gl_d)`. -/
 theorem uImage_eq_centralizer :
     uImage d q qi m = Subalgebra.centralizer R (Set.range (rhoGL (d := d) q qi hqi m)) := by
   refine le_antisymm (uImage_le_centralizer d hqi m) ?_
-  set P := average (blocks hqi hq m) (rhoGL (d := d) q qi hqi m) (baseTab m) with hP
-  have hr := range_average (blocks hqi hq m) (rhoGL (d := d) q qi hqi m) (baseTab m)
+  set P := average (heckeBlocks q qi hqi hq m) (rhoGL (d := d) q qi hqi m) (baseTab m) with hP
+  have hr := range_average (heckeBlocks q qi hqi hq m) (rhoGL (d := d) q qi hqi m) (baseTab m)
   rw [← (Subalgebra.toSubmodule (R := R) (A := Module.End R (Tensor R d (m + 1)))).le_iff_le, ← hr]
   refine le_of_forall_maximal ?_ fun I hI => ?_
   · rw [LinearMap.range_eq_map]
@@ -409,10 +367,10 @@ theorem uImage_eq_centralizer :
   · intro s hs
     have hs' : s ∈ Subalgebra.centralizer R (Set.range (rhoGL (d := d) q qi hqi m)) := by
       rw [hr] at hs; exact hs
-    letI := Ideal.Quotient.field I
+    have hK := (Ideal.Quotient.maximal_ideal_iff_isField_quotient I).1 hI
     have h1 : red (Ideal.Quotient.mk I) s
         ∈ uImage d (Ideal.Quotient.mk I q) (Ideal.Quotient.mk I qi) m := by
-      rw [uImage_eq_centralizer_field (map_mul_eq_one _ hqi)
+      rw [uImage_eq_centralizer_field hK (map_mul_eq_one _ hqi)
         (genericUnits_map _ (isUnit_of_mul_eq_one q qi hqi) hq), Subalgebra.mem_centralizer_iff]
       rintro _ ⟨x, rfl⟩
       refine rhoGL_commute_of _ _ _ m _ (fun a => ?_) x
@@ -435,7 +393,7 @@ theorem range_eq_centralizer :
     (rhoGL (d := d) q qi hqi m).range
       = Subalgebra.centralizer R (uImage d q qi m : Set (Module.End R (Tensor R d (m + 1)))) := by
   rw [uImage_eq_centralizer hqi hq]
-  refine (centralizer_centralizer_range (blocks hqi hq m) _ (baseTab m) fun lam => ?_).symm
+  refine (centralizer_centralizer_range (heckeBlocks q qi hqi hq m) _ (baseTab m) fun lam => ?_).symm
   rcases lt_or_ge d ((partitionShape lam).colLen 0) with h | h
   · exact Or.inl (corner_eq_zero hqi hq h)
   · exact Or.inr (corner_unimodular hqi hq h)
@@ -444,7 +402,7 @@ include hq in
 /-- The image of the Hecke algebra is a free module. -/
 theorem free_range_rhoGL :
     Module.Free R (LinearMap.range (rhoGL (d := d) q qi hqi m).toLinearMap) :=
-  free_range (blocks hqi hq m) _ (baseTab m) (fun lam => (partitionShape lam).colLen 0 ≤ d)
+  free_range (heckeBlocks q qi hqi hq m) _ (baseTab m) (fun lam => (partitionShape lam).colLen 0 ≤ d)
     (fun _ h => corner_eq_zero hqi hq (not_le.1 h)) fun _ h => corner_unimodular hqi hq h
 
 include hq in
@@ -453,7 +411,7 @@ include hq in
 theorem finrank_range_rhoGL [Nontrivial R] :
     Module.finrank R (LinearMap.range (rhoGL (d := d) q qi hqi m).toLinearMap)
       = ∑ lam : RowCapIdx d m, Fintype.card (StandardYoungTableau (partitionShape lam.1)) ^ 2 :=
-  finrank_range (blocks hqi hq m) _ (baseTab m) (fun lam => (partitionShape lam).colLen 0 ≤ d)
+  finrank_range (heckeBlocks q qi hqi hq m) _ (baseTab m) (fun lam => (partitionShape lam).colLen 0 ≤ d)
     (fun _ h => corner_eq_zero hqi hq (not_le.1 h)) fun _ h => corner_unimodular hqi hq h
 
 end Ring

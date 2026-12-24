@@ -110,7 +110,6 @@ theorem sum_sq_of_le {d m : ℕ} (h : m + 1 ≤ d) :
 theorem sum_sq_succ (m : ℕ) :
     ∑ lam : RowCapIdx m m, Fintype.card (StandardYoungTableau (partitionShape lam.1)) ^ 2
       = (m + 1).factorial - 1 := by
-  classical
   let f : Nat.Partition (m + 1) → ℕ := fun lam =>
     Fintype.card (StandardYoungTableau (partitionShape lam)) ^ 2
   let c : Nat.Partition (m + 1) := ⟨Multiset.replicate (m + 1) 1,
