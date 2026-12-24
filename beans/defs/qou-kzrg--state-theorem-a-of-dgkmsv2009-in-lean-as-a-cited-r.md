@@ -8,7 +8,7 @@ priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-24T00:00:56Z
+updated_at: 2026-12-24T01:42:12Z
 parent: qou-5vkl
 ---
 
@@ -60,3 +60,5 @@ T4. The commutator [w', exp(theta f)] = exp(theta F_c') exp(-theta f), so its de
 T5. H1: any homomorphism from pi1 of the complement of disjoint C1 knots to an abelian group is a combination of linking numbers (local potentials near the knots, Cech argument on S3, no transversality). Meridians have linking number 1. Hence mu exists (z is even: hom to Z/2 vanishing on x, y) and is unique.
 T6. Changing X with Y fixed: compare Z with Z0 = x^q y^p, where mu = 0 mod d. The difference E(p,q) = q i + p j mod 2d with i, j defined mod 2; i and j are even by the cyclic symmetry of the characteristic map and the result for the third component. So nu = 2 (mu - mu').
 T7. Chain of links that change one component at a time: rotate L' off L, take embedded C1 curves with prescribed linking numbers (generic perturbation).
+
+2026-12-24: the first half and the indeterminacy of nu are on main (#18539, #18570, merged 00:56Z). The second half is PROVED in full, PR #18633: QOU.TripleLinking.pontryagin_eq_two_milnor, the statement signed by the second reader, now as a theorem with no cited or assumed part (axioms propext, Classical.choice, Quot.sound). Complete this bean when #18633 merges. https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE

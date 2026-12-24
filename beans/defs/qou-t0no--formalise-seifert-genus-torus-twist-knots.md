@@ -10,7 +10,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:40:00Z
-updated_at: 2026-12-23T22:47:38Z
+updated_at: 2026-12-24T01:42:12Z
 parent: qou-pcit
 ---
 
@@ -45,3 +45,5 @@ https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE ; the knot-layer thread,
 #18487 (Lean) merged 2026-12-23 19:07Z. Text branch claude/torus-genus-paper-2026-12-23 waits for the owner's card.
 
 2026-12-23 22:26Z: the owner chose "Open and merge" for the text; PR 18560.
+
+2026-12-24: the paper text on exact genera is merged (#18560, 00:54Z). Left: genus exactly 1 for the twist knot 5_2 (the braid surface gives 2). Taken next by "Clear stalled milestone items, part 1", https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
