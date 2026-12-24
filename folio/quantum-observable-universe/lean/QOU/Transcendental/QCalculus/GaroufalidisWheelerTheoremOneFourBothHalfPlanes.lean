@@ -42,8 +42,7 @@ variable {n : ℕ}
 cut plane is, for `Im τ < 0`, the cocycle of these solutions, for the weights `(0, -1, …, -1)`: the factor `(q; q)³_∞/θ`
 in the constants, of weight one for `|q| < 1`, has weight minus one with these conventions.
 
-The theorem in the source also says that the cocycles of `U` and `V` are equal. For `|q| > 1` that is not part of this
-statement. -/
+The theorem in the source also says that the cocycles of `U` and `V` are equal. `modular_both_solutions` adds that. -/
 theorem modular_both (γ : SL(2, ℤ)) (p : Param n) :
     ∃ S : Finset ℂ, ∃ F : ℂ → ℂ → Fin (n + 1) → Fin (n + 1) → ℂ,
       (∀ z τ, BothLoci γ z p τ → τ ∉ Resonant p → z ∉ latticeTranslates S τ →
