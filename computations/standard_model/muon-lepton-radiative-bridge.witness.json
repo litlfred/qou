@@ -1,0 +1,353 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T23:02:39.473534+00:00",
+  "commitSha": "b93daf36960ab84dc613fe3bed0bfabbf90a83d7",
+  "assertions": [
+    {
+      "name": "Proton-pinned q0 matches qou_substrate.constants.q_at",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
+      "source": "qou_substrate.constants.q_at"
+    },
+    {
+      "name": "Exact rational muon elasticity E_mu = -2/(q0 - 1) matches numerical log-derivative",
+      "computed": "5.55746009806719859029838491018088310362326243285503792548748e-58",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-50",
+      "source": "QOU.StandardModel.MuonLeptonRadiativeBridge.muon_elasticity_cleared"
+    },
+    {
+      "name": "Borromean factorial polynomial [3]_q!/q^3 = 1 + 2p + 2p^2 + p^3 residual",
+      "computed": "7.49068216750751732344935906217388251186403734207069330613945e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.MuonLeptonRadiativeBridge.borromean_qfact_poly_p"
+    },
+    {
+      "name": "Route II linear cross-response -2 dalpha = (q0 - 1) E_alpha dmu relative error vs exact solve",
+      "computed": "0.000000245808907166217085191683024226034866313117373295743048018108",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.00000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.MuonLeptonRadiativeBridge.route_II_cross_response"
+    },
+    {
+      "name": "Route I linear cross-response E_F dalpha = -E_alpha dmu relative error vs exact solve",
+      "computed": "0.000000478312546580017549604424748424681331866138152920384293268189",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.MuonLeptonRadiativeBridge.route_I_shared_carrier_cross_response"
+    },
+    {
+      "name": "Koide first-order perturbation weights sum to zero (scale invariance of 1-loop QED shift)",
+      "computed": "3.83522926976384886960607183983302784607438711914019497274340e-93",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.MuonLeptonRadiativeBridge.koide_perturbation_weights_sum_zero"
+    },
+    {
+      "name": "Pivotal Q_piv(q0) exact h^2 identity & O(h^2) deficit residual",
+      "computed": "1.87267054187687933086233976554347062796600933551767332653486e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.MuonLeptonRadiativeBridge.koide_pivotal_h_sq_identity"
+    },
+    {
+      "name": "Independent 330-bit python-flint ball cross-certification max diff",
+      "computed": "2.79231920967000000000000000000000000000000000000000000000000e-87",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-82",
+      "source": "python-flint 330-bit arb cross-check"
+    },
+    {
+      "name": "All Wave 17 Three-Pin obstruction, two-tier QED gap, and Koide checks passed",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.MuonLeptonRadiativeBridge.wave17_muon_lepton_radiative_bridge_package"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 18,
+  "computation": "muon-lepton-radiative-bridge",
+  "scriptFile": "muon_lepton_radiative_bridge_probe.py",
+  "scriptHash": "bc2906229ab0",
+  "scriptCommitSha": "b93daf36960ab84dc613fe3bed0bfabbf90a83d7",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 60,
+    "guard_digits": 35,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/muon_lepton_radiative_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/muon_lepton_radiative_bridge_probe.py"
+  },
+  "description": "Certified 85-dps proton-pinned witness for Wave 17 Gap #5 Muon-Proton-Alpha Three-Pin Obstruction & Koide Radiative Bridge (zero fitted parameters, selected='none', zero Neumann-Zagier 4_1 cusp cutoff): proves that Route II (every proton-offset counterterm 12 -> 12 - dk, including Type-B at -0.044 sigma on m_mu) breaks Form-C 1/alpha by +79.71 ppb (+520.14 sigma) and Route I (every shared-carrier dressing in both m_mu and m_p at fixed k = 12) breaks Form-C 1/alpha by -539.50 ppb (-3520.51 sigma), isolating Route III (decoupled muon-sector shift at locked q_0) as the unique admissible channel; audits SM QED/EW/QOU radiative scales across the two-tier QED gap (alpha/pi)^3 = 12.53 ppb < 211.21 ppb < 5395.49 ppb = (alpha/pi)^2; and certifies the Koide Q = 2/3 vs Q_piv(q_0) vs 1-loop QED MS-bar running bridge for m_tau/m_e (R2a +0.923 sigma CODATA-22, +0.437 sigma PDG-24), independently cross-certified with 330-bit python-flint ball arithmetic.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "flint_prec_bits": 330,
+    "free_parameters": 0,
+    "selected": "none",
+    "uses_neumann_zagier_cusp_cutoff": false
+  },
+  "data": {
+    "protocol": {
+      "wave": "Wave 17 — Gap #5 Muon-Proton-Alpha Three-Pin Obstruction & Koide Radiative Bridge",
+      "free_parameters": 0,
+      "selected": "none",
+      "neumann_zagier_4_1_cusp_cutoff_used": false,
+      "work_dps": 95,
+      "out_dps": 85,
+      "flint_prec_bits": 330,
+      "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/MuonLeptonRadiativeBridge.lean",
+      "audit_doc": "docs/audits/2026-12-24-wave17-muon-lepton-radiative-bridge.md"
+    },
+    "proton_pin_and_elasticities": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_anchor_agreement_diff": "0.0",
+      "h0_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "F_Bor_q0_85dps": "4.469138735767522529389075130852511127991974097486470320951517180499280070923716380439",
+      "m_p_over_m_e_roundtrip_85dps": "1836.152673426",
+      "E_mu_exact_85dps": "-18.1853589123004907822079407113147651274302927373358045295998106016987145339497252751",
+      "E_mu_fd_identity_residual": "5.55746009807e-58",
+      "E_FBor_q0_85dps": "-2.6752936937350741806745690493601106494937207729504746545321475483399482596817718065",
+      "E_alpha_formC_q0_85dps": "6.833390288734193360544731276352070944662032979644731821294157464792672812823376689735",
+      "E_alpha_tree_q0_85dps": "6.844046446703979097701540051921022399557243098741691244364414983415256901946327080887",
+      "borromean_qfact_poly_residual": "7.49068216751e-96",
+      "borromean_qfact_logderiv_85dps": "-11.72508596361021893906921012289161179982432132055379466739607311869831694865460877867",
+      "ratio_E_alpha_over_abs_E_mu": "0.375763289671",
+      "ratio_E_alpha_over_abs_E_FBor": "2.55425798847"
+    },
+    "three_pin_obstruction_triangle": {
+      "baseline_proton_pin": {
+        "label": "baseline_proton_pin_k12",
+        "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "dq_over_q0_ppb": "0.0",
+        "m_mu_over_m_e_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+        "m_mu_err_ppb": "211.205864459",
+        "m_mu_pull_sigma": "9.49362",
+        "alpha_inv_formC_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+        "alpha_inv_err_ppb": "-0.0241121992394",
+        "alpha_inv_pull_sigma": "-0.157345"
+      },
+      "formC_alpha_pin": {
+        "label": "formC_alpha_pin",
+        "q_85dps": "1.109978582755297461493751419703287494486771237301687824429569333110170471158454672734",
+        "dq_over_q0_ppb": "0.00352858511231",
+        "m_mu_over_m_e_85dps": "206.7683263574058590086282376298864708912816434951876609864176421732240223925946660463",
+        "m_mu_err_ppb": "211.141695858",
+        "m_mu_pull_sigma": "9.49074",
+        "alpha_inv_formC_85dps": "137.035999177",
+        "alpha_inv_err_ppb": "1.87267054188e-87",
+        "alpha_inv_pull_sigma": "1.14144e-86"
+      },
+      "route_IIa_exact_muon_pin": {
+        "label": "route_IIa_exact_muon_pin_offset_dk",
+        "q_85dps": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
+        "dq_over_q0_ppb": "11.6140603426",
+        "m_mu_over_m_e_85dps": "206.7682827",
+        "m_mu_err_ppb": "-3.74534108375e-87",
+        "m_mu_pull_sigma": "-1.56327e-88",
+        "alpha_inv_formC_85dps": "137.0360100493403826849606044220646097644446220391638866399391663742482962504310580292",
+        "alpha_inv_err_ppb": "79.3393009719",
+        "alpha_inv_pull_sigma": "517.73",
+        "dk_required": "0.000447764580102"
+      },
+      "route_IIb_typeB_pole_counterterm": {
+        "label": "route_IIb_typeB_pole_counterterm_12_minus_dk",
+        "q_85dps": "1.109978595702802917592311108081164763982804370202507986291787360452580721878049038023",
+        "dq_over_q0_ppb": "11.6681729821",
+        "m_mu_over_m_e_85dps": "206.7682824965280909557990936570018617372649871073829743814798504163444050101697177127",
+        "m_mu_err_ppb": "-0.984057643596",
+        "m_mu_pull_sigma": "-0.044233",
+        "alpha_inv_formC_85dps": "137.0360101000125734866427310777392577305237417974449994093387962314210828504294935414",
+        "alpha_inv_err_ppb": "79.7090738134",
+        "alpha_inv_pull_sigma": "520.143",
+        "dk_type_b": "0.000449850820249"
+      },
+      "route_I_shared_carrier_fixed_k12": {
+        "label": "route_I_shared_carrier_fixed_k12",
+        "q_85dps": "1.109978495122143770738651424039226049385359586692786516400302389611671839485911549505",
+        "dq_over_q0_ppb": "-78.9467818556",
+        "m_mu_over_m_e_85dps": "206.768623223250339694573673973010066521805746850481411623904997747025164940430625637",
+        "m_mu_err_ppb": "1646.88338991",
+        "m_mu_pull_sigma": "74.0268",
+        "alpha_inv_formC_85dps": "137.0359252463515958222888169388865851309417918844120357915205507153517322054799438556",
+        "alpha_inv_err_ppb": "-539.498006715",
+        "alpha_inv_pull_sigma": "-3520.51",
+        "required_shared_carrier_shift_ppb": "-1646.88067769",
+        "m_mu_after_shared_carrier_ppb": "0"
+      },
+      "route_III_unique_admissible_channel": {
+        "dq_over_q0_ppb": "0",
+        "dk": "0",
+        "alpha_inv_err_ppb": "-0.0241121992394",
+        "alpha_inv_pull_sigma": "-0.157345",
+        "required_decoupled_muon_shift_ppb": "-211.205819851"
+      },
+      "linear_cross_response_verification": {
+        "route_II_rel_err_linear_vs_exact": "2.45808907166e-7",
+        "route_I_rel_err_linear_vs_exact": "4.7831254658e-7"
+      },
+      "verdict": "Route II (every proton-offset counterterm 12 -> 12 - dk, including Type-B at -0.044 sigma on m_mu) shatters Form-C 1/alpha by +79.71 ppb (+520.14 sigma); Route I (every shared-carrier dressing in both m_mu and m_p at fixed k = 12) shatters Form-C 1/alpha by -539.50 ppb (-3520.51 sigma). Route III (decoupled muon-sector shift at locked q_0) is the unique algebraically admissible channel."
+    },
+    "radiative_scale_audit_zero_fit": {
+      "target_relative_shift_ppb": "-211.205819851",
+      "two_tier_qed_gap_holds": true,
+      "qed_2loop_alpha_over_pi_sq_ppb": "5395.4902635",
+      "qed_3loop_alpha_over_pi_cube_ppb": "12.5327498032",
+      "arms": [
+        {
+          "arm": "sm_1loop_qed_pole_vs_msbar_ratio",
+          "formula": "-(3 alpha / (2 pi)) ln(m_mu / m_e)",
+          "shift_ppb": "-18576512.7954",
+          "abs_ratio_to_target_211ppb": "87954.5",
+          "status": "SM_QED_1loop_obstructed_too_large_87955x"
+        },
+        {
+          "arm": "sm_2loop_qed_e_loop_log_scale",
+          "formula": "-(alpha / pi)^2 (1/2) ln(m_mu / m_e)",
+          "shift_ppb": "-14383.2951664",
+          "abs_ratio_to_target_211ppb": "68.1008",
+          "status": "SM_QED_2loop_obstructed_too_large_68x"
+        },
+        {
+          "arm": "sm_2loop_qed_bare_alpha_over_pi_sq",
+          "formula": "(alpha / pi)^2",
+          "shift_ppb": "5395.4902635",
+          "abs_ratio_to_target_211ppb": "25.5461",
+          "status": "SM_QED_2loop_upper_tier_25.5x_above_target"
+        },
+        {
+          "arm": "sm_2loop_qed_bgs1991_linear_e_loop",
+          "formula": "(alpha / pi)^2 (pi^2 / 8) (m_e / m_mu)",
+          "shift_ppb": "32.1926448948",
+          "abs_ratio_to_target_211ppb": "0.152423",
+          "status": "SM_QED_2loop_power_suppressed_too_small_6.6x_wrong_sign"
+        },
+        {
+          "arm": "sm_2loop_qed_heavy_tau_decoupling",
+          "formula": "(alpha / pi)^2 (m_mu / m_tau)^2 ((1/12) ln(m_tau^2 / m_mu^2) + 1/18)",
+          "shift_ppb": "10.0334815658",
+          "abs_ratio_to_target_211ppb": "0.0475057",
+          "status": "SM_QED_2loop_heavy_decoupling_too_small_21x"
+        },
+        {
+          "arm": "sm_3loop_qed_bare_alpha_over_pi_cube",
+          "formula": "(alpha / pi)^3",
+          "shift_ppb": "12.5327498032",
+          "abs_ratio_to_target_211ppb": "0.059339",
+          "status": "SM_QED_3loop_lower_tier_16.9x_below_target"
+        },
+        {
+          "arm": "sm_1loop_electroweak_self_energy",
+          "formula": "G_F m_mu^2 / (8 pi^2 sqrt(2))",
+          "shift_ppb": "1.16611915373",
+          "abs_ratio_to_target_211ppb": "0.00552125",
+          "status": "SM_EW_1loop_too_small_181x"
+        },
+        {
+          "arm": "qou_formC_2loop_bloch_schwinger_c2_alpha3",
+          "formula": "c_2 alpha^3",
+          "shift_ppb": "0.341115090816",
+          "abs_ratio_to_target_211ppb": "0.00161508",
+          "status": "QOU_FormC_2loop_too_small_619x"
+        },
+        {
+          "arm": "unselected_monomial_coincidence_h0_sq_a_pi_sq",
+          "formula": "h_0^2 (alpha / pi)^2 [UNSELECTED look-elsewhere diagnostic]",
+          "shift_ppb": "235.816422592",
+          "abs_ratio_to_target_211ppb": "1.11652",
+          "status": "UNSELECTED_look_elsewhere_monomial_not_derived"
+        },
+        {
+          "arm": "unselected_monomial_coincidence_hbar4_a_pi",
+          "formula": "hbar_q^4 (alpha / pi) [UNSELECTED look-elsewhere diagnostic]",
+          "shift_ppb": "223.866719646",
+          "abs_ratio_to_target_211ppb": "1.05995",
+          "status": "UNSELECTED_look_elsewhere_monomial_not_derived"
+        },
+        {
+          "arm": "unselected_monomial_coincidence_h0_6_a_pi",
+          "formula": "h_0^6 (alpha / pi) [UNSELECTED look-elsewhere diagnostic]",
+          "shift_ppb": "193.929937364",
+          "abs_ratio_to_target_211ppb": "0.918204",
+          "status": "UNSELECTED_look_elsewhere_monomial_not_derived"
+        }
+      ]
+    },
+    "koide_tau_radiative_bridge": {
+      "m_tau_over_m_e_R2a_qou_mu_85dps": "3477.442306415873022549891358914533052682315760341911815690329108284322521503212675735",
+      "m_tau_over_m_e_R1_codata_mu_85dps": "3477.441636283848627026876648285161938011888266748704011336563917094296586103142132732",
+      "R2a_vs_R1_diff_ppb": "192.708345527",
+      "R2a_vs_CODATA22_ppm": "61.0562",
+      "R2a_vs_CODATA22_sigma": "0.923071",
+      "R2a_vs_PDG24_ppm": "22.156",
+      "R2a_vs_PDG24_sigma": "0.437441",
+      "R1_vs_PDG24_ppm": "21.9633",
+      "R1_vs_PDG24_sigma": "0.433636",
+      "dln_rtau_dln_rmu_85dps": "0.9124194948256761661172847984557871322212699905032192420201430309485493693608618431931",
+      "dln_rtau_dQ_85dps": "9.968435317988712336420119392440030561337334558593371747417753103960423791476856865601",
+      "dln_rtau_dln_Q_85dps": "6.645623545325808224280079594960020374224889705728914498278502069306949194317904577067",
+      "Q_exp_PDG24_85dps": "0.6666644634063849018399978433005841330932676241320836414314328831191929022863993528109",
+      "Q_exp_CODATA22_85dps": "0.6666605612256057016347833722285194839868733754033822331455020589608848775853662178843",
+      "Q_exp_PDG24_minus_two_thirds_ppm": "-2.20326",
+      "Q_exp_CODATA22_minus_two_thirds_ppm": "-6.10544",
+      "koide_weights_sum_residual": "3.83522926976e-93",
+      "qed_1loop_scale_independent_K_rad": "0.329979624542",
+      "qed_1loop_msbar_minus_pole_dQ_ppm": "1149.72",
+      "qed_1loop_msbar_shift_on_m_tau_pct": "1.1461",
+      "Q_piv_q0_85dps": "0.6595380803186473133795616298346944521828301236123486715512662032771228872765943953456",
+      "Q_piv_h_sq_identity_residual": "1.87267054188e-96",
+      "Q_piv_minus_two_thirds_ppm": "-7128.59",
+      "Q_piv_deficit_identity_residual": "1.78488911023e-96",
+      "m_tau_over_m_e_under_Q_piv_q0": "3239.2009358",
+      "m_tau_under_Q_piv_vs_PDG24_pct": "-6.84899"
+    },
+    "flint_330bit_crosscheck": {
+      "flint_prec_bits": 330,
+      "max_abs_diff_mpmath_vs_flint": "2.79231920967e-87",
+      "all_within_1e_82": true,
+      "per_observable_abs_diff": {
+        "m_mu_over_m_e_qou": "5.70701291487e-89",
+        "E_mu_exact": "2.25543840809e-89",
+        "borromean_qfact_over_q3": "4.06690108784e-90",
+        "borromean_qfact_logderiv": "1.0175986855e-89",
+        "alpha_tree_T": "2.49124508272e-89",
+        "alpha_tree_logderiv": "1.81074597128e-88",
+        "m_tau_over_m_e_R2a": "3.42915519468e-88",
+        "m_tau_over_m_e_R1": "2.79231920967e-87",
+        "Q_piv_q0": "1.67196707655e-91",
+        "koide_sens_dln_rtau_dln_rmu": "4.87136851723e-91",
+        "koide_sens_dln_rtau_dQ": "2.82788233188e-90"
+      }
+    },
+    "elapsed_ms": 338
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
