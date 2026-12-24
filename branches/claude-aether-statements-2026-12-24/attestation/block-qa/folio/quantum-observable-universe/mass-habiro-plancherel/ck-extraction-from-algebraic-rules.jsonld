@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/ck-extraction-from-algebraic-rules.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/aether-statements-2026-12-24",
+    "sha": "bdcc1d990c6105a125fb168d066f8a380e526563",
+    "pr": "claude/aether-statements-2026-12-24",
+    "run": "51485579232"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/ck-extraction-from-algebraic-rules",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-habiro-plancherel/ck-extraction-from-algebraic-rules",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-habiro-plancherel/ck-extraction-from-algebraic-rules (folio/quantum-observable-universe/mass-habiro-plancherel/ck-extraction-from-algebraic-rules), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/ck-extraction-from-algebraic-rules.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

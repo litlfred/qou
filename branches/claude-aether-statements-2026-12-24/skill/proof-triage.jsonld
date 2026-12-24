@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/proof-triage.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/aether-statements-2026-12-24",
+    "sha": "bdcc1d990c6105a125fb168d066f8a380e526563",
+    "pr": "claude/aether-statements-2026-12-24",
+    "run": "51485579232"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/proof-triage",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "proof-triage",
+      "title": "Proof Triage & Resolution (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `proof-triage` skill: take stock of `sorry` stubs, order them, attempt the proofs and escalate what is stuck. Holds only qou's build and census commands and its ban on placeholders.",
+      "instructionsPath": "skills/local/proof-triage.md",
+      "instructionLines": 76,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

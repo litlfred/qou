@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:kauffman-crossing</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-kauffman-crossing",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:kauffman-crossing",
+  "kind": "theorem",
+  "title": "A crossing spanned by the identity and the cup-cap is the Kauffman crossing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-snake-identity",
+    "papers/quantum-observable-universe/blocks/thm-vacuum-ring-sqrt-q",
+    "papers/quantum-observable-universe/blocks/thm-fundamental-object-simple"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kauffman-crossing"
+  ],
+  "cites": [
+    "references/kauffman1987"
+  ],
+  "tags": [
+    "fundamental-object",
+    "braiding",
+    "temperley-lieb",
+    "loop-value"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.kauffman_crossing",
+  "text": "kauffman-crossing.md",
+  "leanSource": "kauffman-crossing.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-kauffman-crossing/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:kauffman-crossing</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-kauffman-crossing</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:kauffman-crossing">en/quantum-observable-universe/#thm:kauffman-crossing</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem I.3.53</span> <strong>A crossing spanned by the identity and the cup-cap is the Kauffman crossing.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">\tau</code> be a monoidal functor from a braided category <code class="language-math math-inline">\mathbf{C}</code> to the <code class="language-math math-inline">R</code>-modules. Let <code class="language-math math-inline">V_0 \in \mathbf{C}</code> with <code class="language-math math-inline">V = \tau(V_0)</code> free of rank two. Let <code class="language-math math-inline">\eta \colon \mathbf{1} \to V_0 \otimes V_0</code> and <code class="language-math math-inline">\epsilon \colon V_0 \otimes V_0 \to \mathbf{1}</code> satisfy the <a href="../../../../../en/quantum-observable-universe/#def:snake-identity">snake identity</a> <code class="language-math math-inline">(\mathrm{id} \otimes \epsilon) \circ (\eta \otimes \mathrm{id}) = \mathrm{id}_{V_0}</code>, and let <code class="language-math math-inline">\delta \in R</code> be the transcription of the loop <code class="language-math math-inline">\epsilon \circ \eta</code>. Suppose that</p>
+<pre><code class="language-math math-display">  \tau(\beta_{V_0,V_0}) = a \cdot \mathrm{id}_{V \otimes V} + b \cdot \tau(\eta \circ \epsilon), \qquad a, b \in R .</code></pre>
+<ol>
+<li><code class="language-math math-inline">a b = 1</code> and <code class="language-math math-inline">\delta = -(a^2 + a^{-2})</code>. So <code class="language-math math-inline">a^2</code> is a root of <code class="language-math math-inline">x^2 + \delta x + 1</code>, and it has the unit square root <code class="language-math math-inline">a</code> in <code class="language-math math-inline">R</code>.</li>
+<li>Suppose that <code class="language-math math-inline">\delta^2 - 4</code> is not a zero divisor. Then for every <code class="language-math math-inline">f \in \operatorname{End}_{\mathbf{C}}(V_0)</code> there is exactly one <code class="language-math math-inline">s \in R</code> with <code class="language-math math-inline">\tau(f) = s \cdot \mathrm{id}_V</code>. If also <code class="language-math math-inline">\mathbf{C}</code> and <code class="language-math math-inline">\tau</code> are <code class="language-math math-inline">R</code>-linear and <code class="language-math math-inline">\tau</code> is injective on <code class="language-math math-inline">\operatorname{End}_{\mathbf{C}}(V_0)</code>, then <code class="language-math math-inline">\operatorname{End}_{\mathbf{C}}(V_0) = R \cdot \mathrm{id}_{V_0} \cong R</code>.</li>
+<li>Suppose instead only that <code class="language-math math-inline">\tau(\beta_{V_0,V_0}) = r\,c_q</code> in some basis of <code class="language-math math-inline">V</code>, where <code class="language-math math-inline">q, r \in R^\times</code>, <code class="language-math math-inline">c_q</code> is the <a href="../../../../../en/quantum-observable-universe/#thm:vacuum-ring-sqrt-q">standard rank-two braiding</a>, and <code class="language-math math-inline">q^2 - 1</code> is not a zero divisor. Then the braiding has the form above, with <code class="language-math math-inline">a = r q</code> and <code class="language-math math-inline">b = r</code>.</li>
+</ol>
+<p>The crossing of item 1 is the crossing <code class="language-math math-inline">A + A^{-1} e</code> of the Kauffman bracket, with <code class="language-math math-inline">A = a</code>. There the relations <code class="language-math math-inline">A B = 1</code> and <code class="language-math math-inline">\delta = -A^2 - A^{-2}</code> are imposed to make the bracket invariant under the second Reidemeister move <span class="cite" data-keys="kauffman1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kauffman1987/">Kauffman 1987</a>, Lemma 2.3]</span>. Here they follow from the naturality of the braiding on the cup.</p>
+<p>No basis of <code class="language-math math-inline">V</code> is singled out in items 1 and 2, and nothing is assumed about the shape of <code class="language-math math-inline">\epsilon</code>. Item 3 shows that the hypothesis covers the braiding for which the <a href="../../../../../en/quantum-observable-universe/#thm:vacuum-ring-sqrt-q">square root of <code class="language-math math-inline">q</code></a> and the <a href="../../../../../en/quantum-observable-universe/#thm:fundamental-object-simple">simplicity of <code class="language-math math-inline">V_0</code></a> are stated. For <code class="language-math math-inline">\delta = -(q + q^{-1})</code> the element <code class="language-math math-inline">\delta^2 - 4 = (q - q^{-1})^2</code> is not a zero divisor if and only if <code class="language-math math-inline">q^2 - 1</code> is not one.</p>
+<p><strong>The condition in item 2 is needed.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> be the category of <code class="language-math math-inline">R</code>-modules with the flip as braiding and let <code class="language-math math-inline">\tau</code> be the identity. Let <code class="language-math math-inline">V_0 = R^2</code>, let <code class="language-math math-inline">\epsilon(x \otimes y) = x_0 y_1 - x_1 y_0</code> and let <code class="language-math math-inline">\eta(1) = e_1 \otimes e_0 - e_0 \otimes e_1</code>. The snake identity holds, and the flip is <code class="language-math math-inline">\mathrm{id} + \eta \circ \epsilon</code>, so <code class="language-math math-inline">a = b = 1</code> and <code class="language-math math-inline">\delta = -2</code>. Here <code class="language-math math-inline">\delta^2 - 4 = 0</code>, and <code class="language-math math-inline">\operatorname{End}(V_0)</code> is the ring of all <code class="language-math math-inline">2 \times 2</code> matrices.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:kauffman-crossing</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>A crossing spanned by the identity and the cup-cap is the Kauffman crossing</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-snake-identity</li><li>papers/quantum-observable-universe/blocks/thm-vacuum-ring-sqrt-q</li><li>papers/quantum-observable-universe/blocks/thm-fundamental-object-simple</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-kauffman-crossing</dd>
+<dt>cites</dt><dd>references/kauffman1987</dd>
+<dt>tags</dt><dd><ul><li>fundamental-object</li><li>braiding</li><li>temperley-lieb</li><li>loop-value</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverses.kauffman_crossing</dd>
+<dt>text</dt><dd>kauffman-crossing.md</dd>
+<dt>leanSource</dt><dd>kauffman-crossing.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "branch": "claude/aether-statements-2026-12-24",
+  "sha": "bdcc1d9",
+  "built": "2026-12-24T03:09:38Z (built locally by an agent)",
+  "pr": "18639",
+  "prUrl": "https://github.com/litlfred/qou/pull/18639",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/aether-statements-2026-12-24",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/bdcc1d990c6105a125fb168d066f8a380e526563",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof.html",
+    "attestation/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition.html",
+    "attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume.html",
+    "attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof.html",
+    "en/beans/qou-cnse/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof.attestations/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition.attestations/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume.attestations/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof.attestations/index.html",
+    "en/folio-assistant-core/bibliography/references/culler1986/index.html",
+    "folio-assistant-core/bibliography/references/culler1986/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-cauchy-decomposition/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-finite-volume-relative-simplicial-volume/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-cauchy-decomposition/index.html",
+    "v0/papers/quantum-observable-universe/blocks/thm-finite-volume-relative-simplicial-volume/index.html",
+    "v0/references/culler1986/index.html"
+  ]
+}
