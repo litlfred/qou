@@ -2,17 +2,17 @@
  "computation": "alpha-activation-brunnian-derive-or-refute",
  "description": "R6-a derive-or-refute of the k>=3 activation of the alpha.alpha inter-cluster pair term via the Brunnian/Milnor mechanism: (I1) k=2 structural zero (8Be), (I2) k>=3 triple activation, (I3) Milnor-indeterminacy alpha-only gate (9Be adjudication), counting-rule adjudication (Boolean-gated C(k,2) flat vs C(k,3)/spectator-additive ~2x non-flat), the 3*b unification check, and Model G (gated pairs + 0.78*A_light linear term, zero new constants) across all nine witness isotopes. All inputs from committed witnesses; nothing recomputed, nothing tuned.",
  "audit_only": true,
- "computedAt": "2026-11-20T15:06:28.989996+00:00",
+ "computedAt": "2026-12-23T03:02:03.213383+00:00",
  "engine": "mpmath",
  "inputs": {
   "deficit_source": "alpha-cluster-volume-additivity.witness.json (committed; consistency-checked to 1e-9 MeV)",
   "b_linear_MeV_per_nucleon": {
-   "value": 0.7819231499999993,
+   "value": "0.781923150000000000000000000000000000000000000000000000000000",
    "source": "inter-cluster-bond-term.witness.json characterization.linear_in_A_light_mean_MeV_per_nucleon (committed R5-a; GUARDED 3-point mean, reused not re-fit)"
   },
   "milnor_machinery": "binding_mn_milnor_linking.py (validated integer Magnus, imported)",
   "m_e_MeV": {
-   "value": 0.51099895069,
+   "value": "0.510998950690000000000000000000000000000000000000000000000000",
    "source": "codata_constants.M_E_MEV (CODATA 2022, CAL-1)"
   },
   "q0": {
@@ -20,13 +20,13 @@
    "source": "q_parameter.Q_50_DIGIT_STR"
   },
   "m_pi_MeV": {
-   "value": 139.57039,
+   "value": "139.570390000000000000000000000000000000000000000000000000000",
    "source": "codata_constants.M_PI_PM_MEV_VALIDATION (CAL-3)"
   },
   "volumes": {
-   "L6a4": 7.327724753417752,
-   "8_11": 8.286316817806593,
-   "4_1": 2.0298832128193074,
+   "L6a4": "7.32772475341775212043682811945907288619319499425337707413198",
+   "8_11": "8.28631681780659258812682479775116716294874424541110000000000",
+   "4_1": "2.02988321281930725004240510854904057188337861506059958403498",
    "source": "additivity witness inputs (deprecated volume-search IDs, stated as such) + Vol(4_1) = 2*Lobachevsky(pi/3)"
   }
  },
@@ -47,32 +47,32 @@
  },
  "counting_rule_adjudication": {
   "per_unit_12C_over_16O_ratio": {
-   "C-a triple-sum C(k,3)": 2.015631088663576,
-   "C-b spectator-additive 3*C(k,3)": 2.015631088663576,
-   "C-c Boolean-gated pairs C(k,2)": 1.007815544331788
+   "C-a triple-sum C(k,3)": "2.01563108866357616539930106852374553858198391739433238655885",
+   "C-b spectator-additive 3*C(k,3)": "2.01563108866357616539930106852374553858198391739433238655885",
+   "C-c Boolean-gated pairs C(k,2)": "1.00781554433178808269965053426187276929099195869716619327942"
   },
   "verdict": "C-a (triple-sum) and C-b (spectator-additive) ~2x non-flat: REFUTED; C-c (Boolean-gated pairs) flat to 0.8%: SELECTED (saturation data-selected, not derived; |mu_bar| idempotency is a consistent reading per Lean QOU.Mass.MilnorSignRepObstruction)"
  },
  "structural_zero_8Be": {
-  "deficit_MeV": -0.09184,
-  "prediction_MeV": 0.0,
-  "universal_pair_quantum_would_give_MeV": 2.415513466666667,
-  "discrimination_factor": 26.301322590011615,
+  "deficit_MeV": "-0.0918400000000000000000000000000000000000000000000000000000000",
+  "prediction_MeV": 0,
+  "universal_pair_quantum_would_give_MeV": "2.41551346666666666666666666666666666666666666666666666666667",
+  "discrimination_factor": "26.3013225900116144018583042973286875725900116144018583042973",
   "note": "sign of the -92 keV threshold residual NOT derived"
  },
  "gate_adjudication_9Be": {
-  "gate_any_forced_alpha_n_MeV": -0.38653527499999896,
+  "gate_any_forced_alpha_n_MeV": "-0.386535275000000000000000000000000000000000000000000000000000",
   "gate_any_verdict": "REFUTED (negative alpha.n, sign-inconsistent)",
-  "gate_alpha_only_pred_MeV": 1.5638462999999987,
-  "gate_alpha_only_resid": -0.005628922357611746,
+  "gate_alpha_only_pred_MeV": "1.56384630000000000000000000000000000000000000000000000000000",
+  "gate_alpha_only_resid": "-0.00562892235761085608949049306259449917590709830088900043104246",
   "note": "I3 predicted alpha-only BEFORE the check (Milnor indeterminacy)"
  },
  "unification_3b": {
-  "flat_per_pair_MeV": 2.415513466666667,
-  "three_b_MeV": 2.345769449999998,
-  "deviation": -0.028873371077874112,
-  "per_pair_over_b": 3.089195487646924,
-  "one_bond_scatter_band": 0.058,
+  "flat_per_pair_MeV": "2.41551346666666666666666666666666666666666666666666666666667",
+  "three_b_MeV": "2.34576945000000000000000000000000000000000000000000000000000",
+  "deviation": "-0.0288733710778732427959692324353839247208226424846813798209143",
+  "per_pair_over_b": "3.08919548764692114137644686267015712051327124240619639751895",
+  "one_bond_scatter_band": "0.058",
   "guard": "channel count '3' post-hoc (one per cluster of the mediating triple is a reading, not a derivation); b in-sample for 6Li/7Li/9Be, out-of-sample for 8Be/12C/16O"
  },
  "model_G_per_isotope": {
@@ -84,13 +84,13 @@
    "n_alpha": 1,
    "n_alpha_alpha_pairs": 0,
    "gate_on": false,
-   "pred_deficit_MeV": 1.5638462999999987,
-   "pred_deficit_chain_variant_MeV": 1.5638462999999987,
-   "deficit_MeV": 1.4737586,
-   "resid_MeV": 0.0900876999999986,
-   "resid_over_deficit": 0.061127853638987144,
-   "resid_over_B_AME": 0.0028157697081281135,
-   "additivity_rel_err": -0.04606361160262013
+   "pred_deficit_MeV": "1.56384630000000000000000000000000000000000000000000000000000",
+   "pred_deficit_chain_variant_MeV": "1.56384630000000000000000000000000000000000000000000000000000",
+   "deficit_MeV": "1.47375860000000000000000000000000000000000000000000000000000",
+   "resid_MeV": "0.0900877000000000000000000000000000000000000000000000000000000",
+   "resid_over_deficit": "0.0611278536389880947938149436413806168798607858844725316615625",
+   "resid_over_B_AME": "0.00281576970812815728075305349875241557888727291858140144533158",
+   "additivity_rel_err": "-0.0460636116026201323228634660452699062153778695016793655527874"
   },
   "7Li": {
    "pieces": [
@@ -100,13 +100,13 @@
    "n_alpha": 1,
    "n_alpha_alpha_pairs": 0,
    "gate_on": false,
-   "pred_deficit_MeV": 2.345769449999998,
-   "pred_deficit_chain_variant_MeV": 2.345769449999998,
-   "deficit_MeV": 2.4676221,
-   "resid_MeV": -0.1218526500000021,
-   "resid_over_deficit": -0.04938059599968816,
-   "resid_over_B_AME": -0.003104915261392292,
-   "additivity_rel_err": -0.06287723342609919
+   "pred_deficit_MeV": "2.34576945000000000000000000000000000000000000000000000000000",
+   "pred_deficit_chain_variant_MeV": "2.34576945000000000000000000000000000000000000000000000000000",
+   "deficit_MeV": "2.46762210000000000000000000000000000000000000000000000000000",
+   "resid_MeV": "-0.121852650000000000000000000000000000000000000000000000000000",
+   "resid_over_deficit": "-0.0493805959996873103057392783116993481295211288632890749357448",
+   "resid_over_B_AME": "-0.00310491526139223864559412155827214288286582628940803783338889",
+   "additivity_rel_err": "-0.0628772334260991849610338551297717168409339007933292388413919"
   },
   "8Be": {
    "pieces": [
@@ -116,13 +116,13 @@
    "n_alpha": 2,
    "n_alpha_alpha_pairs": 1,
    "gate_on": false,
-   "pred_deficit_MeV": 0.0,
-   "pred_deficit_chain_variant_MeV": 0.0,
-   "deficit_MeV": -0.09184,
-   "resid_MeV": 0.09184,
-   "resid_over_deficit": -1.0,
-   "resid_over_B_AME": 0.0016255015479362388,
-   "additivity_rel_err": 0.0016255015479362388
+   "pred_deficit_MeV": "0.0",
+   "pred_deficit_chain_variant_MeV": "0.0",
+   "deficit_MeV": "-0.0918400000000000000000000000000000000000000000000000000000000",
+   "resid_MeV": "0.0918400000000000000000000000000000000000000000000000000000000",
+   "resid_over_deficit": "-1.00000000000000000000000000000000000000000000000000000000000",
+   "resid_over_B_AME": "0.00162550154793623888053577437222931986806364648479060113482663",
+   "additivity_rel_err": "0.00162550154793623888053577437222931986806364648479060113482663"
   },
   "9Be": {
    "pieces": [
@@ -133,13 +133,13 @@
    "n_alpha": 2,
    "n_alpha_alpha_pairs": 1,
    "gate_on": false,
-   "pred_deficit_MeV": 1.5638462999999987,
-   "pred_deficit_chain_variant_MeV": 0.7819231499999993,
-   "deficit_MeV": 1.5726989,
-   "resid_MeV": -0.0088526000000014,
-   "resid_over_deficit": -0.005628922357611746,
-   "resid_over_B_AME": -0.0001522006119394625,
-   "additivity_rel_err": -0.02703903203312944
+   "pred_deficit_MeV": "1.56384630000000000000000000000000000000000000000000000000000",
+   "pred_deficit_chain_variant_MeV": "0.781923150000000000000000000000000000000000000000000000000000",
+   "deficit_MeV": "1.57269890000000000000000000000000000000000000000000000000000",
+   "resid_MeV": "-0.00885260000000000000000000000000000000000000000000000000000000",
+   "resid_over_deficit": "-0.00562892235761085608949049306259449917590709830088900043104246",
+   "resid_over_B_AME": "-0.000152200611939438433314578269109673029721979155303865265428671",
+   "additivity_rel_err": "-0.0270390320331294411462802563984238250009515761888392188382937"
   },
   "11B": {
    "pieces": [
@@ -150,13 +150,13 @@
    "n_alpha": 2,
    "n_alpha_alpha_pairs": 1,
    "gate_on": false,
-   "pred_deficit_MeV": 4.691538899999996,
-   "pred_deficit_chain_variant_MeV": 2.345769449999998,
-   "deficit_MeV": 11.1319343,
-   "resid_MeV": -6.440395400000004,
-   "resid_over_deficit": -0.5785513304727288,
-   "resid_over_B_AME": -0.08451401779902658,
-   "additivity_rel_err": -0.1460786854123574
+   "pred_deficit_MeV": "4.69153890000000000000000000000000000000000000000000000000000",
+   "pred_deficit_chain_variant_MeV": "2.34576945000000000000000000000000000000000000000000000000000",
+   "deficit_MeV": "11.1319343000000000000000000000000000000000000000000000000000",
+   "resid_MeV": "-6.44039540000000000000000000000000000000000000000000000000000",
+   "resid_over_deficit": "-0.578551330472728355933613442184975885098423550703133416804301",
+   "resid_over_B_AME": "-0.0845140177990265168142985390629327448306438011337549675657804",
+   "additivity_rel_err": "-0.146078685412357413511384198155683249008809524477833427935325"
   },
   "12C": {
    "pieces": [
@@ -167,13 +167,13 @@
    "n_alpha": 3,
    "n_alpha_alpha_pairs": 3,
    "gate_on": true,
-   "pred_deficit_MeV": 7.037308349999994,
-   "pred_deficit_chain_variant_MeV": 7.037308349999994,
-   "deficit_MeV": 7.274748,
-   "resid_MeV": -0.2374396500000063,
-   "resid_over_deficit": -0.0326388831613145,
-   "resid_over_B_AME": -0.0025763365835586643,
-   "additivity_rel_err": -0.07893458151816568
+   "pred_deficit_MeV": "7.03730835000000000000000000000000000000000000000000000000000",
+   "pred_deficit_chain_variant_MeV": "7.03730835000000000000000000000000000000000000000000000000000",
+   "deficit_MeV": "7.27474800000000000000000000000000000000000000000000000000000",
+   "resid_MeV": "-0.237439650000000000000000000000000000000000000000000000000000",
+   "resid_over_deficit": "-0.0326388831613136290081800771655595492792327651761957939986375",
+   "resid_over_B_AME": "-0.00257633658355859601914266041293024613104289729128277089991248",
+   "additivity_rel_err": "-0.0789345815181656866200149408645248684510445285105699702581121"
   },
   "14N": {
    "pieces": [
@@ -185,13 +185,13 @@
    "n_alpha": 3,
    "n_alpha_alpha_pairs": 3,
    "gate_on": true,
-   "pred_deficit_MeV": 11.728847249999989,
-   "pred_deficit_chain_variant_MeV": 8.601154649999993,
-   "deficit_MeV": 17.5470538,
-   "resid_MeV": -5.818206550000011,
-   "resid_over_deficit": -0.3315774041793848,
-   "resid_over_B_AME": -0.0555922413421914,
-   "additivity_rel_err": -0.16765992085551087
+   "pred_deficit_MeV": "11.7288472500000000000000000000000000000000000000000000000000",
+   "pred_deficit_chain_variant_MeV": "8.60115465000000000000000000000000000000000000000000000000000",
+   "deficit_MeV": "17.5470538000000000000000000000000000000000000000000000000000",
+   "resid_MeV": "-5.81820655000000000000000000000000000000000000000000000000000",
+   "resid_over_deficit": "-0.331577404179384233722472544080305948568984270168476943975632",
+   "resid_over_B_AME": "-0.0555922413421912994844441231967780285919952506304708400514621",
+   "additivity_rel_err": "-0.167659920855510869057313424671678604184596868971136088270053"
   },
   "16O": {
    "pieces": [
@@ -203,13 +203,13 @@
    "n_alpha": 4,
    "n_alpha_alpha_pairs": 6,
    "gate_on": true,
-   "pred_deficit_MeV": 14.074616699999988,
-   "pred_deficit_chain_variant_MeV": 14.074616699999988,
-   "deficit_MeV": 14.4366656,
-   "resid_MeV": -0.3620489000000126,
-   "resid_over_deficit": -0.025078429467813718,
-   "resid_over_B_AME": -0.0028369443875531203,
-   "additivity_rel_err": -0.1131228887835311
+   "pred_deficit_MeV": "14.0746167000000000000000000000000000000000000000000000000000",
+   "pred_deficit_chain_variant_MeV": "14.0746167000000000000000000000000000000000000000000000000000",
+   "deficit_MeV": "14.4366656000000000000000000000000000000000000000000000000000",
+   "resid_MeV": "-0.362048900000000000000000000000000000000000000000000000000000",
+   "resid_over_deficit": "-0.0250784294678128445393928082673051594406952253573013424928260",
+   "resid_over_B_AME": "-0.00283694438755302144106787998185403207679960971926606921645666",
+   "additivity_rel_err": "-0.113122888783531099844046177737208230999816554414484117213003"
   },
   "19F": {
    "pieces": [
@@ -222,13 +222,13 @@
    "n_alpha": 4,
    "n_alpha_alpha_pairs": 6,
    "gate_on": true,
-   "pred_deficit_MeV": 23.457694499999977,
-   "pred_deficit_chain_variant_MeV": 16.420386149999985,
-   "deficit_MeV": 26.136919,
-   "resid_MeV": -2.679224500000021,
-   "resid_over_deficit": -0.10250728098441982,
-   "resid_over_B_AME": -0.018127197293647868,
-   "additivity_rel_err": -0.17683814378417703
+   "pred_deficit_MeV": "23.4576945000000000000000000000000000000000000000000000000000",
+   "pred_deficit_chain_variant_MeV": "16.4203861500000000000000000000000000000000000000000000000000",
+   "deficit_MeV": "26.1369190000000000000000000000000000000000000000000000000000",
+   "resid_MeV": "-2.67922450000000000000000000000000000000000000000000000000000",
+   "resid_over_deficit": "-0.102507280984419012814785093836040889134637483476916311367839",
+   "resid_over_B_AME": "-0.0181271972936477241514619626841226570324606366557719364171934",
+   "additivity_rel_err": "-0.176838143784177018641440853596231474041165281580674551389528"
   }
  },
  "closed_below_half_percent_B": [
@@ -246,36 +246,36 @@
  ],
  "magnitude_candidates_vs_flat_per_pair": {
   "3*b (unification)": {
-   "value_MeV": 2.345769449999998,
-   "dev": -0.028873371077874112
+   "value_MeV": "2.34576945000000000000000000000000000000000000000000000000000",
+   "dev": "-0.0288733710778732427959692324353839247208226424846813798209143"
   },
   "B_D (AME)": {
-   "value_MeV": 2.2245662,
-   "dev": -0.07905038382177515
+   "value_MeV": "2.22456620000000000000000000000000000000000000000000000000000",
+   "dev": "-0.0790503838217751466617090825851188244255148291176297036859133"
   },
   "deuteron rotor mu0*hbar_q*Jq2(3)": {
-   "value_MeV": 2.0195829431320913,
-   "dev": -0.16391153640759742
+   "value_MeV": "2.01958294313209147235663054164424625914755206415943952095192",
+   "dev": "-0.163911536407597421651041699162715110586748927463604761955684"
   },
   "m_e*Vol(L6a4)": {
-   "value_MeV": 3.7444596599416102,
-   "dev": 0.5501713037886093
+   "value_MeV": "3.74445965994161032476174167347547221524495243068203626487034",
+   "dev": "0.550171303788609385836753910931955426031276565027652201402345"
   },
   "m_e*Vol(4_1)": {
-   "value_MeV": 1.037268191773912,
-   "dev": -0.5705806628330209
+   "value_MeV": "1.03726819177391196134437846847245528063864398934795181820412",
+   "dev": "-0.570580662833020859990908847286994240463224083033628646490072"
   },
   "m_e*Vol(8_11)/2": {
-   "value_MeV": 2.1171495994920346,
-   "dev": -0.12351985252492301
+   "value_MeV": "2.11714959949203435994856941214615894599479627782912397383933",
+   "dev": "-0.123519852524923054338355964117929041286461490853294363539602"
   },
   "m_pi*hbar_q^2": {
-   "value_MeV": 1.3701885421258893,
-   "dev": -0.43275474923486695
+   "value_MeV": "1.37018854212588921901990943248408280578323537740927575220557",
+   "dev": "-0.432754749234866936357695832696627425502284354582798260999591"
   },
   "alpha_der*m_pi": {
-   "value_MeV": 1.0200783271305764,
-   "dev": -0.5776971061402308
+   "value_MeV": "1.02007832713057645404173017979121509433866181777166318712827",
+   "dev": "-0.577697106140230811088117229102366519199149782796354856258743"
   }
  },
  "verdict": "PARTIAL DERIVATION (scope-(a) elsewhere). The Brunnian/Milnor mechanism DERIVES three of the four structural features of the alpha.alpha pair term: (I1) the k=2 zero \u2014 pairwise-unlinked alphas carry no pair channel, so 8Be sits at 0 (measured -0.092 MeV, 0.16% of B, x26 below the 2.42 a universal pair quantum would force; the sign of the -92 keV threshold residual is NOT derived); (I2) the k>=3 activation \u2014 mu_bar(a,b,c) = \u00b11 opens the triple channel; (I3) the alpha-only gate \u2014 mu_bar(i j s) is defined only mod gcd(pairwise lk), so a light spectator (Hopf-linked, gcd 1: its own always-on 0.78*A_light channel) kills the triple content, and 9Be then closes at -0.6% where gate=any would force a negative alpha.n term (pre-registered adjudication, passed). The fourth feature \u2014 SATURATION (per-pair value independent of spectator count) \u2014 is data-SELECTED, not derived: triple-sum C(k,3) and spectator-additive 3*C(k,3) counting are ~2x non-flat across 12C/16O (refuted), the Boolean-gated C(k,2) is flat to 0.8%; idempotent |mu_bar| coupling (mu_bar^2 in {0,1}; Lean D2 sign-rep obstruction) is a consistent reading, not a derivation. UNIFICATION: the flat per-pair value 2.4155 MeV equals 3*b = 2.3458 to -2.9% (inside the one-bond family's 5.8% scatter), with b calibrated on the mixed one-bond family only \u2014 12C (-3.3% deficit-level, -0.26% of B) and 16O (-2.5%, -0.28% of B) are genuine out-of-sample predictions with zero new constants; the channel count '3' remains a post-hoc reading (GUARDED). NOT closed: the mixed multi-bond composites 11B (-58% deficit-level), 14N (-33%), 19F (-10%; -1.8% of B) \u2014 the gated rule + linear term is not the whole interface theory there (scope-(a): constrains Model G as sole mechanism for mixed multi-bond composites; no ingredient excluded). Nothing tuned; b reused from the committed R5-a witness; no production wiring.",
@@ -320,11 +320,11 @@
  ],
  "allPassed": true,
  "scriptFile": "alpha_activation_brunnian_probe.py",
- "scriptHash": "34ee0f9c2b38",
- "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
- "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+ "scriptHash": "901b3f24f519",
+ "scriptCommitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
+ "commitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
  "durationMs": 0,
- "engineVersion": "mpmath 1.4.1",
+ "engineVersion": "mpmath 1.3.0",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

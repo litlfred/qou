@@ -116,13 +116,13 @@
     "corrects": "Step 28's 'the p-n bond sits at the intertwiner point, which is where the taxonomy independently puts the EM sector'.",
     "scope": "Scope-(a). Nothing derived, proposed, wired or readmitted."
   },
-  "gitCommit": "585d753f1d883ae7b3a9b70fc3c447985ded526c",
+  "gitCommit": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "durationMs": 0,
   "scriptFile": "qbeta_tanh_em_match_is_formal_probe.py",
-  "scriptHash": "a3c96475d186",
-  "scriptCommitSha": "1bc2558e4627e77333cf92b0e9db6e0abf7e26a9",
-  "commitSha": "585d753f1d883ae7b3a9b70fc3c447985ded526c",
-  "computedAt": "2026-11-20T17:25:53.215861+00:00",
+  "scriptHash": "f6745b64cf1b",
+  "scriptCommitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
+  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
+  "computedAt": "2026-12-22T23:23:14.822525+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561"
 }

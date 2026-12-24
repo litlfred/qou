@@ -27,21 +27,19 @@ Public surface (mirrors the plan API):
     compound_shift(Z, N, dps=50) -> CompoundShiftResult
     verify_alpha_em_chain(dps=50) -> dict
 
-Strict primal/dual separation (per AGENTS.md LP/SDP infra rule):
-  NF coefficients c_b(q) live in the **primal** basis; LP shadow
-  prices y_*[i] live in the **dual** basis, related by the Gram
-  inverse from gram-matrix-dual.py.  Never mix.
+NF coefficients c_b(q) live in the **primal** basis; the transfer to the
+dual basis is `primal_to_dual_quotient`.  Never mix the two.
 
-The LP active-set DISCOVERY uses scipy linprog (f64) as a discrete
-oracle — but every reported numerical value is recomputed in mpmath
-at the requested precision (default 50 dps) using a high-precision
-linear solve restricted to the active basis.
+This script no longer solves a linear program.  The program it used
+(cost t_b = c_b(Z,N) · tr_M(b)) has no minimum for D, ³He, ⁴He, ⁵Li and ⁶Li:
+see docs/audits/2026-12-22-compound-shift-lp-unbounded.md.
 
 AGENTS.md three-calibration discipline: uses only q_0 (CAL-2).
 No m_e, Q_β, AME, or experimental data enters.
 
 Witness: compound-shift-nf.witness.json
 Audit:   docs/audits/2026-05-16-compound-shift-nf-impl.md
+         docs/audits/2026-12-22-compound-shift-lp-unbounded.md
 """
 from __future__ import annotations
 
@@ -307,10 +305,9 @@ def tr_m_weights_mp(dps: int = 50) -> list:
 
     So under D the trace form is SINGULAR (rank 5; the radical is the
     three-strand q-antisymmetriser). That is correct, not a defect — see
-    `pyhecke.gram.RADICAL` / `G_PINV`. The dual solve below already uses
-    `mp.qr_solve` least-squares rather than a 6×6 inverse, which IS the
-    solve on the quotient H₃(q)/rad, so the singular form is handled
-    honestly there.
+    `pyhecke.gram.RADICAL` / `G_PINV`. `primal_to_dual_quotient` below
+    uses a minimum-norm least-squares solve rather than a 6×6 inverse, which
+    is the solve on the quotient H₃(q)/rad.
 
     An earlier draft of this docstring added "there is no `G⁻¹` in this
     module to remove". That was WRONG and Copilot caught it: `primal_to_dual`
@@ -394,8 +391,7 @@ def primal_to_dual_quotient(coeffs_primal: Sequence, dps: int = 50) -> list:
     `G · dual = c` in the minimum-norm least-squares sense, which for a
     symmetric form with a one-dimensional kernel IS the inverse on the
     orthogonal complement of that kernel — i.e. on the quotient. Same object
-    as `pyhecke.gram.gram_quotient_inverse()` / `G_PINV`, and the same solve
-    the LP dual/primal recomputes fall back to.
+    as `pyhecke.gram.gram_quotient_inverse()` / `G_PINV`.
 
     NF c_b(q) coefficients live in the PRIMAL basis; Frobenius-dual
     coefficients live in the DUAL basis (inner product against tr_M).
@@ -410,197 +406,7 @@ def primal_to_dual_quotient(coeffs_primal: Sequence, dps: int = 50) -> list:
 
 
 # ──────────────────────────────────────────────────────────────────────
-# §3 — LP active-set discovery (scipy oracle) + mpmath recompute
-# ──────────────────────────────────────────────────────────────────────
-
-@dataclass
-class LpMpResult:
-    """Operator-selection LP in mpmath — primal + dual, both 50-dps."""
-    x_star: list
-    y0_star: object  # mpf
-    y_star: list
-    active_set: list[int]
-    primal_obj: object  # mpf
-    dual_obj: object  # mpf
-    duality_gap: object  # mpf
-    feasible: bool
-
-
-def _scipy_discover_active_set(t_mp, G_mp, n_target_mp,
-                               *, M_bound: float = 1e6,
-                               dual_tol: float = 1e-9) -> list[int]:
-    """Use scipy linprog (f64) as a DISCRETE oracle for the active set.
-
-    The active-set cardinality is a discrete invariant that does not
-    depend on float precision (it is determined by which complementary-
-    slackness duals are positive vs zero, robust to ~1e-9 jitter).  The
-    NUMERIC values are recomputed in mpmath; scipy here only chooses
-    the active basis.
-    """
-    import numpy as np  # float64-ok: discrete active-set oracle only; numeric values recomputed in mpmath
-    from scipy.optimize import linprog  # float64-ok: discrete active-set oracle only
-    t_f = np.array([float(v) for v in t_mp], dtype=float)  # float64-ok: discrete active-set oracle input
-    G_f = np.array([[float(G_mp[i, j]) for j in range(6)] for i in range(6)],  # float64-ok: discrete active-set oracle input
-                   dtype=float)
-    n_target_f = float(n_target_mp)  # float64-ok: discrete active-set oracle input
-
-    res = linprog(
-        c=t_f,
-        A_ub=-G_f, b_ub=np.zeros(6),
-        A_eq=np.ones((1, 6)), b_eq=np.array([n_target_f]),
-        bounds=[(-M_bound, None)] * 6,
-        method="highs",
-    )
-    if not res.success:
-        return []
-    y_star_f = -np.asarray(res.ineqlin.marginals)
-    return sorted(i for i, y in enumerate(y_star_f) if y > dual_tol)
-
-
-def solve_operator_selection_lp_mp(coeffs_primal_mp, *,
-                                   dps: int = 50) -> LpMpResult:
-    """Solve the operator-selection LP for these primal NF coefficients.
-
-    Per prop:operator-selection-lp:
-       primal: min Σ t_i x_i  s.t.  Σ x_i = n_target,  Gx ≥ 0,
-                                    x_i ≥ -M
-       dual:   max n_target · y_0  s.t.  y_0 + (G^T y)_j ≤ t_j,
-                                          y_i ≥ 0
-
-    Strategy: discover the active set with scipy (f64), then re-solve
-    the active-constraint linear system in mpmath at `dps` precision.
-    All emitted numerical values (x_*, y_0, y_*, primal_obj,
-    dual_obj, duality_gap) are mpmath.mpf.
-    """
-    with mp.workdps(dps + 5):
-        tr_w = tr_m_weights_mp(dps + 5)
-        G = gram_mp(dps + 5)
-        c_vec = [mp.mpf(c) for c in coeffs_primal_mp]
-        # n_target := Σ c_b · tr_M(b_b) — categorical mass at q_0
-        n_target = sum(c_vec[i] * tr_w[i] for i in range(6))
-        # Objective t_i := c_i · tr_M(b_i)
-        t = [c_vec[i] * tr_w[i] for i in range(6)]
-
-        # Discrete oracle
-        active = _scipy_discover_active_set(t, G, n_target)
-        if not active:
-            return LpMpResult(
-                x_star=[mp.mpf('nan')] * 6,
-                y0_star=mp.mpf('nan'),
-                y_star=[mp.mpf('nan')] * 6,
-                active_set=[],
-                primal_obj=mp.mpf('nan'),
-                dual_obj=mp.mpf('nan'),
-                duality_gap=mp.mpf('nan'),
-                feasible=False,
-            )
-
-        # Recompute the dual y_0, y_* at the active basis in mpmath.
-        # Complementary slackness: for j with x_j > -M, the dual
-        # constraint y_0 + (G^T y)_j = t_j is tight; y_i = 0 for
-        # i ∉ active.
-        # Restrict to the active rows: for each j with the dual
-        # constraint tight, we have y_0 + Σ_{i ∈ active} G_{ij} y_i = t_j.
-        # All 6 primal slots are at the interior (x_j > -M), so all
-        # 6 dual constraints are tight at the optimum.  We have 6
-        # equations in (1 + |active|) unknowns; the system is
-        # overdetermined when |active| < 5, but consistent (LP
-        # duality).  Use a 6×(1+|active|) least-squares solve.
-        d = len(active)
-        # Stack the linear system A · [y0, y_active] = t
-        # Row j: A[j, 0] = 1; A[j, 1 + k] = G[active[k], j]
-        A = mp.matrix(6, 1 + d)
-        b = mp.matrix(6, 1)
-        for j in range(6):
-            A[j, 0] = mp.mpf(1)
-            for k, i in enumerate(active):
-                A[j, 1 + k] = G[i, j]
-            b[j, 0] = t[j]
-
-        # Solve A · [y0, y_active] = t directly with QR (least-squares
-        # for the over-determined case). qr_solve avoids squaring the
-        # condition number of the matrix the way normal-equations would,
-        # preserving 50-dps precision on poorly-conditioned A.
-        # QR first: for a full-rank, well-conditioned A it avoids squaring
-        # the condition number and preserves 50-dps precision. Under
-        # convention D the Gram is rank 5, so A can be rank-deficient and
-        # qr_solve RAISES; that is not "no solution", it is a solution that
-        # is not unique. Fall back to the minimum-norm SVD solve, which is
-        # the solve on the quotient H_3(q)/rad — see `_min_norm_lstsq_mp`.
-        # Returning NaN here (the previous behaviour) reported failure for a
-        # system the convention-D form answers perfectly well.
-        try:
-            sol, _ = mp.qr_solve(A, b)
-            y0 = sol[0, 0]
-            y_active = [sol[1 + k, 0] for k in range(d)]
-        except Exception:
-            sol, _rank = _min_norm_lstsq_mp(A, b)
-            y0 = sol[0, 0]
-            y_active = [sol[1 + k, 0] for k in range(d)]
-
-        y_star = [mp.mpf(0)] * 6
-        for k, i in enumerate(active):
-            y_star[i] = y_active[k]
-
-        # Recompute x_*: from KKT, for the dual constraints tight on
-        # every j (which we assumed), x_* satisfies
-        # Σ x_j = n_target  and  G x ≥ 0  with equality at i ∈ active.
-        # Restrict: x lies in the subspace where rows of G indexed by
-        # active are zero (NOT — these are the rows where y_i > 0,
-        # which corresponds to (Gx)_i = 0).  Wait: G x ≥ 0 with
-        # equality at i ∈ active is the right reading.
-        # So solve: Σ x_j = n_target  AND  (Gx)_i = 0 for i ∈ active.
-        # That's (1 + |active|) equations in 6 unknowns.
-        A2 = mp.matrix(1 + d, 6)
-        b2 = mp.matrix(1 + d, 1)
-        for j in range(6):
-            A2[0, j] = mp.mpf(1)
-        b2[0, 0] = n_target
-        for k, i in enumerate(active):
-            for j in range(6):
-                A2[1 + k, j] = G[i, j]
-            b2[1 + k, 0] = mp.mpf(0)
-
-        # Solve A2 · x = b2 directly with QR (least-squares for the
-        # over-determined case, minimum-norm for under-determined when
-        # |active| < 5). Avoids squaring the condition number — same
-        # precision argument as the dual solve above.
-        # Same rank-deficiency story as the dual solve above, and this is
-        # the one that actually bites under convention D: the constraint
-        # rows (Gx)_i = 0 are rows of a rank-5 form, so A2 is rank-deficient
-        # and qr_solve raises. NaN here is not "infeasible" — it is a
-        # unique-solution assumption that convention D removes. The
-        # minimum-norm representative is the solve on H_3(q)/rad.
-        try:
-            x_sol, _ = mp.qr_solve(A2, b2)
-            x_star = [x_sol[i, 0] for i in range(6)]
-        except Exception:
-            x_sol, _rank = _min_norm_lstsq_mp(A2, b2)
-            x_star = [x_sol[i, 0] for i in range(6)]
-
-        primal_obj = sum(t[i] * x_star[i] for i in range(6))
-        dual_obj = n_target * y0
-        gap = abs(primal_obj - dual_obj)
-
-        return LpMpResult(
-            x_star=[+v for v in x_star],
-            y0_star=+y0,
-            y_star=[+v for v in y_star],
-            active_set=active,
-            primal_obj=+primal_obj,
-            dual_obj=+dual_obj,
-            duality_gap=+gap,
-            feasible=True,
-        )
-
-
-def delta_cross_lp_bound(active_set: list[int]) -> int:
-    """Δ_cross ≤ |active_set| − 1 per prop:operator-selection-lp dual."""
-    return max(0, len(active_set) - 1)
-
-
-# ──────────────────────────────────────────────────────────────────────
-# §4 — Compound shift composition
+# §3 — Compound shift composition
 # ──────────────────────────────────────────────────────────────────────
 
 @dataclass
@@ -626,14 +432,6 @@ class CompoundShiftResult:
     # Named categorical_mass until 2026-09-06; renamed because the
     # old name asserted an identity that does not hold.
     nf_trace_pairing: object   # mpf
-    lp_active_set: list[int]
-    lp_y0_star: object
-    lp_y_star: list
-    lp_x_star: list
-    lp_primal_obj: object
-    lp_dual_obj: object
-    lp_duality_gap: object
-    delta_cross_lp_bound: int
 
     @property
     def categorical_mass(self) -> object:
@@ -679,10 +477,6 @@ def compound_shift(Z: int, N: int, atom: str = "",
     tr_w = tr_m_weights_mp(dps=dps)
     nf_pairing = sum(nf_mp[i] * tr_w[i] for i in range(6))
 
-    # LP at 50 dps
-    lp = solve_operator_selection_lp_mp(nf_mp, dps=dps)
-    bound = delta_cross_lp_bound(lp.active_set)
-
     return CompoundShiftResult(
         Z=Z, N=N, atom=atom or f"Z{Z}N{N}",
         shift_closed=shift_cf,
@@ -695,19 +489,11 @@ def compound_shift(Z: int, N: int, atom: str = "",
         n_nn=decomp["n_nn"],
         nf_coefficients=nf_mp,
         nf_trace_pairing=nf_pairing,
-        lp_active_set=lp.active_set,
-        lp_y0_star=lp.y0_star,
-        lp_y_star=lp.y_star,
-        lp_x_star=lp.x_star,
-        lp_primal_obj=lp.primal_obj,
-        lp_dual_obj=lp.dual_obj,
-        lp_duality_gap=lp.duality_gap,
-        delta_cross_lp_bound=bound,
     )
 
 
 # ──────────────────────────────────────────────────────────────────────
-# §5 — α_EM multiplicative chain (mpmath 50 dps)
+# §4 — α_EM multiplicative chain (mpmath 50 dps)
 # ──────────────────────────────────────────────────────────────────────
 
 def verify_alpha_em_chain(dps: int = 50) -> dict:
@@ -781,30 +567,16 @@ def main(dps: int = 50) -> int:
         print(f"    Σ c_b · tr_M(b) = {_mpstr(row.nf_trace_pairing, 30)}")
         print()
 
-    # §3: LP active sets and duality
-    print("§3  LP active-set bound on δ_cross (per prop:operator-selection-lp)")
-    print("-" * 78)
-    print(f"  {'atom':<6}{'|active|':>10}{'δ_cross':>9}{'δ_cross_bound':>15}"
-          f"{'gap (50dps)':>30}{'feasible':>10}")
-    for row in rows:
-        gap_str = _mpstr(row.lp_duality_gap, 8)
-        print(
-            f"  {row.atom:<6}{len(row.lp_active_set):>10}"
-            f"{row.delta_join_cross:>9}{row.delta_cross_lp_bound:>15}"
-            f"{gap_str:>30}{str(row.lp_active_set != []):>10}",
-        )
-    print()
-
-    # §4: α_EM chain (50 dps)
-    print("§4  α_EM = (q · [9]_q · [10]_q)⁻¹ at q_0  (mpmath 50 dps)")
+    # §3: α_EM chain (50 dps)
+    print("§3  α_EM = (q · [9]_q · [10]_q)⁻¹ at q_0  (mpmath 50 dps)")
     print("-" * 78)
     alpha = verify_alpha_em_chain(dps=dps)
     for k, v in alpha.items():
         print(f"  {k:<30}= {v}")
     print()
 
-    # §5: build witness
-    print("§5  Building witness JSON...")
+    # §4: build witness
+    print("§4  Building witness JSON...")
     builder = (
         WitnessBuilder("compound-shift-nf", engine="mpmath")
         .set_description(
@@ -816,12 +588,7 @@ def main(dps: int = 50) -> int:
             "PR #539 / w3-w4) with the interface α(I) contributions "
             "per canonical pppnnn ordering. NF coefficients at q_0 "
             "are computed in mpmath (port of hecke_core.build_atom_nf "
-            "with mp.mpf arithmetic). LP active-set discovery uses "
-            "scipy linprog as a discrete oracle, but every numerical "
-            "field (y_0, y_*, x_*, primal_obj, dual_obj, "
-            "duality_gap) is recomputed in mpmath via a "
-            "high-precision linear-system solve restricted to the "
-            "active basis. Also verifies the "
+            "with mp.mpf arithmetic). Also verifies the "
             "α_EM⁻¹ = q · [9]_q · [10]_q chain at 50 dps."
         )
         .set_audit_only(
@@ -851,18 +618,6 @@ def main(dps: int = 50) -> int:
                 # Frobenius pairing Sum_b c_b*tr_M(b); NOT tr_M_atom.
                 # Key was "categorical_mass" before 2026-09-06.
                 "nf_trace_pairing": _mpstr(row.nf_trace_pairing, 50),
-                # LP fields (per AGENTS.md LP/SDP infra rule).  Values
-                # are 50-dps mpmath strings; consumers parse with
-                # mp.mpf(...).
-                "y0_star": _mpstr(row.lp_y0_star, 50),
-                "y_star": [_mpstr(v, 50) for v in row.lp_y_star],
-                "x_star": [_mpstr(v, 50) for v in row.lp_x_star],
-                "active_set": row.lp_active_set,
-                "active_card": len(row.lp_active_set),
-                "primal_obj": _mpstr(row.lp_primal_obj, 50),
-                "dual_obj": _mpstr(row.lp_dual_obj, 50),
-                "duality_gap": _mpstr(row.lp_duality_gap, 50),
-                "delta_cross_lp_bound": row.delta_cross_lp_bound,
             }
             for row in rows
         ])
@@ -873,14 +628,6 @@ def main(dps: int = 50) -> int:
             "embedded values in the (18, 21) decomposition come from "
             "prop:per-nucleon-shift-additive-linearity (already proven "
             "and verified at A=2..6)."
-        )
-        .add_caveat(
-            "LP active-set is a DISCRETE invariant (the cardinality of "
-            "{i : y_i^* > 0}) — robust to ~1e-9 float jitter. Scipy "
-            "linprog (f64) is used as the discrete oracle; every "
-            "numerical value in the witness is recomputed in mpmath at "
-            "the requested dps precision via a high-precision linear "
-            "solve restricted to the active basis."
         )
         .add_caveat(
             "The shift_NF symbolic-q computation (build_atom_nf_sym in "
@@ -902,18 +649,6 @@ def main(dps: int = 50) -> int:
             computed=row.shift_naive_sum,
             expected=row.shift_closed,
             source="prop:per-nucleon-shift-additive-linearity",
-        )
-        builder.add_assertion(
-            f"delta_cross_le_lp_bound_{row.atom}",
-            computed=bool(abs(row.delta_join_cross) <= row.delta_cross_lp_bound),
-            expected=True,
-            source="prop:operator-selection-lp (active-set bound)",
-        )
-        builder.add_assertion(
-            f"lp_duality_gap_small_{row.atom}",
-            computed=bool(row.lp_duality_gap < mp.mpf("1e-40")),
-            expected=True,
-            source="LP strong duality (mpmath recompute)",
         )
 
     builder.add_assertion(

@@ -14,12 +14,12 @@ $$
 $$
   C(\varrho) \;=\; \mathrm{tr}_M(\rho(\beta_K)).
 $$
-*Then $C(\varrho)$ is the Jones polynomial of $K$ ([Jones–Markov trace](#thm:jones-markov-trace)),*
+*A raw Markov trace depends on the braid, not only on its closure. With the writhe $e$ and strand count $n$ of $\beta_K$, the normalisation of [the Markov pair](#prop:markov-pair-z2) turns $C(\varrho)$ into the Jones polynomial of $K$ ([Jones–Markov trace](#thm:jones-markov-trace)),*
 $$
-  C(\varrho) \;=\; J_K(q).
+  q^{-2e}\,[2]_q^{\,n-1}\,C(\varrho) \;=\; J_K(q).
 $$
 *Consequently*
 $$
-  J_K(q) \;=\; T_{\mathrm{reg}}(\varrho) \;-\; E_{\mathrm{cat}}(\varrho):
+  J_K(q) \;=\; q^{-2e}\,[2]_q^{\,n-1}\bigl(T_{\mathrm{reg}}(\varrho) \;-\; E_{\mathrm{cat}}(\varrho)\bigr):
 $$
-*The fundamental Jones polynomial is exactly the self-energy that the Möbius renormalization subtracts. The fundamental Jones data embeds into the Möbius two-point data as its contact / diagonal term; the converse map loses the off-diagonal fusion content $\Delta(e_\lambda) = \sum_{\mu\nu} N^\lambda_{\mu\nu}\, e_\mu \otimes e_\nu$.*
+*Up to that normalisation, the fundamental Jones polynomial is exactly the self-energy that the Möbius renormalization subtracts. The fundamental Jones data embeds into the Möbius two-point data as its contact / diagonal term; the converse map loses the off-diagonal fusion content $\Delta(e_\lambda) = \sum_{\mu\nu} N^\lambda_{\mu\nu}\, e_\mu \otimes e_\nu$.*

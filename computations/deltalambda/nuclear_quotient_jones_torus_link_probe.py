@@ -103,10 +103,19 @@ def main() -> int:
     all_ok &= check("hopf_matches_jonesviamarkovtrace_closed_form",
                     lean_hopf, jones_hopf_file)
 
-    # Numeric sanity at q = 4:
+    # Numeric sanity at q = 4 (exact Rational formatted at full compute precision):
+    import sys as _p_sys
+    _sub_dir = os.path.join(_HERE, "..", "substrate")
+    if _sub_dir not in _p_sys.path:
+        _p_sys.path.insert(0, _sub_dir)
+    import mpmath as mp
+    from _precision import fmt, set_compute_dps
+    set_compute_dps()
     subs = {q: 4}
-    numeric = {f"tr_sigma1_pow_{k}_at_q4": float(_sigma_pow_trace(h, z, k).subs(subs))
-               for k in (1, 2, 3)}
+    numeric = {}
+    for k in (1, 2, 3):
+        val = sp.Rational(_sigma_pow_trace(h, z, k).subs(subs))
+        numeric[f"tr_sigma1_pow_{k}_at_q4"] = fmt(mp.mpf(val.p) / mp.mpf(val.q))
 
     with open(os.path.abspath(__file__), "rb") as _f:
         src = _f.read()

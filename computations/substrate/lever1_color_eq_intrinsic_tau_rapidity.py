@@ -22,7 +22,7 @@ import json
 import os
 import mpmath as mp
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 set_compute_dps()  # q₀ is READ from the canonical source, never typed here. It was a hardcoded
 # literal "1.1099785955573347198997632204832250266562084087802" -- the MUON
 # value -- while this producer's witness declared `q0Anchor: proton`. Declared
@@ -101,6 +101,7 @@ def report(q, label):
     theta_cand = 2*mp.pi*Imt
     tau_binding = 3*(3*q**4 + 8*q**2 + 3)/(4*q*(q + 1)**2)
     theta_binding = mp.acosh(tau_binding/2)
+    rel_err = abs(theta_cand - theta_binding) / abs(theta_binding)
     return {
         "label": label, "q": mp.nstr(q, 12),
         "j_curve": mp.nstr(mp.re(j), 8),
@@ -110,26 +111,26 @@ def report(q, label):
         "Im_tau_E": mp.nstr(Imt, 10),
         "theta_cand_2pi_Im": mp.nstr(theta_cand, 10),
         "theta_binding": mp.nstr(theta_binding, 10),
-        "rel_err": float(abs(theta_cand - theta_binding)/abs(theta_binding)),
+        "rel_err": fmt(rel_err),
     }
 
 r1 = report(mp.mpf(1), "classical q=1")
 r0 = report(Q0, "substrate q0")
 
 # q-slope decisiveness: how much does each move from q=1 to q0?
-dtheta_binding = float(mp.mpf(r0["theta_binding"]) - mp.mpf(r1["theta_binding"]))
-dtheta_cand = float(mp.mpf(r0["theta_cand_2pi_Im"]) - mp.mpf(r1["theta_cand_2pi_Im"]))
+dtheta_binding = mp.mpf(r0["theta_binding"]) - mp.mpf(r1["theta_binding"])
+dtheta_cand = mp.mpf(r0["theta_cand_2pi_Im"]) - mp.mpf(r1["theta_cand_2pi_Im"])
 
 results = {"classical_q1": r1, "substrate_q0": r0,
-           "dtheta_binding_q1_to_q0": dtheta_binding,
-           "dtheta_cand_q1_to_q0": dtheta_cand,
+           "dtheta_binding_q1_to_q0": fmt(dtheta_binding),
+           "dtheta_cand_q1_to_q0": fmt(dtheta_cand),
            "theta_binding_q0": r0["theta_binding"], "theta_cand_q0": r0["theta_cand_2pi_Im"]}
 
-hit_value = r0["rel_err"] < 0.01
+hit_value = mp.mpf(r0["rel_err"]) < mp.mpf("0.01")
 # does the candidate track the q-dependence (same sign + within 3x magnitude)?
 tracks_q = bool(dtheta_binding != 0 and dtheta_cand != 0
                 and (dtheta_binding*dtheta_cand > 0)
-                and (1/3 < abs(dtheta_cand/dtheta_binding) < 3))
+                and (mp.mpf(1) / 3 < abs(dtheta_cand / dtheta_binding) < 3))
 assertions = {
     "tau_E_validated_by_kleinj_q1": r1["j_validates"],
     "tau_E_validated_by_kleinj_q0": r0["j_validates"],
@@ -163,8 +164,8 @@ witness["verdict"] = (
      "INTRINSIC MISS (scope-(a) on the principled candidate): tau_E is validated (kleinj*1728=j "
      "to <1e-6), but the torus-calibrated candidate theta_cand = 2 pi Im(tau_E) = " +
      r0["theta_cand_2pi_Im"] + " misses theta_binding = " + r0["theta_binding"] +
-     f" at q0 (6.5x), and its q-slope ({dtheta_cand:.2e}) is ~6x flatter than theta_binding's "
-     f"({dtheta_binding:.2e}). Reason: Im(tau_E)~0.93 -> the color E_q is GENERIC, not near the "
+     f" at q0 (6.5x), and its q-slope ({mp.nstr(dtheta_cand, 3)}) is ~6x flatter than theta_binding's "
+     f"({mp.nstr(dtheta_binding, 3)}). Reason: Im(tau_E)~0.93 -> the color E_q is GENERIC, not near the "
      "Tate/cusp regime where the torus calibration (theta_torus=2 pi Im tau_torus, Im~0.03) lives. "
      "Scope (a): rules out THIS principled candidate, not every intrinsic invariant (a j-tuned one "
      "would be fishing). With the monodromy (integer-trace) and transport (too-small) negatives, "
@@ -183,8 +184,8 @@ with open(out, "w", encoding="utf-8") as f:
 for r in (r1, r0):
     print(f"[{r['label']}] j={r['j_curve']} (kleinj {r['j_from_tau_kleinj']}, ok={r['j_validates']})")
     print(f"    tau_E={r['tau_E']}  Im={r['Im_tau_E']}")
-    print(f"    theta_cand(2pi Im)={r['theta_cand_2pi_Im']}   theta_binding={r['theta_binding']}   rel={r['rel_err']:.4f}")
-print(f"\nq-slope: dtheta_binding={dtheta_binding:.3e}  dtheta_cand={dtheta_cand:.3e}")
+    print(f"    theta_cand(2pi Im)={r['theta_cand_2pi_Im']}   theta_binding={r['theta_binding']}   rel={mp.nstr(mp.mpf(r['rel_err']), 5)}")
+print(f"\nq-slope: dtheta_binding={mp.nstr(dtheta_binding, 4)}  dtheta_cand={mp.nstr(dtheta_cand, 4)}")
 for k, v in assertions.items():
     print(f"  [{'PASS' if v else '----'}] {k}")
 print(f"\nverdict: {witness['verdict']}\nwitness -> {out}")

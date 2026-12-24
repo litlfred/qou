@@ -82,8 +82,13 @@
     }
   },
   "provenance": {
-    "headSha": "eacf7ca73101030f04c9f788e9f705839bef23c3",
+    "headSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
     "producer": "computations/qbeta/qbeta_covariance_kernel_scale_probe.py",
-    "elapsed_s": 3.764
-  }
+    "elapsed_s": 3.506
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T19:01:02.621638+00:00",
+  "scriptFile": "qbeta_covariance_kernel_scale_probe.py",
+  "scriptHash": "8512297c3b01",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

@@ -174,6 +174,7 @@ def main() -> int:
             _skipped_zero.append(name)
             continue
         try:
+            # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
             rel = mp.pslq([sub_residual, val], tol=mp.mpf("1e-22"), maxcoeff=1000000)
             _ran.append(name)
             if rel and rel[0] != 0:

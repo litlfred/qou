@@ -7,36 +7,6 @@
     "path": "folio/quantum-observable-universe/mass-endomorphism/gb-spectral-sequence"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
-        "reviewed_at": "2026-08-08T08:22:35.606Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-sweep",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
-    "milnor-amalgamated-flow": [
-      {
-        "result": "pass",
-        "notes": "Rewrote mass-endomorphism_seq3.md for Milnor standards: improved economy, declarative voice, preserved structure.",
-        "reviewed_at": "2026-07-07T14:26:56.118359Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "milnor-editor",
-          "version": "v1",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.118359Z"
-        },
-        "field_hash": {
-          "md": "d89453e3ae40",
-          "ts": "3fded86d4015"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -93,6 +63,85 @@
         "reviewed_at": "2026-12-11T21:48:24.733Z",
         "reviewed_sha": "f99dbc70291c40904a06b309ae4c3d156d4b82bf",
         "evidence": "lean.ref QOU.BraidKnot.gb_spectral_sequence_filtration (GBSpectralSequenceFiltration.lean:206-235) compiles, axioms propext/Classical.choice/Quot.sound, no sorry. Part (1): conjunct 1 = mul_le_of_generated (L_a L_b <= L_{a+b} from generation in degree one with G={1}u{T_s}; the Hecke inputs L_0=R.1, T_w=T_s T_sw, the step rule are hypotheses supplied by the Setting rule, as the .md proof says); conjunct 2 = hochschildDiff_mem (d F^p C^k <= F^p C^{k+1}, signs match the displayed differential; cochains as functions of tuples, multilinear case is a special case, explained in .md); F^{p+1}<=F^p is InFiltration.anti and the Z-extension is extZ_mul, both proved in the same file (lines 85-103, 192-194) but not conjuncts of the bundle (note). Part (2): conjuncts 3-4 = hochschild_coxeter_weight_bounds and coxeter_hochschild_diff_vanishes_above_k_plus_two_N (window [-N,kN], d_r=0 for r>(k+2)N), matching .md (2). Existence/E_0/E_1 (Weibel Thm 5.4.1), convergence (Classical Convergence Thm 5.5.1), d o d=0 and HH^0 (sec 9.1), separable vanishing (sec 9.2, Thm 9.2.11) are provedIn weibel1994: locators verified against the Weibel chapter PDFs at math.mit.edu/~hrm/palestine/weibel/. Narrative proof explains the induction and the face-weight bookkeeping. Old part (2) is in rem:gb-spectral-sequence-first-page with bean qou-6ks0; beans qou-qek8/qou-liep exist."
+      },
+      {
+        "field_hash": {
+          "md": "46d79691403e",
+          "ts": "f51a41c1642d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-16480",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T19:15:22.403Z",
+        "reviewed_sha": "d9efb82faf051565a7600e5b8c40c6e37d33d79a",
+        "evidence": "Statement parts (1)-(3) match QOU.BraidKnot.gb_spectral_sequence_length at d9efb82faf: conjunct 1 multiplicativity of a filtration generated in degree one (L0 acts, L_{a+1} in closure G*L_a, G L_b in L_{b+1}); conjunct 2 Hochschild coboundary preserves F^p over any multiplicatively filtered ring; conjunct 3 weight window [-N, kN]; conjunct 4 page bound d_r = 0 for r > (k+2)N under a bounded window; conjunct 5 = FirstPage.PermLength.perm_hecke_e1_eq_hh_nilCoxeter_full for H_{n+1} over S_{n+1} with generic parameter h (the narrative h = q - q^-1 is an instance): E1Denom in Z1 (d o d = 0 via permHeckeC_assoc), proj_p sends Z1 to weight-p d_NC-cocycles of the nil-Coxeter table, every such cocycle is hit, proj_p x is a d_NC-coboundary iff x in d(F^p)+F^{p+1}, and in degree 0 kernel is F^{p+1}; this is exactly the narrative four-step proof of part (2) (graded pieces, top-length part is nil-Coxeter, d_0 = d_NC, E_1 = H(E_0) with Weibel Z_r/B_r). Existence/convergence of the spectral sequence and separable vanishing are cited to weibel1994 as the narrative says. Authoring thread reports lean-direct compiled, standard axioms.",
+        "notes": "Non-blocking: Lean indexes the Hecke algebra as H_{n+1} on S_{n+1} and uses a free parameter h in place of q - q^-1; the .ts authorNote says so. The n = 2..5 example table is computational and outside the Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "2f07114f1786",
+          "ts": "d8e63e40f5f2",
+          "lean": "975fea4b60d5",
+          "lean_statement": "4db2ca9ff1e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:06:49.189Z",
+        "reviewed_sha": "e72006cfac52d188baa7b4fa05d4f66245f998b2",
+        "evidence": "gb_spectral_sequence_full = gb_spectral_sequence_converges plus hecke_split_abutment: vanishing by the matrix-unit separability family as in the narrative; centre rank by centreEquiv (Lean proves it over any ring with q a unit, narrative counts simple factors)."
+      },
+      {
+        "field_hash": {
+          "md": "c1b83131c6ba",
+          "ts": "7a03557532d3",
+          "lean": "f25e8ada463f",
+          "lean_statement": "07f846b6b662"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "16215fb626386c0509789fe6f0ce7edc1903a65a",
+        "notes": "Read against gb_spectral_sequence_full: convergence over any ring, and hecke_split_abutment for H_n(R,q) isomorphic to a product of endomorphism algebras of R^d over a commutative ring; the averaging over matrix units in the split case is the Lean argument."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote mass-endomorphism_seq3.md for Milnor standards: improved economy, declarative voice, preserved structure.",
+        "reviewed_at": "2026-07-07T14:26:56.118359Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.118359Z"
+        },
+        "field_hash": {
+          "md": "d89453e3ae40",
+          "ts": "3fded86d4015"
+        }
       }
     ],
     "proof-statement-integrity": [

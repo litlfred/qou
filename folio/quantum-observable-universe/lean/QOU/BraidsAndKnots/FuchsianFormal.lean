@@ -148,12 +148,13 @@ end Recursion
 
 section Resolvent
 
-/-- **Resolvent from an annihilating polynomial.** In an algebra over a field, if `p(T) = 0` and
-`p(k) ≠ 0`, then `k − T` is a unit; its inverse is `q(T)/p(k)` where
-`p − p(k) = (X − k) q`. -/
-theorem isUnit_algebraMap_sub_of_aeval {K V : Type*} [Field K] [Ring V] [Algebra K V]
-    (T : V) (p : K[X]) (hp : aeval T p = 0) (k : K) (hk : p.eval k ≠ 0) :
+/-- **Resolvent from an annihilating polynomial, over a commutative ring.** In an algebra over a
+commutative ring, if `p(T) = 0` and `p(k)` is a unit, then `k − T` is a unit; its inverse is
+`p(k)⁻¹ q(T)` where `p − p(k) = (X − k) q`. -/
+theorem isUnit_algebraMap_sub_of_aeval_of_isUnit {K V : Type*} [CommRing K] [Ring V] [Algebra K V]
+    (T : V) (p : K[X]) (hp : aeval T p = 0) (k : K) (hk : IsUnit (p.eval k)) :
     IsUnit (algebraMap K V k - T) := by
+  obtain ⟨u, hu⟩ := hk
   obtain ⟨q, hq⟩ := X_sub_C_dvd_sub_C_eval (a := k) (p := p)
   have hq' : p - C (p.eval k) = q * (X - C k) := by rw [hq, mul_comm]
   have e1 := congrArg (aeval T) hq
@@ -163,11 +164,21 @@ theorem isUnit_algebraMap_sub_of_aeval {K V : Type*} [Field K] [Ring V] [Algebra
     rw [← neg_neg (algebraMap K V (p.eval k)), e1]; noncomm_ring
   have key' : aeval T q * (algebraMap K V k - T) = algebraMap K V (p.eval k) := by
     rw [← neg_neg (algebraMap K V (p.eval k)), e2]; noncomm_ring
-  refine ⟨⟨algebraMap K V k - T, algebraMap K V (p.eval k)⁻¹ * aeval T q, ?_, ?_⟩, rfl⟩
-  · rw [← mul_assoc, ← Algebra.commutes, mul_assoc, key, ← map_mul, inv_mul_cancel₀ hk, map_one]
-  · rw [mul_assoc, key', ← map_mul, inv_mul_cancel₀ hk, map_one]
+  have hinv : algebraMap K V ↑u⁻¹ * algebraMap K V (p.eval k) = 1 := by
+    rw [← map_mul, ← hu, Units.inv_mul, map_one]
+  refine ⟨⟨algebraMap K V k - T, algebraMap K V ↑u⁻¹ * aeval T q, ?_, ?_⟩, rfl⟩
+  · rw [← mul_assoc, ← Algebra.commutes, mul_assoc, key, hinv]
+  · rw [mul_assoc, key', hinv]
 
-variable {K R : Type*} [Field K] [Ring R] [Algebra K R]
+/-- **Resolvent from an annihilating polynomial.** In an algebra over a field, if `p(T) = 0` and
+`p(k) ≠ 0`, then `k − T` is a unit; the case of `isUnit_algebraMap_sub_of_aeval_of_isUnit` where
+every nonzero scalar is a unit. -/
+theorem isUnit_algebraMap_sub_of_aeval {K V : Type*} [Field K] [Ring V] [Algebra K V]
+    (T : V) (p : K[X]) (hp : aeval T p = 0) (k : K) (hk : p.eval k ≠ 0) :
+    IsUnit (algebraMap K V k - T) :=
+  isUnit_algebraMap_sub_of_aeval_of_isUnit T p hp k (isUnit_iff_ne_zero.2 hk)
+
+variable {K R : Type*} [CommRing K] [Ring R] [Algebra K R]
 
 /-- `ad_A` as a `K`-linear endomorphism of `R`. -/
 def adL (A : R) : Module.End K R := LinearMap.mulLeft K A - LinearMap.mulRight K A
@@ -181,12 +192,19 @@ theorem indicial_eq (A : R) (k : ℕ) :
     nsmul_eq_mul]
   rfl
 
-/-- **Non-resonance from an annihilating polynomial of `ad_A`.** -/
-theorem nonResonant_of_aeval (A : R) (p : K[X]) (hp : aeval (adL (K := K) A) p = 0)
-    (hk : ∀ k : ℕ, 0 < k → p.eval (k : K) ≠ 0) : NonResonant A := by
+/-- **Non-resonance from an annihilating polynomial of `ad_A`, over a commutative ring**: it is
+enough that `p(k)` be a unit for every `k ≥ 1`. -/
+theorem nonResonant_of_aeval_of_isUnit (A : R) (p : K[X]) (hp : aeval (adL (K := K) A) p = 0)
+    (hk : ∀ k : ℕ, 0 < k → IsUnit (p.eval (k : K))) : NonResonant A := by
   intro k hk0
   rw [indicial_eq (K := K)]
-  exact (Module.End.isUnit_iff _).1 (isUnit_algebraMap_sub_of_aeval _ p hp _ (hk k hk0))
+  exact (Module.End.isUnit_iff _).1 (isUnit_algebraMap_sub_of_aeval_of_isUnit _ p hp _ (hk k hk0))
+
+/-- **Non-resonance from an annihilating polynomial of `ad_A`**, over a field: `p(k) ≠ 0`. -/
+theorem nonResonant_of_aeval {K R : Type*} [Field K] [Ring R] [Algebra K R] (A : R) (p : K[X])
+    (hp : aeval (adL (K := K) A) p = 0) (hk : ∀ k : ℕ, 0 < k → p.eval (k : K) ≠ 0) :
+    NonResonant A :=
+  nonResonant_of_aeval_of_isUnit A p hp fun k hk0 => isUnit_iff_ne_zero.2 (hk k hk0)
 
 end Resolvent
 

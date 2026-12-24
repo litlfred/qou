@@ -1,26 +1,21 @@
-Let $(\mathbf{C}, A, \tau)$ define a [QOU](#def:quantum-observable-universe) with [aether parameter](#def:aether-parameter) $q > 1$, generic (not a root of unity). Let $\{V_j\}_{j \in \frac{1}{2}\mathbb{Z}_{\geq 0}}$ denote the simple objects of $\mathbf{C}$ indexed by spin $j$, with vector-space dimension $2j + 1$ and categorical (quantum) dimension $\dim_q(V_j) = [2j+1]_q$. For indices $-j \leq m, n \leq j$, define the **matrix coefficient**
+Let $(\mathbf{C}, A, \tau)$ define a [QOU](#def:quantum-observable-universe) with [aether parameter](#def:aether-parameter) $q > 1$, and let $A$ be the coordinate algebra of $\mathrm{SU}_q(2)$ over $\mathbb{R}$, with its star $x \mapsto x^\dagger$ and Haar state $\int_A$. Let $\{V_j\}_{j \in \frac{1}{2}\mathbb{Z}_{\geq 0}}$ denote the simple objects of $\mathbf{C}$ indexed by spin $j$, with vector-space dimension $2j + 1$ and quantum dimension $[2j+1]_q$. For $-j \leq m, n \leq j$ let $D^j_{mn} \in A$ be the **matrix coefficients** of $V_j$ in an orthonormal weight basis $\{e^j_m\}$ of $\tau(V_j)$, so that
 
 $$
-  D^j_{mn}
-  = 
-  (\mathrm{ev}_{V_j} \otimes \mathrm{id})
-  \circ (\mathrm{id} \otimes e^j_m \otimes (e^j_n)^\vee)
-  \circ \mathrm{coev}_{V_j}
-   \in  A,
+  \Delta D^j_{mn} = \sum_k D^j_{mk} \otimes D^j_{kn}, \qquad (D^j_{mn})^\dagger = S(D^j_{nm}).
 $$
 
-where $\{e^j_m\}$ forms an orthonormal basis of $\tau(V_j)$, and $\mathrm{ev}, \mathrm{coev}$ represent the rigid evaluation and coevaluation maps.
+At $j = \tfrac12$ this is the fundamental matrix $D^{1/2} = \begin{pmatrix} a & -qc^\dagger \\ c & a^\dagger\end{pmatrix}$, with $m = \tfrac12$ the first row. Then \cite[Thm. 5.7]{woronowicz1987}, \cite{klimyk-schmudgen1997}:
 
-Then \cite[Thm. 5.7]{woronowicz1987}, \cite{klimyk-schmudgen1997}:
-
-*(a) Twisted orthogonality.* The Haar state $\int_A$ is not a trace for $q \ne 1$, and orthogonality carries the pivotal twist. Let $F_j$ be the pivotal (Woronowicz) matrix on $\tau(V_j)$, diagonal in the weight basis with entries $q^{\pm 2n}$ and $\mathrm{tr}\,F_j = [2j+1]_q$. Then
+*(a) Twisted orthogonality.* For all indices
 
 $$
   \int_A (D^j_{mn})^\dagger \cdot D^{j'}_{m'n'}
-  = 
-  \delta_{jj'}\delta_{mm'}\delta_{nn'}\,\frac{(F_j^{\mp 1})_{mm}}{[2j+1]_q},
+  =
+  \delta_{jj'}\delta_{mm'}\delta_{nn'}\,\frac{q^{2m}}{[2j+1]_q}.
 $$
 
-the weight depending on the row index $m$, and the sign of the exponent being fixed by the order of the product and by whether the Woronowicz parameter is $q$ or $q^{-1}$ \cite{woronowicz1987, klimyk-schmudgen1997}. Summing over $m$ recovers unitarity, $\sum_m \int_A (D^j_{mn})^\dagger D^j_{mn} = 1$. The untwisted value $1/[2j+1]_q$ for every $(m, n)$ is false: at $j = \tfrac12$, with $D^{1/2}$ the fundamental matrix $\begin{pmatrix} a & -qc^\ast \\ c & a^\ast\end{pmatrix}$, the Haar state gives $\int_A c^\ast c = q^{\mp1}/[2]_q$ and $\int_A a^\ast a = q^{\pm1}/[2]_q$, which differ: $a$ and $c$ sit in different rows of one column.
+The weight depends on the row index $m$ alone. It is the diagonal of the pivotal (Woronowicz) matrix, and it is present because the Haar state is not a trace for $q \ne 1$. Since $\sum_m q^{2m} = [2j+1]_q$, summing over the rows recovers unitarity, $\sum_m \int_A (D^j_{mn})^\dagger D^j_{mn} = 1$.
 
-*(b) Completeness at generic $q$.* The matrix coefficients of all $V_j$ span a dense subalgebra of the Hilbert completion $L^2(A) = \overline{A}^{\int_A}$, and the rescaled coefficients $[2j+1]_q^{1/2}\,(F_j^{\mp 1})_{mm}^{-1/2} D^j_{mn}$ form an orthonormal basis \cite{woronowicz1987, klimyk-schmudgen1997}. This uses every spin $j \in \tfrac12\mathbb{Z}_{\ge 0}$, so it is a statement about the generic-$q$ category, which has infinitely many simple objects and is not a finite modular category. At a root of unity only finitely many $j$ occur and no such infinite decomposition holds.
+*(b) Completeness.* The coefficients $D^j_{mn}$, over all $j \in \tfrac12\mathbb{Z}_{\ge 0}$ and all $m, n$, are a basis of the vector space $A$.
+
+*(c) The Hilbert space.* The form $\langle x, y\rangle = \int_A x^\dagger y$ is an inner product on $A$, and the rescaled coefficients $q^{-m}\,[2j+1]_q^{1/2}\, D^j_{mn}$ are an orthonormal basis of the completion $L^2(A)$.

@@ -166,114 +166,10 @@ theorem disjoint_not_imp_uniformSeparation (m : M) :
   rw [hexp] at hbound
   linarith
 
-/-! ## 8. The realisable-triples restriction — §7's open sub-item, CLOSED
+/-! ## 8. The realisable-triples restriction
 
-§7 proved that Möbius invariance forces `f d = f 1 / d ^ 2`, and its docstring
-flags one honest gap: `MobiusInvariantKernel` quantifies over **unconstrained**
-positive triples `(d, da, db)`, while a geometrically realisable triple is three
-distances among three points of `ℝ³` and must satisfy the triangle
-inequalities. The witness §7 uses, `(1, 1/d, 1)`, needs `d ≥ 1/2`; the natural
-alternative `da = db = 1/√d` covers only `d ≤ 4`. Neither family reaches all of
-`(0, ∞)`, so §7 left open whether the characterisation survives the restriction.
-
-**It does.** The mistake in §7's framing was looking for a *single* witness
-family. The realisable hypothesis is a **two-parameter** family, and that is
-enough room to bootstrap.
-
-Take the isosceles configuration `da = db = t` with chord `c`. Of the three
-triangle inequalities only `c ≤ 2t` binds — `t ≤ c + t` holds for free — and
-invariance reads
-
-    f (c / t²) = t⁴ · f c        whenever  0 < c,  0 < t,  c ≤ 2t.
-
-That is `isoscelesStep`, and the rest is two applications of it:
-
-* **`x ≤ 4`:** take `c = 1`, `t = 1/√x`. Realisable exactly when `√x ≤ 2`, i.e.
-  `x ≤ 4`, which is the hypothesis; the argument lands on `c/t² = x`.
-* **`x > 4`:** take `c = 1/x`, `t = 1/x`. Realisable because `1/x ≤ 2/x`, and
-  again `c/t² = x`. Now `c = 1/x < 1/4`, so the first case applies to `f c`, and
-  substituting gives the result.
-
-So the restricted hypothesis is **not** weaker in its consequence, and §7's
-result may now be cited without the caveat. Bean `qou-zfs6`.
-
-**What this does not do.** It does not make the triples *geometric*: `Realisable`
-is the triangle-inequality predicate on three reals, which is exactly the
-condition for three points of `ℝ³` to realise them, but no points are
-constructed here. And it says nothing about the FHW crossing bound or the mutual
-channel's magnitude — it is purely about the kernel's functional form.
--/
-
-/-- **The isosceles step.** With the inversion centre equidistant from both
-    curve points (`da = db = t`), only `c ≤ 2t` binds, and invariance becomes a
-    clean scaling law. This is the two-parameter freedom §7's single-witness
-    search missed. -/
-theorem isoscelesStep {f : ℝ → ℝ} (h : MobiusInvariantOnRealisable f)
-    {c t : ℝ} (hc : 0 < c) (ht : 0 < t) (hle : c ≤ 2 * t) :
-    f (c / t ^ 2) = t ^ 4 * f c := by
-  have hr : Realisable c t t :=
-    ⟨hc, ht, ht, by linarith, by linarith, by linarith⟩
-  have key := h c t t hr
-  rw [show t * t = t ^ 2 by ring] at key
-  have ht2 : (t : ℝ) ^ 2 ≠ 0 := by positivity
-  field_simp at key
-  linarith [key]
-
-
-/-- Step one: the characterisation on `(0, 4]`, from `c = 1` and `t = 1/√x`. -/
-theorem realisable_inverse_square_of_le_four
-    {f : ℝ → ℝ} (h : MobiusInvariantOnRealisable f)
-    {x : ℝ} (hx : 0 < x) (hx4 : x ≤ 4) :
-    f x = f 1 / x ^ 2 := by
-  set s := Real.sqrt x with hs
-  have hs0 : 0 < s := Real.sqrt_pos.mpr hx
-  have hsx : s ^ 2 = x := Real.sq_sqrt hx.le
-  have hs2 : s ≤ 2 := by
-    have : Real.sqrt x ≤ Real.sqrt 4 := Real.sqrt_le_sqrt hx4
-    rwa [show Real.sqrt 4 = 2 by
-      rw [show (4:ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 2)]] at this
-  have ht : (0:ℝ) < 1 / s := by positivity
-  have hle : (1:ℝ) ≤ 2 * (1 / s) := by
-    have hinv : s * (1 / s) = 1 := by field_simp
-    nlinarith [hinv, hs2, ht, hs0]
-  have hstep := isoscelesStep h (by norm_num : (0:ℝ) < 1) ht hle
-  have harg : (1:ℝ) / (1 / s) ^ 2 = x := by
-    field_simp; linarith [hsx]
-  rw [harg] at hstep
-  rw [hstep]
-  have : (1 / s) ^ 4 = 1 / x ^ 2 := by
-    have : s ^ 4 = x ^ 2 := by nlinarith [hsx]
-    field_simp; linarith [this]
-  rw [this]; ring
-
-
-/-- **§7's open sub-item, closed: the restricted hypothesis still forces the
-    inverse square, on all of `(0, ∞)`.**
-
-    So `mobiusInvariant_forces_inverse_square` may be cited without its
-    realisability caveat: no conclusion of §7 depended on triples the geometry
-    cannot present. -/
-theorem realisable_forces_inverse_square
-    {f : ℝ → ℝ} (h : MobiusInvariantOnRealisable f)
-    {x : ℝ} (hx : 0 < x) :
-    f x = f 1 / x ^ 2 := by
-  rcases le_or_gt x 4 with hx4 | hx4
-  · exact realisable_inverse_square_of_le_four h hx hx4
-  · -- `c = t = 1/x`: realisable since `1/x ≤ 2/x`, and `c / t ^ 2 = x`.
-    have hxpos : (0:ℝ) < 1 / x := by positivity
-    have hle : (1:ℝ) / x ≤ 2 * (1 / x) := by linarith [hxpos]
-    have hstep := isoscelesStep h hxpos hxpos hle
-    have harg : (1:ℝ) / x / (1 / x) ^ 2 = x := by field_simp
-    rw [harg] at hstep
-    -- `1/x < 1/4 ≤ 4`, so step one applies to `f (1/x)`
-    have hsmall : (1:ℝ) / x ≤ 4 := by
-      have hx0 : (0:ℝ) < x := by linarith
-      have : (1:ℝ) / x ≤ 1 := by rw [div_le_one hx0]; linarith
-      linarith
-    have hinner := realisable_inverse_square_of_le_four h hxpos hsmall
-    rw [hstep, hinner]
-    field_simp
-
+`realisable_forces_inverse_square` and its division-free form `realisableScaling_forces`,
+over any ordered commutative ring, are in `QOU.Core.MobiusMutualChannelAlgebra`. -/
 
 end MobiusMutualChannel
 
@@ -294,73 +190,12 @@ variable {M : Type*} {n : ℕ}
 end LinkEmbedding
 namespace MobiusMutualChannel
 
-/-- **THE DISCRIMINATOR.** Möbius invariance forces the inverse square.
-
-    No ansatz, no fitted exponent, no appeal to the measured numbers: the
-    hypothesis is the symmetry alone, and the conclusion is the kernel. Any
-    orientation-blind functional of separation that is Möbius invariant against
-    the arclength density *is* `f(1)/d²` — so the mutual channel's `1 / sep ^ 2`
-    is the unique such kernel up to the overall constant.
-
-    This is what §§1-6 could not supply. Those sections admit a whole class of
-    candidates; this one cuts the class to a single ray.
-
-    **🛑 SCOPE — the hypothesis is stronger than the geometry supplies, and the
-    gap is at small chord.** `MobiusInvariantKernel` quantifies over
-    *unconstrained* positive triples `(d, da, db)`. A geometrically realisable
-    triple is three distances among three points of `ℝ³`, so it must satisfy the
-    triangle inequalities; the witness this proof uses, `(1, 1/d, 1)`, needs
-    `1/d ≤ 2`, i.e. **`d ≥ 1/2`**. For `d < 1/2` that triple is not realisable by
-    any configuration, so the conclusion at small `d` rests on invariance over
-    triples the geometry never presents.
-
-    Taking `da = db = 1/√d` instead is realisable for `d ≤ 4` and fails past it,
-    so neither single *witness family* covers `(0, ∞)`.
-
-    **🟩 RESOLVED in §8 below — this caveat is retained as the record of the gap,
-    not as a live one.** The restricted hypothesis gives the same conclusion:
-    `realisable_forces_inverse_square` proves `f x = f 1 / x ^ 2` on all of
-    `(0, ∞)` from `MobiusInvariantOnRealisable` alone. The gap was in the search,
-    not in the mathematics — looking for ONE witness family missed that the
-    realisable hypothesis is a two-parameter family, and the isosceles
-    configuration `da = db = t` bootstraps from `(0, 4]` to everything.
-
-    So this theorem MAY now be cited as forced by invariance over geometrically
-    realisable triples; cite `realisable_forces_inverse_square` when that is the
-    hypothesis you have. Bean `qou-zfs6`. -/
-theorem mobiusInvariant_forces_inverse_square
-    {f : ℝ → ℝ} (hf : MobiusInvariantKernel f) {d : ℝ} (hd : 0 < d) :
-    f d = f 1 / d ^ 2 := by
-  have hd' : d ≠ 0 := ne_of_gt hd
-  -- Evaluate the invariance law at chord `1`, with the inversion centre placed
-  -- so that `da * db = 1 / d`; the transformed chord is then exactly `d`.
-  have h := hf 1 (1 / d) 1 one_pos (by positivity) one_pos
-  have hrw : (1 : ℝ) / (1 / d * 1) = d := by field_simp
-  rw [hrw] at h
-  -- `h : f d * (1 / (1 / d) ^ 2) * (1 / 1 ^ 2) = f 1`, i.e. `f d * d ^ 2 = f 1`.
-  field_simp at h
-  field_simp
-  linarith [h]
-
-
 end MobiusMutualChannel
 namespace LinkEmbedding
 variable {M : Type*} {n : ℕ}
 
 end LinkEmbedding
 namespace MobiusMutualChannel
-
-/-- The converse: the inverse-square kernel really is Möbius invariant, so the
-    characterisation above is not vacuous. Together with it, `1/d²` is the
-    unique Möbius-invariant separation kernel up to scale. -/
-theorem inverse_square_mobiusInvariant :
-    MobiusInvariantKernel (fun d => 1 / d ^ 2) := by
-  intro d da db hd hda hdb
-  have hd' : d ≠ 0 := ne_of_gt hd
-  have hda' : da ≠ 0 := ne_of_gt hda
-  have hdb' : db ≠ 0 := ne_of_gt hdb
-  field_simp
-
 
 end MobiusMutualChannel
 namespace LinkEmbedding

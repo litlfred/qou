@@ -95,7 +95,8 @@ import mpmath as mp  # noqa: E402
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 
 N_MAX = 5          # H_5 has dim 120 -> a 120x120 Gram; H_6 (720) is out of reach here
 

@@ -1,0 +1,5 @@
+P11 | r = (2*q - 1)/q | K = (2*q - 1)/(q*(q - 1)) | coef of ln x = 3*(2*q - 1)/(4*q*(q - 1)) | coef=1 real roots: [0.34861218, 2.1513878] | X_V needed: 4*(q - 1)/(3*(2*q - 1)) | D-(1+ln x) ==0? False
+P12 | r = (2*q - 1)/q | K = (2*q - 1)/(q**2*(q - 1)) | coef of ln x = 3*(2*q - 1)/(4*q**2*(q - 1)) | coef=1 real roots: [-1.0663187, 0.42978232, 1.6365364] | X_V needed: 4*(q - 1)/(3*(2*q - 1)) | D-(1+ln x) ==0? False
+P13 | r = (2*q - 1)/q | K = q*(2*q - 1)/(q - 1) | coef of ln x = 3*q*(2*q - 1)/(4*(q - 1)) | coef=1 real roots: [] | X_V needed: 4*(q - 1)/(3*(2*q - 1)) | D-(1+ln x) ==0? False
+P14 | r = (2*q - 1)**2/q**2 | K = (2*q - 1)**2/(q*(q - 1)*(3*q - 1)) | coef of ln x = 3*(2*q - 1)**2/(2*q*(q - 1)*(3*q - 1)) | coef=1 real roots: [2.4709051] | X_V needed: 2*(q - 1)*(3*q - 1)/(3*(2*q - 1)**2) | D-(1+ln x) ==0? False
+constant-term: DGMLY D(q)->0 as q->1: 3/4

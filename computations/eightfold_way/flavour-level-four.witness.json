@@ -1,0 +1,35 @@
+{
+  "allPassed": true,
+  "arithmetic": "exact: Fraction and sympy rationals",
+  "central_charge_k4": "2",
+  "checks": {
+    "A1 I(1/2) = 1": true,
+    "A1 index of spin 1 is 4": true,
+    "A1 indices 4, 1, 0 for the three 3-dim reps": true,
+    "A1 only spin 1 is irreducible": true,
+    "A2 SU(3)_l restricts to SU(2)_{4l}": true,
+    "A3 c = 2 at k = 4": true,
+    "A3 c(SU(2)_{4l}) = c(SU(3)_l) iff l = 1 (symbolic)": true,
+    "A3 exact scan l = 1..200: only l = 1": true,
+    "A3 the reducible index-1 embedding is never conformal": true,
+    "A4 among k = 4n, n = 1..6, only n = 1 is conformal into SU(3)_n": true,
+    "B1 exact at q = 11/10, 3/2, 2: theta_j^2 > 1": true,
+    "B1 q^{j(j+2)} - 1 = (q - 1) * (positive-coefficient poly), j = 1..20": true,
+    "B2 exact at q = 11/10, 3/2, 2: [j+1]_q > j+1": true,
+    "B2 q^j([j+1]_q - (j+1)) = sum of squares (q^{2a} - q^j)^2 / q^{2a}, j = 1..20": true,
+    "contrast k = 4: theta_4 exponent j(j+2)/2 = 12 = 2(k+2)": true
+  },
+  "conformal_levels_l_upto_200": [
+    1
+  ],
+  "dynkin_indices_3dim": {
+    "0 + 0 + 0": "0",
+    "spin 1": "4",
+    "spin 1/2 + 0": "1"
+  },
+  "fitted_parameters": 0,
+  "preregistration": "computations/eightfold_way/PREREGISTRATION_flavour_level_four.md",
+  "producer": "computations/eightfold_way/flavour_level_four_probe.py",
+  "q0Anchor": "independent",
+  "schema": "witness/v1"
+}

@@ -6,7 +6,7 @@ import HeckeTemperleyLieb.TraceSignFlipRegime
 
 Bean `qou-tzfm`. The **archimedean** half of
 `QOU.Eightfold.HeckeBraidingNonSymmetric`, split off per AGENTS.md §7c: the
-generic gate is stated over an arbitrary field and an arbitrary algebra over it
+generic gate is stated over an arbitrary commutative ring and an arbitrary algebra over it
 and mentions no ordering; this file is where `ℝ` and `1 < q` enter, and it does
 nothing but instantiate.
 
@@ -43,7 +43,7 @@ theorem q_gt_one_double_braiding_ne_one {B : Type*} [Ring B] [Algebra ℝ B]
     σ ^ 2 ≠ 1 := by
   have hq0 : q ≠ 0 := by positivity
   intro hs
-  have h2 : q ^ 2 = 1 := (double_braiding_eq_one_iff q σ hq0 hfree hHecke).mp hs
+  have h2 : q ^ 2 = 1 := (double_braiding_eq_one_iff (Units.mk0 q hq0) σ hfree hHecke).mp hs
   nlinarith [h2]
 
 /-- **The trace tower is not sign-flip invariant at the substrate.**
@@ -71,7 +71,7 @@ theorem trace_not_sign_flip_invariant_of_q_gt_one {B : Type*} [Ring B] [Algebra 
   intro h
   have h2 : q ^ 2 = 1 :=
     (QOU.MassTheory.TraceSignFlipRegime.trace_sign_flip_iff_symmetric
-      q σ τ tr hq0 htr hHecke hinv).mp h
+      (Units.mk0 q hq0) σ τ tr (mem_nonZeroDivisors_of_ne_zero htr) hHecke hinv).mp h
   nlinarith [h2]
 
 end QOU.Archimedean.HeckeBraidingSubstrateNonSymmetric

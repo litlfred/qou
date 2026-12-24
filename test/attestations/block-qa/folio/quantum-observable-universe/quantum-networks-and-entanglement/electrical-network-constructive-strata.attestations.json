@@ -76,6 +76,24 @@
         "reviewed_at": "2026-12-14T21:12:55.512Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:36 the trailing clause naming the bookkeeping Lean module was moved to the .ts note; the remark still says the placement of the limits is a reading, not a theorem. The three strata statements and electrical-network-constructive-strata.lean:41 are unchanged; the agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "8130ea288c71",
+          "ts": "f71265ec6a85",
+          "lean": "ce2f37c14293"
+        },
+        "result": "pass",
+        "evidence": "QOU.QuantumNetworks.electrical_network_constructive_strata (sorry-free; lemmas in MathlibExt/Electrical/ConstructiveStrataClassification.lean) states all three strata with the narrative's hypotheses: KVL over AddCommGroup, sum of Δ = 0, clearedStarMesh Schur identity under D_v ψ(v) balance, Kennelly units, 'universal cleared dipole equation' Δ(clearedPot) = T_r·(δ_a−δ_b) at every x, doubled Green/Cauchy–Schwarz/cleared Rayleigh on OrdRingNetwork (c ≥ 0), cleared rebound, and T_r ≠ 0 with effResComp = effRes under Liouville; Lean is at least as general (no symmetry needed for the Star–Mesh clause, walks need no adjacency).",
+        "reviewed_at": "2026-12-20T17:21:54.000Z",
+        "reviewed_sha": "809d3fa1b3f3ad357718de8246382f384e18ac95",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-equiv-review-2026-12-20",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-20"
+        }
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "85dps",
-  "computedAt": "2026-12-16T05:38:48.654462+00:00",
+  "computedAt": "2026-12-19T04:58:02.551627+00:00",
   "computation": "meson-mass-from-hecke",
   "scriptFile": "meson_mass_from_hecke.py",
   "description": "Systematic probe of pion and kaon mass predictions following the same generic structure as the leptonic (CAL-2: m_μ/m_e = Vol(4_1)/ℏ_q²) and hadronic (Q_β = m_e·|q²-2q-1|·(q+1)/(2q³)) derivation instances. Tests 10+ candidate formulas for absolute m_π and ratio m_K/m_π.",
@@ -118,8 +118,8 @@
   "allPassed": true,
   "q0Anchor": "ambiguous",
   "q0AnchorReason": "Derives q0 = 1/(1 - sqrt(Vol(4_1)/(m_mu/m_e))) from the registry ratio rather than reading an anchor, so no manifest entry describes it. The result, 1.10997859564273904668, is value C of qou-khac -- which the owner RULED canonical for the muon anchor on 2026-08-22 (PR #5500, 'A --> CODATA 2022'). This is ambiguous only transitionally: main's anchor witness still holds A, so a 'muon' stamp would read as a Q0_FLIP until #5500 lands. Revisit then; the correct label at that point is 'muon'.",
-  "scriptHash": "610f42135f9c",
-  "scriptCommitSha": "e5a2ec54987b73a447ff2c0d8c05fdcfaa02584f",
-  "commitSha": "e5a2ec54987b73a447ff2c0d8c05fdcfaa02584f",
+  "scriptHash": "8fe4a9d584a7",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "34d04afcb487711c00fbe934b573a2d6d6d33369",
   "durationMs": 0
 }

@@ -97,7 +97,6 @@ nonzero entry either sits on the diagonal (`a = b`), or is the swap entry, in wh
 theorem prod_weight_eq_of_braidAt_ne_zero (w : Fin 2 → R) {a b : Fin n → Fin 2}
     (hz : braidAt q qi i j a b ≠ 0) :
     (∏ m, w (a m)) = ∏ m, w (b m) := by
-  classical
   rw [braidAt, embedPair_apply] at hz
   by_cases hoff : ∀ m, m ≠ i → m ≠ j → a m = b m
   · rw [if_pos hoff] at hz
@@ -131,7 +130,6 @@ carry the same site weight, so the weight cannot separate them. This is the Cart
 equivariance of Jimbo's `Ř`, and it is what makes the weighted trace below a *trace*. -/
 theorem braidAt_comm_siteWeight (w : Fin 2 → R) :
     braidAt q qi i j * siteWeight w = siteWeight (n := n) w * braidAt q qi i j := by
-  classical
   ext a b
   rw [siteWeight, Matrix.mul_diagonal, Matrix.diagonal_mul]
   by_cases hz : braidAt q qi i j a b = 0
@@ -156,7 +154,6 @@ permutation, so the braiding's weighted trace and the permutation character agre
 overlap. -/
 theorem qTrace_one (hqi : q * qi = 1) (w : Fin 2 → R) :
     qTrace q qi (m := m) hqi w 1 = (∑ k, w k) ^ (m + 1) := by
-  classical
   rw [qTrace, map_one, mul_one, siteWeight, Matrix.trace_diagonal]
   rw [show ((∑ k, w k) ^ (m + 1)) = ∏ _x : Fin (m + 1), ∑ k, w k by
     rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]]
@@ -172,7 +169,6 @@ theorem qTrace_sigma_mul_comm (hqi : q * qi = 1) (w : Fin 2 → R) (a : Fin m)
     (y : QOU.IwahoriHecke.Balanced.BalancedHecke (coxA m) q) :
     qTrace q qi hqi w (QOU.IwahoriHecke.Balanced.sigma (coxA m) q qi a * y)
       = qTrace q qi hqi w (y * QOU.IwahoriHecke.Balanced.sigma (coxA m) q qi a) := by
-  classical
   have hcomm : siteWeight (n := m + 1) w * strandBraid q qi a
       = strandBraid q qi a * siteWeight w :=
     (braidAt_comm_siteWeight q qi w).symm

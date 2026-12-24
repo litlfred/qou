@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chamseddine-connes-vansuijlekom2015",
+  "type": "article-journal",
+  "title": "Grand unification in the spectral Pati–Salam model",
+  "author": [
+    {
+      "family": "Chamseddine",
+      "given": "Ali H."
+    },
+    {
+      "family": "Connes",
+      "given": "Alain"
+    },
+    {
+      "family": "van Suijlekom",
+      "given": "Walter D."
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "volume": "11",
+  "page": "011",
+  "DOI": "10.1007/JHEP11(2015)011",
+  "URL": "https://doi.org/10.1007/JHEP11(2015)011",
+  "note": "arXiv:1507.08161. Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

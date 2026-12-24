@@ -1,0 +1,55 @@
+{
+  "bean": "qou-zf1h",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_hueckel_zf1h.md",
+  "targets_nm": {
+    "butadiene": "217",
+    "hexatriene": "258",
+    "octatetraene": "290",
+    "beta_carotene": "455"
+  },
+  "targets_source": "McMurry, Organic Chemistry (OpenStax 2023), secs 14.8-14.9",
+  "rows": [
+    {
+      "obs": "O1_hexatriene/butadiene",
+      "N": 6,
+      "pred": "1.3887098",
+      "target": "1.18894",
+      "rel": "0.1680",
+      "sign_pass": true,
+      "sign_pass_whole_range": true,
+      "magnitude_pass": false,
+      "magnitude_pass_any_in_range": false
+    },
+    {
+      "obs": "O2_octatetraene/butadiene",
+      "N": 8,
+      "pred": "1.7795579",
+      "target": "1.33641",
+      "rel": "0.3316",
+      "sign_pass": true,
+      "sign_pass_whole_range": true,
+      "magnitude_pass": false,
+      "magnitude_pass_any_in_range": false
+    },
+    {
+      "obs": "O3_beta_carotene/butadiene",
+      "N": 22,
+      "pred": "4.5282249",
+      "target": "2.09677",
+      "rel": "1.160",
+      "sign_pass": true,
+      "sign_pass_whole_range": true,
+      "magnitude_pass": false,
+      "magnitude_pass_any_in_range": false
+    }
+  ],
+  "sign_test_pass": true,
+  "magnitude_all_pass": false,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: path-graph adjacency eigenvalues, exact rational cuts",
+  "engine": "python",
+  "computedAt": "2026-12-22T10:13:13.664635+00:00",
+  "scriptFile": "hueckel_zf1h.py",
+  "scriptHash": "219dded473ea",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d"
+}

@@ -2,35 +2,21 @@ import Mathlib.Tactic
 import HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure
 
 /-!
-# QOU.Conjectures.ShellTransitionKnot — magic numbers from shell transitions
+# Magic numbers from a lowered sub-shell (`conj:shell-transition-knot`)
 
-Conjectural axiomatisation of `conj:shell-transition-knot`
-(`folio/quantum-observable-universe/particle-interactions/shell-transition-knot.md`).
+The oscillator shells have sizes `s_N = (N+1)(N+2)` and closures `C_N = (N+1)(N+2)(N+3)/3`.
+Lowering the sub-shell `j = N + 1/2`, of `2(N+1)` states, from level `t` on changes the closures
+to `C_{N-1} + 2(N+1)` for `N ≥ t`.
 
-The seven stability pairs `{2, 8, 20, 28, 50, 82, 126}` arise from the
-3-D harmonic-oscillator shell structure of nucleons in the nuclear mean
-field, corrected by the spin–orbit coupling of the Borromean baryon's
-three internal crossings.
+* `three_mul_shellClosure`: the closed form.
+* `shellClosure_eq_stabilityPairs_iff`: the first seven closures are
+  `{2, 8, 20, 28, 50, 82, 126}` exactly when `t = 3`.
+* `spinOrbit_criterion_iff`: the criterion `3N(N+1) > 2(N+1)` holds from `N = 1`, so it does not
+  give `t = 3`.
+* `shellClosure_borromean_strands`: the strand count of the Borromean braid is three.
 
-The harmonic-oscillator content is concrete and **proved** here:
-shell sizes `s_N = (N+1)(N+2)`, cumulative closures
-`C_N = (N+1)(N+2)(N+3)/3`, and the uncorrected closure sequence
-`{2, 8, 20, 40, 70, …}` (which does *not* match observation — the gap
-the spin–orbit correction must close).  The conjectural content (that
-the spin–orbit threshold set by the three Borromean crossings produces
-exactly the observed `{2, 8, 20, 28, 50, 82, 126}`) is carried by the
-content-bearing class with **no instance**.
-
-This is a **dependent** conjecture: it is conditional on
-`def:borromean-quark` (the Borromean-baryon model that supplies the
-crossing count `3`).  The dependency is threaded through the type by the
-`[BorromeanQuark]` instance binder (AGENTS.md §3b-cond / §3b-tax).
-
-LaTeX label: `conj:shell-transition-knot`
-
-## References
-
-- [leitner2026] §"Shell-transition knot"
+That the strand count sets the threshold is the conjecture. It is a statement about nuclear
+dynamics with no formal counterpart here, so nothing below proves it.
 -/
 
 namespace QOU.Conjectures
@@ -64,74 +50,71 @@ theorem hoClosure_uncorrected_mismatch :
 /-- The seven observed nuclear stability pairs (magic numbers). -/
 def stabilityPairs : List ℕ := [2, 8, 20, 28, 50, 82, 126]
 
-/-- **Borromean-baryon model** (`def:borromean-quark`), the upstream
-    conjecture this block is conditional on.  Its field records the
-    crossing count of the Borromean link `B₃` that sets the spin–orbit
-    threshold — genuine content, not a bare `True`. -/
-class BorromeanQuark where
-  /-- Minimum crossing number of the Borromean link `B₃`. -/
-  crossingNumber : ℕ
-  /-- The Borromean link has exactly three crossings. -/
-  crossingNumber_eq : crossingNumber = 3
+/-! ### Closures with one lowered sub-shell
 
-/-! ### The `BorromeanQuark` field, typed over the corpus Borromean link
+At oscillator level `N` the sub-shell `j = N + 1/2` has `2(N+1)` states. If it drops below the gap
+for every `N ≥ t`, the closure at level `N ≥ t` is `C_{N-1} + 2(N+1)`. The threshold `t` is an
+input here; nothing in this file derives it. -/
 
-The field above is a free `ℕ` with the axiom `crossingNumber = 3`, so
-`⟨3, rfl⟩` inhabits the class and it says nothing about any link. The corpus
-Borromean link is
-`HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure.borromeanClosedBraid`, the
-closure of `(σ₀σ₁⁻¹)³` on three strands. Stated over that object, the
-three-crossing reading is **false**: its diagram has six crossings. What equals
-three is its number of strands, which is its number of components, since the
-braid is pure (`borromean_isPureBraid`). Which of the two the shell threshold
-is meant to count is an author decision; neither reading is changed here. -/
+/-- Closure at level `N` when the sub-shell `j = N + 1/2` is lowered from level `t` on. -/
+def shellClosure (t N : ℕ) : ℕ :=
+  if N < t then hoClosure N else hoClosure (N - 1) + 2 * (N + 1)
 
-open HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure in
-/-- **Typed statement of the `BorromeanQuark` field**: the corpus Borromean
-    closed-braid diagram has exactly three crossings. -/
-def BorromeanThreeCrossingStatement : Prop :=
-  borromeanClosedBraid.word.length = 3
+/-- Closed form at and above the threshold: `3 (closure) = N(N+1)(N+2) + 6(N+1)`. -/
+theorem three_mul_shellClosure {t N : ℕ} (ht : 1 ≤ t) (h : t ≤ N) :
+    3 * shellClosure t N = N * (N + 1) * (N + 2) + 6 * (N + 1) := by
+  obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by omega⟩
+  have hd : 3 ∣ (M + 1) * (M + 2) * (M + 3) :=
+    dvd_trans (by decide : (3 : ℕ) ∣ Nat.factorial 3)
+      (by simpa [Nat.ascFactorial, mul_comm, mul_assoc, mul_left_comm] using
+        Nat.factorial_dvd_ascFactorial (M + 1) 3)
+  have hc : 3 * hoClosure M = (M + 1) * (M + 2) * (M + 3) := Nat.mul_div_cancel' hd
+  rw [shellClosure, if_neg (by omega), Nat.add_sub_cancel, mul_add, hc]
+  ring
+
+/-- With threshold three the first seven closures are the stability pairs. -/
+theorem shellClosure_three : (List.range 7).map (shellClosure 3) = stabilityPairs := by decide
+
+/-- Three is the only threshold that gives the stability pairs. -/
+theorem shellClosure_eq_stabilityPairs_iff (t : ℕ) :
+    (List.range 7).map (shellClosure t) = stabilityPairs ↔ t = 3 := by
+  constructor
+  · intro h
+    rcases Nat.lt_or_ge t 7 with ht | ht
+    · revert h; interval_cases t <;> decide
+    · have h3 : shellClosure t 3 = 28 := by
+        have := congrArg (fun l => l.getD 3 0) h
+        simpa [stabilityPairs, List.range_succ] using this
+      rw [shellClosure, if_pos (by omega)] at h3
+      exact absurd h3 (by decide)
+  · rintro rfl; exact shellClosure_three
+
+/-- **The spin–orbit criterion at `q = 1` does not give the threshold**: `3N(N+1) > 2(N+1)` holds
+exactly from `N = 1`. -/
+theorem spinOrbit_criterion_iff (N : ℕ) : 2 * (N + 1) < 3 * (N * (N + 1)) ↔ 1 ≤ N := by
+  constructor
+  · intro h; rcases N with _ | N
+    · simp at h
+    · omega
+  · intro h; nlinarith
+
+/-! ### The three of the Borromean braid
+
+The corpus Borromean link is the closure of `(σ₀σ₁⁻¹)³`. It has six crossings and three strands. -/
 
 open HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure in
 /-- The corpus Borromean diagram `(σ₀σ₁⁻¹)³` has six crossings. -/
 theorem borromeanClosedBraid_crossings : borromeanClosedBraid.word.length = 6 := rfl
 
-/-- **Refuted** over the corpus object: six crossings, not three. -/
-theorem borromeanThreeCrossingStatement_refuted : ¬ BorromeanThreeCrossingStatement := by
-  unfold BorromeanThreeCrossingStatement
-  rw [borromeanClosedBraid_crossings]; decide
-
 open HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure in
-/-- The count that is three: the strands (= components, the braid being pure). -/
+/-- It has three strands (= components, the braid being pure). -/
 theorem borromeanClosedBraid_strands : borromeanClosedBraid.strands = 3 := rfl
 
-/-- **Conjecture class** (`conj:shell-transition-knot`), conditional on
-    `[BorromeanQuark]`.
-
-An instance supplies the spin–orbit-corrected cumulative closure
-function `correctedClosure` and asserts that its first seven values
-reproduce the observed stability pairs `{2, 8, 20, 28, 50, 82, 126}` —
-with the shell-transition threshold set at `N = 3` matching the three
-Borromean crossings (`BorromeanQuark.crossingNumber`).
-
-The field `closures_match` carries the conjecture's genuine content (the
-corrected closures equal the observed magic numbers), not a bare `True`.
-The `[BorromeanQuark]` binder makes this a **dependent** conjecture. -/
-class ShellTransitionKnot [BorromeanQuark] where
-  /-- The spin–orbit-corrected cumulative shell closure at level `N`. -/
-  correctedClosure : ℕ → ℕ
-  /-- **Conjectural shell-transition identity.**  The corrected closures
-      at levels `0..6` reproduce the seven observed stability pairs. -/
-  closures_match :
-    (List.range 7).map correctedClosure = stabilityPairs
-
--- No instance: both `def:borromean-quark` (upstream) and
--- `conj:shell-transition-knot` are OPEN (AGENTS.md §3b-tax).  A
--- `mockCorrectedClosure` that hardcodes `{2,8,20,28,50,82,126}` and
--- discharges `closures_match` by `decide` is FITTING the answer into a
--- lookup table, not deriving the spin–orbit correction from the three
--- Borromean crossings — precisely the anti-laundering pattern the rule
--- forbids.  The genuine HO content above (`hoClosure`, the closure
--- theorems) is proved; the corrected-closure identity remains open.
+open HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure in
+/-- If the threshold is the strand count, the closures are the stability pairs. The premise, that
+the strand count sets the threshold, is the conjecture; it is not formalised. -/
+theorem shellClosure_borromean_strands :
+    (List.range 7).map (shellClosure borromeanClosedBraid.strands) = stabilityPairs :=
+  shellClosure_three
 
 end QOU.Conjectures

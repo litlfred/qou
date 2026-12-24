@@ -41,6 +41,22 @@
         "reviewed_at": "2026-12-08T00:19:05.329Z",
         "reviewed_sha": "9cfcc8c27571d2e89e9d48f516584d081ec1d6b5",
         "evidence": "Compared the statement with PhotonVertexSl2.photon_vertex_sl2 (sorry-free): the Specht matrices form a genuine H3 representation (Hecke quadratic, braid relation, spechtRep), det V = 1, tr V = -(1+h^2) = 2-[3]_q, both 1-dim characters send s0 s1^-1 to 1, the trichotomy at -2, and h<1 iff q^2<q+1 for q>0, one-to-one with the italic claims. The narrative explains the inverse S1^-1 = S1 - h, the determinant via eigenvalues, the trace computation and the ordered cases. Small gap: the bundled headline sits in the ordered section, so its ring-level parts (det, trace, characters) carry an ordering hypothesis the statement does not need; the general lemmas exist unordered."
+      },
+      {
+        "field_hash": {
+          "md": "14cb2f3e96b7",
+          "ts": "cca925154400",
+          "lean": "cfee598b18dc",
+          "lean_statement": "75a450c8f178"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exact-error-bounds-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_tree": "bc15bcd7e9fc342424daad1991cfd593d7ba26b8",
+        "evidence": "Statement and proof unchanged. The closing remark now reads tr V = -1 - 4 sinh^2(hbar), which is -1 - h^2 with h = 2 sinh(hbar) at q = e^hbar; the algebraic identity is ExactJetRemainders.vertexTrace_exact. Reviewed by the thread that made the edit, not independently."
       }
     ]
   }

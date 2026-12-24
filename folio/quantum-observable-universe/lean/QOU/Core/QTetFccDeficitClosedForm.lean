@@ -19,7 +19,8 @@ Write `[3]_q = q² + 1 + q⁻²`, `[2]_{q²} = q² + q⁻²` and `h = q − q⁻
 * `[3]_q − 3 = h²`                          (`qInt3_sub_three`)
 * `(2x² − x + 1)² − (x+1)²(x−1)(3x−1) = x²(x − 3)²`   (`key_identity`).
 
-The angle cosines are read off the vertex figure, which is classical \cite{ratcliffe}: the face
+The angle cosines are read off the vertex figure (proved for hyperbolic cells in
+`MathlibExt.HyperbolicDihedral`): the face
 angle `α` of an equilateral hyperbolic triangle of side `ℓ` has `cos α = C/(C+1)` with
 `C = cosh ℓ` (`faceCos`), and the dihedral angle of a regular polyhedron with `n` faces at a
 vertex has `cos θ = 1 − 4k/(1 + cos α)`, `k = cos²(π/n)` (Napier's rule,

@@ -14,7 +14,7 @@ magic ladder `{2, 8, 20, 28, 50, 82, 126}`:
        (E_∞^{p, q>0} = 0) ([conj:homological-shell-condensation]).
   (F) `BringShellBindingConjecture` — Bring six-torus-knot
        cumulative shell binding ([rem:torus-knot-shell-binding]).
-  (G) `DeltaIBoundConjecture` — Δi ≤ 1 LR-fusion compatibility
+  (G) `DeltaIBoundConjecture` — Δi ≤ 1 for doubly magic pairs
        ([conj:double-magic-delta-i-bound]).
 
 This module records the structural fact that any two of A, C
@@ -63,7 +63,7 @@ theorem predicate_equivalence_via_magic
 theorem primality_iff_condensation_for_n_ge_2
     [A : MagicEqualsEmpirical] [C : ShellCondensationConjecture]
     {n : ℕ} (hn : 2 ≤ n) :
-    IsAlgebraicallyPrime n A.q_0_value
+    IsAlgebraicallyPrime (tensorSpanAt A.q_0_value) n
       ↔ InfinityVanishesAtPositiveQ n := by
   rw [A.prime_iff_in_ladder n, C.collapse_iff_magic n]
   -- Goal: n ∈ empiricalMagicLadder ↔ n ∈ magicLadder

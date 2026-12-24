@@ -32,7 +32,11 @@ from pathlib import Path
 import mpmath as mp
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 sys.path.insert(0, str(REPO / "computations" / "probes"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
 # Reuse the validated infra from the chirality probe.
 from chirality_weighted_3body_cluster_probe import (  # noqa: E402
     E0, AME, q0, atom_braid_word_3A, perblock, word_with,
@@ -40,13 +44,6 @@ from chirality_weighted_3body_cluster_probe import (  # noqa: E402
 
 QQI = q0 - 1 / q0  # q - q^{-1}; sigma^{-1} = (1, -QQI, g) since sigma - sigma^{-1} = q - q^{-1}
 
-
-# This producer never raised working precision, so every mpmath value in
-# it was built at mpmath's default 15 dps and the numbers it emits are
-# HONESTLY float64 — no fake precision to detect, no constant built too
-# early, so the padding / raw-float64 / import-time gates all pass it.
-# Gate: never_raises_dps_audit.py (bean qou-j6gb). Idempotent.
-mp.mp.dps = 50
 
 def band_2_6():
     """Long-range band generator b_{2,6} = s5 s4 s3 s2 s3^-1 s4^-1 s5^-1 as a (c,d,g) word.
@@ -60,6 +57,11 @@ def band_2_6():
 
 
 def main():
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     print(f"E_0 = {float(E0):.4f} MeV   q0 = {float(q0):.6f}   (0 tuned params)\n")
     rows = []
     for name, (Z, N) in {"T": (1, 2), "3He": (2, 1)}.items():

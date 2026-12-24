@@ -47,7 +47,7 @@ namespace QOU.MassTheory
 open Finset BigOperators
 
 variable {ι : Type*} [Fintype ι]
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Cauchy–Schwarz, in the form the `Σ|eig|` derivation uses.** For non-negative `a`,
 `Σ aᵢ ≤ s` whenever `s ≥ 0` and `s² = card ι · Σ aᵢ²`. This is step (i) of the chain: it is what

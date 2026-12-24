@@ -19,12 +19,12 @@ root of unity can that datum actually supply?**
 
 ## The two halves
 
-**(1) No total branch point** — `colorCubic_no_triple_root`. Over any field of
-characteristic zero the colour cubic `X³ + (z+1)X² + (z²+z+1)X + (z³+z²+z+1)` has no
+**(1) No total branch point** — `colorCubic_no_triple_root`. Over any commutative
+ring with `10 ≠ 0` the colour cubic `X³ + (z+1)X² + (z²+z+1)X + (z³+z²+z+1)` has no
 triple root, for **any** `z`. Matching against `(X − r)³` gives three coefficient
-equations; eliminating `r` from the first two forces `2z² + z + 2 = 0`, and from the
-first and third `26z³ + 24z² + 24z + 26 = 0`, and those two have no common solution
-(they reduce to `15z = 30` and then `12 = 0`).
+equations; eliminating `z` gives `6r² + 3r + 1 = 0`, so `r` is a unit, and
+`26r³ + 18r² + 6r = 0`, and these two force `10 = 0`. Modulo `2` and modulo `5` a triple
+root exists, so the condition cannot be dropped.
 
 Geometrically: a branch point of the 3-sheeted cover is where sheets collide, and
 "three sheets collide" is exactly "the fibre cubic has a triple root". Since that never
@@ -60,8 +60,7 @@ the monodromy *representation* without setting `q` to an eigenvalue, one built a
 
 Nothing here constructs `D_q`; this removes a reading of a route. No fit, nothing wired.
 
-Ground ring: `[Field K] [CharZero K]` (§7c). Characteristic zero is used only to know
-`15 ≠ 0` and `12 ≠ 0`; nothing archimedean appears.
+Ground ring: any commutative ring (§7c), with `10 ≠ 0` for part (1), which is sharp.
 
 -- Ref: [leitner2026] docs/audits/2026-09-05-w1-dilation-does-not-lift-to-sigma.md (W1 route 1, all three charts)
 -/
@@ -70,41 +69,46 @@ namespace QOU.Mass.FibreMonodromyOrderTwo
 
 open Finset QOU.Mass.QDifferenceConfluentObstruction
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ### Part 1 — the colour cubic never has a triple root -/
 
 section NoTripleRoot
 
-variable [CharZero K]
-
-/-- **No total branch point.** If the colour cubic `X³ + (z+1)X² + (z²+z+1)X +
-(z³+z²+z+1)` equalled `(X − r)³` — i.e. if all three sheets collided over `z` — its
-coefficients would satisfy the three hypotheses below. They are inconsistent, for every
-`z` and every `r`.
-
-Consequently every branch point of the 3-sheeted cover is **simple**: exactly two
-sheets meet, so the local monodromy is a transposition of order `2`. -/
-theorem colorCubic_no_triple_root (z r : K)
+/-- **A total branch point forces `10 = 0`.** If the colour cubic `X³ + (z+1)X² + (z²+z+1)X +
+(z³+z²+z+1)` equals `(X − r)³`, i.e. if all three sheets collide over `z`, then its
+coefficients satisfy the three hypotheses below, and these give `10 = 0`. -/
+theorem ten_eq_zero_of_colorCubic_triple_root (z r : K)
     (hc2 : z + 1 = -3 * r)
     (hc1 : z ^ 2 + z + 1 = 3 * r ^ 2)
-    (hc0 : z ^ 3 + z ^ 2 + z + 1 = -r ^ 3) : False := by
-  -- Eliminating `r` between the quadratic and linear coefficients.
-  have hA : 2 * z ^ 2 + z + 2 = 0 := by
-    linear_combination 3 * hc1 - (z + 1 - 3 * r) * hc2
-  -- Eliminating `r` between the constant and linear coefficients.
-  have hB : 26 * z ^ 3 + 24 * z ^ 2 + 24 * z + 26 = 0 := by
-    linear_combination 27 * hc0 - ((z + 1) ^ 2 - 3 * r * (z + 1) + 9 * r ^ 2) * hc2
-  -- The two are simultaneously solvable only at `z = 2` …
-  have hz : (15 : K) * z = 30 := by
-    linear_combination (26 * z + 11) * hA - 2 * hB
-  have hz2 : z = 2 := by
-    have h15 : (15 : K) ≠ 0 := by norm_num
-    apply mul_left_cancel₀ h15
-    rw [hz]; norm_num
-  -- … where the quadratic elimination reads `12 = 0`.
-  rw [hz2] at hA
-  norm_num at hA
+    (hc0 : z ^ 3 + z ^ 2 + z + 1 = -r ^ 3) : (10 : K) = 0 := by
+  obtain rfl : z = -3 * r - 1 := by linear_combination hc2
+  have a : 6 * r ^ 2 + 3 * r + 1 = 0 := by linear_combination hc1
+  -- By `a`, `r` is a unit, so the constant coefficient can be divided by it.
+  have c : 26 * r ^ 2 + 18 * r + 6 = 0 := by
+    linear_combination (26 * r ^ 2 + 18 * r + 6) * a + (6 * r + 3) * hc0
+  have d : 15 * r + 5 = 0 := by linear_combination 3 * c - 13 * a
+  linear_combination (-6 * r - 1) * d + 15 * a
+
+/-- **No total branch point** over a ring in which `10 ≠ 0`. Consequently every branch point of
+the 3-sheeted cover is **simple**: exactly two sheets meet, so the local monodromy is a
+transposition of order `2`. -/
+theorem colorCubic_no_triple_root (h10 : (10 : K) ≠ 0) (z r : K)
+    (hc2 : z + 1 = -3 * r)
+    (hc1 : z ^ 2 + z + 1 = 3 * r ^ 2)
+    (hc0 : z ^ 3 + z ^ 2 + z + 1 = -r ^ 3) : False :=
+  h10 (ten_eq_zero_of_colorCubic_triple_root z r hc2 hc1 hc0)
+
+/-- The condition `10 ≠ 0` cannot be weakened to `2 ≠ 0`: modulo `5` the cubic has a triple
+root, at `z = r = 1`. -/
+theorem colorCubic_triple_root_mod_five : ∃ z r : ZMod 5, z + 1 = -3 * r ∧
+    z ^ 2 + z + 1 = 3 * r ^ 2 ∧ z ^ 3 + z ^ 2 + z + 1 = -r ^ 3 := by
+  decide
+
+/-- Nor to `5 ≠ 0`: modulo `2` it has a triple root, at `z = 0`, `r = 1`. -/
+theorem colorCubic_triple_root_mod_two : ∃ z r : ZMod 2, z + 1 = -3 * r ∧
+    z ^ 2 + z + 1 = 3 * r ^ 2 ∧ z ^ 3 + z ^ 2 + z + 1 = -r ^ 3 := by
+  decide
 
 end NoTripleRoot
 

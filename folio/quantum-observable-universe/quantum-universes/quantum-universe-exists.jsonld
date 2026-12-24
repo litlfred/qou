@@ -25,7 +25,7 @@
     "existence",
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.QuantumUniverse.exists_instance",
+  "leanRef": "qou:QOU.QuantumUniverse.exists_with_nontrivial",
   "text": "quantum-universe-exists.md",
   "leanSource": "quantum-universe-exists.lean",
   "provenance": "authored"

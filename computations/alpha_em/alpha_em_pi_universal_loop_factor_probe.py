@@ -215,7 +215,7 @@ def main() -> int:
                      source="b₁/Area=8/(12π)=2/(3π) exactly (PhotonIRZeroMode): the proved α_EM π "
                             "is the Gauss–Bonnet Area 4π(g−1) — geometric, no loop")
     wb.add_assertion("self_energy_pi_home_differs_from_geometric_by_topology",
-                     computed=area_over_pib1, expected=1.5, tolerance=1e-9,
+                     computed=area_over_pib1, expected="1.5", tolerance=1e-9,
                      source="Area/(π·b₁)=12π/8π=2(g−1)/g=3/2: the self-energy π-home (8π) is a "
                             "DIFFERENT π from the proved geometric one (Area=12π), excluding the "
                             "same-geometric-π reading (Area value data-falsified)")

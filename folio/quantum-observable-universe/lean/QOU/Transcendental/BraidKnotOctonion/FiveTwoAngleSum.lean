@@ -27,7 +27,7 @@
   -- Ref: [leitner2026] bean qou-52ch
 -/
 
-import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.EdgeTwo
 
 namespace QOU.Knot.FiveTwoVolume
 

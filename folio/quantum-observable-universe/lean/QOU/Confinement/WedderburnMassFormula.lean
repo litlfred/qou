@@ -223,7 +223,9 @@ theorem wedderburn_weights_sum_pos {q : ℝ} (hq : 0 < q) :
   have h3 := w_alt_pos hq
   linarith
 
-/-- **Zero-fitted-parameter property.** The Wedderburn weights are determined by `q` alone. -/
+/-- Equal `q` gives equal Wedderburn weights. This is congruence only. That no
+    parameter other than `q` enters is read off the definitions of `w_sym`,
+    `w_std` and `w_alt`, which take `q` as their single argument. -/
 -- Ref: [leitner2026] particle-interactions/wedderburn-mass-formula
 theorem wedderburn_weights_q_only (q₁ q₂ : ℝ) (hq : q₁ = q₂) :
     (w_sym q₁, w_std q₁, w_alt q₁) = (w_sym q₂, w_std q₂, w_alt q₂) := by

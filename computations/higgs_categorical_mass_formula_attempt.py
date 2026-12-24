@@ -135,16 +135,16 @@ def main():
     print()
     print(f"  Predicted m_H   = {float(m_H_pred_from_W):.6f} GeV")
     print(f"  Measured m_H    = {float(M_H_GEV):.6f} GeV")
-    dev_pct = float((m_H_pred_from_W - M_H_GEV) / M_H_GEV * 100)
-    print(f"  Deviation       = {dev_pct:+.4f}%")
+    dev_pct = (m_H_pred_from_W - M_H_GEV) / M_H_GEV * 100
+    print(f"  Deviation       = {float(dev_pct):+.4f}%")
     print()
 
     # Same formula from Z (cross-check)
     print("Cross-check: m_H from m_Z via the SAME formula")
     m_H_pred_from_Z = M_Z_GEV * (P_4 / P_3) * SIX_FIFTHS * correction_factor
     print(f"  Predicted m_H from Z = {float(m_H_pred_from_Z):.6f} GeV")
-    dev_pct_z = float((m_H_pred_from_Z - M_H_GEV) / M_H_GEV * 100)
-    print(f"  Deviation            = {dev_pct_z:+.4f}%")
+    dev_pct_z = (m_H_pred_from_Z - M_H_GEV) / M_H_GEV * 100
+    print(f"  Deviation            = {float(dev_pct_z):+.4f}%")
     print()
 
     # Verdict
@@ -166,10 +166,10 @@ def main():
         print("    Vol(B_3)  — Adams 1985 (= 8·Catalan)")
         print("    h_0       — substrate CAL-2 anchor")
     elif abs(dev_pct) < 5:
-        print(f"~ MODERATE: m_H predicted within {abs(dev_pct):.2f}%; structural form correct")
+        print(f"~ MODERATE: m_H predicted within {float(abs(dev_pct)):.2f}%; structural form correct")
         print("  but possibly a higher-order correction still missing.")
     else:
-        print(f"✗ POOR: deviation {dev_pct:.2f}% — formula structure is wrong.")
+        print(f"✗ POOR: deviation {float(dev_pct):.2f}% — formula structure is wrong.")
 
     # Witness
     witness = {
@@ -187,27 +187,27 @@ def main():
             "dps": 50,
             "Q_0": str(Q_0),
             "H_0": str(H_0),
-            "M_W_GEV": float(M_W_GEV),
-            "M_Z_GEV": float(M_Z_GEV),
-            "M_H_GEV": float(M_H_GEV),
+            "M_W_GEV": str(M_W_GEV),
+            "M_Z_GEV": str(M_Z_GEV),
+            "M_H_GEV": str(M_H_GEV),
             "G_CATALAN": str(G_CATALAN),
         },
         "factors": {
-            "P_2_at_h0": float(P_2),
-            "P_3_at_h0": float(P_3),
-            "P_4_at_h0": float(P_4),
-            "P_4_over_P_2": float(P4_over_P2),
-            "P_4_over_P_3": float(P4_over_P3),
-            "six_fifths": float(SIX_FIFTHS),
-            "h4_correction_factor": float(correction_factor),
-            "scalar_gauge_refined": float(scalar_gauge_refined),
+            "P_2_at_h0": mp.nstr(P_2, 20),
+            "P_3_at_h0": mp.nstr(P_3, 20),
+            "P_4_at_h0": mp.nstr(P_4, 20),
+            "P_4_over_P_2": mp.nstr(P4_over_P2, 20),
+            "P_4_over_P_3": mp.nstr(P4_over_P3, 20),
+            "six_fifths": mp.nstr(SIX_FIFTHS, 20),
+            "h4_correction_factor": mp.nstr(correction_factor, 20),
+            "scalar_gauge_refined": mp.nstr(scalar_gauge_refined, 20),
         },
         "predictions": {
-            "m_H_from_W_GeV": float(m_H_pred_from_W),
-            "m_H_from_Z_GeV": float(m_H_pred_from_Z),
-            "m_H_measured_GeV": float(M_H_GEV),
-            "deviation_from_W_pct": dev_pct,
-            "deviation_from_Z_pct": dev_pct_z,
+            "m_H_from_W_GeV": mp.nstr(m_H_pred_from_W, 20),
+            "m_H_from_Z_GeV": mp.nstr(m_H_pred_from_Z, 20),
+            "m_H_measured_GeV": str(M_H_GEV),
+            "deviation_from_W_pct": mp.nstr(dev_pct, 20),
+            "deviation_from_Z_pct": mp.nstr(dev_pct_z, 20),
         },
         "formula": (
             "m_H = m_W · (P_4/P_2) · (6/5) · (1 - h_0^4 · 2G)"
