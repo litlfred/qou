@@ -3,10 +3,11 @@
   "id": "DR-2535",
   "status": "decided",
   "kind": "change-set",
-  "title": "State six results over a commutative ring in the paper",
-  "decides": "Open a pull request that says \"commutative ring\" in six results?",
-  "statement": "The colour relabelling, the maps that commute with the braidings, the quantum Weyl colour swap, the massive Kenyon chain and the two proton–muon comparison results are stated over a commutative ring with unit hypotheses, as in their Lean. Merge when checks pass.",
+  "title": "Vacuum-ring audit, first half: ring restatements and recorded reasons",
+  "decides": "Open one pull request with these restatements and reasons, and merge it?",
+  "statement": "Restate in Lean, on the vacuum ring or over a commutative ring: vertexTrace_exact and singletCorrection_exact (ExactJetRemainders), kesten_ratio_sq_add (KestenFusionGap), h_sq_eq_pressure (BaryonPressureLadder) on (k, delta, h) with h^2 = delta^2 - 4; the q-viscosity section of DECNavierStokes with inverses of q and 2; the resolvent and non-resonance (FuchsianFormal, GLnResidues) with a unit hypothesis; relation rescaling by a unit (CupChangeOfGenerators). Record hand-reviewed reasons for the remaining 138 files of the first half of the vacuum-aether audit in docs/audits/vacuum-aether-exceptions.json. Merge when checked.",
   "topics": [
+    "decision-cards",
     "lean",
     "base-ring"
   ],
@@ -18,19 +19,19 @@
       "role": "decider"
     },
     {
-      "id": "agent:strangler-debt-thread",
-      "name": "Track strangler debt and simplify proofs thread agent",
+      "id": "agent:conjectures-lane-b1-thread",
+      "name": "Conjectures lane B1 thread agent",
       "kind": "agent",
       "role": "recommender"
     }
   ],
   "options": [
     {
-      "label": "Open it, merge when green",
+      "label": "Open it, merge when checked",
       "chosen": true
     },
     {
-      "label": "Keep saying field",
+      "label": "Restatements only",
       "chosen": false
     }
   ],
@@ -38,29 +39,56 @@
   "sources": [
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPsybM6zFJqaQWWG4rBGoN1"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgV1yDdnRrEG4uShT1n91ap4"
     }
   ],
   "effects": [
     {
-      "kind": "issue",
-      "ref": "#18078",
-      "url": "https://github.com/litlfred/qou/issues/18078"
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/Core/ExactJetRemainders.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/KestenFusionGap.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/MassTheory/BaryonPressureLadder.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/DECNavierStokes.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/FuchsianFormal.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GLnResidues.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CupChangeOfGenerators.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "docs/audits/vacuum-aether-exceptions.json"
     }
   ],
-  "decidedAt": "2026-12-23",
-  "raisedAt": "2026-12-23",
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
   "history": [
     {
-      "at": "2026-12-23",
+      "at": "2026-12-22",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "State six results over a commutative ring in the paper",
-  "createdAt": "2026-12-23",
-  "priority": "medium",
+  "summary": "Vacuum-ring audit, first half: ring restatements and recorded reasons",
+  "createdAt": "2026-12-22",
+  "priority": "high",
   "origin": "human",
   "tags": {
     "roles": [
@@ -79,8 +107,8 @@
       },
       {
         "provider": "agent",
-        "id": "strangler-debt-thread",
-        "displayName": "Track strangler debt and simplify proofs thread agent"
+        "id": "conjectures-lane-b1-thread",
+        "displayName": "Conjectures lane B1 thread agent"
       }
     ],
     "references": [],

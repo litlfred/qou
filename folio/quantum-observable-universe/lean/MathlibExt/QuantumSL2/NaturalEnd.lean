@@ -6,9 +6,9 @@ import Mathlib.Tactic.FinCases
 # Naturality of the braiding determines the endomorphisms of `V ⊗ V`
 
 On `V = R²` let `c = q - q e` be the braiding with parameter `q`, where `e` is the cup-cap with parameter `q⁻¹`
-(`braiding`, `braiding_apply`). In a braided category every endomorphism of `V ⊗ V` slides past a third strand
-(`Slides`). If `q⁴ - 1` is not a zero divisor, the matrices that slide past a third strand are exactly the combinations
-`α • 1 + β • e`, over any commutative ring (`slides_iff_exists`).
+(`braiding`, `braiding_apply`). In a braided category every endomorphism of `V ⊗ V` slides
+over a third strand (`Slides`) and under it (`SlidesFor (braidingInv q)`). If `q² - 1` is not a zero divisor, the matrices that
+slide over and under a third strand are combinations `α • 1 + β • e`, over any commutative ring (`exists_of_slides`).
 -/
 
 set_option autoImplicit false
@@ -27,6 +27,15 @@ theorem braiding_apply (q : Rˣ) (i j k l : Fin 2) : braiding q (i, j) (k, l) =
   have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [braiding, idEntry, cupCap, vol]
+
+/-- The inverse of `braiding q`. -/
+def braidingInv (q : Rˣ) : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R := braiding q - ((q : R) - ((q⁻¹ : Rˣ) : R)) • idEntry
+
+/-- `Φ` slides past a third strand for the crossing with matrix `C`: applied before the crossings to the first two strands, or
+after them to the last two, it gives the same map. -/
+def SlidesFor (C Φ : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R) : Prop :=
+  ∀ x y z i j k, ∑ m, ∑ n, (∑ s, C (x, y) (m, s) * C (s, z) (n, k)) * Φ (m, n) (i, j) =
+    ∑ m, ∑ n, Φ (y, z) (m, n) * ∑ s, C (x, m) (i, s) * C (s, n) (j, k)
 
 /-- The braiding of `V ⊗ V` with `V`: the third strand passes the second and then the first. -/
 def braidingPair (q : Rˣ) (a b c i j k : Fin 2) : R := ∑ m, braiding q (a, b) (i, m) * braiding q (m, c) (j, k)
@@ -56,18 +65,16 @@ theorem slides_cupCap : Slides q (cupCap q⁻¹ : Fin 2 × Fin 2 → Fin 2 × Fi
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases i <;> fin_cases j <;> fin_cases k <;>
     simp [vol] <;> grind
 
-/-- If `q⁴ - 1` is not a zero divisor, the matrices that slide past a third strand are the combinations of the identity
-and the cup-cap. -/
-theorem slides_iff_exists (h4 : (q : R) ^ 4 - 1 ∈ nonZeroDivisors R)
-    {Φ : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R} : Slides q Φ ↔ ∃ α β : R, Φ = α • idEntry + β • cupCap q⁻¹ := by
-  refine ⟨fun h => ?_, ?_⟩
-  swap
-  · rintro ⟨α, β, rfl⟩
-    exact (slides_one.smul α).add (slides_cupCap.smul β)
+/-- The combinations of the identity and the cup-cap slide past a third strand. -/
+theorem slides_smul_one_add (α β : R) : Slides q (α • idEntry + β • cupCap q⁻¹) :=
+  (slides_one.smul α).add (slides_cupCap.smul β)
+
+/-- If `q² - 1` is not a zero divisor, the matrices that slide over and under a third strand are combinations of the
+identity and the cup-cap. -/
+theorem exists_of_slides (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R) {Φ : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R}
+    (h : Slides q Φ) (h' : SlidesFor (braidingInv q) Φ) : ∃ α β : R, Φ = α • idEntry + β • cupCap q⁻¹ := by
   have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
-  have c4 : ∀ x : R, x * ((q : R) ^ 4 - 1) = 0 → x = 0 := fun x hx => (mul_right_mem_nonZeroDivisors_eq_zero_iff h4).1 hx
-  have k2 : ∀ x : R, x * ((q : R) ^ 2 - 1) = 0 → x = 0 := fun x hx => c4 x (by
-    linear_combination ((q : R) ^ 2 + 1) * hx)
+  have k2 : ∀ x : R, x * ((q : R) ^ 2 - 1) = 0 → x = 0 := fun x hx => (mul_right_mem_nonZeroDivisors_eq_zero_iff h2).1 hx
   have a1 := h 0 0 0 0 1 0
   have a2 := h 0 0 0 1 0 0
   have a3 := h 0 0 0 1 1 0
@@ -101,15 +108,19 @@ theorem slides_iff_exists (h4 : (q : R) ^ 4 - 1 ∈ nonZeroDivisors R)
   have y2 : q * Φ (0, 0) (0, 0) - q * Φ (1, 0) (1, 0) - Φ (0, 1) (1, 0) = 0 := k3 _ (by linear_combination -b2)
   have y3 : Φ (1, 1) (1, 1) - Φ (0, 1) (0, 1) - q * Φ (0, 1) (1, 0) = 0 := k3 _ (by linear_combination b3)
   have y4 : q * Φ (1, 1) (1, 1) - q * Φ (1, 0) (1, 0) - Φ (1, 0) (0, 1) = 0 := k3 _ (by linear_combination b4)
-  have y5 : Φ (1, 0) (0, 1) - Φ (0, 1) (1, 0) = 0 := c4 _ (by
-    linear_combination ((q : R) ^ 2 - 1) * (-(q : R) * (y1 - y3) + y2 - y4))
+  have b5 := h' 0 0 1 0 0 1
+  simp [braidingInv, braiding_apply, idEntry, Fin.sum_univ_two] at b5
+  have y5' : Φ (0, 0) (0, 0) - Φ (0, 1) (0, 1) - q * Φ (0, 1) (1, 0) = 0 := k3 _ (by
+    linear_combination -(q : R) * b5 - ((q : R) - ((q⁻¹ : Rˣ) : R)) * (Φ (0, 0) (0, 0) - Φ (0, 1) (0, 1)) * hq)
+  have y5 : Φ (1, 0) (0, 1) - Φ (0, 1) (1, 0) = 0 := by
+    linear_combination ((q⁻¹ : Rˣ) : R) * (y5' - y1) - (Φ (1, 0) (0, 1) - Φ (0, 1) (1, 0)) * hq
   have z1 : Φ (0, 1) (0, 1) = Φ (0, 0) (0, 0) - q * Φ (1, 0) (0, 1) := by linear_combination -y1
   have z2 : Φ (0, 1) (1, 0) = Φ (1, 0) (0, 1) := by linear_combination -y5
   have z3 : Φ (1, 1) (1, 1) = Φ (0, 0) (0, 0) := by linear_combination y3 - y1 - (q : R) * y5
   have z4 : Φ (1, 0) (1, 0) = Φ (0, 0) (0, 0) - ((q⁻¹ : Rˣ) : R) * Φ (1, 0) (0, 1) := by
     linear_combination -((q⁻¹ : Rˣ) : R) * (y2 - y5) + (Φ (0, 0) (0, 0) - Φ (1, 0) (1, 0)) * hq
   refine ⟨Φ (0, 0) (0, 0), -(q * Φ (1, 0) (0, 1)), ?_⟩
-  clear a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 b1 b2 b3 b4 y1 y2 y3 y4 y5 k1 k2 k3 c4 h h4
+  clear a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 b1 b2 b3 b4 b5 y1 y2 y3 y4 y5 y5' k1 k2 k3 h h' h2
   ext ⟨i, j⟩ ⟨k, l⟩
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [idEntry, cupCap, vol, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, z1, z2, z3, z4]

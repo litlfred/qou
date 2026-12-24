@@ -73,11 +73,11 @@ theorem placed_presentation {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
       refine ⟨tetCross t k, cross j s t k ht, h2, ?_⟩
       have h4 : D.perm s.1 k l = D.perm t.1.1 k l := by rw [ht]
       rw [h4]
-      exact (placed_tet_active D hC x.1 t h1).2 k l hkl h2 h3
+      exact (placed_tet_active D hC.toEdgeConditions x.1 t h1).2 k l hkl h2 h3
     · rintro s a b c ⟨t, ht, h1, h2⟩ ⟨t', ht', -, h3⟩ ⟨t'', ht'', -, h4⟩
       obtain rfl : t = t' := Subtype.ext (ht.trans ht'.symm)
       obtain rfl : t = t'' := Subtype.ext (ht.trans ht''.symm)
-      exact (placed_tet_active D hC x.1 t h1).1 a b c h2 h3 h4
+      exact (placed_tet_active D hC.toEdgeConditions x.1 t h1).1 a b c h2 h3 h4
   -- `w` is the label of a chain from `j` to `k` at `x`
   let P : X → J → J → H → Prop := fun x j k w =>
     k.1.2 = j.1.2 * φ w ∧ ActiveRel D.toGluing p (Act x j) (j.1.1, 1) (k.1.1, w)
@@ -168,7 +168,7 @@ theorem placed_presentation {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
       ∀ k', y ∈ D.devTile k' → lab y k k' = lab x k k' := by
     intro x
     obtain ⟨j, hj⟩ := hcov x
-    obtain ⟨St, U, hUo, hxU, h1, h2, -, h4, -⟩ := placed_tet_star D hC j x.1 hj
+    obtain ⟨St, U, hUo, hxU, h1, h2, -, h4, -⟩ := placed_tet_star D hC.toEdgeConditions j x.1 hj
     have near : ∀ y : X, y.1 ∈ U → ∀ k : J, y ∈ D.devTile k → x ∈ D.devTile k := by
       intro y hy k hk
       obtain ⟨k₀, hk₀, hyk⟩ := Set.mem_iUnion₂.mp (h2 hy)
@@ -191,7 +191,7 @@ theorem placed_presentation {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
     hconv.contractibleSpace ⟨![0, 0, 1], by
       show (0 : ℝ) < ![(0 : ℝ), 0, 1] 2
       simp⟩
-  obtain ⟨L, hL⟩ := exists_label_of_cocycle D.devTile (fun j => ((placed_tet_connected D hC).1 j).2)
+  obtain ⟨L, hL⟩ := exists_label_of_cocycle D.devTile (fun j => ((placed_tet_connected D hC.toEdgeConditions).1 j).2)
     hcov lab (fun x i j k hi hj hk => uniq x i k _ _
       (Ptrans x i j k _ _ (hlab x i j hi hj) (hlab x j k hj hk)) (hlab x i k hi hk)) star
   -- the label of the end of a walk is its holonomy
@@ -211,7 +211,7 @@ theorem placed_presentation {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
       set s : J := ⟨(i, φ h), hr1⟩ with hs
       obtain rfl : t = tetCross s k := Subtype.ext (by
         rw [ht, map_mul, map_inv, hφ]; rfl)
-      obtain ⟨y, hy1, hy2⟩ := placed_tet_share D hC s k
+      obtain ⟨y, hy1, hy2⟩ := placed_tet_share D hC.toEdgeConditions s k
       let x : X := ⟨y, hy1.1⟩
       have hl : lab x s (tetCross s k) = (p i k)⁻¹ :=
         uniq x s _ _ _ (hlab x s _ hy1 hy2) (Pstep x s k hy1 hy2)

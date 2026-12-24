@@ -78,16 +78,24 @@ theorem exists_map_eq_smul (F : C ⥤ ModuleCat.{u} R) [F.Monoidal] (X : C) (b :
   refine ⟨_, eq_smul_one_of_braidingEnd b h2 _ h3, fun s hs => ?_⟩
   simp [hs]
 
+omit [MonoidalCategory C] [BraidedCategory C] in
+/-- If `F` is linear and injective on the endomorphisms of `X`, and the image of an endomorphism `f` is a scalar for exactly
+one scalar, then `f` is a scalar for exactly one scalar. -/
+theorem existsUnique_eq_smul_id_of_map [Preadditive C] [Linear R C] (F : C ⥤ ModuleCat.{u} R) [F.Additive] [F.Linear R]
+    (X : C) (hF : ∀ f g : X ⟶ X, F.map f = F.map g → f = g) {f : X ⟶ X}
+    (h : ∃! s : R, (F.map f).hom = s • (1 : Module.End R (F.obj X))) : ∃! s : R, f = s • 𝟙 X := by
+  obtain ⟨s, hs, hu⟩ := h
+  have e : ∀ t : R, (F.map (t • 𝟙 X)).hom = t • (1 : Module.End R (F.obj X)) := fun t => by
+    rw [F.map_smul, F.map_id]; rfl
+  exact ⟨s, hF _ _ (ModuleCat.hom_ext (hs.trans (e s).symm)), fun t ht => hu t (by rw [ht]; exact e t)⟩
+
 /-- If `F` is linear and injective on the endomorphisms of `X`, then every endomorphism of `X` is a scalar, for exactly one
 scalar. -/
 theorem existsUnique_eq_smul_id [Preadditive C] [Linear R C] (F : C ⥤ ModuleCat.{u} R) [F.Monoidal] [F.Additive]
     [F.Linear R] (X : C) (b : Module.Basis (Fin 2) R (F.obj X)) {q r : Rˣ}
     (hc : (fibreEnd F X (β_ X X).hom).hom = (r : R) • braidingEnd b q) (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R)
-    (hF : ∀ f g : X ⟶ X, F.map f = F.map g → f = g) (f : X ⟶ X) : ∃! s : R, f = s • 𝟙 X := by
-  obtain ⟨s, hs, hu⟩ := exists_map_eq_smul F X b hc h2 f
-  have e : ∀ t : R, (F.map (t • 𝟙 X)).hom = t • (1 : Module.End R (F.obj X)) := fun t => by
-    rw [F.map_smul, F.map_id]; rfl
-  exact ⟨s, hF _ _ (ModuleCat.hom_ext (hs.trans (e s).symm)), fun t ht => hu t (by rw [ht]; exact e t)⟩
+    (hF : ∀ f g : X ⟶ X, F.map f = F.map g → f = g) (f : X ⟶ X) : ∃! s : R, f = s • 𝟙 X :=
+  existsUnique_eq_smul_id_of_map F X hF (exists_map_eq_smul F X b hc h2 f)
 
 end Transcription
 
