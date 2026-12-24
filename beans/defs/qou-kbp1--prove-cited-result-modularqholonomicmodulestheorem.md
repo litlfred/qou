@@ -31,3 +31,5 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 The monodromy formula (18), the modular law (6) and Ω_U = Ω_V on the convergence locus are proved (GaroufalidisWheelerHypergeometricConnection, ...Modular, cocycles_eq_of_monodromy). What remains is modularity off the convergence locus: the analytic continuation in τ through the state integrals of §3.3, which needs Faddeev's Φ_b at complex arguments. That is a complex-analytic foundation, not a ring statement.
 
 2026-12-24, claimed by "Prove cited information and knot results in Lean" (lane R5-N7): the analytic continuation of the cocycle in τ to the cut plane, through the state integral of §3.3.
+
+2026-12-24, lane R5-N7: **proved in full** in scratch Lean (`theorem_one_four (n) : GWTheorem14 n`, exceptional set empty, axioms propext/Classical.choice/Quot.sound), 61 files saved in /mnt/project-files/milestone-drain-2026-12-22/round5/gw14/. Being split into repository modules; PR to follow. The statement on main is unchanged. Before the PR: another agent reads `GWTheorem14` against the source and signs here.
