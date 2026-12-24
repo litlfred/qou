@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirKZ
+import BraidKnotOctonion.MatrixWeightCommute
 import BraidKnotOctonion.MatrixQuantumModule
 import BraidKnotOctonion.QuantumWeylModule
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ParameterInt
@@ -9,14 +10,14 @@ import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ParameterInt
 Let `q = e^{2πiκ}` be not a root of unity, and `rows ν` the polynomials in a matrix with `m+1` columns and `n+1` rows, of degree `ν_l` in
 the row `l`. Both `𝔰𝔩_{m+1}` (`rowsClassical`) and `U_q(𝔰𝔩_{m+1})` (`rowsQuantum`) act on them.
 
-**`polynomial_weyl`**: one operator carries the monodromy of the Casimir connection with coupling `κ/2` to Lusztig's operators `T_j`.
+**`polynomial_weyl`**: one operator carries the monodromy of the Casimir connection with coupling `κ/2` to Lusztig's operators `T_j`. It commutes with the projections to the weight spaces.
 
 *Proof.* The Casimir monodromy is the KZ monodromy of `𝔤𝔩_{n+1}` times `(−1)^{d_j} s^{d_j + d_{j+1}}` (`casimir_kz`), and `T_j` is the braiding
 by the R-matrix of `U_q(𝔤𝔩_{n+1})` times `(−q)^{d_j}` (`colL_weylOp`). By the Drinfeld–Kohno theorem (`polyKZ_conj`) one operator `Φ` carries the KZ
 monodromy to the braiding. It keeps the degrees of the columns and of the rows, and conjugation by `∏_a s^{a d_a}` carries one
 diagonal factor to the other (`ramp_twist`). ∎
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 
 Archimedean step: T3 `polynomial_weyl`
 -/
@@ -37,7 +38,8 @@ noncomputable def rowsC (m : ℕ) {κ : ℂ} (hκ : GenericParameter.NotRootOfUn
   rowsQuantum (sC_mul κ) (sC_pow_unit hκ).1 (sC_pow_unit hκ).2 (qU κ) (sC_sq κ).symm (by rw [inv_pow, sC_sq]; rfl) (qU_int hκ) ν
 
 theorem polynomial_weyl {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (ν : Fin (n + 1) → ℕ) {N : ℕ}
-    (hN : ∀ j, (rowsC m hκ ν).E j ^ N = 0) : ∃ U : (Module.End ℂ (rows ℂ m ν))ˣ, ∀ j : Fin m,
+    (hN : ∀ j, (rowsC m hκ ν).E j ^ N = 0) : ∃ U : (Module.End ℂ (rows ℂ m ν))ˣ,
+      (∀ μ, Commute ((rowsClassical ℂ m ν).P μ) (U : Module.End ℂ (rows ℂ m ν))) ∧ ∀ j : Fin m,
       (U : Module.End ℂ (rows ℂ m ν)) * (casimirRep (rE_relations (R := ℂ) (m := m) ν) (κ / 2) (σ j) : Module.End ℂ (rows ℂ m ν)) =
         (rowsC m hκ ν).lusztigT N j * U := by
   set k := ∑ l, ν l with hk
@@ -47,7 +49,7 @@ theorem polynomial_weyl {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ
   let mon : Num n (k + 1) D := e.symm
   let K := max N (2 * (k + 1) + 1)
   obtain ⟨Φ, hΦ1, hΦ2, hΦ3⟩ := polyKZ_conj mon hκ (K := K) (lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_right _ _)) m
-  obtain ⟨G, hG⟩ := casimir_kz (m := m) mon κ ν
+  obtain ⟨G, hGc, hG⟩ := casimir_kz (m := m) mon κ ν
   let Ud : (Module.End ℂ (Tensor ℂ D (m + 1)))ˣ := ⟨ramp mon (sC κ), ramp mon (sC κ)⁻¹, ramp_unit mon (sC_mul κ),
     ramp_unit mon ((mul_comm _ _).trans (sC_mul κ))⟩
   obtain ⟨u, hu⟩ := exists_rows_unit (m := m) mon (ν := ν) (Nat.le_succ _) (Φ * Ud) fun l => (hΦ2 l).mul_left (ramp_commute mon _ l)
@@ -69,7 +71,25 @@ theorem polynomial_weyl {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ
     have h3 : ((((qU κ) ^ 1)⁻¹ : ℂˣ) : ℂ) = (sC κ)⁻¹ ^ 2 := by rw [pow_one, inv_pow, sC_sq]; rfl
     rw [h2, h3]
     exact wop_intertwine (f := (rows ℂ m ν).subtype) (fun _ => rfl) (fun _ => rfl) K _ _
-  refine ⟨u * G⁻¹, fun j => ?_⟩
+  -- the weights
+  have hu' : ∀ μ, Commute ((rowsClassical ℂ m ν).P μ) (u : Module.End ℂ (rows ℂ m ν)) := fun μ => by
+    let g : (Fin (m + 1) → ℕ) → ℂ := fun d => if (fun i : Fin m => (d i.castSucc : ℤ) - d i.succ) = μ then 1 else 0
+    have hP : L ∘ₗ (rowsClassical ℂ m ν).P μ = dgT mon g ∘ₗ L :=
+      LinearMap.ext fun f => LinearMap.congr_fun (colL_colDeg (R := ℂ) (m := m) mon g) f.1
+    have hc : Commute ((Φ * Ud : (Module.End ℂ (Tensor ℂ D (m + 1)))ˣ) : Module.End ℂ (Tensor ℂ D (m + 1))) (dgT mon g) := by
+      rw [Units.val_mul]
+      refine Commute.mul_left (commute_dgT_all mon (fun a g => commute_degS_of mon (hΦ1 a) g) g) ?_
+      change dgT mon _ * dgT mon g = dgT mon g * dgT mon _
+      rw [← map_mul, ← map_mul, mul_comm]
+    refine LinearMap.ext fun f => hinj ?_
+    have a1 := fun x => LinearMap.congr_fun hu x
+    have a2 := fun x => LinearMap.congr_fun hP x
+    simp only [LinearMap.comp_apply] at a1 a2
+    change L ((rowsClassical ℂ m ν).P μ ((u : Module.End ℂ (rows ℂ m ν)) f)) = L ((u : Module.End ℂ (rows ℂ m ν)) ((rowsClassical ℂ m ν).P μ f))
+    refine (a2 _).trans (Eq.trans ?_ (a1 _).symm)
+    refine (congrArg (dgT mon g) (a1 f)).trans (Eq.trans ?_ (congrArg _ (a2 f)).symm)
+    exact (LinearMap.congr_fun hc.eq (L f)).symm
+  refine ⟨u * G⁻¹, fun μ => (hu' μ).mul_right (hGc _ fun a => rows_wtP_comm ν μ a).units_inv_right, fun j => ?_⟩
   obtain ⟨hK, hc⟩ := polyKZ_split (m := m) mon (PolyGl.isGl_polyX (R := ℂ) mon fun m => isUnit_iff_ne_zero.2 (by exact_mod_cast Nat.succ_ne_zero m)) κ j
   set C : Module.End ℂ (rows ℂ m ν) := (casimirRep (rE_relations (R := ℂ) (m := m) ν) (κ / 2) (σ j) : Module.End ℂ (rows ℂ m ν)) with hC
   have key : (u : Module.End ℂ (rows ℂ m ν)) * ((↑G⁻¹ : Module.End ℂ (rows ℂ m ν)) * C * (G : Module.End ℂ (rows ℂ m ν))) =

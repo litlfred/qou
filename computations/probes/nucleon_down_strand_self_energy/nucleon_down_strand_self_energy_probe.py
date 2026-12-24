@@ -33,7 +33,6 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from mpmath import mpf  # noqa: E402
 
-mp.mp.dps = max(mp.mp.dps, 80)
 
 from qou_substrate import codata as _codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402

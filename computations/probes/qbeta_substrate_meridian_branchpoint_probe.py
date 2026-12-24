@@ -101,7 +101,7 @@ def detJ_5_2(m, x, y):
 
 def nearest_zero_real(f, center, span, n=4000):
     """Nearest sign-change of real f(m) to `center` on [center−span, center+span],
-    refined by proved-sign-change bisection on each sign-change subinterval (sdx8)."""
+    refined by proved-sign-change interval halving on each sign-change subinterval (sdx8)."""
     xs = [center - span + 2 * span * k / n for k in range(n + 1)]
     prev = mp.re(f(xs[0]))
     best = None

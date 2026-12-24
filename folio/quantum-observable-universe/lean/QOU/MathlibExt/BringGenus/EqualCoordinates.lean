@@ -13,16 +13,14 @@ open Polynomial BringWeierstrassPoints BringCyclicFixedPoints
 
 namespace RiemannRoch
 
-variable {k : Type*} [Field k]
+variable {k : Type*} [CommRing k]
 
-/-- A linear form without eigen-coordinates is a multiple of `Σ xₖ`. -/
-theorem const_of_fourier {s : k} (hs : 1 + s + s ^ 2 + s ^ 3 + s ^ 4 = 0) (h5 : (5 : k) ≠ 0)
+/-- A linear form without eigen-coordinates has `5 lᵢ = Σ lⱼ` for every `i`. -/
+theorem five_mul_of_fourier {s : k} (hs : 1 + s + s ^ 2 + s ^ 3 + s ^ 4 = 0)
     {l : Fin 5 → k} (h1 : ∑ i, l i * s ^ (i : ℕ) = 0) (h2 : ∑ i, l i * s ^ (2 * (i : ℕ)) = 0)
-    (h3 : ∑ i, l i * s ^ (3 * (i : ℕ)) = 0) (h4 : ∑ i, l i * s ^ (4 * (i : ℕ)) = 0) :
-    ∃ m, ∀ i, l i = m := by
+    (h3 : ∑ i, l i * s ^ (3 * (i : ℕ)) = 0) (h4 : ∑ i, l i * s ^ (4 * (i : ℕ)) = 0) (i : Fin 5) :
+    5 * l i = ∑ j, l j := by
   have hz : s ^ 5 = 1 := by linear_combination (s - 1) * hs
-  refine ⟨5⁻¹ * ∑ i, l i, fun i => ?_⟩
-  rw [eq_inv_mul_iff_mul_eq₀ h5]
   simp only [Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two,
     show ((3 : Fin 5) : ℕ) = 3 from rfl, show ((4 : Fin 5) : ℕ) = 4 from rfl] at h1 h2 h3 h4 ⊢
   fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
@@ -48,6 +46,16 @@ theorem const_of_fourier {s : k} (hs : 1 + s + s ^ 2 + s ^ 3 + s ^ 4 = 0) (h5 : 
       * s ^ 4 + l 2 * s ^ 3 - l 2 * s + l 2 + l 3 * s ^ 12 - l 3 * s ^ 11 + l 3 * s ^ 8 - l 3 *
       s ^ 6 + l 3 * s ^ 4 - l 3 * s + l 3 + l 4 * s ^ 16 - l 4 * s ^ 15 + 2 * l 4 * s ^ 11 - 2 *
       l 4 * s ^ 10 + 3 * l 4 * s ^ 6 - 3 * l 4 * s ^ 5 + 4 * l 4 * s - 4 * l 4) * hs
+
+variable [IsDomain k]
+
+/-- A linear form without eigen-coordinates is a multiple of `Σ xₖ`. -/
+theorem const_of_fourier {s : k} (hs : 1 + s + s ^ 2 + s ^ 3 + s ^ 4 = 0) (h5 : (5 : k) ≠ 0)
+    {l : Fin 5 → k} (h1 : ∑ i, l i * s ^ (i : ℕ) = 0) (h2 : ∑ i, l i * s ^ (2 * (i : ℕ)) = 0)
+    (h3 : ∑ i, l i * s ^ (3 * (i : ℕ)) = 0) (h4 : ∑ i, l i * s ^ (4 * (i : ℕ)) = 0) :
+    ∃ m, ∀ i, l i = m :=
+  ⟨l 0, fun i => mul_left_cancel₀ h5 ((five_mul_of_fourier hs h1 h2 h3 h4 i).trans
+    (five_mul_of_fourier hs h1 h2 h3 h4 0).symm)⟩
 
 /-- A point with two equal coordinates has no eigen-coordinate zero. -/
 theorem eigen_ne_zero {ζ : k} (hζ : IsPrimitiveRoot ζ 5) (h30 : (30 : k) ≠ 0) {e : Fin 4 → k}
@@ -82,11 +90,13 @@ theorem eigen_ne_zero {ζ : k} (hζ : IsPrimitiveRoot ζ 5) (h30 : (30 : k) ≠ 
   by_contra hne
   push_neg at hne
   obtain ⟨a, ha⟩ := hne
-  fin_cases a <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue] at ha <;> grind
+  fin_cases a <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue] at ha <;>
+    grind [mul_eq_zero, pow_eq_zero_iff]
 
-/-- **The model coordinates of a point with two equal coordinates.** -/
-theorem model_point {ζ : k} (hζ : IsPrimitiveRoot ζ 5) (h30 : (30 : k) ≠ 0) {e : Fin 4 → k}
-    (hB : OnBring (bl ζ e)) (hne : ∀ a, e a ≠ 0) :
+/-- **The model coordinates of a point with two equal coordinates.** The coordinates `b, c` are
+quotients of Fourier coordinates, so this one needs a field. -/
+theorem model_point {k : Type*} [Field k] {ζ : k} (hζ : IsPrimitiveRoot ζ 5) (h30 : (30 : k) ≠ 0)
+    {e : Fin 4 → k} (hB : OnBring (bl ζ e)) (hne : ∀ a, e a ≠ 0) :
     ∃ c b : k, c ≠ 0 ∧ c ≠ 1 ∧ c ≠ -1 ∧ b ≠ 0 ∧ b ^ 5 * (c ^ 2 * (c - 1)) = -(c + 1) ∧
       ∀ a, e a = e 0 * eig c b a := by
   have hs := cyclo_five hζ
@@ -100,9 +110,10 @@ theorem model_point {ζ : k} (hζ : IsPrimitiveRoot ζ 5) (h30 : (30 : k) ≠ 0)
   have n0 := hne 0
   have n1 := hne 1
   have n2 := hne 2
-  obtain ⟨b, hb⟩ : ∃ b, e 1 = e 0 * b := ⟨(e 0)⁻¹ * e 1, by field_simp⟩
+  obtain ⟨b, hb⟩ : ∃ b, e 1 = e 0 * b := ⟨(e 0)⁻¹ * e 1, by rw [mul_inv_cancel_left₀ n0]⟩
   have nb : b ≠ 0 := fun h => n1 (by rw [hb, h, mul_zero])
-  obtain ⟨c, hc'⟩ : ∃ c, e 2 = e 0 * (c * b ^ 2) := ⟨(e 0)⁻¹ * e 2 * (b ^ 2)⁻¹, by field_simp⟩
+  obtain ⟨c, hc'⟩ : ∃ c, e 2 = e 0 * (c * b ^ 2) := ⟨(e 0)⁻¹ * e 2 * (b ^ 2)⁻¹, by
+    rw [inv_mul_cancel_right₀ (pow_ne_zero 2 nb), mul_inv_cancel_left₀ n0]⟩
   have nc : c ≠ 0 := fun h => n2 (by rw [hc', h]; ring)
   have h3 : e 3 = e 0 * (c * b ^ 3) := by
     refine mul_left_cancel₀ n0 ?_

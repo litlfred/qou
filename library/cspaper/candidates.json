@@ -63,11 +63,11 @@
    "claim_id": "cspaper#theorem:1",
    "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/NeumannChernSimonsRogers.lean:NeumannTheorem1"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Statement.lean:NeumannTheorem1"
    ],
    "needs_lean_proof": true,
-   "lean_note": "Named hypothesis; no Lean proof.",
-   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
+   "lean_note": "The real part, equation (3.6), is proved (`Surgery.volume`). The Chern\u2013Simons part is a named hypothesis (`ChernSimonsPart`): it needs Yoshida's analyticity theorem and Dupont's theorem on the Bloch group.",
+   "lean_updated": "2026-12-24 qou-wu04 (session_01Qmmkt8g4fxNdSNvS5gDFek)"
   },
   {
    "kind": "theorem",
@@ -140,9 +140,12 @@
    "block_id": "lem-sec-001-01",
    "block_iri": "library/cspaper/blocks/lem-sec-001-01",
    "claim_id": "cspaper#lemma:2.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Core/NeumannGluingEquations.lean:eval_logTriple"
+   ],
+   "needs_lean_proof": false,
+   "lean_updated": "2026-12-24 qou-wu04 (session_01Qmmkt8g4fxNdSNvS5gDFek)"
   },
   {
    "kind": "proposition",
@@ -165,9 +168,12 @@
    "block_id": "prop-sec-001-02",
    "block_iri": "library/cspaper/blocks/prop-sec-001-02",
    "claim_id": "cspaper#proposition:2.3",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Core/NeumannGluingEquations.lean:isSolution_iff"
+   ],
+   "needs_lean_proof": false,
+   "lean_updated": "2026-12-24 qou-wu04 (session_01Qmmkt8g4fxNdSNvS5gDFek)"
   },
   {
    "kind": "remark",
@@ -212,9 +218,13 @@
    "block_id": "lem-sec-002-01",
    "block_iri": "library/cspaper/blocks/lem-sec-002-01",
    "claim_id": "cspaper#lemma:3.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Core/NeumannGluingEquations.lean:symplectic_row",
+    "folio/quantum-observable-universe/lean/QOU/Core/AngledGluingSymplectic.lean:IsTangent.symplectic"
+   ],
+   "needs_lean_proof": false,
+   "lean_updated": "2026-12-24 qou-wu04 (session_01Qmmkt8g4fxNdSNvS5gDFek)"
   },
   {
    "kind": "remark",

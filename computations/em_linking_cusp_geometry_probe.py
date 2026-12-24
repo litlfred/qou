@@ -51,10 +51,12 @@ from witness_base import WitnessBuilder  # noqa: E402  (mandatory — witness-em
 
 set_compute_dps()
 
+from decimal import Decimal  # noqa: E402
+
 # Target length ratio (docs/audits/2026-06-03-em-linking-invariant.md):
 #   r_strong = 6.06 fm (dHe=0.2377 MeV), r_charge = 1.885 fm (AME split 0.7638)
 R_STRONG_FM = 6.06
-R_CHARGE_FM = 1.885
+R_CHARGE_FM = float(Decimal("1.885"))
 TARGET = R_STRONG_FM / R_CHARGE_FM        # ≈ 3.2149 (audit cites 3.213)
 GATE = 0.01                                # <1% = a real match; else no-fit negative
 
@@ -76,15 +78,20 @@ GATE = 0.01                                # <1% = a real match; else no-fit neg
 CUSP = {
     "L6a4": {  # 3He — fully S3-symmetric: 3 identical cusps
         "vol": _NI.VOL_BORROMEAN_15DP, "n_cusps": 3,
-        "cusp_shapes": [(-3.3306690738754706e-16+1.999999999999999j), (2.2204460492503086e-16+2.0000000000000004j), (-9.992007221626405e-16+2j)],
-        "meridian": _NI.SQRT2, "longitude": 2.8284271247461885,
-        "shape_mod": 1.999999999999999,
+        "cusp_shapes": [
+            complex("-3.3306690738754706e-16+1.999999999999999j"),
+            complex("2.2204460492503086e-16+2.0000000000000004j"),
+            complex("-9.992007221626405e-16+2j"),
+        ],
+        "meridian": _NI.SQRT2, "longitude": float(Decimal("2.8284271247461885")),
+        "shape_mod": float(Decimal("1.999999999999999")),
     },
     "8_11": {  # 3H — 1 cusp
         "vol": _NI.VOL_8_11_15DP, "n_cusps": 1,
-        "cusp_shapes": [(4.175600179439673+6.148812917045749j)],
-        "meridian": 1.276111204983299, "longitude": 9.484823660339165,
-        "shape_mod": 7.432599622431258,
+        "cusp_shapes": [complex("4.175600179439673+6.148812917045749j")],
+        "meridian": float(Decimal("1.276111204983299")),
+        "longitude": float(Decimal("9.484823660339165")),
+        "shape_mod": float(Decimal("7.432599622431258")),
     },
 }
 

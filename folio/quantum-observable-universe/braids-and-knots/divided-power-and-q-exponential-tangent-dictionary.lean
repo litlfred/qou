@@ -103,7 +103,7 @@ theorem hasseSchmidt_one_leibniz (D : HasseSchmidtDerivation R A) (a b : A) :
   ring
 
 /-- Every positive-degree component `D (n + 1)` vanishes on `1 : A`. -/
--- Ref: [vojta2007] Vojta, Jets via Hasse-Schmidt derivations (2007), §1, Remark (b)
+-- Ref: [vojta2007] Vojta, Jets via Hasse-Schmidt derivations (2007), Remark (b) after Definition 1.1
 theorem hasseSchmidt_map_one_succ (D : HasseSchmidtDerivation R A) :
     ∀ n : ℕ, D.toFun (n + 1) 1 = 0 := by
   intro n
@@ -243,7 +243,7 @@ theorem jucysMurphy_J2_sub_one (h : HeckeH3Data R H q qi) :
     `J₃ - 1 = (q - qi) • (T₂ + T₁ * T₂ * T₁)`, recovering the transposition sum
     `L₃ = (2, 3) + (1, 3)` upon dividing by `q - q⁻¹` and specializing `q → 1`. -/
 -- Ref: [isaev-ogievetsky2008] Isaev & Ogievetsky, Lett. Math. Phys. 85 (2008), 79-90
--- Ref: [isaev-ogievetsky2009] Isaev & Ogievetsky, arXiv:0912.3701 (2009), eq. (2.3)
+-- Ref: [isaev-ogievetsky2009] Isaev & Ogievetsky, arXiv:0912.3701 (2009), equation (2.3)
 theorem jucysMurphy_J3_sub_one (h : HeckeH3Data R H q qi) :
     h.J3 - 1 = (q - qi) • (h.T2 + h.T1 * h.T2 * h.T1) := by
   have hmid : h.T2 * (h.T1 * h.T1) * h.T2 =

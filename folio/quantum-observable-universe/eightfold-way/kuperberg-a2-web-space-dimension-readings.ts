@@ -9,6 +9,7 @@ export default remark({
   cites: ["kuperberg1996", "woronowicz1988", "jimbo1986", "temperley-lieb1971"],
   tags: ["eightfold-way", "color-algebra", "kuperberg-spiders", "coend"],
   authorNotes: [
+    { kind: "status", date: "2026-12-24", body: "Lean: `web_space_dimensions` (PR 18658, issue #18657) gives the ranks 6, 23, 5 and 14 of the commutants of $U_q(\\mathfrak{gl}_d)$ from quantum Schur–Weyl duality, and `span_webs` (PR 18692, issue #18685) shows that the webs span them, both over every commutative ring in which $q$ and the $1 - q^m$, $m \\neq 0$, are units. Still cited: linear independence of the non-elliptic webs for every $n$ (kuperberg1996) and the matrix coefficients of the coend (woronowicz1988). Text changed on the owner's card of 2026-12-24." },
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: the cited basis and duality theorems; the paper's Lean sibling checks only the integer sums." },
     {
       kind: "status",

@@ -239,7 +239,8 @@ chi = sp.expand(Acong.charpoly(sp.Symbol('x')).as_expr())
 roots_f = sp.Poly(fe, t).all_roots()
 print(f"\n   {'emb':>4s} {'sigma=conj':>11s} {'sign(D1,D2,D3)':>16s} {'Jacobi (p,q)':>13s} {'chi-roots (p,q)':>16s}")
 import mpmath as mp
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 
 
 def _hermitian_cubic_real_roots(coeffs_mp):

@@ -45,6 +45,7 @@ import time
 from itertools import product
 from pathlib import Path
 
+import flint
 import mpmath as mp
 from mpmath import log, mpf, pi, sqrt
 
@@ -65,8 +66,17 @@ from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 
 WORK_DPS = max(int(COMPUTE_DPS), 70)
 SER_DPS = max(int(OUTPUT_DPS), 60)
-mp.mp.dps = WORK_DPS
-TOL = mpf(10) ** (-45)
+_ARB_DPS = WORK_DPS + 20
+with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+    TOL = mpf(10) ** (-45)
+
+
+def _mp_to_arb(x: mpf) -> flint.arb:
+    return flint.arb(mp.nstr(x, _ARB_DPS))
+
+
+def _arb_to_mp(a: flint.arb) -> mpf:
+    return mpf(a.mid().str(WORK_DPS + 10, radius=False))
 
 
 def fmt(x: mpf) -> str:
@@ -118,7 +128,8 @@ def word_bond(i: int, h: mpf) -> list[tuple[mpf, mpf, int]]:
     return word_V(3 * i + 2, h) + word_V(3 * i + 1, h)
 
 
-def build_active_blocks(n: int, q: mpf) -> list[tuple[tuple[int, ...], list[mp.matrix], int]]:
+def build_active_blocks(n: int, q: mpf) -> list[tuple[tuple[int, ...], list[flint.arb_mat], int]]:
+    flint.ctx.dps = _ARB_DPS
     cache = BlockCacheMP(q, q - mpf(1) / q)
     y = {tuple(k): mp.mpf(v) for k, v in y_lambda_su_n(n, q, 2).items()}
     blocks = []
@@ -126,34 +137,43 @@ def build_active_blocks(n: int, q: mpf) -> list[tuple[tuple[int, ...], list[mp.m
         lam = tuple(lam)
         if y[lam] > TOL:
             sigmas, dim, _ = seminormal_matrices_mp(lam, cache=cache)
-            blocks.append((lam, sigmas, dim))
+            sigmas_arb = [
+                flint.arb_mat(dim, dim, [_mp_to_arb(M[r, c]) for r in range(dim) for c in range(dim)])
+                for M in sigmas
+            ]
+            blocks.append((lam, sigmas_arb, dim))
     return blocks
 
 
-def eval_word_matrix(sigmas: list[mp.matrix], dim: int, word: list[tuple[mpf, mpf, int]]) -> mp.matrix:
-    cur = mp.eye(dim)
+def eval_word_matrix(sigmas: list[flint.arb_mat], dim: int, word: list[tuple[mpf, mpf, int]]) -> flint.arb_mat:
+    flint.ctx.dps = _ARB_DPS
+    eye = flint.arb_mat(dim, dim, [1 if i == j else 0 for i in range(dim) for j in range(dim)])
+    cur = eye
     for c_coef, d_coef, g_idx in word:
-        step = c_coef * sigmas[g_idx]
+        step = sigmas[g_idx] if c_coef == 1 else _mp_to_arb(c_coef) * sigmas[g_idx]
         if d_coef != 0:
-            for i in range(dim):
-                step[i, i] += d_coef
+            step = step + _mp_to_arb(d_coef) * eye
         cur = cur * step
     return cur
 
 
-def mat_powers(M: mp.matrix, dim: int, max_p: int) -> dict[int, mp.matrix]:
-    pows = {0: mp.eye(dim), 1: M}
+def mat_powers(M: flint.arb_mat, dim: int, max_p: int) -> dict[int, flint.arb_mat]:
+    flint.ctx.dps = _ARB_DPS
+    eye = flint.arb_mat(dim, dim, [1 if i == j else 0 for i in range(dim) for j in range(dim)])
+    pows = {0: eye, 1: M}
     for p in range(2, max_p + 1):
         pows[p] = pows[p - 1] * M
     return pows
 
 
-def trace_prod(A: mp.matrix, B: mp.matrix, dim: int) -> mpf:
-    return mp.fsum(A[i, j] * B[j, i] for i in range(dim) for j in range(dim))
+def trace_prod(A: flint.arb_mat, B: flint.arb_mat, dim: int) -> mpf:
+    flint.ctx.dps = _ARB_DPS
+    return _arb_to_mp((A * B).trace())
 
 
-def mat_trace(A: mp.matrix, dim: int) -> mpf:
-    return mp.fsum(A[i, i] for i in range(dim))
+def mat_trace(A: flint.arb_mat, dim: int) -> mpf:
+    flint.ctx.dps = _ARB_DPS
+    return _arb_to_mp(A.trace())
 
 
 # ----------------------------------------- pure-mpmath certified LP dual solver
@@ -350,10 +370,14 @@ def exact_effective_resistance(
     max_h = max(H[s] for s in states)
     # Guard working precision against extreme Kramers dynamic range q^{n_exp * max_h}
     needed_dps = max(WORK_DPS, int(mpf(n_exp) * max_h * mp.log10(q)) + 120)
+    flint.ctx.dps = needed_dps + 40
     with mp.workdps(needed_dps):
         idx = {s: i for i, s in enumerate(states)}
         N = len(states)
-        L_mat = mp.matrix(N, N)
+        q_arb = flint.arb(mp.nstr(q, needed_dps + 20))
+        h_arb = {s: flint.arb(mp.nstr(H[s], needed_dps + 20)) for s in states}
+        n_arb = flint.arb(n_exp)
+        L_entries = [flint.arb(0)] * (N * N)
         seen = set()
         for u in states:
             iu = idx[u]
@@ -361,25 +385,24 @@ def exact_effective_resistance(
                 iv = idx[v]
                 if iu < iv and (iu, iv) not in seen:
                     seen.add((iu, iv))
-                    e_peak = max(H[u], H[v])
-                    cond = mp.power(q, -mpf(n_exp) * e_peak)
-                    L_mat[iu, iu] += cond
-                    L_mat[iv, iv] += cond
-                    L_mat[iu, iv] -= cond
-                    L_mat[iv, iu] -= cond
+                    e_peak = h_arb[u] if H[u] >= H[v] else h_arb[v]
+                    cond = q_arb ** (-n_arb * e_peak)
+                    L_entries[iu * N + iu] += cond
+                    L_entries[iv * N + iv] += cond
+                    L_entries[iu * N + iv] -= cond
+                    L_entries[iv * N + iu] -= cond
 
         idst = idx[dst]
         isrc = idx[src]
         keep = [i for i in range(N) if i != idst]
         pos = {orig: k for k, orig in enumerate(keep)}
-        M_red = mp.matrix(N - 1, N - 1)
-        rhs = mp.matrix(N - 1, 1)
-        for r_k, r_orig in enumerate(keep):
-            for c_k, c_orig in enumerate(keep):
-                M_red[r_k, c_k] = L_mat[r_orig, c_orig]
-        rhs[pos[isrc], 0] = mpf(1)
-        v_sol = mp.lu_solve(M_red, rhs)
-        res = v_sol[pos[isrc], 0]
+        m = N - 1
+        red_entries = [L_entries[r_orig * N + c_orig] for r_orig in keep for c_orig in keep]
+        M_red = flint.arb_mat(m, m, red_entries)
+        rhs_entries = [flint.arb(1) if k == pos[isrc] else flint.arb(0) for k in range(m)]
+        rhs = flint.arb_mat(m, 1, rhs_entries)
+        v_sol = M_red.solve(rhs)
+        res = mpf(v_sol[pos[isrc], 0].mid().str(needed_dps + 10, radius=False))
     return +res
 
 
@@ -506,8 +529,12 @@ def run_hopf_meson_endpoint_audit(q: mpf) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.time()
-    mp.mp.dps = WORK_DPS
     q = q_at(WORK_DPS)
     h = q - mpf(1) / q
 
