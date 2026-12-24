@@ -755,6 +755,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.MultilinearBundleCore` | `MultilinearBundleCore.lean` |
 | `MathlibExt.MultilinearValues` | `MultilinearValues.lean` |
 | `MathlibExt.MultipleZeta` | `MultipleZeta.lean` |
+| `MathlibExt.MurphyPowerSumAlgebra` | `MurphyPowerSumAlgebra.lean` |
 | `MathlibExt.MvGenWronskian` | `MvGenWronskian.lean` |
 | `MathlibExt.MvPolynomialHeight` | `MvPolynomialHeight.lean` |
 | `MathlibExt.MvPolynomialSubRegular` | `MvPolynomialSubRegular.lean` |
@@ -949,6 +950,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.RibbonModularRelations` | `RibbonModularRelations.lean` |
 | `MathlibExt.RibbonPartialTrace` | `RibbonPartialTrace.lean` |
 | `MathlibExt.RibbonSelfBraiding` | `RibbonSelfBraiding.lean` |
+| `MathlibExt.RibbonStrandCircle` | `RibbonStrandCircle.lean` |
 | `MathlibExt.RibbonTrace` | `RibbonTrace.lean` |
 | `MathlibExt.RibbonVerlinde` | `RibbonVerlinde.lean` |
 | `MathlibExt.RiemannHurwitzCount` | `RiemannHurwitzCount.lean` |
@@ -1149,6 +1151,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TruncatedExpLog` | `TruncatedExpLog.lean` |
 | `MathlibExt.TruncatedLog` | `TruncatedLog.lean` |
 | `MathlibExt.TwistedNormEquivariantVanishing` | `TwistedNormEquivariantVanishing.lean` |
+| `MathlibExt.TwistTensor` | `TwistTensor.lean` |
 | `MathlibExt.TypeACasimir` | `TypeACasimir.lean` |
 | `MathlibExt.UnimodularPairs` | `UnimodularPairs.lean` |
 | `MathlibExt.UnimodularSequences` | `UnimodularSequences.lean` |
@@ -1236,7 +1239,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ModifiedTrace.*` | `11 files` |
 | `MathlibExt.OneLoopTorsion.*` | `11 files` |
 | `MathlibExt.Order.*` | `1 files` |
-| `MathlibExt.PBWCrystal.*` | `24 files` |
+| `MathlibExt.PBWCrystal.*` | `31 files` |
 | `MathlibExt.PimsnerPopa.*` | `4 files` |
 | `MathlibExt.Polylog.*` | `7 files` |
 | `MathlibExt.QHolonomic.*` | `3 files` |
