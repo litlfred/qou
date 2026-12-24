@@ -18,9 +18,14 @@ strands of given labels all satisfy this law.
 * `nucleon_reading` : hence `F s (σ₀σ₁⁻¹)³ = F s 1` for every reading and all labels. The braid
   contributes nothing to the charge of a nucleon.
 * `uniform_reading` : on strands with equal labels, `F s x = F s 1 + w(x) • c`.
-* `writhe_coefficient_eq_zero` : the two words `σ₀⁶σ₁⁻¹` and `σ₀⁵σ₁σ₀` of the tau have writhe `5`
-  and `7`. If a reading gives both the same value and `A` has no `2`-torsion, then `c = 0`, so
-  every word on equal labels has the charge of its labels (`uniform_reading_eq_labels`).
+* `uniform_reading_eq_labels_of_crossing` : if a crossing of two equal strands does not change
+  the reading, then `c = 0` and every word on equal labels has the charge of its labels. This is
+  the case for the charge of `reeb-charge-circle`, the weight of the Reeb grading, when a crossing
+  preserves that weight (an input, not proved here).
+* `writhe_coefficient_eq_zero` : the paper's two candidates for the tau, `σ₀⁶σ₁⁻¹` (the ruled tau
+  word) and `σ₀⁵σ₁σ₀` (a rotation of the other candidate `σ₀⁶σ₁`), have writhe `5` and `7`. If a
+  reading gives both the same value and `A` has no `2`-torsion, then `c = 0`
+  (`uniform_reading_eq_labels`). This is a second route, and its hypothesis is stronger.
 * `nucleon_charges` : if uncrossed strands have the sum of the charges of their labels and `udd`
   is neutral, then with `e` the charge of `uud` one has `3 q(u) = 2e`, `3 q(d) = -e`, and a
   nucleon word with `a` up strands has charge `(a - 1) e`.
@@ -146,7 +151,8 @@ theorem uniform_reading {F : (Fin (n + 2) → L) → BraidGroup (n + 1) → A} (
       = writhe x • (F (fun _ => l) (σ 0) - F (fun _ => l) 1) := hom_eq_writhe f x
   rw [← h]; abel
 
-/-- The two words of the tau. -/
+/-- The paper's two candidates for the tau: `σ₀⁶σ₁⁻¹`, the ruled tau word, and `σ₀⁵σ₁σ₀`, a
+rotation of the other candidate `σ₀⁶σ₁`. -/
 def tauWord₁ : BraidGroup 2 := σ 0 ^ 6 * (σ 1)⁻¹
 
 @[inherit_doc tauWord₁] def tauWord₂ : BraidGroup 2 := σ 0 ^ 5 * σ 1 * σ 0
@@ -157,7 +163,7 @@ theorem writhe_tauWord₁ : writhe tauWord₁ = 5 := by
 theorem writhe_tauWord₂ : writhe tauWord₂ = 7 := by
   simp only [writhe, tauWord₂, map_mul, map_pow, exponentSum_σ]; rfl
 
-/-- **The writhe has coefficient zero** as soon as the two words of the tau have one charge. -/
+/-- **The writhe has coefficient zero** as soon as the two tau candidates have one charge. -/
 theorem writhe_coefficient_eq_zero (h2 : ∀ a : A, (2 : ℤ) • a = 0 → a = 0)
     {F : (Fin 3 → L) → BraidGroup 2 → A} (hF : Stacks F) (l : L)
     (htau : F (fun _ => l) tauWord₁ = F (fun _ => l) tauWord₂) :
@@ -167,6 +173,14 @@ theorem writhe_coefficient_eq_zero (h2 : ∀ a : A, (2 : ℤ) • a = 0 → a = 
   have h := add_left_cancel htau
   rw [show (7 : ℤ) = 5 + 2 by norm_num, add_smul] at h
   exact left_eq_add.mp h
+
+/-- **A reading that a crossing does not change is the charge of the labels.** On equal labels,
+if one crossing leaves the reading unchanged, so does every braid. -/
+theorem uniform_reading_eq_labels_of_crossing
+    {F : (Fin (n + 2) → L) → BraidGroup (n + 1) → A} (hF : Stacks F) (l : L)
+    (h0 : F (fun _ => l) (σ 0) = F (fun _ => l) 1) (x : BraidGroup (n + 1)) :
+    F (fun _ => l) x = F (fun _ => l) 1 := by
+  rw [uniform_reading hF, h0, sub_self, smul_zero, add_zero]
 
 /-- Then every word on equal labels has the charge of its labels. -/
 theorem uniform_reading_eq_labels (h2 : ∀ a : A, (2 : ℤ) • a = 0 → a = 0)

@@ -27,8 +27,14 @@ braid part is that it adds up when braids that keep the labels are stacked.
 1. The nucleon word is a product of commutators of pure braids, because its three linking numbers
    vanish. So `F(s, V³) = F(s, 1)` for all labels: the braid adds nothing to a nucleon's charge.
 2. On equal labels, `F(s, x) = F(s, 1) + w(x) c`.
-3. The words `σ₀⁶σ₁⁻¹` and `σ₀⁵σ₁σ₀` of the tau have writhe 5 and 7. If they have one charge, then
-   `c = 0` (no 2-torsion), and a word on equal labels has the charge of its labels.
+3. If a crossing of two equal strands leaves the reading unchanged, `c = 0`
+   (`uniform_reading_eq_labels_of_crossing`). The charge of `reeb-charge-circle` is the weight of
+   the Reeb grading. When the crossing preserves that weight, this is the case at hand. That the
+   crossing preserves it is an input here, not proved. A second
+   route: the paper's two tau candidates `σ₀⁶σ₁⁻¹` (the ruled tau word) and `σ₀⁵σ₁σ₀` (a rotation
+   of the other candidate `σ₀⁶σ₁`) have writhe 5 and 7, so if both have one charge and `A` has no
+   2-torsion, `c = 0` (`writhe_coefficient_eq_zero`). Only one of them is the tau, so that
+   hypothesis is the stronger one.
 4. If uncrossed strands have the sum of their label charges and `udd` is neutral, then with `e` the
    charge of `uud`: `3 q(u) = 2e`, `3 q(d) = -e`, and a nucleon word with `a` up strands has charge
    `(a - 1) e`. The step `q_u - q_d = 1` is not needed.
