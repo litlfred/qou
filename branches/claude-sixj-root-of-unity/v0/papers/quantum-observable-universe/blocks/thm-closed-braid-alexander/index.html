@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:closed-braid-alexander</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-closed-braid-alexander",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:closed-braid-alexander",
+  "kind": "theorem",
+  "title": "The Alexander polynomial of a closed coloured braid",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-closed-braid-alexander"
+  ],
+  "cites": [
+    "references/morton1999",
+    "references/birman1974"
+  ],
+  "tags": [
+    "alexander-polynomial",
+    "burau",
+    "closed-braid",
+    "fox-calculus"
+  ],
+  "leanRef": "qou:ClosedBraid.alexander",
+  "text": "closed-braid-alexander.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-closed-braid-alexander/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:closed-braid-alexander</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-closed-braid-alexander</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:closed-braid-alexander">en/quantum-observable-universe/#thm:closed-braid-alexander</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.7.43</span> <strong>The Alexander polynomial of a closed coloured braid.</strong> Let <code class="language-math math-inline">w</code> be a word in the letters <code class="language-math math-inline">\sigma_0^{\pm1}, \dots, \sigma_{n-1}^{\pm1}</code> on <code class="language-math math-inline">n + 1</code> strands. The Alexander polynomial of its closure is computed here in two ways, from a presentation of a group and from a product of matrices.</p>
+<p><strong>The group.</strong> Let the letters of <code class="language-math math-inline">w</code> act on <code class="language-math math-inline">(n+1)</code>-tuples of elements of a group, from the last letter to the first. The letter <code class="language-math math-inline">\sigma_i</code> replaces the entries <code class="language-math math-inline">(Y_i, Y_{i+1})</code> by <code class="language-math math-inline">(Y_iY_{i+1}Y_i^{-1},\, Y_i)</code>, and <code class="language-math math-inline">\sigma_i^{-1}</code> replaces them by <code class="language-math math-inline">(Y_{i+1},\, Y_{i+1}^{-1}Y_iY_{i+1})</code>. Let <code class="language-math math-inline">(T_0, \dots, T_n)</code> be the image of the tuple <code class="language-math math-inline">(x_0, \dots, x_n)</code> of generators of the free group. The group of the closure is <code class="language-math math-inline">\langle x_0, \dots, x_n \mid x_i = T_i\rangle</code>. By a theorem of Artin it is the fundamental group of the complement of the closed braid <span class="cite" data-keys="birman1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/birman1974/">Birman 1974</a>]</span>; this fact explains the definition, and it is not used in the proof.</p>
+<p><strong>Colours.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring. Colour the strands by units <code class="language-math math-inline">c_0, \dots, c_n</code> of <code class="language-math math-inline">R</code>. A letter <code class="language-math math-inline">\sigma_i^{\pm1}</code> exchanges the colours at the positions <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code>. Assume that after the whole word the colours are again <code class="language-math math-inline">(c_0, \dots, c_n)</code>. Then <code class="language-math math-inline">x_i \mapsto c_i</code> is a character of the group of the closure.</p>
+<p><strong>The Alexander polynomial.</strong> Let <code class="language-math math-inline">\partial/\partial x_j</code> be the Fox derivatives, evaluated at the colours. The <em>Alexander matrix</em> is <code class="language-math math-inline">A = \bigl(\delta_{ij} - \partial T_i/\partial x_j\bigr)</code>, and the <em>first elementary ideal</em> <code class="language-math math-inline">E_1</code> is the ideal of <code class="language-math math-inline">R</code> generated by its minors of size <code class="language-math math-inline">n</code>. An <em>Alexander polynomial</em> of the closure is a greatest common divisor of <code class="language-math math-inline">E_1</code>: an element that divides every element of <code class="language-math math-inline">E_1</code> and is divisible by every common divisor of <code class="language-math math-inline">E_1</code>. Write <code class="language-math math-inline">m_j</code> for the minor of <code class="language-math math-inline">A</code> without row <code class="language-math math-inline">0</code> and column <code class="language-math math-inline">j</code>, with the sign <code class="language-math math-inline">(-1)^j</code>.</p>
+<p><strong>The coloured Burau matrix.</strong> The letter <code class="language-math math-inline">\sigma_i</code> acts on the positions <code class="language-math math-inline">i, i+1</code> by the first matrix below, where <code class="language-math math-inline">t</code> is the colour at position <code class="language-math math-inline">i + 1</code> before the letter. The letter <code class="language-math math-inline">\sigma_i^{-1}</code> acts by the second one, where <code class="language-math math-inline">t</code> is the colour at position <code class="language-math math-inline">i</code> before the letter.</p>
+<pre><code class="language-math math-display">\begin{pmatrix} 1 - t &#x26; t \\ 1 &#x26; 0 \end{pmatrix},
+\qquad
+\begin{pmatrix} 0 &#x26; 1 \\ t^{-1} &#x26; 1 - t^{-1} \end{pmatrix}</code></pre>
+<p>The coloured Burau matrix <code class="language-math math-inline">B(w)</code> is the product of these matrices from left to right along the word. Write <code class="language-math math-inline">M_{00}</code> for the minor of <code class="language-math math-inline">I - B(w)</code> without the first row and column.</p>
+<p><strong>Theorem.</strong> <em>Suppose that for some <code class="language-math math-inline">a, b</code> the element <code class="language-math math-inline">c_a - 1</code> is no zero divisor, and that <code class="language-math math-inline">c_a - 1</code> divides <code class="language-math math-inline">x</code> whenever it divides <code class="language-math math-inline">(c_b - 1)x</code>.</em></p>
+<ol>
+<li><em>There is exactly one <code class="language-math math-inline">\Delta \in R</code> with <code class="language-math math-inline">m_j = (c_j - 1)\Delta</code> for every <code class="language-math math-inline">j</code>.</em></li>
+<li><em>The first elementary ideal is <code class="language-math math-inline">E_1 = \Delta \cdot (c_0 - 1, \dots, c_n - 1)</code>.</em></li>
+<li><em>(Morton's formula.) If no <code class="language-math math-inline">c_j - 1</code> is a zero divisor, then <code class="language-math math-inline">M_{00} = m_0 = (c_0 - 1)\Delta</code>. The equality <code class="language-math math-inline">M_{00} = m_0</code> does not need the condition on <code class="language-math math-inline">c_a</code> and <code class="language-math math-inline">c_b</code>.</em></li>
+<li><em>If <code class="language-math math-inline">R</code> is a domain, <code class="language-math math-inline">c_a - 1</code> is prime and <code class="language-math math-inline">c_a - 1</code> does not divide <code class="language-math math-inline">c_b - 1</code>, then the Alexander polynomials of the closure are exactly the elements <code class="language-math math-inline">u\Delta</code> with <code class="language-math math-inline">u</code> a unit of <code class="language-math math-inline">R</code>.</em></li>
+</ol>
+<p>Morton stated his formula over the Laurent polynomials for a reduced coloured Burau matrix <span class="cite" data-keys="morton1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/morton1999/">Morton 1999</a>]</span>. The minor <code class="language-math math-inline">M_{00}</code> of the unreduced matrix is a different normalisation of the same quantity. The equality <code class="language-math math-inline">M_{00} = m_0</code> also covers a knot, where all colours agree. For part 1 a condition on the colours cannot be left out. If every <code class="language-math math-inline">c_j = 1</code> and <code class="language-math math-inline">R \neq 0</code>, the right-hand sides in part 1 are all <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">\Delta</code> is not unique.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/closed-braid-alexander.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/closed-braid-alexander.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:closed-braid-alexander</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The Alexander polynomial of a closed coloured braid</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-closed-braid-alexander</dd>
+<dt>cites</dt><dd><ul><li>references/morton1999</li><li>references/birman1974</li></ul></dd>
+<dt>tags</dt><dd><ul><li>alexander-polynomial</li><li>burau</li><li>closed-braid</li><li>fox-calculus</li></ul></dd>
+<dt>leanRef</dt><dd>qou:ClosedBraid.alexander</dd>
+<dt>text</dt><dd>closed-braid-alexander.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
