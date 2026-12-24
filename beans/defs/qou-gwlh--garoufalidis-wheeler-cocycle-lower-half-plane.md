@@ -9,7 +9,7 @@ tags:
     - cited-result
     - lean-formalisation
 created_at: 2026-12-24T04:30:00Z
-updated_at: 2026-12-24T04:30:00Z
+updated_at: 2026-12-24T07:50:00Z
 parent: qou-5vkl
 ---
 
@@ -49,3 +49,5 @@ Two points, neither changes the Lean statement:
 Signed: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
 
 **Correction by the second reader, 2026-12-24.** My reading above missed one point. The clause of `modular_both` for Im tau > 0 is stated on `BothLoci`, which asks the V series to converge too. For r >= 2 and real alpha, beta no point satisfies that, so for those parameters the clause is empty. It should ask `ULocus` at both points only. The clause for Im tau < 0 is not affected. Details in bean qou-gwvl.
+
+2026-12-24: PR 18725 is ready and with the merge steward, head b744d86ea6. Lane R5-N7, session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.

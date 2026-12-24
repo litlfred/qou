@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T07:25:00Z
-updated_at: 2026-12-24T07:25:00Z
+updated_at: 2026-12-24T07:50:00Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,5 @@ Signed, for BringSurfaceExists 48933b50a22b, SmoothProjectiveCurve f0d8a855b0c8,
 - `exists_bring_surface`: `bringFamily` has range `bringEqs`; `biholo` is the group of bijections holomorphic in both directions. The statement is the existence of the surface, with 120 such maps.
 
 Compiled here on main a63cb6210b: `exists_surface` and `isConnected_of_function` with everything they import (12 files); axioms propext, Classical.choice, Quot.sound. Not compiled here: `BringSurfaceExists` and its import chain of 250 files, for which I rely on the author's build.
+
+2026-12-24: PR 18783 is open (draft); the statements are signed by the second reader. Lane R5-N7, session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.

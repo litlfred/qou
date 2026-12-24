@@ -1,13 +1,13 @@
 ---
 # qou-mrph
 title: Prove Morton 2001 (Skein theory and the Murphy operators), Theorems 3.9 and 4.1, in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T20:29:10Z
-updated_at: 2026-12-23T22:08:00Z
+updated_at: 2026-12-24T07:50:00Z
 parent: qou-5vkl
 ---
 
@@ -58,3 +58,5 @@ The identification of the topological skein with this quotient is part of the de
 2026-12-23T22:08Z, lane R5-N7: **Theorem 4.1 is proved** in the signed form, `QOU.OrientedSkein.OS.morton_annulus_comm` (`lean/BraidKnotOctonion/OS/MortonAnnulus.lean`), over any commutative ring, for any parameters with `Good`. It compiles with the axioms propext, Classical.choice and Quot.sound. The proof goes through the horizontal trace of any braided linear category and a partial trace on affine Hecke algebras (ten new files). Copies: /mnt/project-files/milestone-drain-2026-12-22/round5/morton/. Its pull request waits for PR 18526, which carries Theorem 3.9.
 
 2026-12-23T22:22Z: Theorem 3.9 is on main (PR 18526, merged 22:16Z). Theorem 4.1 is proved on branch tmp-41 and gets its own pull request after PR 18548; the bean closes with that.
+
+2026-12-24: Theorem 4.1 is on main (`morton_annulus_comm`, `BraidKnotOctonion/OS/MortonAnnulus.lean`). Both theorems of the bean are merged; completed. Lane R5-N7, session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.

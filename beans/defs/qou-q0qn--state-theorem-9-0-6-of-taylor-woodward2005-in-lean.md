@@ -1,13 +1,13 @@
 ---
 # qou-q0qn
 title: State Theorem 9.0.6 of taylor-woodward2005 in Lean as a cited result
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T22:53:27Z
+updated_at: 2026-12-24T07:50:00Z
 parent: qou-5vkl
 ---
 
@@ -48,3 +48,5 @@ Second reading, 2026-12-23, by "Clear stalled milestone items, part 1" (https://
 2026-12-23 22:54Z: held by "Prove cited information and knot results in Lean", half proved (reported by the volume-additivity thread).
 
 2026-12-24, lane R5-N7: case (a) is proved in PR 18612 (`oscillating_case`). Case (b) is proved too (`flat_case`), and the whole theorem is one statement, `QOU.TaylorWoodward.hyperbolic_asymptotics` (axioms: propext, Classical.choice, Quot.sound). The Airy asymptotics and the passage through the turning point are proved, not cited. Case (b) is on a local branch on top of PR 18612, with sources in the project files under round5/taylor-woodward/nu.tgz; its pull request follows when 18612 has merged. The gram determinant is used through the light-cone form of the case (a) files.
+
+2026-12-24: the whole theorem is on main, `QOU.TaylorWoodward.hyperbolic_asymptotics` (PR 18612 and PR 18708). It is the corrected statement signed above, not the printed one. Completed. Lane R5-N7, session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.

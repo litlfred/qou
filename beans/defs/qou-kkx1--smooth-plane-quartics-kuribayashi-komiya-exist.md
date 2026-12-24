@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T07:40:00Z
-updated_at: 2026-12-24T07:40:00Z
+updated_at: 2026-12-24T07:50:00Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +23,5 @@ Claimed by "Prove cited information and knot results in Lean" (lane R5-N7), sess
 - [ ] `∃ X, IsCurve X {kkQuartic t}` for `KKAdmissible t` in Lean without `sorry` or new axioms.
 - [ ] An agent other than the author reads the statement and signs here.
 - [ ] Merged.
+
+2026-12-24: proved, `KuribayashiKomiya.exists_kk_surface`, PR 18796 (draft, issue 18794), on top of PR 18783. Waits for the second reading. Lane R5-N7, session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.

@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T07:20:00Z
-updated_at: 2026-12-24T07:20:00Z
+updated_at: 2026-12-24T07:50:00Z
 parent: qou-5vkl
 ---
 
@@ -58,3 +58,5 @@ Reader: Claude, thread "Prove cited formal-group results in Lean", session_01Qmm
 I read `gw_theorem_1_2_bc` again (sha256 prefix adde64bcd90f) with `TwistedCocycle.lean` (215190691667). The first part now says it for every cocycle with Omega_T = 1, the second gives exactly one cocycle for every solution of (8a) and (8b), and part (c) is unchanged in content. `cocycle_equations` and `cocycle_equations_fun` have the same form. **Parts (b) and (c) agree with the source: signed.** I read the statements and definitions, and did not compile them.
 
 Reader: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
+
+2026-12-24: PR 18740 is ready and with the merge steward, head 2eeca4838f. Lane R5-N7, session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
