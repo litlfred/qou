@@ -1,6 +1,6 @@
 For an element $x$ of the [Habiro ring](#def:habiro-ring) $\widehat{\mathbb{Z}[q]} = \varprojlim_n \mathbb{Z}[q]/((q;q)_n)$ and a root of unity $\zeta$, the **Habiro evaluation** $\mathrm{ev}_\zeta(x) \in \mathbb{Z}[\zeta]$ is the image of $x$ under the cyclotomic projection $\widehat{\mathbb{Z}[q]} \to \mathbb{Z}[q]/(\Phi^{\mathrm{cyc}}_\ell(q)) \cong \mathbb{Z}[\zeta]$, with $\Phi^{\mathrm{cyc}}_\ell$ the $\ell$-th cyclotomic polynomial and $\ell$ the order of $\zeta$. In this block $\mathrm{Res}_{q \to \zeta}[x]$ means $\mathrm{ev}_\zeta(x)$; it is defined only for $x$ in the Habiro ring.
 
-*Conjecture. For each filtration level $\ell \ge 1$ at which the graded Markov trace $\mathrm{tr}_{M, \ell}$ exists ([graded Markov trace existence](#conj:gs-graded-markov-trace-existence)), and each primitive $\ell$-th root of unity $\zeta_\ell$:*
+*Conjecture. For each level $\ell \ge 1$, with $\mathrm{tr}_{M, \ell}$ the [graded Markov trace on the energy blocks](#prop:graded-trace-block-sum), and each primitive $\ell$-th root of unity $\zeta_\ell$:*
 
 1. *(membership) $\Phi_q(u) \cdot \mathrm{tr}_{M, \ell}(T_w)$ lies in the Habiro ring, where $\Phi_q$ is the quantum dilogarithm and $u$ is specialised as in the downstream mass formula, so that*
 
