@@ -3504,7 +3504,6 @@ import QOU.Transcendental.WeilRH.PowerSumsRe
 import QOU.MathlibExt.CurveRH.RecipRoots
 import QOU.MathlibExt.CurveRH.Statement
 import QOU.MathlibExt.CurveRH.LocalZeta
-import QOU.Transcendental.WeilRH.CurveRH
 import QOU.Transcendental.CurveRH.LocalZeta
 import QOU.MathlibExt.CurveRH.ConstantDescent
 import QOU.MathlibExt.CurveRH.ConstExtGalois
