@@ -2,13 +2,13 @@
 # qou-kzrg
 $schema: bean/1.0.0
 title: State Theorem A of dgkmsv2009 in Lean as a cited result
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-24T01:42:12Z
+updated_at: 2026-12-24T07:30:06Z
 parent: qou-5vkl
 ---
 
@@ -62,3 +62,5 @@ T6. Changing X with Y fixed: compare Z with Z0 = x^q y^p, where mu = 0 mod d. Th
 T7. Chain of links that change one component at a time: rotate L' off L, take embedded C1 curves with prescribed linking numbers (generic perturbation).
 
 2026-12-24: the first half and the indeterminacy of nu are on main (#18539, #18570, merged 00:56Z). The second half is PROVED in full, PR #18633: QOU.TripleLinking.pontryagin_eq_two_milnor, the statement signed by the second reader, now as a theorem with no cited or assumed part (axioms propext, Classical.choice, Quot.sound). Complete this bean when #18633 merges. https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+2026-12-24: #18633 merged at 07:28Z (2ec236a101). Both halves of Theorem A are on main, proved with no cited or assumed part. https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
