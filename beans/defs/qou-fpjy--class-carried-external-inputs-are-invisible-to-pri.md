@@ -2,7 +2,7 @@
 # qou-fpjy
 $schema: bean/1.0.0
 title: 'Class-carried external inputs are invisible to #print axioms and the vacuity audit'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - honesty
     - reorg-2026-10-04
 created_at: 2026-08-16T12:55:03Z
-updated_at: 2026-12-22T19:01:27Z
+updated_at: 2026-12-24T11:41:00Z
 parent: qou-6qbv
 ---
 
@@ -108,3 +108,6 @@ Owner thread: cmsg_01H9cBvdoT3vcjHkS7QAyTqgYAQ53sgx7qrGc3Qgf1Hcvm. Set by the th
 
 ## 2026-12-22
 The work is in PR #17526 (thread "Register the missing library papers").
+
+## 2026-12-24 11:41Z — closed post-merge (qou-bstl audit)
+Verified landed on `origin/main` (`c02fe860a7a`) via merged PR #17526 (`688b674034f`, closes #17525): `scripts/lean-external-input-inventory.py` and `docs/audits/2026-12-22-lean-external-inputs.md` are on `origin/main`.

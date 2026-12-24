@@ -2,7 +2,7 @@
 # qou-kmnk
 $schema: bean/1.0.0
 title: 'Prove or refute conj:chirality-from-frobenius-self-pairing (chirality factor a_K = tau(beta beta*)/tau(1): chiral 1 + w h, amphichiral 1 - c_K h^2, Borromean product)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - conjecture
     - mass-endomorphism
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-24T00:41:25Z
+updated_at: 2026-12-24T11:41:00Z
 parent: b9cj
 ---
 
@@ -37,3 +37,6 @@ Lean `HeckeTemperleyLieb/ChiralitySelfPairingValues.lean` (any commutative ring,
 
 ## 2026-12-24 01:55Z PR 18614 (lane 1 thread)
 Owner tap "Replace all three". PR https://github.com/litlfred/qou/pull/18614 (issue 18613), branch claude/chirality-birthday-replace, head 1dd99547dad, handed to the merge steward. All gates pass. Close when it merges.
+
+## 2026-12-24 11:41Z — closed post-merge (qou-bstl audit)
+Verified landed on `origin/main` (`c02fe860a7a`) via merged PR #18614 (`9cbab5bf055`, closes #18613): per owner ruling ('Replace all three'), `HeckeTemperleyLieb/ChiralitySelfPairingValues.lean` (193 lines, 0 sorry) and `mass-endomorphism/chirality-self-pairing-values.{ts,md}` are on `origin/main`.

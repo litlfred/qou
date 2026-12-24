@@ -2,13 +2,13 @@
 # qou-b56c
 $schema: bean/1.0.0
 title: 'bpp-a-dependence-bound: 4 assertions fail on main'
-status: todo
+status: completed
 type: bug
 priority: normal
 tags:
     - stabilization
 created_at: 2026-12-22T21:40:00Z
-updated_at: 2026-12-24T01:27:00Z
+updated_at: 2026-12-24T11:41:00Z
 parent: qou-agvb
 ---
 
@@ -32,3 +32,6 @@ Found while tracing moved values for qou-agvb; details are in /mnt/project-files
 
 ## 2026-12-24 01:27Z owner answer, claimed
 litlfred chose "Retire it" on the card in 'Derive the strong binding terms', and that thread is doing the work. Do not reassign.
+
+## 2026-12-24 11:41Z — closed post-merge (qou-bstl audit)
+Verified landed on `origin/main` (`c02fe860a7a`) via merged PR #18621 (`eb1151d72a5`, closes #18620): per owner ruling ('Retire it'), `computations/probes/bpp_a_dependence_bound_probe.py` and its witness are retired to `fsh-guts/deprecated/computations/probes/` and absent from `origin/main`.

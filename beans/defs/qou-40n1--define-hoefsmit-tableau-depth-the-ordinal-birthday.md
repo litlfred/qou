@@ -2,11 +2,11 @@
 # qou-40n1
 $schema: bean/1.0.0
 title: Define Hoefsmit tableau depth (the ordinal birthday grading of the Jones polynomial) in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-24T00:41:25Z
+updated_at: 2026-12-24T11:41:00Z
 parent: qou-rtxm
 ---
 
@@ -25,3 +25,6 @@ The grading is now a definition (`QOU/Observations/TableauBirthdayGrading.lean`:
 
 ## 2026-12-24 01:55Z PR 18614 (lane 1 thread)
 Owner tap "Replace all three". PR https://github.com/litlfred/qou/pull/18614 (issue 18613), branch claude/chirality-birthday-replace, head 1dd99547dad, handed to the merge steward. All gates pass. Close when it merges.
+
+## 2026-12-24 11:41Z — closed post-merge (qou-bstl audit)
+Verified landed on `origin/main` (`c02fe860a7a`) via merged PR #18614 (`9cbab5bf055`, closes #18613): per owner ruling ('Replace all three'), `QOU/Observations/TableauBirthdayGrading.lean` (97 lines, 0 sorry) and `appendix-surreals/tableau-birthday-grading.{ts,md}` are on `origin/main` and `conj:jones-birthday` is retired.

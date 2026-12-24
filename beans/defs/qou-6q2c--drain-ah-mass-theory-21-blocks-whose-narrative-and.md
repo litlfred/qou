@@ -2,11 +2,11 @@
 # qou-6q2c
 $schema: bean/1.0.0
 title: 'Drain a–h mass-theory: 21 blocks whose narrative and Lean disagree'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-07T23:30:26Z
-updated_at: 2026-12-22T11:20:18Z
+updated_at: 2026-12-24T11:41:00Z
 parent: qou-lpep
 ---
 
@@ -69,3 +69,6 @@ Claimed on branch claude/mass-theory-ah-fixes-b4-1214: canonical-closure-torus-c
 
 
 Batch 4 done 2026-12-14: PR #14269 (all 9 independently passed; gates clean). Handed to the merge steward.
+
+## 2026-12-24 11:41Z — closed post-merge (qou-bstl audit)
+Verified landed on `origin/main` (`c02fe860a7a`) via merged PRs #13226 (`7b3b3c30d6`), #13244 (`ce8f59f45c`), #13246 (`10d43c6520`), and final Batch 4 PR #14269 (`1ce1b5485ae`): all 9 remaining a–h blocks passed independent review and Lean backing (`BorromeanHeckeTrace.lean`, `RibbonTwistRemainder.lean`, 0 sorry) is on `origin/main`.

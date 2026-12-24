@@ -2,7 +2,7 @@
 # qou-wdkt
 $schema: bean/1.0.0
 title: 'Formalise Wada–Kitano: the Wada quotient is the Reidemeister torsion (4₁ exterior, Fig8ExactTorsion)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - cited-result
     - muon
 created_at: 2026-12-18T18:00:00Z
-updated_at: 2026-12-24T02:10:54Z
+updated_at: 2026-12-24T11:41:00Z
 parent: qou-sd9s
 ---
 
@@ -40,3 +40,6 @@ Claimed by 'Derive electric charge from braid writhe'. The general torsion theor
 
 ## 2026-12-24 02:11Z electric charge thread (relayed)
 The bridge is proved in litlfred/qou#18626, which is with the merge steward. Kern.det_toEnd gives LinearMap.det (Kern.toEnd K) = Kern.det K over any commutative ring without Matrix. Fig8WadaKitano.lean applies the Wada–Kitano identity to the figure-eight relator: T_N·τ = 1 for N = 2, 4, 6 and both lifts. Close this bean when 18626 merges. Still cited: that the presentation complex has the torsion of the knot exterior (Kitano 1996), and Park's names for the two spin structures.
+
+## 2026-12-24 11:41Z — closed post-merge (qou-bstl audit)
+Verified landed on `origin/main` (`c02fe860a7a`) via merged PR #18626 (`c155eeebc4f`, closes #18624): `QOU/MassTheory/MuonConditional/Fig8WadaKitano.lean` (305 lines, 0 sorry, `Kern.det_toEnd` & `kitano_word`, `T_N · τ = 1` for N = 2, 4, 6) is on `origin/main`.

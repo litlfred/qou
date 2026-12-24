@@ -2,14 +2,14 @@
 # qou-2ef1
 $schema: bean/1.0.0
 title: Prove cited result modularqholonomicmodules#theorem:1.7 (garoufalidis-wheeler-modular) in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:17Z
-updated_at: 2026-12-23T17:36:18Z
+updated_at: 2026-12-24T11:41:00Z
 parent: qou-5vkl
 ---
 
@@ -64,3 +64,6 @@ Reusable: `Complex.StripRecursion.exists_extension` (strip to all zeta by a thre
 The proof is over C: the statement is about analytic continuation, so no commutative-ring form applies.
 
 PR: https://github.com/litlfred/qou/pull/18665 (stacked on 18605).
+
+## 2026-12-24 11:41Z — closed post-merge (qou-bstl audit)
+Verified landed on `origin/main` (`c02fe860a7a`) via merged PR #18665 (`7e1183b3be1`): `QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17 : GWTheorem17` and `gwTheorem17b` (`GaroufalidisWheelerStateTheorem.lean` + `GaroufalidisWheelerStateTheorem/GwTheorem17b.lean`, 0 sorry) carry `Cited result: modularqholonomicmodules#theorem:1.7` on `origin/main`.
