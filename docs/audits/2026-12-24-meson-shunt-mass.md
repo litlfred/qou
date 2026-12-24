@@ -72,6 +72,20 @@ nothing in the tower stops at three levels. Comparison: the measured ratio of th
 gives it while the mass is the trace. An energy operator that reads the level differently is not excluded, but the postulates do not select
 one (`chain.md`, section 3).
 
+## 0c. Checked against the named choices and the rulings (2026-12-24, later)
+
+Sections 0 and 0b start from the definitions alone. The named choices, the calibrations and the owner's rulings also count as
+given. Against them:
+
+| Given | Consequence here |
+|---|---|
+| Rulings of 2026-12-14: π⁺ and K⁺ are both the class of `σ_0²`; labels tell them apart and are recorded as data; their basis is sought through confinement first, then strand colours, then the order in q | Equal words were already known, and `2026-12-14-particle-labels-confinement.md` already found that confinement and the order in q do not separate the two. What section 0 adds is the proof for the labelled mass and the independence. Of the ruled routes only strand colours is untested. It lets the trace read the generation, which is the missing rule of section 0 |
+| N5, and the ruling of 2026-11-29: a lepton's generation is its linking number, one step is `σ_0²`, and the cutoff at three is derived | "Nothing stops at three levels" in section 0b holds for strand levels only |
+| Ruling of 2026-12-03: quark partner counts are 2, 4, 6 | A quark's label already follows the twist count. The dictionary's 3, 5, 7 is the older reading |
+| N26: the shortest pure braid with a *prescribed* linking | `σ_0⁴` for a kaon would not break N26. It breaks the 2026-12-14 ruling on the kaon's class. A third strand breaks both |
+| N18: mass is additive over independent parts and is read through a logarithm | The ratios 1.128 and 1.157 in section 0b read the mass as the trace itself. They say nothing about the mass tower of N18 |
+| N40: the kaon-to-pion ratio `([3][4])^{1/2}` | A fitted row, so it is not used as an input |
+
 ## Literature
 
 - Gell-Mann, Oakes, Renner 1968: the squared meson mass is linear in the quark masses at leading order.
