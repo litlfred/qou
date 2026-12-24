@@ -66,4 +66,4 @@ term, the bonds would need share 1.130: no value of the general rule reaches it.
 **What this means for the missing 0.34 MeV.** The rule that makes the alpha particle come close, share 1 at three
 neighbours, is the same kind of rule as the bulk share 1/[2] and cap 1/4 that the counting above points at. If one
 rule fixed the share from the number of neighbours, it would have to give 1 at three neighbours and about
-1.07 / [2] in the bulk. Nothing here derives such a rule; it is the next thing to look for.
+1.05 / [2] in the bulk (the bulk bonds give 6.32 MeV per nucleon, and 0.34 MeV is 5.4 % of that). Nothing here derives such a rule; it is the next thing to look for.
