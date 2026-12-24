@@ -117,55 +117,47 @@ def Reach (y : Fin n → X → X) (S : Set X) : ℕ → X → Prop
   | 0 => fun x => x ∈ S
   | m + 1 => fun x => ∀ l, Reach y S m (y l x)
 
-variable {c : Fin n → X → k} {y : Fin n → X → X} {S : Set X} {g : X → k}
+/-- `R` holds at `x` and at all its descendants up to generation `m`. -/
+def Upto (y : Fin n → X → X) (R : X → Prop) : ℕ → X → Prop
+  | 0 => R
+  | m + 1 => fun x => R x ∧ ∀ l, Upto y R m (y l x)
 
-theorem Reach.succ (hS : ∀ x ∈ S, ∀ l, y l x ∈ S) : ∀ {m : ℕ} {x : X}, Reach y S m x → Reach y S (m + 1) x
-  | 0, x, h => fun l => hS x h l
-  | m + 1, _, h => fun l => Reach.succ hS (m := m) (h l)
+variable {c : Fin n → X → k} {y : Fin n → X → X} {S : Set X} {R : X → Prop} {g : X → k}
 
-theorem Reach.mono (hS : ∀ x ∈ S, ∀ l, y l x ∈ S) {m m' : ℕ} (h : m ≤ m') {x : X} (hx : Reach y S m x) :
-    Reach y S m' x := by
-  induction h with
-  | refl => exact hx
-  | step _ ih => exact ih.succ hS
+theorem Upto.self : ∀ {m : ℕ} {x : X}, Upto y R m x → R x
+  | 0, _, h => h
+  | _ + 1, _, h => h.1
 
-theorem descend_succ (hg : ∀ x ∈ S, g x = ∑ l, c l x * g (y l x)) :
-    ∀ {m : ℕ} {x : X}, Reach y S m x → descend c y g (m + 1) x = descend c y g m x
-  | 0, x, h => (hg x h).symm
-  | m + 1, x, h => sum_congr rfl fun l _ => by rw [descend_succ hg (h l)]
+/-- More steps than needed give the same value. The recursion is used only at the descendants that occur. -/
+theorem descend_eq (hS : ∀ x ∈ S, ∀ l, y l x ∈ S) (hg : ∀ x, R x → x ∈ S → g x = ∑ l, c l x * g (y l x)) :
+    ∀ {m m' : ℕ} {x : X}, m ≤ m' → Reach y S m x → Upto y R m' x → descend c y g m' x = descend c y g m x
+  | 0, 0, _, _, _, _ => rfl
+  | 0, m' + 1, x, _, hx, h => by
+    rw [descend, descend, hg x h.1 hx]
+    exact sum_congr rfl fun l _ => by rw [descend_eq hS hg (Nat.zero_le m') (hS x hx l) (h.2 l), descend]
+  | m + 1, m' + 1, x, hm, hx, h =>
+    sum_congr rfl fun l _ => by rw [descend_eq hS hg (Nat.le_of_succ_le_succ hm) (hx l) (h.2 l)]
 
-theorem descend_eq (hS : ∀ x ∈ S, ∀ l, y l x ∈ S) (hg : ∀ x ∈ S, g x = ∑ l, c l x * g (y l x)) {m m' : ℕ} (h : m ≤ m')
-    {x : X} (hx : Reach y S m x) : descend c y g m' x = descend c y g m x := by
-  induction h with
-  | refl => rfl
-  | step h ih => rw [descend_succ hg (hx.mono hS h), ih]
+theorem Reach.trans : ∀ {i m : ℕ} {x : X}, Reach y {x | Reach y S m x} i x → Reach y S (i + m) x
+  | 0, m, x, h => by rw [Nat.zero_add]; exact h
+  | i + 1, m, x, h => by rw [Nat.succ_add]; exact fun l => Reach.trans (h l)
 
 open Classical in
-/-- The continuation of `g` from `S` to every point with a level. -/
+/-- The continuation of `g` from `S` to every point with a level, computed with the least number of steps. -/
 noncomputable def descendAll (c : Fin n → X → k) (y : Fin n → X → X) (S : Set X) (g : X → k) (x : X) : k :=
   if h : ∃ m, Reach y S m x then descend c y g (Nat.find h) x else 0
 
-theorem descendAll_eq (hS : ∀ x ∈ S, ∀ l, y l x ∈ S) (hg : ∀ x ∈ S, g x = ∑ l, c l x * g (y l x)) {m : ℕ} {x : X}
-    (hx : Reach y S m x) : descendAll c y S g x = descend c y g m x := by
+theorem descendAll_eq (hS : ∀ x ∈ S, ∀ l, y l x ∈ S) (hg : ∀ x, R x → x ∈ S → g x = ∑ l, c l x * g (y l x)) {m : ℕ}
+    {x : X} (hx : Reach y S m x) (hR : Upto y R m x) : descendAll c y S g x = descend c y g m x := by
   classical
   have h : ∃ m, Reach y S m x := ⟨m, hx⟩
   rw [descendAll, dif_pos h]
-  exact (descend_eq hS hg (Nat.find_min' h hx) (Nat.find_spec h)).symm
+  exact (descend_eq hS hg (Nat.find_min' h hx) (Nat.find_spec h) hR).symm
 
-theorem descendAll_rec (hS : ∀ x ∈ S, ∀ l, y l x ∈ S) (hg : ∀ x ∈ S, g x = ∑ l, c l x * g (y l x)) {m : ℕ} {x : X}
-    (hx : Reach y S m x) : descendAll c y S g x = ∑ l, c l x * descendAll c y S g (y l x) := by
-  have hx' := hx.succ hS
-  rw [descendAll_eq hS hg hx']
-  exact sum_congr rfl fun l _ => by rw [descendAll_eq hS hg (hx' l)]
-
-/-- **Uniqueness**: a function with the same recursion on a stable set, equal to `g` on `S`, is the continuation. -/
-theorem descend_unique {T : Set X} {G : X → k} (hT : ∀ x ∈ T, ∀ l, y l x ∈ T)
-    (hG : ∀ x ∈ T, G x = ∑ l, c l x * G (y l x)) (hGg : ∀ x ∈ T, x ∈ S → G x = g x) :
-    ∀ {m : ℕ} {x : X}, x ∈ T → Reach y S m x → G x = descend c y g m x
-  | 0, x, hx, h => hGg x hx h
-  | m + 1, x, hx, h => by
-    rw [hG x hx]
-    exact sum_congr rfl fun l _ => by rw [descend_unique hT hG hGg (hT x hx l) (h l)]
+theorem descendAll_of_mem {x : X} (hx : x ∈ S) : descendAll c y S g x = g x := by
+  classical
+  have h : ∃ m, Reach y S m x := ⟨0, hx⟩
+  rw [descendAll, dif_pos h, (Nat.find_eq_zero h).2 hx, descend]
 
 end Descent
 
