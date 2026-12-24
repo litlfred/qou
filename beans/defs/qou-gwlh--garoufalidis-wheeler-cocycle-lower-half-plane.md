@@ -24,8 +24,8 @@ The weights on the lower half plane are `(0, -1, ..., -1)`, not `(0, 1, ..., 1)`
 ## Statement (proved in Lean, all modules compile; second reader wanted)
 
 - `ULow`, `ULowLocus` in `QOU/Transcendental/QCalculus/GaroufalidisWheelerLowerSolutions.lean`: the formulas (13)-(15) with `(x; q)_oo` and `theta` read by the conventions of Section 3.2.
-- `modular_both` in `QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneFourBothHalfPlanes.lean`: for each gamma with d = 1 when c = 0, one function extends both cocycles.
-- Excluded: gamma = -T^k. For r = 1 both lower loci can hold at once there, and the cocycle has the real line as a boundary.
+- `modular_both` in `QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneFourBothHalfPlanes.lean`: for every gamma in SL(2, Z), one function extends both cocycles.
+- No gamma is excluded. For c = 0 the cut plane is C minus R, so gamma = -T^k is covered as a product of two matrices with c nonzero.
 - Copies to read: `/mnt/project-files/milestone-drain-2026-12-22/round5/gwlh/`.
 
 ## Done when
