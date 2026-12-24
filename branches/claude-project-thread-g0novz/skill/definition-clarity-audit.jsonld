@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/definition-clarity-audit.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-g0novz",
+    "sha": "57e24f39ed7dbbb6d664c37637dec59f29ce7050",
+    "pr": "claude/project-thread-g0novz",
+    "run": "51477695363"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/definition-clarity-audit",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "definition-clarity-audit",
+      "title": "Definition and Statement Clarity Audit (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `definition-clarity-audit` skill: check that definitions and statements are clear, tight and free of interpretation. Holds only the owner's framing, qou's scanner and what its thresholds were calibrated on.",
+      "instructionsPath": "skills/local/definition-clarity-audit.md",
+      "instructionLines": 70,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

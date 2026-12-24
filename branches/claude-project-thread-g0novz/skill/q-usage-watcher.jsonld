@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/q-usage-watcher.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-g0novz",
+    "sha": "57e24f39ed7dbbb6d664c37637dec59f29ce7050",
+    "pr": "claude/project-thread-g0novz",
+    "run": "51477695363"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/q-usage-watcher",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "q-usage-watcher",
+      "title": "q-usage-watcher (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `q-usage-watcher` skill: detect how each block treats the parameter q and report where that differs from what its chapter expects. Holds only qou's chapter profile, its paths and the state of the axis in qou.",
+      "instructionsPath": "skills/local/q-usage-watcher.md",
+      "instructionLines": 60,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
