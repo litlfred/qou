@@ -133,7 +133,10 @@ def main() -> int:
             tolerance="1.0",  # broad — closed-form match TBD; v1 sanity gate
             source="CODATA 2018 α_EM⁻¹",
         )
-        .save())
+        .save(extra={
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates crystal R-matrix pole orders with canonical proton anchor q_parameter.Q_MP",
+        }))
     print(f"\n  Witness: {out}")
     return 0
 

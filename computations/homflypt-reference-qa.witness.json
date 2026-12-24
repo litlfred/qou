@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T15:44:38.888475+00:00",
-  "commitSha": "042f8ec00e9f4db4ed5193faa972f6962adfa347",
+  "computedAt": "2026-12-24T14:47:14.297491+00:00",
+  "commitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
   "assertions": [
     {
       "name": "all_paths_match_reference",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 211,
+  "durationMs": 212,
   "computation": "homflypt-reference-qa",
   "scriptFile": "homflypt_reference_qa.py",
-  "scriptHash": "8a4c48844dd3",
-  "scriptCommitSha": "042f8ec00e9f4db4ed5193faa972f6962adfa347",
+  "scriptHash": "54d12575eebc",
+  "scriptCommitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,

@@ -19,5 +19,12 @@
  "P6_p(circular)": [
   "72.027754",
   "0.02775"
- ]
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-24T14:27:43.281431+00:00",
+ "scriptFile": "probe.py",
+ "scriptHash": "cec009eb0e48",
+ "commitSha": "52d0a8706c79e9f7f32b44764ea82fa7aa4739ce"
 }

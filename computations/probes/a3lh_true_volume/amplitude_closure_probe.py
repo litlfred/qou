@@ -74,7 +74,7 @@ def main() -> int:
     w.add_assertion("superseded_numbers_reproduce_the_accepted_closure",
                     computed=mp.nstr(worst["superseded"], 20), expected="0", tolerance="0.03",
                     unit="rel_err", source="2026-05-19-delta-lambda-phase4-z4N-closure.md")
-    w.save()
+    w.save({"q0Anchor": "proton"})
     return 0
 
 

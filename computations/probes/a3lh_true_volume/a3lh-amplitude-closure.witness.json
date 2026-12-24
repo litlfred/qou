@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-24T01:43:04.285148+00:00",
-  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T14:27:36.613473+00:00",
+  "commitSha": "52d0a8706c79e9f7f32b44764ea82fa7aa4739ce",
   "assertions": [
     {
       "name": "superseded_numbers_reproduce_the_accepted_closure",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 88,
   "computation": "a3lh-amplitude-closure",
   "scriptFile": "amplitude_closure_probe.py",
-  "scriptHash": "cc8b0a7992f2",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c5955820bf3a",
+  "scriptCommitSha": "52d0a8706c79e9f7f32b44764ea82fa7aa4739ce",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -27,13 +27,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -134,5 +134,7 @@
       "within_3_percent": false
     },
     "verdict": "A(K) meets its 3 % acceptance bound only on the superseded numbers, which are not volumes. On both true volumes it fails. The amplitude has no support as computed; no other use of the volume is tested here."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

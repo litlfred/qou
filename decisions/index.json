@@ -201253,5 +201253,398 @@
       "references": [],
       "artefacts": []
     }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2586",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Pull request for the Yekutieli\u2013Zhang theorem",
+    "decides": "Pull request for the Yekutieli\u2013Zhang theorem",
+    "statement": "The proof of the Yekutieli\u2013Zhang theorem over every commutative ring, with the theorem that balanced dualizing complexes are rigid, is opened as one pull request and merged when checks pass.",
+    "topics": [
+      "pull-requests",
+      "decision-cards",
+      "lean"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2014",
+        "quote": "Open it, merge when checks pass"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEPsysWKx91Bb3anQizPab4"
+      }
+    ],
+    "decidedAt": "2026-12-24",
+    "raisedAt": "2026-12-24",
+    "history": [
+      {
+        "at": "2026-12-24",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Pull request for the Yekutieli\u2013Zhang theorem",
+    "createdAt": "2026-12-24",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2014",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2800",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Merge the Lean proofs and note on the weak coupling premises when checks pass; the scored g_A keeps the classical 5/3",
+    "decides": "Merge the Lean proofs and note on the weak coupling premises when checks pass; the scored g_A keeps the classical 5/3",
+    "statement": "Merge the Lean proofs and note on the weak coupling premises when checks pass; the scored g_A keeps the classical 5/3.",
+    "topics": [
+      "lean",
+      "merge",
+      "decision-cards",
+      "paper",
+      "swarm"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "options": [
+      {
+        "label": "Merge proofs, keep score",
+        "chosen": true
+      },
+      {
+        "label": "Merge and switch the score",
+        "chosen": false
+      },
+      {
+        "label": "Hold for now",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L17",
+        "url": "https://github.com/litlfred/qou/blob/3d351fd48/docs/coordination/owner-rulings.md#L17",
+        "quote": "Merge proofs, keep score"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9nzHMvg7e7kg3x1z25HMXb"
+      }
+    ],
+    "effects": [
+      {
+        "kind": "bean",
+        "ref": "qou-wk5c"
+      },
+      {
+        "kind": "file",
+        "ref": "`docs/audits/2026-12-24-weak-coupling-premises.md`; bean qou-wk5c"
+      }
+    ],
+    "decidedAt": "2026-12-24",
+    "raisedAt": "2026-12-24",
+    "history": [
+      {
+        "at": "2026-12-24",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      },
+      {
+        "at": "2026-12-11",
+        "transition": "backfill",
+        "by": "agent:decision-log-backfill",
+        "task": "Process_DecisionLog#Task_Raise",
+        "note": "from owner-rulings.md line 17"
+      }
+    ],
+    "summary": "Merge the Lean proofs and note on the weak coupling premises when checks pass; the scored g_A keeps the classical 5/3",
+    "createdAt": "2026-12-24",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L17",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2801",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Open a second pull request with the further weak coupling results, and merge it when checks pass, after PR #18752",
+    "decides": "Open a second pull request with the further weak coupling results, and merge it when checks pass, after PR #18752",
+    "statement": "Open a second pull request with the further weak coupling results, and merge it when checks pass, after PR #18752. It holds the braid statistics of the nucleon, the moments per unit charge, the depletion as one probability and the exclusion of equal mixing steps. No score or paper text changes.",
+    "topics": [
+      "lean",
+      "merge",
+      "pull-requests",
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "options": [
+      {
+        "label": "Open it, merge when green",
+        "chosen": true
+      },
+      {
+        "label": "Open it, I read first",
+        "chosen": false
+      },
+      {
+        "label": "Hold for now",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L17",
+        "quote": "Open it, merge when green"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgRUBaWnu4GzkoExptUBcHnF"
+      }
+    ],
+    "effects": [
+      {
+        "kind": "bean",
+        "ref": "qou-wk5c"
+      },
+      {
+        "kind": "file",
+        "ref": "docs/audits/2026-12-24-weak-coupling-remaining-gaps.md"
+      }
+    ],
+    "decidedAt": "2026-12-24",
+    "raisedAt": "2026-12-24",
+    "history": [
+      {
+        "at": "2026-12-24",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Open a second pull request with the further weak coupling results, and merge it when checks pass, after PR #18752",
+    "createdAt": "2026-12-24",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L17",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2573",
+    "status": "decided",
+    "kind": "change-set",
+    "title": "Render quoted constants from their source witness, with the source list in qou",
+    "decides": "Merge the prototype, and where should constant sources live?",
+    "statement": "Merge PR 18821: five blocks quoting q0 ~ 1.10998 now render it from computations/q-pinning-50-digit.witness.json by a Liquid reference (rendered text identical), with a design note. Each shared constant's one defining witness field is listed in a qou file, folio/values/constant-sources.json, not as platform short names. Further shared-constant blocks migrate the same way.",
+    "topics": [
+      "decision-cards",
+      "witness-substitution",
+      "provenance"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:conjectures-lane-b1-thread",
+        "name": "Conjectures lane B1 thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Merge; source list in qou",
+        "chosen": true
+      },
+      {
+        "label": "Merge; short names in platform",
+        "chosen": false
+      },
+      {
+        "label": "Hold",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg77GMEMEeTwCwaPMqKdGjNm"
+      }
+    ],
+    "effects": [
+      {
+        "kind": "file",
+        "ref": "folio/values/constant-sources.json"
+      },
+      {
+        "kind": "file",
+        "ref": "docs/audits/2026-12-24-witness-substitution-provenance-at-source.md"
+      }
+    ],
+    "decidedAt": "2026-12-22",
+    "raisedAt": "2026-12-22",
+    "history": [
+      {
+        "at": "2026-12-22",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Render quoted constants from their source witness, with the source list in qou",
+    "createdAt": "2026-12-22",
+    "priority": "high",
+    "origin": "human",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "conjectures-lane-b1-thread",
+          "displayName": "Conjectures lane B1 thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
   }
 ]
