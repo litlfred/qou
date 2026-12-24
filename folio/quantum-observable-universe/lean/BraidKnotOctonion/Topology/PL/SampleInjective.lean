@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under Apache 2.0 license.
+-/
 import QOU.Core.PLPolygonParam
 import BraidKnotOctonion.Topology.PL.PieceInjectiveOfSimple
 
 set_option autoImplicit false
 
 /-!
-# QOU.Core.PLSampleInjective: the sampled vertices of a simple polygon are distinct
+# The sampled vertices of a simple polygon are distinct
 
 For a simple polygon `Q` the parametrization `paramG Q` is injective on `[0, 1)`
 (`paramG_injOn`), so sampling it at strictly increasing times in `[0, 1)` gives distinct vertices

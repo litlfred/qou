@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.Core.PLSampleTimes
 import QOU.Core.PLSampleGeneric
-import QOU.Core.PLSampleInjective
+import BraidKnotOctonion.Topology.PL.SampleInjective
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip.IsSimpleExistsParamSep
 import BraidKnotOctonion.PLInscribed
@@ -31,7 +31,7 @@ angle bound at every vertex.
 * `IsSample.piece` — each sampled edge lies on one edge of `Q`.
 * `IsSample.edge_param` — points of a sampled edge are `Q.param` of the matching times.
 * `IsSample.edge_len` — `‖edge‖ ≤ (n + 1) · Lm · gap`.
-* `IsSampleN.injective`: the sampled vertices are distinct (algebra, in `QOU.Core.PLSampleInjective`).
+* `IsSampleN.injective`: the sampled vertices are distinct (algebra, in `BraidKnotOctonion.Topology.PL.SampleInjective`).
 * `IsSample.sep` — non-adjacent sampled edges are `c γ` apart.
 * `IsSample.angle` — a uniform angle bound `c / ((n + 1) Lm)` at every sampled vertex.
 
