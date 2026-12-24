@@ -2,9 +2,9 @@ import QOU.MathlibExt.RiemannRoch.Main
 import QOU.MathlibExt.WeilLowerBound.GaloisAction
 
 /-!
-# Integral closures in a tower of fields
+# Integral closures in a tower of rings
 
-For a ring `R` and fields `F ⊆ E` over `R`, the integral closure of `R` in `E` is the integral
+For commutative rings `R → F → E`, the integral closure of `R` in `E` is the integral
 closure of the integral closure of `R` in `F`. Applied to `R = k[x]` and to the functions
 regular at `∞`, it makes the charts of a function field `E` the integral closures of the charts
 of any subfield `F`, so the Galois group of `E/F` acts on the charts of `E` with the charts of
@@ -18,7 +18,7 @@ namespace RiemannRoch
 
 section tower
 
-variable (R : Type*) [CommRing R] (F E : Type*) [Field F] [Field E] [Algebra R F] [Algebra R E]
+variable (R : Type*) [CommRing R] (F E : Type*) [CommRing F] [CommRing E] [Algebra R F] [Algebra R E]
   [Algebra F E] [IsScalarTower R F E]
 
 /-- The inclusion of integral closures. -/
@@ -58,7 +58,7 @@ instance : IsIntegralClosure (integralClosure R E) (integralClosure R F) E where
       exact (y.2.tower_top (A := integralClosure R F))
 
 /-- Scalars `k` act compatibly. -/
-instance (k : Type*) [Field k] [Algebra k R] [Algebra k F] [Algebra k E] [IsScalarTower k R F]
+instance (k : Type*) [CommRing k] [Algebra k R] [Algebra k F] [Algebra k E] [IsScalarTower k R F]
     [IsScalarTower k R E] [IsScalarTower k F E] :
     IsScalarTower k (integralClosure R F) (integralClosure R E) :=
   IsScalarTower.of_algebraMap_eq fun c => Subtype.ext (by
