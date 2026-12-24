@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-pkixp2/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-pkixp2/_build-record.json"
-      },
-      "slug": "claude-project-thread-pkixp2",
-      "branch": "claude/project-thread-pkixp2",
-      "commit": "915b6453f673c7aade4e537a2c0e63523837840f",
-      "builtAt": "2026-12-23T14:49:17Z",
-      "pr": 18345,
-      "title": "N20: narrow mass-tower totality to two requirements; correct the N64, N69 and N47 rows"
-    },
-    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",
