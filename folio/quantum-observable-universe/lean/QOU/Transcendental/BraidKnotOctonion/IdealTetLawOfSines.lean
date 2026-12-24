@@ -41,6 +41,7 @@
 
   -- Ref: [thurston1978], [neumann-zagier1985]
 -/
+import QOU.Core.PositiveImaginaryPart
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 
 /-!
@@ -59,13 +60,7 @@ open _root_.BlochWignerLobachevsky
 
 variable {z : ℂ}
 
-/-- On the upper half plane, `1 − z ≠ 0`. -/
-theorem one_sub_ne_zero (hz : 0 < z.im) : (1 : ℂ) - z ≠ 0 := by
-  intro h
-  have : z = 1 := by linear_combination -h
-  rw [this] at hz; simp at hz
+/-! On the upper half plane, `z ≠ 0` and `1 − z ≠ 0`: `ne_zero_of_map_pos` and `one_sub_ne_zero_of_map_pos` of
+`QOU/Core/PositiveImaginaryPart.lean`, for the additive map `Im`. -/
 
-/-- On the upper half plane, `z ≠ 0`. -/
-theorem ne_zero_of_im_pos (hz : 0 < z.im) : z ≠ 0 := by
-  intro h; rw [h] at hz; simp at hz
 end QOU.Knot.IdealTet
