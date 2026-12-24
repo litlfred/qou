@@ -274,7 +274,6 @@
     "borromean_three_cusp_nz_hessian_probe",
     "borromean_volume_propagation_to_m_p",
     "boundary_share_probe",
-    "bpp_a_dependence_bound_probe",
     "bpp_higher_a_sparse_probe",
     "bpp_log_ratio_markov_probe",
     "braid_boost_inertial_clock_probe",
