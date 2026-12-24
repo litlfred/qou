@@ -37,11 +37,11 @@ for _p in ("computations", "tools/qou-substrate/python", str(_HERE)):
 import mpmath as mp  # noqa: E402
 
 import qou_substrate.constants as C  # noqa: E402
-from qou_substrate.precision import fmt  # noqa: E402
+from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 import two_term_engine as E  # noqa: E402
 
 DPS = 70
-mp.mp.dps = DPS
+set_compute_dps(max(DPS, mp.mp.dps))
 T0 = time.time()
 ASSERTS: list = []
 

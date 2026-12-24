@@ -136,68 +136,78 @@ def _head_sha():
 def wick_fluctuation_series(S, insertions, eps_order):
     """S: dict {j: coeff} for j >= 2 (S[2] < 0); insertions: dict
     {r: {m: coeff}}. Returns list [f_0 = 1, f_1, ..., f_{eps_order//2}]."""
-    v, eps = sp.symbols("v eps")
-    A = sp.S.Zero
+    # Sparse bivariate polynomial representation {(deg_eps, deg_v): coeff}
+    # in the exact quotient ring mod eps^(eps_order+1).
+    A: dict[tuple[int, int], sp.Expr] = {}
     for j, Sj in S.items():
         if j >= 3 and Sj != 0:
-            A += Sj * v ** j * eps ** (j - 2) / sp.factorial(j)
+            deg = j - 2
+            if deg <= eps_order:
+                k = (deg, j)
+                A[k] = sp.expand(A.get(k, sp.S.Zero) + Sj / sp.factorial(j))
     for r, layer in insertions.items():
         for m, c in layer.items():
             if c != 0:
                 deg = m + 2 * r
                 if deg <= eps_order:
-                    A += c * v ** m * eps ** deg
-    A = sp.expand(A)
+                    k = (deg, m)
+                    A[k] = sp.expand(A.get(k, sp.S.Zero) + c)
+    A = {k: v for k, v in A.items() if v != 0}
 
-    # exp(A) in exact polynomial quotient ring mod eps^(eps_order+1).
-    def mod_eps_order(e):
-        e = sp.expand(e)
-        out = sp.S.Zero
-        for term in sp.Add.make_args(e):
-            if sp.degree(term, eps) <= eps_order:
-                out += term
-        return out
+    def _mul_mod(P, Q):
+        out_p: dict[tuple[int, int], sp.Expr] = {}
+        for (d1, v1), c1 in P.items():
+            for (d2, v2), c2 in Q.items():
+                d = d1 + d2
+                if d <= eps_order:
+                    key = (d, v1 + v2)
+                    out_p[key] = out_p.get(key, sp.S.Zero) + c1 * c2
+        return {k: sp.expand(v) for k, v in out_p.items() if v != 0}
 
-    F = sp.S.One
-    term = sp.S.One
-    kmax = eps_order  # A has min eps-degree 1
-    for i in range(1, kmax + 1):
-        term = mod_eps_order(term * A) / i
-        if term == 0:
+    F: dict[tuple[int, int], sp.Expr] = {(0, 0): sp.S.One}
+    term: dict[tuple[int, int], sp.Expr] = {(0, 0): sp.S.One}
+    for i in range(1, eps_order + 1):
+        term = _mul_mod(term, A)
+        if not term:
             break
-        F = F + term
-    F = sp.expand(F)
+        inv_i = sp.Rational(1, i)
+        term = {k: sp.expand(v * inv_i) for k, v in term.items()}
+        for k, v in term.items():
+            F[k] = sp.expand(F.get(k, sp.S.Zero) + v)
 
     # Gaussian moments: v^{2n} -> (2n-1)!! sigma^{2n}; odd -> 0.
-    sigma2 = -1 / S[2]
-    out = sp.S.Zero
-    for term in sp.Add.make_args(F):
-        dv = sp.degree(term, v)
+    sigma2 = sp.expand(-1 / S[2])
+    by_eps: dict[int, sp.Expr] = {}
+    mom_cache: dict[int, sp.Expr] = {0: sp.S.One}
+    for (de, dv), c in F.items():
         if dv % 2 == 1:
             continue
         n = dv // 2
-        moment = sp.factorial2(2 * n - 1) * sigma2 ** n if n > 0 else 1
-        out += term.subs(v, 1) * moment  # term/v^dv * moment: v->1 after split
-    # NOTE: term.subs(v, 1) is safe because each Add-arg is a monomial in
-    # (v, eps) with a scalar coefficient; substituting v = 1 strips v^dv.
-    out = sp.expand(out)
+        if n not in mom_cache:
+            mom_cache[n] = sp.expand(sp.factorial2(2 * n - 1) * sigma2 ** n)
+        by_eps[de] = by_eps.get(de, sp.S.Zero) + c * mom_cache[n]
 
     fs = []
     for k in range(0, eps_order // 2 + 1):
-        fs.append(sp.simplify(out.coeff(eps, 2 * k)))
+        fs.append(sp.simplify(by_eps.get(2 * k, sp.S.Zero)))
     # No half-integer 1/N powers may survive (odd eps orders).
     for k in range(1, eps_order + 1, 2):
-        c = sp.simplify(out.coeff(eps, k))
+        c = sp.simplify(by_eps.get(k, sp.S.Zero))
         assert c == 0, f"odd eps^{k} coefficient survived: {c}"
     return fs
 
 
 def kappa_from_fluctuations(fs, K):
     """kappa_n = [x^n] log(1 + f_1 x + f_2 x^2 + ...)."""
-    x = sp.symbols("x")
-    series = sum(fs[k] * x ** k for k in range(min(len(fs), K + 1)))
-    logser = sp.series(sp.log(series), x, 0, K + 1).removeO()
-    return {n: sp.simplify(sp.expand(logser).coeff(x, n)) for n in range(1, K + 1)}
+    # Exact Newton/log recurrence: n * k_n = n * f_n - sum_{j=1}^{n-1} j * k_j * f_{n-j}
+    ks = {}
+    for n in range(1, K + 1):
+        fn = fs[n] if n < len(fs) else sp.S.Zero
+        acc = n * fn
+        for j in range(1, n):
+            acc -= j * ks[j] * (fs[n - j] if (n - j) < len(fs) else sp.S.Zero)
+        ks[n] = sp.simplify(sp.expand(acc) / n)
+    return ks
 
 
 # ---------------------------------------------------------------------------
@@ -224,57 +234,70 @@ def control_stirling():
 
 def build_41_layers():
     """Exact taylor data at s* = 5/6 for the three layers."""
-    s = sp.symbols("s")
     sstar = sp.Rational(5, 6)
+    c_val = -sp.sqrt(3)  # cot(5*pi/6) = -sqrt(3)
 
-    # Potential: Phi'(s) = 2 log(2 sin(pi s));  Phi_j = d^{j-1} Phi' (j >= 2).
-    phip = 2 * sp.log(2 * sp.sin(sp.pi * s))
-    S = {}
-    d = phip
-    for j in range(2, EPS_ORDER + 4):
-        d = sp.diff(d, s)
-        S[j] = sp.simplify(d.subs(s, sstar)) if j == 2 else d.subs(s, sstar)
-    # S[2] = 2 pi cot(5 pi/6) = -2 sqrt3 pi < 0.
+    # Exact derivatives of L(s) = log(sin(pi*s)) via polynomial recurrence
+    # in c = cot(pi*s): d/ds c = -pi*(1 + c^2), so
+    # d^k/ds^k log(sin(pi*s)) = pi^k * P_k(c), P_1(c) = c,
+    # P_{k+1}(c) = -(1 + c^2) * P_k'(c).
+    max_ord = EPS_ORDER + 4
+    # poly[deg] = integer coeff of c^deg
+    P = {1: {1: 1}}
+    for k in range(1, max_ord):
+        nxt: dict[int, int] = {}
+        for deg, coeff in P[k].items():
+            if deg == 0:
+                continue
+            d_coeff = -deg * coeff
+            nxt[deg - 1] = nxt.get(deg - 1, 0) + d_coeff
+            nxt[deg + 1] = nxt.get(deg + 1, 0) + d_coeff
+        P[k + 1] = {d: c for d, c in nxt.items() if c != 0}
+
+    L_deriv = {}
+    for k in range(1, max_ord + 1):
+        val = sp.expand(sum(sp.Integer(c) * (c_val ** d) for d, c in P[k].items()))
+        L_deriv[k] = sp.expand(val * (sp.pi ** k))
+
+    # Potential: Phi'(s) = 2 log(2 sin(pi s)); Phi_j = d^{j-1} Phi' = 2 * L^{(j-1)}.
+    S = {j: sp.expand(2 * L_deriv[j - 1]) for j in range(2, EPS_ORDER + 4)}
     assert sp.simplify(S[2] + 2 * sp.sqrt(3) * sp.pi) == 0
 
-    # r = 0 layer: log(sin(pi s))  (the e^{log s + g0} = sin(pi s)/pi weight,
-    # with the constant 1/pi and value at s* pulled into the prefactor).
-    L = sp.log(sp.sin(sp.pi * s))
-    L_taylor = {}
-    d = L
-    for m in range(1, EPS_ORDER + 1):
-        d = sp.diff(L, s, m)
-        L_taylor[m] = d.subs(s, sstar) / sp.factorial(m)
+    # r = 0 layer: L(s) = log(sin(pi s)) Taylor coefficients at s*.
+    L_taylor = {m: sp.expand(L_deriv[m] / sp.factorial(m))
+                for m in range(1, EPS_ORDER + 1)}
 
-    # g0 and its odd E-M / Stirling layers E_r, r = 2r'-1:
-    #   E_{2r'-1}(s) = 2 B_{2r'}/(2r')! * (g0^{(2r'-1)}(s) - g0^{(2r'-1)}(0))
-    #                + 2 B_{2r'}/(2r'(2r'-1)) * s^{1-2r'}          (Stirling)
-    g0 = sp.log(sp.sin(sp.pi * s) / (sp.pi * s))
-    # g0 is smooth at 0 (g0(0) = 0); take boundary derivatives from the
-    # series expansion (robust + fast, vs high-order sp.limit).
-    g0_ser = sp.series(g0, s, 0, EPS_ORDER + 6).removeO()
+    # g0(s) = log(sin(pi s)/(pi s)) = L(s) - log(pi s) is even in s, so all
+    # odd derivatives at s = 0 vanish identically (gd0 = 0).
+    # For order k >= 1:
+    #   d^k/ds^k (-log(pi s)) = (-1)^k * (k-1)! * s^{-k}
+    #   d^m/ds^m (s^{1-2r'})  = (-1)^m * (2r'+m-2)! / (2r'-2)! * s^{1-2r'-m}
     insertions = {0: L_taylor}
     for rp in range(1, (K_MAX + 1) // 2 + 2):
         r = 2 * rp - 1
         if r > K_MAX:
             break
         B = sp.bernoulli(2 * rp)
-        gd = sp.diff(g0, s, 2 * rp - 1)
-        gd0 = sp.diff(g0_ser, s, 2 * rp - 1).subs(s, 0)
-        E_r = (2 * B / sp.factorial(2 * rp)) * (gd - gd0) \
-            + (2 * B / (2 * rp * (2 * rp - 1))) * s ** (1 - 2 * rp)
+        c_em = 2 * B / sp.factorial(2 * rp)
+        c_st = 2 * B / (2 * rp * (2 * rp - 1))
         layer = {}
         for m in range(0, EPS_ORDER - 2 * r + 1):
-            layer[m] = sp.diff(E_r, s, m).subs(s, sstar) / sp.factorial(m)
+            ord_g = r + m
+            g_der = L_deriv[ord_g] + ((-1) ** ord_g) * sp.factorial(ord_g - 1) * (sstar ** (-ord_g))
+            st_der = ((-1) ** m) * (sp.factorial(r + m - 1) / sp.factorial(r - 1)) * (sstar ** (-(r + m)))
+            layer[m] = sp.expand((c_em * g_der + c_st * st_der) / sp.factorial(m))
         insertions[r] = layer
 
-    # Prefactor check data.
-    L_star = L.subs(s, sstar)              # log sin(5 pi/6) = log(1/2)
+    L_star = sp.log(sp.Rational(1, 2))  # log sin(5 pi/6) = log(1/2)
     return S, insertions, L_star
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     t0 = time.time()
     print("=" * 78)
     print(" C6: 4_1 saddle-fluctuation transseries — exact fluctuation orders")

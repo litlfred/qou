@@ -1,0 +1,3 @@
+Exclusion means the $n$ levels are distinct, and $n$ distinct natural numbers can be no smaller, term by term, than $0, 1, \dots, n-1$.
+
+Add the levels one at a time, largest last. When the largest level $a$ is added to a set of $k$ smaller distinct levels, those $k$ levels all lie below $a$, so $a \ge k$. By induction the smaller set has $2\sum \ge k(k-1)$, and adding $a$ gives $2\sum \ge k(k-1) + 2k = (k+1)k$. The ground filling $\{0, \dots, n-1\}$ sums to $n(n-1)/2$ exactly. With two spin labels per level, filling levels $0, \dots, m-1$ twice gives $2 \cdot m(m-1)/2 = m(m-1)$, the ladder energy $d\,m(m-1)$ at $d = 1$.

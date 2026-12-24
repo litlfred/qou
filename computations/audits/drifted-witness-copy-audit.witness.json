@@ -241,5 +241,7 @@
       "not_reported_here": "a literal still present in some witness -- that is a FRESH copy and witness_value_copy_audit owns it. The two audits partition the class.",
       "residual_limit": "a finding says no witness carries this value; it does not by itself prove the literal was ever copied from one. `nearest_witness_value` is the evidence for that, and a short shared prefix is weak evidence. The verdict is an agent's."
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "compares literals in source files with stored witness values; the q0 digits are quoted, not inputs"
 }

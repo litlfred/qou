@@ -128,8 +128,6 @@ import _path_bridge  # noqa: F401,E402
 import sympy as sp  # noqa: E402
 from mpmath import mp  # noqa: E402
 
-mp.dps = 60
-
 q = sp.symbols("q", positive=True)
 bar = lambda e: sp.simplify(sp.powsimp(sp.radsimp(e.subs(q, 1 / q)), force=True))  # noqa: E731
 
@@ -152,6 +150,11 @@ def check(name: str, passed: bool, note: str = "") -> None:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 72)
     print("  qou-cds1 entry 10 — the N=1 factor under D is a bar-midpoint")
     print("=" * 72)

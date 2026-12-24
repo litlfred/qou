@@ -12,20 +12,16 @@
   ],
   "label": "lem:hyperbolic-volume-not-linear",
   "kind": "lemma",
-  "title": "The hyperbolic volume of closures is not linear on the Hecke algebra",
+  "title": "The volume of closures is linear on the Hecke algebra only for at most two strands",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-degree-one-braid-trivial-volume"
-  ],
-  "cites": [
-    "references/martelli2016",
-    "references/thurston1978"
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume"
   ],
   "tags": [
     "archimedean",
     "hyperbolic-volume",
-    "figure-eight-knot"
+    "borromean"
   ],
-  "leanRef": "qou:QOU.Photon.eq_zero_of_conj_invariant",
+  "leanRef": "qou:QOU.LinkCarrier.volume_linear_iff",
   "text": "hyperbolic-volume-not-linear.md",
   "leanSource": "hyperbolic-volume-not-linear.lean",
   "provenance": "authored"
