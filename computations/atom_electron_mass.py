@@ -18,7 +18,7 @@ all derived/conditional α_EM arms:
   - `rydberg_ev_bloch_b3_mp` (`+0.0426 ppb`, conditional `§3b-cond AlphaEmTwoLoopBlochSchwingerClass`),
   - `rydberg_ev_seifert_cs_mp` (`+49.06 ppb`, 8×8 homological Seifert pairing `κ_Seifert = q^8/(Δ_{2,9} Δ_{3,5})`).
 
-Precision: mpmath end-to-end at 80 decimal places (`mp.dps = 80`), zero `float64`.
+Precision: mpmath end-to-end at 80 decimal places (via `set_compute_dps(80)`), zero `float64`.
 """
 from __future__ import annotations
 
@@ -37,13 +37,13 @@ for _sub in (
         sys.path.insert(0, _sub)
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps(80)
 
 from mpmath import mp, mpf  # noqa: E402
 
-mp.dps = max(mp.dps, 80)
 
 from codata_constants import (  # noqa: E402
     M_E_MEV,
@@ -132,15 +132,7 @@ RY_EV_BRING_SCHWINGER = (ME_EV / mpf(2)) / (ALPHA_EM_INV_BRING_SCHWINGER ** 2)
 RY_EV_BLOCH_B3 = (ME_EV / mpf(2)) / (ALPHA_EM_INV_BLOCH_B3 ** 2)
 RY_EV_SEIFERT_CS = (ME_EV / mpf(2)) / (ALPHA_EM_INV_SEIFERT_CS ** 2)
 
-ISOTOPES = [
-    ("1H", 1, 0),
-    ("2H", 1, 1),
-    ("3H", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("6Li", 3, 3),
-    ("7Li", 3, 4),
-]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("1H", "2H", "3H", "3He", "4He", "6Li", "7Li")]
 
 
 def _ame_tables():
@@ -181,7 +173,7 @@ def e_binding_hydrogenic_ev(Z: int):
 def m_sym_nucleus_mev(Z: int, N: int):
     """Bare nuclear mass via the canonical Jones–Markov trace (dashboard form):
     m_sym = Z·m_p + N·m_n − B_sym, B_sym = α·ln(tr_free/tr_atom). mp."""
-    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=80)
+    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=80, max_rows=2)
     ta = mpf(str(ta)) if not hasattr(ta, "_mpf_") else ta
     tf = mpf(str(tf)) if not hasattr(tf, "_mpf_") else tf
     B_sym = ALPHA * mp.log(tf / ta)
@@ -194,7 +186,11 @@ def _n(x: mpf, d: int = 80) -> str:
 
 
 def main() -> int:
-    mp.dps = max(mp.dps, 80)
+    with mp.workdps(max(80, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ame, ame_bind = _ame_tables()
     print(f"  LEVEL-6 ATOMIC ELECTRON LAYER   q0={_n(Q0, 18)}  alpha=E0={_n(ALPHA, 6)} MeV")
     print(

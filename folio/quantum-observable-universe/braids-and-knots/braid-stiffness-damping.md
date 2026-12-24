@@ -1,4 +1,4 @@
-Let $R$ be a field, $q \in R^{\times}$, $h = q - q^{-1}$ and $[2] = q + q^{-1}$. For $x \in R^{\times}$ put
+Let $R$ be a commutative ring, $q \in R^{\times}$, $h = q - q^{-1}$ and $[2] = q + q^{-1}$. For $x \in R^{\times}$ put
 $$
 V(x) = (x - x^{-1})^{2} .
 $$

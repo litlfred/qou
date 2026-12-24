@@ -56,6 +56,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import Nuclide as _Nuclide  # noqa: E402  (particle catalogue: AME2020 lookup)
 del _sys, _Path, _bridge
 
 import json
@@ -249,6 +250,18 @@ def _ame_entry(Z: int, A: int) -> dict:
     return _ame2020()["_index"][(Z, A)]
 
 
+def _ame_exact(Z: int, A: int, quantity: str) -> str:
+    """The AME2020 value as its exact quoted digit string, through the particle API
+    (`qou_substrate.particles.Nuclide.ame2020`, reading `library/ame-2020`). Owner card
+    2026-12-07, "Yes, where digits match": every one of the 3558 rows equals the vendored
+    table digit for digit in `binding_energy_per_A_keV`, `mass_excess_keV` and
+    `atomic_mass_micro_u`."""
+    v = _Nuclide(Z, A - Z).ame2020(quantity)
+    if v is None:
+        raise KeyError((Z, A, quantity))
+    return v
+
+
 # u→MeV conversion (bean me3r, 2026-06-30): sourced from the CODATA-2022
 # module rather than scraped from the vendored AME2020 metadata note.
 # The AME2020 metadata carries the CODATA-**2018** value 931.49410242;
@@ -283,7 +296,7 @@ def _ame_binding_mev(Z: int, A: int) -> mp.mpf:
     the file. The whole expression runs inside `workdps(≥50)` so the arithmetic,
     not just the parse, is high-precision (Gemini review)."""
     with mp.workdps(PARSE_DPS):
-        src = repr(_ame_entry(Z, A)["binding_energy_per_A_keV"])
+        src = _ame_exact(Z, A, "binding_energy_per_A_keV")
         per_a = mp.mpf(src)
         return _register_source(+(per_a * A / 1000), Fraction(src) * A / 1000)
 
@@ -294,7 +307,7 @@ def _ame_atomic_mev(Z: int, A: int) -> mp.mpf:
     Whole expression in `workdps(≥50)` so the multiplications are high-precision
     (Gemini review), not just the literal parse."""
     with mp.workdps(PARSE_DPS):
-        return +(mp.mpf(str(_ame_entry(Z, A)["atomic_mass_micro_u"]))
+        return +(mp.mpf(_ame_exact(Z, A, "atomic_mass_micro_u"))
                  * mp.mpf("1e-6") * _U_MEV)
 
 

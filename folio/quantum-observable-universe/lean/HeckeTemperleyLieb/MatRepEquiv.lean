@@ -1,6 +1,8 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.Algebra.Equiv
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
 # QOU.SchurWeyl.MatRepEquiv — equivalence of matrix representations, over any commutative ring
@@ -95,5 +97,66 @@ theorem MatRepEquiv.card_eq [CharZero R] {ρ : A →ₐ[R] Matrix ι ι R} {ρ' 
   have := h.trace_eq 1
   rw [map_one, map_one, Matrix.trace_one, Matrix.trace_one] at this
   exact_mod_cast this
+
+
+/-! ## Equivalence of representations on modules
+
+`EndRepEquiv` is the coordinate-free form of `MatRepEquiv`: two representations
+`ρ : A →ₐ[R] Module.End R V` and `ρ' : A →ₐ[R] Module.End R W` are equivalent when a linear
+isomorphism `e : V ≃ₗ[R] W` conjugates one into the other.  No basis and no inverse pair are
+needed: `e.symm` is the inverse. -/
+
+section EndForm
+
+variable {V W : Type*} [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
+
+/-- **Equivalent representations on modules.**  `ρ'` is `ρ` conjugated by a linear isomorphism
+`e : V ≃ₗ[R] W`, that is `ρ' x = e ∘ ρ x ∘ e⁻¹` for every `x`. -/
+def EndRepEquiv (ρ : A →ₐ[R] Module.End R V) (ρ' : A →ₐ[R] Module.End R W) : Prop :=
+  ∃ e : V ≃ₗ[R] W, ∀ x : A, ρ' x = e.conj (ρ x)
+
+/-- **The character is an equivalence invariant** (module form): `tr ρ'(x) = tr ρ(x)`, because the
+trace is invariant under conjugation by a linear isomorphism. -/
+theorem EndRepEquiv.trace_eq [Module.Free R V] [Module.Finite R V]
+    [Module.Free R W] [Module.Finite R W]
+    {ρ : A →ₐ[R] Module.End R V} {ρ' : A →ₐ[R] Module.End R W}
+    (h : EndRepEquiv ρ ρ') (x : A) :
+    LinearMap.trace R W (ρ' x) = LinearMap.trace R V (ρ x) := by
+  obtain ⟨e, he⟩ := h
+  rw [he x, LinearMap.trace_conj']
+
+/-- **Equivalent representations have equal rank** (module form). -/
+theorem EndRepEquiv.finrank_eq {ρ : A →ₐ[R] Module.End R V} {ρ' : A →ₐ[R] Module.End R W}
+    (h : EndRepEquiv ρ ρ') : Module.finrank R V = Module.finrank R W := by
+  obtain ⟨e, -⟩ := h
+  exact e.finrank_eq
+
+end EndForm
+
+section EndFormDomain
+
+variable {V W : Type*} [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
+
+/-- **A scalar value is an equivalence invariant** (module form).  If `x` acts by the scalar `c`
+on `V` and by `c'` on `W`, and the two representations are equivalent, then `c' = c`.  `W` must be
+nonzero and torsion-free over `R`: on the zero module every scalar acts as `0`, and a torsion
+vector cannot tell `c` from `c'`. -/
+theorem EndRepEquiv.scalar_eq [Nontrivial W] [NoZeroSMulDivisors R W]
+    {ρ : A →ₐ[R] Module.End R V} {ρ' : A →ₐ[R] Module.End R W}
+    (h : EndRepEquiv ρ ρ') {x : A} {c c' : R}
+    (hc : ρ x = c • 1) (hc' : ρ' x = c' • 1) : c' = c := by
+  obtain ⟨e, he⟩ := h
+  have key : c' • (1 : Module.End R W) = c • 1 := by
+    rw [← hc', he x, hc, map_smul]
+    congr 1
+    exact LinearEquiv.conj_id e
+  obtain ⟨w, hw⟩ := exists_ne (0 : W)
+  have hw' : (c' - c) • w = 0 := by
+    have := LinearMap.congr_fun key w
+    simp only [LinearMap.smul_apply, Module.End.one_apply] at this
+    rw [sub_smul, this, sub_self]
+  exact sub_eq_zero.mp ((smul_eq_zero.mp hw').resolve_right hw)
+
+end EndFormDomain
 
 end QOU.SchurWeyl

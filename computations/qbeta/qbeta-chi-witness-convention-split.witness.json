@@ -73,7 +73,7 @@
       },
       {
         "convention": "colour-weighted-averaged-crossing",
-        "witnesses": 11,
+        "witnesses": 12,
         "n_strands": [
           6,
           9,
@@ -156,22 +156,22 @@
       {
         "n": 6,
         "atom": "deuteron",
-        "worst_y_diff": "1.00229e-50"
+        "worst_y_diff": "0.0"
       },
       {
         "n": 9,
         "atom": "helium-3",
-        "worst_y_diff": "6.89072e-52"
+        "worst_y_diff": "0.0"
       },
       {
         "n": 9,
         "atom": "tritium",
-        "worst_y_diff": "6.89072e-52"
+        "worst_y_diff": "0.0"
       },
       {
         "n": 12,
         "atom": "helium-4",
-        "worst_y_diff": "1.20066e-52"
+        "worst_y_diff": "0.0"
       }
     ],
     "worst_chi_diffs": [
@@ -183,17 +183,17 @@
       {
         "n": 9,
         "atom": "helium-3",
-        "worst_chi_diff": "36.6859"
+        "worst_chi_diff": "36.1551"
       },
       {
         "n": 9,
         "atom": "tritium",
-        "worst_chi_diff": "41.0642"
+        "worst_chi_diff": "36.9719"
       },
       {
         "n": 12,
         "atom": "helium-4",
-        "worst_chi_diff": "305.151"
+        "worst_chi_diff": "132.41"
       }
     ],
     "skipped_pairs": [
@@ -227,6 +227,18 @@
       }
     ],
     "excluded_cross_pin_pairs": [
+      {
+        "n": 6,
+        "atom": "deuteron",
+        "pin_a": "1.1099785827513808075916",
+        "pin_b": "1.1099785956427390466817"
+      },
+      {
+        "n": 6,
+        "atom": "deuteron",
+        "pin_a": "",
+        "pin_b": "1.1099785956427390466817"
+      },
       {
         "n": 6,
         "atom": "deuteron",
@@ -283,15 +295,15 @@
     "capability_wall": "The colour-weighted route builds seminormal matrices; max Specht dim is 7,700 at n = 12 but 292,864 at n = 15 and 16,336,320 at n = 18. So the A-scan cannot be extended past A = 4 in the calibration convention with current tooling — a 6Li attempt was killed at 5h03m without finishing one word. sign-only reaches n = 18 because chi_q_via_gp is character-theoretic and never forms a matrix.",
     "scope": "Scope-(a). Nothing refuted, no witness edited. The convention field is present and correct everywhere; the hazard is that nothing forces a consumer to compare it."
   },
-  "gitCommit": "22c48fdf9905c87213d2e3f4019023b62b8b089a",
+  "gitCommit": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
   "durationMs": 0,
   "scriptFile": "qbeta_chi_witness_convention_split_probe.py",
-  "scriptHash": "209bf349778b",
-  "scriptCommitSha": "22c48fdf9905c87213d2e3f4019023b62b8b089a",
-  "commitSha": "22c48fdf9905c87213d2e3f4019023b62b8b089a",
+  "scriptHash": "3557a589d49c",
+  "scriptCommitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
+  "commitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
   "engine": "mpmath",
-  "computedAt": "2026-09-03T15:46:03.091154+00:00",
-  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-23T16:12:52.257295+00:00",
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

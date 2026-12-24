@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sartoni-stella1995",
+  "type": "article",
+  "title": "Branching interfaces with infinitely strong couplings",
+  "author": [
+    {
+      "family": "Sartoni",
+      "given": "Giovanni"
+    },
+    {
+      "family": "Stella",
+      "given": "Attilio L."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/cond-mat/9512004",
+  "note": "ACCESS: light ingest. arXiv:cond-mat/9512004v1, 1 Dec 1995 (preprint DFBO-95-23), identified from the first page; publication not verified here. The upload was expected to be Goedecker-Teter-Hutter (mtrl-th/9512004) but is this paper; same number, different archive. Owner upload 2026-12-13 (conductance reviews); PDF held in litlfred/qou-private commit aef1021b4 (uploads/cond-mat-9512004v1.pdf), not committed here."
+}

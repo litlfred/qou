@@ -79,6 +79,12 @@ def D : Fin 12 → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop
   | 10, a, b, c, a', b', c' => a' = a ∧ b' = b + 1 ∧ c' + 1 = c
   | 11, a, b, c, a', b', c' => a' = a ∧ b' + 1 = b ∧ c' = c + 1
 
+instance instDecidableD (i : Fin 12) (a b c a' b' c' : ℕ) : Decidable (D i a b c a' b' c') :=
+  match i with
+  | ⟨0, _⟩ | ⟨1, _⟩ | ⟨2, _⟩ | ⟨3, _⟩ | ⟨4, _⟩ | ⟨5, _⟩
+  | ⟨6, _⟩ | ⟨7, _⟩ | ⟨8, _⟩ | ⟨9, _⟩ | ⟨10, _⟩ | ⟨11, _⟩ => by dsimp [D]; infer_instance
+  | ⟨_ + 12, h⟩ => absurd h (by omega)
+
 set_option maxHeartbeats 2000000 in
 theorem D_unique (a b c a' b' c' : ℕ) (i j : Fin 12) (hi : D i a b c a' b' c')
     (hj : D j a b c a' b' c') : i = j := by
@@ -106,7 +112,6 @@ theorem isNN_iff (a b c a' b' c' : ℕ) :
     fin_cases i <;> simp only [D] at hi <;>
       simp only [isNN, emb, ad, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] <;> omega
 
-open scoped Classical in
 /-- (A) The neighbour indicator is the sum of the twelve direction indicators. -/
 theorem isNN_ind (a b c a' b' c' : ℕ) :
     (if isNN (emb a b c) (emb a' b' c') then 1 else 0)
@@ -154,6 +159,12 @@ def vld : Fin 12 → ℕ → ℕ → ℕ → Prop
   | 6, _, b, _ => 1 ≤ b | 7, a, _, _ => 1 ≤ a | 8, _, _, c => 1 ≤ c
   | 9, a, _, _ => 1 ≤ a | 10, _, _, c => 1 ≤ c | 11, _, b, _ => 1 ≤ b
 
+instance instDecidableVld (i : Fin 12) (a b c : ℕ) : Decidable (vld i a b c) :=
+  match i with
+  | ⟨0, _⟩ | ⟨1, _⟩ | ⟨2, _⟩ | ⟨3, _⟩ | ⟨4, _⟩ | ⟨5, _⟩
+  | ⟨6, _⟩ | ⟨7, _⟩ | ⟨8, _⟩ | ⟨9, _⟩ | ⟨10, _⟩ | ⟨11, _⟩ => by dsimp [vld]; infer_instance
+  | ⟨_ + 12, h⟩ => absurd h (by omega)
+
 theorem D_iff (i : Fin 12) (a b c a' b' c' : ℕ) :
     D i a b c a' b' c' ↔ (a' = (tgt i a b c).1 ∧ b' = (tgt i a b c).2.1 ∧ c' = (tgt i a b c).2.2)
       ∧ vld i a b c := by
@@ -165,7 +176,6 @@ theorem sum_single (N x : ℕ) (f : ℕ → ℕ) (h : ∀ a, a ≠ x → f a = 0
   · exact sum_eq_single_of_mem x (mem_range.mpr hx) fun a _ ha => h a ha
   · exact sum_eq_zero fun a ha => h a (by have := mem_range.mp ha; omega)
 
-open scoped Classical in
 theorem triple_delta (x y z N : ℕ) (F : ℕ → ℕ → ℕ → ℕ) :
     ∑ a' ∈ range N, ∑ b' ∈ range N, ∑ c' ∈ range N,
       (if a' = x ∧ b' = y ∧ c' = z then F a' b' c' else 0)
@@ -187,7 +197,6 @@ def dval : Fin 12 → ℕ → ℕ → ℕ → ℕ → ℕ
   | 9, a, _, _, _ => if 1 ≤ a then 1 else 0 | 10, _, _, c, _ => if 1 ≤ c then 1 else 0
   | 11, _, b, _, _ => if 1 ≤ b then 1 else 0
 
-open scoped Classical in
 theorem dir_sum (i : Fin 12) (R a b c : ℕ) (hs : a + b + c ≤ R) :
     ∑ a' ∈ range (R + 1), ∑ b' ∈ range (R + 1), ∑ c' ∈ range (R + 1),
       (if a' + b' + c' ≤ R then (if D i a b c a' b' c' then 1 else 0) else 0) = dval i a b c R := by
@@ -196,7 +205,7 @@ theorem dir_sum (i : Fin 12) (R a b c : ℕ) (hs : a + b + c ≤ R) :
           (if vld i a b c ∧ (tgt i a b c).1 + (tgt i a b c).2.1 + (tgt i a b c).2.2 ≤ R then 1 else 0)
         else 0 := by
     intro a' b' c'
-    rw [D_iff]
+    simp only [D_iff]
     by_cases ht : a' = (tgt i a b c).1 ∧ b' = (tgt i a b c).2.1 ∧ c' = (tgt i a b c).2.2
     · obtain ⟨h1, h2, h3⟩ := ht
       subst h1 h2 h3
@@ -219,7 +228,6 @@ theorem dval_sum (R a b c : ℕ) :
 
 /-! ### (D) degrees and the total -/
 
-open scoped Classical in
 /-- Degree of a simplex point inside the simplex. -/
 theorem degree (R a b c : ℕ) (hs : a + b + c ≤ R) :
     ∑ a' ∈ range (R + 1), ∑ b' ∈ range (R + 1 - a'), ∑ c' ∈ range (R + 1 - a' - b'),

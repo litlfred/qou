@@ -178,13 +178,40 @@ def schur_principal(shape: tuple[int, ...], N: int | float,
     return num / den
 
 
-def y_lambda_su_n(n: int, q: "mp.mpf", N: int | float) -> dict:
+def partitions_capped(n: int, N, max_rows: int | None) -> list[tuple[int, ...]]:
+    """Partitions of `n`, or only those with at most `max_rows` rows.
+
+    The cap is exact only where every dropped weight is exactly 0: by
+    hook-content, s_λ(1, q, …, q^{N-1}) = 0 for an integer `N` and a shape with
+    more than `N` rows (the cell `(N+1, 1)` gives `[N + (−N)]_q = [0]_q`). So
+    `max_rows` must be at least `N`, and `N` must be an integer; anything else
+    raises rather than dropping a nonzero weight.
+    """
+    if max_rows is None:
+        return partitions_of(n)
+    if int(N) != N or max_rows < N:
+        raise ValueError(
+            f"max_rows={max_rows} is exact only for an integer N <= max_rows; "
+            f"got N={N}")
+    if max_rows == 2:
+        return [(n - k, k) if k else (n,) for k in range(n // 2 + 1)] if n else [()]
+    return [sh for sh in partitions_of(n) if len(sh) <= max_rows]
+
+
+def y_lambda_su_n(n: int, q: "mp.mpf", N: int | float,
+                  max_rows: int | None = None) -> dict:
     """`{λ: y_λ}` for the SU(N) Markov trace on `H_n(q)`.
 
     Normalised so `Σ_λ y_λ f^λ = 1`, i.e. `tr_M(1) = 1` — the same
     normalisation `y_lambda_at` uses, so the two are directly comparable.
+
+    `max_rows` (opt-in, default `None` = every partition): return only the
+    shapes with at most that many rows. The omitted weights are exactly 0 and
+    add nothing to the normalisation, so the returned values are unchanged
+    (`partitions_capped`; preregistration
+    `probes/two_row_y_lambda/PREREGISTRATION.md`).
     """
-    shapes = partitions_of(n)
+    shapes = partitions_capped(n, N, max_rows)
     s = {sh: schur_principal(sh, N, q) for sh in shapes}
     Z = mp.fsum(s[sh] * f_lambda(sh) for sh in shapes)
     if Z == 0:
@@ -233,15 +260,17 @@ def schur_principal_sym(shape: tuple[int, ...], N: int, q):
     return sp.cancel(num / den)
 
 
-def y_lambda_su_n_symbolic(n: int, q, N: int = 2) -> dict:
+def y_lambda_su_n_symbolic(n: int, q, N: int = 2,
+                           max_rows: int | None = None) -> dict:
     """`{λ: y_λ}` for the SU(N) Markov trace on `H_n(q)`, EXACT in `q`.
 
     Symbolic twin of `y_lambda_su_n`, same normalisation `Σ_λ y_λ f^λ = 1`.
     `N = 2` is registry convention **D**; at that value `z_from_weights` returns
     `q³/(q²+1)` identically, which the self-test checks symbolically.
+    `max_rows` as in `y_lambda_su_n`.
     """
     import sympy as sp
-    shapes = partitions_of(n)
+    shapes = partitions_capped(n, N, max_rows)
     s = {sh: schur_principal_sym(sh, N, q) for sh in shapes}
     Z = sp.cancel(sp.together(sum(s[sh] * f_lambda(sh) for sh in shapes)))
     if Z == 0:
@@ -294,7 +323,11 @@ with mp.workdps(max(80, COMPUTE_DPS)):
 
 def self_test() -> int:
     # 80 dps: the registry cross-checks below run at 1e-40 without float64.
-    mp.mp.dps = 80
+    with mp.workdps(80):
+        return _self_test_body()
+
+
+def _self_test_body() -> int:
     q = mp.mpf(_Q)
     fails = 0
 
@@ -361,24 +394,22 @@ def self_test() -> int:
     # side is only good to ~1e-31, so a 30-dps comparison would cap the test's
     # resolution at round-off (measured 9.86e-32) and could not tell a correct
     # symbolic form from one wrong in the 32nd digit.
-    _dps_save = mp.mp.dps
-    mp.mp.dps = 50
-    q50 = mp.mpf(_Q)
-    for n_ in (2, 3, 4):
-        ysym = y_lambda_su_n_symbolic(n_, qs, 2)
-        ynum = y_lambda_su_n(n_, q50, 2)
-        worst = max(abs(mp.mpf(str(sp.N(ysym[sh].subs(qs, qf), 50))) - ynum[sh])
-                    for sh in ysym)
-        chk(f"symbolic == numeric at n={n_} (worst {mp.nstr(worst, 3)})",
-            worst < mp.mpf("1e-45"))
-        chk(f"symbolic normalisation Sum y_l f^l = 1 at n={n_}",
-            sp.simplify(sum(ysym[sh] * f_lambda(sh) for sh in ysym)) == 1)
-        capped = [sh for sh in ysym if len(sh) > 2]
-        chk(f"symbolic row cap: y_l = 0 for l with >2 rows at n={n_} "
-            f"({len(capped)} shapes)",
-            all(sp.simplify(ysym[sh]) == 0 for sh in capped))
+    with mp.workdps(50):
+        q50 = mp.mpf(_Q)
+        for n_ in (2, 3, 4):
+            ysym = y_lambda_su_n_symbolic(n_, qs, 2)
+            ynum = y_lambda_su_n(n_, q50, 2)
+            worst = max(abs(mp.mpf(str(sp.N(ysym[sh].subs(qs, qf), 50))) - ynum[sh])
+                        for sh in ysym)
+            chk(f"symbolic == numeric at n={n_} (worst {mp.nstr(worst, 3)})",
+                worst < mp.mpf("1e-45"))
+            chk(f"symbolic normalisation Sum y_l f^l = 1 at n={n_}",
+                sp.simplify(sum(ysym[sh] * f_lambda(sh) for sh in ysym)) == 1)
+            capped = [sh for sh in ysym if len(sh) > 2]
+            chk(f"symbolic row cap: y_l = 0 for l with >2 rows at n={n_} "
+                f"({len(capped)} shapes)",
+                all(sp.simplify(ysym[sh]) == 0 for sh in capped))
     # the registry D value must fall out of the n=2 symbolic weights EXACTLY
-    mp.mp.dps = _dps_save
     y2s = y_lambda_su_n_symbolic(2, qs, 2)
     zsym = sp.simplify(y2s[(2,)] * qs + y2s[(1, 1)] * (-1 / qs))
     chk("symbolic z == q^3/(q^2+1) EXACTLY (registry convention D)",
@@ -396,8 +427,11 @@ def main() -> int:
     a = ap.parse_args()
     if a.self_test:
         return self_test()
+    with mp.workdps(80):
+        return _main_body(a)
 
-    mp.mp.dps = 80
+
+def _main_body(a) -> int:
     q = mp.mpf(_Q)
     n = a.n
     shapes = partitions_of(n)

@@ -12,7 +12,7 @@
   ],
   "label": "thm:jones-markov-trace",
   "kind": "theorem",
-  "title": "Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)",
+  "title": "Uniqueness and Schur–Weyl blocks of the Markov trace over a commutative ring (after Jones, 1987)",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
@@ -35,9 +35,10 @@
     "hecke-algebra",
     "markov-trace",
     "jones-polynomial",
-    "external-proof"
+    "external-proof",
+    "key-result"
   ],
-  "leanRef": "qou:QOU.Braiding.jonesMarkov_H3_conventionD",
+  "leanRef": "qou:QOU.SchurWeyl.JonesMarkovCommRing.jones_markov_trace_commRing",
   "text": "jones-markov-trace.md",
   "leanSource": "jones-markov-trace.lean",
   "provenance": "authored"

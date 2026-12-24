@@ -1,4 +1,4 @@
-The [$q$-Hecke operators](#def:q-hecke-operator) satisfy the Iwahori--Hecke algebra relation ([braiding eigenvalues](quantum-observable-universe:prop:braid-action-tensor)):
+The [$q$-Hecke operators](#def:q-hecke-operator) satisfy the Iwahori--Hecke algebra relation ([braiding eigenvalues](#quantum-observable-universe:prop:braid-action-tensor)):
 
 $$
   (\mathbf{T}_{x,\lambda}^{(q)} - q)

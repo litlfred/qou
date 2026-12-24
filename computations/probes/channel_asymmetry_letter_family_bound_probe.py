@@ -202,12 +202,12 @@ from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 
-mp.mp.dps = 50
-TOL = mp.mpf(10) ** -40
+with mp.workdps(max(50, mp.mp.dps)):
+    TOL = mp.mpf(10) ** -40
 
-# nature, for comparison only (AME2020 / scattering); never an input
-B_PN_3S1 = AME_B_DEUTERON_MEV_VALIDATION      # deuteron, bound
-B_T1_SCALE = mp.mpf("0.066")       # np 1S0 virtual state -- SAME pair as the
+    # nature, for comparison only (AME2020 / scattering); never an input
+    B_PN_3S1 = AME_B_DEUTERON_MEV_VALIDATION      # deuteron, bound
+    B_T1_SCALE = mp.mpf("0.066")       # np 1S0 virtual state -- SAME pair as the
                                    # deuteron, differing only in isospin.
                                    # CORRECTED from 0.1 (= pp/nn, a DIFFERENT
                                    # pair): a CHANNEL ratio must compare one
@@ -240,6 +240,11 @@ def R_of(d, h):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q_MP
     h = q - 1 / q
     dx = flavor_split_leading(q)
@@ -389,12 +394,15 @@ def main() -> int:
     print()
     # H_3 two-dim irrep, built from the relations and VERIFIED, not imported
     s1 = mp.matrix([[q, 1], [0, -1 / q]])
-    # solve the braid relation for the single free entry t in s2
-    tt = mp.findroot(
-        lambda t: (s1 * mp.matrix([[-1 / q, 0], [t, q]]) * s1
-                   - mp.matrix([[-1 / q, 0], [t, q]]) * s1
-                   * mp.matrix([[-1 / q, 0], [t, q]]))[0, 0],
-        mp.mpf("1.0"))
+    # solve the braid relation for the single free entry t in s2, exactly:
+    # its (0,0) entry is (q^2 + 1)(t - 1)/q, so t = 1 for every q > 0.
+    import sympy as sp
+    qs, ts = sp.symbols("q t", positive=True)
+    S1 = sp.Matrix([[qs, 1], [0, -1 / qs]])
+    S2 = sp.Matrix([[-1 / qs, 0], [ts, qs]])
+    t_sol = sp.solve(sp.factor((S1 * S2 * S1 - S2 * S1 * S2)[0, 0]), ts)
+    assert t_sol == [1], "the braid relation fixes t = 1 exactly"
+    tt = mp.mpf(1)
     s2 = mp.matrix([[-1 / q, 0], [tt, q]])
     braid = s1 * s2 * s1 - s2 * s1 * s2
     quad1 = s1 * s1 - h * s1 - mp.eye(2)

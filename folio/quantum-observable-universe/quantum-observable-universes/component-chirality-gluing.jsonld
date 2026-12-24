@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-component-chirality-gluing",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:component-chirality-gluing",
+  "kind": "proposition",
+  "title": "Chirality per component, and the gluing obstruction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tl-braiding-quadratic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-component-chirality-gluing"
+  ],
+  "tags": [
+    "chirality",
+    "multi-fusion",
+    "ground-ring",
+    "filtration"
+  ],
+  "leanRef": "qou:QOU.Core.ComponentChirality.mixed_chirality_obstruction",
+  "text": "component-chirality-gluing.md",
+  "provenance": "authored"
+}

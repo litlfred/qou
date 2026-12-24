@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sm-colour-three-strand-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-colour-three-strand-action",
+  "kind": "proposition",
+  "title": "The colour action on the tensor cube of the colour triplet commutes with the crossings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-skew-primitive-braid-commutation"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/furey2016"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "color",
+    "octonion"
+  ],
+  "leanRef": "qou:QOU.Eightfold.FureyIdeal.colour_three_strand",
+  "text": "sm-colour-three-strand-action.md",
+  "provenance": "authored"
+}

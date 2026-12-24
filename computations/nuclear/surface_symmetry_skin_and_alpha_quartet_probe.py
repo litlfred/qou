@@ -54,6 +54,7 @@ for _rel in (
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
 import mpmath as mp  # noqa: E402
+from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
@@ -350,6 +351,10 @@ def main() -> int:
     b_like = b_pair * slot1["w_like_over_pn"]
     # Derived Wigner coefficient (prop:wigner-coefficient-from-channel-split): kappa_W = (2z/3)(w_pn - w_like), z = 12.
     kappa_w_derived = (mp.mpf(2) * mp.mpf(12) / mp.mpf(3)) * (b_pair - b_like)
+    # PREREGISTRATION_wigner_kappa_w_corrected_coefficient.md: the corrected statement
+    # 36 kappa_W = 32 z (w_pn - w_like), so kappa_W = (8z/9)(w_pn - w_like) = (32/3)(...) at z = 12.
+    # kappa_w_derived above is kept unchanged so arms 7-9 reproduce their preregistered run.
+    kappa_w_corrected = (mp.mpf(8) * mp.mpf(12) / mp.mpf(9)) * (b_pair - b_like)
     w_face = b_pair * rho_q1
     w_tet = b_pair * (rho_q1 ** 2)
     w_hinge = w_tet * eta_tv
@@ -680,18 +685,20 @@ def main() -> int:
         if sym_mode == "m1a":
             a_half = a_kin_fcc / (one + kappa_ss * ua)
             return -a_half * (mp.mpf(2 * (d_iso ** 2) + 2 * d_iso) / am)
-        if sym_mode in ("kw_t1", "kw_4t2", "kw_t4"):
+        if sym_mode in ("kw_t1", "kw_4t2", "kw_t4", "kwc_t1", "kwc_4t2", "kwc_t4"):
             # PREREGISTRATION_wigner_kappa_w_three_arms.md: kinetic half of w8a5 kept,
             # linear-kink half replaced by kappa_W f(T)/A, kappa_W = 8 (b_pair - b_like) (derived).
             t2 = mp.mpf(d_iso)  # 2T
-            if sym_mode == "kw_t1":
+            base_mode = sym_mode.replace("kwc_", "kw_")
+            kappa_w = kappa_w_corrected if sym_mode.startswith("kwc_") else kappa_w_derived
+            if base_mode == "kw_t1":
                 f_t = t2 * (t2 + two) / four          # T(T+1)
-            elif sym_mode == "kw_4t2":
+            elif base_mode == "kw_4t2":
                 f_t = t2 * (t2 + four)                 # 4T(T+2) = D(D+4)
             else:
                 f_t = t2 * (t2 + mp.mpf(8)) / four     # T(T+4)
             e_kin_half = -(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso ** 2) / am)
-            return e_kin_half - kappa_w_derived * (f_t / am)
+            return e_kin_half - kappa_w * (f_t / am)
         if sym_mode == "m1b":
             e_kin = -a_kin_k2 * (mp.mpf(d_iso ** 2) / am)
             e_pot = -(a_vol_tfcg / (one + kappa_pot * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)
@@ -980,12 +987,12 @@ def main() -> int:
     p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
-        ("210Po", 84, 126, mp.mpf(1195571232) / hundred),
-        ("212Po", 84, 128, mp.mpf(2944) / (ten ** 10)),
-        ("214Po", 84, 130, mp.mpf(1636) / (ten ** 7)),
-        ("222Rn", 86, 136, mp.mpf(3301776) / ten),
-        ("226Ra", 88, 138, mp.mpf(50492160000)),
-        ("238U", 92, 146, mp.mpf(1409993568) * (ten ** 8)),
+        ("210Po", 84, 126, _nubase_t_half(210, 84)),
+        ("212Po", 84, 128, _nubase_t_half(212, 84)),
+        ("214Po", 84, 130, _nubase_t_half(214, 84)),
+        ("222Rn", 86, 136, _nubase_t_half(222, 86)),
+        ("226Ra", 88, 138, _nubase_t_half(226, 88)),
+        ("238U", 92, 146, _nubase_t_half(238, 92)),
     ]
 
     # (arm_name, sym_mode, coul_mode, table_sh_mode, beta_sh_mode, use_hf_alpha_peel, use_k4_quartet)
@@ -1000,6 +1007,9 @@ def main() -> int:
         ("arm_7_kappa_w_t_t_plus_1", "kw_t1", "y1_classical", "skew4_2h", "sym_1h", False, True),
         ("arm_8_kappa_w_4t_t_plus_2", "kw_4t2", "y1_classical", "skew4_2h", "sym_1h", False, True),
         ("arm_9_kappa_w_t_t_plus_4", "kw_t4", "y1_classical", "skew4_2h", "sym_1h", False, True),
+        ("arm_10_kappa_w_corr_t_t_plus_1", "kwc_t1", "y1_classical", "skew4_2h", "sym_1h", False, True),
+        ("arm_11_kappa_w_corr_4t_t_plus_2", "kwc_4t2", "y1_classical", "skew4_2h", "sym_1h", False, True),
+        ("arm_12_kappa_w_corr_t_t_plus_4", "kwc_t4", "y1_classical", "skew4_2h", "sym_1h", False, True),
     ]
 
     b_he4_classical = eval_bulk_res_part(2, 2, "w8a5", "y1_classical", "skew4_1h", False)
@@ -1315,6 +1325,15 @@ def main() -> int:
     wb.add_data("mirror_doublet_nolen_schiffer_sample", mirror_audit_rows)
     wb.add_data("ablation_arms", clean_arms_out)
     wb.add_data("kappa_w_derived_MeV", fmt(kappa_w_derived))
+    wb.add_data("kappa_w_corrected_MeV", fmt(kappa_w_corrected))
+    # PREREGISTRATION_wigner_kappa_w_corrected_coefficient.md: kappa_W^corr / kappa_W = 4/3 exactly.
+    wb.add_assertion(
+        "kappa_w_corrected_is_four_thirds_of_preregistered_2026_12_11",
+        1 if mp.fabs(three * kappa_w_corrected - four * kappa_w_derived) < mp.mpf(10) ** (-80) else 0,
+        1,
+        0,
+        source="prop:wigner-coefficient-from-channel-split (QOU.Nuclear.WignerCoefficientFromChannelSplit.kappa_W_from_edge_weights)",
+    )
 
     tol_sph = mp.mpf(10) ** (-80)
     wb.add_assertion(

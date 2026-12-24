@@ -1,0 +1,17 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "besshosato2021",
+  "type": "article-journal",
+  "title": "Nielsen-Ninomiya Theorem with Bulk Topology: Duality in Floquet and Non-Hermitian Systems",
+  "author": [
+    { "family": "Bessho", "given": "Takumi" },
+    { "family": "Sato", "given": "Masatoshi" }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "127",
+  "page": "196404",
+  "issued": { "date-parts": [[2021]] },
+  "DOI": "10.1103/PhysRevLett.127.196404",
+  "URL": "https://arxiv.org/abs/2006.04204",
+  "note": "ACCESS: arXiv 2006.04204v3 (open page); PDF supplied by the owner 2026-12-13 and read for this ingest, not placed in library/ (light ingest, owner 2026-12-04). Title, authors, arXiv number and date from the PDF; journal, volume, article number and DOI from the APS page found by search. Used result: Theorem 1 (Eq. 6), w1 = sum over Fermi points with Im E > 0 of sgn v, with w1 = -(1/2 pi i) closed integral of d ln H; Eq. (1) H(k) = sin k + i cos k is the root-weighted hopping of QOU.Units.QHoppingPointGap up to scale."
+}

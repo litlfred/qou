@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "habiro2006-integral-form-sl2",
+  "type": "article",
+  "title": "An integral form of the quantized enveloping algebra of sl2 and its completions",
+  "author": [
+    {
+      "family": "Habiro",
+      "given": "Kazuo"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0605313",
+  "note": "ACCESS: light ingest. arXiv:math/0605313v1 [math.QA], 11 May 2006, identified from the first page; journal venue (J. Pure Appl. Algebra, 2007) recalled, not verified here. Integral form U of U_q(sl2) whose completion holds the quasi-R-matrix; centres of completions. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 873ba3173 (uploads/math-0605313v1.pdf), not committed here."
+}

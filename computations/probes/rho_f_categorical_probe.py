@@ -56,6 +56,13 @@ from __future__ import annotations
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -397,7 +404,7 @@ def main() -> int:
         # is not the same claim as 'no field depends on q0', and it is the
         # second that this flag asserted.
         witness, script_path=__file__, engine=None)
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\n  Witness written: {out}")
     return 0
 

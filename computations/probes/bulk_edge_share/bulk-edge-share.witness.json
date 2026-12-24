@@ -147,5 +147,11 @@
     "as_predicted": true,
     "average_share_inside1_across_quarter": "7/16"
   },
-  "all_predictions_held": true
+  "all_predictions_held": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer reads no q0: exact Fraction arithmetic at the test point q = 11/10",
+  "engine": "python",
+  "scriptFile": "bulk_edge_share_probe.py",
+  "scriptHash": "fc069324b70f",
+  "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
 }

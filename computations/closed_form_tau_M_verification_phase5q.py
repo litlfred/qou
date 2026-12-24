@@ -30,6 +30,7 @@ with the statement it carried and the command to recover its content.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys
 import time
 from pathlib import Path
@@ -52,12 +53,7 @@ from closed_form_tau_M import (  # noqa: E402
     closed_form_tau_M, closed_form_ratio, interface_census,
 )
 
-ATOMS = [
-    ("D",   1, 1),
-    ("T",   1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
 
 
 # The LEGACY-frame nucleon trace lives in `legacy_marshalled_frame`, and this

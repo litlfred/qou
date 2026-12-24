@@ -9,7 +9,7 @@ export default definition({
     "colimit", "jet-quotient", "aeon",
   ],
   lean: { ref: "qou:QOU.InformationTheory.CMBFunctor",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:horizon-functor"],
 });

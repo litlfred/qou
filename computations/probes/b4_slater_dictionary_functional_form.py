@@ -113,7 +113,11 @@ def main() -> int:
     wb.add_assertion("all_positive_branch_is_unique", computed=str(bool(is_unique)), expected="True")
     wb.add_assertion("functional_is_minus_logdet_attractive",
                      computed=str(unique_solution), expected="s=-1,lambda<0")
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={
+        "auditOnly": True,
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact sign-pattern classification of Slater/trace connected cumulants (b2,b3,b4); no q0 dependence",
+    })
 
     print("=== Slater↔trace dictionary — functional form from the cumulant sign pattern ===")
     print(f"  AME connected-cumulant signs (b2,b3,b4): {tuple(ame_pattern)}")

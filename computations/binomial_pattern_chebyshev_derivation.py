@@ -165,16 +165,16 @@ def main():
     print()
     for m in [2, 3, 4]:  # W, Z, H
         # Compute tr_M from binomial pattern
-        from_binomial = sum(comb(m + j, 2 * j) * float(h_0) ** (2 * j) for j in range(m + 1))
+        from_binomial = sum(mp.mpf(comb(m + j, 2 * j)) * h_0 ** (2 * j) for j in range(m + 1))
         # Compute tr_M from direct Hecke formula
         from_hecke_numerator = q_0 ** (2 * m + 1) + q_0 ** (-(2 * m + 1))
         from_hecke_denominator = q_0 + 1 / q_0
-        from_hecke = float(from_hecke_numerator / from_hecke_denominator)
+        from_hecke = from_hecke_numerator / from_hecke_denominator
         diff = (from_binomial - from_hecke) / from_hecke * 100
         print(f"  m = {m} (T(2, {2*m})):")
-        print(f"    From binomial pattern: {from_binomial:.10f}")
-        print(f"    From direct Hecke:     {from_hecke:.10f}")
-        print(f"    Difference:            {diff:.2e}%")
+        print(f"    From binomial pattern: {float(from_binomial):.10f}")
+        print(f"    From direct Hecke:     {float(from_hecke):.10f}")
+        print(f"    Difference:            {float(diff):.2e}%")
 
     # Witness
     witness = {

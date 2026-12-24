@@ -1128,6 +1128,33 @@ theorem trM4_poleSplitP₁ (z h : R) :
   simp [trM4, TRM4, Fin.sum_univ_succ]
   ring
 
+/-- Ocneanu–Markov trace of the Borromean core `V^3` (`[CommRing R]`), read off its
+24 normal-form coordinates. -/
+theorem trM4_borromeanCoreV3 (z h : R) :
+    trM4 z h (borromeanCoreV3 h).v = 1 + h ^ 4 * (z ^ 2 - h * z - 1) := by
+  rw [borromeanCoreV3_coords]
+  simp [trM4, Fin.sum_univ_succ, TRM4]
+  ring
+
+/-- Ocneanu–Markov trace of the boundary pole `D_1 = σ_0^2 = 1 + h σ_0` (`[CommRing R]`). -/
+theorem trM4_poleD₁ (z h : R) :
+    trM4 z h (poleD₁ h).v = 1 + h * z := by
+  rw [poleD₁_eq_one_add_h_gen₀]
+  simp [trM4, Fin.sum_univ_succ, TRM4, gen₀, basisTw, e₄, H4A.add_v, H4A.smul_v, H4A.one_v,
+    unitNF₄]
+
+/-- **The Markov trace of the pole operator is disconnected** (`[CommRing R]`, generic `z`):
+`tr_M((V^3 - 1)(D_1 - 1)) = (tr_M(V^3) - 1) · (tr_M(D_1) - 1)`.
+The pole `D_1` lives on strands `0, 1` and the Borromean core on strands `1, 2, 3`; they share
+one strand, and the Ocneanu trace is multiplicative over such products (the connected-sum
+multiplicativity of the HOMFLY-PT polynomial). So `tr_M(P_1)` carries no coupling between the
+boundary pole and the core: it is the product of the two one-body excesses. -/
+theorem trM4_poleSplitP₁_factorizes (z h : R) :
+    trM4 z h (poleSplitP₁ h).v =
+      (trM4 z h (borromeanCoreV3 h).v - 1) * (trM4 z h (poleD₁ h).v - 1) := by
+  rw [trM4_poleSplitP₁, trM4_borromeanCoreV3, trM4_poleD₁]
+  ring
+
 /-- **Cleared canonical Markov trace of `P_1` (`[CommRing R]`):**
 for `q : Rˣ`, `h = q - q⁻¹`, and any `z : R` satisfying the canonical Markov weight relation
 `z * (q^2 + 1) = q^3`,

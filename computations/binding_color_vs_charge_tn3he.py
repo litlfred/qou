@@ -20,6 +20,14 @@ T-vs-³He mechanism. EXPLORATORY; no fit (E_0 = CAL-3; AME comparison only).
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys as _sys
 from pathlib import Path as _Path
 for _d in ("hecke", "habiro", "substrate"):
@@ -45,7 +53,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 set_compute_dps(30)
 q0 = mp.mpf(str(Q0))
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))      # 𝔈₀ ≈ 4.186 MeV (CAL-3)
-ALPHA_EM = mp.mpf("1") / mp.mpf("137.035999084")    # for scale comparison
+ALPHA_EM = mp.mpf("1") / _ALPHA_EM_INV    # for scale comparison
 
 _y6 = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
        for k, v in y_lambda_at(6, q0).items()}

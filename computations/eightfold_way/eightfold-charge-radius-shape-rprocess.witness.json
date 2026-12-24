@@ -1,0 +1,224 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T22:06:45.523386+00:00",
+  "commitSha": "6bda500bf8b0a6e9760eeeeeb00c09bdf1263a9e",
+  "assertions": [
+    {
+      "name": "qou_jogb_usft_three_route_moments_and_classical_shape_ordering_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LightNucleusChargeRadiusShapeAndRProcessIsotopeSensitivity.classical_shape_factor_ordering_and_bozejko_speicher_obstruction"
+    },
+    {
+      "name": "qou_fu7d_elemental_blindness_vs_isotopic_hyperfine_separation_exact",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "LightNucleusChargeRadiusShapeAndRProcessIsotopeSensitivity.elemental_kernel_vs_isotopic_hyperfine_discriminator_and_non_transfer"
+    },
+    {
+      "name": "qou_ihtw_asym_logderiv_product_rule_and_sr_chain_monotonicity_exact",
+      "computed": "1.198509146801202771751897449947821201898245974731310928982311796188258118828543910269e-94",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "LightNucleusChargeRadiusShapeAndRProcessIsotopeSensitivity.rprocess_qbeta_and_s2n_neutron_excess_q_sensitivity"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 38,
+  "computation": "eightfold-charge-radius-shape-rprocess",
+  "scriptFile": "eightfold_charge_radius_shape_rprocess_probe.py",
+  "scriptHash": "282221ccbdfb",
+  "scriptCommitSha": "6bda500bf8b0a6e9760eeeeeb00c09bdf1263a9e",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_charge_radius_shape_rprocess_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_charge_radius_shape_rprocess_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe draining the final 4 concrete todo beans of the qou-8lxd Eightfold Way milestone: three-route charge-radius second-moment equivalence (qou-jogb); light-nucleus binding-length inverse monotonicity, two-error CDE cancellation guard, exact 3D radial shape-factor ordering (2026-11-27 f_exp = 5*sqrt(3)/16 correction), and Bozejko-Speicher q > 1 obstruction (qou-usft); Reticulum II elemental-vs-isotopic hyperfine discriminator and S_alpha non-transfer (qou-fu7d); and GW170817 Z=38 Sr (N=50..62) far-from-stability Q_beta and S_2n (N - Z)-amplified q-sensitivity (qou-ihtw).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "calibration_and_patch_scope": {
+      "q0_anchor": "proton",
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "patch_variation_note": "q(x) > 1 varies locally across cosmic patches (increasing in gravitational cusps and approaching 1+ near conformal/horizon boundaries); q_0 is solely our local ambient solar/galactic patch benchmark.",
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "qou_jogb_usft_charge_radius_moments_shapes_and_cancellation": {
+      "all_exact": true,
+      "three_route_symbolic_moment_equivalence": true,
+      "classical_shape_factors_85dps": {
+        "f_uniform_ball_sqrt_27_125": "0.4647580015448900262215118479738879532999506046349908991905088519336179710324374840223",
+        "f_gaussian_sqrt_3_4pi": "0.4886025119029199215863846228383470045758856081942277021382431574458410003616365304056",
+        "f_single_shell_exact_rational": "1/2",
+        "f_exponential_5sqrt3_16_corrected_2026_11_27": "0.5412658773652741542273269817205851146696266418157439462674396810787290677840000115879",
+        "shape_spread_exp_vs_unif_relative": "0.1646187382811404668797779524642063726253220622976696480577589819846463154363567184450",
+        "strict_ordering_unif_lt_gauss_lt_shell_lt_exp": true
+      },
+      "binding_length_and_cde_cancellation_checks": {
+        "separation_ratio_benchmark_19_41": "0.4634146341463414634146341463414634146341463414634146341463414634146341463414634146341",
+        "radius_inflation_factor_sqrt_41_19": "1.468977445995038163151577113123762315405699038380859783536390727706842342306666125349",
+        "cancellation_sq_error_fraction": "2601/3108169",
+        "unmasked_csb_sq_error_fraction": "25/1681",
+        "two_error_cancellation_verified": true
+      },
+      "local_ambient_patch_q0_skein_scales_85dps": {
+        "h_q0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "h_q0_squared": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+        "hbar_q0_reeb_generation_scale": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+        "h_q0_exceeds_classical_shape_spread": true
+      },
+      "bozejko_speicher_q_gt_1_obstruction_across_patches": {
+        "patch_46_43": {
+          "h_q": "0.1349848331648129423660262891809908998988877654196157735085945399393326592517694641052",
+          "bozejko_speicher_1_minus_q": "-0.06976744186046511627906976744186046511627906976744186046511627906976744186046511627907",
+          "bozejko_speicher_1_minus_q2": "-0.1444023796646836127636560302866414277988101676581936181719848566792861005949161709032"
+        },
+        "patch_67_61": {
+          "h_q": "0.1879128945436750672865182285294837288965011010521164668460973819427452899437240029361",
+          "bozejko_speicher_1_minus_q": "-0.09836065573770491803278688524590163934426229508196721311475409836065573770491803278689",
+          "bozejko_speicher_1_minus_q2": "-0.2063961300725611394786347755979575382961569470572426766998118785272776135447460360118"
+        },
+        "local_patch_q0": {
+          "h_q": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "bozejko_speicher_1_minus_q": "-0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+          "bozejko_speicher_1_minus_q2": "-0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339"
+        },
+        "patch_44_37": {
+          "h_q": "0.3482800982800982800982800982800982800982800982800982800982800982800982800982800982801",
+          "bozejko_speicher_1_minus_q": "-0.1891891891891891891891891891891891891891891891891891891891891891891891891891891891892",
+          "bozejko_speicher_1_minus_q2": "-0.4141709276844411979547114682249817384952520087655222790357925493060628195763330898466"
+        },
+        "patch_49_37": {
+          "h_q": "0.5692222835079977937120794263651406508549365692222835079977937120794263651406508549366",
+          "bozejko_speicher_1_minus_q": "-0.3243243243243243243243243243243243243243243243243243243243243243243243243243243243243",
+          "bozejko_speicher_1_minus_q2": "-0.7538349159970781592403214024835646457268078889700511322132943754565376186997808619430"
+        }
+      },
+      "proton_radius_puzzle_block_audit": {
+        "block": "folio/quantum-observable-universe/observations/proton-radius-puzzle.ts",
+        "kind": "remark",
+        "status": "Qualitative O(hbar_q) Reeb harmonic interpretation remark; carries zero numeric radius claim, zero Lean claim, and does not gate nuclear charge-radius work."
+      },
+      "selected": "none"
+    },
+    "qou_fu7d_ihtw_reticulum_isotopes_and_gw170817_sr_rprocess": {
+      "all_exact": true,
+      "qou_ultb_alpha_em_sensitivity_reference_85dps": {
+        "alpha_em_bare_inv_at_q0": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+        "S_alpha_dln_alpha_dln_q0": "6.844046446703979097701540051921022399557243098741691244364414983415256901946327080887",
+        "non_transfer_verdict": "Bare categorical alpha_EM(q) = 1/(q[9]_q[10]_q) has |d ln alpha / d ln q_0| = 6.844046446703979... (6.86193302278 in qou-ultb's dressed alpha_EM formula), governing only electromagnetic fine-structure drift; far-from-stability Q_beta and S_2n sensitivities carry independent (N - Z)-amplified nuclear slopes and 5x Fermi beta-rate phase-space leverage (40x to >5000x across the Z=38 Sr chain)."
+      },
+      "qou_fu7d_reticulum_ii_isotopic_discriminator_85dps": {
+        "elemental_sum_shift_on_zero_sum_redistribution": "0.0",
+        "hyperfine_centroid_shift": "0.00001272203934290666793887060095733346055372676240001272203934290666793887060095733346055",
+        "hyperfine_formula_residual": "0.0"
+      },
+      "qou_ihtw_gw170817_sr_z38_waiting_chain_85dps": {
+        "Dq_coulomb_qfactor_at_q0": "14.42940457083359227044590626139194676999352935925960319488697042614599531954546478791",
+        "Dq_asym_qfactor_at_q0": "78.92698048669609940454288588330040522616465376263464302577160935273788112310966273315",
+        "Dq_asym_product_rule_residual": "1.198509146801202771751897449947821201898245974731310928982311796188258118828543910269e-94",
+        "cleared_qbeta_asym_slope_strictly_increasing_in_N": true,
+        "s2n_asym_q_slope_magnitude_strictly_increasing_in_N": true,
+        "strontium_isotopic_chain_N50_to_N62": {
+          "Sr_A88_N50": {
+            "neutron_excess_N_minus_Z": "12",
+            "Q_beta_over_me_norm1": "0.1817458218936381069278128539349629886033076638400183593161265777862721679976417683357",
+            "Dq_Q_beta_over_me_norm1": "-207.0842985686071074130506828737033467978895317679697244715498541705451780742653327816",
+            "S_Q_beta_log_sensitivity": "1139.417106874664045367021056478210798402977611528346735991297944085632539660910004599",
+            "S_lambda_beta_fermi5_sensitivity": "5697.085534373320226835105282391053992014888057641733679956489720428162698304550022994",
+            "s2n_cleared_asym_numerator": "-3584",
+            "Dq_S2n_asym_over_me_norm1": "-37.37768209095121832265878739505135469484330326179737851537598413322047647267772611464"
+          },
+          "Sr_A90_N52": {
+            "neutron_excess_N_minus_Z": "14",
+            "Q_beta_over_me_norm1": "3.929923769623608073871133005753045892791338461602575103617909458758281851340625508772",
+            "Dq_Q_beta_over_me_norm1": "-199.1055559755042784410656226209430168216209889890783174944824408967298611177258110770",
+            "S_Q_beta_log_sensitivity": "50.66397407361766440268065432947630622094741070966300021997058750598396454491398209708",
+            "S_lambda_beta_fermi5_sensitivity": "253.3198703680883220134032716473815311047370535483150010998529375299198227245699104854",
+            "s2n_cleared_asym_numerator": "-4288",
+            "Dq_S2n_asym_over_me_norm1": "-42.73218337461526189983332003378688606184268122906279662809452789198737806261290830805"
+          },
+          "Sr_A92_N54": {
+            "neutron_excess_N_minus_Z": "16",
+            "Q_beta_over_me_norm1": "7.517569184186986877456757164950487741352890797234804983878157932481296005496533756702",
+            "Dq_Q_beta_over_me_norm1": "-191.4474415736656932508975014945750701541736718887787609971984180024984555050676552954",
+            "S_Q_beta_log_sensitivity": "25.46666839812667834410250211039032737393360745794826572428457280678842651282251310516",
+            "S_lambda_beta_fermi5_sensitivity": "127.3333419906333917205125105519516368696680372897413286214228640339421325641125655258",
+            "s2n_cleared_asym_numerator": "-5008",
+            "Dq_S2n_asym_over_me_norm1": "-47.73747805282295480893125271782227407882036063324568747259229705779122085320449166276"
+          },
+          "Sr_A94_N56": {
+            "neutron_excess_N_minus_Z": "18",
+            "Q_beta_over_me_norm1": "10.95486007633594980568952013888567852277308111705654635311418407426779755381824524195",
+            "Dq_Q_beta_over_me_norm1": "-184.0902325097609433186857286784740169315584852583061980143301117004276783709383039059",
+            "S_Q_beta_log_sensitivity": "16.80443485603453148971820135326469325112112894943462229926819376059037215732690627926",
+            "S_lambda_beta_fermi5_sensitivity": "84.02217428017265744859100676632346625560564474717311149634096880295186078663453139632",
+            "s2n_cleared_asym_numerator": "-5744",
+            "Dq_S2n_asym_over_me_norm1": "-52.42328583667696519191655140074902030748031582014030868871786819173524389120512288844"
+          },
+          "Sr_A96_N58": {
+            "neutron_excess_N_minus_Z": "20",
+            "Q_beta_over_me_norm1": "14.25112962001508994494769559109304932813739349095640544631047348676306016506923103077",
+            "Dq_Q_beta_over_me_norm1": "-177.0158135143130633477880059886242440516122180997245305634287421033451905255000361623",
+            "S_Q_beta_log_sensitivity": "12.42117770549936436968752212784694591379185009133780472750579946365438600466236119489",
+            "S_lambda_beta_fermi5_sensitivity": "62.10588852749682184843761063923472956895925045668902363752899731827193002331180597445",
+            "s2n_cleared_asym_numerator": "-6496",
+            "Dq_S2n_asym_over_me_norm1": "-56.81623063404009992596526891599284489684902380785401607883559112980776548933071466252"
+          },
+          "Sr_A98_N60": {
+            "neutron_excess_N_minus_Z": "22",
+            "Q_beta_over_me_norm1": "17.41495213434022972504231196734281842257894461138170257013837143616664666068685054325",
+            "Dq_Q_beta_over_me_norm1": "-170.2075153028278299888827740338765822146040913602998242266125893928773210011929735967",
+            "S_Q_beta_log_sensitivity": "9.773642441841611685260870436614885003914053310429420364742063387752340624286912340080",
+            "S_lambda_beta_fermi5_sensitivity": "48.86821220920805842630435218307442501957026655214710182371031693876170312143456170040",
+            "s2n_cleared_asym_numerator": "-7264",
+            "Dq_S2n_asym_over_me_norm1": "-60.94021962748304273752120780785439451135842314325872097568080041861054086716290285859"
+          },
+          "Sr_A100_N62": {
+            "neutron_excess_N_minus_Z": "24",
+            "Q_beta_over_me_norm1": "20.45421876725410363861366441956008400821671053668749963327661336424090674242462923617",
+            "Dq_Q_beta_over_me_norm1": "-163.6499721579443141397453154450524392814400485951583634285565226073336561639555117701",
+            "S_Q_beta_log_sensitivity": "8.000793089195733813478363436038551404226325680669672891043635571552936118296654778256",
+            "S_lambda_beta_fermi5_sensitivity": "40.00396544597866906739181718019275702113162840334836445521817785776468059148327389128",
+            "s2n_cleared_asym_numerator": "-8048",
+            "Dq_S2n_asym_over_me_norm1": "-64.81676928131940898038379036620425114899725851853914357871529715008514972232515976290"
+          }
+        }
+      },
+      "selected": "none"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

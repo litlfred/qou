@@ -16,6 +16,13 @@ q-window endpoints; mpmath (no float) for evaluations.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import pathlib
 import sys
@@ -34,7 +41,11 @@ DPS = 80
 
 
 def main() -> int:
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = sp.symbols("q", positive=True)
     qi = 1 / q
     I2 = sp.eye(2)
@@ -98,7 +109,7 @@ def main() -> int:
                          tolerance="exact")
     wb.save(out)
     out["allPassed"] = all(checks.values())
-    print(json.dumps({k: out[k] for k in out if k != "s_k_at_q0"}, indent=1))
+    print(json.dumps({k: out[k] for k in out if k != "s_k_at_q0"}, indent=1, default=_mpf_strict_json_default))
     return 0 if out["allPassed"] else 1
 
 

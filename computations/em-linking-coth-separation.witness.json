@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-09T13:55:21.888623+00:00",
-  "commitSha": "f884620c6840951a00564d8681c30453c68160d2",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T18:11:31.596009+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "transforms_scored",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 127,
   "computation": "em-linking-coth-separation",
   "scriptFile": "em_linking_coth_separation_probe.py",
   "scriptHash": "28f4fd93cb29",
-  "scriptCommitSha": "4f8a97edee323aa204716d5fceeee47bedf576d2",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,10 +36,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/em_linking_coth_separation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/em_linking_coth_separation_probe.py"
   },
   "description": "EXPLORATORY geometry-first test of the open two-like-charge EM-linking invariant (bean qou-zp6a). Hypothesis H_coth: the missing per-pair factor is the H^3 Coulomb kernel at the pair separation, kappa(A) = coth(alpha(A)). Inverts the existing kappa(A) data (NO fitting; coth is forced by the Green's function) and tests the implied separations against the independent nuclear-radius expectation alpha ~ A^(1/3), scored against NULL compressive transforms to control for the automatic variance reduction of arccoth. Nothing wired; four data points is a direction indicator, not evidence.",
   "auditOnly": "docs/audits/2026-08-01-em-linking-reads-round1.md",
@@ -178,11 +189,11 @@
     "upstream_witness_hashes": [
       {
         "path": "em-linking-invariant-scoping.witness.json",
-        "sha256": "0567b346a50cd6862458b1b044e79a4d422011b518a95af608c9c883f7f18034",
-        "size_bytes": 3714,
-        "commitSha": "6365f51b0d3d47b312850b42a14e1dcb5d143bc2",
-        "scriptCommitSha": "unknown",
-        "computedAt": "2026-07-18T19:19:17.531763+00:00"
+        "sha256": "b28c2c4fc9b61e160032a66892f328ebdb23306f3a7fb9c9a645fae50d9a804f",
+        "size_bytes": 3604,
+        "commitSha": null,
+        "scriptCommitSha": null,
+        "computedAt": "2026-08-23T09:22:42.077242+00:00"
       }
     ]
   }

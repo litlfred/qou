@@ -10,4 +10,4 @@ $$
 1. *(descent) the :refterm[descent projection]{#descent-involution} $\hat{\tau}_n = \ell_n \circ \mathfrak{d}_{n+1}$ is idempotent, $\hat{\tau}_n \circ \hat{\tau}_n = \hat{\tau}_n$, so it splits $H^{(n+1)}(q)$ into **descended** elements (fixed by $\hat{\tau}_n$) and **transient** ones;*
 2. *(J-5, observability at level $n$) at every level $n$, an element of $H^{(n)}(q)$ fixed under conjugation by every $\sigma_i^{(n)}$ is central in $H^{(n)}(q)$.*
 
-*The full list of relations on the jet bundle $J^n(A) = A_n$ is [the jet catalogue](#rem:vertex-algebra-jet-relations-catalogue), and that it presents the level-$n$ vertex algebra is [a conjecture](#conj:vertex-algebra-jet-presentation).*
+*The full list of relations on the jet bundle $J^n(A) = A_n$ is [the jet catalogue](#rem:vertex-algebra-jet-relations-catalogue), and that it presents the level-$n$ vertex algebra is conjectural.*

@@ -293,7 +293,7 @@ def main() -> int:
         "partition algebra, Lobachevsky-Catalan G², KLR crystal-graph "
         "positivity) without empirical fitting."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_parameter("q_0_50dps", mp.nstr(Q0, 50))
     w.add_parameter("h_q4_at_q0", mp.nstr(h4, 30))

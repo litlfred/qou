@@ -1,7 +1,4 @@
-import QOU.Transcendental.MassTheory.CoordinationBulkCriterion
-import QOU.Core.SurfaceLawTower
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import QOU.Transcendental.MassTheory.MaxContactHasBulk.SubAffineNeAffine
 
 /-!
 # QOU.Mass.MaxContactHasBulk — the sub-affine shape is the only one that could carry a surface term, and it is excluded on the light nuclei
@@ -123,37 +120,15 @@ Ground ring `ℝ` (§7c: archimedean — real powers and limits).
 -- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/Mass/CoordinationSurfaceDeficit.lean
 -- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/AggregatorFamilyExclusions.lean
 -- Ref: [leitner2026] computations/gap1_max_contact_a5plus.py (max_contacts = 3A - 6, affine)
+
+The earlier steps of this file are a chain of modules under `MaxContactHasBulk/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 subAffine_hasBulk
 -/
 
 namespace QOU.Mass.MaxContactHasBulk
-
 open Filter QOU.Mass.SurfaceExponentIsDimension QOU.Mass.CoordinationBulkCriterion
-
-/-- The **sub-affine** bond count: a linear bulk term minus a sublinear correction,
-`M(A) = κ·A − c·A^θ`. This is the shape of a maximum-contact packing's contact number. -/
-noncomputable def subAffineBondCount (κ c θ A : ℝ) : ℝ := κ * A - c * A ^ θ
-
-/-- **The sub-affine per-nucleon law has exponent `1 − θ`.** The per-nucleon exponent is the
-complement of the count's sublinear exponent — this is the whole mechanism. -/
-theorem subAffine_perNucleon (ε κ c θ A : ℝ) (hA : 0 < A) :
-    ε * subAffineBondCount κ c θ A / A = perNucleonExp (ε * κ) (ε * c) (1 - θ) A := by
-  unfold subAffineBondCount perNucleonExp
-  have hexp : -(1 - θ) = θ - 1 := by ring
-  have hpow : A ^ (-(1 - θ)) = A ^ θ / A := by
-    rw [hexp, Real.rpow_sub hA, Real.rpow_one]
-  rw [hpow]
-  field_simp
-
-/-- **The sub-affine shape escapes the affine exclusion.** For `0 < θ < 1` its per-nucleon
-exponent `1 − θ` is not `1`, so by `perNucleonExp_exponent_inj` it differs at some `A` from the
-`p = 1` law every affine bond count produces. This is the first shape in the corpus that does. -/
-theorem subAffine_ne_affine (ε κ c θ : ℝ) (hb : ε * c ≠ 0) (hθ0 : 0 < θ) (_hθ1 : θ < 1) :
-    ∃ A : ℝ, 0 < A ∧
-      perNucleonExp (ε * κ) (ε * c) (1 - θ) A ≠ perNucleonExp (ε * κ) (ε * c) 1 A := by
-  by_contra hcon
-  push_neg at hcon
-  have h1 : (1 : ℝ) - θ ≠ 1 := by intro h; simp at h; linarith
-  exact h1 (perNucleonExp_exponent_inj (ε * κ) (ε * c) (1 - θ) 1 hb (fun A hA => hcon A hA))
 
 /-- **The surface count a sub-affine bond count implies has a bulk.** Writing the correction as
 `CoordinationSurfaceDeficit`'s deficit `(k − k')·A_surf/2 = c·A^θ` gives

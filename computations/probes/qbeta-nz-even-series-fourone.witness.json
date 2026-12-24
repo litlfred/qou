@@ -1,10 +1,10 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-07-27T17:40:45.967285+00:00",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T07:15:41.371617+00:00",
   "computation": "qbeta-nz-even-series-fourone",
   "scriptFile": "qbeta_nz_even_series_fourone_probe.py",
-  "commitSha": "9f5929c34bc2678dfee5363c966087c596399c85",
+  "commitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
   "description": "NZ even-series probe for 4\u2081 from the CCGLS A-polynomial: numeric parity of v(u) (NZ85 oddness, convention-free), Cauchy-extracted series coefficients with \u211a(\u221a\u22123) recognition of \u03c4 and v\u2083, and the convention-free next-order ratio v\u2083/(2\u03c4) evaluated at the #3573 anchor coordinates (report-only). Companion to the Lean parity prune QOU/Knot/NeumannZagierParity.lean (no u\u00b3 rung). No c_k proposed; nothing wired.",
   "precisionMetadata": {
     "compute_dps": 60,
@@ -57,7 +57,7 @@
   "assertions": [
     {
       "name": "geometric_branch_L_eq_neg1_double_root_at_complete",
-      "computed": 0.0,
+      "computed": "0.0",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-50",
@@ -65,7 +65,7 @@
     },
     {
       "name": "tracked_sqrt_branch_closes_single_valued",
-      "computed": 3.045066911770561e-62,
+      "computed": "3.0450669117705608786700366308e-62",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-40",
@@ -73,7 +73,7 @@
     },
     {
       "name": "even_v_coefficients_vanish_v_is_odd",
-      "computed": 1.9983858259058005e-54,
+      "computed": "1.99838582590580052825977373893e-54",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-35",
@@ -89,5 +89,10 @@
     }
   ],
   "allPassed": true,
-  "durationSeconds": 0.067324
+  "durationSeconds": 0.089304,
+  "scriptHash": "67eafc791b07",
+  "scriptCommitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cromwell1989",
+  "type": "article-journal",
+  "title": "Homogeneous links",
+  "author": [
+    {
+      "family": "Cromwell",
+      "given": "Peter R."
+    }
+  ],
+  "container-title": "Journal of the London Mathematical Society (2)",
+  "volume": "39",
+  "issue": "3",
+  "page": "535-552",
+  "DOI": "10.1112/jlms/s2-39.3.535",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "note": "Metadata from memory, not verified against the publisher (doi.org unreachable from the sandbox, 2026-12-13)."
+}

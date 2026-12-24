@@ -68,12 +68,12 @@ namespace QOU.BraidKnot.SpechtStandardBasis
 open QOU.BraidKnot
 open QOU.BraidKnot.Specht
 
-variable {k : Type} [Field k] [CharZero k]
+variable {k : Type} [CommRing k] [IsDomain k] [CharZero k]
 variable {μ : YoungDiagram}
 
 /-! ## 3a. Linear independence — now consuming the PROVED triangular core -/
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **The triangular family exists — PROVED.** There is a linear extension of
 dominance on `Tabloid μ` under which the standard polytabloids form a `Triangular`
 family with the concrete leading map `leadTab`. Historically the irreducible
@@ -87,7 +87,7 @@ theorem standardPolytabloid_triangular :
       Triangular (standardPolytabloid (k := k) (μ := μ)) (leadTab (μ := μ)) :=
   SpechtTriangularCore.standardPolytabloid_triangular' (k := k) (μ := μ)
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Content obligation 1/2 — linear independence**, now derived **sorry-free modulo
 the single dominance core** via the proved `standardPolytabloid_triangular` (the
 triangular lever + the corestriction reduction discharge everything else). Phrased on

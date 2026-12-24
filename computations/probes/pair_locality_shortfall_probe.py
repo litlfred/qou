@@ -51,6 +51,13 @@ not a new result.
 
 PRECISION.  mpmath end to end at the repo compute dps; no float arithmetic.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
 import sys
@@ -83,11 +90,15 @@ set_compute_dps()
 # AME2020 total nuclear binding, MeV -- the same literals as
 # probes/he4_body_order_shortfall_location_probe.py and
 # probes/mayer_threebody_sign_threshold_probe.py.
+# Unary + rounds each value to the working precision. The tables are parsed at
+# a higher fixed precision (PARSE_DPS), so without it 1*b2 rounds but b2 does
+# not, and the deuteron's pair-local shortfall comes out -2e-72 instead of the
+# exact 0 the Ursell inversion gives (qou-agvb trace, 2026-12-22).
 AME = {
-    "D": AME_B_DEUTERON_MEV_VALIDATION,
-    "3H": AME_B_TRITIUM_MEV_VALIDATION,
-    "3He": AME_B_HE3_MEV_VALIDATION,
-    "4He": AME_B_HE4_MEV_VALIDATION,
+    "D": +AME_B_DEUTERON_MEV_VALIDATION,
+    "3H": +AME_B_TRITIUM_MEV_VALIDATION,
+    "3He": +AME_B_HE3_MEV_VALIDATION,
+    "4He": +AME_B_HE4_MEV_VALIDATION,
 }
 
 # Corpus cross-check values (2026-06-23 audit, via the residual-simplex witness).
@@ -310,7 +321,7 @@ def main():
     # after this, so their value stands.
     _WitnessBuilder.stamp_staleness_metadata(
         witness, script_path=__file__, engine="python")
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(_COMP.parent)}")
     return 0 if ok else 1
 

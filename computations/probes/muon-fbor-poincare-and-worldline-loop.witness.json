@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-24T16:27:30.127175+00:00",
-  "commitSha": "4a682a63530c3bec0ee3c3124eaa7d82bb752acc",
+  "computedAt": "2026-12-23T13:10:39.742648+00:00",
+  "commitSha": "c2d7d525b2dbf38f1ede7c2d719273ced6c02273",
   "assertions": [
     {
       "name": "coupled_repinning_shifts_q_p_neg_10p12_ppb",
       "computed": "-10.1246032693978602994287040321068124334422038491543568653945",
       "expected": "-10.12460327",
       "passed": true,
-      "tolerance": "0.000001",
+      "tolerance": "0.00000100000000000000000000000000000000000000000000000000000000000",
       "source": "Coupled Borromean re-pinning 2 M_mu(q)(1 - delta_*) F_Bor(q) - 12 = m_p/m_e"
     },
     {
@@ -17,7 +17,7 @@
       "computed": "184.119571587797004886451149998253176327002083929403854985935",
       "expected": "184.1195717",
       "passed": true,
-      "tolerance": "0.00001",
+      "tolerance": "0.0000100000000000000000000000000000000000000000000000000000000000",
       "source": "87.18% of universal muon dressing re-absorbed into q_p via Borromean constituent"
     },
     {
@@ -25,7 +25,7 @@
       "computed": "-69.1853611301899773017554892831302245416355633340040679523259",
       "expected": "-69.18536117",
       "passed": true,
-      "tolerance": "0.00001",
+      "tolerance": "0.0000100000000000000000000000000000000000000000000000000000000000",
       "source": "Form-B 1/alpha_EM evaluated at coupled vs uncoupled proton pin"
     },
     {
@@ -33,7 +33,7 @@
       "computed": "0.0",
       "expected": "0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "NucleonWeightSpaceTwoTerm.QPairP = 0 on proton (2,1) weight space"
     },
     {
@@ -41,7 +41,7 @@
       "computed": "-0.535879685299976210711424798047044601560956173691820723651145",
       "expected": "-0.5358796853",
       "passed": true,
-      "tolerance": "0.0000001",
+      "tolerance": "0.000000100000000000000000000000000000000000000000000000000000000000",
       "source": "E_0(q_p)(1 - q_p^-1) tr((Q12p + Q23p) V_p^3) vs needed +0.22881 keV (+705.86 ppb)"
     },
     {
@@ -49,7 +49,7 @@
       "computed": "1.37739379888718589475881156800413106392179219057648304395203e-28",
       "expected": "0",
       "passed": true,
-      "tolerance": "0.0000000000000000000000001",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-25",
       "source": "4D Euclidean worldline QED 1-loop self-energy at u = 1e-30 vs (3/2)(ln(1/u)-gamma_E)+(1-3/2 ln 2)"
     },
     {
@@ -57,7 +57,7 @@
       "computed": "1.25000000000000000000000000000000000000000000000000000000000",
       "expected": "1.25000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "(1/2) int_0^1 -(1+y) ln(y^2) dy = 5/4"
     },
     {
@@ -65,7 +65,7 @@
       "computed": "5.27109897161526161217428702563500950385498069118425377503888e-82",
       "expected": "0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "y_3 + y_21 chi_21(4_1) = (q^5 + q^-5)/(q + q^-1)^3"
     },
     {
@@ -73,7 +73,7 @@
       "computed": "8.43375835458441857947885924101601520616796910589480604006221e-81",
       "expected": "0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "[3]_q! / q^3 = 1 + 2 q^-2 + 2 q^-4 + q^-6 = P_{S_3}(q^-2)"
     },
     {
@@ -81,7 +81,7 @@
       "computed": "1.05421979432305232243485740512700190077099613823685075500778e-81",
       "expected": "0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "(t^2-t+1)(t^6-t^3+1) Phi_15(t)|_{t=q^-1} = q^-8 Delta_{T(2,9)}(q) Delta_{T(3,5)}(q)"
     },
     {
@@ -89,31 +89,29 @@
       "computed": "2.10843958864610464486971481025400380154199227647370151001555e-81",
       "expected": "0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "kappa_Seifert(q) = q^8 / (Delta_{T(2,9)}(q) Delta_{T(3,5)}(q)) = 1.905155328..."
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 35,
   "computation": "muon-fbor-poincare-and-worldline-loop",
   "scriptFile": "muon_fbor_poincare_and_worldline_loop_probe.py",
-  "scriptHash": "366320c94d4c",
-  "scriptCommitSha": "4a682a63530c3bec0ee3c3124eaa7d82bb752acc",
+  "scriptHash": "6eb3c7a483b2",
+  "scriptCommitSha": "c2d7d525b2dbf38f1ede7c2d719273ced6c02273",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L95",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L95",
+      "ref": "docs/coordination/owner-rulings.md#L289",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L289",
       "quote": "All three recommended (1A, 2A, 3A)"
     }
   ],
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 95"
+      "note": "from owner-rulings.md line 289"
     }
   ],
   "summary": "Three statement fixes from the narrative-proof pass: (1) `prop:a2-from-three-strands` labels U_q(sl₃) irreducibles (not H₃(q)) by dominant weights, and states adjacent roots π/3…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L95",
+  "targetLabel": "docs/coordination/owner-rulings.md#L289",
   "tags": {
     "roles": [
       "adjudicator",

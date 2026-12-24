@@ -8,7 +8,7 @@ export default lemma({
   ],
   lean: {
     ref: "qou:QOU.Braiding.JonesMobiusDiagonal.markov_eq_mobius_contact",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Jones polynomial as the diagonal of the categorical Möbius kernel",
   uses: [

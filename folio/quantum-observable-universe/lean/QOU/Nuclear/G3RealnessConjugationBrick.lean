@@ -49,51 +49,58 @@
   -- Ref: [garoufalidis-gu-marino2023peacock] (GGM) 2012.00062 — the Z_GGM assembly
 -/
 import Mathlib.Data.Complex.Basic
-import Mathlib.Algebra.Field.Basic
 
 namespace QOU.QBeta.G3RealnessConjugationBrick
 
 /-! ### Abstract brick: shared conjugation law ⇒ ratio fixed by conjugation
 
-Pure algebra over a generic field with a star ring structure. The physical
-content ("real") is deferred to the `ℂ` corollary; here the content is that
-the ratio is a fixed point of the star automorphism, which needs no ordering
-and no `ℂ`. -/
+Pure algebra over a generic commutative `*`-ring. The physical content ("real")
+is deferred to the `ℂ` corollary; here the content is that `a * b⁻¹` is a fixed
+point of the star involution, which needs no ordering and no `ℂ`. -/
 
-variable {K : Type*} [Field K] [StarRing K]
+variable {K : Type*} [CommRing K] [StarRing K]
 
-/-- **Shared conjugation law ⇒ the ratio is a fixed point of the star map.**
+/-- **Shared conjugation law ⇒ the quotient `a · b⁻¹` is a fixed point of the star map.**
 
-If `star a = u * a` and `star b = u * b` for a common NONZERO `u`, then the
-unit `u` cancels in `a / b`, so `star (a / b) = a / b`.
-
-This is genuine algebraic content, not a tautology: it is FALSE without the
-shared-`u` hypothesis (e.g. `star a = u * a`, `star b = v * b` with `u ≠ v`
-gives `star (a/b) = (u/v)·(a/b) ≠ a/b` in general). Holds in any field with a
-star ring structure; `ℂ` is not required. -/
-theorem ratio_star_fixed_of_shared_law {a b u : K} (hu : u ≠ 0)
-    (ha : star a = u * a) (hb : star b = u * b) :
-    star (a / b) = a / b := by
-  have h : (starRingEnd K) (a / b) = a / b := by
-    rw [map_div₀, starRingEnd_apply, starRingEnd_apply, ha, hb,
-      mul_div_mul_left a b hu]
-  simpa only [starRingEnd_apply] using h
+If `star a = u * a` and `star b = u * b` for units `b, u : Kˣ`, then the
+unit `u` cancels in `a * b⁻¹`, so `star (a * b⁻¹) = a * b⁻¹`. -/
+theorem ratio_star_fixed_of_shared_law {a : K} {b u : Kˣ}
+    (ha : star a = (u : K) * a) (hb : star (b : K) = (u : K) * (b : K)) :
+    star (a * (↑b⁻¹ : K)) = a * (↑b⁻¹ : K) := by
+  have hstar_inv : star (↑b⁻¹ : K) * (u : K) = (↑b⁻¹ : K) := by
+    have h1 : star (↑b⁻¹ : K) * star (b : K) = 1 := by
+      rw [← star_mul, b.mul_inv, star_one]
+    rw [hb] at h1
+    calc star (↑b⁻¹ : K) * (u : K)
+        = (star (↑b⁻¹ : K) * ((u : K) * (b : K))) * (↑b⁻¹ : K) := by
+            rw [mul_assoc (star (↑b⁻¹ : K)), mul_assoc (u : K), b.mul_inv, mul_one]
+      _ = 1 * (↑b⁻¹ : K) := by rw [h1]
+      _ = (↑b⁻¹ : K) := one_mul _
+  rw [star_mul, ha]
+  calc star (↑b⁻¹ : K) * ((u : K) * a)
+      = (star (↑b⁻¹ : K) * (u : K)) * a := by ring
+    _ = (↑b⁻¹ : K) * a := by rw [hstar_inv]
+    _ = a * (↑b⁻¹ : K) := mul_comm _ _
 
 /-! ### `ℂ` reading: fixed-by-conjugation ⇒ real
 
 `ℂ` and `.im` appear only from here on (§7c). -/
 
-/-- **Shared conjugation law ⇒ the ratio is real** (`(a / b).im = 0`).
+/-- **`ℂ` corollary with `/` (`0 / 0 = 0` included).** -/
+theorem ratio_star_fixed_complex {a b u : ℂ} (hu : u ≠ 0)
+    (ha : star a = u * a) (hb : star b = u * b) :
+    star (a / b) = a / b := by
+  by_cases hb0 : b = 0
+  · simp [hb0]
+  · have h :=
+      ratio_star_fixed_of_shared_law (a := a) (b := Units.mk0 b hb0) (u := Units.mk0 u hu) ha hb
+    simpa [div_eq_mul_inv] using h
 
-The `ℂ` specialisation of `ratio_star_fixed_of_shared_law`: a complex number
-fixed by conjugation has zero imaginary part. Realness of `I_FW / Z_GGM`
-follows from shared conjugation covariance at the conjugate-paired `5₂` cubic
-roots (`y³ − 2y² + 3y − 1 = 0`), not from finite-precision bounds. -/
+/-- **Shared conjugation law ⇒ the ratio is real** (`(a / b).im = 0`). -/
 theorem ratio_im_zero_of_shared_law {a b u : ℂ} (hu : u ≠ 0)
     (ha : star a = u * a) (hb : star b = u * b) :
     (a / b).im = 0 := by
-  have h : star (a / b) = a / b := ratio_star_fixed_of_shared_law hu ha hb
-  -- `star z = z` for `z : ℂ` forces `z.im = 0` (conjugation-fixed ⇒ real).
+  have h : star (a / b) = a / b := ratio_star_fixed_complex hu ha hb
   rw [← starRingEnd_apply] at h
   exact Complex.conj_eq_iff_im.mp h
 
@@ -130,7 +137,7 @@ theorem g3_ratio_real (I_FW Z_GGM : ℂ → ℂ)
     [h : SharedConjugationCovariance I_FW Z_GGM] (τ : ℂ) :
     star (I_FW τ / Z_GGM τ) = I_FW τ / Z_GGM τ := by
   obtain ⟨u, hu, hI, hZ⟩ := h.shared τ
-  exact ratio_star_fixed_of_shared_law hu hI hZ
+  exact ratio_star_fixed_complex hu hI hZ
 
 /-- **Conditional on `SharedConjugationCovariance`:** the 5₂ ratio is real,
 `(I_FW τ / Z_GGM τ).im = 0`. This is the structural theorem behind the 1e-32

@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Ring.Invertible
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Abel
 
@@ -16,13 +15,15 @@ theorem dirac_sq (p h : R) (N J : A) :
   rw [mul_comm h p]
   abel
 
-/-- **Categorical Lichnerowicz identity** (conditional, as stated): from the
-q-Weitzenböck identity `Δ = 𝔇² + C` and the cross-term identification
-`C = ¼ Sc_q` on the instanton saddle, `Δ = 𝔇² + ¼ Sc_q`; with `Sc_q = 0`, `Δ = 𝔇²`. -/
-theorem categorical_lichnerowicz [Invertible (4 : R)] (Δ D C Sc : A)
-    (hW : Δ = D * D + C) (hC : C = (⅟4 : R) • Sc) :
-    Δ = D * D + (⅟4 : R) • Sc ∧ (Sc = 0 → Δ = D * D) := by
+/-- **Categorical Lichnerowicz identity** (conditional, curvature-endomorphism
+form): from the q-Weitzenböck identity `Δ = 𝔇² + C` and the identification
+`C = −c(R_q)` of its curvature term with minus the Clifford image of the spinor
+curvature, `Δ = 𝔇² − c(R_q)`; where `c(R_q) = 0`, `Δ = 𝔇²`. Ring-first: no
+scalar `¼` is assumed, the curvature term is an element of `A`. -/
+theorem categorical_lichnerowicz (Δ D C cR : A)
+    (hW : Δ = D * D + C) (hC : C = -cR) :
+    Δ = D * D - cR ∧ (cR = 0 → Δ = D * D) := by
   subst hW hC
-  exact ⟨rfl, fun h => by rw [h, smul_zero, add_zero]⟩
+  exact ⟨(sub_eq_add_neg _ _).symm, fun h => by rw [h, neg_zero, add_zero]⟩
 
 end QOU.CategoricalLichnerowicz

@@ -94,14 +94,28 @@ jobs:
       # after the PDF builds (main-flat.tex). Without it every run since the
       # flattening step landed failed with exit 127 after a clean build.
       # python3-pypdf: the per-chapter split (split-pdf-by-chapter.py).
+      # The download gets three tries of 6 minutes (a good run takes under 3 for
+      # the whole step), because the package mirror can stall without an error:
+      # on 2026-12-22 one stall held this job, and the builds queued behind it,
+      # for the rest of its 90 minutes. Only the download is cut short; cutting
+      # an install would leave dpkg half configured.
       - name: Install TeX
+        timeout-minutes: 30
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends \
-            latexmk texlive-latex-extra texlive-science texlive-fonts-recommended \
-            texlive-fonts-extra texlive-pictures texlive-bibtex-extra biber \
-            texlive-plain-generic texlive-lang-greek lmodern cm-super latexdiff \
-            texlive-extra-utils python3-pypdf
+          pkgs=(latexmk texlive-latex-extra texlive-science texlive-fonts-recommended
+            texlive-fonts-extra texlive-pictures texlive-bibtex-extra biber
+            texlive-plain-generic texlive-lang-greek texlive-lang-cyrillic lmodern cm-super latexdiff
+            texlive-extra-utils python3-pypdf)
+          net=(-q -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30)
+          for try in 1 2 3; do
+            if sudo timeout -k 10 120 apt-get "${net[@]}" update &&
+               sudo timeout -k 10 360 apt-get "${net[@]}" install -y --no-install-recommends --download-only "${pkgs[@]}"; then
+              break
+            fi
+            [ "$try" -lt 3 ] || { echo "::error::the TeX packages did not download in 3 tries"; exit 1; }
+            echo "::warning::TeX package download failed or stalled (try $try of 3); trying again"
+          done
+          sudo apt-get install -y -q --no-install-recommends "${pkgs[@]}"
 
       - name: Platform checkout (at .folio-assistant-pin)
         run: bash scripts/setup-folio-assistant.sh
@@ -109,6 +123,7 @@ jobs:
       - name: Build and publish
         env:
           DIFF_BRANCH: ${{ inputs.diff_branch }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -122,18 +137,29 @@ jobs:
           # commit: a push per paper kept gh-pages moving for ten minutes and
           # the site publish lost its push race to it (2026-11-29).
           STAGE=$(mktemp -d)
+          RESULTS=$(mktemp)
           for f in folio/*/*.ts; do
             slug=$(basename "$(dirname "$f")")
             [ "$f" = "folio/$slug/$slug.ts" ] || continue
             echo "::group::paper $slug"
-            if bash scripts/publish-paper-pdf.sh --paper "$slug" --stage "$STAGE"; then
+            plog=$(mktemp)
+            if bash scripts/publish-paper-pdf.sh --paper "$slug" --stage "$STAGE" 2>&1 | tee "$plog"; [ "${PIPESTATUS[0]}" -eq 0 ]; then
               echo "::endgroup::"
+              printf '%s\tpublished\t\n' "$slug" >> "$RESULTS"
             else
               echo "::endgroup::"
-              echo "::warning::paper $slug did not build or publish; its site export has no PDF"
+              echo "::warning::paper $slug did not build or publish; gh-pages keeps its last good PDF (see papers/status.html)"
               failed="$failed $slug"
+              why=$(grep -E '^refusing to publish|^==> pages=' "$plog" | tail -1 | tr '\t' ' ')
+              printf '%s\tfailed\t%s\n' "$slug" "${why:-the build stopped before the PDF gate; see the build log}" >> "$RESULTS"
             fi
           done
+          # The site says which PDF is current and which build failed (qou-uist).
+          python3 -I scripts/paper-pdf-status.py --stage "$STAGE" --results "$RESULTS" \
+            --commit "$(git rev-parse HEAD)" --commit-date "$(git log -1 --format=%cI HEAD)" \
+            --repo "$GITHUB_REPOSITORY" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            || echo "::warning::paper-pdf-status.py failed; the status page is not updated"
           pairs=()
           while IFS= read -r rel; do pairs+=("$rel=$STAGE/$rel"); done < <(cd "$STAGE" && find . -type f | sed 's|^\./||' | LC_ALL=C sort)
           if [ ${#pairs[@]} -gt 0 ]; then

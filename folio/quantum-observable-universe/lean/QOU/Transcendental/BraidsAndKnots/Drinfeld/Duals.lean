@@ -29,6 +29,8 @@ transcendental `ℏ`. This replaces the earlier KZ-only small-`ℏ` route
 -- Ref: [kassel1995] Kassel, *Quantum Groups*, Thm XIII.1.3 (braided category ⇒ braid group action)
 -/
 
+
+
 noncomputable section
 
 namespace QOU.KZ.Drinfeld
@@ -275,3 +277,5 @@ instance rightRigid : RightRigidCategory (DH Ψ c) where
 end Pairing
 
 end QOU.KZ.Drinfeld
+
+end

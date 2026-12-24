@@ -10,12 +10,13 @@ export default remark({
   interprets: "prop:antiparticle-crossing-reversal",
   uses: [
     "rem:pair-creation-energy",
-    "conj:p-from-braid-mirror",
+    "prop:p-from-braid-mirror",
     "prop:t-from-trace-cyclicity",
     "def:antineutrino-knot",
     "def:categorical-proton",
+    "prop:milnor-triple-number",
   ],
-  cites: ["rolfsen", "milnor1954"],
+  cites: ["rolfsen"],
   tags: [
     "time-reversal", "parity", "chirality-reversal", "energy-barrier", "topological-protection",
     "electron", "proton", "neutron", "feynman-stueckelberg",

@@ -9,6 +9,14 @@ import HeckeTemperleyLieb.FullRank
 repaired class 2026-08-30 (bean `qou-0cyu`); see "The repair ... does not close
 the hole" below.
 
+**Closed 2026-12-22 (bean `qou-hah4`).** The class now carries the field
+`full_rank : IsHeckeOfFullRank R n A` (owner card 2026-12-22, "Add full rank to
+the class"). The rank-one witness below survives only at `n ≤ 1`, where `H_n(q)`
+really is one-dimensional, and `wedderburnDecomp_rankOne_isEmpty` proves the class
+has no instance on `ℚ` at `n ≥ 2`. The sections below are the record of why the
+field was needed; where they say "at every `n`", they describe the class before
+that date.
+
 ## The question this module settles
 
 `QOU.Hecke.WedderburnDecomp` has no instance anywhere in the tree, so its
@@ -143,9 +151,10 @@ open QOU.Hecke
 
 /-! ## The witness
 
-Both instances below are **`scoped`**. Registering them globally would let
-typeclass search discharge `[MarkovTrace …]` and `[WedderburnDecomp …]`
-hypotheses with the degenerate model, which is the opposite of the point.
+The Markov trace below is a **`scoped`** instance: registering it globally would
+let typeclass search discharge `[MarkovTrace …]` hypotheses with the degenerate
+model, which is the opposite of the point. The decomposition is a plain
+definition, since it now needs `n ≤ 1`.
 -/
 
 /-- The Markov trace on the rank-one model: the identity functional on `ℚ`.
@@ -172,13 +181,19 @@ def lam0 (n : ℕ) : Partition n where
     simp [List.Sorted, List.pairwise_replicate]
 
 open Classical in
-/-- **The degenerate Wedderburn decomposition, at every `n`.**
+/-- **The rank-one Wedderburn decomposition, at `n ≤ 1`.**
 
 Every field is the class's genuine equation, discharged: no `Prop`-variable
 field, no `True`, no `sorry`. The carrier is `ℚ`, which is `Nontrivial` — so
 this is a strictly stronger witness than a `PUnit`-style one, and it is not the
-`triv_wedderburn` pattern of `QOU/Mathlib/HeckeAlgebra.lean`. -/
-noncomputable scoped instance rankOneWedderburn (n : ℕ) :
+`triv_wedderburn` pattern of `QOU/Mathlib/HeckeAlgebra.lean`.
+
+Until 2026-12-22 this was an instance at **every** `n`, and that was the
+degeneracy: the class did not pin the rank. The class now carries `full_rank`
+(owner card 2026-12-22, "Add full rank to the class"; bean `qou-hah4`), and the
+witness needs `n ≤ 1`, where `n! = 1 = finrank ℚ ℚ`. The every-`n` version is in
+fsh-guts `retired-lean/hah4-wedderburn-rank-one-2026-12-22`. -/
+noncomputable def rankOneWedderburn (n : ℕ) (hn : n ≤ 1) :
     WedderburnDecomp (R := ℚ) n 1 ℚ where
   pi_lambda := fun lam => if lam.parts = (lam0 n).parts then (1 : ℚ) else 0
   idempotent := by
@@ -213,19 +228,34 @@ noncomputable scoped instance rankOneWedderburn (n : ℕ) :
       simp
     · simp only [h, rankOneMarkov, Algebra.ofId_apply, htr]
       simp
+  full_rank := ⟨inferInstance, by
+    rw [Module.finrank_self]
+    interval_cases n <;> rfl⟩
 
 /-! ## The consequence -/
 
-/-- **The headline.** At every `n ≥ 2` the class `WedderburnDecomp` is
-inhabited by an algebra that provably **fails** the Hecke rank predicate.
+/-- **The headline.** At every `n ≥ 2` the class `WedderburnDecomp` has **no**
+instance on the one-dimensional algebra `ℚ`.
 
-Read the two conjuncts together: inhabiting `WedderburnDecomp` is compatible
-with `¬ IsHeckeOfFullRank`, so an instance of the former is not evidence that
-the carrier is `H_n(q)`. The second conjunct is `not_isHeckeOfFullRank_rankOne`
-from `QOU/Hecke/FullRank.lean`, i.e. the same invariant PR #4857 introduced. -/
-theorem wedderburnDecomp_does_not_pin_rank {n : ℕ} (hn : 2 ≤ n) :
-    Nonempty (WedderburnDecomp (R := ℚ) n 1 ℚ) ∧ ¬ IsHeckeOfFullRank ℚ n ℚ :=
-  ⟨⟨rankOneWedderburn n⟩, not_isHeckeOfFullRank_rankOne hn⟩
+Before 2026-12-22 the class was inhabited here at every `n`, by an algebra that
+fails the Hecke rank predicate, so an instance was no evidence that the carrier
+is `H_n(q)`. The `full_rank` field closes that: an instance now carries
+`IsHeckeOfFullRank ℚ n ℚ`, which `not_isHeckeOfFullRank_rankOne`
+(`HeckeTemperleyLieb/FullRank.lean`, PR #4857's invariant) refutes. -/
+theorem wedderburnDecomp_rankOne_isEmpty {n : ℕ} (hn : 2 ≤ n) :
+    IsEmpty (WedderburnDecomp (R := ℚ) n 1 ℚ) :=
+  ⟨fun WD => not_isHeckeOfFullRank_rankOne hn WD.full_rank⟩
+
+/-- **The rank-one model inhabits the class exactly at `n ≤ 1`**, the levels
+where `H_n(q)` is itself one-dimensional. -/
+theorem wedderburnDecomp_rankOne_nonempty_iff (n : ℕ) :
+    Nonempty (WedderburnDecomp (R := ℚ) n 1 ℚ) ↔ n ≤ 1 := by
+  constructor
+  · intro ⟨WD⟩
+    by_contra h
+    exact (wedderburnDecomp_rankOne_isEmpty (by omega)).false WD
+  · intro hn
+    exact ⟨rankOneWedderburn n hn⟩
 
 /-- The dimension invariant the exclusion rests on, stated on its own so the
 `(b)`-scope citation is checkable: the witness carrier is one-dimensional, and
@@ -246,8 +276,8 @@ off-support, because `block_scaling` is stated against `Matrix.trace (ρ_λ x)`
 and an `AlgHom` cannot be zero there (`ρ_λ 1 = 1`). The previous
 unconditional-in-`λ` form was available only while `chi_lambda` was a free
 field that could itself vanish. -/
-theorem rankOne_yLambda_support_one (n : ℕ) :
-    (rankOneWedderburn n).y_lambda (lam0 n) = 1 := by
+theorem rankOne_yLambda_support_one (n : ℕ) (hn : n ≤ 1) :
+    (rankOneWedderburn n hn).y_lambda (lam0 n) = 1 := by
   simp [rankOneWedderburn]
 
 /-! ## The consequence, restated for the current class -/

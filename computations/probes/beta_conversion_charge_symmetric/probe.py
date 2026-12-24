@@ -18,6 +18,7 @@ from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV, M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 from pauli_ladder_conditional import ladder_shift, pair_count, t1_pair_bonus  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 PAIR = float(t1_pair_bonus()["P_MeV"].mid())
 
 W = json.loads((ROOT / "computations/mass-table-comprehensive.witness.json").read_text())
@@ -159,6 +160,6 @@ checks["parity_split_MeV"] = {"P2": round(split("P2"), 3), "P5": round(split("P5
 res = {"description": "Charge-symmetric (S_A-averaged) per-conversion strong step vs production, beta-minus Q, comparison only",
        "preregistration": "PREREGISTRATION.md (d20751a58)", "checks": checks, "bands": bands, "parent_parity": par}
 here = Path(__file__).parent
-here.joinpath("result.json").write_text(json.dumps(res, indent=1) + "\n")
-here.joinpath("per_transition.json").write_text(json.dumps(out) + "\n")
-print(json.dumps(res, indent=1))
+here.joinpath("result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default) + "\n")
+here.joinpath("per_transition.json").write_text(json.dumps(out, default=_mpf_strict_json_default) + "\n")
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default))

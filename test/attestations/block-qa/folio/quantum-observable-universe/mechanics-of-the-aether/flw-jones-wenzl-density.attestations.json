@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/flw-jones-wenzl-density",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/flw-jones-wenzl-density"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f0a23d1940ce",
+          "ts": "f617c959fa0a",
+          "lean": "21c80fb1c4e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T06:54:18.000Z",
+        "reviewed_sha": "054fdf6e0e3494d3c92ae763033561f1d9968c45",
+        "evidence": "Read statement, inline proof and BraidDensity/Density.lean with flw_jones_wenzl_density side by side.",
+        "notes": "Reviewed by the agent that wrote the block. Lean counts n + 1 strands and m + 2 qubits; the paper counts n strands and m >= 2 qubits, so 2 <= n, 4 <= n and 4 (m + 2) match n >= 3, n >= 5 and 4m. Item 1: tensor_not_dense, whose hypothesis is q^2 /= 1 as the paper says. Item 2: jones_dense and jones_irreducible (Schur form), r /= 6, and five strands for r = 10. Item 3: jones_compile, constants after r, q, n and before the gates. Item 4: jones_simulates_circuits, constants before m. No premise beyond IsRoot r q and 5 <= r."
+      }
+    ]
+  }
+}

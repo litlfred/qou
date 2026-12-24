@@ -1,9 +1,7 @@
 import { prose } from "../../schema/builders";
 
+/** Opening narrative (owner 2026-12-18: every chapter and section opens with an intro giving the thread of results). */
 export default prose({
-  label: "sec:categorical-dirac-operator-intro",
-  cites: [
-    "chakraborty-pal2003",
-    "dabrowski-landi-sitarz-vansuijlekom-varilly2005",
-  ],
+  label: "prose:categorical-dirac-operator-intro",
+  title: "Uniqueness of the Dirac operator",
 });

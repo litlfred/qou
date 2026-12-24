@@ -73,9 +73,11 @@ import pyhecke_native as ph
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "computations"))
+sys.path.insert(0, str(ROOT / "computations" / "substrate"))
+from _precision import set_compute_dps  # noqa: E402
 
 DPS = 50
-mp.mp.dps = DPS
+set_compute_dps(max(DPS, mp.mp.dps))
 Q0S = "1.1099785827513808075916690956107688798744991218736"
 Q0 = mp.mpf(Q0S)
 H = Q0 - 1 / Q0
@@ -134,21 +136,26 @@ def main() -> int:
     from experimental_constants import Q_NEUTRON_MEV as _QB
     QB = mp.mpf(str(_QB))
 
-    # Memoised: the n = 12 evaluation costs minutes, and `w = 1` is otherwise
-    # recomputed three times per atom (validation, shortfall, control row).
+    # Memoised per (n, fac): under Convention D (WenzlWeightVanishing),
+    # y_lambda == 0 identically for len(lambda) > 2, so trace sums in §2-§3
+    # only need the two-row partitions (max dim 132 at n=12 vs 7,700).
     _chi_cache: dict = {}
 
-    def chis(n, letters, suffix):
+    def chis(n, letters, suffix, shapes=None):
         fac = [(_s(c), _s(d), int(g) + 1) for (c, d, g) in letters] \
               + [(_s(c), _s(d), int(g)) for (c, d, g) in suffix]
         key = (n, tuple(fac))
-        hit = _chi_cache.get(key)
-        if hit is not None:
-            return hit
-        out = ph.chi_q_atomic_all_partitions_mpfr(n, fac, Q0S, DPS)
-        res = {tuple(lam): mp.mpf(cs) for (lam, cs) in out}
-        _chi_cache[key] = res
-        return res
+        cached = _chi_cache.setdefault(key, {})
+        if shapes is None:
+            if not cached or len(cached) < len(ph.partitions_of(n)):
+                out = ph.chi_q_atomic_all_partitions_mpfr(n, fac, Q0S, DPS)
+                for lam, cs in out:
+                    cached[tuple(lam)] = mp.mpf(cs)
+            return cached
+        for lam in shapes:
+            if lam not in cached:
+                cached[lam] = mp.mpf(ph.chi_q_atomic_mpfr(list(lam), fac, Q0S, DPS))
+        return cached
 
     print("=" * 74)
     print("1. VALIDATION — reconstruct each committed tr_M from chi and y")
@@ -159,17 +166,18 @@ def main() -> int:
         n, A = 3 * (Z + N), Z + N
         w = json.loads((ROOT / "computations" / wf).read_text())
         y = {tuple(r["partition"]): mp.mpf(r["y_lambda"]) for r in w["by_partition"]}
+        y_nz = {l: v for l, v in y.items() if v != 0}
         wit = {tuple(r["partition"]): mp.mpf(r["chi_lambda"]) for r in w["by_partition"]}
         la = atom_braid_word_3A(Z, N, include_inter=True, q=Q0)
         lf = atom_braid_word_3A(Z, N, include_inter=False, q=Q0)
-        ca = chis(n, la, [])
-        we = max(abs(ca[l] - wit[l]) for l in wit)
+        ca = chis(n, la, [], shapes=y_nz)
+        we = max(abs(ca[l] - wit[l]) for l in y_nz)
         worst_chi = max(worst_chi, we)
-        tr_a = sum(y[l] * ca[l] for l in y)
+        tr_a = sum(v * ca[l] for l, v in y_nz.items())
         err = abs(tr_a - mp.mpf(w["tr_M_at_q0"]))
         print(f"  {x:<5} n={n:<3} worst|chi-committed| {mp.nstr(we,4):>10}"
               f"   |tr_M - committed| {mp.nstr(err,4):>10}")
-        prep[x] = {"n": n, "A": A, "y": y, "la": la, "lf": lf,
+        prep[x] = {"n": n, "A": A, "y": y_nz, "la": la, "lf": lf,
                    "B": mp.mpf(B), "tr_a": tr_a}
         ok &= err < mp.mpf("1e-40")
     ok &= chk("reproduces_every_committed_chi", worst_chi < mp.mpf("1e-40"), True)
@@ -183,7 +191,7 @@ def main() -> int:
     per_atom = {}
     for x, p in prep.items():
         y, n = p["y"], p["n"]
-        cf = chis(n, p["lf"], [])
+        cf = chis(n, p["lf"], [], shapes=y)
         tr_f = sum(y[l] * cf[l] for l in y)
         d = tr_f - p["tr_a"]
         req = p["B"] / QB
@@ -209,8 +217,8 @@ def main() -> int:
             p = prep[x]
             suf = candidates(p["A"])[cname]
             y, n = p["y"], p["n"]
-            ca = chis(n, p["la"], suf)
-            cf = chis(n, p["lf"], suf)
+            ca = chis(n, p["la"], suf, shapes=y)
+            cf = chis(n, p["lf"], suf, shapes=y)
             s = sum(y[l] * (cf[l] - ca[l]) for l in y)
             ratios[x] = mp.nstr(s / p["dtr"], 16)
             cs[x] = None if abs(s) < mp.mpf("1e-30") else p["R"] / s

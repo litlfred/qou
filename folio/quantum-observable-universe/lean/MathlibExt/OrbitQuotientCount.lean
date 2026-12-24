@@ -58,10 +58,13 @@ open Equiv Equiv.Perm Finset
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-noncomputable instance fintypeQuotientSameCycle (σ : Perm α) :
-    Fintype (Quotient (SameCycle.setoid σ)) := by
-  classical
-  exact Fintype.ofSurjective (Quotient.mk _) Quotient.mk_surjective
+instance decidableEqQuotientSameCycle (σ : Perm α) :
+    DecidableEq (Quotient (SameCycle.setoid σ)) :=
+  @Quotient.decidableEq α (SameCycle.setoid σ) (Equiv.Perm.instDecidableRelSameCycle σ)
+
+instance fintypeQuotientSameCycle (σ : Perm α) :
+    Fintype (Quotient (SameCycle.setoid σ)) :=
+  @Quotient.fintype α _ (SameCycle.setoid σ) (Equiv.Perm.instDecidableRelSameCycle σ)
 
 /-- A point of a cycle factor's support. Choice is genuine: a cycle factor is a
 cycle, hence has nonempty support, but nothing picks a point for us. -/
@@ -133,7 +136,6 @@ connection, and it is what makes `orbitCount` a count of orbits rather than a
 `cycleType` bookkeeping device. -/
 theorem card_quotient_sameCycle (σ : Perm α) :
     Fintype.card (Quotient (SameCycle.setoid σ)) = orbitCount σ := by
-  classical
   rw [Fintype.card_congr (quotientSameCycleEquiv σ), Fintype.card_sum]
   have hfix : Fintype.card {x : α // σ x = x} = Fintype.card α - #σ.support := by
     rw [Fintype.card_subtype]
@@ -177,7 +179,6 @@ each cycle. 🛑 Identifying this count with a trace over an actual tensor power
 further step and is **not** in this file. -/
 theorem orbitCount_invariant_functions (σ : Perm α) (β : Type*) [Fintype β] [DecidableEq β] :
     Fintype.card {f : α → β // ∀ x, f (σ x) = f x} = Fintype.card β ^ orbitCount σ := by
-  classical
   have e : {f : α → β // ∀ x, f (σ x) = f x} ≃ (Quotient (SameCycle.setoid σ) → β) :=
     { toFun := fun f => Quotient.lift f.1 (fun _ _ h => eq_of_sameCycle_of_invariant f.2 h)
       invFun := fun g => ⟨fun x => g ⟦x⟧, fun x =>

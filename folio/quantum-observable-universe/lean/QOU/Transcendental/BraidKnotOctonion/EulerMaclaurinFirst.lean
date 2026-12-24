@@ -61,6 +61,8 @@ import QOU.Core.KashaevLevelProduct
 
 namespace QOU.Knot
 
+/-! Archimedean step: T3 `sub_bracket_of_antitoneOn_deriv`. The remaining 4 statement(s) of this file are one per module in the `EulerMaclaurinFirst/` chain; import `QOU.Transcendental.BraidKnotOctonion.EulerMaclaurinFirst.CellDefectSubMidpointLe` for all of them. -/
+
 open Real MeasureTheory
 
 -- `cell_defect_width_nonneg` lives in `QOU.Core.KashaevLevelProduct` (any ordered field).
@@ -96,114 +98,5 @@ theorem sub_bracket_of_antitoneOn_deriv {f f' : ℝ → ℝ} {a b u : ℝ}
     · have : f' c ≤ f' u := hanti humem hcmem hc.1.le
       nlinarith [this, hbu]
 
-/-- `∫_a^{a+h} (a + h − u) du = h²/2`. -/
-theorem integral_sub_linear (a h : ℝ) :
-    (∫ u in a..(a + h), (a + h - u)) = h ^ 2 / 2 := by
-  have h1 : (∫ u in a..(a + h), (a + h - u))
-      = (∫ _u in a..(a + h), (a + h)) - ∫ u in a..(a + h), u := by
-    rw [← intervalIntegral.integral_sub intervalIntegrable_const
-      intervalIntegral.intervalIntegrable_id]
-  rw [h1, intervalIntegral.integral_const, integral_id, smul_eq_mul]
-  ring
-
-/-- **First Euler–Maclaurin correction, per cell.**  For `f` with antitone
-    derivative on the cell `[a, a+h]`, the right-endpoint defect is bracketed
-    by `h²/2` times the endpoint derivatives. -/
-theorem cell_defect_bracket {f f' : ℝ → ℝ} {a h : ℝ} (hh : 0 < h)
-    (hderiv : ∀ x ∈ Set.Icc a (a + h), HasDerivAt f (f' x) x)
-    (hanti : AntitoneOn f' (Set.Icc a (a + h))) :
-    h ^ 2 / 2 * f' (a + h) ≤ (∫ u in a..(a + h), (f (a + h) - f u))
-      ∧ (∫ u in a..(a + h), (f (a + h) - f u)) ≤ h ^ 2 / 2 * f' a := by
-  have hab : a ≤ a + h := by linarith
-  have hcont : ContinuousOn f (Set.Icc a (a + h)) := fun x hx =>
-    ((hderiv x hx).continuousAt).continuousWithinAt
-  have hc1 : IntervalIntegrable (fun _ : ℝ => f (a + h)) volume a (a + h) :=
-    intervalIntegrable_const
-  have hfint : IntervalIntegrable f volume a (a + h) := by
-    rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
-    exact hcont.integrableOn_Icc
-  have hint : IntervalIntegrable (fun u => f (a + h) - f u) volume a (a + h) :=
-    hc1.sub hfint
-  have hc2 : IntervalIntegrable (fun _ : ℝ => a + h) volume a (a + h) :=
-    intervalIntegrable_const
-  have hlin : IntervalIntegrable (fun u : ℝ => a + h - u) volume a (a + h) :=
-    hc2.sub intervalIntegral.intervalIntegrable_id
-  constructor
-  · -- lower: replace f′ ξ by the right-endpoint value f′ (a+h)
-    have hmono := intervalIntegral.integral_mono_on hab
-      (hlin.const_mul (f' (a + h))) hint (fun u hu => by
-        have h1 := (sub_bracket_of_antitoneOn_deriv hderiv hanti hu.1 hu.2).1
-        rw [mul_comm (f' (a + h)) (a + h - u)]
-        exact h1)
-    rw [intervalIntegral.integral_const_mul, integral_sub_linear,
-      mul_comm (f' (a + h)) (h ^ 2 / 2)] at hmono
-    exact hmono
-  · -- upper: f′ u ≤ f′ a pointwise, then the same integral
-    have hptwise : ∀ u ∈ Set.Icc a (a + h),
-        f (a + h) - f u ≤ (a + h - u) * f' a := by
-      intro u hu
-      have h1 := (sub_bracket_of_antitoneOn_deriv hderiv hanti hu.1 hu.2).2
-      have h2 : f' u ≤ f' a := hanti ⟨le_rfl, hab⟩ hu hu.1
-      nlinarith [h1, h2, sub_nonneg.mpr hu.2]
-    have hmono := intervalIntegral.integral_mono_on hab hint
-      (hlin.mul_const (f' a)) hptwise
-    rwa [intervalIntegral.integral_mul_const, integral_sub_linear] at hmono
-
-/-- **First Euler–Maclaurin correction on a uniform grid.**  For `f` with
-    antitone derivative on `[0, nh]`, the right-endpoint Riemann defect is
-    bracketed by `h²/2` times the two endpoint Riemann sums of `f′`:
-
-        (h²/2)·Σ_{i<n} f′(x_{i+1})  ≤  Σ_{i<n} ∫_{cell_i} (f(x_{i+1}) − f(u)) du
-                                    ≤  (h²/2)·Σ_{i<n} f′(x_i).
-
-    Both envelopes are `(h/2)` times a Riemann sum of `f′` over `[0, nh]`, so
-    both converge to `(h/2)·(f(nh) − f(0))` — the first Euler–Maclaurin term. -/
-theorem grid_defect_bracket {f f' : ℝ → ℝ} {h : ℝ} (hh : 0 < h) {n : ℕ}
-    (hderiv : ∀ x ∈ Set.Icc (0 : ℝ) ((n : ℝ) * h), HasDerivAt f (f' x) x)
-    (hanti : AntitoneOn f' (Set.Icc (0 : ℝ) ((n : ℝ) * h))) :
-    h ^ 2 / 2 * (∑ i ∈ Finset.range n, f' (((i : ℝ) + 1) * h))
-        ≤ ∑ i ∈ Finset.range n,
-            ∫ u in ((i : ℝ) * h)..(((i : ℝ) + 1) * h),
-              (f (((i : ℝ) + 1) * h) - f u)
-      ∧ (∑ i ∈ Finset.range n,
-            ∫ u in ((i : ℝ) * h)..(((i : ℝ) + 1) * h),
-              (f (((i : ℝ) + 1) * h) - f u))
-        ≤ h ^ 2 / 2 * (∑ i ∈ Finset.range n, f' ((i : ℝ) * h)) := by
-  have hcell : ∀ i ∈ Finset.range n,
-      h ^ 2 / 2 * f' (((i : ℝ) + 1) * h)
-          ≤ (∫ u in ((i : ℝ) * h)..(((i : ℝ) + 1) * h),
-              (f (((i : ℝ) + 1) * h) - f u))
-        ∧ (∫ u in ((i : ℝ) * h)..(((i : ℝ) + 1) * h),
-              (f (((i : ℝ) + 1) * h) - f u))
-          ≤ h ^ 2 / 2 * f' ((i : ℝ) * h) := by
-    intro i hi
-    have hi' := Finset.mem_range.mp hi
-    have hsub : Set.Icc ((i : ℝ) * h) ((i : ℝ) * h + h)
-        ⊆ Set.Icc (0 : ℝ) ((n : ℝ) * h) := by
-      refine Set.Icc_subset_Icc (by positivity) ?_
-      have hin : ((i : ℝ) + 1) ≤ (n : ℝ) := by exact_mod_cast hi'
-      nlinarith
-    have heq : (i : ℝ) * h + h = ((i : ℝ) + 1) * h := by ring
-    have hres := cell_defect_bracket (f := f) (f' := f') (a := (i : ℝ) * h) hh
-      (fun x hx => hderiv x (hsub hx)) (hanti.mono hsub)
-    rw [heq] at hres
-    exact hres
-  constructor
-  · rw [Finset.mul_sum]
-    exact Finset.sum_le_sum fun i hi => (hcell i hi).1
-  · rw [Finset.mul_sum]
-    exact Finset.sum_le_sum fun i hi => (hcell i hi).2
-
-/-- **Midpoint refinement of the per-cell Euler–Maclaurin bracket (`qou-shrp`):**
-The trapezoidal average `(h²/4)·(f'(a) + f'(a + h))` of the two endpoint envelopes
-approximates the cell defect within half the bracket width `(h²/4)·(f'(a) - f'(a + h))`. -/
-theorem cell_defect_sub_midpoint_le {f f' : ℝ → ℝ} {a h : ℝ} (hh : 0 < h)
-    (hderiv : ∀ x ∈ Set.Icc a (a + h), HasDerivAt f (f' x) x)
-    (hanti : AntitoneOn f' (Set.Icc a (a + h))) :
-    |(∫ u in a..(a + h), (f (a + h) - f u)) - h ^ 2 / 4 * (f' a + f' (a + h))|
-      ≤ h ^ 2 / 4 * (f' a - f' (a + h)) := by
-  have hbr := cell_defect_bracket hh hderiv hanti
-  rw [abs_sub_le_iff]
-  constructor <;> linarith [hbr.1, hbr.2]
 
 end QOU.Knot

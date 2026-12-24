@@ -59,9 +59,9 @@ that is what is proved.
 
 ## Base ring (§7c)
 
-§1, §4 are over a commutative ring, then a field where division appears; §2
-needs an ordered field for `0 < h`; §3, §5 are over a commutative ring.  No
-archimedean content beyond the order.
+Everything is over a commutative ring, with `1/h` read as `Ring.inverse h` (which
+is `h⁻¹` over a field); the cone-exit inequality of §2 needs an order
+for `0 < h`, and the averaged letters are stated with `1/2` and `1/4` cleared.  No archimedean content beyond the order.
 -/
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -94,24 +94,26 @@ theorem crossing_expand (a b h s : R) :
 
 end Ring
 
-section Field
-variable {K : Type*} [Field K]
+section Coords
+variable {K : Type*} [CommRing K]
 
-/-- The change of coordinates: `c₁ + c_σ·s` written over the two crossings. -/
-def toCrossingCoords (h c₁ cσ : K) : K × K := (cσ + c₁ / h, -(c₁ / h))
+/-- The change of coordinates: `c₁ + c_σ·s` written over the two crossings
+(`c₁/h` is `c₁ * Ring.inverse h`). -/
+noncomputable def toCrossingCoords (h c₁ cσ : K) : K × K :=
+  (cσ + c₁ * Ring.inverse h, -(c₁ * Ring.inverse h))
 
 /-- **The coordinate change is correct.**  With `a, b` as above,
 `a·s + b·s⁻¹ = c₁ + c_σ·s`. -/
-theorem toCrossingCoords_spec {h : K} (hh : h ≠ 0) (c₁ cσ s : K) :
+theorem toCrossingCoords_spec {h : K} (hh : IsUnit h) (c₁ cσ s : K) :
     (toCrossingCoords h c₁ cσ).1 * s + (toCrossingCoords h c₁ cσ).2 * opp h s
       = c₁ + cσ * s := by
+  have hh' := Ring.mul_inverse_cancel h hh
   unfold toCrossingCoords opp
-  field_simp
-  ring
+  linear_combination c₁ * hh'
 
 /-- The `s⁻¹` coordinate is `-c₁/h`; it depends only on the constant term. -/
 theorem crossingCoord_snd (h c₁ cσ : K) :
-    (toCrossingCoords h c₁ cσ).2 = -(c₁ / h) := rfl
+    (toCrossingCoords h c₁ cσ).2 = -(c₁ * Ring.inverse h) := rfl
 
 /-! ## 2. Powers of a crossing leave the cone
 
@@ -158,14 +160,14 @@ theorem pow_coords_spec {h s : K} (hs : IsCrossing h s) :
 
     **Hypothesis dropped and section moved, 2026-09-05.** This was stated in
     `section Ordered` as `{h : K} (hh : 0 < h)`, and `hh` was never used: the
-    proof is `rfl`, because `toCrossingCoords h c₁ cσ` is *defined* as
-    `(cσ + c₁/h, -(c₁/h))`, so the second component at `c₁ = 1` is `-(1/h)`
-    syntactically, for every `h` — including `h = 0`, where both sides are
-    Lean's junk `-(1/0)`. Carrying `0 < h` made the theorem strictly weaker
+    proof is a one-line unfolding, because `toCrossingCoords h c₁ cσ` is *defined*
+    as `(cσ + c₁/h, -(c₁/h))`, so the second component at `c₁ = 1` is `-(1/h)`
+    for every `h` — including a non-unit `h`, where both sides are
+    `Ring.inverse`'s junk value `0`. Carrying `0 < h` made the theorem strictly weaker
     than what was proved and made it look as though positivity were doing work
     somewhere. It also forced the whole statement into the ordered section,
     requiring `[LinearOrder K] [IsStrictOrderedRing K]` for an identity that
-    needs only `[Field K]` — the §7c defect of inheriting archimedean structure
+    needs no order at all — the §7c defect of inheriting archimedean structure
     a statement does not use.
 
     Contrast `crossingCoord_snd_neg_of_two_le` immediately below in `Ordered`,
@@ -177,12 +179,13 @@ theorem pow_coords_spec {h s : K} (hs : IsCrossing h s) :
     191). No consumers: the declaration is referenced nowhere else in the
     corpus, so widening it breaks nothing. -/
 theorem sq_crossingCoord_snd {h : K} :
-    (toCrossingCoords h (1 : K) h).2 = -(1 / h) := rfl
+    (toCrossingCoords h (1 : K) h).2 = -Ring.inverse h := by
+  simp [toCrossingCoords]
 
-end Field
+end Coords
 
 section Ordered
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The constant coordinate of `s^{k+2}` is strictly positive when `h > 0`.
 Proved together with the next index so the two-step recursion closes. -/
@@ -202,15 +205,15 @@ theorem pow_coords_fst_pos {h : K} (hh : 0 < h) :
       rw [this]
       exact add_pos (mul_pos hh ih.2) ih.1
 
-/-- **Composing crossings leaves the cone.**  For `k ≥ 2` and `h > 0`, the
+/-- **Composing crossings leaves the cone.**  For `k ≥ 2` and a unit `h > 0`, the
 `s⁻¹` coordinate of `s^k` is strictly negative, so `s^k` is not a nonnegative
 combination of the two crossings. -/
-theorem crossingCoord_snd_neg_of_two_le {h : K} (hh : 0 < h) (k : ℕ) :
+theorem crossingCoord_snd_neg_of_two_le {h : K} (hu : IsUnit h) (hh : 0 < h) (k : ℕ) :
     (toCrossingCoords h (pow_coords h (k + 2)).1 (pow_coords h (k + 2)).2).2 < 0 := by
+  have hi : 0 < Ring.inverse h :=
+    (pos_iff_pos_of_mul_pos (by rw [Ring.mul_inverse_cancel h hu]; exact one_pos)).1 hh
   rw [crossingCoord_snd]
-  have := (pow_coords_fst_pos hh k).1
-  have : 0 < (pow_coords h (k + 2)).1 / h := div_pos this hh
-  linarith
+  exact neg_neg_of_pos (mul_pos (pow_coords_fst_pos hh k).1 hi)
 
 end Ordered
 
@@ -245,31 +248,23 @@ end Trace
 /-! ## 4. Every atom letter is a convex combination of the two crossings -/
 
 section Letters
--- `CharZero` is LOAD-BEARING, not decoration: the residual goal without it is
--- `2⁻¹ * 2 = 1`, which fails in characteristic 2, where `1/2` names nothing and
--- "convex combination" has no content. An earlier draft dropped the `2 ≠ 0`
--- hypotheses as unnecessary and Lean rejected it.
-variable {K : Type*} [Field K] [CharZero K]
+-- The coefficients `1/2` and `1/4` are cleared: over a commutative ring in which `2` is a unit these are the stated
+-- convex combinations.
+variable {R : Type*} [CommRing R]
 
-/-- The averaged crossing is the midpoint of the two crossings. -/
-theorem averaged_letter (h s : K) :
-    s - h / 2 = (1 / 2) * s + (1 / 2) * opp h s := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
-  unfold opp; field_simp; ring
+/-- The averaged crossing `s - h/2` is the midpoint of the two crossings: `2s - h = s + s⁻¹`. -/
+theorem averaged_letter (h s : R) : 2 * s - h = s + opp h s := by
+  unfold opp; ring
 
-/-- The colour-weighted letter `σ - h(1/2 - δ/4)` in two-crossing coordinates. -/
-theorem weighted_letter (h s d : K) :
-    s - h * (1 / 2 - d / 4)
-      = (1 / 2 + d / 4) * s + (1 / 2 - d / 4) * opp h s := by
-  have h4 : (4 : K) ≠ 0 := by norm_num
-  unfold opp; field_simp; ring
+/-- The colour-weighted letter `σ - h(1/2 - δ/4)` in two-crossing coordinates, multiplied by `4`: the weights
+`1/2 ± δ/4` become `2 ± δ`. -/
+theorem weighted_letter (h s d : R) :
+    4 * s - h * (2 - d) = (2 + d) * s + (2 - d) * opp h s := by
+  unfold opp; ring
 
-/-- Its weights sum to one — the letter is an affine combination, and a convex
+/-- Its weights sum to `1`, that is `(2 + δ) + (2 - δ) = 4` — the letter is an affine combination, and a convex
 one exactly when both weights are nonnegative. -/
-theorem weighted_letter_weights_sum (d : K) :
-    (1 / 2 + d / 4) + (1 / 2 - d / 4) = 1 := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
-  field_simp
+theorem weighted_letter_weights_sum (d : R) : (2 + d) + (2 - d) = 4 := by
   ring
 
 end Letters

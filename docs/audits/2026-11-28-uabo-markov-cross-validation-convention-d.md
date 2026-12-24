@@ -59,7 +59,7 @@ $$z_D = \frac{q_0^3}{q_0^2 + 1} = 0.61268803714646525159582986394589924802630839
 | $\mathrm{T}$ ($A=3$) | `+10409.17960522696` | `-28412.51843184432` | `+18003.36797065972` | `0.029144042360972` |
 | ${}^3\mathrm{He}$ ($A=3$) | `+230331.3304507818` | `-69778.77602829280` | `-160552.4958262353` | `0.058596253654436` |
 
-> **Structural observation:** Under Convention D, the neutron denominator $D_{\mathfrak{n}}(u) = 4u^{18}$ carries **zero** cyclotomic root-of-unity poles ($\mathrm{PP}_{\mathrm{cyclotomic}} \equiv 0$), whereas the proton denominator $D_{\mathfrak{p}}(u) = 4u^{18}(u^4 + 1)^2$ carries a double pole at $q = -1$ ($u^4 + 1 = 0$) contributing $\mathrm{PP}_{\mathrm{cyclotomic}}(u_0) = -0.749652466378577\ldots$, cancelling against $E_{\mathrm{entire}}(u_0) + \mathrm{PP}_{u=0}(u_0) = +1.378980868581499\ldots$ to 105 digits.
+> **Structural observation:** Under Convention D, the neutron denominator $D_{\mathfrak{n}}(u) = 4u^{18}$ carries **zero** cyclotomic root-of-unity poles ($\mathrm{PP}_{\mathrm{cyclotomic}} \equiv 0$), whereas the proton denominator $D_{\mathfrak{p}}(u) = 4u^{18}(u^4 + 1)^2$ carries double poles at $q = u^2 = \pm i$ ($u^4 + 1 = 0$) contributing $\mathrm{PP}_{\mathrm{cyclotomic}}(u_0) = -0.749652466378577\ldots$, cancelling against $E_{\mathrm{entire}}(u_0) + \mathrm{PP}_{u=0}(u_0) = +1.378980868581499\ldots$ to 105 digits.
 
 ---
 

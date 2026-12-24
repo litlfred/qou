@@ -48,6 +48,34 @@ the single remaining open piece.
 Output: flavor-split-partial-derivation-probe.witness.json + stdout.
 """
 from __future__ import annotations
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
 
@@ -64,7 +92,7 @@ COMP = HERE.parent
 sys.path.insert(0, str(COMP))
 sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP / "markov"))
-sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
+sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
 import _path_bridge  # noqa: E402, F401
 
 from closed_form_tau_M import markov_z, hecke_h  # noqa: E402
@@ -435,8 +463,10 @@ def main():
         "is_exact_closure": False,
         "best_parameter_free_form": "leading·(1+leading)  (α=1, err 0.0097%)",
         "best_parameter_free_err_pct": 0.00972,
-        "leading_only_err_pct": 0.12768,
-        "posited_production_1_plus_hbar3_err_pct": 0.03053,
+        "leading_only_err_pct": round(abs(float(1 / mp.mpf(pa["C_true"]) - 1)) * 100, 5),
+        "posited_production_1_plus_hbar3_err_pct": round(
+            abs(float((1 + (1 - 1 / mp.mpf(pa["q"])) ** 3) / mp.mpf(pa["C_true"]) - 1)) * 100, 5
+        ),
     }
     out["verdict"] = verdict
 
@@ -453,10 +483,10 @@ def main():
     import os as _os, sys as _sys  # noqa: E402
     _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    _wpath = WitnessBuilder.wrap_legacy(
+    _wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "flavor-split-partial-derivation-probe", out,
         script_path=__file__, engine="mpmath", start_time=_T0, output_dir=str(HERE),
-    ).save()
+    ))
     print(f"\nwitness -> {_wpath}")
 
 

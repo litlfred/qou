@@ -378,7 +378,7 @@ noncomputable def pnCrossingProduct (q : ℝ) (crossings : List PNCrossing) : �
 
 /-- **Empirical multiplicative crossing rule (conjecture).**
 
-    For nuclear knots (`D`, `T`, `³He`, `⁴He`), paper assigns
+    For nuclear words (`D`, `T`, `³He`, `⁴He`), paper assigns
 
       `a_K = Π_{c ∈ pn-crossings(β)} (1 + sign(c)·h)`.
 

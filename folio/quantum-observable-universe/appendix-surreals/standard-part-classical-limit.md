@@ -22,7 +22,7 @@ a specific infinitesimal-shifted surreal and take the standard-part.
 Unlike the topological limit, this construction makes sense in pure
 algebra.
 
-## Significance for QOU
+**Significance for QOU**
 
 The main paper's mass formula outputs live in $\mathbb{Q}(q)$ with
 $q = q_0 \in \mathbb{R}$ as the aether value. Under a surreal lift,

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-converse",
+    "path": "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-converse"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3e86c1de5634",
+          "ts": "1f5d330bb038"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:57.861177Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "conj:buchberger-converse: kind conjecture, tracking qou-bk8c (exists on cat/cat-harness/beans), cites leitnerpawloski2004; statement is exactly the converse half of the source's Theorem 8 as printed at a105485cf77 buchberger.md. No Lean claimed."
+      }
+    ]
+  }
+}

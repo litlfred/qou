@@ -21,10 +21,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 for p in ("computations/substrate", "computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
-mp.mp.dps = 30
-q0 = mp.mpf(Q_50_DIGIT_STR)
+set_compute_dps(max(30, mp.mp.dps))
+q0 = Q_MP
 checks = []
 
 

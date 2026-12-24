@@ -45,6 +45,13 @@ v9 certificate field `tr_markov_d`.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import sys
@@ -349,10 +356,9 @@ def main():
             print(r["isotope"], r["tr_markov_d"][:40])
         print(f"elapsed {time.time() - t0:.1f}s")
         if args.out:
-            json.dump({"q0": Q0_STR, "q0Anchor": "proton", "q0Value": Q0_STR,
+            atomic_write_json(args.out, {"q0": Q0_STR, "q0Anchor": "proton", "q0Value": Q0_STR,
                        "z": "q^3/(q^2+1)", "dps": args.dps,
-                       "self_check_worst_residual": mp.nstr(worst, 5), "rows": rows},
-                      open(args.out, "w"), indent=1)
+                       "self_check_worst_residual": mp.nstr(worst, 5), "rows": rows}, indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

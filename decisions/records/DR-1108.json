@@ -1,15 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
   "id": "DR-1108",
-  "status": "raised",
+  "status": "closed",
   "kind": "named-choice",
   "milestone": "qou-nt00",
-  "title": "N24: The tower term is attractive: in the colour–fidelity chart the vacuum is the maximum of the tower term, $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1)) \\le 0$, and a word whose chart…",
+  "title": "N24: Merged into N18: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose colour–fidelity chart differs from the…",
   "decides": "Can named choice N24 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N24: The tower term is attractive: in the colour–fidelity chart the vacuum is the maximum of the tower term, $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1)) \\le 0$, and a word whose chart differs from the vacuum's lies strictly below it. This is one sign bit. The subtraction of $f(1)$ follows from N18 because the unknot is the unit of $\\sqcup$, and no positive rescaling of the energy unit carries one sign to the other. The opposite sign flips every binding; it is the single sign premise behind the stretch criterion (assumed principles, item 9).",
+  "statement": "N24: Merged into N18: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose colour–fidelity chart differs from the vacuum satisfies $\\sum_k w_k(f(x_k) - f(1)) < 0$, so non-negative mass-excitation passivity above the unknot vacuum ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) holds if and only if $\\lambda > 0$.",
   "topics": [
     "named-choices",
-    "mass-tower"
+    "retired"
   ],
   "participants": [
     {
@@ -28,8 +28,12 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L13",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L13"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L37",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L37"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-1153"
     }
   ],
   "history": [
@@ -39,32 +43,39 @@
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from the N-table register, row 9"
+    },
+    {
+      "at": "2026-12-17",
+      "transition": "close",
+      "by": "agent:w4-named-choices",
+      "task": "Process_DecisionLog#Task_Close",
+      "note": "Closed (merged) under DR-1153 (issue #15349)."
     }
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 8,
+    "order": 32,
     "groupCell": "",
-    "group": "Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable)",
+    "group": "Retired",
     "idCell": ":defterm[N24]{#named-choice-n24}",
-    "statementCell": "The tower term is attractive: in the [colour–fidelity chart](#def:mass-tower-colour-fidelity) the vacuum is the maximum of the tower term, $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1)) \\le 0$, and a word whose chart differs from the vacuum's lies strictly below it. This is one sign bit. The subtraction of $f(1)$ follows from :refterm[N18]{#named-choice-n18} because the unknot is the unit of $\\sqcup$, and no positive rescaling of the energy unit carries one sign to the other. The opposite sign flips every binding; it is the single sign premise behind the stretch criterion ([assumed principles](#rem:mtower-assumed-principles), item 9).",
+    "statementCell": "Merged into :refterm[N18]{#named-choice-n18}: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose [colour–fidelity chart](#def:mass-tower-colour-fidelity) differs from the vacuum satisfies $\\sum_k w_k(f(x_k) - f(1)) < 0$, so non-negative mass-excitation passivity above the unknot vacuum ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) holds if and only if $\\lambda > 0$.",
     "restsOnCell": ":refterm[N18]{#named-choice-n18}",
     "ids": [
       "N24"
     ],
-    "counted": true,
-    "epic": "qou-nt06",
-    "blockedBy": [
-      "qou-nq18"
-    ]
+    "counted": false,
+    "epic": "qou-nt00"
   },
+  "outcome": "merged",
+  "authority": "delegated",
+  "decidedAt": "2026-12-17",
   "context": "Rests on or refers to N18.",
   "workItem": "qou-nq24",
-  "summary": "N24: The tower term is attractive: in the colour–fidelity chart the vacuum is the maximum of the tower term, $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1)) \\le 0$, and a word whose chart…",
-  "createdAt": "2026-12-11",
+  "summary": "N24: Merged into N18: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose colour–fidelity chart differs from the…",
+  "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L13",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L37",
   "tags": {
     "roles": [
       "adjudicator",

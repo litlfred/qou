@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-chiral-root-of-vacuum-loop",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-chiral-root-of-vacuum-loop",
+  "kind": "remark",
+  "title": "The parameter q as a chiral root of the vacuum loop",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/prop-loop-parameter-lift",
+    "papers/quantum-observable-universe/blocks/cor-closed-diagram-frame-coinvariant",
+    "papers/quantum-observable-universe/blocks/rem-frame-vs-framing"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-loop-parameter-lift",
+  "cites": [
+    "references/kassel1995",
+    "references/turaev1994"
+  ],
+  "tags": [
+    "vacuum-ring",
+    "aether-parameter",
+    "chirality",
+    "mirror",
+    "frame-coaction"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2ChiralLoopRoot.root_inv_root",
+  "text": "q-chiral-root-of-vacuum-loop.md",
+  "provenance": "authored"
+}

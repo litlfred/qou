@@ -43,9 +43,9 @@ def build(primal, swapA, swapB):
         if swapA: tA = 1 / tA
         if swapB: tB = 1 / tB
         if not primal: tA, tB = 1 / tA, 1 / tB
-        for quad, c in (((("u", k - 1), ("u", k), ("m", k), ("m", k - 1)), tA),
-                        ((("m", k - 1), ("m", k), ("d", k), ("d", k - 1)), tB)):
-            a, b, cc, d = quad
+        for rhombus, c in (((("u", k - 1), ("u", k), ("m", k), ("m", k - 1)), tA),
+                           ((("m", k - 1), ("m", k), ("d", k), ("d", k - 1)), tB)):
+            a, b, cc, d = rhombus
             for x, y in ((a, cc), (b, d)):          # the two diagonals
                 if col[x] == want and col[y] == want:
                     edges.append((x, y, c))
@@ -82,30 +82,30 @@ def targets(n):
 
 
 def main():
-    mp.mp.dps = 40
-    print(f"q0 = {mp.nstr(q0, 25)}  dps = {mp.mp.dps}  N = {N} rungs")
-    best = None
-    for primal, sA, sB in product((True, False), (False, True), (False, True)):
-        L, verts, idx = build(primal, sA, sB)
-        for row in ("u", "m", "d"):
-            keep = [idx[v] for v in verts if v[0] == row]
-            if len(keep) < 3:
-                continue
-            Rm = kron(L, keep)
-            n = Rm.rows
-            for tn, Tm in targets(n).items():
-                lam = Tm[0, 1] / Rm[0, 1] if Rm[0, 1] != 0 else mp.mpf(0)
-                if lam == 0:
+    with mp.workdps(40):
+        print(f"q0 = {mp.nstr(q0, 25)}  dps = {mp.mp.dps}  N = {N} rungs")
+        best = None
+        for primal, sA, sB in product((True, False), (False, True), (False, True)):
+            L, verts, idx = build(primal, sA, sB)
+            for row in ("u", "m", "d"):
+                keep = [idx[v] for v in verts if v[0] == row]
+                if len(keep) < 3:
                     continue
-                res = max(abs(lam * Rm[i, j] - Tm[i, j]) for i in range(n) for j in range(n))
-                # also compare couplings only (shunts free)
-                resc = max(abs(lam * Rm[i, i + 1] - Tm[i, i + 1]) for i in range(n - 1))
-                tag = f"{'primal' if primal else 'dual'} A{'cot' if sA else 'tan'} B{'tan' if sB else 'cot'} row {row} -> {tn}"
-                if best is None or res < best[0]:
-                    best = (res, resc, tag, n)
-                print(f"  {tag:<40} n = {n:2d}: max |lam R - T| = {mp.nstr(res, 6)};  couplings only = {mp.nstr(resc, 6)}")
-    print(f"BEST: {best[2]} (n = {best[3]}): full residual {mp.nstr(best[0], 6)}, couplings-only {mp.nstr(best[1], 6)}"
-          f" -> {'EXACT' if best[0] < mp.mpf(10) ** -30 else 'REFUTED-(a)'}")
+                Rm = kron(L, keep)
+                n = Rm.rows
+                for tn, Tm in targets(n).items():
+                    lam = Tm[0, 1] / Rm[0, 1] if Rm[0, 1] != 0 else mp.mpf(0)
+                    if lam == 0:
+                        continue
+                    res = max(abs(lam * Rm[i, j] - Tm[i, j]) for i in range(n) for j in range(n))
+                    # also compare couplings only (shunts free)
+                    resc = max(abs(lam * Rm[i, i + 1] - Tm[i, i + 1]) for i in range(n - 1))
+                    tag = f"{'primal' if primal else 'dual'} A{'cot' if sA else 'tan'} B{'tan' if sB else 'cot'} row {row} -> {tn}"
+                    if best is None or res < best[0]:
+                        best = (res, resc, tag, n)
+                    print(f"  {tag:<40} n = {n:2d}: max |lam R - T| = {mp.nstr(res, 6)};  couplings only = {mp.nstr(resc, 6)}")
+        print(f"BEST: {best[2]} (n = {best[3]}): full residual {mp.nstr(best[0], 6)}, couplings-only {mp.nstr(best[1], 6)}"
+              f" -> {'EXACT' if best[0] < mp.mpf(10) ** -30 else 'REFUTED-(a)'}")
 
 
 if __name__ == "__main__":

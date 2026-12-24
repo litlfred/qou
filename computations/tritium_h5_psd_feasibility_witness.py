@@ -64,15 +64,17 @@ from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 REPO_ROOT = HERE.parent.parent
 BINARY = REPO_ROOT / "tools" / "hecke-engine" / "target" / "release" / "dump-block-matrices"
 
+from decimal import Decimal  # noqa: E402
+
 # Parsed PSD report (from the Rust binary; captured for the witness)
 PSD_REPORT = {
-    "[5]": (1, 0.658782, True),
-    "[4, 1]": (4, -1.032134, False),
-    "[3, 2]": (5, -0.832220, False),
-    "[3, 1, 1]": (6, -1.185992, False),
-    "[2, 2, 1]": (5, -1.359547, False),
-    "[2, 1, 1, 1]": (4, -1.324388, False),
-    "[1, 1, 1, 1, 1]": (1, 1.517953, True),
+    "[5]": (1, Decimal("0.658782"), True),
+    "[4, 1]": (4, Decimal("-1.032134"), False),
+    "[3, 2]": (5, Decimal("-0.832220"), False),
+    "[3, 1, 1]": (6, Decimal("-1.185992"), False),
+    "[2, 2, 1]": (5, Decimal("-1.359547"), False),
+    "[2, 1, 1, 1]": (4, Decimal("-1.324388"), False),
+    "[1, 1, 1, 1, 1]": (1, Decimal("1.517953"), True),
 }
 
 

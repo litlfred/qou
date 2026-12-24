@@ -12,7 +12,7 @@
   ],
   "label": "rem:borel-partial-resolution-depth-rows",
   "kind": "remark",
-  "title": "What Borel's dimensions give at the depth-2 and depth-3 rows",
+  "title": "Borel's dimensions at the depth-2 and depth-3 rows",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution",
     "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin"

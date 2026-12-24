@@ -35,7 +35,35 @@ as EXPLORATORY scaffolding until R5-full lands.
 """
 from __future__ import annotations
 
+
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import argparse
 import json
 import sys
@@ -131,14 +159,7 @@ KNOT_VOL = {
 # `workdps(>= 50)`, and the old `float(...)` threw that away at the first
 # opportunity -- which is what put a binary64 `B_AME_MeV` into this producer's
 # witness and, from there, into every consumer that lifts it with `mp.mpf`.
-_AME_NUCLIDES = [
-    ("2H",     1,  1), ("3H",     1,  2), ("3He",    2,  1),
-    ("4He",    2,  2), ("6Li",    3,  3), ("7Li",    3,  4),
-    ("8Be",    4,  4), ("9Be",    4,  5), ("11B",    5,  6),
-    ("12C",    6,  6), ("14N",    7,  7), ("16O",    8,  8),
-    ("19F",    9, 10), ("20Ne",  10, 10), ("24Mg",  12, 12),
-    ("40Ca",  20, 20),
-]
+_AME_NUCLIDES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "8Be", "9Be", "11B", "12C", "14N", "16O", "19F", "20Ne", "24Mg", "40Ca")]
 AME_TABLE = [(sym, Z, N, ame_binding_mev(Z, Z + N)) for sym, Z, N in _AME_NUCLIDES]
 
 # Atom → (knot, nu_sdp, source-label) hypothesis table.
@@ -521,7 +542,7 @@ def main() -> int:
         .add_data("mean_abs_pct", mean_pct)
         .add_data("mean_abs_ppb", mean_ppb)
     )
-    out = builder.save()
+    out = _save_silent_witness(builder)
     print(f"\n  Witness: {out}")
     return 0
 

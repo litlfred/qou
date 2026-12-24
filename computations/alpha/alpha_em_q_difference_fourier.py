@@ -64,6 +64,14 @@ from __future__ import annotations
 # working from the cluster subdirectory. The bridge module
 # also puts every other cluster subdir on sys.path so cross-
 # cluster bare-name imports resolve. Idempotent.
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -201,18 +209,25 @@ def main() -> int:
     # to this archimedean step, NOT to the fibre-level spectrum above.
     q0 = Q_MP          # real archimedean substrate value
     h0 = q0 - 1 / q0
-    al_cod = mpf("1") / mpf("137.035999084")   # real observable α
+    al_cod = mpf("1") / _ALPHA_EM_INV   # real observable α
     H_exact = (q0 + 1 / q0) * (1 - h0 ** 2 * al_cod)
-    H_trunc = mpf(0)
+    H_jet8 = mpf(0)
     for n in [0, 2, 4, 6, 8]:
         c = ck[n].subs(alpha, sp.nsimplify(al_cod, rational=True))
         c_num = mpf(int(c.p)) / mpf(int(c.q)) if c.is_Rational else mpf(str(c))
-        H_trunc += c_num * h0 ** n
-    trunc_err = abs(H_exact - H_trunc) / abs(H_exact)
-    print(f"  q₀ TRUNCATION (k≤8): exact H = {mp.nstr(H_exact,16)}, "
-          f"trunc = {mp.nstr(H_trunc,16)}")
-    print(f"    relative truncation error = {mp.nstr(trunc_err,4)} "
-          f"(each rung buys ~{float(-mp.log10(h0**2)):.1f} digits)")
+        H_jet8 += c_num * h0 ** n
+    # Proved alternating binomial remainder bound for sqrt(4+h^2)*(1 - h^2*alpha) at |h0| < 2:
+    # the m>=5 terms of 2*sum binom(1/2,m)(h0^2/4)^m alternate with strictly decreasing magnitude,
+    # so |R_8| <= (7/128)*(h0^2/4)^5 + al_cod*(5/64)*(h0^2/4)^4*h0^2 (qou-sdx9).
+    h_ratio = (h0 * h0) / 4
+    jet8_tail_bound = (mpf(7) / 128) * (h_ratio ** 5) + al_cod * (mpf(5) / 64) * (h_ratio ** 4) * (h0 * h0)
+    assert abs(H_exact - H_jet8) <= jet8_tail_bound
+    jet8_rel_err = abs(H_exact - H_jet8) / abs(H_exact)
+    print(f"  q₀ JET (k≤8): exact H = {mp.nstr(H_exact,16)}, "
+          f"jet8 = {mp.nstr(H_jet8,16)}")
+    print(f"    relative jet-8 error = {mp.nstr(jet8_rel_err,4)} "
+          f"(certified tail ≤ {mp.nstr(jet8_tail_bound / abs(H_exact), 4)}; "
+          f"each rung buys ~{float(-mp.log10(h0**2)):.1f} digits)")
     print()
 
     print("=" * 78)
@@ -267,8 +282,8 @@ def main() -> int:
         f"c_{n}": str(ck[n]) for n in [0, 2, 4, 6, 8]})
     builder.add_data("q0_truncation", {
         "exact": mp.nstr(H_exact, 20),
-        "truncated_k8": mp.nstr(H_trunc, 20),
-        "relative_error": mp.nstr(trunc_err, 8),
+        "truncated_k8": mp.nstr(H_jet8, 20),
+        "relative_error": mp.nstr(jet8_rel_err, 8),
     })
     builder.add_data("interpretation", {
         "alpha_em_is_clean_bar_even_case": True,
@@ -296,7 +311,10 @@ def main() -> int:
         source=("H(ζ_4) = H(q=i) = 0 exactly — α_EM's modular node, the "
                 "dual of Q_β's ζ_4 pole (PR #1622)."),
     )
-    builder.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    builder.save(_Q0_STAMP)
     print("\n  Witness: alpha-em-q-difference-fourier.witness.json")
     return 0
 

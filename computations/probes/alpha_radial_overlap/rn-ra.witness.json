@@ -32,5 +32,7 @@
    "N1_within_0p25dex": true,
    "N2_closer_than_qs": false
   }
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

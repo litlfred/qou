@@ -55,7 +55,6 @@ namespace QOU.Machinery.CoxeterParabolic
 
 open CoxeterSystem List Complex
 open QOU.Machinery.HeckeGeneral
-open scoped Classical
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 
@@ -207,16 +206,27 @@ theorem tauAssignment_swap_no_target_transition {i j : B}
     intro h
     have h' : (σW i * σW j) * σW i = 1 * σW i := by rw [one_mul]; exact h
     exact hij1 (mul_right_cancel h')
-  -- the kernel witness state
-  set w : W → ℂ := fun x => if x = 1 then -I else if x = σW i then 1 else 0
+  -- the kernel witness state (detecting `1` and `σW i` via Coxeter length `0`)
+  have hlen0_eq : ∀ y : W, cs.length y = 0 → y = 1 := fun y hy => by
+    rcases cs.exists_reduced_word y with ⟨ω, hlen, rfl⟩
+    rw [List.eq_nil_of_length_eq_zero (hlen.trans hy), wordProd_nil]
+  set w : W → ℂ := fun x =>
+    if cs.length x = 0 then -I else if cs.length (x * σW i) = 0 then 1 else 0
     with hwdef
   have hw1 : w 1 = -I := by
-    simp [hwdef]
+    simp [hwdef, cs.length_one]
   have hwσi : w (σW i) = 1 := by
-    simp [hwdef, hi1]
+    have h1 : cs.length (σW i) ≠ 0 := by rw [cs.length_simple]; exact Nat.one_ne_zero
+    have h0 : cs.length (σW i * σW i) = 0 := by
+      rw [cs.simple_mul_simple_self, cs.length_one]
+    simp [hwdef, h1, h0]
   have hwx0 : ∀ x : W, x ≠ 1 → x ≠ σW i → w x = 0 := by
     intro x hx1 hx2
-    simp [hwdef, hx1, hx2]
+    have h1 : cs.length x ≠ 0 := fun h0 => hx1 (hlen0_eq x h0)
+    have h2 : cs.length (x * σW i) ≠ 0 := fun h0 => hx2 (by
+      have heq := congrArg (· * σW i) (hlen0_eq (x * σW i) h0)
+      simpa [mul_assoc, cs.simple_mul_simple_self] using heq)
+    simp [hwdef, h1, h2]
   -- the witness is killed by the (i,j)-assignment …
   have hzero : (tauAssignmentAtRank cs i j hm hne).toFun w
       = (tauAssignmentAtRank cs i j hm hne).toFun (fun _ => 0) := by

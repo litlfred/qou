@@ -1,5 +1,5 @@
 ---
-description: "Proof-QA integration watcher — watches origin/main + open active PRs + newly-opened PRs for narrative-proof (`.md`) or Lean-proof (`.lean`) changes, runs the proof QA skill suite on every detected..."
+description: "qou overlay of the folio-assistant-sci `proof-integration-watcher` skill: run the proof QA suite on every narrative-proof or Lean-proof change on main and on open pull requests. Holds only qou's ex..."
 argument-hint: "[what to run it on]"
 generated: cat-harness-tools/scripts/gen-skill-commands.ts
 ---

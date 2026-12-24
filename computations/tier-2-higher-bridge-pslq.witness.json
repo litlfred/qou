@@ -1,15 +1,36 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-05-09T00:36:06.999157+00:00",
-  "commitSha": "23fe9c9869ba1ac8198f0dc7d257cb5ca6876b35",
-  "assertions": [],
-  "allPassed": true,
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T06:44:02.443141+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "durationMs": 0,
   "computation": "tier-2-higher-bridge-pslq",
   "scriptFile": "tier_2_higher_bridge_pslq.py",
-  "scriptHash": "e4906f294ecf",
-  "scriptCommitSha": "23fe9c9869ba1ac8198f0dc7d257cb5ca6876b35",
+  "scriptHash": "27a3d49c8d6f",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "precisionMetadata": {
+    "compute_dps": 100,
+    "output_dps": 60,
+    "guard_digits": 40,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/tier_2_higher_bridge_pslq.py"
+    ],
+    "reproduce": "python3 -u computations/tier_2_higher_bridge_pslq.py"
+  },
   "description": "Tier-2 PSLQ extension over hyperbolic knots from SnapPy at high precision (≥60 dps). All basis values now come from SnapPy directly (replacing earlier hardcoded atlas constants which had ≤5 sig figs for K_11a259 / L_11a62 and contained transcription errors for several other knots). Tests whether 2/(3π) lies in the integer-multiple lattice of these BW values.",
   "contentBlock": "conj:bring-hyperbolic-knot-bloch-decomposition",
   "auditOnly": "docs/audits/2026-05-09-refocused-1ppb-workplan-v3.md",

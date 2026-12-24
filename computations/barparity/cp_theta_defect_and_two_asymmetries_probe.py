@@ -14,7 +14,7 @@ theta-FREE: the mirror inverts the MODULUS, not a phase, so
 TWO content blocks on `main` still derive CP violation FROM theta, and
 neither was corrected when that theorem landed (`7ecbd74fc6`):
 
-  1. observations/cosmological-chirality-flip.md
+  1. nuclear-interactions/cosmological-chirality-flip.md
      "This meets Sakharov's conditions: ... 2. Complex phase $\\theta$
       supplies CP violation."
   2. observations/cp-violation-evidence.md, lines 18-23 and 27

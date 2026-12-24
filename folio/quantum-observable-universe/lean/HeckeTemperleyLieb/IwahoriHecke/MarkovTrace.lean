@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.TypeA
 import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.LinearAlgebra.Quotient.Basic
 
 /-!
 # `QOU.IwahoriHecke.MarkovTrace` — Markov trace on Type-A Hecke (Sprint 4)
@@ -30,25 +31,19 @@ The trace exists and is unique up to overall normalisation
 graded-existence content, deferring the full uniqueness proof
 to Sprint 4 follow-up.
 
-## Conjecture closure: `conj:gs-graded-markov-trace-existence`
+## Conjecture carrier: `conj:gs-graded-markov-trace-existence`
 
-The Gröbner-Shirshov filtration $J^\bullet(q)$ on $H_n(R, q)$
-admits a graded sequence of trace functionals:
+Let `J^•(q)` be the Gröbner–Shirshov filtration of `H_n(R, q)` by two-sided
+ideals. At a level `ℓ` where `tr_M` vanishes on `J^{ℓ+1}`, the trace descends to
 
 $$
-\mathrm{tr}_{M, \ell} : J^\ell(q) / J^{\ell+1}(q) \longrightarrow R
+\mathrm{tr}_{M, \ell} : J^\ell(q) / J^{\ell+1}(q) \longrightarrow R.
 $$
 
-obtained as the descent of `tr_M` along the projection. **Existence
-at every filtration level** is the content of this conjecture.
-
-The categorical existence follows from the trace property
-(`tr_M` is invariant under multiplication by elements of $J^{\ell+1}$
-modulo $J^{\ell+1}$ itself, hence descends). For Sprint 4 we
-discharge the **abstract existence** as a Lean theorem; the
-concrete computation of each $tr_{M, \ell}$ requires the GS
-filtration machinery in `gb-residue-spectral-sum.lean` (which
-already encodes the trace as a class field per the .md status note).
+The condition is needed: `QOU.BraidKnot.graded_trace_descent` proves that a
+descended functional exists if and only if the trace vanishes on `J^{ℓ+1}`.
+`GradedMarkovTraceExistence` below states the conjecture under that condition.
+It is a class with no instance.
 
 Refs:
 - [jones1987] DOI 10.2307/2691504
@@ -78,76 +73,54 @@ noncomputable opaque markovTrace
     (R : Type v) [CommRing R] (q : R) (n : ℕ) :
     QOU.IwahoriHecke.TypeA.IwahoriHeckeOfSn R q n → R
 
-/-! ## Graded trace existence
+/-! ## Graded trace existence -/
 
-For the Gröbner-Shirshov filtration `J^\bullet(q)`, the descent of
-`markovTrace` to each associated-graded piece exists by the trace
-property + ideal invariance. We package this as a class for
-downstream §3b-cond consumption. -/
+/-- **The graded Markov trace, as a conjecture carrier**
+(`conj:gs-graded-markov-trace-existence`).
 
-/-- **The graded Markov trace, as a conjecture carrier.**
+The filtration `filt` is data: a decreasing chain of two-sided ideals starting at
+the whole algebra. At every level `l ≤ levelBound` where the Markov trace vanishes
+on `filt (l + 1)`, there is a linear functional on `filt l / filt (l + 1)` whose
+composite with the projection is the Markov trace, and it is cyclic. Nothing is
+asserted at the other levels, where no such functional exists
+(`QOU.BraidKnot.graded_trace_descent`).
 
-**Rebuilt 2026-08-30 — this class used to assert nothing.**  It read
-
-```
-class GradedMarkovTraceExistence (R) [CommRing R] (q : R) (n : ℕ) where
-  levelBound : ℕ
-  gradedTrace : Fin levelBound → R
-```
-
-with **no `Prop` field at all**: a pair of a natural number and a function into `R`.
-Any such pair inhabits it, and one did — a `default` instance
-`⟨1, fun _ => (0 : R)⟩`, its own comment calling the value a *"placeholder"*.  A
-`theorem graded_markov_trace_exists` then closed over `⟨inferInstance⟩` under the
-docstring *"Discharge of `conj:gs-graded-markov-trace-existence`"*.  What that theorem
-established is that a pair `(ℕ, Fin 1 → R)` exists.
-
-This is the `proof-no-empty-prop-carrier` / `proof-claims-unencoded` pattern of
-AGENTS.md §3b-tax, and the old docstring's *"the substantive existence claim is encoded
-structurally"* was the claim §3b-tax exists to catch.
-
-Two further defects the rebuild fixes:
-
-* **The field had the wrong type.**  The `.md` states `tr_{M,ℓ} : J^ℓ/J^{ℓ+1} → ℝ`, a
-  *functional* on each graded piece.  `Fin levelBound → R` is one **number** per level.
-* **`gradedTrace` was unrelated to `markovTrace`.**  Nothing tied the carrier to the
-  trace it is supposed to be the descent of.
-
-The fields below carry the conjecture's actual content: each level's functional is
-additive and cyclic (what makes it a *trace*), and level `0` recovers `markovTrace`
-(what makes it *that* trace's descent).  The filtration itself is not formalised, so
-these are the properties statable without it — they are deliberately weaker than the
-full conjecture, and are not claimed to be equivalent to it.
-
-**There is no instance, and that is the honest state**: per §3b-tax an unproved primary
-conjecture is represented by a content-bearing class with no instance.  Supplying one
-is the open work. -/
+Not encoded here: that `filt` is the Gröbner–Shirshov filtration, and that the
+values depend only on the normal form. There is no instance; supplying one is open. -/
 class GradedMarkovTraceExistence
     (R : Type v) [CommRing R] (q : R) (n : ℕ) where
   /-- The filtration level bound; concretely `ℓ(K, q)` per `def:confinement-level`. -/
   levelBound : ℕ
-  /-- The graded trace **functional** at each filtration level. -/
-  gradedTrace : Fin levelBound → QOU.IwahoriHecke.TypeA.IwahoriHeckeOfSn R q n → R
-  /-- Additivity — part of being the descent of a linear functional. -/
-  gradedTrace_add : ∀ l x y, gradedTrace l (x + y) = gradedTrace l x + gradedTrace l y
-  /-- Cyclicity — what makes each level's functional a *trace*. -/
-  gradedTrace_cyclic : ∀ l x y, gradedTrace l (x * y) = gradedTrace l (y * x)
-  /-- The bottom of the filtration recovers the Markov trace itself — what makes this
-      the descent of `markovTrace` rather than of some unrelated functional. -/
-  gradedTrace_zero : ∀ (h : 0 < levelBound) x,
-    gradedTrace ⟨0, h⟩ x = markovTrace R q n x
+  /-- The filtration `J^•`. -/
+  filt : ℕ → Submodule R (QOU.IwahoriHecke.TypeA.IwahoriHeckeOfSn R q n)
+  /-- The filtration starts at the whole algebra. -/
+  filt_zero : filt 0 = ⊤
+  /-- The filtration decreases. -/
+  filt_antitone : Antitone filt
+  /-- Each step is a left ideal. -/
+  mul_mem_left : ∀ l a {x}, x ∈ filt l → a * x ∈ filt l
+  /-- Each step is a right ideal. -/
+  mul_mem_right : ∀ l a {x}, x ∈ filt l → x * a ∈ filt l
+  /-- The graded trace functional, at the levels where the Markov trace descends. -/
+  gradedTrace : ∀ l, l ≤ levelBound → (∀ x ∈ filt (l + 1), markovTrace R q n x = 0) →
+    (filt l ⧸ (filt (l + 1)).submoduleOf (filt l)) →ₗ[R] R
+  /-- It is the descent of the Markov trace. -/
+  gradedTrace_mk : ∀ l hl hv (x : filt l),
+    gradedTrace l hl hv (Submodule.Quotient.mk x) = markovTrace R q n x
+  /-- It is a trace. -/
+  gradedTrace_cyclic : ∀ l hl hv a (x : filt l),
+    gradedTrace l hl hv (Submodule.Quotient.mk ⟨a * x, mul_mem_left l a x.2⟩)
+      = gradedTrace l hl hv (Submodule.Quotient.mk ⟨x * a, mul_mem_right l a x.2⟩)
 
-/-- Any carrier's level-`0` functional is cyclic **and** is the Markov trace, so
-`markovTrace` is forced to be cyclic on the nose.
-
-This is the point of the rebuild: with the old field types no consequence of this shape
-was derivable, because the class constrained nothing.  Assuming the conjecture now buys
-something. -/
+/-- At a level where it descends, the Markov trace is cyclic on `filt l`: the
+carrier's functional is a trace and is the Markov trace. -/
 theorem markovTrace_cyclic_of_carrier
     (R : Type v) [CommRing R] (q : R) (n : ℕ)
-    [G : GradedMarkovTraceExistence R q n] (h : 0 < G.levelBound)
-    (x y : QOU.IwahoriHecke.TypeA.IwahoriHeckeOfSn R q n) :
-    markovTrace R q n (x * y) = markovTrace R q n (y * x) := by
-  rw [← G.gradedTrace_zero h, ← G.gradedTrace_zero h, G.gradedTrace_cyclic]
+    [G : GradedMarkovTraceExistence R q n] {l : ℕ} (hl : l ≤ G.levelBound)
+    (hv : ∀ x ∈ G.filt (l + 1), markovTrace R q n x = 0)
+    (a : QOU.IwahoriHecke.TypeA.IwahoriHeckeOfSn R q n) (x : G.filt l) :
+    markovTrace R q n (a * x) = markovTrace R q n (x * a) := by
+  have h := G.gradedTrace_cyclic l hl hv a x
+  rwa [G.gradedTrace_mk, G.gradedTrace_mk] at h
 
 end QOU.IwahoriHecke.MarkovTrace

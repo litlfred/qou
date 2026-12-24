@@ -8,7 +8,11 @@ namespace QOU.QBeta.C1Ramified
 
 /-! ## Part 4 — solving over `ℝ`
 
-The square root is the one archimedean step (§7c). -/
+The square root is the one archimedean step (§7c). 
+
+Archimedean step: T3 `leading_blocks`. The remaining 2 statement(s) of this file are one per module in the `C1RamifiedLeadingBlocksReal/` chain; import `QOU.Transcendental.Nuclear.C1RamifiedLeadingBlocksReal.StokesSectorCount` for all of them.
+
+-/
 
 /-- **The leading blocks.** For `p > 0` with `p² ≥ 1`, the solutions of the
 twisted edge equation are `B₁,₂ = ±√((p²−1)/p³)`. In the unramified variable
@@ -37,39 +41,5 @@ theorem leading_blocks (p T : ℝ) (hp : 0 < p) (hp1 : 1 ≤ p ^ 2) :
     rw [hT2]
     field_simp
 
-/-- **The two sectors are distinct exactly when `p ≠ 1`.** At `p = 1` the blocks
-collide — the classical, non-`q`-deformed limit, which is also the only place
-the untwisted convention would have agreed. -/
-theorem blocks_distinct_iff (p : ℝ) (hp : 0 < p) (hp1 : 1 ≤ p ^ 2) :
-    Real.sqrt ((p ^ 2 - 1) / p ^ 3) ≠ -Real.sqrt ((p ^ 2 - 1) / p ^ 3) ↔ p ≠ 1 := by
-  have hp3 : (0 : ℝ) < p ^ 3 := by positivity
-  have hnn : (0 : ℝ) ≤ (p ^ 2 - 1) / p ^ 3 := div_nonneg (by linarith) hp3.le
-  constructor
-  · intro h hq
-    apply h
-    subst hq
-    norm_num
-  · intro hq hcontra
-    have h0 : Real.sqrt ((p ^ 2 - 1) / p ^ 3) = 0 := by linarith
-    have hle : (p ^ 2 - 1) / p ^ 3 ≤ 0 := Real.sqrt_eq_zero'.mp h0
-    have : p ^ 2 - 1 ≤ 0 := by
-      by_contra hc
-      push_neg at hc
-      exact absurd hle (not_le.mpr (by positivity))
-    have hp2 : p ^ 2 = 1 := by linarith
-    have : (p - 1) * (p + 1) = 0 := by linarith [hp2]
-    rcases mul_eq_zero.mp this with h | h
-    · exact hq (by linarith [sub_eq_zero.mp h])
-    · linarith
-
-/-- **The Stokes space is two-dimensional** at `p ≠ 1`: exactly two roots, hence
-exactly two sectors. -/
-theorem stokes_sector_count (p : ℝ) (hp : 0 < p) (hp1 : 1 < p) :
-    ({Real.sqrt ((p ^ 2 - 1) / p ^ 3),
-      -Real.sqrt ((p ^ 2 - 1) / p ^ 3)} : Finset ℝ).card = 2 := by
-  have hp2 : (1 : ℝ) ≤ p ^ 2 := by nlinarith
-  rw [Finset.card_insert_of_notMem, Finset.card_singleton]
-  simp only [Finset.mem_singleton]
-  exact (blocks_distinct_iff p hp hp2).mpr (by linarith)
 
 end QOU.QBeta.C1Ramified

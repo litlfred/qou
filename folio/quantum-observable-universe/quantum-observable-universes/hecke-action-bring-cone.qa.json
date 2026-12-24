@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a3a9d9c2046e",
+          "ts": "a1b4a5b71d93",
+          "lean": "a06ebde7277d",
+          "lean_statement": "27afc264d781"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5.5-braid-interactions",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:12:19.885Z",
+        "reviewed_sha": "ad88935341366607cc38b599213c8cf97e70f312",
+        "notes": "Item 1: DL_poly (polynomial values), T_add, T_esymm_mul. Item 2: T_quadratic ((C Q - 1) T + C Q), T_braid (i : Fin 3), T_far_comm (i+2 <= j). Item 3: T_bringIdeal for span{e1,e2,e3}. Item 4: T_classical (T at Q = 1 is rename (swap i i+1)). R an integral domain, Q in R, 5 variables, as in the narrative. Lean is substantive (abstract dl relations proved by expansion, divisibility by induction), sorry-free, axioms propext/choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T17:12:19.885Z"
+}

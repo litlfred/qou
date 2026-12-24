@@ -1,0 +1,44 @@
+{
+  "$schema": "tool-definition/v1",
+  "tool": {
+    "id": "crate-qou-named-inputs",
+    "title": "Rust crate qou-named-inputs (crates/qou-named-inputs)",
+    "description": "Named inputs for QOU compute (milestone qou-sdx0, bean sdx7): constants generated from computations/named_inputs.json (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license CC-BY-4.0. Generated from `crates/qou-named-inputs/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+    "install": {
+      "none": true
+    },
+    "invoke": {
+      "shell": "CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15 cargo check -p qou-named-inputs"
+    },
+    "io": {
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "qou_named_inputs",
+          "schema": {
+            "$type": "RepoPath"
+          },
+          "description": "Rust crate `qou-named-inputs` at `crates/qou-named-inputs` (`crates/qou-named-inputs/Cargo.toml`)."
+        }
+      ]
+    },
+    "satisfies": [
+      "rust-crates-and-values",
+      "compute-author"
+    ],
+    "subprocesses": [
+      "rust-crates-and-values"
+    ],
+    "selection": {
+      "when": "Building, type-checking, or consuming `qou-named-inputs` (`crates/qou-named-inputs`).",
+      "limits": "Requires Rust/Cargo toolchain (and system GMP/MPFR when `mpfr` feature is active).",
+      "cost": "Incremental `cargo check` under shared `/tmp/qou-shared-cargo-target` (`CARGO_BUILD_JOBS=2`)."
+    },
+    "requires": {
+      "runtime": [
+        "cargo"
+      ],
+      "network": false
+    }
+  }
+}

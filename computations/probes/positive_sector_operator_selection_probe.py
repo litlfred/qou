@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 """Restricting to the positive sector breaks the degeneracy — and the demand selects.
 
+CORRECTION (2026-12-15, exact; bean qou-sprt)
+---------------------------------------------
+The T/3He "separation" below is a vertex artefact. In exact arithmetic (Q at
+q = 11099/10000 and 111/100, and Q(q) on an interval containing q_0) T and 3He
+have the SAME optimal partition: the 27 words {sigma_1, L+, L-}^(x)3, with
+sigma_1(x)sigma_1(x)sigma_1 the only binding row. Their optimal values differ only
+by the scalar a_p/a_n (a_x = (G_3 NF_x)_sigma_1), about 1.1206 at q_0. The
+supports quoted here are two vertices of that one face. Certificate:
+computations/probes/sprt_exact_optimal_partition/RESULTS.md.
+
 THE STEER
 ---------
 Owner: *"we can restrict away from negative because that is backwards in

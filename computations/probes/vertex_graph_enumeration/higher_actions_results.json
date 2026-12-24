@@ -1,0 +1,29 @@
+{
+ "1": {
+  "classes_in_support": 4,
+  "max_h_degree": 1
+ },
+ "2": {
+  "classes_in_support": 6,
+  "max_h_degree": 3
+ },
+ "3": {
+  "classes_in_support": 6,
+  "max_h_degree": 5
+ },
+ "4": {
+  "classes_in_support": 6,
+  "max_h_degree": 7
+ },
+ "5": {
+  "classes_in_support": 6,
+  "max_h_degree": 9
+ },
+ "6": {
+  "classes_in_support": 6,
+  "max_h_degree": 11
+ },
+ "7": null,
+ "8": null,
+ "power_recurrence_T^k=a_k T + a_{k-1}_verified_k<=8": true
+}

@@ -1,0 +1,455 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T04:16:10.442697+00:00",
+  "commitSha": "efdfb2a49c7adba2cd4d8b5c043fab85a46067fe",
+  "assertions": [
+    {
+      "name": "bring_subsaturating_even_torus_window_2_4_6_8",
+      "computed": "[2, 4, 6, 8]|[4, 6, 8]",
+      "expected": "[2, 4, 6, 8]|[4, 6, 8]",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BosonLadderWeinbergBarGradingAndPlancherelN12.bring_subsaturating_even_torus_window_iff"
+    },
+    {
+      "name": "t28_bar_grading_separates_b_and_h_and_blocks_sector_swap",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BosonLadderWeinbergBarGradingAndPlancherelN12.t28_bar_grading_separates_b_and_h_and_blocks_sector_swap"
+    },
+    {
+      "name": "hecke_carrier_bar_parts_and_plancherel_derivative_2_4_6_8",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BosonLadderWeinbergBarGradingAndPlancherelN12.hecke_carrier_bar_parts_and_plancherel_derivative_2_4_6_8"
+    },
+    {
+      "name": "two_row_laurent_schur_and_ocneanu_strict_monotonicity",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BosonLadderWeinbergBarGradingAndPlancherelN12.plancherelTwoP_laurent_schur_identity"
+    },
+    {
+      "name": "unique_monotone_carrier_permutation_4_6_8_among_six",
+      "computed": "[[4, 6, 8]]",
+      "expected": "[[4, 6, 8]]",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BosonLadderWeinbergBarGradingAndPlancherelN12.unique_monotone_carrier_permutation_4_6_8"
+    },
+    {
+      "name": "inverted_three_permutations_violate_weinberg_cos_lt_one",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BosonLadderWeinbergBarGradingAndPlancherelN12.inverted_wz_permutations_violate_weinberg_universally"
+    },
+    {
+      "name": "zh_swap_falsification_sirlin_plancherel_and_gqw_uv_ceiling",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BosonLadderWeinbergBarGradingAndPlancherelN12.zh_swap_falsification_certificate"
+    },
+    {
+      "name": "n12_plancherel_ordering_premise_uninstantiated_no_fit",
+      "computed": "none",
+      "expected": "none",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BosonLadderWeinbergBarGradingAndPlancherelN12.n12_int_satisfiability_and_refutability_witness"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "ntable-tier2-n12-boson-swap-audit",
+  "scriptFile": "ntable_tier2_n12_boson_swap_audit_probe.py",
+  "scriptHash": "d0c393bf2154",
+  "scriptCommitSha": "efdfb2a49c7adba2cd4d8b5c043fab85a46067fe",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_tier2_n12_boson_swap_audit_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_tier2_n12_boson_swap_audit_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe for N-Table Tier 2C (N12 boson Z<->H swap audit): T(2,8) = sigma_0^8 bar-grading spin-parity separation into (B in A_-, H in A_+) with A_+ cap A_- = {0}, universal two-row Schur-Plancherel and Ocneanu-Markov strict monotonicity across 2n in {2, 4, 6, 8} for all q(x) > 1, and exhaustive 3! = 6 carrier-permutation falsification audit against Weinberg mixing, Georgi-Quinn-Weinberg sin^2(theta_W) <= 3/8 UV ceiling, scale-free Sirlin vs [3]_q v / 6 Higgs consistency, and PDG 2024 pole masses.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "probe": "ntable-tier2-n12-boson-swap-audit",
+    "target": "N-Table Tier 2C — N12 Boson Assignment Z <-> H Swap Audit, T(2,8) (B, H) Bar-Grading Separation & Two-Row Plancherel Monotonicity Tie-Breaker",
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/BosonLadderWeinbergBarGradingAndPlancherelN12.lean",
+    "work_dps": 95,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "substrate_field_note": "q(x) > 1 is a locally varying substrate deformation field across cosmic and gravitational patches; q_0 is solely our local solar/galactic ambient patch benchmark.",
+    "local_ambient_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "all_invariants_exact": true,
+    "section_1_seifert_window_and_t28_bar_grading": {
+      "all_exact": true,
+      "ribbon_formula_verified_n_1_to_25": true,
+      "bring_nonneg_subsaturating_twists_2n": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "bring_positive_subsaturating_twists_2n": [
+        4,
+        6,
+        8
+      ],
+      "positive_genera_sum_eq_minus_chi_bring": 6,
+      "hecke_inv_and_sign_sq_verified": true,
+      "bar_even_pure_scalar_verified_2_4_6_8": true,
+      "bar_odd_laurent_and_plancherel_step_verified_2_4_6_8": true,
+      "t28_b_in_a_minus_h_in_a_plus_verified": true,
+      "weinberg_rotation_preserves_a_minus_verified": true,
+      "linear_skew_charge_sum_of_squares_verified": true,
+      "ribbon_table_n_1_to_5": [
+        {
+          "n": 1,
+          "twists_2n": 2,
+          "torus_link": "T(2,2)",
+          "discs": 2,
+          "bands": 2,
+          "boundary_components": 2,
+          "chi_rib": 0,
+          "g_rib": 0,
+          "bring_positive_subsaturating": false
+        },
+        {
+          "n": 2,
+          "twists_2n": 4,
+          "torus_link": "T(2,4)",
+          "discs": 2,
+          "bands": 4,
+          "boundary_components": 2,
+          "chi_rib": -2,
+          "g_rib": 1,
+          "bring_positive_subsaturating": true
+        },
+        {
+          "n": 3,
+          "twists_2n": 6,
+          "torus_link": "T(2,6)",
+          "discs": 2,
+          "bands": 6,
+          "boundary_components": 2,
+          "chi_rib": -4,
+          "g_rib": 2,
+          "bring_positive_subsaturating": true
+        },
+        {
+          "n": 4,
+          "twists_2n": 8,
+          "torus_link": "T(2,8)",
+          "discs": 2,
+          "bands": 8,
+          "boundary_components": 2,
+          "chi_rib": -6,
+          "g_rib": 3,
+          "bring_positive_subsaturating": true
+        },
+        {
+          "n": 5,
+          "twists_2n": 10,
+          "torus_link": "T(2,10)",
+          "discs": 2,
+          "bands": 10,
+          "boundary_components": 2,
+          "chi_rib": -8,
+          "g_rib": 4,
+          "bring_positive_subsaturating": false
+        }
+      ]
+    },
+    "section_2_two_row_plancherel_and_ocneanu_monotonicity": {
+      "all_exact": true,
+      "laurent_schur_identity_verified_n_0_to_10": true,
+      "mirror_invariance_verified_n_0_to_10": true,
+      "factored_positive_steps_verified": true,
+      "patch_monotonicity_verified": true,
+      "patch_monotonicity_table_85dps": [
+        {
+          "patch_label": "horizon_adjacent_patch",
+          "q_patch_85dps": "1.000100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "two_P_2_4_6_8_85dps": [
+            "1.000000039996000499940006999200089990001099880012998600149984001699820018998000209978",
+            "1.000000119988003099500076988801559790027496480441945406649200095188781310848017497998",
+            "1.000000239976010998040385932011308208272759845745197909615297939447912333902113736230",
+            "1.000000399960028994601357725653040353671721964635051253014182572791528300326765379886"
+          ],
+          "ocneanu_M_2_4_6_8_85dps": [
+            "4.000400100000000599940006999200089990001099880012998600149984001699820018998000209978",
+            "4.000800320004005099500084988001649780028596360454944006799184096888601329846017707976",
+            "4.001200700024021198100490921612877998300256326187143316264498034636693644750131234228",
+            "4.001601240076062495221954669664798571944581810380249162629480512239440634228879116116"
+          ],
+          "laurent_schur_max_residual_85dps": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+          "strict_monotone_both_traces": true
+        },
+        {
+          "patch_label": "local_ambient_patch_q0",
+          "q_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "two_P_2_4_6_8_85dps": [
+            "1.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "1.133028858261854266156394581639124831696020380796138455721330228729225244722330414686",
+            "1.271871903543744445584589795259532963302901179080462076759831508961773975201913716632",
+            "1.466303647468573213189997810466031126514502593932524286462993253732921024911821726607"
+          ],
+          "ocneanu_M_2_4_6_8_85dps": [
+            "4.561659458350867926949129518453661949388994470226661322156567210390332032199360265361",
+            "5.278985547710248204827549314750359240412410572070602461373046232851048481343761875017",
+            "6.227036080258022400368958618187247017002451252117717924167049246911464014496584729929",
+            "7.447246750269092058146707533809509610963843585545340265821711550388658694900836932072"
+          ],
+          "laurent_schur_max_residual_85dps": "0.0",
+          "strict_monotone_both_traces": true
+        },
+        {
+          "patch_label": "gravitational_cusp_patch",
+          "q_patch_85dps": "1.200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "two_P_2_4_6_8_85dps": [
+            "1.134444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+            "1.421408641975308641975308641975308641975308641975308641975308641975308641975308641975",
+            "1.899473334705075445816186556927297668038408779149519890260631001371742112482853223594",
+            "2.632911664656302392927907331199512269471117207742722146014327084285932022557536960829"
+          ],
+          "ocneanu_M_2_4_6_8_85dps": [
+            "5.208044444444444444444444444444444444444444444444444444444444444444444444444444444444",
+            "6.981837086419753086419753086419753086419753086419753086419753086419753086419753086420",
+            "9.694298936680384087791495198902606310013717421124828532235939643347050754458161865569",
+            "13.71010542176137783874409388812680993750952598689224203627495808565767413504039018442"
+          ],
+          "laurent_schur_max_residual_85dps": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95",
+          "strict_monotone_both_traces": true
+        }
+      ]
+    },
+    "section_3_six_permutation_swap_falsification": {
+      "all_exact": true,
+      "gqw_integer_window_1_le_25h2_and_16h2_le_1_holds_at_q0": true,
+      "unique_monotone_survivor_among_6": [
+        [
+          4,
+          6,
+          8
+        ]
+      ],
+      "unique_weinberg_gqw_monotone_survivor": [
+        [
+          4,
+          6,
+          8
+        ]
+      ],
+      "inverted_three_permutations_all_sin_sq_lt_0": true,
+      "spin1_plancherel_higgs_3q_v_over_6_gev_85dps": "124.9033799641375743065027081461354002763145630186140538248274117870473410903309825793",
+      "scale_free_sirlin_higgs_swap_over_canonical_ratio_85dps": "0.6359371155900832218974095903969246123182048687378324839077995517428915762344105002994",
+      "sirlin_denominator_gap_identity_residual_85dps": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95",
+      "zh_swap_mZ_mW_ppm_degradation_factor_85dps": "876.1892926743102666906789062984799754647753534013911441362543532333435567913999668585",
+      "six_permutation_audit_table_85dps": [
+        {
+          "assignment_twists_W_Z_H": [
+            4,
+            6,
+            8
+          ],
+          "assignment_links": [
+            "T(2,4)",
+            "T(2,6)",
+            "T(2,8)"
+          ],
+          "bare_plancherel_monotone_W_lt_Z_lt_H": true,
+          "bare_ocneanu_monotone_W_lt_Z_lt_H": true,
+          "mZ_over_mW_pred_85dps": "1.134806998805784202477448134814008819771117881395075783624738033963151602313670754418",
+          "mZ_over_mW_vs_pdg2024_ppm_85dps": "174.7019158507486297536576957178129257588447707487056276653404540894129976868301824152",
+          "cos_sq_theta_W_85dps": "0.7765259771978939687386715525770147194071085954550602563556436547212230137597910443864",
+          "sin_sq_theta_W_85dps": "0.2234740228021060312613284474229852805928914045449397436443563452787769862402089556136",
+          "weinberg_physical_sin_sq_gt_0": true,
+          "gqw_uv_ceiling_sin_sq_lt_3_8": true,
+          "mH_from_W_1loop_gev_85dps": "125.2298727929124006629088682219163884328113702569387140674018681408636078208987777800",
+          "mH_from_W_vs_pdg2024_pct_85dps": "0.02386005823674174353743468204184379617521586017469174712609276426805736493512602235066",
+          "mH_from_Z_1loop_gev_85dps": "125.2079987156569373221341135483340416145467892768026151805693113400488614320237629229",
+          "mH_from_Z_vs_pdg2024_pct_85dps": "0.006388750524710321193381428381822375836093671567584010039386054352125744427925657233046",
+          "mH_WZ_anchor_spread_gev_85dps": "0.02187407725546334077475467358234681826458098013609888683255680081474638887501485712725",
+          "tree_sirlin_mW_gev_85dps": "78.86181871327836545735844455149231640151800387938874079865754699259916820754736034947",
+          "tree_sirlin_mZ_gev_85dps": "89.49294381438125234081193623804564385254371907964315761643278489386021504215280607044",
+          "tree_sirlin_mH_gev_85dps": "123.1376269341821972883304423079718301910669430885910272882949779183659765215716899659",
+          "tree_sirlin_mH_vs_spin1_plancherel_pct_85dps": "-1.413695154176261997370527342058934043054218522932067825697104557136817780492990822122"
+        },
+        {
+          "assignment_twists_W_Z_H": [
+            4,
+            8,
+            6
+          ],
+          "assignment_links": [
+            "T(2,4)",
+            "T(2,8)",
+            "T(2,6)"
+          ],
+          "bare_plancherel_monotone_W_lt_Z_lt_H": false,
+          "bare_ocneanu_monotone_W_lt_Z_lt_H": false,
+          "mZ_over_mW_pred_85dps": "1.308285556812408944152376083188085235354108196084634627720033332320329023264931887771",
+          "mZ_over_mW_vs_pdg2024_ppm_85dps": "153071.9480781143150425183238177105209175523035233432760831176924485235639120227297866",
+          "cos_sq_theta_W_85dps": "0.5842448679333172824759296434586853650893804341279395692369468882297362190512696251615",
+          "sin_sq_theta_W_85dps": "0.4157551320666827175240703565413146349106195658720604307630531117702637809487303748385",
+          "weinberg_physical_sin_sq_gt_0": true,
+          "gqw_uv_ceiling_sin_sq_lt_3_8": false,
+          "mH_from_W_1loop_gev_85dps": "108.6244018860876383493285272085095605830390201481158409821729204509419844254454695404",
+          "mH_from_W_vs_pdg2024_pct_85dps": "-13.23929561814086393823600063218086215412218838009916854459031912864058751961224477602",
+          "mH_from_Z_1loop_gev_85dps": "94.20435738388887550862996477106659951665675734917579813052261344875543723410691361012",
+          "mH_from_Z_vs_pdg2024_pct_85dps": "-24.75690304801208026467255209978706108893230243676054462418321609524326099512227347435",
+          "mH_WZ_anchor_spread_gev_85dps": "14.42004450219876284069856243744296106638226279894004285165030700218654719133855593030",
+          "tree_sirlin_mW_gev_85dps": "57.81779202404707278820601684371593979093757853721057227564211051824340607281253587205",
+          "tree_sirlin_mZ_gev_85dps": "75.64218223184448136436833268629146697347926819471255603218196666351685506588730675426",
+          "tree_sirlin_mH_gev_85dps": "78.30778729313156906602515797421479778887344672341089323658193059374382028309717351651",
+          "tree_sirlin_mH_vs_spin1_plancherel_pct_85dps": "-37.30530965966220785770807557464884621576580688822922475252525961342635478377827870007"
+        },
+        {
+          "assignment_twists_W_Z_H": [
+            6,
+            4,
+            8
+          ],
+          "assignment_links": [
+            "T(2,6)",
+            "T(2,4)",
+            "T(2,8)"
+          ],
+          "bare_plancherel_monotone_W_lt_Z_lt_H": false,
+          "bare_ocneanu_monotone_W_lt_Z_lt_H": false,
+          "mZ_over_mW_pred_85dps": "0.9005694315273462846270482209896581169755511624025020791719584431528641170780982884362",
+          "mZ_over_mW_vs_pdg2024_ppm_85dps": "-206273.1691994569544713517640297361578237450433901191598266983393636726177871432413729",
+          "cos_sq_theta_W_85dps": "1.233007156207283006896440936805261776664215571673603882473215745480710837903032781361",
+          "sin_sq_theta_W_85dps": "-0.2330071562072830068964409368052617766642155716736038824732157454807108379030327813607",
+          "weinberg_physical_sin_sq_gt_0": false,
+          "gqw_uv_ceiling_sin_sq_lt_3_8": false,
+          "mH_from_W_1loop_gev_85dps": "111.5592375265884527519485548000251308115491822732716746456489938361705721001683377277",
+          "mH_from_W_vs_pdg2024_pct_85dps": "-10.89517769441816872847559520764765909620672342390441322232508479539091685290068871586",
+          "mH_from_Z_1loop_gev_85dps": "140.5511735241092810814176459970180578772550296242037973501514630457605464258382353111",
+          "mH_from_Z_vs_pdg2024_pct_85dps": "12.26132070615757274873613897525403983806312270303817679724557751258829586728293555196",
+          "mH_WZ_anchor_spread_gev_85dps": "28.99193599752082832946909119699292706570584735093212270450246920958997432566989758332",
+          "tree_sirlin_status": "tachyonic_MW_sq_lt_0_imaginary_weinberg_angle"
+        },
+        {
+          "assignment_twists_W_Z_H": [
+            6,
+            8,
+            4
+          ],
+          "assignment_links": [
+            "T(2,6)",
+            "T(2,8)",
+            "T(2,4)"
+          ],
+          "bare_plancherel_monotone_W_lt_Z_lt_H": false,
+          "bare_ocneanu_monotone_W_lt_Z_lt_H": false,
+          "mZ_over_mW_pred_85dps": "1.165467439437508773963564926178164323274614403331662116535337211670909904379187742008",
+          "mZ_over_mW_vs_pdg2024_ppm_85dps": "27197.62044007112980747976989193842287901139962278883287038833604812158985467119953829",
+          "cos_sq_theta_W_85dps": "0.7362066065496439394303357918387525214622860431215679881357944398818138150896762297284",
+          "sin_sq_theta_W_85dps": "0.2637933934503560605696642081612474785377139568784320118642055601181861849103237702716",
+          "weinberg_physical_sin_sq_gt_0": true,
+          "gqw_uv_ceiling_sin_sq_lt_3_8": true,
+          "mH_from_W_1loop_gev_85dps": "86.20304241998593689614717857866717667722443032504718082886452206790985996709477022612",
+          "mH_from_W_vs_pdg2024_pct_85dps": "-31.14772969649685551425944202981854897985269143366838591943728269336273165567510365326",
+          "mH_from_Z_1loop_gev_85dps": "83.92060174658008151479763166703663387821445465213196994716542459942494494249411594369",
+          "mH_from_Z_vs_pdg2024_pct_85dps": "-32.97076537813092530766962326914006878736864644398404956296691325924525164337530675424",
+          "mH_WZ_anchor_spread_gev_85dps": "2.282440673405855381349546911630542799009975672915210881699097468484915024600654282432",
+          "tree_sirlin_mW_gev_85dps": "72.58524627016310714877490289430701079719600803664455249957350891805103614467581496115",
+          "tree_sirlin_mZ_gev_85dps": "84.59574111142798070446776304616330740121998832458117839471264412486395536555998683861",
+          "tree_sirlin_mH_gev_85dps": "78.01659653824158713893687792835346415144748021435053806181304647014437951026770133703",
+          "tree_sirlin_mH_vs_spin1_plancherel_pct_85dps": "-37.53844246597504663478471418592086524326223598352467925439606206847296517008201056460"
+        },
+        {
+          "assignment_twists_W_Z_H": [
+            8,
+            4,
+            6
+          ],
+          "assignment_links": [
+            "T(2,8)",
+            "T(2,4)",
+            "T(2,6)"
+          ],
+          "bare_plancherel_monotone_W_lt_Z_lt_H": false,
+          "bare_ocneanu_monotone_W_lt_Z_lt_H": false,
+          "mZ_over_mW_pred_85dps": "0.7811539984418833698629692761209442182195915202441990335310757024253016469919048818039",
+          "mZ_over_mW_vs_pdg2024_ppm_85dps": "-311521.2821526675454865469609199124654784861668822287134910258703665898309921326822213",
+          "cos_sq_theta_W_85dps": "1.638802733950821029473750953225227873752408384999821750270406550766530763843037814113",
+          "sin_sq_theta_W_85dps": "-0.6388027339508210294737509532252278737524083849998217502704065507665307638430378141127",
+          "weinberg_physical_sin_sq_gt_0": false,
+          "gqw_uv_ceiling_sin_sq_lt_3_8": false,
+          "mH_from_W_1loop_gev_85dps": "83.93526283648455673668312833124933195991982095323103410419880716884764697303034794905",
+          "mH_from_W_vs_pdg2024_pct_85dps": "-32.95905524242447544993360356928967095853049444630109097108721472136769411099812464133",
+          "mH_from_Z_1loop_gev_85dps": "121.9140993913727381925652101321693368383576413692262412837936643500210165901799886702",
+          "mH_from_Z_vs_pdg2024_pct_85dps": "-2.624521252897173967599672418395098371918816797742618782912408666117398889632596908777",
+          "mH_WZ_anchor_spread_gev_85dps": "37.97883655488818145588208180092000487843782041599520717959485718117336961714964072116",
+          "tree_sirlin_status": "tachyonic_MW_sq_lt_0_imaginary_weinberg_angle"
+        },
+        {
+          "assignment_twists_W_Z_H": [
+            8,
+            6,
+            4
+          ],
+          "assignment_links": [
+            "T(2,8)",
+            "T(2,6)",
+            "T(2,4)"
+          ],
+          "bare_plancherel_monotone_W_lt_Z_lt_H": false,
+          "bare_ocneanu_monotone_W_lt_Z_lt_H": false,
+          "mZ_over_mW_pred_85dps": "0.8768777738664368585270281244233097670306533051529761546874966849533290686296559606098",
+          "mZ_over_mW_vs_pdg2024_ppm_85dps": "-227154.0737619321358350211132061610643504162669869524894688492890222892741720305630432",
+          "cos_sq_theta_W_85dps": "1.300534494458238844126498235535554610622914877090677714286859472346606870566767394750",
+          "sin_sq_theta_W_85dps": "-0.3005344944582388441264982355355546106229148770906777142868594723466068705667673947501",
+          "weinberg_physical_sin_sq_gt_0": false,
+          "gqw_uv_ceiling_sin_sq_lt_3_8": false,
+          "mH_from_W_1loop_gev_85dps": "74.77252603391585339189710127376007674811691600325903027896231254675226906294619421538",
+          "mH_from_W_vs_pdg2024_pct_85dps": "-40.27753511668062828123234722543124860374048242551195664619623598502214931074585126567",
+          "mH_from_Z_1loop_gev_85dps": "96.74958940119053598312814520558423232954571915746924717125571318811283973951704577524",
+          "mH_from_Z_vs_pdg2024_pct_85dps": "-22.72397012684461982178263162493272178151300386783606455969990959415907369048159283128",
+          "mH_WZ_anchor_spread_gev_85dps": "21.97706336727468259123104393182415558142880315421021689229340064136057067657085155986",
+          "tree_sirlin_status": "tachyonic_MW_sq_lt_0_imaginary_weinberg_angle"
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

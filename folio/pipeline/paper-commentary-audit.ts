@@ -40,6 +40,14 @@
  *       `conj:` label, up to BRIEF_STATUS_MAX such sentences pass; beyond
  *       that the block fails. Outside a conjecture context every hit fails.
  *
+ *   commentary-derivation-status   (ADVISORY) wording that reports how far a
+ *       derivation has got: "pending a re-derivation", "on
+ *       hold", "near-match", "this closes the gap", "would prove the …",
+ *       "production level", "secondary diagnostic". The agent decides between
+ *       a genuine open problem, which should name what is missing, and a
+ *       progress report, which belongs in a bean. Not reported in a
+ *       conjecture context. "deferred via sorry" always fails.
+ *
  * Why this exists: the platform's voice checkers (`voice-author-notes-
  * pollution`, `voice-time-stamped-notes`, `voice-agent-speak`) key on
  * banners, PR#/commit refs, ISO dates and model NAMES. None of them sees
@@ -83,7 +91,7 @@ const RULES: { criterion: string; re: RegExp }[] = [
   },
   {
     criterion: "commentary-corpus-history",
-    re: /\bearlier\s+(?:statements?|formulations?|versions?|drafts?|wording)\b|\b(?:improving\s+on|replacing|compared\s+with)\s+an\s+earlier\s+(?:[\w-]+\s+){0,4}(?:chain|model|ansatz|calculation|treatment|pass|attempt|sweep|table|formulation|version|draft|approximation|prototype)\b(?!\s+(?:of|by|in|due\s+to)\b)|\bin\s+an\s+earlier\s+(?:one-dimensional\s+|two-dimensional\s+)?(?:chain|model|ansatz|calculation|treatment|pass|attempt|sweep|table|approximation|prototype)\b(?!\s+(?:of|by|in|due\s+to)\b)|\bthe\s+older\s+(?:muon\s+)?relation\b|\b(?:deprecated|superseded)\s+(?:model|chain|ansatz|formula|wrapper|pin|prototype)\b|\bpreviously\s+(?:stated|written|read|said|claimed|recorded)\b|\b(?:was|were|is)\s+(?:since\s+)?(?:corrected|retracted)\b|\bretraction\b|\bsuperseded\s+(?:by|wording|value)\b|\bold\s+wording\b|\bthis\s+(?:block|paragraph|definition)\s+(?:used\s+to|previously|once)\b/i,
+    re: /\bearlier\s+(?:statements?|formulations?|versions?|drafts?|wording)\b|\b(?:improving\s+on|replacing|compared\s+with)\s+an\s+earlier\s+(?:[\w-]+\s+){0,4}(?:chain|model|ansatz|calculation|treatment|pass|attempt|sweep|table|formulation|version|draft|approximation|prototype)\b(?!\s+(?:of|by|in|due\s+to)\b)|\bin\s+an\s+earlier\s+(?:one-dimensional\s+|two-dimensional\s+)?(?:chain|model|ansatz|calculation|treatment|pass|attempt|sweep|table|approximation|prototype)\b(?!\s+(?:of|by|in|due\s+to)\b)|\bthe\s+older\s+(?:muon\s+)?relation\b|\b(?:deprecated|superseded)\s+(?:model|chain|ansatz|formula|wrapper|pin|prototype)\b|\bpreviously\s+(?:stated|written|read|said|claimed|recorded)\b|\b(?:was|were|is)\s+(?:since\s+)?(?:corrected|retracted)\b|\bretraction(?=\s*[.;]|\s+(?:notice|of\s+(?:the|this|that|an?|its)\s+(?:claim|result|statement|value|proof|reading)))|\bsuperseded\s+(?:by|wording|value)\b|\bold\s+wording\b|\bthis\s+(?:block|paragraph|definition)\s+(?:used\s+to|previously|once)\b/i,
   },
   {
     criterion: "commentary-repo-ref",
@@ -109,6 +117,19 @@ const WITNESS_REF_RE = /\b[\w-]+\.witness\.json\b|\bwitness-json\b/i;
 
 const OPEN_STATUS_RE =
   /\bremains?\s+(?:genuinely\s+)?open\b|\bnot\s+discharged\s+here\b|\bpending\s+[\w-]+(?:\s+[\w-]+)?\s+infrastructure\b|\bis\s+not\s+claimed\s+here\b|\bremains?\s+to\s+be\s+(?:proved|shown|discharged)\b|\bopen\s+problem\b/i;
+
+/**
+ * Derivation-progress wording (bean `qou-ss52`). A regex cannot tell a genuine
+ * open problem from a progress report, so a hit is ADVISORY. "Pending" counts
+ * only before the work that is awaited ("pending a re-derivation"). The plain
+ * predicate "is pending" is the paper's agreed word for an unproved statement
+ * (owner ruling 2026-12-20), so it is not reported. "Closes" counts only with a gap or a derivation as its
+ * object: a partial trace that closes a strand is mathematics.
+ */
+const DERIVATION_STATUS_RE =
+  /\bpending\s+(?:an?|the|its|their|re-?derivation|derivation|proof|confirmation)\b|\b(?:remains?|is|are|held)\s+(?:\*\*)?on\s+hold\b|\bnear[- ]match(?:es)?\b|\b(?:this|which|that)\s+(?:[\w-]+\s+)?closes\s+(?:the|a|this|that)\s+(?:[\w-]+\s+){0,2}(?:gap|derivation|loophole|step|question|programme|program)\b|\bwould\s+(?:[\w-]+ly\s+)?prove\s+(?:the|this|that)\b|\bproduction[- ]level\b|\bsecondary\s+diagnostic\b/i;
+
+const SORRY_DEFERRAL_RE = /\bdeferred\s+(?:via|by|with)\s+`?sorry\b/i;
 
 /** Strip fenced code, math, inline code that is NOT a path, link targets. */
 function cleanLines(src: string): string[] {
@@ -145,6 +166,7 @@ export function scanCommentary(src: string, ctx: BlockCtx = {}): CommentaryHit[]
   const lines = cleanLines(src);
   const hits: CommentaryHit[] = [];
   const openHits: CommentaryHit[] = [];
+  const inConj = ctx.kind === "conjecture" || ctx.conjectureContext === true;
   lines.forEach((l, i) => {
     for (const { criterion, re } of RULES) {
       const m = l.match(re);
@@ -152,17 +174,20 @@ export function scanCommentary(src: string, ctx: BlockCtx = {}): CommentaryHit[]
     }
     const w = l.match(WITNESS_REF_RE);
     if (w) hits.push({ criterion: "commentary-witness-ref", line: i + 1, text: w[0], advisory: true });
+    const deferral = l.match(SORRY_DEFERRAL_RE);
+    if (deferral) hits.push({ criterion: "commentary-derivation-status", line: i + 1, text: deferral[0] });
     // count sentences, not lines, for the brief-status allowance
     for (const sentence of l.split(/(?<=[.;])\s+/)) {
       const m = sentence.match(OPEN_STATUS_RE);
       if (m) openHits.push({ criterion: "commentary-open-status", line: i + 1, text: m[0] });
+      const d = inConj ? null : sentence.match(DERIVATION_STATUS_RE);
+      if (d) hits.push({ criterion: "commentary-derivation-status", line: i + 1, text: d[0], advisory: true });
     }
   });
   // Brief status: up to BRIEF_STATUS_MAX open-status sentences are an allowed
   // scholarly status/routes remark in a conjecture context, and an ADVISORY
   // (agent-confirmed) candidate elsewhere, since a one-clause scope statement
   // ("… remains open") is ordinary mathematics. Beyond the cap it fails.
-  const inConj = ctx.kind === "conjecture" || ctx.conjectureContext === true;
   if (openHits.length > BRIEF_STATUS_MAX) hits.push(...openHits);
   else if (!inConj) hits.push(...openHits.map((h) => ({ ...h, advisory: true })));
   return hits;

@@ -24,6 +24,11 @@ export default theorem({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-23",
+      body: "Issue #18322: the tableau multiplicities (4, 2, 1, 3, 3, 1, 2, 4) and the total 20 are now item 5 of the theorem, proved in Lean (`tableau_multiplicities`, `card_isPure`, `isPure_iff`). They come from `HeckeTemperleyLieb/DominoPatternCount.lean`: `card_pattern_cons` is the recursion for every shape and every even number of cells, `multiplicity_six` evaluates it. Earlier notes below that call the counts computed are superseded.",
+    },
+    {
       kind: "note",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-hand-adjudicated.lean` records the degenerate literal witness for the former `EwInterfaceKnotContext` in `QOU.BraidsAndKnots.ew_interface_knot` (since replaced in `qou-6qbv`).",
@@ -37,7 +42,7 @@ export default theorem({
     },
     {
       kind: "status",
-      body: "**Open.** The open inputs are: (1) the $W \\leftrightarrow \\sigma_1^4$, $Z \\leftrightarrow \\sigma_3^6$, $H \\leftrightarrow \\sigma_5^8$ identification, now a naming in `rem:hoefsmit-ew-cell-content-context` whose physical content is `conj:electroweak-higgs-torus-link-triplet` (and, for the boson-to-strand-pair assignment, `conj:categorical-higgs-mechanism`); (2) a closed-form generating function for the pure-pattern multiplicities; (3) refinement of `prop:weak-spectral-completeness` and `def:weak-symmetric-normalization` to reference this $n = 6$ formulation.",
+      body: "**Open.** The open inputs are: (1) the $W \\leftrightarrow \\sigma_1^4$, $Z \\leftrightarrow \\sigma_3^6$, $H \\leftrightarrow \\sigma_5^8$ identification, now a naming in `rem:hoefsmit-ew-cell-content-context` whose physical content is `ident:electroweak-higgs-torus-link-triplet` (and, for the boson-to-strand-pair assignment, `conj:categorical-higgs-mechanism`); (2) a closed-form generating function for the pure-pattern multiplicities; (3) refinement of `prop:weak-spectral-completeness` and `def:weak-symmetric-normalization` to reference this $n = 6$ formulation.",
     },
   ],
 });

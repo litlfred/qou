@@ -167,6 +167,7 @@ def _process(args):
 # are put back in job order before aggregation, which is the order a
 # one-worker pool returns them in; so a resumed run aggregates the same list.
 import os as _os  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 _CKPT_PATH = _os.environ.get("QOU_ACR_CHECKPOINT")
 
@@ -182,7 +183,7 @@ def _rec_to_mpf(r):
 
 
 def _ckpt_key(name, lam, signed_word, dps, q0_str):
-    return json.dumps([name, list(lam), signed_word, dps, q0_str])
+    return json.dumps([name, list(lam), signed_word, dps, q0_str], default=_mpf_strict_json_default)
 
 
 def _ckpt_encode(r):
@@ -212,7 +213,7 @@ def _ckpt_load():
 
 
 def _ckpt_append(fh, key, r):
-    fh.write(json.dumps({"key": key, "result": _ckpt_encode(r)}) + "\n")
+    fh.write(json.dumps({"key": key, "result": _ckpt_encode(r)}, default=_mpf_strict_json_default) + "\n")
     fh.flush()
     _os.fsync(fh.fileno())
 

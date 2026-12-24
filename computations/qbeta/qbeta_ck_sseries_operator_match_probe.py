@@ -35,10 +35,10 @@ import _path_bridge as _pb  # noqa: E402, F401
 import json  # noqa: E402
 import sympy as sp  # noqa: E402
 import mpmath as mp  # noqa: E402
-from _precision import fmt  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()  # repo COMPUTE_DPS (was a hard 60, leaving no guard over the 60-digit output)
 HERE = Path(__file__).resolve().parent
 
 
@@ -66,7 +66,10 @@ def main() -> int:
     print(f"  net_n(q) = {sp.nsimplify(net_n) if net_n.free_symbols=={ } else net_n}")
     print(f"  Δ(net)(q) = {dnet}")
 
-    q0_str = json.load(open(_pb.witness_path("q-pinning-50-digit.witness.json", HERE)))["derived_50_digit"]["q"]
+    # q0 (proton pin, ruling 2026-11-28, via q_parameter so QOU_Q0_ANCHOR=muon still
+    # selects muon; it read the muon anchor file q-pinning-50-digit directly, qou-1c4y)
+    from q_parameter import q_str  # noqa: E402
+    q0_str = q_str(50)
     q0 = mp.mpf(q0_str)
 
     # Δ(net) has a (q-1) zero (numerator(1)=0) that cancels the E_0 pole.
@@ -274,7 +277,10 @@ def main() -> int:
             "the AGENTS.md correction of 2026-08-16.)"
         ),
     )
-    wb.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    wb.save(_Q0_STAMP)
     print("\n  Witness: qbeta-ck-sseries-operator-match.witness.json")
     return 0
 

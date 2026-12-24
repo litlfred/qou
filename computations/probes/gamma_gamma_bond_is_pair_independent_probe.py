@@ -68,6 +68,13 @@ word_image, tr_m6) so the pp column reproduces step 3 as a control.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
 import os
@@ -89,8 +96,8 @@ from pyhecke.wedderburn import partitions_of  # noqa: E402
 from y_lambda_su_n import y_lambda_su_n  # noqa: E402
 
 DPS = 60
-mp.mp.dps = DPS
-TOL = mp.mpf("1e-40")
+with mp.workdps(max(DPS, mp.mp.dps)):
+    TOL = mp.mpf("1e-40")
 
 
 def _head_sha() -> str:
@@ -150,6 +157,11 @@ def trace(M, dim):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.time()
     anchor = os.environ.get("QOU_Q0_ANCHOR", "").strip().lower()
     if anchor in ("ideal", "muon", "canonical"):
@@ -366,7 +378,7 @@ def main() -> int:
         "elapsed_seconds_note": "wall time is not recorded; it is not a result",
     }
     out = Path(__file__).with_name("gamma-gamma-bond-is-pair-independent.witness.json")
-    out.write_text(json.dumps(w, indent=1) + "\n")
+    atomic_write_json(out, w, indent=1, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(Path(__file__).resolve().parents[2])}")
     print(f"  wall {time.time() - t0:.1f}s")
     return 0 if ok else 1

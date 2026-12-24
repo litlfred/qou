@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/lem-fl-embeddings-respect",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:fl-embeddings-respect",
+  "kind": "lemma",
+  "title": "Lemma 5.5 (The embeddings respect $\\kappa$)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-embeddings",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-hp1-kappa",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-flag-lambda"
+  ],
+  "proofs": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-embeddings-respect"
+  ],
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "text": "fl-embeddings-respect.md",
+  "provenance": "authored"
+}

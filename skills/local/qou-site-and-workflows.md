@@ -1,6 +1,6 @@
 ---
 name: qou-site-and-workflows
-description: "The deprecated gh-pages site, what each GitHub workflow on qou actually does (all dispatch-only), what is on the gh-pages branch, and where the retired workflows went."
+description: "The gh-pages site and how it is published, what each GitHub workflow on qou actually does, what is on the gh-pages branch, and where the retired workflows went."
 roles: [collaborator]
 input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
 output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
@@ -9,6 +9,21 @@ output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/cha
 # QOU site and GitHub workflows
 
 > Moved verbatim from qou `AGENTS.md` (issue #10342, 2026-11-29). Relative links are rebased to this file location.
+
+## Current state (2026-12-22)
+
+The site is live again. These workflows run on their own; the sections below
+describe the state of 2026-09-27 and are kept for the reasoning only.
+
+| workflow | when | what it does |
+|---|---|---|
+| `site-publish.yml` | hourly, if `main` moved | builds and publishes [the site](https://litlfred.github.io/qou/) |
+| `paper-pdf.yml` | hourly, if a paper path changed | builds every paper and its chapter PDFs |
+| `readme-sync.yml` | after a Paper PDF run, if `main` moved | regenerates README.md between its `folio:*` markers and commits it to `main` (by hand: `bun run cat readme:sync --fetch`) |
+| `publish-health.yml` | after each publish, and every three hours | opens an issue when a publish fails or lags |
+
+`build.yml` last ran on 2026-06-30, and failed. Do not read the state of the
+build from it.
 
 ## Build output (gh-pages) — 🛑 THE RENDERED SITE IS DEPRECATED, AND THIS SECTION DESCRIBED THREE WORKFLOWS THAT DO NOT EXIST
 
@@ -93,7 +108,8 @@ because its billing is not in this state.
 formatting"*. Contents: `lean/` (~9,500 files), `drafts/` (~7,300),
 `rust-api/` (783), `schema-docs/` (206), `python-api/` (20), `papers/` (14),
 plus `qou.pdf`, `main.pdf`, `paper.html`, `visualizer.html`, `axiom-report.txt`,
-`dependency-graph.svg`, `proof-objects.json`, `glossary.json`.
+`dependency-graph.svg`, `glossary.json` (the legacy `proof-objects.json` was
+retired to the Recycle Bin on 2026-12-22 (fsh-guts `retired-legacy-indexes/`)).
 
 🛑 **An earlier version of this paragraph said "every producer of every one of
 those is absent or dead, so the snapshot cannot be refreshed". That is wrong.**

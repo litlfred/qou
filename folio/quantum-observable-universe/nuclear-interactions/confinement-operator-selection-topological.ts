@@ -12,4 +12,7 @@ export default remark({
   ],
   cites: ["kawauchi1996", "rolfsen"],
   tags: ["confinement", "borromean", "brunnian", "topological-selection", "gram-matrix"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): after \"This selection uses no physical input\": \"; the comparison of $\\mathrm{net}$ values with physical data is in [Confined-demand beta decay and confinement universality](#rem:confinement-operator-selection-interpretation).\" Reversed: the interpretation remark now links back here." },
+  ],
 });

@@ -21,6 +21,7 @@ Builds:
      into the nome, NOT an open condition; only EXISTENCE of the period map
      into Bring's period domain remains open.
 """
+import json
 import numpy as np
 import mpmath as mp
 from fractions import Fraction
@@ -40,7 +41,12 @@ def check(name, ok, detail=""):
 # 0. Corpus literature data (Braden-Disney-Hogg / Braden-Northover), NOT fit.
 #    tau0 = -1/2 + i * t0,  j(tau0) = -121945/32,  j(5 tau0) = -25/2,  class 50a.
 # ---------------------------------------------------------------------------
-t0 = mp.mpf('0.186676462462809923206162881363')   # Im tau0 (b2-cm probe, 50dps)
+_BRING_PERIOD_W = json.loads(
+    (_Path(__file__).resolve().parent.parent / "alpha-em-b2-bring-period-matrix.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+t0 = mp.mpf(str(_BRING_PERIOD_W["data"]["braden_disney_hogg_2022_crosscheck"]["im_tau0_80dps"]))
 tau0 = mp.mpc(-mp.mpf('0.5'), t0)
 j_tau0  = Fraction(-121945, 32)
 j_5tau0 = Fraction(-25, 2)

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "spitzer1976",
+  "type": "book",
+  "title": "Principles of Random Walk",
+  "author": [
+    {
+      "family": "Spitzer",
+      "given": "Frank"
+    }
+  ],
+  "edition": "2",
+  "collection-title": "Graduate Texts in Mathematics",
+  "volume": "34",
+  "publisher": "Springer",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4757-4229-9"
+}

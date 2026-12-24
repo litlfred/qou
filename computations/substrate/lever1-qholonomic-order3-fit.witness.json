@@ -1,25 +1,35 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-07-03T00:43:03.843720+00:00",
-  "commitSha": "7826c3d95daac3d608286c8e05212f986dc1e61e",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 64153,
+  "computedAt": "2026-12-16T12:01:11.136035+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "durationMs": 60337,
   "computation": "lever1-qholonomic-order3-fit",
   "scriptFile": "lever1_qholonomic_order3_fit.py",
-  "scriptHash": "b76c175c2654",
-  "scriptCommitSha": "7826c3d95daac3d608286c8e05212f986dc1e61e",
+  "scriptHash": "c6b42a2e1ddb",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/substrate/lever1_qholonomic_order3_fit.py"
+    ],
+    "reproduce": "python3 -u computations/substrate/lever1_qholonomic_order3_fit.py"
   },
   "description": "Stage 4: raises the q-shift order to 3 for the binding period S(m)=Σ_{λ⊢m} dim_q(λ), Σ_{j=0..3} P_j(q,q^m) S(m-j)=0, bar-symmetric bounded-bidegree guess-and-verify with held-out falsification (order-2 re-run as regression). Follows the order-2 negative (Stage 3).",
   "auditOnly": "docs/audits/2026-06-27-lever1-qinvolution-cyclotomic-kernel.md",

@@ -51,6 +51,8 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+import mpmath as mp
+from _precision import fmt, set_compute_dps  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 
 COMP = str(_COMP)
@@ -58,6 +60,7 @@ CEILING = os.path.join(COMP, "probes", "interface-operator-pairwise-ceiling.witn
 
 
 def load_super_pairwise() -> dict:
+    set_compute_dps()
     with open(CEILING, encoding="utf-8") as f:
         w = json.load(f)
     wit = w.get("witness", w)
@@ -65,33 +68,42 @@ def load_super_pairwise() -> dict:
     out = {}
     for r in m.get("rows", []):
         pr = r.get("pairwise_ratios_over_D", {})
-        best = max(float(v) for v in pr.values()) if pr else float("nan")
-        ame = float(r.get("ame_ratio_over_D", "nan"))
+        best = max(mp.mpf(str(v)) for v in pr.values()) if pr else mp.nan
+        ame_raw = r.get("ame_ratio_over_D")
+        ame = mp.mpf(str(ame_raw)) if ame_raw is not None else mp.nan
+        sp_val = (ame / best) if (best and not mp.isnan(best) and not mp.isnan(ame)) else mp.nan
         out[r["atom"]] = {
             "A": int(r["A"]),
             "ame_ratio_over_D": ame,
             "best_pairwise_over_D": best,
-            "super_pairwise": (ame / best) if best and best == best else float("nan"),
+            "super_pairwise": sp_val,
         }
     return out
 
 
 def main() -> int:
+    set_compute_dps()
     sp = load_super_pairwise()
 
     # gate dimensions C(4,A) — the proved SU(4) [1^A] supermultiplet dimension
     dim = {A: math.comb(4, A) for A in range(0, 9)}  # 1,4,6,4,1,0,0,0,0
 
     # locality-match checks
-    A4 = sp.get("4He", {}).get("super_pairwise", float("nan"))
-    A6 = sp.get("6Li", {}).get("super_pairwise", float("nan"))
+    A4 = sp.get("4He", {}).get("super_pairwise", mp.nan)
+    A6 = sp.get("6Li", {}).get("super_pairwise", mp.nan)
     gate_on_le4 = all(dim[A] > 0 for A in range(0, 5))
     gate_off_gt4 = all(dim[A] == 0 for A in range(5, 9))
     peak_at_4 = A4 > sp["3He"]["super_pairwise"] and A4 > sp["D"]["super_pairwise"]
-    off_by_6 = A6 < 1.05  # returned to ~pairwise where C(4,6)=0
+    off_by_6 = A6 < mp.mpf("1.05")  # returned to ~pairwise where C(4,6)=0
 
     per_atom = {
-        atom: {**v, "dim_C4A": dim[v["A"]]}
+        atom: {
+            "A": v["A"],
+            "ame_ratio_over_D": fmt(v["ame_ratio_over_D"]),
+            "best_pairwise_over_D": fmt(v["best_pairwise_over_D"]),
+            "super_pairwise": fmt(v["super_pairwise"]),
+            "dim_C4A": dim[v["A"]],
+        }
         for atom, v in sp.items()
     }
 
@@ -137,8 +149,8 @@ def main() -> int:
 
     print("=== SU(4) [1^A] supermultiplet locality vs measured super-pairwise excess ===")
     print(f"  {'atom':5} {'A':>2} {'C(4,A)':>6} {'super_pairwise':>14}")
-    for atom, v in per_atom.items():
-        print(f"  {atom:5} {v['A']:>2} {v['dim_C4A']:>6} {v['super_pairwise']:>14.3f}")
+    for atom, v in sp.items():
+        print(f"  {atom:5} {v['A']:>2} {dim[v['A']]:>6} {mp.nstr(v['super_pairwise'], 6):>14}")
     print(f"\n  gate ON for A≤4: {gate_on_le4} | OFF for A>4: {gate_off_gt4}")
     print(f"  excess peaks at A=4 (2.093): {peak_at_4} | back to ~pairwise by A=6 (0.944): {off_by_6}")
     print("  VERDICT: LOCALITY MATCH (scope-a). Magnitude derivation is follow-on.")

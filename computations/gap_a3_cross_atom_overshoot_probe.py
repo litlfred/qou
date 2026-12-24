@@ -14,7 +14,8 @@ For each atom K=(Z,N), n=3A:
   overshoot = A(K)·tr_M(β_K) / (−B(K)/m_e)
   bar-mix   = max_λ |w_λ − w_λᵀ| (w_λ = y_λ χ^λ)
 
-Vol_hyp: D=12.776 (Z=1), ³He=⁴He=12.554 (Z=2)  [PR #787 Phase-3 clusters].
+Vol_hyp: mean closure volume of the atom word (atom_closure_volume.py, bean qou-a3lh);
+before 2026-12-24, D=12.776 and ³He=⁴He=12.554, a sum over a degenerate triangulation.
 −B/m_e (AME / m_e=0.51099895 MeV): D=4.353, ³He=15.10, ⁴He=55.37.  # noqa: P31 — docstring; m_e in -B/m_e note
 
 DISCIPLINE: characterises the overshoot/bar-mix ACROSS atoms; proposes NO P_λ and
@@ -29,6 +30,7 @@ from chi_general_word import chi_all_lambda_any
 from mass_at_3A_proper import atom_braid_word_3A
 from lr_coefficients import partitions_of
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 # --- muon anchor: READ, never retyped ---------------------------------------
@@ -45,10 +47,11 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]
 from qou_substrate.witness import _q0_value_for_anchor as _q0_for  # noqa: E402
 
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 Q0 = mp.mpf(_q0_for("muon"))
-VOL = {"D": mp.mpf("12.776"), "3He": mp.mpf("12.554"), "4He": mp.mpf("12.554")}
+VOL = {"D": atom_volume(1, 1), "3He": atom_volume(2, 1), "4He": atom_volume(2, 2)}
 B_OVER_ME = {"D": mp.mpf("4.353"), "3He": mp.mpf("15.10"), "4He": mp.mpf("55.37")}
-ATOMS = [("D", 1, 1), ("3He", 2, 1), ("4He", 2, 2)]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "3He", "4He")]
 
 
 def qint(m):

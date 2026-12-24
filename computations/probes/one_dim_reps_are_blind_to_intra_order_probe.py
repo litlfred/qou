@@ -68,16 +68,14 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-from decimal import Decimal, getcontext
+from fractions import Fraction
 from pathlib import Path
-
-getcontext().prec = 60
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 # The qou-07ts ULP tolerance: one unit in the last place of a 50-dps string.
-ULP_REL = Decimal("1e-49")
+ULP_REL = Fraction(1, 10**49)
 
 ATOMS = (("D", "atom-chi-rust-d"), ("T", "atom-chi-rust-t"), ("3He", "atom-chi-rust-3he"))
 
@@ -118,8 +116,8 @@ def main() -> int:
                 if mo[lam] == mn[lam]:
                     same.append(lam)
                     continue
-                a, b = Decimal(mo[lam]), Decimal(mn[lam])
-                r = abs(a - b) / abs(a) if a else Decimal(0)
+                a, b = Fraction(mo[lam]), Fraction(mn[lam])
+                r = abs(a - b) / abs(a) if a else Fraction(0)
                 (ulp if r <= ULP_REL else moved).append(lam)
 
             invariant = set(same) | set(ulp)

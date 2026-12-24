@@ -1,0 +1,48 @@
+{
+ "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+ "figure": "fig:knot-in-exceptional-divisor",
+ "need": {
+  "audience": "a reader of approach-to-exceptional-divisor",
+  "purpose": "see the three moments: two vortex strands approach p on the base, the base pinches, the strands become a braid whose closure lives in S_p ≅ P¹",
+  "point": "Blowing up p replaces it by S_p ≅ P¹; the two approaching vortex cores become two strands of one braid, and the closed braid is a knot (link) in the exceptional divisor.",
+  "placement": "brings-surface/approach-to-exceptional-divisor",
+  "medium": [
+   "web",
+   "print"
+  ],
+  "kind": "math"
+ },
+ "spec": {
+  "sources": [
+   "sec:approach-to-exceptional-divisor",
+   "rem:meridian-exceptional-divisor-note",
+   "computations/figures/knot_exceptional_divisor/knot_exceptional_divisor.py"
+  ],
+  "parameters": {
+   "braid": "σ₀² ∈ B₂ (electron word, owner ruling 2026-12-13); n selectable 2..5 on the page",
+   "base": "schematic, labelled (no base metric is defined)"
+  },
+  "mustShow": [
+   "M1 Three panels: approach, pinch, braid in S_p.",
+   "M2 S_p drawn as a sphere above p, the closed braid on it.",
+   "M3 Strand colours kept across panels."
+  ],
+  "claims": [
+   {
+    "text": "closure of σ₀² is the Hopf link: 2 components, linking number 1, <> = −A⁴ − A⁻⁴, V = −t^{1/2} − t^{5/2}",
+    "status": "computed",
+    "ref": "knot_exceptional_divisor.py (state sum)"
+   },
+   {
+    "text": "blowing up p replaces it by S_p ≅ P¹",
+    "status": "cited",
+    "ref": "def:exceptional-divisor"
+   }
+  ],
+  "invariants": [
+   "I1 page bracket = mirror state-sum bracket for n = 2..5",
+   "I2 trefoil (n = 3) V = t + t³ − t⁴"
+  ]
+ },
+ "rule": "Owner 2026-11-29: snapshots of live simulations; any q is illustrative and labelled, never q0; exact arithmetic (BigInt rationals in the page, sympy/mpmath mirror)."
+}

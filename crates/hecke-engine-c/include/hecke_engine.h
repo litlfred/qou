@@ -24,9 +24,9 @@ extern "C" {
 const char *qou_hecke_version(void);
 
 /**
- * Markov parameter z = q^3 / (q^2 + 1) -- trace convention D
+ * Markov parameter z = q^3 / (q^2 + 1) — trace convention D
  * (SU(2)/Temperley-Lieb). Convention C excised 2026-08-09; see
- * docs/coordination/trace-convention-registry.md.
+ * `docs/coordination/trace-convention-registry.md`.
  */
 double qou_hecke_markov_z(double q);
 
@@ -39,8 +39,15 @@ double qou_hecke_h(double q);
  * Markov-trace weights on the NF basis.
  *
  * `out` must point to at least 6 contiguous `double`s. Fills:
- *   out[0..6] = [1, z, z, z^2, z^2, z^3]
- * where z = qou_hecke_markov_z(q).
+ *   out[0..6] = [1, z, z, z^2, z^2, h*z^2 + z]
+ * where z = qou_hecke_markov_z(q) and h = qou_hecke_h(q).
+ *
+ * Convention D (qou-m7py, 2026-08-15): the production Markov trace,
+ * matching `pyhecke.gram.TR_M`. The legacy `z³` weights are
+ * `hecke_engine::gram::trace_weights`.
+ * # Safety
+ *
+ * `out` must be null or point to at least 6 writable `double`s.
  */
 void qou_hecke_trace_weights(double q, double *out);
 
@@ -49,6 +56,9 @@ void qou_hecke_trace_weights(double q, double *out);
  *
  * `out` must point to at least 36 contiguous `double`s. Fills:
  *   out[i*6 + j] = G[i][j]   for i, j in 0..6
+ * # Safety
+ *
+ * `out` must be null or point to at least 36 writable `double`s.
  */
 void qou_hecke_gram_matrix_flat(double q, double *out);
 
@@ -69,6 +79,11 @@ double qou_hecke_gram_det(double q);
  * matching the Rust `&[(i32, u32)]` tuple shape.
  *
  * Returns 0.0 if any input pointer is null with non-zero length.
+ * # Safety
+ *
+ * `shape` must point to `shape_len` readable `size_t`s, and `word_gens`
+ * and `word_exps` must each point to `word_len` readable entries
+ * (any of them may be null when its length is 0).
  */
 double qou_hecke_chi_lambda_braid(const uintptr_t *shape,
                                   uintptr_t shape_len,
@@ -112,6 +127,11 @@ int64_t qou_hecke_lr_coefficient(const uintptr_t *lambda,
  * bytes plus a NUL.
  *
  * Returns 3 if any required pointer is null or `out_buf_len == 0`.
+ * # Safety
+ *
+ * `word_signs` and `word_gens` must each point to `word_len` readable
+ * entries, `q_str` must be a valid NUL-terminated C string, and
+ * `out_buf` must point to `out_buf_len` writable bytes.
  */
 int qou_hecke_tr_m_atomic_mpfr(const int8_t *word_signs,
                                const int32_t *word_gens,
