@@ -140,3 +140,9 @@ outside qou and can move to B later without changing any rendered output.
 
 The 2927 stale witnesses are a separate finding about producers, not about
 rendering. They are recorded here and not touched.
+
+## 7. Decision
+
+The owner chose A on 2026-12-24 (DR-2573). The source list is
+[`folio/values/constant-sources.json`](../../folio/values/constant-sources.json),
+starting with `q_0`.
