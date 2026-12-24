@@ -22,7 +22,6 @@ import json
 from pathlib import Path
 from mpmath import mp
 
-mp.dps = 80
 
 
 def nz_re_volume(r: mp.mpf, phi: mp.mpf) -> mp.mpf:
@@ -106,6 +105,11 @@ def run_checks() -> dict:
 
 
 def main() -> None:
+    with mp.workdps(max(80, mp.dps)):
+        _run_main()
+
+
+def _run_main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--commit-sha", default="0000000000000000000000000000000000000000")
     parser.add_argument("--out", default="")

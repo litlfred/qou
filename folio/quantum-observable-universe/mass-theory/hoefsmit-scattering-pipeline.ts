@@ -19,6 +19,7 @@ export default conjecture({
     "pipeline",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-24", body: "The `[PLCorrectnessHypotheses]` binder of `hoefsmit_pipeline_conditional` is dropped and the class is in the Recycle Bin (fsh-guts `retired-lean/qou-szd6-2026-12-24`; owner card 2026-12-24): its one field was `0 \u2264 0`, and no block states a Picard\u2013Lefschetz claim for it to carry. The baryon period-ratio dependence is not in Lean." },
     {
       kind: "caveat",
       date: "2026-11-24",
