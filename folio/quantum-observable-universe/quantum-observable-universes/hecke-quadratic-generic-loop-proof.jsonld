@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-quadratic-generic-loop",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-quadratic-generic-loop",
+  "kind": "proof",
+  "title": "Proof of the Hecke quadratic at a generic loop value",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-hecke-quadratic-generic-loop"
+  ],
+  "text": "hecke-quadratic-generic-loop-proof.md",
+  "provenance": "authored"
+}

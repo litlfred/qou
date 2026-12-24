@@ -194,6 +194,8 @@ export default chapter({
         "vacuum-loop-extension-proof",
         "tl-braiding-quadratic",
         "tl-braiding-quadratic-proof",
+        "hecke-quadratic-generic-loop",
+        "hecke-quadratic-generic-loop-proof",
         "component-chirality-gluing",
         "component-chirality-gluing-proof",
         "causal-chirality-sheaf",
