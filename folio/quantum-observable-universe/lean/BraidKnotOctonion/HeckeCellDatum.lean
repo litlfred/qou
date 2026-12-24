@@ -47,6 +47,8 @@ def Shape (n : ℕ) : Type := Nat.Partition (n + 1)
 
 noncomputable instance (n : ℕ) : Fintype (Shape n) := inferInstanceAs (Fintype (Nat.Partition (n + 1)))
 
+instance (n : ℕ) : DecidableEq (Shape n) := inferInstanceAs (DecidableEq (Nat.Partition (n + 1)))
+
 noncomputable instance (n : ℕ) : PartialOrder (Shape n) where
   le p p' := p = p' ∨ lexGtOn (n + 1) (shape (n := n) p') (shape (n := n) p)
   lt p p' := lexGtOn (n + 1) (shape (n := n) p') (shape (n := n) p)

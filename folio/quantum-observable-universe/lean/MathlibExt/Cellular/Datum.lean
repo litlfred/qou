@@ -302,12 +302,11 @@ theorem cellHom_m_eq_zero {l l' : L} (h : ¬ l ≤ l') (a t : T l) :
 
 section Split
 
-variable [Fintype L]
+variable [Fintype L] [DecidableEq L]
 
 /-- If every form is a perfect pairing, the cell representations together are surjective. -/
 theorem surjective_cellHom (h : ∀ l, Function.Bijective (D.formL l)) :
     Function.Surjective (Pi.algHom K (fun l => Module.End K (T l → K)) D.cellHom) := by
-  classical
   set Φ := Pi.algHom K (fun l => Module.End K (T l → K)) D.cellHom with hΦ
   have key : ∀ l, ∀ f : Module.End K (T l → K), Pi.single l f ∈ Φ.range := by
     intro l
@@ -335,7 +334,7 @@ theorem surjective_cellHom (h : ∀ l, Function.Bijective (D.formL l)) :
         have hl' : ∀ l', ¬ l ≤ l' → D.cellHom l' y = 0 := fun l' h' => by
           simp only [hy, map_sum, map_smul, D.cellHom_m_eq_zero h', smul_zero, sum_const_zero]
         have e : (Pi.single l (g.smulRight (Pi.single a 1)) : ∀ l, Module.End K (T l → K))
-            = Φ y - ∑ l' ∈ univ.filter (l < ·), Pi.single l' (D.cellHom l' y) := by
+            = Φ y - ∑ l' ∈ univ.filter (· ≠ l), Pi.single l' (D.cellHom l' y) := by
           funext l'
           rw [Pi.sub_apply, Finset.sum_apply]
           show _ = D.cellHom l' y - _
@@ -345,19 +344,20 @@ theorem surjective_cellHom (h : ∀ l, Function.Bijective (D.formL l)) :
             rw [Pi.single_eq_same, hl, sum_eq_zero, sub_zero]
             intro x _
             split_ifs with h2
-            · rw [Pi.single_eq_of_ne h2.ne]
+            · rw [Pi.single_eq_of_ne (Ne.symm h2)]
             · rfl
-          · rw [Pi.single_eq_of_ne h1, sum_eq_single l', Pi.single_eq_same]
-            · by_cases h2 : l < l'
-              · rw [if_pos h2, sub_self]
-              · rw [if_neg h2, hl' l' fun h3 => h2 (lt_of_le_of_ne h3 (Ne.symm h1)), sub_zero]
+          · rw [Pi.single_eq_of_ne h1, sum_eq_single l', Pi.single_eq_same, if_pos h1, sub_self]
             · intro x _ hx
               split_ifs
               · rw [Pi.single_eq_of_ne hx.symm]
               · rfl
             · exact fun h2 => absurd (mem_univ _) h2
         rw [e]
-        exact sub_mem ⟨y, rfl⟩ (sum_mem fun l' hl' => ih l' (mem_filter.1 hl').2 _)
+        refine sub_mem ⟨y, rfl⟩ (sum_mem fun l' h' => ?_)
+        by_cases h2 : l ≤ l'
+        · exact ih l' (lt_of_le_of_ne h2 (Ne.symm (mem_filter.1 h').2)) _
+        · rw [hl' l' h2, Pi.single_zero]
+          exact zero_mem _
       intro f
       have e : f = ∑ a, ((LinearMap.proj a : (T l → K) →ₗ[K] K) ∘ₗ f).smulRight (Pi.single a 1) := by
         refine LinearMap.ext fun v => funext fun u => ?_
