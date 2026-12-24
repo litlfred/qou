@@ -1,0 +1,44 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-ph-0405028v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-ph-0405028v2#theorem:10",
+   "kind": "theorem",
+   "number": "10",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Transcendental.HikamiPoincareSphere.hikami_theorem_10",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/HikamiPoincareSphere.lean",
+      "line": 46
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.HikamiPoincareSphere",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.HikamiPoincareSphere/QOU.Transcendental.HikamiPoincareSphere.hikami_theorem_10",
+     "description": {
+      "layer": "L2",
+      "text": "**Hikami 2005, Theorem 10.** For `N ≥ 2` the Reshetikhin-Turaev invariant `τ_N` of the Poincaré\nsphere, given by the surgery with framings `0; -2, 3, 5`, satisfies\n`e^{2πi/N} (e^{2πi/N} - 1) τ_N = 1 + (1/2) e^{-πi/(60N)} Φ(1/N)`, where `Φ(1/N)` is the limit at `1/N`,\nfrom the upper half-plane, of the convergent series `Φ(τ) = ∑ χ(n) e^{πi n² τ/60}`."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ],
+ "source": {
+  "title": "On the quantum invariant for the Brieskorn homology spheres",
+  "reference": "hikami2005brieskorn",
+  "authors": [
+   "Kazuhiro Hikami"
+  ],
+  "issued": "2005",
+  "container": "International Journal of Mathematics",
+  "url": "https://arxiv.org/abs/math-ph/0405028"
+ }
+}

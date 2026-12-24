@@ -1,0 +1,123 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1705.10485v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1705.10485v2#corollary:30",
+   "kind": "corollary",
+   "number": "30",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Observations.QCltFMN.fmnCorollary30",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN/Corollary30.lean",
+      "line": 28
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.Observations.QCltFMN.Corollary30",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.QCltFMN.Corollary30/QOU.Observations.QCltFMN.fmnCorollary30",
+     "description": {
+      "layer": "L2",
+      "text": "**Féray–Méliot–Nikeghbali, Corollary 30**, proved with the constant `76.36` of the source\nand only a finite moment generating function near `0`.\n\n\n-- Ref: [feray-meliot-nikeghbali2019] Corollary 30, §4.1"
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Berry-Esseen bound from uniform cumulant bounds",
+   "pages": "28-31",
+   "section": "Cumulants, zone of control and Kolmogorov bound",
+   "sectionFile": "sections/sec-017-41-cumulants-zone-of-control-and-kolmogorov-boun.md",
+   "excerpt": {
+    "text": "Let S_n be a sequence with uniform bounds on cumulants with parameters (D_n, N_n, A) (Definition 28) and let Y_n = S_n / sqrt(Var(S_n)). Then d_Kol(Y_n, N(0,1)) <= (76.36 A^3 / sigma~_n^3) sqrt(D_n / N_n), where sigma~_n^2 = Var(S_n)/(N_n D_n) (so sigma~_n^2 <= 2A^2). Remark 31 refines this to d_Kol <= 27.55 ((A/sigma~_n)^3 + A/sigma~_n) sqrt(D_n/N_n).",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1705.10485v2/corollary-30.png",
+    "page": 28,
+    "width": 1003,
+    "height": 306,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1705.10485v2#proposition:59",
+    "kind": "proposition",
+    "status": "none",
+    "number": "59",
+    "pages": "49-53",
+    "block": "prop-sec-025-01"
+   },
+   {
+    "claim": "arxiv-1705.10485v2#definition:28",
+    "kind": "definition",
+    "status": "none",
+    "number": "28",
+    "pages": "28-31"
+   },
+   {
+    "claim": "arxiv-1705.10485v2#corollary:30",
+    "kind": "corollary",
+    "status": "proved",
+    "number": "30",
+    "pages": "28-31",
+    "lean": [
+     {
+      "name": "QOU.Observations.QCltFMN.fmnCorollary30",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.QCltFMN.Corollary30/QOU.Observations.QCltFMN.fmnCorollary30"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "none": 2
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 6,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/ac412bd79a795f3195b976780b339d182296c0ea/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ac412bd79a795f3195b976780b339d182296c0ea/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Mod-$\\phi$ convergence, II: Estimates on the speed of convergence",
+  "reference": "feray-meliot-nikeghbali2019",
+  "authors": [
+   "Valentin Féray",
+   "Pierre-Loïc Méliot",
+   "Ashkan Nikeghbali"
+  ],
+  "issued": "2019",
+  "container": "Séminaire de Probabilités L",
+  "url": "https://doi.org/10.1007/978-3-030-28535-7_15"
+ }
+}

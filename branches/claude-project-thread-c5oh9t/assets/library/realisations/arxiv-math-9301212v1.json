@@ -1,0 +1,134 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-9301212v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-9301212v1#theorem:A",
+   "kind": "theorem",
+   "number": "A",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MobiusEnergy.bryson_freedman_he_wang_theorem_A",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MobiusEnergy/TheoremA.lean",
+      "line": 31
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.MobiusEnergy.TheoremA",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.MobiusEnergy.TheoremA/MobiusEnergy.bryson_freedman_he_wang_theorem_A",
+     "description": {
+      "layer": "L2",
+      "text": "**Bryson–Freedman–He–Wang, Theorem A.** Every rectifiable loop has Möbius energy at least `4`.\nThe round circle of every radius is a rectifiable loop of energy `4`. The image of a loop of\nenergy `4` is a round circle, and the loop runs around it once."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-1",
+   "section": "Page 1",
+   "sectionFile": "sections/page-001.md",
+   "block": "thm-page-001-01",
+   "excerpt": {
+    "text": "Among all rectiﬁable loops γ: S1 →R3, round circles have the least energy (E (round circle) = 4) and any γ of least energy parameterizes a round circle. 1991 Mathematics Subject Classiﬁcation. Primary 57M25, 49Q10; Secondary 53A04, 57N45, 58E30. Received by the editors April 14, 1992 The ﬁrst author thanks the San Diego Supercomputer Center for use of their facilities. The second and fourth author",
+    "truncated": true,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-9301212v1#theorem:A",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "A",
+    "pages": "1-1",
+    "block": "thm-page-001-01",
+    "lean": [
+     {
+      "name": "MobiusEnergy.bryson_freedman_he_wang_theorem_A",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.MobiusEnergy.TheoremA/MobiusEnergy.bryson_freedman_he_wang_theorem_A"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:B",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "2-2",
+    "block": "thm-page-002-01"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:C",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "C",
+    "pages": "2-2",
+    "block": "thm-page-002-02"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:D",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "D",
+    "pages": "2-2",
+    "block": "thm-page-002-03"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#cor-page-002-04",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "pages": "2-2",
+    "block": "cor-page-002-04"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:E",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "E",
+    "pages": "2-2",
+    "block": "thm-page-002-05"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "paper-cited": 5
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 41,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MobiusEnergy",
+     "files": 40,
+     "href": "https://github.com/litlfred/qou/tree/ac412bd79a795f3195b976780b339d182296c0ea/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MobiusEnergy"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ac412bd79a795f3195b976780b339d182296c0ea/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Möbius invariance of knot energy",
+  "reference": "bryson-freedman-he-wang1993",
+  "authors": [
+   "Steve Bryson",
+   "Michael H. Freedman",
+   "Zheng-Xu He",
+   "Zhenghan Wang"
+  ],
+  "issued": "1993",
+  "container": "Bulletin of the American Mathematical Society",
+  "url": "https://arxiv.org/abs/math/9301212"
+ }
+}

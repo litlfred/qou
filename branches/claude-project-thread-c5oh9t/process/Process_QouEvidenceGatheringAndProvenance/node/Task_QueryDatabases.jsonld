@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/node/Task_QueryDatabases.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-c5oh9t",
+    "sha": "ac412bd79a795f3195b976780b339d182296c0ea",
+    "pr": "claude/project-thread-c5oh9t",
+    "run": "51540923738"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/node/Task_QueryDatabases",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Query DOI, arXiv, PubMed, Scholar & data registries",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance",
+      "inLane": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance#flow/Flow_2"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance#flow/Flow_3"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

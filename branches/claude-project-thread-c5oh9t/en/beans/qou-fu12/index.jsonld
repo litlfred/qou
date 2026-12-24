@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fu12",
+  "dcterms:title": "Fulman math/0305423 Theorem 1.2: Berry-Esseen bound for Kerov central limit theorem under Plancherel measure",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T08:07:00Z",
+  "dcterms:modified": "2026-12-24T08:07:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fu12--fulman-theorem-1-2-berry-esseen-kerov-clt.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-math-0305423v3#theorem:1.2`, cited by `mass-archimedean-realisation/jet-convergence-classical-limit.md`.\n\nPlan (not Fulman's route by Stein's method): the content sum of the Plancherel growth process is a martingale whose\nconditional variances are constants (Kerov's transition moments 0 and q). A recursion for the characteristic function,\nthen Esseen's smoothing inequality, which is already proved in the corpus. Frobenius' formula links the content sum to the\ncharacter ratio. No scored value uses the theorem.\n\n## Done when\n\n- [ ] First, second and averaged fourth moments of the transition measure\n- [ ] Bound for the characteristic function\n- [ ] The theorem with the cited constant, for the character of the Specht module\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

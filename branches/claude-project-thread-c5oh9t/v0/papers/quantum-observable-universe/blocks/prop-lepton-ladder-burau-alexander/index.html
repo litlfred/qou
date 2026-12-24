@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:lepton-ladder-burau-alexander</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lepton-ladder-burau-alexander",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-ladder-burau-alexander",
+  "kind": "proposition",
+  "title": "The lepton ladder's Alexander polynomials from the coloured Burau matrices",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-alexander"
+  ],
+  "cites": [
+    "references/birman1974"
+  ],
+  "tags": [
+    "generation",
+    "leptons",
+    "alexander-polynomial",
+    "burau",
+    "three-braid",
+    "two-component-link"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.LeptonAlexander.ladder_alexander",
+  "text": "lepton-ladder-burau-alexander.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-burau-alexander/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:lepton-ladder-burau-alexander</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-burau-alexander</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:lepton-ladder-burau-alexander">en/quantum-observable-universe/#prop:lepton-ladder-burau-alexander</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.7.44</span> <strong>The lepton ladder's Alexander polynomials from the coloured Burau matrices.</strong> <a href="../../../../../en/quantum-observable-universe/#thm:closed-braid-alexander">The Alexander polynomial of a closed coloured braid</a> can be read off from one minor of its coloured Burau matrix. This is carried out here for the three lepton words <code class="language-math math-inline">e = \sigma_0\sigma_1\sigma_0</code>, <code class="language-math math-inline">\mu = \sigma_0^4\sigma_1^{-1}</code> and <code class="language-math math-inline">\tau = \sigma_0^6\sigma_1^{-1}</code>, and for all words <code class="language-math math-inline">\sigma_0^{2k}\sigma_1^{-1}</code> with <code class="language-math math-inline">k \ge 0</code>.</p>
+<p>Each closure has two components. Colour each strand by its component, <code class="language-math math-inline">t_1</code> for the component of strand <code class="language-math math-inline">0</code> and <code class="language-math math-inline">t_2</code> for the other one. The colours of the three strands are <code class="language-math math-inline">(t_1, t_2, t_1)</code> for <code class="language-math math-inline">e</code> and <code class="language-math math-inline">(t_1, t_2, t_2)</code> for <code class="language-math math-inline">\sigma_0^{2k}\sigma_1^{-1}</code>, and the word returns them to their places.</p>
+<p><strong>Proposition.</strong> <em>Let <code class="language-math math-inline">M_{00}(w)</code> be the minor of <code class="language-math math-inline">I - B(w)</code> without the first row and column. Over every commutative ring, for units <code class="language-math math-inline">t_1, t_2</code> and <code class="language-math math-inline">k \ge 0</code>,</em></p>
+<pre><code class="language-math math-display">M_{00}(e) = 1 - t_1, \qquad
+M_{00}\bigl(\sigma_0^{2k}\sigma_1^{-1}\bigr) = t_2^{-1}(1 - t_1)\sum_{j=0}^{k-1}(t_1t_2)^j .</code></pre>
+<p><em>Let <code class="language-math math-inline">A</code> be a domain and <code class="language-math math-inline">t_2 \neq 1</code> a unit of <code class="language-math math-inline">A</code>. Over <code class="language-math math-inline">A[t_1^{\pm1}]</code> the Alexander polynomials of the closures are, up to units,</em></p>
+<pre><code class="language-math math-display">\Delta_e = 1, \qquad
+\Delta_{\sigma_0^{2k}\sigma_1^{-1}} = \sum_{j=0}^{k-1}(t_1t_2)^j .</code></pre>
+<p><em>In particular <code class="language-math math-inline">\Delta_\mu = 1 + t_1t_2</code> and <code class="language-math math-inline">\Delta_\tau = 1 + t_1t_2 + (t_1t_2)^2</code>.</em></p>
+<p>For <code class="language-math math-inline">A = \mathbb{Z}[t_2^{\pm1}]</code> the ring is <code class="language-math math-inline">\mathbb{Z}[t_1^{\pm1}, t_2^{\pm1}]</code>, and the units are the monomials <code class="language-math math-inline">\pm t_1^at_2^b</code>.</p>
+<p><em>Proof.</em> Let <code class="language-math math-inline">e_0, e_1, e_2</code> be the standard basis and <code class="language-math math-inline">S_k = \sum_{j&#x3C;k}(t_1t_2)^j</code>. The rows of <code class="language-math math-inline">B(\sigma_0^{2k}\sigma_1^{-1})</code> are</p>
+<pre><code class="language-math math-display">\begin{aligned}
+r_0 &#x26;= e_2 + \bigl((t_1t_2)^k + (1 - t_1)S_k\bigr)(e_0 - e_2),\\
+r_1 &#x26;= e_2 + (1 - t_1)S_k\,(e_0 - e_2),\\
+r_2 &#x26;= t_2^{-1}e_1 + (1 - t_2^{-1})e_2 .
+\end{aligned}</code></pre>
+<p>This is an induction on <code class="language-math math-inline">k</code>. For <code class="language-math math-inline">k = 0</code> the matrix is that of <code class="language-math math-inline">\sigma_1^{-1}</code>. In front of a word that starts with the colours <code class="language-math math-inline">(t_1, t_2, t_2)</code>, the right-hand letter of <code class="language-math math-inline">\sigma_0\sigma_0</code> acts first. It replaces <code class="language-math math-inline">(r_0, r_1)</code> by <code class="language-math math-inline">\bigl((1 - t_1)r_0 + t_1r_1,\ r_0\bigr)</code>. The left-hand letter then replaces the pair <code class="language-math math-inline">(r_0', r_1')</code> so obtained by <code class="language-math math-inline">\bigl((1 - t_2)r_0' + t_2r_1',\ r_0'\bigr)</code>. The new second row is <code class="language-math math-inline">r_1 + (1 - t_1)(r_0 - r_1)</code>, and the difference of the two rows is multiplied by <code class="language-math math-inline">t_1t_2</code>. Since <code class="language-math math-inline">r_0 - r_1 = (t_1t_2)^k(e_0 - e_2)</code>, this is the claim for <code class="language-math math-inline">k + 1</code>.</p>
+<p>The entries of <code class="language-math math-inline">I - B</code> in the rows and columns <code class="language-math math-inline">1, 2</code> are <code class="language-math math-inline">1</code> and <code class="language-math math-inline">-1 + (1 - t_1)S_k</code> in row <code class="language-math math-inline">1</code>, and <code class="language-math math-inline">-t_2^{-1}</code> and <code class="language-math math-inline">t_2^{-1}</code> in row <code class="language-math math-inline">2</code>. Their determinant is <code class="language-math math-inline">t_2^{-1}(1 - t_1)S_k</code>. For <code class="language-math math-inline">e</code> the product of the three matrices is computed directly.</p>
+<p>Over <code class="language-math math-inline">A[t_1^{\pm1}]</code>, an element is divisible by <code class="language-math math-inline">t_1 - 1</code> exactly when its value at <code class="language-math math-inline">t_1 = 1</code> is <code class="language-math math-inline">0</code>. So <code class="language-math math-inline">t_1 - 1</code> is prime, because <code class="language-math math-inline">A</code> is a domain. It does not divide <code class="language-math math-inline">t_2 - 1</code>, whose value at <code class="language-math math-inline">t_1 = 1</code> is <code class="language-math math-inline">t_2 - 1 \neq 0</code>. The theorem therefore applies with <code class="language-math math-inline">c_a = t_1</code> and <code class="language-math math-inline">c_b = t_2</code>, and <code class="language-math math-inline">M_{00} = (t_1 - 1)\Delta</code>. Cancelling <code class="language-math math-inline">t_1 - 1</code> gives <code class="language-math math-inline">\Delta = -1</code> for <code class="language-math math-inline">e</code> and <code class="language-math math-inline">\Delta = -t_2^{-1}S_k</code> for <code class="language-math math-inline">\sigma_0^{2k}\sigma_1^{-1}</code>. These are <code class="language-math math-inline">1</code> and <code class="language-math math-inline">S_k</code> up to units. <code class="language-math math-inline">\square</code></p>
+<p>The proposition is a statement about the presentation of the group of the closure. By Artin's theorem <span class="cite" data-keys="birman1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/birman1974/">Birman 1974</a>]</span> that group is the fundamental group of the link complement, so these are the two-variable Alexander polynomials of the links. The link itself is the torus link <code class="language-math math-inline">T(2,2k)</code>: Markov moves turn <code class="language-math math-inline">\sigma_0^{2k}\sigma_1^{-1}</code> into <code class="language-math math-inline">\sigma_0^{2k}</code> on two strands, and <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> into <code class="language-math math-inline">\sigma_0^2</code>. These two facts are background and are not part of the proof.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-burau-alexander.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-burau-alexander.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:lepton-ladder-burau-alexander</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The lepton ladder's Alexander polynomials from the coloured Burau matrices</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary</li><li>papers/quantum-observable-universe/blocks/thm-closed-braid-alexander</li></ul></dd>
+<dt>cites</dt><dd>references/birman1974</dd>
+<dt>tags</dt><dd><ul><li>generation</li><li>leptons</li><li>alexander-polynomial</li><li>burau</li><li>three-braid</li><li>two-component-link</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BringsSurface.LeptonAlexander.ladder_alexander</dd>
+<dt>text</dt><dd>lepton-ladder-burau-alexander.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

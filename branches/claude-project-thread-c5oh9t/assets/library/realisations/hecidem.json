@@ -1,0 +1,153 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "hecidem",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "hecidem#lemma:5.6",
+   "kind": "lemma",
+   "number": "5.6",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.AistonMorton.rowSum_murphy",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/AistonMorton/MurphyValue.lean",
+      "line": 405
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.AistonMorton.MurphyValue",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.AistonMorton.MurphyValue/QOU.BraidKnot.AistonMorton.rowSum_murphy",
+     "description": {
+      "layer": "L2",
+      "text": "**Aiston-Morton, Lemma 5.6.** The Murphy element of the cell number `x` between the symmetriser of the\nrows and the antisymmetriser of the columns is the scalar `s^c [c]`, `c` the content of the cell."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "hecidem#proposition:6.2",
+   "kind": "proposition",
+   "number": "6.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.AistonMorton.aiston_morton_proposition_6_2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/AistonMorton/Projection.lean",
+      "line": 282
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.AistonMorton.Projection",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.AistonMorton.Projection/QOU.BraidKnot.AistonMorton.aiston_morton_proposition_6_2",
+     "description": {
+      "layer": "L2",
+      "text": "**Aiston-Morton, Proposition 6.2.** Let `L` be a field and `q` a nonzero element that is not a root of\nunity. For every Young diagram `λ` with `r + 1` cells the endomorphism of `V^{⊗(r+1)}` given by `e_λ` is a\nnonzero multiple of a projection `P` onto one copy of the simple `U_q(sl_d)`-module of `λ`. The projection\ncommutes with `U_q(sl_d)`, and the module is `0` exactly when `λ` has more than `d` rows."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "hecidem#theorem:4.7",
+   "kind": "theorem",
+   "number": "4.7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.AistonMorton.aiston_morton_theorem_4_7",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/AistonMorton/Idempotent.lean",
+      "line": 141
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.AistonMorton.Idempotent",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.AistonMorton.Idempotent/QOU.BraidKnot.AistonMorton.aiston_morton_theorem_4_7",
+     "description": {
+      "layer": "L2",
+      "text": "**Aiston-Morton, Theorem 4.7.** The elements `e_λ` of distinct Young diagrams with `n + 1` cells are\northogonal, and every `e_λ` is a quasi-idempotent."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "hecidem#theorem:5.5",
+   "kind": "theorem",
+   "number": "5.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.AistonMorton.aiston_morton_theorem_5_5",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/AistonMorton/Central.lean",
+      "line": 442
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.AistonMorton.Central",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.AistonMorton.Central/QOU.BraidKnot.AistonMorton.aiston_morton_theorem_5_5",
+     "description": {
+      "layer": "L2",
+      "text": "**Aiston-Morton, Theorem 5.5.** The full curl acts on `e_λ` by the framing factor\n`f_λ = x^{|λ|²} v^{-|λ|} s^{n_λ}`."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "hecidem#theorem:5.7",
+   "kind": "theorem",
+   "number": "5.7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.AistonMorton.aiston_morton_theorem_5_7",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/AistonMorton/Central.lean",
+      "line": 267
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.AistonMorton.Central",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.AistonMorton.Central/QOU.BraidKnot.AistonMorton.aiston_morton_theorem_5_7",
+     "description": {
+      "layer": "L2",
+      "text": "**Aiston-Morton, Theorem 5.7.** The sum `M` of the Murphy elements is central in the Hecke algebra on\n`n + 1` strings, and `M e_λ = m_λ e_λ` with `m_λ = ∑ s^{j-i} [j-i]`, where\n`(s - s⁻¹) m_λ = ∑ (s^{2 (j-i)} - 1)`. If the powers of `s²` are linearly independent over `ℤ`, then `λ` is\ndetermined by `m_λ` among the Young diagrams with the same number of cells."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ],
+ "source": {
+  "title": "Idempotents of Hecke algebras of type A",
+  "reference": "aiston-morton-1997",
+  "authors": [
+   "A. K. Aiston",
+   "H. R. Morton"
+  ],
+  "issued": "1998",
+  "container": "Journal of Knot Theory and Its Ramifications",
+  "url": "https://arxiv.org/abs/q-alg/9702017"
+ }
+}
