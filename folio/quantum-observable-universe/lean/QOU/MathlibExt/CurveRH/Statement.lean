@@ -96,6 +96,19 @@ theorem curveRH_iff_normSq {ι : Type*} [Fintype ι] {α : ι → ℂ} (h0 : ∀
   rw [aeval_def, ← eval_map]
   rfl
 
+/-- In an ordered commutative ring, `0 ≤ x, y ≤ q` and `x y = q²` force `x = q`. -/
+theorem eq_of_mul_eq_sq {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {x y q : R} (hq : 0 < q) (hx : 0 ≤ x) (hxq : x ≤ q) (hyq : y ≤ q) (h : x * y = q * q) :
+    x = q := by
+  nlinarith [mul_le_mul_of_nonneg_left hyq hx]
+
+/-- If `|αᵢ|² ≤ q` for all `i` and `αᵢ α_{σ i} = q` for a map `σ`, then `|αᵢ|² = q`. -/
+theorem normSq_eq_of_pairing {ι : Type*} {q : ℝ} (hq : 0 < q) (α : ι → ℂ) (σ : ι → ι)
+    (hσ : ∀ i, α i * α (σ i) = q) (h : ∀ i, Complex.normSq (α i) ≤ q) (i : ι) :
+    Complex.normSq (α i) = q :=
+  eq_of_mul_eq_sq hq (Complex.normSq_nonneg _) (h i) (h (σ i)) (by
+    rw [← map_mul, hσ, Complex.normSq_ofReal])
+
 /-- **Cauchy–Schwarz** for `|z|²`: `|∑ β_i|² ≤ n ∑ |β_i|²`. -/
 theorem normSq_sum_le {ι : Type*} (s : Finset ι) (β : ι → ℂ) :
     Complex.normSq (∑ i ∈ s, β i) ≤ s.card * ∑ i ∈ s, Complex.normSq (β i) := by
