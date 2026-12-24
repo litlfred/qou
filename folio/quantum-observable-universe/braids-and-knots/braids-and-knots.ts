@@ -255,6 +255,8 @@ export default chapter({
         "restricted-partitions-crystal-proof",
         "basic-module-crystal-base",
         "basic-module-crystal-base-proof",
+        "modular-branching-rule",
+        "modular-branching-rule-proof",
         "hoefsmit-ew-cell-content",
         "hoefsmit-ew-cell-content-table2-data",
         "feynman-eigenbasis-decomposition",
