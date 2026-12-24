@@ -2,13 +2,13 @@
 # qou-nuw5
 $schema: bean/1.0.0
 title: 45 source-ledger rows cite a local file that was never committed (43 'verified-clean') — re-fetch or downgrade
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T16:00:20Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-24T00:35:00Z
 parent: qou-5vkl
 ---
 
@@ -27,3 +27,6 @@ Thread "Work the backlog, lane 1 of 3 (evening)". arXiv is reachable from this c
 
 ## 2026-12-22
 PR #17310 merged: the 36 arXiv rows are re-pointed. Left: the 4 non-arXiv and 13 qou-private rows.
+
+## 2026-12-24: claimed
+Claimed by thread "Drain the exposition backlog lane": the 17 rows left after PR #17310.

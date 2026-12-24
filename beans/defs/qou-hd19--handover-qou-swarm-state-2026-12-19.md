@@ -2,7 +2,7 @@
 # qou-hd19
 $schema: bean/1.0.0
 title: '2026-12-19 swarm handover: per-thread status of the Dec 18 sibling wave (SM conditionals, three-volume reorg, base-ring and Module.End ports)'
-status: todo
+status: in-progress
 type: task
 parent: qou-swrm
 priority: high
@@ -10,7 +10,7 @@ tags:
     - handover
     - swarm
 created_at: 2026-12-19T01:55:00Z
-updated_at: 2026-12-19T02:23:00Z
+updated_at: 2026-12-24T00:35:00Z
 related: [qou-h0v1, qou-hd05, qou-cohd]
 ---
 
@@ -354,3 +354,6 @@ Updated 2026-12-19 02:09Z. DONE, thread resolved.
 
 ## 2026-12-20 — triage (thread "Build a hyperbolic 3-space library in Lean", backlog drain)
 Hyperbolic library status for the handover: P1–P5 merged (#14506, #14569, #14576, #14587, #14801, #14921, #14934). Vol(4_1) and Vol(5_2) are unconditional. Plan PR #14409 (docs) is with the steward. Open owner cards: close qou-w3eg; start A2 then G (Thurston gluing). The shared status file /mnt/project-files/handover-2026-12-19/status.md does not exist on the project mount, so the status is recorded here.
+
+## 2026-12-24: claimed
+Claimed by thread "Drain the exposition backlog lane": each PR and open item below is checked against main.
