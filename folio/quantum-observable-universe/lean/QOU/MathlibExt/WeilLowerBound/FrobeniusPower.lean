@@ -1,16 +1,15 @@
 import QOU.MathlibExt.WeilLowerBound.FrobeniusElements
 
 /-!
-# Frobenius at a prime, relative to a finite field of constants
+# Frobenius at a prime, relative to an exponent `q`
 
-`k` is a finite field with `q` elements, `G` a finite group acting on the `k`-algebra `B` with
-invariants `A`. Say `σ ∈ G` is a Frobenius at a prime `Q` (relative to `k`) if `σ z ≡ z ^ q mod Q`
-for every `z`. Then `Q` lies over a prime of `A` with residue field `k`, and over each maximal
-ideal `P` of `A` with residue field `k`
+`G` is a finite group acting on a ring `B` with invariants `A`. Say `σ ∈ G` is a Frobenius at a
+prime `Q`, relative to `q`, if `σ z ≡ z ^ q mod Q` for every `z` (`IsFrobAt`). When the residue
+ring of `A` below `Q` has `q` elements this is the arithmetic Frobenius over `A` (`isFrobAt_iff`).
 
-  `∑_{Q over P} #{Frobenius elements at Q} · [B ⧸ Q : k] = |G|`,
-
-while over a maximal ideal with a larger residue field there are no Frobenius elements at all.
+If `A` is an algebra over a finite field `k` with `q` elements, then below a prime with a
+Frobenius element the residue field is `k` (`card_under_of_isFrobAt`), so `[B ⧸ Q : k]` is the
+residue degree of `Q` over `A` (`finrank_quotient_eq`).
 -/
 
 set_option autoImplicit false
@@ -20,79 +19,82 @@ open scoped Pointwise
 
 namespace GaloisCount
 
-section field
+section domain
 
-variable (k : Type*) [Field k] [Fintype k] {L : Type*} [Field L] [Algebra k L]
+open Polynomial in
+/-- In a domain where every element satisfies `x ^ q = x`, `q > 1`, there are at most `q`
+elements. -/
+theorem finite_card_le_of_pow {L : Type*} [CommRing L] [IsDomain L] {q : ℕ} (hq : 1 < q)
+    (h : ∀ x : L, x ^ q = x) : Finite L ∧ Nat.card L ≤ q := by
+  have hdeg : (X ^ q - X : L[X]).natDegree = q := by
+    rw [natDegree_sub_eq_left_of_natDegree_lt] <;> rw [natDegree_X_pow]
+    rw [natDegree_X]; exact hq
+  have hp0 : (X ^ q - X : L[X]) ≠ 0 := fun h0 => by
+    rw [h0, natDegree_zero] at hdeg; omega
+  have hroot : ∀ x : L, x ∈ (X ^ q - X : L[X]).rootSet L := fun x => by
+    rw [mem_rootSet]; exact ⟨hp0, by simp [h x]⟩
+  have huniv : (X ^ q - X : L[X]).rootSet L = Set.univ := Set.eq_univ_of_forall hroot
+  have hfin : Finite L := by
+    rw [← Set.finite_univ_iff, ← huniv]; exact rootSet_finite _ _
+  refine ⟨hfin, ?_⟩
+  letI := Fintype.ofFinite L
+  rw [Nat.card_eq_fintype_card, ← Finset.card_univ]
+  refine (card_le_degree_of_subset_roots (p := X ^ q - X) fun x _ => ?_).trans hdeg.le
+  rw [mem_roots hp0]; simp [h x]
 
-/-- A field over `F_q` whose elements all satisfy `x ^ q = x` is `F_q` itself. -/
-theorem algebraMap_surjective_of_pow (h : ∀ x : L, x ^ Fintype.card k = x) :
-    Function.Surjective (algebraMap k L) := by
-  intro x
-  have hq : 1 < Fintype.card k := Fintype.one_lt_card
-  set p : Polynomial k := Polynomial.X ^ Fintype.card k - Polynomial.X with hpdef
-  have hmon : p.Monic := by
-    rw [hpdef]
-    exact Polynomial.monic_X_pow_sub (by rw [Polynomial.degree_X]; exact_mod_cast hq)
-  have hroots : p.roots = Finset.univ.val := FiniteField.roots_X_pow_card_sub_X k
-  have hcard : Multiset.card p.roots = p.natDegree := by
-    rw [hroots, FiniteField.X_pow_card_sub_X_natDegree_eq k hq]; rfl
-  have hprod := Polynomial.prod_multiset_X_sub_C_of_monic_of_roots_card_eq hmon hcard
-  have hev : Polynomial.eval₂ (algebraMap k L) x p = 0 := by
-    rw [hpdef, Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_X, h, sub_self]
-  rw [← hprod, Polynomial.eval₂_multiset_prod, Multiset.prod_eq_zero_iff] at hev
-  obtain ⟨_, hm, he⟩ := Multiset.mem_map.1 hev
-  obtain ⟨a, _, rfl⟩ := Multiset.mem_map.1 hm
-  refine ⟨a, ?_⟩
-  rw [Polynomial.eval₂_sub, Polynomial.eval₂_X, Polynomial.eval₂_C, sub_eq_zero] at he
-  exact he.symm
-
-/-- The same field, as a `k`-linear equivalence. -/
-noncomputable def equivOfPow (h : ∀ x : L, x ^ Fintype.card k = x) : k ≃ₗ[k] L :=
-  LinearEquiv.ofBijective (Algebra.linearMap k L)
-    ⟨(algebraMap k L).injective, algebraMap_surjective_of_pow k h⟩
-
-end field
+end domain
 
 section frobDef
 
-variable (k : Type*) [Field k] [Fintype k] {B : Type*} [CommRing B] {G : Type*} [Group G]
-  [MulSemiringAction G B]
+variable {B : Type*} [CommRing B] {G : Type*} [Group G] [MulSemiringAction G B]
 
-/-- `σ` acts on `B ⧸ Q` as the `q`-th power map, `q = #k`. -/
-def IsFrobAt (σ : G) (Q : Ideal B) : Prop := ∀ z : B, σ • z - z ^ Fintype.card k ∈ Q
+/-- `σ` acts on `B ⧸ Q` as the `q`-th power map. -/
+def IsFrobAt (q : ℕ) (σ : G) (Q : Ideal B) : Prop := ∀ z : B, σ • z - z ^ q ∈ Q
+
+variable {A : Type*} [CommRing A] [Algebra A B] [SMulCommClass G A B]
+
+/-- Below a prime with a Frobenius element, every residue satisfies `a ^ q = a`. -/
+theorem pow_sub_mem_under {q : ℕ} {σ : G} {Q : Ideal B} (h : IsFrobAt q σ Q) (a : A) :
+    a ^ q - a ∈ Q.under A := by
+  rw [Ideal.under_def, Ideal.mem_comap, map_sub, map_pow, ← Q.neg_mem_iff, neg_sub]
+  have := h (algebraMap A B a)
+  rwa [smul_algebraMap] at this
+
+/-- When the residue ring below `Q` has `q` elements, this is the arithmetic Frobenius over `A`. -/
+theorem isFrobAt_iff {q : ℕ} {σ : G} {Q : Ideal B} (hcard : Nat.card (A ⧸ Q.under A) = q) :
+    IsFrobAt q σ Q ↔ IsArithFrobAt A σ Q := by
+  unfold IsFrobAt IsArithFrobAt AlgHom.IsArithFrobAt
+  rw [hcard]
+  rfl
 
 end frobDef
 
 variable (k : Type*) [Field k] [Fintype k]
+
+/-- A domain over `F_q` whose elements all satisfy `x ^ q = x` is `F_q` itself. -/
+theorem algebraMap_surjective_of_pow {L : Type*} [CommRing L] [IsDomain L] [Algebra k L]
+    (h : ∀ x : L, x ^ Fintype.card k = x) : Function.Surjective (algebraMap k L) := by
+  obtain ⟨hfin, hle⟩ := finite_card_le_of_pow Fintype.one_lt_card h
+  rw [← Nat.card_eq_fintype_card] at hle
+  exact ((algebraMap k L).injective.bijective_of_nat_card_le hle).2
+
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [Algebra k A] [Algebra k B]
   [IsScalarTower k A B]
 variable {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
 
 variable {k}
 
-/-- Below a prime with a Frobenius element, every residue satisfies `a ^ q = a`. -/
-theorem pow_sub_mem_under {σ : G} {Q : Ideal B} (h : IsFrobAt k σ Q) (a : A) :
-    a ^ Fintype.card k - a ∈ Q.under A := by
-  rw [Ideal.under_def, Ideal.mem_comap, map_sub, map_pow, ← Q.neg_mem_iff, neg_sub]
-  have := h (algebraMap A B a)
-  rwa [smul_algebraMap] at this
-
 /-- Below a prime with a Frobenius element, the residue field is `k`. -/
 theorem card_under_of_isFrobAt {σ : G} {Q : Ideal B} [(Q.under A).IsMaximal]
-    (h : IsFrobAt k σ Q) : Nat.card (A ⧸ Q.under A) = Fintype.card k := by
-  letI := Ideal.Quotient.field (Q.under A)
+    (h : IsFrobAt (Fintype.card k) σ Q) : Nat.card (A ⧸ Q.under A) = Fintype.card k := by
   have hp : ∀ x : A ⧸ Q.under A, x ^ Fintype.card k = x := by
     intro x
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
     rw [← map_pow, ← sub_eq_zero, ← map_sub, Ideal.Quotient.eq_zero_iff_mem]
     exact pow_sub_mem_under h a
-  rw [← Nat.card_eq_fintype_card, Nat.card_congr (equivOfPow k hp).toEquiv]
-
-theorem isFrobAt_iff {σ : G} {Q : Ideal B} (hcard : Nat.card (A ⧸ Q.under A) = Fintype.card k) :
-    IsFrobAt k σ Q ↔ IsArithFrobAt A σ Q := by
-  unfold IsFrobAt IsArithFrobAt AlgHom.IsArithFrobAt
-  rw [hcard]
-  rfl
+  rw [← Nat.card_eq_fintype_card]
+  exact (Nat.card_eq_of_bijective _
+    ⟨(algebraMap k (A ⧸ Q.under A)).injective, algebraMap_surjective_of_pow k hp⟩).symm
 
 theorem finrank_under_eq_one (Q : Ideal B) [(Q.under A).IsMaximal]
     (hcard : Nat.card (A ⧸ Q.under A) = Fintype.card k) :
@@ -105,24 +107,27 @@ theorem finrank_under_eq_one (Q : Ideal B) [(Q.under A).IsMaximal]
   have hq : 1 < Fintype.card k := Fintype.one_lt_card
   exact (Nat.pow_eq_self_iff hq).1 h1.symm
 
+/-- Over a prime with residue field `k`, degrees over `k` and over that residue field agree. -/
+theorem finrank_quotient_eq (Q : Ideal B) [Q.IsMaximal] [(Q.under A).IsMaximal] [Finite (B ⧸ Q)]
+    (hcard : Nat.card (A ⧸ Q.under A) = Fintype.card k) :
+    Module.finrank k (B ⧸ Q) = Module.finrank (A ⧸ Q.under A) (B ⧸ Q) := by
+  letI := Ideal.Quotient.field (Q.under A)
+  haveI : Finite (A ⧸ Q.under A) :=
+    Nat.finite_of_card_ne_zero (by rw [hcard]; exact Fintype.card_ne_zero)
+  haveI : Module.Finite (A ⧸ Q.under A) (B ⧸ Q) := Module.Finite.of_finite
+  haveI : Module.Finite k (A ⧸ Q.under A) := Module.Finite.of_finite
+  rw [← Module.finrank_mul_finrank k (A ⧸ Q.under A) (B ⧸ Q), finrank_under_eq_one Q hcard,
+    one_mul]
+
 variable [Finite G] [Algebra.IsInvariant A B G]
 
-/-- At a maximal `Q` with finite residue field over a prime with residue field `k`, the number
-of Frobenius elements times `[B ⧸ Q : k]` is the order of the stabilizer of `Q`. -/
-theorem card_isFrobAt_mul_finrank (Q : Ideal B) [Q.IsMaximal] [Finite (B ⧸ Q)]
-    (hcard : Nat.card (A ⧸ Q.under A) = Fintype.card k) :
-    Nat.card {σ : G | IsFrobAt k σ Q} * Module.finrank k (B ⧸ Q) =
-      Nat.card (MulAction.stabilizer G Q) := by
-  haveI := under_isMaximal (A := A) G Q
-  letI := Ideal.Quotient.field (Q.under A)
-  letI := Ideal.Quotient.field Q
-  have hs : {σ : G | IsFrobAt k σ Q} = {σ : G | IsArithFrobAt A σ Q} :=
-    Set.ext fun σ => isFrobAt_iff hcard
-  haveI : Module.Finite (A ⧸ Q.under A) (B ⧸ Q) := Module.Finite.of_finite
-  haveI : Finite (A ⧸ Q.under A) := Nat.finite_of_card_ne_zero (by rw [hcard]; exact Fintype.card_ne_zero)
-  haveI : Module.Finite k (A ⧸ Q.under A) := Module.Finite.of_finite
-  rw [hs, ← Module.finrank_mul_finrank k (A ⧸ Q.under A) (B ⧸ Q), finrank_under_eq_one Q hcard,
-    one_mul]
-  exact card_frob_mul_finrank G Q
+/-- A maximal ideal at which some `σ` is a Frobenius lies over a maximal ideal with residue
+field `k`. -/
+theorem under_of_isFrobAt {σ : G} {Q : Ideal B} [Q.IsMaximal]
+    (h : IsFrobAt (Fintype.card k) σ Q) :
+    (Q.under A).IsMaximal ∧ Nat.card (A ⧸ Q.under A) = Fintype.card k := by
+  haveI := Algebra.IsInvariant.isIntegral A B G
+  haveI : (Q.under A).IsMaximal := Ideal.IsMaximal.under A Q
+  exact ⟨inferInstance, card_under_of_isFrobAt h⟩
 
 end GaloisCount

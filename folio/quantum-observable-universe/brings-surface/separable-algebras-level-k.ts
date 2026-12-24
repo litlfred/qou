@@ -12,6 +12,6 @@ export default proposition({
   proofs: ["prf:separable-algebras-level-k"],
   cites: ["kirillov-ostrik2002"],
   authorNotes: [
-    { kind: "status", date: "2026-12-23", body: "Issue #18382, bean qou-kos1. Proved for every level k >= 1. kirillovOstrik_list takes the integrality of the weights as its hypothesis; kirillovOstrik_list_of_twist derives it from the twist. Lean: HeckeTemperleyLieb/FusionGraph.lean (integer vectors on the graph), MathlibExt/CategoryTheory/Linear/Regular.lean and MathlibExt/CategoryTheory/Monoidal/SeparableAlgebra.lean (modules over a separable algebra), HeckeTemperleyLieb/FusionGraphOfFunctor.lean, HeckeTemperleyLieb/KirillovOstrikEveryLevel.lean. Type D is constructed in prop:type-d-algebra-level-k. Not proved: existence of the algebras of type E6 and E8." },
+    { kind: "status", date: "2026-12-23", body: "Issue #18382, bean qou-kos1. Proved for every level k >= 1. kirillovOstrik_list takes the integrality of the weights as its hypothesis; kirillovOstrik_list_of_twist derives it from the twist. Lean: HeckeTemperleyLieb/FusionGraph.lean (integer vectors on the graph), MathlibExt/CategoryTheory/Linear/Regular.lean and MathlibExt/CategoryTheory/Monoidal/SeparableAlgebra.lean (modules over a separable algebra), HeckeTemperleyLieb/FusionGraphOfFunctor.lean, HeckeTemperleyLieb/KirillovOstrikEveryLevel.lean. Type D is constructed in prop:type-d-algebra-level-k. Types E6 and E8 are constructed in prop:exceptional-algebras-level-k." },
   ],
 });

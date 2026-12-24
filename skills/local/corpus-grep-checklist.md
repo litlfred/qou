@@ -18,7 +18,7 @@ Look at the literature first, always, before deriving anything or exploring a
 gap. Before the first Lean scaffold, probe or derivation:
 
 1. Search what the corpus already holds. Start with
-   `scripts/library-question-scan.py "<question terms>"`, which re-reads the whole
+   `bun run folio-assistant-core/scripts/library-question-scan.ts "<question terms>"`, which re-reads the whole
    library against the new question (owner, 2026-12-04: much of it was ingested
    "for only very specific context"), then `library/*/sections/` **and**
    `library/*/ocr/` (path 5 below), and `corpus_search` (path 0) with
