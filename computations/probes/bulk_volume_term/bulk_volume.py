@@ -143,8 +143,8 @@ def main(r_max):
            "weights": {k: fmt(v) for k, v in w.items()},
            "balls": [[a, fmt(b / a)[:16], fmt((bulk * a - b) / mp.mpf(a) ** (mp.mpf(2) / 3))[:12]] for _, a, b in rows],
            "surface_by_radius_window": surf, "largest_ball_cells": {str(k): v for k, v in sorted(inner.items(), key=lambda t: -t[1])[:9]}}
-    (HERE / "bulk_volume.out.json").write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps({k: v for k, v in out.items() if k != "balls"}, indent=0)[:2600]); print(out["balls"][-6:])
+    (HERE / "bulk_volume.out.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
+    print(json.dumps({k: v for k, v in out.items() if k != "balls"}, indent=0, default=str)[:2600]); print(out["balls"][-6:])
 
 
 if __name__ == "__main__":

@@ -25,7 +25,7 @@ are too strongly bound, by 6 MeV at A = 120 to 160, 17 MeV at 160 to 200 and 30 
 
 | Rank | Gap | What it is now | What it costs |
 |---|---|---|---|
-| 1 | One nuclear radius | Two radii in one model: 1.414 fm in the Coulomb energy, 1.172 fm in the Fermi energy and level spacing. Neither choice is derived. | The heavy residual has the shape of the Coulomb term: a 3 % change of that term takes the root mean square binding error from 15.8 to 5.4 MeV. Using 1.172 fm in both places underbinds by 71 MeV on average. |
+| 1 | One nuclear radius | Three radii in one model: 1.414 fm in the Coulomb energy, 1.172 fm in the oscillator level spacing, and 1.105 fm in the Fermi energy (`a_kin_fcc`, whose comment says 1.172 fm). None of them is derived. | The heavy residual has the shape of the Coulomb term: a 3 % change of that term takes the root mean square binding error from 15.8 to 5.4 MeV. Using 1.172 fm in the Coulomb term alone underbinds by 71 MeV on average. |
 | 2 | Volume and surface energy | A straight line through the model's own values at eight cluster sizes listed by hand. | See the section below. The 0.55 % binding figure depends on the list: with the derived volume, surface and curvature terms it is 1.45 %. |
 | 3 | Symmetry energy | The part in (N − Z)² is derived. The linear part and its surface factor (9/4)/q are readings. | Without the linear part the beta error goes from 12 to 21 %. A 1 % change of the whole term moves it by up to 2 points. |
 | 4 | Binding of the alpha particle | 29.10 MeV against 28.30 measured. It contains an added pairing term used for this nucleus only. | It hides other errors: with the right alpha binding and nothing else changed, the alpha error is 32.5 %, not 17.9 %. |
