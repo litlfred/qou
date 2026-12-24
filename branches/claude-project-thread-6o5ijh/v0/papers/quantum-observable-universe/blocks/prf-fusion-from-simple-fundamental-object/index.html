@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:fusion-from-simple-fundamental-object</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fusion-from-simple-fundamental-object",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fusion-from-simple-fundamental-object",
+  "kind": "proof",
+  "title": "Proof that the endomorphisms of two fundamental strands have the full quantum symmetry",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-fusion-from-simple-fundamental-object"
+  ],
+  "text": "fusion-from-simple-fundamental-object-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-fusion-from-simple-fundamental-object/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:fusion-from-simple-fundamental-object</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-fusion-from-simple-fundamental-object</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:fusion-from-simple-fundamental-object">en/quantum-observable-universe/#prf:fusion-from-simple-fundamental-object</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the endomorphisms of two fundamental strands have the full quantum symmetry.</strong> An endomorphism of <code class="language-math math-inline">V_0 \otimes V_0</code> can be slid along two strands past a third strand that crosses them. After transcription this is a system of linear equations for a <code class="language-math math-inline">4 \times 4</code> matrix. The third strand can enter and leave in the states <code class="language-math math-inline">e_0</code> and <code class="language-math math-inline">e_1</code>, and these states act like the torus and one raising operator of the quantum group. That is enough to leave only the identity and <code class="language-math math-inline">E</code>.</p>
+<p><strong>Step 1: the equation.</strong> The braiding of <code class="language-math math-inline">V_0 \otimes V_0</code> with <code class="language-math math-inline">V_0</code> is natural, so <code class="language-math math-inline">\beta_{V_0 \otimes V_0, V_0} \circ (f \otimes \mathrm{id}) = (\mathrm{id} \otimes f) \circ \beta_{V_0 \otimes V_0, V_0}</code>. By the hexagon axiom the third strand passes the second and then the first: <code class="language-math math-inline">\beta_{V_0 \otimes V_0, V_0} = (\beta_{V_0, V_0} \otimes \mathrm{id}) \circ (\mathrm{id} \otimes \beta_{V_0, V_0})</code>. Apply <code class="language-math math-inline">\tau</code>, which is monoidal, and cancel the unit <code class="language-math math-inline">r^2</code>. With <code class="language-math math-inline">\Phi = \tau(f)</code> and <code class="language-math math-inline">B = (c_q \otimes \mathrm{id})(\mathrm{id} \otimes c_q)</code> on <code class="language-math math-inline">V^{\otimes 3}</code> we get</p>
+<pre><code class="language-math math-display">  B\,(\Phi \otimes \mathrm{id}) = (\mathrm{id} \otimes \Phi)\,B . \tag{1}</code></pre>
+<p><strong>Step 2: the solutions contain <code class="language-math math-inline">\mathrm{id}</code> and <code class="language-math math-inline">E</code>.</strong> This is clear for the identity. For <code class="language-math math-inline">E</code> it is a computation with the <code class="language-math math-inline">64</code> entries, which uses only <code class="language-math math-inline">q q^{-1} = 1</code>. It says that a cup-cap slides under a strand.</p>
+<p><strong>Step 3: there are no other solutions.</strong> Write <code class="language-math math-inline">\Phi(ab, cd)</code> for the coefficient of <code class="language-math math-inline">e_a \otimes e_b</code> in <code class="language-math math-inline">\Phi(e_c \otimes e_d)</code>.</p>
+<p><em>Weights.</em> Compare in (1) the coefficients where the third strand enters and leaves in the state <code class="language-math math-inline">e_0</code>. There <code class="language-math math-inline">B</code> multiplies <code class="language-math math-inline">e_a \otimes e_b</code> by a power of <code class="language-math math-inline">q</code> that depends only on <code class="language-math math-inline">a + b</code>: it is <code class="language-math math-inline">q^2</code>, <code class="language-math math-inline">q</code>, <code class="language-math math-inline">1</code> for <code class="language-math math-inline">a + b = 0, 1, 2</code>. So an entry <code class="language-math math-inline">\Phi(ab, cd)</code> with <code class="language-math math-inline">a + b \neq c + d</code> is killed by <code class="language-math math-inline">q - 1</code> or by <code class="language-math math-inline">q^2 - 1</code>. Both divide <code class="language-math math-inline">q^4 - 1</code>, so they are not zero divisors, and the entry is <code class="language-math math-inline">0</code>.</p>
+<p><em>The raising operator.</em> Six entries remain. Compare the coefficients where the third strand enters in the state <code class="language-math math-inline">e_0</code> and leaves in the state <code class="language-math math-inline">e_1</code>. All of them have the factor <code class="language-math math-inline">q - q^{-1}</code>, which is not a zero divisor. What is left is</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  \Phi(00,00) &#x26;= \Phi(01,01) + q\,\Phi(10,01), &#x26; q\,\Phi(00,00) &#x26;= \Phi(01,10) + q\,\Phi(10,10),\\
+  \Phi(11,11) &#x26;= \Phi(01,01) + q\,\Phi(01,10), &#x26; q\,\Phi(11,11) &#x26;= \Phi(10,01) + q\,\Phi(10,10).
+\end{aligned}</code></pre>
+<p>The first column gives <code class="language-math math-inline">\Phi(00,00) - \Phi(11,11) = q\,(\Phi(10,01) - \Phi(01,10))</code>, and the second gives <code class="language-math math-inline">q\,(\Phi(00,00) - \Phi(11,11)) = \Phi(01,10) - \Phi(10,01)</code>. Together, <code class="language-math math-inline">(q^2 + 1)(\Phi(10,01) - \Phi(01,10)) = 0</code>, and <code class="language-math math-inline">q^2 + 1</code> divides <code class="language-math math-inline">q^4 - 1</code>. So <code class="language-math math-inline">\Phi(10,01) = \Phi(01,10)</code> and <code class="language-math math-inline">\Phi(00,00) = \Phi(11,11)</code>. Put <code class="language-math math-inline">s = \Phi(00,00)</code> and <code class="language-math math-inline">t = -q\,\Phi(10,01)</code>. The equations now read</p>
+<pre><code class="language-math math-display">  \Phi(01,01) = s + t, \qquad \Phi(10,10) = s + q^{-2} t, \qquad \Phi(01,10) = \Phi(10,01) = -q^{-1} t ,</code></pre>
+<p>and these are the entries of <code class="language-math math-inline">s \cdot \mathrm{id} + t E</code>. The pair is unique: <code class="language-math math-inline">s</code> is the entry at <code class="language-math math-inline">(00,00)</code> and <code class="language-math math-inline">s + t</code> is the entry at <code class="language-math math-inline">(01,01)</code>. This proves item 1.</p>
+<p><strong>Step 4: the coaction.</strong> Let <code class="language-math math-inline">u</code> be the matrix of generators of <code class="language-math math-inline">\mathcal{O}_{q^{-1}}(\mathrm{SU}(2))</code>. Its relations say that <code class="language-math math-inline">e_i \otimes e_j \mapsto \sum e_k \otimes e_l \otimes u_{ki}u_{lj}</code> fixes <code class="language-math math-inline">v</code>, and that the linear form <code class="language-math math-inline">\epsilon_v</code> with values <code class="language-math math-inline">0, 1, -q^{-1}, 0</code> is invariant. Since <code class="language-math math-inline">E = v\,\epsilon_v</code>, the map <code class="language-math math-inline">E</code> commutes with the coaction, and so does <code class="language-math math-inline">s \cdot \mathrm{id} + tE</code>. A homomorphism <code class="language-math math-inline">\mathcal{O}_{q^{-1}}(\mathrm{SU}(2)) \to H</code> keeps the relations. This proves item 2.</p>
+<p><strong>Step 5: the algebra.</strong> Let <code class="language-math math-inline">e = \eta \circ \epsilon</code>, so that <code class="language-math math-inline">e^2 = \delta e</code>, and write <code class="language-math math-inline">\tau(e) = s \cdot \mathrm{id} + tE</code> by item 1. We show that <code class="language-math math-inline">s = 0</code>. The map <code class="language-math math-inline">\tau(e)</code> passes through <code class="language-math math-inline">\tau(\mathbf{1}) \cong R</code>. So its matrix is a column times a row, and all its <code class="language-math math-inline">2 \times 2</code> minors vanish. The minor in rows and columns <code class="language-math math-inline">00, 11</code> is <code class="language-math math-inline">s^2</code>, and the minor in rows and columns <code class="language-math math-inline">00, 01</code> is <code class="language-math math-inline">s(s + t)</code>, so <code class="language-math math-inline">s^2 = st = 0</code>. The row times the column is <code class="language-math math-inline">\tau(\epsilon) \circ \tau(\eta) = \delta</code>, and it is also the trace of the matrix:</p>
+<pre><code class="language-math math-display">  \delta = 4s + t\,(1 + q^{-2}).</code></pre>
+<p>Multiply by <code class="language-math math-inline">s</code> to get <code class="language-math math-inline">s\delta = 0</code>. Since <code class="language-math math-inline">\delta</code> is a unit, <code class="language-math math-inline">s = 0</code>. Then <code class="language-math math-inline">\delta = t\,(1 + q^{-2})</code>, so <code class="language-math math-inline">t</code> is a unit too.</p>
+<p>Now <code class="language-math math-inline">E = t^{-1}\tau(e)</code>. By item 1 and the injectivity of <code class="language-math math-inline">\tau</code>, every <code class="language-math math-inline">f</code> is <code class="language-math math-inline">x \cdot \mathrm{id} + y\,e</code> for exactly one pair <code class="language-math math-inline">(x, y)</code>. The element <code class="language-math math-inline">p = \delta^{-1} e</code> satisfies <code class="language-math math-inline">p^2 = p</code>, so <code class="language-math math-inline">\operatorname{End}_{\mathbf{C}}(V_0 \otimes V_0) = R\,p \oplus R\,(1 - p) \cong R \times R</code>, and <code class="language-math math-inline">e = \delta p</code> corresponds to <code class="language-math math-inline">(\delta, 0)</code>. This proves item 3.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:fusion-from-simple-fundamental-object</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the endomorphisms of two fundamental strands have the full quantum symmetry</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-fusion-from-simple-fundamental-object</dd>
+<dt>text</dt><dd>fusion-from-simple-fundamental-object-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

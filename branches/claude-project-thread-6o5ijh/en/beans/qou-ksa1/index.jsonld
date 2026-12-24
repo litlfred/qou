@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ksa1",
+  "dcterms:title": "Prove Koornwinder-Swarttouw 1992, Proposition A.1 (little q-Jacobi to q-Bessel limit) in Lean over every commutative Banach ring",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T23:24:00Z",
+  "dcterms:modified": "2026-12-23T23:24:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ksa1--prove-koornwinder-swarttouw-proposition-a1.md"
+  },
+  "dcterms:description": "Lane R5-N1 (issue #17388). `QOU/SpecialFunctions/QMehlerHeineTerm.lean` proves the termwise identity and cites the limit\nitself (arXiv 1208.2521v1, Proposition A.1).\n\n## Done when\n\n- [ ] The limit is proved, uniformly for x in compact subsets of C, as in the paper\n- [ ] The general form holds over a commutative Banach ring\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}
