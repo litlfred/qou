@@ -200,8 +200,8 @@ variable (K) in
 /-- **The analytic input, as a hypothesis with content, with a per-level exponential.** For
 every `N ≥ 2` there is a `K`-associator in `K ⊗ U4 N` for the level-`N` exponential `E N` that
 is group-like modulo `FF2K N`. For `K = ℂ` and `E = expHalfTrunc` (`exp(X/2)` truncated at
-degree `N`) this is what Drinfeld's KZ associator provides; nothing in this repository
-constructs it, and it is not asserted here.
+degree `N`) this is what Drinfeld's KZ associator provides. It is constructed over `ℂ` in
+`QOU/Transcendental/BraidsAndKnots/NilAssociatorKZ.lean`; here it is a hypothesis.
 
 Until 2026-11-28 this structure took one polynomial `E` for all levels. For
 `E = expHalfPoly = 1 + X/2 + X²/8` that hypothesis is false over every `K`
