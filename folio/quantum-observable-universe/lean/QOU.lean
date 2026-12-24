@@ -3806,6 +3806,8 @@ import QOU.MathlibExt.CurveRH.ConstExtGalois
 import QOU.MathlibExt.CurveRH.RationalPlace
 import QOU.MathlibExt.CurveRH.OneField
 import QOU.MathlibExt.CurveRH.BringZeta
+import QOU.Transcendental.WeilRH.HasseWeil
+import QOU.Transcendental.WeilRH.HasseWeilCurve
 import QOU.MathlibExt.CurveRH.Main
 import QOU.Transcendental.WeilRH.BringBound
 import QOU.MathlibExt.OctonionDerivations
