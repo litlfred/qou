@@ -30,3 +30,5 @@ the extended pre-Bloch group. Pure mathematics: no paper text, no scored value, 
 Proved on branch `claude/neumann-extended-bloch-rogers`. The per-theorem ratchet wants one analytic statement per module, so the
 proof is a chain of 70 small files under `QOU/Transcendental/QCalculus/ExtendedBloch/`, and the algebra of the five arguments is in
 `BraidKnotOctonion/FiveTermArguments.lean`. 14 ratchets clean.
+
+PR: https://github.com/litlfred/qou/pull/18784 (head 2a69887c60), handed to the merge steward 2026-12-24. Close when merged.

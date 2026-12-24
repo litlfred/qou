@@ -24,3 +24,6 @@ Each file's field-class and field-tactic counts are lowered where a part can be 
 
 ## 2026-12-24 05:45Z claimed
 Claimed by 'Derive electric charge from braid writhe'.
+
+## 2026-12-24 07:32Z PR 18670: 11 more files
+litlfred allowed (card, "Allow the 11 files") the function-field version of Reyes-Carocca's Theorem 2: `BringGenus/CurveOfModel` and `RiemannHurwitz/{KleinQuartic,QuarticCanonical,QuarticCurves,QuarticDifferentials,QuarticFamily,QuarticFlexes,QuarticOrbit,QuarticSymmetricPoints,SymmetricFourAction,TransitiveQuartics}`. Probe over `[CommRing] [IsDomain]`: none compiles.

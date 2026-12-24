@@ -61,3 +61,5 @@ Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmet
 2026-12-24: share of motion in the bonds. Inside the nucleus it is equal per pair at N = Z; with the bond law to first order the bulk symmetry coefficient is 20.2 MeV (bonds act on pairs alike in space only) or 15.9 (on all pairs), against 23.4 in production. Open: which pairs a bond acts on. The isolated-pair rule (22.3) is not used, its motion is 2 to 3 times too large.
 
 2026-12-24: with bonds and cells at the neighbour distance (the model counting) the bulk symmetry coefficient is 16.9 MeV, replacing 15.9 and 20.2; 6.4 MeV of production not derived.
+
+2026-12-24, after the owner asked for derivation from first principles (07:39:36Z): NOT DERIVED. 15.9, 16.9, 20.2 and 32.6 MeV differ only by the rule for which nucleons share a bond; no operator fixes it. No more variants. Next link: the pair operator on spin, isospin and position from the postulates (docs/audits/2026-12-24-symmetry-term-assumptions.md, on the branch, waits for PR 18747).
