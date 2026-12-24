@@ -27,7 +27,7 @@ lemma exists_lift_homotopy {w G : E3 → ℍ[ℝ]} (hw : Continuous w) (pw : IsP
     {H : ℝ × E3 → ℍ[ℝ]} (hH : Continuous H) (pH : ∀ t, IsPer fun x => H (t, x)) (H1 : ∀ q, ‖H q‖ = 1) (H2 : ∀ q, H q * H q = -1)
     (h0 : ∀ x, w x * G x = H (0, x) * w x) :
     ∃ W : ℝ × E3 → ℍ[ℝ], Continuous W ∧ (∀ t, IsPer fun x => W (t, x)) ∧ (∀ q, ‖W q‖ = 1) ∧ (∀ x, W (0, x) = w x) ∧
-      ∀ x, W (1, x) * G x = H (1, x) * W (1, x) := by
+      ∀ t ∈ Icc (0 : ℝ) 1, ∀ x, W (t, x) * G x = H (t, x) * W (t, x) := by
   obtain ⟨N, hN, h⟩ := exists_step hH pH (ε := 1) one_pos
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   have cc : Continuous (cla : ℝ → ℝ) := continuous_const.max (continuous_id.min continuous_const)
@@ -68,8 +68,8 @@ lemma exists_lift_homotopy {w G : E3 → ℍ[ℝ]} (hw : Continuous w) (pw : IsP
         rw [mul_assoc, WG, ← mul_assoc, ← mul_assoc]
         exact congrArg (· * W (t, x)) (rotTo_mul (H2 _) (H2 _))
   obtain ⟨W, cW, pW, W1, W0, WG⟩ := key N le_rfl
-  refine ⟨W, cW, pW, W1, W0, fun x => ?_⟩
-  have := WG 1 x
-  rwa [div_self hN'.ne', show cla (1 : ℝ) = 1 by simp [cla], min_self] at this
+  refine ⟨W, cW, pW, W1, W0, fun t ht x => ?_⟩
+  have := WG t x
+  rwa [div_self hN'.ne', show cla t = t by simp [cla, ht.1, ht.2], min_eq_left ht.2] at this
 
 end QOU.TripleLinking

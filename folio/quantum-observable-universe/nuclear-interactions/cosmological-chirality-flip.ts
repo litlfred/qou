@@ -9,6 +9,7 @@ export default remark({
     "sec:cp-violation-evidence",
     "prop:u1-equivariant-reduction",
     "rem:symmetry-preserving-leptons",
+    "rem:calibration-inputs",
     "thm:descartes",
     "rem:brings-is-qou-passage",
   ],
