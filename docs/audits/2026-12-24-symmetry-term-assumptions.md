@@ -59,7 +59,12 @@ route before it restricts the states. It was a check for an error, so it was not
 Limits: the word carries nucleons partly out of the doublet states (4.5 % of the norm), and the weight is a function of a trace and a squared norm, not
 the energy of a state. So the second row is not a better weight. It shows that the present one does not describe two nucleons.
 
-## What the paper's pair word fixes
+## What production's pair word fixes
+
+**Correction, 2026-12-24.** This section and the error above are about the word production still computes with, `(σ₀σ₁⁻¹)³` on three pairs of strands
+(`w_p2_chain`). They are not about the ruled bond `e = q − σ` (owner card 2026-12-07). For the ruled bond on two nucleons, and for the action's main term,
+see [`2026-12-24-two-nucleon-bond-operator.md`](2026-12-24-two-nucleon-bond-operator.md).
+
 
 - **Flavour:** yes, through the trace above, with the error just named.
 - **Spin:** absent. The word acts on flavour only, so it says nothing about spin 0 against spin 1 (A11, A12).
@@ -96,5 +101,5 @@ has to settle, and not assume:
 2. how the bond acts on spin, isospin and position of a pair (A5, A8, A10, A11, A12);
 3. whether triangles and larger cells have an energy of their own, or only repeat pairs (A6, A7, A13).
 
-Item 2 comes first for the symmetry energy. The present pair word cannot supply it, because it has no spin and no position. With a pair operator on two
+Item 2 comes first for the symmetry energy. Production's pair word cannot supply it, because it has no spin and no position. With a pair operator on two
 nucleons known, the like and unlike parts follow by calculation, and A8 and A11 or A12 are decided.
