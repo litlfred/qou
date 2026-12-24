@@ -7,7 +7,7 @@ import MathlibExt.CrossingChainsMoves
 `MathlibExt.LinkVolumeClass` attaches a volume class to the closure of each braid word. Here each
 representative for a word gives one for the changed word, of norm at most as large:
 
-* `exists_rep_same`: for words that are the `Same`, so for words of the same braid;
+* `exists_rep_same`: for words that are `SameChain`, so for words of the same braid;
 * `exists_rep_rotate`: for `u v` and `v u`, so for conjugate braids;
 * `exists_rep_zero`: a word with at most one crossing has the representative `0`.
 
@@ -42,7 +42,7 @@ theorem exists_rep_of_colouring [LinearOrder R] [IsStrictOrderedRing R] {N N' : 
 
 /-- Words that are the same have the same volume class. -/
 theorem exists_rep_same [LinearOrder R] [IsStrictOrderedRing R] {N : ℕ} {w w' : Word}
-    (hw : Valid N w) (h : Same R w w') {a : C R (mer N w).Pts 4} (ha : IsRep N w a) :
+    (hw : Valid N w) (h : SameChain R w w') {a : C R (mer N w).Pts 4} (ha : IsRep N w a) :
     ∃ b : C R (mer N w').Pts 4, IsRep N w' b ∧ l1 b ≤ l1 a := by
   obtain ⟨h1, h2⟩ := h (LinkGroup N w') (mer N w').Pts (col N w')
   exact exists_rep_of_colouring hw (c := col N w')

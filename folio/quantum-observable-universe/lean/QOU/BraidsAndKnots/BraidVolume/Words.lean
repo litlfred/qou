@@ -6,7 +6,7 @@ import QOU.BraidsAndKnots.LinkCarrier
 
 A word in the letters `σᵢ^{±1}`, `i < m`, spells a braid on `m + 1` strands (`spell`). Two words of the
 same braid move every colouring in the same way, and their volume chains differ by relations and
-boundaries (`same_of_spell_eq`). The words up to `Same` form a monoid, the letters are invertible in it,
+boundaries (`same_of_spell_eq`). The words up to `SameChain` form a monoid, the letters are invertible in it,
 and the braid relations hold there, so the braid group maps to its units.
 -/
 
@@ -20,14 +20,14 @@ open MathlibExt.CrossingChains
 
 variable (R : Type) [CommRing R]
 
-/-- The words up to `Same`. -/
+/-- The words up to `SameChain`. -/
 abbrev SameWords := (sameCon R).Quotient
 
 /-- The class of a word. -/
 def cls (w : Word) : SameWords R := (sameCon R).mk' (FreeMonoid.ofList w)
 
 variable {R} in
-theorem cls_eq {w w' : Word} : cls R w = cls R w' ↔ Same R w w' := (sameCon R).eq
+theorem cls_eq {w w' : Word} : cls R w = cls R w' ↔ SameChain R w w' := (sameCon R).eq
 
 theorem cls_nil : cls R [] = 1 := rfl
 
@@ -40,7 +40,7 @@ def letterUnit (i : ℕ) : (SameWords R)ˣ where
   val_inv := cls_eq.2 (same_cancel i true)
   inv_val := cls_eq.2 (same_cancel i false)
 
-/-- The braid group on `m + 1` strands acts through the words up to `Same`. -/
+/-- The braid group on `m + 1` strands acts through the words up to `SameChain`. -/
 def toSame (m : ℕ) : Braid m →* (SameWords R)ˣ :=
   lift (fun i => letterUnit R i)
     (fun i _ h => Units.ext (cls_eq.2 (h ▸ same_braid i.val)))
@@ -75,7 +75,7 @@ theorem toSame_spell {m : ℕ} {w : Word} (hw : Valid m w) :
 
 /-- **Words of the same braid have the same volume class.** -/
 theorem same_of_spell_eq {m : ℕ} {w w' : Word} (hw : Valid m w) (hw' : Valid m w')
-    (h : spell m w = spell m w') : Same R w w' := by
+    (h : spell m w = spell m w') : SameChain R w w' := by
   rw [← cls_eq, ← toSame_spell R hw, ← toSame_spell R hw', h]
 
 omit [CommRing R] in

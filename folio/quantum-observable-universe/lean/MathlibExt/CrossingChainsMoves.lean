@@ -5,7 +5,7 @@ import Mathlib.Algebra.FreeMonoid.Basic
 /-!
 # The volume chain depends on the braid only
 
-Two words are the `Same` if they move every colouring in the same way and their volume chains differ
+Two words are `SameChain` if they move every colouring in the same way and their volume chains differ
 by relations and boundaries, for every group with colours. This is a congruence for concatenation
 (`sameCon`). It contains
 
@@ -134,14 +134,14 @@ theorem K_braid_mem (p r : X) (g : G) (a b e : X) :
 variable (R) in
 /-- Two words move every colouring in the same way, and their volume chains differ by relations and
 boundaries. -/
-def Same (w w' : Word) : Prop :=
+def SameChain (w w' : Word) : Prop :=
   ∀ (G X : Type) [Group G] [MulAction G X] [Colours G X] (c : ℕ → X),
     actW G w c = actW G w' c ∧ ∀ p r : X, vol R G p r c w - vol R G p r c w' ∈ bd R G X 4
 
 variable (R) in
 /-- Being the same is a congruence for concatenation. -/
 def sameCon : Con (FreeMonoid (ℕ × Bool)) where
-  r w w' := Same R w.toList w'.toList
+  r w w' := SameChain R w.toList w'.toList
   iseqv :=
     { refl := fun w G X _ _ _ c => ⟨rfl, fun p r => by rw [sub_self]; exact Submodule.zero_mem _⟩
       symm := fun h G X _ _ _ c => ⟨(h G X c).1.symm, fun p r => by
@@ -157,11 +157,11 @@ def sameCon : Con (FreeMonoid (ℕ × Bool)) where
     convert this using 1
     simp only [vol]; abel
 
-theorem same_append {w w' v v' : Word} (h : Same R w w') (h' : Same R v v') :
-    Same R (w ++ v) (w' ++ v') := (sameCon R).mul h h'
+theorem same_append {w w' v v' : Word} (h : SameChain R w w') (h' : SameChain R v v') :
+    SameChain R (w ++ v) (w' ++ v') := (sameCon R).mul h h'
 
 /-- A crossing followed by its inverse. -/
-theorem same_cancel (i : ℕ) (b : Bool) : Same R [(i, b), (i, !b)] [] := by
+theorem same_cancel (i : ℕ) (b : Bool) : SameChain R [(i, b), (i, !b)] [] := by
   intro G X _ _ _ c
   constructor
   · funext k
@@ -178,7 +178,7 @@ theorem same_cancel (i : ℕ) (b : Bool) : Same R [(i, b), (i, !b)] [] := by
 
 /-- Two crossings at distance at least two. -/
 theorem same_far {i j : ℕ} (hij : i + 2 ≤ j) (b b' : Bool) :
-    Same R [(i, b), (j, b')] [(j, b'), (i, b)] := by
+    SameChain R [(i, b), (j, b')] [(j, b'), (i, b)] := by
   intro G X _ _ _ c
   constructor
   · funext k
@@ -210,7 +210,7 @@ theorem same_far {i j : ℕ} (hij : i + 2 ≤ j) (b b' : Bool) :
 
 /-- The braid relation. -/
 theorem same_braid (i : ℕ) :
-    Same R [(i, true), (i + 1, true), (i, true)] [(i + 1, true), (i, true), (i + 1, true)] := by
+    SameChain R [(i, true), (i + 1, true), (i, true)] [(i + 1, true), (i, true), (i + 1, true)] := by
   intro G X _ _ _ c
   have n1 : ∀ k : ℕ, (k + 1 + 1 = k) = False := fun k => eq_false (by omega)
   have n2 : ∀ k : ℕ, (k = k + 1 + 1) = False := fun k => eq_false (by omega)

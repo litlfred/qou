@@ -19,7 +19,7 @@ noncomputable section
 
 namespace QOU.LinkCarrier
 
-open MathlibExt.CrossingChains MathlibExt.LinkVolumeClass MathlibExt.LinkVolume
+open MathlibExt.CrossingChains MathlibExt.LinkVolumeClass MathlibExt.LinkVolume QOU.HyperbolicVolume
 
 /-- The simplicial volume of a closed braid. -/
 def volume : BraidClosure → ℝ := Quot.lift braidVol braidVol_markov.2
