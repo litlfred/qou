@@ -2,7 +2,7 @@
 # qou-ah50
 $schema: bean/1.0.0
 title: '[SKILLS2 S11] Upstream the generic deltas'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - skills2
     - upstream-fa
 created_at: 2026-10-04T16:35:51Z
-updated_at: 2026-12-24T00:57:51Z
+updated_at: 2026-12-24T07:32:19Z
 parent: qou-7vh1
 ---
 
@@ -45,3 +45,5 @@ About 60 files in skills/local/ still repeat a platform skill. Issue #18104. 11 
 2026-12-23: general skills merged (sci #360, core #1017). Left: after the re-pin, turn the four qou files into overlays.
 
 2026-12-24: PR https://github.com/litlfred/qou/pull/18601 (issue 18554) carries the retirement and guidance changes; draft until the ratchets finish, then to the merge steward.
+
+2026-12-24 07:35Z: PR 18601 merged 07:25Z. The four qou files (sandbox-egress, language-trap-agent-audit, paper-relevance-triage, lean-infra-rule) are now short overlays that point at the platform skills and keep only the qou parts; the eight diverged skills merged with #18277. Every hunk is upstreamed or kept as qou residue, which is the done condition. Closed.

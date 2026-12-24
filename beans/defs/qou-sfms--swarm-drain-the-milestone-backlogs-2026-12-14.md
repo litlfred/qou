@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-24T06:31:44Z
+updated_at: 2026-12-24T07:32:19Z
 parent: qou-swrm
 ---
 
@@ -777,3 +777,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 
 
 2026-12-24 06:35Z heartbeat: 1,620 open; stabilization tree 167 (151 at 00:32Z; the fs4r reread reopened items as needs-worker); 51 open cited-result beans. No new ready PRs from the other swarm. Refilled 7 idle threads with strangler-debt rows: 9wqx, dr17, tnz6, tpcm, tnz7, w4la, tnz3.
+
+2026-12-24 07:35Z platform chores: 18601 merged; 18778 open and with the steward; ah50 closed; next refkeys (18598), then SU(2) (18647).

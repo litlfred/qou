@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-24T00:57:51Z
+updated_at: 2026-12-24T07:32:19Z
 parent: qou-k3er
 ---
 
@@ -44,3 +44,5 @@ block-manifest-audit.ts needs no port: the platform validator has the check no-u
 2026-12-23: the four unlisted proofs are in qou #18551 (owner card "Yes, show all four"). The replaced library scripts are copied to the Recycle Bin (retired-scripts/2026-12-23, bin commit ac4b1d20967); the pull request that removes them from main opens when #18551 merges (issue #18554).
 
 2026-12-24: PR https://github.com/litlfred/qou/pull/18601 (issue 18554) carries the retirement and guidance changes; draft until the ratchets finish, then to the merge steward.
+
+2026-12-24 07:35Z: PR 18601 merged 07:25Z, so the replaced library scripts are off main and in the Recycle Bin. The tool part of this bean is done. Left: the blocks that are on disk and in no chapter list (4 of the 18 proofs were listed by #18551); recount before closing.

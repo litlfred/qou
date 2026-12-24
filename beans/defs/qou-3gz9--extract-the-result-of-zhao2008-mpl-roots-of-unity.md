@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T23:47:32Z
+updated_at: 2026-12-24T07:32:19Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,5 @@ Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Co
 
 - 2026-12-24: 1 <= N is in the statement. Proved: weight 1 for every level, weight 0, weights 2 and 3 at level 1, convergence of every admitted word, finite-dimensional span (QOU/Transcendental/MathlibExt/PolylogAtRoots). PR #18586, head 89c0bc89b1, issue #18585. Left: the other weights and levels need mixed Tate motives (not in Mathlib); the library row for proposition:1 (thread "Clear the stabilization platform chores").
 - 2026-12-24: PR #18586 merged (1053ddeab7).
+
+2026-12-24 07:35Z: the library row for proposition:1 is on main (PR 18601). Only the mathematical remainder named above is left.

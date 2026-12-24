@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T23:47:32Z
+updated_at: 2026-12-24T07:32:19Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,5 @@ Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-24. Co
 
 - 2026-12-24: proved for every link in the three-sphere with the sign (-1)^b (TwistedTorsion.twistedTorsionDuality; reducedDet_dual over every commutative ring). After the sign-off the field was widened to an integral domain with 2 != 0. PR #18586, head 89c0bc89b1, issue #18585. Left: three-manifolds other than link exteriors; e_i > 0; the library row for theorem:14 (thread "Clear the stabilization platform chores").
 - 2026-12-24: PR #18586 merged (1053ddeab7).
+
+2026-12-24 07:35Z: the library row for theorem:14 is on main (PR 18601). Only the mathematical remainder named above is left.

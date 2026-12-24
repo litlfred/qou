@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:44Z
-updated_at: 2026-12-24T00:57:51Z
+updated_at: 2026-12-24T07:32:19Z
 parent: qou-k3er
 ---
 
@@ -44,3 +44,5 @@ Tranche 2 (2026-12-23). In folio-assistant-sci: #363 lean-restatement-audits (se
 2026-12-23: the 13 replaced Lean audits are copied to the Recycle Bin (retired-scripts/2026-12-23, bin commit ac4b1d20967); removal and the lean-qa.py switch follow in one pull request (issue #18554) after qou #18551 merges.
 
 2026-12-24: PR https://github.com/litlfred/qou/pull/18601 (issue 18554) carries the retirement and guidance changes; draft until the ratchets finish, then to the merge steward.
+
+2026-12-24 07:35Z: PR 18601 merged 07:25Z: scripts/lean-qa.py runs the science-layer audits and the replaced copies are in the Recycle Bin. Left: the audits still kept in qou that have no general version, named above.
