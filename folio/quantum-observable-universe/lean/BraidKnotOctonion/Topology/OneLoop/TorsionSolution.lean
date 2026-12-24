@@ -146,8 +146,8 @@ theorem reduced_of_edges (h : w.Mixed one p) {M : Type*} [CommGroup M] {s : Fin 
   meridian := hm
 
 /-- **The 1-loop invariant is the torsion, at every solution.** Let the shape parameters `s`, in units of any
-commutative ring, solve the gluing equation of every edge (`hE`) and the meridian equation (`hm`) of a 2-bridge knot. Then there are
-segment variables `x`, they give a representation of the knot group, and for every flattening `f` the determinant of
+commutative ring, solve the gluing equation of every edge (`hE`) and the meridian equation (`hm`) of a 2-bridge knot. Then
+there are segment variables `x`, they give a representation of the knot group, and for every flattening `f` the determinant of
 the 1-loop invariant is `t ∏ ζ ^ f`, where `t = ± 2 / τ` for the torsion `τ` of the adjoint complex. -/
 theorem exists_hasInvTorsion_solution (h : w.Mixed one p) (hk : w.diagram.IsKnot)
     {s : Fin (n + 1) × Fin 4 → Fin 3 → Bˣ} (hs : ∀ y, ¬ w.Removed y → IsShape (s y))
