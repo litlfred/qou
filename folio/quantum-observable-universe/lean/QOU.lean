@@ -12191,3 +12191,4 @@ import QOU.Nuclear.NeutronRadiativeSplitFreedom
 import QOU.Nuclear.ScoredSplitExcludesCorrections
 import QOU.Core.FormCModeCountAndBringRatio
 import QOU.StandardModel.Branch2Option4TypeBBridge
+import QOU.Core.ClassicalRankCommRing
