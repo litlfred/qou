@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-30T03:12:24.036142+00:00",
-  "commitSha": "095a92eb43e8cdc5a18e8c77d98d3c7078af1136",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-19T16:42:23.546942+00:00",
+  "commitSha": "3368248bd47d125046d976cbc9b29739048bde9a",
   "assertions": [
     {
       "name": "Q_A_witness_matches_live_single_wrap",
-      "computed": "1.10654527007646147106009372189914509241288185758195475148760e-42",
+      "computed": "1.15558314259965462441144119937995607167507628515773659812823e-62",
       "expected": 0.0,
       "passed": true,
       "tolerance": 1.0,
@@ -17,16 +17,16 @@
       "computed": "0.313119607097372154043221560058107895262184889427727060417236",
       "expected": 0.0,
       "passed": true,
-      "tolerance": 602433.1526396247,
+      "tolerance": "602242.185567438977574006270110054899631479745218768468618070",
       "source": "σ_CAL << σ_theory (residual is framework's, not propagated)"
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "qbeta-habiro-residual",
   "scriptFile": "qbeta_habiro_residual_probe.py",
-  "scriptHash": "e63d1abaabd9",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "f52638c60469",
+  "scriptCommitSha": "20e31af6c6c6aebb92b02443d7c141047e89b19f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,13 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "ac75fea5c01de435"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -48,42 +50,42 @@
     ],
     "reproduce": "python3 -u computations/probes/qbeta_habiro_residual_probe.py"
   },
-  "description": "σ_theory vs σ_CAL decomposition of the production Q_β residual at the canonical (proton-pinned) q₀. Recomputed LIVE — settles the q0-repin staleness question: the ~1248 ppb is the genuine Q_N2 truncation residual, NOT a stale-witness artifact. Anti-flip-flop per ck-dk-canonical-registry.md §8: proposes NO new c_k wiring.",
+  "description": "σ_theory vs σ_CAL decomposition of the production Q_β residual at the canonical (proton-pinned) q₀. Recomputed LIVE — settles the q0-repin staleness question: the 602242.2 ppb is the genuine Q_N2 truncation residual, NOT a stale-witness artifact. Anti-flip-flop per ck-dk-canonical-registry.md §8: proposes NO new c_k wiring.",
   "contentBlock": "rem:beta-decay-energy-scale",
   "data": {
     "q0_anchor": "m_p/m_e (proton; owner ruling 2026-08-21)",
     "q0_50dps": "1.1099785827513808075916690956107688798744991218736",
-    "qA_witness_vs_live_consistency_ppb": 1.1065452700764615e-42,
-    "residual_N0_ppb": 1677567.847474663,
-    "residual_N1_ppb": 675025.4055819606,
-    "residual_N2_ppb_PRODUCTION": 602433.1526396247,
+    "qA_witness_vs_live_consistency_ppb": "1.15558314259965462441144119937995607167507628515773659812823e-62",
+    "residual_N0_ppb": "1677376.67521076685095188869125554798224783957626212029811298",
+    "residual_N1_ppb": "674834.424655391270825291062318484825798229498177603474660900",
+    "residual_N2_ppb_PRODUCTION": "602242.185567438977574006270110054899631479745218768468618070",
     "dlnQ_beta_dlnq": "-2.596755082599951972907875671278499074230952510302354267955903135075887",
-    "sigma_theory_ppb": 602433.1526396247,
-    "sigma_CAL_me_ppb": 0.31311218894667514,
-    "sigma_CAL_q0_ppb": 0.002155337986101558,
-    "sigma_CAL_total_ppb": 0.31311960709737213,
-    "sigma_exp_target_ppb": 779.7187135341695,
-    "target_100x_ppb": 7.797187135341695,
-    "anchor_stability_q0_worstcase_shift_ppb": 29.862683449899446,
-    "c3_cross_anchor_swing_pct": 2.3748,
-    "c3_dcdq": 3840000.0,
-    "verdict": "The 1248 ppb is σ_theory (formula truncation), NOT σ_CAL (σ_CAL ≈ 0.29 ppb, m_e-dominated; q₀ contributes 0.007 ppb). It is theory-improvable IN PRINCIPLE, but the ONLY known route below it is the fitted/near-match c_3 ladder, which FAILS the cross-anchor test (2.98 % swing) and is registry-REFUTED as a real-q derivation. No PROVED higher-order Habiro term exists. Closing 1248 → 7.8 ppb (the L2 100× target, itself BELOW the 779.7 ppb σ_exp floor) is Subgoal-2 / owner-gated q₀ work. NOT improvable by derivation today.",
+    "sigma_theory_ppb": "602242.185567438977574006270110054899631479745218768468618070",
+    "sigma_CAL_me_ppb": "0.313112188946675114746897563732059881972122802677452206413649",
+    "sigma_CAL_q0_ppb": "0.00215533798610155797004085338794115192500671926400165023527401",
+    "sigma_CAL_total_ppb": "0.313119607097372154043221560058107895262184889427727060417236",
+    "sigma_exp_target_ppb": "485.726319007906499774157055008823049794882766320888891384659",
+    "target_100x_ppb": "4.85726319007906499774157055008823049794882766320888891384659",
+    "anchor_stability_q0_worstcase_shift_ppb": "29.8626834498994476884405702197027393536559538684770740814929",
+    "c3_cross_anchor_swing_pct": "2.37480000000000000000000000000000000000000000000000000000000",
+    "c3_dcdq": "3840000.00000000000000000000000000000000000000000000000000000",
+    "verdict": "The 602242.2 ppb is σ_theory (formula truncation), NOT σ_CAL (σ_CAL ≈ 0.31 ppb, m_e-dominated; q₀ contributes 0.002 ppb). It is theory-improvable IN PRINCIPLE, but the ONLY known route below it is the fitted/near-match c_3 ladder, which FAILS the cross-anchor test (2.37 % swing) and is registry-REFUTED as a real-q derivation. No PROVED higher-order Habiro term exists. Closing 602242.2 → 4.857 ppb (the L2 100× target, itself BELOW the 485.7 ppb σ_exp floor) is Subgoal-2 / owner-gated q₀ work. NOT improvable by derivation today.",
     "upstream_witness_hashes": [
       {
         "path": "q-pinning-50-digit.witness.json",
-        "sha256": "8849a28d8b2c648f82d15ad3ea193eedce201c429353c24f394fa18a4cc67837",
-        "size_bytes": 6238,
-        "commitSha": "c3bb19806dc879a984f8f87becd4d586c4099d38",
-        "scriptCommitSha": "d1e8e0dee29ecb44a97a453f1d0d1c73443ca1ef",
-        "computedAt": "2026-08-28T20:47:21.480123+00:00"
+        "sha256": "2614db24633cfa8e1ffddb85b06245a7618947f3a79c5237a6cc02dba823d247",
+        "size_bytes": 6301,
+        "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
+        "scriptCommitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
+        "computedAt": "2026-11-24T09:08:52.109433+00:00"
       },
       {
         "path": "q-beta-operator-valued-N3.witness.json",
-        "sha256": "ccc915ce5b98f6c6f827c319097234d025a79efa521e9fdb18206bc8a847001d",
-        "size_bytes": 5678,
-        "commitSha": "f947b235843af807c4ec7dea26af544fda4c2e8f",
-        "scriptCommitSha": "f947b235843af807c4ec7dea26af544fda4c2e8f",
-        "computedAt": "2026-08-21T16:24:01.734853+00:00"
+        "sha256": "a65ee97c3a62454a7d308d533dd2c611078a53d0a18da0190bf89201aee03dbb",
+        "size_bytes": 6577,
+        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "computedAt": "2026-12-16T08:02:04.137282+00:00"
       }
     ]
   },

@@ -216,7 +216,10 @@ def main():
 
     out.add_data("lean_uniqueness_ref", lean_uniqueness_ref("⁶Li"))
 
-    out_path = out.save()
+    out_path = out.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates A=6 PSD vs trace dominance orthogonality at canonical proton anchor q_parameter.Q",
+    })
     print(f"\nWitness: {out_path}")
 
 

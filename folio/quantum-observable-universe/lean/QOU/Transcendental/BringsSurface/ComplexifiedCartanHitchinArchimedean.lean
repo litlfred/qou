@@ -29,6 +29,9 @@ constant `bringZeroModeValue = 2 / (3π)` in `QOU.Archimedean`:
 -- Ref: [beardon1983] Beardon (1983), The Geometry of Discrete Groups, Springer GTM 91, Theorem 10.4.3.
 -- Ref: [ratcliffe] Ratcliffe (2019), Foundations of Hyperbolic Manifolds, 3rd ed., Springer GTM 149, Theorem 9.3.1.
 -- Ref: [leitner2026] prop:em-coupling-bring-zero-mode
+
+Archimedean step: T3 `fuchsianChernWeilCurvature_at_bring_g4`. The remaining 2 statement(s) of this file are one per module in the `ComplexifiedCartanHitchinArchimedean/` chain; import `QOU.Transcendental.BringsSurface.ComplexifiedCartanHitchinArchimedean.FuchsianZeroModeDensityEqHodgeRatio` for all of them.
+
 -/
 
 set_option autoImplicit false
@@ -66,49 +69,5 @@ theorem fuchsianChernWeilCurvature_at_bring_g4 :
     unfold gaussBonnetArea
     ring
 
-/-- **Extremal Fuchsian Hitchin Bridge (`b₁(B) / (2π |e_Fuch|) = 8 / (12π) = 2 / (3π)`):**
-On Bring's curve (`g = 4`, `b₁(B) = 8`, extremal Fuchsian Euler number `e_Fuch = 6 =
-bringEulerTorsionOrder 4`), the Hitchin harmonic zero-mode density equals `8 / (12π) = 2 / (3π) =
-bringZeroModeValue`, without any existential or transcendental choice beyond `Real.pi ≠ 0`. -/
-theorem fuchsianZeroModeDensity_bring_eq_bringZeroModeValue :
-    fuchsianZeroModeDensity 4 (by decide) = (8 : ℝ) / (12 * Real.pi) ∧
-    (8 : ℝ) / (12 * Real.pi) = bringZeroModeValue ∧
-    ((2 - bringTilingEuler : ℤ) : ℝ) /
-        (2 * Real.pi * (bringEulerTorsionOrder 4 : ℝ)) = bringZeroModeValue ∧
-    fuchsianZeroModeDensity 4 (by decide) = bringZeroModeValue := by
-  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
-  obtain ⟨hcurv12, _, _⟩ := fuchsianChernWeilCurvature_at_bring_g4
-  have hb1 : firstBetti ((4 : ℕ) : ℝ) = 8 := by norm_num [firstBetti]
-  have h1 : fuchsianZeroModeDensity 4 (by decide) = (8 : ℝ) / (12 * Real.pi) := by
-    unfold fuchsianZeroModeDensity
-    rw [hb1, hcurv12]
-  have h2 : (8 : ℝ) / (12 * Real.pi) = bringZeroModeValue := by
-    unfold bringZeroModeValue
-    field_simp [hpi]
-    ring
-  have h3 : ((2 - bringTilingEuler : ℤ) : ℝ) /
-      (2 * Real.pi * (bringEulerTorsionOrder 4 : ℝ)) = bringZeroModeValue := by
-    rw [bringTiling_b1]
-    have htor : (bringEulerTorsionOrder 4 : ℝ) = 6 := by
-      norm_num [bringEulerTorsionOrder]
-    rw [htor]
-    unfold bringZeroModeValue
-    field_simp [hpi]
-    ring
-  exact ⟨h1, h2, h3, h1.trans h2⟩
-
-/-- General genus-`g` Hitchin Fuchsian identity (`g ≥ 2`):
-`fuchsianZeroModeDensity g hg = hodgeRatio g = g / (2π (g - 1))`. -/
-theorem fuchsianZeroModeDensity_eq_hodgeRatio (g : ℕ) (hg : 2 ≤ g) :
-    fuchsianZeroModeDensity g hg = hodgeRatio (g : ℝ) := by
-  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
-  have hg1 : ((g : ℝ) - 1) ≠ 0 := by
-    have : (2 : ℝ) ≤ (g : ℝ) := Nat.ofNat_le_cast.mpr hg
-    linarith
-  dsimp only [fuchsianZeroModeDensity, fuchsianChernWeilCurvature, firstBetti, hodgeRatio,
-    hitchinFuchsianDatum, SplitHiggsBundleDatum.eulerNumber]
-  push_cast
-  field_simp [hpi, hg1]
-  ring
 
 end QOU.Transcendental.BringsSurface.ComplexifiedCartanHitchinArchimedean

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "khriplovich1986-induced-theta",
+  "type": "article-journal",
+  "title": "Quark electric dipole moment and induced $\\theta$ term in the Kobayashi-Maskawa model",
+  "author": [
+    {
+      "family": "Khriplovich",
+      "given": "I. B."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "volume": "173",
+  "page": "193",
+  "DOI": "10.1016/0370-2693(86)90245-5",
+  "URL": "https://doi.org/10.1016/0370-2693(86)90245-5",
+  "note": "ACCESS: journal record only; no arXiv copy; no full text read or held; nothing placed in library/ (light ingest, owner 2026-12-04). Metadata taken from the 2026-12-18 strong-CP literature search (INSPIRE/publisher/Scilit records fetched by WebFetch there); not re-verified in this ingest (inspirehep.net, doi.org and Crossref are refused by this container's egress). UNVERIFIED: last page. Verdict: direct loop estimate; the finite SM theta-bar arises at O(G_F^2 alpha_s). Bears on loop_shift_jarlskog_suppressed. Not used by QOU; nothing wired."
+}

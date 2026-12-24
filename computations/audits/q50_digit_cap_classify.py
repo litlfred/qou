@@ -40,13 +40,15 @@ WHAT THIS SCRIPT DOES NOT ESTABLISH
     environment block and shows up as movement, including on a file that never
     calls the pattern at all). Open; see the audit doc.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import re, subprocess, sys
 from pathlib import Path
-sys.path.insert(0, "/home/user/qou/computations/audits")
-sys.path.insert(0, "/home/user/qou/computations")
+sys.path.insert(0, _os_rr.path.join(_REPO, "computations/audits"))
+sys.path.insert(0, _os_rr.path.join(_REPO, "computations"))
 from _source_normalise import code_only
 
-ROOT = Path("/home/user/qou")
+ROOT = Path(_REPO)
 CALL   = re.compile(r"(?:mpmath\.)?mpf\s*\(\s*Q_50_DIGIT_STR\s*\)")
 NAME50 = re.compile(r"50dps|50_dps|50-dps|_50\b", re.I)
 TEXT50 = re.compile(r"50\s*-?\s*(?:dps|dig|decimal|sig)|(?:dps|digits?)\s*=?\s*50", re.I)

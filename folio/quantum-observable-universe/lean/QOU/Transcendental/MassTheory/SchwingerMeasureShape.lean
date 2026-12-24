@@ -45,6 +45,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 namespace QOU.Archimedean.SchwingerMeasureShape
 
+/-! Archimedean step: T3 `one_nat_per_efold`. The remaining 2 statement(s) of this file are one per module in the `SchwingerMeasureShape/` chain; import `QOU.Transcendental.MassTheory.SchwingerMeasureShape.UnitTotalGivesEighth` for all of them. -/
+
 /-- **Shape rigidity.** A proper-time density satisfying the
 scale-invariance functional equation is `f(1)/s`: the Schwinger measure
 `c·ds/s` is the unique scale-invariant choice, up to the scalar `c = f(1)`. -/
@@ -67,23 +69,5 @@ theorem one_nat_per_efold (s : ℝ) (hs : 0 < s) :
   rw [Real.log_mul (Real.exp_ne_zero 1) (ne_of_gt hs), Real.log_exp]
   ring
 
-/-- **The rival's arithmetic, pinned.** Under the Schwinger dimension
-`s = E⁻²` (the `E = m·c_q²` bridge), one energy e-fold is two proper-time
-e-folds: the log-measure Jacobian is exactly 2. This states the rival
-reading of the ½ precisely (adjudication vs the ρ-split reading: OPEN). -/
-theorem efold_jacobian_two (E lam : ℝ) (hE : 0 < E) (hlam : 0 < lam) :
-    Real.log ((lam * E)⁻¹ ^ 2) - Real.log (E⁻¹ ^ 2) = -(2 * Real.log lam) := by
-  rw [Real.log_pow, Real.log_pow, Real.log_inv, Real.log_inv,
-    Real.log_mul (ne_of_gt hlam) (ne_of_gt hE)]
-  push_cast
-  ring
-
-/-- With the unit total (`c = 1`, one per-mode unit `a₀`) and the ½ split,
-the per-channel measure is `1/(8π)` — the working coefficient. -/
-theorem unit_total_gives_eighth :
-    (1 : ℝ) * (1 / (4 * Real.pi)) * (1 / 2) = 1 / (8 * Real.pi) := by
-  have h := Real.pi_ne_zero
-  field_simp
-  ring
 
 end QOU.Archimedean.SchwingerMeasureShape

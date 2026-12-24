@@ -76,9 +76,9 @@ import mpmath as mp
 # ≈ 0.0017·N decimal digits at u ≈ 0.21 — the true saddle is complex, so the
 # real-axis partial products overshoot |J_N| exponentially). dps must cover
 # the largest-N loss (~223 digits at N=131072) plus working headroom.
-mp.mp.dps = 300
+WORK_DPS = 300
 
-S_TARGET = {"proton": mp.mpf("-0.03945936"), "muon": mp.mpf("0.00968298")}
+_S_TARGET_STR = {"proton": "-0.03945936", "muon": "0.00968298"}
 
 
 def _repo_root():
@@ -110,17 +110,94 @@ def _substrate_q():
     return q_at(mp.mp.dps), q_muon_at(mp.mp.dps)
 
 
+def _safe_acb_log(w, arb_cls, acb_cls):
+    """Branch-cut-safe acb log: rotates w into the right half-plane Re(z) > 0."""
+    re_m = w.real.mid()
+    im_m = w.imag.mid()
+    if abs(re_m) >= abs(im_m):
+        if re_m > 0:
+            return w.log()
+        return (-w).log() + acb_cls(0, arb_cls.pi())
+    if im_m > 0:
+        return (w * acb_cls(0, -1)).log() + acb_cls(0, arb_cls.pi() / 2)
+    return (w * acb_cls(0, 1)).log() - acb_cls(0, arb_cls.pi() / 2)
+
+
 # ---------------------------------------------------------------- deformed sum
 def log_jones_deformed(N, u):
-    """log J_N(4₁; e^{ξ/N}), ξ = u+2πi, via streaming complex log-sum-exp.
+    """log J_N(4₁; e^{ξ/N}), ξ = u+2πi, via branch-cut-safe block-polar
+    python-flint acb ball arithmetic (with streaming mpmath fallback).
 
-    Term product P_k = ∏_{j≤k} g_j, g_j = 2cosh u − (Q_j + 1/Q_j), Q_j = e^{ξj/N}
-    iterated multiplicatively (one mul + one div per term). The running max is
-    kept as a COMPLEX reference logP* (the logP at the running-max term) so
-    phases are preserved exactly: s = Σ_k exp(logP_k − logP*);
-    log J = logP* + log s. Re of the result is exact; Im is principal (mod 2π)
-    — by design (see module docstring). Returns (logJ complex, digit_loss)
-    where digit_loss measures the peak-term vs sum cancellation."""
+    Re of the result is exact; Im is principal (mod 2π) — by design.
+    Returns (logJ complex, digit_loss) where digit_loss measures peak-vs-sum
+    cancellation."""
+    dps = mp.mp.dps
+    try:
+        from flint import arb, acb, ctx
+        old_dps = ctx.dps
+        ctx.dps = dps + 60
+        try:
+            u_arb = arb(mp.nstr(mp.mpf(u), dps + 20, strip_zeros=False))
+            xi = acb(u_arb, 2 * arb.pi())
+            step_xi = xi / N
+            r = step_xi.exp()
+            r_inv = (-step_xi).exp()
+            two_cosh_u = 2 * u_arb.cosh()
+            Q = acb(1)
+            Qinv = acb(1)
+            logP_base = acb(0)
+            ref = acb(0)
+            peak = arb(0)
+            S = acb(1)
+            block = 32
+            j = 1
+            while j < N:
+                end = min(N, j + block)
+                prod = acb(1)
+                bsum = acb(0)
+                bpeak = arb(0)
+                for k in range(j, end):
+                    if (k & 255) == 0:
+                        ang = step_xi * k
+                        Q = ang.exp()
+                        Qinv = (-ang).exp()
+                    else:
+                        Q = Q * r
+                        Qinv = Qinv * r_inv
+                    g = two_cosh_u - (Q + Qinv)
+                    prod = prod * g
+                    bsum = bsum + prod
+                    ap = abs(prod)
+                    if ap > bpeak:
+                        bpeak = ap
+                if bpeak > 0:
+                    p_cand = logP_base.real + bpeak.log()
+                    if p_cand > peak:
+                        peak = p_cand
+                if logP_base.real > ref.real:
+                    S = S * (ref - logP_base).exp() + bsum
+                    ref = logP_base
+                else:
+                    S = S + (logP_base - ref).exp() * bsum
+                logP_base = logP_base + _safe_acb_log(prod, arb, acb)
+                j = end
+            if S.real.contains(0) and S.imag.contains(0):
+                # Cancellation exceeds dps + 50 > dps - 40 adaptive truncation cutoff.
+                return mp.mpc(0), mp.mpf(dps + 50)
+            logJ = ref + _safe_acb_log(S, arb, acb)
+            loss = (peak - logJ.real) / arb(10).log()
+            if (logJ.real.rad() < arb(10) ** (-40)
+                    and logJ.imag.rad() < arb(10) ** (-40)):
+                lj_mp = mp.mpc(
+                    mp.mpf(logJ.real.mid().str(dps + 15, radius=False)),
+                    mp.mpf(logJ.imag.mid().str(dps + 15, radius=False)),
+                )
+                loss_mp = mp.mpf(loss.mid().str(30, radius=False))
+                return lj_mp, loss_mp
+        finally:
+            ctx.dps = old_dps
+    except ImportError:
+        pass
     xi = mp.mpc(u, 0) + 2j * mp.pi
     r = mp.exp(xi / N)
     two_cosh_u = 2 * mp.cosh(mp.mpf(u))
@@ -153,6 +230,35 @@ def log_jones_deformed(N, u):
 
 def log_kashaev_u0(N):
     """u=0 real form (identical to the merged extractor): all terms positive."""
+    dps = mp.mp.dps
+    try:
+        from flint import arb, acb, ctx
+        old_dps = ctx.dps
+        ctx.dps = dps + 35
+        try:
+            pi2_N = 2 * arb.pi() / N
+            r = acb(pi2_N.cos(), pi2_N.sin())
+            z = acb(1)
+            P = arb(1)
+            S = arb(1)
+            one = arb(1)
+            for j in range(1, N):
+                if (j & 1023) == 0:
+                    ang = pi2_N * j
+                    z = acb(ang.cos(), ang.sin())
+                else:
+                    z = z * r
+                dr = one - z.real
+                zi = z.imag
+                P = P * (dr * dr + zi * zi)
+                S = S + P
+            res = S.log()
+            if res.rad() < arb(10) ** (-(dps + 5)):
+                return mp.mpf(res.mid().str(dps + 15, radius=False))
+        finally:
+            ctx.dps = old_dps
+    except ImportError:
+        pass
     pi = mp.pi
     logP = mp.mpf(0)
     m = mp.mpf(0)
@@ -242,10 +348,17 @@ def bloch_wigner(z):
 
 def vol_deformed(u):
     """Vol(u) = D(z)+D(w) on the geometric branch, w = m²z, m = e^{u/2}
-    (the corpus's validated gluing Newton solve)."""
+    (certified roots of the Thurston gluing quartic)."""
+    comp_dir = os.path.join(_repo_root(), "computations")
+    if comp_dir not in sys.path:
+        sys.path.insert(0, comp_dir)
+    from certified_roots import poly_roots  # noqa: E402
+
     m_h = mp.exp(mp.mpf(u) / 2)
-    z = mp.findroot(lambda z: z * (z - 1) * (m_h ** 2 * z) * (m_h ** 2 * z - 1) - 1, Z0)
-    w = m_h ** 2 * z
+    m2 = m_h * m_h
+    z = min(poly_roots([m2 * m2, -(m2 * m2 + m2), m2, 0, -1]),
+            key=lambda r: abs(r - Z0))
+    w = m2 * z
     return bloch_wigner(z) + bloch_wigner(w)
 
 
@@ -297,6 +410,12 @@ def run_ladder(u, Ns, label):
 
 
 def main():
+    with mp.workdps(WORK_DPS):
+        return _main()
+
+
+def _main():
+    S_TARGET = {k: mp.mpf(v) for k, v in _S_TARGET_STR.items()}
     pi = mp.pi
     s3 = mp.sqrt(3)
     Vol0 = 2 * mp.clsin(2, pi / 3)

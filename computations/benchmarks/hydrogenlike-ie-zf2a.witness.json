@@ -1,0 +1,122 @@
+{
+  "bean": "qou-zf2a",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_hydrogenlike_ie_zf2a.md",
+  "inputs": {
+    "R_inf_QOU_formC_eV": "6802846561785106938607993888856771007279",
+    "alpha_inv_formC": "2141187487088996260701106701275857827140"
+  },
+  "rows": [
+    {
+      "Z": 1,
+      "IE_target_eV": "13.598434599702",
+      "r": "0",
+      "s": "-5.3349e-4",
+      "bar_O1": "5.5793e-4",
+      "bar_O2": "1.0914e-3",
+      "O1_pass": true,
+      "O2_pass": true
+    },
+    {
+      "Z": 2,
+      "IE_target_eV": "54.4177655282",
+      "r": "4.4173e-4",
+      "s": "-9.2001e-5",
+      "bar_O1": "5.9787e-4",
+      "bar_O2": "1.1314e-3",
+      "O1_pass": true,
+      "O2_pass": true
+    },
+    {
+      "Z": 3,
+      "IE_target_eV": "122.45435913",
+      "r": "5.5928e-4",
+      "s": "2.5488e-5",
+      "bar_O1": "6.6443e-4",
+      "bar_O2": "1.1979e-3",
+      "O1_pass": true,
+      "O2_pass": true
+    },
+    {
+      "Z": 4,
+      "IE_target_eV": "217.71858459",
+      "r": "6.6014e-4",
+      "s": "1.2630e-4",
+      "bar_O1": "7.5762e-4",
+      "bar_O2": "1.2911e-3",
+      "O1_pass": true,
+      "O2_pass": true
+    },
+    {
+      "Z": 5,
+      "IE_target_eV": "340.2260225",
+      "r": "7.7996e-4",
+      "s": "2.4606e-4",
+      "bar_O1": "8.7744e-4",
+      "bar_O2": "1.4109e-3",
+      "O1_pass": true,
+      "O2_pass": true
+    },
+    {
+      "Z": 6,
+      "IE_target_eV": "489.99320779",
+      "r": "9.1833e-4",
+      "s": "3.8435e-4",
+      "bar_O1": "1.0239e-3",
+      "bar_O2": "1.5574e-3",
+      "O1_pass": true,
+      "O2_pass": true
+    },
+    {
+      "Z": 7,
+      "IE_target_eV": "667.0461377",
+      "r": "1.0848e-3",
+      "s": "5.5075e-4",
+      "bar_O1": "1.1969e-3",
+      "bar_O2": "1.7304e-3",
+      "O1_pass": true,
+      "O2_pass": true
+    },
+    {
+      "Z": 8,
+      "IE_target_eV": "871.4099138",
+      "r": "1.2755e-3",
+      "s": "7.4136e-4",
+      "bar_O1": "1.3966e-3",
+      "bar_O2": "1.9301e-3",
+      "O1_pass": true,
+      "O2_pass": true
+    },
+    {
+      "Z": 9,
+      "IE_target_eV": "1103.1175302",
+      "r": "1.4928e-3",
+      "s": "9.5856e-4",
+      "bar_O1": "1.6230e-3",
+      "bar_O2": "2.1564e-3",
+      "O1_pass": true,
+      "O2_pass": true
+    },
+    {
+      "Z": 10,
+      "IE_target_eV": "1362.199256",
+      "r": "1.7324e-3",
+      "s": "1.1980e-3",
+      "bar_O1": "1.8759e-3",
+      "bar_O2": "2.4094e-3",
+      "O1_pass": true,
+      "O2_pass": true
+    }
+  ],
+  "O1_all_pass": true,
+  "O2_all_pass": true,
+  "O3_signs_positive": true,
+  "O3_increasing": true,
+  "O3_pass": true,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T10:13:13.789388+00:00",
+  "scriptFile": "hydrogenlike_ie_zf2a.py",
+  "scriptHash": "1bcf235467fd",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d"
+}

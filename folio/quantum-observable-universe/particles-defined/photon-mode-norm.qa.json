@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "60e65bdbc92f",
+          "ts": "37afe11e3c19",
+          "lean": "03d6618b63b6",
+          "lean_statement": "2c67e52df8df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-photon-mode-norm",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:00:29.357Z",
+        "reviewed_sha": "ee63ac73fb1b494fe1cbd8fe80064c1761f14450",
+        "evidence": "Independent re-review (second pass; the first failed on the energy step, since fixed). Items 1 to 3 match ladder_comm, four_omega_sq_vacuum_variance, four_vacuum_momentum_variance, four_vacuum_energy, two_omega_vacuum_variance, bethe_prefactor_assembly_cleared and bethe_prefactor_assembly with the same hypotheses; IsLeftRegular is non-zero-divisor in a commutative ring. Identities checked by hand. Closing paragraph matches three_avg_zz (trace two, additive homogeneous average, cubic symmetry), heat_transform_mode_density (t>0), lattice_return_matches_mode_density (t to infinity), bethe_prefactor_of_bridge. No sorry; IsVacuum satisfiable by the Fock vacuum of the Weyl algebra over C.",
+        "notes": "Two wording fixes from the re-review applied before recording: the cancelling term is -i^2 P^2, and the trace-two and homogeneous-average hypotheses of three_avg_zz are named."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T13:00:29.357Z"
+}

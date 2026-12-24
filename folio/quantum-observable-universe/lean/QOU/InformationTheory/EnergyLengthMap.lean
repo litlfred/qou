@@ -1,14 +1,9 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import QOU.InformationTheory.UnifiedClockScaleLayers
 
 /-!
 # The energy-to-length map
 
-Generic-field (§7c: zero `ℝ`, zero empirical literals, zero `sorry`) statement of the
+Statement over any commutative ring (zero empirical literals, zero `sorry`) of the
 map that turns a model energy into a model length. It is the information-theoretic route
 asked for in the energy-scale thread (owner, 2026-11-27): *"Derive the general map from model
 energies to lengths, then read the radius off it."*
@@ -16,7 +11,7 @@ energies to lengths, then read the radius off it."*
 ## What is proved
 
 1. **The map is forced up to one constant (`scaleCovariant_eq_inv`).** Any map `L : K → K`
-   that is covariant under energy rescaling, `L (c * E) = c⁻¹ * L E` for every `c ≠ 0`,
+   that is covariant under energy rescaling, `L (c * E) = c⁻¹ * L E` for every unit `c`,
    has the form `L E = L 1 / E`. No other functional form is available.
 2. **The constant is the Layer-I action–speed product (`comptonLength`).** With
    `ℏ_q = 1 - q⁻¹` and `c_q = (q - 1)⁻¹` from `UnifiedClockScaleLayers` /
@@ -60,51 +55,52 @@ namespace QOU.InformationTheory.EnergyLengthMap
 
 open QOU.InformationTheory.UnifiedClockScaleLayers
 
-section GenericField
+section GenericRing
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ### 1. The functional form is forced -/
 
-/-- A map from energies to lengths is **scale covariant** when rescaling the energy by
-`c ≠ 0` rescales the length by `c⁻¹`. -/
+/-- A map from energies to lengths is **scale covariant** when rescaling the energy by a unit
+`c` rescales the length by `c⁻¹`. -/
 def ScaleCovariant (L : K → K) : Prop :=
-  ∀ c E : K, c ≠ 0 → L (c * E) = c⁻¹ * L E
+  ∀ c E : K, IsUnit c → L (c * E) = Ring.inverse c * L E
 
-/-- **The form is forced.** A scale-covariant map is `E ↦ L 1 / E` on nonzero energies. -/
-theorem scaleCovariant_eq_inv {L : K → K} (hL : ScaleCovariant L) {E : K} (hE : E ≠ 0) :
-    L E = L 1 / E := by
+/-- **The form is forced.** A scale-covariant map is `E ↦ L 1 / E` on units. -/
+theorem scaleCovariant_eq_inv {L : K → K} (hL : ScaleCovariant L) {E : K} (hE : IsUnit E) :
+    L E = L 1 * Ring.inverse E := by
   have h := hL E 1 hE
   rw [mul_one] at h
-  rw [h, div_eq_inv_mul]
+  rw [h, mul_comm]
 
 /-- Conversely, every map `E ↦ C / E` is scale covariant. -/
-theorem scaleCovariant_div (C : K) : ScaleCovariant (fun E : K => C / E) := by
+theorem scaleCovariant_div (C : K) : ScaleCovariant (fun E : K => C * Ring.inverse E) := by
   intro c E hc
   simp only
-  rw [div_eq_mul_inv, div_eq_mul_inv, mul_inv]
+  rw [Ring.mul_inverse_rev]
   ring
 
 /-! ### 2. The constant is `ℏ_q · c_q` -/
 
 /-- Layer-I causal speed `c_q = (q - 1)⁻¹` (Lieb–Robinson cone slope). -/
-def causalSpeed (q : K) : K := (q - 1)⁻¹
+noncomputable def causalSpeed (q : K) : K := Ring.inverse (q - 1)
 
 /-- The exact Layer-I identity `ℏ_q · c_q = q⁻¹`. -/
-theorem hbarQ_mul_causalSpeed {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
-    hbarQ q * causalSpeed q = q⁻¹ := by
-  have hs : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  unfold hbarQ causalSpeed
-  field_simp
+theorem hbarQ_mul_causalSpeed {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    hbarQ q * causalSpeed q = Ring.inverse q := by
+  unfold causalSpeed
+  linear_combination Ring.inverse q * Ring.inverse (q - 1) * mul_hbarQ hq
+    + Ring.inverse q * Ring.mul_inverse_cancel _ hq1
+    - hbarQ q * Ring.inverse (q - 1) * Ring.mul_inverse_cancel q hq
 
 /-- **The energy-to-length map** `ℓ_q(E) = ℏ_q · c_q / E`. -/
-def comptonLength (q E : K) : K := hbarQ q * causalSpeed q / E
+noncomputable def comptonLength (q E : K) : K := hbarQ q * causalSpeed q * Ring.inverse E
 
 /-- `ℓ_q(E) = 1 / (q · E)`. -/
-theorem comptonLength_eq {q E : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
-    comptonLength q E = 1 / (q * E) := by
+theorem comptonLength_eq {q : K} (E : K) (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    comptonLength q E = Ring.inverse (q * E) := by
   unfold comptonLength
-  rw [hbarQ_mul_causalSpeed hq0 hq1, one_div, mul_inv, div_eq_mul_inv]
+  rw [hbarQ_mul_causalSpeed hq hq1, Ring.mul_inverse_rev, mul_comm]
 
 /-- The map is scale covariant, so by `scaleCovariant_eq_inv` it is the unique such map with
 constant `ℏ_q · c_q`. -/
@@ -112,103 +108,119 @@ theorem comptonLength_scaleCovariant (q : K) : ScaleCovariant (comptonLength q) 
   intro c E hc
   exact scaleCovariant_div (hbarQ q * causalSpeed q) c E hc
 
+/-- The length of a unit energy is a unit. -/
+theorem comptonLength_isUnit {q E : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1)) (hE : IsUnit E) :
+    IsUnit (comptonLength q E) := by
+  rw [comptonLength_eq E hq hq1]
+  exact (hq.mul hE).ringInverse
+
 /-! ### 3. Planck normalisation -/
 
 /-- Layer-I Planck length, `ℓ_P = 1` (`normalisedCircuitLength`). -/
 def planckLength : K := 1
 
 /-- Layer-I Planck energy `E_P = ℏ_q · c_q / ℓ_P`. -/
-def planckEnergy (q : K) : K := hbarQ q * causalSpeed q / planckLength
+noncomputable def planckEnergy (q : K) : K :=
+  hbarQ q * causalSpeed q * Ring.inverse planckLength
 
 /-- `E_P = q⁻¹`. -/
-theorem planckEnergy_eq {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) : planckEnergy q = q⁻¹ := by
+theorem planckEnergy_eq {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    planckEnergy q = Ring.inverse q := by
   unfold planckEnergy planckLength
-  rw [div_one, hbarQ_mul_causalSpeed hq0 hq1]
+  rw [Ring.inverse_one, mul_one, hbarQ_mul_causalSpeed hq hq1]
 
 /-- **The map sends the Planck energy to the Planck length.** The constant of the map is fixed
 by the internal unit system, not chosen. -/
-theorem comptonLength_planckEnergy {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
+theorem comptonLength_planckEnergy {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
     comptonLength q (planckEnergy q) = planckLength := by
-  rw [comptonLength_eq hq0 hq1, planckEnergy_eq hq0 hq1, mul_inv_cancel₀ hq0, div_one]
+  rw [comptonLength_eq _ hq hq1, planckEnergy_eq hq hq1, Ring.mul_inverse_cancel q hq,
+    Ring.inverse_one]
   rfl
 
 /-! ### 4. Ratios -/
 
 /-- **Length ratios are energy ratios inverted**, with no `q` left. -/
-theorem comptonLength_ratio {q E₁ E₂ : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1)
-    (h₁ : E₁ ≠ 0) (h₂ : E₂ ≠ 0) :
-    comptonLength q E₁ / comptonLength q E₂ = E₂ / E₁ := by
-  rw [comptonLength_eq hq0 hq1, comptonLength_eq hq0 hq1]
-  field_simp
+theorem comptonLength_ratio {q E₁ E₂ : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1))
+    (h₂ : IsUnit E₂) :
+    comptonLength q E₁ * Ring.inverse (comptonLength q E₂) = E₂ * Ring.inverse E₁ := by
+  rw [comptonLength_eq _ hq hq1, comptonLength_eq _ hq hq1,
+    QOU.Core.RingInverse.inverse_inverse_of_isUnit (hq.mul h₂), Ring.mul_inverse_rev]
+  linear_combination E₂ * Ring.inverse E₁ * Ring.mul_inverse_cancel q hq
 
-/-- **A lab unit cancels.** Multiplying every model length by a calibration `L_cal ≠ 0` leaves
+/-- **A lab unit cancels.** Multiplying every model length by a unit calibration `L_cal` leaves
 every ratio unchanged. -/
-theorem comptonLength_calibration_cancels {q E₁ E₂ Lcal : K} (hL : Lcal ≠ 0)
-    (h₂ : comptonLength q E₂ ≠ 0) :
-    (Lcal * comptonLength q E₁) / (Lcal * comptonLength q E₂) =
-      comptonLength q E₁ / comptonLength q E₂ := by
-  field_simp
+theorem comptonLength_calibration_cancels {q E₁ E₂ Lcal : K} (hL : IsUnit Lcal) :
+    (Lcal * comptonLength q E₁) * Ring.inverse (Lcal * comptonLength q E₂) =
+      comptonLength q E₁ * Ring.inverse (comptonLength q E₂) := by
+  rw [Ring.mul_inverse_rev]
+  linear_combination comptonLength q E₁ * Ring.inverse (comptonLength q E₂)
+    * Ring.mul_inverse_cancel _ hL
 
 /-- **Lengths in the CAL-1 unit.** Every model length is a multiple of the length of the unit
 energy: `ℓ_q(E) = (E_unit / E) · ℓ_q(E_unit)`. With `E_unit` the CAL-1 energy (`m_e c²`),
 `ℓ_q(E_unit)` is the reduced Compton length of the unit, the only place a measured length
 enters, and the multiplier `E_unit / E` is a ratio of model energies. -/
-theorem comptonLength_in_unit {q E Eu : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1)
-    (hE : E ≠ 0) (hu : Eu ≠ 0) :
-    comptonLength q E = (Eu / E) * comptonLength q Eu := by
-  rw [comptonLength_eq hq0 hq1, comptonLength_eq hq0 hq1]
-  field_simp
+theorem comptonLength_in_unit {q E Eu : K} (hu : IsUnit Eu) :
+    comptonLength q E = (Eu * Ring.inverse E) * comptonLength q Eu := by
+  unfold comptonLength
+  linear_combination -(hbarQ q * causalSpeed q * Ring.inverse E) * Ring.mul_inverse_cancel _ hu
 
 /-! ### 5. The information-count reading -/
 
 /-- Length per distinguishable state change: in time `T` an energy `E` allows
 `κ · E · T / ℏ_q` changes, and a signal crosses `c_q · T`. -/
-def mlLength (κ q E T : K) : K := (causalSpeed q * T) / (κ * E * T / hbarQ q)
+noncomputable def mlLength (κ q E T : K) : K :=
+  (causalSpeed q * T) * Ring.inverse (κ * E * T * Ring.inverse (hbarQ q))
 
 /-- **The count supplies only a constant.** The length per distinguishable change is
 `ℓ_q(E) / κ`, independent of `T`. -/
-theorem mlLength_eq {κ q E T : K} (hκ : κ ≠ 0) (hE : E ≠ 0) (hT : T ≠ 0) (hq1 : q ≠ 1) :
-    mlLength κ q E T = comptonLength q E / κ := by
-  have hh : hbarQ q ≠ 0 := hbarQ_ne_zero hq1
+theorem mlLength_eq {κ q E T : K} (hT : IsUnit T) (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    mlLength κ q E T = comptonLength q E * Ring.inverse κ := by
   unfold mlLength comptonLength
-  field_simp
+  rw [Ring.mul_inverse_rev, QOU.Core.RingInverse.inverse_inverse_of_isUnit (hbarQ_isUnit hq hq1),
+    Ring.mul_inverse_rev, Ring.mul_inverse_rev]
+  linear_combination causalSpeed q * hbarQ q * Ring.inverse κ * Ring.inverse E
+    * Ring.mul_inverse_cancel _ hT
 
-end GenericField
+end GenericRing
 
 /-! ### 6. Bound states: the Bekenstein form -/
 
-section OrderedField
+section OrderedRing
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The Bekenstein-form inequality: a region of radius `R` holding a state of energy `E` and
 entropy `S` satisfies `R ≥ S · ℓ_q(E) / κ_B`. Carried as a hypothesis, not asserted. -/
-def BekensteinBound (κB q E S R : K) : Prop := S * comptonLength q E / κB ≤ R
+def BekensteinBound (κB q E S R : K) : Prop := S * comptonLength q E * Ring.inverse κB ≤ R
 
 /-- **The dimensionless radius is bounded below by the entropy.** -/
 theorem radius_ratio_ge_of_bekenstein {κB q E S R : K}
-    (hℓ : 0 < comptonLength q E) (h : BekensteinBound κB q E S R) :
-    S / κB ≤ R / comptonLength q E := by
+    (hℓ : 0 < comptonLength q E) (hu : IsUnit (comptonLength q E))
+    (h : BekensteinBound κB q E S R) :
+    S * Ring.inverse κB ≤ R * Ring.inverse (comptonLength q E) := by
   unfold BekensteinBound at h
-  rw [le_div_iff₀ hℓ]
-  calc S / κB * comptonLength q E = S * comptonLength q E / κB := by ring
-    _ ≤ R := h
+  have hi := (QOU.Core.RingInverse.inverse_pos_of_pos hℓ hu).le
+  calc S * Ring.inverse κB
+      = S * comptonLength q E * Ring.inverse κB * Ring.inverse (comptonLength q E) := by
+        linear_combination -(S * Ring.inverse κB) * Ring.mul_inverse_cancel _ hu
+    _ ≤ R * Ring.inverse (comptonLength q E) := mul_le_mul_of_nonneg_right h hi
 
 /-- **Rule-13a conjecture class (zero instances).** A ground state of energy `E` and entropy
 `S` saturates the Bekenstein form. No instance is constructed anywhere; the class names the
 missing principle so that its consequences can be stated sorry-free. -/
 class BekensteinSaturationConjecture (κB q E S R : K) : Prop where
-  saturates : R = S * comptonLength q E / κB
+  saturates : R = S * comptonLength q E * Ring.inverse κB
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Under saturation, the dimensionless radius is the entropy over `κ_B`. -/
-theorem radius_ratio_of_saturation {κB q E S R : K} (hκ : κB ≠ 0)
-    (hℓ : comptonLength q E ≠ 0) [h : BekensteinSaturationConjecture κB q E S R] :
-    R / comptonLength q E = S / κB := by
+theorem radius_ratio_of_saturation {κB q E S R : K}
+    (hℓ : IsUnit (comptonLength q E)) [h : BekensteinSaturationConjecture κB q E S R] :
+    R * Ring.inverse (comptonLength q E) = S * Ring.inverse κB := by
   rw [h.saturates]
-  field_simp
+  linear_combination S * Ring.inverse κB * Ring.mul_inverse_cancel _ hℓ
 
-end OrderedField
+end OrderedRing
 
 /-! ### 7. The isospin Casimir gap is `[3]_q`
 
@@ -219,23 +231,28 @@ state lies above the isospin-`1/2` state. -/
 
 section CasimirGap
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The gap of `h²C` between `2j + 1 = 4` and `2j + 1 = 2`. -/
-def casimirGapH2 (q : K) : K := (q ^ 4 + q⁻¹ ^ 4) - (q ^ 2 + q⁻¹ ^ 2)
+noncomputable def casimirGapH2 (q : K) : K :=
+  (q ^ 4 + Ring.inverse q ^ 4) - (q ^ 2 + Ring.inverse q ^ 2)
 
 /-- **`Δ(h²C) = [3]_q · h²`.** -/
-theorem casimirGapH2_eq {q : K} (hq : q ≠ 0) :
-    casimirGapH2 q = (q ^ 2 + 1 + q⁻¹ ^ 2) * (q - q⁻¹) ^ 2 := by
+theorem casimirGapH2_eq {q : K} (hq : IsUnit q) :
+    casimirGapH2 q = (q ^ 2 + 1 + Ring.inverse q ^ 2) * (q - Ring.inverse q) ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold casimirGapH2
-  field_simp
-  ring
+  generalize Ring.inverse q = u at *
+  linear_combination (2 * q ^ 2 + 2 * u ^ 2 - 2 * q * u) * e
 
 /-- **The Casimir gap is `[3]_q`.** -/
-theorem casimirGap_eq_qint3 {q : K} (hq : q ≠ 0) (hh : q - q⁻¹ ≠ 0) :
-    casimirGapH2 q / (q - q⁻¹) ^ 2 = q ^ 2 + 1 + q⁻¹ ^ 2 := by
+theorem casimirGap_eq_qint3 {q : K} (hq : IsUnit q) (hh : IsUnit (q - Ring.inverse q)) :
+    casimirGapH2 q * Ring.inverse (q - Ring.inverse q) ^ 2
+      = q ^ 2 + 1 + Ring.inverse q ^ 2 := by
+  have e := Ring.mul_inverse_cancel _ hh
   rw [casimirGapH2_eq hq]
-  exact mul_div_cancel_right₀ _ (pow_ne_zero 2 hh)
+  generalize Ring.inverse (q - Ring.inverse q) = v at *
+  linear_combination (q ^ 2 + 1 + Ring.inverse q ^ 2) * ((q - Ring.inverse q) * v + 1) * e
 
 end CasimirGap
 

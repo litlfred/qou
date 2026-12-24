@@ -106,12 +106,12 @@ def main() -> None:
         fs, s = mp.mpf(_fs), mp.mpf(_s)
         factor_c = fs - s * E
         mod_sq = (factor_c * mp.conj(factor_c)).real
-        quad = fs * fs + s * s
+        sum_sq = fs * fs + s * s
         checks.append({
             "name": f"affine_modulus_quadrature[fs={_fs},s={_s}]",
             "modulus_squared": fmt(mod_sq),
-            "fs2_plus_s2": fmt(quad),
-            "passed": approx(mod_sq, quad),
+            "fs2_plus_s2": fmt(sum_sq),
+            "passed": approx(mod_sq, sum_sq),
         })
 
     # (3) Reframing: the transverse slope s that the modulus reading requires, per fs.

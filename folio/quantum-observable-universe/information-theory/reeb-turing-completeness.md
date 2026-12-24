@@ -1,7 +1,7 @@
 The QOU asserts that universal computation is native to the :refterm[aether]{#aether}. Cardona, Miranda, Peralta-Salas, and Presas prove a corresponding classical result for steady Euler flows on closed Riemannian 3-manifolds.
 
 **The classical result.**
-A conformal change of metric maps any non-vanishing steady Euler field to the Reeb vector field $R_\alpha$ of a contact form. Cardona et al. construct a Reeb field whose first-return map simulates an arbitrary Turing machine, rendering its long-term trajectory problem strictly undecidable.
+A rotational Beltrami field, a steady Euler field $X$ without zeros whose curl is $f X$ with $f$ nowhere zero, is the Reeb vector field $R_\alpha$ of a contact form up to a positive factor. Cardona et al. construct a Reeb field whose first-return map simulates an arbitrary Turing machine, rendering its long-term trajectory problem strictly undecidable.
 
 **Translation to the QOU.**
 The :refterm[categorical Reeb derivation]{#categorical-reeb-derivation} $\xi_q$ generates a flow whose horizontal projection yields exactly this contact Reeb vector field. This flow guarantees universal computation via three structural identifications. 

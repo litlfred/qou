@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-28T21:14:49.445873+00:00",
-  "commitSha": "60c1eebe5dfe3efce202908b4fe7ed0159bb1dcd",
+  "computedAt": "2026-12-23T06:22:58.940903+00:00",
+  "commitSha": "5314f516781e70cede32f54a0f2fa762452ccace",
   "assertions": [
     {
       "name": "all_kashaev_conjugates_gt_one_and_symbolic_norms_match",
@@ -46,19 +46,19 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 123,
   "computation": "kashaev-weil-height-and-staged-cut-probe",
   "scriptFile": "kashaev_weil_height_and_staged_cut_probe.py",
-  "scriptHash": "0fa6d909af63",
-  "scriptCommitSha": "f336afbf70e1d62b2fe9d8db58038326d242342f",
+  "scriptHash": "c366b99592d7",
+  "scriptCommitSha": "5314f516781e70cede32f54a0f2fa762452ccace",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 360,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 300,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

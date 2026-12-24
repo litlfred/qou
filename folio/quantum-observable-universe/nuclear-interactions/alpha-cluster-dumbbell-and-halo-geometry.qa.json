@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "833d0cebdafc",
+          "ts": "5eb498bf3ba0",
+          "lean": "fb296d105f4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:37.786Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "'touching' became 'edge-separated' for the lattice dumb-bell (closest cross pair has squared distance 4). The census counts stated and formalised are unchanged. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:39:37.786Z"
+}

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 import Mathlib.RingTheory.Algebraic.Defs
 import Mathlib.RingTheory.Algebraic.Basic
@@ -54,6 +55,9 @@ Archimedean (ℝ): the volumes are real constants (§7c — genuinely archimedea
 
 -- Ref: [zagier1986] https://doi.org/10.1007/BFb0084581
 -- Ref: [reid1991] https://doi.org/10.1112/blms/23.4.383
+
+Archimedean step: T3 `volTranscendental`. The remaining 1 statement(s) of this file are one per module in the `VolumeTranscendental/` chain; import `QOU.Transcendental.MassTheory.VolumeTranscendental.VolTranscendentalImpIrrational` for all of them.
+
 -/
 
 namespace QOU.Archimedean
@@ -108,10 +112,5 @@ theorem volTranscendental [hvi : HyperbolicVolumeIndependence] :
   · push_neg at hi
     simp [Polynomial.coeff_eq_zero_of_natDegree_lt hi]
 
-/-- **The transcendence rung sits strictly between the two the file already
-    draws**: it implies irrationality of `vol_4_1`, and is not implied by it. -/
-theorem volTranscendental_imp_irrational
-    [HyperbolicVolumeIndependence] : Irrational vol_4_1 :=
-  (implies_single_irrational).vol_4_1_irrational
 
 end QOU.Archimedean

@@ -37,7 +37,8 @@ answer is exhaustive. This file answers it for the **holomorphic** harmonics (ho
    Every value satisfies Riemann–Hurwitz with `R ≥ 0` (`quotient_genus_table_rh`). The list
    of 19 classes and their class distributions come from the probe
    `computations/probes/bring_symmetry_quotient_genus_probe.py` (exhaustive enumeration of the
-   156 subgroups of `S₅`). Item 1 is the part that needs no enumeration.
+   156 subgroups of `S₅`), and `SubgroupsS5.existsUnique_conj_rep` proves that the list is
+   complete. Item 1 is the part that needs no enumeration.
 
 4. **`[2,1,1,1]` is irreducible** (`h0K_irreducible`): no `S₅`-stable splitting of the
    holomorphic harmonics.

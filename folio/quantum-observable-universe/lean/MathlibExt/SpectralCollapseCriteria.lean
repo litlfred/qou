@@ -154,10 +154,10 @@ theorem page_stabilises_of_anticommuting_involution
     Either way the map is zero.
 
     **This is the theorem the corpus's mass formula actually needs.**
-    `conj:phi-q-categorical-truncation` states that the brane-tower sum
-    truncates at `k⋆`, the maximum GB-depth among the support partitions, and
-    that "truncation at any deeper level yields the identical categorical
-    value" — a boundedness claim. Boundedness is weaker than
+    `prop:cell-depth-truncation` proves that the depth parts of a trace
+    vanish above `k⋆`, the maximum GB-depth among the support partitions, and
+    that truncation at any deeper level gives the same value — a boundedness
+    claim. Boundedness is weaker than
     `S-GB-spectral-collapse` and, as this shows, it is *provable* rather than
     assumed.
 

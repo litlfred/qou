@@ -13,7 +13,7 @@ The two Hecke generators act on $\mathcal{S}_p$:
 
 The labels *horizontal* and *vertical* are model names for the two generators. They are not an orthogonal pair of polarisation states. In the two-dimensional block of $H_3(q)$ the $q$-eigenlines of $\sigma_0$ and $\sigma_1$ sit at Bloch angle $\cos\theta = -(q^4+1)/(q^2+1)^2$ ($120^\circ$ at $q = 1$), not at antipodes. No algebra automorphism of $H_3(q)$ carries $(\sigma_0, \sigma_1)$ to the generators of an orthogonal pair of polarisation lines, because generators attached to such a pair commute and $\sigma_0\sigma_1 \neq \sigma_1\sigma_0$.
 
-The Hecke relation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ constitutes the photon helicity equation. Its roots $+q$ and $-q^{-1}$ are the left and right circular polarisation eigenvalues. A linearly polarised photon is a superposition of these eigenstates.
+The Hecke relation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ is the helicity equation of the model. Its roots $+q$ and $-q^{-1}$ are the two eigenvalues of a crossing, and *left* and *right* are model names for them. At real $q$ both eigenlines of $\sigma_i$ are real, so a photon $\mathbf 1 + \varphi_i\sigma_i$ with $\varphi_i \neq 0$ is linear in the sense of [the polarisation of a photon](#prop:photon-polarization). A circular photon needs the vertex term $\varphi_{01}\,\sigma_0\sigma_1^{-1}$.
 
 **The pair-creation vertex**
 

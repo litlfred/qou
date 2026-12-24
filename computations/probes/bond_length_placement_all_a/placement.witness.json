@@ -391,5 +391,10 @@
   }
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-19T13:12:46.435153+00:00",
+ "scriptFile": "placement_probe.py",
+ "scriptHash": "eb1f04475d83",
+ "commitSha": "8b5c25af3513316d73b242847690e22775b7b0db"
 }

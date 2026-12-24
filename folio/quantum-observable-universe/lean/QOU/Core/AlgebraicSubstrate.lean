@@ -21,7 +21,6 @@ import QOU.BringsSurface.CartanContraction
 import QOU.BringsSurface.QFromEpsilon
 import QOU.BringsSurface.SurrealRateCalculus
 import QOU.BringsSurface.SurrealSqueeze
-import QOU.BringsSurface.PvsNPQou
 import QOU.Transcendental.BringsSurface.MetallicHierarchyReal
 import QOU.BringsSurface.WignerAxiom
 
@@ -40,6 +39,4 @@ Aggregator module for the algebraic-substrate chapter:
   four classical-limit rate laws.
 - **Surreal squeeze** (`SurrealSqueeze.lean`) — the common
   punchline `δ² · ε⁻¹ > ε³`.
-- **P vs NP conjecture** (`PvsNPQou.lean`) — the QOU-framework
-  complexity-theoretic squeeze instance.
 -/

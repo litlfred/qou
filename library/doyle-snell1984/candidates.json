@@ -11,10 +11,10 @@
  "provenance": {
   "title": "Random Walks and Electric Networks",
   "authors": "Peter G. Doyle, J. Laurie Snell",
-  "arxiv": "math/0001057v1",
+  "arxiv": {"id": "math/0001057", "version": "1"},
   "doi": "10.5948/UPO9781614440222"
  },
- "disposition": "fair-use directly cited results \u2014 full PDF stored in litlfred/qou-private",
+ "disposition": "fair-use directly cited results — full PDF stored in litlfred/qou-private",
  "summary": {
   "candidates": 1,
   "by_kind": {
@@ -42,11 +42,17 @@
    "block_id": "thm-cited-01",
    "block_iri": "library/doyle-snell1984/blocks/thm-cited-01",
    "claim_id": "doyle-snell1984#theorem:1.4",
-   "lean_status": "formalized",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/SeriesParallel.lean:effRes_series",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/SeriesParallel.lean:effRes_chain",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/SeriesParallel.lean:effRes_parallel",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/SeriesParallel.lean:effRes_bundle",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/Kron.lean:rayleigh"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "Series law at a cut vertex, parallel law for two networks glued at two vertices, both for finite networks over an ordered field; monotonicity is `rayleigh`.",
+   "lean_updated": "2026-12-22 qou-eln4 (session_01Qmmkt4y4ks9fy9jda4aR4p)"
   }
  ]
 }

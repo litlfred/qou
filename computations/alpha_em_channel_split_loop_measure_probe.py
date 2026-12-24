@@ -123,9 +123,12 @@ def main() -> int:
     T = Q_P * qb(9, Q_P) * qb(10, Q_P) + mp.mpf(8) / (12 * mp.pi)
     h2 = (Q_P - 1 / Q_P) ** 2
     H = qb(2, Q_P) / (8 * mp.pi)
-    roots = mp.polyroots([-H * h2, H, T, -1])
-    aB = min([mp.re(r) for r in roots if mp.im(r) == 0 and mp.re(r) > 0],
-             key=lambda r: abs(r - mp.mpf("0.0073")))
+    # The perturbative root of  -H h2 a^3 + H a^2 + T a - 1 = 0  (form B), i.e.
+    # 1/a = T + a H (1 - h2 a): the branch continuing the tree value 1/T,
+    # isolated and proved unique by a certified sign change (exact_algebraic,
+    # bean qou-y3xi); was mp.polyroots + nearest-to-0.0073.
+    from exact_algebraic import schwinger_branch
+    aB = schwinger_branch(T, H, h2)
     resid_mp = (1 / aB - CODATA) / CODATA * mp.mpf("1e9")
     print(f"[4] numerics unchanged: form-B residual at proton pin = {float(resid_mp):+.3f} ppb (2.1σ) ✓")
 

@@ -317,8 +317,9 @@ out["T6_A_k_in_E8_dynkin"] = {f"A{k}": has_path_subgraph(E8_edges, range(1, 9), 
 out["T6_A_k_in_A8_dynkin"] = {f"A{k}": k <= 8 for k in (3, 5, 7)}
 
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "n12_t35_triplet_relation.witness.json")
+import sys as _sys_prov; _sys_prov.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))); import _path_bridge  # noqa: E402,F401  computations/ + cluster dirs (witness_base is in substrate/)
+from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
 with open(path, "w") as f:
-    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
     _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python", q0_anchor=False, q0_anchor_reason="exact sympy arithmetic in t and A; no q0 is read")
     json.dump(out, f, indent=2, default=str)
 print(json.dumps(out, indent=2, default=str))

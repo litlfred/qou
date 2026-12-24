@@ -238,6 +238,41 @@
           "reviewed_at": "2026-12-09T23:26:57.020Z",
           "md": "d61381db2e8f"
         }
+      },
+      {
+        "field_hash": {
+          "md": "366e18922745",
+          "ts": "eb5e6ca61b5e",
+          "lean": "eacdf955df2c",
+          "lean_statement": "d7066df52995"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T03:52:12.097Z",
+        "reviewed_sha": "65aafcb5adcdb90fac1da14c22517372bb642891",
+        "evidence": "Re-reviewed after the Vol I particle-name rewording: only the particle labels (proton, lepton, gluon, deuteron) were replaced by the link or word names; the mathematical statement, its hypotheses and conclusion are unchanged, and the Lean sibling is untouched, so the narrative and Lean still state the same claim.",
+        "notes": "Vol I particle-name sweep"
+      },
+      {
+        "field_hash": {
+          "md": "bd2348e625e3",
+          "ts": "f7fa96e67d94",
+          "lean": "0673e6d13ed8"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over any commutative ring, for every z and h, the recursion computes a function of positive words that satisfies all Markov-trace rules, it is the only one, and both product laws hold. Lean: markov_trace_recursive_reducer: trWord satisfies IsMarkovTrace, uniqueness on supported words, the shared-strand law, the split law; termination by structural recursion. Same claims on words; polynomial dependence on z and h follows by taking R = Z[z,h]. The algorithm and product laws were also checked numerically.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:56:15.000Z",
+        "reviewed_sha": "9ddeca1c253403ef2e3c270760e05cc6fe917650",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -1938,6 +1973,25 @@
         "reviewed_at": "2026-11-21T21:15:00.000Z",
         "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
         "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "bd2348e625e3",
+          "ts": "f7fa96e67d94",
+          "lean": "0673e6d13ed8"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over any commutative ring, for every z and h, the recursion computes a function of positive words that satisfies all Markov-trace rules, it is the only one, and both product laws hold. Lean: markov_trace_recursive_reducer: trWord satisfies IsMarkovTrace, uniqueness on supported words, the shared-strand law, the split law; termination by structural recursion. Same claims on words; polynomial dependence on z and h follows by taking R = Z[z,h]. The algorithm and product laws were also checked numerically.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:56:15.000Z",
+        "reviewed_sha": "9ddeca1c253403ef2e3c270760e05cc6fe917650",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

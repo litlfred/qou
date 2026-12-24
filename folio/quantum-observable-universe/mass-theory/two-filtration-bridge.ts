@@ -6,7 +6,7 @@ export default conjecture({
     "Two-filtration bridge: iterated-integral depth $\\leftrightarrow$ partition-cellular GB-depth via $e_\\lambda$",
   lean: { ref: "qou:BraidKnotOctonion.TwoFiltrationBridge", validation: "stub" },
   uses: ["prop:explicit-central-idempotent", "prop:cellular-depth-filtration"],
-  cites: ["bloch2000"],
+  cites: ["bloch2000", "neumann2004"],
   tags: [
     "tier:S",
     "two-filtration-bridge",
@@ -17,6 +17,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Chern--Simons moved from depth 3 to depth 2 (owner card 2026-12-22, \"Correct it everywhere\"; bean qou-k63a): it no longer witnesses the chiral branch, and (H-parity) fails on it. The conjecture itself is unchanged. The last status note below still names a Chern--Simons computation as a discharge route; that route is closed." },
     {
       kind: "note",
       date: "2026-11-28",

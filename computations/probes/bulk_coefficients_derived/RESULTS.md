@@ -386,3 +386,235 @@ and `WXFL` (`WXFLT`, where every bulk coefficient including $\kappa_k$ is derive
   −0.47` in `WXLT`, `−0.08` in `WXB3T`), the uniform negative $\Delta B$ offset (`−8` to `−30 MeV` in `WXLT`, `−5` to
   `−26 MeV` in `WXB3T`) is purely the symmetric $N = Z$ volume/Coulomb offset identified in §7 and §14 (about `0.8–1.2`
   MeV per nucleon of $N = Z$ cell-count/Coulomb normalization that was previously masked by under-stiff symmetry).
+
+## 16. D4: the Coulomb α step, split into a Z step and an A step (addendum 10, bean qou-xb2h)
+
+Script `d4_compare.py`, witness `d4.json`. It reads the `D4` blocks of `score-W.json` (ball) and
+`score-WXLT.json` (site sum plus Slater exchange). The decays are the same as D3.
+
+| Band | n | ΔE_C ball | Site − ball | of which Z step | of which A step | f_site/f_ball | WXLT r_α (D3) | WXLT r_α with ⁴He at AME |
+|---|---|---|---|---|---|---|---|---|
+| 100–150 | 216 | 23.22 | +2.86 | +2.20 | +0.61 | 1.082 | +2.35 | **+0.56** |
+| 151–208 | 557 | 27.70 | +3.82 | +3.24 | +0.61 | 1.101 | +2.33 | **+0.54** |
+| > 208 | 345 | 30.94 | +4.25 | +4.00 | +0.25 | 1.113 | +3.42 | **+1.63** |
+
+All values are band medians in MeV.
+
+| Prediction | Outcome |
+|---|---|
+| P1: for A ≥ 151, site − ball is +3 to +5 MeV and the Z step carries ≥ 70 % | **held**: +3.82 and +4.25, Z step 85 % and 94 % |
+| P2: f_site/f_ball is 1.10–1.20 for A ≥ 151 | **held**, at the lower edge: 1.101 and 1.113 |
+| P3: with ⁴He at AME, WXLT's r_α stays above +1.5 MeV in every band | **failed**: +0.56 and +0.54 below A = 208; only > 208 stays above, at +1.63 |
+
+**What this says.**
+* Most of WXLT's Q_α overshoot below A = 208 is the ⁴He term: its model binding is 1.79 MeV above AME, and that
+  offset enters every Q_α. With ⁴He at AME, the residual falls to about +0.55 MeV, which is P's size (−0.4 to −1.0).
+* About 0.98 MeV of that ⁴He over-binding appeared with the site-sum Coulomb. For Z = 2 the Slater exchange
+  (−0.894 MeV) is larger than the direct site sum (+0.572 MeV), so E_C(⁴He) comes out negative, −0.32 MeV.
+* **Diagnosis: the self-interaction is removed twice.** The site sum counts distinct pairs, Z(Z−1), so it already
+  excludes each proton's self-energy. The Slater exchange term is the local-density Fock energy, which also cancels
+  the self-energy. That cancellation belongs to a Hartree term that counts Z², and for Z = 1 it is exact. Combining
+  Z(Z−1) with Slater removes the self-energy Z·f twice. The literature uses one or the other: Z(Z−1) is the usual
+  stand-in for exchange in mass formulas, and Z² goes with an explicit exchange term. A consistent derived Coulomb is
+  E_C = Z²·f + E_x^Slater, or equivalently Z(Z−1)·f + E_x^Slater + Z·f.
+* Size of the double count: Z·f = 9.64 MeV for ²⁰⁸Pb and 0.57 MeV for ⁴He. In Q_α, the ⁴He part comes down by
+  0.57 MeV, and the parent-to-daughter part changes by about 2f + (Z−2)Δf ≈ 0.2 MeV.
+* Above A = 208 there is still about +1.6 MeV after ⁴He. That is where the site sum's f is 11 % above the ball's.
+* The remaining ⁴He offset, about +0.8 MeV, is also present in production with the ball Coulomb. It belongs to the
+  light sector.
+
+## 17. Arm WXLT-Z2: the self-consistent Coulomb (addendum 11)
+
+The arm is WXLT with one change: E_C = Z²·f(A) + E_x^Slater for Z ≥ 2. The witness is `score-WXLTZ2.json`.
+
+| | WXLT | WXLT-Z2 | Prediction | Verdict |
+|---|---|---|---|---|
+| B(⁴He) − AME (MeV) | +1.789 | +1.218 | +1.22 | held |
+| r_α median, 100–150 / 151–208 / >208 (MeV) | 2.35 / 2.33 / 3.42 | 1.96 / 1.94 / 3.02 | each falls by 0.6–0.9 | **failed**: each fell by 0.39–0.40 |
+| Q_α median | 54.0 % | **45.5 %** | falls by ≥ 4 points (pass bar) | **held**: −8.5 points |
+| Q_β median | 14.9 % | 13.0 % | moves by < 1.5 points | **failed**: −1.9 points, an improvement |
+| Binding median | 1.24 % | 1.90 % | worsens | held |
+| Signed dB, 57–150 / 151–208 / >208 (MeV) | −8.0 / −19.8 / −30.2 | −14.3 / −29.1 / −40.5 | ≈ −3 / −6 / −9 shift | shifts −6.3 / −9.3 / −10.4: larger |
+
+Why the r_α prediction missed: I gave the parent-to-daughter term the wrong sign. The α step in Z²·f is (4Z − 4)·f, where the
+pair count gives (4Z − 6)·f. So the parent loses 2f more Coulomb energy than the pair count says, and Q_α rises by about
++0.19 MeV. That cancels part of the ⁴He gain: 0.57 − 0.19 ≈ 0.38, which is what the run shows. The dB shift is Z·f summed
+over each band's actual (Z, A), and I had underestimated it at low A (f ≈ 0.14 at A ≈ 100).
+
+What it means:
+* Restoring the Hartree count is the consistent pairing with the Slater exchange, and nothing is fitted. It is the
+  largest single Q_α gain since WXLT.
+* It moves the bulk underbinding further from zero. That is now the main loss in WXLT-Z2, and it is a signal on the volume
+  and surface side. It is not a reason to keep the double count.
+* What is left of Q_α: ⁴He is still +1.22 MeV over AME. That light-sector offset is present in production too. The >208 band
+  is about 1.1 MeV above the others.
+
+## 18. D5: the shape of the bulk underbinding in WXLT-Z2 (addendum 12)
+
+dB ≈ Σ k_t·t over the model's own parts, using the D1 bulk sample. The plain rms before is 26.31 MeV.
+Sign convention: a negative k on vol means the volume binding is too weak. A positive k on coulomb (whose part is −E_C)
+means the Coulomb is too strong.
+
+| Basis | k | Band rms after (MeV) | Plain rms after (MeV) | Coulomb share of >208 dB |
+|---|---|---|---|---|
+| vol | −0.0106 | 2.54 | 3.35 | |
+| coulomb | +0.0445 | 1.53 | 3.69 | 1.00 |
+| **vol + surf** | **vol −0.0208, surf −0.0479** | **0.36** | **2.13** | |
+| sym + coulomb | +0.047, +0.035 | 1.30 | 2.36 | 0.79 |
+| vol + coulomb | −0.0060, +0.0197 | 1.73 | 2.71 | 0.44 |
+| vol + sym | −0.0092, +0.029 | 1.72 | 2.95 | |
+| surf + coulomb | +0.015, +0.031 | 1.86 | 3.05 | 0.70 |
+| surf + sym | +0.036, +0.057 | 3.29 | 4.51 | |
+
+* **P1 failed.** The best pair is {vol, surf}, not {vol, coulomb}. It brings the band rms to 0.36 MeV and the plain rms
+  to 2.13 MeV, the lowest of all six pairs.
+* **P2 failed.** In {vol, coulomb}, the coulomb column carries 44 % of the >208 dB, and k = 0.0197 is just below the
+  0.02–0.05 window.
+* **P3 holds as a reading.** The radius is already too large, so the radius gives no reason for a 2–5 % Coulomb cut,
+  and the data don't ask for one either.
+
+What it means: nuclide by nuclide, the underbinding is a volume and surface pair. The volume binding is about 2.1 % too
+weak (a_vol∞ 15.379 against about 15.70), and the surface cost about 4.8 % too low (a_surf^W 18.36 against about 19.24).
+Neither number is used. This is the same volume-and-surface pairing that gap 3's T10 found at c_fcc. So the next
+derivation targets are the A → ∞ volume limit and the Wulff surface. Coulomb is no longer the lead: with the double
+count removed, the Coulomb is consistent with the data.
+
+## 19. Where ⁴He's offset sits (a reading of the stored witnesses; no new code, no preregistered prediction)
+
+The producer's ⁴He is B = b_K4^TFCG + (3/4)·w_tet − E_C(2, 4): the tetrahedron polynomial, plus half the Kramers pair
+scale, minus the Coulomb. The nuclear part is the same in every arm: 30.085 + (0.572 − 0.894) = **29.763 MeV**. Only
+E_C changes:
+
+| Arm | E_C(⁴He), MeV | B(⁴He) − AME, MeV |
+|---|---|---|
+| P (single Yukawa) | +0.660 | +0.807 |
+| WXLT (Z(Z−1) + Slater) | −0.322 | +1.789 |
+| WXLT-Z2 (Z² + Slater) | +0.250 | +1.218 |
+| Two protons in one orbital, Hartree–Fock exact | +0.572 | +0.895 |
+
+* **For two protons, the exact answer is the pair count.** With two spin-paired protons in one orbital, the Hartree term
+  is 2J and the Fock exchange is exactly −J. That leaves E_C = J, the site sum's one pair: 0.572 MeV. The Slater
+  local-density exchange gives −0.894 for this case, 56 % too much. Local-density exchange is known to be poor for
+  very few particles. So WXLT-Z2 is right in structure but undercounts ⁴He's Coulomb by 0.32 MeV. In heavy nuclei the
+  Slater form is close to exact exchange.
+* **The nuclear part is about 0.9 MeV too large.** With E_C = J, ⁴He still sits +0.895 MeV (3.1 %) above AME. That
+  excess is in b_K4^TFCG + (3/4)w_tet, the K4 singlet that production uses too: production's +0.81 is the same excess
+  less its larger Yukawa E_C. It is the next ⁴He lead, and it is a light-sector derivation, not a bulk one.
+
+## 20. D6: the volume and surface demand by cell class (addendum 13)
+
+Script `d6.py`, witness `d6.json`. Each class is taken alone, with caps and placement unchanged. v_c is read on the
+(111) mid-plane, σ_f,c on wulff.py's slabs, and s_c with the production Wulff shape held fixed.
+Checks: Σ v_c and Σ σ_f,c match the totals to 10⁻⁹⁴. The total v matches a_vol∞ to 2.7·10⁻¹¹ (the §6 mid-plane
+figure), and the total s matches a_surf^W to 3.4·10⁻¹⁰.
+
+| Class | v_c (MeV) | s_c (MeV) | r_c = s_c / v_c |
+|---|---|---|---|
+| face | 5.5607 | 5.0515 | 0.908 |
+| bond | 6.3176 | 6.2780 | 0.994 |
+| tet | 1.6965 | 2.7365 | 1.613 |
+| oct | 1.2633 | 2.5892 | 2.049 |
+| **hinge** | **0.5406** | **1.7050** | **3.154** |
+| total | 15.3788 | 18.3601 | 1.194 |
+
+D5's demand has a ratio R* = 2.749.
+
+* **P1 failed.** The order is face < bond < tet < oct < hinge. The face loses less at the surface than the bond does,
+  and the hinge loses more than the octahedron.
+* **P2 failed.** The hinge's r = 3.154 lies inside the window [2.34, 3.16], at its upper edge. The octahedron (2.05)
+  lies below it.
+* **By the decision rule, the hinge weight is the lead.** It is w_hinge = w_tet·η_TV, with η_TV = [2]²/([3]²[4]), and
+  the term counts only hinges whose two tetrahedra both hold two protons (binding-term origins audit, row 7). A
+  derivation of the hinge cell, its weight or the isospin patterns it counts, is the next target. No scale for it is
+  computed or used here.
+* Caveat: the window edge is close, and only the ratio matches. Whether a derived hinge change also has the right
+  size is for that derivation to show.
+
+## 21. ⁴He's nuclear part by cell (a reading; no new code)
+
+At A = 4 every site has degree 3, so every cap is 1 and every edge share is 1. The K4 singlet is then a plain cell count.
+The weights are derive.json's, to 12 figures:
+
+| Cell | Count × weight | MeV |
+|---|---|---|
+| pn bonds | 4 b_pair | 9.1131 |
+| like bonds | 2 b_like | 3.5910 |
+| mixed faces | 4 w_face | 11.1214 |
+| 2p2n tetrahedron | w_tet | 3.3931 |
+| pairing, Kramers half | (3/4) w_tet | 2.5448 |
+| **total** | | **29.7634** (the stored nuclear part is 29.763) |
+
+The target is AME + J = 28.296 + 0.572 = 28.868 MeV, an excess of 0.895 MeV. Every one of these weights also enters the
+bulk, so changing one cell weight to fix ⁴He would move a_vol∞ too (D6's v_c column). The one entry that enters ⁴He only
+through the light sector is the pairing scale (3/4)·w_tet. The fit audit (`docs/audits/2026-12-17-stage-t2-fit-audit.md`,
+row L + U) lists its 3·w_tet/2 as "not derived here", picked from a menu with 4·w_tet. That makes it the first ⁴He lead
+to check against the corpus. No value is proposed here.
+
+## 22. Corpus check on both leads (no new code)
+
+* **Hinge.** The corpus calls w_hinge = b·ρ²·η_TV "a gluing correction, not a cell weight", and leaves it untested
+  (`docs/audits/2026-12-07-octahedral-weight-derivation.md`, caveat). η_TV is cited from Turaev–Viro, but production's
+  additive cell grammar has no Turaev–Viro origin (`2026-12-05-octahedral-cavities-strong-deficit.md`, point 3). The
+  shelling rule, which forces the octahedron's b·ρ⁴, does not cover the hinge either: the hinge is a union of two
+  tetrahedra, not a cell. Applied to it as if it were a six-vertex cell, the rule would give b·ρ⁴ = 5.05 MeV, fourteen
+  times the present 0.36. That is far beyond the change D6 points to, so it is not the reading. **No derivation of the
+  hinge exists in the corpus.**
+* **Pairing scale.** The fit audit (SH4) quotes the producer: "strength G: a labelled reading, NOT derived". The gap
+  (3/2)·w_tet/√A is the textbook 1/√A form, and ⁴He's +(3/4)w_tet is that same law at A = 4. **No derivation exists in
+  the corpus either.**
+
+Both leads are open corpus objects, so either next step means deriving a new weight. That is new mathematics, and it
+waits on the owner.
+
+## 23. Deriving the hinge weight (owner card 2026-12-22 09:47Z, "Derive the hinge weight"): what the corpus routes give
+
+The hinge class is linear in its weight, so D6's (v, s) = (0.5406, 1.7050) MeV give the exact change for any new
+weight. D5's demand is (+0.320, +0.879). There are three derivation routes in the corpus or the literature:
+
+1. **Turaev–Viro.** The 2026-12-05 audit (`docs/audits/2026-12-05-octahedral-cavities-strong-deficit.md`, point 3)
+   closed the Turaev–Viro route for an additive cell weight. Turaev–Viro is a product over cells, while production
+   is a sum. The paper cites Turaev–Viro only for η_TV = [2]²/([3]²[4]), with bounds (1/10, 11/100), and the corpus
+   gives no derivation of that expression. A Turaev–Viro amplitude also needs admissible spin labels: a tetrahedron with
+   every edge at spin ½ is not admissible, because each triangle's spins must sum to an integer. So the labelling of
+   nucleon edges would itself be a new modelling choice.
+2. **Shelling** (`docs/audits/2026-12-07-octahedral-weight-derivation.md`). This is the only rule that derived a
+   higher cell, the octahedron's b·ρ⁴. It gives b·ρ^(V−2) for any cell. The hinge has V = 6, so it would get
+   b·ρ⁴ = 14.02 × w_hinge. That would move (a_vol, a_surf) by **(+7.04, +22.2) MeV**, 22 to 25 times the demand.
+   **Excluded.**
+3. **No hinge.** If the hinge is not a cell, its weight is 0, which moves the pair by **(−0.54, −1.70)**: the wrong sign
+   for both. **Excluded.**
+
+**Verdict.** No route in the corpus derives the hinge weight. The two that give a number are excluded by D6's exact
+linearity. The demand corresponds to a hinge about 1.5 to 1.6 times its present weight. Any candidate chosen now near
+that factor (for example a ratio of q-integers close to 3/2) would be picked after seeing the target, which is
+selection, so none is proposed. A real derivation needs a new bridge from the multiplicative Turaev–Viro amplitude of
+two tetrahedra glued along an edge, with a stated spin labelling, to an additive cell weight. That is new mathematics,
+and it is the owner's call whether to start it.
+
+## 24. The Turaev–Viro-to-additive hinge bridge (addendum 14)
+
+Script `tv_hinge.py`, witness `tv_hinge.json`. Exact in q with sympy, evaluated at q₀ = 1.10998.
+Checks: Tet with every label 0 equals 1, and η_TV = −1/(Δ₂·θ(2,2,2)) holds exactly. At q₀, η_TV = 0.106210, which
+matches production's w_hinge/w_tet.
+
+| j (shared edge) | Δ_j | g(j) = Tet[2 2 j; 2 2 2]/θ(2,2,j)² |
+|---|---|---|
+| 0 | 1 | −0.33391 |
+| 2 | 3.04371 | +0.16779 |
+| 4 | 5.22044 | +0.09526 |
+
+* The exact form of η₁ is (q²−q+1)²(q²+q+1)²·P₁₂(q²) / (q²·Φ₁₀(q)·Φ₅(q)·(q¹⁰+q⁸+q⁷+q⁶+q⁴+q³+q²+1)²), where P₁₂ is the
+  palindromic polynomial in the witness. Its value at q₀ is **η₁ = 4.98609**.
+* **P1 held.** Every Δ_j is positive at q₀, so η₁ ≥ 1, as Cauchy–Schwarz requires.
+* w_hinge^B1 = w_tet(η₁ − 1) = 13.525 MeV, which is **37.5 times** production's 0.3604.
+* That moves (a_vol, a_surf) by **(+19.7, +62.3) MeV**, against a demand of (+0.32, +0.88). **The bridge fails** by a
+  factor of about 60.
+
+**What it means.**
+* The finite admissible sum makes the connected ratio large, because g(0) has the opposite sign to g(2) and g(4), so
+  the single-tetrahedron sum Z(t) partly cancels and η₁ is pushed up.
+* With every label fixed, B0, the connected part is exactly zero.
+* So neither of the two natural bridges gives a weight of the size the data ask for. **The hinge stays underived.**
+* The one positive result is an identification: production's η_TV is exactly −1/(Δ₂·θ(2,2,2)), one spin-1 edge
+  dimension times one θ-net, inverted. That is a fact about the present weight, not a derivation of it.
+* Nothing is wired.

@@ -111,9 +111,10 @@ def main() -> int:
         dv = abs(z - z_need)
         ds = abs(zp - zp_need)
         val_ok = dv < mp.mpf("1e-3")
+        slope_ok = ds < mp.mpf("1e-3") * abs(zp_need)
         print(f"    {name:26} z={mp.nstr(z, 10):15} z'={mp.nstr(zp, 10):15}"
-              f"  value {'~OK' if val_ok else 'NO '}  slope NO")
-        rows.append((name, z, zp, val_ok))
+              f"  value {'~OK' if val_ok else 'NO '}  slope {'~OK' if slope_ok else 'NO'}")
+        rows.append((name, z, zp, val_ok, slope_ok))
     print()
     print("  Note the shape of the failure: z_C passes the VALUE row and misses")
     print("  the SLOPE row by orders of magnitude WITH THE WRONG SIGN. Passing")
@@ -133,14 +134,16 @@ def main() -> int:
         "anchors_share_Q_codata": bool(same_input),
     })
     wb.add_data("candidates", {
-        n: {"z": mp.nstr(z, 20), "zprime": mp.nstr(zp, 20), "passes_value_row": bool(ok)}
-        for n, z, zp, ok in rows})
+        n: {"z": mp.nstr(z, 20), "zprime": mp.nstr(zp, 20), "passes_value_row": bool(vok),
+            "passes_slope_row": bool(sok)}
+        for n, z, zp, vok, sok in rows})
     wb.add_assertion(
         "anchors_share_experimental_input", computed=str(bool(same_input)), expected="True",
         source="both anchors must use the same Q_codata or the slope is a confound, "
                "not a q-derivative")
     wb.add_assertion(
-        "no_candidate_passes_both_rows", computed="True", expected="True",
+        "no_candidate_passes_both_rows",
+        computed=str(not any(vok and sok for _, _, _, vok, sok in rows)), expected="True",
         source="z_C passes value and fails slope by ~4 orders with wrong sign; "
                "z_D and z=q fail both")
     out = wb.save()

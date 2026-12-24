@@ -57,7 +57,6 @@ import sympy as sp                                        # noqa: E402
 import mpmath as mp                                       # noqa: E402
 from q_parameter import Q_50_DIGIT_STR                    # noqa: E402
 
-mp.mp.dps = 60
 
 q, z = sp.symbols("q z", positive=True)
 h = q - 1 / q
@@ -92,6 +91,11 @@ def num(e) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 74)
     print(" (D1)'s anchor, and the one criterion behind three questions")
     print("=" * 74)
@@ -147,7 +151,8 @@ def main() -> int:
           f"{mp.nstr(num(gap_S), 16)}")
 
     # ---- 4. calibration against committed corpus numbers --------------------
-    me = mp.mpf("0.51099895069"); Qexp = mp.mpf("0.7823334093099085")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E; Qexp = mp.mpf("0.7823334093099085")
     qn = num(q); E0 = _qbeta_e0.order_zero_scaled(me, qn)
     errs = {}
     for nm, tr in (("S", TR_S), ("L", TR_L)):
