@@ -358,10 +358,7 @@ def _run_main() -> int:
                      computed=1.0 if ok4 else 0.0, expected=1.0, tolerance=0.5,
                      source="exact deformed Z finite with O(1)-comparable "
                             "saddle terms at tau = 1/10 + 0.05i")
-    wb.save(extra={
-        "q0Anchor": "independent",
-        "q0AnchorReason": "deformed figure-eight holomorphic blocks (GGM sec 5.2) at test u and tau; no q0 evaluation",
-    })
+    wb.save()
     return 0 if ok else 1
 
 

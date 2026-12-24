@@ -257,10 +257,7 @@ def main() -> int:
         "continuum_factor_is_the_tetrahedral_probes_laplace_factor",
         computed="1" if lap_ok else "0", expected="1", tolerance="0.5",
         source="sqrt(pi/a) at a = pi sqrt3/N against sqrt(N/sqrt3)")
-    out = wb.save(extra={
-        "q0Anchor": "independent",
-        "q0AnchorReason": "Jacobi theta Poisson-resummation exactness of Laplace sum vs integral; no q0 dependence",
-    })
+    out = wb.save()
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

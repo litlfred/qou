@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:36:02.307253+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T16:26:43.061348+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "gaussian_sum_equals_theta_closed_form",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1485,
+  "durationMs": 6,
   "computation": "laplace-sum-theta-exactness",
   "scriptFile": "laplace_sum_theta_exactness_probe.py",
-  "scriptHash": "1467f9256aac",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "97d0a52635b1",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,13 +50,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0"
   },
   "invocation": {
     "argv": [
@@ -170,7 +170,5 @@
       "does_not_close": "qou-mlgp (A): the Euler-Maclaurin expansion of s_k = -sum_{j<=k} log(2 sin(j pi/N)) WITH its constant. That sum has a SINGULAR integrand at the j = 0 endpoint, Poisson summation does not apply, and its corrections really are polynomial (O(log N)). See QOU/Knot/KashaevProdEndpoint.lean for the exact endpoint any refinement must hit",
       "still_assumed_in_lean": "the Gaussian APPROXIMATION of phi near the saddle — this probe and the Lean file handle the sum of an EXACT Gaussian, not the cubic-and-higher remainder of phi"
     }
-  },
-  "q0Anchor": "independent",
-  "q0AnchorReason": "Jacobi theta Poisson-resummation exactness of Laplace sum vs integral; no q0 dependence"
+  }
 }

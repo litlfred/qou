@@ -39,8 +39,7 @@
     "category-theory"
   ],
   "defines": [
-    "quantum-observable-universe",
-    "generic-loop-value"
+    "quantum-observable-universe"
   ],
   "leanRef": "qou:QOU.Core.QuantumObservableUniverse",
   "text": "quantum-observable-universe.md",

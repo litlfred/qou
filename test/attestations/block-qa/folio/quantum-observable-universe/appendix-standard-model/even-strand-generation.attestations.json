@@ -59,24 +59,6 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
-      },
-      {
-        "field_hash": {
-          "md": "1a28fc51113e",
-          "ts": "23a351a158dd",
-          "lean": "ac10f89c93ea",
-          "lean_statement": "feac09328e5c"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:independent-agreement-rereview-15762",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-24T14:41:30.000Z",
-        "reviewed_sha": "9eb590d2e20c",
-        "evidence": "Verified full diff of #15762 on even-strand-generation.{md,ts}: only adds one prior-art sentence citing Furey 2018 §2.1 ('The same splitting of Λℂ⁵, with the 5 built from ladder operators of ℂ⊗𝕆, is in \\cite[§2.1]{furey2018}.') and adds 'furey2018' to cites. Statement items 1-3, proof steps, and Lean theorem QOU.StandardModel.OddExterior.evenExterior_cubic are untouched; prior independent agreement pass carries over.",
-        "notes": "Independent re-review for PR #15762 (prior-art citation addition only; no mathematical claim, hypothesis, proof step, or Lean code changed)."
       }
     ]
   }

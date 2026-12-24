@@ -299,10 +299,7 @@ def main() -> int:
     wb.add_assertion("verdict_negative_scope_a",
                      computed=0.0 if positive_partial else 1.0, expected=1.0, tolerance=0.5,
                      source="π-power≠1, b₁ non-reciprocal, covolume survives ⇒ flat-torus Maxwell Z ≠ 1/(π b₁)")
-    wb.save(extra={
-        "q0Anchor": "independent",
-        "q0AnchorReason": "flat-torus Maxwell spectral-zeta per-loop determinant geometry; no q0 dependence",
-    })
+    wb.save()
 
     print("\n  RESULT: flat-torus Maxwell measure = (2π)^{−b₁/2} × covolume-dependent Vol(J),")
     print("          π-power = b₁/2 (not 1), b₁ exponential (not reciprocal) ⇒ NOT 1/(π b₁).")

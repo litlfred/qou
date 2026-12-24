@@ -37,7 +37,7 @@ from young_seminormal import chi_young, standard_tableaux
 from mass_at_3A_proper import atom_braid_word_3A
 from chi_general_word import chi_all_lambda_any
 from wedderburn_jones_markov import y_lambda_at
-from q_parameter import Q as Q0
+from q_parameter import Q_MP as Q0
 from lr_coefficients import partitions_of
 
 A = 3

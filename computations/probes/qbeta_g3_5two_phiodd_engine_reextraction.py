@@ -227,10 +227,7 @@ def _z52_avg_fast(u0, tau, K=16, r=mp.mpf("5e-3")):
 def main() -> int:
     with mp.workdps(60):
         wb, ok = _main_body()
-    wb.save(extra={
-        "q0Anchor": "proton",
-        "q0AnchorReason": "evaluates 5_2 phi_odd re-extraction at t = log(q_at(50)), canonical proton anchor",
-    })
+    wb.save()
     return 0 if ok else 1
 
 

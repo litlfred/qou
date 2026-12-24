@@ -35,8 +35,7 @@ theorem bring_unique_theta : ∃ K Θ : X.X →₀ ℤ, IsCanonical 4 K ∧ IsPr
     (∀ φ : biholo X.X, IsPrincipal (Θ.mapDomain (φ • ·) - Θ)) ∧
     ∀ H : Subgroup (biholo X.X), H = ⊤ ∨ H.index = 2 → ∀ D : X.X →₀ ℤ, IsPrincipal ((2 : ℤ) • D - K) →
       (∀ φ ∈ H, IsPrincipal (D.mapDomain (φ • ·) - D)) → IsPrincipal (D - Θ) := by
-  obtain ⟨σ, _, _, _, _, _, _, _, _, _, _, K, Θ, hσ, -, -, -, -, -, -, -, -, -, -, -, -, -, hK, -, -, -, h2, hinv, huniq⟩ :=
-    bring_theta X hX
+  obtain ⟨σ, _, _, _, _, _, _, _, _, _, _, _, _, K, Θ, -, -, -, -, -, -, -, -, -, hK, -, -, -, h2, hinv, hσ, -, huniq⟩ := bring_theta X hX
   refine ⟨K, Θ, hK, h2, hinv, fun H hH D hD hτ => huniq D hD (hτ σ ?_)⟩
   rcases hH with rfl | hH
   · exact Subgroup.mem_top σ

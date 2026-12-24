@@ -19,10 +19,14 @@
  * | proton | $\sigma_1^7 \sigma_2^4$ | $H_3$ | $1.633154\ldots$ |
  * ```
  *
- * **Nothing checks that the second came from the first.** There is no
- * substitution mechanism — no `{{witness:…}}`, no macro — so every quoted
- * value in the corpus is a decimal somebody typed once. The declaration is a
- * *citation*, and citations are not checked.
+ * **Nothing checks that the second came from the first.** A typed decimal is
+ * a value somebody wrote once; the declaration is a *citation*, and citations
+ * are not checked. The cure is a Liquid value reference,
+ * `{{ qou.computations.<witness>.<json path> | precision: N }}`, which the
+ * platform resolves from the witness on every render target (since
+ * folio-assistant#1591) and validates (`val-resolves`, `val-block-computation`,
+ * since #1620). A reference carries no literal, so this axis passes it. See
+ * `docs/audits/2026-12-24-witness-substitution-provenance-at-source.md`.
  *
  * That is how convention C survived in content long after the producers moved.
  * `markov_trace_recursive.py` was migrated and re-run; its witness says the

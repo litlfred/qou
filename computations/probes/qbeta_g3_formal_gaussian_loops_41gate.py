@@ -309,10 +309,7 @@ def _run_main() -> int:
                      tolerance=0.5,
                      source="c_1..c_3 match the printed exact rationals "
                             "to < 1e-45 relative at dps 60")
-    wb.save(extra={
-        "q0Anchor": "independent",
-        "q0AnchorReason": "formal Gaussian higher-loop expansion engine gated on figure-eight 4_1 exact coefficients; no q0 evaluation",
-    })
+    wb.save()
     return 0 if ok else 1
 
 

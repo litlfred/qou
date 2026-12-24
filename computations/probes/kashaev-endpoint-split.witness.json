@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:41:30.841430+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "computedAt": "2026-12-23T06:26:08.261837+00:00",
+  "commitSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
   "assertions": [
     {
       "name": "the_endpoint_split_is_exact",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1421,
+  "durationMs": 16,
   "computation": "kashaev-endpoint-split",
   "scriptFile": "kashaev_endpoint_split_probe.py",
-  "scriptHash": "8e9779b198fd",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "cbfb5fe98289",
+  "scriptCommitSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -63,8 +63,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -209,7 +208,5 @@
       "item_2": "the 1/(12n) term of Stirling (Robbins). Mathlib has le_log_factorial_stirling (effective, one-sided) and factorial_isEquivalent_stirling (asymptotic) only",
       "status": "(A) is no longer blocked on a singularity; it is blocked on these two standard, clearly-named pieces"
     }
-  },
-  "q0Anchor": "independent",
-  "q0AnchorReason": "Kashaev figure-eight endpoint-singularity asymptotics at roots of unity q=exp(2*pi*i/N); no q0 dependence"
+  }
 }

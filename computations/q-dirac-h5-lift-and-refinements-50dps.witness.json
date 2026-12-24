@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T14:42:14.766254+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "engineVersion": "python 3.11.15",
+  "computedAt": "2026-08-30T13:50:44.590237+00:00",
+  "commitSha": "837b5acb3b07d6cda32c950271818b04c01571c2",
   "assertions": [
     {
       "name": "hook_length_dims_sum_of_squares_equals_n_factorial",
@@ -33,27 +33,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1943,
+  "durationMs": 120,
   "computation": "q-dirac-h5-lift-and-refinements-50dps",
   "scriptFile": "q_dirac_h5_lift_and_refinements_50dps.py",
-  "scriptHash": "be393b15b270",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "fca1c44429f8",
+  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
   "precisionMetadata": {
-    "compute_dps": 50,
-    "output_dps": 50,
-    "guard_digits": 0,
-    "truncation_bound": "1e-50",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "pyhecke_native_build": "9916510690677ea8"
   },
   "invocation": {
     "argv": [
@@ -208,7 +207,5 @@
   },
   "caveats": [
     "Part 3 produced NOTHING this run: residual(α) is +1.610 at α=0.001 and +0.115 at α=10, so it never brackets zero and the bisection does not run. The docstring's 'Constructed to match −G EXACTLY: solve for α' is unmet, and optimal_alpha_for_minus_G_exact is absent from the witness. This is the state of the committed 2026-05-25 witness too — not a regression."
-  ],
-  "q0Anchor": "independent",
-  "q0AnchorReason": "H_5 q-Dirac linking-weight schemes evaluated on generic sample q values; does not evaluate at q0"
+  ]
 }

@@ -200,10 +200,7 @@ def main() -> int:
             source=("Sum c^2 = R4/3+R2^2/2-R2/6 exact (n<=12); Var(R4)=9|C3|, Var(R3)=4C(n,2), "
                     "Cov(R3,R4)=Cov(Sum h,R3)=0, M_1=(1/3)Cov(Sum h,R4) exact (n<=15). Structural "
                     "reframing, not a proof; sign of Cov(Sum h,R4) open. No fit; no c_k."))
-        out = w.save(extra={
-            "q0Anchor": "independent",
-            "q0AnchorReason": "Kerov free-cumulant reframing of Plancherel odd moment M_1 on S_n; no q0 dependence",
-        })
+        out = w.save()
         print(f"\n Witness: {out}")
     except ImportError as e:
         print(f"\n (witness skipped — witness_base unavailable: {e})")

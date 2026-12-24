@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T14:36:16.483537+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:02:22.484019+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "covariance_epic_phase5_route1_exchangeable_pair",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 111,
+  "durationMs": 13,
   "computation": "wlambda-covariance-epic-phase5-route1-exchangeable-pair",
   "scriptFile": "wlambda_covariance_epic_phase5_route1_exchangeable_pair.py",
-  "scriptHash": "a4dadb2abf8f",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "d2a4d071dcf7",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,13 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -52,7 +54,5 @@
     "local_identity": "E_P[(f(lam*)-f(lam)) omega3] = -(3/n) cov(n)/n!",
     "local_identity_verified": true,
     "local_reformulation": "cov(n)<=0  <=>  E_P[Df*omega3] >= 0"
-  },
-  "q0Anchor": "independent",
-  "q0AnchorReason": "Stein exchangeable-pair Plancherel covariance check on S_n partitions; no q0 dependence"
+  }
 }
