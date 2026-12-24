@@ -18,7 +18,10 @@ open QOU.Knot.FiveTwoVolume QOU.Knot.FiveTwoShapeBounds
 open Real Complex in
 /-- `π/6 < arg z`, from `√3·Im z > Re z` — i.e. `Im/Re > tan (π/6) = 1/√3`. -/
 theorem pi_div_six_lt_zz_arg : π / 6 < zz.arg := by
-  have hre := zz_re_pos
+  have hre : 0 < zz.re := by
+    have h := congrArg Complex.re two_mul_zz.1
+    simp at h
+    linarith [fiveTwoRootData.x_pos]
   have h3p : (0:ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
   have hgt : Real.tan (π / 6) < zz.im / zz.re := by
     rw [Real.tan_pi_div_six, lt_div_iff₀ hre, div_mul_eq_mul_div,

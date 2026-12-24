@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.gb_spectral_sequence_full",
     validation: "leanok",
   },
-  uses: ["def:hecke-normal-form"],
+  uses: ["def:hecke-normal-form", "prop:hecke-separable-quantum-integers"],
   cites: ["geckpfeiffer2000", "weibel1994", "humphreys1990", "lux-szoke2003", "lux-pahlings2010"],
   tags: [
     "spectral-sequence",
@@ -20,6 +20,7 @@ export default proposition({
     "convergence",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The split case is stated over a commutative ring, as it was already proved in Lean (`hecke_split_abutment`); the text assumed a field. Bean qou-aq30." },
     {
       kind: "status",
       date: "2026-12-22",

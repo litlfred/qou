@@ -12,8 +12,8 @@ Bean `qou-3egm` (block `prop:nucleon-block-spectral-coordinates`, item 3). The b
 `T_λ(k) = Σ_S M(j, |S|) ∏_{a ∈ S} tr(B_a^k) ∏_{a ∉ S} u_a^k` is a definition in the block. What
 makes it the trace of `x^k` on the two-row Specht module `S^λ` is the restriction of `S^λ` from
 `H_{3(a+1)}(q)` to `H_{3a}(q) ⊗ H_3(q)`, one nucleon at a time. This file proves that branching
-rule in the two-strand-state model and derives the block formula from it; what remains cited is
-the identification of the model's two-row characters with Specht-module traces.
+rule in the two-strand-state model and derives the block formula from it. That the model's two-row
+characters are the traces on the Specht modules is proved in `QOU.Nuclear.NucleonBlockSpecht`.
 
 **The branching rule (`TwoRowNucleonBranching`).** The character `χ_a(J)` of the nested two-row
 block of twice-spin `J` after `a` nucleons obeys `χ_{a+1} = t_a · step1(χ_a) + p_a · step3(χ_a)`,
@@ -38,10 +38,10 @@ act as Clebsch–Gordan steps with spin `3/2` and spin `1/2`.
   weight `1` minus that on weight `3`.
 * `wChar_eq_blockTrace`: hence the block formula holds for these characters, with no cited input.
 
-**The one cited identification.** That `W(J) − W(J + 2)` is the trace on the two-row Specht module
-`S^λ`, `J = λ₁ − λ₂`, is quantum Schur–Weyl duality for `q` not a root of unity (Jimbo 1986): the
-weight-`J` space is the sum of the `U_q(sl₂)` irreducibles of highest weight `≥ J`, each tensored
-with its Specht module. Its formalisation is tracked separately (`qou-qy9v`).
+**The model and the Specht modules.** `W(J) − W(J + 2)` is the trace on the two-row Specht module
+`S^λ`, `J = λ₁ − λ₂`: `QOU.SchurWeyl.TwoRowWeight.character_twoRow`, over every commutative ring in
+which `q` and the `1 − q^m`, `m ≠ 0`, are units. So the block formula holds for the Specht modules
+of `H_{3A}(q)`: `QOU.Nuclear.NucleonBlockSpecht.character_nucleus_pow`.
 
 Generic `[CommRing R]` (§7c). No `sorry`.
 -/
@@ -104,9 +104,9 @@ def step1R (f : ℕ → R) (J : ℕ) : R := (if 1 ≤ J then f (J - 1) else 0) +
 /-- Tensoring with spin 3/2 on `R`-valued multiplicity vectors. -/
 def step3R (f : ℕ → R) (J : ℕ) : R := step1R (step1R (step1R f)) J - 2 * step1R f J
 
-/-- **Cited hypothesis: two-row branching, one nucleon at a time.** `χ a J` is the character, at
+/-- **Two-row branching, one nucleon at a time.** `χ a J` is the character, at
 `x₁ ⋯ x_a` (to the power `k`), of the two-row block of twice-spin `J` of `H_{3a}(q)`; `t a` and `p a`
-are the p21 and p3 traces of the next nucleon. See the module docstring for the citation. -/
+are the p21 and p3 traces of the next nucleon. It holds by `twoRowNucleonBranching_wChar`. -/
 structure TwoRowNucleonBranching (χ : ℕ → ℕ → R) (t p : ℕ → R) : Prop where
   zero : ∀ J, χ 0 J = if J = 0 then 1 else 0
   succ : ∀ a J, χ (a + 1) J = t a * step1R (χ a) J + p a * step3R (χ a) J
@@ -208,7 +208,7 @@ theorem branching_eq_blockSum {χ : ℕ → ℕ → R} {t p : ℕ → R}
     rw [step1R_smul, step3R_smul, step1R_cast, step3R_cast]
     ring
 
-/-- **The block's formula.** Under the cited two-row branching, the twice-spin-`J` character after
+/-- **The block's formula.** Under the two-row branching rule, the twice-spin-`J` character after
 `A` nucleons is the block trace, summed over the set `S` of p21 nucleons with the coupling count of
 `|S|` spins `1/2` and `A − |S|` spins `3/2`. -/
 theorem branching_eq_blockTrace {χ : ℕ → ℕ → R} {t p : ℕ → R}

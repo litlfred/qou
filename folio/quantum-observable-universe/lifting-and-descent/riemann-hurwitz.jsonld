@@ -13,6 +13,9 @@
   "label": "lem:riemann-hurwitz",
   "kind": "lemma",
   "title": "Riemann--Hurwitz formula for a holomorphic map of compact Riemann surfaces",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-riemann-hurwitz"
+  ],
   "cites": [
     "references/forster1981"
   ],
@@ -22,7 +25,7 @@
     "branched-covering",
     "classical"
   ],
-  "leanRef": "qou:BranchedCover.Cover.riemann_hurwitz_of_connected",
+  "leanRef": "qou:MathlibExt.RiemannHurwitzHolomorphic.riemann_hurwitz",
   "text": "riemann-hurwitz.md",
   "provenance": "authored"
 }

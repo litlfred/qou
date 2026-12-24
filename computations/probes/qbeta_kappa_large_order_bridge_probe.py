@@ -73,9 +73,16 @@ import os
 import subprocess
 import sys
 
+from pathlib import Path as _Path
+
 import mpmath as mp
 
-mp.mp.dps = 60
+if str(_Path(__file__).resolve().parent.parent) not in sys.path:
+    sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
 
 # ---------------------------------------------------------------------------
 # Reference data.

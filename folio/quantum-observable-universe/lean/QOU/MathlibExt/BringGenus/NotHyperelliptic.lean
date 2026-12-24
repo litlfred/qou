@@ -28,7 +28,7 @@ def Copy (F : Type*) : Type _ := F
 
 instance {F : Type*} [Field F] : Field (Copy F) := inferInstanceAs (Field F)
 
-instance {k F : Type*} [Field k] [Field F] [Algebra k F] : Algebra k (Copy F) :=
+instance {k F : Type*} [CommRing k] [IsDomain k] [Field F] [Algebra k F] : Algebra k (Copy F) :=
   inferInstanceAs (Algebra k F)
 
 /-- The copy is the same field over `k`. -/

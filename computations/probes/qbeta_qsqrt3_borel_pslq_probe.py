@@ -59,12 +59,20 @@ import subprocess
 import time
 from fractions import Fraction
 
+import sys as _sys
+from pathlib import Path as _Path
+
 import mpmath as mp
+
+if str(_Path(__file__).resolve().parent.parent) not in _sys.path:
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 
 # ----------------------------------------------------------------------------
 # Configuration — extraction A reproduces the predecessor EXACTLY.
 # ----------------------------------------------------------------------------
-mp.mp.dps = 220                     # predecessor dps
+set_compute_dps(max(220, mp.mp.dps))  # predecessor dps
 
 K_A, NS_A = 9, list(range(300, 1181, 40))     # predecessor ladder (23 points)
 # Extraction B: independent truncation order AND N-window, for (i) empirical

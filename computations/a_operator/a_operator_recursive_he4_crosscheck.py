@@ -22,7 +22,8 @@ would compute ρ_ξ recursively.
 Run: `python3 a_operator_recursive_he4_crosscheck.py` (~25 min at 50 dps).
 """
 import time, mpmath as mp
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 import a_operator_categorical as aoa
 import a_operator_recursive as rec
 from young_seminormal import chi_young, standard_tableaux
