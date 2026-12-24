@@ -15,6 +15,7 @@
   "title": "Open problems",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
+    "papers/quantum-observable-universe/blocks/prop-cauchy-decomposition",
     "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
     "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments",
