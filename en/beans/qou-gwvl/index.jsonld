@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gwvl",
+  "dcterms:title": "Garoufalidis-Wheeler Theorem 1.4 for |q| > 1 - the cocycles of U and V are equal",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T05:13:20Z",
+  "dcterms:modified": "2026-12-24T05:13:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gwvl--garoufalidis-wheeler-v-solution-lower-half-plane.md"
+  },
+  "dcterms:description": "Follow-on of qou-gwlh, found by its second reader. Theorem 1.4 also says that the cocycles of U and V are equal. For |q| < 1 this is on main. For |q| > 1 `modular_both` speaks of U only.\n\n## Plan\n\n1. `gSolLow`, `VLow`, `VLowLocus`: formulas (16), (17) with the conventions of Section 3.2.\n2. A series at q with parameters (A; B; t) is, term by term, the series at 1/q with parameters (1/A; 1/B; t prod A/(q prod B)). So each lower solution is an explicit theta quotient times an upper solution at the parameters (-alpha, -beta), nome -tau and z + sum alpha - sum beta - tau.\n3. The upper connection formula at those parameters gives U_low = V_low M_low, with M_low explicit.\n4. The two families of theta quotients satisfy the modular law with weights -2 (0 for the first column) and 0, so M_low satisfies the law (6) with weights (0, -1, ..., -1) and 0. Checked numerically for r = 3 at 30 digits.\n5. The two cocycles agree wherever both sets of series converge.\n\nClaimed by \"Prove cited information and knot results in Lean\" (lane R5-N7), session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.\n\n## Done when\n- [ ] A theorem without `sorry` or new axioms: for |q| > 1 the cocycle of V with weight 0 equals the cocycle of U with weights (0, -1, ..., -1), for every gamma."
+}

@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean",
-      "line": 1196
-     },
-     "package": "qou",
-     "module": "BraidKnotOctonion.BringThetaCharacteristicsSymplectic",
-     "href": "en/lean/qou/#/m/BraidKnotOctonion.BringThetaCharacteristicsSymplectic/QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic",
-     "description": {
-      "layer": "L2",
-      "text": "**Braden–Disney-Hogg (2024), Corollary 5.10, on the model `H = V₀ ⊕ V₀*`.**\nBring's curve has a unique theta characteristic invariant under its automorphism group `S₅`,\nand it is even: among all quadratic refinements `q` of `ω`, `q` is `S₅`-invariant exactly when\n`q = q₀`, and `q₀` has Arf parameter `q₀(0) = 0`. The source attributes existence to its refs\n[8], [11]; this proof is self-contained on the model (already under the 5-cycle alone,\n`unique_fiveCycle_invariant_quadRefinement`). The identification of the model with\n`H₁(Bring; 𝔽₂)` and of theta characteristics with quadratic refinements is the source's;\nsee the scope note of §6.\n\nProved in part. Missing: that the module is the first homology of the curve."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "RiemannRoch.IsBring.unique_theta",
      "keyword": "theorem",
      "status": "partial",
@@ -44,6 +25,25 @@
      "description": {
       "layer": "L2",
       "text": "**The unique invariant theta characteristic.** On Bring's curve there is a divisor class `Θ` with\n`2 Θ` canonical that all automorphisms leave invariant. For each subgroup `H` of index at most 2 in\nthe automorphism group, every theta characteristic that `H` leaves invariant is equivalent to `Θ`.\nThe automorphism group is `S₅`, so `H` is the whole group or `A₅`.\n\nProved in part. Missing: that the meromorphic functions on the Riemann surface of Bring's curve are this function field."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean",
+      "line": 1196
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.BringThetaCharacteristicsSymplectic",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.BringThetaCharacteristicsSymplectic/QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic",
+     "description": {
+      "layer": "L2",
+      "text": "**Braden–Disney-Hogg (2024), Corollary 5.10, on the model `H = V₀ ⊕ V₀*`.**\nBring's curve has a unique theta characteristic invariant under its automorphism group `S₅`,\nand it is even: among all quadratic refinements `q` of `ω`, `q` is `S₅`-invariant exactly when\n`q = q₀`, and `q₀` has Arf parameter `q₀(0) = 0`. The source attributes existence to its refs\n[8], [11]; this proof is self-contained on the model (already under the 5-cycle alone,\n`unique_fiveCycle_invariant_quadRefinement`). The identification of the model with\n`H₁(Bring; 𝔽₂)` and of theta characteristics with quadratic refinements is the source's;\nsee the scope note of §6.\n\nProved in part. Missing: that the module is the first homology of the curve."
      },
      "usedBy": []
     }
@@ -633,25 +633,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "RiemannRoch.Order60.exists_isBring",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Bring.lean",
-      "line": 252
-     },
-     "package": "qou",
-     "module": "QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Bring",
-     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Bring/RiemannRoch.Order60.exists_isBring",
-     "description": {
-      "layer": "L2",
-      "text": "**Bring's curve from its group.** A curve of genus 4 over an algebraically closed field of\ncharacteristic zero with a group `G` of 60 automorphisms whose stabilisers have orders 1, 2 or 5,\n30 points having a stabiliser of order 2, is Bring's curve: there are `z₀, …, z₄` in its function\nfield satisfying Bring's equations whose ratios generate it and are not all constant."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "RiemannRoch.transitive_aut",
      "keyword": "theorem",
      "status": "partial",
@@ -665,6 +646,25 @@
      "description": {
       "layer": "L2",
       "text": "**Curves whose automorphism group is transitive on `g³ - g` Weierstrass points.**\n\nProved in part. Missing: that the meromorphic functions on a compact Riemann surface form such a function field."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.Order60.exists_isBring",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Bring.lean",
+      "line": 252
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Bring",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Bring/RiemannRoch.Order60.exists_isBring",
+     "description": {
+      "layer": "L2",
+      "text": "**Bring's curve from its group.** A curve of genus 4 over an algebraically closed field of\ncharacteristic zero with a group `G` of 60 automorphisms whose stabilisers have orders 1, 2 or 5,\n30 points having a stabiliser of order 2, is Bring's curve: there are `z₀, …, z₄` in its function\nfield satisfying Bring's equations whose ratios generate it and are not all constant."
      },
      "usedBy": []
     }
@@ -885,14 +885,14 @@
     "block": "thm-sec-008-02",
     "lean": [
      {
-      "name": "RiemannRoch.Order60.exists_isBring",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Bring/RiemannRoch.Order60.exists_isBring"
-     },
-     {
       "name": "RiemannRoch.transitive_aut",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.FiniteAutomorphisms/RiemannRoch.transitive_aut"
+     },
+     {
+      "name": "RiemannRoch.Order60.exists_isBring",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Bring/RiemannRoch.Order60.exists_isBring"
      }
     ]
    },
@@ -1062,14 +1062,14 @@
     "block": "cor-sec-020-02",
     "lean": [
      {
-      "name": "QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/BraidKnotOctonion.BringThetaCharacteristicsSymplectic/QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic"
-     },
-     {
       "name": "RiemannRoch.IsBring.unique_theta",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringTheta/RiemannRoch.IsBring.unique_theta"
+     },
+     {
+      "name": "QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.BringThetaCharacteristicsSymplectic/QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic"
      }
     ]
    },

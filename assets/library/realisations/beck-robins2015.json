@@ -87,25 +87,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean",
-      "line": 240
-     },
-     "package": "qou",
-     "module": "QOU.MathlibExt.EhrhartTheorem",
-     "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
-     "description": {
-      "layer": "L2",
-      "text": "**Ehrhart–Macdonald reciprocity**: at `-t` the Ehrhart polynomial counts the interior lattice\npoints of the `t`-fold dilate, up to the sign `(-1) ^ d`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
      "keyword": "def",
      "status": "stated",
@@ -119,6 +100,25 @@
      "description": {
       "layer": "L2",
       "text": "**Ehrhart–Macdonald reciprocity** (Beck–Robins Thm. 4.1, p. 106), integral full-dimensional case.\nProved in `QOU/MathlibExt/EhrhartTheorem.lean` (`MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity`)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean",
+      "line": 240
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.EhrhartTheorem",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart–Macdonald reciprocity**: at `-t` the Ehrhart polynomial counts the interior lattice\npoints of the `t`-fold dilate, up to the sign `(-1) ^ d`."
      },
      "usedBy": []
     }
@@ -554,14 +554,14 @@
     "block": "thm-sec-033-02",
     "lean": [
      {
-      "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity"
-     },
-     {
       "name": "MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity"
+     },
+     {
+      "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity"
      }
     ]
    },

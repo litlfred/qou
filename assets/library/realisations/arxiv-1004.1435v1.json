@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "Heun.sq_fcc",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/Heun/LatticeSquares.lean",
-      "line": 295
-     },
-     "package": "qou",
-     "module": "QOU.MathlibExt.Heun.LatticeSquares",
-     "href": "en/lean/qou/#/m/QOU.MathlibExt.Heun.LatticeSquares/Heun.sq_fcc",
-     "description": {
-      "layer": "L2",
-      "text": "**Guttmann 2010, equation (22), corrected**: the generating function of the closed walks on the\nface-centred cubic lattice is the square of the Heun function `F(−3, 0; 1/2, 1, 1, 1/2)`.\n\nto `1/2`)"
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "LatticeGreen.fcc_green",
      "keyword": "theorem",
      "status": "proved",
@@ -44,6 +25,25 @@
      "description": {
       "layer": "L2",
       "text": "**The lattice Green function of the face-centred cubic lattice**, for every complex `z` with\n`|z| < 1`: `(2π)⁻³ ∫ dk / (1 − z λ(k)) = F(−3, 0; 1/2, 1, 1, 1/2; z)²`, where\n`λ = (c₁c₂ + c₂c₃ + c₁c₃)/3`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "Heun.sq_fcc",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/Heun/LatticeSquares.lean",
+      "line": 295
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.Heun.LatticeSquares",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.Heun.LatticeSquares/Heun.sq_fcc",
+     "description": {
+      "layer": "L2",
+      "text": "**Guttmann 2010, equation (22), corrected**: the generating function of the closed walks on the\nface-centred cubic lattice is the square of the Heun function `F(−3, 0; 1/2, 1, 1, 1/2)`.\n\nto `1/2`)"
      },
      "usedBy": []
     }
@@ -69,14 +69,14 @@
     "block": "equ-f12-22",
     "lean": [
      {
-      "name": "Heun.sq_fcc",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.MathlibExt.Heun.LatticeSquares/Heun.sq_fcc"
-     },
-     {
       "name": "LatticeGreen.fcc_green",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.LatticeGreen.FaceCentredCubic/LatticeGreen.fcc_green"
+     },
+     {
+      "name": "Heun.sq_fcc",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.Heun.LatticeSquares/Heun.sq_fcc"
      }
     ]
    },

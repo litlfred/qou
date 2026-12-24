@@ -238,19 +238,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
+     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/Theorem15Holds.lean",
-      "line": 22
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/MonodromyHolds.lean",
+      "line": 17
      },
      "package": "qou",
-     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
      "description": {
       "layer": "L2",
-      "text": "**Theorem 1.5** of Garoufalidis–Wheeler: the monodromy is `1`, and the cocycle at `S` extends to\nthe cut plane."
+      "text": "**Theorem 1.5 of Garoufalidis–Wheeler, monodromy part**: `M = (1)` wherever `θ(t;q) ≠ 0`."
      },
      "usedBy": [
       {
@@ -266,19 +266,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
+     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/MonodromyHolds.lean",
-      "line": 17
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/Theorem15Holds.lean",
+      "line": 22
      },
      "package": "qou",
-     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
      "description": {
       "layer": "L2",
-      "text": "**Theorem 1.5 of Garoufalidis–Wheeler, monodromy part**: `M = (1)` wherever `θ(t;q) ≠ 0`."
+      "text": "**Theorem 1.5** of Garoufalidis–Wheeler: the monodromy is `1`, and the cocycle at `S` extends to\nthe cut plane."
      },
      "usedBy": [
       {
@@ -505,14 +505,14 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyOfJTP/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy"
      },
      {
-      "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15"
-     },
-     {
       "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy"
+     },
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15"
      }
     ]
    },

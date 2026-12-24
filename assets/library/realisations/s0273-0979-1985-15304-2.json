@@ -203,25 +203,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.LinkCarrier.traceInvariant_eq_iff",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesTraceKernel.lean",
-      "line": 243
-     },
-     "package": "qou",
-     "module": "QOU.BraidsAndKnots.JonesTraceKernel",
-     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.traceInvariant_eq_iff",
-     "description": {
-      "layer": "L2",
-      "text": "**Jones 1985, Theorem 10**, for every positive trace: the trace invariant of the closure of a\nbraid `b` on `m + 1` strands is `(−(√t + 1/√t))^m` exactly when `b` is in the kernel of `r_t`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.LinkCarrier.jones_theorem_10",
      "keyword": "theorem",
      "status": "proved",
@@ -235,6 +216,25 @@
      "description": {
       "layer": "L2",
       "text": "**Jones 1985, Theorem 10**: at `t = e^{2πi/k}`, `k ≥ 3`, the trace invariant of the closure of a\nbraid `b` on `m + 1` strands is `(−2 cos(π/k))^m` exactly when `b` is in the kernel of `r_t`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.traceInvariant_eq_iff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesTraceKernel.lean",
+      "line": 243
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.JonesTraceKernel",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.traceInvariant_eq_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 10**, for every positive trace: the trace invariant of the closure of a\nbraid `b` on `m + 1` strands is `(−(√t + 1/√t))^m` exactly when `b` is in the kernel of `r_t`."
      },
      "usedBy": []
     }
@@ -309,21 +309,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.LinkCarrier.sign_genPerm",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinkCarrierConway.lean",
-      "line": 39
-     },
-     "package": "qou",
-     "module": "QOU.BraidsAndKnots.LinkCarrierConway",
-     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierConway/QOU.LinkCarrier.sign_genPerm",
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.LinkCarrier.closureSign_stab",
      "keyword": "theorem",
      "status": "proved",
@@ -334,6 +319,21 @@
      "package": "qou",
      "module": "HeckeTemperleyLieb.JonesClosedBraidValues",
      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab",
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.sign_genPerm",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinkCarrierConway.lean",
+      "line": 39
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.LinkCarrierConway",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierConway/QOU.LinkCarrier.sign_genPerm",
      "usedBy": []
     }
    ],
@@ -353,6 +353,21 @@
    "number": "15",
    "rung": "proved",
    "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceAtOne.lean",
+      "line": 44
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.MarkovTraceAtOne",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+     "usedBy": []
+    },
     {
      "layer": "L3",
      "form": "lean",
@@ -385,21 +400,6 @@
       "layer": "L2",
       "text": "**Jones 1985, Theorem 15, on closed braids.** With `(−2) · z = 1`, the normalised Markov trace\n`(−2)^m · tr_m` at `q = 1` of a braid on `m + 1` strands is `(−2)^{p − 1}`, where `p` is the number\nof components of its closure. In particular it depends only on the closure."
      },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceAtOne.lean",
-      "line": 44
-     },
-     "package": "qou",
-     "module": "HeckeTemperleyLieb.MarkovTraceAtOne",
-     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
      "usedBy": []
     }
    ],
@@ -614,25 +614,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesExchangeExample.lean",
-      "line": 264
-     },
-     "package": "qou",
-     "module": "QOU.BraidsAndKnots.JonesExchangeExample",
-     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeExample/QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
-     "description": {
-      "layer": "L2",
-      "text": "**Jones 1985, Theorem 7, the example**: all but finitely many powers of `s₁⁻¹s₂s₃` have a\nclosure which is not the closure of a braid `U s₃⁻¹ V s₃` with `U`, `V` braids on the first three\nstrands."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.LinkCarrier.jones_theorem_7",
      "keyword": "theorem",
      "status": "proved",
@@ -646,6 +627,25 @@
      "description": {
       "layer": "L2",
       "text": "**Jones 1985, Theorem 7**: for every `n ≥ 1` there are infinitely many closures of braids on\n`n + 1` strands (here `n = k + 1`) which are not closures of braids `U s⁻¹ V s`, with `U`, `V` on\nthe first `n` strands and `s` the last generator."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesExchangeExample.lean",
+      "line": 264
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.JonesExchangeExample",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeExample/QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 7, the example**: all but finitely many powers of `s₁⁻¹s₂s₃` have a\nclosure which is not the closure of a braid `U s₃⁻¹ V s₃` with `U`, `V` braids on the first three\nstrands."
      },
      "usedBy": []
     }
@@ -669,25 +669,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.LinkCarrier.strands_le_of_mem_ker",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesTraceKernel.lean",
-      "line": 294
-     },
-     "package": "qou",
-     "module": "QOU.BraidsAndKnots.JonesTraceKernel",
-     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.strands_le_of_mem_ker",
-     "description": {
-      "layer": "L2",
-      "text": "Theorem 8 for a braid in the kernel of `r_t`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.LinkCarrier.jones_theorem_8",
      "keyword": "theorem",
      "status": "proved",
@@ -701,6 +682,25 @@
      "description": {
       "layer": "L2",
       "text": "**Jones 1985, Theorem 8**: if `b` is in the kernel of `r_t` at `t = e^{2πi/k}` for some `k > 3`,\nthen no braid with the same closure has fewer strands than `b`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.strands_le_of_mem_ker",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesTraceKernel.lean",
+      "line": 294
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.JonesTraceKernel",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.strands_le_of_mem_ker",
+     "description": {
+      "layer": "L2",
+      "text": "Theorem 8 for a braid in the kernel of `r_t`."
      },
      "usedBy": []
     }
@@ -804,14 +804,14 @@
     "block": "thm-sec-front-matter-08",
     "lean": [
      {
-      "name": "QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeExample/QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example"
-     },
-     {
       "name": "QOU.LinkCarrier.jones_theorem_7",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeForm/QOU.LinkCarrier.jones_theorem_7"
+     },
+     {
+      "name": "QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeExample/QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example"
      }
     ]
    },
@@ -824,14 +824,14 @@
     "block": "thm-sec-front-matter-09",
     "lean": [
      {
-      "name": "QOU.LinkCarrier.strands_le_of_mem_ker",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.strands_le_of_mem_ker"
-     },
-     {
       "name": "QOU.LinkCarrier.jones_theorem_8",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremEight/QOU.LinkCarrier.jones_theorem_8"
+     },
+     {
+      "name": "QOU.LinkCarrier.strands_le_of_mem_ker",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.strands_le_of_mem_ker"
      }
     ]
    },
@@ -859,14 +859,14 @@
     "block": "thm-sec-front-matter-11",
     "lean": [
      {
-      "name": "QOU.LinkCarrier.traceInvariant_eq_iff",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.traceInvariant_eq_iff"
-     },
-     {
       "name": "QOU.LinkCarrier.jones_theorem_10",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremTen/QOU.LinkCarrier.jones_theorem_10"
+     },
+     {
+      "name": "QOU.LinkCarrier.traceInvariant_eq_iff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.traceInvariant_eq_iff"
      }
     ]
    },
@@ -922,14 +922,14 @@
     "block": "thm-sec-front-matter-15",
     "lean": [
      {
-      "name": "QOU.LinkCarrier.sign_genPerm",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierConway/QOU.LinkCarrier.sign_genPerm"
-     },
-     {
       "name": "QOU.LinkCarrier.closureSign_stab",
       "status": "proved",
       "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab"
+     },
+     {
+      "name": "QOU.LinkCarrier.sign_genPerm",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierConway/QOU.LinkCarrier.sign_genPerm"
      }
     ]
    },
@@ -942,6 +942,11 @@
     "block": "thm-sec-front-matter-16",
     "lean": [
      {
+      "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm"
+     },
+     {
       "name": "QOU.LinkCarrier.permHom",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.permHom"
@@ -950,11 +955,6 @@
       "name": "QOU.LinkCarrier.jones_one_close",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.jones_one_close"
-     },
-     {
-      "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm"
      }
     ]
    },

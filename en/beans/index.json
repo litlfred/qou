@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1620,
+      "count": 1623,
       "unit": "open beans"
     }
   },
@@ -20503,7 +20503,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-24T00:45:34Z",
+      "updatedAt": "2026-12-24T05:08:19Z",
       "preview": "**8 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `prop:q-cell-fcc-deficit-closed-form`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `arxiv-math-0611399v4",
       "file": "beans/defs/qou-4q59--state-theorem-1-2-of-costantino2007-in-lean-as-a-c.md",
       "page": "qou-4q59/"
@@ -47632,6 +47632,21 @@
       "page": "qou-dg07/"
     },
     {
+      "id": "qou-dg13",
+      "title": "Dimofte-Garoufalidis 1202.6268 Theorem 1.3: the one-loop invariant does not depend on the choices",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T05:05:00Z",
+      "updatedAt": "2026-12-24T05:35:00Z",
+      "preview": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-1202.6268v2#theorem:1.3`. The invariant of an ideal triangulation of a one-cusped manifold, up to sign, does\nnot depend on the quad type, the omitted edge, the meridian loop and the combinatorial flattening.\n\nThe last part needs the symplectic property of the Neumann-Zagier matrices: rows isotropic and ",
+      "file": "beans/defs/qou-dg13--dimofte-garoufalidis-theorem-1-3.md",
+      "page": "qou-dg13/"
+    },
+    {
       "id": "qou-dg4x",
       "title": "INFRA: lakefile doc-gen4 block active + over-broad CI sed — FIXED (sentinel-scoped, with guards)",
       "status": "completed",
@@ -57916,7 +57931,7 @@
     {
       "id": "qou-gwlh",
       "title": "Garoufalidis-Wheeler Theorem 1.4: the extended cocycle agrees with the cocycle for |q| > 1 on the lower half plane",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
@@ -57972,6 +57987,21 @@
       "preview": "Sub-epic P2.BRING of UMBRELLA: open conjectures (formal mathematics only) (work-plan reorganisation 2026-10-04).\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10080 (`6d55969398c913de402e24d87fd1554295c4de14`).",
       "file": "beans/defs/qou-gwte--conjectures-bring-tetraplectic-geometry.md",
       "page": "qou-gwte/"
+    },
+    {
+      "id": "qou-gwvl",
+      "title": "Garoufalidis-Wheeler Theorem 1.4 for |q| > 1 - the cocycles of U and V are equal",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T05:13:20Z",
+      "updatedAt": "2026-12-24T05:13:20Z",
+      "preview": "Follow-on of qou-gwlh, found by its second reader. Theorem 1.4 also says that the cocycles of U and V are equal. For |q| < 1 this is on main. For |q| > 1 `modular_both` speaks of U only.\n\n## Plan\n\n1. `gSolLow`, `VLow`, `VLowLocus`: formulas (16), (17) with the conventions of Section 3.2.\n2. A series at q with parameters (A; B; t) is, term by term, the series at 1/q with parameters (1/A; 1/B; t pro",
+      "file": "beans/defs/qou-gwvl--garoufalidis-wheeler-v-solution-lower-half-plane.md",
+      "page": "qou-gwvl/"
     },
     {
       "id": "qou-gxno",
@@ -59149,14 +59179,14 @@
     {
       "id": "qou-hc2l",
       "title": "Point Hecke blocks whose cited input is now proved on main at the Lean (seminormal irreducibility, Wedderburn blocks, seminormal σ action)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-1oif",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T18:50:00Z",
-      "updatedAt": "2026-12-22T21:51:00Z",
+      "updatedAt": "2026-12-24T05:08:19Z",
       "preview": "Self-serve (round 5) from thread \"Restate the three-strand port cap\" (session_01Qmmkt85ToaaBtxQ34JPSN2). Corpus-derived fix: several Hecke blocks still say an input is \"cited, not formalised\" although main now proves it.\n\nProved on main: BraidKnotOctonion/SeminormalIrreducibles.lean (Ram 1997 Thm 3.23: seminormalRepEndOf_surjective, seminormalRepEndOf_not_equiv_of_isUnit, heckeProductEndOf_bijecti",
       "file": "beans/defs/qou-hc2l--hecke-cited-inputs-now-proved.md",
       "page": "qou-hc2l/"
@@ -105689,7 +105719,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T21:30:00Z",
-      "updatedAt": "2026-12-23T02:25:04Z",
+      "updatedAt": "2026-12-24T04:48:26Z",
       "preview": "lem:riemann-hurwitz (folio/quantum-observable-universe/lifting-and-descent/riemann-hurwitz.ts) is provedIn forster1981, Thm. 17.14: for a non-constant holomorphic n-sheeted map of compact Riemann surfaces of genera g, g' with total branching order b, 2g − 2 = b + n(2g' − 2). It is the cited input of item 4 of thm:qu-to-qou. Owner card 2026-12-11 for thm:qu-to-qou, verbatim: \"Split: prove, cite, re",
       "file": "beans/defs/qou-vfmg--formalise-riemann-hurwitz-forster-17-14-in-lean.md",
       "page": "qou-vfmg/"
@@ -108611,7 +108641,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T04:05:00Z",
-      "updatedAt": "2026-12-24T04:17:07Z",
+      "updatedAt": "2026-12-24T05:13:17Z",
       "preview": "Drain bean for the strangler debt admitted with Weil's bound for Bring's curve (bean qou-8e6n, issue #17602): PR #17919 (lower bound) and the final Weil's-bound PR from branch claude/project-thread-q0e601. Admission is pending the owner card \"Admit the reduced strangler debt and land Weil's bound?\" (2026-12-23).\n\nDebt to drain:\n\n- pre-transcription (stage 4 in docs/audits/pre-transcription-baselin",
       "file": "beans/defs/qou-wbd3--drain-weils-bound-strangler-debt.md",
       "page": "qou-wbd3/"
@@ -115244,6 +115274,21 @@
       "preview": "Opened 2026-09-05 from `qou-wapd`. Not started.\n\n## The route\n\nThe corpus already holds every piece and has not connected them:\n\n- **The flavour sector REQUIRES N=3.** `y_lambda_su_n.py` says so;\n  `RowCapObstruction.lean` proves sorry-free that N=2 cannot host the\n  decuplet (the alternating channel `dim V_{(1^3)} = C(N,3)` vanishes iff N<3).\n- **The mass channel CANNOT be retuned to N=3.** `ocne",
       "file": "beans/defs/qou-yk03--ew-sector-on-an-n3-second-markov-trace-the-321-blo.md",
       "page": "qou-yk03/"
+    },
+    {
+      "id": "qou-yk17",
+      "title": "Yekutieli 0801.0083 Theorem 4.17: obstruction to lifting objects along a central extension of gerbes, in general",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T04:35:00Z",
+      "updatedAt": "2026-12-24T04:35:00Z",
+      "preview": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-0801.0083v4#theorem:4.17`, cited 12 times in Lean.\n\n`MathlibExt/StackGerbeCentralExtensionTheorem417.lean` (qou-533l) has one type of objects for the whole site, so\nevery object is global. By local essential surjectivity the gerbe has a global object, that is, it is neutral. It also\nassumes that the com",
+      "file": "beans/defs/qou-yk17--yekutieli-theorem-4-17-for-general-gerbes.md",
+      "page": "qou-yk17/"
     },
     {
       "id": "qou-ykgx",
@@ -125965,8 +126010,8 @@
         "total": 855,
         "closed": 703,
         "open": 152,
-        "inProgress": 55,
-        "todo": 96,
+        "inProgress": 56,
+        "todo": 95,
         "draft": 1,
         "unclassified": 0,
         "share": 0.8222222222222222,
@@ -126010,14 +126055,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 19,
-        "total": 751,
+        "total": 754,
         "closed": 591,
-        "open": 160,
-        "inProgress": 92,
-        "todo": 62,
+        "open": 163,
+        "inProgress": 96,
+        "todo": 61,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.7869507323568575,
+        "share": 0.7838196286472149,
         "page": "qou-5vkl/"
       },
       {
@@ -126038,8 +126083,8 @@
       }
     ],
     "orphanOpen": 12,
-    "openTotal": 1620,
-    "coveredOpen": 1601,
+    "openTotal": 1623,
+    "coveredOpen": 1604,
     "duplicateIds": 1
   }
 }

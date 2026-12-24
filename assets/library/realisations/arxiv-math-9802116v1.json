@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.mul_assoc_of_homogeneous",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean",
-      "line": 312
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.Basic",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Basic/TwistedGroupAlgebra.mul_assoc_of_homogeneous",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Corollary 2.4.** `R_F[G]` is a `G`-graded quasialgebra with the coboundary\nassociator: `(a b) c = φ(|a|, |b|, |c|) a (b c)` for homogeneous `a`, `b`, `c`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "TwistedGroupAlgebra.isGradedQuasialgebra",
      "keyword": "theorem",
      "status": "proved",
@@ -44,6 +25,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Corollary 2.4**, as an instance of Definition 2.3: `R_F[G]` is a `G`-graded\nquasialgebra for the coboundary of `F`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TwistedGroupAlgebra.mul_assoc_of_homogeneous",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean",
+      "line": 312
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedGroupAlgebra.Basic",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Basic/TwistedGroupAlgebra.mul_assoc_of_homogeneous",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Corollary 2.4.** `R_F[G]` is a `G`-graded quasialgebra with the coboundary\nassociator: `(a b) c = φ(|a|, |b|, |c|) a (b c)` for homogeneous `a`, `b`, `c`."
      },
      "usedBy": []
     }
@@ -343,25 +343,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComoduleAlgebra.lean",
-      "line": 345
-     },
-     "package": "qou",
-     "module": "MathlibExt.DualQuasiBialgebra.ComoduleAlgebra",
-     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleAlgebra/DualQuasiBialgebra.ComoduleQuasialgebra.twist",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 2.2**: the product `a₀ b₀ F(a₁, b₁)` makes `A` a comodule\nquasialgebra over the twist of `H` by `F`, with the same coaction and unit."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "DualQuasiBialgebra.exists_twist",
      "keyword": "theorem",
      "status": "proved",
@@ -375,6 +356,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 2.2.** Let `A` be an `H`-comodule quasialgebra and `F` a\n2-cochain on `H`. Then `A` with the product `a ·_F b = a₀ b₀ F(a₁, b₁)`, and with the same coaction and\nunit, is a comodule quasialgebra over the twist `H_F`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComoduleAlgebra.lean",
+      "line": 345
+     },
+     "package": "qou",
+     "module": "MathlibExt.DualQuasiBialgebra.ComoduleAlgebra",
+     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleAlgebra/DualQuasiBialgebra.ComoduleQuasialgebra.twist",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 2.2**: the product `a₀ b₀ F(a₁, b₁)` makes `A` a comodule\nquasialgebra over the twist of `H` by `F`, with the same coaction and unit."
      },
      "usedBy": []
     }
@@ -823,25 +823,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.twistedDoubleEquiv",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonAlgebra.lean",
-      "line": 189
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra/TwistedGroupAlgebra.twistedDoubleEquiv",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 4.1.** The twisted group algebra of the doubled cochain `F̄` on\n`G × ℤ/2` is the Cayley–Dickson algebra of `R_F[G]` with respect to `σ(x) = s(x) x` and `α`. The\nstatement needs only `s(1) = 1`, not that `σ` is an involution."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "TwistedGroupAlgebra.exists_cayleyDickson_equiv",
      "keyword": "theorem",
      "status": "proved",
@@ -855,6 +836,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 4.1.** Let `F` be a cochain on a commutative monoid `G`, let\n`s : G → Rˣ` with `s(1) = 1`, and let `α` be a unit. The doubled cochain `F̄` on `G × ℤ/2` has the four\nvalues below, and `R_F̄[G × ℤ/2]` is the Cayley–Dickson algebra of `R_F[G]` for `σ(x) = s(x) x` and `α`:\n`x ↦ (x, 0)` and `νx ↦ (0, x)` is an isomorphism of `R`-algebras, and it carries `x ↦ s̄(x) x` to the\nCayley–Dickson conjugation. The hypothesis of the paper that `σ` is a strong involution is not needed."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TwistedGroupAlgebra.twistedDoubleEquiv",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonAlgebra.lean",
+      "line": 189
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra/TwistedGroupAlgebra.twistedDoubleEquiv",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 4.1.** The twisted group algebra of the doubled cochain `F̄` on\n`G × ℤ/2` is the Cayley–Dickson algebra of `R_F[G]` with respect to `σ(x) = s(x) x` and `α`. The\nstatement needs only `s(1) = 1`, not that `σ` is an involution."
      },
      "usedBy": []
     }
@@ -937,25 +937,6 @@
    "number": "4.4",
    "rung": "proved",
    "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean",
-      "line": 193
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.OnionsLow",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 4.4 (ii).** The algebra for `n = 2` is the quaternion algebra\n`ℍ[R]`, over any commutative ring: the basis elements `(0,0), (1,0), (0,1), (1,1)` are\n`1, i, j, -k`."
-     },
-     "usedBy": []
-    },
     {
      "layer": "L3",
      "form": "lean",
@@ -1048,6 +1029,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 4.4.** The `2ⁿ⁺¹`-onions are the Cayley–Dickson algebra, with\n`α = -1`, of the `2ⁿ`-onions with their conjugation `x ↦ F(x, x) x`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean",
+      "line": 193
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedGroupAlgebra.OnionsLow",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 4.4 (ii).** The algebra for `n = 2` is the quaternion algebra\n`ℍ[R]`, over any commutative ring: the basis elements `(0,0), (1,0), (0,1), (1,1)` are\n`1, i, j, -k`."
      },
      "usedBy": []
     }
@@ -1704,6 +1704,25 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "CategoryTheory.ExactPairing.exists_endAlgebra",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
+      "line": 455
+     },
+     "package": "qou",
+     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
+     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/CategoryTheory.ExactPairing.exists_endAlgebra",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 7.2**, in any monoidal category. If `V` is rigid with dual `V*`,\nthen `End(V) = V ⊗ V*` is an algebra with the product\n`(id ⊗ (ev ⊗ id)) ∘ (id ⊗ Φ⁻¹) ∘ Φ` and the unit `coev`. For every algebra `A` the formulas\n`ρ = (▷ ⊗ id) ∘ Φ⁻¹ ∘ (id ⊗ coev)` and `▷ = (id ⊗ ev) ∘ Φ ∘ (ρ ⊗ id)` are inverse bijections between the\nactions `▷` of `A` on `V` and the algebra maps `ρ : A ⟶ End(V)`. The formula of the paper on homogeneous\nelements is `QuasiMatrix.mul_apply`, and the correspondence there is `QuasiMatrix.equivRep`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "CategoryTheory.ExactPairing.endMonObj",
      "keyword": "abbrev",
      "status": "stated",
@@ -1736,25 +1755,6 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 7.2**, second part, in any monoidal category: the actions of an\nalgebra `A` on `X` correspond bijectively to the algebra maps `A ⟶ X ⊗ Y`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "CategoryTheory.ExactPairing.exists_endAlgebra",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
-      "line": 455
-     },
-     "package": "qou",
-     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
-     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/CategoryTheory.ExactPairing.exists_endAlgebra",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 7.2**, in any monoidal category. If `V` is rigid with dual `V*`,\nthen `End(V) = V ⊗ V*` is an algebra with the product\n`(id ⊗ (ev ⊗ id)) ∘ (id ⊗ Φ⁻¹) ∘ Φ` and the unit `coev`. For every algebra `A` the formulas\n`ρ = (▷ ⊗ id) ∘ Φ⁻¹ ∘ (id ⊗ coev)` and `▷ = (id ⊗ ev) ∘ Φ ∘ (ρ ⊗ id)` are inverse bijections between the\nactions `▷` of `A` on `V` and the algebra maps `ρ : A ⟶ End(V)`. The formula of the paper on homogeneous\nelements is `QuasiMatrix.mul_apply`, and the correspondence there is `QuasiMatrix.equivRep`."
      },
      "usedBy": []
     }
@@ -1862,14 +1862,14 @@
     "block": "prop-sec-001-01",
     "lean": [
      {
-      "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleAlgebra/DualQuasiBialgebra.ComoduleQuasialgebra.twist"
-     },
-     {
       "name": "DualQuasiBialgebra.exists_twist",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_twist"
+     },
+     {
+      "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleAlgebra/DualQuasiBialgebra.ComoduleQuasialgebra.twist"
      }
     ]
    },
@@ -1882,14 +1882,14 @@
     "block": "cor-sec-001-02",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.mul_assoc_of_homogeneous",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Basic/TwistedGroupAlgebra.mul_assoc_of_homogeneous"
-     },
-     {
       "name": "TwistedGroupAlgebra.isGradedQuasialgebra",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/TwistedGroupAlgebra.isGradedQuasialgebra"
+     },
+     {
+      "name": "TwistedGroupAlgebra.mul_assoc_of_homogeneous",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Basic/TwistedGroupAlgebra.mul_assoc_of_homogeneous"
      }
     ]
    },
@@ -2072,14 +2072,14 @@
     "block": "prop-sec-003-02",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.twistedDoubleEquiv",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra/TwistedGroupAlgebra.twistedDoubleEquiv"
-     },
-     {
       "name": "TwistedGroupAlgebra.exists_cayleyDickson_equiv",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/TwistedGroupAlgebra.exists_cayleyDickson_equiv"
+     },
+     {
+      "name": "TwistedGroupAlgebra.twistedDoubleEquiv",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra/TwistedGroupAlgebra.twistedDoubleEquiv"
      }
     ]
    },
@@ -2122,11 +2122,6 @@
     "block": "prop-sec-003-05",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion"
-     },
-     {
       "name": "UnitCochain.onionExp_one",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Onions/UnitCochain.onionExp_one"
@@ -2150,6 +2145,11 @@
       "name": "TwistedGroupAlgebra.onionEquiv",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Onions/TwistedGroupAlgebra.onionEquiv"
+     },
+     {
+      "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion"
      }
     ]
    },
@@ -2403,6 +2403,11 @@
     "block": "prop-sec-008-01",
     "lean": [
      {
+      "name": "CategoryTheory.ExactPairing.exists_endAlgebra",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/CategoryTheory.ExactPairing.exists_endAlgebra"
+     },
+     {
       "name": "CategoryTheory.ExactPairing.endMonObj",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.InternalEnd/CategoryTheory.ExactPairing.endMonObj"
@@ -2411,11 +2416,6 @@
       "name": "CategoryTheory.ExactPairing.actEquivRep",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.InternalEnd/CategoryTheory.ExactPairing.actEquivRep"
-     },
-     {
-      "name": "CategoryTheory.ExactPairing.exists_endAlgebra",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/CategoryTheory.ExactPairing.exists_endAlgebra"
      }
     ]
    },
