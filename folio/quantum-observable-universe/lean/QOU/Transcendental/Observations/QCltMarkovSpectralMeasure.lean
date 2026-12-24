@@ -98,8 +98,12 @@ theorem level_one_law_iff (hδ : δ ≠ 0) :
     (ann_one (ε := ε) hδ) (tau_one T 1)
   simp only [mom] at h ⊢
   rw [h]
-  have e1 := wS_one_top T hδ
-  have e2 := wS_one_bot T hδ
+  have e1 : specWeight (T.τ 1) (S (δ := δ) ε 1) (specOne δ ε) (δ - ε) = ε / δ := by
+    rw [specWeight, ← QOU.Core.LagrangeSpectralWeight.idem_eq_basis, wS_one_top T hδ.isUnit,
+      Ring.inverse_eq_inv', div_eq_mul_inv]
+  have e2 : specWeight (T.τ 1) (S (δ := δ) ε 1) (specOne δ ε) (-ε) = 1 - ε / δ := by
+    rw [specWeight, ← QOU.Core.LagrangeSpectralWeight.idem_eq_basis, wS_one_bot T hδ.isUnit,
+      Ring.inverse_eq_inv', div_eq_mul_inv]
   constructor
   · intro hp
     have a := hp (δ - ε) (by simp [specOne])
