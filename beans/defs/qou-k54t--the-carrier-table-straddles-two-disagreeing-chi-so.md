@@ -1,13 +1,13 @@
 ---
 # qou-k54t
 title: The carrier table straddles TWO disagreeing chi sources — A<=4 reads a rust chain whose witness records 8ms for a 15-minute computation
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T11:14:56Z
-updated_at: 2026-12-24T07:33:22Z
+updated_at: 2026-12-24T07:48:16Z
 parent: qou-5vkl
 ---
 
@@ -590,3 +590,8 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 
 ## 2026-12-24 07:40Z claimed
 Claimed by 'Prove the photon–electron spectral duality' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.
+
+
+
+## 2026-12-24 07:45Z claim released
+Released to the first-principles chain ('Derive the energies from first principles'). Owner, 07:39Z: "Rather this all should be derived. You are not starting from first principles." Resolve this inside that chain, not as a separate fix.

@@ -8,7 +8,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-24T07:47:22Z
+updated_at: 2026-12-24T07:48:17Z
 parent: qou-5vkl
 ---
 
@@ -69,3 +69,8 @@ Stage E compiles in Lean with no cited steps. In a cusped hyperbolic 3-manifold,
 
 ## 2026-12-24 07:41Z
 Stage D (classification of annuli) and S-equivalence of the Seifert matrices of all surfaces of a link are claimed by 'Prove volume additivity over blocks'. The smearing thread keeps stage E (waiting on 18565).
+
+
+
+## 2026-12-24 07:46Z
+The stage D claim by 'Prove volume additivity over blocks' is withdrawn before it started: places are kept free for the first-principles chain. Stage D is open.

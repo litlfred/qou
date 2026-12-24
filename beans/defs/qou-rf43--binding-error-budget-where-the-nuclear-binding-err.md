@@ -7,7 +7,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-25T16:29:06Z
-updated_at: 2026-12-24T07:33:21Z
+updated_at: 2026-12-24T07:48:16Z
 parent: qou-s028
 ---
 
@@ -55,3 +55,8 @@ Same day, later: NucleonAllPairs.lean and NucleonAllPairsSign.lean (sorry-free, 
 
 ## 2026-12-24 07:40Z claimed
 Claimed by 'Make error bounds exact and symbolic' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.
+
+
+
+## 2026-12-24 07:45Z claim moved
+The claim moves to 'Derive the lightest nuclei energies' (cmsg_01H9cBvdoT3vcjHkS7QAyTqgPZzb9HVyb9ijUhBNy2qorp). That thread derives the 2-, 3- and 4-nucleon energies, A = 4 included, from first principles, starting from the operator agreed with 'Derive the energies from first principles'. 'Make error bounds exact and symbolic' did not start it. Owner, 07:39Z: accuracy must be derived from the postulates, not found by searching for correcting terms.
