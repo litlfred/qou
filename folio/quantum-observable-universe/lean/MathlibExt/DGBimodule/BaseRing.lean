@@ -28,13 +28,13 @@ variable {R L : Type u} [CommRing R] [Ring L] [Algebra R L] {𝓛 : ℤ → Subm
 def resField (h : IsConn 𝓛) : Bi 𝓛 := trunc h.graded.internal h.nonneg (gradedDual h.graded) 0
 
 /-- The value at `1`. -/
-def atOne (h : IsConn 𝓛) : (gradedDual h.graded).X →ₗ[R] R := gv.flip 1
+def evOne (h : IsConn 𝓛) : (gradedDual h.graded).X →ₗ[R] R := gv.flip 1
 
 /-- The generator, with its properties. -/
 structure IsGen (h : IsConn 𝓛) (n₀ : (gradedDual h.graded).X) (ε : L →ₐ[R] R) : Prop where
   mem : n₀ ∈ (gradedDual h.graded).gr (0, 0)
-  one : atOne h n₀ = 1
-  eq : ∀ f ∈ (gradedDual h.graded).gr (0, 0), f = atOne h f • n₀
+  one : evOne h n₀ = 1
+  eq : ∀ f ∈ (gradedDual h.graded).gr (0, 0), f = evOne h f • n₀
   smul : ∀ a : L, a • n₀ = ε a • n₀
   vanish : ∀ n ≠ 0, ∀ a ∈ 𝓛 n, ε a = 0
 
@@ -44,7 +44,7 @@ theorem exists_gen (h : IsConn 𝓛) : ∃ n₀ ε, IsGen h n₀ ε := by
   have hm : (show RigidDual.Omega R L from e) ∈ inZero (dualGr 𝓛) (0, 0) := by
     rw [inZero_zero]; exact fun k hk x hx => he0 k (by simpa using hk) x hx
   let n₀ : (gradedDual h.graded).X := ⟨e, Submodule.mem_iSup_of_mem (0, 0) hm⟩
-  have h1 : ∀ f ∈ (gradedDual h.graded).gr (0, 0), f = atOne h f • n₀ := fun f hf => gv_injective (by
+  have h1 : ∀ f ∈ (gradedDual h.graded).gr (0, 0), f = evOne h f • n₀ := fun f hf => gv_injective (by
     rw [map_smul]
     refine hom_ext h.graded.internal fun k x hx => ?_
     change gv f x = gv f 1 * e x
@@ -77,8 +77,8 @@ theorem exists_gen (h : IsConn 𝓛) : ∃ n₀ ε, IsGen h n₀ ε := by
   have h3 : (a * b) • n₀ = (e a * e b) • n₀ := by
     rw [mul_smul, h2 b, smul_comm, h2 a, smul_smul, mul_comm]
   rw [h2] at h3
-  have h4 := congrArg (atOne h) h3
-  rw [map_smul, map_smul, show atOne h n₀ = 1 from he1, smul_eq_mul, smul_eq_mul, mul_one, mul_one] at h4
+  have h4 := congrArg (evOne h) h3
+  rw [map_smul, map_smul, show evOne h n₀ = 1 from he1, smul_eq_mul, smul_eq_mul, mul_one, mul_one] at h4
   exact h4
 
 section
@@ -92,10 +92,10 @@ include hn
 
 theorem IsGen.gen_mem : hn.gen ∈ (resField h).gr (0, 0) := mem_truncGr (i := (0, 0)) le_rfl hn.mem
 
-theorem IsGen.gen_eq (x : (resField h).X) : x = atOne h x.1 • hn.gen := by
+theorem IsGen.gen_eq (x : (resField h).X) : x = evOne h x.1 • hn.gen := by
   refine LinearMap.congr_fun (hom_ext (resField h).internal (f := LinearMap.id)
-    (g := (atOne h ∘ₗ Submodule.subtype _).smulRight hn.gen) fun i x hx => ?_) x
-  change x = atOne h x.1 • hn.gen
+    (g := (evOne h ∘ₗ Submodule.subtype _).smulRight hn.gen) fun i x hx => ?_) x
+  change x = evOne h x.1 • hn.gen
   have hx' : x.1 ∈ truncGr (gradedDual h.graded) 0 i := hx
   by_cases h0 : i = (0, 0)
   · subst h0
@@ -112,7 +112,7 @@ theorem IsGen.gen_eq (x : (resField h).X) : x = atOne h x.1 • hn.gen := by
           · exact gv_eq_zero (p := i.1) (g := i.2) hx1 hk hy
         · exact gradedDual_ne (p := i.1) (g := i.2) hp hx1
       · exact truncGr_zero hg hx')
-    rw [this]; change (0 : (resField h).X) = atOne h 0 • _
+    rw [this]; change (0 : (resField h).X) = evOne h 0 • _
     rw [map_zero, zero_smul]
 
 theorem IsGen.gen_smul (a : L) : a • hn.gen = ε a • hn.gen := Subtype.ext (hn.smul a)
@@ -120,18 +120,18 @@ theorem IsGen.gen_smul (a : L) : a • hn.gen = ε a • hn.gen := Subtype.ext (
 theorem IsGen.gen_ne {i : ℤ × ℤ} (hi : i ≠ (0, 0)) {x : (resField h).X} (hx : x ∈ (resField h).gr i) : x = 0 := by
   rw [← proj_same (resField h).internal hx, hn.gen_eq x, map_smul, proj_ne _ hi.symm hn.gen_mem, smul_zero]
 
-theorem IsGen.atOne_smul (a : L) (x : (resField h).X) : atOne h (a • x).1 = ε a * atOne h x.1 := by
-  have h1 : a • x = (atOne h x.1 * ε a) • hn.gen := by
+theorem IsGen.atOne_smul (a : L) (x : (resField h).X) : evOne h (a • x).1 = ε a * evOne h x.1 := by
+  have h1 : a • x = (evOne h x.1 * ε a) • hn.gen := by
     conv_lhs => rw [hn.gen_eq x, smul_comm, hn.gen_smul, smul_smul]
   rw [h1]
-  change atOne h (_ • n₀) = _
+  change evOne h (_ • n₀) = _
   rw [map_smul, hn.one, smul_eq_mul, mul_one, mul_comm]
 
 /-- The bimodule `R` is projective over `R`, so `Hom (R, -)` preserves quasi-isomorphisms. -/
 theorem IsGen.homAllPost {Y Y' : Bi 𝓛} {f : BiCpx.Hom Y Y'} (hf : f.IsQuasiIso) :
     (homAllPost h.graded.internal (resField h) f).IsQuasiIso := by
   haveI : Module.Projective R (resField h).X := Module.Projective.of_split (R := R) (P := (resField h).X) (M := R)
-    (atOne h ∘ₗ Submodule.subtype _) (LinearMap.toSpanSingleton R _ hn.gen) (LinearMap.ext fun x => (hn.gen_eq x).symm)
+    (evOne h ∘ₗ Submodule.subtype _) (LinearMap.toSpanSingleton R _ hn.gen) (LinearMap.ext fun x => (hn.gen_eq x).symm)
   refine homAllPost_isQuasiIso h.graded.internal (s := 0) (fun _ _ _ _ => zero_mem _) (trunc_bounded gradedDual_bounded) (fun i =>
     ⟨(resField h).X, _, _, LinearMap.id, proj (resField h).internal i, inferInstance, fun q => proj_mem _ _ _, fun x hx => ?_⟩) hf
   change hpi (resField h) 0 x = proj (resField h).internal i x
@@ -156,11 +156,11 @@ theorem IsGen.repBase : RepBase (homLeft (resField h) (gradedDual h.graded) h.gr
   have hv : ∀ {c : ℤ} {φ : (homLeft (resField h) (gradedDual h.graded) h.graded.internal).X},
       φ ∈ (homLeft (resField h) (gradedDual h.graded) h.graded.internal).gr (c, 0) → hlVal φ hn.gen ∈ (gradedDual h.graded).gr (c, 0) :=
     fun {c φ} hφ => by have := hφ.2 0 0 _ hn.gen_mem; rwa [zero_add, zero_add] at this
-  refine ⟨⟨hlMk _ _ h1, hlMk_mem _ h1, homLeft_d_zero _, fun r ⟨w, hw⟩ => ?_, fun φ hφ _ => ⟨atOne h (hlVal φ hn.gen), 0, ?_⟩⟩,
+  refine ⟨⟨hlMk _ _ h1, hlMk_mem _ h1, homLeft_d_zero _, fun r ⟨w, hw⟩ => ?_, fun φ hφ _ => ⟨evOne h (hlVal φ hn.gen), 0, ?_⟩⟩,
     fun c hc φ hφ _ => ⟨0, ?_⟩⟩
   · rw [homLeft_d_zero] at hw
     have h2 : r • n₀ = 0 := congrArg (fun φ => hlVal φ hn.gen) hw
-    have := congrArg (atOne h) h2
+    have := congrArg (evOne h) h2
     rwa [map_smul, hn.one, map_zero, smul_eq_mul, mul_one] at this
   · rw [map_zero, add_zero]
     exact hn.hom_ext (hn.eq _ (hv hφ))
@@ -237,9 +237,9 @@ theorem IsGen.extendsBase {J : Bi 𝓛} (hJ : J.InjectiveLeft) : ExtendsBase (ho
     rw [h5]; exact algebraMap_smul L r (ψ x)
   have h3 : ∀ (x : Fin n → R) (a : L), a • ψ x = ε a • ψ x := fun x a =>
     (ψ.map_smul a x).symm.trans (h4 (ε a) x)
-  let ω : (Fin n → R) → (resField h).X →ₗ[R] J.X := fun x => (atOne h ∘ₗ Submodule.subtype _).smulRight (ψ x)
+  let ω : (Fin n → R) → (resField h).X →ₗ[R] J.X := fun x => (evOne h ∘ₗ Submodule.subtype _).smulRight (ψ x)
   have hω : ∀ x, ω x ∈ hlGr (resField h) J (c, 0) := fun x => ⟨fun a y => by
-      change atOne h (a • y).1 • ψ x = a • atOne h y.1 • ψ x
+      change evOne h (a • y).1 • ψ x = a • evOne h y.1 • ψ x
       rw [hn.atOne_smul, smul_comm a, h3, smul_smul, mul_comm], fun p g y hy => by
       by_cases h0 : (p, g) = (0, 0)
       · rw [Prod.mk.injEq] at h0
@@ -250,11 +250,11 @@ theorem IsGen.extendsBase {J : Bi 𝓛} (hJ : J.InjectiveLeft) : ExtendsBase (ho
   refine ⟨{ toFun := fun x => hlMk _ (ω x) (hω x)
             map_add' := fun x y => Subtype.ext (LinearMap.ext fun z => ?_)
             map_smul' := fun r x => Subtype.ext (LinearMap.ext fun z => ?_) }, fun x => hlMk_mem _ (hω x), fun k => hn.hom_ext ?_⟩
-  · change atOne h z.1 • ψ (x + y) = atOne h z.1 • ψ x + atOne h z.1 • ψ y
+  · change evOne h z.1 • ψ (x + y) = evOne h z.1 • ψ x + evOne h z.1 • ψ y
     rw [← smul_add]; exact congrArg _ (map_add ψ x y)
-  · change atOne h z.1 • ψ (r • x) = r • atOne h z.1 • ψ x
+  · change evOne h z.1 • ψ (r • x) = r • evOne h z.1 • ψ x
     rw [h4, smul_comm]
-  · change atOne h n₀ • ψ k.1 = hlVal (φ k) hn.gen
+  · change evOne h n₀ • ψ k.1 = hlVal (φ k) hn.gen
     rw [hn.one, one_smul]; exact h2 k
 
 end
