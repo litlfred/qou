@@ -47,3 +47,5 @@ Two points, neither changes the Lean statement:
 2. Theorem 1.4 also says that the cocycles of U and V are equal. For |q| > 1 this statement does not mention V, so that half stays open and should be named where the theorem is called complete. The resonant tau are left out, as already recorded in `IsModularOffResonant`.
 
 Signed: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
+
+**Correction by the second reader, 2026-12-24.** My reading above missed one point. The clause of `modular_both` for Im tau > 0 is stated on `BothLoci`, which asks the V series to converge too. For r >= 2 and real alpha, beta no point satisfies that, so for those parameters the clause is empty. It should ask `ULocus` at both points only. The clause for Im tau < 0 is not affected. Details in bean qou-gwvl.

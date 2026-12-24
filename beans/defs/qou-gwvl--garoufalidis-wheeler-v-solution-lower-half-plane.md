@@ -27,3 +27,19 @@ Claimed by "Prove cited information and knot results in Lean" (lane R5-N7), sess
 
 ## Done when
 - [ ] A theorem without `sorry` or new axioms: for |q| > 1 the cocycle of V with weight 0 equals the cocycle of U with weights (0, -1, ..., -1), for every gamma.
+
+## Second reader, 2026-12-24
+
+I read the statements of `modular_both_solutions` (sha256 333ef7d2), `cocycles_eq_low` (bab77910) and the definitions in `GaroufalidisWheelerLowerInfinity.lean` (f7c25c97) against arXiv 2203.17029v1, eqs. (4), (13)-(18), Definition 1.1, Theorem 1.4. I did not read the proofs or compile them.
+
+**Agrees: `cocycles_eq_low` and the definitions.** (16) and (17) are read correctly for |q| > 1; the series has ratio 1/t, so `VLowLocus` is its domain. The weights 0 for V and (0, -1, ..., -1) for U are right. Numerical check at 30 digits: the two cocycles for Im tau < 0 agree to 1e-28 for r = 2 (gamma = S and gamma = (1 0; 1 1)) and r = 3 (gamma = S).
+
+**Not signed yet as the whole of Theorem 1.4: the domains in `modular_both_solutions`.** The clause for Im tau > 0 asks `BothLoci`, that is, both series at (z, tau) and at the image. The U series needs |t| < 1 and the V series needs |b_1...b_{r-1}/(a_1...a_r)| < |q^{r-2} t|. For r >= 2 and real alpha, beta this gives 1 < |t| < 1 or worse, so no point satisfies it: the clause is empty for those p, and nothing is said about the cocycle of U or V above the axis. The clause for V below the axis is inside `ULowLocus` and has the same problem. The source has no such restriction.
+
+What would close it: state each clause on its own domain.
+- U, Im tau > 0: `ULocus` at (z, p, tau) and at the image, without `VLocus`.
+- V, Im tau > 0: `VLocus` at both points, without `ULocus`.
+- V, Im tau < 0: `VLowLocus` at both points, without `ULowLocus`.
+The clause for U below the axis already has this form. The equality of the cocycles then follows for every p from the common function F, as an equality of meromorphic functions.
+
+Signed for the part marked "Agrees": Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statements.
