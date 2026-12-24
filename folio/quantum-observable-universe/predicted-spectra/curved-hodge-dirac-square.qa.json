@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b56894f78c2f",
+          "ts": "48c39f459107",
+          "lean": "c70cf21e00f7",
+          "lean_statement": "79bc825fb5fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:46:51.596Z",
+        "reviewed_sha": "219885717d84372a9dd846b04ab0b4c8db7db045",
+        "notes": "Item 1 is oddDirac_hodge_sq_curved; item 2 is curvature_of_sq / cocurvature_of_sq; item 3 is sq_diagonal_iff_flat (MathlibExt/CategoryTheory/OddDiracCurvature.lean, lean-verify exit 0, sorry-free, no hypotheses beyond a preadditive category and two bicones). Translated diagrammatic to applicative order block by block: d0>>delta0 = delta0 d0 on X0, delta1>>d1 = d1 delta1 on X2, b.fst>>(d0>>d1)>>b.inr = i_X2 F p_X0, odd part delta0>>d0 + d1>>delta1 = d0 delta0 + delta1 d1; x+ and x- match hodgePlus/hodgeMinus. The proof explains the four-term expansion, why the cross terms vanished only under flatness, and how biproduct relations isolate F. Non-vacuous. The closing Weitzenbock-Lichnerowicz c(F) sentence is a reading, not a claim of the Lean; acceptable as phrased."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T13:46:51.596Z"
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e12ced1c2b56",
+          "ts": "6ca2bd97b453",
+          "lean": "fae6779ea6be",
+          "lean_statement": "8b55c5b048df"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:58:56.979Z",
+        "reviewed_sha": "e50b56076196a569251764a347c141d08614368c",
+        "evidence": "dilat_eq (Λ = grade q²), grade_mono (q^{2k} on v^a u^b) and casimir_sq (casimir² = q²•dilat + qi²•grade qi² + 2, q*qi = 1) match the displayed claims, and the narrative's algebra checks by hand; but the closing sentence 'the first-order calculus fixes the q-Laplacian up to sign through Λ' is not in the Lean and is false as stated: Δ² = T does not determine Δ up to a global sign (signs can vary per degree, any involution on a degree-k eigenspace gives another root, and zero divisors in R break it further). Drop or weaken that sentence to 'determines Δ_q²'."
+      },
+      {
+        "field_hash": {
+          "md": "0dec20abd0e2",
+          "ts": "6ca2bd97b453",
+          "lean": "d3ff9f6aa67a",
+          "lean_statement": "8b55c5b048df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:00:46.415Z",
+        "reviewed_sha": "e50b56076196a569251764a347c141d08614368c",
+        "evidence": "Each claim matches the Lean: dilat_eq (Lambda = grade(q^2)), grade_mono (q^{2k} on v^a u^b), casimir_sq (Delta_q^2 = q^2 Lambda + qi^2 grade(qi^2) + 2); hand-checked theta(uf)=uf+q^2 u theta f, theta(vf)=vf+q^2 v theta f and (q^{k+1}+q^{-k-1})^2 = q^{2k+2}+q^{-2k-2}+2, and the narrative follows the Lean's left induction then monomial span induction. The final 'determines Delta_q^2 through Lambda' sentence is only a gloss of the displayed identity; nit: Lambda^{-1} being the inverse is notation, not proved in the Lean."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e12ced1c2b56",
+          "ts": "6ca2bd97b453",
+          "lean": "fae6779ea6be",
+          "lean_statement": "8b55c5b048df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:59:00.955Z",
+        "reviewed_sha": "e50b56076196a569251764a347c141d08614368c",
+        "evidence": "dilat_eq is a real left induction comparing the derivative-defined Λ with the algebra map grade q² (using uv = q vu), and casimir_sq combines it with casimir_monomial and monomial_span plus a linear_combination using (q*qi)^{k+1} = 1; nothing holds by definition, no sorry, only hypothesis q*qi = 1."
+      },
+      {
+        "field_hash": {
+          "md": "0dec20abd0e2",
+          "ts": "6ca2bd97b453",
+          "lean": "d3ff9f6aa67a",
+          "lean_statement": "8b55c5b048df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:00:50.614Z",
+        "reviewed_sha": "e50b56076196a569251764a347c141d08614368c",
+        "evidence": "casimir_sq is proved on the real planeRep casimir via casimir_monomial, dilat_eq (a genuine induction over the constructed WZ derivatives) and grade_mono, closed by linear_combination with (q*qi)^{k+1} = 1; no sorry, nothing vacuous."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T21:00:50.614Z"
+}

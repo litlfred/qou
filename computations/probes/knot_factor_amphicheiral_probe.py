@@ -99,13 +99,18 @@ def main() -> int:
     sign_check_alt = sp.simplify(chi_alt_beta_mirror + chi_alt_beta)
 
     # Hoefsmit eigenvalue ratio h on the alternating block
+    import mpmath as _mp
     chi_alt_id = sp.Integer(1)  # χ_{(1^n)}(identity) = 1 for 1-dim rep
     h_symbolic = sp.simplify(chi_alt_beta / chi_alt_id)
-    h_at_q0 = float(sp.N(h_symbolic.subs(q, q_0), 30))
+    with _mp.workdps(max(50, _mp.mp.dps)):
+        h_at_q0 = _mp.mpf(str(sp.N(h_symbolic.subs(q, q_0), 30)))
 
-    # Knot factor a = 1 − h²
-    a_symbolic = sp.simplify(1 - h_symbolic**2)
-    a_at_q0 = float(sp.N(a_symbolic.subs(q, q_0), 30))
+        # Knot factor a = 1 − h²
+        a_symbolic = sp.simplify(1 - h_symbolic**2)
+        a_at_q0 = _mp.mpf(str(sp.N(a_symbolic.subs(q, q_0), 30)))
+        chi_alt_beta_val = _mp.mpf(str(sp.N(chi_alt_beta.subs(q, q_0), 30)))
+        chi_alt_beta_mirror_val = _mp.mpf(str(sp.N(chi_alt_beta_mirror.subs(q, q_0), 30)))
+        sign_check_non_alt_abs = _mp.mpf(str(sp.N(sp.Abs(sign_check_non_alt), 30)))
 
     # Identity check: original full formula equals 1 − h² when
     # everything reduces to alt-block-only contribution.  Since
@@ -136,12 +141,12 @@ def main() -> int:
         .add_parameter("chi_alt_beta_symbolic", str(chi_alt_beta))
         .add_parameter("chi_alt_beta_mirror_symbolic", str(chi_alt_beta_mirror))
         .add_parameter("h_symbolic", str(h_symbolic))
-        .add_parameter("h_at_q0", h_at_q0)
-        .add_parameter("a_eq_1_minus_h_sq_at_q0", a_at_q0)
+        .add_parameter("h_at_q0", _mp.nstr(h_at_q0, 20))
+        .add_parameter("a_eq_1_minus_h_sq_at_q0", _mp.nstr(a_at_q0, 20))
         .add_assertion(
             name="amphicheirality_non_alt_block_invariant",
-            computed=float(sp.N(sp.Abs(sign_check_non_alt))),
-            expected=0.0, tolerance=1e-30,
+            computed=_mp.nstr(sign_check_non_alt_abs, 20),
+            expected="0", tolerance="1e-30",
             unit="|χ_(3)(β*) − χ_(3)(β)|",
             source=(
                 "Amphicheirality: non-alternating blocks have "
@@ -158,11 +163,11 @@ def main() -> int:
         # for the resolution-options discussion.
         .add_assertion(
             name="alt_block_chi_values_finite",
-            computed=1.0 if (
-                abs(float(sp.N(chi_alt_beta.subs(q, q_0), 30))) > 0
-                and abs(float(sp.N(chi_alt_beta_mirror.subs(q, q_0), 30))) > 0
-            ) else 0.0,
-            expected=1.0, tolerance=0.0,
+            computed=1 if (
+                abs(chi_alt_beta_val) > 0
+                and abs(chi_alt_beta_mirror_val) > 0
+            ) else 0,
+            expected=1, tolerance=0,
             unit="boolean (1 = both characters nonzero — corollary's "
                  "sign-flip property is recorded as DIAGNOSTIC; see "
                  "author queue for figure-eight specifics)",
@@ -177,15 +182,15 @@ def main() -> int:
         )
         .add_assertion(
             name="h_real_at_q_0",
-            computed=1.0 if abs(h_at_q0) < 100.0 else 0.0,
-            expected=1.0, tolerance=0.0,
+            computed=1 if abs(h_at_q0) < 100 else 0,
+            expected=1, tolerance=0,
             unit="boolean (1 = h finite real)",
             source="h = χ_{(1^n)}(β)/χ_{(1^n)}(1) must be finite real.",
         )
         .add_assertion(
             name="a_eq_1_minus_h_sq_finite_at_q_0",
-            computed=1.0 if abs(a_at_q0) < 1000.0 else 0.0,
-            expected=1.0, tolerance=0.0,
+            computed=1 if abs(a_at_q0) < 1000 else 0,
+            expected=1, tolerance=0,
             unit="boolean (1 = a finite at q_0)",
             source="Knot factor a = 1 − h² evaluated at q_0.",
         )

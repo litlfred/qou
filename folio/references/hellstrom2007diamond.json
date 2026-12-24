@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hellstrom2007diamond",
+  "type": "article",
+  "title": "A Generic Framework for Diamond Lemmas",
+  "author": [
+    {
+      "family": "Hellström",
+      "given": "Lars"
+    }
+  ],
+  "container-title": "arXiv preprint",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0712.1142",
+  "note": "arXiv:0712.1142 (v1 2007-12-07): title, author and date checked against the arXiv API on 2026-12-23. A diamond lemma for topological modules, with a filtration by submodules in place of termination; it treats formal power series problems, and its normal forms can be infinite sums. Full text not ingested into library/."
+}

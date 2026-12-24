@@ -103,7 +103,7 @@
     "q0_pin": "proton",
     "dps": 40,
     "m_e_MeV": "0.51099895069",
-    "E0_MeV": "4.227483355629030624",
+    "E0_MeV": "4.2274833556290305503",
     "b_pp": "0.6126880371464652516",
     "b_pn": "0.50822978937673896258",
     "b_nn": "0.40362773835082593616",
@@ -239,8 +239,13 @@
     "flavour_tilt": "0.00034392770175677400214"
   },
   "provenance": {
-    "headSha": "eacf7ca73101030f04c9f788e9f705839bef23c3",
+    "headSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b",
     "producer": "computations/qbeta/qbeta_bond_cut_symmetry_shape_probe.py",
-    "elapsed_s": 0.006
-  }
+    "elapsed_s": 0.029
+  },
+  "engine": "python",
+  "computedAt": "2026-12-23T06:47:46.798404+00:00",
+  "scriptFile": "qbeta_bond_cut_symmetry_shape_probe.py",
+  "scriptHash": "9c964e414144",
+  "commitSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b"
 }

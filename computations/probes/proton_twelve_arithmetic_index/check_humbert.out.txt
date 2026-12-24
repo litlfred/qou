@@ -1,0 +1,5 @@
+Vol(O3)            = sqrt(3)*L/8   (L = L(2, chi_-3))
+Vol(4_1)/Vol(O3) = 12
+v3/Vol(O3) = 6
+Vol(M_V)/Vol(O3) = 24
+Vol(M_V^3)/Vol(O3) = 72

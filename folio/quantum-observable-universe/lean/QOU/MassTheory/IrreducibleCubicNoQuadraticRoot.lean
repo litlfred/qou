@@ -1,4 +1,5 @@
 import Mathlib.FieldTheory.Minpoly.Field
+import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 import Mathlib.Tactic
 
 /-!
@@ -48,7 +49,9 @@ which also verifies directly that the local cubic has no root in `K[t]` at any d
 `ℚ[c₀,c₁,c₂,z_c]` modulo the branch sextic for degree `≤ 2`. What this file carries is
 the general obstruction, which is the part that was missing and is reusable.
 
-Ground field is a generic `[Field F]`; no characteristic assumption and nothing
+The last section states the same over an integrally closed domain `R`, for a monic cubic.
+It fails over a general domain: for `R = k[t², t³]` the cubic `X³ − t³` is irreducible, and its
+root `t ∈ k[t]` is also a root of `t²X − t³`. No characteristic assumption and nothing
 archimedean (§7c).
 -/
 
@@ -102,5 +105,34 @@ theorem degree_minpoly_eq_three_of_irreducible_cubic {p : F[X]} (hp : Irreducibl
     (hp3 : p.degree = 3) {a : L} (ha : aeval a p = 0) :
     (minpoly F a).degree = 3 := by
   rw [degree_minpoly_eq_of_irreducible hp ha, hp3]
+
+/-! ### Over an integrally closed domain -/
+
+section IntegrallyClosed
+
+variable {R S : Type*} [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
+  [CommRing S] [IsDomain S] [Algebra R S] [NoZeroSMulDivisors R S]
+
+/-- The minimal polynomial of a root of a monic irreducible `p` has the degree of `p`. -/
+theorem degree_minpoly_eq_of_monic_irreducible {p : R[X]} (hp : Irreducible p) (hm : p.Monic)
+    {a : S} (ha : aeval a p = 0) : (minpoly R a).degree = p.degree := by
+  have hint : IsIntegral R a := ⟨p, hm, by simpa [aeval_def] using ha⟩
+  obtain ⟨c, hc⟩ := minpoly.isIntegrallyClosed_dvd hint ha
+  have hu : IsUnit c := (hp.isUnit_or_isUnit hc).resolve_left (minpoly.not_isUnit R a)
+  rw [hc, degree_mul, degree_eq_zero_of_isUnit hu, add_zero]
+
+/-- **A monic irreducible cubic over an integrally closed domain has no root of degree at most
+two.** -/
+theorem no_root_of_monic_irreducible_cubic {p : R[X]} (hp : Irreducible p) (hm : p.Monic)
+    (hp3 : p.degree = 3) {a : S} {g : R[X]} (hg0 : g ≠ 0) (hg2 : g.degree ≤ 2)
+    (hga : aeval a g = 0) : aeval a p ≠ 0 := by
+  intro ha
+  have hint : IsIntegral R a := ⟨p, hm, by simpa [aeval_def] using ha⟩
+  have h3 := degree_minpoly_eq_of_monic_irreducible hp hm ha
+  have hle := (minpoly.IsIntegrallyClosed.degree_le_of_ne_zero hint hg0 hga).trans hg2
+  rw [h3, hp3] at hle
+  norm_num at hle
+
+end IntegrallyClosed
 
 end QOU.Mass.IrreducibleCubicNoQuadraticRoot

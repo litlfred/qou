@@ -5,13 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/sec-categorical-lagrangian-intro",
+  "@id": "papers/quantum-observable-universe/blocks/prose-categorical-lagrangian-intro",
   "@type": [
     "folio-assistant-core:Prose",
     "doco:Section"
   ],
-  "label": "sec:categorical-lagrangian-intro",
+  "label": "prose:categorical-lagrangian-intro",
   "kind": "prose",
+  "title": "Uniqueness of the Lagrangian",
   "text": "categorical-lagrangian-intro.md",
   "provenance": "authored"
 }

@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13",
-  "computedAt": "2026-12-16T01:58:02.653097+00:00",
+  "computedAt": "2026-12-19T12:49:02.326087+00:00",
   "computation": "option-e-deuteron-param-free-residual",
   "description": "Honest parameter-free deuteron \u0394_\u03bb residual for Option E (Kashiwara crystal weight). Evaluates B = m_e\u00b7|\u03a3 y_\u03bb\u00b7\u03c7^\u03bb\u00b7sgn(w\u2080)\u00b7f^\u03bb| at q\u2080 with NO scale menu and NO back-solved C_knot. Documents that Option E captures only 17.1% of the deuteron binding (\u221282.9%), reproducing the 2026-05-29 retraction. NOT a closure candidate \u2014 closure_status is 'does_not_close'.",
   "scriptFile": "option_e_deuteron_param_free_residual.py",
@@ -126,9 +126,9 @@
     "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
     "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
   },
-  "scriptHash": "c7d2d53d2a89",
-  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
-  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptHash": "b082b7f4bc2f",
+  "scriptCommitSha": "417fabe672f2690062aceab7826464b0f9b214c9",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

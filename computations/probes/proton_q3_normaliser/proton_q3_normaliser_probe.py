@@ -65,7 +65,7 @@ for name, N in ARMS.items():
     roots = []
     for a, b in zip(grid, grid[1:]):
         if g(a) * g(b) < 0:
-            roots.append(mp.findroot(g, (a, b), solver="anderson"))
+            roots.append(mp.findroot(g, (a, b), solver="anderson"))  # measured-inverse: CODATA m_p/m_e
     row = {"arm": name, "roots_in_(1,2)": [mp.nstr(r, 25) for r in roots]}
     if roots:
         r = min(roots, key=lambda x: abs(x - q_prod))

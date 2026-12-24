@@ -28,7 +28,7 @@ characteristic `p` (`dist_presentation`).
 
 namespace Leitner2005.Thesis.DistPresentationFull
 
-open QOU.FormalGroups Leitner2005.Thesis.DistFiltration Leitner2005.Thesis.DistMultBasis
+open FormalGroups Leitner2005.Thesis.DistFiltration Leitner2005.Thesis.DistMultBasis
   Leitner2005.DistPresentation UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond
   QOU.GrobnerShirshov QOU.GrobnerShirshov.BlockSplay
 
@@ -554,7 +554,9 @@ lemma nfBasis_apply
 characteristic `p`. Then `Dist(G)` is presented by the generators `η_{i,r} = δ_{p^r e_i}` and the
 relations `η^p = F(η)`, `η ζ − ζ η = π̃(η, ζ)` (`η > ζ`); these relations form a Gröbner–Shirshov
 basis for the weighted lexicographic order, and the `p`-restricted ordered words form a basis of
-the presented algebra. -/
+the presented algebra.
+
+Cited result: leitner2005-thesis#proposition:5.2.2 -/
 theorem dist_presentation [DecidableEq R] :
     NormalFormBasis (presData G p).ord (presData G p).sys ∧
       IsGrobnerShirshovBasis (ι × ℕ) R (presData G p).ord (presData G p).sys ∧

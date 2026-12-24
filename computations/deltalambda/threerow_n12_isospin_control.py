@@ -1,9 +1,11 @@
 """Minimal n=12 isospin control: which side of q0 does the FIRST crossing fall on?
 No ray, no bisection -- only the sign pattern on (1,q0] and just above, which is
 the only thing the Z=N/Z!=N claim depends on."""
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import sys,math,time
-sys.path[:0]=['/home/user/qou/computations','/home/user/qou/computations/substrate',
-              '/home/user/qou/computations/hecke','/home/user/qou/computations/deltalambda']
+sys.path[:0]=[_os_rr.path.join(_REPO, 'computations'),_os_rr.path.join(_REPO, 'computations/substrate'),
+              _os_rr.path.join(_REPO, 'computations/hecke'),_os_rr.path.join(_REPO, 'computations/deltalambda')]
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -27,8 +29,11 @@ for _p_qp in (_Path_qp(__file__).resolve().parent.parent,
     if str(_p_qp) not in _sys_qp.path:
         _sys_qp.path.insert(0, str(_p_qp))
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from exact_algebraic import real_root_in  # noqa: E402
 Q0 = Q_MP
-USTAR=mp.findroot(lambda u:-u**6-u**4+u**3+u**2+1, mp.mpf('1.13')); QSTAR=USTAR**2
+# Unique real root of u^6 + u^4 - u^3 - u^2 - 1 = 0 in [1, 2], isolated over Q (exact_algebraic, sdx8).
+USTAR = real_root_in([1, 0, 1, -1, -1, 0, -1], 1, 2).approx()
+QSTAR = USTAR ** 2
 def delta(l):
     c=tuple(sum(1 for p in l if p>i) for i in range(l[0]))
     return math.prod((-1)**(p*(p-1)//2) for p in c)*_f_lambda(tuple(l))

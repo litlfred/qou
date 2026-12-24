@@ -4423,46 +4423,46 @@
     "folio/quantum-observable-universe/eightfold-way/nucleon-q-tensor-element.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/fluid-dynamics/p1-spectral-sobolev.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/p1-spectral-sobolev.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-wellposedness.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/fluid-dynamics/qns-shell-tail-collapse-interpretation.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/qns-shell-tail-collapse-interpretation.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-pressure.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/information-theory/braid-rest-energy.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/information-theory/information-causality.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/information-causality.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/information-theory/information-theoretic-time.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/information-theory/q-game-of-life.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/information-theory/quantum-entropy.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-entropy.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/information-theory/quantum-ideal-gas-law.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/information-theory/quantum-temperature.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-temperature.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/introduction/intro-math-highlights.md": {
@@ -4644,79 +4644,79 @@
     "folio/quantum-observable-universe/mass-theory/baxterised-hecke-ybe.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/binding-closure-conditional.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/binding-closure-conditional.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/mass-theory/bond-order-eq-jet-degree-context.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/bond-order-eq-jet-degree-context.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/mass-theory/bring-residue-resolvent-context.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/bring-residue-resolvent-context.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/cell-depth-truncation.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/cell-depth-truncation.md": {
       "field_on_ring_algebra": 2
     },
     "folio/quantum-observable-universe/mass-theory/cellular-depth-filtration.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/confinement-categorical.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-categorical.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/crystal-r-matrix-sub-lemma.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/descended-level-zero-commutative-model.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/descended-level-zero-commutative-model.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/frobenius-self-duality-forces-lp-dual-extraction.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/gen3-meson-phi-hecke-seifert.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/gen3-meson-phi-hecke-seifert.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/h3-frobenius-casimir-markov-trace.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/h3-frobenius-casimir-markov-trace.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/habiro-tail-cyclotomic-iff-n-le-5.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/habiro-tail-cyclotomic-iff-n-le-5.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/hahn-exton-second-order-qdifference.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/hahn-exton-second-order-qdifference.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/mass-theory/hecke-mass-element.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/mass-theory/hecke-monodromy-step-two.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/hecke-monodromy-step-two.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/hoefsmit-V21-cos-symmetrization.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/hoefsmit-V21-cos-symmetrization.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/joint-tower-sdp-confinement.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/joint-tower-sdp-confinement.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/mass-theory/kz-flat-every-n.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/markov-quotient-frobenius-self-duality.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/markov-quotient-frobenius-self-duality.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/muon-n5-connector-and-frechet.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/muon-n5-connector-and-frechet.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/mass-theory/operator-multipole-and-port-completeness.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/operator-multipole-and-port-completeness.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/mass-theory/pn-averaging-uniqueness.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/pn-averaging-uniqueness.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/q-bessel-c-k-recurrence-cfinite.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/q-bessel-c-k-recurrence-cfinite.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/reeb-linking-cwf-normalization.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/reeb-linking-cwf-normalization.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/state-integral-residue-holomorphic-blocks.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/state-integral-residue-holomorphic-blocks.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/mass-theory/terminal-resolution.md": {
@@ -4731,22 +4731,22 @@
     "folio/quantum-observable-universe/mass-theory/transfer-matrix-operator-properties.md": {
       "field_on_ring_algebra": 2
     },
-    "folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/type-b-muon-equipartition-discharge.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/mass-theory/unit-modulus-eigenvalue.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/weak-spectral-completeness-ranks.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/weak-spectral-completeness-ranks.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/weak-spectral-completeness.md": {
+    "folio/quantum-observable-universe/mass-habiro-plancherel/weak-spectral-completeness.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/mass-theory/zeta8-witness-level2-su2.md": {
+    "folio/quantum-observable-universe/mass-archimedean-realisation/zeta8-witness-level2-su2.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/models-of-qous/ale.md": {
@@ -4845,7 +4845,7 @@
     "folio/quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/observations/double-slit-q-phase.md": {
+    "folio/quantum-observable-universe/measurement-observation/double-slit-q-phase.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/observations/outro-observations.md": {
@@ -4857,7 +4857,7 @@
     "folio/quantum-observable-universe/predicted-spectra/force-carrier-spectral-interpretation.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.md": {
+    "folio/quantum-observable-universe/nuclear-interactions/weak-kms-passivity-and-neutron-lifetime.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-network-bridge.md": {
@@ -4869,7 +4869,7 @@
     "folio/quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/qem-cartan-line-projection.md": {
+    "folio/quantum-observable-universe/knots-particles-confinement/qem-cartan-line-projection.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.md": {
@@ -4878,10 +4878,10 @@
     "folio/quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.md": {
       "field_on_ring_algebra": 3
     },
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedral-electrical-stokes-binding-benchmark.md": {
+    "folio/quantum-observable-universe/observations/tetrahedral-electrical-stokes-binding-benchmark.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedral-simplicial-network-saturation.md": {
+    "folio/quantum-observable-universe/nuclear-interactions/tetrahedral-simplicial-network-saturation.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedron-plaquette-hinge-spectral-bridge.md": {
@@ -4890,13 +4890,13 @@
     "folio/quantum-observable-universe/quantum-observable-universes/aether-coend-growth-and-tl-trace.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/quantum-observable-universes/aether-parameter-formal-group.md": {
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/aether-parameter-formal-group.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/quantum-observable-universes/braid-action-tensor.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction.md": {
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/braiding-eigenvalue-extraction.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-remark.md": {
@@ -4912,16 +4912,16 @@
       "field_on_ring_algebra": 1,
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/quantum-observable-universes/categorical-lagrangian-exists.md": {
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian-exists.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-connection-exists.md": {
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-q-connection-exists.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-connection-gauge-inheritance.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-exists.md": {
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-q-ext-deriv-exists.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/quantum-observable-universes/commutative-qou-remark.md": {
@@ -4936,9 +4936,6 @@
     "folio/quantum-observable-universe/quantum-observable-universes/fiber-adjoint-involution.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-atlas-conjecture.md": {
-      "overbundled_qou_axiom": 1
-    },
     "folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-atlas.md": {
       "overbundled_qou_axiom": 1
     },
@@ -4948,7 +4945,7 @@
     "folio/quantum-observable-universe/quantum-observable-universes/hilbert-series-vertex-weight.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/quantum-observable-universes/hyperbolic-coordinate-o.md": {
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/hyperbolic-coordinate-o.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md": {
@@ -4972,7 +4969,7 @@
     "folio/quantum-observable-universe/quantum-observable-universes/q-exp-finite-field-obstruction.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/quantum-observable-universes/q-exponential-exists.md": {
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/q-exponential-exists.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/quantum-observable-universes/q-harmonic-form.md": {
@@ -5053,7 +5050,7 @@
     "folio/quantum-observable-universe/quantum-universes/tannaka-krein-overview.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/stochastic-mechanics/classical-shadow-of-the-substrate.md": {
+    "folio/quantum-observable-universe/mechanics-of-the-aether/classical-shadow-of-the-substrate.md": {
       "field_on_ring_algebra": 1
     }
   }

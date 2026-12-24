@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-quantum-networks-complements-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:quantum-networks-complements-intro",
+  "kind": "prose",
+  "title": "Kron reductions and Huygens $q$-geodesics",
+  "text": "quantum-networks-complements-intro.md",
+  "provenance": "authored"
+}

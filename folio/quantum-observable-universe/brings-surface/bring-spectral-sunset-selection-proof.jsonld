@@ -14,7 +14,11 @@
   "kind": "proof",
   "title": "Proof of the selection rule for the typed spectral sunset",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bring-spectral-sunset-selection"
+    "papers/quantum-observable-universe/blocks/prop-bring-spectral-sunset-selection",
+    "papers/quantum-observable-universe/blocks/prop-bring-reflection-parity"
+  ],
+  "cites": [
+    "references/serre1977"
   ],
   "text": "bring-spectral-sunset-selection-proof.md",
   "provenance": "authored"

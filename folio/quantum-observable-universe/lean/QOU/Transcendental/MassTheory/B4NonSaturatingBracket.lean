@@ -111,42 +111,32 @@ theorem no_endpoint_reproduces_target
 
 /-- **Det-space form.**  For a target determinant `D` strictly between `detG c_hi` and
 `detG c_lo` (with `c_lo < c_hi` physical), the required magnitude is interior to
-`(c_lo, c_hi)` and neither endpoint's determinant equals `D`.  Uses `detG_strictAnti`
-(det is strictly decreasing) to convert the determinant straddle into the `b₄` straddle
-of `required_magnitude_strictly_bracketed`. -/
+`(c_lo, c_hi)` and neither endpoint's determinant equals `D`.  No logarithm enters: the
+magnitude is the closed form `√(u*(D))` of `detG_mStar`, and since `detG` is strictly
+decreasing (`detG_strictAnti`), a magnitude outside `(c_lo, c_hi)` would put `D` outside
+`(detG c_hi, detG c_lo)`. -/
 theorem detGate_no_endpoint_hits
     (D c_lo c_hi : ℝ)
     (hlo_pos : 0 < c_lo) (hlohi : c_lo < c_hi) (hhi_phys : 5 * c_hi ^ 2 < 1)
     (hD_lo : detG c_hi < D) (hD_hi : D < detG c_lo) :
     detG c_lo ≠ D ∧ detG c_hi ≠ D ∧
       ∃ m : ℝ, 0 < m ∧ 5 * m ^ 2 < 1 ∧ detG m = D ∧ c_lo < m ∧ m < c_hi := by
-  have hc_hi_pos : 0 < c_hi := lt_trans hlo_pos hlohi
-  obtain ⟨hdec, hdethi_pos⟩ := detG_strictAnti c_lo c_hi hlo_pos hlohi hhi_phys
-  have hdetlo_pos : 0 < detG c_lo := lt_trans hdethi_pos hdec
-  have hD_pos : 0 < D := lt_trans hdethi_pos hD_lo
-  have hlo_phys : 5 * c_lo ^ 2 < 1 := by nlinarith [sq_nonneg c_lo, sq_nonneg c_hi]
-  have hdetlo_lt1 : detG c_lo < 1 := (detG_mem_Ioo c_lo hlo_pos hlo_phys).2
-  have hD_lt1 : D < 1 := lt_trans hD_hi hdetlo_lt1
-  -- translate the determinant straddle into a b4 straddle via b4 = -log detG
-  have hb_lo : b4 c_lo < -Real.log D := by
-    have := Real.log_lt_log hD_pos hD_hi         -- log D < log (detG c_lo)
-    unfold b4; linarith
-  have hb_hi : -Real.log D < b4 c_hi := by
-    have := Real.log_lt_log hdethi_pos hD_lo     -- log (detG c_hi) < log D
-    unfold b4; linarith
-  have ht : (0:ℝ) < -Real.log D := by
-    have := Real.log_neg hD_pos hD_lt1; linarith
-  obtain ⟨m, hm_pos, hm_phys, hm_eq, hgt, hlt⟩ :=
-    required_magnitude_strictly_bracketed (-Real.log D) c_lo c_hi ht
-      hlo_pos hlohi hhi_phys hb_lo hb_hi
-  -- recover detG m = D from b4 m = -log D
-  have hdetm_pos : 0 < detG m := (detG_mem_Ioo m hm_pos hm_phys).1
-  have hlogeq : Real.log (detG m) = Real.log D := by
-    have : -Real.log (detG m) = -Real.log D := hm_eq
-    linarith
-  have hdetm : detG m = D := Real.log_injOn_pos (Set.mem_Ioi.mpr hdetm_pos)
-    (Set.mem_Ioi.mpr hD_pos) hlogeq
-  exact ⟨ne_of_gt hD_hi, ne_of_lt hD_lo, m, hm_pos, hm_phys, hdetm, hgt, hlt⟩
+  have hlo_phys : 5 * c_lo ^ 2 < 1 := by nlinarith
+  have hD0 : 0 < D := (detG_strictAnti c_lo c_hi hlo_pos hlohi hhi_phys).2.trans hD_lo
+  have hD1 : D < 1 := hD_hi.trans (detG_mem_Ioo c_lo hlo_pos hlo_phys).2
+  obtain ⟨hu0, hu1⟩ := uStar_mem_Ioo D hD0 hD1
+  have hm0 : 0 < Real.sqrt (uStar D) := Real.sqrt_pos.mpr hu0
+  have hm_phys : 5 * Real.sqrt (uStar D) ^ 2 < 1 := by rw [Real.sq_sqrt hu0.le]; linarith
+  have hm := detG_mStar D hD0 hD1
+  refine ⟨hD_hi.ne', hD_lo.ne, _, hm0, hm_phys, hm, ?_, ?_⟩
+  · by_contra h
+    rcases (not_lt.mp h).lt_or_eq with hlt | heq
+    · linarith [(detG_strictAnti _ c_lo hm0 hlt hlo_phys).1]
+    · rw [heq] at hm; linarith
+  · by_contra h
+    rcases (not_lt.mp h).lt_or_eq with hlt | heq
+    · linarith [(detG_strictAnti c_hi _ (hlo_pos.trans hlohi) hlt hm_phys).1]
+    · rw [← heq] at hm; linarith
 
 /-! ### Capstone — the qou-j16x scope-(a) verdict, structurally -/
 

@@ -35,7 +35,7 @@ absent from Mathlib), and (BW=Hecke) that the category is the Hecke MTC. `evalUn
 `vac_dim_one` are carried as the RT-input data/hypothesis (content-bearing, not `True`); the
 theorem *derives* the vacuum-row identity from them. No fit; nothing wired; L2 unchanged (2/7).
 
-Base ring (§7c): the scalar side is generic `{R : Type*} [Field R]`; the categorical side is any
+Base ring (§7c): the scalar side is generic `{R : Type*} [CommRing R]`; the categorical side is any
 Mathlib braided right-rigid category `C`.
 
 -- Ref: [leitner2026] docs/coordination/s5-so3-keystone.md
@@ -69,7 +69,7 @@ to produce the vacuum row `bwS0`: a family of simple objects `S : ι → C` (the
 scalar evaluation `evalUnit : End(𝟙_C) → R` (the ribbon category's `End(𝟙_C) ≅ R`), a total
 quantum dimension `D ≠ 0`, and the vacuum object of categorical quantum dimension `1`. -/
 structure RibbonMTCInput (ι : Type*) (C : Type*) [Category C] [MonoidalCategory C]
-    [BraidedCategory C] [RightRigidCategory C] (R : Type*) [Field R] where
+    [BraidedCategory C] [RightRigidCategory C] (R : Type*) [CommRing R] where
   /-- The simple objects indexed by the fusion labels. -/
   S : ι → C
   /-- The scalar evaluation `End(𝟙_C) → R` (the ribbon category's ground-ring identification). -/
@@ -79,13 +79,13 @@ structure RibbonMTCInput (ι : Type*) (C : Type*) [Category C] [MonoidalCategory
   /-- Total quantum dimension `D = √(Σ d²)` (abstract; only `D ≠ 0` used). -/
   D : R
   /-- `D ≠ 0`. -/
-  D_ne : D ≠ 0
+  D_unit : IsUnit D
   /-- The vacuum object has categorical quantum dimension `1`. -/
   vac_dim_one : evalUnit (qDimObj (S vac)) = 1
 
 namespace RibbonMTCInput
 
-variable {ι R : Type*} [Field R] (H : RibbonMTCInput ι C R)
+variable {ι R : Type*} [CommRing R] (H : RibbonMTCInput ι C R)
 
 /-- The base-ring quantum dimension `d_λ = evalUnit(qDimObj (S λ))` — the categorical dimension of
 the `λ`-th simple object, evaluated into `R`. -/
@@ -98,25 +98,25 @@ noncomputable def toVerlindeVacuumRow : VerlindeVacuumRow ι R where
   D := H.D
   vac := H.vac
   d_vac := H.vac_dim_one
-  D_ne := H.D_ne
+  D_unit := H.D_unit
 
 /-- **The modular S-matrix vacuum row of the RT input is the categorical quantum dimension,
 normalized.** `S_{0λ} = catQDim λ / D` — the value `bwS0` must equal, now grounded in Mathlib's
 braided-rigid categorical dimension rather than an abstract field element. -/
 theorem vacuumRow_S0_eq_catQDim (lam : ι) :
-    H.toVerlindeVacuumRow.S0 lam = H.catQDim lam / H.D := rfl
+    H.toVerlindeVacuumRow.S0 lam = H.catQDim lam * Ring.inverse H.D := rfl
 
 /-- The vacuum entry is `S_{00} = 1/D` (the vacuum object's categorical dimension is `1`). -/
-theorem vacuumRow_S0_vac : H.toVerlindeVacuumRow.S0 H.vac = 1 / H.D := by
+theorem vacuumRow_S0_vac : H.toVerlindeVacuumRow.S0 H.vac = Ring.inverse H.D := by
   rw [vacuumRow_S0_eq_catQDim]
   unfold catQDim
-  rw [H.vac_dim_one]
+  rw [H.vac_dim_one, one_mul]
 
 /-- **The value-step ratio, categorically:** `S_{0λ}/S_{00} = catQDim λ` — the categorical quantum
 dimension of the `λ`-th simple object. This is `bwS0` recognised as the Verlinde vacuum row of the
 *Mathlib* ribbon category, the content input (RT) supplies. -/
 theorem vacuumRow_S0_ratio (lam : ι) :
-    H.toVerlindeVacuumRow.S0 lam / H.toVerlindeVacuumRow.S0 H.vac = H.catQDim lam :=
+    H.toVerlindeVacuumRow.S0 lam * Ring.inverse (H.toVerlindeVacuumRow.S0 H.vac) = H.catQDim lam :=
   H.toVerlindeVacuumRow.S0_ratio lam
 
 end RibbonMTCInput

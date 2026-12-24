@@ -229,6 +229,38 @@
         "reviewed_at": "2026-12-11T14:30:38.223Z",
         "reviewed_sha": "3a664931c3a01a0b33765a95fb6b543c88dffa72",
         "evidence": "eq_paperCasimir_of_hwValue and form_unique over a field k with n -> q^n injective (q not a root of unity): F E + K'^N p(K) is fixed by its highest-weight values (poly_eq_of_hwValue_eq, Polynomial.eq_of_infinite_eval_eq), and C_q = F E + K'^(m+1) X^m p0(K) (paperCasimir_eq_form) has the values (q^(n+1) + q^-(n+1) - q - q^-1)/(q - q^-1)^2 (casimir_hwValue). The narrative proof is these two steps; it adds the identification with [j][j+1] at q^n = q^(2j), which the Lean leaves as the displayed formula. The highest-weight action is the standard construction (Kassel VI.3), named in both. No U_q relation is used for uniqueness, as both say. Compiled rc=0, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "39e127c24cef",
+          "ts": "3dbf8a52728e",
+          "lean": "c799a4aded01",
+          "lean_statement": "2e2c9e25ba9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e35019222c3d3a20c8b4993c35167e13f98a745d",
+        "evidence": "casimirType_unique states both parts and the sharpness; casimirType_smul is the scalar on vectors with Ev=0, Kv=uv. Same steps: pow_sub, induction on the degree (poly_eq_zero), Laurent reduction, and a X^{2n} against a for sharpness."
+      },
+      {
+        "field_hash": {
+          "md": "39e127c24cef",
+          "ts": "3326e3b54b73",
+          "lean": "c799a4aded01",
+          "lean_statement": "2e2c9e25ba9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "46b02052bbe078945d23d2dd4590feae0c1f901b",
+        "evidence": "casimirType_unique and casimirType_smul; same steps. Independent reading: passed, 2026-12-23."
       }
     ],
     "proof-rater-strategy-clarity": [

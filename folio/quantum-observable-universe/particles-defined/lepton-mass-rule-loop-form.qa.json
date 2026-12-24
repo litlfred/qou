@@ -1,0 +1,62 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b36b6a8e36c1",
+          "ts": "a3cccef41e4c",
+          "lean": "fb8457ab2852",
+          "lean_statement": "88088724f08d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "plne-lmrlf-20261215",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:20:22.960Z",
+        "reviewed_sha": "587d64eac29a812b8bc099f02c0eb65939eb92c5",
+        "evidence": "MassRuleVacuumLoop.lean: item1=q_mul_hbarQ_sq_of_loop (hq unit, q^2+dq+1=0; hbarQ=1-Ring.inverse q); item2=isUnit_hbarQ_iff_loop; item3=relation_iff_loop (q,d,mE in K, E a K-algebra, fig8Class ζ=2[ζ]); item4=coneSeries_loop (φ:R⟦X⟧→+*K, φ X=q⁻¹; coneSeries=geomSeries², coeff n = n+1). Category paragraph = loop_rule_vacuum + hbarQ_sq_of_loop. Proof narrative follows the Lean steps (q⁻¹ times loop relation; unit-product and pow unit lemmas; multiply by q / q⁻¹; (1-p)²C=1). No measured values.",
+        "notes": "No mismatch. Item 3 Lean is slightly more general (ζ unconstrained, no ħ-unit hypothesis); E_0 of the statement plays the role of Lean's K."
+      },
+      {
+        "field_hash": {
+          "md": "ce53fee4454e",
+          "ts": "28d2715ea52c",
+          "lean": "0babff4355bd",
+          "lean_statement": "334f9b263636"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-lepton-loop",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:55:49.308Z",
+        "reviewed_sha": "3f4181ac2c0d1b45e9edc31447f40e7b1815e4bc",
+        "evidence": "Statement items 1-4, closing paragraph and proof narrative match Lean (q_mul_hbarQ_sq_of_loop, isUnit_hbarQ_iff_loop, relation_iff_loop, coneSeries_loop, hbarQ_sq_of_loop/loop_rule_vacuum) exactly, with d = q + q^{-1} and d - 2; but the block title in lepton-mass-rule-loop-form.ts still says hbar^2 is 'the loop's departure from −2', a stale Kauffman-sign claim contradicting Lean's q*hbarQ^2 = d - 2 (classical value d = 2). Fix: change the title to 'departure from 2'.",
+        "notes": "fresh reviewer 2026-12-18"
+      },
+      {
+        "field_hash": {
+          "md": "ce53fee4454e",
+          "ts": "95a7b295e746",
+          "lean": "0babff4355bd",
+          "lean_statement": "334f9b263636"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-lepton-loop-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:12:15.246Z",
+        "reviewed_sha": "3f4181ac2c0d1b45e9edc31447f40e7b1815e4bc",
+        "evidence": "Items 1-4 match q_mul_hbarQ_sq_of_loop, isUnit_hbarQ_iff_loop, relation_iff_loop (lean.ref) and coneSeries_loop exactly: same hypotheses (CommRing, IsUnit q, q^2 - d q + 1 = 0, phi X = q^-1), conclusions and signs (d = q + q^-1, classical d = 2, hbar_q = 1 - Ring.inverse q, fig8Class = 2[zeta]); the closing category sentence is hbarQ_sq_of_loop/loop_rule_vacuum in the commutative End(1) (endUnitCommRing) and nothing contradicts the Lean.",
+        "notes": "fresh reviewer 2026-12-19"
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T00:12:15.246Z"
+}

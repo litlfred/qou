@@ -22,7 +22,8 @@
     "references/kassel1995",
     "references/jimbo1986"
   ],
-  "leanRef": "qou:BraidKnotOctonion.r_matrix_braiding_structure",
+  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.uq_rMatrix_braiding_structure",
+  "leanVerified": true,
   "text": "r-matrix-braiding-structure-proof.md",
   "provenance": "authored"
 }

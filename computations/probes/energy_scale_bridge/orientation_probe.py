@@ -32,8 +32,7 @@ sys.path.insert(0, str(ROOT / "computations"))
 import _path_bridge  # noqa: F401, E402
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps(95)
-mp.mp.dps = max(mp.mp.dps, 95)
+set_compute_dps(max(95, mp.mp.dps))
 
 from qou_substrate.constants import q_at  # noqa: E402
 

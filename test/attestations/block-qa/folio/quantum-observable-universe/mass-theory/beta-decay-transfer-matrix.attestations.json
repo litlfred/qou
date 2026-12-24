@@ -282,6 +282,26 @@
         "reviewed_sha": "fc0acd09a620bd43ef2368feb7d2196e1879cfb3",
         "evidence": "beta_decay_transfer_matrix bundles universal_delta_beta (T_mix-T_nn = T_pp-T_mix) and delta_beta_scalar (2*(T_pp-T_mix) = (q-q^-1)*I) over R; compiled, standard axioms only",
         "notes": "2X=Y over R is the fraction-free form of the boxed Delta=1/2(q-q^-1)I; T_3,5 reading is prose outside the italic statement"
+      },
+      {
+        "field_hash": {
+          "md": "f02daf2b109c",
+          "ts": "bf14def4df15"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:ah-b1-indep-review-2026-12-08 at 2026-12-08T00:50:01.760Z (md hash 4ba43303588a) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:ah-b1-indep-review-2026-12-08",
+          "reviewed_at": "2026-12-08T00:50:01.760Z",
+          "md": "4ba43303588a"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -222,6 +222,43 @@
         "reviewed_at": "2026-12-07T23:43:08.751Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "Lean HabiroTailStar.star over a Field with a != 0 is the statement verbatim (masbaumC, qPoch, gaussBinom via Pascal). Exponent bookkeeping of Step 3 rechecked (F(n,k) = -2k(n+1)). Spot check of the masbaumC formula: C_1 = -(q^4+q^2) at q=a^2 agrees with the Habiro expansion of the 5_2 Jones polynomial. lean-verify exit 0 sorry-free (a 'ring failed, try ring_nf' info message only); axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "66b38af58cd3",
+          "ts": "4dcbabfe9385"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:proof-drain-molecular-binding-2026-12-07 at 2026-12-07T23:43:08.751Z (md hash d379c0c1cd4c) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:proof-drain-molecular-binding-2026-12-07",
+          "reviewed_at": "2026-12-07T23:43:08.751Z",
+          "md": "d379c0c1cd4c"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "4acaf5b69969",
+          "ts": "85a2124ce188",
+          "lean": "ff0ded9baf03"
+        },
+        "result": "pass",
+        "evidence": "HabiroTailStar.star is stated for a unit a of a commutative ring, as the narrative now says: masbaumC carries the exponent E(n,k) of the proof, qPoch the product of 1 - q^j for j = 1..n, gaussBinom the Pascal recurrence, and a^(-(5n^2+7n)) is an integer power of the unit. The two inversion rules are gaussBinom_inv and qPoch_sq_inv for a unit q, matching Steps 1 and 2; the proof block's 'nonzero in a field' wording was changed to 'unit'. File compiles without sorry.",
+        "notes": "Re-review after the base ring was generalised, by the agent that made the change (not an independent read).",
+        "reviewed_at": "2026-12-23T11:24:24.000Z",
+        "reviewed_sha": "2256251ce83bca791ad33d97aff6cd36473db538",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:commutative-ring-pass-2026-12-23",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

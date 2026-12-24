@@ -33,7 +33,7 @@
     "three-body",
     "borromean"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.yukawa_resolvent_shape_sq_strict_descent_all_k",
+  "leanRef": "qou:QOU.EightfoldWay.yukawa_resolvent_formfactor_a3_coulomb_shape_statement",
   "text": "yukawa-resolvent-formfactor-a3-coulomb-shape.md",
   "provenance": "authored"
 }

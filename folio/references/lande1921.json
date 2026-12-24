@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lande1921",
+  "type": "article-journal",
+  "title": "Über den anomalen Zeemaneffekt (Teil I)",
+  "author": [
+    {
+      "family": "Landé",
+      "given": "A."
+    }
+  ],
+  "container-title": "Zeitschrift für Physik",
+  "volume": "5",
+  "page": "231-241",
+  "issued": {
+    "date-parts": [
+      [
+        1921
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01335014",
+  "URL": "https://doi.org/10.1007/BF01335014",
+  "note": "Title, authors and venue confirmed by web search 2026-12-15; volume, pages and DOI recalled, not resolved against Crossref. Light ingest (owner 2026-12-04): citation only, no full text. Cited by the Bohr-model and Zeeman blocks (PR #14740)."
+}

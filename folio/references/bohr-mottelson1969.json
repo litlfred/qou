@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bohr-mottelson1969",
+  "type": "book",
+  "title": "Nuclear Structure, Volume I: Single-Particle Motion",
+  "author": [
+    {
+      "family": "Bohr",
+      "given": "A."
+    },
+    {
+      "family": "Mottelson",
+      "given": "B. R."
+    }
+  ],
+  "publisher": "W. A. Benjamin",
+  "publisher-place": "New York",
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "note": "Pairing, seniority and single-particle structure. ACCESS: not open access. Original W. A. Benjamin 1969; reprinted by World Scientific 1998 (https://worldscientific.com/worldscibooks/10.1142/3530, paywalled). No full text held; light ingest (owner 2026-12-04). Requested 2026-12-19 for the SM-36 pairing thread; gap for owner if a section snapshot is needed."
+}

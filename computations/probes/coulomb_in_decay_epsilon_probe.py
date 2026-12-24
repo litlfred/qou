@@ -67,7 +67,7 @@ def main():
         r["asym_Y_coeffs"] = {str(i): str(sp.factor(c)) for i, c in enumerate(sp.Poly(sp.numer(sp.together(diff)), Y).all_coeffs()[::-1])}
         rows.append(r)
         print(json.dumps(r, ensure_ascii=False), flush=True)
-    res = {"producer": "computations/probes/coulomb_in_decay_epsilon_probe.py", "bean": "qou-99qc",
+    res = {"scriptFile": "computations/probes/coulomb_in_decay_epsilon_probe.py", "bean": "qou-99qc",
            "preregistration": "ε-EM1", "arithmetic": "exact (sympy over Q(q, Y)); q0, Y=1/3 display only",
            "q0_anchor": "proton (display only)",
            "q0Anchor": "proton",

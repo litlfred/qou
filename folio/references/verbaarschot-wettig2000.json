@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "verbaarschot-wettig2000",
+  "library": {
+    "docId": "arxiv-hep-ph-0003017v2",
+    "dir": "library/arxiv-hep-ph-0003017v2",
+    "pdf": "library/arxiv-hep-ph-0003017v2/0003017v2.pdf",
+    "stage": "candidates",
+    "pages": 61,
+    "sections": 46,
+    "arxiv": "hep-ph/0003017v2"
+  },
+  "type": "article-journal",
+  "title": "Random Matrix Theory and Chiral Symmetry in QCD",
+  "author": [
+    {
+      "family": "Verbaarschot",
+      "given": "J. J. M."
+    },
+    {
+      "family": "Wettig",
+      "given": "T."
+    }
+  ],
+  "container-title": "Annual Review of Nuclear and Particle Science",
+  "volume": "50",
+  "page": "343-410",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "number": "arXiv:hep-ph/0003017",
+  "DOI": "10.1146/annurev.nucl.50.1.343",
+  "URL": "https://arxiv.org/abs/hep-ph/0003017",
+  "note": "PDF library/arxiv-hep-ph-0003017v2/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal volume, pages and year from the INSPIRE record."
+}

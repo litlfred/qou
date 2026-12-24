@@ -20,10 +20,11 @@ HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
 for p_ in (COMP / "substrate", COMP, COMP / "probes"):
     sys.path.insert(0, str(p_))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from coulomb_shape_factor_qbessel_probe import hahn_exton_on_lattice  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 STEP = Q_50_DIGIT_STR
 LAT = 1 / mp.mpf(STEP)
 TAIL = mp.mpf(10) ** -25
@@ -48,6 +49,9 @@ KEYS = sorted(k for k, w in RHO.items() if w > mp.mpf(10) ** -30)
 R = [LAT ** k for k in KEYS]
 W = [RHO[k] for k in KEYS]
 W = [w / mp.fsum(W) for w in W]
+_W_SUFFIX = [mp.mpf(0)] * (len(W) + 1)
+for _idx in range(len(W) - 1, -1, -1):
+    _W_SUFFIX[_idx] = _W_SUFFIX[_idx + 1] + W[_idx]
 
 
 def self_energy():
@@ -77,8 +81,28 @@ _cache = {}
 def cluster_pair(d):
     key = mp.nstr(d, 30)
     if key not in _cache:
-        _cache[key] = mp.fsum(W[i] * W[j] * shell_pair(R[i], R[j], d)
-                              for i in range(len(R)) for j in range(len(R)))
+        # R is strictly decreasing (LAT < 1). Whenever R[i] + R[j] <= d, the two
+        # shells do not overlap and shell_pair(R[i], R[j], d) == 1/d identically.
+        n = len(R)
+        terms = []
+        inv_d = mp.mpf(1) / d
+        far_w = mp.mpf(0)
+        j_hi = n
+        for i in range(n):
+            ri = R[i]
+            wi = W[i]
+            while j_hi > 0 and ri + R[j_hi - 1] <= d:
+                j_hi -= 1
+            if j_hi == 0:
+                far_w += wi * _W_SUFFIX[0]
+                continue
+            if j_hi < n:
+                far_w += wi * _W_SUFFIX[j_hi]
+            for j in range(j_hi):
+                terms.append(wi * W[j] * shell_pair(ri, R[j], d))
+        if far_w:
+            terms.append(far_w * inv_d)
+        _cache[key] = mp.fsum(terms)
     return _cache[key]
 
 
@@ -126,21 +150,32 @@ def rot_z(t):
 def candidate_ops(n):
     """Signed permutations, rotations about z by 2πj/n and the reflections z→-z, y→-y combined."""
     ops = list(signed_perms())
+    refls = (sp.eye(3), sp.diag(1, 1, -1), sp.diag(1, -1, 1), sp.diag(1, -1, -1))
     for j in range(n):
-        for refl in (sp.eye(3), sp.diag(1, 1, -1), sp.diag(1, -1, 1), sp.diag(1, -1, -1)):
-            ops.append(sp.simplify(rot_z(2 * sp.pi * j / n) * refl))
+        rz = sp.simplify(rot_z(2 * sp.pi * j / n))
+        for refl in refls:
+            ops.append(rz * refl)
     return ops
 
 
 def stabiliser(pts, n_rot):
     """Elements g in a generous finite subset of O(3), with the induced vertex permutation."""
     P = [sp.Matrix(v) for v in pts]
+    P_num = [[mp.mpf(sp.N(c, 25)) for c in v] for v in pts]
+    tol = mp.mpf(10) ** -12
     out = []
     for g in candidate_ops(n_rot):
+        g_num = [[mp.mpf(sp.N(g[a, b], 25)) for b in range(3)] for a in range(3)]
         perm = []
-        for v in P:
+        for idx_v, v in enumerate(P):
+            vn = P_num[idx_v]
+            img_n = [mp.fsum(g_num[a][b] * vn[b] for b in range(3)) for a in range(3)]
+            cand = [j for j, un in enumerate(P_num)
+                    if max(abs(img_n[a] - un[a]) for a in range(3)) < tol]
+            if not cand:
+                break
             img = sp.simplify(g * v)
-            hit = [j for j, u in enumerate(P) if sp.simplify(img - u) == sp.zeros(3, 1)]
+            hit = [j for j in cand if sp.simplify(img - P[j]) == sp.zeros(3, 1)]
             if not hit:
                 break
             perm.append(hit[0])
@@ -153,23 +188,59 @@ def fixed_dim(pts, n_rot):
     """dim of Fix(H) in centroid-zero configuration space (R^3)^k, exact."""
     k = len(pts)
     H = stabiliser(pts, n_rot)
-    rows = []
+    # Build exact row-echelon basis incrementally over Q(radicals) using deduplicated rows.
+    # Keep exact zero-check via simplify/radsimp only on non-trivial entries.
+    seen_rows = set()
+    uniq = []
     for g, perm in H:
         # action: (g·x)_{perm[i]} = g x_i  ->  constraint x_{perm[i]} - g x_i = 0
-        A = sp.zeros(3 * k, 3 * k)
         for i in range(k):
             for a in range(3):
-                A[3 * perm[i] + a, 3 * perm[i] + a] += 1
+                row = [sp.Integer(0)] * (3 * k)
+                row[3 * perm[i] + a] += 1
                 for b in range(3):
-                    A[3 * perm[i] + a, 3 * i + b] -= g[a, b]
-        rows.append(A)
-    cen = sp.zeros(3, 3 * k)
-    for i in range(k):
-        for a in range(3):
-            cen[a, 3 * i + a] = 1
-    M = sp.Matrix.vstack(*rows, cen)
-    M = M.applyfunc(sp.nsimplify)
-    return 3 * k - M.rank(simplify=True), len(H)
+                    val = g[a, b]
+                    if val != 0:
+                        row[3 * i + b] -= val
+                trow = tuple(row)
+                if any(x != 0 for x in trow) and trow not in seen_rows:
+                    seen_rows.add(trow)
+                    uniq.append(row)
+    for a in range(3):
+        row = [sp.Integer(0)] * (3 * k)
+        for i in range(k):
+            row[3 * i + a] = sp.Integer(1)
+        trow = tuple(row)
+        if trow not in seen_rows:
+            seen_rows.add(trow)
+            uniq.append(row)
+    # Incremental exact Gaussian elimination over SymPy expressions so we never
+    # blow up on hundreds of redundant rows (only at most 3*k pivots exist).
+    pivots: dict[int, list] = {}
+    for row in uniq:
+        r = list(row)
+        for col in sorted(pivots):
+            c = r[col]
+            if c == 0:
+                continue
+            prow = pivots[col]
+            r = [sp.cancel(r[j] - c * prow[j]) if (r[j] != 0 or prow[j] != 0) else sp.Integer(0)
+                 for j in range(3 * k)]
+        pcol = None
+        for j, val in enumerate(r):
+            if val != 0:
+                sv = sp.simplify(val)
+                if sv != 0:
+                    r[j] = sv
+                    pcol = j
+                    break
+                r[j] = sp.Integer(0)
+        if pcol is not None:
+            inv = sp.Integer(1) / r[pcol]
+            pivots[pcol] = [sp.simplify(x * inv) if x != 0 else sp.Integer(0) for x in r]
+            if len(pivots) == 3 * k:
+                break
+    return 3 * k - len(pivots), len(H)
 
 
 def f_of(pts_num, x):

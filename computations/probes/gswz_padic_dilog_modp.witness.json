@@ -30,5 +30,14 @@
    3
   ]
  },
- "scope": "scope-(a): mod-p dilog layer (finite polylog + Prop 3.2) vs printed (273); full Coleman Li2 queued"
+ "scope": "scope-(a): mod-p dilog layer (finite polylog + Prop 3.2) vs printed (273); full Coleman Li2 queued",
+ "scriptFile": "gswz_padic_dilog_modp_probe.py",
+ "scriptHash": "8eaaf3a82e30",
+ "scriptCommitSha": "unknown",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:56:35.665691+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

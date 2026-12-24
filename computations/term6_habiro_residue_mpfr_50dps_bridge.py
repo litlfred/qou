@@ -85,9 +85,10 @@ def main() -> int:
         # The upstream value 'term6_at_q0_real' is in mass-formula
         # cat-units (dimensionless multiplier of m_e).  Convert to
         # MeV by multiplying by the module-level M_E_MEV_MP (P31 compliant).
-        cat_units = float(r["term6_at_q0_real"])
-        # Use mpmath 50-dps str roundtrip to preserve precision.
-        t6_b_pred_MeV = M_E_MEV_MP * mp.mpf(repr(cat_units))
+        # The upstream value is a decimal string (50 digits since the
+        # exact-arithmetic producer, 2026-12-23); read it as mpf directly.
+        cat_units = str(r["term6_at_q0_real"])
+        t6_b_pred_MeV = M_E_MEV_MP * mp.mpf(cat_units)
         out_rows.append({
             "atom":                  f"A={A}",
             "A":                     A,

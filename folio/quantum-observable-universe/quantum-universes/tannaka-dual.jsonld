@@ -14,7 +14,8 @@
   "kind": "definition",
   "title": "Tannaka dual (emergent gauge group)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-tannaka-dual-su2"

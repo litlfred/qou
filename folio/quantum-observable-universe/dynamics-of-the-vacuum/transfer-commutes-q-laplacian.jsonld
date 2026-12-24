@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-transfer-commutes-q-laplacian",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:transfer-commutes-q-laplacian",
+  "kind": "proposition",
+  "title": "Transfer matrices built from $\\check R$ commute with the $q$-Laplacian",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-covariant-q-laplacian",
+    "papers/quantum-observable-universe/blocks/prop-covariant-q-laplacian-central",
+    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-transfer-commutes-q-laplacian"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/pasquier-saleur1990"
+  ],
+  "tags": [
+    "transfer-matrix",
+    "r-matrix",
+    "laplacian",
+    "covariance",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.QuantumGroup.CovariantQLaplacian.transfer_commute_casimir",
+  "text": "transfer-commutes-q-laplacian.md",
+  "provenance": "authored"
+}

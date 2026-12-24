@@ -32,6 +32,7 @@ export default chapter({
         "dist-filtration",
         "dvps",
         "cartier-duality",
+        "cartier-duality-proof",
         "additive-basis-of-dist",
         "additive-basis",
         "filtration-by-degree",

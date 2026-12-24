@@ -410,6 +410,76 @@
         "reviewed_at": "2026-12-14T21:14:51.957Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Changes: line 21 raw label def:quantum-observable-universe became the linked phrase 'a quantum observable universe'; line 23 'cited, and their formalisation in this paper is open' became 'cited', under the heading 'Known results around the selection, not claimed here', which keeps the scope. Antecedent and statement unchanged; QOU.BraidsAndKnots.markovWeights_eq_jones_of_fibre_categorical (markov-trace-frobenius-selection.lean) still proves the conditional. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "485e47da3fd7",
+          "ts": "9fcfbd01a86b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:agreement-rereview-14397 at 2026-12-14T21:14:51.957Z (md hash f484545c55b9) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:agreement-rereview-14397",
+          "reviewed_at": "2026-12-14T21:14:51.957Z",
+          "md": "f484545c55b9"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "bfdb30703188",
+          "ts": "9fcfbd01a86b",
+          "lean": "f816c23dd168",
+          "lean_statement": "5e185fbb2cf9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T03:52:12.064Z",
+        "reviewed_sha": "65aafcb5adcdb90fac1da14c22517372bb642891",
+        "evidence": "Re-reviewed after the Vol I particle-name rewording: only the particle labels (proton, lepton, gluon, deuteron) were replaced by the link or word names; the mathematical statement, its hypotheses and conclusion are unchanged, and the Lean sibling is untouched, so the narrative and Lean still state the same claim.",
+        "notes": "Vol I particle-name sweep"
+      },
+      {
+        "field_hash": {
+          "md": "6a6fcb9f7c9d",
+          "ts": "8a657f4e5fd3",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e5b9d00d8691f4c6eda550453521acfa5152c0a",
+        "evidence": "Statement and Lean theorem unchanged; the text now links the proved general facts (Markov trace functional, two-row weights, radical is the TL kernel) instead of calling them cited."
+      },
+      {
+        "field_hash": {
+          "md": "649ff5a7cf31",
+          "ts": "8a657f4e5fd3",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b8c5f54f3cb1b752ab85d300d7b7c714ee21258d",
+        "evidence": "Statement and Lean theorem unchanged; the framing facts link the proved blocks, with the r = 2 computation written out, the ideal I_n defined by its map, and the field hypothesis of the radical theorem stated."
       }
     ],
     "proof-no-decide-masking": [

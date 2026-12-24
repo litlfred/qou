@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:hecke-mass-trace",
+  proofs: ["prf:hecke-mass-trace-sketch"],
   title: "Mass via the Markov trace of the Hecke mass element",
   tags: [
     "hecke-algebra",
@@ -25,7 +26,7 @@ export default conjecture({
     {
       kind: "status",
       date: "2026-11-20",
-      body: "Demoted from `prop:hecke-mass-trace` (owner ruling 1(a), 2026-11-20, PR #8526 comment 7041693067; bean qou-tm3c). The block cites the topological decomposition of mass, which became [conj:topological-mass](#conj:topological-mass) in #8555. The argument [rem:hecke-mass-trace-sketch](#rem:hecke-mass-trace-sketch) also asserts, without proof, that the fibre functor preserves the norm. The trace-level split $\\mathrm{tr}_M(\\Phi_{\\mathrm{mass}}) = \\mathrm{tr}_M(\\Phi^{\\mathrm{desc}}) + \\sum_i \\mathrm{tr}_M(\\Phi^{\\mathrm{trans}}_i)$ needs only linearity of $\\mathrm{tr}_M$ once the element splits. It is proved in `QOU.Braiding.trace_split_of_phi_split`.",
+      body: "Demoted from `prop:hecke-mass-trace` (owner ruling 1(a), 2026-11-20, PR #8526 comment 7041693067; bean qou-tm3c). The block cites the topological decomposition of mass, which became [conj:topological-mass](#conj:topological-mass) in #8555. The argument [prf:hecke-mass-trace-sketch](#prf:hecke-mass-trace-sketch) also asserts, without proof, that the fibre functor preserves the norm. The trace-level split $\\mathrm{tr}_M(\\Phi_{\\mathrm{mass}}) = \\mathrm{tr}_M(\\Phi^{\\mathrm{desc}}) + \\sum_i \\mathrm{tr}_M(\\Phi^{\\mathrm{trans}}_i)$ needs only linearity of $\\mathrm{tr}_M$ once the element splits. It is proved in `QOU.Braiding.trace_split_of_phi_split`.",
     },
   ],
   // Production wiring of the conjectured mass = Markov-trace bridge: the

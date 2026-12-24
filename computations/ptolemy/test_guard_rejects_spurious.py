@@ -24,7 +24,10 @@ if not _RES.exists():
         sys.exit("SKIPPED -- " + _REASON)
     import pytest
     pytest.skip(_REASON, allow_module_level=True)
-mp.mp.dps = 50
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from exact_algebraic import all_roots_mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 core = ast.literal_eval(open('L6a4_c1_q_sl5_P.res').read().strip().rstrip(':'))[1]
 vnames, linform = core[3], core[4]; blk = core[5][1]
 w, den, nums = blk[0][1], blk[1][1], blk[2]
@@ -33,7 +36,8 @@ def ev(c, t):
     r = mp.mpf(0)
     for x in reversed(c): r = r*t + x
     return r
-t = mp.polyroots([mp.mpf(c) for c in reversed(w)], maxsteps=300, extraprec=300)[0]
+# Exact algebraic root of integer RUR polynomial w (exact_algebraic, sdx8).
+t = all_roots_mp(list(reversed(w)))[0]
 d = ev(den, t)
 pt = {param: t}
 for vn, (nc, m) in zip(others, [(e[0][1], mp.mpf(e[1])) for e in nums]):

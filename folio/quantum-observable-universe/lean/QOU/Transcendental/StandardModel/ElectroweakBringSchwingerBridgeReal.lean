@@ -10,7 +10,7 @@ instantiated at `p = Real.pi` behind the `QOU/Transcendental/` boundary (`epic q
 The earlier steps of this file are a chain of modules under `ElectroweakBringSchwingerBridgeReal/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T1 ew_vev_is_fixed_point_root
+Archimedean step: T3 ew_vev_is_fixed_point_root (π enters as the Gauss–Bonnet area of Σ₄, a geometric step)
 -/
 set_option autoImplicit false
 

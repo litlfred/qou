@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1708695aef66",
+          "ts": "2c88fdad0140",
+          "lean": "1bf6a984afb4",
+          "lean_statement": "b37a386711c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:30:01.831Z",
+        "reviewed_sha": "9fc2b56d460c8d7d54c2b333b591d8e97f04d7a4",
+        "notes": "Statement matches DiracCoulombReduction.large_component_statement (two-sided inverse K', u(2M) = 1). Checked: T phi = K chi from the second equation, chi = K'T phi by the left inverse, (eps - V)phi = T chi; K = 2M + W with W = eps - V, KK' = 1 gives K' = u - uWK' and then K' = u - u^2 W + u^2 W^2 K'. Proof follows the Lean route (left inverse for elimination, right inverse for the resolvent). Physical reading labelled; u T^2 = (sigma.p)^2/(2m), u^2 T W T = .../(4m^2c^2) correct. No measured value."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T14:30:01.831Z"
+}

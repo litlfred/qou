@@ -16,8 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tarski-sign-decision-depth",
     "papers/quantum-observable-universe/blocks/def-birthday-grading",
-    "papers/quantum-observable-universe/blocks/def-sign-sequence-of-braid"
+    "papers/quantum-observable-universe/blocks/def-sign-sequence-of-braid",
+    "papers/quantum-observable-universe/blocks/thm-conway-gonshor-sign-expansion"
   ],
+  "leanVerified": true,
   "text": "tarski-sign-decision-depth-proof.md",
   "provenance": "authored"
 }

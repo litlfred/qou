@@ -10,19 +10,18 @@
    \mathrm{tr}_M\bigl(x\,(a + b\,\sigma_m)\,y^{\uparrow (m+1)}\bigr) = (a + b z)\,\mathrm{tr}_M(x)\,\mathrm{tr}_M(y).
    $$
 
-*Let $q, s \in R$ with $s^2 = q$ and $s h = q - 1$. Then $\sigma_i \mapsto s\,\sigma_i$ is an algebra map from $H_n(q)$, presented with $\sigma_i^2 = (q-1)\sigma_i + q$, into $H_\infty$. Composing gives a linear trace on $H_n(q)$ with $\mathrm{tr}_M(\sigma_i) = s z$. When $R$ is a field and $q \neq 0$, for every splitting of $H_n(q)$ into matrix blocks this trace equals $x \mapsto \tau(x\,\kappa)$ for a central element $\kappa$, where $\tau$ is the canonical symmetrizing trace.*
+*Let $q \in R$ be a unit, and let $H_n(q)$ be the algebra with generators $\sigma_0, \ldots, \sigma_{n-1}$, the braid and far-commutation relations, and $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$. Then $\sigma_i \mapsto \sigma_i$ is an algebra map from $H_n(q)$ into $H_\infty$ at $h = q - q^{-1}$. Composing gives a linear trace on $H_n(q)$ with $\mathrm{tr}_M(1) = 1$ and $\mathrm{tr}_M(\sigma_i) = z$. When $R$ is a field, there is exactly one $\kappa \in H_n(q)$ such that this trace equals $x \mapsto \tau(x\,\kappa)$, where $\tau$ is the canonical symmetrizing trace, and $\kappa$ is central.*
 
 **Remark on scope**
 
-Rule (5) shows that a bond made of one crossing contributes the same factor $a + b z$ whichever two clusters it joins. On the finite algebras, the inclusion $H_m(q) \to H_n(q)$ ($\sigma_i \mapsto \sigma_i$) and the shift $H_p(q) \to H_n(q)$ ($\sigma_i \mapsto \sigma_{i+k}$) commute with the rescaling into the tower. So the trace on $H_n(q)$ restricts to the trace on $H_m(q)$, and for $m + 1 + p \leq n$,
+Rule (5) shows that a bond made of one crossing contributes the same factor $a + b z$ whichever two clusters it joins. On the finite algebras, the inclusion $H_m(q) \to H_n(q)$ ($\sigma_i \mapsto \sigma_i$) and the shift $H_p(q) \to H_n(q)$ ($\sigma_i \mapsto \sigma_{i+k}$) commute with the maps into the tower. So the trace on $H_n(q)$ restricts to the trace on $H_m(q)$, and for $m + 1 + p \leq n$,
 $$
-  \mathrm{tr}_n\bigl(x\,\sigma_m\,y^{\uparrow (m+1)}\bigr) = s z\,\mathrm{tr}_m(x)\,\mathrm{tr}_p(y), \qquad x \in H_m(q),\ y \in H_p(q).
+  \mathrm{tr}_n\bigl(x\,\sigma_m\,y^{\uparrow (m+1)}\bigr) = z\,\mathrm{tr}_m(x)\,\mathrm{tr}_p(y), \qquad x \in H_m(q),\ y \in H_p(q).
 $$
-The factor $s$ comes from the rescaling $\sigma_m \mapsto s\,\sigma_m$.
 
 **Remark on normalisation**
 
-The parameter $q$ of $H_n(q)$ here is the one of the relation $\sigma_i^2 = (q-1)\sigma_i + q$, with eigenvalues $q$ and $-1$. The generator $\sigma_i$ of $H_n(q)$ maps to $s$ times the tower generator $\sigma_i$, and the tower generators satisfy $(\sigma_i - Q)(\sigma_i + Q^{-1}) = 0$ with $Q = s$, since $h = s - s^{-1}$ when $s$ is a unit. So the tower is the Hecke algebra in the normalisation with eigenvalues $Q$ and $-Q^{-1}$, $h = Q - Q^{-1}$ and $Q^2 = q$.
+The generators here have the eigenvalues $q$ and $-q^{-1}$. The generators $T_i = q\,\sigma_i$ satisfy $T_i^2 = (q^2 - 1)\,T_i + q^2$, with eigenvalues $q^2$ and $-1$, which is the other common presentation, with parameter $q^2$. On them the trace takes the value $q z$, and each rule picks up a factor $q$ for each generator $T_m$ that it removes.
 
 **Remark on bond words**
 
@@ -30,9 +29,9 @@ The same argument covers any bond word placed on its own block of generators. If
 $$
   \mathrm{tr}_M\bigl(x\,B^{\uparrow m}\,y^{\uparrow (m+k)}\bigr) = \mathrm{tr}_M(x)\,\mathrm{tr}_M(B)\,\mathrm{tr}_M(y).
 $$
-For $B = V^3 = (\sigma_0\sigma_1^{-1})^3 \in H_2$, a direct computation in $H_3$ with $\sigma_1^{-1} = \sigma_1 - h$ gives the factor $\mathrm{tr}_M(V^3) = 1 - h^4 + h^4 z^2 - h^5 z$, the Borromean trace.
+For $B = V^3 = (\sigma_0\sigma_1^{-1})^3 \in H_2$, a direct computation in $H_2$ (three strands) with $\sigma_1^{-1} = \sigma_1 - h$ gives the factor $\mathrm{tr}_M(V^3) = 1 - h^4 + h^4 z^2 - h^5 z$, the Borromean trace.
 
-The $\gamma\gamma$ bond $(\sigma_2\sigma_3^{-1})^3 = (V^3)^{\uparrow 2}$ between a first nucleon word $x \in H_2$ and a second nucleon word $y^{\uparrow 3}$ is not of this block form: its letter $\sigma_3$ is also a generator of the second nucleon. For a bond $B \in H_2$ that overlaps the second cluster in this way,
+The $\gamma\gamma$ bond $(\sigma_2\sigma_3^{-1})^3 = (V^3)^{\uparrow 2}$ between a first block word $x \in H_2$ and a second block word $y^{\uparrow 3}$ is not of this block form: its letter $\sigma_3$ is also a generator of the second block. For a bond $B \in H_2$ that overlaps the second cluster in this way,
 
 $$
   \mathrm{tr}_M\bigl(x\,B^{\uparrow m}\,y^{\uparrow (m+1)}\bigr) = \mathrm{tr}_M(x)\,\mathrm{tr}_M\bigl(B\,y^{\uparrow 1}\bigr), \qquad x \in H_m,

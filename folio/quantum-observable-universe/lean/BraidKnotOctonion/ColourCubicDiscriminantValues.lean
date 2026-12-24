@@ -230,7 +230,7 @@ def saddleTrinomialCoeffs : Fin 4 → ℚ := ![1, 0, -1, 2 / 5]
 /-- The coefficient vector is the corpus's `saddleTrinomial`. -/
 theorem saddleTrinomialCoeffs_eval (u : ℚ) :
     ∑ k : Fin 4, saddleTrinomialCoeffs k * u ^ (3 - k.val) = saddleTrinomial u := by
-  simp [saddleTrinomialCoeffs, saddleTrinomial, Fin.sum_univ_succ]
+  simp [saddleTrinomialCoeffs, saddleTrinomial, Fin.sum_univ_succ, Ring.inverse_eq_inv]
   ring
 
 /-- `Syl = L · U` certificate for the trinomial. -/

@@ -56,14 +56,18 @@ import json
 import pathlib
 import sys
 
+from fractions import Fraction
 import sympy as sp
-from mpmath import mp, mpf, mpc, sinh, cosh, besselj, besseli, fabs, findroot
+from flint import arb, fmpq
+from mpmath import mp, mpf, mpc, sinh, cosh, besselj, besseli, fabs
 
 # Canonical H₃(q) β-transition per-block characters χ_λ(Δ_T_β)(q).
 # Closed forms are the single source of truth in qbeta_utils (mirrored from
 # QOU/BraidKnot/QBetaPerBlockChiClosedForms.lean). Import if available; else
 # inline the identical closed forms so the script is standalone-runnable.
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from certified_roots import bracket_real_root  # noqa: E402
 try:
     from qbeta_utils import chi_block_3, chi_block_21, chi_block_111  # type: ignore
     _CHI_SOURCE = "qbeta_utils (canonical)"
@@ -84,9 +88,6 @@ except ImportError:  # pragma: no cover - portability fallback
 
     _CHI_SOURCE = "inline fallback (identical closed forms)"
 
-mp.dps = 60
-I_UNIT = mpc(0, 1)
-
 # `_precision` lives in `computations/substrate/`, and this file sits in the
 # `qbeta/` cluster, so `sys.path[0]` is its own directory and a bare
 # `from _precision import fmt` raises ModuleNotFoundError (the `_path_bridge`
@@ -100,7 +101,10 @@ while (_d_boot != _os_boot.path.dirname(_d_boot)
        and not _os_boot.path.isdir(_os_boot.path.join(_d_boot, "substrate"))):
     _d_boot = _os_boot.path.dirname(_d_boot)
 _sys_boot.path.insert(0, _os_boot.path.join(_d_boot, "substrate"))
-from _precision import fmt  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+
+set_compute_dps(max(60, mp.dps))
+I_UNIT = mpc(0, 1)
 
 
 def _fmt_or_none(v):
@@ -262,12 +266,18 @@ print(f"  unit-weighted block sum: orders {comb_orders}  coeffs "
 single_x_resid = None
 single_x_star = None
 if {1, 3, 5} <= set(comb_orders):
-    a1 = mpf(str(combined[1].evalf(60)))
-    a3 = mpf(str(combined[3].evalf(60)))
+    a1_q = sp.Rational(combined[1])
+    a3_q = sp.Rational(combined[3])
+    a1 = mpf(int(a1_q.p)) / int(a1_q.q)
+    a3 = mpf(int(a3_q.p)) / int(a3_q.q)
     a5 = mpf(str(combined[5].evalf(60)))
-    # solve a1·J_3(x) = a3·J_1(x) for x, then test the over-determined a_5/a_1
-    xb = findroot(lambda xx: a1 * besselj(3, xx) - a3 * besselj(1, xx),
-                  mpf("4.5"))
+    # Solve a1·J_3(x) = a3·J_1(x) via Arb proved-sign-change rational bracket [5, 11/2],
+    # then test the over-determined a_5/a_1.
+    xb = bracket_real_root(
+        lambda xx: (arb(fmpq(int(a1_q.p), int(a1_q.q))) * xx.bessel_j(3)
+                    - arb(fmpq(int(a3_q.p), int(a3_q.q))) * xx.bessel_j(1)),
+        Fraction(5), Fraction(11, 2), dps=mp.dps,
+    )
     single_x_star = xb
     pred = besselj(5, xb) / besselj(1, xb)
     act = a5 / a1
@@ -291,10 +301,13 @@ block21_resid = None
 block21_star = None
 b21 = spectra["(2,1)"]
 if {1, 3, 5} <= set(b21["orders_present"]):
-    c = {k: mpf(str(sp.Rational(b21["coeffs"][str(k)]).evalf(60)))
-         for k in (1, 3, 5)}
-    xb2 = findroot(lambda xx: c[1] * besselj(3, xx) - c[3] * besselj(1, xx),
-                   mpf("4.5"))
+    c_rat = {k: sp.Rational(b21["coeffs"][str(k)]) for k in (1, 3, 5)}
+    c = {k: mpf(int(r.p)) / int(r.q) for k, r in c_rat.items()}
+    xb2 = bracket_real_root(
+        lambda xx: (arb(fmpq(int(c_rat[1].p), int(c_rat[1].q))) * xx.bessel_j(3)
+                    - arb(fmpq(int(c_rat[3].p), int(c_rat[3].q))) * xx.bessel_j(1)),
+        Fraction(5), Fraction(11, 2), dps=mp.dps,
+    )
     block21_star = xb2
     pred2 = besselj(5, xb2) / besselj(1, xb2)
     block21_resid = fabs(pred2 - c[5] / c[1])

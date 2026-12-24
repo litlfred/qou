@@ -1,9 +1,18 @@
 {
   "description": "Radial Vol\u00b7\u03c1 mirror test (front 1): C_knot=Vol\u00b7\u03c1/\u210f_q\u00b2 with \u03c1=tr_M and Vol(T)=Vol(\u00b3He) is refuted in DIRECTION \u2014 C_knot ratio 1.35 (>1) vs tr_M ratio 0.50 (<1), anti-correlated. scope-(a). Survivors: \u03c1\u2260tr_M or Vol(T)\u2260Vol(\u00b3He). bean qou-0g4z / front-1.",
   "free_parameters": 0,
-  "c_knot_ratio_T_over_3He": 1.3499392466585662,
-  "rho_trM_ratio_T_over_3He": 0.503784681001016,
-  "ratio_of_ratios": 2.679595663719365,
+  "c_knot_ratio_T_over_3He": 1.3500659213803998,
+  "rho_trM_ratio_T_over_3He": 0.49737040413616174,
+  "ratio_of_ratios": 2.714407431872045,
   "anti_correlated": true,
-  "verdict": "rho-eq-trM-radial-ansatz-refuted-in-direction"
+  "verdict": "rho-eq-trM-radial-ansatz-refuted-in-direction",
+  "scriptFile": "radial_volrho_mirror_test_probe.py",
+  "scriptHash": "b9ff3523f8ba",
+  "scriptCommitSha": "d42b05da1eea7f2e746a98ff1e29384da4e0cb3c",
+  "commitSha": "d42b05da1eea7f2e746a98ff1e29384da4e0cb3c",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:34:55.644956+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

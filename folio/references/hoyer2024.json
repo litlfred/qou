@@ -5,9 +5,9 @@
     "docId": "arxiv-2411.04021v1",
     "dir": "library/arxiv-2411.04021v1",
     "pdf": "library/arxiv-2411.04021v1/2411.04021v1.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 19,
-    "sections": 3,
+    "sections": 4,
     "arxiv": "2411.04021v1"
   },
   "type": "article",

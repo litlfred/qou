@@ -19,6 +19,8 @@ labelled as one.
 | 2026-12-04 (start) | 21 | baseline: 10 rows of table A + 11 rows of table B (the q₀ calibration is not counted) |
 | 2026-12-04 15:52Z | 18 | owner card "Apply all three": N16 derived, N19 derived, N21 merged into U-1; N17 reworded, no count change |
 | 2026-12-07 02:04Z | (register 26 → 24) | owner cards "Retire N25" and "Apply both": N25 derived from N20 (totality, PR 12676); N17 merged into N18 (extensivity, PR 12620); lepton restart filed under C-FW1 (PR 12635) |
+| 2026-12-19 | table B −2 | U-qJ answered (PR 15731); U-Pf closed, derived given N18 and N20 (no new choice) |
+| 2026-12-19 | table A synced to the register | N13 cited premise, N23 derived, N24 merged into N18 (all already in `intro-named-choices.md`; ledger was stale). Active mass-tower choices: N18, N20 |
 
 ## A. Named choices of the mass tower
 
@@ -28,15 +30,15 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 
 | Row | Content | Status now | Proposal | Rests on |
 |---|---|---|---|---|
-| N13 | Mass channel read on the closed-diagram layer (categorical trace) | choice | keep | — |
+| N13 | Mass channel read on the closed-diagram layer (categorical trace) | **moved to a cited premise** (Ocneanu–Jones Markov trace; register, checked 2026-12-19) | — | cited |
 | N16 | One-row colour tower: level k weighted by w_k = τ(P_k), levels summed | **closed: derived** (owner card 2026-12-04) | — (§1) | N13, rank two, def:mass-tower-su-q2-valued |
 | N17 | Slot-level additivity (source of the log in f) | **closed: merged** into N18 (owner card 2026-12-07) | — | N18 |
 | N18 | Extensivity over independent parts (pieces of a link, levels of a slot) | choice, reworded 2026-12-07 | keep | — |
 | N19 | Cluster decomposition | **closed: derived** from N18 (owner card 2026-12-04) | — (§2) | N18 |
 | N20 | Totality (defined at every fugacity x ≥ 0 and every q > 1) | choice, reworded 2026-12-07 | keep | — |
 | N21 | Binding unit Q_β(n) | **closed: merged** into U-1 (owner card 2026-12-04); scored row now in U = m_e/f/(1−ħ_q²) = 4.5450 MeV at q₀ (qbeta_e0.canonical, PR #11327) | — (§3) | U-1 |
-| N23 | Fixed presentations | choice | keep; research path: conjugation-invariant chart (§4) | — |
-| N24 | Vacuum form (sign of the subtraction) | choice, one bit | keep; group with N25 (§4) | N18 |
+| N23 | Fixed presentations | **closed: derived** (centre projection E_Z, owner 2026-12-04; register, checked 2026-12-19) | — (§4, route 3) | — |
+| N24 | Vacuum form (sign of the subtraction) | **closed: merged** into N18 (passivity above the unknot vacuum fixes λ > 0; register, checked 2026-12-19) | — | N18 |
 | N25 | Orientation x_k = 1/R̂_k | **closed: derived** from N20 (owner card 2026-12-07, PR 12676) | — | N20 |
 
 ## B. Other open inputs the mass tower depends on
@@ -46,14 +48,14 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z), u = q(q+1)/(q⁴+1) kept; E₀ = m_e/(q(q−1)) (u → 1) is the documented backup (`owner-rulings.md`, 2026-12-04 15:44Z row). Open: the electron weight w_e vs carrier coefficient (`qou-ku91`) | Drive the mass tower formula milestone |
 | C-q0 | q₀ (proton pin) | calibration, separate class | — |
 | U-ud | μ_u, μ_d in the convention-D pair mass | open inputs | Close the n–p splitting and beta-decay gaps |
-| U-mes | Meson/electron mass coincidence (bean qou-wp3y) | open, core-definition class (§5) | this thread |
+| U-mes | Meson/electron mass coincidence (bean qou-wp3y) | **separated, not adopted (2026-12-19).** The labelled trace def:labelled-mass-trace (named conditional N30) separates all three coincidences: meson/electron by the colour factor (`meson_colour_factor_ne_one`), W/μ and Z/τ by the weak label (`WeakAdjointLabel`, PR 15663). What stays open is core-definition class: no row uses the labelled mass, and making it the mass identity needs the owner's tap (§5, qou-wp3y follow-on) | this thread |
 | U-H | Higgs knot 4₁ vs T(2,8) | ruled open (owner, 2026-12-04) | Derive electroweak hypercharge and Higgs |
 | U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
 | U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
 | U-mb | Many-body coupler (binding-ratio no-go, #10573) | open; missing datum named (M1, `2026-12-04-m1-centre-chart-fusion-loss.md`): a coupler with positive connected 3- and 4-body parts that beats the pieces' fusion loss. P-cell anti-binding under E_Z explained (spectator dilution, Lean `CentreFusionDataProcessing`). Brunnian 3-body letter converged (block route): u₃ > 0 but 4.08–4.29 MeV (³H) vs AME 1.81, so the open datum is the Brunnian channel's weight. ⁴He four-body Brunnian letter (B4-Com): u₄ ≤ 1.97 MeV (proved tail at k = 5) vs AME 9.24, so it cannot carry u₄. Weight blocked: Markov = Plancherel = JW candidate ρ_k is unbounded and sign-changing at q₀ (5.6e3 at k=3); M5 (#11701) then showed the Markov state is positive at q₀; its Cauchy–Schwarz share as weight gives u₃ ≈ 2 keV (#11707). Anatomy (Dec 5): the collapse of the coupled chart is the real-q₀ magnitude of the R-eigenvalues (S₂ ×10¹⁰–10⁴⁵); the polar coupler does not collapse. | M1 sibling "Derive the many-body binding coupler" |
-| U-Pf | Bar covariance P_f and the log-det radial form (conj:mtower-verma-origin) | conjecture | this thread |
+| U-Pf | Bar covariance P_f and the log-det radial form (prop:mtower-verma-origin) | **closed (2026-12-19): derived given N18.** P_f is a proposition from N18 on the derived levels, for either statistic; the log-det reading is N18 itself (one premise, owner tap 01:27Z); the Verma weight −1 is forced by P_f; N20 fixes the sign (section below) | this thread |
 | U-rb | Ribbon bond lemma at colour k ≥ 2 | **proved for all k** (Dec 4, `RibbonBondColour.lean`, thread M3); hypothesis: upper piece's own cut | M3 |
-| U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | open | this thread |
+| U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | **answered (2026-12-19): neither.** J_k(G) is Habiro's closed Borromean formula, a polynomial in x_k = q^{2(k+1)} + q^{−2(k+1)} in the Askey–Wilson basis, so the recurrence is Askey–Wilson / q-Racah type (section below) | this thread |
 | U-bond | γγ bond selection (N11) | choice, owned by the register thread | Close and group the N1–N29 items |
 
 Closed today and kept here for the record: lepton words e = Hopf, μ = T(2,4),
@@ -894,3 +896,108 @@ cell derived from it. Proposal: count −1 (retire N25 into N20 reworded as "tot
 until then the register is unchanged. Caveat: direction (i) asks for the whole half-line x ≥ 0,
 while the chart only realises x ∈ (0, 1]; that is the content of the principle, not a derivation
 (M5 flag above stands: positivity on the realised range alone does not select exclusion).
+
+## qou-wp3y follow-on (2026-12-18): the weak label V ⊗ V* separates W/μ and Z/τ
+
+Lean `QOU/MassTheory/WeakAdjointLabel.lean` (Mathlib). For U_q(sl₂), V* ≅ V and V ⊗ V* ≅ V₂ ⊕ V₀,
+so a boson strand (label 𝟙 ⊠ V⊗V*, read as its 2-cable) evaluates as the sum over the summands of
+each component. W = σ₁⁴, Z = σ₁⁶ are T(2,4), T(2,6) with both components coloured V ⊗ V*; μ, τ
+are the same links coloured V, V. Two-colour traces from `LeptonTwoColourTorus` (Rosso–Jones,
+cited). Separator: the h² coefficient of log(J/U), which no monomial normalisation and no unlink
+normalisation changes.
+
+| pair (link) | boson, V ⊗ V* | lepton, V |
+|---|---|---|
+| general T(2,2k) | 6k² | 3k²/2 |
+| W / μ, T(2,4) | 24 | 6 |
+| Z / τ, T(2,6) | 54 | 27/2 |
+
+Proved for every k: `boson_kappa_two`, `lepton_kappa_two`, `boson_ne_lepton` (k ≥ 1), `W_ne_mu`,
+`Z_ne_tau`; the boson multiset has 16 terms and no h¹ term. `boson_reads_double_lk`: a boson on
+T(2,2k) has the h² coefficient of a lepton of linking number 2k (the 2-cable doubles the linking
+between the bundles' strands, and only the V₂ ⊗ V₂ summand pair contributes). Caveat checked in
+Python: the V⊗V*-coloured Hopf link has the same h² coefficient as the V-coloured T(2,4), but the
+two normalised traces differ as polynomials, so higher cumulants separate them.
+
+Gap move for qou-wp3y: the labelled trace now separates all three coincidences. Meson/electron
+by the colour factor (N30, `meson_colour_factor_ne_one`), and W/μ, Z/τ by the weak label (this
+file). No new named choice: the label V ⊗ V* was already part of def:labelled-mass-trace; this
+makes its evaluation explicit. Nothing is scored, since no row uses the labelled mass yet.
+## U-qJ (2026-12-19): the nucleon colour trace is Habiro's Borromean formula
+
+Literature first. Habiro, *On the colored Jones polynomials of some simple links*, RIMS Kôkyûroku
+1172 (2000) 34–43 (library `1172-3`, Results), gives the coloured Jones polynomial of the
+Borromean rings as a terminating sum. The production nucleon G = (σ₀σ₁⁻¹)³ closes to the
+Borromean rings, and the production engine matches the formula with the sign (−1)^i and a = q:
+
+J_k(G) = Σ_{i=0}^{k} (−1)^i h^{4i} ([k+i+1]!/[k−i]!)³ ([i]!)²/([2i+1]!)²,  h = q − q⁻¹.
+
+Probe `computations/probes/mtower/uqj_borromean_habiro_probe.py` (preregistered: relative 1e-40).
+It matches the fusion engine at q₀ for k = 1..20, with worst relative difference 9.3e-69
+(output `uqj_borromean_habiro_probe.out.txt`). This independently checks the production engine at
+every production colour, which is new: until now it was only cross-checked against F6b for k ≤ 3.
+
+Structure (Lean `QOU/MassTheory/NucleonColourCyclotomic.lean`, comm ring with q a unit, sorry-free):
+`brace_pair` gives {a+j}{a−j} = x_a − y_j, so J_k(G)/[k+1]³ is a polynomial in the one colour
+variable x_k = q^{2(k+1)} + q^{−2(k+1)}, written in the Habiro basis ∏_{j≤i}(x − y_j).
+`habiro_basis_eq_aw` identifies that basis with the Askey–Wilson basis (az, a/z; q²)_i, where
+z = q^{2(k+1)} and a = q². So the colour recurrence sits at the top of the q-Askey scheme
+(Askey–Wilson / q-Racah), not at the little q-Jacobi or q-Bessel level the row asked about.
+
+Consequences:
+- The sum alternates. At real q₀ it cancels heavily (max|term|/|J| ≈ 14 to 32 for k ≥ 5), and
+  J_k(G) changes sign (J₅ = −33.9, J₈ < 0, J₁₀ < 0). The engine reproduces these signs, so they
+  are not numerical artefacts.
+- J_k(G) is exact in O(k) terms, so no recoupling engine is needed for the nucleon trace itself.
+  The centre chart still needs the per-channel traces, and the 4-strand bond words are not
+  Borromean, so production still needs the engine there.
+- Bean `qou-mtrc` (the q-holonomic recurrence for the tail): no longer needed for the tail, which
+  is bounded by `ColourTailBound` (F8). The recurrence now exists explicitly (q-Zeilberger on a
+  q-hypergeometric summand; Garoufalidis–Lê 2005 guarantee one).
+
+## U-Pf (2026-12-19): closed, derived given N18
+
+Re-check of row U-Pf against main after the M2 thread's merges. Nothing new is chosen; each piece
+of the row is now a result on main that rests only on named choices already in the register.
+
+- **P_f.** `prop:mtower-verma-origin` is a proposition, not a conjecture: given extensivity on the
+  levels of a slot (N18, assumed principle 2) and the derived levels K_m = q^{−(2m+1)}
+  (`FramingLevels.lean`), every slot coefficient is s^{n+1}/(n[n]_q), bar invariant for either
+  statistic s = ±1 (Lean `SlotBarCovariance.slot_coeff_bar_invariant_any_statistic`,
+  `Backing.MtowerVermaOrigin.mtower_verma_origin`; level sum as a formal power series in t = q^{−1},
+  no limit).
+- **Log-det radial form.** The K-normalised log-determinant over M(−ρ) and slot-level additivity are
+  one premise (owner tap 01:27Z Dec 19, decision cmsg_01CLiYvjTLE97k3bqmy2GDQM4iC897XxmwWDg1QpDabpLz;
+  `docs/audits/2026-12-19-n18-one-slot-premise.md`; Lean `SlotFockTrace.det_one_add_prodMap`,
+  `cost_union`, `SlotLogUniqueness.primitive_coeff_cleared`). So it is N18, not a separate input.
+- **Verma weight.** Among lowering ladders of highest weight λ, P_f holds only at λ = −1 when q has
+  no torsion (PR 15453, Lean `MTower.VermaWeight.bar_covariant_iff`). The module is forced, not chosen.
+- **Statistic.** Exclusion vs bosonic is N20 (totality, item 5), one sign: the bosonic slot at q is the
+  exclusion slot at −q (`SlotStatisticSwap.exclusion_neg_eq_bosonic`). Production fugacities lie in
+  (0, 1), so this sign changes no production value.
+
+So U-Pf leaves table B. Its content is carried by N18 and N20, which stay in table A as choices.
+Not closed by this: the strand-tower route to the radial levels stays refuted
+(`SlotTransport.functional_affine`), which is a negative result, not an open input.
+
+## N20 after the sign-bit rulings (2026-12-19): no further narrowing
+
+Question: do the Dec 18 sign-bit rulings (one bit, the deck q ↔ q⁻¹; the root q > 1 clause of
+the calibration) settle N20, the slot statistic?
+
+No. `SlotStatisticSwap.exclusion_neg_eq_bosonic` shows that the slot depends on a pair: the per-level
+factor ℓ (exclusion ln(1 + y) or bosonic −ln(1 − y)) and the sign of the level ladder
+(±q^{−(2m+1)}, type 1 or type −1 Verma module). Only their product is visible, since
+(exclusion, −ladder) = (bosonic, +ladder). The ladder sign is already fixed by the definitions: the
+levels are the de-framing by θ = +q² (`FramingLevels.theta_plus_field`, `level_weight_eq_deframing`), and
+the calibration's root clause fixes q > 1. Neither fixes ℓ. N18 does not fix ℓ either:
+`SlotLogUniqueness` forces the cost to be the logarithm of the joint factor, but whether a level's own
+factor is 1 + y (exterior Fock trace) or (1 − y)⁻¹ (symmetric) comes before that. So N20 stays as one
+bit, now located exactly: the per-level Fock factor, exterior or symmetric. Production values do not
+depend on it (all x_k ∈ (0, 1)).
+
+N13 is no longer a choice in the register (cited premise, Ocneanu–Jones Markov trace), and the
+Markov-compatible chart is a proved no-go (PR 11693), so there is nothing to narrow there.
+
+Active mass-tower choices after this pass: N18 (extensivity) and N20 (one bit, the per-level Fock
+factor). Remaining table B rows owned here: U-mes (separated; adoption is the owner's core-definition tap).

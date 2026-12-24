@@ -63,23 +63,26 @@ theorem hookLength_pos {mu : YoungDiagram} {c : ℕ × ℕ} (hc : c ∈ mu.cells
   simp only [hookLength]
   omega
 
+variable {R : Type*} [Field R]
+
 /-- **The numerator factor at convention `D`, in closed form.**
 
 `q² − 1 − q·z = −1/(q²+1)` at `z = q³/(q²+1)`, which collapses the two terms into
 a single difference of powers. -/
-theorem ocneanuNumFactor_conventionD {R : Type*} [Field R] (q : R)
+theorem ocneanuNumFactor_conventionD (q : R)
     (hq21 : q ^ 2 + 1 ≠ 0) (i j : ℕ) :
     q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
         + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1))
       = (q ^ (2 * j + 4) - q ^ (2 * i)) / (q ^ 2 + 1) := by
-  field_simp
-  ring
+  have e : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq21
+  simp only [div_eq_mul_inv]
+  linear_combination (-(q ^ (2 * i) * (q ^ 2 - 1))) * e
 
 /-- **The numerator factor is nonzero off content `−2`**, given `hgen`.
 
 `i ≤ j + 1` is what an at-most-two-row shape supplies (`i ≤ 1 ≤ j + 1`); it makes
 the exponent gap `j + 2 - i` positive, and `hgen` does the rest. -/
-theorem ocneanuNumFactor_conventionD_ne_zero {R : Type*} [Field R] (q : R)
+theorem ocneanuNumFactor_conventionD_ne_zero (q : R)
     (hq0 : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
     (hgen : ∀ k : ℕ, 0 < k → (q ^ 2 : R) ^ k ≠ 1) (i j : ℕ) (hij : i ≤ j + 1) :
     q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
@@ -108,7 +111,7 @@ theorem row_le_one_of_rowLen_two_eq_zero {mu : YoungDiagram} (h : mu.rowLen 2 = 
 
 Complementary to `ocneanuWeight_conventionD_eq_zero_of_three_rows`, and — see the
 module docstring — **not** conditional on Wenzl's theorem. -/
-theorem ocneanuWeight_conventionD_ne_zero_of_two_rows {R : Type*} [Field R] (q : R)
+theorem ocneanuWeight_conventionD_ne_zero_of_two_rows (q : R)
     (hq0 : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
     (hgen : ∀ k : ℕ, 0 < k → (q ^ 2 : R) ^ k ≠ 1)
     (mu : YoungDiagram) (h : mu.rowLen 2 = 0) :
