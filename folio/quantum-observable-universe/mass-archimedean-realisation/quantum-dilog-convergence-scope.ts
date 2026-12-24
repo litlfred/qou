@@ -2,6 +2,12 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:quantum-dilog-convergence-scope",
+  computation: {
+    engine: "mpmath",
+    script: "computations/q_pinning_50_digit.py",
+    witness: "computations/q-pinning-50-digit.witness.json",
+    status: "verified",
+  },
   title: "Scope of the quantum-dilogarithm convergence: large values near the unit circle",
   interprets: "prop:quantum-dilog-convergence",
   uses: ["prop:quantum-dilog-convergence", "ident:mass-endomorphism-tower"],

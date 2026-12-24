@@ -375,7 +375,10 @@ def _run_main():
     wb.add_data("gamma_gap_last", mp.nstr(gap_last, 8))
     wb.add_data("both_approaching_common_order", approaching_common)
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates D-ladder parity-odd singularity probe at canonical proton anchor q_parameter.Q_MP",
+    })
     return 0
 
 

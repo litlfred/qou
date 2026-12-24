@@ -12,7 +12,6 @@ import QOU.Confinement.DoubleMagicDeltaI
 import QOU.Confinement.GramIndefinite
 import HeckeTemperleyLieb.HeckeEnergyPositivity
 import QOU.Confinement.HeckeEngine
-import QOU.Confinement.MagicLadderEquivalences
 import QOU.Confinement.NuclearOperatorRegimes
 import QOU.Confinement.NuclearRegimeShellRule
 import QOU.Confinement.NucleonNFWitness

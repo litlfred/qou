@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T13:25:11.010458+00:00",
-  "commitSha": "e7023caf922cf10fef0137054dd0e6f8c0e0668e",
+  "computedAt": "2026-12-24T15:10:31.369862+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "odd_half_transformed",
@@ -21,8 +21,8 @@
   "durationMs": 0,
   "computation": "qbeta-dladder-parity-odd-singularity-even-order",
   "scriptFile": "qbeta_dladder_parity_odd_singularity_even_order_probe.py",
-  "scriptHash": "d116c967c716",
-  "scriptCommitSha": "e7023caf922cf10fef0137054dd0e6f8c0e0668e",
+  "scriptHash": "554417248a2a",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -35,7 +35,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -77,5 +78,8 @@
     "gamma_gap_last": "0.0069821726",
     "both_approaching_common_order": true,
     "verdict": "PART 1 (odd S-carrier half): Borel–Leroy(s≈0.068) singularity ρ_odd = 0.016017886; nearest parameter-free candidate Vol/2pi=0.323066 is 95.0% off — NO clean constant at this precision, ρ_odd is an unresolved location (measurement only). PART 2 (parity Gevrey orders): at k=31 BOTH parities' local Gevrey γ are still DECREASING toward a common small value (even γ≈0.08475, odd γ≈0.07777, gap 0.00698) — consistent with a SINGLE small Gevrey order (~0.07–0.09) for the whole ladder, the even/odd distinction of #3861 softening as a finite-k estimator artifact rather than two genuinely-different fixed orders. Neither parity's γ is converged at k=31 — no single Gevrey order is CLAIMED. Scope-(a): ρ_odd is a singularity LOCATION not a c₃/S value; no c_k wired; no fit; no tier change."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates D-ladder parity-odd singularity probe at canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

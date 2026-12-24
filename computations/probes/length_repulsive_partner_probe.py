@@ -1,6 +1,6 @@
 """Preregistered in docs/audits/length-dimensional/2026-12-19-repulsive-partner-prereg.md (scope a)."""
 import json, random
-from mpmath import mpf, exp, log, sqrt, findroot
+from mpmath import mpf, exp, log, sqrt, lambertw, e as mp_e
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
 from qou_substrate.constants import q_at
@@ -13,18 +13,16 @@ Ls = {"lpi": lpi, "xi_pi": lpi / sqrt(2), "lamC_q(q-1)": lamC * q * (q - 1),
       "xi_eps": hc / (sqrt(2) * eps)}
 Ks = {"1/2": mpf(1) / 2, "1": mpf(1), "3/2": mpf(3) / 2}
 def dstar(m, K, L):
-    A = 2 * K * hc**2 / m  # f(d)=eps/L*exp(-d/L) d^3 - A ; E'=eps/L e^{-d/L}-2K hc^2/(m d^3)
-    g = lambda d: eps / L * exp(-d / L) * d**3 - A
-    # stable minimum is the smaller root of g where g crosses zero upward
-    out = []
-    prev = None
-    for i in range(1, 4000):
-        d = mpf(i) / 100
-        v = g(d)
-        if prev is not None and prev < 0 <= v:
-            out.append(findroot(g, d, tol=mpf("1e-20")))
-        prev = v
-    return out[0] if out else None
+    # Exact closed form for (eps/L) * exp(-d/L) * d^3 = A:
+    # (-d/(3L)) * exp(-d/(3L)) = -(1/3) * (A / (eps * L^2))^(1/3) = z.
+    # The smaller (stable-minimum) root d < 3L is the principal branch W_0(z),
+    # existing iff z >= -1/e.
+    A = 2 * K * hc**2 / m
+    z = -((A / (eps * L**2)) ** (mpf(1) / 3)) / 3
+    if z < -1 / mp_e:
+        return None
+    d = -3 * L * lambertw(z, 0)
+    return d if d <= 40 else None
 fam = {}
 for mn, m in ms.items():
     for kn, K in Ks.items():

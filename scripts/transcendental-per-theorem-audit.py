@@ -116,10 +116,13 @@ DEBT = {
 }
 RX = {k: re.compile(v) for k, v in DEBT.items()}
 OPEN_REAL = re.compile(r"^\s*open\b[^\n]*\b(?:Real|Complex)\b", re.M)
+OPEN_FOURIER = re.compile(r"^\s*open\b[^\n]*\bFourierTransform\b", re.M)
 BARE_PI = re.compile(r"(?<![\w.])π(?![\w])")
 # Under `open Real` / `open Complex` the functions are written bare: `sin θ`, `cos (π / m)`,
 # `exp x`. Counted only in a module that opens the namespace.
 BARE_TRIG = re.compile(r"(?<![\w.'])(?:sin|cos|tan|exp|log|arctan|arcsin|arccos|sinh|cosh|tanh|sqrt)(?![\w'₀-₉])")
+# Under `open FourierTransform` / `open scoped FourierTransform`, `𝓕` denotes the Fourier integral.
+BARE_FOURIER = re.compile(r"(?<![\w.])𝓕(?![\w])")
 CARRIER = re.compile(r"ℝ|ℂ|\bReal\b|\bComplex\b")
 DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\s+)*"
@@ -156,10 +159,13 @@ def strip_comments(src: str) -> str:
     return "".join(out)
 
 
-def debts(text: str, open_real: bool, reals: set[str] | None = None) -> list[str]:
+def debts(text: str, open_real: bool, reals: set[str] | None = None,
+          open_fourier: bool = False) -> list[str]:
     cls = {k for k, rx in RX.items() if rx.search(text)}
     if open_real and (BARE_PI.search(text) or BARE_TRIG.search(text)):
         cls.add("transcendental")
+    if open_fourier and BARE_FOURIER.search(text):
+        cls.add("calculus")
     if reals and real_power(text, reals):
         cls.add("transcendental")
     return sorted(cls)
@@ -390,12 +396,13 @@ def scan_module(p: Path, defrx: re.Pattern | None = None, shortrx: re.Pattern | 
     code = strip_comments(raw)
     code = re.sub(r"^import\s+[^\n]*$", "", code, flags=re.M)
     open_real = bool(OPEN_REAL.search(code))
+    open_fourier = bool(OPEN_FOURIER.search(code))
     var_types: dict[str, bool] = {}
     for v in VARIABLE.finditer(code):
         g = v.group(0)
         var_types.update(typed_names(g[len("variable"):], header=True))
     var_reals = {n for n, r in var_types.items() if r}
-    ctx = any(debts(v.group(0), open_real, var_reals) for v in VARIABLE.finditer(code))
+    ctx = any(debts(v.group(0), open_real, var_reals, open_fourier) for v in VARIABLE.finditer(code))
     starts = [(m.start(), m.group(1), m.group(2), m.end()) for m in DECL.finditer(code)]
     stops = [m.start() for m in STOP.finditer(code)]
     decls = []
@@ -408,7 +415,8 @@ def scan_module(p: Path, defrx: re.Pattern | None = None, shortrx: re.Pattern | 
         stmt, proof = split_statement(body)
         local = typed_names(code[hdr:nxt], header=True)
         reals = {n for n in var_reals if local.get(n, True)} | {n for n, r in local.items() if r}
-        sd, pd = debts(stmt, open_real, reals), debts(proof, open_real, reals)
+        sd = debts(stmt, open_real, reals, open_fourier)
+        pd = debts(proof, open_real, reals, open_fourier)
         bound = bound_names(body) if defrx is not None else set()
         oa = frozenset(own_analytic)
         if defrx is not None and not sd and uses_definition(stmt, defrx, bound, own, oa):
@@ -598,6 +606,9 @@ SELFTEST = [
     ("def m (x q : ℝ) : ℕ := 0\ntheorem t (x q : ℝ) : x * q ^ (m x q) ≤ x := sorry", "algebraic"),
     ("theorem t (z : ℂ) (n : ℕ) : (z ^ n).re = (z ^ n).re := rfl", "algebraic"),
     ("theorem t (z : ℂ) : Complex.normSq z = z.re * z.re + z.im * z.im := sorry", "algebraic"),
+    ("open MeasureTheory Complex FourierTransform\ntheorem fourier_even_real {r : ℝ → ℝ} (h : ∀ x, r (-x) = r x) (u : ℝ) : conj (𝓕 (fun x => (r x : ℂ)) u) = 𝓕 (fun x => (r x : ℂ)) u := sorry", "archimedean"),
+    ("open scoped FourierTransform\ntheorem t (f : ℝ → ℂ) (u : ℝ) : 𝓕 f u = 𝓕 f u := rfl", "archimedean"),
+    ("def 𝓕 (x : ℝ) : ℝ := x\ntheorem t (x : ℝ) : 𝓕 x = x := rfl", "algebraic"),
 ]
 
 
