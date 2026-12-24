@@ -12173,3 +12173,7 @@ import QOU.Transcendental.Nuclear.BetaCoulomb2Exact
 import QOU.Nuclear.StateKeyedHeckeProjectors
 import QOU.StandardModel.SectorLeptoquarkElimination
 import QOU.Nuclear.FiniteFiltrationBetaDecay
+import QOU.Core.BetaRatePrefactor
+import QOU.Core.FormCQDilogBridge
+import QOU.StandardModel.Option4WeakVertex
+import QOU.StandardModel.Sector5QEDRunning
