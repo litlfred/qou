@@ -37,35 +37,48 @@ theorem exists_triangle {a b c : Fin 3 → ℝ} (h : Frame ℝ a b c) : ∃ M : 
   have hli : LinearIndependent ℝ ![u, v] := LinearIndependent.pair_iff.2 fun s t e => h s t e
   have hn : crossProduct u v ≠ 0 := crossProduct_ne_zero_iff_linearIndependent.2 hli
   set n := crossProduct u v with hnd
-  let A : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of ![![u 0, v 0, n 0], ![u 1, v 1, n 1], ![u 2, v 2, n 2]]
-  have hdet : 0 < A.det := by
-    have e : A.det = n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 := by
-      have e0 : n 0 = u 1 * v 2 - u 2 * v 1 := by rw [hnd, cross_apply]; rfl
-      have e1 : n 1 = u 2 * v 0 - u 0 * v 2 := by rw [hnd, cross_apply]; rfl
-      have e2 : n 2 = u 0 * v 1 - u 1 * v 0 := by rw [hnd, cross_apply]; rfl
-      rw [Matrix.det_fin_three]
-      simp only [A, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-      rw [e0, e1, e2]; ring
-    rw [e]
-    by_contra hcon
-    refine hn (funext fun i => ?_)
-    have h0 := sq_nonneg (n 0)
-    have h1 := sq_nonneg (n 1)
-    have h2 := sq_nonneg (n 2)
-    have k0 : n 0 = 0 := pow_eq_zero_iff two_ne_zero |>.1 (by linarith)
-    have k1 : n 1 = 0 := pow_eq_zero_iff two_ne_zero |>.1 (by linarith)
-    have k2 : n 2 = 0 := pow_eq_zero_iff two_ne_zero |>.1 (by linarith)
+  -- the linear map with columns `u, v, s • n`, and the sign `s` that makes its determinant positive
+  let A : ℝ → (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) := fun s =>
+    (LinearMap.proj 0).smulRight u + (LinearMap.proj 1).smulRight v + (LinearMap.proj 2).smulRight (s • n)
+  have hA : ∀ s x, A s x = x 0 • u + x 1 • v + x 2 • (s • n) := fun s x => by simp [A]
+  have hinj : Function.Injective (A 1) := by
+    rw [injective_iff_map_eq_zero]
+    intro x hx
+    rw [hA, one_smul] at hx
+    have h2 : x 2 = 0 := by
+      have e := congrArg (dotProduct n) hx
+      have h1 : dotProduct n u = 0 := by rw [dotProduct_comm]; exact dot_self_cross u v
+      have h2 : dotProduct n v = 0 := by rw [dotProduct_comm]; exact dot_cross_self u v
+      rw [dotProduct_add, dotProduct_add, dotProduct_smul, dotProduct_smul, dotProduct_smul, h1, h2, smul_zero, smul_zero,
+        add_zero, zero_add, dotProduct_zero, smul_eq_mul] at e
+      refine (mul_eq_zero.1 e).resolve_right fun e => hn (funext fun i => ?_)
+      exact mul_self_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg fun j _ => mul_self_nonneg (n j)).1 e i (Finset.mem_univ i))
+    rw [h2, zero_smul, add_zero] at hx
+    obtain ⟨h0, h1⟩ := h _ _ hx
+    funext i
     fin_cases i
-    exacts [k0, k1, k2]
-  let g : (Fin 3 → ℝ) →ᵃ[ℝ] (Fin 3 → ℝ) := (Matrix.toLin' A).toAffineMap + AffineMap.const ℝ _ a
-  have hg : ∀ x, g x = x 0 • u + x 1 • v + x 2 • n + a := fun x => by
-    change Matrix.toLin' A x + a = _
-    congr 1
-    ext i
-    rw [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
-    fin_cases i <;> simp [A] <;> ring
-  have hlin : g.linear = Matrix.toLin' A := by simp [g]
-  have hgd : 0 < LinearMap.det g.linear := by rw [hlin, LinearMap.det_toLin']; exact hdet
+    exacts [h0, h1, h2]
+  have hne : LinearMap.det (A 1) ≠ 0 := fun e => by
+    have := LinearMap.bot_lt_ker_of_det_eq_zero e
+    rw [LinearMap.ker_eq_bot.2 hinj] at this
+    exact lt_irrefl _ this
+  have hneg : LinearMap.det (A (-1)) = -LinearMap.det (A 1) := by
+    have e : A (-1) = A 1 ∘ₗ LinearMap.pi fun i => ((![1, 1, -1] : Fin 3 → ℝ) i • (LinearMap.id : ℝ →ₗ[ℝ] ℝ)) ∘ₗ LinearMap.proj i := by
+      refine LinearMap.ext fun x => ?_
+      rw [LinearMap.comp_apply, hA, hA]
+      simp
+    rw [e, LinearMap.det_comp, LinearMap.det_pi]
+    simp [Fin.prod_univ_three]
+  obtain ⟨s, hs⟩ : ∃ s, 0 < LinearMap.det (A s) := by
+    rcases hne.lt_or_gt with h | h
+    · exact ⟨-1, by rw [hneg]; exact neg_pos.2 h⟩
+    · exact ⟨1, h⟩
+  let g : (Fin 3 → ℝ) →ᵃ[ℝ] (Fin 3 → ℝ) := (A s).toAffineMap + AffineMap.const ℝ _ a
+  have hg : ∀ x, g x = x 0 • u + x 1 • v + x 2 • (s • n) + a := fun x => by
+    change A s x + a = _
+    rw [hA]
+  have hlin : g.linear = A s := by simp [g]
+  have hgd : 0 < LinearMap.det g.linear := by rw [hlin]; exact hs
   have hgi : Function.Injective g := g.linear_injective_iff.1 (injective_of_det_pos hgd)
   obtain ⟨M, hM⟩ := unknot.exists_map hgi
   refine ⟨M, ?_, deltaEquiv_affine (by simp) hgd hM⟩
@@ -138,7 +151,7 @@ lemma frame_of_meets {A : Finset V} (h : MeetsProperly pos A A) {a b c : V} (ha 
     refine ⟨1 / (3 * (1 + |u| + |v|)), by positivity, ?_, ?_, ?_⟩
     all_goals
       have e : ∀ x : ℝ, 1 / 3 + 1 / (3 * (1 + |u| + |v|)) * x = (1 + |u| + |v| + x) / (3 * (1 + |u| + |v|)) := fun x => by
-        field_simp
+        rw [eq_div_iff (by positivity), add_mul, mul_right_comm (1 / _) x, one_div_mul_cancel (by positivity)]; ring
     · rw [e]; exact div_nonneg (by linarith [neg_abs_le u, abs_nonneg v]) (by positivity)
     · rw [e]; exact div_nonneg (by linarith [neg_abs_le v, abs_nonneg u]) (by positivity)
     · rw [sub_eq_add_neg, ← mul_neg, e]
