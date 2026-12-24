@@ -38,7 +38,6 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 WORK_DPS = 95
 OUT_DPS = 85
 flint.ctx.dps = WORK_DPS + 20
-mp.mp.dps = WORK_DPS
 
 
 def _s(x: mp.mpf, dps: int = OUT_DPS) -> str:
@@ -463,4 +462,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    with mp.workdps(WORK_DPS):
+        raise SystemExit(main())
