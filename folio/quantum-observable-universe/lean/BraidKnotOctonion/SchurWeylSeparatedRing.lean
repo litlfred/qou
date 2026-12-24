@@ -1,26 +1,27 @@
-import BraidKnotOctonion.HeckeSemisimpleCriterion
+import BraidKnotOctonion.HeckeSplittingUniform
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 
 /-!
 # Quantum Schur–Weyl blocks over a commutative ring
 
-`R` is a commutative ring and `q` a unit such that `q^{2k} - 1` is a unit for `1 ≤ k ≤ m + 1`
-(`SeparatedUpTo q (m + 1)`). Over a field this holds for every `m` exactly when `q` is not a root of
-unity. The seminormal splitting `H_{m+1}(q) ≅ ∏_λ End(V_λ)` (`heckeSplitting`) then acts on
-`(R^d)^{⊗(m+1)}`.
+`R` is a commutative ring and `q` a unit such that `1 + q² + ⋯ + q^{2(k-1)}` is a unit for
+`2 ≤ k ≤ m + 1` (`QIntUnits q (m + 1)`). At `q = 1` this says that `(m + 1)!` is a unit, and `H`
+is the group algebra of the symmetric group. Over a field of characteristic `0` it holds for every
+`m` when `q² = 1` or `q` is not a root of unity. The seminormal splitting `H_{m+1}(q) ≅ ∏_λ
+End(V_λ)` (`splitting`) then acts on `(R^d)^{⊗(m+1)}`.
 
 * `block h lam`: the image of the central idempotent of `λ`. `sum_block`: each tensor is the sum of
   its components in the blocks.
-* `block_eq_range`: `block h lam ≅ M_λ ⊗ S_λ`, as the space of functions from the standard tableaux of
-  shape `λ` to the multiplicity space `M_λ`; `H_{m+1}(q)` acts on the tableaux by the seminormal
+* `block_eq_range`: `block h lam ≅ M_λ ⊗ S_λ`, as the space of functions from the standard tableaux
+  of shape `λ` to the multiplicity space `M_λ`; `H_{m+1}(q)` acts on the tableaux by the seminormal
   form and trivially on `M_λ` (`Module.SplitIsotypic.rep_isotypicEquiv`).
 * `block_eq_bot`: the block of `λ` is zero when `λ` has more than `d` rows.
 
-For `block_eq_bot`, evaluate the translates `E_{T b} x` at a weakly decreasing word `w`. Suppose that
-`w` has the same letter at `a` and `a + 1`, and that `a + 1` is not in a later column of `T` than `a`.
-Then `σ_a` multiplies the coefficient by `q`, and by the seminormal entry `a_ρ` up to coefficients
-that vanish by induction. As `q - a_ρ` is a unit, the coefficient is `0`. If there is no such `a`, then
-`T` has at most `d` rows (`row_lt`).
+For `block_eq_bot`, evaluate the translates `E_{T b} x` at a weakly decreasing word `w`. Suppose
+that `w` has the same letter at `a` and `a + 1`, and that `a + 1` is not in a later column of `T`
+than `a`. Then `σ_a` multiplies the coefficient by `q`, and by the seminormal entry `a_ρ` up to
+coefficients that vanish by induction. As `q - a_ρ` is a unit, the coefficient is `0`. If there is
+no such `a`, then `T` has at most `d` rows (`row_lt`).
 
 -- Ref: [jimbo1986] M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang–Baxter
 --   equation*, Lett. Math. Phys. 11 (1986) 247–252.
@@ -30,7 +31,9 @@ set_option autoImplicit false
 
 namespace QOU.SchurWeyl.SeparatedRing
 
-open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.SemisimpleCriterion
+open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.UniformSplitting
+open QOU.SchurWeyl.SemisimpleCriterion hiding rep rep_σ rep_qJM repAll repAll_apply repAll_bijective
+  repAll_surjective diagAlg isUnit_coupling single_elem_mem single_elem_self_mem
 open QOU.SchurWeyl.QuantumGLRing (Tensor braidEnd rhoGL rhoGL_σ)
 open Module.SplitIsotypic
 
@@ -38,27 +41,54 @@ noncomputable section
 
 variable {R : Type*} [CommRing R] {q : Rˣ} {m d : ℕ}
 
-/-- Units `q^{2k} - 1` for `k ≥ 1` separate all contents. -/
-theorem separatedUpTo_of_units (h : ∀ k : ℕ, 0 < k → IsUnit ((q : R) ^ (2 * k) - 1)) (n : ℕ) :
-    SeparatedUpTo q n := by
-  intro x hx _
-  have hp : ∀ k : ℕ, qpow2 q (k : ℤ) = (q : R) ^ (2 * k) := fun k => by
-    unfold qpow2
-    rw [show (2 * (k : ℤ)) = ((2 * k : ℕ) : ℤ) by push_cast; rfl, zpow_natCast,
-      Units.val_pow_eq_pow_val]
-  obtain ⟨k, rfl | rfl⟩ := x.eq_nat_or_neg
-  · rw [hp]; exact h k (by omega)
-  · have e : qpow2 q (-(k : ℤ)) - 1 = -qpow2 q (-(k : ℤ)) * ((q : R) ^ (2 * k) - 1) := by
-      rw [← hp]; linear_combination qpow2_neg_mul q (k : ℤ)
-    rw [e]
-    exact (Units.isUnit _).neg.mul (h k (by omega))
+/-- Units `q^{2k} - 1` for `1 ≤ k ≤ n` are enough. -/
+theorem qIntUnits_of_isUnit_sub_one {n : ℕ}
+    (h : ∀ k : ℕ, 1 ≤ k → k ≤ n → IsUnit ((q : R) ^ (2 * k) - 1)) : QIntUnits q n :=
+  fun k h1 hk => by
+    have := h k h1 hk
+    rw [pow_mul, ← mul_geom_sum] at this
+    exact isUnit_of_mul_isUnit_right this
+
+theorem qIntUnits_of_units (h : ∀ k : ℕ, 0 < k → IsUnit ((q : R) ^ (2 * k) - 1)) (n : ℕ) :
+    QIntUnits q n :=
+  qIntUnits_of_isUnit_sub_one fun k hk _ => h k hk
+
+/-- Units `q^{2x} - 1` for `0 < |x| ≤ n` are enough. -/
+theorem _root_.QOU.SchurWeyl.SemisimpleCriterion.SeparatedUpTo.qIntUnits {n : ℕ}
+    (h : SeparatedUpTo q n) : QIntUnits q n := fun k h1 hk => by
+  have := h k (by omega) (by simpa using hk)
+  rw [← sq_sub_one_mul_qz, qz_natCast] at this
+  exact isUnit_of_mul_isUnit_right this
+
+/-- At `q = 1` the condition is that `n!` is a unit. -/
+theorem qIntUnits_one_iff {n : ℕ} :
+    QIntUnits (1 : Rˣ) n ↔ IsUnit (n.factorial : R) := by
+  simp only [QIntUnits, Units.val_one, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+    mul_one]
+  constructor
+  · intro h
+    rw [← Finset.prod_range_add_one_eq_factorial, Nat.cast_prod, IsUnit.prod_iff]
+    intro k hk
+    exact h (k + 1) (by omega) (Finset.mem_range.mp hk)
+  · intro h k h1 hk
+    exact isUnit_of_dvd_unit (Nat.cast_dvd_cast (Nat.dvd_factorial h1 hk)) h
+
+/-- **The multiplicative Jucys–Murphy elements act diagonally**, by `q^{2c}` with `c` the content.
+-/
+theorem rep_qJM (h : QIntUnits q (m + 1)) (μ : YoungDiagram) (k : ℕ) (hk : k < m + 1)
+    (f : SeminormalGeneral.SYT μ (m + 1) → R) (T : SeminormalGeneral.SYT μ (m + 1)) :
+    rep h μ (qJM R (q : R) ((q⁻¹ : Rˣ) : R) m k) f T = qpow2 q (cont (T.1 ⟨k, hk⟩).1) * f T := by
+  rw [QOU.SchurWeyl.HeckeSeparable.qJM_eq _ _ q.mul_inv, map_add, map_one, map_smul,
+    LinearMap.add_apply, LinearMap.smul_apply, Pi.add_apply, Pi.smul_apply, rep_jm h μ k hk, Module.End.one_apply, smul_eq_mul]
+  linear_combination f T * sq_sub_one_mul_qz q (cont (T.1 ⟨k, hk⟩).1)
+    - qz q (cont (T.1 ⟨k, hk⟩).1) * f T * q.inv_mul
 
 /-- The splitting, with the endomorphisms written in the basis of standard tableaux. -/
-def wed (h : SeparatedUpTo q (m + 1)) :=
-  (heckeSplitting (R := R) h).trans
+def wed (h : QIntUnits q (m + 1)) :=
+  (splitting (R := R) h).trans
     (AlgEquiv.piCongrRight fun _ : Nat.Partition (m + 1) => LinearMap.toMatrixAlgEquiv')
 
-theorem wed_apply (h : SeparatedUpTo q (m + 1)) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m)
+theorem wed_apply (h : QIntUnits q (m + 1)) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m)
     (lam : Nat.Partition (m + 1)) (S T : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) :
     wed h x lam S T = rep h (partitionShape lam) x (Pi.single T 1) S := by
   show LinearMap.toMatrixAlgEquiv' (rep h (partitionShape lam) x) S T = _
@@ -73,31 +103,31 @@ def act (d m : ℕ) (q : Rˣ) :
   rhoGL (q : R) ((q⁻¹ : Rˣ) : R) (Units.mul_inv q) m
 
 /-- The central idempotent of `λ`: the identity on `V_λ`, zero on the other `V_μ`. -/
-def idem (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1)) :
+def idem (h : QIntUnits (R := R) q (m + 1)) (lam : Nat.Partition (m + 1)) :
     Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m :=
-  (heckeSplitting h).symm (Pi.single lam 1)
+  (splitting h).symm (Pi.single lam 1)
 
 /-- The block of `λ` in `(R^d)^{⊗(m+1)}`. -/
-def block (d : ℕ) (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1)) :
+def block (d : ℕ) (h : QIntUnits (R := R) q (m + 1)) (lam : Nat.Partition (m + 1)) :
     Submodule R (Tensor R d (m + 1)) :=
   LinearMap.range (act d m q (idem h lam))
 
-theorem sum_idem (h : SeparatedUpTo (R := R) q (m + 1)) : ∑ lam, idem h lam = 1 := by
+theorem sum_idem (h : QIntUnits (R := R) q (m + 1)) : ∑ lam, idem h lam = 1 := by
   unfold idem
   rw [← map_sum]
   have e : ∑ lam, (Pi.single lam 1 : Blocks R m) = 1 := Finset.univ_sum_single (1 : Blocks R m)
   rw [e, map_one]
 
 /-- **Every tensor is the sum of its components in the blocks.** -/
-theorem sum_block (h : SeparatedUpTo (R := R) q (m + 1)) (x : Tensor R d (m + 1)) :
+theorem sum_block (h : QIntUnits (R := R) q (m + 1)) (x : Tensor R d (m + 1)) :
     ∑ lam, act d m q (idem h lam) x = x := by
   rw [← LinearMap.sum_apply, ← map_sum, sum_idem, map_one, Module.End.one_apply]
 
-theorem idem_eq_sum (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1)) :
+theorem idem_eq_sum (h : QIntUnits (R := R) q (m + 1)) (lam : Nat.Partition (m + 1)) :
     idem h lam = ∑ T, unitA (wed h) lam T T := by
   have hr : ∀ nu, rep h (partitionShape nu) (idem h lam) =
       (Pi.single lam 1 : Blocks R m) nu := fun nu =>
-    congrFun ((heckeSplitting h).apply_symm_apply (Pi.single lam 1)) nu
+    congrFun ((splitting h).apply_symm_apply (Pi.single lam 1)) nu
   rw [← mul_one (idem h lam), ← sum_unitA_diag (wed h), Finset.mul_sum,
     Finset.sum_eq_single lam]
   · rw [Finset.mul_sum]
@@ -117,7 +147,7 @@ theorem idem_eq_sum (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition 
 
 /-- **The block of `λ` is `M_λ ⊗ S_λ`**: it is the image of the functions from the standard tableaux
 of shape `λ` to the multiplicity space `M_λ`, under the isotypic decomposition. -/
-theorem block_eq_range (h : SeparatedUpTo (R := R) q (m + 1))
+theorem block_eq_range (h : QIntUnits (R := R) q (m + 1))
     (b : ∀ lam : Nat.Partition (m + 1), SeminormalGeneral.SYT (partitionShape lam) (m + 1))
     (lam : Nat.Partition (m + 1)) :
     block d h lam = LinearMap.range ((isotypicEquiv (wed h) (act d m q) b).toLinearMap.comp
@@ -144,22 +174,24 @@ theorem block_eq_range (h : SeparatedUpTo (R := R) q (m + 1))
 
 /-! ## Blocks with more than `d` rows vanish -/
 
+/-- `q - a_x = q [x - 1]_Q / [x]_Q` is a unit when `[x]_Q`, `[x - 1]_Q` are units. -/
+theorem isUnit_sub_aU {d : ℤ → R} {x : ℤ} (h : qz q x * d x = 1) (hu : IsUnit (qz q (x - 1))) :
+    IsUnit ((q : R) - aU q d x) := by
+  have key : ((q : R) - aU q d x) * qz q x = (q : R) * qz q (x - 1) := by
+    have e1 := qz_add_one q (x - 1)
+    have e2 : qpow2 q x = qpow2 q (x - 1) * ((q : R) * q) := by
+      rw [← qpow2_one, ← qpow2_add, sub_add_cancel]
+    rw [sub_add_cancel] at e1
+    rw [sub_mul, aU_mul h, e1, e2]
+    linear_combination (-(qpow2 q (x - 1) * (q : R))) * q.inv_mul
+  exact isUnit_of_mul_isUnit_left (key ▸ q.isUnit.mul hu)
+
 /-- `q - a_x` is a unit for `x ≠ 0, 1` in the range. -/
-theorem isUnit_sub_aR (h : SeparatedUpTo (R := R) q (m + 1)) {x : ℤ} (hx0 : x ≠ 0) (hx1 : x ≠ 1)
+theorem isUnit_sub_aR (h : QIntUnits (R := R) q (m + 1)) {x : ℤ} (hx0 : x ≠ 0) (hx1 : x ≠ 1)
     (hb : x.natAbs ≤ m) :
-    IsUnit ((q : R) - aR q (fun x => Ring.inverse (qpow2 q x - 1)) x) := by
-  have hu := h x hx0 (by omega)
-  have hv := h (x - 1) (by omega) (by omega)
-  have hq : ((q⁻¹ : Rˣ) : R) * q = 1 := Units.inv_mul q
-  have key : ((q : R) - aR q (fun x => Ring.inverse (qpow2 q x - 1)) x) * (qpow2 q x - 1)
-      = (q : R) * (qpow2 q (x - 1) - 1) := by
-    have ha := aR_mul q (d := fun x => Ring.inverse (qpow2 q x - 1))
-      (Ring.mul_inverse_cancel _ hu)
-    have hx : qpow2 q x = qpow2 q (x - 1) * ((q : R) * q) := by
-      rw [← qpow2_one, ← qpow2_add]; congr 1; ring
-    rw [sub_mul, ha, hx]
-    linear_combination (qpow2 q (x - 1) * (q : R)) * hq
-  exact isUnit_of_mul_isUnit_left (key ▸ (Units.isUnit q).mul hv)
+    IsUnit ((q : R) - (scal q).a x) :=
+  isUnit_sub_aU (d := fun x => Ring.inverse (qz q x))
+    (Ring.mul_inverse_cancel _ (h.isUnit hx0 (by omega))) (h.isUnit (by omega) (by omega))
 
 /-- The sum of entry times column. -/
 def colSum {μ : YoungDiagram} (T : SeminormalGeneral.SYT μ (m + 1)) : ℕ := ∑ k : Fin (m + 1), (k : ℕ) * (T.1 k).1.2
@@ -184,8 +216,8 @@ theorem colSum_le {μ : YoungDiagram} (T : SeminormalGeneral.SYT μ (m + 1)) :
     colSum T ≤ ∑ S : SeminormalGeneral.SYT μ (m + 1), colSum S :=
   Finset.single_le_sum (f := fun S => colSum S) (fun _ _ => Nat.zero_le _) (Finset.mem_univ T)
 
-/-- If a weakly decreasing word in `d` letters repeats a letter only where the next entry of `T` moves
-to a later column, then `T` has at most `d` rows. -/
+/-- If a weakly decreasing word in `d` letters repeats a letter only where the next entry of `T`
+moves to a later column, then `T` has at most `d` rows. -/
 theorem row_lt {μ : YoungDiagram} (T : SeminormalGeneral.SYT μ (m + 1)) (w : Fin (m + 1) → Fin d) (hw : Antitone w)
     (hT : ∀ a : Fin m, w a.castSucc = w a.succ → (T.1 a.castSucc).1.2 < (T.1 a.succ).1.2) :
     ∀ (n : ℕ) (k : Fin (m + 1)), (k : ℕ) = n → (T.1 k).1.1 + (w k : ℕ) < d := by
@@ -236,15 +268,29 @@ theorem row_lt {μ : YoungDiagram} (T : SeminormalGeneral.SYT μ (m + 1)) (w : F
   have := ih j (by omega) j rfl
   omega
 
+/-- The diagonal entry of the seminormal operator. -/
+theorem gen_single_self {μ : YoungDiagram} (T : SeminormalGeneral.SYT μ (m + 1)) {i j : Fin (m + 1)}
+    (hij : (j : ℕ) = i + 1) : gen μ (scal q) i j (Pi.single T 1) T = (scal q).a (rho T.1 i j) := by
+  unfold gen
+  rw [Pi.single_eq_same, mul_one]
+  split_ifs with hs
+  · rw [Pi.single_eq_of_ne, mul_zero, add_zero]
+    intro he
+    have h1 := congrFun (congrArg Subtype.val he) i
+    simp only [Function.comp_apply, Equiv.swap_apply_left] at h1
+    have := congrArg Fin.val (T.2.injective h1)
+    omega
+  · rw [add_zero]
+
 /-- **A block with more than `d` rows is zero.** -/
-theorem block_eq_bot (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1))
+theorem block_eq_bot (h : QIntUnits (R := R) q (m + 1)) (lam : Nat.Partition (m + 1))
     (hd : d < (partitionShape lam).colLen 0) : block d h lam = ⊥ := by
   have key : ∀ (T b : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) (x : Tensor R d (m + 1)),
       E (wed h) (act d m q) lam T b x = 0 := by
     intro T b x
     have hact : ∀ (a : Fin m) T, braidEnd (q : R) ((q⁻¹ : Rˣ) : R) a
         (E (wed h) (act d m q) lam T b x)
-        = ∑ S, gen (partitionShape lam) (hoefsmitScalars q fun x => Ring.inverse (qpow2 q x - 1))
+        = ∑ S, gen (partitionShape lam) (scal q)
             a.castSucc a.succ (Pi.single T 1) S • E (wed h) (act d m q) lam S b x := by
       intro a T
       have e := rep_E (wed h) (act d m q) (Hecke.σ R (q : R) ((q⁻¹ : Rˣ) : R) m a) lam T b x
@@ -284,22 +330,7 @@ theorem block_eq_bot (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition
     have e := congrFun (hact a T) w
     rw [QuantumGL.braidEnd_apply_word, if_pos hwa, Finset.sum_apply, Finset.sum_eq_single T] at e
     · rw [Pi.smul_apply, smul_eq_mul] at e
-      have hdiag : gen (partitionShape lam)
-          (hoefsmitScalars q fun x => Ring.inverse (qpow2 q x - 1)) a.castSucc a.succ
-          (Pi.single T 1) T
-          = aR q (fun x => Ring.inverse (qpow2 q x - 1)) (rho T.1 a.castSucc a.succ) := by
-        unfold gen
-        rw [Pi.single_eq_same, mul_one]
-        split_ifs with hs
-        · rw [Pi.single_eq_of_ne, mul_zero, add_zero]
-          · rfl
-          · intro he
-            have h1 := congrFun (congrArg Subtype.val he) a.castSucc
-            simp only [Function.comp_apply, Equiv.swap_apply_left] at h1
-            have := congrArg Fin.val (T.2.injective h1)
-            omega
-        · rw [add_zero]; rfl
-      rw [hdiag] at e
+      rw [gen_single_self T hij] at e
       have hu := isUnit_sub_aR h hr0 hr1 (T.2.natAbs_rho_le le_rfl _ _)
       refine (hu.mul_right_eq_zero).1 ?_
       linear_combination e

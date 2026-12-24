@@ -14,7 +14,7 @@ vacuum ring, `δ` the loop value and `q = qRoot δ = ⟨0, 1⟩`. Ring-first, no
 * `one_add_sq`, `sub_one_sq`: in any commutative ring with `q² − δq + 1 = 0`,
   `(1 + q)² = (δ + 2) q` and `(q − 1)² = (δ − 2) q`.
 * `qRoot_relation`: `q = qRoot δ` satisfies that relation in `AetherExt K δ`.
-* `VacuumRingLoopSquare K δ`: the narrowed conjecture, over any commutative ring `K`: there
+* `VacuumRingLoopSquare K δ`: the square condition over any commutative ring `K`: there
   are `ε` with `ε² = 1` and a unit `t` with `t² = δ + 2ε`.
 * `sqrt_of_loopSquare`: then `u = t⁻¹ (q + ε)` satisfies `u² = q` in `AetherExt K δ`.
 * `loopSquare_of_sqrt`: conversely, any `u` with `u² = q` gives `t = tr u` (a unit) and
@@ -72,7 +72,7 @@ theorem qRoot_relation (δ : K) :
     qRoot δ * qRoot δ - AetherExt.ofBase K δ δ * qRoot δ + 1 = 0 := by
   ext <;> simp [qRoot, AetherExt.ofBase]
 
-/-- **Narrowed conjecture** (`conj:vacuum-ring-sqrt-q`), over any commutative vacuum ring `K`:
+/-- **The square condition**, over any commutative ring `K` (`thm:vacuum-ring-sqrt-q` derives it from a braiding):
 there are `ε` with `ε² = 1` and a unit `t` (inverse `ti`) with `t² = δ + 2ε`. -/
 class VacuumRingLoopSquare (K : Type*) [CommRing K] (δ : K) : Prop where
   exists_sign_unit : ∃ ε t ti : K, ε * ε = 1 ∧ t * ti = 1 ∧ t * t = δ + 2 * ε
@@ -103,7 +103,7 @@ theorem loopSquare_of_sqrt {δ : K} {u : AetherExt K δ}
   · linear_combination δ * h1
 
 /-- Over any commutative ring, the aether ring has a square root of `q` exactly when the
-narrowed conjecture holds in the vacuum ring. -/
+square condition holds in the vacuum ring. -/
 theorem exists_mul_self_eq_qRoot_iff (δ : K) :
     (∃ u : AetherExt K δ, u * u = qRoot δ) ↔ VacuumRingLoopSquare K δ :=
   ⟨fun ⟨_, hu⟩ => loopSquare_of_sqrt hu, sqrt_of_loopSquare⟩
@@ -142,7 +142,7 @@ end Aether
 section Counterexample
 
 /-- At `A = 2` the Kauffman loop value is `δ = −17/4`; then `δ + 2 = −9/4` and
-`δ − 2 = −25/4` are negative, so the narrowed conjecture fails over `ℚ`. -/
+`δ − 2 = −25/4` are negative, so the square condition fails over `ℚ`. -/
 theorem not_loopSquare_at_A_two : ¬ VacuumRingLoopSquare ℚ (-17 / 4) := by
   rintro ⟨⟨ε, t, ti, hε, -, htt⟩⟩
   nlinarith [mul_self_nonneg t, mul_self_nonneg (ε - 1)]
