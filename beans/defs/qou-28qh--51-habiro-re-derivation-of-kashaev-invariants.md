@@ -1,15 +1,14 @@
 ---
 # qou-28qh
-$schema: bean/1.0.0
 title: 5.1 Habiro re-derivation of Kashaev invariants
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - needs-worker
     - constructive
 created_at: 2026-11-27T19:01:13Z
-updated_at: 2026-12-24T00:50:53Z
+updated_at: 2026-12-24T01:36:17Z
 parent: qou-dk7p
 ---
 
@@ -88,3 +87,8 @@ Axioms: propext, Classical.choice, Quot.sound. Strangler clean; KG PASS. No PR y
 PR #17256 merged (MasbaumTwistCoefficient.lean).
 
 2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: list which statements of the Habiro re-derivation still have no Lean after PRs 9664, 9684, 10938 and 17256, then prove the next one or restate the item.
+
+
+## 2026-12-24, backlog lane 2 (evening)
+
+2026-12-24 01:50Z lane 2 (evening). List of what still has no Lean after PRs 9664, 9684, 10938, 17256 and the twist-knot and Borromean results (PR 18525, PR 18582): only P6.2c, Habiro's theorem for every knot. Plan, no universal invariant needed: (1) after a change of basis the R-matrix state sum of a braid whose permutation is one cycle is a Laurent polynomial in z = q^2 and y = z^N, so all divided differences of N -> J(N) at the nodes z^1, z^2, ... are integral; (2) at a primitive r-th root of unity J(r-s) = J(r+s), from the scalar action on the (r+s)-dimensional module read at the label s; (3) (1) and (2) give P(z^{-N}) = J(N) modulo every Phi_d^e, by divisibility by Phi_{d 2^a} for all large a and 2-adic separation; (4) interpolation at the nodes z^{±1},...,z^{±n} gives the coefficients in Z[z^{±1}].
