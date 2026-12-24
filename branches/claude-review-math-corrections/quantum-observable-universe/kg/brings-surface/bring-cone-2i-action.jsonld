@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-cone-2i-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-cone-2i-action",
+  "kind": "proposition",
+  "title": "The action of Bring's symmetries on the quaternion cone through 2I",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quaternion-conjugation-orientation",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation",
+    "papers/quantum-observable-universe/blocks/prop-bring-reflection-parity",
+    "papers/quantum-observable-universe/blocks/prop-braid-chirality-blind-to-hypercharge-sign"
+  ],
+  "tags": [
+    "brings-surface",
+    "quaternions",
+    "chirality",
+    "icosahedral"
+  ],
+  "leanRef": "qou:QOU.Tetraplectic.c_ne_star_type",
+  "text": "bring-cone-2i-action.md",
+  "provenance": "authored"
+}

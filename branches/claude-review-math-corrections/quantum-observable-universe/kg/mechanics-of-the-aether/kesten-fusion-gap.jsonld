@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kesten-fusion-gap",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kesten-fusion-gap",
+  "kind": "proposition",
+  "title": "The Kesten gap of the fusion half-line is the quantum pressure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/rem-fusion-graph-reeb-laplacian"
+  ],
+  "cites": [
+    "references/kesten1959",
+    "references/popa1994",
+    "references/banica1998-quantum-subfactors"
+  ],
+  "tags": [
+    "kesten",
+    "amenability",
+    "fusion-graph",
+    "quantum-pressure",
+    "fluid-dynamics"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.KestenFusionGap.kesten_fusion_gap",
+  "text": "kesten-fusion-gap.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ywrz",
+  "dcterms:title": "Futer–Guéritaud: connect the complete-metric hypotheses to the quotient manifold, and construct the incomplete metrics",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T22:51:27Z",
+  "dcterms:modified": "2026-12-23T22:53:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ywrz--futergu%C3%A9ritaud-connect-the-complete-metric-hypoth.md"
+  },
+  "dcterms:description": "Follow-up to qou-ofs4 and qou-evb4 (PR 18518). In the Lean, \"complete metric\" means the hypotheses of Poincaré's polyhedron theorem, not the quotient hyperbolic manifold, and the incomplete metrics are not constructed. Done when: the quotient manifold is built from those hypotheses (Poincaré's theorem) and shown complete, or the gap is stated as a named cited step with a tracking bean. Lean only; no prediction.\n\n\n\n2026-12-23 22:54Z: claimed by \"Prove volume additivity over blocks\". Plan: combine gluedSimplices_isHyperbolic (on main) with isCritical_iff_complete."
+}
