@@ -3692,6 +3692,7 @@ import QOU.MathlibExt.FunctionFieldGenus.KummerFormula
 import QOU.MathlibExt.FunctionFieldGenus.Valuations
 import QOU.MathlibExt.FunctionFieldGenus.CoordinateChange
 import QOU.MathlibExt.BringGenus.KummerModel
+import QOU.MathlibExt.BringGenus.HulekCraig
 import QOU.MathlibExt.BringGenus.Equations
 import QOU.MathlibExt.BringGenus.Model
 import QOU.MathlibExt.BringGenus.Genus
