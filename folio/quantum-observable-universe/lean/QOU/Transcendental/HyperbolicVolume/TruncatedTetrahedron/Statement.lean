@@ -1,3 +1,4 @@
+import QOU.Core.HyperbolicVolume.SixJSymbol
 import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Defs
 import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
@@ -23,7 +24,7 @@ of a truncated tetrahedron.
   the source, which it quotes. Existence is part of the statement here, so that the limit does not
   hold for want of a tetrahedron.
 
-This is a statement, not a proof.
+This file holds the statement. The proof is `sixJVolume` in `Theorem.lean`.
 
 -- Ref: [costantino2007] F. Costantino, 6j-symbols, hyperbolic structures and the volume
 --   conjecture, Definitions 3.1 and 3.2, Theorems 1.2, 2.3 and 3.9.
@@ -35,19 +36,9 @@ namespace QOU.HyperbolicVolume.TruncatedTetrahedron
 
 open Filter Topology QOU.FluidDynamics
 
-/-- The four triples of entries of a `6j`-symbol. -/
-def triple : Fin 4 → Fin 3 → Fin 6 := ![![0, 1, 2], ![0, 4, 5], ![3, 1, 5], ![3, 4, 2]]
-
-/-- The three quadruples of entries, each made of two opposite pairs. -/
-def square : Fin 3 → Fin 4 → Fin 6 := ![![0, 3, 1, 4], ![0, 3, 2, 5], ![1, 4, 2, 5]]
-
 /-- The quantum factorial `[k]!` with `[j] = (r^j - r^{-j}) / (r - r⁻¹)`, where `r = q^{1/2}`. -/
 noncomputable def qFact (r : ℂ) (k : ℕ) : ℂ :=
   ∏ j ∈ Finset.range k, (r ^ (j + 1) - (r ^ (j + 1))⁻¹) / (r - r⁻¹)
-
-/-- **An admissible triple** of half-integers, given by their doubles. -/
-def Admissible (x : Fin 3 → ℕ) : Prop :=
-  2 ∣ ∑ i, x i ∧ ∀ i, 2 * x i ≤ ∑ j, x j
 
 /-- The square of the triangle coefficient `Δ`. -/
 noncomputable def triangleSq (r : ℂ) (x : Fin 3 → ℕ) : ℂ :=
