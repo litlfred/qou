@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-worker
 created_at: 2026-10-12T18:13:10Z
-updated_at: 2026-12-24T01:17:50Z
+updated_at: 2026-12-24T01:30:06Z
 parent: qou-59vq
 ---
 
@@ -57,3 +57,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-24, backlog lane 2 (evening)
 
 Claimed. Target: over any commutative ring with q invertible, the kernel of H_r(q) on (R^n)^{⊗r} is generated as a two-sided ideal by the q-antisymmetriser on n+1 strands. Session https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDgDA
+
+
+## 2026-12-24, backlog lane 2 (evening)
+
+Proved in Lean, not merged yet: over any commutative ring with q*qi = 1 and n <= m, the kernel of H_{m+1}(q) on (R^n)^{⊗(m+1)} is the two-sided ideal of the q-antisymmetriser of the first n+1 strands (GLnKernelIdeal.ker_heckeAction), and the image is free with a basis of Murphy elements (image_basis). Axioms propext, Classical.choice, Quot.sound. Issue #18622. Next: independent reading, then a Lean-only pull request after PR 18582 merges.
