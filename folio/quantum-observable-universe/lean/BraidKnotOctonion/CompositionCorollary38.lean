@@ -72,7 +72,8 @@ theorem xComp_mul_Tw_mem_spanDominating (c : Composition (n + 1))
 /-- **Mathas' Corollary 3.8, for any composition `c`.** Let `r`, `g`, `t` be row-standard
 `c`-tableaux (given by their permutations) with `r ▷ g`, and `t = w g` with
 `ℓ(t) = ℓ(w) + ℓ(g)`. Then `m_c T_{d(r)} T_w` is an `R`-combination of the `m_c T_{d(s)}`
-with `s` row standard and `s ▷ t`. -/
+with `s` row standard and `s ▷ t`.
+Cited result: hecke-alg#corollary:3.8 -/
 -- Ref: [mathas1999] Corollary 3.8.
 theorem corollary_3_8 (c : Composition (n + 1)) [DecidablePred (· ∈ youngOfComp c)]
     {r g t : Perm (Fin (n + 1))} (hr : IsRowStandard c r) (_hg : IsRowStandard c g)

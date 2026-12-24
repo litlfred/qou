@@ -172,6 +172,8 @@ export default chapter({
         "gibbs-vertex-state",
         "em-coupling-form-b-additive",
         "muon-lepton-relation",
+        "cone-sum-figure-eight-volume",
+        "cone-sum-figure-eight-volume-proof",
         "rem-hbar-square-cone-jackson",
         "rem-cone-nonabelian-stokes",
       ],

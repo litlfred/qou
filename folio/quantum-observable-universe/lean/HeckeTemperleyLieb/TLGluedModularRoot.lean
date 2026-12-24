@@ -190,7 +190,8 @@ theorem exists_isModularCategory (hk : 1 ≤ k) :
     exact this.ne_zero
   have hi : (A ^ 2)⁻¹ = Ring.inverse A ^ 2 := by rw [Ring.inverse_eq_inv', inv_pow]
   exact ⟨A ^ 2 + Ring.inverse A ^ 2, _, A, ι,
-    TLSpinChainMarkov.spinMarkovTower (A ^ 2) (pow_ne_zero 2 hA0) (by rw [hi]) hδ0,
+    TLSpinChainMarkov.spinMarkovTower (mul_inv_cancel₀ (pow_ne_zero 2 hA0)) (by rw [hi])
+      (mul_inv_cancel₀ hδ0),
     mul_inv_cancel₀ hδ0, hA, rfl, hι, hζ,
     ⟨k + 1, _, (isModularFamily_of_isPrimitiveRoot hA rfl hι hζ hℓ).choose_spec⟩⟩
 

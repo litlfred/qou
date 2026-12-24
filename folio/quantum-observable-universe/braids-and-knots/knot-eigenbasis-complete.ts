@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Restated over a commutative ring (owner 2026-12-23: \"If a proof is over a field, reprove COMMRING r\"). `TwoRow.tensor_tower_decomposition` (`BraidKnotOctonion/TensorTowerComplete.lean`): $R$ commutative, $q$ and $q^{2k} - 1$ units for $1 \\leq k \\leq \\max(n, 2)$; no field, characteristic or domain hypothesis. Item 5 is `exists_act_mult`, `mult_simple`, `mult_hom_eq_zero`, `seminormal_simple`, `seminormal_hom_eq_zero`. New over a ring: $V_\\lambda$ as an explicit eigenspace of the $\\sigma_i$, free with the basis $F^k v$; the commutant; the faithful Temperley--Lieb action, `tlAct_injective`, for every unit $q$. The field version `QuantumGL.tensor_tower_decomposition` stays in `BraidKnotOctonion/TensorTowerDecomposition.lean`, which other modules import. Bean qou-ttcr." },
     { kind: "status", date: "2026-12-22", body: "Proved for every $n$; it was cited to Jimbo 1986 and Wenzl 1988 before. `tensor_tower_decomposition` (`BraidKnotOctonion/TensorTowerDecomposition.lean`) proves, over any field of characteristic $0$ and $q \\neq 0$ not a root of unity: $H_n(q)$ is semisimple; it acts through $\\sigma_i \\mapsto q - e_i$ onto $\\mathrm{TL}_n$, which is isomorphic to the commutant of $U_q(\\mathfrak{sl}_2)$; $V^{\\otimes n} \\cong \\bigoplus V_\\lambda \\otimes S_\\lambda$ with $V_\\lambda = 0$ exactly when $\\lambda$ has more than two rows; the $V_\\lambda$ and the $S_\\lambda$ are simple and pairwise non-isomorphic; and $V_\\lambda$ has spin $(\\lambda_1 - \\lambda_2)/2$. The statement now names the characteristic. Bean qou-vaxh." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward announcement of the two conjectures that follow (each opens by citing this proposition); original wording: \"That every summand is detected by a braid closure is [the detection conjecture](#prop:knot-eigenbasis-detection), and that the summands span the direct limit of the tower is [the spanning conjecture](#conj:knot-eigenbasis-spanning).\"" },
     { kind: "status", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim: \"Cite item 1, conj 2–3 (Recommended)\". Item 1 (semisimplicity and the decomposition of V^{⊗n}) is proved in jimbo1986 and wenzl1988 (provedIn); bean qou-vaxh formalises it in Lean (owner 2026-12-11: \"external citation counts as a proof.... but then needs bean to formalize in lean\"). Item 2 (detection) is prop:knot-eigenbasis-detection (bean qou-eocf); item 3 (spanning) is conj:knot-eigenbasis-spanning (bean qou-lxvm). lean.ref moved from knot_eigenbasis_complete, whose input structure assumed its conclusion, to two_strand_decomposition, the genuine n = 2 case." },
@@ -20,9 +21,9 @@ export default proposition({
   ],
   label: "prop:knot-eigenbasis-complete",
   cites: ["jimbo1986", "wenzl1988", "geckpfeiffer2000"],
-  lean: { ref: "qou:QOU.SchurWeyl.QuantumGL.tensor_tower_decomposition", validation: "leanok" },
+  lean: { ref: "qou:QOU.SchurWeyl.TwoRow.tensor_tower_decomposition", validation: "leanok" },
   title: "Complete decomposition of the tensor tower",
   tags: ["braid-group", "hecke-algebra", "knot-invariant", "schur-weyl"],
-  uses: ["prop:braid-action-tensor", "prop:quantum-schur-weyl-duality"],
+  uses: ["prop:braid-action-tensor"],
   proofs: ["prf:knot-eigenbasis-complete"],
 });

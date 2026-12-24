@@ -149,7 +149,8 @@ theorem cls_all_good (hL : NoFlat L) (h : IsDelta L L' a b x) (h0 : 0 < turn a b
     · exact h2
 
 /-- A triangle on the edge `[a, b]` itself leaves all heights but one clear. -/
-lemma leaves_own (h0 : turn a b ≠ 0) (hF : Frame a b c) : Leaves (convexHull ℝ {a, b, c}) a b := by
+lemma leaves_own (h0 : turn a b ≠ 0) (hF : Frame ℝ a b c) :
+    Leaves (convexHull ℝ {a, b, c}) a b := by
   intro p _
   rcases exists_height h0 c with ⟨κ, h⟩ | ⟨d₀, h⟩
   · exact absurd h (hF.not_mem_line κ)
@@ -169,7 +170,7 @@ lemma leaves_own (h0 : turn a b ≠ 0) (hF : Frame a b c) : Leaves (convexHull �
     exact ⟨1 - β - 0, β, h2, h3, by ring, by module⟩
 
 /-- A fan on the edge `(a, b)` that meets a given triangle on this edge only in the edge. -/
-lemma exists_throw_own (hL : NoFlat L) (hab : (a, b) ∈ badSet L) (hF : Frame a b c) :
+lemma exists_throw_own (hL : NoFlat L) (hab : (a, b) ∈ badSet L) (hF : Frame ℝ a b c) :
     ∃ l L₁, Throw L a b l L₁ ∧ fanSet a l ∩ convexHull ℝ {a, b, c} ⊆ segment ℝ a b := by
   obtain ⟨l, L₁, h1, hg⟩ := exists_throw (W := ∅) (Y := ∅) (Z := ∅) (X := ∅) hL hab.1 hab.2
     (leaves_own hab.2.ne hF) finite_empty finite_empty finite_empty (by simp) finite_empty
@@ -188,7 +189,7 @@ lemma delta_ends (h : IsDelta L L' a b x) : ∀ e ∈ L.dedges \ {(a, b)},
 /-- **The second new edge turns negatively.** -/
 theorem cls_right (hL : NoFlat L) (h : IsDelta L L' a b x) (h0 : 0 < turn a b)
     (h1 : 0 < turn a x) (h2 : turn x b < 0) : Cls L L' := by
-  have hF : Frame a b x := h.flat_or_frame.resolve_left fun hx => by
+  have hF : Frame ℝ a b x := h.flat_or_frame.resolve_left fun hx => by
     obtain ⟨κ, k0, k1, rfl⟩ := pt_of_seg (openSegment_subset_segment ℝ _ _ hx)
     have := turn_pt a b κ 1
     rw [pt_one] at this; rw [this] at h2; nlinarith
@@ -222,7 +223,7 @@ theorem cls_right (hL : NoFlat L) (h : IsDelta L L' a b x) (h0 : 0 < turn a b)
 /-- **The first new edge turns negatively.** -/
 theorem cls_left (hL : NoFlat L) (h : IsDelta L L' a b x) (h0 : 0 < turn a b)
     (h1 : turn a x < 0) (h2 : 0 < turn x b) : Cls L L' := by
-  have hF : Frame a b x := h.flat_or_frame.resolve_left fun hx => by
+  have hF : Frame ℝ a b x := h.flat_or_frame.resolve_left fun hx => by
     obtain ⟨κ, k0, k1, rfl⟩ := pt_of_seg (openSegment_subset_segment ℝ _ _ hx)
     have := turn_pt a b 0 κ
     rw [pt_zero] at this; rw [this] at h1; nlinarith
@@ -263,7 +264,7 @@ theorem cls_throw (hL : NoFlat L) (h : IsDelta L L' a b x) (h0 : turn a b < 0)
 /-- **Both new edges turn negatively**, the old one positively. -/
 theorem cls_over (hL : NoFlat L) (h : IsDelta L L' a b x) (h0 : 0 < turn a b)
     (h1 : turn a x < 0) (h2 : turn x b < 0) : Cls L L' := by
-  have hF : Frame a b x := h.flat_or_frame.resolve_left fun hx => by
+  have hF : Frame ℝ a b x := h.flat_or_frame.resolve_left fun hx => by
     obtain ⟨κ, k0, k1, rfl⟩ := pt_of_seg (openSegment_subset_segment ℝ _ _ hx)
     have := turn_pt a b 0 κ
     rw [pt_zero] at this; rw [this] at h1; nlinarith

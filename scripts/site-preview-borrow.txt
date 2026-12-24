@@ -34,3 +34,7 @@ en/cat-harness-tools/qa-attestations/*          =test/attestations/* index.lock.
 en/cat-harness-tools/folio-document-footnotes/* =library/* index.lock.json
 # One page per content block. A Lean change can alter the "Lean verified" mark of any block, so it keeps them all.
 v0/papers/*/blocks                     @folio/* folio/*.lean index.lock.json scripts/site-step.sh
+# The same records as single-page nodes.
+attestation                            test/attestations/* index.lock.json
+# The Lean browser: every module and declaration, with the blocks that cite them.
+en/lean                                folio/*.lean folio/*.ts index.lock.json

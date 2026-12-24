@@ -89,7 +89,7 @@ lean: { ref: "ugb:UGB.GrobnerShirshov.Basis" }
 ```
 
 - **Package prefix** must be one of `qou`, `ugb`, `leitner2005` — see
-  `folio-assistant/schemas/lean-packages.ts` for the registry and
+  `schemas/lean-packages.ts` for the registry and the
   `parseLeanRef()` helper.
 - The legacy `decl:` / `file:` shape is **removed**.  Validation fails
   on blocks that still use it.
@@ -123,44 +123,15 @@ stanza to the root `lakefile.toml`, append to `LEAN_PACKAGES` in
 
 ### 0b. Rebasing across the `lean.ref` migration — instructions for agents
 
-If you are an agent working on an older branch and you **rebase or
-merge onto a commit that contains this standardization**, your
-content blocks may still use the legacy `lean: { decl: "...", file? }`
-shape.  Zod validation will fail with a message pointing at this
-procedure.  **Run the migration, do not hand-edit each block** (it runs in
-the external `litlfred/folio-assistant` pipeline / CI — see the currency
-note below; the qou `bun run` aliases were pruned by miga):
-
-```text
-# CONCEPTUAL — runs in the folio-assistant pipeline / CI, NOT inside qou.
-# miga pruned the qou aliases; invoke from a litlfred/folio-assistant
-# checkout per that repo's docs (exact cwd/alias is defined there):
-migrate-lean-refs        # apply (writes content blocks in place)
-migrate-lean-refs --dry  # preview only (no writes)
-```
-
-The script (`migrate-lean-refs.ts`, relocated to the folio-assistant pipeline by miga)
-is **idempotent** — safe to re-run after any rebase, merge, or
-cherry-pick.  It rewrites every `lean: { decl: "<Decl>", file? }`
-into `lean: { ref: "<pkg>:<Decl>" }` using the paper directory to
-choose the Lake package prefix (see `LEAN_PACKAGES` in
-`folio-assistant/schemas/lean-packages.ts`).
-
-After the migration, re-run `bun run scripts/run-validate.ts content/<paper>`
-to confirm the schema is clean before continuing your task.  **Do not add
-`decl` back** to unblock a merge — that field was removed from the schema on
-purpose.
-
-> **Currency note (miga, 2026-06-23).** The content pipeline + schemas now live
-> in the separate `litlfred/folio-assistant` repo, wired into this checkout by
-> [`scripts/setup-folio-assistant.sh`](../../scripts/setup-folio-assistant.sh) (clones
-> the platform as a sibling + symlinks `folio-assistant/`). Run it **once** before
-> any validate / pipeline command. The former `package.json` shortcuts
-> (`bun run validate`, `migrate-lean-refs`, `validate-refs`, `export-bibtex`) were
-> dropped in the migration; only `scripts/run-validate.ts` has a standalone
-> replacement so far — the others await re-wiring (track under the `miga` epic).
-> The lean.ref migration above is corpus-complete (0 legacy `decl:` shapes
-> remain), so it is now historical.
+No block in the corpus still uses the old `lean: { decl: "...", file? }`
+shape. A branch from before the change can still bring one in, and Zod
+validation then fails on it. Rewrite each such block by hand as
+`lean: { ref: "<pkg>:<Decl>" }`, with the prefix of its paper from
+`LEAN_PACKAGES` in `schemas/lean-packages.ts`, and re-run
+`bun run scripts/run-validate.ts folio/<paper>`. **Do not add `decl` back**
+to unblock a merge: that field was removed from the schema on purpose. The
+script that did the conversion, `migrate-lean-refs.ts`, is retired to the
+Recycle Bin (owner card, 2026-12-23).
 
 If new `.lean` files were added on your branch, their content-block
 `lean.ref` URIs must use the correct `<package>:` prefix for the

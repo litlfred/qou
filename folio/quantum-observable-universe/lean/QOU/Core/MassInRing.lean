@@ -1,8 +1,10 @@
 import QOU.Core.QuantaleCut
+import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.Ideal.Maps
 import QOU.Core.QStep
+import MathlibExt.UnitSpecialization
 
 /-!
 # QOU.Core.MassInRing — the canonical nucleon mass as a ring element
@@ -19,15 +21,16 @@ The canonical muon-anchored identity (`computations/canonical_mass.py`) in units
 Here `v` is the hyperbolic volume `Vol(4₁)` and `tr_M(β_Bor) = (4 + h² − 3h⁴ − h⁶)/(h² + 4)`,
 with `h = q − q⁻¹` (convention D, `BraidKnotOctonion/BorromeanMarkovTrace.lean`).
 
-This file states all of it over an **arbitrary field** `F` containing `q` and a symbol `v`.
-The intended instance is `F = ℚ(q, v)`. There are three results.
+This file states all of it over an **arbitrary commutative ring** `F` containing `q` and a
+symbol `v`, with `x⁻¹` read as `Ring.inverse x`. The intended instance is any ring in which `q`,
+`ℏ_q` and `h² + 4` are units, such as a localization of `ℤ[q, v]`. There are three results.
 
-* `massProton_eq_affine`: `m_p/m_e = A(q)·v − 12`, where the slope `A(q) ∈ ℚ(q)` is explicit.
+* `massProton_eq_affine`: `m_p/m_e = A(q)·v − 12`, where the slope `A(q)` is explicit.
   All `q`-dependence is rational, and the one transcendental constant `v` enters linearly.
-* `map_massProton`: any ring hom `φ : F →+* K` of fields (evaluation at a point, an embedding
-  into `ℝ`, reduction, …) commutes with the mass. So evaluating is applying a ring hom, and a
+* `map_massProton`: any ring hom `φ : F →+* K` (evaluation at a point, an embedding
+  into `ℝ`, reduction, …) commutes with the mass, when `q`, `ℏ_q` and `h² + 4` are units. So evaluating is applying a ring hom, and a
   comparison with data is a cut on the image.
-* `trBor_bar`: `tr_M(β_Bor)` is invariant under `q ↦ q⁻¹`.
+* `trBor_bar`: `tr_M(β_Bor)` is invariant under `q ↦ q⁻¹`, for a unit `q`.
 
 **Alignment with the cut core (`QOU.Core.QuantaleCut`).** `NearMap` is a map of near systems,
 and `LCut.map` pushes a cut along it, so `ev` and located `coev` are carried over.
@@ -47,70 +50,87 @@ real and proves a residual against CODATA values inside a theorem.
 
 namespace QOU.Core.MassInRing
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- `h = q − q⁻¹`. -/
-def hQ (q : F) : F := QStep.stepTwo q q⁻¹
+noncomputable def hQ (q : F) : F := QStep.stepTwo q (Ring.inverse q)
 /-- `ℏ_q = 1 − q⁻¹`. -/
-def hbarQ (q : F) : F := QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : F) : F := QStep.stepBwd (Ring.inverse q)
 
 /-- `[3]_q! = [3]_q [2]_q [1]_q` with balanced `q`-integers `[2] = q + q⁻¹`, `[3] = q² + 1 + q⁻²`. -/
-def qFact3 (q : F) : F := (q ^ 2 + 1 + q⁻¹ ^ 2) * (q + q⁻¹)
+noncomputable def qFact3 (q : F) : F :=
+  (q ^ 2 + 1 + Ring.inverse q ^ 2) * (q + Ring.inverse q)
 
 /-- `tr_M(β_Bor) = (4 + h² − 3h⁴ − h⁶)/(h² + 4)`. -/
-def trBor (q : F) : F :=
-  (4 + hQ q ^ 2 - 3 * hQ q ^ 4 - hQ q ^ 6) / (hQ q ^ 2 + 4)
+noncomputable def trBor (q : F) : F :=
+  (4 + hQ q ^ 2 - 3 * hQ q ^ 4 - hQ q ^ 6) * Ring.inverse (hQ q ^ 2 + 4)
 
 /-- `F_Bor = tr_M(β_Bor) · [3]_q! / q³`, with no absolute value. -/
-def fBor (q : F) : F := trBor q * qFact3 q / q ^ 3
+noncomputable def fBor (q : F) : F := trBor q * qFact3 q * Ring.inverse (q ^ 3)
 
 /-- `m_μ / m_e = v / ℏ_q²`. -/
-def massMuon (q v : F) : F := v / hbarQ q ^ 2
+noncomputable def massMuon (q v : F) : F := v * Ring.inverse (hbarQ q ^ 2)
 
 /-- `m_p / m_e = 2 (m_μ/m_e · F_Bor − 6)`. -/
-def massProton (q v : F) : F := 2 * (massMuon q v * fBor q - 6)
+noncomputable def massProton (q v : F) : F := 2 * (massMuon q v * fBor q - 6)
 
-/-- The slope `A(q) = 2 · tr_M(β_Bor) · [3]_q! / (q³ ℏ_q²)`, an element of `ℚ(q)`. -/
-def protonSlope (q : F) : F := 2 * trBor q * qFact3 q / (q ^ 3 * hbarQ q ^ 2)
+/-- The slope `A(q) = 2 · tr_M(β_Bor) · [3]_q! / (q³ ℏ_q²)`, a ring element. -/
+noncomputable def protonSlope (q : F) : F :=
+  2 * trBor q * qFact3 q * Ring.inverse (q ^ 3 * hbarQ q ^ 2)
 
-/-- **Mass is affine in the volume, with rational slope.** `m_p/m_e = A(q)·v − 12`. -/
+/-- **Mass is affine in the volume, with a slope that depends on `q` alone.** `m_p/m_e = A(q)·v − 12`. -/
 theorem massProton_eq_affine (q v : F) : massProton q v = protonSlope q * v - 12 := by
   unfold massProton massMuon fBor protonSlope
+  rw [Ring.mul_inverse_rev]
   ring
 
 /-- `h(q⁻¹) = −h(q)`. -/
-theorem hQ_inv (q : F) : hQ q⁻¹ = -hQ q := by
-  unfold hQ
-  rw [inv_inv]
-  ring
+theorem hQ_inv {q : F} (hq : IsUnit q) : hQ (Ring.inverse q) = -hQ q := by
+  obtain ⟨u, rfl⟩ := hq
+  simp only [hQ, QStep.stepTwo, Ring.inverse_unit, inv_inv, neg_sub]
 
 /-- **Bar symmetry.** `tr_M(β_Bor)` is invariant under `q ↦ q⁻¹` (it is even in `h`). -/
-theorem trBor_bar (q : F) : trBor q⁻¹ = trBor q := by
+theorem trBor_bar {q : F} (hq : IsUnit q) : trBor (Ring.inverse q) = trBor q := by
   unfold trBor
-  rw [hQ_inv]
-  ring
+  rw [hQ_inv hq, neg_sq, Even.neg_pow (by decide : Even 4), Even.neg_pow (by decide : Even 6)]
 
 /-- `[3]_q!` is bar-invariant. -/
-theorem qFact3_bar (q : F) : qFact3 q⁻¹ = qFact3 q := by
-  unfold qFact3
-  rw [inv_inv]
+theorem qFact3_bar {q : F} (hq : IsUnit q) : qFact3 (Ring.inverse q) = qFact3 q := by
+  obtain ⟨u, rfl⟩ := hq
+  simp only [qFact3, Ring.inverse_unit, inv_inv]
   ring
 
 section Evaluation
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] (φ : F →+* K) {q : F}
+
+theorem map_hQ (hq : IsUnit q) : φ (hQ q) = hQ (φ q) := by
+  simp only [hQ, QStep.stepTwo, map_sub, map_ringInverse φ hq]
+
+theorem map_hbarQ (hq : IsUnit q) : φ (hbarQ q) = hbarQ (φ q) := by
+  simp only [hbarQ, QStep.stepBwd, map_sub, map_one, map_ringInverse φ hq]
+
+theorem map_qFact3 (hq : IsUnit q) : φ (qFact3 q) = qFact3 (φ q) := by
+  simp only [qFact3, map_mul, map_add, map_pow, map_one, map_ringInverse φ hq]
+
+theorem map_trBor (hq : IsUnit q) (hd : IsUnit (hQ q ^ 2 + 4)) :
+    φ (trBor q) = trBor (φ q) := by
+  simp only [trBor, map_mul, map_ringInverse φ hd, map_sub, map_add, map_pow, map_ofNat,
+    map_hQ φ hq]
 
 /-- **Evaluation is a ring hom.** Any `φ : F →+* K` sends the ring-valued mass to the mass
-computed from `φ q` and `φ v`. -/
-theorem map_massProton (φ : F →+* K) (q v : F) :
-    φ (massProton q v) = massProton (φ q) (φ v) := by
-  simp only [massProton, massMuon, fBor, trBor, qFact3, hbarQ, hQ, map_mul, map_sub, map_add,
-    map_div₀, map_inv₀, map_pow, map_one, map_ofNat]
+computed from `φ q` and `φ v`, when `q`, `ℏ_q` and `h² + 4` are units. -/
+theorem map_massProton (hq : IsUnit q) (hh : IsUnit (hbarQ q)) (hd : IsUnit (hQ q ^ 2 + 4))
+    (v : F) : φ (massProton q v) = massProton (φ q) (φ v) := by
+  simp only [massProton, massMuon, fBor, map_mul, map_sub, map_ofNat, map_pow,
+    map_ringInverse φ (hh.pow 2), map_ringInverse φ (hq.pow 3), map_trBor φ hq hd,
+    map_qFact3 φ hq, map_hbarQ φ hq]
 
-theorem map_protonSlope (φ : F →+* K) (q : F) :
+theorem map_protonSlope (hq : IsUnit q) (hh : IsUnit (hbarQ q)) (hd : IsUnit (hQ q ^ 2 + 4)) :
     φ (protonSlope q) = protonSlope (φ q) := by
-  simp only [protonSlope, trBor, qFact3, hbarQ, hQ, map_mul, map_sub, map_add,
-    map_div₀, map_inv₀, map_pow, map_one, map_ofNat]
+  simp only [protonSlope, map_mul, map_ofNat, map_pow,
+    map_ringInverse φ ((hq.pow 3).mul (hh.pow 2)), map_trBor φ hq hd,
+    map_qFact3 φ hq, map_hbarQ φ hq]
 
 end Evaluation
 
@@ -154,7 +174,7 @@ end Transport
 
 section OrderedMass
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The affine map `x ↦ a·x + b` is `|a|`-Lipschitz for `ordNear`. -/
 def affineNearMap (a b : K) : NearMap (ordNear K) (ordNear K) where
@@ -171,17 +191,20 @@ cut for the volume, `m_p/m_e = a·v − 12` is the pushed cut. -/
 def massCut (a : K) (c : LCut (ordNear K)) : LCut (ordNear K) :=
   c.map (affineNearMap a (-12))
 
-/-- The mass cut is located whenever the volume cut is. -/
-theorem massCut_locatedAt (a : K) {c : LCut (ordNear K)}
-    (hc : c.LocatedAt (fun ε => 0 < ε)) : (massCut a c).LocatedAt (fun ε => 0 < ε) := by
-  refine LCut.map_locatedAt (affineNearMap a (-12)) hc ?_
-  intro w hw
-  rcases eq_or_ne a 0 with ha | ha
-  · exact ⟨1, one_pos, by simp [affineNearMap, ha, hw.le]⟩
-  · have h' : |a| ≠ 0 := abs_ne_zero.mpr ha
-    refine ⟨w / |a|, div_pos hw (abs_pos.mpr ha), le_of_eq ?_⟩
-    show |a| * (w / |a|) = w
-    field_simp
+/-- The mass cut is located whenever the volume cut is, if every positive resolution `w` admits
+a positive `ε` with `|a|·ε ≤ w`. Some hypothesis on `a` is needed: over `ℤ` with `a = 2` and
+`w = 1` there is no such `ε`. -/
+theorem massCut_locatedAt (a : K) (ha : ∀ w : K, 0 < w → ∃ ε, 0 < ε ∧ |a| * ε ≤ w)
+    {c : LCut (ordNear K)} (hc : c.LocatedAt (fun ε => 0 < ε)) :
+    (massCut a c).LocatedAt (fun ε => 0 < ε) :=
+  LCut.map_locatedAt (affineNearMap a (-12)) hc ha
+
+/-- The condition of `massCut_locatedAt` holds when the slope is a unit. -/
+theorem exists_pos_abs_mul_le_of_isUnit {a : K} (ha : IsUnit a) (w : K) (hw : 0 < w) :
+    ∃ ε, 0 < ε ∧ |a| * ε ≤ w := by
+  obtain ⟨u, rfl⟩ := ha
+  refine ⟨|(↑u⁻¹ : K)| * w, mul_pos (abs_pos.mpr u⁻¹.ne_zero) hw, le_of_eq ?_⟩
+  rw [← mul_assoc, ← abs_mul, Units.mul_inv, abs_one, one_mul]
 
 end OrderedMass
 

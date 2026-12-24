@@ -1,3 +1,4 @@
+import QOU.Transcendental.HyperbolicVolume.ConjH
 import QOU.Transcendental.HyperbolicVolume.CyclicQuotient
 import Mathlib.LinearAlgebra.Complex.Determinant
 
@@ -17,9 +18,6 @@ open scoped ComplexConjugate
 open QOU.FluidDynamics
 
 namespace QOU.HyperbolicVolume
-
-/-- The reflection `(z, t) ↦ (z̄, t)`. -/
-noncomputable def conjH (p : H3) : H3 := ⟨conj p.z, p.t, p.pos⟩
 
 /-- The points `(0, 1)`, `(0, 2)`, `(1, 1)` and `(i, 1)`. -/
 def pO : H3 := ⟨0, 1, one_pos⟩
