@@ -2,7 +2,7 @@
 # qou-60sp
 $schema: bean/1.0.0
 title: 'GAP: S5-equivariant non-abelian map pi1(Bring) -> B_n (E4 follow-up)'
-status: todo
+status: in-progress
 type: task
 parent: b9cj
 priority: normal
@@ -30,3 +30,8 @@ E4 (issue #14215, PR #14219) shows every S5-equivariant map pi1(Bring) -> B_n ha
 ## Filed 2026-12-15
 
 Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+## 2026-12-24: a non-abelian labelling on 30 strands
+- Question for 10 <= n <= 59 answered: there is a non-abelian A5-equivariant pi1(Bring) -> B_30, hence for every n >= 30 (issue #18617, Lean QOU/BringsSurface/BringBraidLabellings, exists_nonabelian). Ten tubes of three strands, one per pair of points; the stabiliser of a pair is a torus orbifold with two cone points of order 2, sent to B_3 modulo the full twist with cone points s and g s g^-1 and handle [s,g].
+- Non-trivial for every n >= 10 is proved too (exists_nontrivial).
+- Still open: non-abelian for 10 <= n <= 29; the vanishing for n <= 9 rests on cited braid-group facts. Text on an owner card.
