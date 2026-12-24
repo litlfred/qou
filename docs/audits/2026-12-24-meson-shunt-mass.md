@@ -14,6 +14,25 @@ Notation: `p0, pp, kp, k0` are the squared masses of π⁰, π⁺, K⁺, K⁰; `
 | Photon, size of the shift | **Open.** Reduced to one number, the mean square phase of the photon on an edge | `shift_quadratic`, `resonance_factor` |
 | Strange weight | **Not determined** by the operator. **Conditional** on the Georgi–Jarlskog locks it gives one relation | `strange_free`, `strange_iff`, `locks_ratio` |
 
+## 0. Verdict from the definitions (read this first)
+
+The premise behind sections 1 to 3 is **not derived, and the paper's definitions do not give it**. Sections 1 to 3 are
+therefore consequences of an assumption, not links of a derivation. Lean: `QOU/EightfoldWay/MesonMassFromDefinition.lean`,
+sorry-free, same axioms.
+
+| Definition | What it says | Lean |
+|---|---|---|
+| Labelled mass (`def:labelled-mass-trace`) | Reads the word, and on each strand the label and the weight. These are the same for the strange and the down quark, so **the kaon has the pion's mass** | `strand_strange_eq_down`, `kaon_eq_pion` |
+| With the mass laws at equal photon shares | Equal masses force `B (m_s - m_d) = 0` | `laws_need_generation` |
+| Forced shunt (`prop:aether-shunt-forced`) | Depends only on the strand's object, so it is the same for `s` and `d` | `forced_shunt_unique_value` |
+| The same for a pair, on `X ⊗ Y` | `n_Y w_X + n_X w_Y + w_X w_Y`, so shunts of two strands do **not** add | `forced_shunt_pair` |
+| Mass (`def:mass-identity`) | Linear in the cycle, so scalars `a`, `b` on the strands enter as `a b`, never as `a + b` | `strand_scalar`, `product_not_sum` |
+
+**First break.** The kaon differs from the pion only by the generation index of one strand, and `def:quark` states that no
+crossing or strand datum carries that index. Neither the axioms of `def:quantum-observable-universe` nor those of the
+flavoured universe mention a generation. So the missing postulate is: *how the generation index acts on a strand*. Without
+it the kaon mass cannot be derived, and any term that separates the two would be added by hand.
+
 ## Literature
 
 - Gell-Mann, Oakes, Renner 1968: the squared meson mass is linear in the quark masses at leading order.

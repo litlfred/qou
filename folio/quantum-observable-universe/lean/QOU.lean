@@ -2619,6 +2619,7 @@ import QOU.EightfoldWay.MesonGammaGammaRatioEquivalence
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings
+import QOU.EightfoldWay.MesonMassFromDefinition
 import QOU.EightfoldWay.MesonOctetTracelessSplit
 import QOU.EightfoldWay.MesonQuotientGenusReading
 import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
