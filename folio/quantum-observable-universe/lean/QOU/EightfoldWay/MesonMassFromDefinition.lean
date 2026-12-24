@@ -24,6 +24,11 @@ shunts do not add: `w_XY = n_Y w_X + n_X w_Y + w_X w_Y`.
 strands multiply the mass of `def:mass-identity` by `a b`. `product_not_sum`: this is of the form
 `B (a + b)` for all `a`, `b` only if it vanishes.
 
+**4. The missing statement.** `separating_mass_reads_generation`: a mass that separates the kaon
+from the pion must read the generation. `ratio_independent`: letting generation act by a scalar
+keeps every first-generation value and realises every kaon-to-pion ratio, so the definitions do not
+determine it.
+
 So the definitions do not give the premise. What is missing is a rule for how the generation index
 acts on a strand.
 -/
@@ -118,5 +123,48 @@ theorem product_not_sum (c B : R) (h : ∀ a b : R, a * b * c = B * (a + b)) : B
   exact ⟨hB, by rw [hB] at h2; linear_combination h2⟩
 
 end Scalar
+
+/-! ## 4. The missing statement -/
+
+section Missing
+
+variable {R : Type*} [CommRing R]
+
+omit [CommRing R] in
+/-- A mass that separates `K⁺` from `π⁺` is not a function of the word and the strand data. -/
+theorem separating_mass_reads_generation (M : BraidWord 2 → Quark → Quark → R)
+    (h : M kaonPlus.word kaonPlus.quark kaonPlus.antiquark ≠
+      M pionPlus.word pionPlus.quark pionPlus.antiquark) :
+    ¬ ∃ m : BraidWord 2 → StrandLabel × ℤ → StrandLabel × ℤ → R,
+      ∀ w x y, M w x y = m w (strand x) (strand y) := by
+  rintro ⟨m, hm⟩
+  exact h (by rw [hm, hm]; exact kaon_eq_pion m)
+
+/-- A mass in which generation `g` acts on a strand by a scalar `γ g`, as it must when it acts by
+an endomorphism of a simple strand object. -/
+def scalarMass (m : BraidWord 2 → StrandLabel × ℤ → StrandLabel × ℤ → R) (γ : Fin 3 → R)
+    (w : BraidWord 2) (x y : Quark) : R :=
+  γ x.generation * γ y.generation * m w (strand x) (strand y)
+
+/-- With such an action the kaon-to-pion ratio is `γ₂ / γ₁`, cleared of the denominator. -/
+theorem scalar_ratio (m : BraidWord 2 → StrandLabel × ℤ → StrandLabel × ℤ → R) (γ : Fin 3 → R) :
+    γ 0 * scalarMass m γ kaonPlus.word kaonPlus.quark kaonPlus.antiquark =
+      γ 1 * scalarMass m γ pionPlus.word pionPlus.quark pionPlus.antiquark := by
+  change γ 0 * (γ 0 * γ 1 * _) = γ 1 * (γ 0 * γ 0 * _)
+  rw [kaon_eq_pion m]; ring
+
+/-- **The ratio is independent of the definitions.** Every value `r` occurs, with the same mass on
+the first generation; the definitions as written are `r = 1`. -/
+theorem ratio_independent (m : BraidWord 2 → StrandLabel × ℤ → StrandLabel × ℤ → R) (r : R) :
+    ∃ γ : Fin 3 → R,
+      (∀ w x y, x.generation = 0 → y.generation = 0 →
+        scalarMass m γ w x y = m w (strand x) (strand y)) ∧
+      scalarMass m γ kaonPlus.word kaonPlus.quark kaonPlus.antiquark =
+        r * scalarMass m γ pionPlus.word pionPlus.quark pionPlus.antiquark := by
+  refine ⟨![1, r, 1], fun w x y hx hy => by simp [scalarMass, hx, hy], ?_⟩
+  have h := scalar_ratio m ![1, r, 1]
+  simpa using h
+
+end Missing
 
 end QOU.EightfoldWay.MesonMassFromDefinition

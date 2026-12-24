@@ -29,9 +29,21 @@ sorry-free, same axioms.
 | Mass (`def:mass-identity`) | Linear in the cycle, so scalars `a`, `b` on the strands enter as `a b`, never as `a + b` | `strand_scalar`, `product_not_sum` |
 
 **First break.** The kaon differs from the pion only by the generation index of one strand, and `def:quark` states that no
-crossing or strand datum carries that index. Neither the axioms of `def:quantum-observable-universe` nor those of the
-flavoured universe mention a generation. So the missing postulate is: *how the generation index acts on a strand*. Without
-it the kaon mass cannot be derived, and any term that separates the two would be added by hand.
+crossing or strand datum carries that index. The axioms of the quantum universe, the quantum observable universe and the
+flavoured universe do not mention a generation (checked independently in the first-principles chain of the same day). Any
+mass that separates the two must read the generation (`separating_mass_reads_generation`).
+
+**The missing postulate, exactly.** *A rule that assigns to each generation `g = 1, 2, 3` a change of the strand that carries
+it, in the data the mass reads.* The mass reads three things, so the rule has three possible places. None is chosen here.
+
+| Place | What the postulate would have to state | What then follows |
+|---|---|---|
+| The strand's endomorphisms | An element `γ_g` of `End(X)`, `X = W ⊠ V`. `X` is simple, so `γ_g` is a scalar | Kaon mass over pion mass is `γ_2/γ_1`, the same for every meson with one strange strand (`scalar_ratio`) |
+| The strand's object | An object `X_g` in place of `X` | The mass is the invariant of the same word with the new label |
+| The word | A word for each generation, in place of the common `σ_0²` | The mass is the trace of the new word |
+
+**Independence.** The first kind of rule keeps every first-generation mass and realises every value of the kaon-to-pion
+ratio (`ratio_independent`). So the definitions do not determine the ratio. Read as written, they give 1.
 
 ## Literature
 
