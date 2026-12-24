@@ -5,8 +5,10 @@ Date: 2026-12-24. Bean `qou-o6v0`. Follows `2026-12-24-alpha-formation-norm.md`.
 ## Answer
 
 The formation factor `S` is not derived. The spectrum the production arm already has, with its pairing
-gap `(3/2) w_tet/√A`, gives values that are too small for all six emitters, by a factor 2 for ²¹⁰Po, about
-20 for ²¹²Po and ²¹⁴Po, and up to 120 for ²³⁸U. No single gap size repairs this.
+gap `(3/2) w_tet/√A`, gives values that are too small for all six emitters if the well has a sharp edge, by a factor 2 for ²¹⁰Po, about
+20 for ²¹²Po and ²¹⁴Po, and up to 120 for ²³⁸U. No single gap size repairs this. The
+size of the shortfall depends on the edge of the well, which is not derived; the missing contrast between
+²¹⁰Po and ²¹²Po does not.
 
 ## Preregistered test
 
@@ -60,7 +62,7 @@ Read through a machine summary of the two papers, not line by line.
 
 Two consequences. The proton-neutron correlation is not the first suspect. And their `S` = 0.011 is ten
 times below the 0.118 "needed" here with a flat interior, while ours is 0.006. So a large part of the
-shortfall at ²¹²Po may be in the interior speed and not in `S`. The two definitions of `S` have not
+shortfall at ²¹²Po may be in the barrier and not in `S` (see the soft-edge test below). The two definitions of `S` have not
 been shown to match, so this is a lead, not a result.
 
 ## What is missing, exactly
@@ -68,7 +70,8 @@ been shown to match, so this is a lead, not a result.
 1. **A pairing operator that depends on the orbits.** The gap here is one constant. Published work uses a
    force that couples the low orbits to many others, including unbound ones, and gains from the
    surface. I found no such operator in the repository. More shells alone do not help (next section).
-2. **The interior speed of the α.** The needed `S` assumes a flat well. A real well changes it.
+2. **The edge of the well.** The needed `S` assumes a sharp edge at the touching radius. A soft edge
+   lowers it by 3.6 powers of ten per fm (soft-edge test below). No edge is derived.
 3. **The pairing strength.** `(3/2) w_tet/√A` and `3 w_tet/√A` are both readings.
 4. **Projection to a fixed particle number.** BCS mixes numbers, and at a large gap `S` passes the limit
    of a single pair (0.247 against 0.161 at six times the gap), so large-gap values are not trustworthy.
@@ -90,9 +93,37 @@ of quanta is divided by its proved weight.
 With shells up to 12, 99 % of the value sits at the lowest allowed count, 22 quanta. The orbit energies
 above the arm's 30 subshells are an extrapolation of its formula.
 
+## The needed value depends on the edge of the well
+
+Preregistered in `PREREGISTRATION-soft-edge.md`. The well gets an edge of width `a` at the same radius, its
+depth is fixed by the 11 interior nodes, and nothing is adjusted to a half-life. Needed `S`:
+
+| Nuclide | sharp | `a` = 0.1 fm | 0.3 fm | 0.5 fm | half the pion length, 0.707 fm |
+|---|---:|---:|---:|---:|---:|
+| ²¹⁰Po | 0.0091 | 0.0039 | 0.0007 | 0.00012 | 2e-05 |
+| ²¹²Po | 0.118 | 0.052 | 0.0099 | 0.0018 | 0.00031 |
+| ²¹⁴Po | 0.172 | 0.075 | 0.014 | 0.0026 | 0.00043 |
+| ²²²Rn | 0.235 | 0.1 | 0.019 | 0.0033 | 0.00054 |
+| ²²⁶Ra | 0.217 | 0.093 | 0.017 | 0.003 | 0.00048 |
+| ²³⁸U | 0.280 | 0.12 | 0.022 | 0.0038 | 0.00061 |
+
+* F1 (within 0.3 of the sharp value at 0.1 fm) **failed**: the change is already 0.36 there. It is
+  close to linear in `a` and tends to the sharp value.
+* F2 (falls with `a`), F3 (1 to 3 powers of ten at half the pion length: 2.6) and F4 (spread between
+  emitters below 0.4: 0.08) held.
+
+So the size of `S` cannot be compared with a half-life until the edge is derived: the computed values
+0.004 to 0.008 for polonium are too small for a sharp edge and too large for the pion-length edge. A width
+picked to match would be a fit and is not proposed. **The ratio of ²¹²Po to ²¹⁰Po does not depend on
+the edge** (13 to 16 over the whole range), and there the constant gap gives 1.6. That failure stands.
+
+**Correction.** An earlier version said that a real interior might lower the needed value through the
+α's speed. By `AlphaAssaultReal.flat_well_fastest` (PR #18378) it is the other way round: at a fixed
+interior phase the flat interior already gives the least needed value. The edge lowers it, not the speed.
+
 ## Limits of this calculation
 
-The needed values assume a flat interior and rest on PR #18378, which is not merged. For ²¹⁰Po the
+The needed values in the first table assume a flat interior with a sharp edge and rest on PR #18378, which is not merged. For ²¹⁰Po the
 neutrons leave a filled shell with 20 or 22 quanta; the single-pair normalisation is used there too.
 
 ## Sources
