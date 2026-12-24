@@ -7200,6 +7200,9 @@ import QOU.Transcendental.MathlibExt.SurfaceEulerNumber
 import QOU.Transcendental.MathlibExt.SimplexBoundarySphere
 import QOU.Transcendental.MathlibExt.SphereEuler
 import QOU.Transcendental.MathlibExt.SphereBundleEuler
+import QOU.Transcendental.MathlibExt.OpenInduction
+import QOU.Transcendental.MathlibExt.FibreEulerTower
+import QOU.Transcendental.MathlibExt.BringTowerEuler
 import QOU.Transcendental.MathlibExt.SingularAffine
 import QOU.Transcendental.MathlibExt.SingularChainsBridge
 import QOU.Transcendental.MathlibExt.SingularExcision
