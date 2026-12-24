@@ -7,7 +7,7 @@ type: epic
 priority: critical
 tags:
 created_at: 2026-10-10T14:43:05Z
-updated_at: 2026-12-24T00:53:44Z
+updated_at: 2026-12-24T00:54:59Z
 parent: b9cj
 ---
 
@@ -67,3 +67,5 @@ Ready PR opened: https://github.com/litlfred/qou/pull/9228 (head 5978c1eb262, Re
 2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. PR 13908 is merged with prop:mass-identity-kz-every-coupling. Next: compare the goal with that statement, then close or name what is missing.
 
 2026-12-24: claimed by thread "Clear the stabilization platform chores".
+
+2026-12-24: compared the goal with main. prop:mass-identity-kz-every-coupling proves trace = limit of multiplicative integrals for every coupling, for the framing-corrected form (Lean massClass = jonesFn). FOUND: def:mass-identity now divides by the loop value [2] once per component of the closure, and the proposition does not, so its formula gives [2] for the unknot where the definition gives 1. Fix on an owner card. Also left from before: integral = counit for the actual data. Not closed.

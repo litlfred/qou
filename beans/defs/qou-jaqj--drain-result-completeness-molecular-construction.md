@@ -2,14 +2,14 @@
 # qou-jaqj
 $schema: bean/1.0.0
 title: 'Drain result-completeness: molecular-construction'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - proof-drain
 created_at: 2026-12-07T23:29:32Z
-updated_at: 2026-12-24T00:53:44Z
+updated_at: 2026-12-24T00:54:59Z
 parent: qou-lpep
 ---
 
@@ -24,3 +24,5 @@ Baseline keys (main a30b40654): structural conjecture-untracked: benzene-threadi
 2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. PR 13151 is merged. Next: re-review the block shell-filling-rule; it is the last one of this chapter.
 
 2026-12-24: claimed by thread "Clear the stabilization platform chores".
+
+2026-12-24: shell-filling-rule was restated as an LP model on 2026-12-19 and has a recorded agreement verdict; the ratchet over all 29 result blocks of molecular-construction reports 0 current findings (19 proved, 10 conjectures). Closed.
