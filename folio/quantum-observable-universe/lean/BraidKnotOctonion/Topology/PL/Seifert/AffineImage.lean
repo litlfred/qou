@@ -14,7 +14,8 @@ set_option autoImplicit false
   link; it has the same Euler characteristic and is connected if the surface is,
 * `seifertGenus_map` : **a link and its image under `f` have the same genus**; `f` may reverse the orientation of `ℝ³`, so mirror images have
   the same genus,
-* `IsPrimeKnot.map` : **the image of a prime knot is prime.**
+* `IsPrimeKnot.map` : **the image of a prime knot is prime,**
+* `refl₃` : the reflection of `ℝ³` in the plane `z = 0`.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -120,5 +121,19 @@ theorem IsPrimeKnot.map (h : IsPrimeKnot K) : IsPrimeKnot (K.map f) := by
   have h1 := hs.map f.symm
   rw [map_symm_map] at h1
   exact (h.2.2 _ _ h1).imp (deltaEquiv_unknot_map_iff f.symm).1 (deltaEquiv_unknot_map_iff f.symm).1
+
+/-- The reflection of `ℝ³` in the plane `z = 0`. -/
+def reflLinear : (Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ) where
+  toFun x := ![x 0, x 1, -x 2]
+  invFun x := ![x 0, x 1, -x 2]
+  map_add' x y := by ext i; fin_cases i <;> simp [add_comm]
+  map_smul' r x := by ext i; fin_cases i <;> simp
+  left_inv x := by ext i; fin_cases i <;> simp
+  right_inv x := by ext i; fin_cases i <;> simp
+
+/-- The same map as an affine equivalence. -/
+def refl₃ : (Fin 3 → ℝ) ≃ᵃ[ℝ] (Fin 3 → ℝ) := reflLinear.toAffineEquiv
+
+lemma refl₃_apply (x : Fin 3 → ℝ) : refl₃ x = ![x 0, x 1, -x 2] := rfl
 
 end QOU.MathlibExt.PL
