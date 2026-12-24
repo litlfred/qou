@@ -1,6 +1,7 @@
 import QOU.Core.TetFaceCorners
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.DevRelOfMem
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.GluedTets
+import QOU.Transcendental.MassTheory.IdealGluingDeveloped.GluedOfDevRel
 
 /-!
 # The space of an ideal gluing: `exists_quotientMap_gluedTets`
@@ -32,7 +33,7 @@ theorem exists_quotientMap_gluedTets [NeZero n] (hC : D.Conditions) :
   have hwf := hC.wellFormed
   have hpp := hC.pair_partner
   have hβ : ∀ i k, Horiz (D.stdForms i k).β := fun i k => horiz_tetForms_β _ _ _ k
-  have hfs : FaceStep D.toGluing D.pair D.stdForms D.g := fun i k p hp => faceStep_of_conditions D hC i k hp
+  have hfs : FaceStep D.toGluing D.pair D.stdForms D.g := fun i k p hp => faceStep_of_conditions D hC.toEdgeConditions i k hp
   have hreach : ∀ i h, Reach D.toGluing D.pair 0 i h ↔ h ∈ D.pairGroup := fun i h =>
     reach_iff_mem_closure hwf hpp hC.consistent hC.connected i h
   letI : TopologicalSpace (TetIdx D.toGluing D.pair 0) := ⊥
@@ -43,13 +44,8 @@ theorem exists_quotientMap_gluedTets [NeZero n] (hC : D.Conditions) :
     Continuous.subtype_mk ((continuousOn_poincareExt g).comp_continuous continuous_subtype_val fun y => y.2) _
   -- the local point of a developed tetrahedron
   have hloc : ∀ (j : TetIdx D.toGluing D.pair 0) (y : ↥(upperHalf : Set (Fin 3 → ℝ))), y ∈ D.devTile j ↔
-      ∀ k, 0 ≤ faceVal D (poincareExt (j.1.2⁻¹ : SL2C) y.1) (j.1.1, 1) k := by
-    intro j y
-    have h1 : y ∈ D.devTile j ↔ ∀ k, 0 ≤ (pullSL (D.stdForms j.1.1 k) (1 * j.1.2 * D.g j.1.1)⁻¹).eval (emb y.1) :=
-      ⟨fun h => h.2, fun h => ⟨y.2, h⟩⟩
-    rw [h1]
-    refine forall_congr' fun k => ?_
-    rw [one_mul, nonneg_pullSL_mul _ (hβ _ k) j.1.2 (D.g j.1.1) y.2, faceVal, one_mul]
+      ∀ k, 0 ≤ faceVal D (poincareExt (j.1.2⁻¹ : SL2C) y.1) (j.1.1, 1) k :=
+    mem_devTile_iff D
   let F : TilePt D.devTile → GluedTets D := fun a =>
     Quot.mk _ ⟨a.1.1.1.1, ⟨⟨poincareExt (a.1.1.1.2⁻¹ : SL2C) a.1.2.1, poincareExt_mapsTo (a.1.1.1.2⁻¹).2 a.1.2.2⟩,
       (hloc a.1.1 a.1.2).1 a.2⟩⟩
@@ -77,29 +73,8 @@ theorem exists_quotientMap_gluedTets [NeZero n] (hC : D.Conditions) :
     rfl
   -- the two local points of a point in two developed tetrahedra are glued
   have hstep : ∀ (y : ↥(upperHalf : Set (Fin 3 → ℝ))) (j j' : TetIdx D.toGluing D.pair 0) (_ : D.devRel y j j')
-      (hj : y ∈ D.devTile j) (hj' : y ∈ D.devTile j'), F ⟨(j, y), hj⟩ = F ⟨(j', y), hj'⟩ := by
-    intro y
-    have key : ∀ j j', D.devRel y j j' → (y ∈ D.devTile j ↔ y ∈ D.devTile j') ∧
-        ∀ (hj : y ∈ D.devTile j) (hj' : y ∈ D.devTile j'), F ⟨(j, y), hj⟩ = F ⟨(j', y), hj'⟩ := by
-      intro j j' h
-      induction h with
-      | rel a b h =>
-        obtain ⟨h1, h2, k, rfl⟩ := h
-        refine ⟨⟨fun _ => h2, fun _ => h1⟩, fun hj hj' => Quot.sound ⟨k, ?_, rfl, ?_⟩⟩
-        · have h3 : (pullSL (D.stdForms a.1.1 k) (1 * a.1.2 * D.g a.1.1)⁻¹).eval (emb y.1) = 0 :=
-            le_antisymm (not_lt.1 fun h0 => not_mem_tetCross hwf hpp hβ hfs 1 a k h0 h2) (h1.2 k)
-          have h4 := sign_pullSL_mul _ (hβ a.1.1 k) a.1.2 (D.g a.1.1) y.2
-          rw [one_mul] at h3
-          have h5 := (eq_zero_iff_of_sign h4.1 h4.2).1 h3
-          simpa only [faceVal, one_mul] using h5
-        · change poincareExt ((a.1.2 * (D.pair a.1.1 k)⁻¹)⁻¹ : SL2C) y.1 = poincareExt _ (poincareExt _ y.1)
-          rw [mul_inv_rev, inv_inv]
-          exact poincareExt_mul_SL _ _ y.2
-      | refl a => exact ⟨Iff.rfl, fun _ _ => rfl⟩
-      | symm a b _ ih => exact ⟨ih.1.symm, fun hj hj' => (ih.2 hj' hj).symm⟩
-      | trans a b c _ _ ih₁ ih₂ =>
-        exact ⟨ih₁.1.trans ih₂.1, fun hj hj' => (ih₁.2 hj (ih₁.1.1 hj)).trans (ih₂.2 (ih₁.1.1 hj) hj')⟩
-    exact fun j j' h => (key j j' h).2
+      (hj : y ∈ D.devTile j) (hj' : y ∈ D.devTile j'), F ⟨(j, y), hj⟩ = F ⟨(j', y), hj'⟩ :=
+    fun y j j' h hj hj' => glued_of_devRel D hC.toEdgeConditions h hj hj'
   have hcov : ∀ y : ↥(upperHalf : Set (Fin 3 → ℝ)), ∃ j : TetIdx D.toGluing D.pair 0, y ∈ D.devTile j := by
     intro y
     obtain ⟨e, he⟩ := hsurj y
