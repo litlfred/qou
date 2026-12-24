@@ -69,3 +69,14 @@ A preregistered probe is in `computations/proton_twelve/` (prereg, probe, witnes
 - Every O(ħ_q²) deformation of 12 that was tried, namely 2[3]_q!, 2[3]_q!/q³, 2F_Bor(q) and 4[3]_q, misses c\* by between 3,700 and 65,000 σ.
 - The constant is therefore an exact integer to 37 ppm. A derivation has to count something (a group order, crossings or tetrahedra); a quantum dimension is ruled out.
 - 12 itself sits 9.5 σ above c\*. That is the known muon-side residual, so it belongs to the pole term or to the lepton relation, not to the constant.
+
+## 7. The counting route cannot be closed by search
+
+Integer invariants, from SnapPy 3.3.2:
+
+| Manifold | Cusps | Regular tetrahedra | H₁ | Symmetry group order |
+|---|---|---|---|---|
+| figure-eight complement `m004` (muon) | 1 | 2 | Z | 8 |
+| Borromean braid with its axis `otet12_00009` (proton) | 4 | 12 | Z⁴ | 48 |
+
+Only two values are fixed: the constant is 12 for the proton and 0 for the muon. Many simple combinations of these invariants give that pair, for example N_tet·(cusps − 1)/3. Picking one would be a fit to two numbers, which the calibration rule forbids. So the counting route needs a structural derivation of the assembly law, m_p = dim V_(2,1)·(m_μ F_Bor − |S₃| m_e): a reason why a three-strand Hecke trace carries a vacuum of |S₃| electron masses while the figure-eight term carries none. An enumeration cannot supply that reason. That derivation is the open item that remains.
