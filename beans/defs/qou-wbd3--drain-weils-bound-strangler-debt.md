@@ -8,7 +8,7 @@ tags:
     - strangler
     - lean-formalisation
 created_at: 2026-12-23T04:05:00Z
-updated_at: 2026-12-24T04:17:07Z
+updated_at: 2026-12-24T05:13:17Z
 parent: qou-stm0
 ---
 
@@ -32,3 +32,8 @@ Every entry above is gone from its baseline or exceptions file (or the owner rul
 
 ## 2026-12-24 04:17Z claimed
 Claimed by 'Derive electric charge from braid writhe'. Base-ring entries first, one PR per batch.
+
+
+
+## 2026-12-24 05:13Z electric charge thread
+litlfred/qou#18716 (lower bound, root families and constant extensions over commutative rings) and #18721 (Frobenius counts, action on an integral closure, no base field) are with the merge steward. 5 of 22 pre-transcription files are drained: RecipRoots, TwistedNoDec, NoDec, ChartTower, GaloisAction. The other 17, of which 15 have a field, wait on a card in that thread about permanent exceptions; each field entry in base-ring-exceptions.json gives a counterexample over a ring, or the reason the field is forced. Next: the 4 per-theorem units in Transcendental/WeilRH (CurveRH 1, PowerSumsRe 3), by a finite power-sum argument in place of the limit.
