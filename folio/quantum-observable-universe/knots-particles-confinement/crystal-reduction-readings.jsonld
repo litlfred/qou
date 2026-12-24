@@ -15,7 +15,9 @@
   "title": "Gröbner–Shirshov reduction steps and the crystal of simple Hecke modules",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
-    "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted"
+    "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted",
+    "papers/quantum-observable-universe/blocks/prop-restricted-partitions-crystal",
+    "papers/quantum-observable-universe/blocks/prop-basic-module-crystal-base"
   ],
   "cites": [
     "references/ariki2007finite",
