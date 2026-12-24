@@ -12477,3 +12477,4 @@ import QOU.Core.ClassicalRankTypeD
 import QOU.Nuclear.NPSecondOrderObstructions
 import QOU.Core.ProtonMassSpectralActionBridge
 import QOU.StandardModel.JointVolumeCartanF8Bridge
+import QOU.StandardModel.LowQ2HadronicF3Box
