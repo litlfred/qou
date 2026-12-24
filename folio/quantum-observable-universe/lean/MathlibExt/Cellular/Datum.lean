@@ -28,7 +28,7 @@ do not depend on `t`, and in the same way on the right.
 Base ring: any commutative ring.
 
 -- Ref: [grahamlehrer1996] Graham–Lehrer, Cellular algebras, Invent. Math. 123 (1996).
--- Ref: [mathas1999] Mathas, Iwahori–Hecke algebras and Schur algebras, Section 2.1 and Corollary 2.18.
+-- Ref: [mathas1999] Mathas, Iwahori–Hecke algebras and Schur algebras, Section 2.1.
 -/
 
 set_option autoImplicit false

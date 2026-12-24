@@ -18,7 +18,7 @@ algebras of free modules of finite rank.
 * `CellDatum.bijective_formL_of_residue`: a form that is nondegenerate over an extension of every
   residue field of `K` is a perfect pairing.
 
--- Ref: [mathas1999] Mathas, Iwahori–Hecke algebras and Schur algebras, Section 2.1 and Corollary 2.18.
+-- Ref: [mathas1999] Mathas, Iwahori–Hecke algebras and Schur algebras, Section 2.1.
 -/
 
 set_option autoImplicit false
