@@ -329,27 +329,29 @@ Once `N18` + `N34` forces $w s = 1$ ($s^2 = q$, $q q^{-1} = 1$), the multiplicat
 share $s_k = s_0 w^k$ ($0 \le k \le 4$) satisfies the exact closed-form identities across all five
 occupancy classes $k \in \{0, 1, 2, 3, 4\}$, hitting the closed bulk mirror share $[2]_q s_4 = 1$. -/
 theorem n44_five_class_half_twist_shares {R : Type*} [CommRing R]
-    {q qi s w s0 : R} (hq : q * qi = 1) (hs : s ^ 2 = q) (hw : w * s = 1)
-    (hs0 : (q + qi) * s0 = q ^ 2) :
-    (∀ k : ℕ, k ≤ 4 → (q + qi) * (s0 * w ^ k) = s ^ (4 - k)) ∧
-    (∀ k : ℕ, k ≤ 4 → (q ^ 2 + 1) * (s0 * w ^ k) = s ^ (6 - k)) ∧
-    (q + qi) * (s0 * w ^ 4) = 1 := by
-  have hstep : ∀ k : ℕ, k ≤ 4 → (q + qi) * (s0 * w ^ k) = s ^ (4 - k) := by
+    {s w s0 : R} (hw : w * s = 1)
+    (hs0 : (s ^ 2 + w ^ 2) * s0 = s ^ 4) :
+    (∀ k : ℕ, k ≤ 4 → (s ^ 2 + w ^ 2) * (s0 * w ^ k) = s ^ (4 - k)) ∧
+    (∀ k : ℕ, k ≤ 4 → (s ^ 4 + 1) * (s0 * w ^ k) = s ^ (6 - k)) ∧
+    (s ^ 2 + w ^ 2) * (s0 * w ^ 4) = 1 := by
+  have hstep : ∀ k : ℕ, k ≤ 4 → (s ^ 2 + w ^ 2) * (s0 * w ^ k) = s ^ (4 - k) := by
     intro k hk
     have hsplit : 4 = k + (4 - k) := by omega
-    calc (q + qi) * (s0 * w ^ k) = ((q + qi) * s0) * w ^ k := by ring
-      _ = q ^ 2 * w ^ k := by rw [hs0]
-      _ = s ^ 4 * w ^ k := by rw [← hs]; ring
+    calc (s ^ 2 + w ^ 2) * (s0 * w ^ k) = ((s ^ 2 + w ^ 2) * s0) * w ^ k := by ring
+      _ = s ^ 4 * w ^ k := by rw [hs0]
       _ = (w * s) ^ k * s ^ (4 - k) := by
             conv_lhs => rw [hsplit, pow_add]
             ring
       _ = s ^ (4 - k) := by rw [hw, one_pow, one_mul]
   refine ⟨hstep, ?_, ?_⟩
   · intro k hk
-    have hq21 : q ^ 2 + 1 = q * (q + qi) := by linear_combination -hq
+    have hq21 : s ^ 4 + 1 = s ^ 2 * (s ^ 2 + w ^ 2) := by
+      have hws2 : (w * s) ^ 2 = 1 := by rw [hw, one_pow]
+      linear_combination -hws2
     have h6 : 6 - k = 2 + (4 - k) := by omega
-    calc (q ^ 2 + 1) * (s0 * w ^ k) = q * ((q + qi) * (s0 * w ^ k)) := by rw [hq21]; ring
-      _ = s ^ 2 * s ^ (4 - k) := by rw [hstep k hk, ← hs]
+    calc (s ^ 4 + 1) * (s0 * w ^ k) = s ^ 2 * ((s ^ 2 + w ^ 2) * (s0 * w ^ k)) := by
+          rw [hq21]; ring
+      _ = s ^ 2 * s ^ (4 - k) := by rw [hstep k hk]
       _ = s ^ (6 - k) := by rw [h6, pow_add]
   · simpa using hstep 4 (le_refl 4)
 
