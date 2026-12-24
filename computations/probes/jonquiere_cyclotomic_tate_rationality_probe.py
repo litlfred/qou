@@ -172,7 +172,10 @@ def main() -> int:
         )
     )
 
-    out = builder.save()
+    out = builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact cyclotomic Jonquiere/Tate rationality identity at roots of unity; no q0 dependence",
+    })
     print(f"\nWitness: {out}")
     print()
     print(f"{'K':<3} {'n':<3} {'parity':<6} {'LHS Re':<14} "

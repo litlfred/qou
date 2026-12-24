@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T04:30:34.663054+00:00",
-  "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+  "computedAt": "2026-12-24T15:10:14.917532+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "all_partitions_h3_covered",
@@ -17,8 +17,8 @@
   "durationMs": 27,
   "computation": "crystal-limit-transport-probe",
   "scriptFile": "crystal_limit_transport_probe.py",
-  "scriptHash": "4f9fa2553e87",
-  "scriptCommitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+  "scriptHash": "6db3e3251b72",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -33,7 +33,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -72,5 +73,8 @@
       }
     ],
     "status": "scaffolding-only"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates crystal-limit observable transport using canonical proton anchor q_parameter",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

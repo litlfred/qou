@@ -335,7 +335,10 @@ def main() -> int:
             "the verdict is drawn from should be read as two entries, not "
             "three.")
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Markov-trace pre-screen of natural H_4 elements on generic test q values; no q0 evaluation",
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 

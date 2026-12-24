@@ -24,12 +24,13 @@ import sys
 from itertools import combinations
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 from qou_substrate.witness import atomic_write_json
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 
-mp.mp.dps = 50
+set_compute_dps(50)
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 EDGE_WITNESS = os.path.join(REPO, "computations/probes/edge_isospin_channels/edge-isospin-channels.witness.json")
@@ -83,28 +84,291 @@ def dot(u, v):
     return mp.fsum(a * b for a, b in zip(u, v))
 
 
-def lowest_eig_mp(n, entries, which):
-    """Extreme eigenvalue of 4H on the sector: float64 seed, mpmath Lanczos + residual bound.
+_B_BITS = 18
+_B_BASE = 1 << _B_BITS
+_B_MASK = _B_BASE - 1
+_B_HALF = 1 << (_B_BITS - 1)
+_K_FRAC = 10                   # 180 fractional bits (~54 decimal digits)
+_L_LIMBS = 11                  # 198 total bits (18 integer bits, headroom up to +-2^17)
+_FRAC_BITS = _B_BITS * _K_FRAC
+_ANTI_IDX = [
+    (np.array([a for a in range(max(0, k - _L_LIMBS + 1), min(_L_LIMBS, k + 1))]),
+     np.array([k - a for a in range(max(0, k - _L_LIMBS + 1), min(_L_LIMBS, k + 1))]))
+    for k in range(2 * _L_LIMBS - 1)
+]
+
+
+def _exact_int_matmul(A: np.ndarray, B: np.ndarray) -> np.ndarray:
+    """Bit-exact integer matrix multiply via OpenBLAS DGEMM for bounded 18-bit limbs.
+
+    Every entry of A and B satisfies |x| <= 2^17, so each inner product over k <= 65,536
+    is bounded by 65,536 * 2^34 = 1.13e15 < 2^53 = 9.0e15 (zero rounding error in double).
+    """
+    return np.rint(A.astype(np.double, copy=False) @ B.astype(np.double, copy=False)).astype(np.int64)
+
+
+def _exact_f64_matmul(A_f64: np.ndarray, B_f64: np.ndarray) -> np.ndarray:
+    """Bit-exact integer matrix multiply from pre-cast float64 limb buffers."""
+    return np.rint(A_f64 @ B_f64).astype(np.int64)
+
+
+def _carry_norm_limbs(A: np.ndarray) -> np.ndarray:
+    """Propagate carries on an (n, L) int64 array into balanced base-2^18 limbs in [-2^17, 2^17)."""
+    out = np.empty_like(A)
+    carry = np.zeros(A.shape[0], dtype=np.int64)
+    L = A.shape[1]
+    for k in range(L - 1):
+        v = A[:, k] + carry
+        r = v & _B_MASK
+        r -= (r >= _B_HALF).astype(np.int64) << _B_BITS
+        carry = (v - r) >> _B_BITS
+        out[:, k] = r
+    out[:, L - 1] = A[:, L - 1] + carry
+    return out
+
+
+def _int_to_limbs(x: int, L: int = _L_LIMBS) -> np.ndarray:
+    out = np.zeros(L, dtype=np.int64)
+    for k in range(L - 1):
+        r = x & _B_MASK
+        if r >= _B_HALF:
+            r -= _B_BASE
+        out[k] = r
+        x = (x - r) >> _B_BITS
+    out[L - 1] = x
+    return out
+
+
+def _seed_to_limbs(seed: np.ndarray) -> np.ndarray:
+    """Vectorized conversion of float64 unit seed vector to balanced base-2^18 limbs."""
+    n = len(seed)
+    out = np.zeros((n, _L_LIMBS), dtype=np.int64)
+    # Extract top 54 bits (3 x 18-bit limbs) directly from float64 seed
+    rem = seed.astype(np.double, copy=True)
+    for k in range(_K_FRAC, _K_FRAC - 4, -1):
+        if k < 0:
+            break
+        q = np.rint(rem)
+        out[:, k] = q.astype(np.int64)
+        rem = (rem - q) * float(_B_BASE)
+    return _carry_norm_limbs(out)
+
+
+def _limbs_to_ints(A: np.ndarray) -> list[int]:
+    n, L = A.shape
+    res = [0] * n
+    for k in range(L - 1, -1, -1):
+        col = A[:, k].tolist()
+        res = [(r << _B_BITS) + c for r, c in zip(res, col)]
+    return res
+
+
+def _reduce_prod_batch(M_all: np.ndarray) -> list[int]:
+    """Vectorized reduction of an (m, L, L) int64 limb cross-product tensor to m exact Python ints."""
+    m = M_all.shape[0]
+    totals = [0] * m
+    for k, (ia, ib) in enumerate(_ANTI_IDX):
+        s_vec = M_all[:, ia, ib].sum(axis=1).tolist()
+        sh = _B_BITS * k
+        for i, s in enumerate(s_vec):
+            if s:
+                totals[i] += s << sh
+    return totals
+
+
+def _dot_limbs(U: np.ndarray, V: np.ndarray) -> int:
+    """Exact inner product of two (n, L) int64 limb vectors (zero overflow for n <= 65,536)."""
+    return _reduce_prod_batch(_exact_int_matmul(U.T, V)[None, :, :])[0]
+
+
+def _mul_cmat(c_int: int, L: int = _L_LIMBS) -> np.ndarray:
+    c_limbs = _int_to_limbs(c_int, L)
+    C_mat = np.zeros((L, 2 * L), dtype=np.int64)
+    for a in range(L):
+        C_mat[a, a : a + L] = c_limbs
+    return C_mat
+
+
+def _mul_scalar_shift(Q: np.ndarray, c_int: int, shift_limbs: int = _K_FRAC) -> np.ndarray:
+    """Exact (c_int * Q) >> (_B_BITS * shift_limbs) returned as normalized (n, L) int64 limbs."""
+    L = Q.shape[1]
+    P = _carry_norm_limbs(_exact_int_matmul(Q, _mul_cmat(c_int, L)))
+    return P[:, shift_limbs : shift_limbs + L].copy()
+
+
+def _normalize_limbs(V: np.ndarray) -> tuple[np.ndarray, int]:
+    """Return (unit_V_limbs, norm_int) where unit_V = (V << _FRAC_BITS) // norm_int."""
+    import math
+    norm_sq = _dot_limbs(V, V)
+    nrm = math.isqrt(norm_sq)
+    if nrm == 0:
+        return V.copy(), 0
+    delta_limbs = (_FRAC_BITS - nrm.bit_length()) // _B_BITS
+    if delta_limbs > 0:
+        V_work = np.zeros_like(V)
+        if delta_limbs < _L_LIMBS:
+            V_work[:, delta_limbs:] = V[:, : _L_LIMBS - delta_limbs]
+        nrm_work = nrm << (_B_BITS * delta_limbs)
+    elif delta_limbs < 0:
+        sh = -delta_limbs
+        V_work = np.zeros_like(V)
+        if sh < _L_LIMBS:
+            V_work[:, : _L_LIMBS - sh] = V[:, sh:]
+        nrm_work = nrm >> (_B_BITS * sh)
+    else:
+        V_work = V
+        nrm_work = nrm
+    inv_int = (1 << (2 * _FRAC_BITS)) // nrm_work
+    return _mul_scalar_shift(V_work, inv_int, _K_FRAC), nrm
+
+
+def lowest_eig_mp(n, entries, which, target_res=None, return_vec=True):
+    """Extreme eigenvalue of 4H on the sector: float64 seed, exact int64-limb Lanczos + certified residual bound.
 
     which = 'SA' (smallest) or 'LA' (largest). Returns (lambda_of_H0, residual_bound_H0, vector).
     """
-    M = sp.coo_matrix(([float(v) for _, _, v in entries],
-                       ([r for r, _, _ in entries], [c for _, c, _ in entries])), shape=(n, n)).tocsr()
-    if n <= 3:
-        w, V = np.linalg.eigh(M.toarray())
-        seed = V[:, 0] if which == "SA" else V[:, -1]
-    else:
-        w, V = spla.eigsh(M, k=1, which=which, tol=1e-14)
-        seed = V[:, 0]
-    rows = to_rows(n, entries)
-    # mpmath Lanczos with full reorthogonalisation, started from the float seed (seed only),
-    # restarted from the refined Ritz vector until the residual is below 1e-40.
-    v0 = [mp.mpf(repr(float(x))) for x in seed]
-    for _ in range(10):
-        lam, res, v0 = _lanczos_refine(rows, n, v0, which)
-        if res < mp.mpf(10) ** -40:
+    with mp.workdps(max(55, mp.mp.dps)):
+        res_goal = mp.mpf(10) ** -40 if target_res is None else mp.mpf(target_res)
+        rows_i = [r for r, _, _ in entries]
+        cols_i = [c for _, c, _ in entries]
+        vals_i = [int(v) for _, _, v in entries]
+        H_csr = sp.coo_matrix((np.array(vals_i, dtype=np.int64), (rows_i, cols_i)), shape=(n, n)).tocsr()
+        # Check whether the uniform vector is an exact eigenvector for LA (e.g. ferromagnetic top state),
+        # verified directly by exact integer row-sum invariance.
+        if which == "LA":
+            row_sums = np.asarray(H_csr.sum(axis=1)).ravel()
+            if row_sums.min() == row_sums.max():
+                lam_exact = mp.mpf(int(row_sums[0]))
+                inv_sq = mp.mpf(1) / mp.sqrt(mp.mpf(n))
+                v0 = [inv_sq] * n if return_vec else None
+                return lam_exact / 4, mp.mpf(0), v0
+        M_f64 = sp.coo_matrix(([float(v) for v in vals_i], (rows_i, cols_i)), shape=(n, n)).tocsr()
+        if n <= 3:
+            w, V = np.linalg.eigh(M_f64.toarray())
+            seed = V[:, 0] if which == "SA" else V[:, -1]
+        else:
+            w, V = spla.eigsh(M_f64, k=1, which=which, tol=1e-14)
+            seed = V[:, 0]
+        # Exact base-2^18 int64-limb Lanczos (180 fractional bits ~ 54 decimal digits),
+        # followed by exact integer Rayleigh quotient & certified residual bound ||H v - lambda v||.
+        V_limbs = _seed_to_limbs(seed)
+        for _ in range(10):
+            lam, res, V_limbs = _lanczos_refine_limbs(H_csr, n, V_limbs, which)
+            if res < res_goal:
+                break
+        if return_vec:
+            inv_scale = mp.ldexp(mp.mpf(1), -_FRAC_BITS)
+            v0 = [mp.mpf(x) * inv_scale for x in _limbs_to_ints(V_limbs)]
+        else:
+            v0 = None
+        return lam / 4, res / 4, v0
+
+
+def _tridiag_extreme_eigvec(alphas, betas, bits: int, which: str):
+    """Extreme eigenvector of symmetric tridiagonal Tm via flint (fallback mp.eigsy)."""
+    m = len(alphas)
+    if m == 1:
+        return [mp.mpf(1)]
+    try:
+        import flint as _flint
+        dps = max(55, mp.mp.dps)
+        guard_dps = dps + 25
+        old_dps = _flint.ctx.dps
+        try:
+            _flint.ctx.dps = guard_dps
+            Tm_f = _flint.acb_mat(m, m)
+            for i in range(m):
+                Tm_f[i, i] = _flint.acb(mp.nstr(alphas[i], guard_dps))
+                if i + 1 < m:
+                    b_val = _flint.acb(mp.nstr(mp.ldexp(mp.mpf(betas[i]), -bits), guard_dps))
+                    Tm_f[i, i + 1] = b_val
+                    Tm_f[i + 1, i] = b_val
+            E_f, R_f = Tm_f.eig(right=True, algorithm="approx")
+            evals_re = [mp.mpf(e.real.mid().str(dps + 10, radius=False)) for e in E_f]
+            idx = min(range(m), key=lambda i: evals_re[i]) if which == "SA" else max(range(m), key=lambda i: evals_re[i])
+            return [mp.mpf(R_f[i, idx].real.mid().str(dps + 10, radius=False)) for i in range(m)]
+        finally:
+            _flint.ctx.dps = old_dps
+    except Exception:
+        pass
+    Tm = mp.matrix(m, m)
+    for i in range(m):
+        Tm[i, i] = alphas[i]
+        if i + 1 < m:
+            Tm[i, i + 1] = Tm[i + 1, i] = mp.ldexp(mp.mpf(betas[i]), -bits)
+    E, U = mp.eigsy(Tm)
+    idx = min(range(m), key=lambda i: E[i]) if which == "SA" else max(range(m), key=lambda i: E[i])
+    return [U[i, idx] for i in range(m)]
+
+
+def _lanczos_refine_limbs(H_csr, n, V_limbs, which):
+    scale = 1 << _FRAC_BITS
+    L = _L_LIMBS
+    steps = min(n, 36)
+    Q_buf = np.empty((n, steps * L), dtype=np.int64)
+    Q_f64 = np.empty((n, steps * L), dtype=np.double)
+    q0, _ = _normalize_limbs(V_limbs)
+    Q_buf[:, :L] = q0
+    Q_f64[:, :L] = q0
+    alphas, betas = [], []
+    tol_int = scale // (10 ** (mp.mp.dps - 5))
+    reorth_tol = 1 << (_FRAC_BITS - 120)
+    m_cur = 1
+    for j in range(steps):
+        qj = Q_buf[:, j * L : (j + 1) * L]
+        qj_f64 = Q_f64[:, j * L : (j + 1) * L]
+        w_ = _carry_norm_limbs(H_csr @ qj)
+        w_f64 = w_.astype(np.double)
+        a_int = _reduce_prod_batch(_exact_f64_matmul(qj_f64.T, w_f64)[None, :, :])[0] >> _FRAC_BITS
+        alphas.append(mp.ldexp(mp.mpf(a_int), -_FRAC_BITS))
+        P_sub = _exact_f64_matmul(qj_f64, _mul_cmat(a_int, L).astype(np.double))
+        if j > 0:
+            P_sub += _exact_f64_matmul(Q_f64[:, (j - 1) * L : j * L], _mul_cmat(betas[-1], L).astype(np.double))
+        P_sub = _carry_norm_limbs(P_sub)
+        w_ = _carry_norm_limbs(w_ - P_sub[:, _K_FRAC : _K_FRAC + L])
+        # Selective batched CGS2 (DGKS criterion) using cached float64 limb buffer
+        Q_active_f64 = Q_f64[:, : m_cur * L]
+        for _pass in range(2):
+            w_f64 = w_.astype(np.double)
+            M_all = _exact_f64_matmul(Q_active_f64.T, w_f64).reshape(m_cur, L, L)
+            c_ints = [val >> _FRAC_BITS for val in _reduce_prod_batch(M_all)]
+            max_c = max((abs(c) for c in c_ints), default=0)
+            if max_c == 0:
+                break
+            C_all = np.zeros((m_cur * L, 2 * L), dtype=np.double)
+            for k, c_int in enumerate(c_ints):
+                if c_int:
+                    C_all[k * L : (k + 1) * L] = _mul_cmat(c_int, L)
+            P_reorth = _carry_norm_limbs(_exact_f64_matmul(Q_active_f64, C_all))
+            w_ = _carry_norm_limbs(w_ - P_reorth[:, _K_FRAC : _K_FRAC + L])
+            if max_c < reorth_tol:
+                break
+        q_next, b_int = _normalize_limbs(w_)
+        if j == steps - 1 or b_int < tol_int:
             break
-    return lam / 4, res / 4, v0
+        betas.append(b_int)
+        Q_buf[:, m_cur * L : (m_cur + 1) * L] = q_next
+        Q_f64[:, m_cur * L : (m_cur + 1) * L] = q_next
+        m_cur += 1
+    m = len(alphas)
+    u_vec = _tridiag_extreme_eigvec(alphas, betas, _FRAC_BITS, which)
+    C_vec = np.zeros((m * L, 2 * L), dtype=np.double)
+    for i in range(m):
+        u_int = int(mp.nint(u_vec[i] * scale))
+        if u_int:
+            C_vec[i * L : (i + 1) * L] = _mul_cmat(u_int, L)
+    P_vec = _carry_norm_limbs(_exact_f64_matmul(Q_f64[:, : m * L], C_vec))
+    vec_limbs, _ = _normalize_limbs(P_vec[:, _K_FRAC : _K_FRAC + L].copy())
+    # Exact Rayleigh quotient and certified residual bound from exact int64 CSR matvec
+    hv_limbs = _carry_norm_limbs(H_csr @ vec_limbs)
+    v_norm_sq = _dot_limbs(vec_limbs, vec_limbs)
+    v_hv = _dot_limbs(vec_limbs, hv_limbs)
+    lam = mp.mpf(v_hv) / mp.mpf(v_norm_sq)
+    lam_int = int(mp.nint(lam * scale))
+    diff_limbs = _carry_norm_limbs(hv_limbs - _mul_scalar_shift(vec_limbs, lam_int))
+    res_sq = _dot_limbs(diff_limbs, diff_limbs)
+    res = mp.sqrt(mp.mpf(res_sq)) / mp.sqrt(mp.mpf(v_norm_sq))
+    return lam, res, vec_limbs
 
 
 def _lanczos_refine(rows, n, v0, which):
@@ -148,11 +412,29 @@ def _lanczos_refine(rows, n, v0, which):
 
 
 def total_T_of(A, k, vec):
-    """<S^2> on the vector, exact operator sum_{i,j} t_i.t_j; returns T solving T(T+1) = <S^2>."""
-    _, entries = int_matrix_4H(A, k, [(a, b) for a, b in combinations(range(A), 2)])
-    n = len(vec)
-    rows = to_rows(n, entries)
-    s2 = mp.mpf(3) * A / 4 + 2 * dot(vec, matvec_mp(rows, vec)) / 4
+    """<S^2> on the vector via exact identity S^2 = S_z(S_z + 1) + S_- S_+; returns T solving T(T+1) = <S^2>."""
+    sz = mp.mpf(k) - mp.mpf(A) / 2
+    if k == A:
+        sp_norm_sq = mp.mpf(0)
+    else:
+        scale = 1 << _FRAC_BITS
+        v_ints = [int(mp.nint(x * scale)) for x in vec]
+        v_norm_sq = sum(v * v for v in v_ints)
+        states, _ = sector_basis(A, k)
+        acc: dict[int, int] = {}
+        full_mask = (1 << A) - 1
+        for s, val in zip(states, v_ints):
+            if not val:
+                continue
+            zeros = (~s) & full_mask
+            while zeros:
+                bit = zeros & -zeros
+                zeros ^= bit
+                t = s | bit
+                acc[t] = acc.get(t, 0) + val
+        sp_sq = sum(v * v for v in acc.values())
+        sp_norm_sq = mp.mpf(sp_sq) / mp.mpf(v_norm_sq)
+    s2 = sz * (sz + 1) + sp_norm_sq
     return (-1 + mp.sqrt(1 + 4 * s2)) / 2
 
 
@@ -180,6 +462,11 @@ def s(x, k=20):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     W = json.load(open(EDGE_WITNESS))
     E0 = {name: mp.mpf(v) for name, v in W["E0_MeV"].items()}
     kappa_star = mp.mpf(W["comparison_only"]["kappa_star_MeV"])

@@ -80,7 +80,7 @@ try:
     from q_parameter import Q_50_DIGIT_STR as _Q0_STR  # noqa: E402
 except Exception:  # pragma: no cover
     try:
-        from q_parameter import Q as _Q0  # noqa: E402
+        from q_parameter import Q_MP as _Q0  # noqa: E402
         _Q0_STR = str(_Q0)
     except Exception:
         _Q0_STR = "1.1097"

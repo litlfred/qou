@@ -111,7 +111,7 @@ def main() -> int:
     w.add_assertion("six_singular_fibres_in_q", computed=int(deg_s) // 2, expected=6, tolerance=0,
                     source="deg_s(Δ-core)=12 in s ⇒ 6 in q; matches color six-fibre count")
 
-    out = w.save()
+    out = w.save(extra={"q0Anchor": "proton", "q0AnchorReason": "evaluates j-invariant of Descartes q-family at proton-anchored q_at(dps)"})
     print("=== Lever-1 Step 2: descartes E_q q-family geometry ===")
     print(f"j(1)={j1} (doc 128)   j(q₀)={mp.nstr(jq0,8)} (doc 129.9)   j(1/φ cusp)={mp.nstr(j_cusp,8)} (=1728 CM)")
     print(f"Δ-core deg_s={deg_s} ⇒ {deg_s//2} singular fibres in q   (bar-sym is z-level, Step-1; s-core palindromic={palindromic})")

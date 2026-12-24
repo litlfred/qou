@@ -510,7 +510,10 @@ def _run_main() -> int:
                  "Arithmeticity NOT fully confirmed — see recon_fail/"
                  "cofactor_fail; scope-(a): the failures constrain the "
                  "normalization, not the GSWZ structure itself."))
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "5_2 knot GSWZ saddle arithmeticity algebraic probe; no q0 parameter dependence",
+    })
     print(f"\n  assertions passed: {ok}   ({time.monotonic()-T0:.0f}s total)")
     print("  witness -> computations/probes/"
           "qbeta-5two-gswz-saddle-arithmeticity.witness.json")
