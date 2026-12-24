@@ -1,6 +1,4 @@
-import BraidKnotOctonion.HeckeParabolicCharacter
-import BraidKnotOctonion.SiteFamily
-import BraidKnotOctonion.SkewHowe.Factors
+import BraidKnotOctonion.BlocksSideBySide
 import BraidKnotOctonion.TwoRowWeightCharacter
 import QOU.Nuclear.NucleonBlockBranching
 
@@ -22,7 +20,7 @@ and the `1 − q^m`, `m ≠ 0`, are units.
 
 Proof. A two-row character is a difference of two weight traces on `V^{⊗3A}`, `V = R²`
 (`TwoRowWeight.character_twoRow`). On `V^{⊗3A}` the element `x` acts by the tensor product of the
-kernels of the `x_a` (`jimboEnd_nucleus`), so its weight traces are the ones of the two-strand-state
+kernels of the `x_a` (`BlocksSideBySide.jimboEnd_sideBySide_diag`), so its weight traces are the ones of the two-strand-state
 model (`wTrace_kern`), and `wChar_eq_blockTrace` gives the formula in that model. For one nucleon
 the same difference identifies the two traces of the model with `χ^{(2,1)}` and `χ^{(3)}`.
 
@@ -37,101 +35,14 @@ set_option autoImplicit false
 namespace QOU.Nuclear.NucleonBlockSpecht
 
 open Finset QOU.SchurWeyl QOU.SchurWeyl.GenericParameter QOU.SchurWeyl.HeckeFrobenius
-open QOU.SchurWeyl.HeckeParabolic QOU.SchurWeyl.TwoRowWeight QOU.SchurWeyl.SiteEmbedding
-open QOU.SchurWeyl.SiteFamily QOU.SchurWeyl.QuantumGLRing QOU.Braiding.JimboCoproduct
-open QOU.Nuclear.NucleonSpectralVariety Module.SplitRestriction
+open QOU.SchurWeyl.TwoRowWeight QOU.SchurWeyl.BlocksSideBySide QOU.SchurWeyl.SiteFamily
+open QOU.Braiding.JimboCoproduct QOU.Nuclear.NucleonSpectralVariety
 
 variable {R : Type*} [CommRing R] {q qi : R} {A M : ℕ}
 
-/-- The three strands of nucleon `a`. -/
-def sites (hM : M + 1 = 3 * A) (a : Fin A) : Fin 3 ↪ Fin (M + 1) :=
-  ⟨fun s => ⟨3 * a + s, by omega⟩, fun s t h => Fin.ext (by simpa using congrArg Fin.val h)⟩
-
-theorem isSplit_sites (hM : M + 1 = 3 * A) : IsSplit (sites hM) := by
-  constructor
-  · rintro ⟨a, s⟩ ⟨b, t⟩ h
-    have h' : 3 * (a : ℕ) + s = 3 * b + t := congrArg Fin.val h
-    exact Prod.ext (Fin.ext (by simp only; omega)) (Fin.ext (by simp only; omega))
-  · intro x
-    exact ⟨(⟨x / 3, by omega⟩, ⟨x % 3, Nat.mod_lt _ (by omega)⟩),
-      Fin.ext (Nat.div_add_mod (x : ℕ) 3)⟩
-
 /-- `x_1 ⊗ ⋯ ⊗ x_A` in `H_{3A}(q)`, `x_a` on the strands of nucleon `a`. -/
-noncomputable def nucleus (hM : M + 1 = 3 * A) (x : Fin A → Hecke R q qi 2) : Hecke R q qi M :=
-  prodMap (fun a : Fin A => blockIncl q qi (3 * a) (by omega : 3 * (a : ℕ) + 2 ≤ M)) x
-
-/-- Powers of `x` are the products of the powers of the `x_a`. -/
-theorem nucleus_pow (hM : M + 1 = 3 * A) (x : Fin A → Hecke R q qi 2) (k : ℕ) :
-    nucleus hM x ^ k = nucleus hM fun a => x a ^ k := by
-  have hc : ∀ i j : Fin A, i ≠ j → ∀ y z : Hecke R q qi 2,
-      Commute (blockIncl q qi (3 * i) (by omega : 3 * (i : ℕ) + 2 ≤ M) y)
-        (blockIncl q qi (3 * j) (by omega : 3 * (j : ℕ) + 2 ≤ M) z) := fun i j hij y z => by
-    have hne : (i : ℕ) ≠ j := fun e => hij (Fin.ext e)
-    rcases lt_or_gt_of_ne hne with h | h
-    · exact commute_blockIncl q qi _ _ (by omega) y z
-    · exact (commute_blockIncl q qi _ _ (by omega) z y).symm
-  induction k with
-  | zero =>
-    simp only [pow_zero, nucleus, prodMap, map_one]
-    exact (List.prod_eq_one fun y hy => by obtain ⟨_, rfl⟩ := List.mem_ofFn.1 hy; rfl).symm
-  | succ k ih =>
-    rw [pow_succ, ih, nucleus, nucleus, prodMap_mul _ hc]
-    simp only [pow_succ]
-    rfl
-
-/-! ### The action on `V^{⊗3A}` -/
-
-/-- An element on the strands of nucleon `a` acts on the factors of nucleon `a`. -/
-theorem jimboEnd_blockIncl (hqi : q * qi = 1) (hM : M + 1 = 3 * A) (a : Fin A)
-    (y : Hecke R q qi 2) :
-    (jimboEnd hqi (blockIncl q qi (3 * a) (by omega : 3 * (a : ℕ) + 2 ≤ M) y) :
-        Module.End R (Tensor R 2 (M + 1))) =
-      siteEnd (sites hM a) (jimboEnd hqi y : Module.End R (Tensor R 2 3)) := by
-  rw [← SkewHowe.rhoGL_eq_jimboEnd, ← SkewHowe.rhoGL_eq_jimboEnd]
-  refine DFunLike.congr_fun (QOU.SchurWeyl.Hecke.hom_ext R q qi 2
-    (φ := (rhoGL (d := 2) q qi hqi M).comp (blockIncl q qi (3 * a) (by omega : 3 * (a : ℕ) + 2 ≤ M)))
-    (ψ := (siteEnd (sites hM a)).comp (rhoGL (d := 2) q qi hqi 2)) fun i => ?_) y
-  rw [AlgHom.comp_apply, AlgHom.comp_apply, blockIncl_σ, rhoGL_σ, rhoGL_σ, braidEnd, braidEnd,
-    ← endOf_siteHom]
-  exact congrArg _ (siteHom_strandBraid _ q qi (Fin.ext rfl) (Fin.ext rfl)).symm
-
-/-- A product over distinct blocks is the tensor product of the operators. -/
-theorem prod_siteEnd {n r N d : ℕ} {ι : Fin n → (Fin r ↪ Fin N)} (h : IsSplit ι)
-    (X : Fin n → Module.End R (Tensor R d r)) (l : List (Fin n)) (hl : l.Nodup) :
-    (l.map fun a => siteEnd (ι a) (X a)).prod =
-      pt ι ι fun a => if a ∈ l then X a else LinearMap.id := by
-  induction l with
-  | nil => simp only [List.map_nil, List.prod_nil, List.not_mem_nil, if_false, pt_one h]; rfl
-  | cons a l ih =>
-    rw [List.nodup_cons] at hl
-    rw [List.map_cons, List.prod_cons, ih hl.2]
-    refine (siteEnd_comp_pt h _ a (X a)).trans (congrArg _ (funext fun b => ?_))
-    by_cases hb : b = a
-    · subst hb
-      rw [Function.update_self, if_neg hl.1, if_pos List.mem_cons_self, LinearMap.comp_id]
-    · rw [Function.update_of_ne hb]
-      simp only [List.mem_cons, hb, false_or]
-
-/-- `x_1 ⊗ ⋯ ⊗ x_A` acts by the tensor product of the operators of the `x_a`. -/
-theorem jimboEnd_nucleus (hqi : q * qi = 1) (hM : M + 1 = 3 * A) (x : Fin A → Hecke R q qi 2) :
-    (jimboEnd hqi (nucleus hM x) : Module.End R (Tensor R 2 (M + 1))) =
-      pt (sites hM) (sites hM) fun a => (jimboEnd hqi (x a) : Module.End R (Tensor R 2 3)) := by
-  rw [nucleus, prodMap, map_list_prod, List.map_ofFn]
-  have e : (List.ofFn fun a : Fin A => (jimboEnd hqi (blockIncl q qi (3 * a)
-      (by omega : 3 * (a : ℕ) + 2 ≤ M) (x a)) : Module.End R (Tensor R 2 (M + 1)))) =
-      (List.finRange A).map fun a => siteEnd (sites hM a) (jimboEnd hqi (x a)) := by
-    rw [List.ofFn_eq_map]
-    exact List.map_congr_left fun a _ => jimboEnd_blockIncl hqi hM a (x a)
-  refine (congrArg List.prod e).trans ((prod_siteEnd (isSplit_sites hM) _ _
-    (List.nodup_finRange A)).trans ?_)
-  simp only [List.mem_finRange, if_true]
-
-theorem pt_diag {n r N d : ℕ} (ι : Fin n → (Fin r ↪ Fin N))
-    (X : Fin n → Module.End R (Tensor R d r)) (c : Fin N → Fin d) :
-    pt ι ι X (Pi.single c 1) c = ∏ a, X a (Pi.single (c ∘ ι a) 1) (c ∘ ι a) := by
-  rw [pt_apply, sum_eq_single c (fun b _ hb => by rw [Pi.single_eq_of_ne hb, mul_zero])
-    (fun h => absurd (mem_univ c) h), Pi.single_eq_same, mul_one]
-  rfl
+noncomputable abbrev nucleus (hM : M + 1 = 3 * A) (x : Fin A → Hecke R q qi 2) : Hecke R q qi M :=
+  sideBySide hM x
 
 /-! ### The two-strand-state model -/
 
@@ -178,10 +89,8 @@ theorem wTrace_kern (hqi : q * qi = 1) (hM : M + 1 = 3 * A) (x : Fin A → Hecke
     push_cast
     simp [mul_comm]
   refine if_congr (by rw [h1, hd]; omega) ?_ rfl
-  have h3 := congrArg (fun T : Module.End R (Tensor R 2 (M + 1)) => T (Pi.single c 1) c)
-    (jimboEnd_nucleus hqi hM x)
-  refine Eq.trans ?_ (h3.trans (pt_diag _ _ c)).symm
-  exact prod_congr rfl fun a _ => by simp only [kern, Equiv.apply_symm_apply]
+  exact (prod_congr rfl fun a _ => by simp only [kern, Equiv.apply_symm_apply]).trans
+    (jimboEnd_sideBySide_diag hqi hM x c).symm
 
 /-! ### The block formula -/
 
@@ -233,7 +142,7 @@ theorem character_nucleus_pow (hM : M + 1 = 3 * A) {b c : ℕ} (hcb : c ≤ b)
       (coup (pattern A S.card) (b - c) : R) *
         (∏ a ∈ S, character qi hqi hq 2 (card_twoRow (show 1 ≤ 2 by omega)) (x a ^ k)) *
         ∏ a ∈ Sᶜ, character qi hqi hq 2 (card_twoRow (show 0 ≤ 3 by omega)) (x a ^ k) := by
-  rw [nucleus_pow]
+  rw [nucleus, sideBySide_pow]
   exact character_nucleus hqi hq hM hcb hN _
 
 end QOU.Nuclear.NucleonBlockSpecht
