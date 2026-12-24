@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:15:45.614668+00:00",
-  "commitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
-  "durationMs": 18,
+  "computedAt": "2026-12-24T16:08:22.236951+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
+  "durationMs": 154,
   "computation": "symmetrized-binding-closure",
   "scriptFile": "symmetrized_binding_closure.py",
-  "scriptHash": "0fea921a92ae",
-  "scriptCommitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
+  "scriptHash": "4adae7eee3c0",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -20,7 +20,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -65,5 +66,7 @@
         "computedAt": "2026-08-30T09:15:57.343959+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates symmetrized binding closure at canonical proton-anchored q_parameter.Q_MP"
 }

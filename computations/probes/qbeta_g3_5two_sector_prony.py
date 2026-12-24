@@ -272,10 +272,7 @@ def main() -> int:
                 "coefficients solved from the first six samples; ρ the roots "
                 "the recorded exponents were built from. Floor = 10^-(dps-10)."),
     )
-    wb.save(extra={
-        "q0Anchor": "proton",
-        "q0AnchorReason": "evaluates 5_2 Stokes-sector Prony extraction at 2*log(q_at(50)), canonical proton anchor",
-    })
+    wb.save()
     return 0 if ok else 1
 
 

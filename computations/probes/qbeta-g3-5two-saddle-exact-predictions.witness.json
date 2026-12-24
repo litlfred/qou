@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:42:27.860577+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T17:08:58.569790+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "u0_controls_pass",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 5,
   "computation": "qbeta-g3-5two-saddle-exact-predictions",
   "scriptFile": "qbeta_g3_5two_saddle_exact_predictions.py",
-  "scriptHash": "d59a3dfc1625",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "18200bbec257",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,13 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -92,8 +94,5 @@
       "statement": "the 5_2 deformed ladder should measure a non-kinematic Borel pole phase at this scale; measuring ~0 falsifies the non-amphichiral-carrier hypothesis"
     },
     "verdict": "5_2 exact saddle data derived from the glyph-extracted GGM sec-6.1 potential: cleared cubic x y^3 - (x^2+1)y^2 + (x^2+x+1)y - x (Lean-proved algebraic layer; reduces to (73) at x=1, trace-field discriminant -23), printed root xi_1 reproduced (True), |Im V(sigma1)| = Vol(5_2) to 1e-10 (True), saddle residuals ~1e-46. u=0 singularities include the genuinely COMPLEX iota_13 (True) — the CS != 0 structural difference from 4_1. FALSIFIABLE TARGETS for the #3892 5_2 ladder: deformed pole predictions with max |arg - kinematic| = 2.184 rad vs the 4_1 null floor 9.2e-9 (True) — a NONZERO intrinsic pole phase is predicted for 5_2, exactly the odd-channel carrier the 4_1 null excluded. Forward predictions only; nothing fitted, nothing wired. Scope-(a); no c_k wired."
-  },
-  "q0Anchor": "proton",
-  "q0AnchorReason": "evaluates 5_2 saddle exact predictions at t = log(q_at(50)), canonical proton anchor",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  }
 }

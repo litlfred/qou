@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:38:13.278158+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "computedAt": "2026-12-24T16:24:19.974079+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "theta_and_annihilator_exact",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1942,
+  "durationMs": 38,
   "computation": "qbeta-g3-deformed-blocks-41",
   "scriptFile": "qbeta_g3_deformed_blocks_41.py",
-  "scriptHash": "65766f1ed958",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "eb34e15cf63d",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -96,5 +96,5 @@
     "verdict": "GGM §5.2 deformed 4_1 holomorphic blocks: theta q-difference exact (True); Theorem-16 annihilator kills A_m and B_m (True) — the blocks' m-structure is certified; exact deformed Z evaluated near the Kashaev ray tau=1/10+0.05i with both saddle terms O(1)-comparable (True) — the unsuppressed two-saddle frame where the deformed odd datum lives. Theorem-14 assembly DERIVED (True): two-pole residue cancellation + annihilator prune the reading space to one candidate whose coefficients fit e^(a+b(tau+1/tau)) exactly with the PRINTED b = -pi*i/6, +pi*i/3 (a = +/-pi*i/4 absorbs the theta_A monomial); 5.5e-54 agreement with the certified u=0 GK side on the imaginary axis. Follow-up: complex-tau branch alignment (bookkeeping), then tranche B (deformed Borel at the Kashaev ray minus this exact side -> numeric A_omega residual). No A_omega identification claimed. Scope-(a); no fit; no c_k wired."
   },
   "q0Anchor": "independent",
-  "q0AnchorReason": "deformed figure-eight holomorphic blocks (GGM sec 5.2) at test u and tau; no q0 evaluation"
+  "q0AnchorReason": "deformed holomorphic blocks of 4_1 knot; no q0 parameter dependence"
 }

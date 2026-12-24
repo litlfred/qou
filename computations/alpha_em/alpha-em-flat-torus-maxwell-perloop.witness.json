@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:37:15.905834+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "computedAt": "2026-12-22T19:50:32.072461+00:00",
+  "commitSha": "8e6993a8e35d83f69cb2bc8e997419b07e6c047f",
   "assertions": [
     {
       "name": "control_zeta_delta1_zero_equals_minus_b1",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1194,
+  "durationMs": 58,
   "computation": "alpha-em-flat-torus-maxwell-perloop",
   "scriptFile": "alpha_em_flat_torus_maxwell_perloop_probe.py",
-  "scriptHash": "e757f3851b0c",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "e5252ac6721f",
+  "scriptCommitSha": "8e6993a8e35d83f69cb2bc8e997419b07e6c047f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -63,8 +63,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -213,7 +212,5 @@
       "redirect": "the reciprocal-in-b₁, single-π, area-free 1/(π b₁) must come from a DIFFERENT normalization object than the naive Z_Maxwell(T^{b₁}); the #3834 area-free numerator count ζ_Δ₁(0)=−b₁ stands, only the MEASURE fails",
       "anti_laundering": "no CODATA read; no convention tuned to land on 8π"
     }
-  },
-  "q0Anchor": "independent",
-  "q0AnchorReason": "flat-torus Maxwell spectral-zeta per-loop determinant geometry; no q0 dependence"
+  }
 }

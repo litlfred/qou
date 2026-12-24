@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T14:42:10.138455+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "computedAt": "2026-12-24T16:06:37.233327+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "tau_adj_4_1_amplitude_crosscheck",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 966,
+  "durationMs": 393,
   "computation": "rhoF-vs-adjoint-torsion",
   "scriptFile": "rhoF_vs_adjoint_torsion.py",
-  "scriptHash": "37c4bddc6426",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "b505b839a49d",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -100,5 +100,5 @@
     }
   },
   "q0Anchor": "independent",
-  "q0AnchorReason": "comparison of Vol(5_2) and adjoint Reidemeister torsion invariants; no q0 evaluation"
+  "q0AnchorReason": "compares topological adjoint torsion and rhoF invariants of hyperbolic knots; no physical q0 pin"
 }

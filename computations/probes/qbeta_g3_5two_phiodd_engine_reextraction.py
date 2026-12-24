@@ -229,7 +229,7 @@ def main() -> int:
         wb, ok = _main_body()
     wb.save(extra={
         "q0Anchor": "proton",
-        "q0AnchorReason": "evaluates 5_2 phi_odd re-extraction at t = log(q_at(50)), canonical proton anchor",
+        "q0AnchorReason": "evaluates 5_2 phi-odd engine re-extraction at canonical proton anchor q_at(50)",
     })
     return 0 if ok else 1
 

@@ -233,10 +233,7 @@ def main() -> int:
             source=("Literal Schensted enumeration of S_k (k≤7): shape-count = (f^λ)² (RSK bijection) "
                     "and Σ_{w}χ^{sh(w)}(3-cycle) = Σ_λ(f^λ)²χ³ = 3cov/(k)₃ < 0, all exact. "
                     "Verifies the RSK form; open kernel T₃≤0 unproved. No fit; no c_k."))
-        out = w.save(extra={
-            "q0Anchor": "independent",
-            "q0AnchorReason": "exact RSK-enumeration verification of Plancherel/Sniady covariance kernel on S_n; no q0 dependence",
-        })
+        out = w.save()
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

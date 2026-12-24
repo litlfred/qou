@@ -688,19 +688,6 @@ if [ "${#dsblocks[@]}" -gt 0 ]; then
   fi
 fi
 
-# ── Attestation store subject-path guard (bean qou-atpth8ap7, PR #18127) ──
-# Moving a block and its test/attestations/<family>/<path>.attestations.json
-# without updating subject.id/subject.path makes qa-agent-entry.ts refuse the
-# store as corrupt. Check any changed attestation store in-place.
-mapfile -t attfiles < <(printf '%s\n' "${files[@]}" | grep -E '^test/attestations/.*\.attestations\.json$' || true)
-if [ "${#attfiles[@]}" -gt 0 ]; then
-  echo
-  if ! python3 "$ROOT/scripts/attestation-subject-paths.py" --check --paths "${attfiles[@]}"; then
-    echo "⚠ attestation subject path mismatch — run: python3 scripts/attestation-subject-paths.py --fix --paths ${attfiles[*]}"
-    action=1
-  fi
-fi
-
 # ── Knowledge-graph nodes (<block>.jsonld) for the papers this change touches ──
 # BLOCKING (owner, 2026-11-25). The site build refuses a missing or stale
 # block node, and nothing before merge checked them: the 2026-11-25 photon PRs

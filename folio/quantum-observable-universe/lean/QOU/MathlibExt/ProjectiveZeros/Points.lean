@@ -58,12 +58,10 @@ theorem proj_div {u : Fin n → ℂ} (hu : u ≠ 0) {l : Fin n} (hl : u l ≠ 0)
 def zeros (I : Set (MvPolynomial (Fin n) ℂ)) : Set (Fin n → Fin n → ℂ) :=
   {P | ∃ u : Fin n → ℂ, u ≠ 0 ∧ (∀ p ∈ I, eval u p = 0) ∧ P = proj u}
 
-theorem isZero_smul {k : Type*} [CommRing k] {I : Set (MvPolynomial (Fin n) k)} (hI : ∀ p ∈ I, ∃ d, p.IsHomogeneous d) {u : Fin n → k}
-    (hu : ∀ p ∈ I, eval u p = 0) (c : k) : ∀ p ∈ I, eval (c • u) p = 0 := fun p hp => by
-  obtain ⟨d, hd⟩ := hI p hp
-  have h := hu p hp
-  rw [eval_eq] at h ⊢
-  rw [← mul_zero (c ^ d), ← h, Finset.mul_sum]
+/-- A form of degree `d` satisfies `p (c v) = c ^ d p (v)`. -/
+theorem eval_smul_of_isHomogeneous {n : ℕ} {k : Type*} [CommRing k] {p : MvPolynomial (Fin n) k} {d : ℕ} (hd : p.IsHomogeneous d) (c : k)
+    (v : Fin n → k) : eval (c • v) p = c ^ d * eval v p := by
+  rw [eval_eq, eval_eq, Finset.mul_sum]
   refine Finset.sum_congr rfl fun e he => ?_
   have h2 : ∑ i ∈ e.support, e i = d := by
     have h3 := hd (mem_support_iff.1 he)
@@ -71,6 +69,11 @@ theorem isZero_smul {k : Type*} [CommRing k] {I : Set (MvPolynomial (Fin n) k)} 
   simp only [Pi.smul_apply, smul_eq_mul, mul_pow]
   rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, h2]
   ring
+
+theorem isZero_smul {k : Type*} [CommRing k] {I : Set (MvPolynomial (Fin n) k)} (hI : ∀ p ∈ I, ∃ d, p.IsHomogeneous d) {u : Fin n → k}
+    (hu : ∀ p ∈ I, eval u p = 0) (c : k) : ∀ p ∈ I, eval (c • u) p = 0 := fun p hp => by
+  obtain ⟨d, hd⟩ := hI p hp
+  rw [eval_smul_of_isHomogeneous hd, hu p hp, mul_zero]
 
 /-- The point of `ℙ` with homogeneous coordinates `u`. -/
 theorem exists_point {I : Set (MvPolynomial (Fin n) ℂ)} {u : Fin n → ℂ} (hu : u ≠ 0) (hz : ∀ p ∈ I, eval u p = 0) :

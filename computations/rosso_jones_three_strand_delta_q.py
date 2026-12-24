@@ -255,7 +255,7 @@ def main() -> None:
         "identity deltaQ_eq_h_qbracket at exponent w.  Next: per-force alpha_K "
         "assembly (step 3) and the no-pi correction (step 6)."
     )
-    w_b.save()
+    w_b.save(extra={"q0Anchor": "independent", "q0AnchorReason": "exact symbolic Rosso-Jones 3-strand delta_q identity over formal q; no physical q0 pin"})
     print("\nDone. Witness saved (rosso-jones-three-strand-delta-q).")
 
 

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:42:50.529623+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "computedAt": "2026-12-23T15:20:23.730413+00:00",
+  "commitSha": "24b8426ba1740346597af70dba4977df3bb70534",
   "assertions": [
     {
       "name": "three_term_sector_certified",
@@ -32,11 +32,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 38,
+  "durationMs": 34,
   "computation": "qbeta-g3-5two-sector-prony",
   "scriptFile": "qbeta_g3_5two_sector_prony.py",
-  "scriptHash": "9e6a42f135ca",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "aa39c648f22f",
+  "scriptCommitSha": "24b8426ba1740346597af70dba4977df3bb70534",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -100,8 +100,5 @@
     ],
     "verdict": "Sector content extracted representative-free: Prony on the exact Theorem-22 Z_52 along the S2-failure direction is held-out-certified: rank-3 holdout 0.00486 vs rank-2 0.185 (True) — the sector contains THREE exponential terms (all saddles populated; this is what broke the #3987 single-saddle strip), exponents (-3.0508417 + 3.8800717j), (-2.738533 + 6.4091101j), (-2.7935284 + 5.305307j). Lattice identification vs the saddle actions (2 pi^2 k + 2 pi i m v + (2 pi i)^2 n moves): OPEN - exponents sit outside the scanned small-integer lattice moves; branch-sheet bookkeeping needs the full M-dictionary (best residuals 4.85, 4.49, 4.88). This resolves WHY the single-saddle strip failed off-ray (three comparable terms) and hands the M-dictionary step concrete exact exponent targets. phi_odd (#3987) unaffected: the substrate ray's conjugate-pair assumption is the on-ray case. No fit; no c_k wired; scope-(a).",
     "prony_characteristic_residual": "2.6494115e-71"
-  },
-  "q0Anchor": "proton",
-  "q0AnchorReason": "evaluates 5_2 Stokes-sector Prony extraction at 2*log(q_at(50)), canonical proton anchor",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  }
 }

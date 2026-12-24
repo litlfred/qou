@@ -360,7 +360,7 @@ def _run_main() -> int:
                             "saddle terms at tau = 1/10 + 0.05i")
     wb.save(extra={
         "q0Anchor": "independent",
-        "q0AnchorReason": "deformed figure-eight holomorphic blocks (GGM sec 5.2) at test u and tau; no q0 evaluation",
+        "q0AnchorReason": "deformed holomorphic blocks of 4_1 knot; no q0 parameter dependence",
     })
     return 0 if ok else 1
 

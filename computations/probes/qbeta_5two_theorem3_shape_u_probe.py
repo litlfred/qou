@@ -201,7 +201,7 @@ def main() -> int:
     wb.add_data("verdict", verdict)
     wb.save(extra={
         "q0Anchor": "independent",
-        "q0AnchorReason": "5_2 knot Theorem-3 shape-parameter u-deformation identities at formal/test u; no q0 dependence",
+        "q0AnchorReason": "5_2 knot Theorem 3 shape-u algebraic probe; no q0 parameter dependence",
     })
     return 0 if all_passed else 1
 

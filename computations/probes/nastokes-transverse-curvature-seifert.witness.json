@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T14:36:56.642531+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:26:28.854477+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "deuteron_trefoil_betti_one_is_2",
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2902,
+  "durationMs": 7,
   "computation": "nastokes-transverse-curvature-seifert",
   "scriptFile": "nastokes_transverse_curvature_seifert_probe.py",
-  "scriptHash": "9d5527e77774",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "ff49c8961b02",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -56,13 +56,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0"
   },
   "invocation": {
     "argv": [
@@ -119,7 +119,5 @@
   "caveats": [
     "AME used ONLY as comparison ratios; never inverted. The link count (A-1) and per-link b₁=2 (trefoil) are pure geometry, not fitted.",
     "The two envelopes (diagonal ∝b₁, off-diagonal ∝C(b₁,2)) bracket the true magnitude; the interpolating weight is the transport U(x,O) across the Seifert surface — the canonical surface-2-form discretization the corpus lacks (bean qou-prjo wall)."
-  ],
-  "q0Anchor": "independent",
-  "q0AnchorReason": "Seifert-Betti curvature scaling vs AME nuclear binding energies; no q0 evaluation"
+  ]
 }

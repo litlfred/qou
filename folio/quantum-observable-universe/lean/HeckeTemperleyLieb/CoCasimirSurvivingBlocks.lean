@@ -58,7 +58,7 @@ theorem and shows the all-`λ` sum is not a trace.
 
 * That `H_n(q)` at generic `q` is the product of matrix blocks indexed by partitions, with
   the Markov trace given by block weights (Wedderburn + Ocneanu). The corpus carries this as
-  the seminormal-basis input (Ram Thm 4.1), listed as an open assumption of the mass
+  the seminormal-basis input (Ram Thm 3.22), listed as an open assumption of the mass
   pipeline. Statement 7 needs only the weights, which are proved in
   `SchurWeyl.OcneanuWeightWenzl`.
 * `dim_q` is taken as given block data (the production hook formula). The theorems need

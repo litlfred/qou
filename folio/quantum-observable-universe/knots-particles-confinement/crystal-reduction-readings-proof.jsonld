@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-crystal-reduction-readings",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:crystal-reduction-readings",
+  "kind": "proof",
+  "title": "Proof of the two readings of reduction steps on the crystal",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-crystal-reduction-readings",
+    "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted"
+  ],
+  "leanVerified": true,
+  "text": "crystal-reduction-readings-proof.md",
+  "provenance": "authored"
+}

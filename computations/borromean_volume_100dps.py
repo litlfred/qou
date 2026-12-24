@@ -159,10 +159,7 @@ def main() -> int:
 
     out = w.set_audit_only(
         "docs/audits/2026-05-18-lambda-scale-derivation-search.md"
-    ).save(extra={
-        "q0Anchor": "independent",
-        "q0AnchorReason": "hyperbolic volume Vol(B_3) = 8*Catalan at 100 dps via Lobachevsky-Catalan identity; no q0 dependence",
-    })
+    ).save()
     print(f"\n→ wrote {out}")
     return 0
 

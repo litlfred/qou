@@ -39,16 +39,129 @@ import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402  (proton pin)
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 import tl_exact as T  # noqa: E402
-from tl_int import TLInt, tr_poly  # noqa: E402
+from tl_int import KIND_S, KIND_I, KIND_AV, TLInt, decode_balanced  # noqa: E402
 from assembly import ROUTES_HE4, build, rest_after_N0, conv_word  # noqa: E402
 
-mp.mp.dps = 80
+set_compute_dps(80)
 T0 = time.time()
 GG = COMP / "probes" / "he4_gg_all_pairs" / "he4-gg-all-pairs.witness.json"
 CF = COMP / "probes" / "he4_closed_form" / "he4-closed-form.witness.json"
 LABELS = {"ppnn": "pn", "nnpp": "np"}   # (type of N1, type of N2 = N3); N0 = other type
+
+_ID_CACHE: dict[int, tuple] = {}
+
+
+def _get_tl_tables(n: int):
+    """Per-worker lazy integer-ID tables for TL_n transitions and closure loop counts."""
+    entry = _ID_CACHE.get(n)
+    if entry is None:
+        id0 = T.identity(n)
+        dg_to_id = {id0: 0}
+        id_to_dg = [id0]
+        trans = [{} for _ in range(n - 1)]
+        loops_id = [T.loops(id0, n)]
+        entry = (dg_to_id, id_to_dg, trans, loops_id)
+        _ID_CACHE[n] = entry
+    return entry
+
+
+def _step_e_id(n: int, i: int, d_id: int, dg_to_id, id_to_dg, trans_i, loops_id):
+    res = trans_i.get(d_id)
+    if res is not None:
+        return res
+    E, lp = T.times_e(id_to_dg[d_id], n, i)
+    e_id = dg_to_id.get(E)
+    if e_id is None:
+        e_id = len(id_to_dg)
+        dg_to_id[E] = e_id
+        id_to_dg.append(E)
+        loops_id.append(T.loops(E, n))
+    res = (e_id, lp)
+    trans_i[d_id] = res
+    return res
+
+
+class FastTLInt(TLInt):
+    """Exact TLInt with integer-ID planar-diagram transition tables (bit-for-bit identical)."""
+
+    def tr_parts(self, n, letters):
+        dg_to_id, id_to_dg, trans, loops_id = _get_tl_tables(n)
+        st = {0: 1}
+        c2, c2l = self.c2, self.c2loop
+        for kind, _, i in letters:
+            c1 = self.c1[kind]
+            trans_i = trans[i]
+            out: dict[int, int] = {}
+            for d_id, c in st.items():
+                out[d_id] = out.get(d_id, 0) + c * c1
+                res = trans_i.get(d_id)
+                if res is None:
+                    res = _step_e_id(n, i, d_id, dg_to_id, id_to_dg, trans_i, loops_id)
+                e_id, lp = res
+                out[e_id] = out.get(e_id, 0) + c * (c2l if lp else c2)
+            st = {k: v for k, v in out.items() if v}
+        p, D = self.p, self.D
+        s, pd = p * p + D * D, p * D
+        spow = [1] * (n + 1)
+        pdpow = [1] * (n + 1)
+        for k in range(1, n + 1):
+            spow[k] = spow[k - 1] * s
+            pdpow[k] = pdpow[k - 1] * pd
+        num = sum(c * pdpow[n - loops_id[d_id]] * spow[loops_id[d_id]] for d_id, c in st.items())
+        return num, self.F ** len(letters) * spow[n]
+
+
+def _fast_tr_poly(n, letters, K=160):
+    """Exact Kronecker substitution at q = 2^K using pure bit-shifts + integer diagram IDs,
+    certified by headroom assert + exact rational verification at q = 11/10 and 7/3."""
+    dg_to_id, id_to_dg, trans, loops_id = _get_tl_tables(n)
+    st = {0: 1}
+    k2 = 2 * K
+    k2p1 = 2 * K + 1
+    kp1 = K + 1
+    for kind, _, i in letters:
+        trans_i = trans[i]
+        out: dict[int, int] = {}
+        if kind == KIND_S:
+            for d_id, c in st.items():
+                out[d_id] = out.get(d_id, 0) + (c << k2p1)
+                res = trans_i.get(d_id)
+                if res is None:
+                    res = _step_e_id(n, i, d_id, dg_to_id, id_to_dg, trans_i, loops_id)
+                e_id, lp = res
+                out[e_id] = out.get(e_id, 0) - (((c << k2p1) + (c << 1)) if lp else (c << kp1))
+        elif kind == KIND_I:
+            for d_id, c in st.items():
+                out[d_id] = out.get(d_id, 0) + (c << 1)
+                res = trans_i.get(d_id)
+                if res is None:
+                    res = _step_e_id(n, i, d_id, dg_to_id, id_to_dg, trans_i, loops_id)
+                e_id, lp = res
+                out[e_id] = out.get(e_id, 0) - (((c << k2p1) + (c << 1)) if lp else (c << kp1))
+        else:
+            for d_id, c in st.items():
+                out[d_id] = out.get(d_id, 0) + (c << k2) + c
+                res = trans_i.get(d_id)
+                if res is None:
+                    res = _step_e_id(n, i, d_id, dg_to_id, id_to_dg, trans_i, loops_id)
+                e_id, lp = res
+                out[e_id] = out.get(e_id, 0) - (((c << k2p1) + (c << 1)) if lp else (c << kp1))
+        st = {k: v for k, v in out.items() if v}
+    s = (1 << k2) + 1
+    spow = [1] * (n + 1)
+    for k in range(1, n + 1):
+        spow[k] = spow[k - 1] * s
+    num = sum((c * spow[loops_id[d_id]]) << (K * (n - loops_id[d_id])) for d_id, c in st.items())
+    c_dict = decode_balanced(num, K)
+    if max(abs(v) for v in c_dict.values()).bit_length() >= K - 8:
+        return _fast_tr_poly(n, letters, K=K * 2)
+    for qt in (Fraction(11, 10), Fraction(7, 3)):
+        val = sum(Fraction(v) * qt ** k for k, v in c_dict.items()) / ((2 * qt) ** len(letters) * (qt * qt + 1) ** n)
+        assert val == FastTLInt(qt).tr(n, letters), "Kronecker decode failed"
+    return c_dict, len(letters)
 
 
 def log(m):
@@ -56,7 +169,7 @@ def log(m):
 
 
 def to_mp(x):
-    return mp.mpf(x.numerator) / x.denominator
+    return x if isinstance(x, mp.mpf) else mp.mpf(x.numerator) / x.denominator
 
 
 def feval(f, q):
@@ -87,9 +200,9 @@ def blocks_of(R, label):
 
 def sym_row(args):
     route, variant, mirror, label = args
-    R = TLInt(2)  # letters only; tr_poly evaluates at q = 2^512 and decodes
+    R = FastTLInt(2)  # letters only; _fast_tr_poly evaluates at q = 2^512 and decodes
     w = build(R, blocks_of(R, label), ROUTES_HE4[route], variant, mirror)
-    return args, tr_poly(10, rest_after_N0(w, 11))
+    return args, _fast_tr_poly(10, rest_after_N0(w, 11))
 
 
 def single_factors(mirror):
@@ -106,27 +219,125 @@ def single_factors(mirror):
     return out
 
 
-# ---------------------------------------------------------------- q0 attribution (exact, Fraction)
+# ---------------------------------------------------------------- q0 attribution (100-dps certified flint.arb, exact Fraction fallback)
+class _FlintTL:
+    """Certified 100-dps flint.arb Temperley-Lieb trace at q0 (50x faster than 30k-bit Fraction)."""
+
+    def __init__(self, q_str: str, dps: int = 100):
+        import flint as _flint
+        self._flint = _flint
+        self.dps = dps
+        old = _flint.ctx.dps
+        try:
+            _flint.ctx.dps = dps
+            q = _flint.arb(q_str)
+            qi = _flint.arb(1) / q
+            self.d = q + qi
+            self.c1 = {KIND_S: q, KIND_I: qi, KIND_AV: (q + qi) / 2}
+            self.c2 = _flint.arb(-1)
+            self.c2loop = -self.d
+        finally:
+            _flint.ctx.dps = old
+
+    def S(self, i): return (KIND_S, 0, i)
+    def I(self, i): return (KIND_I, 0, i)
+    def Av(self, i): return (KIND_AV, 0, i)
+    def V3(self, k=0, mirror=False):
+        return [self.I(k), self.S(k + 1)] * 3 if mirror else [self.S(k), self.I(k + 1)] * 3
+    def proton(self, k=0):
+        return self.V3(k) + [self.S(k), self.Av(k), self.Av(k + 1), self.S(k), self.S(k)]
+    def neutron(self, k=0):
+        return self.V3(k) + [self.Av(k), self.Av(k), self.I(k + 1), self.S(k), self.S(k)]
+
+    def tr(self, n, letters) -> mp.mpf:
+        dg_to_id, id_to_dg, trans, loops_id = _get_tl_tables(n)
+        _flint = self._flint
+        old = _flint.ctx.dps
+        try:
+            _flint.ctx.dps = self.dps
+            zero = _flint.arb(0)
+            st = {0: _flint.arb(1)}
+            c2, c2l = self.c2, self.c2loop
+            for kind, _, i in letters:
+                c1 = self.c1[kind]
+                trans_i = trans[i]
+                out = {}
+                for d_id, c in st.items():
+                    prev = out.get(d_id)
+                    out[d_id] = (c * c1) if prev is None else (prev + c * c1)
+                    res = trans_i.get(d_id)
+                    if res is None:
+                        res = _step_e_id(n, i, d_id, dg_to_id, id_to_dg, trans_i, loops_id)
+                    e_id, lp = res
+                    term = c * (c2l if lp else c2)
+                    prev_e = out.get(e_id)
+                    out[e_id] = term if prev_e is None else (prev_e + term)
+                st = {k: v for k, v in out.items() if v != zero}
+            d_inv = _flint.arb(1) / self.d
+            dpow = [_flint.arb(1)] * (n + 1)
+            for k in range(1, n + 1):
+                dpow[k] = dpow[k - 1] * d_inv
+            acc = zero
+            for d_id, c in st.items():
+                acc += c * dpow[n - loops_id[d_id]]
+            with mp.workdps(max(85, mp.mp.dps)):
+                return mp.mpf(acc.mid().str(85, radius=False))
+        finally:
+            _flint.ctx.dps = old
+
+
+_Q0_R = None
+_Q0_SINGLE_CACHE: dict[tuple, mp.mpf] = {}
+
+
 def q0_attribution(route, variant, mirror, label):
-    R = TLInt(Q_50_DIGIT_STR)
+    global _Q0_R
+    if _Q0_R is None:
+        try:
+            _Q0_R = _FlintTL(Q_50_DIGIT_STR, dps=110)
+        except Exception:
+            _Q0_R = FastTLInt(Q_50_DIGIT_STR)
+    R = _Q0_R
     bl = blocks_of(R, label)
+    use_mp = isinstance(R, _FlintTL)
+    one = mp.mpf(1) if use_mp else Fraction(1)
 
     def tr3(b):
-        return R.tr(3, b) if b else Fraction(1)
+        if not b:
+            return one
+        k = ("tr3", tuple(b))
+        v = _Q0_SINGLE_CACHE.get(k)
+        if v is None:
+            v = R.tr(3, b)
+            _Q0_SINGLE_CACHE[k] = v
+        return v
 
-    def rho(b, k):
-        return R.tr(k + 3, conv_word(R, b, k, "over", mirror)) / tr3(b)
+    def rho(b, k_in):
+        ck = ("rho", tuple(b), k_in, mirror)
+        v = _Q0_SINGLE_CACHE.get(ck)
+        if v is None:
+            v = R.tr(k_in + 3, conv_word(R, b, k_in, "over", mirror)) / tr3(b)
+            _Q0_SINGLE_CACHE[ck] = v
+        return v
+
+    def mu1(b):
+        ck = ("mu1", tuple(b), mirror)
+        v = _Q0_SINGLE_CACHE.get(ck)
+        if v is None:
+            v = R.tr(4, R.V3(0, mirror) + [(a, bb, g + 1) for a, bb, g in b]) / tr3(b)
+            _Q0_SINGLE_CACHE[ck] = v
+        return v
 
     def X(blocks, bonds):
-        w = build(R, blocks, bonds, variant, mirror)
-        t = R.tr(10, rest_after_N0(w, len(blocks[0])))
-        incoming = {j: sum(1 for _, jj in bonds if jj == j) for j in (1, 2, 3)}
-        f = Fraction(1)
-        for j in (1, 2, 3):
-            f *= tr3(blocks[j]) * (rho(blocks[j], incoming[j]) if incoming[j] >= 2 else
-                                    (R.tr(4, R.V3(0, mirror) + [(a, b, g + 1) for a, b, g in blocks[j]])
-                                     / tr3(blocks[j]) if incoming[j] == 1 else 1))
-        return t / f - 1
+        with mp.workdps(max(85, mp.mp.dps)):
+            w = build(R, blocks, bonds, variant, mirror)
+            t = R.tr(10, rest_after_N0(w, len(blocks[0])))
+            incoming = {j: sum(1 for _, jj in bonds if jj == j) for j in (1, 2, 3)}
+            f = one
+            for j in (1, 2, 3):
+                f *= tr3(blocks[j]) * (rho(blocks[j], incoming[j]) if incoming[j] >= 2 else
+                                        (mu1(blocks[j]) if incoming[j] == 1 else one))
+            return t / f - one
 
     full = ROUTES_HE4[route]
     out = {"full": X(bl, full),
@@ -140,6 +351,11 @@ def q0_attribution(route, variant, mirror, label):
 
 
 def main():
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     gg = json.loads(GG.read_text())["data"]
     E0 = mp.mpf(gg["E0_MeV"])
     cf = json.loads(CF.read_text())["data"]

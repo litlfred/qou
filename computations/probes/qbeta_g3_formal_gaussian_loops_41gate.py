@@ -311,7 +311,7 @@ def _run_main() -> int:
                             "to < 1e-45 relative at dps 60")
     wb.save(extra={
         "q0Anchor": "independent",
-        "q0AnchorReason": "formal Gaussian higher-loop expansion engine gated on figure-eight 4_1 exact coefficients; no q0 evaluation",
+        "q0AnchorReason": "formal Gaussian loop expansion 4_1 gate; no q0 parameter dependence",
     })
     return 0 if ok else 1
 
