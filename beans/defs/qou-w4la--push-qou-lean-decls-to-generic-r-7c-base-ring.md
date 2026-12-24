@@ -43,3 +43,4 @@ Claimed by 'Complete the surreals appendix results' (06:30Z refill).
 
 ## 2026-12-24 batch 1
 PR #18744 (branch claude/base-ring-units-batch-1): ten files without importers restated over commutative rings (units, regular elements, ordered rings, cleared denominators). Next: files without importers in /BraidKnotOctonion and /QOU/Nuclear, then those with importers.
+- 2026-12-24: batch 2 is PR #18770 (ContinuumECatIntraNucleonEM, OqSU2HaarModularEntanglement, MetallicLPIdentities, IdentityBWedderburn), handed to the merge steward. The 81 files of field-pass batches 7-10 belong to the strangler-debt thread; this thread takes only files outside that list, next TwelveQuarkWignerPauliBinding, BringThreeGenerationsAndTauSatellite, BirkhoffAmplitudeE, Hoefsmit, QDimNormalisation.
