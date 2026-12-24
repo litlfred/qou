@@ -47,6 +47,7 @@ The value depends on q only through [3], so the opposite coproduct gives the sam
 
 **Premises used:** (i) spin and flavour statistics is invariance under the mirror braid action; (ii) both the axial
 and the isospin current are covariant one-strand operators. Neither is derived here.
+[The remaining gaps](2026-12-24-weak-coupling-remaining-gaps.md), section 3, lists which parts the paper already gives.
 
 **Numbers at the proton q0 (comparison only, lattice 1.263(10)).**
 
