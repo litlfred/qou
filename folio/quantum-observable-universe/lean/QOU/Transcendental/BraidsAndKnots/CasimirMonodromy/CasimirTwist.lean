@@ -15,7 +15,7 @@ Laredo's theorem.
 a `k × n` matrix the residues `x_ab x_ba + x_ba x_ab − x_aa − x_bb` are twice the split Casimir of
 `𝔤𝔩_k` (`MatrixWeyl.casimirK_eq`).
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Cor. 3.6, Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Cor. 3.6, Theorem 7.1.
 
 Archimedean step: T3 `casimir_twist` (from `monodromyRep_addWeights_σ`).
 -/
@@ -47,6 +47,6 @@ theorem casimir_twist (hx : GLRelations x) (κ : ℂ) :
       (((casimirBraided hx).addWeights (titsResidues_weights hx _)).monodromyRep κ (σ j) : A) =
         G * ((casimirBraided hx).monodromyRep κ (σ j) * NormedSpace.exp ℂ ((2 * Real.pi * I * κ) •
           (-x j.castSucc j.castSucc + -x j.succ j.succ))) * ↑G⁻¹ :=
-  (casimirBraided hx).monodromyRep_addWeights_σ κ (titsResidues_weights hx _)
+  ((casimirBraided hx).monodromyRep_addWeights_σ κ (titsResidues_weights hx _)).imp fun _ h => h.2
 
 end KZHolonomy

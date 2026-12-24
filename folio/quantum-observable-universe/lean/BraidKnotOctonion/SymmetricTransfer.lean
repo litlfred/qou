@@ -20,7 +20,7 @@ content of the words and satisfies `V A_i = Ř_i V`, with Jimbo's `Ř_i`.
 
 Base ring: any commutative ring.
 
--- Ref: [kohno1987]; [toledanolaredo2002] §5.
+-- Ref: [kohno1987]; [toledano-laredo2000] §5.
 -/
 
 set_option autoImplicit false

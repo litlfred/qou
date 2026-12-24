@@ -14,13 +14,13 @@
   "kind": "theorem",
   "title": "The gluing equations do not detect hyperbolicity: the trefoil's flat shapes satisfy them exactly",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-flat-tetrahedron-zero-volume"
+    "papers/quantum-observable-universe/blocks/thm-flat-tetrahedron-zero-volume",
+    "papers/quantum-observable-universe/blocks/prop-torus-links-not-hyperbolic"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-gluing-equations-do-not-detect-hyperbolicity"
   ],
   "cites": [
-    "references/thurston1978",
     "references/neumann-zagier1985",
     "references/martelli2016"
   ],
@@ -32,7 +32,7 @@
     "degenerate",
     "negative-control"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity.trefoil_flat_solution",
+  "leanRef": "qou:QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity.flat_solution_not_hyperbolic",
   "text": "gluing-equations-do-not-detect-hyperbolicity.md",
   "provenance": "authored"
 }

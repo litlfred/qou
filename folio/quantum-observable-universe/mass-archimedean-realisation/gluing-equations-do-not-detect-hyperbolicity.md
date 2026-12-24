@@ -4,13 +4,21 @@ An ideal triangulation with shape parameters $z_1, \dots, z_N$ carries Thurston'
 
 It is tempting to treat the equations themselves as the test — to read "the gluing equations are satisfiable" as "the manifold is hyperbolic". They are not that test.
 
-*The trefoil complement is Seifert fibred, hence not hyperbolic. Nevertheless its triangulation admits shape parameters*
+*Let $X$ be the space glued from two ideal tetrahedra $T_0$, $T_1$ with vertices $0, 1, 2, 3$ by four face pairings. Write $abc \to a'b'c'$ if the face of $T_0$ with the vertices $a, b, c$ is glued to the face of $T_1$ with the vertices $a', b', c'$, in this order:*
+
+$$
+  123 \to 213, \qquad 023 \to 013, \qquad 013 \to 012, \qquad 012 \to 320.
+$$
+
+*Then $X$ has no complete hyperbolic structure of finite volume. Nevertheless its triangulation admits the shape parameters*
 
 $$
   z_0 \;=\; -1, \qquad z_1 \;=\; 2,
 $$
 
 *which are **rational**, satisfy **every** gluing equation exactly, are all real — hence flat — and give total volume $0$.*
+
+This is a triangulation with two tetrahedra of the complement of the trefoil. The proof does not use this fact.
 
 So a degenerate solution exists and the equations are entirely satisfied by it. What fails is not solvability but **positivity**.
 

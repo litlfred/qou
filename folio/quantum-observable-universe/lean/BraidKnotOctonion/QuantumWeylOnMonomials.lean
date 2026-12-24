@@ -16,7 +16,7 @@ This file computes the pieces used in `QuantumWeylEqRMatrix`.
 * `det_X`, `rowF_X`: the quantum determinant and the row operator `F` on the basis.
 * `weylOp_Y`, `weylOp_column`: on one column, `x₁₁^a x₂₁^b ↦ (−q)^a q^{ab} x₁₁^b x₂₁^a`.
 
--- Ref: [lusztig1993] 5.2.1; [toledanolaredo2002] §6.
+-- Ref: [lusztig1993] 5.2.1; [toledano-laredo2000] §6.
 -/
 
 namespace QOU.Mass.QuantumSl2
