@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T15:39:01.874587+00:00",
-  "commitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
+  "computedAt": "2026-12-24T15:10:18.477945+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "every_catalogued_braid_produced_coefficients",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 336,
+  "durationMs": 8094,
   "computation": "markov-trace-h4-natural-elements-50dps",
   "scriptFile": "markov_trace_h4_natural_elements_prescreen.py",
-  "scriptHash": "9b419a8260ba",
-  "scriptCommitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
+  "scriptHash": "8d2c02eb436b",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -221,5 +221,7 @@
   "caveats": [
     "The even-order h model is a FIT, not an identity: it reproduces the sampled traces to only 0.0045552762 relative at worst (garside_4), because tr_M carries odd-order h dependence for words that are not inverse-symmetric. `a_2` and `delta_vs_minus_G` are printed to 8-12 digits but are not determined to anything like that precision.",
     "The identity braid is listed under 'negative a_2' on a value of -1.21486414445e-48, which is round-off around an exact zero, not a negative h² coefficient. The negative-a_2 population the verdict is drawn from should be read as two entries, not three."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Markov-trace pre-screen of natural H_4 elements on generic test q values; no q0 evaluation"
 }

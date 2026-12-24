@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T08:43:52.266346+00:00",
-  "commitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
-  "durationMs": 1493,
+  "computedAt": "2026-12-24T16:07:43.254809+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
+  "durationMs": 4022,
   "computation": "s5-so3-su2-u1-fiber-action",
   "scriptFile": "s5_so3_su2_u1_fiber_action.py",
-  "scriptHash": "121bff6fc3ee",
-  "scriptCommitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
+  "scriptHash": "bb18146312d8",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -20,7 +20,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -202,5 +203,7 @@
       "pn_arc": 0
     },
     "comment": "Framed Markov trace carries q^{writhe·c} Reidemeister-I anomaly = natural U(1)_framing. Writhe values RAW; no hypercharge tuning."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates ribbon-twist phases at proton-anchored reference q0 = 1.10998 (m_p-anchored)"
 }

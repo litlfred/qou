@@ -18,7 +18,7 @@ Among such triangulations the signed sum does not depend on the one chosen \cite
 
 A knot diagram also induces an ideal triangulation of the complement, but the number of tetrahedra is not the number of crossings: the standard diagram triangulation places an ideal octahedron, cut into four or five tetrahedra, at each crossing, and a minimal triangulation can be smaller. The figure-eight knot has four crossings and its complement is two ideal tetrahedra. Whatever triangulation is used, the volume is the sum of $D$ over its tetrahedra, as above.
 
-Real shapes give a zero sum. The vanishing of the volume of a torus knot complement has a different source: [torus links are not hyperbolic](#prop:torus-links-not-hyperbolic), and the simplicial volume of $S^3 \setminus T(p, q)$ is zero.
+Real shapes give a zero sum. The vanishing of the volume of a torus knot complement has a different source: [torus links are not hyperbolic](#prop:torus-links-not-hyperbolic), and [the simplicial volume of $S^3 \setminus T(p, q)$ is zero](#prop:torus-link-simplicial-volume-zero).
 
 **Extremality**
 

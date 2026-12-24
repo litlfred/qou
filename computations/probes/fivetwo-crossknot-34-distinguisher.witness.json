@@ -1,8 +1,8 @@
 {
   "engine": "fractions-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:08:31.260161+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T15:10:24.718689+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "scalar_universality_across_chirality",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 21,
   "computation": "fivetwo-crossknot-34-distinguisher",
   "scriptFile": "fivetwo_crossknot_34_distinguisher.py",
-  "scriptHash": "b5df0eda215f",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "4a6ab196b7fe",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -129,5 +127,7 @@
     },
     "verdict": "5₂ REFUTES the single-scalar-symmetry-constant reading [scope-(a), structural]. Unlike amphichiral 4₁ — where S⁺≅S⁻ under ι and one scalar (S12+S21)/S11 = 3 serves both — chiral 5₂ splits the DT spectrum [Fraction(3, 1), Fraction(4, 1)] across the two Stokes matrices (S⁺ carries 4, S⁻ carries 3). The bar-odd observable ω = βp − β⁻¹q is ι-ODD (BarOddAntisymOffDiagonal.omega_iota_odd) and vanishes on the amphichiral (ι-fixed) locus, so it cannot be carried by the ι-EVEN symmetric-sum constant that gives the scalar 3. The 5₂ data are therefore consistent with a SPECTRUM-reflecting / chirality-split reading, NOT the universal scalar A_ω=3. This neither confirms A=2 (κ_shape) nor A=3 (A_ω·κ_pot) as a universal scalar: the correct object is per-chirality (the {3,4} split), which at 4₁ degenerates to the single 3 because the two chiralities coincide. Whether the OBSERVABLE inherits the sum (3+4)/… , the S⁺ member (4), or the S⁻ member (3) is the residual normalization fork (qou-yh67); 5₂ shows it is a CHOICE AMONG SPECTRUM MEMBERS, not a knot-independent constant.",
     "discipline": "structural; exact Fraction q-series; no fit; no c_k wired; no axiomatization; scope-(a); q₀-independent (dodges σ_A≈40% ceiling); answer NOT picked to match 4₁"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "5_2 cross-knot {3,4} structural distinguisher on knot invariants; no q0 evaluation"
 }

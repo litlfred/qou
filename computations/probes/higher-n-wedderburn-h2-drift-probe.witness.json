@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T00:42:00.171161+00:00",
-  "commitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
+  "computedAt": "2026-12-24T15:10:28.716733+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "N4_h2_coefficient_equals_3_over_4",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 119,
+  "durationMs": 127,
   "computation": "higher-n-wedderburn-h2-drift-probe",
   "scriptFile": "higher_n_wedderburn_h2_drift_probe.py",
-  "scriptHash": "2217739be9c5",
-  "scriptCommitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
+  "scriptHash": "abb55de81a19",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -33,7 +33,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -101,5 +102,7 @@
     "h2_drift_per_N": "107.437423969568",
     "converging_to_reading_a": false,
     "structural_conclusion": "Higher-N Wedderburn limit drifts AWAY from −G (toward larger positive values, roughly linearly in N). Path C1 is RULED OUT — Reading-A's −G coefficient does NOT arise from any finite-N or limiting Wedderburn-sum normalization on H_N(q). Confirms PR #701's foreclosure at the asymptotic level."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "higher-N Wedderburn-limit h^2 coefficient drift analysis; no q0 dependence"
 }

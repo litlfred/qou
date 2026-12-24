@@ -32,7 +32,7 @@
     "pre-archimedean",
     "established-not-conjectural"
   ],
-  "leanRef": "qou:QOU.Observations.AlgebraicGnsEmbedding.algebraic_gns_construction",
+  "leanRef": "qou:QOU.SchurWeyl.HeckeMarkovGns.markovLim_gns",
   "text": "algebraic-gns-embedding.md",
   "provenance": "authored"
 }
