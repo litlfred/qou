@@ -28,14 +28,14 @@ theorem mass_eq_of_cauchyTransform {P Q : Measure ℝ} [IsFiniteMeasure P] [IsFi
       refine tendsto_integral_of_dominated_convergence (fun _ => 1) (fun n => ?_) (integrable_const _)
         (fun n => Eventually.of_forall fun x => ?_) (Eventually.of_forall fun x => ?_)
       · exact (continuous_const.mul (continuous_const.div (continuous_const.sub Complex.continuous_ofReal)
-          (sub_ofReal_ne_zero (hne n)))).aestronglyMeasurable
+          (Complex.sub_ofReal_ne_zero (hne n)))).aestronglyMeasurable
       · have e : ‖v n‖ = |(v n - x).im| := by
           simp only [hv, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
           simp
-        rw [mul_one_div, norm_div, div_le_one (norm_pos_iff.2 (sub_ofReal_ne_zero (hne n) x)), e]
+        rw [mul_one_div, norm_div, div_le_one (norm_pos_iff.2 (Complex.sub_ofReal_ne_zero (hne n) x)), e]
         exact Complex.abs_im_le_norm _
       · have e : ∀ n, v n * (1 / (v n - x)) = 1 + x * (v n - x)⁻¹ := fun n => by
-          have := sub_ofReal_ne_zero (hne n) x
+          have := Complex.sub_ofReal_ne_zero (hne n) x
           field_simp; ring
         simp only [e]
         have h0 : Tendsto (fun n => (v n - x)⁻¹) atTop (𝓝 0) := by

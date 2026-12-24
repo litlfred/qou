@@ -34,8 +34,8 @@ theorem resSpan_mul_star : (∀ g ∈ resSpan, ∀ h ∈ resSpan, g * h ∈ resS
       res z hz * res w hw = (w - z)⁻¹ • (res z hz - res w hw) := by
     intro z w hz hw h
     ext x
-    have h1 := sub_ofReal_ne_zero hz x
-    have h2 := sub_ofReal_ne_zero hw x
+    have h1 := Complex.sub_ofReal_ne_zero hz x
+    have h2 := Complex.sub_ofReal_ne_zero hw x
     have h3 := sub_ne_zero.2 h
     simp only [BoundedContinuousFunction.mul_apply, BoundedContinuousFunction.smul_apply, BoundedContinuousFunction.sub_apply,
       show ∀ z hz, res z hz x = (z - x)⁻¹ from fun _ _ => rfl, smul_eq_mul]
