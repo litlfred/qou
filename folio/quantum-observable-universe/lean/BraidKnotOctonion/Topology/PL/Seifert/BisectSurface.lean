@@ -270,13 +270,35 @@ lemma card_new : Fintype.card (T' S.tri x y) = Fintype.card S.T + Fintype.card {
 /-- The directed edges, as pairs of points. -/
 def pdir (S : SeifertSurface L) : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ)) := {e | ∃ t k, e = (S.pos (S.tri t k), S.pos (S.tri t (k + 1)))}
 
-/-- **A new vertex on an edge.** The new surface has the new vertex `m`, its triangles lie in the old ones, its edges are the old
+/-- A point of a triangle is on one side of the line from a point on an edge to the opposite vertex. -/
+lemma mem_hull_split {a b m r z : Fin 3 → ℝ} (hm : m ∈ openSegment ℝ a b) (hz : z ∈ convexHull ℝ ({a, b, r} : Set (Fin 3 → ℝ))) :
+    z ∈ convexHull ℝ ({a, m, r} : Set (Fin 3 → ℝ)) ∨ z ∈ convexHull ℝ ({m, b, r} : Set (Fin 3 → ℝ)) := by
+  have e : ∀ a b : Fin 3 → ℝ, ({a, b, r} : Set (Fin 3 → ℝ)) = insert r {a, b} := fun a b => by
+    ext x; simp only [mem_insert_iff, mem_singleton_iff]; tauto
+  have h : ∀ {a b z : Fin 3 → ℝ}, z ∈ convexHull ℝ ({a, b, r} : Set (Fin 3 → ℝ)) ↔ ∃ p ∈ segment ℝ a b, z ∈ segment ℝ r p := fun {a b z} => by
+    rw [e, convexHull_insert (by simp), convexHull_pair]; simp
+  rw [h, h]
+  obtain ⟨p, hp, hz⟩ := h.1 hz
+  obtain ⟨u, v, hu, hv, huv, rfl⟩ := hp
+  obtain ⟨s, κ, hs, hκ, hsκ, rfl⟩ := hm
+  rcases le_total v κ with g | g
+  · refine Or.inl ⟨_, ⟨1 - v / κ, v / κ, by rw [sub_nonneg]; exact (div_le_one hκ).2 g, div_nonneg hv hκ.le, by ring, ?_⟩, hz⟩
+    have e1 : v / κ * κ = v := div_mul_cancel₀ _ hκ.ne'
+    have e2 : u = 1 - v / κ + v / κ * s := by rw [show s = 1 - κ by linarith, mul_sub, e1]; linarith
+    rw [e2]; nth_rewrite 5 [← e1]; module
+  · refine Or.inr ⟨_, ⟨u / s, 1 - u / s, div_nonneg hu hs.le, by rw [sub_nonneg]; exact (div_le_one hs).2 (by linarith), by ring, ?_⟩, hz⟩
+    have e1 : u / s * s = u := div_mul_cancel₀ _ hs.ne'
+    have e2 : v = u / s * κ + (1 - u / s) := by rw [show κ = 1 - s by linarith, mul_sub, e1]; linarith
+    rw [e2]; nth_rewrite 3 [← e1]; module
+
+/-- **A new vertex on an edge.** The new surface has the new vertex `m`, its triangles lie in the old ones and cover them, its edges are the old
 edges except the one that is cut, and edges at `m`, and its boundary is a subdivision of the old one. -/
 theorem exists_bisect (hs : S.Simple) (h : (x, y) ∈ S.dir) (h0 : 0 < κ) (h1 : κ < 1) :
     ∃ (L' : PolygonalLink ℝ (Fin 3 → ℝ)) (S' : SeifertSurface L'), DeltaEquiv L L' ∧ SubdividedBy L L' ∧ S'.Simple ∧
       (S.Connected → S'.Connected) ∧ S'.euler = S.euler ∧
       Set.range S'.pos = insert (pt (S.pos x) (S.pos y) κ) (Set.range S.pos) ∧
       (∀ i, ∃ j, ∀ k, S'.pos (S'.tri i k) ∈ convexHull ℝ (Set.range fun l => S.pos (S.tri j l))) ∧
+      (∀ j, ∀ z ∈ convexHull ℝ (Set.range fun l => S.pos (S.tri j l)), ∃ i, z ∈ convexHull ℝ (Set.range fun k => S'.pos (S'.tri i k))) ∧
       ∀ e ∈ S'.pdir, e.1 = pt (S.pos x) (S.pos y) κ ∨ e.2 = pt (S.pos x) (S.pos y) κ ∨
         (e ∈ S.pdir ∧ e ≠ (S.pos x, S.pos y) ∧ e ≠ (S.pos y, S.pos x)) := by
   have hxy := S.ne_of_mem_dir h
@@ -430,7 +452,7 @@ theorem exists_bisect (hs : S.Simple) (h : (x, y) ∈ S.dir) (h0 : 0 < κ) (h1 :
           Set.ncard_insert_of_notMem (fun g => m2 g.1) (f.subset Set.diff_subset), hc]
         rintro (g | g)
         exacts [n1 (congrArg Prod.fst g).symm, m1 g.1]
-  refine ⟨L', S.bisect hs h h0 h1 (hL'.trans bd'.symm), he1, he2, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨L', S.bisect hs h h0 h1 (hL'.trans bd'.symm), he1, he2, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- simple
     intro p q hpq
     have h2 : Both S.tri x y p.1.1 ↔ Both S.tri x y q.1.1 := by rw [← has_none, ← has_none]; exact hpq none
@@ -527,6 +549,39 @@ theorem exists_bisect (hs : S.Simple) (h : (x, y) ∈ S.dir) (h0 : 0 < κ) (h1 :
       exact (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ g1) (subset_convexHull ℝ _ g2)
         (openSegment_subset_segment ℝ _ _ hpm)
     · exact subset_convexHull ℝ _ ⟨k, congrArg S.pos (tri'_eq_some.1 e).1⟩
+  · intro t z hz
+    change ∃ p : T' S.tri x y, z ∈ convexHull ℝ (Set.range fun k => P (tri' S.tri x y p k))
+    have old : ∀ {p : T' S.tri x y} {v : S.V}, Has S.tri p.1.1 v → ¬(Both S.tri x y p.1.1 ∧ v = rep x y p.1.2) →
+        S.pos v ∈ Set.range fun k => P (tri' S.tri x y p k) := fun {p v} h1 h2 => by
+      obtain ⟨k, hk⟩ := has_some.2 ⟨h1, h2⟩; exact ⟨k, by simp only [hk]; rfl⟩
+    by_cases hB : Both S.tri x y t
+    · have hnew : ∀ s, m ∈ Set.range fun k => P (tri' S.tri x y ⟨(t, s), fun _ => hB⟩ k) := fun s => by
+        obtain ⟨k, hk⟩ := (has_none (p := (⟨(t, s), fun _ => hB⟩ : T' S.tri x y))).2 hB
+        exact ⟨k, by simp only [hk]; rfl⟩
+      obtain ⟨r, hr, h1, h2⟩ : ∃ r, (Set.range fun l => S.pos (S.tri t l)) = {S.pos x, S.pos y, S.pos r} ∧ (r ≠ x ∧ r ≠ y) ∧ Has S.tri t r := by
+        obtain ⟨⟨k, hk⟩, l, hl⟩ := id hB
+        obtain ⟨n, hn1, hn2, hn3⟩ := (by decide : ∀ k l : Fin 3, k ≠ l → ∃ n, n ≠ k ∧ n ≠ l ∧ ∀ i, i = k ∨ i = l ∨ i = n) k l
+          fun e => hxy (hk.symm.trans ((congrArg _ e).trans hl))
+        refine ⟨S.tri t n, ?_, ⟨fun e => hn1 (S.tri_injective t (e.trans hk.symm)), fun e => hn2 (S.tri_injective t (e.trans hl.symm))⟩, n, rfl⟩
+        ext z
+        simp only [mem_range, mem_insert_iff, mem_singleton_iff]
+        constructor
+        · rintro ⟨i, rfl⟩
+          rcases hn3 i with rfl | rfl | rfl
+          exacts [Or.inl (congrArg S.pos hk), Or.inr (Or.inl (congrArg S.pos hl)), Or.inr (Or.inr rfl)]
+        · rintro (rfl | rfl | rfl)
+          exacts [⟨k, congrArg S.pos hk⟩, ⟨l, congrArg S.pos hl⟩, ⟨n, rfl⟩]
+      rw [hr] at hz
+      rcases mem_hull_split hpm hz with hz | hz
+      · refine ⟨⟨(t, false), fun _ => hB⟩, convexHull_mono ?_ hz⟩
+        rintro _ (rfl | rfl | rfl)
+        exacts [old hB.1 fun h => hxy h.2, hnew false, old h2 fun h => h1.2 h.2]
+      · refine ⟨⟨(t, true), fun _ => hB⟩, convexHull_mono ?_ hz⟩
+        rintro _ (rfl | rfl | rfl)
+        exacts [hnew true, old hB.2 fun h => hxy h.2.symm, old h2 fun h => h1.1 h.2]
+    · refine ⟨⟨(t, false), fun h => by cases h⟩, convexHull_mono ?_ hz⟩
+      rintro _ ⟨l, rfl⟩
+      exact old ⟨l, rfl⟩ fun h => hB h.1
   · rintro e ⟨p, k, rfl⟩
     change P (tri' S.tri x y p k) = m ∨ P (tri' S.tri x y p (k + 1)) = m ∨ (P (tri' S.tri x y p k), P (tri' S.tri x y p (k + 1))) ∈ _ ∧
       (P (tri' S.tri x y p k), P (tri' S.tri x y p (k + 1))) ≠ _ ∧ (P (tri' S.tri x y p k), P (tri' S.tri x y p (k + 1))) ≠ _
