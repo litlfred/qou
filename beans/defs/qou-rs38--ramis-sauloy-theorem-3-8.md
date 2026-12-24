@@ -28,3 +28,5 @@ convergent solution.
 - [ ] No sorry, standard axioms only, ratchets clean, merged
 
 2026-12-24: proved in `QOU/Transcendental/MathlibExt/QBorelLevel/`, over any normed field with a primitive root of unity of order delta, Banach spaces, standard axioms only. Waiting for the pull request after 18606.
+
+2026-12-24: proved in `QOU/Transcendental/MathlibExt/QBorelLevel/`, over any normed field with a primitive root of unity of order delta, Banach spaces, standard axioms only. Waiting for the pull request after 18606.
