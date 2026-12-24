@@ -60,10 +60,11 @@ lemma iHtp_charQ {X Y : ℝ → S3} (h : CurvePair X Y) {C : ℝ × ℝ → S3} 
 
 lemma IHtp.trans_hasDegs {G G' : E3 → ℍ[ℝ]} {p : Fin 3 → ℤ} (h : IHtp G G') (h' : SphMap G' p) : HasDegs G p := ⟨G', h', h⟩
 
-/-- A loop close to `c` is homotopic to `c` in the complement. -/
+/-- A loop close to `c` is homotopic to `c` in the complement, by a homotopy that rests where the two loops agree. -/
 lemma exists_near_htp {X Y c : ℝ → S3} (h : CurvePair X Y) (hc : PerCurve c) (o : ∀ s, c s ∈ Off X Y) :
     ∃ ε > 0, ∀ c' : ℝ → S3, PerCurve c' → (∀ s, ‖(c' s).v - (c s).v‖ ≤ ε) →
-      ∃ C : ℝ × ℝ → S3, Continuous C ∧ (∀ τ s, C (τ, s + 1) = C (τ, s)) ∧ (∀ q, C q ∈ Off X Y) ∧ (∀ s, C (0, s) = c s) ∧ ∀ s, C (1, s) = c' s := by
+      ∃ C : ℝ × ℝ → S3, Continuous C ∧ (∀ τ s, C (τ, s + 1) = C (τ, s)) ∧ (∀ q, C q ∈ Off X Y) ∧ (∀ s, C (0, s) = c s) ∧ (∀ s, C (1, s) = c' s) ∧
+        ∀ s, c' s = c s → ∀ τ, C (τ, s) = c s := by
   have dist : ∀ {X : ℝ → S3}, PerCurve X → (∀ s t, X s ≠ c t) → ∃ δ > 0, ∀ s t, δ ≤ ‖(X s).v - (c t).v‖ := fun {X} hX hne => by
     have cX := isEmbedding_v.continuous.comp hX.cont
     have cc := isEmbedding_v.continuous.comp hc.cont
@@ -99,7 +100,7 @@ lemma exists_near_htp {X Y c : ℝ → S3} (h : CurvePair X Y) (hc : PerCurve c)
   have hC : ∀ q, ‖(C q).v - (c q.2).v‖ ≤ 2 * ε := fun q => by
     rw [← norm_qF, map_sub, qF_ptS]
     exact (norm_nrmQ_sub_le (A0 q) (n1 _)).trans (mul_le_mul_of_nonneg_left (hA q) zero_le_two)
-  refine ⟨C, isEmbedding_v.continuous_iff.2 ?_, fun τ s => ?_, fun q => ⟨fun s e => ?_, fun s e => ?_⟩, fun s => ?_, fun s => ?_⟩
+  refine ⟨C, isEmbedding_v.continuous_iff.2 ?_, fun τ s => ?_, fun q => ⟨fun s e => ?_, fun s e => ?_⟩, fun s => ?_, fun s => ?_, fun s e τ => ?_⟩
   · have : Continuous fun q => nrmQ (A q) := continuous_iff_continuousAt.2 fun q =>
       ContinuousAt.comp (f := A) (contDiffAt_nrmQ (A0 q)).continuousAt cA.continuousAt
     exact coL.continuous.comp this
@@ -124,6 +125,11 @@ lemma exists_near_htp {X Y c : ℝ → S3} (h : CurvePair X Y) (hc : PerCurve c)
       rw [nrmQ, norm_qF, (c' s).norm_v, inv_one, one_smul]
     refine S3.ext (coL.symm.injective ?_)
     exact this
+  · have : nrmQ (A (τ, s)) = qF (c s).v := by
+      simp only [A, e, sub_self, map_zero, smul_zero, add_zero]
+      rw [nrmQ, n1, inv_one, one_smul]
+    refine S3.ext (coL.symm.injective ?_)
+    exact this
 
 /-- **The degrees along a continuous loop exist**, and are the linking numbers of the loop. -/
 theorem exists_hasDegs_charQ {X Y c : ℝ → S3} (h : CurvePair X Y) {r : ℤ} (hr : IsLink X Y r) (hc : PerCurve c) (o : ∀ s, c s ∈ Off X Y) :
@@ -135,7 +141,7 @@ theorem exists_hasDegs_charQ {X Y c : ℝ → S3} (h : CurvePair X Y) {r : ℤ} 
   have cX := closedCurve_of_smooth h.smoothX h.perX
   have cY := closedCurve_of_smooth h.smoothY h.perY
   have key : ∀ n, (∀ s, ‖(C n s).v - (c s).v‖ ≤ ε) → ∃ p q : ℤ, IsLink (C n) Y p ∧ IsLink (C n) X q ∧ HasDegs (charQ X Y c) ![p, q, r] := fun n hn' => by
-    obtain ⟨H, cH, pH, oH, H0, H1⟩ := hn _ (pC n) hn'
+    obtain ⟨H, cH, pH, oH, H0, H1, -⟩ := hn _ (pC n) hn'
     have oC : ∀ s, C n s ∈ Off X Y := fun s => H1 s ▸ oH _
     obtain ⟨p, hp⟩ := exists_isLink (cC n) cY fun s _ t _ => ((oC s).2 t).symm
     obtain ⟨q, hq⟩ := exists_isLink (cC n) cX fun s _ t _ => ((oC s).1 t).symm
