@@ -2,11 +2,11 @@
 # qou-p6tm
 $schema: bean/1.0.0
 title: 'NS vector 2: vortex-line topology (helicity, linking, reconnection) via braid machinery'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-10-12T20:57:49Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-22T13:40:00Z
 parent: qou-vo9t
 ---
 
@@ -39,3 +39,17 @@ Open item 'Markov-I / non-pure component linking' is now PROVED on branch claude
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+_2026-12-22T10:27:37Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22T10:49:51Z (thread "Drain the open-conjectures backlog lane", https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+The last open item, Markov II, is proved: `HeckeTemperleyLieb/VortexLinkMarkovII.lean` (branch claude/project-thread-b1d7sm, commit f81747e27f). `markovII`: crossing sums between two different components are unchanged by stabilisation. `markovII_self`: the self-sum of the component met moves by 2·sgn e. `stab_component`, `stab_component_extend`: component assignments correspond. No sorry; axioms propext, Classical.choice, Quot.sound. Close when the PR merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17226 (issue #17221). Owner tapped "Open it, merge when checked" (DR-1171).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed: PR #17226 merged 2026-12-22T13:37Z (merge commit f77aa590c3).

@@ -1,5 +1,6 @@
 ---
 # qou-f7af
+$schema: bean/1.0.0
 title: No open bean tracks eliminating the 4,052 carved LP-dual float64s — qou-ftuv closed with route 2's solver half undone
 status: todo
 type: task

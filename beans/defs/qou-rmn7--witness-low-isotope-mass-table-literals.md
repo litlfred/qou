@@ -1,5 +1,6 @@
 ---
 # qou-rmn7
+$schema: bean/1.0.0
 title: Witness the recomputed-low-isotope-mass-table table2/3 literals (20) from the tr-m-q-hecke-seminormal producer
 status: completed
 type: task

@@ -2,13 +2,13 @@
 # qou-tknh
 $schema: bean/1.0.0
 title: 'Lean: rename bare_mass_invariance theorem in antiparticle_crossing_reversal.lean'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T19:09:26Z
-updated_at: 2026-12-15T02:32:36Z
+updated_at: 2026-12-22T12:10:00Z
 parent: qou-wp3h
 ---
 
@@ -29,3 +29,11 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 — checked against main's Lean (milestone drain qou-sfms, batch A, theme card 'lean' option A)
 Not done on main 6fcf4f721e: predicted-spectra/antiparticle-crossing-reversal.lean:82 still declares theorem bare_mass_invariance (the PR #8160 rename never merged). The rename touches a content-block sibling, so it needs the owner's go. Status unchanged.
 Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+## 2026-12-22T10:20Z claimed, card posted (thread "Work the backlog, lane 1 of 3 (evening)")
+
+## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
+Owner tapped "Correct both" 09:52Z. PR #17133 (issue #17111), head a12b3092c7. Close when it merges.
+
+## 2026-12-22: closed
+PR #17133 merged 11:21Z (ae726d323e), with the owner's OK on a card; content checked on main.

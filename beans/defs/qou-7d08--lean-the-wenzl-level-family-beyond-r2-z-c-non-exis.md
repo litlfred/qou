@@ -2,7 +2,7 @@
 # qou-7d08
 $schema: bean/1.0.0
 title: 'Lean the Wenzl level family beyond r=2: z_C non-existence and general-r lemmas'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - qbeta
     - hecke
 created_at: 2026-08-16T12:55:47Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T16:18:15Z
 parent: qou-rtxm
 ---
 
@@ -107,3 +107,13 @@ then only for the type-A Wenzl relation as stated.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8162, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+- 2026-12-22: claimed by the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR), self-serve pool. Verifying on main first.
+
+
+- 2026-12-22 drum thread: closed with evidence. Task 1 (z_C verdict) is moot: convention C was excised (z_C is quoted only as 'the excised z_C' in HeckeTemperleyLieb/JonesNormalisation.lean and MarkovZClassicalCoincidence.lean), so there is nothing to formalise. Task 2: `level_unique_of_markovParameter` (HeckeTemperleyLieb/WenzlWeightVanishing.lean:359) already takes the target level as a parameter (hs), so 'level r = s given z at level s' is that lemma itself, and no copy-paste corollaries are needed. Task 3: the row cap at every r is `SchurWeyl.wenzlWeight_eq_zero_iff`. Every Markov trace at Wenzl's level-r parameter has weights schurPrincipal r Q/[r]_Q^{|μ|} (`wenzlMarkovTrace`, `JimboGL.markov_tr_blockE`, `normaliser_eq`), as recorded in that file's section 'The weights themselves: proved, not assumed'. Task 4 is speculative and conditional on #5229 evidence; nothing was written.
+
+
+
+2026-12-22 16:18Z (T3 braid thread): the generic-Q form of the qou-niah exclusion is proved: in Q(Q), z(Q+1)=Q sits at no Wenzl level r. It is in HeckeTemperleyLieb/WenzlLevelGeneric.lean on branch claude/project-thread-yo4myo-wenzl, with no PR yet; coordinate with that thread before redoing it. Level uniqueness for general r is on main (level_unique_of_markovParameter). Still open: whether z_C is this spelling in Wenzl coordinates, and the level-r quotient dimension.

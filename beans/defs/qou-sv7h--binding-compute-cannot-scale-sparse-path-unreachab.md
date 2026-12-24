@@ -1116,3 +1116,10 @@ needed width grows with A, so `cable_chain` does not give a linear-cost sweep. g
 (already linear). Lower bound on physical blocks ≈ √2 per nucleon against the sweep's ×4.6 —
 the only headroom left, unexplored. Claim released (status back to todo for the remaining
 scaling work).
+
+## 2026-12-20 re-check on main d50adb012f (thread "Drain the stability backlog chores")
+The item it blocked, qou-i7ju (hadron-knot-table regeneration), is completed, and hadron_knot_table.py is now in computations/_deprecated/. hecke_core_legacy.py has an exact sparse carrier (_ExactCOO) and 8 Rust references, so findings 1 and 2 as first written no longer describe main. What is left is the open-ended scaling question from the 2026-12-07 result (the ~sqrt(2)-per-nucleon lower bound against the sweep's x4.6), which is research, not a chore. Not claimed; left todo for a compute-scaling thread.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

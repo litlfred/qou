@@ -2,7 +2,7 @@
 # qou-fl9i
 $schema: bean/1.0.0
 title: Raise 838 sub-canonical mp.dps sites to set_compute_dps() — producers serialize 10 digits past what they compute
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -355,3 +355,18 @@ Re-measured on main (same regex, non-deprecated computations/**/*.py): 585 sites
 
 ## 2026-12-15 — batch 3 (PR #14991, issue #14990)
 19 scripts outside probes/ raised 50 → 70 dps, 7 witnesses regenerated, same 40-digit rule. Across batches 2–3, 34 scripts were refused because a rerun moved real values (stale witnesses, not precision): listed with the first differing field in /mnt/project-files/milestone-drain-2026-12-15/precision-stale-witnesses.txt. Notable: computations/derivation_chain_validator.py now reports passed: False (rc=2), and cross_check_trM_wenzl_lr_1ppb value_a moved 0.575 → 0.152. Those need a staleness review before any dps change.
+
+## 2026-12-22 — claimed (thread "Probe lattice stiffness and anisotropy"), batch 4 on remaining untried 50-dps sites.
+
+## 2026-12-22 — batch 4 (PR #17088, issue #17087); stale-witness recheck
+7 scripts 50 → 70. Recheck of the 34 stale witnesses on main 9676a20141 at their own dps: 9 now fresh, 22 still stale, 2 fail, 1 gone (/mnt/project-files/milestone-drain-2026-12-15/precision-stale-witnesses-recheck-2026-12-22.txt). 21 of the 22 are probe witnesses no block cites; refresh asked on an owner card.
+
+## 2026-12-22 — 21 stale uncited witnesses regenerated (PR #17121, issue #17120)
+Owner tap "A. Regenerate, old copies to the bin". Old copies: fsh-guts retired-witnesses/2026-12-22-stale-refresh (7c419b13a9). Still open: ew-interface-knot-probe (block-cited), 2 failing scripts, the remaining sub-60 dps sites outside the witness-writing set.
+
+## 2026-12-22 — remaining stale items
+- derivation_chain_validator.py: failed on two moved-script citations; fixed (PR #17176). Committed audit witness already passed and is left as is.
+- light_end_orbit_entropy_probe.py: with scipy installed, the rerun fails its preregistered checks K4_junction_deformation_under_5pct at A2 and A3, which the committed witness records as passed. An upstream change moved the junction deformation past 5 % for the two lightest cases. Recorded, not edited (a preregistered verdict).
+- ew_interface_knot_probe.py (cited by conj:hoefsmit-ew-cell-content): rerun values identical; only metadata keys differ (auditOnly dropped, q0Anchor/q0Value added). No paper number would change; no refresh needed.
+- c_knot_cancellation_conditioning_probe.py: gone from main.
+- 2026-12-22 later: light_end_orbit K4 failure traced to an E0 source mismatch (ruled-base 4.545 vs tower 4.2275 used for JUNC_Q0); fixed in PR #17192, all values unchanged.

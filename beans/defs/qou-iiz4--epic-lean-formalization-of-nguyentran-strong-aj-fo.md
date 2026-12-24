@@ -2,13 +2,13 @@
 # qou-iiz4
 $schema: bean/1.0.0
 title: Lean formalization of Nguyen–Tran strong AJ for 4₁ (library/arxiv-2006.02042v1/2006.02042v1.pdf) — q-Weyl/q-holonomy infra reusable for keystone q-lift identification + q-difference connections corpus-wide
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-20T03:21:57Z
-updated_at: 2026-11-22T21:52:52Z
+updated_at: 2026-12-23T14:09:00Z
 parent: c7vs
 ---
 
@@ -35,3 +35,7 @@ Done on PR #9141, commit f6b5788f1. TransferLemmas (Machinery/StrongAJFigureEigh
 
 ## 2026-11-22 — merged
 PR #9141 merged to main (3a1a9e87e).
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+2026-12-23 (thread "Drain the open-conjectures backlog lane"), re-measured on main 71f89a5e09. Done: Nguyen–Tran Theorem 1 is proved in folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/StrongAJFigureEightTheorem.lean:233, quoted: "theorem strong_AJ_figure_eight : (epsRec (colouredJones (k := k))).radical = aIdeal ((T 1 - 1) ...", over any Noetherian factorial domain (the source has ℂ), with minimality eq_zero_of_order_two. StrongAJFigureEight.lean says: "Status: superseded by a proof of the source's theorem". The TransferLemmas class there is a different, stronger claim (principal ideal in the torus without denominators), not the source's theorem. Closing.

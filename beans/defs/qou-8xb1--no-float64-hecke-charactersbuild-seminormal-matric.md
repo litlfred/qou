@@ -2,7 +2,7 @@
 # qou-8xb1
 $schema: bean/1.0.0
 title: 'NO-FLOAT64: hecke_characters.build_seminormal_matrices still f64-bound (qou-d8gq fixed only the pyhecke twin)'
-status: todo
+status: completed
 type: bug
 priority: normal
 tags:
@@ -253,3 +253,8 @@ Re-close it when the work its body names is actually done.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+- 2026-12-22: claimed by thread "Probe lattice stiffness and anisotropy" (precision drain).
+
+## 2026-12-22 — closed on re-measure (main 7411057e3e)
+Already fixed. computations/hecke/hecke_characters.py:185-233: "DISPATCH ON THE OPERAND (bean qou-8xb1): an mpmath `q` gets exact arithmetic, a float gets the float64 path"; an mpf q returns `build_seminormal_matrices_mp(shape, q)`, and an mpf with sparse=True raises SeminormalPrecisionLoss instead of silently downcasting. The float(q) at :236 is the float-input path only.

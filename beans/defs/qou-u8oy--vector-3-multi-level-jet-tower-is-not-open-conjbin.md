@@ -1,15 +1,14 @@
 ---
 # qou-u8oy
 $schema: bean/1.0.0
-title: 'Vector 3 (multi-level jet tower) is NOT open — conj:binding-manybody-eq-jet-filtration already carries it'
-status: todo
-pr: 8302
+title: Vector 3 (multi-level jet tower) is NOT open — conj:binding-manybody-eq-jet-filtration already carries it
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T08:45:07Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-20T11:08:47Z
 parent: qou-v2om
 ---
 
@@ -113,3 +112,6 @@ SO: the remaining research target under this conjecture is (2) alone.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8302, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-20 — completed (thread "Plan the attack on the proton mass law", backlog drain)
+The bean records a finding, not work: the multi-level jet tower is already carried by conj:binding-manybody-eq-jet-filtration (Lean QOU.Mass.BindingManyBodyJetFiltration), re-checked on main 2026-12-20. Nothing left to do under this id; the tower gap itself is tracked by its own beans.

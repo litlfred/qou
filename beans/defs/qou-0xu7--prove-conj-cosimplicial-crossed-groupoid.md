@@ -2,7 +2,7 @@
 # qou-0xu7
 $schema: bean/1.0.0
 title: 'Prove conj:cosimplicial-crossed-groupoid (jet/descent maps form a cosimplicial crossed groupoid)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - tracking
     - lifting-and-descent
 created_at: 2026-12-11T19:35:46Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T22:15:00Z
 parent: b9cj
 ---
 
@@ -30,3 +30,19 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+2026-12-22 (thread "Prove cited descent and Bring results in Lean"): claimed. The tangent tower is now constructed in Lean (qou-nfn4), so the identities can be tested on its actual maps.
+
+2026-12-22: obstruction found, on the branch of this thread (owner cards pending). `MathlibExt/TangentComonad.lean`: with cofaces acting on the tower by l and codegeneracies by r, the mixed identity sigma^1 delta^0 = delta^0 sigma^0 on level one reads r_2 l_2 = l_1 r_1 and holds iff Omega^1 = 0 (`tower_mixed_identity_iff`), whatever the Cech component (`no_cosimplicial_of_kaehler`). So the conjecture as worded fails for every A with nonzero differentials. What holds instead: T is a comonad on commutative Hopf algebras with counit r and d a -> d(l a) + l(d a) (`retr_comp_lift₂`, `map_retr_comp_lift₂`, `lift₂_coassoc`, `lift₂Hom`), so [n] -> T^{n+1}G is a cosimplicial group with zero sections as cofaces and T^2G -> TG (sum of the two projections) as codegeneracies. Independently reviewed. Next: owner decides whether to restate the conjecture with these maps.
+
+2026-12-22, later: `MathlibExt/TangentSimplicial.lean`: `TangentAlgebra.tangentComonad` is a comonad on commutative Hopf algebras, its iterates are the tower, and all six families of simplicial identities are proved for the iterates of any comonad.
+
+2026-12-22: draft PR #17438 (issue #17437) opened after the owner card "Open PR, correct the metric". Merging needs its own card.
+
+2026-12-22: owner card "Restate with the working maps". In draft PR #17438: prop:tangent-cosimplicial-group proved; the lift to gerbes stays conjectural (triple at level 0 given, higher ones chosen), so this bean stays open. A reviewer suggests that for commutative A, pushing the level-0 cocycle along zero sections may prove the lift: try next.
+
+2026-12-22, evening: the commutative case is proved, on a local branch (patch `/mnt/project-files/twisted-cocycle-lift-2026-12-22/twisted-cocycle-lift.patch`; owner card pending). `MathlibExt/CosimplicialTwistedCocycle.lean`: `TangentAlgebra.exists_cosimplicial_lift` (a twisted cocycle for G, pushed along the zero sections with the same twist, is carried strictly by every coface and codegeneracy) and `TangentAlgebra.existsUnique_const` (strictly compatible points come from exactly one point of G). Independently reviewed, wording applied. Still open: q != 1 (noncommutative coordinate algebra, no tangent tower), the identification of Aut_C(A_n) with points of a structure group, and how the 2-morphisms a_ij^(n) on double overlaps correspond to twists on triple overlaps.
+
+2026-12-22: owner card "Merge both, with both additions": the lift is in PR #17438 (head 3f742049de), with the merge steward. The bean stays open for q != 1.
+
+2026-12-22: PR #17438 merged 21:45Z (d2e1eaf5480d), so the commutative case and the twisted cocycle lift are on main. Open: q != 1.

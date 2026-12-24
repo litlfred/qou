@@ -2,13 +2,13 @@
 # qou-6pib
 $schema: bean/1.0.0
 title: 'W1: three prose-only Lean steps closed — finite order by pigeonhole, Mobius three-point rigidity, the gauge/spectral-curve dictionary'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:39:57Z
-updated_at: 2026-11-29T10:26:04Z
+updated_at: 2026-12-23T00:26:00Z
 parent: qou-6qbv
 ---
 
@@ -89,3 +89,20 @@ Was in-progress with no bean update since 2026-09-12 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T22:07:01Z_ — Claimed by hadamard-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Both remaining steps are proved in Lean, in general form; they wait for an owner card. Files: `open-conjectures-lane/branch-locus/` in the project files.
+
+- `BranchLocus.mem_branchLocus_iff`: for any map p of topological spaces, homeomorphisms phi and g with p phi = g p match the points that p does not evenly cover. No condition on the spaces or on p. `exists_pow_eq_one`: a scaling that lifts, with a finite branch locus, is a root of unity.
+- `ProjectiveFrame.exists_smul_of_mem_ker`: over any commutative ring, a linear automorphism that fixes the lines of a frame is a scalar; `index_ker_dvd`: the scalars have index dividing |B|! in Stab(B).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Issue #17720; owner card posted.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Done. On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20, issue #17720, DR-1917): `MathlibExt/BranchLocusSymmetry.lean` and `MathlibExt/ProjectiveFrame.lean`.

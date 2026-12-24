@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T03:21:09Z
-updated_at: 2026-12-19T16:41:28Z
+updated_at: 2026-12-24T14:54:24Z
 parent: qou-5vkl
 ---
 
@@ -157,3 +157,40 @@ Next: the "did not stamp" group needs a producer-side declaration (q0_anchor_man
 Six producers declare q0Anchor at save(extra): proton (mass-from-q-symbolic, binding_production_route_C_vs_D_probe, binding_sum_C_vs_D_per_isotope_probe), comparison (qbeta_delta_tau_M_canonical_explicit_instance), independent (borromean_chi_independent_crosscheck, derived_chi_catalogue_consumer_demo). No value moved. Baseline 1448 to 1444. Left: delta_lambda_q_sweep_2row_dominance (custom atomic writer, needs a WitnessBuilder route), probe_trace_convention_production_impact (solves the muon pin from the CODATA-2018 ratio 206.7682830, so stamping it muon would mislabel; needs the owner of that probe), q_beta_complex_q_test1_phaseA_v2 (complex-q test, anchor unclear).
 
 2026-12-19 16:41Z: partial drain merged in PR #15771; the remainder is still open.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 claimed (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). On 893b683db6, 1315 live witnesses have no q0Anchor key and 75 of those carry a q0 value (it was 1924 and 384). 24 more now declare it on local commits for the next compute PR (re-run, no value moved beyond rounding). Re-runs that DO move values, left alone: m-qclt-approx (one assertion turns red), normalization-reconciliation-phase5l2, probe-mup-dressing-attribution, qbeta-bring-embedding-magnitude, qbeta-c3-swing-gate. knot-operator-census-group-actions computes at a typed 1.10998, so stamping it proton would mislabel it. charge_symmetry_bond_probe and qbeta_sp2_diagonal_crossing_probe crash on re-run.
+
+## 2026-12-22 slice merged, claim released
+PR #17570 is on main. 24 witnesses declare their q0 anchor. Still open: the live witnesses with a q0 value and no q0Anchor key (75 before this PR), including charge_symmetry_bond_probe and qbeta_sp2_diagonal_crossing_probe, which crash on re-run, and knot-operator-census-group-actions, which computes at a typed 1.10998.
+
+
+
+## 2026-12-24 07:40Z claimed
+Claimed by 'Drain the exposition backlog lane' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.
+
+## 2026-12-24: measured again, 18 labelled (PR #18834, issue in the PR)
+On 31ec8cde0e: 1,055 of 4,697 stored results have no q0Anchor key and 26 of those contain a q0 value (75 before). `wrap_legacy` already stamps through `build()`; no code change was needed there. 18 are labelled from their own recorded value or from their script; no number moved.
+
+Left, with reasons:
+- computed at an older muon value, need a re-run first: `ksel2id-sw-identification`, `ksel2id-u1-promotion` (1.10997859555733...), `qbeta-decay-sdp-full-ck-derivation`
+- solve q0 from the CODATA-2018 mass ratio: `probe-mup-dressing-attribution`, `probe-trace-convention-production-impact`
+- no single pin: `delta-lambda-q-sweep-2row` (sweep), `q-beta-complex-q-test1-phasea-v2` (complex q), `qbeta-sp2-diagonal-crossing` (profile between the pins)
+
+The three listed separately: `qbeta_sp2_diagonal_crossing_probe` crashes on re-run (not re-run here); `charge_symmetry_bond_probe` also crashes, but its stored result already has the proton label; `knot-operator-census-group-actions` computes at a typed 1.10998 and stays unlabelled.
+
+## Progress 2026-12-24T13:18:09Z (PR #18855 open)
+
+- **PR #18855** (OPEN, Ready, `antigravity/vn63-stale-b-population`): stamps 15 baseline-grandfathered producers (`-15` unstamped `q0Anchor` witnesses) alongside full `qou-vn63` triage.
+
+## Progress 2026-12-24T14:25:28Z (PR #18855 merged; #18834 shrink-only fixed)
+
+- **PR #18855** (`eedceeee4d6`, MERGED): stamped 15 baseline-grandfathered producers (`-15` unstamped `q0Anchor` witnesses).
+- **PR #18834** (OPEN, Ready, `2eefe4a5a8c`): baseline made strictly shrink-only vs `main` (`1,420 -> 976`, `-444` drained, `0` added).
+
+## Progress 2026-12-24T14:54:24Z (PRs #18862 and #18865 merged)
+
+- **PR #18862** (`ee4cf50eef`, MERGED): drained 6 `Q0_INDEPENDENT_NO_REASON` + 30 `Q0_ANCHOR_MISSING` producers.
+- **PR #18865** (`dc4983e72f`, MERGED): stamped 4 NEW `q0Anchor` producers alongside restoring `nonexact-compute-audit --check` to EXIT 0.

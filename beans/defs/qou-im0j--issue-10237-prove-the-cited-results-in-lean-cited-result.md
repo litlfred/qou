@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-15T04:20:00Z
+updated_at: 2026-12-23T17:25:29Z
 parent: qou-5vkl
 ---
 
@@ -44,3 +44,16 @@ The issue was already checked against its merged PRs in the 2026-12-05 triage (c
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+
+
+## 2026-12-23 claim (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Claimed 17:15Z for the stabilization drain (owner: "Try all that you can").
+
+
+## 2026-12-23 re-check against merged PRs (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Three of the named open items have since landed: Halverson–Ram Thm 2.4 (#17907, every split), Garoufalidis–Gu–Mariño Thm 9 (#17789, #18058) and Nguyen–Tran Lemma 2.1 (#17912). Further cited-result PRs merged 2026-12-22/23: #17382, #17695, #17711, #17803, #17834, #17837, #17915, #18038, #18279, #18374.
+
+The issue is still not settled. Running folio-assistant-sci/scripts/cited-result-audit.py on origin/main 25f7442672 (--references folio/references --library library --scan folio) gives: proved 136, stated 34 (named hypotheses with no proof), extracted 120 (no Lean statement yet), not-extracted 142, paper-only 339, not-held 1138, unknown-reference 248, defect 0. The 34 stated results come from, among others, Lam–Pylyavskyy 2015 (3), Garoufalidis–Wheeler (modular, 2), van der Put–Reversat 2007, Shoji 2019, Reyes-Carocca 2022, Neumann (cusp paper), McSpirit–Rolen 2025, Kuniba–Okado–Yamada 2013, Khesin 2003, Johansson 2001, Butruille 2010, Biane 2000, Beck–Robins 2015 and Andersen–Mistegård 2020; two have no reference key. Not re-measured here: the 10 wrong-node repoints and the 20 results blocked on foundations from the 2026-12-05 triage. Full output: /mnt/project-files/milestone-drain-2026-12-22/round5/lane3-bookkeeping/cited-result-audit-2026-12-23.json. The bean stays open (back to todo) and the issue stays open.

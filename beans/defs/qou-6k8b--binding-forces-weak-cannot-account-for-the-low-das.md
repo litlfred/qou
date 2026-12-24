@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T21:46:35Z
-updated_at: 2026-11-27T14:18:21Z
+updated_at: 2026-12-22T11:47:39Z
 parent: qou-v2om
 ---
 
@@ -126,3 +126,13 @@ carried over. The two findings are coupled and must move together.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8205, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-20 — narrowed (EW lane drain, thread "Derive the electroweak triplet N12")
+The title question (can the weak force account for the low-dashboard miss?) is answered in this bean and nothing on main contradicts it: the parity-violating NN term is ~1e-6 MeV, six to seven orders too small, and the weak sector enters only through CAL-2 pinning q0. Nothing more for the electroweak lane.
+What stays open is a strong-sector question, not a weak one: the pp/nn inter-nucleon crossings are still assigned σ and σ⁻¹ on main (computations/mass_at_3A_proper.py:764-765, qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py:761-762), which breaks charge symmetry and drives the 2.97x mirror overshoot; changing it re-derives the "5" in g_reeb (coupled, see above). That is a model change and needs an owner card. Suggest re-homing to the nuclear-binding lane (qou-v2om / qou-h7mh) and retitling to "charge-symmetric pp/nn crossings". Left todo, unclaimed.
+
+_2026-12-22T11:38:18Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open, released.** No work on main since its last recorded section; what remains is a derivation, a content re-scope or a new probe, which needs the owner's pick (ask-before-changing). Kept open on the owner's lane card (2026-12-22, "Fix the three defects, keep rest").
+Checked against qou `main` at `6395eb2455`.

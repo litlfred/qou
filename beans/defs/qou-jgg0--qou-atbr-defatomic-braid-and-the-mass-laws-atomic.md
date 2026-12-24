@@ -2,13 +2,13 @@
 # qou-jgg0
 $schema: bean/1.0.0
 title: 'qou-atbr: def:atomic-braid and the mass law''s atomic braid are DIFFERENT objects sharing a name and a symbol'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T09:58:53Z
-updated_at: 2026-11-20T09:30:00Z
+updated_at: 2026-12-22T10:38:19Z
 parent: qou-d8c7
 ---
 
@@ -693,3 +693,9 @@ This bean is carrier M9 of epic `qou-d8c7` (issue litlfred/qou#7547). Parent mov
 ## 2026-11-20 — W1 survey (session_01VQDpPcT9hCf4RF1bQwk66r, epic PR #8534)
 
 Claim released. The 3A+Z cell was resolved 2026-10-10 (B1, #7559). The bean stays open on its own stated residue. No new work.
+
+_2026-12-22T10:33:41Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Completed: the collision is resolved in the paper.** `knots-particles-confinement/atomic-braid.md` now states, verbatim: "It is therefore a different object from the electron-free nuclear core $\mathcal{B}_K \in H_{3A}(q)$, which places three quark strands on each nucleon and carries no electron content ([notation register](../notation/notation-collisions.md)). The two are not two conventions for one braid: $H_{A+Z}(q)$ cannot contain a word on $3A$ strands". The two objects now have different symbols ($\mathcal{A}$ vs $\mathcal{B}_K$) and the difference is stated where the definition is.
+Checked against qou `main` at `9f00384e0b`.

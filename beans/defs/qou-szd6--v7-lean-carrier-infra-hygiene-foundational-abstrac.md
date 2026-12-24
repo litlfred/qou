@@ -2,7 +2,7 @@
 # qou-szd6
 $schema: bean/1.0.0
 title: 'V7 Lean carrier + infra hygiene (foundational): abstract keystone carriers (#3773), de-fabricate vacuous carriers (#3793 needs reconcile vs current main), sign audit (#4054). Formalization spine + olean cone growth.'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -282,3 +282,22 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-23 17:15Z claimed (lane 1 thread, session_01Qmmkt4qaJYpd5vfkXzZ8Sg)
+Re-measuring the vacuous-carrier class on main 0581a9b2f13, then one batch per owner card.
+
+## 2026-12-23 18:30Z re-measure on main 0581a9b2f13 (lane 1 thread)
+- 404 blocks have lean.ref naming a structure/class, not a theorem: 188 conjecture, 175 definition, 21 remark, 13 identification, 6 example, 1 proof (prf:non-self-intersection). No theorem/proposition/lemma/corollary links a carrier.
+- Claim-labelled carriers with no consumer: ChiralEllipticCurve, EigenspaceDecomposition, FiberAdjointInvolution, IsLeibnizAlgebra, ClassicalLimitDegeneration (the last is linked by conj:feynman-classical-limit).
+- ClassicalLimitDegeneration.symmetric_degeneration was vacuous: hypothesis q = 1 against GenericHeckeParameter's q^1 ≠ 1.
+- vacuous-prop-carrier-probe (phase 1): 6 self-contained carriers, all in baseline; 8 baseline entries drained. Lean-checked vacuous: PLCorrectnessHypotheses (0 ≤ 0), PvsNPQou, QIntegerMassFormula, CrystalGraphRealization.
+Batch 1 (branch claude/carrier-hygiene-1, head 65c6755c0): prf:non-self-intersection ref -> non_self_intersection_of_uniform_contact; vacuous field removed; Hecke.σ_sq_eq_one_at_one proved. Card posted. Batch 2 (the four vacuous classes): card posted.
+
+## 2026-12-24 01:30Z restating the four empty classes (lane 1 thread)
+Owner card "Restate each conjecture" (2026-12-24 00:40Z). Close reading on main 6dec31ca1a:
+- PLCorrectnessHypotheses (BraidKnotOctonion/ConditionalClasses.lean): no block states the claim; rem:baryon-period-ratio does not exist; hoefsmit_pipeline_conditional takes it but its conclusion follows from h_split alone; geom_universality does not bind it. SingleVolumeIrrational in the same file is also a tautology ((vol/h)(h/vol) = 1).
+- PvsNPQou: no block; Mathlib has no NP.
+- QIntegerMassFormula: fits_AME quantifies over every q and m_e (false); a true form needs a pinned q and a measured table, so a comparison, not a theorem. IsAMEValue.fits_bound still asserts the claim.
+- CrystalGraphRealization: prose is ill-typed (normal forms are terminal; reduction steps act on non-normal words and keep n; raising operators lower depth).
+Follow-up card cmsg_01H9cBvdoT3vcjHkS7QAyTqgAzNTgc17cPaGpDmpbmSs8N (recommended: bin three, fix crystal prose then state in Lean).
+Batch 1 is PR 18611.

@@ -2,13 +2,13 @@
 # qou-srvu
 $schema: bean/1.0.0
 title: 'GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-12-16T11:10:00Z
+updated_at: 2026-12-23T05:20:15Z
 parent: qou-5vkl
 ---
 
@@ -223,3 +223,33 @@ PR #14494 merged (9ef680d40b623cae0eb9078b60074c65d54e482a): the ratchet now run
 Category: witness. Verdict: open; card W (producer re-runs move digits). Re-measured on main 13a638a0c2: 362 live witnesses (outside fsh-guts) have an empty assertions list and allPassed=true; it was 470. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
 
 - 2026-12-16T12:41:49Z: PR #15170 (`54104fb3780`) shrunk `docs/audits/vacuous-green-baseline.json` from 47 -> 22 (-25 scripts); remaining 22 scripts audited as structural probes / library helpers.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 claimed (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). Re-measured on main checkout 893b683db6: 55 live witnesses (outside fsh-guts) have an empty assertions list with allPassed=true; it was 470, then 362. Next: add real assertions to the quick producers and re-run them.
+
+2026-12-22 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): 14 producers now record the checks they already ran as assertions, 55 -> 41, on local commits for the next compute PR. Five more have the assertions written but their re-run moves recorded numbers, so they are held for the owner: alpha-multiple-excess, bridge-n-test, bridge-n-test-LE, nucleon-down-quark-strand, nucleon-down-strand-self-energy (patch /mnt/project-files/r5-f6a-work/srvu-movers-assertions.patch). In bridge-n-test-LE the A=20 solved share misses its target by 3.8e-11, above the 1e-12 tolerance.
+
+## 2026-12-22 slice merged, claim released
+PR #17570 is on main. Fourteen producers record their checks as assertions (55 to 41 on 2026-12-22). Still open: the remaining 41 live witnesses with an empty assertion list and allPassed=true.
+
+## 2026-12-23 — claimed (thread "Drain the stability backlog chores")
+
+Re-measuring the remaining live witnesses with an empty assertion list and allPassed=true, then adding the checks their producers already run.
+
+## 2026-12-23 — slice in PR #17970
+
+Re-measured on main: 39 live witnesses (outside fsh-guts) have an empty assertion list and allPassed=true. PR #17970 (issue #17969) records the existing checks of 5 of them (33 assertions, all pass, data identical on re-run): nucleon-down-quark-strand, nucleon-down-strand-self-energy, collision-open-issues-canonical-rho-gamow, photon-pair-chain-hadic, photon-pair-polygon-exact-lp. The other 34 run no explicit check: each needs a check written from its own preregistration or block claim, so they are not mechanical. Their producers take from under a second to 13 minutes.
+
+## 2026-12-23 — second slice, and the rest listed
+
+PR #17997: aj-figure-eight-operator-construct-verify (13), collider-particle-probe (1), ptolemy-duality-sigma-coboundary-test (5) record their existing exact checks; data identical on re-run. PR #17992 gives term6-residues-at-roots 42 checks from its definition. With #17970 that is 10 of 39. The other 30 (two are copies of mass-endomorphism) have no check to record: each is descriptive, a measured comparison, a preregistered verdict, a figure or an exploratory probe, and no citing block makes an exact claim on it. Reasons per witness: /mnt/project-files/milestone-drain-2026-12-22/srvu-remaining-2026-12-23.md. Close when #17970, #17992 and #17997 merge: the remaining descriptive witnesses are legitimate and are reported as vacuous by scripts/check-computation-status.py, not as verified.
+
+## 2026-12-23 — count corrected
+
+39 empty witnesses: 10 now record checks (#17970: 6, #17997: 3, #17992: term6); 29 remain (not 30: mass-endomorphism has two witness files from one producer, listed as one row).
+
+## 2026-12-23 — completed
+
+Merged: #17970 (ec1954399b, 6 producers), #17997 (7a3c761887, 3 producers), #17992 (87d2e52293, term6 with 42 checks from its definition). 10 of the 39 empty witnesses now record the checks their producers run. The other 29 run no check and no citing block makes an exact claim on them; each is listed with its reason in /mnt/project-files/milestone-drain-2026-12-22/srvu-remaining-2026-12-23.md. They are legitimate descriptive witnesses, and scripts/check-computation-status.py reports such witnesses as vacuous, never as verified.

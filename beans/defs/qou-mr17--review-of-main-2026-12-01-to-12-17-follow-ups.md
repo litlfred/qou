@@ -2,14 +2,14 @@
 # qou-mr17
 $schema: bean/1.0.0
 title: Review of main 2026-12-01 to 12-17 — follow-ups from the digest
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - needs-owner
     - post-merge-review
 created_at: 2026-12-17T13:25:32Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-24T07:30:00Z
 parent: qou-xip2
 ---
 
@@ -18,21 +18,21 @@ Window: 55458534b..90c5f8bb7, 2,894 merged PRs. Review only; nothing changed.
 
 Open follow-ups (each needs an owner call or a follow-up PR):
 
-- [ ] N64 to N67 were added to the named-choices register in #14091 with no
+- [x] N64 to N67 were added to the named-choices register in #14091 with no
       recorded owner card (the PR body said adding them waits for the owner).
       N64 and N66 are active. Owner to confirm or retire.
-- [ ] Stage-T2 wave of 12-08 to 12-10 (#13253 to #13357, 71 feat(...) PRs):
+- [x] Stage-T2 wave of 12-08 to 12-10 (#13253 to #13357, 71 feat(...) PRs):
       three scorecard rows were relabelled Selected only after the owner asked.
       Audit every other row the wave introduced for selected ingredients.
-- [ ] "substrate" is in 45 QOU prose blocks (5 at the window start); ruling
+- [x] "substrate" is in 45 QOU prose blocks (5 at the window start); ruling
       2026-11-27 says aether. Rewording is content: ask the owner first.
 - [ ] scripts/generate-accuracy-scorecard.py --check fails on main:
       computations/accuracy/accuracy-headlines.witness.json is stale.
-- [ ] Axiom guard registry names a module with no source:
+- [x] Axiom guard registry names a module with no source:
       QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.VolumeTowerDecomposition.tendstoZero
-- [ ] transcendental-per-theorem audit and strangler-ratchet-diff did not
+- [x] transcendental-per-theorem audit and strangler-ratchet-diff did not
       finish inside 100 s in the review container; re-run where Lean is built.
-- [ ] N51 to N54 (production nuclear arm constants) are labelled fits or
+- [x] N51 to N54 (production nuclear arm constants) are labelled fits or
       selected constants and still feed the headline nuclear rows.
 
 Not follow-ups (recorded so nobody re-reports them): the 4 real sorries in
@@ -51,3 +51,29 @@ was added net (117 to 74); KG JSON-LD check and check:l1-complete pass.
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-xip2` by the owner-approved 2026-11-22 rule (orphans get a topical epic): review-of-main follow-ups; epic "Continuous Repo Backlog Drain". Old parent: none.
+
+## 2026-12-23 — claimed
+
+Claimed by thread "Prove the photon–electron spectral duality" (session https://claude.ai/code/session_01Qmmkt5rQBsdk5N7WYx8fWh): check every open item against current main and gather what is left for the owner. No math, no paper text and no scored value is changed.
+
+## 2026-12-23 — every item re-checked on main at 0581a9b2f1
+
+| Item | State | Evidence |
+|---|---|---|
+| 1. N64 to N67 | Settled | Owner card 12-17 17:47Z "Accept + re-check retirements", and "Ratify N64/N66" the same day (owner-rulings.md). Re-check: N67 passes, N65 merged into N64 (PR #15431, cf2c943e28). `named-choices-ratchet.py --check`: 16 counted, 18 active, N64 and N66 among them. |
+| 2. Stage-T2 wave audit | Settled | Fit audit PR #15434 (merged f649b6e7b6) and Conditional-rows audit PR #15419 (merged 2ff1e359cb). 57 rows relabelled Selected; on 12-17 the owner took only "Inherited → Selected". Of the 51 rows the fit audit listed, main now shows 28 Selected, 20 Conditional, 1 Reading, 1 Derived, 1 Fit (matched by row text, first match). The best-of-several and measured-input options were on that card and were not chosen, so those rows stay as they are. Leftover: the source list in `generate-accuracy-scorecard.py` still calls the Type-B muon witness "[Derived]". |
+| 3. "substrate" in prose | One new use | Reworded by PR #15421 (b2ac8b8874, 40 blocks) and PR #15417 (cf4aa0b94b). One block written later uses it again, in its title and first sentence: `observations/substrate-parameter-locality` (0b691cf71a, PR #17245). Other `.md` hits outside the generated indexes are labels, equation names or file names. Paper text: on the owner card. |
+| 4. Scorecard `--check` | Red for a new reason | The witness this item named is no longer reported, and the two missing `computedAt` were fixed in PR #15893 (8b5c25af35). The one failure now: `computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json` is older than its producer, last changed in d441a3772d (PR #17765, qou-sdx10). It needs a rerun of the producer. Not done here, because it is a scored-value computation. |
+| 5. Axiom-guard registry | Settled | 100 modules listed, every one has a source on main. The source moved to `VolumeTowerDecompositionTendstoZero.lean`. |
+| 6. The two audits that did not finish | Settled: both ran | `strangler-ratchet-diff.py`: exit 0 on PR #18429 against 27cb4a9c83. `transcendental-per-theorem-audit.py --check` takes 5 min 8 s and is red on main: debt 2841 against a baseline of 2214, 63 modules grew, 36 of them in `MathlibExt/BostConnes`, whose drain is qou-bcdrlsnx. I did not trace the other 27 to a work item. |
+| 7. N51 to N54 | Three of four gone from the production code | N51 and N54 derived (8d08bea337, PR #17162). The N53 cap was dropped (PR #14521, ca480f9aa2; producer line 599). N52, `a_ref_ln = 150`, is still in the producer (line 449); open question qou-nq52. qou-nk52 is marked completed, but PR #15237 proved a scaling reduction and did not remove the constant. |
+
+Out-of-date paper and scorecard text found on item 7: the N53 row of `intro-named-choices.md`, the 12-22 ruling row, and the production-arm comment and label in `generate-accuracy-scorecard.py` still name N53 as a selected constant of the production arm. The code dropped it on 12-15.
+
+Limits: the axiom-guard check was that sources exist, not a Lean run. The 20 Conditional rows were not audited again.
+
+## 2026-12-24 — items 3 and 7 closed by PR #18600
+
+Merged 07:26:46Z (issue #18599; owner card tap 00:40:23Z, "Fix both"). `observations/substrate-parameter-locality` says "aether parameter", and the N53 row, the scorecard text and its generator say the cap is dropped. The N52 constant stays under qou-nq52.
+
+Left open: item 4 only. `scripts/generate-accuracy-scorecard.py --check` still reports `computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json` as older than its producer (seen on 2026-12-24 at de09db14d9). Rerunning that producer can change a scored value, so it needs the owner.

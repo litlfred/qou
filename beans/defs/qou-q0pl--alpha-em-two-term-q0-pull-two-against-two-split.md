@@ -11,7 +11,7 @@ tags:
     - two-term-qed
     - compute-accuracy
 created_at: 2026-11-20T16:00:00Z
-updated_at: 2026-11-29T10:25:35Z
+updated_at: 2026-12-20T11:58:05Z
 parent: qou-3l2l
 ---
 
@@ -44,3 +44,15 @@ Open:
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-20 — the two labelling items fixed in PR #16123 (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+- np_two_term_qed_mup_tension_probe.alpha_em_inv_qou: docstring now says RULED OUT single-point PSLQ fit, comparison arm only.
+- alpha_em_anchor_preference_probe: the "0.245 ppb" literals are now computed (0.145 ppb vs CODATA 2022). Issue #16122.
+Still open, owner decisions: canonical α functional (form B vs CS tower, also qou-aemx); keep #8554 two-term re-pin or one-term. Not formalised: monotonicity of the form-B root in q on q > 1. The 2026-11-18 audit's quote of the 45·[3]_q form is left as written (audits are dated records).
+
+
+## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run
+The first owner decision is already made: Form C is the canonical alpha form (owner-rulings 2026-12-15). The second, whether the proton pin of q0 uses the one-term or the two-term trace, is asked on a card in the Bohr thread (recommended: two-term, the 2026-11-21 scoreboard ruling). After the answer: re-measure Form C at that pin as a labelled comparison.
+
+## 2026-12-22 owner chose the two-term pin; Form C re-measured (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z)
+Prereg 832909ddb7b before the run; result commit 9654861e195, PR #17440, computations/probes/q0pl_formc_two_term_pin/. Form C 1/alpha residual vs CODATA 2022: -0.024 ppb at the one-term pin, +76.31 ppb at the two-term pin (about 500 sigma), all from the pin shift (slope 6.8334). Labelled tension, nothing wired. Both owner decisions are made, so this work item is now a recorded tension, no longer blocked on the owner.

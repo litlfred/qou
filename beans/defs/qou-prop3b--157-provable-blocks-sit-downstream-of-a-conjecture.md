@@ -533,3 +533,6 @@ No change made.
 ## 2026-12-19 note: N46 carrier class added (PR 15808)
 
 Owner "Yes, add the carrier class". class FibrePolynomialGrowth (FibreRankGrowth.lean) and QOU.su2_emergence_of_fibrePolynomialGrowth; lean.refs repointed. Propagation audit: violators 305 -> 182, conditional-on-class 10 -> 49, item-2 candidates 23 -> 107. Remaining 182 trace to other unclassed conjectures.
+
+## 2026-12-20 platform half re-checked (tooling lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)
+None of the nine scripts calls a bare `requirePaper()` any more. Six moved to folio-assistant-sci/pipeline/ (conditional-class-banner-audit, conjectural-propagation-audit/-sweep, generate-index, validate-references, wall-violations-sweep). prune-transitive-deps and qa-agent-drain-queue take `--paper`, and audit-wiring no longer needs a paper. What remains is the content half: 182 violators, which trace to unclassed conjectures. Each one needs a carrier class or the owner's call, as with N46 in PR 15808.

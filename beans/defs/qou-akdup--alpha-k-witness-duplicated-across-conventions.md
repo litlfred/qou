@@ -1,5 +1,6 @@
 ---
 # qou-akdup
+$schema: bean/1.0.0
 title: alpha-k witnesses duplicated at root and alpha/, in DIFFERENT conventions
 status: in-progress
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T20:30:00Z
-updated_at: 2026-12-19T04:53:16Z
+updated_at: 2026-12-23T17:26:24Z
 parent: qou-5vkl
 ---
 
@@ -147,3 +148,17 @@ Root h3 copy gone, codata_reconciliation reads alpha/...-h3. Root alpha-k-jones-
 
 ## 2026-12-19 (this thread)
 Root h4 witness is convention D since 12-16 (sibling finding). Old card withdrawn. h4_markov_weights_closed_form re-transcribed to the D record, exit 0, worst rel 1.05e-59 (commit 7915735ae1, PR 15767). Open owner choice: repoint XCHECK_SOURCE to alpha/ and retire root duplicate, or restore C-era record as a named fixture (would also restore consumer_control_arm_audit --selftest known positive, now failing).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed
+Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22: root h4 copy retired (PR #17401)
+It had the same payload as the alpha/ copy. h4_markov_weights_closed_form.py reads alpha/ now and its stale notes are corrected. Still open: alpha-k-h3-{0..3}.derivation.json.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+
+
+## 2026-12-23 re-measure (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW, for qou-bstl)
+On origin/main 25f7442672: both root copies are gone; only computations/alpha/alpha-k-jones-markov-h{3,4,12} remain; codata_reconciliation.py and h4_markov_weights_closed_form.py read alpha/. Still open, unchanged: computations/alpha-k-h3-{0..3}.derivation.json keep C-frame leaves (alpha-k-h3-2 target_value 0.24932079597942414) and cite the bare h3 witness name. Not closed.

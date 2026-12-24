@@ -2,14 +2,14 @@
 # qou-tcl5
 $schema: bean/1.0.0
 title: 'Spanning theorem: Jones normal forms are a basis of TL_n(δ) over any R; then blocks + Ext¹/HH² vanishing'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - term-completeness
     - lean
 created_at: 2026-11-27T21:05:00Z
-updated_at: 2026-12-19T13:23:29Z
+updated_at: 2026-12-22T16:29:52Z
 parent: qou-tcl0
 ---
 
@@ -78,3 +78,12 @@ Held source: Marin–Wagner, *Markov traces on the BMW algebras* (library/arxiv-
 
 ## 2026-12-19 δ² = 1 formalized (owner chose "Formalize it in Lean"), PR 16004, issue 16003
 `HeckeTemperleyLieb/TLRootOfUnityHH2.lean`: `hh2_ne_zero` (cup product P∪Q of a (χ,χ₀)- and a (χ₀,χ)-derivation read off 2×2 triangular reps; not a coboundary when (p₀−p₁)(q₀−q₁) ≠ 0), `tl3_hh2_ne_zero`, `tl4_hh2_ne_zero` over any nontrivial K. Axioms clean. Open: n ≥ 5 strands (this construction degenerates; Marin–Wagner cover it, not formalized) and other roots of unity.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
+PRs #15956 and #16004 merged. Re-checking the Lean on main before closing.
+
+## 2026-12-22 completed (session_01Qmmkt8g4fxNdSNvS5gDFek)
+PRs 15956 and 16004 are merged. On current main the cone compiles (45 modules), and `tl_hh2_eq_zero`, `tl_hh2_bimod_eq_zero`, `tl2_zero_hh2_ne_zero`, `tl3_hh2_ne_zero`, `tl4_hh2_ne_zero` print standard axioms only. The root-of-unity follow-up is qou-tcl6.

@@ -2,13 +2,13 @@
 # qou-sycn
 $schema: bean/1.0.0
 title: Vacuity ledger is DETECTOR-SEEDED — my 23 carriers cannot be added, only detected
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:47:19Z
-updated_at: 2026-12-15T13:48:16Z
+updated_at: 2026-12-22T16:29:32Z
 parent: qou-6qbv
 ---
 
@@ -92,3 +92,12 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
 Prop-carrier probe RED (3 'new') was path moves from #14203; baseline re-keyed with moved_note in PR #14687. Probe: all 6 self-contained carriers in baseline.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
+Probe green on main; 8 baseline entries are stale. Next: refresh the baseline and wire the inhabitation test into the vacuity audit.
+
+## 2026-12-22 completed: the criterion is on main (session_01Qmmkt8g4fxNdSNvS5gDFek)
+`lean-vacuity-axiom-audit.ts` has the category `proof-carrier-inhabited-by-probe`, seeded from the probe baseline. Both constraints hold: every `first` alternative in the emitted probe ends in `done`, and only the verdict `proved-vacuous` is read, so a probe failure never flags anything. 6 ledger entries carry the category. `vacuous-prop-carrier-probe.py --check`: OK, 6 carriers in the baseline. Left as is: 8 baseline entries no longer match the shape filter (the carriers were changed or removed); the seeder skips missing declarations, and `--write-baseline` drains them.

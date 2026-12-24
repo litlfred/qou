@@ -1,5 +1,6 @@
 ---
 # qou-zf5a
+$schema: bean/1.0.0
 title: Derive a dispersion (London) interaction between molecules
 status: todo
 type: task

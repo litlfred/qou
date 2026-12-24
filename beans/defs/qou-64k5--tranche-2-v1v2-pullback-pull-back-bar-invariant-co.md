@@ -1,5 +1,6 @@
 ---
 # qou-64k5
+$schema: bean/1.0.0
 title: 'Tranche 2 (V1/V2 Pullback): Pull back bar-invariant [CommRing R]/[Field] (q, q⁻¹) results to vacuum ring (k, δ) and chiral algebra to quadratic extension k_q'
 status: completed
 type: task

@@ -2,11 +2,11 @@
 # qou-gd5s
 $schema: bean/1.0.0
 title: 'Lit-formalise: viscosity fixed by regularity (BKLS §4 / BHMR §4.5) — paper stmt + QOU nu_q conjecture carrier'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:36Z
-updated_at: 2026-11-29T10:26:51Z
+updated_at: 2026-12-22T23:31:00Z
 parent: qou-i6e2
 ---
 
@@ -20,3 +20,13 @@ RESUME STATE 2026-11-25T16:30Z: not started. Route (coordinator, owner question 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T21:44:33Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PROVED in Lean, issue #17669: QOU/Transcendental/FluidDynamics/HorizonViscosity.lean, horizon_regular_iff_viscosity_eq (BKLS section 4, linear): with (r h')' = 0, h(r_c) = 0 and Brown-York stress r_c h'(r_c) = (eta/r_c - 1) sigma, sigma /= 0, h is bounded up to r = 0 iff eta = r_c. The three hypotheses are derived on paper, not in Lean; the Einstein component R_ij = -(r h')'/2 was checked symbolically. The QOU side was already done (ViscosityRegularityRoutes) and the owner ruled 2026-11-30 that the paper stays unchanged. Complete when merged.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Done: on main through PR #17739 (merged 2026-12-22 23:27 UTC, issue #17669, DR-1916).

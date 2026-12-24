@@ -8,8 +8,12 @@ priority: deferred
 tags:
     - held-public-release
 created_at: 2026-11-23T21:31:06Z
-updated_at: 2026-11-23T21:31:06Z
+updated_at: 2026-12-23T07:14:30Z
 parent: qou-5bkr
 ---
 
 DEFERRED per owner directive 2026-11-23 ('dont work public release'; related: qou-hksc). Do NOT touch PR #9194 until owner lifts hold. Scope when unheld: merge #9194 after owner OK; create GitHub labels evidence:lean, evidence:python, evidence:citation; test build.yml Actions run on main; replace deleted TeX PDF build workflow.
+
+## 2026-12-23 — parked until the stability milestone closes
+
+Owner card tap 07:13:41Z 2026-12-23, verbatim option "Keep them parked" on "Keep six paused or design items parked until stabilization ends?" (thread "Drain the stability backlog chores"). Status set to draft, out of the stability count; set it back to todo when qou-5vkl closes.

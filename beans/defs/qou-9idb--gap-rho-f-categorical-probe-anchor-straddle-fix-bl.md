@@ -74,3 +74,9 @@ the drain cannot pass the gate. They land together or not at all.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 — closed on re-measure (main 7411057e3e, thread "Probe lattice stiffness and anisotropy")
+Both halves are on main. Anchor: the producer was migrated to proton on owner instruction (computations/probes/rho_f_categorical_probe.py:162-179, "MIGRATED TO PROTON ... The stem is now `physical_proton`") and reads the proton peel witness, so the muon-consumer/proton-reference straddle is gone. Float64 drain: the committed witness computations/probes/rho-f-categorical-probe.witness.json now has 0 raw float fields (was 17, 44 on rerun), drained by 8864b80b86 (qou-lz8f).
+
+## 2026-12-22 — CORRECTION to the close above: reopened
+The close was wrong. Read again: line 103 still reads `markov-peel-atomic-tr-m-muon.witness.json`, while the manifest now lists the stem under proton and the witness records q0Anchor proton, so the straddle is now proton consumer / muon reference. A plain rerun on main (no edit) also changes the witness wholesale: tr_M_proton 1.14576 -> 0.62933, tr_M_neutron 0.98774 -> 0.47513 (the peel witness moved, likely the C -> D convention change), and every true_rho/delta/err_pct becomes null because `rho-census-wedderburn-experiment.witness.json` is no longer found by witness_path. The parameters block still labels q_0 "muon (ideal 3-CAL)". Needs: point _peel at the proton peel, relocate or regenerate the census input, then rerun. No paper block cites this probe. Not fixed here; released.

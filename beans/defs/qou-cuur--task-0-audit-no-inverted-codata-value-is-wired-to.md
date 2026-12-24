@@ -2,13 +2,13 @@
 # qou-cuur
 $schema: bean/1.0.0
 title: 'Task-0 audit: no inverted-CODATA value is wired to production; 3 labelling defects + AGENTS.md lambda_A wording'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T13:40:48Z
-updated_at: 2026-12-15T14:03:35Z
+updated_at: 2026-12-21T11:35:00Z
 parent: qou-2002
 ---
 
@@ -94,3 +94,19 @@ https://github.com/litlfred/qou/pull/14611 merged: item (b) done. Items (a) and 
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+## 2026-12-20 — (b) done in PR #16096 (accuracy lane, https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+- (b) DONE, widened: the CLASS-A audit-only banner now sits on all six readers of delta-lambda-empirical-tabulation.witness.json (two_factor_phase2, jsj_phase3, alexander_phase4, z4N_phase4, option-E phase-2 probe, bar-invariance probe). The option-E header's "no fit" claim was corrected. Issue #16095.
+- FINDING for the owner: on re-run against current upstream, delta-lambda-z4N-phase4 FAILS all four of its assertions; the Z^-4-per-N closure of docs/audits/2026-05-19-delta-lambda-phase4-z4N-closure.md no longer holds. No paper block cites it.
+- (a) NARROWED: "λ_A is a CODATA-implied fit" is the owner's own ruling of 2026-06-24 (docs/coordination/2026-06-24-lambda-a-fit-excised-per-knot-density.md). The wording stays unless the owner revisits it.
+- (c) OPEN: auditOnly is still a doc-path string; no tool refuses a production consumer of an auditOnly witness.
+
+## 2026-12-20 — (c) measured: `auditOnly` cannot be made the enforcement tag (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+`WitnessBuilder.set_audit_only` (tools/qou-substrate/python/qou_substrate/witness.py:241) defines auditOnly as "not expected to wire to a content block; excluded from the orphan tally of scripts/audit-wiring.ts". It says nothing about fitted inputs. On main d50adb012f, 786 witnesses carry it (154 as `true`, the rest as a doc path), and production scripts read 9 of them, e.g. canonical_mass.py and m_p_borromean_verification_50dps.py read m-p-substrate-identity-50dps.witness.json, which is auditOnly. So a "no production consumer of an auditOnly witness" gate would flag the production chain itself.
+What (c) actually needs is a NEW, separate field for CODATA-inverted targets (for example `fitTarget: "<what was inverted>"`). Set it on delta-lambda-empirical-tabulation and its six readers, and gate the production set (the skill production-vs-exploratory-discipline §PRODUCTION) against reading any fitTarget witness. That is a tooling design choice; nothing else is open on this bean.
+
+## 2026-12-21 — (c) done in PR #16840 (backlog lane 3, https://claude.ai/code/session_01Qmmkt4tZdcEsisxzAn9VKN)
+Built the design recorded above: `WitnessBuilder.set_fit_target` (field `fitTarget`), `computations/fit-targets.json` for the pre-existing Δ_λ tabulation witness, and `scripts/check-fit-target-consumers.py`, which taints every witness built from a fitted one and refuses any production script (skill PRODUCTION families + their computations/ imports) that reads one. On main 0017a91afe: 1 fit, 7 tainted (six named readers + delta-lambda-2row-stratum, and constit-factor-and-volhyp one step removed), 98 production scripts, 0 violations. Issue #16839. Handed to the merge steward. Item (a) stays with the owner's 2026-06-24 ruling; close this work item when #16840 merges.
+
+## 2026-12-21 — closed: PR #16840 merged
+Item (c) is on main. Item (a) rests on the owner ruling of 2026-06-24; nothing else is open.

@@ -1,5 +1,6 @@
 ---
 # qou-nxh8
+$schema: bean/1.0.0
 title: Witness the spectral-decomposition-qvalue-* literals (26) from spectral_decomposition_qvalue_d.py
 status: completed
 type: task

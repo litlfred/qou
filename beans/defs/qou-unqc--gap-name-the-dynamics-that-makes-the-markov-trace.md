@@ -110,3 +110,8 @@ the argument. The h must come from OUTSIDE THE CENTRE.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 — claimed (session_01Qmmkt8B5tfg6onU4LmB8aA, Wulff stiffness thread)
+Plan: prove in Lean that a nondegenerate trace is KMS only for the trivial automorphism, and that any Gibbs density of it relative to a nondegenerate trace is central; so no nontrivial dynamics makes the Markov trace a finite-temperature state.
+- 2026-12-22: branch claude/markov-trace-kms-2026-12-22 @ 86165ead0b0 (Lean MarkovTraceKMS: kms_twist_eq_id, gibbs_density_central; remark sentence). Strangler, KG, half-power clean. Owner card pending.
+- 2026-12-22 23:2xZ: after independent review, PR #17744 scoped to two lemmas (nondegenerate trace => only trivial KMS twist; tracial Gibbs density central). Still open: nondegeneracy of the Markov trace on H_n(q) (qou-s7z2), the one-parameter-group step Ad(e^{itH}) -> twist, and the fact that the level-2 trace used is degenerate. Claim released.

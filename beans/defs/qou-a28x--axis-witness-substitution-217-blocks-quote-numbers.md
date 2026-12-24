@@ -1,14 +1,13 @@
 ---
 # qou-a28x
-$schema: bean/1.0.0
 title: 'AXIS: witness-substitution -- 217 blocks quote numbers no declared witness carries'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T03:43:44Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-24T08:11:24Z
 parent: qou-5vkl
 ---
 
@@ -502,3 +501,21 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-23 — re-measured on main (thread "Drain the stability backlog chores")
+
+`bun folio/pipeline/witness-substitution-audit.ts` on origin/main: 4872 blocks scanned, 453 quote high-precision literals, **358 failing** (was 217 of 2705 on 2026-08-10): unsourced-literal 79 blocks (9841 literals), no-witness-declared 279 blocks, externally-attributed 42 (reported, not failing). The 2026-08-16 conclusion stands: number matching cannot close this; the general fix is provenance at the source (a substitution mechanism that renders a quoted value from a named witness field, or producers declaring consuming blocks). That is a platform design change, so it is not drained block by block here.
+
+
+
+## 2026-12-24 07:40Z claimed
+Claimed by 'Drain the open-conjectures backlog lane' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Design note and 5-block prototype in PR litlfred/qou#18821 (issue #18820), docs/audits/2026-12-24-witness-substitution-provenance-at-source.md. The substitution mechanism already exists: platform Liquid references {{ qou.computations.<witness>.<path> | precision: N }} (folio-assistant #1591, validated since #1620), 516 in use. Prototype: 5 blocks quoting only q0 ~ 1.10998 now reference q-pinning-50-digit.derived_50_digit.q and declare that witness; rendered text identical; audit 357 -> 352 failing. Next: 137 COMMON (shared-constant) blocks, migrated from each constant's one defining witness (2927 witnesses still carry the retired q0 pin 1.10997858275138...). Owner card posted on where the source list lives (qou file vs platform short names).
+
+
+
+## 2026-12-24 08:03Z open-conjectures thread
+Draft PR litlfred/qou#18821 adds a design note and a 5-block prototype. The platform already renders a quoted value from a named witness field (Liquid references), so no new mechanism is needed. Open question: where each shared constant's single source field is listed. The PR changes paper source text, so it waits on the owner card in 'Drain the open-conjectures backlog lane'.

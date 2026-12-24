@@ -2,14 +2,14 @@
 # qou-kn46
 $schema: bean/1.0.0
 title: raw-float64 ratchet baseline is calibrated on STALE witnesses, so a refresh reads as a regression
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-24T07:39:37Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-20T11:53:00Z
 parent: qou-9nnz
 ---
 
@@ -89,3 +89,9 @@ Ran `python3 computations/witness_raw_float64_audit.py --strict --no-write` on c
 - Second finding (exact-int-as-float) is RESOLVED in the detector: `_exact_integral_pair` and the integral-valued-float reclassification (246,959 fields in 613 witnesses) now report these separately and do not count them as precision findings. Nothing left to do on suggested fix 2.
 - First finding (baseline calibrated below true producer output) is NOT re-measured: it needs a producer re-run sweep (~760 witnesses), and a re-run here has a weaker environment (no pyhecke_native, mpmath 1.3.0), so the result would not be comparable. Today: 760 baseline files / 15,118 fields, REGRESSED 0, NEW dirty 2 (`benchmarks/kratzer-zf3c.witness.json` 21 fields, `probes/n12_bring_exact/bring-123-completeness.witness.json` 2 fields), both from other recent threads, not from a stale-producer refresh.
 - Suggested fix 1 (record the producer sha per baseline file so a refresh delta is distinguishable) is still unimplemented. Stays todo; needs the full-environment sweep.
+
+## 2026-12-20 fix 1 up (tooling lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)
+qou PR 16094 (issue 16093): the baseline records `producerHashes` (backfilled 707/747, no count changed), and each REGRESSED line says whether its witness came from the baseline's producer or from a re-run. The gate verdict is unchanged. With both fixes in, close this bean when 16094 merges. A full-environment producer sweep is not needed for the bean any more.
+
+## 2026-12-20 closed
+PR 16094 merged 2026-12-20T11:51Z (fix 1). Fix 2 had already landed (integral-float reclassification).

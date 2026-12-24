@@ -2,10 +2,10 @@
 # qou-j0w1
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.Transcendental (392 modules)
-status: in-progress
+status: todo
 type: task
 created_at: 2026-11-28T20:58:26Z
-updated_at: 2026-12-05T10:10:00Z
+updated_at: 2026-12-22T21:15:27Z
 parent: qou-qm2d
 ---
 
@@ -31,3 +31,23 @@ PR 11990. Blocks: lem:rogers-dilogarithm-reflection, thm:rogers-abel-five-term, 
 - 12001 level-seven log correction sums to -pi^2 (proved)
 - Finding: FiveTwoLevelSevenBridge.lean / FiveTwoLevelSevenAssembly.lean headers say the 5_2 sum rule is both open and proved, and carry working-log phrases; stale text, not edited.
 - Remaining 5_2 chain: Envelope{Assembly,Instance,Sum,Wiring}, ExtendIdentification, FlattenedPentagon, RootLabelling, Transport, ReflectionDischarged, BranchPinned{,B}, CurveDeriv, DeformedSaddleBranch, StepALogAlgebra, SumRuleIntegrandReal, DiscriminantReal, Horn/Inner*.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T17:04Z thread "Drain the exposition backlog lane"
+
+Claimed by thread "Drain the exposition backlog lane" (issue comments and drafts there). Wording goes to the owner on a card before any pull request.
+
+## 2026-12-22T17:13Z thread "Drain the exposition backlog lane"
+
+## 2026-12-22 drafts ready, waiting for the owner
+Drafts are in /mnt/project-files/exposition-lane/intro-wording/ (`intro-wording.patch` against main 893b683db6, `intro-wording.md` before/after list, `draft-blocks.md`). One card in thread "Drain the exposition backlog lane" asks about both this bean and its pair (qou-wwb2 wording, qou-j0w1 three blocks). Q5 with the draft applied: 1 hit left, a person's name (Kashaev) in finite-fields-intro. No pull request before the answer.
+
+## 2026-12-22T18:49Z thread "Drain the exposition backlog lane"
+
+2026-12-22 18:50Z: PR #17493 is open, draft, with the three blocks. Two independent agreement reads, the second passes all three on both criteria and is recorded in `test/attestations`. Graph nodes generated; KG check, preflight and result completeness pass at 568d7bef7c; ratchet comparison running. The merge waits for an owner card.
+
+## 2026-12-22T21:15Z thread "Drain the exposition backlog lane"
+
+PR #17493 merged 2026-12-22 21:11Z (owner card tap "Merge both", 20:13Z): the three dilogarithm blocks are in. Issue #17479 is closed. Released to todo, since the backfill goes on. `scripts/lean-kg-coverage.py --topic QOU.Transcendental` now lists 6,662 modules, because the topic was split into one module per theorem; count results through the chain roots, not modules, when choosing the next batch. The stale 5₂ headers noted on 2026-12-05 are corrected on branch `claude/text-slips` (qou-3fb8), which waits for an owner card.

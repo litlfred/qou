@@ -1,11 +1,12 @@
 ---
 # qou-rdg8
+$schema: bean/1.0.0
 title: 'gb-residue-spectral-sum: make mass a definition and the spectral decomposition a lemma (3-block change)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-09-04T23:34:22Z
-updated_at: 2026-12-20T10:55:41Z
+updated_at: 2026-12-22T16:04:25Z
 parent: qou-v2om
 ---
 
@@ -74,3 +75,17 @@ Parent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bea
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+2026-12-20 (drum thread): fix done on branch claude/qou-rdg8-spectral-mass (f8c1329d3c4): spectralMass def, spectral_decomposition proved by rfl, mass abbrev kept; cone 404/404, ratchet and KG clean. Residue<->gradedTrace field not added (owner). PR awaits owner card.
+
+
+
+2026-12-20: PR #16115 (issue #16114) opened, handed to the merge steward.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Done. PR #16115 merged 2026-12-20T12:25Z. `spectralMass` is a def, `spectral_decomposition` is a theorem proved by rfl, and both copies of the class (library file and block sibling) agree. Not covered, and it needs an owner decision: a law relating `residue` to `gradedTrace` (the class docstrings state that gap).

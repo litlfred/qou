@@ -6,9 +6,10 @@ status: todo
 type: task
 priority: normal
 tags:
+    - needs-worker
     - constructive
 created_at: 2026-11-28T20:05:00Z
-updated_at: 2026-12-15T12:15:48Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-dk7p
 ---
 
@@ -75,3 +76,15 @@ Remaining: stage 2 (formal d/dh on `Trans`, non-vacuity of the `AlienBridgeEquat
 Checked against origin/main 129211883: not completed, not superseded; stays todo.
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
 Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — claimed (owner card R3 plus owner's words 'Build transseries', relayed by the coordinator)
+Start the Lean transseries library: Hahn series with exponential monomials, ring-first.
+
+## 2026-12-22 — stage 2 built (branch claude/transseries-stage2-2026-12-22 @ 4467088c72)
+QOU/Observations/TransseriesDerivation.lean: grading derivations gradDeriv (χ : Γ →+ R) on HahnSeries, gradDeriv_comm; euler (h d/dh) and ddh (d/dh) on Trans with euler_mono, ddh_mono; transBridge : AlienBridge.BridgeSystem R (Trans V R) V (bridge equation holds with weight act ω), transBridge_alien_ne_zero. Generic CommRing, no sorry, standard axioms, T2 (no LinearMap). Strangler clean, KG PASS. Owner card posted before the PR; option to add log monomials (needed for the c2 term ½x² log x).
+
+## 2026-12-22 12:40Z stage 2 merged
+
+PR #17185 merged (TransseriesDerivation.lean: Écalle dotted/undotted alien derivations per Sauzin (139), bridge equation with σ in the coefficients).
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next, optional: add logarithm monomials, needed for the second-order term. If nobody needs them, close this item.

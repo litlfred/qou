@@ -2,13 +2,13 @@
 # qou-rpgi
 $schema: bean/1.0.0
 title: Maintain the subagent MEMORY.md files as work lands
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T10:24:44Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T18:34:25Z
 parent: qou-nu9d
 ---
 
@@ -200,3 +200,13 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+
+Four agent-memory files over 200 lines are split; sections moved verbatim to sibling files, no line lost. Goes in the second PR of this lane.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+PR #17409. Complete on merge.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+Done. PR #17409 merged (b8c4dc88b1d): every agent MEMORY.md is under 200 lines, no line lost.

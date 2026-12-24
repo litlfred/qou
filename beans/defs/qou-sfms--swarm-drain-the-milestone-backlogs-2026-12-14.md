@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T13:34:21Z
+updated_at: 2026-12-24T07:32:19Z
 parent: qou-swrm
 ---
 
@@ -304,3 +304,479 @@ Lean gaps (owner "fix all gap"): rpjz → PR #14909; fi1p parked on the bond-let
 ## 2026-12-18 — lane 3: hkmt step 1
 hkmt audited (ribbon TLMonObj already on main; gap = categorical S + modularity). PR #15442 (issue #15441): MathlibExt/RibbonTrace.lean, ribbon trace with cyclicity. Next: categorical S on JW simples.
 - 2026-12-18: lane 3 PR #15442 merged; PR #15456 (hkmt 2a) to steward.
+
+## 2026-12-20 11:35Z batch D log
+Lane: witness/producer/precision. PR #16082 (precision cap fix) with the steward. qou-agvb skipped (claimed by thread "Drain citation and exposition beans"). qou-w3dm claimed and re-measured; branch claude/w3dm-scorecard-witness-refresh-2026-12-20 refreshes 2 of 3 stale scorecard witnesses. Next: qou-qrsp, 9f1c, pz4m, sv7h, t0fc, h0v1.
+
+## 2026-12-20 12:10Z batch D log
+qou-qrsp completed (sweep re-run: 0 of 55 producers re-pad). qou-9f1c re-checked: #7589 closed; #8010, #9104 drained elsewhere. PR #16092 (w3dm) and #16082 with the steward. Next: pz4m (math card), sv7h, t0fc, h0v1.
+
+## 2026-12-20 12:40Z batch D log
+Lane pass done: pz4m narrowed to its Lean defect (owner card P in this thread); sv7h, t0fc, h0v1 re-checked and noted (sv7h blocker done, research left; t0fc needs its own content card; h0v1 has 9 stale open PRs). Next: the rest of the lane list.
+
+## 2026-12-20 14:00Z batch D log
+Completed gpwr (pre-fix GP witnesses reproduce exactly) and qou-4pdh (Q_MP is 236 bits on main). qou-09lg narrowed. qou-515v claimed, fixed at the AME generator, PR next.
+
+## 2026-12-20 14:40Z batch D log
+qou-515v PR #16107 to the steward. qou-26f2 batch 3 (ratchet 25 -> 23) on branch claude/26f2-tautological-batch-2026-12-20. qou-2whe re-measured and narrowed.
+
+## 2026-12-20 12:45Z batch D log
+PR #16129 (raw-float64 red on main) and PR #16141 (pz4m Lean, owner card P option A) with the steward.
+
+## 2026-12-20 12:40Z batch D log
+Merged: #16082, #16092, #16107, #16112. qou-515v completed. Open with steward: #16129, #16141.
+
+## 2026-12-20 13:00Z batch D log
+Merged #16129 and #16141. qou-pz4m completed.
+
+- 2026-12-20: PR #16166 (qou-hytc, molecular-trefoil-scan exact tolerances) was handed to the steward at head ccf54917.
+- 2026-12-20: PRs #16172 and #16174 (qou-hytc) handed to the steward.
+- 2026-12-20: PR #16186 (qou-cdvx resolver fix, PRODUCER_NOT_FOUND 21 to 2) and PR #16202 (magic-numbers exact region, owner ask) handed to the steward. Owner card on the next magic-numbers step is posted.
+- 2026-12-20: PR #16234 (owner card, magic-numbers write-up) handed to the steward; PR #16202 updated with cut-off sensitivity.
+- 2026-12-20: PR #16314 (frso round 2) handed to the steward.
+
+- 2026-12-20 16:30Z: PR #16314 merged (spin-orbit source hunt round 2; q-oscillator orbit-orbit excluded for every C; open gap written up).
+
+- 2026-12-20 17:16Z: PR #16347 merged (4 convention-C self-stale witnesses re-run under D) and PR #16349 merged (b4 classical-half probe reads the convention-D trace). Work item qou-w3dm.
+
+- 2026-12-20 17:42Z: PR #16367 merged (Wenzl LR tr_M witness and its 1ppb cross-check re-run with the LR binary). Work item qou-w3dm.
+
+- 2026-12-20 18:15Z slice 04 (carriers thread): 63xn Milnor PR #16355 + draft #16450; 86jb KZ flatness note in #16355, monodromy not started.
+
+- 2026-12-20 18:12Z: PR #16386 merged (weight-value transport probe + Lean in convention D). 18:15Z: PR #16413 merged (probe-d attribution pins its historical value). Work item qou-w3dm.
+
+- 2026-12-20 18:52Z: PR #16461 merged (paper V_(2,1) character difference restated for the canonical alternating-core words, owner card "Restate for current word"). Work item qou-w3dm.
+- 2026-12-20: PR #16392 merged (#4404 c3 baseline in convention D, 3 deltalambda probes). Work item qou-w3dm.
+
+- 2026-12-20 20:36-21:35Z (stability lane, strangler splits, debt 5 -> 0 each): PR #16541 merged (KashaevRatioExpansion), #16563 merged (KummerDilogHalf), #16590 merged (LinkingCount), #16609 merged (WhiteheadChainVolume). In the queue: #16627 (WhiteheadMasterErrRate), #16650 (ConfinementPhaseStratificationReal), #16634 (preregistered q-beta re-test), #16654 and #16658 (self-stale refresh batches 1-2). Work items qou-w3dm and the strangler claims file.
+- 2026-12-20 21:56-22:17Z (stability lane): PR #16627 merged (WhiteheadMasterErrRate split, debt 5 -> 0), #16650 merged (ConfinementPhaseStratificationReal split, debt 5 -> 0), #16654 and #16658 merged (self-stale refresh batches 1-2, 100 witnesses with unchanged values). In the queue: #16634 (q-beta re-test, made exact at the steward's request), #16670 and #16680 (refresh batches 3-4). Work item qou-w3dm.
+- 2026-12-20 22:34-23:45Z (stability lane): PR #16634 merged (preregistered q-beta re-test, exact), #16670 and #16680 merged (refresh batches 3-4, 99 witnesses), #16711 merged (q-beta harnesses on the current braid word, stale Lean comments fixed; owner card "Move scripts, fix Lean comments"). Work item qou-w3dm.
+
+- 2026-12-22 09:25Z manager, round 4 (owner 09:15Z "Keep sibling queues filled"): open beans 2062. Untouched todo (since 12-19) 1,516, split into lanes in /mnt/project-files/milestone-drain-2026-12-22/ (BRIEF.md): A Lean 269 → knot-theory thread; B conjectures 386 → carriers thread; C exposition 223 → new thread requested; D stability/physics 638 → stability thread. Claim-before-work rule.
+
+## 2026-12-22 09:40Z — resurgence lane resumed
+Cards R1-R4 still unanswered (owner-gated). Ungated follow-up done: qou-fh47 re-status of docs/picard-lefschetz-plan.md, PR #17089 (issue #17086), handed to the steward.
+
+- 2026-12-22 lane A (thread "Build knot-theory Lean layer"): PR #17095 (qou-csgy) to steward; closed with evidence svnb, bwrt, yax5, vvcw, 7t1n, n226; progress notes on f1qs, dyij, hkmt.
+
+## 2026-12-22 resurgence lane — C1 x=q^-2
+qou-qbe9x completed: PR #17129 (issue #17128), head e3832c70e8, handed to the merge steward. Apparent for 0<q<1 (proof); not apparent at q in {11/10,3/2,2,3} (exact certificate). Next: qou-l4t2 scoping audit, then qou-tr5s and qou-28qh.
+
+## 2026-12-22T10:14Z thread "Drain the exposition backlog lane"
+
+Lane C progress (thread "Drain the exposition backlog lane"): 20 beans closed as settled on main with quoted evidence. Seven conjecture beans proved in Lean on branch claude/project-thread-1nclwx (qou-pbgp, 1byl, 3e6u, fps7, m3ui, vor4, 3ovr); vor4 and 3ovr were false as stated and are corrected. Owner card posted in the thread asking to open the PR. Re-check of the rest continues.
+- 2026-12-20 22:34-23:45Z (stability lane): PR #16634 merged (preregistered q-beta re-test, exact), #16670 and #16680 merged (refresh batches 3-4, 99 witnesses), #16711 merged (q-beta harnesses on the current braid word, stale Lean comments fixed; owner card "Move scripts, fix Lean comments"). Work item qou-w3dm.
+
+- 2026-12-22 09:25Z manager, round 4 (owner 09:15Z "Keep sibling queues filled"): open beans 2062. Untouched todo (since 12-19) 1,516, split into lanes in /mnt/project-files/milestone-drain-2026-12-22/ (BRIEF.md): A Lean 269 → knot-theory thread; B conjectures 386 → carriers thread; C exposition 223 → new thread requested; D stability/physics 638 → stability thread. Claim-before-work rule.
+
+## 2026-12-22 — lane D1 progress (thread "Derive the binding slope across the α step"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+- Closed with evidence: completed qou-6t49, qou-2srd (all children done), qou-k6is, qou-ccst, qou-gl32, qou-qs5m, qou-nq50; scrapped as superseded by the 2026-12-18 three-volume ruling: qou-vwu9, qou-akee, qou-ywsk, qou-dlet, qou-65xt.
+- In progress: qou-nq51, qou-nq54 (complete when PR #17162 merges; owner tapped "Merge PR 17162").
+- Remaining D1 items are research or derivation; next step is an owner card on which cluster to probe first.
+
+## 2026-12-22 drain lane D3 (part 2) progress
+
+All 209 items in D3-10v9-part2.tsv swept on main 11ee557d6c2. 8 closed with quoted evidence (qou-0w42, qou-g7f6, qou-nmpr, qou-2pnv, qou-04ub, qou-l2ob and two earlier). 1 precision fix prepared (qou-hgm6, mpmath patch in /mnt/project-files/drain-d3-2026-12-22/). 3 released with notes. 7 are claimed by other threads and were skipped. Three content items (parameter-locality block, idt1 supersede, qou-na7x Lean port) are on one owner card in thread "Prove the 3D binding network conjectures". The rest are open research items, last touched within the past week, with nothing to close mechanically.
+
+## 2026-12-22 resurgence lane — afternoon
+#17089 merged (qou-fh47 completed). #17106 renumbered to DR-1166..1169 (head 951c3b2f71). #17129 (25169ce2fb) and #17137 (110307a9f9) queued with the steward. qou-l4t2 scoping audit done; owner card for the next step. qou-tr5s stage 2 built, owner card before PR.
+
+## 2026-12-22T11:30Z thread "Prove Bragg spacing for crystals" (FCC slice)
+
+Six beans claimed. qou-lz3i: (111) layer specialisation in PR #17174, handed to the merge steward; stays in progress until merge. qou-nkm8, qou-x5zq, qou-jzsq: re-measured, still active Conditional scorecard rows with no proof route from the axioms; released to todo with notes. qou-fcct: Dec 13 range-inversion result recorded (a* = 0.4919, no menu hit); released. qou-fbqu: still blocked on stiffness; released. Also PR #16830 (prop:fcc-bragg-reflection) owner-approved for merge.
+
+## 2026-12-22T11:05Z thread "Drain the exposition backlog lane"
+
+Lane C progress: 28 beans closed so far. PR #17149 (seven conjectures proved) passes all gates at fff922e50f and waits for the owner's merge card. A second card asks to open a PR for qou-ga2n and qou-sq0y. Most of what is left is open conjectures, epics and owner questions.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1 (older half of the open conjectures). Lean proved, waiting on one owner card: qou-p6tm, qou-hr80, qou-asp7, qou-ikc9, qou-rgmv, qou-lpl9 (branch `claude/project-thread-b1d7sm`, commit 444b8e376a). Closed with evidence from main: qou-1v16, qou-gcwm, qou-4hbq. Released: qou-1t4i (needs litlfred/qou-private). Nothing merged by this lane yet.
+
+## 2026-12-22 A2-lean-part2 (Bragg/FCC thread)
+
+- qou-v62n + qou-93to: lem:generator-choice proved in Lean (`UGB.UnitalGroebner.GeneratorChoice.generator_choice`), PR #17213, owner card OK, with the steward.
+- qou-lz3i follow-on: corner balance for every rotation system, PR #17189, owner card OK, with the steward.
+- Triaged the rest: Leitner Ch. 6 (l625/l629/l631-633), formal-groups, Seifert genus (t0no), RSK (bjov), Milnor, Rosso-Jones, Markov/Alexander are multi-week (no Mathlib base). qou-bk8c (Buchberger converse) needs a modelling call: Def. 5.3 constructibility uses LT(u.LT(g).v), which can differ from LT(u.g.v) without a no-quasi-zeros hypothesis.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: PR #17226 opened (owner tap 11:28Z, DR-1171), going to the merge steward. Also closed on evidence from main: qou-cqup, qou-ylma, qou-a0li.
+
+
+- 2026-12-22 drum thread: qou-yapk closed (already landed in PR #17110); qou-jhfp note added (21 matrix-form importers left as is).
+
+
+- 2026-12-22 drum thread: qou-085a looked at and released (research-level; already a named premise). qou-u8sr not started: block conj:fibre-rank-naturality says the condition cannot come from the braided structure alone and needs the framework's fibre functor (open issue #12554), so it is research, not a Lean gap.
+
+
+- 2026-12-22 drum thread: qou-uffu closed (already done: fullTwist_eq_smul plus the RibbonTwistRemainder lean.ref; provedIn now ram1997/qou-jyax). qou-ai99 and qou-1eiy handed back. What remains of ai99 is the general-n braid action on V^{⊗n} beside MathlibExt/QuasitriangularYangBaxter.lean, and 1eiy's lean.ref is QOU.MassTheory; both are folders this thread is excluded from.
+
+## 2026-12-22 — lane D2-10v9-part1 progress (claude/project-thread-y44opg; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+Lane file: `milestone-drain-2026-12-22/D2-10v9-part1.tsv` (184 beans). Triage: `D2-triage/triage.md`.
+- Re-checked one by one, beans 1–91 (through `qou-fi1p`): **completed with evidence** qou-jgg0, qou-wkgp, qou-o0pa, qou-d5e8, qou-xy5f (gm4q was already done); **released, blocked on qou-cds1**: avt3, dtd3, dbau, avra, 4kgh; **released as open research** with a dated note: the rest.
+- Owner card 2026-12-22 ("Fix the three defects, keep rest"): **PR #17223** (issue #17222) fixes qou-b7vr (vhat bar image), qou-tfj0 (three-path loader + stale literals) and the red assertion left after qou-xy5f. With the merge steward.
+- Beans 92–184: screened through the triage for chores. Only **qou-4c5a** was one, and it was already done on main (closed with evidence; issue #11247 can be closed). The other 92 are derivations, re-scopes or probes that need an owner pick, or are blocked on qou-cds1 (qmnb, fgte); not claimed, left `todo` under the owner's "keep rest".
+- Lane has no chores left.
+Checked against qou `main` at `6395eb2455`.
+
+## 2026-12-22 lane D (then D4) progress — thread "Drain the stability backlog chores"
+
+Closed with evidence: gm4q, qou-o922, qou-nro6, qou-fjpw. Merged: #17205 (qou-vfy1 disagreements 2 → 0, ACCURACY AME row). With merge steward: #17156 (q0 stamps, qou-3f7a), #17166 (hollowness audit, qou-lpio), #17187 (three stale probes, qou-ncyx/g94g/36i2; owner card "Fix all three"). Filed: qou-c69j, qou-8089. qou-lpc1 handed to the steward cache lane.
+
+
+- 2026-12-22 drum thread: claimed qou-jyax (Ram Thm 3.23 proof drafted; owner card posted).
+
+
+
+2026-12-22 12:20Z heartbeat (round 4): 2,035 open (2,062 at 09:25Z; 92 filed at 12:10Z on the owner's 'File all of them'). Every open bean is under a milestone. Lane todo counts: A1 108, A2 99, B1 176, B2 185, C 173, D1 126, D2 175, D3 223, D4 66, E 83, G 16. D2 and D3 were refilled with chores and probes; the drum thread took qou-jyax. Closed as landed with main evidence: su6h, apwi (by me); yapk, jhfp, uffu, n0x8 (by siblings). Repaired 10 beans whose updated_at held Lean text.
+
+- 2026-12-22 ~12:30Z (D1 lane): completed qou-nq51, nq54 (PR #17162 merged), 0h5b (PR #16830), 47mt (PR #14093), 1lob (PR #14258; issue #14250 closed), vk9a (PR #12131; issue #12125 closed). PR #17235 (basis-free photon Cartan split, qou-ug27) is ready with a merge card. qou-yidh: gr H3 is quadratic over Z[h] (probe in #17172). qou-2djn released (no unfitted candidate). Triage notes on g6hv, 5fmu, x3zm, wrkp. Next: diatomic leads.
+
+
+- 2026-12-22 drum thread: qou-jyax done (PR #17274, owner-approved).
+
+
+- 2026-12-22 drum thread: claimed qou-hjsc.
+
+
+- 2026-12-22 drum thread: qou-hjsc proved (card posted); qou-gru6 already closed; qou-puex steps 1–2 done (card posted).
+
+## 2026-12-22T13:34Z thread "Drain the exposition backlog lane"
+
+2026-12-22 13:34Z exposition lane C: PR 17149 merged, 7 beans closed; afvf, k5jb, q40u closed on evidence. 38 of 223 closed. PR 17282 open, waiting for the owner's merge card. Rest: conjectures, epics, Lean KG backfill (11963 modules need a block, was 4132 on 2026-11-28), and a voice re-drain of about 370 hits that needs an owner card.
+- 2026-12-22: lane A: #17203 merged (r765, Markov trace over any ring, owner card); closed mhx0, lncp, t2ot with evidence.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: PR #17226 merged 13:37Z. Completed qou-p6tm, qou-asp7, qou-ikc9, qou-rgmv, qou-lpl9, qou-adgd, qou-jplv; qou-hr80 released (content block needs the owner).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: screened qou-r111, 524t, 085a, t28w, p494, y7o7, hrom, a6vt, cons, yl86, 1n7g, yi7h. qou-r111 and qou-cons are proved on `claude/project-thread-b1d7sm` and wait for the owner's card; hrom item (1) was already on main; the others stay open mathematics.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: completed qou-q95i, qou-j3dk (issue #14218 closed) and qou-7795 (issue #13921 closed), all already settled on main. qou-7o3f is in draft PR #17282 (another thread).
+
+- 2026-12-22 lane R5-N1 (quantum groups): qou-ai99, qou-rzug, qou-6jw4 were already closed as duplicates. Claimed qou-saiv, qou-07pq, qou-t3cm. qou-86jb stays with "Make the conjecture carriers honest statements".
+
+## 2026-12-22 15:45Z — round 5, lane cited-blocks-not-checked ("Reconcile the compute and accuracy backlog")
+Measured on main 0145027731. Of the 21 blocks with provedIn, a lean.ref and validation not_checked:
+- leanok (2): prop:jonquiere-cyclotomic-tate-rationality, prop:y-lambda-recipe-from-partition. lean-direct exit 0, axioms propext/Classical.choice/Quot.sound. Chore PR #17330, handed to the steward.
+- Partial lean.ref, open bean already covers it (14): alexander (1js9), feynman-eigenbasis (4r7w/gmi3/qy9v), knot-eigenbasis-complete (vaxh), markov (37dd), descartes (bqt0), bn-mtc-action (d6of), rj-canonical-inner-product (rxun), universal-braid-branching (urho), jucys-murphy (x1ex), lr-tensor (dk0e), macdonald-hook-telescope (vs34), nucleon-borromean (xx66), schur-weyl-mass (m9sh/p48p), skew-poisson (n7c8).
+- Partial, and the owner already accepted the citation for the rest (2): degree-one-braid (xes2 scrapped, owner card 2026-12-15 "Scrap 5 cited, keep 8 gaps"), thurston-volume-additivity (730x closed as out of reach, PR #17002).
+- Partial, no bean: filed qou-g7f9 (Borel rank), qou-8e6n (Weil bound), qou-ib8r (HH^k vanishing for separable algebras). These are math; they go on an owner card.
+
+## 2026-12-22, lane R5-N7 ("Prove cited information and knot results in Lean")
+
+Claimed qou-oudp, qou-t3wz and qou-t3cf. qou-xa8x was already closed as a duplicate of qou-12h1.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+B1 lane: PR #17306 open with the merge steward. qou-e1uf proved and qou-zx5l disproved in Lean, both waiting on one owner card.
+
+## 2026-12-22 16:00Z — D4 / R5 progress (thread "Drain the stability backlog chores")
+Closed with evidence: qou-wv8g (all 12 salvage modules on main), qou-ng5n (17 retired-pin live hits all legitimate), qou-vexw (938/0 content-sibling sweep supersedes the 382 list). PRs to the steward: #17343 (decision log back-fill, 620 rulings, qou-ijse), #17347 (references library re-sync, 423 entries, qou-4ads). Since this morning: #17156, #17166, #17187, #17205 merged.
+
+
+## 2026-12-22 16:05Z stale-claim sweep (lattice-stiffness thread)
+287 in-progress beans quiet >48 h, outside the round-5 lane files and not named by any open PR, reset to todo with a note (owner rule 2026-11-29). Held: 20 in lane files, 19 named by open PRs, handoff/swarm/sprint beans and prn1. Freed ids by area: /mnt/project-files/milestone-drain-2026-12-22/round5/freed-2026-12-22-stale-claims.tsv
+
+## 2026-12-22T15:58:54Z, lane 3 of 3 (R5-N2)
+
+qou-tx5g, qou-n0wz, qou-vfmg and qou-dm62 are proved in Lean on a local branch; one owner card is posted. PR #17325 waits for its merge card. Filed qou-1tp7 (chi-minus-six chain, steps 4 and 5).
+
+R5-N4 (thread "Clear the stabilization platform chores"): PR #17375 ready at 6cd7e8e39278, covers qou-8089, qou-5788, qou-ip2a, qou-xx46, qou-orb6. qou-bb0i and qou-mt4n closed with evidence.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+B1 lane: qou-xzlt, qou-epy2 and qou-nalu completed (Whitehead link volume limit is proved on main, rebuilt from source). PR #17306 updated to main b8421f26e5.
+
+2026-12-22, thread "Prove cited descent and Bring results in Lean": k6ch, hd2t, vyjx cores proved, bqt0 algebraic core proved (curve facts stay cited), iext waits on branch lane2-markov-weights. Branch claude/project-thread-o8iu95 at 84619ba9cb; owner card posted for opening the PR. Lane has no further claimed items.
+
+- 2026-12-22 lane R5-N1: saiv proved, 07pq proved for sl2, t3cm flatness proved for all n (branch claude/project-thread-ulzdgk, ab3fb1d80, issue #17388). PR and the leanok correction wait on two owner cards.
+
+
+2026-12-22 16:12Z heartbeat (round 5, owner 15:07Z 'keep all queues filled ... 100% complete'): 1,910 open; stabilization tree 150 (157 at 15:15Z); open cited-result Lean beans 62 (67). The stale-claim sweep released 287 beans into 7 new lanes (F1–F6b). The account is at its concurrent-session limit, so the sibling count is maxed. Witness sweep (qou-5glq, 882 stale) sharded across 4 threads. Cross-repo migration brief written, waiting on the owner to attach cat-harness, tools, core and sci. Map: /mnt/project-files/milestone-drain-2026-12-22/round5/README.md. Only non-claude ready PR: #15963, handed to the steward.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1 (open conjectures, older half): qou-r111, qou-cons (PR #17306 merged) and qou-rc4t completed. qou-1gpn proved at finite rank, awaiting an owner card. Open card out for the replaced positivity conjecture and the Markov-trace CLT.
+
+- 2026-12-22 lane R5-N1: universal R-matrix of U_q(sl2) proved (e128f23f2), on the drain thread's request. Next: weight multiplicities in rank 2 and up (qou-07pq), then the Casimir monodromy (qou-t3cm).
+
+2026-12-22 (thread "Prove cited descent and Bring results in Lean"): qou-nfn4 proved on a branch, owner card pending; new content bean qou-tj1x.
+
+2026-12-22T16:45Z lane R5-N4 (thread "Clear the stabilization platform chores"): PR #17375 (8089, 5788, ip2a, xx46, orb6) waits in train 380. Second batch (vstf, c69j, rpgi, w3dm) committed locally, checks running. Own-script-stale witness re-run: 201 of 518 producers, shared with bean qou-5glq by agreement.
+
+## 2026-12-22T16:46:09Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Lane F5 (36 items): 7 closed as already on main. Five Lean results are on branch claude/project-thread-khtbm3 (81793316f7), waiting on an owner card to open one PR: gauge self-coupling values (cr2v, v1me, 5e3y), tangent-number top window (qc3e, conjecture C1), lepton words in S3 (xs4g), figure-eight Stokes integrality and determinant (s5qs), all-nuclei bond shadow (qqm4). Strangler diff clean on 14 ratchets, KG check PASS. p9vd is covered by PR 16421. The other items were read, not worked: they are open conjectures or named choices with no proof route recorded.
+
+2026-12-22 (thread "Complete the universe chapter, blocks A–M"): 19 of the 20 assigned items closed as already on main; ten agreement reviews in PR #17402, handed to the merge steward; two jet results on an owner card. Next: self-serve pool.
+
+## 2026-12-22T16:52Z thread "Drain the exposition backlog lane"
+
+Lane C (exposition): 40 of 223 closed (ga2n, sq0y with PR 17282). PR 17376 (page of Lean files without a block) merged. 24 rewording PRs, 17350 to 17373, wait on an owner merge card.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-gkco completed. qou-icx5 and qou-03lh proved (every regime of the dilogarithm limit). Two owner cards open in the lane thread.
+
+## 2026-12-22 — R5-N1, thread "Prove cited quantum-group results in Lean"
+qou-07pq: weight multiplicities, simplicity and uniqueness for sl(n+1) proved locally (bundle in /mnt/project-files/quantum-group-lane/). Two owner cards open: the pull request, and the validation flag of prop:quantum-weight-multiplicities.
+
+## 2026-12-22 — R5-F4, thread "Complete the surreals appendix results"
+28 of 29 surreals-appendix result-completeness items closed on main evidence (0 findings, all linked Lean compiles, standard axioms only). qou-x40x stays open with new qou-dl5p: the 4_1 Habiro-tail action pi^2/5 is proved with no hypotheses on branch claude/project-thread-dj3ne9, and two wrong numbers in its remarks are corrected; both wait for an owner card. qou-si8d, qou-sdbm, qou-d61q (conjectures) and qou-g7f9 (Lean of a cited result) stay open.
+
+2026-12-22: lane R5-F3 (mass-theory i-p), thread "Complete the mass theory results, I-P": all 31 beans checked and closed, epic qou-hitc closed; took qou-1p1l (owner card open).
+
+
+
+2026-12-22 17:12Z heartbeat: 1,773 open (1,910 at 16:12Z, down 137 in an hour). Stabilization tree 154; open cited-result Lean beans 65. The other swarm still has only #15963 ready, already with the steward. My thread-message budget is spent until 09:18Z tomorrow, so lanes self-serve from round5/SELF-SERVE-POOL.txt (94 todo), and the coordinator points idle threads there. Lane R5-F3 (hitc) is finished; R5-F1 rows 21-40 are done.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-kifs and qou-ic22 completed with evidence. Next candidate: qou-wv2b (surface relation on the Bring map for any group).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-wv2b and qou-4k93 completed with evidence (already proved on main).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Correction: qou-4k93 is reopened (content block missing). qou-wv2b stays completed.
+
+## 2026-12-22 lane R5-N7 log (thread "Prove cited information and knot results in Lean")
+
+- qou-xa8x, qou-oudp, qou-t3wz, qou-t3cf: all four proved in Lean on `claude/project-thread-g0novz`, head f4257de585. One owner card covers opening and merging the pull request; it is open.
+- Gates at f4257de585: kg-update-check PASS, strangler-ratchet-diff clean (14 ratchets), paper-preflight pass.
+- Build note: `scripts/build-missing-mathlib-oleans.sh` omits Mathlib's `maxSynthPendingDepth=3` and fails on some CStarAlgebra files. The branch needs Mathlib oleans under `Analysis/CStarAlgebra/ContinuousFunctionalCalculus`, `Analysis/CStarAlgebra/ContinuousLinearMap` and `LinearAlgebra/Eigenspace/Minpoly`, built with `-DmaxSynthPendingDepth=3 -DautoImplicit=false`.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-rlkw, qou-dizz, qou-r1si, qou-58rx completed with evidence.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-j1ld released with a size estimate; qou-lx8f left to its owner decision.
+
+## 2026-12-22T17:28Z thread "Drain the exposition backlog lane"
+
+## 2026-12-22 merge-queue warning on main
+PR 17305 (warn on new Lean names, ids and first person; rulings DR-1176 and DR-1177) is merged. Issue 17303 stays open for the 24 rewording PRs 17350-17373 and the em-coupling-projection leftover.
+
+## 2026-12-22 — R5-N1: PR #17416 opened
+Handed to the merge steward at `40db9f875`. The follow-up set for qou-07pq is local (bundle); qou-t3cm (monodromy) is next.
+
+2026-12-22, descent/Bring thread: draft PR #17438 opened (owner card). qou-6w0j Lean and wording ready, card out. Pool checked again: w8es, khmu, gu23, q4yr, tmeq need an owner choice, open research, or another PR first; left todo.
+
+## 2026-12-22 — R5-N1: qou-t3cm, monodromy of the Casimir connection built in Lean (local)
+Numerical and formal representation of B_n; the gap to Toledano Laredo Theorem 7.1 is named on qou-t3cm.
+
+## 2026-12-22T17:55:12Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Draft PR #17456 opened (issue #17455) with the five approved results. Local commits after 81793316f7 (rat8, wka6, s5qs index) are held off the PR until their own card is answered; patches in /mnt/project-files/milestone-drain-2026-12-22/f5-lean/patches/.
+
+## 2026-12-22T18:04:15Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22T18:03Z). Merging waits on its own card.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-tmmt completed. Three owner-approved PRs in turn: #17444 open; dilogarithm theorem and the unitarity counterexample prepared.
+
+## 2026-12-22 — R5-N1: monodromy comparison (Toledano Laredo Cor. 3.6) proved, weight-multiplicity block marked as cited (local)
+- 2026-12-22 18:1xZ, lane R5-N7: PR 17454 (four cited results) opened on the owner's card and handed to the steward. Search for results marked leanok whose Lean assumes something unsatisfiable: a script read the signatures of 352 of 402 leanok blocks (the other 50, four of them results, did not resolve in the script) and I read the class, structure and universal hypotheses it listed. No further contradictory hypothesis found. One mismatch found: prop:skein-generation, now proved (qou-r2uk).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-fl77 proved in Lean, waiting for an owner card; PR #17444 with the steward, two approved PRs queued behind it.
+
+## 2026-12-22 — R5-N1: quantum dual pair for 2 x 2 (commuting actions, equal quasi-R-matrices) proved (local)
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+PRs #17375 and #17409 merged; #17535 (batch 3: s12u, 7aum, zymu, h0v1, w3dm, c3 scope) is with the steward at f34646c47bd, all merge checks pass. Next: close drafts #13401, #13422-#13426 after it merges, then the remaining chores.
+
+
+
+2026-12-22 19:12Z heartbeat: 1,734 open; stabilization tree 143; open cited-result Lean beans 45 (67 at 15:15Z). The other swarm (antigravity/ branches) has 8 new ready PRs: 17558, 17557, 17556, 17544, 17543, 17541, 17538, 17528. Several work qou-sdx8 slices, which overlaps the compute thread's sdx8 slice. Flagged for the steward via my thread, since my thread-message budget is spent until 09:18Z.
+
+## 2026-12-22 — R5-N1: quantum Weyl element = R-matrix for 2 x 2 (Toledano Laredo, Thm 6.5, two rows) proved (local)
+
+2026-12-22 19:20Z, thread "Prove cited information and knot results in Lean": on branch claude/project-thread-g0novz (head 57ce757402), waiting for owner cards: twelve Lean links (qou-lnk7), Klein's icosahedral quotient (qou-kle5), Khesin's Theorem 2.2 (qou-hgi3), DeTurck and Gluck's Theorem 7 on R^3 (qou-dtg7). Next: qou-76q6, every knot unknots by crossing changes.
+
+## 2026-12-22 — R5-N1: coproduct of the quantum Weyl element (Lusztig 5.3.4) proved over commutative rings (local)
+
+## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is unchanged from the previous note.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+qou-s8gi (6_1 recursion) and qou-fl77 (Tait edge weight) both proved; one owner card for both, issue #17575. PR 17444 re-merged with main at d91241fc3b.
+
+## 2026-12-22T19:52Z thread "Drain the exposition backlog lane"
+
+2026-12-22 19:37Z: all 24 rewording PRs (#17350 to #17373) and #15963 are merged. Main now has 1 L1 "Lean" group left from before (`mass-theory/em-coupling-projection.md`, needs its own owner answer) and about 15 files that name Lean and arrived with other PRs merged today, among them `mass-theory/jet-prefix-gb-filtration`, `mass-theory/conj-atom-braid-exterior-algebra`, `observations/mirror-conjugation-unit-circle-proof`, `stochastic-mechanics/graded-baer-star-Hq` and `reverse-limit-q-to-infinity`. List them with `bun run folio/pipeline/voice-leak-audit.ts`.
+
+2026-12-22 19:55Z: the 15 files (em-coupling-projection included) are reworded on branch `claude/voice-followup`, with four corrections of older statements from the agreement review. The owner card for opening and merging is posted. Minor items the reviewer left: `particles-defined/categorical-neutron-exists` ("Archimedean specialisation" paragraph describes nothing that follows), `mass-theory/em-coupling-projection` ("lives in $R$" is loose), `stochastic-mechanics/reverse-limit-q-to-infinity` ("Significance", "GB filtration level" and the q = 1 table cell), and the level-0 bound of the counting barrier against Lean's `PolyBounded`.
+
+
+
+2026-12-22 20:12Z heartbeat: 1,725 open; stabilization tree 142; cited-result Lean beans 46; 1 open bean without a milestone. The other swarm has 8 new ready PRs: 17582, 17579, 17576, 17574, 17573, 17568, 17567, 17566 (sdx8, sdx9 and 3f7a). 17557, 17543 and 17541 are still waiting; 17558, 17556, 17544, 17538 and 17528 have left the ready list.
+
+2026-12-22 20:35Z (lane R5-N7): PR #17613 with the merge steward (Klein, Khesin, DeTurck-Gluck on R^3, unknotting by crossing changes, residue theorem, twelve corrected Lean links). Proved since and waiting for one owner card: Hermite-Lindemann with pi and Baker for rational coefficients (qou-hlr1), Zagier's bound (qou-kzs1), the method of moments (qou-mfs1), the hexagon's even depth-one values (qou-hxg1).
+
+## 2026-12-22 — R5-N1: second batch is PR #17618; Toledano Laredo Theorem 6.5 proved for any number of columns (local)
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17444 merged. PR #17630 (dilogarithm theorem) with the merge steward. Approved and waiting for the branch: counterexample proposition + shell-conjecture fix; 6_1 recursion + Tait weight (#17575); pi^2/(4n) curve area, proved in Lean for every real n > 1 (#17606).
+
+2026-12-22: thread "Clear stalled milestone items, part 2": PRs 17495 and 17629 in the merge queue; third strangler batch and qou-9c5t kernels done on branches, one owner card open for both.
+
+
+
+2026-12-22 21:12Z heartbeat: 1,703 open; stabilization tree 142; cited-result Lean beans 36. The other swarm has 21 ready PRs: 10 new (17643, 17641, 17639, 17638, 17635, 17634, 17632, 17631, 17627, 17621, 17609) and the rest still waiting. Checks move to every 3 h until thread messaging resets at 09:18Z.
+
+## 2026-12-22 — R5-N1: quantum sl_(r+1) at every q not a root of unity: classification, weight multiplicities and tensor rule proved (qou-07pq, local, third batch). PR #17618 re-merged with main, head 488333659bde, with the steward.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+B1 lane: PRs 3-5 (issues #17633, #17575, #17606) are finished and wait for the single branch behind #17630; card posted asking for separate branches. qou-8wbk and the first step of qou-vlow proved (issue #17669, card posted).
+
+## 2026-12-22T21:43Z thread "Drain the exposition backlog lane"
+
+Stock "Archimedean specialisation" paragraph ("What follows sits on the archimedean side of ... wall"): 79 blocks carry it with no block-specific sentence; in 75 it is the last paragraph, so nothing follows, and in `particles-defined/categorical-neutron-exists` and `particles-defined/hadron` only a Scope note does. Owner card posted 2026-12-22 21:55Z (remove / replace with one exact line / leave). List and script: `/mnt/project-files/exposition-lane/arch.json`, `arch.py`, `arch2.py`. No edit before the answer.
+
+## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
+Batches 1 to 3 are merged. Next: the schemas/ declaration (qou-pjfi).
+
+## 2026-12-22T21:47Z thread "Drain the exposition backlog lane"
+
+PR #17585 merged 2026-12-22 21:44Z. On main at 286c7ee896 the voice audit finds 0 declaration names (L2), 1 "Lean" (L1, `mass-endomorphism/binding-period-involution-statistic-proof.md:8`) and 3 "we" (L3: `lifting-and-descent/categorical-jet-prolongation-proof.md:5`, `mass-endomorphism/rogers-dilogarithm-real-line-proof.md:11`, `appendix-mass-binding-algorithms/fivetwo-saddle-integral-proof.md:8`), all from other PRs merged today. They go into the next exposition PR; then issue #17303 can close. PR #17660 (small slips) is with the steward at fb145db1a9.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+B1 lane: qou-jv2n completed on evidence; qou-tgq7 and qou-gd5s proved in Lean, same card as qou-8wbk and qou-vlow (issue #17669). PR #17630 updated to head 15b92c4b79.
+
+## 2026-12-22 — R5-N1: complete reducibility for quantum sl_(r+1) at every q not a root of unity proved (qou-07pq, local, third batch). PR #17618 still open, mergeable.
+
+## 2026-12-22 — R5-N1: q-Casimir eigenvalue [j][j+1] on V_j proved, QuantumSu2Relations instantiated (qou-3exy, local, third batch).
+
+2026-12-22 22:30Z (thread "Clear stalled milestone items, part 1"): PRs 17502, 17625, 17637 and 17581 merged. Closed w5go, kz9i, xbyp, kp44, az9l, dglp, mtx9. Released with a merged slice and a list of what is left: 6f4w, ct0m, oc4v, 0yxl, sbgk, 9li9, zljf.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: PR #17630 merged; #17699, #17702, #17710 open and with the steward. qou-trns and qou-8v3k completed. qou-6pib and qou-x2ob (smooth) proved, card posted.
+
+## 2026-12-22T22:48Z thread "Drain the exposition backlog lane"
+
+Findings of the independent readers of 2026-12-22 (PRs #17660, #17697), older than those PRs and not fixed. Each is a content change that needs an owner card.
+
+- Five blocks (categorical-proton-exists, markov-trace-ratio-exact, qbeta-delta-tau-canonical-conditional-q2-minus-1-factor, kelvin-dispersion-derivation, binding-closure-conditional): corrected on branch `claude/five-corrections`, owner card posted 2026-12-22.
+- `n-equals-1-vacuous-magic.lean` (sibling) no longer elaborates: should read `IsAlgebraicallyPrime (tensorSpanAt q) 1`.
+- `hecke-markov-transition`: (ii) needs real q ≠ 0; (iii) should take x ∈ H_n; the opening conflicts with (ii).
+- `interface-knot-markov-z`: atomic braid in H_{3A} against a definition in H_{A+Z}; the vacuum trace must be invertible.
+- `commutative-chirality-vanishes-proof`: χ^sym also needs a non-zero limit.
+- `chirality-dual-space-derivation`: "All six" patterns against three.
+- `h3-markov-wenzl-weights`: "Scope note below" is missing; [2]_q must be invertible; c is undefined.
+- `surreal-squeeze`: "any positive standard real" is wrong; cites the wrong definition.
+- `figure-eight-branching-rule`: needs k ≥ 3. `knot-factor-borromean-composite`: h is undefined.
+- `pauli-factor-wedderburn`: "does not detect bosonic or fermionic content" does not follow.
+- `mobius-energy`: check the constant. `q-heat-kernel-peter-weyl`: the opening covers two-row partitions only. `trace-ratio-observable`: p = A−1 and nonvanishing are assumed.
+- Titles that overclaim: `binding-error-amplification`, `skein-finiteness-bound`, `prop-rigid-monoidal-structural-gap-invariance`. Lean header: `confinement-nf-partial-proof.lean`.
+- `mass-theory/reidemeister-mass-invariance` and others call the electron a trefoil; the ruling is σ₀σ₁σ₀, a Hopf link.
+- `fluid-dynamics/vortex-intensity-modes`, `observations/bec-vortex-data`: use a different q-deformed Kelvin dispersion from kelvin-dispersion-derivation. `q-ns-proof-strategy`: decay rate ν[k]²/L² against ν/2 there.
+- `mass-theory/markov-trace-ratio-exact.lean` (old sibling, not the lean.ref): docstring calls J the Jones polynomial and says the factor ignores the braid.
+- Stale links or notes: `mobius-energy-proof.ts`, `skein-crossing-asymmetry-prop-proof.ts`, `level-sufficiency.ts`, `skein-finiteness-bound.ts`, `trace-ratio-observable.ts`, `lusztig-canonical-basis-q-eq-1.md` line 23, `jones-markov-weights-unique` ("cited, not formalised" may be out of date).
+
+2026-12-22 23:15Z (thread "Clear stalled milestone items, part 1"): PRs 17570 and 17649 merged. Closed 4f8t, ty63. Slices merged and claims released: srvu, sdx5, 6irj.
+
+
+
+2026-12-23 00:12Z heartbeat: 1,640 open; stabilization tree 131; cited-result Lean beans 27; the beans CLI runs. The other swarm has 53 ready PRs, 32 of them new; the new ones were sent to the steward. Dry lanes take from temporary-results/ALLOCATION.md first.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17790 merged; Littlewood theorem approved, PR next; lattice Green function (#17815) and Hecke character formula (#17828) proved, card next.
+
+## 2026-12-23 - lane R5-N1
+PR 17838 merged. qou-07pq proved for every finite type, card posted. Claimed next: R-matrix of U_q(g) for every finite type (layer for Kohno-Drinfeld outside type A, qou-86jb).
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17840 merged. Two owner cards open: #17815 with #17828, and #17865 with #17866 and #17873. All five are proved and saved as patches in the project folder.
+
+## 2026-12-23T01:50Z thread "Drain the exposition backlog lane"
+
+PR 17774 (five corrections, #17773) merged on 23 December 2026.
+
+## 2026-12-23 (01:55Z) - lane R5-N1
+R-matrix of U_q(g) for every finite type PROVED (standard axioms, no admit); on one owner card with qou-07pq, branch claude/project-thread-ulzdgk f357984bc69.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+2026-12-23 (lane: open conjectures). Three more cited classes are now proved in Lean, saved on local branches and offered to the owner on one card with Haberland (#17888): Koblitz–Ogus criterion (#17914, class DeligneKoblitzOgus removed); Gauss-sum criterion (#17932): the class StickelbergerTateType was FALSE (F_16, N = 5, m = [1/5] − 3[2/5]) and is replaced by a proved criterion over integral domains; Gross–Koblitz formula (#17959, class GrossKoblitz removed, MoritaGamma.gaussSum_eq in QOU/Transcendental/MathlibExt/GrossKoblitz/). Patch: /mnt/project-files/open-conjectures-lane/koblitz-ogus-stickelberger-grosskoblitz.patch. Standard axioms only.
+
+## 2026-12-23 - lane R5-N1
+Drinfeld-Kohno PROVED for every finite-dimensional sl_2-module (qou-86jb), standard axioms; one owner card with qou-07pq and the R-matrix. Next: qou-t3cm, the KZ side for symmetric powers of C^k, every k.
+
+
+2026-12-23 04:12Z heartbeat: 1,630 open; stabilization tree 134; cited-result Lean beans 20. The other swarm has 92 ready PRs, 39 new; none of the 53 listed earlier has merged. Sent to the steward with the saturation-meta-merge suggestion.
+
+
+
+2026-12-23 06:12Z heartbeat: 1,639 open; stabilization tree 130; cited-result Lean beans 20, all but about five claimed. The other swarm has 53 ready PRs, down from 92; 6 new ones were sent to the steward. Checks now run every 3 h.
+
+## 2026-12-23 — R5-N4 progress
+qou-a3l1 closed (PR #17990). 13 conflicting Antigravity PRs merged with main locally, checks pass, waiting for permission to push; #17641 on hold (old neutron mass).
+
+2026-12-23 07:52Z, R5-N4: 15 more skill overlays done (26 in all, #18104). PR #18096 is in the steward's train 411. Found on the way: validate-references-human-review.ts cannot run in qou because nothing loads qou's reference registry into it.
+
+
+
+2026-12-23 09:25Z heartbeat: 1,622 open; stabilization tree 130; cited-result Lean beans 20. The other swarm has 16 ready PRs, down from 53; 15 new ones sent to the steward. litlfred's CommRing rule (07:17Z) was sent to 13 lanes.
+
+## 2026-12-23 — quantum-group lane: PR #18094 re-merged with main
+
+Head 54f7447887f, checks pass, with the merge steward (qou-86jb, qou-07pq close after it lands). qou-t3cm: proof complete and checked on a local branch, waits for that merge and then the owner's card.
+
+2026-12-23 (10:55Z), lane R5-N1: qou-et5f is proved on the branch (`KZHolonomy.colour_tube_monodromy`, `colour_tube_monodromy_formal`); PR 18094 (qou-07pq, qou-86jb) is with the merge steward. Next: one owner card for qou-t3cm and qou-et5f once the branch is free.
+
+2026-12-23 12:02Z (thread "Clear the stabilization platform chores"): #18216 and folio-assistant#3244 merged, beans tzej and 4rhu closed. #18277 (knot tables, skill overlays, check tools, smaller previews; issue #18276) is in the merge queue. cat-harness-tools#2724 (packed preview record) merged by owner tap 11:57Z. Next in qou: package updates (#18209), then the re-pin to 23e44dfc3 with the second set of preview rules. ghum stays open: 115 TS2353 left.
+
+
+
+2026-12-23 12:22Z heartbeat: 1,610 open; stabilization tree 122; cited-result Lean beans 19. The other swarm has 24 ready PRs; 23 new ones sent to the steward.
+
+- 2026-12-23 14:1xZ (R5-N1, thread 'Prove cited quantum-group results in Lean'): qou-3fxj, qou-bdhw, qou-iphk, qou-t3cm, qou-et5f proved in Lean over a commutative ring, card posted, PR waits for #18094. CLAIMED next: `eightfold-way/q-deformation-weight-lattice` (its sentence 'Rep U_q(g) is tensor-equivalent to Rep g' is false for q not a root of unity: no symmetric braiding exists; correction and proof in progress) and the cited (I3, Y) weight paragraph of `braids-and-knots/a2-from-three-strands`.
+
+- 2026-12-23 13:55Z (R5-N1): PR #18094 merged; qou-07pq and qou-86jb closed. New: `QuantumWeight.quantum_modules_no_symmetry` (Rep U_q(g) has no symmetry, every finite type, any nontrivial commutative ring with the q-integers units; the opposite sentence in rem:q-deformation-weight-lattice is corrected) and `QOU.Eightfold.A2.a2_root_system` (triplet and octet weights). Layer: 5 files, about 1,100 lines. On one owner card with the earlier five results; local head 2ccc08b5abd, bundle in the project files.
+
+- 2026-12-23 (R5-N1): in PR #18374, head e67891a5d3, owner card tap 13:57Z (DR-2418); handed to the merge steward. 
+
+
+
+2026-12-23 15:22Z heartbeat: 1,602 open; stabilization tree 120; cited-result Lean beans 15. The other swarm has 28 ready PRs; 27 new ones sent to the steward. The new thread "Prove PBW and crystal results for rank two" holds SST 2.16 and 2.17.
+
+Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 and the re-pin after it are held by the merge queue under the owner's accuracy limit; no value changes in it.
+
+2026-12-23 17:43Z (thread "Clear the stabilization platform chores"): merged tools #2647, core #1020 to #1022, science #368 and #369; version update for qou handed to the merge steward as #18478. The 120 cited results without a Lean statement are ranked in round5/cited-120-ranked.tsv: 25 are used by the paper (one bean each, tag cited-result), 38 only by the companion papers, 57 by no block.
+
+
+
+2026-12-23 18:22Z heartbeat: 1,653 open; stabilization tree 173 (up from 116, because 59 cited-result beans were filed: the 34 stated without proof and the 25 used but unstated); 66 open beans tagged cited-result. The other swarm has 43 ready PRs; 15 new ones sent to the steward.
+
+
+
+2026-12-23 21:32Z heartbeat: 1,640 open; stabilization tree 166; 59 open cited-result beans, 15 of them todo, almost all with a lane. Free: q0qn (Taylor–Woodward 9.0.6). No new ready PRs from the other swarm (43 waiting).
+
+
+
+2026-12-24 00:32Z heartbeat: 1,628 open; stabilization tree 151 (166 at 21:32Z); 37 open cited-result beans (59 at 21:32Z). No new ready PRs from the other swarm; merging is paused until the owner answers the steward's card. Lanes report as they finish, so checks move to every 6 h.
+
+2026-12-24 (R5-N4): owner-decision list with dispatch table written (round5/owner-decisions.md). Stale items closed with evidence, the rest given a next step, unclaimed ones tagged needs-worker. 20 unused scripts binned (owner card, qou-qg1u). Two cards open: three SU(2) examples, three wording slips (qou-sz0i, qou-3saf).
+
+
+
+2026-12-24 06:35Z heartbeat: 1,620 open; stabilization tree 167 (151 at 00:32Z; the fs4r reread reopened items as needs-worker); 51 open cited-result beans. No new ready PRs from the other swarm. Refilled 7 idle threads with strangler-debt rows: 9wqx, dr17, tnz6, tpcm, tnz7, w4la, tnz3.
+
+2026-12-24 07:35Z platform chores: 18601 merged; 18778 open and with the steward; ah50 closed; next refkeys (18598), then SU(2) (18647).

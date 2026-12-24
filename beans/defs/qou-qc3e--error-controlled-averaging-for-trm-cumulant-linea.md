@@ -8,7 +8,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-12-03T14:00:00Z
+updated_at: 2026-12-22T19:40:29Z
 parent: qou-dk7p
 ---
 
@@ -81,3 +81,21 @@ Parent `qou-e1uf` -> `qou-dk7p`. The old parent `qou-e1uf` is a task; its parent
 
 ## 2026-12-03 — triage (dk7p dispatch)
 Last touched 2026-11-29, and no open PR cites it. Child qou-4r7y is advanced in PR #10949: the cumulant series sums to log τ_n(e^{tS_n}) for |t| < 1/(24eA), uniformly in n, and (1/n)·log → the slope series Σ c_r t^r/r!. Still open: (D) N_k = k·T_{2k−1}/2^{k−1} (discrete bijection / Entringer recursion), C2 (odd windows), and FMN Cor 30 as stated (cited). (D) was not attempted this session. Keep in-progress. Do not close: C1/C2 are open conjectures.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Claimed. Working on item (D): N_k = k·T_{2k−1}/2^{k−1} (tangent numbers), by a discrete chord-insertion recursion.
+
+## 2026-12-22T16:32:47Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+(D) is proved: crossChain_tangent, 2^(k-1) N_k = k T_(2k-1) for every k >= 1 (TangentNumberChordRecursion.lean, CrossingChainTangentNumbers.lean, commit a124211726), so conjecture C1 is a theorem (topWindow_tangent). Still open: C2 (odd windows) and FMN Corollary 30 as stated (cited; a proved replacement exists). The PR waits on an owner card.
+
+## 2026-12-22T16:47:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** conjecture C2 (odd windows), and FMN Corollary 30 as stated, which is cited.
+
+## 2026-12-22T17:55:12Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the results at 81793316f7 (owner tapped "Open one PR", 2026-12-22T17:51Z). Merging waits on its own card.
+
+## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is unchanged from the previous note.

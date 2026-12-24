@@ -2,11 +2,11 @@
 # qou-jocz
 $schema: bean/1.0.0
 title: Nucleon threshold and two-nucleon window in q (LRD aeon route)
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-28T21:54:18Z
-updated_at: 2026-12-20T11:00:00Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-v2om
 ---
 
@@ -27,3 +27,12 @@ Status todo → in-progress. PR #15012 (issue #15009), audit `docs/audits/2026-1
 - η: word-count and equilibrium ideal-gas routes both negative (rounds 3–4); η is a frozen asymmetry needing q(t).
 - Mirror test: nucleon/antinucleon, e±, 4₁ symmetric under the q-ILP; only the single crossing is asymmetric (= δ_CP).
 Still open from this bean: binding energy functional; A = 4 scan off the pin.
+
+## ⁴He q-scan, first point (2026-12-20)
+- Preregistered reading-3 test (every two-row χ_λ ≥ 0) FAILS at the pin q₀: χ_(11,1) = −1.482, χ_(8,4) = −2.979. Prediction refuted. Post hoc (not preregistered): Σ y_λ χ_λ = +0.01124 > 0 at q₀, the corpus's ⁴He mass form. Reading 3 is stricter than the corpus ⁴He formula. Details: /mnt/project-files/bao-lrd-2026-12-15/he4-scan/findings-he4-partial.md. Other q points still running.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** the binding-energy functional, the law q(t), a closed form for the pair edge q_D, and the rest of the helium-4 scan.

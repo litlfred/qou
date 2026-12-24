@@ -1,5 +1,6 @@
 ---
 # qou-ae2x
+$schema: bean/1.0.0
 title: 'Tranche 1 (Audit & Ratchet): Build vacuum-ring / quadratic-extension / QU-vs-QOU-vs-tau hypothesis classifier across QOU/ and monograph'
 status: completed
 type: task

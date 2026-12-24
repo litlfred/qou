@@ -2,13 +2,13 @@
 # qou-img9
 $schema: bean/1.0.0
 title: Six Iwahori-Hecke presentations coexist in the Lean tree
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T04:13:13Z
-updated_at: 2026-12-15T12:21:03Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-k4oq
 ---
 
@@ -300,3 +300,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 2026-12-15 thread "Build Hecke cell modules through Wenzl": step 1 extended on PR #14784 (head 3521a7736) with MurphyCellularGram.lean (Gram form symmetric and invariant, radical an H-submodule). Step 2 ring-first on PR #14809 (issue #14808): QuantumGLWeightsRing.lean, Jimbo action of C over any ring on Module.End, V = ⊕ V_μ, weight preservation, HW spaces H-stable; one declared matrix-use admit (2). dim HW = f^λ and HW ≅ S^λ already on main at field level.
 
 2026-12-15 thread "Build Hecke cell modules through Wenzl": #14784 merged. Step 2b on PR #14817 (issue #14816): MurphyCellularGramRef.lean, ⟨x_λ,x_λ⟩ = P_λ(q). Step 2c on PR #14825 (issue #14824, stacked on #14817): MurphyCellularSandwich.lean, x_λ a x_λ ≡ κ·x_λ mod H^{>λ}, Graham–Lehrer action rule, and any H-submodule of S^λ holding x with ⟨y,x⟩ a unit is S^λ (Mathas 2.9, ring-first). Next: S^λ ≅ seminormal Specht at generic q.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

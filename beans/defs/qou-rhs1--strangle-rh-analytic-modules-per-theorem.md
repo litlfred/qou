@@ -2,7 +2,7 @@
 # qou-rhs1
 $schema: bean/1.0.0
 title: 'STRANGLE: RH-thread analytic modules admitted over the per-theorem ratchet (Carlson, ζ growth, Hasse convergence, ...)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - rh
     - paper-qou
 created_at: 2026-12-04T22:35:00Z
-updated_at: 2026-12-11T15:30:00Z
+updated_at: 2026-12-22T17:22:39Z
 parent: qou-tnz0
 ---
 
@@ -57,3 +57,12 @@ Targets are all still on open PRs (none of #11465/#11498/#11505/#11515/#11566 me
 All 20 RH-thread PRs landed on main via merge train #11812 (2026-12-05). The two RH-thread debt branches (claude/rhs1-hasse-newton-core-1796429523, claude/rhs1-gamma-lattice-core-1796429523) are SUPERSEDED: main already carries the same moves and more (Core/NewtonDifference 947912edb0c; Core/GammaMonomial{Algebra,Reduction} 3618c7e6ca5, 3a8bc86c363, f946e312744; strangler hand-split 483a1670fc6). No PRs opened from them; branches kept, not to be merged.
 
 Current per-theorem debt on origin/main 82523a7fc5a: HasseConvergence 13 (was 26), CarlsonTheorem 16 (was 24), CarlsonReduction 0 (split, was 10), ZetaGrowth 7, ContinuationBoundary 6, PadicZetaKummer 6 (was 9), GammaMultiplication 11, SpectralLinearIndependence 5 (was 11), WeilPositivity 5 (was 9). Remaining work: the modules above.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claim
+Claimed by thread "Clear stalled milestone items, part 2". Re-measuring the per-theorem debt on current main first.
+
+## 2026-12-22 completed (session_01Qmmkt8g4fxNdSNvS5gDFek)
+Re-measured on main, 2026-12-22 (scripts/transcendental-per-theorem-audit.py): per-theorem debt is 0 in every named module and its chain (HasseConvergence, ContinuationBoundary, CarlsonTheorem, CarlsonReduction, ZetaGrowth, HasseFractionalDividedPower, PadicZetaKummer, ArchimedeanExpCut, ArchimedeanGammaCut, GammaMultiplication, GammaStandardRelations, GammaKnownCases, GammaGaussSpectralDual, KloostermanSelbergDual, SpectralLinearIndependence, JonesRootOfUnityWeights, HaberlandPairing, WeilPositivity, SondowBound). BraidSpectralConjectures is now in QOU/Core; FunctionalEquationOneStep is not on main under that name (the θ step is Zeta/ThetaInversion). No Zeta module is left in the ratchet baseline.

@@ -2,7 +2,7 @@
 # qou-7gei
 $schema: bean/1.0.0
 title: 'GAP: vanishing_step''s combinatorial input is a HYPOTHESIS, not a proved Young-diagram fact -- discharge it with the repo''s own eraseCorner'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -429,3 +429,13 @@ Unchanged. Items 1-5 are done on main. Item 6 (y = Markov-trace Wedderburn weigh
 ## 2026-12-19 correction (thread "Show Wenzl weights equal y_λ", PR #15917)
 
 The two-row closed form `[m−k+1]_q / [2]_q^{m+k}` at z_D was NOT new in PR #15917: it was already proved as `QOU.Mass.TwoRowBratteliWeights.twoRow_weight_eq_y` (balanced-bracket `y`, over a ring) and `QOU.BraidsAndKnots.jonesWeightD_eq_ocneanuWeight`. `ocneanuWeight_twoRow_eq_yw` only bridges it to `TemperleyLiebTower.yw`. Item 3's indexing half is done by that bridge; this note corrects the earlier note that called the closed form new. Bean stays todo (hpos3 is still a hypothesis).
+
+## 2026-12-22 claim
+Claimed by thread "Strengthen seven QOU-chapter Lean proofs" (owner: "Keep sibling queues filled"). Checking item 6 against main: OcneanuWeight/OcneanuWeightWenzl now give a derived y (ocneanuWeight) with a proved three-row vanishing; uer7 completed. Next: decide whether vanishing_all_levels_dom can be instantiated on ocneanuWeight.
+
+## 2026-12-22 item 6 found done on main (9676a20141); bean completed
+The Hecke layer the bean waited on has landed, so item 6 holds by existing theorems. No new code was written here.
+- `SeminormalRep.eq_wtrace_of_markov` and `markov_trace_unique_wenzl` (BraidKnotOctonion/MarkovTraceInstance.lean): every Markov trace family at z_D = q³/(q²+1) is the seminormal trace weighted by `ocneanuWeight`, over any field with q ≠ 0, q²+1 ≠ 0 and q² not a root of unity. Uniqueness is `HeckeCoset.markovTrace_unique`.
+- `ocneanuWeight_conventionD_eq_zero_of_three_rows` / `_eq_zero_iff` (OcneanuWeight, OcneanuWeightWenzl): the weight is zero exactly on diagrams with three or more rows.
+- `markovTrace_eq_two_row_sum` (QOU/StandardModel/MarkovIdentificationInstance.lean, over ℝ): the Markov trace is the weighted sum over the diagrams with at most two rows.
+So "Wenzl is a corollary, not a citation" is now true of a Lean term about the framework's own weights. The propagation chain (`vanishing_all_levels_dom`) is still an independent proof of the same vanishing for any y that satisfies its hypotheses; it is not needed for the identification.

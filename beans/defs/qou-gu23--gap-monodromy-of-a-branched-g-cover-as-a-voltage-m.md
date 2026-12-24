@@ -9,7 +9,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-12-14T12:00:00Z
+updated_at: 2026-12-23T10:00:00Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -52,7 +52,7 @@ Regular-map case done: S5RegularMapTorus.no_S5_regular_map_on_torus (sorry-free,
 
 ## 2026-12-19 — branched-cover step in Lean (thread "Prove the N26 Borromean rank step")
 
-Sorry-free, standard axioms, lean-direct exit 0, no warnings. Not yet in a PR: it waits for PR 15914 to merge, then lands as one new PR. Copies in `/mnt/project-files/handoff/qou-gu23/`.
+Sorry-free, standard axioms, lean-direct exit 0, no warnings. Not yet in a PR: it waits for PR 15914 to merge, then lands as one new PR. (The handoff copies were lost; rebuilt 2026-12-23, see the last section.)
 
 - `MathlibExt/CoveringMonodromy.lean`: monodromy action of π₁(X,x) on a covering fibre; transitive when E is path-connected; the stabiliser is the image of π₁(E,e).
 - `MathlibExt/FreeQuotientCovering.lean`: a free continuous action of a finite group on a T2 space has a covering orbit map (`isCoveringMap_quotient_of_free`).
@@ -63,7 +63,7 @@ Still open (bean stays open): the local branch model z ↦ z^k at singular orbit
 
 ## 2026-12-19 (afternoon): quotient is a Riemann surface; local monodromy
 
-All sorry-free with standard axioms, lean-direct exit 0. They are not in a PR yet: copies are in /mnt/project-files/handoff/qou-gu23/, and they go in one PR after #15914 merges.
+All sorry-free with standard axioms, lean-direct exit 0. They are not in a PR yet: the handoff copies were lost and these files never reached main; rebuilt 2026-12-23 under the names in the last section.
 - GermLocalModel.lean: added `exists_nhds_local_model_analytic` (F = Lⁿ analytic, F' ≠ 0 off 0).
 - QuotientChart.lean: `exists_centred_chart` now also exposes the chart formula.
 - QuotientRiemannSurface.lean:
@@ -81,4 +81,27 @@ Still open:
 
 ## 2026-12-19 late: Riemann–Hurwitz counting step (combinatorial core)
 - `MathlibExt/RiemannHurwitzCount.lean` (sorry-free, standard axioms, lean-direct exit 0): `euler_count` gives V−E+F = |G|·χ(quotient cells) − Σ over vertex orbits (|G| − |orbit|), for G acting freely on edges and faces. `euler_count_signature_2_4_5`: 120·2 − (60+90+96) = −6, genus 4.
-- Still open: the topological bridge (lift a Radó triangulation of M/G through the branched cover), waiting on the Radó thread interface. Copy in /mnt/project-files/handoff/qou-gu23/.
+- Still open: the topological bridge (lift a Radó triangulation of M/G through the branched cover), waiting on the Radó thread interface. (Handoff copy lost; rebuilt 2026-12-23, see the last section.)
+
+## 2026-12-23: rebuilt on branch claude/covering-monodromy (head 39ba60d82)
+The 2026-12-19 files were never pushed and the handoff copies are gone, so the names above (GermLocalModel addition, GermLoopLift, OrbitChartData, exists_centred_chart, isCoveringMap_regularLocus) do not exist. Rebuilt, sorry-free, standard axioms:
+- MathlibExt/CoveringMonodromy.lean: monodromy functor, endpoint_transitive_stabilizer.
+- QOU/Transcendental/MathlibExt/FreeQuotientCovering.lean: isCoveringMap_quotient_of_free.
+- MathlibExt/SingularSet.lean: singularSet, regularAction.
+- QOU/Transcendental/BringsSurface/IsolatedFixedPoints.lean: fixedPoints_isolated_finite.
+- QOU/Transcendental/BringsSurface/RegularLocusCovering.lean: regularLocus_covering.
+- MathlibExt/RiemannHurwitzCount.lean: euler_count.
+- QOU/Transcendental/BringsSurface/LinearizingChart.lean: exists_linearizing_chart.
+- QOU/Transcendental/BringsSurface/QuotientChart.lean: exists_quotient_chart (chart pi x -> psi(x)^k, with the rotation character).
+- QOU/Transcendental/BringsSurface/QuotientRiemannSurface.lean: chartedSpace, isManifold_quotient (M/G is IsManifold I(C) omega).
+- QOU/Transcendental/BringsSurface/QuotientProjection.lean: mdifferentiable_mk.
+- MathlibExt/CyclicRotationCharacter.lean: exists_generator.
+- QOU/Transcendental/BringsSurface/LocalMonodromy.lean: exists_local_monodromy (the small loop lifts from psi^-1(eps) to g . psi^-1(eps), zpowers g = Stab p).
+Still open: the global voltage map, and the Radó bridge for Riemann-Hurwitz. Keep open.
+
+## 2026-12-23 afternoon: voltages (branch claude/voltage-monodromy, head b003b9053)
+PRs 18264 (rebuild above) merged. New, sorry-free, standard axioms:
+- MathlibExt/CoveringVoltage.lean: IsRegular, voltage, voltage_refl, voltage_trans, voltage_eq_of_homotopic, voltageHom : FundamentalGroup X (p e) →* Gᵐᵒᵖ, voltage_surjective, voltage_eq_one_iff, isRegular_quotient, isRegular_regularLocus.
+- QOU/Transcendental/BringsSurface/BranchVoltage.lean: exists_branch_voltage (the small loop round a branch value lies in the regular locus and has voltage a generator g of Stab p).
+- QuotientChart.exists_quotient_chart also returns the slice property.
+Still open: gluing into the voltage lift of a triangulation of M/G, and Riemann-Hurwitz; both wait on the Radó interface (not on main). Keep open.

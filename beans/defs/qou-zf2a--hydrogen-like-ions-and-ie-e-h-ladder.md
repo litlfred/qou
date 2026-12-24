@@ -1,5 +1,6 @@
 ---
 # qou-zf2a
+$schema: bean/1.0.0
 title: Hydrogen-like ions and IE/E_h ladder
 status: completed
 type: task

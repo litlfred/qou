@@ -2,14 +2,14 @@
 # qou-wv8g
 $schema: bean/1.0.0
 title: 'Salvage review: 12 Lean modules exist only on 7 unlanded branches'
-status: todo
+status: completed
 type: task
 tags:
     - reorg-2026-10-04
     - orphan-census
     - needs-owner
 created_at: 2026-10-04T15:31:24Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T15:09:51Z
 parent: qou-trd0
 ---
 
@@ -49,3 +49,22 @@ Bean stays `todo`: eleven modules remain, and the census decision is tagged
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: needs-owner. Verdict: open; tagged needs-owner. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-22 — closed: all twelve modules are on main (thread "Drain the stability backlog chores")
+
+Re-measured on origin/main 25651c4f38. Each of the twelve branch-only modules this item named now has a file on main (the six Casimir/Wenzl files from p-neq-np-gaps-n8dxxl landed under HeckeTemperleyLieb/ and BraidKnotOctonion/):
+
+- `CyclotomicEvaluationRingHom`: `folio/quantum-observable-universe/lean/QCalculus/CyclotomicEvaluationRingHom.lean`
+- `ModularDoubleLocusSeparation`: `folio/quantum-observable-universe/lean/QOU/Nuclear/ModularDoubleLocusSeparation.lean`
+- `TLCarrierBridge`: `folio/quantum-observable-universe/lean/BraidKnotOctonion/TLCarrierBridge.lean`
+- `BondCutSymmetryFibreTower`: `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BondCutSymmetryFibreTower.lean`
+- `BondCutSymmetryFibreTowerBound`: `folio/quantum-observable-universe/lean/QOU/Core/BondCutSymmetryFibreTowerBound.lean`
+- `SingleCrossingChainFactorizes`: `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SingleCrossingChainFactorizes.lean`
+- `CasimirBlockValue`: `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CasimirBlockValue.lean`
+- `TauDualBasis`: `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TauDualBasis.lean`
+- `CasimirBasisIndependence`: `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CasimirBasisIndependence.lean`
+- `CasimirBlockScalar`: `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CasimirBlockScalar.lean`
+- `CasimirTransport`: `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CasimirTransport.lean`
+- `WenzlCandidateNormalisation`: `folio/quantum-observable-universe/lean/BraidKnotOctonion/WenzlCandidateNormalisation.lean`
+
+The item's scope was "links, builds or places existing content"; that is done. The wider census of 461 salvage-review branches stays with its own item; no branch was deleted.

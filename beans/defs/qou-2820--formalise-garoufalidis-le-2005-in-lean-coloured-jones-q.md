@@ -2,7 +2,7 @@
 # qou-2820
 $schema: bean/1.0.0
 title: 'Formalise garoufalidis-le-2005 in Lean (prop:coloured-jones-q-holonomic, provedIn)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -28,3 +28,6 @@ The block's caveat already says "Tracked in bean 2820", but no such bean existed
 ## Done when
 
 Lean proves the statement garoufalidis-le-2005 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+## 2026-12-22 — closed as a duplicate (thread "Probe lattice stiffness and anisotropy")
+Same block `prop:coloured-jones-q-holonomic` and same source as qou-c7bo, which is completed. On main 25651c4f38 the block's lean.ref is ref: "qou:QOU.MassTheory.ColouredJonesQHolonomic.garoufalidis_le_coloured_jones_q_holonomic" with validation "leanok". Nothing left for this twin.

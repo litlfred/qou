@@ -2,13 +2,13 @@
 # qou-s8gi
 $schema: bean/1.0.0
 title: 'Takata A-polynomial for twist knots (0401068v1): A-poly from Masbaum recurrences — bridge to geometric rho_inf face'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T22:17:25Z
-updated_at: 2026-11-29T10:23:23Z
+updated_at: 2026-12-22T23:28:00Z
 parent: c7vs
 ---
 
@@ -34,3 +34,21 @@ No change. The latest note above points at batch PR #8252, which is still open a
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T18:48:34Z_ — Claimed by dilog-ready — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+6_1 recursion PROVED in Lean over every commutative ring (BraidKnotOctonion/AJSixOneAnnihilation.lean: coloredJones61_recursion, order 4, every invertible q, every colour; sixOne_specializes: q=1 gives the A-polynomial of 6_1, recomputed from the knot group in computations/probes/six_one_recursion). 5_2 was already on main. Patch: /mnt/project-files/open-conjectures-lane/six-one-recursion.patch. Awaits the owner's card, issue #17575.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Owner approved one PR with both results (issue #17575), 2026-12-22 20:15Z; opens after the two PRs before it on the same branch.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17702 opened.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Done: the order-4 q-recursion of the coloured Jones tower of 6_1 is on main (PR #17702, merged 2026-12-22 23:26 UTC, issue #17575, DR-1914).

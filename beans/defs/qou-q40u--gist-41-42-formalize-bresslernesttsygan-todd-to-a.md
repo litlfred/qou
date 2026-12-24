@@ -2,7 +2,7 @@
 # qou-q40u
 $schema: bean/1.0.0
 title: 'Gist §4.1 & §4.2: Formalize Bressler–Nest–Tsygan Todd-to-A-hat half-density carrier bridge and add Luck–Schick / Menasco references'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - knot-theory
     - lean
 created_at: 2026-12-08T14:04:43Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T13:34:20Z
 parent: qou-o9iw
 ---
 
@@ -26,3 +26,8 @@ q^{−1/2}(1 − q^{−1})^{−1} = (q^{1/2} − q^{−1/2})^{−1} (`halfDensit
 ℚ-algebra: e^{−X/2}·Td = Â with Td, Â the inverses of (1 − e^{−X})/X and (e^{X/2} − e^{−X/2})/X
 (`exp_neg_half_mul_todd`). Sorry-free, standard axioms. Does not touch or discharge the open class
 WeylBalancedFiniteQDilogScale. Part (2): luck-schick1999 and menasco1984 are already in folio/references/.
+
+## 2026-12-22T13:34Z thread "Drain the exposition backlog lane"
+
+## 2026-12-22 closed (exposition lane), checked on main b1a81f4928
+PR #15878 merged 2026-12-21. Part 1 is on main: QOU/Core/ToddAhatHalfDensity.lean, `halfDensity_inverse` (line 52) and `exp_neg_half_mul_todd : expS A (-1 / 2) * todd A = ahat A` (line 139). Part 2: folio/references/luck-schick1999.json and menasco1984.json exist. The open class WeylBalancedFiniteQDilogScale is a separate matter and is not claimed.

@@ -2,7 +2,7 @@
 # vvcw
 $schema: bean/1.0.0
 title: 'Swarm: frobenius_positivity_filter claim_ii_exclusion_count (Config cardinality — likely closeable)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -39,3 +39,5 @@ Was in-progress with no bean update since 2026-07-05 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-22 closed (lane A drain): on main, `TwistedFrobeniusHopf/frobenius_positivity_filter.lean:125` `theorem parity_odd_card` and the conditional `frobenius_positivity_filter` (PR #3401). The 5 `sorry` hits in the file are prose. Done.

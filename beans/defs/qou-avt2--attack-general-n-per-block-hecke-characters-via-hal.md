@@ -2,13 +2,13 @@
 # qou-avt2
 $schema: bean/1.0.0
 title: 'ATTACK 2: general-n per-block Hecke characters via Halverson-Ram / Jing-Liu'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T04:14:19Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-59vq
 ---
 
@@ -117,3 +117,30 @@ Was in-progress with no bean update since 2026-09-02 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8394, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+- 2026-12-22: claimed by the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR), self-serve pool. Verifying on main first.
+
+
+- 2026-12-22 drum thread: claim released after checking main. No Lean Murnaghan–Nakayama rule for Hecke characters exists. The general-n per-block characters are available as traces of the seminormal representations (`seminormalRepEndOf`, and trace_restrict for branching once lane 2's PR lands), but the closed form (Jing–Liu) is a substantial formalisation. Left for a dedicated lane.
+
+
+
+2026-12-22 16:18Z (T3 braid thread): main has no real Hecke Murnaghan–Nakayama rule. qmn_recursive_memoized.lean carries it only as a class field.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Claimed by backlog lane 2 (https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDgDA). The Murnaghan-Nakayama rule for Hecke characters is proved in Lean on lane2-next (commit f64bb779e4): `murnaghan_nakayama` and `murnaghan_nakayama_one` in BraidKnotOctonion/HeckeMurnaghanNakayama.lean, every n, (q - 1/q) chi^lambda(y gamma_r) = sum_nu chi^nu(y) w(lambda/nu), w = 0 unless lambda/nu is a broken border strip, a component with c boxes and height h having weight (q - 1/q)(-1)^h q^(c-1-2h). Standard axioms only. The cyclotomic case (Halverson-Ram G(r,p,n), Jing-Liu H_{m,n}) is not covered. Waits for the owner's card.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Now at lane2-next 963eed5939. HeckeMurnaghanNakayama.lean (murnaghan_nakayama), and HeckeCharacterTable.lean: the character table on cycle-type words is invertible for every n (table_bijective, existsUnique_weights) over any commutative ring with q and the 1 - q^m units. The cyclotomic case H_{m,n}(q,u) is not covered. Waits for the owner card.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). `murnaghan_nakayama` (HeckeMurnaghanNakayama.lean) and `table_bijective` (HeckeCharacterTable.lean) are on main. Kept open for the cyclotomic case H_{m,n}(q,u) only.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: the cyclotomic case only.

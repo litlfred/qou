@@ -11,7 +11,7 @@ tags:
     - exposition
     - compute-accuracy
 created_at: 2026-11-19T08:35:24Z
-updated_at: 2026-12-14T23:48:59Z
+updated_at: 2026-12-22T13:34:20Z
 parent: qou-d4kh
 ---
 
@@ -116,3 +116,7 @@ STILL OPEN (192, each needs the block's later result; the ratchet on #8637 stays
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 Status 2026-12-14 (milestone drain qou-sfms, batch C): bun folio/pipeline/voice-leak-audit.ts on main @ba19585 (2026-12-14). Corpus-wide L1-L3 outside Part I is now L1 4, L2 8, L3 4 (braids-and-knots, mass-theory, notation, nuclear-interactions). Left todo until those reach zero.
+
+## 2026-12-22T13:34Z thread "Drain the exposition backlog lane"
+
+2026-12-22 re-measure (exposition lane), voice-leak-audit.ts on main b1a81f4928: the hits have come back since 2026-12-14. Corpus-wide L1 72, L2 254, L3 41 (L1 and L2 name Lean or its declarations in prose; L3 is first person). Largest: mass-theory 22/67/13, introduction 12/62/0, mass-endomorphism 6/27/1, braids-and-knots 9/20/2, appendix-standard-model 6/18/0, molecular-construction 2/17/2, quantum-observable-universes 9/11/5. New prose keeps adding them. Rewording is a content change, so it needs an owner card.

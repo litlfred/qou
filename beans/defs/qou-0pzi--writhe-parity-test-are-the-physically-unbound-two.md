@@ -2,14 +2,14 @@
 # qou-0pzi
 $schema: bean/1.0.0
 title: 'writhe-parity test: are the physically-unbound two-nucleon channels at even-negative stacked powers while the deuteron is not?'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-16T00:11:01Z
-updated_at: 2026-11-27T14:18:14Z
+updated_at: 2026-12-20T11:08:19Z
 parent: qou-v2om
 ---
 
@@ -68,3 +68,6 @@ into every multi-nucleon B_sym.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8205, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-20 — scrapped as superseded (thread "Plan the attack on the proton mass law", backlog drain; corpus check, no compute)
+The test presumes per-channel bond letters (pp = σ, nn = σ⁻¹, pn typed) at different stacked powers. Production no longer has them: the γγ rule (2026-11-15) selects one bond word V(2)³ for every pair, and with γγ nucleons V³ "p = n, so the cell cannot tell ²H from the diproton or dineutron" (docs/audits/2026-11-25-binding-error-budget.md row 3; Lean QOU/Mass/LightNucleiGGChainSign.lean). The pp/nn/pn distinction this bean wanted to test is now the open flavour/isospin question, tracked in qou-8d6i (owned by open PRs #15928, #16029) and qou-q1a4 (PR #15808, weights: neutron (2,1), proton (1,2)). The sign finding above (pp, nn bound on the old letters) stays as the record of the retired letters. Re-open only if per-channel letters return.

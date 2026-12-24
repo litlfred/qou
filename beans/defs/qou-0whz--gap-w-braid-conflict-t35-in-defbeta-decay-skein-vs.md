@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-15T19:00:22Z
-updated_at: 2026-12-15T11:57:43Z
+updated_at: 2026-12-22T16:50:34Z
 parent: qou-avtq
 ---
 
@@ -38,3 +38,20 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+
+## 2026-12-20 — narrowed (EW lane drain, thread "Derive the electroweak triplet N12")
+Claimed. The title conflict is settled by owner rulings, checked on origin/main docs/coordination/owner-rulings.md:
+- 2026-12-13 (card tap, "Keep 'weak' as a role label"): W = T(2,4), Z = T(2,6), H = T(2,8) (N12); T(3,5) is the saturating weak-vertex carrier, not an EW gauge boson (it closes to one component; N12 two-component rule).
+- 2026-12-18 ("PR plus content fixes"): rem:torus-knot-generators-interpretation no longer reads T(3,5) as the weak carrier.
+- def:beta-decay-skein on main calls T(3,5) "the weak-force torus knot" inserted at the converting quark; it never names it the W. So the two blocks no longer assign different braids to the W.
+
+What remains open (narrowed scope):
+1. C3 is not reflected in def:beta-decay-skein: a 3-strand closure has at most 3 components, while N(Z+1,N-1) ⊔ e⁻ ⊔ unknot has at least 5, so the "reduce" arrow cannot be a link equality; lepton emission needs strand creation (coevaluation). Wording fix is content: owner card needed.
+2. The W process morphism itself (E/F flavour changer ⊗ lepton creation) is not written anywhere.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 re-checked (session_01Qmmkt8g4fxNdSNvS5gDFek)
+Item 1 is done on main: def:beta-decay-skein now says the arrow is a reduction, not an equality of links, and that the lepton needs strand creation (owner card 2026-12-22). Only item 2 is open: the W process morphism (E/F flavour changer with lepton creation) is not written.

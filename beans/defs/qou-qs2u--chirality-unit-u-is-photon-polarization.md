@@ -2,13 +2,13 @@
 # qou-qs2u
 $schema: bean/1.0.0
 title: 'Test: chirality unit u in S^2 is the photon polarization point [v1:v2]'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - quark-state
 created_at: 2026-11-15T08:00:00Z
-updated_at: 2026-11-15T08:00:00Z
+updated_at: 2026-12-22T11:00:00Z
 parent: qou-qs0e
 ---
 
@@ -34,3 +34,7 @@ Tension to address: `prop:confinement-universality` (conditional, class Confinem
 3. The confinement class quantifies over real φ only, so it covers only the linear circle. Circular states are outside its scope as stated.
 
 The bean stays `todo` (rule 13a).
+
+## 2026-12-22 — claimed (drain round 4, photon polarization cluster; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+
+- 2026-12-22 probe (preregistered, PR #17172, `computations/probes/photon_eigenline_polarization/`): the eigenlines of ρ(P) in the 2-dim block of H₃(q) are canonical, conjugation-equivariant polarization points of the photon. Δ(φ) = tr² − 4det is a B₃ class invariant over ℤ[q,q⁻¹]. On φ₀₁ = 0 it is positive definite (two real points, linear), and circular pairs need φ₀₁ ≠ 0. At real q the two points are not Hermitian-orthogonal (Squier's form is indefinite). H1–H4 pass, H5 fails (see RESULTS.md).

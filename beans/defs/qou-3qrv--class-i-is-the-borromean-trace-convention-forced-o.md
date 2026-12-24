@@ -2,13 +2,13 @@
 # qou-3qrv
 $schema: bean/1.0.0
 title: 'Class I: is the Borromean trace CONVENTION forced, or selected because it lands on CODATA?'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T09:02:45Z
-updated_at: 2026-11-29T10:25:04Z
+updated_at: 2026-12-21T13:50:00Z
 parent: qou-v2om
 ---
 
@@ -191,3 +191,9 @@ pairing `Σ_λ y_λ χ^λ`, mpmath 60 dps, Hoefsmit seminormal) that agrees with
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-20 — narrowed (accuracy lane triage, https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+The one open item (point 3: does the mass fibre functor land in Rep(SU_q(2)) ≃ TL₃ or in full H₃(q)?) is a math question for the owner. On main, h3-markov-wenzl-weights-proof.md still calls that premise "a separate question". The Karoubi(TL) ≃ Rep U_q(sl₂) work (owner rulings 2026-12-14, PR #13870 and M9/M10) and the "convention D as a ribbon fact" PR of the drum restatement (#14296) are the likely carriers. Next step: once those land, check whether they state the fibre-functor premise and, if so, update the h3 proof's wording (a math PR: ask first). Nothing else in this bean is open.
+
+## 2026-12-21 — closed: PR #16862 merged (backlog lane 3, https://claude.ai/code/session_01Qmmkt4tZdcEsisxzAn9VKN)
+Point 3 settled as far as the corpus allows: prf:h3-markov-wenzl-weights now says rank two is derived (fibreRank_eq_two_of_chiral) and the standard even fibre braiding is the remaining premise (owner card 2026-12-21, "State the gap honestly"); the statement no longer names the full-Hecke trace as the pipeline's. The open premise moves to qou-evbr. Three independent agreement reviews recorded; the last passes.

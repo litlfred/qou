@@ -2,13 +2,13 @@
 # qou-mpq5
 $schema: bean/1.0.0
 title: 'R2: prove (1)↔(2) Schur-Weyl — tr over (ℂ^N)^{⊗n} = Σ_{λ⊢n}(dim V_λ)χ_λ (partition fn = character sum)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T18:33:15Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-23T00:49:00Z
 parent: qou-59vq
 ---
 
@@ -82,3 +82,18 @@ Mathlib gap, deliberately NOT faked. R2 is therefore *conditionally* proved
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8340, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-19: "beans(qou-jr8y): closed -- the orphaned mpq5 fragment landed with #4600"). The work may be partly or fully done. Read the bean before you close it.
+- 2026-12-22: depends on qou-anpu (Stanley q-hook/maj + RSK involution symmetry), which is being built in stages. Left unclaimed until it lands.
+
+_2026-12-23T00:25:49Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+R2-inst proved for every n, over every field of characteristic zero, q nonzero and not a root of unity, every z: every Markov trace on the Hecke tower is the Ocneanu-weighted sum of the seminormal characters, so `HeckeWedderburnData` has an instance with the actual Markov trace (`markovWedderburnData`, `ocneanuWedderburnData`; issue #17828). The double centraliser is on main (`QuantumGL.quantum_schur_weyl_duality`). Waits for an owner card.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+The character formula now holds over every commutative ring in which q, the 1 - q^m (m not 0) and the block-separating differences are units (issue #17828). Waits on the owner card with #17815.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Re-measured on main 2026-12-24. Proved: every Markov trace on the Hecke tower is the Ocneanu-weighted sum of seminormal characters, over a commutative ring with generic units (BraidKnotOctonion/HeckeWedderburnDataGeneral.lean, `markovTrace_eq_sum_character`, `markovWedderburnData`); for N = 2 the weights are the two-variable Schur polynomials s_λ(q, q⁻¹)/[2]^n (BraidKnotOctonion/SchurWeylMarkovWeights.lean, `markov_trace_eq_sum_schur`). Still open for this bean: the same identification for every N, i.e. that at z = z_N the Ocneanu weights are dim_q V_λ = s_λ(q^{N-1}, …, q^{1-N}) up to the normalisation, which gives tr over (C^N)^{⊗n} = Σ dim V_λ χ_λ. Stays open.

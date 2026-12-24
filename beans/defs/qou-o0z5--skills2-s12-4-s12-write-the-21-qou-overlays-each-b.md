@@ -2,14 +2,14 @@
 # qou-o0z5
 $schema: bean/1.0.0
 title: '[SKILLS2 S12] Write the 21 qou overlays'
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - migration
     - skills2
 created_at: 2026-10-04T16:35:51Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-23T15:29:18Z
 parent: qou-7vh1
 ---
 
@@ -29,3 +29,10 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-23 claimed (thread "Clear the stabilization platform chores"; owner approved the platform items by card, 07:07Z)
+About 60 files in skills/local/ still repeat a platform skill. Issue #18104. 11 are rewritten as overlays (category-theory, content-block-review, proof-conciseness, proof-editor, proof-exposition-review, build-docs, lean-substantive-pass, proof-gap-audit, proof-integration-watcher, proof-simplifier, remark-audit), each compared line by line with the old copy. Waiting for a free branch; patches in /mnt/project-files/milestone-drain-2026-12-22/lane-R5-N4-pending/.
+
+2026-12-23 07:52Z, thread 'Clear the stabilization platform chores' (R5-N4), issue #18104. 26 local skills are now overlays that keep only what is qou's (842 lines added, 6,066 removed in all), local only until PR #18096 merges; backup /mnt/project-files/milestone-drain-2026-12-22/lane-R5-N4-pending/overlays-26.patch. Measured on the rest: of the files that share a name with a platform skill, about nine still repeat platform text in part (lean-witness-audit, witnessed-values, md-authoring, markdown-render-check, verify-local-substrate, critical-path-analysis, bib-qa, document-intake, lean-proof-vacuity-audit). In the others, 80% or more of the lines are qou's own, so they are not copies. Not yet done: the Recycle Bin copies of the old text.
+
+Closed: PR #18277 merged 2026-12-23 15:22Z (merge b93fe3d1b91), issue #18104. 28 skills are overlays that name their base and keep what is qou's; each was compared line by line with the old copy, and the old texts are in the Recycle Bin (retired-skills/platform-overlays-2026-12-23, 54714b673e0). No mathematical text of the paper changed in them.

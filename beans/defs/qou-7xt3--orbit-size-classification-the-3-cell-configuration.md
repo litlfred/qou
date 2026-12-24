@@ -2,13 +2,13 @@
 # qou-7xt3
 $schema: bean/1.0.0
 title: 'Orbit-size classification: the 3-cell configuration to size map (1/2/3/6) with the size-2 hook'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T02:59:25Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T19:40:00Z
 parent: qou-1oif
 ---
 
@@ -83,3 +83,6 @@ Ref'd sorry.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8323, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-22 closed with evidence (self-serve pool, thread "Restate the three-strand port cap", session_01Qmmkt85ToaaBtxQ34JPSN2)
+The classification was needed only as step (ii) toward hoefsmit_seminormal_rep. Route (c) made it unnecessary, and the target is now proved on main without it: `hoefsmit_seminormal_rep` in HeckeTemperleyLieb/HoefsmitRepGeneral.lean:98 (sorry-free), with the seminormal representation `seminormalRepOf` defined on all of SYT λ (SeminormalRep.lean:1690). No content block or Lean declaration cites an orbit-size classification (git grep on origin/main). Nothing is left for this bean to do.

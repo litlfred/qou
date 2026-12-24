@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T15:42:49Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-12-22T13:40:00Z
 parent: qcz14
 ---
 
@@ -36,3 +36,7 @@ Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" amon
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Item (1) is done on main: `haltsObserved_relabel_iff`, `obs_iterate_relabel` and `trace_obs_collapses_conj` (`QOU/InformationTheory/SkeinShadowConjInvariance.lean`), recompiled today, standard axioms at most. Only item (2), a descent measure on the length filtration, is left; it is open mathematics.

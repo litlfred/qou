@@ -2,11 +2,11 @@
 # qou-2k68
 $schema: bean/1.0.0
 title: 'GAP: BraidBoostInertialEquivalence cannot be derived until inertial mass has an independent definition'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-12-01T20:45:58Z
+updated_at: 2026-12-24T00:52:22Z
 parent: qou-s028
 ---
 
@@ -105,3 +105,21 @@ Tooling: quoted the YAML titles of 9 beans (qou-cpgt, qou-hvis, qou-splp, qou-sb
 ## 2026-12-05 — G2 first pass: f-sum-rule stiffness (thread "Drive the mass tower formula milestone", PR #11765)
 Kinetic functional L_f = ½τ([X,[H,X]]) on H_3(q) (TRK f-sum rule / Kohn–SWZ Drude kinetic term), X = content of strand 3 (J_3), H = −(e₁+e₂), convention D. Tracial τ: L_f = 0 identically (X²=1 ⇒ 2(XHX−H), cyclicity; scope (b) for tracial states). Electron-weighted τ(e·)/τ(e): L_f = 4q(q⁴+q²+1)/((q²+1)²(q⁴+1)), 3/2 at q=1; not L_U2 = (q²+1)²/(2q⁵(q⁴+1)) nor L_U1. Scope (a). Probe computations/probes/electron_fsum_stiffness/. Step stays OPEN (Rule 13a).
 2026-12-05 (2nd pass, PR #11765 9e7807288): the electron-weighted functional τ(e·)/τ(e) is not positive (negative spread), so its 3/2 is withdrawn. In the GNS state τ(e*·e)/τ(e*e) the f-sum term is 0: e = Δ (half twist), Δ² central ⇒ the state is tracial. Scope (b) for f-sum functionals in electron-word states; spread 2(5q⁸+5q⁴+2)/(q⁸+q⁴+2)² ≠ 1/(2L_U2). Next: a state/position outside the electron word (bond letter/environment). OPEN.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
+Stays open. Missing: a definition of inertial mass from dynamics that is independent of the holonomy mass. The f-sum route gives zero for tracial states.
+
+
+## Claim 2026-12-23 12:50Z (thread "Complete the mass theory results, I–P")
+Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). Worked in the order b3sp, rqg9, 2k68, 9x7m.
+
+
+## Result 2026-12-23 (thread "Complete the mass theory results, I–P")
+Inertial mass has an independent definition on main (`kinematicInertia`, second velocity jet). New: on the causal cone every regular mass function has exactly one dispersion, and 'inertia = holonomy mass' is the same statement as 'rest energy = m c_q^2' (`QOU/Core/ConeDispersionUnique.lean`). The conjecture block still points to the class that takes the inertia as a free function; pointing it to the kinematic class is a content change and needs an owner card. The identification itself is open. Branch claude/project-thread-e5cdx0-twelve, head ea294f81c5; owner card posted for the PR.
+
+2026-12-24: PR #18355 merged (136e4226df, 00:15Z). What the result section above calls open is still open; the claim is released.
+
+2026-12-24: held for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so ask on a card before a pull request.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T03:32:44Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T11:02:24Z
 parent: qou-v2om
 ---
 
@@ -80,3 +80,9 @@ Was in-progress with no bean update since 2026-07-19 and no main commit naming i
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8330, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-07-19: "beans(qou-k4ud): b4 scalar m=g_reeb settled (deformed ss-pole); open object re-scoped to pole regulator"). The work may be partly or fully done. Read the bean before you close it.
+
+_2026-12-22T10:56:55Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open research, released.** No work on main since its batch PR was closed on 2026-11-20 (or since its last recorded wall); what remains is a derivation or a new probe, not a chore, so it needs the owner's pick. Listed on this lane's research card.
+Checked against qou `main` at `9f00384e0b`.

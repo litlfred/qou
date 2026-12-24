@@ -29,3 +29,6 @@ Field-level consumers (QuantumGLHWDim, QuantumGLHWSpechtId, QuantumGLGenericFiel
 - No paper statement changes (Lean only); any change found to be needed goes on an owner card first.
 
 2026-12-15 owner card (thread "Build Hecke cell modules through Wenzl"): "Port after the Specht link". Start this after S^λ ≅ seminormal Specht lands.
+
+## 2026-12-22 check (thread 'Prove Bragg spacing for crystals')
+Still blocked by the owner card 'Port after the Specht link': PR #14858 (S^λ ≅ seminormal Specht) is open. Not claimed.

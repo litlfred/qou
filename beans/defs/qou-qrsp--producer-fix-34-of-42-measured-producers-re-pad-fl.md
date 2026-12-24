@@ -2,14 +2,14 @@
 # qou-qrsp
 $schema: bean/1.0.0
 title: 'PRODUCER FIX: drain remaining option_e_* / qbeta_* float64 re-padding producers on fresh re-run (qou-gqt5 follow-up)'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-07T09:01:16Z
-updated_at: 2026-11-29T10:23:32Z
+updated_at: 2026-12-20T12:10:00Z
 parent: qou-9nnz
 ---
 
@@ -861,3 +861,16 @@ Was in-progress with no bean update since 2026-09-14 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-20 claimed (thread "Drain the stability backlog chores")
+Re-measuring on main d50adb012f with computations/producer_repad_sweep.py against strip commit 4aa48b63 (detached worktree).
+
+## 2026-12-20 completed: re-measured on main, 0 producers re-pad
+Tool: `computations/producer_repad_sweep.py /tmp/wt-repad --witnesses-from 4aa48b630a677ea884b9d5ad04c62d80635cc2e7 --timeout 150` (the same tool and producer set as the baseline), detached worktree at origin/main d50adb012f, run 2026-12-20.
+- Verdicts: CLEAN 50, NO_WRITE 2, SKIPPED_DRIVER 1, EXIT_NONZERO 1, RE_PADS 1 (was RE_PADS 37 of 45, then 12).
+- The one RE_PADS is witness_float64_padding_audit.py: its witness quotes an offending value (rows[0].value from c-alpha-from-Q-beta-trace.witness.json) verbatim. That is the audit reporting a padded field, not a producer re-padding; the padded field itself is on the raw-float64 ratchet.
+- The four untested were run by hand, all 0 padded fields:
+  - compound_shift_nf.py and v_hat_to_delta_lambda_bridge.py: NO_WRITE because the data was unchanged (WitnessBuilder kept the on-disk file); committed witnesses have 0 padded fields.
+  - probes/difference_knot_volume_prefactor_probe.py: EXIT_NONZERO because the producer moved to probes/ and needs SnapPy; with snappy 3.3.2 it runs, writes 0 padded fields, and its one assertion fails exactly as on main (a recorded negative result).
+  - alpha/alpha_em_shift_chain.py: the sweep's git-driver guard is a false positive (it only runs `git rev-parse --git-common-dir`); run by hand, 0 padded fields.
+- So all 55 producers behind the strip are measured and none re-pads. The surviving sub-problem named on 2026-11-23 is settled.

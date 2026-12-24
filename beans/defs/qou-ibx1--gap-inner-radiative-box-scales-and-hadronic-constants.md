@@ -31,3 +31,7 @@ Done when: one of items 1-4 has a model object with a Lean statement, or a scope
 ## 2026-12-05 note from the beta rate-law thread (qou-g0jn, PR #11810)
 - Neutron phase-space factor now computed term by term: f = 1.688813 (model arm 1.688976); tau_n moves -0.016 %, so the tau_n miss is not in f. It sits in g_A, V_ud and the radiative factors; Delta_R^V is the largest open piece.
 - When the tau_n producer is next changed, its literal f = 1.6887 can read neutron-phase-space-factor-probe.witness.json -> f_model.f_model.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

@@ -2,13 +2,13 @@
 # qou-cqup
 $schema: bean/1.0.0
 title: 'dilog Part-B 2b: Faddeev-scaling positive wp1_faddeev_tendsto (unconditional cusp-reaching W-P1 -> Li2 x - pi^2/6 via moving target 2-q); a.e. equidistribution residual remains (qou-jplv)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-31T20:27:29Z
-updated_at: 2026-11-29T10:24:38Z
+updated_at: 2026-12-22T12:00:00Z
 parent: qou-r9ih
 ---
 
@@ -32,3 +32,7 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed: the theorem in the title is on main. `wp1_faddeev_tendsto (hx0 : 0 < x) (hx1 : x < 1)` in `QOU/Transcendental/QCalculus/DilogPartBFaddeevScaling.lean`: along `n(q) = nOfQ x q (2 - q)`, `(q-1) Σ log(1 - x q^k) → Li₂(x) - π²/6` as `q → 1⁺`, with no Diophantine hypothesis. Recompiled from source on 2026-12-22; `#print axioms`: `propext, Classical.choice, Quot.sound`. Earlier notes on this bean judged PR #8220 only and did not look at this file.

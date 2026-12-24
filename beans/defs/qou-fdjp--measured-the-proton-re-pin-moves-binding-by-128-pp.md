@@ -2,14 +2,14 @@
 # qou-fdjp
 $schema: bean/1.0.0
 title: 'MEASURED: the proton re-pin moves binding by 128 ppb; the binding error is 21-226% — R2 cannot be the cause'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-25T16:38:29Z
-updated_at: 2026-11-27T14:18:31Z
+updated_at: 2026-12-20T11:08:48Z
 parent: qou-v2om
 ---
 
@@ -68,3 +68,6 @@ scope-(a) (measured on the current forms, not proved).
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8219, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-20 — completed (thread "Plan the attack on the proton mass law", backlog drain)
+The bean records a completed measurement (PR #5765): the proton-vs-muon pin moves every binding column by 127.978 ppb, so the pin cannot explain 21–226 % binding errors. No open action under this id.

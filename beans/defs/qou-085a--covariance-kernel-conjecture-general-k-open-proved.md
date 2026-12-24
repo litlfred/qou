@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T10:50:58Z
-updated_at: 2026-11-29T10:24:39Z
+updated_at: 2026-12-22T11:51:07Z
 parent: qou-m6dn
 ---
 
@@ -65,3 +65,9 @@ Premise check vs `docs/coordination/owner-rulings.md` (main 2ae54ab40, 2026-11-2
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+- 2026-12-22 claimed by drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR).
+
+
+- 2026-12-22 drum thread: looked again and released the claim. With Jucys–Murphy, kernelValue(k) = |C₃|·Σ_λ (f^λ)²·χ^λ(3-cycle). The weight (f^λ)² multiplies a normalized character by f^λ³. Frobenius/Mednykh counting formulas only cover nonpositive powers of f^λ, so they don't give the sign, and a literature search found no result on the sign of Σ_λ (f^λ)²χ^λ(σ). It stays research-level, and the class CovarianceKernelConjecture is already the named premise. No Lean change.

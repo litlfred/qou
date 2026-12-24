@@ -24,3 +24,6 @@ A Bring reason for the up/down coupling to differ by the Hodge star is proved (n
 ## 2026-12-19 note (PR 15808)
 
 Cross-link from qou-juqp: the double transposition (colour transposition × weak-strand swap) normalises C5 and acts by -1 on the lines; swapping the weak strands and reversing orientation both send the coupling line d to -d, so together they fix it, consistent with κ = sign(J)·sign(Y) being orientation-invariant. Audit docs/audits/2026-12-19-ckm-coupling-line-stabiliser.md. No change to the open steps here.
+
+## 2026-12-20 — cross-link from qou-cfkj / qou-89sw (EW lane drain)
+On the multiplicity plane M of H¹(B;R) ≅ 4' ⊗ M, Bring's isometries act only as 1 (holomorphic) or σ = c*|_M (antiholomorphic), and neither is orientation-odd (Lean `isometry_images_not_orientation_odd`, branch claude/project-thread-5saads-89sw, QOU/StandardModel/BringMultiplicityPlane.lean, sorry-free; owner card pending). So the up/down coupling cannot come from an isometry acting through H¹; holomorphic + orientation-odd already forces X = rJ (`holomorphic_definite_cp_parity`). This bean's question is therefore exactly: why does the up/down coupling act by the Hodge star (a Kähler datum on M), not by any isometry. The isometry data ((34), C5 lines) lives in the 4' factor.

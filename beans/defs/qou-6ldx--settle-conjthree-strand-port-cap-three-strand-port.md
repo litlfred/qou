@@ -6,10 +6,11 @@ status: todo
 type: task
 priority: normal
 tags:
+    - needs-worker
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-13T22:58:47Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-dtrs
 ---
 
@@ -35,3 +36,19 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 - Classical LP occupancy: correction, the first comparison used the RETIRED capped rule. Against live production it helps A<=16 and is about 20 points worse for A>=40.
 - Hybrid low-coordination cap (Addendum F, owner go 22:56Z): F1 reaches only 4He; F2 overbinds A>=16; both fail the prereg.
 PR 14202 head 74d695651. Audit section 2c.
+
+2026-12-15 (PR #14951, merged; issue #14950; owner ruling 2026-12-15). Restated as the budget cap: block states the placement (P1 one pair per bond, P2 min(3,d) pairs); proved for any budget b and nonnegative weights: shares in [0,1], total <= min(b,d), equal iff saturated, full weight when d <= b (PortCapBudget.lean, PortCapRestated.lean). Open: the budget b (3 vs W6's 6, bond-share thread), saturation from the trace, the split of min(3,d) among bonds, the edge rule (min vs product) and attainment of min for arbitrary marginals.
+
+2026-12-22 09:25Z CLAIM (thread "Restate the three-strand port cap", session_01Qmmkt85ToaaBtxQ34JPSN2): Lean proof that min(c_u, c_v) is attained by a joint placement for any two marginal placements (comonotone coupling), ring-first, branch claude/port-cap-edge-min-7rv0kw. ETA 2026-12-22 12:00Z; if this note is not updated by 2026-12-22 16:00Z the claim has failed, take it over. Math PR waits for the owner's card.
+
+2026-12-22 DONE (claim above): PortCapEdgeMin.lean on branch claude/port-cap-edge-min-7rv0kw: frechet_upper_sharp / exists_joint_eq_min prove min(c_u,c_v) is attained by a nonnegative joint placement for any two marginals (comonotone coupling, scale D kept, ring-first). lean-verify sorry-free, standard axioms, strangler diff clean. No PR yet: math PR waits for the owner's card. Still open: budget b, saturation from the trace, the split, which coupling the dynamics selects.
+
+2026-12-22 11:40Z CLAIM (thread "Restate the three-strand port cap", session_01Qmmkt85ToaaBtxQ34JPSN2). Split gap: NOT rerun. The channel-weighted ground-state split is already probed on main both ways: b = 3 LP (port_cap_channel_weighted classical arms + live comparison: light better, heavy about 20 points worse) and b = 6 LP (light_nuclei_saturation_budget rule S6: overbinds everything, FAIL). Saturation-from-trace gap: Lean proof that a bond bringing a fresh strand is a Markov stabilisation (d·τ(x·g e g⁻¹) = τ(x)), so a strand forest of k bonds has d^k τ = τ(1) for EVERY k: the trace gives no cap at 3 (generalises the k ≤ 4 star probe). Branch claude/port-cap-trace-forest-7rv0kw, ETA 13:00Z, failure deadline 16:00Z.
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/12963 (#12963: Cell caps: production's geometric mean exceeds every port placement at the surface), linked 2026-12-22 when the owner chose "File all of them".
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/17112 (#17112: Port cap edge rule: prove min(c_u, c_v) is attained), linked 2026-12-22 when the owner chose "File all of them".
+
+2026-12-22 DONE (claim 11:40Z): VacuumRingFreshStrand.lean on branch claude/port-cap-trace-forest-7rv0kw. fresh_bond: d·τ(x·g e u) = τ(x); forest_trace: d^k τ(x P_k) = τ(x) for every k; star_trace, fourth_bond: no saturation at the 4th bond. Proves for all k what the star probe found for k <= 4. Saturation of the vacuum-ring trace can only come from strand cycles. Sorry-free, strangler diff clean. PR waits for the owner's card.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: conj:three-strand-port-cap is still a conjecture; what is missing is why the budget is b = 3 (class SaturatedBudgetPlacement). Proving or retiring it changes the binding input, so it needs an owner card.

@@ -2,14 +2,14 @@
 # qou-hytc
 $schema: bean/1.0.0
 title: 64 COMPUTED assertion tolerances are still raw float64 — a producer fix, not a serialization one
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-28T19:42:44Z
-updated_at: 2026-12-15T12:21:31Z
+updated_at: 2026-12-22T21:30:15Z
 parent: qou-9nnz
 ---
 
@@ -70,3 +70,24 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15: measured again (milestone drain, round 2)
 On main today: 9 computed (6+ significant-digit) float64 tolerances in 8 witnesses, down from 64. Only 3 producers are fresh by scriptHash. PR (this round) carries those 3 tolerances as mpf via fmt(), which is the honest fix this bean names: qbeta_5two_v3_from_borel_poles_probe (witness regenerated, tolerance only, values unchanged), qbeta_habiro_residual_probe and q_beta_predicted (source only). The habiro re-run moves σ_theory (bean qou-h9rd), and q_beta_predicted cannot run (bean qou-b7wd). The other 5 witnesses are self-stale and are re-run under card R.
+
+## 2026-12-20: claimed (thread "Drain the stability backlog chores")
+Measured on main: 6 computed float tolerances left. Fixing the molecular-trefoil-scan tolerances first (exact decimal strings).
+
+## 2026-12-20: molecular-trefoil-scan done in PR #16166 (narrowed)
+Molecular-trefoil-scan tolerances are exact decimal strings now; the producer was re-run and its values are unchanged. Remaining computed float tolerances on main: binding-energy-scale-probe (abs err_qb), aoperator_a5_crosscheck (denom*1e-8; its source comment defers this on purpose), and qbeta-5two-masbaum-block-row (float(trunc_bound)). Each needs a producer re-run. q-beta-predicted is left alone because its producer is retired.
+
+## 2026-12-20: three PRs open, one item left
+PR #16166 fixes molecular-trefoil-scan, PR #16172 fixes binding-energy-scale-probe (mpf end to end) and PR #16174 fixes the qbeta-5two-masbaum-block-row tolerance (mpf). Once they merge, these are left: aoperator_a5_crosscheck `denom*1e-8`, which belongs to a float64 fast-path crosscheck by design (its source comment defers it), and q-beta-predicted, whose producer is retired. Done when: the three PRs merge and the owner decides whether the aoperator crosscheck tolerance stays float64.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
+PRs #16166, #16172 and #16174 merged. Two computed float tolerances are left on main: aoperator_a5_crosscheck and q-beta-predicted (retired producer).
+
+## 2026-12-22 re-measured (session_01Qmmkt8g4fxNdSNvS5gDFek)
+PRs 16166, 16172, 16174 are merged. Two computed float tolerances are left on main, both known exceptions: aoperator_a5_crosscheck (a float64 cross-check by design; owner decides whether it stays) and q-beta-predicted (its producer is retired).
+
+## 2026-12-22 completed on the owner's ruling
+Owner card tap 21:24:57Z, "Close both". The one tolerance left, in aoperator_a5_crosscheck, belongs to a float64 fast-path crosscheck by design and is accepted as it is.

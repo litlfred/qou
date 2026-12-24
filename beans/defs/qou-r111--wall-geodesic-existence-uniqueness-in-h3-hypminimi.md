@@ -2,13 +2,13 @@
 # qou-r111
 $schema: bean/1.0.0
 title: 'WALL: geodesic existence + uniqueness in H3 (HypMinimizerUnique conjecture)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:11:36Z
-updated_at: 2026-11-29T10:25:44Z
+updated_at: 2026-12-22T16:22:00Z
 parent: qou-n4nr
 ---
 
@@ -35,3 +35,17 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 library-adjacent: Geodesic existence/uniqueness in H3 uses the same upper-half-space model (Core PoincareDistanceInvariant, PR #14576) but is not a P1-P5 milestone. Candidate follow-up; stays open.
+
+_2026-12-22T13:41:59Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Uniqueness is already proved on main: `hyp_minimizer_unique_pointwise` and `hypMinimizerUnique_derived` (`HyperbolicGeodesicUniqueness/HypMinimizerUniquePointwise.lean`), with the instance `instHypMinimizerUnique` in `TotallyGeodesicUnconditional/`. Existence, the other half of this bean, was not on main. It is now proved on branch `claude/project-thread-b1d7sm` (commit da1248c30b): `vseg_isHypMinimizer` and `exists_unique_hypMinimizer`, axioms propext, Classical.choice, Quot.sound. Waiting for the owner's card on opening the PR; complete this bean when it merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Owner tapped "Open it, merge when checked" at 14:44Z (DR-1174). PR #17306, issue #17302. Complete this bean when it merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR https://github.com/litlfred/qou/pull/17306 merged 2026-12-22T16:19:12Z (merge commit 728158ea92); the files on origin/main are identical to the checked head f569ad058e (standard axioms, no sorry). Evidence: `QOU/Transcendental/MassTheory/HyperbolicGeodesicUniqueness/` and `HyperbolicGeodesic/FixedSetIsTotallyGeodesic.lean`.

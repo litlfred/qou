@@ -2,7 +2,7 @@
 # qou-lrnd
 $schema: bean/1.0.0
 title: QOU perpetual-obstruction instances quantify over p but conclude about a constant
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -869,3 +869,5 @@ Tracked under the in-scope list (not merged) of epic `qou-d8c7` "Mass endomorphi
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-22 closed (thread "Build knot-theory Lean layer"), main 25651c4f38: the statement shape is fixed on main. `QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean`: `qou_proton/neutron/deuteron_perpetual_obstruction` now conclude `¬IsUnit (habiroPrimeCollapse a₀ a₁ u_res p)` (the p-indexed functional, not a literal), and `habiro_frobenius_not_unit` concludes `¬IsUnit (frob p)` for every prime. The docstring records the separate, mathematical finding (no hom ℤ[ζ_2p] → ℤ with ζ ↦ −1; residue 4 is compatible with a unit, via u₄) that the hypotheses have no instance at the QOU Frobenius: that is an open obstruction question, not a statement-shape defect.

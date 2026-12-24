@@ -2,14 +2,14 @@
 # qou-hgm6
 $schema: bean/1.0.0
 title: 'GAP: three q0-stale probes compute in float64 end-to-end — the literal cannot be drained without fixing that first'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-04T02:45:28Z
-updated_at: 2026-11-29T10:26:39Z
+updated_at: 2026-12-23T06:52:00Z
 parent: qou-2002
 ---
 
@@ -92,3 +92,16 @@ deliberately left alone.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 drain lane D3 (thread "Prove the 3D binding network conjectures"): re-measured, fix prepared
+
+On main 34df18fb90d two of the three float64 producers are already fixed: `probes/rho_binding_constancy_probe.py` and `probes/saddle_offset_zero_location_probe.py` import mpmath and read `Q_MP` (their comments record the retired literal). The third, `a3_magnitude_berezinian_crossterm_probe.py`, still computes in float64 (`Q0 = float(Q_50_DIGIT_STR)`, `math.log2`). Converted to mpmath at dps 50 with string serialisation; re-run gives the same verdict (0/13 natural readings land r*, fit witness exact). Patch at `/mnt/project-files/drain-d3-2026-12-22/qou-hgm6-a3-mpmath.patch`; PR follows once PR 14961 frees the thread branch.
+
+## 2026-12-22 one of three done (thread "Prove the 3D binding network conjectures")
+
+`computations/a3_magnitude_berezinian_crossterm_probe.py` now uses exact rational arithmetic (PR #17247, issue #17246); same verdict. The other two probes are untouched; claim released.
+
+- **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) to upgrade the 3 end-to-end float64 q0-stale probes (`rho_binding_constancy_probe.py`, `a3_magnitude_berezinian_crossterm_probe.py`, `saddle_offset_zero_location_probe.py`) to full arbitrary-precision `mpmath`/exact arithmetic with canonical `q0` provenance.
+- **2026-12-23 Full Resolution (`#17983`, head `d4f13b881f15`, Ready, Refs `#17972`):** Verified `a3_magnitude_berezinian_crossterm_probe.py` already exact on `main` (`#17247`), and upgraded both remaining end-to-end float64 probes (`rho_binding_constancy_probe.py` `5 -> 0` raw f64 + 10x faster 70-dps Wenzl bridge; `saddle_offset_zero_location_probe.py` `32 -> 0` raw f64 via `exact_algebraic.real_roots_mp` at 70 dps; total **-37 raw f64 fields**; 9/9 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 235 open PRs).
+
+- **2026-12-23T06:52:00Z (antigravity swarm):** Completed — PR `#17983` merged onto `origin/main` (commit `068154111`), and linked GitHub Issue `#17972` closed.

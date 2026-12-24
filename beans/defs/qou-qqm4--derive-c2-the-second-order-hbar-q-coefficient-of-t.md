@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-22T19:40:29Z
 parent: qou-v2om
 ---
 
@@ -2057,3 +2057,24 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 
 ## 2026-12-15 — c2 = 0 for every A, Z, N on gamma-gamma bonds (addendum C)
 Thread "Derive the alpha-step shell term from the trace". Branch claude/qqm4-c2-all-a-2026-12-15 (head 3c9c7b88cf8). Preregistered (7fa52f3e414) then run: computations/probes/qqm4_gg_c2/results-all-A.md. For split nucleon words and any set of bonds g V(s)^3 g^-1 joining different nucleons, c2 = 4 sum_b (tr1(Y c_b^-1) - tr1(Y c_b)) = 0, because #cycles(Y c) = #cycles(Y c^-1) for Y in S3^A and a 3-cycle meeting two or more nucleons; untouched nucleons cancel, so A <= 3 exhaustive checks prove it for all A. Closed form in (Z,N): c2 == 0. Open: the leading nonzero order (eps^4 / eps^5 at A = 2); Markov trace at q = 1 cited, not formalised. PR waits on an owner card.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Status check on main: the "PR waits on an owner card" note is out of date. PR #14885 (c2 = 0 for every nucleus on γγ bonds) merged 2026-12-15T16:25Z. Still open: the leading non-zero order (ε⁴ / ε⁵ at A = 2), and a Lean proof of the all-A cycle-count statement.
+
+## 2026-12-22T16:35:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+The all-A cycle-count statement is proved in Lean for any number of nucleons, without enumeration: GammaGammaBondShadowAllNuclei.lean (numCycles_mul_threeCycle, shadow_sum_eq_zero), commit 009d1d8949, not pushed yet because the branch is on an owner card. Copy at /mnt/project-files/milestone-drain-2026-12-22/f5-lean/. Reason: a strand whose nucleon differs from the other two shares no cycle with them after Y (a b), so c and its inverse both merge two cycles. Still open: the leading non-zero order at A = 2, and the q = 1 Markov trace identification (cited).
+
+## 2026-12-22T16:45:18Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Pushed: commit 81793316f7 on claude/project-thread-khtbm3 now has the all-A Lean proof. It is on the owner card with the other four results.
+
+## 2026-12-22T16:47:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** the first non-zero order of the bond term at A = 2, and the q = 1 Markov trace identification, which is cited.
+
+## 2026-12-22T17:55:11Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the results at 81793316f7 (owner tapped "Open one PR", 2026-12-22T17:51Z). Merging waits on its own card.
+
+## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is unchanged from the previous note.

@@ -2,13 +2,13 @@
 # qou-vlow
 $schema: bean/1.0.0
 title: 'GAP (A): Ohtsuki saddle-point asymptotic -- decomposed, and NOT out of reach'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-11-29T10:25:18Z
+updated_at: 2026-12-23T00:26:00Z
 parent: qou-r9ih
 ---
 
@@ -118,3 +118,23 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T21:21:26Z_ — Claimed by dss-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+First brick PROVED in Lean, issue #17669, owner card posted 2026-12-22. GaussianSaddle.norm_integral_sub_le = Ohtsuki Prop 3.1 on any C^1 path, explicit error exp(-N Re A^2)/(2N|Re A|)+exp(-N Re B^2)/(2N Re B). Next: Prop 3.2 (perturbed Gaussian, full expansion), then the multivariable form. Bean stays open.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Ohtsuki's Proposition 3.2 is proved in Lean, with an analytic amplitude added; it waits for an owner card (issue #17720; patch `open-conjectures-lane/branch-frame-cech-saddle.patch` in the project files).
+
+- `WatsonLemma.norm_integral_dilate_sub_le`: Watson's lemma for a dilated kernel on a real space of any finite dimension, with an explicit error. This is also the real step of Proposition 3.5.
+- `GaussianSaddle.exists_coordinate`: the holomorphic Morse lemma in one variable.
+- `GaussianSaddle.exists_saddle_expansion`: the full expansion for every path near the critical point between the two components.
+
+Open: formula (16) for the coefficients; Propositions 3.4 and 3.5 (several variables, which need the holomorphic Morse lemma in n variables); sections 5.3 and 5.4, the hypotheses for the potential of 5_2.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20, issue #17720, DR-1917): the saddle point expansion to all orders in one variable, `GaussianSaddle.exists_saddle_expansion`. The open items listed above stay open.

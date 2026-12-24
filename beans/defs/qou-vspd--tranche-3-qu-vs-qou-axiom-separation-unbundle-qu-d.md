@@ -1,5 +1,6 @@
 ---
 # qou-vspd
+$schema: bean/1.0.0
 title: 'Tranche 3 (QU vs QOU Axiom Separation): Unbundle QU differential/coaction/Frobenius lemmas from QOU rigidity/Haar-radical/volume axioms'
 status: completed
 type: task

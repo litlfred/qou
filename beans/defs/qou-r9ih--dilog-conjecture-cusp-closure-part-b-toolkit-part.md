@@ -2,11 +2,11 @@
 # qou-r9ih
 $schema: bean/1.0.0
 title: 'Dilog conjecture: cusp closure + Part B toolkit + Part A convergence'
-status: todo
+status: completed
 type: epic
 priority: normal
 created_at: 2026-07-18T14:57:00Z
-updated_at: 2026-11-22T22:50:00Z
+updated_at: 2026-12-22T22:31:00Z
 parent: b9cj
 ---
 
@@ -40,3 +40,23 @@ Now the epic for P2.DILOG under UMBRELLA: open conjectures (formal mathematics o
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Paper text to update, needs the owner: `mass-theory/dilogarithm-archimedean-limit.md` still says the limit above x = 1 off the resonances is open; PR #17226 proved it. On the merge card the owner chose the option without paper text.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+All regimes of conj:dilogarithm-archimedean-limit are proved in Lean: `dilogarithm_limit` (`QOU/Transcendental/MassTheory/DilogarithmLimitTheorem.lean`) states them together. Owner card posted 2026-12-22 on turning the block into a theorem; draft text in /mnt/project-files/open-conjectures-lane/dilogarithm-limit-block/.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Owner approved (card tap 17:51:27Z 2026-12-22, "Open it, make it a theorem"). The PR is prepared (patch: /mnt/project-files/open-conjectures-lane/pr2-dilogarithm-theorem.patch) and opens when #17444 merges, because both use the same branch. Complete this bean when it merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17630 open (issue #17545), owner approved; complete when it merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed: PR #17630 merged 2026-12-22T22:20Z (merge commit 5de19e5b9c).

@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-19T07:06:02Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-24T00:50:23Z
 parent: qou-v6so
 ---
 
@@ -40,3 +40,9 @@ Correction: 2/443 table-data files use Liquid (not 3; wired ones are recomputed-
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg or QA drain under its own owner card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20 re-check (thread "Drain the stability backlog chores")
+The blocker named last (#8526, the coordinator work plan) is closed (2026-11-27). The work is a content-wide wiring of table-data blocks to witnesses and changes paper content, so it needs its own owner card under the ask-before-changing rule. Not claimed here; the stale-scriptHash half overlaps qou-w3dm (1,147 self-stale on main today).
+
+## 2026-12-24 re-measured on main 6dec31ca1a8 (thread "Clear stalled milestone items, part 1")
+The stale printed numbers named in this item are gone: sm-params-gauge-couplings.md (now in appendix-standard-model) no longer quotes the 2018 value of 1/alpha; em-coupling-bring-zero-mode.md and neutron-proton-splitting.md no longer print 137.035999313 or 0.78365; recursive-atom-knot-atlas-registry.md is not on main; the audit script is not on main. 137.035999313 is printed only in the comparison table, labelled as the truncation. What is left is wiring: 5 of 423 table-data files read stored results. Not ready for an owner card: nobody has a list of cells whose printed number would change. Next step: compare each table that names a stored result with that result; wire the ones where the printed digits agree, and put only the ones that differ on a card, old number beside new.

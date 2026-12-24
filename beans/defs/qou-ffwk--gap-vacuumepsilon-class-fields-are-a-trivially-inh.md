@@ -2,13 +2,13 @@
 # qou-ffwk
 $schema: bean/1.0.0
 title: 'GAP: 10 conjecture carriers use a trivially-inhabited ''residual = 0'' placeholder'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T15:15:21Z
-updated_at: 2026-12-15T11:56:10Z
+updated_at: 2026-12-22T13:13:10Z
 parent: qou-5p7n
 ---
 
@@ -843,3 +843,17 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 2026-12-15 12:10Z drain manager, re-measured on main 129211883: 1 of 10 left: QOU/Observations/VacuumEpsilon.lean:41-44 (residual : ℝ, residual_eq_zero : residual = 0).
 
 - 2026-12-15 12:29Z (carriers thread, relayed): BLOCKED, the corpus has no Geom : Link → ℝ to type VacuumEpsilon's residual against.
+
+## 2026-12-22 — claimed (milestone drain round 4, lane B2; thread "Prove the Wulff stiffness limit", https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measuring on current main.
+
+## 2026-12-22 — re-measured (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Main 8149dbf: `git grep residual_eq_zero` finds the plain placeholder only in lean/QOU/Observations/VacuumEpsilon.lean:44. The other nine are fixed (HyperbolicVolumeIndependence history note; the two archimedean_agreement files no longer use it; LocalInfinitesimalField and the rest refined). The real carrier `VacuumEpsilon'` already exists (lean/QOU/Observations/Conjectures.lean:154). Owner card posted: repoint conj:vacuum-epsilon at it and move the placeholder to fsh-guts. Stays in-progress until the tap.
+
+
+## 2026-12-22 — PR opened (lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+PR #17196 (issue #17195), owner card "All three": conj:vacuum-epsilon -> VacuumEpsilon', placeholder to fsh-guts. Last of the ten. Awaiting merge.
+
+
+## 2026-12-22 — completed (lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+PR #17196 merged to main on 2026-12-22 (GitHub pull_request.closed, outcome merged), with the owner's "Merge both".

@@ -2,13 +2,13 @@
 # qou-9f1c
 $schema: bean/1.0.0
 title: 'Issues-Cluster-1: Precision Gates, CODATA-2022 Pin Refresh & Retired Muon c3 (4 Open GitHub Issues)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-19T05:00:00Z
+updated_at: 2026-12-23T11:57:00Z
 parent: qou-xip2
 ---
 
@@ -52,3 +52,20 @@ Four GitHub issues on precision gates and the CODATA-2022 pin; overlaps the prot
 ## 2026-12-19 drain
 
 2026-12-19 (drain thread): status of the cluster. #8895 and #9154 closed; qou-iax1 completed; PR #14630 merged; PR #7590 closed unmerged. Still open: #8010 and #9104 (precision-gate ratchets, tracked by qou-rlqb) and #7589 (rem-qstar-decay-sector-q0.md lines 7 and 30 still state 80.3 percent; content change, needs the owner).
+
+## 2026-12-20 re-check (thread "Drain the stability backlog chores")
+#7589 is now closed (owner-approved content fix, 2026-12-19). Still open: #8010 and #9104 (precision-gate reds), being drained in batches by another thread (#15798 batch 1, comment on #8010 2026-12-19) under qou-rlqb. Nothing left for this cluster item that is not tracked there; leave open until those two close.
+
+- **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) to turn the 3 red CI precision gates on `main` (`mpf_import_time_dps_audit.py --strict`, `never_raises_dps_audit.py --strict`, and the 2 remaining `h2plus` NEW dirty witnesses in `witness_raw_float64_audit.py --strict`) 100% green at the source (`Refs #8010`).
+- **2026-12-23 Red CI Precision Gates Greened (`#18023`, head `4f033dea83d6`, Ready, Refs `#8010`):** Turned **2 entire red CI precision gates 100% GREEN** at the source (`mpf_import_time_dps_audit.py --strict`: `EXIT 1 (6 files/46 sites) -> EXIT 0 (0 files/0 sites)`; `never_raises_dps_audit.py --strict`: `EXIT 1 (4 NEW/14 sites) -> EXIT 0 (0 NEW)`) + drained `h2plus-hpos-large.witness.json` `145 -> 0` raw f64s (leaving only `certify_hpos_small.py` [21m on 1-vCPU] as NEW once `#17573` merged!) + drained `q0_anchor_ratchet.py --strict` NEW unstamped `31 -> 29` (9/9 witnesses regenerated cleanly on Step-1 HEAD: 8/9 bit-for-bit identical + 1/9 `max_rel = 0.00e+00`; all QA gates + `KG-UPDATE: PASS`, 0 overlaps across 194 open PRs).
+
+- **2026-12-23T07:26:00Z (antigravity swarm):** Ready PR **`#18091`** (`Refs #8010`, branch `antigravity/9f1c-hpos-small-exact-2026-12-23`, head `1e965557ad99`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 185 open PRs): cleared `computations/probes/h2plus/h2plus-hpos-small.witness.json` **`367 -> 0` raw float64s** (368 fields across 73 cells verified `max_rel = 0.00e+00`, `q0Anchor = "independent"`, `ProcessPoolExecutor` + `--chunk`/`--assemble` resumable CLI). Together, PRs **`#18023` + `#18091`** turn ALL THREE red precision CI gates (`mpf_import_time_dps_audit`, `never_raises_dps_audit`, `witness_raw_float64_audit`) **100% EXIT 0 GREEN**.
+
+- **2026-12-23T08:23:00Z (antigravity swarm):** Gate-Greening Batch 3 Ready PR **`#18153`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-green-q0-anchor-and-never-raises-2026-12-23`, head `3224073fc8e5`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, 0 overlaps across 202 open PRs): turned **`never_raises_dps_audit.py --strict` EXIT 0 GREEN** (`1 -> 0` NEW via `gram_h3_det_factorization.py`), confirmed **`mpf_import_time_dps_audit.py --strict` EXIT 0 GREEN**, and drained **`q0_anchor_ratchet.py --strict` `26 -> 20` NEW** (`19` once `#18091` merges) across 6 fast producers (with `#18023` already MERGED onto `origin/main`!).
+
+- **2026-12-23T09:06:00Z (antigravity swarm):** Gate-Greening Batch 4 Ready PR **`#18167`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-q0-anchor-certifiers-batch4-2026-12-23`, head `7b96af3edce9`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, 0 overlaps across 166 open PRs): stamped `q0Anchor = "independent"` across 3 exact-rational certifiers (`r1_dirac_coulomb.py` sped up `>180s -> 96s` via exact geometric-sum closed form + rational `poly_x`, `hecke_mirror_probe.py`, `certify_c1.py`), 3/3 100% bit-for-bit identical, driving `q0_anchor_ratchet` NEW to `16` combined with `#18091` + `#18153`.
+
+- **2026-12-23T10:00:00Z (antigravity swarm):** Gate-Greening Batch 5 Ready PR **`#18215`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-q0-anchor-certifiers-batch5-2026-12-23`, head `c0b28a5d0af1`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 182 open PRs): **15-20x exact speedup on `certified_logint.py`** (100% bit-for-bit identical `2^-400` outward rounding) unlocking `certify_c5_darwin.py` (`>20m -> 262s`) & `certify_c5_expect.py` (`>40m -> 167s`) both stamped `q0Anchor = "independent"` (bit-for-bit identical), driving `q0_anchor_ratchet` NEW to `14` combined with `#18091`, `#18153`, `#18167`.
+
+- **2026-12-23T11:57:00Z (antigravity swarm):** Gate-Greening Batch 6 Ready PR **`#18285`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-sodium-like-q0-anchor-2026-12-23`, head `d922c06ff239`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 181 open PRs): exact Delta-E2 cancellation + `(l_a, l_b)` symmetry + bilinear Gram decomposition + hoisted Slater potentials in `sodium_like_second_order.py`, regenerating `sodium-like-second-order.witness.json` 100% bit-for-bit payload-identical with `q0Anchor = "independent"` (`q0_anchor_ratchet` NEW down to `13` combined with `#18091`, `#18153`, `#18167`, `#18215`).
+- **2026-12-23 (PR #18394, Ready):** Stamped `q0Anchor = "independent"` on the final 2 runnable `h2plus-certified-c5-*` certifiers (`certify_c5_dboc.py` `706s->33.7s` 21x & `certify_c5_nonad.py` `1160s->31.1s` 37x via certified FLINT Arb + moment-table speedup), driving `q0_anchor_ratchet` NEW down to `11` (`0` overlaps, `KG-UPDATE: PASS`).

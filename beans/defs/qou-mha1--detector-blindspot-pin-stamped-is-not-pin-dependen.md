@@ -2,13 +2,13 @@
 # qou-mha1
 $schema: bean/1.0.0
 title: 'detector blindspot: pin-STAMPED is not pin-DEPENDENT (symbolic payloads)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:20:24Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-20T18:36:41Z
 parent: qou-2002
 ---
 
@@ -98,3 +98,9 @@ Ran `computations/audits/pin_straddle_unguarded_audit.py` on current main. Stage
 - `qbeta_singularity_type_probe.py` -> `qbeta-decay-sdp-extended-ck.witness.json`: a documented, owner-ruled straddle (`straddleNote`, ruling Q-AVTQ-1, bean qou-5wuz). All `c_k_extracted_*` payload entries are drained to null (qou-p77d), so no pin-dependent number is read from the muon stamp; the probe fails on the all-null payload by design. Not a new defect.
 
 Not established: whether the 258 shape candidates hide further symbolic-payload or consumer-guarded cases; this was not swept. No code changed. Bean stays todo.
+
+## 2026-12-20: tenth mechanism fixed (PR #16415, issue #16414)
+
+The audit now recognises an exclusion guard (`if name in {...}: continue`, or `==`) and does not count its `.json` literals as a load; a separate read of the same file still counts. Self-test PASS with a new fixture; both historical real straddles (revisions 9ba8da4, 1ee6400) still flagged. Stage 2 on main: 2 modules -> 1. The one left is `qbeta_singularity_type_probe.py`, the documented owner-ruled straddle Q-AVTQ-1 (bean qou-5wuz). The 262 stage-1 shape candidates were not swept. Stays todo until #16415 merges.
+
+## 2026-12-20: closed. The PR named above merged into main.

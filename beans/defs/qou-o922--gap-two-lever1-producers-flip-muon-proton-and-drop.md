@@ -2,13 +2,13 @@
 # qou-o922
 $schema: bean/1.0.0
 title: 'GAP: two lever1 producers flip muon->proton and drop q0Anchor on re-run (qou-po7i, measured)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T22:13:38Z
-updated_at: 2026-11-29T10:24:37Z
+updated_at: 2026-12-22T10:37:57Z
 parent: qou-2002
 ---
 
@@ -441,3 +441,13 @@ ruling which pin.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 — closed: both producers are declared and their witnesses carry the stamp (lane D4, qou-sfms)
+
+Re-measured on qou main `11ee557d6c`.
+
+- The "Next step" above (*"Decide the intended pin for each, add a manifest entry under `ideal_muon` or `physical_proton`, THEN re-run"*) is done. `computations/q0_anchor_manifest.json` lists both `lever1_binding_core_characterization` and `lever1_binding_habiro_single_element_test` under `physical_proton`, added in `17a2dd12cc` (2026-12-13).
+- Both were then re-run and stamped. `lever1-binding-core-characterization.witness.json` and `lever1-binding-habiro-single-element-test.witness.json` both carry `q0Anchor: "proton"` with the proton `q0Value`; the latter was regenerated in `2568e9d2fd` (2026-12-15). So the silent flip-and-unstamp this item describes can no longer happen to these two.
+- The wider residue recorded on 2026-08-22 is the corpus-wide argv[0] anchor problem. That is open work item `qou-po7i` (*"q0 anchor is selected by sys.argv[0] — 2384 of 2785 producers undeclared"*), and refill is ratcheted by `q0_anchor_ratchet.py` (`qou-3f7a`, PR #17156). It is not carried here.
+
+Status → completed.

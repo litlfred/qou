@@ -9,7 +9,8 @@ tags:
     - conjecture
     - knots-particles-confinement
 created_at: 2026-12-15T19:37:55Z
-updated_at: 2026-12-15T19:37:55Z
+updated_at: 2026-12-22T11:20:23Z
+parent: b9cj
 ---
 
 Tracking bean for `conj:jsj-decomposition-linearity` (result-completeness case b). Owner card tap 19:34:37Z 2026-12-15, "Add trace part, keep volume open". The trace side is proved (tr_atomWord, AtomTracePoleOrder). The volume claim is open because each production nucleon block contains two averaged letters (σ+σ⁻¹)/2, so the atom word is not a braid and has no single closure.
@@ -31,3 +32,8 @@ What the branch-link wording adds (def:atom-word already defines branch links):
 So the headline equation holds for the uniform mean over branches (in simplicial volume, which equals hyperbolic volume when the summands are hyperbolic). It holds for a single branch only when branch choices are uniform per species. The wording "decomposes into exactly Z proton and N neutron hyperbolic pieces" is not literally right: there are also Z+N−1 composing spaces of volume 0, and a block closure need not be hyperbolic.
 
 Owner card (CKM thread): restate the volume claim as a proposition about the branch mean (cited Gromov/Soma, with a short Lean lemma for the mean), or keep it open. No content changed yet.
+
+
+## 2026-12-23 — thread "Close derivation gaps in mass and atomic work"
+The Lean lemma for the branch mean is written (`BranchMeanAdditive.branch_mean_two_species`). Additivity of the volume over blocks is its hypothesis (Gromov, Soma, cited). The restatement of the claim is still the owner's decision.
+Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (PR #18304, issue #18302). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.

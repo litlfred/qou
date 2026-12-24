@@ -1,5 +1,6 @@
 ---
 # qou-skf0
+$schema: bean/1.0.0
 title: Write proof sketches out as full narrative proofs (45 Proof (sketch) blocks + 25 candidates)
 status: todo
 type: epic

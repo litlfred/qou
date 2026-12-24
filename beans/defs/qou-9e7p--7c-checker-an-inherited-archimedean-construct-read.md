@@ -2,13 +2,13 @@
 # qou-9e7p
 $schema: bean/1.0.0
 title: '§7c checker: an inherited archimedean construct reads as gratuitous R'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:45:03Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T18:02:00Z
 parent: qou-rtxm
 ---
 
@@ -274,3 +274,17 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed: check-sidecars.sh still classifies per file; no inheritance-aware change found on main.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-22 claimed
+Thread "Complete the universe chapter, blocks A–M" (session_01Qmmkt4rWNKiWgFepCMM6CW). Scope: the checker only (tooling). The ℝ→K generalisation of the six files is not started; it needs an owner decision.
+
+## 2026-12-22 — PR open (session_01Qmmkt5ZMWZazqDu6gwQaua)
+Option 1, tightened: https://github.com/litlfred/qou/pull/17461 (issue #17460). Follows imports one hop in the same Lake root; downgrades only when the import is archimedean (STRONG, or ℝ + ordered tactic) AND the file uses one of its declarations, naming both. Measured over main's 13,413 .lean: base-ring-minimal 1,068 → 813. A path-only rule (any Transcendental/ import) cleared 865/918 inside Transcendental/ and was dropped. The MIXED class in section 2 was already fixed on main by the ORDERED demotion. Completes when 17461 merges.
+
+## 2026-12-22 18:02Z
+PR #17468 (issue in its body): the per-declaration inheritance check. 37 of 213 flagged files read as inherited. Close when it merges.
+
+- 2026-12-22 18:46Z: PR 17461 closed as superseded by PR 17468 (stricter per-declaration rule, with tests). Completes when 17468 merges. (session_01Qmmkt5ZMWZazqDu6gwQaua)
+
+## 2026-12-22 closed with evidence
+PR litlfred/qou#17468 is merged (merge commit 2145f1c488): the checker resolves archimedean constructs inherited through imports per declaration, with tests. The ℝ→K generalisation of the six files was never in this bean's checker scope and needs its own owner decision.

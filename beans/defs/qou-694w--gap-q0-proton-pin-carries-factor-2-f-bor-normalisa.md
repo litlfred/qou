@@ -8,7 +8,7 @@ priority: high
 tags:
     - fitted-input
 created_at: 2026-12-04T07:53:55Z
-updated_at: 2026-12-07T23:15:00Z
+updated_at: 2026-12-20T11:35:49Z
 parent: qou-myts
 ---
 
@@ -37,3 +37,13 @@ Claimed on sibling relay. Time-boxed angle: test, preregistered and in exact ari
 
 ## Result 2026-12-19 15:05Z — symmetrising-trace angle, scope (a) negative
 Preregistered (b5206e757e) and run (fe57012457) on branch claude/q0-pin-symmetrising-trace-2026-12-19; audit docs/audits/2026-12-19-q0-pin-normaliser-symmetrising-trace.md. Exact sympy over Q(q). F_Bor = |tr_M(beta_Bor)|[3]_q!/q^3 is NOT +-q^m times tau(beta), tau_TL(beta) (TL quotient), or any block share chi_lambda(beta)/c_lambda: 0 of 5. Reason: F_Bor carries the irreducible P(q)=q^12-3q^10+2q^8-4q^6+2q^4-3q^2+1 (q-form of 4+h^2-3h^4-h^6), dividing none of the candidates. Normaliser stays asserted; pin unchanged. PR waits on owner card (math PR rule). Bean stays open: a, k, c remain underived. Claim released after this angle.
+
+## Claim 2026-12-20 11:05Z (thread "Plan the attack on the proton mass law")
+Owner relay 2026-12-20 10:49Z "drain work item backlog ... no idle". Narrowing this bean against what landed 2026-12-15..20:
+- factor 2: restated as the Bloch class 4[ζ] = 2·2[ζ] of the letter's mapping torus m203 (PR #14717, merged; QOU/MassTheory/ProtonBlochRelation.lean). Algebraic half proved; Vol(m203) = 2Vol(4₁) cited; "the pin's volume is Vol(m203)" stays a named reading.
+- [3]_q!/q³: named reading as the colour-singlet (monic sl₃ antisymmetriser) closure, Lean ProtonNormaliserColourClosure.lean (PR #14723, merged); the 2026-12-19 symmetrising-trace angle is negative (above).
+- −12: six preregistered weight-0 routes negative (1-loop PR #14723; charts, cone, 4₁ Habiro, S₂, S₃ PR #14842, ready); second functional with 12 Selected landed 2026-12-18 (prop:proton-identity-second-mass-functional); weight-argument remark PR #16084 (draft).
+Remaining open: a derivation of the integer 12 (and of the residual w = +4.4776e-4 m_e). Proposed after #14842/#16084 merge: close the 2 and q⁻³ parts as named readings, keep this bean for the 12 only.
+
+## 2026-12-20 11:34Z update
+PR #14842 (six negative probes) and PR #16084 (rem:proton-twelve-weight-zero-search) merged. The 2 and q⁻³ parts are named readings with Lean on main; this work item stays open for a derivation of the integer 12 only. Claim released.

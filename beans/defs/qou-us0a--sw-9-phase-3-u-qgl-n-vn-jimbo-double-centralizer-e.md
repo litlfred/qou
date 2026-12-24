@@ -2,13 +2,13 @@
 # qou-us0a
 $schema: bean/1.0.0
 title: 'SW-9 (Phase 3): U_q(gl_N) + V^⊗n + Jimbo double centralizer End_{U_q}(V^⊗n)=im H_n(q)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T19:33:08Z
-updated_at: 2026-11-29T10:24:37Z
+updated_at: 2026-12-22T22:17:46Z
 parent: qou-59vq
 blocked_by:
     - qou-0h5k
@@ -75,3 +75,18 @@ Generic q over an ordered field is done: `range_jimbo_eq_commutant` / `_cartan` 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-22: checked; the remaining any-field case is covered by `QuantumGL.quantum_schur_weyl_duality` (any field, q nonzero and not a root of unity) of bean qou-qy9v, waiting for its PR. Close when that merges; a root of unity stays open.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Proved in PR 17382 (open, waiting for the owner's merge card): BraidKnotOctonion/QuantumGLNotRootOfUnity.lean, quantum_schur_weyl_duality, over any field with q nonzero and not a root of unity: the image of H_n(q) is the commutant of the U_q(gl_d) operators on V^{⊗n}, conversely, and V^{⊗n} = ⊕ M_λ ⊗ S_λ. U_q(gl_d) enters through its operators on V^{⊗n}, not as an abstract Hopf algebra. Close when the PR merges.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). The remaining any-field case is on main: `QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality`. U_q(gl_d) enters through its operators on V^{⊗n}. A root of unity was outside the re-scoped goal. Closed.
+
+## 2026-12-22 — completed (re-measured on main)
+The remaining scope was the any-field case, q not a root of unity. It is on main: `BraidKnotOctonion/QuantumGLNotRootOfUnity.lean` (c6d3c193ccc, 2026-12-22), over any field with q nonzero and not a root of unity: `range_rho_eq_commutant_notRoot` (image of H_{m+1}(q) = commutant of U_q(gl_d)), `uqImage_eq_centralizer_notRoot` (the other half), `quantum_schur_weyl_duality` (both with the decomposition). Highest weights: `mult_highestWeight`. No characteristic hypothesis.

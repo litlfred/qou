@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T22:17:25Z
-updated_at: 2026-11-29T10:24:09Z
+updated_at: 2026-12-22T17:26:00Z
 parent: c7vs
 ---
 
@@ -34,3 +34,9 @@ No change. The latest note above points at batch PR #8252, which is still open a
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T17:25:54Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Screened, released, stays open. On main: `QOU/MassTheory/ColouredJonesQHolonomic.lean` defines q-holonomic sequences over any commutative ring, proves that a sum with a WZ certificate is q-holonomic, and applies it to the unknot and the trefoil; the 4_1 operator is in `AJFigureEightAnnihilation`. Missing: the Borromean rings with equal colours N, and the general Garoufalidis-Le theorem. SIZE CHECK, NOT A PROOF: with q set to one random residue modulo 2^61-1, fitting recursions to the Habiro sum for J(N) found none of order <= 3 within the tried degrees (at most 300 unknowns, so not a lower bound), and an inhomogeneous one of order 4 with coefficients of degree <= 36 in q^N, solution space of dimension 2 at that degree. Script: /mnt/project-files/open-conjectures-lane/borromean-recursion-size-check.py. So a Lean proof through `isQHolonomic_of_inhom_wz_sum` needs an order-4 certificate in q, q^N, q^k, which has to be found by a creative-telescoping program first. That is the next step for whoever takes this.

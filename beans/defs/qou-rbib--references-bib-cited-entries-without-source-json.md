@@ -2,7 +2,7 @@
 # qou-rbib
 $schema: bean/1.0.0
 title: 'references.bib: 4 cited entries have no source JSON; check-references-bib --write cannot reproduce main'
-status: todo
+status: completed
 type: task
 priority: normal
 parent: qou-pcit
@@ -10,7 +10,7 @@ tags:
     - bibliography
     - generated-files
 created_at: 2026-12-11T14:10:00Z
-updated_at: 2026-12-11T14:10:00Z
+updated_at: 2026-12-22T16:52:00Z
 related: [qou-h0v1]
 ---
 
@@ -25,3 +25,5 @@ Next: add verified CSL-JSON sources for the four entries, list them in ORDER whe
   - check-references-bib.ts can no longer regenerate. 50 extracted references, folio/references/arxiv-1805.06739v2.sec-*.json, were added by PR #14633 (da2c22657) and are not in ORDER.
   - Even with those set aside, references.bib has drifted from the sources. jackson1999 and matheron1975 differ. lawler-limic2010, spitzer1976 and dlmf-ch10 are in the bib with no source and no citer.
   Left to the lanes that are editing these files. The bean stays open.
+
+- 2026-12-22 16:52Z (lattice-stiffness thread): done on main 63191e01e9. `bun scripts/check-references-bib.ts` prints "✓ references.bib matches folio/schema/references.ts", and `--write` changes only the `% Generated:` timestamp line (1 insertion, 1 deletion). The four original entries, the 50 arXiv section extracts and the drift entries are all resolved. Closed.

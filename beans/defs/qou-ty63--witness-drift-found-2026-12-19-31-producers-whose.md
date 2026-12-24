@@ -1,11 +1,12 @@
 ---
 # qou-ty63
+$schema: bean/1.0.0
 title: 'Witness drift found 2026-12-19: 31 producers whose re-run on main changes their witness'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-19T12:54:01Z
-updated_at: 2026-12-19T12:54:25Z
+updated_at: 2026-12-22T23:10:33Z
 parent: qou-5vkl
 ---
 
@@ -111,3 +112,17 @@ Not regenerated (other arcs): the qou-k54t downstream four, beta-stability-line,
 Re-running these producers changes their payload, so they stay in that baseline for their owners. Not yet bisected:
 l10n36-genus, error-attribution, closed-web-qilp, hecke-h3-exact-fingerprint, m1-kappa-site-distribution, m1-opp-sign-large-n, rev-e-infinity-block-sup-relaxation.
 Caveat from that thread: its container had no scipy or snappy, so a NOT_WRITTEN result there can come from the environment rather than the producer.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed (thread "Clear stalled milestone items, part 1", https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+Re-ran the drifted producers. Ten witnesses refreshed with no value moved, one broken import fixed (qbeta-e0-is-derived); they go in with the compute PR after #17401. Held for the owner because values move: alpha-multiple-excess, bridge-n-test (2), nucleon-down-quark-strand, nucleon-down-strand-self-energy, m-qclt-approx, normalization-reconciliation-phase5l2, probe-mup-dressing-attribution, qbeta-bring-embedding-magnitude, qbeta-c3-swing-gate, error-attribution.
+
+2026-12-22: m1-kappa-site-distribution, m1-opp-sign-large-n and rev-e-infinity-block-sup-relaxation re-run: no drift beyond rounding. Owner card posted on refreshing the eleven whose values moved.
+
+## 2026-12-22 closed
+PR #17570 merged. Producers with only metadata or rounding drift are refreshed and one broken import is fixed. The eleven whose values moved were refreshed in PR #17625 (owner card "Refresh all eleven").
+
+## Summary of Changes
+Producers with only metadata or rounding drift are refreshed and one broken import is fixed. The eleven whose values moved were refreshed in PR #17625 (owner card "Refresh all eleven").

@@ -39,3 +39,7 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — owner card follow-up (thread "Probe lattice stiffness and anisotropy")
 The probe asked for on the owner card already exists: draft PR #13543 (head 12ccf4f717, last updated 2026-12-12) ran stages 1 to 6, converged at N* = 23 under 1 keV and refuted the arm over the full Q_alpha range (18.44 to 25.89 %). Nothing is promoted. That PR's thread owns the next step, which is the owner's "promote?" question if any stage passes.
+
+## 2026-12-22 note (thread "Prove the 3D binding network conjectures")
+
+qou-11j1 now tracks settling conj:deformed-level-pairing-shell; this item stays the compute route (draft PR #13543).

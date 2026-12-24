@@ -2,12 +2,12 @@
 # qou-3kni
 $schema: bean/1.0.0
 title: 'Two conj: labels named by the pole-to-cusp producers have no carrier -- and neither producer can be re-run here to fix the docstring'
-status: todo
+status: completed
 pr: 8283
 type: task
 priority: normal
 created_at: 2026-09-14T19:57:29Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-22T12:42:48Z
 parent: b9cj
 ---
 
@@ -565,3 +565,7 @@ Out of library scope (the library is the Poincare polyhedron theorem for ideal t
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+
+## 2026-12-22 — completed (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measured on main. Item 1 done: both producers' Manuscript references now mark the labels, e.g. computations/snappy_cusp_seeding.py: "`pl-jsj-mass-integration-equivalence` [REMOVED -- see below]", "`denominator-zeros-as-sw-critical-points` [no carrier] (The two labels marked [no carrier] were blocks in the removed `descartes-universe/` chapter ... See bean qou-3kni.)"; same in q_pochhammer_seed.py. Item 3 done: computations/audits/docstring_label_carrier_audit.py measures the surface. Item 2: thurston-relaxation.md:9 now hedges, "is expected to equal the number of ideal tetrahedra ... (the GB--PL bijection)"; whether to restate it is the mathematical question already tracked by qou-mfdq.

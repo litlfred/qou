@@ -5,8 +5,11 @@ title: 'GAP: thesis statements that need Dist(G) of a formal group in Lean'
 status: in-progress
 type: task
 priority: normal
+tags:
+    - github-issue
 created_at: 2026-12-04T07:07:21Z
-updated_at: 2026-12-04T08:24:19Z
+updated_at: 2026-12-22T11:22:38Z
+parent: qou-rtxm
 ---
 
 From the 2026-12-04 Lean backfill of the leitner2005 folio (issue #11200 thread). No Lean object Dist(G) (distribution algebra of a formal group) exists yet, so these 13 blocks have no honest Lean statement: lem:product-lemma (6.2.11), lem:commutator-lemma (6.2.6), prop:change-of-coordinates (6.3.1), prop:commutative-model (6.2.2), prop:morphism-to-skew-poisson (6.3.3), prop:skew-poisson-from-group (6.2.5), prop:spl1-to-fg1 (6.3.2), prop:weak-deformation-family (6.2.9), prop:change-of-basis (5.1.3), prop:ug-first-order (3.2.3), thm:main-equivalence (1.0.1), plus the field-case Gröbner results prop:field-normal-forms (3.1.5) and prop:field-gs-criterion (3.1.6), which need the general-A Def 5.1 theory. Next honest step: define Dist(G) for QOU.FormalGroups.FormalGroupLaw (dual of the coordinate ring, Dieudonné II.2), prove the basis {delta^I} (Prop 5.1.3), then state the rest. Do not add trivial-true placeholders.
@@ -31,3 +34,7 @@ From the 2026-12-04 Lean backfill of the leitner2005 folio (issue #11200 thread)
 
 
 2026-12-04: Prop 3.2.3 done (e58465d21, PoissonAlgebra.ordSym_mul, sorry-free; abstract algebra with ε central killing commutators, U𝔤_λ/PBW not constructed). Still open: 6.2.5, 6.2.9, 6.3.x, 1.0.1.
+
+
+
+Also tracks GitHub issue https://github.com/litlfred/qou/issues/12088 (#12088: Formalise affine group schemes and formal-group infrastructure in Lean (layered)), linked 2026-12-22 when the owner chose "File all of them".

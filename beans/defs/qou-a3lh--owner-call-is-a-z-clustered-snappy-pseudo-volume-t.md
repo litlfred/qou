@@ -2,14 +2,14 @@
 # qou-a3lh
 $schema: bean/1.0.0
 title: 'OWNER CALL: is a Z-clustered SnapPy pseudo-volume the right geometric input to A(K) at all?'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-09-12T20:15:44Z
-updated_at: 2026-11-29T10:25:30Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-v2om
 ---
 
@@ -97,3 +97,15 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). OWNER CALL, unanswered (PR #8444 closed unmerged); belongs on a card. Grouped under Theme G (geometry, spectra and owner calls).
+
+## 2026-12-20 — triage (thread "Build a hyperbolic 3-space library in Lean", backlog drain)
+Owner call (title). No agent work until a card is answered; it needs a decision card in the binding/A(K) lane, not in the hyperbolic library.
+
+
+
+## 2026-12-24 01:27Z owner answer, claimed
+litlfred chose "Recompute a true volume" on the card in 'Derive the strong binding terms', and that thread is doing the work. Do not reassign.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via owner ruling ("Recompute a true volume", 2026-12-24T01:27Z) and merged PR #18635 (`c14cb8019e`, merged 2026-12-24T12:26:50Z, closes #18634): all 16 probes recomputed on true atom-word volume and audited in `docs/audits/2026-12-24-a3lh-true-volume-of-the-atom-word.md` on `origin/main`.

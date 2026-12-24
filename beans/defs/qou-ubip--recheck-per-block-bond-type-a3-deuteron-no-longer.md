@@ -1,5 +1,6 @@
 ---
 # qou-ubip
+$schema: bean/1.0.0
 title: 'RECHECK: per-block bond type A=3 — deuteron no longer recovers the per-block bond on β_Bor'
 status: completed
 type: task

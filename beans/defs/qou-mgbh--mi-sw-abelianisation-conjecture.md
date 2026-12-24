@@ -27,3 +27,5 @@ RESEARCH: Yekutieli's multiplicative integral is not defined in Lean/Mathlib; th
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: structural carriers and constructions (card G2).
+
+2026-12-22 (thread "Complete the lifting and climax-volume results"): `conj:mi-sw-abelianisation` is restated on branch `claude/project-thread-r08moh` (owner card, "Compare the group elements"): the integral equals exp(a_D^(n) H). Proved for the path-ordered integral around a circle, granted the Cartan hypothesis (`tendsto_orderedProd_circle`). Open: the Cartan hypothesis, the surface-ordered to path-ordered limit, the jet prolongation step.

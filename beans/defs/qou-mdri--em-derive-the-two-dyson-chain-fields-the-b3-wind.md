@@ -16,3 +16,7 @@ Source: thread "Map the open problems behind the accuracy gap" (2026-11-29), map
 
 ## Done when
 Each field derived or recorded as an irreducible premise.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

@@ -2,14 +2,14 @@
 # qou-q0gw
 $schema: bean/1.0.0
 title: 'α-decay Q_α: split inherited binding-slope error from α-specific (B_α, preformation)'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - compute-accuracy
     - alpha-decay
 created_at: 2026-11-27T19:46:04Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-20T11:06:00Z
 parent: qou-myts
 ---
 
@@ -62,3 +62,6 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 ## 2026-12-15 — re-check for the binding hand-off (thread "Derive the binding slope across the α step"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 The hand-off said preregistration c505af1f2 ("one radius law for Coulomb and α") "has not been run". It has: commit 763c6c9d80 (2026-12-04), `computations/probes/coulomb_alpha_one_radius/coulomb-alpha-one-radius.witness.json`, `checks` all true (R1, R2, R3, P1, P2). P1 settles "Next 3" above as ratios: quasi-spin W = N(Ω−N+1) gives S(²¹²Po)/S(²¹⁰Po) = 5 and S(²¹⁴Po)/S(²¹⁰Po) = 8 against empirical 8.09 and 13.14 (−0.21 and −0.22 dex); the Mayer–Jensen rule misses by −1.61 dex. "Next 1" and "Next 2" were done 2026-11-27 (#9672). The inherited binding-slope part is the α-step slope work (PR #14510, merged 2026-12-15).
 Still open, so the bean stays todo: the radial-overlap constant κ (only ratios are derived), and the barrier-side miss for ²²²Rn, ²²⁶Ra, ²³⁸U (S_req > 1, which no preformation S ≤ 1 can close).
+
+## 2026-12-20 — completed (thread "Plan the attack on the proton mass law", backlog drain)
+The title's goal, the split, is done and on main: Q_α = B_α − ΔB (Lean QOU/Nuclear/AlphaQInheritance.lean), probe computations/probes/alpha_qalpha_inheritance/ (inherited share 93 % at the median), scorecard relabel PR #9672 (merged), preformation bound AlphaPreformationBound.lean, seniority ratios AlphaSeniorityPreformation.lean (PR #10004), inherited slope work PR #14510 (merged). The two items still open are different questions and move to their own beans: qou-o6v0--α-preformation-derive-the-radial-overlap-constant (radial-overlap constant κ) and qou-pw9z--α-decay-barrier-side-miss-for-222rn-226ra-238u-s (barrier-side miss for 222Rn, 226Ra, 238U).

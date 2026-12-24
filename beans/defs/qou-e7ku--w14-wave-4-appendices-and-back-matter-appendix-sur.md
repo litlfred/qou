@@ -9,7 +9,7 @@ tags:
     - voice-audit
     - fourth-wall-lean
 created_at: 2026-11-20T17:30:00Z
-updated_at: 2026-12-14T23:48:59Z
+updated_at: 2026-12-22T13:34:20Z
 parent: qou-d4kh
 ---
 
@@ -27,3 +27,7 @@ Status 2026-12-14 (milestone drain qou-sfms, batch C): bun folio/pipeline/voice-
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: exposition. Verdict: open; card E (prose changes are owner-gated). Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-22T13:34Z thread "Drain the exposition backlog lane"
+
+2026-12-22 re-measure (exposition lane), voice-leak-audit.ts on main b1a81f4928: the hits have come back since 2026-12-14. Corpus-wide L1 72, L2 254, L3 41 (L1 and L2 name Lean or its declarations in prose; L3 is first person). Largest: mass-theory 22/67/13, introduction 12/62/0, mass-endomorphism 6/27/1, braids-and-knots 9/20/2, appendix-standard-model 6/18/0, molecular-construction 2/17/2, quantum-observable-universes 9/11/5. New prose keeps adding them. Rewording is a content change, so it needs an owner card.

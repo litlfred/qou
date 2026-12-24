@@ -8,7 +8,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-10T07:03:49Z
-updated_at: 2026-11-29T10:26:21Z
+updated_at: 2026-12-22T10:40:00Z
 parent: qou-3e6w
 ---
 
@@ -94,3 +94,11 @@ Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m,
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## claim 2026-12-22
+
+Claimed by thread "Prove the 3D binding network conjectures" (drain lane D3, qou-10v9 part 2).
+
+## Re-measured 2026-12-22: still open, left unstaffed (claim released)
+
+No change on main. PR #8393 merged but adds only capped tables, which cannot prove G1 (see above). Parent `qou-3e6w` records the owner ruling of 2026-11-22 (owner-rulings.md row 503, "Keep as math, drop the link"): the REV_n arc is standalone combinatorics with no downstream row, "left unstaffed on purpose (low priority); revisit only if the owner asks". Drain lane D3 therefore releases the claim without work. Do not close.

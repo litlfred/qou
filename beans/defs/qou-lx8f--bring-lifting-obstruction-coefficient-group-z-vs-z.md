@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-10-12T19:14:41Z
-updated_at: 2026-11-29T10:24:36Z
+updated_at: 2026-12-22T17:26:00Z
 parent: qou-vo9t
 ---
 
@@ -136,3 +136,7 @@ File `QOU/Core/Cech/BringKappaZeroMod2.lean` (copy: /mnt/project-files/handoff/q
 - `euler_class_mod2_eq_zero`: its ℤ/2 reduction is a coboundary.
 This is nerve Čech cohomology, not integer arithmetic. It shows both corpus readings are true of one class. To-do 1/3 (which band the tower carries) is still undefined in the corpus, so it is the owner's. Lands as a follow-up to PR 16031 once that merges, or the mlo7 thread can take it into 16031.
 - 17:40Z: mlo7 thread asks: open as my own follow-up after 16031 merges. Put the three generic lemmas into Core/Cech/TriSurface.lean next to deg_cob (ring-only; mod2 lemma needs a ZMod import). Plan agreed.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Screened by lane B1, not claimed: what is left is the owner's choice of band, plus the follow-up file already agreed with the thread that owns PR 16031.

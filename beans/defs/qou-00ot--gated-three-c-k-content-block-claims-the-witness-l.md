@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: high
 created_at: 2026-09-14T08:02:26Z
-updated_at: 2026-09-14T18:11:17Z
+updated_at: 2026-12-22T16:21:58Z
 ---
 
 Found 2026-09-14 while tracing the D2 convention finding (PR #7343, qou-cds1)
@@ -137,3 +137,5 @@ The block's filename says conj- while its kind is `proposition`
 (prop:qbeta-c-k-closed-forms) and its body calls its own contents conjectures.
 Noted, not touched — a kind change is a Sec 3b propagation question, not part of
 this bean.
+
+2026-12-22 (thread "Clear the stabilization platform chores"): fourth instance for this list. qbeta-transfer-eigenvalue-proof, re-run on the committed q-beta-operator-valued-N3 witness, gives c_3 = -974.12 against the model -2.0098, and that witness has eps_N2 = 602 ppm. rem:q-beta-gamma-gamma-canonical-derivation still says c_3 = -2 is empirically validated (112x residual reduction). Not edited.

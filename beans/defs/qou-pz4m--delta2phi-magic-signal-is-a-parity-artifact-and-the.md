@@ -2,13 +2,13 @@
 # qou-pz4m
 $schema: bean/1.0.0
 title: delta2-Phi magic signal is a parity artifact, and the K=10 table has no producer
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T00:00:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-20T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -114,3 +114,14 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20 re-measure on main d50adb012f (thread "Drain the stability backlog chores")
+- Defect 1 settled: the block is now conj:magic-numbers-from-q, and its scope states the parity result and that the magic numbers are not maxima.
+- Defect 2 settled: the K = 10 values were reproduced from the retired producer (fsh-guts/deprecated/computations/shell_closure_compute.py --kmax 10) and are recorded in computations/probes/delta2phi_semf_pairing_probe.py (Z = 8 gives 33.2497).
+- Defect 3 open: lean/QOU/MassTheory/MagicNumbersFromQ.lean still defines Phi_signal as a three-entry table that ignores q, and stores the second-difference values as if they were Phi. No other Lean file uses its theorems (two docstring mentions in LaurentWalkCompute.lean). Owner card P posted in this thread: state the conjecture in Lean and move the table to fsh-guts (recommended), relabel it, or leave it. Narrowed to Defect 3 pending that card.
+
+## 2026-12-20 owner card P answered: "State it, bin the table"
+PR #16141 (issue #16140): the table and its theorems are in fsh-guts at retired-lean/magic-numbers-table-2026-12-20/; MagicNumbersFromQ.lean now states the property as a Prop with no instance claimed. lean-direct exit 0, no sorry. Complete this item when it merges.
+
+## 2026-12-20 completed (thread "Drain the stability backlog chores")
+PR #16141 merged: the q-independent table is in fsh-guts, and the Lean states the conjecture as a Prop with no instance claimed. Defects 1 and 2 were already settled on main. The conjecture itself stays tracked by qou-5zjp.

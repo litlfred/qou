@@ -1,5 +1,6 @@
 ---
 # qou-q6ji
+$schema: bean/1.0.0
 title: 'Epic: MathlibExt: quantum 6j infrastructure'
 status: in-progress
 type: epic

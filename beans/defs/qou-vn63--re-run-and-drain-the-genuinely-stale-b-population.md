@@ -1,13 +1,14 @@
 ---
 # qou-vn63
+$schema: bean/1.0.0
 title: Re-run and drain the genuinely-stale B-population producers
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:06:29Z
-updated_at: 2026-12-19T16:41:28Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-5vkl
 ---
 
@@ -46,3 +47,20 @@ Left, because the re-run moves values (needs the owner of each to accept):
 Not re-run: sublemma-2-1-deuteron-branching (no producer writes that file name; sublemma_2_1_alpha_shift_extract writes a different witness), bpp-higher-a-sparse (resumable long driver).
 
 2026-12-19 16:41Z: partial drain merged in PR #15771; the remainder is still open.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 (thread "Clear stalled milestone items, part 1"): re-measured. What remains is only witnesses whose values move on a re-run, which need the owner's acceptance, the same class as the list on qou-agvb. That list is being diagnosed by thread "Update the shape-of-a-drum work for the vacuum ring"; these belong on the same card.
+
+## 2026-12-24 no owner question left (thread "Clear stalled milestone items, part 1")
+The ruling of 2026-12-22 22:07:01Z ("Refresh, work items for bugs") covers moves that trace to an owner ruling, a constants update or run noise; PR #17734 applied it. A further moved value needs its cause traced, not a new card, unless the cause is none of these.
+
+## Progress 2026-12-24T13:18:09Z (PR #18855 open; Worker 12 forensic audit)
+
+- **PR #18855** (OPEN, Ready, `antigravity/vn63-stale-b-population`): stamps 15 baseline-grandfathered producers (`qou-6irj`) and records the complete `qou-vn63` forensic triage.
+- **Forensic finding (Worker 12):** 0 stale PRIMARY B-population producers remain; the only moved producer is `em_linking_invariant_scoping.py` (7% Coulomb value shift).
+
+## Progress 2026-12-24T14:25:28Z (PR #18855 merged; kept open for sole moved producer)
+
+- **PR #18855** (`eedceeee4d6`, MERGED): landed full `qou-vn63` forensic triage — 0 stale PRIMARY B-population producers remain; kept open solely to dispose of `em_linking_invariant_scoping.py` (7% Coulomb value shift).

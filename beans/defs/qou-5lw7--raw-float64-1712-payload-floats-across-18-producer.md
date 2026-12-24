@@ -165,3 +165,8 @@ concluding anything about this queue.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8282, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-20 (thread "Drain the stability backlog chores")
+The blocking raw-float64 ratchet was red on main: 2 new dirty witnesses (kratzer-zf3c, bring-123-completeness). PR #16129 fixes both producers at source; NEW dirty 2 -> 0. Corpus now: 736 witnesses, 13,634 raw float64 fields (was 1,600 and 541,950).
+
+## 2026-12-20 PR #16129 merged: raw-float64 ratchet green on main (NEW dirty 0).

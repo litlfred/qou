@@ -1,5 +1,6 @@
 ---
 # qou-6dtd
+$schema: bean/1.0.0
 title: 'Q2-Rec-3: Draft lecturer-cadence story leads for 149 headless sections + run Milnor H1-H8 exposition-swarm-drain (DO-NOT-TOUCH-DERIVATIONS)'
 status: todo
 type: task

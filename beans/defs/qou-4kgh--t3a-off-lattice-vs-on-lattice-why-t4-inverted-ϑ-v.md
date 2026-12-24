@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-30T16:59:40Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T11:29:11Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -36,3 +36,9 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8448, closed o
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Batch PR #8448 closed unmerged; open as stated. Grouped under Theme G (geometry, spectra and owner calls).
+
+_2026-12-22T11:16:26Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Still blocked, released.** Blocker `qou-cds1` is still `todo`.
+Checked against qou `main` at `7411057e3e`.

@@ -5,7 +5,7 @@ title: 'GAP: binding asymmetry term is about half the textbook size in the 3D te
 status: in-progress
 type: task
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-24T02:07:21Z
 parent: qou-v2om
 ---
 
@@ -24,3 +24,44 @@ Corpus oscillator shells (N+1)(N+2) with radius-law hbar*omega give A*d 59/56/53
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-v2om` by the owner-approved 2026-11-22 rule (orphans get a topical epic): binding asymmetry GAP; same epic. Old parent: none.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** a derivation of the missing symmetry-energy curvature (about 8.30 MeV per (N-Z)^2/A); the ladder spacing that supplies it rests on an underived radius law.
+
+## 2026-12-23 claimed (thread "Derive the asymmetry and pairing energy", session https://claude.ai/code/session_01Qmmkt7Esad6VGmhmBH7qnK)
+Question taken: can the packed one-nucleon-per-site network give the missing symmetry energy or any pairing strength? Lean first, over commutative rings; no measured value enters. Not taken: qou-qve5 and qou-8d6i (other threads), the bond weight, the shell term.
+
+## 2026-12-23 result (thread "Derive the asymmetry and pairing energy")
+With one nucleon per site, any hop between sites has zero compression to the packed states (Lean `PackedNetworkNoTransfer`: `CAR.hop_compression`). So the kinetic half of the symmetry energy cannot come from the bond network; it needs the premise that nucleons spread over several sites, with a hop size (through d) and a double-occupancy cost U. At second order label exchange survives (`CAR.hop_mul_hop`). For filled levels the sign of the symmetry term is proved for any non-decreasing spectrum (`LevelFillingAnySpectrum.sym_nonneg`). Not excluded: another like/unlike bond weight. Still open: the hop, U, d.
+On branch claude/project-thread-tlhozq, 802a3f71d1; audit docs/audits/2026-12-23-packed-network-asymmetry-pairing.md. Owner card pending on the PR.
+
+## 2026-12-23 PR 18356 with the merge steward
+Head b3988ff79f, issue #18350, owner tap 13:55:25Z covers the merge. Follow-up (owner tap 13:57:41Z, "Yes, derive both quantities"), not yet in a PR: hop t = hbar^2/(4 m d^2) and on-site cost U = 7/6 or 3/2 of the Delta-N splitting, on premises H1-H3 of the note 2026-12-23-hop-size-and-on-site-cost.md. U/t is about 138, so nucleons stay one per site; hopping gives at most 288 t^2/U, about 4.8 MeV per nucleon, against 8.3 missing. Bean stays open: needs more sites than nucleons, or another premise.
+
+## 2026-12-23 PR 18416 merged (3499993eea), claim released
+The hop and on-site cost result is on main: docs/audits/2026-12-23-hop-size-and-on-site-cost.md, Lean `QOU/Nuclear/OnSiteCostAndHop.lean`. This bean stays open. Open work: a derivation with more sites than nucleons (or another premise for the kinetic part), the spacing d, and the pairing strength G. Not in Lean: the operator-norm step of the 288 t^2/U bound.
+
+2026-12-24: held for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so ask on a card before a pull request.
+
+## 2026-12-24 claimed again (thread "Derive the asymmetry and pairing energy", session https://claude.ai/code/session_01Qmmkt7Esad6VGmhmBH7qnK)
+The linear part is twice the quadratic one for bonds and one-shell pairing (Lean `IsospinSectorBondCount`, `IsovectorPairingIsospin`). The underived second half of production's coefficient and kappa_ss can be replaced by the model's bonds, 4.4 to 5.0 MeV; the medians then become 1.35 / 30.4 / 16.7 percent (binding / beta / alpha), or 0.95 / 21.7 / 17.7 with the kinetic linear part, which is a premise (strong isovector pairing). Production: 0.54 / 12.0 / 17.9. Not wired.
+Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmetric-symmetry-term-and-pairing.md; probe computations/probes/isospin_symmetric_symmetry_term/. No PR yet: owner card first.
+
+2026-12-24, later: the canted isospin state (lowest state with one isospin direction per site; Lean `CantedIsospinTetrahedron`) replaces the placement average. Bond coefficient 6.4 to 7.8 MeV; with a_kin D^2/A alone 0.60 / 22.2 / 18.4 percent. Assumes the product-state rule. Left: beta energies about 1 MeV too large, near constant in A. A Weyl surface factor on a_kin was tested and its sign is not fixed by the model.
+
+2026-12-24, correction: the canted bonds and a_kin D^2/A exclude each other (Lean `CantedHopOverlap.motion_never_raises`), so 0.60 percent is not evidence for the sum. Consistent states give a bulk coefficient of 8 to 11 MeV, against 23 for the sum. Next: a pair that attracts and cannot share a site.
+
+2026-12-24, finer spacing: at r0 = 1.172 fm motion costs 16.0 to 20.4 MeV per nucleon against 15.4 from all bonds, at every spacing tried; coefficient 7.4 MeV and no gap at the mode spacing 1.414 fm (docs/audits/2026-12-24-finer-spacing.md). Open choice: bond energies are net (motion included), or an attraction of 16 MeV or more per nucleon is missing.
+
+2026-12-24, owner ruling 07:09:53Z: bond energies are net (motion included). Under it the bulk symmetry coefficient is a_kin 11.67 + bonds 6.16 = 17.8 MeV against 23.3 in production; 5.5 MeV not derived. Open: how the motion energy is shared between like and unlike bonds. Note and Lean (NetBondSymmetryTerm) wait for PR 18747 to merge.
+
+2026-12-24: share of motion in the bonds. Inside the nucleus it is equal per pair at N = Z; with the bond law to first order the bulk symmetry coefficient is 20.2 MeV (bonds act on pairs alike in space only) or 15.9 (on all pairs), against 23.4 in production. Open: which pairs a bond acts on. The isolated-pair rule (22.3) is not used, its motion is 2 to 3 times too large.
+
+2026-12-24: with bonds and cells at the neighbour distance (the model counting) the bulk symmetry coefficient is 16.9 MeV, replacing 15.9 and 20.2; 6.4 MeV of production not derived.
+
+2026-12-24, after the owner asked for derivation from first principles (07:39:36Z): NOT DERIVED. 15.9, 16.9, 20.2 and 32.6 MeV differ only by the rule for which nucleons share a bond; no operator fixes it. No more variants. Next link: the pair operator on spin, isospin and position from the postulates (docs/audits/2026-12-24-symmetry-term-assumptions.md, on the branch, waits for PR 18747).
+
+2026-12-24: w_like/w_pn = 0.788 averages over all six-strand flavour states (20 pn, 15 pp); only 8 and 4 of them are two nucleons (isospin doublets). On those the ratio is 4.41 and the isospin 0 weight is negative. The pair word has no spin and no position. Probe pair_word_two_nucleon_states (branch, waits for PR 18747).

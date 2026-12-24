@@ -2,13 +2,13 @@
 # qou-ng7j
 $schema: bean/1.0.0
 title: Detector is blind to non-y_lambda convention-C quantities (tr_M, z); Schur-Weyl is the real per-weight test
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T18:42:38Z
-updated_at: 2026-12-15T12:33:22Z
+updated_at: 2026-12-20T18:36:42Z
 parent: qou-cdx1
 ---
 
@@ -426,3 +426,13 @@ Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
 
 ## 2026-12-15 — convention-C theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
 Checked, stays open: its work is not a site count the audits close (a detector to build, a table or block to fix, a result to redo in convention D, or an owner ruling). Residue counts now live on qou-wgta.
+
+## 2026-12-20: close conditions measured on main; docstring PR #16417 (issue #16416)
+
+1. `computations/atomic-tr-m-mpfr-50dps-proton.witness.json` (regenerated 2026-12-19) holds the deuteron trace 0.151968339204231607592665697751..., the convention-D value.
+2. `computations/rho_k_h3a_lp_dual.py` re-run: exit 0, Schur-Weyl residual 5.9e-51 PASS (only provenance changed, so the witness was not recommitted). The same atomic witness's `peel_cross_check` computes the trace from the braid word by the Markov axiom at z_D, never reading y_lambda, and agrees with the bridge to 1.2e-51: this is the independent per-weight confirmation asked for above.
+3. PR #16417 documents in `_is_convention_c` that tr_M, z at other pins and derived quantities are not seen, and names the audits that do cover tr_M in derivation docs and z bindings in code.
+
+Close when #16417 merges. Not done: the controlled `markov_convention` vocabulary in the witness schema (2026-10-10 note) is a separate item and stays open somewhere; it is not in this bean's close condition.
+
+## 2026-12-20: closed. The PR named above merged into main.

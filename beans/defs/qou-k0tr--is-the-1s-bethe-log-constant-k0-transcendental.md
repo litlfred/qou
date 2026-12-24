@@ -10,7 +10,8 @@ tags:
     - transcendence
     - hydrogen
 created_at: 2026-12-19T15:30:00Z
-updated_at: 2026-12-19T17:35:00Z
+updated_at: 2026-12-22T11:20:25Z
+parent: b9cj
 ---
 
 Open conjecture. Do not complete this bean until the mathematics closes (AGENTS.md 13a).

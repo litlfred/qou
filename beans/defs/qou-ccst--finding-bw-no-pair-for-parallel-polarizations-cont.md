@@ -2,12 +2,12 @@
 # qou-ccst
 $schema: bean/1.0.0
 title: 'FINDING: BW ''no pair for parallel polarizations'' contradicts tree-level QED'
-status: todo
+status: completed
 type: task
 tags:
     - quark-state
 created_at: 2026-11-15T08:24:51Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T11:00:00Z
 parent: qou-qs0e
 blocking:
     - qou-qs2u
@@ -34,3 +34,7 @@ Side findings, not fixed:
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8472, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-22 — claimed (drain round 4; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+
+Completed (re-measured on main 2ac0bf91411): (a) is done (the paper no longer claims agreement with QED, 2026-11-15 section above), and (b) was explored. The three side findings are gone: `predicted-spectra/breit-wheeler-pair-production-derivation.md` no longer exists (the block is now `knots-particles-confinement/breit-wheeler-pair-production.md`, where grep finds no "E_pair = 2m_e" setting), `folio/references/star2021bw.json` has the PRL 127 (2021) title "Measurement of e+e- Momentum and Angular Distributions from Linearly Polarized Photon Collisions", and no Breit–Wheeler block mentions ATLAS.

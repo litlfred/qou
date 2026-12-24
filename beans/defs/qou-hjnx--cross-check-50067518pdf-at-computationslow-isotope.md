@@ -2,14 +2,14 @@
 # qou-hjnx
 $schema: bean/1.0.0
 title: Cross-check 50067518.pdf at computations/low_isotope_mass_table.py
-status: todo
+status: completed
 pr: 8380
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:36:35Z
-updated_at: 2026-11-21T15:15:34Z
+updated_at: 2026-12-24T11:41:00Z
 parent: qou-8hur
 ---
 
@@ -60,3 +60,6 @@ Category: citation/library. Verdict: open; citation or cross-check queue; each c
 
 ## 2026-12-19 result (PR #15905)
 Digitised the [platter2005tjon] Fig. 2 band from tjonalpha2.ps (two lines, slopes 3.817 and 3.961; the axis check against the experiment cross passes). All four Fujita–Miyazawa arms (B_t 8.57–8.65, B_α 28.32–28.51 MeV) lie INSIDE the band. The unspliced 3D pair (9.132, 27.063) lies outside the plotted B_t range and below the extended lower line. The probe was preregistered and the outcome matched. Scope (a): consistent with the band, not derived from it. Probe computations/deltalambda/tjon_band_position_probe.py. Done when PR #15905 merges.
+
+## 2026-12-24 11:41Z — closed post-merge (qou-bstl audit)
+Verified landed on `origin/main` (`c02fe860a7a`) via merged PR #15905 (`1b2fe7f3670`): `computations/deltalambda/tjon_band_position_probe.py` and `computations/deltalambda/tjon-band-position.witness.json` are on `origin/main`, satisfying 'Done when PR #15905 merges'.

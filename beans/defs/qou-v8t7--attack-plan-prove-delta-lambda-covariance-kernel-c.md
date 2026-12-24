@@ -2,13 +2,13 @@
 # qou-v8t7
 $schema: bean/1.0.0
 title: 'ATTACK PLAN: prove Delta_lambda covariance kernel Cov(f,Sc2)<=0'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:29:34Z
-updated_at: 2026-12-19T19:00:00Z
+updated_at: 2026-12-24T02:13:09Z
 parent: b9cj
 ---
 
@@ -54,3 +54,15 @@ Theme: Δ_λ / Plancherel and hook combinatorics (card G3, park).
 ## 2026-12-19 19:00Z — claimed (thread "Finish Δm_np and β-decay readout PRs", session https://claude.ai/code/session_0151ZZJx171GJbSGxQdtUrzy)
 Coordinator assignment; backup qou-085a. Coordinating with the zero-fit thread (holds qou-r91v on the same kernel). Plan: read the 2026-11-27 square-law audit and legs A2 (qou-ogrk) / A3 (qou-4wl1) / A1 DPP (qou-g0n2), then preregister one bounded-s attack before any compute.
 19:20Z corpus check before any new attack: the Descartes/Laguerre zero-counting idea for M_α is already covered (docs/audits/2026-07-26-covariance-kernel-A2-nu-sign-structure.md: ν_v has 5–9 sign changes; the partial-sum Laguerre form needs first-order dominance, stronger than the concave order that fails at n = 13 per qou-ogrk). I have no fresh mechanism for the kernel. Owner card posted (thread above), recommending the h315 finite-n bound on ρ_P and V_D/V_A (40.5× headroom, docs/audits/2026-09-04-covariance-kernel-M1-k5r5-ratio-route-is-the-target.md). Literature pointers for an explicit finite-n rate: Fulman, Stein's method and Plancherel measure (arXiv math/0305423); Fulman, inductive Berry–Esseen for character ratios (math/0503227); Fulman, martingales and character ratios (math/0402409). These give rates for the transposition character ratio; whether they extend to the 3-cycle ratio with Σλ_i² is not checked.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: an explicit finite-n rate for the 3-cycle character ratio under Plancherel measure; the Fulman papers above are the starting point.
+
+
+
+## 2026-12-24 02:12Z claimed
+Claimed by 'Derive electric charge from braid writhe', after its second reading of slck.
+
+
+
+## 2026-12-24 02:13Z next step corrected (electric charge thread read it; claim released)
+The finite-n Fulman route is blocked by docs/audits/2026-08-28-covariance-kernel-M1-fulman-stein-finite-n.md: those theorems bound a distribution's distance from the normal law, not the sign of a covariance. The live target is the explicit finite-n bound on rho_P and V_D/V_A (2026-09-04 audit, qou-k5r5). That proves only M_1 > 0, not the full inequality. 16 routes are recorded as failed, and no new one was found. Next step: qou-k5r5.

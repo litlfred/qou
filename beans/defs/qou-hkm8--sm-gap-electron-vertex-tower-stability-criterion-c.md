@@ -8,7 +8,7 @@ priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:50Z
-updated_at: 2026-12-19T09:00:00Z
+updated_at: 2026-12-23T11:32:31Z
 parent: qou-4iop
 ---
 
@@ -39,3 +39,7 @@ The register thread allocated N62 (N55–N58 to PR #14089, N59–N61 to PR #1409
 
 ## 2026-12-19 — N69
 The register thread allocated **N69** (N54 and N62 are used labels). PR #14085 (commit e824bccc88) adds the N69 row, points F12 at it, raises the count 14 → 15 via `named-choices-ratchet.py --update --admit`, places N69 as a root with no dependents, and records the ruling in `docs/coordination/owner-rulings.md`. Close this bean when #14085 merges.
+
+## 2026-12-23: N69 narrowed (PR #18232)
+
+Proved in Lean (`QOU/StandardModel/ElectronVertexChargePart.lean`): the form factors do not depend on the projection, and the second form factor of the electron vertex is zero for every trace and every number of strands. Still chosen: that the charge part commutes with `H_3` and keeps the trace against the shapes `(3)` and `(1,1,1)`. Audit: `docs/audits/2026-12-23-n69-charge-part-forced.md`.

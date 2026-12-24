@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T04:14:19Z
-updated_at: 2026-11-15T17:33:10Z
+updated_at: 2026-12-22T10:36:08Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -52,3 +52,9 @@ Evidence: Blocked on (H1) being derived or dropped, and on `qou-cds1`. Evidence 
 
 Status: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).
 Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.
+
+_2026-12-22T10:31:53Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Still blocked, released.** Its blocker `qou-cds1` ("S1 (SCIENCE): re-derive the Q_beta c_k ladder under D") is still `status: todo` on cat/cat-harness/beans, so this bean has nothing to act on until that lands. Claim released back to todo.
+Checked against qou `main` at `9f00384e0b`.

@@ -2,13 +2,13 @@
 # qou-f9mv
 $schema: bean/1.0.0
 title: 'SELF-CORRECTION: my Route-1 ''extracted_theta_all_real'' assertion may be structurally guaranteed, not a test. Main''s G3RealnessConjugationBrick proves ratio_im_zero_of_shared_law: a ratio of two quantities sharing a conjugation law is automatically real. My inversion IS a ratio (S_K(A)/S_K(3) = kappa(A)/kappa(3)). CHECK whether S_K(A) and S_K(3) share the conjugation law; if so, theta^2 reality was forced and that assertion tested nothing. NOTE the positivity (theta^2 >= 0, boost-dominance) survives as genuine content -- main''s proved bound is an UPPER bound (Im V <= k Re^2 u) and does not force Im V > 0.'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T15:04:34Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-22T10:31:06Z
 parent: qou-q4oa
 ---
 
@@ -29,3 +29,7 @@ Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded pr
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-22T10:31Z thread "Drain the exposition backlog lane"
+
+Closed on the check already recorded above (2026-11-21, docs/audits/2026-11-21-paper-structure-bean-drain.md): the assertion is a monotonicity and a sign check, neither structurally guaranteed nor the stronger test its source string suggests. That answers the question in the title; nothing else was asked.

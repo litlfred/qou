@@ -1,8 +1,8 @@
 ---
 # qou-qmji
 $schema: bean/1.0.0
-title: 'Formalise jucys1974 in Lean (lem:piece-a-specht-character-trace, provedIn)'
-status: todo
+title: Formalise jucys1974 in Lean (lem:piece-a-specht-character-trace, provedIn)
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-22T18:35:34Z
 parent: qou-pcit
 ---
 
@@ -26,3 +26,13 @@ Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then ne
 ## Done when
 
 Lean proves the statement jucys1974 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Claimed; proved on local branch lane2-markov-weights at cac2fec56a, waiting for the owner card. The Lean reference on main proves two sums over tableaux and never mentions the module S^mu, so this was not met on main. New: `QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular` (field of characteristic 0): C_2 is central, with its trace on the Specht module and on k[S_n]. Axioms propext, Classical.choice, Quot.sound. Close when merged.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.ref` of lem:piece-a-specht-character-trace is `QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular`, validation leanok: sorry-free, axioms propext, Classical.choice, Quot.sound. Closed.

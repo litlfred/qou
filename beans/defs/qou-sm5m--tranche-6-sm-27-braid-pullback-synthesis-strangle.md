@@ -1,7 +1,8 @@
 ---
 # qou-sm5m
+$schema: bean/1.0.0
 title: 'Tranche 6 (SM-27 Braid-Pullback Synthesis): Strangle SM-27 hub wrappers & formalize Five Master Theorems unifying all 27 SM rows'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -10,7 +11,7 @@ tags:
     - vacuum-ring
     - pre-transcription
 created_at: 2026-12-17T12:29:16Z
-updated_at: 2026-12-19T18:58:00Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-dq3c
 ---
 
@@ -36,3 +37,12 @@ Owner directive (litlfred, 2026-12-17, verbatim):
 
 ## 2026-12-19 18:58Z claim
 Claimed by thread 'Finish eightfold SU(3) and GMO' (cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu), coordinator assignment. Backup qou-pt02. First slice: Master Theorem I (NeutralLeptonFixesCharges + Su3Su2U1Z6GroupAndCommutant), measured against the strangler ratchets, then restated division-free.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:35:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Measured on main: the content of Master Theorem I is already there over a commutative ring. AnomalyFreeHyperchargeUniqueness (four anomaly conditions force the charges, neutral lepton, 3/8), OddExteriorAnomalyFreedom (gravitational and cubic anomaly of the even exterior algebra) and VacuumAetherElectroweakEightfoldHiggsAndGeorgiJarlskog (2i + 2j is never 5). What is left for I is only that NeutralLeptonFixesCharges still assumes a field. Not claimed here; II to V not looked at.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** Master Theorems II to V in the vacuum ring, and the field hypothesis still in NeutralLeptonFixesCharges.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-13T00:31:38Z
-updated_at: 2026-12-15T12:15:48Z
+updated_at: 2026-12-22T09:47:10Z
 parent: qou-frzo
 ---
 
@@ -38,3 +38,10 @@ Checked against origin/main 129211883: not completed, not superseded; stays todo
 The progress notes citing PR #8230 refer to batch PRs closed unmerged; their Lean files and witnesses are not on main.
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
 Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+
+
+2026-12-20 (drum thread, triage vs origin/main d50adb012f7): from qou-ahsy: the divergent (Gevrey-1) Nevanlinna-Sokal statement is not on main; watson_uniqueness_sector takes the half-plane factorisation as hypothesis. Next: one archimedean lemma in QOU/Transcendental/MathlibExt/ carrying a Gevrey-1 sector bound through Phi_t to what watson_uniqueness_rhp needs.
+
+## 2026-12-22 — parked (owner card R3)
+Infrastructure or clean-up with no current consumer. Restart when a result needs it.

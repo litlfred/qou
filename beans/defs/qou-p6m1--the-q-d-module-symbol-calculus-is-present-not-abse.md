@@ -2,14 +2,14 @@
 # qou-p6m1
 $schema: bean/1.0.0
 title: The q-D-module symbol calculus is PRESENT, not absent — split the conflated wall claim at every site
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-09-06T13:46:21Z
-updated_at: 2026-11-29T10:23:30Z
+updated_at: 2026-12-21T11:40:00Z
 parent: qou-n4nr
 ---
 
@@ -143,3 +143,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-21 — closed: the work landed (backlog lane 3, https://claude.ai/code/session_01Qmmkt4tZdcEsisxzAn9VKN)
+PR #6968 merged 2026-09-07. On main 0017a91afe the origin site (`lean/BraidKnotOctonion/RamificationParityMonodromy.lean`, lines 57-66) now carries the split: the q-D-module symbol calculus is present, the q-jet bundle over Sigma is absent. No paper block repeats the bundled absence claim. W1 itself stays open under qou-d8de.

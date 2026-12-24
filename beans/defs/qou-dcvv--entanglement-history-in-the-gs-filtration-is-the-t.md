@@ -2,7 +2,7 @@
 # qou-dcvv
 $schema: bean/1.0.0
 title: 'Entanglement history in the GS filtration: is the trace the only lossy step, or is the normal form lossy too?'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,3 +22,6 @@ Q1 of jet_history_retention_probe.py is MEASURED: two histories reaching the sam
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 — completed (session_01Qmmkt8B5tfg6onU4LmB8aA)
+Answered: the normal form is lossy too, one level before the trace. It is a canonical form, so it is a function of the algebra element alone; any two words for the same element (e.g. s1s2s1 and s2s1s2, or s1s2s1s2s2^-1 and s1s2s1) give the same normal form and filtration profile. Re-measured on main 2026-12-22 with computations/jet_history_retention_probe.py: "same ELEMENT (L2 normal form)? True / same FILTRATION PROFILE (L2)? True / same JET LOG (L1)? False => the normal form is ALREADY history-free". History survives only in the jet log (L1) and in grade promotion under the tower embedding when strands are added: "Q2 interaction promotes: True / Q2 embedding alone promotes: False / Q4 promotion universal: True", proved in BraidKnotOctonion/JetGradePromotion.lean. Nothing left to do.

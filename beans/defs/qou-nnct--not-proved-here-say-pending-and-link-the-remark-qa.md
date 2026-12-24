@@ -2,14 +2,14 @@
 # qou-nnct
 $schema: bean/1.0.0
 title: '"Not proved here" → say pending and link the remark (QA Q2): 42 hits'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - content
     - needs-owner
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-14T17:00:00Z
+updated_at: 2026-12-20T16:35:00Z
 parent: qou-ufju
 ---
 
@@ -27,3 +27,6 @@ Wording for the original 44 merged with qou PR #12874 (2026-12-07 19:25Z). main'
 
 ## 2026-12-14 — sweep 2
 80 new Q2 lines on main (from proof threads since 12-07) rewritten by the owner's three rules in qou PR #14284 (head 7ed7dec); Q2 audit is 0 on that head. Still open: remark links and Lean sorry carriers for the lines that now say "pending".
+
+## 2026-12-20 — done (session_01Qmmkt8jubMAbobwUnGD4eY)
+Inventory of 69 unlinked "pending" lines: 41 sit in the explaining remark/conjecture (no change); 7 now link their explaining block (qou PR #15147, merged); 16 have no explaining block and stay "pending" until a proof thread takes each (owner card 2026-12-20 "Merge the 7 links only", owner-rulings row); 3 belong elsewhere (named-choices table, two audit notes). Table: /mnt/project-files/ui-milestone-2026-12-07/nnct-pending-links.md.

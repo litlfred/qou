@@ -2,7 +2,7 @@
 # qou-lvx7
 $schema: bean/1.0.0
 title: 'mass-formula-validation publishes a Z=1-20 accuracy table at status:verified with NO producer that can make it'
-status: todo
+status: completed
 type: bug
 priority: normal
 tags:
@@ -181,3 +181,6 @@ Was in-progress with no bean update since 2026-09-03 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8378, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-22 — done: owner card option A "Bin producers and table" (PR #17239)
+Retired to fsh-guts as recorded in docs/coordination/owner-rulings.md (2026-12-22 row).

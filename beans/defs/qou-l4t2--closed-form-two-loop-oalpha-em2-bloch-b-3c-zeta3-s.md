@@ -2,13 +2,13 @@
 # qou-l4t2
 $schema: bean/1.0.0
 title: Closed-Form Two-Loop O(alpha_EM^2) Bloch-B_3(C) / zeta(3) Schwinger Coefficient c_2 in 1/alpha_EM
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-19T06:43:03Z
-updated_at: 2026-12-19T16:18:40Z
+updated_at: 2026-12-22T11:01:42Z
 parent: qou-3l2l
 ---
 
@@ -154,3 +154,23 @@ For the owner of PR 14088.
 
 ## 2026-12-19 16:3x UTC: amendment A2 result (N28 thread)
 Naive row extended to s = 64, 128, 256 (prereg A2, commit 7ae737f5f, before the run). Ratio to the continuum at s = 256 is within 1.5e-4 of 4 at every grid x, and the deviation falls as s^-2 (local exponents 2.013, 2.003, 2.0008). The preregistered L1 rule is still NOT met: it asked for monotone approach over the whole grid, and the s = 2 -> 4 step moves away from 4 at every x. Monotone from s = 4 on. Per A2 no further grid is added. Reading for PR 14088: the naive line counts four species (zero count of sin, Nielsen-Ninomiya); a single species needs Wilson, which conflicts with jet order 1. Patches: /mnt/project-files/qou-l4t2-lattice-zero-mode/patches/ (0001-0005). PR follows once 15911 merges.
+
+## 2026-12-22 — claimed (owner card R4, option B): a literature-first scoping audit for an all-orders resummation of the two-loop c_2. No probe or Lean until the owner sees it.
+
+## 2026-12-22 — scoping audit (owner card R4 option B)
+docs/audits/2026-12-22-two-loop-c2-resummation-scoping.md, PR #17137 (issue #17136). One live resummation (thermal Bose line, already derived up to the slot-identification and Bose-statistics premises); Mellin double-pole filter at s = -2 for any other; resurgence does not apply. Next step goes to the owner on a card.
+
+## 2026-12-22 10:53Z — owner picked 'Bose statistics via PBW' (card)
+Next: ring-first Lean, the photon line's Fock space as the q-symmetric algebra of the braiding's q-eigenspace; PBW graded dimension = classical, giving the Bose log-trace Σ e^{−nE}/n. Show the owner before a math PR.
+
+## 2026-12-22 12:00Z Bose statistics via PBW (P2), Lean on a branch
+
+PR #17137 (scoping note) merged. P2 Lean: `QOU/Transcendental/Realisation/BoseFromQSymmetric.lean`, branch
+`claude/bose-pbw-2026-12-22`, head d4c7be43d8f. Fraction-free log-trace `NewtonLog` (k a_k = Σ c_n a_{k−n});
+graded ranks fix the weights c_n (`newtonLog_unique`); Bose mode c_n = 1, Fermi mode c_n = (−1)^{n+1};
+quantum plane (PBW ranks k+1) forces c_n = 2 = 1+1, never Fermi. Standard axioms; strangler clean.
+Still a premise: the line's Fock space is the q-symmetric (not q-exterior) algebra. No PR: owner card first.
+
+## 2026-12-22 13:37Z P2 Lean merged
+
+PR #17259 merged (BoseFromQSymmetric.lean). Remaining premise: Fock space is the q-symmetric algebra.

@@ -2,13 +2,13 @@
 # qou-y3x4
 $schema: bean/1.0.0
 title: '§3b-cond rule 2 is unchecked: conditional_on_class opens no downstream Lean'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T21:13:23Z
-updated_at: 2026-11-29T10:26:27Z
+updated_at: 2026-12-22T00:00:00Z
 parent: qou-5p7n
 ---
 
@@ -104,3 +104,11 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 — platform fix opened (milestone drain round 3, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 The "proper fix" above is up as litlfred/folio-assistant-sci PR #307 (issue #306): `conjectural-propagation-audit.ts` now checks item 2 itself, and blocks that pass item 1 but bind no carrier go to a new `item2_unbound` bucket (candidates, not violations). The audit was also never configuring the Lean package list, so lean.ref routes (b) and (c) never ran. On qou main 13a638a0c2: class-carried conjectures 117 -> 295, violators 493 -> 489, conditional_on_class 4 (3 bind a cone class, 1 another carrier), item2_unbound 4. Stays todo until #307 merges and the 4 unbound blocks are triaged.
 - 2026-12-15 16:01Z: folio-assistant-sci#307 merged (owner tap "Merge PR 307"); issue #306 closed. Remaining here: triage the 4 `item2_unbound` blocks (prop:fcc-site-sum-ball-limit, prop:fold-level-ladder-scaling, prop:qbeta-canonical-markov-weights-explicit-instance, prop:qbeta-delta-tau-surrogate-taylor-coefficients) once qou's mounted folio-assistant-sci picks up the merge.
+
+## 2026-12-22 — claimed (owner "Have all sibling with follow up work to continue"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Triaging the item2_unbound blocks on current main.
+
+- 2026-12-22 — triage done; COMPLETED. Audit re-run on qou main 9676a20141a with folio-assistant-sci aea5b67467d5 (includes #307); 5675 blocks loaded.
+  - The 4 blocks named above all bind nothing CORRECTLY: each Lean statement is unconditional, and the `uses[]` edge to its conjecture is context, not a hypothesis. `fccSiteSumBall_limit` (an analytic limit whose inputs are explicit arguments), `fold_level_ladder_scaling` (polynomial identities), `canonicalMarkovWeightsH3_explicitInstance_spec` (an inhabitation witness, unconditional by design), `surrogate_taylor_division` (a `ring` identity). No content change needed.
+  - Current main has 116 item2_unbound candidates (not violations; list in /mnt/project-files/milestone-drain-2026-12-15/r3-slice00-cards/item2-unbound-2026-12-22.txt). 92 reach `conj:fibre-rank-naturality`, and 84 of those only through one editorial hub edge: `thm:su2-emergence` → `conj:fibre-rank-naturality`, reached via `prop:spin-labels` and `def:maximal-torus`. Cutting that one edge leaves 8. Hand-checked `lem:su2-emergence-volume-determinant` (det = 1 for a volume-preserving endomorphism of R², over any commutative ring): unconditional, correctly binds nothing.
+  - So the 116 is mostly one hub, not 116 Lean gaps. If anyone works it, start at that hub edge (is it a hypothesis of thm:su2-emergence or context?), not per block. That is a content question for the owner.

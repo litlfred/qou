@@ -2,13 +2,13 @@
 # qou-7y3g
 $schema: bean/1.0.0
 title: 'NOT-LEAN-PROVED (Mathlib gap): Vol(4_1)=2xV_tet, Vol(B_3)=2xV_oct are numerical only'
-status: todo
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T17:10:12Z
-updated_at: 2026-11-29T10:26:39Z
+updated_at: 2026-12-22T15:47:16Z
 parent: qou-c8p8
 ---
 
@@ -125,3 +125,24 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Folded into P5: Vol(4_1) = 2 V_tet becomes unconditional once IdealPoincarePolyhedron is discharged (P5). Vol(B_3) = 2 V_oct is the same pipeline on an octahedral gluing, a follow-up after P5. Close the 4_1 half at P5 merge.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+First half done on main: `QOU.Archimedean.KnotComplementPoincare.quotientVolume_figureEight_proved` gives Vol(4_1) with no hypothesis. The Borromean half (two regular ideal octahedra) is open; the hyperbolic library (Poincare polyhedron theorem for ideal tetrahedra) now makes it feasible by cutting the octahedra into tetrahedra.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (lane 2): both halves are proved in Lean. 4_1: `quotientVolume_figureEight_proved`. Borromean rings: `QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling` (ideal tiling of the image of the Borromean group by eight tetrahedra of shape i over Z[i]; volume 8 D(i) = 8G; standard axioms only). Still cited: Artin's theorem on the group of a closed braid and faithfulness of the representation. Not on main yet: local branch lane2-borromean, patch at /mnt/project-files/borromean-2026-12-22/borromean.patch (applies on PR #17002). Waiting for the owner's card before a PR.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 02:20Z (lane 2): the owner chose "Open it with the proposition" (DR-1162, issue #17029). Branch lane2-borromean at 2bc6a80e73 (local; patch and PR body in /mnt/project-files/borromean-2026-12-22/) passes the Lean cone, KG-UPDATE, strangler and paper-preflight against main 9676a20141. The PR opens once #17002 merges; that merge waits on the owner's card.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): PR #17092 (issue #17029) is open and ready; the merge card is with the owner.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR #17092 (https://github.com/litlfred/qou/pull/17092) merged into main at 2026-12-22T15:45:57Z, merge commit ceefdaf9b6e0d40f90eff9287237fdef6a5d6290, head dbb1e3a6554f31644bf90e9277efe109c8afef58. The Borromean Chern-Simons result is on main with its Lean proof; the Lean, preflight, strangler and knowledge-graph checks passed on that head.

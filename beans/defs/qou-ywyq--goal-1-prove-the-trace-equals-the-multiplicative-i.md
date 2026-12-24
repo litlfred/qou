@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: critical
 created_at: 2026-10-10T14:43:05Z
-updated_at: 2026-11-29T16:45:07Z
+updated_at: 2026-12-24T07:32:19Z
 parent: b9cj
 ---
 
@@ -62,3 +62,18 @@ Ready PR opened: https://github.com/litlfred/qou/pull/9228 (head 5978c1eb262, Re
 - Still open on this epic: qou-0fmb, integral = counit for the actual data; content blocks (def:mass-identity, Bridge A prose) still say "q not a root of unity" and need an owner-approved edit.
 
 2026-12-12 (cont.): owner card "PR: Lean and prose". PR https://github.com/litlfred/qou/pull/13908 (head bdbaf28bff9f, issue #13907): adds prop:mass-identity-kz-every-coupling (statement + narrative proof, lean.ref exists_tendsto_massClass_all) and splits the Lean one theorem per module under KohnoWeightedAllCouplings/ (adds tendsto_siteWeight_trace_all). KG check PASS, strangler ratchets clean, result-completeness case (a) with agreement review recorded. Awaiting merge steward.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. PR 13908 is merged with prop:mass-identity-kz-every-coupling. Next: compare the goal with that statement, then close or name what is missing.
+
+2026-12-24: claimed by thread "Clear the stabilization platform chores".
+
+2026-12-24: compared the goal with main. prop:mass-identity-kz-every-coupling proves trace = limit of multiplicative integrals for every coupling, for the framing-corrected form (Lean massClass = jonesFn). FOUND: def:mass-identity now divides by the loop value [2] once per component of the closure, and the proposition does not, so its formula gives [2] for the unknot where the definition gives 1. Fix on an owner card. Also left from before: integral = counit for the actual data. Not closed.
+
+
+
+## 2026-12-24 00:56Z platform chores (relayed)
+The theorem is proved, but its text misses the vacuum-loop factor that the definition of mass has carried since it began dividing by the vacuum loop. The correction is on a card in 'Clear the stabilization platform chores'. What remains after that is showing the integral equals the counit for the actual data, and nobody holds it.
+
+2026-12-24: text correction approved (01:25Z) and committed locally with checks passing (issue #18623, DR-2581); PR opens after #18601 merges. Left after it: integral = counit for the actual data.
+
+2026-12-24 07:35Z: text correction is in PR 18778, with the merge steward.

@@ -2,13 +2,13 @@
 # qou-fcn8
 $schema: bean/1.0.0
 title: Derive the magic-shell coordination regime switch (chain z=A-1 -> magic M~2); fill BondExtensiveBinding
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:53:59Z
-updated_at: 2026-12-15T12:56:47Z
+updated_at: 2026-12-24T11:41:00Z
 parent: qou-v2om
 ---
 
@@ -26,3 +26,6 @@ Checked against main 129211883. Status unchanged (todo). Batch PR #8306 closed u
 
 ## 2026-12-15 — milestone drain round 2, manager call (thread "Probe lattice stiffness and anisotropy")
 Kept, rescoped: the open item is the conditional structure BondExtensiveBinding in QOU/MassTheory/CoordinationBinding.lean (carried on main, not derived). Done when that hypothesis is discharged or retired with the owner's consent. Card C2 option A.
+
+## 2026-12-24 11:41Z — closed post-merge (qou-bstl audit)
+Verified landed on `origin/main` (`c02fe860a7a`) via merged PR #18352 (`5d68f0382ed`): per 2026-12-15 rescope and 2026-12-23 owner card ('Open it, retire bond law'), `BondExtensiveBinding` is retired (0 references in `folio/quantum-observable-universe/lean/`) and `QOU/MassTheory/TotalSpinShellNoGo.lean` (272 lines, 0 sorry) is on `origin/main`.

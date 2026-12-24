@@ -2,7 +2,7 @@
 # qou-31mb
 $schema: bean/1.0.0
 title: Formalise the Gröbner–Shirshov filtration J^•(q) of H_n(q) with its graded Markov trace, residues and GS masses
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
@@ -17,3 +17,16 @@ Blocks (mass-theory): `conj:gs-graded-markov-trace-existence`, `conj:gs-spectral
 Missing objects: the GS filtration J^l(q) of H_n(q) as a FilteredAlgebra (the curvature-rank lemmas in mass-theory/curvature-rank-gb-stratification.lean are ready for it); the descended functionals tr_{M,l} on J^l/J^{l+1} (markovTrace is still opaque); the residues at roots of unity and the confinement level l(K, q_0) tied to them; the GS masses m_GB^(n) and the per-crossing depth scalar xi(q).
 
 Done when: each conjecture is a named Prop on these objects, or the work is split into smaller work items.
+
+## 2026-12-22 claimed
+Thread "Work the backlog, lane 1 of 3 (evening)".
+
+## 2026-12-22 finding: the filtration does not separate braids
+Branch `claude/confinement-level-of-braids`, `HeckeTemperleyLieb/UnitsInIdealFiltrations.lean` (compiles, standard axioms). Any commutative ring, q qi = 1.
+- Every word in the σ_i, their inverses and (with 2 and q + q⁻¹ units) their averages is a unit, so it lies in an ideal only if the ideal is everything. Hence for any sequence of ideals all braids and atom words on n strands have the same level: `level_eq_of_mem_words`. Earlier related result on main: `GSFiltrationUnitObstruction.lean` (unit at the top of an idempotent-graded filtration).
+- def:confinement-level is increasing (J^0 ⊆ … ⊆ J^m = H_n), while the conjectures use J^l / J^(l+1), which needs a decreasing one. In a decreasing one a braid has a class only while J^l is everything.
+- The table of the truncation bound lists level 2 for the proton and neutron; on 3 strands (2,1) is the only block of nonzero energy, so the level is 1. (At q near 1.11, 9 strands give 19, not 8.)
+Waiting for an owner card: keep the conjectures with a note, or withdraw them.
+
+## 2026-12-24 01:31Z owner card: "Restate on block energies"
+Card cmsg_01H9cBvdoT3vcjHkS7QAyTqg2i5hX35nvvyiSG3zNtwgy9, option C. Redefine the confinement level from where the braid's energy lives among the Wedderburn blocks (proton gets level 1 on 3 strands), then restate the six conjectures on it. Lane 1 thread takes it after carrier batch 2.

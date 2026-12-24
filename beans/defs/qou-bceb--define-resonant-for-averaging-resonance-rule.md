@@ -2,14 +2,14 @@
 # qou-bceb
 $schema: bean/1.0.0
 title: "Define 'resonant' for averaging-resonance-rule"
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - narrative-proof
     - owner-statement-fix
 created_at: 2026-12-07T15:00:00Z
-updated_at: 2026-12-07T15:00:00Z
+updated_at: 2026-12-22T09:45:31Z
 parent: qou-uisz
 ---
 
@@ -30,3 +30,7 @@ The statement is restated (owner card) or reclassified, and a `prf:` block is wr
 ## Note (2026-12-07)
 
 No honest definition makes this provable (see litlfred/qou#13017 body). Handed to thread "Critically audit and narrow the conjectures" for a kind change.
+
+## 2026-12-22T09:45Z thread "Drain the exposition backlog lane"
+
+Re-measured on main 2ac0bf9141. The block is now `conj:averaging-resonance-rule` (a conjecture that says what is open), so the "or reclassified" branch of Done-when is met: `grep 'export default' mass-theory/averaging-resonance-rule.ts` gives `conjecture({`. The open mathematics is tracked by qou-0744 (todo), the bean its `tracking` field names. Nothing is claimed proved here.

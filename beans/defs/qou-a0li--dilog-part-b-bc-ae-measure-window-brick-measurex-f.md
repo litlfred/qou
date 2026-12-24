@@ -2,13 +2,13 @@
 # qou-a0li
 $schema: bean/1.0.0
 title: 'dilog Part-B BC a.e.: measure-window brick — measure{x: frac(log(1/x)/log q_m)<eps_m} <~ eps_m (change-of-vars x=e^-u + periodicity), then measure_limsup_eq_zero + branch_gap_lower_of_fract close a.e. convergence'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T00:25:18Z
-updated_at: 2026-11-29T10:24:14Z
+updated_at: 2026-12-22T12:00:00Z
 parent: qou-r9ih
 ---
 
@@ -39,3 +39,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed: the a.e. convergence this bean asked for is on main. `ae_wp1_sum_tendsto` and `ae_partB_total_tendsto` in `QOU/Transcendental/MassTheory/DilogPartBAECapstone/`: for a.e. `x ∈ (0,1)`, along `q_m = 1 + 1/(m+1)`, the sum tends to `Li₂(x) - π²/6` and the Part-B total to `Li₂(x) - π²/3`; the measure input is `tsum_volume_resWindow_ne_top`. Recompiled from source on 2026-12-22; `#print axioms`: `propext, Classical.choice, Quot.sound`. Earlier notes on this bean judged PR #8220 only and did not look at this file.

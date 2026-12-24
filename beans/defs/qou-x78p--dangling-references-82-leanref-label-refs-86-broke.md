@@ -2,14 +2,14 @@
 # qou-x78p
 $schema: bean/1.0.0
 title: 'Dangling references: 82 lean.ref / label refs, 86 broken relative links, 12 missing computation scripts, 4 missing citation keys'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - orphan-census
 created_at: 2026-10-04T15:31:23Z
-updated_at: 2026-12-15T12:09:35Z
+updated_at: 2026-12-21T22:21:22Z
 parent: qou-hqo3
 ---
 
@@ -38,3 +38,12 @@ Progress 2026-12-15 (milestone drain qou-sfms, batch C): re-measured on main @ba
 
 - 2026-12-15 15:47Z (round 3 slice 04, carriers thread, relayed by manager):
 - qou-x78p: There are still no sources for constantin1993, beiraodaveiga2002, enciso2017 and ebin-marsden1970.
+
+## 2026-12-21T22:13Z (thread "Work the backlog, lane 1 of 3 (evening)")
+PR #16971 (issue #16970): 15 relative links to moved blocks repaired; 0 broken relative file links left in the paper (`.md`). The five cite keys named on 2026-12-15 are all in folio/schema/references.ts now. Remaining: 7 two-target MISREF, 33 ROT, 61 RECORD (scripts/dead-lean-pointer-audit.py).
+
+## 2026-12-21T22:21Z (thread "Work the backlog, lane 1 of 3 (evening)")
+Correction to the note above: PR #16971 carries 9 of the 15 link fixes. The other 6 sit in 4 result blocks (quark-top-row-from-weight-symmetry, quark-word-mass-determinant, cpt-d6-d7-d8-closure, p-from-braid-mirror); editing them makes the narrative-Lean agreement verdict stale, so apply them the next time those blocks get an independent agreement review. Targets: particles-defined/{up,down}-quark.md and nuclear-interactions/c-from-color-flavor-swap.md.
+
+## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
+PR #16971 merged: 9 link fixes on main.

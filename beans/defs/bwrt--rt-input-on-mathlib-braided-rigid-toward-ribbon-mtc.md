@@ -2,7 +2,7 @@
 # bwrt
 $schema: bean/1.0.0
 title: 'bwse-RT: ground input (RT) in Mathlib braided/rigid categorical dimension (toward ribbon-MTC)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -50,3 +50,6 @@ The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283,
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 — closed (lane A drain, thread "Build knot-theory Lean layer"), re-measured on main 9676a20141
+The title scope (ground RT in Mathlib categorical dimension) is on main: `BraidKnotOctonion/KeystoneRibbonMTCInput.lean` (`qDimObj`, `vacuumRow_S0_eq_catQDim`). Next steps (a) and (b) are also on main: `BraidKnotOctonion/CategoricalSMatrix.lean:120` `qDimPivotalRight_tensorUnit : qDimPivotalRight (𝟙_ C) = 𝟙 _`, `:102` `sMatrix X Y` = trace of the double braiding, with unit row/column `sMatrix_tensorUnit_right/left` and `sMatrix_comm`. Step (c), the RT surgery functor, is the parent bwse and stays there. `vac_dim_one` is still a field because `S vac` is an arbitrary object and `evalUnit` an arbitrary map; removing it changes the RT-input statement (owner card needed).

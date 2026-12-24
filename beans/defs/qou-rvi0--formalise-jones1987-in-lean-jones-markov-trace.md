@@ -1,8 +1,8 @@
 ---
 # qou-rvi0
 $schema: bean/1.0.0
-title: 'Formalise jones1987 in Lean (thm:jones-markov-trace, provedIn)'
-status: todo
+title: Formalise jones1987 in Lean (thm:jones-markov-trace, provedIn)
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-22T18:35:33Z
 parent: qou-pcit
 ---
 
@@ -28,3 +28,16 @@ Beans the block already names: qou-d4kh (todo), qou-x60n (completed), qou-z9ws (
 ## Done when
 
 Lean proves the statement jones1987 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed: existence, uniqueness, weights and their vanishing for every n.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): proved: `QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace` plus tr_loop, tr_stabilise, tr_stabilise_neg, tr_skein (lean/BraidKnotOctonion/JonesMarkovTraceAllStrands.lean), commit 8e0e527b79 on local branch lane2-markov-weights. Not formalised: Markov's theorem (braids to links) and uniqueness of V(t) from the skein relation. Waits for the owner's card on the PR.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.ref` of thm:jones-markov-trace is `QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace`, validation leanok: sorry-free, axioms propext, Classical.choice, Quot.sound. Closed.

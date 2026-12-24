@@ -2,13 +2,13 @@
 # qou-phir
 $schema: bean/1.0.0
 title: 'B2: Iwahori–Hecke algebra H_n(q) as field-algebra (via Mathlib Coxeter T_w basis / quadratic+braid rels) + cell/Specht modules'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:21:38Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T15:55:00Z
 parent: qou-k4oq
 ---
 
@@ -1325,3 +1325,12 @@ Brick 3 is the one with real mathematical content; 1, 2 and 4 are plumbing over 
 
 ## 2026-12-15 — waiting downstream file
 The Lean centre–cocentre splitting of H_{n+1}(q) (qou-oq5r step 4, /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) lands once this stack is over a ring (owner card 12:42Z "Wait for a ring-level Hecke stack"). It then turns the cited Hecke splitting in prop:mass-categorical-descent into a proof.
+
+
+## 2026-12-22 — closed with evidence (all three parts are on main)
+
+Checked against origin/main 2026-12-22; open PRs from both swarms: none cites this item.
+
+1. **T_w basis:** `HeckeTemperleyLieb/TwBasisField.lean` — `basisTwOfField : Module.Basis … (IwahoriHecke K q n)` (line 108) and `finrank_eq_factorial` (line 72); `TwBasisBraid.lean` has `Rs_braid`. No `sorry` in the file.
+2. **Cellular structure and cell modules:** `BraidKnotOctonion/MurphyCellular.lean` (commit 1a2741f61e2, "Hecke core step 1: cellular structure and cell modules from the Murphy basis") — `cellular_left`, `cellular_right` (Mathas 1999 Thm 3.20 form), `cellModule`, `cellBasis`, built on `MurphyBasis.murphyBasis`; Specht modules in `HeckeTemperleyLieb/Specht.lean` (`SpechtSubmodule`) and `SpechtClassification.lean`. No `sorry` in MurphyCellular.lean or MurphyBasis.lean.
+3. **Mis-shaped generic `IwahoriHecke W R q` (Set.univ over W):** gone; `HeckeTemperleyLieb/TypeA.lean` now builds `H_n(q)` on `CoxeterMatrix.Aₙ` over the strand indices.

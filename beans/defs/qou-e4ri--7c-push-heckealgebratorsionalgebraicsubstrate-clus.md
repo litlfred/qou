@@ -2,13 +2,13 @@
 # qou-e4ri
 $schema: bean/1.0.0
 title: '§7c push: HeckeAlgebra/Torsion/AlgebraicSubstrate cluster (JonesMarkovWenzl, YekutieliTriple, quantum_dilogarithm, QVonMangoldtFunction, QChebyshevFunction, WedderburnBlockDecomposition) to generic R'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:47Z
-updated_at: 2026-12-15T13:48:18Z
+updated_at: 2026-12-22T17:35:00Z
 parent: qou-rtxm
 ---
 
@@ -120,3 +120,8 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
 Adjudicated, no port: quantum_dilogarithm (banner: required), QVonMangoldt/QChebyshev (real power N^{ℏ_q}, ordering cut-off). JonesMarkovWenzl, YekutieliTriple, Wedderburn already resolved.
+
+## 2026-12-22 closed with evidence
+The 2026-12-15 adjudication under the owner's card 3a option B (issue #14683, closed) is "no port" for every named module. Re-read on main 63191e01e9: JonesMarkovWenzl, WedderburnBlockDecomposition: the main theorem is generic over a commutative ring, the 3 and 4 remaining ℝ mentions are in text or the evaluation step (their Base-ring sections). YekutieliTriple: 0. QVonMangoldtFunction, QChebyshevFunction, quantum_dilogarithm: file headers state ℝ is required (real power N^{ℏ_q}, order cut-off, archimedean realisation). Nothing is left to move.
+
+Thread "Complete the surreals appendix results" (self-serve pool).

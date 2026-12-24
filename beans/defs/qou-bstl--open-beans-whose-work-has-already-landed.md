@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:40:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-24T14:54:24Z
 parent: qou-5vkl
 ---
 
@@ -377,3 +377,66 @@ Precision of the close-condition pass: 4 of 11 merged-PR hits. Still a read queu
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+
+## 2026-12-23 claim (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Claimed 17:15Z for the stabilization drain (owner: "Try all that you can").
+
+
+## 2026-12-23 sweep of the qou-5vkl tree (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW, for qou-bstl)
+Measured on origin/main 25f7442672 with the beans mount of 17:15Z. The tree holds 650 beans: 116 open (61 todo, 49 in-progress, 6 draft), of which 16 are epics.
+1. bun cat-harness-tools/scripts/beans-landed.ts --all --days 120 (shallow clone, 4,558 merges seen): 27 open beans corpus-wide are named by a merged PR title. Three are in this tree: qou-6irj, qou-vn63, qou-s12u. All three are still partly open by their own bodies (s12u: stop creating the folio-assistant/ link; 6irj/vn63: witnesses whose values move on re-run, waiting on owner acceptance).
+2. GitHub search for each of the 100 non-epic open beans' ids in merged PRs: 16 are named by a PR merged after the bean's last update (list: /mnt/project-files/milestone-drain-2026-12-22/round5/lane3-bookkeeping/bstl-merged-pr-search.jsonl). I read each one against the bean's own remaining items: qou-1bug, qou-1qsw, qou-26f2, qou-5glq, qou-9f1c, qou-agvb, qou-akdup, qou-gjkv, qou-k54t, qou-nuw5, qou-po7i, qou-pt02, qou-rlqb and qou-vewd each still have a stated remainder after those PRs. qou-hd05 is unclear (note appended). One hit is an id that does not resolve (dgpd).
+Result: no bean in the tree is closed, because none has all of its work landed. Notes were appended to qou-akdup and qou-hd05 (qou-1bug had the same re-measure from the lane 1 thread at 17:15Z). The finding that this bean records still stands as a method, so it stays open.
+
+## 2026-12-24 11:41Z — post-merge reconciliation audit (Worker 11, origin/main `c02fe860a7a`)
+
+Cross-checked open `todo`/`in-progress` beans (1,582 total; 211 high/critical; 969 updated/created 2026-12-15..2026-12-24) against:
+- Latest 300 merged PRs (#18117..#18734) + ~1,627 merged PRs mentioning `qou-` across 2026-12-15..2026-12-23 evaluated via `scripts/close-merged-pr-beans.py`;
+- Last 500 commits on `origin/main` via GitHub API (`212bb86fc54..c02fe860a7a`);
+- All open non-epic beans citing merged PRs or closed GitHub issues in their tail (GraphQL batch verification + direct deliverable checks on `origin/main`).
+
+### Closed on verified evidence (12 leaf beans; all merge commits verified ancestors of `origin/main` `c02fe860a7a`)
+- `qou-jmb1` — PR #18697 (`0ab59914a4c`): `JimboEndBridge.lean` retired, `JimboOperators.lean` & `BraidRepBlockCorner.lean` on main.
+- `qou-2ef1` — PR #18665 (`7e1183b3be1`): `gwTheorem17` / `gwTheorem17b` (`Cited result: modularqholonomicmodules#theorem:1.7`) on main.
+- `qou-wdkt` — PR #18626 (`c155eeebc4f`): `Fig8WadaKitano.lean` (`Kern.det_toEnd`, `kitano_word`) on main.
+- `qou-b56c` — PR #18621 (`eb1151d72a5`): `bpp_a_dependence_bound_probe.py` & witness retired to `fsh-guts`.
+- `qou-40n1` — PR #18614 (`9cbab5bf055`): `TableauBirthdayGrading.lean` + `tableau-birthday-grading` on main, `conj:jones-birthday` retired.
+- `qou-kmnk` — PR #18614 (`9cbab5bf055`): `ChiralitySelfPairingValues.lean` + `chirality-self-pairing-values` on main.
+- `qou-fcn8` — PR #18352 (`5d68f0382ed`): `BondExtensiveBinding` retired (0 refs in Lean) per 2026-12-15 rescope & owner ruling.
+- `qou-bb2z` — PR #17770 (`b7b8dc177b0`) + PR #17880 (`923d52f0e23`): `notation/definition-index.md` regenerated + 4 broken links fixed.
+- `qou-fpjy` — PR #17526 (`688b674034f`): `scripts/lean-external-input-inventory.py` & `docs/audits/2026-12-22-lean-external-inputs.md` on main.
+- `qou-7o3f` — PR #17282 (`41b799307fc`, closes #17194): both conjectures restated as proved propositions (`qou-ga2n`, `qou-sq0y` completed).
+- `qou-hjnx` — PR #15905 (`1b2fe7f3670`): `tjon_band_position_probe.py` & witness on main.
+- `qou-6q2c` — PRs #13226, #13244, #13246, #14269 (`1ce1b5485ae`): all 4 batches of the a–h mass-theory drain landed & independently passed.
+
+### High-signal candidates audited and intentionally kept open (false-positive / partial-delivery guards)
+- `qou-rm32`, `qou-sch2` (PR #18606): Lean theorems landed, but Done-when comment-locator fixes are incomplete on main (14 Lean files still cite `Ram 1997 Thm 4.1`; 4 still cite `Mathas §3.43`).
+- `qou-wbd3` (PRs #18716, #18721, #18730): all 3 PRs merged, but the 2026-12-24 'Keep these 17' permanent-exceptions entry in `docs/coordination/owner-rulings.md` has not landed on `origin/main` yet (still on `qou-fbrh` branch).
+- `qou-7ko6` (PR #18478): `.claude/commands/prepare-merge.md` still references `schemas/lean-packages.ts`.
+- Open companion/text PRs still unmerged: `qou-lrf1` (#18361 OPEN), `qou-hc2l`/`qou-3egm`/`qou-hysr` (#18769 OPEN), `qou-x2ob` (#18823/#18840 OPEN), `qou-1lt2` (#18798 OPEN), `qou-cdhk`/`qou-cnse`/`qou-vfmg` (text PRs pending).
+- Multi-wave/research trackers kept open: `qou-sdx5..10`, `qou-sa14`, `qou-840k`, `qou-3f7a`, `qou-9f1c`, `qou-p77d`, `qou-mkem`, `qou-tcnr`, `qou-v42n`, `qou-ss52`, `qou-ghum`, `qou-uivm`.
+
+### Tooling follow-ups discovered in `scripts/close-merged-pr-beans.py`
+1. **Shallow-clone ancestry failure:** `git merge-base --is-ancestor <oid> origin/main` fails on `depth=1` clones for every merged PR except HEAD; add a GitHub Compare API (`repos/<repo>/compare/<oid>...main`) fallback when the repo is shallow.
+2. **Shared-line caveat masking:** `OPEN_CAVEAT_RE` checks the full PR-body line, so `Beans: qou-fcn8 (can close on merge), qou-jn4w and qou-5zjp (stay open...)` (PR #18352) falsely skipped `qou-fcn8`; scope caveat checks to the bean's own clause when multiple beans share a line.
+
+## Post-merge audit 2026-12-24T13:18:09Z (80 PRs merged since 2026-12-24T11:00Z + PR #18856 tooling)
+
+- **Tooling PR #18856** (OPEN, Ready, `antigravity/bstl-7ko6-beans-tooling-2026-12-24`): adds GitHub Compare API shallow-clone ancestry fallback and clause-scoped `OPEN_CAVEAT_RE` matching in `scripts/close-merged-pr-beans.py` (22/22 `--selftest`), and accelerates `scripts/check-beans.sh` (`>10m -> ~4.3s` across 8,192 bean files).
+- **11 verified leaf beans closed:** `qou-7ko6` (#18478 `0b207bbe24b` + live `schemas/lean-packages.ts`), `qou-yh62` (#18774 `7ab6766599`), `qou-dkt3` (#18705/#18817 `d8584f17d3`), `qou-vp34` (#18838 `61960b8c24`), `qou-cdhk` (#18684/#18759 `c80708b265`), `qou-vfmg` (#18717/#18767 `a4dd73c778`), `qou-hc2l` (#18723/#18769 `90a6a0b988`), `qou-3egm` (#18616/#18769 `90a6a0b988`), `qou-a3lh` (#18635 `c14cb8019e`), `qou-slck` (#18799 `02dc713b37`), `qou-x2ob` (#18840 `58b4cdf8e1`, subsumes #18823).
+- **Intentionally kept open:** `qou-hysr` (paper text #18769 merged, but linear independence / item 3 refs open), `qou-djv9` (PR #18818 only rules out scalar Helmholtz; Done-when unmet), `qou-28qh` (knot half still open), plus multi-wave trackers (`qou-sdx7`, `qou-sdx10`, `qou-6irj`, `qou-vn63`, `qou-bstl`).
+
+## Post-merge audit sweep #3 2026-12-24T14:25:28Z (37 PRs merged since 2026-12-24T13:15Z; #18856 & #18861 merged)
+
+- **Tooling PRs:** `#18856` (`52cd3e632d9`, MERGED — shallow-clone compare fallback & clause-scoped caveats in `close-merged-pr-beans.py`; accelerated `check-beans.sh`), `#18861` (`8466a96a916`, MERGED — Unicode `𝓕` under `open FourierTransform` in `transcendental-per-theorem-audit.py`), `#18863` (OPEN, Ready — KMS witness refresh + `ACCURACY.md` 3-hash sync unblocking site publish).
+- **5 verified leaf beans closed:** `qou-brx1` (#18783 `05c81ac6097`), `qou-rsff` (#18783 `05c81ac6097`), `qou-gw12` (#18740 `88d58c68f2f`), `qou-kf23` (#18738 `0eb32d229cc`), `qou-pw9z` (#18378 `341a611fc87`).
+- **Intentionally kept open (conservative guards):** `qou-vn63` (`em_linking_invariant_scoping.py` 7% shift), `qou-o6v0` (`kappa` still open after #18656), `qou-wbd3` (`Keep these 17` ruling row still absent from `main` `owner-rulings.md`), `qou-fbrh`/`qou-tnz7`/`qou-dr17`/`qou-w4la` (batch-1 / partial drains), `qou-af5p`/`qou-ii93`/`qou-x5zq`/`qou-cojh`/`qou-v0gn` (conjectures explicitly kept open), plus multi-wave trackers (`qou-sdx10`, `qou-sdx7`, `qou-6irj`, `qou-bstl`).
+
+## Post-merge audit pass #4 2026-12-24T14:54:24Z (22 PRs merged since 2026-12-24T14:20Z)
+
+- **2 verified leaf beans closed:** `qou-lrf1` (#18361 `ae665d8871`, completing #18195/#18233/#18562/#18361), `qou-t04l` (#18766 `3fcd14c0c1`).
+- **Recent merges noted:** `#18863` (`9b4689e3a8`, KMS witness + `ACCURACY.md` site-publish unblocker), `#18862` (`ee4cf50eef`, `qou-6irj`), `#18864` (`aba0b56d85`, PDF fence fix), `#18865` (`dc4983e72f`, CI green), `#13521` (`41a536be24`, sign bits Lean + audit).
+- **Kept open:** `qou-atpth8ap7` (PR #18866 still open; close once merged), `qou-yidh` (#17172 probe-only), `qou-ijqk` (#15931 partial T2), `qou-3aii` (epic), `qou-ar1m` (multi-part).

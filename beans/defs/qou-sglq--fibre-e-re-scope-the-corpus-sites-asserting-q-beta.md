@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-19T14:21:19Z
-updated_at: 2026-12-15T15:49:59Z
+updated_at: 2026-12-22T09:47:17Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -39,3 +39,5 @@ The D re-check strengthens this bean: the D-frame Q_beta row has no bar-odd S at
 
 ## R3-B routing 2026-12-15
 Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.
+
+## 2026-12-22 — stays on the decay-mass-errors card T1, option B (owner card R4, option B).

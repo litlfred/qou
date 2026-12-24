@@ -16,3 +16,6 @@ parent: qou-nt06
 Open question DR-1107 in the decision log (decisions/records/DR-1107.json): can named choice N18, N20 be derived, merged or retired, or must it stay a choice?
 
 Register row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group "Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable)"). Rests on: nothing. Changing or retiring the choice needs the owner's card.
+
+## 2026-12-23 — thread "Narrow the open N-table derivation gaps" (https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB)
+N20 is narrowed to two requirements on a slot level (quadratic on one generator and free in each degree; character defined at every fugacity): PR 18345, issue 18318. N18 is narrowed to: the cost is one power series in the joint factor, additive on two levels. That and the independence of the exclusion axiom go in the second PR, issue 18371. Both rows stay active.

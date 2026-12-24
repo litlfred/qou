@@ -2,13 +2,13 @@
 # qou-1vu3
 $schema: bean/1.0.0
 title: 'DEFECT: the only concrete VolumeTowerDecompositions in HyperbolicVolumeTranscendence.lean (volumeTowerDecomp_4_1/5_2/B3) are baselineDecomposition = trivially closed at height 0 (Phi_n=0 for n>=1), which is INCONSISTENT with CSEvaluationFaithful + perpetual obstruction; no CSEvaluationFaithful instance can use them'
-status: todo
+status: completed
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T22:14:22Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-22T13:13:10Z
 parent: b9cj
 ---
 
@@ -36,3 +36,17 @@ P5 (#14934) makes Vol(4_1) and Vol(5_2) unconditional. The baseline tower decomp
 
 ## 2026-12-15 — second look (thread "Build a hyperbolic 3-space library in Lean")
 Second look after P5 merged (#14934): the unconditional volumes `quotientVolume_figureEight_proved` / `quotientVolume_fiveTwo_proved` do not use `VolumeTowerDecomposition`, so this defect is untouched by the library. Stays open; not hyperbolic-library work.
+
+## 2026-12-22 — claimed (milestone drain round 4, lane B2; thread "Prove the Wulff stiffness limit", https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measuring on current main.
+
+## 2026-12-22 — re-measured (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Main 8149dbf: volumeTowerDecomp_4_1/5_2/B3 are now `geometricDecomposition` (Φ_n = (vol/2)(1/2)^n, HyperbolicVolumeTranscendence.lean:336), and `csFaithfulOfGeometric` fills CSEvaluationFaithful for any positive volume. That split is not built from Chern–Simons integrals, so it inhabits conj:cs-evaluation-faithfulness with no content (the qou-ffwk defect shape). VolumeTowerDecomposition itself still assumes the sum (block note 2026-12-11) and no Φ_n is defined from the CS form (qou-s4xp). Owner card posted: move the made-up split and its instances to fsh-guts. TowerHeightAttack.lean:57 still describes the old baseline split.
+
+
+## 2026-12-22 — PR opened (lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+PR #17196 (issue #17195), owner card "All three": the made-up split and its CSEvaluationFaithful witnesses go to fsh-guts. Awaiting merge; real fix still needs qou-s4xp.
+
+
+## 2026-12-22 — completed (lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+PR #17196 merged to main on 2026-12-22 (GitHub pull_request.closed, outcome merged), with the owner's "Merge both".

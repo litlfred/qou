@@ -1,14 +1,13 @@
 ---
 # qou-w4la
-$schema: bean/1.0.0
 title: Push QOU Lean decls to generic R (§7c base-ring)
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-07T03:47:41Z
+updated_at: 2026-12-24T06:31:43Z
 parent: qou-dk7p
 ---
 
@@ -36,3 +35,15 @@ Progress update (post-merge, 2026-12-01T20:22:32Z): HabiroAdicCutAndHahnTransser
 base-ring-audit after a trial --shrink (not kept): 399 algebraic-side files above baseline (MassTheory 71, Nuclear 41, Observations 37, BraidsAndKnots 33, FluidDynamics 27, MathlibExt/Electrical 23). Baseline last changed 2026-12-02. --shrink + drain by directory is mechanical but belongs to the post-merge QA lane; not changed here.
 
 - **2026-12-07 (session_01Qmmkt7b4Fs8C9ztoj6BeGR):** StrongCP: Transcendental/StandardModel/StrongCPWritheCancellationAndStringTension restated over CommRing R without fractions, per-theorem debt 12 → 0 (PR #12715 merged; PR #12733 with ThetaQcdFramingCp.IsPurePhase as bar x · x = 1, ColorSectorCPEven over CommRing; base-ring ThetaQcdFramingCp field-class 5 → 1).
+
+
+
+## 2026-12-24 06:35Z claimed
+Claimed by 'Complete the surreals appendix results' (06:30Z refill).
+
+## 2026-12-24 batch 1
+PR #18744 (branch claude/base-ring-units-batch-1): ten files without importers restated over commutative rings (units, regular elements, ordered rings, cleared denominators). Next: files without importers in /BraidKnotOctonion and /QOU/Nuclear, then those with importers.
+- 2026-12-24: batch 2 is PR #18770 (ContinuumECatIntraNucleonEM, OqSU2HaarModularEntanglement, MetallicLPIdentities, IdentityBWedderburn), handed to the merge steward. The 81 files of field-pass batches 7-10 belong to the strangler-debt thread; this thread takes only files outside that list, next TwelveQuarkWignerPauliBinding, BringThreeGenerationsAndTauSatellite, BirkhoffAmplitudeE, Hoefsmit, QDimNormalisation.
+- 2026-12-24: batch 3 is PR #18829 (RevBoundedExcessAssembly, BarTransport, PalindromicInvolutionLift, QGaugeSpectralRigidity, CompositionFeasibilityProgram, FiveTwoCuspShapeBarParity, BringLatticeRanks, ColourCubicProjectiveIso), handed to the merge steward. The files left on this thread's list import field-bound files, so their dependencies go first (HiggsVacuumResidual before NSymTraceAlgebra, A3AntiSelfAdjointLift before StokesAmplitudeE and BirkhoffAmplitudeE).
+
+- 2026-12-24: batch 4 is PR #18842 (HiggsVacuumResidual, NSymTraceAlgebra 3 to 0 each; head 132dd79d06), handed to the merge steward.

@@ -2,13 +2,13 @@
 # qou-hah4
 $schema: bean/1.0.0
 title: 'GAP: WedderburnDecomp needs the IsHeckeOfFullRank companion and a block_scaling field before an instance is worth building'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T16:32:36Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-23T03:32:43Z
 parent: qou-59vq
 ---
 
@@ -102,3 +102,27 @@ defining file.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8399, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-22 status (thread 'Prove Bragg spacing for crystals')
+Half 2 (block_scaling, rho as AlgHom) is on main in BraidKnotOctonion/Wedderburn.lean. Half 1 (pair the class with IsHeckeOfFullRank) is still open: WedderburnRankDegeneracy still proves the rank-one instance. Owner card posted to add the predicate as a class hypothesis. Claimed.
+
+## 2026-12-22 (thread "Prove Bragg spacing for crystals")
+
+PR #17521 (issue #17520): half 1 done. WedderburnDecomp gains field full_rank : IsHeckeOfFullRank R n A; wedderburnDecomp_rankOne_isEmpty (n >= 2) and _nonempty_iff (n <= 1). Half 2 was already on main. Item 3 (build an honest instance) remains: needs Mathas Thm 3.43. Owner card 2026-12-22 "Add full rank to the class".
+
+Merged 2026-12-22: PR #17521 (full_rank field); item 3, an honest instance, remains.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Claimed by backlog lane 2 (https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDgDA): item 3, an honest instance of WedderburnDecomp for H_n(q) with its Markov trace.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Item 3 is proved: `QOU.Hecke.wedderburnDecomp` (BraidKnotOctonion/HeckeWedderburnDecompInstance.lean) is an instance of WedderburnDecomp for the presented H_n(q), every n >= 1, over any field in which q is not a root of unity: central idempotents and blocks indexed by the partitions of n, block representations of size the number of standard tableaux, y_lambda the Ocneanu weight for any z, rank n!. `markovTrace_eq_sum_characters`: tr(x) = sum_lambda y_lambda chi^lambda(x). Standard axioms. Local commit db5939d1ca, bundle lane2-bundle-2026-12-22/su2-representations.bundle; owner card next. Close when merged.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR 17877 merged into main 2026-12-23T03:24Z (fc83e4a171). Item 3 is on main: `QOU.Hecke.wedderburnDecomp`, the instance for H_n(q), every n >= 1, over any field in which q is not a root of unity. Items 1 and 2 were on main before.

@@ -1,5 +1,6 @@
 ---
 # qou-agvb
+$schema: bean/1.0.0
 title: Witness provenance is spelled THREE ways (scriptFile / computation / producer) — 139 live witnesses carry none; every orphan count so far keyed on one field
 status: in-progress
 type: task
@@ -8,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-19T10:14:29Z
+updated_at: 2026-12-24T00:50:23Z
 parent: qou-5vkl
 ---
 
@@ -135,3 +136,78 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 - NOT REWRITTEN (3-min cap, needs args, or writes elsewhere): computations/chi-helium-4-h12-at-qinv-50dps-colour-weighted.witness.json computations/chi-helium-4-h12-at-qinv-50dps.witness.json computations/deltalambda/helium-four-body-cluster.witness.json computations/h4-markov-character-decomposition.witness.json computations/probes/aomega-m3-pretzel-block-orthogonality.witness.json computations/probes/edge_share_triangle_count/weighted-network.witness.json computations/probes/large-a-trace-network-extension.witness.json folio/quantum-observable-universe/computations/probes/np-two-term-qed-mup-tension-probe.witness.json computations/probes/qcd_octonion_colour_strand/g2-hecke-search.witness.json computations/probes/word-level-epsilon.witness.json docs/audits/2026-08-26-borrowed-name-audit.witness.json 
 - Non-Python producers not touched: tools/hecke-engine two_row_tower_trace.rs / tower_trace.rs, scripts/lean audit-driver; chi-helium-4-h12-at-q0-50dps-binding names 'chi-q-atomic-binding-lossless' (no such file).
 Lists: /mnt/project-files/ad4t-triage-2026-12-19/agvb/.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22: claimed (thread "Clear stalled milestone items, part 1").
+
+## 2026-12-22: scriptFile, second pass (thread "Clear stalled milestone items, part 1")
+Measured on main 5aeaa30991: 3980 witnesses carry scriptFile, 718 do not (588 no provenance key, 111 `computation`, 19 `producer`). For 565 the producer is unique by file name; 281 of those already write scriptFile. Re-ran the 281 (60 s cap, mpmath 1.4.1): 133 kept because only metadata changed, about 50 have moved values and were left alone, the rest timed out or need missing inputs. They go in with the compute PR that follows #17502.
+Fixed: four scripts read Lean files from QOU/Machinery, which moved to HeckeTemperleyLieb; three run again with no value moved (qbeta_wedderburn_bridge_probe also needs a retired proof block, left as is).
+Left: 284 witnesses whose producer does not write scriptFile yet, 151 with no unique producer.
+Moved values:
+- me-additive-term-structure.witness.json
+- multi-level-jet-sum.witness.json
+- never-raises-dps-audit.witness.json
+- one-loop-ambiguity-group.witness.json
+- one-loop-triangulation-invariance.witness.json
+- probes/b3-asym-over-sym-is-alpha-free.witness.json
+- probes/beta_asymmetry_shape/beta-asymmetry-shape.witness.json
+- probes/beta_bond_class_split/beta-bond-class-split.witness.json
+- probes/beta_conversion_strong_split/beta-conversion-strong-split.witness.json
+- probes/beta_conversion_strong_split/mirror-placement.witness.json
+- probes/beta_difference_scaling/beta-difference-scaling.witness.json
+- probes/beta_difference_scaling/beta-difference-slope.witness.json
+- probes/beta_error_drivers/beta-error-drivers.witness.json
+- probes/beta_light_band/beta-light-band.witness.json
+- probes/beta_scope_drip_line/beta-scope-drip-line.witness.json
+- probes/beta_tail_drivers/beta-tail-coulomb.witness.json
+- probes/beta_tail_drivers/beta-tail-drivers.witness.json
+- probes/beta_tail_drivers/beta-tail-extensive.witness.json
+- probes/beta_tail_drivers/beta-tail-offset-origin.witness.json
+- probes/beta_tail_drivers/beta-tail-pairing.witness.json
+- probes/beta_tail_drivers/beta-tail-shell.witness.json
+- probes/beta_tail_drivers/beta-tail-slope.witness.json
+- probes/binding_error_anatomy/binding-error-anatomy.witness.json
+- probes/binding_error_structure/binding-error-structure.witness.json
+- probes/bpp-a-dependence-bound.witness.json
+- probes/cable_cut_rank/cable-cut-rank.witness.json
+- probes/cluster-substructure-edgeset.witness.json
+- probes/count-channel-carrier-locus.witness.json
+- probes/edge_share_unknown_mechanism/downstream.witness.json
+- probes/electron-mass-origin-probe.witness.json
+- probes/error_attribution/error-attribution.witness.json
+- probes/framing_weights_binding_test/framing-binding.witness.json
+- probes/framing_weights_binding_test/framing-degeneracy.witness.json
+- probes/inter_alpha_cap/total-D.witness.json
+- probes/isospin_bond_classes/isospin-bond-classes.witness.json
+- probes/ladder_scale_law_h/law-h-ladder.witness.json
+- probes/leray-dss-galerkin-search.witness.json
+- probes/lone_edge_share/lone-edge-share.witness.json
+- probes/pair-locality-shortfall.witness.json
+- probes/strong_deficit_octahedral_cells/octahedral-cells.witness.json
+- probes/su4_casimir_cusp_replacement/su4-casimir-cusp-replacement.witness.json
+- qbeta/qbeta-ck-c5-slot-and-size-mismatch.witness.json
+- qbeta/qbeta-counit-trace-transport-overshoot.witness.json
+- qbeta/qbeta-fibre-projection-and-rou-sublocus.witness.json
+- qbeta/qbeta-fibre-reality-selects-n.witness.json
+- qbeta/qbeta-fibre-unit-circle-opens-route5.witness.json
+- qbeta/qbeta-required-phase-target-provenance.witness.json
+- qserre-gs-basis-check.witness.json
+- rev-bounded-excess-lower-bound.witness.json
+- rev-sqrt-n-upper-bound.witness.json
+- whitehead-c0-tower.witness.json
+
+## 2026-12-22 moved values traced (thread "Update the shape-of-a-drum work for the vacuum ring")
+Causes of all 51 "Moved values", plus the leftovers from qou-vn63 and phase-b-lr-branching-constraint, are in /mnt/project-files/moved-results-2026-12-22/README.md. Each producer was re-run at its own commit and on main, and 17 moves were bisected to their commits. In summary:
+- 26 moved with the binding rulings: site-sum Coulomb (#12889, 2026-12-07), the shell-term Richardson extrapolation (9aa0b994832, 2026-12-11) and the mass-table refresh ec9ff86bc18.
+- 10 moved with constants: CODATA parse precision (69786ab2195) and CODATA 2022 inputs.
+- 7 are bugs: multi-level-jet-sum gives nan (cited by sim:multi-level-jet-sum), bpp-a-dependence-bound fails 4 assertions, and others crash or fail on imports.
+- 15 are noise or run settings.
+No committed value has been changed. The owner card on how to refresh them is pending.
+
+2026-12-22: PR #17570 merged: 133 witnesses gained scriptFile and three scripts read the H3/H4 Lean files from their new folder. PR #17625 merged: the compound-shift part is retired. Open: the witnesses listed above and the owner card on the 51 moved values (other thread).
+
+## 2026-12-24 no owner question left on the 51 moved values (thread "Clear stalled milestone items, part 1")
+Measured on main 6dec31ca1a8. The owner already answered: card tap 2026-12-22 22:07:01Z, "Refresh, work items for bugs" (docs/coordination/owner-rulings.md). PR #17734 merged 2026-12-22 23:18Z refreshed 45 of them, with the six flipped preregistered verdicts recorded. The bug items qou-mece, qou-ca27, qou-rpl3 and qou-pa02 are completed; only qou-b56c (bpp-a-dependence-bound, retire or re-baseline) is open and has its own question. The 17 files held on 2026-12-19 all carry scriptFile on main. Left over: ElectronCountRigidity.lean lines 36-37 still quote the old 806421x and 6.0000012400 in the docstring, and the scriptFile spelling work of 2026-12-22.

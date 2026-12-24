@@ -2,14 +2,14 @@
 # qou-q95i
 $schema: bean/1.0.0
 title: 'T2: extend i/b-periodicity of the ratio everywhere via the identity theorem (hibinv input)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - alien-habiro
     - reorg-2026-10-04
 created_at: 2026-07-18T18:22:29Z
-updated_at: 2026-11-29T10:25:25Z
+updated_at: 2026-12-22T14:35:00Z
 parent: qou-r9ih
 ---
 
@@ -43,3 +43,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed. Both inputs the July note lists as remaining are proved on main. (i) The ratio extends to an entire, so continuous, function: `RatioEntire.entire_toMeromorphicNFOn_div_of_same_order` (divisor route) and `PhiBProdUniquenessComplete.phiBProd_uniqueUpToScalar` (growth route). (ii) The complement of the dual lattice is dense: `dualPrefactor_zeros_countable` with `PeriodicDense.dense_compl_of_countable`, used in `PhiBProdLociDensity.phiBProd_uniqueUpToScalar_of_normalForm`. The i/b-periodicity on the dense set is promoted to every point by `PeriodicDenseReal.periodic_of_continuous_of_eqOn_dense` inside `uniqueUpToScalar_of_ratio_dense_periodic` (`hper₁` gives `h1`, no exceptional points). Recompiled 2026-12-22; axioms propext, Classical.choice, Quot.sound. PR #8224 was not used.

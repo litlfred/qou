@@ -1,0 +1,46 @@
+---
+# qou-2ilf
+$schema: bean/1.0.0
+title: Prove cited result arxiv-math-0612655v1#theorem:1 (butruille2010) in Lean
+status: in-progress
+type: task
+tags:
+    - cited-result
+    - stabilization
+created_at: 2026-12-23T17:29:21Z
+updated_at: 2026-12-23T17:29:21Z
+parent: qou-5vkl
+---
+
+Cited result `arxiv-math-0612655v1#theorem:1` (butruille2010) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).
+
+Lean: `BraidKnotOctonion/ButruilleHomogeneousNearlyKahler.lean`
+Declarations: `QOU.Eightfold.ButruilleNK.ButruilleThm1`
+
+Statement as extracted (may be garbled by PDF extraction): Nearly Kahler, 6-dimensional, Riemannian homogeneous mani-
+
+## Done when
+- [ ] A theorem with no `sorry` or axiom states the result, over a commutative ring where the result allows it (owner rule 2026-12-23), and carries `Cited result: arxiv-math-0612655v1#theorem:1` in its doc comment.
+- [ ] `cited-result-audit.py` reports it as **proved**.
+
+No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
+
+2026-12-23 17:40Z: claimed by the thread "Prove hydrogen spectrum is complete" (branch claude/project-thread-5b6um8).
+This id is also used by beans/defs/qou-2ilf.md (icosahedral lift), which is a different, completed or running task.
+
+2026-12-23: Released, no Lean written. The statement was read and no free data or counterexample was found; the file has no sorry. A proof needs isometry groups as Lie groups, the classification of the pairs (G, H), and covering spaces. Files: /mnt/project-files/cited-geometry-2026-12-23/.
+
+## 2026-12-24 claimed, general pieces first
+Thread "Complete the mass theory results, I–P", https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p .
+
+A difference between the statement and the source: Theorem 1 also says that each of the four spaces carries an invariant nearly Kähler structure. ButruilleThm1 takes the four models as data (ButruilleTheory), so it does not assert that they exist. A full proof also needs Nonempty ButruilleTheory.
+
+First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commutative ring with an automorphism of order 3, the invariant nearly Kähler identity on the complement of the fixed subalgebra (the existence half, on the level of Lie algebras). Nothing is proved yet.
+
+2026-12-24: first piece in PR #18575 (issue #18574, which lists the pieces that follow): MathlibExt/ThreeSymmetric.lean, Proposition 1.10 and its sources on the level of Lie algebras. Theorem 1 is not proved.
+
+2026-12-24: second piece in PR #18584, on top of #18575: MathlibExt/ThreeSymmetricSkew.lean, the real forms (skew elements of an algebra with an involution) and the patterns of SU(3)/T² and Sp(2)/U(1)Sp(1) from idempotents. Next: check the hypotheses for M₃(ℂ) and M₂(ℍ) (matrix-use ratchet: no new file may use Matrix, so this needs a basis-free form or a ruling), then G₂/SU(3) through derivations of the octonions, then uniqueness (Props 2.5, 3.2, 3.3, Cor. 4.3).
+
+2026-12-24: PRs #18575 and #18584 merged. Third piece in PR #18638: MathlibExt/ThreeSymmetricUnique.lean, the metric is unique up to scale once it is diagonal on the three parts (flag algebra). Left there: Schur for the torus, and uniqueness of J.
+
+2026-12-24: PR #18638 merged. Fourth piece in PR #18801: MathlibExt/ThreeSymmetricComplex.lean, uniqueness of metric and J together for the flag algebra, among the structures that are cᵢ g and ±K on the three parts. Left there: Schur for the torus. Next: matrix examples, G₂/SU(3), Lemma 5.1, manifolds.

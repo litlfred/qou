@@ -2,7 +2,7 @@
 # qou-qwls
 $schema: bean/1.0.0
 title: 'Prove the explicit colour swap is Lusztig''s quantum Weyl element (conj:quantum-weyl-colour-swap-is-lusztig)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - tracking
     - braids-and-knots
 created_at: 2026-12-11T01:30:57Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T12:44:55Z
 parent: b9cj
 ---
 
@@ -28,3 +28,7 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+
+## 2026-12-22 — completed (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measured on main: braids-and-knots/quantum-weyl-colour-swap-is-lusztig.ts is now `label: "prop:quantum-weyl-colour-swap-is-lusztig"`, `renamedFrom: ["conj:quantum-weyl-colour-swap-is-lusztig"]`, `lean: { ref: "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig" }`, with a proof block, and its 2026-12-15 note: "Proved and restated as a proposition (bean qou-qwls)."

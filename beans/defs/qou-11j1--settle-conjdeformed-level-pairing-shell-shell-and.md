@@ -1,0 +1,24 @@
+---
+# qou-11j1
+$schema: bean/1.0.0
+title: 'Settle conj:deformed-level-pairing-shell: Shell and pairing energy on the $\Delta N \le 2$ deformed oscillator levels'
+status: todo
+type: task
+tags:
+    - conjecture
+    - filed-2026-12-22
+created_at: 2026-12-22T11:24:35Z
+updated_at: 2026-12-22T11:24:35Z
+parent: qou-0uga
+---
+
+Tracking bean for the conjecture block conj:deformed-level-pairing-shell in the nuclear-interactions chapter of the QOU paper (block status on main 2026-12-22: verified). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose "File all of them". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it to named premises. Ask the owner on a card before any math PR.
+
+## 2026-12-22 drain lane D3: re-measured on main 7411057e3ee
+
+The conjecture block is live on main, still `conjecture`, with no `provedIn` or `refutedBy`, and no merged PR settles it. Its statement is a modelling identification, not a statement the algebra alone decides, so it stays open; no claim taken.
+Possible duplicate: the block also names qou-dn2m (open) as its tracker.
+
+## 2026-12-22 duplicate check against qou-dn2m (thread "Prove the 3D binding network conjectures")
+
+Not a duplicate; both stay. The block `nuclear-interactions/deformed-level-pairing-shell-conjecture.ts` says "Tracked by bean qou-dn2m", but qou-dn2m is one compute route ("Done when. A preregistered arm with a converged (< 1 keV) shell correction is scored on all 1,051 Q_α, 2,548 B and 1,009 Q_β⁻ against arm_4"). This item tracks settling the conjecture itself (prove, refute or supersede). Related: qou-dn2m.

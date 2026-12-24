@@ -1,0 +1,46 @@
+---
+# qou-kbeq
+$schema: bean/1.0.0
+title: 'Tau mass: derive the equipartition of the lepton root-mass vector (Koide K-b), or keep it as a named conjecture'
+status: in-progress
+type: task
+priority: normal
+created_at: 2026-12-23T14:55:00Z
+updated_at: 2026-12-24T08:20:00Z
+---
+
+The m_tau_over_m_e row is Conditional on K-b alone (docs/audits/2026-12-13-muon-and-koide-premises-definition-or-choice.md).
+
+## 2026-12-23 (thread "Derive the tau mass rule", https://claude.ai/code/session_01Qmmkt555fCsdW2kZuSfsHy)
+
+Branch claude/project-thread-oa7gqf, commit 4a1e25ea23; no PR until the owner approves one.
+Note: docs/audits/2026-12-23-tau-equipartition-independence.md.
+
+- K-b is independent of the other premises of LeptonTwoRuleReading (balance_independent, balance_independent_real).
+- K-b is false for all nonzero rational masses, and for masses rational in q and v as formal variables
+  (koide_masses_not_rational, muon_rule_and_koide_tau_not_rational).
+
+Update, same day: the owner approved "Lean, note and conjecture" (card tap 15:55:35Z). PR #18441, issue #18440, with
+`conj:lepton-equipartition` linked from the tau row.
+
+- Hecke form of Koide (owner question 15:55:51Z), also in PR #18441: `QOU/MassTheory/Backing/KoideHecke.lean`, note
+  docs/audits/2026-12-23-koide-hecke-form.md. (q^4+q^2+1)(x^2+y^2+z^2) = 2(q^2 x+q y+z)^2. Invariance does not force equal
+  norm, and the no-go for rational masses carries over. At q0 none of the twelve order and basis choices fits the measured
+  masses. The coordinator chose to add these files to the PR; the owner did not answer the card.
+
+## 2026-12-24
+
+The owner asked for derivation from first principles, not a search for terms (07:39:36Z). Head eec7d6ba5b of PR #18441 adds:
+
+- `QOU/MassTheory/ThirdLepton.lean`, note docs/audits/2026-12-24-third-lepton-from-the-mass-definition.md. With the paper's
+  lepton words the mass definition gives m_mu^2 <= m_e m_tau at every real q != 0 (muon_sq_le). The measured masses violate
+  this. This covers the trace as mass only, not the energy reading -q d/dq log m. The paper reads the muon and tau by the
+  two rules of N5; with N5 and the calibrations given, the open premise is K-b, at the tau (corrected in 2255765e1f).
+- One tower level per generation gives m_mu^2 = m_e m_tau only if the wrapped strands carry no other braiding.
+- New tau work is paused until the owner says which "level" was meant, or an energy operator is derived.
+- PR #18441 is held: its own merge card is open in the thread.
+
+## Done when
+
+- [x] Owner decides on the PR and on the conjecture block.
+- [ ] K-b is stated as a conjecture that the tau row links to (PR #18441, when merged), or is derived.

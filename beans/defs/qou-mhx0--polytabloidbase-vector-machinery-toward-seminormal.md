@@ -2,7 +2,7 @@
 # qou-mhx0
 $schema: bean/1.0.0
 title: Polytabloid/base-vector machinery toward seminormalVector_base_exists
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,3 +22,5 @@ parent: qou-1oif
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-22 closed (lane A drain), main 9676a20141: target proved. `BraidKnotOctonion/JucysMurphyOV.lean:74` `theorem seminormalVector_base_exists [Field k] [CharZero k] (μ : YoungDiagram)` (nonzero Specht vector with JM eigenvalues the contents of T₀), plus `IntegralSeminormalJucysMurphy.lean:123` `seminormalVector_base_exists_commRing` and `SeminormalBaseExists.lean:52`. The file's `sorry` hits are prose ("the only edit is that the sorry is gone").

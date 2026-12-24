@@ -2,7 +2,7 @@
 # qou-uipl
 $schema: bean/1.0.0
 title: 'Per-paper Lean overview pages for every ingested library paper (mockup, then staging URL)'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - library
     - lean
 created_at: 2026-12-11T14:45:00Z
-updated_at: 2026-12-16T11:20:00Z
+updated_at: 2026-12-20T16:05:00Z
 parent: qou-ufju
 ---
 
@@ -37,3 +37,7 @@ Next: merge the two platform PRs, re-pin qou through the merge steward, staging 
 ## 2026-12-18: merged; publish blocked
 
 Owner chose "Add it to each library page" (card 12:43Z) and "Merge both and re-pin" (12:46Z). Merged folio-assistant-sci#316, cat-harness-tools#2688, qou#15155 (eeaff40e), qou#15440 re-pin (0348316c). Built main locally: 633 overview files, the Bring's-curve library page draws the overview (screenshot /mnt/project-files/lean-overview-2026-12-18/bring-library-page.png). The gh-pages push from the cloud session was refused: assets/js/search/cat-harness.idx.json is 103 MB (GitHub limit 100 MB), not this bean's change. Also arxiv.org is blocked from cloud sessions, so a cloud build crops 0 statement snapshots (gh-pages has 13); publish from a host that reaches arXiv. Done when the site is republished and the owner has looked.
+
+## 2026-12-20: done
+
+gh-pages now serves the overview: assets/library/realisations/ holds 633 files with `overview` (s40879-023-00706-0: proved 3, ingest-linked 5, paper-cited 18, none 1) and the 13 statement snapshots kept. Every library entry page with extracted results draws "This paper's Lean" with the status bar, filterable results table and citing places, e.g. https://litlfred.github.io/qou/en/cat-harness/library/qou/s40879-023-00706-0/ .

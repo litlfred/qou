@@ -2,13 +2,13 @@
 # qou-me6g
 $schema: bean/1.0.0
 title: 'Prove or refute conj:b1-figure-8-row-theorem (figure-8 row of the depth correspondence)'
-status: todo
+status: completed
 type: task
 tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-15T14:00:00Z
+updated_at: 2026-12-22T15:11:57Z
 parent: qou-vwtg
 ---
 
@@ -34,3 +34,11 @@ Unchanged. Still blocked on qou-d61q, which is todo.
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: math. Verdict: open; card M. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-22T10:58:56Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+PR #17180 open (issue #17179), checks clean, waiting for the owner's merge card.
+
+## 2026-12-22T15:11:57Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+PR #17180 merged as 029e481fd3: the restatement and its Lean are on main. Done.

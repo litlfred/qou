@@ -2,14 +2,14 @@
 # qou-bxeb
 $schema: bean/1.0.0
 title: 'Issue #8902: Knot theory from PL topology in Lean: Reidemeister, Alexander, Markov without citation'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-23T01:23:00Z
 parent: qou-5vkl
 ---
 
@@ -42,3 +42,9 @@ Mathlib has no braid groups (the repo supplies `MathlibExt/BraidGroup.lean`), an
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+_2026-12-24T00:34:21Z_ — Claimed by aq30b — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Claimed by thread 'Drain the open-conjectures backlog lane'. Re-measured on main 2026-12-24: stage 6 is DONE. Alexander's theorem: QOU/BraidsAndKnots/Braiding/WordAlexander.lean `exists_closureLink` (every polygonal link is Δ-equivalent to the closure of a braid word) and GenBraid/LinkTypes.lean `alexanderTheorem_linkTypes`; Markov's theorem: GenBraid/PathFinal.lean `GeomBraid.markov` and BraidKnotOctonion/Topology/PL/Markov/Geometric.lean `closedBraidEquiv_iff_deltaEquiv`. New (local branch bxeb, standard axioms, owner card pending): QOU/BraidsAndKnots/GenBraid/ReidemeisterOfDelta.lean `reidemeisterEquiv_of_deltaEquiv` — Δ-equivalent links have Reidemeister equivalent closure-code diagrams (stage 5, space to diagrams, in PLDiagram.ReidemeisterEquiv, where chains may pass through non-planar codes). Still open: (1) PL ambient isotopy => Δ-equivalence (stage 2 converse); (2) Moise–Bing (named gap PLMoiseGap.MoiseBing); (3) that the chains of Reidemeister moves stay planar and that closure codes are planar; (4) the converse of Reidemeister's theorem (planar Reidemeister equivalent diagrams come from Δ-equivalent links). See MathlibExt/LinkDiagramPlanar.lean 'What this file does not do'.

@@ -2,7 +2,7 @@
 # qou-ss52
 $schema: bean/1.0.0
 title: 'QA-sidecar EXTEND one-voice Cat-H voice-status-leak: ''remains open''/''near-match''/''This closes the gap''/''deferred via sorry''/''would prove''/''pending''/''production level''/''secondary diagnostic'' — agent judges genuine open-problem vs audit status-leak'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -19,3 +19,13 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+2026-12-23: PR 18472 adds the advisory finding `commentary-derivation-status` to paper-commentary-audit.ts (44 passages on main). "Is pending" is left out by the owner ruling of 2026-12-20. Judging the 44 passages is the follow-up.
+
+2026-12-23: PR #18472 merged. The voice audit now has the advisory check `commentary-derivation-status` (44 passages reported when it was written) and fails on "deferred via sorry". The 44 passages are read: most are ordinary statements and stay ("near-match" as a comparison; "on hold" for the muon pin is the owner's wording). Five status notes are reworded and the q* pages refreshed to the CODATA-2022 value in PR #18494 (issue #18493, draft, waits for the owner's card).
+
+Left, found on the way:
+- `QBetaQStarClosedFormExclusion.lean`: the theorems assume `StrictMonoOn Φ I`, but the actual Φ has derivative about -3.63 at q*, so it is strictly decreasing and the hypothesis fails. The docstring says that a larger ratio gives a larger q*, which is the wrong direction. It needs `StrictAntiOn` and a corrected docstring.
+- `computations/qbeta/qstar_anchor_interval_convention_probe.py` still compares against the old q* and fails 3 assertions on main.
+
+2026-12-24: PR #18494 is merged. Left: the two items found on the way (above).

@@ -1,5 +1,6 @@
 ---
 # qou-690z
+$schema: bean/1.0.0
 title: 'Tranche 4 (Transcription Functor Boundary Cleanup): Demote gratuitous T3/T4 R-Mod & Matrix hypotheses to pre-fibre V1/V2/T2 and shrink pre-transcription baseline'
 status: todo
 type: task

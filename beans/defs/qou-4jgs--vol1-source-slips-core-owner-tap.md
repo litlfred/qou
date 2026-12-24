@@ -2,14 +2,14 @@
 # qou-4jgs
 $schema: bean/1.0.0
 title: 'Vol I source slips that touch a core definition or q0 (owner tap needed)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - source-slip
     - owner-tap
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-22T12:10:00Z
 related: [qou-h0v1]
 parent: qou-q4oa
 ---
@@ -28,3 +28,24 @@ Carl has tapped on each item, and the chosen fixes are merged with the catalogue
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-q4oa` by the owner-approved 2026-11-22 rule (orphans get a topical epic): owner-gated source slip. Old parent: none.
+
+## 2026-12-21T22:13Z (thread "Work the backlog, lane 1 of 3 (evening)")
+Re-checked on main a2f8728695: items 2, 3 and 4 no longer appear in the text. Item 1 (the word "involutive" in def:quantum-universe) remains; the owner dropped the axiom S∘S = id on 2026-12-05 and the Lean has no such field. Owner card posted (drop the word and state the condition in ex:involutive-structure-example).
+
+## 2026-12-21, backlog lane 2 (evening)
+
+Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting for the owner's card. Antipode no longer "involutive"; "four axioms" in the definition; axiom-independence says "first three". Items 2 and 4 were already fixed on main.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: the owner tapped "Open it, bin the old file" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward. The involutive-structure example is left to lane 1 (issue #16996): its S o S = id wording is under question by the owner.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22: PR #17002 is merged into main at 2ac0bf9141. All four items are fixed on main. The involutive-structure example stays with lane 1 (issue #16996).
+
+## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
+"Involutive" left the definition with #17002. PR #17133 (issue #16996) rewrites the example with the ribbon twist, S∘S = θ_A (owner tap 2026-12-22 02:04Z). Close when it merges.
+
+## 2026-12-22: closed
+PR #17133 merged 11:21Z (ae726d323e), with the owner's OK on a card; content checked on main.

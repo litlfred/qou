@@ -1,5 +1,6 @@
 ---
 # qou-zf2b
+$schema: bean/1.0.0
 title: Ground-state term symbols Z = 1..36
 status: todo
 type: task

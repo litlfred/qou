@@ -2,11 +2,11 @@
 # qou-k5jb
 $schema: bean/1.0.0
 title: DEC q-NS probe on the Bring {5,4} map (Mohamed-Hirani-Samtaney scheme)
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T15:52:42Z
-updated_at: 2026-11-29T10:25:19Z
+updated_at: 2026-12-22T13:34:20Z
 parent: qou-qrrb
 ---
 
@@ -20,3 +20,8 @@ Linearised and nonlinear DEC Navier-Stokes on the exact Bring cochain complex (c
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22T13:34Z thread "Drain the exposition backlog lane"
+
+## 2026-12-22 closed (exposition lane), checked on main b1a81f4928
+Probe and witness are on main: computations/probes/bring54_dec_qns_probe.py and bring54-dec-qns.witness.json, "allPassed": true, 12 of 12. The amp-20 runs that were in flight are in it: N4 "harmonic energy 20.2631119389953 -> 17.3429935123696". Reported in docs/audits/2026-11-25-holography-qns-essay-review.md:165 and docs/audits/2026-11-25-qns-literature-formalisation.md:218.

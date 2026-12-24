@@ -2,14 +2,14 @@
 # qou-2tcm
 $schema: bean/1.0.0
 title: 'Issue #9104: Precision gates red on main: six blocking reds (q0 flip/drift, q0 refill, dps, reference-literal, value-copy)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-07T17:14:53Z
+updated_at: 2026-12-22T16:46:04Z
 parent: qou-5vkl
 ---
 
@@ -46,3 +46,13 @@ scripts/precision-gates.sh on main e38f29984 exits 1 with 8 reds, all from probe
 Session: https://claude.ai/code/session_01Qmmkt4oEAWmqF4GsWrzvEe
 
 2026-12-07 17:30: PR #12897 head f2954ac. 7/8 precision gates green; last red = q0 refill on bcs.witness.json (producer restored in #12962, non-reproducing-witnesses thread). Awaiting steward merge.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed
+Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+The six reds this bean was filed for were fixed by merged PRs #11439 and #12897, and the hadron-knot-table witness is retired. The q0 flip gate exits 0 with the fixes of PR #17401. Gates that are red today for later reasons are tracked by qou-rlqb. Issue #9104 is left open for its owner.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

@@ -9,7 +9,7 @@ tags:
     - needs-owner
     - convention-d
 created_at: 2026-11-15T18:54:18Z
-updated_at: 2026-11-21T16:41:14Z
+updated_at: 2026-12-22T11:44:55Z
 parent: qou-avtq
 ---
 
@@ -79,3 +79,9 @@ A grep of folio/ content and Lean for an isospin orientation convention (e₁ = 
 2026-12-19: consolidation audit docs/audits/2026-12-19-ud-distinction-along-gamma-gamma-chain.md (PR 15808). Step table: 1 gamma-gamma core no flavour; 2 nucleon-word tail census-selected; 3 level-2 pivotal weight of V = FIRST DERIVED distinction (n/p = q^-+2 every word, NucleonWeightSpaceTraces); 4 orientation ruled (2026-12-05, d on K=q, via beta-minus positive crossing); 5 MeV scale H_alpha open. Flags: OverStrandWeight "Reading" (u=e1) superseded by the label switch; def:neutron-proton-mass-splitting still distinguishes flavour by crossing type (uu->sigma, dd->sigma^-1), against def:down-quark. Owner calls, not edited. Bean stays open.
 
 2026-12-19 16:05Z — Owner card "Restate on weights" applied (PR 15808, commit 5f97689444). def:neutron-proton-mass-splitting now reads flavour as the weight of V (d = e₁ on K = q): neutron = (2,1), proton = (1,2), Φ_w = log|quantum trace|. ΔΦ_w = 2 log q for every word with non-zero plain trace (Lean deltaPhi_eq, library quantumTrace_ratio; sorry-free). Δm = 0.7814 MeV (−39.6 %) under (H_α), replacing 1.0541 MeV (−18.5 %). Still open: (H_α) / the MeV scale. Not yet touched: rem:neutron-proton-splitting (mass-theory) and its Lean QOU.LiftingDescent.neutron_proton_splitting still state the crossing-type 1.054 MeV.
+
+_2026-12-22T11:35:39Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open, released.** No work on main since its last recorded section; what remains is a derivation, a content re-scope or a new probe, which needs the owner's pick (ask-before-changing). Kept open on the owner's lane card (2026-12-22, "Fix the three defects, keep rest").
+Checked against qou `main` at `6395eb2455`.

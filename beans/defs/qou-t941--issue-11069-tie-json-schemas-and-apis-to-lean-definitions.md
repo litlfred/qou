@@ -2,14 +2,14 @@
 # qou-t941
 $schema: bean/1.0.0
 title: 'Issue #11069: Tie JSON schemas and APIs to Lean definitions (design + mockups)'
-status: todo
+status: draft
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-15T04:20:00Z
+updated_at: 2026-12-23T07:14:30Z
 parent: qou-5vkl
 ---
 
@@ -49,3 +49,7 @@ Private artifact page: https://claude.ai/artifact/R7JT6P2hgFEcrRUEtW7mHT (existi
 
 ## 2026-12-15 — re-checked against merged PRs (milestone drain, batch D)
 The issue was already checked against its merged PRs in the 2026-12-05 triage (comment on the issue), and its open items still stand. No PR merged since then settles them. Stays todo; the issue stays open.
+
+## 2026-12-23 — parked until the stability milestone closes
+
+Owner card tap 07:13:41Z 2026-12-23, verbatim option "Keep them parked" on "Keep six paused or design items parked until stabilization ends?" (thread "Drain the stability backlog chores"). Status set to draft, out of the stability count; set it back to todo when qou-5vkl closes.

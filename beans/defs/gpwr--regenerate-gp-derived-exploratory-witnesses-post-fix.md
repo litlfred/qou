@@ -2,13 +2,13 @@
 # gpwr
 $schema: bean/1.0.0
 title: Regenerate GP-derived exploratory witnesses after the qou-b2ie GP fix (needs pyhecke_native wheel; canonical chain confirmed clean)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T01:30:00Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-20T13:05:00Z
 parent: qou-5vkl
 ---
 
@@ -60,3 +60,12 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## 2026-12-20 claimed (thread "Drain the stability backlog chores")
+pyhecke_native is built in this container (chi_gp_trivial_rep_consistent present). Re-running the pre-fix GP witnesses.
+
+## 2026-12-20 completed: the pre-fix GP witnesses reproduce with the fixed GP (thread "Drain the stability backlog chores")
+Measured on origin/main d50adb012f in a detached worktree, with pyhecke_native built from crates/pyhecke-native (the fixed Geck–Pfeiffer path).
+- Of the witnesses this item names, only three predate the qou-b2ie fix (2026-07-18): derived-chi-catalogue-bridge-factor-omega (2026-07-06), derived-chi-catalogue-matrix-m-mu-n-prototype (2026-06-08) and derived-chi-catalogue-production-wire-demo (2026-07-07). The four he4-binding-k witnesses and the other derived-chi-catalogue witnesses were all computed after the fix (2026-08-02 to 2026-12-19).
+- Re-ran the three producers. Compared every field except provenance: no data value changed. The only differences are timing (wire-demo speedup 5284.8x -> 5095.5x, a wall-clock ratio), the Python version string and a new invocation block. bridge-factor-omega's one assertion fails on main and on the re-run alike (6 pass / 27 fail held-out cross-validation; a recorded negative result).
+- Nothing to commit: regenerating would change only timestamps and timings.

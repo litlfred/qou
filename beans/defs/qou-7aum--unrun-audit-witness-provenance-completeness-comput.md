@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-23T06:00:37Z
 parent: qou-trd0
 ---
 
@@ -125,3 +125,27 @@ Drained 5: whitehead-c-sigma-hiprec (re-run with its original args `100 400,600,
 ## 2026-12-19 findings on two PAYLOAD_CHANGED witnesses (not drained)
 - deltalambda/rev-e-infinity-xbot-lnatural: a full 42-min re-run moves 48 fields, every one at rounding level (best_plus_gain / best_minus_gain in frames_M5, shift_identity_max_err), all |x| <= 1.1e-23 at mp.dps = 25. Several gains flip sign (old -8.3e-25, new +5.8e-24). So the recorded "best move" gains are zero to working precision and their sign is noise; 10/10 checks still pass. Left undrained, since strict payload equality fails. A precision raise (dps 25 to 50) would make the gains a real signal; the probe asserts dps == 25 to match the relaxation probe, so that change would need both probes moved together. Before/after copies: /tmp/xbot-before.json, /tmp/xbot-after.json (container only).
 - ground-state-ordering-argmin-sweep: re-run with its original `--max-a 16` still moves the physics. Every phi value shifts (e.g. results[0] -0.9294 -> -0.6770) and several argmin orderings change. This is upstream import-cone drift, not a provenance gap. Re-running would rewrite a result, so it needs the owning thread's call, not a drain.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 not worked further (session_01Qmmkt8g4fxNdSNvS5gDFek)
+The notes above class what is left of the baseline as stale values that move on re-run (owning thread's call), producers over the time cap, or producers that do not write their witness. Not re-measured.
+
+## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+Baseline on main is 68. Re-running each producer that writes its witness; those whose payload is unchanged are drained.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+14 witnesses drained in the third PR, including 8 that were new on main; the producers now stamp their output. Left: 61 baseline entries that move, exceed 240 s, or whose producer does not write the witness, plus ground-state-exact-maximum, one-valence-second-order and sodium-like-second-order (producer fixed or already stamping, long re-run needed).
+
+## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
+14 witnesses drained on main. Left as in the note above.
+
+## 2026-12-22 — PR #17795 (issue #17794)
+one-valence-second-order drained: its producer crashed on Fraction / mpf in the comparison step; fixed, full 20 min re-run gives the same payload. Baseline 68 -> 49. Left: 49 baseline entries, ground-state-exact-maximum (about 95 min) and sodium-like-second-order (over 2 h; it saves each part in /tmp and resumes).
+
+## 2026-12-23 — sodium-like-second-order: 9 of 20 parts saved
+Parts are in /mnt/project-files/milestone-drain-2026-12-22/sodium-parts/. To finish: copy them to /tmp/sodium_like_second_order_cache, then run the producer with --write; it skips saved parts. The settings N=12, L=6 need about 3 to 4 GB per worker, so four workers run out of memory on a 15 GB machine; use two. About two more hours, and it needs a machine that stays up that long.
+
+## 2026-12-23 — codata-masses witness is out of date on main
+computations/codata-masses.witness.json still stores the neutron mass 939.56542179 (AME-derived); its producer on main gives 939.56542194 (CODATA 2022) since a3db1b01f2 (#17730). Found while merging main into #17641, which carries the same old value. Prepared merges for the 14 conflicting Antigravity PRs are in /mnt/project-files/milestone-drain-2026-12-22/antigravity-merges/ (prep.bundle, branches prep/<PR>).

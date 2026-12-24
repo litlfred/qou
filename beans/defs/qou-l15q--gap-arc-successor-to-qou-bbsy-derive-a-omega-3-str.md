@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T20:20:55Z
-updated_at: 2026-12-15T15:49:58Z
+updated_at: 2026-12-22T09:47:16Z
 parent: qou-avtq
 ---
 
@@ -108,3 +108,5 @@ Knot-side (A_omega = 3 as Stokes symmetry constant) stands under D; Q_beta use v
 
 ## R3-B routing 2026-12-15
 Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.
+
+## 2026-12-22 — joined the knot-side work (owner card R4, option B). Parked with the other knot-side beans of card R2 until that work needs it.

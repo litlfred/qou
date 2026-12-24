@@ -2,7 +2,7 @@
 # qou-k5jt
 $schema: bean/1.0.0
 title: 'Bridge the opaque markovTrace to the concrete one: make the Hecke interface axioms provable'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -47,3 +47,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed. `heckeMul` is still opaque (HeckeTemperleyLieb/Common.lean:120-121 says so).
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-22 claimed by "Build knot-theory Lean layer"
+Re-measured on main 63191e01e9c: the two interface axioms are gone, `heckeMul`, `heckeStab`, `markovTraceWeight` remain opaque data. Plan: a concrete model of the `HeckeElement` interface at any real (q, qi unit, z), from `basisTwOfField` (T_w basis, any ring) and the Ocneanu trace (#17203), with cyclicity and the Markov property proved and the trace non-zero. Replacing the opaques themselves is an owner card.
+- 2026-12-22: built on branch claude/project-thread-c0sy35-k5jt (04fe554c52): `HeckeTemperleyLieb/HeckeElementModel.lean`. `iwahoriEquiv : Hecke K q qi m ≃ₐ IwahoriHecke K (q·qi⁻¹) m`, `heckeBasis` (T_w basis, any ring), `modelMul`/`modelStab`/`modelWeight` on HeckeElement (m+1), `model_interface` (cyclic, Markov, weight ≠ 0). Axioms [propext, Classical.choice, Quot.sound]; KG PASS; strangler clean (14). PR waits on the owner card in thread "Build knot-theory Lean layer". Close when merged; replacing the opaques is a separate owner decision.
+- 2026-12-22 closed: on main e924f18331 via #17422, `HeckeElementModel.model_interface`. The opaque data themselves are untouched; replacing them is a separate owner decision.

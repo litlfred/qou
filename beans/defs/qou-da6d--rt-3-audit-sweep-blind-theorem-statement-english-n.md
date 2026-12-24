@@ -2,7 +2,7 @@
 # qou-da6d
 $schema: bean/1.0.0
 title: 'RT-3 (Audit Sweep): Blind `Theorem Statement <-> English Narrative Proof` Bidirectional Mathematical Self-Consistency'
-status: todo
+status: in-progress
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
@@ -98,3 +98,28 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 - 20 blocks (247 of 849 total), PR #16071, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass12.md. Classes 18G 1A 1T 0W.
 - Verified: prop:electron-period-base is a field projection; prop:fcc-gamow-teller-selection magic-number rule reproduces the observed list; prop:exterior-square-borromean proof carries an alpha_EM interpretation; prop:content-keyed-interface-refuted is a one-line no-go.
 - Bean stays open.
+
+
+## 2026-12-20 pass 13 claimed
+Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/rt3-pass13-2026-12-20. Draw: `roundtrip-blind-sample.py 40 --offset 230`, first 20 not in passes 1-12. Previous runner quiet since 2026-12-19T18:55Z.
+
+- 2026-12-20 pass 13 done: 20 blocks (offset 230), cumulative 267/849. Lean G14 A2 T1 W3. Doc docs/audits/2026-12-20-roundtrip-blind-audit-pass13.md, PR #16088 (issue #16087). Verified: P19 d=−[2] vs e²=[2]e; P13 "rank n²" should be n⁴, Lean covers only integer inequalities; P01 tabulated B in statement. Bean stays open for pass 14+.
+
+- 2026-12-20 pass 14 done: 20 blocks (offset 250), cumulative 287/849. Lean G13 A2 T1 W4. PR #16105 (issue #16104). Verified: P18 H3 spectrum lists 5 of 6 eigenvalues, kernel called braid-symmetric is the q-antisymmetriser; P05 bond terms vanish only off canonical z. Next: pass 15 from offset 270 (39 fresh left in the offset-250 draw).
+
+- 2026-12-20 pass 15 done: 20 blocks (offset 270), cumulative 307/849. Lean G14 A3 T1 W2. PR #16119 (issue #16118). Verified: P13 gram-matrix-h3-symbolic names the radical q-antisymmetriser vs pass-14 P18 "braid-symmetric"; P03 cycle -q^-2 needs non-symmetric q-integers; P17 connections lack inhomogeneous term. Next: pass 16 from offset 290 (18 fresh left in the offset-270 draw).
+
+- 2026-12-20 pass 16 (illustrations thread): offset 290, 18 blocks, cumulative 325/849. Lean G14 A0 T1 W3. Verified: P03/P15 Φ₁ log tension (τ_arch(Vol_q)=ln|Vol_q0| vs CAL uses Vol(4₁)); P07 truncation bound fails at d=1,k=-2; P13 2α dumb-bell has no contact edge. Doc PR #16584. Next: pass 17 from a fresh draw at offset 310.
+
+- 2026-12-20 pass 17 (illustrations thread): offset 310, 20 blocks, cumulative 345/849. Lean G14 A2 T1 W3. Verified: P06 Burau trace typo (1-t-1/t, not 2-t-1/t; conclusion right); P15 "not the pipeline trace" contradicted (same z on H3); P09 Brunnian proof lacks non-triviality. Doc PR #16596. Next: pass 18 from offset 334.
+
+- 2026-12-22 pass 18 CLAIMED by illustrations thread (offset 334).
+
+- 2026-12-22 pass 18 done (illustrations thread): 20 blocks (offset 330, population now 864), cumulative 365. Lean G10 A2 T1 W7. Verified: hbar_q has two meanings (P01 q-q^-1 vs 1-q^-1; P07 identity true only for the latter); P10 Pell level set has no lattice points; P04 determinant argument fails for split links; P01 has 29 subshells, not 30. PR #17085. Next: pass 19 from offset 356.
+
+- 2026-12-22 pass 19 done (illustrations thread): 20 blocks (offset 350), cumulative 385/864. Lean G9 A4 T2 W5. Verified: P19 "exactly determined" plus an O-term; P11 "invisible to every trace" only at canonical z; P01 all-pairs z^2 fails for i = j. PR #17115. Next: pass 20 from offset 378.
+
+- 2026-12-22 (illustrations thread): pass 20 claimed, offset 378.
+- 2026-12-22 pass 20 done: PR #17198 (issue #17197), cumulative 405/864, Lean G16 A2 T0 W2. Verified: P02 genus wording, P14 Hahn-Exton/GK names swapped, P08 endothermic, P10 J2J3 vector, P04 conditional. Next: pass 21 from offset 430.
+- 2026-12-22 (illustrations thread): pass 21 claimed, offset 420.
+- 2026-12-22 pass 21 done: PR #17287 (issue #17286), cumulative 425/881, Lean G11 A2 T5 W2. Verified: P08 t=0 specialisation, P04 conjugate-pair choice, P07 depth vs weight, P16 one-line proof. Next: pass 22 from offset 470.

@@ -42,3 +42,7 @@ All saved on branch `claude/ohara-route1-signed-terms-wip-2026-12-05` (`05e0c82c
 ## Open questions (owner)
 - **"No gluon" and the γγ letters.** Does the 2026-08-30 "no gluon" ruling cover the gluon letters in the γγ nucleon words? Owner answer on 2026-10-10: "don't think so", tentative, with the implications wanted both ways. That is recorded on `qou-cds1` / `qou-99qc`. It does not block this bean.
 - **B4.** Is a sum of braids ever to be given an energy? If so, by what rule? Until the owner rules otherwise, per-term reporting is the most this route can say about the nucleon.
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.

@@ -1,5 +1,6 @@
 ---
 # qou-2eum
+$schema: bean/1.0.0
 title: 'M6 [Mathlib4 Infra]: Siegel Upper Half-Space H_g, Theta Characteristics, Bring''s Curve S₅ & X₀(15) Period Isogeny'
 status: in-progress
 type: feature
@@ -10,7 +11,7 @@ tags:
     - siegel-modular
     - brings-curve
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-19T18:58:06Z
+updated_at: 2026-12-23T01:22:43Z
 parent: qou-dxbw
 ---
 
@@ -78,3 +79,35 @@ RESCOPE. Item 3 names 'modular curve X₀(15)' and 'Jac(Bring) ~ E_15^4'. The he
 
 ## 2026-12-19 claim (thread "Audit Dirac operator usage across compute and Lean", session_0151ZZJyonfKuSN3javurozQ)
 Claimed at the coordinator's request while D3 of the Dirac audit waits. The last activity here was 2026-12-15 (Bring layer thread), and no PR since. Next step: identify the positive S₅-symmetric sheet (PR #14927) with the line τC in Riera–Rodríguez period-matrix coordinates, using the symplectic basis change and polC from BringPolarizationForm. Backup: qou-g0n2.
+
+## 2026-12-22 claim (thread "Build Riemann-surface and Bring Lean layer", branch claude/bring-tau-line-91dt9i)
+Re-claimed: coordinator assigned the τC step here; the Dirac-twist thread confirms it is not working it. Next: identify the positive S₅-symmetric sheet (#14927) with {τC : Im τ > 0} in Riera–Rodríguez period-matrix coordinates.
+
+- 2026-12-22 step 6: the τC line, PR #17097 (issue #17096), MathlibExt/BringSiegelFixedLine.lean. An integral symplectic basis S (SᵀCS=J) in which α, β are block diagonal [[g,0],[0,g⁻ᵀ]]; the invariant forms are t·P (P = 5 − eeᵀ = polEnd); the fixed Siegel points are exactly τP with Im τ > 0. This closes the Riera–Rodríguez "S₅-symmetric period matrices = τP" statement in Lean. Still open on this bean: theta characteristics and X₀(15) period isogeny items (not this lane).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claim and scope (thread "Clear stalled milestone items, part 1", session_01Qmmkt7PMZNBmBucEeLrTrE)
+Claimed at the coordinator's request, for one self-contained piece of item 3 as corrected on 2026-11-22: the lattice isogeny Jac(Bring) ~ E⁴. New file MathlibExt/BringJacobianIsogeny.lean, branch claude/bring-jacobian-isogeny-2026-12-22. For P = N − e eᵀ in genus g with N = g + 1 and signs e: coker P ≅ (ℤ/N)^(g−1), and V/(ℤ^g + τPℤ^g) → E_τ^g is onto with kernel (ℤ/N)^(g−1); Bring is g = 4, N = 5, order 125. Over any commutative ring K with 1, τ independent over ℤ; no Matrix.
+Not in this piece: Abel–Jacobi (that the Jacobian is this quotient), the conductor-50 identification of E, the uninstantiated carriers, the Kronecker limit formula and the Epstein zeta. The pull request waits for an owner card.
+
+2026-12-22: draft PR #17649 (issue #17648) opened on the owner's card tap "Open it". The merge waits for a second card.
+
+## 2026-12-22 second piece: LocalCohomologyGroup and MaximalIdealDefect (thread "Clear stalled milestone items, part 1")
+Proved in MathlibExt/LocalCohomologyPrincipal.lean, branch claude/local-cohomology-at-one-2026-12-22, no pull request yet (owner card first).
+- For t not a zero divisor in a commutative ring A, and any embedding of A in an injective module, R¹Γ_t(A) ≅ A[1/t]/A. It is nonzero exactly when t is not a unit, and then it is not finitely generated.
+- In R[z,1/z]: ker(ev₁) = (z − 1); it is maximal exactly when R is a field; H¹ there is nonzero for every R ≠ 0. The antipode z ↦ 1/z fixes z = u exactly when u² = 1.
+
+What this says about the paper (nothing changed yet):
+- The Lean structures LocalCohomologyGroup and UnitParticleState are not about cohomology; UnitParticleState asks for a generator while its uniqueness field makes all maps from the unit equal, so in an additive category the generator is 0.
+- rem:maximal-ideal-defect-remark calls z = 1 the fixed point of the antipode; z = −1 is another.
+- The remark blowup-local-cohomology-origin says H¹ at z = 1 vanishes for q > 1. For R[z,1/z] it does not, whatever R is.
+- def:unit-particle-state calls Li_q a generator of H¹; H¹ has no single generator as a module.
+- Its remark says the q → 1 limit is the dilogarithm Li₂. The equation becomes d Li = dz/log z, whose solution is the logarithmic integral li(z).
+
+2026-12-22: PR #17649 merged (Jacobian of Bring's curve maps onto E^4 with kernel (Z/5)^3). PR #17753 approved by the owner and with the merge steward: MaximalIdealDefect and LocalCohomologyGroup replaced by LocalCohomologyPrincipal. Still weak: UnitParticleState (its Subsingleton field forces the generator to be 0 in an additive category and contradicts the corrected text), DescartesSchurWeyl, DescartesBraidRep, BriggsKleinChart, TorusKnotRep.
+
+2026-12-23, thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): PR #17753 merged (local cohomology at z = 1, two placeholder carriers retired). PR #17804 is with the merge steward: it replaces the UnitParticleState carrier by the proved principal part of 1/log_q z. Weak carriers that remain: DescartesSchurWeyl, DescartesBraidRep, BriggsKleinChart, TorusKnotRep.
+
+2026-12-23: PR #17804 merged (1660e970c0f2): principal part of 1/log_q z proved, UnitParticleState carrier replaced.

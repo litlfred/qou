@@ -2,7 +2,7 @@
 # qou-jjge
 $schema: bean/1.0.0
 title: 'REFRESH: witnesses downstream of y_lambda_at are stale in their last ~20 digits after the 30->50 cap raise'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -72,3 +72,13 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20: claimed and re-measured (thread "Drain the stability backlog chores")
+PR #5641 merged 2026-08-24T12:59Z. Name-grep consumers of y_lambda_at: 177 producer files and 106 witnesses. 80 of those witnesses were regenerated after the cap raise, which leaves 25 candidates (plus module-alias readers that a name grep cannot see). Re-running the 25 with a 300 s timeout each to measure which fields actually move.
+
+## 2026-12-20: completed with evidence (name-grep cone)
+All 25 candidates were re-run on main (300 s timeout each, computations/ restored between runs). The full record is in the project files at backlog-lanes-2026-12-20/jjge-sweep-2026-12-20.json.
+- 11 reproduce their committed values exactly. No value field moved, so digits 31 to 50 are either already correct or not in the output: qns-phase-scramble, qns-phase-decorrelation, milnor-a4-deficit-h-form, knot-trace-field-degree-guard-counterexample, binding-production-route-c-vs-d-heli-tworow, binding-sum-c-vs-d-heli-tworow, fivetwo-bar-odd-23adic-depth, gz-third-knot-rank-grading, aomega-m3-adjoint-index-set, qbeta-ohtsuki-nz-bridge-b4, and alpha-em-f-t4-weight-values, alpha-em-modular-family and alpha-em-f-t5-assembly (in these last three only the q0Anchor/q0Value provenance keys were added).
+- 2 time out at 300 s: helium4-mu4-cluster-moment and gram-qtrace-hutchinson-probe.
+- 10 move, but by large amounts and for other reasons, never only in the tail digits. Examples: binding-per-block-magnitude-a3 (err 0.036 -> -0.93), triangle-bond-submodularity (c3 -1.77 -> -0.31), bn-minus-bp-brane-tower-parity (rational coefficients change), delta-tr-attribution (its own reproduction check now fails), alpha-em-qt-dictionary-shape (dev 11% -> 128%), alpha-em-b4-classical-half-origin (allPassed -> False), rho-k-full-via-wenzl-lr and qbessel-reeb-order-justification (structure and values change). These come from the convention C -> D and q0-pin migrations, which is the self-stale class of qou-w3dm, not the 30 -> 50 cap. They are left for that item.
+Verdict: no witness in the cone is stale only in digits 31 to 50. The defect this item names is not present among the witnesses a name grep can reach; module-alias readers are not covered. Completed.

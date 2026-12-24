@@ -2,13 +2,13 @@
 # qou-cdvx
 $schema: bean/1.0.0
 title: 'Triage the 19 producerless witnesses: write a producer, or retire — evidence per witness, no corpus-wide convention change'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:22:21Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T17:03:11Z
 parent: qou-5vkl
 ---
 
@@ -22,3 +22,16 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20: measured, resolver fixed (PR #16186)
+The static audit reported 21 witnesses as PRODUCER_NOT_FOUND. 19 of them have their producer beside the witness, and the resolver did not look there. After the fix 2 are left: chi-helium-4-h12-at-q0-50dps-binding (its scriptFile names a route, and chi_4he_binding_lossless.py refers to it) and q-beta-predicted (its producer is retired).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed
+Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22: re-measured
+Two PRODUCER_NOT_FOUND remain. chi-helium-4-h12-at-q0-50dps-binding is written by chi_4he_binding_lossless.py and only lacks a scriptFile field; the stored run took 1253 s. q-beta-predicted has a retired producer and is still named by prop q-beta-chirality-jet-evaluation, so retiring it needs a content edit.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)

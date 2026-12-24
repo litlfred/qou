@@ -1,13 +1,14 @@
 ---
 # qou-3f7a
+$schema: bean/1.0.0
 title: 'Fix the two RED q0 gates: anchor flip + value drift ratchet'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-12-15T18:52:13Z
+updated_at: 2026-12-23T11:57:00Z
 parent: qou-cdx1
 ---
 
@@ -376,3 +377,29 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 - Strangler false block fixed in #15002 (issue #14996): base tree now includes folio content, so main's own result-completeness findings no longer read as new.
 
 - Path correction: the unstamped producer is computations/probes/lamb_q_continuum/q_continuum_probe.py.
+
+## 2026-12-22 — claimed (thread "Drain the stability backlog chores", lane D of milestone drain qou-sfms)
+
+Re-measuring on current main.
+
+## 2026-12-22 — anchor gate red again; first 14 stamped (lane D, qou-sfms)
+
+On qou main `11ee557d6c`: `q0_anchor_ratchet.py --strict` exit 1, NEW 63 (baseline 1421, drained 250). `q0_value_drift_audit.py --strict` exit 0. PR #17156 (issue #17155) stamps 14 at the producer, re-run, only stamp and provenance fields change; NEW 63 → 49. Left: isotopologue_rot_zf3b (re-run moves values, upstream changed) and 48 others (h2plus certified runs, atomic-structure and beta probes). Stays in-progress for those.
+
+2026-12-22: PR #17156 merged (14 stamped, NEW 63 → 49). Claim released for the remaining 49; most of their producers are self-stale (re-run moves data: isotopologue, 4 beta probes), two beta probes fail on main (beta_coulomb_reference assertion (40,20); beta_asymmetry_shape import path), so they need content-aware handling, not a stamp.
+
+_2026-12-22T18:43:09Z_ — Claimed by Antigravity swarm (Wave 2, Worker 1 — producer-side q0Anchor stamping for remaining newly unstamped witnesses, issue #17155, branch antigravity/3f7a-q0anchor-drain-2026-12-22).
+
+_2026-12-22T19:05:26Z_ — Batch 1 READY PR #17558 (Refs #17155, head `6b951a7f5c2e`, KG-UPDATE PASS): 26 witnesses stamped strictly at the producer via `q0_stamped` with 0 computed value movement (`q0_anchor_ratchet.py --strict` NEW 60 -> 34; `q0_anchor_consistency_audit.py --strict` PASS). Rolling into Batch 2 (3 pre-existing raw-float64 dirty witnesses + medium-speed remaining producers).
+
+_2026-12-22T19:28:14Z_ — Batch 2 READY PR #17573 (Refs #17155, head `f9cbeffda272`, KG-UPDATE PASS): 3 more witnesses stamped (`c1-third-site-apparent` also drained `10 -> 0` raw float64, `weak-vertex-triplet-channel`, `h2plus-hcut-ims`); combined with Batch 1 PR #17558 drains `q0_anchor_ratchet.py --strict` **NEW 60 -> 31** and `witness_raw_float64_audit.py --strict` **NEW 3 -> 2**.
+- Remaining 31 triaged: 2 slow raw-float64 h2plus (`certify_hpos_large` ~20m, `certify_hpos_small` ~40-75m), 17 slow/heavy >3m runs, 7 value-moving on re-run (including `beta-asymmetry-shape`), 5 failing/missing container dep (`highspy`/`msolve`/assertion).
+
+- **2026-12-23T08:23:00Z (antigravity swarm):** Gate-Greening Batch 3 Ready PR **`#18153`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-green-q0-anchor-and-never-raises-2026-12-23`, head `3224073fc8e5`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, 0 overlaps across 202 open PRs): turned **`never_raises_dps_audit.py --strict` EXIT 0 GREEN** (`1 -> 0` NEW via `gram_h3_det_factorization.py`), confirmed **`mpf_import_time_dps_audit.py --strict` EXIT 0 GREEN**, and drained **`q0_anchor_ratchet.py --strict` `26 -> 20` NEW** (`19` once `#18091` merges) across 6 fast producers (with `#18023` already MERGED onto `origin/main`!).
+
+- **2026-12-23T09:06:00Z (antigravity swarm):** Gate-Greening Batch 4 Ready PR **`#18167`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-q0-anchor-certifiers-batch4-2026-12-23`, head `7b96af3edce9`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, 0 overlaps across 166 open PRs): stamped `q0Anchor = "independent"` across 3 exact-rational certifiers (`r1_dirac_coulomb.py` sped up `>180s -> 96s` via exact geometric-sum closed form + rational `poly_x`, `hecke_mirror_probe.py`, `certify_c1.py`), 3/3 100% bit-for-bit identical, driving `q0_anchor_ratchet` NEW to `16` combined with `#18091` + `#18153`.
+
+- **2026-12-23T10:00:00Z (antigravity swarm):** Gate-Greening Batch 5 Ready PR **`#18215`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-q0-anchor-certifiers-batch5-2026-12-23`, head `c0b28a5d0af1`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 182 open PRs): **15-20x exact speedup on `certified_logint.py`** (100% bit-for-bit identical `2^-400` outward rounding) unlocking `certify_c5_darwin.py` (`>20m -> 262s`) & `certify_c5_expect.py` (`>40m -> 167s`) both stamped `q0Anchor = "independent"` (bit-for-bit identical), driving `q0_anchor_ratchet` NEW to `14` combined with `#18091`, `#18153`, `#18167`.
+
+- **2026-12-23T11:57:00Z (antigravity swarm):** Gate-Greening Batch 6 Ready PR **`#18285`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-sodium-like-q0-anchor-2026-12-23`, head `d922c06ff239`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 181 open PRs): exact Delta-E2 cancellation + `(l_a, l_b)` symmetry + bilinear Gram decomposition + hoisted Slater potentials in `sodium_like_second_order.py`, regenerating `sodium-like-second-order.witness.json` 100% bit-for-bit payload-identical with `q0Anchor = "independent"` (`q0_anchor_ratchet` NEW down to `13` combined with `#18091`, `#18153`, `#18167`, `#18215`).
+- **2026-12-23 (PR #18394, Ready):** Stamped `q0Anchor = "independent"` on the final 2 runnable `h2plus-certified-c5-*` certifiers (`certify_c5_dboc.py` `706s->33.7s` 21x & `certify_c5_nonad.py` `1160s->31.1s` 37x via certified FLINT Arb + moment-table speedup), driving `q0_anchor_ratchet` NEW down to `11` (`0` overlaps, `KG-UPDATE: PASS`).

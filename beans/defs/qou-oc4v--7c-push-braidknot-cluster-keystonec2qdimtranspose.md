@@ -2,14 +2,14 @@
 # qou-oc4v
 $schema: bean/1.0.0
 title: '§7c push: BraidKnot cluster (KeystoneC2QDimTranspose, DepthStratifiedFrobeniusReciprocity, knot_mass_unified, hoefsmit_*, KnotFactor*, QBetaWenzlDecomposition, six_term_mass_formula) to generic R'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-15T13:48:18Z
+updated_at: 2026-12-22T22:28:45Z
 parent: qou-rtxm
 ---
 
@@ -62,3 +62,19 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
 PR #14728: KeystoneC2QDimTranspose core proved ring-free (hookProd_conj_map over any CommMonoid); q-statements stay ℝ because qBracket/qDim divide (field-bound stack). QBetaWenzlDecomposition inherits q^{1/2} from JonesMarkovWenzl.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed
+Thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE. Re-measuring on main first.
+
+## 2026-12-22: re-measured on main 63191e01e9
+The KnotFactor files in lean/ except the Transcendental/Core one, knot_mass_unified, six_term_mass_formula_complete and hoefsmit_scattering_pipeline carry no real type in code. KeystoneC2QDimTranspose compiles unchanged over any field, but the base-ring audit rejects that port (field-class 0 to 5), so it needs the ring form of the QPartitionCombinatorics bracket, the same blocker as qou-xbyp. Still over the reals: QBetaWenzlDecomposition (inherits q^(1/2)) and the library hoefsmit_seminormal_form (a class with square roots).
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+
+2026-12-22: see issue #17476 for the generic-ring slice.
+
+## 2026-12-22 slice merged, claim released
+PR #17502 is on main: the generic-ring slice for mass descent.
+Still open: KeystoneC2QDimTranspose, QBetaWenzlDecomposition and the library hoefsmit_seminormal_form. The ring form of the padded-shape core, which blocked the first, is now on main.

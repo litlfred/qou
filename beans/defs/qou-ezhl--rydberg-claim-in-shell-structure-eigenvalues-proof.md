@@ -2,11 +2,11 @@
 # qou-ezhl
 $schema: bean/1.0.0
 title: Rydberg claim in shell-structure-eigenvalues-proof does not hold at q0
-status: todo
+status: in-progress
 type: bug
 priority: normal
 created_at: 2026-11-28T22:04:32Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-23T11:41:43Z
 parent: qou-qdpz
 ---
 
@@ -39,3 +39,15 @@ Status in-progress -> todo. No update since 2026-11-30 or earlier and no live ow
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). The false Rydberg sentence is corrected on main (shell-structure-eigenvalues-proof.md now says the ladder is geometric, not Rydberg). Open items left: derive the reciprocal law / ratio 2 (#10351). Grouped under Theme G (geometry, spectra and owner calls).
+
+## 2026-12-22 drain lane D3: re-measured, unchanged
+
+Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.
+
+## 2026-12-23 — claimed (thread "Close mass, binding and spectra gaps", https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3)
+Branch claude/project-thread-g6o3hm. Target: replace the assumed Coulomb ladder by a proof from the radial equation (polynomial times exponential states, over a commutative ring), the same for the first-order Dirac-Coulomb pair, and prove the three inputs of the Lamb prefactor (1/r^2 average, contact density, dipole sum rule).
+
+
+## 2026-12-23 — thread "Close derivation gaps in mass and atomic work"
+The levels follow from the Coulomb equation in space with no scale balance (`CoulombRadialLadder`, `CoulombLaplacian.coulomb_eigenstate`). Left open: that the potential is the aether Green function, and its size (qou-okca). Paper wording for items 1 and 2 is proposed, not applied.
+Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (PR #18304, issue #18302). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.

@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T18:31:38Z
-updated_at: 2026-11-22T21:30:51Z
+updated_at: 2026-12-23T01:06:13Z
 parent: qou-59vq
 ---
 
@@ -38,3 +38,27 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8399, closed o
 Checked, not closed. kz_jimbo_intertwiner (qou-dgsw, now completed) gives one weight-preserving unit U for every non-root-of-unity kappa, but U is still existential. Still open per this bean's own body: roots of unity q != 1 (non-semisimple), an explicit U, and V != C^2 / general Drinfeld-Kohno.
 
 ## 2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): APPLIES. Open scope (roots of unity, explicit U, V != C^2) is pure KZ/Jimbo math, unaffected by today's rulings.
+
+## 2026-12-22 re-measure (thread 'Prove Bragg spacing for crystals')
+Two of the three open items are now on main: V != C^2 by KohnoAssemblyGL.kz_conj_jimboN_complex / _σ (gl_d, every N, kappa with q not a root of unity); an explicit analytic U on a disc around kappa = 0, roots of unity included, by KohnoThm128.kohnoTypeA_two (two strands, every d; U = 1 + P'P). What remains is exactly KohnoThm128.KohnoTypeA d N for N >= 2 (one conjugator analytic in the coupling on a disc, roots of unity included), i.e. Kohno 1987 Thm 1.2.8 in full: a formalisation project, not a drain item. Left todo.
+
+## 2026-12-22 (thread "Prove Bragg spacing for crystals")
+
+PR #17554: Kohno T(q) and coordinate lemmas moved to QOU/Core/KohnoThm128Tq.lean, KohnoThm128 debt 5 -> 0 (matrix-use exception, owner card 2026-12-22). Remaining: Kohno Thm 1.2.8 for N >= 2.
+
+Merged 2026-12-22: PR #17554 (T(q) to Core).
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+2026-12-22 lane 2: the conjugacy clause KohnoTypeA d N is proved for every d and N (QOU.Mass.KohnoThm128.kohnoTypeA; axioms propext, Classical.choice, Quot.sound), local branch lane2-wave8, bundle /mnt/project-files/lane2-bundle-2026-12-22/kohno-type-a-on-main.bundle; waits on a card. U_q clause: PR 17605. Open after both merge: KohnoThm128TypeA as their conjunction; types B, C, D (KohnoBCD).
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Note on KohnoBCD (types B, C, D): it is relative to JimboVectorData, whose fields do not pin the R-matrix. By hand: the constant R(x,q) = x^2 flip satisfies every field, and the statement fails for it already on two strands, because the KZ half-turn has three distinct eigenvalues. The hypothesis needs the explicit matrix of Jimbo (1986). Nothing depends on KohnoBCD.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR 17711 is on main (2026-12-23T00:58:58Z) and holds `QOU.Mass.KohnoThm128.kohnoTypeA`, the conjugacy clause of Kohno Thm 1.2.8 in type A for every number of strands. The comparison with the quantum group is PR 17605; after both are on main the conjunction is stated.

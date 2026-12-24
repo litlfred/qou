@@ -2,13 +2,13 @@
 # qou-qbe9x
 $schema: bean/1.0.0
 title: 'Geometry gap: C1 has a THIRD singular site at x = q^-2 (orbit [1] on E_q) that no analysis has examined'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T10:10:00Z
-updated_at: 2026-12-15T12:15:42Z
+updated_at: 2026-12-22T10:03:05Z
 parent: qou-frzo
 ---
 
@@ -157,3 +157,8 @@ Grouped under theme R1 (C1 q-difference operator); cards in /mnt/project-files/m
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-22 — claimed (owner card R1, option A): one preregistered exact probe of C1's local structure at x = q^-2.
+
+## 2026-12-22 — answered (owner card R1 option A)
+docs/audits/2026-12-22-c1-third-site-apparent.md (preregistered 8297266920). Apparent for 0<q<1 (proof: local solutions at 0 are entire); NOT apparent at q in {11/10, 3/2, 2, 3} (exact certificate: ell(y1) != 0, both local solutions have a pole at x = 1, one line is holomorphic). The general q>1 statement needs a closed form for ell and is not claimed.

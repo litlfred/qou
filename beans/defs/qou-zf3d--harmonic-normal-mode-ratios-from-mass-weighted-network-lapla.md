@@ -1,5 +1,6 @@
 ---
 # qou-zf3d
+$schema: bean/1.0.0
 title: Harmonic normal-mode ratios from mass-weighted network Laplacians
 status: completed
 type: task

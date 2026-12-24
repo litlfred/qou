@@ -2,7 +2,7 @@
 # idt1
 $schema: bean/1.0.0
 title: 'Binding strong-core rewire: σ/σ⁻¹ → gg color-tube W (keystone-gated, 754x step 5b)'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -55,3 +55,11 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: Binding strong-core rewire: σ/σ⁻¹ → gg color-tube W (keystone-gated, 754x step 5b). Status todo; last recorded section before today: "2026-11-29 — claim released (owner card: reset claims quiet > 3 h)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+## 2026-12-22 drain lane D3: re-measured
+
+The keystone this item was gated on is done (`s013`, `s5bb` completed). The production strong part is now `tetrahedral_3d_simplicial_binding.strong_contact_budget_mev`, which weights p-p and n-n edges the same (`b_like`) and applies the mirror rule, so the σ/σ⁻¹ over-breaking diagnosed in 754x is not in the live strong core. The specific W_{c1c2} rewire was never done. Whether to close this as superseded is offered on an owner card in thread "Prove the 3D binding network conjectures".
+
+## 2026-12-22 closed as superseded (owner card, thread "Prove the 3D binding network conjectures")
+
+The owner tapped "Do all three" on "Act on three old work items from the drain queue?", which includes closing this item as superseded. Evidence: the keystone it waited on is done (`s013`, `s5bb` completed), and the production strong part `tetrahedral_3d_simplicial_binding.strong_contact_budget_mev` weights p-p and n-n edges the same (`b_like`) and applies the mirror rule, so the over-breaking this rewire targeted is gone. Nothing deleted.

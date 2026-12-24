@@ -37,3 +37,8 @@ Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card
 
 ## R3-B routing 2026-12-15
 Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.
+
+## 2026-12-22 claim (thread "Build Riemann-surface and Bring Lean layer", branch claude/hecke-41-block-91dt9i)
+Handed over by the Hecke cell-module thread (its PR 14858 does not cover it). Build on HeckeTemperleyLieb/SeminormalRep.genMat at shape (4,1), BraidKnotOctonion/OcneanuMarkovTraceEveryZ.ocneanuWeight, MurphyLagrangeCentralIdempotents.murphyHeckeCentralIdem. Lean only; owner card before any PR.
+
+- 2026-12-22 12:45Z, owner card tap "Hold it with the other α beans": mxnu is held as tracked, with no work, alongside qou-l1je, m117, jlto and x581. Claim released. A local draft of the explicit (4,1) Ocneanu weight (proved, no sorry) is kept at /mnt/project-files/bring-lean-layer/OcneanuWeightFourOne.lean.draft for whoever resumes it.

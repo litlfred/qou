@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-19T06:30:00Z
+updated_at: 2026-12-24T07:48:17Z
 parent: qou-5vkl
 ---
 
@@ -50,3 +50,28 @@ The issue was already checked against its merged PRs in the 2026-12-05 triage (c
 
 ## 2026-12-19 relevance changed by the tau ruling (thread "Finish flavour mass PRs")
 With tau = sigma0^6 sigma1^-1 (closure T(2,6), owner card 2026-12-18) the three-valued index no longer separates mu from tau: every T(2,2k), k >= 2, has index 1 (`torus_genIndex`). The classification stages B-E would now prove a split e | {mu, tau} | hyperbolic, not three generations. Narrowing note and decide checks on branch claude/tau-generation-index-narrowing-2026-12-19 (docs/audits/2026-12-19-tau-generation-index-narrowing.md). Weigh this before investing in stages B-E.
+
+
+## Claim and first result 2026-12-23 (thread "Complete the mass theory results, I–P")
+Stage C claimed (no objection from "part 2" of the knot layer; "Build knot-theory Lean layer" asked, no answer yet). Done on branch claude/project-thread-e5cdx0-twelve, head 54c4a49309, awaiting the owner's card: `BraidKnotOctonion/Topology/Surface/SeifertMatrix.lean` restated over any commutative ring; invariance of the Alexander polynomial under S-equivalence; span of the polynomial <= size of every S-equivalent matrix; a matrix with nonzero determinant is minimal in its class; skein relation. Left in stage C: that the Seifert matrices of one link are S-equivalent (topology), or its combinatorial form for braid closures.
+
+Second result, same branch, head effdb4f9f4: `HeckeTemperleyLieb/ConwayDegreeBound.lean`. The Conway polynomial of a closed braid is defined over any commutative ring with q·qi = 1, without inverting z; for a word with k letters on m + 1 strands every exponent of q lies in [-(k-m), k-m], where k - m = 1 - chi of the surface of discs and bands, and this holds for every braid presentation of the link. Left in stage C: surfaces that do not come from a braid word. Stages B, D and E not started; see the 2026-12-19 note on their reduced relevance before investing.
+
+2026-12-23 15:10Z: stage C results are in PR #18355 (approved, in the merge queue). The rest of stage C (deg Conway <= 1 - chi for every Seifert surface) and part of stage B (Lean Seifert surfaces, surfaces of closed braids) are with bean qou-t0no, issue #18391, branch claude/seifert-surfaces-2026-12-23. The claim here is released; stages D and E are open.
+
+2026-12-24: PR #18355 merged (136e4226df, 00:15Z).
+
+
+
+## 2026-12-24 00:55Z smearing thread (relayed)
+Stage E compiles in Lean with no cited steps. In a cusped hyperbolic 3-manifold, an annulus with boundary in the cusps and non-contractible core moves into the cusps rel boundary, and so does a π₁-injective torus; both hold for every finite-volume quotient of H³. The PR opens after PR 18565 merges. Still open: stage D (classification of annuli) and S-equivalence of the Seifert matrices of all surfaces of a link. Priority normal: after the tau ruling these stages no longer prove the generation count.
+
+
+
+## 2026-12-24 07:41Z
+Stage D (classification of annuli) and S-equivalence of the Seifert matrices of all surfaces of a link are claimed by 'Prove volume additivity over blocks'. The smearing thread keeps stage E (waiting on 18565).
+
+
+
+## 2026-12-24 07:46Z
+The stage D claim by 'Prove volume additivity over blocks' is withdrawn before it started: places are kept free for the first-principles chain. Stage D is open.

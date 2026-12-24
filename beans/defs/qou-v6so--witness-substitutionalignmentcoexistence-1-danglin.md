@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-26T17:56:12Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-24T00:50:23Z
 parent: qou-5vkl
 ---
 
@@ -120,3 +120,6 @@ Stays `todo`: option 3 is open.
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-24 option 3 needs no schema change (thread "Clear stalled milestone items, part 1")
+Measured on main 6dec31ca1a8. The registry already holds one entry per pin under two names, q_0_proton and q_0_muon, each with its own uncertainty entry, and one paper block uses both. No paper text uses :val[q_0], :val[z_markov] or :val[inv_alpha], so no rendered number is ambiguous. Two names per quantity covers the coexistence case, so there is no question for the owner here. Stays open only for its child qou-t0fc and the unused inv_alpha entry (needsReview).

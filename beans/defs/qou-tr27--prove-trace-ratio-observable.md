@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-14T14:10:00Z
-updated_at: 2026-12-15T16:00:00Z
+updated_at: 2026-12-22T12:44:55Z
 ---
 
 Restated from prop:trace-ratio-observable (owner card 2026-12-14, "PR: both"; result-completeness standing rule 2026-12-11): the statement was a modelling postulate, |M_q|^2 proportional to the product over i <= p of |V_i^par / V_i^dau|^2, with no derivation from the beta-decay vertex. The exact cancellation of the factors i > p is kept as rem:trace-ratio-observable-argument (Lean trace_ratio_observable_of_local). Dependent: hadron-half-life-proof item 3.
@@ -22,3 +22,7 @@ A derivation of |M_q|^2 from the beta-decay vertex (narrative plus Lean, no meas
 ## Filed 2026-12-15
 
 Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+
+## 2026-12-22 — re-measured (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measured on main: the block is now prop:trace-ratio-observable (with prf:trace-ratio-observable), lean.ref QOU.Archimedean.trace_ratio_observable_of_local, validation not_checked; its 2026-11-29 caveat says the proportionality to |M_q|^2 is not formalised. So the main claim this bean asks for is still unproved, though the block is labelled a proposition (a result-completeness question). Stays open.

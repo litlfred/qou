@@ -2,7 +2,7 @@
 # qou-r7qm
 $schema: bean/1.0.0
 title: '§7c push: QBeta cluster (SubstratePeriodsIndependent, OhtsukiTowerBarParity, PeriodLatticeBasis) to generic R'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -45,3 +45,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
 Adjudicated, no port: OhtsukiTowerBarParity is Re/Im of ℂ; SubstratePeriodsIndependent and PeriodLatticeBasis are ℝ-linear independence of periods in ℂ. Intrinsically ℝ/ℂ.
+
+## 2026-12-22 closed
+Nothing is left to port: the adjudication of 2026-12-15 above (issue #14683, card 3a option B) read all three files and found them intrinsically real or complex (real and imaginary parts, and linear independence over ℝ of periods in ℂ), and the algebraic parts already exist over a generic ring (`Zeta4GenericRingPlancherel.lean`, PR #8227). Thread "Work the backlog, lane 1 of 3 (evening)".

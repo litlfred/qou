@@ -2,13 +2,13 @@
 # qou-okkz
 $schema: bean/1.0.0
 title: Consumer-side detector for deliberate convention-C control arms (qou-q0zk drain safety)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T14:10:58Z
-updated_at: 2026-12-15T12:33:20Z
+updated_at: 2026-12-20T18:36:54Z
 parent: qou-cdx1
 ---
 
@@ -233,3 +233,14 @@ Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
 
 ## 2026-12-15 — convention-C theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
 Checked, stays open: its work is not a site count the audits close (a detector to build, a table or block to fix, a result to redo in convention D, or an owner ruling). Residue counts now live on qou-wgta.
+
+## 2026-12-20: self-test repaired, writer blind spot fixed, hand verdicts done (PR #16429, issue #16428)
+
+- `--selftest` had failed on main since the known positive was migrated to D (witness 2026-12-16, consumer 2026-12-19). It now reads verbatim fixture copies from commit 615b5553363a (`computations/audits/fixtures/consumer-control-arm/`). Mutations SPECIFICITY_MAX=0 and MIN_SIG_DIGITS=30 each turn it FAIL.
+- New blind spot (fourth): `atomic_write_json(path, ...)`, the standard witness writer, was not a write, so 12 producers read as foreign readers of their own output. All 12 hand-checked. Fixed, including import aliases.
+- On main after the fix: 4858 witnesses, 7 carry z_C, 239 the muon pin. Control arms 6 -> 1: `qbeta/ck_qgevrey_slope_probe.py` -> `qbeta-closed-form-wiring-n4-to-n10.witness.json`, muon frame (a qou-q0zk concern, not convention C). Convention-C foreign reads 5 -> 3, all of `qbeta/qbeta-ladder-required-phase.witness.json`, which is itself a labelled C-vs-D comparison.
+- Hand verdicts on those 3 (the bean's open item): `qbeta_ladder_alpha_form_filter_probe.py` reads only q, alpha_required, Q_codata_MeV; `qbeta_n1_constant_two_anchor_filter_probe.py` reads only q, Q_codata_MeV; `muon_pin_three_values_probe.py` names the file in a report list and never opens it. alpha_required, h, u and Q_A are functions of q alone (`qbeta_ladder_required_phase_probe.py:82-92`, `qbeta_utils.substrate_ladder_quantities`), so none depends on the convention. No convention-C control arm remains on main.
+
+Close when #16429 merges.
+
+## 2026-12-20: closed. PR #16429 merged into main.

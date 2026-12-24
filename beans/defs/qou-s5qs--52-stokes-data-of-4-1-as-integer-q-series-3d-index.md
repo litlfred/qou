@@ -2,13 +2,13 @@
 # qou-s5qs
 $schema: bean/1.0.0
 title: '5.2 Stokes data of 4_1 as integer q-series (3D index), beside the Habiro route'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T19:58:00Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-22T19:40:29Z
 parent: qou-dk7p
 ---
 
@@ -45,3 +45,25 @@ Moves content to the algebraic side. Derives no physical number and closes no de
 
 ## 2026-12-03 — triage (dk7p dispatch)
 State on main 7d3442341: stage 1 merged (#10142, `FigureEightStokesQSeries`); #10256 merged (`FigureEightRotated3DIndexConvention`: NZ weight cancellation, meridian degree bounds, CommRing sign derivation of S⁺). Not done: (1) the DGG tetrahedral index itself as a Laurent series in q^{1/2} in Lean (only degree bounds exist); (2) integrality of S⁺ beyond q⁰; (3) plan step 3 — `StokesDTBPSBridge` and `StokesConstantQDimCategoricity` still consume literal integers, neither imports the q-series file. Class: formalize-first work, not started this session (time-boxed on qou-28qh / qou-tr5s). Status left in-progress (claimed 2026-11-28, no live PR).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:32:47Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+FigureEightStokesDeterminant.lean (commit dcab23379c): S+ and S- exist over any commutative ring, the three-term recursion holds from the row m = -1, det W_{-1} = 2, and det S+ = det S- = 1 where 2 can be cancelled, all to every order in q. The m >= 0 case of GGM Theorem 9 was already on main (GGMFigureEight.det_WR). Plan step 3: StokesDTBPSBridge already reads its value 3 from StokesQZeroDTCount, not from a literal. Still open: the DGG tetrahedral index as a Laurent series in q^(1/2), its equality with S+ to all orders, and stokesDesc in StokesConstantQDimCategoricity, which is a truncated literal. The PR waits on an owner card.
+
+## 2026-12-22T16:47:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** equality of the figure-eight 3D index with S+ to all orders; it is checked to q^12 only.
+
+## 2026-12-22T17:51:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+The equality is proved for every power of q, on branch claude/project-thread-khtbm3 at 37e49cf3df (owner card open, not on main). `QOU/Nuclear/FourOneIndexStokes.lean`, `rotIndex_eq_stokes`: Ind^rot(0,1;q) of the figure-eight knot, built from the DGG tetrahedron coefficients `tetCoeff`, equals S+_11 = G^0_0 G^1_0; `rotIndex_odd`: no half-integral powers; `stokes_m01`: S+_12 from the same lattice sums. Route: the shifted sums satisfy the recursion of G_m in the shift, and are explicit far out. Correction to the notes above: the DGG index already existed in Lean (`TetIndexDegree.tetCoeff`), as did its triality.
+**Missing before this can close:** the merge, and `stokesDesc` in `StokesConstantQDimCategoricity`, which is still a truncated literal.
+
+## 2026-12-22T17:55:12Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the results at 81793316f7 (owner tapped "Open one PR", 2026-12-22T17:51Z). Merging waits on its own card.
+
+## 2026-12-22T18:04:15Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22T18:03Z). Merging waits on its own card.
+
+## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Merged to main in PR #17456 (owner approved the merge on a card, 2026-12-22 18:09Z; merged). Closing.

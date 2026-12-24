@@ -2,13 +2,13 @@
 # qou-b7vr
 $schema: bean/1.0.0
 title: 'convergence_safe_vhat_tower: vhat_bar is not the bar image — chain keeps the unbarred h'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T07:36:35Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T13:43:36Z
 parent: qou-v2om
 ---
 
@@ -81,3 +81,19 @@ edit; (a) additionally regenerates the witness.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8312, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+_2026-12-22T10:46:50Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Fix known, held for the owner, released.** `computations/convergence_safe_vhat_tower.py` lines 202–214 still carry the defect, annotated: rebuilding the chain with the barred `h` makes both differences exactly 0.0, "it is not applied here because it moves `cand3_bar_sym`'s committed p/n signal (+0.995 %) and that figure backs a recorded refutation of candidate 3 in docs/audits/2026-06-01-vhat-tower-im-cancellation.md". Applying it re-opens a recorded refutation, so it goes on this lane's card as a concrete yes/no.
+Checked against qou `main` at `9f00384e0b`.
+
+_2026-12-22T11:11:58Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 fix (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Fixed in PR #17223** (issue #17222), on the owner's card "Fix the three defects, keep rest". Close when it merges.
+Checked against qou `main` at `6395eb2455`.
+
+## 2026-12-22 — fixed and merged (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+PR #17223 merged (issue #17222). **Completed.**
+Checked against qou `main` at `fdee86f009`.

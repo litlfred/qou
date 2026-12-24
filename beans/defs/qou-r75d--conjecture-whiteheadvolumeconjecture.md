@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T01:49:55Z
-updated_at: 2026-11-23T17:32:57Z
+updated_at: 2026-12-22T16:08:00Z
 parent: qou-n4nr
 ---
 
@@ -79,3 +79,7 @@ No status change; the conjecture for `J_N(W)` itself is open. On `main`: inner-s
 
 ## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 P5-generalisation: Whitehead complement is an ideal octahedron; once P5 lands for 4_1 and 5_2 the same pipeline applies to other ideal gluings. Not in current scope; stays open.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Correction to the 2026-11-22 note: `VdVWhiteheadLemma4` is no longer open. `QOU.Knot.FigureEightVolume.whiteheadLink_volume_conjecture` (`QOU/Transcendental/BraidKnotOctonion/WhiteheadVolumeConjectureUnconditional.lean`), with `instance vdVWhiteheadLemma4_holds` and no hypotheses. Its 301-module import cone was rebuilt from source at main b8421f26e5; `#print axioms`: propext, Classical.choice, Quot.sound. What keeps this bean open is the earlier list: the statement for every presentation of the link (Markov theorem or a diagram invariant).

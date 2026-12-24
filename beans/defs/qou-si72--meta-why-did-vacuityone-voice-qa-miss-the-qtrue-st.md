@@ -2,13 +2,13 @@
 # qou-si72
 $schema: bean/1.0.0
 title: 'Meta: why did vacuity/one-voice QA miss the ∃q,True stub + axiomatization status-leaks'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-07T21:28:09Z
-updated_at: 2026-12-15T12:45:01Z
+updated_at: 2026-12-21T22:46:00Z
 parent: qou-6qbv
 ---
 
@@ -27,3 +27,9 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed: a meta process question. Static scans now report 0 vacuous existentials and 0 whole-slot tautologies, but no new detector for the ∃q,True shape exists beyond those.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-21: detector gap found and fixed in PR #16975 (backlog lane 3, https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+The `exists x, True` detector existed (`exists-true-tautology` in lean-vacuity-axiom-audit.ts) but missed multi-line conclusions, a leading forall, and conjunctions. PR #16975 closes that; three theorems on main now flagged, verdicts in the review ledger. Close when it merges. Left over: restating those three theorems (Lean change, owner's call).
+
+## 2026-12-21: PR #16975 merged, closed
+Not done here: restating the three flagged theorems (Lean change, owner's call).

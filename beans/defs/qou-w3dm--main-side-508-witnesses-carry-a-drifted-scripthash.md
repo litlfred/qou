@@ -2,14 +2,14 @@
 # qou-w3dm
 $schema: bean/1.0.0
 title: 'MAIN-SIDE: drain witness_provenance_audit PROV_MISSING advisory backlog & dashboard-consumed scriptHash drift'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T07:40:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T18:34:25Z
 parent: qou-5vkl
 ---
 
@@ -147,3 +147,42 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20 re-measure on main d50adb012f (thread "Drain the stability backlog chores", claimed)
+- `computations/witness_dependency_drift.py --self-strict`: 4,627 witnesses checked, 1,147 self-stale (scriptHash differs from the current producer), 925 unverifiable. The drift class grew (was 508 of 2,749).
+- Blast radius (AV3): only 3 of the 158 witnesses ACCURACY.md consumes are self-stale: level-3a-isobaric-symmetry-parabola, simplicial-hodge-binding-and-composite-qbeta, dn2m-stage8-species-d-scored-thomas-rescore.
+- Re-ran the first two producers (12 s and 72 s, all assertions pass) on branch claude/w3dm-scorecard-witness-refresh-2026-12-20. No number quoted in ACCURACY.md moves. Data moved: the prod_bpred_q0sq_no_kin arm (e.g. Pb-208 dB −48.243 → −48.265 MeV) follows the current production B_pred; strong3d arms move only past digit ~45 although precisionMetadata claims 1e-60 (compute 95 dps), so the trailing ~15 output digits are not stable across input-precision changes (precision-lane follow-up).
+- dn2m thomas-rescore left to its owner (producer changed by dn2m stage 9, ec7dad8237). Note: that producer builds d_sets via float(mp.nstr(...)), a float64 entry (qou-qrsp class).
+- PROV_MISSING half: the --ratchet run shows 81 baselined, 5 NEW, 4 drained; the 5 new are averaged_strong_readout_budget witnesses, already being drained by open PRs #16038, #16039, #16043 (I14 batches). Not duplicated here.
+- Remaining: confirm-or-scrap the 1,145 non-dashboard drifted witnesses needs scoped sign-off (GUARD: no mass regeneration); AV4 blocking freshness gate.
+
+## 2026-12-20 PR #16092 merged; claim released (thread "Drain the stability backlog chores")
+The 2 scorecard witnesses are refreshed. Left: dn2m thomas-rescore (its owner), the 1,145 non-dashboard drifted witnesses (needs scoped sign-off, GUARD), and the AV4 blocking freshness gate.
+
+## 2026-12-20: 10 large self-stale movers found by the qou-jjge sweep
+binding-per-block-magnitude-a3, triangle-bond-submodularity, bn-minus-bp-brane-tower-parity, delta-tr-attribution, alpha-em-qt-dictionary-shape, alpha-em-b4-classical-half-origin, alpha-em-f-t4-weight-value-transport, alpha-em-reality-consistency, rho-k-full-via-wenzl-lr, qbessel-reeb-order-justification. They move by large amounts on re-run (convention and q0-pin migrations). Record: project files, backlog-lanes-2026-12-20/jjge-sweep-2026-12-20.json. Several now fail their own assertions, so each needs a re-derivation, not a blind refresh.
+
+## 2026-12-20: the 10 large movers triaged (thread "Drain the stability backlog chores")
+Every one reads Markov weights through y_lambda_at, which has been convention D since 2026-08-09. The committed records were written in convention C.
+- 4 re-run cleanly: PR #16347 (alpha-em-reality-consistency, binding-per-block-magnitude-a3, alpha-em-qt-dictionary-shape, qbessel-reeb-order-justification). Two verdict strings that hard-coded convention-C percentages now print the run's numbers.
+- 1 had a convention-C literal in a check (tr_M(sigma) at q=4: 2/5 → 64/17): PR #16349 (alpha-em-b4-classical-half-origin). Verdict unchanged.
+- 4 fail a check written in convention-C numbers: f-t4-weight-value-transport (has paper Lean HeckeTemperleyLieb/MarkovWeightValueTransport.lean), triangle-bond-submodularity (baseline from #4404), bn-minus-bp-brane-tower-parity (closed-form mismatch in the crossing words), delta-tr-attribution (compares against a record that was since refreshed). Owner card posted on migrating them.
+- rho-k-full-via-wenzl-lr: a re-run without the hecke-tr-m-wenzl-lr binary degrades the record, so it is not refreshed.
+
+## 2026-12-20: the 4 failing convention-C movers migrated (owner card "Migrate all 4")
+PRs: #16386 (weight-value transport probe + HeckeTemperleyLieb Lean, convention D), #16392 (#4404 c3 baseline in convention D, 3 deltalambda probes), #16413 (probe-d attribution pins its historical value), #16461 (paper's V_(2,1) character difference restated for the canonical alternating-core words, owner card "Restate for current word"; the parity probe now passes).
+Open follow-up for the owner: the q-beta §4a physical-weight harness (qbeta_jacobi_anger_tower_general.py, qbeta_reeb_tower_jacobi_anger_physical_weight.py, QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean, the qou-vtlj closed form in qbeta_delta_candidate_census_probe.py) still uses the grouped-word (2,1) bar-odd coefficients {1: 1/2, 3: -1/2}; on the canonical word its n=3 single-x residual is 255.57%, not 6.84%. qbeta_per_block_paper_closed_forms.py compares against a stale literal -0.14207293 (fails on main).
+
+## 2026-12-20 evening: q-beta re-test and the unchanged-record refresh
+- Owner card "Preregistered re-test first": preregistration docs/preregistrations/2026-12-20-qbeta-21-current-word-retest.md committed (449d489d06) before the probe; PR #16634. Both readings (classical Bessel; Hahn-Exton at p = q0^-2) fail the 1% single-x gate at both anchors (residuals 42-412%); all three predictions held. Follow-up card posted: move the q-beta scripts and census probe to the current word and correct three stale comments in QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean (the definition itself is already current-word, per qou-eddc).
+- Owner card "Sweep, refresh unchanged only": read-only sweep log /mnt/project-files/backlog-lanes-2026-12-20/selfstale-sweep.jsonl (resumable, /tmp/sweep/sweep.py). Refresh batches re-verify each record on main (values identical with provenance set aside, no other file changed). Batch 1: PR #16654 (issue #16653), 50 records, self-stale 1,123 -> 1,073. Movers are listed in the sweep log and are not committed.
+
+## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+
+518 producers whose own script changed are being re-run; witnesses whose values do not move are refreshed, the rest go on qou-5glq. Thread 'Close the nuclear named-choice gaps' agreed to leave this class here.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+All 518 producers re-run; PR #17409 refreshes 275 witnesses whose values do not move. Moved: /mnt/project-files/milestone-drain-2026-12-22/witness-sweep/w3dm-moved.tsv (128). Failed, over 60 s, or wrote no witness: w3dm-failed-timeout-notwritten.tsv in the same folder.
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+Done. PR #17409 merged (b8c4dc88b1d): all 518 producers re-run, 275 witnesses refreshed; 38 more are in the lane's third PR. The witnesses that moved and the producers that failed are tracked by qou-5glq (w3dm-moved.tsv, w3dm-failed-timeout-notwritten.tsv).

@@ -64,3 +64,6 @@ No change. Routes A–D closed or non-crossing per the earlier notes; E (`qou-96
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-20 — triage (thread "Build a hyperbolic 3-space library in Lean", backlog drain)
+Not hyperbolic-library work: depth-0/depth-2 convolution epic, children routes A/D/E/F. P5 now gives an unconditional depth-2 target (Vol(4_1), Vol(5_2) as quotientVolume), which route A can cite. Left open.

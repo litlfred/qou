@@ -2,13 +2,13 @@
 # qou-lpio
 $schema: bean/1.0.0
 title: 'Null-dual witnesses: 9 carry LP-dual field names with empty values — track the drain'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T14:49:12Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T12:12:51Z
 parent: qou-5vkl
 ---
 
@@ -131,3 +131,12 @@ not an idle drain.
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-22T10:20Z count recorded (thread "Work the backlog, lane 1 of 3 (evening)")
+`witness_hollowness_audit.py` on main 9676a20141: null-dual = 1 (probes/frobenius-repose), down from 9 on 2026-08-24. The drain hypothesis holds; none of the original nine is left. No sweep done, per the owner's 2026-08-24 decision.
+
+## 2026-12-22 — claimed and drained (thread "Drain the stability backlog chores", lane D4, qou-sfms)
+
+The one null-dual witness left on main, `probes/frobenius-repose`, records `feasible: false` on every per-nucleus block: an infeasible LP has no optimum, so null duals are its result. PR #17166 (issue #17165) teaches the audit that, as it already excuses an all-below-threshold empty `active_set`. On the PR head: null-dual 0 (was 9 on 2026-08-24), offences 39 → 38. Completes on merge.
+
+2026-12-22: PR #17166 merged. null-dual is 0 on main. Status → completed.

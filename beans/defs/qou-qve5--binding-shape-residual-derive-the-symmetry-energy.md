@@ -2,14 +2,14 @@
 # qou-qve5
 $schema: bean/1.0.0
 title: 'Binding SHAPE residual: derive the symmetry-energy term of the additive log law from the bond graph — isospin coefficient has the wrong sign (κ=+2(q₀−1)=+0.22 vs data ≈ −0.15); formalize-first, no fit (gm4q / qou-brng / 1ppQ reanalysis §5 item 3)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-07T18:26:48Z
-updated_at: 2026-12-19T16:45:00Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-v2om
 ---
 
@@ -46,3 +46,16 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 
 ## 2026-12-19 — cup-cap Q readout: corpus isospin terms on ⁶He → ⁶Li (PR https://github.com/litlfred/qou/pull/16029, issue #16028)
 Preregistered test, scope (a). On the order-free cup-cap readout (PR 15997), Q(⁶He → ⁶Li) is −0.39 to −0.77 MeV vs 3.505. Added as they stand: continuous −a_kin(N−Z)²/A overshoots (+5.35 at sphere, +7.78 at FCC density); the wired Pauli ladder points the WRONG way (−7.78), because the odd-odd SU(4) label charges the T = 0 daughter ⁶Li a |N−Z| = 2 cost; ladder without label 0; like-pair bonus another −1.28. All cancel on ³H → ³He. Missing object: T = 0 pn pair binding. Same rule hits every T = 1 → odd-odd N = Z β⁻ decay (¹⁴C → ¹⁴N, §3x +1503 %); link untested. Thread "Finish Δm_np and β-decay readout PRs", session https://claude.ai/code/session_0151ZZJx171GJbSGxQdtUrzy
+
+## 2026-12-22 claimed (thread "Prove the 3D binding network conjectures", session https://claude.ai/code/session_01Qmmkt6Arwjk4z3miAFLHFc)
+Starting: derive the (N-Z)^2/A term from the bond-cut identity under a counted layout.
+
+## 2026-12-22 exchange identity (thread "Prove the 3D binding network conjectures")
+The colour-diagonal bond count is only part of the T = 0 pair-exchange sum Q0 = sum_{i<j}(1-P_ij)/2. On the T = |T_z| multiplet Q0 = ZN/2 + min(Z,N)/2; the bond count sees ZN/2. This is a fifth escape class (off-diagonal), not in the A-D enumeration. Checked exactly for A <= 8; Lean draft compiles (generic CommRing, axioms clean, deuteron non-vacuity). Files: /mnt/project-files/drain-d3-2026-12-22/qou-qve5/. Strength g not derived. Owner card pending on a math PR.
+
+## 2026-12-22 PR #17265 (issue #17264)
+Lean IsospinExchangePairCount.lean plus a preregistered isobar-cusp test. H1 holds: in 30 odd-A chains straddling N = Z, median cusp/curvature is 1.10, and 22/30 chains are nearest T(T+1). So the missing |T_z| piece has the isospin-exchange shape that the colour-diagonal bond count cannot produce. Still open: derive the strength g_A of the T = 0 pair term.
+
+## 2026-12-22 PR #17486 (issue #17484): exists_highestWeight, ring-first.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. HELD for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so nothing is opened or merged without a card. The strength of the isospin term is not derived.

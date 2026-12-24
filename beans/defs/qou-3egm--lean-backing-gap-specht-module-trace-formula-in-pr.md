@@ -2,13 +2,14 @@
 # qou-3egm
 $schema: bean/1.0.0
 title: 'Lean backing gap: Specht-module trace formula in prop:nucleon-block-spectral-coordinates'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
+    - needs-worker
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-19T05:20:00Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-j79y
 ---
 
@@ -34,3 +35,23 @@ The Specht-trace item reduces to ONE cited theorem; everything after it is alrea
 4. Then tr_{S^λ}(x^k) for x in H_3(q)^{⊗A} is the multiplicity-weighted sum of products of factor traces, which is the bean's formula. The eigenvalue half is `PhotonPairPolygon.s0_quad`/`s1_quad`.
 
 Scope caveats: x must lie in the parabolic subalgebra; the statement fails at small roots of unity. Next honest step: ingest Mathas 1999 (or Geck–Pfeiffer) and state step 1 as a cited `class` hypothesis, then prove steps 2–4 over a generic ring. Stays open.
+
+## 2026-12-22 claim (thread "Prove the 3D binding network conjectures")
+
+Claimed from the gap queue G-gaps-recent.tsv. Plan: the narrowing of 2026-12-19, steps 2-4 over a generic ring with step 1 (Hecke restriction to the parabolic H_3^{⊗A}, Mathas 1999 / Geck-Pfeiffer 2000) as a cited hypothesis; owner card before any PR.
+
+## 2026-12-22 steps 2-4 done as a draft (thread "Prove the 3D binding network conjectures")
+
+Draft `/mnt/project-files/drain-d3-2026-12-22/qou-3egm/NucleonBlockBranching.lean` (no sorry, standard axioms): `branching_eq_blockTrace` proves the block formula from a cited two-row branching recursion (`TwoRowNucleonBranching`), `coup_perm` proves the coupling count is order-independent, `twoRowNucleonBranching_branchChar` shows the hypothesis is satisfiable. Owner card posted for the PR. Still open: the cited branching rule itself.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: prove the cited two-row branching recursion (class TwoRowNucleonBranching in QOU/Nuclear/NucleonBlockBranching.lean), which branching_eq_blockTrace still takes as a hypothesis.
+
+2026-12-24 claim: thread "Clear stalled milestone items, part 2". Plan: prove W(J) - W(J+2) = trace on the two-row Specht module over any commutative ring with generic q (coefficients of Ram's Theorem 3.8, `HeckeTensorFrobenius.trace_diag_eq`, in two variables), then the block formula for the characters of H_{3A}(q) themselves. The Lean goes in QOU/Nuclear/NucleonBlockSpecht.lean.
+
+2026-12-24 (thread Clear stalled milestone items, part 2): PROVED, PR #18616 with the merge steward (head 47af8c5090). character_nucleus_pow over any commutative ring with generic q: the block trace is the trace on the two-row Specht module of H_{3A}(q). LEFT: the remark in nucleon-block-spectral-coordinates-proof.md still says this rests on Schur-Weyl duality; that is paper text and needs an owner card.
+
+2026-12-24: PR 18616 MERGED; paper text is PR 18769.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via merged Lean PR #18616 (`49341f6c90`) and merged text PR #18769 (`90a6a0b988`, merged 2026-12-24T13:11:13Z, closes #18753): both Lean and text PRs landed on `origin/main`.

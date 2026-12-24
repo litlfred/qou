@@ -2,11 +2,11 @@
 # qou-adgd
 $schema: bean/1.0.0
 title: 'GAP: ArchimedeanLimit on [-1,0), x=1 and x>1 (LiTwo is a tsum, so the class needs Re Li2 there)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-15T18:12:20Z
-updated_at: 2026-12-07T15:10:00Z
+updated_at: 2026-12-22T13:40:00Z
 parent: qou-r9ih
 ---
 
@@ -59,3 +59,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 `no_uniformFaddeevLimit_of_one_lt` (new `QOU/Transcendental/MassTheory/ArchimedeanLimitAboveOne.lean`, sorry-free, standard axioms): for x > 1 no real target, LiTwo x or Re Li2(x) included, makes the uniform limit hold; the zeros x^{-1/k} of D_n accumulate at q = 1. PR https://github.com/litlfred/qou/pull/12892, issue #12891. Every case of ArchimedeanLimit is now settled. Open owner choices: a replacement statement for x > 1 (pointwise off resonances / principal value / in measure) and a sentence in conj:dilogarithm-archimedean-limit. Close this bean when #12892 merges.
 
 2026-12-07 15:10Z: owner card 14:16Z "Do all of these". PR #12892 now also states the off-resonance conjecture `OffResonanceArchimedeanLimit` (block + Lean class), and proves brick B1 `archimedeanLimit_band`. Remaining bricks: qou-ikc9, qou-rgmv, qou-lpl9.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed. Every case is settled on main: (0,1), (-1,0) and x = -1 proved; x = 1 false as stated, with the shifted form proved; x < -1 false; x > 1 false uniformly (`no_uniformFaddeevLimit_of_one_lt`). The replacement for x > 1, away from the resonances, is now proved for every x > 1 (`offResonanceArchimedeanLimit`, `QOU/Transcendental/MassTheory/ArchimedeanLimitAboveOne/OffResonanceLimit.lean`, PR #17226, merged 2026-12-22). The three bricks are complete.

@@ -2,13 +2,13 @@
 # qou-slid
 $schema: bean/1.0.0
 title: 'GAP: is the turn slide derivable from R1/R2/R3 and the join moves on diagram codes'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - pl-knots
 created_at: 2026-11-21T22:45:00Z
-updated_at: 2026-12-15T14:00:00Z
+updated_at: 2026-12-22T18:02:00Z
 parent: qou-rtxm
 ---
 
@@ -121,3 +121,23 @@ Re-checked 2026-12-15 and handed to the Lean foundations work, rank 4 of 6 (owne
 
 ## 2026-12-15: re-check (Lean-gaps drain, thread "Strengthen seven QOU-chapter Lean proofs")
 Unchanged. Research question, no candidate model. Left as is.
+
+## 2026-12-22 claimed, with a proposed derivation (not yet checked in Lean)
+Claimed by thread "Complete the universe chapter, blocks A–M" (session_01Qmmkt4rWNKiWgFepCMM6CW).
+
+Plan, worked out on paper: the slide follows from r1, r2par, r2anti and r3.
+1. First derive the version of `r2anti` whose turn sits on the UNDER strand. Apply `r2anti` to the two ends of the under strand itself; the new crossing plus the loop is a kink that the over strand can pass by the braid relation; then `r2par` removes the bigon and `r1` removes both kinks.
+2. The over-strand and under-strand versions together give the slide for one turn: insert a cancelling pair by one, remove it by the other.
+3. Any number of turns by iteration.
+In a state-sum model this is the known commutation of R with B⊗B for a skew-invertible R-matrix, which would explain why every model search failed.
+Next: check the move sequence by machine, then write it in Lean.
+
+## 2026-12-22 PROVED in Lean (owner card next)
+The slide follows from r1, r2par, r2anti, r3 and the join moves, for either sign and any number of turns: `ReidemeisterEquiv.slide`, new file `MathlibExt/LinkDiagramTurnSlide.lean`, sorry-free. The constructor `Move.slide` is removed, so the theorem cannot use it, and `HeckeTemperleyLieb/LinkDiagramMarkov` and `LinkDiagramBraidMarkov` compile against the shorter move list. The `slide` field of `Model.Invariant` is dropped as well. The antiparallel r2 move is needed: Becerra–van Helden (arXiv:2506.15628) have a minimal rotational move set that contains the crossing slides and has only the parallel r2 move.
+Files: /mnt/project-files/universe-chapter-am-2026-12-22/LinkDiagramTurnSlide.lean and turn-slide-other-files.patch.
+
+## 2026-12-22 18:02Z
+Owner approved opening the PR (card, 17:52Z). Draft PR #17462, head 42c483dfec. A second owner card is due before merge.
+
+## 2026-12-22 closed
+PR #17462 merged as 139436cbe41b9ea6b5b3a6e18d3b29a023992863, approved by the owner (tap "Merge it", 18:09Z). The turn slide is proved in Lean on main.

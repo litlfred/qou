@@ -1,5 +1,6 @@
 ---
 # qou-zf4a
+$schema: bean/1.0.0
 title: Angles of every CCCBDB AXnEm molecule
 status: completed
 type: task

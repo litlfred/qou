@@ -1,5 +1,6 @@
 ---
 # qou-cohd
+$schema: bean/1.0.0
 title: 'Handoff: QOU project coordinator, swarm state (2026-12-04; every thread keeps its own section)'
 status: in-progress
 type: task

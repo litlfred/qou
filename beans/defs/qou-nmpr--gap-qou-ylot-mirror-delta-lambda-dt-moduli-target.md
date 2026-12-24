@@ -2,13 +2,13 @@
 # qou-nmpr
 $schema: bean/1.0.0
 title: 'GAP (qou-ylot mirror): Delta_lambda DT-moduli — target under-determines it; concentration obstruction open'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:13:18Z
-updated_at: 2026-11-29T10:26:37Z
+updated_at: 2026-12-22T11:00:00Z
 parent: qou-v2om
 ---
 
@@ -65,3 +65,7 @@ Was in-progress with no bean update since 2026-08-02 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Re-measured 2026-12-22 on main (34df18fb90d): closed, the open step lives in qou-71ma
+
+PR #4559 merged; `QOU/BraidsAndKnots/DeltaLambdaDTModuliUnderdetermined.lean` is on main (the under-determination verdict this work item records). The "next honest step" was taken: #4570 (`DeltaLambdaTopDegreeConcentration`, `sdp_cannot_force_top_degree`) closed the SDP route, and the remaining crux is work item `qou-71ma` (todo), whose file `DeltaLambdaJetOrderDegreeSelection.lean` opens: "the SOLE remaining crux left open by PRs #4553 → #4559 → #4570 ... work item `qou-71ma`". Nothing is left here that 71ma does not track.

@@ -1,0 +1,22 @@
+---
+# qou-bw5d
+title: Drain the per-theorem debt of MathlibExt/Kesten (Banica 38, SUq2 29, CompactQuantumGroup 21)
+status: in-progress
+type: task
+tags:
+    - lean-formalisation
+created_at: 2026-12-24T07:30:46Z
+updated_at: 2026-12-24T07:30:46Z
+parent: qou-stm0
+---
+
+The transcendental per-theorem audit on main at a48d465dbc reports 83 files grown past the baseline, about 860 units. This bean covers the MathlibExt/Kesten group, which was written by 'Work the backlog, lane 2 of 3' (issue #18158). The Bost-Connes and TypeThree counters are in qou-bcdrlsnx. Still unclaimed: LatticeGreen, PrincipalBundle and Tauberian.
+
+Claimed 2026-12-24 07:31Z by 'Prove cited formal-group results in Lean'.
+
+## Done when
+transcendental-per-theorem-audit.py --check shows the Kesten files at 0, with the baseline not raised.
+
+LatticeGreen is claimed by "Prove all temporarily approved results", PrincipalBundle by "Prove so(N) and sp(N) braid relations", and Tauberian by "Prove Halverson's Frobenius formula and theorems" (2026-12-24 07:40Z).
+
+Tauberian: 25 -> 0 in litlfred/qou#18844 (with the merge steward, 08:23Z).

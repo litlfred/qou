@@ -2,13 +2,13 @@
 # qou-y48h
 $schema: bean/1.0.0
 title: Triage beans whose status field lags their own recorded outcome
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T13:56:57Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T15:15:52Z
 parent: qou-5vkl
 ---
 
@@ -85,3 +85,5 @@ Read each bean and its own definition of done; flipped none.
 - Named seven: cmiy scrapped; f7je, n1dj, 8vt2, vhv6 already completed. 58r5 stays open (the ρ_F cap is an open identity; Lean covers small cases only). z3k1 stays open (both items honestly labelled, neither fixed; note added).
 - Wider scan: 2111 open beans, 88 carry a resolution-style heading. Read 48is and 36i2, the two clearest whole-bean "closed" headings: both are superseded by later sections in the same bean that keep it open on purpose (note added to each). The remaining 86 headings mostly close a sub-item, not the bean.
 - Lesson for the next pass: a "CLOSED"/"ANSWERED" heading is not evidence of status lag until the bean's LAST section is read; the §13a reopen sweep (qou-7sin) already reversed several.
+
+## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)

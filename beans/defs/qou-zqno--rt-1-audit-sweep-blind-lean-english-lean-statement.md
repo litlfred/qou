@@ -2,11 +2,11 @@
 # qou-zqno
 $schema: bean/1.0.0
 title: 'RT-1 (Audit Sweep): Blind `Lean -> English -> Lean` Statement Round-Trip & Paper Statement Equivalence Across Provable Claims'
-status: in-progress
+status: todo
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-15T12:44:56Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-ncxf
 ---
 
@@ -66,3 +66,6 @@ The owner decisions are listed in §4 of the audit. Stays in-progress: further p
 - F2: prop:high-energy-impact-folding-rebound. The statement is an 86-conjunct omnibus with filler conjuncts (medium).
 - Sampler fix: a named-argument `:=` was being treated as the end of the statement, which truncated 3 statements.
 Audit: docs/audits/2026-12-19-roundtrip-blind-audit-pass5.md.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

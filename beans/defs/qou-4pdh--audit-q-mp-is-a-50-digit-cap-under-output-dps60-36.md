@@ -2,11 +2,11 @@
 # qou-4pdh
 $schema: bean/1.0.0
 title: 'AUDIT: Q_MP is a 50-digit cap under OUTPUT_DPS=60 — 366 files publish ~10 digits the source does not carry'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-10-10T08:36:49Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-20T13:30:00Z
 parent: qou-9nnz
 ---
 
@@ -229,3 +229,9 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8269, closed o
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+## 2026-12-20 completed: Q_MP is no longer capped at 50 digits (thread "Drain the stability backlog chores")
+Measured on origin/main d50adb012f, mantissa bits read from the mpf itself:
+- qou_substrate.constants.Q_MP: 236 bits (built by q_at(_DPS_DEFAULT), _DPS_DEFAULT = 70 in _constants_mp.py).
+- computations/substrate/q_parameter.py Q_MP: 236 bits. Its _MP family is now built inside mp.workdps(max(mp.dps, 70)) (comment there: "the _MP family is built at >= 70, not at the 50 above", 2026-09-19, work item qou-5eg1).
+The 167-bit cap this item measured is gone, which is option 2 of its own list. No owner choice is left here. The re-run obligation it predicted is ordinary producer staleness, tracked by qou-w3dm.

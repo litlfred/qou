@@ -2,7 +2,7 @@
 # qou-8v3k
 $schema: bean/1.0.0
 title: 'Route 8: transport the 5₂ sum rule along GGM''s deformation to the cyclotomic point x = −1'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - reorg-2026-10-04
     - qbeta
 created_at: 2026-08-07T16:40:00Z
-updated_at: 2026-11-29T10:26:31Z
+updated_at: 2026-12-22T22:21:00Z
 parent: qou-n4nr
 ---
 
@@ -217,3 +217,12 @@ PR #9189 (`bdb0f07969a`) merged `FiveTwoCyclotomicBloch.lean` algebraic Vieta/cy
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed. This bean asked for the cyclotomic identity at x = -1 and for the 5_2 sum rule. Both are theorems. It was kept open pending `qou-trns`, which is closed with it. Evidence on main 70bd0e450f, compiled from source, axioms propext, Classical.choice and Quot.sound only:
+
+- `fiveTwoSaddleSumRule_holds` (QOU/Transcendental/QCalculus/FiveTwoComplexPentagon): the sum rule at the actual roots of X^3 - 2X^2 + 3X - 1.
+- `sum_re_deformedV_at_neg_one` (QOU/Transcendental/Nuclear/FiveTwoLevelSevenAssembly): the cyclotomic value S(pi) = -pi^2/2.
+- `hasDerivAt_re_deformedV_envelope` (QOU/Transcendental/Nuclear/FiveTwoEnvelopeWiring): the envelope theorem along any differentiable root path.
+

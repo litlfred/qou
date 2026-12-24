@@ -2,13 +2,13 @@
 # qou-nalu
 $schema: bean/1.0.0
 title: Whitehead Kashaev — state sum → invariant → VC squeeze proof → c_σ
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T19:45:01Z
-updated_at: 2026-11-29T10:25:52Z
+updated_at: 2026-12-22T16:08:00Z
 parent: qou-n4nr
 ---
 
@@ -50,3 +50,9 @@ Arc map refreshed: compute done (#4382/#4310/#4394); Lean squeeze done (`qou-t2s
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T16:07:33Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+COMPLETED: every step of the arc map is done. The limit for J_N(W) itself is proved: `QOU.Knot.FigureEightVolume.whiteheadLink_volume_conjecture` (`QOU/Transcendental/BraidKnotOctonion/WhiteheadVolumeConjectureUnconditional.lean`), with `instance vdVWhiteheadLemma4_holds` and no hypotheses. Its 301-module import cone was rebuilt from source at main b8421f26e5; `#print axioms`: propext, Classical.choice, Quot.sound. Children qou-t2sc, qou-1gkf, qou-kvvu, qou-e7yh, qou-e1dc and qou-vdvS are completed. The optional closed form of c_sigma keeps its own bean, qou-k00d. The van der Veen formula for J_N(W) is cited there; its derivation is tracked in qou-r75d.

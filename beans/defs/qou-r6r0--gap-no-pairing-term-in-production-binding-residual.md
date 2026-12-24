@@ -5,7 +5,7 @@ title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
 status: in-progress
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-24T02:07:21Z
 parent: qou-v2om
 ---
 
@@ -35,3 +35,40 @@ Adopted #12132 and #12149 (strangler fixes; 12149 stacked on 12132). Preregistra
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-v2om` by the owner-approved 2026-11-22 rule (orphans get a topical epic): binding residual GAP; epic "close the low-isotope binding defect". Old parent: none.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** a derivation of the pairing strength G; the wired T = 1 bonus is a reading, not derived.
+
+## 2026-12-23 claimed (thread "Derive the asymmetry and pairing energy", session https://claude.ai/code/session_01Qmmkt7Esad6VGmhmBH7qnK)
+Question taken: can the packed one-nucleon-per-site network give the missing symmetry energy or any pairing strength? Lean first, over commutative rings; no measured value enters. Not taken: qou-qve5 and qou-8d6i (other threads), the bond weight, the shell term.
+
+## 2026-12-23 result (thread "Derive the asymmetry and pairing energy")
+Pair scattering between two sites also has zero compression to the packed states, up to a factor 2 (`CAR.pairTransfer_compression`), so G is 0 in the network as it stands. Exchange averaged over the contacts gives kappa/8 (D^2 + 8D + 6(eps+eta)) for N >= Z (`ExchangeAsymmetryPairingRatio`): the odd-nucleon step is 6 times the D^2 coefficient and falls as 1/A. The measured fall is about A^(-0.22) (comparison only), so exchange is not the whole pairing term. Still open: G once nucleons can spread.
+On branch claude/project-thread-tlhozq, 802a3f71d1; audit docs/audits/2026-12-23-packed-network-asymmetry-pairing.md. Owner card pending on the PR.
+
+## 2026-12-23 PR 18356 with the merge steward
+Head b3988ff79f, issue #18350, owner tap 13:55:25Z covers the merge. Follow-up (owner tap 13:57:41Z, "Yes, derive both quantities"), not yet in a PR: hop t = hbar^2/(4 m d^2) and on-site cost U = 7/6 or 3/2 of the Delta-N splitting, on premises H1-H3 of the note 2026-12-23-hop-size-and-on-site-cost.md. U/t is about 138, so nucleons stay one per site; hopping gives at most 288 t^2/U, about 4.8 MeV per nucleon, against 8.3 missing. Bean stays open: needs more sites than nucleons, or another premise.
+
+## 2026-12-23 PR 18416 merged (3499993eea), claim released
+The hop and on-site cost result is on main: docs/audits/2026-12-23-hop-size-and-on-site-cost.md, Lean `QOU/Nuclear/OnSiteCostAndHop.lean`. This bean stays open. Open work: a derivation with more sites than nucleons (or another premise for the kinetic part), the spacing d, and the pairing strength G. Not in Lean: the operator-norm step of the 288 t^2/U bound.
+
+2026-12-24: held for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so ask on a card before a pull request.
+
+## 2026-12-24 claimed again (thread "Derive the asymmetry and pairing energy", session https://claude.ai/code/session_01Qmmkt7Esad6VGmhmBH7qnK)
+The isospin-1 bond averaged over the Fermi surface gives G*A = 0.20 MeV against 13.2 needed, and the on-site cost enters with the opposite sign, so the bond cannot supply G. On one shell G also makes (G/2) T(T+1), so this gap and the linear symmetry term share one unknown. Open: an attraction longer in range than one spacing, or pairing between levels of a finite nucleus.
+Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmetric-symmetry-term-and-pairing.md; probe computations/probes/isospin_symmetric_symmetry_term/. No PR yet: owner card first.
+
+2026-12-24, later: between valence oscillator orbits at A = 208 the bond bounds the gap at 0.049 (protons) and 0.044 MeV (neutrons) against 0.706 in production, repulsion left out (computations/probes/model_pairing_force). A new attraction has to be derived; the alpha formation factor needs the same force.
+
+2026-12-24, later: with triangles, tetrahedra and octahedra averaged over the surroundings the neighbour attraction is 5.23 MeV and the gap bound 0.306 and 0.281 MeV, 40 to 43 percent of production, with the site-sharing cost left out. First order in that cost is repulsive by about 13 MeV. Next: treat attraction and exclusion together.
+
+2026-12-24, last: with sharing forbidden for the pair itself, the cell attraction gives a gap only in T2g (0.27 MeV, uniform matter); the direction-independent pair gets none (computations/probes/model_pairing_force/exclusion.py). Both this bean and qou-o16c now wait on whether nucleons can move: more sites than nucleons, or a smaller sharing cost.
+
+2026-12-24, finer spacing: at r0 = 1.172 fm motion costs 16.0 to 20.4 MeV per nucleon against 15.4 from all bonds, at every spacing tried; coefficient 7.4 MeV and no gap at the mode spacing 1.414 fm (docs/audits/2026-12-24-finer-spacing.md). Open choice: bond energies are net (motion included), or an attraction of 16 MeV or more per nucleon is missing.
+
+2026-12-24, owner ruling 07:09:53Z: bond energies are net, so they do not give the pair attraction that pairing needs; no pairing strength derived.
+
+2026-12-24: net bonds mean 3.50 MeV more attraction per pair; lambda/2 at A=208 is 0.50 (p), 0.45 (n) against 0.706 if sharing a site is free; with sharing forbidden the A1g pair still has no gap, T2g 1.9 MeV.

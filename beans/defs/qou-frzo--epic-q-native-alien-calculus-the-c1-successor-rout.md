@@ -6,7 +6,7 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-09-07T06:24:35Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-12-20T11:18:51Z
 parent: b9cj
 ---
 
@@ -404,3 +404,7 @@ Now the epic for P2.RES under UMBRELLA: open conjectures (formal mathematics onl
 ## Claim reset 2026-11-15
 
 Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.
+
+
+
+2026-12-20 (drum thread, triage vs origin/main d50adb012f7): child qou-ar4v closed (landed in #7208); route 3 open only as Sigma read as Newton-polygon, Birkhoff or E_q-bundle data. Child qou-jwbq closed (ruled out by newtonSlopes_c1_ne_ggm).

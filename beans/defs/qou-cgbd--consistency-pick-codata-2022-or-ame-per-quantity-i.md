@@ -2,13 +2,13 @@
 # qou-cgbd
 $schema: bean/1.0.0
 title: 'CONSISTENCY: pick CODATA-2022 or AME per quantity in compute and stop mixing'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T06:53:56Z
-updated_at: 2026-11-29T10:23:31Z
+updated_at: 2026-12-23T07:54:02Z
 parent: qou-2002
 ---
 
@@ -59,3 +59,21 @@ near-match; nothing rescues that.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-20 — live mixing instance fixed in PR #16098 (accuracy lane, https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+probe_q_beta_operator_valued_N3.py: Q_AME (built from the CODATA-2022 table) renamed Q_BETA_CODATA; witness gains Q_beta_CODATA2022_MeV, legacy key Q_AME kept as alias for its four readers. Values unchanged. Issue #16097.
+Remaining: no other variable-name/dataset mismatch was searched for corpus-wide; the per-quantity CODATA-vs-AME choice for m_n (constants.M_N_MEV is AME-derived) waits on the c1fz dataset decision.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 corpus scan done (session_01Qmmkt8g4fxNdSNvS5gDFek)
+Searched computations/ and tools/ for both m_n literals and for variables named AME or CODATA bound to the other dataset. No m_n mismatch is left: every CODATA-named neutron mass is 939.56542194 and 939.56542179 appears only under AME-derived names or with that comment. Remaining: the choice of default for constants.M_N_MEV, which waits on qou-c1fz.
+
+2026-12-22: the last item (the default for M_N_MEV) is decided: CODATA 2022, owner tap 22:06Z. Branch claude/neutron-mass-codata-2026-12-22.
+
+2026-12-22: PR #17731 (issue #17730) switches the default. Six stored results were already out of date on main before it, for other reasons: delta-lambda-energy-scale-extensivity and qbeta-delta-element-fork-pricing (now fail their own assertion when re-run), derive-binding-bond-type, markov-free-energy-qvalues, probe-9b-gate-interface-algebra, vol-density-per-block-wiring.
+
+2026-12-23: PR #18034 refreshes the triplet, quartet and Q_beta interface witnesses to CODATA 2022. Complete when the PR merges. Note from the runs: the predicted bindings are almost log-linear in T3, so the quadratic and cubic IMME terms come mainly from the measured energies and do not test the model.
+
+2026-12-23: PR #18034 merged. One dataset, CODATA 2022, is used for the default neutron mass and Q_beta, and no witness from the older default is left among the long runs. Done.
