@@ -137,7 +137,7 @@ lemma realize_pair {t : V → ℝ} (ht : ∑ v, t v = 1) (h0 : ∀ v, 0 ≤ t v)
   rw [realize, h1 _ fun v h2 h3 => by rw [h v h2 h3, zero_smul]]
 
 omit [DecidableEq V] in
-lemma realize_single {t : V → ℝ} (ht : ∑ v, t v = 1) {x : V} (h : ∀ v, v ≠ x → t v = 0) : realize pos t = pos x := by
+lemma realize_eq_of_single {t : V → ℝ} (ht : ∑ v, t v = 1) {x : V} (h : ∀ v, v ≠ x → t v = 0) : realize pos t = pos x := by
   have h1 : t x = 1 := by rw [← ht, Finset.sum_eq_single x (fun v _ hv => h v hv) (by simp)]
   rw [realize, Finset.sum_eq_single x (fun v _ hv => by rw [h v hv, zero_smul]) (by simp), h1, one_smul]
 
@@ -315,13 +315,13 @@ theorem exists_of_shell (hinj : ∀ i, Function.Injective (tri i))
         exact g3 (Prod.ext (hpos (dedges_snd_unique (mem g1) (mem hcb))) rfl)
       have hwb : w b = 0 := w2 b hxb.symm hyb.symm
       by_cases hwa : w a = 0
-      · refine Or.inl (realize_single w1 fun v hv => ?_)
+      · refine Or.inl (realize_eq_of_single w1 fun v hv => ?_)
         by_cases e : v = a
         · rw [e, hwa]
         · by_cases e' : v = b
           · rw [e', hwb]
           · exact w3 v e e' hv
-      · refine Or.inr (realize_single w1 fun v hv => ?_)
+      · refine Or.inr (realize_eq_of_single w1 fun v hv => ?_)
         by_cases e' : v = b
         · rw [e', hwb]
         · by_cases e : v = c
