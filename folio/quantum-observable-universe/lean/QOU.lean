@@ -3564,6 +3564,7 @@ import QOU.MassTheory.FiveTwoOffset.Signs
 import QOU.MassTheory.FiveTwoTriangulationDifference
 import QOU.MassTheory.FlipSymmetryFirstOrder
 import QOU.MassTheory.FlipSymmetryGenInverse
+import QOU.MassTheory.TensorPowerCompression
 import QOU.MassTheory.FormCTwoLoopChannelShare
 import QOU.MassTheory.FormCTwoLoopHodgeChannels
 import QOU.MassTheory.FormCTwoLoopPaths

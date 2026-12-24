@@ -2967,6 +2967,9 @@
   "QOU/MassTheory/TensorPictureGenerator.lean": {
    "stage": 4
   },
+  "QOU/MassTheory/TensorPowerCompression.lean": {
+   "stage": 3
+  },
   "QOU/MassTheory/TensorPowerTrace.lean": {
    "stage": 4
   },
