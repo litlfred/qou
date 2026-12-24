@@ -27,6 +27,6 @@ theorem volume_conjecture_borromeanBraid :
   have key : ∀ N : ℕ, ‖colouredJones (N + 1) (quarterRoot (N + 1)) ⟨2, borromeanBraid⟩‖ = |borromeanKashaev (N + 1)| := fun N => by
     rw [colouredJones_borromean, borJones_quarterRoot N.succ_pos rfl, Complex.norm_real, Real.norm_eq_abs]
   simp only [key, Real.log_abs]
-  exact volume_conjecture_figureEight_borromean.2.2.comp (Filter.tendsto_add_atTop_nat 1)
+  exact volume_conjecture_figureEight_borromean.2.2.1.comp (Filter.tendsto_add_atTop_nat 1)
 
 end QOU.Knot.FigureEightVolume
