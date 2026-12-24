@@ -19,6 +19,7 @@ from scipy.optimize import linprog
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE.parents[1] / "substrate"))  # q_parameter, codata_constants moved here
 sys.path.insert(0, str(HERE))
 from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
@@ -103,6 +104,9 @@ def main():
            "w_like_ratio": mp.nstr(ev.w_like_ratio, 20), "m_p_pred_MeV": mp.nstr(m_p, 20),
            "note_F2": "x^LP is the HiGHS-proposed, exactly certified optimum; LP optima need not be unique",
            "rows": rows, "mean_abs_err_pct": summary}
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+    out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+                 "q0AnchorReason": "evaluates at q_at, the proton default"})
     (HERE / "hybrid-cap.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 

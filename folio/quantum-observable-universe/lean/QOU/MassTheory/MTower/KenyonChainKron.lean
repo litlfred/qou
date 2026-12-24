@@ -41,7 +41,8 @@ vertex (`strip_angle_sum`) and no vertex is eliminated. The mass `m²` is the tr
 coupling `2 tan² θ` (K2). The angle has `cos² θ = 2/[2] = sech(ln q)` (`cos_sq_stripAngle` in
 `KenyonChainKronReal.lean`).
 
-No `sorry`, no axiom.
+The identities of K3 are over a commutative ring; K1, K2 and K4 are about networks with nonnegative
+conductances, over an ordered field.
 -/
 
 set_option linter.unusedSectionVars false
@@ -113,65 +114,63 @@ end Network
 
 /-! ### K3 — the strip identities -/
 
-section Field
+section Ring
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `[k + j]` with `X = qᵏ` pulled out: `[k + j] = (X qʲ − X⁻¹ q⁻ʲ)/(q − q⁻¹)`. -/
+/-- `[k + j]` with `qᵏ` pulled out: `[k + j] = (qᵏ qʲ − q⁻ᵏ q⁻ʲ)(q − q⁻¹)⁻¹`. -/
 theorem qIntBal_add (q : K) (k j : ℕ) :
-    qIntBal q (k + j) = (q ^ k * q ^ j - (q ^ k)⁻¹ * (q ^ j)⁻¹) / (q - q⁻¹) := by
-  unfold qIntBal
-  rw [pow_add, pow_add, inv_pow, inv_pow]
+    qIntBal q (k + j) = (q ^ k * q ^ j - Ring.inverse q ^ k * Ring.inverse q ^ j)
+      * Ring.inverse (q - Ring.inverse q) := by
+  rw [qIntBal, pow_add, pow_add]
 
 /-- `[k+2][k+3] − [k][k+1] = [2][2k+3]`: the flat-strip test fails by a definite amount. -/
-theorem flat_strip_gap (q : K) (hq : q ≠ 0) (k : ℕ) :
+theorem flat_strip_gap (q : K) (hq : IsUnit q) (k : ℕ) :
     qIntBal q (k + 2) * qIntBal q (k + 3) - qIntBal q k * qIntBal q (k + 1) =
       qIntBal q 2 * qIntBal q (2 * k + 3) := by
-  have e0 : qIntBal q k = qIntBal q (k + 0) := rfl
-  have e2 : qIntBal q 2 = qIntBal q (0 + 2) := rfl
+  have h := Ring.mul_inverse_cancel q hq
+  have hp : q ^ k * Ring.inverse q ^ k = 1 := by rw [← mul_pow, h, one_pow]
   have e3 : 2 * k + 3 = k + (k + 3) := by ring
-  rw [e0, e2, e3, qIntBal_add q k (k + 3), qIntBal_add q k 0, qIntBal_add q k 1,
-    qIntBal_add q k 2, qIntBal_add q k 3, qIntBal_add q 0 2, pow_add]
-  have hX : q ^ k ≠ 0 := pow_ne_zero _ hq
-  generalize q ^ k = X at hX ⊢
-  field_simp
-  ring
+  rw [e3, qIntBal_add q k (k + 3), qIntBal_add q k 1, qIntBal_add q k 2, qIntBal_add q k 3,
+    pow_add q k 3, pow_add (Ring.inverse q) k 3]
+  unfold qIntBal
+  generalize Ring.inverse (q - Ring.inverse q) = j
+  generalize Ring.inverse q ^ k = Y at hp ⊢
+  generalize q ^ k = X at hp ⊢
+  generalize Ring.inverse q = s at h ⊢
+  grind
 
 /-- `[k+1][k+2] − [k][k+3] = [2]`: the step angle strictly decreases. -/
-theorem step_decrease_gap (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (k : ℕ) :
+theorem step_decrease_gap (q : K) (hq : IsUnit q) (hq1 : IsUnit (q - Ring.inverse q)) (k : ℕ) :
     qIntBal q (k + 1) * qIntBal q (k + 2) - qIntBal q k * qIntBal q (k + 3) = qIntBal q 2 := by
-  have e0 : qIntBal q k = qIntBal q (k + 0) := rfl
-  rw [e0, qIntBal_add q k 0, qIntBal_add q k 1, qIntBal_add q k 2, qIntBal_add q k 3]
-  have e2 : qIntBal q 2 = qIntBal q (0 + 2) := rfl
-  rw [e2, qIntBal_add q 0 2]
-  have h2 : q ^ 2 - 1 ≠ 0 := by
-    intro h; apply hq1
-    rw [show q - q⁻¹ = (q ^ 2 - 1) / q by field_simp, h, zero_div]
-  have hX : q ^ k ≠ 0 := pow_ne_zero _ hq
-  generalize q ^ k = X at hX ⊢
-  field_simp
-  ring
+  have h := Ring.mul_inverse_cancel q hq
+  have hj := Ring.mul_inverse_cancel _ hq1
+  have hp : q ^ k * Ring.inverse q ^ k = 1 := by rw [← mul_pow, h, one_pow]
+  rw [qIntBal_two q hq1, qIntBal_add q k 1, qIntBal_add q k 2, qIntBal_add q k 3]
+  unfold qIntBal
+  generalize Ring.inverse (q - Ring.inverse q) = j at hj ⊢
+  generalize Ring.inverse q ^ k = Y at hp ⊢
+  generalize q ^ k = X at hp ⊢
+  generalize Ring.inverse q = s at h hj ⊢
+  grind
 
-/-- `[k+2] − q²[k] = [2] q⁻ᵏ`: the step tangent tends to `q`. -/
-theorem step_limit_gap (q : K) (hq : q ≠ 0) (k : ℕ) :
-    qIntBal q (k + 2) - q ^ 2 * qIntBal q k = qIntBal q 2 * (q ^ k)⁻¹ := by
-  have e0 : qIntBal q k = qIntBal q (k + 0) := rfl
-  have e2 : qIntBal q 2 = qIntBal q (0 + 2) := rfl
-  rw [e0, e2, qIntBal_add q k 0, qIntBal_add q k 2, qIntBal_add q 0 2]
-  have hX : q ^ k ≠ 0 := pow_ne_zero _ hq
-  generalize q ^ k = X at hX ⊢
-  field_simp
+/-- `[k+2] − q²[k] = [2] q⁻ᵏ`: the step tangent tends to `q`. No
+hypothesis on `q` is needed. -/
+theorem step_limit_gap (q : K) (k : ℕ) :
+    qIntBal q (k + 2) - q ^ 2 * qIntBal q k = qIntBal q 2 * Ring.inverse q ^ k := by
+  rw [qIntBal_add q k 2]
+  unfold qIntBal
   ring
 
 /-- `1 + [k+2]/[k] = [2][k+1]/[k]`: with `cos² α_k = [k]/([2][k+1])` the step tangent is
 `tan² α_k = 1/cos² α_k − 1 = [k+2]/[k]`. -/
-theorem one_add_tan_sq_step (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (k : ℕ)
-    (hk : qIntBal q k ≠ 0) :
-    1 + qIntBal q (k + 2) / qIntBal q k = (q + q⁻¹) * qIntBal q (k + 1) / qIntBal q k := by
-  have t := qIntBal_three_term q hq hq1 k
-  rw [t]; field_simp; ring
+theorem one_add_tan_sq_step (q : K) (hq : IsUnit q) (k : ℕ) (hk : IsUnit (qIntBal q k)) :
+    1 + qIntBal q (k + 2) * Ring.inverse (qIntBal q k)
+      = (q + Ring.inverse q) * qIntBal q (k + 1) * Ring.inverse (qIntBal q k) := by
+  linear_combination Ring.inverse (qIntBal q k) * qIntBal_three_term q hq k
+    - Ring.mul_inverse_cancel _ hk
 
-end Field
+end Ring
 
 /-! ### K4 — the critical rectangular strip realises the chain
 

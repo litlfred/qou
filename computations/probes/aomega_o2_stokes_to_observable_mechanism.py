@@ -56,22 +56,24 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
+
+from q_parameter import q_at as _q_at  # noqa: E402
 
 # --- canonical witness values (qbeta-c3-barodd-sleak.witness.json) ---
-VOL_4_1 = mp.mpf("2.02988321282")
-C3 = {"muon": __import__("qbeta_utils").c3_muon_extracted(60), "proton": __import__("qbeta_utils").c3_proton_extracted(60)}
+VOL_4_1 = 2 * mp.clsin(2, mp.pi / 3)
+C3 = {"muon": __import__("qbeta_utils").c3_muon_extracted(85), "proton": __import__("qbeta_utils").c3_proton_extracted(85)}
 # Live, not typed (2026-12-06, PR 12428): S = c_3 + Vol(4_1) on the CODATA-2022 Q
 # extraction, sigma per anchor from sigma(Q). The typed values here were the
 # AME-2020-Q / CODATA-2018-muon-pin ones; c_3's swing is unchanged by the Q edition.
 _qu = __import__("qbeta_utils")
 S_LEAK = {k: C3[k] + VOL_4_1 for k in ("muon", "proton")}
-S_UNCERTAINTY = _qu.c3_sigma_at_q(__import__("q_parameter").q_at(60), 60)
+S_UNCERTAINTY = _qu.c3_sigma_at_q(_q_at(85), 85)
 SWING_WITNESS = C3["muon"] - C3["proton"]   # S(muon) − S(proton), resolved
 SWING_UNCERTAINTY = mp.mpf("7.573e-7")
 
 # --- proton-pinned q0 (owner default for new compute) ---
-Q0 = mp.mpf("1.1099785827513808")
+Q0 = _q_at(85)
 HBAR_Q = 1 - 1 / Q0
 HBAR_Q2 = HBAR_Q ** 2
 

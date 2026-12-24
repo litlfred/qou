@@ -6,7 +6,7 @@ import Mathlib.Data.Int.Interval
 /-!
 # Quantum Peter–Weyl for `O_q(SU(2))`: the filtration statement
 
-Typed form of `conj:quantum-peter-weyl` (carrier
+Typed form of `prop:quantum-peter-weyl` (carrier
 `QOU.FluidDynamics.QuantumPeterWeylContext`, whose fields were free). This file
 states the dimension half of the quantum Peter–Weyl theorem over the
 corpus Hopf algebra `QOU.AlgebraicSubstrate.OqSU2.OqSU2 R q` and its proved
@@ -39,7 +39,8 @@ def pbwFiltration (n : ℕ) : Submodule R (OqSU2 R q) :=
   Submodule.span R (pbwMono q '' {i | pbwDeg i ≤ n})
 
 /-- **Typed quantum Peter–Weyl statement (dimension form).** For every `n`,
-    the word filtration of `O_q(SU(2))` equals its PBW filtration. Open. -/
+    the word filtration of `O_q(SU(2))` equals its PBW filtration. Proved in
+    `CompactQuantumMetrics/OqSU2PeterWeylPerfect.lean` (`quantumPeterWeylStatement`). -/
 def QuantumPeterWeylStatement (R : Type*) [CommRing R] (q : Rˣ) : Prop :=
   ∀ n : ℕ, wordFiltration q n = pbwFiltration (R := R) q n
 

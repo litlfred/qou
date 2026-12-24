@@ -134,8 +134,8 @@ theorem inner_one_radicalVec3 {q : F} (hq : q ≠ 0) :
   change (1 : F) * (-q⁻¹) ^ 0 + 1 * (-q⁻¹) ^ 1 + 1 * (-q⁻¹) ^ 1 +
       1 * (-q⁻¹) ^ 2 + 1 * (-q⁻¹) ^ 2 + 1 * (-q⁻¹) ^ 3 =
     (q - 1) * (q ^ 2 - q + 1) / q ^ 3
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^2*q⁻¹^2 + 2*q*q⁻¹^2 - q*q⁻¹ - 2*q⁻¹^2 + 2*q⁻¹ - 1) * (mul_inv_cancel₀ hq)
 
 /-! ### 2. Exact pairing and non-orthogonality criteria on `H₃(q)` -/
 
@@ -157,8 +157,9 @@ theorem inner_coxeterSymmetric_radicalVec3 {q : F} (hq : q ≠ 0) (c0 c1 c2 c3 :
   change c0 * (-q⁻¹) ^ 0 + c1 * (-q⁻¹) ^ 1 + c1 * (-q⁻¹) ^ 1 +
       c2 * (-q⁻¹) ^ 2 + c2 * (-q⁻¹) ^ 2 + c3 * (-q⁻¹) ^ 3 =
     (c0 * q ^ 3 - 2 * c1 * q ^ 2 + 2 * c2 * q - c3) / q ^ 3
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^2*c0*q⁻¹^2 - q*c0*q⁻¹ + 2*q*c1*q⁻¹^2 - c0
+      + 2*c1*q⁻¹ - 2*c2*q⁻¹^2) * (mul_inv_cancel₀ hq)
 
 /-- **Exact non-orthogonality criterion** (`ECatLPDualRadical`'s escape bar `<t, v> ≠ 0`):
 for `q ≠ 0`, `coxeterSymmetricCost c0 c1 c2 c3` is non-orthogonal to `radicalVec3 q`
@@ -242,8 +243,8 @@ theorem inner_thomaeJacksonCrossing_radicalVec3 {q : F} (hq : q ≠ 0) (w : F) :
       -w * (2 * q ^ 2 - 4 * q + 3) / q ^ 3 := by
   unfold thomaeJacksonCrossingCost
   rw [inner_coxeterSymmetric_radicalVec3 hq]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- Candidate cost C2b: cumulative backward Thomae–Jackson geometric-lattice cost
 `tᵢ = q⁻² * ((q²)^{ℓ(wᵢ)} - 1) = (0, 1 - q⁻², 1 - q⁻², q² - q⁻², q² - q⁻², q⁴ - q⁻²)`. -/
@@ -257,8 +258,8 @@ theorem inner_thomaeJacksonGeom_radicalVec3 {q : F} (hq : q ≠ 0) :
       -(q - 1) * (q ^ 5 - q ^ 4 + q ^ 3 + q ^ 2 - q + 1) / q ^ 5 := by
   unfold thomaeJacksonGeomCost
   rw [inner_coxeterSymmetric_radicalVec3 hq]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*q⁻¹^3*(q*q⁻¹ + 1)*(q^2 - 2*q + 2)) * (mul_inv_cancel₀ hq)
 
 /-! ### 3. Scale invariance, residual orthogonality, and 1D dual feasibility line -/
 
@@ -370,7 +371,9 @@ theorem thomaeJacksonCrossing_shadowPrice_closed_form
         inner_one_radicalVec3 hq0]
     have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
     have hcyc : q ^ 2 - q + 1 ≠ 0 := ne_of_gt (cyclotomic6_pos q)
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-w*(q - 1)⁻¹*(q ^ 2 - q + 1)⁻¹*(2*q^2 - 4*q + 3)*(q^2*q⁻¹^2 + q*q⁻¹
+        + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hq3_ne))
   exact ⟨hy0_eq, hy0_ne⟩
 
 /-- On the entire substrate half-line `2 * q ≤ 3` (including `q₀ ≈ 1.10998`),
@@ -420,7 +423,10 @@ theorem ecatPairCyclic_shadowPrice_closed_form
         inner_one_radicalVec3 hq0]
     have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
     have hcyc : q ^ 2 - q + 1 ≠ 0 := ne_of_gt (cyclotomic6_pos q)
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((q ^ 2 + 1)⁻¹^2*(q - 1)⁻¹*(q ^ 2 - q + 1)⁻¹*(q^2*q⁻¹^2 + q*q⁻¹
+        + 1)*(2*q^7 - 3*q^6 - q^4 - q^2
+        - 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) (left_ne_zero_of_mul hden_ne)))
   exact ⟨hy0_eq, hy0_ne⟩
 
 end OrderedField

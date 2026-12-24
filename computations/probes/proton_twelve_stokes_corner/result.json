@@ -1,0 +1,34 @@
+{
+ "gate_m004_abs_tau_sq": "3/4",
+ "gate_pass": true,
+ "n1": {
+  "tets": 4,
+  "cusps": 2,
+  "regular_exact": true,
+  "abs_tau_sq": "3"
+ },
+ "n2": {
+  "tets": 8,
+  "cusps": 2,
+  "regular_exact": true,
+  "abs_tau_sq": "588"
+ },
+ "n3": {
+  "tets": 12,
+  "cusps": 4,
+  "regular_exact": true,
+  "abs_tau_sq": "34992"
+ },
+ "n4": {
+  "tets": 16,
+  "cusps": 2,
+  "regular_exact": true,
+  "abs_tau_sq": "1470000"
+ },
+ "ratios": [
+  "196",
+  "2916/49",
+  "30625/729"
+ ],
+ "T1_extensive": false
+}

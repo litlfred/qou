@@ -289,4 +289,91 @@ theorem dirac_law_fails_for_corpus_units {q me b1 : K} (hq : 1 < q) (hu : IsUnit
 
 end DiracObservationLaw
 
+section PairCurrentUnit
+
+/-! ### Where the unit enters: the ladder and the backup unit
+
+`prop:spectral-loop-current-scale-bridge` (item 2) writes the activated spectral sum on a linear
+ladder `λ_k = λ_0 + kΔ` at uniform pole offset `Γ₀` as `(Δ²/Γ₀)·S₂`. With the Dirac mode weights
+`ħρᵏ` in place of `x^{k−1}` the same computation gives `(Δ²/Γ₀)·ħρ·S₂(ρ)`
+(`dirac_activated_resolvent`), so the pair weight carries the scalar `I₀²·Δ²/Γ₀` and nothing else
+is free. Under the Dirac law the class is then one equation in that scalar:
+
+* in the backup unit `E₀` (stated without division, `E₀·q(q − 1) = m_e`), the class holds iff
+  `I₀²·Δ²/Γ₀ = q⁴E₀` (`linearSpectralMeasure_dirac_iff_q4E0`);
+* with `I₀² = m_e`, it holds iff `Δ²(q − 1) = q³Γ₀` (`linearSpectralMeasure_dirac_ladder_iff`), and at
+  the pole offset `Γ₀ = ħ_q` iff `Δ² = q²` (`linearSpectralMeasure_dirac_ladder_hbar_iff`).
+
+No result of the corpus fixes `Δ` or `Γ₀`; these theorems say exactly what would have to.
+-/
+
+variable {K : Type*} [CommRing K]
+
+/-- **The bridge ladder with Dirac weights.** On `λ_k = λ_0 + kΔ` at uniform pole offset `Γ₀`,
+the activated sum with the Dirac mode weights `ħρᵏ` is `(Δ²Γ₀⁻¹)·ħρ·S₂(ρ, N)`. -/
+theorem dirac_activated_resolvent (ρ lam0 Δ Γ0 : K) (N : ℕ) :
+    ∑ k ∈ Finset.Icc 1 N,
+        diracModeWeight ρ k * ((lam0 + (k : K) * Δ) - lam0) ^ 2 * Ring.inverse Γ0 =
+      (Δ ^ 2 * Ring.inverse Γ0) * ((1 - ρ) * ρ * casimirGeneratingTrunc ρ N) := by
+  unfold casimirGeneratingTrunc diracModeWeight
+  rw [Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by have := (Finset.mem_Icc.1 hk).1; omega⟩
+  simp only [Nat.add_sub_cancel, pow_succ]
+  ring
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **The unit the class needs is `q⁴E₀`.** Under the Dirac law with unit `I₀² = m_e·c` and the
+backup unit `E₀` (`E₀·q(q − 1) = m_e`), the class holds iff `m_e·c = q⁴E₀`. -/
+theorem linearSpectralMeasure_dirac_iff_q4E0 {q me b1 c E0 : K} (hq : 1 < q) (hu : IsUnit q)
+    (uρ : IsUnit (1 - Ring.inverse q)) (hme : IsUnit me) (hb1 : IsUnit b1)
+    (hE : E0 * (q * (q - 1)) = me) :
+    LinearSpectralMeasure K q me b1 (me * c * diracSpectralMeasure (Ring.inverse q) * b1) ↔
+      me * c = q ^ 4 * E0 := by
+  rw [linearSpectralMeasure_dirac_unit_iff hq hu uρ hme hb1]
+  have hE0 : IsUnit E0 := isUnit_of_mul_isUnit_left (hE ▸ hme)
+  constructor
+  · intro h
+    linear_combination (E0 * q) * h - c * hE
+  · intro h
+    have key : (E0 * q) * (c * (q - 1)) = (E0 * q) * q ^ 3 := by
+      linear_combination h + c * hE
+    exact ((hE0.mul hu).mul_right_inj).mp key
+
+/-- **The ladder data the class needs.** Under the Dirac law with `I₀² = m_e`, the bridge pair
+weight `m_e·(Δ²Γ₀⁻¹)·ħρℳ₁(ρ)·b₁` satisfies the class iff `Δ²(q − 1) = q³Γ₀`. -/
+theorem linearSpectralMeasure_dirac_ladder_iff {q me b1 Δ Γ0 : K} (hq : 1 < q) (hu : IsUnit q)
+    (uρ : IsUnit (1 - Ring.inverse q)) (hme : IsUnit me) (hb1 : IsUnit b1) (uΓ : IsUnit Γ0) :
+    LinearSpectralMeasure K q me b1
+        (me * (Δ ^ 2 * Ring.inverse Γ0) * diracSpectralMeasure (Ring.inverse q) * b1) ↔
+      Δ ^ 2 * (q - 1) = q ^ 3 * Γ0 := by
+  rw [linearSpectralMeasure_dirac_unit_iff hq hu uρ hme hb1]
+  have e : Γ0 * Ring.inverse Γ0 = 1 := Ring.mul_inverse_cancel Γ0 uΓ
+  constructor
+  · intro h
+    linear_combination Γ0 * h - Δ ^ 2 * (q - 1) * e
+  · intro h
+    linear_combination Ring.inverse Γ0 * h + q ^ 3 * e
+
+/-- **At pole offset `ħ_q`, the spacing must be `±q`.** With `I₀² = m_e` and `Γ₀ = ħ_q = 1 − q⁻¹`,
+the class holds under the Dirac law iff `Δ² = q²`. -/
+theorem linearSpectralMeasure_dirac_ladder_hbar_iff {q me b1 Δ : K} (hq : 1 < q)
+    (hu : IsUnit q) (uρ : IsUnit (1 - Ring.inverse q)) (hme : IsUnit me) (hb1 : IsUnit b1) :
+    LinearSpectralMeasure K q me b1
+        (me * (Δ ^ 2 * Ring.inverse (1 - Ring.inverse q)) *
+          diracSpectralMeasure (Ring.inverse q) * b1) ↔
+      Δ ^ 2 = q ^ 2 := by
+  rw [linearSpectralMeasure_dirac_ladder_iff hq hu uρ hme hb1 uρ]
+  have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hu
+  have hq1 : q - 1 ≠ 0 := (sub_pos.mpr hq).ne'
+  constructor
+  · intro h
+    have h2 : (q - 1) * (Δ ^ 2 - q ^ 2) = 0 := by linear_combination h - q ^ 2 * e
+    exact sub_eq_zero.mp ((mul_eq_zero.mp h2).resolve_left hq1)
+  · intro h
+    linear_combination (q - 1) * h + q ^ 2 * e
+
+end PairCurrentUnit
+
 end QOU.Nuclear.LinearSpectralMeasureReduction

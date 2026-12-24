@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morton1999",
+  "type": "chapter",
+  "title": "The multivariable Alexander polynomial for a closed braid",
+  "author": [
+    {
+      "family": "Morton",
+      "given": "Hugh R."
+    }
+  ],
+  "container-title": "Low-Dimensional Topology (Funchal, 1998)",
+  "collection-title": "Contemporary Mathematics",
+  "volume": "233",
+  "page": "167-172",
+  "publisher": "American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/9803138"
+}

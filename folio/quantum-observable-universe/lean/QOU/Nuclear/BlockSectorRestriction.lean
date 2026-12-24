@@ -264,7 +264,7 @@ theorem c_eq (q : F) (hq : q ≠ 0) (flip : Bool) (w : List Letter) :
       ext a b; simp
     rw [hsub, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
   rw [mul_left_comm, hs, cas_restrict q hq, feTrace_eq q hq w flip]
-  rfl
+  simp only [QCasimirPairGenericQ.blockC, Ring.inverse_eq_inv']
 
 /-- **pp = nn end to end.** For every three-strand core word `w` in both nucleon blocks, the
 two-nucleon q-Casimir readout, divided by the identity readout, is the same in the two-proton and
@@ -280,8 +280,8 @@ theorem readout_pp_eq_nn (q : F) (hq : q ≠ 0) (w : List Letter) :
     readout_eq_pairReadout q (q - q⁻¹) _ _ (sector q hq false w) (sector q hq false w),
     Matrix.trace_kronecker, Matrix.trace_kronecker, a_eq q hq, a_eq q hq, c_eq q hq, c_eq q hq]
   have := QCasimirPairGenericQ.pairReadout_pp_eq_nn_of_blockData q (wordMat q false w).trace
-    ((wordMat q false w * G q).trace) hq
+    ((wordMat q false w * G q).trace) hq.isUnit
   simpa [QCasimirPairGenericQ.sectorReadout, QCasimirPairGenericQ.sectorNorm,
-    QCasimirPairGenericQ.blockA, kOf] using this
+    QCasimirPairGenericQ.blockA, kOf, Ring.inverse_eq_inv'] using this
 
 end QOU.QBeta.BlockSectorRestriction

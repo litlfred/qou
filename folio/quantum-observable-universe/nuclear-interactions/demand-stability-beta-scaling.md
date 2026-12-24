@@ -1,10 +1,10 @@
 This remark reads [the demand-stability proposition](#prop:demand-stability) for nucleon normal forms and records how the demand is computed across the nuclides.
 
-## Beta decay and the $e^-$ channel
+**Beta decay and the $e^-$ channel**
 
-The $e^-$ demand channel in a nucleon normal form records the balance of beta decay. When two normal forms are non-negative in every channel except $e^-$, the one with the less negative $e^-$ coefficient has the smaller demand, so clause 1 prefers it (the comparison in clause 2). The single-wrap typed-crossing normal forms of the proton, $L_+ - \tfrac{h}{2}\sigma_0$, and of the neutron, $L_+ - h\sigma_0 - \tfrac{h}{2}\sigma_1 + \tfrac{h^2}{2}$, have $e^-$ coefficient $0$. At single wrap this channel is therefore silent, and the decay of the free neutron is read from the net difference $\mathrm{net}(\mathfrak{n}) < \mathrm{net}(\mathfrak{p})$ instead (the symbolic neutron $Q$-value).
+The $e^-$ demand channel in a nucleon normal form records the balance of beta decay. When two normal forms are non-negative in every channel except $e^-$, the one with the less negative $e^-$ coefficient has the smaller demand, so clause 1 prefers it (the comparison in clause 2). The single-wrap typed-crossing normal forms of the proton, $L_+ - \tfrac{h}{2}\sigma_0$, and of the neutron, $L_+ - h\sigma_0 - \tfrac{h}{2}\sigma_1 + \tfrac{h^2}{2}$, have $e^-$ coefficient $0$, so at single wrap this channel is silent. That coefficient depends on the basis chosen for $H_3(q)$; the characters do not. The two normal forms have the same two-dimensional character, $\chi_{(2,1)} = -1 - \tfrac{h^2}{2}$, and differ only in the one-dimensional characters: $\chi_{(3)}(\mathfrak{p}) - \chi_{(3)}(\mathfrak{n}) = \tfrac{h}{2}(q + q^{-1}) > 0$ for $q > 1$. Hence $\mathrm{tr}_M(\mathfrak{n}) < \mathrm{tr}_M(\mathfrak{p})$, and the decay of the free neutron is read from this difference ([the symbolic neutron $Q$-value](#prop:neutron-qvalue-symbolic)).
 
-## Inductive scaling via transfer matrix identities
+**Inductive scaling via transfer matrix identities**
 
 For nuclei with $A > 4$, the NF computation scales polynomially via inductive Gröbner--Shirshov reduction. The key identity is the transfer matrix factorization: the product of two inter-nucleon crossings reduces via the Hecke relation before the next nucleon is appended. For same-type nucleon pairs:
 
@@ -25,7 +25,7 @@ $$
 
 In both cases a repeated same-type crossing reduces to a combination of one crossing and the identity. This is why iterated same-type nucleon pairs are expected not to increase the NF complexity beyond linear growth in the number of nucleons; that growth bound is pending.
 
-## Multi-precision $(Z, N)$ grid evaluation
+**Multi-precision $(Z, N)$ grid evaluation**
 
 Evaluating the linear program across heavy nuclides requires multiprecision arithmetic (50 decimal digits with 10 guard digits):
 

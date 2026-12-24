@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring, $q \in R$ a unit, and $\mathcal{A}$ an $R$-algebra. Let $x, y \in \mathcal{A}$ be units satisfying the quantum-plane relation
+Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \in R^{\times}$), let $\mathcal{A}$ be an $R$-algebra and let $x, y \in \mathcal{A}$ be units satisfying the quantum-plane relation
 
 $$
   x\,y = q\, y\,x .

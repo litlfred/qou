@@ -7,7 +7,7 @@ does that"*. Correct on both counts, and it changes the answer.
 
 ## What this supersedes
 
-The companion probe `bpp_a_dependence_bound_probe.py` (same PR) proved the
+The companion probe `bpp_a_dependence_bound_probe.py` (same PR; retired to fsh-guts 2026-12-24) proved the
 CHAIN bond `-alpha*ln z` is A-independent by construction, measured it against
 the `H_6` trace bond at `A = 2` (3.65 % apart), and — because `A = 2` is the
 only point at which both were then computable — stated a **disjunction**:
@@ -95,6 +95,13 @@ a MIXED nucleus declines identically is not tested here.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import importlib.util
 import json
@@ -392,7 +399,7 @@ def main() -> int:
     wit["q0Anchor"] = _q0a
     if _q0v:
         wit["q0Value"] = _q0v
-    out.write_text(json.dumps(wit, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(out, wit, indent=2, ensure_ascii=True)
     print(f"  witness: {out}")
     return 0 if ok else 1
 

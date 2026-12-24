@@ -34,23 +34,7 @@ open Polylog QOU.Core.CutLimit
 open QOU.Transcendental.GeometricSeriesLocatedCut (convergesTo_tsum_of_abs_le_geometric)
 open QOU.Transcendental.InvSquareRateLocatedCut (convergesTo_tsum_of_abs_le_inv_sq)
 
-/-- On the open disc, a term is at most `rⁿ`, `r = |x|`. -/
-theorem realTerm_abs_le_pow {x : ℝ} (hx : |x| < 1) (s n : ℕ) :
-    |realTerm s x n| ≤ 1 * |x| ^ n := by
-  rw [abs_realTerm, one_mul]
-  refine (realTerm_le_pow (abs_nonneg x) s n).trans ?_
-  rw [pow_succ]
-  exact mul_le_of_le_one_right (pow_nonneg (abs_nonneg x) n) hx.le
-
-/-- On the closed disc, a term of weight `s ≥ 2` is at most `1/(n+1)²`. -/
-theorem realTerm_abs_le_inv_sq {x : ℝ} (hx : |x| ≤ 1) {s : ℕ} (hs : 2 ≤ s) (n : ℕ) :
-    |realTerm s x n| ≤ 1 / ((n : ℝ) + 1) ^ 2 := by
-  rw [abs_realTerm]
-  refine (realTerm_le_inv (abs_nonneg x) hx s n).trans ?_
-  have h1 : (1 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.succ_pos n
-  calc 1 / ((n + 1 : ℕ) : ℝ) ^ s ≤ 1 / ((n + 1 : ℕ) : ℝ) ^ 2 :=
-        one_div_pow_le_one_div_pow_of_le h1 hs
-    _ = 1 / ((n : ℝ) + 1) ^ 2 := by push_cast; ring
+export Polylog (realTerm_abs_le_pow realTerm_abs_le_inv_sq)
 
 /-! ### The real polylogarithm -/
 

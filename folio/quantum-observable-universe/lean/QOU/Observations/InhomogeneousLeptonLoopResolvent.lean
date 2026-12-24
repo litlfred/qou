@@ -70,7 +70,6 @@ zero `sorry`, zero custom axioms).
 
 namespace QOU.Observations.InhomogeneousLeptonLoopResolvent
 
-open Matrix
 open QOU.QBeta.WeightSpaceMarkov
 open QOU.QBeta.E0WeightCandidates
 open QOU.Observations.ElectronUnitSplit

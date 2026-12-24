@@ -58,6 +58,22 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "08d850259e11",
+          "ts": "40525f220b48",
+          "lean": "d2c06393eee9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15325",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T02:17:07.272Z",
+        "reviewed_sha": "af84e275b8978e8ff8aebb23d6817ac79281c312",
+        "notes": "Re-review after jargon purge (#15325): .md:15 Scope paragraph replaced 'convention-D Markov trace' with 'two-row Markov trace (z = q^3/(q^2 + 1))'. Italic statement, proof steps, and QOU/StandardModel/SchurWeylCommutantQ.lean (schurWeyl_commutant) / SchurWeylCommutantJimbo.lean (jimbo_schurWeyl_commutant) are unchanged; agreement holds."
       }
     ],
     "proof-substantive": [

@@ -27,10 +27,15 @@ y_λ and the proton↔neutron character difference — the heavy per-λ probe.
 """
 from __future__ import annotations
 
-import json
 import pathlib
+import sys
 
 import sympy as sp
+
+_QOU_SUB_PY = str(pathlib.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in sys.path:
+    sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 eta = sp.symbols("eta", positive=True)
 q = sp.exp(eta)
@@ -107,35 +112,35 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 q0 = sp.Rational(Q_50_DIGIT_STR)
 eta0 = sp.log(q0)
 s0 = sp.sinh(eta0)
-coh = float((sp.Rational(1, 1) * s0 + sp.Rational(1, 1) * (-s0)))
-obs = float((sp.Rational(1, 1) * abs(s0) + sp.Rational(1, 1) * abs(-s0)))
-check("numeric @q₀: coherent=0, observe-last=2 sinh η₀ > 0", abs(coh) < 1e-30 and obs > 0)
+coh_expr = sp.simplify(sp.Rational(1, 1) * s0 + sp.Rational(1, 1) * (-s0))
+obs_expr = sp.Rational(1, 1) * sp.Abs(s0) + sp.Rational(1, 1) * sp.Abs(-s0)
+check("numeric @q₀: coherent=0, observe-last=2 sinh η₀ > 0", coh_expr == 0 and sp.N(obs_expr, 30) > 0)
 results["cancellation"] = {"coherent_opp": "(y1-y2)·s", "observe_last_opp": "(y1+y2)·s",
-                           "q0": str(q0), "eta0": float(eta0), "coherent_at_equal_weight": coh,
-                           "observe_last_at_equal_weight": obs}
+                           "q0": str(q0), "eta0": str(sp.N(eta0, 30)), "coherent_at_equal_weight": 0,
+                           "observe_last_at_equal_weight": str(sp.N(obs_expr, 30))}
 
 # ---- (E) reconciliation with the merged cos(Φ(u)) reframe (#1887, on main) ----
 print("(E) reconciliation: Φ₁=√2 bar-EVEN (c_2), Φ₂ bar-ODD (c_3) vs merged cos(Φ(u))")
 # Φ_k from the merged cos-phase reframe (PR #1887 / commit 84d92fa0f4):
 #   c_2 = -Φ₁²/2,  c_3 = -Φ₁Φ₂.  Φ₂ values are the merged-witness anchors.
 Phi1 = sp.sqrt(2)
-Phi2_p = sp.Float("1.4632461688761813", 17)  # proton anchor (merged witness)
-Phi2_m = sp.Float("1.4284972855381865", 17)  # muon anchor (merged witness)
+Phi2_p = sp.Rational("1.4632461688761813")  # proton anchor (merged witness)
+Phi2_m = sp.Rational("1.4284972855381865")  # muon anchor (merged witness)
 c2_phase = -Phi1 ** 2 / 2
 check("c_2 = -Φ₁²/2 = -1  (Φ₁=√2 anchor-stable ⇒ bar-EVEN)", sp.simplify(c2_phase + 1) == 0)
-check("c_3(proton) = -Φ₁Φ₂_p ≈ -2.0693", abs(float(-Phi1 * Phi2_p) + 2.0693) < 1e-3)
-check("c_3(muon)   = -Φ₁Φ₂_m ≈ -2.0202", abs(float(-Phi1 * Phi2_m) + 2.0202) < 1e-3)
-sw_phi2 = float(abs(Phi2_p - Phi2_m) / abs(Phi2_p))
-sw_c3 = float(abs(Phi1 * Phi2_p - Phi1 * Phi2_m) / abs(Phi1 * Phi2_p))
+check("c_3(proton) = -Φ₁Φ₂_p ≈ -2.0693", abs(sp.N(-Phi1 * Phi2_p, 30) + sp.Rational(20693, 10000)) < sp.Rational(1, 1000))
+check("c_3(muon)   = -Φ₁Φ₂_m ≈ -2.0202", abs(sp.N(-Phi1 * Phi2_m, 30) + sp.Rational(20202, 10000)) < sp.Rational(1, 1000))
+sw_phi2 = sp.Abs(Phi2_p - Phi2_m) / sp.Abs(Phi2_p)
+sw_c3 = sp.simplify(sp.Abs(Phi1 * Phi2_p - Phi1 * Phi2_m) / sp.Abs(Phi1 * Phi2_p))
 check("Φ₂ swing == c_3 swing  ⇒  Φ₂ carries the bar-ODD part (Φ₁ bar-EVEN, swing 0)",
-      abs(sw_phi2 - sw_c3) < 1e-12)
+      sp.simplify(sw_phi2 - sw_c3) == 0)
 results["phi2_reconciliation"] = {
     "Phi1": "sqrt(2) (bar-EVEN, cross-anchor swing 0)",
-    "c2": float(c2_phase),
-    "c3_proton": float(-Phi1 * Phi2_p),
-    "c3_muon": float(-Phi1 * Phi2_m),
-    "Phi2_swing": sw_phi2,
-    "c3_swing": sw_c3,
+    "c2": int(sp.simplify(c2_phase)),
+    "c3_proton": str(sp.N(-Phi1 * Phi2_p, 30)),
+    "c3_muon": str(sp.N(-Phi1 * Phi2_m, 30)),
+    "Phi2_swing": str(sp.N(sw_phi2, 30)),
+    "c3_swing": str(sp.N(sw_c3, 30)),
     "finding": (
         "Φ₂ carries the bar-ODD part (its cross-anchor swing EQUALS the c_3 swing); "
         "Φ₁=√2 is bar-EVEN ⇒ c_2=-1. Unifies the merged cos(Φ(u)) reframe (#1887, "
@@ -173,6 +178,6 @@ _sys.path.insert(0, _os.path.join(_d, "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = _os.path.basename(__file__)
-out.write_text(json.dumps(witness, indent=2, ensure_ascii=False))
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 print(f"\nallPassed={ok}; witness → {out.name}")
 raise SystemExit(0 if ok else 1)

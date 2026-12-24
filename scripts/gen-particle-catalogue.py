@@ -48,7 +48,7 @@ SCOPE_RE = re.compile(
     r"^def:(?:.*-)?(electron|positron|muon|tau-lepton|lepton|neutrino|antineutrino|quark|"
     r"photon|gluon|w-boson|z-boson|higgs-boson|pion|kaon|meson|hadron|baryon|proton|neutron|"
     r"nucleon-hecke-element|diquark|deuteron|triton|helion|alpha-particle|nucleus|nuclide|"
-    r"isotope-knot|atom-knot|atom|atomic-braid|molecular-braid|antiparticle)$"
+    r"isotope-word|atom-word|atom|atomic-braid|molecular-braid|antiparticle)$"
 )
 
 KINDS = {
@@ -57,6 +57,14 @@ KINDS = {
     "hadron": "Hadron", "nucleus": "Nucleus", "atom": "Atom",
     "molecule": "Molecule", "operation": "Operation",
 }
+
+
+def load_catalogue() -> dict:
+    """catalogue.json with each particle link replaced by its file, validated against schemas/particle-catalogue/."""
+    spec = importlib.util.spec_from_file_location("load_catalogue", ROOT / "crates/qou-particles/load_catalogue.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.load(validate=True)
 
 
 def load_ref_check():
@@ -275,7 +283,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    cat = json.loads(SRC.read_text())
+    cat = load_catalogue()  # catalogue.json links one file per particle (owner 2026-12-14)
     errors, refs = validate(cat)
     for e in errors:
         print(f"error: {e}", file=sys.stderr)

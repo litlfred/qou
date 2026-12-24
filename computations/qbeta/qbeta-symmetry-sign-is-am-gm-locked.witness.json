@@ -294,8 +294,13 @@
     ]
   },
   "provenance": {
-    "headSha": "eacf7ca73101030f04c9f788e9f705839bef23c3",
+    "headSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
     "producer": "computations/qbeta/qbeta_symmetry_sign_is_am_gm_locked_probe.py",
-    "elapsed_s": 0.011
-  }
+    "elapsed_s": 0.014
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T23:23:11.171092+00:00",
+  "scriptFile": "qbeta_symmetry_sign_is_am_gm_locked_probe.py",
+  "scriptHash": "f8f8affe5aba",
+  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04"
 }

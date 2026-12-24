@@ -1,0 +1,246 @@
+{
+  "bean": "qou-zf4b",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_alkane_isomers_zf4b.md",
+  "route": "T3: Table 3.3b B3 formula, w_gem and w_gauche from organic-toolbox-95dps.witness.json (Conditional)",
+  "w_gem_kJmol": "7.4635205361682399426065860759632857",
+  "w_gauche_kJmol": "0.73949842245511356037106351207050578",
+  "bar_kJmol": "2.0",
+  "O1_held_out": "6/12",
+  "O2_held_out": "12/12",
+  "O3_held_out": "1/2",
+  "O1_in_sample": "3/3",
+  "O3": {
+    "4": {
+      "predicted_most_stable": [
+        "isobutane"
+      ],
+      "nist_most_stable": "isobutane",
+      "passed": true
+    },
+    "5": {
+      "predicted_most_stable": [
+        "neopentane"
+      ],
+      "nist_most_stable": "neopentane",
+      "passed": true
+    },
+    "6": {
+      "predicted_most_stable": [
+        "2,2-dimethylbutane"
+      ],
+      "nist_most_stable": "2,2-dimethylbutane",
+      "passed": true
+    },
+    "7": {
+      "predicted_most_stable": [
+        "2,2,3-trimethylbutane"
+      ],
+      "nist_most_stable": "2,2-dimethylpentane",
+      "passed": false
+    }
+  },
+  "rows": [
+    {
+      "isomer": "isobutane",
+      "n_C": 4,
+      "held_out": false,
+      "dP_gem": 1,
+      "dG": 0,
+      "pred_kJmol": "-7.4635",
+      "nist_kJmol": "-8.6",
+      "resid_kJmol": "1.1365",
+      "O1_pass": true,
+      "O2_pass": true,
+      "nist_ref": "Pittam and Pilcher, 1972; WebBook ID=C75285 (isomer) and ID=C106978 (straight)"
+    },
+    {
+      "isomer": "isopentane",
+      "n_C": 5,
+      "held_out": false,
+      "dP_gem": 1,
+      "dG": 1,
+      "pred_kJmol": "-6.7240",
+      "nist_kJmol": "-6.9",
+      "resid_kJmol": "0.1760",
+      "O1_pass": true,
+      "O2_pass": true,
+      "nist_ref": "Good, 1970; WebBook ID=C78784 (isomer) and ID=C109660 (straight)"
+    },
+    {
+      "isomer": "neopentane",
+      "n_C": 5,
+      "held_out": false,
+      "dP_gem": 3,
+      "dG": 0,
+      "pred_kJmol": "-22.3906",
+      "nist_kJmol": "-21.1",
+      "resid_kJmol": "-1.2906",
+      "O1_pass": true,
+      "O2_pass": true,
+      "nist_ref": "Good, 1970; WebBook ID=C463821 (isomer) and ID=C109660 (straight)"
+    },
+    {
+      "isomer": "2-methylpentane",
+      "n_C": 6,
+      "held_out": true,
+      "dP_gem": 1,
+      "dG": 1,
+      "pred_kJmol": "-6.7240",
+      "nist_kJmol": "-7.2",
+      "resid_kJmol": "0.4760",
+      "O1_pass": true,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C107835 (isomer) and ID=C110543 (straight)"
+    },
+    {
+      "isomer": "3-methylpentane",
+      "n_C": 6,
+      "held_out": true,
+      "dP_gem": 1,
+      "dG": 2,
+      "pred_kJmol": "-5.9845",
+      "nist_kJmol": "-4.5",
+      "resid_kJmol": "-1.4845",
+      "O1_pass": true,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C96140 (isomer) and ID=C110543 (straight)"
+    },
+    {
+      "isomer": "2,2-dimethylbutane",
+      "n_C": 6,
+      "held_out": true,
+      "dP_gem": 3,
+      "dG": 2,
+      "pred_kJmol": "-20.9116",
+      "nist_kJmol": "-18.5",
+      "resid_kJmol": "-2.4116",
+      "O1_pass": false,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C75832 (isomer) and ID=C110543 (straight)"
+    },
+    {
+      "isomer": "2,3-dimethylbutane",
+      "n_C": 6,
+      "held_out": true,
+      "dP_gem": 2,
+      "dG": 2,
+      "pred_kJmol": "-13.4480",
+      "nist_kJmol": "-10.7",
+      "resid_kJmol": "-2.7480",
+      "O1_pass": false,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C79298 (isomer) and ID=C110543 (straight)"
+    },
+    {
+      "isomer": "2-methylhexane",
+      "n_C": 7,
+      "held_out": true,
+      "dP_gem": 1,
+      "dG": 1,
+      "pred_kJmol": "-6.7240",
+      "nist_kJmol": "-7.2",
+      "resid_kJmol": "0.4760",
+      "O1_pass": true,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C591764 (isomer) and ID=C142825 (straight)"
+    },
+    {
+      "isomer": "3-methylhexane",
+      "n_C": 7,
+      "held_out": true,
+      "dP_gem": 1,
+      "dG": 2,
+      "pred_kJmol": "-5.9845",
+      "nist_kJmol": "-4.5",
+      "resid_kJmol": "-1.4845",
+      "O1_pass": true,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C589344 (isomer) and ID=C142825 (straight)"
+    },
+    {
+      "isomer": "3-ethylpentane",
+      "n_C": 7,
+      "held_out": true,
+      "dP_gem": 1,
+      "dG": 3,
+      "pred_kJmol": "-5.2450",
+      "nist_kJmol": "-1.9",
+      "resid_kJmol": "-3.3450",
+      "O1_pass": false,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C617787 (isomer) and ID=C142825 (straight)"
+    },
+    {
+      "isomer": "2,2-dimethylpentane",
+      "n_C": 7,
+      "held_out": true,
+      "dP_gem": 3,
+      "dG": 2,
+      "pred_kJmol": "-20.9116",
+      "nist_kJmol": "-18.4",
+      "resid_kJmol": "-2.5116",
+      "O1_pass": false,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C590352 (isomer) and ID=C142825 (straight)"
+    },
+    {
+      "isomer": "2,3-dimethylpentane",
+      "n_C": 7,
+      "held_out": true,
+      "dP_gem": 2,
+      "dG": 3,
+      "pred_kJmol": "-12.7085",
+      "nist_kJmol": "-11.4",
+      "resid_kJmol": "-1.3085",
+      "O1_pass": true,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C565593 (isomer) and ID=C142825 (straight)"
+    },
+    {
+      "isomer": "2,4-dimethylpentane",
+      "n_C": 7,
+      "held_out": true,
+      "dP_gem": 2,
+      "dG": 2,
+      "pred_kJmol": "-13.4480",
+      "nist_kJmol": "-14.3",
+      "resid_kJmol": "0.8520",
+      "O1_pass": true,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C108087 (isomer) and ID=C142825 (straight)"
+    },
+    {
+      "isomer": "3,3-dimethylpentane",
+      "n_C": 7,
+      "held_out": true,
+      "dP_gem": 3,
+      "dG": 4,
+      "pred_kJmol": "-19.4326",
+      "nist_kJmol": "-13.7",
+      "resid_kJmol": "-5.7326",
+      "O1_pass": false,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C562492 (isomer) and ID=C142825 (straight)"
+    },
+    {
+      "isomer": "2,2,3-trimethylbutane",
+      "n_C": 7,
+      "held_out": true,
+      "dP_gem": 4,
+      "dG": 4,
+      "pred_kJmol": "-26.8961",
+      "nist_kJmol": "-17.0",
+      "resid_kJmol": "-9.8961",
+      "O1_pass": false,
+      "O2_pass": true,
+      "nist_ref": "Prosen and Rossini, 1945; WebBook ID=C464062 (isomer) and ID=C142825 (straight)"
+    }
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T10:13:08.955925+00:00",
+  "scriptFile": "alkane_isomers_zf4b.py",
+  "scriptHash": "2427d5c9c72a",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d"
+}

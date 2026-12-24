@@ -172,7 +172,10 @@ stated in. -/
 theorem wenzlMarkovParam_eq (r : ℕ) (Q : R) (hbr : levelBracket r Q ≠ 0) (hQ1 : (1 : R) - Q ≠ 0) :
     Q ^ r * (1 - Q) / (1 - Q ^ r) = Q ^ r / levelBracket r Q := by
   rw [one_sub_pow_eq_mul_levelBracket r Q]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (Q^r*(levelBracket r Q)⁻¹*(Q*(1 - Q)⁻¹ - (1 - Q)⁻¹
+      + 1)) * (mul_inv_cancel₀ hbr)
+      + ((levelBracket r Q)*Q^r*(levelBracket r Q)⁻¹^2) * (mul_inv_cancel₀ hQ1)
 
 /-! ## Recovering the level from the parameter -/
 
@@ -181,7 +184,8 @@ theorem wenzlMarkovParam_eq (r : ℕ) (Q : R) (hbr : levelBracket r Q ≠ 0) (hQ
 theorem wenzlMarkovParam_spec {Q : R} {r : ℕ} (hbr : levelBracket r Q ≠ 0) :
     Q ^ r / levelBracket r Q * (1 - Q ^ r) = Q ^ r * (1 - Q) := by
   rw [one_sub_pow_eq_mul_levelBracket r Q]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-Q^r*(Q - 1)) * (mul_inv_cancel₀ hbr)
 
 /-- **Equal level-`r` Markov parameters force equal levels.**
 
@@ -225,8 +229,8 @@ theorem wenzlMarkovParam_conventionD (q : R) (hq21 : q ^ 2 + 1 ≠ 0) :
     (q ^ 2) ^ 2 / levelBracket 2 (q ^ 2) = q * (q ^ 3 / (q ^ 2 + 1)) := by
   have h1 : (1 : R) + q ^ 2 ≠ 0 := by rwa [add_comm]
   rw [levelBracket_two]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- The level-2 bracket is nonzero exactly under the hypothesis the convention-D chain already
 carries, so `wenzlWeight_eq_zero_iff` at `r = 2` needs nothing new. -/
@@ -234,5 +238,26 @@ theorem levelBracket_two_ne_zero {q : R} (hq21 : q ^ 2 + 1 ≠ 0) :
     levelBracket 2 (q ^ 2) ≠ 0 := by
   rw [levelBracket_two, add_comm]
   exact hq21
+
+
+/-! ## Ring forms of the field facts (bean `qou-xlwq`)
+
+The same statements over a commutative ring, with `Ring.inverse` and an `IsUnit` hypothesis on the
+level bracket in place of `≠ 0`. The field versions above are kept. -/
+
+section RingForm
+
+variable {S : Type*} [CommRing S]
+
+/-- Ring form of `wenzlMarkovParam_spec`: `z_W = Q^r · [r]_Q⁻¹` satisfies
+`z_W (1 − Q^r) = Q^r (1 − Q)` whenever the bracket is a unit. -/
+theorem wenzlMarkovParam_specR {Q : S} {r : ℕ} (hbr : IsUnit (levelBracket r Q)) :
+    Q ^ r * Ring.inverse (levelBracket r Q) * (1 - Q ^ r) = Q ^ r * (1 - Q) := by
+  rw [one_sub_pow_eq_mul_levelBracket r Q]
+  calc Q ^ r * Ring.inverse (levelBracket r Q) * ((1 - Q) * levelBracket r Q)
+      = Q ^ r * (1 - Q) * (Ring.inverse (levelBracket r Q) * levelBracket r Q) := by ring
+    _ = Q ^ r * (1 - Q) := by rw [Ring.inverse_mul_cancel _ hbr, mul_one]
+
+end RingForm
 
 end QOU.SchurWeyl

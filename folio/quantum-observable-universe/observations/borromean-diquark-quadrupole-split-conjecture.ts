@@ -1,12 +1,12 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
 /**
  * Conditional hypothesis behind the pre-fibre H_3(q) Borromean diquark-quadrupole companion rows
  * (`m_n_borromean_quadrupole`, `delta_m_np_borromean_quadrupole`, and `q_beta_borromean_quadrupole`)
  * of the accuracy scorecard. Formalised as `BorromeanDiquarkQuadrupoleSplitClass` with no global instance.
  */
-export default conjecture({
-  label: "conj:borromean-diquark-quadrupole-split",
+export default identification({
+  label: "ident:borromean-diquark-quadrupole-split",
   title:
     "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split",
   lean: {

@@ -1,0 +1,1 @@
+For our flag manifolds, we construct a Bruhat quatrisson structure explicitly by analogy to the Poisson case as in \cite{luweinstein1990} or \cite{soibelman1991}. We begin by defining a quatrisson 4-vector field $\kappa$ on $\mathrm{Sp}(2)$, which we show descends to the quotient $\Sigma\backslash\mathrm{Sp}(2)$.

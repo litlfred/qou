@@ -45,18 +45,18 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 import _path_bridge as _bridge  # noqa: E402, F401
-from q_parameter import Q_MP  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 # q0 comes from the pin table, never a literal. This held
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
 # neither current pin, so nothing could compare it against
 # anything. Owner ruling 2026-08-24, bean `qou/ftuv`.
-Q0 = Q_MP
+Q0 = q_at(85)
 
 PARTS5 = [(5,), (4, 1), (3, 2), (3, 1, 1), (2, 2, 1), (2, 1, 1, 1), (1, 1, 1, 1, 1)]
 # McKay marks of the A₅-factoring node for each conjugation class (from #3685).
@@ -106,7 +106,7 @@ def run():
         rows.append({
             "lambda": list(l), "mark": MARK[l], "content_sum": c,
             "self_conjugate": conj(l) == l,
-            "d_q": float(d_q(l)), "bwS0": float(d_q(l) / D),
+            "d_q": fmt(d_q(l)), "bwS0": fmt(d_q(l) / D),
             # framing residual vs f: q0^{f*c}. Report exponent base and the f-independent c=0 fact.
             "framing_residual_exponent_c": c,
             "framing_trivial_any_f": c == 0,
@@ -117,7 +117,7 @@ def run():
     electron_no_residual = electron["content_sum"] == 0 and len(self_conj) == 1
     # chirality: c(lambda') = -c(lambda) on every pair.
     chirality_ok = all(content_sum(conj(l)) == -content_sum(l) for l in PARTS5)
-    return {"q0": float(Q0), "D2": float(D2), "rows": rows,
+    return {"q0": fmt(Q0), "D2": fmt(D2), "rows": rows,
             "electron_zero_framing_residual_any_f": electron_no_residual,
             "chirality_c_conj_eq_neg_c": chirality_ok,
             "electron_q0_value_bwS0": electron["bwS0"]}
@@ -125,7 +125,7 @@ def run():
 
 def report(res):
     print("# Keystone geometric W_λ — the q₀ residual is θ_λ^f = q₀^{f·c(λ)} (no fit)\n")
-    print(f"q₀ = {res['q0']:.10f}   D² = Σd_q² = {res['D2']:.6f}\n")
+    print(f"q₀ = {mp.nstr(mpf(res['q0']), 11)}   D² = Σd_q² = {mp.nstr(mpf(res['D2']), 7)}\n")
     print("The whole fibre→observable residual is the framing monomial `θ_λ^f = q₀^{f·c(λ)}` "
           "(d_q(λ)=[mark]_q is already a global Laurent polynomial; D and θ^f are global too).\n")
     print("| λ | mark | c(λ) | self-conj | d_q(λ) | bwS0=d_q/D | framing residual q₀^{f·c} |")
@@ -134,11 +134,11 @@ def report(res):
         lam = "(" + ",".join(map(str, r["lambda"])) + ")"
         resid = "1  (any f)" if r["content_sum"] == 0 else f"q₀^({r['content_sum']}·f)"
         print(f"| {lam} | {r['mark']} | {r['content_sum']:+d} | {r['self_conjugate']} | "
-              f"{r['d_q']:.5f} | {r['bwS0']:.5f} | {resid} |")
+              f"{mp.nstr(mpf(r['d_q']), 6)} | {mp.nstr(mpf(r['bwS0']), 6)} | {resid} |")
     print(f"\n- **Electron block (3,1,1) — the unique self-conjugate n=5 block (A₅-split mark-6 node) — "
           f"has c=0, so θ_λ^f = 1 for ANY framing f: {res['electron_zero_framing_residual_any_f']}.** "
           f"Hence bwS0Concrete((3,1,1))(q₀) = d_{{q₀}}((3,1,1))/D = ([5]_q₀+1)/D = "
-          f"{res['electron_q0_value_bwS0']:.6f} EXACTLY — no archimedean continuation, no Habiro "
+          f"{mp.nstr(mpf(res['electron_q0_value_bwS0']), 7)} EXACTLY — no archimedean continuation, no Habiro "
           f"reconstruction. The geometric q₀ value is derived outright for this block.")
     print(f"- **Chirality c(λ')=−c(λ) on every conjugate pair: {res['chirality_c_conj_eq_neg_c']}** "
           f"(the proved twist law θ_{{λ'}}=θ_λ⁻¹). Non-self-conjugate blocks carry the explicit "

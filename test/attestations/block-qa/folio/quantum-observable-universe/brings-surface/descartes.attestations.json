@@ -304,6 +304,23 @@
         "reviewed_at": "2026-12-11T16:27:10.682Z",
         "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
         "evidence": "round 2 (f8b689380): descartes.md:4 item 2 now assumes the Bring QOU exists (hypotheses of rem:brings-is-qou-passage, added to uses[]) plus the lifting hypothesis; proof 'The QOU layer' says so; item 1 provedIn riera-rodriguez-1992 (bean qou-aguv); lean.ref descartes_elementary_steps (descartes.lean:128-134) proves the elementary steps the narrative adds; compiled, standard axioms only"
+      },
+      {
+        "field_hash": {
+          "md": "348a57270d79",
+          "ts": "8b05d66383c4",
+          "lean": "5d73c6052fde",
+          "lean_statement": "01ba6eb19183"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:47:27.317Z",
+        "reviewed_sha": "4ccb14160cb91fb8492453ea1244dac13a01798d",
+        "evidence": "lean.ref descartes_elementary_steps (descartes.lean:199, compiled, axioms propext/Classical.choice/Quot.sound) proves the steps the narrative adds: genus 4, RH degree 1/R=0, trivial centre of S5, non-commutativity, and new conjunct s5_aut_inner (every MulAut of Perm (Fin 5) is MulAut.conj h) = the .md's 'S5 has ... no outer automorphisms'. The classification (genus-4 curve with faithful S5 is Bring's curve) stays provedIn riera-rodriguez-1992 and item 2 stays conditional on its stated hypotheses, as the .ts says. No hidden hypotheses; s5_aut_inner is a genuine theorem (no class field)."
       }
     ],
     "proof-rater-strategy-clarity": [

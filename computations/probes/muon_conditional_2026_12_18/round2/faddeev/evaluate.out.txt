@@ -1,0 +1,51 @@
+V = 2.029883212819307250042405  hbar_q = 0.099081716044258507846  log q0 = 0.10434072031951951232
+a_1..a_4 = ['-0.0355531703464', '-0.00207393493687', '-0.000601370589689', '-0.00042134518937']
+
+== exactness checks (real side) ==
+t = 0.3: exact t*Theta_1/2/V - 1 = -0.0032170543756932801518 ; series F(t) - 1 = -0.0032170543900844678637 ; diff = 1.4391e-11
+t = 0.10434072: exact t*Theta_1/2/V - 1 = -0.00038731346304113740254 ; series F(t) - 1 = -0.00038731346304113740252 ; diff = -2.4788e-23
+q~ factor size class (principal branch): t*exp(-2 pi^2/(3t)) at t = log q0 = 4.2835e-29
+
+== scored (pass-eligible) ==
+F-R rho1 (hbar'=hbar_q), series          delta = -3.492326e-04  ratio = +1653.5632  within+-10% = False  pass-eligible = True
+F-R rho2 (hbar'=log q), exact Pochhammer delta = -3.873135e-04  ratio = +1833.8706  within+-10% = False  pass-eligible = True
+F-S = F-R + q~ factor (size above); F-I = F-R identically (inversion lemma).
+
+== disclosure D-W (corpus Wick, w-matched): 4 sinh^2(t/2) = 4 sin^2(theta/2), t = log q0 ==
+D-W A (exact real side)                  delta = +1.055373e-07  ratio = -0.4997  within+-10% = False  pass-eligible = False
+D-W G (exact real side)                  delta = +3.049058e-08  ratio = -0.1444  within+-10% = False  pass-eligible = False
+D-W H (exact real side)                  delta = -4.455615e-08  ratio = +0.2110  within+-10% = False  pass-eligible = False
+
+== look-elsewhere family LE (30 members) ==
+LE rho1 id         A                     delta = -1.998839e-07  ratio = +0.9464  within+-10% = True  pass-eligible = False
+LE rho1 id         G                     delta = -2.607958e-07  ratio = +1.2348  within+-10% = False  pass-eligible = False
+LE rho1 id         H                     delta = -3.217077e-07  ratio = +1.5232  within+-10% = False  pass-eligible = False
+LE rho1 1-exp(-h)  A                     delta = -1.779389e-05 +1.480e-05i  ratio = +84.2514  within+-10% = False  pass-eligible = False
+LE rho1 1-exp(-h)  G                     delta = -1.784870e-05 +1.479e-05i  ratio = +84.5109  within+-10% = False  pass-eligible = False
+LE rho1 1-exp(-h)  H                     delta = -1.790352e-05 +1.479e-05i  ratio = +84.7705  within+-10% = False  pass-eligible = False
+LE rho1 exp(h)-1   A                     delta = +1.621577e-05 -1.988e-05i  ratio = -76.7792  within+-10% = False  pass-eligible = False
+LE rho1 exp(h)-1   G                     delta = +1.614919e-05 -1.987e-05i  ratio = -76.4640  within+-10% = False  pass-eligible = False
+LE rho1 exp(h)-1   H                     delta = +1.608261e-05 -1.987e-05i  ratio = -76.1487  within+-10% = False  pass-eligible = False
+LE rho1 2sinh(h/2) A                     delta = +8.580060e-08  ratio = -0.4063  within+-10% = False  pass-eligible = False
+LE rho1 2sinh(h/2) G                     delta = +2.478894e-08  ratio = -0.1174  within+-10% = False  pass-eligible = False
+LE rho1 2sinh(h/2) H                     delta = -3.622271e-08  ratio = +0.1715  within+-10% = False  pass-eligible = False
+LE rho1 2tanh(h/2) A                     delta = -7.684587e-07  ratio = +3.6385  within+-10% = False  pass-eligible = False
+LE rho1 2tanh(h/2) G                     delta = -8.291724e-07  ratio = +3.9260  within+-10% = False  pass-eligible = False
+LE rho1 2tanh(h/2) H                     delta = -8.898860e-07  ratio = +4.2135  within+-10% = False  pass-eligible = False
+LE rho2 id         A                     delta = -2.458221e-07  ratio = +1.1639  within+-10% = False  pass-eligible = False
+LE rho2 id         G                     delta = -3.207328e-07  ratio = +1.5186  within+-10% = False  pass-eligible = False
+LE rho2 id         H                     delta = -3.956435e-07  ratio = +1.8733  within+-10% = False  pass-eligible = False
+LE rho2 1-exp(-h)  A                     delta = -2.079540e-05 +1.713e-05i  ratio = +98.4631  within+-10% = False  pass-eligible = False
+LE rho2 1-exp(-h)  G                     delta = -2.086242e-05 +1.713e-05i  ratio = +98.7804  within+-10% = False  pass-eligible = False
+LE rho2 1-exp(-h)  H                     delta = -2.092945e-05 +1.712e-05i  ratio = +99.0978  within+-10% = False  pass-eligible = False
+LE rho2 exp(h)-1   A                     delta = +1.884987e-05 -2.338e-05i  ratio = -89.2513  within+-10% = False  pass-eligible = False
+LE rho2 exp(h)-1   G                     delta = +1.876766e-05 -2.337e-05i  ratio = -88.8620  within+-10% = False  pass-eligible = False
+LE rho2 exp(h)-1   H                     delta = +1.868545e-05 -2.336e-05i  ratio = -88.4728  within+-10% = False  pass-eligible = False
+LE rho2 2sinh(h/2) A                     delta = +1.055373e-07  ratio = -0.4997  within+-10% = False  pass-eligible = False
+LE rho2 2sinh(h/2) G                     delta = +3.049058e-08  ratio = -0.1444  within+-10% = False  pass-eligible = False
+LE rho2 2sinh(h/2) H                     delta = -4.455615e-08  ratio = +0.2110  within+-10% = False  pass-eligible = False
+LE rho2 2tanh(h/2) A                     delta = -9.447316e-07  ratio = +4.4732  within+-10% = False  pass-eligible = False
+LE rho2 2tanh(h/2) G                     delta = -1.019372e-06  ratio = +4.8266  within+-10% = False  pass-eligible = False
+LE rho2 2tanh(h/2) H                     delta = -1.094013e-06  ratio = +5.1800  within+-10% = False  pass-eligible = False
+
+LE members within +-10% (real-valued only): 1 of 30 -> [('rho1', 'id', 'A')]

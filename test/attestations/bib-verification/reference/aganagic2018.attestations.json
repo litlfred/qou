@@ -19,12 +19,11 @@
         },
         "fixes_applied": 3,
         "fix_commit": null,
-        "note": "PDF verified: 'Quantum q-Langlands Correspondence' by Aganagic et al., arXiv:1701.03146. Matches references.ts; q-Langlands is QOU-relevant.",
+        "note": "PDF verified: 'Quantum q-Langlands Correspondence' by Aganagic et al., arXiv:1701.03146. Matches references.ts; q-Langlands is QOU-relevant. | UPDATE 2026-12-22: uploads/aganagic2018.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:1701.03146v2); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/aganagic2018.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/1701.03146"
         },
-        "local_pdf": "uploads/aganagic2018.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "FILE ABSENT from uploads/ and git; identity cannot be confirmed from front matter. CORPUS-SIDE AUDIT: five sites \u2014 q-gl-conjecture.ts:11 (a cites[] entry alongside frenkel2007) and QOU/QGeometricLanglands.lean:37, :142, :205, :418. All four Lean Refs are bare pointers with NO locator (no theorem or section number), so none makes a checkable claim about the source; they establish provenance for the q-Langlands framing rather than importing a result. Legitimate but weakly load-bearing. No key-spelling variants found.",

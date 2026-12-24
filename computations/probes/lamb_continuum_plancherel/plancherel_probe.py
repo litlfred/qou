@@ -51,4 +51,7 @@ out = {"H_A_best_spread": mp.nstr(best[0], 6), "H_A_best_b": mp.nstr(best[1], 4)
        "H_C_holds_q0_outside_modular_double": bool(H_C_holds)}
 for k_, v in out.items():
     print(f"{k_}: {v}")
+from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+             "q0AnchorReason": "evaluates at q0 = Q_50_DIGIT_STR (proton pin)"})
 atomic_write_json(Path(__file__).with_name("plancherel.witness.json"), out)

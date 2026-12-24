@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-28T17:34:31.059097+00:00",
-  "commitSha": "531d3c506973fc4896b8e895e33a249b3f7d0e3e",
+  "computedAt": "2026-12-23T09:55:24.306384+00:00",
+  "commitSha": "445fd97fc04441e38729e81a1dcc4050a15c63e4",
   "assertions": [
     {
       "name": "w2_tangent_vanishes_all_genera_0_to_10",
@@ -102,26 +102,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 63,
   "computation": "bring_lifting_obstruction_routes_z2_vs_z_probe",
   "scriptFile": "bring_lifting_obstruction_routes_z2_vs_z_probe.py",
-  "scriptHash": "4775e030c9fd",
-  "scriptCommitSha": "b8befc130086bf55f59adbd35563ec4b57e6ab3b",
+  "scriptHash": "d3cfd1f45dda",
+  "scriptCommitSha": "445fd97fc04441e38729e81a1dcc4050a15c63e4",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "6070471590dee0c7"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

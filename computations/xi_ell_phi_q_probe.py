@@ -3,7 +3,7 @@
 ξ_ℓ probe — compact q-dilog Φ_q tower vs symmetric (Rogers) Li_2^q tower.
 
 Tests the Phase-4 obstruction's indicated resolution
-(`folio/quantum-observable-universe/mass-theory/lepton-mass-tower-canonical.md`
+(`folio/quantum-observable-universe/mass-archimedean-realisation/lepton-mass-tower-canonical.md`
 §"Two-constraint obstruction"): the symmetric Li_2^q tower gives
 O(1) lepton mass ratios because Li_2^q(z) = Σ z^n/(n[n]_q) → Li_2(z)
 as q→1 — NO 1/ℏ enhancement. The compact quantum dilogarithm
@@ -34,6 +34,13 @@ Audit-only; no production wiring.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import _path_bridge  # noqa: F401, E402
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -259,7 +266,7 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(witness, indent=2))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nWitness: {out}")
     return 0
 

@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import QOU.Core.QuaternionPoincareExtension
 import QOU.Transcendental.MassTheory.HyperbolicVolumeInversion
+import QOU.Transcendental.MassTheory.HyperbolicVolumeInversion.HypVolumeLinearImage
 
 /-!
 # `HyperbolicMobiusAction`, step 1 of 8: `hypVolume_linear_image_scale`

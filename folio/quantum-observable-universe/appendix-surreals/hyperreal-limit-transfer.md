@@ -1,4 +1,4 @@
-## Limit transfer, at the hyperreals, without the surreal apparatus
+**Limit transfer, at the hyperreals, without the surreal apparatus**
 
 The appendix carries a conjecture class packaging "limits become surreal equalities": an $\omega$-evaluation sending each real sequence to a surreal number, compatible with the algebra and the order, and computing limits through the standard part. It is stated over the appendix's axiomatic surreal field and is **not established**: no model of it is exhibited.
 
@@ -12,7 +12,7 @@ $$
 
 *where ${}^{*}\!a$ is the germ of the sequence at the hyperfilter. Eventual domination transfers to the hyperreal order, and the limit-comparison inequality follows from monotonicity of the standard part.*
 
-## The bridge is a definitional unfolding
+**The bridge is a definitional unfolding**
 
 The corpus's notion of two surreals being infinitesimally close, applied to a hyperreal and an embedded real, unfolds to
 
@@ -22,7 +22,7 @@ $$
 
 which is *literally* the defining condition for $r$ to be the standard part of $x$. The two agree by definition. So the conjecture's analytic content is the standard part of the hyperreals, and the surreal carrier plays no role in it.
 
-## ⚠ What this does not do
+**⚠ What this does not do**
 
 Hyperfilter convergence is strictly weaker than convergence along $\mathrm{atTop}$ (ordinary convergence as $n \to \infty$). The arrow
 
@@ -36,7 +36,7 @@ is available; **the converse is false**. Everything here therefore *pushes* real
 
 **So surreal and standard-part machinery does not replace this corpus's $\varepsilon$–$\delta$ arguments.** That was the hoped-for payoff.
 
-## A defect in the surrounding axioms
+**A defect in the surrounding axioms**
 
 Attempting to instantiate the class exposed something about the surreal-field axioms themselves. The two-valued function
 

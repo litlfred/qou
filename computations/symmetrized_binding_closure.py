@@ -20,6 +20,32 @@ refinement; the ORDER-OF-MAGNITUDE verdict here (shift vs gap) is convention-rob
 Output: symmetrized-binding-closure.witness.json
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import json
 import sys
@@ -82,23 +108,24 @@ def main() -> int:
         shift = b_log_sym - b_log_naive                       # = scale·log(S_free/S_atom)
         gap_naive = AME_4HE - b_log_naive
         gap_sym = AME_4HE - b_log_sym
+        shift_over_gap = abs(shift) / gap_naive
         rows.append({
-            "scale": sname, "scale_MeV": float(scale),
-            "B_log_naive_MeV": float(b_log_naive),
-            "B_log_sym_MeV": float(b_log_sym),
-            "symmetrization_shift_MeV": float(shift),
-            "gap_to_AME_naive_MeV": float(gap_naive),
-            "gap_to_AME_sym_MeV": float(gap_sym),
-            "shift_over_gap": float(abs(shift) / gap_naive),
+            "scale": sname, "scale_MeV": mp.nstr(scale, 30),
+            "B_log_naive_MeV": mp.nstr(b_log_naive, 30),
+            "B_log_sym_MeV": mp.nstr(b_log_sym, 30),
+            "symmetrization_shift_MeV": mp.nstr(shift, 30),
+            "gap_to_AME_naive_MeV": mp.nstr(gap_naive, 30),
+            "gap_to_AME_sym_MeV": mp.nstr(gap_sym, 30),
+            "shift_over_gap": mp.nstr(shift_over_gap, 30),
         })
-        print(f"\n  scale = {sname} ({float(scale):.4f} MeV):")
-        print(f"    B_log naive          = {float(b_log_naive):8.4f} MeV")
-        print(f"    B_log symmetrized    = {float(b_log_sym):8.4f} MeV "
-              f"(shift {float(shift):+.4f})")
-        print(f"    AME ⁴He              = {float(AME_4HE):8.4f} MeV")
-        print(f"    gap naive→AME        = {float(gap_naive):8.4f} MeV")
-        print(f"    symmetrization shift = {float(shift):+8.4f} MeV  "
-              f"({100*abs(float(shift))/float(gap_naive):.1f}% of the gap)")
+        print(f"\n  scale = {sname} ({mp.nstr(scale, 6)} MeV):")
+        print(f"    B_log naive          = {mp.nstr(b_log_naive, 6):>8} MeV")
+        print(f"    B_log symmetrized    = {mp.nstr(b_log_sym, 6):>8} MeV "
+              f"(shift {mp.nstr(shift, 6)})")
+        print(f"    AME ⁴He              = {mp.nstr(AME_4HE, 6):>8} MeV")
+        print(f"    gap naive→AME        = {mp.nstr(gap_naive, 6):>8} MeV")
+        print(f"    symmetrization shift = {mp.nstr(shift, 6):>8} MeV  "
+              f"({mp.nstr(100 * shift_over_gap, 4)}% of the gap)")
 
     verdict = (
         "Symmetrization does NOT close the ⁴He gate: the shift "
@@ -113,7 +140,7 @@ def main() -> int:
     )
     print(f"\n  VERDICT: {verdict}")
 
-    w = WitnessBuilder("symmetrized-binding-closure", engine="python", start_time=t0)
+    w = WitnessBuilder("symmetrized-binding-closure", engine="mpmath", start_time=t0)
     w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_description(
         "Task 2 — wires the block-swap symmetrization shift ΔB=scale·log(S_free/"
@@ -124,11 +151,11 @@ def main() -> int:
         "dominant gate, not the symmetrization. Sign-only convention (self-"
         "consistent); averaged is the slow refinement, verdict convention-robust."
     )
-    w.add_data("S_atom", float(S_atom))
-    w.add_data("S_free", float(S_free))
+    w.add_data("S_atom", mp.nstr(S_atom, 50))
+    w.add_data("S_free", mp.nstr(S_free, 50))
     w.add_data("rows", rows)
     w.add_data("verdict", verdict)
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"\n Witness: {out}")
     return 0
 

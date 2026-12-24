@@ -1,0 +1,115 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1962",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Two proofs replace Lean that assumed its conclusion; the two old braid-move files are retired",
+  "decides": "Merge two proofs for blocks whose Lean assumed its conclusion?",
+  "statement": "Merge the proofs for `rem:reidemeister-action-table` (trace column) and `prop:q-beta-cos-resummation`, whose Lean assumed its conclusion, with the corrected assumption in `prop:isovector-chiral-residue`, and retire the two old Lean files for the braid-move table to the Recycle Bin.",
+  "topics": [
+    "lean",
+    "merge",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Merge, retire old files",
+      "chosen": true
+    },
+    {
+      "label": "Merge, keep old files",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L17",
+      "url": "https://github.com/litlfred/qou/blob/d6077332a/docs/coordination/owner-rulings.md#L17",
+      "quote": "Merge, retire old files"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVEVER9s8LCRciiHfBRmvGB"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mybv"
+    },
+    {
+      "kind": "file",
+      "ref": "`lean/QOU/MassTheory/Backing/BraidMoveTraces.lean`, `nuclear-interactions/q-beta-cos-resummation.*`; `fsh-guts/retired-blocks/assumed-lean-2026-12-22/`; bean qou-mybv"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-22",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 17"
+    }
+  ],
+  "summary": "Two proofs replace Lean that assumed its conclusion; the two old braid-move files are retired",
+  "createdAt": "2026-12-22",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L17",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

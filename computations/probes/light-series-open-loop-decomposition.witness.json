@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12 + mpmath 1.4.1",
-  "computedAt": "2026-11-24T13:49:44.895368+00:00",
-  "commitSha": "acb646cc6fe482bb452007b31eba2d1d358cefe0",
+  "computedAt": "2026-12-15T23:20:42.187769+00:00",
+  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
   "assertions": [
     {
       "name": "deuteron_calibrates_to_AME",
@@ -15,12 +15,12 @@
   "durationMs": 4,
   "computation": "light-series-open-loop-decomposition",
   "scriptFile": "light_series_open_loop_decomposition.py",
-  "scriptHash": "20901b6346bb",
-  "scriptCommitSha": "884e4ab20d628ae6f6261536cbbfb7bd043e5083",
+  "scriptHash": "50465b763d77",
+  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -30,8 +30,9 @@
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "56872bc54313b172"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -43,10 +44,10 @@
   "tier": "exploratory (1-calibration-point structural prediction)",
   "result": {
     "constants": {
-      "q0": "1.10997858275",
-      "g": "0.522428669",
-      "5g": "2.612143345",
-      "E0_MeV": "4.1859814",
+      "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+      "g": "0.522428669015885211858433106127756273460575692997766777699276",
+      "5g": "2.61214334507942605929216553063878136730287846498883388849638",
+      "E0_MeV": "4.18598136329447589694506215875900841014348689087960498278367",
       "E_unit_MeV_2H_calibrated": "0.85162486"
     },
     "rows": [
@@ -61,7 +62,7 @@
         "loop_det": "1.0",
         "B_loop_MeV": "0.0",
         "B_pred_openloop_MeV": "2.224566",
-        "err_openloop_pct": "0.0",
+        "err_openloop_pct": "7.809e-85",
         "B_fulldet_MeV": "1.334218",
         "fulldet_over_AME": "0.59977",
         "B_AME_MeV": "2.224566"

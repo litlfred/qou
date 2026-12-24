@@ -70,30 +70,29 @@ theorem unitriangular_span_eq_top : Submodule.span R (Set.range Z) = ⊤ := by
     Submodule.smul_mem _ _ (unitriangular_single_mem_span Z rk hdiag htri B)
 
 theorem unitriangular_linearIndependent : LinearIndependent R Z := by
-  classical
   rw [Fintype.linearIndependent_iff]
-  intro c hc
-  by_contra hne
-  push_neg at hne
-  -- a nonzero coefficient of maximal rank
-  set S := univ.filter fun A => c A ≠ 0 with hS
-  have hSne : S.Nonempty := by obtain ⟨A, hA⟩ := hne; exact ⟨A, by simp [hS, hA]⟩
-  obtain ⟨A, hAS, hmax⟩ := S.exists_max_image rk hSne
-  have hcA : c A ≠ 0 := by simpa [hS] using hAS
+  intro c hc A₀
+  set M : ℕ := ∑ B : ι, rk B
+  have hleM : ∀ X : ι, rk X ≤ M := fun X =>
+    Finset.single_le_sum (fun _ _ => Nat.zero_le _) (mem_univ X)
+  suffices H : ∀ n : ℕ, ∀ A : ι, M - rk A = n → c A = 0 from H (M - rk A₀) A₀ rfl
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro A hn
   have hev := congrFun hc A
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hev
   rw [← Finset.add_sum_erase _ _ (mem_univ A)] at hev
   have hzero : ∑ A' ∈ univ.erase A, c A' * Z A' A = 0 := by
     refine Finset.sum_eq_zero fun A' hA' => ?_
-    by_cases hc' : c A' = 0
-    · rw [hc', zero_mul]
-    · by_contra hz
-      have hz' : Z A' A ≠ 0 := right_ne_zero_of_mul hz
-      have hlt := htri A' A (Finset.ne_of_mem_erase hA').symm hz'
-      have := hmax A' (by simp [hS, hc'])
-      omega
+    rcases eq_or_ne (Z A' A) 0 with hz | hz
+    · rw [hz, mul_zero]
+    · have hlt := htri A' A (Finset.ne_of_mem_erase hA').symm hz
+      have hCA := hleM A'
+      have hc' : c A' = 0 := ih (M - rk A') (by omega) A' rfl
+      rw [hc', zero_mul]
   rw [hzero, add_zero] at hev
-  exact hcA ((hdiag A).mul_left_eq_zero.1 hev)
+  exact (hdiag A).mul_left_eq_zero.1 hev
 
 end Coeff
 

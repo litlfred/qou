@@ -183,25 +183,31 @@ theorem sigma_split_s_between (q h w ws : R) :
 /-! ### The isospin values, as in the probe (order `u < d < s`) -/
 
 /-- Isospin weight `I₃ = (1/2, −1/2, 0)`, order `u < d < s`, `h = q − q⁻¹`:
-`D_N = −3q²`. Over a field with `2 ≠ 0` (the weights use `1/2`). -/
-theorem isospin_nucleon_split {K : Type*} [Field K] (q : K) (h2 : (2 : K) ≠ 0) :
-    splitN q 0 (q - q⁻¹) (1 / 2) (-1 / 2) = -3 * q ^ 2 := by
+`D_N = −3q²`. Over any commutative ring in which `2` is invertible (the weights use `⅟2`);
+`q⁻¹` is read as `Ring.inverse q`. The field forms are `isospin_nucleon_split` etc. below. -/
+theorem isospin_nucleon_splitR (q : R) [Invertible (2 : R)] :
+    splitN q 0 (q - Ring.inverse q) (⅟2) (-⅟2) = -3 * q ^ 2 := by
+  have i2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
   simp only [splitN, murphyTrace_eq]
-  field_simp
-  ring
+  linear_combination (-3 * q ^ 2) * i2
 
-theorem isospin_xi_split {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    splitXi q 0 (q - q⁻¹) 0 (q - q⁻¹) (1 / 2) (-1 / 2) 0 = -(q ^ 6 + 2) / q ^ 2 := by
-  simp only [splitXi, murphyTrace_eq]
-  field_simp
-  ring
+theorem isospin_xi_splitR (q : R) (hq : IsUnit q) [Invertible (2 : R)] :
+    splitXi q 0 (q - Ring.inverse q) 0 (q - Ring.inverse q) (⅟2) (-⅟2) 0 =
+      -(q ^ 6 + 2) * Ring.inverse (q ^ 2) := by
+  have i2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
+  have e := Ring.mul_inverse_cancel q hq
+  simp only [splitXi, murphyTrace_eq, ← Ring.inverse_pow]
+  linear_combination (-Ring.inverse q ^ 2 * q ^ 2 - 2 * Ring.inverse q ^ 2 + 2 * Ring.inverse q * q ^ 3 + 4 * Ring.inverse q * q - q ^ 4 - 2 * q ^ 2 - 3) * i2 +
+    (Ring.inverse q * q ^ 5 - Ring.inverse q * q + q ^ 4 + 2 * q ^ 2 + 3) * e
 
-theorem isospin_sigma_split {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    splitSigma q 0 (q - q⁻¹) 0 (q - q⁻¹) (1 / 2) (-1 / 2) 0 =
-      -(q ^ 6 + 3 * q ^ 4 + 2) / q ^ 2 := by
-  simp only [splitSigma, murphyTrace_eq]
-  field_simp
-  ring
+theorem isospin_sigma_splitR (q : R) (hq : IsUnit q) [Invertible (2 : R)] :
+    splitSigma q 0 (q - Ring.inverse q) 0 (q - Ring.inverse q) (⅟2) (-⅟2) 0 =
+      -(q ^ 6 + 3 * q ^ 4 + 2) * Ring.inverse (q ^ 2) := by
+  have i2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
+  have e := Ring.mul_inverse_cancel q hq
+  simp only [splitSigma, murphyTrace_eq, ← Ring.inverse_pow]
+  linear_combination (-Ring.inverse q ^ 2 * q ^ 2 - 2 * Ring.inverse q ^ 2 + 2 * Ring.inverse q * q ^ 3 + 4 * Ring.inverse q * q - q ^ 4 - 5 * q ^ 2 - 3) * i2 +
+    (Ring.inverse q * q ^ 5 + 3 * Ring.inverse q * q ^ 3 - Ring.inverse q * q + q ^ 4 + 5 * q ^ 2 + 3) * e
 
 /-! ### Bridge: the block is the repo's Jimbo braiding on three strands
 
@@ -215,28 +221,56 @@ section Bridge
 
 open StrangeStrandOctet
 
-variable {K : Type*} [Field K] {n : ℕ}
+variable {K : Type*} [Field K]
+
+/-! ### The isospin values over a field (corollaries of the ring forms) -/
+
+/-- Isospin weight `I₃ = (1/2, −1/2, 0)`, order `u < d < s`, `h = q − q⁻¹`:
+`D_N = −3q²`. Over a field with `2 ≠ 0` (the weights use `1/2`). -/
+theorem isospin_nucleon_split (q : K) (h2 : (2 : K) ≠ 0) :
+    splitN q 0 (q - q⁻¹) (1 / 2) (-1 / 2) = -3 * q ^ 2 := by
+  letI := invertibleOfNonzero h2
+  simpa only [Ring.inverse_eq_inv', invOf_eq_inv, one_div, neg_div] using isospin_nucleon_splitR q
+
+theorem isospin_xi_split (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
+    splitXi q 0 (q - q⁻¹) 0 (q - q⁻¹) (1 / 2) (-1 / 2) 0 = -(q ^ 6 + 2) / q ^ 2 := by
+  letI := invertibleOfNonzero h2
+  simpa only [Ring.inverse_eq_inv', invOf_eq_inv, one_div, neg_div, div_eq_mul_inv, one_mul, neg_one_mul] using
+    isospin_xi_splitR q hq.isUnit
+
+theorem isospin_sigma_split (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
+    splitSigma q 0 (q - q⁻¹) 0 (q - q⁻¹) (1 / 2) (-1 / 2) 0 =
+      -(q ^ 6 + 3 * q ^ 4 + 2) / q ^ 2 := by
+  letI := invertibleOfNonzero h2
+  simpa only [Ring.inverse_eq_inv', invOf_eq_inv, one_div, neg_div, div_eq_mul_inv, one_mul, neg_one_mul] using
+    isospin_sigma_splitR q hq.isUnit
+
+end Bridge
+
+section WeightSpace
+open StrangeStrandOctet
+variable {n : ℕ}
 
 /-- Words on three strands. -/
 abbrev Word (n : ℕ) := Fin n × Fin n × Fin n
 
 /-- `σ₁ = Ř ⊗ 1` on `(Cⁿ)^{⊗3}`. -/
-def sigma1 (n : ℕ) (q : K) : Matrix (Word n) (Word n) K :=
+noncomputable def sigma1 (n : ℕ) (q : R) : Matrix (Word n) (Word n) R :=
   fun x y => jimbo n q (x.1, x.2.1) (y.1, y.2.1) * if x.2.2 = y.2.2 then 1 else 0
 
 /-- `σ₂ = 1 ⊗ Ř` on `(Cⁿ)^{⊗3}`. -/
-def sigma2 (n : ℕ) (q : K) : Matrix (Word n) (Word n) K :=
+noncomputable def sigma2 (n : ℕ) (q : R) : Matrix (Word n) (Word n) R :=
   fun x y => (if x.1 = y.1 then 1 else 0) * jimbo n q (x.2.1, x.2.2) (y.2.1, y.2.2)
 
 /-- The Murphy elements `L₂ = σ₁²`, `L₃ = σ₂σ₁²σ₂` on three strands. -/
-def murphyL2 (n : ℕ) (q : K) : Matrix (Word n) (Word n) K := sigma1 n q * sigma1 n q
+noncomputable def murphyL2 (n : ℕ) (q : R) : Matrix (Word n) (Word n) R := sigma1 n q * sigma1 n q
 
-def murphyL3 (n : ℕ) (q : K) : Matrix (Word n) (Word n) K :=
+noncomputable def murphyL3 (n : ℕ) (q : R) : Matrix (Word n) (Word n) R :=
   sigma2 n q * sigma1 n q * sigma1 n q * sigma2 n q
 
 /-- The weighted Murphy operator's trace over a set of words: word `x` contributes
 `w(x₁) + w(x₂)·L₂(x,x) + w(x₃)·L₃(x,x)`. -/
-def weightedMurphyDiag (q : K) (w : Fin n → K) (x : Word n) : K :=
+noncomputable def weightedMurphyDiag (q : R) (w : Fin n → R) (x : Word n) : R :=
   w x.1 + w x.2.1 * murphyL2 n q x x + w x.2.2 * murphyL3 n q x x
 
 /-- The three words of the weight space of `{a, a, b}`: `aab, aba, baa`. -/
@@ -244,21 +278,21 @@ def wordEmb (a b : Fin n) : Fin 3 → Word n := ![(a, a, b), (a, b, a), (b, a, a
 
 /-- Trace of the weighted Murphy operator over the weight space of `{a, a, b}`, computed on
 the full space `(Cⁿ)^{⊗3}`. -/
-def weightSpaceTrace (q : K) (w : Fin n → K) (a b : Fin n) : K :=
+noncomputable def weightSpaceTrace (q : R) (w : Fin n → R) (a b : Fin n) : R :=
   ∑ i : Fin 3, weightedMurphyDiag q w (wordEmb a b i)
 
 /-- The Jimbo coefficient of the pair `(x, y)` for the order on `Fin n`. -/
-def jc (q : K) (x y : Fin n) : K := if y < x then q - q⁻¹ else 0
+noncomputable def jc (q : R) (x y : Fin n) : R := if y < x then q - Ring.inverse q else 0
 
-theorem jc_eq_jimboCoeff (q : K) (x y : Fin n) :
-    jc q x y = jimboCoeff (fun i : Fin n => i.val) (q - q⁻¹) x y := by
+theorem jc_eq_jimboCoeff (q : R) (x y : Fin n) :
+    jc q x y = jimboCoeff (fun i : Fin n => i.val) (q - Ring.inverse q) x y := by
   simp only [jc, jimboCoeff, Fin.lt_iff_val_lt_val]
 
 /-- A matrix maps the span of `S` into itself. -/
-def Closed (S : Set (Word n)) (A : Matrix (Word n) (Word n) K) : Prop :=
+def Closed (S : Set (Word n)) (A : Matrix (Word n) (Word n) R) : Prop :=
   ∀ x y, y ∈ S → A x y ≠ 0 → x ∈ S
 
-theorem closed_mul {S : Set (Word n)} {A B : Matrix (Word n) (Word n) K}
+theorem closed_mul {S : Set (Word n)} {A B : Matrix (Word n) (Word n) R}
     (hA : Closed S A) (hB : Closed S B) : Closed S (A * B) := by
   intro x y hy h
   rw [Matrix.mul_apply] at h
@@ -266,7 +300,7 @@ theorem closed_mul {S : Set (Word n)} {A B : Matrix (Word n) (Word n) K}
   exact hA x z (hB z y hy (right_ne_zero_of_mul hz)) (left_ne_zero_of_mul hz)
 
 theorem submatrix_mul_of_closed {e : Fin 3 → Word n} (he : Function.Injective e)
-    (A B : Matrix (Word n) (Word n) K) (hB : Closed (Set.range e) B) :
+    (A B : Matrix (Word n) (Word n) R) (hB : Closed (Set.range e) B) :
     (A * B).submatrix e e = A.submatrix e e * B.submatrix e e := by
   ext i j
   simp only [Matrix.submatrix_apply, Matrix.mul_apply]
@@ -280,7 +314,7 @@ theorem wordEmb_injective {a b : Fin n} (hab : a ≠ b) : Function.Injective (wo
   intro i j h
   fin_cases i <;> fin_cases j <;> simp_all [wordEmb, Prod.ext_iff, eq_comm]
 
-theorem sigma1_closed (q : K) (a b : Fin n) : Closed (Set.range (wordEmb a b)) (sigma1 n q) := by
+theorem sigma1_closed (q : R) (a b : Fin n) : Closed (Set.range (wordEmb a b)) (sigma1 n q) := by
   rintro x y ⟨j, rfl⟩ h
   unfold sigma1 at h
   have h3 : x.2.2 = (wordEmb a b j).2.2 := by
@@ -292,7 +326,7 @@ theorem sigma1_closed (q : K) (a b : Fin n) : Closed (Set.range (wordEmb a b)) (
     first
     | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩
 
-theorem sigma2_closed (q : K) (a b : Fin n) : Closed (Set.range (wordEmb a b)) (sigma2 n q) := by
+theorem sigma2_closed (q : R) (a b : Fin n) : Closed (Set.range (wordEmb a b)) (sigma2 n q) := by
   rintro x y ⟨j, rfl⟩ h
   unfold sigma2 at h
   have h1 : x.1 = (wordEmb a b j).1 := by
@@ -305,7 +339,7 @@ theorem sigma2_closed (q : K) (a b : Fin n) : Closed (Set.range (wordEmb a b)) (
     | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩
 
 /-- **`σ₁` on the weight block is `blockS1`** with the Jimbo coefficients. -/
-theorem sigma1_block (q : K) {a b : Fin n} (hab : a ≠ b) :
+theorem sigma1_block (q : R) {a b : Fin n} (hab : a ≠ b) :
     (sigma1 n q).submatrix (wordEmb a b) (wordEmb a b) = blockS1 q (jc q a b) (jc q b a) := by
   have hba : b ≠ a := Ne.symm hab
   ext i j
@@ -313,7 +347,7 @@ theorem sigma1_block (q : K) {a b : Fin n} (hab : a ≠ b) :
     simp [sigma1, wordEmb, jimbo, blockS1, jc, hab, hba]
 
 /-- **`σ₂` on the weight block is `blockS2`** with the Jimbo coefficients. -/
-theorem sigma2_block (q : K) {a b : Fin n} (hab : a ≠ b) :
+theorem sigma2_block (q : R) {a b : Fin n} (hab : a ≠ b) :
     (sigma2 n q).submatrix (wordEmb a b) (wordEmb a b) = blockS2 q (jc q a b) (jc q b a) := by
   have hba : b ≠ a := Ne.symm hab
   ext i j
@@ -323,7 +357,7 @@ theorem sigma2_block (q : K) {a b : Fin n} (hab : a ≠ b) :
 /-- **Bridge.** The weighted Murphy trace over the weight space of `{a, a, b}`, computed with
 the repo's Jimbo braiding on the full three-strand space, is `murphyTrace` with the Jimbo
 coefficients. -/
-theorem weightSpaceTrace_eq (q : K) (w : Fin n → K) {a b : Fin n} (hab : a ≠ b) :
+theorem weightSpaceTrace_eq (q : R) (w : Fin n → R) {a b : Fin n} (hab : a ≠ b) :
     weightSpaceTrace q w a b = murphyTrace q (jc q a b) (jc q b a) (w a) (w b) := by
   have he := wordEmb_injective hab
   have c1 := sigma1_closed q a b
@@ -352,7 +386,7 @@ theorem weightSpaceTrace_eq (q : K) (w : Fin n → K) {a b : Fin n} (hab : a ≠
 flavours `u d s : Fin n` and any weight `w`, with `T a b` the weighted Murphy trace over the
 weight space of `{a, a, b}`:
 `D_Σ = T(d,s) − T(u,s)` equals `D_N + D_Ξ = (T(d,u) − T(u,d)) + (T(s,d) − T(s,u))`. -/
-theorem coleman_glashow_weightSpace (q : K) (w : Fin n → K) {u d s : Fin n}
+theorem coleman_glashow_weightSpace (q : R) (w : Fin n → R) {u d s : Fin n}
     (hud : u ≠ d) (hus : u ≠ s) (hds : d ≠ s) :
     weightSpaceTrace q w d s - weightSpaceTrace q w u s =
       (weightSpaceTrace q w d u - weightSpaceTrace q w u d) +
@@ -360,10 +394,10 @@ theorem coleman_glashow_weightSpace (q : K) (w : Fin n → K) {u d s : Fin n}
   rw [weightSpaceTrace_eq q w hds, weightSpaceTrace_eq q w hus, weightSpaceTrace_eq q w hud.symm,
     weightSpaceTrace_eq q w hud, weightSpaceTrace_eq q w hds.symm,
     weightSpaceTrace_eq q w hus.symm]
-  have := coleman_glashow_jimbo (fun i : Fin n => i.val) q (q - q⁻¹) u d s w
+  have := coleman_glashow_jimbo (fun i : Fin n => i.val) q (q - Ring.inverse q) u d s w
   simp only [jc_eq_jimboCoeff]
   simpa [splitSigma, splitN, splitXi] using this
 
-end Bridge
+end WeightSpace
 
 end QOU.BraidsAndKnots.IsospinMurphyOctetThreeStrand

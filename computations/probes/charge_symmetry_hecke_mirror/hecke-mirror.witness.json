@@ -1,0 +1,68 @@
+{
+ "prereg": "PREREGISTRATION.md",
+ "primes": [
+  1048573,
+  1048571
+ ],
+ "points_per_prime": 60,
+ "rows": [
+  {
+   "A": 2,
+   "dim": 4,
+   "words": 40,
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "C": true,
+   "N_fails_as_predicted": true
+  },
+  {
+   "A": 3,
+   "dim": 8,
+   "words": 40,
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "C": true,
+   "N_fails_as_predicted": true
+  },
+  {
+   "A": 4,
+   "dim": 16,
+   "words": 40,
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "C": true,
+   "N_fails_as_predicted": true
+  },
+  {
+   "A": 5,
+   "dim": 32,
+   "words": 40,
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "C": true,
+   "N_fails_as_predicted": true
+  },
+  {
+   "A": 6,
+   "dim": 64,
+   "words": 40,
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "C": true,
+   "N_fails_as_predicted": true
+  }
+ ],
+ "all_expectations_met": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: exact finite-field Hecke algebra mirror-trace verification",
+ "engine": "python",
+ "computedAt": "2026-12-23T08:48:38.198016+00:00",
+ "scriptFile": "hecke_mirror_probe.py",
+ "scriptHash": "eb4fdfc29399",
+ "commitSha": "ec3132db3eed6f56281a3f7f951e50cbec8b7f46"
+}

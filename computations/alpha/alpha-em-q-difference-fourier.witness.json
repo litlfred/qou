@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T12:05:37.335339+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T21:10:52.113060+00:00",
+  "commitSha": "64f8b561769ca1d1a9cf5567c2405408d81c6667",
   "assertions": [
     {
       "name": "alpha_em_habiro_is_bar_involution_fixed_point",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 476,
+  "durationMs": 1080,
   "computation": "alpha-em-q-difference-fourier",
   "scriptFile": "alpha_em_q_difference_fourier.py",
-  "scriptHash": "7346b40be9e2",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "0593bb4c20f4",
+  "scriptCommitSha": "64f8b561769ca1d1a9cf5567c2405408d81c6667",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -108,8 +105,8 @@
       "c_8": "-alpha/512 - 5/16384"
     },
     "q0_truncation": {
-      "exact": "2.010255512038413512",
-      "truncated_k8": "2.0102555120296129096",
+      "exact": "2.0102555120388487698",
+      "truncated_k8": "2.0102555120300481673",
       "relative_error": "4.3778527e-12"
     },
     "interpretation": {
@@ -118,5 +115,8 @@
       "open": "α_EM next-order derived form (alpha-em ledger) — modular target sharpened (H(ζ_4)=0 node), not closed",
       "no_fitted_form_proposed": true
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through q_parameter"
 }

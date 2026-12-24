@@ -213,15 +213,14 @@ theorem partialFraction_unique [Infinite K] {ι : Type*} [DecidableEq ι] (s : F
     (p : ι → K) (hp : Set.InjOn p s) (c : ι → K)
     (h : ∀ t : K, (∀ j ∈ s, t ≠ p j) → ∑ j ∈ s, c j / (t - p j) = 0) :
     ∀ j ∈ s, c j = 0 := by
-  classical
   set g : K[X] := ∑ j ∈ s, C (c j) * ∏ k ∈ s.erase j, (X - C (p k)) with hg
   have hg0 : g = 0 := by
     apply Polynomial.eq_zero_of_infinite_isRoot
-    have hsub : ((s.image p : Finset K) : Set K)ᶜ ⊆ {t | g.IsRoot t} := by
+    have hsub : (p '' (s : Set ι))ᶜ ⊆ {t | g.IsRoot t} := by
       intro t ht
       have ht' : ∀ j ∈ s, t ≠ p j := by
         intro j hj e
-        exact ht (Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨j, hj, e.symm⟩))
+        exact ht ⟨j, hj, e.symm⟩
       simp only [Set.mem_setOf_eq, IsRoot.def, hg, eval_finset_sum, eval_mul, eval_C,
         eval_prod, eval_sub, eval_X]
       have hne : ∀ j ∈ s, t - p j ≠ 0 := fun j hj => sub_ne_zero.mpr (ht' j hj)
@@ -231,7 +230,7 @@ theorem partialFraction_unique [Infinite K] {ι : Type*} [DecidableEq ι] (s : F
       rw [show ∏ k ∈ s, (t - p k) = (t - p j) * ∏ k ∈ s.erase j, (t - p k) from
         (Finset.mul_prod_erase s (fun k => t - p k) hj).symm]
       field_simp [hne j hj]
-    exact ((s.image p).finite_toSet.infinite_compl).mono hsub
+    exact ((s.finite_toSet.image p).infinite_compl).mono hsub
   intro j hj
   have hev := congrArg (Polynomial.eval (p j)) hg0
   simp only [hg, eval_finset_sum, eval_mul, eval_C, eval_prod, eval_sub, eval_X,
@@ -305,7 +304,6 @@ all `m ≠ j`. -/
 theorem arnoldCoeff_injective [Infinite K] {M N : Fin n → Fin n → A}
     (h : ∀ z : Fin n → K, Function.Injective z → ∀ m, arnoldCoeff M z m = arnoldCoeff N z m) :
     ∀ m j, m ≠ j → M m j = N m j := by
-  classical
   intro m j hmj
   -- a base configuration with distinct coordinates
   let z0 : Fin n → K := fun i => Infinite.natEmbedding K (i : ℕ)
@@ -359,7 +357,6 @@ theorem arnoldForm_congr_offDiag {M N : Fin n → Fin n → A} (h : ∀ i j, i �
 /-- Coefficients of `dz_m` are read off the form by `u = e_m`. -/
 theorem arnoldForm_single (M : Fin n → Fin n → A) (z : Fin n → K) (m : Fin n) :
     arnoldForm M z (Pi.single m 1) = arnoldCoeff M z m := by
-  classical
   unfold arnoldForm
   rw [Finset.sum_eq_single m]
   · simp
@@ -422,11 +419,12 @@ residue `X ∈ End(V ⊗ V)` commutes with the symmetry. For `V = K^N` (the fund
 we prove Schur–Weyl at `n = 2` directly: if `X` commutes with every coproduct
 `E_{ab} ⊗ 1 + 1 ⊗ E_{ab}` then `X = α · 1 + β · P` with `P` the flip. Hence, with permutation
 symmetry, every pair residue is `α + β s_{ij}` with the same `α, β` (`arnoldForm_split`): an
-abelian part plus KZ with `ℏ = β`. Characteristic zero, `N ≥ 2`. -/
+abelian part plus KZ with `ℏ = β`. Here `K` is any commutative ring in which `2` is not a zero
+divisor, and `N ≥ 2`. -/
 
 section SchurWeylTwo
 
-variable {K : Type*} [Field K] {N : ℕ}
+variable {K : Type*} [CommRing K] {N : ℕ}
 
 /-- The diagonal action of `E_{ab}` on `V ⊗ V`, `V = K^N`, as a matrix on `Fin N × Fin N`. -/
 def coprodE (a b : Fin N) : Matrix (Fin N × Fin N) (Fin N × Fin N) K :=
@@ -446,17 +444,38 @@ theorem coprod_rel {X : Matrix (Fin N × Fin N) (Fin N × Fin N) K} {a b : Fin N
     ite_mul, mul_one, one_mul, mul_zero, zero_mul, Finset.sum_add_distrib, ite_and] at this
   simpa [Finset.sum_ite_eq, eq_comm] using this
 
-theorem coprod_weight [CharZero K] {X : Matrix (Fin N × Fin N) (Fin N × Fin N) K}
+theorem coprod_weight (h2 : (2 : K) ∈ nonZeroDivisors K)
+    {X : Matrix (Fin N × Fin N) (Fin N × Fin N) K}
     (h : ∀ a b, Commute X (coprodE a b)) (i j k l : Fin N)
     (hne : ¬ ((k = i ∧ l = j) ∨ (k = j ∧ l = i))) : X (i, j) (k, l) = 0 := by
-  by_contra hx
   have h1 := coprod_rel (h k k) i j k l
-  have h2 := coprod_rel (h l l) i j k l
-  by_cases hki : k = i <;> by_cases hkj : k = j <;> by_cases hli : l = i <;>
-    by_cases hlj : l = j <;> by_cases hkl : k = l <;>
-    simp_all [eq_comm, ← two_mul]
+  have h3 := coprod_rel (h l l) i j k l
+  by_cases hkl : k = l
+  · subst hkl
+    by_cases hki : k = i
+    · have hkj : k ≠ j := fun e => hne (.inl ⟨hki, e⟩)
+      simp only [if_true, if_pos hki, if_neg hkj] at h1
+      subst hki
+      linear_combination h1
+    · by_cases hkj : k = j
+      · simp only [if_true, if_neg hki, if_pos hkj] at h1
+        subst hkj
+        linear_combination h1
+      · -- the weights differ by `2`
+        refine (mul_left_mem_nonZeroDivisors_eq_zero_iff h2).mp ?_
+        simp only [if_true, if_neg hki, if_neg hkj] at h1
+        linear_combination h1
+  · by_cases hk : k = i ∨ k = j
+    · have hli : l ≠ i := fun e => hk.elim (fun f => hkl (f.trans e.symm)) fun f => hne (.inr ⟨f, e⟩)
+      have hlj : l ≠ j := fun e => hk.elim (fun f => hne (.inl ⟨f, e⟩)) fun f => hkl (f.trans e.symm)
+      simp only [if_true, if_neg (Ne.symm hkl), if_neg hli, if_neg hlj] at h3
+      linear_combination h3
+    · obtain ⟨hki, hkj⟩ := not_or.mp hk
+      simp only [if_true, if_neg hkl, if_neg hki, if_neg hkj] at h1
+      linear_combination h1
 
-theorem schurWeyl_two [CharZero K] (hN : 2 ≤ N) {X : Matrix (Fin N × Fin N) (Fin N × Fin N) K}
+theorem schurWeyl_two (h2 : (2 : K) ∈ nonZeroDivisors K) (hN : 2 ≤ N)
+    {X : Matrix (Fin N × Fin N) (Fin N × Fin N) K}
     (h : ∀ a b, Commute X (coprodE a b)) :
     ∃ α β : K, X = α • (1 : Matrix (Fin N × Fin N) (Fin N × Fin N) K) + β • swapM := by
   -- pair relations
@@ -474,13 +493,12 @@ theorem schurWeyl_two [CharZero K] (hN : 2 ≤ N) {X : Matrix (Fin N × Fin N) (
   have E6 : ∀ a b j : Fin N, a ≠ b → j ≠ a → j ≠ b → X (a, j) (j, a) = X (b, j) (j, b) := by
     intro a b j hab hja hjb; have := coprod_rel (h a b) a j j b
     simpa [Ne.symm hjb, hja, Ne.symm hja] using this
-  have two : (2 : K) ≠ 0 := two_ne_zero
   -- symmetry of p and r
   have Sp : ∀ a b : Fin N, a ≠ b → X (a, b) (a, b) = X (b, a) (b, a) := by
     intro a b hab
     have e1 := E1 a b hab; have e2 := E2 a b hab; have e3 := E3 a b hab; have e4 := E4 a b hab
     have : (2 : K) * (X (a, b) (a, b) - X (b, a) (b, a)) = 0 := by linear_combination e1 - e2 + e3 - e4
-    exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left two)
+    exact sub_eq_zero.mp ((mul_left_mem_nonZeroDivisors_eq_zero_iff h2).mp this)
   have Sr : ∀ a b : Fin N, a ≠ b → X (a, b) (b, a) = X (b, a) (a, b) := by
     intro a b hab
     have e1 := E1 a b hab; have e2 := E2 a b hab; have := Sp a b hab
@@ -531,7 +549,7 @@ theorem schurWeyl_two [CharZero K] (hN : 2 ≤ N) {X : Matrix (Fin N × Fin N) (
       · rw [hk, hl]
         obtain ⟨_, p2⟩ := Pall i j hij
         simp [hij, Ne.symm hij, p2]
-  · rw [coprod_weight h i j k l hc]
+  · rw [coprod_weight h2 h i j k l hc]
     push_neg at hc
     have h1 : ¬ (i = k ∧ j = l) := fun ⟨a, b⟩ => hc.1 a.symm b.symm
     have h2 : ¬ (i = l ∧ j = k) := fun ⟨a, b⟩ => hc.2 b.symm a.symm

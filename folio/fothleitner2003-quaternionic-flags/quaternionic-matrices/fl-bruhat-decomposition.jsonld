@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/fl-bruhat-decomposition",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "fl-bruhat-decomposition",
+  "kind": "prose",
+  "title": "The Bruhat decomposition of $\\mathrm{GL}_n(\\mathbb{H})$ (§2)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/strict-bruhat-normal-form",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-matrix-subgroups"
+  ],
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "text": "fl-bruhat-decomposition.md",
+  "provenance": "authored"
+}

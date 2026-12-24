@@ -12,6 +12,7 @@ export default conjecture({
   tags: ["beta-decay", "tritium", "mirror-nuclei"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"(owner card 2026-12-04)\" after \"restates the neutron row\"." },
+    { kind: "status", date: "2026-12-13", body: "Owner card 2026-12-13 (13:03Z) \"Relabel (Recommended)\": chi_pp = chi_nn is proved for pair readouts (instance `strongChargeSymmetryK3_pairReadout`, `QOU/Nuclear/StrongChargeSymmetryK3FromWeightMirror.lean`); what remains is the readout identification." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Former class TritiumMirrorCoulombClosure named Delta E_C = E_C(3He) - E_C(3H) and held by construction." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`qValueTritium_eq_kinematic`) | (`tritium_closure_iff_strong_equal`) | (`fifteen_strand_tritium_qbeta_reduction`) | Lean: class `StrongChargeSymmetryK3` in [`NineStrandConditionalDischarge.lean`](../lean/QOU/Nuclear/NineStrandConditionalDischarge.lean); identities in [`BetaDecayConjectureAudit.lean`](../lean/QOU/Nuclear/BetaDecayConjectureAudit.lean)." },
     {

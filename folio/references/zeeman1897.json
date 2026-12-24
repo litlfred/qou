@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zeeman1897",
+  "type": "article-journal",
+  "title": "On the influence of magnetism on the nature of the light emitted by a substance",
+  "author": [
+    {
+      "family": "Zeeman",
+      "given": "P."
+    }
+  ],
+  "container-title": "Philosophical Magazine",
+  "volume": "43",
+  "issue": "262",
+  "page": "226-239",
+  "issued": {
+    "date-parts": [
+      [
+        1897
+      ]
+    ]
+  },
+  "DOI": "10.1080/14786449708620985",
+  "URL": "https://doi.org/10.1080/14786449708620985",
+  "note": "Title, authors and venue confirmed by web search 2026-12-15; volume, pages and DOI recalled, not resolved against Crossref. Light ingest (owner 2026-12-04): citation only, no full text. Cited by the Bohr-model and Zeeman blocks (PR #14740)."
+}

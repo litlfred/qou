@@ -189,7 +189,7 @@ def main() -> int:
         print(name, json.dumps(row, indent=1, default=_mpf_json_default))
     out["z_D_plus_d_pn"] = s(z + d_for_ctype("averaged_weighted", h))
     witness = {"schema": "witness/v1",
-               "producer": "computations/probes/deuteron_descent_split/deuteron_descent_split_probe.py",
+               "scriptFile": "computations/probes/deuteron_descent_split/deuteron_descent_split_probe.py",
                "computation": "deuteron-descent-split", "audit_only": True, "free_parameters": 0,
                "reads_measured_values": False, "q0Anchor": "proton", "convention": "D",
                "result": out}

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-collatz-eisenstein-backward-tree",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:collatz-eisenstein-backward-tree",
+  "kind": "remark",
+  "title": "Cube-root Eisenstein norms and exclusion of chained odd preimages in the backward tree",
+  "uses": [
+    "papers/speculative-open-problems/blocks/conj-q-collatz",
+    "papers/speculative-open-problems/blocks/rem-collatz-vtwo-dinf-refutation"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/conj-q-collatz",
+  "tags": [
+    "collatz",
+    "eisenstein-integers",
+    "backward-tree",
+    "cyclotomic",
+    "rung-1a"
+  ],
+  "leanRef": "qou:QOU.Observations.collatz_eisenstein_norm",
+  "text": "collatz-eisenstein-backward-tree.md",
+  "provenance": "authored"
+}

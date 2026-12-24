@@ -2,10 +2,12 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.InformationTheory.BoundedObservationalCompleteness
 import QOU.InformationTheory.QGameOfLife
 import QOU.InformationTheory.GeometryOfIncompleteness
 import QOU.InformationTheory.JetHorizon
 import QOU.Core.LawvereCut
+import QOU.Core.LawvereFixedPoint
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Finset.Image
@@ -512,7 +514,7 @@ noncomputable def eval (adm : Finset S) : S → ObsFormula S → Bool
   | _, .bot => false
   | s, .imp φ ψ => (!(eval adm s φ)) || eval adm s ψ
   | _, .forallObs body =>
-    open Classical in decide (∀ t ∈ adm, eval adm t (body t) = true)
+    decide (∀ t ∈ adm, eval adm t (body t) = true)
 
 @[simp] theorem eval_neg (adm : Finset S) (s : S) (φ : ObsFormula S) :
     eval adm s φ.neg = !(eval adm s φ) := by
@@ -533,7 +535,6 @@ theorem eval_comap_eq [DecidableEq S]
     simp only [comap, eval, eval_comap_eq π adm' adm himg φ s',
       eval_comap_eq π adm' adm himg ψ s']
   | .forallObs body, _ => by
-    classical
     simp only [comap, eval]
     apply decide_eq_decide.mpr
     constructor
@@ -638,7 +639,6 @@ theorem tableau_adequacy {S : Type u} (adm : Finset S) :
     · simp only [ObsFormula.eval, Bool.or_eq_false_iff, Bool.not_eq_false'] at hev
       exact .imp_counter (ihφ.1.mpr hev.1) (ihψ.2.mpr hev.2)
   | .forallObs body, s => by
-    classical
     refine ⟨⟨fun h => ?_, fun hev => ?_⟩, ⟨fun h => ?_, fun hev => ?_⟩⟩
     · cases h with
       | forall_intro hall =>
@@ -702,7 +702,6 @@ theorem graded_soundness_and_completeness {S : Type u} (adm : Finset S) (φ : Ob
   by_cases hval : SemanticallyValidOn adm φ
   · exact Or.inl (semanticallyValidOn_complete hval)
   · unfold SemanticallyValidOn at hval
-    classical
     push_neg at hval
     obtain ⟨s, hs, hne⟩ := hval
     have hf : ObsFormula.eval adm s φ = false := Bool.eq_false_iff.mpr hne
@@ -773,7 +772,6 @@ theorem outer_order_proves_inner_consistency (T : AccuracyTower.{u})
     have hev := provableOn_sound hbot (T.restrict N s₁) hproj
     simp [ObsFormula.eval] at hev
   have hrefl : ProvableOn (adm (N + 1)) (innerConsistencySentence (T.restrict N)) := by
-    classical
     apply semanticallyValidOn_complete
     intro s _
     unfold innerConsistencySentence ObsFormula.existsObs
@@ -827,10 +825,21 @@ not only on `boolJetTower`.
    point is coherent, and no degree-0 limit stabilises.
 4. On every finite admissible stage, derivability `ProvableOn` coincides with validity; pullback
    along a surjective coarse-graining is conservative; and an admissible lift certifies consistency
-   of stage `N` and proves the reflection sentence at stage `N + 1`. -/
+   of stage `N` and proves the reflection sentence at stage `N + 1`.
+5. With uninterpreted atoms, natural deduction from any set of hypotheses is complete for
+   semantic consequence, a set of formulas is consistent exactly when it has a model, a
+   consequence uses finitely many hypotheses, and pullback along a surjective coarse-graining is
+   conservative. -/
 theorem graded_observational_completeness :
     (∀ {S : Type u} {Obs : Type v} {U : CellularUniverse S} (O : OuterObserver U Obs) (N : ℕ)
         (s : S), (O.outerStep^[N]) (O.observe s) = O.observe ((U.step^[N]) s)) ∧
+    (∀ {𝒞 : Type u} [CategoryTheory.Category.{v} 𝒞] [CategoryTheory.Limits.HasBinaryProducts 𝒞]
+        [CategoryTheory.Limits.HasTerminal 𝒞] {A B : 𝒞}
+        (φ : CategoryTheory.Limits.prod A A ⟶ B), QOU.Lawvere.WeaklyPointSurjective φ →
+        ∀ f : B ⟶ B, ∃ b : CategoryTheory.Limits.terminal 𝒞 ⟶ B,
+          CategoryTheory.CategoryStruct.comp b f = b) ∧
+    (∀ {S_in : Type u} {Ω : Type v} {φ : S_in → S_in → Ω}, Function.Surjective φ →
+        ∀ f : Ω → Ω, ∃ ω, f ω = ω) ∧
     (∀ {S_in : Type u} {Ω : Type v} (neg : Ω → Ω), (∀ ω : Ω, neg ω ≠ ω) →
         ∀ predict : S_in → (S_in → Ω), ¬ Function.Surjective predict) ∧
     (∀ {Code : Type u} (evalPred : Code → Code → Bool),
@@ -857,9 +866,24 @@ theorem graded_observational_completeness :
     (∀ (T : AccuracyTower.{u}) (adm : ∀ N : ℕ, Finset (T.Stage N)) (N : ℕ)
         {s₁ : T.Stage (N + 1)}, s₁ ∈ adm (N + 1) → T.restrict N s₁ ∈ adm N →
         ¬ ProvableOn (adm N) .bot ∧
-        ProvableOn (adm (N + 1)) (innerConsistencySentence (T.restrict N))) :=
+        ProvableOn (adm (N + 1)) (innerConsistencySentence (T.restrict N))) ∧
+    (∀ {𝔸 : Type v} {S : Type u} (adm : Finset S) (Γ : Set (BoundedCompleteness.Form 𝔸 S)),
+        (∀ φ, BoundedCompleteness.Derives adm Γ φ ↔ BoundedCompleteness.Entails adm Γ φ) ∧
+        (¬ BoundedCompleteness.Derives adm Γ .bot ↔
+          ∃ val : 𝔸 → Prop, ∀ γ ∈ Γ, γ.Holds adm val) ∧
+        ∀ φ, BoundedCompleteness.Entails adm Γ φ →
+          ∃ Δ, Δ.Finite ∧ Δ ⊆ Γ ∧ BoundedCompleteness.Entails adm Δ φ) ∧
+    (∀ {𝔸 : Type v} (T : AccuracyTower.{u}) (adm : ∀ N : ℕ, Finset (T.Stage N))
+        [∀ N : ℕ, DecidableEq (T.Stage N)] (N : ℕ),
+        (adm (N + 1)).image (T.restrict N) = adm N →
+        ∀ (Γ : Set (BoundedCompleteness.Form 𝔸 (T.Stage N))) (φ),
+          BoundedCompleteness.Derives (adm (N + 1))
+              (BoundedCompleteness.Form.comap (T.restrict N) '' Γ) (φ.comap (T.restrict N)) ↔
+            BoundedCompleteness.Derives (adm N) Γ φ) :=
   ⟨fun O N s => outer_observer_exact_trajectory O N s,
-   fun neg hno predict => (lawvere_diagonal_obstruction neg hno predict).2,
+   fun φ hφ f => QOU.Lawvere.fixed_point φ hφ f,
+   fun hφ f => Function.lawvere_fixed_point hφ f,
+   fun _ hno predict => Function.not_surjective_of_fixedPointFree hno predict,
    fun evalPred => inner_intent_cannot_self_decide evalPred,
    fun {_ _} τ {_ _} hMN {_ _} h => τ.indistinguishableAt_antitone hMN h,
    fun G => G.guarded_feedback_unique_consistent_jet,
@@ -869,7 +893,10 @@ theorem graded_observational_completeness :
    fun T adm _ N hsurj φ => graded_conservative_extension T adm N hsurj φ,
    fun T adm N _ hs₁ hproj =>
      ⟨(outer_order_proves_inner_consistency T adm N hs₁ hproj).1,
-      (outer_order_proves_inner_consistency T adm N hs₁ hproj).2.1⟩⟩
+      (outer_order_proves_inner_consistency T adm N hs₁ hproj).2.1⟩,
+   fun _ _ => ⟨fun _ => BoundedCompleteness.derives_iff_entails,
+     BoundedCompleteness.not_derives_bot_iff, fun _ => BoundedCompleteness.entails_compact⟩,
+   fun _ _ _ _ hsurj _ _ => BoundedCompleteness.derives_comap_iff hsurj⟩
 
 end GradedGodelCompleteness
 

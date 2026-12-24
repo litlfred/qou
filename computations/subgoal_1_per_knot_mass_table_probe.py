@@ -1,7 +1,7 @@
 """subgoal_1_per_knot_mass_table_probe.py — Phase B/C deliverable.
 
 Side-by-side mass-table comparison: uniform Vol(𝓑₃) (production
-default) vs per-knot Vol(K_atom) via the canonical atom-knot atlas
+default) vs per-knot Vol(K_atom) via the canonical atom-word atlas
 (per-atom-hyperbolic-volume.witness.json).
 
 Tests three Subgoal-1 hypotheses:

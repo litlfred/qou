@@ -31,7 +31,7 @@ All five subgroups are proved to be subgroups.
 Riemannian metrics with Levi-Civita connection, almost Hermitian structures or the nearly Kähler
 condition. `NKStructure M` carries, on a 6-manifold modelled on `ℝ⁶`: a pointwise metric `g`
 (symmetric, positive definite), an almost complex structure `J` (`J² = −1`, `g`-orthogonal), and
-the tensor `∇J` (Levi-Civita derivative of `J`, not computable in Mathlib) with the nearly
+the tensor `∇J` (Levi-Civita derivative of `J`, tied to `g` in charts by `nablaJ_eq`) with the nearly
 Kähler condition `(∇_X J) X = 0` (Def. 1.2 (ii)), the skew-symmetry `(∇_X J)` anticommuting with
 `J`, and **strictness** `∇J ≠ 0`. `ButruilleTheory` carries the four model spaces as
 `HomogeneousModel G H`: a strict NK 6-manifold with a `G`-action by NK automorphisms, transitive,
@@ -44,12 +44,15 @@ Fubini–Study is not the nearly Kähler metric on `Sp(2)/U(1)Sp(1)`). The theor
 **strict** nearly Kähler manifolds (as the source's Gray–Wolf context and its §3 "(strictly)
 nearly Kähler" show), and `NKStructure` builds strictness in. "Homogeneous" is read as
 homogeneous under automorphisms of the nearly Kähler structure (preserving `g` and `J`), which
-is how the source's proof uses it. "Unique up to homothety" is read as `g' = c g` with `J' = ±J`:
+is how the source's proof uses it. "Unique up to homothety" is read as: carried to the model by a
+diffeomorphism with `g' = c g`, `J' = ±J`:
 `(g, −J)` is nearly Kähler whenever `(g, J)` is, and the source's Prop. 2.5 says "up to homothety,
 up to a sign".
 
-**Degenerate instances.** `nablaJ` is not tied to the Levi-Civita connection of `g` (Mathlib
-lacks it), so an instance may carry a tensor that is not `∇J`; the statement is relative.
+**The Levi-Civita connection.** Mathlib has none for a Riemannian manifold, so `nablaJ_eq` states
+`∇J` in the preferred chart at each point, through Koszul's formula (`christoffel`). Without that
+field the theorem would be false: `ℂ³` with its flat metric and a made-up constant tensor in place
+of `∇J` would be a homogeneous example that is not on the list.
 
 ## Errata (departures from the source)
 
@@ -66,8 +69,9 @@ Used: **strict** nearly Kähler (`∇J ≠ 0`). Used in the field `NKStructure.s
 (b) *Reading, not a change.* "Homogeneous" is read as homogeneous under automorphisms of the
 nearly Kähler structure. Used in `HomogeneousModel`.
 
-(c) *Reading, not a change.* "Unique up to homothety" is read as `g' = c g`, `J' = ±J`, after
-the source's Prop. 2.5 ("up to homothety, up to a sign"). Used in `ButruilleThm1`.
+(c) *Reading, not a change.* "Up to homothety" is read as: carried by a (local) diffeomorphism
+with `g' = c g`, `J' = ±J`, after the source's Prop. 2.5 ("up to homothety, up to a sign"). Used in
+`IsNKHomothety`, for the finite quotients and for uniqueness in `ButruilleThm1`.
 
 ## Provenance
 
@@ -197,6 +201,32 @@ def SU3inG2 : Subgroup G2 where
 /-- The model space `ℝ⁶`. -/
 abbrev E6 := EuclideanSpace ℝ (Fin 6)
 
+section Chart
+
+variable {M : Type} [TopologicalSpace M] [ChartedSpace E6 M]
+
+/-- The differential at `u` of the inverse of the preferred chart at `x`. -/
+noncomputable def dChartSymm (x : M) (u : E6) : E6 →L[ℝ] E6 :=
+  mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (chartAt E6 x).symm u
+
+/-- The metric `g` in the preferred chart at `x`: `u ↦ g(∂_v, ∂_w)` for constant `v, w`. -/
+noncomputable def chartMetric (g : M → E6 →L[ℝ] E6 →L[ℝ] ℝ) (x : M) (v w u : E6) : ℝ :=
+  g ((chartAt E6 x).symm u) (dChartSymm x u v) (dChartSymm x u w)
+
+/-- The endomorphism field `J` in the preferred chart at `x`, applied to a constant `v`. -/
+noncomputable def chartEndo (J : M → E6 →L[ℝ] E6) (x : M) (v u : E6) : E6 :=
+  (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (chartAt E6 x) ((chartAt E6 x).symm u) : E6 →L[ℝ] E6)
+    (J ((chartAt E6 x).symm u) (dChartSymm x u v))
+
+/-- The Christoffel symbol of the first kind at `x`, by Koszul's formula:
+`g(∇_a b, c) = ½ (∂_a g(b, c) + ∂_b g(a, c) − ∂_c g(a, b))` for constant `a, b, c`. -/
+noncomputable def christoffel (g : M → E6 →L[ℝ] E6 →L[ℝ] ℝ) (x : M) (a b c : E6) : ℝ :=
+  (fderiv ℝ (chartMetric g x b c) (chartAt E6 x x) a +
+    fderiv ℝ (chartMetric g x a c) (chartAt E6 x x) b -
+    fderiv ℝ (chartMetric g x a b) (chartAt E6 x x) c) / 2
+
+end Chart
+
 /-- **Foundation: a strict nearly Kähler structure** on a manifold modelled on `ℝ⁶`
 (tangent spaces `T_xM = ℝ⁶`). -/
 structure NKStructure (M : Type) [TopologicalSpace M] [ChartedSpace E6 M] where
@@ -206,8 +236,16 @@ structure NKStructure (M : Type) [TopologicalSpace M] [ChartedSpace E6 M] where
   J : M → E6 →L[ℝ] E6
   J_sq : ∀ x v, J x (J x v) = -v
   J_orth : ∀ x v w, g x (J x v) (J x w) = g x v w
+  /-- `g` and `J` are smooth. -/
+  g_smooth : ∀ x v w, ContDiffAt ℝ ∞ (chartMetric g x v w) (chartAt E6 x x)
+  J_smooth : ∀ x v, ContDiffAt ℝ ∞ (chartEndo J x v) (chartAt E6 x x)
   /-- `∇J`: `nablaJ x X = (∇_X J)` at `x`. -/
   nablaJ : M → E6 →L[ℝ] (E6 →L[ℝ] E6)
+  /-- `∇` is the Levi-Civita connection of `g`:
+  `g((∇_X J)v, w) = g(∂_X J v, w) + g(∇_X (Jv), w) + g(∇_X v, Jw)`. -/
+  nablaJ_eq : ∀ x X v w, g x (nablaJ x X v) w =
+    g x (fderiv ℝ (chartEndo J x v) (chartAt E6 x x) X) w +
+      christoffel g x X (J x v) w + christoffel g x X v (J x w)
   /-- Def. 1.2 (ii): `(∇_X J) X = 0`. -/
   nearlyKahler : ∀ x X, nablaJ x X X = 0
   /-- `∇_X J` anticommutes with `J` (differentiate `J² = −1`). -/
@@ -237,6 +275,18 @@ def IsNKMap {N M : Type} [TopologicalSpace N] [ChartedSpace E6 N] [TopologicalSp
       SN.g x v w) ∧
     ∀ x v, mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p x (SN.J x v) = SM.J (p x) (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p x v)
 
+/-- A smooth map `p : N → M` that multiplies the metric by `c` and carries `J` to `J`, or to `−J`
+everywhere: a local homothety, up to the sign of `J`. -/
+def IsNKHomothety {N M : Type} [TopologicalSpace N] [ChartedSpace E6 N] [TopologicalSpace M]
+    [ChartedSpace E6 M] (SN : NKStructure N) (SM : NKStructure M) (c : ℝ) (p : N → M) : Prop :=
+  ContMDiff 𝓘(ℝ, E6) 𝓘(ℝ, E6) ∞ p ∧
+    (∀ x v w, SM.g (p x) (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p x v) (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p x w) =
+      c * SN.g x v w) ∧
+    ((∀ x v, mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p x (SN.J x v) =
+        SM.J (p x) (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p x v)) ∨
+      ∀ x v, mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p x (SN.J x v) =
+        -SM.J (p x) (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p x v))
+
 /-- An automorphism of a nearly Kähler structure. -/
 def IsNKAut {M : Type} [TopologicalSpace M] [ChartedSpace E6 M] (S : NKStructure M)
     (φ : M ≃ₜ M) : Prop :=
@@ -246,10 +296,11 @@ def IsNKAut {M : Type} [TopologicalSpace M] [ChartedSpace E6 M] (S : NKStructure
 def NKManifold6.IsHomogeneous (X : NKManifold6) : Prop :=
   ∀ x y : X.M, ∃ φ : X.M ≃ₜ X.M, IsNKAut X.nk φ ∧ φ x = y
 
-/-- `X` is a finite quotient of `Y`: a surjective local NK isometry `Y → X` whose fibres are the
-orbits of a finite set of NK automorphisms of `Y` commuting with it. -/
+/-- `X` is a finite quotient of `Y`, up to homothety: a surjective local homothety `Y → X` whose
+fibres are the orbits of a finite set of NK automorphisms of `Y` commuting with it. The scale is
+free because the source's theorem is about `G/H`, whose metric is fixed only up to homothety. -/
 def IsFiniteQuotientOf (X Y : NKManifold6) : Prop :=
-  ∃ p : Y.M → X.M, Function.Surjective p ∧ IsNKMap Y.nk X.nk p ∧
+  ∃ c : ℝ, 0 < c ∧ ∃ p : Y.M → X.M, Function.Surjective p ∧ IsNKHomothety Y.nk X.nk c p ∧
     ∃ F : Set (Y.M ≃ₜ Y.M), F.Finite ∧ (∀ f ∈ F, IsNKAut Y.nk f ∧ ∀ y, p (f y) = p y) ∧
       ∀ a b, p a = p b → ∃ f ∈ F, f a = b
 
@@ -266,12 +317,12 @@ structure HomogeneousModel (G : Type) [Group G] (H : Subgroup G) where
   stabiliser : ∀ g, act g o = o ↔ g ∈ H
 
 /-- The model carries a unique `G`-invariant nearly Kähler structure up to homothety (and the
-sign of `J`). -/
+sign of `J`): any other is carried to it by a homothety of the space. Equality as tensors would be
+false for `S³ × S³`, where a right translation carries one left-invariant structure to another. -/
 def HomogeneousModel.UniqueInvariant {G : Type} [Group G] {H : Subgroup G}
     (P : HomogeneousModel G H) : Prop :=
   ∀ S : NKStructure P.X.M, (∀ g, IsNKAut S (P.act g)) →
-    ∃ c : ℝ, 0 < c ∧ (∀ x v w, S.g x v w = c * P.X.nk.g x v w) ∧
-      ((∀ x, S.J x = P.X.nk.J x) ∨ (∀ x, S.J x = -P.X.nk.J x))
+    ∃ c : ℝ, 0 < c ∧ ∃ φ : P.X.M ≃ₜ P.X.M, IsNKHomothety P.X.nk S c φ
 
 /-- **Foundation: the four model spaces** `S³ × S³`, `S⁶`, `ℂP³`, `F³` with their invariant
 strict nearly Kähler structures. -/

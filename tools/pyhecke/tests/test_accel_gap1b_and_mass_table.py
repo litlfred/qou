@@ -110,7 +110,7 @@ def test_mass_table_comprehensive_exact_parity_z0_to_118() -> None:
                 got_qclt = mtc.try_binding_q_clt_proxy(z, n)["B_pred_MeV"]
                 ref_qclt = _uncached_qclt_proxy(z, n)
                 # Note: `proton_neutron_mass_mev()` inside `borromean_mass_prediction` sets
-                # `mp.mp.dps = 70` (the active precision of `mass_table_comprehensive`), so
+                # 70-digit working precision (the active precision of `mass_table_comprehensive`), so
                 # 1 ulp is ~1e-70; serialized `_dp(..., 6)` strings must be 100% identical.
                 assert abs(got_qclt - ref_qclt) <= max(mp.mpf(1), abs(ref_qclt)) * mp.mpf("1e-67"), (
                     name,

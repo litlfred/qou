@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "quantum-observable-universe:conj:type-b-folding-cpt",
-    "quantum-observable-universe:conj:reverse-limit-q-to-infinity",
+    "quantum-observable-universe:prop:reverse-crystal-bar-image",
   ],
   cites: [
     "macdonald1971",

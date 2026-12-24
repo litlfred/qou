@@ -41,6 +41,13 @@ Output: zhabiro-phiq-production-crosscheck.witness.json
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -58,10 +65,6 @@ from zhabiro_phiq_wiring import (  # the merged Lean-bridge helpers  # noqa: E40
     P_eval,
 )
 
-# Set precision AFTER imports: zhabiro_phiq_wiring sets mp.dps on import, so
-# pinning it here makes the precision deterministic (and matches the witness).
-mp.mp.dps = 60
-
 # Routed through `substrate.q_parameter`, NOT `qou_substrate.constants` directly.
 # The direct import bypasses the manifest + QOU_Q0_ANCHOR resolution, so an
 # `ideal_muon` listing on this stem would have been INERT -- the lever1 defect
@@ -70,13 +73,19 @@ mp.mp.dps = 60
 # retired anchor while looking like it resolves one (bean qou-1c4y).
 from substrate.q_parameter import Q_50_DIGIT_STR as _Q0_RESOLVED  # noqa: E402
 
-Q0 = mp.mpf(_Q0_RESOLVED)
+with mp.workdps(max(60, mp.mp.dps)):
+    Q0 = mp.mpf(_Q0_RESOLVED)
 Q0_SRC = "substrate.q_parameter.Q_50_DIGIT_STR (resolved; proton by default)"
 
 N = 16  # series/cyclotomic depth
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q0
     q_inv = 1 / q
     print("=" * 70)
@@ -183,7 +192,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\n  Witness: {out}")
     return 0 if ok else 1
 

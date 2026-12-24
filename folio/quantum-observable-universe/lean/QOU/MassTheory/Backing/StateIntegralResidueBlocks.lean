@@ -8,7 +8,7 @@ the pole splitting and punctured-product identity at `X = q⁻ᵐ` (item 1), the
 square and the Garoufalidis–Kashaev framing twist (item 2), and the `SL₂(R[[q]])` invariance,
 functoriality and figure-eight shear of the block pairing (item 3).
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/state-integral-residue-holomorphic-blocks.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/state-integral-residue-holomorphic-blocks.md
 -/
 
 namespace QOU.MassTheory.Backing.StateIntegralResidueBlocks

@@ -108,9 +108,13 @@ mp.mp.dps = 60
 # it exists to find code carrying them. A retired pin has no live
 # producer to read from, which is what makes it retired.
 PINS = {
+    # reference-literal-intentional: forensic retired/live pin inventory table (this inventory's comparison subject).
     "A_retired_frozen": mp.mpf("1.1099785955573347198944358078180"),
+    # reference-literal-intentional: forensic retired CODATA-2018 muon pin for stage-1 inventory classification.
     "B_codata_2018": mp.mpf("1.10997859555418057528159407961"),
+    # reference-literal-intentional: forensic CODATA-2022 muon pin snapshot for stage-1 inventory classification.
     "C_codata_2022": mp.mpf("1.10997859564273904668179512938"),
+    # reference-literal-intentional: forensic proton pin snapshot for stage-1 inventory classification.
     "P_proton": mp.mpf("1.1099785827513808"),
 }
 OFF_CANONICAL_MUON = ("A_retired_frozen", "B_codata_2018")

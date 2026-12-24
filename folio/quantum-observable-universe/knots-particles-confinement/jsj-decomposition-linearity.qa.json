@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a843a183e737",
+          "ts": "f9558784fe40",
+          "lean": "5987cd5b72c0",
+          "lean_statement": "a26a8f54ccb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-h",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T19:43:03.642Z",
+        "reviewed_sha": "9628da335b435c7bdcc5ba3d3e227645a61524d9",
+        "notes": "Still a conjecture; the new 'What is proved, on the trace' paragraph (md:11-18) is true and does not overclaim: the product formula is AtomTraceFactorisation.tr_atomWord, affinity of orders is AtomTracePoleOrder.v_tr_atomWord_canonical (canonical p..pn..n order, as in W(Z,N)); each nucleon word does contain exactly two letters sigma + a, a=-h/2, i.e. (sigma+sigma^-1)/2 (NucleonWordTraceClosedForm.protonWord/neutronWord), and the paragraph explicitly says the volume claim does not follow. Nits: 'logarithm wherever defined' is affine only up to branch choice; 'split along one shared strand' is loose (blocks sit on disjoint windows joined by one crossing sigma_{3k+2}; the HOMFLY multiplicativity is for that connected sum). Pre-existing: lean.ref is an axiom (JSJ_volume_additivity), as the ts records."
+      },
+      {
+        "field_hash": {
+          "md": "28c4bb02edcf",
+          "ts": "f9558784fe40",
+          "lean": "5987cd5b72c0",
+          "lean_statement": "a26a8f54ccb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:thread-nuclear-pullbacks",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T19:44:00.314Z",
+        "reviewed_sha": "9628da335b435c7bdcc5ba3d3e227645a61524d9",
+        "notes": "Independent reviewer agent:independent-reviewer-h found no errors; its minor points (averaged shift a = -h/2 named in the statement, stale Lean scope comment, two loose JSJ phrases, Hoefsmit citation) are fixed in this state. Lean sorry-free, axioms propext/Classical.choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T19:44:00.314Z"
+}

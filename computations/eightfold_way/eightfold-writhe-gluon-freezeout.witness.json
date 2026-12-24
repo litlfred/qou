@@ -1,0 +1,246 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T17:38:11.015166+00:00",
+  "commitSha": "232616880fdd14ea55112f697999c88934dd5434",
+  "assertions": [
+    {
+      "name": "qou_t0hl_unconditional_artin_magnus_mubar123_and_writhe_independence_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.equal_writhe_distinct_Y_forces_non_factoring"
+    },
+    {
+      "name": "qou_v5fp_cleared_convention_d_gluon_candidate_trace_identities_95dps",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.gluon_candidates_cleared_convD_traces"
+    },
+    {
+      "name": "qou_v5fp_strict_trace_ordering_disagrees_with_min_crossing_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.gluon_candidates_strict_trace_ordering_dichotomy"
+    },
+    {
+      "name": "qou_qhrw_db6w_cyclotomic_vanishing_vs_real_q0_positivity_and_action_tail_95dps",
+      "computed": "8.374837262196137580067028022341129332382305834753619049446702893919596092579924510567e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.real_saddle_clearedQInt_strictly_positive_and_increasing"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 11,
+  "computation": "eightfold-writhe-gluon-freezeout",
+  "scriptFile": "eightfold_writhe_gluon_freezeout_probe.py",
+  "scriptHash": "6fc1629d241c",
+  "scriptCommitSha": "232616880fdd14ea55112f697999c88934dd5434",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_writhe_gluon_freezeout_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_writhe_gluon_freezeout_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Stage-T2 Artin-Magnus muBar123 writhe-independence on unified BraidWord carrier (qou-t0hl), 4-statement convention-D gluon operator trace ordering dichotomy (qou-v5fp), and cyclotomic root-of-unity vanishing vs real-saddle positivity & exponential action decay (qou-qhrw, qou-db6w).",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-writhe-gluon-freezeout.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "beans_addressed": [
+      "qou-t0hl",
+      "qou-v5fp",
+      "qou-qhrw",
+      "qou-db6w"
+    ],
+    "epic": "qou-8lxd",
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.lean",
+    "audit_report": "docs/audits/2026-12-16-eightfold-writhe-gluon-freezeout.md",
+    "anti_fit_declaration": {
+      "policy": "NO FITTING, EXCEPT CAL-1/2/3",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "local_q_patch_note": "q(x) > 1 varies locally across spacetime patches; q_0 = q_at(95) is evaluated strictly as our local proton-pinned ambient patch benchmark."
+    },
+    "substrate_benchmark_q0": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0_step_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "d0_loop_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "z_convD_q3_over_q2_plus_1_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482"
+    },
+    "section1_artin_magnus_writhe_independence_qou_t0hl": {
+      "artin_braid_relation_verified": true,
+      "borromean_x2_image": [
+        1,
+        3,
+        -1,
+        -3,
+        2,
+        3,
+        1,
+        -3,
+        -1
+      ],
+      "unified_carrier_state_table": {
+        "vacuumBraid": {
+          "word": [],
+          "crossing_count": 0,
+          "writhe": 0,
+          "pairwise_d2_all_zero": true,
+          "magnusMuBar123": 0,
+          "leptonNumber_sign_w": 0,
+          "hyperchargeNonStrange_B_minus_L": 0
+        },
+        "gluonUnit": {
+          "word": [
+            1,
+            -2
+          ],
+          "crossing_count": 2,
+          "writhe": 0,
+          "pairwise_d2_all_zero": true,
+          "magnusMuBar123": 0,
+          "leptonNumber_sign_w": 0,
+          "hyperchargeNonStrange_B_minus_L": 0
+        },
+        "borromean": {
+          "word": [
+            1,
+            -2,
+            1,
+            -2,
+            1,
+            -2
+          ],
+          "crossing_count": 6,
+          "writhe": 0,
+          "pairwise_d2_all_zero": true,
+          "magnusMuBar123": 1,
+          "leptonNumber_sign_w": 0,
+          "hyperchargeNonStrange_B_minus_L": 1
+        },
+        "antiBorromean": {
+          "word": [
+            2,
+            -1,
+            2,
+            -1,
+            2,
+            -1
+          ],
+          "crossing_count": 6,
+          "writhe": 0,
+          "pairwise_d2_all_zero": true,
+          "magnusMuBar123": -1,
+          "leptonNumber_sign_w": 0,
+          "hyperchargeNonStrange_B_minus_L": -1
+        },
+        "hopf01": {
+          "word": [
+            1,
+            1
+          ],
+          "crossing_count": 2,
+          "writhe": 2,
+          "pairwise_d2_all_zero": false,
+          "magnusMuBar123": 0,
+          "leptonNumber_sign_w": 1,
+          "hyperchargeNonStrange_B_minus_L": -1
+        },
+        "neutrino": {
+          "word": [
+            1
+          ],
+          "crossing_count": 1,
+          "writhe": 1,
+          "pairwise_d2_all_zero": true,
+          "magnusMuBar123": 0,
+          "leptonNumber_sign_w": 1,
+          "hyperchargeNonStrange_B_minus_L": -1
+        },
+        "electron": {
+          "word": [
+            1,
+            1,
+            1
+          ],
+          "crossing_count": 3,
+          "writhe": 3,
+          "pairwise_d2_all_zero": false,
+          "magnusMuBar123": 0,
+          "leptonNumber_sign_w": 1,
+          "hyperchargeNonStrange_B_minus_L": -1
+        }
+      }
+    },
+    "section2_gluon_operator_objective_dichotomy_qou_v5fp": {
+      "selected": "none",
+      "convention_D_normalized_trM_at_q0_85dps": {
+        "gluonUnit_s0_s1inv": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+        "L_minus_s1_s0": "0.3753866308623883839993723033790099114533072198803040843101702024088209782733755505437",
+        "sigma_1": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+        "id_bare": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "sigma_0_sq": "1.128088744114353785593151654999246049283482818755208765636198359511145775263856757075"
+      },
+      "convention_D_d2_cleared_trM_at_q0_85dps": {
+        "gluonUnit_s0_s1inv": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "L_minus_s1_s0": "1.517953249818345937547110182776273639620780509513155213120616413535041751830422362997",
+        "sigma_1": "2.477530419702765995558393125520129880585596642646346612678721714285628507781513866625",
+        "id_bare": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "sigma_0_sq": "4.561659458350867926949129518453661949388994470226661322156567210390332032199360265361"
+      },
+      "strict_increasing_order_at_q0": [
+        "gluonUnit_s0_s1inv (cr=2, w=0, 3-strand connected, T_clear = 1)",
+        "L_minus_s1_s0 (cr=2, w=+2, 3-strand connected positive, T_clear = q_0^4)",
+        "sigma_1 (cr=1, w=+1, reducible, T_clear = q_0^3 + q_0)",
+        "id_bare (cr=0, w=0, disconnected, T_clear = d_0^2)",
+        "sigma_0_sq (cr=2, w=+2, reducible, T_clear = q_0^4 + q_0^2 + 1 + q_0^-2)"
+      ]
+    },
+    "section3_freezeout_dichotomy_qou_qhrw_db6w": {
+      "selected": "none",
+      "qou_qhrw_disposition": "branch (ii), scope-(a): cyclotomic vanishing [N]_zeta = 0 holds at 2N-th roots of unity but cannot hold at any real q > 1 where [n]_q >= n >= 1 is strictly positive and increasing.",
+      "max_cyclotomic_vanishing_residual_N_3_5_7_9_85dps": "8.374837262196137580067028022341129332382305834753619049446702893919596092579924510567e-96",
+      "clearedQInt_q0_n1_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "clearedQInt_q0_n5_85dps": "7.924385799368295637897109638722435320951705922802075288301652716486997750824834156576",
+      "clearedQInt_q0_n10_85dps": "30.42071205379566893505505962896900475044596857290355707147095436049511778034575415732",
+      "reeb_action_weight_qi0_pow_6_borromean_85dps": "0.5347027350564906937416534930004478809004267522326424373486834565917502932025436216867",
+      "reeb_action_weight_qi0_pow_12_85dps": "0.2859070148768916818946102107386989654058066980565810713820360953570683342636284882284",
+      "reeb_action_weight_qi0_pow_24_85dps": "0.08174282115581516151279075786838257575729838681837013325792629634868496136303129039256",
+      "geometric_tail_identity_residual_85dps": "0.0"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

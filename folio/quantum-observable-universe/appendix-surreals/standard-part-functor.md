@@ -10,7 +10,7 @@ $\mathbf{No}_{\mathrm{inf}} \subset \mathbf{No}_{\mathrm{fin}}$ for the
 ideal of infinitesimals (those $x$ with $|x| < 1/n$ for every $n \in
 \mathbb{N}$).
 
-## Definition
+**Definition**
 
 The **:defterm[standard-part map]{#standard-part-functor}**
 
@@ -36,7 +36,7 @@ $$
   \xrightarrow{\sim} \mathbb{R}.
 $$
 
-## Functorial extension
+**Functorial extension**
 
 For a $K$-linear category $\mathbf{C}$ equipped with a
 [birthday grading](#def:birthday-grading), define the **standard-
@@ -57,7 +57,7 @@ entries $f_{ij} = r_{ij} + \varepsilon \cdot s_{ij} + O(\varepsilon^2)$
 with $r_{ij}, s_{ij} \in \mathbb{R}$, then $\mathrm{St}(f)_{ij} =
 r_{ij}$.
 
-### Key properties
+**Key properties**
 
 1. **$K$-linear**: $\mathrm{St}(af + bg) = \mathrm{st}(a)\mathrm{St}(f) +
    \mathrm{st}(b)\mathrm{St}(g)$ for $a, b \in K_{\mathrm{fin}}$.

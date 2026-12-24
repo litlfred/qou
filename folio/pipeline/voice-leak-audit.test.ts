@@ -77,6 +77,11 @@ describe("L3 person", () => {
     expect(failing('> “We may assume the existence of an ether.”')).toEqual([]);
     expect(failing('Wigner, a "wonderful gift", which we keep.')).toContain("L3:we");
   });
+  it("agentic / lecturer second-person imperatives fail (owner ruling 2026-12-17, #15407)", () => {
+    expect(failing("Notice what has *not* happened yet: nothing has been counted.")).toContain("L3:notice what has not happened");
+    expect(failing("Notice how the off-diagonal terms cancel.")).toContain("L3:notice how");
+    expect(failing("Pause and check the characteristic polynomial.")).toContain("L3:pause and");
+  });
 });
 
 describe("L4 premature q", () => {
@@ -191,6 +196,29 @@ describe("owner ruling 2026-11-24 (L5 excised Convention C and z_C)", () => {
   it("exempts authors-note and code-by-design chapters", () => {
     expect(FENCED_CHAPTERS.has("authors-note")).toBe(true);
     expect(CODE_BY_DESIGN.has("appendix-mass-binding-algorithms")).toBe(true);
+  });
+});
+
+describe("owner ruling 2026-12-17 (L5 expanded internal project jargon, act_X, and Cal_e/Cal_q/Cal_pi)", () => {
+  it("flags Convention A/B/D, z_D, \\tau_D, CAL-1..4, prefix \\triangleright_X, whiskering, scope (a)/(b), Stage T0..T5, and anti-fit", () => {
+    expect(failing("Evaluated under Convention-D and convention $A$.")).toContain("L5:convention-label");
+    expect(failing("The $D$-convention parameter.")).toContain("L5:convention-label");
+    expect(failing("At $z_D = q^3/(q^2+1)$ and $z_{\\mathrm{D}}$:")).toContain("L5:z-convention");
+    expect(failing("The trace $\\tau_D$ and $\\tau_{A}$ agree.")).toContain("L5:z-convention");
+    expect(failing("Fixed by CAL-1, CAL-2, and CAL-3 (no CAL-4).")).toContain("L5:cal-tag");
+    expect(failing("With $\\mathrm{CAL\\text{-}2}$ and the no-fourth-CAL rule:")).toContain("L5:cal-tag");
+    expect(failing("The prefix action $\\triangleright_X \\colon A \\otimes X \\to X$.")).toContain("L5:prefix-triangle");
+    expect(failing("Retracts whiskering along $Y$; whiskered facet cancellation.")).toContain("L5:whisker-prose");
+    expect(failing("Excluded under scope (b) and, scope a, the reduction holds.")).toContain("L5:scope-ab");
+    expect(failing("Proved at Stage T2 and stage $T_0$.")).toContain("L5:stage-tag");
+    expect(failing("Subject to the anti-fit and anti-laundering discipline.")).toContain("L5:anti-fit");
+  });
+  it("preserves Cal_e/Cal_q/Cal_pi, act_X, binary infix triangles, Bernoulli B_1, Balmer z_B, and link targets", () => {
+    expect(failing("Pinned by $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$ with $\\mathfrak{E}_0^{(\\mathrm{cal})}$.")).toEqual([]);
+    expect(failing("The action $\\mathrm{act}_X \\colon A \\otimes X \\to X$, $h \\triangleright a$, $a \\triangleleft b$, and $I \\triangleleft R$.")).toEqual([]);
+    expect(failing("In this convention $B_1 = -\\tfrac12$, and $\\delta z_{\\mathrm{H}}/\\delta z_{\\mathrm{B}} = -0.7038$.")).toEqual([]);
+    expect(failing("See [the Hecke twist trace](#rem:convention-d-is-hecke-twist) and [two-row parity](#prop:qbeta-convention-d-bar-parity).")).toEqual([]);
+    expect(failing("Bring surface realization $\\tau_{\\mathcal{B}}$ and thermal stage $T > T_c$.")).toEqual([]);
   });
 });
 

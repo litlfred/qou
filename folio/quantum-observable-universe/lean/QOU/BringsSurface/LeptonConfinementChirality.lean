@@ -15,11 +15,12 @@ This file proves, over any field with `q ≠ 0`:
    `χ(w̄)(q) = (-1)^{|w|} · χ(w)(-q⁻¹)`, where `χ` is the trace of the block;
 3. the exact values of `χ` on the ruled lepton words and their mirrors:
    `χ(e) = 0`, `χ(μ) = -χ(μ̄)`, `χ(τ) = -χ(τ̄)`, as explicit Laurent polynomials;
-4. over an ordered field with `1 < q`: `χ(μ) < 0 < χ(μ̄)` and `χ(τ̄) < 0 < χ(τ)`.
+4. over an ordered ring with `1 < q`: `χ(μ) < 0 < χ(μ̄)` and `χ(τ) < 0 < χ(τ̄)`.
 
-So the condition `χ ≥ 0` keeps exactly one chirality of each of `μ` and `τ`.
-It keeps the ruled `τ` but the mirror of the ruled `μ`, and it holds with
-equality on `e`. The numerical anchor `q₀` plays no role: item 4 holds for every
+The words are the ruled `e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `τ = σ₀⁶σ₁⁻¹` (owner rulings
+2026-11-29, 2026-12-04). So the condition `χ ≥ 0` keeps exactly one chirality of
+each of `μ` and `τ`, the same one for both: the mirror of the ruled word. It
+holds with equality on `e`. The numerical anchor `q₀` plays no role: item 4 holds for every
 `q > 1`. Nothing here assumes or tests an identification with physical leptons.
 
 Words use the convention of `LinkAnnulusGenerationIndex`: letters `±1`, `±2`
@@ -162,7 +163,7 @@ theorem chi_mirror (q : Rˣ) (w : Word) (hw : ∀ g ∈ w, IsLetter g) :
 
 def wordE : Word := [1, 2, 1]
 def wordMu : Word := [1, 1, 1, 1, -2]
-def wordTau : Word := [1, 1, -2, 1, -2]
+def wordTau : Word := [1, 1, 1, 1, 1, 1, -2]
 
 theorem chi_e (q : Rˣ) : (chi q wordE : R) = 0 := by
   simp [chi, eval, wordE, gen, mul, s0, s1, one, tr]
@@ -178,15 +179,16 @@ theorem chi_muBar (q : Rˣ) :
   have h : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
   simp [chi, eval, mirror, wordMu, gen, mul, s0i, s1, one, tr]; grind
 
+/-- `q⁷ χ_τ(q) = -(q¹⁴ - q¹² + q¹⁰ - q⁸ + q⁶ - q⁴ + q² - 1)`. -/
 theorem chi_tau (q : Rˣ) :
-    (q : R) ^ 5 * chi q wordTau =
-      (q : R) ^ 10 - 2 * q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 - 1 := by
+    (q : R) ^ 7 * chi q wordTau =
+      -((q : R) ^ 14 - q ^ 12 + q ^ 10 - q ^ 8 + q ^ 6 - q ^ 4 + q ^ 2 - 1) := by
   have h : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
   simp [chi, eval, wordTau, gen, mul, s0, s1i, one, tr]; grind
 
 theorem chi_tauBar (q : Rˣ) :
-    (q : R) ^ 5 * chi q (mirror wordTau) =
-      -((q : R) ^ 10 - 2 * q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 - 1) := by
+    (q : R) ^ 7 * chi q (mirror wordTau) =
+      (q : R) ^ 14 - q ^ 12 + q ^ 10 - q ^ 8 + q ^ 6 - q ^ 4 + q ^ 2 - 1 := by
   have h : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
   simp [chi, eval, mirror, wordTau, gen, mul, s0i, s1, one, tr]; grind
 
@@ -205,26 +207,24 @@ theorem numMu_pos (q : F) (hq : 1 < q) : 0 < q ^ 10 - q ^ 8 + q ^ 6 - q ^ 4 + q 
       = (q ^ 2 - 1) * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 - q ^ 2 + 1) := by ring
   rw [this]; positivity
 
-/-- `q¹⁰ - 2q⁸ + 2q⁶ - 2q⁴ + 2q² - 1 = (q² - 1)(q⁸ - q⁶ + q⁴ - q² + 1)`, positive for `q > 1`. -/
+/-- `q¹⁴ - q¹² + q¹⁰ - q⁸ + q⁶ - q⁴ + q² - 1 = (q² - 1)(q⁴ + 1)(q⁸ + 1)`, positive for `q > 1`. -/
 theorem numTau_pos (q : F) (hq : 1 < q) :
-    0 < q ^ 10 - 2 * q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 - 1 := by
+    0 < q ^ 14 - q ^ 12 + q ^ 10 - q ^ 8 + q ^ 6 - q ^ 4 + q ^ 2 - 1 := by
   have h1 : 0 < q ^ 2 - 1 := by nlinarith
-  have h2 : 0 < q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1 := by
-    have : q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1 = q ^ 6 * (q ^ 2 - 1) + q ^ 2 * (q ^ 2 - 1) + 1 := by
-      ring
-    rw [this]; positivity
-  have : q ^ 10 - 2 * q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 - 1
-      = (q ^ 2 - 1) * (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) := by ring
+  have : q ^ 14 - q ^ 12 + q ^ 10 - q ^ 8 + q ^ 6 - q ^ 4 + q ^ 2 - 1
+      = (q ^ 2 - 1) * (q ^ 4 + 1) * (q ^ 8 + 1) := by ring
   rw [this]; positivity
 
 /-- **Confinement keeps one chirality of each.** For every unit `q > 1` of an ordered
-commutative ring, the condition `χ ≥ 0` rejects the ruled `μ` and keeps its mirror,
-keeps the ruled `τ` and rejects its mirror, and holds with equality on `e`. -/
+commutative ring, the condition `χ ≥ 0` rejects the ruled `μ` and the ruled `τ` and keeps
+both mirrors, and holds with equality on `e`. -/
 theorem confinement_chirality (q : Fˣ) (hq : 1 < (q : F)) :
     chi q wordE = 0 ∧
     chi q wordMu < 0 ∧ 0 < chi q (mirror wordMu) ∧
-    0 < chi q wordTau ∧ chi q (mirror wordTau) < 0 := by
+    chi q wordTau < 0 ∧ 0 < chi q (mirror wordTau) := by
   have hq5 : 0 < (q : F) ^ 5 := by have : (0 : F) < q := by linarith
+                                   positivity
+  have hq7 : 0 < (q : F) ^ 7 := by have : (0 : F) < q := by linarith
                                    positivity
   refine ⟨chi_e q, ?_, ?_, ?_, ?_⟩
   · have := chi_mu q; have := numMu_pos (q : F) hq
@@ -232,9 +232,9 @@ theorem confinement_chirality (q : Fˣ) (hq : 1 < (q : F)) :
   · have := chi_muBar q; have := numMu_pos (q : F) hq
     exact pos_of_mul_pos_right (by linarith) hq5.le
   · have := chi_tau q; have := numTau_pos (q : F) hq
-    exact pos_of_mul_pos_right (by linarith) hq5.le
+    exact neg_of_mul_neg_right (by linarith) hq7.le
   · have := chi_tauBar q; have := numTau_pos (q : F) hq
-    exact neg_of_mul_neg_right (by linarith) hq5.le
+    exact pos_of_mul_pos_right (by linarith) hq7.le
 
 end Signs
 

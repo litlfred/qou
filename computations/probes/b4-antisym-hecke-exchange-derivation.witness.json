@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T08:02:48.177044+00:00",
-  "commitSha": "a263f4f7040df3b4785a5fd050c39f56371cce84",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T23:58:17.125222+00:00",
+  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "assertions": [
     {
       "name": "candidate1_antisym_hecke_gives_negative_det",
@@ -21,23 +21,24 @@
   "durationMs": 0,
   "computation": "b4-antisym-hecke-exchange-derivation",
   "scriptFile": "b4_antisym_hecke_exchange_derivation.py",
-  "scriptHash": "2b4ad1410947",
-  "scriptCommitSha": "d1e8e0dee29ecb44a97a453f1d0d1c73443ca1ef",
+  "scriptHash": "ad04ae15d7e7",
+  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -71,5 +72,7 @@
     "spec": "docs/design/2026-07-06-gap-a4-b4-branching-projector-construction-spec.md",
     "status": "naive principled exchanges fail; correct entries = open derivation (writhe structure)"
   },
-  "auditOnly": true
+  "auditOnly": true,
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

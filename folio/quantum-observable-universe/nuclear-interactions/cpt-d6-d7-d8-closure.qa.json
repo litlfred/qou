@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9b7ba22790bb",
+          "ts": "73ce5d230274",
+          "lean": "07a696912e44",
+          "lean_statement": "ad2e0a75fcd9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-cpt-parity-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:49:27.659Z",
+        "reviewed_sha": "b19189153e4ec0efd5224555ead27bd921081978",
+        "evidence": "normalised_qcpt_law and qcpt_law match items 1-2: data (-a, z-a), RHS (mu^-1)^e(w) = mu^-e(w), writhe_cpt = -e, any N (no N hypothesis), arbitrary CommRing; lean-direct exit 0, axioms propext/Classical.choice/Quot.sound only.",
+        "notes": "Checked stdα sign (true=sigma, false=sigma-a), markov_inv (z-a), isNormaliser_inv (mu^-2(z-a)=z, mu^-1(z-a)=mu z), proof steps mirror_law+markov_reverse via markov_transfer uniqueness. Minor: the 'mu^-1 normalises (-a,z-a), D=mu z' clause is proved by isNormaliser_inv, not by the lean.ref; normalised_qcpt_law takes any unit mu (more general, no IsNormaliser hypothesis); Lean requires cyclicity which the statement folds into 'normalised Markov trace'. No measured values."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:49:27.659Z"
+}

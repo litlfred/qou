@@ -51,36 +51,80 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 import sys
 from pathlib import Path
 
-import numpy as np
+import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as Q_FLOAT  # noqa: E402
-from experimental_constants import M_E_MEV  # noqa: E402
-from hecke_characters import partitions_of, dim_q  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+
+DPS = 85
+set_compute_dps(DPS)
+
+from q_parameter import q_at  # noqa: E402
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, M_E_MEV  # noqa: E402
+from hecke_characters import build_seminormal_matrices_mp, partitions_of, young_hooks  # noqa: E402
 from lp_dual_solver import solve_psd_operator_selection_sdp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from binding_k_solver import (  # noqa: E402
-    per_block_evaluation, load_wenzl_weights,
-)
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
-from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
+from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
 
-Q0 = float(Q_FLOAT)
+Q0 = q_at(DPS)
 HERE = Path(__file__).parent
 
 # Deuteron ²H: A=2, n_0=6. Constituents {p, n}; canonical atomic braid 6_2.
 N0 = 6
 A = 2
-# B_AME(D) = 2.224566 MeV — RECORDED FOR RESIDUAL REPORTING ONLY. It is NOT
-# fed into any selection / objective / normalization below. Its sole use is
-# the final honest residual print.
+# B_AME(D) = 2.2245662 MeV — RECORDED FOR RESIDUAL REPORTING ONLY. It is NOT
+# fed into any selection / objective / normalization below.
 B_AME_D_MEV = AME_B_DEUTERON_MEV_VALIDATION
 
-# The substrate-only PSD-feasible inter-nucleon binding for ²H, selected by
-# binding_k_enumerator.py (shortest PSD-feasible word in {σ_3, σ_3^{-1}},
-# Markov-fingerprint ranked — NO B_AME). σ_3^2 = Hopf link L_H crossing the
-# proton strand-triple with the neutron strand-triple in B_6.
+# The substrate-only PSD-feasible inter-nucleon binding for ²H: σ_3^2 = Hopf L_H.
 K_WORD_SUBSTRATE = [3, 3]
+
+
+def _fmt(v) -> str:
+    return fmt(v, strip_zeros=True)
+
+
+def _q_int_mp(k: int, q: mp.mpf) -> mp.mpf:
+    if k == 0:
+        return mp.mpf(0)
+    return (q ** k - q ** (-k)) / (q - mp.mpf(1) / q)
+
+
+def _dim_q_mp(shape: tuple[int, ...], q: mp.mpf) -> mp.mpf:
+    num = mp.mpf(1)
+    for k in range(1, sum(shape) + 1):
+        num *= _q_int_mp(k, q)
+    den = mp.mpf(1)
+    for hk in young_hooks(shape):
+        den *= _q_int_mp(hk, q)
+    return num / den
+
+
+def _per_block_evaluation_mp(braid_word: list[int], n_0: int, q: mp.mpf) -> dict:
+    """85-dps mpmath evaluation of χ^λ(K) and symmetric-part PSD check across λ ⊢ n_0."""
+    h = q - mp.mpf(1) / q
+    tol = -mp.mpf("1e-9")
+    out = {}
+    for sh_list in partitions_of(n_0):
+        lam = tuple(sh_list)
+        sigmas, dim, _ = build_seminormal_matrices_mp(lam, q)
+        if dim == 0:
+            continue
+        I = mp.eye(dim)
+        M = mp.eye(dim)
+        for g in braid_word:
+            idx = abs(g) - 1
+            S = sigmas[idx] if g > 0 else (sigmas[idx] - h * I)
+            M = M * S
+        chi = mp.fsum(M[i, i] for i in range(dim))
+        Msym = (M + M.T) / 2
+        eigs = mp.eigsy(Msym, eigvals_only=True)
+        min_eig = min(eigs[i] for i in range(dim))
+        out[lam] = {
+            "chi": chi,
+            "psd_within_tol": bool(min_eig >= tol),
+        }
+    return out
 
 
 def main() -> int:
@@ -93,65 +137,48 @@ def main() -> int:
     print(f"  substrate-only binding K (Hopf, from enumerator) = σ_{K_WORD_SUBSTRATE}")
     print()
 
-    w = WitnessBuilder("gap-a1-binding-k-sdp-feasibility", engine="python")
+    w = WitnessBuilder("gap-a1-binding-k-sdp-feasibility", engine="mpmath")
 
-    # ── Step 2: per-block χ^λ(K) at H_6(q_0). ──────────────────────────
-    K_eval = per_block_evaluation(K_WORD_SUBSTRATE, N0, q=Q0)
-    wenzl = load_wenzl_weights(N0)
-    if not wenzl:
-        n_part = sum(1 for _ in partitions_of(N0))
-        wenzl = {tuple(p): 1.0 / n_part for p in partitions_of(N0)}
+    # ── Step 2: per-block χ^λ(K) at H_6(q_0) in 85-dps mpmath. ──────────
+    K_blocks = _per_block_evaluation_mp(K_WORD_SUBSTRATE, N0, q=Q0)
 
-    per_lambda = []
-    for lam, blk in K_eval["per_block"].items():
-        y = wenzl.get(lam, 0.0)
+    per_lambda_mp = []
+    for lam, blk in K_blocks.items():
+        y = y_lambda_wenzl_bridge_numeric(lam, Q0)
         chi = blk["chi"]
-        per_lambda.append({
+        ychi = y * chi
+        per_lambda_mp.append({
             "lambda": list(lam),
             "chi_K": chi,
             "y_lambda": y,
-            "y_chi": y * chi,
-            "abs_y_chi": abs(y * chi),
-            "dim_q": float(dim_q(lam, Q0_PROTON)),
+            "y_chi": ychi,
+            "abs_y_chi": abs(ychi),
+            "dim_q": _dim_q_mp(lam, Q0),
             "psd_within_tol": blk["psd_within_tol"],
         })
-    per_lambda.sort(key=lambda r: r["abs_y_chi"], reverse=True)
-    dominant = per_lambda[0]
+    per_lambda_mp.sort(key=lambda r: r["abs_y_chi"], reverse=True)
+    dominant = per_lambda_mp[0]
 
     print("  Step 2 — per-block χ^λ(K) at H_6(q_0):")
     print(f"    {'λ':<16}{'χ^λ(K)':>12}{'y_λ':>12}{'|y_λ·χ^λ|':>14}{'dim_q':>8}")
-    for r in per_lambda:
-        # Wenzl weights now arrive as mpf; float() is for display only.
+    for r in per_lambda_mp:
         print(f"    {str(tuple(r['lambda'])):<16}{float(r['chi_K']):>12.6f}"
               f"{float(r['y_lambda']):>12.6f}{float(r['abs_y_chi']):>14.6f}"
-              f"{r['dim_q']:>8.3f}")
+              f"{float(r['dim_q']):>8.3f}")
     print(f"    dominant λ*(K) = {tuple(dominant['lambda'])} "
           f"(by |y_λ·χ^λ|)")
     print()
 
     # ── Step 3: operator-selection SDP over K's blocks (dual fields). ──
-    # Channels = Wedderburn blocks; cost t_λ = -|y_λ·χ^λ(K)| so the SDP's
-    # selected channel is the dominant block. G = I (diagonal PSD lift).
-    t = -np.array([r["abs_y_chi"] for r in per_lambda])
-    G = np.eye(len(per_lambda))
-    # Pinned, not `auto`: `auto` picks clarabel-MPFR or scipy-f64 by
-    # whether the Rust binary happens to be built, so the same script
-    # yields different numbers on different boxes. QOU_REQUIRE_CLARABEL=1
-    # makes a missing binary an error rather than a changed answer.
-    # Bean `qou/ftuv`.
-    sdp = solve_psd_operator_selection_sdp(t, G, n_target=1.0, backend="clarabel")
+    t_mp = [-r["abs_y_chi"] for r in per_lambda_mp]
+    k_chan = len(t_mp)
+    G_mp = [[mp.mpf(1 if i == j else 0) for j in range(k_chan)] for i in range(k_chan)]
+    sdp = solve_psd_operator_selection_sdp(t_mp, G_mp, n_target=mp.mpf(1), backend="clarabel")
     sdp_d = sdp.to_dict()
-    # The diagonal-lift SDP delegates to the operator-selection LP, so the
-    # LP-style dual variables live in Z_star = [y0_star, *y_star] and the
-    # primal in X_star. Surface them under the canonical LP-dual field names
-    # (y0_star, y_star, active_set) so the lp_dual_witness_validator passes —
-    # per AGENTS.md "LP/SDP duals — first-class infra".
     Z = list(sdp_d.get("Z_star") or [])
     if Z:
         sdp_d["y0_star"] = float(Z[0])
         sdp_d["y_star"] = [float(v) for v in Z[1:]]
-        # Full-precision companions from the MPFR solve (Z_star_str is
-        # None only on an f64 path, which the pinned backend rules out).
         Z_s = list(sdp_d.get("Z_star_str") or [])
         if Z_s:
             sdp_d["y0_star_str"] = Z_s[0]
@@ -159,9 +186,6 @@ def main() -> int:
     else:
         sdp_d["y0_star"] = float("nan")
         sdp_d["y_star"] = []
-    # Active set: Frobenius-positivity constraints tight at the optimum
-    # (y_star[i] > 0). For the diagonal lift G = I these are the unselected
-    # channels; the dominant block is the complementary x_i^* > 0.
     sdp_d["active_set"] = [
         i for i, yi in enumerate(sdp_d["y_star"]) if yi > 1e-9
     ]
@@ -173,22 +197,10 @@ def main() -> int:
     print()
 
     # ── Step 4: the DECISIVE map test (χ^λ(K) → Δ_λ → B). ──────────────
-    # The Schur-Weyl identity |tr_M(𝓑_K)| = Σ_λ y_λ χ^λ(𝓑_K) holds exactly;
-    # with Δ_λ ≡ 0 the formula reproduces the CONSTITUENT mass (zero binding).
-    # The binding lives entirely in the Δ_λ profile, and Δ_λ is DEFINED via
-    # the mass-functor per-block component M_λ(K) which K's CHARACTER does
-    # not supply. Quantify the underdetermination.
-    sum_y_chi = sum(r["y_chi"] for r in per_lambda)   # = tr_M(𝓑_K)-like sum
-    n_unknowns = len(per_lambda)                      # p(6) = 11
-    n_equations = 1                                   # B(K) = m_e Σ y χ Δ
-
-    # The single binding constraint, were B_AME supplied (it is NOT used to
-    # SELECT anything — shown only to demonstrate the 1-equation/11-unknown
-    # underdetermination explicitly):
-    #   B_AME_D = m_e · Σ_λ y_λ χ^λ Δ_λ
-    # Any Δ profile on the hyperplane {Δ : m_e·Σ y_λ χ^λ Δ_λ = B_AME_D}
-    # satisfies it; the solution set is a (11−1)=10-dim affine subspace.
-    constraint_rhs_in_me_units = B_AME_D_MEV / M_E_MEV  # ≈ 4.353
+    sum_y_chi = mp.fsum(r["y_chi"] for r in per_lambda_mp)
+    n_unknowns = len(per_lambda_mp)
+    n_equations = 1
+    constraint_rhs_in_me_units = B_AME_D_MEV / M_E_MEV
     print("  Step 4 — DECISIVE map test χ^λ(K) → Δ_λ → B:")
     print(f"    Σ_λ y_λ·χ^λ(K) (Schur-Weyl-like sum)   = {float(sum_y_chi):+.6f}")
     print(f"    binding eq:  B/m_e = Σ_λ y_λ χ^λ Δ_λ   (target |B|/m_e ≈ "
@@ -196,13 +208,12 @@ def main() -> int:
     print(f"    unknowns {{Δ_λ}} : p(6) = {n_unknowns}")
     print(f"    equations       : {n_equations}")
     print(f"    → underdetermined: {n_unknowns - n_equations}-dim solution set")
-    print(f"    Δ_λ is DEFINED via M_λ(K) (mass-functor per-block MeV), which")
-    print(f"    K's CHARACTER χ^λ(K) does NOT supply. The only known map")
-    print(f"    χ^λ → M_λ is per_block_phi_q.fit_three_E0 — a LSQ fit of the")
-    print(f"    per-block scales E_0^λ to {{e⁻, p, n}} (DEPRECATED, a fit).")
+    print("    Δ_λ is DEFINED via M_λ(K) (mass-functor per-block MeV), which")
+    print("    K's CHARACTER χ^λ(K) does NOT supply. The only known map")
+    print("    χ^λ → M_λ is per_block_phi_q.fit_three_E0 — a LSQ fit of the")
+    print("    per-block scales E_0^λ to {e⁻, p, n} (DEPRECATED, a fit).")
     print()
 
-    # ── Verdict. ────────────────────────────────────────────────────────
     verdict = (
         "CIRCULAR — GAP-A-1 reduces to Δ_λ. Substrate-only data (q_0, χ^λ, "
         "y_λ, nucleon braids) DOES uniquely fix the binding operator K = σ_3^2 "
@@ -223,25 +234,35 @@ def main() -> int:
         print(f"    {line}")
     print("=" * 78)
 
-    # No assertion that depends on B_AME; the one assertion records that the
-    # SDP solved with strong duality (a substrate-only structural check).
-    # SDP strong duality: duality_gap should be ~0 (≤ 1e-6).
+    gap_str = sdp_d.get("duality_gap_str") or _fmt(mp.mpf(str(sdp_d["duality_gap"])))
     w.add_assertion(
         "operator_selection_sdp_duality_gap",
-        float(sdp_d["duality_gap"]),
-        0.0,
-        tolerance=1e-6,
+        gap_str,
+        "0",
+        tolerance="1e-6",
         source="solve_psd_operator_selection_sdp over K's Wedderburn blocks",
     )
-    # Underdetermination: solution-set dimension is p(6)-1 = 10 (> 0).
     w.add_assertion(
         "binding_equation_solution_set_dim",
-        float(n_unknowns - n_equations),
-        10.0,
-        tolerance=0.5,
+        n_unknowns - n_equations,
+        10,
+        tolerance=0,
         source="1 binding equation in p(6)=11 unknowns Δ_λ; M_λ(K) not "
                "supplied by χ^λ(K)",
     )
+
+    per_lambda_out = [
+        {
+            "lambda": r["lambda"],
+            "chi_K": _fmt(r["chi_K"]),
+            "y_lambda": _fmt(r["y_lambda"]),
+            "y_chi": _fmt(r["y_chi"]),
+            "abs_y_chi": _fmt(r["abs_y_chi"]),
+            "dim_q": _fmt(r["dim_q"]),
+            "psd_within_tol": r["psd_within_tol"],
+        }
+        for r in per_lambda_mp
+    ]
 
     w.set_description(
         "GAP-A-1 binding-operator-K SDP FEASIBILITY PROBE (operator-selection "
@@ -262,20 +283,21 @@ def main() -> int:
         "docs/audits/2026-05-31-gap-a1-binding-k-sdp-feasibility.md"
     )
     w.set_content_block("conj:canonical-knot-id-sdp")
-    w.add_parameter("q_0", Q0)
-    w.add_parameter("m_e_MeV", M_E_MEV)
+    w.add_parameter("q_0", _fmt(Q0))
+    w.add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
     w.add_parameter("atom", "deuteron")
     w.add_parameter("n_0", N0)
     w.add_parameter("K_word_substrate_only", K_WORD_SUBSTRATE)
-    w.add_parameter("B_AME_D_MeV_residual_report_only", B_AME_D_MEV)
+    w.add_parameter("B_AME_D_MeV_residual_report_only", fmt_datum(B_AME_D_MEV, 8))
 
-    w.add_data("per_lambda_chi_K", per_lambda)
+    w.add_data("weight_family", "markov_y_lambda_convention_D")
+    w.add_data("per_lambda_chi_K", per_lambda_out)
     w.add_data("dominant_lambda_K", dominant["lambda"])
-    w.add_data("sum_y_lambda_chi_lambda", sum_y_chi)
+    w.add_data("sum_y_lambda_chi_lambda", _fmt(sum_y_chi))
     w.add_data("operator_selection_sdp_dual", {
         **sdp_d,
-        "channel_lambdas": [r["lambda"] for r in per_lambda],
-        "channel_costs_t": t.tolist(),
+        "channel_lambdas": [r["lambda"] for r in per_lambda_mp],
+        "channel_costs_t": [_fmt(v) for v in t_mp],
         "interpretation": (
             "SDP over K's Wedderburn blocks; t_λ = -|y_λ·χ^λ(K)| so the "
             "selected channel is the dominant block λ*(K). Dual fields "
@@ -290,7 +312,7 @@ def main() -> int:
         "n_binding_equations": n_equations,
         "solution_set_dim": n_unknowns - n_equations,
         "binding_target_in_me_units_residual_report_only":
-            constraint_rhs_in_me_units,
+            _fmt(constraint_rhs_in_me_units),
         "map_chi_to_M_lambda": (
             "per_block_phi_q.fit_three_E0 — LSQ fit of E_0^λ to {e⁻,p,n}; "
             "DEPRECATED; the only known χ^λ→M_λ map and it is a FIT."

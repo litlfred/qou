@@ -134,6 +134,8 @@ def main() -> int:
                                   (str(v) if isinstance(v, Fraction) else v))
                               for k, v in r.items()})
         wb.add_data("checks", {k: bool(v) for k, v in checks.items()})
+        for k, v in checks.items():
+            wb.add_assertion(k, bool(v), True)
         print(f"witness: {wb.save({'q0Anchor': 'proton'})}")
     return 0 if all(checks.values()) else 1
 

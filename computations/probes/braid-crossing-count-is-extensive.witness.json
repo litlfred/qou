@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:44:49.550974+00:00",
-  "commitSha": "30a1ec51defdbe45fd8be6128d01e6c6e8530f77",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T23:13:46.955131+00:00",
+  "commitSha": "1cebe64309089ae0be581f23b0e3571f1db62683",
   "assertions": [
     {
       "name": "crossing_count_is_exactly_twelve_A_minus_one",
@@ -15,7 +15,7 @@
     },
     {
       "name": "neither_ratio_is_constant",
-      "computed": "2.27895073695095047262924621279",
+      "computed": "2.27895073695095202223977150761",
       "expected": "2.279",
       "passed": true,
       "tolerance": "0.01",
@@ -24,26 +24,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 119,
+  "durationMs": 182,
   "computation": "braid-crossing-count-is-extensive",
   "scriptFile": "braid_crossing_count_is_extensive_probe.py",
-  "scriptHash": "4a478adce1e8",
-  "scriptCommitSha": "6e12848654b32a2aa7a0c7ed7889dcaeb4c5890c",
+  "scriptHash": "a595246b2a48",
+  "scriptCommitSha": "1cebe64309089ae0be581f23b0e3571f1db62683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -56,44 +54,44 @@
     "chain": {
       "2": {
         "crossings": 23,
-        "deficit_MeV": "16.1978178935005979726679443915",
-        "deficit_per_crossing": "0.704252951891330346637736712673",
-        "deficit_per_A23": "10.2039858631926181202654513364"
+        "deficit_MeV": "16.1978178935005965953527644875",
+        "deficit_per_crossing": "0.704252951891330286754468021197",
+        "deficit_per_A23": "10.203985863192617252611257586"
       },
       "4": {
         "crossings": 47,
-        "deficit_MeV": "8.54910578700119594533588878294",
-        "deficit_per_crossing": "0.181895867808536083943316782616",
-        "deficit_per_A23": "3.39271487991828007861361334613"
+        "deficit_MeV": "8.54910578700119319070552897508",
+        "deficit_per_crossing": "0.181895867808536025334160190959",
+        "deficit_per_A23": "3.3927148799182789854378306105"
       },
       "6": {
         "crossings": 71,
-        "deficit_MeV": "23.2731650805017939180038331744",
-        "deficit_per_crossing": "0.32779105747185625236625117147",
-        "deficit_per_A23": "7.04835792136027851212545806369"
+        "deficit_MeV": "23.2731650805017897860582934626",
+        "deficit_per_crossing": "0.327791057471856194169835119192",
+        "deficit_per_A23": "7.04835792136027726075156995183"
       },
       "8": {
         "crossings": 95,
-        "deficit_MeV": "17.1900515740023918906717775659",
-        "deficit_per_crossing": "0.180947911305288335691281869114",
-        "deficit_per_A23": "4.29751289350059797266794439147"
+        "deficit_MeV": "17.1900515740023863814110579502",
+        "deficit_per_crossing": "0.180947911305288277699063767896",
+        "deficit_per_A23": "4.29751289350059659535276448754"
       },
       "12": {
         "crossings": 143,
-        "deficit_MeV": "18.3725693610035878360076663488",
-        "deficit_per_crossing": "0.12847950602100411074131235209",
-        "deficit_per_A23": "3.50522363663996242165547665452"
+        "deficit_MeV": "18.3725693610035795721165869252",
+        "deficit_per_crossing": "0.128479506021004052951864244232",
+        "deficit_per_A23": "3.50522363663996084502317373359"
       },
       "16": {
         "crossings": 191,
-        "deficit_MeV": "19.7597575480047837813435551317",
-        "deficit_per_crossing": "0.103454228000025045975620707496",
-        "deficit_per_A23": "3.11196680944379147635304711857"
+        "deficit_MeV": "19.7597575480047727628221159003",
+        "deficit_per_crossing": "0.103454228000024988287026784818",
+        "deficit_per_A23": "3.11196680944378974104465961787"
       }
     },
     "ratio_spreads": {
-      "deficit_per_crossing": "5.80738685606121239426289159394",
-      "deficit_per_A23": "2.27895073695095047262924621279",
+      "deficit_per_crossing": "5.80738685606121561138909084732",
+      "deficit_per_A23": "2.27895073695095202223977150761",
       "note": "recorded for completeness; the ARGUMENT is the monotonicity theorem, not these numbers -- they would not become evidence if they happened to be closer"
     },
     "what_the_route_needs_instead": {

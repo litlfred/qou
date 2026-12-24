@@ -1,6 +1,6 @@
 The Dimofte–Gaiotto–Gukov 3d–3d correspondence maps a hyperbolic 3-manifold $M^3$ to a 3d $\mathcal{N}{=}2$ gauge theory $T[M^3]$. The partition function $Z_{T[M^3]}(q)$ on a squashed 3-sphere $S^3_b$ equals the state-integral invariant of $M^3$ constructed from the quantum dilogarithm $\Phi_q$. Applied to the Borromean rings complement $\mathbf{S}^3 \setminus \mathcal{B}_3$, the 3d–3d theory $T[\mathbf{S}^3 \setminus \mathcal{B}_3]$ yields a partition function whose $h^4$ coefficient matches the framework's Markov-trace coefficient $h^4 = -3/4$.
 
-## Significance
+**Significance**
 
 The 3d–3d correspondence gives the framework a **gauge-theory
 realisation** of every hyperbolic-3-manifold mass formula.
@@ -36,7 +36,7 @@ This is **mirror symmetry** in the sense that the framework's mass
 formula and a quantum-field-theory partition function on a curved
 spacetime are two computations of the same hyperbolic invariant.
 
-## Structural position
+**Structural position**
 
 - **GB filtration.** None: the duality is at the partition-function
   / observable level, not at a specific Hecke-element level.
@@ -48,11 +48,11 @@ spacetime are two computations of the same hyperbolic invariant.
   bar-symmetry corresponds to the parity-reversal of the squashed
   3-sphere $S^3_b \to S^3_{1/b}$.
 
-## Which theory the DGG construction produces (literature)
+**Which theory the DGG construction produces (literature)**
 
 The construction cited in Open Question 1 does not by itself produce the theory the dictionary above assumes. For a knot complement $N$ the theory $T^{DGG}[N]$ built from an ideal triangulation has as its vacua only a subset of the irreducible flat $SL(2,\mathbb{C})$ connections on $N$, because a triangulation captures only part of the character variety; it therefore describes a subsector of the six-dimensional theory $T^{6d}[N]$, not all of it, and generically carries only a $U(1)$ flavour symmetry where $T^{6d}$ carries $su(2)$ \cite[§2.3]{arxiv-1803.04009v2}. The same source gives a topological criterion for when that $U(1)$ enhances to $SU(2)$ or $SO(3)$ \cite[§3]{arxiv-1803.04009v2}, and identifies the field-theoretic operation that corresponds to Dehn filling, which builds theories for closed $3$-manifolds \cite[§4.1]{arxiv-1803.04009v2}. All three statements are made for a $3$-manifold with a single torus boundary. The Borromean complement $\mathbf{S}^3 \setminus \mathcal{B}_3$ has three cusps, so whether the criterion or the filling operation transfers to it has not been checked, and the equality of partition functions stated at the top of this block should be read as holding at most for the subsector that $T^{DGG}$ realises.
 
-## Open questions
+**Open questions**
 
 1. Identify the 3d $\mathcal{N}{=}2$ theory $T[\mathcal{B}_3]$
    explicitly (Dimofte–Gaiotto–Gukov 2014 provides the construction).
@@ -65,10 +65,10 @@ The construction cited in Open Question 1 does not by itself produce the theory 
 3. Closing the conjecture remains distant: the QFT-side
    formalisation it would require has not been developed.
 
-## Cross-references
+**Cross-references**
 
-- [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](../mass-theory/borromean-bloch-group-element.md)
+- [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](#quantum-observable-universe:conj:borromean-bloch-group-element)
   — K-theoretic regulator parallel
-- [Kashaev–Murakami–Murakami volume conjecture](../mass-theory/kashaev-volume-conjecture.md)
+- [Kashaev–Murakami–Murakami volume conjecture](#quantum-observable-universe:conj:kashaev-volume-conjecture)
   — Volume Conjecture is the leading-order 3d–3d statement
 - [Dimofte–Gaiotto–Gukov 2014; Terashima–Yamazaki 2011]

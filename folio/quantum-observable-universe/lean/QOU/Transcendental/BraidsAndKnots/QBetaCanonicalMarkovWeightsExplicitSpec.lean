@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.QBetaPerBlockChiClosedFormsReal
+import QOU.Transcendental.BraidsAndKnots.QBetaPerBlockChiClosedFormsReal.DeltaTauMSurrogateTaylorCoeff7
 import QOU.BraidsAndKnots.QBetaCanonicalMarkovWeightsDerived
 
 /-!

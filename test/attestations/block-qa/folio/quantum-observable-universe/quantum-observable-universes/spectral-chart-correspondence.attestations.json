@@ -212,6 +212,21 @@
         "reviewed_at": "2026-12-08T00:13:47.146Z",
         "reviewed_sha": "24f603e0ea6b9e761dba24f36be9fede5b1d7fe2",
         "notes": "Statement (units x,y with xy=q yx => (xy^-1)(x^-1y)=q^-1, q=1 case) matches spectral_chart_correspondence and spectral_chart_classical; braiding derivation is a marked Remark with conventions stated. Proof explains inverting the relation then regrouping; computation checked by hand."
+      },
+      {
+        "field_hash": {
+          "md": "846c7b03d47e",
+          "ts": "ab419e11b6ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent re-review (session 5a1c37cc, #15279): restated over any aether algebra R (with unit q in R^x); exact equivalence with QOU.SpectralChartCorrespondence.spectral_chart_correspondence preserved."
       }
     ],
     "proof-rater-strategy-clarity": [

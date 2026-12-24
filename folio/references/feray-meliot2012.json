@@ -5,9 +5,9 @@
     "docId": "arxiv-1001.2180v2",
     "dir": "library/arxiv-1001.2180v2",
     "pdf": "library/arxiv-1001.2180v2/1001.2180v2.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 27,
-    "sections": 27,
+    "sections": 31,
     "arxiv": "1001.2180v2"
   },
   "type": "article-journal",

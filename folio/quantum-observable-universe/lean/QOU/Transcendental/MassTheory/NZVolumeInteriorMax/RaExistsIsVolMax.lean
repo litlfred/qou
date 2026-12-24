@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax.RaExistsPosGlue
 import QOU.Transcendental.MassTheory.NZVolumeCritical
+import QOU.Transcendental.MassTheory.NZVolumeCritical.ExistsNzSolutionOfInteriorMax
 import QOU.MassTheory.RaLAngleStructure
 import QOU.MassTheory.TetraplecticNahmQuadraticClassification
 
@@ -29,11 +30,11 @@ noncomputable section
 
 /-- **Unconditional Interior Volume Maximum on `RᵃL` (`a ≥ 3`).**
 For every `a ≥ 3`, the Lobachevsky volume functional attains an interior maximum
-`IsVolMax (raA a) (raB a) α β` on the `RᵃL` angle-structure polytope. -/
+`IsVolMax (raAE a) (raBE a) α β` on the `RᵃL` angle-structure polytope. -/
 theorem ra_exists_isVolMax {a : ℕ} (h3 : 3 ≤ a) :
-    ∃ α β : Fin (a + 1) → ℝ, IsVolMax (raA a) (raB a) α β := by
+    ∃ α β : Fin (a + 1) → ℝ, IsVolMax (raAE a) (raBE a) α β := by
   obtain ⟨α_in, β_in, hpos_in, hglue_in⟩ := ra_exists_pos_glue h3
-  have hne : (closedPolytope (raA a) (raB a)).Nonempty :=
+  have hne : (closedPolytope (raAE a) (raBE a)).Nonempty :=
     ⟨(α_in, β_in),
       ⟨fun j => ⟨(hpos_in j).1.le, (hpos_in j).2.1.le, (hpos_in j).2.2.le⟩, hglue_in⟩⟩
   obtain ⟨p, hp, hmax⟩ := exists_isMaxOn_closedPolytope hne

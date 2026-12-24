@@ -1,0 +1,28 @@
+check [3]=[2]^2-1: 0
+m_eta8^2/m_pi^2 = (2*R*x + x**2 - 2*x - 1)/((x - 1)*(x + 1))
+with R=[3][4]: (2*x**6 - 6*x**4 + 5*x**2 - 2*x - 1)/((x - 1)*(x + 1))
+singular coefficient 2[2]-[3]=0 at x = [1 - sqrt(2), 1 + sqrt(2)] (|x|<2 -> never for real q>0)
+[3]=0 at x = [-1, 1]
+F1 series in eps=x-2: 47/3 + 442*eps/9 + 1160*eps**2/27 + O(eps**3)
+q=1 GMO baseline (eps=0): (4R-1)/3 -> 4*R/3 - 1/3
+[2]-[1] (Alexander T(2,3))               x-roots=[1.0000000]  real-q roots: NONE
+[3]-[2] (Alexander T(2,5))               x-roots=[-0.61803399, 1.6180340]  real-q roots: NONE
+[4]-[3] (Alexander T(2,7))               x-roots=[-1.2469796, 0.44504187, 1.8019377]  real-q roots: NONE
+[5]-[4] (Alexander T(2,9))               x-roots=[-1.5320889, -0.34729636, 1.0000000, 1.8793852]  real-q roots: NONE
+[6]-[5] (Alexander T(2,11))              x-roots=[-1.6825071, -0.83083003, 0.28462968, 1.3097215, 1.9189859]  real-q roots: NONE
+[7]-[6] (Alexander T(2,13))              x-roots=[-1.7709121, -1.1361295, -0.24107336, 0.70920977, 1.4970215, 1.9418836]  real-q roots: NONE
+[8]-[7] (Alexander T(2,15))              x-roots=[-1.8270909, -1.3382612, -0.61803399, 0.20905693, 1.0000000, 1.6180340, 1.9562952]  real-q roots: NONE
+[2]-1 (Delta 3_1)                        x-roots=[1.0000000]  real-q roots: NONE
+[2]^2-3 (A_q factor, 9504233)            x-roots=[-1.7320508, 1.7320508]  real-q roots: NONE
+[3]^2-5 (A~_q factor)                    x-roots=[-1.7989074, 1.7989074, -1.1117859*I, 1.1117859*I]  real-q roots: NONE
+[2] (2nd Okubo)                          x-roots=[0]  real-q roots: NONE
+2[2]-[3] (eq.20 pole)                    x-roots=[-0.41421356, 2.4142136]  real-q roots: [2.41421356237309504880168872421]
+q^1([2]-[1]) = q**2 - q + 1  | cyclotomic roots, |q|=1
+q^2([3]-[2]) = q**4 - q**3 + q**2 - q + 1  | cyclotomic roots, |q|=1
+q^3([4]-[3]) = q**6 - q**5 + q**4 - q**3 + q**2 - q + 1  | cyclotomic roots, |q|=1
+q^4([5]-[4]) = (q**2 - q + 1)*(q**6 - q**3 + 1)  | cyclotomic roots, |q|=1
+q^5([6]-[5]) = q**10 - q**9 + q**8 - q**7 + q**6 - q**5 + q**4 - q**3 + q**2 - q + 1  | cyclotomic roots, |q|=1
+q^6([7]-[6]) = q**12 - q**11 + q**10 - q**9 + q**8 - q**7 + q**6 - q**5 + q**4 - q**3 + q**2 - q + 1  | cyclotomic roots, |q|=1
+q^7([8]-[7]) = (q**2 - q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**8 + q**7 - q**5 - q**4 - q**3 + q + 1)  | cyclotomic roots, |q|=1
+eq.21 f_K^2/f_pi^2 as fn of x: -x/(2*(x**2 - 2*x - 1)) ; at x=2: 1
+d/dx at x=2: 5/2  -> f_K>f_pi needs x>2 i.e. REAL q

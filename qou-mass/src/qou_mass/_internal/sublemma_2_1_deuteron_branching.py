@@ -45,7 +45,7 @@ sys.path.insert(0, str(HERE))
 
 from char_fast import chi_lambda_fast_mp  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
-from q_parameter import Q as Q0, Q_MP, Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP, Q_50_DIGIT_STR  # noqa: E402
 import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 
@@ -182,7 +182,7 @@ def main() -> int:
     print(f"  partitions of 6: {parts_6}  ({len(parts_6)} total)")
 
     # ─── Step 1: Compute Hecke characters ────────────────────────
-    print(f"\n  Computing Hoefsmit characters at q_0 = {float(Q0):.6f}...")
+    print(f"\n  Computing Hoefsmit characters at q_0 = {Q_50_DIGIT_STR[:8]}...")
     # χ^μ(β_p) for μ ⊢ 3
     chi_p = {}
     chi_n = {}

@@ -1,7 +1,7 @@
 /-
 # The isospin-type class at level 4 is a singleton
 
-`folio/quantum-observable-universe/mass-theory/mass-coefficient-shadow-price-proof.md`
+`mass-theory/mass-coefficient-shadow-price-proof.md` (retired to fsh-guts)
 classifies each partition's scaling function by its content sum
 `c(λ) = Σ_{(i,j)∈λ} (j - i)`:
 

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.429Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "Standard Model Parameter and Categorical Gauge Ledger"
+msgid "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger"
 msgstr ""
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
@@ -31,12 +31,32 @@ msgstr ""
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "Archimedean truncation and colour--orbital gates"
+msgid "Archimedean truncation, Fermi sign channel, and five-strand Bring count"
 msgstr ""
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "The 26 parameters of the Standard Model"
+msgid "Hypercharge Witt glue, Bring elliptic quotients, and Pendleton--Ross heavy-quark focusing"
+msgstr ""
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Chirality--hypercharge alignment, Bring-$A_4$ Type-I seesaw PMNS mixing, and $A_5$ orbital gates"
+msgstr ""
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "The 26 parameters of the Standard Model: fermion masses and skew-Cayley CKM mixing"
+msgstr ""
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Electroweak gauge couplings, Left--Right chiral thresholds, and one-loop running"
+msgstr ""
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Strong-CP skew-Cayley factorization, Weinberg-operator neutrinos, and Plancherel Higgs lock"
 msgstr ""
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts

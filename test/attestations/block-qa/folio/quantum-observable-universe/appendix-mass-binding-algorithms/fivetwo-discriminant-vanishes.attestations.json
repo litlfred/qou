@@ -214,6 +214,26 @@
         "reviewed_at": "2026-12-07T23:42:48.950Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "Lean exists_unit_circle_disc_zero proves exists x, |x|=1 and disc x=0, via disc_eq_Q, IVT on Q over (-2,-1) and the lift onCircle; matches statement and Steps 2-4. disc expansion and disc=x^4 Q(x+1/x) rechecked with sympy; Q(-2)=49, Q(-1)=Q(1)=Q(2)=-23. Step 5 (zero discriminant with nonzero leading coefficient gives a repeated root) is standard algebra stated in the narrative, not in Lean. Cone compiled lean-direct; axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "d2d75b0c5ecd",
+          "ts": "e52d5eb1af04"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:proof-drain-molecular-binding-2026-12-07 at 2026-12-07T23:42:48.950Z (md hash 3a1e46b5c8e1) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:proof-drain-molecular-binding-2026-12-07",
+          "reviewed_at": "2026-12-07T23:42:48.950Z",
+          "md": "3a1e46b5c8e1"
+        }
       }
     ]
   }

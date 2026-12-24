@@ -38,6 +38,7 @@ export default conjecture({
     "operator-completeness",
     "dark-sector",
     "hecke-kernel",
+    "key-result",
   ],
   authorNotes: [
     {

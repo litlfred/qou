@@ -59,7 +59,6 @@ theorem casimir_eq_of_expansions (t : A →ₗ[K] K) (b b' : ι → A) (d d' : �
     (hb : ∀ y : A, ∑ i, t (y * b' i) • b i = y)
     (hd : ∀ y : A, ∑ p, t (d p * y) • d' p = y) :
     ∑ p, d p * d' p = ∑ i, b i * b' i := by
-  classical
   calc ∑ p, d p * d' p
       = ∑ p, (∑ i, t (d p * b' i) • b i) * d' p := by
         exact Finset.sum_congr rfl fun p _ => by rw [hb (d p)]

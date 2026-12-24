@@ -8,8 +8,8 @@ msgstr ""
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "Standard Model Parameter and Categorical Gauge Ledger"
-msgstr "Registre des paramètres du Modèle standard et de la jauge catégorique"
+msgid "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger"
+msgstr "Interface avec le Modèle standard, anomalies de jauge et registre des 26 paramètres"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
@@ -23,15 +23,47 @@ msgstr "Réalisation de Hecke et invariant d'hypercharge"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "Archimedean truncation and colour--orbital gates"
-msgstr "Troncature archimédienne et points de contrôle couleur–orbitale"
+msgid "Archimedean truncation, Fermi sign channel, and five-strand Bring count"
+msgstr "Troncature archimédienne, canal de signe de Fermi et décompte de Bring à cinq brins"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "The 26 parameters of the Standard Model"
-msgstr "Les 26 paramètres du Modèle standard"
+msgid "Hypercharge Witt glue, Bring elliptic quotients, and Pendleton--Ross heavy-quark focusing"
+msgstr "Recollement de Witt de l'hypercharge, quotients elliptiques de Bring et focalisation des quarks lourds de Pendleton–Ross"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Chirality--hypercharge alignment, Bring-$A_4$ Type-I seesaw PMNS mixing, and $A_5$ orbital gates"
+msgstr "Alignement chiralité–hypercharge, mélange PMNS à bascule de type I sur Bring–$A_4$ et portes orbitales $A_5$"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "The 26 parameters of the Standard Model: fermion masses and skew-Cayley CKM mixing"
+msgstr "Les 26 paramètres du Modèle standard : masses des fermions et mélange CKM de Cayley gauche"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Electroweak gauge couplings, Left--Right chiral thresholds, and one-loop running"
+msgstr "Couplages de jauge électrofaibles, seuils chiraux gauche–droite et évolution à une boucle"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Strong-CP skew-Cayley factorization, Weinberg-operator neutrinos, and Plancherel Higgs lock"
+msgstr "Factorisation de Cayley gauche de CP fort, neutrinos de l'opérateur de Weinberg et verrouillage de Plancherel du Higgs"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
 msgid "Results surface, gating objects, and open problems"
 msgstr "Surface des résultats, objets de contrôle et problèmes ouverts"
+
+#~ msgctxt "title"
+#~ msgid "Standard Model Parameter and Categorical Gauge Ledger"
+#~ msgstr "Registre des paramètres du Modèle standard et de la jauge catégorique"
+
+#~ msgctxt "title"
+#~ msgid "Archimedean truncation and colour--orbital gates"
+#~ msgstr "Troncature archimédienne et points de contrôle couleur–orbitale"
+
+#~ msgctxt "title"
+#~ msgid "The 26 parameters of the Standard Model"
+#~ msgstr "Les 26 paramètres du Modèle standard"

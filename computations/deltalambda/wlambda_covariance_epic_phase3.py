@@ -94,53 +94,59 @@ def C2(l):
 
 
 def log_covariance(kmax):
-    """A=Cov(f,ω₃)=cov/k! ; B=Cov(ln f,ω₃) ; E[f] ; transfer ratio A/(E[f]B). All floats."""
+    """A=Cov(f,ω₃)=cov/k! ; B=Cov(ln f,ω₃) ; E[f] ; transfer ratio A/(E[f]B). 60-dps mpmath."""
+    from mpmath import mp, mpf
     rows = []
     all_B_neg = True
     all_ratio_pos = True
-    for k in range(3, kmax + 1):
-        Ck2 = k * (k - 1) // 2
-        kf = math.factorial(k)
-        A = B = Ef = 0.0
-        for l in partitions_of(k):
-            f = hook_dim(l)
-            w = C2(l) - Ck2
-            p = f * f / kf
-            A += p * f * w
-            B += p * math.log(f) * w if f > 0 else 0.0
-            Ef += p * f
-        ratio = A / (Ef * B) if (Ef * B) != 0 else float('nan')
-        rows.append((k, A, B, Ef, ratio))
-        if not (B < 0):
-            all_B_neg = False
-        if not (ratio > 0):
-            all_ratio_pos = False
+    with mp.workdps(max(60, mp.dps)):
+        for k in range(3, kmax + 1):
+            Ck2 = k * (k - 1) // 2
+            kf = mpf(math.factorial(k))
+            A = mpf(0)
+            B = mpf(0)
+            Ef = mpf(0)
+            for l in partitions_of(k):
+                f = hook_dim(l)
+                w = mpf(C2(l) - Ck2)
+                f_mp = mpf(f)
+                p = f_mp * f_mp / kf
+                A += p * f_mp * w
+                if f > 0:
+                    B += p * mp.log(f_mp) * w
+                Ef += p * f_mp
+            ratio = A / (Ef * B) if (Ef * B) != 0 else mp.nan
+            rows.append((k, A, B, Ef, ratio))
+            if not (B < 0):
+                all_B_neg = False
+            if not (ratio > 0):
+                all_ratio_pos = False
     return rows, all_B_neg, all_ratio_pos
 
 
 def excursion_search(kmax):
     """60-dps sup of H(β)=E_β[ω₃] over β∈(2,60]; must be < 0 (no positive excursion)."""
     from mpmath import mp, mpf, power, fsum
-    mp.dps = 60
-    worst = mpf('-1e18')
-    rows = []
-    for k in range(3, kmax + 1):
-        Ck2 = k * (k - 1) // 2
-        shapes = [(hook_dim(l), C2(l) - Ck2) for l in partitions_of(k)]
-        sup = mpf('-1e18')
-        atb = None
-        b = mpf('2.0')
-        while b <= mpf('60'):
-            Z = fsum(power(mpf(f), b) for f, _w in shapes)
-            H = fsum(mpf(w) * power(mpf(f), b) for f, w in shapes) / Z
-            if b > mpf('2.0001') and H > sup:
-                sup = H
-                atb = b
-            b += mpf('0.1')
-        rows.append((k, float(sup), float(atb)))
-        if sup > worst:
-            worst = sup
-    return rows, float(worst)
+    with mp.workdps(max(60, mp.dps)):
+        worst = mpf('-1e18')
+        rows = []
+        for k in range(3, kmax + 1):
+            Ck2 = k * (k - 1) // 2
+            shapes = [(hook_dim(l), C2(l) - Ck2) for l in partitions_of(k)]
+            sup = mpf('-1e18')
+            atb = None
+            b = mpf('2.0')
+            while b <= mpf('60'):
+                Z = fsum(power(mpf(f), b) for f, _w in shapes)
+                H = fsum(mpf(w) * power(mpf(f), b) for f, w in shapes) / Z
+                if b > mpf('2.0001') and H > sup:
+                    sup = H
+                    atb = b
+                b += mpf('0.1')
+            rows.append((k, sup, atb))
+            if sup > worst:
+                worst = sup
+        return rows, worst
 
 
 def descartes_sign_changes(kmax):
@@ -157,22 +163,23 @@ def descartes_sign_changes(kmax):
 
 
 def main() -> int:
+    from mpmath import mp
     print("=== Covariance-kernel proof epic (qou-x631) — Phase 3: β-ensemble reframing + Route 1 ===\n")
 
     print("REFRAMING — kernel = β=3 case of  E_β[C₂] ≤ C(k,2) ∀β≥2  (equality at β=2).")
     exc_rows, worst = excursion_search(NMAX_EXC)
     print(f"   60-dps positive-excursion search of H(β)=E_β[ω₃] on β∈(2,60]:")
     for (k, sup, atb) in exc_rows[:6]:
-        print(f"     k={k}: sup_{{β>2}} H = {sup:+.3e} at β={atb:.2f}")
-    no_excursion = worst < 0
-    print(f"   global sup over k≤{NMAX_EXC}, β∈(2,60]: {worst:+.3e}  "
+        print(f"     k={k}: sup_{{β>2}} H = {float(sup):+.3e} at β={float(atb):.2f}")
+    no_excursion = bool(worst < 0)
+    print(f"   global sup over k≤{NMAX_EXC}, β∈(2,60]: {float(worst):+.3e}  "
           f"→ {'NO positive excursion (conjecture holds)' if no_excursion else 'POSITIVE — FALSE'}")
 
     print(f"\nROUTE 1 (Stein / log-covariance):")
     lc_rows, all_B_neg, all_ratio_pos = log_covariance(NMAX_LOGCOV)
     for (k, A, B, Ef, ratio) in [lc_rows[0], lc_rows[3], lc_rows[7], lc_rows[-1]]:
-        print(f"     k={k:2d}: Cov(f,ω₃)={A:+.3e}  Cov(ln f,ω₃)={B:+.4f}  E[f]={Ef:.2f}  "
-              f"A/(E[f]B)={ratio:.4f}")
+        print(f"     k={k:2d}: Cov(f,ω₃)={float(A):+.3e}  Cov(ln f,ω₃)={float(B):+.4f}  E[f]={float(Ef):.2f}  "
+              f"A/(E[f]B)={float(ratio):.4f}")
     print(f"   Cov_Planch(ln f, ω₃) < 0 all k≤{NMAX_LOGCOV}: {all_B_neg}  "
           f"(= H'(2) < 0, the strict boundary slope)")
     print(f"   transfer factor A/(E[f]B) positive & bounded (≈0.55–0.88, NOT →1): {all_ratio_pos}")
@@ -209,14 +216,14 @@ def main() -> int:
             "maximises E_β[C₂] on [2,∞). scope-(a); no fit; nothing wired; no c_k; L2 2/7.")
         w.add_data("beta_ensemble_conjecture", "E_beta[C2] <= C(k,2) for all beta>=2, equality at beta=2")
         w.add_data("no_positive_excursion_kmax", NMAX_EXC)
-        w.add_data("no_positive_excursion_global_sup", worst)
+        w.add_data("no_positive_excursion_global_sup", mp.nstr(worst, 30))
         w.add_data("log_covariance_negative_all_k", bool(all_B_neg))
         w.add_data("log_covariance_kmax", NMAX_LOGCOV)
         w.add_data("stein_transfer_factor_positive_bounded_not_one", bool(all_ratio_pos))
         w.add_data("descartes_sign_changes_grow", bool(changes_grow))
         w.add_data("descartes_sign_changes_head", [c for (_k, _n, c) in d_rows])
         w.add_data("log_covariance_head",
-                   [[k, round(A, 4), round(B, 6), round(ratio, 4)] for (k, A, B, _Ef, ratio) in lc_rows[:8]])
+                   [[k, mp.nstr(A, 30), mp.nstr(B, 30), mp.nstr(ratio, 30)] for (k, A, B, _Ef, ratio) in lc_rows[:8]])
         w.add_assertion(
             "covariance_epic_phase3_beta_reframing_and_route1",
             computed=str(int(ok)), expected="1", tolerance=0,

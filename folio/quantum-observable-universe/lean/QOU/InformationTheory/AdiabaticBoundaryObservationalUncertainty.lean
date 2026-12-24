@@ -608,9 +608,10 @@ def probeGenRaise (R : Type*) [CommRing R] : Matrix (Fin 2) (Fin 2) R :=
 
 /-- **`h²` Scaling & Non-Vanishing Equivalence of Berry Commutator Holonomy (`[CommRing R]`):**
 For `wᵢ = h • Mᵢ` (`h = q - q⁻¹` in `def:observation`), `[h • M₁, h • M₂] = (h ^ 2) • [M₁, M₂]`,
-and on the canonical $2 \times 2$ probe pair `(probeGenDiag, probeGenRaise)` over an integral domain
-`R`, the Berry commutator vanishes **if and only if** `h = 0` (`q = ±1`). -/
-theorem berry_holonomy_nonvanishing_iff {R : Type*} [CommRing R] [IsDomain R] (h : R) :
+and on the canonical $2 \times 2$ probe pair `(probeGenDiag, probeGenRaise)` over any commutative
+ring `R`, the Berry commutator vanishes **if and only if** `h² = 0`; in a reduced ring this says
+`h = 0` (`pow_eq_zero_iff`). -/
+theorem berry_holonomy_nonvanishing_iff {R : Type*} [CommRing R] (h : R) :
     (∀ M₁ M₂ : Matrix (Fin 2) (Fin 2) R,
       (h • M₁) * (h • M₂) - (h • M₂) * (h • M₁) =
         (h ^ 2) • (M₁ * M₂ - M₂ * M₁)) ∧
@@ -618,7 +619,7 @@ theorem berry_holonomy_nonvanishing_iff {R : Type*} [CommRing R] [IsDomain R] (h
       (h • probeGenRaise R) * (h • probeGenDiag R)) 0 1 = h ^ 2) ∧
     (((h • probeGenDiag R) * (h • probeGenRaise R) -
       (h • probeGenRaise R) * (h • probeGenDiag R) =
-        (0 : Matrix (Fin 2) (Fin 2) R)) ↔ h = 0) := by
+        (0 : Matrix (Fin 2) (Fin 2) R)) ↔ h ^ 2 = 0) := by
   have hscale : ∀ M₁ M₂ : Matrix (Fin 2) (Fin 2) R,
       (h • M₁) * (h • M₂) - (h • M₂) * (h • M₁) =
         (h ^ 2) • (M₁ * M₂ - M₂ * M₁) := by
@@ -642,10 +643,9 @@ theorem berry_holonomy_nonvanishing_iff {R : Type*} [CommRing R] [IsDomain R] (h
       rw [hzero]
       rfl
     rw [hentry] at h0
-    exact pow_eq_zero h0
+    exact h0
   · intro hh
-    subst hh
-    simp
+    rw [hscale, hh, zero_smul]
 
 /-- Exact Laurent-polynomial squared Frobenius norm (halved) of `[h ρ(σ₀), h ρ(σ₁)]` in the 2D
 Hoefsmit representation `(2, 1)` of `H_3(q)`:

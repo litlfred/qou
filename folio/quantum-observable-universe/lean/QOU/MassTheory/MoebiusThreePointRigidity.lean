@@ -38,11 +38,11 @@ quadratics, proved here by two subtractions.
 six-point branch locus `B` is determined by its action on three of those points, so the
 map `Stab(B) → Sym(B)` is injective and `Stab(B)` is finite of order at most `6·5·4`.
 
-**Does not close:** the *group packaging* — assembling `Stab(B)` as a subgroup of
-`PGL₂` and exhibiting the injection as a group homomorphism into `S₆` — which is
-bookkeeping over Mathlib's `Matrix.GeneralLinearGroup` and is still prose. Nor does it
-touch the geometric half of the covering step (that an automorphism of `Σ` permutes `B`
-at all), which stays prose in #6769 / #7185 / #7208 and is flagged there.
+**Proved elsewhere:** the *group packaging*, `Stab(B)` acting on `B` by a homomorphism
+with only scalars in its kernel, is `ProjectiveFrame.exists_smul_of_mem_ker` in
+`MathlibExt.ProjectiveFrame`, for any dimension. The geometric half of the covering step,
+that an automorphism of `Σ` permutes `B`, is `BranchLocus.mem_branchLocus_iff` in
+`MathlibExt.BranchLocusSymmetry`.
 
 Together with `QOU.Mass.BranchLocusFiniteOrder` — which proves the scaling case of
 finiteness by pigeonhole — the two halves of "every base automorphism preserving `B` has
@@ -69,7 +69,7 @@ import Mathlib.Tactic
 -- `moebius_id_of_three_fixed_of_eigenlines` recovers `moebius_id_of_three_fixed` at `w = 1`.
 namespace QOU.Mass.MoebiusThreePointRigidity
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- **A quadratic with three distinct roots is the zero quadratic.**
 
@@ -161,6 +161,7 @@ theorem quadratic_eq_of_three_agree (A₁ B₁ C₁ A₂ B₂ C₂ x y z : K)
       (by linear_combination hx) (by linear_combination hy) (by linear_combination hz)
   exact ⟨by linear_combination hA, by linear_combination hB, by linear_combination hC⟩
 
+omit [IsDomain K] in
 /-- **Trace-zero Möbius involution identity (cleared coordinates).**
 Any Möbius matrix `(a, b; c, -a)` of trace zero satisfies the Cayley–Hamilton
 involution identity `(a·(a·w + b) + b·(c·w - a)) = (a² + b·c)·w` and
