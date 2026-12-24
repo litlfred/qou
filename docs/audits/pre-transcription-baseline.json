@@ -3457,9 +3457,6 @@
   "QOU/MathlibExt/WeightedMonomialInvariants.lean": {
    "stage": 3
   },
-  "QOU/MathlibExt/WeilLowerBound/ChartTower.lean": {
-   "stage": 4
-  },
   "QOU/MathlibExt/WeilLowerBound/FrobeniusCount.lean": {
    "stage": 4
   },
@@ -3488,7 +3485,7 @@
    "stage": 4
   },
   "QOU/MathlibExt/WeilLowerBound/TwistedSum.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Nuclear/A3AntiSelfAdjointLift.lean": {
    "stage": 4

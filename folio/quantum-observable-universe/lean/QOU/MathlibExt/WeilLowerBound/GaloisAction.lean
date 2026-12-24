@@ -1,4 +1,5 @@
 import QOU.MathlibExt.WeilLowerBound.TwistedSum
+import QOU.MathlibExt.WeilLowerBound.FrobeniusPower
 
 /-!
 # The Galois group acting on an integral closure, and Frobenius elements
@@ -15,11 +16,11 @@ set_option linter.unusedSectionVars false
 
 namespace GaloisCount
 
-/-- `f` acts on `B ⧸ Q` as the `q`-th power map, `q = #k`: for every `z ∈ B` the image `f z` is
+/-- `f` acts on `B ⧸ Q` as the `q`-th power map: for every `z ∈ B` the image `f z` is
 in `B` and `f z ≡ z ^ q mod Q`. -/
-def IsFrobOn (k : Type*) [Fintype k] {B L : Type*} [CommRing B] [CommRing L] [Algebra B L]
+def IsFrobOn (q : ℕ) {B L : Type*} [CommRing B] [CommRing L] [Algebra B L]
     (f : L → L) (Q : Ideal B) : Prop :=
-  ∀ z : B, ∃ y : B, algebraMap B L y = f (algebraMap B L z) ∧ y - z ^ Fintype.card k ∈ Q
+  ∀ z : B, ∃ y : B, algebraMap B L y = f (algebraMap B L z) ∧ y - z ^ q ∈ Q
 
 variable (A K L B : Type*) [CommRing A] [CommRing B] [Field K] [Field L]
   [Algebra A K] [Algebra B L] [IsFractionRing A K]
@@ -45,9 +46,9 @@ theorem smulCommClass_galAction :
 
 variable {A K L B}
 
-theorem isFrobAt_iff_on (k : Type*) [Fintype k] (σ : L ≃ₐ[K] L) (Q : Ideal B) :
+theorem isFrobAt_iff_on (q : ℕ) (σ : L ≃ₐ[K] L) (Q : Ideal B) :
     letI := galAction A K L B
-    IsFrobAt k σ Q ↔ IsFrobOn k σ Q := by
+    IsFrobAt q σ Q ↔ IsFrobOn q σ Q := by
   letI := galAction A K L B
   constructor
   · intro h z
