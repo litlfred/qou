@@ -4303,6 +4303,15 @@ import QOU.Nuclear.WindingLatticeNormForm
 import QOU.Nuclear.WritheNormalisation
 import QOU.Nuclear.YekutieliTrefoilDiscretization
 import QOU.Nuclear.Zeta4DescentCarrier
+import QOU.Nuclear.QuartetK4Share
+import QOU.Nuclear.QuartetLoopHalf
+import QOU.Nuclear.QuartetSingletClosure
+import QOU.Nuclear.LikeWeightSymmetryContent
+import QOU.Nuclear.PauliLadderVacuumScalar
+import QOU.Nuclear.ModularLevelWeight
+import QOU.Nuclear.FccLayerOscillatorCount
+import QOU.Nuclear.LadderTransferLinear
+import QOU.Nuclear.QuartetFromRankTwo
 import QOU.Observations.AngleStructureExistence
 import QOU.Observations.AngleStructureFeasibility
 import QOU.Observations.AppendixSurreals
