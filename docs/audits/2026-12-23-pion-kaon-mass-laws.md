@@ -12,7 +12,7 @@ shift, `ε` the kaon's share of it, and `2m_s = ρ(m_u + m_d)`.
 | Form `B(m_a + m_b)` | **Derived** for the bar-even pair mass, with `B = κ`. **False** for the pair mass read at `q` alone, unless `q = q⁻¹` | `pair_even_form`, `form_of_even`, `pair_form_iff` |
 | Strange ratio `ρ` | **Independent** of the word, the strand weights' form and the pair mass | `ratio_share_shift_free` |
 | Reading as mass squared | **An extra input.** The form cannot hold for a mass and for its square | `square_not_form` |
-| Conjecture as stated, `ε` free | **Excludes nothing** if `pp ≠ p0` over a field with `2 ≠ 0` | `laws_free_share` |
+| Laws with a strange ratio, `ε` free | **Excludes nothing** if `pp ≠ p0` over a field with `2 ≠ 0` | `laws_free_share` |
 | Electromagnetic addend | **Contradicts** the conjecture at each share it names, if `d > 0` and `m_u ≤ m_d` | `share_gt_core`, `core_gt_shares` |
 
 ## 1. The word
@@ -44,7 +44,7 @@ For fixed `ρ` and `ε` the five laws are equivalent to one relation (`laws_iff`
 Without the strange ratio they are a change of variables, for every `ε` (`laws_without_ratio`).
 The ledger row for `m_u/m_d` uses only the extraction, which does not use the strange ratio.
 
-**The block is out of date.** It states `ρ = 3[3]²`. The owner retired that postulate on 2026-12-18 in favour of
+**The strange ratio is removed from the block** (owner card 2026-12-24). It stated `ρ = 3[3]²`, which the owner retired on 2026-12-18 in favour of
 `ρ = 2[3][4] - 1`, and `prop:strange-ratio-from-kaon-pion-core` shows that the two disagree.
 
 ## 4. The electromagnetic addend
@@ -90,6 +90,7 @@ computed on the lattice (arXiv:1604.07112, arXiv:1807.05556; FLAG 2024, arXiv:24
 Lett. 51, 2351 (1983), treats inequalities among hadron masses, the natural external source for `d > 0`. Of
 these, only the search entries were seen in this session; no number is quoted from them.
 
-## Paper change proposed, not applied
+## Paper change applied
 
-In `conj:chiral-light-quark-mass-laws`, remove the retired strange ratio, or replace it by `2[3][4] - 1`.
+`conj:chiral-light-quark-mass-laws` no longer states a strange ratio. What remains is satisfied by any four
+masses (`laws_without_ratio`), so it defines the quark weights and predicts nothing by itself.

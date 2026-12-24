@@ -205,11 +205,11 @@ structure Laws (ρ ε B u d s D p0 pp kp k0 : R) : Prop where
   strange : 2 * s = ρ * (u + d)
 
 open QOU.StandardModel.QuarkMassConditionalConjectures in
-/-- The class of the conjecture is `Laws` at `ρ = 3 [3]²`. -/
-theorem laws_of_class (q qi B u d s D ε p0 pp kp k0 : R)
-    [h : ChiralLightQuarkMassLaws R q qi B u d s D ε p0 pp kp k0] :
-    Laws (3 * qThree q qi ^ 2) ε B u d s D p0 pp kp k0 :=
-  ⟨h.pi0_law, h.pip_law, h.kp_law, h.k0_law, h.strange_ratio⟩
+/-- The class of the conjecture together with a strange ratio `ρ` is `Laws`. -/
+theorem laws_of_class (ρ B u d s D ε p0 pp kp k0 : R)
+    [h : ChiralLightQuarkMassLaws R B u d s D ε p0 pp kp k0] (hs : 2 * s = ρ * (u + d)) :
+    Laws ρ ε B u d s D p0 pp kp k0 :=
+  ⟨h.pi0_law, h.pip_law, h.kp_law, h.k0_law, hs⟩
 
 /-- The one relation among the four masses. -/
 theorem Laws.relation {ρ ε B u d s D p0 pp kp k0 : R} (h : Laws ρ ε B u d s D p0 pp kp k0) :
