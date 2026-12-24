@@ -4,14 +4,14 @@ Run of 2026-12-24, `edge.py`, witness `edge.out.json`. No measured value enters 
 
 **Result.** For the production cell energy at N = Z, the largest binding over clusters of A sites is
 
-B(A) = 15.3788 A − 18.2116 A^(2/3) + 1.5294 A^(1/3) + 3.104 + … MeV.
+B(A) = 15.3788 A − 18.2116 A^(2/3) + 1.5294 A^(1/3) + 3.103 + … MeV.
 
 | Coefficient | Value (MeV) | Before |
 |---|---|---|
 | a_vol | 15.378765 | the same |
 | a_surf | 18.211575 | 18.360107 (`wulff.py`) |
 | a_edge | −1.529389 | not known |
-| constant | +3.1036 in B | not known; not preregistered, found while checking P3 |
+| constant | +3.1029 in B | not known; not preregistered, found while checking P3 |
 
 **How it follows.** On the clusters |x|+|y|+|z| ≤ n, |x|,|y| ≤ a, |z| ≤ b the deficit a_vol A − B is exactly one quadratic polynomial in
 (n, a, b), and A is a cubic one. The polynomial from ten clusters gives eleven others to more than 40 digits. The rest is the minimum of the
