@@ -133,6 +133,23 @@
         },
         "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement. Paper diagonal is d2,d1 (braid-correct, checked with sympy); Lean keeps !![d1,b;b,d2], and the trace, det and Hecke quadratic it proves are invariant under the swap, as the statement and Lean docstring now say."
+      },
+      {
+        "field_hash": {
+          "md": "97d1e0e78420",
+          "ts": "ca698d1cf0e0",
+          "lean": "df664bd4a2b7",
+          "lean_statement": "5b254c932a46"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:commring-wording-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_tree": "26324d2e5f8e71604a8d97d214a4b042ddd9ef7b",
+        "evidence": "hoefsmit_V21_cos_symmetrization: [CommRing R], IsUnit q, IsUnit (q^2+1), IsUnit zeta, b^2 = d1 d2 + 1; Hecke quadratic for both matrices, trace q - q^{-1}, determinant -1, and invariance of the symmetrised character. Lean needs no hypothesis on 2 (it uses Ring.inverse); the text assumes 2 is a unit so that cos_alg has its meaning. The square root b in an extension is the Lean statement applied to that extension.",
+        "notes": "Re-review after 'field' became 'commutative ring' and 'nonzero' became 'unit'. Same agent that made the wording change, so not an independent review."
       }
     ],
     "proof-statement-integrity": [
