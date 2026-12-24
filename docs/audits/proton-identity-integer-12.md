@@ -108,3 +108,22 @@ Facts used (SnapPy 3.3.2, Rolfsen, Kassel–Turaev):
 3. *No second test.* κ is fixed by the same two words that define the gap. It becomes a prediction only on a third particle word that is a closed braid: zero for any knot, and n! for a pure braid on n strands at its braid index.
 
 Until premise 1 is derived, κ is a stated hypothesis, and the 12 stays Selected. Putting κ into the paper needs an owner card.
+
+## 9. Checks of κ = χ_reg(π_β) on words other than the proton and the muon
+
+Particle words are the paper's own (`particles-defined/`, `knot-particle-dictionary`, `lepton-ladder-relation`). κ counts n! when the word's permutation is the identity, and 0 otherwise.
+
+| Particle | Word | Permutation | κ | Mass law in the paper | Consistent? |
+|---|---|---|---|---|---|
+| electron | σ₀σ₁σ₀ ∈ B₃ | transposition | 0 | the unit | yes |
+| muon (ladder word) | σ₀⁴σ₁⁻¹ ∈ B₃ | transposition | 0 | no constant | yes |
+| tau | σ₀⁶σ₁⁻¹ ∈ B₃ | transposition | 0 | Koide resolvent, no constant | yes |
+| proton, neutron | pure cubes (σ₀σ₁^{∓1})³ ∈ B₃ | identity | 6 | −12 = −2·6 (proton); the neutron uses the same cube | yes for the proton; the neutron prediction is the same constant |
+| W⁺, Z | σ₀⁴, σ₀⁶ ∈ B₂ | identity | 2 | electroweak; no braid constant | predicts a shift of order 2 m_e · dim, about 2 × 10⁻⁵ relative, below the present W and Z uncertainties |
+| π⁺, K⁺ | σ₀² ∈ B₂ | identity | 2 | scale not derived (Vol = 0, `meson-scale-independence`) | no test: the meson scale is a calibration input |
+
+**Result.** No word in the paper contradicts κ. Every lepton word is non-pure and its law has no constant, which is the pattern κ predicts. The leptons are not independent of the muon, though, because the same rule covers all three. The first independent tests are the two-strand pure words W and Z. There κ predicts a constant about 10× smaller than the present measurement uncertainty, so it is untestable today.
+
+**What fixes the evaluation.** The paper treats the word, not the link, as the particle's data. W⁺ = σ₀⁴ ∈ B₂ and μ⁻ = σ₀⁴σ₁⁻¹ ∈ B₃ have the same closure T(2,4) and differ by one Markov stabilisation (`knot-particle-dictionary`: "the class alone does not decide the particle"). So κ evaluated at the dictionary word is consistent with how the paper already distinguishes particles. In particular it assigns W a vacuum and the muon none. This answers the question of where κ is evaluated, though it does not derive κ. Note that the muon's dictionary word is σ₀⁴σ₁⁻¹; the figure-eight enters only through Vol(4_1). Both readings of the muon give κ = 0.
+
+**Derivation attempt: obstruction 3.** The mass functional uses the Markov trace tr_M with z = q³/(q² + 1), and z → 1/2 at q = 1. At q = 1 the Markov trace of a permutation with c cycles on n strands is z^{n−c}. That is never zero, so no specialisation of the paper's trace equals the regular character, which vanishes off the identity. For example, F_W(1) for a 3-cycle is 6 · z² = 3/2, while κ = 0. The regular character therefore cannot come from the trace that already appears in the identity, at q = 1 or anywhere else. A second trace is needed: the regular, symmetrising trace of S_n (or of H_n at q = 1). The present premises do not supply one. **This is the missing premise, stated exactly:** the mass functional must contain a vacuum term m_e · Tr_reg(π_β), and nothing in the premises puts a regular trace there. To derive it, one would have to show that the electron vacuum couples to the strand permutation through the regular representation. One candidate source is the coregular comodule of the Hopf-algebraic structure, which the paper uses elsewhere. That has not been checked.
