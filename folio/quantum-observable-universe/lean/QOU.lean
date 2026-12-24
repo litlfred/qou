@@ -3745,6 +3745,7 @@ import QOU.MassTheory.PerLoopMeasureBettiRoute
 import QOU.MassTheory.PerLoopMeasureShadowAssembly
 import QOU.MassTheory.PeriodMapWeightReduction
 import QOU.MassTheory.PhotonClaspChargeForm
+import QOU.MassTheory.PhotonWiringClasses
 import QOU.MassTheory.PhysicsProofGapsClosure
 import QOU.MassTheory.PinchedOctahedronDegenerate
 import QOU.MassTheory.PnBalancePointSpectralGap
