@@ -207,8 +207,9 @@ print("─" * 78)
 
 # Dressed quark masses from pair Skein formula
 # From terminal-resolution-proof: μ_u ≈ 311.10, μ_d ≈ 312.39
-mu_u = 311.10  # MeV
-mu_d = 312.39  # MeV
+from decimal import Decimal as _Decimal_q
+mu_u = float(_Decimal_q("311.10"))  # MeV
+mu_d = float(_Decimal_q("312.39"))  # MeV
 
 # Pair Skein mass: S_ab = (q·μ_a + q⁻¹·μ_b) / (q^½ + q^{-½})
 def pair_skein(mu_a, mu_b):

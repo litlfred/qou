@@ -47,8 +47,9 @@ import sys as _sys_cr  # noqa: E402
 from pathlib import Path as _Path_cr  # noqa: E402
 _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
 from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
+from _precision import fmt, set_compute_dps  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()
 
 
 def d_coeffs():
@@ -192,13 +193,13 @@ def main():
     wb.add_data("estimator_gap", (mp.nstr(gap, 6) if gap else None))
     wb.add_data("estimators_consistent", consistent)
     wb.add_data("verdict", verdict)
-    wb.add_assertion("extended_past_21", computed=float(KMAX), expected=31.0,
-                     tolerance=0.5, source="exact d_k extended from k=21 to k=31 (ORD 63)")
-    wb.add_assertion("class_C_positive_mild", computed=float(C_full > 0), expected=1.0,
-                     tolerance=0.5, source=f"log|d_k| = A+Bk+C·k·log k with C={float(C_full):.4f} "
+    wb.add_assertion("extended_past_21", computed=int(KMAX), expected=31,
+                     tolerance=0, source="exact d_k extended from k=21 to k=31 (ORD 63)")
+    wb.add_assertion("class_C_positive_mild", computed=1 if C_full > 0 else 0, expected=1,
+                     tolerance=0, source=f"log|d_k| = A+Bk+C·k·log k with C={float(C_full):.4f} "
                      f"(k≤31) vs {float(C_21):.4f} (k≤21) — still drifting, mild q-Gevrey")
-    wb.add_assertion("estimator_gap_persists", computed=float(gap if gap else 0), expected=0.17,
-                     tolerance=0.1, source=f"dlog-Padé vs root-test singularity gap {float(gap) if gap else 0:.3f} "
+    wb.add_assertion("estimator_gap_persists", computed=fmt(gap) if gap is not None else "0", expected="0.17",
+                     tolerance="0.1", source=f"dlog-Padé vs root-test singularity gap {float(gap) if gap else 0:.3f} "
                      "at k=31 (was ~0.17 at k=21) — persists ⇒ structural q-Gevrey drift, "
                      "not a finite-k shadow; Écalle/Φ_b is the only honest resummation")
     wb.save()

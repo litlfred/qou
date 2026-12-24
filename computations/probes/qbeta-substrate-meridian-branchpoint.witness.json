@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:46:07.883115+00:00",
-  "commitSha": "acfbf4344b505a01216fe99beb1d577cdf6e2978",
+  "computedAt": "2026-12-23T15:20:28.453164+00:00",
+  "commitSha": "24b8426ba1740346597af70dba4977df3bb70534",
   "assertions": [
     {
       "name": "saddle_nondegenerate_at_substrate",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 64,
   "computation": "qbeta-substrate-meridian-branchpoint",
   "scriptFile": "qbeta_substrate_meridian_branchpoint_probe.py",
-  "scriptHash": "0bb7303a7955",
-  "scriptCommitSha": "acfbf4344b505a01216fe99beb1d577cdf6e2978",
+  "scriptHash": "40c7689a969c",
+  "scriptCommitSha": "24b8426ba1740346597af70dba4977df3bb70534",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,7 +39,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

@@ -76,7 +76,8 @@ from witness_base import WitnessBuilder  # noqa: E402
 def markov_trace_at_q(braid: List[Tuple[int, int]], q_str: str,
                       n: int = 4, dps: int = 50) -> "mp.mpf":
     """Compute tr_M = Σ_λ y_λ · χ^λ(braid) at H_n(q) at given q (string)."""
-    mp.mp.dps = max(mp.mp.dps, dps)
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(mp.mp.dps, dps))
     shapes = wenzl_partitions_of(n)
     # y_λ at mpf precision
     y_vals = [y_lambda_wenzl_bridge_numeric(lam, q_str, dps=dps) for lam in shapes]
@@ -89,7 +90,8 @@ def markov_trace_at_q(braid: List[Tuple[int, int]], q_str: str,
 def fit_h_polynomial(values_at_q: list, h_vals: list, max_order: int = 6,
                      dps: int = 50) -> dict[int, "mp.mpf"]:
     """Fit y(h) = a_0 + a_2·h² + a_4·h⁴ + ... + a_{max_order}·h^{max_order}."""
-    mp.mp.dps = max(mp.mp.dps, dps)
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(mp.mp.dps, dps))
     even_orders = list(range(0, max_order + 1, 2))
     n_unknowns = len(even_orders)
     n_pts = len(h_vals)
@@ -333,7 +335,10 @@ def main() -> int:
             "the verdict is drawn from should be read as two entries, not "
             "three.")
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Markov-trace pre-screen of natural H_4 elements on generic test q values; no q0 evaluation",
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 

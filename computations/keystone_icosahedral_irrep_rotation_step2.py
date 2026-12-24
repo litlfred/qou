@@ -117,7 +117,10 @@ def main() -> int:
         "elementary icosahedral combinatorics (tower + character disagree). The map "
         "needs the deeper Bring-equivariant identity. Nothing wired; the BringFiberAction "
         "class stays without an instance (genuinely conditional).")
-    path = w.save()
+    path = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact A_5/SO(3) character convergence test; no q0 dependence",
+    })
     print(f"  witness -> {path}")
     return 0
 

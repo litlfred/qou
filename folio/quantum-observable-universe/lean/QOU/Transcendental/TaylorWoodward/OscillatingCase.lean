@@ -15,7 +15,6 @@ tetrahedron with the shifted edge lengths `2π (k j_ab + 1/2) / r(k)` and its ex
 The paper prints `+ 2 Vol` in the phase. With exterior angles Schläfli's formula is `2 dVol = ∑ l dθ`, so only the
 minus sign gives a phase whose derivative in `l` is the angle.
 
-Cited result: arxiv-math-0305113v3#theorem:9.0.6 (part; missing: (b) flat tetrahedra; (d) to (g) are in
-`SingleTermCases`)
+The other cases are in `FlatCase` and `SingleTermCases`, and the whole theorem is in `HyperbolicAsymptotics`.
 -- Ref: [arxiv-math-0305113v3] Taylor, Woodward, Theorem 9.0.6 (a)
 -/
