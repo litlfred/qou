@@ -18,3 +18,10 @@ preregistered here, a triangle's cell factor is of order 1e-7 of a bond's. That 
 ρ = 1.22, but the construction itself (the ports, the conjugation and the letter order) is chosen, not derived, so
 this is no result about the model's cell energy. It is recorded so that the preregistration is not left without its
 outcome.
+
+## Correction (2026-12-24 08:25Z)
+
+The bonds in this probe were bare crossings (σ, σ⁻¹ and their average). The ruled nucleon bond is e = q − σ
+(owner ruling 2026-12-07). So this construction does not use the model's bond, and its triangle number should not be
+read as a property of the model. The loop factor with e is in
+`/mnt/project-files/first-principles-2026-12-24/loop-of-bonds/result.md`.
