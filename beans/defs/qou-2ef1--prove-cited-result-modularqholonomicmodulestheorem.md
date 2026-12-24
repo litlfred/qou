@@ -56,3 +56,9 @@ Plan for the state integral (b = sqrt tau, Q = b + 1/b, zeta = z/b):
 2. That width is enough for the difference equation (28) with step b when |tau| < 3, and with step 1/b when |tau| > 1/3. So it extends to all zeta on each of the two domains, and the two agree by the identity theorem (domains are fibred over a convex set of b and contain zeta = 0).
 3. Identification: enough for |tau| = 1, Im tau > 0 (the arc accumulates). There z_k = z + k(1 - tau) keeps Re zeta fixed, and e(-z_k), e(-z_k/tau) both tend to 0. The difference D of the two sides solves both equations, so D = sum E_ij g~_i g_j with E elliptic. Moving the line past w = 0 shows D(z_k)/(leading term) -> 0, which gives E_11 = 0, E_01 + E_10 = 0 and E_00 + E_01(lambda - lambda~) = 0; the shift z -> z + tau changes lambda by 1 and not lambda~, so E = 0.
 Only the double pole at w = 0 is ever computed.
+
+## State 2026-12-24 01:50Z: proved (same thread, session https://claude.ai/code/session_01Qmmkt7aMbtG5aLD7EbsJCr)
+`QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17 : GWTheorem17` compiles, no `sorry`, axioms propext / Classical.choice / Quot.sound. Part (b) is `gwTheorem17b`. On a local branch until PR 18605 merges; copy at /mnt/project-files/gw17b/.
+Step 3 of the plan was done without elliptic functions: for |b| = 1 near tau = i the difference of the two sides is o(10^-k) along zeta + k(1/b - b), and two commuting three-term recurrences have no such solution (`Complex.LatticeRecursion.block_eq_zero`). The constant terms match by the logarithmic derivative of (qx;q) at x = 1 (`state_pole`) and theta'/theta under S (`thetaPrime_S`).
+Reusable: `Complex.StripRecursion.exists_extension` (strip to all zeta by a three-term recurrence), `Complex.integral_vertical_sub_eq_deriv` (line past a double pole), `Complex.Faddeev.lineState_sub`, `stateStrip_step`, `exists_state_extension`.
+The proof is over C: the statement is about analytic continuation, so no commutative-ring form applies.
