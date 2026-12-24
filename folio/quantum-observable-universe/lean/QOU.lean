@@ -607,6 +607,7 @@ import MathlibExt.ShiftRecurrence
 import MathlibExt.EulerCharExactSequence
 import MathlibExt.EulerCharFinite
 import MathlibExt.EquivariantBijection
+import MathlibExt.NormalizerQuotient
 import MathlibExt.EndEntries
 import MathlibExt.FaceCount
 import MathlibExt.SphereFaceCount
@@ -3599,6 +3600,8 @@ import QOU.MathlibExt.FunctionPoints.Points
 import QOU.MathlibExt.FunctionPoints.Separates
 import QOU.MathlibExt.ProjectiveZeros.Points
 import QOU.MathlibExt.RiemannHurwitz.BringOrbitsAndQuotients
+import QOU.MathlibExt.RiemannHurwitz.QuotientCanonical
+import QOU.MathlibExt.RiemannHurwitz.BringFixedPointTypes
 import QOU.MathlibExt.RiemannHurwitz.GenusFourMaximal
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Equation
