@@ -2311,7 +2311,10 @@ import QOU.Core.SegmentCollisionDatumAlgebra
 import QOU.Core.SpinOrbitSignBookkeeping
 import QOU.Core.SelfDualityDegree
 import QOU.Core.ShellTransitionKnot
+import QOU.Core.ClosedPolygon
+import QOU.Core.PositiveImaginaryPart
 import QOU.Core.SignedAreaVerticalPlane
+import QOU.Core.SmoothStep
 import QOU.Core.SinPiCut
 import QOU.Core.SingleCrossingAlwaysBinds
 import QOU.Core.SlotCoeffBounds
