@@ -12,7 +12,7 @@
   ],
   "label": "lem:riemann-hurwitz",
   "kind": "lemma",
-  "title": "Riemann--Hurwitz formula for a holomorphic map of Riemann surfaces",
+  "title": "Riemann--Hurwitz formula for a holomorphic map of compact Riemann surfaces",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-riemann-hurwitz"
   ],
