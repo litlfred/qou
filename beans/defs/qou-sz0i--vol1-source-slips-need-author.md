@@ -8,7 +8,7 @@ priority: normal
 tags:
     - source-slip
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-24T01:33:10Z
+updated_at: 2026-12-24T01:35:21Z
 related: [qou-4jgs]
 parent: qou-q4oa
 ---
@@ -53,3 +53,5 @@ Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting 
 2026-12-24: item 10 reads as fixed on main. Item 5: every page now writes the categorical Lagrangian the same way. Item 6: tau-notation.md names both readings, so it stays. Items 1, 4 and 8 are on two owner cards; item 1 also affects descent-lemma-su2 and descent-eigenspaces-su2 (the endomorphism space is infinite-dimensional, not 6-dimensional).
 
 2026-12-24: wording items approved (issue #18623, DR-2582); three SU(2) descent examples rewritten with the tangent group (DR-2583), waiting for an independent reading. A card asks about three neighbouring pages: recursive-brane-tower-su2, direct-limit-algebra-su2, mass-energy-equivalence-proof.
+
+2026-12-24 01:40Z: independent reading of the three rewritten SU(2) examples done (no wrong formula; weight normalisation now named). topological-mass-su2 relied on the old weight claim; card open (bin recommended). No derivation or predicted value uses that page. SU(2) PR held until both cards are answered.
