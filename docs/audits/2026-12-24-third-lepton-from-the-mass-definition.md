@@ -4,15 +4,19 @@ Owner, 2026-12-24 07:39:36Z, verbatim: *"I don't understand where you are guessi
 looking for where to fix terms, finding new ones etc. Rather this all should be derived. You are not starting from
 first principles."* Bean `qou-kbeq`. No paper text, scored number or label changes.
 
-**Result.** The mass definition and the lepton words give `m_μ² ≤ m_e m_τ` for every real `q ≠ 0`. The measured masses give
-`m_e m_τ = 0.081 m_μ²`. So the definition with these words does not describe the three charged leptons at any real `q`.
-The scored tau value, 3477.44, does not come from this chain. It comes from Koide's relation, which is an extra premise.
+**Result.** If the mass of a lepton is the framing-corrected trace of `def:mass-identity`, the paper's lepton words give
+`m_μ² ≤ m_e m_τ` for every real `q ≠ 0`. The measured masses give `m_e m_τ = 0.081 m_μ²`. So this one reading does not
+describe the three charged leptons at any real `q`.
+
+The paper does not use this reading for the muon and the tau. Row N5 of the named choices reads the muon by the volume rule
+and the tau by Koide's relation, and calls this a named hypothesis. With N5 and the calibrations taken as given, **the open
+premise is Koide's relation (K-b), at the tau.** The scored tau value, 3477.44, rests on it.
 
 ## The chain
 
 | Step | Source | Status |
 |---|---|---|
-| Five conditions on `(C, A, τ)` | `def:quantum-observable-universe` | postulates; they name no lepton |
+| Five conditions on `(C, A, τ)` | `def:quantum-observable-universe` | these five name no lepton; the paper's lepton rules are the named choices below |
 | The Frobenius form is the Jones–Markov trace | hypothesis inside `def:mass-identity` | assumed there |
 | Mass of a braid class = framing-corrected trace | `def:mass-identity` | definition |
 | Generation `g` is the class of `σ₀^{2g}`, `g = 1, 2, 3` | named choices N5, N26 | chosen |
@@ -40,9 +44,19 @@ the exact defect, and any number of terms. The inequality itself is Cauchy–Sch
 Not covered: complex `q`, words that are not a repeated positive step, and a mass that is not this trace. The muon's
 volume rule and Koide's relation are of the last kind. Neither follows from the definition.
 
+## The energy reading
+
+`def:mass-identity` also has an energy reading, `−q ∂_q log m`. The inequality above is about `m` and does not hold for this
+reading. At `q = 1` it gives 3, 6, 9, so the square of the second is larger than the product of the other two. At q₀ it gives
+2.693, 4.965, 6.986, with ratios 1 : 1.844 : 2.594. On a grid of rational `q` from 0.01 to 10 the second ratio stays below
+2.62 and the third below 4.36. So this reading does not give the measured ratios either. The grid is a computation, not a
+proof. The mass tower of `def:mass-tower-colour-fidelity` (N18, N20) was not evaluated on the lepton words.
+
 ## What is missing
 
-The first gap is not at the tau. It is at the muon: the definition gives 0.762 where 206.8 is measured. A derivation needs
-one of three things from the postulates: a different mass functional, a different rule for the words, or the step from
-the closed-braid value to a volume. Until then the muon and tau rows rest on the volume rule and on K-b, not on the
-postulates.
+Taken as given: N5, N26, the calibrations, and the volume rule for the muon. In the ideal layer that rule defines q₀
+(`def:three-calibration-discipline`). In the active evaluation q₀ comes from the proton, and the rule is the conjecture
+`conj:muon-lepton-relation`, which the muon row tests.
+
+Not given: K-b. N5 states it as a condition and says that nothing there proves it. The step from the trace of a lepton word to
+either rule is also not derived.
