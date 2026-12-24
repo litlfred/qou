@@ -99,6 +99,76 @@ Data appeared only in a separate column that decides nothing. Status: **negative
 whichever Higgs knot is ruled in. The owner ruled on 2026-12-19 01:09Z: label D¹ as fitted and add D⁴ as derived, in
 `higgs-t28`. The thread that owns W/Z/H is doing that in its own PR, and nothing there changes here.
 
+## 4. What the derived dressing gives for m_H (follow-on, 2026-12-19 03:50Z)
+
+Replacing the fitted exponents in `higgs-t28` (D¹ against W, D⁻¹ against Z) by the derived ones (D⁴ against W,
+D² against Z) multiplies both anchors by the same factor D³ = 1.0164345, D = [2]_{q₀}/2 at the proton q₀. Every other
+factor (P₄/P₂, P₄/P₃, 6/5, C_loop) is left as the block states it. Recomputed at 40 digits (mpmath, inputs
+m_W = 80.3692, m_Z = 91.1880 GeV as in the block):
+
+| C_loop | dressing | m_H from W (GeV) | m_H from Z (GeV) | vs PDG 125.20 |
+|---|---|---|---|---|
+| 1 − (2/(3π))ℏ_q² | fitted D¹ / D⁻¹ | 125.2299 | 125.2086 | +0.024 % |
+| 1 − (2/(3π))ℏ_q² | derived D⁴ / D² | 127.2880 | 127.2663 | +1.668 % (≈ 19σ) |
+| none | fitted D¹ / D⁻¹ | 125.4913 | 125.4699 | +0.233 % |
+| none | derived D⁴ / D² | 127.5537 | 127.5320 | +1.880 % |
+
+The first row reproduces the block's 125.230 / 125.208 GeV. Two consequences, scope (a):
+
+- **The W–Z anchor agreement survives the derived dressing** (the two anchors keep the same relative gap, 170 ppm in this recomputation), because
+  H/W and H/Z both move by D³. The agreement tests the W → Z step, which was already derived (D²), not the Higgs exponent.
+- **The derived exponent alone overshoots m_H by +1.67 %.** The match to the PDG window rests on the fitted exponent 1.
+  This constrains the remaining factors (6/5, C_loop, the P-ratio) and does not exclude the T(2,8) carrier: a missing
+  factor of D⁻³ (or an equivalent) would restore it, and none is derived.
+
+- **The C_loop question no longer discriminates.** The three C_loop candidates span 125.03–125.23 GeV under the
+  fitted exponent ([2026-12-13-higgs-braided-properties.md](2026-12-13-higgs-braided-properties.md)); times D³ they
+  span 127.08–127.29 GeV, all at least +1.50 % from PDG. The `6/5 = dim H₃ / dim Z(H₄)` reading
+  ([2026-11-28 audit](2026-11-28-higgs-algebraic-invariants-oqsu2-audit.md)) is unchanged by this; it is the product
+  of 6/5, C_loop and D⁴ that misses.
+
+- **The sewing rule alone gives 106.29 GeV.** Preregistered (project folder `mh-sewing-rule/`) before computing:
+  dropping both underived factors, m_H = m_W (P₄/P₂) D⁴ = 106.295 GeV and m_H = m_Z (P₄/P₃) D² = 106.277 GeV,
+  −15.1 % (≈ −172σ). Keeping 6/5 without C_loop gives 127.554 GeV (+1.88 %). So 6/5 is load-bearing and is not
+  supplied by the sewing rule, and with the derived exponent no listed C_loop brings the product into the window.
+
+No production number changes; nothing here is wired.
+
+## 5. Is 6/5 a per-carrier rank factor? (follow-on, 2026-12-19 11:20Z)
+
+The corpus reads 6/5 = dim H₃ / dim Z(H₄) = |S₃|/p(4) (`six_fifths_eq_S3_over_partitions4`). Preregistered
+(project folder `mh-six-fifths-per-carrier/`) before computing: if 6/5 is the n = 4 value of a factor
+r(n) = (n−1)!/p(n) carried by every carrier (W = T(2,4) → n = 2, Z = T(2,6) → n = 3, H = T(2,8) → n = 4), the
+W → Z step must carry r(3)/r(2) = 4/3 as well. One map and one r were tested; no alternative was scored.
+
+| Test | Value | vs PDG |
+|---|---|---|
+| m_Z/m_W = (P₃/P₂) D², no rank factor (corpus) | 1.1348070 | +170 ppm |
+| m_Z/m_W with r(3)/r(2) = 4/3 | 1.5130760 | +33.4 % |
+| m_H = m_W (P₄/P₂) D⁴ · 6/5 (H-only) | 127.554 GeV | +1.88 % |
+| m_H = m_W (P₄/P₂) D⁴ · r(4)/r(2) = 12/5 | 255.107 GeV | +104 % |
+
+Scope (a): 6/5 is not a per-carrier invariant on the slot ladder under this map. If it is categorical, it
+acts only on the gauge → scalar step (spin 1 → spin 0), which is how `higgs-t28` uses it, and a derivation has
+to come from that step. Nothing is wired.
+
+## 6. Can 6/5 come from the gauge → scalar step? (follow-on, 2026-12-19 11:45Z)
+
+Literature: at tree level m_W = g v/2 and m_H² = 2λv² (PDG electroweak review), so m_H/m_W carries the free
+quartic λ and no rational spin-counting factor. Preregistered (project folder `mh-six-fifths-gauge-scalar/`):
+on the 2-strand carrier the only object that separates spin 1 from spin 0 is the channel split of V⊗V in
+H₂(q), symmetric (2) and antisymmetric (1,1). Each channel-weight ratio was scored in both orientations.
+
+| Reading | ratio | inverse |
+|---|---|---|
+| S1 quantum dimension dim_q(1,1)/dim_q(2) = 1/[3] | 0.3285 (−73 %) | 3.044 (+154 %) |
+| S2 Markov weight y_(1,1)/y_(2) at z_D | 0.3285 (−73 %) | 3.044 (+154 %) |
+| S3 Molien weight (quick script; weights sum to 1.016, convention unverified) | 1.518 (+26 %) | 0.659 (−45 %) |
+
+S1 and S2 coincide: at z_D the Markov weights on H₂ are the quantum dimensions. Scope (a): no spin-channel
+weight of the 2-strand carrier is 6/5. The corpus's only proposed source, |S₃|/p(4), lives in the 3- and 4-strand
+algebras, which T(2,2k) carriers do not reach. 6/5 stays underived. Nothing is wired.
+
 ## Files
 
 Agent outputs (preregistrations, scripts, exact outputs) are in the project folder `ew-vev-attack-2026-12-18/{BETA,DBL,N12T}/`.
