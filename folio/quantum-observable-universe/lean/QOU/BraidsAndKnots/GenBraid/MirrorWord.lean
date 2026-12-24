@@ -23,20 +23,6 @@ namespace QOU.MathlibExt.PL.GeomBraid
 
 open QOU.BraidKnot QOU.Knot.BraidClosure
 
-/-- The reflection of `ℝ³` in the plane `z = 0`. -/
-def reflLinear : (Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ) where
-  toFun x := ![x 0, x 1, -x 2]
-  invFun x := ![x 0, x 1, -x 2]
-  map_add' x y := by ext i; fin_cases i <;> simp [add_comm]
-  map_smul' r x := by ext i; fin_cases i <;> simp
-  left_inv x := by ext i; fin_cases i <;> simp
-  right_inv x := by ext i; fin_cases i <;> simp
-
-/-- The same map as an affine equivalence. -/
-def refl₃ : (Fin 3 → ℝ) ≃ᵃ[ℝ] (Fin 3 → ℝ) := reflLinear.toAffineEquiv
-
-lemma refl₃_apply (x : Fin 3 → ℝ) : refl₃ x = ![x 0, x 1, -x 2] := rfl
-
 variable {n : ℕ} (w : BraidWord n)
 
 /-- The word with every crossing changed. -/
