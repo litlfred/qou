@@ -101,6 +101,23 @@ bonds half as strong as unlike bonds on average. The model's ratio is 0.788. So 
 
 The next order, in which the attraction distorts the filled levels. It is stronger for unlike pairs, which can also meet with equal spins.
 
+## Pairing (bean `qou-r6r0`)
+
+If a bond energy is net, two neighbours attract more strongly than the bond energy, by the motion the bond holds: 3.50 MeV per pair. The neighbour
+attraction with all cells rises from 5.23 to 8.74 MeV. The earlier calculations, repeated with it (`PREREGISTRATION-4-pairing.md`, `pairing.py`; K1 and
+K2 held):
+
+| | Bond energy as attraction | Motion added back | Production |
+|---|---|---|---|
+| `λ/2` at A = 208, protons, sharing a site free (MeV) | 0.306 | 0.50 | 0.706 |
+| `λ/2` at A = 208, neutrons, sharing a site free (MeV) | 0.281 | 0.45 | 0.706 |
+| Gap with sharing forbidden, pair alike in all directions (MeV) | 0 | 0 | |
+| Gap with sharing forbidden, `T2g` (MeV) | 0.27 | 1.9 | |
+
+So the net reading raises the strength to about two thirds of production's, as long as two nucleons may share a site. If they may not, the usual pair,
+alike in all directions, still does not form. A pair with `T2g` symmetry does, but whether it gives the odd-even steps of a finite nucleus was not
+calculated. The cost of sharing (319 and 410 MeV) was derived for bonds read as attractions, and is not settled for net bonds.
+
 ## Literature
 
 The kinetic coefficient `ε_F/3` is the textbook Fermi-gas result (Bethe and Bacher 1936). The split of the symmetry energy into a kinetic and a
