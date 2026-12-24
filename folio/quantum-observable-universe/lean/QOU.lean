@@ -9637,6 +9637,13 @@ import QOU.Transcendental.MassTheory.LogHbarBounds
 import QOU.Transcendental.MassTheory.QLogTwoSided
 import QOU.Transcendental.MassTheory.QRogersPentagonExplicit
 import QOU.Transcendental.MassTheory.QSeriesTwoSided
+import CompactQuantumMetrics.OqSU2Relations
+import MathlibExt.QuantumSL2.Contraction
+import MathlibExt.QuantumSL2.SquareEnd
+import MathlibExt.QuantumSL2.NaturalEnd
+import MathlibExt.QuantumSL2.BraidedFibre
+import MathlibExt.QuantumSL2.Coaction
+import MathlibExt.QuantumSL2.FusionRule
 import MathlibExt.LinkDiagram.CycleParity
 import MathlibExt.LinkDiagram.PlaneParity
 import MathlibExt.LinkDiagram.CycleRank
