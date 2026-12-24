@@ -30,7 +30,7 @@ the proof of `null_polar` divides by `tr (s y · y) + 1`. Here the two vectors a
 no division is needed.
 -/
 
-namespace QOU.MathlibExt.PositiveTraceGns
+namespace PositiveTraceGns
 
 variable {K A : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A] [Algebra K A]
 
@@ -141,4 +141,4 @@ theorem act_faithful (hs : IsAntiInvolution s) (ht : IsPositiveTrace s tr) (a : 
     (∀ b, Null s tr (a * b)) ↔ Null s tr a :=
   ⟨fun h => by simpa using h 1, fun ha b => null_mul_right hs ht ha b⟩
 
-end QOU.MathlibExt.PositiveTraceGns
+end PositiveTraceGns

@@ -3,38 +3,39 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.HeckeLimitTraceUnique
-import BraidKnotOctonion.JimboActionKernel
+import BraidKnotOctonion.MarkovRadicalTL
+import BraidKnotOctonion.TensorTowerGeneral
 import BraidKnotOctonion.WtraceTwistedPositivity
-import BraidKnotOctonion.TLKernelThreshold
 import HeckeTemperleyLieb.HeckeColimitFamilyTrace
 import MathlibExt.PositiveTraceGns
 
 /-!
 # The Markov trace on the Hecke tower is positive
 
-Let `K` be a linearly ordered commutative ring and `q · qi = 1`. On `H_∞(q)`, the direct limit of
-the Hecke algebras `H_n(q)`, let `†` be the anti-involution that fixes every generator. The Markov
-trace with parameter `q³ / (q² + 1)` satisfies `0 ≤ tr (x† x)` and `tr (x†) = tr x`. This is
-hypothesis (P) of `prop:algebraic-gns-embedding`, so the algebraic GNS construction applies to
-`H_∞(q)`.
+Let `R` be a linearly ordered commutative ring and `q` a unit. On `H_∞(q)`, the direct limit of the
+Hecke algebras `H_n(q)`, let `†` be the anti-involution that fixes every generator. The Markov trace
+with parameter `q² / (q + q⁻¹)` satisfies `0 ≤ tr (x† x)` and `tr (x†) = tr x`. This is hypothesis
+(P) of `prop:algebraic-gns-embedding`, so the algebraic GNS construction applies to `H_∞(q)`.
 
 ## Why it holds
 
-The Jimbo matrices of the generators are symmetric, so `†` becomes the transpose (`jimboOf_dag`).
-The trace is `X ↦ ∑ₐ K_a X_{aa}` with weights `K_a = q^{2k} > 0`, and `∑ₐ K_a (Xᵀ X)_{aa}` is a sum
-of squares with positive weights. It vanishes only for `X = 0` (`qtr_transpose_mul_eq_zero`).
+`H_{m+1}(q)` acts on the tensor power `(R²)^{⊗(m+1)}`. On words `a` of length `m + 1` in two letters
+the braid generators are symmetric for the pairing `⟨v, w⟩ = ∑ₐ v a · w a`, so the operator of `x†`
+is the adjoint of the operator of `x` (`act_dag`). The Markov trace is `∑ₐ κₐ ⟨x eₐ, eₐ⟩`, where
+`κₐ` is a product of factors `q^{±1} / (q + q⁻¹)`. These are positive for either sign of `q`. Hence
+`tr (x† x) = ∑ₐ κₐ ⟨x eₐ, x eₐ⟩` is a sum of squares with positive weights, and it vanishes only
+when `x` acts as zero.
 
 ## Results
 
 * `dag_dag`, `heckeIncl_dag`, `dagLim`: `†` is an involution, is compatible with adding a strand,
   and so passes to `H_∞(q)`. Any commutative ring.
-* `qtr_dag_mul_nonneg`, `qtr_dag_mul_eq_zero_iff`: positivity and the null elements at each level
-  for the trace without its normalisation. No unit other than `q` is used.
-* `isPositiveTrace_markovLim`: positivity on `H_∞(q)` when `q² + 1` is a unit, which the parameter
-  needs. `markovLim` is the only trace with this parameter (`markovLim_unique`).
-* `null_ofLim_iff`: an element of a finite level is null iff its Jimbo matrix is zero.
+* `markovFamily_dag_mul`: the sum of squares, over any commutative ring where `q + q⁻¹` is a unit.
+* `isPositiveTrace_markovLim`: positivity on `H_∞(q)`. `markovLim` is the only trace with this
+  parameter (`markovLim_unique`).
+* `null_ofLim_iff`, `null_ofLim_iff_toTL`: an element of `H_{n+1}(q)` is null iff it acts as zero on
+  `(R²)^{⊗(n+1)}`, iff its image in `TL_{n+1}(q + q⁻¹)` is zero.
 * `markovLim_gns`: the ideal of null elements, the definite form and the faithful `*`-action.
-* `null_ofLim_iff_tl`: over an ordered field, null means zero in the Temperley–Lieb algebra.
 
 The completion to a Hilbert space is not treated here.
 
@@ -46,10 +47,13 @@ namespace QOU.SchurWeyl.HeckeMarkovGns
 
 open QOU.SchurWeyl QOU.SchurWeyl.HeckeInclusion QOU.SchurWeyl.HeckeDirectedSystem
 open QOU.SchurWeyl.HeckeColimit QOU.SchurWeyl.HeckeColimitFamilyTrace
-open QOU.SchurWeyl.HeckeLimitTraceUnique
-open QOU.SchurWeyl.JimboActionKernel QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix
-open QOU.MathlibExt.PositiveTraceGns
-open scoped Matrix
+open QOU.SchurWeyl.HeckeLimitTraceUnique QOU.SchurWeyl.HeckeCoset
+open QOU.SchurWeyl.QuantumGLRing (Tensor braidEnd rhoGL_σ kSl2)
+open QOU.SchurWeyl.QuantumGL (braidEnd_apply_word)
+open QOU.SchurWeyl.SeparatedRing (act)
+open QOU.SchurWeyl.TwoRow
+open QOU.PhotonInaudibleTL (toTL)
+open PositiveTraceGns
 
 section Dagger
 
@@ -121,179 +125,230 @@ theorem isAntiInvolution_dagLim : IsAntiInvolution (dagLim K q qi) where
 
 end Dagger
 
-section Transpose
+section Adjoint
 
-variable {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
+variable {R : Type*} [CommRing R] {q : Rˣ}
 
-/-- **The Jimbo representation sends `†` to the transpose.** -/
-theorem jimboOf_dag (m : ℕ) (x : Hecke K q qi m) :
-    jimboOf q qi hqi m (Hecke.dag K q qi m x) = (jimboOf q qi hqi m x)ᵀ := by
-  let f : Hecke K q qi m →ₐ[K] (Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) K)ᵐᵒᵖ :=
-    (AlgHom.op (jimboOf q qi hqi m)).comp (Hecke.dagOp K q qi m)
-  let g : Hecke K q qi m →ₐ[K] (Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) K)ᵐᵒᵖ :=
-    (Matrix.transposeAlgEquiv _ K K).toAlgHom.comp (jimboOf q qi hqi m)
-  have h : f = g := Hecke.hom_ext K q qi m fun i => by
-    apply MulOpposite.unop_injective
-    show jimboOf q qi hqi m (Hecke.dag K q qi m (Hecke.σ K q qi m i))
-      = (jimboOf q qi hqi m (Hecke.σ K q qi m i))ᵀ
-    rw [Hecke.dag_σ, jimboOf_σ, strandBraid, braidAt, embedPair_transpose, rCheck_transpose]
-  exact congrArg MulOpposite.unop (AlgHom.congr_fun h x)
+/-- **The braid generators are symmetric** for the pairing `∑ₐ v a · w a`. -/
+theorem braidEnd_symm {d m : ℕ} (q qi : R) (i : Fin m) (v w : Tensor R d (m + 1)) :
+    ∑ a, braidEnd q qi i v a * w a = ∑ a, v a * braidEnd q qi i w a := by
+  have key : ∀ v w : Tensor R d (m + 1), ∑ a, braidEnd q qi i v a * w a
+      = (∑ a, (if a i.castSucc = a i.succ then q
+          else if a i.castSucc < a i.succ then q - qi else 0) * (v a * w a))
+        + ∑ a, if a i.castSucc = a i.succ then 0
+            else v (a ∘ Equiv.swap i.castSucc i.succ) * w a := by
+    intro v w
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [braidEnd_apply_word]
+    split_ifs <;> ring
+  rw [Finset.sum_congr rfl fun a _ => mul_comm (v a) (braidEnd q qi i w a), key, key]
+  congr 1
+  · exact Finset.sum_congr rfl fun a _ => by rw [mul_comm (v a)]
+  · refine Fintype.sum_equiv ((Equiv.swap i.castSucc i.succ).arrowCongr (Equiv.refl _)) _ _
+      fun a => ?_
+    have e : (Equiv.swap i.castSucc i.succ).arrowCongr (Equiv.refl (Fin d)) a
+        = a ∘ Equiv.swap i.castSucc i.succ := rfl
+    have e2 : (a ∘ Equiv.swap i.castSucc i.succ) ∘ Equiv.swap i.castSucc i.succ = a := by
+      funext k; simp
+    rw [e, e2]
+    simp only [Function.comp_apply, Equiv.swap_apply_left, Equiv.swap_apply_right]
+    exact if_congr eq_comm rfl (mul_comm _ _)
 
-/-- The weighted trace is diagonal, so it does not see the transpose. -/
-theorem qtr_transpose {N : ℕ} (X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) K) :
-    qtr q Xᵀ = qtr q X := by
-  simp [qtr, Matrix.transpose_apply]
+/-- **The operator of `x†` is the adjoint of the operator of `x`.** -/
+theorem act_dag (d m : ℕ) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) (v w : Tensor R d (m + 1)) :
+    ∑ a, act d m q x v a * w a = ∑ a, v a * act d m q (Hecke.dag R _ _ m x) w a := by
+  have hx : x ∈ Algebra.adjoin R (Set.range (Hecke.σ R (q : R) ((q⁻¹ : Rˣ) : R) m)) := by
+    rw [adjoin_range_σ_eq_top]; exact Algebra.mem_top
+  induction hx using Algebra.adjoin_induction generalizing v w with
+  | mem y hy =>
+      obtain ⟨i, rfl⟩ := hy
+      rw [Hecke.dag_σ]
+      have e : act d m q (Hecke.σ R _ _ m i) = braidEnd (q : R) ((q⁻¹ : Rˣ) : R) i :=
+        rhoGL_σ _ _ _ m i
+      rw [e]
+      exact braidEnd_symm _ _ i v w
+  | algebraMap r =>
+      simp only [Algebra.algebraMap_eq_smul_one, map_smul, Hecke.dag_one, map_one]
+      refine Finset.sum_congr rfl fun a _ => ?_
+      show r * v a * w a = v a * (r * w a)
+      ring
+  | add y z _ _ hy hz =>
+      rw [map_add, map_add, map_add]
+      simp only [LinearMap.add_apply, Pi.add_apply, add_mul, mul_add, Finset.sum_add_distrib]
+      rw [hy, hz]
+  | mul y z _ _ hy hz =>
+      rw [Hecke.dag_mul, map_mul, map_mul]
+      simp only [Module.End.mul_apply]
+      rw [hy, hz]
 
-end Transpose
+end Adjoint
 
 section Level
 
-variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-variable (q qi : K) (hqi : q * qi = 1)
+variable {R : Type*} [CommRing R] (q u : Rˣ) (hu : (u : R) = (q : R) + ((q⁻¹ : Rˣ) : R))
 
-include hqi in
-theorem dWeight_pos_of_unit {N : ℕ} (a : Fin N → Fin 2) : 0 < dWeight q a := by
-  have hq : q ≠ 0 := left_ne_zero_of_mul_eq_one hqi
-  refine Finset.prod_pos fun s _ => ?_
-  unfold wt
+/-- The weight `κₐ`: a product of factors `q^{±1} / (q + q⁻¹)`. -/
+def kappa {n : ℕ} (a : Fin n → Fin 2) : R :=
+  ∏ k, ((u⁻¹ : Rˣ) : R) * kSl2 ((q⁻¹ : Rˣ) : R) (q : R) (a k)
+
+/-- The Markov trace is the weighted sum of the diagonal coefficients. -/
+theorem markovFamily_apply (n : ℕ) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) n) :
+    (markovFamily q u hu).tr n x = ∑ a, kappa q u a * act 2 n q x (Pi.single a 1) a := by
+  show ((u⁻¹ : Rˣ) : R) ^ (n + 1) * qtr q n x = _
+  rw [qtr_apply, tra_apply, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [Module.End.mul_apply, Kop_apply, kappa, Finset.prod_mul_distrib, Finset.prod_const,
+    Finset.card_univ, Fintype.card_fin, mul_assoc]
+
+/-- The trace is hermitian: `tr (x†) = tr x`. -/
+theorem markovFamily_dag (n : ℕ) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) n) :
+    (markovFamily q u hu).tr n (Hecke.dag R _ _ n x) = (markovFamily q u hu).tr n x := by
+  rw [markovFamily_apply, markovFamily_apply]
+  refine Finset.sum_congr rfl fun a _ => congrArg _ ?_
+  simpa [Pi.single_apply] using (act_dag 2 n x (Pi.single a 1) (Pi.single a 1)).symm
+
+/-- **`tr (x† x) = ∑ₐ κₐ ⟨x eₐ, x eₐ⟩`.** -/
+theorem markovFamily_dag_mul (n : ℕ) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) n) :
+    (markovFamily q u hu).tr n (Hecke.dag R _ _ n x * x)
+      = ∑ a, kappa q u a * ∑ c, act 2 n q x (Pi.single a 1) c * act 2 n q x (Pi.single a 1) c := by
+  rw [markovFamily_apply]
+  refine Finset.sum_congr rfl fun a _ => congrArg _ ?_
+  rw [act_dag, map_mul, Module.End.mul_apply]
+  simp [Pi.single_apply]
+
+variable [LinearOrder R] [IsStrictOrderedRing R]
+
+include hu in
+/-- **The weights are positive**, for either sign of `q`. -/
+theorem kappa_pos {n : ℕ} (a : Fin n → Fin 2) : 0 < kappa q u a := by
+  refine Finset.prod_pos fun k _ => ?_
+  have h1 : ((u⁻¹ : Rˣ) : R) * (u : R) = 1 := u.inv_mul
+  have h2 : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have hq := pow_two_pos_of_ne_zero q.ne_zero
+  have hqi := pow_two_pos_of_ne_zero (q⁻¹).ne_zero
+  have hui := pow_two_pos_of_ne_zero (u⁻¹).ne_zero
+  rw [hu] at h1
+  unfold kSl2
   split_ifs
-  · exact one_pos
-  · exact pow_two_pos_of_ne_zero hq
+  · have e : ((u⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R)
+        = ((u⁻¹ : Rˣ) : R) ^ 2 * (1 + ((q⁻¹ : Rˣ) : R) ^ 2) := by
+      linear_combination (-(((u⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R))) * h1
+        + ((u⁻¹ : Rˣ) : R) ^ 2 * h2
+    rw [e]; positivity
+  · have e : ((u⁻¹ : Rˣ) : R) * (q : R) = ((u⁻¹ : Rˣ) : R) ^ 2 * (1 + (q : R) ^ 2) := by
+      linear_combination (-(((u⁻¹ : Rˣ) : R) * (q : R))) * h1 + ((u⁻¹ : Rˣ) : R) ^ 2 * h2
+    rw [e]; positivity
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- `∑ₐ K_a (Xᵀ X)_{aa}` is a sum of squares with positive weights. -/
-theorem qtr_transpose_mul (q : K) {N : ℕ} (X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) K) :
-    qtr q (Xᵀ * X) = ∑ a, ∑ c, dWeight q a * (X c a * X c a) := by
-  simp only [qtr, Matrix.mul_apply, Matrix.transpose_apply, Finset.mul_sum]
+/-- **Positivity at each level.** -/
+theorem markovFamily_dag_mul_nonneg (n : ℕ) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) n) :
+    0 ≤ (markovFamily q u hu).tr n (Hecke.dag R _ _ n x * x) := by
+  rw [markovFamily_dag_mul]
+  exact Finset.sum_nonneg fun a _ => mul_nonneg (kappa_pos q u hu a).le
+    (Finset.sum_nonneg fun c _ => mul_self_nonneg _)
 
-include hqi in
-theorem qtr_transpose_mul_nonneg {N : ℕ} (X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) K) :
-    0 ≤ qtr q (Xᵀ * X) := by
-  rw [qtr_transpose_mul]
-  exact Finset.sum_nonneg fun a _ => Finset.sum_nonneg fun c _ =>
-    mul_nonneg (dWeight_pos_of_unit q qi hqi a).le (mul_self_nonneg _)
-
-include hqi in
-theorem qtr_transpose_mul_eq_zero {N : ℕ} (X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) K)
-    (h : qtr q (Xᵀ * X) = 0) : X = 0 := by
-  rw [qtr_transpose_mul] at h
-  have hc : ∀ a c, 0 ≤ dWeight q a * (X c a * X c a) := fun a c =>
-    mul_nonneg (dWeight_pos_of_unit q qi hqi a).le (mul_self_nonneg _)
-  ext c a
-  have h1 := (Finset.sum_eq_zero_iff_of_nonneg
-    fun a _ => Finset.sum_nonneg fun c _ => hc a c).mp h a (Finset.mem_univ _)
-  have h2 := (Finset.sum_eq_zero_iff_of_nonneg fun c _ => hc a c).mp h1 c (Finset.mem_univ _)
-  exact mul_self_eq_zero.mp
-    ((mul_eq_zero.mp h2).resolve_left (dWeight_pos_of_unit q qi hqi a).ne')
-
-/-- **Positivity at each level**, for the trace without its normalisation. -/
-theorem qtr_dag_mul_nonneg (n : ℕ) (x : Hecke K q qi n) :
-    0 ≤ qtr q (jimboOf q qi hqi n (Hecke.dag K q qi n x * x)) := by
-  rw [map_mul, jimboOf_dag]
-  exact qtr_transpose_mul_nonneg q qi hqi _
-
-/-- **The null elements at each level are the kernel of the Jimbo representation.** -/
-theorem qtr_dag_mul_eq_zero_iff (n : ℕ) (x : Hecke K q qi n) :
-    qtr q (jimboOf q qi hqi n (Hecke.dag K q qi n x * x)) = 0 ↔ jimboOf q qi hqi n x = 0 := by
-  rw [map_mul, jimboOf_dag]
-  exact ⟨qtr_transpose_mul_eq_zero q qi hqi _, fun h => by rw [h, mul_zero, qtr_zero]⟩
+/-- **The null elements at each level are those that act as zero on the tensor power.** -/
+theorem markovFamily_dag_mul_eq_zero_iff (n : ℕ) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) n) :
+    (markovFamily q u hu).tr n (Hecke.dag R _ _ n x * x) = 0 ↔ act 2 n q x = 0 := by
+  rw [markovFamily_dag_mul]
+  constructor
+  · intro h
+    have hc : ∀ a : Fin (n + 1) → Fin 2,
+        0 ≤ ∑ c, act 2 n q x (Pi.single a 1) c * act 2 n q x (Pi.single a 1) c :=
+      fun a => Finset.sum_nonneg fun c _ => mul_self_nonneg _
+    refine LinearMap.ext fun v => funext fun c => ?_
+    rw [apply_eq_sum]
+    refine Finset.sum_eq_zero fun a _ => ?_
+    have h1 := (Finset.sum_eq_zero_iff_of_nonneg
+      fun a _ => mul_nonneg (kappa_pos q u hu a).le (hc a)).mp h a (Finset.mem_univ _)
+    have h2 := (mul_eq_zero.mp h1).resolve_left (kappa_pos q u hu a).ne'
+    have h3 := (Finset.sum_eq_zero_iff_of_nonneg fun c _ => mul_self_nonneg _).mp h2 c
+      (Finset.mem_univ _)
+    rw [mul_self_eq_zero.mp h3, mul_zero]
+  · intro h
+    simp [h]
 
 end Level
 
 section Limit
 
-variable {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1) (hq21 : IsUnit (q ^ 2 + 1))
+variable {R : Type*} [CommRing R] (q u : Rˣ) (hu : (u : R) = (q : R) + ((q⁻¹ : Rˣ) : R))
 
-/-- **The Markov trace on `H_∞(q)`** with parameter `q³ (q² + 1)⁻¹`. -/
-noncomputable def markovLim : HeckeLim K q qi →ₗ[K] K := trFam (jimboMarkovOf q qi hqi hq21)
+/-- **The Markov trace on `H_∞(q)`** with parameter `q² / (q + q⁻¹)`. -/
+noncomputable def markovLim : HeckeLim R (q : R) ((q⁻¹ : Rˣ) : R) →ₗ[R] R :=
+  trFam (markovFamily q u hu)
 
-theorem markovLim_ofLim (n : ℕ) (x : Hecke K q qi n) :
-    markovLim q qi hqi hq21 (ofLimₐ K q qi n x)
-      = Ring.inverse ((1 + q ^ 2) ^ (n + 1)) * qtr q (jimboOf q qi hqi n x) :=
+theorem markovLim_ofLim (n : ℕ) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) n) :
+    markovLim q u hu (ofLimₐ R _ _ n x) = (markovFamily q u hu).tr n x :=
   trFam_ofLim _ n x
 
 /-- A trace on `H_∞(q)` with this parameter equals `markovLim`. -/
-theorem markovLim_unique {τ : HeckeLim K q qi →ₗ[K] K}
-    (h : IsLimitTrace (q ^ 3 * Ring.inverse (q ^ 2 + 1)) τ) : τ = markovLim q qi hqi hq21 :=
+theorem markovLim_unique {τ : HeckeLim R (q : R) ((q⁻¹ : Rˣ) : R) →ₗ[R] R}
+    (h : IsLimitTrace (((u⁻¹ : Rˣ) : R) * (q : R) ^ 2) τ) : τ = markovLim q u hu :=
   limitTrace_unique h ⟨trFam_one _, trFam_cyclic _, trFam_markov _⟩
 
-variable [LinearOrder K] [IsStrictOrderedRing K]
-
-include hq21 in
-theorem inverse_norm_pos (n : ℕ) : 0 < Ring.inverse ((1 + q ^ 2) ^ (n + 1)) := by
-  have hp : 0 < (1 + q ^ 2) ^ (n + 1) := pow_pos (by nlinarith [sq_nonneg q]) _
-  have hu : IsUnit ((1 + q ^ 2) ^ (n + 1)) := by rw [add_comm]; exact hq21.pow _
-  have h : 0 < Ring.inverse ((1 + q ^ 2) ^ (n + 1)) * (1 + q ^ 2) ^ (n + 1) := by
-    rw [Ring.inverse_mul_cancel _ hu]; exact one_pos
-  exact (pos_iff_pos_of_mul_pos h).mpr hp
+variable [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Hypothesis (P): the Markov trace on `H_∞(q)` is positive, tracial and hermitian.** -/
 theorem isPositiveTrace_markovLim :
-    IsPositiveTrace (dagLim K q qi) (markovLim q qi hqi hq21) where
+    IsPositiveTrace (dagLim R (q : R) ((q⁻¹ : Rˣ) : R)) (markovLim q u hu) where
   nonneg x := by
-    induction x using DirectLimit.induction (f := heckeF K q qi) with
+    induction x using DirectLimit.induction (f := heckeF R (q : R) ((q⁻¹ : Rˣ) : R)) with
     | _ i x =>
-      show 0 ≤ markovLim q qi hqi hq21 (dagLim K q qi (ofLimₐ K q qi i x) * ofLimₐ K q qi i x)
+      show 0 ≤ markovLim q u hu (dagLim R _ _ (ofLimₐ R _ _ i x) * ofLimₐ R _ _ i x)
       rw [dagLim_ofLim, ← map_mul, markovLim_ofLim]
-      exact mul_nonneg (inverse_norm_pos q hq21 i).le (qtr_dag_mul_nonneg q qi hqi i x)
+      exact markovFamily_dag_mul_nonneg q u hu i x
   cyclic := trFam_cyclic _
   herm x := by
-    induction x using DirectLimit.induction (f := heckeF K q qi) with
+    induction x using DirectLimit.induction (f := heckeF R (q : R) ((q⁻¹ : Rˣ) : R)) with
     | _ i x =>
-      show markovLim q qi hqi hq21 (dagLim K q qi (ofLimₐ K q qi i x))
-        = markovLim q qi hqi hq21 (ofLimₐ K q qi i x)
-      rw [dagLim_ofLim, markovLim_ofLim, markovLim_ofLim, jimboOf_dag, qtr_transpose]
+      show markovLim q u hu (dagLim R _ _ (ofLimₐ R _ _ i x)) = markovLim q u hu (ofLimₐ R _ _ i x)
+      rw [dagLim_ofLim, markovLim_ofLim, markovLim_ofLim, markovFamily_dag]
 
-/-- **An element of a finite level is null iff its Jimbo matrix is zero.** -/
-theorem null_ofLim_iff (n : ℕ) (x : Hecke K q qi n) :
-    Null (dagLim K q qi) (markovLim q qi hqi hq21) (ofLimₐ K q qi n x)
-      ↔ jimboOf q qi hqi n x = 0 := by
-  rw [Null, dagLim_ofLim, ← map_mul, markovLim_ofLim, mul_eq_zero,
-    or_iff_right (inverse_norm_pos q hq21 n).ne', qtr_dag_mul_eq_zero_iff]
+/-- **An element of a finite level is null iff it acts as zero on the tensor power.** -/
+theorem null_ofLim_iff (n : ℕ) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) n) :
+    Null (dagLim R _ _) (markovLim q u hu) (ofLimₐ R _ _ n x) ↔ act 2 n q x = 0 := by
+  rw [Null, dagLim_ofLim, ← map_mul, markovLim_ofLim, markovFamily_dag_mul_eq_zero_iff]
+
+/-- **The null elements are the Temperley–Lieb kernel**: an element of `H_{n+1}(q)` is null iff
+`σᵢ ↦ q − eᵢ` sends it to zero in `TL_{n+1}(q + q⁻¹)`. The sums `1 + q² + ⋯ + q^{2(k−1)}` that
+`rad_iff_toTL` needs to be nonzero are positive here. -/
+theorem null_ofLim_iff_toTL (n : ℕ) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) n) :
+    Null (dagLim R _ _) (markovLim q u hu) (ofLimₐ R _ _ n x) ↔ toTL n q.mul_inv x = 0 := by
+  have hz : ((u⁻¹ : Rˣ) : R) * (q : R) ^ 2 * ((q : R) + ((q⁻¹ : Rˣ) : R)) = (q : R) ^ 2 := by
+    rw [← hu]
+    linear_combination (q : R) ^ 2 * u.inv_mul
+  rw [← MarkovRadical.rad_iff_toTL (fun k hk _ => mem_nonZeroDivisors_of_ne_zero
+    (Finset.sum_pos (fun j _ => pow_pos (pow_two_pos_of_ne_zero q.ne_zero) j)
+      ⟨0, Finset.mem_range.mpr (by omega)⟩).ne') hz (markovFamily q u hu) x]
+  constructor
+  · intro h b
+    rw [null_ofLim_iff] at h
+    have e : act 2 n q (x * b) = 0 := by rw [map_mul, h, zero_mul]
+    rw [markovFamily_apply, e]
+    simp
+  · intro h
+    rw [Null, dagLim_ofLim, ← map_mul, markovLim_ofLim, MarkovTraceFamily.tr_cyclic]
+    exact h _
 
 /-- **The GNS construction on `H_∞(q)`** (`prop:algebraic-gns-embedding` without hypothesis (P)).
 The null elements form a two-sided ideal; the form `tr (x† y)` is well defined and definite modulo
 null elements; left multiplication is a `*`-action, and `a` acts as zero iff `a` is null. -/
 theorem markovLim_gns :
-    let s := dagLim K q qi
-    let tr := markovLim q qi hqi hq21
+    let s := dagLim R (q : R) ((q⁻¹ : Rˣ) : R)
+    let tr := markovLim q u hu
     (Null s tr 0 ∧ (∀ x y, Null s tr x → Null s tr y → Null s tr (x + y)) ∧
       (∀ a x, Null s tr x → Null s tr (a * x)) ∧ (∀ x a, Null s tr x → Null s tr (x * a))) ∧
     (∀ x x' y y', Null s tr (x - x') → Null s tr (y - y') → tr (s x * y) = tr (s x' * y')) ∧
     (∀ x, Null s tr x ↔ ∀ y, tr (y * x) = 0) ∧
     (∀ a x y, tr (s (a * x) * y) = tr (s x * (s a * y))) ∧
     (∀ a, (∀ b, Null s tr (a * b)) ↔ Null s tr a) := by
-  have hs := isAntiInvolution_dagLim K q qi
-  have ht := isPositiveTrace_markovLim q qi hqi hq21
+  have hs := isAntiInvolution_dagLim R (q : R) ((q⁻¹ : Rˣ) : R)
+  have ht := isPositiveTrace_markovLim q u hu
   exact ⟨⟨null_zero, fun _ _ => null_add ht.nonneg, fun a _ => null_mul_left hs ht.nonneg a,
     fun _ a hx => null_mul_right hs ht hx a⟩, fun _ _ _ _ => form_congr hs ht, null_iff hs ht,
     act_adjoint hs, act_faithful hs ht⟩
 
 end Limit
-
-section TemperleyLieb
-
-open QOU.IwahoriHecke.TLKernelThreshold
-
-variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]
-
-/-- **Over an ordered field the null elements are the Temperley–Lieb kernel**: `x` is null iff
-`σᵢ ↦ q − eᵢ` sends it to zero in `TL_{n+1}(q + q⁻¹)`. The threshold `rad_eq_tlKernel_iff_sum` asks
-that `1 + q² + ⋯ + q^{2(k−1)} ≠ 0`, and here every such sum is positive. -/
-theorem null_ofLim_iff_tl (q : L) (hq : q ≠ 0) (hq21 : IsUnit (q ^ 2 + 1)) (n : ℕ)
-    (x : Hecke L q q⁻¹ n) :
-    Null (dagLim L q q⁻¹) (markovLim q q⁻¹ (mul_inv_cancel₀ hq) hq21) (ofLimₐ L q q⁻¹ n x)
-      ↔ P q hq n x = 0 := by
-  rw [null_ofLim_iff]
-  show jimbo q hq n x = 0 ↔ _
-  have hthr := (rad_eq_tlKernel_iff_sum q hq hq21.ne_zero n).mpr fun k hk _ => by
-    have hk0 : 0 ∈ Finset.range k := Finset.mem_range.mpr (by omega)
-    exact (Finset.sum_pos (fun j _ => (even_two_mul j).pow_pos hq) ⟨0, hk0⟩).ne'
-  rw [← mem_tlKernelPulled_iff_P q hq n x, ← hthr x, jimbo_eq_zero_iff_qtr]
-  have hc : ((1 + q ^ 2) ^ (n + 1))⁻¹ ≠ 0 := by positivity
-  refine forall_congr' fun y => ?_
-  rw [jimboTrace_apply, mul_eq_zero, or_iff_right hc]
-
-end TemperleyLieb
 
 end QOU.SchurWeyl.HeckeMarkovGns
