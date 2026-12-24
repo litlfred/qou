@@ -79,6 +79,11 @@ changed, the median binding error goes from 0.545 to 1.45 % on the bulk nuclei a
 sizes. Nuclei between A = 16 and 160 are then underbound by 7 to 16 MeV and those above 160 overbound. This is the error that
 gaps 1, 3, 4 and 5 have to explain. It is not an argument for the line.
 
+**Correction (same day): the ball is not the shape to use.** The binding energy belongs to the shape of lowest energy. Its surface term is
+18.2116 MeV (18.3601 in `wulff.py`, which gave two different kinds of facet the same energy), and its edge term adds 1.5294 MeV on A^(1/3). With these, the
+volume term and the Coulomb energy at 1.172 fm, the median binding error is 0.40 %, against 0.54 % in production for the same nuclei; beta and alpha get
+worse. Derivation and all rows: `computations/probes/wulff_edge_term/RESULTS.md`.
+
 Probe, with its preregistration and results: `computations/probes/bulk_volume_term/`.
 
 ## Open pull requests that bear on a gap

@@ -14,10 +14,8 @@
   "kind": "proof",
   "title": "Proof of the explicit Borel dimensions for the Bring-natural number fields",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution"
-  ],
-  "cites": [
-    "references/borel1974"
+    "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution",
+    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem"
   ],
   "text": "borel-partial-resolution-proof.md",
   "provenance": "authored"

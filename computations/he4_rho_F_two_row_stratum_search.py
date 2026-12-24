@@ -142,7 +142,10 @@ def main() -> int:
                 "Coulomb worsens it to 1.95→2.80), so it is not a categorical constant — '2' is a ⁴He "
                 "rounding. AND the closest fit-free two-row ratio misses 1.889 by >5%. Both structural "
                 "routes fail; the derivation target (a constant) is ill-posed. Scope-(a). No fit."))
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates He-4 two-row stratum search at canonical proton anchor q_parameter and chi-helium-4 witness",
+    })
     print(f"\nWitness: {out.name}")
     return 0
 

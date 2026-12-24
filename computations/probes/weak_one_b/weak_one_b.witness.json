@@ -72,5 +72,12 @@
    "g_A_vs_lattice": "0.00865",
    "tau_q0": "874.2041"
   }
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-24T14:27:33.602137+00:00",
+ "scriptFile": "weak_one_b_probe.py",
+ "scriptHash": "c82ff5ea5c99",
+ "commitSha": "52d0a8706c79e9f7f32b44764ea82fa7aa4739ce"
 }
