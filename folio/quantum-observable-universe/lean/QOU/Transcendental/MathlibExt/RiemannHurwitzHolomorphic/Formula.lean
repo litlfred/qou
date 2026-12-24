@@ -2,10 +2,8 @@ import QOU.Transcendental.MathlibExt.ChartInduction.Manifold
 import QOU.Transcendental.MathlibExt.FibreEuler
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.Degree
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.FiniteOrder
-import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.Glue
-import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.PiecesEuler
-import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.PreimagePieces
-import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.RealStructure
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.FiniteSupport
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.SmallSet
 
 /-!
 # The Riemann–Hurwitz formula for holomorphic maps
@@ -19,7 +17,7 @@ with `d` points counted with multiplicity, only finitely many points have `e_x �
 (`riemann_hurwitz`). The Euler characteristics are those of singular homology. Coefficients may be taken in
 any commutative Artinian ring `k`; the lengths of the homology modules are then counted, and the sum is
 multiplied by the length of `k`. Artinian is the weakest hypothesis under which these lengths are finite,
-since a point has `H₀ = k`. For a field the length is one (`riemann_hurwitz_simple`).
+since a point has `H₀ = k`. For a field the length is one (`riemann_hurwitz_simple` in `OverField`).
 
 **Why.** Over a small set `W` that is convex in a chart, `π⁻¹(W)` is a disjoint union of discs. There are
 `d` of them if `W` misses the branch point `y`, and one for each point of the fibre if `W` contains it; in
@@ -38,49 +36,12 @@ noncomputable section
 
 namespace MathlibExt.RiemannHurwitzHolomorphic
 
-open Set Topology Filter Manifold MathlibExt.EulerCharFinite MathlibExt.SingularOpenMayerVietoris
+open Set Topology Filter Manifold ContDiff MathlibExt.EulerCharFinite MathlibExt.SingularOpenMayerVietoris
   MathlibExt.MayerVietorisChains MathlibExt.SingularAffine MathlibExt.SingularChainsBridge
 
 universe u
 
 local notation "χ" => EulerCharExactSequence.eulerChar
-
-/-- Only finitely many points have multiplicity other than one. -/
-theorem finite_support_mult {S Y : Type*} [TopologicalSpace S] [ChartedSpace ℂ S]
-    [TopologicalSpace Y] [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ) 1 S] [IsManifold 𝓘(ℂ) 1 Y]
-    [CompactSpace S] {π : S → Y} (hπ : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) π)
-    (hfin : ∀ x, analyticOrderAt (coord π x) (chartAt ℂ x x) ≠ ⊤) :
-    (Function.support fun x => mult π x - 1).Finite := by
-  choose he α hxα _ hα0 hα using fun x => exists_local_form hπ x (hfin x) univ_mem
-  obtain ⟨t, -, htc⟩ := isCompact_univ.elim_nhds_subcover (fun x => (α x).source)
-    fun x _ => (α x).open_source.mem_nhds (hxα x)
-  refine t.finite_toSet.subset fun z hz => ?_
-  obtain ⟨x, hxt, hzx⟩ := mem_iUnion₂.1 (htc (mem_univ z))
-  by_contra hzt
-  exact hz (by
-    change mult π z - 1 = 0
-    rw [(hα x z hzx).2.2 fun e => hzt (e ▸ hxt)])
-
-/-- **The formula over a small convex set.** -/
-theorem balanced_of_convex (k : Type u) [CommRing k] [IsArtinianRing k] {S Y : Type u}
-    [TopologicalSpace S] [ChartedSpace ℂ S] [TopologicalSpace Y] [ChartedSpace ℂ Y] {π : C(S, Y)}
-    {y : Y} {F : Finset S} {α : S → OpenPartialHomeomorph S ℂ} {r : ℝ} {U : Set Y}
-    (h : FibreCharts π y F α r U) {W : Set Y} (hWU : W ⊆ U) (hWo : IsOpen W) (hWn : W.Nonempty)
-    (hWc : Convex ℝ (chartAt ℂ y '' W)) :
-    Balanced k π (∑ x ∈ F, mult π x) (fun x => mult π x - 1) W := by
-  obtain ⟨n, O, ho, hd, hc, hu, hn⟩ := preimage_pieces h hWU hWo hWn hWc
-  obtain ⟨fE, ME, bE, hE⟩ := euler_pieces k O ho hd hc
-  haveI : ContractibleSpace W := by
-    haveI := hWc.contractibleSpace (hWn.image _)
-    exact ((chartAt ℂ y).homeomorphOfImageSubsetSource (hWU.trans h.sub) rfl).contractibleSpace
-  obtain ⟨fB, MB, bB, hB⟩ := euler_pieces k (fun _ : Fin 1 => W) (fun _ => hWo)
-    (fun i j hij => (hij (Subsingleton.elim i j)).elim) fun _ => inferInstance
-  rw [hu] at fE bE hE
-  rw [iUnion_const] at fB bB hB
-  refine ⟨fB, fE, max ME MB, bB.mono (le_max_right _ _), bE.mono (le_max_left _ _), fun M' hM' => ?_⟩
-  rw [hE M' ((le_max_left _ _).trans hM'), hB M' ((le_max_right _ _).trans hM'), ← hn]
-  push_cast
-  ring
 
 /-- **The Riemann–Hurwitz formula** for a non-constant holomorphic map of connected Riemann surfaces, the
 first compact, with singular homology over a commutative Artinian ring. -/
@@ -120,7 +81,16 @@ theorem riemann_hurwitz (k : Type u) [CommRing k] [IsArtinianRing k] {S Y : Type
     rw [this, Finset.sum_empty, hconst] at h0
     omega
   haveI : CompactSpace Y := ⟨by rw [← hsurj.range_eq]; exact isCompact_range hπ.continuous⟩
-  haveI := isManifold_real Y
+  -- with the same charts, `Y` is a smooth real surface
+  haveI : IsManifold 𝓘(ℝ, ℂ) ∞ Y := by
+    refine isManifold_of_contDiffOn _ _ _ fun e e' he he' => ?_
+    have h : e.symm ≫ₕ e' ∈ contDiffGroupoid 1 𝓘(ℂ) := HasGroupoid.compatible he he'
+    have h1 : ContDiffOn ℂ 1 (e.symm ≫ₕ e') (e.symm ≫ₕ e').source := by
+      have := (mem_groupoid_of_pregroupoid.1 h).1
+      simpa [contDiffPregroupoid] using this
+    have h2 : ContDiffOn ℂ ∞ (e.symm ≫ₕ e') (e.symm ≫ₕ e').source :=
+      (h1.differentiableOn (by simp)).contDiffOn (e.symm ≫ₕ e').open_source
+    simpa using h2.restrict_scalars ℝ
   let p : C(S, Y) := ⟨π, hπ.continuous⟩
   have h0 : Balanced k p d (fun x => mult π x - 1) ∅ := by
     obtain ⟨fB, M, bB, hB⟩ := euler_pieces k (fun i : Fin 0 => (∅ : Set Y)) (fun i => i.elim0)
@@ -146,28 +116,6 @@ theorem riemann_hurwitz (k : Type u) [CommRing k] [IsArtinianRing k] {S Y : Type
     bB.of_homotopyEquiv eB, fun M' hM' => ?_⟩
   rw [← eulerChar_eq eE, ← eulerChar_eq eB, ← finsum_mem_univ]
   exact hχ M' hM'
-
-/-- **The Riemann–Hurwitz formula over a field** (a commutative ring that is simple as a module):
-`χ(S) = d χ(Y) - ∑ (e_x - 1)`. -/
-theorem riemann_hurwitz_simple (k : Type u) [CommRing k] [IsSimpleModule k k] {S Y : Type u}
-    [TopologicalSpace S] [ChartedSpace ℂ S] [TopologicalSpace Y] [ChartedSpace ℂ Y]
-    [IsManifold 𝓘(ℂ) 1 S] [IsManifold 𝓘(ℂ) 1 Y] [CompactSpace S] [T2Space S] [T2Space Y]
-    [PreconnectedSpace S] [PreconnectedSpace Y] {π : S → Y} (hπ : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) π)
-    (hne : ∃ a b, π a ≠ π b) :
-    ∃ d : ℕ, 0 < d ∧ (∀ y, (π ⁻¹' {y}).Finite ∧ ∑ᶠ x ∈ π ⁻¹' {y}, mult π x = d) ∧
-      (∀ x, mult π x ≠ 0) ∧ (Function.support fun x => mult π x - 1).Finite ∧
-      FinLen (fullCpx k (singular S)) ∧ FinLen (fullCpx k (singular Y)) ∧ ∃ M,
-        Bdd (fullCpx k (singular S)) M ∧ Bdd (fullCpx k (singular Y)) M ∧ ∀ M', M ≤ M' →
-          χ (fullCpx k (singular S)) M' =
-            d * χ (fullCpx k (singular Y)) M' - (∑ᶠ x, (mult π x - 1) : ℕ) := by
-  haveI : IsArtinianRing k := inferInstanceAs (IsArtinian k k)
-  obtain ⟨d, h1, h2, h3, h4, h5, h6, M, h7, h8, h9⟩ := riemann_hurwitz k hπ hne
-  refine ⟨d, h1, h2, h3, h4, h5, h6, M, h7, h8, fun M' hM' => ?_⟩
-  have hl : EulerCharExactSequence.len (k := k) k = 1 := by
-    simp [EulerCharExactSequence.len]
-  have := h9 M' hM'
-  rw [hl, mul_one] at this
-  linarith
 
 end MathlibExt.RiemannHurwitzHolomorphic
 
