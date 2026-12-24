@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-14T23:39:18Z
+updated_at: 2026-12-24T00:41:25Z
 parent: qou-rtxm
 ---
 
@@ -20,3 +20,5 @@ Done when: the refinement is a definition and the three clauses of conj:jones-bi
 Thread "Work the backlog, lane 1 of 3 (evening)".
 ### Result, 2026-12-22 (branch claude/tableau-birthday-grading)
 The grading is now a definition (`QOU/Observations/TableauBirthdayGrading.lean`: `tableauBirthday`, `birthdayPart`). Every n-box tableau has birthday n - 1, so the refinement is the Jones polynomial placed in degree n - 1: it is the pair (Jones polynomial, strand number) and changes under stabilisation. Clause 2 of conj:jones-birthday is then empty and clause 3 reduces to two knots with the same Jones polynomial and different braid index. Proposed: replace the conjecture by `tableau-birthday-grading.md`. Needs an owner card.
+
+2026-12-24 00:40Z: owner card "Replace all three": replace conj:jones-birthday by the proved theorem, old block to the Recycle Bin. Handed to thread "Work the backlog, lane 1 of 3 (evening)".

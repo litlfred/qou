@@ -10,7 +10,7 @@ tags:
     - conjecture
     - mass-endomorphism
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-24T00:41:25Z
 parent: b9cj
 ---
 
@@ -32,3 +32,5 @@ Theme: structural carriers and constructions (card G2).
 Thread "Work the backlog, lane 1 of 3 (evening)": exact values of the self-pairing on 3_1 and 4_1 under each reading of the definition.
 ### Result, 2026-12-22 (branch claude/chirality-self-pairing)
 Lean `HeckeTemperleyLieb/ChiralitySelfPairingValues.lean` (any commutative ring, any Markov parameter z, standard axioms): inverse gives 1 for every braid; mirror gives 1 on s1^3 and another value on s1^3 s2 (same knot), so it is not a knot function (this answers qou-s8r4: 1 - h^2 does not follow from the mirror); reversal gives 1 + 3zh + ... on 3_1 and 1 + (1+zh-z^2)h^2(1+h^2)^2 >= 1 on 4_1. Draft proposition `chirality-self-pairing-values.md`. Replacing the two conjectures waits on an owner card.
+
+2026-12-24 00:40Z: owner card "Replace all three": replace the conjectures by the proved theorem, old blocks to the Recycle Bin. Handed to thread "Work the backlog, lane 1 of 3 (evening)".

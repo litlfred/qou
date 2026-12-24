@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T10:28:57Z
-updated_at: 2026-12-24T00:34:08Z
+updated_at: 2026-12-24T00:41:25Z
 parent: qou-5vkl
 ---
 
@@ -138,3 +138,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Category: needs-owner. Verdict: open; tagged needs-owner. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
 
 Claimed 2026-12-24 00:34Z (thread "Clear the stabilization platform chores"): re-measure the owner-decision queue on main.
+
+2026-12-24: re-measured. The list is in the project files, milestone-drain-2026-12-22/round5/owner-decisions.md. Most items waited only for permission to open a Lean pull request, which the owner has given until 15:59 UTC on 24 December when the paper and the predictions do not change. Open cards, held pull requests and items that still need a drafted card are listed there with the thread that holds each.
