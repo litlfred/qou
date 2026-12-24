@@ -9,10 +9,12 @@ import sys
 from pathlib import Path
 import mpmath as mp
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate"))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.precision import set_compute_dps
 
-mp.mp.dps = 30
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate"))
+from q_parameter import Q_MP  # noqa: E402
+
+set_compute_dps(30)
 checks = []
 
 
@@ -22,22 +24,25 @@ def check(name, ok):
 
 
 def habiro_j41(Q, N):
-    s = 0
-    for m in range(N):
-        p = 1
-        for j in range(m):
-            p *= Q**N + Q**-N - Q**(j + 1) - Q**-(j + 1)
+    if N <= 0:
+        return 0
+    s = 1
+    p = 1
+    qn = Q**N + Q**-N
+    for m in range(1, N):
+        p *= qn - Q**m - Q**-m
         s += p
     return s
 
 
 def kashaev41(N):
+    if N <= 0:
+        return 0
     z = mp.expjpi(mp.mpf(2) / N)
-    s = 0
-    for m in range(N):
-        p = 1
-        for j in range(m):
-            p *= (1 - z**(j + 1)) * (1 - z**-(j + 1))
+    s = 1
+    p = 1
+    for m in range(1, N):
+        p *= (1 - z**m) * (1 - z**-m)
         s += p
     return s
 
@@ -46,7 +51,7 @@ VOL41 = 2 * mp.clsin(2, mp.pi / 3)
 for N in (3, 5, 8):
     z = mp.expjpi(mp.mpf(2) / N)
     check(f"N={N}: Habiro sum at zeta_N = Kashaev sum", abs(habiro_j41(z, N) - kashaev41(N)) < 1e-20)
-q = mp.mpf(Q_50_DIGIT_STR)
+q = Q_MP
 ring41 = (q**2 + 1) * (q**8 - q**6 + q**4 - q**2 + 1) / q**5
 check("ring mass of (s1 s2^-1)^2 = [2] * J'_2(4_1; Q=q^2)", abs(ring41 - (q + 1 / q) * habiro_j41(q**2, 2)) < 1e-20)
 

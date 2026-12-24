@@ -187,10 +187,12 @@ mod tests {
     /// below does — structurally could not catch that.
     #[test]
     fn the_corpus_muon_value_classifies_as_muon() {
-        assert_eq!(classify_pin(1.1099785955733347), "muon");
+        let corpus_muon = "1.1099785955733347".parse().unwrap();
+        let five_digit = "1.10998".parse().unwrap();
+        assert_eq!(classify_pin(corpus_muon), "muon");
         assert_eq!(classify_pin(Q0_MUON), "muon");
         // And the 5-digit literal is called out, not lumped into "other".
-        assert_eq!(classify_pin(1.10998), "truncated-5-digit");
+        assert_eq!(classify_pin(five_digit), "truncated-5-digit");
     }
 
     /// Every value `classify_pin` can emit must be in the schema's enum.
@@ -221,8 +223,8 @@ mod tests {
         for q in [
             Q0_PROTON,
             Q0_MUON,
-            1.1099785955733347,
-            1.10998,
+            "1.1099785955733347".parse().unwrap(),
+            "1.10998".parse().unwrap(),
             1.5,
             0.0,
             f64::NAN,
@@ -246,7 +248,7 @@ mod tests {
     #[test]
     fn classification_survives_a_string_round_trip() {
         let s = format!("{Q0_PROTON}");
-        assert_eq!(classify_pin(s.parse::<f64>().unwrap()), "proton");
+        assert_eq!(classify_pin(s.parse().unwrap()), "proton");
     }
 
     #[test]

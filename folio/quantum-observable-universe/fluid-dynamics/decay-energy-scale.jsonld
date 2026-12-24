@@ -16,6 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
   ],
+  "cites": [
+    "references/gasser-rusetsky-scimemi2003",
+    "references/geer-patureau-mirand-virelizier2011"
+  ],
   "tags": [
     "beta-decay"
   ],

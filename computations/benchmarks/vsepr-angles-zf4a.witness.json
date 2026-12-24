@@ -1,0 +1,272 @@
+{
+  "bean": "qou-zf4a",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_vsepr_angles_zf4a.md",
+  "rows": [
+    {
+      "molecule": "CH4",
+      "cls": "AX4E0",
+      "row": 2,
+      "reading": "Hyb",
+      "pred_deg": "109.4712",
+      "target_deg": "109.471",
+      "residual_deg": "0.0002206",
+      "passed": true
+    },
+    {
+      "molecule": "SiH4",
+      "cls": "AX4E0",
+      "row": 3,
+      "reading": "Hyb",
+      "pred_deg": "109.4712",
+      "target_deg": "109.47122",
+      "residual_deg": "0.0000006345",
+      "passed": true
+    },
+    {
+      "molecule": "SiH4",
+      "cls": "AX4E0",
+      "row": 3,
+      "reading": "PureP",
+      "pred_deg": "92.17695",
+      "target_deg": "109.47122",
+      "residual_deg": "-17.29",
+      "passed": false
+    },
+    {
+      "molecule": "GeH4",
+      "cls": "AX4E0",
+      "row": 4,
+      "reading": "Hyb",
+      "pred_deg": "109.4712",
+      "target_deg": null,
+      "residual_deg": null,
+      "passed": null
+    },
+    {
+      "molecule": "GeH4",
+      "cls": "AX4E0",
+      "row": 4,
+      "reading": "PureP",
+      "pred_deg": "90.96753",
+      "target_deg": null,
+      "residual_deg": null,
+      "passed": null
+    },
+    {
+      "molecule": "NH3",
+      "cls": "AX3E1",
+      "row": 2,
+      "reading": "Hyb",
+      "pred_deg": "106.8802",
+      "target_deg": "106.67",
+      "residual_deg": "0.2102",
+      "passed": true
+    },
+    {
+      "molecule": "PH3",
+      "cls": "AX3E1",
+      "row": 3,
+      "reading": "Hyb",
+      "pred_deg": "106.8802",
+      "target_deg": "93.3",
+      "residual_deg": "13.58",
+      "passed": false
+    },
+    {
+      "molecule": "PH3",
+      "cls": "AX3E1",
+      "row": 3,
+      "reading": "PureP",
+      "pred_deg": "92.17695",
+      "target_deg": "93.3",
+      "residual_deg": "-1.123",
+      "passed": true
+    },
+    {
+      "molecule": "AsH3",
+      "cls": "AX3E1",
+      "row": 4,
+      "reading": "Hyb",
+      "pred_deg": "106.8802",
+      "target_deg": "92.083",
+      "residual_deg": "14.80",
+      "passed": false
+    },
+    {
+      "molecule": "AsH3",
+      "cls": "AX3E1",
+      "row": 4,
+      "reading": "PureP",
+      "pred_deg": "90.96753",
+      "target_deg": "92.083",
+      "residual_deg": "-1.115",
+      "passed": true
+    },
+    {
+      "molecule": "NF3",
+      "cls": "AX3E1",
+      "row": 2,
+      "reading": "Hyb",
+      "pred_deg": "106.8802",
+      "target_deg": "102.37",
+      "residual_deg": "4.510",
+      "passed": false
+    },
+    {
+      "molecule": "PF3",
+      "cls": "AX3E1",
+      "row": 3,
+      "reading": "Hyb",
+      "pred_deg": "106.8802",
+      "target_deg": "97.7",
+      "residual_deg": "9.180",
+      "passed": false
+    },
+    {
+      "molecule": "PF3",
+      "cls": "AX3E1",
+      "row": 3,
+      "reading": "PureP",
+      "pred_deg": "92.17695",
+      "target_deg": "97.7",
+      "residual_deg": "-5.523",
+      "passed": false
+    },
+    {
+      "molecule": "NCl3",
+      "cls": "AX3E1",
+      "row": 2,
+      "reading": "Hyb",
+      "pred_deg": "106.8802",
+      "target_deg": "107.78",
+      "residual_deg": "-0.8998",
+      "passed": true
+    },
+    {
+      "molecule": "PCl3",
+      "cls": "AX3E1",
+      "row": 3,
+      "reading": "Hyb",
+      "pred_deg": "106.8802",
+      "target_deg": "100.1",
+      "residual_deg": "6.780",
+      "passed": false
+    },
+    {
+      "molecule": "PCl3",
+      "cls": "AX3E1",
+      "row": 3,
+      "reading": "PureP",
+      "pred_deg": "92.17695",
+      "target_deg": "100.1",
+      "residual_deg": "-7.923",
+      "passed": false
+    },
+    {
+      "molecule": "H2O",
+      "cls": "AX2E2",
+      "row": 2,
+      "reading": "Hyb",
+      "pred_deg": "104.7195",
+      "target_deg": "104.4776",
+      "residual_deg": "0.2419",
+      "passed": true
+    },
+    {
+      "molecule": "H2S",
+      "cls": "AX2E2",
+      "row": 3,
+      "reading": "Hyb",
+      "pred_deg": "104.7195",
+      "target_deg": "92.11",
+      "residual_deg": "12.61",
+      "passed": false
+    },
+    {
+      "molecule": "H2S",
+      "cls": "AX2E2",
+      "row": 3,
+      "reading": "PureP",
+      "pred_deg": "92.17695",
+      "target_deg": "92.11",
+      "residual_deg": "0.06695",
+      "passed": true
+    },
+    {
+      "molecule": "H2Se",
+      "cls": "AX2E2",
+      "row": 4,
+      "reading": "Hyb",
+      "pred_deg": "104.7195",
+      "target_deg": "90.9",
+      "residual_deg": "13.82",
+      "passed": false
+    },
+    {
+      "molecule": "H2Se",
+      "cls": "AX2E2",
+      "row": 4,
+      "reading": "PureP",
+      "pred_deg": "90.96753",
+      "target_deg": "90.9",
+      "residual_deg": "0.06753",
+      "passed": true
+    },
+    {
+      "molecule": "OF2",
+      "cls": "AX2E2",
+      "row": 2,
+      "reading": "Hyb",
+      "pred_deg": "104.7195",
+      "target_deg": "103.1",
+      "residual_deg": "1.619",
+      "passed": true
+    },
+    {
+      "molecule": "Cl2O",
+      "cls": "AX2E2",
+      "row": 2,
+      "reading": "Hyb",
+      "pred_deg": "104.7195",
+      "target_deg": "110.88",
+      "residual_deg": "-6.161",
+      "passed": false
+    },
+    {
+      "molecule": "SCl2",
+      "cls": "AX2E2",
+      "row": 3,
+      "reading": "Hyb",
+      "pred_deg": "104.7195",
+      "target_deg": "102.71",
+      "residual_deg": "2.009",
+      "passed": false
+    },
+    {
+      "molecule": "SCl2",
+      "cls": "AX2E2",
+      "row": 3,
+      "reading": "PureP",
+      "pred_deg": "92.17695",
+      "target_deg": "102.71",
+      "residual_deg": "-10.53",
+      "passed": false
+    }
+  ],
+  "passes_per_class_reading": {
+    "AX4E0/Hyb": "2/2",
+    "AX4E0/PureP": "0/1",
+    "AX3E1/Hyb": "2/7",
+    "AX3E1/PureP": "2/4",
+    "AX2E2/Hyb": "2/6",
+    "AX2E2/PureP": "2/3"
+  },
+  "note": "theta_h2s_deg in the production witness is 90 (pure p, no residual mixing); PureP here follows predict_angle",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T10:13:16.807558+00:00",
+  "scriptFile": "vsepr_angles_zf4a.py",
+  "scriptHash": "dc748299f94e",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d"
+}

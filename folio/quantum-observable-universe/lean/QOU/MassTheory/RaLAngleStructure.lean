@@ -34,7 +34,7 @@ plane (the volume maximization) is not proved here.
 namespace QOU.Archimedean.RaLAngleStructure
 
 open QOU.Archimedean.NeumannZagierBloch QOU.Archimedean.RaLSymplectic
-open QOU.Archimedean.RaLDeterminant Matrix
+open QOU.Archimedean.RaLDeterminant
 
 /-- The `β` angle of layered tetrahedron `j`. -/
 def bet (a : ℕ) (j : ℤ) : ℤ := 32 * ((a : ℤ) ^ 2 + 1) - 2 * (2 * j - a + 2) ^ 2

@@ -66,7 +66,8 @@ COMP = HERE.parent
 CACHE = COMP / "chi-helium-4-h12-at-q0-50dps.witness.json"
 d = json.loads(CACHE.read_text())
 q0 = mp.mpf(d["q_0_50dps"])
-m_e = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+m_e = +_CODATA_M_E
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(m_e, q0)                       # SAME E0 as #4392 / rho_F
 B4He = AME_B_HE4_MEV_VALIDATION                         # AME full 4He binding, target only
@@ -134,7 +135,7 @@ sgn = {lam: delta_sign(lam) for lam in chis}
 sum_y = sum(ys.values())
 sum_W = sum(Wgeom.values())
 maxchi = max(abs(c) for c in chis.values())
-argmax = max(chis, key=lambda l: abs(chis[l]))
+max_part = max(chis, key=lambda l: abs(chis[l]))
 
 
 def frob(weight, use_abs=False, use_sign=False, use_dim=False):
@@ -156,7 +157,7 @@ def main() -> int:
     print("A=4 GEOMETRIC W_lambda = d_q^2/D^2 (Beasley-Witten / WRT(S3/2I)) re-weight -- He-4 H_12")
     print(f"  q0={float(q0):.8f}  E0={float(E0):.6f} MeV  m_e={float(m_e):.6f}")
     print(f"  Sum y_lambda={float(sum_y):.6f} (NOT 1)   Sum W_geom={float(sum_W):.6f} (=1, C1)")
-    print(f"  D^2=Sum d_q^2 = {mp.nstr(D2,8)}   max|chi|={float(maxchi):.4f} at {argmax}")
+    print(f"  D^2=Sum d_q^2 = {mp.nstr(D2,8)}   max|chi|={float(maxchi):.4f} at {max_part}")
     print("=" * 92)
 
     # --- canonical forward objects (the #4392 analog: Sum W |chi|, and plain Frobenius) ---
@@ -241,7 +242,7 @@ def main() -> int:
             "weight_systems": "production y_lambda (Sum=0.00435); geometric d_q^2/D^2 (Sum=1)",
             "D2_sum_dq2": fmt(D2),
             "max_abs_chi": fmt(maxchi),
-            "argmax_partition": str(argmax),
+            "argmax_partition": str(max_part),
             "note": "B4He=28.29566 & |mu4|=4.591 targets only; SAME chi/q0/word as b0vf; ONLY weight changes; 0 fit.",
         },
         "results": {

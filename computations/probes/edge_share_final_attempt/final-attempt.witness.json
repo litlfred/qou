@@ -16,5 +16,12 @@
  "C2_window_rel": "0.0004688462294925552249859328807183490258276",
  "verdict": "C1 restates Markov stabilisation (z_D = z_D[2]/[2]); odd crossing count gives odd q power, q^2 not supplied. C2 near-match is numerology (x(q) = ln2/ln(1/z_D) is a definition; sqrt2 off 4.7e-4, q-dependent so cannot be exact). Nothing derived.",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "scriptFile": "final_attempt_probe.py",
+ "scriptHash": "6afa6f946441",
+ "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+ "commitSha": "700670f381c9bff893418863aee0f2dcbc34e318",
+ "engine": "python",
+ "computedAt": "2026-12-19T05:40:00.274069+00:00",
+ "durationMs": 0
 }

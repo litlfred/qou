@@ -30,6 +30,8 @@ assert sp.simplify(lim['K2 1/(h z)']/lim['K3 1/h']) == 1/z.subs(q,1)
 # C4 info only
 with mp.workdps(70):
     from qou_substrate.constants import q_muon_at
+    import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+    _cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
     from codata_constants import M_E_MEV
     q0 = q_muon_at(70)  # live CODATA-2022 muon pin (was a literal)
     mE = M_E_MEV

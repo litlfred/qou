@@ -388,8 +388,8 @@ for cross-validation.
 names the corresponding Lean declaration. Verify that:
 - The declaration exists in the `.lean` sibling file.
 - The Lean type signature matches the mathematical statement in `.md`.
-- Formalization status is derived at build time (not stored in `.ts`);
-  cross-check against `proof-objects.json`.
+- Formalization status is derived at build time (not stored in `.ts`)
+  from the `.lean` sibling and its build output.
 
 **Formalization cross-check.** Use `lean_hover_info` on the declaration
 named by `lean.ref` to confirm the Lean type matches the narrative claim.

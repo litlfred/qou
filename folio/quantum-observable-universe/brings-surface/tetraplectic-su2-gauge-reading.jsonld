@@ -31,7 +31,7 @@
     "scope-limit",
     "reeb-triad"
   ],
-  "leanRef": "qou:QOU.StandardModel.QuaternionicElectroweak.su2L_su2R_commute",
+  "leanRef": "qou:QOU.Tetraplectic.su2L_su2R_commute",
   "sorryFree": true,
   "text": "tetraplectic-su2-gauge-reading.md",
   "provenance": "authored"

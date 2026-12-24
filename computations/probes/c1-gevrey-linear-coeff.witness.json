@@ -313,5 +313,10 @@
  },
  "allPassed": false,
  "q0Anchor": "independent",
- "q0AnchorReason": "q-generic identity checked at four sample q (6/5, a 29-digit truncation of the proton pin, 3/2, 2); the substrate pin q0 is never read"
+ "q0AnchorReason": "q-generic identity checked at four sample q (6/5, a 29-digit truncation of the proton pin, 3/2, 2); the substrate pin q0 is never read",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:55:36.980921+00:00",
+ "scriptFile": "c1_gevrey_linear_coeff_probe.py",
+ "scriptHash": "a54f6977d493",
+ "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

@@ -98,10 +98,12 @@ def qbracket(q, k):
 
 
 def main() -> None:
+    if not HAVE_MP:
+        raise RuntimeError("mpmath is required; refusing float64 fallback.")
     w = WitnessBuilder("alpha-em-no-pi-correction-probe", engine="python")
-    q = mp.mpf(Q0) if HAVE_MP else float(Q0)
-    pi = mp.pi if HAVE_MP else _NI.PI
-    codata = mp.mpf(CODATA_INV_ALPHA) if HAVE_MP else float(CODATA_INV_ALPHA)
+    q = mp.mpf(Q0)
+    pi = mp.pi
+    codata = mp.mpf(CODATA_INV_ALPHA)
     alpha = 1 / codata
 
     # leading e_- (sinh) coupling, pre-archimedean (step 2)

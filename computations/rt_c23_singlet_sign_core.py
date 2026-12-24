@@ -55,14 +55,17 @@ import sympy as sp
 
 try:
     import mpmath as mp
-    mp.mp.dps = 70
     HAVE_MP = True
 except Exception:
     HAVE_MP = False
 
 try:
     from q_parameter import q_at
-    Q0 = str(q_at())
+    if HAVE_MP:
+        with mp.workdps(max(70, mp.mp.dps)):
+            Q0 = str(q_at())
+    else:
+        Q0 = str(q_at())
 except Exception:
     # HARD REFUSAL, replacing a silent fallback (bean qou-9ugp, 2026-09-04).
     # This `except` bound the RETIRED self-certified muon pin A
@@ -109,6 +112,14 @@ def reduce_word(poly: sp.Poly, q: sp.Symbol, s: sp.Symbol) -> sp.Expr:
 
 
 def main() -> None:
+    if HAVE_MP:
+        with mp.workdps(max(70, mp.mp.dps)):
+            _main()
+    else:
+        _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("rt-c23-singlet-sign-core", engine="python")
     q, s = sp.symbols("q s", positive=True)  # s = sigma (abstract generator)
     h = q - 1 / q

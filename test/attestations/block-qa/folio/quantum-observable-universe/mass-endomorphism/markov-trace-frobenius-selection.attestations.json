@@ -430,6 +430,56 @@
           "reviewed_at": "2026-12-14T21:14:51.957Z",
           "md": "f484545c55b9"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bfdb30703188",
+          "ts": "9fcfbd01a86b",
+          "lean": "f816c23dd168",
+          "lean_statement": "5e185fbb2cf9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T03:52:12.064Z",
+        "reviewed_sha": "65aafcb5adcdb90fac1da14c22517372bb642891",
+        "evidence": "Re-reviewed after the Vol I particle-name rewording: only the particle labels (proton, lepton, gluon, deuteron) were replaced by the link or word names; the mathematical statement, its hypotheses and conclusion are unchanged, and the Lean sibling is untouched, so the narrative and Lean still state the same claim.",
+        "notes": "Vol I particle-name sweep"
+      },
+      {
+        "field_hash": {
+          "md": "6a6fcb9f7c9d",
+          "ts": "8a657f4e5fd3",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e5b9d00d8691f4c6eda550453521acfa5152c0a",
+        "evidence": "Statement and Lean theorem unchanged; the text now links the proved general facts (Markov trace functional, two-row weights, radical is the TL kernel) instead of calling them cited."
+      },
+      {
+        "field_hash": {
+          "md": "649ff5a7cf31",
+          "ts": "8a657f4e5fd3",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b8c5f54f3cb1b752ab85d300d7b7c714ee21258d",
+        "evidence": "Statement and Lean theorem unchanged; the framing facts link the proved blocks, with the r = 2 computation written out, the ideal I_n defined by its map, and the field hypothesis of the radical theorem stated."
       }
     ],
     "proof-no-decide-masking": [

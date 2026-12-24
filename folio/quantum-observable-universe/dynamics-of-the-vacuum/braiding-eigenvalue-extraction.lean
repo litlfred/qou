@@ -103,9 +103,9 @@ the braiding on V_1 ⊗ V_1 has eigenvalues q (on V_2 ≅ S²V_1)
 and -q⁻¹ (on V_0 ≅ Λ²V_1 ≅ 𝟙). -/
 
 /-- **The spectral step, with the braiding in it.** Let `A = End(V ⊗ V)` be
-    2-dimensional over a field `R` (a semisimple category in which `V ⊗ V` has two
-    non-isomorphic simple summands, `S²V ⊕ Λ²V`; Kassel 1995 Ch. VIII), and let the
-    braiding `β = c_{V,V} ∈ A` be non-symmetric, i.e. not a scalar. Then `β` satisfies
+    free of rank 2 over a commutative ring `R` (as when `V ⊗ V = S²V ⊕ Λ²V` with non-zero summands,
+    scalar endomorphisms and no morphisms between them; Kassel 1995 Ch. VIII), and let the
+    braiding be `β = c_{V,V} ∈ A`.  Then `β` satisfies (by Cayley–Hamilton for multiplication by `β`)
     a monic quadratic `β² = a·β + b`, so it acts on each summand by a root of
     `X² − aX − b`; two distinct eigenvalues have product `−b`
     (`QOU.Core.BraidingQuadratic.prod_eigen_eq_neg_one_iff`), and the Hecke value
@@ -117,10 +117,10 @@ and -q⁻¹ (on V_0 ≅ Λ²V_1 ≅ 𝟙). -/
     Semisimplicity and `finrank = 2` are hypotheses here, not consequences. -/
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2  §VIII.3
 theorem spectral_decomposition_of_braiding
-    {R A : Type*} [Field R] [Ring A] [Algebra R A] [FiniteDimensional R A]
-    (h2 : Module.finrank R A = 2) (β : A) (hβ : β ∉ Set.range (algebraMap R A)) :
+    {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [Module.Free R A] [Module.Finite R A]
+    (h2 : Module.finrank R A = 2) (β : A) :
     ∃ a b : R, β ^ 2 = a • β + algebraMap R A b :=
-  QOU.Core.BraidingQuadratic.exists_quadratic_of_finrank_eq_two h2 β hβ
+  QOU.Core.BraidingQuadratic.exists_quadratic_of_finrank_eq_two h2 β
 
 /-! ## Part 3: Pure algebra (no sorry, no axiom)
 
@@ -211,7 +211,7 @@ theorem hecke_polynomial_roots (bed : BraidingEigenvalueData) :
     rw [bed.det_constraint]; ring
   rw [hzero, mul_zero]
 
-/-- Classical limit: symmetric braiding (c² = id) forces q = 1. -/
+/-- If `λ₊ = 1` then `λ₋ = −1`. -/
 theorem classical_limit (bed : BraidingEigenvalueData)
     (hsym : bed.lamSym = 1) : bed.lamAnti = -1 := by
   have h := bed.det_constraint
@@ -253,8 +253,7 @@ The ring layer works over any commutative ring `R` and any `R`-algebra `A`:
 a root `q` of `X² − aX − 1` is automatically a unit, with inverse `q − a`
 (no inverse is assumed), the other root is `a − q = −q⁻¹`, and `β` satisfies
 the operator Hecke relation.  The field layer adds only what a ring lacks:
-that a nonzero scalar is invertible, which turns "not in the spectrum"
-into "not a root". -/
+that a nonzero scalar is invertible, which turns "not a unit" into "zero". -/
 
 namespace BraidingHecke
 
@@ -323,49 +322,100 @@ theorem spectrum_not_isUnit (β : A) (a l : R) (hβ : β ^ 2 = a • β + 1)
           rw [this, map_sub, map_one]; noncomm_ring
   exact ((hc.isUnit_mul_iff).mp (hprod ▸ hu.map (algebraMap R A))).1
 
+/-- **The spectrum over a commutative ring.** If `1, β` is a basis of `A` and `β² = a·β + 1`, then
+    `λ − β` is invertible exactly when `λ² − aλ − 1` is a unit of `R`. -/
+theorem mem_spectrum_iff (B : Module.Basis (Fin 2) R A) (h0 : B 0 = 1) (a l : R)
+    (hβ : B 1 ^ 2 = a • B 1 + 1) :
+    l ∈ spectrum R (B 1) ↔ ¬ IsUnit (l ^ 2 - a * l - 1) := by
+  refine ⟨spectrum_not_isUnit (B 1) a l hβ, fun hn => ?_⟩
+  rw [spectrum.mem_iff]
+  rintro ⟨w, hw⟩
+  apply hn
+  obtain ⟨u, v, hx⟩ : ∃ u v : R, ((w⁻¹ : Aˣ) : A) = u • 1 + v • B 1 :=
+    ⟨B.repr _ 0, B.repr _ 1, by
+      conv_lhs => rw [← B.sum_repr ((w⁻¹ : Aˣ) : A), Fin.sum_univ_two, h0]⟩
+  have h1 : (l • (1 : A) - B 1) * (u • 1 + v • B 1) = 1 := by
+    rw [← hx, ← Algebra.algebraMap_eq_smul_one, ← hw, Units.mul_inv]
+  have h2 : (l * u - v - 1) • B 0 + (l * v - u - v * a) • B 1 = 0 := by
+    have e : (l • (1 : A) - B 1) * (u • 1 + v • B 1) =
+        (l * u) • 1 + (l * v - u) • B 1 - v • B 1 ^ 2 := by
+      rw [sub_mul, mul_add, mul_add, smul_mul_smul_comm, smul_mul_smul_comm, one_mul, one_mul,
+        mul_smul_comm, mul_smul_comm, mul_one, ← sq, sub_smul]
+      abel
+    rw [e, hβ, ← sub_eq_zero] at h1
+    rw [h0, ← h1]
+    simp only [sub_smul, smul_add, smul_smul, one_smul]
+    abel
+  have h3 : l * u - v - 1 = 0 := by simpa using congrArg (fun x => B.repr x 0) h2
+  have h4 : l * v - u - v * a = 0 := by simpa using congrArg (fun x => B.repr x 1) h2
+  refine isUnit_of_mul_eq_one _ v ?_
+  linear_combination h3 + l * h4
+
 end RingLayer
 
-/-- **Extraction of `q` from the braiding (field instantiation).**
-    Let `A = End(V ⊗ V)` be 2-dimensional over a field `R` and let the braiding
-    `β = c_{V,V}` be non-scalar, so that it satisfies a quadratic relation
-    `β² = a·β + b` (`spectral_decomposition_of_braiding`); assume the Hecke
-    normalisation `b = 1`.  Let `q` be any eigenvalue of `β`.  Then `q` is a
-    unit, the relation reads `β² = (q − q⁻¹)·β + 1`, the spectrum of `β` is
-    exactly `{q, −q⁻¹}`, and `β` satisfies the
-    Hecke relation `(β − q)(β + q⁻¹) = 0`. -/
+/-- **Extraction of `q` from the braiding.** Over any nonzero commutative ring `R`, let
+    `A = End(V ⊗ V)` be free with basis `1, β`, where `β = c_{V,V}` is the braiding. Then
+    `β² = a·β + b` for exactly one pair `(a, b)`. Assume the Hecke normalisation `b = 1` and let `q`
+    be a root of `X² − aX − 1`. Then `q` is a unit, the relation reads `β² = (q − q⁻¹)·β + 1`,
+    `λ − β` is invertible exactly when `(λ − q)(λ + q⁻¹)` is a unit, `q` and `−q⁻¹` are in the
+    spectrum, and `β` satisfies the Hecke relation `(β − q)(β + q⁻¹) = 0`. -/
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2  §VIII.3
-theorem braiding_hecke_extraction {R A : Type*} [Field R] [Ring A] [Algebra R A]
+theorem braiding_hecke_extraction {R A : Type*} [CommRing R] [Nontrivial R] [Ring A] [Algebra R A]
+    (B : Module.Basis (Fin 2) R A) (h0 : B 0 = 1) (β : A) (h1 : B 1 = β) :
+    (∃! p : R × R, β ^ 2 = p.1 • β + algebraMap R A p.2) ∧
+    ∀ a q : R, β ^ 2 = a • β + 1 → q ^ 2 = a * q + 1 →
+      ∃ qinv : R, q * qinv = 1 ∧ β ^ 2 = (q - qinv) • β + 1 ∧
+        (∀ l, l ∈ spectrum R β ↔ ¬ IsUnit ((l - q) * (l + qinv))) ∧
+        q ∈ spectrum R β ∧ -qinv ∈ spectrum R β ∧
+        (β - algebraMap R A q) * (β + algebraMap R A qinv) = 0 := by
+  subst h1
+  refine ⟨⟨(B.repr (B 1 ^ 2) 1, B.repr (B 1 ^ 2) 0), ?_, ?_⟩, fun a q hβ hq => ?_⟩
+  · show B 1 ^ 2 = B.repr (B 1 ^ 2) 1 • B 1 + algebraMap R A (B.repr (B 1 ^ 2) 0)
+    conv_lhs => rw [← B.sum_repr (B 1 ^ 2), Fin.sum_univ_two, h0]
+    rw [Algebra.algebraMap_eq_smul_one, add_comm]
+  · rintro ⟨a, b⟩ hab
+    have e : B 1 ^ 2 = b • B 0 + a • B 1 := by
+      rw [h0, ← Algebra.algebraMap_eq_smul_one, add_comm]; exact hab
+    have ha := congrArg (fun x => B.repr x 1) e
+    have hb := congrArg (fun x => B.repr x 0) e
+    simp at ha hb
+    exact Prod.ext ha.symm hb.symm
+  · have key : ∀ l, l ∈ spectrum R (B 1) ↔ ¬ IsUnit ((l - q) * (l + (q - a))) := fun l => by
+      rw [mem_spectrum_iff B h0 a l hβ,
+        show l ^ 2 - a * l - 1 = (l - q) * (l + (q - a)) by linear_combination hq]
+    refine ⟨q - a, root_mul_sub a q hq, by rw [sub_sub_cancel]; exact hβ, key, ?_, ?_,
+      hecke_of_quadratic _ a q hβ hq⟩
+    · rw [key, sub_self, zero_mul]; exact not_isUnit_zero
+    · rw [key, neg_add_cancel, mul_zero]; exact not_isUnit_zero
+
+/-- **Over a field.** If `A` has dimension `2` and `β` is not a scalar, then `1, β` is a basis. -/
+theorem exists_basis_of_finrank {R A : Type*} [Field R] [Ring A] [Algebra R A]
     [FiniteDimensional R A] (h2 : Module.finrank R A = 2) (β : A)
-    (hns : β ∉ Set.range (algebraMap R A))
-    (hnorm : ∀ a b : R, β ^ 2 = a • β + algebraMap R A b → b = 1)
+    (hns : β ∉ Set.range (algebraMap R A)) :
+    ∃ B : Module.Basis (Fin 2) R A, B 0 = 1 ∧ B 1 = β := by
+  haveI : Nontrivial A := Module.nontrivial_of_finrank_pos (R := R) (by omega)
+  have hli : LinearIndependent R ![(1 : A), β] := by
+    rw [LinearIndependent.pair_iff' one_ne_zero]
+    exact fun a ha => hns ⟨a, by rw [Algebra.algebraMap_eq_smul_one, ha]⟩
+  exact ⟨basisOfLinearIndependentOfCardEqFinrank hli (by simp [h2]), by simp, by simp⟩
+
+/-- **Over a field the spectrum is `{q, −q⁻¹}`**, and `q` may be any eigenvalue of `β`: an eigenvalue
+    is a root of `X² − aX − 1`. -/
+theorem braiding_spectrum_field {R A : Type*} [Field R] [Ring A] [Algebra R A]
+    [FiniteDimensional R A] (h2 : Module.finrank R A = 2) (β : A)
+    (hns : β ∉ Set.range (algebraMap R A)) (a : R) (hβ : β ^ 2 = a • β + 1)
     (q : R) (hq : q ∈ spectrum R β) :
-    ∃ qinv : R, q * qinv = 1 ∧ β ^ 2 = (q - qinv) • β + 1 ∧ spectrum R β = {q, -qinv}
-      ∧ (β - algebraMap R A q) * (β + algebraMap R A qinv) = 0 := by
-  obtain ⟨a, b, hab⟩ := spectral_decomposition_of_braiding h2 β hns
-  have hb : b = 1 := hnorm a b hab
-  have hβ : β ^ 2 = a • β + 1 := by rw [hab, hb, map_one]
-  have root_of_mem : ∀ l ∈ spectrum R β, l ^ 2 = a * l + 1 := by
-    intro l hl
-    have h := spectrum_not_isUnit β a l hβ hl
+    q ^ 2 = a * q + 1 ∧ spectrum R β = {q, -q⁻¹} := by
+  obtain ⟨B, h0, h1⟩ := exists_basis_of_finrank h2 β hns
+  have hq2 : q ^ 2 = a * q + 1 := by
+    have h := spectrum_not_isUnit β a q hβ hq
     rw [isUnit_iff_ne_zero, not_not] at h
     linear_combination h
-  have hq2 := root_of_mem q hq
-  refine ⟨q - a, root_mul_sub a q hq2, by rw [sub_sub_cancel]; exact hβ, ?_,
-    hecke_of_quadratic β a q hβ hq2⟩
-  have hneg : -(q - a) = a - q := by ring
-  rw [hneg]
-  ext l
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · intro hl
-    have hl2 := root_of_mem l hl
-    have hfac : (l - q) * (l - (a - q)) = 0 := by linear_combination hl2 - hq2
-    rcases mul_eq_zero.mp hfac with h | h
-    · exact Or.inl (sub_eq_zero.mp h)
-    · exact Or.inr (sub_eq_zero.mp h)
-  · rintro (rfl | rfl)
-    · exact hq
-    · exact root_mem_spectrum β hns a (a - q) hβ (by linear_combination hq2)
+  obtain ⟨qinv, hi, -, hs, -⟩ := (braiding_hecke_extraction B h0 β h1).2 a q hβ hq2
+  refine ⟨hq2, Set.ext fun l => ?_⟩
+  rw [hs l, isUnit_iff_ne_zero, not_not, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg,
+    eq_inv_of_mul_eq_one_right hi]
+  rfl
 
 end BraidingHecke
 

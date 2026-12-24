@@ -108,7 +108,11 @@ def log_phi_q_series(z: mp.mpf, q: mp.mpf, max_n: int = 2000,
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
 
     w = WitnessBuilder(
         "li2q-phiq-bar-symmetry",
@@ -267,7 +271,7 @@ def main() -> int:
         ),
     )
 
-    out = w.set_content_block("prop:li2q-phiq-bar-symmetrization").save()
+    out = w.set_content_block("prop:li2q-phiq-bar-symmetrization").save({"q0Anchor": "proton"})
     print(f"\n→ wrote {out}")
     print(f"  max rel diff (correct DIFFERENCE identity): "
           f"{mp.nstr(max_rel_diff_correct, 6)}")

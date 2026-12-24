@@ -37,7 +37,7 @@ def r_check(q, qi, a, b):
     return 1 if a == (b[1], b[0]) else 0
 
 
-def trunc(m):
+def mod_c3(m):
     return m.applyfunc(lambda e: sp.series(sp.expand(e), c, 0, 3).removeO())
 
 
@@ -56,7 +56,7 @@ def gens(with_phi):
     comm = (c * P12) * (c * P23) - (c * P23) * (c * P12)
     phi = ONE + comm / 24 if with_phi else ONE
     phi_inv = ONE - comm / 24 if with_phi else ONE
-    return P12 * expo(c * P12), trunc(phi_inv * P23 * expo(c * P23) * phi)
+    return P12 * expo(c * P12), mod_c3(phi_inv * P23 * expo(c * P23) * phi)
 
 
 def solve(d1, d2, weight_preserving):
@@ -67,7 +67,7 @@ def solve(d1, d2, weight_preserving):
     f = ONE + c * x1 + c ** 2 * x2
     eqs = []
     for d, r in ((d1, R1), (d2, R2)):
-        for e in trunc(f * d - r * f):
+        for e in mod_c3(f * d - r * f):
             e = sp.expand(e)
             eqs += [e.coeff(c, k) for k in range(3) if e.coeff(c, k) != 0]
     syms = sorted(x1.free_symbols | x2.free_symbols, key=str)
@@ -88,12 +88,12 @@ def main():
     g = ONE - c * x1s + c ** 2 * (x1s * x1s - x2s)
     checks = {
         "solutions_found": len(sol),
-        "F_d1_eq_R1_F_mod_c3": trunc(f * d1 - R1 * f) == sp.zeros(8, 8),
-        "F_d2_eq_R2_F_mod_c3": trunc(f * d2 - R2 * f) == sp.zeros(8, 8),
-        "F_G_eq_1_mod_c3": trunc(f * g) == ONE and trunc(g * f) == ONE,
+        "F_d1_eq_R1_F_mod_c3": mod_c3(f * d1 - R1 * f) == sp.zeros(8, 8),
+        "F_d2_eq_R2_F_mod_c3": mod_c3(f * d2 - R2 * f) == sp.zeros(8, 8),
+        "F_G_eq_1_mod_c3": mod_c3(f * g) == ONE and mod_c3(g * f) == ONE,
     }
     e1, e2 = gens(False)
-    checks["braid_relation_without_Phi_mod_c3"] = trunc(e1 * e2 * e1 - e2 * e1 * e2) == sp.zeros(8, 8)
+    checks["braid_relation_without_Phi_mod_c3"] = mod_c3(e1 * e2 * e1 - e2 * e1 * e2) == sp.zeros(8, 8)
     checks["conjugator_without_Phi_any_F"] = len(solve(e1, e2, False)[3])
     witness = {"computation": "formal-bridge-a-three-strand-conj", "engine": "sympy " + sp.__version__,
                "exact": True, "measured_values_used": False, "checks": checks,

@@ -3,7 +3,7 @@ import Mathlib.Algebra.Homology.HomologicalComplex
 import Mathlib.Data.Set.Basic
 import Mathlib.Order.Bounds.Basic
 import Mathlib.Tactic
-import QOU.LiftingDescent.HomologicalCondensation
+import Mathlib.Data.Real.Basic
 
 /-!
 # QOU.LiftingDescent.BBStratification — abstract BB-stratification + spectral sequence
@@ -29,10 +29,8 @@ module supplies:
    higher differentials vanish, `E_∞` equals the `E_r` we stopped
    at.
 
-These abstractions plug into the existing
-`InfinityVanishesAtPositiveQ` predicate of
-`HomologicalCondensation.lean`, giving a more substantive Mathlib
-grounding for the homological-shell-condensation conjecture.
+No Białynicki–Birula sequence is constructed here, and nothing in this module
+says at which strand counts the positive-`q` part vanishes.
 
 LaTeX label: `conj:homological-shell-condensation` (BB-stratification
 infrastructure).
@@ -140,39 +138,11 @@ structure BBSpectralSequence (n : ℕ) where
     (∀ i, stratification.is_complete_intersection i) →
     spectralSequence.vanishesInPositiveQ
 
-/-! ## §4  Bridge to the framework conjecture -/
-
-/-- The framework's `InfinityVanishesAtPositiveQ` predicate (from
-    `HomologicalCondensation.lean`) is exactly
-    `SpectralSequence.vanishesInPositiveQ` for the spectral sequence
-    built from the BB-stratification.
-
-    This bridge is exposed as an abstract typeclass: concrete
-    instances supply the BB-spectral-sequence at each strand count
-    `n`, and the predicate aligns. -/
-class BBSpectralSequenceProvider where
-  /-- The BB-spectral sequence at strand count `n` and substrate
-      parameter `q`. -/
-  bbSeq : ∀ (n : ℕ) (q : ℝ), BBSpectralSequence n
-  /-- Bridge: the framework's condensation predicate aligns with
-      the spectral sequence's positive-q-vanishing predicate.
-
-      Formally: at each `(n, q)`, the spectral sequence built from
-      the BB-stratification vanishes in positive q-degree iff the
-      framework predicate `InfinityVanishesAtPositiveQ n` holds.
-      Concrete instances supply the equivalence. -/
-  bridge :
-    ∀ (n : ℕ) (q : ℝ),
-      (bbSeq n q).spectralSequence.vanishesInPositiveQ
-      ↔ QOU.LiftingDescent.HomologicalCondensation.InfinityVanishesAtPositiveQ n
-
-/-! ## §5  Provable consequences -/
+/-! ## §4  Provable consequences -/
 
 /-- **Theorem (collapse from complete-intersection strata).** If
     every BB-stratum at strand count `n` is a complete intersection,
-    then the spectral sequence at `n` vanishes in positive q. This
-    is the abstract form of `condensation_at_magic` once we have a
-    BB-spectral-sequence in scope. -/
+    then the spectral sequence at `n` vanishes in positive q. -/
 -- Ref: [leitner2026] conj:homological-shell-condensation
 theorem vanishes_when_all_complete
     {n : ℕ} (B : BBSpectralSequence n)
@@ -202,20 +172,5 @@ theorem vanishesAt_of_vanishesInPositiveQ
     {p q : ℕ} (hq : 0 < q) :
     S.vanishesAt p q :=
   h p q hq
-
-/-- **Bridge corollary.** Given a `BBSpectralSequenceProvider`, the
-    framework's `InfinityVanishesAtPositiveQ n` follows from the
-    BB-stratification at `n` having all strata complete-intersection.
-
-    This is the structural form of `condensation_at_magic`: instead
-    of asserting the predicate axiomatically per-n, we derive it from
-    the BB-stratum complete-intersection property. -/
--- Ref: [leitner2026] conj:homological-shell-condensation
-theorem framework_condensation_of_all_complete
-    [P : BBSpectralSequenceProvider]
-    {n : ℕ} {q : ℝ}
-    (h : ∀ i, (P.bbSeq n q).stratification.is_complete_intersection i) :
-    QOU.LiftingDescent.HomologicalCondensation.InfinityVanishesAtPositiveQ n :=
-  (P.bridge n q).mp ((P.bbSeq n q).collapse_when_all_complete h)
 
 end QOU.LiftingDescent.BBStratification

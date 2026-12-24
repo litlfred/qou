@@ -1,0 +1,248 @@
+{
+ "probe": "qve5_exchange_cusp",
+ "workItem": "qou-qve5",
+ "engine": "exact rational (fractions.Fraction)",
+ "status": "preregistered diagnostic, scope (a); nothing wired",
+ "scriptFile": "qve5_exchange_cusp_probe.py",
+ "data": {
+  "chains": 30,
+  "A_range": [
+   17,
+   75
+  ],
+  "T1_median_x_all": "1.0994",
+  "T1_T3_median_x_by_band": {
+   "17-40": {
+    "n": 12,
+    "median_x": "1.1898"
+   },
+   "41-80": {
+    "n": 18,
+    "median_x": "1.0485"
+   }
+  },
+  "T2_nearest_counts": {
+   "H0_bond_count": 5,
+   "H1_isospin_exchange": 22,
+   "H4_wigner_su4": 3
+  },
+  "verdict": "H1 holds: cusp = curvature, the isospin-exchange T(T+1) shape",
+  "per_A": {
+   "17": {
+    "n": 7,
+    "c2": "-3.0998",
+    "cusp": "-3.9231",
+    "x": "1.2656",
+    "nearest": "H1_isospin_exchange"
+   },
+   "19": {
+    "n": 8,
+    "c2": "-3.2655",
+    "cusp": "-1.0978",
+    "x": "0.3362",
+    "nearest": "H0_bond_count"
+   },
+   "21": {
+    "n": 7,
+    "c2": "-2.9615",
+    "cusp": "-1.7813",
+    "x": "0.6015",
+    "nearest": "H1_isospin_exchange"
+   },
+   "23": {
+    "n": 7,
+    "c2": "-2.4642",
+    "cusp": "-2.1388",
+    "x": "0.8680",
+    "nearest": "H1_isospin_exchange"
+   },
+   "25": {
+    "n": 7,
+    "c2": "-1.9488",
+    "cusp": "-3.8666",
+    "x": "1.9841",
+    "nearest": "H1_isospin_exchange"
+   },
+   "27": {
+    "n": 7,
+    "c2": "-2.3037",
+    "cusp": "-2.5665",
+    "x": "1.1141",
+    "nearest": "H1_isospin_exchange"
+   },
+   "29": {
+    "n": 8,
+    "c2": "-1.9892",
+    "cusp": "-4.3311",
+    "x": "2.1774",
+    "nearest": "H1_isospin_exchange"
+   },
+   "31": {
+    "n": 8,
+    "c2": "-1.9410",
+    "cusp": "-3.4416",
+    "x": "1.7731",
+    "nearest": "H1_isospin_exchange"
+   },
+   "33": {
+    "n": 8,
+    "c2": "-2.0468",
+    "cusp": "-2.1903",
+    "x": "1.0701",
+    "nearest": "H1_isospin_exchange"
+   },
+   "35": {
+    "n": 8,
+    "c2": "-1.9636",
+    "cusp": "-2.0473",
+    "x": "1.0426",
+    "nearest": "H1_isospin_exchange"
+   },
+   "37": {
+    "n": 9,
+    "c2": "-1.7730",
+    "cusp": "-2.2725",
+    "x": "1.2817",
+    "nearest": "H1_isospin_exchange"
+   },
+   "39": {
+    "n": 8,
+    "c2": "-1.5955",
+    "cusp": "-2.9038",
+    "x": "1.8200",
+    "nearest": "H1_isospin_exchange"
+   },
+   "41": {
+    "n": 8,
+    "c2": "-1.4960",
+    "cusp": "-2.5383",
+    "x": "1.6967",
+    "nearest": "H1_isospin_exchange"
+   },
+   "43": {
+    "n": 8,
+    "c2": "-1.5210",
+    "cusp": "-1.3215",
+    "x": "0.8689",
+    "nearest": "H1_isospin_exchange"
+   },
+   "45": {
+    "n": 8,
+    "c2": "-1.4788",
+    "cusp": "-1.4296",
+    "x": "0.9667",
+    "nearest": "H1_isospin_exchange"
+   },
+   "47": {
+    "n": 8,
+    "c2": "-1.4236",
+    "cusp": "-1.1124",
+    "x": "0.7814",
+    "nearest": "H1_isospin_exchange"
+   },
+   "49": {
+    "n": 8,
+    "c2": "-1.4749",
+    "cusp": "-0.9726",
+    "x": "0.6595",
+    "nearest": "H1_isospin_exchange"
+   },
+   "51": {
+    "n": 9,
+    "c2": "-1.3806",
+    "cusp": "-1.3974",
+    "x": "1.0122",
+    "nearest": "H1_isospin_exchange"
+   },
+   "53": {
+    "n": 10,
+    "c2": "-1.3095",
+    "cusp": "-1.7937",
+    "x": "1.3697",
+    "nearest": "H1_isospin_exchange"
+   },
+   "55": {
+    "n": 10,
+    "c2": "-1.1679",
+    "cusp": "-2.9611",
+    "x": "2.5355",
+    "nearest": "H4_wigner_su4"
+   },
+   "57": {
+    "n": 9,
+    "c2": "-1.1868",
+    "cusp": "-3.0634",
+    "x": "2.5813",
+    "nearest": "H4_wigner_su4"
+   },
+   "59": {
+    "n": 9,
+    "c2": "-1.2051",
+    "cusp": "-3.2561",
+    "x": "2.7020",
+    "nearest": "H4_wigner_su4"
+   },
+   "61": {
+    "n": 9,
+    "c2": "-1.3027",
+    "cusp": "-1.6793",
+    "x": "1.2891",
+    "nearest": "H1_isospin_exchange"
+   },
+   "63": {
+    "n": 10,
+    "c2": "-1.2588",
+    "cusp": "-1.4878",
+    "x": "1.1819",
+    "nearest": "H1_isospin_exchange"
+   },
+   "65": {
+    "n": 9,
+    "c2": "-1.2725",
+    "cusp": "-0.2006",
+    "x": "0.1576",
+    "nearest": "H0_bond_count"
+   },
+   "67": {
+    "n": 9,
+    "c2": "-1.2295",
+    "cusp": "0.1082",
+    "x": "-0.0880",
+    "nearest": "H0_bond_count"
+   },
+   "69": {
+    "n": 9,
+    "c2": "-1.1272",
+    "cusp": "-0.3560",
+    "x": "0.3158",
+    "nearest": "H0_bond_count"
+   },
+   "71": {
+    "n": 10,
+    "c2": "-1.0591",
+    "cusp": "-0.3166",
+    "x": "0.2989",
+    "nearest": "H0_bond_count"
+   },
+   "73": {
+    "n": 10,
+    "c2": "-0.9697",
+    "cusp": "-1.0519",
+    "x": "1.0848",
+    "nearest": "H1_isospin_exchange"
+   },
+   "75": {
+    "n": 10,
+    "c2": "-0.9182",
+    "cusp": "-1.0572",
+    "x": "1.1513",
+    "nearest": "H1_isospin_exchange"
+   }
+  }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "computedAt": "2026-12-22T18:56:30.637710+00:00",
+ "scriptHash": "7feb11b19d79",
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
+}

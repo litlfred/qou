@@ -106,8 +106,6 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 import tr_m_atom_via_transfer as TR  # noqa: E402
 
-mp.mp.dps = 60
-
 # (Z, N) covering A = 2 .. 20. Cycle counting is a permutation product, so the
 # cost is linear in the word length — none of the Hecke machinery is touched.
 ISOTOPES = [(1, 1), (1, 2), (2, 1), (2, 2), (3, 2), (2, 3), (3, 3), (3, 4),
@@ -158,6 +156,11 @@ def richardson_trace_limits(Z: int, N: int) -> tuple[mp.mpf, mp.mpf]:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = Q_MP
     w = WitnessBuilder("classical-floor-derivation-probe")
     w.set_description(

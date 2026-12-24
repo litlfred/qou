@@ -1,7 +1,7 @@
 import QOU.MassTheory.FiveTwoShapeBlochClass
 import QOU.Transcendental.MassTheory.NahmRegulator.RegulatorMkGen
 import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance
-import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.EdgeTwo
 
 /-!
 # `VOL_5_2` is the regulator of a Bloch class

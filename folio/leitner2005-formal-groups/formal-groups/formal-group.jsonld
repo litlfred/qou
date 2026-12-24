@@ -22,7 +22,7 @@
   "tags": [
     "formal-group"
   ],
-  "leanRef": "qou:QOU.FormalGroups.FormalGroupLaw",
+  "leanRef": "qou:FormalGroups.FormalGroupLaw",
   "text": "formal-group.md",
   "leanSource": "formal-group.lean",
   "provenance": "authored"

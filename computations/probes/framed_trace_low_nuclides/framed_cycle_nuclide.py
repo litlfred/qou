@@ -8,6 +8,7 @@ import mpmath as mp
 import framed_trace_low_nuclides as F
 from mass_at_3A_proper import atom_braid_word_3A
 import mass_binding_dashboard as D
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 q, h = F.q, F.h
 
 def triangle_word(Z, N_):
@@ -58,7 +59,7 @@ def main():
                 B = alpha * mp.log(fr_ / a)
                 row[f'{wn}_B_{tag}'] = mp.nstr(B, 10)
                 row[f'{wn}_Berr_pct_{tag}'] = mp.nstr((B - bame) / bame * 100, 6)
-        res[name] = row; print(name, json.dumps(row), flush=True)
-    Path(__file__).with_name('framed_cycle_nuclide.out.json').write_text(json.dumps(res, indent=1))
+        res[name] = row; print(name, json.dumps(row, default=_mpf_strict_json_default), flush=True)
+    Path(__file__).with_name('framed_cycle_nuclide.out.json').write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default))
 
 if __name__ == '__main__': main()

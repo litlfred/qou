@@ -13,6 +13,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-23",
+      body: "lean.ref now points to Canonical.markov_trace_hecke_functional_whole, which has the three parts of the statement in its own presentation: rules (1)-(5) for any commutative ring R and any z, h; the trace on H_n(q) for a unit q of R; and the knot factor over a field, which exists, is unique and is central (existsUnique_central_tauC). H_n(q) is now presented with σ² = (q - q⁻¹)σ + 1, so no square root of the parameter appears; before, the statement used σ² = (q-1)σ + q with s² = q and the value s z. The statement no longer asks for a splitting of H_n(q) into matrix blocks, which the proof never used. The earlier reference, Canonical.markov_trace_hecke_functional_canonical, states rules (2)-(5) on the finite algebras as well, over a field with a splitting, and stays in the file.",
+    },
+    {
+      kind: "status",
       date: "2026-12-07",
       body: "lean.ref repointed from towerTr_connectedSum (rule (4) only) to markov_trace_hecke_functional, which states rules (1)-(5) and the agreement with trWord on every positive word over any commutative ring; the H_n(q) part (rescaling map, tr(σ_i) = s z, central knot factor κ with tr = τ(· κ)) is markov_trace_hecke_functional_finite. Sorry-free; axioms propext, Classical.choice, Quot.sound.",
     },
@@ -26,7 +31,7 @@ export default proposition({
   uses: ["prop:markov-trace-recursive-reducer"],
   cites: ["jones1987"],
   lean: {
-    ref: "qou:QOU.BraidKnot.HeckeFunctional.Canonical.markov_trace_hecke_functional_canonical",
+    ref: "qou:QOU.BraidKnot.HeckeFunctional.Canonical.markov_trace_hecke_functional_whole",
     validation: "not_checked",
   },
   tags: ["markov-trace", "connected-sum", "linear-functional", "knot-factor"],

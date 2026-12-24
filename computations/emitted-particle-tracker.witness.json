@@ -1,13 +1,13 @@
 {
   "engine": "emitted_particle_tracker.py",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:30:39.864818+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 16,
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:12:02.439090+00:00",
+  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "durationMs": 65,
   "computation": "emitted-particle-tracker",
   "scriptFile": "emitted_particle_tracker.py",
-  "scriptHash": "d9e224e2a185",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "de9b9714fc64",
+  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,15 +15,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -33,8 +30,8 @@
   },
   "description": "Per-step emitted-particle ledger for the iterative knot build: γγ̄ vertices + retained (bar-even) / emitted (bar-odd) trace energy in MeV, via the q-parameterised core tr_M(q⁻¹). Emitted = E₀·|bar-odd|, the Chern–Simons/decay channel that radiates as each nucleon links in. Exploratory.",
   "parameters": {
-    "E0_MeV": 4.185981363294476,
-    "q_0": 1.1099785827513808
+    "E0_MeV": "4.1859813632944758969",
+    "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181799"
   },
   "data": {
     "step_p": {
@@ -43,12 +40,12 @@
       "N": 0,
       "A": 1,
       "gamma_vertices": 5,
-      "tr_q0": 0.629328402202922,
-      "tr_qinv": 0.4429968597157364,
-      "retained_MeV": 2.2443667808906858,
-      "emitted_MeV": 0.3899901821226357,
-      "emitted_multilink_MeV": 0.0,
-      "delta_emitted_MeV": 0.3899901821226357
+      "tr_q0": "0.62932840220292191817",
+      "tr_qinv": "0.44299685971573638755",
+      "retained_MeV": "2.2443667808906856165",
+      "emitted_MeV": "0.38999018212263572279",
+      "emitted_multilink_MeV": "0.0",
+      "delta_emitted_MeV": "0.38999018212263572279"
     },
     "step_D": {
       "name": "D",
@@ -56,12 +53,12 @@
       "N": 1,
       "A": 2,
       "gamma_vertices": 12,
-      "tr_q0": 0.1519683392042316,
-      "tr_qinv": 0.1243483166229129,
-      "retained_MeV": 0.5783281858301405,
-      "emitted_MeV": 0.05780844988958634,
-      "emitted_multilink_MeV": 0.055953071038298975,
-      "delta_emitted_MeV": -0.33218173223304936
+      "tr_q0": "0.15196833920423160759",
+      "tr_qinv": "0.12434831662291290176",
+      "retained_MeV": "0.57832818583014043036",
+      "emitted_MeV": "0.057808449889586342754",
+      "emitted_multilink_MeV": "0.055953071038298975226",
+      "delta_emitted_MeV": "-0.33218173223304938004"
     },
     "step_3He": {
       "name": "3He",
@@ -69,12 +66,12 @@
       "N": 1,
       "A": 3,
       "gamma_vertices": 17,
-      "tr_q0": 0.05859625365443638,
-      "tr_qinv": 0.02223420279194686,
-      "retained_MeV": 0.16917739213557303,
-      "emitted_MeV": 0.07610543362077347,
-      "emitted_multilink_MeV": 0.09090348391600658,
-      "delta_emitted_MeV": 0.018296983731187134
+      "tr_q0": "0.058596253654436380219",
+      "tr_qinv": "0.02223420279194686093",
+      "retained_MeV": "0.16917739213557303868",
+      "emitted_MeV": "0.076105433620773475534",
+      "emitted_multilink_MeV": "0.090903483916006579751",
+      "delta_emitted_MeV": "0.01829698373118713278"
     },
     "step_4He": {
       "name": "4He",
@@ -82,12 +79,12 @@
       "N": 2,
       "A": 4,
       "gamma_vertices": 24,
-      "tr_q0": 0.01123741765976742,
-      "tr_qinv": 0.0075236026580520156,
-      "retained_MeV": 0.03926664070339059,
-      "emitted_MeV": 0.007772980191952065,
-      "emitted_multilink_MeV": 0.0540764809936862,
-      "delta_emitted_MeV": -0.06833245342882141
+      "tr_q0": "0.011237417659767421564",
+      "tr_qinv": "0.0075236026580520158032",
+      "retained_MeV": "0.039266640703390584952",
+      "emitted_MeV": "0.0077729801919520652746",
+      "emitted_multilink_MeV": "0.054076480993686201291",
+      "delta_emitted_MeV": "-0.068332453428821410259"
     },
     "step_6Li": {
       "name": "6Li",
@@ -95,12 +92,12 @@
       "N": 3,
       "A": 6,
       "gamma_vertices": 36,
-      "tr_q0": 0.0008309596348904261,
-      "tr_qinv": 0.000455209997960014,
-      "retained_MeV": 0.00269194105657362,
-      "emitted_MeV": 0.0007864404887276853,
-      "emitted_multilink_MeV": 0.024517153400891795,
-      "delta_emitted_MeV": -0.00698653970322438
+      "tr_q0": "0.00083095963489042603458",
+      "tr_qinv": "0.00045520999796001400369",
+      "retained_MeV": "0.0026919410565736202614",
+      "emitted_MeV": "0.00078644048872768525029",
+      "emitted_multilink_MeV": "0.024517153400891795414",
+      "delta_emitted_MeV": "-0.0069865397032243800243"
     },
     "step_7Li": {
       "name": "7Li",
@@ -108,12 +105,12 @@
       "N": 4,
       "A": 7,
       "gamma_vertices": 43,
-      "tr_q0": 0.00015935900152832697,
-      "tr_qinv": 0.00015403381819762254,
-      "retained_MeV": 0.000655928251381565,
-      "emitted_MeV": 1.1145559089227613e-05,
-      "emitted_multilink_MeV": 0.009646501130955625,
-      "delta_emitted_MeV": -0.0007752949296384576
+      "tr_q0": "0.00015935900152832697815",
+      "tr_qinv": "0.00015403381819762252996",
+      "retained_MeV": "0.00065592825138156502005",
+      "emitted_MeV": "0.000011145559089227611964",
+      "emitted_multilink_MeV": "0.0096465011309556252448",
+      "delta_emitted_MeV": "-0.00077529492963845763833"
     }
   },
   "q0Anchor": "proton",

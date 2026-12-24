@@ -128,16 +128,68 @@ TRIPLES = {
 
 
 def _tr(name, Z, N, qval, qstr):
-    """Joint Markov trace tr_M(β_atomic(Z,N)) at q via Σ_λ y_λ·χ^λ."""
+    """Joint Markov trace tr_M(β_atomic(Z,N)) at q via Σ_λ y_λ·χ^λ.
+
+    Uses the exact same `atom_braid_word_3A(Z, N)` + `q_str`-upgrade as
+    `build_chi_cache_at_q0`, and sums over the ≤2-row partitions alone
+    (under convention D `WenzlWeightVanishing`, y_λ ≡ 0 for all len(λ) > 2;
+    verified explicitly against `y_lambda_at`). Sparse Young seminormal
+    multiplication (≤2 nnz/row) avoids the O(d_λ) ≥3-row H_12 wall while
+    reproducing `build_chi_cache_at_q0` to all 50 digits at both q₀ and 1/q₀.
+    """
+    from _li_2_q_util import flavor_split_leading
+    from hecke_characters import build_seminormal_matrices_mp
+    from mass_at_3A_proper import atom_braid_word_3A
+
     n = 3 * (Z + N)
-    rec = build_chi_cache_at_q0(name, Z, N, qstr, dps=50)
-    yl = y_lambda_at(n, qval)
-    s = mp.mpf(0)
-    for e in rec["by_partition"]:
-        lam = tuple(e["partition"])
-        if lam in yl:
-            s += mp.mpf(str(yl[lam])) * mp.mpf(e["chi_lambda"])
-    return s
+    raw_word = atom_braid_word_3A(Z, N)
+    with mp.workdps(max(mp.mp.dps, 60)):
+        _qm = mp.mpf(qstr)
+        _hm = _qm - mp.mpf(1) / _qm
+        _cw_d = -_hm * (mp.mpf(1) / mp.mpf(2) - flavor_split_leading(_qm) / mp.mpf(4))
+        _tol = mp.mpf("1e-9")
+        _exact = [mp.mpf(0), -_hm, -_hm / mp.mpf(2), _cw_d]
+
+        def _upgrade(d):
+            dm = mp.mpf(str(d))
+            for ex in _exact:
+                if abs(dm - ex) < _tol:
+                    return ex
+            return dm
+
+        word = [(mp.mpf(str(c)), _upgrade(d), g) for (c, d, g) in raw_word]
+
+    yl = y_lambda_at(n, qval, max_rows=2)
+    zero = mp.mpf(0)
+    one = mp.mpf(1)
+    total = zero
+    for lam, yv in yl.items():
+        if not yv:
+            continue
+        sig, dim, _ = build_seminormal_matrices_mp(lam, qval)
+        sig_sp = [
+            [[(c, S[r, c]) for c in range(dim) if S[r, c]] for r in range(dim)]
+            for S in sig
+        ]
+        rho = [[one if i == j else zero for j in range(dim)] for i in range(dim)]
+        for c_coef, d_coef, g in word:
+            S_rows = sig_sp[g]
+            new_rho = [[zero] * dim for _ in range(dim)]
+            for i in range(dim):
+                ri = rho[i]
+                ni = new_rho[i]
+                for k in range(dim):
+                    v = ri[k]
+                    if v:
+                        if d_coef:
+                            ni[k] = ni[k] + v * d_coef
+                        cv = v * c_coef
+                        for col, s_kc in S_rows[k]:
+                            ni[col] = ni[col] + cv * s_kc
+            rho = new_rho
+        chi_lam = mp.fsum(rho[i][i] for i in range(dim))
+        total += mp.mpf(str(yv)) * chi_lam
+    return total
 
 
 def joint_traces(qval, qstr):
@@ -250,11 +302,11 @@ def main() -> int:
     par = {}
     for K in ("T", "3He", "4He"):
         rel = (bconn_inv[K] - bconn[K]) / bconn[K]
-        par[K] = float(rel)
+        par[K] = rel
         print(f"     b_conn({K:>4}): q0={float(bconn[K]):+.5f}  qinv="
               f"{float(bconn_inv[K]):+.5f}  rel={float(rel):+.3e}  "
-              f"bar_even={abs(float(rel)) < 1e-6}")
-    bar_even = all(abs(par[K]) < 1e-6 for K in par)
+              f"bar_even={abs(rel) < mp.mpf('1e-6')}")
+    bar_even = all(abs(par[K]) < mp.mpf("1e-6") for K in par)
     # raw nucleon-trace parity too (root cause)
     relp = float((tri["p"] - tr0["p"]) / tr0["p"])
     reln = float((tri["n"] - tr0["n"]) / tr0["n"])
@@ -280,11 +332,11 @@ def main() -> int:
           f"⁴He {float(jr['4He']):+.3f}   spread={float(jspread):.2f}")
     print(f"     connected-cumulant spread {float(rspread):.2f} vs junk spread "
           f"{float(jspread):.2f} ⇒ connected cumulant "
-          f"{'BEATS' if float(rspread) < float(jspread) else 'does NOT beat'} junk")
+          f"{'BEATS' if rspread < jspread else 'does NOT beat'} junk")
 
     # ── verdict ──────────────────────────────────────────────────────────────
     lead = (single_scale and bar_even and he4_max_ok
-            and float(rspread) < float(jspread))
+            and rspread < jspread)
     if lead:
         verdict = ("LEAD: a parameter-free connected-triple cumulant reproduces the "
                    "residual (single scale, bar-even, ⁴He-max), beating junk. VERIFY.")
@@ -317,6 +369,7 @@ def main() -> int:
     # ── witness ──────────────────────────────────────────────────────────────
     if _HAVE_WB:
         try:
+            _s = lambda x: mp.nstr(x, 25)
             wb = WitnessBuilder("ka-additive-cluster-derivation", engine="mpmath")
             wb.set_description(
                 "EXPLORATORY scope-(a): different-context (per-knot-trace side) attack on "
@@ -335,30 +388,30 @@ def main() -> int:
             wb.add_data("discipline", "EXPLORATORY")
             wb.add_data("production_wired", False)
             wb.add_data("scope", "(a)")
-            wb.add_data("mu_base", 1.0)
-            wb.add_data("mu_ext_target", {K: float(MU[K]) for K in MU})
+            wb.add_data("mu_base", 1)
+            wb.add_data("mu_ext_target", {K: _s(MU[K]) for K in MU})
             wb.add_data("joint_traces_q0", {k: str(v) for k, v in tr0.items()})
             wb.add_data("gateA_producer_vs_cached_deuteron_rel", str(gateA))
-            wb.add_data("kappa2_deuteron_anchored", float(kap2))
-            wb.add_data("C2_per_isotope", {K: float(C2[K]) for K in C2})
-            wb.add_data("C3_residual", {K: float(C3[K]) for K in C3})
-            wb.add_data("connected_cumulant_c2", {k: float(v) for k, v in c2cum.items()})
-            wb.add_data("connected_cumulant_b", {K: float(bconn[K]) for K in bconn})
-            wb.add_data("connected_cumulant_b_qinv", {K: float(bconn_inv[K]) for K in bconn_inv})
-            wb.add_data("C3_over_bconn_ratio", {K: float(ratios[K]) for K in ratios})
+            wb.add_data("kappa2_deuteron_anchored", _s(kap2))
+            wb.add_data("C2_per_isotope", {K: _s(C2[K]) for K in C2})
+            wb.add_data("C3_residual", {K: _s(C3[K]) for K in C3})
+            wb.add_data("connected_cumulant_c2", {k: _s(v) for k, v in c2cum.items()})
+            wb.add_data("connected_cumulant_b", {K: _s(bconn[K]) for K in bconn})
+            wb.add_data("connected_cumulant_b_qinv", {K: _s(bconn_inv[K]) for K in bconn_inv})
+            wb.add_data("C3_over_bconn_ratio", {K: _s(ratios[K]) for K in ratios})
             wb.add_data("single_scale_fit", bool(single_scale))
-            wb.add_data("parity_rel_diff", par)
+            wb.add_data("parity_rel_diff", {K: _s(par[K]) for K in par})
             wb.add_data("parity_verdict", "NOT bar-even (I-par FAIL)" if not bar_even else "bar-even")
             wb.add_data("conn_verdict",
                         "naive 1/(tr^3) disconnected (cumulant=0); genuine joint-trace "
                         "cumulant well-defined but residual does not track it")
-            wb.add_data("A_locality_C3_D", float(C3["D"]))
+            wb.add_data("A_locality_C3_D", _s(C3["D"]))
             wb.add_data("he4_max_reproduced", bool(he4_max_ok))
             wb.add_data("junk_control",
-                        {"C3_over_triplecount": {K: float(jr[K]) for K in jr},
-                         "junk_spread": float(jspread),
-                         "cumulant_spread": float(rspread),
-                         "cumulant_beats_junk": bool(float(rspread) < float(jspread))})
+                        {"C3_over_triplecount": {K: _s(jr[K]) for K in jr},
+                         "junk_spread": _s(jspread),
+                         "cumulant_spread": _s(rspread),
+                         "cumulant_beats_junk": bool(rspread < jspread)})
             wb.add_data("final_verdict", verdict)
             wb.add_assertion(
                 name="residual_is_clean_connected_triple",
@@ -367,7 +420,7 @@ def main() -> int:
                        "junk-beating connected cumulant. It does NOT (see final_verdict).")
             wb.add_assertion(
                 name="A_locality_C3_D_zero",
-                computed=str(float(C3["D"])), expected="0", tolerance=1e-30,
+                computed=_s(C3["D"]), expected="0", tolerance="1e-30",
                 source="deuteron has no triple ⇒ C₃(D)=0 exactly (the one gate that passes).")
             wb.add_data("allPassed", bool(lead))
             out = wb.save()

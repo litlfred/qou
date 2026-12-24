@@ -14,7 +14,11 @@
   "kind": "proposition",
   "title": "The lepton ladder's Alexander polynomials from the coloured Burau matrices",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index"
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-alexander"
+  ],
+  "cites": [
+    "references/birman1974"
   ],
   "tags": [
     "generation",
@@ -24,7 +28,7 @@
     "three-braid",
     "two-component-link"
   ],
-  "leanRef": "qou:QOU.BringsSurface.LeptonColouredBurau.tabulated_delta_of_burau",
+  "leanRef": "qou:QOU.BringsSurface.LeptonAlexander.ladder_alexander",
   "text": "lepton-ladder-burau-alexander.md",
   "provenance": "authored"
 }

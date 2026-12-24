@@ -19,12 +19,11 @@
         },
         "fixes_applied": 0,
         "fix_commit": "(this commit)",
-        "note": "Geck-Lambropoulou Iwahori-Hecke type B Markov traces. DIRECT fit with braids-and-knots Markov work. Cited in hecke-markov-interpretation.ts (cites array).",
+        "note": "Geck-Lambropoulou Iwahori-Hecke type B Markov traces. DIRECT fit with braids-and-knots Markov work. Cited in hecke-markov-interpretation.ts (cites array). | UPDATE 2026-12-24: library/arxiv-math-0405508v1/0405508v1.pdf is not on main. The file is at litlfred/qou-private@2ee7131ba6d0:library/arxiv-math-0405508v1/0405508v1.pdf (SHA-256 ef2e41cf67f3, the hash recorded at the relevance review); its title page matches this reference. The contents were not re-read.",
         "source": {
           "kind": "upload",
-          "file": "library/arxiv-math-0405508v1/0405508v1.pdf"
+          "file": "litlfred/qou-private@2ee7131ba6d0:library/arxiv-math-0405508v1/0405508v1.pdf"
         },
-        "local_pdf": "library/arxiv-math-0405508v1/0405508v1.pdf",
         "relevance": {
           "verdict": "supporting",
           "rationale": "JOIN CONFIRMED from front matter (the arXiv identifier and subject match the registered entry). The document's stated aim (\u00a71, p.1) is 'to give a full classification of all linear traces on Iwahori-Hecke algebras of type B which support the Markov property, see Definition 4.1 and Theorem 4.3'. NOT LOAD-BEARING at its single citation site: folio/quantum-observable-universe/mass-theory/hecke-markov-interpretation.ts:22 lists the key in cites[], but the sibling .md is entirely TYPE A \u2014 Hoefsmit seminormal form on standard Young tableaux, Jucys-Murphy elements, the Jones polynomial as an SYT path sum, the Mallows measure. The phrase 'type B' never appears in that block and no result of the source is used, so the corpus cites a type-B classification from a type-A exposition. A genuine, currently uncited consumer exists: folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.md (conj:type-b-folding-cpt) conjectures that the sl_n Cartan datum on H_n(q) folds to a type-B datum B_{n/2} and that the resulting crystal's normal forms are bar-invariant by construction \u2014 a claim about invariants in the folded type-B setting, which is what Thm 4.3 classifies.",

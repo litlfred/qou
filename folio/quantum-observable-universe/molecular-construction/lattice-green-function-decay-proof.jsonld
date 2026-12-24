@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-lattice-green-function-decay",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lattice-green-function-decay",
+  "kind": "proof",
+  "title": "Proof of the decay of the lattice Green function",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lattice-green-function-decay"
+  ],
+  "text": "lattice-green-function-decay-proof.md",
+  "provenance": "authored"
+}

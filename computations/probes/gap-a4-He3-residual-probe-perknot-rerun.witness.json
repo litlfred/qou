@@ -1,32 +1,32 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-07T10:36:11.466748+00:00",
-  "commitSha": "e0fa8d7e50029b30e2e972daf610417359aee37d",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-24T01:42:28.803854+00:00",
+  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
   "assertions": [
     {
-      "name": "L1b_He3_matches_PR1874_value",
-      "computed": "-0.18150848563837814486405264298699461062792971152622",
-      "expected": -0.1815,
+      "name": "L1b_He3_on_closure_volume",
+      "computed": "14.5430496469138963884807236247962750070093141382234869927238",
+      "expected": "14.5430",
       "passed": true,
       "tolerance": "0.002",
-      "source": "Re-derived L1b(3He) must reproduce PR #1874's -18.15% rel_err."
+      "source": "L1b(3He) relative error on the closure volume; -18.15% on the old 12.554 (bean qou-a3lh)."
     },
     {
-      "name": "lambdaA_over_2_baseline_reproduced",
-      "computed": "0.036529328255323104502849171473793227492015422205586",
-      "expected": 0.0365,
+      "name": "lambdaA_over_2_on_closure_volume",
+      "computed": "18.6835599720546308729737781387662891874765353755902269327886",
+      "expected": "18.6836",
       "passed": true,
       "tolerance": "0.002",
-      "source": "PR #1882 baseline: lambda_A/2 ~ 1.2664 vs target 1.2218 (+3.65%, NEAR-MATCH <5%, filed as numerology)."
+      "source": "The PR #1882 near-match lambda_A/2 (+3.65%) disappears on the closure volume (bean qou-a3lh)."
     }
   ],
   "allPassed": true,
-  "durationMs": 47,
+  "durationMs": 34,
   "computation": "gap-a4-He3-residual-probe-perknot-rerun",
   "scriptFile": "gap_a4_He3_residual_probe_perknot_rerun.py",
-  "scriptHash": "56c1d4edf096",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptHash": "ceb15d5be4cc",
+  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -53,11 +52,11 @@
   "auditOnly": "docs/audits/2026-06-24-lambda-a-refutation-artifact-audit.md",
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
-    "residual_ratio_target": "1.2217597647056179098720575270304923956125765402627",
-    "lambda_A_at_q0": "2.5327796563993914920515145017580412323261604705351",
-    "tr_M_He3": "0.058596253654436380218956715452130256830877107284187",
-    "tr_M_p": "0.62932840220292191816534574677848592760021940063436",
-    "tr_M_n": "0.47513351715568221250609023267500579955840763470875"
+    "residual_ratio_target": "0.06433743845105403759420513875823348033666305839572762465065612551100634",
+    "lambda_A_at_q0": "2.532779656399391492051514501758041232326160470535141662182135508481369",
+    "tr_M_He3": "0.0585962536544363802189567154521302568308771072841835591101039757534568",
+    "tr_M_p": "0.6293284022029219181653457467784859276002194006343681041716108814645611",
+    "tr_M_n": "0.4751335171556822125060902326750057995584076347087238359074649224289594"
   },
   "data": {
     "discipline": "EXPLORATORY",
@@ -67,73 +66,73 @@
       {
         "label": "lambda_A",
         "family": "lambdaA_baseline",
-        "value_at_q0": "2.5327796563993914920515145017580412323261604705351",
-        "relative_error": "1.0730586565106462090056983429475864549840308444112",
+        "value_at_q0": "2.532779656399391492051514501758041232326160470535141662182135508481369",
+        "relative_error": "38.36711994410926174594755627753257837495307075118045386557729150759454",
         "verdict": "REFUTED"
       },
       {
         "label": "lambda_A/2",
         "family": "lambdaA_baseline",
-        "value_at_q0": "1.2663898281996957460257572508790206161630802352676",
-        "relative_error": "0.036529328255323104502849171473793227492015422205586",
-        "verdict": "NEAR-MATCH (<5%)"
+        "value_at_q0": "1.266389828199695746025757250879020616163080235267570831091067754240685",
+        "relative_error": "18.68355997205463087297377813876628918747653537559022693278864575379727",
+        "verdict": "REFUTED"
       },
       {
         "label": "sqrt(lambda_A/[2]_q)",
         "family": "lambdaA_baseline",
-        "value_at_q0": "1.1222866733717744484337439544861492591651985380041",
-        "relative_error": "-0.081417881164069458015897894264261477580595730751308",
-        "verdict": "NEAR-MATCH (<25%)"
+        "value_at_q0": "1.122286673371774448433743954486149259165198538004051583238813121476351",
+        "relative_error": "16.44375748228733020475445939348870575275976965904337778879947214330671",
+        "verdict": "REFUTED"
       },
       {
         "label": "tr_M(3He)",
         "family": "perknot_atom",
-        "value_at_q0": "0.058596253654436380218956715452130256830877107284187",
-        "relative_error": "-0.95203946361046264838737264785966999364484525886991",
-        "verdict": "REFUTED"
+        "value_at_q0": "0.0585962536544363802189567154521302568308771072841835591101039757534568",
+        "relative_error": "-0.08923552032593550951493360988830225757319620353671059397095176417057461",
+        "verdict": "NEAR-MATCH (<25%)"
       },
       {
         "label": "tr_M(3He)/2",
         "family": "perknot_atom",
-        "value_at_q0": "0.029298126827218190109478357726065128415438553642093",
-        "relative_error": "-0.97601973180523132419368632392983499682242262943496",
+        "value_at_q0": "0.0292981268272181901094783577260651284154385536420917795550519878767284",
+        "relative_error": "-0.5446177601629677547574668049441511287865981017683552969854758820852873",
         "verdict": "REFUTED"
       },
       {
         "label": "sqrt(tr_M(3He)/[2]_q)",
         "family": "perknot_atom",
-        "value_at_q0": "0.17070255695278467194644754655142675096914624501226",
-        "relative_error": "-0.86028140565431427202084311876360331413382616965708",
+        "value_at_q0": "0.1707025569527846719464475465514267509691462450122555677171840362478997",
+        "relative_error": "1.653238317572279084315032619557680648794563323455568111102808074807961",
         "verdict": "REFUTED"
       },
       {
         "label": "tr_M(p)^2*tr_M(n)",
         "family": "perknot_pn_product",
-        "value_at_q0": "0.18817864299948877926347903714586689992069257358944",
-        "relative_error": "-0.84597737752083341785618295240819795065938101949604",
+        "value_at_q0": "0.1881786429994887792634790371458668999206925735894364138293920866663235",
+        "relative_error": "1.924869990629940230938626189625868587925060567151242460109763931912539",
         "verdict": "REFUTED"
       },
       {
         "label": "tr_M(p)^2*tr_M(n)/2",
         "family": "perknot_pn_product",
-        "value_at_q0": "0.094089321499744389631739518572933449960346286794721",
-        "relative_error": "-0.92298868876041670892809147620409897532969050974802",
+        "value_at_q0": "0.09408932149974438963173951857293344996034628679471820691469604333316177",
+        "relative_error": "0.4624349953149701154693130948129342939625302835756212300548819659562693",
         "verdict": "REFUTED"
       },
       {
         "label": "sqrt(tr_M(p)^2*tr_M(n)/[2]_q)",
         "family": "perknot_pn_product",
-        "value_at_q0": "0.30590760050774874171169611208306253472709104453899",
-        "relative_error": "-0.7496172248056826896690005260823022820345209447581",
+        "value_at_q0": "0.3059076005077487417116961120830625347270910445389853251672051416525375",
+        "relative_error": "3.754737022060241351431759240602901259107725789619405598772553945681795",
         "verdict": "REFUTED"
       }
     ],
     "best_candidate": {
-      "label": "lambda_A/2",
-      "relative_error": "0.036529328255323104502849171473793227492015422205586",
-      "family": "lambdaA_baseline"
+      "label": "tr_M(3He)",
+      "relative_error": "-0.08923552032593550951493360988830225757319620353671059397095176417057461",
+      "family": "perknot_atom"
     },
-    "rerun_verdict": "ROBUST (scope-limited, class (a)): the density swap does not flip the original negative. The original probe's conclusion ('no exact single-factor substrate match; best row lambda_A/2 at +3.65% filed as numerology') survives — the per-knot analogues do WORSE than the lambda_A-family best (per-knot best |rel| > baseline best |rel|), so the lambda_A/2 near-match is confirmed as lambda_A-family numerology rather than a shadow of the canonical density. NOTE (honest like-for-like observation): the bare p!=n constituent product tr_M(p)^2*tr_M(n) lands within 25% of the residual target with NO rescaler, while the lambda_A family needed the /2 or sqrt(./[2]_q) rescaling to get near — the p!=n structure is not nothing here, but it does not close the residual. Scope: constrains only these single-factor forms on these bases; not a structural exclusion of tr_M(K)."
+    "rerun_verdict": "MIXED (scope-limited, class (a)): the per-knot analogues beat the lambda_A-family best but reach no exact match. The original 'no clean single-factor closure' negative stands on both bases; the improvement is a like-for-like observation only."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

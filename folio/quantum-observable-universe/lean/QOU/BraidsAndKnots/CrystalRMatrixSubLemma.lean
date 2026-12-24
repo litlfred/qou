@@ -180,18 +180,15 @@ theorem cycle_pole_torus_knot
 theorem axkia_pole_product :
     (9 * column_syt_pole_per_cycle 2) * (5 * column_syt_pole_per_cycle 3) = 90 := rfl
 
-/-- Per-nucleon-shift additive linearity (recurrence, derived).
+/-- The inter-nucleon interface pole of the audit's Step 4 cycle composition: the
+    `T_{(2, 1)}` pole, `column_syt_pole_per_cycle 2 = 1`.
 
-    The atomic-braid Markov-trace shift exponent
-    `shift(Z, N) = 18Z + 21N + 1`
-    (per `prop:per-nucleon-shift-additive-linearity` already on
-    main) is recovered by the audit's Step 4 cycle composition: the
-    inter-nucleon interface contributes `1` (the `T_{(2, 1)}` pole
-    in `column_syt_pole_per_cycle 2 = 1`), each new proton contributes
-    `18`, each new neutron contributes `21`.  Here we prove only the
-    interface piece — the per-nucleon `18` and `21` are inputs from
-    the AXKIA per-new-nucleon decomposition (cited in audit Step 5,
-    not provable from `pole_indicator_correct` alone). -/
+    The audit read this as the `+1` of a closed form `18Z + 21N + 1` for the atom
+    trace. That closed form is convention C and does not hold for the production
+    word; the pole order is `12Z + 20N + 14` at `u = 0`
+    (`prop:per-nucleon-shift-additive-linearity`), proved in
+    `QOU.MassTheory.AtomTracePoleOrderCleared`. Only the interface value is proved
+    here. -/
 -- Ref: [leitner2026] docs/audits/2026-05-08-crystal-r-matrix-sublemma-2-1.md §"Step 5"
 theorem inter_nucleon_interface_pole :
     column_syt_pole_per_cycle 2 = 1 := rfl

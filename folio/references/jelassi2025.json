@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jelassi2025",
+  "library": {
+    "docId": "jelassi2025-scirep-s41598-025-20295-0",
+    "dir": "library/jelassi2025-scirep-s41598-025-20295-0",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "Accurate evaluation of molecular potential energy functions through vibrational quantum defect analysis",
+  "author": [
+    {
+      "family": "Jelassi",
+      "given": "Haikel"
+    },
+    {
+      "family": "Horchani",
+      "given": "Ridha"
+    },
+    {
+      "family": "Zaouak",
+      "given": "Amira"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "container-title": "Scientific Reports",
+  "volume": "15",
+  "page": "36305",
+  "DOI": "10.1038/s41598-025-20295-0",
+  "URL": "https://doi.org/10.1038/s41598-025-20295-0",
+  "note": "Ingested at library/jelassi2025-scirep-s41598-025-20295-0/ as a referenced (fair-use) entry; PDF held in litlfred/qou-private library/jelassi2025-scirep-s41598-025-20295-0/ (owner upload 2026-12-11). Intake table: docs/external/2026-12-11-h2-binding-intake.md."
+}

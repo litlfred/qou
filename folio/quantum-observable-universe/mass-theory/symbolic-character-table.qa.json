@@ -52,42 +52,8 @@
         "reviewed_at": "2026-12-19T01:58:45.272Z",
         "reviewed_sha": "3b3ec7b864b19676fd9bdb6e8648fbf1c1d6c7ea",
         "evidence": "Independent review on branch claude/skf0-pairs-lean: only link targets changed (conj -> prop:symbolic-character-table-pairs, target exists). trace_sigmaOne_mul is the division-free statement; Step 2 = first_le, rho_zero_one, swap_not_std, sigmaOne_single_self, trace_sigmaOne_eq_sum, trace_sigmaOne; Step 3 = tsyt, rho_tsyt, rowCount_eq_colCount, rowCount_add_colCount, trace_sigmaOne_selfConj; table values = ClambdaColumn.clambda_21/311/321/4111. No sorry/axiom/native_decide. Note: no Lean lemma bridges SigmaOneTrace.rowCount and SeminormalCharacterConnector.rowClass (pre-existing, joined in prose)."
-      },
-      {
-        "field_hash": {
-          "md": "04552af1a8a4",
-          "ts": "505c1ef45659",
-          "lean": "08663dedb694",
-          "lean_statement": "6135339f37fc"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:skf0-thread",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-19T02:26:46.390Z",
-        "reviewed_sha": "a195e7e8fa06495487e1761f02c084189502ee80",
-        "evidence": "Bridge added: QOU.SchurWeyl.SYTBridge (toStd/ofStd mutually inverse, rho_eq_one_iff, rowCount_eq_card_rowClass, trace_sigmaOne_rowClass) joins SigmaOneTrace.rowCount to SeminormalCharacterConnector.rowClass, closing the prose-only link flagged by the independent review; sorry-free on Lean v4.24.0; rest unchanged (first_le, rho_zero_one, swap_not_std, trace_sigmaOne, trace_sigmaOne_mul, trace_sigmaOne_selfConj, ClambdaColumn.clambda_*)."
-      },
-      {
-        "field_hash": {
-          "md": "04552af1a8a4",
-          "ts": "505c1ef45659",
-          "lean": "08663dedb694",
-          "lean_statement": "6135339f37fc"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:skf0-independent-review",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-19T02:28:00.630Z",
-        "reviewed_sha": "d0421513e61c9bb7c11d08d7a09a2f4185cd6aa0",
-        "evidence": "Independent review at d0421513: SYTBridge toStd/ofStd (entry = index+1, k -> cellOf (k+1)) mutually inverse (ofStd_toStd, toStd_ofStd); rho_eq_one_iff matches rho=1 with sameRow12 via cell_zero and cellOf_two_coord_zero; rowCount_eq_card_rowClass (|mu|=m+2) by card_nbij'; trace_sigmaOne_rowClass (self-conjugate) gives tr sigma_1 = #rowClass * (q - q^-1), so ClambdaColumn.clambda_* values enter the trace. All narrative-named declarations exist. No sorry/axiom/native_decide; axioms propext, Classical.choice, Quot.sound."
       }
     ]
   },
-  "updated_at": "2026-12-19T02:28:00.630Z"
+  "updated_at": "2026-12-19T01:58:45.272Z"
 }
