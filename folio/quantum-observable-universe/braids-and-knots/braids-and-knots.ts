@@ -135,6 +135,8 @@ export default chapter({
             "alexander-theorem-proof",
             "markov-theorem",
             "markov-theorem-proof",
+            "positive-braid-genus",
+            "positive-braid-genus-proof",
             "milnor-triple-number",
             "milnor-triple-number-proof",
             "closure-unseen-subword",
