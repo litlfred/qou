@@ -600,7 +600,7 @@ cell once, so the diagonal is constant).
 `[ram1997]` presupposes, and what `seminormalRep` takes.  It is **weaker** than the `0 < q ∧ q ≠ 1`
 the `sorry`'d version asked for: negative `q` is admitted here.
 
-Refs: [ram1997] Theorem 4.1; [hoefsmit1974]; [murphy1992]. -/
+Refs: [ram1997] (3.20), Theorem 3.22; [hoefsmit1974]; [murphy1992]. -/
 theorem barSymJMSum_block_eigenvalue_of_pos {N : ℕ} (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
     (hNpos : 0 < N) (lam : Partition N) :
     ∃ ρ : Hecke K q q⁻¹ (N - 1) →ₐ[K] Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K,

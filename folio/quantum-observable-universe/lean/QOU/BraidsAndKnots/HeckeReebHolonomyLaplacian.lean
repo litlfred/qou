@@ -52,7 +52,7 @@ the audit is about a `q`-independent operator and does not apply.
   of the first `k + 1` points.  That needs Bridge A: the `n`-body base with `ξ` the Euler field (P1
   of `a2-lagrangian-kz.md`) and Drinfeld–Kohno.  This file is the algebra that reading would use.
 
-Refs: [ram1997] Theorem 4.1; [murphy1992]; [jones1987].
+Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [jones1987].
 -/
 
 namespace QOU.BraidKnot.Hecke

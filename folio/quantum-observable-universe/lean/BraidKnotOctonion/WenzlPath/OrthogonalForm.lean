@@ -187,6 +187,55 @@ theorem tabRep_projGen (h : SeparatedUpTo u (m + 1)) {s : ℤ → R} (hs : Coupl
   · conv_rhs => rw [← k1]
     module
 
+/-! ## The modules of one family of couplings -/
+
+section Modules
+
+variable {D : SeminormalScalars R} (G : Good u m D)
+
+include G
+
+/-- `H_{m+1}` maps onto `End(V_λ)`. -/
+theorem tabRep_surjective (lam : Nat.Partition (m + 1)) :
+    Function.Surjective (tabRep G (partitionShape lam)) := fun φ => by
+  obtain ⟨x, hx⟩ := (tabRepAll_bijective G).2 (Pi.single lam φ)
+  exact ⟨x, (congrFun hx lam).trans (Pi.single_eq_same _ _)⟩
+
+/-- Over a field `V_λ` is irreducible. -/
+theorem tabRep_irreducible (hR : IsField R) (lam : Nat.Partition (m + 1))
+    (W : Submodule R (SeminormalGeneral.SYT (partitionShape lam) (m + 1) → R))
+    (hW : ∀ x, ∀ w ∈ W, tabRep G (partitionShape lam) x w ∈ W) : W = ⊥ ∨ W = ⊤ := by
+  refine or_iff_not_imp_left.2 fun hbot => ?_
+  obtain ⟨w, hw, hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hbot
+  obtain ⟨T, hT⟩ := Function.ne_iff.1 hne
+  obtain ⟨r, hr⟩ := hR.mul_inv_cancel hT
+  refine eq_top_iff.2 fun v _ => ?_
+  obtain ⟨x, hx⟩ := tabRep_surjective G lam ((r • LinearMap.proj T).smulRight v)
+  have : tabRep G (partitionShape lam) x w ∈ W := hW x w hw
+  rw [hx, LinearMap.smulRight_apply, LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul,
+    mul_comm r, hr, one_smul] at this
+  exact this
+
+/-- `V_λ` and `V_μ` are not isomorphic for `λ ≠ μ`. -/
+theorem tabRep_not_iso [Nontrivial R] {lam mu : Nat.Partition (m + 1)} (hne : lam ≠ mu) :
+    ¬ ∃ e : (SeminormalGeneral.SYT (partitionShape lam) (m + 1) → R) ≃ₗ[R]
+        (SeminormalGeneral.SYT (partitionShape mu) (m + 1) → R),
+      ∀ x v, e (tabRep G (partitionShape lam) x v) = tabRep G (partitionShape mu) x (e v) := by
+  rintro ⟨e, he⟩
+  obtain ⟨x, hx⟩ := (tabRepAll_bijective G).2 (Pi.single lam 1)
+  have h1 : tabRep G (partitionShape lam) x = 1 := (congrFun hx lam).trans (Pi.single_eq_same _ _)
+  have h2 : tabRep G (partitionShape mu) x = 0 :=
+    (congrFun hx mu).trans (Pi.single_eq_of_ne hne.symm _)
+  set T := SeminormalBridge.sytEquivFilling (partitionShape_card_succ lam) (QuantumGL.baseTab m lam)
+  have h3 : e (tabRep G (partitionShape lam) x (Pi.single T 1))
+      = tabRep G (partitionShape mu) x (e (Pi.single T 1)) := he x _
+  rw [h1, h2, Module.End.one_apply, LinearMap.zero_apply] at h3
+  have h4 := congrFun (e.map_eq_zero_iff.1 h3) T
+  rw [Pi.single_eq_same] at h4
+  exact one_ne_zero h4
+
+end Modules
+
 theorem adjoin_adjT (n : ℕ) (π : Equiv.Perm (Fin (n + 1))) :
     MonoidAlgebra.of R _ π ∈ (QOU.ClassicalClosureOrder.toGroupAlgebra R n).range := by
   have h : π ∈ Submonoid.closure (Set.range fun i : Fin n => Equiv.swap i.castSucc i.succ) := by
@@ -254,36 +303,9 @@ theorem theorem_2_2 (h : SeparatedUpTo u (m + 1)) {s : ℤ → R} (hs : Coupling
         Nonempty (Hecke R (u : R) ((u⁻¹ : Rˣ) : R) m
           ≃ₐ[R] MonoidAlgebra R (Equiv.Perm (Fin (m + 1))))) := by
   have G := good_wenzlScalars h hs
-  have hsurj : ∀ lam : Nat.Partition (m + 1), ∀ φ, ∃ x, tabRepAll G x = Pi.single lam φ :=
-    fun lam φ => (tabRepAll_bijective G).2 _
-  have hon : ∀ lam : Nat.Partition (m + 1), Function.Surjective (tabRep G (partitionShape lam)) :=
-    fun lam φ => by
-      obtain ⟨x, hx⟩ := hsurj lam φ
-      exact ⟨x, (congrFun hx lam).trans (Pi.single_eq_same _ _)⟩
-  refine ⟨fun μ => tabRep G μ, tabRep_projGen h hs, ⟨hon, fun hR lam W hW => ?_⟩,
-    fun hR lam mu hne => ?_, tabRepAll_bijective G, fun hk => ?_⟩
-  · refine or_iff_not_imp_left.2 fun hbot => ?_
-    obtain ⟨w, hw, hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hbot
-    obtain ⟨T, hT⟩ := Function.ne_iff.1 hne
-    obtain ⟨r, hr⟩ := hR.mul_inv_cancel hT
-    refine eq_top_iff.2 fun v _ => ?_
-    obtain ⟨x, hx⟩ := hon lam ((r • LinearMap.proj T).smulRight v)
-    have : tabRep G (partitionShape lam) x w ∈ W := hW x w hw
-    rw [hx, LinearMap.smulRight_apply, LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul,
-      mul_comm r, hr, one_smul] at this
-    exact this
-  · rintro ⟨e, he⟩
-    obtain ⟨x, hx⟩ := hsurj lam 1
-    have h1 : tabRep G (partitionShape lam) x = 1 := (congrFun hx lam).trans (Pi.single_eq_same _ _)
-    have h2 : tabRep G (partitionShape mu) x = 0 :=
-      (congrFun hx mu).trans (Pi.single_eq_of_ne hne.symm _)
-    set T := SeminormalBridge.sytEquivFilling (partitionShape_card_succ lam) (QuantumGL.baseTab m lam)
-    have h3 : e (tabRep G (partitionShape lam) x (Pi.single T 1))
-        = tabRep G (partitionShape mu) x (e (Pi.single T 1)) := he x _
-    rw [h1, h2, Module.End.one_apply, LinearMap.zero_apply] at h3
-    have h4 := congrFun (e.map_eq_zero_iff.1 h3) T
-    rw [Pi.single_eq_same] at h4
-    exact one_ne_zero h4
+  refine ⟨fun μ => tabRep G μ, tabRep_projGen h hs,
+    ⟨tabRep_surjective G, fun hR lam W hW => tabRep_irreducible G hR lam W hW⟩,
+    fun hR lam mu hne => tabRep_not_iso G hne, tabRepAll_bijective G, fun hk => ?_⟩
   · obtain ⟨e1, -⟩ := HeckeSplit.exists_split_quantum_integers (u : R) ((u⁻¹ : Rˣ) : R)
       (Units.mul_inv u) m (SeparatedUpTo.regular h)
     obtain ⟨e2, -⟩ := HeckeSplit.exists_split_quantum_integers (1 : R) 1 (mul_one 1) m

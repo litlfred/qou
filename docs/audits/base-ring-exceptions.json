@@ -326,6 +326,16 @@
    "pr": "qou-spg1 (Springer 2.1)",
    "reason": "The base k is a field: the hypotheses count points over the finite fields of the characteristic of k and compare unipotents by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring with n! a unit (springer_of_topCounts_ring); the clauses about irreducible representations are for a coefficient field of characteristic 0."
   },
+  "HeckeTemperleyLieb/GarsiaProcesiFlags.lean": {
+   "field-class": 1,
+   "pr": "qou-tits (Springer 2.1, algebraic model)",
+   "reason": "Counts flags over F_q, as in StrictFlagCount.lean. The coefficient ring of the Garsia-Procesi ring is any non-zero commutative ring."
+  },
+  "HeckeTemperleyLieb/SpringerGarsiaProcesi.lean": {
+   "field-class": 6,
+   "pr": "qou-tits (Springer 2.1, algebraic model)",
+   "reason": "The base k is a field: unipotents are compared by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring (gpTop_dual), with n! a unit for the Specht module itself (gpTop_specht, springer_gp_ring); the instance of SpringerData needs that structure's algebraically closed fields."
+  },
   "HeckeTemperleyLieb/SpringerDataExists.lean": {
    "field-class": 3,
    "pr": "qou-spg1 (Springer 2.1)",
@@ -2515,6 +2525,26 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
    "reason": "Hand-reviewed 2026-12-23: the statement in terms of dimensions of Hom spaces. The construction is over any commutative ring in OrderTwoAlgebra.lean and TLGluedTypeD.lean."
+  },
+  "BraidKnotOctonion/MurphyDecomposition.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: every module of finite length has the multiplicities of a sum of the modules D^nu. The ring statement is false: over Z the module Z/2 of H_1 is simple, and D^(1) = Z has infinite length, so Z/2 is no such sum. The multiplicities in the cell modules themselves are over a commutative ring (MurphyCharacter.lean, MurphyContentWords.lean)."
+  },
+  "BraidKnotOctonion/MurphyStable.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: one section: D^lambda is simple, and every simple submodule on fewer strands is some D^nu. The ring statement is false: over Z the module D^(1) = Z has the submodule 2Z. The extension of actions from generators is over a commutative ring. Over any ring the simple modules are those over the residue fields (MurphySimpleAnyRing.lean)."
+  },
+  "BraidKnotOctonion/MurphyFamily.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: the modules D^lambda as a system of simple modules. The ring statement is false: over Z the module D^(1) = Z is not simple. The theory of such systems (MathlibExt/ModularBranching) is over a commutative ring."
+  },
+  "BraidKnotOctonion/MurphyBranching.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: the only simple submodule of the restriction of D^lambda is D^mu. The ring statement is false: over Z the restriction of D^(1) = Z to H_0 = Z has no simple submodule. The uniqueness of the simple submodule for a simple module of finite length (MathlibExt/ModularBranching/Socle.lean) and the sign rule are over a commutative ring and over the integers."
   },
   "BraidKnotOctonion/Topology/PL/Braiding/AngularComb.lean": {
    "field-class": 1,

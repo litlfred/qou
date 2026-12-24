@@ -40,7 +40,7 @@ the eigenvalues, and `CharZero K` only for the Wedderburn form, which needs it f
 The geometric reading — that the full twist `Δ²_k` is the holonomy of the Reeb rotation loop of the
 cluster of the first `k + 1` points — is untouched.  That is Bridge A.
 
-Refs: [ram1997] Theorem 4.1; [kassel1995] Ch. XII.
+Refs: [ram1997] (3.20), Theorem 3.22; [kassel1995] Ch. XII.
 -/
 
 namespace QOU.BraidKnot.Hecke
