@@ -28,7 +28,10 @@ for each block, a linear functional `χ λ : A →ₗ[R] R` (the character) and 
 * `level_conj`: when the characters are traces (`χ λ (x y) = χ λ (y x)`), conjugate elements have
   the same level, so the level of a braid depends only on its conjugacy class;
 * `level_add_le`, `level_smul_le`: the level of a sum is at most the larger level, and a scalar
-  multiple has at most the same level.
+  multiple has at most the same level;
+* `gradedTrace_eq_zero`, `sum_gradedTrace`: the graded trace (the sum of the terms at one energy
+  index) vanishes above the level, and the graded pieces up to the level add up to the trace;
+  `map_gradedTrace_eq_zero`: so does any additive image of it, such as a residue.
 -/
 
 set_option autoImplicit false
@@ -114,5 +117,34 @@ theorem level_smul_le (c : R) (x : A) : level lev y χ (c • x) ≤ level lev y
   have h := level_spec lev y χ hl
   simp only [term, map_smul, smul_eq_mul] at h ⊢
   rw [mul_left_comm, h, mul_zero]
+
+/-! ### The graded trace -/
+
+/-- **The graded trace** at energy index `ℓ`: the sum of the terms on the blocks of index `ℓ`. -/
+def gradedTrace (x : A) (ℓ : ℕ) : R := ∑ l ∈ univ.filter (fun l => lev l = ℓ), term y χ x l
+
+/-- The graded trace vanishes above the level. -/
+theorem gradedTrace_eq_zero {x : A} {ℓ : ℕ} (h : level lev y χ x < ℓ) :
+    gradedTrace lev y χ x ℓ = 0 :=
+  Finset.sum_eq_zero fun l hl => level_spec lev y χ (by rw [(mem_filter.1 hl).2]; exact h)
+
+/-- **The trace is the sum of its graded pieces** up to any `N` at least the level. -/
+theorem sum_gradedTrace [DecidableEq Λ] {x : A} {N : ℕ} (h : level lev y χ x ≤ N) :
+    ∑ ℓ ∈ range (N + 1), gradedTrace lev y χ x ℓ = ∑ l, term y χ x l := by
+  rw [trace_eq_sum_le lev y χ h]
+  simp only [gradedTrace]
+  rw [← Finset.sum_biUnion]
+  · refine Finset.sum_congr ?_ fun _ _ => rfl
+    ext l
+    simp [Nat.lt_succ_iff]
+  · intro a _ b _ hab
+    simp only [Function.onFun]
+    exact Finset.disjoint_filter.2 fun l _ ha hb => hab (ha.symm.trans hb)
+
+/-- **No term at any index above the level**: for every additive map `res` (a residue, say),
+`res` of the graded trace vanishes above the level. -/
+theorem map_gradedTrace_eq_zero {M : Type*} [AddCommMonoid M] (res : R →+ M) {x : A} {ℓ : ℕ}
+    (h : level lev y χ x < ℓ) : res (gradedTrace lev y χ x ℓ) = 0 := by
+  rw [gradedTrace_eq_zero lev y χ h, map_zero]
 
 end QOU.HeckeTL.BlockEnergyLevel
