@@ -285,6 +285,8 @@ export default chapter({
         "r-matrix-braiding",
         "markov-trace-ring-level",
         "markov-trace-ring-level-proof",
+        "markov-trace-ring-level-unique",
+        "markov-trace-ring-level-unique-proof",
         "markov-axioms-primitive",
         "jones-markov-trace",
         "jones-markov-trace-proof",
