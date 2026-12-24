@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.SchurWeyl.JucysMurphySpectrum.ribbon_framed_trace_remainder",
     validation: "leanok",
   },
-  uses: ["prop:hoefsmit-seminormal-form", "conj:chirality-from-frobenius-self-pairing"],
+  uses: ["prop:hoefsmit-seminormal-form", "prop:chirality-self-pairing-values"],
   cites: ["mathas1999", "kassel1995", "jones1987"],
   proofs: ["prf:chirality-writhe-ribbon-derivation"],
   computation: {
