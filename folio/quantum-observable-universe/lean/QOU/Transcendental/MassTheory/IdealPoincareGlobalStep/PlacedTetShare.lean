@@ -24,14 +24,14 @@ open QOU.Core.DevelopedTets QOU.Core.CuspFrame QOU.Core.CuspPrism
 open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGluing
 
 /-- **Tetrahedra glued along a face have a common point.** -/
-theorem placed_tet_share {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions)
+theorem placed_tet_share {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.EdgeConditions)
     (j : TetIdx D.toGluing D.pair 0) (k : Fin 4) :
     ∃ y, y ∈ tetTile D.stdForms D.g 1 j ∧ y ∈ tetTile D.stdForms D.g 1 (tetCross j k) := by
   have hwf := hC.wellFormed
-  obtain ⟨⟨ψ, -, hpvψ⟩, -, -⟩ := D.placed_link_data hC
+  obtain ⟨hpv0, -, -⟩ := D.placed_vertex_data hC
   have hpv : ∀ i k x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (D.pair i k) (D.vtx (i, x)) =
       d • D.vtx ((D.partner i k).1, D.perm i k x) := fun i k x hx => by
-    obtain ⟨d, hd, h1, -⟩ := hpvψ i k x hx; exact ⟨d, hd, h1⟩
+    obtain ⟨d, hd, h1, -⟩ := hpv0 i k x hx; exact ⟨d, hd, h1⟩
   have hβ : ∀ i k, Horiz (D.stdForms i k).β := fun i k => horiz_tetForms_β _ _ _ k
   -- a height above a hemisphere
   have exists_high : ∀ B : HermForm ℝ, Horiz B.β → 0 < B.A →

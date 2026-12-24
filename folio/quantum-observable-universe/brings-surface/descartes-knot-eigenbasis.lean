@@ -949,9 +949,10 @@ noncomputable def hoefsmitGauge (q : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 /-- **`rhoMixedSigma1` is the library's `S0`.** Recorded so the duplication is
     visible in the code and not only in a commit message. -/
 theorem rhoMixedSigma1_eq_S0 (q : ℝ) :
-    rhoMixedSigma1 q = QOU.SchurWeyl.S0 q := by
+    rhoMixedSigma1 q = QOU.SchurWeyl.S0 q q⁻¹ := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [rhoMixedSigma1, QOU.SchurWeyl.S0]
+  fin_cases i <;> fin_cases j <;>
+    simp [rhoMixedSigma1, QOU.SchurWeyl.S0]
 
 /-- **The orthogonal and square-root-free seminormal forms are conjugate**, by
     the diagonal gauge `diag(b, 1)`:
@@ -962,14 +963,15 @@ theorem rhoMixedSigma1_eq_S0 (q : ℝ) :
     invertible and this is a genuine similarity. -/
 theorem rhoMixedSigma2_conj_S1 (q : ℝ) (hq : q ≠ 0) :
     rhoMixedSigma2 q * hoefsmitGauge q
-      = hoefsmitGauge q * QOU.SchurWeyl.S1 q := by
+      = hoefsmitGauge q * QOU.SchurWeyl.S1 q q⁻¹ := by
   have h1 : (1 : ℝ) + q ^ 2 ≠ 0 := (one_add_sq_pos q).ne'
   have hb := hoefsmitOffDiag_sq q
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [rhoMixedSigma2, hoefsmitGauge, QOU.SchurWeyl.S1, Matrix.mul_apply,
-      Fin.sum_univ_two]
+      Fin.sum_univ_two, Ring.inverse_eq_inv']
   all_goals (try ring)
+  · rw [show q + q ^ 3 = q * (1 + q ^ 2) by ring, mul_inv]; ring
   all_goals (rw [hb]; field_simp; ring)
 
 /-- The gauge is non-singular: `√(1 + q² + q⁴)/(1 + q²) > 0`. -/

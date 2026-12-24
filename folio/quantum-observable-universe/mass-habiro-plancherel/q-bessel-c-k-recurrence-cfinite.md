@@ -1,6 +1,6 @@
-**Remark (what is proved toward the [$c_k$ recursion](#conj:q-beta-c-k-recursion-from-habiro-q-difference)).** Steps 1–3 prove that the Hahn–Exton $q$-Bessel coefficients satisfy the first-order $q$-recurrence $(\star)$, are determined by it, and are $q$-holonomic but not C-finite. What is missing, mathematically, is the identification of the precision-ladder coefficients $c_k$ with such a sequence and the extraction of the depth-$d$ kernel $\{a_j\}$ from $R(q,\xi)$; Step 4 asserts the identification.
+**Remark (what is proved toward the [$c_k$ recursion](#conj:q-beta-c-k-recursion-from-habiro-q-difference)).** Steps 1–4 prove that the Hahn–Exton $q$-Bessel coefficients satisfy the first-order $q$-recurrence $(\star)$, are determined by it, and are $q$-holonomic but not C-finite. They say nothing about the precision-ladder coefficients unless those are identified with such a sequence, which is not proved; Step 4 shows that this identification would contradict the recursion.
 
-Throughout, $q$ and the order $\nu$ are formal parameters in a field; no archimedean structure is used. Write $(x;q)_k = \prod_{j=0}^{k-1}\bigl(1 - x q^{j}\bigr)$ for the $q$-Pochhammer symbol, with $(x;q)_0 = 1$.
+Throughout, $q$ and the order $\nu$ are formal parameters in a field; no archimedean structure is used in Steps 1–3. Write $(x;q)_k = \prod_{j=0}^{k-1}\bigl(1 - x q^{j}\bigr)$ for the $q$-Pochhammer symbol, with $(x;q)_0 = 1$.
 
 **Step 1 — the closed-form coefficients and their ratio.** The Hahn–Exton $q$-Bessel function of order $\nu$ has power-series coefficients
 
@@ -45,8 +45,14 @@ $$
 c_k = c_0\, \rho^{k},
 $$
 
-which is C-finite of order $1$ with characteristic root $\rho$. This degeneration occurs in the rational limit of the underlying $q$-difference kernel (in particular after the $q \to 1$ contraction, where the rescaled ratio $(1-q)^2\, c_{k+1}/c_k$ tends to $-1/\bigl((k+1)(\nu+k+1)\bigr)$, the coefficient ratio of the classical Bessel series), never for the genuine $q$-Bessel ratio $r_k$.
+which is C-finite of order $1$ with characteristic root $\rho$. This degeneration occurs in the rational limit of the underlying $q$-difference kernel (in particular after the $q \to 1$ contraction, where the rescaled ratio $(1-q)^2\, c_{k+1}/c_k$ tends to $-1/\bigl((k+1)(\nu+k+1)\bigr)$, the coefficient ratio of the classical Bessel series), never for the genuine $q$-Bessel ratio $r_k$, as Step 4 shows.
 
-**Step 4 — consequence for the precision-ladder coefficients.** At the fibre level the ladder kernel is a $q$-Bessel object, not a rational function; by Step 3 its coefficient sequence therefore admits no low-order constant-coefficient recurrence, while the dominant-root structure of the associated $q$-difference kernel survives.
+**Step 4 — the closed-form sequence is not C-finite of any order.** Let $K$ be a complete valued field with $q \in K$, $0 < |q| \neq 1$, and suppose no denominator in the closed form vanishes. In Step 1 the powers of $q$ give
 
-This argument supplies the fibre-level skeleton of the recursion only: the identification of the ladder with a $q$-Bessel coefficient sequence is a formal statement in $q$ and $\nu$. $\blacksquare$
+$$
+|c_{k+1}/c_k| \;=\; |r_k| \;\longrightarrow\; 0 \qquad (k \to \infty),
+$$
+
+because $|r_k|$ is of size $|q|^k$ when $|q| < 1$ and of size $|q|^{-k}$ when $|q| > 1$. So the series $\sum_k c_k x^k$ converges for every $x$. If $(c_k)$ satisfied a linear recurrence of any order with coefficients independent of $k$, this series would be a rational function of $x$. A rational function whose power series converges everywhere is a polynomial, and then $c_k = 0$ for all large $k$. But every $c_k$ is non-zero.
+
+**What this means for the ladder.** The [$c_k$ recursion](#conj:q-beta-c-k-recursion-from-habiro-q-difference) asserts a recurrence for the ladder coefficients whose coefficients do not depend on $k$. By Step 4 a Hahn–Exton $q$-Bessel sequence has no such recurrence. So the two hypotheses, that the ladder satisfies the recursion and that its coefficients are a $q$-Bessel sequence, exclude each other. Neither is proved. $\blacksquare$
