@@ -724,6 +724,9 @@
   "QOU/BringsSurface/ConstructiveRRAndCellularHodgeBridge.lean": {
    "stage": 3
   },
+  "QOU/BringsSurface/DescartesTheorem.lean": {
+   "stage": 4
+  },
   "QOU/BringsSurface/DescentComptonOrthogonalSplit.lean": {
    "stage": 4
   },
@@ -3142,6 +3145,9 @@
   "QOU/MathlibExt/BringGenus/SectionDegree.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/BringGenus/SymmetricFive.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/BringGenus/WeierstrassCanonical.lean": {
    "stage": 4
   },
@@ -3314,6 +3320,9 @@
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/DoubleCover.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/EqualGenus.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean": {
