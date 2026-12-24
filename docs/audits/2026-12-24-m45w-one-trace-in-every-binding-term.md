@@ -213,4 +213,42 @@ parameters** by uniting three existing corpus results at 85 dps:
 `D = 2.653 MeV`, `T = 9.344 MeV`, `3He = 8.665 MeV` (`T - 3He = +0.679 MeV`
 pure Coulomb, `max/min = 1.083`).
 
+## Higher-cell state-keyed projectors & exact mirror symmetry (2026-12-24, Variant `D4`)
+
+Auditing the remaining simplicial cells in `Arm2B` revealed two unprojected cell
+families (`hinge` and `oct`) and a lattice parity-placement asymmetry:
+
+1. **Higher-cell state-keyed projectors (`H_2` hinges + per-pair minimal `TL_4`/`TL_6`, zero fit):**
+   - **3-body faces (`tri`):** Already exact minimal `H_3(q)` `(2,1)` projector
+     `w_(2,1) = [2]_q / [2]_q^3 = 1 / [2]_q^2 = μ_-` on mixed `ppn`/`pnn` faces
+     with Wigner `Λ³(ℂ⁴)` Pauli exclusion (`0`) on `ppp`/`nnn`.
+   - **Shared hinge edges (`hinge`):** Previously weighted uniformly by `d_pn`;
+     now keyed by the shared edge's `H_2(q)` projector (`pn → d_pn`,
+     `pp/nn → d_like`).
+   - **4-body tetrahedra (`tet`) & 6-body octahedra (`oct`):** Weighted by the
+     per-pair minimal Temperley–Lieb trace
+     `w_k^{2/k}(I) = ([2I + 1]_q / [2]_q^k)^{2/k} = [2I + 1]_q^{2/k} / [2]_q^2`
+     (`k = 4`, `I = |n_p - 2|`; `k = 6`, `I = |n_p - 3|`). This is strictly
+     monotone in isospin `I` for all `q > 0` (avoiding the central-trace
+     multiplicity inversion `τ_(4) < τ_(3,1)` and `τ_(6) < τ_(4,2)`), reduces
+     identically to `μ_- = 1 / [2]_q^2` on every `I = 0` singlet cell (`pn`,
+     `2p2n`, `3p3n`), and correctly suppresses bulk `4p2n`/`2p4n` (`I = 1`)
+     octahedra from `d_pn` to `Δ_canon([3]_q^{1/3} / [2]_q^2) = 0.8352 d_pn`.
+2. **Exact zero-parameter minority-species mirror-symmetry placement:**
+   Previously `even_z[:Z]` placed protons on `z`-even planes even when
+   `|even_z| ≠ |odd_z|`, breaking `B_strong(Z, N) = B_strong(N, Z)` on mirror
+   pairs (`7Li/7Be`, `14C/14O`, `39K/39Ca`). Assigning the minority species
+   `min(Z, N)` to the smaller parity sublattice preserves all 16 canonical
+   nuclides while guaranteeing exact `B_strong(Z, N) == B_strong(N, Z)` to
+   `1e-40` for every `(Z, N)` (explicitly asserted on `T/3He`, `7Li/7Be`, and
+   `14C/14O`).
+3. **Zero-fit 16-nuclide (`D`–`56Fe`) benchmark improvement:**
+   - **Median `|rel err|`:** `4.88% → 3.45%` (`-1.43` pp, `29.3%` relative cut)
+   - **Mean `|rel err|`:** `7.02% → 6.42%`
+   - **Bulk saturation `a_vol`:** `16.625 → 16.236 MeV/nucleon`
+   - **Closed shells & iron peak:** `4He = +0.50%`, `16O = +0.74%` (was `+2.25%`),
+     `40Ca = +3.80%` (was `+5.83%`), `56Fe = +0.79%` (was `+1.81%`),
+     and `208Pb = -1.22%` (outside the 16-nuclide table).
+
+
 

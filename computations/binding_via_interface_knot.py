@@ -211,8 +211,9 @@ def main() -> int:
     builder.set_description(
         "Categorical binding energy via interface-knot Δ_I^K + Hecke-"
         "product constituent vacuum (both in same H_{3A}(q)). "
-        "Unified Derivation D4 (Arm2B) zero-fit evaluation: state-keyed "
-        "H_2(q) isospin projectors (mu_-, mu_+), canonical -Li_2^q(-|V|) "
+        "Unified Derivation D4 higher-cell state-keyed zero-fit evaluation: "
+        "H_2(q) edges/hinges (mu_-, mu_+), minimal H_3(q) Pauli faces, per-pair "
+        "minimal TL_4(q) tets & TL_6(q) octs, canonical -Li_2^q(-|V|) "
         "(ident:mass-endomorphism-tower), N21 energy unit U = m_e / f, "
         "N44 edge shares + #18666 FCC simplicial cell excess, and N47 FCC "
         "point-site Coulomb subtraction (derived alpha_EM). "
@@ -232,9 +233,10 @@ def main() -> int:
     builder.add_parameter("MeV_scale_factor", "U_N21=m_e/f_N21")
     builder.add_parameter(
         "MeV_scale_note",
-        "Primary B_MeV_* fields use Derivation D4 Arm2B (state-keyed H_2(q) "
-        "projectors + canonical -Li_2^q(-|V|) + N21 U = m_e / f + N44 shares + "
-        "#18666 FCC simplicial cell excess minus N47 FCC point-site Coulomb), "
+        "Primary B_MeV_* fields use Derivation D4 higher-cell state-keyed "
+        "projectors (H_2 edges/hinges + minimal H_3 Pauli faces + per-pair "
+        "minimal TL_4 tets & TL_6 octs + canonical -Li_2^q(-|V|) + N21 U = m_e / f "
+        "+ N44 shares + #18666 FCC simplicial excess minus N47 FCC point-site Coulomb), "
         "unified identically with binding-block-multiplicative.witness.json. "
         "Superseded per-generator, pre-recovery 1D-chain Q_beta, and PR #18632 "
         "content-keyed FCC values are kept for comparison.",
