@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import argparse
 from fractions import Fraction
-import math
 import sys
 import time
 from pathlib import Path
@@ -252,9 +251,21 @@ def _evaluate_patch(label: str, q_val: mp.mpf) -> dict[str, Any]:
     }
 
 
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
+
+
 def _evaluate_f13_and_f18() -> dict[str, Any]:
-    catalans = [math.comb(2 * k, k) // (k + 1) for k in range(11)]
-    choose5 = [math.comb(5, k) for k in range(8)]
+    catalans = [_comb(2 * k, k) // (k + 1) for k in range(11)]
+    choose5 = [_comb(5, k) for k in range(8)]
     triangle_nh1_all_ng = [
         115 * (40 * ng + 3 * 1) - 333 * (40 * ng - 220 + 5 * 1) + 218 * (40 * ng - 330)
         for ng in range(1, 6)
