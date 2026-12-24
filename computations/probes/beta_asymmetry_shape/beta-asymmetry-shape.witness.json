@@ -1,0 +1,146 @@
+{
+  "description": "Diagnostic: shape of the beta Q error against asymmetry; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "all": {
+      "n": 1009,
+      "shapes": {
+        "lin": {
+          "pearson": "-0.1097",
+          "spearman": "-0.3097",
+          "R2_through_origin": "0.3098",
+          "amplitude": "130.93",
+          "ratio_to_corpus": null
+        },
+        "ratio2": {
+          "pearson": "0.1097",
+          "spearman": "-0.09244",
+          "R2_through_origin": "0.2663",
+          "amplitude": "236.37",
+          "ratio_to_corpus": null
+        },
+        "quad": {
+          "pearson": "0.6217",
+          "spearman": "0.655",
+          "R2_through_origin": "0.8832",
+          "amplitude": "11.688",
+          "ratio_to_corpus": "0.8893"
+        },
+        "S2": {
+          "pearson": "0.6654",
+          "spearman": "0.6708",
+          "R2_through_origin": "0.8916",
+          "amplitude": "17.014",
+          "ratio_to_corpus": "1.295"
+        },
+        "A16": {
+          "pearson": "0.6497",
+          "spearman": "0.6673",
+          "R2_through_origin": "0.8861",
+          "amplitude": "15.986",
+          "ratio_to_corpus": "0.6082"
+        }
+      }
+    },
+    "A_ge_91": {
+      "n": 643,
+      "shapes": {
+        "lin": {
+          "pearson": "-0.3044",
+          "spearman": "-0.3057",
+          "R2_through_origin": "0.7698",
+          "amplitude": "650.87",
+          "ratio_to_corpus": null
+        },
+        "ratio2": {
+          "pearson": "-0.01778",
+          "spearman": "-0.05674",
+          "R2_through_origin": "0.8198",
+          "amplitude": "1674.4",
+          "ratio_to_corpus": null
+        },
+        "quad": {
+          "pearson": "0.5078",
+          "spearman": "0.5529",
+          "R2_through_origin": "0.9129",
+          "amplitude": "12.489",
+          "ratio_to_corpus": "0.9502"
+        },
+        "S2": {
+          "pearson": "0.5195",
+          "spearman": "0.5706",
+          "R2_through_origin": "0.9147",
+          "amplitude": "17.24",
+          "ratio_to_corpus": "1.312"
+        },
+        "A16": {
+          "pearson": "0.5181",
+          "spearman": "0.5672",
+          "R2_through_origin": "0.9139",
+          "amplitude": "16.69",
+          "ratio_to_corpus": "0.635"
+        }
+      }
+    },
+    "A_lt_91": {
+      "n": 366,
+      "shapes": {
+        "lin": {
+          "pearson": "0.135",
+          "spearman": "0.1551",
+          "R2_through_origin": "0.4786",
+          "amplitude": "90.965",
+          "ratio_to_corpus": null
+        },
+        "ratio2": {
+          "pearson": "0.368",
+          "spearman": "0.5478",
+          "R2_through_origin": "0.4588",
+          "amplitude": "170.88",
+          "ratio_to_corpus": null
+        },
+        "quad": {
+          "pearson": "0.7016",
+          "spearman": "0.726",
+          "R2_through_origin": "0.8362",
+          "amplitude": "10.247",
+          "ratio_to_corpus": "0.7797"
+        },
+        "S2": {
+          "pearson": "0.7122",
+          "spearman": "0.7168",
+          "R2_through_origin": "0.8363",
+          "amplitude": "16.462",
+          "ratio_to_corpus": "1.253"
+        },
+        "A16": {
+          "pearson": "0.7063",
+          "spearman": "0.723",
+          "R2_through_origin": "0.8302",
+          "amplitude": "14.545",
+          "ratio_to_corpus": "0.5533"
+        }
+      }
+    },
+    "SH1_quad_over_lin": true,
+    "SH2_S2_over_quad": true,
+    "SH3_A16_over_S2": false,
+    "best_shape": "S2",
+    "SH4_best_pearson_above_0_6": true,
+    "best_with_corpus_amplitude": "S2",
+    "SH5_ratio": "1.295",
+    "SH5_holds": true,
+    "a_kin_MeV": "13.142577",
+    "kappa": "2.0270661"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-23T08:09:48.503012+00:00",
+  "scriptFile": "beta_asymmetry_shape_probe.py",
+  "scriptHash": "75a055061d70",
+  "commitSha": "1d08cf5f40525ccfa9e3c04dd3d16c3c73474f32"
+}

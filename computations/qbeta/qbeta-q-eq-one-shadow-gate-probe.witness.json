@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-05T17:59:28.173116+00:00",
-  "commitSha": "60d3fefe54c08b2fe4a8f97b21a38eaccb7048cc",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:22:50.065223+00:00",
+  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "assertions": [
     {
       "name": "q_eq_one_shadow_gate_verified",
@@ -14,23 +14,30 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 75,
+  "durationMs": 115,
   "computation": "qbeta-q-eq-one-shadow-gate-probe",
   "scriptFile": "qbeta_q_eq_one_shadow_gate_probe.py",
-  "scriptHash": "0142d9cd9297",
-  "scriptCommitSha": "60d3fefe54c08b2fe4a8f97b21a38eaccb7048cc",
+  "scriptHash": "1ce2a6dcde7c",
+  "scriptCommitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
-    "guard_digits": 10,
+    "guard_digits": 15,
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_q_eq_one_shadow_gate_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_q_eq_one_shadow_gate_probe.py"
   },
   "description": "Verifies the §4(c) q=1 classical-limit shadow gate from prop:q-beta-q-eq-one-shadow-gate. Reproduces PR #1786 structural c_2 = -1 at q=1 (Taylor-exact via (1-u²) factor), anchors J_Hopf(q=1) = -2 from registry §3, and demonstrates the gate's REJECT/ACCEPT behaviour on two synthetic candidates.",
   "contentBlock": "prop:q-beta-q-eq-one-shadow-gate",

@@ -13,7 +13,7 @@
   "label": "sec:cp-violation-evidence",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-complex-chirality-rotation",
+    "papers/quantum-observable-universe/blocks/prop-mirror-conjugation-unit-circle",
     "papers/quantum-observable-universe/blocks/prop-crossing-energy-decomposition",
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal"

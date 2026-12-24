@@ -1,5 +1,5 @@
 ---
-description: "Scan a chapter (or the whole paper) for propositions/theorems/lemmas that overlap structurally — same boxed equation under different parametrisations, near-identical proof skeletons, explicit \"spec..."
+description: "qou overlay of the folio-assistant-sci `proposition-consolidation-audit` skill: find propositions, theorems and lemmas that repeat one another and should be one result with corollaries. Holds only..."
 argument-hint: "[what to run it on]"
 generated: cat-harness-tools/scripts/gen-skill-commands.ts
 ---

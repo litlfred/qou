@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:13:31.057121+00:00",
-  "commitSha": "266c147ee39666e932727287228d9e48d3b84a5c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:50:41.285063+00:00",
+  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "assertions": [
     {
       "name": "all_four_candidates_are_tied_by_every_letter_sum",
@@ -23,7 +23,7 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "on the SHARP pair -- same letter multiset, same writhe, differing only in ORDER -- the weighted kernel separates by 0.91996925 against 0.0 unweighted. This is the measured form of ECatBlockDecomposition.pairSum_not_perm_invariant: pairing alone is not enough, because a kernel symmetric in its two letters and blind to their separation is permutation-invariant again. The 1/d_arc^2 factor of the O'Hara integrand is doing the work, and it is the factor the spec supplies rather than one chosen here"
+      "source": "on the SHARP pair -- same letter multiset, same writhe, differing only in ORDER -- the weighted kernel separates by 0.91996925 against 4.9784122e-60 unweighted. This is the measured form of ECatBlockDecomposition.pairSum_not_perm_invariant: pairing alone is not enough, because a kernel symmetric in its two letters and blind to their separation is permutation-invariant again. The 1/d_arc^2 factor of the O'Hara integrand is doing the work, and it is the factor the spec supplies rather than one chosen here"
     },
     {
       "name": "this_is_a_discretisation_and_not_E_cat",
@@ -34,26 +34,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 108,
   "computation": "qbeta-ecat-pair-kernel",
   "scriptFile": "qbeta_ecat_pair_kernel_probe.py",
-  "scriptHash": "b9de3c0c05c6",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "db919e2f00dd",
+  "scriptCommitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

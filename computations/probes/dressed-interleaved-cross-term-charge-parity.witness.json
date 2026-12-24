@@ -161,5 +161,9 @@
     }
   ],
   "free_parameters": 0,
-  "computedAt": "2026-10-13T11:32:32.168922+00:00"
+  "computedAt": "2026-12-19T06:41:53.214732+00:00",
+  "engine": "python",
+  "scriptFile": "dressed_interleaved_cross_term_charge_parity_probe.py",
+  "scriptHash": "79d37adb46da",
+  "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

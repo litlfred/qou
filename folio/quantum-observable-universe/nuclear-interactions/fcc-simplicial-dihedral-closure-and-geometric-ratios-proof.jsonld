@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/thm-shared-cluster-octupole-alpha-and-spin-projected-beta"
   ],
   "leanRef": "qou:QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.tfcg_five_class_boundary_excess",
+  "leanVerified": true,
   "text": "fcc-simplicial-dihedral-closure-and-geometric-ratios-proof.md",
   "provenance": "authored"
 }

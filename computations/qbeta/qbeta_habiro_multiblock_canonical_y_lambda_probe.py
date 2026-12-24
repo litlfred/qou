@@ -23,7 +23,6 @@ os.environ.setdefault("QOU_OUTPUT_DPS", "50")
 from _precision import set_compute_dps
 set_compute_dps(65)
 import mpmath as mp
-mp.mp.dps = 65
 import sympy as sp
 
 from witness_base import WitnessBuilder

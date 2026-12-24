@@ -16,6 +16,7 @@
     "papers/quantum-observable-universe/blocks/thm-pre-transcription-functor-boundary-spine"
   ],
   "leanRef": "qou:QOU.PreTranscription.T2BraidedPreFibre.pre_transcription_functor_boundary_spine",
+  "leanVerified": true,
   "text": "pre-transcription-functor-boundary-spine-proof.md",
   "provenance": "authored"
 }

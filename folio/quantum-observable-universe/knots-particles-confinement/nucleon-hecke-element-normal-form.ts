@@ -2,18 +2,18 @@ import { example } from "../../schema/builders";
 
 /**
  * The six-term Gröbner–Shirshov normal form of the nucleon Hecke
- * element and its net evaluated at the substrate parameter q_0.
+ * element and its Markov trace in characters.
  */
 export default example({
   label: "ex:nucleon-hecke-element-normal-form",
-  title: "Six-term normal form and net of the nucleon",
+  title: "Six-term normal form and Markov trace of the nucleon",
   interprets: "def:nucleon-hecke-element",
   uses: ["def:nucleon-hecke-element"],
   tags: [
     "nucleon",
     "normal-form",
     "hecke-algebra",
-    "net",
+    "markov-trace",
     "witness",
   ],
   authorNotes: [

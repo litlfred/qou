@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T12:05:37.046156+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:42:11.059347+00:00",
+  "commitSha": "53ccfcfaa8e6fbb3d836eb271d18c5b1f67d6ee2",
   "assertions": [
     {
       "name": "habiro_taylor_coefficients_match_recursion",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 321,
+  "durationMs": 585,
   "computation": "alpha-em-habiro-taylor-investigation",
   "scriptFile": "alpha_em_habiro_taylor_investigation.py",
   "scriptHash": "d7bccd5b99aa",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptCommitSha": "85be6bb661e7c7598b38b22b46118aaf9a07ea5b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,7 +27,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -58,10 +58,10 @@
     "q0_evaluation": {
       "q_0": "1.1099785827513808076",
       "h_0": "0.20906029879563931543",
-      "exact_form_at_q0": "2.010255512038413512",
+      "exact_form_at_q0": "2.0102555120388487698",
       "habiro_taylor_truncated_at_k8": "2.0102555120296129096",
-      "truncation_error": "8.8006024e-12",
-      "truncation_error_relative": "4.3778527e-12"
+      "truncation_error": "9.2358602e-12",
+      "truncation_error_relative": "4.5943713e-12"
     },
     "structural_conclusion": "The empirical next-order α_EM form α·[2]_q/(8π)·(1-h²α) is a Habiro element (in q, with α as parameter) whose Taylor coefficients at q=1 in h-basis are EXACT rationals (linear in α). The c_k thrashing is closed by Habiro universality once the underlying categorical Habiro element is named. The framework's open structural question dualizes from 'construct [Z_2] ∈ B_3(ℂ)' (Bloch side) to 'identify the Habiro element' (Habiro side) — equivalent via colored Jones / Kashaev machinery, but Habiro side is more concrete.",
     "recursion_cross_check": {

@@ -1,5 +1,7 @@
 import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal.EqConstMulOfEntireRatio
 import QOU.Transcendental.MathlibExt.PeriodicDenseReal
+import QOU.Transcendental.MathlibExt.PeriodicDenseReal.DensePrimaryPoleCompl
 
 /-!
 # `FaddeevRigidityMeromorphic`, step 1 of 3: `uniqueUpToScalar_meromorphic`

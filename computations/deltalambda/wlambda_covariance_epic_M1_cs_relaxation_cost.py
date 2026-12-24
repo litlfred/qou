@@ -44,7 +44,8 @@ import importlib.util
 import pathlib
 import mpmath as mp
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(40, mp.mp.dps))
 
 
 def _load_cl():

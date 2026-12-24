@@ -74,7 +74,8 @@ _OUT = HERE / "me-additive-term-structure.witness.json"
 
 # CODATA 2022 electron mass and its 1-sigma, MeV.
 # m_e = 0.51099895069(16) MeV  (relative u_r = 3.1e-10)
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 M_E_SIGMA = mp.mpf("0.00000000016")
 
 # CODATA 2022 proton mass and its 1-sigma, MeV.

@@ -8,9 +8,9 @@ import Mathlib.NumberTheory.LSeries.RiemannZeta
 Bean `qou-tnz2` (conjectures on cuts; the cut vocabulary is `QOU.Core.ConjectureCutForms`). RH is the one conjecture of the list
 that needs no cut: Littlewood's form `M(n) = O(n^{1/2+ε})` for every `ε > 0` is
 pure integer arithmetic. The repository states it as `MertensSqrtBound`
-(`ε = 1/(2k)`, `MathlibExt/MertensConvolutionBound.lean`, #11394), and cites
-Littlewood's equivalence with RH as `LittlewoodMertens`
-(`QOU/Transcendental/Zeta/MertensForm.lean`). This file proves that the
+(`ε = 1/(2k)`, `MathlibExt/MertensConvolutionBound.lean`, #11394), and states
+Littlewood's equivalence with RH as the class `LittlewoodMertens`, whose analytic proof
+is the instance in `QOU/Transcendental/Zeta/MertensForm.lean`. This file proves that the
 statement for every rational `ε = p/q > 0`, with integer powers only, is the
 same `Prop`, so there is one RH statement and not two.
 
@@ -77,8 +77,10 @@ namespace QOU.Transcendental.Zeta.MertensForm
 
 open MertensConvolution
 
-/-- **Littlewood's theorem (cited, not formalised).** Mathlib's `RiemannHypothesis` holds iff
-the Mertens function satisfies the square-root bound `MertensSqrtBound`.
+/-- **Littlewood's theorem**, as a class so that this module stays free of analysis. Mathlib's
+`RiemannHypothesis` holds iff the Mertens function satisfies the square-root bound
+`MertensSqrtBound`. The instance is `littlewoodMertens` in
+`QOU.Transcendental.Zeta.MertensForm`.
 Ref: Littlewood, *Quelques conséquences de l'hypothèse que la fonction ζ(s) de Riemann n'a
 pas de zéros dans le demi-plan Re(s) > 1/2*, C. R. Acad. Sci. Paris 154 (1912) 263–266;
 Titchmarsh §14.25. -/
@@ -86,7 +88,7 @@ class LittlewoodMertens : Prop where
   /-- `RH ↔ ∀ k ≥ 1, ∃ C, ∀ n, M(n)^{2k} ≤ C n^{k+1}`. -/
   equiv : RiemannHypothesis ↔ MertensSqrtBound
 
-/-- Under the cited equivalence, RH is a statement about integers only, and only its tail
+/-- By Littlewood's equivalence, RH is a statement about integers only, and only its tail
 matters: for any `N₀`, RH holds iff the bound holds for all `n ≥ N₀`. -/
 theorem riemannHypothesis_iff_tail [LittlewoodMertens] (N₀ : ℕ) :
     RiemannHypothesis ↔ ∀ k : ℕ, 0 < k → ∃ C : ℕ, ∀ n : ℕ, N₀ ≤ n →

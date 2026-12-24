@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum universe]{#quantum-universe} over $R$, with [Grothendieck group](#def:grothendieck-group-of-a-qou) $K_0(\mathbf{C})$ and degree-zero [Hochschild homology](#def:hochschild-homology) $HH_0(\mathbf{C})$, the direct sum of the endomorphism modules of the objects modulo the commutator relations $fg = gf$ \cite{loday-1998}.
+Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\mathbf{C}$ is preadditive with biadditive $\otimes$, and let $R := \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, a commutative ring, with [Grothendieck group](#def:grothendieck-group-of-a-qou) $K_0(\mathbf{C})$ and degree-zero [Hochschild homology](#def:hochschild-homology) $HH_0(\mathbf{C})$, the direct sum of the endomorphism modules of the objects modulo the commutator relations $fg = gf$ \cite{loday-1998}.
 
 The **:defterm[Chern character]{#chern-character}** of $\mathbf{C}$ is the group homomorphism
 
@@ -28,4 +28,4 @@ $$
   \mathrm{ev}(\varphi) \;=\; \sum_{\lambda \in \Lambda} \varphi(\lambda)\,\operatorname{dim}_{\mathbf{C}}(V_\lambda).
 $$
 
-This factorisation separates two distinct pieces of data: $\mathrm{ch}$ records the integral multiplicity vector $(n_\lambda) \in \mathbb{Z}^{\Lambda}$ of constituents, whereas $\mathrm{ev}$ supplies the trace weights $\operatorname{dim}_{\mathbf{C}}(V_\lambda) \in R$ assigned by the rigid duality and balancing structure. For $\mathbf{Rep}(\mathrm{SU}(2))$, $[V_j] \mapsto [\mathrm{id}_{V_j}]$ records the spin-$j$ multiplicity while $\mathrm{ev}[\mathrm{id}_{V_j}] = 2j + 1$ recovers the representation dimension.
+This factorisation separates two distinct pieces of data: $\mathrm{ch}$ records the integral multiplicity vector $(n_\lambda) \in \mathbb{Z}^{\Lambda}$ of constituents, whereas $\mathrm{ev}$ supplies the trace weights $\operatorname{dim}_{\mathbf{C}}(V_\lambda) \in R$ assigned by the rigid duality and balancing structure. For $\mathrm{Rep}(\mathrm{SU}(2))$, $[V_j] \mapsto [\mathrm{id}_{V_j}]$ records the spin-$j$ multiplicity while $\mathrm{ev}[\mathrm{id}_{V_j}] = 2j + 1$ recovers the representation dimension.

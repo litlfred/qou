@@ -53,6 +53,7 @@
   -- Ref: [faddeev1995] Faddeev, Lett. Math. Phys. 34 (1995) 249.
 -/
 import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal.EqConstMulOfEntireRatio
 
 namespace RigidityReductionScope
 

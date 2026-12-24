@@ -1,4 +1,5 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
+import QOU.Transcendental.Core.InvSquareSeriesLocatedCut.ClausenPiThirdConvergesTo
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn.SummableZetaR
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn.LobEqHorn

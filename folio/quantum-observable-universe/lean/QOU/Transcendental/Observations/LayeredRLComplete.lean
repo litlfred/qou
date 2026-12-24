@@ -1,5 +1,6 @@
 import QOU.Transcendental.Observations.LayeredRLSliceMax
 import QOU.Transcendental.BraidKnotOctonion.FigureEightTriangulation
+import QOU.Transcendental.BraidKnotOctonion.FigureEightTriangulation.FigureEightTriangulationVolume
 import QOU.Core.EisensteinShape
 
 /-!

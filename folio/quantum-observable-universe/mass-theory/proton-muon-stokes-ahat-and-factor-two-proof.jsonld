@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-proton-muon-stokes-ahat-and-factor-two"
   ],
   "leanRef": "qou:QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge.proton_muon_stokes_ahat_and_factor_two_bridge",
+  "leanVerified": true,
   "text": "proton-muon-stokes-ahat-and-factor-two-proof.md",
   "leanSource": "proton-muon-stokes-ahat-and-factor-two-proof.lean",
   "provenance": "authored"

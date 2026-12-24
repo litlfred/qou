@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.CechChernClassReal
+import QOU.Transcendental.MathlibExt.CechChernClassReal.ExistsNthRootIff
 import MathlibExt.TorsorObstruction
 import MathlibExt.TorsorDescent
 import Mathlib.CategoryTheory.Sites.Spaces

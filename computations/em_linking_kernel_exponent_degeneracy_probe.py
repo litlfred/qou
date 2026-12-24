@@ -290,7 +290,7 @@ def main() -> None:
     def ball_slope(c0):
         return ols(half_lnA, [acoth(k + c0) for k in K])[0] - 1
 
-    crossing = mp.findroot(ball_slope, mpf("-0.36"))
+    crossing = mp.findroot(ball_slope, mpf("-0.36"))  # measured-inverse: c0 at which the OLS slope of the AME-derived kappa(A) series equals 1
 
     # ---- F. the qou-gcmn confound as an additive bias ------------------
     # The sign and low-A scale of the drift are read from the COMMITTED

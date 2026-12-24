@@ -1,0 +1,258 @@
+{
+ "premise": "P-col: alpha_3 meets alpha_U at the same M_U, b3 = -7; not derived",
+ "q0_source": "proton pin literal (qou_substrate unavailable)",
+ "candidates_t": {
+  "S_sweedler_4hop": "0.929968966954",
+  "G_genus": "4.0",
+  "F_two_sq": "4.04370620853",
+  "Q_quantum_four": "4.10968241121"
+ },
+ "t_c_envelope": [
+  "4.72326868428",
+  "4.8348467375"
+ ],
+ "verdict": {
+  "S_sweedler_4hop": "outside envelope (scope-a negative under P-col)",
+  "G_genus": "outside envelope (scope-a negative under P-col)",
+  "F_two_sq": "outside envelope (scope-a negative under P-col)",
+  "Q_quantum_four": "outside envelope (scope-a negative under P-col)"
+ },
+ "alpha_s_implied_by_candidate": {
+  "kashaev": {
+   "S_sweedler_4hop": "0.027959345",
+   "G_genus": "0.070047632",
+   "F_two_sq": "0.071581672",
+   "Q_quantum_four": "0.074028982"
+  },
+  "t_ew": {
+   "S_sweedler_4hop": "0.028364596",
+   "G_genus": "0.07264802",
+   "F_two_sq": "0.074299413",
+   "Q_quantum_four": "0.076939512"
+  }
+ },
+ "rows": [
+  {
+   "alpha_U": "kashaev",
+   "alpha_s": "bare|2loop_lambertw|continuous",
+   "t_c": "4.79626868428",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.6106",
+    "G_genus": "-16.6018",
+    "F_two_sq": "-15.6906",
+    "Q_quantum_four": "-14.315"
+   }
+  },
+  {
+   "alpha_U": "kashaev",
+   "alpha_s": "bare|2loop_lambertw|cks2",
+   "t_c": "4.79740841631",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.6152",
+    "G_genus": "-16.6216",
+    "F_two_sq": "-15.7106",
+    "Q_quantum_four": "-14.3354"
+   }
+  },
+  {
+   "alpha_U": "kashaev",
+   "alpha_s": "bare|pdg2loop_lambertw|cks2",
+   "t_c": "4.8059429307",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.6496",
+    "G_genus": "-16.7697",
+    "F_two_sq": "-15.8603",
+    "Q_quantum_four": "-14.4875"
+   }
+  },
+  {
+   "alpha_U": "kashaev",
+   "alpha_s": "bare|4loop_rundec|cks3",
+   "t_c": "4.82043370157",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.7078",
+    "G_genus": "-17.0199",
+    "F_two_sq": "-16.1132",
+    "Q_quantum_four": "-14.7446"
+   }
+  },
+  {
+   "alpha_U": "kashaev",
+   "alpha_s": "bare|2loop_4loop_midpoint",
+   "t_c": "4.81323112635",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.6789",
+    "G_genus": "-16.8957",
+    "F_two_sq": "-15.9877",
+    "Q_quantum_four": "-14.617"
+   }
+  },
+  {
+   "alpha_U": "kashaev",
+   "alpha_s": "dressed|2loop_lambertw|continuous",
+   "t_c": "4.80964416617",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.6645",
+    "G_genus": "-16.8338",
+    "F_two_sq": "-15.925",
+    "Q_quantum_four": "-14.5533"
+   }
+  },
+  {
+   "alpha_U": "kashaev",
+   "alpha_s": "dressed|2loop_lambertw|cks2",
+   "t_c": "4.81081469956",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.6692",
+    "G_genus": "-16.854",
+    "F_two_sq": "-15.9455",
+    "Q_quantum_four": "-14.5741"
+   }
+  },
+  {
+   "alpha_U": "kashaev",
+   "alpha_s": "dressed|pdg2loop_lambertw|cks2",
+   "t_c": "4.82155236347",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.7122",
+    "G_genus": "-17.0392",
+    "F_two_sq": "-16.1327",
+    "Q_quantum_four": "-14.7643"
+   }
+  },
+  {
+   "alpha_U": "kashaev",
+   "alpha_s": "dressed|4loop_rundec|cks3",
+   "t_c": "4.8348467375",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.7653",
+    "G_genus": "-17.2673",
+    "F_two_sq": "-16.3633",
+    "Q_quantum_four": "-14.9987"
+   }
+  },
+  {
+   "alpha_U": "kashaev",
+   "alpha_s": "dressed|2loop_4loop_midpoint",
+   "t_c": "4.82823603004",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.7389",
+    "G_genus": "-17.154",
+    "F_two_sq": "-16.2488",
+    "Q_quantum_four": "-14.8823"
+   }
+  },
+  {
+   "alpha_U": "t_ew",
+   "alpha_s": "bare|2loop_lambertw|continuous",
+   "t_c": "4.72326868428",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.3109",
+    "G_genus": "-15.3129",
+    "F_two_sq": "-14.3875",
+    "Q_quantum_four": "-12.9907"
+   }
+  },
+  {
+   "alpha_U": "t_ew",
+   "alpha_s": "bare|2loop_lambertw|cks2",
+   "t_c": "4.72440841631",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.3157",
+    "G_genus": "-15.3333",
+    "F_two_sq": "-14.4082",
+    "Q_quantum_four": "-13.0117"
+   }
+  },
+  {
+   "alpha_U": "t_ew",
+   "alpha_s": "bare|pdg2loop_lambertw|cks2",
+   "t_c": "4.7329429307",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.3511",
+    "G_genus": "-15.486",
+    "F_two_sq": "-14.5625",
+    "Q_quantum_four": "-13.1686"
+   }
+  },
+  {
+   "alpha_U": "t_ew",
+   "alpha_s": "bare|4loop_rundec|cks3",
+   "t_c": "4.74743370157",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.4111",
+    "G_genus": "-15.744",
+    "F_two_sq": "-14.8233",
+    "Q_quantum_four": "-13.4336"
+   }
+  },
+  {
+   "alpha_U": "t_ew",
+   "alpha_s": "bare|2loop_4loop_midpoint",
+   "t_c": "4.74023112635",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.3814",
+    "G_genus": "-15.6159",
+    "F_two_sq": "-14.6939",
+    "Q_quantum_four": "-13.3021"
+   }
+  },
+  {
+   "alpha_U": "t_ew",
+   "alpha_s": "dressed|2loop_lambertw|continuous",
+   "t_c": "4.73664416617",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.3665",
+    "G_genus": "-15.552",
+    "F_two_sq": "-14.6293",
+    "Q_quantum_four": "-13.2364"
+   }
+  },
+  {
+   "alpha_U": "t_ew",
+   "alpha_s": "dressed|2loop_lambertw|cks2",
+   "t_c": "4.73781469956",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.3714",
+    "G_genus": "-15.5729",
+    "F_two_sq": "-14.6504",
+    "Q_quantum_four": "-13.2578"
+   }
+  },
+  {
+   "alpha_U": "t_ew",
+   "alpha_s": "dressed|pdg2loop_lambertw|cks2",
+   "t_c": "4.74855236347",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.4157",
+    "G_genus": "-15.7638",
+    "F_two_sq": "-14.8434",
+    "Q_quantum_four": "-13.454"
+   }
+  },
+  {
+   "alpha_U": "t_ew",
+   "alpha_s": "dressed|4loop_rundec|cks3",
+   "t_c": "4.7618467375",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.4704",
+    "G_genus": "-15.999",
+    "F_two_sq": "-15.0811",
+    "Q_quantum_four": "-13.6956"
+   }
+  },
+  {
+   "alpha_U": "t_ew",
+   "alpha_s": "dressed|2loop_4loop_midpoint",
+   "t_c": "4.75523603004",
+   "gap_pct": {
+    "S_sweedler_4hop": "-80.4433",
+    "G_genus": "-15.8822",
+    "F_two_sq": "-14.9631",
+    "Q_quantum_four": "-13.5756"
+   }
+  }
+ ],
+ "selected": null,
+ "wired": false
+}

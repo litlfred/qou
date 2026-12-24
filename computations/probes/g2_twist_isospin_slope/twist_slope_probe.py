@@ -43,4 +43,6 @@ def score_int(sel):
 add = {'all': score_int(rows), 'odd_A': score_int([x for x in rows if x['A'] % 2 == 1])}
 for k, v in add.items(): print('with-intercept', k, json.dumps(v, default=_mpf_strict_json_default))
 w = json.load(open(os.path.join(here, 'twist-slope.witness.json'))); w['addendum_with_intercept_post_hoc'] = add
+from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+_WB_prov.stamp_staleness_metadata(w, script_path=__file__, engine=w.get("engine") or "python")
 json.dump(w, open(os.path.join(here, 'twist-slope.witness.json'), 'w'), indent=1, default=_mpf_strict_json_default)

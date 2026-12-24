@@ -10,6 +10,7 @@ export default chapter({
       label: "sec:surreal-survives-breaks",
       blocks: [
         "surreal-appendix-intro",
+        "appendix-surreals-chapter-thread",
         "surreal-survives-breaks-intro",
       ],
       subsections: [
@@ -44,6 +45,7 @@ export default chapter({
             "b1-soft-sharpness-theorem-proof",
             "b1-figure-8-row-theorem",
             "b1-figure-8-row-theorem-proof",
+            "b1-figure-8-row-depth-reading",
             "b1-torus-knot-rows-theorem",
             "b1-torus-knot-rows-theorem-proof",
             "b1-torus-knot-rows-theorem-table-data",
@@ -72,9 +74,12 @@ export default chapter({
       blocks: [
         "surreal-construction-grading-intro",
         "birthday-grading",
+        "conway-gonshor-sign-expansion",
+        "conway-gonshor-sign-expansion-proof",
         "sign-sequence-of-braid",
         "hoefsmit-is-surreal-construction",
-        "jones-birthday",
+        "tableau-birthday-grading",
+        "tableau-birthday-grading-proof",
         "hoefsmit-is-surreal-construction-context",
         "hoefsmit-is-surreal-construction-proof",
       ],
@@ -233,6 +238,8 @@ export default chapter({
         "intro-surreals-archimedean-positivity",
         "os-reflection-positivity-from-reeb",
         "wenzl-positivity-implies-substrate-positivity",
+        "unitarity-does-not-fix-frobenius-positivity",
+        "unitarity-does-not-fix-frobenius-positivity-proof",
         "surreal-appendix-conclusion",
       ],
     }),
@@ -240,6 +247,7 @@ export default chapter({
       title: "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$",
       label: "sec:surreals-zadachi",
       blocks: [
+        "surreals-zadachi-intro",
         "birthday-grading-substrate",
       ],
     }),
@@ -247,6 +255,7 @@ export default chapter({
       title: "Notes et remarques: birthday grading and the surreal blow-up",
       label: "sec:surreals-complements",
       blocks: [
+        "surreals-complements-intro",
         "birthday-grading-remark",
         "birthday-grading-archimedean",
         "sign-sequence-of-braid-remark",

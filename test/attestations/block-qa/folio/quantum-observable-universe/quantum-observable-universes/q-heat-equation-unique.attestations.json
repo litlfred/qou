@@ -953,6 +953,24 @@
         "severity": "major",
         "evidence": "Full read at b7fc183094e: statement now explicit (algebraic direct sum of finite-dimensional Delta_q-stable V_j, solution = componentwise differentiable map) with the componentwise exponential formula.",
         "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      },
+      {
+        "field_hash": {
+          "md": "384114e9cb27",
+          "ts": "b78778f34557",
+          "lean": "c1b0ab176735"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The Lean theorem gives existence and uniqueness for any linear operator over a commutative ring, as in item 1.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-citation-misuse": [
