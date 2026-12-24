@@ -110,6 +110,10 @@ def main() -> int:
         "K1B": k2 + k1 + bond,
         "K1Bkappa": (k2 + k1) / (1 + ks * A ** (-1 / 3)) + bond,
     }
+    # PREREGISTRATION-2: surface factor of a box with hard walls at fixed central density
+    wall = 1 + (9 * np.pi / 8) ** (2 / 3) / 3 * A ** (-1 / 3)
+    arms["KwB"] = k2 / wall + bond
+    arms["K1wB"] = (k2 + k1) / wall + bond
 
     def score(term: np.ndarray) -> dict[str, float]:
         new = dict(zip(keys, term - prod))
@@ -142,6 +146,8 @@ def main() -> int:
         "P2": s["KB"]["beta_pct"] > s["P"]["beta_pct"] and s["K1B"]["beta_pct"] > s["P"]["beta_pct"],
         "P3": s["K1B"]["beta_pct"] < s["K1"]["beta_pct"] and s["KB"]["beta_pct"] < s["K"]["beta_pct"],
         "P4": s["K1B"]["binding_pct"] > s["P"]["binding_pct"],
+        "Q1": all(s[w]["beta_pct"] > s[u]["beta_pct"] for w, u in (("KwB", "KB"), ("K1wB", "K1B"))),
+        "Q2": all(s[w]["binding_pct"] > s[u]["binding_pct"] for w, u in (("KwB", "KB"), ("K1wB", "K1B"))),
     }
     coef = {str(a): float(np.median(-bond[m] * A[m] / (D[m] * (D[m] + 2)))) for a in (40, 100, 208) for m in [(A == a) & nz]}
     out = {

@@ -1339,6 +1339,28 @@
         982,
         1051
       ]
+    },
+    "KwB": {
+      "binding_pct": 2.0101724960199934,
+      "beta_pct": 60.10482268800864,
+      "alpha_pct": 16.432486835296555,
+      "mean_residual_MeV_A_ge_200": -64.11743933868767,
+      "n": [
+        2477,
+        982,
+        1051
+      ]
+    },
+    "K1wB": {
+      "binding_pct": 1.58259501583565,
+      "beta_pct": 49.24970784405374,
+      "alpha_pct": 17.176586475738528,
+      "mean_residual_MeV_A_ge_200": -59.48641517582402,
+      "n": [
+        2477,
+        982,
+        1051
+      ]
     }
   },
   "predictions": {
@@ -1348,13 +1370,15 @@
     ],
     "P2": true,
     "P3": true,
-    "P4": true
+    "P4": true,
+    "Q1": true,
+    "Q2": true
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-24T02:16:56.410063+00:00",
+  "computedAt": "2026-12-24T02:38:43.910561+00:00",
   "scriptFile": "probe.py",
-  "scriptHash": "24efbd005f44",
-  "commitSha": "221e7a2a896ec107fc98177d9a033aeb028ce1bc"
+  "scriptHash": "f5e2cc2f4bc6",
+  "commitSha": "aad6dacb06b5b4a632e050935db238d56b30a630"
 }

@@ -46,6 +46,22 @@ The first run used a wrong `ħ` (`q − 1/q` in place of `1 − 1/q`), which mad
 comparing with the recorded edge weight, 0.483 MeV, not by its scores. The probe now stops unless its weights reproduce the
 exact volume energy, 15.378765 MeV. With the wrong weights P1 held.
 
+## A surface factor for the kinetic part: the sign depends on two premises
+
+Filling levels in a box with hard walls (Weyl's count to the surface term) at fixed central density gives
+`a_kin/(1 + κ_w A^(-1/3))`, `κ_w = (9π/8)^(2/3)/3 = 0.773`. That is production's shape with a smaller constant (production: 2.027).
+Preregistered as `PREREGISTRATION-2-kinetic-surface.md`, not blind; Q1 and Q2 held, so it makes both errors larger:
+
+| Symmetry term | Binding | Beta | Alpha |
+|---|---|---|---|
+| Kinetic `D²` with the factor + bonds | 2.01 | 60.1 | 16.4 |
+| Kinetic `D² + 2D` with the factor + bonds | 1.58 | 49.3 | 17.2 |
+
+The factor is not derived from the model. Holding the radius fixed instead of the central density flips its sign
+(`2026-12-06-heavy-asymmetry-a-shape.md`, Result 4, had tested that case), and so does a free wall in place of a hard one. Neither the
+boundary condition nor the fixed quantity follows from the present premises (`2026-12-06-discrete-ladder-heavy-drift.md`), so
+no sign should be chosen by its score. Curvature is dropped; the correction is 0.31 at `A` = 16.
+
 ## The term
 
 For `Z ≤ N`, `A = Z + N`, `(A)_k = A(A−1)…(A−k+1)`:
