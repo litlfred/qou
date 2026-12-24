@@ -12167,3 +12167,6 @@ import QOU.StandardModel.BetaWordTraceSeparation
 import QOU.Transcendental.Nuclear.BetaPhaseSpaceExact
 import QOU.Transcendental.Nuclear.BetaCoulomb1Exact
 import QOU.Transcendental.Nuclear.BetaCoulomb2Exact
+import QOU.Nuclear.StateKeyedHeckeProjectors
+import QOU.StandardModel.SectorLeptoquarkElimination
+import QOU.Nuclear.FiniteFiltrationBetaDecay
