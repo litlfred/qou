@@ -53,12 +53,12 @@ theorem disc_conj {τ : A → R} (hτ : ∀ x y : A, τ (x * y) = τ (y * x)) (u
     simp only [mul_assoc, Units.inv_mul_cancel_left]
   simp only [disc, e, t]
 
-/-- **Conjugation moves the eigenlines along**: if `X v = l v` then `u v` is an eigenvector of
-`u X u⁻¹` for the same `l`. -/
-theorem eigen_conj {M : Type*} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
-    [SMulCommClass A R M] (u : Aˣ) {X : A} {l : R} {v : M} (hv : X • v = l • v) :
-    ((u : A) * X * ((u⁻¹ : Aˣ) : A)) • ((u : A) • v) = l • ((u : A) • v) := by
-  rw [smul_smul, mul_assoc, Units.inv_mul, mul_one, mul_smul, hv, smul_comm]
+/-- **Conjugation moves the eigenlines along**: if `X x = l x` then `u x` is an eigenvector of
+`u X u⁻¹` for the same `l`. Eigenvectors are read in the algebra itself, by left multiplication; a
+vector `v` of a block is the element whose columns are multiples of `v`. -/
+theorem eigen_conj (u : Aˣ) {X x : A} {l : R} (hx : X * x = l • x) :
+    ((u : A) * X * ((u⁻¹ : Aˣ) : A)) * ((u : A) * x) = l • ((u : A) * x) := by
+  rw [mul_assoc, Units.inv_mul_cancel_left, mul_assoc, hx, mul_smul_comm]
 
 end Trace
 
@@ -129,30 +129,21 @@ theorem photon_sq_disc (H : IsBlock h a b τ) (φ0 φ1 φ01 : R) :
       = disc τ (photon h a b φ0 φ1 φ01) • (1 : A) := by
   rw [photon_sq H, disc_photon H]
 
-/-- **An eigenvalue is a square root of the discriminant**: if `γ v = l v` then
-`(2l - τ(γ))² v = disc γ · v`. -/
-theorem eigenvalue_sq (H : IsBlock h a b τ) {M : Type*} [AddCommGroup M] [Module R M] [Module A M]
-    [IsScalarTower R A M] (φ0 φ1 φ01 : R) {l : R} {v : M}
-    (hv : photon h a b φ0 φ1 φ01 • v = l • v) :
-    ((2 * l - τ (photon h a b φ0 φ1 φ01)) ^ 2) • v = disc τ (photon h a b φ0 φ1 φ01) • v := by
-  have hY : ∀ c : R, ((2 : R) • photon h a b φ0 φ1 φ01 - τ (photon h a b φ0 φ1 φ01) • (1 : A))
-      • (c • v) = (c * (2 * l - τ (photon h a b φ0 φ1 φ01))) • v := by
-    intro c
-    have hc : photon h a b φ0 φ1 φ01 • (c • v) = (c * l) • v := by
-      rw [← algebraMap_smul A c v, smul_smul, ← Algebra.commutes, ← smul_smul, hv,
-        algebraMap_smul, smul_smul]
-    rw [sub_smul, smul_assoc, smul_assoc, one_smul, hc]
-    module
-  have key := congrArg (fun Z : A => Z • v) (photon_sq_disc H φ0 φ1 φ01)
-  simp only [mul_smul, smul_assoc, one_smul] at key
-  have h1 := hY 1
-  rw [one_smul, one_mul] at h1
-  rw [h1, hY] at key
+/-- **An eigenvalue is a square root of the discriminant**: if `γ x = l x` then
+`(2l - τ(γ))² x = disc γ · x`. -/
+theorem eigenvalue_sq (H : IsBlock h a b τ) (φ0 φ1 φ01 : R) {l : R} {x : A}
+    (hx : photon h a b φ0 φ1 φ01 * x = l • x) :
+    ((2 * l - τ (photon h a b φ0 φ1 φ01)) ^ 2) • x = disc τ (photon h a b φ0 φ1 φ01) • x := by
+  have h1 : ((2 : R) • photon h a b φ0 φ1 φ01 - τ (photon h a b φ0 φ1 φ01) • (1 : A)) * x
+      = (2 * l - τ (photon h a b φ0 φ1 φ01)) • x := by
+    rw [sub_mul, smul_mul_assoc, smul_mul_assoc, one_mul, hx, smul_smul, sub_smul]
+  have key := congrArg (fun Z : A => Z * x) (photon_sq_disc H φ0 φ1 φ01)
+  simp only [mul_assoc, h1, mul_smul_comm, smul_mul_assoc, one_mul, smul_smul] at key
   rw [← key, sq]
 
 /-- **The two eigenlines when the discriminant is a square.** If `disc γ = r²` and `4r ≠ 0`, the
 elements `P = 2γ - τ(γ) + r` and `Q = 2γ - τ(γ) - r` are nonzero, `2γ P = (τ(γ) + r) P` and
-`2γ Q = (τ(γ) - r) Q`. So every vector `P v` is an eigenvector for `(τ(γ) + r)/2`, and every `Q v`
+`2γ Q = (τ(γ) - r) Q`. So every `P x` is an eigenvector for `(τ(γ) + r)/2`, and every `Q x`
 for `(τ(γ) - r)/2`. -/
 theorem eigenlines (H : IsBlock h a b τ) (φ0 φ1 φ01 : R) {r : R}
     (hr : disc τ (photon h a b φ0 φ1 φ01) = r ^ 2) (hr0 : 2 * r ≠ 0) :
@@ -218,14 +209,13 @@ theorem circular_exists (H : IsBlock h a b τ) :
   refine ⟨e, ?_⟩
   rw [e]; nlinarith [sq_nonneg h]
 
-/-- **A circular photon has no eigenvector over the ordered ring**, in any torsion-free module. -/
-theorem no_eigenvector (H : IsBlock h a b τ) {M : Type*} [AddCommGroup M] [Module R M] [Module A M]
-    [IsScalarTower R A M] (hM : ∀ (c : R) (v : M), c • v = 0 → c = 0 ∨ v = 0) {φ0 φ1 φ01 : R}
-    (hd : disc τ (photon h a b φ0 φ1 φ01) < 0) {l : R} {v : M}
-    (hv : photon h a b φ0 φ1 φ01 • v = l • v) : v = 0 := by
-  have e := eigenvalue_sq H φ0 φ1 φ01 hv
-  rcases hM _ v (by rw [sub_smul, e, sub_self] :
-    ((2 * l - τ (photon h a b φ0 φ1 φ01)) ^ 2 - disc τ (photon h a b φ0 φ1 φ01)) • v = 0) with h0 | h0
+/-- **A circular photon has no eigenvector over the ordered ring**, when `A` is torsion-free. -/
+theorem no_eigenvector (H : IsBlock h a b τ) (hA : ∀ (c : R) (x : A), c • x = 0 → c = 0 ∨ x = 0)
+    {φ0 φ1 φ01 : R} (hd : disc τ (photon h a b φ0 φ1 φ01) < 0) {l : R} {x : A}
+    (hx : photon h a b φ0 φ1 φ01 * x = l • x) : x = 0 := by
+  have e := eigenvalue_sq H φ0 φ1 φ01 hx
+  rcases hA _ x (by rw [sub_smul, e, sub_self] :
+    ((2 * l - τ (photon h a b φ0 φ1 φ01)) ^ 2 - disc τ (photon h a b φ0 φ1 φ01)) • x = 0) with h0 | h0
   · exact absurd h0 (by nlinarith [sq_nonneg (2 * l - τ (photon h a b φ0 φ1 φ01))])
   · exact h0
 
@@ -244,6 +234,8 @@ theorem photon_polarization {R A : Type*} [CommRing R] [LinearOrder R] [IsStrict
     (∀ φ0 φ1 φ01 l : R, disc τ (photon h a b φ0 φ1 φ01) < 0 →
       (∀ (c : R) (x : A), c • x = 0 → c = 0 ∨ x = 0) →
       ∀ x : A, photon h a b φ0 φ1 φ01 * x = l • x → x = 0) ∧
+    (∀ (u : Aˣ) (X x : A) (l : R), X * x = l • x →
+      ((u : A) * X * ((u⁻¹ : Aˣ) : A)) * ((u : A) * x) = l • ((u : A) * x)) ∧
     (∀ φ0 φ1 φ01 r : R, disc τ (photon h a b φ0 φ1 φ01) = r ^ 2 → r ≠ 0 →
       ∃ P Q : A, P ≠ 0 ∧ Q ≠ 0 ∧ P - Q = (2 * r) • (1 : A) ∧
         (2 : R) • photon h a b φ0 φ1 φ01 * P = (τ (photon h a b φ0 φ1 φ01) + r) • P ∧
@@ -252,7 +244,8 @@ theorem photon_polarization {R A : Type*} [CommRing R] [LinearOrder R] [IsStrict
     disc τ (photon h a b h (-h) 2) < 0 ∧
     (∀ φ01 : R, disc τ (photon h a b 0 0 φ01) = (h ^ 2 + 3) * (h ^ 2 - 1) * φ01 ^ 2) :=
   ⟨disc_conj H.comm, disc_photon H,
-    fun _ _ _ l hd hA x hx => no_eigenvector H (M := A) hA hd (l := l) (v := x) hx,
+    fun _ _ _ l hd hA x hx => no_eigenvector H hA hd (l := l) (x := x) hx,
+    fun u _ _ _ hx => eigen_conj u hx,
     fun φ0 φ1 φ01 _ hr h0 => eigenlines H φ0 φ1 φ01 hr (mul_ne_zero two_ne_zero h0),
     fun _ _ hφ => linear_of_no_vertex H hφ, (circular_exists H).2, disc_vertex H⟩
 
