@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:45Z
-updated_at: 2026-12-24T05:29:40Z
+updated_at: 2026-12-24T05:38:50Z
 parent: qou-pcit
 ---
 
@@ -35,3 +35,5 @@ Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting 
 2026-12-22: PR #17002 is merged into main at 2ac0bf9141. Done: `QOU.Archimedean.ThurstonVolumeAdditivity.thurston_volume_additivity` proves the elementary steps and is the block's lean.ref.
 
 2026-12-24: the signed-triangulation part of prop:thurston-volume-additivity is proved in Lean in PR 18728 (issue 18726), head 99dc419dd6, with the merge steward. For a hyperbolic 3-manifold with cusps, a cycle modulo the group of ideal tetrahedra with vertices at the cusps has signed volume equal to its degree times Vol(M) (`CuspSystem.exists_volume_eq_degree_mul`, `CuspSystem.sum_iVol_eq_volume`). Still cited to francaviglia2003: the volume of an arbitrary representation, and that a topological ideal triangulation has signed count 1. The paper's citation is unchanged; editing it needs the owner's card.
+
+2026-12-24 (later): PR 18728 is now at head 85e77d7947 and also proves the volume of an arbitrary representation (`sum_iVol_eq_of_homologous`). What stays cited is only topological: the cycles of two ideal triangulations of M are homologous, and have signed count 1 for the hyperbolic structure.
