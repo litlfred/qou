@@ -21,6 +21,7 @@ abelian-loop self-consistency assembly) implies `EwVevReducedHypotheses`, `EwVev
 `ElectroweakVevFixedPointClass q α_v` and `ewFixedPointCubic q α_v = 0`; `trivialModelMinimalEwBridge`
 shows the class is consistent at `q = 2`. The loop sign is not discharged: the class names the
 abelian loop content (owner ruling 2026-12-19, `σ = +1`; fallback `SU(2)_L`), which is the premise `sector_group`, closed by `rfl`.
+For the recorded `σ = -1` fallback, the named sign premise is `EwLoopClosedThroughEps` (`QOU.StandardModel.EwLoopClosedThroughEps`): the vev loop is closed through ε, which gives `σ = -1` (`ewLoopClosedThroughEps_signs`).
 
 Archimedean step: T3 minimalEwBridge_discharges_legacy_classes (π enters as the Gauss–Bonnet area of Σ₄, a geometric step)
 -/
@@ -51,7 +52,8 @@ existence/uniqueness is proved, so the `EwVevReducedHypotheses` / `EwVevHypothes
 The loop sign is **not** discharged here: `su2_vev_assembly` names the abelian loop content (owner ruling 2026-12-19; fallback `SU(2)_L`)
 `oneLoopB0 0 6 (1/2)` of the loop, which is the premise `sector_group` of
 `EwVevReducedHypotheses`; it is built into this statement, so the reduction closes it by `rfl`.
-Only the arithmetic `signRule (oneLoopB0 0 6 (1/2)) = 1` (`signRule_ew_abelian`) is proved. -/
+Only the arithmetic `signRule (oneLoopB0 0 6 (1/2)) = 1` (`signRule_ew_abelian`) is proved.
+For the recorded `σ = -1` fallback, the named sign premise is `EwLoopClosedThroughEps` (`QOU.StandardModel.EwLoopClosedThroughEps`): the vev loop is closed through ε, which gives `σ = -1` (`ewLoopClosedThroughEps_signs`). -/
 class MinimalElectroweakVevBridgeClass (q Nv α_v : ℝ) : Prop where
   /-- Crossing count `N_v = v / m_p` is strictly positive. -/
   Nv_pos : 0 < Nv

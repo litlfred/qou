@@ -1,0 +1,252 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T21:44:14.672063+00:00",
+  "commitSha": "6930595067bf06005e9293f05157ea7fe9cb20ca",
+  "assertions": [
+    {
+      "name": "sympy_cartan_hypercharge_eps_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.cartan_hypercharge_eps_defect"
+    },
+    {
+      "name": "sympy_custodial_yukawa_invariance_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.custodial_yukawa_invariance_defect"
+    },
+    {
+      "name": "sympy_deriv_sos_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.deriv_sos_defect"
+    },
+    {
+      "name": "sympy_secant_sos_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.secant_sos_defect"
+    },
+    {
+      "name": "sympy_cubic_factorization_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.cubic_factorization_defect"
+    },
+    {
+      "name": "sympy_sign_flip_difference_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.sign_flip_difference_defect"
+    },
+    {
+      "name": "sympy_midpoint_identity_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.midpoint_identity_defect"
+    },
+    {
+      "name": "custodial_minus_discriminant_3cT_gt_H",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.ewCubic_minus_unique_root_global"
+    },
+    {
+      "name": "sigma_plus_root_bracket_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.ewFixedPoint_iff_ewCubic"
+    },
+    {
+      "name": "sigma_minus_root_bracket_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.ewFixedPoint_iff_ewCubic"
+    },
+    {
+      "name": "sigma_plus_spurious_root_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.ewCubic_plus_spurious_sign_change"
+    },
+    {
+      "name": "sigma_plus_cubic_residual_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakVevCustodialClosure.ewFixedPoint_iff_ewCubic"
+    },
+    {
+      "name": "sigma_minus_cubic_residual_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakVevCustodialClosure.ewFixedPoint_iff_ewCubic"
+    },
+    {
+      "name": "sign_flip_difference_identity_85dps",
+      "computed": "2.08380983929082479193205500939e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakVevCustodialClosure.ewCubic_sign_flip_difference_identity"
+    },
+    {
+      "name": "midpoint_tree_centering_identity_85dps",
+      "computed": "1.33762259671006490272780651134e-94",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakVevCustodialClosure.ewCubic_midpoint_identity"
+    },
+    {
+      "name": "fermi_shift_cleared_identity_85dps",
+      "computed": "3.06963551271245974911326369192e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakVevCustodialClosure.fermi_shift_identity"
+    },
+    {
+      "name": "yukawa_shift_cleared_identity_85dps",
+      "computed": "3.91457833783095068829798963904e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakVevCustodialClosure.yukawa_shift_identity"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 282,
+  "computation": "electroweak-vev-custodial-closure",
+  "scriptFile": "electroweak_vev_custodial_closure_probe.py",
+  "scriptHash": "906a7ae1c954",
+  "scriptCommitSha": "6930595067bf06005e9293f05157ea7fe9cb20ca",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 60,
+    "guard_digits": 45,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/electroweak_vev_custodial_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/electroweak_vev_custodial_closure_probe.py"
+  },
+  "description": "85-dps certified flint.arb + SymPy witness for Gap #10: Custodial SU(2)_L x SU(2)_R resolution of the electroweak VEV (+8.92 sigma) loop sign obstructions, global cubic monotonicity/uniqueness dichotomy, and 78.5x accuracy collapse (+2294.15 ppb -> -29.22 ppb; +8.92 sigma -> -0.114 sigma) with zero fitted parameters.",
+  "parameters": {
+    "work_dps": 100,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.ElectroweakVevCustodialClosure",
+    "substrate_quantities_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_q_minus_qinv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "qInt2": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "N_tree": "262.1001638206669531779374082812828721072645236803336190114713014168223738333388874288",
+      "T_zero_1_div_pi": "0.3183098861837906715377675267450287240689192914809128974953346881177935952684530701802",
+      "T_EW": "262.4184737068507438494751758080279008313334429718145319089666361049401674286073404990",
+      "H_habiro": "0.08001104409611067251844601903266572969791087465415831677002825843628939307164115139892",
+      "c_loop_h0_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "global_monotonicity_margin_3cT_minus_H": "34.32793855975716125704218668493713449174050326659938183209005413944975412475033787336"
+    },
+    "fixed_point_solutions_85dps": {
+      "sigma_plus_1": {
+        "alpha_v": "0.003810702898278854552679502626980368532319360775598963446409085911991621277483129227913",
+        "N_v": "262.4187785543871410180754838684246535865386016963440621924401093311227854740539361900",
+        "v_GeV": "246.2202156598932976961537416466850589231655171349792856254746481322502156546222397615",
+        "G_F_GeV_inv2": "0.00001166373348314082973150367994168083484358305081972203546999817720037522516181763793997",
+        "y_e": "0.000002935021580122563725764120480797982527989802063282125379891781962433036119256255191897",
+        "v_err_ppb": "2294.1538341792593177",
+        "v_err_sigma": "8.9195072223667334997",
+        "G_F_err_ppb": "-4588.2918789813716866",
+        "y_e_err_ppb": "-2294.1485710495188676",
+        "spurious_second_positive_root_alpha": "285.6139507937309549954640543749249698131",
+        "bracket_half_width": "1.000000000e-90"
+      },
+      "sigma_0_tree_plus_zero_mode": {
+        "N_v": "262.4184737068507438494751758080279008313334429718145319089666361049401674286073404990",
+        "v_GeV": "246.2199296299583647367967946143149270807520635502001694526635322103406876383734397250",
+        "v_err_ppb": "1132.4677786169959538",
+        "v_err_sigma": "4.4029543180505984616"
+      },
+      "sigma_minus_1_custodial_SU2R": {
+        "alpha_v": "0.003810711751970234405184626502281015358194110000750486708587365649367702501748194947592",
+        "N_v": "262.4181688586061895574298308804507962939006186318392877808057344166506292676823873398",
+        "v_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+        "G_F_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
+        "y_e": "0.000002935028399277968191690718138798280461138512061534768943826923634349798960142572198409",
+        "v_err_ppb": "-29.220975527861108343",
+        "v_err_sigma": "-0.11360907816306151110",
+        "G_F_err_ppb": "58.441953617318548889",
+        "y_e_err_ppb": "29.220976381726544094",
+        "global_root_uniqueness": "strictly_monotone_all_R_zero_spurious_roots",
+        "bracket_half_width": "1.000000000e-90"
+      }
+    },
+    "gap10_summary": {
+      "N_v_exp_comparison": "262.418176526721303910689395228",
+      "v_exp_GeV_comparison": "246.219650794137378047576568972",
+      "v_unc_ppb_comparison": "257.206343017066",
+      "one_loop_term_ppb": "1161.68875414486",
+      "two_loop_contraction_ppb": "0.193513539487478",
+      "sign_flip_shift_N_v": "0.000609695780951460645652987973857",
+      "midpoint_minus_T_EW": "-3.54078561722518433590175891114e-10",
+      "error_collapse_factor_plus_to_minus": "78.5105148865365"
+    },
+    "comparison_boundary": {
+      "codata2022_m_p_mev": "938.27208943",
+      "codata2022_m_e_mev": "0.51099895069",
+      "pdg2024_G_F_gev_inv2": "1.1663787e-5",
+      "pdg2024_G_F_unc_gev_inv2": "0.0000006e-5",
+      "pdg2024_m_W_gev": "80.3692",
+      "pdg2024_m_Z_gev": "91.1876",
+      "pdg2024_m_H_gev": "125.20",
+      "pdg2024_tau_n_bottle_s": "878.4",
+      "pdg2024_tau_n_bottle_unc_s": "0.5"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
