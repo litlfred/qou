@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/basic-module-crystal-base-proof",
+    "path": "folio/quantum-observable-universe/braids-and-knots/basic-module-crystal-base-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9c832a118afc",
+          "ts": "f8ced0408067"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18549",
+          "version": "v1"
+        },
+        "reviewed_tree": "d16513c0c417af8bcb4b8f0f45c8fb444e7e32e5",
+        "evidence": "MathlibExt/MisraMiwa/{FockSpace,RibbonOperator,SingularVectors,HighestWeightCrystal,HighestWeightSerre,BasicCrystal,BasicSerre,Partition}.lean",
+        "notes": "Each part of the statement and each step of the proof was compared with the Lean theorems named in the author note; hypotheses (commutative ring, unit q in the Jacobson radical of A, e different from 1) agree."
+      }
+    ]
+  }
+}

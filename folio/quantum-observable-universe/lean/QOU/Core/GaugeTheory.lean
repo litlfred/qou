@@ -67,26 +67,6 @@ structure ProjectiveLineObject (C : Type u) [CategoryTheory.Category.{v} C]
   coinvariant_mono : ∀ (f g : (𝟙_ C) ⟶ obj),
     f ≫ coinvariant_incl = g ≫ coinvariant_incl → f = g
 
-/-- **Fibre–adjoint-fibre involution** `σ : P(V) ↪ Ad(A)`.
-    LaTeX: `\label{prop:fiber-adjoint-involution}` -/
-structure FiberAdjointInvolution (C : Type u) [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    (fh : FrobeniusHopfData C) where
-  /-- The adjoint bundle object `Ad(A)` in `C`. -/
-  adjointObj : C
-  /-- The projective line object `P(V)` in `C`. -/
-  projLine : C
-  /-- The orbit embedding `σ : P(V) ↪ Ad(A)`. -/
-  orbit_embed : projLine ⟶ adjointObj
-  /-- The involution morphism `τ_Ad : Ad(A) ⟶ Ad(A)`. -/
-  involution : adjointObj ⟶ adjointObj
-  /-- `τ_Ad` is an involution: `τ_Ad ≫ τ_Ad = id`. -/
-  involution_sq : involution ≫ involution = 𝟙 adjointObj
-  /-- Compatibility: `σ ≫ τ_Ad = σ`. -/
-  orbit_involution_compat : orbit_embed ≫ involution = orbit_embed
-  /-- The embedding is a monomorphism. -/
-  orbit_mono : ∀ (f g : (𝟙_ C) ⟶ projLine),
-    f ≫ orbit_embed = g ≫ orbit_embed → f = g
 
 /-- **Categorical connection** on a Frobenius–Hopf object.
     LaTeX: `\label{def:categorical-connection}` -/

@@ -14,7 +14,7 @@ letters are trivial.
 
 Base ring: any commutative ring.
 
--- Ref: [jimbo1986]; [toledanolaredo2002] §5.
+-- Ref: [jimbo1986]; [toledano-laredo2000] §5.
 -/
 
 set_option autoImplicit false
