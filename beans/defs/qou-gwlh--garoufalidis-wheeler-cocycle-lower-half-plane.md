@@ -2,7 +2,7 @@
 # qou-gwlh
 $schema: bean/1.0.0
 title: "Garoufalidis-Wheeler Theorem 1.4: the extended cocycle agrees with the cocycle for |q| > 1 on the lower half plane"
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -16,6 +16,17 @@ parent: qou-5vkl
 `GWTheorem14` (Theorem 1.4 of arXiv 2203.17029) extends the cocycle of `U` from Im τ > 0 to the cut plane. In the source the cocycle is a function on ℂ∖ℝ (§1.3), where the solutions for |q| > 1 use the convention (x; q⁻¹)_∞ = 1/(qx; q)_∞ of §3.2. Not stated in Lean yet: on Im τ < 0 the extension equals the cocycle of those solutions.
 
 Route: the source's Proposition 3.1 (self-duality, U(t,a,b,q)^{-T} = Q U(t,a,b,q⁻¹) diag(1,−1,…,−1)) with the residue evaluation already proved in `QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour`; the duality of the coefficients is `dual_coeff_ring` in `QOU.Core.GaroufalidisWheeler.NodeDuality`, over any commutative ring.
+
+## Finding, 2026-12-24
+
+The weights on the lower half plane are `(0, -1, ..., -1)`, not `(0, 1, ..., 1)`: with the source's conventions the factor `(q; q)^3/theta` in `B_j` inverts for |q| > 1, so its weight changes sign. The statement below uses the weights that make it true.
+
+## Statement (proved in Lean, all modules compile; second reader wanted)
+
+- `ULow`, `ULowLocus` in `QOU/Transcendental/QCalculus/GaroufalidisWheelerLowerSolutions.lean`: the formulas (13)-(15) with `(x; q)_oo` and `theta` read by the conventions of Section 3.2.
+- `modular_both` in `QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneFourBothHalfPlanes.lean`: for each gamma with d = 1 when c = 0, one function extends both cocycles.
+- Excluded: gamma = -T^k. For r = 1 both lower loci can hold at once there, and the cocycle has the real line as a boundary.
+- Copies to read: `/mnt/project-files/milestone-drain-2026-12-22/round5/gwlh/`.
 
 ## Done when
 - [ ] A definition of `U` for Im τ < 0 with the source's convention.
