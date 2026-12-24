@@ -15,7 +15,7 @@ Condition 2 being satisfied *maximally* does not close baryogenesis; it sharpens
 
 **At heat death ($q \to 1$).**
 
-The Hopf algebra becomes cocommutative. The [quantum Planck constant](#def:aether-parameter) vanishes. The Descartes color tubes collapse to a single $\mathrm{U}(1)$ phase tube ([$\mathrm{U}(1)$-equivariant reduction](#prop:u1-equivariant-reduction)). The crossing-energy asymmetry $q - q^{-1} \to 0$ disappears. The :refterm[electron]{#electron-knot} and muon survive as indistinguishable topological excitations ([symmetry-preserving lepton generators](#rem:symmetry-preserving-leptons)).
+The Hopf algebra becomes cocommutative. The [quantum Planck constant](#def:aether-parameter) vanishes. The Descartes color tubes collapse to a single $\mathrm{U}(1)$ phase tube ([$\mathrm{U}(1)$-equivariant reduction](#prop:u1-equivariant-reduction)). The crossing-energy asymmetry $q - q^{-1} \to 0$ disappears. At $q = 1$ the :refterm[electron]{#electron-knot} and muon words $\sigma_0\sigma_1\sigma_0$ and $\sigma_0^4\sigma_1^{-1}$ ([symmetry-preserving lepton generators](#rem:symmetry-preserving-leptons)) both become swaps of two strands in $S_3$, which no conjugation-invariant function separates. Their closed links stay different, and the leading-order mass ratio $\mathrm{Vol}(4_1)/\hbar_q^2$ of the [calibration inputs](#rem:calibration-inputs) diverges.
 
 **Categorical picture (conjectural).**
 

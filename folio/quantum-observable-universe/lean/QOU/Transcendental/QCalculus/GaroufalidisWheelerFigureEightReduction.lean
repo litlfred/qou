@@ -21,7 +21,7 @@ determinant is an elementary function without zeros there, so the inverse extend
 Theorem 1.2(c) (`exists_extension_of_S`) gives every `γ`.
 
 The hypothesis is what the paper proves with the state integral
-`∫ Φ_b(x)² exp(−πi x² − 2πzx/b) dx`; it is not proved here.
+`∫ Φ_b(x)² exp(−πi x² − 2πzx/b) dx`; it is proved in `GaroufalidisWheelerStateTheorem`.
 
 Archimedean step: T1 GWTheorem17b_of_extension
 -/
