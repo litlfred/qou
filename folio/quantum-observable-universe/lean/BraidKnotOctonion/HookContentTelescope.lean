@@ -23,7 +23,7 @@ the Wenzl-lattice identity `QOU.SchurWeyl.sum_dim_schurPrincipal`. Both sides ar
 `ℤ[Q, X]` with the elements `1 − Q^h` inverted, and every case is a specialisation of that one.
 
 -- Ref: [macdonald1995] Ch. I, §3, Ex. 1–3 (principal specialisation, hook–content formula)
--- Ref: [wenzl1988] Thm. 3.4, Cor. 3.5 (the weights in two variables)
+-- Ref: [wenzl1988] (3.5), Lemma 3.4, Theorem 3.6 (the weights in two variables)
 -/
 
 set_option autoImplicit false

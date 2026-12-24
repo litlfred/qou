@@ -40,8 +40,8 @@ open QOU.Machinery.HeckeBraidedCategory
 
 /-- A constant generator family satisfying the Hecke quadratic inhabits the
 unbounded braided presentation. -/
-theorem presentation_const {R : Type*} [Field R] {q : R} {H : Type*} [Ring H]
-    [Algebra R H] (s : H) (hs : s * s = (q - q⁻¹) • s + 1) :
+theorem presentation_const {R : Type*} [CommRing R] {q : Rˣ} {H : Type*} [Ring H]
+    [Algebra R H] (s : H) (hs : s * s = (q - (↑q⁻¹ : R)) • s + 1) :
     HeckeBraidedPresentation R q H (fun _ => s) where
   hecke_quadratic _ := hs
   braid_adjacent _ := rfl
@@ -51,18 +51,18 @@ theorem presentation_const {R : Type*} [Field R] {q : R} {H : Type*} [Ring H]
 theorem two_hecke : (2 : ℚ) * 2 = ((2 : ℚ) - (2 : ℚ)⁻¹) • (2 : ℚ) + 1 := by
   norm_num
 
-instance presentation_two : HeckeBraidedPresentation ℚ 2 ℚ (fun _ => (2 : ℚ)) :=
-  presentation_const (2 : ℚ) two_hecke
+instance presentation_two : HeckeBraidedPresentation ℚ (Units.mk0 2 two_ne_zero) ℚ (fun _ => (2 : ℚ)) :=
+  presentation_const (2 : ℚ) (by simpa using two_hecke)
 
 /-- Inhabited: identity traces along the identity inclusion. -/
 theorem markovStabilization_id :
-    MarkovStabilization ℚ 2 ℚ ℚ (fun _ => (2 : ℚ)) (fun _ => (2 : ℚ))
+    MarkovStabilization ℚ (Units.mk0 2 two_ne_zero) ℚ ℚ (fun _ => (2 : ℚ)) (fun _ => (2 : ℚ))
       (AlgHom.id ℚ ℚ) id id :=
   ⟨fun _ => rfl⟩
 
 /-- Not universal: the zero function and the identity are not compatible. -/
 theorem not_markovStabilization_zero :
-    ¬ MarkovStabilization ℚ 2 ℚ ℚ (fun _ => (2 : ℚ)) (fun _ => (2 : ℚ))
+    ¬ MarkovStabilization ℚ (Units.mk0 2 two_ne_zero) ℚ ℚ (fun _ => (2 : ℚ)) (fun _ => (2 : ℚ))
       (AlgHom.id ℚ ℚ) (fun _ => 0) id := by
   intro h
   have := h.stabilizes 1

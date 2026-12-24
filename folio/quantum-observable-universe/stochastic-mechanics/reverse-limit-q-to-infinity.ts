@@ -6,7 +6,7 @@ export default proposition({
   title:
     "The reverse crystal at $q \\to \\infty$ is the bar image of the Kashiwara crystal",
   lean: {
-    ref: "qou:QOU.StochasticMechanics.ReverseCrystal.kashiwara_commute",
+    ref: "qou:QuantumStrings.reverse_crystal",
   },
   uses: [
     "def:bar-involution",
@@ -17,6 +17,7 @@ export default proposition({
     "lusztig1990",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The whole proposition is proved in Lean over a commutative ring, for every integrable weight module with a bar involution and every crystal base: `MathlibExt/CrystalBase.lean`, `QuantumStrings.reverse_crystal`. The string decomposition, until now a cited input, is `QuantumStrings.Integrable.existsUnique_strings` in `MathlibExt/KashiwaraOperators.lean`, with the rank-one existence and uniqueness in `MathlibExt/QuantumStrings.lean`. That V(λ) has a bar involution and a crystal base is cited as the main example and is not used. The notes below are superseded where they differ." },
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (issue #17303). Former wording: **What the Lean covers.** `QOU.StochasticMechanics.ReverseCrystal` proves the three facts for an abstract module with a semilinear $\\psi$: `smul_mem_image` ($\\psi L$ is stable under $A_\\infty$), `weight_preserved` (weights) and `kashiwara_commute` ($\\tilde f_i$; the same argument for $\\tilde e_i$, which needs the string decomposition restricted to non-zero terms, is in the prose only). The existence of the crystal base, the bar involution of $V(\\lambda)$ and the uniqueness of the string decomposition are the cited inputs. Freeness of $\\psi L$, the identity $\\psi(qL) = q^{-1}\\psi L$ and the induced isomorphism $L/qL \\to \\psi L/q^{-1}\\psi L$ are argued in the prose only. The Hecke-algebra fragment of the same duality, the isomorphism intertwining the $q \\to 0$ and $q \\to \\infty$ $0$-Hecke specialisations, is `HeckeTemperleyLieb.HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA`." },
     {
       kind: "status",
