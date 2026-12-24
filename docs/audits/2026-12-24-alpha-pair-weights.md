@@ -70,15 +70,16 @@ been shown to match, so this is a lead, not a result.
 
 1. **An attraction strong enough to pair nucleons.** The model's bond, taken between the actual orbits,
    gives a gap 14 to 16 times smaller than the one production uses (pairing thread). The constant gap is a
-   reading, and neither gives the contrast between ²¹⁰Po and ²¹²Po.
-2. **The edge of the well.** The needed `S` assumes a sharp edge at the touching radius. A soft edge
+   reading. Strength alone is not enough: see item 2.
+2. **Something that holds ²¹⁰Po back.** No pairing strength tried here gives the contrast with ²¹²Po.
+3. **The edge of the well.** The needed `S` assumes a sharp edge at the touching radius. A soft edge
    lowers it by 3.6 powers of ten per fm. The model's bond fixes a width and a place that nearly cancel
    (bond-edge test below), but neighbour bonds alone give at most 60 % of the depth.
-3. **The pairing strength.** `(3/2) w_tet/√A` and `3 w_tet/√A` are both readings.
-4. **Projection to a fixed particle number.** BCS mixes numbers, and at a large gap `S` passes the limit
+4. **The pairing strength.** `(3/2) w_tet/√A` and `3 w_tet/√A` are both readings.
+5. **Projection to a fixed particle number.** BCS mixes numbers, and at a large gap `S` passes the limit
    of a single pair (0.247 against 0.161 at six times the gap), so large-gap values are not trustworthy.
-5. **Partly filled daughter shells and deformation,** which matter from ²²²Rn upward. Left out here.
-6. **Proton-neutron interaction between shells 5 and 6.** The repository has an odd-odd pairing term
+6. **Partly filled daughter shells and deformation,** which matter from ²²²Rn upward. Left out here.
+7. **Proton-neutron interaction between shells 5 and 6.** The repository has an odd-odd pairing term
    `6 w_tet/A`, but I found no operator between these shells. Minor for Po according to the papers above.
 
 ## Higher shells with the same gap add nothing
@@ -168,7 +169,26 @@ model's isospin-1 bond between these orbits (branch `claude/project-thread-tlhoz
 * The arm's levels put 2f7/2 below 1h9/2 for protons above 82. In ²⁰⁹Bi the ground state is 9/2⁻, so the real
   order is the opposite (textbook fact, not re-read). `S` with one orbit per species depends strongly on it.
 
-Neither rule for the pairing gives the needed contrast.
+## A stronger candidate force, and why strength alone is not enough
+
+Preregistered in `PREREGISTRATION-cell-force.md`; all three predictions held. **Conditional:** the pairing
+thread's candidate adds the triangles, tetrahedra and octahedra that a pair completes with its neighbours,
+and leaves out the cost of two nucleons on one site, which in first order is far larger and repulsive.
+
+| Pairing | `S(²¹⁰Po)` | `S(²¹²Po)` | ratio |
+|---|---:|---:|---:|
+| Bond alone | 0.0073 | 0.0023 | 0.32 |
+| Bond and cells (conditional) | 0.0103 | 0.0029 | 0.28 |
+| Equal level energies, the limit of very strong pairing (earlier note) | 0.070 | 0.059 | 0.84 |
+| Needed, bond edge | 0.0073 | 0.069 | 9.5 |
+
+The candidate gives 40 % of production's gap, but the arm's orbits are 1.5 to 1.8 MeV apart, so each pair
+still sits to more than 99 % in one orbit. **The last two rows matter more.** Inside these shells the ratio is
+below 1 for weak pairing, for the candidate and in the strong limit. Only the constant-gap rule goes above 1
+(up to 4.0, at half the gap), where `S` is far too small, and that rule does not keep the particle number
+fixed. So a stronger attraction can bring ²¹²Po to the right size but would then make ²¹⁰Po about ten times
+too large. A second mechanism has to hold ²¹⁰Po back. arXiv:1004.4523 names one: neutron holes reach fewer
+high orbits than neutron particles do.
 
 ## Limits of this calculation
 
