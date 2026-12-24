@@ -19,6 +19,10 @@ An additive charge is an infinitesimal gauge automorphism of the fibres. It acts
 | Two neutrons have the same product of charges as two protons | `pair_like` |
 | A state ψ : 𝟙 → A of the Lagrangian is neutral for every charge | `state_neutral` |
 
+**Scope: no operator enters.** These statements use only the two volume forms and naturality. They hold for the twisted Dirac operator read from the frame coaction, for a connection chosen freely, and for the twisted graph Laplacian alike. The coaction does not remove the obstruction: its main term P_X commutes with every morphism, so it does not tell a proton from a neutron, and it supplies no further charge.
+
+One statement needs care with that operator. There a particle lives on a module A ⊗ X, with X its strands. A state 𝟙 → A ⊗ X is still neutral as a whole, but X may carry a charge that the factor A compensates. So `state_neutral` excludes a charged particle for the state 𝟙 → A as `def:categorical-lagrangian` writes it, and not for a state of A ⊗ X.
+
 `pair_like` agrees with `def:coulomb-charge`, items 2 and 3, which found the proton pair and the neutron pair equal for every invariant coupling. That was computed on six strands; here it comes from the volume forms alone.
 
 ## What this changes in the paper's hypercharge argument
@@ -46,7 +50,7 @@ What the change would cost, read from the blocks and not proved:
 
 Even then, three things stay open:
 
-1. The state ψ : 𝟙 → A is neutral (`state_neutral`). A charged particle needs a state ψ : X → A from a charged object X.
+1. The state ψ : 𝟙 → A is neutral (`state_neutral`). A charged particle needs a module A ⊗ X over its strands, as in the frame-coaction reading, or a state from a charged object.
 2. The neutron is allowed to be neutral but not forced to be: that is the condition h = 3y.
 3. The scale of the charge is free. The two existing files fix it by asking for one neutral lepton.
 
