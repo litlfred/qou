@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T08:53:43.459616+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T13:35:40.382889+00:00",
+  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "assertions": [
     {
       "name": "dbar_gives_modecount_not_1pi",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 19,
   "computation": "alpha-em-dbar-route",
   "scriptFile": "alpha_em_dbar_route_probe.py",
-  "scriptHash": "85c7dc4738c9",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "e2e54e413cd4",
+  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +25,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -56,5 +55,7 @@
   },
   "caveats": [
     "Reduction, NOT closure. Factor A (mode count 1/b₁) is forced by Hodge/Riemann–Roch. Factor B (1/π) is NOT any spectral determinant — it is the archimedean dilog regulator (Part B, open). The α_EM 1/(8π) magnitude reduces to that single named conjecture."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Dolbeault/heat-kernel 1/pi loop-weight analysis on genus-4 surface; no q0 dependence"
 }
