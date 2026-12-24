@@ -1,12 +1,11 @@
 ---
 # qou-torlnkmnqt
-$schema: bean/1.0.0
 title: Torus links are not hyperbolic; the flat gluing solution lives on a non-hyperbolic space (#18411)
 status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T15:42:51Z
-updated_at: 2026-12-23T16:51:00Z
+updated_at: 2026-12-24T00:33:00Z
 ---
 
 Issue #18411. Prove, not cite: complements of torus links and of all weighted homogeneous links are not hyperbolic; the space glued from two ideal tetrahedra with the flat solution (-1, 2) is not hyperbolic.
@@ -21,3 +20,8 @@ Issue #18411. Prove, not cite: complements of torus links and of all weighted ho
 ## 2026-12-23, backlog lane 2 (evening)
 
 2026-12-23 17:05Z: independent reading PASS; lane2-torus holds the set merged on top of the seventeen approved sets (bundle /mnt/project-files/lane2-bundle-2026-12-22/torus.bundle). Lean cone of 2276 modules: 0 errors; debt diff clean after the injectivity fix. Waits for the owner's card (also asks about two held texts, W/Z Euler weight and neutron-lifetime screen, diffs in held-texts/).
+
+
+## 2026-12-24, backlog lane 2 (evening)
+
+2026-12-24 PR 18582 open with the torus-link set and the two held texts (DR-1858).
