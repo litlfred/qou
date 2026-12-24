@@ -20,7 +20,8 @@ The foundations the statement needs, none of which Mathlib or the corpus had as 
   maxima `y_1 < … < y_{n−1}` of the rotated diagram are the contents of the addable and removable
   cells (Biane §1.1; Kerov).
 * `transitionWeight μ x = Π_i (x − y_i) / Π_{j, x_j ≠ x} (x − x_j)`, the mass the **transition
-  measure** `m_μ` puts at the minimum `x` (Kerov's formula for the measure of (1.1)), and
+  measure** `m_μ` puts at the minimum `x`. This is Kerov's formula; that it is the one solution of Biane's equation (1.1) is
+  `equation_iff_eq_transitionMeasure` in `BianeConcentration/TransitionMeasureUnique.lean`. And
   `transitionMoment μ l = m_l(μ) = Σ_x transitionWeight μ x · x^l`.
 * `IsNormalizedCentralPosDef`, `InF` (Biane Def. 1.3), `IsCharExpansion` (the Fourier expansion
   `ψ = Σ_λ p_λ χ^λ` of §1.2), `planchMass` (`Π_ψ(V)`).

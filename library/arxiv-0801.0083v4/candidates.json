@@ -21,9 +21,47 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 0,
-  "by_kind": {},
-  "formalization_candidates": 0
+  "candidates": 2,
+  "by_kind": {
+   "definition": 1,
+   "theorem": 1
+  },
+  "formalization_candidates": 2
  },
- "candidates": []
+ "candidates": [
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "4.15",
+   "name": "Obstruction class to lifting objects",
+   "statement": "Let 1 -> N -> G -> H -> 1 be a central extension of gerbes on X and j a global object of H. If a 2-cocycle c with values in N can be built from local lifts of j on some open covering (Construction 4.9), then cl^2_F(j) is the class of c in the Cech cohomology H^2(X, N). By Lemma 4.12 it does not depend on the choices. Otherwise the class is undefined.",
+   "section_file": "sections/sec-004-4-obstruction-classes.md",
+   "section_title": "4 Obstruction Classes",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.17",
+   "name": "Obstruction to lifting objects",
+   "statement": "For a central extension of gerbes 1 -> N -> G -> H -> 1 on X and a global object j of H whose obstruction class cl^2_F(j) is defined: there is a global object i of G with an isomorphism F(i) -> j if and only if cl^2_F(j) = 1.",
+   "section_file": "sections/sec-004-4-obstruction-classes.md",
+   "section_title": "4 Obstruction Classes",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  }
+ ]
 }

@@ -46,7 +46,6 @@ os.environ.setdefault("QOU_OUTPUT_DPS", "50")
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(65)
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 65
 
 import hecke_characters as _hc  # noqa: E402
 from hecke_characters import (  # noqa: E402

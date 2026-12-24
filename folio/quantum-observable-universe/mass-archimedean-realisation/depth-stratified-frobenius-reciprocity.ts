@@ -39,7 +39,7 @@ export default conjecture({
   },
   uses: [
     "cor:lr-tensor-character-bridge",
-    "conj:chirality-from-frobenius-self-pairing",
+    "prop:chirality-self-pairing-values",
     "conj:unified-curvature-rank-mass-formula",
   ],
   cites: ["frobenius1898", "macdonald1995", "lewin1981"],

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-10-13T15:29:36.894729+00:00",
-  "commitSha": "eacf7ca73101030f04c9f788e9f705839bef23c3",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T14:54:45.186672+00:00",
+  "commitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
   "assertions": [
     {
       "name": "T(2,3): κ > 0 on the whole family — the Frenet frame is a global framing",
@@ -138,11 +138,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 189,
   "computation": "the_torsion_half_is_not_an_invariant_probe",
   "scriptFile": "the_torsion_half_is_not_an_invariant_probe.py",
-  "scriptHash": "ac6a3037af80",
-  "scriptCommitSha": "b66bb4547db13638c8099f077e34464f80e426d1",
+  "scriptHash": "44502aee98fa",
+  "scriptCommitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -150,14 +150,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
