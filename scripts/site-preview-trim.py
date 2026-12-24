@@ -85,6 +85,28 @@ def changed_paths(sources, changed):
     return {c.rsplit(".", 1)[0] for s in sources if s[0] == "=" for c in changed if fnmatch.fnmatchcase(c, s[1:])}
 
 
+def changed_flat_stems(sources, changed):
+    """The relative stems of changed files below a =glob source, for flat single-page outputs
+    such as `attestation/block-qa/<path>.{html,jsonld}` from `test/attestations/block-qa/<path>.attestations.json`."""
+    out = set()
+    for s in sources:
+        if s[0] != "=":
+            continue
+        glob_pat = s[1:]
+        prefix = glob_pat.split("*", 1)[0]
+        for c in changed:
+            if not fnmatch.fnmatchcase(c, glob_pat):
+                continue
+            sub = c[len(prefix):] if c.startswith(prefix) else c
+            if sub.endswith(".attestations.json"):
+                out.add(sub[: -len(".attestations.json")])
+            elif "." in sub.rsplit("/", 1)[-1]:
+                out.add(sub.rsplit(".", 1)[0])
+            else:
+                out.add(sub)
+    return out
+
+
 def changed_blocks(sources, changed, read=read_text):
     """The page names of the blocks changed below a @glob source, from the @id of each block's .jsonld node."""
     out = set()
@@ -125,6 +147,7 @@ def trim(site, rules, changed, live, dry=False, log=print, read=read_text):
             continue
         entries = changed_entries(sources, changed) | changed_blocks(sources, changed, read)
         pages = changed_paths(sources, changed)
+        flat_stems = changed_flat_stems(sources, changed)
         n_changed = len(entries) + len(pages)
         n = size = kept = 0
         for top in sorted(site.glob(pattern)):
@@ -134,7 +157,10 @@ def trim(site, rules, changed, live, dry=False, log=print, read=read_text):
                 if f.relative_to(site).as_posix() not in live:
                     continue
                 rel = f.relative_to(top).as_posix()
-                if (entries and entries & {*f.relative_to(top).parts, f.stem}) or any(f"/{p}/" in f"/{rel}" for p in pages):
+                rel_stem = rel.rsplit(".", 1)[0] if "." in rel.rsplit("/", 1)[-1] else rel
+                if ((entries and entries & {*f.relative_to(top).parts, f.stem})
+                        or any(f"/{p}/" in f"/{rel}" for p in pages)
+                        or (flat_stems and rel_stem in flat_stems)):
                     kept += 1
                     continue
                 n, size = n + 1, size + f.stat().st_size
@@ -203,6 +229,40 @@ def selftest():
         got = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
         assert got == {"q/index.html", "q/o/index.html", "q/o/t/a.att/index.html", "v/p/blocks/index.html",
                        "v/p/blocks/prop-x/index.html"}, got
+    with tempfile.TemporaryDirectory() as d:
+        site = Path(d)
+        pages = [
+            "attestation/block-qa/folio/qou/ch1/a.html",
+            "attestation/block-qa/folio/qou/ch1/a.jsonld",
+            "attestation/block-qa/folio/qou/ch1/b.html",
+            "attestation/block-qa/folio/qou/ch1/b.jsonld",
+            "v0/library/0110001v3/blocks/lem-1/index.html",
+            "v0/library/0307092v2/blocks/lem-2/index.html",
+            "zh/quantum-observable-universe/index.html",
+            "zh/quantum-observable-universe/index.hydrated.html",
+        ]
+        for p in pages:
+            (site / p).parent.mkdir(parents=True, exist_ok=True)
+            (site / p).write_text("x")
+        rules = [
+            ("attestation", ["=test/attestations/*", "index.lock.json"]),
+            ("v0/library", ["~library/*", "index.lock.json"]),
+            ("zh/*", ["translations/*", "index.lock.json"]),
+        ]
+        changed = [
+            "test/attestations/block-qa/folio/qou/ch1/a.attestations.json",
+            "library/0110001v3/meta.json",
+        ]
+        trim(site, rules, changed, set(pages), log=lambda _: None)
+        got = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
+        # Flat attestation keeps only a.{html,jsonld}; v0/library keeps only 0110001v3; zh/* keeps index.html
+        # for coverage and borrows the large index.hydrated.html when translations/* did not change.
+        assert got == {
+            "attestation/block-qa/folio/qou/ch1/a.html",
+            "attestation/block-qa/folio/qou/ch1/a.jsonld",
+            "v0/library/0110001v3/blocks/lem-1/index.html",
+            "zh/quantum-observable-universe/index.html",
+        }, got
     read_rules(RULES)
     print("site-preview-trim: selftest ok")
 
