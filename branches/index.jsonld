@@ -38,38 +38,6 @@
       "title": "The fibre rank two result over commutative rings, without citations"
     },
     {
-      "@id": "./claude-torus-genus-paper-2026-12-23/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-torus-genus-paper-2026-12-23/_build-record.json"
-      },
-      "slug": "claude-torus-genus-paper-2026-12-23",
-      "branch": "claude/torus-genus-paper-2026-12-23",
-      "commit": "4201e94d74e6b8f7c44f832e50e83b9216784024",
-      "builtAt": "2026-12-23T23:28:18Z",
-      "pr": 18560,
-      "title": "Prove the genus of torus links and positive braids in the paper"
-    },
-    {
-      "@id": "./claude-project-thread-8unp5j/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-8unp5j/_build-record.json"
-      },
-      "slug": "claude-project-thread-8unp5j",
-      "branch": "claude/project-thread-8unp5j",
-      "commit": "768761747d47990bd14d54e39e5486c1659b5784",
-      "builtAt": "2026-12-23T23:26:01Z",
-      "pr": 18551,
-      "title": "Show four written proofs the paper left out"
-    },
-    {
       "@id": "./claude-status-notes-prose/",
       "@type": [
         "prov:Entity",

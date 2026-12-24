@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-torus-genus-paper-2026-12-23",
+  "branch": "claude/torus-genus-paper-2026-12-23",
+  "pr": 18560,
+  "prClosedAt": "2026-12-24T00:54:53Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T23:28:18Z",
+    "commit": "4201e94d74e6b8f7c44f832e50e83b9216784024",
+    "base": "4175dc86932dcb1105b8a911cd568c051eab3c88",
+    "builder": "agent"
+  }
+}
