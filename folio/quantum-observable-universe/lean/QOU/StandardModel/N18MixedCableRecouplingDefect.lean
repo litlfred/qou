@@ -216,11 +216,23 @@ def piece₁ (δ a₀ a₁ : R) : Module.End R (R × R) :=
 def piece₂ (δ b₀ b₁ : R) : Module.End R (R × R) :=
   b₀ • hookE₂ δ + b₁ • (δ • (1 : Module.End R (R × R)) - hookE₂ δ)
 
-/-- Trace of an endomorphism of `R × R`, read in the standard basis. -/
+/-- Trace of an endomorphism of `R × R`, read off the two coordinate summands without matrices. -/
 theorem trace_prod_eq (f : Module.End R (R × R)) :
     LinearMap.trace R (R × R) f = (f (1, 0)).1 + (f (0, 1)).2 := by
-  rw [LinearMap.trace_eq_matrix_trace R (Module.Basis.finTwoProd R)]
-  simp [Matrix.trace, Fin.sum_univ_two, LinearMap.toMatrix_apply]
+  have hdt :
+      dualTensorHom R (R × R) (R × R)
+          (TensorProduct.tmul R (LinearMap.fst R R R) (f (1, 0)) +
+           TensorProduct.tmul R (LinearMap.snd R R R) (f (0, 1))) = f := by
+    apply LinearMap.ext; rintro ⟨a, b⟩
+    simp only [map_add, LinearMap.add_apply, dualTensorHom_apply, LinearMap.fst_apply,
+      LinearMap.snd_apply]
+    rw [← map_smul, ← map_smul, ← map_add]
+    congr 1; ext <;> simp
+  have h := LinearMap.congr_fun (LinearMap.trace_eq_contract R (R × R))
+    (TensorProduct.tmul R (LinearMap.fst R R R) (f (1, 0)) +
+      TensorProduct.tmul R (LinearMap.snd R R R) (f (0, 1)))
+  rw [LinearMap.comp_apply, hdt] at h
+  simpa only [map_add, contractLeft_apply, LinearMap.fst_apply, LinearMap.snd_apply] using h
 
 /-- Each cleared piece has trace `δ` times the sum of its two weights. -/
 theorem trace_piece₁ (δ a₀ a₁ : R) :
