@@ -29,10 +29,18 @@ import knot_convoluted_tensor_h2_probe as kct  # noqa: E402
 cf, mjw = kct.cf, kct.mjw
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 40
-Q, H, ZD = cf.Q, cf.H, cf.Z_D
-ONE, ZERO = mp.mpf(1), mp.mpf(0)
-TOL = mp.mpf("1e-25")
+with mp.workdps(max(70, mp.mp.dps)):
+    Q, H, ZD = cf.Q, cf.H, cf.Z_D
+    ONE, ZERO = mp.mpf(1), mp.mpf(0)
+    TOL = mp.mpf("1e-25")
+
+try:
+    import flint as _flint
+    _HAS_FLINT = hasattr(_flint, "arb") and hasattr(_flint, "arb_mat")
+except Exception:
+    _flint = None
+    _HAS_FLINT = False
+
 N = 12
 T0 = time.time()
 
@@ -87,18 +95,263 @@ def level_chars(diag, n):
     return out
 
 
+_FLINT_GENS: dict = {}
+_FLINT_COLS_CACHE: dict = {}
+_FLINT_SPARSE: dict = {}
+
+
+def _mpf_to_arb(val: mp.mpf, dps: int):
+    return _flint.arb(mp.nstr(val, dps + 15))
+
+
+def _arb_to_mpf_checked(val, dps: int):
+    if not val.is_finite():
+        return None
+    rad = val.rad()
+    if rad > 0:
+        tol = _flint.arb(10) ** (-(dps + 6))
+        if rad > tol * max(_flint.arb(1), abs(val.mid())):
+            return None
+    return mp.mpf(val.mid().str(dps + 15, radius=False))
+
+
+def _get_flint_gens(shape, dps: int):
+    key = (tuple(shape), dps)
+    res = _FLINT_GENS.get(key)
+    if res is not None:
+        return res
+    _flint.ctx.prec = max(256, int(dps * 3.33) + 80)
+    cg_all, dim = kct.cols(list(shape))
+    arb = _flint.arb
+    f_cols = []
+    # Also pre-extract 2-sparse action plan per generator: singletons [(j, a_jj)] and swap pairs [(i, j, a_ii, a_jj, b_ij, b_ji)]
+    f_plans = []
+    for cg in cg_all:
+        fc = [[(k, _mpf_to_arb(v, dps)) for k, v in col] for col in cg]
+        f_cols.append(fc)
+        seen = [False] * dim
+        singles = []
+        pairs = []
+        for j in range(dim):
+            if seen[j]:
+                continue
+            col_j = fc[j]
+            if len(col_j) == 1 and col_j[0][0] == j:
+                singles.append((j, col_j[0][1]))
+                seen[j] = True
+            elif len(col_j) == 2:
+                # Pair (j, k) with symmetric/seminormal 2x2 block
+                d_jj = arb(0)
+                k_other = -1
+                b_kj = arb(0)
+                for row_idx, val in col_j:
+                    if row_idx == j:
+                        d_jj = val
+                    else:
+                        k_other = row_idx
+                        b_kj = val
+                col_k = fc[k_other]
+                d_kk = arb(0)
+                b_jk = arb(0)
+                for row_idx, val in col_k:
+                    if row_idx == k_other:
+                        d_kk = val
+                    elif row_idx == j:
+                        b_jk = val
+                pairs.append((j, k_other, d_jj, d_kk, b_kj, b_jk))
+                seen[j] = True
+                seen[k_other] = True
+            else:
+                # General fallback entry (should not happen for Hoefsmit seminormal)
+                f_plans.append(None)
+                break
+        else:
+            f_plans.append((singles, pairs))
+    res = (f_cols, f_plans, dim)
+    _FLINT_GENS[key] = res
+    return res
+
+
+def _step_cols_flint(cols, plan, f_col_g, c_a, d_a, dim: int):
+    """In-place O(dim^2) right-multiply M <- M * (c*S_g + d*I) on list of arb_mat(dim, 1) columns."""
+    if plan is not None:
+        singles, pairs = plan
+        has_d = not d_a.contains(0) or d_a.rad() > 0
+        for j, a_jj in singles:
+            sc = c_a * a_jj + d_a if has_d else c_a * a_jj
+            cols[j] = cols[j] * sc
+        for j, k, a_jj, a_kk, b_kj, b_jk in pairs:
+            cj = cols[j]
+            ck = cols[k]
+            s_jj = c_a * a_jj + d_a if has_d else c_a * a_jj
+            s_kk = c_a * a_kk + d_a if has_d else c_a * a_kk
+            s_kj = c_a * b_kj
+            s_jk = c_a * b_jk
+            cols[j] = cj * s_jj + ck * s_kj
+            cols[k] = cj * s_jk + ck * s_kk
+        return
+    new_cols = []
+    has_d = not d_a.contains(0) or d_a.rad() > 0
+    for j in range(dim):
+        acc = cols[j] * d_a if has_d else _flint.arb_mat(dim, 1)
+        for k, v in f_col_g[j]:
+            acc = acc + cols[k] * (c_a * v)
+        new_cols.append(acc)
+    cols[:] = new_cols
+
+
+def _word_key(word):
+    return tuple((str(c), str(d), int(g)) for c, d, g in word)
+
+
+def _word_cols_flint(word, shape, dps: int):
+    """Build list of dim arb_mat(dim, 1) columns for `word` via O(dim^2) sparse stepping + prefix cache."""
+    f_cols, f_plans, dim = _get_flint_gens(shape, dps)
+    _flint.ctx.prec = max(256, int(dps * 3.33) + 80)
+    w_key = _word_key(word)
+    # Reuse longest cached prefix of w_key
+    start_idx = 0
+    cols = None
+    for plen in range(len(w_key), 0, -1):
+        hit = _FLINT_COLS_CACHE.get((tuple(shape), dps, w_key[:plen]))
+        if hit is not None:
+            cols = list(hit)
+            start_idx = plen
+            break
+    if cols is None:
+        cols = []
+        for j in range(dim):
+            col = _flint.arb_mat(dim, 1)
+            col[j, 0] = 1
+            cols.append(col)
+    for idx in range(start_idx, len(word)):
+        c, d, g = word[idx]
+        _step_cols_flint(cols, f_plans[g], f_cols[g], _mpf_to_arb(c, dps), _mpf_to_arb(d, dps), dim)
+        # Cache intermediate nucleon / atom-1 block boundaries so shared prefixes across atom2/bond loops are reused
+        if idx + 1 == len(word) or (
+            idx + 1 < len(word)
+            and (
+                (word[idx][2] < 3 <= word[idx + 1][2])
+                or (word[idx][2] < 6 <= word[idx + 1][2])
+            )
+        ):
+            if len(_FLINT_COLS_CACHE) < 2000:
+                _FLINT_COLS_CACHE[(tuple(shape), dps, w_key[:idx + 1])] = list(cols)
+    return cols
+
+
+def _sparse_word_flint(word, shape, dps: int):
+    wkey = (_word_key(word), tuple(shape), dps)
+    cached = _FLINT_SPARSE.get(wkey)
+    if cached is not None:
+        return cached
+    f_cols, _, dim = _get_flint_gens(shape, dps)
+    _flint.ctx.prec = max(256, int(dps * 3.33) + 80)
+    arb = _flint.arb
+    one_a = arb(1)
+    zero_a = arb(0)
+    K = [{j: one_a} for j in range(dim)]
+    for c, d, g in word:
+        fc = _mpf_to_arb(c, dps)
+        fd = _mpf_to_arb(d, dps) if d != 0 else None
+        cg = f_cols[g]
+        new = []
+        for j in range(dim):
+            col = {}
+            for k, v in cg[j]:
+                cv = fc * v
+                for i, w in K[k].items():
+                    col[i] = col.get(i, zero_a) + cv * w
+            if fd is not None:
+                for i, w in K[j].items():
+                    col[i] = col.get(i, zero_a) + fd * w
+            new.append(col)
+        K = new
+    out = [list(col.items()) for col in K]
+    _FLINT_SPARSE[wkey] = out
+    return out
+
+
+def build_prefix(word, n=N):
+    """Build prefix matrices {lam: cols_flint} for all two-row blocks of H_n (flint O(d^2) with mpmath fallback)."""
+    dps = mp.mp.dps
+    prefix = {}
+    for lam in two_row(n):
+        if _HAS_FLINT:
+            cols_f = _word_cols_flint(word, lam, dps)
+            dim = len(cols_f)
+            ok_f = True
+            for i in range(dim):
+                if _arb_to_mpf_checked(cols_f[i][i, 0], dps) is None:
+                    ok_f = False
+                    break
+            if ok_f:
+                prefix[lam] = ("flint_cols", cols_f)
+                continue
+        dim = kct.cols(list(lam))[1]
+        I = [[ONE if i == j else ZERO for j in range(dim)] for i in range(dim)]
+        prefix[lam] = kct.right_apply(I, word, list(lam))
+    return prefix
+
+
+def prefix_diag(prefix):
+    """Extract {lam: [M_ii]} as mpmath mpf from either flint column-list or mpmath list-of-lists prefix."""
+    dps = mp.mp.dps
+    out = {}
+    for lam, M in prefix.items():
+        if isinstance(M, tuple) and M[0] == "flint_cols":
+            cols_f = M[1]
+            vals = [_arb_to_mpf_checked(cols_f[i][i, 0], dps) for i in range(len(cols_f))]
+            assert all(v is not None for v in vals), f"uncertified arb diagonal on {lam}"
+            out[lam] = vals
+        else:
+            out[lam] = [M[i][i] for i in range(len(M))]
+    return out
+
+
 def diag_of(word, n, prefix=None):
+    dps = mp.mp.dps
     out = {}
     for lam in two_row(n):
-        dim = kct.cols(list(lam))[1]
         if prefix is None:
+            if _HAS_FLINT:
+                cols_f = _word_cols_flint(word, lam, dps)
+                vals = [_arb_to_mpf_checked(cols_f[i][i, 0], dps) for i in range(len(cols_f))]
+                if all(v is not None for v in vals):
+                    out[lam] = vals
+                    continue
+            dim = kct.cols(list(lam))[1]
             I = [[ONE if i == j else ZERO for j in range(dim)] for i in range(dim)]
             M = kct.right_apply(I, word, list(lam))
             out[lam] = [M[i][i] for i in range(dim)]
         else:
-            Kc = kct.sparse_word(word, list(lam))
             P = prefix[lam]
-            out[lam] = [mp.fsum(P[T][j] * w for j, w in Kc[T].items()) for T in range(dim)]
+            if isinstance(P, tuple) and P[0] == "flint_cols":
+                cols_f = P[1]
+                _flint.ctx.prec = max(256, int(dps * 3.33) + 80)
+                Kf = _sparse_word_flint(word, lam, dps)
+                dim = len(cols_f)
+                vals = []
+                ok_f = True
+                for T in range(dim):
+                    acc = _flint.arb(0)
+                    for j, w in Kf[T]:
+                        acc += cols_f[j][T, 0] * w
+                    v = _arb_to_mpf_checked(acc, dps)
+                    if v is None:
+                        ok_f = False
+                        break
+                    vals.append(v)
+                if ok_f:
+                    out[lam] = vals
+                    continue
+                P_mp = [[mp.mpf(cols_f[j][i, 0].mid().str(dps + 15, radius=False)) for j in range(dim)] for i in range(dim)]
+                Kc = kct.sparse_word(word, list(lam))
+                out[lam] = [mp.fsum(P_mp[T][j] * w for j, w in Kc[T].items()) for T in range(dim)]
+            else:
+                dim = kct.cols(list(lam))[1]
+                Kc = kct.sparse_word(word, list(lam))
+                out[lam] = [mp.fsum(P[T][j] * w for j, w in Kc[T].items()) for T in range(dim)]
     return out
 
 
@@ -107,6 +360,11 @@ def V(s):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):
@@ -144,12 +402,8 @@ def main() -> int:
             w1, lab1 = kct.atom("pe", False)
             w2, lab2 = kct.atom(atom2, False)
             x = w1 + kct.shift(w2, 6)
-            prefix = {}
-            for lam in two_row(N):
-                dim = kct.cols(list(lam))[1]
-                I = [[ONE if i == j else ZERO for j in range(dim)] for i in range(dim)]
-                prefix[lam] = kct.right_apply(I, x, list(lam))
-            dx = {lam: [prefix[lam][i][i] for i in range(len(prefix[lam]))] for lam in prefix}
+            prefix = build_prefix(x, N)
+            dx = prefix_diag(prefix)
             trx = mp.fsum(y(l) * mp.fsum(dx[l]) for l in two_row(N))
             log(f"{tag}: prefix built, junction {(lab1[-1], lab2[0])}")
             rows = []

@@ -71,11 +71,15 @@ def _cl3(theta: "mpf") -> "mpf":
 
 
 def main() -> int:
+    with mp.workdps(max(200, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     builder = WitnessBuilder(
         "cyclotomic-depth3-dimension-synthesis-probe",
         engine="mpmath",
     )
-    mp.dps = 200    # PSLQ needs ≥ ~ log(maxcoeff) · n_terms precision
 
     PRIMES = [5, 7, 11, 13]
     results = []

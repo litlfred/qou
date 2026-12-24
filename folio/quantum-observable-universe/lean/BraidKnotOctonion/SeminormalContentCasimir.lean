@@ -10,8 +10,8 @@ import BraidKnotOctonion.HeckeWedderburnGeneral
     C_n = q·Σ_k L_k + q⁻¹·Σ_k L_k⁻¹ − (n+1)(q + q⁻¹)
 
 on a Jucys–Murphy weight vector, and takes the weight vector **as a hypothesis**: its header says
-the seminormal form (Ram 1997, Thm 4.1) is known only for the trivial, sign and `(2,1)`
-representations.  That note is stale.  `QJucysMurphyEigen.seminormalRep_qJM` proves Ram 4.1 for the
+the seminormal form (Ram 1997, Thm 3.22) is known only for the trivial, sign and `(2,1)`
+representations.  That note is stale.  `QJucysMurphyEigen.seminormalRep_qJM` proves Ram 3.22 for the
 seminormal representation `ρ_μ` of **every** Young diagram `μ`, over any field, at any `q ≠ 0` that
 is not a root of unity, and `HeckeWedderburnGeneral.heckeWedderburn` proves that these `ρ_λ`,
 `λ ⊢ n+1`, are **all** the Wedderburn blocks of `H_{n+1}(q)` (char 0).

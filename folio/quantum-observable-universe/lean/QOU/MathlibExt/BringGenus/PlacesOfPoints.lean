@@ -17,7 +17,7 @@ open Polynomial IsDedekindDomain nonZeroDivisors
 namespace RiemannRoch
 
 /-- `f` vanishes to order at least `n`. -/
-def Near {F : Type*} [Field F] (ν : F → ℤ) (n : ℤ) (f : F) : Prop := f = 0 ∨ n ≤ ν f
+def Near {F : Type*} [CommRing F] (ν : F → ℤ) (n : ℤ) (f : F) : Prop := f = 0 ∨ n ≤ ν f
 
 namespace Near
 

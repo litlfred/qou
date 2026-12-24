@@ -179,44 +179,33 @@ it does not touch the growth chain, which only ever used the recursion. -/
 
 section Recursion
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 noncomputable def l1CoeffAt (q : K) (c : ℕ → K) (n : ℕ) : K :=
-  q ^ 2 * (q⁻¹) ^ (2 * (n + 1)) * c (n + 1)
-    - (q⁻¹) ^ (2 * n) * c n
-    - (q - 1) * (q⁻¹) ^ n * c n
+  q ^ 2 * Ring.inverse q ^ (2 * (n + 1)) * c (n + 1)
+    - Ring.inverse q ^ (2 * n) * c n
+    - (q - 1) * Ring.inverse q ^ n * c n
     - (q - 1) * c n
 
-theorem l1CoeffAt_scaled (q : K) (hq : q ≠ 0) (c : ℕ → K) (n : ℕ) :
+theorem l1CoeffAt_scaled (q : K) (hq : IsUnit q) (c : ℕ → K) (n : ℕ) :
     q ^ (2 * n) * l1CoeffAt q c n
       = c (n + 1) - c n * (1 + (q - 1) * q ^ n + (q - 1) * q ^ (2 * n)) := by
-  have h1 : ((q⁻¹) ^ (2 * (n + 1)) : K) = (q ^ (2 * n) * q ^ 2)⁻¹ := by
-    rw [inv_pow, ← pow_add]; congr 2
-  have h2 : ((q⁻¹) ^ (2 * n) : K) = (q ^ (2 * n))⁻¹ := inv_pow q (2 * n)
-  have h3 : ((q⁻¹) ^ n : K) = (q ^ n)⁻¹ := inv_pow q n
-  rw [l1CoeffAt, h1, h2, h3]
-  field_simp
-  ring
+  have h : ∀ k, q ^ k * Ring.inverse q ^ k = 1 := fun k => by
+    rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow]
+  rw [l1CoeffAt]
+  linear_combination c (n + 1) * h (2 * (n + 1)) - c n * h (2 * n) - (q - 1) * q ^ n * c n * h n
 
-theorem l1CoeffAt_eq_zero_iff (q : K) (hq : q ≠ 0) (c : ℕ → K) (n : ℕ) :
+theorem l1CoeffAt_eq_zero_iff (q : K) (hq : IsUnit q) (c : ℕ → K) (n : ℕ) :
     l1CoeffAt q c n = 0
       ↔ c (n + 1) = c n * (1 + (q - 1) * q ^ n + (q - 1) * q ^ (2 * n)) := by
-  have hqn : (q ^ (2 * n)) ≠ 0 := pow_ne_zero _ hq
-  have key := l1CoeffAt_scaled q hq c n
-  constructor
-  · intro h
-    rw [h, mul_zero] at key
-    exact sub_eq_zero.mp key.symm
-  · intro h
-    rw [h, sub_self] at key
-    exact (mul_eq_zero.mp key).resolve_left hqn
+  rw [← (hq.pow (2 * n)).mul_right_eq_zero, l1CoeffAt_scaled q hq, sub_eq_zero]
 
 noncomputable def l1Obstruction (q : K) (c : ℕ → K) : K := q ^ 2 * c 0
 
-theorem l1Obstruction_ne_zero (q : K) (hq : q ≠ 0) (c : ℕ → K) (hc : c 0 = 1) :
+theorem l1Obstruction_ne_zero [Nontrivial K] (q : K) (hq : IsUnit q) (c : ℕ → K) (hc : c 0 = 1) :
     l1Obstruction q c ≠ 0 := by
   rw [l1Obstruction, hc, mul_one]
-  exact pow_ne_zero _ hq
+  exact (hq.pow 2).ne_zero
 
 end Recursion
 

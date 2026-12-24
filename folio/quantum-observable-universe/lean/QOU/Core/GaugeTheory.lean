@@ -316,9 +316,10 @@ structure Observation (C : Type u) [CategoryTheory.Category.{v} C]
 
 /-! ### Archimedean observation -/
 
-/-- **Archimedean observation**: concrete realisation on a CR manifold.
+/-- **Archimedean observation**: a real-valued gauge-invariant function on the sections of a state
+bundle. No field uses the CR realisation, so none is assumed.
     LaTeX: `\label{rem:observation-archimedean}` -/
-structure ArchimedeanObservation (cqou : CQuantumObservableUniverse) where
+structure ArchimedeanObservation where
   /-- Global sections `Γ(S)` of the state bundle. -/
   StateSections : Type*
   /-- The observation map `obs : Γ(S) → ℝ`. -/

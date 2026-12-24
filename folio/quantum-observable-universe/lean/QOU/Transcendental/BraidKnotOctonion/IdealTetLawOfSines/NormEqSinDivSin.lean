@@ -31,8 +31,8 @@ constant `arg z`, it is exactly the condition under which the Λ-side and the
 dilogarithm side have the same derivative. -/
 theorem norm_eq_sin_div_sin (hz : 0 < z.im) :
     ‖z‖ = Real.sin (tetAngle₂ z) / Real.sin (tetAngle₃ z) := by
-  have hz0 : z ≠ 0 := ne_zero_of_im_pos hz
-  have h1z : (1 : ℂ) - z ≠ 0 := one_sub_ne_zero hz
+  have hz0 : z ≠ 0 := QOU.Core.PositiveImaginaryPart.ne_zero_of_map_pos Complex.imAddGroupHom hz
+  have h1z : (1 : ℂ) - z ≠ 0 := QOU.Core.PositiveImaginaryPart.one_sub_ne_zero_of_map_pos Complex.imAddGroupHom Complex.one_im hz
   have hnz : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr hz0
   have hn1 : ‖(1 : ℂ) - z‖ ≠ 0 := norm_ne_zero_iff.mpr h1z
   have him : z.im ≠ 0 := ne_of_gt hz

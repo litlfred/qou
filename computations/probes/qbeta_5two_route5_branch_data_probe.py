@@ -75,9 +75,11 @@ from pathlib import Path
 import mpmath as mp
 
 _qou_sys.path.insert(0, str(_qou_pl.Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 from exact_algebraic import all_roots_mp  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()
 
 TWO_PI_I = 2j * mp.pi
 B_CORPUS = (-1, +1, +1)

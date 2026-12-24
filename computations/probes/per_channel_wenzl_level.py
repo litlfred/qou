@@ -69,7 +69,6 @@ from mpmath import mp
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 
-mp.dps = 60
 
 
 def z_tower(r, q):
@@ -89,6 +88,11 @@ def level_of(z_target, q, guess=2.0):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     from qou_substrate.constants import Q_MP as Q_PROTON
 
     # Q_MP, not mpf(str(Q)): the f64 constant carries ~16 significant digits,

@@ -121,7 +121,10 @@ def main() -> int:
     w.add_assertion("per_site_q_power_is_constant_5",
                     computed=bool(per_site_ok), expected=True,
                     source="(10A−5)/(2A−1) = 5 for all A — the single residual unknown")
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact combinatorial open-chain boundary offset count (-5) on q-Lommel sites; no numeric q0 evaluation",
+    })
     print(f"\n  VERDICT: offset −5 = OPEN-CHAIN boundary (derived); keystone reduced "
           f"to per-site q-power = 5 (Bring quintic).\n  Wrote {out.name}")
     return 0
