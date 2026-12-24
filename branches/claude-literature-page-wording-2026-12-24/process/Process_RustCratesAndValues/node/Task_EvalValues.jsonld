@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/node/Task_EvalValues.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/literature-page-wording-2026-12-24",
+    "sha": "085e7a3f1525154c2727d5850a6fcdb5e912b161",
+    "pr": "claude/literature-page-wording-2026-12-24",
+    "run": "51533404946"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/node/Task_EvalValues",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Evaluate 80-dps proton-pin values (qou-values)",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues",
+      "inLane": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_RustCratesAndValues#flow/Flow_Approved"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_RustCratesAndValues#flow/Flow_4"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

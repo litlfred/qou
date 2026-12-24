@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/lean-substantive-pass.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/literature-page-wording-2026-12-24",
+    "sha": "085e7a3f1525154c2727d5850a6fcdb5e912b161",
+    "pr": "claude/literature-page-wording-2026-12-24",
+    "run": "51533404946"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/lean-substantive-pass",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "lean-substantive-pass",
+      "title": "Lean Substantive Pass (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `lean-substantive-pass` skill: convert abstract `holds : Prop` placeholder stubs into typed sub-claim contexts. Holds only the anti-laundering guard, qou's field vocabulary and the rule on generic types.",
+      "instructionsPath": "skills/local/lean-substantive-pass.md",
+      "instructionLines": 62,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

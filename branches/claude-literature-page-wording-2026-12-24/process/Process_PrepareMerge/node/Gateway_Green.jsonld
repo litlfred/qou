@@ -1,0 +1,33 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Green.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/literature-page-wording-2026-12-24",
+    "sha": "085e7a3f1525154c2727d5850a6fcdb5e912b161",
+    "pr": "claude/literature-page-wording-2026-12-24",
+    "run": "51533404946"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Green",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Steps 1–4 resolved?",
+      "nodeKind": "exclusive",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "inLane": "https://litlfred.github.io/qou/process/Process_PrepareMerge/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_16"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_17",
+        "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_18"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}
