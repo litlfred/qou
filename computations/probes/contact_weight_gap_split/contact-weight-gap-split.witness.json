@@ -1,0 +1,62 @@
+{
+  "probe": "contact_weight_gap_split",
+  "beans": [
+    "qou-h1e0"
+  ],
+  "data": {
+    "n_rows": 2548,
+    "band_2-16": {
+      "P_signed_pct": "19.475",
+      "J_signed_pct": "28.836",
+      "bond_per_A_MeV": "2.98028",
+      "unb_per_A_MeV": "0.493656",
+      "cells_per_A_MeV": "2.90881",
+      "S1_P_over_J": "0.67537"
+    },
+    "band_17-56": {
+      "P_signed_pct": "-18.5",
+      "J_signed_pct": "-4.702",
+      "bond_per_A_MeV": "3.06162",
+      "unb_per_A_MeV": "1.10596",
+      "cells_per_A_MeV": "4.48127"
+    },
+    "band_57-150": {
+      "P_signed_pct": "-23.462",
+      "J_signed_pct": "-6.0221",
+      "bond_per_A_MeV": "3.08824",
+      "unb_per_A_MeV": "1.47142",
+      "cells_per_A_MeV": "5.35986"
+    },
+    "band_151-400": {
+      "P_signed_pct": "-25.273",
+      "J_signed_pct": "-4.4708",
+      "bond_per_A_MeV": "3.08456",
+      "unb_per_A_MeV": "1.6296",
+      "cells_per_A_MeV": "5.57251"
+    },
+    "S3": {
+      "AME_plus_C_a_v": "12.8223",
+      "J_a_v": "12.4028",
+      "deficit_MeV": "0.419481",
+      "bond_a_v": "3.1148",
+      "bond_a_s": "0.151987",
+      "unb_a_v": "2.30248",
+      "unb_a_s": "3.88961",
+      "cells_a_v": "6.98553",
+      "cells_a_s": "7.91839"
+    },
+    "P1_holds": true,
+    "P2_holds": true
+  },
+  "status": "diagnostic; preregistered (PREREGISTRATION.md); nothing wired; AME comparison only",
+  "scriptFile": "probe.py",
+  "scriptHash": "7c86b8ec7e55",
+  "scriptCommitSha": "unknown",
+  "commitSha": "c44c12d7ba5283474eff09390f66b13d1076e867",
+  "engine": "python",
+  "computedAt": "2026-12-19T15:23:39.213219+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluator at q_at(85), proton pin"
+}

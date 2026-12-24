@@ -15,13 +15,13 @@ factorial `[n]_q!` (the Poincaré polynomial of `H_n(q)`), and the
 
   `[n]_q! ≠ 0  ⟺  q` is not a `k`-th root of unity for any `2 ≤ k ≤ n`,
 
-for `q ≠ 1` over a field.  This is exactly the *parameter-side*
+for `q ≠ 1` over an integral domain.  This is exactly the *parameter-side*
 condition of Wenzl's semisimplicity criterion
 ([`WenzlSchurElement.WenzlGeneric`](WenzlSchurElement.lean),
 [`wenzl1988`]): `H_n(q)` is semisimple iff `[n]_q! ≠ 0`.  The **hard**
 half — `[n]_q! ≠ 0 ⟹ H_n(q)` semisimple — needs the Hecke algebra +
 Gram/Schur machinery (beans `qou-phir`/`qou-0y6h`/`qou-q5bp`); this
-brick discharges the arithmetic side, sorry-free, over a generic field
+brick discharges the arithmetic side, sorry-free, over a commutative ring
 (§7c: no archimedean input until the real `1 < q` corollary).
 -/
 
@@ -29,40 +29,31 @@ namespace QOU.MathlibExt
 
 open Finset
 
-section Field
+section Ring
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The **quantum integer** `[n]_q = 1 + q + ⋯ + q^{n-1} = ∑_{i<n} q^i`. -/
 def qIntGeo (q : K) (n : ℕ) : K := ∑ i ∈ range n, q ^ i
 
 /-- **Bridge to the canonical geometric bracket.**
 
-`qInt` is kept rather than aliased: `qInt_eq_div` below does
-`rw [qInt, geom_sum_eq hq]`, which needs the `Finset.sum` to be the literal
-body. The two are definitionally the same object, so the consolidation here is
-this equation — checked, not asserted. -/
+The two are definitionally the same object. -/
 theorem qInt_eq_canonical (q : K) (n : ℕ) : qIntGeo q n = QOU.QInteger.qIntGeo q n := rfl
 
 @[simp] theorem qInt_zero (q : K) : qIntGeo q 0 = 0 := by simp [qIntGeo]
 
 @[simp] theorem qInt_one (q : K) : qIntGeo q 1 = 1 := by simp [qIntGeo]
 
-/-- Closed form `[n]_q = (q^n - 1)/(q - 1)` for `q ≠ 1`. -/
-theorem qInt_eq_div {q : K} (hq : q ≠ 1) (n : ℕ) :
-    qIntGeo q n = (q ^ n - 1) / (q - 1) := by
-  rw [qIntGeo, geom_sum_eq hq]
+/-- Closed form without a fraction: `[n]_q · (q - 1) = q^n - 1`. -/
+theorem qInt_mul_sub_one (q : K) (n : ℕ) : qIntGeo q n * (q - 1) = q ^ n - 1 :=
+  geom_sum_mul q n
 
-/-- **Vanishing of a quantum integer.**  For `q ≠ 1`,
+/-- **Vanishing of a quantum integer.**  When `q - 1` is not a zero divisor,
     `[k]_q = 0 ⟺ q^k = 1` — i.e. `q` is a `k`-th root of unity. -/
-theorem qInt_eq_zero_iff {q : K} (hq : q ≠ 1) (k : ℕ) :
+theorem qInt_eq_zero_iff {q : K} (hq : q - 1 ∈ nonZeroDivisors K) (k : ℕ) :
     qIntGeo q k = 0 ↔ q ^ k = 1 := by
-  rw [qInt_eq_div hq, div_eq_zero_iff, sub_eq_zero, sub_eq_zero]
-  constructor
-  · rintro (h | h)
-    · exact h
-    · exact absurd h hq
-  · intro h; exact Or.inl h
+  rw [← mul_right_mem_nonZeroDivisors_eq_zero_iff hq, qInt_mul_sub_one, sub_eq_zero]
 
 /-- **Quantum-integer recursion** `[n+1]_q = [n]_q + q^n` (sorry-free). -/
 theorem qInt_succ (q : K) (n : ℕ) : qIntGeo q (n + 1) = qIntGeo q n + q ^ n := by
@@ -89,31 +80,32 @@ theorem qFactorial_succ (q : K) (n : ℕ) :
     `q` is not a `k`-th root of unity for any `2 ≤ k ≤ n`. -/
 def QGeneric (q : K) (n : ℕ) : Prop := ∀ k, 2 ≤ k → k ≤ n → q ^ k ≠ 1
 
-/-- **The genericity equivalence (sorry-free).**  For `q ≠ 1` over a
-    field, the quantum factorial is nonzero iff `q` is generic at rank
+/-- **The genericity equivalence (sorry-free).**  For `q ≠ 1` over an
+    integral domain, the quantum factorial is nonzero iff `q` is generic at rank
     `n`:
 
       `[n]_q! ≠ 0  ⟺  ∀ k ∈ [2, n], q^k ≠ 1`.
 
     This is the arithmetic (parameter) half of Wenzl's semisimplicity
     criterion for `H_n(q)`. -/
-theorem qFactorial_ne_zero_iff {q : K} (hq : q ≠ 1) (n : ℕ) :
+theorem qFactorial_ne_zero_iff [IsDomain K] {q : K} (hq : q ≠ 1) (n : ℕ) :
     qFactorial q n ≠ 0 ↔ QGeneric q n := by
+  have hq' : q - 1 ∈ nonZeroDivisors K := mem_nonZeroDivisors_of_ne_zero (sub_ne_zero.mpr hq)
   rw [qFactorial, Finset.prod_ne_zero_iff]
   constructor
   · intro h k hk2 hkn
     have hmem : k - 1 ∈ range n := by rw [mem_range]; omega
     have hk := h (k - 1) hmem
-    rw [show k - 1 + 1 = k by omega, ne_eq, qInt_eq_zero_iff hq] at hk
+    rw [show k - 1 + 1 = k by omega, ne_eq, qInt_eq_zero_iff hq'] at hk
     exact hk
   · intro hgen j hj
     rw [mem_range] at hj
-    rw [ne_eq, qInt_eq_zero_iff hq]
+    rw [ne_eq, qInt_eq_zero_iff hq']
     rcases Nat.eq_zero_or_pos j with hj0 | hjpos
     · subst hj0; simpa using hq
     · exact hgen (j + 1) (by omega) (by omega)
 
-end Field
+end Ring
 
 section Real
 

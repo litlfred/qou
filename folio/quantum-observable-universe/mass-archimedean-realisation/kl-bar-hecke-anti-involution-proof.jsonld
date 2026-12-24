@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-kl-bar-hecke-anti-involution",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kl-bar-hecke-anti-involution",
+  "kind": "proof",
+  "title": "Proof of the bar anti-involution and its Markov trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kl-bar-hecke-anti-involution",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional"
+  ],
+  "cites": [
+    "references/kazhdan-lusztig1979",
+    "references/kassel1995"
+  ],
+  "leanRef": "qou:QOU.MassTheory.KLBarMarkovRingFirst.kl_bar_hecke_anti_involution",
+  "text": "kl-bar-hecke-anti-involution-proof.md",
+  "provenance": "authored"
+}

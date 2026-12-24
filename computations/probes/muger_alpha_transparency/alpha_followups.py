@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import itertools
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 from pathlib import Path
 
 import mpmath as mp
@@ -70,7 +71,7 @@ def main():
                             "d_aa": mp.nstr(d, 10), "d_aa_over_lnq2": mp.nstr(d / mp.log(q) ** 2, 10)}
         print(f"  {name}: ln q={mp.nstr(mp.log(q), 6)} p0={mp.nstr(p[0], 6)} d_aa={mp.nstr(d, 6)} "
               f"d/ln^2q={mp.nstr(d / mp.log(q) ** 2, 6)}", flush=True)
-    (HERE / "alpha_followups.out.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / "alpha_followups.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

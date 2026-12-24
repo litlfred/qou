@@ -1,0 +1,8 @@
+Markov / Kauffman qdims (-[4], -[2])     C = -1   q->1: -1
+unsigned qdims ([4],[2])                 C = -1   q->1: -1
+super: flip spin-1/2 ([4],-[2])          C = (q**2 + 1)**2/((q - 1)**2*(q + 1)**2)   q->1: oo
+super: flip spin-3/2 (-[4],[2])          C = (q**2 + 1)**2/((q - 1)**2*(q + 1)**2)   q->1: oo
+plain dims (1,1)                         C = -(q**2 + 1)**2/(3*q**2)   q->1: -4/3
+super plain (1,-1)                       C = -(q**2 + 1)**2/q**2   q->1: -4
+spin-1/2 block only (0,1)                C = -(q**2 + 1)**2/(2*q**2)   q->1: -2
+per-cup readout t(first V)/t(e) = -d = (q**2 + 1)/q  q->1: 2

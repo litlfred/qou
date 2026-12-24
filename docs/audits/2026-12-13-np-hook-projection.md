@@ -153,3 +153,16 @@ Only the D2 ³H / ³He pair is informative (wired error below 1.49 %). The pair'
 | control | 5 | 1, 6.504, 11.145, 7.217, 1.862, 0.157 | +4.042 % |
 
 **Hits: 0 of 2 readings.** Both land as preregistered: H1 below, H2 just above. H2 is the closest reading of all six parts (+0.20 %, from `w₁ = [5]/[2] = 2.596` against the 2.40 needed). It still fails the 0.1 % rule, and its two premises are underived: that a jet-tower level is Habiro's cyclotomic level, and that the nucleon reads as the top colour `n = 3` rather than its own block's spin 1/2 (H1, which is worse). It is not adopted. The `n = 2` control lands next to the one-flip count of part 4 (`[4]/[3] ≈ 1.35`), which is the same number.
+
+## Part 7: which Habiro colour the n–p cell sits in (owner 17:37Z *"go"*)
+
+Question: is there a derivation that selects Habiro's colour n = 3 (the closest reading in Part 6, +0.203 %)?
+
+**Answer: no. The block the cell already lives in forces n = 1, and n = 3 is a different block.**
+
+1. Habiro's `V_n` is the (n+1)-dimensional irreducible of `U_h(sl₂)` (Habiro 2008, §5.1: *"exactly one irreducible finite-dimensional representation V_n of rank n + 1"*). So n = 1 is spin 1/2 and n = 3 is spin 3/2.
+2. Quantum Schur–Weyl duality on three strands: `V₁^{⊗3} = V₃ ⊕ V₁ ⊕ V₁`, with the `H₃(q)` blocks matched as `(3) ↔ V₃` and `(2,1) ↔ V₁` (multiplicity 2 = dim of the `(2,1)` Specht module). The `(1³)` block does not occur for `sl₂`.
+3. The wired n–p cell is the trace on the `(2,1)` hook block (Part 1, the hook idempotent of PR 14113). Under step 2 that block is `V₁`, so the Habiro colour is **n = 1** (H1 of Part 6), which scores −1.825 %, worse than the wired −1.333 %.
+4. n = 3 is the top colour: the 3-strand cable projected by the Jones–Wenzl symmetriser, i.e. the `(3)` block. That is the totally symmetric, spin-3/2 state, not the hook. Using it for the n–p cell would move the cell to a block it is not in. Choosing it because it lands nearest the target is selection against the target and is not adopted.
+
+So the Habiro route is a scope-(a) negative: the derived colour (n = 1) does not close the gap, and the near hit (n = 3) is not derivable for this cell. No new number was computed here; the n = 1 and n = 3 values are those of Part 6.

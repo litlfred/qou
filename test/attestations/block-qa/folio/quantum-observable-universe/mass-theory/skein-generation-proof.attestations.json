@@ -1,0 +1,608 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/skein-generation-proof",
+    "path": "folio/quantum-observable-universe/mass-theory/skein-generation-proof"
+  },
+  "criteria": {
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "1a3b0fa8df65",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "1a3b0fa8df65",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "detangler-no-forward-ref": [
+      {
+        "field_hash": {
+          "md": "a871142a0bfd",
+          "ts": "2006e258516e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:40.000Z",
+        "reviewed_sha": "9936598efecdb9002663fd4f9800ca18bd5fa8b8",
+        "evidence": "Forward reference removed: the proof .ts uses[] no longer lists lem:skein-mass-from-linking (manifest position after this block), which the current proof never invokes; uses[] is now only prop:skein-generation."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-22",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-22T02:56:57.468Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.466Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "No false claims identified in 'Proof of Skein generation': mathematical reasoning is consistent in prose.",
+        "severity": "minor",
+        "evidence": "skein-generation-proof.ts:1"
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.472Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The block 'Proof of Skein generation' presents substantial mathematical content: 'Generators. A knot type $K$ is fundamental if its hyperbolic'.",
+        "severity": "minor"
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.478Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Proof of Skein generation'.",
+        "severity": "minor",
+        "evidence": "skein-generation-proof.ts:1"
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.484Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The remarks and narrative scope in 'Proof of Skein generation' are appropriately qualified.",
+        "severity": "minor"
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.490Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Proof of Skein generation'.",
+        "severity": "minor",
+        "evidence": "skein-generation-proof.ts:1"
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.496Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The prose arguments in 'Proof of Skein generation' proceed logically through the stated steps.",
+        "severity": "minor",
+        "evidence": "skein-generation-proof.ts:1"
+      },
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:36.019Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "skein-generation-proof.md:1-3 'Vol(K)=0 ... these are precisely the torus knots (and the unknot)'; counterexample 3₁#3₁; prf:8-10 generation asserted",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: other"
+      },
+      {
+        "field_hash": {
+          "md": "53c2d08800ed",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-16T07:13:24.458Z",
+        "reviewed_sha": "5f209b510c5b50294fd755d263c17c75d49be3ed",
+        "severity": "major",
+        "evidence": "The proof itself shows the stated relation collapses Sk_q(S^3) so Hopf = unknot, then says the mass-from-linking step does not follow. The conclusion is therefore not supported. The relation q L+ - q^{-1} L- also differs from the repo convention L+ - L- = (q-q^{-1}) L0."
+      },
+      {
+        "field_hash": {
+          "md": "6bcdfae5717e",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-16T07:35:08.226Z",
+        "reviewed_sha": "417ce2d4a8ef9a52d17ab6c3bc8da22feaefdf71",
+        "evidence": "Re-review after #8117. Spanning by crossing changes to a descending diagram, then the kink relation reduces unlinks to [U] with factor (a-a^{-1})/(q-q^{-1}); freeness from existence of HOMFLYPT (Lickorish 1997). Each step follows."
+      },
+      {
+        "field_hash": {
+          "md": "a871142a0bfd",
+          "ts": "2006e258516e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:39.000Z",
+        "reviewed_sha": "9936598efecdb9002663fd4f9800ca18bd5fa8b8",
+        "evidence": "Both earlier findings concern a retired version (volume-zero = torus knots; collapse of the q L+ - q^{-1} L- relation). The statement is now the classical theorem Sk(S^3) = R[U] over R = Q(a,q) with the HOMFLYPT relation, and the proof is the standard argument: crossing changes reduce to a descending diagram (an unlink) at the cost of terms with fewer crossings, the kink relation reduces unlinks to [U], and the HOMFLYPT functional (lickorish1997) with P_U = 1 shows [U] is not torsion. A key-idea opening was added. Each step follows."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.502Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "No Lean sibling required; narrative matches the expected configuration.",
+        "severity": "minor"
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.508Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "No citations are present in 'Proof of Skein generation', hence no citation misuse is possible.",
+        "severity": "minor",
+        "evidence": "skein-generation-proof.ts:1"
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.514Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "Key terms and symbols in 'Proof of Skein generation' are mathematically defined and unambiguous.",
+        "severity": "minor",
+        "evidence": "skein-generation-proof.ts:1"
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.520Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The algebraic and logical relations in 'Proof of Skein generation' are independent of empirical tuning parameters.",
+        "severity": "minor",
+        "evidence": "skein-generation-proof.ts:1"
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.526Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The physical concepts described in 'Proof of Skein generation' are consistent with quantum observable mechanics.",
+        "severity": "minor",
+        "evidence": "skein-generation-proof.ts:1"
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.533Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The derivation steps and formal definitions in 'Proof of Skein generation' are reproducible.",
+        "severity": "minor"
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "3f5a71174668",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:43.539Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "Referee verdict: clean.",
+        "severity": "minor",
+        "verdict": "clean",
+        "referee_argument": "No significant objections; the mathematical claims in 'Proof of Skein generation' are consistent."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:04.332Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "evidence": "No assert-by-denying constructions."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:04.374Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "evidence": "Generators, generation, mass — a linear three-part proof."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:04.417Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "evidence": "Zero em-dashes."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:04.460Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "evidence": "The fermion dictionary lists four entries, not a padded three."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:04.504Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "evidence": "Closes on the torus-knot specialisation and a QED box."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:04.548Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "evidence": "No narrated emphasis."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:04.590Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "evidence": "The Generation paragraph restates the proposition's second clause before proving it, which is standard proof bookkeeping."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:04.633Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "evidence": "No personal register."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:04.676Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "severity": "minor",
+        "evidence": "'By the geometrization of knot complements, these are PRECISELY the torus knots (and the unknot).' The exactness claim is false.",
+        "notes": "Thurston's trichotomy is torus / SATELLITE / hyperbolic, and the vanishing-simplicial-volume class is the graph-manifold class: torus knots, the unknot, AND their connected sums and iterated cables. The granny knot 3_1 # 3_1 has zero volume and is not a torus knot (torus knots are prime); nor are cables of torus knots. PROPOSED: 'these are the knots whose complements are graph manifolds — the torus knots, the unknot, and their connected sums and iterated cables'. SECOND ITEM: the fermion dictionary 'the unknot (neutrino), trefoil 3_1 (electron), cinquefoil 5_1 (tau), and the torus(p,2) family' SKIPS THE MUON, the framework's own CAL-2 proxy. That may be deliberate, since the muon is tied to the hyperbolic figure-eight 4_1 (Vol = 2.0299, not zero) and so is not a zero-volume fundamental — but then the list should say so rather than leave a gap between the electron and the tau. THIRD ITEM: the closing paragraph duplicates verbatim the corollary already given in skein-mass-from-linking-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "a871142a0bfd",
+          "ts": "2006e258516e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:40.000Z",
+        "reviewed_sha": "9936598efecdb9002663fd4f9800ca18bd5fa8b8",
+        "evidence": "The flagged sentence ('these are PRECISELY the torus knots') belongs to a retired version and no longer appears; the current proof makes no exactness or superlative claim beyond the theorem's 'free of rank one', which it proves."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "0617869bd8db",
+          "ts": "8ee216cf12e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:04.720Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "evidence": "Short paragraphs with displayed formulas.",
+        "notes": "SS7a VIOLATION, not fixable inline because it is math: the block writes the Skein relation as 'q L_+ - q^{-1} L_- = (q - q^{-1}) L_0'. AGENTS.md 7a fixes the repo convention as L_+ - L_- = (q - q^{-1}) L_0, derived there from the Hecke relation sigma^2 = (q - q^{-1}) sigma + 1 by multiplying through by sigma^{-1} to get sigma - sigma^{-1} = q - q^{-1}, then sending sigma to L_+, sigma^{-1} to L_-, and 1 to L_0. The block's extra q and q^{-1} prefactors are the HOMFLY normalisation (a L_+ - a^{-1} L_- = z L_0), a different relation. reidemeister-mass-invariance.md in this same batch writes the CORRECT form, so the two blocks disagree. PROPOSED: L_+ - L_- = (q - q^{-1}) L_0."
+      }
+    ]
+  }
+}

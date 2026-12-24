@@ -12,7 +12,7 @@ Archimedean step: T3 kernel_nonneg
 set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 /-- Reproducing kernel of the spin-`n/2` coherent states for the normalised

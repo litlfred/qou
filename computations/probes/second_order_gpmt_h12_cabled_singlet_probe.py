@@ -75,7 +75,6 @@ from witness_base import WitnessBuilder  # noqa: E402
 WORK_DPS = 95
 OUT_DPS = 85
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 
 def fmt85(val: mp.mpf) -> str:
@@ -469,7 +468,6 @@ def main() -> int:
     """Run all symbolic and 85-dps proton-pinned checks and write the computation witness."""
     t0 = time.time()
     set_compute_dps(WORK_DPS)
-    mp.mp.dps = WORK_DPS
 
     q0 = q_at(WORK_DPS)
     mp_over_me_canon = M_P_MEV_VALIDATION / M_E_MEV

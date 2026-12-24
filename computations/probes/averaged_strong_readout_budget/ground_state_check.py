@@ -170,6 +170,9 @@ def main():
         "G2_rows": g2_rows,
         "wall_seconds": int(time.time() - t0),
     }
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+    out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+                 "q0AnchorReason": "evaluates at mtc.q_at, the proton default"})
     (HERE / "ground-state-check.witness.json").write_text(json.dumps(out, indent=1) + "\n")
     print(f"G2 done: {n_improvable}/{len(nuclides)} improvable, max gain {mp.nstr(worst, 6)} MeV", flush=True)
 

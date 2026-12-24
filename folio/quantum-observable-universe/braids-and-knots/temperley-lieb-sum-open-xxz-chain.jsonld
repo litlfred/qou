@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-temperley-lieb-sum-open-xxz-chain",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:temperley-lieb-sum-open-xxz-chain",
+  "kind": "proposition",
+  "title": "The sum of the Temperley--Lieb generators is the open $\\mathrm{XXZ}$ chain",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-aether-massive-regime",
+    "papers/quantum-observable-universe/blocks/prop-jimbo-braiding-commutes-with-coproducts"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-temperley-lieb-sum-open-xxz-chain"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "spin-chain",
+    "two-row-markov-trace",
+    "one-dimensional",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Braiding.XXZChain.neg_two_sum_tlGen",
+  "text": "temperley-lieb-sum-open-xxz-chain.md",
+  "provenance": "authored"
+}

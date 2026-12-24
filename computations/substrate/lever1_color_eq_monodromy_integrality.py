@@ -24,7 +24,6 @@ an elliptic family preserves H^1(E,Z), so its trace is an integer). This does NO
 the color E_q as the rank-2 W (the curve is confirmed); it identifies WHICH object B is
 (abelianised connection holonomy, real trace) vs is NOT (integral topological monodromy).
 """
-import json
 import os
 import sys
 
@@ -32,6 +31,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "tools", 
 import mpmath as mp
 import sympy as sp
 from qou_substrate import constants as C
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
@@ -46,17 +46,18 @@ r_sym = (20*(qs - 1)**3/(27*qs**sp.Rational(3, 2)) + 5*(qs - 1)**2/(9*qs)
 Delta_sym = -16*(4*p_sym**3 + 27*r_sym**2)
 j_sym = -1728*(4*p_sym)**3 / Delta_sym
 
-q0s = sp.nsimplify(mp.nstr(mp.mpf(C.Q_MP) if hasattr(C, "Q_MP") else mp.mpf(str(C.Q)), 18), rational=False)
-def ev(e, n=12):
-    return float(sp.N(e.subs(qs, q0s), n))
-
-j_q0 = ev(j_sym)
-j_q1 = float(sp.nsimplify(sp.limit(j_sym, qs, 1)))
+# ---- tau_binding + integer-trace test ----
+q = mp.mpf(C.Q_MP) if hasattr(C, "Q_MP") else mp.mpf(str(C.Q))
+ss_mp = mp.sqrt(q)
+p_mp = 2*(q**2 - q + 1)/(3*q) + (q - 1)/(3*ss_mp)
+r_mp = (20*(q - 1)**3/(27*ss_mp**3) + 5*(q - 1)**2/(9*q)
+        + 5*(ss_mp - 1/ss_mp)/9 + mp.mpf(20)/27)
+Delta_mp = -16*(4*p_mp**3 + 27*r_mp**2)
+j_q0 = -1728*(4*p_mp)**3 / Delta_mp
+j_q1 = int(sp.nsimplify(sp.limit(j_sym, qs, 1)))
 p_q1 = sp.nsimplify(sp.limit(p_sym, qs, 1))
 r_q1 = sp.nsimplify(sp.limit(r_sym, qs, 1))
 
-# ---- tau_binding + integer-trace test ----
-q = mp.mpf(C.Q_MP) if hasattr(C, "Q_MP") else mp.mpf(str(C.Q))
 eta = mp.log(q)
 tau_binding = 3*(3*q**4 + 8*q**2 + 3)/(4*q*(q + 1)**2)
 tau_torus = 2*mp.cosh(2*eta)
@@ -65,10 +66,23 @@ theta_b = mp.acosh(tau_binding/2)
 def is_int(x, tol=mp.mpf("1e-9")):
     return abs(x - mp.nint(x)) < tol
 
+import json as _json
+from decimal import Decimal as _Decimal, ROUND_HALF_EVEN as _ROUND_HALF_EVEN
+from pathlib import Path as _Path
+
+_descartes_w = _json.loads(
+    (_Path(__file__).resolve().parent / "lever1-descartes-eq-qfamily-geometry.witness.json").read_text(encoding="utf-8")
+)
+_j_descartes_raw = str(
+    next(a["computed"] for a in _descartes_w["assertions"] if a["name"] == "j_at_q0_eq_129_86")
+)
+_j_descartes_recorded = str(_Decimal(_j_descartes_raw).quantize(_Decimal("0.1"), rounding=_ROUND_HALF_EVEN))
+_j_descartes_mp = mp.mpf(_j_descartes_recorded)
+
 results = {
-    "j_color_at_q0": j_q0,
-    "j_descartes_recorded": 129.9,
-    "j_match": abs(j_q0 - 129.9) < 0.1,
+    "j_color_at_q0": mp.nstr(j_q0, 50),
+    "j_descartes_recorded": _j_descartes_recorded,
+    "j_match": bool(abs(j_q0 - _j_descartes_mp) < mp.mpf("0.1")),
     "j_classical_limit_q1": j_q1,
     "p_q1": str(p_q1), "r_q1": str(r_q1),
     "tau_binding": mp.nstr(tau_binding, 16),
@@ -80,8 +94,8 @@ results = {
 }
 
 assertions = {
-    "color_eq_is_descartes_curve_j_match": bool(abs(j_q0 - 129.9) < 0.1),
-    "classical_limit_j_128": bool(abs(j_q1 - 128) < 1e-6),
+    "color_eq_is_descartes_curve_j_match": bool(abs(j_q0 - _j_descartes_mp) < mp.mpf("0.1")),
+    "classical_limit_j_128": bool(j_q1 == 128),
     "classical_limit_p_2_3": bool(p_q1 == sp.Rational(2, 3)),
     "classical_limit_r_20_27": bool(r_q1 == sp.Rational(20, 27)),
     "tau_binding_NOT_integer": bool(not is_int(tau_binding)),
@@ -129,8 +143,7 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "lever1-color-eq-monodromy-integrality.witness.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2)
+atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
 for k, v in results.items():
     print(f"  {k:32s} = {v}")

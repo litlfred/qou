@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps" },
   tags: ["coulomb", "nuclear-radius", "mirror-nuclei"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"The value $c = q_0^2$ was ruled by the owner on 2026-12-04 (with $Z(Z-1)$ and unsigned holonomy)\"" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `CellFibreSteps` and theorems `c_eq_sq`, `c_add_inv`, `c_sub_inv` in [`CoulombCellFibreSteps.lean`](../lean/QOU/Nuclear/CoulombCellFibreSteps.lean)." },
     {
       kind: "status",

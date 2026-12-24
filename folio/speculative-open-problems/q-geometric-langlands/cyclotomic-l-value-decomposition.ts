@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Cyclotomic depth-$n$ generators decompose into Dirichlet $L$-values: $\\beta(3) = \\pi^3/32$ as a corollary",
   lean: {
-    ref: "qou:QOU.BraidKnot.CyclotomicLValueDecomposition.beta_3_from_jonquiere",
+    ref: "qou:QOU.BraidKnot.CyclotomicLValueDecomposition.charPolylog_eq_zeta_add_gauss",
     validation: "not_checked",
   },
   computation: {
@@ -16,6 +16,8 @@ export default proposition({
     status: "verified",
   },
   cites: ["bloch2000", "zagier1986"],
+  proofs: ["prf:cyclotomic-l-value-decomposition"],
+  tracking: ["qou-u7cl"],
   tags: [
     "dirichlet-l-value",
     "catalan-beta",
@@ -36,6 +38,11 @@ export default proposition({
     "quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-19",
+      body: "Proof: `prf:cyclotomic-l-value-decomposition`. Lean: `lean.ref` is `charPolylog_eq_zeta_add_gauss`, the inversion $(K-1)\\,\\mathrm{Li}_n(\\zeta_K^b) = (K^{1-n}-1)\\zeta(n) + \\sum_{\\chi \\neq 1} \\chi(b^{-1}) G(\\chi) L(\\chi^{-1}, n)$ for primitive $\\psi$, $n \\ge 2$, $b$ a unit. The same file proves the forward identity `sum_char_mul_charPolylog`, the parity split and both Clausen forms, and the finite Gauss-sum core `twisted_char_sum_eq_inv_mul_gaussSum`. The $\\beta(3) = \\pi^3/32$ corollary is the instance `lValueDecomposition_real` (from `DirichletL.beta3IsLChi4_3_holds`). The parity-restricted (Clausen) form of the inversion is `charPolylog_add_neg_eq_even` and `charPolylog_sub_neg_eq_odd`, with `charPolylog_add_neg_eq_re` identifying their left sides as $2\\,\\mathrm{Re}$ and $2i\\,\\mathrm{Im}$ of $\\mathrm{Li}_n(\\zeta_K^b)$.",
+    },
     {
       kind: "note",
       date: "2026-08-07",

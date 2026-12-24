@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L221",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L221",
+      "ref": "docs/coordination/owner-rulings.md#L415",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L415",
       "quote": "Relax ruling on p-n....explore.possobilities. need to derive things, not assert"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 221"
+      "note": "from owner-rulings.md line 415"
     }
   ],
   "summary": "The p–n colour-weighting ruling is relaxed to a working conjecture; explore and derive",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L221",
+  "targetLabel": "docs/coordination/owner-rulings.md#L415",
   "tags": {
     "roles": [
       "adjudicator",

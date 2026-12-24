@@ -10,10 +10,10 @@ $$
 
 The coefficients $(a_i, b_i)$ satisfy a recurrence, defining a $2 \times 2$ transfer matrix $T_j$ at each crossing.
 
-## Generator volume profile
+**Generator volume profile**
 
 The Markov-traced volume at generator $\sigma_i$ is $\hat{V}_i = z \cdot a_i + b_i$. For a word in ordered form the canonical trace is the product $\prod_i \hat{V}_i$.
 
-## Step count
+**Step count**
 
 The transfer matrix product at $\sigma_i$ is $M_i = \prod_{j=i+1}^{A-1} T_j$, one step per crossing. The total step count across all generators matches the number of nucleon pairs, $\binom{A}{2}$.

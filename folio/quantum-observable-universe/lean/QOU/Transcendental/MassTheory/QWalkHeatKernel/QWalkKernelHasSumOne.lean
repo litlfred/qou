@@ -17,7 +17,7 @@ namespace QOU.Transcendental.MassTheory.QWalkHeatKernel
 theorem qWalkKernel_hasSum_one (q t : ℝ) (hq : q ≠ 0) :
     HasSum (fun n : ℤ => qWalkKernel q t n) 1 := by
   have h := qWalkKernel_hasSum_genFun q t 1 hq one_ne_zero
-  simp only [one_zpow, mul_one, inv_one, qTwo, sub_self, mul_zero, Real.exp_zero] at h
+  simp only [one_zpow, mul_one, inv_one, qTwo, Ring.inverse_eq_inv', sub_self, mul_zero, Real.exp_zero] at h
   exact h
 
 end QOU.Transcendental.MassTheory.QWalkHeatKernel

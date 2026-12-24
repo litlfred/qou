@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L679",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L679",
+      "ref": "docs/coordination/owner-rulings.md#L876",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L876",
       "quote": "Keep + flag (Rec.) … need derivation"
     }
   ],
@@ -80,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 679"
+      "note": "from owner-rulings.md line 876"
     }
   ],
   "summary": "β-stability line: keep the ruled full twist as the scored line, flagged \"ruled, not derived\"; a derivation is required",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L679",
+  "targetLabel": "docs/coordination/owner-rulings.md#L876",
   "tags": {
     "roles": [
       "adjudicator",

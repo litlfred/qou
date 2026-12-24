@@ -8,7 +8,8 @@ import FothLeitner2003.Iwasawa
 Each statement here is used in [fothleitner2003, §2, §7] and is proved in the cited
 source, not in the paper. Each carries `sorry` with its `-- Ref:` (Bruhat existence and uniqueness, and Iwasawa, are now proved). The only other
 `sorry`s in the `FothLeitner2003` library are the errata's statements as printed
-(`lemma_3_6_as_printed`, `comm_S_E_as_printed`, `comm_S_H_as_printed`, `g_as_printed`),
+(`lemma_3_6_as_printed`, `comm_S_E_as_printed`, `comm_S_H_as_printed`, `g_as_printed`,
+`theorem_5_7_as_printed`, `lemma_5_5_as_printed`, `prop_5_1_as_printed`),
 each kept beside its proved correction (process `paper-erratum-formalisation`).
 
 | declaration | source |
@@ -28,22 +29,24 @@ namespace FothLeitner2003
 open Matrix Quaternion
 
 variable {n : Type*} [DecidableEq n] [Fintype n] [LinearOrder n]
-variable {K : Type*} [DivisionRing K]
+variable {K : Type*}
 
 /-- **Strict Bruhat normal form, existence** [fothleitner2003, §2]: every invertible
 matrix over a division ring is `U D P_w V` with `U ∈ 𝒰`, `D ∈ 𝒟`, `V ∈ 𝒱_w`.
+A division ring is needed (`isUnit_of_bruhat_exists`).
 Proved (not merely cited) in `FothLeitner2003.Bruhat` by row elimination from the bottom row
 [draxl1983]. -/
-theorem bruhat_normal_form_exists (G : Matrix n n K) (hG : IsUnit G) :
+theorem bruhat_normal_form_exists [DivisionRing K] (G : Matrix n n K) (hG : IsUnit G) :
     ∃ (U D : Matrix n n K) (w : Equiv.Perm n) (V : Matrix n n K),
       U ∈ (UU : Set (Matrix n n K)) ∧ D ∈ (DD : Set (Matrix n n K)) ∧
       V ∈ (VV w : Set (Matrix n n K)) ∧ G = U * D * paperPerm w * V :=
   bruhat_exists G hG
 
 /-- **Strict Bruhat normal form, uniqueness** [fothleitner2003, §2]: "all the matrices are
-uniquely determined". Proved in `FothLeitner2003.Bruhat` (downward induction on the rows,
-comparing leading columns). -/
-theorem bruhat_normal_form_unique {U D V U' D' V' : Matrix n n K} {w w' : Equiv.Perm n}
+uniquely determined", here over every nontrivial ring. Proved in `FothLeitner2003.Bruhat`
+(downward induction on the rows, comparing leading columns). -/
+theorem bruhat_normal_form_unique [Ring K] [Nontrivial K] {U D V U' D' V' : Matrix n n K}
+    {w w' : Equiv.Perm n}
     (hU : U ∈ (UU : Set (Matrix n n K))) (hD : D ∈ (DD : Set (Matrix n n K)))
     (hV : V ∈ (VV w : Set (Matrix n n K)))
     (hU' : U' ∈ (UU : Set (Matrix n n K))) (hD' : D' ∈ (DD : Set (Matrix n n K)))

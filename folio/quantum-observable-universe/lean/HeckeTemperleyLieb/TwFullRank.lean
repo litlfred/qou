@@ -48,10 +48,10 @@ namespace QOU.Hecke
 
 universe u
 
-variable {K : Type u} [Field K] (q : K) (n : ℕ)
+variable {K : Type u} [CommRing K] [Nontrivial K] (q : K) (n : ℕ)
 
 /-- **The Iwahori rank axiom holds for `IwahoriHecke K q n`, at every rank
-    (sorry-free).**  Freeness is automatic over a field; the dimension is
+    (sorry-free).**  Over any nontrivial commutative ring; the rank is
     `QOU.Hecke.TwBasis.finrank_eq_factorial`, which comes from the `T_w` basis
     and is the first statement of the Iwahori basis theorem in this corpus. -/
 instance isHeckeOfFullRank_iwahoriHecke :

@@ -38,15 +38,17 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+set_compute_dps(85)
+
 from q_parameter import Q_MP  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
-from codata_constants import (
+from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
 )
-
-set_compute_dps()
 
 
 def _ser(o):
@@ -103,7 +105,13 @@ VHAT: dict[str, list[str]] = {
     ],
 }
 Z_N = {"deuteron": (1, 1), "tritium": (1, 2), "helium3": (2, 1)}
-B_AME = {"deuteron": AME_B_DEUTERON_MEV_VALIDATION, "tritium": AME_B_TRITIUM_MEV_VALIDATION, "helium3": AME_B_HE3_MEV_VALIDATION}
+AME_SIG = {"deuteron": 8, "tritium": 8, "helium3": 9}
+B_AME_STR = {
+    "deuteron": fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8),
+    "tritium": fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8),
+    "helium3": fmt_datum(AME_B_HE3_MEV_VALIDATION, 9),
+}
+B_AME = {k: mp.mpf(v) for k, v in B_AME_STR.items()}
 NEAR_POLE = mp.mpf("0.9")  # |V̂| above this = proton/near-pole generator
 
 
@@ -140,13 +148,13 @@ def main() -> None:
         n_near = sum(1 for z in z_list if z > NEAR_POLE)
         Z, N = Z_N[atom]
         print(f"{atom:>9} {f'{Z},{N}':>5} {n_near:>11} "
-              f"{mp.nstr(tower, 8):>14} {B_AME[atom]:>12.4f}")
+              f"{mp.nstr(tower, 8):>14} {float(B_AME[atom]):>12.4f}")
         out_atoms[atom] = {
             "Z": Z, "N": N,
             "n_near_pole_gens": n_near,
             "tower_neg_li2q": mp.nstr(tower, 16),
             "per_gen_terms": [mp.nstr(t, 10) for t in terms],
-            "B_AME_MeV": B_AME[atom],
+            "B_AME_MeV": B_AME_STR[atom],
         }
 
     t_T = mp.mpf(out_atoms["tritium"]["tower_neg_li2q"])
@@ -158,8 +166,8 @@ def main() -> None:
         "tower_He3_gt_T": bool(t_He > t_T),
         "tower_He3_minus_T": mp.nstr(t_He - t_T, 10),
         # but ³He is LESS bound than T (mirror pair, AME)
-        "B_He3_lt_T_AME": B_AME["helium3"] < B_AME["tritium"],
-        "B_T_minus_He3_AME_MeV": round(B_AME["tritium"] - B_AME["helium3"], 6),
+        "B_He3_lt_T_AME": bool(B_AME["helium3"] < B_AME["tritium"]),
+        "B_T_minus_He3_AME_MeV": mp.nstr(B_AME["tritium"] - B_AME["helium3"], 6),
         # ³He carries the proton near-pole PAIR doubled vs T
         "near_pole_He3": out_atoms["helium3"]["n_near_pole_gens"],
         "near_pole_T": out_atoms["tritium"]["n_near_pole_gens"],
@@ -247,7 +255,7 @@ def main() -> None:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(_ser(witness), indent=2) + "\n")
+    atomic_write_json(out, _ser(witness), indent=2)
     print(f"\nwrote {out}")
 
 

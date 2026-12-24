@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Auto-render the canonical periodic-table atlas summary inside
-`recursive-atom-knot-atlas-registry.md` from `canonical-mass-table-extended.witness.json`
+`recursive-atom-atlas-registry.md` from `canonical-mass-table-extended.witness.json`
 and the 85-dps 3D tetrahedral α-simplex + 4x4 Hankel `Z_{3A}^{(4)}(q_0)` + two-term QED
 nucleon baseline (`qou-yd54`).
 
@@ -57,7 +57,7 @@ ATLAS_MD = (
     / "folio"
     / "quantum-observable-universe"
     / "appendix-knot-periodic-table"
-    / "recursive-atom-knot-atlas-registry.md"
+    / "recursive-atom-atlas-registry.md"
 )
 WITNESS = _pb.witness_path("canonical-mass-table-extended.witness.json", HERE)
 

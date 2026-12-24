@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tierz2026",
+  "library": {
+    "docId": "arxiv-2604.05244v1",
+    "dir": "library/arxiv-2604.05244v1",
+    "pdf": "library/arxiv-2604.05244v1/2604.05244v1.pdf",
+    "stage": "candidates",
+    "pages": 31,
+    "sections": 29,
+    "arxiv": "2604.05244v1"
+  },
+  "type": "article",
+  "title": "Edge universality in Floquet sideband spectra",
+  "author": [
+    {
+      "family": "Tierz",
+      "given": "Miguel"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2604.05244",
+  "URL": "https://arxiv.org/abs/2604.05244",
+  "note": "PDF library/arxiv-2604.05244v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

@@ -118,7 +118,6 @@ noncomputable def cyclesEquiv (π : Perm D) :
 
 theorem card_cycles (π : Perm D) :
     numCycles π = Fintype.card (Function.fixedPoints π) + π.cycleType.card := by
-  classical
   unfold numCycles
   rw [Fintype.card_congr (cyclesEquiv π), Fintype.card_sum]
   congr 1

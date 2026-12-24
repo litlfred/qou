@@ -22,6 +22,7 @@
     "transfer-matrix",
     "kron-reduction"
   ],
+  "leanVerified": true,
   "text": "two-port-transfer-channel-calculus-proof.md",
   "provenance": "authored"
 }

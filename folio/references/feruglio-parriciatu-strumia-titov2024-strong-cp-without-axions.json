@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "feruglio-parriciatu-strumia-titov2024-strong-cp-without-axions",
+  "type": "article",
+  "title": "Solving the strong CP problem without axions",
+  "author": [
+    {
+      "family": "Feruglio",
+      "given": "Ferruccio"
+    },
+    {
+      "family": "Parriciatu",
+      "given": "Matteo"
+    },
+    {
+      "family": "Strumia",
+      "given": "Alessandro"
+    },
+    {
+      "family": "Titov",
+      "given": "Arsenii"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "number": "arXiv:2406.01689",
+  "URL": "https://arxiv.org/abs/2406.01689",
+  "note": "ACCESS: arXiv open page; arXiv licence non-exclusive distribution 1.0 (not an open licence), read from the arXiv abstract page 2026-12-18. Full text not read; not placed in library/ or redistributed (light ingest, owner 2026-12-04). Verified 2026-12-18 from https://arxiv.org/abs/2406.01689 (curl) and the arXiv API: title, authors, year, arXiv number; no journal reference or DOI shown there. UNVERIFIED: journal venue, volume, pages and DOI. Depth: abstract only (v2). Verdict: general conditions for solving strong CP by spontaneous CP violation: quark-mass entries are polynomials in the CP-breaking order parameters, built so that det M is a real constant (the determinant has total weight zero under modular or local U(1) flavour symmetry); few textures allowed. Closest prior art to the QOU quark-word-mass-determinant block (weight-zero determinant, w+ w- = 1). Not used by QOU; nothing wired."
+}

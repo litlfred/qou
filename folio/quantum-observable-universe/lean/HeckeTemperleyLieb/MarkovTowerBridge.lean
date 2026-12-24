@@ -62,7 +62,7 @@ namespace QOU.Machinery.MarkovTowerBridge
 
 open QOU.Machinery.HeckeTower QOU.Machinery.HeckeBraidedCategory
 
-variable {R : Type*} [Field R] {q : R}
+variable {R : Type*} [CommRing R] {q : Rˣ}
 variable {Hn Hn1 : Type*} [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
 variable {σn : ℕ → Hn} {σn1 : ℕ → Hn1}
 variable {rankHi : ℕ} [HeckeBraidedPresentationOfRank q rankHi Hn1 σn1]

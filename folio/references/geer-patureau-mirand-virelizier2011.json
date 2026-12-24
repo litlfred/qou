@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "geer-patureau-mirand-virelizier2011",
+  "type": "article",
+  "title": "Traces on ideals in pivotal categories",
+  "author": [
+    {
+      "family": "Geer",
+      "given": "Nathan"
+    },
+    {
+      "family": "Patureau-Mirand",
+      "given": "Bertrand"
+    },
+    {
+      "family": "Virelizier",
+      "given": "Alexis"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "number": "arXiv:1103.1660",
+  "URL": "https://arxiv.org/abs/1103.1660",
+  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. Traces on ideals, dim = tr(id): frame for plain trace versus quantum dimension normalisations (electron count [2]² vs 4)."
+}

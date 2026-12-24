@@ -164,7 +164,6 @@ theorem clearedTraceSum_eq_twoRow {R : Type*} [CommRing R]
     (Q : Rˣ) (s : Finset YoungDiagram) (χ : YoungDiagram → R) :
     (∑ μ ∈ s, clearedSchurNum 2 Q μ * χ μ)
       = ∑ μ ∈ s.filter (fun μ => μ.colLen 0 ≤ 2), clearedSchurNum 2 Q μ * χ μ := by
-  classical
   rw [← Finset.sum_filter_add_sum_filter_not s (fun μ => μ.colLen 0 ≤ 2)]
   suffices hzero :
       (∑ μ ∈ s.filter (fun μ => ¬ μ.colLen 0 ≤ 2), clearedSchurNum 2 Q μ * χ μ) = 0 by

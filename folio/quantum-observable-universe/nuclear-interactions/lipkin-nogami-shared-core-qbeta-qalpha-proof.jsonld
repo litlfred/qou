@@ -12,6 +12,7 @@
   ],
   "label": "prf:lipkin-nogami-shared-core-qbeta-qalpha",
   "kind": "proof",
+  "leanVerified": true,
   "text": "lipkin-nogami-shared-core-qbeta-qalpha-proof.md",
   "provenance": "authored"
 }

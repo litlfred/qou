@@ -26,7 +26,7 @@
     "yekutieli",
     "speed-of-light"
   ],
-  "leanRef": "qou:QOU.Information.PhotonThreadingMassContext",
+  "leanRef": "qou:QOU.Information.PhotonThreadingNormalForm",
   "text": "photon-threading-mass.md",
   "provenance": "authored"
 }

@@ -28,6 +28,11 @@ msgstr "El volumen a partir de la rigidez"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
+msgid "The aether parameter"
+msgstr "El parámetro del éter"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
 msgid "Spin labels"
 msgstr "Etiquetas de espín"
 
@@ -53,8 +58,23 @@ msgstr "Estructuras diferenciales: involución adjunta de fibra"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Aether parameter and deformation"
-msgstr "Parámetro del éter y deformación"
+msgid "Braiding eigenvalues and the aether parameter"
+msgstr "Valores propios del trenzado y el parámetro del éter"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Counting-ring transcription and parameter uniqueness"
+msgstr "Transcripción al anillo de conteo y unicidad del parámetro"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Quantum gauge group, $q$-steps, and the exceptional divisor"
+msgstr "Grupo de gauge cuántico, $q$-pasos y el divisor excepcional"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Braiding, the Jones--Markov trace and the vertex operator"
+msgstr "Trenzado, la traza de Jones--Markov y el operador de vértice"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -98,8 +118,13 @@ msgstr "Ecuaciones variacionales y frentes de onda"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Particle types and observation"
-msgstr "Tipos de partículas y observación"
+msgid "Harmonic particle states and categorical points"
+msgstr "Estados armónicos de partícula y puntos categóricos"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Observation curvature and the observer coend colimit"
+msgstr "Curvatura de observación y el colímite cofinal del observador"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -160,3 +185,36 @@ msgstr "No anulación de $d_q^2$ y el $q$-jacobiador"
 msgctxt "title"
 msgid "Physical elaborations"
 msgstr "Desarrollos físicos"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs"
+msgstr "Задачи: $\\mathrm{SU}(2)$ y la superficie de Bring como QOU"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le flot de Reeb: Complements on the Reeb Flow"
+msgstr "Compléments sur le flot de Reeb: Complementos sobre el flujo de Reeb"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator"
+msgstr "Compléments sur l'opérateur de Dirac: Complementos sobre el operador de Dirac"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur les transformations: Complements on Integral Transforms"
+msgstr "Compléments sur les transformations: Complementos sobre transformadas integrales"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le dilogarithme: Complements on the q-Dilogarithm"
+msgstr "Compléments sur le dilogarithme: Complementos sobre el q-dilogaritmo"
+
+#~ msgctxt "title"
+#~ msgid "Aether parameter and deformation"
+#~ msgstr "Parámetro del éter y deformación"
+
+#~ msgctxt "title"
+#~ msgid "Particle types and observation"
+#~ msgstr "Tipos de partículas y observación"

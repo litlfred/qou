@@ -19,7 +19,7 @@ elsewhere (`OcneanuMarkovTraceEveryZ`); this file is the `n = 3` instance with n
 
 What is NOT claimed: nothing here says which `z` is canonical; the identity holds for all `z`.
 
-References: Jones (1987) `[jones1987]`, Wenzl (1988) `[wenzl1988]` Lemma 3.2.
+References: Jones (1987) `[jones1987]`, Wenzl (1988) `[wenzl1988]` §3 (tr(1) = 1) and Theorem 3.6(a).
 -/
 import HeckeTemperleyLieb.OcneanuWeight
 

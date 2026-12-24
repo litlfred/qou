@@ -1,0 +1,250 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/confinement-phase-boundaries",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/confinement-phase-boundaries"
+  },
+  "criteria": {
+    "uses-editorial-completeness": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "warn",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. The supporting argument cites Alizadeh-Haeberly-Overton for generic strict complementarity, but the .ts has no cites entry and the .md no citation key."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. Clear; each claim says what is not established."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. Concise."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. Placed after the proposition it extends."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "cd31a911cf80",
+          "ts": "f179ad836c4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "First review of the new block conj:confinement-phase-boundaries (3dfcf14). It holds the four claims removed from prop:confinement-phase-stratification, plus a 'Supporting argument (not a proof)' that names what is missing for each. It has no Lean and is correctly a conjecture. No instance."
+      }
+    ]
+  }
+}

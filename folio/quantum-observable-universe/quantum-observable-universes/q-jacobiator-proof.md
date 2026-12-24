@@ -1,4 +1,4 @@
-**Proof.** The deformed bracket is the classical bracket scaled by $q^{-1}$ plus a correction along the Reeb field. For two horizontal fields the correction vanishes, but their bracket is no longer horizontal, because the contact distribution is not integrable. So when that bracket is fed into a second bracket the correction switches on, and it is this term, proportional to the Levi form, that survives the cyclic sum. The classical part cancels by the ordinary Jacobi identity.
+The deformed bracket is the classical bracket scaled by $q^{-1}$ plus a correction along the Reeb field. For two horizontal fields the correction vanishes, but their bracket is no longer horizontal, because the contact distribution is not integrable. So when that bracket is fed into a second bracket the correction switches on, and it is this term, proportional to the Levi form, that survives the cyclic sum. The classical part cancels by the ordinary Jacobi identity.
 
 **The inner bracket.** By [the $q$-deformed bracket](#ex:q-lie-bracket),
 
@@ -26,7 +26,7 @@ $$
   \mathrm{Jac}_q(U, V, W) = -q^{-1}(1 - q^{-1})\,(\xi f)\,V ,
 $$
 
-which is non-zero when $q \neq 1$: applied to the coordinate function $x$ it gives the constant $-q^{-1}(1 - q^{-1})$, and a product of the non-zero scalars $q^{-1}$ and $1 - q^{-1}$ is non-zero over any integral domain.
+which is non-zero when $q \neq 1$: applied to the coordinate function $x$ it gives the constant $-q^{-1}(1 - q^{-1})$, and the product of the unit $q^{-1}$ and the non-zero scalar $1 - q^{-1}$ is non-zero over any commutative ring.
 
 **Not a Leibniz algebra.** The bracket is antisymmetric, since its defining formula changes sign when $V$ and $W$ are exchanged. For an antisymmetric bracket, the Leibniz identity $[U, [V, W]_q]_q = [[U, V]_q, W]_q + [V, [U, W]_q]_q$ is a rearrangement of the Jacobi identity, so it fails exactly when $\mathrm{Jac}_q \neq 0$. The example above therefore shows that the polynomial vector fields of the Darboux model, with $[\cdot,\cdot]_q$, form neither a Lie algebra nor a Leibniz algebra.
 

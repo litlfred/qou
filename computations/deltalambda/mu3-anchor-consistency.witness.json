@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T20:27:52.196588+00:00",
-  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T19:02:40.187741+00:00",
+  "commitSha": "c6702fa6edcbcb70bb08d21499aa5868e83f52c0",
   "assertions": [
     {
       "name": "verdict_unchanged_across_anchors",
@@ -15,30 +15,38 @@
       "computed": 1,
       "expected": 1,
       "passed": true
+    },
+    {
+      "name": "production_signed_tr_M_both_pins",
+      "computed": 1,
+      "expected": 1,
+      "passed": true
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 15,
   "computation": "mu3-anchor-consistency",
   "scriptFile": "mu3_anchor_consistency_probe.py",
-  "scriptHash": "8dd65f0a70f4",
-  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "scriptHash": "4aa464dbda17",
+  "scriptCommitSha": "c84500fdca63ae3408051e644305516d673b85df",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -46,8 +54,18 @@
     ],
     "reproduce": "python3 -u computations/deltalambda/mu3_anchor_consistency_probe.py"
   },
-  "description": "Quantifies the q0 anchor mixing in the mu3 Frechet probe. Recomputes Delta^2 g three ways -- mixed (as merged), pure proton, pure muon -- on identical braid words. Door CLOSED under all three; the #4662 sign rule is anchor-independent (all 30 signs agree). Correct convention is pure muon per the AGENTS.md q0-anchor section.",
+  "description": "Quantifies the q0 anchor mixing in the mu3 Frechet probe, on the signed cyclic Markov trace tr_M = sum y_lambda chi_lambda (convention D, z = z_D). Recomputes Delta^2 g three ways -- mixed (as merged), pure proton, pure muon -- on identical braid words. Door CLOSED under all three; the #4662 sign rule is anchor-independent (all 30 signs agree). Correct convention is pure muon per the AGENTS.md q0-anchor section.",
   "parameters": {
+    "trace_object": "signed cyclic tr_M",
+    "trace_formula": "tr_M(w) = sum_{lambda |- 9} y_lambda(q0) * chi_lambda(w)  (bare chi, no abs)",
+    "trace_convention": "D",
+    "z_D": "0.612688037146465251595829863946",
+    "weight_helper": "schur_principal_mpmath.y_lambda_at_q0_mpmath",
+    "z_helper": "closed_form_tau_M.markov_z",
+    "production_cross_check": "tr_m_wenzl_bridge_mpfr.tr_M_via_wenzl_bridge_mpfr",
+    "ruling": "owner 2026-12-22 18:07Z 'Signed cyclic, rerun under D' (bean qou-8jq2)",
+    "preregistration": "computations/deltalambda/mu3-signed-trace-rerun.prereg.md",
+    "z_D_muon": "0.612688050638272415220888927646",
     "q0_proton": "1.10997858275138080759166909561",
     "q0_muon": "1.10997859564273904668179512938",
     "separation_ppb": "11.6140602077333897125698198393307843523239122374602667054978"
@@ -56,40 +74,48 @@
     "results": {
       "T": {
         "mixed (what #4657 did)": {
-          "d2": "0.073589402987155901854",
-          "c3_MeV": "-0.30804386944020143899",
+          "d2": "0.041666624687916328323",
+          "c3_MeV": "-0.17441571441500325834",
           "submodular": false
         },
         "pure proton": {
-          "d2": "0.073589402987155901854",
-          "c3_MeV": "-0.30804386944020143899",
+          "d2": "0.041666624687916328323",
+          "c3_MeV": "-0.17441571441500325834",
           "submodular": false,
+          "production_ok": true,
+          "production_max_abs_diff": "2.0433e-39",
           "rel_shift_vs_mixed": "0.0"
         },
         "pure muon": {
-          "d2": "0.073589426942809622488",
-          "c3_MeV": "-0.30804393003249852955",
+          "d2": "0.041666641857083155127",
+          "c3_MeV": "-0.17441576381464964267",
           "submodular": false,
-          "rel_shift_vs_mixed": "3.255312959e-7"
+          "production_ok": true,
+          "production_max_abs_diff": "4.1039e-40",
+          "rel_shift_vs_mixed": "4.12060419e-7"
         }
       },
       "3He": {
         "mixed (what #4657 did)": {
-          "d2": "0.069581811491642747609",
-          "c3_MeV": "-0.29126816612828593809",
+          "d2": "0.035842101144852218884",
+          "c3_MeV": "-0.15003436741366698652",
           "submodular": false
         },
         "pure proton": {
-          "d2": "0.069581811491642747609",
-          "c3_MeV": "-0.29126816612828593809",
+          "d2": "0.035842101144852218884",
+          "c3_MeV": "-0.15003436741366698652",
           "submodular": false,
+          "production_ok": true,
+          "production_max_abs_diff": "2.2586e-39",
           "rel_shift_vs_mixed": "0.0"
         },
         "pure muon": {
-          "d2": "0.069581829865670338669",
-          "c3_MeV": "-0.29126820551723427596",
+          "d2": "0.035842115074072454386",
+          "c3_MeV": "-0.15003440639203319698",
           "submodular": false,
-          "rel_shift_vs_mixed": "2.640636568e-7"
+          "production_ok": true,
+          "production_max_abs_diff": "5.424e-40",
+          "rel_shift_vs_mixed": "3.886273346e-7"
         }
       }
     }

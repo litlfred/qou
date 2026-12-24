@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gs-normal-form-basis",
+  "kind": "proposition",
+  "title": "Normal-form words of a Gröbner--Shirshov basis are a basis of the quotient",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gs-diamond-lemma"
+  ],
+  "cites": [
+    "references/bokutchenli2011",
+    "references/bergman1978"
+  ],
+  "tags": [
+    "groebner-shirshov",
+    "normal-form",
+    "pbw",
+    "basis"
+  ],
+  "leanRef": "ugb:UGB.GrobnerShirshov.NFBasis.normalFormBasis_of_isGrobnerShirshovBasis",
+  "text": "gs-normal-form-basis.md",
+  "provenance": "authored"
+}

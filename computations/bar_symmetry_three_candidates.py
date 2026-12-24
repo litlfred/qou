@@ -79,10 +79,15 @@ sys.path.insert(0, str(HERE))
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 80
+_WORK_DPS = 80
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     Q0 = Q_MP
     Q0_inv = 1 / Q0
 
@@ -175,7 +180,7 @@ def main() -> int:
         "an additional axis of categorical distinctness between the "
         "three candidates."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_parameter("q_0", mp.nstr(Q0, 50))
     w.add_data("rows", rows)

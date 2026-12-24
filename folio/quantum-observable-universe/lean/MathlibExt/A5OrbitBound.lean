@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Carl Leitner. All rights reserved.
+Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 
 # A₅ cannot move fewer than five things

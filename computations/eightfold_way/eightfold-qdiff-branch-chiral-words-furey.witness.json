@@ -1,0 +1,194 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T22:14:17.652442+00:00",
+  "commitSha": "314e2c0f65e7240dd04bce4d4306ed03ec13f805",
+  "assertions": [
+    {
+      "name": "qou_d8de_cubic_disc_affine_pullback_branch_invariance_85dps_check",
+      "computed": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-94",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "cubicDisc_pullbackAffineScale_and_branch_locus_invariance"
+    },
+    {
+      "name": "qou_d8de_palindromic_lift_reciprocal_cubic_and_dvrsz_nonstability_85dps_check",
+      "computed": "5.992545734006013858759487249739106009491229873656554644911558980941290594142719551343e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "colorCubic_cleared_palindromic_lift_and_reciprocal_quotient, dvrsz_twisted_gauge_cubic_nonstability, QDifferenceJetBundleProlongationPremise"
+    },
+    {
+      "name": "qou_h0zz_framed_b3_words_multiset_normal_form_and_hypercharge_check",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.0",
+      "source": "framed_lepton_vs_borromean_braid_word_properties, writheSignLepton_and_hypercharge_nonfactorisation"
+    },
+    {
+      "name": "qou_h0zz_shared_quark_word_det_product_square_and_ribbon_cancel_85dps_check",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "shared_quark_word_det_product_is_nonneg_square, ChiralQuarkFockSlotBraidPremise"
+    },
+    {
+      "name": "qou_s4xb_gauss_octonion16_witt_cl6_car_85dps_check",
+      "computed": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "gaussOctonion_witt_clifford_car, no_sqrt_neg_one_in_strictOrderedRing"
+    },
+    {
+      "name": "qou_s4xb_vacuum_projectors_fock_ladder_and_chirality_grading_85dps_check",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "gaussOctonion_vacuum_projectors_and_fock_ladder"
+    },
+    {
+      "name": "qou_s4xb_su3_cartan_derivations_and_singlet_gparity_obstruction_85dps_check",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "gaussOctonion_su3_singlets_and_gparity_flavour_obstruction, FureyTowerFlavourBridgePremise"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 65,
+  "computation": "eightfold-qdiff-branch-chiral-words-furey",
+  "scriptFile": "eightfold_qdiff_branch_chiral_words_furey_probe.py",
+  "scriptHash": "c1076a71fd7d",
+  "scriptCommitSha": "314e2c0f65e7240dd04bce4d4306ed03ec13f805",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_qdiff_branch_chiral_words_furey_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_qdiff_branch_chiral_words_furey_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Stage-T2 fibrewise cubic branch-locus automorphism invariance, cleared palindromic involution lift, reciprocal quotient cubic & DVRSZ twisted-gauge rigidity (qou-d8de), framed chiral lepton vs Borromean baryon braid words, writhe-sign hypercharge non-factorisation & shared-quark-word det-square obstruction (qou-h0zz / htw2), and division-free 16-component GaussOctonion16 Furey Cl(6) CAR, su(3) singlet & G-parity flavour obstructions (qou-s4xb).",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-qdiff-branch-chiral-words-furey.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals.lean",
+    "audit_doc": "docs/audits/2026-12-16-eightfold-qdiff-branch-chiral-words-furey.md",
+    "beans_drained": [
+      "qou-d8de",
+      "qou-h0zz",
+      "qou-s4xb"
+    ],
+    "epic": "qou-8lxd",
+    "tracking_issue": 15293,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "substrate_benchmark_q0": {
+      "q0Anchor": "proton",
+      "patch_locality_note": "q(x) > 1 varies locally across cosmic patches; q_0 is our local proton-pinned patch benchmark",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "spacetime_ratio_z0_sqrt_q0_minus_inv_sqrt_q0_85dps": "0.1043880582591816378331171593498066026336608612502418764560106353271153304806388208996",
+      "reciprocal_coordinate_w0_z0_plus_inv_z0_85dps": "9.684027881783183403319508296751252115605474592652930054286501908991977969038919586906"
+    },
+    "section1_qdiff_prolongation_wall_qou_d8de": {
+      "selected": "none",
+      "prose_link_closed": "disc_X(mu * P(alpha * X + beta)) = mu^4 * alpha^6 * disc_X(P) over [CommRing R]",
+      "affine_disc_pullback_residual_85dps": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-94",
+      "branch_sextic_at_z0_85dps": "18.94805301822645204943042336549301882534855962106133606986166453559701541645321288991",
+      "reciprocal_quotient_cubic_formula": "16 w^3 + 24 w^2 - 13 w + 2",
+      "reciprocal_quotient_cubic_at_w0_85dps": "16657.58865830724886637634570849158510103727395075693867410656109682617846230139062535",
+      "branch_sextic_at_plus_1": 200,
+      "branch_sextic_at_minus_1": 4,
+      "elliptic_involution_fixed_points_on_sigma": 4,
+      "spectral_curve_genus": 1,
+      "dvrsz_twisted_gauge_a2_shift_gap_at_q0_z0_85dps": "0.1214590334548941761187029756533322070367644056235176460495682244391992037193830611924",
+      "prolongation_premise_class": "QDifferenceJetBundleProlongationPremise",
+      "prolongation_premise_instances": 0
+    },
+    "section2_chiral_fermion_braid_words_qou_h0zz": {
+      "selected": "none",
+      "nu_b3_word": [
+        "s0+",
+        "s1+"
+      ],
+      "nu_b3_writhe": 2,
+      "nubar_b3_writhe": -2,
+      "nu_b3_cyclic_permutation": [
+        1,
+        2,
+        0
+      ],
+      "borromean_b3_writhe": 0,
+      "borromean_b3_permutation": [
+        0,
+        1,
+        2
+      ],
+      "multiset_survivors_without_coherence_u_d_nu_e": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "multiset_survivors_with_ribbon_normal_form_u_d_nu_e": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "shared_quark_word_det_m0_sq_at_q0_85dps": "1.717200883168353057400098519128075917147803029089876005842224636179701855993126604618",
+      "shared_quark_word_det_mu_times_det_md_residual_85dps": "0.0",
+      "chiral_quark_premise_class": "ChiralQuarkFockSlotBraidPremise",
+      "chiral_quark_premise_instances": 0
+    },
+    "section3_furey_gauss_octonion16_ideals_qou_s4xb": {
+      "selected": "none",
+      "verdict": "verdict_c_three_extra_nonforced_bridges_required",
+      "cl6_car_max_residual_85dps": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "vacuum_projector_and_fock_max_residual_85dps": "0.0",
+      "su3_cartan_leibniz_max_residual_85dps": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "fock_level_grading_multiplicities": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "vac_u_g_parity": 1,
+      "vac_d_g_parity": -1,
+      "furey_bridge_premise_class": "FureyTowerFlavourBridgePremise",
+      "furey_bridge_premise_instances": 0
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

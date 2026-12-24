@@ -13,4 +13,7 @@ export default remark({
   ],
   cites: ["washington1997"],
   tags: ["brings-surface", "trefoil", "cinquefoil", "chirality", "sqrt5"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "These two facts are not in the proposition's Lean (moved from prose)." },
+  ],
 });

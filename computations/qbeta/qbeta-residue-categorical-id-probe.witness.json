@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-06-03T12:15:23.762132+00:00",
-  "commitSha": "82e723a48b92bbb2127246f610780c188af4015f",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T02:34:23.807843+00:00",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "assertions": [
     {
       "name": "at_least_one_categorical_match",
@@ -14,25 +14,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 4,
   "computation": "qbeta-residue-categorical-id-probe",
   "scriptFile": "qbeta_residue_categorical_id_probe.py",
-  "scriptHash": "13211a1b45c6",
-  "scriptCommitSha": "5457e61015728ef2917f5d0620c9f4314c6c7c6d",
+  "scriptHash": "ef90efdfa405",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 100,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 40,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_residue_categorical_id_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_residue_categorical_id_probe.py"
   },
   "description": "Tests categorical closed forms for the Q_β simple-pole residue A = 1.804e-15 at u_substrate (Step 1+2 of PR #1727). Three hypothesis families: (1) ℏ_q^N integer powers, (2) b^N·ℏ_q^M products, (3) Q_β · small-q_0-rational ε. Reports tiered PROVED <1ppm / NEAR-MATCH <1% / REFUTED otherwise. NO fits.",
   "data": {

@@ -129,7 +129,6 @@ except ImportError:  # pragma: no cover
     print("mpmath required")
     sys.exit(2)
 
-mp.dps = 60
 
 Q_PROTON = "1.109978582751380807592"
 Q_MUON = "1.109978595642739046682"
@@ -201,144 +200,145 @@ def phi3(z123, g12, g13, g23):
 # ---------------------------------------------------------------- main
 
 def main():
-    checks, failures = 0, []
+    with mp.workdps(max(60, mp.dps)):
+        checks, failures = 0, []
 
-    def check(name, ok, detail=""):
-        nonlocal checks
-        checks += 1
-        print(f"  {'PASS' if ok else 'FAIL'}  {name}" + (f"   {detail}" if detail else ""))
-        if not ok:
-            failures.append(name)
+        def check(name, ok, detail=""):
+            nonlocal checks
+            checks += 1
+            print(f"  {'PASS' if ok else 'FAIL'}  {name}" + (f"   {detail}" if detail else ""))
+            if not ok:
+                failures.append(name)
 
-    print("=" * 78)
-    print("Route (b): what the bond-product family rests on, and the target")
-    print("=" * 78)
+        print("=" * 78)
+        print("Route (b): what the bond-product family rests on, and the target")
+        print("=" * 78)
 
-    # ---- CHECK 1-3: contiguous interfaces
-    print("\n[1-3] contiguous layout: one generator per interface, far-commuting")
-    ok_single, ok_gens, detail = True, True, []
-    for a in (2, 3, 4, 5):
-        n = 3 * a
-        iface = interface_generators(contiguous_layout(a), n)
-        if any(len(v) != 1 for v in iface.values()):
-            ok_single = False
-        gens = sorted(g for v in iface.values() for g in v)
-        if gens != [3 * k + 2 for k in range(a - 1)]:
-            ok_gens = False
-        detail.append(f"A={a}:{gens}")
-    check("every contiguous interface is a SINGLE generator", ok_single, "; ".join(detail))
-    check("and it sits at 3k+2", ok_gens)
-    far = all(abs(i - j) >= 2
-              for a in (3, 4, 5)
-              for i, j in combinations([3 * k + 2 for k in range(a - 1)], 2))
-    check("distinct interface generators FAR-COMMUTE (|i-j| = 3)", far,
-          "so no reordering of the bonds can produce a cross term between them")
+        # ---- CHECK 1-3: contiguous interfaces
+        print("\n[1-3] contiguous layout: one generator per interface, far-commuting")
+        ok_single, ok_gens, detail = True, True, []
+        for a in (2, 3, 4, 5):
+            n = 3 * a
+            iface = interface_generators(contiguous_layout(a), n)
+            if any(len(v) != 1 for v in iface.values()):
+                ok_single = False
+            gens = sorted(g for v in iface.values() for g in v)
+            if gens != [3 * k + 2 for k in range(a - 1)]:
+                ok_gens = False
+            detail.append(f"A={a}:{gens}")
+        check("every contiguous interface is a SINGLE generator", ok_single, "; ".join(detail))
+        check("and it sits at 3k+2", ok_gens)
+        far = all(abs(i - j) >= 2
+                  for a in (3, 4, 5)
+                  for i, j in combinations([3 * k + 2 for k in range(a - 1)], 2))
+        check("distinct interface generators FAR-COMMUTE (|i-j| = 3)", far,
+              "so no reordering of the bonds can produce a cross term between them")
 
-    # ---- CHECK 4: residue interfaces
-    print("\n[4] interleaved (residue) layout: multi-letter interfaces")
-    res_detail, all_multi = [], True
-    for a in (3, 4):
-        n = 3 * a
-        sizes = sorted(len(v) for v in interface_generators(residue_layout(a), n).values())
-        res_detail.append(f"A={a}: sizes {sizes}")
-        if any(s == 1 for s in sizes):
-            all_multi = False
-    check("no residue interface is a single letter", all_multi, "; ".join(res_detail))
+        # ---- CHECK 4: residue interfaces
+        print("\n[4] interleaved (residue) layout: multi-letter interfaces")
+        res_detail, all_multi = [], True
+        for a in (3, 4):
+            n = 3 * a
+            sizes = sorted(len(v) for v in interface_generators(residue_layout(a), n).values())
+            res_detail.append(f"A={a}: sizes {sizes}")
+            if any(s == 1 for s in sizes):
+                all_multi = False
+        check("no residue interface is a single letter", all_multi, "; ".join(res_detail))
 
-    # ---- CHECK 5: THE CORRECTION
-    print("\n[5] single-letter interfaces do NOT force the path (claim withdrawn)")
-    census = {}
-    for a in (3, 4):
-        n = 3 * a
-        single = single_int = single_tri = 0
-        examples = []
-        for part in partitions_into_triples(range(n)):
-            iface = interface_generators(part, n)
-            if all(len(v) == 1 for v in iface.values()):
-                single += 1
-                if all(is_interval(b) for b in part):
-                    single_int += 1
-                if has_triangle(set(iface), a):
-                    single_tri += 1
-                    if a == 3:
-                        examples.append([sorted(b) for b in part])
-        census[a] = (single, single_int, single_tri)
-        print(f"    A = {a}: all-single-letter {single}; of which all-interval "
-              f"{single_int}; carrying a TRIANGLE {single_tri}")
-        if a == 3:
-            for e in examples:
-                print(f"        wrap-around: {e}")
-    check("some all-single-letter partitions are NOT all-interval",
-          all(c[0] > c[1] for c in census.values()),
-          f"A=3: {census[3][0]} vs {census[3][1]}; A=4: {census[4][0]} vs {census[4][1]}")
-    check("and they carry TRIANGLES -- connected sums admit a CYCLIC layout",
-          census[3][2] == 2 and census[4][2] == 16,
-          "so the bond product's grounding does NOT exclude the 3-cell; "
-          "only the gamma-gamma interval condition does")
+        # ---- CHECK 5: THE CORRECTION
+        print("\n[5] single-letter interfaces do NOT force the path (claim withdrawn)")
+        census = {}
+        for a in (3, 4):
+            n = 3 * a
+            single = single_int = single_tri = 0
+            examples = []
+            for part in partitions_into_triples(range(n)):
+                iface = interface_generators(part, n)
+                if all(len(v) == 1 for v in iface.values()):
+                    single += 1
+                    if all(is_interval(b) for b in part):
+                        single_int += 1
+                    if has_triangle(set(iface), a):
+                        single_tri += 1
+                        if a == 3:
+                            examples.append([sorted(b) for b in part])
+            census[a] = (single, single_int, single_tri)
+            print(f"    A = {a}: all-single-letter {single}; of which all-interval "
+                  f"{single_int}; carrying a TRIANGLE {single_tri}")
+            if a == 3:
+                for e in examples:
+                    print(f"        wrap-around: {e}")
+        check("some all-single-letter partitions are NOT all-interval",
+              all(c[0] > c[1] for c in census.values()),
+              f"A=3: {census[3][0]} vs {census[3][1]}; A=4: {census[4][0]} vs {census[4][1]}")
+        check("and they carry TRIANGLES -- connected sums admit a CYCLIC layout",
+              census[3][2] == 2 and census[4][2] == 16,
+              "so the bond product's grounding does NOT exclude the 3-cell; "
+              "only the gamma-gamma interval condition does")
 
-    # ---- CHECK 6-7: closing the chain does not flip b3
-    print("\n[6-7] a triangle with all bonds repulsive still has b3 < 0")
-    tri_ok, chain_ok = True, True
-    samples = ((1, 2, 1, 3, 2, 5), (2, 5, 7, 9, 1, 4), (9, 10, 1, 7, 5, 6))
-    for n1, d1, n2, d2, n3, d3 in samples:
-        f12, f23, f13 = F(n1, d1), F(n2, d2), F(n3, d3)
-        g12, g23, g13 = f12 - 1, f23 - 1, f13 - 1
-        # triangle: Z is the product of all three bonds
-        p3 = phi3(f12 * f23 * f13, g12, g13, g23)
-        if not p3 > 0:
-            tri_ok = False
-        # closed form check: phi3 == g12 g13 + g12 g23 + g13 g23 + g12 g13 g23
-        if p3 != g12 * g13 + g12 * g23 + g13 * g23 + g12 * g13 * g23:
-            tri_ok = False
-        # chain: no 1-3 bond, f13 = 1
-        if phi3(f12 * f23, g12, 0, g23) != g12 * g23:
-            chain_ok = False
-    check("triangle: phi3 > 0 hence b3 < 0, for every repulsive bond triple",
-          tri_ok, "exact rationals; u12 u13 u23 < u12 u13 does it")
-    check("chain: phi3 == g12*g23 exactly (the corpus's b3corpus_chain)", chain_ok)
+        # ---- CHECK 6-7: closing the chain does not flip b3
+        print("\n[6-7] a triangle with all bonds repulsive still has b3 < 0")
+        tri_ok, chain_ok = True, True
+        samples = ((1, 2, 1, 3, 2, 5), (2, 5, 7, 9, 1, 4), (9, 10, 1, 7, 5, 6))
+        for n1, d1, n2, d2, n3, d3 in samples:
+            f12, f23, f13 = F(n1, d1), F(n2, d2), F(n3, d3)
+            g12, g23, g13 = f12 - 1, f23 - 1, f13 - 1
+            # triangle: Z is the product of all three bonds
+            p3 = phi3(f12 * f23 * f13, g12, g13, g23)
+            if not p3 > 0:
+                tri_ok = False
+            # closed form check: phi3 == g12 g13 + g12 g23 + g13 g23 + g12 g13 g23
+            if p3 != g12 * g13 + g12 * g23 + g13 * g23 + g12 * g13 * g23:
+                tri_ok = False
+            # chain: no 1-3 bond, f13 = 1
+            if phi3(f12 * f23, g12, 0, g23) != g12 * g23:
+                chain_ok = False
+        check("triangle: phi3 > 0 hence b3 < 0, for every repulsive bond triple",
+              tri_ok, "exact rationals; u12 u13 u23 < u12 u13 does it")
+        check("chain: phi3 == g12*g23 exactly (the corpus's b3corpus_chain)", chain_ok)
 
-    # ---- CHECK 8-9: the target
-    print("\n[8-9] the Ursell target for route (b), in exact rationals")
-    overshoot_ok = True
-    for n1, d1, n2, d2 in ((1, 2, 1, 3), (2, 5, 7, 9), (9, 10, 1, 7)):
-        f12, f23 = F(n1, d1), F(n2, d2)
-        g12, g23 = f12 - 1, f23 - 1
-        if f12 * f23 - (f12 + f23 - 1) != g12 * g23:
-            overshoot_ok = False
-    check("bond product overshoots the additive value by exactly g12*g23 = |b3|",
-          overshoot_ok, "exact rationals, three sample bond pairs")
-    sign_ok = all((F(a, b) - 1) * (F(c, d) - 1) > 0
-                  for a, b, c, d in ((1, 2, 1, 3), (2, 5, 7, 9), (9, 10, 1, 7)))
-    check("both bonds repulsive => phi3 > 0 => b3 < 0, always", sign_ok,
-          "re-derived from the Ursell identity")
+        # ---- CHECK 8-9: the target
+        print("\n[8-9] the Ursell target for route (b), in exact rationals")
+        overshoot_ok = True
+        for n1, d1, n2, d2 in ((1, 2, 1, 3), (2, 5, 7, 9), (9, 10, 1, 7)):
+            f12, f23 = F(n1, d1), F(n2, d2)
+            g12, g23 = f12 - 1, f23 - 1
+            if f12 * f23 - (f12 + f23 - 1) != g12 * g23:
+                overshoot_ok = False
+        check("bond product overshoots the additive value by exactly g12*g23 = |b3|",
+              overshoot_ok, "exact rationals, three sample bond pairs")
+        sign_ok = all((F(a, b) - 1) * (F(c, d) - 1) > 0
+                      for a, b, c, d in ((1, 2, 1, 3), (2, 5, 7, 9), (9, 10, 1, 7)))
+        check("both bonds repulsive => phi3 > 0 => b3 < 0, always", sign_ok,
+              "re-derived from the Ursell identity")
 
-    print("\n    TARGET: Z_123 must fall BELOW the additive value f_12 + f_23 - 1")
-    print("            by at least |b3| = 0.293278112721 (3H) / 0.190468485549 (3He)")
-    print("            [cited from UrsellPartitionFunctionB3 / qou-rwhv, not recomputed]")
-    print("            Equivalently: an aggregator convex through the origin")
-    print("            (AggregatorConvexity.b3Agg_nonneg_of_convexOn, bean qou-82mc).")
+        print("\n    TARGET: Z_123 must fall BELOW the additive value f_12 + f_23 - 1")
+        print("            by at least |b3| = 0.293278112721 (3H) / 0.190468485549 (3He)")
+        print("            [cited from UrsellPartitionFunctionB3 / qou-rwhv, not recomputed]")
+        print("            Equivalently: an aggregator convex through the origin")
+        print("            (AggregatorConvexity.b3Agg_nonneg_of_convexOn, bean qou-82mc).")
 
-    # ---- CHECK 10: the cross term's sign
-    print("\n[10] the corpus's one exact cross term, at both pins")
-    cross_ok = True
-    for label, qs in (("proton", Q_PROTON), ("muon", Q_MUON)):
-        q = mpf(qs)
-        z = q ** 3 / (q ** 2 + 1)
-        h = q - 1 / q
-        x = z * (z * z - h * z - 1)
-        print(f"    {label:7s}: z_D = {mp.nstr(z, 16)}  h^2 = {mp.nstr(h * h, 16)}  "
-              f"z(z^2 - hz - 1) = {mp.nstr(x, 16)}")
-        if not x < 0:
-            cross_ok = False
-    check("the interleaved cross term is NEGATIVE at both pins", cross_ok,
-          "the direction route (b) needs -- NOT claimed to be the correction")
+        # ---- CHECK 10: the cross term's sign
+        print("\n[10] the corpus's one exact cross term, at both pins")
+        cross_ok = True
+        for label, qs in (("proton", Q_PROTON), ("muon", Q_MUON)):
+            q = mpf(qs)
+            z = q ** 3 / (q ** 2 + 1)
+            h = q - 1 / q
+            x = z * (z * z - h * z - 1)
+            print(f"    {label:7s}: z_D = {mp.nstr(z, 16)}  h^2 = {mp.nstr(h * h, 16)}  "
+                  f"z(z^2 - hz - 1) = {mp.nstr(x, 16)}")
+            if not x < 0:
+                cross_ok = False
+        check("the interleaved cross term is NEGATIVE at both pins", cross_ok,
+              "the direction route (b) needs -- NOT claimed to be the correction")
 
-    print("\n" + "=" * 78)
-    print(f"{checks - len(failures)}/{checks} checks passed")
-    if failures:
-        print("FAILURES: " + ", ".join(failures))
-    print("=" * 78)
-    print("""
+        print("\n" + "=" * 78)
+        print(f"{checks - len(failures)}/{checks} checks passed")
+        if failures:
+            print("FAILURES: " + ", ".join(failures))
+        print("=" * 78)
+        print("""
 VERDICT
 
 **The claim this probe was written to make is false, and CHECK 5 is the

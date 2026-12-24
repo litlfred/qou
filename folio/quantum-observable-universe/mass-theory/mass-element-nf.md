@@ -4,7 +4,7 @@ $\Phi_{\mathrm{mass}}(\beta) \in H_3(R, q)$
 specific normal form structure determined by the **word
 length filtration** on the NF basis.
 
-## Statement
+**Statement**
 
 **Proposition (conditional on [Mass endomorphism conjecture](#conj:mass-endomorphism)).**
 *Let $\beta$ be the braid representative of a particle in $H_3(R, q)$, with normal-form basis $\{\gamma = \mathbf{1},\ \sigma_0,\ \sigma_1,\ L_+ = \sigma_0\sigma_1,\ L_- = \sigma_1\sigma_0,\ e^- = \sigma_0\sigma_1\sigma_0\}$, and write $\Phi_{\mathrm{mass}}(\beta) = \Phi^{\mathrm{desc}}(\beta) + \Phi^{\mathrm{trans}}(\beta)$ for its descended and transient parts. Assume:*
@@ -28,7 +28,7 @@ $$
 
 For the particles evaluated below the three transient coefficients are positive, $a_1, a_3, a_5 > 0$, and they depend on the particle through its brane-tower weights; this is a numerical reading at the aether parameter, not part of the proposition.
 
-## Vanishing of $\gamma$ (photon masslessness)
+**Vanishing of $\gamma$ (photon masslessness)**
 
 Hypothesis 1 says that the :refterm[descent projection]{#descent-involution} $\hat\tau_0$ at the first brane level
 projects onto the $H_1(q)$ content of $H_3(R, q)$.  Since
@@ -47,7 +47,7 @@ This is the **NF statement that the photon is massless**:
 the transient part of the mass endomorphism has zero projection
 onto $\gamma$.
 
-## Degree filtration and cycling
+**Degree filtration and cycling**
 
 The NF basis has word lengths (degrees):
 
@@ -65,7 +65,7 @@ through degrees $1 \to 2 \to 3 \to 1 \to 2 \to 3 \to \cdots$,
 accumulating contributions to $\sigma_i$, then $L_\pm$, then
 $e^-$, repeating.
 
-## Explicit NF for the electron
+**Explicit NF for the electron**
 
 The following evaluation is a numerical reading of the degree-cycling picture, not part of the proposition. It groups the whole series, descended and transient parts together, so its coefficients are not those of $\Phi^{\mathrm{trans}}$ alone.
 

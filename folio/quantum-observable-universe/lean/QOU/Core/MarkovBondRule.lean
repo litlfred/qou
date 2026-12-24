@@ -131,7 +131,7 @@ theorem eq_markovZ_iff {q z : R} (h : IsUnit (q ^ 2 + 1)) :
 noncomputable def hq (q : R) : R := QStep.stepTwo q (Ring.inverse q)
 
 /-- The leading flavour split `f = (q-1)²(1 - q⁻⁴)/3` — `Δm/M_N`, the
-    proton-neutron mass split (`conj:flavor-split-aether-mass`). -/
+    proton-neutron mass split (`ident:flavor-split-aether-mass`). -/
 noncomputable def flavorSplit (q : R) : R :=
   (q - 1) ^ 2 * (1 - Ring.inverse q ^ 4) * Ring.inverse 3
 

@@ -48,6 +48,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from certified_roots import poly_roots  # noqa: E402
 
 set_compute_dps()
 
@@ -88,16 +89,11 @@ def polyval(cs, z):
     return v
 
 
-def polyroots(cs):
-    return mp.polyroots([mp.mpc(c) for c in reversed(cs)], maxsteps=200,
-                        extraprec=80)
-
-
 def leading_pole_residue(kappas, L, M):
     """Borel–Padé: pole nearest the positive-real direction + residue."""
     b = [kappas[n + 1] / mp.factorial(n) for n in range(len(kappas) - 1)]
     num, den = pade(b[:L + M + 1], L, M)
-    roots = polyroots(den)
+    roots = poly_roots([mp.mpc(c) for c in reversed(den)])
     # nearest pole to the positive real axis with Re > 0
     best = None
     for z0 in roots:

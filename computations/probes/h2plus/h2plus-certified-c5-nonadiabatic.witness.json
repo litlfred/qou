@@ -1,0 +1,99 @@
+{
+  "computation": "h2plus-certified-c5-nonadiabatic",
+  "issue": 14736,
+  "arithmetic": "exact rationals",
+  "mu": "M/2 (CAL-2)",
+  "cited": [
+    "Hardy inequality",
+    "hydrogen spectrum (m = 1 states have n >= 2)",
+    "Temple inequality"
+  ],
+  "points": [
+    {
+      "R": "3/2",
+      "W_par": [
+        "0.0803235660577",
+        "0.08134620166",
+        "0.00102"
+      ],
+      "W_perp_over_R2": [
+        "0.011981874066",
+        "0.0122210120062",
+        "0.000239"
+      ],
+      "response_residuals": [
+        "3.003e-6",
+        "9.852e-6"
+      ],
+      "pi_gap": "0.74899",
+      "delta_inv_2mu_par": [
+        "-9.65116391435e-8",
+        "-9.52983527673e-8"
+      ],
+      "delta_inv_2mu_perp": [
+        "-1.4499385056e-8",
+        "-1.42156644382e-8"
+      ]
+    },
+    {
+      "R": "2",
+      "W_par": [
+        "0.0866018612932",
+        "0.0867527826442",
+        "0.000151"
+      ],
+      "W_perp_over_R2": [
+        "0.0188693538954",
+        "0.0189241332389",
+        "5.48e-5"
+      ],
+      "response_residuals": [
+        "1.128e-6",
+        "6.816e-6"
+      ],
+      "pi_gap": "0.602634",
+      "delta_inv_2mu_par": [
+        "-1.02926173348e-7",
+        "-1.02747115609e-7"
+      ],
+      "delta_inv_2mu_perp": [
+        "-2.24521745452e-8",
+        "-2.23871826448e-8"
+      ]
+    },
+    {
+      "R": "3",
+      "W_par": [
+        "0.106327626145",
+        "0.106360166455",
+        "3.25e-5"
+      ],
+      "W_perp_over_R2": [
+        "0.0358832383231",
+        "0.0358952280225",
+        "1.2e-5"
+      ],
+      "response_residuals": [
+        "1.821e-7",
+        "1.754e-6"
+      ],
+      "pi_gap": "0.410896",
+      "delta_inv_2mu_par": [
+        "-1.26188977415e-7",
+        "-1.2615037059e-7"
+      ],
+      "delta_inv_2mu_perp": [
+        "-4.25872041126e-8",
+        "-4.25729791639e-8"
+      ]
+    }
+  ],
+  "durationMs": 31082,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: exact rational H2+ C5.3b nonadiabatic mass-correction intervals in atomic units",
+  "engine": "python",
+  "computedAt": "2026-12-23T15:02:16.203808+00:00",
+  "scriptFile": "certify_c5_nonad.py",
+  "scriptHash": "fc979e69655f",
+  "commitSha": "7f620cb092abbb1777d76a0cc7705e140d475c24"
+}

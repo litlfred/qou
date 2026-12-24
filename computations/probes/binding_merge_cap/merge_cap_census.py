@@ -10,6 +10,13 @@ Writes a .jsonl census; no selection, no ratio, AME not read. mpmath only.
 -- Ref: [leitner2026] bean qou-brng; computations/probes/binding_ceiling_q0/binding_ceiling_q0_probe.py
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import itertools, json, sys, time
 from pathlib import Path
 import mpmath as mp
@@ -94,7 +101,7 @@ def main():
                    "classical_fail_levels": classical_fail_levels(p),
                    "merges": N - len(cyc_lengths(p)), "cycle_type": cyc_lengths(p),
                    "components": components(w)}
-            fh.write(json.dumps(rec) + "\n")
+            fh.write(json.dumps(rec, default=_mpf_strict_json_default) + "\n")
             if k % 200 == 0:
                 el = time.time() - t0
                 print(f"{k}/{len(words)} {el:.0f}s ETA {el / k * (len(words) - k):.0f}s", flush=True)

@@ -5,7 +5,7 @@ $$
 \mathfrak{F}_{\mathcal{A}} \;=\; \int^{X \in \mathcal{A}} X^{\vee} \otimes X .
 $$
 Lyubashenko \cite{lyubashenko1995} and Majid \cite{majid1995} showed that $\mathfrak{F}_{\mathcal{A}}$ is a Hopf algebra in $\mathcal{A}$ itself (a braided Hopf algebra):
-- its counit is induced by the evaluations $X^{\vee} \otimes X \to \mathbb{1}$;
+- its counit is induced by the evaluations $X^{\vee} \otimes X \to \mathbf{1}$;
 - its product uses the braiding.
 
 For $\mathcal{A} = \mathrm{Rep}_q(G)$ it is the reflection equation algebra, a quantization of the coordinate ring $\mathcal{O}(G)$ with the Semenov-Tian-Shansky Poisson bracket.

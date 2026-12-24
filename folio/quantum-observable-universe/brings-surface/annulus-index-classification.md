@@ -1,4 +1,4 @@
-**Proposition (conditional on hypotheses H1–H3).** Let $\beta \in B_3$ be a braid word of odd length, so that its permutation in $S_3$ is a transposition and its closure $\hat\beta$ has two components, and suppose $\hat\beta$ is non-split. Orient the two components so that $\varepsilon = +1$ is the parallel and $\varepsilon = -1$ the antiparallel orientation whenever $\hat\beta$ is a torus link $T(2,2k)$, $k \neq 0$. Assume:
+Let $\beta \in B_3$ be a braid word of odd length, so that its permutation in $S_3$ is a transposition and its closure $\hat\beta$ has two components, and suppose $\hat\beta$ is non-split. Orient the two components so that $\varepsilon = +1$ is the parallel and $\varepsilon = -1$ the antiparallel orientation whenever $\hat\beta$ is a torus link $T(2,2k)$, $k \neq 0$. Assume:
 
 1. **(H1, cabling.)** If some orientation of $\hat\beta$ bounds an annulus, then $\hat\beta = T(2,2k)$ for some $k \neq 0$.
 2. **(H2, antiparallel annulus.)** The antiparallel orientation of $T(2,2k)$ bounds an annulus.

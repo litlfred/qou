@@ -20,5 +20,5 @@ export default proposition({
   lean: { ref: "qou:QOU.SpectralChartCorrespondence.spectral_chart_correspondence",
     validation: "not_checked",
   },
-  uses: ["prop:braiding-eigenvalue-extraction"],
+  uses: ["def:aether-parameter", "prop:braiding-eigenvalue-extraction"],
 });

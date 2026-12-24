@@ -7,14 +7,14 @@ combinatorics, then a computation that only sees three contents at a time.
 *The scalar identities.* For $\rho \neq 0$, $a_\rho + a_{-\rho} = h$ and
 $c_\rho c_{-\rho} = a_\rho a_{-\rho} + 1$; both are proved in (ii) below. Next,
 $a_1 = h/(1 - q^{-2}) = q$ and $a_{-1} = h - q = -q^{-1}$, so $c_{-1} = 0$; and $c_1$ never
-matters, because $s_i s$ is not standard when $\rho = 1$, so we may take $c_1 = 0$ (we
-return to this below). The last identity is the three-term relation
+matters, because $s_i s$ is not standard when $\rho = 1$, so one may take $c_1 = 0$ (this point is
+taken up again below). The last identity is the three-term relation
 
 $$
   a_u\, a_v \;=\; a_{u+v}\,\big(a_u + a_v - h\big), \qquad u,\ v,\ u + v \neq 0 .
 $$
 
-With $x = q^{-2u}$ and $y = q^{-2v}$ we have $a_u = h/(1-x)$, $a_v = h/(1-y)$,
+With $x = q^{-2u}$ and $y = q^{-2v}$, $a_u = h/(1-x)$, $a_v = h/(1-y)$,
 $a_{u+v} = h/(1-xy)$, and
 
 $$
@@ -69,9 +69,24 @@ $$
 which vanishes too. This proves $\sigma_i \sigma_{i+1} \sigma_i = \sigma_{i+1} \sigma_i \sigma_{i+1}$,
 so $\rho_\lambda$ is a representation.
 
-That the $\rho_\lambda$, $\lambda \vdash n$, are irreducible, pairwise non-isomorphic and
-exhaust the irreducibles is Hoefsmit's theorem \cite{hoefsmit1974} (§2.3, Theorem (2.3.1)),
-in the form given by Ram \cite{ram1997} (§3, Theorem 3.23), which we cite.
+*The $\rho_\lambda$ are the irreducible representations.* This is Hoefsmit's theorem
+\cite{hoefsmit1974} (§2.3, Theorem (2.3.1)), in the form given by Ram \cite{ram1997} (§3,
+Theorem 3.23). The Jucys–Murphy elements $J_1 = 1$, $J_{k+1} = \sigma_k J_k \sigma_k$ act diagonally:
+$J_k v_s = q^{2c(s,k)} v_s$, by induction on $k$ from the formula for $\sigma_k$. A standard tableau is
+determined by its sequence of contents, since the content of the cell holding $k$ says on which
+diagonal the next cell was added. As $q$ is not a root of unity, different tableaux, of the same shape
+or not, therefore have different joint eigenvalues, and some polynomial in the $J_k$ acts as the
+projection onto a given $v_s$ and as $0$ on every other tableau vector of every shape.
+
+So a non-zero submodule of $\rho_\lambda$ contains some $v_s$. The coefficient
+$c_\rho = q^{-1}(q^2 - q^{-2\rho})/(1 - q^{-2\rho})$ of $v_{s_i s}$ in $\sigma_i v_s$ is zero only for
+$\rho = -1$, when $s_i s$ is not standard. Hence the submodule contains $v_{s_i s}$ whenever $s_i s$ is
+standard, and any two standard tableaux of one shape are joined by such swaps, so it is everything:
+$\rho_\lambda$ is irreducible. Two different shapes have different joint eigenvalues, so the
+$\rho_\lambda$ are pairwise non-isomorphic. The same projections and swaps produce every matrix unit of
+every block, so $H_n(R,q) \to \prod_{\lambda \vdash n} \mathrm{End}(V_\lambda)$ is onto. The two sides
+have the same dimension, $n! = \sum_\lambda d_\lambda^2$, so the map is an isomorphism, and the
+$\rho_\lambda$ are all the irreducible representations.
 
 **(ii) The $2\times 2$ blocks.** Fix $s$ with $s_i s$ standard, so $i$ and $i{+}1$ lie in
 different rows and columns and $\rho \neq 0$; swapping them reverses the axial distance,
@@ -124,7 +139,7 @@ $a_2q^{-1} = \frac{q^2}{1+q^2}$ differ by $-1$. So $\sigma_1\sigma_2\sigma_1 = \
 Finally $a_{-2}a_2 + 1 = \frac{q^4 + q^2 + 1}{(1+q^2)^2} > 0$, so the real number $b$
 exists. $\square$
 
-### Remarks (not part of the proof)
+**Remarks (not part of the proof)**
 
 *Generality.* The argument uses only the four scalar identities, so the relations hold over any
 commutative ring in which $q$ and every $q^{2k} - 1$, $k \neq 0$, are invertible. Over $\mathbb{R}$

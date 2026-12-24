@@ -243,10 +243,30 @@ def _ephemeral_timing_fields() -> frozenset[str]:
 
 EPHEMERAL_TIMING_FIELDS = _ephemeral_timing_fields()
 
-LP_DUAL_F64_FIELDS = frozenset({
-    "x_star", "y_star", "y0_star", "u_lambda_star",
-    "primal_obj", "dual_obj", "duality_gap",
-})
+# RETIRED 2026-12-22 (owner card "Retire the float64 carve-out for LP-dual
+# witness fields?", option "Fix the 2 producers, retire it"; bean qou-ftuv).
+# By then the carve-out excused 14 fields in 4 witnesses: 12 in two producers
+# (deuteron_real_sdp, lpdual_active_set_vs_edge_set_negative), now written with
+# exact or full-precision `*_str` companions, and the 2 name collisions below,
+# now written with their exact values. The empty set keeps the report keys
+# (`lp_dual_carved_out_*`, which now read 0) for the QA page that reads them.
+LP_DUAL_F64_FIELDS: frozenset[str] = frozenset()
+
+# ── Name collisions inside the LP-dual carve-out (bean qou-f7af) ──
+#
+# The carve-out matches by field NAME, so a float that is not solver output
+# but happens to be called `x_star` or `duality_gap` is carved with it. These
+# are the reviewed cases: each is an exact value that no solver produced, so
+# there is nothing to migrate to MPFR. They stay counted in CARVED (this list
+# excuses nothing and changes no gate total); the report subtracts them to
+# give the LP-dual migration backlog that is actually owed. An entry whose
+# witness no longer carves anything is reported as stale.
+LP_DUAL_NAME_COLLISIONS: dict[str, tuple[str, str]] = {
+    # Emptied with the carve-out (2026-12-22): whitehead-saddle now writes the
+    # exact x* = 1/4 beside its double, and borromean-angle-structure-lp-probe
+    # copies the source's exact duality gap. (That entry's "exact gap 0" was
+    # stale: the committed witness held 1.4e-15 from an older solve.)
+}
 
 # ── float64-integrator carve-out (qou-7kq3, owner-approved 2026-08-15) ──
 #
@@ -346,6 +366,17 @@ def _sig_digits(s: str) -> int:
     return len(mantissa.replace(".", "").lstrip("0"))
 
 
+def _exact_integral_pair(v: float, c: str) -> bool:
+    """`v` is an integral double and `c` spells exactly that integer."""
+    if not (v == v and abs(v) < 2 ** 53 and v.is_integer()):
+        return False
+    try:
+        from fractions import Fraction
+        return Fraction(c) == Fraction(int(v))
+    except (ValueError, ZeroDivisionError):
+        return False
+
+
 def _is_full_precision_shadow(value, companion) -> bool:
     """Is `companion` a `*_str` carrying MORE precision than `value`?
 
@@ -398,16 +429,41 @@ def _is_full_precision_shadow(value, companion) -> bool:
         return scale > 0 and abs(cv - v) <= _AGREE_REL_TOL * scale
 
     if isinstance(value, float) and isinstance(companion, str):
+        # Same rule as the list branch below: an integral double beside a
+        # companion naming that very integer is exact, with nothing to shadow.
+        if _exact_integral_pair(value, companion):
+            return True
         return _sig_digits(companion) > _F64_SIG_DIGITS and _agrees(value, companion)
     if isinstance(value, list) and isinstance(companion, list):
+        # Element by element. A `None` beside a `None` is an unidentified
+        # entry (owner ruling 2026-11-25: unidentified LP rows publish null),
+        # not a float, so it neither needs nor excuses a shadow. A nested list
+        # (a per-row vector) is checked the same way, recursively. Every float
+        # must still be shadowed by a longer, agreeing string, and at least one
+        # float must be present, so an all-null list shadows nothing.
         if not value or len(value) != len(companion):
             return False
-        pairs = list(zip(value, companion))
-        if not all(isinstance(v, float) and isinstance(c, str) for v, c in pairs):
-            return False
-        return all(
-            _sig_digits(c) > _F64_SIG_DIGITS and _agrees(v, c) for v, c in pairs
-        )
+        floats = 0
+        for v, c in zip(value, companion):
+            if v is None and c is None:
+                continue
+            if isinstance(v, list) and isinstance(c, list):
+                if not _is_full_precision_shadow(v, c):
+                    return False
+                floats += 1
+                continue
+            if not (isinstance(v, float) and isinstance(c, str)):
+                return False
+            if _exact_integral_pair(v, c):
+                # An integral double beside a companion naming that very
+                # integer ("0.0", "1") is exact: a double holds it with no
+                # loss, so there are no missing digits to shadow.
+                floats += 1
+                continue
+            if not (_sig_digits(c) > _F64_SIG_DIGITS and _agrees(v, c)):
+                return False
+            floats += 1
+        return floats > 0
     return False
 
 
@@ -671,17 +727,22 @@ def self_test() -> int:
         # A *_str beside a non-float is irrelevant, and must not crash.
         ({"v": "x", "v_str": "5.0000000000000000000000000e-1"}, 0),
 
-        # ── LP-dual carve-out (qou-ftuv route 3) ──────────────────────
-        # Named solver-output fields are excused...
-        ({"y_star": [0.5, 0.25], "duality_gap": 1e-9}, 0),
-        ({"x_star": [1.0], "y0_star": 0.5, "primal_obj": 2.5}, 0),
-        # ...and NOTHING else in the same witness is. This is the
-        # discrimination that keeps the carve-out narrow: a-K's own results
-        # (a_K_via_lp_dual, dual_vs_C_ppm, tolerance) are not solver output
-        # and must still count.
-        ({"y_star": [0.5], "a_K_via_lp_dual": 1.5, "tolerance": 1e-9}, 2),
-        # A same-named key nested anywhere is still solver output.
-        ({"per_atom": [{"lp_dual": {"y_star": [0.5, 0.25]}}]}, 0),
+        # ── LP-dual carve-out RETIRED (qou-ftuv, owner card 2026-12-22) ──
+        # Solver-output names are no longer excused: they count like any
+        # other float...
+        ({"y_star": [0.5, 0.25], "duality_gap": 1e-9}, 3),
+        ({"x_star": [1.0], "y0_star": 0.5, "primal_obj": 2.5}, 2),
+        ({"y_star": [0.5], "a_K_via_lp_dual": 1.5, "tolerance": 1e-9}, 3),
+        ({"per_atom": [{"lp_dual": {"y_star": [0.5, 0.25]}}]}, 2),
+        # ...and a full-precision companion still shadows them.
+        ({"y_star": [0.5],
+          "y_star_str": ["5.00000000000000000000000000e-1"]}, 0),
+        # An integral double beside a companion naming that integer is exact,
+        # as a scalar as well as in a list.
+        ({"duality_gap": 0.0, "duality_gap_str": "0"}, 0),
+        ({"primal_obj": 3.0, "primal_obj_str": "3.0"}, 0),
+        # A different integer is not a shadow.
+        ({"primal_obj": 0.0, "primal_obj_str": "4.2e-44"}, 1),
         # ── runtime-duration carve-out ────────────────────────────────
         # Wall-clock durations are runtime metadata, not payload numbers.
         ({"elapsed_sec": 4315.281763076782}, 0),
@@ -737,6 +798,44 @@ def self_test() -> int:
     return 0
 
 
+def _witness_script_hash(rel: str) -> "str | None":
+    """The `scriptHash` a witness was stamped with, or None (bean qou-kn46)."""
+    try:
+        w = json.loads((ROOT / rel).read_text())
+    except (OSError, ValueError):
+        return None
+    h = w.get("scriptHash") if isinstance(w, dict) else None
+    return h if isinstance(h, str) and h else None
+
+
+def _producer_note(rel: str, recorded: "dict[str, str]") -> str:
+    """Whether a regressed witness was written by the producer its baseline count was measured at."""
+    was, now = recorded.get(rel), _witness_script_hash(rel)
+    if was is None:
+        return "  [baseline records no producer hash]"
+    if now is None:
+        return "  [witness carries no scriptHash]"
+    if was != now:
+        return f"  [producer re-run: baseline {was[:12]}, now {now[:12]}]"
+    return "  [same producer as the baseline]"
+
+
+def _banked_producers(banked: "dict[str, int]", held: list, baseline_path: "Path") -> "dict[str, str]":
+    held_files = {f for f, _o, _n in held}
+    prev: dict[str, str] = {}
+    if baseline_path.exists():
+        try:
+            prev = json.loads(baseline_path.read_text()).get("producerHashes") or {}
+        except (json.JSONDecodeError, OSError):
+            prev = {}
+    out: dict[str, str] = {}
+    for f in sorted(banked):
+        h = prev.get(f) if f in held_files else _witness_script_hash(f)
+        if h:
+            out[f] = h
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true")
@@ -785,8 +884,11 @@ def main() -> int:
     found = scan(scan_root)
     baseline_path = _baseline_path(scan_root)
     prior: dict[str, int] = {}
+    prior_producers: dict[str, str] = {}
     if baseline_path.exists():
-        prior = json.loads(baseline_path.read_text())["files"]
+        _bl = json.loads(baseline_path.read_text())
+        prior = _bl["files"]
+        prior_producers = _bl.get("producerHashes") or {}
 
     new_files = {f: n for f, n in found.items() if f not in prior}
     grew = {f: (prior[f], n) for f, n in found.items()
@@ -829,6 +931,15 @@ def main() -> int:
         print(f"  LP-dual carve-out excused      : {sum(CARVED.values()):,} "
               f"field(s) in {len(CARVED)} witness(es)  [NOT drained — see "
               f"LP_DUAL_F64_FIELDS]")
+        _coll = [f for f in LP_DUAL_NAME_COLLISIONS if f in CARVED]
+        _stale = [f for f in LP_DUAL_NAME_COLLISIONS if f not in CARVED]
+        if _coll:
+            print(f"    of which name collisions     : {len(_coll)} reviewed "
+                  f"field(s), not solver output [LP_DUAL_NAME_COLLISIONS]; "
+                  f"migration backlog owed: "
+                  f"{sum(CARVED.values()) - len(_coll):,}")
+        for _f in _stale:
+            print(f"    STALE collision entry (witness carves nothing): {_f}")
     if INTEGRAL:
         print(f"  integral-valued floats         : {sum(INTEGRAL.values()):,} "
               f"field(s) in {len(INTEGRAL)} witness(es)  [NOT a precision "
@@ -862,7 +973,15 @@ def main() -> int:
     if grew:
         print("\n  REGRESSED — these witnesses gained raw float64:")
         for f, (was, now) in sorted(grew.items(), key=lambda kv: kv[1][0] - kv[1][1])[:25]:
-            print(f"    {was:6d} -> {now:<6d}  {f}")
+            print(f"    {was:6d} -> {now:<6d}  {f}{_producer_note(f, prior_producers)}")
+        # Bean qou-kn46: a baseline count was measured on the witness as
+        # committed, which an OLDER producer may have written. Re-running that
+        # producer then reads as a regression billed to whoever re-ran it. The
+        # note on each line says which case it is; the gate verdict is unchanged.
+        print("  A line marked 'producer re-run' was written by a different producer "
+              "version than\n  the baseline count: if this branch did not change "
+              "that producer, the float64\n  was already in main's producer. Fix it "
+              "there either way.")
 
     if drained:
         print(f"\n  Drained (progress): {len(drained)} file(s)")
@@ -947,7 +1066,11 @@ def main() -> int:
                              f"entry in scripts/precision-gates.sh"),
              "files_count": len(_banked),
              "fields_count": sum(_banked.values()),
-             "files": dict(sorted(_banked.items()))}
+             "files": dict(sorted(_banked.items())),
+             # Bean qou-kn46: the producer each count was measured at (the
+             # witness's own `scriptHash`). An entry held at its floor keeps
+             # the hash of the run that set the floor.
+             "producerHashes": _banked_producers(_banked, _would_grow, baseline_path)}
         _prov_payload_1.setdefault("scriptFile", _os.path.basename(__file__))
         _WB.stamp_staleness_metadata(
             _prov_payload_1, script_path=__file__, engine=None, q0_anchor=False)
@@ -998,6 +1121,9 @@ def main() -> int:
             "lp_dual_carved_out_fields": sum(CARVED.values()),
             "lp_dual_carved_out_by_file": dict(sorted(CARVED.items())),
             "lp_dual_carved_out_field_names": sorted(LP_DUAL_F64_FIELDS),
+            "lp_dual_name_collisions": {
+                f: {"path": pth, "reason": why}
+                for f, (pth, why) in sorted(LP_DUAL_NAME_COLLISIONS.items())},
             "ephemeral_duration_carved_out_fields": sum(EPHEMERAL.values()),
             "ephemeral_duration_carved_out_by_file": dict(
                 sorted(EPHEMERAL.items(), key=lambda kv: -kv[1])),

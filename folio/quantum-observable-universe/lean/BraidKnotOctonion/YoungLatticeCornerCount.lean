@@ -76,10 +76,12 @@ def sizedAddPairSigma (n : ℕ) :
 /-- **The rank-level exchange.** Summed over a whole rank, the number of removable
 corners at size `n+1` equals the number of addable cells at size `n`. This is
 `cornerAddEquiv` with both sides regrouped by diagram and counted. -/
+private instance decEqYoungDiagramLocal : DecidableEq YoungDiagram := fun μ ν =>
+  decidable_of_iff (μ.cells = ν.cells) YoungDiagram.ext_iff.symm
+
 theorem sum_cornerCells_succ_eq_sum_addableCells (n : ℕ) :
     ∑ μ : {μ : YoungDiagram // μ.cells.card = n + 1}, (cornerCells μ.1).card
       = ∑ ν : {ν : YoungDiagram // ν.cells.card = n}, (addableCells ν.1).card := by
-  classical
   have e : (Σ μ : {μ : YoungDiagram // μ.cells.card = n + 1},
              {c : ℕ × ℕ // c ∈ cornerCells μ.1})
          ≃ (Σ ν : {ν : YoungDiagram // ν.cells.card = n},
@@ -95,7 +97,6 @@ theorem sum_cornerCells_succ (n : ℕ) :
     ∑ μ : {μ : YoungDiagram // μ.cells.card = n + 1}, (cornerCells μ.1).card
       = (∑ ν : {ν : YoungDiagram // ν.cells.card = n}, (cornerCells ν.1).card)
         + Fintype.card {ν : YoungDiagram // ν.cells.card = n} := by
-  classical
   rw [sum_cornerCells_succ_eq_sum_addableCells]
   simp only [card_addableCells_eq_card_cornerCells_succ]
   rw [Finset.sum_add_distrib]
@@ -158,7 +159,6 @@ theorem sum_numSYT_succ (n : ℕ) :
     ∑ μ : {μ : YoungDiagram // μ.cells.card = n + 1}, numStandardYoungTableaux μ.1
       = ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
           numStandardYoungTableaux ν.1 * Fintype.card {s : ℕ × ℕ // IsAddableCell ν.1 s} := by
-  classical
   -- (1) branching, applied rankwise
   have hbranch : ∀ μ : {μ : YoungDiagram // μ.cells.card = n + 1},
       numStandardYoungTableaux μ.1
@@ -213,7 +213,6 @@ theorem sum_numSYT_succ_split (n : ℕ) :
       = (∑ ν : {ν : YoungDiagram // ν.cells.card = n}, numStandardYoungTableaux ν.1)
         + ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
             numStandardYoungTableaux ν.1 * (cornerCells ν.1).card := by
-  classical
   rw [sum_numSYT_succ]
   have h : ∀ ν : {ν : YoungDiagram // ν.cells.card = n},
       Fintype.card {s : ℕ × ℕ // IsAddableCell ν.1 s} = (cornerCells ν.1).card + 1 := by
@@ -264,7 +263,6 @@ def UpOperatorIdentity : Prop :=
 theorem sum_subtype_addable_eq_upSum (μ : YoungDiagram) :
     ∑ s : {s : ℕ × ℕ // IsAddableCell μ s},
         numStandardYoungTableaux (addCell μ s.1 s.2) = upSum μ := by
-  classical
   unfold upSum
   rw [← Finset.sum_coe_sort (addableCells μ)]
   refine Fintype.sum_equiv (Equiv.subtypeEquivRight (fun x => (mem_addableCells μ x).symm)) _ _ ?_
@@ -285,7 +283,6 @@ theorem sum_numSYT_mul_corners_of_upOperator (h : UpOperatorIdentity) (n : ℕ) 
     ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
         numStandardYoungTableaux ν.1 * Fintype.card {c : ℕ × ℕ // IsCornerCell ν.1 c}
       = (n + 1) * ∑ μ : {μ : YoungDiagram // μ.cells.card = n}, numStandardYoungTableaux μ.1 := by
-  classical
   -- weight on the corner side is #SYT of the BIGGER diagram; the exchange rebuilds it
   have hw : ∀ x : (Σ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
                     {c : ℕ × ℕ // IsCornerCell ν.1 c}),
@@ -341,7 +338,6 @@ theorem sum_numSYT_recurrence (h : UpOperatorIdentity) (n : ℕ) :
     ∑ μ : {μ : YoungDiagram // μ.cells.card = n + 2}, numStandardYoungTableaux μ.1
       = (∑ μ : {μ : YoungDiagram // μ.cells.card = n + 1}, numStandardYoungTableaux μ.1)
         + (n + 1) * ∑ μ : {μ : YoungDiagram // μ.cells.card = n}, numStandardYoungTableaux μ.1 := by
-  classical
   rw [sum_numSYT_succ_split (n + 1), ← sum_numSYT_mul_corners_of_upOperator h n]
   congr 1
   refine Finset.sum_congr rfl fun ν _ => ?_

@@ -74,5 +74,12 @@
     "R2": "0.0249519"
    }
   }
- }
+ },
+ "scriptFile": "twist_slope_probe.py",
+ "scriptHash": "172799f9a01e",
+ "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+ "commitSha": "700670f381c9bff893418863aee0f2dcbc34e318",
+ "engine": "python",
+ "computedAt": "2026-12-19T05:40:01.673095+00:00",
+ "durationMs": 0
 }

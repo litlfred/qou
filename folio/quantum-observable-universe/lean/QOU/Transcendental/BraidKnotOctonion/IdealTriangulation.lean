@@ -51,6 +51,7 @@
   -- Ref: [neumann-zagier1985] eq. (37)–(39)
 -/
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
+import QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer
 import BraidKnotOctonion.IdealTetrahedronShape
 
 namespace QOU.MathlibExt
@@ -62,7 +63,9 @@ open scoped UpperHalfPlane
 
 The shape algebra (`IdealTetrahedron`, `param`, `rotate`, `IdealTriangulation`,
 `SatisfiesEdgeEquations`) is in `BraidKnotOctonion.IdealTetrahedronShape`, with the same
-names; this file adds the dihedral angles (arguments) and the volume. -/
+names; this file adds the dihedral angles (arguments) and the volume. 
+Archimedean step: T3 angle_sum
+-/
 
 namespace IdealTetrahedron
 
@@ -78,15 +81,6 @@ tetrahedron, and the reason its angle sum is the Euclidean one. -/
 theorem angle_sum : T.angle₁ + T.angle₂ + T.angle₃ = π :=
   tetAngles_sum_eq_pi _ T.im_pos
 
-theorem angle₁_mem : 0 < T.angle₁ ∧ T.angle₁ < π :=
-  arg_mem_Ioo_of_im_pos _ T.im_pos
-
-theorem angle₂_mem : 0 < T.angle₂ ∧ T.angle₂ < π :=
-  arg_mem_Ioo_of_im_pos _ (tet_im_pos _ T.im_pos).1
-
-theorem angle₃_mem : 0 < T.angle₃ ∧ T.angle₃ < π :=
-  arg_mem_Ioo_of_im_pos _ (tet_im_pos _ T.im_pos).2
-
 /-- **The volume of an ideal tetrahedron**: `Λ(α) + Λ(β) + Λ(γ)`.
 
 This is Milnor's formula, and it is a *definition* here — the identification with
@@ -94,56 +88,12 @@ a hyperbolic volume in the metric sense is not available, see the module
 header. -/
 noncomputable def volume : ℝ := BlochWigner_lob T.shape
 
-theorem volume_eq_lob_sum :
-    T.volume = Lob T.angle₁ + Lob T.angle₂ + Lob T.angle₃ := rfl
-
-/-- **The volume in dilogarithm form** — Neumann–Zagier eq. (38)/(39).
-
-Equal to the angle form by `KummerRadial.kummer`.  Writing both and calling them
-equal is precisely the transport `BlochWignerLobachevsky.lean` used to forbid;
-it is licensed now that Kummer is proved on `{Im z > 0}`, where every
-`IdealTetrahedron` lives by construction. -/
-theorem volume_eq_dilog :
-    T.volume = (cLiTwoExt T.shape).im
-      + Real.log ‖(T.shape : ℂ)‖ * Complex.arg (1 - T.shape) :=
-  QOU.Knot.KummerRadial.kummer T.im_pos
-
-/-- The ideal-tetrahedron law of sines, `‖z‖ = sin θ₂ / sin θ₃`. -/
-theorem law_of_sines :
-    ‖(T.shape : ℂ)‖ = Real.sin T.angle₂ / Real.sin T.angle₃ :=
-  QOU.Knot.IdealTet.norm_eq_sin_div_sin T.im_pos
-
-/-- The argument of the `i`-th edge parameter is the `i`-th dihedral angle. -/
-theorem arg_param : ∀ i, (T.param i).arg = ![T.angle₁, T.angle₂, T.angle₃] i
-  | 0 => rfl
-  | 1 => rfl
-  | 2 => rfl
-
 /-! #### Relabelling, and volume invariance
 
 `z ↦ 1/(1−z)` does not change the tetrahedron — it changes which edge-pair is
 called "first".  The three dihedral angles are **cyclically permuted**, so the
 volume is unchanged.  This is not a coincidence to be checked numerically; it is
 `Lob a + Lob b + Lob c` being symmetric under cycling its arguments. -/
-
-/-- **The dihedral angles cycle under relabelling.** -/
-theorem rotate_angles :
-    T.rotate.angle₁ = T.angle₂ ∧ T.rotate.angle₂ = T.angle₃
-      ∧ T.rotate.angle₃ = T.angle₁ := by
-  refine ⟨rfl, ?_, ?_⟩
-  · show tetAngle₂ (1 / (1 - T.shape)) = tetAngle₃ T.shape
-    unfold tetAngle₂ tetAngle₃
-    rw [T.shape_cycle₂ T.shape_ne_zero T.one_sub_shape_ne_zero]
-  · show tetAngle₃ (1 / (1 - T.shape)) = tetAngle₁ T.shape
-    unfold tetAngle₃ tetAngle₁
-    rw [T.shape_cycle₃]
-
-/-- **The volume is invariant under relabelling** — the three `Λ` terms are
-merely permuted. -/
-@[simp] theorem volume_rotate : T.rotate.volume = T.volume := by
-  obtain ⟨h1, h2, h3⟩ := T.rotate_angles
-  rw [volume_eq_lob_sum, volume_eq_lob_sum, h1, h2, h3]
-  ring
 
 end IdealTetrahedron
 
@@ -156,18 +106,6 @@ variable {n : ℕ} (T : IdealTriangulation n)
 /-- **The volume of an ideal triangulation**: the sum of its tetrahedra's
 volumes. -/
 noncomputable def volume : ℝ := ∑ i, (T.tet i).volume
-
-@[simp] theorem volume_def : T.volume = ∑ i, (T.tet i).volume := rfl
-
-/-- The volume in dilogarithm form, termwise. -/
-theorem volume_eq_dilog :
-    T.volume = ∑ i, ((cLiTwoExt (T.tet i).shape).im
-      + Real.log ‖((T.tet i).shape : ℂ)‖ * Complex.arg (1 - (T.tet i).shape)) :=
-  Finset.sum_congr rfl fun i _ => (T.tet i).volume_eq_dilog
-
-@[simp] theorem volume_const (n : ℕ) (S : IdealTetrahedron) :
-    (const n S).volume = n * S.volume := by
-  simp [volume, const]
 
 end IdealTriangulation
 

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-07T09:30:06.088692+00:00",
-  "commitSha": "606e2462a815b762e02bffc9a71dafc1be890af1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:08:44.167939+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "brunnian_route_structurally_closed",
@@ -18,24 +18,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 21,
   "computation": "brunnian-route-feasibility",
   "scriptFile": "brunnian_route_feasibility_probe.py",
   "scriptHash": "3f784649e1c4",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/brunnian_route_feasibility_probe.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/brunnian_route_feasibility_probe.py"
   },
   "description": "Type check on whether the mu3 A=3 words admit a Brunnian re-expression, which would have collapsed the non-cyclic-perblock vs canonical-signed-trace question (the two coincide to machine precision on Brunnian families). They do not: 17 of 35 factors carry an identity admixture c*sigma + d*1 with d != 0, making the words Hecke algebra elements rather than braids, for which Brunnian-ness is undefined. The admixture is the canonical color-weighted averaged crossing and cannot be removed without abandoning that convention.",
   "data": {
@@ -49,9 +60,9 @@
         "is_braid_group_element": false,
         "brunnian_well_defined": false,
         "admixed_d_values": [
-          -0.209060298796,
-          -0.104530149398,
-          -0.10445824777
+          "-0.209060298795999993659577853577502537518739700317382812500000",
+          "-0.104530149397999996829788926788751268759369850158691406250000",
+          "-0.104458247769999998388890105616155778989195823669433593750000"
         ]
       },
       "3He": {
@@ -63,9 +74,9 @@
         "is_braid_group_element": false,
         "brunnian_well_defined": false,
         "admixed_d_values": [
-          -0.209060298796,
-          -0.104530149398,
-          -0.10445824777
+          "-0.209060298795999993659577853577502537518739700317382812500000",
+          "-0.104530149397999996829788926788751268759369850158691406250000",
+          "-0.104458247769999998388890105616155778989195823669433593750000"
         ]
       }
     }

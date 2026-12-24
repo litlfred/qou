@@ -79,6 +79,13 @@ PRECISION: mpmath end to end at 60 dps, seeded from `Q_50_DIGIT_STR` -- NOT the 
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
 import subprocess
@@ -90,10 +97,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/qou-substrat
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from mpmath import log, mp, mpf, nstr  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(60, mp.dps))
 
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
-
-mp.dps = 60
 
 # --- inputs, both from the corpus -------------------------------------------------
 BOND = {
@@ -168,7 +176,12 @@ def main() -> int:
         scan[name] = (m_pp, m_pn, d / r * 100)
         print(f"    {name}: best (m_pp,m_pn)=({m_pp},{m_pn})  b3/b2={nstr(val,10)}  "
               f"closest miss {nstr(d/r*100,6)} %")
-    print("    uniform (rho=1) reference miss: 55.98 %")
+    uniform_miss = min(
+        abs(m_pp + 2 * m_pn - 3 - r)
+        for m_pp in range(1, 7)
+        for m_pn in range(1, 7)
+    ) / r * 100
+    print(f"    uniform (rho=1) reference miss: {nstr(uniform_miss, 4)} %")
 
     a = [
         ("the derived kind weight does NOT reach the target under ANY identification tried",
@@ -180,9 +193,9 @@ def main() -> int:
         ("no carrier m in 1..6 closes it under either identification",
          scan["A"][2] > 5 and scan["B"][2] > 5),
         ("under the MULTIPLICATIVE reading the kind weight is WORSE than uniform",
-         scan["A"][2] > 55.98),
+         scan["A"][2] > uniform_miss),
         ("under the PRINCIPLED reading it IMPROVES on uniform but does not close",
-         5 < scan["B"][2] < 55.98),
+         5 < scan["B"][2] < uniform_miss),
         ("bond_pp > bond_pn: the SIGN of the kind-dependence is right, the magnitude is not",
          pp > pn),
     ]
@@ -232,7 +245,7 @@ def main() -> int:
         "allPassed": bool(ok),
     }
     out = Path(__file__).with_name("rho-pp-kind-weight-does-not-close-b3.witness.json")
-    out.write_text(json.dumps(w, indent=1) + "\n")
+    atomic_write_json(out, w, indent=1, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(Path(__file__).resolve().parents[2])}")
     return 0 if ok else 1
 
