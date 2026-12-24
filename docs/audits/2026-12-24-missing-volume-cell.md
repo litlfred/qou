@@ -95,7 +95,7 @@ rule at three neighbours is outside the range of s_k. It is not the cap either, 
 there and is applied separately. The rule is a third, independent choice. Any single rule that depends on the number
 of neighbours would have to reach 1 at three neighbours, with k = 1, and 1/[2] in the bulk, with k = 4. The two
 endpoints of s_k are 0.6127 and 0.4973, so a form q^(a − bk) with s = 1 at k = 1 and s = 1/[2] at k = 4 needs
-q^(3b) = [2], about q^6.8. Nothing in the corpus has that exponent. The pairing work found that bulk bonds may not
+q^(3b) = [2], about q^6.7. Nothing in the corpus has that exponent. The pairing work found that bulk bonds may not
 count as net binding at r0 = 1.172 fm (`docs/audits/2026-12-24-finer-spacing.md`, branch
 `claude/project-thread-tlhozq`). That question is open with the owner, so this section assumes neither reading.
 
