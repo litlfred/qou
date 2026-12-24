@@ -264,8 +264,9 @@ def main() -> int:
     )
 
     # ── 4. Bring-Schwinger G_F & Free-Neutron Lifetime tau_n ────────────
-    # Vev loop sign, owner ruling 2026-12-19 ("Switch to sigma=+1"); Lean `ewLoopSign`.
-    EW_LOOP_SIGN = 1
+    # Vev loop sign, owner ruling 2026-12-24 22:35Z ("promote the σ = -1 custodial");
+    # Lean `ewLoopSign` + `QOU.StandardModel.ElectroweakVevCustodialClosure` (PR #18917).
+    EW_LOOP_SIGN = -1
     n_v_tree = q0 * (q2 / two) * q4 * q6 * q8
     t_ew = n_v_tree + one / pi
     h_hab = q2 / (eight * pi)

@@ -11,10 +11,12 @@ loop both closures are `SU(2)`-invariant, and the ε closure needs a hypercharge
 (`eps_closure_hypercharge_vanish`).
 
 Owner choice 2026-12-19 (01:09Z), "Keep ε as a named premise": the vev loop sign `σ = -1` is stated
-as the hypothesis class `EwLoopClosedThroughEps` (no instance). Under the later owner ruling
+as the hypothesis class `EwLoopClosedThroughEps` (no instance). Under the interim owner ruling
 2026-12-19 (12:16Z, "Switch to σ=+1", `docs/audits/2026-12-19-vev-loop-sign-plus.md`), the active
-fixed-point sign is `ewLoopSign = +1` (shared with EM), and `EwLoopClosedThroughEps` names the
-`σ = -1` fallback premise.
+fixed-point sign was temporarily `ewLoopSign = +1`. Following the custodial `SU(2)_L × SU(2)_R`
+bidoublet closure discharging Obstructions 1 & 2 (`QOU.StandardModel.ElectroweakVevCustodialClosure`,
+PR #18917), owner ruling 2026-12-24 (22:35Z, "promote the σ = -1 custodial") restored the active
+production sign to `ewLoopSign = -1`.
 
 * `eps_closure_iff_sigma_neg_one`: with `[2] = q + qi` cancellable, a signed loop `σ [2]` is the ε
   loop exactly when `σ = -1`. So "closed through ε" and "σ = -1" are one statement.
