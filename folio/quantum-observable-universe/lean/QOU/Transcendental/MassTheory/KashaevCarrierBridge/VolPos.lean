@@ -9,6 +9,7 @@ nothing is wired.
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 
 namespace QOU.Transcendental.MassTheory.KashaevCarrier
 

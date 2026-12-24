@@ -5,10 +5,11 @@ in Q[q] (r_pe is the rational CAL input below). Its real roots in (1, 3] are iso
 (sympy real_roots, CRootOf); X_n is evaluated at each root only at the end, as a closed-form cut.
 """
 from sympy import Rational, symbols, together, fraction, Poly, real_roots
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 # Labelled input table (CODATA 2022). r_pe is the CAL input; m_mu/m_e is used only to compare.
 INPUTS = {
-    "r_pe": Rational("1836.152673426"),
+    "r_pe": Rational(_codata_value("proton-electron mass ratio")),
     "m_mu_over_m_e": Rational("206.7682827"),
 }
 

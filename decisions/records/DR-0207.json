@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L176",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L176",
+      "ref": "docs/coordination/owner-rulings.md#L370",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L370",
       "quote": "Proton pin (as done)"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 176"
+      "note": "from owner-rulings.md line 370"
     }
   ],
   "summary": "The introduction headlines the proton pin",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L176",
+  "targetLabel": "docs/coordination/owner-rulings.md#L370",
   "tags": {
     "roles": [
       "adjudicator",

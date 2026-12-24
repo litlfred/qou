@@ -360,5 +360,10 @@
         }
       ]
     }
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T18:58:30.697340+00:00",
+  "scriptFile": "posthoc_isospin_probe.py",
+  "scriptHash": "f20505365336",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

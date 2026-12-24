@@ -1,0 +1,59 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fbf815828b6f",
+          "ts": "7bc5aa6bb699",
+          "lean": "7a2063c07f15",
+          "lean_statement": "3d72c2c0634a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:38:23.816Z",
+        "reviewed_sha": "9fa891c038dfe5294759e5b6da93cafe2d1f6639",
+        "evidence": "Narrative and Lean (jones_markov_trace_closure) agree clause by clause: uniqueness, block weights, radical, Temperley-Lieb quotient, and the Jones polynomial of a closed braid through a linear functional on the Hecke algebra, its two stabilisations and uniqueness; existence by the state sum."
+      },
+      {
+        "field_hash": {
+          "md": "33df4b33e1db",
+          "ts": "7bc5aa6bb699",
+          "lean": "7a2063c07f15",
+          "lean_statement": "3d72c2c0634a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:39:40.797Z",
+        "reviewed_sha": "53f2add1240ec6533805cdd5b8b08a1c2a52296b",
+        "evidence": "Same argument as jones_markov_trace_closure, clause by clause; one sentence reworded since the last review."
+      },
+      {
+        "field_hash": {
+          "md": "33df4b33e1db",
+          "ts": "7bc5aa6bb699",
+          "lean": "7a2063c07f15",
+          "lean_statement": "3d72c2c0634a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:27:30.505Z",
+        "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
+        "evidence": "Lean reference is now the complex case, with block separation discharged from q not a root of unity; statement without the numerical value."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:27:30.505Z"
+}

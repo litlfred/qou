@@ -1,8 +1,4 @@
-import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep
-import HeckeTemperleyLieb.BraidHeckeFactor
-import QOU.Core.KZTwoStrandHecke
-import Mathlib.Tactic.Module
-
+import QOU.Transcendental.HeckeTemperleyLieb.KZTwoStrandHecke.KzBraidRepTwoSigma
 /-!
 # The two-strand KZ holonomy satisfies the Hecke quadratic, exactly
 
@@ -34,6 +30,9 @@ generator.
 
 For the real pin, the coupling is purely imaginary, so `q = e^{2πiκ}` is a positive real;
 no numerical value is used here.
+
+Archimedean step: T2 kzTwoStrand_isHeckeQuad. Steps 1 to 8 are one per module in the
+`KZTwoStrandHecke/` chain, ending at `KzBraidRepTwoSigma`.
 -/
 
 namespace QOU.Mass.KZTwoStrandHecke
@@ -42,117 +41,14 @@ open Set Complex _root_.KZHolonomy QOU.MathlibExt.Braid QOU.Mass.BraidHeckeFacto
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
-/-! ## The eigenprojections of an involution
-
-`eP`, `eM`, their idempotent relations, `split_hecke` and `resid_mul_eP`/`resid_mul_eM` are
-ring-level and live in `QOU.Core.KZTwoStrandHecke` (same namespace), stated for an algebra over a
-commutative ring in which `2` is a unit; here they are used at `R = ℂ`. -/
-
-/-! ## The explicit fundamental solution -/
-
-section Solution
-
-variable (P : A) (θ c : ℂ)
-
-/-- `U(t) = e^{tθ(1−c)} e₊ + e^{−tθ(1+c)} e₋`. -/
-noncomputable def Usol (t : ℝ) : A :=
-  Complex.exp (t * (θ * (1 - c))) • eP ℂ P + Complex.exp (t * (-(θ * (1 + c)))) • eM ℂ P
-
-lemma hasDerivAt_cexp_mul (a : ℂ) (t : ℝ) :
-    HasDerivAt (fun s : ℝ => Complex.exp (s * a)) (a * Complex.exp (t * a)) t := by
-  have h := ((hasDerivAt_id' t).ofReal_comp.mul_const a).cexp
-  convert h using 1
-  simp only [ofReal_one, one_mul]
-  ring
-
-variable {P}
-
-theorem usol_isFundSol (hP : P * P = 1) :
-    IsFundSol (fun _ : ℝ => θ • (P - algebraMap ℂ A c)) (Usol P θ c) := by
-  refine ⟨?_, fun t _ => ?_⟩
-  · simp only [Usol, ofReal_zero, zero_mul, Complex.exp_zero, one_smul]
-    exact eP_add_eM (two_ne_zero (α := ℂ)).isUnit
-  · refine HasDerivAt.hasDerivWithinAt ?_
-    have h := ((hasDerivAt_cexp_mul (θ * (1 - c)) t).smul_const (eP ℂ P)).add
-      ((hasDerivAt_cexp_mul (-(θ * (1 + c))) t).smul_const (eM ℂ P))
-    convert h using 1
-    simp only [Usol, mul_add, mul_smul_comm, resid_mul_eP hP, resid_mul_eM hP, smul_smul]
-    congr 1 <;> rw [mul_comm]
-
-end Solution
-
-/-! ## The two-strand KZ computation -/
-
-section KZ
-
-lemma eArc'_eq (t : ℝ) : eArc' t = (Real.pi * I) * eArc t := by
-  apply Complex.ext <;> simp [eArc, eArc'] <;> ring
-
-lemma eArc_ne_zero (t : ℝ) : eArc t ≠ 0 := by
-  intro h
-  have h1 := congrArg Complex.re h
-  have h2 := congrArg Complex.im h
-  rw [eArc_re] at h1
-  rw [eArc_im] at h2
-  simp only [zero_re, zero_im] at h1 h2
-  have := Real.sin_sq_add_cos_sq (Real.pi * t)
-  rw [h1, h2] at this
-  norm_num at this
-
-lemma dlog_two (t : ℝ) :
-    (-(eArc' t / 2) - eArc' t / 2) / (((0 : ℕ) : ℂ) + 1 / 2 - eArc t / 2 -
-      (((0 : ℕ) : ℂ) + 1 / 2 + eArc t / 2)) = Real.pi * I := by
-  have he := eArc_ne_zero t
-  rw [eArc'_eq]
-  have h1 : -((Real.pi * I) * eArc t / 2) - (Real.pi * I) * eArc t / 2 =
-      (Real.pi * I) * (-eArc t) := by ring
-  have h2 : ((0 : ℕ) : ℂ) + 1 / 2 - eArc t / 2 - (((0 : ℕ) : ℂ) + 1 / 2 + eArc t / 2) =
-      -eArc t := by ring
-  rw [h1, h2, mul_div_assoc, div_self (neg_ne_zero.2 he), mul_one]
-
 variable (ρ : Equiv.Perm (Fin 2) →* A) (κ c : ℂ)
-
-/-- **The two-strand KZ coefficient is constant** along the half-turn:
-`ω(γ₀(t))(γ₀'(t)) = θ (ρ(s₀) − c)` with `θ = 2πiκ`. -/
-theorem kzForm_genPath_two (t : ℝ) :
-    kzForm ρ κ c (genPath (0 : Fin 1) t) (genPath' (0 : Fin 1) t) =
-      (2 * κ * (Real.pi * I)) • (ρ (adjSwap (0 : Fin 1)) - algebraMap ℂ A c) := by
-  rw [kzForm_apply]
-  have hs : Equiv.swap (1 : Fin 2) 0 = Equiv.swap 0 1 := Equiv.swap_comm _ _
-  have hadj : adjSwap (0 : Fin 1) = Equiv.swap (0 : Fin 2) 1 := rfl
-  have hd01 : dlogPair (genPath (0 : Fin 1) t) (genPath' (0 : Fin 1) t) 0 1 = Real.pi * I := by
-    simp only [dlogPair, genPath, genPath']
-    simpa using dlog_two t
-  have hd10 : dlogPair (genPath (0 : Fin 1) t) (genPath' (0 : Fin 1) t) 1 0 = Real.pi * I := by
-    rw [dlogPair_comm, hd01]
-  simp only [kzOp, Fin.sum_univ_two, dlogPair_self, zero_smul, zero_add, add_zero, hd01, hd10,
-    hs, hadj]
-  module
-
 variable [CompleteSpace A]
 
-/-- **The two-strand KZ transport in closed form** (at time `1`). -/
-theorem genFund_two_one :
-    genFund ρ κ c (0 : Fin 1) 1 = Usol (ρ (adjSwap (0 : Fin 1))) (2 * κ * (Real.pi * I)) c 1 := by
-  have hspec := genFund_spec ρ κ c (0 : Fin 1)
-  unfold IsTransport at hspec
-  have hfun : (fun t => kzForm ρ κ c (genPath (0 : Fin 1) t) (genPath' (0 : Fin 1) t)) =
-      fun _ => (2 * κ * (Real.pi * I)) • (ρ (adjSwap (0 : Fin 1)) - algebraMap ℂ A c) :=
-    funext (kzForm_genPath_two ρ κ c)
-  rw [hfun] at hspec
-  exact hspec.eqOn continuousOn_const (usol_isFundSol _ _ (rho_adjSwap_sq ρ))
-    ⟨zero_le_one, le_rfl⟩
+/-! ## The Hecke quadratic
 
-/-- **The image of the Artin generator in closed form.** With `P = ρ(s₀)`, `θ = 2πiκ`:
-`θ(σ₀) = e^{θ(1−c)} e₊ − e^{−θ(1+c)} e₋`. -/
-theorem kzBraidRep_two_σ :
-    ((kzBraidRep ρ κ c (σ (0 : Fin 1)) : Aˣ) : A) =
-      Complex.exp (2 * κ * (Real.pi * I) * (1 - c)) • eP ℂ (ρ (adjSwap (0 : Fin 1))) -
-        Complex.exp (-(2 * κ * (Real.pi * I) * (1 + c))) • eM ℂ (ρ (adjSwap (0 : Fin 1))) := by
-  have hP := rho_adjSwap_sq ρ
-  rw [kzBraidRep_σ, genFund_two_one, Usol, mul_add, mul_smul_comm, mul_smul_comm, P_mul_eP hP,
-    P_mul_eM hP, smul_neg, ← sub_eq_add_neg]
-  simp only [ofReal_one, one_mul]
+The explicit solution and the KZ computation (steps 1 to 8) are one per module in the
+`KZTwoStrandHecke/` chain, which this file imports; `eP`, `eM` and the ring-level lemmas are in
+`QOU.Core.KZTwoStrandHecke`. -/
 
 /-- **The two-strand KZ generator satisfies the Hecke quadratic.** With `θ = 2πiκ`,
 `q = e^{θ}` and `s = e^{θc}`, the rescaled generator `β = s • θ(σ₀)` satisfies
@@ -181,6 +77,5 @@ noncomputable def heckeOfKZTwoStrand :
   heckeOfBraidRepOfZero (s := Complex.exp (2 * κ * (Real.pi * I) * c)) (kzBraidRep ρ κ c)
     (fun _ => kzTwoStrand_isHeckeQuad ρ κ c)
 
-end KZ
 
 end QOU.Mass.KZTwoStrandHecke

@@ -14,24 +14,25 @@ from mpmath import mp, mpf, log
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
-mp.dps = 50
-q = mpf(Q_50_DIGIT_STR)
-L = log(q)
-tau_e = q**3 * (q**4 + 1) / (q**2 + 1)**2
-c = 1 / (-log(tau_e))
-E0 = 1 / (q * (q - 1))
-M = mpf("1836.152673426")
-print("model, derived unit: flavour cell (k=2) / m_e", mp.nstr(2 * L * c, 15))
-print("model, log chart: proton mass in nats M/|c|", mp.nstr(M / c, 12))
-print()
-print("-- comparison boundary (data enter only here) --")
-from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-me = +_CODATA_M_E
-for uname, u in (("derived |c|", c), ("E0 (comparison)", E0)):
-    for lab, t in (("CODATA m_n-m_p 1.29333", mpf("1.29333205")),
-                   ("GLR 2020 QCD 1.87", mpf("1.87")),
-                   ("BMW 2015 QCD 2.52", mpf("2.52"))):
-        nats = t / me / u
-        print(f"{uname:16s} {lab:24s} needs {mp.nstr(nats, 6):>8s} nats, k = {mp.nstr(nats / L, 6)}")
+with mp.workdps(max(50, mp.dps)):
+    q = Q_MP
+    L = log(q)
+    tau_e = q**3 * (q**4 + 1) / (q**2 + 1)**2
+    c = 1 / (-log(tau_e))
+    E0 = 1 / (q * (q - 1))
+    from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+    M = mpf(_codata_value("proton-electron mass ratio"))
+    print("model, derived unit: flavour cell (k=2) / m_e", mp.nstr(2 * L * c, 15))
+    print("model, log chart: proton mass in nats M/|c|", mp.nstr(M / c, 12))
+    print()
+    print("-- comparison boundary (data enter only here) --")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E
+    for uname, u in (("derived |c|", c), ("E0 (comparison)", E0)):
+        for lab, t in (("CODATA m_n-m_p 1.29333", mpf("1.29333205")),
+                       ("GLR 2020 QCD 1.87", mpf("1.87")),
+                       ("BMW 2015 QCD 2.52", mpf("2.52"))):
+            nats = t / me / u
+            print(f"{uname:16s} {lab:24s} needs {mp.nstr(nats, 6):>8s} nats, k = {mp.nstr(nats / L, 6)}")

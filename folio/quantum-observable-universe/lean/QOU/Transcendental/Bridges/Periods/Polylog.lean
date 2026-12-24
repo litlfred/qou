@@ -1,6 +1,7 @@
 import QOU.Core.PolylogStep
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
+import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit.PartialProductLogEqMseries
 import Mathlib.Analysis.PSeries
 
 /-!

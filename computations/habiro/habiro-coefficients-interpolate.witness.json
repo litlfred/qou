@@ -8,7 +8,7 @@
     "prop:full-pole-structure-mass-trace",
     "thm:knot-mass-formula-unified"
   ],
-  "timestamp": "2026-11-21T12:13:26.317223+00:00",
+  "timestamp": "2026-12-23T10:49:09.536623+00:00",
   "polynomial_q_not_applicable": true,
   "parameters": {
     "q_0": "1.1099785827513808075916690956107688798744991218736",
@@ -19,32 +19,32 @@
       "Z": 1,
       "N": 0,
       "include_inter": false,
-      "tr_M_q0_numerical_60dps": "0.629328402202921918165345746778485927600219400634332259631856",
-      "walltime_sec": 0.04893159866333008
+      "tr_M_q0_numerical_60dps": "0.6293284022029219181653457467784859276002194006343322596318573872136797",
+      "walltime_sec": "0.296"
     },
     "n (neutron, A=1)": {
       "Z": 0,
       "N": 1,
       "include_inter": false,
-      "tr_M_q0_numerical_60dps": "0.475133517155682212506090232675005799558407634708720287213564",
-      "walltime_sec": 0.0010654926300048828
+      "tr_M_q0_numerical_60dps": "0.4751335171556822125060902326750057995584076347087202872135649160213151",
+      "walltime_sec": "0.006"
     },
     "D (deuteron, A=2)": {
       "Z": 1,
       "N": 1,
       "include_inter": true,
-      "tr_M_q0_numerical_60dps": "0.151968339204231607592665697751066141271240964655247395741203",
-      "walltime_sec": 0.0603179931640625
+      "tr_M_q0_numerical_60dps": "0.1519683392042316075926656977510661412712409646552473957412038299524202",
+      "walltime_sec": "0.278"
     }
   },
   "scriptFile": "habiro_coefficients_interpolate.py",
-  "scriptHash": "3f646f58b3fc",
-  "scriptCommitSha": "0d4e4a005e3e7a4d358ab3816a8825ea69dac169",
-  "commitSha": "09dd8eefb141b854f05e77240fa1f71637239023",
+  "scriptHash": "6e6c939b3609",
+  "scriptCommitSha": "1d6c1fe85f652521e4ab64692613813695073de5",
+  "commitSha": "1d6c1fe85f652521e4ab64692613813695073de5",
   "engine": "mpmath",
-  "computedAt": "2026-11-21T12:13:26.455930+00:00",
+  "computedAt": "2026-12-23T10:49:09.602108+00:00",
   "durationMs": 0,
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

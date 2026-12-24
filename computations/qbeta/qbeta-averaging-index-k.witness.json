@@ -100,8 +100,13 @@
     "corpus_k": "-0.006592397578743054"
   },
   "provenance": {
-    "headSha": "eacf7ca73101030f04c9f788e9f705839bef23c3",
+    "headSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b",
     "producer": "computations/qbeta/qbeta_averaging_index_k_probe.py",
-    "elapsed_s": 0.008
-  }
+    "elapsed_s": 0.025
+  },
+  "engine": "python",
+  "computedAt": "2026-12-23T06:47:43.706879+00:00",
+  "scriptFile": "qbeta_averaging_index_k_probe.py",
+  "scriptHash": "9576f55c9120",
+  "commitSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b"
 }

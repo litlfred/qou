@@ -25,7 +25,7 @@
 //! survives both readings, and is all this note relies on, is that there is
 //! exactly ONE null direction.
 //!
-//! **So there is no 6×6 inverse, and [`gram_inverse`] is gone.** Use
+//! **So there is no 6×6 inverse, and `gram_inverse` is gone.** Use
 //! [`gram_quotient_inverse`] — the Moore–Penrose inverse on `H_3(q)/rad` —
 //! and [`gram_radical`] for the null direction. `gram_inverse` was NOT
 //! repointed at the pseudoinverse: they differ exactly on the radical, and
@@ -190,7 +190,7 @@ pub fn gram_matrix(q: f64) -> [[f64; 6]; 6] {
 /// Gram matrix under the CORRECT Markov trace ([`trace_weights_markov`]).
 ///
 /// SINGULAR by construction — see [`gram_radical`]. Use
-/// [`gram_quotient_inverse`] rather than [`gram_inverse`] with this.
+/// [`gram_quotient_inverse`] rather than `gram_inverse` with this.
 pub fn gram_matrix_markov(q: f64) -> [[f64; 6]; 6] {
     // Now identical to `gram_matrix`; see `trace_weights_markov`.
     gram_matrix(q)
@@ -215,7 +215,7 @@ pub fn gram_radical(q: f64) -> [f64; 6] {
 /// Inverse of the Markov trace form on the quotient `H_3(q)/rad`.
 ///
 /// The Moore–Penrose pseudoinverse of [`gram_matrix_markov`], and the honest
-/// replacement for [`gram_inverse`] under convention D: that form is singular,
+/// replacement for `gram_inverse` under convention D: that form is singular,
 /// so a 6×6 inverse does not exist and Gauss–Jordan on it either panics or
 /// inverts rounding noise.
 ///
@@ -698,6 +698,10 @@ mod tests {
         assert_eq!(Q_0, qou_constants::q0::proton(320).to_f64());
     }
 
+    fn parse_ref(s: &str) -> f64 {
+        s.parse().expect("pinned reference decimal")
+    }
+
     #[test]
     fn z_at_q0_matches_python() {
         // Pin history:
@@ -711,9 +715,9 @@ mod tests {
         // a drift instead of a bare inequality, but the two sides now agree
         // exactly at the proton pin.
         let z = markov_z(Q_0);
-        assert!((z - 0.6126880371464652).abs() < 1e-14, "z = {}", z);
+        assert!((z - parse_ref("0.6126880371464652")).abs() < 1e-14, "z = {}", z);
         // Guard the re-pin directly: this is NOT the muon-pin value.
-        assert!((z - 0.6126880505455892).abs() > 1e-9, "still on the muon pin");
+        assert!((z - parse_ref("0.6126880505455892")).abs() > 1e-9, "still on the muon pin");
     }
 
     #[test]
@@ -963,17 +967,18 @@ mod tests {
     /// does not prejudge, that decision.
     #[test]
     fn quotient_inverse_matches_python_pinv() {
-        const Q_PROTON: f64 = qou_named_inputs::Q0_PROTON_PIN_16DP;
-        let p = gram_quotient_inverse(Q_PROTON);
+        let q_proton = qou_named_inputs::Q0_PROTON_PIN_16DP;
+        let p = gram_quotient_inverse(q_proton);
         // pyhecke.gram.G_PINV row 0 at the proton pin.
         let expected_row0 = [
-            0.9012212173018036,
-            0.12260020756551251,
-            0.1226002075655125,
-            -0.40169476804296567,
-            -0.40169476804296567,
-            0.03862177933380513,
-        ];
+            "0.9012212173018036",
+            "0.12260020756551251",
+            "0.1226002075655125",
+            "-0.40169476804296567",
+            "-0.40169476804296567",
+            "0.03862177933380513",
+        ]
+        .map(parse_ref);
         for j in 0..6 {
             assert!(
                 (p[0][j] - expected_row0[j]).abs() < 1e-9,
@@ -998,51 +1003,52 @@ mod tests {
     /// immaterial at `n = 3`, rather than an assumption.
     #[test]
     fn tl_gram_matches_python_at_q0() {
-        const PY: [[f64; 5]; 5] = [
+        const PY: [[&str; 5]; 5] = [
             [
-                1.0,
-                0.61268803714646525,
-                0.61268803714646525,
-                0.37538663086238838,
-                0.37538663086238838,
+                "1.0",
+                "0.61268803714646525",
+                "0.61268803714646525",
+                "0.37538663086238838",
+                "0.37538663086238838",
             ],
             [
-                0.61268803714646525,
-                1.1280887441143538,
-                0.37538663086238838,
-                0.69116647835844453,
-                0.69116647835844453,
+                "0.61268803714646525",
+                "1.1280887441143538",
+                "0.37538663086238838",
+                "0.69116647835844453",
+                "0.69116647835844453",
             ],
             [
-                0.61268803714646525,
-                0.37538663086238838,
-                1.1280887441143538,
-                0.69116647835844453,
-                0.69116647835844453,
+                "0.61268803714646525",
+                "0.37538663086238838",
+                "1.1280887441143538",
+                "0.69116647835844453",
+                "0.69116647835844453",
             ],
             [
-                0.37538663086238838,
-                0.69116647835844453,
-                0.69116647835844453,
-                0.51988210134553457,
-                1.2725842145975,
+                "0.37538663086238838",
+                "0.69116647835844453",
+                "0.69116647835844453",
+                "0.51988210134553457",
+                "1.2725842145975",
             ],
             [
-                0.37538663086238838,
-                0.69116647835844453,
-                0.69116647835844453,
-                1.2725842145975,
-                0.51988210134553457,
+                "0.37538663086238838",
+                "0.69116647835844453",
+                "0.69116647835844453",
+                "1.2725842145975",
+                "0.51988210134553457",
             ],
         ];
         let g = gram_matrix_tl(Q_0);
         for i in 0..5 {
             for j in 0..5 {
+                let want = parse_ref(PY[i][j]);
                 assert!(
-                    (g[i][j] - PY[i][j]).abs() < 1e-12,
+                    (g[i][j] - want).abs() < 1e-12,
                     "entry ({i},{j}): rust {} vs python {}",
                     g[i][j],
-                    PY[i][j]
+                    want
                 );
             }
         }

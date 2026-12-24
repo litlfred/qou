@@ -1,11 +1,11 @@
 {
   "engine": "python-int",
   "engineVersion": "exact integer enumeration",
-  "computedAt": "2026-08-01T20:58:55.556133+00:00",
-  "commitSha": "d19e2296edf94740b41648f9021c032f4a656506",
+  "computedAt": "2026-12-22T16:36:32.872096+00:00",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "scriptFile": "computations/probes/arrow_a_s3_index_invariance_correction.py",
-  "scriptHash": "a87a484b8ced",
-  "scriptCommitSha": "d19e2296edf94740b41648f9021c032f4a656506",
+  "scriptHash": "4d607ca8ac6b",
+  "scriptCommitSha": "unknown",
   "description": "CORRECTION to #4498: the 3D-index is S\u2083-invariant (trivial isotypic only); no graded standard component exists; S\u2083 is vacuous for arrow (A); tr_M's [2,1] standard structure is categorical, not index-sourced. Audit-only.",
   "auditOnly": true,
   "parameters": {
@@ -27,5 +27,8 @@
     "correction": "#4498 conflated rep-space (240 std) with the index vector (trivial only); no graded standard component exists to build from.",
     "corrected_finding": "S3 vacuous for (A); tr_M [2,1]-standard structure is categorical/Hecke, not sourced by the trivial-only 3D-index.",
     "verdict_ok": true
-  }
+  },
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

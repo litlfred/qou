@@ -3,7 +3,7 @@
   "tool": {
     "id": "crate-qou-modular",
     "title": "Rust crate qou-modular (crates/qou-modular)",
-    "description": "Skeleton: residues modulo 31-bit primes, Chinese remaindering, rational reconstruction and the multi-modular driver (GPU proposes, exact CPU path checks), plus an f64 interval for CPU-side readings. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-modular/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+    "description": "Residues modulo 31-bit primes, Chinese remaindering, rational reconstruction and the multi-modular driver (GPU proposes, exact CPU path checks), plus a fixed-point interval for CPU-side readings. Pure Rust, builds to wasm32. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-modular/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
     "install": {
       "none": true
     },

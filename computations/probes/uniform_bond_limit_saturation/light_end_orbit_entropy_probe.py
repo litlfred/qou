@@ -46,26 +46,30 @@ from codata_constants import (  # noqa: E402
 )
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
+sys.path.insert(0, str(COMP / "qbeta"))
+import qbeta_e0  # noqa: E402
+
 try:
     from witness_base import WitnessBuilder  # noqa: E402
 except ImportError:  # pragma: no cover
     WitnessBuilder = None
 
-mp.mp.dps = 50
-q = mp.mpf(Q_50_DIGIT_STR)
-# E0 read from the dashboard witness that carries it at full precision, not
-# typed to 11 digits (witness_value_copy_audit).
-with open(COMP / "per-observable-100x-status.witness.json", encoding="utf-8") as _fh:
-    E0 = mp.mpf(json.load(_fh)["data"]["qbeta_ruled_base"]["E0_MeV"])
-# ln tr(x) per nucleon, read from the producing witness at full precision
-# (was typed to 14 digits; bean qou-q5pf).
-with open(HERE / "uniform-bond-limit-saturation.witness.json",
-          encoding="utf-8") as _fh:
-    LT1 = mp.mpf(json.load(_fh)["data"]["lt1_per_nucleon_ln_tr"])
-AME = {2: AME_B_DEUTERON_MEV_VALIDATION, 3: AME_B_TRITIUM_MEV_VALIDATION}  # comparison only
-# junction-only uniform limit at q0, power average to L = 1024, produced by junction_uniform_limit_q0.py
-# (same directory; A = 2 about 1 min, A = 3 about 10 min) on the bond_rules_length_bound representation
-JUNC_Q0 = {2: mp.mpf("4.822697666"), 3: mp.mpf("11.39945146")}
+with mp.workdps(max(50, mp.mp.dps)):
+    q = mp.mpf(Q_50_DIGIT_STR)
+    # Tower E0 = m_e/(q0(q0-1))/(1-hbar_q^2), derived (bean qou-q5pf). This is the
+    # E0 that junction_uniform_limit_q0.py used for JUNC_Q0 below, so K4 compares
+    # like with like. The dashboard's qbeta_ruled_base E0 (4.545 MeV) is a
+    # different scale and broke K4 at A = 2, 3.
+    E0 = qbeta_e0.tower_summed()
+    # ln tr(x) per nucleon, read from the producing witness at full precision
+    # (was typed to 14 digits; bean qou-q5pf).
+    with open(HERE / "uniform-bond-limit-saturation.witness.json",
+              encoding="utf-8") as _fh:
+        LT1 = mp.mpf(json.load(_fh)["data"]["lt1_per_nucleon_ln_tr"])
+    AME = {2: AME_B_DEUTERON_MEV_VALIDATION, 3: AME_B_TRITIUM_MEV_VALIDATION}  # comparison only
+    # junction-only uniform limit at q0, power average to L = 1024, produced by junction_uniform_limit_q0.py
+    # (same directory; A = 2 about 1 min, A = 3 about 10 min) on the bond_rules_length_bound representation
+    JUNC_Q0 = {2: mp.mpf("4.822697666"), 3: mp.mpf("11.39945146")}
 
 
 def three_cycle(n, s):
@@ -104,6 +108,11 @@ def qi(n):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks, rows = {}, {}
     for A in (2, 3, 4, 5):
         n, allv, junc = vertex_sets(A)

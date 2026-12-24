@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.ChiralityDualSpaceDerivation.chirality_dual_space_derivation",
     validation: "not_checked",
   },
-  uses: ["prop:chirality-writhe-ribbon-derivation"],
+  uses: ["prop:chirality-writhe-ribbon-derivation", "prop:chirality-self-pairing-values"],
   proofs: ["prf:chirality-dual-space-derivation"],
   tags: [
     "chirality",

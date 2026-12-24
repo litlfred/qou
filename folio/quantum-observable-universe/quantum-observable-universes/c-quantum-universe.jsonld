@@ -14,7 +14,9 @@
   "kind": "example",
   "title": "Archimedean realisation: quantum universe",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb",
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-universe",
   "cites": [

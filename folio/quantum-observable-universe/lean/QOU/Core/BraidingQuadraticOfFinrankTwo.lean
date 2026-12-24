@@ -9,74 +9,63 @@ statement about two scalars, true for any ring with `−1`, and says nothing abo
 
 This module proves the statement the axiom was meant to carry, with the braiding in it:
 
-* `exists_quadratic_of_finrank_eq_two` — if `A` is an algebra over a field `R` with
-  `finrank R A = 2` (the case `A = End(V ⊗ V)` for a semisimple category in which `V ⊗ V` has two
-  non-isomorphic simple summands, e.g. `S²V ⊕ Λ²V`, Kassel 1995 Ch. VIII), and `β ∈ A` is not a
-  scalar, then `β² = a·β + b` for some `a b : R`.
+* `exists_quadratic_of_finrank_eq_two` — if `A` is an algebra over a commutative ring `R`, free of
+  rank 2 (the case `A = End(V ⊗ V)` for a semisimple category in which `V ⊗ V` has two
+  non-isomorphic simple summands, e.g. `S²V ⊕ Λ²V`, Kassel 1995 Ch. VIII), then every `β ∈ A` has
+  `β² = a·β + b` for some `a b : R`.
 * `sq_eq_of_eigen` — every eigenvalue `λ` of `β` on any `A`-module satisfies `λ² = a·λ + b`.
-* `sum_and_prod_of_two_eigen` — two **distinct** eigenvalues have `λ₁ + λ₂ = a` and
+* `sum_and_prod_of_two_eigen` — two eigenvalues whose difference is not a zero divisor have `λ₁ + λ₂ = a` and
   `λ₁·λ₂ = −b`.
 * `prod_eigen_eq_neg_one_iff` — so `λ₁·λ₂ = −1` holds **iff `b = 1`**.
 
 **Scope, stated plainly.** The product `−1` is not derived. It is the normalisation `b = 1`, and
 rescaling `β ↦ c·β` (`c ≠ 0`) changes `b` to `c²·b`, so it is a choice of scale available exactly
 when `b` is a nonzero square. Semisimplicity and `finrank = 2` are hypotheses, not consequences of
-the QOU axioms. Generic field `R`; no ordering, no `ℝ`.
+the QOU axioms. Generic commutative ring `R`; no ordering, no `ℝ`.
 
 References: Kassel (1995) `[kassel1995]` Ch. VIII and XIII.
 -/
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import Mathlib.LinearAlgebra.Charpoly.Basic
 
 set_option autoImplicit false
 
 namespace QOU.Core.BraidingQuadratic
 
-variable {R A : Type*} [Field R] [Ring A] [Algebra R A]
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- `1` and a non-scalar `β` are linearly independent. -/
-theorem linearIndependent_one_of_not_scalar [Nontrivial A] (β : A)
-    (hβ : β ∉ Set.range (algebraMap R A)) :
-    LinearIndependent R ![(1 : A), β] := by
-  rw [LinearIndependent.pair_iff]
-  intro s t hst
-  by_cases ht : t = 0
-  · subst ht
-    rw [zero_smul, add_zero] at hst
-    exact ⟨(smul_eq_zero.mp hst).resolve_right one_ne_zero, rfl⟩
-  · exfalso
-    apply hβ
-    refine ⟨-(t⁻¹ * s), ?_⟩
-    have h2 : t • β = -(s • (1 : A)) := eq_neg_of_add_eq_zero_right hst
-    calc algebraMap R A (-(t⁻¹ * s)) = t⁻¹ • -(s • (1 : A)) := by
-          rw [Algebra.algebraMap_eq_smul_one, smul_neg, smul_smul, neg_smul]
-      _ = t⁻¹ • (t • β) := by rw [h2]
-      _ = β := by rw [smul_smul, inv_mul_cancel₀ ht, one_smul]
-
-/-- **Quadratic relation.** In an `R`-algebra of dimension 2, every non-scalar element satisfies
-`β² = a·β + b` for some `a b : R`. -/
-theorem exists_quadratic_of_finrank_eq_two [FiniteDimensional R A]
-    (h2 : Module.finrank R A = 2) (β : A) (hβ : β ∉ Set.range (algebraMap R A)) :
+/-- **Quadratic relation.** In an `R`-algebra that is free of rank 2, every element satisfies
+`β² = a·β + b` for some `a b : R`. This is Cayley–Hamilton for left multiplication by `β`, so it
+holds over any commutative ring and for scalars too. -/
+theorem exists_quadratic_of_finrank_eq_two [Module.Free R A] [Module.Finite R A]
+    (h2 : Module.finrank R A = 2) (β : A) :
     ∃ a b : R, β ^ 2 = a • β + algebraMap R A b := by
-  haveI : Nontrivial A := Module.nontrivial_of_finrank_pos (R := R) (by rw [h2]; norm_num)
-  have hli := linearIndependent_one_of_not_scalar (R := R) β hβ
-  have hspan : Submodule.span R (Set.range ![(1 : A), β]) = ⊤ :=
-    hli.span_eq_top_of_card_eq_finrank (by simp [h2])
-  have hmem : β ^ 2 ∈ Submodule.span R ({(1 : A), β} : Set A) := by
-    have : Set.range ![(1 : A), β] = {(1 : A), β} := by
-      rw [Matrix.range_cons, Matrix.range_cons, Matrix.range_empty, Set.union_empty,
-        Set.singleton_union]
-    rw [← this, hspan]
-    exact Submodule.mem_top
-  obtain ⟨c, d, hcd⟩ := Submodule.mem_span_pair.mp hmem
-  exact ⟨d, c, by rw [← hcd, Algebra.algebraMap_eq_smul_one, add_comm]⟩
+  rcases subsingleton_or_nontrivial R with hR | hR
+  · haveI : Subsingleton A := Module.subsingleton R A
+    exact ⟨0, 0, Subsingleton.elim _ _⟩
+  set p := (Algebra.lmul R A β).charpoly with hp
+  have hdeg : p.natDegree = 2 := by rw [hp, LinearMap.charpoly_natDegree, h2]
+  have hmon : p.coeff 2 = 1 := by
+    have := (Algebra.lmul R A β).charpoly_monic
+    rwa [Polynomial.Monic, Polynomial.leadingCoeff, ← hp, hdeg] at this
+  have h0 : Polynomial.aeval β p = 0 := by
+    have h := LinearMap.aeval_self_charpoly (Algebra.lmul R A β)
+    rw [← hp, Polynomial.aeval_algHom_apply] at h
+    simpa using congrArg (fun f : Module.End R A => f 1) h
+  rw [Polynomial.aeval_eq_sum_range, hdeg] at h0
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, hmon, pow_zero, pow_one, one_smul,
+    zero_add] at h0
+  refine ⟨-p.coeff 1, -p.coeff 0, ?_⟩
+  rw [Algebra.algebraMap_eq_smul_one, neg_smul, neg_smul, ← sub_eq_zero, ← h0]
+  abel
 
 section Eigen
 
 variable {M : Type*} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
 
 /-- Every eigenvalue of `β` on an `A`-module is a root of the quadratic. -/
-theorem sq_eq_of_eigen {β : A} {a b : R} (hq : β ^ 2 = a • β + algebraMap R A b)
+theorem sq_eq_of_eigen [NoZeroSMulDivisors R M] {β : A} {a b : R} (hq : β ^ 2 = a • β + algebraMap R A b)
     {v : M} (hv : v ≠ 0) {lam : R} (hev : β • v = lam • v) :
     lam ^ 2 = a * lam + b := by
   have hcomm : β • (lam • v) = lam • (β • v) := by
@@ -93,17 +82,17 @@ theorem sq_eq_of_eigen {β : A} {a b : R} (hq : β ^ 2 = a • β + algebraMap R
 end Eigen
 
 /-- **Vieta for two distinct roots.** -/
-theorem sum_and_prod_of_two_eigen {a b l₁ l₂ : R} (hne : l₁ ≠ l₂)
+theorem sum_and_prod_of_two_eigen {a b l₁ l₂ : R} (hne : l₁ - l₂ ∈ nonZeroDivisors R)
     (h₁ : l₁ ^ 2 = a * l₁ + b) (h₂ : l₂ ^ 2 = a * l₂ + b) :
     l₁ + l₂ = a ∧ l₁ * l₂ = -b := by
   have hsum : l₁ + l₂ = a := by
     have h : (l₁ - l₂) * (l₁ + l₂ - a) = 0 := by linear_combination h₁ - h₂
-    have := (mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hne)
+    have := (mul_left_mem_nonZeroDivisors_eq_zero_iff hne).mp h
     linear_combination this
   exact ⟨hsum, by linear_combination l₁ * hsum - h₁⟩
 
 /-- **The product `−1` is exactly the normalisation `b = 1`.** -/
-theorem prod_eigen_eq_neg_one_iff {a b l₁ l₂ : R} (hne : l₁ ≠ l₂)
+theorem prod_eigen_eq_neg_one_iff {a b l₁ l₂ : R} (hne : l₁ - l₂ ∈ nonZeroDivisors R)
     (h₁ : l₁ ^ 2 = a * l₁ + b) (h₂ : l₂ ^ 2 = a * l₂ + b) :
     l₁ * l₂ = -1 ↔ b = 1 := by
   rw [(sum_and_prod_of_two_eigen hne h₁ h₂).2, neg_inj]

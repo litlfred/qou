@@ -21,14 +21,31 @@ open ToricConicOpt.ElectricalCollisionSaddle
 /-- **Elastic Kron invariance, Thomson bridge localization, and rebound forces from inward
 compliance saturation (`prop:electrical-collision-rewrite-bridge`).** -/
 theorem electrical_collision_rewrite_bridge :
-    (∀ {K : Type*} [Field K] {x y z : K},
-      x ≠ 0 → y ≠ 0 → z ≠ 0 → x * y + y * z + z * x ≠ 0 →
+    -- Item 1, network form: eliminating the star vertex recovers the triangle conductances
+    -- in the Kron-reduced terminal network.
+    (∀ {V : Type*} [Fintype V] [DecidableEq V]
+       {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+       (N : MathlibExt.Electrical.Network V K) (hL : N.Liouville) (hN : N.Connected)
+       (u : V) (hS : (Finset.univ.erase u).Nonempty)
+       {a b c : (Finset.univ.erase u : Finset V)}
+       (_hab : a ≠ b) (_hbc : b ≠ c) (_hca : c ≠ a)
+       {x y z : K} (_hx : 0 < x) (_hy : 0 < y) (_hz : 0 < z)
+       (_hua : N.c u a = (x * y + y * z + z * x) / y)
+       (_hub : N.c u b = (x * y + y * z + z * x) / z)
+       (_huc : N.c u c = (x * y + y * z + z * x) / x)
+       (_hother : ∀ w, w ≠ (a : V) → w ≠ b → w ≠ c → N.c u w = 0),
+       (N.kron hL hS hN).c a b = N.c a b + x ∧
+         (N.kron hL hS hN).c b c = N.c b c + y ∧
+         (N.kron hL hS hN).c c a = N.c c a + z) ∧
+    (∀ {K : Type*} [CommRing K] {x y z : K},
+      IsUnit x → IsUnit y → IsUnit z → IsUnit (x * y + y * z + z * x) →
       let s := x * y + y * z + z * x
-      let ga := s / y
-      let gb := s / z
-      let gc := s / x
+      let ga := s * Ring.inverse y
+      let gb := s * Ring.inverse z
+      let gc := s * Ring.inverse x
       let d := ga + gb + gc
-      ga * gb / d = x ∧ gb * gc / d = y ∧ gc * ga / d = z ∧
+      ga * gb * Ring.inverse d = x ∧ gb * gc * Ring.inverse d = y ∧
+        gc * ga * Ring.inverse d = z ∧
         MathlibExt.Electrical.Cited.kennellyYDelta gc ga gb = (x, y, z)) ∧
     (∀ {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
        (u : (Matrix n n R)ˣ) (W : Matrix n n R),
@@ -113,6 +130,8 @@ theorem electrical_collision_rewrite_bridge :
       (0 < g ⬝ᵥ (M⁻¹.mulVec g) →
         (g ⬝ᵥ (M⁻¹.mulVec e)) ^ 2 / (g ⬝ᵥ (M⁻¹.mulVec g)) ≤
           QOU.MassTheory.MTower.Cushion.R M (Matrix.vecMulVec g g) e 0)) := by
+  refine ⟨fun N hL hN u hS _ _ _ hab hbc hca _ _ _ hx hy hz hua hub huc hother =>
+    kron_r3_star_to_triangle_exact N hL hN u hS hab hbc hca hx hy hz hua hub huc hother, ?_⟩
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, series_and_signed_parallel_r2_exact,
     fun N φ _ _ hc => thomson_edge_power_zero_iff_current_zero N φ hc, ?_, ?_, ?_⟩
   · intro K _ x y z hx hy hz hs

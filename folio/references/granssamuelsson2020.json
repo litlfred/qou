@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "granssamuelsson2020",
+  "library": {
+    "docId": "arxiv-2010.12819v2",
+    "dir": "library/arxiv-2010.12819v2",
+    "pdf": "library/arxiv-2010.12819v2/2010.12819v2.pdf",
+    "stage": "candidates",
+    "pages": 61,
+    "sections": 52,
+    "arxiv": "2010.12819v2"
+  },
   "type": "article-journal",
   "title": "The action of the Virasoro algebra in quantum spin chains. I. The non-rational case",
   "author": [
@@ -37,5 +46,5 @@
   "page": "130",
   "DOI": "10.1007/JHEP02(2021)130",
   "URL": "https://arxiv.org/abs/2010.12819",
-  "note": "arXiv:2010.12819. Held in full at library/arxiv-2010.12819v2/ (ingested 2026-11-25). Title, authors and DOI (journal, volume and article number read off the DOI) read from the arXiv metadata record (export.arxiv.org API) on 2026-11-25; nothing added from memory."
+  "note": "arXiv:2010.12819. Held in full at library/arxiv-2010.12819v2/ (ingested 2026-11-25). Title, authors and DOI (journal, volume and article number read off the DOI) read from the arXiv metadata record (export.arxiv.org API) on 2026-11-25; nothing added from memory. PDF library/arxiv-2010.12819v2/."
 }

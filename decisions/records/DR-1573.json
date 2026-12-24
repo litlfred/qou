@@ -1,0 +1,104 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1573",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀))",
+  "decides": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀))",
+  "statement": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀)). Active named choices 16 → 15, roots 7 → 6.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L95",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L95",
+      "quote": "1 Retire N68 (16→15) … 2 Merge verified PRs"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`introduction/intro-named-choices.md`; `scripts/named-choices-baseline.json`; Lean `QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean`; PR 15411"
+    }
+  ],
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
+  "history": [
+    {
+      "at": "2026-12-17",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 95"
+    }
+  ],
+  "summary": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀))",
+  "createdAt": "2026-12-17",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L95",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,6 +1,7 @@
 import QOU.Core.GaugeTheory
 import QOU.Core.QDifferentialGeometry
 import QOU.PreTranscription.T2OddDirac
+import QOU.Core.CategoricalDiracOddPair
 import Mathlib.CategoryTheory.Linear.Basic
 
 
@@ -20,7 +21,8 @@ the fraction-free equation `q 𝒟 = N + (q − 1) ι_ξ∇`, the fact that `�
 **only** endomorphism satisfying it, and the classical limit `q = 1 ⇒ 𝒟 = N`.
 A fourth property places the Reeb term at stage `T2`: it is the even Laplacian
 `x₊ ≫ x₋` of the odd pair `x₊ = ∇ : A ⟶ A ⊗ Ω¹`, `x₋ = (1_A ⊗ ι) ≫ μ : A ⊗ Ω¹ ⟶ A`
-(`QOU.PreTranscription.T2OddDirac.oddDirac_sq`), for any interior product `ι : Ω¹ ⟶ A`.
+(`QOU.PreTranscription.T2OddDirac.oddDirac_sq`), for any interior product `ι : Ω¹ ⟶ A`;
+`CategoricalDirac.reebTerm` and that lemma live in the importable `QOU.Core.CategoricalDiracOddPair`.
 No gauge group, torus or dagger enters; the Reeb contraction `ι_ξ` is one choice of `ι`.
 
 LaTeX: `\label{prop:categorical-dirac-operator-exists}`
@@ -44,13 +46,6 @@ variable {R : Type*} [CommRing R]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
     [CategoryTheory.Preadditive C] [CategoryTheory.Linear R C]
 
-/-- The Reeb term `ι_ξ∇ = μ ∘ (1_A ⊗ ι_ξ) ∘ ∇ : A → A` of a connection, for an
-interior product `ι_ξ : Ω¹ → A`. -/
-def CategoricalDirac.reebTerm {fh : FrobeniusHopfData C}
-    (connection : CategoricalConnection C fh) (iota : connection.Omega1 ⟶ fh.obj) :
-    fh.obj ⟶ fh.obj :=
-  connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul
-
 /-- For any categorical Dirac operator, `q 𝒟 = N + (q − 1) P`: multiplying the
 defining combination by `q` clears the inverse, using `q · q⁻¹ = 1`. -/
 theorem CategoricalDiracOperator.q_smul_dirac {fh : FrobeniusHopfData C}
@@ -70,24 +65,6 @@ theorem CategoricalDirac.eq_of_q_smul {X Y : C} (q qinv : R) (q_unit : q * qinv 
     _ = qinv • (N + (q - 1) • P) := by rw [← smul_smul, hE]
     _ = qinv • N + (1 - qinv) • P := by
       rw [smul_add, smul_smul, mul_sub, h1, mul_one]
-
-/-- **The Reeb term is the even Laplacian of an odd pair.** For any biproduct presentation
-`b` of `A ⊕ (A ⊗ Ω¹)`, the `A`-block of the square of the odd Dirac operator of the pair
-`(∇, (1_A ⊗ ι) ≫ μ)` is the Reeb term `∇ ≫ (1_A ⊗ ι) ≫ μ`. -/
-theorem CategoricalDirac.reebTerm_eq_even_laplacian {fh : FrobeniusHopfData C}
-    (connection : CategoricalConnection C fh) (iota : connection.Omega1 ⟶ fh.obj)
-    (b : CategoryTheory.Limits.BinaryBicone fh.obj (fh.obj ⊗ connection.Omega1)) :
-    b.inl ≫ (QOU.PreTranscription.T2OddDirac.oddDirac b connection.nabla
-        ((fh.obj ◁ iota) ≫ fh.mul) ≫
-      QOU.PreTranscription.T2OddDirac.oddDirac b connection.nabla
-        ((fh.obj ◁ iota) ≫ fh.mul)) ≫ b.fst =
-      CategoricalDirac.reebTerm connection iota := by
-  rw [QOU.PreTranscription.T2OddDirac.oddDirac_sq]
-  simp only [CategoryTheory.Preadditive.add_comp, CategoryTheory.Category.assoc,
-    CategoryTheory.Limits.BinaryBicone.inl_fst_assoc, CategoryTheory.Limits.BinaryBicone.inl_fst,
-    CategoryTheory.Limits.BinaryBicone.inr_fst, CategoryTheory.Category.comp_id,
-    CategoryTheory.Limits.comp_zero, add_zero]
-  rfl
 
 /-- **The categorical Dirac operator with Reeb term `μ ∘ (1 ⊗ ι_ξ) ∘ ∇`.**
 

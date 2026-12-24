@@ -102,3 +102,40 @@ describe("fenced front-matter meta chapters", () => {
     }
   });
 });
+
+describe("derivation-status wording (qou-ss52)", () => {
+  const status = (src: string, ctx = {}) =>
+    scanCommentary(src, ctx).filter((h) => h.criterion === "commentary-derivation-status");
+
+  it("reports progress wording as advisory", () => {
+    for (const src of [
+      "The muon-ratio pin is **on hold** pending rederivation of the period factor.",
+      "values withdrawn pending a re-derivation of $q^{*}$",
+      "The coefficient in the coupling remains a near-match fit.",
+      "Together with the recursion, this closes the categorical-chain derivation at every order.",
+      "This closes the gap.",
+      "Such a bound would prove the statement.",
+      "a secondary diagnostic at production level",
+    ]) {
+      const hits = status(src, { kind: "remark" });
+      expect(hits.length).toBeGreaterThan(0);
+      expect(hits.every((h) => h.advisory)).toBe(true);
+    }
+  });
+  it("is silent in a conjecture context", () => {
+    expect(status("This closes the gap.", { kind: "conjecture" })).toEqual([]);
+  });
+  it("fails a proof deferred via sorry, also in a conjecture", () => {
+    const hits = status("The last step is deferred via sorry.", { kind: "conjecture" });
+    expect(hits.length).toBe(1);
+    expect(hits[0]!.advisory).toBeUndefined();
+  });
+  it("accepts the agreed predicate for an unproved statement (owner, 2026-12-20)", () => {
+    expect(status("Whether it is a binding channel is pending.", { kind: "remark" })).toEqual([]);
+  });
+  it("leaves mathematics and algorithm wording alone", () => {
+    expect(status("the partial trace, which closes only the last strand $V$")).toEqual([]);
+    expect(status("which closes to the negative Hopf link")).toEqual([]);
+    expect(status("When a pending term collides with a stable term, the stable and pending pools merge.")).toEqual([]);
+  });
+});

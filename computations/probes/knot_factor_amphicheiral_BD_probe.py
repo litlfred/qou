@@ -103,18 +103,15 @@ def main() -> int:
     # === Option B test: Markov-amphicheirality ===
     # χ_(2,1)(β) =? χ_(2,1)(β*)
     diff_mp = chi_21_beta_mp - chi_21_beta_star_mp
-    diff_abs = float(mp.fabs(diff_mp))
-    chi_21_beta_num = float(chi_21_beta_mp)
-    chi_21_beta_star_num = float(chi_21_beta_star_mp)
+    diff_abs = mp.fabs(diff_mp)
     # mpmath 50-dps gives < 1e-40 numerical precision; if the
     # difference is in that regime, β and β* are equal in trace,
     # i.e., 4_1 IS Markov-amphicheiral on the (2,1) cell.
-    markov_amph = diff_abs < 1e-30
+    markov_amph = bool(diff_abs < mp.mpf("1e-30"))
 
     # === Option D test: Gram pairing via β·β* ===
     prod_mp = beta * beta_star
     chi_21_prod_mp = _trace(prod_mp)
-    chi_21_prod_num = float(chi_21_prod_mp)
 
     b = (
         builder
@@ -132,13 +129,13 @@ def main() -> int:
         )
         .set_content_block("cor:knot-factor-amphicheiral")
         .add_parameter("q_0_50dps", Q_50_DIGIT_STR)
-        .add_parameter("chi_21_beta_at_q0", chi_21_beta_num)
-        .add_parameter("chi_21_beta_star_at_q0", chi_21_beta_star_num)
+        .add_parameter("chi_21_beta_at_q0", mp.nstr(chi_21_beta_mp, 30))
+        .add_parameter("chi_21_beta_star_at_q0", mp.nstr(chi_21_beta_star_mp, 30))
         .add_parameter("chi_21_beta_times_beta_star_at_q0",
-                       chi_21_prod_num)
+                       mp.nstr(chi_21_prod_mp, 30))
         .add_data("option_B_markov_amphicheirality", {
             "test": "χ_(2,1)(β) =? χ_(2,1)(β*)  ↔  β ~_H β*",
-            "numeric_difference_at_q0": diff_abs,
+            "numeric_difference_at_q0": mp.nstr(diff_abs, 30),
             "markov_amphicheiral_at_q0": markov_amph,
             "interpretation": (
                 "If markov_amphicheiral_at_q0 is true, 4_1 IS "
@@ -152,7 +149,7 @@ def main() -> int:
         })
         .add_data("option_D_gram_pairing", {
             "test": "compute χ_(2,1)(β · β*) directly",
-            "value_at_q0": chi_21_prod_num,
+            "value_at_q0": mp.nstr(chi_21_prod_mp, 30),
             "interpretation": (
                 "If 4_1 is Markov-amphicheiral (β* ~ β), then "
                 "χ_(2,1)(β·β*) = χ_(2,1)(β²) by trace cyclicity "
@@ -164,15 +161,15 @@ def main() -> int:
         })
         .add_assertion(
             name="chi_21_values_computed",
-            computed=1.0 if abs(chi_21_beta_num) < 100 else 0.0,
-            expected=1.0, tolerance=0.0,
+            computed=1 if mp.fabs(chi_21_beta_mp) < 100 else 0,
+            expected=1, tolerance=0,
             unit="boolean (1 = (2,1) characters computed finite)",
             source="Hoefsmit seminormal (2,1) matrix trace.",
         )
         .add_assertion(
             name="option_B_markov_amphicheirality_check",
-            computed=1.0 if markov_amph else 0.0,
-            expected=1.0, tolerance=0.0,
+            computed=1 if markov_amph else 0,
+            expected=1, tolerance=0,
             unit="boolean (1 = 4_1 Markov-amphicheiral via option B)",
             source=(
                 "χ_(2,1)(β) = χ_(2,1)(β*) is the (only) non-trivial "
@@ -182,8 +179,8 @@ def main() -> int:
         )
         .add_assertion(
             name="option_D_gram_pairing_finite",
-            computed=1.0 if abs(chi_21_prod_num) < 100 else 0.0,
-            expected=1.0, tolerance=0.0,
+            computed=1 if mp.fabs(chi_21_prod_mp) < 100 else 0,
+            expected=1, tolerance=0,
             unit="boolean (1 = χ_(2,1)(β·β*) computed finite)",
             source="Direct matrix product trace.",
         )
@@ -191,10 +188,10 @@ def main() -> int:
     out = b.save()
     print(f"\nWitness: {out}")
     print()
-    print(f"Option B test: χ_(2,1)(β) = {chi_21_beta_num:.6f}")
-    print(f"               χ_(2,1)(β*) = {chi_21_beta_star_num:.6f}")
+    print(f"Option B test: χ_(2,1)(β) = {float(chi_21_beta_mp):.6f}")
+    print(f"               χ_(2,1)(β*) = {float(chi_21_beta_star_mp):.6f}")
     print(f"               Markov-amphicheiral? {markov_amph}")
-    print(f"Option D test: χ_(2,1)(β·β*) = {chi_21_prod_num:.6f}")
+    print(f"Option D test: χ_(2,1)(β·β*) = {float(chi_21_prod_mp):.6f}")
     return 0
 
 

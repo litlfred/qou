@@ -90,9 +90,17 @@ set_compute_dps(70)
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-# Substrate ladder variable u = b·ℏ² at canonical q₀ (for numeric checks).
+from decimal import Decimal, ROUND_HALF_EVEN  # noqa: E402
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 70
+
+
+def _fx(v, dp: int, signed: bool = False) -> str:
+    d = Decimal(mp.nstr(mp.mpf(v), dp + 30)).quantize(
+        Decimal(1).scaleb(-dp), rounding=ROUND_HALF_EVEN
+    )
+    if signed and not d.is_signed():
+        return "+" + str(d)
+    return str(d)
 
 
 def q_pochhammer_sym(u: sp.Symbol, m: int) -> sp.Expr:
@@ -200,9 +208,9 @@ def main() -> int:
     trM_n_num = _mpc(trM_n.subs(u, sp.Float(str(u0), 60)), 40)
     print(f"  q₀ = {mp.nstr(q0,12)} → u₀ = √q₀ = {mp.nstr(u0,12)}  "
           f"(Habiro u, NOT ladder b·ℏ²)")
-    print(f"  tr_M(p, u₀) = {trM_p_num.real:.10f}  (witness: "
+    print(f"  tr_M(p, u₀) = {_fx(trM_p_num.real, 10)}  (witness: "
           f"{p_atom['tr_M_at_q0']})")
-    print(f"  tr_M(n, u₀) = {trM_n_num.real:.10f}  (witness: "
+    print(f"  tr_M(n, u₀) = {_fx(trM_n_num.real, 10)}  (witness: "
           f"{n_atom['tr_M_at_q0']})")
     poch_bug_ok = abs(trM_p_num.real
                       - mp.mpf(str(p_atom["tr_M_at_q0"]))) < mp.mpf("1e-6")
@@ -264,12 +272,12 @@ def main() -> int:
             "d": d, "surviving_modes": d, "pole": False,
             "trM_p_abs": fmt(abs(tp)), "trM_n_abs": fmt(abs(tn)),
             "dtrM_abs": fmt(abs(dd)),
-            "trM_p": f"{tp.real:.6f}{tp.imag:+.6f}j",
-            "trM_n": f"{tn.real:.6f}{tn.imag:+.6f}j",
-            "dtrM": f"{dd.real:.6f}{dd.imag:+.6f}j",
+            "trM_p": f"{_fx(tp.real, 6)}{_fx(tp.imag, 6, signed=True)}j",
+            "trM_n": f"{_fx(tn.real, 6)}{_fx(tn.imag, 6, signed=True)}j",
+            "dtrM": f"{_fx(dd.real, 6)}{_fx(dd.imag, 6, signed=True)}j",
         })
-        print(f"  {d:>3} {d:>7} {abs(tp):>14.8f} {abs(tn):>14.8f} "
-              f"{abs(dd):>14.8f}")
+        print(f"  {d:>3} {d:>7} {_fx(abs(tp), 8):>14} {_fx(abs(tn), 8):>14} "
+              f"{_fx(abs(dd), 8):>14}")
     if poles:
         print(f"\n  POLES detected at d = {poles}: the Markov-trace Habiro "
               f"form\n  D(u) = 4u¹⁹(u²+1) vanishes at ζ_{poles[0]} = i. The "

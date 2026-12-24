@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T05:10:50.956928+00:00",
-  "commitSha": "189a0f879687465151441e0bf8c5fa2d4b5898bc",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T22:11:55.451157+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "lr_convolution_validated_two_ways",
@@ -34,7 +34,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "both ['(6, 3)', '(7, 2)', '(8, 1)', '(9,)']"
+      "source": "both ['(5, 4)', '(6, 3)', '(7, 2)', '(9,)']"
     },
     {
       "name": "lr_demand_is_ZN_dependent",
@@ -62,26 +62,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 94,
+  "durationMs": 5,
   "computation": "phase-b-lr-branching-constraint",
   "scriptFile": "phase_b_lr_branching_constraint_probe.py",
-  "scriptHash": "f6386b760f89",
-  "scriptCommitSha": "56b499230346e0ee6c8b854fe198ae1fc811fa8f",
+  "scriptHash": "52497e80cffd",
+  "scriptCommitSha": "1709294dd4aedb17893f6127348e6fb87bb3384f",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -148,9 +148,9 @@
         ],
         "n_target_derived": "2.203587831",
         "current_active": [
+          "(5, 4)",
           "(6, 3)",
           "(7, 2)",
-          "(8, 1)",
           "(9,)"
         ],
         "phaseB_active": [
@@ -161,10 +161,10 @@
           "(9,)"
         ],
         "phaseB_y_star": [
-          "0.105355955",
-          "0.211845708",
-          "0.118179339",
-          "0.467593331",
+          "-0.033541384",
+          "0.037851765",
+          "0.009816761",
+          "-0.131541286",
           "1.576914203"
         ],
         "y_star_equals_t_over_G": true,
@@ -192,9 +192,9 @@
         ],
         "n_target_derived": "2.780584840",
         "current_active": [
+          "(5, 4)",
           "(6, 3)",
           "(7, 2)",
-          "(8, 1)",
           "(9,)"
         ],
         "phaseB_active": [
@@ -205,10 +205,10 @@
           "(9,)"
         ],
         "phaseB_y_star": [
-          "0.183258114",
-          "0.334725445",
-          "0.280338045",
-          "0.821054209",
+          "-0.039406021",
+          "0.052067902",
+          "0.024826471",
+          "-0.114458311",
           "2.393682039"
         ],
         "y_star_equals_t_over_G": true,
@@ -243,14 +243,14 @@
         "n": 15,
         "blocks": 176,
         "lr_entries": 2659,
-        "build_s": "0.270"
+        "build_s": "0.097"
       },
       {
         "A": 6,
         "n": 18,
         "blocks": 385,
         "lr_entries": 7646,
-        "build_s": "1.141"
+        "build_s": "0.295"
       }
     ],
     "ordering_independence_max_deviation": "8.882e-15",

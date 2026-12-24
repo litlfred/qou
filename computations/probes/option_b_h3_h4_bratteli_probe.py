@@ -444,7 +444,7 @@ def main() -> int:
     )
     w.add_assertion(
         "sigma_over_4_matches_3q2_plus_4_plus_3qinv2",
-        computed=float(sp.N(sigma_4.subs(q, 1), 20)),
+        computed=int(sigma_4.subs(q, 1)),
         expected=10.0,
         tolerance=1e-12,
     )

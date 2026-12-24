@@ -74,6 +74,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "056982b0a60f",
+          "ts": "d75dddda7bb9",
+          "lean": "69c1cdb72986"
+        },
+        "result": "pass",
+        "evidence": "rightAnn_eq_zero, rightAnn_eq_univ, projection_eq_zero_or_one and no_two_orthogonal_projections match (b) and (c); the prose-only steps are correct.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -654,6 +671,25 @@
         "reviewed_at": "2026-08-22T05:32:47.994Z",
         "reviewed_sha": "fd84dfa322f7a0857eeac81d5749ecec979b5879",
         "evidence": "Full read of the conjecture (statement, three bulleted projection axioms, Structural justification, Reduction to known structure). Zero em-dashes, no closer, no warmth, no meta-narration. Lean sibling QOU/BraidKnot/GradedBaerStarHq.lean checked and is exemplary for AGENTS.md 3b-tax: a content-bearing class (depth, IsProjection, proj_selfadjoint : forall p, IsProjection p -> star p = p) with NO instance provided, the commented-out sorry instance left visible as the open state. The depth-1 attribution to Baker (linear independence of logarithms of multiplicatively independent algebraics) is correct."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "056982b0a60f",
+          "ts": "d75dddda7bb9",
+          "lean": "69c1cdb72986"
+        },
+        "result": "pass",
+        "evidence": "rightAnn_eq_zero, rightAnn_eq_univ, projection_eq_zero_or_one and no_two_orthogonal_projections match (b) and (c); the prose-only steps are correct.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

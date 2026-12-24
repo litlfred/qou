@@ -67,8 +67,11 @@ def main():
     print("== F3 == (1/2pi) Int_0^theta z/sin z dz vs (1/pi) Ti_2(tan(theta/2))")
     w3 = mp.mpf(0)
     for th in (mp.mpf("0.3"), mp.pi / 3, mp.mpf("2.0")):
-        lhs = mp.quad(lambda u: u / mp.sin(u), [0, th]) / (2 * mp.pi)
-        rhs = mp.quad(lambda t: mp.atan(t) / t, [0, mp.tan(th / 2)]) / mp.pi
+        # Exact closed forms:
+        #   int_0^th u / sin(u) du = th * ln(tan(th/2)) + Cl_2(th) + Cl_2(pi - th),
+        #   Ti_2(c) = int_0^c atan(t) / t dt = Im(Li_2(i * c)).
+        lhs = (th * mp.log(mp.tan(th / 2)) + mp.clsin(2, th) + mp.clsin(2, mp.pi - th)) / (2 * mp.pi)
+        rhs = mp.im(mp.polylog(2, 1j * mp.tan(th / 2))) / mp.pi
         w3 = max(w3, abs(lhs - rhs))
         print(f"  theta = {mp.nstr(th, 8)}: lhs = {mp.nstr(lhs, 20)}  rhs = {mp.nstr(rhs, 20)}")
     print(f"  max dev = {mp.nstr(w3, 3)}")

@@ -89,7 +89,11 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     checks = []
 
     def chk(name, ok, detail):

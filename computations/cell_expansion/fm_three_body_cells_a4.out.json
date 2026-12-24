@@ -1,0 +1,29 @@
+{
+ "B_4He_base_production": 27.06343587261206,
+ "arms": {
+  "rayleigh_schrodinger_bound_gap_hbar_q": {
+   "triangle": 0.41689921279781506,
+   "tetrahedron": -0.41462526812424283,
+   "share_of_pnn_triangle": 0.10338060236953427,
+   "share_of_ppn_triangle": 0.12753466768288393
+  },
+  "sturm_liouville_excess_pd_hbar_q": {
+   "triangle": 0.3338233276660779,
+   "tetrahedron": -0.05309496100117039,
+   "share_of_pnn_triangle": 0.08277985575342976,
+   "share_of_ppn_triangle": 0.10212071851364947
+  },
+  "sturm_liouville_hall_post_triplet_pd_hbar_q": {
+   "triangle": 0.3725879419129855,
+   "tetrahedron": -0.04155271097911961,
+   "share_of_pnn_triangle": 0.09239251283803661,
+   "share_of_ppn_triangle": 0.11397929738372321
+  },
+  "sturm_liouville_excess_pd_nine_q_bare": {
+   "triangle": 0.37019339173136456,
+   "tetrahedron": -0.057748564767958976,
+   "share_of_pnn_triangle": 0.09179872414143836,
+   "share_of_ppn_triangle": 0.11324677462453268
+  }
+ }
+}

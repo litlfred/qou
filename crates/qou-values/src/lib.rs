@@ -47,6 +47,20 @@ mod tests {
         );
     }
 
+    /// `|actual - expected| <= tol * |expected|`; an expected `0` requires an exact `0`.
+    fn assert_rel_close_str(actual_str: &str, expected_str: &str, tol_str: &str, label: &str) {
+        let prec = 384;
+        let actual = f_str(prec, actual_str);
+        let expected = f_str(prec, expected_str);
+        let bound = Float::with_val(prec, f_str(prec, tol_str) * expected.clone().abs());
+        let diff = Float::with_val(prec, &actual - &expected).abs();
+        assert!(
+            diff <= bound,
+            "{label} mismatch: actual={actual_str}, expected={expected_str}, |diff|={} > {tol_str} relative",
+            diff.to_string_radix(10, Some(12))
+        );
+    }
+
     #[test]
     fn muon_pin_is_strictly_gated_on_hold_by_default() {
         let prec = 368;
@@ -88,11 +102,12 @@ mod tests {
             "1e-77",
             "q0_proton_80dps",
         );
-        // Note: master_atlas_jacobian_80dps.py uses WORK_DPS=95, eps_q=1e-31 (O(eps^2) ~ 1.92e-72 on 9.21e-13)
-        assert_close_str(
+        // Phi_p' is certified on both sides by the same two elevated-precision 4th-order
+        // stencils (bean qou-zl0p), so q0_proton_sigma (~9.2e-13) agrees to its serialized width.
+        assert_rel_close_str(
             &math::fmt_sig(&ctx.q0_proton_sigma, 80),
             anc["q0_proton_sigma"].as_str().unwrap(),
-            "1e-71",
+            "1e-79",
             "q0_proton_sigma",
         );
 
@@ -152,6 +167,17 @@ mod tests {
             let w_sig = obs[wit_key]["sigma_pred"].as_str().unwrap();
             assert_close_str(&ev.value, w_pred, val_tol, &format!("{our_key}.value"));
             assert_close_str(&ev.sigma_pred, w_sig, sig_tol, &format!("{our_key}.sigma_pred"));
+            // Every Frechet-Jacobian entry agrees with the certified witness Jacobian to its
+            // serialized width (80 significant digits), relative (bean qou-rz0p).
+            let w_jac = &obs[wit_key]["jacobian"];
+            for (ours, wk) in [
+                (&ev.jacobian.do_dm_e, "dO_dm_e"),
+                (&ev.jacobian.do_dq0, "dO_dq0"),
+                (&ev.jacobian.do_dm_pi, "dO_dm_pi"),
+            ] {
+                let w = w_jac[wk].as_str().unwrap();
+                assert_rel_close_str(ours, w, "1e-79", &format!("{our_key}.jacobian.{wk}"));
+            }
         }
     }
 
@@ -238,10 +264,12 @@ mod tests {
             let mapped = match obs_name {
                 "m_p" => Some(("m_p_MeV", "1e-9")),
                 "m_mu" => Some(("m_mu_MeV", "1e-9")),
-                "Q_beta" => Some(("q_beta_base_MeV", "1e-11")),
-                "m_n" => Some(("m_n_MeV", "1e-9")),
-                "Delta_pn" => Some(("delta_m_np_MeV", "1e-11")),
-                "alpha_em_inv" => Some(("alpha_em_inv_form_b", "1e-9")),
+                // Q_beta, m_n, Delta_pn: this witness (2026-12-05) predates the 2026-12-07 n-p
+                // rulings (covariant unit, reading R2) that master_atlas_jacobian_80dps.py and
+                // this crate follow; those rows are asserted against master-atlas-80dps above.
+                "Q_beta" | "m_n" | "Delta_pn" => None,
+                // Canonical form is Form C (owner card 2026-12-15, bean qou-aemx).
+                "alpha_em_inv" => Some(("alpha_em_inv_form_c", "1e-9")),
                 "m_e" => Some(("m_e_MeV", "1e-12")),
                 "m_K/m_pi" => Some(("m_k_over_m_pi", "1e-10")),
                 _ => None,
@@ -268,7 +296,7 @@ mod tests {
         for _ in 0..10 {
             last = Some(math::vol_4_1_binary_split_certified(prec));
         }
-        let avg_us = t0.elapsed().as_micros() as f64 / 10.0;
+        let avg_us = t0.elapsed().as_micros() / 10;
         let (v41_bs, n_max, rem_num, rem_den) = last.unwrap();
 
         // Independent 1024-bit Clausen-zeta reference:
@@ -314,11 +342,11 @@ mod tests {
             bound_f.to_string_radix(10, Some(10))
         );
 
-        // 3. Speed target: < 0.3 ms (300 us) at 250 dps in release builds (allow generous 2,000 us in debug)
-        let limit_us = if cfg!(debug_assertions) { 5_000.0 } else { 300.0 };
+        // 3. Speed target: < 0.3 ms (300 us) at 250 dps in release builds (allow generous 5,000 us in debug)
+        let limit_us: u128 = if cfg!(debug_assertions) { 5_000 } else { 300 };
         assert!(
             avg_us < limit_us,
-            "Vol(4_1) 250-dps binary-splitting took {avg_us:.1} us >= {limit_us:.1} us"
+            "Vol(4_1) 250-dps binary-splitting took {avg_us} us >= {limit_us} us"
         );
 
         // 4. First-principles Lupas binary-splitting Catalan G matches MPFR Constant::Catalan to 250 dps & bit-exact

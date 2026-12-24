@@ -12,7 +12,10 @@
   ],
   "label": "lem:unit-tangent-euler-number",
   "kind": "lemma",
-  "title": "The Euler number of the tangent bundle of a closed oriented surface is its Euler characteristic",
+  "title": "The Euler number of the tangent circle bundle of a triangulated surface is its Euler characteristic",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-unit-tangent-euler-number"
+  ],
   "cites": [
     "references/milnor-stasheff1974"
   ],
@@ -22,6 +25,7 @@
     "unit-tangent-bundle",
     "classical"
   ],
+  "leanRef": "qou:MathlibExt.SurfaceEulerNumber.euler_number_singular",
   "text": "unit-tangent-euler-number.md",
   "provenance": "authored"
 }

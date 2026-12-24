@@ -3,12 +3,12 @@
   "description": "Extract \u03ba\u2082/\u03ba\u2083/\u03ba\u2084 of the 4\u2081 Kashaev log-asymptotic and PSLQ over \u211a(\u221a3)\u00b7\u03c0^n; locate the exact-arithmetic frontier vs #3571's block.",
   "audit_only": true,
   "tier": "numerical (higher-rung extraction)",
-  "computedAt": "2026-07-12T10:45:56.436637+00:00",
-  "commitSha": "c0dfa74ac44d2b9febb9a4201c07c77cb48984a7",
+  "computedAt": "2026-12-23T12:50:30.728302+00:00",
+  "commitSha": "6f9a6d5a7bbc87b93f2efdd8a00edd3d87ee0d61",
   "engine": "mpmath",
   "engineVersion": "1.3.0",
   "scriptFile": "qbeta_ohtsuki_higher_rungs.py",
-  "scriptHash": "0fa7090e2666",
+  "scriptHash": "c231de144f5d",
   "assertions": [
     {
       "name": "kappa1_reproduces_3606",

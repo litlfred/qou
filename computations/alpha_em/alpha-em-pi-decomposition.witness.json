@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T11:15:30.375480+00:00",
-  "commitSha": "cd38c4f3dd258b4e1f3d1004824fecdc92084191",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T01:44:48.414748+00:00",
+  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "assertions": [
     {
       "name": "zero_mode_pi_is_geometric_area",
@@ -14,15 +14,15 @@
     },
     {
       "name": "self_energy_pi_home_differs_from_geometric_by_topology",
-      "computed": "1.5",
-      "expected": 1.5,
+      "computed": "1.50000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.5",
       "passed": true,
       "tolerance": "1e-09",
       "source": "Area/(π·b₁)=12π/8π=2(g−1)/g=3/2: the self-energy π-home (8π) is a DIFFERENT π from the proved geometric one (Area=12π), excluding the same-geometric-π reading (Area value data-falsified)"
     },
     {
       "name": "eight_pi_matches_universal_2d_heat_kernel_factor",
-      "computed": "2.0",
+      "computed": "2.00000000000000000000000000000000000000000000000000000000000",
       "expected": 2.0,
       "passed": true,
       "tolerance": "1e-09",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 16,
   "computation": "alpha-em-pi-decomposition",
   "scriptFile": "alpha_em_pi_universal_loop_factor_probe.py",
-  "scriptHash": "669ac130a0ec",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "6e76769200ea",
+  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
