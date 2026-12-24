@@ -26,7 +26,7 @@ the two rows inside each column (`colE`, `colF`, `colK`), and on the two columns
 
 All statements hold over any commutative ring with a unit `q`.
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), §5, Theorem 5.4, §6.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), §5, Theorem 5.4, §6.
 -/
 
 namespace QOU.Mass.QuantumSl2.Alg
