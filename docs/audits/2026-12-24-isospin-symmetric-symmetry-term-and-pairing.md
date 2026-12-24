@@ -11,12 +11,16 @@ wired, no predicted value changes, no parameter is chosen, and no measured value
 2. **The second half of production's coefficient can be replaced by the model's bonds.** Production doubles `a_kin`
    (13.14 MeV) and divides by `1 + κA^(-1/3)`; neither step has a source. The bonds give 4.4, 4.8 and 5.0 MeV at
    `A` = 40, 100 and 208. With the kinetic part this is 18.1 at 208, against production's 19.6.
-3. **The printed errors get worse, not better.** See the table.
+3. **One state gives both the size and the slope of the bond energy** (section "The canted state"). It is the lowest state in
+   which every site has one isospin direction. Its bond coefficient is 6.4, 7.4 and 7.8 MeV at `A` = 40, 100 and 208. With the
+   derived kinetic `D²`, and nothing else, binding is 0.60 %, beta 22.2 % and alpha 18.4 %, against production's
+   0.54, 12.0 and 17.9. No term in it is chosen; the choice of state is an assumed rule.
 4. **The kinetic linear part is still a premise.** Filling levels gives `D²` only. It becomes `D² + 2D` if the pairing
    field turns rigidly in isospin space, which needs strong pairing.
 5. **The pairing strength is not derived, and the bond cannot supply it.** The isospin-1 bond gives `G·A = 0.20 MeV`; the
    odd-even gap would need 13.2 MeV. The cost of sharing a site, 410 MeV for this pair, enters the same average with
-   the opposite sign, so the total is repulsive.
+   the opposite sign, so the total is repulsive. Between the valence orbits of a finite nucleus the bond does better, but is still
+   14 to 16 times too weak at `A` = 208.
 
 ## Effect on each printed error
 
@@ -45,6 +49,52 @@ P2, P3 and P4 held. **P1 failed:** the bonds give 27 % of production's linear pa
 The first run used a wrong `ħ` (`q − 1/q` in place of `1 − 1/q`), which made the bonds 9.4 times too small. It was found by
 comparing with the recorded edge weight, 0.483 MeV, not by its scores. The probe now stops unless its weights reproduce the
 exact volume energy, 15.378765 MeV. With the wrong weights P1 held.
+
+## The canted state
+
+Production's `N = Z` placement alternates protons and neutrons on two halves of the sites. For bonds that do not single out a
+direction of isospin, that is a staggered direction, free to turn. Put it across the proton-neutron axis and tilt both halves
+until the average is `x = |N − Z|/A`. Then a mixed edge or face keeps the fraction `1 − x²` and a 2p2n tetrahedron keeps `(1 − x²)²`:
+
+    E_bond = −[ y (W_e + W_f) + (2y − y²) W_t ],   y = D(D+2)/A²
+
+with `W_e, W_f, W_t` production's own unlike-edge, mixed-face and 2p2n-tetrahedron energies at `N = Z`.
+
+- **It lies between the two earlier readings.** The average over placements gives 6.16 MeV in the bulk, this state 9.91. The best
+  fixed placement costs energy in proportion to `|N − Z|`, which is much more near `N = Z`.
+- **It is the best product state on every tetrahedron** for a given total isospin (Lean, `singlet_le`), for the pair part and the
+  isospin-0 part together. In the bulk every bond, face and tetrahedron belongs to such tetrahedra.
+- **At `N = Z` it is production's bond energy exactly.** The audits of 7 December had to take the size from one placement and the slope
+  from another (`2026-12-07-beta-average-vs-arranged.md`); here one state gives both.
+- **Every site holds a proton with the same chance**, so it goes with the uniform Coulomb energy. The best fixed placement did
+  not (`2026-12-07-strong-ground-state-coulomb.md`).
+
+| Symmetry term | Binding | Beta | Alpha | Mean residual, A ≥ 200 (MeV) |
+|---|---|---|---|---|
+| Kinetic `D²` + canted bonds | 0.60 | 22.2 | 18.4 | −24 |
+| Kinetic `D² + 2D` + canted bonds | 0.77 | 33.7 | 20.0 | −19 |
+
+Preregistered (`PREREGISTRATION-3-canted.md`). R1, R3 and R4 held. **R2 failed:** with the kinetic linear part the beta error rises, from
+21.7 to 33.7 %. The predictions were not blind. With the kinetic `D²` alone the beta energies come out too large by
+0.6 to 1.1 MeV on average in every mass range above `A` = 40, and by 1.8 MeV below it; so what is left there is close to constant.
+
+**Assumed, not derived:** that the nucleus is in the lowest product state; that the isospin-symmetric lifts of the bond counts are
+the operators; and `D² → D(D+2)`, which is exact for pairs only when all sites are in contact. Hinges are left out.
+
+## Pairing between the orbits of a finite nucleus
+
+The isospin-1 bond as a force, `−v Ω (12/(4πd²)) δ(r − d)`, was evaluated between pairs in oscillator orbits at `A` = 208
+(`computations/probes/model_pairing_force/`, preregistered; P1 and P2 held). The largest eigenvalue `λ` of the pair matrix bounds the gap of
+a degenerate shell by about `λ/2`:
+
+| Shell | `λ/2` (MeV) | Production `3w/√A` (MeV) | Ratio |
+|---|---|---|---|
+| Protons 82 to 126 | 0.049 | 0.706 | 0.070 |
+| Neutrons 126 to 184 | 0.044 | 0.706 | 0.063 |
+
+This is 4.7 (protons) and 3.2 (neutrons) times the uniform-matter figure, and still far too small. The cost of sharing a site is
+left out, and in first order it only lowers these values. So a derived pairing force needs a new attraction. The orbits in
+each shell are an input. Coupling to other shells is not included.
 
 ## A surface factor for the kinetic part: the sign depends on two premises
 
@@ -108,10 +158,12 @@ one spacing or acting between levels of a finite nucleus rather than plane waves
 | File in `QOU/Nuclear/` | Statements |
 |---|---|
 | `IsospinSectorBondCount.lean` | `pair_ratio`, `quartet_ratio` (integers), `pair_ratio_ring`, `linear_twice_quadratic` (any commutative ring) |
+| `CantedIsospinTetrahedron.lean` | `two_mul_gaps`, `singlet_canted` (any commutative ring), `singlet_le` (ordered commutative ring) |
 | `IsovectorPairingIsospin.lean` | `invariant_comm`, `pairing_energy`, `isospin_shape` (any commutative ring) |
 
 Not in Lean: that the ballot count is the multiplicity of isospin `T`; that averages at fixed `T` are ratios of these counts;
-that fermion pairs satisfy the relations of `PairAlgebra`, which are hypotheses; the plane-wave average.
+that the expressions in `CantedIsospinTetrahedron` are expectation
+values in a product state; that fermion pairs satisfy the relations of `PairAlgebra`, which are hypotheses; the plane-wave average.
 
 ## Literature
 
@@ -120,6 +172,8 @@ that fermion pairs satisfy the relations of `PairAlgebra`, which are hypotheses;
   term; the kinetic linear part needs
   a pair gap comparable to the level spacing, and below the threshold of pair condensation it is mostly absent. The first paper quotes Talmi for one shell and Bohr and
   Mottelson for `t_i·t_j` forces.
+- The model of a symmetric antiferromagnet on the face-centred cubic sites is studied for spins in arXiv 2007.00376 (found by
+  search, not read). No source was found that uses it for isospin in nuclei.
 - Corpus: `IsospinBondClassAsymmetry` has the average at fixed `(Z, N)`; `complete_graph_casimir`
   (`BetaAverageVsArranged`) has the edge case of the `N + 1` rule on the complete graph; `QuasiSpinSeniorityStaggering` has
   the gap for a given `G` and one species.
