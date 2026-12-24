@@ -203,7 +203,10 @@ def main() -> int:
             source=("A2 (Cov(ln f,ω₃)≤0) reduced to Cov(H_s,ω₃)≤0 ∀s>0 via the hook identity "
                     "Σh²=Σc²+n² and Frullani; integral rep verified n≤10, the reduced sign verified "
                     "strictly<0 on the interior n≤13. Sharpening, not a proof. No fit; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "Plancherel hook-moment reduction of log-covariance on S_n partitions; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

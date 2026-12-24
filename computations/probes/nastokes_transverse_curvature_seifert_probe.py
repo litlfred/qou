@@ -241,7 +241,10 @@ def main() -> None:
     wb.add_assertion("t_vs_he3_isospin_blind",
                      computed=str(t_he3_same_geometry and t_he3_ame_differ),
                      expected="True")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Seifert-Betti curvature scaling vs AME nuclear binding energies; no q0 evaluation",
+    })
     print(f"\n  witness → {out}")
 
 

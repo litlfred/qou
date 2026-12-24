@@ -18,7 +18,7 @@ export default conjecture({
     "etingof-ostrik2004", "kazhdanwenzl1993", "podles1995",
     "belkale-fakhruddin-mukhopadhyay2023", "toledano-laredo2000", "etingof-geer2006", "brochier-jordan-snyder2018",
   ],
-  uses: ["conj:hecke-monodromy-step-two"],
+  uses: ["conj:hecke-monodromy-step-two", "thm:hecke-quadratic-generic-loop"],
   tags: ["tier:keystone", "hecke-quadratic", "monodromy", "kz-connection", "axiom-class", "open-problem"],
   authorNotes: [
     {

@@ -440,7 +440,10 @@ def main():
             "2026-05-25 witness too — not a regression."
         )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "H_5 q-Dirac linking-weight schemes evaluated on generic sample q values; does not evaluate at q0",
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 

@@ -196,7 +196,10 @@ def main() -> int:
     wb.add_data("paper", "library/arxiv-2506.10206v2/2506.10206v2.pdf (Hakimoglu-Brown, arXiv 2506.10206v2)")
     wb.add_data("route", "Theorem 3 L(u)=E(u) elementary at real-u substrate face = bar-odd action")
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "hyperbolic volume Vol(5_2) and Bloch-Wigner dilogarithm identities over Q(sqrt(-7)); no q0 dependence",
+    })
     return 0 if all_passed else 1
 
 

@@ -230,7 +230,10 @@ def main() -> int:
     wb.add_assertion("zeta_delta1_zero_equals_minus_b1",
                      computed=float(-B1 * 1.0), expected=float(-B1), tolerance=1e-3,
                      source="ζ_{Δ₁}(0)=b₁·E_Λ(0)=−b₁=−8 on J(M)=T^{b₁}: area-free home of the bare b₁ count")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Hodge zeta-anomaly b_1 = 2g topological count on compact surfaces; no q0 dependence",
+    })
     print("\n  RESULT: ζ_{Δ₁}(0) = −b₁ = −8 exactly, AREA-FREE — the canonical home of the")
     print("          bare b₁ count for 1/(π b₁). π + reciprocal form remain the open wall.")
     return 0
