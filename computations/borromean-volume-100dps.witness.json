@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T02:34:25.718409+00:00",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T14:41:58.401776+00:00",
+  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "assertions": [
     {
       "name": "Λ(π/4) = G/2 (exact identity, to numerical precision)",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1097,
+  "durationMs": 30045,
   "computation": "borromean-volume-100dps",
   "scriptFile": "borromean_volume_100dps.py",
-  "scriptHash": "5a794829d5fe",
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "scriptHash": "5bc8fabfd070",
+  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 60,
@@ -36,15 +36,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -91,5 +89,7 @@
       "audit_claimed_gap": "1.85e-6",
       "verdict": "If our 100-dps Lobachevsky/Catalan value agrees with the audit's literature 7.32772275... at the precision of the literature quote (~12 digits), the audit's '1.85e-6 gap' was a precision artifact, not a structural disagreement. Vol(𝓑₃) = 8·G is an EXACT identity, not approximate."
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "hyperbolic volume Vol(B_3) = 8*Catalan at 100 dps via Lobachevsky-Catalan identity; no q0 dependence"
 }

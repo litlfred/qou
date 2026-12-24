@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:13:14.683450+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T14:40:02.369534+00:00",
+  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "assertions": [
     {
       "name": "vector_nonet_is_near_ideal",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 1814,
   "computation": "nonet-mixing-purity",
   "scriptFile": "nonet_mixing_purity.py",
-  "scriptHash": "3e8cc1edeab0",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "a2f5c6a054a7",
+  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,15 +45,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -94,5 +92,7 @@
     },
     "convention_note": "Reported as quark content, not as a mixing angle. Angle conventions differ across the literature (theta_V ~ 39 deg and ~50.8 deg are the same physics under complementary definitions); the ss-bar probability of the heavy state is convention-independent, with ideal mixing exactly 1. The determinant fixes only the SQUARE of the off-diagonal, so both sign branches are computed and the rejected one is recorded rather than silently dropped.",
     "honest_scope": "Comparator only. This does NOT claim the framework derives the mixing, and it is not evidence for the framework. It establishes that a derivation WOULD be evidence -- which is exactly what the GMO and equal-spacing null results establish is NOT true of those two."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact SU(3) singlet-octet mixing angle arithmetic from PDG meson masses; no q0 dependence"
 }

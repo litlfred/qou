@@ -332,11 +332,12 @@ theorem null_ofLim_iff_toTL (n : ℕ) (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) 
     exact h _
 
 /-- **The GNS construction on `H_∞(q)`** (`prop:algebraic-gns-embedding` without hypothesis (P)).
-The null elements form a two-sided ideal; the form `tr (x† y)` is well defined and definite modulo
+The Markov trace is positive and hermitian; the null elements form a two-sided ideal; the form `tr (x† y)` is well defined and definite modulo
 null elements; left multiplication is a `*`-action, and `a` acts as zero iff `a` is null. -/
 theorem markovLim_gns :
     let s := dagLim R (q : R) ((q⁻¹ : Rˣ) : R)
     let tr := markovLim q u hu
+    IsPositiveTrace s tr ∧
     (Null s tr 0 ∧ (∀ x y, Null s tr x → Null s tr y → Null s tr (x + y)) ∧
       (∀ a x, Null s tr x → Null s tr (a * x)) ∧ (∀ x a, Null s tr x → Null s tr (x * a))) ∧
     (∀ x x' y y', Null s tr (x - x') → Null s tr (y - y') → tr (s x * y) = tr (s x' * y')) ∧
@@ -345,7 +346,7 @@ theorem markovLim_gns :
     (∀ a, (∀ b, Null s tr (a * b)) ↔ Null s tr a) := by
   have hs := isAntiInvolution_dagLim R (q : R) ((q⁻¹ : Rˣ) : R)
   have ht := isPositiveTrace_markovLim q u hu
-  exact ⟨⟨null_zero, fun _ _ => null_add ht.nonneg, fun a _ => null_mul_left hs ht.nonneg a,
+  exact ⟨ht, ⟨null_zero, fun _ _ => null_add ht.nonneg, fun a _ => null_mul_left hs ht.nonneg a,
     fun _ a hx => null_mul_right hs ht hx a⟩, fun _ _ _ _ => form_congr hs ht, null_iff hs ht,
     act_adjoint hs, act_faithful hs ht⟩
 
