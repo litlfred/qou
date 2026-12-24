@@ -827,7 +827,7 @@ theorem hookLength_addBoxRow_of_ne_corner
 /-- **THEOREM (q-Schur weight at H₂).** The Markov weight of partition
     lam ⊢ 2 is y_lam = q^{c(lam)} / [2]_q. This is the bridge between the
     content-sum formula and the explicitly-proved H₂ weights. -/
--- Ref: [wenzl1988] Theorem 5 specialised to n=2
+-- Ref: [wenzl1988] Theorem 3.6(a) at n = 2
 -- Ref: [leitner2026] prop:q-schur-y-lambda-closed-form (H₂ case)
 theorem qSchur_H2_content_bridge (q : ℝ) (hq : 1 < q) :
     contentSum [2] = 1 ∧ contentSum [1, 1] = -1 := by
