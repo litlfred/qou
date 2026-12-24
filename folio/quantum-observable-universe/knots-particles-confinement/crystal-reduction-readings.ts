@@ -10,6 +10,8 @@ export default proposition({
   uses: [
     "def:hecke-normal-form",
     "prop:hecke-simple-modules-restricted",
+    "prop:restricted-partitions-crystal",
+    "prop:basic-module-crystal-base",
   ],
   cites: [
     "ariki2007finite",
