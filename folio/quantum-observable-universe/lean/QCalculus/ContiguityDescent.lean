@@ -1,4 +1,3 @@
-import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Tactic
 
@@ -7,17 +6,14 @@ import Mathlib.Tactic
 
 -- Ref: [garoufalidis-wheeler-modular] §3.3 (the continuation behind Theorem 1.4).
 
-Two linear relations tie a sequence `g l` (a function at `z - l`) to a sequence `h l` (the same function with
-lowered numerator parameters). They invert each other through a Bézout identity between `∏ (1 - a_i X)` and
-`∏ (1 - b_j X)`:
+A sequence `g l` (a function at `z - l`) is summed against the coefficients of `∏ (1 - a_i X)` and of `∏ (1 - b_j X)`,
+and up to a factor `ζ` both sums are the same value `c`. Eliminate one term:
 
-* `bezout`: explicit cofactors, by Lagrange interpolation at the points `1/b_j` and `1/a_i`;
-* `contiguity_inverse`: `g 0` as a combination of the `h l`, `l < r`;
-* `shift_relation`: `(1 - ζ) g 0` as a combination of `g 1, …, g r`.
+* `shift_relation`: `(1 - ζ) g 0` as a combination of `g 1, …, g r`;
+* `raising_relation`: a multiple of `c` as a combination of `g 0, …, g (r-1)`.
 
 The second half is the continuation principle: a function that satisfies `G x = Σ_l c_l x · G (y_l x)` on a set
 which all points reach by finitely many steps `x ↦ y_l x` extends to every point (`descend`, `descendAll`).
-No division by an unnamed determinant occurs: the only denominators are values `1 - a_i/b_j`, `1 - a_i/a_k`, `1 - b_i/b_k`.
 -/
 
 set_option autoImplicit false
@@ -26,7 +22,7 @@ namespace QCalculus.ContiguityDescent
 
 open Finset Polynomial
 
-section Bezout
+section LinProd
 
 variable {k ι : Type*} [Field k] [Fintype ι]
 
@@ -37,74 +33,20 @@ theorem linProd_degree_le (a : ι → k) : (linProd a).degree ≤ Fintype.card �
   refine (degree_prod_le _ _).trans ((Finset.sum_le_card_nsmul _ _ 1 fun i _ => ?_).trans (by simp))
   compute_degree
 
-theorem linProd_eval_inv {a : ι → k} (i : ι) (h : a i ≠ 0) : (linProd a).eval (a i)⁻¹ = 0 := by
-  rw [linProd, eval_prod]
-  exact prod_eq_zero (mem_univ i) (by simp [h])
-
 theorem linProd_coeff_zero (a : ι → k) : (linProd a).coeff 0 = 1 := by
   rw [coeff_zero_eq_eval_zero, linProd, eval_prod]; simp
 
 theorem linProd_ne_zero (a : ι → k) : linProd a ≠ 0 := fun h => by
   have := linProd_coeff_zero a; rw [h] at this; simp at this
 
-variable [DecidableEq ι]
+theorem linProd_coeff_card (a : ι → k) : (linProd a).coeff (Fintype.card ι) = ∏ i, -a i := by
+  have h := coeff_prod_of_natDegree_le (s := (univ : Finset ι)) (fun i => 1 - C (a i) * X) 1 fun i _ => by
+    refine (natDegree_sub_le _ _).trans (max_le (by simp) ((natDegree_C_mul_le _ _).trans natDegree_X_le))
+  rw [card_univ, mul_one] at h
+  rw [linProd, h]
+  exact prod_congr rfl fun i _ => by simp [coeff_one]
 
-/-- The cofactor of `∏ (1 - a_i X)`: the polynomial of degree `< r` with the values `1/∏ (1 - a_i/b_j)` at `1/b_j`. -/
-noncomputable def cofactor (a b : ι → k) : k[X] :=
-  ∑ j, C (((linProd a).eval (b j)⁻¹)⁻¹) * Lagrange.basis univ (fun l => (b l)⁻¹) j
-
-theorem cofactor_degree_lt (a : ι → k) {b : ι → k} (hb : Function.Injective b) :
-    (cofactor a b).degree < Fintype.card ι := by
-  have h := Lagrange.degree_interpolate_lt (s := univ) (v := fun l => (b l)⁻¹)
-    (fun j => ((linProd a).eval (b j)⁻¹)⁻¹) (inv_injective.comp hb).injOn
-  rwa [Lagrange.interpolate_apply] at h
-
-theorem cofactor_eval (a : ι → k) {b : ι → k} (hb : Function.Injective b) (j : ι) :
-    (cofactor a b).eval (b j)⁻¹ = ((linProd a).eval (b j)⁻¹)⁻¹ := by
-  have h := Lagrange.eval_interpolate_at_node (s := univ) (v := fun l => (b l)⁻¹)
-    (fun j => ((linProd a).eval (b j)⁻¹)⁻¹) (inv_injective.comp hb).injOn (mem_univ j)
-  rwa [Lagrange.interpolate_apply] at h
-
-omit [DecidableEq ι] in
-theorem linProd_eval_ne_zero {a b : ι → k} (h0 : ∀ j, b j ≠ 0) (hab : ∀ i j, a i ≠ b j) (j : ι) :
-    (linProd a).eval (b j)⁻¹ ≠ 0 := by
-  rw [linProd, eval_prod]
-  refine prod_ne_zero_iff.2 fun i _ => ?_
-  simp only [eval_sub, eval_one, eval_mul, eval_C, eval_X]
-  intro h
-  exact hab i j (by rw [sub_eq_zero, eq_mul_inv_iff_mul_eq₀ (h0 j), one_mul] at h; exact h.symm)
-
-/-- **The Bézout identity** for `∏ (1 - a_i X)` and `∏ (1 - b_j X)`, with explicit cofactors. -/
-theorem bezout [Nonempty ι] {a b : ι → k} (ha0 : ∀ i, a i ≠ 0) (hb0 : ∀ j, b j ≠ 0) (ha : Function.Injective a)
-    (hb : Function.Injective b) (hab : ∀ i j, a i ≠ b j) :
-    cofactor a b * linProd a + cofactor b a * linProd b = 1 := by
-  have hv : Function.Injective (Sum.elim (fun i => (a i)⁻¹) fun j => (b j)⁻¹) := by
-    rintro (i | i) (j | j) h <;> simp only [Sum.elim_inl, Sum.elim_inr] at h
-    · rw [ha (inv_injective h)]
-    · exact absurd (inv_injective h) (hab i j)
-    · exact absurd (inv_injective h).symm (hab j i)
-    · rw [hb (inv_injective h)]
-  have hc : 0 < Fintype.card ι := Fintype.card_pos
-  have hcard : ((univ : Finset (ι ⊕ ι)).card : WithBot ℕ) = (Fintype.card ι : WithBot ℕ) + Fintype.card ι := by
-    rw [card_univ, Fintype.card_sum]; push_cast; rfl
-  have hdeg : ∀ (a b : ι → k), Function.Injective b →
-      (cofactor a b * linProd a).degree < (univ : Finset (ι ⊕ ι)).card := fun a b hb => by
-    rw [hcard]
-    refine (degree_mul_le _ _).trans_lt ?_
-    refine WithBot.add_lt_add_of_lt_of_le ?_ (cofactor_degree_lt a hb) (linProd_degree_le a)
-    exact fun h => linProd_ne_zero a (degree_eq_bot.1 h)
-  refine Polynomial.eq_of_degrees_lt_of_eval_index_eq (s := univ) (v := Sum.elim (fun i => (a i)⁻¹) fun j => (b j)⁻¹)
-    hv.injOn ((degree_add_le _ _).trans_lt (max_lt (hdeg a b hb) (hdeg b a ha))) ?_ ?_
-  · rw [degree_one, card_univ, Fintype.card_sum]; exact_mod_cast (by omega : 0 < Fintype.card ι + Fintype.card ι)
-  · rintro (i | j) -
-    · simp only [Sum.elim_inl, eval_add, eval_mul, eval_one]
-      rw [linProd_eval_inv i (ha0 i), mul_zero, zero_add, cofactor_eval b ha,
-        inv_mul_cancel₀ (linProd_eval_ne_zero ha0 (fun i j => (hab j i).symm) i)]
-    · simp only [Sum.elim_inr, eval_add, eval_mul, eval_one]
-      rw [linProd_eval_inv j (hb0 j), mul_zero, add_zero, cofactor_eval a hb,
-        inv_mul_cancel₀ (linProd_eval_ne_zero hb0 hab j)]
-
-end Bezout
+end LinProd
 
 section Relations
 
@@ -139,18 +81,6 @@ theorem functional_mul (g : ℕ → k) (p u : k[X]) {n : ℕ} (hn : p.degree < n
   refine sum_congr rfl fun l _ => ?_
   rw [mul_assoc, ← smul_eq_C_mul, map_smul, functional_X_pow_mul, smul_eq_mul]
 
-/-- **Inverse contiguity.** If the sequence `h` is `g` pushed through `u` and, up to the units `ζ l`, also `g` pushed
-through `v`, and `P u + Q v = 1`, then `g 0` is a combination of the `h l`. -/
-theorem contiguity_inverse {g h ζ : ℕ → k} {u v P Q : k[X]} {n : ℕ} (hP : P.degree < n) (hQ : Q.degree < n)
-    (hPQ : P * u + Q * v = 1) (hζ : ∀ l, ζ l ≠ 0) (hu : ∀ l, functional (fun m => g (m + l)) u = h l)
-    (hv : ∀ l, ζ l * functional (fun m => g (m + l)) v = h l) :
-    g 0 = ∑ l ∈ range n, (P.coeff l + Q.coeff l * (ζ l)⁻¹) * h l := by
-  have h1 : functional g 1 = g 0 := by
-    rw [functional_eq_sum g 1 (n := 1) (by simp)]; simp
-  rw [← h1, ← hPQ, map_add, functional_mul g P u hP, functional_mul g Q v hQ, ← sum_add_distrib]
-  refine sum_congr rfl fun l _ => ?_
-  rw [hu l, add_mul, mul_assoc, ← hv l, inv_mul_cancel_left₀ (hζ l)]
-
 /-- **The shift relation**, solved for the value at the highest point. -/
 theorem shift_relation {g : ℕ → k} {ζ c : k} {u v : k[X]} {n : ℕ} (hu : u.degree < (n + 1 : ℕ)) (hv : v.degree < (n + 1 : ℕ))
     (hu0 : u.coeff 0 = 1) (hv0 : v.coeff 0 = 1) (h1 : functional g u = c) (h2 : ζ * functional g v = c) :
@@ -159,6 +89,17 @@ theorem shift_relation {g : ℕ → k} {ζ c : k} {u v : k[X]} {n : ℕ} (hu : u
   rw [functional_eq_sum g v hv, sum_range_succ', hv0] at h2
   simp only [sub_mul, sum_sub_distrib, mul_assoc, ← mul_sum]
   linear_combination h1 - h2
+
+/-- **The raising relation**: the value `c` without the point furthest away. -/
+theorem raising_relation {g : ℕ → k} {ζ c : k} {u v : k[X]} {n : ℕ} (hu : u.degree < (n + 1 : ℕ)) (hv : v.degree < (n + 1 : ℕ))
+    (h1 : functional g u = c) (h2 : ζ * functional g v = c) :
+    (ζ * v.coeff n - u.coeff n) * c = ∑ l ∈ range n, ζ * (v.coeff n * u.coeff l - u.coeff n * v.coeff l) * g l := by
+  rw [functional_eq_sum g u hu, sum_range_succ] at h1
+  rw [functional_eq_sum g v hv, sum_range_succ] at h2
+  have e : ∀ l, ζ * (v.coeff n * u.coeff l - u.coeff n * v.coeff l) * g l =
+      ζ * v.coeff n * (u.coeff l * g l) - ζ * u.coeff n * (v.coeff l * g l) := fun l => by ring
+  simp only [e, sum_sub_distrib, ← mul_sum]
+  linear_combination -(ζ * v.coeff n) * h1 + u.coeff n * h2
 
 end Relations
 
