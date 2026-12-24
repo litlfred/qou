@@ -509,6 +509,7 @@ export default chapter({
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-proof",
         "categorical-lichnerowicz-dolbeault",
+        "dolbeault-twist-cancellation",
       ],
     }),
 
