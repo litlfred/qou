@@ -68,12 +68,12 @@ been shown to match, so this is a lead, not a result.
 
 ## What is missing, exactly
 
-1. **A pairing operator that depends on the orbits.** The gap here is one constant. Published work uses a
-   force that couples the low orbits to many others, including unbound ones, and gains from the
-   surface. I found no such operator in the repository. More shells alone do not help (next section).
+1. **An attraction strong enough to pair nucleons.** The model's bond, taken between the actual orbits,
+   gives a gap 14 to 16 times smaller than the one production uses (pairing thread). The constant gap is a
+   reading, and neither gives the contrast between ²¹⁰Po and ²¹²Po.
 2. **The edge of the well.** The needed `S` assumes a sharp edge at the touching radius. A soft edge
    lowers it by 3.6 powers of ten per fm. The model's bond fixes a width and a place that nearly cancel
-   (bond-edge test below), but the isospin-1 bond alone is 4.3 times too weak to give the depth.
+   (bond-edge test below), but neighbour bonds alone give at most 60 % of the depth.
 3. **The pairing strength.** `(3/2) w_tet/√A` and `3 w_tet/√A` are both readings.
 4. **Projection to a fixed particle number.** BCS mixes numbers, and at a large gap `S` passes the limit
    of a single pair (0.247 against 0.161 at six times the gap), so large-gap values are not trustworthy.
@@ -146,8 +146,29 @@ sampling. The depth comes from the 11 nodes.
   same half-lives to within a factor 1.7. This is a numerical agreement, not a proof.
 * **The depth does not come out.** The 11 nodes require 184 to 191 MeV; four nucleons with twelve bonds
   of 0.89 MeV give 43, 4.3 times less. The 0.89 MeV is the bond in the spin-0, isospin-1 channel only;
-  the stronger proton-neutron channel is not included, so 4.3 overstates the gap by an unknown amount.
+  the proton-neutron bond `w_tet/ρ²` = 2.28 MeV is stronger. If all 48 bonds had that
+  strength, the depth would be 109 MeV, still at most 60 % of what the nodes require. So neighbour bonds alone
+  cannot give this depth; the face and tetrahedron terms are not counted here.
 * The α is assumed to keep its shape, and blocking and exchange are left out.
+
+## With the model's own pairing force
+
+Preregistered in `PREREGISTRATION-model-force.md`. The pairing thread computed the matrix elements of the
+model's isospin-1 bond between these orbits (branch `claude/project-thread-tlhozq`). No gap is put in.
+
+| Nuclide | `S` | needed, bond edge |
+|---|---:|---:|
+| ²¹⁰Po | 0.0073 | 0.0073 |
+| ²¹²Po | 0.0023 | 0.069 |
+
+* L1, L2 and L4 held: each pair sits to more than 99.98 % in one orbit, and ²¹²Po is 30 times too small.
+* L3 (ratio of ²¹²Po to ²¹⁰Po above 1.6) **failed**: the ratio is 0.32, against 9.5 needed. The order is
+  reversed. A pair in 2f7/2 with a hole pair in 3p1/2 overlaps an α better than one in 2f7/2 with 2g9/2.
+* The match at ²¹⁰Po is therefore no evidence for the model.
+* The arm's levels put 2f7/2 below 1h9/2 for protons above 82. In ²⁰⁹Bi the ground state is 9/2⁻, so the real
+  order is the opposite (textbook fact, not re-read). `S` with one orbit per species depends strongly on it.
+
+Neither rule for the pairing gives the needed contrast.
 
 ## Limits of this calculation
 
