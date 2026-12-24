@@ -47,7 +47,7 @@ item 1.
 
 | Missing statement | Status |
 |---|---|
-| **A. Slot.** The α² term is a thermal free energy at all, in the form `c = r H F` | premise. The equation for `α` is not yet derived from a functional whose second order could be computed, so there is nothing to compare `F` with |
+| **A. Slot.** The α² term is a thermal free energy at all, in the form `c = r H F` | premise. The equation for `α` is not yet derived from a functional. A proposal for one is below; it turns A into a condition on one coupling |
 | **B. Carrier.** The field is a Bose gauge field on the three-dimensional contact space | premise. It replaces three earlier ones: one mode, Bose statistics in place of the quantum plane, one species |
 | **C. Continuum.** The plane of momenta is the continuum plane | premise. On a lattice the sum is not `Li₃` at any fixed spacing |
 | **D. The number `r = 1/4`.** | premise. It is `1/g` for genus `g = 4` when the 8 is read as `b₁ = 2g` |
@@ -63,8 +63,9 @@ What B replaces, and why:
   one variable, which is one Bose mode (`bose_mode`). The sign of the braiding on that line is not
   derived: it is part of B.
 
-**B is in tension with the Lamb shift.** `PhotonPolarisationCount` and the Lamb inputs take the photon
-on a `3 + 1`-dimensional space, with two polarisations. There a thermal sum runs over three momentum
+**B is in tension with the Lamb shift.** The Lamb inputs take the photon as a massless gauge field in
+`3 + 1` dimensions, with two polarisations. That is a modelling choice there, as B is here, so two choices
+clash and not two theorems. The Lamb constants use `d = 3` and cannot simply move to a plane. There a thermal sum runs over three momentum
 directions and has order `Li₄`, not `Li₃`. Two polarisations over plane momenta would give `2Δ`, which
 item 6 excludes. That is also what dimensional reduction gives: a gauge field in three dimensions plus a
 scalar. So the line of the two-loop term is not the photon of the Lamb shift taken over unchanged. Either
@@ -80,6 +81,56 @@ refute the conjecture.
 
 The two-loop term is not read here as the exchange of a virtual photon (ruling of 2026-11-16). The
 line is a thermal line; which physical object carries it is missing statement B.
+
+## A definition of `α` with a computable second order (proposal, 2026-12-24)
+
+**Status: proposal. It is not in the paper, and it does not prove the conjecture.** It addresses the
+status line of premise A: until now there was no functional whose second order could be compared with `F`.
+
+**Definition.** Let `A` be the amplitude of the photon's zero mode, with `N` real components and weight
+`e^{−S(A)}`, where
+
+`S(A) = ½ T |A|² + ¼ u |A|⁴ + ⅙ v |A|⁶ + …`.
+
+Set `α = ⟨|A|²⟩ / N`, the variance of one component. So `1/α` is the inverse of the full two-point function,
+and `T` is its value without interaction.
+
+**What it gives.** Integration by parts gives a recursion for the moments, and from it
+
+`1/α = T + (N+2) u α + (N+2)(N+4) v α² − 2 (N+2) u² α³ + …`.
+
+1. **The additive form is a theorem.** The Dyson-chain audit of 2026-11-29 had it as two premises (P1, P2).
+   Given the definition, it follows, and the series `α` determines the first two coefficients.
+2. **The conjecture becomes two equations**, up to third order:
+   `(N+2) u = H` and `(N+2)(N+4) v = c − h² H = H (Δ/(8π) − h²)`.
+   The one-loop correction `−h² H` and the two-loop term `c` enter at the same order, so only their sum has a
+   meaning here. Form B (`c = 0`) is the case `(N+2)(N+4) v = −h² H`.
+3. **The window follows.** For one real mode with `T > 0` and `u, v ≥ 0`, `0 < α` and `T α ≤ 1` are proved. On 2026-12-23 the
+   window had to be added to the conjecture by hand.
+
+**What it does not give.**
+
+1. **The values of `u` and `v`.** They are now the open question. Nothing in the braid model fixes them yet.
+2. **Convergence at the relevant sign.** `v < 0` as soon as `π < 48 h` (`formCCoeff_lt`), so for every
+   `q ≥ 1.04` the action cut at `|A|⁶` has no finite integral. For Form B this happens at every `q > 1`. A positive
+   vertex of higher order is then needed, and the proof of the window in item 3 above does not apply. The same
+   condition `π < 48 h` produces the second positive root of the cubic.
+3. **An exact cubic.** The next term is `−2 (N+2) u² α³ = −2 H² α³/(N+2)` if there is no `|A|⁸` vertex. The conjecture has
+   no such term. So under this definition the conjecture is a second-order truncation, or an `|A|⁸` vertex
+   cancels the term.
+4. **The number `N`.** The harmonic 1-forms on Bring's surface would give `N = b₁ = 8`, with factors `10` and `120`.
+   This is a choice, not a result.
+5. **The integral itself.** The expansion is proved for formal power series. That it is asymptotic to the
+   integral is not proved.
+
+**A route that fails** (by hand, not in Lean). Suppose `A` acts only by shifting the thermal weight,
+`Li₃(q⁻²) → Li₃(q⁻² e^{εA})`. Its Taylor coefficients in `A` are `Li₂, Li₁, Li₀, Li₋₁, …`. The coefficient of `A⁴` is a multiple of
+`Li₋₁(q⁻²) = 1/h²`, and that of `A⁶` a multiple of `Li₋₃(q⁻²) = (h² + 6)/h⁴`. Both are rational in `q`, and
+neither contains a term `Δ`. So `Δ` must multiply the vertex through something that scales the area or the
+number of modes of the plane, not through a shift of the weight.
+
+**Next step if the definition is kept.** Derive `(N+2) u = H`. That is a first-order statement and is needed
+before the second order can be tested.
 
 ## Lean
 
@@ -101,8 +152,19 @@ Directory `QOU/Transcendental/MassTheory/FormCTwoLoopIndependence/`, and
 | one transverse mode, one species | `PhotonPolarisationCount.contactTransverseEquiv`, `finrank_contactTransverse`, `laplacian_one_zero`, `naive_four_zeros` (over commutative rings) |
 | the gauge line gives `Δ` | `gauge_line_slot` |
 | the coefficient as a free energy | `formCCoeff_eq_phase_space` |
+| proposal: expansion of `1/α` to second and third order | `AmplitudeVariance.second_order`, `third_order` (over commutative rings) |
+| proposal: the series exists; its second order is unique | `moment_isMomentSystem`, `second_order_unique` |
+| proposal: the conjecture's shape from two couplings | `two_loop_shape` |
+| proposal, one real mode: moment equations, window | `AmplitudeVarianceReal.moment_step`, `variance_window` |
 
 ## Literature and earlier audits
+
+For the proposal: P. Millington and P. M. Saffin, *Visualising quantum effective action calculations in zero
+dimensions*, arXiv:1905.09674, eq. (42), states `Ḡ⁻¹ = G⁻¹ + 2ħ ∂Γ₂/∂Δ` in zero dimensions, the relation used here.
+M. Brown and I. Whittingham, *Two-particle irreducible effective actions versus resummation*,
+arXiv:1503.08664, eq. (20), gives `1/m² − λ/(2m⁶) + 2λ²/(3m¹⁰) − …` for one mode with quartic coupling. The
+expansion above gives the same with `N = 1`, `u = λ/6`, `v = 0`. Both were read through a text extraction, not in full. The definition
+applied to the photon's zero mode was not found in either.
 
 Kapusta–Gale, *Finite-Temperature Field Theory*, ch. 2–3 (a massless boson in `D` dimensions has a
 free energy of order `Li_D`; as cited in the 2026-12-04 audit, not re-read here); DLMF §25.12 (expansion of `Li₃` near 1); Gopakumar–Vafa, hep-th/9811131, §3.1 (as cited in the

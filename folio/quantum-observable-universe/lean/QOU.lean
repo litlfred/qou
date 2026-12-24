@@ -6568,7 +6568,9 @@ import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
 import QOU.Transcendental.MassTheory.FormCDefectNoSecondOrderGerm
 import QOU.Transcendental.MassTheory.FormCMasslessBoseLine
 import QOU.Core.PlaneSpeciesCount
+import QOU.Core.AmplitudeVariance
 import QOU.Core.TwoLoopCubicWindow
+import QOU.Transcendental.MassTheory.AmplitudeVarianceReal
 import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence
 import QOU.Transcendental.MassTheory.FormCMellinOrder
 import QOU.Transcendental.MassTheory.FormCThermalInsertion
