@@ -80,3 +80,92 @@ word it acts by (−1)^length (`word_neg`). So:
 So the second bit sees the pion only through its product with χ, as a word-level
 **grading** (strand count fixed), not a link invariant and not an energy. A chiral energy term built on this grading (as GMOR does with the
 condensate) would be a new definition, so it needs the owner's tap. Its size is not derived here.
+
+## Relative signs, row by row (2026-12-11)
+
+Lean: `QOU/StandardModel/SignBitsRelativeSigns.lean` (sorry-free). Every open sign is one of
+s₀, s₀·χ, s₀·C, s₀·χ·C (`two_bit_sign_eq`, `two_bit_sign_eq_C`, `two_bit_sign_eq_prod`). The
+relative signs s₀ below are derived; the values of χ and C stay unadopted (owner ruling 2026-12-04).
+
+| Row | Character | Relative sign (derived) | Source |
+|---|---|---|---|
+| sign of GMO ε | χ | GMO > 0 ⇔ χ = σ (forward) | `MurphyOctetQDeformedGmo.signs_of_orientation` |
+| Λ vs Σ⁰ order | χ | locked to ε: Λ > Σ⁰ ⇔ GMO > 0 | same theorem |
+| Gm orientation, crossing | χ | by definition (q ↦ q⁻¹, σ ↦ σ⁻¹) | `GmAutomorphisms`, `HelicityCommonSource.flip_hecke` |
+| chirality γ, Stokes ±i, Clifford order | C | γ fixed by (reverse order, ι ↦ −ι) together | `OneOrderingSignBits.gamma_reorder_conj` |
+| Bring orientation | C | by definition (c = complex conjugation) | `HyperchargeSignIsBringOrientation` |
+| sign of Y | C, relative to the T₃ order | yQ = +1/6 ⇔ upper (T₃ = +½) lepton is the neutrino; c flips Y | `hypercharge_sign_is_neutrino_isospin`, `minus_copy_c_flips` |
+| Witt factor orientations (Y vs colour, colour vs isospin) | none | **+1, forced** by the glue | `witt_relative_bits_derived` (`glue_orientations_iff`, PR #11752) |
+| common Witt orientation of the glue | χ·C | flipped by each bit, fixed by the product | `witt_common_orientation_sign`, `conj_zpow_eq_inv` |
+| sign of Y as seen by the glue | none | invisible in both orientations | `witt_blind_to_Y_sign` |
+| `m_n − m_p` on the γγ base (qou-q6pp) | label of the `K = q` line = β⁻ crossing sign | `sign(m_n − m_p) = −(label)` for `1 < q ≤ 23/20`; with the owner's label (d, e⁻ on `K = q`, 2026-12-05) it is `+` | `NPSplittingSign.np_sign_gammaGamma`, `np_pos_of_positive_betaMinus` (#11677, #11686) |
+| CKM CP phase (sign of the Jarlskog invariant) | C (not χ, not χ·C), conditional on `conj:ckm-hodge-dual-coupling` | flips with C (no premise: `jarlskog_conj_odd`); κ = sign(J_CKM)·sign(Y) is C-invariant but its **value is open**: it depends on the coupling magnitudes | PR #15461 R9 `holomorphic_definite_cp_parity`, `real_spurions_no_cp`; PR #15493 `signJ_eq_kappa_mul_signY`, `hodge_shape_plaquette_signs` |
+
+**Answer to the Witt-class lead (PR #11752):** the two relative orientation bits of the
+hypercharge glue are **not** χ and C. They are not free at all: the glue forces them to +1. The one
+orientation left (the common one) lives on twists, which sit on the unit circle, where
+conjugation is inversion, so χ and C act on it the same way: it reads the product χ·C. The sign
+of Y is not seen by the glue; its bit is C relative to the T₃ order.
+
+## CKM CP phase (2026-12-18, hub request from the CKM front, PR #15461)
+
+On the Hodge-dual route (#15461 R9) the down→up coupling map is `S₅`-equivariant and
+holomorphic, so it is a scalar or a multiple of the Hodge `J` on the multiplicity plane of
+`H¹(Bring; ℝ)`. The scalar case gives real couplings and a zero plaquette
+(`cp_even_map_gives_no_cp`, `real_spurions_no_cp`), so all CP violation comes from the `J` part.
+The real structure `σ` (complex conjugation, the bit **C**) anticommutes with `J`, so reversing
+C sends the coupling `a·J ↦ −a·J` and the Jarlskog plaquette to its negative: the CKM CP phase
+is the row **s₀·C**.
+
+The time bit χ (`σ ↦ σ⁻¹`, `q ↦ q⁻¹`) does not act on it: the texture lives in `H¹(Bring)` and
+carries no `q`, and at real `q₀` conjugation and inversion are independent
+(`BringConjGm.conj_not_inversion_at_real`). So it is neither `χ` nor `χ·C`.
+
+Consequence: the CKM CP phase and the hypercharge sign carry the same character C. Their
+product κ = sign(J_CKM)·sign(Y) is C-invariant, so tying the two adds no second bit. The
+**value of κ is not derived** (correction from the electroweak thread, PR #15493,
+`HyperchargeCkmOneOrientationBit.lean`): on the Hodge-dual shape the plaquette's leading term is
+proportional to −(a_d c_u − a_u c_d)(a_d c_d − a_u c_u), which changes sign at
+r² = y₁₂y₂₃/(c₁₂c₂₃); `hodge_shape_plaquette_signs` exhibits both signs at two positive
+rational points. The convention "first up step positive" fixes the sign of r, not |r|. So κ
+depends on the coupling magnitudes and stays open. The value of C stays unadopted (owner ruling
+2026-12-04). Conditional on the named conjecture `conj:ckm-hodge-dual-coupling` (bean
+`qou-jyhx`); if CP violation came from a `q`-dependent source instead, this row would need
+re-checking against χ.
+
+## The n–p row, and what the `K = q` dictionary does to the T₃ order (2026-12-18)
+
+Row moved in from `docs/audits/2026-12-05-np-splitting-sign-is-one-label-bit.md` (M6). The
+sign of `m_n − m_p` is the label of the pivotal `K = q` line, and that label is the β⁻ vertex
+crossing sign. The owner fixed the label on 2026-12-05 (*"Switch label to d, e− on K = q"*,
+card `cmsg_01CLiYvjTLE97k3bqmy2GDQMQPb4t4Nn6xfPSXzLAiCUWc`): the dictionary is
+`K = q^{−2T³}`.
+
+**The T₃ order is χ-even (checked, standard).** The time bit χ is the bar involution of
+`U_q`: `q ↦ q⁻¹`, `K ↦ K⁻¹` together (Lusztig, *Introduction to Quantum Groups*, §1.2.12). It
+maps the relation `K v = q^{−2T³} v` to `K⁻¹ v = (q⁻¹)^{−2T³} v`, which is the same relation, so
+it preserves every weight space and the label of the `K = q` line. (A first draft of this
+section said χ swaps the lines; that only happens if `q` is inverted on scalars while `K` is
+kept, which is not χ.) So the T₃ order is not moved by χ, Y stays the row **s₀·C** relative to
+the T₃ order, and sign(J_CKM)·sign(Y) is C-invariant (its value κ open), as in the CKM row above. The n–p sign,
+read through the fixed dictionary, is χ-even as well.
+
+## The ε row (qou-4065)
+
+Complete as a sign row: GMO > 0 ⇔ χ = σ (forward), and the Λ–Σ⁰ order is locked to it
+(`MurphyOctetQDeformedGmo.signs_of_orientation`). What qou-4065 still has open is the size
+(about 4× and 2× short in S1's scoring), not the sign.
+
+## One bit, not two (2026-12-18)
+
+Owner, 21:11Z, *"do it"* on the card "Rewrite the sign-bit ledger as one bit (N5) instead of two?" (option *"One bit, plus Lean PR"*). This supersedes the count in the 2026-12-04 ruling "Two bits, record both, adopt none". No sign is adopted. Lean: `QOU/StandardModel/SignBitsAreConventions.lean` (sorry-free; axioms propext, Classical.choice, Quot.sound).
+
+**C is the N37 convention.** On a state label (T₃, Y, γ): C = (t, −y, −g), register row N37 (complementation) = (−t, −y, −g), and the weak Weyl reflection w = (−t, y, g). Then C = N37 ∘ w (`cBit_eq_n37_comp_weyl`). The reflection w is the SU(2)_L gauge element [[0, −1], [1, 0]], determinant 1, sending 2T₃ to −2T₃ (`weyl_is_inner`). It moves the vev to the other slot, and with it the charge formula (2Q = −2T₃ + Y) and the H/H̃ assignment, so it changes no physical quantity. At a frozen formula 2Q = 2T₃ + Y it would instead be the u ↔ d relabelling (V ↦ V†, J ↦ −J), which is not a convention. N37 negates 2Q = 2T₃ + Y (`charge_n37`) and is a convention that is not counted. A quantity that ignores the Cartan orientation is C-odd exactly when it is N37-odd (`c_odd_iff_n37_odd`). So every C row above (chirality, Bring orientation, Stokes ±i, sign of Y) has its value fixed relative to N37 by the relative sign already derived. The CKM row passes: J is a weak-basis invariant (w-even) and CP-odd (N37-odd), so it is C-odd, and sign J · sign Y is invariant under C, N37 and w (Lean check: `/mnt/project-files/sign-bits-deuteron-2026-12-18/followups/CkmRowWeyl.lean`, Jarlskog, PRL 55 (1985) 1039).
+
+**χ is the deck bit, and it is one bit.** With 𝔪(β̄)(q) = 𝔪(β)(q⁻¹), reading the words at q⁻¹ in the mirror orientation is the same reading as at q unmirrored (`read_bar`, `read_flip_eq_root_flip`). For 0 < u ≠ 1 exactly one of u, u⁻¹ exceeds 1 (`unique_root_gt_one`). So "q₀ > 1" names one representative, and what is left is the orientation of the words relative to that root: N5's positive-versus-mirror bit. This is the q ↦ q⁻¹ deck bit that N32 states once for N5, N32 and N66 (PR 15634, `MathlibExt/DeckInvolution.lean`). The owner tied it to β⁻ decay on 2026-12-11. That tie runs through the slot-cost sign N24 (vacuum passivity: lower fidelity means higher mass), which is a premise, not derived: the premises of the lock are unchanged by E ↦ −E. So β⁻ decay fixes the product of N24's sign and this bit, not the bit alone. The χ rows above (GMO ε, Λ–Σ⁰ order, Gm orientation, crossing) are stated at fixed real q₀ > 1, so they are rows of this one bit.
+
+**Count.** One open bit (the deck bit, tied to an observation) and the N37 convention. The unit-circle reading of 2026-12-04 (where χ = C) is no longer needed.
+
+## Where the bit is chosen (2026-12-19)
+
+Owner card tap 2026-12-19 01:46:58Z, option *"Reword N5 and ledger"* on "Say the N5 bit is chosen by N26 plus the 'root q > 1' clause?". The one bit above is not open in the register: it is already chosen by N26 (positive words: the electron σ₀σ₁σ₀ and the positive ladder) together with `def:three-calibration-discipline`, which defines q₀ as the root q > 1. No definition or axiom forces it (positivity depends only on q + q⁻¹; the KL basis and Garside normal form do not prefer positive words; the contact orientation only fixes which crossing is σ). Its tie to neutron β⁻ decay is conditional on N24 (vacuum passivity; ruling 2026-12-18, card cmsg_01CLiYvjTLE97k3bqmy2GDQM3zb8NCT5kRK4xfJsaRxXoz). Notes: `/mnt/project-files/sign-bits-deuteron-2026-12-18/followups/n5-bit-routes.md`, `n24-consistency.md`. Count unchanged.

@@ -1,4 +1,4 @@
-*Proof.* Write $D = T_1 + T_2 - T_1 T_2$ for the factor that multiplies $T_{12}$.
+Write $D = T_1 + T_2 - T_1 T_2$ for the factor that multiplies $T_{12}$.
 
 *Item 1.* Write $D = T_2 + T_1(1 - T_2)$. With $0 < T_2$ and $T_2 \le 1$ the second summand is non-negative and the first is positive, so $D > 0$. The defining equation then says $T_{12} D = T_1 T_2 > 0$, and a product of a positive $D$ with $T_{12}$ can only be positive if $T_{12}$ is. For the bound, suppose $T_{12} > T_1$. Multiplying by $D > 0$ gives $T_1 T_2 = T_{12} D > T_1 D$, that is $T_1\bigl(T_2 - D\bigr) > 0$. But $T_2 - D = -T_1(1 - T_2) \le 0$, so the left side is at most $0$, a contradiction. The bound $T_{12} \le T_2$ follows by exchanging the roles of $T_1$ and $T_2$, since the defining equation is symmetric in them.
 

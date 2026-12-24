@@ -38,7 +38,6 @@ variable {R : Type*} [CommRing R]
 theorem sum_sum_eq_of_swap {M : Type*} [AddCommGroup M] (F G : V → V → M)
     (h : ∀ x y, F x y + F y x = G x y + G y x) (hd : ∀ x, F x x = G x x) :
     ∑ x, ∑ y, F x y = ∑ x, ∑ y, G x y := by
-  classical
   letI : LinearOrder V := LinearOrder.lift' (Fintype.equivFin V) (Fintype.equivFin V).injective
   set H : V → V → M := fun x y => F x y - G x y
   have hH : ∀ x y, H x y = - H y x := by

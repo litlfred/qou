@@ -242,7 +242,10 @@ def main() -> None:
         "Lean; heat-kernel zero-mode=b_1/Vol cited; upstream tau_arch uniqueness "
         "remains the named conditional input."
     )
-    w.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    w.save(_Q0_STAMP)
     print("\nDone. Witness saved (photon-ir-zero-mode-bring).")
 
 

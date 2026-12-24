@@ -1,0 +1,109 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1789",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The two-rule lepton reading is stated in Lean as a class with no instance, with its consequences proved",
+  "decides": "Add a Lean statement of the two-rule lepton split to the PR?",
+  "statement": "The two-rule lepton reading is stated in Lean as a class with no instance, with its consequences proved.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, add Lean reading class",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L41",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L41",
+      "quote": "Yes, add Lean reading class"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14903",
+      "url": "https://github.com/litlfred/qou/pull/14903"
+    },
+    {
+      "kind": "file",
+      "ref": "`QOU.MassTheory.LeptonReading.LeptonTwoRuleReading` (`lean/QOU/MassTheory/LeptonTwoRuleReading.lean`), PR #14903"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 41"
+    }
+  ],
+  "summary": "The two-rule lepton reading is stated in Lean as a class with no instance, with its consequences proved",
+  "createdAt": "2026-12-22",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L41",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14903",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

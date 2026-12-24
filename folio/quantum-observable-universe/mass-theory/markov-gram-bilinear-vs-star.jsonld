@@ -24,7 +24,7 @@
     "gram-matrix",
     "trace-convention"
   ],
-  "leanRef": "qou:QOU.Nuclear.GramSignature.traceform_M2",
+  "leanRef": "qou:QOU.QBeta.GramSignature.traceform_M2",
   "text": "markov-gram-bilinear-vs-star.md",
   "provenance": "authored"
 }

@@ -72,6 +72,13 @@ none is tuned to make a check pass.  Nothing here is wired to production.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import platform
@@ -705,7 +712,7 @@ def main() -> None:
         muon=Q_MUON, proton=Q_PROTON,
         reason='measures the A-W zero asymptotics over a w-ladder that includes BOTH substrate pins; the mu-vs-p spread is one of the reported quantities',
     )
-    WITNESS.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(WITNESS, witness, indent=2, ensure_ascii=True)
     print(f"\n✓ Witness: {WITNESS.name}  (5 assertion blocks, all passed)")
 
 

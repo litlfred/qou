@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hilbert1890",
+  "type": "article-journal",
+  "title": "Ueber die Theorie der algebraischen Formen",
+  "author": [
+    {
+      "family": "Hilbert",
+      "given": "David"
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "volume": "36",
+  "issue": "4",
+  "page": "473-534",
+  "issued": {
+    "date-parts": [
+      [
+        1890
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01208503",
+  "note": "Hilbert's basis theorem: a polynomial ring in finitely many variables over a Noetherian ring is Noetherian. Cited by ex:fundamental-object-su2 for the rank-two symmetric vacuum algebra R[x, y] (2026-12-18)."
+}

@@ -11,6 +11,32 @@ H_{3A}(q), routing through the optimized backend
 
 Witness: canonical-isospin-pyhecke.witness.json
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import sys
@@ -22,7 +48,12 @@ sys.path.insert(0, str(Path(__file__).parent / "../../tools/pyhecke/python"))
 import pyhecke
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as Q0
+from _precision import set_compute_dps, fmt
+from qou_substrate.precision import f64_repr_strings
+from q_parameter import Q_50_DIGIT_STR, q_at
+
+set_compute_dps(85)
+Q0 = q_at(85)
 
 
 def trace_atom(Z, N, include_inter=True, m_pp=1, m_pn=1, m_nn=1,
@@ -120,20 +151,19 @@ if __name__ == "__main__":
         ],
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "parameters": {
-            "q_0": float(Q0),
+            "q_0": fmt(Q0, strip_zeros=True),
             "precision": 30,
         },
-        "results": results,
+        "results": f64_repr_strings(results),
     }
     # Wrap legacy payload via WitnessBuilder.wrap_legacy for provenance
     # (engine, scriptFile, commitSha, scriptHash, computedAt) per the I14
     # witness-provenance audit. Preserves every original key verbatim.
     sys.path.insert(0, str(Path(__file__).parent))
     from witness_base import WitnessBuilder  # noqa: E402
-    (WitnessBuilder
+    (_save_silent_witness(WitnessBuilder
         .wrap_legacy("canonical-isospin-pyhecke", witness,
                      script_path=__file__, engine="python",
-                     start_time=start_time)
-        .save())
+                     start_time=start_time)))
     out = Path(__file__).parent / "canonical-isospin-pyhecke.witness.json"
     print(f"\nWitness: {out}")

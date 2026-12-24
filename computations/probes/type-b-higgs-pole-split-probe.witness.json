@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-14T20:00:20.415466+00:00",
-  "commitSha": "6f01b70fb819e675ab2049a7063e8749f7b31543",
+  "computedAt": "2026-12-16T21:43:15.811645+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "type_b_subalgebra_and_24_element_tw_expansion_exact",
@@ -46,27 +46,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 37,
   "computation": "type-b-higgs-pole-split-probe",
   "scriptFile": "type_b_higgs_pole_split_probe.py",
   "scriptHash": "fc6e4942d99f",
-  "scriptCommitSha": "1151595be3de80c6813a573c743ed79975b54dcd",
+  "scriptCommitSha": "4724c66ffeaa10d0978de1e17750c19f5301a281",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

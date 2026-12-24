@@ -3,12 +3,12 @@
   "description": "\u03ba\u0303\u2083(u) at the substrate meridian via a tall deformed Habiro ladder (extends #3691's 9-point run; rung resolution is ladder-height-limited). Feeds the odd finite-b series t\u00b7\u03ba\u0303\u2081 \u2212 t\u00b3\u00b7\u03ba\u0303\u2083 + \u2026 for the bar-odd S.",
   "audit_only": true,
   "tier": "numerical (deformed higher-rung extraction)",
-  "computedAt": "2026-08-21T15:52:29.418873+00:00",
-  "commitSha": "752da187853d6611d5a2b8139d9a3bd3b059d40f",
+  "computedAt": "2026-12-23T12:58:40.178539+00:00",
+  "commitSha": "6f9a6d5a7bbc87b93f2efdd8a00edd3d87ee0d61",
   "engine": "mpmath",
   "engineVersion": "1.3.0",
   "scriptFile": "qbeta_ohtsuki_deformed_kappa3_tall_ladder.py",
-  "scriptHash": "ea82a0b8e6b3",
+  "scriptHash": "82612bcde1c0",
   "assertions": [
     {
       "name": "kappa1_consistent_with_3691_ladder",

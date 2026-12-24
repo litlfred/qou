@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
+import functools
 import json
 import sys
 from pathlib import Path
@@ -44,7 +45,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV, AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 from mass_at_3A_proper import dim_q, qfac  # noqa: E402
 from q_parameter import Q_MP as Q0  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from qou_substrate.constants import q_at as _q_proton_at  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 
 
 B_AME = {
@@ -60,14 +61,15 @@ ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 # built at import time, and at mpmath's default 15 dps a 17-digit literal is
 # frozen at 53 bits with its last digit gone. Same 30 dps main() sets, and
 # set_compute_dps is idempotent.
-set_compute_dps(30)
+set_compute_dps(85)
+Q0_PROTON_MP = _q_proton_at(85)
 
-# Vol_hyp per atom (from PR #787 Phase 3 delta-lambda-jsj-phase3.witness.json).
+# Vol_hyp per atom (read live from PR #787 Phase 3 delta-lambda-jsj-phase3.witness.json).
+_JSJ_VOLS = json.loads(
+    (HERE / "delta-lambda-jsj-phase3.witness.json").read_text(encoding="utf-8")
+)["data"]["jsj_volumes"]
 VOL_HYP = {
-    "D":   mp.mpf("12.776095278687214"),
-    "T":   mp.mpf("12.776095552543637"),
-    "3He": mp.mpf("12.554085624045491"),
-    "4He": mp.mpf("12.554075323566847"),
+    _k: mp.mpf(str(_v["hyperbolic_volume"])) for _k, _v in _JSJ_VOLS.items()
 }
 
 # K_3* = 4_1 (canonical from PR #826).
@@ -138,10 +140,10 @@ def categorical_search_for(target: mp.mpf, max_rel_err: float = 0.01):
             continue
         seen[expr] = val
     # Sort by rel.err
-    scored = [(expr, val, float(abs(val - target) / target))
+    scored = [(expr, val, abs(val - target) / target)
               for expr, val in seen.items()]
     scored.sort(key=lambda x: x[2])
-    return [(e, float(v), err) for e, v, err in scored[:30]]
+    return scored[:30]
 
 
 def report_constit_factor_search() -> dict:
@@ -151,8 +153,11 @@ def report_constit_factor_search() -> dict:
           f"1.220358 ===\n")
     print(f"  {'rank':>4} {'expression':<40} {'value':>12}  {'rel.err':>10}")
     for i, (expr, val, err) in enumerate(top[:15]):
-        print(f"  {i+1:>4} {expr:<40} {val:>12.6f}  {err*100:>9.4f}%")
-    return {"target": float(target), "top_15": top[:15]}
+        print(f"  {i+1:>4} {expr:<40} {float(val):>12.6f}  {float(err)*100:>9.4f}%")
+    return {
+        "target": fmt(target),
+        "top_15": [[e, fmt(v), fmt(err)] for e, v, err in top[:15]],
+    }
 
 
 # ──────────────────────────────────────────────────────────────────
@@ -173,13 +178,18 @@ def vanishing_threshold() -> mp.mpf:
     return mp.mpf(10) ** (5 - mp.mp.dps)
 
 
-def chi_lambda_braid_via_rust(shape, braid_word_signed, q_f64):
-    word = [(int(s), int(g)) for (s, g) in braid_word_signed]
-    return pyhecke_native.chi_lambda_braid(list(shape), word, float(q_f64))
+@functools.lru_cache(maxsize=None)
+def _chi_lambda_braid_mpfr_cached(shape_tup: tuple[int, ...], word_tup: tuple[tuple[int, int], ...], q_str: str) -> str:
+    return pyhecke_native.chi_lambda_braid_mpfr(list(shape_tup), list(word_tup), q_str, 85)
 
 
-def fr_pullback_weights_k3(by_partition, n_strands, q_f64):
-    qfact = qfac(n_strands, Q0_PROTON)
+def chi_lambda_braid_via_rust(shape, braid_word_signed, q_mp):
+    word = tuple((int(s), int(g)) for (s, g) in braid_word_signed)
+    return mp.mpf(_chi_lambda_braid_mpfr_cached(tuple(shape), word, str(q_mp)))
+
+
+def fr_pullback_weights_k3(by_partition, n_strands, q_mp):
+    qfact = mp.mpf(qfac(n_strands, Q0_PROTON_MP))
     eps = vanishing_threshold()
     weights = {}
     chi_at_3 = {}
@@ -188,28 +198,28 @@ def fr_pullback_weights_k3(by_partition, n_strands, q_f64):
     for p in by_partition:
         shape = tuple(p["partition"])
         depth = len(shape) - 1
-        dq = dim_q(shape, Q0_PROTON)
-        dq_sq = mp.mpf(str(dq * dq))
+        dq = mp.mpf(dim_q(shape, Q0_PROTON_MP))
+        dq_sq = dq * dq
         if depth != 3:
             weights[shape] = dq_sq / qfact
             continue
         s_uniform += dq_sq / qfact
         try:
             chi_K = chi_lambda_braid_via_rust(list(shape),
-                                                K_3_STAR_4_1_WORD, q_f64)
+                                                K_3_STAR_4_1_WORD, q_mp)
         except (ValueError, RuntimeError, OverflowError):
-            chi_K = 0.0
+            chi_K = mp.mpf(0)
         chi_at_3[shape] = chi_K
         z_norm += dq_sq * mp.fabs(chi_K)
     if z_norm < eps:
         for shape in chi_at_3:
-            dq = dim_q(shape, Q0_PROTON)
-            weights[shape] = mp.mpf(str(dq * dq)) / qfact
+            dq = mp.mpf(dim_q(shape, Q0_PROTON_MP))
+            weights[shape] = (dq * dq) / qfact
     else:
         scale = s_uniform / z_norm
         for shape, chi_K in chi_at_3.items():
-            dq = dim_q(shape, Q0_PROTON)
-            weights[shape] = mp.mpf(str(dq * dq)) * mp.fabs(chi_K) * scale
+            dq = mp.mpf(dim_q(shape, Q0_PROTON_MP))
+            weights[shape] = (dq * dq) * mp.fabs(chi_K) * scale
     return weights
 
 
@@ -221,7 +231,7 @@ def phi_k_with_weights(by_partition, k, weights):
         if len(shape) - 1 != k:
             continue
         chi = mp.mpf(str(p["chi_lambda"]))
-        dq = dim_q(shape, Q0_PROTON)
+        dq = mp.mpf(dim_q(shape, Q0_PROTON_MP))
         magnitude = mp.fabs(chi) * dq
         if magnitude < eps:
             continue
@@ -249,10 +259,10 @@ def compute_B(atom: str, vol_hyp_normaliser: str = "none"):
     w = json.loads(w_path.read_text())
     atom_data = w["data"]["atom"]
     free_data = w["data"]["free"]
-    q_f64 = float(Q0)
+    q_mp = mp.mpf(str(Q0))
 
-    w_atom = fr_pullback_weights_k3(atom_data["by_partition"], n_strands, q_f64)
-    w_free = fr_pullback_weights_k3(free_data["by_partition"], n_strands, q_f64)
+    w_atom = fr_pullback_weights_k3(atom_data["by_partition"], n_strands, q_mp)
+    w_free = fr_pullback_weights_k3(free_data["by_partition"], n_strands, q_mp)
 
     B_dim = mp.mpf(0)
     for k in range(n_strands):
@@ -288,8 +298,8 @@ def compute_B(atom: str, vol_hyp_normaliser: str = "none"):
     # max_atom(ratio) / min_atom(ratio), which is invariant under a
     # global scale).
     return {
-        "B_norm": float(B_norm),
-        "ratio_normed_over_AME": float(B_norm / B_AME[atom]),
+        "B_norm": fmt(B_norm),
+        "ratio_normed_over_AME": fmt(B_norm / B_AME[atom]),
     }
 
 
@@ -297,6 +307,7 @@ def vol_hyp_sweep() -> dict:
     print(f"\n=== Phase 5i: Vol_hyp by Z normalisation sweep ===\n")
     normalisers = ["none", "per_Z", "per_A", "vol_hyp_atom", "vol_hyp_per_Z"]
     results = {}
+    var_mpf = {}
     for norm in normalisers:
         per_atom = {}
         ratios = []
@@ -304,26 +315,30 @@ def vol_hyp_sweep() -> dict:
             r = compute_B(atom, norm)
             if "deferred" not in r:
                 per_atom[atom] = r
-                ratios.append(r["ratio_normed_over_AME"])
+                ratios.append(mp.mpf(r["ratio_normed_over_AME"]))
         pos = [x for x in ratios if x > 0]
-        var = max(pos) / min(pos) if len(pos) >= 2 else float("inf")
-        results[norm] = {"variance_max_min": var, "per_atom": per_atom}
+        var = max(pos) / min(pos) if len(pos) >= 2 else mp.inf
+        var_mpf[norm] = var
+        results[norm] = {
+            "variance_max_min": fmt(var) if mp.isfinite(var) else "inf",
+            "per_atom": per_atom,
+        }
 
-    baseline = results["none"]["variance_max_min"]
-    print(f"  {'normaliser':<20} {'variance':>10}  vs baseline ({baseline:.4f}×)")
+    baseline = var_mpf["none"]
+    print(f"  {'normaliser':<20} {'variance':>10}  vs baseline ({float(baseline):.4f}×)")
     for norm in normalisers:
-        v = results[norm]["variance_max_min"]
-        delta = (baseline - v) / baseline * 100 if v != float("inf") else 0.0
-        print(f"  {norm:<20} {v:>10.4f}  ({delta:+.2f}%)")
+        v = var_mpf[norm]
+        delta = float((baseline - v) / baseline * 100) if mp.isfinite(v) else 0.0
+        print(f"  {norm:<20} {float(v):>10.4f}  ({delta:+.2f}%)")
 
-    best = min(normalisers, key=lambda n: results[n]["variance_max_min"])
-    return {"results": results, "baseline_variance": float(baseline),
+    best = min(normalisers, key=lambda n: var_mpf[n])
+    return {"results": results, "baseline_variance": fmt(baseline),
             "best_normaliser": best,
-            "best_variance": float(results[best]["variance_max_min"])}
+            "best_variance": fmt(var_mpf[best])}
 
 
 def main() -> int:
-    set_compute_dps(30)
+    set_compute_dps(85)
     builder = WitnessBuilder("constit-factor-and-volhyp")
     builder.set_description(
         "Phase 5g + 5i: closing the residual 1.54× variance in the "
@@ -342,8 +357,8 @@ def main() -> int:
     builder.add_data("phase_5g_constit_factor_search", g_result)
 
     best_5g = g_result["top_15"][0]
-    print(f"\n  Phase 5g best: {best_5g[0]} = {best_5g[1]:.6f}, "
-          f"rel.err vs target 1.220358 = {best_5g[2]*100:.4f}%")
+    print(f"\n  Phase 5g best: {best_5g[0]} = {float(best_5g[1]):.6f}, "
+          f"rel.err vs target 1.220358 = {float(best_5g[2])*100:.4f}%")
     # Promote to top-level data for easy access
     builder.add_data("phase_5g_best", {
         "expression": best_5g[0],
@@ -354,11 +369,12 @@ def main() -> int:
     # 5i
     i_result = vol_hyp_sweep()
     builder.add_data("phase_5i_volhyp_sweep", i_result)
-    delta_i = (i_result["baseline_variance"] - i_result["best_variance"]) / \
-              i_result["baseline_variance"] * 100
+    base_v = mp.mpf(i_result["baseline_variance"])
+    best_v = mp.mpf(i_result["best_variance"])
+    delta_i = float((base_v - best_v) / base_v * 100)
     print(f"\n  Phase 5i best normaliser: {i_result['best_normaliser']}, "
-          f"variance = {i_result['best_variance']:.4f}× "
-          f"(baseline {i_result['baseline_variance']:.4f}×, "
+          f"variance = {float(best_v):.4f}× "
+          f"(baseline {float(base_v):.4f}×, "
           f"Δ = {delta_i:+.2f}%)")
 
     # `computed=1.0, expected=1.0` said "the script completed", which is what
@@ -380,7 +396,7 @@ def main() -> int:
     )
     builder.add_data("phase_5g_5i_findings", {
         "phase_5g_best_categorical_match_for_1_220358":
-            f"{best_5g[0]} ({best_5g[2] * 100:.3f}% rel.err)",
+            f"{best_5g[0]} ({float(best_5g[2]) * 100:.3f}% rel.err)",
         "phase_5i_best_volhyp_normaliser":
             f"{i_result['best_normaliser']} ({delta_i:+.2f}% vs baseline)",
         "has_independent_expected_value": False,

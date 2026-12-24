@@ -9,4 +9,4 @@
 | 8 | 2 | Link | $= 0$ | Boson | Higgs? |
 | 9 | 1 | Knot | $\neq 0$ | Fermion | Saturating |
 
-In the primary three-strand charged-lepton ladder, $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ (Hopf closure $T(2,2)$), $\mu^- = \sigma_0^4\sigma_1^{-1} \in B_3$ (Solomon closure $T(2,4)$), and $\tau^- = \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ (Whitehead closure $5^2_1$) all close to two-component links; the $T(2,3)$, $T(2,5)$, and $T(2,7)$ rows record their two-strand backup readings. The two-strand $T(2,n)$ rule above does not classify the statistics of the three-strand charged leptons, which remain open.
+In the primary three-strand charged-lepton ladder, $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ (Hopf closure $T(2,2)$), $\mu^- = \sigma_0^4\sigma_1^{-1} \in B_3$ (Solomon closure $T(2,4)$), and $\tau^- = \sigma_0^6\sigma_1^{-1} \in B_3$ (torus closure $T(2,6)$) all close to two-component links; the $T(2,3)$, $T(2,5)$, and $T(2,7)$ rows record their two-strand backup readings. The two-strand $T(2,n)$ rule above does not classify the statistics of the three-strand charged leptons, which remain open.

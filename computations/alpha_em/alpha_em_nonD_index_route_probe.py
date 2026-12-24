@@ -65,6 +65,7 @@ a firm non-D footing (integer index `2g`, not a quantum dimension).
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -77,20 +78,23 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 B1 = 8  # dim H¹(M_Bring) = 2g, g = 4  (Jac(Bring) ~ E⁴, J(M) = T^{b₁})
 
-# ---- D-route objects that FAILED (frozen from the merged falsifications) --------
+# ---- D-route objects that FAILED (read live from the merged falsification witnesses) ----
+_HERE = Path(__file__).resolve().parent
+_D_OBS_WIT = json.loads((_HERE / "alpha-em-2I-total-quantum-dimension-gate-test.witness.json").read_text(encoding="utf-8"))
+_D_FIB_WIT = json.loads((_HERE / "alpha-em-fibre-Dzeta-shared-wall-test.witness.json").read_text(encoding="utf-8"))
 # observable side: D(q₀) = √(Σ_{λ⊢5} d_q(λ)²) at the substrate q₀ ≈ 1.11  (#3871)
-D_OBS_Q0 = mp.mpf("11.356887025943677419")
+D_OBS_Q0 = mp.mpf(str(_D_OBS_WIT["data"]["gate_result"]["D_q0_n5"]))
 # fibre side: D(ζ) at ζ=e^{iπ/5} over the two flat connections, E8-mark & SU2_3
 # MTC admissible sets  (#3883). Range {1.663 … 3.804}.
 D_FIBRE = {
-    "m1_E8":  mp.mpf("3.8042260651806142885"),
-    "m1_MTC": mp.mpf("2.6899940478558293078"),
-    "m2_E8":  mp.mpf("2.3511410091698925167"),
-    "m2_MTC": mp.mpf("1.6625077511098137144"),
+    "m1_E8":  mp.mpf(str(_D_FIB_WIT["data"]["D_by_flat"][0]["D_E8"])),
+    "m1_MTC": mp.mpf(str(_D_FIB_WIT["data"]["D_by_flat"][0]["D_MTC"])),
+    "m2_E8":  mp.mpf(str(_D_FIB_WIT["data"]["D_by_flat"][1]["D_E8"])),
+    "m2_MTC": mp.mpf(str(_D_FIB_WIT["data"]["D_by_flat"][1]["D_MTC"])),
 }
 TARGET_PI_B1 = mp.pi * B1  # 8π = 25.1327…  (the other D-route target that missed)
 
@@ -103,16 +107,50 @@ def theta_pi_1(t: mp.mpf, M: int = 40) -> mp.mpf:
     return mp.fsum(terms)
 
 
+def _cubic_theta_counts(d: int, k_max: int) -> list[int]:
+    """Exact integer counts r_d(k) = #{m in Z^d : |m|^2 = k} for 0 <= k <= k_max."""
+    base = [0] * (k_max + 1)
+    base[0] = 1
+    n = 1
+    while n * n <= k_max:
+        base[n * n] = 2
+        n += 1
+    acc = [0] * (k_max + 1)
+    acc[0] = 1
+    for _ in range(d):
+        nxt = [0] * (k_max + 1)
+        for i, ci in enumerate(acc):
+            if ci == 0:
+                continue
+            lim = k_max - i
+            for j, cj in enumerate(base):
+                if j > lim:
+                    break
+                if cj:
+                    nxt[i + j] += ci * cj
+        acc = nxt
+    return acc
+
+
 def epstein_zero_cubic(d: int, s: mp.mpf = mp.mpf("1e-8")) -> mp.mpf:
     """E_{ℤ^d}(0) via the completed-zeta heat-kernel split (self-dual ℤ^d).
 
     π^{-s}Γ(s)E(s) = ∫₁^∞ (t^{s-1}+t^{d/2-s-1})(θ_d(t)-1) dt + 1/(s-d/2) - 1/s.
+    Each shell r_d(k) e^{-π k t} integrates analytically to
+      r_d(k) [ (π k)^{-s} Γ(s, π k) + (π k)^{-(d/2-s)} Γ(d/2-s, π k) ].
     The −1/s pole (killed by π^s/Γ(s) ~ s) gives E(0) = −1, covolume-free.
     """
-    def theta_d(t):
-        return theta_pi_1(t) ** d
-    I = mp.quad(lambda t: (t ** (s - 1) + t ** (mp.mpf(d) / 2 - s - 1)) * (theta_d(t) - 1),
-                [1, mp.inf])
+    k_max = int(mp.ceil((mp.mp.dps * mp.log(10) + 40) / mp.pi))
+    counts = _cubic_theta_counts(d, k_max)
+    b = mp.mpf(d) / 2 - s
+    terms = []
+    for k in range(1, k_max + 1):
+        rk = counts[k]
+        if rk == 0:
+            continue
+        a = mp.pi * k
+        terms.append(rk * (a ** (-s) * mp.gammainc(s, a) + a ** (-b) * mp.gammainc(b, a)))
+    I = mp.fsum(terms)
     F = I + 1 / (s - mp.mpf(d) / 2) - 1 / s          # = π^{-s} Γ(s) E(s)
     return mp.pi ** s / mp.gamma(s) * F
 

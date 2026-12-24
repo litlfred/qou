@@ -303,7 +303,7 @@ def main() -> int:
         # old `isinstance(..., (int, float))` guard fell through to the error
         # branch and printed the value as `None`.
         if isinstance(infty_val, str):
-            infty_repr = f"{mp.mpf(infty_val):.6e}"
+            infty_repr = mp.nstr(mp.mpf(infty_val), 7)
         elif isinstance(infty_val, (int, float)):
             infty_repr = f"{infty_val:.6e}"
         else:

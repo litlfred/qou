@@ -29,6 +29,14 @@ undecided target. Nothing wired; window used only to falsify; scope-(a).
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 import time
 from pathlib import Path
@@ -43,7 +51,7 @@ from _precision import set_compute_dps, fmt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
 
 set_compute_dps()
-CODATA = mp.mpf("137.035999084")
+CODATA = _ALPHA_EM_INV
 SIGMA_PPB = mp.mpf("0.15")
 # Both pins read BY NAME (bean qou-4bef, 2026-09-03); the muon literal this carried was the
 # pin RETIRED 2026-08-22/28.
@@ -74,9 +82,13 @@ def ladder_inv_alpha(q, mu, n_loops=2):
     for L in range(1, n_loops + 1):
         c[L + 1] = (-1) ** (L + 1) * qb(L + 1, q) * mu ** L
     P = [c.get(k, mp.mpf(0)) for k in range(deg, -1, -1)]
-    roots = mp.polyroots(P, maxsteps=200, extraprec=100)
-    real = [mp.re(r) for r in roots if abs(mp.im(r)) < mp.mpf("1e-30") and mp.re(r) > 0]
-    a = min(real, key=lambda r: abs(r - mp.mpf("0.0073")))
+    # The self-consistent root continuing the tree value a = 1/T: isolated in
+    # [(1 - e)/T, (1 + e)/T] and proved unique there by a certified sign change
+    # and a nonvanishing derivative (exact_algebraic.certified_real_root,
+    # bean qou-y3xi); was mp.polyroots + nearest-to-0.0073.
+    from exact_algebraic import certified_real_root
+    e = sum(abs(c[k]) / T ** k for k in range(2, deg + 1)) * 4
+    a = certified_real_root(P, (1 - e) / T, (1 + e) / T)
     return 1 / a
 
 

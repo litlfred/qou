@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.RingTheory.SimpleModule.Isotypic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dimension.Constructions
@@ -41,54 +42,57 @@ namespace QOU.ShellCondensation.BringLatticeRanks
 universe u
 open Module
 
-/-- **Isotypic divisibility.** In a finite-dimensional semisimple module that is
-    isotypic of type `S`, every submodule has `k`-dimension divisible by
-    `dim_k S`. -/
+/-- **Isotypic divisibility.** Let `k` be a commutative ring, `R` a `k`-algebra, and `M` a
+    semisimple `R`-module, finite over `k` and isotypic of type `S`, with `S` free over `k`
+    (over a field, every `S` is). Then every `R`-submodule of `M` has `k`-rank divisible by
+    the `k`-rank of `S`. -/
 theorem finrank_dvd_of_isotypic
-    {k R : Type*} {M S : Type u} [Field k] [Ring R] [Algebra k R]
+    {k R : Type*} {M S : Type u} [CommRing k] [Ring R] [Algebra k R]
     [AddCommGroup M] [Module R M] [Module k M] [IsScalarTower k R M]
-    [AddCommGroup S] [Module R S] [Module k S] [IsScalarTower k R S]
-    [IsSemisimpleModule R M] [FiniteDimensional k M]
+    [AddCommGroup S] [Module R S] [Module k S] [IsScalarTower k R S] [Module.Free k S]
+    [IsSemisimpleModule R M] [Module.Finite k M]
     (hM : IsIsotypicOfType R M S) (N : Submodule R M) :
     finrank k S ∣ finrank k N := by
+  rcases subsingleton_or_nontrivial k with hk | hk
+  · rw [Module.finrank_subsingleton]
+    exact one_dvd _
   haveI : IsSemisimpleModule R N := IsSemisimpleModule.submodule R M
   have hN : IsIsotypicOfType R N S :=
     isIsotypicOfType_submodule_iff.mpr (fun m _ _ => hM m)
   obtain ⟨ι, ⟨e⟩⟩ := hN.linearEquiv_finsupp
   let e' : N ≃ₗ[k] (ι →₀ S) := e.restrictScalars k
-  haveI : FiniteDimensional k N :=
-    Module.Finite.of_injective ((N.restrictScalars k).subtype) Subtype.val_injective
-  haveI : FiniteDimensional k (ι →₀ S) := Module.Finite.equiv e'
+  rcases subsingleton_or_nontrivial S with hS | hS
+  · haveI : Subsingleton N := e'.toEquiv.subsingleton
+    rw [finrank_zero_of_subsingleton (R := k) (M := N)]
+    exact dvd_zero _
+  obtain ⟨Q, hQ⟩ := exists_isCompl N
+  haveI : Module.Finite k N :=
+    Module.Finite.of_surjective ((N.linearProjOfIsCompl Q hQ).restrictScalars k)
+      fun x => ⟨x, Submodule.linearProjOfIsCompl_apply_left hQ x⟩
+  haveI : Module.Finite k (ι →₀ S) := Module.Finite.equiv e'
   rw [e'.finrank_eq]
-  by_cases hS : Nontrivial S
-  · obtain ⟨s, hs⟩ := exists_ne (0 : S)
-    have hli : LinearIndependent k
-        (fun ix : (Σ _ : ι, Unit) => Finsupp.single ix.1 s) :=
-      Finsupp.linearIndependent_single (fun _ (_ : Unit) => s)
-        (fun _ => linearIndependent_unique _ hs)
-    haveI : Finite (Σ _ : ι, Unit) := hli.finite
-    haveI : Finite ι := Finite.of_surjective (fun ix : (Σ _ : ι, Unit) => ix.1)
-      (fun i => ⟨⟨i, ()⟩, rfl⟩)
-    haveI : Fintype ι := Fintype.ofFinite ι
-    rcases isEmpty_or_nonempty ι with hι | hι
-    · have : finrank k (ι →₀ S) = 0 := finrank_zero_of_subsingleton
-      rw [this]; exact dvd_zero _
-    · haveI : FiniteDimensional k S :=
-        Module.Finite.of_injective
-          (Finsupp.lsingle (R := k) (M := S) (Classical.arbitrary ι))
-          (Finsupp.single_injective _)
-      rw [Module.finrank_finsupp]
-      exact Dvd.intro_left _ rfl
-  · rw [not_nontrivial_iff_subsingleton] at hS
-    have : finrank k (ι →₀ S) = 0 := finrank_zero_of_subsingleton
-    rw [this]; exact dvd_zero _
+  haveI : Finite ι := by
+    let b := Finsupp.basis (R := k) fun _ : ι => Module.Free.chooseBasis k S
+    haveI : Finite (Σ _ : ι, Module.Free.ChooseBasisIndex k S) := Module.Finite.finite_basis b
+    obtain ⟨j₀⟩ := (Module.Free.chooseBasis k S).index_nonempty
+    exact Finite.of_surjective (fun x : (Σ _ : ι, Module.Free.ChooseBasisIndex k S) => x.1)
+      fun i => ⟨⟨i, j₀⟩, rfl⟩
+  haveI : Fintype ι := Fintype.ofFinite ι
+  rcases isEmpty_or_nonempty ι with hι | ⟨⟨i₀⟩⟩
+  · rw [finrank_zero_of_subsingleton (R := k) (M := ι →₀ S)]
+    exact dvd_zero _
+  · haveI : Module.Finite k S :=
+      Module.Finite.of_surjective (Finsupp.lapply (R := k) (M := S) i₀)
+        fun s => ⟨Finsupp.single i₀ s, Finsupp.single_eq_same⟩
+    rw [Module.finrank_finsupp]
+    exact Dvd.intro_left _ rfl
 
-/-- Specialisation to a type of dimension 4 (the `S₅`-type `std ⊗ sgn`). -/
+/-- Specialisation to a type of rank 4 (the `S₅`-type `std ⊗ sgn`). -/
 theorem four_dvd_finrank_of_isotypic
-    {k R : Type*} {M S : Type u} [Field k] [Ring R] [Algebra k R]
+    {k R : Type*} {M S : Type u} [CommRing k] [Ring R] [Algebra k R]
     [AddCommGroup M] [Module R M] [Module k M] [IsScalarTower k R M]
-    [AddCommGroup S] [Module R S] [Module k S] [IsScalarTower k R S]
-    [IsSemisimpleModule R M] [FiniteDimensional k M]
+    [AddCommGroup S] [Module R S] [Module k S] [IsScalarTower k R S] [Module.Free k S]
+    [IsSemisimpleModule R M] [Module.Finite k M]
     (hM : IsIsotypicOfType R M S) (hS : finrank k S = 4) (N : Submodule R M) :
     4 ∣ finrank k N :=
   hS ▸ finrank_dvd_of_isotypic hM N
@@ -128,7 +132,6 @@ theorem chiH1_eq_two_stdSgn : chiH1 = 2 • chiStdSgn := by
 
 /-! ### Consequence for the magic set -/
 
-open _root_.MagicNumbers
 open _root_.MagicNumbers
 
 /-- The magic numbers that are multiples of 4 are exactly `8, 20, 28`. -/

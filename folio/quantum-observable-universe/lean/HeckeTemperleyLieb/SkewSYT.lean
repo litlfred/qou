@@ -687,17 +687,7 @@ theorem skewSYTCount_pos [PartitionHelpers]
         refine ⟨⟨c, hc⟩, Finset.mem_attach _ _, ?_⟩
         have hdec : (lam.removeCorner c.row).size - μ.size < lam.size - μ.size :=
           removeCorner_decreases lam μ c.row hrow hpos hgt
-        have hsub :
-            (lam.removeCorner c.row).contains μ ∨ ¬ (lam.removeCorner c.row).contains μ :=
-          Classical.em _
-        rcases hsub with hcont | hnot
-        · -- Apply IH with n' = (removeCorner lam c.row).size - μ.size < n
-          refine ih _ ?_ _ hcont rfl
-          omega
-        · -- If μ ⊈ removeCorner, skewSYTCount = 1 in the if-branch.
-          -- In fact this branch is vacuous: removing a corner from lam\μ
-          -- never drops below μ.  Discharged via the proved helper.
-          exact absurd (removeCorner_preserves_containment lam μ h hc_cells) hnot
+        exact ih _ (by omega) _ (removeCorner_preserves_containment lam μ h hc_cells) rfl
   -- Ref: [fulton1997]
 
 /-! ## §5  Branching multiplicity -/

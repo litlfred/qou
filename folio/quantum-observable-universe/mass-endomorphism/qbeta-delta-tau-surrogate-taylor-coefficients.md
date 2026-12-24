@@ -38,7 +38,7 @@ derivative towers and orders 4 to 7 by an iterated-Leibniz recurrence on the
 polynomial identity $f \cdot D = N$. A direct series expansion independently reproduces all
 eight coefficients, sharing no machinery with the proof.
 
-**Dependence on the intra-nucleon ordering.** The closed form above is the one
+**Dependence on the intra-block ordering.** The closed form above is the one
 induced by the canonical borromean $\chi_{(2,1)}$; the grouped ordering gives
 $(-q^{11} + q^{10} - 2q^9 + q^8 + q^6 - q^5 - q^3 + 2q^2 - q + 1)/(4q^5(q^2+q+1))$
 and hence $c_3 = -41/9$, $c_4 = 149/18$, $c_5 = -1729/108$, $c_6 = 111/4$,
@@ -47,7 +47,7 @@ the load-bearing fact: the classical-point vanishing, the $(q^2-1)$ factor and
 the first two Taylor data all survive the reordering, and only orders 3 and
 above move.
 
-## Cross-references
+**Cross-references**
 
 - Parent block:
   [Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$](qbeta-per-block-chi-closed-forms.md)

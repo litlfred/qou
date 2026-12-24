@@ -3,9 +3,8 @@ expansion $\mathrm{tr}_M^{\mathrm{Jones}} = \sum_{\lambda \vdash 3} y_\lambda \,
 \chi^\lambda$ of the **Jones-normalised** Markov trace on $\mathrm{H}_3(q)$ —
 the $V_{\mathrm{Jones}} / [2]_q^{\,c-1}$ Temperley–Lieb closure of
 [Borromean Markov trace $\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$](borromean-markov-trace-closed-form.md),
-i.e. the trace computing the **Borromean rings' Jones polynomial**. (This is
-**not** the full-Hecke Ocneanu trace consumed by the mass/binding pipeline —
-see the **Scope** note below.) Then for all $q$:*
+i.e. the trace computing the **Borromean rings' Jones polynomial**. (The mass and
+binding channels use this same trace — see the **Scope** note below.) Then for all $q$:*
 
 $$
   \boxed{\;\;
@@ -30,5 +29,3 @@ The scope of this trace normalisation, the immediate Borromean
 corollary, the chirality of the weights, the notation distinctions,
 and the significance for the Borromean derivation are collected in
 [the Wenzl-weights context](#rem:h3-markov-wenzl-weights-context).
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

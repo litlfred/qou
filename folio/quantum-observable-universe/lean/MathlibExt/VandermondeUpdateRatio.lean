@@ -89,7 +89,6 @@ theorem inner_prod_update (n a i : ℕ) (ha : a < n) (hia : i ≠ a) (x : ℕ �
 theorem vandPairProd_update (n a : ℕ) (ha : a < n) (x : ℕ → F) (y : F) :
     vandPairProd n (Function.update x a y) * ∏ j ∈ (Finset.range n).erase a, (x a - x j)
       = (∏ j ∈ (Finset.range n).erase a, (y - x j)) * vandPairProd n x := by
-  classical
   have hmem : a ∈ Finset.range n := Finset.mem_range.mpr ha
   -- the sign flip on the rows above `a`
   have hneg : ∀ w : F, ∏ i ∈ Finset.range a, (x i - w)

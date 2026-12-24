@@ -1,4 +1,4 @@
-**Proof.** The idea is to detect that $F_p$ is not a unit after mapping it to the integers, where units are easy to recognise. A ring homomorphism carries units to units, so if the image of $F_p$ in $\mathbb{Z}$ is not a unit, $F_p$ cannot have been one. The trace-growth hypothesis says exactly that the image is not a unit once $p$ is large.
+The idea is to detect that $F_p$ is not a unit after mapping it to the integers, where units are easy to recognise. A ring homomorphism carries units to units, so if the image of $F_p$ in $\mathbb{Z}$ is not a unit, $F_p$ cannot have been one. The trace-growth hypothesis says exactly that the image is not a unit once $p$ is large.
 
 *The image is not a unit.* The units of $\mathbb{Z}$ are $\pm 1$, the integers of absolute value $1$. For a prime $p \geq N$ the hypothesis gives $\lvert \varphi(F_p) \rvert > 1$, so $\varphi(F_p)$ is not a unit of $\mathbb{Z}$.
 

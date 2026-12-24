@@ -7,6 +7,225 @@
     "path": "folio/quantum-observable-universe/quantum-observable-universes/su2-emergence"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "a29280408185",
+          "ts": "7190e1b04f27",
+          "lean": "a0847f25a2e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:55:14.454Z",
+        "reviewed_sha": "2ddd93430a21609842c768a1e983ab7fda5cf639",
+        "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. The Lean matches exactly. The proof does not prove the statement: it assumes rank 2 (\"GL(2)\") and never derives N = 2 from dim Λ² = 1, and it claims G = SU(2) (equality) without an argument. Its unitarity half also depends on the dagger-unitarity lemma, which fails below."
+      },
+      {
+        "field_hash": {
+          "md": "398e4aaa2794",
+          "ts": "92c24682334e",
+          "lean": "a0847f25a2e0",
+          "lean_statement": "fb80be94a1e4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:07:26.916Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a 'Lean structure' paragraph naming the Lean declarations was removed from the md; the statement and the Lean (QOU.su2_emergence_rank_forced) are unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: "
+      },
+      {
+        "field_hash": {
+          "md": "0ec65eaf1e8b",
+          "ts": "58562c745c39",
+          "lean": "04dc5d2f2a9e",
+          "lean_statement": "5af992ef8580"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:20.471Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "lean/QOU/Core/SU2EmergenceRankForced.lean: theorem su2_emergence_rank_forced {N : ℕ} (hvol : exteriorSquareDim N = 1) ...; BraidKnotOctonion/VolumeConstraintForcesFibreTwo.lean:122 def exteriorSquareDim (N : ℕ) : ℕ := N.choose 2; md: 'so G ⊆ SU(2) — or its split real form SL(2,R)'.",
+        "notes": "Core claim matches: QOU.su2_emergence_rank_forced gives N = 2 ∧ G ⊆ specialUnitaryGroup (Fin N) from hvol and the two realisation constraints, matching md hypotheses (1),(2) and both conclusions; sorry/axiom-free cone by grep. Partial because (a) hvol is exteriorSquareDim N = N.choose 2 = 1, i.e. the classical count is baked into the definition while the md/proof route via rank-naturality is the companion su2_emergence_of_rankNaturality, not lean.ref; (b) the split real form SL(2,R) alternative in the statement is unformalised (proof says so). Proposed fix: drop or mark the SL(2,R) clause as remark-only, and/or name su2_emergence_of_rankNaturality alongside in the .ts."
+      },
+      {
+        "field_hash": {
+          "md": "9493c0836d5d",
+          "ts": "7bc6ffe73b7b",
+          "lean": "04dc5d2f2a9e",
+          "lean_statement": "5af992ef8580"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:26.286Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "severity": "major",
+        "evidence": "su2-emergence.md:5 '(volume) ... equivalently dim Lambda^2 V = 1' vs SU2EmergenceRankForced.lean:159 '[RankNaturality N s 1]'; su2-emergence.md:26 'This gives the hypothesis-free form of the emergence statement: the quantum gauge group is the coend Hopf algebra O_q(SU(2))'",
+        "notes": "The core conclusions match su2_emergence_of_rankNaturality and the proof explains both halves, but (a) the Lean rank hypothesis is RankNaturality N s 1 (s + 1 = N^2, s - 1 = N), while the numbered hypothesis (1) is only dim Lambda^2 V = 1, with rank-naturality mentioned only in the heading; (b) the statement block goes on with unmarked paragraphs, notably the claim that the coend is O_q(SU(2)) and gives the hypothesis-free form of the theorem, which is not proved. Fix: add rank-naturality as an explicit numbered hypothesis, and put the paragraphs after the main display under a Remark marked not part of the proved statement."
+      },
+      {
+        "field_hash": {
+          "md": "9f05ef1d083d",
+          "ts": "7bc6ffe73b7b",
+          "lean": "04dc5d2f2a9e",
+          "lean_statement": "5af992ef8580"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:42.092Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "notes": "su2_emergence_of_rankNaturality matches: hypotheses (1)+(3) are RankNaturality N s 1 (s+1 = N^2, s-1 = N), (2) is g g* = 1 and det g = 1 on a set of complex N x N matrices; conclusion N = 2 and G in SU(N). Everything after the conclusion is explicitly marked commentary (SL(2,R), coend); the proof separates the rank count from the subgroup step and explains both; cone sorry/axiom-free."
+      },
+      {
+        "field_hash": {
+          "md": "c8bbd945e074",
+          "ts": "7bc6ffe73b7b",
+          "lean": "473c69dcfa7c",
+          "lean_statement": "5af992ef8580"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:04:26.985Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "ccae51461ea7",
+          "ts": "7bc6ffe73b7b",
+          "lean": "473c69dcfa7c",
+          "lean_statement": "5af992ef8580"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14399",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:13:48.837Z",
+        "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
+        "notes": "PR #14399 changed only link text: .md:1 status header and .md:7 item 3 now say 'rank-naturality conjecture' instead of the code label `conj:fibre-rank-naturality`, same anchor. Item 3 still states the rank-naturality hypothesis (s + r = N^2, s - r = N) in full, matching the RankNaturality N s 1 instance argument of su2_emergence_of_rankNaturality (lean/QOU/Core/SU2EmergenceRankForced.lean:158-163); items 1-2 match h_dag, h_det and the conclusion N = 2 and G in SU(N). prf:su2-emergence, .ts and Lean unchanged; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "1277656b8e4e",
+          "ts": "7bc6ffe73b7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent re-review (session 5a1c37cc, #15279): edits strictly inside post-statement Remark (removing premature q symbol before sec:aether-parameter); proved statement (lines 1-18) untouched, prior agreement with su2-emergence.lean preserved."
+      },
+      {
+        "field_hash": {
+          "md": "b668d822035b",
+          "ts": "7bc6ffe73b7b",
+          "lean": "473c69dcfa7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:24:39.420Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "lean.ref QOU.su2_emergence_of_rankNaturality (QOU/Core/SU2EmergenceRankForced.lean, compiles): [RankNaturality N s 1], G a set of complex N x N matrices with g g* = 1 and det g = 1 => N = 2 and G subset specialUnitaryGroup. The .md hypotheses (2) realisation and (3) rank-naturality s+r=N^2, s-r=N with r = dim Lambda^2 V = 1 by (1) match the class argument RankNaturality N s 1 and h_dag/h_det; conclusion N=2 and G subset SU(N) matches; split real form is a marked remark, not claimed. Proof .md explains both halves (RankNaturality.dim_eq_two count, U(N) cap SL(N)). PR edit is header-only: the theorem is now labelled derived from condition 3(b) through rank-naturality; the Lean still takes rank-naturality as hypothesis (3), and the statement keeps it as hypothesis (3), so they agree.",
+        "notes": "The header calls rank-naturality 'equivalent' to 3(b). Lean has only 3(b)->growth->RankNaturality (rankNaturality_of_polyBounded), and the first step rests on named hypotheses with no instances (VacuumRingNoetherianRank: CupHilbert, NoetherianSubexp). 'implied by' would be more accurate than 'equivalent'. The sibling su2-emergence.lean holds the vacuous legacy su2_emergence; that is documented there and is not the lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "f7d826377e3d",
+          "ts": "7bc6ffe73b7b",
+          "lean": "473c69dcfa7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:28:51.306Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "lean.ref QOU.su2_emergence_of_rankNaturality (Core/SU2EmergenceRankForced.lean:158; recompiled clean, axioms propext/Classical.choice/Quot.sound): [RankNaturality N s 1] + G : Set (Matrix (Fin N) (Fin N) C), g*star g=1, det g=1 => N=2 and G in specialUnitaryGroup. Narrative hyps (1) r=dim Lambda^2 V=1 [class index 1], (3) s+r=N^2, s-r=N [class fields], (2) dagger+det match exactly; conclusion N=2 and G subset SU(N) matches; SL(2,R) split form correctly marked as unformalised remark. Proof explains the two independent halves (r=C(N,2), (N-2)(N+1)=0; U(N) cap SL(N)=SU(N)) and names rank-naturality as conditional input. Header chain checked: composed eq_two_of_noetherian (CupHilbert=Zhang1998, NoetherianSubexp=Stephenson-Zhang1997) -> rank_quantum_plane (a k = k+1, PolyBounded) -> rankNaturality_of_polyBounded in a 7-line scratch theorem rn_of_noeth : RankNaturality n s 1 (extra inputs: ranks >= 0, span s+1=n^2); compiles, axioms propext/Classical.choice/Quot.sound only. No single composed theorem exists in the repo.",
+        "notes": "Header accurate: rank half rests on RankNaturality, which 3(b) implies given the two named cited hypotheses plus span/nonneg inputs. Minor: chain is not packaged as one Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "74a6ee444f4a",
+          "ts": "7bc6ffe73b7b",
+          "lean": "473c69dcfa7c",
+          "lean_statement": "5af992ef8580"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:34.256Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term 'Noetherian vacuum ring' -> 'Noetherian vacuum algebra' in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them."
+      },
+      {
+        "field_hash": {
+          "md": "28d3709f5d49",
+          "ts": "6b1133cb6101",
+          "lean": "473c69dcfa7c",
+          "lean_statement": "5af992ef8580"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt73xF9CEob4U8BtQuF",
+          "version": "v1"
+        },
+        "reviewed_tree": "6aba06f654fcffdff4cd089b16ed7ad921fd7d09",
+        "evidence": "Only change since the last verdict: the unit object is written \\mathbf{1} instead of \\mathbb{1}. Compared the statement with the Lean statement again: su2_emergence_of_rankNaturality has RankNaturality N s 1, g g* = 1 and det g = 1 on a set G, and concludes N = 2 and G inside the special unitary group, as stated; the rest of the block is a remark."
+      }
+    ],
     "voice-branch-jargon": [
       {
         "result": "pass",
@@ -162,143 +381,6 @@
         "reviewed_at": "2026-07-07T14:26:55.958473Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Proof machinery matches the statement regime."
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
-        "reviewed_at": "2026-07-08T00:54:12.000Z",
-        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "a29280408185",
-          "ts": "7190e1b04f27",
-          "lean": "a0847f25a2e0"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-15T21:55:14.454Z",
-        "reviewed_sha": "2ddd93430a21609842c768a1e983ab7fda5cf639",
-        "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. The Lean matches exactly. The proof does not prove the statement: it assumes rank 2 (\"GL(2)\") and never derives N = 2 from dim Λ² = 1, and it claims G = SU(2) (equality) without an argument. Its unitarity half also depends on the dagger-unitarity lemma, which fails below."
-      },
-      {
-        "field_hash": {
-          "md": "398e4aaa2794",
-          "ts": "92c24682334e",
-          "lean": "a0847f25a2e0",
-          "lean_statement": "fb80be94a1e4"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-21",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-21T08:07:26.916Z",
-        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
-        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a 'Lean structure' paragraph naming the Lean declarations was removed from the md; the statement and the Lean (QOU.su2_emergence_rank_forced) are unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: "
-      },
-      {
-        "field_hash": {
-          "md": "0ec65eaf1e8b",
-          "ts": "58562c745c39",
-          "lean": "04dc5d2f2a9e",
-          "lean_statement": "5af992ef8580"
-        },
-        "result": "warn",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:rc-drain-nz-2026-12-07",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T23:46:20.471Z",
-        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
-        "severity": "minor",
-        "evidence": "lean/QOU/Core/SU2EmergenceRankForced.lean: theorem su2_emergence_rank_forced {N : ℕ} (hvol : exteriorSquareDim N = 1) ...; BraidKnotOctonion/VolumeConstraintForcesFibreTwo.lean:122 def exteriorSquareDim (N : ℕ) : ℕ := N.choose 2; md: 'so G ⊆ SU(2) — or its split real form SL(2,R)'.",
-        "notes": "Core claim matches: QOU.su2_emergence_rank_forced gives N = 2 ∧ G ⊆ specialUnitaryGroup (Fin N) from hvol and the two realisation constraints, matching md hypotheses (1),(2) and both conclusions; sorry/axiom-free cone by grep. Partial because (a) hvol is exteriorSquareDim N = N.choose 2 = 1, i.e. the classical count is baked into the definition while the md/proof route via rank-naturality is the companion su2_emergence_of_rankNaturality, not lean.ref; (b) the split real form SL(2,R) alternative in the statement is unformalised (proof says so). Proposed fix: drop or mark the SL(2,R) clause as remark-only, and/or name su2_emergence_of_rankNaturality alongside in the .ts."
-      },
-      {
-        "field_hash": {
-          "md": "9493c0836d5d",
-          "ts": "7bc6ffe73b7b",
-          "lean": "04dc5d2f2a9e",
-          "lean_statement": "5af992ef8580"
-        },
-        "result": "warn",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:rc-drain-nz-review3-2026-12-08",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-08T00:42:26.286Z",
-        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
-        "severity": "major",
-        "evidence": "su2-emergence.md:5 '(volume) ... equivalently dim Lambda^2 V = 1' vs SU2EmergenceRankForced.lean:159 '[RankNaturality N s 1]'; su2-emergence.md:26 'This gives the hypothesis-free form of the emergence statement: the quantum gauge group is the coend Hopf algebra O_q(SU(2))'",
-        "notes": "The core conclusions match su2_emergence_of_rankNaturality and the proof explains both halves, but (a) the Lean rank hypothesis is RankNaturality N s 1 (s + 1 = N^2, s - 1 = N), while the numbered hypothesis (1) is only dim Lambda^2 V = 1, with rank-naturality mentioned only in the heading; (b) the statement block goes on with unmarked paragraphs, notably the claim that the coend is O_q(SU(2)) and gives the hypothesis-free form of the theorem, which is not proved. Fix: add rank-naturality as an explicit numbered hypothesis, and put the paragraphs after the main display under a Remark marked not part of the proved statement."
-      },
-      {
-        "field_hash": {
-          "md": "9f05ef1d083d",
-          "ts": "7bc6ffe73b7b",
-          "lean": "04dc5d2f2a9e",
-          "lean_statement": "5af992ef8580"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:rc-drain-nz-review4-2026-12-08",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-08T01:04:42.092Z",
-        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
-        "notes": "su2_emergence_of_rankNaturality matches: hypotheses (1)+(3) are RankNaturality N s 1 (s+1 = N^2, s-1 = N), (2) is g g* = 1 and det g = 1 on a set of complex N x N matrices; conclusion N = 2 and G in SU(N). Everything after the conclusion is explicitly marked commentary (SL(2,R), coend); the proof separates the rank count from the subgroup step and explains both; cone sorry/axiom-free."
-      },
-      {
-        "field_hash": {
-          "md": "c8bbd945e074",
-          "ts": "7bc6ffe73b7b",
-          "lean": "473c69dcfa7c",
-          "lean_statement": "5af992ef8580"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:agreement-rereview-14284",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-14T17:04:26.985Z",
-        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
-        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
-      },
-      {
-        "field_hash": {
-          "md": "ccae51461ea7",
-          "ts": "7bc6ffe73b7b",
-          "lean": "473c69dcfa7c",
-          "lean_statement": "5af992ef8580"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:agreement-rereview-14399",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-14T21:13:48.837Z",
-        "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
-        "notes": "PR #14399 changed only link text: .md:1 status header and .md:7 item 3 now say 'rank-naturality conjecture' instead of the code label `conj:fibre-rank-naturality`, same anchor. Item 3 still states the rank-naturality hypothesis (s + r = N^2, s - r = N) in full, matching the RankNaturality N s 1 instance argument of su2_emergence_of_rankNaturality (lean/QOU/Core/SU2EmergenceRankForced.lean:158-163); items 1-2 match h_dag, h_det and the conclusion N = 2 and G in SU(N). prf:su2-emergence, .ts and Lean unchanged; agreement carries over."
       }
     ],
     "proof-rater-strategy-clarity": [

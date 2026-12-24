@@ -43,8 +43,12 @@ the derived zero-point. This is a structural candidate for GAP-A-3 (brane-
 tower level selection); it selects LEVELS, it does not produce a binding
 number, and nothing here is wired to production (Delta_lambda gate).
 """
-import json
 import os
+import pathlib as _qou_pl, sys as _qou_sys
+_QOU_SUB_PY = str(_qou_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in _qou_sys.path:
+    _qou_sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import mpmath as mp
 import sympy as sp
@@ -163,9 +167,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy+mpmath")
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "toroidal-level-selection-hopf-probe.witness.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2, ensure_ascii=False)
-    f.write("\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 
 for kk, v in assertions.items():
     print(f"  {kk}: {'PASS' if v else 'FAIL'}")

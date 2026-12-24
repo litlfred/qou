@@ -1,9 +1,9 @@
 **Argument.**
 
-**Step 1 (Bloch group, Bloch 1978).** Define the Bloch group of $F$:
+**Step 1 (Bloch group, Bloch 1978).** Define the pre-Bloch group of $F$:
 
 $$
-  \mathfrak{B}(F)
+  \mathfrak{P}(F)
   \;:=\;
   \mathbb{Z}[F^\times \setminus \{1\}] \;/\; \bigl(\text{5-term relations, torsion}\bigr)
 $$
@@ -14,17 +14,25 @@ $$
   \{x\}_2 - \{y\}_2 + \left\{\tfrac{y}{x}\right\}_2 - \left\{\tfrac{1 - x^{-1}}{1 - y^{-1}}\right\}_2 + \left\{\tfrac{1 - x}{1 - y}\right\}_2 \;=\; 0
 $$
 
-for all $x, y \in F^\times$ with $x, y, x/y \neq 1$.
+for all $x, y \in F^\times$ with $x, y, x/y \neq 1$. The Bloch group is the kernel of the map to the exterior square,
+
+$$
+  \mathfrak{B}(F)
+  \;:=\;
+  \ker\bigl(\mathfrak{P}(F) \to \Lambda^2 F^\times,\;\; \{x\}_2 \mapsto x \wedge (1 - x)\bigr),
+$$
+
+taken modulo torsion. A single symbol $\{x\}_2$ is in general not in $\mathfrak{B}(F)$; only the combinations whose image in $\Lambda^2 F^\times$ vanishes are.
 
 Let $\sigma_1, \ldots, \sigma_{r_2} \colon F \hookrightarrow \mathbb{C}$ be representatives of the complex places of $F$. For each $\sigma_j$, the Bloch–Wigner dilogarithm $D$ extends $\mathbb{Q}$-linearly to a *well-defined* map
 
 $$
-  D \circ \sigma_j \;\colon\; \mathfrak{B}(F) \otimes \mathbb{Q} \;\longrightarrow\; \mathbb{R},
+  D \circ \sigma_j \;\colon\; \mathfrak{P}(F) \otimes \mathbb{Q} \;\longrightarrow\; \mathbb{R},
   \qquad \{x\}_2 \longmapsto D(\sigma_j(x)),
 $$
 
 because $D$ satisfies the 5-term relation as a function on
-$\mathbb{C} \setminus \{0, 1\}$ (Wigner 1955; Bloch 1978). At a real place $D$ vanishes identically, so only the complex places contribute.
+$\mathbb{C} \setminus \{0, 1\}$ (Wigner 1955; Bloch 1978). It is used below on the subgroup $\mathfrak{B}(F) \otimes \mathbb{Q}$. At a real place $D$ vanishes identically, so only the complex places contribute.
 
 **Step 2 (Suslin's isomorphism).** *Theorem (Suslin).*
 There is a natural isomorphism of $\mathbb{Q}$-vector spaces
@@ -104,9 +112,9 @@ to the regulator $\mathrm{reg}_2$ with all $r_2$ complex places
 as coordinates; the top arrow is read place by place, $\tau_{\mathrm{arch}}$
 being taken at each embedding $\sigma_j$.
 
-### Scope of the argument
+**Scope of the argument**
 
-**Given Step 3**:
+**Given Step 3**, and given that the depth-2 piece modulo $\mathcal{P}_1$ is spanned by the combinations $\sum_i n_i \mathrm{Li}_2^q(z_i)$ with $\sum_i n_i\, z_i \wedge (1 - z_i) = 0$:
 - $G^{(2)}(\mathcal{H}_q)\big|_F \big/ \mathcal{P}_1$ has dimension
  $\dim K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} = r_2$ (Borel for
  $n = 2$), where $r_2$ = number of complex places of $F$.
@@ -127,7 +135,7 @@ being taken at each embedding $\sigma_j$.
  generation, expected but technical (compatibility across
  $F$'s).
 
-### Generalisations (depth $\geq 3$, conditional)
+**Generalisations (depth $\geq 3$, conditional)**
 
 The same proof chain at depth 3 requires:
 

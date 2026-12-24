@@ -22,23 +22,23 @@ namespace QOU.Archimedean
     A `definition` carrier: the substrate `q` and the two reduced
     coordinates `reduceA = a'`, `reduceB = b'` pinned to the Hecke-reduced
     coefficients of the product. -/
-structure TransferMatrixOperator (R : Type*) [Field R] where
-  /-- Substrate parameter `q`. -/
-  q : R
+structure TransferMatrixOperator (R : Type*) [CommRing R] where
+  /-- Substrate parameter `q`, a unit. -/
+  q : Rˣ
   /-- Reduced `σ`-coefficient `a'` of `(cσ+d)(aσ+b)`. -/
   reduceA : R → R → R → R → R
   /-- Reduced constant `b'` of `(cσ+d)(aσ+b)`. -/
   reduceB : R → R → R → R → R
   /-- `a' = ca(q − q⁻¹) + cb + da` (the `σ`-part after `σ² = (q−q⁻¹)σ + 1`). -/
   reduceA_def : ∀ a b c d : R,
-    reduceA a b c d = c * a * (q - q⁻¹) + c * b + d * a
+    reduceA a b c d = c * a * (q - ↑q⁻¹) + c * b + d * a
   /-- `b' = ca + db` (the constant part). -/
   reduceB_def : ∀ a b c d : R, reduceB a b c d = c * a + d * b
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/transfer-matrix-operator-properties.ts
 
 /-- The identity operator `T = 0·σ + 1` acts trivially: `(aσ+b) ↦ aσ + b`. -/
-theorem reduce_identity {R : Type*} [Field R]
+theorem reduce_identity {R : Type*} [CommRing R]
     (T : TransferMatrixOperator R) (a b : R) :
     T.reduceA a b 0 1 = a ∧ T.reduceB a b 0 1 = b := by
   refine ⟨?_, ?_⟩
@@ -47,9 +47,9 @@ theorem reduce_identity {R : Type*} [Field R]
 
 /-- Reducing `σ·σ` (i.e. `T = σ` acting on `σ`, `a=c=1`, `b=d=0`) recovers the
     Hecke relation `σ² = (q − q⁻¹)σ + 1`. -/
-theorem TransferMatrixOperator.reduce_sigma_squared {R : Type*} [Field R]
+theorem TransferMatrixOperator.reduce_sigma_squared {R : Type*} [CommRing R]
     (T : TransferMatrixOperator R) :
-    T.reduceA 1 0 1 0 = T.q - T.q⁻¹ ∧ T.reduceB 1 0 1 0 = 1 := by
+    T.reduceA 1 0 1 0 = T.q - ↑T.q⁻¹ ∧ T.reduceB 1 0 1 0 = 1 := by
   refine ⟨?_, ?_⟩
   · rw [T.reduceA_def]; ring
   · rw [T.reduceB_def]; ring

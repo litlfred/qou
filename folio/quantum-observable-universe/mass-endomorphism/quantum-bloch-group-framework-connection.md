@@ -29,8 +29,11 @@ $\mathrm{Vol}(S^3 \setminus K)$ from the algebraic data.
 The classical counterpart of this sentence is proved for the
 A-polynomial curve $Y$ of a knot rather than for $\mathfrak{B}(q)$:
 the regulator 1-form $\eta(l,m) = \log|l|\,d\arg m - \log|m|\,d\arg l$
-is exact on the hyperbolic component, and its loop integrals,
-divided by $4\pi^2$, lie in $\tfrac{1}{N}\mathbb{Z}$, where $N$ is the order
+is exact on the hyperbolic component away from the zeros and poles of
+$l$ and $m$, so its loop integrals vanish. The integrals of the companion form
+$\log|m|\,d\log|l| + \arg l\,d\arg m$, with $\arg l$ continued along the loop,
+over loops based at the discrete faithful character, where $m = 1$, lie in
+$\tfrac{4\pi^2}{N}\mathbb{Z}$, where $N$ is the order
 of the symbol $\{l,m\}$ in $K_2(\mathbb{C}(Y))$
 \cite[Thm. 3.3]{li-wang2006}. That theorem does not treat the quantum
 Bloch group, so the passage from $\mathfrak{B}(q)$ to the regulator
@@ -44,7 +47,7 @@ $\langle K \rangle = \sum_j \prod_{\text{tetrahedra}}
 Borromean rings, this gives $\langle \mathcal{B}_3 \rangle$
 whose archimedean evaluation yields $8G$.
 
-## Pre-archimedean side: $\mathfrak{B}(\widehat{\mathbb{Z}[q]})$
+**Pre-archimedean side: $\mathfrak{B}(\widehat{\mathbb{Z}[q]})$**
 
 The quantum Bloch group $\mathfrak{B}(q)$ has a natural
 **pre-archimedean refinement** over the Habiro ring
@@ -58,11 +61,11 @@ the complex numbers:
 
 The bar-involution form $\tfrac{1}{2}\ln(V \cdot \overline{V})$ at
 the pre-archimedean level is what the framework uses for $\rho_K$'s
-single-generator piece ([graded expansion of $\rho_K$](../mass-theory/rho-k-graded-expansion.md)).
+single-generator piece ([graded expansion of $\rho_K$](../mass-archimedean-realisation/rho-k-graded-expansion.md)).
 At the archimedean specialization with real $q_0$ and real $\hat{V}_i$,
 this reduces to the classical Borel regulator $\sum \ln\lvert\hat{V}_i\rvert$ —
 the form that appears in
-[Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](../mass-theory/borromean-bloch-group-element.md)
+[Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](../mass-archimedean-realisation/borromean-bloch-group-element.md)
 under the Beilinson regulator $r_2: K_3(\mathbb{C}) \to \mathbb{R}$.
 
 This makes the QOU framework's K-theoretic content categorically
@@ -73,7 +76,7 @@ the Hecke bar-involution; the archimedean form respects the standard
 $\mathbb{R}$-valued K-theory.
 
 This refines the discussion in
-[Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](../mass-theory/borromean-bloch-group-element.md):
+[Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](../mass-archimedean-realisation/borromean-bloch-group-element.md):
 the framework's working object is the **pre-archimedean
 $\mathfrak{B}(\widehat{\mathbb{Z}[q]})$**, and the Beilinson regulator
 $r_2$ is the archimedean realization of the graded $\rho_K$.

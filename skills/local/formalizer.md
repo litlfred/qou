@@ -64,10 +64,10 @@ commits — Lean and narrative must move together.
      Hecke algebras, operators, differential forms, trace functionals) with
      stand-alone `Int`, `Nat`, or `Bool` record fields (`structure FooDatum where trA : Int ...`),
      and **never** write definitional-subtraction tautologies of the form
-     `f d - (<body of f d>) = 0 := by dsimp [f]; omega`. Both
-     `scripts/lean-borrowed-name-audit.py` (`no-import-wrapper`) and
-     `scripts/lean-definition-collapsed-audit.py` (`sub-zero-tautology`) flag
-     these as `CRITICAL`.
+     `f d - (<body of f d>) = 0 := by dsimp [f]; omega`. The audits
+     `borrowed-name` and
+     `definition-collapsed` of `folio-assistant-sci/scripts/lean-local-definition-audits.py` flag
+     these as `strong`.
 2. **It Is OK for a Formalization Attempt to Fail — Document the Blocker for Handoff:**
    - If you cannot close a proof over the real `QOU.*` / `Mathlib.*` types after
      bounded attempts, **do not weaken or fake the statement**.
@@ -96,12 +96,9 @@ assignment before formalization can proceed.
 ### Pre-flight: rebase + lean-ref migration
 
 Before authoring or editing `.lean` siblings, the working branch must
-be on the current `lean.ref` URI shape.  If the branch was rebased
-or merged from upstream, run the idempotent migration **first**:
-
-```bash
-cd content && bun run migrate-lean-refs
-```
+be on the current `lean.ref` URI shape. No block still uses the old
+`decl:` shape, and `scripts/run-validate.ts` rejects one that does;
+rewrite it by hand as `lean: { ref: "<pkg>:<Decl>" }`.
 
 When authoring the `.ts` manifest for a new block, set
 `lean: { ref: "<pkg>:<Decl>" }` (never the legacy `decl:` / `file:`
@@ -310,8 +307,8 @@ Concrete cheat-sheet:
 | Construction | Typeclass | Example |
 |--------------|-----------|---------|
 | Polynomial identity | `[CommRing R]` | `theorem foo (x : R) : (x + 1)^2 = x^2 + 2*x + 1` |
-| Inverse / `x⁻¹` | `[Field R]` / `[GroupWithZero R]` | `def bar (Q : R) := 1 / (1 - Q)` |
-| Negative `ℤ` powers | `[GroupWithZero R]` | `Q ^ (contentSum λ)` where `contentSum λ : ℤ` |
+| Inverse / `x⁻¹` | `[CommRing R]` with a unit | `(q : Rˣ)`, `IsUnit q`, or `q qi` with `q * qi = 1` |
+| Negative `ℤ` powers | `[CommRing R]` with a unit | `(q : Rˣ)`, `((q ^ contentSum λ : Rˣ) : R)` where `contentSum λ : ℤ` |
 | Square root / radical | `ℝ` | `noncomputable def hoefsmitB (q : ℝ) := …` |
 | Ordering / `linarith` | `ℝ` (or `[LinearOrderedField R]`) | `theorem bar_inv (q : ℝ) (hq : 0 < q)` |
 | `Real.cos`, `Real.exp` | `ℝ` | `Real.cos (α - b * ℏ_q^2 / 2)` |

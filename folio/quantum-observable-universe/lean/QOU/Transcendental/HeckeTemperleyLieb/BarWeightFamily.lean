@@ -74,7 +74,10 @@ namespace QOU.Hecke.BarWeightFamily
 
 /-- The bar-symmetric weight family, `w_k = q^{-k}/(q^k + q^{-k})`. At `k = 0`
 this is `1/2`, the corpus's averaging rule. -/
-noncomputable def w (q k : ℝ) : ℝ := q ^ (-k) / (q ^ k + q ^ (-k))
+noncomputable def barWeight (q k : ℝ) : ℝ := q ^ (-k) / (q ^ k + q ^ (-k))
+
+/-- Short alias `w` for `barWeight`. -/
+noncomputable abbrev w (q k : ℝ) : ℝ := barWeight q k
 
 /-- Its image under the bar involution `q ↦ 1/q`, written out. -/
 noncomputable def wbar (q k : ℝ) : ℝ := q ^ k / (q ^ k + q ^ (-k))
@@ -84,9 +87,9 @@ monotonically from `1/2` downward. With `w_1 = 1/(q²+1)` this places every `k >
 strictly below the crossing — the region `SymmetrySignAmGm.delta_nonpos_iff`
 identifies as the SEMF sign. -/
 theorem weight_strictAnti {q : ℝ} (hq : 1 < q) {k l : ℝ} (hkl : k < l) :
-    w q l < w q k := by
+    barWeight q l < barWeight q k := by
   have hq0 : (0 : ℝ) < q := by linarith
-  have key : ∀ m : ℝ, w q m = 1 / (q ^ (2 * m) + 1) := by
+  have key : ∀ m : ℝ, barWeight q m = 1 / (q ^ (2 * m) + 1) := by
     intro m
     have hm : (0 : ℝ) < q ^ m := Real.rpow_pos_of_pos hq0 m
     have hnm : (0 : ℝ) < q ^ (-m) := Real.rpow_pos_of_pos hq0 (-m)
@@ -95,7 +98,7 @@ theorem weight_strictAnti {q : ℝ} (hq : 1 < q) {k l : ℝ} (hkl : k < l) :
     have hinv : q ^ (-m) = (q ^ m)⁻¹ := by
       rw [Real.rpow_neg hq0.le]
     have hs : q ^ m + q ^ (-m) ≠ 0 := by positivity
-    rw [w, hinv, hprod]
+    rw [barWeight, hinv, hprod]
     field_simp
   rw [key k, key l]
   have hmono : q ^ (2 * k) < q ^ (2 * l) :=

@@ -6,6 +6,6 @@ export default proof({
   title: "Proof of the closed form for the FCC $q$-cell deficit",
   uses: ["prop:q-cell-fcc-deficit-closed-form"],
   lean: {
-    ref: "qou:QOU.Nuclear.QTetFccDeficitClosedForm.one_sub_cos_half_deficit",
+    ref: "qou:QOU.Nuclear.QTetFccDeficitClosedForm.q_cell_fcc_deficit_closed_form_full",
   },
 });

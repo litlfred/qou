@@ -1,0 +1,325 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "The two electron molecular bond revisited: from Bohr orbits to two-center orbitals",
+    "version": "v1",
+    "document_number": "arXiv:physics/0508177v1",
+    "date": "2005-08-24",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-physics-0508177v1.pdf",
+    "sha256": "ed8bf19ce23e32c788cfa0fb4720df69146d50ac945287a0a018fc25d051d799",
+    "bytes": 1333474,
+    "mtime": "2026-12-11T20:14:18Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "Contents",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "Introduction",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "Overview",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "The Bohr molecule",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "Simple correlation energy from the Bohr model",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "Correlated two-center orbitals",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "Context",
+      "page": 8
+    },
+    {
+      "level": 2,
+      "title": "Outline",
+      "page": 10
+    },
+    {
+      "level": 1,
+      "title": "Recent progress based on Bohr's model",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "Interpolated Bohr model",
+      "page": 12
+    },
+    {
+      "level": 1,
+      "title": "General results and fundamental properties of wave functions",
+      "page": 12
+    },
+    {
+      "level": 2,
+      "title": "The Born--Oppenheimer separation",
+      "page": 13
+    },
+    {
+      "level": 2,
+      "title": "Variational properties: the virial theorem and the Feynman--Hellman theorem",
+      "page": 15
+    },
+    {
+      "level": 2,
+      "title": "Fundamental properties of one and two-electron wave functions",
+      "page": 17
+    },
+    {
+      "level": 3,
+      "title": "Riccati form, proximal and asymptotic conditions",
+      "page": 17
+    },
+    {
+      "level": 3,
+      "title": "The coalescence wave function",
+      "page": 19
+    },
+    {
+      "level": 3,
+      "title": "Electron correlation functions",
+      "page": 21
+    },
+    {
+      "level": 3,
+      "title": "The one-electron homonuclear wave function",
+      "page": 25
+    },
+    {
+      "level": 3,
+      "title": "The two-electron homonuclear wave function",
+      "page": 26
+    },
+    {
+      "level": 3,
+      "title": "Construction of trial wave functions by Patil and coworkers",
+      "page": 27
+    },
+    {
+      "level": 1,
+      "title": "Analytical wave mechanical solutions for one electron molecules",
+      "page": 30
+    },
+    {
+      "level": 2,
+      "title": "The hydrogen atom",
+      "page": 31
+    },
+    {
+      "level": 2,
+      "title": "H+2- .4 -like molecular ion in prolate spheroidal coordinates",
+      "page": 32
+    },
+    {
+      "level": 3,
+      "title": "Solution of the - .4 -equation (IV.16)",
+      "page": 33
+    },
+    {
+      "level": 3,
+      "title": "Solution of the M- .4 -equation (IV.17)",
+      "page": 34
+    },
+    {
+      "level": 2,
+      "title": "The many-centered, one-electron problem",
+      "page": 36
+    },
+    {
+      "level": 1,
+      "title": "Two electron molecules: cusp conditions and correlation functions",
+      "page": 37
+    },
+    {
+      "level": 2,
+      "title": "The cusp conditions",
+      "page": 37
+    },
+    {
+      "level": 2,
+      "title": "Various forms of the correlation function f(r12)- .4",
+      "page": 38
+    },
+    {
+      "level": 1,
+      "title": "Modeling of diatomic molecules",
+      "page": 44
+    },
+    {
+      "level": 2,
+      "title": "The Heitler--London method",
+      "page": 44
+    },
+    {
+      "level": 2,
+      "title": "The Hund--Mulliken method",
+      "page": 46
+    },
+    {
+      "level": 2,
+      "title": "The Hartree--Fock self-consistent method",
+      "page": 48
+    },
+    {
+      "level": 2,
+      "title": "The James--Coolidge wave functions",
+      "page": 51
+    },
+    {
+      "level": 2,
+      "title": "Two-centered orbitals",
+      "page": 57
+    },
+    {
+      "level": 2,
+      "title": "(1)  Le Sech's simplification of integrals involving cross-terms of correlated wave functions",
+      "page": 58
+    },
+    {
+      "level": 2,
+      "title": "(2)  Generalized correlated or uncorrelated two-centered wave functions",
+      "page": 60
+    },
+    {
+      "level": 2,
+      "title": "(3)  Numerical algorithm",
+      "page": 61
+    },
+    {
+      "level": 1,
+      "title": "Alternative approaches",
+      "page": 63
+    },
+    {
+      "level": 2,
+      "title": "Improvement of Hartree--Fock results using the Bohr model",
+      "page": 63
+    },
+    {
+      "level": 2,
+      "title": "Dimensional scaling",
+      "page": 65
+    },
+    {
+      "level": 1,
+      "title": "Conclusions and outlook",
+      "page": 68
+    },
+    {
+      "level": 1,
+      "title": "Appendices",
+      "page": 69
+    },
+    {
+      "level": 1,
+      "title": "Separation of variables for the H2+-like Schrödinger equation.",
+      "page": 69
+    },
+    {
+      "level": 1,
+      "title": "The asymptotic expansion of ()- .4  for large - .4",
+      "page": 70
+    },
+    {
+      "level": 1,
+      "title": "The asymptotic expansion of ()- .4  as  - .4 1",
+      "page": 71
+    },
+    {
+      "level": 1,
+      "title": "Expansions of solution near 1- .4  and  1- .4 : trial wave functions of James and Coolidge",
+      "page": 72
+    },
+    {
+      "level": 1,
+      "title": "The many-centered, one electron problem in momentum space",
+      "page": 73
+    },
+    {
+      "level": 1,
+      "title": "Derivation of the cusp conditions",
+      "page": 77
+    },
+    {
+      "level": 1,
+      "title": "Center of mass coordinates for the kinetic energy -12m1 21-12m222- .4",
+      "page": 80
+    },
+    {
+      "level": 1,
+      "title": "Verifications of the cusp conditions for two-centered orbitals in prolate spheroidal coordinates",
+      "page": 82
+    },
+    {
+      "level": 1,
+      "title": "Integrals with the Heitler--London wave functions",
+      "page": 86
+    },
+    {
+      "level": 1,
+      "title": "Derivations related to the Laplacian for Subsection VI.D",
+      "page": 87
+    },
+    {
+      "level": 1,
+      "title": "Recursion relations and their derivations for Subsection VI.D",
+      "page": 89
+    },
+    {
+      "level": 1,
+      "title": "Derivations for the 5-term recurrence relations (VI.81)",
+      "page": 95
+    },
+    {
+      "level": 1,
+      "title": "Dimensional scaling in spherical coordinates",
+      "page": 96
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgements",
+      "page": 98
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 98
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/physics/0508177"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'; coordinator brief 2026-12-11). Licence not established; the arXiv abs page shows none to the agent. Copy held in litlfred/qou-private."
+  }
+}

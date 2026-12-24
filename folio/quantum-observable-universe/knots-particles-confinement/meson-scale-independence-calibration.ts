@@ -5,6 +5,6 @@ export default remark({
   label: "rem:meson-scale-independence-calibration",
   title:
     "Calibration structure and the volume-zero geometric core of meson-scale independence",
-  tags: ["meson-scale", "calibration", "cal-3", "hopf-volume", "obstruction"],
+  tags: ["meson-scale", "calibration", "cal-pi", "hopf-volume", "obstruction"],
   uses: ["prop:meson-scale-independence"],
 });

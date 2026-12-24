@@ -5,6 +5,7 @@ the model's own y(A) at the eight heavy shells is recomputed with one vertex wei
 The producer's witness is never written.
 """
 import json, sys
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
@@ -85,5 +86,5 @@ out = {"gap": {"n": len(d_), "g_v": gv, "g_v_se": sev, "g_s": float(cg[1]), "g_s
        "v_k_per_nucleon_MeV": v, "linearity_sum_over_full_by_shell": lin,
        "candidates_MeV": cands, "P10b_hits_within_2se": hits,
        "shells": [{k: float(r[k]) if k != "A" else r["A"] for k in r} for r in sh]}
-(HERE / "t10-bulk-vertex.json").write_text(json.dumps(out, indent=1))
-print(json.dumps({k: out[k] for k in ("gap", "v_k_per_nucleon_MeV", "linearity_sum_over_full_by_shell", "candidates_MeV", "P10b_hits_within_2se")}, indent=1))
+(HERE / "t10-bulk-vertex.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+print(json.dumps({k: out[k] for k in ("gap", "v_k_per_nucleon_MeV", "linearity_sum_over_full_by_shell", "candidates_MeV", "P10b_hits_within_2se")}, indent=1, default=_mpf_strict_json_default))

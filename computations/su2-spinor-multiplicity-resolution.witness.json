@@ -1,95 +1,96 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-25T22:23:02.282540+00:00",
-  "commitSha": "4400ec7e819bfc14d0d68c97977460f30249697a",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T02:09:04.002014+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "spin_ladder_(2)",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "#1683 theta_j=q^{j(j+1)} ladder table"
     },
     {
       "name": "spin_ladder_(1,1)",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0.0",
+      "expected": "0.0",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "#1683 theta_j=q^{j(j+1)} ladder table"
     },
     {
       "name": "spin_ladder_(3)",
-      "computed": 1.5,
-      "expected": 1.5,
+      "computed": "1.50000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.50000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "#1683 theta_j=q^{j(j+1)} ladder table"
     },
     {
       "name": "spin_ladder_(2,1)",
-      "computed": 0.5,
-      "expected": 0.5,
+      "computed": "0.500000000000000000000000000000000000000000000000000000000000",
+      "expected": "0.500000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "#1683 theta_j=q^{j(j+1)} ladder table"
     },
     {
       "name": "spin_ladder_(1,1,1)",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0.0",
+      "expected": "0.0",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "#1683 theta_j=q^{j(j+1)} ladder table"
     },
     {
       "name": "ov_content_separates_all_multiplicity_spaces",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "Okounkov-Vershik: JM content vector labels GT basis uniquely"
     },
     {
       "name": "final_2_1_block_spin_constant_one_half",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "(2,1) block spin = 1/2 by #1683; same for every copy"
     },
     {
       "name": "content_simple_on_all_m2_spaces",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "Okounkov-Vershik content separation on the m=2 spaces"
     }
   ],
   "allPassed": true,
-  "durationMs": 52,
+  "durationMs": 117,
   "computation": "su2-spinor-multiplicity-resolution",
   "scriptFile": "su2_spinor_multiplicity_resolution.py",
-  "scriptHash": "2378023a184e",
-  "scriptCommitSha": "98bbc136d0a4a9ba9f5595821d85301b02c0b233",
+  "scriptHash": "d43ccb6cd304",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "c7ea7ebb0d76c4e2"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -99,8 +100,8 @@
   },
   "auditOnly": "docs/audits/2026-06-02-su2-spinor-multiplicity-resolution.md",
   "parameters": {
-    "q0": "1.1099785827513808075916690956107688798744991218736",
-    "compute_dps": 70,
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "compute_dps": 85,
     "no_h4_fit_performed": "0 (DISCIPLINE, not a measurement -- the source field already said so: no spin/content was chosen to produce h^4)"
   },
   "data": {
@@ -480,9 +481,9 @@
       "global_canonical_spin_selector_exists": false,
       "note": "A canonical SELECTION (not just separation) needs one spin value present in every m=2 space. Separation alone does not nominate a copy; nominating one without this is a fit."
     },
-    "global_canonical_spin_selector_exists_measured": 0.0,
+    "global_canonical_spin_selector_exists_measured": 0,
     "global_canonical_spin_selector_exists_source": "is there a single spin value selecting one copy in EVERY m2 space?",
-    "intermediate_H4_spin_simple_on_all_m2_spaces_measured": 1.0,
+    "intermediate_H4_spin_simple_on_all_m2_spaces_measured": 1,
     "intermediate_H4_spin_simple_on_all_m2_spaces_source": "RAW: does the path-spin (j of lam4) separate the 2 copies?",
     "task3_verdict_code": "ii",
     "task3_verdict_meaning": "spin SEPARATES (simple spectrum) but does NOT canonically SELECT (no forced global selector); canonical eigenbasis exists via GT/JM, spin alone insufficient -> physical selection still open",

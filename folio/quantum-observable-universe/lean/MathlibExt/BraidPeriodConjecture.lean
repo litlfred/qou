@@ -177,7 +177,9 @@ end Generic
 These are the formal symbols `z(s₁, …, s_r)`; the empty word is the unit. -/
 def MZVWord : Type := {w : List ℕ // MZV.Admissible w ∧ w ≠ []}
 
-open Classical in
+instance instDecidableAdmissible (w : List ℕ) : Decidable (MZV.Admissible w) := by
+  unfold MZV.Admissible; infer_instance
+
 /-- The formal symbol of a word: `X w` for a non-empty admissible word, `1` for the empty word,
 and `0` for a divergent word (first letter `1`, or a letter `0`). Sending divergent words to `0`
 is the shuffle regularisation `ζ(1) = 0`. -/

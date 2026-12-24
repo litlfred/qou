@@ -12,7 +12,7 @@ categorical obstruction to knot self-intersection via an energy barrier
 at the quantum Planck scale `ℏ_q = 1 − q⁻¹`.
 
 Extracted from folio/quantum-observable-universe/lean/ for content-block co-location.
-Source: folio/quantum-observable-universe/lean/QOU/MobiusEnergy.lean (monolithic)
+Source: folio/quantum-observable-universe/lean/QOU/MassTheory/MobiusEnergy.lean (monolithic)
 
 **Ground ring**: `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ).
 Part of the formal proof chain. The parameter `q` is the canonical

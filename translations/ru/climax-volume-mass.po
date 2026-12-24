@@ -35,3 +35,13 @@ msgstr "Энергия узловых операторов"
 msgctxt "title"
 msgid "Braiding Relations and the Spectral Filter"
 msgstr "Соотношения сплетения и спектральный фильтр"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Задачи: trefoil crossing energy and building-block $q$-momenta"
+msgstr "Задачи: энергия пересечения трилистника и базовые $q$-импульсы"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Notes et remarques: crossing weights and the three energy terms"
+msgstr "Notes et remarques: веса пересечений и три энергетических слагаемых"

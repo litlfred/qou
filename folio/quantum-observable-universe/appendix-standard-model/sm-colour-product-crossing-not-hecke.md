@@ -1,4 +1,4 @@
-**Proposition.** *Let $R$ be a commutative ring, $q \in R$ a unit with inverse $q^{-1}$, and let
+*Let $R$ be a commutative ring, $q \in R$ a unit with inverse $q^{-1}$, and let
 $a, b \in R$ each satisfy the Hecke relation
 $(\sigma - q)(\sigma + q^{-1}) = 0$. Then*
 

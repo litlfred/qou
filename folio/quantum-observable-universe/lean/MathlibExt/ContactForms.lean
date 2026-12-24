@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import MathlibExt.ReebVector
 /-!
 # Contact forms on normed spaces (three-dimensional case)
 
@@ -27,12 +28,15 @@ condition in dimension 3, at the normed-space (not manifold) level.
 
 ## What is NOT built
 
-* No general wedge `Ωᵏ × Ωˡ → Ωᵏ⁺ˡ`.  Mathlib's `AlternatingMap.domCoprod` exists, but its
-  value is a sum over `Equiv.Perm.ModSumCongr`, and relating it to `wedge12` was not done;
-  hence no `α ∧ (dα)ⁿ` for `n ≥ 2` and no contact condition in dimension `2n + 1 > 3`.
+* No general wedge `Ωᵏ × Ωˡ → Ωᵏ⁺ˡ` here.  The shuffle wedge (`AlternatingMap.domCoprod`) is
+  `ReebVector.shuffleWedge` (definitionally `QOU.Core.AlternatingFormPullback.wedge`); its
+  `(1, 2)` case is evaluated in closed form by `ReebVector.wedge12_apply`, and
+  `shuffleWedge_eq_wedge12` below identifies it with `wedge12`.  Still no
+  `α ∧ (dα)ⁿ` for `n ≥ 2` and no contact condition in dimension `2n + 1 > 3`.
 * `wedge12` uses the shuffle normalisation, chosen so that the standard volume form is the
   determinant; it is not checked against any other Mathlib convention.
-* No manifold-level version, no Reeb vector field, no Darboux theorem, no Gray stability,
+* The manifold-level contact condition and the Reeb field are in
+  `QOU.Transcendental.MathlibExt.ContactManifold`.  No Darboux theorem, no Gray stability,
   no contact structure as a co-oriented plane field independent of a defining form.
 -/
 
@@ -148,6 +152,15 @@ noncomputable def wedge12 (a : E [⋀^Fin 1]→L[ℝ] ℝ) (b : E [⋀^Fin 2]→
 theorem wedge12_apply (a : E [⋀^Fin 1]→L[ℝ] ℝ) (b : E [⋀^Fin 2]→L[ℝ] ℝ) (v : Fin 3 → E) :
     wedge12 a b v =
       a ![v 0] * b ![v 1, v 2] - a ![v 1] * b ![v 0, v 2] + a ![v 2] * b ![v 0, v 1] := rfl
+
+/-- `wedge12` is the shuffle wedge `ReebVector.shuffleWedge` (`AlternatingMap.domCoprod`). -/
+theorem shuffleWedge_eq_wedge12 (a : E [⋀^Fin 1]→L[ℝ] ℝ) (b : E [⋀^Fin 2]→L[ℝ] ℝ) :
+    ReebVector.shuffleWedge (m := 1) (n := 2) a.toAlternatingMap b.toAlternatingMap =
+      (wedge12 a b).toAlternatingMap := by
+  ext v
+  rw [ReebVector.wedge12_apply, ReebVector.two_antisymm b.toAlternatingMap (v 0) (v 1)]
+  simp only [smul_eq_mul, ContinuousAlternatingMap.coe_toAlternatingMap, wedge12_apply]
+  ring
 
 /-- `ℝ³` with coordinates `(x, y, z) = (p 0, p 1, p 2)`. -/
 abbrev R3 := Fin 3 → ℝ

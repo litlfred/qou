@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-integers-over-vacuum-ring",
+  "kind": "proposition",
+  "title": "The $q$-integers, $h^2$ and the $H_3(q)$ vertex cubic lie over the vacuum ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding",
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring"
+  ],
+  "cites": [
+    "references/kassel1995"
+  ],
+  "tags": [
+    "vacuum-ring",
+    "q-integers",
+    "chebyshev",
+    "bar-involution",
+    "photon"
+  ],
+  "leanRef": "qou:QOU.StandardModel.VacuumRingDescent.qint_eq",
+  "text": "q-integers-over-vacuum-ring.md",
+  "provenance": "authored"
+}

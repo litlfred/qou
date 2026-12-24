@@ -8,7 +8,12 @@ persists across runs.
 Sources (in priority order):
   1. Cache file (instant lookup)
   2. Rust hecke-engine (fast, parallel ground-state search)
-  3. Python braid-registry.py (slow, exhaustive for A≤15)
+  3. Unoptimized pp...nn fallback, returned but NEVER written to the cache
+
+Only a search result is cached. The fallback used to be written too, so
+deleting the file and re-running without the Rust binary replaced 9 of the 11
+warm entries by pp...nn and dropped the other 259 (bean qou-jtge). The
+committed file cannot be rebuilt without the binary: do not delete it.
 
 Usage:
     from ordering_cache import get_ordering, warm_cache
@@ -59,12 +64,10 @@ def get_ordering(Z: int, N: int) -> Optional[list[int]]:
     # Try Rust engine
     ordering = _compute_ordering_rust(Z, N)
     if ordering is None:
-        ordering = _compute_ordering_python(Z, N)
+        return _compute_ordering_python(Z, N)
 
-    if ordering is not None:
-        cache[k] = {"ordering": ordering, "Z": Z, "N": N, "A": Z + N}
-        _save_cache(cache)
-
+    cache[k] = {"ordering": ordering, "Z": Z, "N": N, "A": Z + N}
+    _save_cache(cache)
     return ordering
 
 
@@ -96,15 +99,19 @@ def warm_cache(nuclei: list[tuple[int, int]]):
         return
 
     print(f"Warming ordering cache: {len(missing)} nuclei...")
+    found = 0
     for Z, N in missing:
         ordering = _compute_ordering_rust(Z, N)
-        if ordering is None:
-            ordering = _compute_ordering_python(Z, N)
         if ordering is not None:
             cache[_key(Z, N)] = {"ordering": ordering, "Z": Z, "N": N, "A": Z + N}
+            found += 1
 
-    _save_cache(cache)
-    print(f"  Cached {len(missing)} orderings → {CACHE_FILE.name}")
+    if found:
+        _save_cache(cache)
+    print(f"  Cached {found} orderings → {CACHE_FILE.name}")
+    if found < len(missing):
+        print(f"  {len(missing) - found} not cached: no search result (is the Rust "
+              "hecke-engine built?)")
 
 
 if __name__ == "__main__":

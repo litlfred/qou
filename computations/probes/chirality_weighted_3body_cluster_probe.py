@@ -44,13 +44,14 @@ from codata_constants import (
     M_E_MEV  # noqa: E402,
 )
 
-q0 = mp.mpf(str(Q0)); q0f = float(Q0)
-E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
 set_compute_dps()
+
+q0 = mp.mpf(str(Q0)); q0f = float(Q0)
+E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 
 AME = {"T": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION}
 _Y9 = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
@@ -134,11 +135,32 @@ def main():
         "data": {"rows": rows},
     }
     from witness_base import WitnessBuilder
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "chirality-weighted-3body-cluster", witness, script_path=__file__,
-        engine="mpmath", output_dir=str(COMP)).save()
+        engine="mpmath", output_dir=str(COMP)))
     print(f"witness -> {out.relative_to(REPO)}")
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

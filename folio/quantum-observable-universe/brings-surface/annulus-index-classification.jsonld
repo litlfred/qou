@@ -12,7 +12,7 @@
   ],
   "label": "prop:annulus-index-classification",
   "kind": "proposition",
-  "title": "Classification of two-component three-braid closures by the orientation-annulus index",
+  "title": "Classification of two-component three-braid closures by the orientation-annulus index (conditional on hypotheses H1–H3)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-orientation-annulus-index"
   ],

@@ -309,7 +309,13 @@ theorem bernoulli'_isToddSeq : IsToddSeq (bernoulli' : ℕ → ℚ) := by
       rw [hsub] at hnat
       exact_mod_cast hnat
     rw [hchoose]
-    field_simp
+    symm
+    calc ((n.choose i : ℚ) * (i ! : ℚ) * (j ! : ℚ)) *
+          (bernoulli' i / (i ! : ℚ) * ((-1 : ℚ) ^ (j + 1) / (j ! : ℚ)))
+        = (n.choose i : ℚ) * ((i ! : ℚ) * (bernoulli' i / (i ! : ℚ))) *
+            ((j ! : ℚ) * ((-1 : ℚ) ^ (j + 1) / (j ! : ℚ))) := by ring
+      _ = (n.choose i : ℚ) * bernoulli' i * (-1 : ℚ) ^ (j + 1) := by
+            rw [mul_div_cancel₀ _ hf1, mul_div_cancel₀ _ hf2]
 
 /-- Over any `ℚ`-algebra `A`, `n ↦ algebraMap ℚ A (bernoulli' n)` satisfies `IsToddSeq`. -/
 theorem algebraMap_bernoulli'_isToddSeq (A : Type*) [CommRing A] [Algebra ℚ A] :
@@ -361,7 +367,9 @@ private lemma rescale_two_evalNeg_exp_sq :
       ((-2 : ℚ) + (-2 : ℚ)) ^ n := by
     have h4 : (-2 : ℚ) + (-2 : ℚ) = -(4 : ℚ) := by norm_num
     rw [h4, neg_eq_neg_one_mul (4 : ℚ), mul_pow]
-    field_simp
+    calc (n ! : ℚ) * ((4 : ℚ) ^ n * ((-1 : ℚ) ^ n * (1 / (n ! : ℚ))))
+        = (-1 : ℚ) ^ n * (4 : ℚ) ^ n * ((n ! : ℚ) * (1 / (n ! : ℚ))) := by ring
+      _ = (-1 : ℚ) ^ n * (4 : ℚ) ^ n := by rw [mul_one_div_cancel hn_ne, mul_one]
   rw [hrhs, add_pow]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hle : i ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
@@ -376,7 +384,15 @@ private lemma rescale_two_evalNeg_exp_sq :
   have hneg_ni : (2 : ℚ) ^ (n - i) * (-1 : ℚ) ^ (n - i) = (-2 : ℚ) ^ (n - i) := by
     rw [← mul_pow]; norm_num
   rw [hchoose, ← hneg_i, ← hneg_ni]
-  field_simp
+  calc ((n.choose i : ℚ) * (i ! : ℚ) * ((n - i)! : ℚ)) *
+        ((2 : ℚ) ^ i * ((-1 : ℚ) ^ i * (1 / (i ! : ℚ))) *
+          ((2 : ℚ) ^ (n - i) * ((-1 : ℚ) ^ (n - i) * (1 / ((n - i)! : ℚ)))))
+      = ((2 : ℚ) ^ i * (-1 : ℚ) ^ i) * ((2 : ℚ) ^ (n - i) * (-1 : ℚ) ^ (n - i)) *
+          (n.choose i : ℚ) * ((i ! : ℚ) * (1 / (i ! : ℚ))) *
+          (((n - i)! : ℚ) * (1 / ((n - i)! : ℚ))) := by ring
+    _ = ((2 : ℚ) ^ i * (-1 : ℚ) ^ i) * ((2 : ℚ) ^ (n - i) * (-1 : ℚ) ^ (n - i)) *
+          (n.choose i : ℚ) := by
+          rw [mul_one_div_cancel hf1, mul_one_div_cancel hf2, mul_one, mul_one]
 
 /-- **Generating-function identity `(Todd(4t) - Todd(2t)) · (1 + e^{-2t}) = 2t` in `PowerSeries ℚ`:** -/
 theorem dyadicToddDiff_mul_one_add_exp_neg_two :

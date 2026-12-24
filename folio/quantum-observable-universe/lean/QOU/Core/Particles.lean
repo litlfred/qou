@@ -90,12 +90,36 @@ noncomputable def qConnection {M : Type*} (sp : ArchimedeanAetherField M)
   (sp.field p)⁻¹ * connA p +
     (1 - (sp.field p)⁻¹) * (iotaXiA p * theta p)
 
-/-- **q-Deformed Reeb vector field**.
+section QReeb
+
+open GroundRing
+
+noncomputable section
+
+/-- **q-Deformed Reeb vector field**: defined by its action on smooth functions
+    `ξ_q(f) = q⁻¹ ξ(f) + (1 − q⁻¹) [ξ, X_f]_q`.
+    Here `xi_f p = ξ(f)(p)` and `bracket_q_xi_Xf p = [ξ, X_f]_q(p)` are the
+    pointwise values over the ground ring `R_q = ℤ[q, q⁻¹]`, and `q_inv` is the local
+    value of `q⁻¹`. Ring-first (AGENTS.md §7c): the real form is the image under a ring
+    map, `qReebVectorField_map`, not a second definition (owner card 2026-12-22).
     LaTeX: `\label{def:q-reeb-vector-field}` -/
-noncomputable def qReebVectorField {M : Type*} (sp : ArchimedeanAetherField M)
-    (xi_f : M → ℝ) (bracket_q_xi_Xf : M → ℝ) (p : M) : ℝ :=
-  (sp.field p)⁻¹ * xi_f p +
-    (1 - (sp.field p)⁻¹) * bracket_q_xi_Xf p
+def qReebVectorField {M : Type*}
+    (q_inv : M → R_q) (xi_f : M → R_q) (bracket_q_xi_Xf : M → R_q) (p : M) : R_q :=
+  (q_inv p) * xi_f p +
+    (1 - q_inv p) * bracket_q_xi_Xf p
+
+end
+
+/-- **The q-deformed Reeb field under a specialisation.** For any ring map `ι : R_q → S`, such
+    as the archimedean evaluation `q ↦ q₀` into `ℝ`, the image of `ξ_q(f)` is the same
+    formula in `S`: `ι(q⁻¹) ι(ξ(f)) + (1 − ι(q⁻¹)) ι([ξ, X_f]_q)`. -/
+theorem qReebVectorField_map {M S : Type*} [CommRing S] (ι : R_q →+* S)
+    (q_inv xi_f bracket_q_xi_Xf : M → R_q) (p : M) :
+    ι (qReebVectorField q_inv xi_f bracket_q_xi_Xf p) =
+      ι (q_inv p) * ι (xi_f p) + (1 - ι (q_inv p)) * ι (bracket_q_xi_Xf p) := by
+  simp only [qReebVectorField, map_add, map_mul, map_sub, map_one]
+
+end QReeb
 
 /-- **q-Deformed Reeb flow**.
     LaTeX: `\label{def:q-reeb-flow}` -/

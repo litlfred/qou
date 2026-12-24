@@ -36,13 +36,18 @@ with no edit here.
 | When | Command | Effect |
 |---|---|---|
 | Every `git commit` that stages `.lean` or a baseline | run by `scripts/pretooluse-bash-dispatch.sh` as `--base HEAD --warn --quiet` | warning in the session, never blocks (~40 s) |
-| Before sending a PR to the merge thread | `python3 scripts/strangler-ratchet-diff.py` (merge base with origin/main) | fix every line it prints |
+| Before sending a PR to the merge thread | `LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 15 python3 scripts/strangler-ratchet-diff.py` (merge base with `origin/main`) | fix every line it prints |
 | Merging agent, per PR | same, on the PR head | **blocks the merge** on exit 1 (see Gate status) |
-| Post-merge sweep on main | `python3 scripts/lean-qa.py --fast` | red row → bean + follow-up PR, or a sibling if a strangler reopened |
+| Post-merge sweep on main | `nice -n 15 python3 scripts/lean-qa.py --fast` | red row → bean + follow-up PR, or a sibling if a strangler reopened |
 
 Exit codes: 0 clean, 1 crossing found, 3 merge base unavailable (UNKNOWN, never
-PASS). In a shallow clone it deepens the fetch to find the merge base; it never
+PASS). In a shallow clone it deepens the fetch (`--no-tags`) to find the merge base; it never
 compares against an origin/main that is ahead of HEAD.
+
+### Scratch & refspec hygiene (`2026-12-16` — STRICT)
+
+- **Automatic & manual `$TMPDIR` base-archive pruning:** Each extracted merge-base tree (`strangler-ratchet-base-v4-<sha>`) occupies `~587 MB`. `scripts/strangler-ratchet-diff.py` automatically garbage-collects stale `strangler-ratchet-base-*` directories untouched for `> 30` minutes before extracting a new base archive. During rapid swarm waves, coordinators/stewards may also sweep stale caches older than 20 minutes via `find "${TMPDIR:-/tmp}" /tmp -maxdepth 1 -name 'strangler-ratchet-base-*' -mmin +20 -exec rm -rf {} + 2>/dev/null || true` — **never** run an age-unbounded `rm -rf $TMPDIR/strangler-ratchet-base-*` while sibling workers are active, or an in-flight sibling ratchet run will lose its `.findings-*.json` memos mid-check. To isolate a single worker's run completely, set `TMPDIR=/tmp/w<slot>-ratchet-tmp` with an `EXIT` trap removing `/tmp/w<slot>-ratchet-tmp`.
+- **Refspec-scoped `--no-tags` fetches & `zsh` `${branch}` quoting:** Before running `strangler-ratchet-diff.py --base "$(git merge-base HEAD origin/main)"`, fetch strictly with `nice -n 15 git fetch -q --no-tags origin "+refs/heads/${branch}:refs/remotes/origin/${branch}"` (or `'+refs/heads/main:refs/remotes/origin/main'`). **Never** run bare `git fetch origin` (which pulls multi-GB `lake-cache/*` objects and tags), and **always** brace `${branch}` in `zsh` (`"$branch:refs/..."` triggers `zsh`'s `:r` rootname history modifier and corrupts `:refs` into `efs`).
 
 ## Fixing a finding
 

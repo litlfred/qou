@@ -8,7 +8,6 @@ export default remark({
     "prop:braid-stiffness-damping",
     "prop:colour-ladder-massive-kenyon-chain",
     "rem:tl-is-the-xxz-chain",
-    "rem:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark",
   ],
   cites: ["koekoek-lesky-swarttouw2010", "koelink-swarttouw-1994", "koelink1994"],
   tags: ["spring", "stiffness", "damping", "resonance", "dissipation", "q-hermite", "q-jacobi", "q-bessel", "classical-formula"],

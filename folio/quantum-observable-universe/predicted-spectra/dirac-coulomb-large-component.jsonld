@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-dirac-coulomb-large-component",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dirac-coulomb-large-component",
+  "kind": "proposition",
+  "title": "The large-component equation of the Dirac operator with a mass and a potential",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dirac-square-spin-factor"
+  ],
+  "cites": [
+    "references/dirac1928",
+    "references/foldy-wouthuysen1950"
+  ],
+  "tags": [
+    "dirac",
+    "fine-structure",
+    "relativistic-correction",
+    "classical-recovery"
+  ],
+  "leanRef": "qou:QOU.Observations.DiracCoulombReduction.large_component_statement",
+  "text": "dirac-coulomb-large-component.md",
+  "provenance": "authored"
+}

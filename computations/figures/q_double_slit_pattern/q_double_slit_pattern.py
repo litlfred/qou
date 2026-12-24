@@ -61,7 +61,8 @@ def main():
                     print(f"q={mine['q']}: {k}: {mine[k]} vs {theirs[k]}"); bad += 1
         print("page agrees with the exact mirror" if not bad else f"{bad} differences")
         sys.exit(1 if bad else 0)
-    witness = {"$schema": "qou-figure-witness/v1", "figure": "fig:q-double-slit-pattern",
+    witness = {"$schema": "qou-figure-witness/v1", "q0Anchor": "independent",
+         "q0AnchorReason": "illustrative q values only; q0 is not read", "figure": "fig:q-double-slit-pattern",
                "generator": "computations/figures/q_double_slit_pattern/q_double_slit_pattern.py",
                "model": "rem:double-slit-massive-pattern with Delta phi_xi = beta_xi = 0",
                "illustrative": "q = 1, 6/5, 3/2 and d/a = 3 are illustrative; no measured value enters",

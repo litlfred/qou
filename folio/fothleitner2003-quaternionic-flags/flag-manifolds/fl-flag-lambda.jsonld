@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/fl-flag-lambda",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "fl-flag-lambda",
+  "kind": "prose",
+  "title": "The 4-vector $\\Lambda$ on $\\mathrm{Sp}(n)$ (§5)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-hp1-kappa",
+    "papers/fothleitner2003-quaternionic-flags/blocks/sp-in-sl"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/lu1999"
+  ],
+  "text": "fl-flag-lambda.md",
+  "provenance": "authored"
+}

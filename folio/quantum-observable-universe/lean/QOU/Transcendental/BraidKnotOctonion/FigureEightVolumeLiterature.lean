@@ -20,21 +20,17 @@
 
   Archimedean (ℝ): inherits Real.log / Real.cos from FigureEightVolume (§7c).
 
+  Archimedean step: T2 kashaev_saddle_volume
+
   -- Ref: [andersen-hansen2006] https://doi.org/10.1142/S0218216506004555
   -- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
 -/
 
-import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeLiterature.LogKashaevNonneg
 
 namespace QOU.Knot.FigureEightVolume
 
 open Real
-
-/-- `log ⟨4₁⟩_N ≥ 0` for `N ≥ 1` — sorry-free glue from the `kashaev_ge_one`
-    floor: the sequence whose limit the volume conjecture asserts is
-    non-negative termwise. -/
-theorem log_kashaev_nonneg (N : ℕ) (hN : 1 ≤ N) : 0 ≤ Real.log (kashaev N) :=
-  Real.log_nonneg (kashaev_ge_one N hN)
 
 /-- **The figure-eight volume conjecture, machine-proved** (Kashaev–Murakami–
     Murakami statement for `4₁`; proved in the literature by Andersen–Hansen /

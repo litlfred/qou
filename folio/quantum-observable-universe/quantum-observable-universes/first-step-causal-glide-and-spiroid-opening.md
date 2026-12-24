@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, and let $q, q^{-1} \in R$ satisfy $q \cdot q^{-1} = 1$, with deformation coordinate $s := \hbar_q = 1 - q^{-1}$ given by the [quantum Planck constant](#def:quantum-planck-constant) of the [aether parameter](#def:aether-parameter). On the two-dimensional $(2, 1)$ irreducible summand of the three-strand Hecke algebra (projecting out the one-dimensional $[3]$ and $[1^3]$ summands), let*
+*Over any [aether algebra](#def:aether-parameter) $R$ (with $q, q^{-1} \in R$ satisfying $q \cdot q^{-1} = 1$), let $s := \hbar_q = 1 - q^{-1}$ be the deformation coordinate given by the [quantum Planck constant](#def:quantum-planck-constant) of the [aether parameter](#def:aether-parameter). On the two-dimensional $(2, 1)$ irreducible summand of the three-strand Hecke algebra (projecting out the one-dimensional $[3]$ and $[1^3]$ summands), let*
 
 $$
   B_1(q) := \begin{pmatrix} -q & 1 \\ 0 & 1 \end{pmatrix}, \qquad
@@ -8,7 +8,7 @@ $$
 
 *denote the reduced Burau generators at quadratic skein parameter $q$ satisfying $(B_i(q) + q I_2)(B_i(q) - I_2) = 0$ (matching asymmetric Hecke $(T_i - q)(T_i + 1) = 0$, or $q = q_{1/2}^2$ under symmetric Hecke $(T_i - q_{1/2})(T_i + q_{1/2}^{-1}) = 0$) and the chiral transfer step of $\sigma_1 \sigma_2^{-1}$. Then:*
 
-1. **Multiplicative formal-group glide.** *Under the [aether-parameter formal group law](#prop:aether-parameter-formal-group) $F(s, \varepsilon) := s + \varepsilon - s\varepsilon$, the multiplicative complement satisfies $1 - F(s, \varepsilon) = (1 - s)(1 - \varepsilon)$ and the step increment satisfies $F(s, \varepsilon) - s = \varepsilon(1 - s)$, with $F(0, 0) = 0$ and $F(0, \varepsilon) = \varepsilon$. At the first step $s_1 = F(0, \varepsilon) = \varepsilon$, any $q_1 \in R$ with $(1 - \varepsilon) q_1 = 1$ satisfies $q_1 - 1 = q_1 \varepsilon$ (so $q_1 \neq 1$ over any integral domain whenever $\varepsilon \neq 0$), and the $n$-step iterate $s_n$ starting from $s_0 = 0$ along increments $\varepsilon_0, \dots, \varepsilon_{n-1} \in R$ satisfies*
+1. **Multiplicative formal-group glide.** *Under the [aether-parameter formal group law](#prop:aether-parameter-formal-group) $F(s, \varepsilon) := s + \varepsilon - s\varepsilon$, the multiplicative complement satisfies $1 - F(s, \varepsilon) = (1 - s)(1 - \varepsilon)$ and the step increment satisfies $F(s, \varepsilon) - s = \varepsilon(1 - s)$, with $F(0, 0) = 0$ and $F(0, \varepsilon) = \varepsilon$. At the first step $s_1 = F(0, \varepsilon) = \varepsilon$, any $q_1 \in R$ with $(1 - \varepsilon) q_1 = 1$ satisfies $q_1 - 1 = q_1 \varepsilon$ (so $q_1 \neq 1$ whenever $\varepsilon \neq 0$), and the $n$-step iterate $s_n$ starting from $s_0 = 0$ along increments $\varepsilon_0, \dots, \varepsilon_{n-1} \in R$ satisfies*
    $$
      1 - s_n \;=\; \prod_{k=0}^{n-1} (1 - \varepsilon_k).
    $$
@@ -17,7 +17,7 @@ $$
    $$
      V(q, q^{-1})^3 - I_2 \;=\; Q_{\mathrm{bulk}}(q, q^{-1})\Bigl(\bigl(Q_{\mathrm{bulk}}(q, q^{-1}) - 2\bigr)\,V(q, q^{-1}) - I_2\Bigr)
    $$
-   *and lower-left entry identity $\bigl(V(q, q^{-1})^3 - I_2\bigr)_{1, 0} = (1 - q^{-1})^2(q^2 + 1)$. Over any integral domain $R$ with $q^2 + 1 \neq 0$, the period-$3$ cycle condition satisfies $V(q, q^{-1})^3 = I_2 \iff 1 - q^{-1} = 0 \iff q = 1$.*
+   *and lower-left entry identity $\bigl(V(q, q^{-1})^3 - I_2\bigr)_{1, 0} = (1 - q^{-1})^2(q^2 + 1)$. If $q^2 + 1$ is not a zero divisor in $R$, the period-$3$ cycle condition satisfies $V(q, q^{-1})^3 = I_2 \iff (1 - q^{-1})^2 = 0 \iff (q - 1)^2 = 0$. In a reduced ring, for example an integral domain, this says $q = 1$.*
 
 3. **Division-free causal cone opening.** *The homogeneous quadratic causal cone form $\mathcal{C}_q(\omega, u) := \omega^2 - (q - 1)^2 u^2 \in R$ factors via the forward [$q$-step](#def:q-step) $q - 1 = q(1 - q^{-1})$ as*
    $$
@@ -31,4 +31,4 @@ $$
    $$
    *and $V(q, q^{-1})^3 \neq I_2$, placing $V(q, q^{-1})$ strictly inside the unlocked elliptic $q$-spiroid bounded-rotation regime.*
 
-While clause (4) establishes algebraically that any sub-horizon step from $q = 1$ enters the open elliptic $q$-spiroid window $2 < q + q^{-1} < 3$, the specific numerical location $q_0$ inside $(1, \varphi^2)$ at the empirical comparison boundary is determined by the CAL-2 calibration anchor rather than by the formal-group identity alone.
+While clause (4) establishes algebraically that any sub-horizon step from $q = 1$ enters the open elliptic $q$-spiroid window $2 < q + q^{-1} < 3$, the specific numerical location $q_0$ inside $(1, \varphi^2)$ at the empirical comparison boundary is determined by the $\mathrm{Cal}_q$ calibration anchor rather than by the formal-group identity alone.

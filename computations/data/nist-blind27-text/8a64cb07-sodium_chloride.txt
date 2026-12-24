@@ -1,0 +1,280 @@
+12/12/26, 3:00 PM                                                        sodium chloride
+
+        An official website of the United States government Here's how you know
+
+
+
+
+                                                                        NIST Chemistry WebBook, SRD 69
+
+
+
+     sodium chloride
+               Formula: ClNa
+               Molecular weight: 58.443
+               IUPAC Standard InChI: InChI=1S/ClH.Na/h1H;/q;+1/p-1
+
+               IUPAC Standard InChIKey: FAPWRFPIFSIZLT-UHFFFAOYSA-M
+               CAS Registry Number: 7647-14-5
+               Chemical structure:
+
+               This structure is also available as a 2d Mol file or as a computed 3d SD file
+               View 3d structure (requires JavaScript / HTML 5)
+               Other names: Salt
+               Permanent link for this species. Use this link for bookmarking this species for future reference.
+               Information on this page:
+                    Constants of diatomic molecules
+                    References
+                    Notes
+               Other data available:
+                    Gas phase thermochemistry data
+                     Condensed phase thermochemistry data
+                     Phase change data
+                     Reaction thermochemistry data
+                     Gas phase ion energetics data
+                     Ion clustering data
+                     IR Spectrum
+                     THz IR spectrum
+               Data at other public NIST sites:
+                   Microwave spectra (on physics lab web site)
+                   Gas Phase Kinetics Database
+                   X-ray Photoelectron Spectroscopy Database, version 5.0
+               Options:
+                   Switch to calorie-based units
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647145&Mask=1000&Units=SI                                              1/6
+12/12/26, 3:00 PM                                                       sodium chloride
+
+
+     Data at NIST subscription sites:
+                  NIST / TRC Web Thermo Tables, professional edition (thermophysical and thermochemical data)
+
+     NIST subscription sites provide data under the NIST Standard Reference Data Program, but require an
+     annual fee to access. The purpose of the fee is to recover costs associated with the development of data
+     collections included in such sites. Your institution may already be a subscriber. Follow the links above to
+     find out more about the data in these sites and their terms of usage.
+
+
+
+     Constants of diatomic molecules
+           Go To: Top, References, Notes
+
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+           Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+
+
+     Data collected through March, 1977
+
+                         Symbols used in the table of constants
+         Symbol                                  Meaning
+         State       electronic state and / or symmetry symbol
+         Te          minimum electronic energy (cm-1)
+         ωe          vibrational constant – first term (cm-1)
+         ω ex e      vibrational constant – second term (cm-1)
+         ω ey e      vibrational constant – third term (cm-1)
+         Be          rotational constant in equilibrium position (cm-1)
+         αe          rotational constant – first term (cm-1)
+         γe          rotation-vibration interaction constant (cm-1)
+         De          centrifugal distortion constant (cm-1)
+         βe          rotational constant – first term, centrifugal force (cm-1)
+         re          internuclear distance (Å)
+         Trans.      observed transition(s) corresponding to electronic state
+         ν00         position of 0-0 band (units noted in table)
+
+                                                 Diatomic constants for 23Na35Cl
+      State Te ωe          ωe x e ωe y e         Be              αe       γe          De     βe        re       Trans. ν00
+      Continuous absorption above ~34000 cm-1 with maxima at (38500) and 42000 1 cm-1. 2
+      A3                                                                                                       A↔X
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647145&Mask=1000&Units=SI                                                        2/6
+12/12/26, 3:00 PM                                                       sodium chloride
+
+               ↳Levi, 1934
+                    366 4                                               5.14E- 3.1202E-7 -8.3E- 2.360795
+               0          (2.05)           0.21806309 0.00162482
+                    (Z)                                                 6      5         10     6
+               ↳Rice and Klemperer, 1957
+               Rotation sp.
+               ↳Stitch, Honig, et al., 1952; Honig, Mandel, et al., 1954; Clouser and Gordy, 1964
+      X 1 Σ+
+               Mol. beam electric 7
+               ↳Hebert, Lovas, et al., 1968; Cederberg and Miller, 1969; de Leeuw, van Wachem, et al., 1970
+               and magnetic reson.
+               ↳Nierenberg and Ramsey, 1947; Zeiger and Bolef, 1952; Logan, Cote, et al., 1952; Cote and Kusch,
+               1953; Ochs, Cote, et al., 1953
+
+
+     Notes
+      1 Also observed in the electron energy loss spectrum Geiger and Pfeiffer, 1968 which has additional
+        peaks at 7.1, 9.6, (20.5), 31.5 eV.
+      2 UV absorption cross sections Davidovits and Brodhead, 1967.
+      3 Diffuse bands are seen Levi, 1934 in absorption from 33000 to 27000 cm-1; the emission from 33000 to
+        18000 cm-1 appears to be continuous.
+      4 From the IR spectrum Rice and Klemperer, 1957. The Dunham relations applied to the microwave
+        results of Clouser and Gordy, 1964 give ωe = 364.60 Clouser and Gordy, 1964, ωexe = 1.76 Clouser and
+        Gordy, 1964. In argon matrix ΔG(1/2) = 335 Ismail, Hauge, et al., 1975.
+      5 He = -3.40E-14.
+      6 Rot.-vibr. sp. 10
+      7 μel[D] = 8.97141 + 0.05940(v+1/2) + 0.00025(v+1/2)2, v≤3 Hebert, Lovas, et al., 1968, de Leeuw, van
+        Wachem, et al., 1970. For electric quadrupole coupling constants and their dependence on v see
+        Cederberg and Miller, 1969, de Leeuw, van Wachem, et al., 1970; earlier results by the magnetic
+        resonance method.
+      8 Thermochemical value [ Brewer and Brackett, 1961,21, flame photometry Gurvich and Veits, 1957,
+        Gurvich and Veits, 1958, Bulewicz, Phillips, et al., 1961].
+      9 Adiabatic potential from the onset of a broad photoelectron peak with maximum at 9.34 eV Potts,
+        Williams, et al., 1974; not corrected for thermal population of ground state levels.
+      1
+          For IR spectrum of matrix isolated sodium chloride see Ismail, Hauge, et al., 1975.
+      0
+      1 From D00(NaCl)+I.P.(Na)-I.P.(NaCl); Potts, Williams, et al., 1974 suggest 0.33 eV using a corrected value
+      1 for I.P.(NaCl).
+      1 From band maxima in the photoelectron spectrum Goodman, Allen, et al., 1974, Potts, Williams, et al.,
+      2 1974.
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647145&Mask=1000&Units=SI                                               3/6
+12/12/26, 3:00 PM                                                       sodium chloride
+
+      1
+        From D00(NaCl) and the electron affinities of NaCl and Cl.
+      3
+      1
+        Estimated electron affinity Jordan, 1976.
+      4
+
+
+
+     References
+           Go To: Top, Constants of diatomic molecules, Notes
+
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+     Levi, 1934
+     Levi, Dissertation, Berlin, 1934, 0. [all data]
+
+     Rice and Klemperer, 1957
+     Rice, S.A.; Klemperer, W., Spectra of the alkali halides. II. The infrared spectra of the sodium and potassium
+     halides, RbCl, and CsCl, J. Chem. Phys., 1957, 27, 573. [all data]
+
+     Stitch, Honig, et al., 1952
+     Stitch, M.L.; Honig, A.; Townes, C.H., Microwave spectroscopy at high temperature-spectra of CsCl and
+     NaCl, Phys. Rev., 1952, 86, 813. [all data]
+
+     Honig, Mandel, et al., 1954
+     Honig, A.; Mandel, M.; Stitch, M.L.; Townes, C.H., Microwave spectra of the alkali halides, Phys. Rev.,
+     1954, 96, 629. [all data]
+
+     Clouser and Gordy, 1964
+     Clouser, P.L.; Gordy, W., Millimeter-wave molecular-beam spectroscopy: alkali chlorides, Phys. Rev., 1964,
+     134, 863. [all data]
+
+     Hebert, Lovas, et al., 1968
+     Hebert, A.J.; Lovas, F.J.; Melendres, C.A.; Hollowell, C.D.; Story, T.L., Jr.; Street, K., Jr., Dipole moments of
+     some alkali halide molecules by the molecular beam electric resonance method, J. Chem. Phys., 1968, 48,
+     2824. [all data]
+
+     Cederberg and Miller, 1969
+     Cederberg, J.W.; Miller, C.E., Hyperfine spectrum of NaCl by molecular-beam electric resonance, J. Chem.
+     Phys., 1969, 50, 3547. [all data]
+
+     de Leeuw, van Wachem, et al., 1970
+     de Leeuw, F.H.; van Wachem, R.; Dymanus, A., Radio-frequency spectra of NaCl by the molecular-beam
+     electric resonance method, J. Chem. Phys., 1970, 53, 981. [all data]
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647145&Mask=1000&Units=SI                                                    4/6
+12/12/26, 3:00 PM                                                       sodium chloride
+
+     Nierenberg and Ramsey, 1947
+     Nierenberg, W.A.; Ramsey, N.F., The radiofrequency spectra of the sodium halides, Phys. Rev., 1947, 72,
+     1075. [all data]
+
+     Zeiger and Bolef, 1952
+     Zeiger, H.J.; Bolef, D.I., Molecular beam magnetic resonance spectra of TlCl35 and TlCl37 at zero field, Phys.
+     Rev., 1952, 85, 788. [all data]
+
+     Logan, Cote, et al., 1952
+     Logan, R.A.; Cote, R.E.; Kusch, P., The sign of the quadrupole interaction energy in diatomic molecules,
+     Phys. Rev., 1952, 86, 280. [all data]
+
+     Cote and Kusch, 1953
+     Cote, R.E.; Kusch, P., Low frequency resonances in the spectra of diatomic molecules, Phys. Rev., 1953, 90,
+     103. [all data]
+
+     Ochs, Cote, et al., 1953
+     Ochs, S.A.; Cote, R.E.; Kusch, P., On the radiofrequency spectrum of the components of a sodium chloride
+     beam. The dimerization of the alkali halides, J. Chem. Phys., 1953, 21, 459. [all data]
+
+     Geiger and Pfeiffer, 1968
+     Geiger, J.; Pfeiffer, H.-C., Untersuchung der Anregung innerer Elektronen von Alkalihalogenidmolekulen im
+     Energieverlustspektrum von 25 keV-Elektronen, Z. Phys., 1968, 208, 105. [all data]
+
+     Davidovits and Brodhead, 1967
+     Davidovits, P.; Brodhead, D.C., Ultraviolet absorption cross sections for the alkali halide vapors, J. Chem.
+     Phys., 1967, 46, 2968. [all data]
+
+     Ismail, Hauge, et al., 1975
+     Ismail, Z.K.; Hauge, R.H.; Margrave, J.L., Infrared studies of matrix isolated sodium and potassium chloride
+     and cyanide dimers, J. Mol. Spectrosc., 1975, 54, 402. [all data]
+
+     Brewer and Brackett, 1961
+     Brewer, L.; Brackett, E., The dissociation energies of gaseous alkali halides, Chem. Rev., 1961, 61, 425. [all
+     data]
+
+     Gurvich and Veits, 1957
+     Gurvich, L.V.; Veits, I.V., Spectroscopic investigation of the equilibrium of the reaction NaCl = Na + Cl in a
+     hydrogen-chlorine flame and the energy of dissociation of NaCl, Dokl. Phys. Chem. Engl. Transl., 1957,
+     116, 639-640. [all data]
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647145&Mask=1000&Units=SI                                                 5/6
+12/12/26, 3:00 PM                                                       sodium chloride
+
+     Gurvich and Veits, 1958
+     Gurvich, L.V.; Veits, I.V., Determination of molecular dissociation energies from flame reaction equilibrium
+     studies, Bull. Acad. Sci. USSR, Phys. Ser. Engl. Transl., 1958, 22, 670-673. [all data]
+
+     Bulewicz, Phillips, et al., 1961
+     Bulewicz, E.M.; Phillips, L.F.; Sugden, T.M., Determination of dissociation constants and heats of formation
+     of simple molecules by flame photometry. Part 8. Stabilities of the gaseous diatomic halides of certain
+     metals, Trans. Faraday Soc., 1961, 57, 921. [all data]
+
+     Potts, Williams, et al., 1974
+     Potts, A.W.; Williams, T.A.; Price, W.C., Photoelectron spectra and electronic structure of diatomic alkali
+     halides, Proc. Roy. Soc. London A, 1974, 341, 147. [all data]
+
+     Goodman, Allen, et al., 1974
+     Goodman, T.D.; Allen, J.D., Jr.; Cusachs, L.C.; Schweitzer, G.K., The photoelectron spectra of gaseous
+     alkali halides, J. Electron Spectrosc. Relat. Phenom., 1974, 3, 289. [all data]
+
+     Jordan, 1976
+     Jordan, K.D., Correlation between molecular electron affinities and dipole moments, J. Chem. Phys.,
+     1976, 65, 1214. [all data]
+
+
+
+     Notes
+           Go To: Top, Constants of diatomic molecules, References
+
+               Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+               The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high
+               quality copy of the Database and to verify that the data contained therein have been selected on
+               the basis of sound scientific judgment. However, NIST makes no warranties to that effect, and
+               NIST shall not be liable for any damage that may result from errors or omissions in the Database.
+               Customer support for NIST Standard Reference Data products.
+
+
+     © 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+
+     Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+
+
+        Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) |
+            Vulnerability Disclosure | No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity |
+                  Information Quality Standards | Commerce.gov | Science.gov | USA.gov | Vote.gov
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647145&Mask=1000&Units=SI                                               6/6
+

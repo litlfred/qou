@@ -1,4 +1,4 @@
-# **QOU MotivicGaloisCharacter instance** via Habiro evaluation
+**QOU MotivicGaloisCharacter instance via Habiro evaluation**
 
 The QOU brane-tower aether carries a concrete instance of [Motivic Galois character $\chi^{\mathrm{mot}}_A$ of the Frobenius--Hopf aether](#def:motivic-galois-character) constructed by the Habiro evaluation map:
 

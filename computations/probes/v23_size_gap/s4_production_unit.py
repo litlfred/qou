@@ -18,9 +18,10 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     TetrahedralSimplicialEvaluator, compute_k2_slot1_invariants)
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(50)
 q = sp.Symbol("q")
 forms = json.loads((HERE / "s1-channel-ratios.result.json").read_text())
 r0, r1 = sp.sympify(forms["0"]), sp.sympify(forms["1"])

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/fl-dressing-remarks",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "fl-dressing-remarks",
+  "kind": "prose",
+  "title": "Another proof, and the orbit picture (§7)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-dressing-orbits",
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/luweinstein1990",
+    "references/semenov-tian-shansky1985"
+  ],
+  "text": "fl-dressing-remarks.md",
+  "provenance": "authored"
+}

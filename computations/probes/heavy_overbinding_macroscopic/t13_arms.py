@@ -4,14 +4,16 @@ Runs the production source with the shell term replaced as the addendum fixes (r
 dumps arm_4's per-nuclide binding to t13-<arm>-raw.json. The producer's witness is never written.
 """
 import json, sys
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 from pathlib import Path
 import mpmath as mp
 HERE = Path(__file__).resolve().parent
 NUC = HERE.parents[1] / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
-STAR = arm.endswith("s")  # T16b: shell term at the well's beta* (Addendum 13)
-BSTAR = {tuple(map(int, k.split(","))): v for k, v in json.loads((HERE / "t16-beta-star.json").read_text())["beta_star"].items()} if STAR else {}
+STAR = arm[-1] in "sm"  # s: T16b well beta* (Addendum 13); m: T18 beta_min with arm_4 stiffness (deformation_stiffness/)
+_SF = {"s": HERE / "t16-beta-star.json", "m": HERE.parent / "deformation_stiffness" / "t18-beta-min.json"}
+BSTAR = {tuple(map(int, k.split(","))): v for k, v in json.loads(_SF[arm[-1]].read_text())["beta_star"].items()} if STAR else {}
 base = arm[:-1] if STAR else arm
 T = {}
 for c in range(4):
@@ -109,5 +111,5 @@ out = {"arm": arm, "stats": STATS, "binding_2548_median_pct": a4["binding_2548_m
        "qalpha_1051_median_pct": a4["qalpha_1051_median_pct"][:12],
        "qbeta_1009_canonical_median_pct": a4["qbeta_1009_canonical_median_pct"][:12],
        "bmap": {f"{z},{n}": float(b) for (z, n), b in H["bmap"].items()}}
-(HERE / f"t13-{arm}-raw.json").write_text(json.dumps(out))
+(HERE / f"t13-{arm}-raw.json").write_text(json.dumps(out, default=_mpf_strict_json_default))
 print({k: v for k, v in out.items() if k != "bmap"})

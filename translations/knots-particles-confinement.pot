@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.366Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -41,6 +41,16 @@ msgstr ""
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
+msgid "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence"
+msgstr ""
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder"
+msgstr ""
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
 msgid "Borromean Baryons and Reidemeister Invariance"
 msgstr ""
 
@@ -56,17 +66,27 @@ msgstr ""
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Electroweak and Higgs sector as an even-twist torus-link triplet"
+msgid "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content"
 msgstr ""
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Confined particles and shells"
+msgid "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents"
 msgstr ""
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Atom and isotope knots"
+msgid "Confined Particles, Collision Gaps, and Dirichlet Separation"
+msgstr ""
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals"
+msgstr ""
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Atom and isotope words"
 msgstr ""
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
@@ -77,4 +97,14 @@ msgstr ""
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Categorical neutron and meson"
+msgstr ""
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Задачи: Hecke elements and normal form of the proton and neutron"
+msgstr ""
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Notes et remarques: quarks, hadrons and binding knots"
 msgstr ""

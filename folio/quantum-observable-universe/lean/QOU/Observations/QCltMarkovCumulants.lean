@@ -35,7 +35,7 @@ Cross-check (not used in any proof): at `δ = q + q⁻¹ = 5/2`, `ε = δ⁻¹`,
 `U_q(sl₂)` spin chain at `q = 2` (`σ_i` in place of `e_i`, which flips the sign of the odd
 cumulants) gives `κ₃ = −(357/250)·k`, `κ₄ = −(1659/2500)·k + 42/25`.
 
-The field `K` is arbitrary. No empirical input.
+The commutative ring `K` is arbitrary. No empirical input.
 -/
 
 namespace QOU.Observations.QCltMarkovCumulants
@@ -43,7 +43,7 @@ namespace QOU.Observations.QCltMarkovCumulants
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.Observations.QCltMarkovSecondMoment
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- `X_i² = (δ − 2ε) X_i + (δε − ε²)`. -/
 theorem X_sq {n : ℕ} (i : Fin n) :

@@ -41,6 +41,24 @@
         "reviewed_at": "2026-12-07T23:35:45.695Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "notes": "Exposition: ok. Self-conjugacy: conjLayer_eq (l.46) complement of a 1-subset is a (k-1)-subset; selfConj_iff (l.60) SelfConj k ↔ k = 2 for k = 1..5 by decide. (C) = ColourOK (2 ≤ k ∧ ¬SelfConj k, equivalent to the narrative's k ≥ 2, k ≠ 2 via selfConj_iff), (W) = WeakOK (2 ≤ m). colour_weak_split (l.73) forces (3,2); three_two_ok (l.82) and split_alternatives (l.88) cover the 'satisfies both' and 'every other split fails' sentences. The final step is trivial arithmetic, but the narrative states (C), (W) explicitly as inputs (.md:3-4, Scope), so it is not overclaiming."
+      },
+      {
+        "field_hash": {
+          "md": "b5a8b302449b",
+          "ts": "40bfde7cc490",
+          "lean": "90ad92ff9f3c",
+          "lean_statement": "3e9c0a17cc25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:35:39.522Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

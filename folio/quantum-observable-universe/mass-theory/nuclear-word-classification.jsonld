@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-nuclear-word-classification",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:nuclear-word-classification",
+  "kind": "conjecture",
+  "title": "Nuclear word classification: braid closure type determines binding scale",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-mass-element"
+  ],
+  "tags": [
+    "knot-classification",
+    "hyperbolic",
+    "figure-eight",
+    "borromean",
+    "binding-scale"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.nuclear_word_classification",
+  "text": "nuclear-word-classification.md",
+  "leanSource": "nuclear-word-classification.lean",
+  "provenance": "authored"
+}

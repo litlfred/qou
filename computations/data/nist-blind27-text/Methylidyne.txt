@@ -1,0 +1,462 @@
+12/12/26, 3:00 PM                                                           Methylidyne
+
+        An official website of the United States government Here's how you know
+
+
+
+
+                                                                        NIST Chemistry WebBook, SRD 69
+
+
+
+     Methylidyne
+              Formula: CH
+              Molecular weight: 13.0186
+              IUPAC Standard InChI: InChI=1S/CH/h1H
+
+              IUPAC Standard InChIKey: VRLIPUYDFBXWCH-UHFFFAOYSA-N
+              CAS Registry Number: 3315-37-5
+              Chemical structure:
+
+              This structure is also available as a 2d Mol file or as a computed 3d SD file
+              View 3d structure (requires JavaScript / HTML 5)
+              Isotopologues:
+                   CD
+              Permanent link for this species. Use this link for bookmarking this species for future reference.
+              Information on this page:
+                  Constants of diatomic molecules
+                  References
+                  Notes
+              Other data available:
+                  Gas phase thermochemistry data
+                  Reaction thermochemistry data
+                  Gas phase ion energetics data
+              Data at other public NIST sites:
+                  Microwave spectra (on physics lab web site)
+                  Electron-Impact Ionization Cross Sections (on physics web site)
+                  Gas Phase Kinetics Database
+              Options:
+                  Switch to calorie-based units
+
+
+     Data at NIST subscription sites:
+              NIST / TRC Web Thermo Tables, professional edition (thermophysical and thermochemical data)
+
+     NIST subscription sites provide data under the NIST Standard Reference Data Program, but require an annual
+     fee to access. The purpose of the fee is to recover costs associated with the development of data collections
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C3315375&Mask=1000&Units=SI                                                1/10
+12/12/26, 3:00 PM                                                             Methylidyne
+
+     included in such sites. Your institution may already be a subscriber. Follow the links above to find out more
+     about the data in these sites and their terms of usage.
+
+
+
+     Constants of diatomic molecules
+           Go To: Top, References, Notes
+
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+           Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+
+
+     Data collected through August, 1976
+
+                           Symbols used in the table of constants
+          Symbol                               Meaning
+          State      electronic state and / or symmetry symbol
+          Te         minimum electronic energy (cm-1)
+          ωe         vibrational constant – first term (cm-1)
+          ω ex e     vibrational constant – second term (cm-1)
+          ω ey e     vibrational constant – third term (cm-1)
+          Be         rotational constant in equilibrium position (cm-1)
+          αe         rotational constant – first term (cm-1)
+          γe         rotation-vibration interaction constant (cm-1)
+          De         centrifugal distortion constant (cm-1)
+          βe         rotational constant – first term, centrifugal force (cm-1)
+          re         internuclear distance (Å)
+          Trans.     observed transition(s) corresponding to electronic state
+          ν00        position of 0-0 band (units noted in table)
+
+                                                        Diatomic constants for 12C1H
+        State         Te        ωe      ωe x e ωe y e     Be        αe   γe        De       βe        re         Trans.     ν00
+                    Several unassigned absorption bands 1 above 80000 cm-1.
+                    ↳Herzberg and Johns, 1969
+      Rydberg
+                    Rydberg series joining on to G, ν = 85850 -R/(n-0.09)2; n = 3,4,5,6
+                    ↳missing citation
+                    [74373]
+                                                                                                            G←X           72960
+      G             2
+                    ↳missing citation
+      F 2 Σ+                                            [12.17]                                                           64531.5
+                    [65945]                                                                       [1.221] F ← X R
+                                                        3                                                                 4Z
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C3315375&Mask=1000&Units=SI                                                             2/10
+12/12/26, 3:00 PM                                                                 Methylidyne
+
+                    ↳missing citation
+        State           Te      ωe       ωe x e ωe y e      Be        αe     γe        De         βe      re       Trans.           ν00
+                                                                                                                                64211.7
+                    [65625]                              [12.6] 5                                      [1.2]     E←XR
+      E 2Π                                                                                                                      4Z
+                    ↳missing citation
+                    [60394]                                                                                                     33282.8
+                                                         [13.7] 5                                      [1.15]    D←BV
+                    6                                                                                                           4Z
+                    ↳missing citation
+      D 2Π i
+                                                                                                                                58981 4
+                                                                                                                 D←X
+                                                                                                                                Z
+                    ↳missing citation
+                              2840.2 125.96       14.603 0.7185                   [0.001555]                                    31778.1
+                    31801.5                 13.55                                                      1.1143 C ↔ X 12 13 VR
+      C 2 Σ+                  Z      7            89     10                       11                                            4Z
+                    ↳Heimer, 1932; Gero, 1941; missing citation; Herzberg and Johns, 1969
+        State           Te      ωe       ωe x e ωe y e      Be        αe     γe        De         βe      re       Trans.           ν00
+                              [1794.9]                   [12.645]                 [0.00222]                                     25698.2
+                    (26044)                                         16                                 [1.1975] B ↔ X 18 13 R
+      B 2 Σ-                  14 Z                       15 9                     17                                            4Z
+                    ↳missing citation; Gero, 1941; missing citation; missing citation
+                    23189.8 2930.7                       14.934                                                                 23217.5
+                                   96.65                        0.697             0.00154       0.00004 1.1019 A ↔ X 21 13 V
+      A 2Δ          19      Z                            20 9                                                                   4Z
+                    ↳Gero, 1941; Kiess and Broida, 1956; missing citation; missing citation
+                    (5844)    (3145)     (72)            (15.4)     (0.55)                             (1.085)                  5985 22
+      a 4 Σ-
+                    ↳Kasdan, Herbst, et al., 1975
+                              2858.5                     14.457                                        1.1199
+                    0 23             63.02                       0.534            0.00145
+                              Z                          24 25 9                                       26
+
+      X 2Π r        ↳Rydbeck, Ellder, et al., 1973
+                    Ab initio calculations
+                    ↳Meyer and Rosmus, 1975
+
+
+     Notes
+     1 According to theoretical work Walker and Kelly, 1972 they represent the nf series.
+     2 3d complex consisting of 2Σ, 2Π, 2Δ.
+     3 Spin splitting constant γ0= +0.62. Heterogeneous predissociation.
+     4 The band origins refer to the zero points of the Hill-Van Vleck formulae for the ground and excited (Λ ≠ 0)
+       states. See also Garstang, 1963.
+     5 Homogeneous predissociation.
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C3315375&Mask=1000&Units=SI                                                                     3/10
+12/12/26, 3:00 PM                                                        Methylidyne
+
+     6 A= -28.5.
+     7 ωeze = -3.957; from CD using isotope relations.
+     8 Spin splitting constant γ ~ +0.05 Herzberg and Johns, 1969, Botterud, Lofthus, et al., 1973. Predissociation,
+         see 12.
+     9 Slightly different sets of constants from the same data are given by Botterud, Lofthus, et al., 1973 for X, A, B,
+         C and Krupp, 1974 for X, A. Precise values for the rotational energy levels of X 2Π(v=0) in Douglas and Elliott,
+         1965; tables of term values for levels of X, A, B,C in Botterud, Lofthus, et al., 1973.
+     1
+         αv= +0.0258(v+1/2)2 - 0.023(v+1/2)3; see 7 .
+     0
+     1
+         D1 = 16.7E-4, D2 = 20E-4.
+     1
+     1 Lifetime of C 2Σ+ anomalously small on account of predissociation Hesser and Lutz, 1968, Herzberg and
+     2 Johns, 1969, Hesser and Lutz, 1970, Elander and Smith, 1973. According to Brzozowski, Bunker, et al., 1976
+         the lifetime in v=0 varies from 10 ns at N=1 to 25 ns at N=24 and is even shorter in v=1. The previous
+         observation of different lifetimes for F1 and F2 levels is not confirmed. The lifetime for CD is more than twice
+         that for CH Hesser and Lutz, 1970 indicating that predissociation is weaker Herzberg and Johns, 1969. Ab
+         initio theory Hinze, Lie, et al., 1975 gives a radiative lifetime τ(v=0) = 89 ns Hinze, Lie, et al., 1975 suggesting
+         that the radiationless and the radiative transition probabilities are approximately in the ratio 8 to 1
+         Brzozowski, Bunker, et al., 1976. From absorption experiments Linevsky, 1967 an f value of f= 0.006 Linevsky,
+         1967 was derived for the C-X transition.
+     1 Wavenumber and wavelength tables and comparisons with the solar spectrum published by Moore and
+     3 Broida, 1959. 13CH lines for A-X measured by Richter and Tonner, 1967 and used to determine 13C/12C ratio in
+         the sun. Franck-Condon factors Halmann and Laulicht, 1966, Liszt and Smith, 1972. The laboratory
+         absorption spectrum was first observed by Norrish, Porter, et al., 1953 in the acetylene combustion initiated
+         by the flash photolysis of NO2; in flames by Gaydon, Spokes, et al., 1960; and more recently by Bleekrode and
+         Nieuwpoort, 1965, Bleekrode, 1966, Herzberg and Johns, 1969.
+     1 Very shallow potential curve; ωe ~ 2251, ωexe ~ 230 (from CD). A small potential maximum has been
+     4 established in this state Herzberg and Johns, 1969; confirmed by theoretical calculations Lie, Hinze, et al.,
+       1972.
+     1 Spin splitting constant γ0= -0.0285 Gero, 1941, γ1 = -0.020 Herzberg and Johns, 1969. Breaking off in emission
+     5 above v'=0, N'=15 and v'=1, N'=6 and broadening in absorption at higher N' due to predissociation; see also
+       18. Selective excitation of v'=1 in hydrogen flames and suppression of breaking off Durie, 1952.
+     1
+       B1= 11.160.
+     6
+     1
+       D1= 32.8E-4.
+     7
+     1 Radiative lifetime τ= 0.38 μs Fink and Welge, 1967, Linevsky, 1967, Hesser and Lutz, 1970 corresponding to
+     8 f~0.0029 Fink and Welge, 1967, Linevsky, 1967, Hesser and Lutz, 1970. Brooks and Smith, 1974 and
+       Brzozowski, Bunker, et al., 1976 have measured lifetimes of individual rotational lines finding a regular
+       increase from 0.32 to 0.38 μs from N'=2 to 14 (v'=0); sudden drop to 0.12 μs for N'=15 due to predissociation:
+       see, however, Anderson, Peacher, et al., 1975. In v'= 1 the lifetime is 0.40 μs until breaking off occurs between
+       N'= 6 and 7.
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C3315375&Mask=1000&Units=SI                                                           4/10
+12/12/26, 3:00 PM                                                          Methylidyne
+
+     1
+         A= -1.02 Herzberg and Johns, 1969, see also Kiess and Broida, 1956, Botterud, Lofthus, et al., 1973.
+     9
+     2
+         Stark effect, μel(v=0) = 0.89 D Scarl and Dalby, 1974.
+     0
+     2 Lifetime τ(v=0) = 0.534 μs Brzozowski, Bunker, et al., 1976 corresponding to f=0.0053 Brzozowski, Bunker, et
+     1 al., 1976: superseding earlier less precise values by Bennett and Dalby, 1960, Fink and Welge, 1967, Hesser
+         and Lutz, 1970, Smith, 1971, Jorgensen and Sorensen, 1975. Kuz'menko, Kuzyakov, et al., 1972 from shock
+         tube absorption measurements obtain fe = 0.0019 Kuz'menko, Kuzyakov, et al., 1972. A theoretical f00 =
+         0.0068 Hinze, Lie, et al., 1975 is given in Hinze, Lie, et al., 1975. The observation of a reduced lifetime in v=1
+         for N>11 Brzozowski, Bunker, et al., 1976 suggests a weak predissociation probably caused by X 2Π.
+     2 T0, from laser photoelectron spectrometry of CH- Kasdan, Herbst, et al., 1975. Theoretical calculations Lie,
+     2 Hinze, et al., 1972 give 5395 cm-1. The vibrational and rotational constants given are theoretical values; see
+         also Liu and Verhaegen, 1970.
+     2
+         A = +27.95. Slightly higher values in Goss, 1966 and Botterud, Lofthus, et al., 1973.
+     3
+     2 Λ-type doubling, Δv ~ 0.038N(N+1) - .... For the lowest J values more complicated formulae apply, see
+     4 Douglas and Elliott, 1965 and Goss, 1966. The transition between the two Λ components of J=1/2 has been
+         observed with its hyperfine structure in emission in interstellar clouds Rydbeck, Ellder, et al., 1973. The
+         derived J=1/2 Λ-doublet separation is 3320.987 MHz, close to earlier predictions by Douglas and Elliott, 1965,
+         Baird and Bredohl, 1971 and a subsequent theoretical calculation by Hammersley and Richards, 1974.
+         Predicted Λ- doubling and hyperfine splittings for other J values in Levy and Hinze, 1975.
+     2
+         Stark effect, μel = 1.46 D Phelps and Dalby, 1966.
+     5
+     2
+         Λ doubling sp. 24
+     6
+     2 From the predissociation in the B state Herzberg and Johns, 1969 as modified by Brooks and Smith, 1974
+     7 and Brzozowski, Bunker, et al., 1976. Confirmed thermochemically by Brewer and Kester, 1964.
+     2 From Rydberg series Herzberg and Johns, 1969. Theoretical photoionization cross section Walker and Kelly,
+     8 1972, 2.
+
+
+
+     References
+           Go To: Top, Constants of diatomic molecules, Notes
+
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+     Herzberg and Johns, 1969
+     Herzberg, G.; Johns, J.W.C., New spectra of the CH molecule, Astrophys. J., 1969, 158, 399. [all data]
+
+     Heimer, 1932
+     Heimer, T., Untersuchung uber die kohlenwasserstoffbande λ3143, Z. Phys., 1932, 78, 771. [all data]
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C3315375&Mask=1000&Units=SI                                                         5/10
+12/12/26, 3:00 PM                                                       Methylidyne
+
+     Gero, 1941
+     Gero, L., Vervollstandigung der analyse der CH-Banden, Z. Phys., 1941, 118, 27. [all data]
+
+     Kiess and Broida, 1956
+     Kiess, N.H.; Broida, H.P., Analysis of the (0, 1) and (1, 2) bands of the 2Δ-2Π system of CH, Astrophys. J., 1956,
+     123, 166. [all data]
+
+     Kasdan, Herbst, et al., 1975
+     Kasdan, A.; Herbst, E.; Lineberger, W.C., Laser photoelectron spectrometry of CH2-, Chem. Phys. Lett., 1975, 31,
+     78. [all data]
+
+     Rydbeck, Ellder, et al., 1973
+     Rydbeck, O.E.H.; Ellder, J.; Irvine, W.M., Radio detection of interstellar CH, Nature (London), 1973, 246, 466. [all
+     data]
+
+     Meyer and Rosmus, 1975
+     Meyer, W.; Rosmus, P., PNO-Cl and CEPA studies of electron correlation effects. III. Spectroscopic constants and
+     dipole moment functions for the ground states of the first-row and second-row diatomic hydrides, J. Chem.
+     Phys., 1975, 63, 2356. [all data]
+
+     Walker and Kelly, 1972
+     Walker, T.E.H.; Kelly, H.P., Rydberg states of CH, J. Chem. Phys., 1972, 57, 936. [all data]
+
+     Garstang, 1963
+     Garstang, R.H., Revised molecular constants for the CH and CD spectra, Proc. Phys. Soc. London, 1963, 82, 545.
+     [all data]
+
+     Botterud, Lofthus, et al., 1973
+     Botterud, I.; Lofthus, A.; Veseth, L., Term values and molecular parameters for CH and CH+, Phys. Scr., 1973, 8,
+     218. [all data]
+
+     Krupp, 1974
+     Krupp, B.M., A new analysis of the A2Δ-X2Π system of CH, Astrophys. J., 1974, 189, 389. [all data]
+
+     Douglas and Elliott, 1965
+     Douglas, A.E.; Elliott, G.A., Laboratory investigations of the interstellar radio-frequency lines of CH and other
+     molecules, Can. J. Phys., 1965, 43, 496. [all data]
+
+     Hesser and Lutz, 1968
+     Hesser, J.E.; Lutz, B.L., Direct measurements of predissociation probabilities in CH and CD molecules, Phys. Rev.
+     Lett., 1968, 20, 363. [all data]
+
+     Hesser and Lutz, 1970
+     Hesser, J.E.; Lutz, B.L., Probabilities for radiation and predissociation. II. The excited states of CH, CD, and CH+,
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C3315375&Mask=1000&Units=SI                                                        6/10
+12/12/26, 3:00 PM                                                       Methylidyne
+
+     and some astrophysical implications, Astrophys. J., 1970, 159, 703. [all data]
+
+     Elander and Smith, 1973
+     Elander, N.; Smith, W.H., Predissociation in the C2Σ+ state of CH and its astrophysical implications, Astrophys.
+     J., 1973, 184, 663-670. [all data]
+
+     Brzozowski, Bunker, et al., 1976
+     Brzozowski, J.; Bunker, P.; Elander, N.; Erman, P., Predissocation effects in the A, B, and C states of CH and the
+     interstellar formation rate of CH via inverse predissociation, Astrophys. J., 1976, 207, 414. [all data]
+
+     Hinze, Lie, et al., 1975
+     Hinze, J.; Lie, G.C.; Liu, B., Valence excited states of CH. III. Radiative lifetimes, Astrophys. J., 1975, 196, 621. [all
+     data]
+
+     Linevsky, 1967
+     Linevsky, M.J., Relative oscillator strengths of CH. The heat of dissocaition of CH, J. Chem. Phys., 1967, 47, 3485.
+     [all data]
+
+     Moore and Broida, 1959
+     Moore, C.E.; Broida, H.P., CH in the solar spectrum, J. Res. Nat. Bur. Stand. Sect. A, 1959, 63, 19. [all data]
+
+     Richter and Tonner, 1967
+     Richter, J.; Tonner, K.-F., Bestimmung des Haufigkeitsverhaltnisses C12/C13 in der Sonnenatmosphare, Z.
+     Astrophys., 1967, 67, 155. [all data]
+
+     Halmann and Laulicht, 1966
+     Halmann, M.; Laulicht, I., Isotope effects on vibrational transition probabilities. IV. Electronic transitions of
+     isotopic C2, CO, CN, H2, and CH molecules, Astrophys. J. Suppl. Ser., 1966, 12, 307. [all data]
+
+     Liszt and Smith, 1972
+     Liszt, H.S.; Smith, W.H., RKR Franck-Condon factors for blue and ultraviolet transitions of some molecules of
+     astrophysical interest and some comments on the interstellar abundance of CH, CH+, and SiH, J. Quant.
+     Spectrosc. Radiat. Transfer, 1972, 12, 947. [all data]
+
+     Norrish, Porter, et al., 1953
+     Norrish, R.G.W.; Porter, G.; Thrush, B.A., Studies of the explosive combustion of hydrocarbons by kinetic
+     spectroscopy. I. Free radical absorption spectra in acetylene combustion, Proc. R. Soc. London A, 1953, 216,
+     165. [all data]
+
+     Gaydon, Spokes, et al., 1960
+     Gaydon, A.G.; Spokes, G.N.; Suchtelen, J.V., Absorption spectra of low-pressure flames, Proc. R. Soc. London A,
+     1960, 256, 323. [all data]
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C3315375&Mask=1000&Units=SI                                                             7/10
+12/12/26, 3:00 PM                                                       Methylidyne
+
+     Bleekrode and Nieuwpoort, 1965
+     Bleekrode, R.; Nieuwpoort, W.C., Absorption and emission measurements of C2 and CH electronic bands in low-
+     pressure oxyacetylene flames, J. Chem. Phys., 1965, 43, 3680. [all data]
+
+     Bleekrode, 1966
+     Bleekrode, Thesis, Amsterdam, 1966, 0. [all data]
+
+     Lie, Hinze, et al., 1972
+     Lie, G.C.; Hinze, J.; Liu, B., Calculated a 4Σ-, A2Δ, B2Σ- states of CH, J. Chem. Phys., 1972, 57, 625. [all data]
+
+     Durie, 1952
+     Durie, R.A., The excitation and intensity distribution of CH bands in flames, Proc. Phys. Soc. London Sect. A,
+     1952, 65, 125. [all data]
+
+     Fink and Welge, 1967
+     Fink, E.H.; Welge, K.H., Lifetime measurements on CH(A2Δ), CH(B2Σ-), and C2(A3Πg) by the phase-shift method, J.
+     Chem. Phys., 1967, 46, 4315. [all data]
+
+     Brooks and Smith, 1974
+     Brooks, N.H.; Smith, W.H., Radiative and predissociation probabilities for individual rotational levels of the B2Σ-
+     state of CH with application to the radiative recombination of CH in the interstellar medium, Astrophys. J., 1974,
+     194, 513. [all data]
+
+     Anderson, Peacher, et al., 1975
+     Anderson, R.A.; Peacher, J.; Wilcox, D.M., Radiative lifetime of the B2Σ- state of CH, J. Chem. Phys., 1975, 63,
+     5287. [all data]
+
+     Scarl and Dalby, 1974
+     Scarl, E.A.; Dalby, F.W., High field Stark effects in CH and NH, Can. J. Phys., 1974, 52, 1429. [all data]
+
+     Bennett and Dalby, 1960
+     Bennett, R.G.; Dalby, F.W., Experimental oscillator strength of CH and NH, J. Chem. Phys., 1960, 32, 1716. [all
+     data]
+
+     Smith, 1971
+     Smith, W.H., Absolute oscillator strengths for the CH+, CD+, and BH A1Π-X1Σ+ transition, J. Chem. Phys., 1971,
+     54, 1384. [all data]
+
+     Jorgensen and Sorensen, 1975
+     Jorgensen, S.W.; Sorensen, G., Radiative lifetimes in molecules studied by means of fast, molecular ion beams, J.
+     Chem. Phys., 1975, 62, 2550. [all data]
+
+     Kuz'menko, Kuzyakov, et al., 1972
+     Kuz'menko, N.E.; Kuzyakov, Yu.Ya.; Kuznetsova, L.A.; Kudryumova, I.N.; Chuev, B.N., Experimental
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C3315375&Mask=1000&Units=SI                                                      8/10
+12/12/26, 3:00 PM                                                       Methylidyne
+
+     determination of the oscillator strength in the A2Δ-X2Π electron transition for the carbon monohydride (CH)
+     molecule, High Temp. Engl. Transl., 1972, 9, 823, In original 905. [all data]
+
+     Liu and Verhaegen, 1970
+     Liu, H.P.D.; Verhaegen, G., Electronic states of CH and NH+, J. Chem. Phys., 1970, 53, 735. [all data]
+
+     Goss, 1966
+     Goss, W.M., A new determination of the frequency of the interstellar radio line of CH, Astrophys. J., 1966, 145, 3,
+     707-714. [all data]
+
+     Baird and Bredohl, 1971
+     Baird, K.M.; Bredohl, H., A laboratory determination of the frequency of the 10-centimeter radio line of CH by
+     optical measurements, Astrophys. J., 1971, 169, 83. [all data]
+
+     Hammersley and Richards, 1974
+     Hammersley, R.E.; Richards, W.G., Λ-type doubling in the CH molecule, Nature (London), 1974, 251, 597-598.
+     [all data]
+
+     Levy and Hinze, 1975
+     Levy, D.H.; Hinze, J., Hyperfine and Λ-doubling splitting in excited rotational levels of CH, Astrophys. J., 1975,
+     200, 236. [all data]
+
+     Phelps and Dalby, 1966
+     Phelps, D.H.; Dalby, F.W., Experimental determination of the electric dipole moment of the ground electronic
+     state of CH, Phys. Rev. Lett., 1966, 16, 3. [all data]
+
+     Brewer and Kester, 1964
+     Brewer, R.G.; Kester, F.L., Dissociation energy of the CH radical, J. Chem. Phys., 1964, 40, 812. [all data]
+
+     Walker and Kelly, 1972, 2
+     Walker, T.E.H.; Kelly, H.P., The photoionization cross section for diatomic CH, Chem. Phys. Lett., 1972, 16, 511.
+     [all data]
+
+
+
+     Notes
+          Go To: Top, Constants of diatomic molecules, References
+
+              Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+              The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high quality
+              copy of the Database and to verify that the data contained therein have been selected on the basis of
+              sound scientific judgment. However, NIST makes no warranties to that effect, and NIST shall not be
+              liable for any damage that may result from errors or omissions in the Database.
+              Customer support for NIST Standard Reference Data products.
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C3315375&Mask=1000&Units=SI                                                      9/10
+12/12/26, 3:00 PM                                                       Methylidyne
+
+     © 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+
+     Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+
+
+            Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) |
+                Vulnerability Disclosure | No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity |
+                      Information Quality Standards | Commerce.gov | Science.gov | USA.gov | Vote.gov
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C3315375&Mask=1000&Units=SI                                                  10/10
+

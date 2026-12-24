@@ -53,8 +53,8 @@ theorem phi_q_converges_absolutely
 
 -- Ref: [leitner2026] conj:brane-tower-z-habiro §"Level-selection rule"
 
--- Ref: [leitner2026] def:atom-knot-mass-derivation
--- Ref: [leitner2026] §recursive-atom-knot-atlas
+-- Ref: [leitner2026] def:atom-word-mass-derivation
+-- Ref: [leitner2026] §recursive-atom-atlas
 
 -- Ref: [leitner2026] thm:frobenius-codim-universal
 

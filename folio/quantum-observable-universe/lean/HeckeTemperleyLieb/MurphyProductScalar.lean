@@ -31,7 +31,7 @@ That `M` equals the full twist `Δ²` for every `n` is `FullTwistMurphy.lean`
 
 Base ring: a commutative ring with `q` a unit (§7c).
 
-Refs: [ram1997] Theorem 4.1; [murphy1992]; [jucys1974].
+Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [jucys1974].
 -/
 
 namespace QOU.SchurWeyl

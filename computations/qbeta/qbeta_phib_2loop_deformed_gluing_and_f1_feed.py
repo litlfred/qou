@@ -29,6 +29,7 @@ gluing solve — the refinement #3854 flagged.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import sys
 from pathlib import Path
 
@@ -38,7 +39,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
 SQRT3 = mp.sqrt(3)
@@ -130,13 +131,13 @@ def _f1_feed(A1):
             d[k] = mp.mpf(int(a.p)) / int(a.q) + (mp.mpf(int(b.p)) / int(b.q)) * SQRT3
         ks = sorted(d)
         # baseline root-test radius (k=21) and dlog-Padé-style ratio radius
-        rt = float(abs(d[ks[-1]]) ** (mp.mpf(1) / ks[-1]))
-        rt_radius = 1.0 / rt
-        ratio_radius = float(abs(d[ks[-2]] / d[ks[-1]]))
+        rt = abs(d[ks[-1]]) ** (mp.mpf(1) / ks[-1])
+        rt_radius = mp.mpf(1) / rt
+        ratio_radius = abs(d[ks[-2]] / d[ks[-1]])
         base_gap = abs(rt_radius - ratio_radius)
-        reA1 = float(mp.re(A1))
-        print(f"  k=21 baseline: root-test radius {rt_radius:.4f}, ratio radius "
-              f"{ratio_radius:.4f}, gap {base_gap:.4f}")
+        reA1 = mp.re(A1)
+        print(f"  k=21 baseline: root-test radius {mp.nstr(rt_radius, 6)}, ratio radius "
+              f"{mp.nstr(ratio_radius, 6)}, gap {mp.nstr(base_gap, 6)}")
         # HONEST SCOPING (self-review, no external reviewer): how A₁ enters the D-ladder is
         # NOT pinned here. Two candidate roles, with OPPOSITE consequences for the k=21 gate:
         #   (i)  PREFACTOR normalization — A₁ is a constant term in log Z (the 2-loop of the
@@ -150,7 +151,7 @@ def _f1_feed(A1):
         # The correspondence (i vs ii) is the ACTUAL open question — not resolved here. We
         # therefore make NO definitive "A₁ rescues / does not rescue k=21" claim; we report
         # the baseline gap and the two-scenario scoping.
-        print(f"  Re A₁ = {reA1:.4f}. Role of A₁ in the D-ladder is NOT pinned:")
+        print(f"  Re A₁ = {mp.nstr(reA1, 6)}. Role of A₁ in the D-ladder is NOT pinned:")
         print(f"    (i) prefactor normalization ⇒ constant in log Z ⇒ touches only k=0 ⇒ every")
         print(f"        d_k (k≥1) and estimator UNCHANGED (A₁ cannot move the gap); OR")
         print(f"    (ii) A₁ ↔ a specific ladder d_k ⇒ 'feeding' corrects that rung (nonzero).")
@@ -158,8 +159,9 @@ def _f1_feed(A1):
         print(f"    (the 'normalization' reading of route-2), A₁ does not touch the k=21")
         print(f"    singularity structure and the gate needs more rungs; IF (ii), the mapping")
         print(f"    must be derived before any feed. This probe does NOT decide (i)/(ii).")
-        return {"base_gap": base_gap, "rt_radius": rt_radius, "ratio_radius": ratio_radius,
-                "reA1": reA1, "correspondence_pinned": False,
+        return {"base_gap": fmt(base_gap), "rt_radius": fmt(rt_radius),
+                "ratio_radius": fmt(ratio_radius),
+                "reA1": fmt(reA1), "correspondence_pinned": False,
                 "scenario_i_prefactor_touches_only_k0": True,
                 "scenario_ii_ladder_coeff_possible": True}
     except Exception as e:
@@ -182,25 +184,25 @@ def _emit(q0, u, z_def, gate_d1, A1_exact, A1_3854, A1_complete, fed):
             "gate — honest verdict: the gate needs more rungs (k=31 drift persists), the "
             "b-dictionary fixes the resummed VALUE's normalization not the singularity location. "
             "Scope-(a); no c_k wired; no fit; coordinated with #3805.")
-        wb.add_data("q0", float(q0)); wb.add_data("u_meridian", float(u))
-        wb.add_data("z_def", [float(mp.re(z_def)), float(mp.im(z_def))])
+        wb.add_data("q0", fmt(q0)); wb.add_data("u_meridian", fmt(u))
+        wb.add_data("z_def", [fmt(mp.re(z_def)), fmt(mp.im(z_def))])
         wb.add_data("minus_u_log_coupling_correct", bool(gate_d1))  # refuted ⇒ False
-        wb.add_data("A1_3854_approx", [float(mp.re(A1_3854)), float(mp.im(A1_3854))])
-        wb.add_data("A1_complete", [float(mp.re(A1_complete)), float(mp.im(A1_complete))])
+        wb.add_data("A1_3854_approx", [fmt(mp.re(A1_3854)), fmt(mp.im(A1_3854))])
+        wb.add_data("A1_complete", [fmt(mp.re(A1_complete)), fmt(mp.im(A1_complete))])
         if A1_exact is not None:
-            wb.add_data("A1_exact_gluing", [float(mp.re(A1_exact)), float(mp.im(A1_exact))])
+            wb.add_data("A1_exact_gluing", [fmt(mp.re(A1_exact)), fmt(mp.im(A1_exact))])
         if fed:
             wb.add_data("f1_feed", fed)
+        gap_str = f"{Decimal(fed['base_gap']):.4f}" if fed else "nan"
         wb.add_assertion(
             name="f1_feed_scoped_and_deformed_coupling_refuted",
             computed=str(int(fed is not None)), expected="1", tolerance=0,
             source=("F-A: the -u*log(z) meridian coupling is %s (deformed A1 awaits the "
                     "correct V_u, open); F-B: the A1<->d_k correspondence (prefactor vs "
                     "ladder-coefficient) is NOT pinned — the real open question gating "
-                    "whether A1 can touch the k=21 structure (baseline gap %.4f). No "
+                    "whether A1 can touch the k=21 structure (baseline gap %s). No "
                     "definitive rescue claim."
-                    % ("correct" if gate_d1 else "REFUTED",
-                       fed["base_gap"] if fed else float("nan"))))
+                    % ("correct" if gate_d1 else "REFUTED", gap_str)))
         out = wb.save()
         print(f"\nWitness: {out}")
     except Exception as e:

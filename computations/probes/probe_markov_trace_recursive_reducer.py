@@ -122,7 +122,10 @@ def main() -> int:
             computed=int(r["agree"]), expected=1,
         )
     wb.add_data("words_checked", rows)
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact symbolic agreement in Q(q) between recursive and canonical Markov-trace reducers; no numeric q0 evaluation",
+    })
     print(f"  ✓ Witness: {out}")
     return 0
 

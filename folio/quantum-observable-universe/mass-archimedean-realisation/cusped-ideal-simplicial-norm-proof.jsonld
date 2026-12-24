@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cusped-ideal-simplicial-norm",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cusped-ideal-simplicial-norm",
+  "kind": "proof",
+  "title": "Proof that the norm of a cycle of ideal tetrahedra is its volume divided by that of the regular ideal tetrahedron",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cusped-ideal-simplicial-norm",
+    "papers/quantum-observable-universe/blocks/prop-smearing-simplicial-volume",
+    "papers/quantum-observable-universe/blocks/prf-gromov-thurston-volume",
+    "papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron",
+    "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
+  ],
+  "cites": [
+    "references/thurston1978"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.CuspSystem.isGLB_l1",
+  "text": "cusped-ideal-simplicial-norm-proof.md",
+  "provenance": "authored"
+}

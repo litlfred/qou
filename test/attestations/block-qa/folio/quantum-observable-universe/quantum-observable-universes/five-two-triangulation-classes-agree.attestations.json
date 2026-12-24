@@ -1,0 +1,44 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/five-two-triangulation-classes-agree",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/five-two-triangulation-classes-agree"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8dc89e8065ac",
+          "ts": "a827d2aeab52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-15049",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:50:08.757Z",
+        "reviewed_sha": "74dfd6741f3e64c8a9aa5c304de902fe397efb60",
+        "evidence": "Statement (F a nontrivial commutative ring, y a root of y^3-2y^2+3y-1, eps = y^2-y+1, theta = -(eps+eps^2); in P(F), 3(3[y]) = 3(2[theta]+2[eps]); so the two classes differ by an element of order dividing 3) matches QOU.Archimedean.FiveTwoShapeBloch.three_smul_fiveTwoClass_eq: [CommRing F] [Nontrivial F] [DecidableEq F] (formal artefact), hy, conclusion (3:Z) • fiveTwoClass y = (3:Z) • layeredClass (y^2-y+1), with fiveTwoClass y = shapeClass ![y,y,y] = 3[y] and layeredClass eps = shapeClass ![theta,theta,eps,eps] = 2[theta]+2[eps]. The \"order 3\" sentence is the same fact restated. Proof route matches: six_smul_cls_cube_eq_theta (6[eps^3] = 6[theta]) from seven rel_of instances, plus cls_eps_cube_eq_two_smul ([y] = 2[eps]). Reviewer rebuilt the cone: lean exit 0, sorry-free, axioms propext, Classical.choice, Quot.sound; regulator_layeredClass (Layered.lean, D(2[theta]+2[eps]) = VOL_5_2) also exit 0, sorry-free.",
+        "notes": "Non-blocking: the remark's claims about [z] = [1 - 1/z] (up to 6-torsion over a general field, exactly over an algebraically closed one, citing dupont-sah1982) are outside the proved statement and were not checked here."
+      },
+      {
+        "field_hash": {
+          "md": "99059971991a",
+          "ts": "5a9020e585e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18240",
+          "version": "v1"
+        },
+        "reviewed_tree": "480d01249944b9cec0968ea13f4f8fc04c129ecd",
+        "evidence": "Items 1, 2 and 3 are the three conjuncts of QOU.Archimedean.FiveTwoTriangulationDifference.five_two_comparison_statement, for a nontrivial commutative ring and a root y (DecidableEq is a formal artefact); layeredClass and fiveTwoClass are 2[theta]+2[eps] and 3[y]. The C sentence is item 2 at a root of x^2-x+1. Proof route is that of the Lean: reflSum_eq, invSum_mul, two_smul_invSum_of_aux; layeredClass_eq_add; six_smul_cls_cube_eq_theta; layeredClass_eq_fiveTwoClass; modFive, exists_hom_of_place, shapeResidue_eq_zero_iff, exists_traceField_place. Lean exit 0, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Read by the author of the change, not by an independent reviewer."
+      }
+    ]
+  }
+}

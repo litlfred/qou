@@ -194,7 +194,7 @@ theorem totalChordCasimir_central (ht : DrinfeldKohnoChordFamily t) (a b : Fin n
   unfold totalChordCasimir
   set Pairs : Finset (Fin n × Fin n) := Finset.univ.filter (fun p : Fin n × Fin n => p.1 < p.2)
   let isDisj : Fin n × Fin n → Prop := fun p => p.1 ≠ a ∧ p.1 ≠ b ∧ p.2 ≠ a ∧ p.2 ≠ b
-  haveI : DecidablePred isDisj := fun _ => Classical.propDecidable _
+  letI : DecidablePred isDisj := fun p => inferInstanceAs (Decidable (p.1 ≠ a ∧ p.1 ≠ b ∧ p.2 ≠ a ∧ p.2 ≠ b))
   rw [← Finset.sum_filter_add_sum_filter_not Pairs isDisj (fun p => t p.1 p.2)]
   refine Commute.add_left ?_ ?_
   · refine Commute.sum_left _ _ _ fun p hp => ?_

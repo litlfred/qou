@@ -16,6 +16,15 @@ export default proof({
     ref: "qou:QOU.StandardModel.TwoStageWeinbergThresholdRG.two_stage_weinberg_threshold_rg_package",
     validation: "leanok",
   },
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/weinberg_table37c_rg_and_321_audit_probe.py",
+    witness:
+      "computations/standard_model/weinberg_table37c_rg_and_321_audit_probe.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

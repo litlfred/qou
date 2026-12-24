@@ -16,7 +16,7 @@
     "isospin",
     "nn-channel",
     "interface",
-    "convention-d"
+    "two-row-markov-trace"
   ],
   "text": "nn-isospin-interface-intro.md",
   "provenance": "authored"

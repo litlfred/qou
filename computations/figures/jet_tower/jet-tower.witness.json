@@ -1,5 +1,7 @@
 {
  "$schema": "qou-figure-witness/v1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "illustrative q = 3/2 only; q0 is not read",
  "figure": "fig:jet-tower",
  "generator": "computations/figures/jet_tower/jet_tower.py",
  "q": "3/2",

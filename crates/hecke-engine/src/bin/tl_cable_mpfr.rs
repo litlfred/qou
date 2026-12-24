@@ -22,7 +22,7 @@
 //! J' values are emitted as 40-significant-digit decimal strings.
 
 use hecke_engine::tl_cable_mpfr::JpEvaluator;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use std::collections::HashMap;
 use std::io::Read;
 use std::time::Instant;
@@ -44,19 +44,6 @@ struct Batch {
 
 fn default_prec() -> u32 {
     192
-}
-
-#[derive(Serialize)]
-struct JobResult {
-    jp: String,
-    n: usize,
-    dim: usize,
-    secs: f64,
-}
-
-#[derive(Serialize)]
-struct Output {
-    results: Vec<JobResult>,
 }
 
 fn main() {
@@ -98,15 +85,15 @@ fn main() {
             &job.q[..job.q.len().min(8)],
             secs
         );
-        results.push(JobResult {
-            jp: jp.to_string_radix(10, Some(40)),
-            n: ev.big.n,
-            dim: ev.big.dim,
-            secs,
-        });
+        results.push(serde_json::json!({
+            "jp": jp.to_string_radix(10, Some(40)),
+            "n": ev.big.n,
+            "dim": ev.big.dim,
+            "secs": secs,
+        }));
     }
     println!(
         "{}",
-        serde_json::to_string(&Output { results }).expect("serialize")
+        serde_json::to_string(&serde_json::json!({ "results": results })).expect("serialize")
     );
 }

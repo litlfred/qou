@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.BraidKnot.frobenius_antipode_unifies — Kazhdan–Lusztig bar-semilinear `σᵢ ↦ σᵢ⁻¹`
 
 Canonical Lean for content block
-[`conj:frobenius-antipode-unifies-chirality-and-tower`](../../../mass-theory/frobenius-antipode-unifies-chirality-and-tower.md).
+[`ident:frobenius-antipode-unifies-chirality-and-tower`](../../../mass-archimedean-realisation/frobenius-antipode-unifies-chirality-and-tower.md).
 
 ## Group-level inverse vs. Hecke Kazhdan–Lusztig bar-semilinearity (`TN-6`)
 
@@ -24,7 +24,7 @@ Canonical Lean for content block
      `tr_{M,q}(σᵢ⁻¹) = z_D(q) - (q - q⁻¹) = z_D(q⁻¹) = q⁻⁴ z_D(q)`.
 
 -- Ref: [kazhdan-lusztig1979] https://doi.org/10.1007/BF01390031 (bar involution on Hecke algebras)
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/frobenius-antipode-unifies-chirality-and-tower.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/frobenius-antipode-unifies-chirality-and-tower.md
 -/
 
 namespace QOU.BraidKnot
@@ -33,26 +33,26 @@ namespace QOU.BraidKnot
 def frobeniusAntipode {G : Type*} [Group G] : G → G := fun g => g⁻¹
 
 /-- **Generator inverse on `G`:** `S(σᵢ) = σᵢ⁻¹`. -/
--- Ref: [leitner2026] conj:frobenius-antipode-unifies-chirality-and-tower (S(σᵢ) = σᵢ⁻¹)
+-- Ref: [leitner2026] ident:frobenius-antipode-unifies-chirality-and-tower (S(σᵢ) = σᵢ⁻¹)
 theorem frobeniusAntipode_generator {G : Type*} [Group G] (σ : ℕ → G) (i : ℕ) :
     frobeniusAntipode (σ i) = (σ i)⁻¹ := rfl
 
 /-- **Anti-homomorphism on `G`:** `S(a·b) = S(b)·S(a)`. -/
--- Ref: [leitner2026] conj:frobenius-antipode-unifies-chirality-and-tower (S(ab) = S(b)S(a))
+-- Ref: [leitner2026] ident:frobenius-antipode-unifies-chirality-and-tower (S(ab) = S(b)S(a))
 theorem frobeniusAntipode_antihom {G : Type*} [Group G] (a b : G) :
     frobeniusAntipode (a * b) = frobeniusAntipode b * frobeniusAntipode a := by
   unfold frobeniusAntipode
   exact mul_inv_rev a b
 
 /-- **Involution on `G`:** `S(S g) = g`. -/
--- Ref: [leitner2026] conj:frobenius-antipode-unifies-chirality-and-tower
+-- Ref: [leitner2026] ident:frobenius-antipode-unifies-chirality-and-tower
 theorem frobeniusAntipode_involutive {G : Type*} [Group G] (g : G) :
     frobeniusAntipode (frobeniusAntipode g) = g := by
   unfold frobeniusAntipode
   exact inv_inv g
 
-/-- **Group-level synthesis statement** of `conj:frobenius-antipode-unifies-chirality-and-tower`. -/
--- Ref: [leitner2026] conj:frobenius-antipode-unifies-chirality-and-tower
+/-- **Group-level synthesis statement** of `ident:frobenius-antipode-unifies-chirality-and-tower`. -/
+-- Ref: [leitner2026] ident:frobenius-antipode-unifies-chirality-and-tower
 theorem frobenius_antipode_unifies {G : Type*} [Group G] (σ : ℕ → G) :
     (∀ i, frobeniusAntipode (σ i) = (σ i)⁻¹) ∧
     (∀ a b : G, frobeniusAntipode (a * b)
@@ -115,21 +115,19 @@ theorem KLBarInvolution.sym_fixed {R : Type*} [CommRing R] {H : Type*} [Ring H] 
   rw [map_add, B.barH_invol, add_comm]
 
 /-- **Convention-D Markov trace under crossing inversion (`σᵢ⁻¹ = σᵢ - h`):**
-    `tr_{M,q}(σᵢ⁻¹) = z_D(q) - (q - q⁻¹) = z_D(q⁻¹) = q⁻⁴ z_D(q)`, NOT `z_D(q)`. -/
-theorem markovZ_inv_crossing_eq_bar {K : Type*} [Field K] (q : K)
-    (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) = (q⁻¹) ^ 3 / ((q⁻¹) ^ 2 + 1) ∧
-      q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) = (q⁻¹) ^ 4 * (q ^ 3 / (q ^ 2 + 1)) := by
-  have h1q2 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hqi2 : (q⁻¹) ^ 2 + 1 ≠ 0 := by
-    intro h0
-    apply hq2
-    have hmul : q ^ 2 * ((q⁻¹) ^ 2 + 1) = 0 := by rw [h0, mul_zero]
-    have hexp : q ^ 2 * ((q⁻¹) ^ 2 + 1) = 1 + q ^ 2 := by field_simp
-    rw [hexp, add_comm] at hmul
-    exact hmul
+    `tr_{M,q}(σᵢ⁻¹) = z_D(q) - (q - q⁻¹) = z_D(q⁻¹) = q⁻⁴ z_D(q)`, NOT `z_D(q)`.
+    Here `z = z_D(q)` and `z' = z_D(q⁻¹)` are given by `(q²+1)·z = q³` and `(q⁻²+1)·z' = q⁻³`. -/
+theorem markovZ_inv_crossing_eq_bar {R : Type*} [CommRing R] (q : Rˣ) {z z' : R}
+    (hq2 : (q : R) ^ 2 + 1 ∈ nonZeroDivisors R)
+    (hz : ((q : R) ^ 2 + 1) * z = q ^ 3) (hz' : ((↑q⁻¹ : R) ^ 2 + 1) * z' = (↑q⁻¹ : R) ^ 3) :
+    z - ((q : R) - ↑q⁻¹) = z' ∧ z - ((q : R) - ↑q⁻¹) = (↑q⁻¹ : R) ^ 4 * z := by
+  have h := q.mul_inv
   constructor
-  · field_simp; ring
-  · field_simp; ring
+  · rw [← sub_eq_zero, ← mul_left_mem_nonZeroDivisors_eq_zero_iff hq2]
+    linear_combination hz - (q : R) ^ 2 * hz'
+      + ((q : R) * ↑q⁻¹ + 1) * z' * h - (↑q⁻¹ : R) * ((q : R) * ↑q⁻¹ + 1) * h + q * h
+  · rw [← sub_eq_zero, ← mul_left_mem_nonZeroDivisors_eq_zero_iff hq2]
+    linear_combination (1 - (↑q⁻¹ : R) ^ 4) * hz + q * h
+      - (↑q⁻¹ : R) * (((q : R) * ↑q⁻¹) ^ 2 + q * ↑q⁻¹ + 1) * h
 
 end QOU.BraidKnot

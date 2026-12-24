@@ -1,5 +1,7 @@
 {
  "$schema": "qou-figure-witness/v1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact algebraic identities with no q; q0 is not read",
  "figure": "fig:bring-tessellation-at-branch-point",
  "generator": "computations/figures/bring_branch_point/bring_branch_point.py",
  "construction": "p = a ramification point of z = x0/x1 on Bring's surface (x2 = x3), an edge midpoint of {5,4}",

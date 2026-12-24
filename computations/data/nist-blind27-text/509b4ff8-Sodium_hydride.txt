@@ -1,0 +1,214 @@
+12/12/26, 3:00 PM                                                        Sodium hydride
+
+        An official website of the United States government Here's how you know
+
+
+
+
+                                                                        NIST Chemistry WebBook, SRD 69
+
+
+
+     Sodium hydride
+               Formula: HNa
+               Molecular weight: 23.99771
+               IUPAC Standard InChI: InChI=1S/Na.H
+
+               IUPAC Standard InChIKey: MPMYQQHEHYDOCL-UHFFFAOYSA-N
+               CAS Registry Number: 7646-69-7
+               Chemical structure:
+
+               This structure is also available as a 2d Mol file
+               Permanent link for this species. Use this link for bookmarking this species for future reference.
+               Information on this page:
+                    Constants of diatomic molecules
+                    References
+                    Notes
+               Other data available:
+                    Gas phase thermochemistry data
+                    Condensed phase thermochemistry data
+                    Reaction thermochemistry data
+                   Gas phase ion energetics data
+               Data at other public NIST sites:
+                   Microwave spectra (on physics lab web site)
+                   Gas Phase Kinetics Database
+               Options:
+                   Switch to calorie-based units
+
+
+
+     Constants of diatomic molecules
+           Go To: Top, References, Notes
+
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7646697&Mask=1000&Units=SI                                                  1/5
+12/12/26, 3:00 PM                                                            Sodium hydride
+
+           Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+
+
+     Data collected through March, 1977
+
+                            Symbols used in the table of constants
+         Symbol                                  Meaning
+         State        electronic state and / or symmetry symbol
+         Te           minimum electronic energy (cm-1)
+         ωe           vibrational constant – first term (cm-1)
+         ω ex e       vibrational constant – second term (cm-1)
+         ω ey e       vibrational constant – third term (cm-1)
+         Be           rotational constant in equilibrium position (cm-1)
+         αe           rotational constant – first term (cm-1)
+         γe           rotation-vibration interaction constant (cm-1)
+         De           centrifugal distortion constant (cm-1)
+         βe           rotational constant – first term, centrifugal force (cm-1)
+         re           internuclear distance (Å)
+         Trans.       observed transition(s) corresponding to electronic state
+         ν00          position of 0-0 band (units noted in table)
+
+                                                   Diatomic constants for 23NaH
+       State          Te        ωe      ωe x e ωe y e        Be         αe      γe     De      βe      re       Trans.     ν00
+      Extensive theoretical calculations have been made of X 1Σ+ Cade and Huo, 1967 Sachs, Hinze, et al.,
+      1975 Meyer and Rosmus, 1975 [see also Varshni and Shukla, 1963 Cade, Bader, et al., 1969] and of A 1Σ+,
+      B 1Π, a 3Σ+, b 3Π, c 3Σ+ Sachs, Hinze, et al., 1975; B, a, and c are predicted to be unstable. The
+      calculations of Sachs, Hinze, et al., 1975 include transition moments, band strengths, line strengths,
+      and the farwing broadening of the sodium D line; see also Watson, Stewart, et al., 1976. Additional
+      higher excited states have been computed by Numrich and Truhlar, 1975.
+                  (30940)
+      b 3Π                    (419) 1 (50) 1             (3.53) 1 (0.85) 1                          (2.22) 1
+                  1
+                              310.6                                                  2.27E-4                             22294.5
+                  22719                                  1.696 2                                    3.209      A↔X4R
+      A 1 Σ+                  $cZ                                                    3                                   Z
+                  ↳missing citation; missing citation; Olsson, 1935; Pankhurst, 1949
+                              1172.2 19.72              0.1353                       3.32E-4
+      X 1 Σ+      0                        0.160 4.9012                                             1.8874
+                              Z      5                  6                            6
+
+
+     Notes
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7646697&Mask=1000&Units=SI                                                              2/5
+12/12/26, 3:00 PM                                                       Sodium hydride
+
+      1 Theoretical predictions of Sachs, Hinze, et al., 1975 who feel, however, that the true potential of this
+        state is considerably deeper than the calculated potential curve.
+      2 B1= 1.823, B2= 1.875, B3= 1.908, B4= 1.930, B5= 1.938, B6= 1.941, B7= 1.936 Pankhurst, 1949.
+      3 He ~ +5.7E-8 Pankhurst, 1949; both Dv and Hv decrease with increasing v.
+      4 Radiative lifetimes τ(v'=3;J'=8) = 24.0 ns, τ(4;11) = 28.3 ns; τ(5;16) = 27.1 ns Baltayan, Jourdan, et al.,
+        1976; τ(8;3) = 22.7 ns Dagdigian, 1976.
+      5 ωeze = -0.005 Pankhurst, 1949.
+      6 Rotational constants from Olsson, 1935, βe = -0.03E-4. Pankhurst, 1949 gives Be = 4.886, αe = 0.129, De ~
+        3.15E-4, He ~ +1.7E-8 but includes only levels with v" ≥ 3.
+      7 Theoretica1 value as modified by Meyer and Rosmus, 1975; the computational results are De0 = 1.92
+        Meyer and Rosmus, 1975 and 1.88 eV Sachs, Hinze, et al., 1975. Extrapolation of the ground state
+        vibrational levels suggests 2.1 eV.
+      8 Anomalous potential curve [an RKR curve has been constructed by Jain and Sah, 1963]; ΔG(3/2)=
+        329.9, ΔG(5/2)= 337.2, ΔG(7/2)= 343.7, ΔG(9/2)= 349.6, ΔG(11/2)= 353.9, ΔG(13/2)= 357.4, ΔG(15/2)=
+        359.2, ΔG(17/2)= 360.3, ΔG(19/2)= 360.1, ΔG(21/2)= 359.5, ΔG(23/2)= 357.7, ΔG(25/2)= 354.3, ΔG(27/2)=
+        352.3, ΔG(29/2)= 348.4, ΔG(31/2)= 343.9, ΔG(33/2)= 340.0,ΔG(35/2)= 333.7, ΔG(37/2)= 330.0, ΔG(39/2)=
+        323.7 [from band origins Pankhurst, 1949].
+      9 ΔG(15/2)= 255.05, ΔG(17/2)= 256.92, ΔG(19/2)= 258.48, ΔG(21/2)= 259.39, ΔG(23/2)= 260.04, ΔG(25/2)=
+        260.22, ΔG(27/2)= 260.08, ΔG(29/2)= 259.61, ΔG(31/2)= 258.85, ΔG(33/2)= 257.6 (from band origins).
+      1 B7= 1.010, B8= 1.012, B9= 1.012, B10= 1.010, B11= 1.007, B12= 1.003, B13= 0.998, B14= 0.991, B15= 0.984,
+      0 B16= 0.975, B17= 0.95.
+      1
+        D7...Dl7 = 0.53E-4...0.44E-4.
+      1
+
+
+
+     References
+           Go To: Top, Constants of diatomic molecules, Notes
+
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+     Cade and Huo, 1967
+     Cade, P.E.; Huo, W.M., Electronic structure of diatomic molecules. VII.A. Hartree-Fock wavefunctions and
+     energy quantities for the ground states of the second-row hydrides, AH, J. Chem. Phys., 1967, 47, 649. [all
+     data]
+
+     Sachs, Hinze, et al., 1975
+     Sachs, E.S.; Hinze, J.; Sabelli, N.H., MCSCF calculations for six states of NaH, J. Chem. Phys., 1975, 62,
+     3367. [all data]
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7646697&Mask=1000&Units=SI                                                  3/5
+12/12/26, 3:00 PM                                                       Sodium hydride
+
+     Meyer and Rosmus, 1975
+     Meyer, W.; Rosmus, P., PNO-Cl and CEPA studies of electron correlation effects. III. Spectroscopic constants
+     and dipole moment functions for the ground states of the first-row and second-row diatomic hydrides, J.
+     Chem. Phys., 1975, 63, 2356. [all data]
+
+     Varshni and Shukla, 1963
+     Varshni, Y.P.; Shukla, R.C., Alkali hydride molecules: potential energy curves and the nature of their
+     binding, Rev. Mod. Phys., 1963, 35, 130. [all data]
+
+     Cade, Bader, et al., 1969
+     Cade, P.E.; Bader, R.F.W.; Henneker, W.H.; Keaveny, I., Molecular charge distributions and chemical
+     binding. IV. The second-row diatomic hydrides AH, J. Chem. Phys., 1969, 50, 5313. [all data]
+
+     Watson, Stewart, et al., 1976
+     Watson, D.K.; Stewart, R.F.; Dalgarno, A., Variational time-dependent Hartree-Fock calculations. A
+     pseudopotential study of the alkali metal hydrides, Mol. Phys., 1976, 32, 1661. [all data]
+
+     Numrich and Truhlar, 1975
+     Numrich, R.W.; Truhlar, D.G., Mixing of ionic and covalent configurations for NaH, KH, and MgH+. Potential
+     energy curves and couplings between molecular states, J. Phys. Chem., 1975, 79, 2745. [all data]
+
+     Olsson, 1935
+     Olsson, E., Das absorptionsspektrum des NaD, Z. Phys., 1935, 93, 206. [all data]
+
+     Pankhurst, 1949
+     Pankhurst, R.C., The emission spectrum of sodium hydride, Proc. Phys. Soc. London Sect. A, 1949, 62,
+     191. [all data]
+
+     Baltayan, Jourdan, et al., 1976
+     Baltayan, P.; Jourdan, A.; Nedelec, O., Radiative lifetime of NaH A1Σ+ in a high frequency discharge, Phys.
+     Lett. A, 1976, 58, 443. [all data]
+
+     Dagdigian, 1976
+     Dagdigian, P.J., Detection of LiH and NaH molecular beams by laser fluorescence and measurement of
+     radiative lifetimes of the A1Σ+ state, J. Chem. Phys., 1976, 64, 2609. [all data]
+
+     Jain and Sah, 1963
+     Jain, D.C.; Sah, P., Potential-energy curves of the excited states of alkali hydride molecules, J. Chem.
+     Phys., 1963, 38, 1553. [all data]
+
+
+
+     Notes
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7646697&Mask=1000&Units=SI                                               4/5
+12/12/26, 3:00 PM                                                       Sodium hydride
+
+           Go To: Top, Constants of diatomic molecules, References
+
+               Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+               The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high
+               quality copy of the Database and to verify that the data contained therein have been selected on
+               the basis of sound scientific judgment. However, NIST makes no warranties to that effect, and
+               NIST shall not be liable for any damage that may result from errors or omissions in the Database.
+               Customer support for NIST Standard Reference Data products.
+
+
+     © 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+
+     Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+
+
+        Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) |
+            Vulnerability Disclosure | No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity |
+                    Information Quality Standards | Commerce.gov | Science.gov | USA.gov | Vote.gov
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7646697&Mask=1000&Units=SI                                              5/5
+

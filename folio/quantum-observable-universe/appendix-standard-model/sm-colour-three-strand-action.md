@@ -1,4 +1,4 @@
-**Proposition.** *Let $K$ be a field of characteristic $0$ containing $i$ with $i^2 = -1$, let $V = K^3$ be the tower's colour triplet, and let $\check R_1 = \check R\otimes 1$ and $\check R_2 = 1\otimes\check R$ be the two strand crossings on $V^{\otimes 3}$, which generate the tower's Hecke action of $H_3(q)$.*
+*Let $K$ be a field of characteristic $0$ containing $i$ with $i^2 = -1$, let $V = K^3$ be the tower's colour triplet, and let $\check R_1 = \check R\otimes 1$ and $\check R_2 = 1\otimes\check R$ be the two strand crossings on $V^{\otimes 3}$, which generate the tower's Hecke action of $H_3(q)$.*
 
 1. *For every nonzero $q$ and $i = 0, 1$, the iterated Jimbo coproducts $\Delta^{(3)}E_i$, $\Delta^{(3)}F_i$ and $\Delta^{(3)}K_i$ commute with $\check R_1$ and $\check R_2$.*
 2. *At $q = 1$, $\Delta^{(3)}E_i$ and $\Delta^{(3)}F_i$ are the primitive coproducts $x\otimes 1\otimes 1 + 1\otimes x\otimes 1 + 1\otimes 1\otimes x$ of the Chevalley vectors, and $\Delta^{(3)}K_i = 1$.*

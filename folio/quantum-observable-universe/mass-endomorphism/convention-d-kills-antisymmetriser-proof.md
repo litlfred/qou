@@ -1,4 +1,4 @@
-## Elimination
+**Elimination**
 
 The three normalisations are linear in the weights, so the antisymmetric weight is
 obtained by a single cofactor combination. Multiplying the identity normalisation by
@@ -16,7 +16,7 @@ No relation between $q$ and $r$ is used, so the identity holds in the polynomial
 before any inverse structure is imposed --- which is what makes it safe to reuse over
 a coefficient ring where $q$ is not invertible.
 
-## Factorisation
+**Factorisation**
 
 Scaling by $q^{3}$ and substituting $qr = 1$ clears every inverse and exhibits the two
 roots:
@@ -35,7 +35,7 @@ $q > 0$ removes the factor $q^{2}$. The two remaining factors give the two roots
 The converse direction is the same identity read the other way: substituting either
 root annihilates the right-hand side, hence $y_{(1^3)} = 0$.
 
-## Excluding $z = q$
+**Excluding $z = q$**
 
 Only the second root survives, and the argument is that the first carries no algebra.
 Substituting $z = q$ into the factorisation gives $y_{(1^3)} = 0$; feeding that back

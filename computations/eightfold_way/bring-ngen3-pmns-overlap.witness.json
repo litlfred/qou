@@ -1,0 +1,429 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T14:55:05.021516+00:00",
+  "commitSha": "f7cd90b50738d31974196e6e8cdb78ded3b5f5a5",
+  "assertions": [
+    {
+      "name": "qou_gen3_cleared4_3plus1_projector_algebra_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BringThreeGenAndPmnsOverlapBridge.projGen3Cleared4_projSing1Cleared4_algebra"
+    },
+    {
+      "name": "qou_gen3_s3_gram_det_1024_and_integer_sqrt_factorization",
+      "computed": "1024",
+      "expected": "1024",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BringThreeGenAndPmnsOverlapBridge.s3_overlap_gram_square_root_and_inverse"
+    },
+    {
+      "name": "qou_gen3_rational_lowdin_3gen_basis_orthonormal_cleared36",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BringThreeGenAndPmnsOverlapBridge.lowdin_three_gen_basis_orthonormal_cleared36"
+    },
+    {
+      "name": "qou_gen3_lowdin_95dps_spectral_whitening_agreement",
+      "computed": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "BringThreeGenAndPmnsOverlapBridge.lowdin_three_gen_basis_orthonormal_cleared36"
+    },
+    {
+      "name": "qou_gen3_cross_sheet_overlap_det_11664_and_singlet_quarter",
+      "computed": "11664",
+      "expected": "11664",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BringThreeGenAndPmnsOverlapBridge.cross_sheet_lowdin_overlap_operator"
+    },
+    {
+      "name": "qou_y0mq_wA2_s3_hexagon_trap_doublet_degeneracy_and_zero_reactor",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "BringThreeGenAndPmnsOverlapBridge.s3_invariant_overlap_doublet_degeneracy_no_go"
+    },
+    {
+      "name": "qou_y0mq_quadSixI_constructive_integer_witnesses_jarlskog_and_octant",
+      "computed": "-600,-1152,-32",
+      "expected": "-600,-1152,-32",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BringThreeGenAndPmnsOverlapBridge.tm1_witnesses_distinct_and_nontrivial"
+    },
+    {
+      "name": "qou_y0mq_tm1_quadSixI_projectors_match_direct_unitary_95dps",
+      "computed": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "BringThreeGenAndPmnsOverlapBridge.tm1_projectors_complete_hermitian_idempotent_orthogonal"
+    },
+    {
+      "name": "qou_y0mq_tm1_solar_octant_and_jarlskog_laws_95dps",
+      "computed": "4.938271471625433350149729292705268896594798670538159597613465321252832968193751030011e-87",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "BringThreeGenAndPmnsOverlapBridge.tm1_reactor_atmospheric_octant_and_jarlskog_laws"
+    },
+    {
+      "name": "qou_y0mq_tm1_vs_tm2_q_step_solar_split_and_strict_ordering",
+      "computed": "0.02234133171773579896645628023074668272252486161042997155029370923055296208927072367062",
+      "expected": "0.02234133171773579896645628023074668272252486161042997155029370923055296208927072367062",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "BringThreeGenAndPmnsOverlapBridge.tm1_vs_tm2_q_step_solar_discriminator"
+    },
+    {
+      "name": "qou_gen3_odd_torus_bezout_3_5_and_3_7_equal_one",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "BringThreeGenAndPmnsOverlapBridge.balanced_q_odd_torus_fission_and_coprimality"
+    },
+    {
+      "name": "qou_gen3_qOdd9_composite_fission_and_laurent_equivalence",
+      "computed": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "BringThreeGenAndPmnsOverlapBridge.balanced_q_odd_torus_fission_and_coprimality"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "bring-ngen3-pmns-overlap",
+  "scriptFile": "bring_ngen3_pmns_overlap_probe.py",
+  "scriptHash": "106a49004ef4",
+  "scriptCommitSha": "f7cd90b50738d31974196e6e8cdb78ded3b5f5a5",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/bring_ngen3_pmns_overlap_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/bring_ngen3_pmns_overlap_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Stage-T2 Bring S_3 subset S_4 subset S_5 tetrahedral fibre-ray overlap Gram & rational Lowdin 3-generation basis, cross-sheet S_4(4) vs S_4(3) overlap & W(A_2)=S_3 hexagon trap no-go, QuadSixI TM_1 rank-1 PMNS projectors & TM_1 vs TM_2 local q(x)-step solar discriminator, and balanced odd-torus [9]_q fission vs [3]_q,[5]_q,[7]_q Bezout comaximality (qou-gen3, qou-y0mq).",
+  "auditOnly": "docs/audits/2026-12-16-bring-ngen3-pmns-overlap-drain.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "beans_addressed": [
+      "qou-gen3",
+      "qou-y0mq"
+    ],
+    "epics": [
+      "qou-8lxd",
+      "qou-4iop"
+    ],
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/BringThreeGenAndPmnsOverlapBridge.lean",
+    "audit_report": "docs/audits/2026-12-16-bring-ngen3-pmns-overlap-drain.md",
+    "anti_fit_declaration": {
+      "policy": "NO FITTING, EXCEPT CAL-1/2/3",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "local_q_patch_note": "q(x) > 1 varies locally across spacetime patches; q_0 = q_at(95) is evaluated strictly as our local proton-pinned patch benchmark."
+    },
+    "substrate_benchmark_q0": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0_step_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "h0_sq_85dps": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "d0_trace_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908"
+    },
+    "part1_tetrahedral_s3_gram_and_rational_lowdin": {
+      "sing4_ray": [
+        1,
+        1,
+        1,
+        1,
+        -4
+      ],
+      "sing4_norm_sq": 20,
+      "tetra_rays_v0_to_v3": [
+        [
+          3,
+          -1,
+          -1,
+          -1,
+          0
+        ],
+        [
+          -1,
+          3,
+          -1,
+          -1,
+          0
+        ],
+        [
+          -1,
+          -1,
+          3,
+          -1,
+          0
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          3,
+          0
+        ]
+      ],
+      "gram_s3_matrix": [
+        [
+          12,
+          -4,
+          -4
+        ],
+        [
+          -4,
+          12,
+          -4
+        ],
+        [
+          -4,
+          -4,
+          12
+        ]
+      ],
+      "gram_s3_trace": 36,
+      "gram_s3_det": 1024,
+      "sqrt3_gram_matrix": [
+        [
+          10,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          10,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          10
+        ]
+      ],
+      "inv12_sqrt_gram_matrix": [
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          1,
+          4
+        ]
+      ],
+      "lowdin_cleared6_rays_e0_to_e2": [
+        [
+          5,
+          -1,
+          -1,
+          -3,
+          0
+        ],
+        [
+          -1,
+          5,
+          -1,
+          -3,
+          0
+        ],
+        [
+          -1,
+          -1,
+          5,
+          -3,
+          0
+        ]
+      ],
+      "lowdin_gram_matrix_cleared36": [
+        [
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          0,
+          36
+        ]
+      ],
+      "max_95dps_spectral_whitening_residual_85dps": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96"
+    },
+    "part2_cross_sheet_overlap_and_wA2_hexagon_no_go": {
+      "lowdin_sheet3_rays": [
+        [
+          5,
+          -1,
+          -1,
+          0,
+          -3
+        ],
+        [
+          -1,
+          5,
+          -1,
+          0,
+          -3
+        ],
+        [
+          -1,
+          -1,
+          5,
+          0,
+          -3
+        ]
+      ],
+      "cross_overlap_cleared36_matrix": [
+        [
+          27,
+          -9,
+          -9
+        ],
+        [
+          -9,
+          27,
+          -9
+        ],
+        [
+          -9,
+          -9,
+          27
+        ]
+      ],
+      "cross_overlap_det": 11664,
+      "doublet_2_1_overlap_ratio": "1",
+      "singlet_democratic_overlap_ratio": "1/4",
+      "singlet_cross_sheet_leakage_fraction": "15/16",
+      "wA2_s3_commutant_max_commutator_error_85dps": "0.0",
+      "wA2_s3_doublet_degeneracy_residual_85dps": "0.0",
+      "wA2_s3_reactor_coupling_residual_85dps": "0.0"
+    },
+    "part3_quadSixI_tm1_projectors_and_tm1_vs_tm2_discriminator": {
+      "selected": "none",
+      "constructive_integer_witnesses": {
+        "tm1MaximalCpWitness_0_2": {
+          "t1": 0,
+          "t2": 2,
+          "jarlskog_imSigmaI": -600,
+          "octant_reSigma": 0
+        },
+        "tm1OctantShiftedWitness_1_2": {
+          "t1": 1,
+          "t2": 2,
+          "jarlskog_imSigmaI": -1152,
+          "octant_reSigma": -32
+        }
+      },
+      "q0_benchmark_angles": {
+        "sin2_theta13_h0sq_over_2_85dps": "0.02185310426626099470100966783869415488410698035675305451797539842764514018446895118197",
+        "sin_theta13_q0_85dps": "0.1478279549552823743621766322750309206704638208944479619309340811762460361535911821217",
+        "closed_form_cayley_radius_r_q0_85dps": "0.1301927703959258203483295331791472325607997027632133816208996581930581458281033810100",
+        "sin2_theta12_TM1_q0_85dps": "0.3184391121881761340223624798461688781849834255930466856331375271796313586071528508863",
+        "sin2_theta12_TBM_exact_85dps": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "sin2_theta12_TM2_q0_85dps": "0.3407804439059119329888187600769155609075082872034766571834312364101843206964235745569",
+        "tm2_minus_tm1_solar_gap_85dps": "0.02234133171773579896645628023074668272252486161042997155029370923055296208927072367062",
+        "abs_J_CP_TM1_at_t1_zero_85dps": "0.03368186931342932064163061058964902668604733217158807821109809287308335420578214248299",
+        "hecke_H3_sin2_2thetaC_q0_85dps": "0.01852159623319305115904201130862735986591730928843702629312993004814700550698037583520",
+        "hecke_H3_sin_thetaC_q0_85dps": "0.06820586880525180225004037144601263513086508260125858887770460129023802453383217844274",
+        "cabibbo_to_reactor_sine_ratio_q0_85dps": "0.4613868116208732304139058999234044554513812119902041524231510739011496599728001850878"
+      },
+      "evaluated_tm1_points": {
+        "mu_tau_reflection_t1_zero": {
+          "t1_85dps": "0.0",
+          "t2_85dps": "0.1301927703959258203483295331791472325607997027632133816208996581930581458281033810100",
+          "sin2_theta13_85dps": "0.02185310426626099470100966783869415488410698035675305451797539842764514018446895118197",
+          "sin2_theta12_TM1_85dps": "0.3184391121881761340223624798461688781849834255930466856331375271796313586071528508863",
+          "sin2_theta23_TM1_85dps": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "jarlskog_J_CP_85dps": "0.03368186931342932064163061058964902668604733217158807821109809287308335420578214248299",
+          "abs_jarlskog_J_CP_85dps": "0.03368186931342932064163061058964902668604733217158807821109809287308335420578214248299"
+        },
+        "h0_octant_perturbed_phase": {
+          "t1_85dps": "0.02664215200750833346213921858086849756350548062404827184648596490031318352087139624958",
+          "t2_85dps": "0.1274376443590161406170576486221247361355886478365246542493516150750327115534805533519",
+          "sin2_theta13_85dps": "0.02185310426626099470100966783869415488410698035675305451797539842764514018446895118197",
+          "sin2_theta12_TM1_85dps": "0.3184391121881761340223624798461688781849834255930466856331375271796313586071528508863",
+          "sin2_theta23_TM1_85dps": "0.4577208946149535519540065668297646101969532007593238924046644299629365790503004829841",
+          "jarlskog_J_CP_85dps": "0.03296909705399422806288793197907640766858383360900024200991372426452122693031292418626",
+          "abs_jarlskog_J_CP_85dps": "0.03296909705399422806288793197907640766858383360900024200991372426452122693031292418626"
+        }
+      },
+      "max_unitarity_residual_85dps": "8.565876642829040728367735628618945401277849843861864962026271458419693056125725506325e-97",
+      "max_quadSixI_vs_direct_projector_residual_85dps": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "max_idempotency_orthogonality_residual_85dps": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95"
+    },
+    "part4_odd_torus_fission_and_tau_carrier_census": {
+      "selected": "none",
+      "qOdd3_q0_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "qOdd5_q0_85dps": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+      "qOdd7_q0_85dps": "7.625342037132496956701417629892559246231369862099751206274393560130805025384450350733",
+      "qOdd9_q0_85dps": "10.36351758814481461547600523561812333604877363511273756949721832282550002549818579397",
+      "qOdd3_at_q0_cubed_companion_85dps": "3.404900761805598711740984376898657794998921559876600532481161737690999219924244131319",
+      "bezout_qOdd3_qOdd5_value_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "bezout_qOdd3_qOdd7_value_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fission_qOdd9_residual_85dps": "0.0",
+      "cyclic_trace_qOdd3_sq_minus_1_85dps": "8.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+      "codata_2022_reference_ratios": {
+        "source": "qou_substrate.codata (NIST CODATA 2022 allascii.txt)",
+        "tau_electron_mass_ratio": "3477.23",
+        "tau_electron_mass_ratio_unc": "0.23",
+        "muon_electron_mass_ratio": "206.7682827",
+        "muon_electron_mass_ratio_unc": "0.0000046",
+        "proton_electron_mass_ratio": "1836.152673426",
+        "proton_electron_mass_ratio_unc": "0.000000032",
+        "derived_tau_muon_mass_ratio": "16.8170",
+        "derived_tau_proton_mass_ratio": "1.89376"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

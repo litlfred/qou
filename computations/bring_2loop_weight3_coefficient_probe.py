@@ -48,7 +48,14 @@ Run:  python3 bring_2loop_weight3_coefficient_probe.py
 """
 from __future__ import annotations
 
-import json
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 
@@ -74,12 +81,15 @@ def L3(z):
 
 
 def main() -> int:
-    q_path = HERE / "q-pinning-50-digit.witness.json"
-    q0 = mpf(json.load(q_path.open())["derived_50_digit"]["q"])
+    # Muon pin through the q_parameter API, not a direct witness read
+    # (qou-aj91); same 70-digit string as derived_50_digit.q.
+    from qou_substrate.constants import q_muon_at
+    from mpmath import nstr
+    q0 = mpf(nstr(q_muon_at(70), 70, strip_zeros=False))
     phi = (1 + sqrt(5)) / 2
 
-    alpha = 1 / mpf("137.035999084")
-    codata_inv = mpf("137.035999084")
+    alpha = 1 / _ALPHA_EM_INV
+    codata_inv = _ALPHA_EM_INV
     # Physical q0 uncertainty: the muon anchor m_mu/m_e is CODATA-known to
     # ~22 ppb; propagated through q0 it is ~3 ppb (parent audit sec B.3.3).
     # The witness sigma_q0_absolute (~3.2e-12) is the numerical PIN precision,

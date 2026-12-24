@@ -36,7 +36,7 @@ from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
-import numpy as np
+import mpmath as mp
 
 _HERE = Path(__file__).resolve().parent
 _QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -47,104 +47,142 @@ for _p in (str(_HERE),
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
+from _precision import fmt, set_compute_dps  # noqa: E402
+
+DPS = 85
+set_compute_dps(DPS)
+
 from vsepr_c2v_stationary import c2v_vsepr_stationary  # noqa: E402 — certified stationary point (Krawczyk cut)
 from witness_base import WitnessBuilder
-from pyhecke.gram import z, nf_tr, nf_of_word, W_SYM, W_STD
-from q_parameter import Q as q0, Q_INV as qi, HA as h
+from pyhecke.gram import _nf_of_word_mp
+from q_parameter import q_at
 
-THETA0 = _NI.TETRAHEDRAL_ANGLE_DEG_4DP
-THETA_OBS = _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK
+q0 = q_at(DPS)
+qi = mp.mpf(1) / q0
+h = q0 - qi
+z = q0 ** 3 / (q0 ** 2 + 1)
+_q2 = q0 ** 2
+_denom_w = _q2 ** 2 + 4 * _q2 + 1
+W_SYM = _q2 / _denom_w
+W_STD = (_q2 + 1) ** 2 / _denom_w
+_TR_M = [mp.mpf(1), z, z, z ** 2, z ** 2, h * z ** 2 + z]
+
+THETA0_STR = str(_NI.TETRAHEDRAL_ANGLE_DEG_4DP)
+THETA_OBS_STR = str(_NI.ANGLE_H2O_HOH_DEG_TEXTBOOK)
+THETA0 = mp.mpf(THETA0_STR)
+THETA_OBS = mp.mpf(THETA_OBS_STR)
 
 
-def vsepr_angle(wH, wL, theta0: float, n: float = 1.0) -> float:
+def _tr_word_mp(word) -> mp.mpf:
+    nf = _nf_of_word_mp(word, h)
+    return mp.fsum(nf[i] * _TR_M[i] for i in range(6))
+
+
+def _fmt(v) -> str:
+    return fmt(v, strip_zeros=True)
+
+
+def vsepr_angle(wH, wL, theta0, n: int = 1) -> mp.mpf:
     """H–A–H angle (deg) at the minimum of the C2v two-weight energy.
 
     Was scipy Nelder–Mead from (theta0, theta0); now the certified stationary
-    point (vsepr_c2v_stationary), which needs no start and agrees with the
-    old minimiser to its xatol. theta0 is kept for the call signature."""
-    return float(c2v_vsepr_stationary(wH, wL, n)[0])  # float64-ok: this probe works in float64 (bisection, batteries)
+    point (vsepr_c2v_stationary) at 85-dps Arb ball precision. theta0 is kept
+    for the call signature."""
+    return c2v_vsepr_stationary(wH, wL, n, dps=DPS)[0]
 
 
-def _bisect(fun, lo, hi, target, tol=1e-7, iters=80):
-    flo, fhi = fun(lo) - target, fun(hi) - target
+def _bisect(fun, lo, hi, target, tol=None, iters: int = 240) -> mp.mpf:
+    lo_m = mp.mpf(lo)
+    hi_m = mp.mpf(hi)
+    tgt_m = mp.mpf(target)
+    tol_m = mp.mpf("1e-70") if tol is None else mp.mpf(tol)
+    half = mp.mpf(1) / 2
+    flo, fhi = fun(lo_m) - tgt_m, fun(hi_m) - tgt_m
     if flo * fhi > 0:
         raise SystemExit("bisection bracket failure")
     for _ in range(iters):
-        mid = 0.5 * (lo + hi)
-        fm = fun(mid) - target
-        if abs(fm) < tol:
+        mid = half * (lo_m + hi_m)
+        fm = fun(mid) - tgt_m
+        if abs(fm) < tol_m:
             return mid
         if flo * fm <= 0:
-            hi, fhi = mid, fm
+            hi_m, fhi = mid, fm
         else:
-            lo, flo = mid, fm
-    return 0.5 * (lo + hi)
+            lo_m, flo = mid, fm
+    return half * (lo_m + hi_m)
 
 
 def main() -> None:
     # Witness built up front so durationMs covers the compute (per review).
-    w = WitnessBuilder("h2o-angle-gb-truncation-inverse", engine="python")
-    w_sigma = float(nf_tr(nf_of_word((0,))))        # z
-    w_eminus = float(nf_tr(nf_of_word((0, 1, 0))))  # h z² + z
-    w_Lplus = float(nf_tr(nf_of_word((0, 1))))      # z²
+    w = WitnessBuilder("h2o-angle-gb-truncation-inverse", engine="mpmath")
+    w_sigma = _tr_word_mp((0,))        # z
+    w_eminus = _tr_word_mp((0, 1, 0))  # h z² + z
+    w_Lplus = _tr_word_mp((0, 1))      # z²
 
     print("=" * 72)
     print("H₂O angle — GB-truncation INVERSE probe (compare, don't wire)")
     print("=" * 72)
-    print(f"  q₀={q0:.10f}  z={z:.10f}  h={h:.10f}")
+    print(f"  q₀={float(q0):.10f}  z={float(z):.10f}  h={float(h):.10f}")
 
     # 1. inverse solves
     f_star = _bisect(
         lambda f: vsepr_angle(w_sigma, w_eminus + f * w_Lplus, THETA0),
-        0.0, 1.0, THETA_OBS)
+        0, 1, THETA_OBS)
     r_star = (w_eminus + f_star * w_Lplus) / w_sigma
     r_star_direct = _bisect(
-        lambda r: vsepr_angle(1.0, r, THETA0), 1.0, 2.0, THETA_OBS)
-    print(f"\n  f* (fraction of L₊ on the lone) = {f_star:.6f}")
-    print(f"  r* = w_L/w_H at 104.5°          = {r_star:.6f} "
-          f"(direct: {r_star_direct:.6f})")
+        lambda r: vsepr_angle(mp.mpf(1), r, THETA0), 1, 2, THETA_OBS)
+    print(f"\n  f* (fraction of L₊ on the lone) = {float(f_star):.6f}")
+    print(f"  r* = w_L/w_H at 104.5°          = {float(r_star):.6f} "
+          f"(direct: {float(r_star_direct):.6f})")
 
     # 2. derived-candidate batteries
-    two_q = float(q0 + qi)            # [2]_q
-    three_q = float(q0**2 + 1 + qi**2)  # [3]_q
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    three = mp.mpf(3)
+    two_q = q0 + qi                     # [2]_q
+    three_q = q0 ** 2 + one + qi ** 2   # [3]_q
     f_cands = {
-        "1/3": 1/3, "1/2": 0.5, "z": float(z), "z^2": float(z)**2,
-        "h": float(h), "h*z": float(h*z), "2*h*z": float(2*h*z),
-        "1/[2]_q": 1/two_q, "1/[2]_q^2": 1/two_q**2,
-        "1/[3]_q": 1/three_q, "2/[3]_q": 2/three_q,
-        "W_SYM": float(W_SYM), "W_STD": float(W_STD),
-        "h*[2]_q": float(h)*two_q, "q-1": float(q0)-1,
-        "(q-1)*2": 2*(float(q0)-1), "1-z": 1-float(z),
+        "1/3": one / three, "1/2": one / two, "z": z, "z^2": z ** 2,
+        "h": h, "h*z": h * z, "2*h*z": two * h * z,
+        "1/[2]_q": one / two_q, "1/[2]_q^2": one / (two_q ** 2),
+        "1/[3]_q": one / three_q, "2/[3]_q": two / three_q,
+        "W_SYM": W_SYM, "W_STD": W_STD,
+        "h*[2]_q": h * two_q, "q-1": q0 - one,
+        "(q-1)*2": two * (q0 - one), "1-z": one - z,
     }
     r_cands = {
-        "1+h*z (leading)": 1+float(h*z), "1+h": 1+float(h),
-        "q": float(q0), "q^2": float(q0)**2,
-        "1+2hz": 1+2*float(h*z), "(1+hz)^2": (1+float(h*z))**2,
-        "1+hz+z^2": 1+float(h*z)+float(z)**2,
-        "1+hz+z^3": 1+float(h*z)+float(z)**3,
-        "[3]_q/[2]_q": three_q/two_q,
-        "[2]_q^2/[3]_q": two_q**2/three_q,
-        "(q^2+1)/[2]_q": (float(q0)**2+1)/two_q,
-        "1+z/2": 1+float(z)/2, "1+h+h*z^2": 1+float(h)+float(h)*float(z)**2,
-        "sqrt(q)": float(q0)**0.5,
+        "1+h*z (leading)": one + h * z, "1+h": one + h,
+        "q": q0, "q^2": q0 ** 2,
+        "1+2hz": one + two * h * z, "(1+hz)^2": (one + h * z) ** 2,
+        "1+hz+z^2": one + h * z + z ** 2,
+        "1+hz+z^3": one + h * z + z ** 3,
+        "[3]_q/[2]_q": three_q / two_q,
+        "[2]_q^2/[3]_q": (two_q ** 2) / three_q,
+        "(q^2+1)/[2]_q": (q0 ** 2 + one) / two_q,
+        "1+z/2": one + z / two, "1+h+h*z^2": one + h + h * (z ** 2),
+        "sqrt(q)": mp.sqrt(q0),
     }
 
     def tier(dev):
         a = abs(dev)
-        return ("EXACT-class" if a < 0.1 else
-                "near-match" if a < 1.0 else
-                "weak" if a < 5.0 else "no")
+        return ("EXACT-class" if a < mp.mpf("0.1") else
+                "near-match" if a < one else
+                "weak" if a < mp.mpf(5) else "no")
 
     def battery(name, val, cands):
-        print(f"\n  {name} = {val:.6f} — derived-candidate battery:")
+        print(f"\n  {name} = {float(val):.6f} — derived-candidate battery:")
         rows = []
-        for label, c in sorted(cands.items(), key=lambda kv: abs(kv[1]-val)):
-            dev = 100*(c-val)/val
-            rows.append({"candidate": label, "value": float(c),
-                         "deviation_pct": float(dev), "tier": tier(dev)})
+        for label, c in sorted(cands.items(), key=lambda kv: abs(kv[1] - val)):
+            dev = mp.mpf(100) * (c - val) / val
+            rows.append({"candidate": label, "value": _fmt(c),
+                         "deviation_pct": _fmt(dev), "tier": tier(dev),
+                         "_val": c, "_dev": dev})
         for rrow in rows[:6]:
-            print(f"    {rrow['candidate']:<28}{rrow['value']:>10.6f}"
-                  f"{rrow['deviation_pct']:>+9.3f}%   {rrow['tier']}")
+            print(f"    {rrow['candidate']:<28}{float(rrow['_val']):>10.6f}"
+                  f"{float(rrow['_dev']):>+9.3f}%   {rrow['tier']}")
+        for rrow in rows:
+            rrow.pop("_val", None)
+            rrow.pop("_dev", None)
         return rows
 
     f_rows = battery("f*", f_star, f_cands)
@@ -153,31 +191,33 @@ def main() -> None:
     # 3. forward-evaluate top structural candidates
     print(f"\n  forward check (top candidates → angle):")
     fwd = {}
-    for label, c in [("f=1/3", 1/3), ("f=1/[3]_q", 1/three_q),
-                     ("f=z^2", float(z)**2), ("f=h", float(h)),
-                     ("f=1/2", 0.5)]:
+    for label, c in [("f=1/3", one / three), ("f=1/[3]_q", one / three_q),
+                     ("f=z^2", z ** 2), ("f=h", h),
+                     ("f=1/2", one / two)]:
         th = vsepr_angle(w_sigma, w_eminus + c * w_Lplus, THETA0)
-        fwd[label] = {"fraction": float(c), "theta_deg": th,
-                      "miss_deg": th - THETA_OBS}
-        print(f"    {label:<12} f={c:.6f} → θ = {th:8.3f}°  "
-              f"(miss {th-THETA_OBS:+.3f}°)")
+        fwd[label] = {"fraction": _fmt(c), "theta_deg": _fmt(th),
+                      "miss_deg": _fmt(th - THETA_OBS)}
+        print(f"    {label:<12} f={float(c):.6f} → θ = {float(th):8.3f}°  "
+              f"(miss {float(th - THETA_OBS):+.3f}°)")
 
     # 4. kernel-robustness scan — the tiering gate for the r* candidates
-    q2 = float(q0) ** 2
-    one_zhalf = 1 + float(z) / 2
+    q2 = q0 ** 2
+    one_zhalf = one + z / two
     print(f"\n  kernel-robustness of r* (tiering gate; n=1 Coulomb is the "
           f"physical kernel):")
     kern = {}
-    for n_k in (1.0, 2.0, 3.0, 6.0):
-        rs = _bisect(lambda r: vsepr_angle(1.0, r, THETA0, n_k),
-                     1.0, 4.0, THETA_OBS)
+    for n_k in (1, 2, 3, 6):
+        rs = _bisect(lambda r, nk=n_k: vsepr_angle(one, r, THETA0, nk),
+                     1, 4, THETA_OBS)
+        dev_q2 = mp.mpf(100) * (q2 - rs) / rs
+        dev_1zh = mp.mpf(100) * (one_zhalf - rs) / rs
         kern[f"n={n_k:g}"] = {
-            "r_star": rs,
-            "dev_q2_pct": float(100 * (q2 - rs) / rs),
-            "dev_1_plus_z_half_pct": float(100 * (one_zhalf - rs) / rs),
+            "r_star": _fmt(rs),
+            "dev_q2_pct": _fmt(dev_q2),
+            "dev_1_plus_z_half_pct": _fmt(dev_1zh),
         }
-        print(f"    n={n_k:<4g} r*={rs:.6f}  dev(q²)={100*(q2-rs)/rs:+.3f}%  "
-              f"dev(1+z/2)={100*(one_zhalf-rs)/rs:+.3f}%")
+        print(f"    n={n_k:<4g} r*={float(rs):.6f}  dev(q²)={float(dev_q2):+.3f}%  "
+              f"dev(1+z/2)={float(dev_1zh):+.3f}%")
     print("    → both candidates are near-matches ONLY at the Coulomb kernel "
           "(n=1); kernel-conditional.")
 
@@ -193,13 +233,13 @@ def main() -> None:
         "requiring a derivation + cross-anchor stability before any wiring."
     )
     w.set_content_block("prop:h2o-bond-angle-shift")
-    w.add_parameter("q", float(q0))
-    w.add_parameter("z", float(z))
-    w.add_parameter("h", float(h))
-    w.add_data("theta_observed_deg", THETA_OBS)
-    w.add_data("f_star", f_star)
-    w.add_data("r_star", r_star)
-    w.add_data("r_star_direct", r_star_direct)
+    w.add_parameter("q", _fmt(q0))
+    w.add_parameter("z", _fmt(z))
+    w.add_parameter("h", _fmt(h))
+    w.add_data("theta_observed_deg", THETA_OBS_STR)
+    w.add_data("f_star", _fmt(f_star))
+    w.add_data("r_star", _fmt(r_star))
+    w.add_data("r_star_direct", _fmt(r_star_direct))
     w.add_data("f_candidates_ranked", f_rows)
     w.add_data("r_candidates_ranked", r_rows)
     w.add_data("forward_checks", fwd)
@@ -208,17 +248,17 @@ def main() -> None:
     w.add_assertion(
         "inverse solve reproduces the observed angle",
         computed=bool(abs(vsepr_angle(
-            w_sigma, w_eminus + f_star * w_Lplus, THETA0) - THETA_OBS) < 1e-3),
+            w_sigma, w_eminus + f_star * w_Lplus, THETA0) - THETA_OBS) < mp.mpf("1e-12")),
         expected=True,
         source="bisection on the VSEPR minimiser",
     )
     w.add_data(
         "finding",
-        f"f* = {f_star:.6f} (fraction of the L₊ quadratic on the lone pair "
+        f"f* = {float(f_star):.6f} (fraction of the L₊ quadratic on the lone pair "
         f"that lands exactly on 104.5°); best derived candidate: "
-        f"{best_f['candidate']} = {best_f['value']:.6f} "
-        f"({best_f['deviation_pct']:+.3f}%, {best_f['tier']}). r* = "
-        f"{r_star:.6f}. Tiered comparison only — no wiring; promoting a "
+        f"{best_f['candidate']} = {float(mp.mpf(best_f['value'])):.6f} "
+        f"({float(mp.mpf(best_f['deviation_pct'])):+.3f}%, {best_f['tier']}). r* = "
+        f"{float(r_star):.6f}. Tiered comparison only — no wiring; promoting a "
         "candidate requires a structural derivation (e.g. sharing of the L₊ "
         "pair between domains, or a quantum-dimension normalisation) plus "
         "stability checks. KERNEL SCAN (demotion): the q² and 1+z/2 "

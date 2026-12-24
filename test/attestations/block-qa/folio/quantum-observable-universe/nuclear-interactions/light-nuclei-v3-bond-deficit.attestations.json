@@ -56,6 +56,22 @@
         "reviewed_at": "2026-12-14T21:12:09.975Z",
         "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
         "notes": "PR #14400 (#14394 group C) changed only the 'Evaluation at the input q_0' paragraph (light-nuclei-v3-bond-deficit.md:18): dropped ', with no Lean' (moved to a .ts author note). The paragraph still says the q_0 values are an evaluation of the item-2 closed form and not part of the proposition; the proof block (light-nuclei-v3-bond-deficit-proof.md:18) keeps it outside the proof. Items 1-2 unchanged and still match lightNuclei_v3_bond_deficit_package (lean/QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean:500). Lean file unchanged vs main."
+      },
+      {
+        "field_hash": {
+          "md": "f811ed286448",
+          "ts": "74e6ff4d1ca9",
+          "lean": "31b6ca693cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:53:12.517834Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Items 1-2 vs lean/QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean lightNuclei_v3_bond_deficit_package (:500): trV3Core/trV3TwoBond are computed from an explicit permutation-basis Ocneanu-Markov evaluator (trBasis, ME) with Hecke/braid/Markov sanity identities (me_h4_hecke_and_markov_identities); closed forms, difference, vanishing on z^2-hz-1=0, convention-D cleared identities, field form with IsUnit q, q^2+1, denominator (= md's nonzero hypotheses), and h^4/h^6 remainder with IsUnit 4 - all match. The q0 evaluation paragraph is explicitly outside the proposition with no Lean (owner cards 2026-12-07/12-11). Compiled clean 2026-12-18. Note: proof item 2 pastes a linear_combination certificate; an explanation via h^2+4=(q+q^-1)^2 and z(q+q^-1)=q^2 would read better (exposition, not agreement)."
       }
     ]
   }
