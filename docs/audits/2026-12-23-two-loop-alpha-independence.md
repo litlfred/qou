@@ -3,27 +3,46 @@
 Conjecture: `conj:alpha-em-two-loop-bloch-schwinger`. Beans `qou-3l2l`, `qou-l4t2`, `qou-amvo`.
 No measured value enters any statement or proof.
 
-## Standing with respect to the postulates (2026-12-24, read this first)
+## What is given and what is assumed (2026-12-24, corrected the same day; read this first)
 
-**No term of the formula below follows from the postulates of the paper.** The tree term `q[9][10]`, the zero mode `2/(3π)`,
-the one-loop factor `[2]/(8π)`, its correction `h²` and the two-loop term are all assumed. The results of this note
-say what follows once some of these terms are granted. They do not derive α.
+An earlier version of this section measured the formula against the three definitions of a quantum universe only. The
+paper has more inputs: its named choices, its three calibrations and the owner's rulings. They count as given. This is
+the corrected list.
 
-What the postulates leave open:
+| Item | Status against the paper |
+|---|---|
+| The value of `q` | **Given**: the second calibration fixes it. The three definitions alone leave it open (Lean, thread on the Coulomb potential and α, not merged) |
+| Tree term `q[9][10]` | **Given** by `prop:em-coupling-projection`, where α is defined as a normalised trace. `conj:em-coupling-bring-zero-mode` still lists the coefficient `[10]` as an assumption |
+| Zero mode `2/(3π)` | **Conjectured.** The ratio `b₁/Area` is proved. That it is added to `1/α` is an assumption the paper states |
+| One-loop factor `[2]/(8π)` | **Assumed**, as the paper says |
+| Its correction `h²` | The form is a hypothesis of `prop:em-coupling-fixed-point`. Within it, `h²` rather than `(1 − q⁻¹)²` is what the paper uses; the 2026-12-18 and 2026-12-19 rulings do the same for the electroweak law |
+| Two-loop term | **Conjectured**; row F7 of the table of free factors, status Open |
+| The connection | **Given**: the twisted Dirac operator from the frame coaction (ruling of 2026-12-21, for the bound electron; applied to the chain on 2026-12-24) |
+| An action for the photon field | **Listed, conditional.** Row 1 of the Standard-Model table (`intro-sm-26-parameters`) is the abelian term `−¼ B²` in four dimensions, with canonical normalisation, status conditional. N64 takes the actions of rows 2, 3 and 33 as long-wavelength effective actions of the lattice; it does not name row 1. The term is not produced by the canonical action, which has no term quadratic in the curvature (`prop:qou-canonical-action`) |
+| The strength of that action | **Not independent of `α`.** Rows 16–20 carry it as `g₁`, with one parameter, `α`, taken from the fixed-point equation for `1/α`. No other statement was found that fixes it: a text search by another thread, not a proof |
 
-| Question | Answer | Kind of evidence |
-|---|---|---|
-| Do they fix `q`? | No. Under the hypotheses of the existence theorem, every admissible twist scalar occurs in some model | proved in Lean by the thread on the Coulomb potential and α, not merged |
-| Do they give the photon field an action? | No. `tr D²` of the twisted Laplacian does not see the twist on any finite graph. `tr D⁴` on a square does, with a coefficient `f₄` that the paper sets to 0 | proved in Lean, draft PR #18809; the value `f₄ = 0` is read from the paper |
-| Does the paper fix the strength of such an action (`f₄` and the edge weights `κ`)? | No statement was found that does | a search of the text, not a proof |
+So what is missing for a derived correction to `α` is a source for the strength of the photon field's action other than the
+formula itself, and a proof of the assumed and conjectured rows. It is not a value for `q`.
 
-So three things are missing before `α` can be computed: a value for `q`, a rule that selects the action, and a rule for
-the edge weights in space. Until then there is no derived quantity to compare the formula with. These results
-belong to other threads and were not re-checked here.
+**Three assumptions of this note do not match the paper.**
 
-**Correction.** In the section on the first coupling below, the coupling `u` was matched to the known factor
-`[2]/(8π)`. That was a search for a term that gives a known number, not a derivation. It stays only as a record,
-and nothing should be built on it.
+1. **The carrier (premise B).** This note puts the photon field on a plane and the Reeb direction, three directions in all. The paper
+   does neither of the things that would support this. For the lattice it chooses the four-dimensional `A₄*` (N64), where a massless
+   gauge field has two transverse modes; row 1 is four-dimensional too. For the zero mode it uses the surface alone, and
+   `photon-ir-zero-mode-bring-mechanism` rejects the product with a circle.
+2. **The continuum (premise C).** N64 says there is no limit of zero spacing, and gives the continuum action an error of order
+   `(a/ξ)²`. The exact `Li₃` needs the continuum plane. So at best the conjecture's `Δ` is a long-wavelength value.
+3. **The photon.** In the paper a photon is the conjugacy class of `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹` on three strands. The gauge
+   field and the amplitude used here are other objects, and no statement links them to it.
+
+The theorems of this note stay true: they say what follows from these assumptions. What changes is that items 7 and 8 of the summary, and
+the mode count, do not support the two-loop conjecture as a statement of this paper.
+
+**Two passages of the paper disagree.** `photon-ir-zero-mode-bring-mechanism` speaks of the Maxwell sector of the categorical Lagrangian;
+`prop:qou-canonical-action` says that no such term occurs in it. This note does not change either.
+
+**Matched, not derived.** In the section on the first coupling, `u` was matched to the known factor `[2]/(8π)`. That was a
+search for a term that gives a known number. It stays only as a record, and nothing should be built on it.
 
 ## Summary
 
@@ -37,7 +56,7 @@ The conjecture says `c = H Δ/(8π)`, where `Δ = ζ(3) − Li₃(q⁻²)`. Its 
    `0 < α` and `T α ≤ 1`, and different `c` give different `α`. So the tree term, the zero mode, the
    one-loop factor and `c ≥ 0` do not decide `c`: at each `q` there is a solution that satisfies the
    conjecture and one that does not. This is independence from *these* statements. The quantum-universe axioms do not
-   mention `α`, so they say nothing about `c` until a definition of `α` ties the two together.
+   mention `α`. The paper's definition of `α` as a trace gives the tree term only, so it does not fix `c` either.
 2. **The statement needs one more condition.** With `α > 0` alone it does not name one number. When
    `π < 48 h` (this holds for every `q ≥ 1.04`) there is a second positive solution, with `T α > 1`.
    The condition `T α ≤ 1` is now part of the conjecture (owner card, 2026-12-23). The solution then exists and is unique for every `q > 1`
@@ -70,8 +89,8 @@ item 1.
 | Missing statement | Status |
 |---|---|
 | **A. Slot.** The α² term is a thermal free energy at all, in the form `c = r H F` | premise. The equation for `α` is not yet derived from a functional. A proposal for one is below; it turns A into a condition on one coupling |
-| **B. Carrier.** The field is a Bose gauge field on the three-dimensional contact space | premise. It replaces three earlier ones: one mode, Bose statistics in place of the quantum plane, one species |
-| **C. Continuum.** The plane of momenta is the continuum plane | premise. On a lattice the sum is not `Li₃` at any fixed spacing |
+| **B. Carrier.** The field is a Bose gauge field on the three-dimensional contact space | premise. It replaces three earlier ones: one mode, Bose statistics in place of the quantum plane, one species. It does not match the paper (see the first section) |
+| **C. Continuum.** The plane of momenta is the continuum plane | premise. On a lattice the sum is not `Li₃` at any fixed spacing, and N64 keeps the spacing |
 | **D. The number `r = 1/4`.** | premise. It is `1/g` for genus `g = 4` when the 8 is read as `b₁ = 2g` |
 
 What B replaces, and why:
@@ -111,6 +130,9 @@ line is a thermal line; which physical object carries it is missing statement B.
 
 **Status: proposal. It is not in the paper, and it does not prove the conjecture.** It addresses the
 status line of premise A: until now there was no functional whose second order could be compared with `F`.
+
+The paper already defines `α` as a normalised trace, which gives the tree term only. This is a second definition, and its
+agreement with the first at tree level is put in by hand, through `T`.
 
 **Definition.** Let `A` be the amplitude of the photon's zero mode, with `N` real components and weight
 `e^{−S(A)}`, where
@@ -175,14 +197,14 @@ The first condition is `(N+2) u = H = [2]/(8π)`. It is **not derived**. What wa
 4. **One local coupling cannot serve every genus**, if `H` is read as `[2]/(π b₁)`. It would need `2 g λ < [2]` at every
    genus `g ≥ 2`, which fails for large `g` (`contact_not_universal`). This uses the genus as a test only; the paper needs `g = 4`.
 
-**The two readings of `8π` matter here.** The Lean file `BringSchwingerNormalizationDerivation` reads it as `π b₁`. The audit
-[`2026-07-18-alpha-em-gauss-bonnet-measure.md`](2026-07-18-alpha-em-gauss-bonnet-measure.md) reads `1/(8π)` as a number that does not depend on the
-genus. Items 1 and 4 use the first reading. Under the second, item 1 gives no explanation of the 8, and item 4
-does not apply. The two agree only at genus 4, and nothing proved so far chooses between them.
+**Which reading of `8π` the paper uses.** The paper reads it as `π b₁`: `photon-ir-zero-mode-bring-mechanism` writes
+`8π = π · dim H¹`, and the Lean file `BringSchwingerNormalizationDerivation` does the same. The audit
+[`2026-07-18-alpha-em-gauss-bonnet-measure.md`](2026-07-18-alpha-em-gauss-bonnet-measure.md) proposed a reading that does not depend on the genus; the paper
+did not adopt it. Neither reading derives the factor.
 
-**Verdict.** The first coupling is not derived. Under the first reading and with `N = b₁`, the 8 is the average in the
+**Verdict.** The first coupling is not derived. With `N = b₁`, the 8 is the average in the
 definition; `[2]/π` has no source. Both the definition and the target were inputs, so this is not
-evidence for the formula. The question to ask is the one in the first section: which action, if any, do the postulates select?
+evidence for the formula. The question to ask is the one in the first section: what fixes the strength of the photon field's action?
 
 ## Lean
 
