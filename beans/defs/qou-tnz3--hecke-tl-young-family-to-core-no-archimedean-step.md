@@ -8,7 +8,7 @@ tags:
     - transcendental
     - strangler
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-24T07:21:32Z
+updated_at: 2026-12-24T08:12:25Z
 parent: qou-tnz0
 ---
 
@@ -35,3 +35,8 @@ Claimed by 'Work the backlog, lane 2 of 3' (06:30Z refill).
 ## 2026-12-24, backlog lane 2 (evening)
 
 2026-12-24 07:40Z lane 2: batch 1 PR #18764 (issue #18742), branch claude/tnz3-lane2-*: QCltMarkovSpectralMeasure (debt 5->0, Core/QCltMarkovLevelOne over CommRing) and YoungDiagramPincerRemainderBounds (debt 5->0, Core/YoungDiagramPincerCertificate over N/Z). Note: QCltMarkovJonesSymmetric/Root rows are Matrix statements; moving them to Core trips the matrix-use ratchet, so they need an End restatement first.
+
+
+## 2026-12-24, backlog lane 2 (evening)
+
+2026-12-24 08:45Z lane 2: batch 2 PR #18837 (A2MomentSkeleton debt 2->0, Core/A2MomentSkeletonWitness over ordered comm rings). Remaining Hecke/TL/Young rows checked and left: jones_variance_pos (6 ℝ call sites with δ⁻¹); qFactReal_pos and isSemisimpleRing_H2A_real (definitions over ℝ upstream); ann_sMat_of_ann, JonesSymmetric/JonesRoot rows (Matrix); others are extra archimedean steps (chain splits, not Core moves).
