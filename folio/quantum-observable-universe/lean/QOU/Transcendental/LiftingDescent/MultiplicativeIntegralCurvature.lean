@@ -97,11 +97,7 @@ the difference of the two ordered 1-step expansions `(1 + A_ρ)(1 + B_q)` and
 `(1 + B_q)(1 + A_ρ)` is the commutator `[A_ρ, B_q] = A_ρ B_q − B_q A_ρ`. -/
 theorem bch_first_order_commutator_defect {R : Type*} [Ring R] (A_ρ B_q : R) :
     (1 + A_ρ) * (1 + B_q) - (1 + B_q) * (1 + A_ρ) = A_ρ * B_q - B_q * A_ρ := by
-  have h1 : (1 + A_ρ) * (1 + B_q) = (1 + A_ρ + B_q) + A_ρ * B_q := by
-    rw [mul_add, mul_one, add_mul, one_mul, ← add_assoc]
-  have h2 : (1 + B_q) * (1 + A_ρ) = (1 + A_ρ + B_q) + B_q * A_ρ := by
-    rw [mul_add, mul_one, add_mul, one_mul, ← add_assoc, add_right_comm (1 : R) B_q A_ρ]
-  rw [h1, h2, add_sub_add_left_eq_sub]
+  noncomm_ring
 
 /-- **Identification of `Φ_n(x; q)` as a discrete Yekutieli holonomy (`qou-zbcj`).**
 The Part-B partial product `∏_{k < n} (1 − x q^k)⁻¹` equals `partBHolonomy x q n`. -/

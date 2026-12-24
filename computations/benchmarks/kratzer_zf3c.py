@@ -9,6 +9,7 @@ ground states, cm^-1. Comparison only; never used in any proof. Exact rational a
 import json
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 import sympy as sp
 
@@ -72,4 +73,5 @@ out = {"bean": "qou-zf3c", "route": "Kratzer from prop:rydberg-scale-balance",
        "dunham": {"a1": -2, "a2": 3}, "prediction": "omega_e x_e / B_e = 3",
        "source": "NIST Chemistry WebBook SRD 69 (Huber & Herzberg 1979)",
        "rows": rows, "median_abs_dev": str(median), "median_abs_dev_decimal": _dec(median), "O1_pass": o1, "O2_pass": o2}
-Path(__file__).with_name("kratzer-zf3c.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+Path(__file__).with_name("kratzer-zf3c.witness.json").write_text(json.dumps(q0_stamped(out, "independent",
+    reason="reads no value of q0: exact Kratzer rational/algebraic anharmonicity ratios against NIST constants"), indent=2) + "\n")

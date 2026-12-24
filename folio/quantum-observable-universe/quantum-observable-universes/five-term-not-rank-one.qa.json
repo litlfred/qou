@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f630b7fc90cc",
+          "ts": "2a85f0b46545",
+          "lean": "c3f4f7cc5ae2",
+          "lean_statement": "90ada4f51b64"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:03:19.537Z",
+        "reviewed_sha": "760fc350b3a9fd84a5edc55ddb9ef866f7f651bb",
+        "evidence": "Hypotheses: integral domain of characteristic zero = [CommRing R][CharZero R][IsDomain R]; non-zero algebra without torsion = [Nontrivial H][NoZeroSMulDivisors R H]; eps = ring hom H -> Q. Relation for 1-xy invertible = FiveTerm (two-sided inverse z). Conclusion: no f0 with every solution c f0 = not_rank_one, word for word. Narrative proof: bracket_fiveTerm (g_{v,w} solves the relation), sol_values (values at 4, -4), sol_fiveTerm (pullback along eps), not_rank_one (2 c2 = 0). Axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Review by the author of the change, not an independent reader. The Hecke example (q, T_i -> 1) and the reading as a statement about the q-dilogarithm evaluation are in the text only."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:03:19.537Z"
+}

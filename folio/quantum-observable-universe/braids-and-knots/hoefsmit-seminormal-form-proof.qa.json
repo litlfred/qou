@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f16a109030be",
+          "ts": "d022f7b34c76"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:46:39.787Z",
+        "reviewed_sha": "09e732563f8c85f2e33c38a3d495bea1eb3775ea",
+        "evidence": "Irreducible, non-isomorphic and exhaustive match isSimpleModule_seminormal, seminormal_not_iso and halverson_ram_theorem_2_4_r1; surjectivity by Jucys-Murphy projections and swaps matches heckeProduct_surjective."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:46:39.787Z"
+}

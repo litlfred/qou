@@ -25,4 +25,4 @@ A molecule is therefore labelled by the pair (strand weights, bond multigraph up
 | CO | UGFAIRIUMAVXCW-UHFFFAOYSA-N | 84 | 3 |
 | HCl | VEXZGXHMUGYJMC-UHFFFAOYSA-N | 108 | 1 |
 
-Database lookups by InChIKey: PubChem (`https://pubchem.ncbi.nlm.nih.gov/#query=<InChIKey>`), Wikidata (property P235, InChIKey), ChEBI (`https://www.ebi.ac.uk/chebi/` search by InChIKey), NIST Chemistry WebBook (`https://webbook.nist.gov/` search by InChI). The molecule table `computations/probes/inchi_braid_map/molecule_table.json` holds the full strings.
+Database lookups by InChIKey: PubChem (`https://pubchem.ncbi.nlm.nih.gov/#query=<InChIKey>`), Wikidata (property P235, InChIKey), ChEBI (`https://www.ebi.ac.uk/chebi/` search by InChIKey), NIST Chemistry WebBook (`https://webbook.nist.gov/` search by InChI). The full strings are kept in the molecule table that accompanies the computation.

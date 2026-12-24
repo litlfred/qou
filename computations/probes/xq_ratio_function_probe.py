@@ -23,7 +23,11 @@ M_P_MEV = "938.27208816"
 Q_NEUTRON_MEV = str(__import__("codata_constants").Q_BETA_MEV)
 
 def main():
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     q_p = q_at(60)
     q_m = q_muon_at(60)
     

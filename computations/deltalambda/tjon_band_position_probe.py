@@ -36,6 +36,7 @@ import json
 import sys
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 ROOT = Path(__file__).resolve().parents[2]
 WIT = ROOT / "computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json"
@@ -97,14 +98,14 @@ def main() -> int:
         print(f"{name:45s} B_t={float(t):7.4f} B_a={float(a):8.4f} "
               f"band=[{float(l):.3f},{float(u):.3f}] {verdict} ({side})")
 
-    OUT.write_text(json.dumps({
+    OUT.write_text(json.dumps(q0_stamped({
         "producer": "computations/deltalambda/tjon_band_position_probe.py",
         "bean": "qou-hjnx",
         "source": "platter2005tjon Fig. 2 (tjonalpha2.ps), digitised from PostScript coordinates",
         "axis_check": {"B_t": f"{float(cx):.4f}", "B_alpha": f"{float(cy):.4f}", "pass": ok_map},
         "rows": rows,
         "scope": "a: consistency with the LO-EFT correlation; nothing fitted or wired",
-    }, indent=1) + "\n")
+    }, "proton"), indent=1) + "\n")
     return 0
 
 

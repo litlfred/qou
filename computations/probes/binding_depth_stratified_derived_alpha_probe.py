@@ -17,7 +17,7 @@ alpha-k-h3-{0..3}.derivation.json) gives at H_3:
 
 i.e. the production tower silently overrides two of the four derived
 values. This probe evaluates the SAME Φ_k pipeline (LR-decomposed free
-chi, cached atom chi witnesses — imports binding_depth_stratified_lr)
+chi, cached atom chi witnesses — helpers carried over from the retired binding_depth_stratified_lr)
 under both assignments and reports the 4-atom ratio table + max/min
 variance for each.
 
@@ -61,15 +61,120 @@ set_compute_dps(85)
 from witness_base import WitnessBuilder
 from codata_constants import M_E_MEV
 from q_parameter import Q_MP as Q0
-from binding_depth_stratified_lr import (
-    B_AME, ZN, load_chi_dict, free_chi_for_atom, phi_k_from_dict,
-)
+import ast  # noqa: E402
+import json  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+from codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION,
+    AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION)
+from mass_at_3A_proper import dim_q, qfac  # noqa: E402
+from lr_coefficients import get_lr_table  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402
+
+# The helpers below were imported from binding_depth_stratified_lr, which the
+# owner retired to fsh-guts on 2026-12-22 (it rests on the fitted
+# E_0_CALIBRATION). None of them uses that constant, so they are carried here
+# verbatim, except that q is now the 50-digit string rather than the float Q.
+COMP = _Path(__file__).resolve().parents[1]
+B_AME = {
+    "D":   AME_B_DEUTERON_MEV_VALIDATION,
+    "T":   AME_B_TRITIUM_MEV_VALIDATION,
+    "3He": AME_B_HE3_MEV_VALIDATION,
+    "4He": AME_B_HE4_MEV_VALIDATION,
+}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
+CHI_FILES = {
+    "p":   "chi-proton-h3-at-q0-50dps.witness.json",
+    "n":   "chi-neutron-h3-at-q0-50dps.witness.json",
+    "D":   "chi-deuteron-h6-at-q0-50dps.witness.json",
+    "T":   "chi-tritium-h9-at-q0-50dps.witness.json",
+    "3He": "chi-helium-3-h9-at-q0-50dps.witness.json",
+    "4He": "chi-helium-4-h12-at-q0-50dps.witness.json",
+}
+
+
+def load_chi_dict(species: str) -> tuple[int, dict]:
+    """Load (n_strands, chi_dict) for species.
+
+    chi_dict: {partition_tuple → mpmath.mpf chi value}.
+    """
+    w = json.loads((COMP / CHI_FILES[species]).read_text())
+    n_strands = int(w["n_strands"])
+    chi_dict = {}
+    for p in w["by_partition"]:
+        lam = p["partition"]
+        if isinstance(lam, str):
+            lam = ast.literal_eval(lam)
+        lam_tup = tuple(lam)
+        chi_dict[lam_tup] = mp.mpf(str(p["chi_lambda"]))
+    return n_strands, chi_dict
+
+def compose_lr(chi_left: dict, chi_right: dict,
+                n_left: int, n_right: int) -> dict:
+    """Compose two chi dictionaries via Littlewood-Richardson.
+
+    Returns chi for the disjoint Hecke product at H_{n_left + n_right}:
+        χ^λ(β_left · β_right) = Σ_{μ⊢n_left, ν⊢n_right} c^λ_{μν}
+                                    · χ^μ(β_left) · χ^ν(β_right)
+    """
+    lr_table = get_lr_table(n_left, n_right)
+    out: dict[tuple, mp.mpf] = {}
+    for (mu, nu, lam), c in lr_table.items():
+        if mu not in chi_left or nu not in chi_right:
+            continue
+        contrib = mp.mpf(c) * chi_left[mu] * chi_right[nu]
+        out[lam] = out.get(lam, mp.mpf(0)) + contrib
+    return out
+
+def free_chi_for_atom(atom: str) -> dict:
+    """Compute χ^λ(T_constit^K) at H_{3A} via iterated LR-composition.
+
+    Arrangement [p_1, ..., p_Z, n_1, ..., n_N] of nucleon braids.
+    """
+    Z, N = ZN[atom]
+    _, chi_p = load_chi_dict("p")
+    _, chi_n = load_chi_dict("n")
+
+    # Iteratively compose nucleon-by-nucleon
+    chi_running = None
+    n_running = 0
+    sequence = ['p'] * Z + ['n'] * N
+    for k, flavor in enumerate(sequence):
+        chi_k = chi_p if flavor == 'p' else chi_n
+        if chi_running is None:
+            chi_running = dict(chi_k)
+            n_running = 3
+        else:
+            chi_running = compose_lr(chi_running, chi_k, n_running, 3)
+            n_running += 3
+    return chi_running
+
+def phi_k_from_dict(chi_dict: dict, n_strands: int, k: int) -> mp.mpf:
+    """Φ_k = Σ_{λ⊢n_strands, depth(λ)=k} ~w_λ · log|χ^λ · dim_q λ|.
+
+    Skips partitions not present in chi_dict (e.g. for ⁴He's partial
+    witness — only 24 / 77 partitions cached, the high-weight ones).
+    """
+    total = mp.mpf(0)
+    q50 = mp.mpf(Q_50_DIGIT_STR)  # 50-digit q, not the 17-digit float (qou-09lg)
+    qfact = qfac(n_strands, q50)
+    for lam, chi in chi_dict.items():
+        if len(lam) - 1 != k:
+            continue
+        dq = dim_q(lam, q50)
+        magnitude = mp.fabs(chi) * dq
+        if magnitude < mp.mpf("1e-30"):
+            continue
+        weight = mp.mpf(str(dq * dq)) / qfact
+        total += weight * mp.log(magnitude)
+    return total
 
 AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 
 def alpha_k_production(k: int) -> mp.mpf:
-    """Production empirical assignment (binding_depth_stratified_lr.alpha_k)."""
+    """Production empirical assignment (as in the retired binding_depth_stratified_lr.alpha_k)."""
     z_mark = Q0**3 / (Q0**2 + 1)
     if k in (0, 1, 3):
         return mp.mpf(1)

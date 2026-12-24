@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3b81f8aa7bf9",
+          "ts": "5df64fd10a8f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18512",
+          "version": "v1"
+        },
+        "reviewed_tree": "f92fa6c891a0bb39b708dc1cc76c8c7b3702a869",
+        "evidence": "Statement and proof compared with BraidKnotOctonion/{TensorPowerCauchy,HeckeCauchyPairing,WeylModuleSeparatedRing,HeckeSemisimpleCriterion}.lean: same hypotheses, same steps",
+        "notes": "Author review for #18512"
+      }
+    ]
+  }
+}

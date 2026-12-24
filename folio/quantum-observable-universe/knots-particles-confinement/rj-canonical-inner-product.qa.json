@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "17f99206ab95",
+          "ts": "b93d5658179d",
+          "lean": "7942f4c3fa05",
+          "lean_statement": "a61b2e7302e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:06:39.389Z",
+        "reviewed_sha": "19043a844b9beb4e3a1583cb1301be119fa8850f",
+        "notes": "Independent review 2026-12-22 (three rounds; two earlier fails fixed): all three parts re-derived by hand and matched with QOU.SchurWeyl.RossoJonesForm.canonical_bilinear_form; topological identifications and the Adams reading of the signs are named as standard inputs."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:06:39.389Z"
+}

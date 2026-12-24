@@ -97,7 +97,8 @@ import _path_bridge  # noqa: E402, F401
 from q_parameter import q_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(70, mp.mp.dps))  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 Q0 = q_at(mp.mp.dps)
 H = Q0 - 1 / Q0
@@ -168,13 +169,13 @@ def main() -> int:
     print(f"    => route B buys ellipticity by DISSOLVING the scale-fixing.")
 
     # ---- PART 2: the tower --------------------------------------------
-    quad = 1 - THETA ** 2 / 2
-    delta = TARGET / quad - 1
+    quad_approx = 1 - THETA ** 2 / 2
+    delta = TARGET / quad_approx - 1
     c2_pred = -U ** 2
     leftover = delta - c2_pred
     print(f"\n[3] WHAT 'NO TOWER' MEANS")
     print(f"    correction needed                     {mp.nstr(TARGET, 14)}")
-    print(f"    1 - theta^2/2 (no cosine, no tower)   {mp.nstr(quad, 14)}")
+    print(f"    1 - theta^2/2 (no cosine, no tower)   {mp.nstr(quad_approx, 14)}")
     print(f"    residual delta                        {mp.nstr(delta, 10)}"
           f"   = {mp.nstr(mp.fabs(delta) / SIGMA, 6)} sigma   <- REAL, not droppable")
     print(f"    what c_2 = -1 predicts, -u^2          {mp.nstr(c2_pred, 10)}"
@@ -300,7 +301,7 @@ def main() -> int:
                 "hecke_eigenvalues": [mp.nstr(Q0, 14), mp.nstr(-1 / Q0, 14)],
                 "moduli": [mp.nstr(Q0, 14), mp.nstr(1 / Q0, 14)]},
             "tower": {
-                "quadratic_only": mp.nstr(quad, 14),
+                "quadratic_only": mp.nstr(quad_approx, 14),
                 "delta": mp.nstr(delta, 12),
                 "delta_sigma": mp.nstr(mp.fabs(delta) / SIGMA, 8),
                 "minus_u_squared": mp.nstr(c2_pred, 12),

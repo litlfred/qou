@@ -52,7 +52,8 @@ from codata_constants import (
     AME_B_TRITIUM_MEV_VALIDATION,
     M_E_MEV,
 )
-from q_parameter import Q as Q0
+from q_parameter import q_at
+Q0 = q_at(mp.mp.dps)
 
 CHI_FILES = {
     "p":   "chi-proton-h3-at-q0-50dps.witness.json",

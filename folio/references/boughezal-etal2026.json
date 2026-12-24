@@ -1,0 +1,52 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "boughezal-etal2026",
+  "library": {
+    "docId": "arxiv-2608.15898v1",
+    "dir": "library/arxiv-2608.15898v1",
+    "pdf": "library/arxiv-2608.15898v1/2608.15898.pdf",
+    "stage": "candidates",
+    "pages": 6,
+    "sections": 2,
+    "arxiv": "2608.15898v1"
+  },
+  "type": "article",
+  "title": "Universality and Kinematic Dependence of Hadronization Effects in DIS Global Event Shapes",
+  "author": [
+    {
+      "family": "Boughezal",
+      "given": "Radja"
+    },
+    {
+      "family": "Cao",
+      "given": "Haotian"
+    },
+    {
+      "family": "Kang",
+      "given": "Zhong-Bo"
+    },
+    {
+      "family": "Liu",
+      "given": "Xiaohui"
+    },
+    {
+      "family": "Mantry",
+      "given": "Sonny"
+    },
+    {
+      "family": "Petriello",
+      "given": "Frank"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2608.15898",
+  "URL": "https://arxiv.org/abs/2608.15898",
+  "note": "PDF library/arxiv-2608.15898v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

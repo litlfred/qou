@@ -67,11 +67,11 @@ from mpmath import mp, mpf, mpc, log, exp, sqrt, pi, polylog, im, re, arg, fabs,
 # stay counted by the raw-float64 ratchet. Bean qou-9tqx.
 from qou_substrate.witness import declared_tolerance as _tol  # noqa: E402
 
-mp.dps = 60
 
-I = mpc(0, 1)
-TWO_PI_I = 2 * pi * I
-OMEGA = exp(I * pi / 3)  # complete-structure shape z1 = z2 = e^{i pi/3}
+with mp.workdps(max(60, mp.dps)):
+    I = mpc(0, 1)
+    TWO_PI_I = 2 * pi * I
+    OMEGA = exp(I * pi / 3)  # complete-structure shape z1 = z2 = e^{i pi/3}
 
 NDIG = 45  # digits to print / serialize
 
@@ -100,7 +100,9 @@ def jacobian(z1, z2):
     return j11, j12, j21, j22
 
 
-def newton_solve(u, z1, z2, tol=mpf("1e-55"), maxit=60):
+def newton_solve(u, z1, z2, tol=None, maxit=60):
+    if tol is None:
+        tol = mpf("1e-55")
     for _ in range(maxit):
         f1, f2 = F(z1, z2, u)
         if fabs(f1) < tol and fabs(f2) < tol:
@@ -333,6 +335,11 @@ def taylor_analysis(s=mpf("1e-5"), deg=11):
 
 
 def main():
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     out = {
         "manifold": "4_1 (m004), 2 ideal tetrahedra",
         "precision_dps": mp.dps,
@@ -489,12 +496,12 @@ def main():
     # ---------------- witness emission (repo conventions) ----------------
     assertions = [
         {"name": "u0_one_loop_equals_pm_sqrt_minus3_over_2",
-         "computed": float(dev), "expected": 0.0,
+         "computed": nstr(dev, 30), "expected": 0.0,
          "passed": bool(dev < mpf("1e-50")), "tolerance": _tol(1e-50),
          "source": "DG 1-loop at the complete structure (Garoufalidis-Sabo "
                    "formula); validates datum + conventions"},
         {"name": "apolynomial_residual_on_branch",
-         "computed": float(max(mpf(p["apoly_residual_plus"]) for p in pairs)),
+         "computed": nstr(max(mpf(p["apoly_residual_plus"]) for p in pairs), 30),
          "expected": 0.0,
          "passed": bool(all(mpf(p["apoly_residual_plus"]) < mpf("1e-55")
                             for p in pairs)),
@@ -502,26 +509,26 @@ def main():
          "source": "deformed shapes lie on the CCGLS A-polynomial branch "
                    "(primary convention cross-check)"},
         {"name": "vol_is_even_in_u",
-         "computed": float(max(mpf(p["vol_asymmetry"]) for p in pairs)),
+         "computed": nstr(max(mpf(p["vol_asymmetry"]) for p in pairs), 30),
          "expected": 0.0,
          "passed": bool(all(mpf(p["vol_asymmetry"]) < mpf("1e-55")
                             for p in pairs)),
          "tolerance": _tol(1e-55),
          "source": "NZ85 volume evenness (control channel)"},
         {"name": "tau_has_genuine_odd_part",
-         "computed": float(max_odd), "expected": 1.0,
+         "computed": nstr(max_odd, 30), "expected": 1.0,
          "passed": bool(not verdict_even), "tolerance": 0.0,
          "source": "pre-registered question: is the deformed 1-loop even? "
                    "NO - odd part O(u) present"},
         {"name": "odd_content_is_exactly_exp_u",
-         "computed": float(mpf(out["even_core"]["max_abs_odd_of_exp_minus_u_tau"])),
+         "computed": nstr(mpf(out["even_core"]["max_abs_odd_of_exp_minus_u_tau"]), 30),
          "expected": 0.0,
          "passed": bool(out["even_core"]["verified"]),
          "tolerance": _tol(1e-40),
          "source": "e^{-u} tau(u) even to ~1e-61 on all rays: "
                    "tau(u) = e^u * tau_even(u), odd part = sinh(u)*tau_even(u)"},
         {"name": "odd_factor_flattening_irreducible",
-         "computed": float(mpf(out["flattening_dependence"]["max_identity_dev"])),
+         "computed": nstr(mpf(out["flattening_dependence"]["max_identity_dev"]), 30),
          "expected": 0.0,
          "passed": bool(mpf(out["flattening_dependence"]["max_identity_dev"])
                         < mpf("1e-50")),

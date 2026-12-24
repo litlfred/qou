@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-26T07:08:31.175888+00:00",
-  "commitSha": "c163685180ca862574e36d7aedf782f27b63e9b0",
+  "computedAt": "2026-12-23T06:50:59.894388+00:00",
+  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "assertions": [
     {
       "name": "bar_involution_sanity",
@@ -12,26 +12,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 64,
   "computation": "qbeta-even-channel-bar-split",
   "scriptFile": "qbeta_even_channel_bar_split_probe.py",
-  "scriptHash": "baea69d56860",
-  "scriptCommitSha": "9d52483f519dfa887dbf3eacd70314e37ae2ee13",
+  "scriptHash": "7927f5ee2ca4",
+  "scriptCommitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b843d058d29dcec6"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

@@ -1,5 +1,6 @@
 import BraidKnotOctonion.AJFigureEight
 import BraidKnotOctonion.AJFigureEightTelescope
+import MathlibExt.UnitSpecialization
 
 /-!
 # QOU.BraidKnot.AJFigureEightAnnihilation
@@ -36,16 +37,20 @@ instance [N0], and a full simulation of this file's `certW` telescope for
   `a₂F(N+2,k) + a₁F(N+1,k) + a₀F(N,k) = certW(k+1) − certW(k)` at
   `k = 0`, `k = 1`, `k ≥ 2`.
 * `certW_top_eq_zero` — `certW(N+2) = 0` (the `risingA` termination zero).
-* `figureEightOperator_annihilates` — the summed telescope, all `N`, all
-  `q ≠ 0`.
+* `figureEightOperator_annihilates_field` — the summed telescope, all `N`, all
+  `q ≠ 0` in a field; `figureEightOperator_annihilates` — the same at every unit
+  of a commutative ring.
 * The **sorry-free instance** `StrongAJFigureEight K` (superseding the
   cited-sorry instance formerly in `AJFigureEight.lean`).
 
 ## Base ring (§7c)
 
-`{K : Type*} [Field K]` (the tower needs `q⁻¹`); `[CharZero K]` only on
-the instance, inherited from its nontriviality witness.  No `ℝ`, no
-ordering, no archimedean constructs.
+The result `figureEightOperator_annihilates` holds at every unit `q` of every
+commutative ring.  The certificate telescope clears denominators in a field; the
+identity is then moved to the ring by `LaurentAtUnit.atUnit_eq_of_field`, since
+both sides are the images of elements of `ℤ[T;T⁻¹]`, which embeds in its field of
+fractions.  The instance asks for `[Algebra ℚ K]`, inherited from its nontriviality
+witness.  No `ℝ`, no ordering, no archimedean constructs.
 -/
 
 namespace QOU.BraidKnot.AJFigureEight
@@ -91,7 +96,7 @@ theorem clearD_shift (q x : K) (k : ℕ) :
     * `k ≥ 2`: `−C·(1−x)(1−qx)·q^k·A(k−2)·B(k) / (q²x⁷·clearD(k))` with
       `C = (qx+1)(qx²−1)(q³x²−1)` — divisions only by powers and `clearD`,
       all nonzero for `q, x ≠ 0`. -/
-def certW (q x : K) : ℕ → K
+noncomputable def certW (q x : K) : ℕ → K
   | 0 => -feRhs q x
   | 1 => -((q * x - 1) ^ 2 * (q * x + 1) * (q * x ^ 2 - 1)
       * (q ^ 3 * x ^ 2 - 1)) / (q ^ 2 * x ^ 8)
@@ -134,7 +139,7 @@ theorem certW_local_step_zero {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) :
   show feCoeff 2 q x + feCoeff 1 q x + feCoeff 0 q x
       = -((q * x - 1) ^ 2 * (q * x + 1) * (q * x ^ 2 - 1)
           * (q ^ 3 * x ^ 2 - 1)) / (q ^ 2 * x ^ 8) - -feRhs q x
-  simp only [feCoeff, feRhs]
+  simp only [feCoeff, feRhs, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   field_simp
   ring
 
@@ -151,20 +156,20 @@ theorem certW_local_step_one {q : K} (hq : q ≠ 0) (N : ℕ) :
     rw [pow_succ, pow_succ]; ring
   have hl0 : lam q N - lam q 1
       = (q ^ N - q) * (q ^ N * q - 1) / (q ^ N * q) := by
-    unfold lam
+    simp only [lam, Ring.inverse_eq_inv']
     rw [pow_one]
     field_simp
     ring
   have hl1 : lam q (N + 1) - lam q 1
       = (q * q ^ N - q) * (q * q ^ N * q - 1) / (q * q ^ N * q) := by
-    unfold lam
+    simp only [lam, Ring.inverse_eq_inv']
     rw [pow_one, hxq1]
     field_simp
     ring
   have hl2 : lam q (N + 2) - lam q 1
       = (q * (q * q ^ N) - q) * (q * (q * q ^ N) * q - 1)
           / (q * (q * q ^ N) * q) := by
-    unfold lam
+    simp only [lam, Ring.inverse_eq_inv']
     rw [pow_one, hxq2]
     field_simp
     ring
@@ -182,7 +187,7 @@ theorem certW_local_step_one {q : K} (hq : q ≠ 0) (N : ℕ) :
         / (q ^ 2 * (q ^ N) ^ 7 * clearD q (q ^ N) (0 + 2))
       - -((q * q ^ N - 1) ^ 2 * (q * q ^ N + 1) * (q * (q ^ N) ^ 2 - 1)
           * (q ^ 3 * (q ^ N) ^ 2 - 1)) / (q ^ 2 * (q ^ N) ^ 8)
-  simp only [feCoeff, risingA, risingB, clearD,
+  simp only [feCoeff, Ring.inverse_eq_inv', ← div_eq_mul_inv, risingA, risingB, clearD,
     Finset.prod_range_succ, Finset.prod_range_zero]
   norm_num
   field_simp
@@ -218,7 +223,7 @@ theorem certW_local_step {q : K} (hq : q ≠ 0) (N m : ℕ) :
     rw [eq_div_iff hD]
     calc newtonLadder (lam q) (lam q N) (m + 2) * clearD q (q ^ N) (m + 2)
         = risingA q (q ^ N) (m + 2) * risingB q (q ^ N) (m + 2) :=
-          newtonLadder_lam_split hq N (m + 2)
+          newtonLadder_lam_split hq.isUnit N (m + 2)
       _ = risingA q (q ^ N) m * (q ^ N - q ^ (m + 1)) * (q ^ N - q ^ (m + 2))
             * risingB q (q ^ N) (m + 2) := by
           rw [risingA_succ, risingA_succ]
@@ -228,7 +233,7 @@ theorem certW_local_step {q : K} (hq : q ≠ 0) (N m : ℕ) :
           * risingB q (q * q ^ N) (m + 2) / clearD q (q ^ N) (m + 2) := by
     rw [eq_div_iff hD]
     refine mul_left_cancel₀ (hqp (m + 2)) ?_
-    have hsplit := newtonLadder_lam_split hq (N + 1) (m + 2)
+    have hsplit := newtonLadder_lam_split hq.isUnit (N + 1) (m + 2)
     rw [hxq1] at hsplit
     have hfold : (∏ j ∈ Finset.range (m + 2), (q * q ^ N * q ^ (j + 1)))
         = clearD q (q * q ^ N) (m + 2) := rfl
@@ -257,7 +262,7 @@ theorem certW_local_step {q : K} (hq : q ≠ 0) (N m : ℕ) :
           / (q * clearD q (q ^ N) (m + 2)) := by
     rw [eq_div_iff (mul_ne_zero hq hD)]
     refine mul_left_cancel₀ (mul_ne_zero (hqp (m + 2)) (hqp (m + 1))) ?_
-    have hsplit := newtonLadder_lam_split hq (N + 2) (m + 2)
+    have hsplit := newtonLadder_lam_split hq.isUnit (N + 2) (m + 2)
     rw [hxq2] at hsplit
     have hfold : (∏ j ∈ Finset.range (m + 2), (q * (q * q ^ N) * q ^ (j + 1)))
         = clearD q (q * (q * q ^ N)) (m + 2) := rfl
@@ -341,14 +346,7 @@ theorem certW_local_step {q : K} (hq : q ≠ 0) (N m : ℕ) :
           * (risingB q (q ^ N) (m + 2) * (q ^ N * q ^ (m + 2 + 1) - 1)
               * (q * q ^ N * q ^ (m + 2 + 1) - 1))
         / ((q ^ N) ^ 6 * (q * clearD q (q ^ N) (m + 2))) := by
-    show (q ^ N * q ^ 2 - 1) * ((q ^ N) ^ 2 * q - 1) / (q ^ N) ^ 6
-        * ((q * q ^ N - 1) * (q ^ N - 1) * risingA q (q ^ N) m
-            * risingB q (q * (q * q ^ N)) (m + 2)
-            / (q * clearD q (q ^ N) (m + 2)))
-      = ((q ^ N) ^ 2 * q - 1) * (q ^ N - 1) * risingA q (q ^ N) m
-          * (risingB q (q ^ N) (m + 2) * (q ^ N * q ^ (m + 2 + 1) - 1)
-              * (q * q ^ N * q ^ (m + 2 + 1) - 1))
-        / ((q ^ N) ^ 6 * (q * clearD q (q ^ N) (m + 2)))
+    simp only [feCoeff, Ring.inverse_eq_inv', ← div_eq_mul_inv]
     rw [← hB2elim]
     ring
   have ha1 : feCoeff 1 q (q ^ N)
@@ -360,21 +358,11 @@ theorem certW_local_step {q : K} (hq : q ≠ 0) (N m : ℕ) :
           * (q ^ N - 1) * risingA q (q ^ N) m * (q ^ N - q ^ (m + 1))
           * (risingB q (q ^ N) (m + 2) * (q ^ N * q ^ (m + 2 + 1) - 1)))
         / ((q ^ N) ^ 8 * q ^ 2 * clearD q (q ^ N) (m + 2)) := by
-    show -((q ^ N * q - 1) ^ 2 * (q ^ N * q + 1)
-          * ((q ^ N) ^ 4 * q ^ 4 - (q ^ N) ^ 3 * q ^ 3 - (q ^ N) ^ 2 * q ^ 3
-              - (q ^ N) ^ 2 * q - q ^ N * q + 1)) / ((q ^ N) ^ 8 * q ^ 2)
-        * ((q ^ N - 1) * risingA q (q ^ N) m * (q ^ N - q ^ (m + 1))
-            * risingB q (q * q ^ N) (m + 2) / clearD q (q ^ N) (m + 2))
-      = -((q ^ N * q - 1) * (q ^ N * q + 1)
-          * ((q ^ N) ^ 4 * q ^ 4 - (q ^ N) ^ 3 * q ^ 3 - (q ^ N) ^ 2 * q ^ 3
-              - (q ^ N) ^ 2 * q - q ^ N * q + 1)
-          * (q ^ N - 1) * risingA q (q ^ N) m * (q ^ N - q ^ (m + 1))
-          * (risingB q (q ^ N) (m + 2) * (q ^ N * q ^ (m + 2 + 1) - 1)))
-        / ((q ^ N) ^ 8 * q ^ 2 * clearD q (q ^ N) (m + 2))
+    simp only [feCoeff, Ring.inverse_eq_inv', ← div_eq_mul_inv]
     rw [← hc1]
     ring
   rw [ha2, ha1]
-  simp only [feCoeff]
+  simp only [feCoeff, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   have e1 : (q : K) ^ (m + 2) = q ^ (m + 1) * q := by ring
   have e2 : (q : K) ^ (m + 3) = q ^ (m + 1) * q ^ 2 := by ring
   rw [e1, e2]
@@ -392,7 +380,7 @@ set_option maxHeartbeats 800000
     included): the explicit operator annihilates the colored Jones tower
     of the figure-eight.  `N = 0` is a direct computation; `N ≥ 1` is the
     division-free certificate telescope. -/
-theorem figureEightOperator_annihilates {q : K} (hq : q ≠ 0) :
+theorem figureEightOperator_annihilates_field {q : K} (hq : q ≠ 0) :
     Annihilates (figureEightOperator (K := K)) q (coloredJones41 q) := by
   intro N
   show ∑ j ∈ Finset.range (2 + 1),
@@ -411,9 +399,9 @@ theorem figureEightOperator_annihilates {q : K} (hq : q ≠ 0) :
           + feCoeff 2 q (q ^ 0) * coloredJones41 q (0 + 2)
         = feRhs q (q ^ 0)
       rw [show (0 + 0 : ℕ) = 0 from rfl, show (0 + 1 : ℕ) = 1 from rfl,
-        show (0 + 2 : ℕ) = 2 from rfl, hJ0, hJ1, coloredJones41_two hq,
+        show (0 + 2 : ℕ) = 2 from rfl, hJ0, hJ1, coloredJones41_two hq.isUnit,
         pow_zero]
-      simp only [feCoeff, feRhs]
+      simp only [feCoeff, feRhs, Ring.inverse_eq_inv', ← div_eq_mul_inv]
       field_simp
       ring
   | (M + 1) =>
@@ -422,15 +410,15 @@ theorem figureEightOperator_annihilates {q : K} (hq : q ≠ 0) :
       have hJ0 : coloredJones41 q (M + 1)
           = ∑ k ∈ Finset.range (M + 1 + 2),
               newtonLadder (lam q) (lam q (M + 1)) k :=
-        coloredJones41_sum_stable hq hN (by omega)
+        coloredJones41_sum_stable hq.isUnit hN (by omega)
       have hJ1 : coloredJones41 q (M + 1 + 1)
           = ∑ k ∈ Finset.range (M + 1 + 2),
               newtonLadder (lam q) (lam q (M + 1 + 1)) k :=
-        coloredJones41_sum_stable hq (by omega) (by omega)
+        coloredJones41_sum_stable hq.isUnit (by omega) (by omega)
       have hJ2 : coloredJones41 q (M + 1 + 2)
           = ∑ k ∈ Finset.range (M + 1 + 2),
               newtonLadder (lam q) (lam q (M + 1 + 2)) k :=
-        coloredJones41_eq_newton_sum hq (M + 1 + 2)
+        coloredJones41_eq_newton_sum hq.isUnit (M + 1 + 2)
       rw [Finset.sum_range_succ, Finset.sum_range_succ,
         Finset.sum_range_one]
       show feCoeff 0 q (q ^ (M + 1)) * coloredJones41 q (M + 1 + 0)
@@ -478,20 +466,84 @@ theorem figureEightOperator_annihilates {q : K} (hq : q ≠ 0) :
 
 end Summed
 
+/-! ## From the field to every commutative ring -/
+
+section Ring
+
+open LaurentPolynomial LaurentAtUnit
+
+variable {A B : Type*} [CommRing A] [CommRing B]
+
+/-- The operator's coefficients commute with ring homomorphisms on units. -/
+theorem map_feCoeff (f : A →+* B) {q m : A} (hq : IsUnit q) (hm : IsUnit m) (j : ℕ) :
+    f (feCoeff j q m) = feCoeff j (f q) (f m) := by
+  match j with
+  | 0 => simp only [feCoeff, map_mul, map_sub, map_pow, map_one, map_ringInverse f (hm.pow 6)]
+  | 1 =>
+      simp only [feCoeff, map_mul, map_neg, map_sub, map_add, map_pow, map_one,
+        map_ringInverse f ((hm.pow 8).mul (hq.pow 2))]
+  | 2 => simp only [feCoeff, map_mul, map_sub, map_pow, map_one, map_ringInverse f (hm.pow 6)]
+  | _ + 3 => simp only [feCoeff, map_zero]
+
+theorem map_feRhs (f : A →+* B) {q m : A} (hq : IsUnit q) (hm : IsUnit m) :
+    f (feRhs q m) = feRhs (f q) (f m) := by
+  simp only [feRhs, map_mul, map_sub, map_add, map_pow, map_one,
+    map_ringInverse f ((hm.pow 7).mul hq)]
+
+theorem map_figureEight_sum (f : A →+* B) {q : A} (hq : IsUnit q) (N : ℕ) :
+    f (∑ j ∈ range (2 + 1), feCoeff j q (q ^ N) * coloredJones41 q (N + j))
+      = ∑ j ∈ range (2 + 1), feCoeff j (f q) (f q ^ N) * coloredJones41 (f q) (N + j) := by
+  simp only [map_sum, map_mul, map_feCoeff f hq (hq.pow N), map_coloredJones41 f hq, map_pow]
+
+/-- **The explicit operator annihilates the figure-eight colored Jones tower at every unit `q`
+of every commutative ring**, roots of unity included. -/
+theorem figureEightOperator_annihilates {q : A} (hq : IsUnit q) :
+    Annihilates (figureEightOperator (K := A)) q (coloredJones41 q) := by
+  obtain ⟨u, rfl⟩ := hq
+  intro N
+  show ∑ j ∈ range (2 + 1), feCoeff j (u : A) ((u : A) ^ N) * coloredJones41 (u : A) (N + j)
+    = feRhs (u : A) ((u : A) ^ N)
+  have key := atUnit_eq_of_field
+    (x := ∑ j ∈ range (2 + 1),
+      feCoeff j (T 1 : ℤ[T;T⁻¹]) (T 1 ^ N) * coloredJones41 (T 1) (N + j))
+    (y := feRhs (T 1) (T 1 ^ N))
+    (by
+      rw [map_figureEight_sum _ isUnit_T_one, map_feRhs _ isUnit_T_one (isUnit_T_one.pow N),
+        map_pow]
+      exact figureEightOperator_annihilates_field genericQ_ne_zero N) u
+  rwa [map_figureEight_sum _ isUnit_T_one, map_feRhs _ isUnit_T_one (isUnit_T_one.pow N),
+    map_pow, atUnit_T] at key
+
+/-- The base colour `N = 1`. -/
+theorem figureEightOperator_annihilates_one {q : A} (hq : IsUnit q) :
+    ∑ j ∈ range (2 + 1),
+        (figureEightOperator (K := A)).coeff j q (q ^ 1) * coloredJones41 q (1 + j)
+      = (figureEightOperator (K := A)).rhs q (q ^ 1) :=
+  figureEightOperator_annihilates hq 1
+
+end Ring
+
 /-! ## The sorry-free instance -/
+
+/-- A positive integer is a unit in a `ℚ`-algebra. -/
+theorem isUnit_ofNat_of_ratAlgebra {A : Type*} [CommRing A] [Algebra ℚ A] (n : ℕ)
+    [n.AtLeastTwo] : IsUnit (OfNat.ofNat n : A) := by
+  have h : IsUnit (OfNat.ofNat n : ℚ) := (OfNat.ofNat_ne_zero n).isUnit
+  simpa only [map_ofNat] using h.map (algebraMap ℚ A)
 
 /-- **Strong AJ for the figure-eight — every field is machine-checked.**
     Supersedes the cited-sorry instance formerly in `AJFigureEight.lean`:
     the general-`N` annihilation is the proved
     `figureEightOperator_annihilates` (division-free certificate
-    telescope, valid at every `q ≠ 0` including roots of unity). -/
-instance [CharZero K] : StrongAJFigureEight K where
+    telescope, valid at every unit `q` including roots of unity). -/
+noncomputable instance {A : Type*} [CommRing A] [Algebra ℚ A] [Nontrivial A] : StrongAJFigureEight A where
   op := figureEightOperator
   order_eq := rfl
-  nontrivial := fun _ hq => figureEightOperator_nontrivial hq
+  nontrivial := fun _ hq => figureEightOperator_nontrivial (isUnit_ofNat_of_ratAlgebra 6) hq
   annihilates := fun _ hq => figureEightOperator_annihilates hq
   unit := feUnit
-  unit_nondegenerate := feUnit_nondegenerate
+  unit_nondegenerate := feUnit_nondegenerate (isUnit_ofNat_of_ratAlgebra 2)
+    (isUnit_ofNat_of_ratAlgebra 45).ne_zero
   specializes := figureEightOperator_specializes
 
 end QOU.BraidKnot.AJFigureEight

@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L847",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L847"
+      "ref": "docs/coordination/owner-rulings.md#L1046",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1046"
     },
     {
       "kind": "card",
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 847"
+      "note": "from owner-rulings.md line 1046"
     }
   ],
   "summary": "N41 (sign of electric charge) is merged into N37 (which half of Λ(V ⊕ W*) is matter): one binary choice",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L847",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1046",
   "tags": {
     "roles": [
       "adjudicator",

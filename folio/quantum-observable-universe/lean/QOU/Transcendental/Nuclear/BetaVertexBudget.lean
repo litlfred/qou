@@ -16,6 +16,9 @@ Units `m_e = 1` (CAL-1). `E₀ = e0 q = 1/(q(q − 1))`. Energies under premise 
 * `vertex_needed_B`: for any `Q ≥ 1`, `Q − (cell − 1 − E(ν̄)) > Q − (2/q − 1) > 0`.
 
 No measured value appears here.
+
+Archimedean step: T3 `lepton_cancels_cell`. The remaining 2 statement(s) of this file are one per module in the `BetaVertexBudget/` chain; import `QOU.Transcendental.Nuclear.BetaVertexBudget.VertexNeededB` for all of them.
+
 -/
 
 namespace QOU.QBeta.BetaVertexBudget
@@ -30,19 +33,5 @@ theorem lepton_cancels_cell (q T : ℝ) (hq : 0 < q) (hT : 0 < T) :
   have h2 := np_eq_cell (e0 q) q 1 hq one_pos
   linarith
 
-/-- Placement B without a vertex term: `Q_β < 2/q − 1 < 1` for every `q > 1`. -/
-theorem qbeta_B_lt (q Eν : ℝ) (hq : 1 < q) (hν : 0 ≤ Eν) :
-    2 * e0 q * Real.log q - 1 - Eν < 2 / q - 1 ∧ 2 / q - 1 < 1 := by
-  have hb := (log_cell_bounds q hq).2
-  have hq0 : 0 < q := by linarith
-  refine ⟨by linarith, ?_⟩
-  have : 2 / q < 2 := by rw [div_lt_iff₀ hq0]; linarith
-  linarith
-
-/-- The vertex term needed under B for any comparison value `Q ≥ 1`. -/
-theorem vertex_needed_B (q Eν Q : ℝ) (hq : 1 < q) (hν : 0 ≤ Eν) (hQ : 1 ≤ Q) :
-    Q - (2 / q - 1) < Q - (2 * e0 q * Real.log q - 1 - Eν) ∧ 0 < Q - (2 / q - 1) := by
-  obtain ⟨h1, h2⟩ := qbeta_B_lt q Eν hq hν
-  exact ⟨by linarith, by linarith⟩
 
 end QOU.QBeta.BetaVertexBudget

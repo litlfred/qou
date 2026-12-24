@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ramirez-jimenez-etal2026",
+  "type": "article",
+  "title": "Challenging chiral EFT with tritium beta decay",
+  "author": [
+    {
+      "family": "Ramirez Jimenez",
+      "given": "D. F."
+    },
+    {
+      "family": "Heihoff",
+      "given": "S."
+    },
+    {
+      "family": "Golak",
+      "given": "J."
+    },
+    {
+      "family": "Epelbaum",
+      "given": "E."
+    },
+    {
+      "family": "Krebs",
+      "given": "H."
+    },
+    {
+      "family": "Reinert",
+      "given": "P."
+    },
+    {
+      "family": "Skibinski",
+      "given": "R."
+    },
+    {
+      "family": "Topolnicki",
+      "given": "K."
+    },
+    {
+      "family": "Witala",
+      "given": "H."
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2606.26926",
+  "URL": "https://arxiv.org/abs/2606.26926",
+  "note": "arXiv:2606.26926 [nucl-th]; preprint, no journal reference on the arXiv page. Read in the arXiv v1 text (2026-12-22). Light ingest: citation only, no full text in the public repository."
+}

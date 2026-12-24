@@ -75,6 +75,57 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e760c5c42ea7",
+          "ts": "589de98e6052",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "evidence": "smul_mem_image, weight_preserved and kashiwara_commute match the three facts; the prose-only parts are correct with the stated normalisation of the string decomposition.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "8f12eef25594",
+          "ts": "589de98e6052",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "evidence": "the q = 1 row is correct; no other sentence depended on the removed line; the prose-only parts are as in the earlier review.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "145f7b40a3b4",
+          "ts": "b4fbc0b7a203",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "evidence": "Read against QuantumStrings.reverse_crystal: the lemma is Integrable.existsUnique_strings, the definition is IsCrystalBase, the proposition is the five conjuncts of reverse_crystal. The remark on the Hecke algebra is a direct computation outside the Lean; the interpretation paragraph is marked as a reading.",
+        "notes": "The mathematics was read independently by the spectral-unit thread (pass); this entry was recorded by the author after applying its wording fixes.",
+        "reviewed_at": "2026-12-23T10:04:07.000Z",
+        "reviewed_sha": "0015284bf3107690f88a3ba73be8ffa7e72d835a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-23",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -664,6 +715,42 @@
         "reviewed_sha": "82b146b27bc262e44d68e3a3853f84ab74a5b341",
         "evidence": "Full read: conjecture statement, four-limit table, structural content, significance, diagnostics. The bar pairing of each limit is correct; 'complete picture' omits the root-of-unity regime (reported).",
         "notes": "noun chains parse aloud"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e760c5c42ea7",
+          "ts": "589de98e6052",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "evidence": "smul_mem_image, weight_preserved and kashiwara_commute match the three facts; the prose-only parts are correct with the stated normalisation of the string decomposition.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "8f12eef25594",
+          "ts": "589de98e6052",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "evidence": "the q = 1 row is correct; no other sentence depended on the removed line; the prose-only parts are as in the earlier review.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

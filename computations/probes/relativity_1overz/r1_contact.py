@@ -5,6 +5,7 @@ this is (alpha^2/4) sum_b (2 l_b + 1) int R_b^2 R_v^2 r^2 dr, with Z = 1
 hydrogenic radial functions (scales as Z^3). Exact rationals (sympy).
 Orbit-orbit, spin-other-orbit and spin-spin tensor are not included here."""
 import json
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 import sys
 import sympy as sp
 from sympy.physics.hydrogen import R_nl
@@ -27,4 +28,5 @@ if __name__ == "__main__":
         out["lithium_like"]["%d%s" % (n, "spdf"[l])] = str(contact("1s2", n, l))
     for (n, l) in [(3, 0), (3, 1), (3, 2)]:
         out["sodium_like"]["%d%s" % (n, "spdf"[l])] = str(contact("ne", n, l))
-    json.dump(out, sys.stdout, indent=1)
+    json.dump(q0_stamped(out, "independent",
+        reason="reads no value of q0: exact symbolic Breit-Pauli contact matrix elements on hydrogenic orbitals"), sys.stdout, indent=1)

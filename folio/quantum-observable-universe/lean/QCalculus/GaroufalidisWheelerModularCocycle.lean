@@ -118,7 +118,8 @@ theorem modularRel_iff_omega_eq (DU DV : G → P → H) (U V : P → H) (γ : G)
 
 /-- **Garoufalidis–Wheeler, Theorem 1.2(a), for any group.** If the modularity relation (6)
 holds for every element of a generating set, it holds for every element of the group.
-Cited result: modularqholonomicmodules#theorem:1.2 -/
+Cited result: modularqholonomicmodules#theorem:1.2 (part; missing:
+part b, the functional equations) -/
 theorem modularRel_of_generators {DU DV : G → P → H} (hU : IsCocycle DU) (hV : IsCocycle DV)
     (U V : P → H) {s : Set G} (hs : Subgroup.closure s = ⊤)
     (hgen : ∀ g ∈ s, ModularRel DU DV U V g) (γ : G) : ModularRel DU DV U V γ :=
@@ -130,7 +131,8 @@ theorem modularRel_of_generators {DU DV : G → P → H} (hU : IsCocycle DU) (hV
 any automorphy factors `D_U`, `D_V` (the weight-`κ_U` and weight-`κ_V` factors of the source)
 and any invertible-valued `U`, `V`: if the modularity relation (6) holds for `γ = S` and
 `γ = T`, it holds for every `γ ∈ SL₂(ℤ)`.
-Cited result: modularqholonomicmodules#theorem:1.2 -/
+Cited result: modularqholonomicmodules#theorem:1.2 (part; missing:
+part b, the functional equations) -/
 theorem gw_theorem_1_2_a {P H : Type*} [MulAction SL(2, ℤ) P] [Group H]
     {DU DV : SL(2, ℤ) → P → H} (hU : IsCocycle DU) (hV : IsCocycle DV) (U V : P → H)
     (hS : ModularRel DU DV U V S) (hT : ModularRel DU DV U V T) (γ : SL(2, ℤ)) :

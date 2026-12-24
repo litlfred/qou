@@ -12,6 +12,7 @@ from fractions import Fraction as F
 from math import factorial
 
 import mpmath as mp
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 DPS = 50
 mp.mp.dps = DPS
@@ -153,7 +154,7 @@ def main():
            "reference_computed_not_measured": mp.nstr(ref, 22),
            "reference_source": "Schwartz 2006, arXiv:math-ph/0605018"}
     with open("helium-hylleraas.witness.json", "w") as fh:
-        json.dump(wit, fh, indent=1)
+        json.dump(q0_stamped(wit, "independent", "atomic problem at classical coupling; the producer never reads q0"), fh, indent=1)
     return out
 
 

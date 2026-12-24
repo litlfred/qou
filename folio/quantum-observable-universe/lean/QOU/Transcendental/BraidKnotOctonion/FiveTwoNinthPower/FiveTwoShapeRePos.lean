@@ -17,6 +17,6 @@ open QOU.Knot.FiveTwoVolume QOU.Knot.FiveTwoShapeBounds
 
 open Real Complex in
 theorem fiveTwoShape_re_pos : 0 < fiveTwoShape.re := by
-  rw [fiveTwoShape_re]; have := realRoot_lt_one; linarith
+  rw [fiveTwoShape_re]; have := realRoot_spec.2.1; linarith
 
 end QOU.Knot.FiveTwoNinthPower

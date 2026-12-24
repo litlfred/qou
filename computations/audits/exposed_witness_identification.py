@@ -15,10 +15,12 @@ no-op diff whatever the producer does.
 
 Calibration is ASSERTED, not assumed: the run FAILS if a known answer misses.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import json, re, subprocess, sys
 from pathlib import Path
 
-ROOT = Path("/home/user/qou")
+ROOT = Path(_REPO)
 A_FUNCS = ("q_hook_product", "wedderburn_weight", "q_factorial", "q_dimension")
 CALL_A = re.compile(r"\b(?:" + "|".join(A_FUNCS) + r")\s*\(")
 CALL_B = re.compile(r"\bq_int\s*\(")

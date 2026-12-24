@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "chmutov2007",
+  "library": {
+    "docId": "arxiv-0704.1313v1",
+    "dir": "library/arxiv-0704.1313v1",
+    "pdf": "library/arxiv-0704.1313v1/0704.1313v1.pdf",
+    "stage": "candidates",
+    "pages": 13,
+    "sections": 10,
+    "arxiv": "0704.1313v1"
+  },
   "type": "article-journal",
   "title": "Mutant knots and intersection graphs",
   "author": [
@@ -25,5 +34,5 @@
   "page": "1579-1598",
   "DOI": "10.2140/agt.2007.7.1579",
   "URL": "https://arxiv.org/abs/0704.1313",
-  "note": "arXiv:0704.1313. Held in full at library/arxiv-0704.1313v1/ (ingested 2026-11-25). Title, authors, journal reference and DOI read from the arXiv metadata record (export.arxiv.org API) on 2026-11-25; nothing added from memory."
+  "note": "arXiv:0704.1313. Held in full at library/arxiv-0704.1313v1/ (ingested 2026-11-25). Title, authors, journal reference and DOI read from the arXiv metadata record (export.arxiv.org API) on 2026-11-25; nothing added from memory. PDF library/arxiv-0704.1313v1/."
 }

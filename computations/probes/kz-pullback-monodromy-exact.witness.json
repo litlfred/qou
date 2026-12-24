@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T17:52:42.274911+00:00",
-  "commitSha": "86c133daf79505fa24516b700eb05d1a6f27f3c4",
+  "computedAt": "2026-12-22T16:27:29.503668+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "split_Casimir_eigenvalues_on_Sym2_/_Lambda2_are_1/4_/_-3/4",
@@ -121,8 +121,8 @@
   "durationMs": 1,
   "computation": "kz-pullback-monodromy-exact",
   "scriptFile": "kz_pullback_monodromy_exact_probe.py",
-  "scriptHash": "fbbfa352560a",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "scriptHash": "cc622e02cfa5",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -132,9 +132,11 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0"
   },
   "invocation": {
     "argv": [

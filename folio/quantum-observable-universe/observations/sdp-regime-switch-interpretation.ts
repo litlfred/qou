@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "rem:sdp-regime-switch",
     "prop:q-heat-kernel-peter-weyl",
-    "conj:mass-coefficient-shadow-price",
+    "prop:partition-shadow-prices",
     "def:q-heat-equation",
   ],
   tags: [

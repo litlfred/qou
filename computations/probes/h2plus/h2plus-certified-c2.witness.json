@@ -36,5 +36,12 @@
       "passed": true
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: certified Born-Oppenheimer H2+ adiabatic potential envelope in atomic units",
+  "engine": "python",
+  "computedAt": "2026-12-23T05:20:44.019464+00:00",
+  "scriptFile": "certify_c2_envelope.py",
+  "scriptHash": "e6088f887cc6",
+  "commitSha": "079c0ccf1f0e778e9c03d204fa3a4337cee6ca83"
 }

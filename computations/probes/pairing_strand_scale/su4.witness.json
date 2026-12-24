@@ -8,5 +8,12 @@
  "U2_rel": "0.021853",
  "U1_pass": false,
  "U2_pass": false,
- "U3_pass": false
+ "U3_pass": false,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:56:28.969733+00:00",
+ "scriptFile": "su4_probe.py",
+ "scriptHash": "fa5c24c999f2",
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
 }
