@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T03:43:44Z
-updated_at: 2026-12-24T07:33:22Z
+updated_at: 2026-12-23T08:01:00Z
 parent: qou-5vkl
 ---
 
@@ -510,3 +510,7 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-24 07:40Z claimed
 Claimed by 'Drain the open-conjectures backlog lane' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Design note and 5-block prototype in PR litlfred/qou#18821 (issue #18820), docs/audits/2026-12-24-witness-substitution-provenance-at-source.md. The substitution mechanism already exists: platform Liquid references {{ qou.computations.<witness>.<path> | precision: N }} (folio-assistant #1591, validated since #1620), 516 in use. Prototype: 5 blocks quoting only q0 ~ 1.10998 now reference q-pinning-50-digit.derived_50_digit.q and declare that witness; rendered text identical; audit 357 -> 352 failing. Next: 137 COMMON (shared-constant) blocks, migrated from each constant's one defining witness (2927 witnesses still carry the retired q0 pin 1.10997858275138...). Owner card posted on where the source list lives (qou file vs platform short names).
