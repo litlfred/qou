@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-23T16:31:36.246837+00:00",
-  "commitSha": "b58e9ffb4bb11e97804dbfc56a4c75b280749a4c",
+  "computedAt": "2026-12-24T08:14:35.857718+00:00",
+  "commitSha": "7b0150255bad675d5887fd5e807a0f81e9276766",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "15e4c70f3c3b",
-  "scriptCommitSha": "b58e9ffb4bb11e97804dbfc56a4c75b280749a4c",
+  "scriptHash": "b5cae790c142",
+  "scriptCommitSha": "6aeacd5f8d136cde4ccdf642a5d967fd20f13250",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -32,7 +32,7 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
@@ -1174,11 +1174,11 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/u1-hypercharge-assignment.witness.json",
-        "basis_excerpt": "c is NOT a free knob",
-        "gloss": "Q = writhe/2 with the fixed coupling c = 1/2; conditional: the basis witness reports match_Q false (the writhe matches I_3, not Q); the hypercharge route (CartanMaxwellContinuumLimit) rests on N34, N46, N37 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/ChargeFromStrandLabels.lean",
+        "basis_excerpt": "The unit `e` stays free. Neutrality of `udd` is a hypothesis.",
+        "gloss": "charge read from the strand labels, not from the writhe; conditional on charges adding over strands and under stacking and on a neutral udd, which the stabiliser route (NucleonChargeFromStabiliser) takes from N12, N34, N46, with sign convention N37 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
         "conjectures": [],
-        "conjecture_missing": "the charge reading Q = writhe/2 (the writhe matches I_3, not Q) and named choices N34, N46, N37"
+        "conjecture_missing": "charges that add over strands and under stacking, a neutral udd (named choices N12, N34, N46), and the sign convention N37"
       },
       "alpha_form_b": {
         "status": "Conditional",

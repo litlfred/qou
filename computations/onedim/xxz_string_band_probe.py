@@ -70,7 +70,8 @@ from qou_substrate.constants import q_at  # noqa: E402
 from _xxz_momentum_ed import orbit_data, block, spectrum, sectors, H_terms  # noqa: E402
 from mpmath import matrix  # noqa: E402
 
-mp.dps = 30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(30, mp.dps))
 
 
 def one_magnon(N, Delta):

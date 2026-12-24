@@ -91,16 +91,18 @@ core.ORD = ORD
 sys.argv = [sys.argv[0], str(ORD)]
 import qbeta_dladder_generating_function_structure_probe as dlad  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
+import flint  # noqa: E402
 from qbeta_utils import c3_target_at, substrate_ladder_quantities  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 70
+set_compute_dps()
 HERE = Path(__file__).resolve().parent
 
 ME = mp.mpf(str(C.M_E_MEV))
 QCOD = mp.mpf(str(C.Q_BETA_MEV))
-with mp.workdps(70):
+with mp.workdps(max(70, mp.mp.dps)):
     VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
 
 # Reference q* at the registry Q_β (CODATA 2022, owner rulings 2026-11-20 and
@@ -112,19 +114,160 @@ QSTAR_COMMITTED = mp.mpf("1.109978512558623839574375")
 DQ_DQBETA_COMMITTED = mp.mpf("-0.5389652")
 
 
+def _build_d_ladder_flint(ord_: int):
+    """Exact Q(sqrt(3))[[s]] evaluation of dlad.build_d_ladder() via flint.fmpq_series pairs."""
+    old_cap = flint.ctx.cap
+    flint.ctx.cap = ord_ + 1
+    try:
+        F0 = flint.fmpq_series([])
+        F1 = flint.fmpq_series([1])
+        q_sym = core.q
+        s_sym = sp.Symbol("s")
+
+        def q3_add(x, y):
+            return (x[0] + y[0], x[1] + y[1])
+
+        def q3_sub(x, y):
+            return (x[0] - y[0], x[1] - y[1])
+
+        def q3_mul(x, y):
+            return (x[0] * y[0] + 3 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+        def q3_inv(x):
+            den = x[0] * x[0] - 3 * x[1] * x[1]
+            inv_den = 1 / den
+            return (x[0] * inv_den, -x[1] * inv_den)
+
+        def q3_scale_scalar(c, x):
+            c0, c1 = c
+            return (c0 * x[0] + 3 * c1 * x[1], c0 * x[1] + c1 * x[0])
+
+        def q3_scalar_div(a, b):
+            d = b[0] * b[0] - 3 * b[1] * b[1]
+            return ((a[0] * b[0] - 3 * a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d)
+
+        def rat_ser(expr):
+            num, den = sp.fraction(sp.together(sp.cancel(expr.subs(q_sym, 1 + s_sym))))
+            pnum = sp.Poly(sp.expand(num), s_sym)
+            pden = sp.Poly(sp.expand(den), s_sym)
+
+            def _p2s(poly):
+                out = [flint.fmpq(0)] * (ord_ + 1)
+                for (k,), v in poly.as_dict().items():
+                    if k <= ord_:
+                        rv = sp.Rational(v)
+                        out[k] = flint.fmpq(int(rv.p), int(rv.q))
+                return flint.fmpq_series(out)
+
+            A = _p2s(pnum)
+            B = _p2s(pden)
+            vb = next(i for i in range(ord_ + 1) if B[i] != 0)
+            if vb > 0:
+                A = flint.fmpq_series([A[i] for i in range(vb, ord_ + 1)])
+                B = flint.fmpq_series([B[i] for i in range(vb, ord_ + 1)])
+            return (A / B, F0)
+
+        def s_sqrt_q(x):
+            # x = (A, 0) with A[0] in {1, 3}
+            assert x[1] == F0
+            a0 = x[0][0]
+            if a0 == 1:
+                return (x[0].sqrt(), F0)
+            if a0 == 3:
+                return (F0, (x[0] / flint.fmpq(3)).sqrt())
+            raise ValueError(f"unexpected sqrt leading coeff {a0}")
+
+        def s_cos0(x):
+            # cos(x) = sum_{m>=0} (-1)^m x^(2m) / (2m)!
+            x2 = q3_mul(x, x)
+            out = (F1, F0)
+            term = (F1, F0)
+            fact = 1
+            for m in range(1, ord_ // 2 + 1):
+                fact *= (2 * m - 1) * (2 * m)
+                term = q3_mul(term, x2)
+                c = flint.fmpq((-1) ** m, fact)
+                out = (out[0] + c * term[0], out[1] + c * term[1])
+            return out
+
+        def s_log1(x):
+            # (x' / x) integrated termwise
+            xp = (x[0].derivative(), x[1].derivative())
+            qser = q3_mul(xp, q3_inv(x))
+            return (qser[0].integral(), qser[1].integral())
+
+        def s_div(a, b):
+            vb = next(i for i in range(ord_ + 1) if b[0][i] != 0 or b[1][i] != 0)
+            A = (
+                flint.fmpq_series([a[0][i] for i in range(vb, ord_ + 1)]),
+                flint.fmpq_series([a[1][i] for i in range(vb, ord_ + 1)]),
+            )
+            B = (
+                flint.fmpq_series([b[0][i] for i in range(vb, ord_ + 1)]),
+                flint.fmpq_series([b[1][i] for i in range(vb, ord_ + 1)]),
+            )
+            quo = q3_mul(A, q3_inv(B))
+            valid_top = ord_ - vb
+            return quo, valid_top
+
+        dnet = sp.cancel(core.load_net_symbolic("neutron") - core.load_net_symbolic("proton"))
+        dnet_reg = sp.cancel(dnet / (q_sym - 1))
+        q0 = q_at(mp.mp.dps)
+        sgn = int(mp.sign(sp.lambdify(q_sym, dnet, "mpmath")(q0)))
+        Qb = rat_ser(sp.Integer(sgn) * dnet_reg / q_sym)
+        QA = rat_ser((2 * q_sym + 1 - q_sym**2) * (q_sym + 1) / (2 * q_sym**3))
+        hbar2 = rat_ser(((q_sym - 1) / q_sym) ** 2)
+        b_ser = q3_mul(s_sqrt_q(rat_ser(q_sym**4 + q_sym**2 + 1)), q3_inv(rat_ser(q_sym**2 + 1)))
+        u_ser = q3_mul(rat_ser(q_sym), q3_mul(b_ser, hbar2))
+        sqrt_q = s_sqrt_q(rat_ser(q_sym))
+        z_ser = q3_mul(sqrt_q, q3_inv(rat_ser(q_sym + 1)))
+        h_ser = rat_ser(q_sym - 1 / q_sym)
+        zm1 = (z_ser[0] - F1, z_ser[1])
+        half_q = flint.fmpq(1, 2)
+        alpha = q3_add(
+            (half_q * q3_mul(zm1, h_ser)[0], half_q * q3_mul(zm1, h_ser)[1]),
+            ((-half_q) * u_ser[0], (-half_q) * u_ser[1]),
+        )
+        R = q3_mul(Qb, q3_inv(q3_mul(QA, s_cos0(alpha))))
+        logR = s_log1(R)
+        phi = flint.fmpq_series([flint.fmpq(0)] + [flint.fmpq((-1) ** n) for n in range(1, ord_ + 1)])
+        logR_phi = (logR[0](phi), logR[1](phi))
+        O = (half_q * (logR[0] - logR_phi[0]), half_q * (logR[1] - logR_phi[1]))
+        G, valid_top = s_div(O, h_ser)
+        KMAX = valid_top // 2
+        upow = [None, u_ser]
+        for k in range(2, KMAX + 1):
+            upow.append(q3_mul(upow[k - 1], u_ser))
+        dk_pairs = {}
+        model = (F0, F0)
+        for k in range(1, KMAX + 1):
+            num_k = (G[0][2 * k] - model[0][2 * k], G[1][2 * k] - model[1][2 * k])
+            den_k = (upow[k][0][2 * k], upow[k][1][2 * k])
+            ek = q3_scalar_div(num_k, den_k)
+            dk_pairs[k] = ek
+            model = q3_add(model, q3_scale_scalar(ek, upow[k]))
+        odd_ok = all(
+            (G[0][n] - model[0][n]) == 0 and (G[1][n] - model[1][n]) == 0
+            for n in range(1, valid_top + 1, 2)
+        )
+        return dk_pairs, KMAX, valid_top, odd_ok
+    finally:
+        flint.ctx.cap = old_cap
+
+
 def d_coeffs():
     """Exact d_k ∈ ℚ(√3) of the bar-odd ladder O/h = Σ d_k ũ^k, to the largest
-    KMAX the ORD-extension affords (target k=31). Reuses build_d_ladder() from
-    the merged generating-function probe — the SAME object #3821 extended."""
-    dk, KMAX, _vt, odd_ok = dlad.build_d_ladder()
-    # Evaluate the exact ℚ(√3) ladder coefficient directly to (dps+10) digits and
-    # parse with mpmath — avoids the manual √3-coefficient split + heuristic
-    # nsimplify (which can fail on complex expressions). Precision is tied to the
-    # caller's mp.mp.dps so extra working precision is preserved (Gemini review).
-    d = [mp.mpf(0)]
-    for k in range(1, KMAX + 1):
-        d.append(mp.mpf(str(sp.sympify(dk[k]).evalf(mp.mp.dps + 10))))
-    return d, KMAX, bool(odd_ok)
+    KMAX the ORD-extension affords (target k=31). Exact flint.fmpq_series algebra
+    over ℚ(√3)[[s]], algebraically identical to dlad.build_d_ladder()."""
+    dk_pairs, KMAX, _vt, odd_ok = _build_d_ladder_flint(ORD)
+    with mp.workdps(mp.mp.dps + 15):
+        r3 = mp.sqrt(3)
+        d = [mp.mpf(0)]
+        for k in range(1, KMAX + 1):
+            a_k, b_k = dk_pairs[k]
+            val = mp.mpf(int(a_k.p)) / mp.mpf(int(a_k.q)) + (mp.mpf(int(b_k.p)) / mp.mpf(int(b_k.q))) * r3
+            d.append(val)
+    return [mp.mpf(x) for x in d], KMAX, bool(odd_ok)
 
 
 def S(q):

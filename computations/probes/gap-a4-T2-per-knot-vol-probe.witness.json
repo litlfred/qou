@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:08:29.339124+00:00",
-  "commitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-24T01:42:33.865315+00:00",
+  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
   "assertions": [
     {
       "name": "proton_lambda_emp_matches_documented_value",
@@ -14,10 +14,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 537,
+  "durationMs": 251,
   "computation": "gap-a4-T2-per-knot-vol-probe",
   "scriptFile": "gap_a4_T2_per_knot_vol_probe.py",
-  "scriptHash": "65b43f1ce787",
+  "scriptHash": "d5a6a45d3fb2",
   "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "precisionMetadata": {
     "compute_dps": 70,
@@ -26,11 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -83,9 +84,9 @@
         "Z": 1,
         "N": 1,
         "m_K_MeV": "1875.612945",
-        "vol_A_phase4_jsj": "12.776",
-        "lambda_emp_A_phase4_jsj": "2.820430155820554641757885612483668831750655506094645984395190722144577",
-        "ratio_to_tr_M_A_phase4_jsj": "18.55932736114299031032448570973988844574925556779360134179808728142711",
+        "vol_A_phase4_jsj": "22.780654556128507178071830186985108003126332188426",
+        "lambda_emp_A_phase4_jsj": "1.581772621237939857165541272885356708541484116693058536217257670055182",
+        "ratio_to_tr_M_A_phase4_jsj": "10.40856687334183149746193526046053452978333283889963264764603625009968",
         "vol_B_model_b_small_knot": "4.4008325161230461014412038656409280339834854185165",
         "lambda_emp_B_model_b_small_knot": "8.187954333355936839201605101087492579878910269732444723708095109427514",
         "ratio_to_tr_M_B_model_b_small_knot": "53.87934339633778534178926991860452191362103149299755281382864258344842",
@@ -98,9 +99,9 @@
         "Z": 1,
         "N": 2,
         "m_K_MeV": "2808.92113668",
-        "vol_A_phase4_jsj": "12.776",
-        "lambda_emp_A_phase4_jsj": "4.223880998653494504664239373742989949782916932530807237603884561359612",
-        "ratio_to_tr_M_A_phase4_jsj": "144.9311988480314543119112270973469063110508299968306721316218215750193",
+        "vol_A_phase4_jsj": "34.84880229250381010450083388959381661728525192405",
+        "lambda_emp_A_phase4_jsj": "1.548526781088401898991376519876383583692549617461404817892705289674457",
+        "ratio_to_tr_M_A_phase4_jsj": "53.13356197841981876959619827132125354460410990702238239566067122410154",
         "vol_B_model_b_small_knot": "8.2863168178065925881268247977511671629487442454111",
         "lambda_emp_B_model_b_small_knot": "6.512459615692261568895027948204221287387488399905086291212903833926308",
         "ratio_to_tr_M_B_model_b_small_knot": "223.4576636634783602213648371468836368945299028503432444101362755148154",
@@ -113,9 +114,9 @@
         "Z": 2,
         "N": 1,
         "m_K_MeV": "2808.39161112",
-        "vol_A_phase4_jsj": "12.554",
-        "lambda_emp_A_phase4_jsj": "4.297764100977431436452241046556585013037635485459620457829706242409226",
-        "ratio_to_tr_M_A_phase4_jsj": "73.34537334627097739356668523735220815851018267732282259163676371585867",
+        "vol_A_phase4_jsj": "33.493161375881711429714656671361507392093744641228",
+        "lambda_emp_A_phase4_jsj": "1.610899906346936334661513281174953811931154293173325303947561283584517",
+        "ratio_to_tr_M_A_phase4_jsj": "27.49151704897388968546002293122043315265489266976127247490766078378279",
         "vol_B_model_b_small_knot": "7.327724753417752120436828119459072886193194994253377074131984956974104",
         "lambda_emp_B_model_b_small_knot": "7.363012713940397657178418915724552194983268540242261051583616479327115",
         "ratio_to_tr_M_B_model_b_small_knot": "125.65671446100951702676821288025290362615895378194168860720281320519",
@@ -128,9 +129,9 @@
         "Z": 2,
         "N": 2,
         "m_K_MeV": "3727.3794118",
-        "vol_A_phase4_jsj": "12.554",
-        "lambda_emp_A_phase4_jsj": "5.704118102093248283964836810228642946934611083846858216774139969607391",
-        "ratio_to_tr_M_A_phase4_jsj": "507.6004358648448774796103280002214464236731260595345056951198500644941",
+        "vol_A_phase4_jsj": "45.561309112257014356143660373970216006252664376852",
+        "lambda_emp_A_phase4_jsj": "1.571717320001546601781816782288214634047682237226832289715416442495102",
+        "ratio_to_tr_M_A_phase4_jsj": "139.8646350601225317301146699799667087035931364685127685686854088725978",
         "vol_B_model_b_small_knot": "29.31089901367100848174731247783629154477277997701350829652793982789642",
         "lambda_emp_B_model_b_small_knot": "2.443101408123953444234623827584382042767986944916227523084742671251913",
         "ratio_to_tr_M_B_model_b_small_knot": "217.4077249856812559588292565942482007656955626691765009582206208681241",
@@ -143,8 +144,8 @@
       {
         "convention": "A_phase4_jsj",
         "min_lambda": "3.908853093381598870043185230790590456663861286833596346593075526699758",
-        "max_lambda": "507.6004358648448774796103280002214464236731260595345056951198500644941",
-        "swing": "128.8591744786482215421078064834061218227454263408418073569788150682406",
+        "max_lambda": "139.8646350601225317301146699799667087035931364685127685686854088725978",
+        "swing": "34.78150207203715726109980970474497469043917843013926324978845879245666",
         "verdict": "REFUTED (≥25 %)"
       },
       {
@@ -162,7 +163,7 @@
         "verdict": "REFUTED (≥25 %)"
       }
     ],
-    "synthesis_verdict": "All three Vol conventions give wide λ_emp swings (>25 %): A_phase4_jsj: 12885.92%, B_model_b_small_knot: 5616.71%, C_uniform_borromean: 22147.73%. T2 closes NEGATIVE — no plausible Vol(K) convention alone collapses the 100× S(K) swing my T1 documented.  The Path B λ(K) is not just a Vol-convention artifact; the productive direction shifts firmly to T3 — derive λ(K) from a Path-B-specific formulation."
+    "synthesis_verdict": "All three Vol conventions give wide λ_emp swings (>25 %): A_phase4_jsj: 3478.15%, B_model_b_small_knot: 5616.71%, C_uniform_borromean: 22147.73%. T2 closes NEGATIVE — no plausible Vol(K) convention alone collapses the 100× S(K) swing my T1 documented.  The Path B λ(K) is not just a Vol-convention artifact; the productive direction shifts firmly to T3 — derive λ(K) from a Path-B-specific formulation."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -1,40 +1,40 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-17T20:29:23.171914+00:00",
-  "commitSha": "1371a16e7e09076347ff6af97dc1511fbdfa7e4b",
+  "computedAt": "2026-12-23T15:36:02.729508+00:00",
+  "commitSha": "b52a5dfe5754ea6b24a62a39251732cca3f4b471",
   "assertions": [
     {
       "name": "extended_past_21",
-      "computed": 31.0,
-      "expected": 31.0,
+      "computed": 31,
+      "expected": 31,
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": 0,
       "source": "exact d_k extended from k=21 to k=31 (ORD 63)"
     },
     {
       "name": "class_C_positive_mild",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": 0,
       "source": "log|d_k| = A+Bk+C·k·log k with C=0.0613 (k≤31) vs 0.0774 (k≤21) — still drifting, mild q-Gevrey"
     },
     {
       "name": "estimator_gap_persists",
-      "computed": 0.1719012225086752,
-      "expected": 0.17,
+      "computed": "0.171901222508675210058552393082306080126637114376064180014598",
+      "expected": "0.17",
       "passed": true,
       "tolerance": "0.1",
       "source": "dlog-Padé vs root-test singularity gap 0.172 at k=31 (was ~0.17 at k=21) — persists ⇒ structural q-Gevrey drift, not a finite-k shadow; Écalle/Φ_b is the only honest resummation"
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 54,
   "computation": "qbeta-dladder-extension-singularity",
   "scriptFile": "qbeta_dladder_extension_singularity_probe.py",
-  "scriptHash": "013787a7488f",
-  "scriptCommitSha": "1371a16e7e09076347ff6af97dc1511fbdfa7e4b",
+  "scriptHash": "3544c5355586",
+  "scriptCommitSha": "b52a5dfe5754ea6b24a62a39251732cca3f4b471",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,9 +42,20 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_dladder_extension_singularity_probe.py",
+      "63"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_dladder_extension_singularity_probe.py 63"
   },
   "description": "Extend the exact D-ladder past k=21 (ORD=63, k=31) and re-measure divergence class, Borel–Leroy order, and singularity-estimator consistency — decides finite-k shadow vs structural q-Gevrey drift.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",

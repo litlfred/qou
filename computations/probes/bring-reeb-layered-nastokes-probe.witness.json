@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath-105dps",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:30:57.531989+00:00",
-  "commitSha": "893b683db6ff1d616fe1501437533969290aaf2e",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T14:02:30.765946+00:00",
+  "commitSha": "a9b07362aeb8835f02ee167faa2a037353f9b083",
   "assertions": [
     {
       "name": "proton_pin_identity_residual_zero_to_90dps",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2980,
+  "durationMs": 72844,
   "computation": "bring-reeb-layered-nastokes-probe",
   "scriptFile": "bring_reeb_layered_nastokes_probe.py",
-  "scriptHash": "4c173b69ef65",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "scriptHash": "af342e5b2cad",
+  "scriptCommitSha": "a9b07362aeb8835f02ee167faa2a037353f9b083",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -66,15 +66,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -82,7 +79,7 @@
     ],
     "reproduce": "python3 -u computations/probes/bring_reeb_layered_nastokes_probe.py"
   },
-  "description": "80-dps proton-pinned evaluation (working mp.dps = 105, zero float64, zero free parameters) of step-by-step layered Whitehead/Ptolemy flip tetrahedron shapes & Bloch-Wigner volumes (T_{2,3}, 4_1, 5_2, B_3, e, mu, tau) and non-abelian Yekutieli Stokes holonomy & quadratic Frobenius curvature ||Omega_2||_F^2 on H_3(q_0^(p)) V_{(2,1)} and Bring's 24-pentagon Cayley map.",
+  "description": "80-dps proton-pinned evaluation (working precision 105 dps, zero float64, zero free parameters) of step-by-step layered Whitehead/Ptolemy flip tetrahedron shapes & Bloch-Wigner volumes (T_{2,3}, 4_1, 5_2, B_3, e, mu, tau) and non-abelian Yekutieli Stokes holonomy & quadratic Frobenius curvature ||Omega_2||_F^2 on H_3(q_0^(p)) V_{(2,1)} and Bring's 24-pentagon Cayley map.",
   "parameters": {
     "working_dps": 105,
     "output_dps": 80,

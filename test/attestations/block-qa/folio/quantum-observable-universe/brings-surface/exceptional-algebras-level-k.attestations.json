@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/exceptional-algebras-level-k",
+    "path": "folio/quantum-observable-universe/brings-surface/exceptional-algebras-level-k"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b5842f0e1e23",
+          "ts": "95dbe9fa0f3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ba24f8a16e97e674e0f925d7e936195549f2308",
+        "evidence": "Statement and proof compared with comm_separable_six, comm_separable_eight, typeD, kirillovOstrik_list_of_twist, kirillovOstrik_icosahedral_level",
+        "notes": "Compared by the author of the text; not an independent review"
+      },
+      {
+        "field_hash": {
+          "md": "b5842f0e1e23",
+          "ts": "204f4db96589"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "c175a5873576763f2d9c8ecf2ccb03e71fa42643",
+        "evidence": "Statement unchanged; only the author note in the ts changed",
+        "notes": "Compared by the author of the text; not an independent review"
+      }
+    ]
+  }
+}
