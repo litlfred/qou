@@ -43,7 +43,6 @@ theorem lengthFiltration_mono {j k : ℕ} (h : j ≤ k) :
 
 theorem single_mem_lengthFiltration (w : W) (r : R) :
     single w r ∈ lengthFiltration cs R (cs.length w) := by
-  classical
   rw [mem_lengthFiltration]
   intro v hv
   rw [Finset.mem_singleton.mp (Finsupp.support_single_subset hv)]
@@ -56,16 +55,16 @@ theorem one_mem_lengthFiltration_zero : (1 : MonoidAlgebra R W) ∈ lengthFiltra
 theorem mul_mem_lengthFiltration {a b : ℕ} {f g : MonoidAlgebra R W}
     (hf : f ∈ lengthFiltration cs R a) (hg : g ∈ lengthFiltration cs R b) :
     f * g ∈ lengthFiltration cs R (a + b) := by
-  classical
-  rw [mem_lengthFiltration] at hf hg ⊢
-  intro w hw
-  obtain ⟨u, hu, v, hv, rfl⟩ := Finset.mem_mul.mp (MonoidAlgebra.support_mul f g hw)
-  exact le_trans (cs.length_mul_le u v) (add_le_add (hf u hu) (hg v hv))
+  rw [mem_lengthFiltration] at hf hg
+  rw [MonoidAlgebra.mul_def]
+  refine Submodule.sum_mem _ fun u hu => Submodule.sum_mem _ fun v hv => ?_
+  exact lengthFiltration_mono
+    (le_trans (cs.length_mul_le u v) (add_le_add (hf u hu) (hg v hv)))
+    (single_mem_lengthFiltration (u * v) (f u * g v))
 
 /-- Exhaustive: every element lies in some `F_k`. -/
 theorem exists_mem_lengthFiltration (f : MonoidAlgebra R W) :
     ∃ k, f ∈ lengthFiltration cs R k := by
-  classical
   refine ⟨f.support.sup cs.length, ?_⟩
   rw [mem_lengthFiltration]
   intro w hw
@@ -114,7 +113,6 @@ particular the filtration does not collapse above degree `0`, unlike the
 ideal-power reading. -/
 theorem single_mem_lengthStratum (w : W) (r : R) :
     single w r ∈ lengthStratum cs R (cs.length w) := by
-  classical
   rw [lengthStratum, Finsupp.mem_supported]
   intro v hv
   rw [Finset.mem_coe] at hv
@@ -150,7 +148,6 @@ injective label of the blocks. -/
 theorem reflIdem_depth (i : B) (ε : K) (hε : ε ≠ 0) (h2 : (2 : K) ≠ 0) :
     reflIdem (cs.simple i) ε ∈ lengthFiltration cs K 1 ∧
       reflIdem (cs.simple i) ε ∉ lengthFiltration cs K 0 := by
-  classical
   have hs1 : cs.length (cs.simple i) = 1 := cs.length_simple i
   have hne : cs.simple i ≠ (1 : W) := fun h => by
     have := cs.length_simple i
@@ -166,7 +163,12 @@ theorem reflIdem_depth (i : B) (ε : K) (hε : ε ≠ 0) (h2 : (2 : K) ≠ 0) :
     rw [mem_lengthFiltration] at h
     have hcoef : (reflIdem (cs.simple i) ε : MonoidAlgebra K W) (cs.simple i) =
         (2 : K)⁻¹ * ε := by
-      simp [reflIdem, MonoidAlgebra.one_def, hne.symm]
+      unfold reflIdem
+      rw [MonoidAlgebra.one_def]
+      change ((2 : K)⁻¹ • (Finsupp.single (1 : W) (1 : K) + Finsupp.single (cs.simple i) ε))
+        (cs.simple i) = (2 : K)⁻¹ * ε
+      rw [Finsupp.smul_apply, Finsupp.add_apply, Finsupp.single_eq_of_ne hne,
+        Finsupp.single_eq_same, zero_add, smul_eq_mul]
     have hmem : cs.simple i ∈ (reflIdem (cs.simple i) ε).support := by
       rw [Finsupp.mem_support_iff, hcoef]
       exact mul_ne_zero (inv_ne_zero h2) hε
