@@ -73,7 +73,7 @@ as well, so treat this file's invariance as verified-for-these-two rather than
 structural, and re-check `P − Q` before quoting it for any new word. Contrast
 `PairwiseChainLeadingOrder.chain_over_atom_He4_of_letters`, whose `24/7` **is**
 structural — there the letter weights cancel identically, for every `(a, b)`. -/
-noncomputable def mirrorBracket (A : ℕ) : ℚ :=
+def mirrorBracket (A : ℕ) : ℚ :=
   5 * (1 / 2 : ℚ) ^ (A + 1) - 13 * (1 / 4 : ℚ) ^ A
 
 /-- **[★]** The mirror difference of the derived `c₁`, exactly. Stated for

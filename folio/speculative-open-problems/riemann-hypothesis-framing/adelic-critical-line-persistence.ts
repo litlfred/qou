@@ -11,7 +11,7 @@ export default conjecture({
     "conj:classical-riemann-hypothesis",
     "quantum-observable-universe:def:classical-riemann-zeta",
     "quantum-observable-universe:thm:hasse-weil-bound",
-    "quantum-observable-universe:cor:spectral-half-line",
+    "quantum-observable-universe:prop:bring-frobenius-traces",
   ],
   cites: ["weil1948"],
   tags: ["riemann-hypothesis", "l-function", "local-to-global", "brings-surface"],

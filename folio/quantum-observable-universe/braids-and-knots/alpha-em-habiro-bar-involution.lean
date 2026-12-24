@@ -132,6 +132,14 @@ theorem habiroLaurentPoly_invert_fixed {R : Type*} [CommRing R] (α : R) :
     ring
   exact ⟨hfix, by rw [hfix, hfix]⟩
 
+/-- **`prop:alpha-em-habiro-bar-involution`, both items.** The Laurent Habiro
+    element is fixed by the bar involution `q ↦ q⁻¹` of `R[q, q⁻¹]` (item 1), and
+    its specialisations at `q = 1` and `q = −1` are `2` and `−2` (item 2). -/
+theorem alphaEmHabiro_bar_involution {R : Type*} [CommRing R] (α : R) :
+    LaurentPolynomial.invert (habiroLaurentPoly α) = habiroLaurentPoly α ∧
+    alphaEmHabiro (1 : R) 1 α = 2 ∧ alphaEmHabiro (-1 : R) (-1) α = -2 :=
+  ⟨(habiroLaurentPoly_invert_fixed α).1, alphaEmHabiro_at_one α, alphaEmHabiro_at_neg_one α⟩
+
 end LaurentBarRing
 
 end QOU.BraidKnot

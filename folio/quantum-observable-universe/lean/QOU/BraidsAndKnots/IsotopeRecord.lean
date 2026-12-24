@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Carl Leitner. All rights reserved.
+Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under MIT license. Authors: Claude (Anthropic).
 
 # IsotopeRecord — per-(Z, N) atomic record with knot-operator catalogue
@@ -119,13 +119,13 @@ theorem n_strands_eq_three_A (r : IsotopeRecord) :
     the body is computed Python-side and stored on the `IsotopeRecord`
     instance. For the formal layer this is the canonical recipe input
     to all downstream Lean machinery (mass formula, atlas auto-render). -/
-noncomputable def canonicalKnotOperatorList (Z N : Nat) :
+def canonicalKnotOperatorList (Z N : Nat) :
     List KnotOperatorCatalogue := []
 
 /-- A canonical IsotopeRecord skeleton for (Z, N) — used as the base
     for the all-isotopes registry. Computed fields (|tr_M|, B_AME)
     are filled by the runtime pipeline. -/
-noncomputable def canonicalIsotopeRecord (Z N : Nat) : IsotopeRecord :=
+def canonicalIsotopeRecord (Z N : Nat) : IsotopeRecord :=
   { Z := Z, N := N,
     knot_operators := canonicalKnotOperatorList Z N }
 

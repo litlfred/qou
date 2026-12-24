@@ -1,0 +1,45 @@
+172 II, 2. Geometrische Interpretation.
+
+heit. Die Irrationalität, welche solchergestalt zur Herstellung der
+Transformation benöthigt wird, ist offenbar im Allgemeinen eine
+accessorische. Denn es ist von vorneherein kein Grund vorhanden,
+weshalb die Trennung der n Schnittpunkte einer beliebigen Geraden
+mit der Fläche, oder einer Ebene mit einer Curve, mit der Unterschei-
+dung der Collineationen etwas zu thun haben sollte, welche diese
+Fläche oder Curve in sich selbst verwandeln.
+
+Es braucht kaum gesagt zu werden, dass das allgemeine solcher-
+gestalt geschilderte Verfahren, praktisch zu reden, nicht weit reicht.
+Wollten wir die verschiedenen in $ 3, 4 aufgezählten Speecialfälle von
+Gleichungen fünften Grades vermöge desselben behandeln, so würden wir
+schon nach den ersten beiden Fällen zu Hülfsgleichungen von höherem
+als fünften Grade geführt werden. Wir wollen unser allgemeines Verfahren
+in der Folge daher nur benutzen, oder benutet denken, um die allgemeine
+Gleichung fünften Grades in eine Hauptgleichung zu verwandeln. In der
+That werden wir später (im fünften Kapitel) den Nachweis erbringen,
+dass in diesem besonderen Falle das allgemeine Verfahren nicht ver-
+bessert werden kann, indem es auf keine Weise möglich ist, die
+accessorische Quadratwurzel, welche durch unser Verfahren eingeführt
+wird, zu vermeiden. Dagegen wird es uns in allen anderen Fällen
+gelingen, relativ einfachere Methoden zur Herstellung der Transfor-
+mation zu finden. Zum Theil wurden diese Methoden bereits in den
+Entwickelungen des vorangehenden Kapitels berührt; wir fügen hier
+noch einige ergänzende Bemerkungen hinzu.
+
+Zunächst, was die Bring’sche Transformation betrifft, so sagten
+wir bereits, dass es gelinge, statt des ursprünglich in Betracht kom-
+menden Gleichungssystems vom sechsten Grade eine Aufeinanderfolge
+von quadratischen Gleichungen und einer cubischen Gleichung zu sub-
+stituiren. Wir können dies jetzt, im Anschlusse an unsere geometri-
+schen Vorstellungsweisen, sehr viel präciser ausdrücken. Die Theorie
+gliedert sich des Näheren folgendermassen. Wir verwandeln die all-
+gemeine Gleichung fünften Grades zuvörderst in der eben besprochenen
+Weise in eine Hauptgleichung (wobei wir eine erste Quadratwurzel,
+und zwar eine accessorische Quadratwurzel, gebrauchen). Dann aber
+tritt, geometrisch zu reden, die Thatsache in ihr Recht, dass durch jeden
+Punkt der Hauptfläche zwei geradlinige Erzeugende derselben laufen,
+deren einzelne der Bring’schen Curve nur noch in drei Punkten begegnet.
+Wir werden also, um vom beliebigen Punkte der Hauptfläche zu
+einem Punkte der Bring’schen Curve zu gelangen, zuerst noch einmal
+eine Quadratwurzel gebrauchen, um die beiden durch den Punkt
+laufenden Erzeugenden zu trennen, und dann in der That mit einer

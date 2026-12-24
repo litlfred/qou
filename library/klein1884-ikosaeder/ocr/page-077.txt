@@ -1,0 +1,49 @@
+68 I, 3. Die Fundamentalaufgaben,
+
+der z genügt, und gehen von dieser endlich zur Differentialgleichung
+zweiter Ordnung der P-Function, oder, was im Wesentlichen dasselbe
+ist, der hypergeometrischen Reihe über. Es sei dabei gleich hier er-
+wähnt, dass wir bei diesem letzten Schritte einen Gedanken verwerthen,
+den Hr. Fuchs in seinen schon oben genannten Abhandlungen eingeführt
+hat*), indem wir nämlich X (2, 2), also eine von z,, 2, abhängige
+Form, direct durch Z darstellen.
+
+Natürlich würde ich die hiermit bezeichneten Entwickelungen noch
+sehr viel kürzer haben zusammenziehen können, hätte ich betreffs der
+Riemann’schen P-Funetion specielle Kenntnisse voraussetzen oder auch
+nur die allgemeinen Grundzüge der modernen Theorie der linearen
+Differentialgleichungen mit rationalen Coefficienten benutzen wollen,
+wie diese Hr. Fuchs im 66. Bande von Borchardt’s Journal entwickelt
+hat**). Indem ich hierauf verzichte, gewinnt meine Darstellung die
+Bedeutung, in einen Theil der gerade genannten Untersuchungen auf
+verhältnissmässig kurzem Wege einzuführen. Ich möchte in diesem
+Betracht gleich hier auf $ 3 des fünften, hier folgenden Kapitels ver-
+weisen, wo im Anschlusse an die jetzt gegebene Eintwickelung un-
+mittelbar die allgemeinsten linearen Differentialgleichungen zweiter
+Ordnung mit rationalen Coeffieienten bestimmt werden, welche durch-
+aus algebraische Integrale haben.
+
+$ 4. Ueber die conforme Abbildung durch die Function 2(Z).
+
+Indem wir uns jetzt zur conformen Abbildung hinwenden, welche
+durch z(Z) vermittelt wird, deuten wir in früherer Weise die com-
+plexen Werthe von 2=x-+iy auf der Kugelfläche, während’ wir
+Z=X-+iY in einer Ebene interpretiren***). Wir construiren in
+der Ebene Z die Axe der reellen Zahlen und zerlegen dieselbe so in
+eine positive und eine negative Halbebene. Wir markiren ausserdem, so
+lange es sich um die binomischen Gleichungen (1) handelt, die beiden
+Punkte Z=0, oo, andernfalls aber die drei Punkte Z=1, 0, ®.
+
+Ein Blick auf die Gleichungen (1), (2), beziehungsweise auf die
+ausführlicheren Formeln (59)—(63) des vorigen Kapitels belehrt uns,
+dass bei den binomischen Gleichungen die n in Betracht kommenden
+
+*) Siehe das Citat auf pag. 58.
+
+*+) Zur Theorie der linearen Differentialgleichung mit veränderlichen Coefficienten
+(1865).
+
+***) Wer mit der Theorie der conformen Abbildung nicht hinreichend vertraut
+ist, wird Hrn. Holzmüller’s neuerdings erschienenes Werk: Einführung in die
+Theorie der isogonalen Verwandtschaft und der conformen Abbildungen etc. [Leipzig,
+1882] mit Nutzen zu Rathe ziehen können.

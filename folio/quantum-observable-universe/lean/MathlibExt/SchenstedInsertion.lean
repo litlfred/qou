@@ -29,7 +29,7 @@ inverse (reverse bumping), the resulting bijection `Sym n ≃ Σ_λ SYT(λ)²`, 
 cardinality count discharging `RSKBurnsideHolds`.  Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- **Schensted row insertion.** Insert `x` into a (weakly-increasing) row `r`: bump the leftmost
 entry `> x`, returning `(newRow, some bumped)`; if none, append `x`, returning `(r ++ [x], none)`. -/

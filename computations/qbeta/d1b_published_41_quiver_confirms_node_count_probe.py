@@ -194,7 +194,7 @@ def scan_printed_matrix(text, label):
     idx = text.find(label)
     if idx < 0:
         return None, []
-    window = text[idx:idx + 2500].splitlines()
+    window = text[idx:idx + 6000].splitlines()
     rows = []
     for ln in window[1:]:
         s = ln.replace("−", "-").strip()
@@ -205,7 +205,26 @@ def scan_printed_matrix(text, label):
             rows.append((s, ocr_row_width(s)))
         elif rows and not re.fullmatch(r"[-0-9 ]*", s):
             break                       # left the matrix block
-    return (max(w for _, w in rows) if rows else None), rows
+    # Column-per-line OCR layout (entries between the '@' paren-bottom marker and
+    # the closing 'C' column).  The leading paren glyph reads as one stray '0',
+    # so a printed n x n matrix yields n*n + 1 integers.  Preferred when the
+    # marker is present; the row-per-line scan above is the fallback.
+    import math
+    j = next((k for k, l in enumerate(window) if l.strip() == "@"), None)
+    if j is not None:
+        tot = 0
+        for ln in window[j + 1:]:
+            s2 = ln.replace("−", "-").strip()
+            if re.fullmatch(r"[-0-9 ]+", s2):
+                tot += ocr_row_width(s2)
+            else:
+                break
+        n = math.isqrt(tot - 1) if tot > 1 else 0
+        if n * n == tot - 1:
+            return n, []
+    if rows:
+        return max(w for _, w in rows), rows
+    return None, []
 
 
 def main():

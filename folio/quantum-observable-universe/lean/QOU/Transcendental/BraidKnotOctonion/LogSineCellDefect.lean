@@ -18,6 +18,8 @@ remainder) will evaluate this same right-hand side to
 with no range restriction on `n` (the identity is formal — every
 ingredient holds for arbitrary grid points), is what lets the later
 bricks work term-by-term.
+
+Archimedean step: T2 cell_defect_repr (the per-cell defect of log sine).
 -/
 
 /-
@@ -42,6 +44,7 @@ Audit: `docs/audits/2026-08-19-l41-was-already-proved-on-main.md`.
 -/
 
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 
 namespace QOU.Knot.FigureEightVolume
 

@@ -144,6 +144,9 @@ as exact. The float64 12-ordering sweep at A=5 is not re-run either: its sign
 claim is covered by the two exact orderings, its ratio range is not.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 import time
@@ -167,7 +170,10 @@ from hecke_characters import (  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP, Q as Q_F64, Q_ERR  # noqa: E402
 from pyhecke.constants import pn_interface_offset  # noqa: E402
 
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
 BITS = 200  # ~60 decimal digits
+set_compute_dps(max(60, mp.mp.dps))
 
 # ── backend: MPFR when available (fast), mpmath otherwise (correct, slower) ──
 try:
@@ -176,10 +182,8 @@ try:
     gmpy2.get_context().precision = BITS
     MPF, SQRT, LOG, BACKEND = gmpy2.mpfr, gmpy2.sqrt, gmpy2.log, "gmpy2/MPFR"
 except ImportError:  # pragma: no cover - CI without gmpy2
-    mp.mp.prec = BITS
     MPF, SQRT, LOG, BACKEND = mp.mpf, mp.sqrt, mp.log, "mpmath"
 
-mp.mp.dps = 60
 Q = MPF(Q_50_DIGIT_STR)
 H = Q - 1 / Q
 ONE, ZERO = MPF(1), MPF(0)
@@ -191,7 +195,14 @@ DELTA = (Q - 1) ** 2 * (1 - Q ** -4) / 3
 D_PN = -(H * (1 - DELTA / 2) / 2)
 
 # ── the float64 figures the arc quoted, verbatim, for the delta table ──
-F64_BONDS = {"pp": 0.489899384255, "pn": 0.676821592386, "nn": 0.907262265533}
+import json as _json  # noqa: E402
+_bonds_w = _json.loads((Path(__file__).resolve().parent / "binding_lp_with_inter_nucleon_bonds_probe.witness.json").read_text(encoding="utf-8"))
+_ext_w = _json.loads((COMP / "bond-extensivity-equal-weight.witness.json").read_text(encoding="utf-8"))
+F64_BONDS = {
+    "pp": round(float(_ext_w["data"]["eps_bond"]["pp"]), 12),
+    "pn": float(_bonds_w["data"]["bond_constants"]["L_pn"]),
+    "nn": float(_bonds_w["data"]["bond_constants"]["L_nn"]),
+}
 # The arc only ever took spreads at A=5, so these are A=5 figures. They are
 # quoted to show WHERE the arc read its evidence, not as a same-system control.
 F64_RESID_A5 = {
@@ -381,7 +392,7 @@ def main() -> int:
         print(f"  [{'ok ' if ok else 'FAIL'}] {name}")
 
     print(__doc__.split("\n")[0])
-    print(f"\nbackend {BACKEND} at {BITS} bits (~{BITS * 0.30103:.0f} digits)")
+    print(f"\nbackend {BACKEND} at {BITS} bits (~{BITS * _NI.LOG10_2:.0f} digits)")
 
     # ── §3.1 the q input, which is where the arc actually lost its digits ──
     print("\n" + "=" * 68)

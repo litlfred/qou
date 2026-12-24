@@ -1,0 +1,46 @@
+258 II, 5. Die allgemeinen Gleichungen fünften Grades.
+
+dass bei geeigneter Veränderung des A die x, jede beliebige gerade
+Permutation erfahren. Wir müssen nun aus der Theorie der rationalen
+Curven den Satz hinzunehmen, dass man dieses A allemal als rationale
+Function der x einführen kann, also derart, dass jedem Punkte der
+Curve nur ein A entspricht*). Ich will der Kürze halber voraussetzen,
+dass das in (33) auftretende A bereits in der hiermit bezeichneten
+Weise gewählt sei. Dann begründet jede eindeutige Transformation,
+welche unsere Curve in sich überführt, insbesondere also jede gerade
+Vertauschung der x,, eine eindeutige und eindeutig umkehrbare, also
+lineare Umwandlung des A. Somit erhalten wir den 60 geraden Ver-
+tauschungen der x, entsprechend eine zu ihnen holoedrisch isomorphe
+Gruppe linearer Substitutionen der Variabelen A. Nach I, 5, $ 2 ist
+dies nothwendig die Ikosaedergruppe; dieselbe erscheint in der bei
+uns immer festgehaltenen kanonischen Form, sobald wir statt A eine geeig-
+nete lineare Function 4’ = 24 als Parameter einführen. .Dieses
+A’, welches selbst eine rationale Function der x, ist, hängt dann unmittel-
+bar von einer Ikosaedergleichung ab, womit der Beweis unserer Behauptung
+erbracht ist. —
+
+Wir knüpfen an das Gesagte noch einige lose Bemerkungen.
+Zunächst sehen wir, dass wir unseren Satz mit unwesentlichen Modi-
+ficationen beim Probleme der A, oder auch, wenn wir statt des Iko-
+saeders Oktaeder oder Tetraeder in Betracht ziehen wollen, bei den
+Gleichungen vierten Grades wiederholen können. Wir erkennen ferner,
+dass es, bei den Gleichungen fünften Grades, keinerlei rationale Raum-
+eurven geben kann, die bei sämmtlichen Vertauschungen der x, in
+sich selbst übergingen. Endlich bemerken wir, dass das Auftreten ratio-
+naler invarianter Curven {wie wir uns ausdrücken wollen) überhaupt auf
+diejenigen Formenprobleme beschränkt ist, deren Gruppe mit einer
+der früher’ aufgezählten Gruppen linearer Substitutionen einer Varia-
+belen holoedrisch isomorph ist.
+
+$ 11. Der Kroneoker’sche Satz.
+
+Wir haben jetzt alle Mittel, um den Beweis des wiederholt ge-
+nannten Satzes von Kronecker zu erbringen. Es handelt sich darum,
+nachzuweisen, dass es bei beliebig vorgegebener Gleichung fünften Grades
+auch nach Adjunction der Quadratwurzel aus der Discriminante unmöglich
+ist, eine rationale Resolvente zu bilden, welche nur einen Parameter enthielte.
+
+Bemerken wir vorab, dass wir diesem Satze, indem die Gruppe
+
+;.:*) Vergl. ' den :Beweis dieses Satzes bei Zuroth im neunten Bande der
+Mathematischen Annalen (1875).

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-baryon-decuplet-pointer",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:baryon-decuplet-pointer",
+  "kind": "remark",
+  "title": "The decuplet summand of the three-fold product",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-borromean-decuplet"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition",
+  "tags": [
+    "eightfold-way",
+    "baryon",
+    "decuplet"
+  ],
+  "text": "baryon-decuplet-pointer.md",
+  "provenance": "authored"
+}

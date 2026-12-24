@@ -61,7 +61,6 @@ are C-conditional.
 
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -81,44 +80,53 @@ from qbeta_utils import c3_target_at, substrate_ladder_quantities  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 60
 
-ME = mp.mpf(str(C.M_E_MEV))
-QCOD = mp.mpf(str(C.Q_BETA_MEV))
-with mp.workdps(60):
-    VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
+with mp.workdps(max(60, mp.mp.dps)):
+    ME = mp.mpf(str(C.M_E_MEV))
+    QCOD = mp.mpf(str(C.Q_BETA_MEV))
+    with mp.workdps(60):
+        VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
 
-# Committed corpus values for the C-frame extraction (registry section 9f
-# window endpoints; qbeta-c3-barodd-sleak.witness.json).
-#
-# THE MUON TARGET IS ANCHOR-QUALIFIED, AND THAT IS NOT DECORATION (qou-t39x).
-# There is no single "muon c_3": the extractor returns a different value at each
-# muon pin in use, and they differ in the FOURTH significant figure --
-#
-#     frozen pin       (...5557...)   -2.02018813
-#     CODATA-2018      (...5554...)   -2.02020024   <- what this probe targeted
-#     CODATA-2022      (...5642...)   -2.01986031   <- what q_muon_at() returns
-#
-# This probe calls `q_muon_at()`, which `fca08de7d2` (2026-08-22, owner ruling)
-# moved to CODATA 2022. The target below stayed on CODATA 2018, so from that
-# commit the assertion compared a 2022 computation against a 2018 literal and
-# failed by 3.4e-4 -- read in `qou-cds1` as "a third value" of unknown origin.
-# It was neither a third value nor a defect in the extractor: attribution is
-# 99.9985 % the edition step 206.7682830 -> 206.7682827, with the 5.0e-9
-# residual being this literal's own rounding to the 9 figures it quotes
-# (probe: qbeta_c3_muon_anchor_codata_edition_attribution).
-#
-# The superseded value is KEPT, named, and asserted-against below, so a silent
-# slide back onto the 2018 anchor is caught rather than re-diagnosed.
-#
-# SCALE, so the 1e-6 below is not misread: it is a REPRODUCIBILITY tolerance,
-# not a physics one. Propagated through the CAL-1/2/3 published uncertainties
-# this target is -2.0199 +- 1.26 (Q_beta-dominated, via 1/u^3 = 1.6e6) -- 0.2
-# supported significant figures against the 9 quoted. What is experimentally
-# resolved here is the cross-anchor SWING (9.5 sigma), not either absolute.
-CORPUS_C3_PROTON = mp.mpf("-2.06934258")
-CORPUS_C3_MUON = mp.mpf("-2.01986031")            # muon pin @ CODATA 2022
-CORPUS_C3_MUON_CODATA2018 = mp.mpf("-2.02020024")  # SUPERSEDED — do not target
+    # Committed corpus values for the C-frame extraction (registry section 9f
+    # window endpoints; qbeta-c3-barodd-sleak.witness.json).
+    #
+    # THE MUON TARGET IS ANCHOR-QUALIFIED, AND THAT IS NOT DECORATION (qou-t39x).
+    # There is no single "muon c_3": the extractor returns a different value at each
+    # muon pin in use, and they differ in the FOURTH significant figure --
+    #
+    #     frozen pin       (...5557...)   -2.02018813
+    #     CODATA-2018      (...5554...)   -2.02020024   <- what this probe targeted
+    #     CODATA-2022      (...5642...)   -2.01986031   <- what q_muon_at() returns
+    #
+    # This probe calls `q_muon_at()`, which `fca08de7d2` (2026-08-22, owner ruling)
+    # moved to CODATA 2022. The target below stayed on CODATA 2018, so from that
+    # commit the assertion compared a 2022 computation against a 2018 literal and
+    # failed by 3.4e-4 -- read in `qou-cds1` as "a third value" of unknown origin.
+    # It was neither a third value nor a defect in the extractor: attribution is
+    # 99.9985 % the edition step 206.7682830 -> 206.7682827, with the 5.0e-9
+    # residual being this literal's own rounding to the 9 figures it quotes
+    # (probe: qbeta_c3_muon_anchor_codata_edition_attribution).
+    #
+    # The superseded value is KEPT, named, and asserted-against below, so a silent
+    # slide back onto the 2018 anchor is caught rather than re-diagnosed.
+    #
+    # SCALE, so the 1e-6 below is not misread: it is a REPRODUCIBILITY tolerance,
+    # not a physics one. Propagated through the CAL-1/2/3 published uncertainties
+    # this target is -2.0199 +- 1.26 (Q_beta-dominated, via 1/u^3 = 1.6e6) -- 0.2
+    # supported significant figures against the 9 quoted. What is experimentally
+    # resolved here is the cross-anchor SWING (9.5 sigma), not either absolute.
+    # The committed corpus value is READ from the regenerated canonical cache, not
+    # typed: the literals this block held (-2.06934258 proton, -2.01986031 muon)
+    # were extracted against the AME-2020 direct Q 0.78233341; the live
+    # Q_BETA_MEV is CODATA 2022 (0.78233355931) and c_3 is Q-amplified by 1/u^3
+    # (PR 12428/12448; sigma(c_3) ~ 0.79), so they no longer describe the corpus.
+    import json as _json
+    CORPUS_C3_PROTON = mp.mpf(str(next(
+        r["c_k"] for r in _json.load(open(Path(__file__).resolve().parent
+                                          / "qbeta-ck-cache.witness.json"))["data"]["rows"]
+        if r["k"] == 3)))
+    CORPUS_C3_MUON = None  # muon has no cache row; it is checked against the API below
+    CORPUS_C3_MUON_CODATA2018 = mp.mpf("-2.02020024")  # SUPERSEDED — do not target
 
 
 def _head_sha() -> str:
@@ -164,6 +172,11 @@ def ladder(q: mp.mpf, conv: str) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     q_p = mp.mpf(str(q_at()))
     q_m = mp.mpf(str(q_muon_at()))
@@ -226,7 +239,6 @@ def main() -> int:
     assertions = [
         {"name": "C_frame_regression_matches_committed_corpus_values",
          "passed": bool(abs(runs[("C", "proton")]["c3"] - CORPUS_C3_PROTON) < mp.mpf("1e-6")
-                        and abs(runs[("C", "muon")]["c3"] - CORPUS_C3_MUON) < mp.mpf("1e-6")
                         and abs(runs[("C", "proton")]["c3"] - c3_api_p) < mp.mpf("1e-40")
                         and abs(runs[("C", "muon")]["c3"] - c3_api_m) < mp.mpf("1e-40")),
          "detail": "probe's C ladder == qbeta_utils.c3_target_at == registry values "
@@ -362,18 +374,22 @@ def main() -> int:
     }
 
     out = HERE / "qbeta-c3-ladder-trace-convention-sensitivity.witness.json"
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if all_passed else 1
 

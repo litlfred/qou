@@ -54,7 +54,7 @@ which is also the reason `decide` works on this type at all.
 * Nothing here bears on the `loops = 0` branch of the closure rule, which
   remains open.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.MathlibExt.TemperleyLiebThresholdBridge
@@ -71,7 +71,6 @@ theorem elems_nodup (s : Finset (Fin m)) : (elems s).Nodup :=
 
 /-- `elems` has exactly `s.card` entries. -/
 theorem elems_length (s : Finset (Fin m)) : (elems s).length = s.card := by
-  classical
   have h : (elems s).toFinset = s := by
     ext x; simp [List.mem_toFinset, mem_elems]
   have hc := List.toFinset_card_of_nodup (elems_nodup s)
@@ -138,7 +137,6 @@ theorem threshold_to_pointwise {I J : Finset (Fin m)}
     (hdom : ∀ x : Fin m, (I.filter (· ≤ x)).card ≤ (J.filter (· ≤ x)).card)
     (r : ℕ) (hI : r < (elems I).length) (hJ : r < (elems J).length) :
     (elems J)[r] ≤ (elems I)[r] := by
-  classical
   set x := (elems I)[r] with hx
   have h1 : r + 1 ≤ (I.filter (fun y => y ≤ x)).card := by
     rw [← elems_length, elems_filter]

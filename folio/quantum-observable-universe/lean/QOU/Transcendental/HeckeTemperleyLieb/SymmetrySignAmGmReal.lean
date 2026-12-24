@@ -6,6 +6,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 Instantiates `QOU.Hecke.SymmetrySignAmGm.OrderedLogHom ℝ ℝ` with `Real.log` and
 supplies the `Real.sqrt` AM–GM corollaries.
+
+Archimedean step: T2 realOrderedLogHom (`Real.log` as an ordered log hom; the AM–GM sign is algebraic).
 -/
 
 namespace QOU.Transcendental.HeckeTemperleyLieb.SymmetrySignAmGmReal

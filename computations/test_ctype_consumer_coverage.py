@@ -66,6 +66,30 @@ PRIVATE_VOCAB_BASELINE: dict[str, str] = {
         "the literal is the thing under test",
     "probes/qbeta_half_fill_probe.py": "prose; counts n_avg from a supplied tally",
     "qbeta/qlommel_b_ladder_slope_derivation.py": "emits a 'non_averaged' output key",
+    # Triaged 2026-12-07 (bean qou-odkf). Of the 18 files this part flagged,
+    # eleven were repaired rather than listed: five re-listed the nucleon word
+    # and now derive it from `atom_canonical_crossings`; four kept a private
+    # `d` table or classifier and now use `d_for_ctype` / `classify_crossing`
+    # (one, tower_vhat_chain_length_pole_margin_probe, silently named any
+    # unmatched letter the colour-weighted interface); one counted into a
+    # three-key dict and now keys on CTYPES; one pins its labels to CTYPES.
+    # The seven below name the labels without mapping one to a value.
+    "audits/braid_vs_hecke_word_audit.py":
+        "docstring table of the four d values; no label is mapped in code",
+    "derived_chi_catalogue_matrix_m.py":
+        "prose (ISOSPIN_DEGENERACY_NOTE) and a `sigma_inv_cache` variable; "
+        "reads only the sign of c",
+    "probes/body_number_expansion_classical_floor_probe.py":
+        "recorded z+d series keyed by display strings, copied from "
+        "bond_factors_are_z_plus_d_probe; no dispatch on a label",
+    "probes/bond_pn_kind_order_four_discriminator_probe.py":
+        "passes the literal labels to c2_diagonal_insertion_expansion_probe."
+        "letter_d_series, which handles all four ctypes; maps none itself",
+    "probes/bonded_pair_linking_inconsistency_probe.py": "a print string",
+    "probes/qc_is_the_convexity_boundary_probe.py":
+        "witness key names and a caveat naming the strict_averaged scheme",
+    "probes/trm_proton_five_values_census.py":
+        "docstring and a witness source string quoting the canonical counts",
 }
 
 failures: list[str] = []
@@ -595,6 +619,17 @@ PN_CONVENTION_BASELINE: dict[str, str] = {
     # re-running rather than re-reading once S4 lands.
     "closed_form_tau_M_verification_phase5q.py::main":
         "self-consistency check within the legacy frame; re-run, do not re-read (qou-cds4)",
+    # Triaged 2026-12-07 (bean qou-odkf): three deliberate comparisons.
+    "meson/delta_freedom_buys_no_magnitude_probe.py::main":
+        "measures tr_M(D) under bring_color_weighted AGAINST strict_averaged; "
+        "the strict word is the comparison arm",
+    "probes/frobenius_admissibility_diagnostic.py::main":
+        "evaluates chi^(1^3) under BOTH p-n arms to show it is nonzero in each; "
+        "the canonical arm is the one asserted against",
+    "probes/hecke_dense_and_seminormal_mpfr_speedup_probe.py::main":
+        "engine benchmark on the SIGN wire, which cannot carry the colour "
+        "weighting (sign_for_ctype is lossy, qou-fv0s); the canonical "
+        "colour-weighted words are evaluated separately in the same main",
     # 🛑 The 2026-08-21 adjudication that used to sit here was WRONG, and it is
     # deleted rather than amended because it kept being cited. It described a
     # `chi_monotone_transfer.py` entry that no longer exists (the file is

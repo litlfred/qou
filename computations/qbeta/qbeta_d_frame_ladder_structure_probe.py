@@ -52,6 +52,13 @@ c₃ in either frame.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -63,7 +70,9 @@ sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
 sys.path.insert(0, str(_ROOT / "computations"))
 sys.path.insert(0, str(_ROOT / "computations" / "substrate"))
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
 
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
@@ -207,14 +216,14 @@ def main() -> int:
     print("\nA5 — GENERICITY: which z reproduce Q_exp?")
     # Solve Q_N2(z) = Q_exp for z. Monotone in z near 1/2, so findroot is safe.
     f = lambda zz: Q_N2(q, mp.mpf(zz), me) - Q_exp
-    z_star = mp.findroot(f, mp.mpf("0.5"))
+    z_star = mp.findroot(f, mp.mpf("0.5"))  # measured-inverse: Q_exp is the measured Q_beta (1-parameter fit)
     print(f"   z* (exact N=2 match, a 1-parameter FIT) = {mp.nstr(z_star, 20)}")
     print(f"   z_C − z* = {mp.nstr(zc - z_star, 8)}    z_D − z* = {mp.nstr(zd - z_star, 8)}")
     # Width of the z-window consistent with the experimental uncertainty on
-    # Q_β. CODATA-2022 neutron Q-value ~0.78233341(±~5e-7) MeV → ~6e-7 rel.
+    # Q_β. CODATA-2022 neutron Q-value ~0.78233356(±~5e-7) MeV → ~6e-7 rel.
     sigma_rel = mp.mpf("6e-7")
     g = lambda zz: Q_N2(q, mp.mpf(zz), me) - Q_exp * (1 + sigma_rel)
-    z_hi = mp.findroot(g, z_star)
+    z_hi = mp.findroot(g, z_star)  # measured-inverse: 1-sigma window of the measured Q_beta
     window = mp.fabs(z_hi - z_star)
     print(f"   1σ_exp z-window half-width = {mp.nstr(window, 8)}")
     print(f"   |z_C − z*| / window = {mp.nstr(mp.fabs(zc - z_star) / window, 8)}")
@@ -363,8 +372,7 @@ def main() -> int:
     print("  c₄…c₇              : IDENTICALLY ZERO by construction — not rungs")
     print("  z*                 : FITTED (1-parameter solve against Q_exp)")
 
-    (Path(__file__).parent / "qbeta-d-frame-ladder-structure.probe.json").write_text(
-        json.dumps(out, indent=2) + "\n")
+    atomic_write_json(Path(__file__).parent / "qbeta-d-frame-ladder-structure.probe.json", out, indent=2, ensure_ascii=True)
     return 0 if n_pass == len(checks) else 1
 
 

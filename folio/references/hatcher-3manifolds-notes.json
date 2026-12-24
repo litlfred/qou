@@ -1,0 +1,14 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hatcher-3manifolds-notes",
+  "type": "manuscript",
+  "title": "Notes on basic 3-manifold topology",
+  "author": [
+    {
+      "family": "Hatcher",
+      "given": "Allen"
+    }
+  ],
+  "URL": "https://pi.math.cornell.edu/~hatcher/3M/3Mdownloads.html",
+  "note": "Referenced source (text withheld, fair use): library/hatcher-3manifolds-notes/. Uploaded copy: 3M.pdf."
+}

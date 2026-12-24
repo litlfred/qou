@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.PLLipschitz
+import QOU.Transcendental.BraidKnotOctonion.PLLipschitz.ExistsLipschitzHSymm
 
 set_option autoImplicit false
 
@@ -28,7 +29,7 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L L' : PolygonalLink E}
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L L' : PolygonalLink ℝ E}
 
 namespace AmbientIsotopy
 

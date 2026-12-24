@@ -11,9 +11,9 @@ import Mathlib.Tactic.Ring
 # Faddeev `Φ_b` on the fibre saddle — genuine real-integral construction
 
 The **construction** item of the Φ_b program (PR #3544 work item 2): on the fibre
-saddle (real `b`, real `z`) the Faddeev contour integral collapses to a real
-single integral, numerically pinned to `8e-29` against the validated contour
-evaluator (`computations/qbeta/qbeta_phi_b_real_form_pin.py`, P1–P4 gates):
+saddle (real `b`, real `z`) the Faddeev contour integral reduces by residue-free
+real-axis contour deformation to the closed real integral
+(cross-checked in `computations/qbeta/qbeta_phi_b_real_form_pin.py`, P1–P4 gates):
 
   `log Φ_b(z) = i·(−J/2 + πz²/2 + π(b² + b⁻²)/24)`,
   `J(b, z) = ∫₀^∞ [ sin(2zt) / (t·sinh(bt)·sinh(t/b)) − 2z/t² ] dt`.
@@ -32,16 +32,19 @@ integral, no axiom, no class — and proves its structural laws **sorry-free**:
 
 **Honest scope.** These laws hold for the *defined* object unconditionally
 (Mathlib's integral is total; the symmetry/oddness proofs are pointwise kernel
-identities plus `integral` congruence, needing no integrability hypotheses). What
-is *not* proved here — and is the remaining analytic content — is the
-identification of `phiB` with the contour-integral Φ_b (the `8e-29` numerical
-pin, P1–P4); kernel integrability IS proved (near-`0` outright, the tail
+identities plus `integral` congruence, needing no integrability hypotheses). The
+identification of `phiB` with Faddeev's contour integral is proved downstream, for
+every real `b > 0`: `Complex.Faddeev.phiB_eq_extension_inv` in
+`PhiBFibreExtension/PhiBEqExtensionInv.lean`; kernel integrability is proved here (near-`0` outright, the tail
 modulo two standard majorant facts — see the integrability sections). No `c_k`
 value is produced or wired; the argument-identification is a separate item.
 
 -- Ref: [faddeev1995] Faddeev, Lett. Math. Phys. 34 (1995) 249.
 --        https://doi.org/10.1007/BF01872779
 -- Ref: [leitner2026] PR #3544 real-form pin; docs/audits/2026-07-11-qbeta-c3-barodd-sleak-phib-target.md
+
+Archimedean step: T3 `kernel_self_dual`. The remaining 7 statement(s) of this file are one per module in the `FaddeevPhiBRealIntegral/` chain; import `QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.PhiBMulConj` for all of them.
+
 -/
 
 namespace QOU.MathlibExt.FaddeevPhiBRealIntegral
@@ -80,17 +83,6 @@ theorem J_self_dual (b z : ℝ) : J b⁻¹ z = J b z := by
   funext t
   exact kernel_self_dual b z t
 
-/-- The phase is self-dual: kernel symmetry plus `(b⁻¹)⁻¹ = b`. -/
-theorem phase_self_dual (b z : ℝ) : phase b⁻¹ z = phase b z := by
-  unfold phase
-  rw [J_self_dual, inv_inv]
-  ring
-
-/-- **Modular-double self-duality** `Φ_{b⁻¹} = Φ_b` — sorry-free. -/
-theorem phiB_self_dual (b z : ℝ) : phiB b⁻¹ z = phiB b z := by
-  unfold phiB
-  rw [phase_self_dual]
-
 /-- The kernel is odd in `z`. -/
 theorem kernel_odd (b z t : ℝ) : kernel b (-z) t = -kernel b z t := by
   unfold kernel
@@ -112,70 +104,6 @@ theorem J_zero (b : ℝ) : J b 0 = 0 := by
   rw [h]
   exact integral_zero _ _
 
-/-- **Unitarity** `‖Φ_b(z)‖ = 1` — the phase is real. -/
-theorem norm_phiB (b z : ℝ) : ‖phiB b z‖ = 1 := by
-  unfold phiB
-  simp [Complex.norm_exp]
-
-/-- **Inversion relation** `Φ_b(z)·Φ_b(−z) = exp(i(πz² + π(b²+b⁻²)/12))` —
-    the odd `J` cancels between the two factors. -/
-theorem phiB_inversion (b z : ℝ) :
-    phiB b z * phiB b (-z)
-      = Complex.exp (Complex.ofReal (π * z ^ 2 + π * (b ^ 2 + b⁻¹ ^ 2) / 12)
-          * Complex.I) := by
-  unfold phiB phase
-  rw [← Complex.exp_add, J_odd]
-  congr 1
-  push_cast
-  ring
-
-/-- **Zero-argument value** `Φ_b(0) = exp(i·π(b²+b⁻²)/24)`. -/
-theorem phiB_zero (b : ℝ) :
-    phiB b 0 = Complex.exp (Complex.ofReal (π * (b ^ 2 + b⁻¹ ^ 2) / 24)
-      * Complex.I) := by
-  unfold phiB phase
-  rw [J_zero]
-  congr 1
-  push_cast
-  ring
-
-/-! ## The fibre branch is the `|q| = 1` regime, and `Φ_b` is σ-unitary there
-
-At real `b` the modular parameter `q_b = e^{iπb²}` sits ON the unit circle —
-the fibre / root-of-unity regime where the modular-double product diverges
-(`QOU.MathlibExt.PhiBProd` covers only `Im b² > 0`, where `|q_b| < 1`) and the
-real integral above is the construction.  The defined `phiB` is a genuine
-phase there: `Φ_b · conj(Φ_b) = 1`.  This is the archimedean instance of the
-σ-unitarity hypothesis of `prop:phi-b-unitary-bar-odd` (σ = complex
-conjugation): by that proposition's rigidity clause, any such phase with
-`Φ² ≠ 1` carries a nontrivial bar-odd part — the fibre-branch `Φ_b` is an
-intrinsically **bar-odd** carrier. -/
-
-/-- The fibre modular parameter `q_b = e^{iπb²}` at real `b`. -/
-noncomputable def fibreQParam (b : ℝ) : ℂ :=
-  Complex.exp (Complex.ofReal (π * b ^ 2) * Complex.I)
-
-/-- **`|q_b| = 1` at every real `b`** — the fibre branch is exactly the
-`|q| = 1` regime (contrast `Im b² > 0`, where `|q_b| < 1` and the
-modular-double product converges). -/
-theorem norm_fibreQParam (b : ℝ) : ‖fibreQParam b‖ = 1 := by
-  unfold fibreQParam
-  rw [Complex.norm_exp, Complex.mul_I_re, Complex.ofReal_im]
-  simp
-
-/-- **σ-unitarity** `Φ_b(z) · conj(Φ_b(z)) = 1` — the ring-involution form of
-`|Φ_b| = 1`, instantiating the σ-unitarity hypothesis of
-`prop:phi-b-unitary-bar-odd` at σ = complex conjugation. -/
-theorem phiB_mul_conj (b z : ℝ) :
-    phiB b z * (starRingEnd ℂ) (phiB b z) = 1 := by
-  unfold phiB
-  rw [← Complex.exp_conj, ← Complex.exp_add]
-  have h : (phase b z : ℂ) * Complex.I
-      + (starRingEnd ℂ) ((phase b z : ℂ) * Complex.I) = 0 := by
-    rw [map_mul, Complex.conj_ofReal, Complex.conj_I]
-    ring
-  rw [h, Complex.exp_zero]
-
 /-! ## Integrability: the exponential-tail domination is a THEOREM
 
 `sin` is bounded, the double-`sinh` denominator grows like `e^{(b+1/b)t}`, and
@@ -195,9 +123,9 @@ hypotheses per the `PhiBProd` precedent — now discharged.)  So the tail
 (`integrableOn_kernel_Ioi_one`), the near-`0` piece
 (`integrableOn_kernel_Ioc_zero_one` — the `−2z/t²` subtraction cancels the
 pole), and hence the full `(0, ∞)` integrability (`integrableOn_kernel_Ioi_zero`)
-are all **hypothesis-free theorems**.  The def↔contour identification of `phiB`
-with the Faddeev contour integral remains the `8e-29` numerical pin (module
-docstring) — it is NOT assumed anywhere in this file. -/
+are all **hypothesis-free theorems**.  The identification of `phiB`
+with the Faddeev contour integral is proved downstream (module docstring) and is not
+used in this file. -/
 
 /-- `sinh` is positive on positives (local; the Mathlib lemma lives in the
 `Trigonometric.Deriv` cone, outside the sandbox oleans). -/
@@ -699,5 +627,6 @@ theorem integrableOn_kernel_Ioi_zero (b z : ℝ) (hb : 0 < b) :
   rw [← hset]
   exact (integrableOn_kernel_Ioc_zero_one b z hb).union
     (integrableOn_kernel_Ioi_one b z hb)
+
 
 end QOU.MathlibExt.FaddeevPhiBRealIntegral

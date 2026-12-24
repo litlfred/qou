@@ -45,7 +45,7 @@ open TensorProduct
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 variable (K) in
 /-- **The level invariant at a single level `N`.** `ε(Φ) = 1` and some group-like
@@ -55,7 +55,7 @@ def LevelInvAt (E : F2) (d N : ℕ) (Φ : F2) : Prop :=
     ∃ Ψ : K ⊗[ℚ] F2, AssocK K N E Ψ ∧ GLK K N Ψ ∧ Ψ - (1 : K) ⊗ₜ Φ ∈ FFK K d
 
 /-- The single-level invariant moves up one degree along an associator. -/
-theorem LevelInvAt.succ_of_assoc {E Φ : F2} {d N : ℕ} (hd : 1 ≤ d) (hdN : d + 1 ≤ N)
+theorem LevelInvAt.succ_of_assoc [Nontrivial K] {E Φ : F2} {d N : ℕ} (hd : 1 ≤ d) (hdN : d + 1 ≤ N)
     (hE : FreeAlgebra.algebraMapInv E = 1) (h : LevelInvAt K E d N Φ)
     (ha : AssocU4 (d + 1) E Φ) (hg : GL (d + 1) Φ) : LevelInvAt K E (d + 1) N Φ := by
   obtain ⟨hΦ, Ψ, hK, hGL, hm⟩ := h
@@ -64,7 +64,7 @@ theorem LevelInvAt.succ_of_assoc {E Φ : F2} {d N : ℕ} (hd : 1 ≤ d) (hdN : d
   exact ⟨hΦ, Ψ', hK', hGL', by rwa [add_zero] at hm'⟩
 
 /-- **One `K`-associator modulo `N` aligns onto every rational associator modulo `d ≤ N`.** -/
-theorem levelInvAt_of_assoc {E : F2} (hE : FreeAlgebra.algebraMapInv E = 1) {N : ℕ}
+theorem levelInvAt_of_assoc [Nontrivial K] {E : F2} (hE : FreeAlgebra.algebraMapInv E = 1) {N : ℕ}
     {Ψ : K ⊗[ℚ] F2} (hK : AssocK K N E Ψ) (hGL : GLK K N Ψ) {d : ℕ} (hd : 1 ≤ d)
     (hdN : d ≤ N) {Φ : F2} (hA : AssocU4 d E Φ) (hG : GL d Φ) : LevelInvAt K E d N Φ := by
   have hΦ := hA.const
@@ -84,7 +84,7 @@ theorem levelInvAt_of_assoc {E : F2} (hE : FreeAlgebra.algebraMapInv E = 1) {N :
   exact key d hd le_rfl
 
 /-- **The reduction step from the single-level invariant at `N = d + 1`.** -/
-theorem assocU4_succ_of_pentagon_at {d : ℕ} (hd : 1 ≤ d) (hFL : PentagonHexagonLie d)
+theorem assocU4_succ_of_pentagon_at [Nontrivial K] {d : ℕ} (hd : 1 ≤ d) (hFL : PentagonHexagonLie d)
     {E Φ : F2} (hE : FreeAlgebra.algebraMapInv E = 1) (h : LevelInvAt K E d (d + 1) Φ)
     (hp : Pentagon Φ (t (d + 1) 0) (t (d + 1) 1) (t (d + 1) 3) (t (d + 1) 4) (t (d + 1) 5))
     (hg : GL (d + 1) Φ) : AssocU4 (d + 1) E Φ := by
@@ -115,7 +115,8 @@ theorem assocU4_succ_of_pentagon_at {d : ℕ} (hd : 1 ≤ d) (hFL : PentagonHexa
 
 /-- **Furusho's group-level step at `d ≥ 3` from one group-like `K`-associator for `E` modulo
 `d + 1`.** No other level is used. -/
-theorem furushoGroupStep_of_exists_assocK {E : F2} (hE : FreeAlgebra.algebraMapInv E = 1)
+theorem furushoGroupStep_of_exists_assocK [Nontrivial K] {E : F2}
+    (hE : FreeAlgebra.algebraMapInv E = 1)
     {d : ℕ} (hd : 3 ≤ d) {Ψ : K ⊗[ℚ] F2} (hK : AssocK K (d + 1) E Ψ)
     (hGL : GLK K (d + 1) Ψ) : FurushoGroupStep E d := by
   intro Φ hA hG hp

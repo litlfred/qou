@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/rem-erratum-ugb-lemma6-lean",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:erratum-ugb-lemma6-lean",
+  "kind": "remark",
+  "title": "Lemma 6, note (c), formalised",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/prf-generator-choice"
+  ],
+  "interprets": "papers/unital-groebner-bases/blocks/prf-generator-choice",
+  "cites": [
+    "references/leitnerpawloski2004"
+  ],
+  "tags": [
+    "erratum",
+    "lean"
+  ],
+  "leanRef": "ugb:UGB.UnitalGroebner.Errata.generatorChoice_coeff",
+  "text": "erratum-ugb-lemma6-lean.md",
+  "provenance": "authored"
+}

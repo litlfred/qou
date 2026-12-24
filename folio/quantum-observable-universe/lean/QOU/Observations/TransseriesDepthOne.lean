@@ -135,5 +135,21 @@ theorem leadingCoeff_mul [IsOrderedAddMonoid V] [Ring R] [NoZeroDivisors R] (x y
       simp [leadingCoeff_eq_zero.mp h]
   · rw [leadingCoeff_eq, order_mul_of_nonzero hxy, coeff_mul_order_add_order]
 
-end QOU.Observations.TransseriesDepthOne
+universe u v
 
+/-- **`prop:transseries-sign-rule`, all three items.** (1) the sign of a depth-one
+transseries is the sign of its leading coefficient; (2) a remainder whose order is
+strictly later does not change the sign; (3) over a ring without zero divisors the
+leading coefficient of a product is the product of the leading coefficients. -/
+theorem transseries_sign_rule {V' : Type u} [AddCommGroup V'] [LinearOrder V']
+    [IsOrderedAddMonoid V'] :
+    (∀ {R' : Type v} [AddCommGroup R'] [LinearOrder R'] [IsOrderedAddMonoid R']
+        (x : Trans V' R'), 0 < toLex x ↔ 0 < x.leadingCoeff) ∧
+    (∀ {R' : Type v} [AddCommGroup R'] [LinearOrder R'] [IsOrderedAddMonoid R']
+        (x e : Trans V' R'), x.orderTop < e.orderTop → (0 < toLex (x + e) ↔ 0 < toLex x)) ∧
+    (∀ {R' : Type v} [Ring R'] [NoZeroDivisors R'] (x y : Trans V' R'),
+        (x * y).leadingCoeff = x.leadingCoeff * y.leadingCoeff) :=
+  ⟨fun x => pos_iff_leadingCoeff x, fun _ _ h => pos_add_iff_of_orderTop_lt h,
+    fun x y => leadingCoeff_mul x y⟩
+
+end QOU.Observations.TransseriesDepthOne

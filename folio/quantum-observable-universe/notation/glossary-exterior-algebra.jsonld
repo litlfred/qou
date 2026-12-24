@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-exterior-algebra",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-exterior-algebra",
+  "kind": "remark",
+  "title": "Exterior algebra",
+  "tags": [
+    "glossary",
+    "algebra"
+  ],
+  "defines": [
+    "exterior-algebra"
+  ],
+  "text": "glossary-exterior-algebra.md",
+  "provenance": "authored"
+}

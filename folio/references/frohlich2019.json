@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "frohlich2019",
+  "type": "chapter",
+  "title": "A brief review of the \"ETH-approach to quantum mechanics\"",
+  "author": [
+    {
+      "family": "Fröhlich",
+      "given": "Jürg"
+    }
+  ],
+  "container-title": "Frontiers in Analysis and Probability",
+  "publisher": "Springer",
+  "publisher-place": "Cham",
+  "page": "21-45",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-030-56409-4_2",
+  "URL": "https://arxiv.org/abs/1905.06603"
+}

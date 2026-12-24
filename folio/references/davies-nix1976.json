@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "davies-nix1976",
+  "type": "article-journal",
+  "title": "Calculation of moments, potentials, and energies for an arbitrarily shaped diffuse-surface nuclear density distribution",
+  "author": [
+    {
+      "family": "Davies",
+      "given": "K. T. R."
+    },
+    {
+      "family": "Nix",
+      "given": "J. R."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "14",
+  "issue": "5",
+  "page": "1977-1994",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevC.14.1977",
+  "URL": "https://doi.org/10.1103/PhysRevC.14.1977",
+  "note": "Exact closed-form Maxwell 1/|r - r'| electrostatic self-energy of a Yukawa-folded diffuse-surface nuclear charge distribution (Eq. 2.16). Cited by QOU/Nuclear/DropletIsobaricAndSlopeLaws.lean (bean qou-w5n1)."
+}

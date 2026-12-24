@@ -31,8 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import _path_bridge  # noqa: F401, E402
 from qou_substrate import codata as _codata  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 70
+set_compute_dps(max(70, mp.mp.dps))
 PPB = mp.mpf(10) ** 9
 
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)            # 2 Cl2(pi/3) = 6 Lambda(pi/3)
@@ -155,7 +156,7 @@ FORMS = {
 
 # ---------------------------------------------------------------- helpers
 def solve(f, target, q0):
-    return mp.findroot(lambda q: f(q) - target, q0)
+    return mp.findroot(lambda q: f(q) - target, q0)  # measured-inverse: target is the measured m_p/m_e or m_mu/m_e
 
 
 def dlog(f, q):

@@ -11,8 +11,8 @@ export default proposition({
     "exact",
     "branching",
   ],
-  lean: { ref: "qou:HeckeTemperleyLieb.branching_qvalue_factorization",
-    validation: "not_checked",
+  lean: { ref: "qou:QOU.ParticleInteractions.branching_qvalue_factorization",
+    validation: "leanok",
   },
   uses: ["def:spectator-normalization"],
 });

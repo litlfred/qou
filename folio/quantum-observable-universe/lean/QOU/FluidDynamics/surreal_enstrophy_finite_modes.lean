@@ -177,13 +177,12 @@ theorem IsFinite.mul {x y : K} (hx : IsFinite x) (hy : IsFinite y) :
 theorem infinitesimal_sum {ι : Type*} (s : Finset ι) (f : ι → K)
     (h : ∀ i ∈ s, Infinitesimal (f i)) :
     Infinitesimal (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using infinitesimal_zero
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha]
-      exact (h a (Finset.mem_insert_self a s)).add
-        (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+  | cons a s ha ih =>
+      rw [Finset.sum_cons]
+      exact (h a (Finset.mem_cons_self a s)).add
+        (ih fun i hi => h i (Finset.mem_cons_of_mem hi))
 
 /-! ### S2 — q-integer perturbation at `q = 1 − ε` -/
 
@@ -378,7 +377,7 @@ substrate point `q = 1 − ε` of the surreal bridge lies in this band
     `q_gold < q < 1` (`q_gold = s²`, `s` the positive root of `s² + s = 1`,
     i.e. `s = 1/φ`): the elliptic fiber is smooth and the confinement window's
     hypotheses apply at the infinitesimally-perturbed substrate. -/
--- Ref: [leitner2026] predicted-spectra/golden-ratio-degeneration, observations/deconfinement-golden-threshold
+-- Ref: [leitner2026] predicted-spectra/golden-ratio-degeneration, nuclear-interactions/deconfinement-golden-threshold
 theorem golden_window_mem {ε s : K} (hε : Infinitesimal ε) (hε0 : 0 < ε)
     (hs0 : 0 < s) (hgold : s ^ 2 + s = 1) :
     s ^ 2 < 1 - ε ∧ 1 - ε < 1 := by
@@ -541,7 +540,7 @@ theorem enstrophyN_le_classical {ε : K} (h0 : 0 ≤ ε) (h1 : ε ≤ 1)
     approach** `q = 1 + ε` (`[k]_{1+ε} ≥ k`), where the tail question is
     genuine. -/
 -- Ref: [leitner2026] fluid-dynamics/regularity-breakdown, q-ns-wellposedness;
--- Ref: [leitner2026] predicted-spectra/golden-ratio-degeneration
+-- Ref: [leitner2026] information-theory/golden-ratio-degeneration
 theorem surreal_finite_of_classical_bounded_subclassical {ε : K}
     (h0 : 0 ≤ ε) (h1 : ε ≤ 1)
     (a : ℕ → K) (ha0 : ∀ k, 0 ≤ a k)

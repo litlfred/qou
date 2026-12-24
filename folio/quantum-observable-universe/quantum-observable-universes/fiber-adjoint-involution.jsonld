@@ -27,7 +27,7 @@
     "involution",
     "adjoint"
   ],
-  "leanRef": "qou:QOU.FiberAdjointInvolution",
+  "leanRef": "qou:QOU.FiberAdjointInvolution.fiber_adjoint_involution",
   "text": "fiber-adjoint-involution.md",
   "leanSource": "fiber-adjoint-involution.lean",
   "provenance": "authored"

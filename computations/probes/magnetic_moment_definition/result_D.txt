@@ -1,0 +1,23 @@
+PASS T1_symmetric 
+PASS T1_fixes_p 
+PASS T2_symmetric 
+PASS T2_fixes_p 
+one-body: S = 1  G = 159151618083/94539819361 = 1.68343475964641
+PASS conj_invariant_[('T1', 1)] dS=0 dG=0
+PASS conj_invariant_[('T1', -1)] dS=0 dG=0
+PASS conj_invariant_[('T2', 1)] dS=0 dG=0
+PASS conj_invariant_[('T2', -1)] dS=0 dG=0
+PASS conj_invariant_[('T1', 1), ('T1', 1)] dS=0 dG=0
+PASS conj_invariant_[('T1', 1), ('T2', 1)] dS=0 dG=0
+PASS conj_invariant_[('T1', 1), ('T2', -1)] dS=0 dG=0
+PASS conj_invariant_[('T1', -1), ('T1', -1)] dS=0 dG=0
+PASS conj_invariant_[('T1', -1), ('T2', 1)] dS=0 dG=0
+PASS conj_invariant_[('T1', -1), ('T2', -1)] dS=0 dG=0
+PASS conj_invariant_[('T2', 1), ('T1', 1)] dS=0 dG=0
+PASS conj_invariant_[('T2', 1), ('T1', -1)] dS=0 dG=0
+PASS conj_invariant_[('T2', 1), ('T2', 1)] dS=0 dG=0
+PASS conj_invariant_[('T2', -1), ('T1', 1)] dS=0 dG=0
+PASS conj_invariant_[('T2', -1), ('T1', -1)] dS=0 dG=0
+PASS conj_invariant_[('T2', -1), ('T2', -1)] dS=0 dG=0
+PASS two_body_piece_nonzero_operator 
+21/21

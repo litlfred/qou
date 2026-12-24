@@ -61,7 +61,7 @@ transported across the basis relabelling in `H4BasisBridge`. The change of basis
 is still what relates the two 24-word tables; only its direction changed.
 
 The route that avoids both a second Gram closure and the basis change is
-`QOU.Machinery.BilinearTrace.gram_symm_of_rep_decomp`: if `trM4` decomposes as a
+`BilinearTrace.gram_symm_of_rep_decomp`: if `trM4` decomposes as a
 finite weighted sum of representation traces, each multiplicative on `mulNF₄`,
 Gram symmetry follows with no per-pair computation. `HeckeH4Wedderburn.wedderburn₄`
 supplies exactly those representations — the five block projections of
@@ -140,7 +140,7 @@ Contrast `QOU.Hecke.MarkovTraceH2.contextH2`, whose `cyclic` and
 `trace_prod_gen` are free. Here both carry content, so a result quantified over
 `MarkovTraceContext` is now being tested against a structure where the trace
 symmetry is a theorem and the pair-product law is an actual computation. -/
-noncomputable def contextH3 : QOU.Shared.MarkovTraceContext where
+def contextH3 : QOU.Shared.MarkovTraceContext where
   R := ℚ
   ringR := inferInstance
   invR := inferInstance

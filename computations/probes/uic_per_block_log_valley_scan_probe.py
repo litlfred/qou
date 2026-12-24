@@ -69,7 +69,7 @@ log escapes the additive class, and why its Z-dependence is not polynomial.
 WHAT IS MEASURED, AND WHAT IS NOT
 ---------------------------------
 Measured: the production accumulator itself, at the proton pin, convention D,
-`mp.dps = COMPUTE_DPS`, mpmath end to end. The gated total (the function's return
+`COMPUTE_DPS` working precision, mpmath end to end. The gated total (the function's return
 value when this probe was written; a diagnostic since the 2026-09-12 gate drop,
 bean `qou-21oc`) AND the ungated raw total (the return value now) are both read
 from the per-step rows as `mpf`,
@@ -99,10 +99,10 @@ for _p in (str(ROOT), str(ROOT / "substrate")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from _precision import COMPUTE_DPS  # noqa: E402
+from _precision import COMPUTE_DPS, set_compute_dps  # noqa: E402
 from q_parameter import Q_MP as Q_STR  # noqa: E402
 
-mp.mp.dps = COMPUTE_DPS
+set_compute_dps(COMPUTE_DPS)
 
 import hecke_core_legacy as H  # noqa: E402
 
@@ -154,7 +154,7 @@ def main() -> int:
     print("UIC per-block log: two-bond correlation and the valley of stability")
     print("=" * 74)
     print(f"q0 (proton pin)   = {mp.nstr(q, 25)}")
-    print(f"mp.dps            = {mp.mp.dps}")
+    print(f"working dps       = {mp.mp.dps}")
 
     # ── S0: the functional's structure, and the precision route ─────────
     print("\nS0. The functional as the producer defines it")
@@ -222,7 +222,7 @@ def main() -> int:
     check("S1.4 twoStrandTrace_eq: wP(x+d) + wM(y+d) = z + d, all three letters",
           all(abs(wP * (x + d) + wM * (y + d) - (z + d)) < TOL
               for d in d_off.values()))
-    check("S1.5 L_pp_add_L_nn (Lean): L_pp + L_nn = 2 log(q + 1/q)",
+    check("S1.5 bondPPNN_logCut (Lean, on cuts): L_pp + L_nn = 2 log(q + 1/q)",
           abs(L["pp"] + L["nn"] - 2 * mp.log(q + qi)) < TOL)
     check("S1.6 forced ordering L_pp < L_pn < L_nn (qou-mu1h)",
           L["pp"] < L["pn"] < L["nn"])

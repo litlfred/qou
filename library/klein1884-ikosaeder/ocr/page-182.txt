@@ -1,0 +1,46 @@
+IT, 2. Geometrische Interpretation. 173
+
+Gleichung dritten Grades reichen, welche die Schnittpunkte der aus-
+gewählten Erzeugenden mit der Bring’schen Curve bestimmt. Es
+wurde bereits gesagt, dass wir später [und zwar in dem hier folgen-
+den dritten Kapitel] für alle von der Bring’schen Theorie geforderten
+Schritte explicite Formeln aufstellen werden. Bemerken wir also hier
+nur noch, was bei der Darlegung der Theorie zumeist übergangen
+wird, dass die zweite Quadratwurzel (welche die beiden Erzeugenden
+der Hauptfläche trennt) heine accessorische ist, sondern mit der Quadrat-
+wurzel aus der Discriminante der Gleichung fünften Grades zusammen-
+fällt. Die Irrationalität, welche durch die cubische Hülfsgleichung
+eingeführt wird, ist dagegen wieder eine accessorische, auch ist die
+cubische Gleichung im Galois’schen Sinne allgemein, d. h. eine solche
+mit einer Gruppe von 6 Vertauschungen.
+
+Wir besprechen ferner die von Brioschi aufgestellten Gleichungen
+fünften Grades, die sich an die Jacobi’schen Gleichungen sechsten
+Grades anschliessen. Durch die Existenz der Kronecker'schen Resol-
+vente ist eine Methode indieirt, wie wir bereits bemerkten, um die
+allgemeinen Gleichungen fünften Grades in diese speciellen durch
+Transformation zu verwandeln. In erster Linie handelt es sich dabei
+um die Diagonalgleichung fünften Grades: unser früherer Bericht zeigt,
+dass nur die Quadratwurzel aus der Diseriminante, also keinerlei
+accessorische Irrationalität benöthigt wird, um die allgemeine Glei-
+chung fünften Grades in eine Diagonalgleichung zu verwandeln. Nehmen
+wir eine accessorische Quadratwurzel hinzu, so können wir erreichen,
+dass in der Kronecker’schen Resolvente A—= 0 wird. Die zugehörige
+Diagonalgleichung fällt dann im Wesentlichen mit der Gleichung der u
+zusammen, die wir soeben in $ 4 betrachteten. Die Curve der « war
+von der zwölften Ordnung, beziehungsweise zerfiel in zwei halbreguläre
+Curven von der sechsten Ordnung. Unser allgemeiner Ansatz würde
+also bei ihr auch nach Adjunction der Quadratwurzel aus der Diseri-
+minante immer noch zu einer Hülfsgleichung sechsten Grades führen.
+Trotzdem reicht man, wie gerade gesagt wurde, mit einer einzigen
+hinzutretenden Quadratwurzel aus.
+
+8 7. Geometrisches. über Resolventenbildung.
+
+Die algebraischen Prineipien der Resolventenbildung sind für be-
+liebige algebraische Gleichungen bereits in I, 4 ausführlich erläutert
+worden. Ihre Specification für Gleiehungen fünften Grades erfordert
+an sich keine weiteren Zusätze. Wenn wir hier auf dieselben zurück-
+kommen, so geschieht es, um unseren damaligen Betrachtungen eine
+
+neue Wendung zu geben.

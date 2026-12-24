@@ -47,13 +47,17 @@ Audit: docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-
 from __future__ import annotations
 import sys
 from pathlib import Path
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 sys.path.insert(0, str(HERE.parent / "tools" / "pyhecke" / "python"))
 
-ISO = [("4He", 2, 2), ("6Li", 3, 3), ("7Li", 3, 4), ("9Be", 4, 5), ("12C", 6, 6)]
+ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("4He", "6Li", "7Li", "9Be", "12C")]
 
 
 def main() -> int:
@@ -102,7 +106,10 @@ def main() -> int:
             computed=str(int(ok)), expected="1", tolerance=0,
             source=("production atom_braid_word_3A places A−1 inter-nucleon bonds (linear "
                     "chain): M_2=A−1, M_3=μ̄_123=0; undershoots (open 9b coordination gap)."))
-        out = wb.save()
+        out = wb.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact integer count of inter-nucleon braid crossings A-1 and Milnor invariant M_3=0; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

@@ -1,0 +1,5 @@
+# Preregistration: does a q-deformed plate weight turn the geometric 2/3 into a corpus contact share? (issue 12162, written before the run)
+
+Question (owner 2026-12-05: "keep working on q-tetrahedron capacitance plate"). The geometric ratio C_to/C_tt = 2/3 (Addendum 4) is q-free. The open contact-share question (PRs 12136/12151/12159) compares 1/2, z_D = q^3/(q^2+1) and triangle count. Test: does any q-deformation of the plate weights, built only from the corpus Kennelly q-barycentre weights (1 : q^2 : q)/[3]_q, from [n]_q ratios or from z_D, give a ratio matching z_D (0.6127) or 1/2 within 1 % AND reduce to 2/3 at q = 1?
+Candidate family F (fixed now, 12 members): [2]/[3], [3]/[4]*..., list in the script. Constraint: a candidate counts only if it equals 2/3 at q=1 (otherwise it is not a deformation of the geometry).
+Chance estimate: with N candidates passing the q=1 constraint and a 1 % window, expected hits about N x 0.02. Pass = at least one hit with N reported; a hit with N >= 5 is NOT evidence (selection hazard); a miss is a result.

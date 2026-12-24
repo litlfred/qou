@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pairing-gauge-fluctuation-massless"
+  ],
   "tags": [
     "pairing",
     "variational",
@@ -25,7 +28,7 @@
     "zero-mode",
     "rigid-dual"
   ],
-  "leanRef": "qou:QOU.Variational.coevaluation_contractionAction_massless",
+  "leanRef": "qou:QOU.Variational.pairing_gauge_fluctuation_massless",
   "text": "pairing-gauge-fluctuation-massless.md",
   "provenance": "authored"
 }

@@ -30,9 +30,9 @@ What this does not show: no axiom in the corpus requires the coordinate to be
 integral and bar-invariant. The criterion is stated, not derived.
 -/
 
-namespace QOU.MathlibExt.KLCoordinateLaurent
+namespace KLCoordinateLaurent
 
-open LaurentPolynomial QOU.MathlibExt.LaurentUnits
+open LaurentPolynomial LaurentUnits
 
 /-- `b = u·σ + v` is fixed by the bar involution `σ ↦ σ⁻¹ = σ − (q − q⁻¹)`,
 `q ↦ q⁻¹`. -/
@@ -97,4 +97,4 @@ theorem bar_invariant_coord_not_unit :
     simp only [one_zpow, Units.val_one] at h2
     norm_num [Int.isUnit_iff] at h2
 
-end QOU.MathlibExt.KLCoordinateLaurent
+end KLCoordinateLaurent

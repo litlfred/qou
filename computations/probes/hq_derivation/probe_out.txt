@@ -1,0 +1,28 @@
+PASS P1.1 Pieri [2][n+1]=[n+2]+[n], n<20
+PASS P1.1 series*(1-[2]t+t^2)=1 to order 20
+PASS P1.2 generalised c-series
+PASS P1.2 c=1 recovers [n+1]
+PASS P1.1b Schur-Weyl 2-row decomposition of [2]^n, n<15
+PASS P1.3 Catalan substitution u=tC(t^2), to order 13
+PASS P1.3 full series at t=-o,[2]o=h is 1/(1+h)
+PASS P1.4 hp_n = j^n [n+1]_{q/j}
+PASS P1.4 H_sigma != H_K at o=h/[2] (generic)
+PASS P2.1 [n+1]_{1/q}=[n+1]_q
+PASS P2.1 [n+1]_{-q}=(-1)^n[n+1]_q
+PASS P2.2 o(1/q)=-o(q), o(-q)=o(q)
+PASS P2.2 H(-q)-H(q) = -2h (not a function of o)
+PASS P2.2 (1+o)^-2 invariant under q->-q
+PASS P2.3 H_{q q'} != H_q H_q' (rational point q=2,q'=3) :: H6=63479/8214, H2*H3=46189/3750
+PASS P2.3 o(6)=o(2)+o(3) hyperbolic law
+PASS P2.3 (1+o)(1+o')/(1+oo')=1+(o+o')/(1+oo') exactly, and it is NOT multiplicative
+PASS decoy (a) n+1 fails
+PASS decoy (b) [n+1]_{q^2} fails
+PASS P2.4 H_L = H_R(-q) (bar twin) and H_R*H_L is q->-q even
+PASS P2.4 H_R*H_L is also q->1/q even
+H_q at o=tanh, closed form in q: (q**3 + q**2 - q + 1)*(q**3 + q**2 + q - 1)/(q*(q**2 + 1)**2)
+(1+o)^-2 in q: (q**2 + 1)**2/(4*q**4)
+PASS S-a both weights equal 1 at o=0
+PASS S-c (1+o)^-2 composes only with Mobius correction; H_q not at all (see P2.3)
+ln H_q - ln (1+o)^2 series in lambda: lam**3*(1 - 2*lam)
+
+SUMMARY 23 / 23 pass; []

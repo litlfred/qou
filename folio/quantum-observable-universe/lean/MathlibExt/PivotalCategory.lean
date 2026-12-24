@@ -7,7 +7,7 @@ import MathlibExt.RightDualIsoUnique
 import MathlibExt.RigidTensorDual
 
 /-!
-# QOU.MathlibExt.PivotalCategory — the dual functors and pivotal categories
+# MathlibExt.PivotalCategory — the dual functors and pivotal categories
 
 Mathlib's `Mathlib/CategoryTheory/Monoidal/Rigid/Basic.lean` carries a **"Future work"** list, and
 two of its five entries are exactly this file's subject, quoted verbatim:
@@ -108,7 +108,7 @@ must satisfy
 pivotor (X ⊗ Y) ≫ (tensorDoubleDualIso X Y).hom = pivotor X ⊗ₘ pivotor Y
 ```
 
-against the comparison `(X ⊗ Y)ᘁᘁ ≅ Xᘁᘁ ⊗ Yᘁᘁ` (`QOU.MathlibExt.tensorDoubleDualIso`).  The class
+against the comparison `(X ⊗ Y)ᘁᘁ ≅ Xᘁᘁ ⊗ Yᘁᘁ` (`MathlibExt.tensorDoubleDualIso`).  The class
 below carries that as `pivotor_tensor`, so `[PivotalCategory C]` now means what the literature
 means and Barrett–Westbury applies to it with no side condition.
 
@@ -141,7 +141,7 @@ unchanged.  What it did cost was the instance built from them — see the note w
 ## The corrected statement: ribbon, not merely braided
 
 The monodromy is precisely what a **balancing** cancels.  With `θ` satisfying
-`θ_{X ⊗ Y} = β_{X,Y} ≫ β_{Y,X} ≫ (θ_X ⊗ θ_Y)` (`QOU.MathlibExt.BalancedCategory.twist_tensor`),
+`θ_{X ⊗ Y} = β_{X,Y} ≫ β_{Y,X} ≫ (θ_X ⊗ θ_Y)` (`MathlibExt.BalancedCategory.twist_tensor`),
 and using that `θ_X ⊗ θ_Y` commutes with the monodromy by naturality of the braiding, the twisted
 map `θ_X ≫ drinfeldIso X` *is* monoidal.  The direction was open when this was written and is now
 settled: it is `θ`, not `θ⁻¹`.  The instance is
@@ -170,7 +170,7 @@ two inverse braidings, and those are the monodromy.
 -- Ref: [leitner2026] docs/coordination/s5-so3-keystone.md
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open CategoryTheory MonoidalCategory Opposite
 
@@ -365,4 +365,4 @@ Only its promotion to a `PivotalCategory` instance was wrong. -/
 
 end BraidedNaturality
 
-end QOU.MathlibExt
+end MathlibExt

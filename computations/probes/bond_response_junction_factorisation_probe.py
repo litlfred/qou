@@ -9,7 +9,7 @@ r_nn = r_pn at a right-borrowing vertex, mirrored at a left-borrowing one). Four
 combinations cannot distinguish a mechanism from a coincidence. This probe does.
 
 THE MECHANISM, which is the corpus's own and is cited rather than discovered here.
-`folio/quantum-observable-universe/mass-theory/canonical-trace-factorises-over-chain.md`:
+`folio/quantum-observable-universe/mass-archimedean-realisation/canonical-trace-factorises-over-chain.md`:
 
     "a closed braid whose word is a product of sub-words on strand sets overlapping in one
      strand is a connected sum, and the Markov trace -- like every multiplicative link
@@ -72,21 +72,17 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 DPS = 60
 set_compute_dps(DPS)
 
-BOND = [(2, "sigma"), (3, "sigma_inv")] * 3   # V1^3, the canonical right-borrowing bond
+import named_braid_words as NBW  # noqa: E402
+BOND = NBW.borromean_core("gen_name", gens=(2, 3))   # V1^3, the canonical right-borrowing bond
 
 
 def nucleon(kind: str, g0: int) -> list[tuple[int, str]]:
     """The canonical 11-letter nucleon element on generators (g0, g0+1)."""
-    g1 = g0 + 1
-    w: list[tuple[int, str]] = []
-    for _ in range(3):
-        w += [(g0, "sigma"), (g1, "sigma_inv")]
-    if kind == "p":
-        w += [(g0, "sigma"), (g0, "averaged"), (g1, "averaged")]
-    else:
-        w += [(g0, "averaged"), (g0, "averaged"), (g1, "sigma_inv")]
-    w += [(g0, "sigma"), (g0, "sigma")]
-    return w
+    # Derived from the canonical word, not re-listed (bean qou-odkf): a hand-
+    # copied ctype list cannot follow the canonical builder if it changes.
+    from canonical_braid_crossings import atom_canonical_crossings  # noqa: PLC0415
+    Z, N = (1, 0) if kind == "p" else (0, 1)
+    return [(g + g0, c) for g, c in atom_canonical_crossings(Z, N, include_inter=False)]
 
 
 # Left words on <s0, s1>, deliberately unlike a nucleon.
@@ -166,7 +162,7 @@ def main() -> int:
         "of anything about nucleon species. Holding the right nucleon and the bond fixed and "
         "varying the LEFT word over six words on <s0,s1> unlike a nucleon -- including the EMPTY "
         "word -- leaves the response a symbolic identity. The mechanism is the corpus's own, "
-        "stated in mass-theory/canonical-trace-factorises-over-chain.md, whose status note "
+        "stated in mass-archimedean-realisation/canonical-trace-factorises-over-chain.md, whose status note "
         "records that the connected-sum multiplicativity itself is NOT formalised; so this "
         "derives the one-body premise from a cited principle rather than a species table, and "
         "does not promote anything to scope-(b). Distinct from MarkovTraceMultiplicative, which "

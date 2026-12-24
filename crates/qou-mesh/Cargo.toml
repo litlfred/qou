@@ -1,0 +1,14 @@
+[package]
+name = "qou-mesh"
+version = "0.1.0"
+edition = "2021"
+license = "CC-BY-4.0"
+description = "Ring-generic mesh library for QOU simulators: weighted graphs, Laplacian, discrete quantum pressure, star-mesh, facet q-barycentre, fold ribbon and a discrete step, over any commutative ring including finite ones."
+
+[dependencies]
+gs-basis = { path = "../gs-basis" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+num-rational = "0.4"

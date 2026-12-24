@@ -37,7 +37,7 @@ Generic commutative ring with `q : Rˣ`; no analysis; no axiom.
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false
 
-namespace QOU.Coproduct
+namespace Coproduct
 
 open TensorProduct QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 
@@ -215,4 +215,4 @@ theorem coendEquiv_comul :
 
 end
 
-end QOU.Coproduct
+end Coproduct

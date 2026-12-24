@@ -46,7 +46,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -122,7 +121,7 @@ def main() -> int:
     for n in range(1, 6):
         aK = mp.arg(kap[n])
         law = -n * arctan_tp
-        argsK.append(float(aK))
+        argsK.append(aK)
         # term-by-term match to the b-tower law? (within a tight tol)
         if abs(aK - law) > mp.mpf("0.005"):
             matches_law = False
@@ -198,7 +197,7 @@ def main() -> int:
             "t_ln_q0": mp.nstr(t, 10),
             "arctan_t_over_pi": mp.nstr(arctan_tp, 10),
             "kashaev_saddle": mp.nstr(sstar, 8),
-            "arg_kappa_kashaev": [round(a, 8) for a in argsK],
+            "arg_kappa_kashaev": [mp.nstr(a, 30) for a in argsK],
             "btower_law_predicts": [mp.nstr(-n * arctan_tp, 6) for n in range(1, 6)],
             "verdict": verdict,
         },
@@ -214,17 +213,22 @@ def main() -> int:
     }
     out = os.path.join(os.path.dirname(__file__),
                        "qbeta-kashaev-vs-btower-phase-distinction.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("\nwitness ->", out)
     return 0 if all_passed else 1
 

@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -162,81 +162,106 @@ end MayerJensenCommRing
 
 /-! ## 3. Degeneracy-Squared vs. Mid-Shell Normalizations & Trans-Lead Intruder Table -/
 
-section MayerJensenField
+section MayerJensenUnits
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 /-- Degeneracy-squared Mayer–Jensen single-species preformation factor
-`S_MJ(2j, v) = (2 v)(2j + 3 - 2 v) / (2 (2j + 1)²)`. -/
-def mayerJensenDegNorm (twoJ v : K) : K :=
-  mayerJensenFourWeight twoJ v / (2 * (twoJ + 1) ^ 2)
+`S_MJ(2j, v) = (2 v)(2j + 3 - 2 v) / (2 (2j + 1)²)` (division by the unit `2 (2j + 1)²`). -/
+noncomputable def mayerJensenDegNorm (twoJ v : K) : K :=
+  mayerJensenFourWeight twoJ v * inv (2 * (twoJ + 1) ^ 2)
 
 /-- **Universal Single-Pair Reduction Theorem:**
 At `v = 1` pair (`2` valence nucleons), `mayerJensenDegNorm twoJ 1 = 1 / (twoJ + 1)` for
-every spin `j = twoJ / 2` (`2 ≠ 0`, `twoJ + 1 ≠ 0`). -/
+every spin `j = twoJ / 2` (`2` and `twoJ + 1` units). -/
 theorem mayerJensenDegNorm_single_pair_eq_inv_deg {twoJ : K}
-    (h_two : (2 : K) ≠ 0) (h_deg_ne : twoJ + 1 ≠ 0) :
-    mayerJensenDegNorm twoJ 1 = 1 / (twoJ + 1) := by
+    (h_two : IsUnit (2 : K)) (h_deg_ne : IsUnit (twoJ + 1)) :
+    mayerJensenDegNorm twoJ 1 = inv (twoJ + 1) := by
   unfold mayerJensenDegNorm mayerJensenFourWeight
-  field_simp [h_two, h_deg_ne]
-  ring
+  have eD := Ring.mul_inverse_cancel _ (h_two.mul (h_deg_ne.pow 2))
+  have eJ := Ring.mul_inverse_cancel _ h_deg_ne
+  · linear_combination (2*twoJ^2*Ring.inverse (2 * (twoJ + 1) ^ 2)*Ring.inverse (twoJ + 1)
+      + 4*twoJ*Ring.inverse (2 * (twoJ + 1) ^ 2)*Ring.inverse (twoJ
+      + 1) - 2*twoJ*Ring.inverse (2 * (twoJ + 1) ^ 2) + 2*Ring.inverse (2 * (twoJ
+      + 1) ^ 2)*Ring.inverse (twoJ + 1) - 2*Ring.inverse (2 * (twoJ + 1) ^ 2)
+      + Ring.inverse (twoJ + 1)) * eD + (-4*Ring.inverse (2 * (twoJ + 1) ^ 2)^2*(twoJ + 1)^3) * eJ
 
 /-- Equivalence between `(2j, v)` Mayer–Jensen normalization and `W(v, Ω) / (2 Ω²)`. -/
 theorem mayerJensenDegNorm_eq_racah_div_two_omega_sq {twoJ Ω : K}
-    (h_two : (2 : K) ≠ 0) (h_deg : twoJ + 1 = 2 * Ω) (hΩ : Ω ≠ 0) (v : K) :
+    (h_two : IsUnit (2 : K)) (h_deg : twoJ + 1 = 2 * Ω) (hΩ : IsUnit Ω) (v : K) :
     mayerJensenDegNorm twoJ v =
-      AlphaSeniorityPreformation.racahCoherentWeight v Ω / (2 * Ω ^ 2) := by
+      AlphaSeniorityPreformation.racahCoherentWeight v Ω * inv (2 * Ω ^ 2) := by
   have h_four := mayerJensenFourWeight_eq_four_racah h_deg v
   unfold mayerJensenDegNorm
   rw [h_four, h_deg]
-  field_simp [h_two, hΩ]
-  ring
+  unfold AlphaSeniorityPreformation.racahCoherentWeight
+  have e2 := Ring.mul_inverse_cancel _ h_two
+  have eA := Ring.mul_inverse_cancel _ (h_two.mul ((h_two.mul hΩ).pow 2))
+  have eB := Ring.mul_inverse_cancel _ (h_two.mul (hΩ.pow 2))
+  · linear_combination (v*(Ω - v
+      + 1)*(8*Ω^2*Ring.inverse (2 * (2 * Ω) ^ 2)*Ring.inverse (2 * Ω ^ 2)
+      - 4*Ring.inverse (2 * (2 * Ω) ^ 2) + Ring.inverse (2 * Ω ^ 2))) * eA
+      + (-32*Ω^2*v*Ring.inverse (2 * (2 * Ω) ^ 2)^2*(Ω - v + 1)) * eB
 
-end MayerJensenField
+end MayerJensenUnits
 
 section OrderedFieldAdmissibility
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+local notation "inv" => Ring.inverse
 
 /-- **Admissibility of `mayerJensenDegNorm` Across Every Subshell (`1 ≤ v ≤ Ω`):**
-Over any strict ordered field, `0 < S_MJ(2j, v) ≤ 1 / 2 ≤ 1` for all `1 ≤ v ≤ Ω`, so the
-joint two-species factor `S_MJ(2j_p, v_p) · S_MJ(2j_n, v_n)` satisfies `0 < S_α ≤ 1 / 4 ≤ 1`. -/
-theorem mayerJensenDegNorm_admissible {twoJ Ω v : K}
+Over any strict ordered commutative ring in which `2` and `Ω` are units,
+`0 < S_MJ(2j, v) ≤ 1 / 2 ≤ 1` for all `1 ≤ v ≤ Ω`, so the joint two-species factor
+`S_MJ(2j_p, v_p) · S_MJ(2j_n, v_n)` satisfies `0 < S_α ≤ 1 / 4 ≤ 1`. -/
+theorem mayerJensenDegNorm_admissible {twoJ Ω v : K} (h2u : IsUnit (2 : K)) (hΩu : IsUnit Ω)
     (h_deg : twoJ + 1 = 2 * Ω) (hv1 : 1 ≤ v) (hvΩ : v ≤ Ω) :
     0 < mayerJensenDegNorm twoJ v ∧
-      mayerJensenDegNorm twoJ v ≤ 1 / 2 ∧
+      mayerJensenDegNorm twoJ v ≤ inv 2 ∧
       mayerJensenDegNorm twoJ v ≤ 1 := by
   have hΩ1 : (1 : K) ≤ Ω := le_trans hv1 hvΩ
   have hΩpos : (0 : K) < Ω := lt_of_lt_of_le zero_lt_one hΩ1
   have hvpos : (0 : K) < v := lt_of_lt_of_le zero_lt_one hv1
   have h2pos : (0 : K) < 2 := by norm_num
-  have h_eq := mayerJensenDegNorm_eq_racah_div_two_omega_sq (ne_of_gt h2pos) h_deg hΩpos.ne' v
+  have h_eq := mayerJensenDegNorm_eq_racah_div_two_omega_sq h2u h_deg hΩu v
   rw [h_eq]
   have hWpos : 0 < AlphaSeniorityPreformation.racahCoherentWeight v Ω := by
     unfold AlphaSeniorityPreformation.racahCoherentWeight
     exact mul_pos hvpos (by linarith)
+  have hDu : IsUnit (2 * Ω ^ 2) := h2u.mul (hΩu.pow 2)
   have hDenPos : 0 < 2 * Ω ^ 2 := mul_pos h2pos (sq_pos_of_pos hΩpos)
+  have hInvPos : 0 < inv (2 * Ω ^ 2) := AlphaPreformationBound.inverse_pos_of_pos hDenPos hDu
   have hDiffNonneg : 0 ≤ Ω ^ 2 - AlphaSeniorityPreformation.racahCoherentWeight v Ω := by
     rw [omega_sq_sub_racah_decomp]
     have h1 : 0 ≤ (Ω - v) * Ω := mul_nonneg (by linarith) (le_of_lt hΩpos)
     have h2 : 0 ≤ v * (v - 1) := mul_nonneg (le_of_lt hvpos) (by linarith)
     linarith
-  have hWle : AlphaSeniorityPreformation.racahCoherentWeight v Ω ≤ Ω ^ 2 := by linarith
-  have hLeHalf : AlphaSeniorityPreformation.racahCoherentWeight v Ω / (2 * Ω ^ 2) ≤ 1 / 2 := by
-    rw [div_le_div_iff₀ hDenPos h2pos]
+  have e2 := Ring.mul_inverse_cancel _ h2u
+  have eD := Ring.mul_inverse_cancel _ hDu
+  have hsplit : inv 2 - AlphaSeniorityPreformation.racahCoherentWeight v Ω * inv (2 * Ω ^ 2) =
+      inv (2 * Ω ^ 2) * (Ω ^ 2 - AlphaSeniorityPreformation.racahCoherentWeight v Ω) := by
+    linear_combination (2 * inv 2 * inv (2 * Ω ^ 2) * Ω ^ 2 - inv 2 + inv (2 * Ω ^ 2) * Ω ^ 2) * e2 +
+      (-2 * inv 2 ^ 2) * eD
+  have hLeHalf : AlphaSeniorityPreformation.racahCoherentWeight v Ω * inv (2 * Ω ^ 2) ≤ inv 2 := by
+    have := mul_nonneg hInvPos.le hDiffNonneg
     linarith
-  exact ⟨div_pos hWpos hDenPos, hLeHalf, le_trans hLeHalf (by norm_num)⟩
+  have hHalf : inv (2 : K) ≤ 1 := by linarith
+  exact ⟨mul_pos hWpos hInvPos, hLeHalf, le_trans hLeHalf hHalf⟩
 
 /-- **Barrier-Side Impossibility for Admissible Seniority Preformation:**
 Whenever the bare WKB half-life `T_wkb` already exceeds the reference half-life `T_ref`
 (`S_req = T_wkb / T_ref > 1`, as in `²²²Rn, ²²⁶Ra, ²³⁸U`), any admissible seniority
-preformation `0 < S_α ≤ 1` moves `T_wkb / S_α` strictly further above `T_ref`. -/
+preformation `0 < S_α ≤ 1` (a unit) moves `T_wkb / S_α` strictly further above `T_ref`. -/
 theorem seniority_cannot_close_barrier_excess {T_wkb T_ref S_α : K}
-    (hTwkb : 0 ≤ T_wkb) (hS0 : 0 < S_α) (hS1 : S_α ≤ 1) (h_excess : T_ref < T_wkb) :
-    T_ref < T_wkb ∧ T_wkb ≤ T_wkb / S_α ∧ T_ref < T_wkb / S_α :=
+    (hTwkb : 0 ≤ T_wkb) (hS0 : 0 < S_α) (hS1 : S_α ≤ 1) (hSu : IsUnit S_α)
+    (h_excess : T_ref < T_wkb) :
+    T_ref < T_wkb ∧ T_wkb ≤ T_wkb * inv S_α ∧ T_ref < T_wkb * inv S_α :=
   ⟨h_excess,
-   AlphaPreformationBound.le_div_preformation hTwkb hS0 hS1,
-   AlphaPreformationBound.preformation_cannot_close_of_lt hTwkb hS0 hS1 h_excess⟩
+   AlphaPreformationBound.le_div_preformation hTwkb hS0 hS1 hSu,
+   AlphaPreformationBound.preformation_cannot_close_of_lt hTwkb hS0 hS1 hSu h_excess⟩
 
 end OrderedFieldAdmissibility
 
@@ -284,24 +309,51 @@ theorem transLead_intruder_preformation_table :
       racahMidShellNorm 5 5 * racahMidShellNorm 6 5 = 25 / 54 := by
   unfold mayerJensenDegNorm mayerJensenFourWeight racahMidShellNorm racahMidShellMax
     AlphaSeniorityPreformation.racahCoherentWeight
+  simp only [Ring.inverse_eq_inv']
   norm_num
 
 /-- **Master Package (`prop:seniority-alpha-preformation-and-qalpha-split`):**
-Bundles (1) the `[CommRing R]` model-mixing offset and self-consistent `Q_α` error split,
-(2) the `[CommRing R]` Mayer–Jensen `(2j, v)` / Racah seniority equivalence and Kramers-square
-ceiling identity, and (3) the rational `ℚ` single-pair reduction and trans-lead intruder
-preformation table (`²¹⁰Po` `1/20` unified with open-shell `1h_{9/2}`, `2g_{9/2}`, `1i_{11/2}`). -/
-theorem seniority_alpha_preformation_and_qalpha_split_package
-    {R : Type*} [CommRing R] (B B_ref : ℤ → ℤ → R) (Bα_ext : R) (Z N : ℤ)
+Bundles (1) the `[CommRing R]` model-mixing offset and self-consistent `Q_α` error split, and
+the constant-step endothermicity over any strict ordered commutative ring
+(`selfConsistent_endothermic_of_constant_step`); (2) the `[CommRing R]` Mayer–Jensen `(2j, v)` /
+Racah seniority equivalence, particle–hole symmetry, two-pair deficit `8`, and Kramers-square
+ceiling identity; (3) the single-pair reduction `S_MJ(m, 1) = (m + 1)⁻¹`, the `W / (2 Ω²)` form,
+ordered admissibility `0 < S_MJ ≤ 1/2 ≤ 1` and the Gamow barrier-excess inequality
+(`2`, `m + 1`, `Ω`, `S_α` units, as they are in a field when nonzero); and (4) the rational `ℚ`
+trans-lead intruder preformation table (`²¹⁰Po` `1/20` unified with open-shell `1h_{9/2}`,
+`2g_{9/2}`, `1i_{11/2}`). -/
+theorem seniority_alpha_preformation_and_qalpha_split_package.{u}
+    {R : Type u} [CommRing R] (B B_ref : ℤ → ℤ → R) (Bα_ext : R) (Z N : ℤ)
     {twoJ Ω : R} (h_deg : twoJ + 1 = 2 * Ω) (v : R) :
     (AlphaQInheritance.Q B Bα_ext Z N - selfConsistentQAlpha B Z N = Bα_ext - B 2 2) ∧
       (selfConsistentQAlpha B Z N - selfConsistentQAlpha B_ref Z N =
         (B 2 2 - B_ref 2 2) -
           (AlphaQInheritance.alphaSlope B Z N - AlphaQInheritance.alphaSlope B_ref Z N)) ∧
+      (∀ {S : Type u} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+          (B' : ℤ → ℤ → S) (b₂ : S) (Z' N' : ℤ),
+        AlphaQInheritance.alphaSlope B' Z' N' = 4 * b₂ → B' 2 2 < 4 * b₂ →
+        selfConsistentQAlpha B' Z' N' < 0) ∧
       (mayerJensenFourWeight twoJ v =
         4 * AlphaSeniorityPreformation.racahCoherentWeight v Ω) ∧
+      (mayerJensenFourWeight twoJ (Ω + 1 - v) = mayerJensenFourWeight twoJ v) ∧
+      (2 * mayerJensenFourWeight twoJ 1 - mayerJensenFourWeight twoJ 2 = 8) ∧
       (Ω ^ 2 - AlphaSeniorityPreformation.racahCoherentWeight v Ω =
         (Ω - v) * Ω + v * (v - 1)) ∧
+      (∀ {K : Type u} [CommRing K] {twoJ' : K},
+        IsUnit (2 : K) → IsUnit (twoJ' + 1) →
+        mayerJensenDegNorm twoJ' 1 = Ring.inverse (twoJ' + 1)) ∧
+      (∀ {K : Type u} [CommRing K] {twoJ' Ω' : K},
+        IsUnit (2 : K) → twoJ' + 1 = 2 * Ω' → IsUnit Ω' → ∀ v' : K,
+        mayerJensenDegNorm twoJ' v' =
+          AlphaSeniorityPreformation.racahCoherentWeight v' Ω' * Ring.inverse (2 * Ω' ^ 2)) ∧
+      (∀ {F : Type u} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F] {twoJ' Ω' v' : F},
+        IsUnit (2 : F) → IsUnit Ω' → twoJ' + 1 = 2 * Ω' → 1 ≤ v' → v' ≤ Ω' →
+        0 < mayerJensenDegNorm twoJ' v' ∧
+          mayerJensenDegNorm twoJ' v' ≤ Ring.inverse 2 ∧
+          mayerJensenDegNorm twoJ' v' ≤ 1) ∧
+      (∀ {F : Type u} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F] {T_wkb T_ref S_α : F},
+        0 ≤ T_wkb → 0 < S_α → S_α ≤ 1 → IsUnit S_α → T_ref < T_wkb →
+        T_ref < T_wkb ∧ T_wkb ≤ T_wkb * Ring.inverse S_α ∧ T_ref < T_wkb * Ring.inverse S_α) ∧
       (mayerJensenDegNorm (9 : ℚ) 1 * mayerJensenDegNorm (1 : ℚ) 1 = 1 / 20 ∧
         racahMidShellNorm 5 1 * racahMidShellNorm 5 1 = 25 / 81 ∧
         racahMidShellNorm 5 1 * racahMidShellNorm 5 2 = 40 / 81 ∧
@@ -309,8 +361,15 @@ theorem seniority_alpha_preformation_and_qalpha_split_package
         racahMidShellNorm 5 1 * racahMidShellNorm 6 2 = 25 / 54) := by
   refine ⟨mixed_minus_selfConsistent_qalpha_eq B Bα_ext Z N,
     selfConsistent_qalpha_error_split B B_ref Z N,
+    fun B' b₂ Z' N' h₁ h₂ => selfConsistent_endothermic_of_constant_step B' b₂ Z' N' h₁ h₂,
     mayerJensenFourWeight_eq_four_racah h_deg v,
-    omega_sq_sub_racah_decomp v Ω, ?_⟩
+    mayerJensenFourWeight_particle_hole_symm h_deg v,
+    two_pair_sublinear_deficit h_deg,
+    omega_sq_sub_racah_decomp v Ω,
+    fun h₁ h₂ => mayerJensenDegNorm_single_pair_eq_inv_deg h₁ h₂,
+    fun h₁ h₂ h₃ v' => mayerJensenDegNorm_eq_racah_div_two_omega_sq h₁ h₂ h₃ v',
+    fun h₁ h₂ h₃ h₄ h₅ => mayerJensenDegNorm_admissible h₁ h₂ h₃ h₄ h₅,
+    fun h₁ h₂ h₃ h₄ h₅ => seniority_cannot_close_barrier_excess h₁ h₂ h₃ h₄ h₅, ?_⟩
   have h := transLead_intruder_preformation_table
   exact ⟨h.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.1,
     h.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩

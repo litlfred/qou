@@ -33,7 +33,7 @@ them.
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- **Where the new cell lands.** `insert T x` appends a cell to exactly one row; this records its
 index, by the same recursion `insert` itself uses. -/
@@ -154,4 +154,4 @@ theorem uninsert_insert : ∀ (T : List (List ℕ)), RowsSorted T → NoEmptyRow
           simp only
           rw [rowUninsert_rowInsert r hrs x y hb]
 
-end QOU.Mathlib.Schensted
+end Schensted

@@ -1,0 +1,27 @@
+{
+ "n": 1009,
+ "rms_R_MeV": "7.26389",
+ "mean_R_MeV": "5.82539",
+ "var_share_mean": "0.643148",
+ "sequential_R2_share_of_centered_variance": {
+  "asym": "0.36718",
+  "pair": "0.088974",
+  "coul": "0.032452",
+  "magic": "0.00067605"
+ },
+ "unexplained_per_nuclide_scatter": "0.51072",
+ "final_coeffs_MeV": {
+  "const": "-3.2974",
+  "asym": "13.813",
+  "pair": "-8.0698",
+  "coul": "0.11192",
+  "magic": "-0.68318"
+ },
+ "alone": {
+  "asym": "0.36718",
+  "pair": "0.028897",
+  "coul": "0.018647",
+  "magic": "0.0083793"
+ },
+ "corr_R_with_dEC_model": "0.13569"
+}

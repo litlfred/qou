@@ -1,7 +1,7 @@
 /-
 # The Schur–Weyl row cap, for an arbitrary partition
 
-`QOU.Eightfold.RowCapObstruction` proves the row cap for `V^{⊗3}` alone: the
+`RowCapObstruction` proves the row cap for `V^{⊗3}` alone: the
 alternating channel `λ = (1³)` has `dim V_{(1³)} = C(N,3)`, which vanishes
 exactly when `N < 3`.  That is the shape the eightfold-way question needed, and
 it is the only shape the corpus had.
@@ -143,7 +143,7 @@ theorem staircase_two_nonempty : Nonempty (ColumnFilling 2 fibreDim) :=
 
 /-! ## 4. Agreement with the `n = 3` special case
 
-`QOU.Eightfold.RowCapObstruction` computes the alternating channel's dimension
+`RowCapObstruction` computes the alternating channel's dimension
 as `C(N,3)`.  A column of `r` boxes filled from `N` colours is exactly a choice
 of `r` distinct colours, so the general cap and that arithmetic are the same
 statement — recorded here so the two cannot drift apart. -/

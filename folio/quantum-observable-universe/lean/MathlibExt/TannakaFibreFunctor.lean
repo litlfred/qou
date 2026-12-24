@@ -30,7 +30,7 @@ is the tensor product of the coactions on `τ V` and `τ (V^{⊗m})`.
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.Coproduct
+namespace Coproduct
 
 open CategoryTheory MonoidalCategory TensorProduct Module
 
@@ -177,4 +177,4 @@ end MonoidalFunctor
 
 end
 
-end QOU.Coproduct
+end Coproduct

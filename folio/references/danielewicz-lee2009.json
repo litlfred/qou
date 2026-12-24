@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "danielewicz-lee2009",
+  "type": "article-journal",
+  "title": "Symmetry energy I: semi-infinite matter",
+  "author": [
+    {
+      "family": "Danielewicz",
+      "given": "Pawel"
+    },
+    {
+      "family": "Lee",
+      "given": "Jenny"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "container-title": "Nuclear Physics A",
+  "URL": "https://arxiv.org/abs/0807.3743",
+  "note": "ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. arXiv:0807.3743v2 (29 Oct 2008), MSUCL-1378, 87 pages. UNVERIFIED: journal ref (believed Nucl. Phys. A 818 (2009) 36) from memory. Symmetry energy of semi-infinite matter; surface and volume symmetry-energy split, relevant to the binding asymmetry terms."
+}

@@ -1,14 +1,14 @@
 //! Hecke-only $2 \times 2$ transfer-matrix normal-form reduction for block-ordered chain elements.
 //!
 //! For any block-ordered element
-//! $$\Xi_n \;=\; \prod_{i=0}^{n-2} \;\prod_{k} \bigl(c_{i,k}\,\sigma_i + d_{i,k}\,\mathbf{1}\bigr) \in H_n(q)$$
-//! with quadratic relation $\sigma_i^2 = h\,\sigma_i + \mathbf{1}$, each generator block
+//! $$\Xi_n \\;=\\; \prod_{i=0}^{n-2} \\;\prod_{k} \bigl(c_{i,k}\\,\sigma_i + d_{i,k}\\,\mathbf{1}\bigr) \in H_n(q)$$
+//! with quadratic relation $\sigma_i^2 = h\\,\sigma_i + \mathbf{1}$, each generator block
 //! collapses via the $2 \times 2$ transfer matrix
 //! $$T_h(c, d) = \begin{pmatrix} c h + d & c \\ c & d \end{pmatrix}, \qquad
 //! \begin{pmatrix} a' \\ b' \end{pmatrix} = T_h(c, d)\begin{pmatrix} a \\ b \end{pmatrix}$$
 //! using *only* the quadratic Hecke rule (zero Yang–Baxter and zero far-commutation steps).
-//! The resulting chain product $\prod_{i=0}^{n-2} (a_i\,\sigma_i + b_i\,\mathbf{1})$ expands over
-//! subsets $S \subseteq \{0, \dots, n-2\}$ directly into strictly increasing words $\sigma_S$,
+//! The resulting chain product $\prod_{i=0}^{n-2} (a_i\\,\sigma_i + b_i\\,\mathbf{1})$ expands over
+//! subsets $S \subseteq \\{0, \dots, n-2\\}$ directly into strictly increasing words $\sigma_S$,
 //! which are already in Bokut–Shiao Gröbner–Shirshov normal form.
 
 use std::collections::BTreeMap;
@@ -16,8 +16,8 @@ use std::collections::BTreeMap;
 use crate::free_alg::{FreeAlg, Word};
 use crate::scalar::RingScalar;
 
-/// Single $2 \times 2$ transfer step $(c\,\sigma + d)(a\,\sigma + b) = a'\,\sigma + b'$
-/// under $\sigma^2 = h\,\sigma + 1$.
+/// Single $2 \times 2$ transfer step $(c\\,\sigma + d)(a\\,\sigma + b) = a'\\,\sigma + b'$
+/// under $\sigma^2 = h\\,\sigma + 1$.
 ///
 /// Returns `(a_next, b_next, used_quadratic_step)`, where `used_quadratic_step` is `true` iff
 /// both `a != 0` and `c != 0` (so $\sigma^2$ genuinely appeared).
@@ -34,7 +34,7 @@ pub fn transfer_step<R: RingScalar>(h: &R, c: &R, d: &R, a: &R, b: &R) -> (R, R,
     (a_next, b_next, used_hecke)
 }
 
-/// Compressed normal form $\prod_{i=0}^{n-2} (a_i\,\sigma_i + b_i\,\mathbf{1})$ of a
+/// Compressed normal form $\prod_{i=0}^{n-2} (a_i\\,\sigma_i + b_i\\,\mathbf{1})$ of a
 /// block-ordered chain element in $H_n(q)$.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct ChainNormalForm<R> {
@@ -85,8 +85,8 @@ impl<R: RingScalar> ChainNormalForm<R> {
         prod
     }
 
-    /// Expand $\prod_{i=0}^{n-2} (a_i\,\sigma_i + b_i\,\mathbf{1})$ into its explicit $2^{n-1}$-subset
-    /// Bokut–Shiao normal form $\sum_{S \subseteq \{0..n-2\}} (\prod_{i\in S} a_i)(\prod_{i\notin S} b_i)\,\sigma_S$.
+    /// Expand $\prod_{i=0}^{n-2} (a_i\\,\sigma_i + b_i\\,\mathbf{1})$ into its explicit $2^{n-1}$-subset
+    /// Bokut–Shiao normal form $\sum_{S \subseteq \\{0..n-2\\}} (\prod_{i\in S} a_i)(\prod_{i\notin S} b_i)\\,\sigma_S$.
     pub fn expand_to_normal_form(&self) -> FreeAlg<usize, R> {
         let m = self.blocks.len();
         assert!(

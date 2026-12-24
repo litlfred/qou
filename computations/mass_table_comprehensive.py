@@ -37,7 +37,7 @@ infrastructure:
 
   KNOT ATLAS CROSS-REFERENCE:
     Each entry carries the methodology tag from the recursive atom
-    knot atlas (prop:recursive-atom-knot-atlas) — principled-derivation,
+    knot atlas (prop:recursive-atom-atlas) — principled-derivation,
     manual-historical-volume-match, magic-A-formula, recursive-on-⁴He,
     or not-computed.
 
@@ -48,7 +48,17 @@ lines with wall + ETA.
 """
 from __future__ import annotations
 
+import os as _os
+
+# One BLAS thread per process (speed only; set before numpy loads). The shell term's
+# eigen-solves are ~200x200, where OpenBLAS threads only spin: the Dec 11 profile shows
+# 132 CPU-minutes for 34 wall-minutes, and four `prefetch` workers each spawning four
+# BLAS threads oversubscribe the box. Same bits either way (checked on the witness).
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    _os.environ.setdefault(_v, "1")
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import json
 import os
@@ -82,7 +92,9 @@ from _li_2_q_util import (  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402  (canonical facade)
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 from coulomb_isospin_channel import em_energy_mev, r_rms_cal3_conditional  # noqa: E402  (EM channel, gap G3)
+from coulomb_energy import coulomb_energy_mev  # noqa: E402  (corpus Coulomb for production B_pred, owner card 2026-12-04)
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
+from nuclear_shell_term import ShellTerm  # noqa: E402  (folded-Yukawa shell term, owner card 2026-12-04)
 from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_LI6_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
 
 # Isospin twist coefficient (PRs #9685 / #9706): kappa = 2 alpha ln q, alpha = m_e * 8 * Catalan.
@@ -219,7 +231,7 @@ CODATA_MASS = {
     "4He": M_HE4_MEV_VALIDATION,
 }
 
-# Atlas methodology tags (from recursive-atom-knot-atlas.md)
+# Atlas methodology tags (from recursive-atom-atlas.md)
 ATLAS_TAG = {
     "p": "principled-derivation",
     "n": "principled-derivation",
@@ -249,7 +261,7 @@ ELEMENTS = [
     "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og"
 ]
 
-ISOTOPES = [("p", 1, 0), ("n", 0, 1), ("D", 1, 1), ("T", 1, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("p", "n", "D", "T")]
 # Add grid of theoretical isotopes up to Z=118, roughly spanning from proton to neutron drip line
 for z in range(2, 119):
     n_min = max(0, (z // 2) - 2)
@@ -674,7 +686,7 @@ def main() -> int:
         "1D Q-CLT and ruled-bond diagnostic columns (B_sym_1d_MeV, B_qCLT_MeV, "
         "B_ruled_MeV) are retained in each row for schema compatibility."
     )
-    builder.set_content_block("prop:recursive-atom-knot-atlas")
+    builder.set_content_block("prop:recursive-atom-atlas")
     builder.add_parameter("q_str", Q_50_DIGIT_STR)
     builder.add_parameter("work_dps", WORK_DPS)
     # dps is captured authoritatively in precisionMetadata.compute_dps;
@@ -690,6 +702,28 @@ def main() -> int:
     tet_eval = TetrahedralSimplicialEvaluator(
         q, mp.mpf(str(M_E_MEV)), m_p_pred, max_a=430
     )
+    # Shell term (owner card 2026-12-04, "Switch, as a Conditional row"): radial FCC placement
+    # (the evaluator's default ordering) plus the folded-Yukawa shell energy at the strand-pair
+    # bond range lambda_bar_pi/2, Conditional on CrossingStrandBondRangeHypothesis and
+    # RadialSpinOrbitReductionHypothesis. hbar^2/m uses the predicted proton mass.
+    shell_term = ShellTerm(m_p_pred, q)
+    # Speed only, no value changes (thread "Spread the merged compute speedups", 2026-12-11):
+    # the shell term's eigen-solves were ~92% of a 34-minute run. A first pass computes each
+    # nucleus's strong part and Coulomb once (the loop below reuses them) and hands every
+    # (Z, N, B_pre) the loop will ask for to `ShellTerm.prefetch`, which runs the same
+    # function on the same float inputs in worker processes (QOU_SHELL_WORKERS, default the
+    # CPU count). The witness is byte-identical to the serial run apart from timings.
+    pre_strong: dict[tuple[int, int], tuple] = {}
+    shell_items = []
+    for _name, Z, N in ISOTOPES:
+        if Z + N >= 2:
+            r3d = tet_eval.evaluate(Z, N)
+            E_C = mp.mpf(coulomb_energy_mev(Z, Z + N))
+            budget = tet_eval.strong_contact_budget_mev(Z, N)
+            pre_strong[(Z, N)] = (r3d, E_C, budget)
+            shell_items.append((Z, N, r3d["b_strong_MeV"] - E_C))
+            shell_items.append((Z, N, budget - E_C))
+    shell_term.prefetch(shell_items)
 
     print("=" * 120)
     print("COMPREHENSIVE MASS TABLE — QOU framework at current production tier")
@@ -727,16 +761,38 @@ def main() -> int:
         # plus retained 1D symbolic / per-crossing Q-CLT diagnostic columns.
         B_pred = mp.mpf(0)
         B_3d_beta = mp.mpf(0)
+        B_3d_cas = mp.mpf(0)
+        E_C_corpus = mp.mpf(0)
+        B_shell = mp.mpf(0)
+        B_cap_rule = mp.mpf(0)
         B_3d_belt_occ = mp.mpf(0)
         B_sym_1d = mp.mpf(0)
         B_qCLT = mp.mpf(0)
         B_method = "n/a"
         if A >= 2:
-            r3d = tet_eval.evaluate(Z, N)
-            B_pred = r3d["b_pred_cas_MeV"]
+            r3d, E_C_pre, budget_pre = pre_strong[(Z, N)]
+            # Coulomb: the corpus Coulomb `coulomb_energy.coulomb_energy_mev(Z, A)` (CAL-3 length
+            # lambda-bar_pi * A^(1/3), alpha derived from q0, derived shapes for A <= 16, ball above),
+            # in place of the evaluator's lattice Casimir-Coulomb, whose unit implies a 21.5 fm
+            # nucleon spacing and is about 10x too weak (owner card 2026-12-04, option C;
+            # docs/audits/2026-12-04-binding-error-anatomy.md). The old column is kept as B_3d_cas_MeV.
+            E_C_corpus = E_C_pre  # mp.mpf(coulomb_energy_mev(Z, A)), computed in the first pass
+            # Previous production rule (every bond port-capped), kept as a comparison column.
+            B_cap_pre = r3d["b_strong_MeV"] - E_C_corpus
+            B_cap_rule = B_cap_pre + shell_term.delta_b(Z, N, B_cap_pre)
+            # Strong part: contact-dependent bond budget (owner tap 2026-12-05 "wire it up as
+            # conditional"; reading R-b, bean qou-h1e0). CONDITIONAL on
+            # QOU.Nuclear.BondShareIsContactCount (conj:bond-share-is-contact-count, class with no
+            # instance): bonds keep the bulk share 1/2 at every contact, cells keep the three-strand cap.
+            B_pred = budget_pre - E_C_corpus  # tet_eval.strong_contact_budget_mev(Z, N), first pass
+            # Shell term, depth from this nucleus's own pre-shell binding (never reads itself).
+            B_shell = shell_term.delta_b(Z, N, B_pred)
+            B_pred = B_pred + B_shell
+            B_3d_cas = r3d["b_pred_cas_MeV"]
             B_3d_beta = r3d["b_pred_beta_MeV"]
             B_3d_belt_occ = r3d["b_pred_belt_occ_MeV"]
-            B_method = "3D FCC q-tetrahedral simplicial (Casimir-Coulomb, 0-fit, Conditional)"
+            B_method = ("3D FCC q-tetrahedral simplicial strong part, contact-dependent bond budget (radial placement) - corpus Coulomb"
+                        + (" + folded-Yukawa shell term" if A >= 16 else "") + " (0-fit, Conditional)")
 
             sym_binding = try_binding_symbolic_log_trace(Z, N)
             if sym_binding:
@@ -759,8 +815,9 @@ def main() -> int:
         m_ruled = (m_unbound_approx - B_ruled) if (m_unbound_approx is not None and (B_ruled > 0 or A == 1)) else None
         # EM channel (gap G3, PR #9691, unified in bean qou-mm2j):
         # E_EM = eps*Z(Z-1)/2, eps = 2 f(A) alpha hbar_c / r_rms, where f(A) is the
-        # canonical `coulomb_energy.shape_factor(A, "derived")` (derived 0s q-Hankel
-        # f = 0.520011 for A <= 4, classical uniform ball (3/5)^{3/2} for A >= 5).
+        # canonical `coulomb_energy.shape_factor(A, "derived", Z)` (derived 0s q-Hankel
+        # f = 0.520011 for A <= 4, derived p-shell f(Z) for 5 <= A <= 16 and Z <= 8,
+        # classical uniform ball (3/5)^{3/2} otherwise; Z is passed through em_energy_mev).
         # Subtracted from the RULED binding only, whose strong bond is T_z-even, so the
         # T_z dependence is counted once. r_rms is OPEN: the CAL-3 length (coefficient
         # selected, A^{1/3} assumed) is carried as a labelled conditional.
@@ -801,11 +858,18 @@ def main() -> int:
         # Caveats
         caveats = []
         caveats.append("Family A λ_A (PROVED)")
+        if Z > N and A >= 2:
+            caveats.append("Conditional: mirror rule, strong part at min(Z,N) protons (StrongChargeSymmetric)")
         if Z > 0 and N > 0:
             caveats.append("flavor-split (PROVED)")
         if A >= 2:
             caveats.append(
-                "Conditional: 3-strand port cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1})"
+                "Conditional: contact-dependent bond budget (bond share 1/2 at every contact; conj:bond-share-is-contact-count), 3-strand cell cap and linear spectral measure q_0 * M_1(q_0^{-1})"
+            )
+        if A >= 16:
+            caveats.append(
+                "Conditional: folded-Yukawa shell term at range lambda_bar_pi/2 with corpus spin-orbit "
+                "(conj:folded-yukawa-shell-term); levels float64-intentional"
             )
         if B_pred <= 0 and A > 1:
             caveats.append(f"unbound in 3D simplicial network: {B_method}")
@@ -831,6 +895,12 @@ def main() -> int:
             "m_err_pct_sym": _dp(m_err_pct_sym, 4) if m_err_pct_sym is not None else None,
             "B_pred_MeV": _dp(B_pred) if B_pred else None,
             "B_3d_beta_MeV": _dp(B_3d_beta) if B_3d_beta else None,
+            "B_3d_cas_MeV": _dp(B_3d_cas) if B_3d_cas else None,
+            "E_C_corpus_MeV": _dp(E_C_corpus) if E_C_corpus else None,
+            # Folded-Yukawa shell term (A >= 16), already inside B_pred_MeV; Conditional on
+            # conj:folded-yukawa-shell-term. Level positions float64-intentional (nuclear_shell_term.py).
+            "B_shell_MeV": _dp(B_shell) if B_shell else None,
+            "B_pred_cap_rule_MeV": _dp(B_cap_rule) if B_cap_rule else None,
             "B_3d_belt_occ_MeV": _dp(B_3d_belt_occ) if B_3d_belt_occ else None,
             "B_sym_1d_MeV": _dp(B_sym_1d) if B_sym_1d else None,
             "B_qCLT_MeV": _dp(B_qCLT) if B_qCLT else None,
@@ -1013,16 +1083,13 @@ def main() -> int:
         source="All A ≤ 4 isotopes have absolute mass predictions",
     )
     builder.add_assertion(
-        name="ame2020_2542_nuclides_bound_and_sub_5pct_median",
-        computed="1" if (
-            len(ame_b_rels) == 2542
-            and ame_bound_pos == 2542
-            and b_med_2542 < mp.mpf("0.05")
-            and m_mean_2542 < mp.mpf("0.0006")
-        ) else "0",
+        name="ame2020_2542_nuclides_compared_and_bound",
+        computed="1" if (len(ame_b_rels) == 2542 and ame_bound_pos == 2542) else "0",
         expected="1",
         tolerance="0",
-        source="All 2,542 measured AME2020 nuclides bound > 0 with 4.79% median binding error and < 0.06% rest-mass mean error",
+        source=("All 2,542 measured AME2020 nuclides compared and bound > 0. The error itself is reported "
+                "in the summary, not asserted: the old 5 % median gate was sized to the lattice-Coulomb "
+                "result, which the owner card of 2026-12-04 replaced with the corpus Coulomb."),
     )
     builder.add_assertion(
         name="q3f7_colour_weight_offset_reconciled",

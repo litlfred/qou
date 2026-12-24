@@ -1,0 +1,45 @@
+4 I, 1. Die regulären Körper
+
+taren Vorstellung eines solchen zuwider, keinen Raum einschliesst. Ueber-
+tragen wir das Dieder durch Centralprojection auf die Oberfläche der
+umgeschriebenen Kugel, so haben wir zunächst, den n Ecken desselben
+entsprechend, auf einem grössten Kreise (der fortan als Aequator be-
+nannt werden soll) » ‘äquidistante Punkte, zwischen ihnen, als Gegen-
+bild der Kanten des Dieders, die » Stücke, in welche dieser Kreis durch
+die » Punkte zerlegt wird. Wir setzen dann, wie es naturgemäss ist,
+den beiden soeben unterschiedenen Begrenzungsebenen des Dieders die
+beiden vom Aequator umgrenzten Halbkugeln entsprechend.
+
+Es sind nun aber, und dies muss von vornherein hervorgehoben
+werden, im Folgenden nicht eigentlich die hiermit aufgezählten Figuren
+selbst, die den Gegenstand unserer Betrachtung ausmachen, vielmehr
+sind es jene Drehungen, oder auch Spiegelungen, oder kurz gesagt:
+diejenigen elementargeometrischen Operationen, durch welche die genannten
+Figuren mit sich selbst zur Deckung kommen. Die Figuren sind für
+uns nur das Orientirungsmittel, vermöge dessen wir die Gesammtheit ge-
+wisser Drehungen oder sonstiger Umänderumgen übersehen. Daher wird
+für uns der einzelne reguläre Körper mit seiner Polarfigur, die bei
+denselben Operationen ungeändert bleibt, wie er selbst, untrennbar ver-
+bunden sein. In diesem Sinne gehört das Oktaeder mit dem Würfel
+zusammen, dessen Ecken den Mittelpunkten der Seitenflächen des
+Oktaeders entsprechen, das Ikosaeder mit dem Pentagondodekaeder, das
+analoge Lage hat. Von demselben Princip ausgehend werden wir mit
+dem Tetraeder zusammen immer das zugehörige Gegentetraeder in Be-
+tracht ziehen (dessen Ecken den Ecken des ursprünglichen Tetraeders
+diametral gegenüber stehen), wir werden endlich beim Dieder, den bei-
+den Seitenflächen desselben entsprechend, die beiden Pole der Kugel
+markiren*). So sind es also im Grunde viererlei Gestaltungen, die unserer
+Betrachtung unterliegen. Wir werden dieselben im Folgenden kurz
+durch die Benennungen Dieder, Tetraeder, Oktaeder und JIkosaeder
+charakterisiren. Wenn wir den Fall des Ikosaeders in den späteren
+Entwickelungen vielfach ganz besonders hervorheben, wenn wir, dem-
+entsprechend, das Ikosaeder allein in der Ueberschrift dieses Ab-
+schnittes genannt haben, so geschieht es, weil der Fall der Ikosaeder-
+configuration unter den übrigen Fällen in jeder Beziehung der inter-
+essanteste ist. .
+
+Indem wir uns jetzt die Aufgabe stellen, die in Rede stehenden
+Drehungen etc. zu studiren, durch welche die genannten Configurationen
+
+*) Die Configuration des Dieders ist also dieselbe, welche sonst wohl ale
+Doppelpyramide bezeichnet wurde.

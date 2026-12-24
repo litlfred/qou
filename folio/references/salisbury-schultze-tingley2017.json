@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "salisbury-schultze-tingley2017",
+  "library": {
+    "docId": "arxiv-1606.01978v2",
+    "dir": "library/arxiv-1606.01978v2",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "Combinatorial descriptions of the crystal structure on certain PBW bases",
+  "author": [
+    {
+      "family": "Salisbury",
+      "given": "Ben"
+    },
+    {
+      "family": "Schultze",
+      "given": "Adam"
+    },
+    {
+      "family": "Tingley",
+      "given": "Peter"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1606.01978",
+  "note": "arXiv:1606.01978. Ingested at library/arxiv-1606.01978v2/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v2 (10 Mar 2017); journal data not verified here. B(∞) realised on Kostant partitions (Lusztig data) for each reduced word of w_0; Thm 4.5: for 'simply braided' reduced words the Kashiwara operators f_i act by a bracketing rule; such words exist in every type except possibly E_8, F_4, G_2."
+}

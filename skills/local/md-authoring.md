@@ -1,6 +1,8 @@
 ---
 name: md-authoring
 roles: [reader, collaborator, owner]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Markdown Authoring Conventions
@@ -227,3 +229,10 @@ When reviewing `.md` content, check:
 - [ ] No Unicode math symbols that should be in `$...$`
 - [ ] Defined terms (slugs in any block's `defines[]`) wrapped in
       `:defterm` / `:refterm` directives, not plain text or `\emph{}`
+- [ ] A result block is proved (explanatory narrative proof plus consistent
+      Lean), a `conj:` with tracking beans, or cited to an external paper
+      ([`qou-content-architecture`](qou-content-architecture.md) §3)
+- [ ] No measured value in a statement or a proof
+- [ ] No history of the paper's own construction ("earlier we wrote",
+      "old wording"); historical remarks only for external prior art
+      ([`qou-content-architecture`](qou-content-architecture.md) §4d)

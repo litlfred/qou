@@ -4,7 +4,7 @@ export default definition({
   label: "def:ecalle-borel-resummation",
   defines: ["ecalle-borel-resummation"],
   lean: {
-    ref: "qou:QOU.Mathlib.Borel.borelCoeff",
+    ref: "qou:Borel.borelCoeff",
     validation: "not_checked",
   },
   title:
@@ -29,7 +29,7 @@ export default definition({
         "asymptotic to the Gevrey-1 series, and the median sum is the unique " +
         "real single-valued resummation) is the Watson / Nevanlinna–Sokal " +
         "theorem, now formalized sorry-free in the Mathlib-gap library " +
-        "`QOU.Mathlib.Borel` (bean el8w): `watson_uniqueness_rhp_open` (open " +
+        "`Borel` (bean el8w): `watson_uniqueness_rhp_open` (open " +
         "right half-plane) and `watson_uniqueness_sector` (sector-at-0), built " +
         "on the Gevrey-1 ⇒ Borel-disc convergence and the term-wise Laplace " +
         "engine (`laplace_borel_term`) with the regularity `borelSum_eq_tsum` " +

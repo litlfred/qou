@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bonahon-wong2011",
+  "type": "article-journal",
+  "title": "Quantum traces for representations of surface groups in SL2(C)",
+  "author": [
+    {
+      "family": "Bonahon",
+      "given": "Francis"
+    },
+    {
+      "family": "Wong",
+      "given": "Helen"
+    }
+  ],
+  "container-title": "Geometry & Topology",
+  "volume": "15",
+  "issue": "3",
+  "page": "1569-1615",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.2140/gt.2011.15.1569",
+  "URL": "https://arxiv.org/abs/1003.5250",
+  "note": "arXiv:1003.5250. Quantum trace map from the Kauffman bracket skein algebra to the Chekhov-Fock quantum Teichmüller space of an ideal triangulation; Laurent polynomials in Weyl-ordered square-root shears; Chebyshev homomorphism at roots of unity."
+}

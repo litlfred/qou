@@ -23,19 +23,21 @@ for sub in ("markov", "substrate", "hecke"):
 
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_symbolic
 from hecke_character_symbolic import q_character_on_braid_word
-from q_parameter import Q as Q0
+from q_parameter import Q_50_DIGIT_STR
 
 t = sp.symbols("t", positive=True)
 qs = sp.symbols("q", positive=True)
 h_of_t = t**2 - 1/t**2
 
-BOR_CROSSINGS = [(0, "sigma"), (1, "sigma_inv")] * 3   # (s_0 s_1^-1)^3
+import named_braid_words as NBW  # noqa: E402
+BOR_CROSSINGS = NBW.borromean_core("gen_name")   # (s_0 s_1^-1)^3
 PARTS = [(3,), (2, 1), (1, 1, 1)]
 
-t0 = sp.sqrt(sp.Float(str(Q0), 50))
+q0_sp = sp.Float(Q_50_DIGIT_STR, 50)
+t0 = sp.sqrt(q0_sp)
 
 print("Wedderburn decomposition of tr_M(beta_Bor) over lambda |- 3")
-print("(exact rational functions in t = sqrt(q); q0 = %s)\n" % Q0)
+print("(exact rational functions in t = sqrt(q); q0 = %s)\n" % Q_50_DIGIT_STR[:20])
 
 terms = {}
 for lam in PARTS:
@@ -43,8 +45,8 @@ for lam in PARTS:
     chi_l = q_character_on_braid_word(lam, BOR_CROSSINGS, qs)
     term = sp.cancel(sp.together(sp.sympify(y_l * chi_l).subs(qs, t**2)))
     terms[lam] = term
-    yv = sp.N(sp.sympify(y_l).subs(qs, sp.Float(str(Q0), 50)), 20)
-    cv = sp.N(sp.sympify(chi_l).subs(qs, sp.Float(str(Q0), 50)), 20)
+    yv = sp.N(sp.sympify(y_l).subs(qs, q0_sp), 20)
+    cv = sp.N(sp.sympify(chi_l).subs(qs, q0_sp), 20)
     print("  lambda = %-9s  y = %-24s chi = %-24s y*chi = %s"
           % (str(lam), yv, cv, sp.N(term.subs(t, t0), 20)))
 

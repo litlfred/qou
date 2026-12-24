@@ -21,7 +21,7 @@ per gemini review on #721 (algebraic vs. numerical separation).
 - `[leitner2026]` `conj:higgs-t28`
 - `[leitner2026]` `def:brings-surface`
 - `[leitner2026]` `def:exceptional-divisor`
-- `[leitner2026]` `conj:borromean-quark`
+- `[leitner2026]` `def:borromean-quark`
 -/
 
 namespace QOU.HiggsT28

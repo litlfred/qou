@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "martin-saleur1994",
+  "type": "article-journal",
+  "title": "The blob algebra and the periodic Temperley–Lieb algebra",
+  "author": [
+    {
+      "family": "Martin",
+      "given": "Paul"
+    },
+    {
+      "family": "Saleur",
+      "given": "Hubert"
+    }
+  ],
+  "container-title": "Letters in Mathematical Physics",
+  "volume": "30",
+  "issue": "3",
+  "page": "189-206",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF00805852",
+  "URL": "https://arxiv.org/abs/hep-th/9302094",
+  "note": "arXiv:hep-th/9302094. Introduces the blob algebra $B_n(q, y)$ extending the Temperley–Lieb algebra by a boundary idempotent $b^2 = b$ satisfying the annular loop reduction $e_1 b e_1 = y e_1$ and commuting with $e_i$ for $i \\ge 2$."
+}

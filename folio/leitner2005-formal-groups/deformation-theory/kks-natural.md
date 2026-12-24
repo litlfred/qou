@@ -43,3 +43,19 @@ so that if the characteristic is not 2 we have the Leibniz rule and we see that 
 so that if the characteristic is not 2 we have the Jacobi identity for $\star_1$. These two calculations indicate the naturalness of considering Poisson structures on $S\mathfrak{g}$.
 
 > **Erratum E2.7.** In 2.2.1.2 the third line is printed with $\star_1(a, a\cdot b)$; it is $\star_1(c, a\cdot b)$, the third term of $\delta_\cdot\star_1(c,a,b)$. With that correction the sum of the three lines is the displayed last line: using skew-symmetry and commutativity, the terms $\star_1(a,b\cdot c) - \star_1(a,c\cdot b)$, $\star_1(a\cdot c,b) - \star_1(c\cdot a,b)$ and $c\cdot\star_1(a,b) - \star_1(a,b)\cdot c$ cancel, $\star_1(a,c)\cdot b - \star_1(c,a)\cdot b = 2\star_1(a,c)\cdot b$, and $\star_1(c,a\cdot b) = -\star_1(a\cdot b,c)$. (Checked by the editor.) The opening sentence lacks "a" before "commutative $k$-algebra".
+
+
+**Corrected computation 2.2.1.2 (this edition, erratum E2.7).**
+
+```tex
+\[
+\begin{aligned}
+\delta_\cdot\star_1(a,b,c) &= a\cdot\star_1(b,c) - \star_1(a\cdot b,c) + \star_1(a,b\cdot c) - \star_1(a,b)\cdot c\\
+-\delta_\cdot\star_1(a,c,b) &= -a\cdot\star_1(c,b) + \star_1(a\cdot c,b) - \star_1(a,c\cdot b) + \star_1(a,c)\cdot b\\
++\delta_\cdot\star_1(c,a,b) &= c\cdot\star_1(a,b) - \star_1(c\cdot a,b) + \star_1(c,a\cdot b) - \star_1(c,a)\cdot b\\
+0 &= 2\bigl(a\cdot\star_1(b,c) + \star_1(a,c)\cdot b - \star_1(a\cdot b,c)\bigr)
+\end{aligned}
+\]
+```
+
+The last line is the sum of the first three for every skew-symmetric $\star_1$ on a commutative algebra; it is $0$ when $\star_1$ is a cocycle. If $2$ is invertible, $\star_1(a\cdot b, c) = a\cdot\star_1(b,c) + \star_1(a,c)\cdot b$. (Lean: `Leitner2005.Thesis.kks_three_line_sum`, `Leitner2005.Thesis.leibniz_of_skew_cocycle`.)

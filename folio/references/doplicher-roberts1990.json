@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "doplicher-roberts1990",
+  "type": "article-journal",
+  "title": "Why there is a field algebra with a compact gauge group describing the superselection structure in particle physics",
+  "author": [
+    {
+      "family": "Doplicher",
+      "given": "Sergio"
+    },
+    {
+      "family": "Roberts",
+      "given": "John E."
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "131",
+  "issue": "1",
+  "page": "51-107",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02097680",
+  "URL": "https://doi.org/10.1007/BF02097680"
+}

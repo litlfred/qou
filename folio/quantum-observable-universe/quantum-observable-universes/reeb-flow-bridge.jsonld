@@ -15,6 +15,7 @@
   "title": "From classical arithmetic time to the $q$-deformed Reeb flow",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
+    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle",
     "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",

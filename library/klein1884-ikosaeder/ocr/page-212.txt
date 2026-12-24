@@ -1,0 +1,49 @@
+1, 3. Theorie der Hauptgleichungen. 203
+
+es ist also m, eine Function auf der Hauptfläche, welche längs der
+Curve 14. Ordnung M, =0 verschwindet und für die 12 Erzeugenden
+erster Art /, = 0 unendlich wird. Indem wir jetzt schreiben, wie in
+(54) geschah:
+m — Hk
+fh?’
+
+haben wir offenbar die beiden Curven M, =0, f, =0 durch Hinzu-
+fügen der Curve % — 0, d. h. eines Aggregats von 12 Erzeugenden
+zweiter Art, zum vollständigen Schnitte der Hauptfläche mit je einer
+zutretenden Fläche ergänzt; die ausschneidenden Flächen können dann
+insbesondere so angenommen werden, dass sie selbst bei den 60 ge-
+raden Collineationen in sich übergehen und also durch Nullsetzen
+ganzer Functionen von «, ß, y, V repräsentirt werden. — Hiernach
+dürfte die Structur der Formel (57) und auch das Maass ihrer Will-
+kürlichkeit geometrisch deutlich sein. Ich überlasse dem Leser, sich
+in ähnlicher Weise die Bedeutung der Formeln (36), (37) für Z, und
+n, zurechtzulegen.
+
+$ 11. Algebraische Gesichtspunkte (nach Gordan).
+
+Wir haben die Gordan’sche 'Theorie bisher so dargestellt, wie sie
+ursprünglich entstanden ist, nämlich als directe Methode zur Berech-
+nung der bei Auflösung der Hauptgleichungen fünften Grades auf-
+tretenden Grössen. Inzwischen hat Hr. Gordan in seiner ausführlichen,
+im 13. Annalenbande publieirten Abhandlung den Standpunkt wesent-
+lich höher gewählt; er hat sich die Aufgabe gestellt: das volle System der
+invarianten Formen F(A,, Ay; U, Us) und möglichst viele zwischen diesen
+Formen bestehende Relationen zu bilden. Dabei findet er 36 System-
+formen, von denen diejenigen, die von «, ß, y, V verschieden sind,
+durch Vertauschung von A und u zusammengehören. Wir können
+auf diese Resultate nicht näher eingehen, müssen aber der Methode
+gedenken, deren sich Hr. Gordan zur Ableitung derselben bedient.
+Man erinnere sich, wie wir früher H(A,, A,), T(A,, A,) aus f(A,, A,)
+durch Differentiationsprocesse der Invariantentheorie abgeleitet haben.
+Genau so gewinnt jetzt Hr. Gordan seine Formen, indem er:
+
+= — At: — Ayehzti? — Ark’? + As’?
+als „doppeltbinäre Grundform mit zwei Reihen unabhängiger Variablen‘
+an die Spitze stellt.
+
+Erwähnen wir in dieser Hinsicht zunächst, wie jetzt f(A,, As)
+[die Grundform des Ikosaeders] zu definiren ist. Man betrachte in @
+die A,, A, als constant, d. h. « als binäre Form dritter Ordnung
+allein der u, u. Damm ist, behaupte ich, von einem Zahlenfactor
+
+(2

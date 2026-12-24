@@ -15,150 +15,114 @@ export default chapter({
   title: "Fluid Dynamics of the Brane",
   label: "chap:fluid-dynamics",
   sections: [
-    // ── §1a. q-deformed hydrodynamics ──────���───────────────────────────────────
-    // (P4 split: 19-block sec:brane-fluid → 3 focused sections)
     section({
-      title: "$q$-deformed hydrodynamics",
+      title: "$q$-deformed hydrodynamics and simplicial quantum pressure",
       label: "sec:q-hydrodynamics",
       blocks: [
         "fluid-dynamics-intro",
+        "fluid-dynamics-chapter-thread",
         "brane-fluid",
-        "madelung-fluid",
-        "madelung-acoustic-metric",
-        "madelung-divisor-topology",
-        "geodesic-vortices",
-        "hamilton-jacobi-phase",
-        "q-navier-stokes",
-        "q-navier-stokes-archimedean",
-        "q-ns-properties",
-        "two-vortex-channel-algebra",
+        "quantum-volume-interpretation",
+        "equatorial-polar-kinetic-and-simplicial-hodge",
+        "equatorial-polar-kinetic-and-simplicial-hodge-proof",
+        "equatorial-polar-simplicial-hodge-trace-reading",
+        "linear-spectral-measure",
+        "three-strand-port-cap",
+        "star-homogenized-one-cell-kinetic-binding",
+        "one-cell-edge-share-rule",
+        "half-twist-dihedral-framing-and-pion-sphere-ladder",
+        "pauli-ladder-fermi-spacing",
+        "half-twist-dihedral-framing-and-pion-sphere-ladder-proof",
+        "one-nuclear-density",
+        "decay-energy-scale",
+        "t1-interface-pairing",
+        "tfcg-half-twist-k2-pion-sphere-unification",
+        "fold-level-ladder-scaling",
+        "fold-level-ladder-scaling-proof",
+        "brane-tower-q-laplacian-decay",
+        "brane-tower-q-laplacian-decay-proof",
+        "bring-enstrophy-gap",
+        "bring-enstrophy-gap-proof",
+      ],
+    }),
+
+
+    section({
+      title: "The $q$-Navier--Stokes system and two-vortex scattering channels",
+      label: "sec:q-navier-stokes-vortex-channels",
+      blocks: [
+        "madelung-acoustic-geodesic-intro",
+        "q-navier-stokes-vortex-channels-intro",
         "two-vortex-scattering-channels",
-        "braid-fluid",
-        "braid-fluid-table-data",
         "planck-reynolds",
       ],
     }),
 
-    // ── §1b. Vortex spectrum and helicity ─────────────────────────────
     section({
       title: "Vortex spectrum and helicity",
       label: "sec:vortex-spectrum",
       blocks: [
         "vortex-spectrum-intro",
         "vortex-intensity-modes",
-        // Detangler R3 (2026-05-23): 6-row classical-vs-q-deformed
-        // correspondence table extracted from vortex-intensity-modes.md.
         "vortex-intensity-modes-table-data",
+        "vortex-filament-q-laplacian",
+        "vortex-filament-q-laplacian-proof",
+        "vortex-q-rotor",
         "discrete-vortex-spectrum",
-        "discrete-vortex-spectrum-novelty",
+        "discrete-vortex-spectrum-proof",
         "discrete-vortex-physical",
-        "helicity-conservation",
         "helicity-physical",
+        "helicity-asymptotic-linking",
+        "helicity-asymptotic-linking-proof",
+        "helicity-asymptotic-linking-scope",
+        "gauss-linking-integral",
+        "gauss-linking-integral-proof",
+        "arnold-sphere-asymptotic-linking",
+        "arnold-sphere-asymptotic-linking-proof",
+        "trefoil-vortex-chirality-flip",
         "vortex-reconnection",
       ],
     }),
 
-    // ── §1c. Turbulence and acoustics ─────────────────────────────────
     section({
-      title: "Turbulence and acoustics",
+      title: "Turbulence and the $q$-cascade",
       label: "sec:turbulence-acoustics",
       blocks: [
         "turbulence-acoustics-intro",
         "q-turbulence-spectrum",
         "q-turbulence-prediction",
         "berry-vortex-moduli",
-        "kelvin-dispersion-derivation",
-        "kelvin-dispersion-derivation-steps",
-        "kelvin-dispersion-derivation-interpretation",
-        "kelvin-classical-limit",
-        "acoustic-horizon-conditions",
-        "acoustic-horizon-thermodynamics",
-        "acoustic-horizon-conditions-interpretation",
-        "acoustic-gravitational-emergence",
       ],
     }),
 
-    // ── §2. Global regularity for q > 1 ────────���────────────────────
-    section({
-      title: "Global regularity for $q > 1$",
-      label: "sec:q-ns-regularity",
-      blocks: [
-        "q-ns-regularity-intro",
-        "q-ns-wellposedness",
-        "q-ns-proof-strategy",
-        "p1-spectral-sobolev",
-        "quantum-peter-weyl",
-        "quantum-peter-weyl-proof",
-        "p1-spectral-sobolev-proof",
-        "quantum-peter-weyl-interpretation",
-        "p1-nonlinear-uniqueness",
-        "p1-nonlinear-uniqueness-novelty",
-        "q-ns-proof-details",
-        "q-bkm-criterion",
-        "q-bkm-criterion-interpretation",
-      ],
-    }),
 
-    // ── §3. The NS obstruction ───────────────────────────────────────
-    // ── §3. The NS obstruction (2026-05-19 split): 19-block section
-    //   split into 2 sub-sections following the statement → tower
-    //   pedagogy. The existing ns-obstruction-intro stays at the top
-    //   of the statement sub-section as the umbrella narrative.
-    //   Densities 11/8, both within the 3-18 band; chapter's 41%
-    //   cross-section ratio finding drops mechanically.
 
-    // §3a — NS obstruction: statement and observability
     section({
-      title: "NS obstruction: statement and observability",
-      label: "sec:ns-obstruction-statement",
+      title: "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
+      label: "sec:aether-line-bundle-ns-euler-class",
       blocks: [
-        "ns-obstruction-intro",
-        "core-levi-form",
-        "levi-degeneracy-conjecture",
-        "core-levi-interpretation",
-        "ns-regular-qou",
-        "observability-in-fluid-context",
-        "observability-independent-motivation",
-        "observability-independent-motivation-table-data",
-        "substrate-line-bundle",
-        "substrate-line-bundle-remark",
-        "substrate-line-bundle-base-not-fibre",
-        "substrate-gm-torsion",
-        "observability-q-independent",
-        "observability-q-independent-proof",
-        "ns-obstruction",
-        "ns-obstruction-remark",
+        "aether-line-bundle-ns-euler-class-intro",
         "ns-obstruction-spectral-gap",
-        "ns-classical-formulation",
-        "blowup-regularity-as-lifting",
-        "blowup-local-cohomology-origin",
         "blowup-topological-selection",
       ],
     }),
 
-    // §3b — NS obstruction tower, specialisations, and observable MTC
+
     section({
-      title: "NS obstruction tower, specialisations, and observable MTC",
-      label: "sec:ns-obstruction-tower-mtc",
+      title: "Observable modular tensor categories and non-symmetric braiding at roots of unity",
+      label: "sec:observable-mtc-root-of-unity-braiding",
       blocks: [
         "intro-ns-obstruction-tower-mtc",
-        "ns-obstruction-tower",
-        "ns-obstruction-tower-summary",
-        "ns-obstruction-computation",
-        "ns-obstruction-computation-asymptotic",
-        "ns-obstruction-computation-interpretation",
-        "ns-kummer-specialisation",
-        "ns-kummer-specialisation-consequence",
-        "ns-singularity-descartes",
-        "ns-singularity-descartes-proof",
-        "ns-singularity-descartes-interpretation",
-        "torus-ns-regular",
-        "torus-ns-regular-table-data",
-        "reeb-beltrami-regular-flow",
-        "reeb-beltrami-regular-flow-proof",
-        "reeb-beltrami-regular-flow-scope",
-        // ── Observable MTC / anyons (Track B) ──────────────────────
+        "observable-mtc-braiding-intro",
         "observable-mtc",
+        "observable-mtc-modular",
+        "observable-mtc-modular-proof",
+        "observable-mtc-verlinde",
+        "observable-mtc-verlinde-proof",
+        "truncated-category-every-root",
+        "truncated-category-every-root-proof",
+        "tilting-modules-tensor-powers",
+        "tilting-modules-tensor-powers-proof",
         "observable-mtc-remark",
         "observable-mtc-braiding",
         "bn-mtc-action",
@@ -166,18 +130,11 @@ export default chapter({
       ],
     }),
 
-    // ── §4. Approaches and open problems ──────���──────────────────────
     section({
-      title: "Approaches and open problems",
+      title: "Regularity breakdown and critical-exponent universality",
       label: "sec:ns-approaches",
       blocks: [
         "ns-approaches-intro",
-        "qns-unit-layers",
-        "qns-shell-tail-collapse",
-        "qns-shell-tail-collapse-interpretation",
-        "leray-profile",
-        "leray-profile-exclusions",
-        "leray-profile-construction",
         "regularity-breakdown",
         "regularity-breakdown-table-data",
         "p2-critical-exponent",
@@ -185,6 +142,14 @@ export default chapter({
         "p4-universality",
         "p4-universality-argument",
         "p4-universality-interpretation",
+      ],
+    }),
+
+    section({
+      title: "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy",
+      label: "sec:vortex-collision-strain-contact-cometric",
+      blocks: [
+        "vortex-collision-strain-contact-intro",
         "p5-counterexample",
         "q-aubin-lions",
         "vorticity-lower-bound",
@@ -192,11 +157,11 @@ export default chapter({
         "root-of-unity-truncation",
         "root-of-unity-truncation-interpretation",
         "tv-rt-string-net-root-of-unity-only",
-        "townsend-biot-savart-strain",
         "hyperbolic-overlap-saturation",
         "crow-approach-amplification",
         "q-ns-research-programme",
         "q-metric-contact-deformation",
+        "unimodular-td-cometric-viscosity-reconciliation",
         "outro-fluid-dynamics",
       ],
     }),

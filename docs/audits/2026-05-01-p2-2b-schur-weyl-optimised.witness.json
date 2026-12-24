@@ -1,7 +1,7 @@
 {
-  "audit": "P2.2b kickoff \u2014 Schur-Weyl optimised (length-\u2264-2 + cancel)",
-  "generated": "2026-05-02T00:57:44.374536+00:00",
-  "q_0": "2219957191108361/2000000000000000",
+  "audit": "P2.2b kickoff — Schur-Weyl optimised (length-≤-2 + cancel)",
+  "generated": "2026-12-16T00:09:18.699055+00:00",
+  "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "atoms": [
     {
       "atom": "D",
@@ -10,15 +10,15 @@
       "A": 2,
       "n_strands": 6,
       "fast": {
-        "value_at_q0": "0.015585759907318543104918864290687798494706125015980",
+        "value_at_q0": "0.01558576013804728959636167605178445166377940893024729216886048149830845034774831640723",
         "n_partitions": 2,
-        "time_seconds": 0.18436479568481445,
+        "time_seconds": "0.149951",
         "error": null
       },
       "orig": {
-        "value_at_q0": "0.015585759907318543104918864290687798494706125015980",
+        "value_at_q0": "0.01558576013804728959636167605178445166377940893024729216886048149830845034774831640723",
         "n_partitions": 2,
-        "time_seconds": 1.007218837738037,
+        "time_seconds": "0.0431568",
         "error": null
       },
       "agreement_within_1e30": true,
@@ -31,15 +31,15 @@
       "A": 3,
       "n_strands": 9,
       "fast": {
-        "value_at_q0": "0.00088286893298810744398132212123033136018211602445503",
+        "value_at_q0": "0.0008828689728154694971673286909313148443287103468471098154697674493441521397255442583497",
         "n_partitions": 2,
-        "time_seconds": 0.34380030632019043,
+        "time_seconds": "0.311537",
         "error": null
       },
       "orig": {
-        "value_at_q0": "0.00088286893298810744398132212123033136018211602445503",
+        "value_at_q0": "0.0008828689728154694971673286909313148443287103468471098154697674493441521397255442583497",
         "n_partitions": 3,
-        "time_seconds": 1.9361920356750488,
+        "time_seconds": "0.110078",
         "error": null
       },
       "agreement_within_1e30": true,
@@ -52,15 +52,15 @@
       "A": 4,
       "n_strands": 12,
       "fast": {
-        "value_at_q0": "0.0000044251910122715483525776306844557398699562049748614",
+        "value_at_q0": "0.000004425191494027068408722968183136158869339724816098340413126467702016095378342494529594",
         "n_partitions": 3,
-        "time_seconds": 1.9449875354766846,
+        "time_seconds": "1.94405",
         "error": null
       },
       "orig": {
-        "value_at_q0": "0.0000044251910122715483525776306844557398699562049748614",
+        "value_at_q0": "0.000004425191494027068408722968183136158869339724816098340413126467702016095378342494529594",
         "n_partitions": 5,
-        "time_seconds": 5.717979431152344,
+        "time_seconds": "0.255849",
         "error": null
       },
       "agreement_within_1e30": true,
@@ -68,8 +68,18 @@
     }
   ],
   "optimisations": [
-    "Iterate only partitions of length \u2264 2 (the 2-variable Schur specialisation vanishes for longer partitions).",
-    "Use sympy.cancel in place of sympy.simplify (cancel performs polynomial GCD without invoking the heuristic that fails at A \u2265 5)."
+    "Iterate only partitions of length ≤ 2 (the 2-variable Schur specialisation vanishes for longer partitions).",
+    "Use sympy.cancel in place of sympy.simplify (cancel performs polynomial GCD without invoking the heuristic that fails at A ≥ 5)."
   ],
-  "interpretation": "The 'multi-week CRT' P2.2b can be deferred: two small optimisations on the existing Schur-Weyl symbolic path extend it from A \u2264 4 to A = 12 (\u00b9\u00b2C). The optimisations are pure mathematical refinements (length-\u2264-2 is exact; cancel preserves rational identity)."
+  "interpretation": "Confirms exact symbolic and 85-dps mpmath identity between the length-<=2 Schur-Weyl sum and the full all-partition 2-variable Schur sum across A=2..4.",
+  "scriptFile": "audit_2026_05_01_p2_2b_schur_weyl_optimised.py",
+  "durationMs": 0,
+  "scriptHash": "6929f1488a21",
+  "scriptCommitSha": "40d79b315779c55cb5627142e4c0d548f5a4acdf",
+  "commitSha": "40d79b315779c55cb5627142e4c0d548f5a4acdf",
+  "engine": "mpmath",
+  "computedAt": "2026-12-16T00:09:19.339254+00:00",
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,0 +1,86 @@
+{
+ "2": {
+  "E1_deg1_by_weight": {
+   "0": 1
+  },
+  "differentials_from_deg1": {
+   "0": {
+    "d_2": 1
+   }
+  },
+  "last_nonzero_differential": "d_2",
+  "centre_NC": 2
+ },
+ "3": {
+  "E1_deg1_by_weight": {
+   "-2": 1,
+   "0": 1
+  },
+  "differentials_from_deg1": {
+   "-2": {
+    "d_4": 1
+   },
+   "0": {
+    "d_2": 1
+   }
+  },
+  "last_nonzero_differential": "d_4",
+  "centre_NC": 3
+ },
+ "4": {
+  "E1_deg1_by_weight": {
+   "-5": 2,
+   "-4": 1,
+   "0": 1
+  },
+  "differentials_from_deg1": {
+   "-5": {
+    "d_2": 2
+   },
+   "-4": {
+    "d_6": 1
+   },
+   "0": {
+    "d_2": 1
+   }
+  },
+  "last_nonzero_differential": "d_6",
+  "centre_NC": 5
+ },
+ "5": {
+  "E1_deg1_by_weight": {
+   "-9": 2,
+   "-8": 1,
+   "-7": 1,
+   "-6": 2,
+   "0": 1
+  },
+  "differentials_from_deg1": {
+   "-9": {
+    "d_2": 1,
+    "d_4": 1
+   },
+   "-8": {
+    "d_10": 1
+   },
+   "-7": {
+    "d_2": 1
+   },
+   "-6": {
+    "d_2": 2
+   },
+   "0": {
+    "d_2": 1
+   }
+  },
+  "last_nonzero_differential": "d_10",
+  "centre_NC": 7
+ },
+ "partitions_check": {
+  "2": 2,
+  "3": 3,
+  "4": 5,
+  "5": 7
+ },
+ "note": "last nonzero differential out of degree 1: d_2, d_4, d_6, d_10 for n = 2, 3, 4, 5; the d_{2(n-1)} guess fails at n = 5. All differentials are even."
+}

@@ -30,7 +30,7 @@ the algebraic factorization it states.
 
 **See also (sibling Rogers–Szegő formalization on main).** The binding period `S(m)` is the
 q-involution number — a moment of the **Rogers–Szegő / q-Hermite** family that
-`QOU.Mass.BindingQHermiteOscillator.FollowsRogersSzego` (the §3b recurrence class) and its concrete
+`BindingQHermiteOscillator.FollowsRogersSzego` (the §3b recurrence class) and its concrete
 instance `QOU.Mass.RogersSzegoInhabited.rsSeq` (`instFollowsRogersSzego`) formalize abstractly. That
 work axiomatizes the q-oscillator three-term recurrence; **this** file is the complementary,
 independent piece — the *log-coefficients* `L_m(q)` of the binding period's q-Gaussian EGF `Ŝ(z)`

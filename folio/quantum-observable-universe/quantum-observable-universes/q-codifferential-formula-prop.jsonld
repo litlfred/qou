@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
     "papers/quantum-observable-universe/blocks/ex-reeb-decomposition"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-codifferential-formula"
+  ],
   "tags": [
     "codifferential",
     "reeb",

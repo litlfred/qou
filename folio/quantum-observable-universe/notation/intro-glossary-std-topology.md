@@ -1,0 +1,1 @@
+Topological spaces, smooth manifolds, fibre bundles, and fundamental groups supply the geometric ambient for embedded curves, three-manifolds, and hyperbolic knot complements. Classical knot and braid invariants—diagrams, Reidemeister moves, linking numbers, Seifert surfaces, and Markov closures—bridge spatial isotopy to algebraic skein modules.

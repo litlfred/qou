@@ -1,6 +1,5 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.Field.Basic
 
 /-!
 # The writhe normalisation of the GS coefficient sum is forced, not chosen
@@ -117,7 +116,7 @@ theorem anchor_shift_writhe_base_diff (h₁ h₂ : R) :
 
 section Invertible
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [Nontrivial K]
 
 /-- **The boundary of the construction.** At `h = 1` the two stabilisation
 constraints are contradictory, so no monomial normalisation exists. This is the honest boundary of the construction, not an edge case to be

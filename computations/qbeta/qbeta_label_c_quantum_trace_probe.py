@@ -24,7 +24,7 @@ from sympy import kronecker_product as kp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 
-Q_BETA_CODATA_STR = "0.78233341"  # comparison only
+Q_BETA_CODATA_STR = str(__import__("codata_constants").Q_BETA_MEV)  # comparison only
 
 
 def exact() -> tuple[dict[str, sp.Expr], list[tuple[str, bool]]]:
@@ -74,7 +74,11 @@ def exact() -> tuple[dict[str, sp.Expr], list[tuple[str, bool]]]:
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     QC = mp.mpf(Q_BETA_CODATA_STR)
     vals, checks = exact()
     ok = True

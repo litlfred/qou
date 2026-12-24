@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-figure-eight-quartic-complex-volume",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:figure-eight-quartic-complex-volume",
+  "kind": "lemma",
+  "title": "The quartic coefficient of the deformed $4_1$ complex volume: $a_{2k} = -v_{2k-1}/(4k)$, giving $a_4 = i\\sqrt3/24$ from $v_3 = -i\\sqrt3/3$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-leading-complex-volume"
+  ],
+  "cites": [
+    "references/neumann-zagier1985"
+  ],
+  "tags": [
+    "complex-volume",
+    "neumann-zagier",
+    "figure-eight",
+    "deformed-volume"
+  ],
+  "leanRef": "qou:QOU.Knot.FigureEightQuarticCoefficient.a₄_eq_neg_v₃_div_eight",
+  "text": "figure-eight-quartic-complex-volume.md",
+  "provenance": "authored"
+}

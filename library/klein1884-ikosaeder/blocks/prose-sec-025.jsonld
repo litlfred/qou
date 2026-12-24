@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/klein1884-ikosaeder/blocks/prose-sec-025",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "§ 9. Invariante Formen, zu einer Gruppe gehörig. Der Formenkreis der cyclischen und der Diedergruppen.",
+  "pageStart": 56,
+  "pageEnd": 59,
+  "text": "../sections/sec-025-9-invariante-formen-zu-einer-gruppe-gehörig-der.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "provenance": "ingested"
+}

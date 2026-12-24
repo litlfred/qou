@@ -13,7 +13,7 @@ in the complex plane with:
 
 Parametrize q(θ) = center + radius · e^(iθ); CAL-2 holds for all θ.
 Then CAL-3 becomes a 1D problem in θ:
-  g(θ) := |Q_β(q(θ))| - 0.78233341 MeV
+  g(θ) := |Q_β(q(θ))| - 0.78233356 MeV
   Q_β(q) = m_e · |(q² − 2q − 1)(q+1) / (2q³)|   (ansatz, full modulus)
 
 Scan θ ∈ [0, 2π], locate zeros of g(θ). The real solution is at θ ≈ 0
@@ -24,6 +24,9 @@ Audit-only; ansatz-dependent per PR #1127 fitting-finding audit.
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import sys
@@ -34,18 +37,19 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
 
     # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 53 digits, correct to 19 (qou-ckbv)
     Vol_4_1 = 2 * mp.clsin(2, mp.pi / 3)
     cal2_target = M_MU_OVER_M_E
-    cal3_target = mp.mpf("0.78233341")
+    cal3_target = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
     m_e = M_E_MEV
 
     # Apollonius circle from CAL-2
@@ -100,7 +104,7 @@ def main() -> int:
     for i in range(0, N + 1, 30):
         theta, r, rf = residuals[i]
         q = q_on_circle(theta)
-        deg = float(theta) * 180 / 3.141592653589793
+        deg = float(theta) * 180 / _NI.PI
         print(f"  {deg:7.1f}    {float(q.real):+.8f} {float(q.imag):+.8f}j     {float(cal3_target + r):.8f}      {rf:+.6e}")
 
     # Locate sign changes (= zeros of g(θ))
@@ -114,8 +118,8 @@ def main() -> int:
             continue
         if rf1 * rf2 < 0:
             sign_changes.append((i, thetas[i], thetas[i + 1], rf1, rf2))
-            deg1 = float(thetas[i]) * 180 / 3.141592653589793
-            deg2 = float(thetas[i + 1]) * 180 / 3.141592653589793
+            deg1 = float(thetas[i]) * 180 / _NI.PI
+            deg2 = float(thetas[i + 1]) * 180 / _NI.PI
             print(f"  sign change between θ={deg1:.2f}° and θ={deg2:.2f}° (residuals {rf1:+.2e} → {rf2:+.2e})")
 
     if not sign_changes:
@@ -124,7 +128,7 @@ def main() -> int:
         min_idx = min(range(N + 1), key=lambda i: abs(residuals[i][2]) if residuals[i][2] is not None else float('inf'))
         theta_min = thetas[min_idx]
         r_min = residuals[min_idx][2]
-        deg_min = float(theta_min) * 180 / 3.141592653589793
+        deg_min = float(theta_min) * 180 / _NI.PI
         print(f"  Closest approach at θ={deg_min:.2f}°: residual = {r_min:+.6e} MeV")
 
     # Refine each sign change to high precision
@@ -133,21 +137,21 @@ def main() -> int:
     refined = []
     for idx, t1, t2, _, _ in sign_changes:
         try:
-            theta_zero = mp.findroot(lambda t: cal3_residual(t), (t1 + t2) / 2, tol=mp.mpf("1e-40"))
+            theta_zero = mp.findroot(lambda t: cal3_residual(t), (t1 + t2) / 2, tol=mp.mpf("1e-40"))  # measured-inverse: CAL-3 pin to the measured Q_beta
             q_zero = q_on_circle(theta_zero)
             r_check = cal3_residual(theta_zero)
             cal2_check = Vol_4_1 * mp.fabs(q_zero)**2 / mp.fabs(q_zero - 1)**2 - cal2_target
             refined.append({
-                "theta": str(theta_zero),
-                "theta_deg": float(theta_zero) * 180 / 3.141592653589793,
-                "q_real": str(q_zero.real),
-                "q_imag": str(q_zero.imag),
-                "cal2_residual": str(cal2_check),
-                "cal3_residual_MeV": str(r_check),
-                "abs_q": str(mp.fabs(q_zero)),
-                "is_real_axis": float(mp.fabs(q_zero.imag)) < 1e-15,
+                "theta": fmt(theta_zero),
+                "theta_deg": fmt(theta_zero * 180 / mp.pi),
+                "q_real": fmt(q_zero.real),
+                "q_imag": fmt(q_zero.imag),
+                "cal2_residual": fmt(cal2_check),
+                "cal3_residual_MeV": fmt(r_check),
+                "abs_q": fmt(mp.fabs(q_zero)),
+                "is_real_axis": mp.fabs(q_zero.imag) < mp.mpf("1e-15"),
             })
-            deg = float(theta_zero) * 180 / 3.141592653589793
+            deg = float(theta_zero) * 180 / _NI.PI
             print(f"  θ = {deg:+.6f}°  =>  q = {float(q_zero.real):+.10f} + {float(q_zero.imag):+.10f}i")
             print(f"     CAL-2 residual = {float(cal2_check):+.4e}   CAL-3 residual = {float(r_check):+.4e} MeV")
             print(f"     |q| = {float(mp.fabs(q_zero)):.10f}, on-axis = {float(mp.fabs(q_zero.imag)) < 1e-15}")
@@ -185,7 +189,7 @@ def main() -> int:
         "description": "Test 1 Phase A v2 — Apollonius parametrization on (CAL-2, CAL-3) for complex q under Q_β ansatz",
         "computation": "q_beta_complex_q_test1_phaseA_v2",
         "audit_only": True,
-        "precision_dps": 50,
+        "precision_dps": 85,
         "context": {
             "method": "1D parametrization on CAL-2 Apollonius circle; CAL-3 residual scanned on the circle then refined at sign changes",
             "source_audits": [
@@ -196,17 +200,17 @@ def main() -> int:
             "ansatz_status": "ANSATZ (per pre-archimedean-derivation-chain.md:391 'by construction')",
         },
         "constants": {
-            "Vol_4_1": str(Vol_4_1),
-            "cal2_target_m_mu_over_m_e": str(cal2_target),
-            "cal3_target_Q_beta_MeV": str(cal3_target),
-            "m_e_MeV": str(m_e),
+            "Vol_4_1": fmt(Vol_4_1),
+            "cal2_target_m_mu_over_m_e": fmt_datum(cal2_target, 10),
+            "cal3_target_Q_beta_MeV": fmt_datum(cal3_target, 11),
+            "m_e_MeV": fmt_datum(m_e, 11),
         },
         "apollonius_circle": {
-            "k_squared": str(k_sq),
-            "k": str(k),
-            "center_real": str(center),
-            "radius": str(radius),
-            "real_axis_intercepts": [str(center + radius), str(center - radius)],
+            "k_squared": fmt(k_sq),
+            "k": fmt(k),
+            "center_real": fmt(center),
+            "radius": fmt(radius),
+            "real_axis_intercepts": [fmt(center + radius), fmt(center - radius)],
         },
         "scan": {
             "N_samples": N,
@@ -223,13 +227,34 @@ def main() -> int:
     }
 
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "q-beta-complex-q-test1-phasea-v2", witness,
         script_path=__file__, engine="mpmath",
-    ).save()
+    ))
     print(f"\nWitness: {out}")
 
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

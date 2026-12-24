@@ -72,7 +72,7 @@ model.  It has one now. -/
     while `q = 0` is degenerate — which is why this is a theorem taking `hq`,
     not an `instance`. -/
 theorem wenzlCriterion_of_one_lt {q : ℝ} (hq : 1 < q) :
-    QOU.Information.WenzlCriterion q
+    PNeqNpEquivalence.WenzlCriterion q
       (fun n => IsSemisimpleRing (Hecke ℝ q q⁻¹ n)) :=
   ⟨fun n _ => isSemisimpleRing_hecke_of_one_lt hq n⟩
 
@@ -87,7 +87,7 @@ theorem wenzlCriterion_of_one_lt {q : ℝ} (hq : 1 < q) :
 theorem semisimple_of_one_lt_unconditional {q : ℝ} (hq : 1 < q) (n : ℕ) :
     IsSemisimpleRing (Hecke ℝ q q⁻¹ n) :=
   haveI := wenzlCriterion_of_one_lt hq
-  QOU.Information.semisimple_of_one_lt
+  PNeqNpEquivalence.semisimple_of_one_lt
     (ss := fun n => IsSemisimpleRing (Hecke ℝ q q⁻¹ n)) hq n
 
 end QOU.SchurWeyl

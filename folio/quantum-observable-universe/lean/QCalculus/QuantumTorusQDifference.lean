@@ -16,7 +16,7 @@ algebraic form of "zero derivative means constant": no topology, only `u^n ≠ 1
 
 open LaurentPolynomial
 
-namespace QOU.Machinery.QuantumTorus
+namespace QuantumTorus
 
 open SkewMonoidAlgebra
 
@@ -165,4 +165,4 @@ theorem twistedComm_eq_zero_iff_const [IsDomain R] (u : Rˣ) (hu : ∀ n : ℤ, 
 
 end Laurent
 
-end QOU.Machinery.QuantumTorus
+end QuantumTorus

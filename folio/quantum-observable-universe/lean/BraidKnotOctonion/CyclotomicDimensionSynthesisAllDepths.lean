@@ -11,7 +11,7 @@ Sibling docstub at
 
 namespace QOU.BraidKnot.CyclotomicDimensionSynthesisAllDepths
 
-open QOU.Infra.BorelRank
+open BorelRank
 
 /-- Predicted dimension at depth `n` over `ℚ(ζ_K)` for prime `K`:
 

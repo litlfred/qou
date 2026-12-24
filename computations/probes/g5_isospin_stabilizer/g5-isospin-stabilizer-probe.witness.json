@@ -1,0 +1,2129 @@
+{
+ "schema": "probe/v1",
+ "issue": 11207,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure representation theory (SU(4) > SU(2)xSU(2) branching, stabilizers); q never enters",
+ "preregistration": "docs/audits/2026-12-04-g5-isospin-stabilizer-preregistration.md",
+ "arithmetic": "sympy exact (Schur bialternant, integer multiplicities)",
+ "summary": {
+  "isobars": 30,
+  "unique_T": 26,
+  "unique_and_eq_absTz": 26,
+  "unique_and_ne_absTz": [],
+  "stabilizer_does_work": 0,
+  "single_T_already_in_f": 26,
+  "all_f_unique_T": 20,
+  "all_f_unique_eq_absTz": 20,
+  "all_f_unique_ne_absTz": [],
+  "all_f_NeqZ_oddodd_selected": [
+   [
+    2,
+    [
+     [
+      0,
+      0,
+      [
+       1,
+       1
+      ]
+     ]
+    ]
+   ],
+   [
+    6,
+    [
+     [
+      0,
+      0,
+      [
+       1,
+       1
+      ]
+     ]
+    ]
+   ],
+   [
+    10,
+    [
+     [
+      0,
+      0,
+      [
+       3,
+       3
+      ]
+     ],
+     [
+      0,
+      0,
+      [
+       4,
+       1,
+       1
+      ]
+     ]
+    ]
+   ],
+   [
+    14,
+    [
+     [
+      0,
+      0,
+      [
+       4,
+       3,
+       3
+      ]
+     ]
+    ]
+   ]
+  ],
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5_even_Tz_nonzero": 10,
+  "P5_unique": 10,
+  "P5_unique_eq_absTz": 10
+ },
+ "isobars": [
+  {
+   "A": 2,
+   "2Tz": 0,
+   "allowed_2T_in_f": [
+    0,
+    2
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    0
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     0,
+     [
+      1,
+      1
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    2
+   ],
+   "f_spin_isospin": [
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 2,
+     "stab_spin": "SU(2)",
+     "stab_iso": "N(U1)",
+     "dim": 4,
+     "comp": 2
+    },
+    {
+     "2S": 2,
+     "2T": 0,
+     "stab_spin": "N(U1)",
+     "stab_iso": "SU(2)",
+     "dim": 4,
+     "comp": 2
+    }
+   ],
+   "max_stab": "dim 4, components 2",
+   "selected_2T": [
+    0,
+    2
+   ],
+   "unique_T": false,
+   "observed_2T_comparison_only": 0
+  },
+  {
+   "A": 2,
+   "2Tz": 2,
+   "allowed_2T_in_f": [
+    2
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    2
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     2,
+     [
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    2
+   ],
+   "f_spin_isospin": [
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 2,
+     "stab_spin": "SU(2)",
+     "stab_iso": "U(1)",
+     "dim": 4,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 4, components 1",
+   "selected_2T": [
+    2
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 2
+  },
+  {
+   "A": 4,
+   "2Tz": 0,
+   "allowed_2T_in_f": [
+    0
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    0
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     0,
+     [
+      4
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    4
+   ],
+   "f_spin_isospin": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 0,
+     "stab_spin": "SU(2)",
+     "stab_iso": "SU(2)",
+     "dim": 6,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 6, components 1",
+   "selected_2T": [
+    0
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 0
+  },
+  {
+   "A": 5,
+   "2Tz": 1,
+   "allowed_2T_in_f": [
+    1
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    1
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     1,
+     [
+      1
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    1
+   ],
+   "f_spin_isospin": [
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 1,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    1
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 1
+  },
+  {
+   "A": 6,
+   "2Tz": 0,
+   "allowed_2T_in_f": [
+    0,
+    2
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    0
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     0,
+     [
+      1,
+      1
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    2
+   ],
+   "f_spin_isospin": [
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 2,
+     "stab_spin": "SU(2)",
+     "stab_iso": "N(U1)",
+     "dim": 4,
+     "comp": 2
+    },
+    {
+     "2S": 2,
+     "2T": 0,
+     "stab_spin": "N(U1)",
+     "stab_iso": "SU(2)",
+     "dim": 4,
+     "comp": 2
+    }
+   ],
+   "max_stab": "dim 4, components 2",
+   "selected_2T": [
+    0,
+    2
+   ],
+   "unique_T": false,
+   "observed_2T_comparison_only": 0
+  },
+  {
+   "A": 6,
+   "2Tz": 2,
+   "allowed_2T_in_f": [
+    2
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    2
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     2,
+     [
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    2
+   ],
+   "f_spin_isospin": [
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 2,
+     "stab_spin": "SU(2)",
+     "stab_iso": "U(1)",
+     "dim": 4,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 4, components 1",
+   "selected_2T": [
+    2
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 2
+  },
+  {
+   "A": 7,
+   "2Tz": 1,
+   "allowed_2T_in_f": [
+    1
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    1,
+    3
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     1,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     1,
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     1,
+     1,
+     [
+      3
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     3,
+     1,
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   ],
+   "all_f_unique_T": false,
+   "f_spatial": [
+    3
+   ],
+   "f_spin_isospin": [
+    1,
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 1,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    1
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 1
+  },
+  {
+   "A": 7,
+   "2Tz": 3,
+   "allowed_2T_in_f": [
+    3
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    3
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     3,
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    2,
+    1
+   ],
+   "f_spin_isospin": [
+    2,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 3,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    3
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 3
+  },
+  {
+   "A": 8,
+   "2Tz": 0,
+   "allowed_2T_in_f": [
+    0
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    0
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     0,
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     0,
+     0,
+     [
+      4
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    4
+   ],
+   "f_spin_isospin": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 0,
+     "stab_spin": "SU(2)",
+     "stab_iso": "SU(2)",
+     "dim": 6,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 6, components 1",
+   "selected_2T": [
+    0
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 0
+  },
+  {
+   "A": 8,
+   "2Tz": 2,
+   "allowed_2T_in_f": [
+    2
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    2,
+    4
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     2,
+     [
+      2,
+      1,
+      1
+     ]
+    ],
+    [
+     0,
+     2,
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     [
+      2,
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": false,
+   "f_spatial": [
+    3,
+    1
+   ],
+   "f_spin_isospin": [
+    2,
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 2,
+     "stab_spin": "SU(2)",
+     "stab_iso": "U(1)",
+     "dim": 4,
+     "comp": 1
+    },
+    {
+     "2S": 2,
+     "2T": 2,
+     "stab_spin": "N(U1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 2
+    }
+   ],
+   "max_stab": "dim 4, components 1",
+   "selected_2T": [
+    2
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 2
+  },
+  {
+   "A": 8,
+   "2Tz": 4,
+   "allowed_2T_in_f": [
+    4
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    4
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     4,
+     [
+      2,
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    2,
+    2
+   ],
+   "f_spin_isospin": [
+    2,
+    2
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 4,
+     "stab_spin": "SU(2)",
+     "stab_iso": "U(1)",
+     "dim": 4,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 4, components 1",
+   "selected_2T": [
+    4
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 4
+  },
+  {
+   "A": 9,
+   "2Tz": 1,
+   "allowed_2T_in_f": [
+    1
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    1,
+    3,
+    5
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     1,
+     [
+      2,
+      2,
+      1
+     ]
+    ],
+    [
+     1,
+     1,
+     [
+      3,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     1,
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     1,
+     1,
+     [
+      4,
+      1
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      2,
+      2,
+      1
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      3,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     1,
+     5,
+     [
+      2,
+      2,
+      1
+     ]
+    ],
+    [
+     3,
+     1,
+     [
+      2,
+      2,
+      1
+     ]
+    ],
+    [
+     3,
+     1,
+     [
+      3,
+      1,
+      1
+     ]
+    ],
+    [
+     3,
+     1,
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      2,
+      2,
+      1
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      3,
+      1,
+      1
+     ]
+    ],
+    [
+     5,
+     1,
+     [
+      2,
+      2,
+      1
+     ]
+    ]
+   ],
+   "all_f_unique_T": false,
+   "f_spatial": [
+    4,
+    1
+   ],
+   "f_spin_isospin": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 1,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    1
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 1
+  },
+  {
+   "A": 9,
+   "2Tz": 3,
+   "allowed_2T_in_f": [
+    3
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    3,
+    5
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     3,
+     [
+      2,
+      2,
+      1
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      3,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     1,
+     5,
+     [
+      2,
+      2,
+      1
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      2,
+      2,
+      1
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      3,
+      1,
+      1
+     ]
+    ]
+   ],
+   "all_f_unique_T": false,
+   "f_spatial": [
+    3,
+    2
+   ],
+   "f_spin_isospin": [
+    2,
+    2,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 3,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    3
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 3
+  },
+  {
+   "A": 9,
+   "2Tz": 5,
+   "allowed_2T_in_f": [
+    5
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    5
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     5,
+     [
+      2,
+      2,
+      1
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    2,
+    2,
+    1
+   ],
+   "f_spin_isospin": [
+    3,
+    2
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 5,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    5
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 5
+  },
+  {
+   "A": 10,
+   "2Tz": 0,
+   "allowed_2T_in_f": [
+    0,
+    2
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    0
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     0,
+     [
+      3,
+      3
+     ]
+    ],
+    [
+     0,
+     0,
+     [
+      4,
+      1,
+      1
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    4,
+    2
+   ],
+   "f_spin_isospin": [
+    2,
+    2,
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 2,
+     "stab_spin": "SU(2)",
+     "stab_iso": "N(U1)",
+     "dim": 4,
+     "comp": 2
+    },
+    {
+     "2S": 2,
+     "2T": 0,
+     "stab_spin": "N(U1)",
+     "stab_iso": "SU(2)",
+     "dim": 4,
+     "comp": 2
+    }
+   ],
+   "max_stab": "dim 4, components 2",
+   "selected_2T": [
+    0,
+    2
+   ],
+   "unique_T": false,
+   "observed_2T_comparison_only": 0
+  },
+  {
+   "A": 10,
+   "2Tz": 2,
+   "allowed_2T_in_f": [
+    2
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    2,
+    4,
+    6
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     2,
+     [
+      2,
+      2,
+      2
+     ]
+    ],
+    [
+     0,
+     2,
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     0,
+     2,
+     [
+      4,
+      2
+     ]
+    ],
+    [
+     0,
+     4,
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     0,
+     6,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": false,
+   "f_spatial": [
+    4,
+    2
+   ],
+   "f_spin_isospin": [
+    2,
+    2,
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 2,
+     "stab_spin": "SU(2)",
+     "stab_iso": "U(1)",
+     "dim": 4,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 4, components 1",
+   "selected_2T": [
+    2
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 2
+  },
+  {
+   "A": 10,
+   "2Tz": 4,
+   "allowed_2T_in_f": [
+    4
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    4,
+    6
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     4,
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     0,
+     6,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": false,
+   "f_spatial": [
+    3,
+    2,
+    1
+   ],
+   "f_spin_isospin": [
+    3,
+    2,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 4,
+     "stab_spin": "SU(2)",
+     "stab_iso": "U(1)",
+     "dim": 4,
+     "comp": 1
+    },
+    {
+     "2S": 2,
+     "2T": 4,
+     "stab_spin": "N(U1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 2
+    }
+   ],
+   "max_stab": "dim 4, components 1",
+   "selected_2T": [
+    4
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 4
+  },
+  {
+   "A": 10,
+   "2Tz": 6,
+   "allowed_2T_in_f": [
+    6
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    6
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     6,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    2,
+    2,
+    2
+   ],
+   "f_spin_isospin": [
+    3,
+    3
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 6,
+     "stab_spin": "SU(2)",
+     "stab_iso": "U(1)",
+     "dim": 4,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 4, components 1",
+   "selected_2T": [
+    6
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 6
+  },
+  {
+   "A": 11,
+   "2Tz": 1,
+   "allowed_2T_in_f": [
+    1
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    1,
+    3,
+    5
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     1,
+     [
+      3,
+      2,
+      2
+     ]
+    ],
+    [
+     1,
+     1,
+     [
+      3,
+      3,
+      1
+     ]
+    ],
+    [
+     1,
+     1,
+     [
+      4,
+      2,
+      1
+     ]
+    ],
+    [
+     1,
+     1,
+     [
+      4,
+      3
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      3,
+      2,
+      2
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      3,
+      3,
+      1
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      4,
+      2,
+      1
+     ]
+    ],
+    [
+     1,
+     5,
+     [
+      3,
+      2,
+      2
+     ]
+    ],
+    [
+     3,
+     1,
+     [
+      3,
+      2,
+      2
+     ]
+    ],
+    [
+     3,
+     1,
+     [
+      3,
+      3,
+      1
+     ]
+    ],
+    [
+     3,
+     1,
+     [
+      4,
+      2,
+      1
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      3,
+      2,
+      2
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      3,
+      3,
+      1
+     ]
+    ],
+    [
+     5,
+     1,
+     [
+      3,
+      2,
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": false,
+   "f_spatial": [
+    4,
+    3
+   ],
+   "f_spin_isospin": [
+    2,
+    2,
+    2,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 1,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    1
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 1
+  },
+  {
+   "A": 11,
+   "2Tz": 3,
+   "allowed_2T_in_f": [
+    3
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    3,
+    5
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     3,
+     [
+      3,
+      2,
+      2
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      3,
+      3,
+      1
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      4,
+      2,
+      1
+     ]
+    ],
+    [
+     1,
+     5,
+     [
+      3,
+      2,
+      2
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      3,
+      2,
+      2
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      3,
+      3,
+      1
+     ]
+    ]
+   ],
+   "all_f_unique_T": false,
+   "f_spatial": [
+    4,
+    2,
+    1
+   ],
+   "f_spin_isospin": [
+    3,
+    2,
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 3,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    3
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 3
+  },
+  {
+   "A": 11,
+   "2Tz": 5,
+   "allowed_2T_in_f": [
+    5
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    5
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     5,
+     [
+      3,
+      2,
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    3,
+    2,
+    2
+   ],
+   "f_spin_isospin": [
+    3,
+    3,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 5,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    5
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 5
+  },
+  {
+   "A": 12,
+   "2Tz": 0,
+   "allowed_2T_in_f": [
+    0
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    0
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     0,
+     [
+      4,
+      2,
+      2
+     ]
+    ],
+    [
+     0,
+     0,
+     [
+      4,
+      4
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    4,
+    4
+   ],
+   "f_spin_isospin": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 0,
+     "stab_spin": "SU(2)",
+     "stab_iso": "SU(2)",
+     "dim": 6,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 6, components 1",
+   "selected_2T": [
+    0
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 0
+  },
+  {
+   "A": 12,
+   "2Tz": 2,
+   "allowed_2T_in_f": [
+    2
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    2,
+    4
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     2,
+     [
+      3,
+      3,
+      2
+     ]
+    ],
+    [
+     0,
+     2,
+     [
+      4,
+      3,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     [
+      4,
+      2,
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": false,
+   "f_spatial": [
+    4,
+    3,
+    1
+   ],
+   "f_spin_isospin": [
+    3,
+    2,
+    2,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 2,
+     "stab_spin": "SU(2)",
+     "stab_iso": "U(1)",
+     "dim": 4,
+     "comp": 1
+    },
+    {
+     "2S": 2,
+     "2T": 2,
+     "stab_spin": "N(U1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 2
+    }
+   ],
+   "max_stab": "dim 4, components 1",
+   "selected_2T": [
+    2
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 2
+  },
+  {
+   "A": 12,
+   "2Tz": 4,
+   "allowed_2T_in_f": [
+    4
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    4
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     4,
+     [
+      4,
+      2,
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    4,
+    2,
+    2
+   ],
+   "f_spin_isospin": [
+    3,
+    3,
+    1,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 4,
+     "stab_spin": "SU(2)",
+     "stab_iso": "U(1)",
+     "dim": 4,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 4, components 1",
+   "selected_2T": [
+    4
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 4
+  },
+  {
+   "A": 13,
+   "2Tz": 1,
+   "allowed_2T_in_f": [
+    1
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    1,
+    3
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     1,
+     [
+      3,
+      3,
+      3
+     ]
+    ],
+    [
+     1,
+     1,
+     [
+      4,
+      3,
+      2
+     ]
+    ],
+    [
+     1,
+     1,
+     [
+      4,
+      4,
+      1
+     ]
+    ],
+    [
+     1,
+     3,
+     [
+      4,
+      3,
+      2
+     ]
+    ],
+    [
+     3,
+     1,
+     [
+      4,
+      3,
+      2
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   ],
+   "all_f_unique_T": false,
+   "f_spatial": [
+    4,
+    4,
+    1
+   ],
+   "f_spin_isospin": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 1,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    1
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 1
+  },
+  {
+   "A": 13,
+   "2Tz": 3,
+   "allowed_2T_in_f": [
+    3
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    3
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     3,
+     [
+      4,
+      3,
+      2
+     ]
+    ],
+    [
+     3,
+     3,
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    4,
+    3,
+    2
+   ],
+   "f_spin_isospin": [
+    3,
+    3,
+    2,
+    1
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 3,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    3
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 3
+  },
+  {
+   "A": 14,
+   "2Tz": 0,
+   "allowed_2T_in_f": [
+    0,
+    2
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    0
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     0,
+     [
+      4,
+      3,
+      3
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    4,
+    4,
+    2
+   ],
+   "f_spin_isospin": [
+    3,
+    3,
+    2,
+    2
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 2,
+     "stab_spin": "SU(2)",
+     "stab_iso": "N(U1)",
+     "dim": 4,
+     "comp": 2
+    },
+    {
+     "2S": 2,
+     "2T": 0,
+     "stab_spin": "N(U1)",
+     "stab_iso": "SU(2)",
+     "dim": 4,
+     "comp": 2
+    }
+   ],
+   "max_stab": "dim 4, components 2",
+   "selected_2T": [
+    0,
+    2
+   ],
+   "unique_T": false,
+   "observed_2T_comparison_only": 0
+  },
+  {
+   "A": 14,
+   "2Tz": 2,
+   "allowed_2T_in_f": [
+    2
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    2
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     2,
+     [
+      4,
+      4,
+      2
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    4,
+    4,
+    2
+   ],
+   "f_spin_isospin": [
+    3,
+    3,
+    2,
+    2
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 2,
+     "stab_spin": "SU(2)",
+     "stab_iso": "U(1)",
+     "dim": 4,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 4, components 1",
+   "selected_2T": [
+    2
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 2
+  },
+  {
+   "A": 15,
+   "2Tz": 1,
+   "allowed_2T_in_f": [
+    1
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    1
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     1,
+     1,
+     [
+      4,
+      4,
+      3
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    4,
+    4,
+    3
+   ],
+   "f_spin_isospin": [
+    3,
+    3,
+    3,
+    2
+   ],
+   "allowed": [
+    {
+     "2S": 1,
+     "2T": 1,
+     "stab_spin": "U(1)",
+     "stab_iso": "U(1)",
+     "dim": 2,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 2, components 1",
+   "selected_2T": [
+    1
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 1
+  },
+  {
+   "A": 16,
+   "2Tz": 0,
+   "allowed_2T_in_f": [
+    0
+   ],
+   "stabilizer_does_work": false,
+   "all_f_selected_2T": [
+    0
+   ],
+   "all_f_selected_2S_2T_f": [
+    [
+     0,
+     0,
+     [
+      4,
+      4,
+      4
+     ]
+    ]
+   ],
+   "all_f_unique_T": true,
+   "f_spatial": [
+    4,
+    4,
+    4
+   ],
+   "f_spin_isospin": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "allowed": [
+    {
+     "2S": 0,
+     "2T": 0,
+     "stab_spin": "SU(2)",
+     "stab_iso": "SU(2)",
+     "dim": 6,
+     "comp": 1
+    }
+   ],
+   "max_stab": "dim 6, components 1",
+   "selected_2T": [
+    0
+   ],
+   "unique_T": true,
+   "observed_2T_comparison_only": 0
+  }
+ ]
+}

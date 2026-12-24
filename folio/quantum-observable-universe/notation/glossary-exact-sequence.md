@@ -1,0 +1,1 @@
+**:defterm[Exact sequence]{#exact-sequence}.** A sequence $A \xrightarrow{f} B \xrightarrow{g} C$ with $g \circ f = 0$ is an exact sequence at $B$ when the image of $f$ equals the kernel of $g$, that is, when its homology at $B$ vanishes.

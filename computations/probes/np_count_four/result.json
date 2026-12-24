@@ -1,0 +1,57 @@
+{
+ "K4_exact_q=11/10": {
+  "N=2": {
+   "A_idempotent": true,
+   "A_T_A_eq_qN_over_[N]_A": true,
+   "c": "1331/2210"
+  },
+  "N=3": {
+   "A_idempotent": true,
+   "A_T_A_eq_qN_over_[N]_A": true,
+   "c": "161051/367410"
+  },
+  "N=4": {
+   "A_idempotent": true,
+   "A_T_A_eq_qN_over_[N]_A": true,
+   "c": "19487171/54456610"
+  }
+ },
+ "cells": {
+  "K1_4": {
+   "at_q1": "2",
+   "k_without_tower": 2,
+   "MeV": "1.262296883",
+   "rel": "-0.023996"
+  },
+  "K2_[2]^2": {
+   "at_q1": "2",
+   "k_without_tower": 2,
+   "MeV": "1.276089436",
+   "rel": "-0.013332"
+  },
+  "K3_8": {
+   "at_q1": "4",
+   "k_without_tower": 2,
+   "MeV": "2.524593766",
+   "rel": "0.95201"
+  },
+  "K4_[4]/q^4": {
+   "at_q1": "2",
+   "k_without_tower": -2,
+   "MeV": "0.8543806107",
+   "rel": "-0.3394"
+  },
+  "K4_mirror_[4]q^4": {
+   "at_q1": "2",
+   "k_without_tower": 6,
+   "MeV": "1.968648483",
+   "rel": "0.52215"
+  },
+  "P4_control_[4]": {
+   "at_q1": "2",
+   "k_without_tower": 2,
+   "MeV": "1.296909825",
+   "rel": "0.0027663"
+  }
+ }
+}

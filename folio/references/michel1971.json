@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "michel1971",
+  "type": "article-journal",
+  "title": "Points critiques des fonctions invariantes sur une G-variété",
+  "author": [
+    {
+      "family": "Michel",
+      "given": "Louis"
+    }
+  ],
+  "container-title": "Comptes Rendus de l'Académie des Sciences, Paris, Série A",
+  "volume": "272",
+  "page": "433-436",
+  "issued": {
+    "date-parts": [
+      [
+        1971
+      ]
+    ]
+  }
+}

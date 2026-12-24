@@ -2,10 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:interface-band-between-isospin-weights",
+  proofs: ["prf:interface-band-between-isospin-weights"],
   title:
     "The admissible interface band $[z-h,\\,z]$ lies strictly between $\\mu_-$ and $\\mu_+$",
   lean: {
-    ref: "qou:QOU.QBeta.GramSignature.band_strictly_between",
+    ref: "qou:QOU.Nuclear.InterfaceBandBetweenIsospinWeights.band_strictly_between",
     validation: "not_checked",
   },
   uses: ["prop:isospin-singlet-binds-more"],
@@ -13,7 +14,7 @@ export default proposition({
     "isospin",
     "interface",
     "impossibility",
-    "convention-d",
+    "two-row-markov-trace",
     "deuteron",
     "trace-convention",
   ],

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-ideal",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-ideal",
+  "kind": "remark",
+  "title": "Ideal",
+  "tags": [
+    "glossary",
+    "algebra"
+  ],
+  "defines": [
+    "ideal"
+  ],
+  "text": "glossary-ideal.md",
+  "provenance": "authored"
+}

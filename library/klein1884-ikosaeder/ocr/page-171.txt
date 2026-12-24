@@ -1,0 +1,40 @@
+Kapitel II.
+Einführung geometrischer Hülfsmittel,
+
+$ 1. Grundlage der geometrischen Deutung.
+
+Die geometrische Deutung der Gleichungen fünften Grades, mit
+der wir im Folgenden arbeiten werden, beruht auf dem einfachen Ge-
+danken, die Wurzeln %,, &%, &%g, %5, &, der Gleichung als homogene
+Punktcoordinaten zu benutzen (wobei natürlich nur die Verhältnisse
+der x zur Interpretation gelangen). Wollten wir dabei nicht noch
+eine Einschränkung hinzufügen, so müssten wir einen Raum von vier
+Dimensionen zu Grunde legen. Dies aber wäre in doppeltem Sinne un-
+bequem: wir müssten auf die prägnante Terminologie verzichten, die
+uns für die Geometrie des dreidimensionalen Raumes zur Verfügung steht,
+und würden keinerlei Vorkenntnisse in specifischer Form voraussetzen
+können. Wir wollen also eine Beschränkung einführen, die in jedem
+Falle durei eine leichte Hülfstransformation zu erreichen sein wird,
+indem wir nämlich festsetzen, dass im Folgenden immer
+(1) Ze =0
+genommen sein soll, dass wir also nur Gleichungen fünften Grades der
+folgenden Art betrachten werden:
+
+(2) Ha +bRr ea +d=0
+
+(in denen das Glied mit «* fehlt). Wir können dann, und zwar ge-
+rade vermöge (1), die Verhältnisse der x als Punkteoordinaten des
+gewöhnlichen Raumes, als sogenannte Pentaedercoordinaten desselben
+deuten. Derartige Pentaedercoordinaten sind von den gewöhnlichen
+Tetraedercoordinaten der projectiven Geometrie nur formal verschie-
+den: wir mögen sie geradezu in der Weise definiren, dass wir vier
+derselben als Tetraedercoordinaten betrachten und die fünfte vermöge
+(1) als lineare Combination der übrigen einführen; es geht dann nur
+die Symmetrie, auf welche wir in der Folge grösstes Gewicht legen
+müssen, verloren *).
+
+*) Die Einführung überzähliger Coordinaten, welche dann durch eine ent-
+
+sprechende Zahl linearer Identitäten an einander gebunden sind, ist auch sonst
+in der Geometrie vielfach nützlich; man vergl. z. B. Paul Serret’s Geometrie de
+

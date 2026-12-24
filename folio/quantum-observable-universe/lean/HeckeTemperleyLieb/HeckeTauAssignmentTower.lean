@@ -31,8 +31,8 @@ PROVED:
 HONESTY (STRICT): kernel-exactness is an H3-rung (tower-base) feature
 and is NOT claimed at H4 — `coker N₄` is 12-dimensional while the
 geometric target stays the fixed genus-4 `H^{1,0}`, so the H4 assignment
-factors through its coker without being injective on it; only the
-H3-block survives, which is exactly what the naturality square says.
+factors through its coker without being injective on it
+(`tauAssignmentH4_not_injective_on_coker`); only the H3-block survives, which is exactly what the naturality square says.
 The all-rungs functor (naturality for every `n`, and the tower limit)
 remains open. Nothing wired; `1/(8π)` stays phase-4.
 
@@ -118,5 +118,51 @@ theorem tauAssignmentH4_surjective (c : Fin 3 → ℂ) :
     ∃ v : Fin 24 → ℂ, tauAssignmentH4.toFun v = ![c 0, c 1, c 2, 0] := by
   obtain ⟨v, hv⟩ := tauAssignmentH3_surjective c
   exact ⟨H4.iota34 v, by rw [tauAssignment_tower_natural, hv]⟩
+
+/-- **The H4 assignment is not injective on `coker N₄`.** The basis vector
+at index 6 (the first non-H₃ cell) is sent to `0`, yet it is not in the
+image of `N₄`: on the pair `{6, 8}` (`t 6 = 8`, lengths `1 < 2`) the
+nilpotent reads `(N w) 6 = w 8 − i·w 6` and `(N w) 8 = w 6 + i·w 8`, and
+`(N w) 6 + i·(N w) 8 = (1 + i²)·w 8 = 0`, so `(N w) 6 = 1, (N w) 8 = 0` is
+impossible. -/
+theorem tauAssignmentH4_not_injective_on_coker :
+    ∃ v : Fin 24 → ℂ, tauAssignmentH4.toFun v = 0 ∧
+      ∀ w : Fin 24 → ℂ, monodromyN descentH4σ₀ w ≠ v := by
+  refine ⟨fun u => if u = 6 then 1 else 0, ?_, ?_⟩
+  · funext u
+    fin_cases u <;> simp [tauAssignmentH4]
+  · intro w hw
+    have h6 := congrFun hw 6
+    have h8 := congrFun hw 8
+    simp [monodromyN, mulStep, descentH4σ₀, Pi.sub_apply, Pi.smul_apply,
+      smul_eq_mul] at h6 h8
+    have h10 : (1 : ℂ) = 0 := by
+      linear_combination -h6 - I * h8 + w 8 * I_mul_I
+    exact one_ne_zero h10
+
+/-- **The τ-assignment tower square, bundled.** Every face of the
+`H₃ → H₄` square commutes: `ι₃₄` intertwines the σ₀ and σ₁ actions, the
+nilpotents and the Markov trace; the H₄ assignment and its ρ-partner
+restrict along `ι₃₄` to the H₃ ones; the H₄ assignment is onto the
+isotypic slot; and it is not injective on `coker N₄`. -/
+theorem tauAssignment_tower_square :
+    (∀ (h : ℂ) (v : Fin 6 → ℂ),
+      H4.mulσ₀ h (H4.iota34 v) = H4.iota34 (H3.mulσ₀ h v) ∧
+      H4.mulσ₁ h (H4.iota34 v) = H4.iota34 (H3.mulσ₁ h v)) ∧
+    (∀ v : Fin 6 → ℂ, H4.iota34 (monodromyN descentH3σ₀ v)
+      = monodromyN descentH4σ₀ (H4.iota34 v)) ∧
+    (∀ (z h : ℂ) (v : Fin 6 → ℂ), H4.trM4 z h (H4.iota34 v) = H3.trM z h v) ∧
+    (∀ v : Fin 6 → ℂ,
+      tauAssignmentH4.toFun (H4.iota34 v) = tauAssignmentH3.toFun v) ∧
+    (∀ w : Fin 6 → ℂ,
+      tauAssignmentH4.toFunBar (H4.iota34 w) = tauAssignmentH3.toFunBar w) ∧
+    (∀ c : Fin 3 → ℂ,
+      ∃ v : Fin 24 → ℂ, tauAssignmentH4.toFun v = ![c 0, c 1, c 2, 0]) ∧
+    (∃ v : Fin 24 → ℂ, tauAssignmentH4.toFun v = 0 ∧
+      ∀ w : Fin 24 → ℂ, monodromyN descentH4σ₀ w ≠ v) :=
+  ⟨fun h v => ⟨H4.iota34_mulσ₀ h v, H4.iota34_mulσ₁ h v⟩, iota34_monodromyN,
+    H4.trM4_iota34_stabilizes, tauAssignment_tower_natural,
+    tauAssignment_tower_natural_bar, tauAssignmentH4_surjective,
+    tauAssignmentH4_not_injective_on_coker⟩
 
 end QOU.Machinery.HeckeGeneral

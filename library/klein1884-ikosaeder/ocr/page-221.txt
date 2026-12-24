@@ -1,0 +1,48 @@
+212 II, 4. Das Problem der A.
+
+entsteht. Wenn wir die A, A’ den 120 homogenen Ikosaedersubstitu-
+tionen unterwerfen, oder untereinander vertauschen, so erfahren diese
+A im Ganzen 60 ternäre lineare Substitutionen, denn die einzelnen A
+bleiben sämmtlich nicht nur bei Vertauschung der A, A’ ungeändert,
+sondern auch dann, wenn wir A,, A,, A,, Ay simultan im Vorzeichen
+umkehren*). Wir werden uns mit dem ternären Formenprobleme be-
+schäftigen, welches durch Betrachtung der hiermit definirten Substitu-
+tionen erwächst.
+
+Wir sagten bereits, dass dieses Formenproblem der A im Grunde
+einfacher ist, als das der y. In der That werden wir mit unseren
+Ueberlegungen und Rechnungen durchweg auf das gewöhnliche Ikosaeder-
+problem zurückgehen können, aus dem sich dann die von uns ge-
+suchten Resultate durch ein bestimmtes, in der modernen Algebra
+wohlgekanntes Uebertragungsprincip ergeben, so zwar, dass die Durch-
+führung unserer Aufgabe beinahe wie eine Uebung in der Anwendung
+gewisser, der Invariantentheorie angehöriger Grundsätze erscheint**).
+Wir würden nach demselben Schema auch den Fall von 3, 4, - - - Reihen
+binärer Variabelen, die den Ikosaedersubstitutionen oder irgend welcher
+anderen Gruppe binärer Substitutionen in cogredienter Weise unter-
+worfen werden, behandeln können. Wenn wir unter diesen unendlich
+vielen so zu sagen gleichberechtigten Formenproblemen eben das be-
+zeichnete herausgreifen, so geschieht es, weil wir dasselbe bei der
+ferneren Betrachtung der Gleichungen fünften Grades gebrauchen.
+Wir werden bald erkennen, dass die allgemeinen Jacobi’schen Gleichungen
+sechsten Grades, auf welche sich die Kromecker’sche Theorie der Glei-
+chungen fünften Grades stützt, Resolventen unseres Problems der A sind.
+Indem wir statt ihrer überall das Problem der A selbst substituiren,
+werden wir in einfachster Weise dazu gelangen, die verschiedenen,
+bei den Jacobi’schen Gleichungen sechsten Grades von anderer Seite
+gefundenen Resultate von unserem Standpunkte aus zu verstehen und
+so für die allgemeine Behandlung der Gleichungen fünften Grades
+eine gleichförmige ‚Grundlage zu gewinnen, welches nichts anderes ist
+als eine rationelle Theorie des Ikosaeders***).
+
+*) Die Substitutionen der A sind hiernach holoedrisch isomorph mit den 60
+gewöhnlichen, nicht homogenen Ikosaedersubstitutionen.
+**) Das betr. Uebertragungsprineip ist im Wesentlichen dasselbe, dem Hesse
+in Bd. 66 des Crelle’schen Journals (1866) eine Abhandlung gewidmet hat.
+***) In ähnlicher Weise, wie die Jacobi’schen Gleichungen sechsten Grades,
+können die allgemeinen vom (n + 1)e® Grade, die wir oben (II, 1, $ 3) besprachen,
+
+durch parallellaufende Formenprobleme ersetzt werden, welche sich auf die ”
+
+1
+2

@@ -21,9 +21,13 @@ and two links are equivalent when one can be turned into the other by Δ-moves.
 
 ## Setting
 
-Everything happens in an arbitrary real vector space `E`; the knot-theoretic case is
-`E = Fin 3 → ℝ`, used in the non-vacuity section. Only the affine structure is used (segments and
-convex hulls); no norm, no topology, no metric appears in any definition here.
+Everything happens in a module `E` over an ordered commutative ring `𝕜`
+(`[CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]`): segments and convex hulls only need
+the order and the ring operations, so no division, norm, topology or metric appears in any
+definition or proof here. The knot-theoretic case is `𝕜 = ℝ`, `E = Fin 3 → ℝ`, used in the
+non-vacuity section; `ℚ` and real algebraic numbers are other instances (PL moves as finite
+data). Generalised from `ℝ` on 2026-12-04 by the per-theorem transcendental strangler (bean
+`qou-tnz4`); every `ℝ` user writes `Polygon ℝ E`, `PolygonalLink ℝ E`.
 
 ## What is a DEFINITION here
 
@@ -83,13 +87,15 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
 /-! ## Polygons -/
 
 /-- **A closed polygon** with `n + 1 ≥ 3` vertices, read cyclically; the vertex order is the
 orientation. -/
-structure Polygon (E : Type*) [AddCommGroup E] [Module ℝ E] where
+structure Polygon (𝕜 : Type*) [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+    (E : Type*) [AddCommGroup E] [Module 𝕜 E] where
   /-- One less than the number of vertices. -/
   n : ℕ
   /-- At least three vertices. -/
@@ -99,13 +105,13 @@ structure Polygon (E : Type*) [AddCommGroup E] [Module ℝ E] where
 
 namespace Polygon
 
-variable (P : Polygon E)
+variable (P : Polygon 𝕜 E)
 
 /-- The cyclic successor of a vertex index. -/
 def next (i : Fin (P.n + 1)) : Fin (P.n + 1) := finRotate (P.n + 1) i
 
 /-- The `i`-th edge: the closed segment from vertex `i` to the next vertex. -/
-def edge (i : Fin (P.n + 1)) : Set E := segment ℝ (P.v i) (P.v (P.next i))
+def edge (i : Fin (P.n + 1)) : Set E := segment 𝕜 (P.v i) (P.v (P.next i))
 
 /-- The point set of the polygon: the union of its edges. -/
 def carrier : Set E := ⋃ i, P.edge i
@@ -122,12 +128,12 @@ lemma edge_subset_carrier (i : Fin (P.n + 1)) : P.edge i ⊆ P.carrier :=
   subset_iUnion P.edge i
 
 lemma vertex_mem_carrier (i : Fin (P.n + 1)) : P.v i ∈ P.carrier :=
-  P.edge_subset_carrier i (left_mem_segment ℝ _ _)
+  P.edge_subset_carrier i (left_mem_segment 𝕜 _ _)
 
 /-! ### Re-indexing -/
 
 /-- Re-index the polygon to start one vertex later. Same oriented curve. -/
-def rotate : Polygon E where
+def rotate : Polygon 𝕜 E where
   n := P.n
   two_le := P.two_le
   v := P.v ∘ finRotate (P.n + 1)
@@ -160,7 +166,7 @@ theorem isSimple_rotate (h : P.IsSimple) : P.rotate.IsSimple := by
   simp only [rotate_next, rotate_v, P.next_injective.eq_iff]
 
 /-- Iterated rotation. -/
-def rotateBy : ℕ → Polygon E
+def rotateBy : ℕ → Polygon 𝕜 E
   | 0 => P
   | r + 1 => (rotateBy r).rotate
 
@@ -185,7 +191,7 @@ lemma next_castSucc_lt (k : Fin P.n) :
 
 /-- **Insert a vertex `c` on the closing edge** `[v n, v 0]`: the new vertex list is
 `v 0, …, v n, c`. -/
-def subdivideLast (c : E) : Polygon E where
+def subdivideLast (c : E) : Polygon 𝕜 E where
   n := P.n + 1
   two_le := P.two_le.trans (Nat.le_succ _)
   v := Fin.snoc P.v c
@@ -194,8 +200,8 @@ def subdivideLast (c : E) : Polygon E where
 replaced by `[v n, c]` and `[c, v 0]`. -/
 theorem carrier_subdivideLast (c : E) :
     (P.subdivideLast c).carrier =
-      (⋃ k : Fin P.n, P.edge k.castSucc) ∪ segment ℝ (P.v (Fin.last P.n)) c ∪
-        segment ℝ c (P.v 0) := by
+      (⋃ k : Fin P.n, P.edge k.castSucc) ∪ segment 𝕜 (P.v (Fin.last P.n)) c ∪
+        segment 𝕜 c (P.v 0) := by
   set Q := P.subdivideLast c
   have hv_cs : ∀ i : Fin (P.n + 1), Q.v i.castSucc = P.v i := fun i => by
     simp [Q, subdivideLast]
@@ -206,12 +212,12 @@ theorem carrier_subdivideLast (c : E) :
       rw [← Fin.succ_castSucc]; exact Q.next_castSucc_lt k.castSucc
     unfold edge
     rw [hn, hv_cs, hv_cs, P.next_castSucc_lt]
-  have hE2 : Q.edge (Fin.last P.n).castSucc = segment ℝ (P.v (Fin.last P.n)) c := by
+  have hE2 : Q.edge (Fin.last P.n).castSucc = segment 𝕜 (P.v (Fin.last P.n)) c := by
     have hn : Q.next (Fin.last P.n).castSucc = Fin.last (P.n + 1) := by
       rw [← Fin.succ_last]; exact Q.next_castSucc_lt (Fin.last P.n)
     unfold edge
     rw [hn, hv_cs, hv_last]
-  have hE3 : Q.edge (Fin.last (P.n + 1)) = segment ℝ c (P.v 0) := by
+  have hE3 : Q.edge (Fin.last (P.n + 1)) = segment 𝕜 c (P.v 0) := by
     have hn : Q.next (Fin.last (P.n + 1)) = 0 := Q.next_last
     have h0 : (0 : Fin (P.n + 2)) = (0 : Fin (P.n + 1)).castSucc := rfl
     unfold edge
@@ -254,17 +260,17 @@ theorem isSimple_of (hinj : Function.Injective P.v)
   · subst h2; rw [inter_comm]; exact hadj j
   · exact disjoint_iff_inter_eq_empty.mp (hdisj i j hij h1 h2)
 
-lemma IsSimple.adj {P : Polygon E} (h : P.IsSimple) (i : Fin (P.n + 1)) :
+lemma IsSimple.adj {P : Polygon 𝕜 E} (h : P.IsSimple) (i : Fin (P.n + 1)) :
     P.edge i ∩ P.edge (P.next i) = {P.v (P.next i)} := by
   rw [h.2 i (P.next i) (P.next_ne i).symm, if_pos rfl]
 
-lemma IsSimple.disj {P : Polygon E} (h : P.IsSimple) {i j : Fin (P.n + 1)} (hij : i ≠ j)
+lemma IsSimple.disj {P : Polygon 𝕜 E} (h : P.IsSimple) {i j : Fin (P.n + 1)} (hij : i ≠ j)
     (h1 : j ≠ P.next i) (h2 : i ≠ P.next j) : Disjoint (P.edge i) (P.edge j) := by
   rw [disjoint_iff_inter_eq_empty, h.2 i j hij, if_neg h1, if_neg h2]
 
 /-- A point shared by a non-closing edge `i` and the closing edge is either the start `v n` of
 the closing edge (and edge `i` ends there) or its end `v 0` (and `i = 0`). -/
-lemma IsSimple.mem_closing {P : Polygon E} (h : P.IsSimple) {i : Fin (P.n + 1)}
+lemma IsSimple.mem_closing {P : Polygon 𝕜 E} (h : P.IsSimple) {i : Fin (P.n + 1)}
     (hi : i ≠ Fin.last P.n) {x : E} (hx : x ∈ P.edge i) (hxl : x ∈ P.edge (Fin.last P.n)) :
     (P.next i = Fin.last P.n ∧ x = P.v (Fin.last P.n)) ∨ (i = 0 ∧ x = P.v 0) := by
   have key := h.2 i (Fin.last P.n) hi
@@ -308,17 +314,17 @@ lemma subdivideLast_edge_castSucc {i : Fin (P.n + 1)} (hi : i ≠ Fin.last P.n) 
   rw [subdivideLast_next_castSucc P c hi, subdivideLast_v_castSucc, subdivideLast_v_castSucc]
 
 lemma subdivideLast_edge_castSucc_last :
-    (P.subdivideLast c).edge (Fin.last P.n).castSucc = segment ℝ (P.v (Fin.last P.n)) c := by
+    (P.subdivideLast c).edge (Fin.last P.n).castSucc = segment 𝕜 (P.v (Fin.last P.n)) c := by
   unfold edge
   rw [subdivideLast_next_castSucc_last, subdivideLast_v_castSucc, subdivideLast_v_last]
 
 lemma subdivideLast_edge_last :
-    (P.subdivideLast c).edge (Fin.last (P.n + 1)) = segment ℝ c (P.v 0) := by
+    (P.subdivideLast c).edge (Fin.last (P.n + 1)) = segment 𝕜 c (P.v 0) := by
   have h0 : (0 : Fin (P.n + 2)) = (0 : Fin (P.n + 1)).castSucc := rfl
   unfold edge
   rw [subdivideLast_next_last, subdivideLast_v_last, h0, subdivideLast_v_castSucc]
 
-lemma edge_last : P.edge (Fin.last P.n) = segment ℝ (P.v (Fin.last P.n)) (P.v 0) := by
+lemma edge_last : P.edge (Fin.last P.n) = segment 𝕜 (P.v (Fin.last P.n)) (P.v 0) := by
   rw [edge, next_last]
 
 /-- **A Δ-move keeps a polygon simple.** Let `[a, b]` be the closing edge of a simple polygon and
@@ -327,29 +333,29 @@ and when `c` lies strictly between `a` and `b`). If the triangle `convexHull {a,
 polygon only inside `[a, b]`, then inserting `c` gives a simple polygon. -/
 theorem isSimple_subdivideLast (h : P.IsSimple)
     (hca : c ≠ P.v (Fin.last P.n)) (hcb : c ≠ P.v 0)
-    (hseg : segment ℝ (P.v (Fin.last P.n)) c ∩ segment ℝ c (P.v 0) ⊆ {c})
-    (htri : convexHull ℝ {P.v (Fin.last P.n), P.v 0, c} ∩ P.carrier ⊆
-      segment ℝ (P.v (Fin.last P.n)) (P.v 0)) :
+    (hseg : segment 𝕜 (P.v (Fin.last P.n)) c ∩ segment 𝕜 c (P.v 0) ⊆ {c})
+    (htri : convexHull 𝕜 {P.v (Fin.last P.n), P.v 0, c} ∩ P.carrier ⊆
+      segment 𝕜 (P.v (Fin.last P.n)) (P.v 0)) :
     (P.subdivideLast c).IsSimple := by
   set a := P.v (Fin.last P.n) with ha_def
   set b := P.v 0 with hb_def
   set Q := P.subdivideLast c with hQ
-  set T := convexHull ℝ {a, b, c}
-  have hac_T : segment ℝ a c ⊆ T := segment_subset_convexHull (by simp) (by simp)
-  have hcb_T : segment ℝ c b ⊆ T := segment_subset_convexHull (by simp) (by simp)
+  set T := convexHull 𝕜 {a, b, c}
+  have hac_T : segment 𝕜 a c ⊆ T := segment_subset_convexHull (by simp) (by simp)
+  have hcb_T : segment 𝕜 c b ⊆ T := segment_subset_convexHull (by simp) (by simp)
   -- a point of `T` on the polygon lies on the closing edge
   have hT : ∀ x, x ∈ T → x ∈ P.carrier → x ∈ P.edge (Fin.last P.n) := fun x hxT hxP => by
     rw [P.edge_last]; exact htri ⟨hxT, hxP⟩
-  have hb_ac : b ∉ segment ℝ a c := fun hb =>
-    hcb (hseg ⟨hb, right_mem_segment ℝ c b⟩).symm
-  have ha_cb : a ∉ segment ℝ c b := fun ha =>
-    hca (hseg ⟨left_mem_segment ℝ a c, ha⟩).symm
+  have hb_ac : b ∉ segment 𝕜 a c := fun hb =>
+    hcb (hseg ⟨hb, right_mem_segment 𝕜 c b⟩).symm
+  have ha_cb : a ∉ segment 𝕜 c b := fun ha =>
+    hca (hseg ⟨left_mem_segment 𝕜 a c, ha⟩).symm
   -- edges of `Q`
   have eO := fun (i : Fin (P.n + 1)) (hi : i ≠ Fin.last P.n) =>
     subdivideLast_edge_castSucc P c hi
-  have e1 : Q.edge (Fin.last P.n).castSucc = segment ℝ a c :=
+  have e1 : Q.edge (Fin.last P.n).castSucc = segment 𝕜 a c :=
     subdivideLast_edge_castSucc_last P c
-  have e2 : Q.edge (Fin.last (P.n + 1)) = segment ℝ c b := subdivideLast_edge_last P c
+  have e2 : Q.edge (Fin.last (P.n + 1)) = segment 𝕜 c b := subdivideLast_edge_last P c
   have nO := fun (i : Fin (P.n + 1)) (hi : i ≠ Fin.last P.n) =>
     subdivideLast_next_castSucc P c hi
   have n1 : Q.next (Fin.last P.n).castSucc = Fin.last (P.n + 1) :=
@@ -362,7 +368,7 @@ theorem isSimple_subdivideLast (h : P.IsSimple)
   have hcs0 : (0 : Fin (P.n + 2)) = (0 : Fin (P.n + 1)).castSucc := rfl
   -- disjointness of `[a,c]` from an old edge not ending at `a`
   have disj1 : ∀ i, i ≠ Fin.last P.n → P.next i ≠ Fin.last P.n →
-      Disjoint (segment ℝ a c) (P.edge i) := fun i hi hn => by
+      Disjoint (segment 𝕜 a c) (P.edge i) := fun i hi hn => by
     rw [Set.disjoint_left]
     intro x hx hxi
     rcases h.mem_closing hi hxi (hT x (hac_T hx) (P.edge_subset_carrier i hxi)) with
@@ -371,7 +377,7 @@ theorem isSimple_subdivideLast (h : P.IsSimple)
     · exact hb_ac hx
   -- disjointness of `[c,b]` from an old edge other than edge `0`
   have disj2 : ∀ i, i ≠ Fin.last P.n → i ≠ 0 →
-      Disjoint (segment ℝ c b) (P.edge i) := fun i hi h0 => by
+      Disjoint (segment 𝕜 c b) (P.edge i) := fun i hi h0 => by
     rw [Set.disjoint_left]
     intro x hx hxi
     rcases h.mem_closing hi hxi (hT x (hcb_T hx) (P.edge_subset_carrier i hxi)) with
@@ -381,8 +387,8 @@ theorem isSimple_subdivideLast (h : P.IsSimple)
   have cne : ∀ i, c ≠ P.v i := fun i hci => by
     by_cases hi : i = Fin.last P.n
     · subst hi; exact hca hci
-    · have hvT : P.v i ∈ T := hci ▸ subset_convexHull ℝ _ (by simp)
-      rcases h.mem_closing hi (left_mem_segment ℝ _ _)
+    · have hvT : P.v i ∈ T := hci ▸ subset_convexHull 𝕜 _ (by simp)
+      rcases h.mem_closing hi (left_mem_segment 𝕜 _ _)
           (hT _ hvT (P.vertex_mem_carrier i)) with ⟨-, hv⟩ | ⟨-, hv⟩
       · exact hi (h.1 hv)
       · exact hcb (hci.trans hv)
@@ -419,14 +425,14 @@ theorem isSimple_subdivideLast (h : P.IsSimple)
         have hx : x ∈ P.edge (Fin.last P.n) ∩ P.edge 0 := ⟨hl, hx2⟩
         rwa [this] at hx
       · rintro x rfl
-        exact ⟨right_mem_segment ℝ _ _, left_mem_segment ℝ _ _⟩
+        exact ⟨right_mem_segment 𝕜 _ _, left_mem_segment 𝕜 _ _⟩
     | cast i =>
       induction i using Fin.lastCases with
       | last =>
         rw [n1, e1, e2, vL]
         apply Subset.antisymm hseg
         rintro x rfl
-        exact ⟨right_mem_segment ℝ _ _, left_mem_segment ℝ _ _⟩
+        exact ⟨right_mem_segment 𝕜 _ _, left_mem_segment 𝕜 _ _⟩
       | cast k =>
         have hk : k.castSucc ≠ Fin.last P.n := Fin.castSucc_ne_last k
         rw [nO _ hk, eO _ hk, vO]
@@ -440,8 +446,8 @@ theorem isSimple_subdivideLast (h : P.IsSimple)
             rw [h.adj, hn] at hx
             exact hx
           · rintro x rfl
-            refine ⟨?_, left_mem_segment ℝ _ _⟩
-            have := right_mem_segment ℝ (P.v k.castSucc) (P.v (P.next k.castSucc))
+            refine ⟨?_, left_mem_segment 𝕜 _ _⟩
+            have := right_mem_segment 𝕜 (P.v k.castSucc) (P.v (P.next k.castSucc))
             rw [hn] at this
             unfold edge; rw [hn]; exact this
         · rw [eO _ hn]
@@ -502,11 +508,12 @@ end Polygon
 /-- **A polygonal link**: finitely many simple polygons with pairwise disjoint point sets. The
 component order and each component's starting vertex are presentation data; `Move.relabel`
 identifies presentations that differ only in them. -/
-structure PolygonalLink (E : Type*) [AddCommGroup E] [Module ℝ E] where
+structure PolygonalLink (𝕜 : Type*) [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+    (E : Type*) [AddCommGroup E] [Module 𝕜 E] where
   /-- Number of components. -/
   k : ℕ
   /-- The components. -/
-  comp : Fin k → Polygon E
+  comp : Fin k → Polygon 𝕜 E
   /-- Each component is simple. -/
   simple : ∀ i, (comp i).IsSimple
   /-- Distinct components are disjoint. -/
@@ -515,7 +522,7 @@ structure PolygonalLink (E : Type*) [AddCommGroup E] [Module ℝ E] where
 namespace PolygonalLink
 
 /-- The point set of the link. -/
-def carrier (L : PolygonalLink E) : Set E := ⋃ i, (L.comp i).carrier
+def carrier (L : PolygonalLink 𝕜 E) : Set E := ⋃ i, (L.comp i).carrier
 
 end PolygonalLink
 
@@ -524,26 +531,26 @@ end PolygonalLink
 * `relabel`: permute the components and re-index each cyclically.
 * `delta`: Reidemeister's Δ-move on the closing edge `[a, b]` of component `m`: replace it by
   `[a, c] ∪ [c, b]` when the triangle `convexHull {a, b, c}` meets the link only in `[a, b]`. -/
-inductive Move : PolygonalLink E → PolygonalLink E → Prop
-  | relabel (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin L'.k) (r : Fin L.k → ℕ)
+inductive Move : PolygonalLink 𝕜 E → PolygonalLink 𝕜 E → Prop
+  | relabel (L L' : PolygonalLink 𝕜 E) (e : Fin L.k ≃ Fin L'.k) (r : Fin L.k → ℕ)
       (h : ∀ i, L'.comp (e i) = (L.comp i).rotateBy (r i)) : Move L L'
-  | delta (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin L'.k) (m : Fin L.k) (c : E)
+  | delta (L L' : PolygonalLink 𝕜 E) (e : Fin L.k ≃ Fin L'.k) (m : Fin L.k) (c : E)
       (hother : ∀ i, i ≠ m → L'.comp (e i) = L.comp i)
       (hm : L'.comp (e m) = (L.comp m).subdivideLast c)
-      (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
-        segment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) : Move L L'
+      (htri : convexHull 𝕜 {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
+        segment 𝕜 ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) : Move L L'
 
 /-- **Δ-equivalence** of polygonal links: the equivalence relation generated by `Move`. -/
-def DeltaEquiv : PolygonalLink E → PolygonalLink E → Prop := Relation.EqvGen Move
+def DeltaEquiv : PolygonalLink 𝕜 E → PolygonalLink 𝕜 E → Prop := Relation.EqvGen Move
 
-theorem deltaEquiv_equivalence : Equivalence (DeltaEquiv (E := E)) :=
+theorem deltaEquiv_equivalence : Equivalence (DeltaEquiv (𝕜 := 𝕜) (E := E)) :=
   Relation.EqvGen.is_equivalence _
 
 /-- The Δ-equivalence setoid, so that link types are `Quotient deltaSetoid`. -/
-def deltaSetoid : Setoid (PolygonalLink E) := ⟨DeltaEquiv, deltaEquiv_equivalence⟩
+def deltaSetoid : Setoid (PolygonalLink 𝕜 E) := ⟨DeltaEquiv, deltaEquiv_equivalence⟩
 
 /-- **A relabelling does not change the link's point set.** -/
-theorem PolygonalLink.carrier_of_relabel (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin L'.k)
+theorem PolygonalLink.carrier_of_relabel (L L' : PolygonalLink 𝕜 E) (e : Fin L.k ≃ Fin L'.k)
     (r : Fin L.k → ℕ) (h : ∀ i, L'.comp (e i) = (L.comp i).rotateBy (r i)) :
     L'.carrier = L.carrier := by
   ext x
@@ -558,7 +565,7 @@ theorem PolygonalLink.carrier_of_relabel (L L' : PolygonalLink E) (e : Fin L.k �
 
 namespace PolygonalLink
 
-variable (L : PolygonalLink E)
+variable (L : PolygonalLink 𝕜 E)
 
 lemma comp_carrier_subset (i : Fin L.k) : (L.comp i).carrier ⊆ L.carrier :=
   subset_iUnion (fun i => (L.comp i).carrier) i
@@ -568,10 +575,10 @@ lemma comp_carrier_subset (i : Fin L.k) : (L.comp i).carrier ⊆ L.carrier :=
 only in the closing edge `[a, b]`, inserting `c` gives a polygonal link again. -/
 def deltaMove (m : Fin L.k) (c : E)
     (hca : c ≠ (L.comp m).v (Fin.last _)) (hcb : c ≠ (L.comp m).v 0)
-    (hseg : segment ℝ ((L.comp m).v (Fin.last _)) c ∩ segment ℝ c ((L.comp m).v 0) ⊆ {c})
-    (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
-      segment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) :
-    PolygonalLink E where
+    (hseg : segment 𝕜 ((L.comp m).v (Fin.last _)) c ∩ segment 𝕜 c ((L.comp m).v 0) ⊆ {c})
+    (htri : convexHull 𝕜 {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
+      segment 𝕜 ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) :
+    PolygonalLink 𝕜 E where
   k := L.k
   comp := Function.update L.comp m ((L.comp m).subdivideLast c)
   simple := by
@@ -591,15 +598,15 @@ def deltaMove (m : Fin L.k) (c : E)
         x ∉ (L.comp j).carrier := by
       intro x hx j hj hxj
       rw [Polygon.carrier_subdivideLast] at hx
-      have hT : segment ℝ ((L.comp m).v (Fin.last _)) c ∪ segment ℝ c ((L.comp m).v 0) ⊆
-          convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} :=
+      have hT : segment 𝕜 ((L.comp m).v (Fin.last _)) c ∪ segment 𝕜 c ((L.comp m).v 0) ⊆
+          convexHull 𝕜 {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} :=
         union_subset (segment_subset_convexHull (by simp) (by simp))
           (segment_subset_convexHull (by simp) (by simp))
       have hm : x ∈ (L.comp m).carrier := by
         rcases hx with (⟨-, ⟨k, rfl⟩, hk⟩ | hx) | hx
         · exact (L.comp m).edge_subset_carrier _ hk
         all_goals
-          have hab : x ∈ segment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0) := by
+          have hab : x ∈ segment 𝕜 ((L.comp m).v (Fin.last _)) ((L.comp m).v 0) := by
             rw [← htri]
             exact ⟨hT (by first | exact Or.inl hx | exact Or.inr hx),
               L.comp_carrier_subset j hxj⟩
@@ -622,9 +629,9 @@ def deltaMove (m : Fin L.k) (c : E)
 /-- **Every admissible Δ-move is a `Move`.** -/
 theorem move_deltaMove (m : Fin L.k) (c : E)
     (hca : c ≠ (L.comp m).v (Fin.last _)) (hcb : c ≠ (L.comp m).v 0)
-    (hseg : segment ℝ ((L.comp m).v (Fin.last _)) c ∩ segment ℝ c ((L.comp m).v 0) ⊆ {c})
-    (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
-      segment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) :
+    (hseg : segment 𝕜 ((L.comp m).v (Fin.last _)) c ∩ segment 𝕜 c ((L.comp m).v 0) ⊆ {c})
+    (htri : convexHull 𝕜 {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
+      segment 𝕜 ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) :
     Move L (L.deltaMove m c hca hcb hseg htri) :=
   Move.delta L _ (Equiv.refl _) m c
     (fun _ hi => Function.update_of_ne hi _ _) (Function.update_self _ _ _) htri
@@ -632,13 +639,13 @@ theorem move_deltaMove (m : Fin L.k) (c : E)
 end PolygonalLink
 
 /-- **The number of components is preserved by a move.** -/
-theorem Move.card_eq {L L' : PolygonalLink E} (h : Move L L') : L.k = L'.k := by
+theorem Move.card_eq {L L' : PolygonalLink 𝕜 E} (h : Move L L') : L.k = L'.k := by
   cases h with
   | relabel e _ _ => simpa using Fintype.card_congr e
   | delta e _ _ _ _ _ => simpa using Fintype.card_congr e
 
 /-- **The number of components is a Δ-invariant.** -/
-theorem DeltaEquiv.card_eq {L L' : PolygonalLink E} (h : DeltaEquiv L L') : L.k = L'.k := by
+theorem DeltaEquiv.card_eq {L L' : PolygonalLink 𝕜 E} (h : DeltaEquiv L L') : L.k = L'.k := by
   induction h with
   | rel _ _ h => exact h.card_eq
   | refl => rfl
@@ -663,7 +670,7 @@ lemma mem_segment_coord {p q x : R3} (hx : x ∈ segment ℝ p q) :
   simp [smul_eq_mul]
 
 /-- The triangle with vertices `(0,0,h)`, `(1,0,h)`, `(0,1,h)`. -/
-def stdTriangle (h : ℝ) : Polygon R3 where
+def stdTriangle (h : ℝ) : Polygon ℝ R3 where
   n := 2
   two_le := le_rfl
   v := ![![0, 0, h], ![1, 0, h], ![0, 1, h]]
@@ -705,14 +712,14 @@ theorem stdTriangle_isSimple (h : ℝ) : (stdTriangle h).IsSimple := by
          | exact ⟨right_mem_segment ℝ _ _, left_mem_segment ℝ _ _⟩)
 
 /-- **The unknot**, as the one-component link `stdTriangle 0`. -/
-def unknot : PolygonalLink R3 where
+def unknot : PolygonalLink ℝ R3 where
   k := 1
   comp := fun _ => stdTriangle 0
   simple := fun _ => stdTriangle_isSimple 0
   disjoint := fun i j hij => absurd (Subsingleton.elim i j) hij
 
 /-- **The two-component unlink**: the triangles at heights `0` and `1`. -/
-def unlink₂ : PolygonalLink R3 where
+def unlink₂ : PolygonalLink ℝ R3 where
   k := 2
   comp := fun i => stdTriangle (i : ℝ)
   simple := fun i => stdTriangle_isSimple _
@@ -736,7 +743,7 @@ def apex : R3 := ![0, 1 / 2, 1]
 
 /-- The result of the example Δ-move: the triangle with vertex `apex` inserted on its closing
 edge, a skew quadrilateral. -/
-def skewSquare : Polygon R3 := (stdTriangle 0).subdivideLast apex
+def skewSquare : Polygon ℝ R3 := (stdTriangle 0).subdivideLast apex
 
 lemma skewSquare_v : skewSquare.v = ![![0, 0, 0], ![1, 0, 0], ![0, 1, 0], ![0, 1 / 2, 1]] := by
   funext i; fin_cases i <;> rfl
@@ -792,7 +799,7 @@ theorem skewSquare_isSimple : skewSquare.IsSimple := by
            | exact ⟨right_mem_segment ℝ _ _, left_mem_segment ℝ _ _⟩)
 
 /-- The unknot presented as the skew quadrilateral. -/
-def unknotSkew : PolygonalLink R3 where
+def unknotSkew : PolygonalLink ℝ R3 where
   k := 1
   comp := fun _ => skewSquare
   simple := fun _ => skewSquare_isSimple

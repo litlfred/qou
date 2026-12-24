@@ -1,0 +1,48 @@
+und die Gruppentheorie. 5
+
+in sich übergehen, gebietet sich von vornherein der Anschluss an jene wich-
+tige und umfassende Theorie, welche zumal durch Galois’ bahnbrechende
+Arbeiten geschaffen worden ist*) und die man als Gruppentheorie be-
+zeichnet**), Ursprünglich aus der Gleichungstheorie erwachsen und
+dementsprechend auf die Vertauschungen irgend welcher Elemente be-
+züglich, umfasst diese Theorie, wie man seit lange erkannt hat, über-
+haupt jede "Frage, bei der es sich um eine geschlossene Mannigfaltig-
+keit irgend welcher Operationen handelt. Man sagt von beliebigen
+Operationen, dass sie eine Gruppe bilden, wenn je zwei der Operationen
+zusammengesetzt immer wieder eine Operation unter der bereits ge-
+gebenen erzeugen. In diesem Sinne haben wir sofort den Satz:
+
+Die Drehungen, welche einen regulären Körper mit sich selbst zur
+Deckung bringen, bilden in ihrer Gesammtheit eine Gruppe.
+
+Denn es ist klar, dass irgend zwei Drehungen dieser Art, hinter
+einander angewandt, immer wieder eine Drehung derselben Beschaffen-
+heit erzeugen. — Anders ist es mit den Spiegelungen, vermöge deren
+ein regulärer Körper in sich verwandelt wird. Diese bilden für sich
+genommen keine Gruppe. Denn zwei Spiegelungen ergeben, hinter ein-
+ander angewandt, keine Spiegelung, sondern eine Drehung. Wohl aber
+wird wieder eine Gruppe gebildet, wenn wir diese Spiegelungen mit
+den eben genannten Drehungen und gewissen anderen, aus ihnen durch
+Zusammensetzung entstehenden Operationen zusammen nehmen. Wir
+werden übrigens ‚diese Gruppen in der Folge nur beiläufig betrachten
+und sie dann als erweiterte Gruppen bezeichnen.
+
+$ 2. Gruppentheoretische Vorbegriffe.
+
+Ehe wir uns den speciellen Gruppen zuwenden, die bei den regu-
+lären Körpern auftreten, wird es nützlich sein, gewisse allgemeine
+Begriffe zur Sprache zu bringen, die in der Gruppentheorie anderwärts
+ihre Ausbildung gefunden haben. Ich bitte den Leser, welcher mit
+diesen Theorien noch nicht vertraut ist, sich in Verbindung mit der
+kurzen Darlegung, die hier gegeben werden soll, (und die. bei späteren
+Gelegenheiten noch nach verschiedenen Richtungen vervollständigt wer-
+
+*) 1829; man vgl. Oeuvres de Galois in Liouville’s Journal, ser. 1, t. 11 (1846).
+
+' ==) Wenn sich die Erläuterungen des Textes fast ganz auf gruppentheoretische
+Betrachtungen beschränken, so werden den Geometer über diese hinaus die merk-
+würdigen Lagenverhältnisse interessiren, welche im einzelnen Falle auf Grund der
+gruppentheoretischen Beziehungen, und von ihnen beherrscht, erwachsen. Ich
+möchte hier auf die Untersuchungen aufmerksam machen, welche die Herren Keye
+und Stephanos in diesem Sinne der Theorie des#Würfels haben zu Theil werden
+lassen (Acta Mathematica, t. I (p. 93, 97), Mathem. Annalen XXII (p. 348), 1888).

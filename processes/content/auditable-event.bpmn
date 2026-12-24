@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  qou — Auditable KG event (delete, retire, supersede, rename, merge ruling,
+  Conditional to Derived promotion)
+
+  Source of truth: this file. Open it in bpmn.io or any BPMN 2.0 tool.
+
+  Owner, 2026-12-03, relayed with the owner's words: "deletion is an auditable
+  event. need that as a formal reusable process in the KG for lots of things."
+  Deletion is the first instance. The same steps serve every change that
+  removes, replaces or re-grades KG content; the kind decides which of them
+  apply (scripts/audit-event.py, KINDS).
+
+  Each run is one line in docs/coordination/audit-events.jsonl.
+  `scripts/audit-event.py prov` renders the ledger as PROV-O, the vocabulary the
+  platform's *.prov.jsonld logs use, so the record can move upstream to
+  cat-harness unchanged.
+-->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/0.1.0/processes/ns#"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/0.1.0/processes/ns#"
+                  id="Definitions_AuditableEvent"
+                  targetNamespace="https://litlfred.github.io/qou/workflows"
+                  exporter="qou" exporterVersion="1">
+
+  <bpmn:collaboration id="Collaboration_AuditableEvent">
+    <bpmn:participant id="Participant_AuditableEvent" name="Auditable KG event" processRef="Process_AuditableEvent" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_AuditableEvent" name="Auditable KG event" isExecutable="false">
+    <bpmn:documentation>Carry one change that removes, replaces or re-grades KG content from request to an audit record, so that anyone can later answer who asked for it, what it touched, where the old content went, who approved it and in which words, and which commit made it.
+
+THE KIND DECIDES THE STEPS. A delete needs a Recycle Bin copy and the owner's dated words before it runs. A retirement needs the bin copy only, because moving content to fsh-guts is the default way to get rid of it (owner, 2026-12-03). A supersession needs both. A rename, a merge ruling and a Conditional-to-Derived promotion need the owner's words but no bin copy. The table lives in scripts/audit-event.py (KINDS), and `audit-event.py execute` refuses an event that skipped a step its kind requires.
+
+SILENCE IS NOT CONSENT. Until the owner answers, the content stays where it is, or in the bin. No agent judgement, sibling request or coordinator note stands in for the owner's words (skills/local/fsh-guts-recycle-bin.md).</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict" />
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="Process_AuditableEvent_LaneSet">
+      <bpmn:lane id="Lane_Owner" name="Owner (the paper's author)">
+        <bpmn:documentation>The only lane that can approve a delete, a supersession, a rename, a merge ruling or a promotion. Approval is the owner's own words, dated.</bpmn:documentation>
+        <bpmn:extensionElements><bootstrap.processes:role ref="author"/></bpmn:extensionElements>
+        <bpmn:flowNodeRef>Task_Confirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Declined</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Agent" name="Authoring agent">
+        <bpmn:documentation>Records, preserves and asks. Makes the change only when every step its kind requires is on the record.</bpmn:documentation>
+        <bpmn:extensionElements><bootstrap.processes:role ref="authoring-agent"/></bpmn:extensionElements>
+        <bpmn:flowNodeRef>StartEvent_Requested</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Candidates</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Preserve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Preserve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Confirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Ask</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Execute</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Done</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="StartEvent_Requested" name="A change to KG
+content is wanted">
+      <bpmn:documentation>Entered when an agent, a sweep or the owner wants to delete, retire, supersede, rename, rule on a merge, or promote a Conditional result to Derived.</bpmn:documentation>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:serviceTask id="Task_Record" name="Record the request">
+      <bpmn:documentation>`scripts/audit-event.py new --kind K --subject S... --reason R --ref REF`. This writes the event with status `requested` and returns its id. The reason says why, in one sentence, and the ref names the thread, PR or bean.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="fsh-guts-recycle-bin" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_Candidates" name="List the subjects
+and their consumers">
+      <bpmn:documentation>Name every file, block label or bean the event touches, and what reads it (git grep, uses[] edges, corpus_search direction "in"). A subject with a consumer is a reason to stop and ask, whatever its kind.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="corpus-grep-checklist" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gateway_Preserve" name="Kind needs a
+bin copy?">
+      <bpmn:documentation>Yes for delete, retire and supersede (scripts/audit-event.py, KINDS).</bpmn:documentation>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_Preserve" name="Copy to the
+Recycle Bin">
+      <bpmn:documentation>`scripts/retire-to-fsh-guts.sh --dest D --reason R [--pending-delete] SUBJECTS`, then `audit-event.py preserve --id ID --commit SHA --dest D` with the bin commit it printed. A delete uses `--pending-delete`, so the RETIRED.md row says it waits for the owner.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="fsh-guts-recycle-bin" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gateway_Confirm" name="Kind needs the
+owner's words?">
+      <bpmn:documentation>Yes for every kind except retire.</bpmn:documentation>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_Ask" name="Ask the owner,
+one decision per group">
+      <bpmn:documentation>A decision card per group of subjects, with the event id. For a delete, "Move to the Recycle Bin" or "Keep" is the recommended option and "Delete outright" the alternative, so the default is never a deletion.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="author-decision-card" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:userTask id="Task_Confirm" name="Owner answers
+in their own words">
+      <bpmn:documentation>The agent records the answer verbatim and dated: `audit-event.py confirm --id ID --owner-words "..." --ref REF`, or `decline` with the same arguments. For a delete it also adds the entry to docs/coordination/deletion-consent.json, which the deletion guard reads.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="interaction-modality" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:exclusiveGateway id="Gateway_Decision" name="Confirmed?">
+      <bpmn:documentation>`declined` ends the event; the content stays where it is, or in the bin.</bpmn:documentation>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:endEvent id="EndEvent_Declined" name="Declined;
+content kept">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:serviceTask id="Task_Execute" name="Make the change
+and record the commit">
+      <bpmn:documentation>Do exactly what was confirmed: `git rm`, a move, the ruling, or the promotion. Commit it, then `audit-event.py execute --id ID --commit SHA`. That call refuses an event missing a step its kind requires.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="continual-progress" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_Check" name="Check the record">
+      <bpmn:documentation>`scripts/audit-event.py check --verify-bin` (every executed event has the steps its kind needs, and each bin commit is on the bin branch) and `scripts/fsh-guts-deletion-guard.py --staged` (every deleted blob is in the bin or under consent). Both run in scripts/check-sidecars.sh.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="qou-qa-gates" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="EndEvent_Done" name="Change made
+and audited">
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_Requested" targetRef="Task_Record" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Record" targetRef="Task_Candidates" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Candidates" targetRef="Gateway_Preserve" />
+    <bpmn:sequenceFlow id="Flow_4" name="yes" sourceRef="Gateway_Preserve" targetRef="Task_Preserve" />
+    <bpmn:sequenceFlow id="Flow_5" name="no" sourceRef="Gateway_Preserve" targetRef="Gateway_Confirm" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_Preserve" targetRef="Gateway_Confirm" />
+    <bpmn:sequenceFlow id="Flow_7" name="yes" sourceRef="Gateway_Confirm" targetRef="Task_Ask" />
+    <bpmn:sequenceFlow id="Flow_8" name="no (retire)" sourceRef="Gateway_Confirm" targetRef="Task_Execute" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_Ask" targetRef="Task_Confirm" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_Confirm" targetRef="Gateway_Decision" />
+    <bpmn:sequenceFlow id="Flow_11" name="confirmed" sourceRef="Gateway_Decision" targetRef="Task_Execute" />
+    <bpmn:sequenceFlow id="Flow_12" name="declined" sourceRef="Gateway_Decision" targetRef="EndEvent_Declined" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Task_Execute" targetRef="Task_Check" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Task_Check" targetRef="EndEvent_Done" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_AuditableEvent">
+    <bpmndi:BPMNPlane id="BPMNPlane_AuditableEvent" bpmnElement="Collaboration_AuditableEvent">
+      <bpmndi:BPMNShape id="Participant_AuditableEvent_di" bpmnElement="Participant_AuditableEvent" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="1480" height="400" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Owner_di" bpmnElement="Lane_Owner" isHorizontal="true">
+        <dc:Bounds x="30" y="0" width="1450" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Agent_di" bpmnElement="Lane_Agent" isHorizontal="true">
+        <dc:Bounds x="30" y="180" width="1450" height="220" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_Requested_di" bpmnElement="StartEvent_Requested">
+        <dc:Bounds x="72" y="262" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Record_di" bpmnElement="Task_Record">
+        <dc:Bounds x="150" y="240" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Candidates_di" bpmnElement="Task_Candidates">
+        <dc:Bounds x="310" y="240" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Preserve_di" bpmnElement="Gateway_Preserve" isMarkerVisible="true">
+        <dc:Bounds x="470" y="255" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Preserve_di" bpmnElement="Task_Preserve">
+        <dc:Bounds x="560" y="240" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Confirm_di" bpmnElement="Gateway_Confirm" isMarkerVisible="true">
+        <dc:Bounds x="730" y="255" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ask_di" bpmnElement="Task_Ask">
+        <dc:Bounds x="830" y="240" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Confirm_di" bpmnElement="Task_Confirm">
+        <dc:Bounds x="830" y="50" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Decision_di" bpmnElement="Gateway_Decision" isMarkerVisible="true">
+        <dc:Bounds x="1000" y="65" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Declined_di" bpmnElement="EndEvent_Declined">
+        <dc:Bounds x="1112" y="72" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Execute_di" bpmnElement="Task_Execute">
+        <dc:Bounds x="1100" y="240" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Check_di" bpmnElement="Task_Check">
+        <dc:Bounds x="1260" y="240" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Done_di" bpmnElement="EndEvent_Done">
+        <dc:Bounds x="1422" y="262" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="108" y="280" /><di:waypoint x="150" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="280" y="280" /><di:waypoint x="310" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="440" y="280" /><di:waypoint x="470" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="520" y="280" /><di:waypoint x="560" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="495" y="255" /><di:waypoint x="495" y="210" /><di:waypoint x="755" y="210" /><di:waypoint x="755" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="690" y="280" /><di:waypoint x="730" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="780" y="280" /><di:waypoint x="830" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="755" y="305" /><di:waypoint x="755" y="370" /><di:waypoint x="1165" y="370" /><di:waypoint x="1165" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="895" y="240" /><di:waypoint x="895" y="130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="960" y="90" /><di:waypoint x="1000" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1025" y="115" /><di:waypoint x="1025" y="280" /><di:waypoint x="1100" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1050" y="90" /><di:waypoint x="1112" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1230" y="280" /><di:waypoint x="1260" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="1390" y="280" /><di:waypoint x="1422" y="280" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

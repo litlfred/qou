@@ -29,14 +29,13 @@ namespace QOU.Torsion
 -- Substrate parameter and derived constants
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- The substrate parameter q, derived from the muon-electron mass ratio.
-    CODATA 2022: m_μ/m_e = 206.7682830 → q ≈ 1.10997. -/
--- Ref: CODATA 2022, [leitner2026] §1
-noncomputable def q_substrate : ℝ := 1.10997  -- :leanval[q_0]{precision=6}
+/- No decimal substrate parameter here (owner card 2026-12-11, "Restate symbolic, retire windows"): the former
+   `q_substrate := 1.10997` is archived in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`, and every definition below takes
+   the substrate parameter `q` as an argument. -/
 
 /-- Quantum Planck constant ℏ_q = 1 - 1/q. -/
 -- Ref: [leitner2026] §1/quantum-planck-constant
-noncomputable def hbarQ : ℝ := 1 - q_substrate⁻¹
+noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Torus knot generators
@@ -93,17 +92,17 @@ noncomputable def vol_three_twist : ℝ := 2.8281220883
     (`QOU.MassTheory.PairSkeinD.pairMassD_closed`). The convention-C
     denominator `q^½ + q^{-½}` is retired. -/
 -- Ref: [leitner2026] §11/pair-skein-mass-formula
-noncomputable def pairSkeinMass (mu_a mu_b : ℝ) : ℝ :=
-  (q_substrate ^ 3 * mu_a + q_substrate⁻¹ * mu_b) / (q_substrate ^ 2 + 1)
+noncomputable def pairSkeinMass (q mu_a mu_b : ℝ) : ℝ :=
+  (q ^ 3 * mu_a + q⁻¹ * mu_b) / (q ^ 2 + 1)
 
 /-- Pair Skein mass of two up strands. -/
-noncomputable def skein_uu (mu_up : ℝ) : ℝ := pairSkeinMass mu_up mu_up
+noncomputable def skein_uu (q mu_up : ℝ) : ℝ := pairSkeinMass q mu_up mu_up
 
 /-- Pair Skein mass of an up and a down strand. -/
-noncomputable def skein_ud (mu_up mu_down : ℝ) : ℝ := pairSkeinMass mu_up mu_down
+noncomputable def skein_ud (q mu_up mu_down : ℝ) : ℝ := pairSkeinMass q mu_up mu_down
 
 /-- Pair Skein mass of two down strands. -/
-noncomputable def skein_dd (mu_down : ℝ) : ℝ := pairSkeinMass mu_down mu_down
+noncomputable def skein_dd (q mu_down : ℝ) : ℝ := pairSkeinMass q mu_down mu_down
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Nucleon masses from pair Skein formula
@@ -111,13 +110,13 @@ noncomputable def skein_dd (mu_down : ℝ) : ℝ := pairSkeinMass mu_down mu_dow
 
 /-- Proton mass = S_uu + 2·S_ud, as a function of the dressed masses. -/
 -- Ref: [leitner2026] §11/terminal-resolution-proof
-noncomputable def mass_proton_qou (mu_up mu_down : ℝ) : ℝ :=
-  skein_uu mu_up + 2 * skein_ud mu_up mu_down
+noncomputable def mass_proton_qou (q mu_up mu_down : ℝ) : ℝ :=
+  skein_uu q mu_up + 2 * skein_ud q mu_up mu_down
 
 /-- Neutron mass = 2·S_ud + S_dd, as a function of the dressed masses. -/
 -- Ref: [leitner2026] §11/terminal-resolution-proof
-noncomputable def mass_neutron_qou (mu_up mu_down : ℝ) : ℝ :=
-  2 * skein_ud mu_up mu_down + skein_dd mu_down
+noncomputable def mass_neutron_qou (q mu_up mu_down : ℝ) : ℝ :=
+  2 * skein_ud q mu_up mu_down + skein_dd q mu_down
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Atomic mass computation from knot generation
@@ -126,9 +125,9 @@ noncomputable def mass_neutron_qou (mu_up mu_down : ℝ) : ℝ :=
 /-- Mass of an atom with Z protons, N neutrons, and Z electrons,
     minus nuclear binding energy B. -/
 -- Ref: [leitner2026] §11/mass-from-generators
-noncomputable def atomicMass (mu_up mu_down : ℝ) (Z N : ℕ) (binding : ℝ)
+noncomputable def atomicMass (q mu_up mu_down : ℝ) (Z N : ℕ) (binding : ℝ)
     (m_e : ℝ) : ℝ :=
-  Z * mass_proton_qou mu_up mu_down + N * mass_neutron_qou mu_up mu_down
+  Z * mass_proton_qou q mu_up mu_down + N * mass_neutron_qou q mu_up mu_down
     - binding + Z * m_e
 
 /-- Electron mass (MeV), CODATA 2022. -/

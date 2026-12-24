@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-brane-boundary-chirality-interface",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:brane-boundary-chirality-interface",
+  "kind": "remark",
+  "title": "The defining boundary as a chirality interface",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-brane-boundary"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-brane-boundary",
+  "tags": [
+    "brane-boundary",
+    "chirality",
+    "archimedean",
+    "physical-interpretation"
+  ],
+  "text": "brane-boundary-chirality-interface.md",
+  "provenance": "authored"
+}

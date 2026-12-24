@@ -1,0 +1,12 @@
+A= 1 n= 3 kept shapes=  2 dropped shapes=   1 classical dropped weight D=0.166667
+A= 2 n= 6 kept shapes=  4 dropped shapes=   7 classical dropped weight D=0.816667
+A= 3 n= 9 kept shapes=  5 dropped shapes=  25 classical dropped weight D=0.986602
+A= 4 n=12 kept shapes=  7 dropped shapes=  70 classical dropped weight D=0.999566
+A= 5 n=15 kept shapes=  8 dropped shapes= 168 classical dropped weight D=0.999993
+A= 6 n=18 kept shapes= 10 dropped shapes= 375 classical dropped weight D=1.000000
+A= 7 n=21 kept shapes= 11 dropped shapes= 781 classical dropped weight D=1.000000
+A= 8 n=24 kept shapes= 13 dropped shapes=1562 classical dropped weight D=1.000000
+P4 holds (n=3: 1/6); D(n) strictly increasing over A=1..8
+(3,) f= 1 kept
+(2, 1) f= 2 kept
+(1, 1, 1) f= 1 DROPPED

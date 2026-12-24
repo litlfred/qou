@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "barry-rodejohann-zhang2011",
+  "type": "article-journal",
+  "title": "Light sterile neutrinos: models and phenomenology",
+  "author": [
+    {
+      "family": "Barry",
+      "given": "James"
+    },
+    {
+      "family": "Rodejohann",
+      "given": "Werner"
+    },
+    {
+      "family": "Zhang",
+      "given": "He"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2011(07)",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1105.3911",
+  "note": "arXiv:1105.3911v2 (21 Jul 2011). UNVERIFIED: journal ref (JHEP 1107:091) from memory. ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. eV-scale sterile neutrinos in A4 flavor models. Not about a mass gap."
+}

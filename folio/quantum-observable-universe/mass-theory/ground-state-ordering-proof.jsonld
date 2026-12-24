@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ground-state-ordering",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ground-state-ordering",
+  "kind": "proof",
+  "title": "Proof that the interleaved ordering does not minimise the dilogarithm volume",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ground-state-ordering",
+    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "text": "ground-state-ordering-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,47 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-droplet-isobaric-and-davies-nix-slope-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:droplet-isobaric-and-davies-nix-slope-comparison",
+  "kind": "remark",
+  "title": "Empirical comparison of Davies--Nix Maxwell $1/r$ Coulomb, $\\kappa_{SS}(q_0) = \\tfrac{9}{4} q_0^{-1}$ droplet stiffening, derived $Q_\\alpha^{\\mathrm{der}}$ across $1{,}051$ emitters, and end-to-end Fr\\\"oman prolate WKB half-lives",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
+    "papers/quantum-observable-universe/blocks/conj-droplet-isobaric-and-davies-nix-slope",
+    "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
+    "papers/quantum-observable-universe/blocks/conj-prolate-fcc-quadrupole-wkb"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
+  "cites": [
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024",
+    "references/davies-nix1976",
+    "references/myers-swiatecki1969",
+    "references/danielewicz2003",
+    "references/bohr-wheeler1939",
+    "references/rasmussen-segall1956",
+    "references/froman1957",
+    "references/gamow1928"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "alpha-decay",
+    "ame2020",
+    "benchmark",
+    "coulomb-energy",
+    "droplet-model",
+    "prolate-deformation",
+    "wkb"
+  ],
+  "text": "droplet-isobaric-and-davies-nix-slope-comparison.md",
+  "provenance": "authored"
+}

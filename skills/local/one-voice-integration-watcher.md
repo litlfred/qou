@@ -20,6 +20,8 @@ description: >
   flake, sibling-PR comment protocol) from
   `local/integration-watcher`.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /one-voice-integration-watcher
@@ -294,6 +296,6 @@ bun run pipeline/qa-sweep.ts \
       was either auto-mechanically reduced OR escalated via
       §4e author-ask (never silently passed)
 - [ ] `paper-commentary-audit.ts` exits 0 on every changed chapter
-      (advisory `commentary-open-status` / `commentary-witness-ref` hits
+      (advisory `commentary-open-status` / `commentary-derivation-status` / `commentary-witness-ref` hits
       adjudicated, not ignored)
 - [ ] Slot I invariants check pass before any own-branch commit

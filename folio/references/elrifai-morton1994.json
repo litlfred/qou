@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "elrifai-morton1994",
+  "type": "article-journal",
+  "title": "Algorithms for positive braids",
+  "author": [
+    {
+      "family": "El-Rifai",
+      "given": "Elsayed A."
+    },
+    {
+      "family": "Morton",
+      "given": "Hugh R."
+    }
+  ],
+  "container-title": "The Quarterly Journal of Mathematics",
+  "volume": "45",
+  "issue": "4",
+  "page": "479-497",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.1093/qmath/45.4.479",
+  "URL": "https://doi.org/10.1093/qmath/45.4.479",
+  "note": "Verified 2026-12-10 by web search (doi.org unreachable from the sandbox); DOI, volume and pages match the Liverpool repository record. Garside left-greedy normal form."
+}

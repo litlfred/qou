@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bulgac-shaginyan1999",
+  "type": "article",
+  "title": "Proton single particle energy shifts due to Coulomb correlations",
+  "author": [
+    {
+      "family": "Bulgac",
+      "given": "Aurel"
+    },
+    {
+      "family": "Shaginyan",
+      "given": "Vasily R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/nucl-th/9901100",
+  "note": "ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. arXiv:nucl-th/9901100v2 (22 Jul 1999). UNVERIFIED: no journal ref recorded. Coulomb correlation corrections to proton single-particle levels; strong-Coulomb interplay at the nuclear surface shifts levels upward. Relevant to the Coulomb-shape and mirror-displacement threads."
+}

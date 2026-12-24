@@ -21,6 +21,9 @@ hypothesis), and the shift invariance of tr on a generator window. The direct ch
 Run from the repository root:
     python3 computations/probes/local_hamiltonian/exact_atom_trace.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -34,6 +37,10 @@ set_compute_dps()
 import mpmath as mp  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 import mass_at_3A_proper as M  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 q = Q_MP
 h = q - 1 / q
@@ -168,7 +175,7 @@ def slot_expectation(ps, g):
 
 
 def tower_li2q(V):
-    """The paper's tower (conj:mass-endomorphism-tower; the default term of
+    """The paper's tower (ident:mass-endomorphism-tower; the default term of
     mass_at_3A_proper.mass_from_tower_safe): |prod V| + sum T(|V_i|) + z^2 sum_{i<j} T(|V_i V_j|),
     with T(x) = -Li_2^q(-x) (tower_term_li2q). No clip enters."""
     n = len(V)
@@ -190,8 +197,8 @@ def tower(V, cap=0.98):
 
 
 # Reference binding energies per nucleon (AME2020, MeV), for ordering only; not an input.
-BA_REF = {"2H": 1.112, "3H": 2.827, "3He": 2.573, "4He": 7.074, "6Li": 5.332, "7Li": 5.606,
-          "8Be": 7.062, "9Be": 6.463, "10B": 6.475, "11B": 6.928, "12C": 7.680}
+BA_REF = {"2H": _NI.AME2020_BA_H2_MEV, "3H": _NI.AME2020_BA_H3_MEV, "3He": _NI.AME2020_BA_He3_MEV, "4He": _NI.AME2020_BA_He4_MEV, "6Li": _NI.AME2020_BA_Li6_MEV, "7Li": _NI.AME2020_BA_Li7_MEV,
+          "8Be": _NI.AME2020_BA_Be8_MEV, "9Be": _NI.AME2020_BA_Be9_MEV, "10B": _NI.AME2020_BA_B10_MEV, "11B": _NI.AME2020_BA_B11_MEV, "12C": 7.680}
 
 
 def spearman(a, b):
@@ -217,9 +224,7 @@ def direct_check(Z, N):
     return abs(tr - d_tr), abs(trp - d_trp), worst
 
 
-NUCLEI = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("6Li", 3, 3),
-          ("7Li", 3, 4), ("8Be", 4, 4), ("9Be", 4, 5), ("10B", 5, 5), ("11B", 5, 6),
-          ("12C", 6, 6)]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "8Be", "9Be", "10B", "11B", "12C")]
 
 
 def row(Z, N):

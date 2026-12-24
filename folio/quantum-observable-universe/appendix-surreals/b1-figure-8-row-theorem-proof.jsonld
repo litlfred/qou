@@ -12,15 +12,11 @@
   ],
   "label": "prf:b1-figure-8-row-theorem",
   "kind": "proof",
-  "title": "Proof of the depth correspondence is theorem-level at the figure-8 row (Bloch--Suslin + Murakami--Murakami)",
+  "title": "Proof of the trace evaluation at the figure-8 row",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-figure-8-row-theorem"
   ],
-  "cites": [
-    "references/murakami-murakami2001",
-    "references/andersen-hansen2006",
-    "references/murakami2008-acta-vietnam"
-  ],
+  "leanVerified": true,
   "text": "b1-figure-8-row-theorem-proof.md",
   "provenance": "authored"
 }

@@ -3,6 +3,7 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license.
 -/
 import Mathlib.RingTheory.DividedPowers.Basic
+import Mathlib.NumberTheory.Bernoulli
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Tactic.LinearCombination
@@ -265,5 +266,55 @@ theorem todd_mul_oneSubExpNeg {a : A} (ha : a ∈ I) (b : ℕ → A)
   split_ifs with h
   · subst h; rw [hI.dpow_one ha]; ring
   · ring
+
+/-- Over a `ℚ`-algebra the Todd recursion is solved by `B'ₙ` (`B'₁ = +1/2`):
+`(Σ B'ₙ γₙ(a) Xⁿ) · (1 − exp(−aX)) = aX`, i.e. `Σ B'ₙ tⁿ/n! = t/(1 − e^{−t})` at `t = aX`. -/
+theorem todd_bernoulli'_mul_oneSubExpNeg [Algebra ℚ A] {a : A} (ha : a ∈ I) :
+    dpSeries hI (fun n => algebraMap ℚ A (bernoulli' n)) a * oneSubExpNeg hI a = C a * X := by
+  have hB : dpSeries hI (fun n => algebraMap ℚ A (bernoulli' n)) a =
+      rescale a (bernoulli'PowerSeries A) := by
+    rw [dpSeries_eq_egf hI ha]
+    ext n
+    simp only [coeff_mk, coeff_rescale, bernoulli'PowerSeries, one_div]
+    rw [div_eq_mul_inv, map_mul]; ring
+  have hE : hI.exp (-a) = rescale a (evalNegHom (PowerSeries.exp A)) := by
+    rw [exp_eq_rescale_exp hI (I.neg_mem ha)]
+    rw [show -a = (-1) * a by ring, rescale_mul]
+    rfl
+  have key : bernoulli'PowerSeries A * (1 - evalNegHom (PowerSeries.exp A)) = X := by
+    have h1 := bernoulli'PowerSeries_mul_exp_sub_one A
+    have h2 := exp_mul_exp_neg_eq_one (A := A)
+    linear_combination (evalNegHom (PowerSeries.exp A)) * h1 + (X - bernoulli'PowerSeries A) * h2
+  rw [hB, oneSubExpNeg, hE, ← map_one (rescale a), ← map_sub, ← map_mul, key, rescale_X]
+
+/-- **`thm:divided-power-generating-functions`, items (1)–(4) over a commutative ring.**
+For `a ∈ I`: (1) divided-power series multiply by binomial convolution and differentiate by
+shift; (2) the moment–cumulant recursion gives `M' = K' M`; (3) the involution series solves
+`F' = (a + a²X) F`; (4) the integer Todd recursion gives `Todd · (1 − exp(−aX)) = aX`.
+No factorial is inverted. -/
+theorem divided_power_generating_functions {a : A} (ha : a ∈ I) :
+    (∀ b c : ℕ → A, dpSeries hI b a * dpSeries hI c a = dpSeries hI (binConv b c) a) ∧
+    (∀ b : ℕ → A, d⁄dX A (dpSeries hI b a) = C a * dpSeries hI (fun n => b (n + 1)) a) ∧
+    (∀ μ κ : ℕ → A, (∀ n, μ (n + 1) = binConv (fun i => κ (i + 1)) μ n) →
+      d⁄dX A (dpSeries hI μ a) = d⁄dX A (dpSeries hI κ a) * dpSeries hI μ a) ∧
+    (d⁄dX A (dpSeries hI (fun n => (involution n : A)) a) =
+      (C a + C (a ^ 2) * X) * dpSeries hI (fun n => (involution n : A)) a) ∧
+    (∀ b : ℕ → A, (∀ n, binConv b (fun j => if j = 0 then 0 else (-1) ^ (j + 1)) n =
+        if n = 1 then 1 else 0) →
+      dpSeries hI b a * oneSubExpNeg hI a = C a * X) :=
+  ⟨fun b c => dpSeries_mul hI ha b c, fun b => derivative_dpSeries hI ha b,
+    fun μ κ h => moment_cumulant_ode hI ha μ κ h, involution_ode hI ha,
+    fun b hb => todd_mul_oneSubExpNeg hI ha b hb⟩
+
+/-- **`thm:divided-power-generating-functions`, the `ℚ`-algebra reading.** Over a `ℚ`-algebra
+the divided-power series is the exponential generating function, `exp_γ(aX) = e^{aX}`, and
+`B'ₙ` solves the Todd recursion, giving `Σ B'ₙ tⁿ/n! = t/(1 − e^{−t})`. -/
+theorem divided_power_generating_functions_rat [Algebra ℚ A] {a : A} (ha : a ∈ I) :
+    (∀ b : ℕ → A, dpSeries hI b a =
+      PowerSeries.mk fun n => b n * a ^ n * algebraMap ℚ A (1 / n !)) ∧
+    hI.exp a = rescale a (PowerSeries.exp A) ∧
+    dpSeries hI (fun n => algebraMap ℚ A (bernoulli' n)) a * oneSubExpNeg hI a = C a * X :=
+  ⟨fun b => dpSeries_eq_egf hI ha b, exp_eq_rescale_exp hI ha,
+    todd_bernoulli'_mul_oneSubExpNeg hI ha⟩
 
 end DividedPowers

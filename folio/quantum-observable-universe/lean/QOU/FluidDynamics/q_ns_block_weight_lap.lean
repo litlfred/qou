@@ -166,21 +166,21 @@ end Ring
 
 section Diag
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- The diagonal entry of `L` on `B_s` at `ζ`-degree `m`:
 `D_m(s) = q⁻¹ [m+1]_{q⁻²} ((q + q⁻¹)[s]_{q⁻⁴} + q³ [m]_{q²})`. -/
 noncomputable def blockDiag (s m : ℕ) : K :=
-  (q : K)⁻¹ * jk ((q : K)⁻¹ * (q : K)⁻¹) (m + 1) *
-    (((q : K) + (q : K)⁻¹) * jk (((q : K)⁻¹ * (q : K)⁻¹) * ((q : K)⁻¹ * (q : K)⁻¹)) s +
+  ((q⁻¹ : Kˣ) : K) * jk (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) (m + 1) *
+    (((q : K) + ((q⁻¹ : Kˣ) : K)) * jk ((((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) * (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K))) s +
       (q : K) ^ 3 * jk ((q : K) * q) m)
 
 /-- `[k+1]_{q⁻²} q^{2k} = [k+1]_{q²}`. -/
 theorem jk_inv_mul_pow (k : ℕ) :
-    jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 1) * ((q : K) * q) ^ k = jk ((q : K) * q) (k + 1) := by
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
+    jk (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) (k + 1) * ((q : K) * q) ^ k = jk ((q : K) * q) (k + 1) := by
   rw [mul_comm]
-  exact jk_reverse (S := K) (y := (q : K) * q) (z := (q : K)⁻¹ * (q : K)⁻¹) (by field_simp) k
+  exact jk_reverse (S := K) (y := (q : K) * q) (z := ((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K))
+    (by linear_combination ((q : K) * ((q⁻¹ : Kˣ) : K) + 1) * q.mul_inv) k
 
 /-- `lap_block`, with the diagonal entry written as `blockDiag`. -/
 theorem lap_block_diag (r k : ℕ) : ∃ c : K,
@@ -193,15 +193,15 @@ theorem lap_block_diag (r k : ℕ) : ∃ c : K,
   rw [lap_block]
   congr 2
   have hk := jk_inv_mul_pow q k
-  rw [blockDiag, qi_eq_inv, show k + 1 + 1 = k + 2 from rfl]
-  linear_combination ((q : K)⁻¹ * jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 2) *
+  rw [blockDiag, show k + 1 + 1 = k + 2 from rfl]
+  linear_combination (((q⁻¹ : Kˣ) : K) * jk (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) (k + 2) *
     ((q : K) * q * q)) * hk
 
 end Diag
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 theorem jk_nonneg {x : K} (hx : 0 ≤ x) (n : ℕ) : 0 ≤ jk x n := by
   unfold jk; exact Finset.sum_nonneg fun i _ => pow_nonneg hx i
@@ -213,32 +213,33 @@ theorem jk_strictMono {x : K} (hx : 0 < x) : StrictMono (jk x) :=
 increases in `m`. -/
 theorem blockDiag_strictMono (q : Kˣ) (hq : 0 < (q : K)) (s : ℕ) :
     StrictMono (blockDiag q s) := by
-  have hi : 0 < (q : K)⁻¹ := inv_pos.2 hq
-  have hx : 0 < (q : K)⁻¹ * (q : K)⁻¹ := mul_pos hi hi
+  have hi : 0 < ((q⁻¹ : Kˣ) : K) :=
+    pos_of_mul_pos_right (by rw [q.mul_inv]; exact one_pos) hq.le
+  have hx : 0 < ((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K) := mul_pos hi hi
   have hy : 0 < (q : K) * q := mul_pos hq hq
-  have hc : 0 ≤ ((q : K) + (q : K)⁻¹) * jk (((q : K)⁻¹ * (q : K)⁻¹) * ((q : K)⁻¹ * (q : K)⁻¹)) s :=
+  have hc : 0 ≤ ((q : K) + ((q⁻¹ : Kˣ) : K)) * jk ((((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) * (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K))) s :=
     mul_nonneg (by positivity) (jk_nonneg (by positivity) s)
   intro m n hmn
   unfold blockDiag
-  have h1 : jk ((q : K)⁻¹ * (q : K)⁻¹) (m + 1) < jk ((q : K)⁻¹ * (q : K)⁻¹) (n + 1) :=
+  have h1 : jk (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) (m + 1) < jk (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) (n + 1) :=
     jk_strictMono hx (by omega)
-  have h1p : 0 < jk ((q : K)⁻¹ * (q : K)⁻¹) (m + 1) := by
+  have h1p : 0 < jk (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) (m + 1) := by
     rw [jk_succ']; have := jk_nonneg hx.le m; positivity
   have h2 : jk ((q : K) * q) m < jk ((q : K) * q) n := jk_strictMono hy hmn
   have h2p : 0 ≤ jk ((q : K) * q) m := jk_nonneg hy.le m
   have hq3 : 0 < (q : K) ^ 3 := pow_pos hq 3
-  have hA : 0 ≤ ((q : K) + (q : K)⁻¹) *
-      jk (((q : K)⁻¹ * (q : K)⁻¹) * ((q : K)⁻¹ * (q : K)⁻¹)) s + (q : K) ^ 3 * jk ((q : K) * q) m :=
+  have hA : 0 ≤ ((q : K) + ((q⁻¹ : Kˣ) : K)) *
+      jk ((((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) * (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K))) s + (q : K) ^ 3 * jk ((q : K) * q) m :=
     add_nonneg hc (mul_nonneg hq3.le h2p)
-  have hB : ((q : K) + (q : K)⁻¹) *
-      jk (((q : K)⁻¹ * (q : K)⁻¹) * ((q : K)⁻¹ * (q : K)⁻¹)) s + (q : K) ^ 3 * jk ((q : K) * q) m <
-      ((q : K) + (q : K)⁻¹) *
-      jk (((q : K)⁻¹ * (q : K)⁻¹) * ((q : K)⁻¹ * (q : K)⁻¹)) s + (q : K) ^ 3 * jk ((q : K) * q) n := by
+  have hB : ((q : K) + ((q⁻¹ : Kˣ) : K)) *
+      jk ((((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) * (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K))) s + (q : K) ^ 3 * jk ((q : K) * q) m <
+      ((q : K) + ((q⁻¹ : Kˣ) : K)) *
+      jk ((((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) * (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K))) s + (q : K) ^ 3 * jk ((q : K) * q) n := by
     have := mul_lt_mul_of_pos_left h2 hq3; linarith
   have := mul_lt_mul'' h1 hB h1p.le hA
-  calc (q : K)⁻¹ * jk ((q : K)⁻¹ * (q : K)⁻¹) (m + 1) * _ =
-      (q : K)⁻¹ * (jk ((q : K)⁻¹ * (q : K)⁻¹) (m + 1) * _) := by ring
-    _ < (q : K)⁻¹ * (jk ((q : K)⁻¹ * (q : K)⁻¹) (n + 1) * _) := mul_lt_mul_of_pos_left this hi
+  calc ((q⁻¹ : Kˣ) : K) * jk (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) (m + 1) * _ =
+      ((q⁻¹ : Kˣ) : K) * (jk (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) (m + 1) * _) := by ring
+    _ < ((q⁻¹ : Kˣ) : K) * (jk (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) (n + 1) * _) := mul_lt_mul_of_pos_left this hi
     _ = _ := by ring
 
 end Ordered

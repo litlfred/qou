@@ -55,6 +55,7 @@ the same check `qou-djk4` applied to `qDimTwistedLeftWith`.)
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open CategoryTheory MonoidalCategory BraidedCategory
 
@@ -62,7 +63,7 @@ variable {C : Type*} [Category C] [MonoidalCategory C]
 
 section Pivotal
 
-open QOU.MathlibExt.PivotalCategory
+open MathlibExt.PivotalCategory
 
 variable [RightRigidCategory C]
 

@@ -59,7 +59,7 @@ end QOU.BringsSurface
 
 /-! ## §3b-cond conditional-class hypothesis
 
-This proposition is conditional on the conjecture [`conj:borromean-quark`]
+This proposition is conditional on the Borromean quark model [`def:borromean-quark`]
 (see `folio/quantum-observable-universe/observations/borromean-quark.lean`
 for the canonical `class BorromeanQuark` declaration).  The local stub
 below mirrors that class name so the §3b-cond audit
@@ -67,7 +67,7 @@ below mirrors that class name so the §3b-cond audit
 conditional-on-class structure; downstream consumers should import the
 canonical class from the sibling stub file instead. -/
 
-/-- Local mirror of `conj:borromean-quark`'s axiomatised class.
+/-- Local mirror of `def:borromean-quark`'s axiomatised class.
     See `borromean-quark.lean` (canonical declaration, namespace
     `QOU.Archimedean`) for the full content.  The field carries the
     genuine conjectural content — the positive baryon (proton-anchor)

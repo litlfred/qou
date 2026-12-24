@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.DilogPartBBoundarySeed
+import QOU.Transcendental.MassTheory.DilogPartBBorelCantelli.BranchEndpointEq
 
 /-!
 # Dilog Part-B W-P1 — the a.e. route, deterministic bricks (Borel–Cantelli programme)
@@ -25,43 +25,19 @@ that reduce a.e. convergence to a pure *measure* estimate (the one genuine resea
 Archimedean throughout (`ℝ`): `Real.exp`, `Real.log`, `Nat.floor`, ordering `1 < q`.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md; bean qou-jplv, qou-zuuz
+
+The earlier steps of this file are a chain of modules under `DilogPartBBorelCantelli/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 branch_gap_lower_of_fract
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology
 
 variable {x q : ℝ}
-
-/-- The resonance parameter `s := log(1/x)/log q` (`> 0` for `x ∈ (0,1)`, `q > 1`).  The
-    branch index is `⌊s⌋`; the endpoint gap is governed by the fractional part `s − ⌊s⌋`. -/
-noncomputable def brS (x q : ℝ) : ℝ := Real.log (1 / x) / Real.log q
-
-theorem brS_nonneg (hx0 : 0 < x) (hx1 : x < 1) (hq1 : 1 < q) : 0 ≤ brS x q := by
-  have h1x : (1 : ℝ) < 1 / x := by rw [lt_div_iff₀ hx0]; linarith
-  exact le_of_lt (div_pos (Real.log_pos h1x) (Real.log_pos hq1))
-
-/-- **Branch-index endpoint identity** `x·q^{⌊s⌋} = exp((⌊s⌋ − s)·log q)`.  Since
-    `s·log q = log(1/x) = −log x`, we get `x·q^{⌊s⌋} = exp(−s·log q + ⌊s⌋·log q)`. -/
-theorem branch_endpoint_eq (hx0 : 0 < x) (hq1 : 1 < q) :
-    x * q ^ (Nat.floor (brS x q))
-      = Real.exp (((Nat.floor (brS x q) : ℝ) - brS x q) * Real.log q) := by
-  have hlogq : 0 < Real.log q := Real.log_pos hq1
-  have hlq : Real.log q ≠ 0 := ne_of_gt hlogq
-  have hqpos : (0 : ℝ) < q := by linarith
-  have hcancel : brS x q * Real.log q = Real.log (1 / x) := by
-    unfold brS; field_simp
-  have hlogx : Real.log x = - (brS x q * Real.log q) := by
-    rw [hcancel, one_div, Real.log_inv, neg_neg]
-  calc x * q ^ (Nat.floor (brS x q))
-      = Real.exp (Real.log x) * Real.exp (Real.log q) ^ (Nat.floor (brS x q)) := by
-        rw [Real.exp_log hx0, Real.exp_log hqpos]
-    _ = Real.exp (Real.log x) * Real.exp ((Nat.floor (brS x q) : ℝ) * Real.log q) := by
-        rw [← Real.exp_nat_mul]
-    _ = Real.exp (Real.log x + (Nat.floor (brS x q) : ℝ) * Real.log q) := by rw [← Real.exp_add]
-    _ = Real.exp (((Nat.floor (brS x q) : ℝ) - brS x q) * Real.log q) := by
-        rw [hlogx]; congr 1; ring
-
 /-- **No-resonance ⇒ gap lower bound.**  If the resonance `frac s = s − ⌊s⌋ ≥ θ` (`θ > 0`)
     and `q ∈ (1,2]`, then `1 − x·q^{⌊s⌋} ≥ (θ/4)(q−1)`.  Feeds `boundary_term_vanishes`
     (#4270) with `c = θ/4`, closing the boundary term `→ 0` on the no-resonance set.

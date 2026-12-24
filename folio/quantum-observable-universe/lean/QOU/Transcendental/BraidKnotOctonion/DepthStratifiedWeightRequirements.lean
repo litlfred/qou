@@ -42,7 +42,7 @@ Three structural facts, each of which retires or fails to retire a candidate:
 * `phi_eq_zero_of_weights_vanish` — **a weight family that vanishes on the
   depth-`k` stratum makes `Φ_k` identically zero**, whatever the characters.
   This is the invariant that retires `y_λ` for `k ≥ N`: at `N = 2` the
-  hook-content row cap (`Eightfold.RowCapObstruction`; `[N + c]_q = [0]_q = 0`
+  hook-content row cap (`RowCapObstruction`; `[N + c]_q = [0]_q = 0`
   at the cell of content `−N`) forces `y_λ = 0` for every `λ` with more than
   `N` rows, i.e. for every `λ` of depth `≥ N`. The depth-3 chirality channel
   the FR-pullback test probes is therefore *vacuous* under `y_λ`.
@@ -60,6 +60,9 @@ LaTeX label: `prop:phi-k-weight-family-requirements`
 - [leitner2026] docs/audits/2026-09-04-plancherel-convention-gap.md (the `c_n` cross-atom artifact)
 - [leitner2026] content/.../lean/QOU/BraidKnot/WLambdaNormalizationInvariance.lean (same-`n` invariance)
 - [leitner2026] content/.../lean/QOU/Eightfold/RowCapObstruction.lean (the `y_λ` row cap)
+
+Archimedean step: T3 `phi_eq_zero_of_weights_vanish`. The remaining 1 statement(s) of this file are one per module in the `DepthStratifiedWeightRequirements/` chain; import `QOU.Transcendental.BraidKnotOctonion.DepthStratifiedWeightRequirements.PhiDiffEqZeroOfWeightsVanish` for all of them.
+
 -/
 
 namespace QOU.BraidKnot.DepthWeightReq
@@ -137,7 +140,7 @@ identically — for *every* braid, so the stratum carries no information at all.
 This is the invariant behind the `y_λ` exclusion: at `SU(N)` the Markov/Ocneanu
 weight is `y_λ ∝ ∏_□ [N + c(□)]_q / [h(□)]_q`, and a `λ` with more than `N` rows
 has a cell of content `−N`, contributing `[0]_q = 0`
-(`Eightfold.RowCapObstruction`). Depth `k` means `k + 1` rows, so `y_λ = 0`
+(`RowCapObstruction`). Depth `k` means `k + 1` rows, so `y_λ = 0`
 throughout every stratum of depth `≥ N`. At the production `N = 2` that is
 every stratum from depth 2 up — including the depth-3 chirality channel. -/
 theorem phi_eq_zero_of_weights_vanish (s : Finset ι) (w m c : ι → ℝ)
@@ -146,13 +149,5 @@ theorem phi_eq_zero_of_weights_vanish (s : Finset ι) (w m c : ι → ℝ)
   unfold phi
   exact Finset.sum_eq_zero fun l hl => by rw [hw l hl]; ring
 
-/-- Corollary of the above at the observable level: a stratum on which the
-weights vanish contributes nothing to the binding, so no choice of
-distinguished knot at that depth can change anything. -/
-theorem phiDiff_eq_zero_of_weights_vanish (s : Finset ι) (w mf ma c : ι → ℝ)
-    (hw : ∀ l ∈ s, w l = 0) :
-    phi s w mf c - phi s w ma c = 0 := by
-  rw [phi_eq_zero_of_weights_vanish s w mf c hw,
-    phi_eq_zero_of_weights_vanish s w ma c hw, sub_self]
 
 end QOU.BraidKnot.DepthWeightReq

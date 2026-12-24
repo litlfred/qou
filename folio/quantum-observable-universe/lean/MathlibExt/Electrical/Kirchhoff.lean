@@ -7,8 +7,9 @@ import Mathlib.Tactic
 # Kirchhoff's laws on a finite network
 
 A *network* on a finite vertex type `V` is a symmetric, nonnegative conductance function
-`c : V → V → K`, where `K` is any ordered field (`ℚ`, `ℚ(h)` ordered with `h` infinitesimal, …).
-Nothing here is archimedean, and no limit is taken.
+`c : V → V → K`, where `K` is any ordered commutative ring (`ℤ`, `ℚ`, `ℚ(h)` ordered with `h`
+infinitesimal, …). Only the existence of potentials, and what rests on it (Thomson, Foster), needs
+an ordered field: over `ℤ`, one edge of conductance `2` has no potential with a unit source. Nothing here is archimedean, and no limit is taken.
 
 For a potential `φ : V → K` the current is `I x y = c x y · (φ x − φ y)` (Ohm's law, with the
 voltage law built in: the voltage `φ x − φ y` is a coboundary `dφ`). The divergence of a flow is
@@ -18,7 +19,7 @@ voltage law built in: the voltage `φ x − φ y` is a coboundary `dφ`). The di
 
 * `kcl`, `kvl_closed_walk`: the current law `div (c · dφ) = Δφ`, and the voltage law: the voltage
   drops of `dφ` sum to `0` around every closed walk. So a source `J` is fed exactly when `Δφ = J`.
-* `green`: Green's identity `Σ_x ψ x (Δφ) x = ½ Σ_{x,y} c x y (ψ x − ψ y)(φ x − φ y)`.
+* `two_mul_green`, `green`: Green's identity `Σ_x ψ x (Δφ) x = ½ Σ_{x,y} c x y (ψ x − ψ y)(φ x − φ y)`.
 * `liouville_of_connected`: on a connected network, `Δφ = 0` forces `φ` to be constant.
 * `exists_potential`: on such a network, `Δφ = J` is solvable exactly when `Σ_x J x = 0`
   (`sum_lap` is the necessity). Existence comes from rank–nullity: `ker Δ` is the line of
@@ -54,14 +55,14 @@ namespace MathlibExt.Electrical
 open Finset
 
 /-- A finite resistor network: symmetric nonnegative conductances on `V`. -/
-structure Network (V K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
+structure Network (V K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- The conductance between two vertices (`0` means no edge). -/
   c : V → V → K
   symm : ∀ x y, c x y = c y x
   nonneg : ∀ x y, 0 ≤ c x y
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The divergence of a flow: the net amount leaving each vertex. -/
 def divergence (θ : V → V → K) (x : V) : K := ∑ y, θ x y
@@ -78,6 +79,8 @@ theorem kvl_closed_walk (φ : V → K) (p : ℕ → V) (n : ℕ) (hp : p n = p 0
   rw [sum_range_sub' (fun i => φ (p i)), hp, sub_self]
 
 namespace Network
+
+section OrderedRing
 
 variable (N : Network V K)
 
@@ -112,9 +115,9 @@ def lapL : (V → K) →ₗ[K] (V → K) where
   map_add' := N.lap_add
   map_smul' := N.lap_smul
 
-/-- **Green's identity.** -/
-theorem green (ψ φ : V → K) :
-    ∑ x, ψ x * N.lap φ x = (1 / 2) * ∑ x, ∑ y, N.c x y * (ψ x - ψ y) * (φ x - φ y) := by
+/-- **Green's identity**, with both orientations of every edge counted: no `½`. -/
+theorem two_mul_green (ψ φ : V → K) :
+    2 * ∑ x, ψ x * N.lap φ x = ∑ x, ∑ y, N.c x y * (ψ x - ψ y) * (φ x - φ y) := by
   have h1 : ∑ x, ψ x * N.lap φ x = ∑ x, ∑ y, N.c x y * ψ x * (φ x - φ y) := by
     simp only [lap, mul_sum]; congr 1; funext x; congr 1; funext y; ring
   have h2 : ∑ x, ∑ y, N.c x y * ψ x * (φ x - φ y)
@@ -123,31 +126,32 @@ theorem green (ψ φ : V → K) :
   have h3 : ∑ x, ∑ y, N.c x y * (ψ x - ψ y) * (φ x - φ y)
       = ∑ x, ∑ y, N.c x y * ψ x * (φ x - φ y) + ∑ x, ∑ y, N.c x y * ψ y * (φ y - φ x) := by
     rw [← sum_add_distrib]; congr 1; funext x; rw [← sum_add_distrib]; congr 1; funext y; ring
-  rw [h1, h3, ← h2]; ring
+  rw [h1, h3, ← h2, two_mul]
 
-theorem green_self (φ : V → K) :
-    ∑ x, φ x * N.lap φ x = (1 / 2) * ∑ x, ∑ y, N.c x y * (φ x - φ y) ^ 2 := by
-  rw [N.green]; congr 1; congr 1; funext x; congr 1; funext y; ring
+theorem two_mul_green_self (φ : V → K) :
+    2 * ∑ x, φ x * N.lap φ x = ∑ x, ∑ y, N.c x y * (φ x - φ y) ^ 2 := by
+  rw [N.two_mul_green]; congr 1; funext x; congr 1; funext y; ring
 
 theorem green_self_nonneg (φ : V → K) : 0 ≤ ∑ x, φ x * N.lap φ x := by
-  rw [N.green_self]
-  exact mul_nonneg (by norm_num) (sum_nonneg fun x _ => sum_nonneg fun y _ =>
-    mul_nonneg (N.nonneg x y) (sq_nonneg _))
+  refine nonneg_of_mul_nonneg_right ?_ (two_pos : (0 : K) < 2)
+  rw [N.two_mul_green_self]
+  exact sum_nonneg fun x _ => sum_nonneg fun y _ => mul_nonneg (N.nonneg x y) (sq_nonneg _)
 
 /-- Green's identity is symmetric: `⟨ψ, Δφ⟩ = ⟨φ, Δψ⟩`. -/
 theorem green_symm (ψ φ : V → K) : ∑ x, ψ x * N.lap φ x = ∑ x, φ x * N.lap ψ x := by
-  rw [N.green, N.green]; congr 1; congr 1; funext x; congr 1; funext y; ring
+  refine mul_left_cancel₀ (two_ne_zero (α := K)) ?_
+  rw [N.two_mul_green, N.two_mul_green]; congr 1; funext x; congr 1; funext y; ring
 
 /-- The total source of any potential is zero. -/
 theorem sum_lap (φ : V → K) : ∑ x, N.lap φ x = 0 := by
-  have := N.green (fun _ => 1) φ
-  simpa using this
+  have h := N.green_symm (fun _ => 1) φ
+  simpa [N.lap_const 1] using h
 
 /-- If the energy of `φ` vanishes, `φ` is constant across every edge. -/
 theorem edge_const_of_energy_zero (φ : V → K) (h : ∑ x, φ x * N.lap φ x = 0) (x y : V)
     (hxy : 0 < N.c x y) : φ x = φ y := by
-  rw [N.green_self] at h
-  have hs : ∑ x, ∑ y, N.c x y * (φ x - φ y) ^ 2 = 0 := by linarith
+  have hs : ∑ x, ∑ y, N.c x y * (φ x - φ y) ^ 2 = 0 := by
+    rw [← N.two_mul_green_self, h, mul_zero]
   have hnn : ∀ x ∈ (univ : Finset V), 0 ≤ ∑ y, N.c x y * (φ x - φ y) ^ 2 :=
     fun x _ => sum_nonneg fun y _ => mul_nonneg (N.nonneg x y) (sq_nonneg _)
   have hx := (sum_eq_zero_iff_of_nonneg hnn).1 hs x (mem_univ x)
@@ -158,7 +162,7 @@ theorem edge_const_of_energy_zero (φ : V → K) (h : ∑ x, φ x * N.lap φ x =
     · exact absurd h (ne_of_gt hxy)
     · exact h
   have := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 this
-  linarith
+  exact sub_eq_zero.1 this
 
 /-- Zero energy forces zero Laplacian. -/
 theorem lap_eq_zero_of_energy_zero (φ : V → K) (h : ∑ x, φ x * N.lap φ x = 0) :
@@ -207,6 +211,102 @@ def sumL : (V → K) →ₗ[K] K where
   map_add' J J' := by simp [sum_add_distrib]
   map_smul' a J := by simp [mul_sum]
 
+/-! ## Effective resistance -/
+
+open Classical in
+/-- The effective resistance between `a` and `b`: `φ a − φ b` for a potential with
+`Δ φ = 1_a − 1_b` (and `0` if there is none, which does not happen on a connected network). -/
+noncomputable def effRes (a b : V) : K :=
+  if h : ∃ φ, N.lap φ = unitSrc a b then h.choose a - h.choose b else 0
+
+/-- The effective resistance does not depend on the potential chosen. -/
+theorem effRes_eq (hL : N.Liouville) {a b : V} {φ : V → K} (hφ : N.lap φ = unitSrc a b) :
+    N.effRes a b = φ a - φ b := by
+  have h : ∃ φ, N.lap φ = unitSrc a b := ⟨φ, hφ⟩
+  rw [effRes, dif_pos h]
+  have hd : N.lap (h.choose - φ) = 0 := by rw [N.lap_sub, h.choose_spec, hφ, sub_self]
+  have := hL _ hd a b
+  simp only [Pi.sub_apply] at this
+  linear_combination this
+
+theorem pairing_unitSrc (φ : V → K) (a b : V) : ∑ x, φ x * unitSrc a b x = φ a - φ b := by
+  simp [unitSrc, mul_sub, sum_sub_distrib]
+
+/-- The effective resistance is the energy of the unit potential. -/
+theorem effRes_eq_energy (hL : N.Liouville) {a b : V} {φ : V → K}
+    (hφ : N.lap φ = unitSrc a b) : N.effRes a b = ∑ x, φ x * N.lap φ x := by
+  rw [N.effRes_eq hL hφ, hφ, pairing_unitSrc]
+
+theorem effRes_nonneg (hL : N.Liouville) (a b : V) : 0 ≤ N.effRes a b := by
+  by_cases h : ∃ φ, N.lap φ = unitSrc a b
+  · obtain ⟨φ, hφ⟩ := h
+    rw [N.effRes_eq_energy hL hφ]; exact N.green_self_nonneg φ
+  · rw [effRes, dif_neg h]
+
+theorem effRes_self (hL : N.Liouville) (a : V) : N.effRes a a = 0 := by
+  have h : N.lap (fun _ => (0 : K)) = unitSrc a a := by
+    rw [N.lap_const]; funext x; simp [unitSrc]
+  rw [N.effRes_eq hL h, sub_self]
+
+theorem effRes_symm (hL : N.Liouville) (a b : V) :
+    N.effRes a b = N.effRes b a := by
+  have key : ∀ {a b : V} {φ : V → K}, N.lap φ = unitSrc a b → N.lap (-φ) = unitSrc b a := by
+    intro a b φ hφ
+    have := N.lap_smul (-1) φ
+    rw [neg_one_smul, neg_one_smul] at this
+    rw [this, hφ]; funext x; simp [unitSrc]
+  by_cases h : ∃ φ, N.lap φ = unitSrc a b
+  · obtain ⟨φ, hφ⟩ := h
+    rw [N.effRes_eq hL hφ, N.effRes_eq hL (key hφ)]; simp only [Pi.neg_apply]; ring
+  · have h' : ¬ ∃ φ, N.lap φ = unitSrc b a := fun ⟨φ, hφ⟩ => h ⟨-φ, key hφ⟩
+    rw [effRes, effRes, dif_neg h, dif_neg h']
+
+/-! ## Flows -/
+
+/-- A flow is antisymmetric. -/
+def Antisymm (θ : V → V → K) : Prop := ∀ x y, θ y x = - θ x y
+
+/-- A flow on the network uses only edges of positive conductance. -/
+def Supported (θ : V → V → K) : Prop := ∀ x y, N.c x y = 0 → θ x y = 0
+
+theorem current_supported (φ : V → K) : N.Supported (N.current φ) := by
+  intro x y h; simp [current, h]
+
+theorem current_antisymm' (φ : V → K) : Antisymm (N.current φ) := fun x y =>
+  N.current_antisymm φ x y
+
+/-- A divergence-free antisymmetric flow is orthogonal to every potential difference. -/
+theorem cross_term_zero (φ : V → K) {η : V → V → K} (ha : Antisymm η)
+    (hd : divergence η = 0) : ∑ x, ∑ y, (φ x - φ y) * η x y = 0 := by
+  have hdx : ∀ x, ∑ y, η x y = 0 := fun x => congrFun hd x
+  have e1 : ∑ x, ∑ y, φ x * η x y = 0 := by
+    simp [← mul_sum, hdx]
+  have e2 : ∑ x, ∑ y, φ y * η x y = 0 := by
+    rw [sum_comm]
+    have : ∀ y, ∑ x, φ y * η x y = - (φ y * ∑ x, η y x) := by
+      intro y; rw [mul_sum, ← sum_neg_distrib]; congr 1; funext x; rw [ha]; ring
+    simp [this, hdx]
+  simp only [sub_mul, sum_sub_distrib, e1, e2, sub_zero]
+
+end OrderedRing
+
+/-! ## Existence of potentials, over an ordered field -/
+
+section OrderedField
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable (N : Network V K)
+
+/-- **Green's identity.** -/
+theorem green (ψ φ : V → K) :
+    ∑ x, ψ x * N.lap φ x = (1 / 2) * ∑ x, ∑ y, N.c x y * (ψ x - ψ y) * (φ x - φ y) := by
+  rw [← N.two_mul_green]; ring
+
+theorem green_self (φ : V → K) :
+    ∑ x, φ x * N.lap φ x = (1 / 2) * ∑ x, ∑ y, N.c x y * (φ x - φ y) ^ 2 := by
+  rw [← N.two_mul_green_self]; ring
+
 /-- **Existence of potentials.** On a network with the Liouville property, `Δ φ = J` has a
 solution exactly when the total source vanishes. -/
 theorem exists_potential [Nonempty V] (hL : N.Liouville) (J : V → K) (hJ : ∑ x, J x = 0) :
@@ -235,39 +335,9 @@ theorem exists_potential [Nonempty V] (hL : N.Liouville) (J : V → K) (hJ : ∑
   obtain ⟨φ, hφ⟩ := this
   exact ⟨φ, hφ⟩
 
-/-! ## Effective resistance -/
-
-open Classical in
-/-- The effective resistance between `a` and `b`: `φ a − φ b` for a potential with
-`Δ φ = 1_a − 1_b` (and `0` if there is none, which does not happen on a connected network). -/
-noncomputable def effRes (a b : V) : K :=
-  if h : ∃ φ, N.lap φ = unitSrc a b then h.choose a - h.choose b else 0
-
-/-- The effective resistance does not depend on the potential chosen. -/
-theorem effRes_eq (hL : N.Liouville) {a b : V} {φ : V → K} (hφ : N.lap φ = unitSrc a b) :
-    N.effRes a b = φ a - φ b := by
-  have h : ∃ φ, N.lap φ = unitSrc a b := ⟨φ, hφ⟩
-  rw [effRes, dif_pos h]
-  have hd : N.lap (h.choose - φ) = 0 := by rw [N.lap_sub, h.choose_spec, hφ, sub_self]
-  have := hL _ hd a b
-  simp only [Pi.sub_apply] at this
-  linarith
-
-theorem pairing_unitSrc (φ : V → K) (a b : V) : ∑ x, φ x * unitSrc a b x = φ a - φ b := by
-  simp [unitSrc, mul_sub, sum_sub_distrib]
-
-/-- The effective resistance is the energy of the unit potential. -/
-theorem effRes_eq_energy (hL : N.Liouville) {a b : V} {φ : V → K}
-    (hφ : N.lap φ = unitSrc a b) : N.effRes a b = ∑ x, φ x * N.lap φ x := by
-  rw [N.effRes_eq hL hφ, hφ, pairing_unitSrc]
-
 theorem exists_unit_potential [Nonempty V] (hL : N.Liouville) (a b : V) :
     ∃ φ, N.lap φ = unitSrc a b :=
   N.exists_potential hL _ (sum_unitSrc a b)
-
-theorem effRes_nonneg [Nonempty V] (hL : N.Liouville) (a b : V) : 0 ≤ N.effRes a b := by
-  obtain ⟨φ, hφ⟩ := N.exists_unit_potential hL a b
-  rw [N.effRes_eq_energy hL hφ]; exact N.green_self_nonneg φ
 
 theorem effRes_pos [Nonempty V] (hL : N.Liouville) {a b : V} (hab : a ≠ b) :
     0 < N.effRes a b := by
@@ -278,26 +348,7 @@ theorem effRes_pos [Nonempty V] (hL : N.Liouville) {a b : V} (hab : a ≠ b) :
   rw [hφ] at this
   simp [unitSrc, hab] at this
 
-theorem effRes_self [Nonempty V] (hL : N.Liouville) (a : V) : N.effRes a a = 0 := by
-  obtain ⟨φ, hφ⟩ := N.exists_unit_potential hL a a
-  rw [N.effRes_eq hL hφ, sub_self]
-
-theorem effRes_symm [Nonempty V] (hL : N.Liouville) (a b : V) :
-    N.effRes a b = N.effRes b a := by
-  obtain ⟨φ, hφ⟩ := N.exists_unit_potential hL a b
-  have hφ' : N.lap (-φ) = unitSrc b a := by
-    have := N.lap_smul (-1) φ
-    rw [neg_one_smul, neg_one_smul] at this
-    rw [this, hφ]; funext x; simp [unitSrc]
-  rw [N.effRes_eq hL hφ, N.effRes_eq hL hφ']; simp; ring
-
 /-! ## Thomson's principle -/
-
-/-- A flow is antisymmetric. -/
-def Antisymm (θ : V → V → K) : Prop := ∀ x y, θ y x = - θ x y
-
-/-- A flow on the network uses only edges of positive conductance. -/
-def Supported (θ : V → V → K) : Prop := ∀ x y, N.c x y = 0 → θ x y = 0
 
 /-- The energy `½ Σ_{x,y} θ(x,y)² / c(x,y)` of a flow (Lean's `t / 0 = 0` handles non-edges). -/
 noncomputable def flowEnergy (θ : V → V → K) : K := (1 / 2) * ∑ x, ∑ y, θ x y ^ 2 / N.c x y
@@ -306,12 +357,6 @@ theorem flowEnergy_nonneg (θ : V → V → K) : 0 ≤ N.flowEnergy θ :=
   mul_nonneg (by norm_num) (sum_nonneg fun x _ => sum_nonneg fun y _ =>
     div_nonneg (sq_nonneg _) (N.nonneg x y))
 
-theorem current_supported (φ : V → K) : N.Supported (N.current φ) := by
-  intro x y h; simp [current, h]
-
-theorem current_antisymm' (φ : V → K) : Antisymm (N.current φ) := fun x y =>
-  N.current_antisymm φ x y
-
 theorem flowEnergy_current (φ : V → K) :
     N.flowEnergy (N.current φ) = ∑ x, φ x * N.lap φ x := by
   rw [N.green_self, flowEnergy]; congr 1; congr 1; funext x; congr 1; funext y
@@ -319,19 +364,6 @@ theorem flowEnergy_current (φ : V → K) :
   rcases eq_or_ne (N.c x y) 0 with h | h
   · simp [h]
   · field_simp
-
-/-- A divergence-free antisymmetric flow is orthogonal to every potential difference. -/
-theorem cross_term_zero (φ : V → K) {η : V → V → K} (ha : Antisymm η)
-    (hd : divergence η = 0) : ∑ x, ∑ y, (φ x - φ y) * η x y = 0 := by
-  have hdx : ∀ x, ∑ y, η x y = 0 := fun x => congrFun hd x
-  have e1 : ∑ x, ∑ y, φ x * η x y = 0 := by
-    simp [← mul_sum, hdx]
-  have e2 : ∑ x, ∑ y, φ y * η x y = 0 := by
-    rw [sum_comm]
-    have : ∀ y, ∑ x, φ y * η x y = - (φ y * ∑ x, η y x) := by
-      intro y; rw [mul_sum, ← sum_neg_distrib]; congr 1; funext x; rw [ha]; ring
-    simp [this, hdx]
-  simp only [sub_mul, sum_sub_distrib, e1, e2, sub_zero]
 
 /-- **Thomson's principle.** Let `θ` be any antisymmetric flow on the network whose divergence is
 the source `Δ φ`. Then the current of `φ` has no more energy than `θ`, and equal energy only if
@@ -424,6 +456,8 @@ theorem foster [Nonempty V] (hL : N.Liouville) :
         rw [hswap, sum_congr rfl fun x _ => hdiag x]
         simp only [sum_const, card_univ, nsmul_eq_mul]
         field_simp; ring
+
+end OrderedField
 
 end Network
 

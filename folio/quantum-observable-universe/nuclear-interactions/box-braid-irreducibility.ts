@@ -2,17 +2,15 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `photon_neutrino_requires_T35` proves that $T_{3,5}$ is recorded with crossing number $10$, braid-word length $10$ and braid index $3$; that $\\gamma\\gamma \\to \\nu\\nu^\\sigma$ requires the $T_{3,5}$ topology and that no simpler mediator exists are not formalised." },
     {
       kind: "note",
-      date: "2026-11-24",
-      body: "Repointed `lean.ref` from the `Prop` alias `QOU.Archimedean.BoxBraidIrreducibility` to the sorry-free theorem `QOU.Archimedean.photon_neutrino_requires_T35` (`T35.crossingNumber = 10 ∧ torusBraidWordLength 3 5 = 10 ∧ T35.braidIndex = 3`).",
+      date: "2026-12-23",
+      body: "Lean (bean qou-bxbr): `QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal` (`QOU/BraidsAndKnots/GenBraid/CrossingNumber.lean`) proves the whole statement for polygonal links in $\\mathbb{R}^3$ up to Δ-equivalence: part 1 from `positive_fullTwist_least` and `braidClosureEquiv`, the lower bound of part 2 from `length_le_doublePoints`, the diagram with $c$ crossings from `exists_regular_closureLink`. The bounds for diagrams are `stateBounds`, stated for any family of states that satisfies the skein relation. Axioms: propext, Classical.choice, Quot.sound.",
     },
-    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:box-braid-irreducibility",
   title:
-    "The $\\gamma\\gamma \\to \\nu\\nu^{\\sigma}$ box braid is irreducible",
+    "Positive closed braids with a full twist are minimal diagrams; the $T_{3,5}$ box braid",
   tags: [
     "neutrino",
     "stability",
@@ -24,13 +22,16 @@ export default proposition({
     "photon",
     "virtual-particles",
   ],
-  lean: { ref: "qou:QOU.Archimedean.photon_neutrino_requires_T35",
-    validation: "not_checked",
+  lean: { ref: "qou:QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal",
+    validation: "leanok",
   },
   // rem:electron-immortality dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
+  cites: ["franks1987", "morton1986"],
   uses: [
+    "def:polygonal-link-type",
+    "prop:markov-theorem",
     "rem:virtual-particles-exceptional-divisor",
     "ex:photon-wavefront"
   ],

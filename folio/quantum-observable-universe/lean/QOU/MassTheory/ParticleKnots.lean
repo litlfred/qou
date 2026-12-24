@@ -57,48 +57,11 @@ noncomputable def q_param : R_q := LaurentPolynomial.T 1
 /-- The formal parameter `q⁻¹` of the ground ring. -/
 noncomputable def q_inv_param : R_q := LaurentPolynomial.T (-1)
 
-/-- The electron: the braid word `σ₀σ₁σ₀ ∈ B₃` (owner ruling 2026-11-21), whose
-closure is the positive Hopf link `T_{2,2}`. Until 2026-11-21 this structure
-recorded the trefoil `T_{2,3}`; the trefoil braid `σ₀³ ∈ B₂` is the documented
-backup (`docs/audits/2026-11-21-electron-word-options-downstream.md`). -/
-structure Electron where
-  /-- Letters of the braid word `σ₀σ₁σ₀`, all positive. -/
-  braidLetters : List (Fin 2) := [0, 1, 0]
-  /-- Torus link parameter p: the Hopf link is `T_{2,2}`. -/
-  torusP : ℕ := 2
-  /-- Torus link parameter n: the Hopf link is `T_{2,2}`. -/
-  torusN : ℕ := 2
-  /-- Crossing number of the Hopf link (the word has 3 letters; it is not minimal). -/
-  crossing_number : ℕ := 2
-  /-- Seifert genus of the Hopf link (its minimal Seifert surface is an annulus). -/
-  genus : ℕ := 0
-  /-- Hyperbolic volume (torus link → non-hyperbolic). -/
-  volume : R_q := 0
-  /-- Coulomb charge: −1 (from crossing chirality). -/
-  charge : ℤ := -1
-  /-- Orientation: +1 for particle (forward time). -/
-  orientation : ℤ := 1
-
-/-- The positron: the conjugate word `σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃` with reversed crossings,
-whose closure is the negative Hopf link. Until 2026-11-21 this structure recorded the
-mirror trefoil. -/
-structure Positron where
-  /-- Letters of the braid word `σ₀⁻¹σ₁⁻¹σ₀⁻¹` (every letter inverted). -/
-  braidLetters : List (Fin 2) := [0, 1, 0]
-  /-- Torus link parameter p (same as the electron's Hopf link). -/
-  torusP : ℕ := 2
-  /-- Torus link parameter n (same as the electron's Hopf link). -/
-  torusN : ℕ := 2
-  /-- Crossing number (same as the Hopf link). -/
-  crossing_number : ℕ := 2
-  /-- Seifert genus (same as the Hopf link). -/
-  genus : ℕ := 0
-  /-- Hyperbolic volume (torus link → non-hyperbolic). -/
-  volume : R_q := 0
-  /-- Coulomb charge: +1 (reversed crossing chirality). -/
-  charge : ℤ := 1
-  /-- Orientation: −1 for antiparticle (reversed time direction). -/
-  orientation : ℤ := -1
+/-! The particle structures `Electron`, `Positron`, `PositronRouteA`, `UpQuark` and `DownQuark`
+moved to fsh-guts (`retired-lean/particle-knots/2026-12-14/`) on the owner card of 2026-12-14,
+"StandardModel.Particles only": the particle blocks cite `QOU.StandardModel.Particles`. `Neutrino`
+and `Antineutrino` stay while `QOU.StandardModel.NeutrinoUnknotSweedlerLift` and
+`NeutrinoUnknotSweedlerMassLift` use them. -/
 
 /-- The neutrino: unknot `K_{0₁}` with trivial knot invariants. -/
 structure Neutrino where
@@ -127,44 +90,5 @@ structure Antineutrino where
   jones_trivial : ∀ q : R_q, (1 : R_q) = 1 := fun _ => rfl
   /-- Orientation: −1 for antiparticle. -/
   orientation : ℤ := -1
-
-/-- The up quark: unknot `K_{0₁}` with positive crossing orientation,
-    threaded through a color tube in the Borromean link `B₃`. -/
-structure UpQuark where
-  /-- Crossing number of the underlying unknot. -/
-  crossing_number : ℕ := 0
-  /-- Seifert genus (trivial knot). -/
-  genus : ℕ := 0
-  /-- Hyperbolic volume (unknot is non-hyperbolic). -/
-  volume : R_q := 0
-  /-- Crossing orientation: +1 for positive (contributes `+q` to Skein). -/
-  crossing_orientation : ℤ := 1
-  /-- Number of Borromean components this quark links with. -/
-  borromean_links : ℕ := 2
-  /-- Coulomb charge numerator (charge = numerator / 3). -/
-  charge_numerator : ℤ := 2
-  /-- Coulomb charge denominator. -/
-  charge_denominator : ℕ := 3
-  /-- Color-confined: cannot be isolated from `B₃`. -/
-  confined : Bool := true
-
-/-- The down quark: unknot `K_{0₁}` with negative crossing orientation. -/
-structure DownQuark where
-  /-- Crossing number of the underlying unknot. -/
-  crossing_number : ℕ := 0
-  /-- Seifert genus (trivial knot). -/
-  genus : ℕ := 0
-  /-- Hyperbolic volume (unknot is non-hyperbolic). -/
-  volume : R_q := 0
-  /-- Crossing orientation: −1 for negative (contributes `−q⁻¹` to Skein). -/
-  crossing_orientation : ℤ := -1
-  /-- Number of Borromean components this quark links with. -/
-  borromean_links : ℕ := 2
-  /-- Coulomb charge numerator (charge = numerator / 3). -/
-  charge_numerator : ℤ := -1
-  /-- Coulomb charge denominator. -/
-  charge_denominator : ℕ := 3
-  /-- Color-confined: cannot be isolated from `B₃`. -/
-  confined : Bool := true
 
 end QOU.Archimedean

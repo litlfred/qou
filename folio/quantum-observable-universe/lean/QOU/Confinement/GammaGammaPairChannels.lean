@@ -8,7 +8,7 @@ Bean `qou-qs2u`, owner D2 item 2 (2026-11-15). The γγ product
 `γ(φ) · γ(ψ)` in `H₃(q)`, with `γ(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹` (`def:photon`; the last
 term is the chiral vertex by owner ruling 2026-11-18, bean `qou-99qc`) and `h = q − q⁻¹`, has
 six channel coefficients. They are recorded in
-`brings-surface/trivial-knot-photon-interpretation-table5-data.md`, and were recomputed
+`particles-defined/trivial-knot-photon-interpretation-table5-data.md`, and were recomputed
 exactly from the Hecke relation `T_s T_w = h T_w + T_{sw}` (`s` a left descent of `w`) in
 `computations/probes/gamma_gamma_pair_nf_h3_probe.py` (sympy, `h` symbolic, all six
 agree).
@@ -22,7 +22,7 @@ the probe-verified table, and the theorems are about those polynomials.
 ## What this settles
 
 1. **The coefficients are integer polynomials in `φ, ψ, h`**, so they are defined over
-   any commutative ring. The reality of `φ` in `prop:confinement-universality` is not
+   any commutative ring. The reality of `φ` in `rem:confinement-universality` is not
    used by this stage.
 2. **At the conjecture's reference point `φ = ψ = 0` the product is the vacuum**
    (`pair_vacuum_at_zero`). Every crossing channel vanishes, so at that point the chain

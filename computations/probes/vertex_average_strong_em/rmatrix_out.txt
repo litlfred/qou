@@ -1,0 +1,6 @@
+B1 candidates 42 null 0.2 gibbs mean sigma 0.6126880371
+Q_beta [(('spin1_over_sym', -2), '0.820522')]
+np2 []
+half []
+B2 tree=p+*[2][9][10]: True  avg tree = 1/2*[2][9][10]: True
+tr_q(K)=[2]: True

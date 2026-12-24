@@ -1,0 +1,48 @@
+44 I, 2. Einführung von = + iy.
+
+Ausnahme von (30a)) immer auch die anderen stellen, in denen 2.durch Z
+ersetgt ist.
+
+Ich schliesse diesen Paragraphen mit zwei kleinen historischen
+Bemerkungen. Von den Substitutionsgruppen (28) bis (32) kommen
+in der älteren Literatur, ausser den eyelischen Gruppen, die natürlich
+überall auftreten, hauptsächlich nur zwei Fälle vor, nämlich die Dieder-
+gruppe n—= 3 und die Oktaedergruppe (31a). Ersterer Fall erscheint
+dabei nur deshalb in etwas anderer Form, als in (29), weil auf der
+#-Kugel ein anderes Coordinatensystem zu Grunde gelegt ist, für welches
+derjenige grösste Kreis, den wir bisher als Aequator bezeichneten, mit
+dem Meridiane der reellen Zahlen zusammenfällt und die Ecken des
+Dieders die Argumente 2=0, 1, oo erhalten. Man findet so die
+Formeln:
+
+1 2 2—1
+
+1
+Q
+e=2, 7.15% 1-2’ z3—1? 2 >’
+
+welche, in der projectiven Geometrie, die 6 zusammengehörigen Werthe
+des Doppelverhältnisses und, in der Theorie der elliptischen Functionen,
+(was im Grunde dasselbe ist) die 6 zusammengehörigen Werthe von
+k? (dem Quadrate des Legendre’schen Moduls) verbinden. Die Gruppe
+(31a) findet sich implieite an mehreren Stellen von Abel’s Werken*).
+Es handelt sich dort darum, die verschiedenen Werthe von A? an-
+zugeben, die resultiren, wenn man ein vorgelegtes elliptisches In-
+tegral erster Gattung durch lineare Substitution in die Legendre’sche
+Normalform:
+
+transformirt. Abel bemerkt, dass sich diese verschiedenen Werthe
+durch einen beliebigen derselben in folgender Weise darstellen:
+
+u
+"ET \ı—yr)?’ \ı+yR iv /’ \i+yh
+Zieht man hier überall die vierte Wurzel und ersetzt Yk But 2, so
+'sind dies offenbar genau die Ausdrücke (31a).
+
+8 8. Holoedrischer Isomorphismus bei homogenen
+Substitutionsgruppen.
+
+Was die Discussion der nunmehr gewonnenen Substitutionsgruppen
+in gruppentheoretischem Sinne angeht, so wird es genügen, hier auf
+
+*) Man sehe z.B. t. I, pag. 259 (der neuen Ausgabe von Sylow und Lie).

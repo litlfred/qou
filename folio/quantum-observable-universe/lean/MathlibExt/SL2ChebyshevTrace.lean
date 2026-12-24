@@ -29,7 +29,7 @@ module establishes reusable `2 × 2` matrix and `SL₂` trace infrastructure:
    explicit polynomial square factorizations).
 -/
 
-namespace QOU.MathlibInfra.SL2ChebyshevTrace
+namespace SL2ChebyshevTrace
 
 open Matrix
 
@@ -231,4 +231,4 @@ theorem abs_trace_pow_le_two_of_det_eq_one {A : Matrix (Fin 2) (Fin 2) K}
 
 end OrderedRing
 
-end QOU.MathlibInfra.SL2ChebyshevTrace
+end SL2ChebyshevTrace

@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "_comment": [
+    "Literary epigraph source preceding thm:aether-as-observer-colimit in sec:particles. Enters no proof.",
+    "Quoted from Confessions, Book XI, Chapters 13-14 (c. 397-400 CE), in Albert C. Outler's translation (Library of Christian Classics, Vol. VII, Westminster Press, Philadelphia, 1955)."
+  ],
+  "id": "augustine-confessions",
+  "type": "book",
+  "title": "Confessions",
+  "author": [
+    {
+      "literal": "Augustine of Hippo"
+    }
+  ],
+  "translator": [
+    {
+      "family": "Outler",
+      "given": "Albert C."
+    }
+  ],
+  "publisher": "Westminster Press",
+  "publisher-place": "Philadelphia",
+  "issued": {
+    "date-parts": [
+      [
+        1955
+      ]
+    ]
+  },
+  "note": "Book XI, Chapters 13-14 (written c. 397-400 CE; Library of Christian Classics, Vol. VII, trans. Albert C. Outler, 1955). Literary epigraph source; enters no proof."
+}

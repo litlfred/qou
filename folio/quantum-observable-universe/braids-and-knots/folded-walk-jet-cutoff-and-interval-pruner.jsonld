@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:folded-walk-jet-cutoff-and-interval-pruner",
+  "kind": "theorem",
+  "title": "Asymmetric folded-walk Hecke jet cutoff and sound ordered-ring Cauchy interval enclosure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-trace-locality-meets-gs-non-locality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-folded-walk-jet-cutoff-and-interval-pruner"
+  ],
+  "cites": [
+    "references/ram2006",
+    "references/schwer2006",
+    "references/kapovich-leeb-millson2008"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "alcove-walk",
+    "jet-cutoff",
+    "interval-enclosure",
+    "markov-trace",
+    "weyl-chamber"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.FoldedWalkJetCutoff.folded_walk_jet_cutoff_and_interval_pruner",
+  "text": "folded-walk-jet-cutoff-and-interval-pruner.md",
+  "provenance": "authored"
+}

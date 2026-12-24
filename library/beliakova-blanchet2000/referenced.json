@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Modular categories of types B, C and D",
+    "version": "arXiv v3",
+    "document_number": "arXiv:math/0006227",
+    "date": "2000",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/0006227v3.pdf",
+    "sha256": "5fe699f42fee34249ea9e6f6d3c8c74bc402ce82d5b58d79558f79130ae1f3c0",
+    "bytes": 349886,
+    "mtime": "2026-12-04T18:20:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/0006227v3.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (arXiv or publisher)",
+      "url": "https://arxiv.org/abs/math/0006227"
+    }
+  ]
+}

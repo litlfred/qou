@@ -9,6 +9,8 @@ description: >-
   and refresh the reference's human-review record. Use when processing a bib-physical-review
   issue that has an attached photo, or when ingesting an uploaded paper.
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # bib-photo-ingestion-watcher

@@ -1,0 +1,51 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:droplet-isobaric-and-davies-nix-slope-comparison",
+  title:
+    "Empirical comparison of Davies--Nix Maxwell $1/r$ Coulomb, $\\kappa_{SS}(q_0) = \\tfrac{9}{4} q_0^{-1}$ droplet stiffening, derived $Q_\\alpha^{\\mathrm{der}}$ across $1{,}051$ emitters, and end-to-end Fr\\\"oman prolate WKB half-lives",
+  interprets: "thm:droplet-isobaric-and-davies-nix-slope-laws",
+  uses: [
+    "thm:droplet-isobaric-and-davies-nix-slope-laws",
+    "conj:droplet-isobaric-and-davies-nix-slope",
+    "thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
+    "conj:prolate-fcc-quadrupole-wkb",
+  ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/nuclear/davies_nix_droplet_qalpha_slope_probe.py",
+    witness:
+      "computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json",
+    status: "verified",
+    requires: ["mpmath", "flint"],
+  },
+  cites: [
+    "ame2020",
+    "codata2022",
+    "pdg2024",
+    "davies-nix1976",
+    "myers-swiatecki1969",
+    "danielewicz2003",
+    "bohr-wheeler1939",
+    "rasmussen-segall1956",
+    "froman1957",
+    "gamow1928",
+  ],
+  tags: [
+    "nuclear-binding",
+    "alpha-decay",
+    "ame2020",
+    "benchmark",
+    "coulomb-energy",
+    "droplet-model",
+    "prolate-deformation",
+    "wkb",
+  ],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "85-dps proton-pinned comparison-boundary evaluation (`0` fitted parameters, `0` `float64`, `0` model-mixing) backed by `computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json` and `QOU/Nuclear/DropletIsobaricAndSlopeLaws.lean` (bean `qou-w5n1`).",
+    },
+  ],
+});

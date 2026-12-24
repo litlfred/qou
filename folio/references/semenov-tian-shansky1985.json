@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "semenov-tian-shansky1985",
+  "type": "article-journal",
+  "title": "Dressing transformations and Poisson group actions",
+  "author": [
+    {
+      "family": "Semenov-Tian-Shansky",
+      "given": "M. A."
+    }
+  ],
+  "container-title": "Publications of the Research Institute for Mathematical Sciences, Kyoto University",
+  "volume": "21",
+  "page": "1237-1260",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+}

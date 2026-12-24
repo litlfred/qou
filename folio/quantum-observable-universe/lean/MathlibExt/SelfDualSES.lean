@@ -52,7 +52,7 @@ and either file's hypotheses can be discharged by the other's.
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes
 -/
 
-namespace QOU.SelfDualSES
+namespace SelfDualSES
 
 universe u v
 
@@ -205,4 +205,4 @@ theorem isSelfDual_iff_fixed (x : M) : IsSelfDual i x ↔ i.star x = x := Iff.rf
 /-- Likewise `IsAntiSelfDual` is `IsOdd`. -/
 theorem isAntiSelfDual_iff_negated (x : M) : IsAntiSelfDual i x ↔ i.star x = -x := Iff.rfl
 
-end QOU.SelfDualSES
+end SelfDualSES

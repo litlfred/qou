@@ -1,0 +1,1 @@
+**:defterm[Power series]{#power-series}.** A formal power series over $R$ is an infinite formal sum $\sum_{n \ge 0} a_n X^n$, with no convergence condition; the power series form the ring $R[[X]]$ under the Cauchy product.

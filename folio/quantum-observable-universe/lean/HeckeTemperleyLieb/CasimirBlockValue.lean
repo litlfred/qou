@@ -45,8 +45,9 @@ by `computations/hecke/tau_weights_vs_wenzl_schur_probe.py` only for `n ≤ 3`.
 namespace QOU.Hecke.TwBasis
 
 open QOU.MathlibExt
+open _root_.MathlibExt
 
-variable {K : Type*} [Field K] {q : K} {n : ℕ}
+variable {K : Type*} [CommRing K] {q : K} {n : ℕ}
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
 
@@ -54,15 +55,15 @@ variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
 
     `E (Σ_w T_w T^∨_w) λ = (d_λ / c_λ) · 1`, for every splitting and every
     `q ≠ 0`. -/
-theorem casimir_apply_block (hq : q ≠ 0)
+theorem casimir_apply_block (hq : IsUnit q)
     (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (a : ∀ i, J i) (j : ι) :
     E (casimir K q n) j
-      = ((Fintype.card (J j) : K) / traceWeight E (tau K q n) a j)
+      = ((Fintype.card (J j) : K) * Ring.inverse (traceWeight E (tau K q n) a j))
           • (1 : Matrix (J j) (J j) K) := by
   classical
-  have hc : ∀ i, traceWeight E (tau K q n) a i ≠ 0 := fun i =>
-    traceWeight_tau_ne_zero hq E a i
+  have hc : ∀ i, IsUnit (traceWeight E (tau K q n) a i) := fun i =>
+    isUnit_traceWeight_tau hq E a i
   have hcas : (∑ p : (i : ι) × (J i × J i),
       pullbackUnit E p * pullbackUnitDual E (traceWeight E (tau K q n) a) p)
       = casimir K q n :=
@@ -81,13 +82,13 @@ theorem casimir_apply_block (hq : q ≠ 0)
 
 /-- The same value written with the **abstract Schur element** `s_λ = 1/c_λ`:
     the block scalar is `d_λ · s_λ`. -/
-theorem casimir_apply_block_schur (hq : q ≠ 0)
+theorem casimir_apply_block_schur (hq : IsUnit q)
     (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (a : ∀ i, J i) (j : ι) :
     E (casimir K q n) j
       = ((Fintype.card (J j) : K) * abstractSchurElement E a j)
           • (1 : Matrix (J j) (J j) K) := by
-  rw [casimir_apply_block hq E a j, abstractSchurElement, div_eq_mul_inv]
+  rw [casimir_apply_block hq E a j, abstractSchurElement]
 
 /-! ### `s_λ` as a character sum
 
@@ -101,11 +102,11 @@ trace of a scalar matrix. -/
 
     No hypothesis on the block dimension: this is the form to quote when `K`
     may have positive characteristic, since nothing is divided by `d_λ`. -/
-theorem sum_char_Tw_mul_TwDual (hq : q ≠ 0)
+theorem sum_char_Tw_mul_TwDual (hq : IsUnit q)
     (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (a : ∀ i, J i) (j : ι) :
     (∑ w, Matrix.trace (E (Tw K q n w * TwDual K q n w) j))
-      = (Fintype.card (J j) : K) ^ 2 / traceWeight E (tau K q n) a j := by
+      = (Fintype.card (J j) : K) ^ 2 * Ring.inverse (traceWeight E (tau K q n) a j) := by
   classical
   have hsum : (∑ w, Matrix.trace (E (Tw K q n w * TwDual K q n w) j))
       = Matrix.trace (E (casimir K q n) j) := by
@@ -120,14 +121,16 @@ theorem sum_char_Tw_mul_TwDual (hq : q ≠ 0)
     `hd` is the block dimension being invertible in `K` — automatic in
     characteristic zero with `J j` nonempty, but stated as a hypothesis rather
     than assumed, since nothing else in this development needs `CharZero`. -/
-theorem abstractSchurElement_eq_char_sum (hq : q ≠ 0)
+theorem abstractSchurElement_eq_char_sum (hq : IsUnit q)
     (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
-    (a : ∀ i, J i) (j : ι) (hd : (Fintype.card (J j) : K) ≠ 0) :
+    (a : ∀ i, J i) (j : ι) (hd : IsUnit (Fintype.card (J j) : K)) :
     abstractSchurElement E a j
       = (∑ w, Matrix.trace (E (Tw K q n w * TwDual K q n w) j))
-          / (Fintype.card (J j) : K) ^ 2 := by
+          * Ring.inverse (Fintype.card (J j) : K) ^ 2 := by
   rw [sum_char_Tw_mul_TwDual hq E a j, abstractSchurElement]
-  field_simp
+  have h := Ring.mul_inverse_cancel _ hd
+  set d := (Fintype.card (J j) : K)
+  linear_combination -Ring.inverse (traceWeight E (tau K q n) a j) * (d * Ring.inverse d + 1) * h
 
 /-! ### The normalisation identity `Σ_λ d_λ c_λ = 1`
 

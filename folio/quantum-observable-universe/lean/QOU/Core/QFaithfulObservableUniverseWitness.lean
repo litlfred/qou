@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Core.CategoricalFoundations
+import MathlibExt.VacuumAlgebra
 import QOU.Core.FreeFinRigid
 import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.Tactic.Abel
@@ -59,6 +60,7 @@ open CategoryTheory MonoidalCategory TensorProduct Module
 universe w
 
 namespace QOU.QFaithfulWitness
+open _root_.MathlibExt
 
 open QOU.FreeFin
 
@@ -127,10 +129,9 @@ instance : MonoidalLinear R (FreeFinModuleCat R) where
 lemma ff_hom_sum {ι : Type*} (s : Finset ι) {X Y : FreeFinModuleCat R} (f : ι → (X ⟶ Y)) :
     ((∑ i ∈ s, f i : X ⟶ Y).hom : X.obj →ₗ[R] Y.obj) =
       ∑ i ∈ s, ((f i).hom : X.obj →ₗ[R] Y.obj) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rfl
-  | insert a s ha ih => rw [Finset.sum_insert ha, ff_hom_add, ih, Finset.sum_insert ha]
+  | cons a s ha ih => rw [Finset.sum_cons ha, ff_hom_add, ih, Finset.sum_cons ha]
 
 lemma fh_zero {X Y : FreeFinModuleCat R} : (0 : X ⟶ Y) = fh 0 := rfl
 lemma fh_add {X Y : FreeFinModuleCat R} (f g : X.obj →ₗ[R] Y.obj) : fh f + fh g = fh (f + g) := rfl
@@ -166,18 +167,16 @@ lemma tensorHom_smul_right {X₁ Y₁ X₂ Y₂ : FreeFinModuleCat R} (r : R) (f
 lemma tensorHom_sum_left {ι : Type*} (s : Finset ι) {X₁ Y₁ X₂ Y₂ : FreeFinModuleCat R}
     (f : ι → (X₁ ⟶ Y₁)) (g : X₂ ⟶ Y₂) :
     ((∑ i ∈ s, f i) ⊗ₘ g) = ∑ i ∈ s, (f i ⊗ₘ g) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rw [Finset.sum_empty, Finset.sum_empty, tensorHom_zero_left]
-  | insert a s ha ih => rw [Finset.sum_insert ha, tensorHom_add_left, ih, Finset.sum_insert ha]
+  | cons a s ha ih => rw [Finset.sum_cons ha, tensorHom_add_left, ih, Finset.sum_cons ha]
 
 lemma tensorHom_sum_right {ι : Type*} (s : Finset ι) {X₁ Y₁ X₂ Y₂ : FreeFinModuleCat R}
     (f : X₁ ⟶ Y₁) (g : ι → (X₂ ⟶ Y₂)) :
     (f ⊗ₘ (∑ i ∈ s, g i)) = ∑ i ∈ s, (f ⊗ₘ g i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rw [Finset.sum_empty, Finset.sum_empty, tensorHom_zero_right]
-  | insert a s ha ih => rw [Finset.sum_insert ha, tensorHom_add_right, ih, Finset.sum_insert ha]
+  | cons a s ha ih => rw [Finset.sum_cons ha, tensorHom_add_right, ih, Finset.sum_cons ha]
 
 lemma whiskerRight_eq_tensorHom_id {W₁ W₂ Z : FreeFinModuleCat R} (g : W₁ ⟶ W₂) :
     (g ▷ Z) = (g ⊗ₘ 𝟙 Z) := by
@@ -201,10 +200,9 @@ lemma rightAdjointMate_add_ff {X Y : FreeFinModuleCat R} (f g : X ⟶ Y) :
 lemma rightAdjointMate_sum_ff {ι : Type*} (s : Finset ι) {X Y : FreeFinModuleCat R}
     (f : ι → (X ⟶ Y)) :
     ((∑ i ∈ s, f i)ᘁ) = ∑ i ∈ s, ((f i)ᘁ) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rw [Finset.sum_empty, Finset.sum_empty, rightAdjointMate_zero_ff]
-  | insert a s ha ih => rw [Finset.sum_insert ha, rightAdjointMate_add_ff, ih, Finset.sum_insert ha]
+  | cons a s ha ih => rw [Finset.sum_cons ha, rightAdjointMate_add_ff, ih, Finset.sum_cons ha]
 
 end FreeFinHelpers
 
@@ -1146,7 +1144,7 @@ lemma twistInvRaw_mul_hom (u : Rˣ) (X : CartanCat R u) :
     smul_smul, ← Units.val_mul, ← zpow_add, neg_add_cancel, zpow_zero, Units.val_one,
     one_smul, Category.comp_id]
 
-noncomputable instance : QOU.MathlibExt.BalancedCategory (CartanCat R u) where
+noncomputable instance : MathlibExt.BalancedCategory (CartanCat R u) where
   twist X := ⟨twistRaw u X, twistRaw_comm u X⟩
   twist_isIso X :=
     let rawIso : X.V ≅ X.V :=
@@ -1410,10 +1408,9 @@ abbrev mkBasisObj (u : Rˣ) {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι �
     have hlin : (∑ g ∈ Finset.univ.image wt,
         fh (X := ff (ι → R)) (Y := ff (ι → R)) (basisProjL wt g)) =
         fh (∑ g ∈ Finset.univ.image wt, basisProjL (R := R) wt g) := by
-      classical
-      induction (Finset.univ.image wt) using Finset.induction_on with
+      induction (Finset.univ.image wt) using Finset.cons_induction with
       | empty => rfl
-      | insert a s ha ih => rw [Finset.sum_insert ha, ih, fh_add, Finset.sum_insert ha]
+      | cons a s ha ih => rw [Finset.sum_cons, ih, fh_add, Finset.sum_cons]
     rw [hlin, FreeFin.id_eq]
     apply fh_inj; apply LinearMap.ext; intro (f : ι → R); ext i
     simp only [LinearMap.sum_apply, basisProjL_apply, Finset.sum_apply, LinearMap.id_apply]
@@ -1475,7 +1472,7 @@ lemma braidRaw_eb_tmul (u : Rˣ) {ι κ : Type} [Fintype ι] [DecidableEq ι]
           rfl
 
 lemma twist_eb (u : Rˣ) {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι → Wt) (i : ι) :
-    (QOU.MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wt)).hom.hom (eb i) =
+    (MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wt)).hom.hom (eb i) =
       (((u ^ quadForm (wt i) : Rˣ) : R)) • eb i := by
   have hproj : ((mkBasisObj (R := R) u wt).wtProj (wt i)).hom (eb i) = eb i := by
     change basisProjL wt (wt i) (eb i) = eb i
@@ -1942,15 +1939,19 @@ noncomputable def frobHopfM2 (u : Rˣ) : QOU.FrobeniusHopfData (CartanCat R u) w
     apply CartanCat.Hom.ext
     simp only [CartanCat.comp_hom, counitAC, antipodeAC, mkHomBasisTo, fh_comp]
     exact fh_inj anti_counit_M2
-  antipode_involutive := by
-    apply CartanCat.Hom.ext
-    simp only [CartanCat.comp_hom, CartanCat.id_hom, antipodeAC, mkHomBasisTo, FreeFin.id_eq,
-      fh_comp]
-    exact fh_inj anti_involutive_M2
   antipode_frobeniusForm := by
     apply CartanCat.Hom.ext
     simp only [CartanCat.comp_hom, counitAC, antipodeAC, mkHomBasisTo, fh_comp]
     exact fh_inj anti_counit_M2
+
+/-- `S ∘ S = 𝟙` holds on this model: a theorem about it, no longer an aether axiom
+    (axiom 5 of `def:frobenius-hopf-aether` dropped, owner 2026-12-05). -/
+theorem frobHopfM2_antipode_involutive (u : Rˣ) :
+    (frobHopfM2 (R := R) u).antipode ≫ (frobHopfM2 (R := R) u).antipode = 𝟙 (frobHopfM2 (R := R) u).obj := by
+  apply CartanCat.Hom.ext
+  simp only [CartanCat.comp_hom, CartanCat.id_hom, antipodeAC, mkHomBasisTo, FreeFin.id_eq,
+    fh_comp]
+  exact fh_inj anti_involutive_M2
 
 lemma frobenius_symmetric_M2 (u : Rˣ) (f : objA (R := R) u ⟶ objA u) :
     (frobHopfM2 u).leftTrace f = (frobHopfM2 u).rightTrace f := by
@@ -2308,10 +2309,10 @@ lemma detVC_epi (u : Rˣ) : Epi (detVC (R := R) u) where
 
 /-- **`q`-Faithful Balancing Twist on `Vf`:** `θ_{Vf} = q • 𝟙_{Vf}` (`quadForm (±1, 0) = 1`). -/
 lemma twist_objVf (u : Rˣ) :
-    QOU.MathlibExt.BalancedCategory.twist (objVf (R := R) u) =
+    MathlibExt.BalancedCategory.twist (objVf (R := R) u) =
       (u : R) • 𝟙 (objVf u) := by
   have hi : ∀ i : Fin 2,
-      (QOU.MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wtV)).hom.hom (eb i) =
+      (MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wtV)).hom.hom (eb i) =
         (u : R) • eb i := by
     refine forall_fin2 ?_ ?_
     · rw [twist_eb]
@@ -2343,6 +2344,83 @@ lemma detVC_antisym (u : Rˣ) :
   refine forall_fin2 ?_ ?_ <;> refine forall_fin2 ?_ ?_ <;>
     simp [wtV, lorentzForm, eb]
 
+/-! ### The coform and the vacuum algebra (condition 3(b)) -/
+
+/-- The coform `η = e₁ ⊗ e₀ − e₀ ⊗ e₁ : R → V ⊗ V`, adjoint to `detVL`. -/
+noncomputable def coformVL : R →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) :=
+  LinearMap.toSpanSingleton R _ (eb 1 ⊗ₜ[R] eb 0 - eb 0 ⊗ₜ[R] eb 1)
+
+@[simp] lemma coformVL_apply (r : R) :
+    coformVL r = r • ((eb 1 : Fin 2 → R) ⊗ₜ[R] eb 0 - eb 0 ⊗ₜ[R] eb 1) := rfl
+
+set_option synthInstance.maxHeartbeats 200000 in
+lemma coform_snake_left_V :
+    (TensorProduct.rid R (Fin 2 → R)).toLinearMap ∘ₗ (detVL (R := R)).lTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.assoc R (Fin 2 → R) (Fin 2 → R) (Fin 2 → R)).toLinearMap ∘ₗ
+      coformVL.rTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.lid R (Fin 2 → R)).symm.toLinearMap = LinearMap.id := by
+  apply LinearMap.ext; intro x
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, coformVL_apply, TensorProduct.smul_tmul',
+    TensorProduct.sub_tmul, map_sub, map_smul, TensorProduct.assoc_tmul, LinearMap.lTensor_tmul,
+    TensorProduct.rid_tmul, detVL_tmul, LinearMap.id_apply, one_smul]
+  ext i; fin_cases i <;> simp [eb]
+
+set_option synthInstance.maxHeartbeats 200000 in
+lemma coform_snake_right_V :
+    (TensorProduct.lid R (Fin 2 → R)).toLinearMap ∘ₗ (detVL (R := R)).rTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.assoc R (Fin 2 → R) (Fin 2 → R) (Fin 2 → R)).symm.toLinearMap ∘ₗ
+      coformVL.lTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.rid R (Fin 2 → R)).symm.toLinearMap = LinearMap.id := by
+  apply LinearMap.ext; intro x
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    TensorProduct.rid_symm_apply, LinearMap.lTensor_tmul, coformVL_apply, TensorProduct.tmul_smul,
+    TensorProduct.tmul_sub, map_sub, map_smul, TensorProduct.assoc_symm_tmul,
+    LinearMap.rTensor_tmul, TensorProduct.lid_tmul, detVL_tmul, LinearMap.id_apply, one_smul]
+  ext i; fin_cases i <;> simp [eb]
+
+/-- The coform as a morphism `𝟙 ⟶ V ⊗ V`; it has weight `(−1,0) + (1,0) = 0`. -/
+noncomputable def coformVC (u : Rˣ) : 𝟙_ (CartanCat R u) ⟶ (objVf u ⊗ objVf u) :=
+  mkHomUnitTo u (objVf u ⊗ objVf u) coformVL (by
+    change (((mkBasisObj (R := R) u wtV ⊗ mkBasisObj u wtV).wtProj 0).hom) (coformVL (1 : R)) =
+      coformVL (1 : R)
+    rw [coformVL_apply, one_smul, LinearMap.map_sub, tensorProj_eb_tmul, tensorProj_eb_tmul]
+    simp [wtV])
+
+lemma coformVC_snake_left (u : Rˣ) :
+    (λ_ (objVf (R := R) u)).inv ≫ coformVC u ▷ objVf u ≫ (α_ _ _ _).hom ≫
+      objVf u ◁ (detVC u ≫ (Iso.refl (𝟙_ (CartanCat R u))).hom) ≫ (ρ_ (objVf (R := R) u)).hom
+      = 𝟙 (objVf u) := by
+  simp only [Iso.refl_hom, Category.comp_id]
+  apply CartanCat.Hom.ext
+  simp only [CartanCat.comp_hom, CartanCat.whiskerLeft_hom, CartanCat.whiskerRight_hom,
+    CartanCat.associator_hom_hom, CartanCat.leftUnitor_inv_hom, CartanCat.rightUnitor_hom_hom,
+    CartanCat.id_hom, coformVC, detVC, mkHomTensorTo, mkHomUnitTo,
+    assoc_hom_eq, leftUnitor_inv_eq, rightUnitor_hom_eq, FreeFin.id_eq, fh_comp, fh_whiskerLeft,
+    fh_whiskerRight]
+  exact fh_inj coform_snake_left_V
+
+lemma coformVC_snake_right (u : Rˣ) :
+    (ρ_ (objVf (R := R) u)).inv ≫ objVf u ◁ coformVC u ≫ (α_ _ _ _).inv ≫
+      (detVC u ≫ (Iso.refl (𝟙_ (CartanCat R u))).hom) ▷ objVf u ≫ (λ_ (objVf (R := R) u)).hom
+      = 𝟙 (objVf u) := by
+  simp only [Iso.refl_hom, Category.comp_id]
+  apply CartanCat.Hom.ext
+  simp only [CartanCat.comp_hom, CartanCat.whiskerLeft_hom, CartanCat.whiskerRight_hom,
+    CartanCat.associator_inv_hom, CartanCat.leftUnitor_hom_hom, CartanCat.rightUnitor_inv_hom,
+    CartanCat.id_hom, coformVC, detVC, mkHomTensorTo, mkHomUnitTo,
+    assoc_inv_eq, leftUnitor_hom_eq, rightUnitor_inv_eq, FreeFin.id_eq, fh_comp, fh_whiskerLeft,
+    fh_whiskerRight]
+  exact fh_inj coform_snake_right_V
+
+/-- The transcribed coform is the determinant coform of `R²`. -/
+lemma transcribedCoformC_eq (u : Rˣ) :
+    MathlibExt.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u) =
+      MathlibExt.VacuumAlgebra.detCoform R := by
+  change coformVL (R := R) (1 : R) = _
+  rw [coformVL_apply, one_smul]
+  rfl
+
 /-! ### Assembling `qFaithfulQOU` & Proving Strict Non-Symmetry and `V`–`Ad(A)` Monodromy -/
 
 /-- **The `q`-Faithful Non-Symmetric Quantum Observable Universe Witness (`0 sorry`):**
@@ -2351,7 +2429,7 @@ With finite Wedderburn semisimplicity factored into `SemisimpleBlockData` (`qou-
 (kept at the 4-hypothesis signature below for exact compatibility with `exists_instance`, while
 `qFaithfulSemisimpleBlockData` discharges `SemisimpleBlockData` from `IsUnit (q - qinv)` and
 `IsUnit (6 : R)`). -/
-noncomputable def qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
+noncomputable def qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (_hcasimir : IsUnit (q - qinv))
     (_hsix : IsUnit (6 : R))
@@ -2381,12 +2459,20 @@ noncomputable def qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
     twistScalarInv := qinv
     twistScalar_mul_inv := hq
     twist_fundamental := twist_objVf u
-    exteriorSquare_antisym := detVC_antisym u }
+    exteriorSquare_antisym := detVC_antisym u
+    coform := coformVC u
+    coform_snake_left := coformVC_snake_left u
+    coform_snake_right := coformVC_snake_right u
+    vacuumNoetherian := by
+      change MathlibExt.VacuumAlgebra.IsNoetherianAlg (MathlibExt.VacuumAlgebra.Vac R
+        (MathlibExt.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u)))
+      rw [transcribedCoformC_eq]
+      exact MathlibExt.VacuumAlgebra.isNoetherianAlg_det R }
 
 /-- **Companion `SemisimpleBlockData` on `qFaithfulQOU` (`qou-ig2d`, `0 sorry`):**
 Discharges the single simple matrix block `A = End(U) ≅ M₂(R)` with Frobenius weight `4`
 (invertible from `IsUnit (6 : R)`) and quantum dimension `q - qinv` (`hcasimir`). -/
-noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] (q qinv : R)
+noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))
@@ -2414,7 +2500,7 @@ noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] (q qinv
 /-- **Main Existence Theorem (`nonempty_qFaithfulQOU`, `0 sorry`):**
 Inhabits `QOU.QuantumObservableUniverse.{w + 1, w, w} R` under the ring-genericity hypotheses of
 `prop:quantum-observable-universe-exists`. -/
-theorem nonempty_qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
+theorem nonempty_qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))
@@ -2503,7 +2589,7 @@ namespace QOU.Core
 /-- Compiled library entry point for `qou:QOU.Core.QuantumObservableUniverse.exists_instance`
 (`quantum-observable-universe-exists.ts`). -/
 theorem QuantumObservableUniverse.exists_instance
-    (R : Type w) [CommRing R] (q qinv : R)
+    (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))

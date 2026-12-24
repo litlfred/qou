@@ -43,6 +43,9 @@ EXPLORATORY — no production wiring, no fitted constant, no tier change.
 Audit: docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-refute.md §Part 13
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from math import comb
 from pathlib import Path
@@ -58,8 +61,8 @@ from codata_constants import (
 )
 set_compute_dps()  # canonical COMPUTE_DPS (=70) — matches WitnessBuilder precisionMetadata
 
-ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (8.481821, 1, 3),
-       "3He": (7.718058, 2, 3), "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4)}
+ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (_NI.AME2020_B_H3_MEV, 1, 3),
+       "3He": (_NI.AME2020_B_He3_MEV, 2, 3), "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4)}
 
 
 def b_strong(B, Z, A):
@@ -73,10 +76,12 @@ def main() -> int:
     print(f"per-bond b* (deuteron, 1 bond) = {mp.nstr(bstar, 5)} MeV\n")
     print(f"  {'iso':<5}{'A':>3}{'#bonds_impl':>12}{'chain A−1':>11}{'simplex C(A,2)':>15}")
     rows = {}
+    rows_mp = {}
     for K, (B, Z, A) in ISO.items():
-        nb = float(b_strong(B, Z, A) / bstar)
-        rows[K] = {"A": A, "bonds_implied": nb, "chain": A - 1, "simplex": comb(A, 2)}
-        print(f"  {K:<5}{A:>3}{nb:>12.2f}{A - 1:>11}{comb(A, 2):>15}")
+        nb = b_strong(B, Z, A) / bstar
+        rows_mp[K] = {"bonds_implied": nb, "simplex": comb(A, 2)}
+        rows[K] = {"A": A, "bonds_implied": mp.nstr(nb, 30), "chain": A - 1, "simplex": comb(A, 2)}
+        print(f"  {K:<5}{A:>3}{float(nb):>12.2f}{A - 1:>11}{comb(A, 2):>15}")
     print()
     print("PRINCIPLE: edge set = binding-maximizing 3D contact graph = max-contact packing")
     print("  (between chain A−1 and complete C(A,2)). Pairwise edges ≈ simplex for A≤4;")
@@ -93,7 +98,7 @@ def main() -> int:
             "neither, max-contact. Pairwise edges ≈ simplex C(A,2) for A≤4; ⁴He magic surplus "
             "= 3-body Milnor M_3, not extra edges. Cluster/halo deviate below (open, s5-so3; "
             "α-level = #3551 Brink deltahedra). No fit.")
-        wb.add_data("per_bond_bstar_MeV", float(bstar))
+        wb.add_data("per_bond_bstar_MeV", mp.nstr(bstar, 30))
         wb.add_data("bonds_vs_topologies", rows)
         # Was `computed="1", expected="1"` (bean `qou-26f2`). The principle is an
         # argument, but it has ONE numerical consequence the table can refute: if
@@ -103,10 +108,10 @@ def main() -> int:
         # PASS on a table that showed the opposite; this counts the isotopes that
         # actually clear their max-contact floor. The surplus above it is the
         # Part-7 3-body M_3 reading and is recorded, not asserted.
-        at_or_above = [K for K, r in rows.items()
+        at_or_above = [K for K, r in rows_mp.items()
                        if r["bonds_implied"] >= r["simplex"]]
-        margins = ", ".join(f"{K} {r['bonds_implied'] - r['simplex']:+.2f}"
-                            for K, r in rows.items())
+        margins = ", ".join(f"{K} {float(r['bonds_implied'] - r['simplex']):+.2f}"
+                            for K, r in rows_mp.items())
         wb.add_assertion(
             name="edge_set_is_max_contact_packing",
             computed=str(len(at_or_above)), expected=str(len(rows)), tolerance=0,

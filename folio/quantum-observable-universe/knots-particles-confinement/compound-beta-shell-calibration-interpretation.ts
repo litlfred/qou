@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:compound-beta-shell-calibration",
+  interprets: "rem:compound-beta-shell-calibration",
   label: "rem:compound-beta-shell-calibration-interpretation",
   title: "Magic-shell calibration corollaries and open implementation",
   tags: [
@@ -12,7 +12,7 @@ export default remark({
     "parameter-free",
   ],
   uses: [
-    "prop:compound-beta-shell-calibration",
+    "rem:compound-beta-shell-calibration",
     "def:three-calibration-discipline",
   ],
 });

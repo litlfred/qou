@@ -1,0 +1,17 @@
+/-
+Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
+Released under CC BY 4.0 license as described in the file LICENSE.
+-/
+import QOU.StandardModel.StandardModelCompletenessAndObstructions
+
+set_option autoImplicit false
+
+-- Sidecar check for `thm:gqou-multiindex-transfer-and-quantum-pressure-unification` (`w8a7`)
+#check @QOU.StandardModel.StandardModelCompletenessAndObstructions.kunneth_even_and_levi_incidence_counts
+#check @QOU.StandardModel.StandardModelCompletenessAndObstructions.operatorMultiIndex_injective
+#check @QOU.StandardModel.StandardModelCompletenessAndObstructions.transferMatrix_rank4_kron_completeness
+#check @QOU.StandardModel.StandardModelCompletenessAndObstructions.transferMatrix_rank4_coords_injective
+#check @QOU.StandardModel.StandardModelCompletenessAndObstructions.reeb_quantum_pressure_skein_entropy_unification
+#check @QOU.StandardModel.StandardModelCompletenessAndObstructions.reeb_quantum_pressure_strict_signs
+#check @QOU.StandardModel.StandardModelCompletenessAndObstructions.compensated_writhe_figure_eight_zero_charge_pos_crossings
+#check @QOU.StandardModel.StandardModelCompletenessAndObstructions.gqou_multiindex_transfer_and_quantum_pressure_package

@@ -1,0 +1,1 @@
+**:defterm[Fiber bundle]{#fiber-bundle}.** A fiber bundle with fibre $F$ over $B$ is a space $E$ with a projection to $B$ that is locally trivial: each point of $B$ has a neighbourhood $U$ over which $E$ is homeomorphic to $U \times F$, compatibly with the projections.

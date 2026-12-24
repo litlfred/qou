@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-borromean-hopf-energy-crossover",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:borromean-hopf-energy-crossover",
+  "kind": "remark",
+  "title": "Energy crossover between Borromean and Hopf-diquark phases",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hopf-diquark",
+    "papers/quantum-observable-universe/blocks/def-hadron"
+  ],
+  "tags": [
+    "borromean",
+    "hopf",
+    "diquark",
+    "energy-crossover",
+    "critical-density",
+    "phase-transition",
+    "color-superconductivity"
+  ],
+  "leanRef": "qou:QOU.MassTheory.borromean_hopf_energy_crossover",
+  "text": "borromean-hopf-energy-crossover.md",
+  "provenance": "authored"
+}

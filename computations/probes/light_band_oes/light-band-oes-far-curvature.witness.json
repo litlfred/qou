@@ -1,0 +1,180 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T01:58:50.172109+00:00",
+  "commitSha": "a6d45354f0f451a55f1b5fce96302d91b692b632",
+  "assertions": [
+    {
+      "name": "prediction_P36",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION_FAR.md"
+    },
+    {
+      "name": "prediction_P37",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION_FAR.md"
+    },
+    {
+      "name": "prediction_P38",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION_FAR.md"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 4,
+  "computation": "light-band-oes-far-curvature",
+  "scriptFile": "far_curvature_probe.py",
+  "scriptHash": "0d952d6c629b",
+  "scriptCommitSha": "142173706da3a07ef3c42098b7f2a94095e07c72",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/light_band_oes/far_curvature_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/light_band_oes/far_curvature_probe.py"
+  },
+  "description": "D20: model second differences near vs far from N=Z, A 17-56; nothing wired.",
+  "data": {
+    "summary": {
+      "n_near_N": 100,
+      "model_mean_d2_near_N": "-2.81679712000",
+      "ame_mean_d2_near_N": "-1.46812080900",
+      "model_std_d2_near_N": "13.6899278201",
+      "frac_flat_near_N": "0.0",
+      "n_near_Z": 99,
+      "model_mean_d2_near_Z": "-3.08287312121",
+      "ame_mean_d2_near_Z": "-1.79821590101",
+      "model_std_d2_near_Z": "13.6628813369",
+      "frac_flat_near_Z": "0.0404040404040",
+      "n_far_N": 191,
+      "model_mean_d2_far_N": "0.0262570523560",
+      "ame_mean_d2_far_N": "-0.461826140838",
+      "model_std_d2_far_N": "5.91082530247",
+      "frac_flat_far_N": "0.00523560209424",
+      "n_far_Z": 180,
+      "model_mean_d2_far_Z": "0.432753866667",
+      "ame_mean_d2_far_Z": "-1.38512261333",
+      "model_std_d2_far_Z": "7.47201108160",
+      "frac_flat_far_Z": "0.0222222222222",
+      "semf_far_signature_comparison": "1.39837923594",
+      "ame_far_minus_d2_mean": "0.923474377086",
+      "ratio_ame_to_semf": "0.660389079978"
+    },
+    "profile": {
+      "N_NmZ_-4": [
+        16,
+        "-1.1529797",
+        "0.59254064"
+      ],
+      "N_NmZ_-2": [
+        40,
+        "-1.0862872",
+        "-1.1906445"
+      ],
+      "N_NmZ_0": [
+        40,
+        "-4.7507071",
+        "-1.8202763"
+      ],
+      "N_NmZ_2": [
+        40,
+        "-0.61152605",
+        "-0.72841923"
+      ],
+      "N_NmZ_4": [
+        40,
+        "0.046990000",
+        "-0.68039395"
+      ],
+      "N_NmZ_6": [
+        40,
+        "0.10637757",
+        "-0.60300970"
+      ],
+      "N_NmZ_8": [
+        36,
+        "-0.18774511",
+        "-0.61882926"
+      ],
+      "N_NmZ_10": [
+        27,
+        "0.17484059",
+        "-0.43609329"
+      ],
+      "N_NmZ_12": [
+        8,
+        "-0.85821275",
+        "-1.2940656"
+      ],
+      "Z_NmZ_-4": [
+        14,
+        "4.7149658",
+        "0.90199254"
+      ],
+      "Z_NmZ_-2": [
+        39,
+        "-1.0019045",
+        "-1.2391865"
+      ],
+      "Z_NmZ_0": [
+        40,
+        "-5.3723394",
+        "-2.2844829"
+      ],
+      "Z_NmZ_2": [
+        40,
+        "-0.66682340",
+        "-1.3413544"
+      ],
+      "Z_NmZ_4": [
+        40,
+        "0.031521575",
+        "-1.5233998"
+      ],
+      "Z_NmZ_6": [
+        40,
+        "0.16647652",
+        "-1.5704497"
+      ],
+      "Z_NmZ_8": [
+        34,
+        "-0.12427318",
+        "-1.6613220"
+      ],
+      "Z_NmZ_10": [
+        25,
+        "-0.29581072",
+        "-1.9374923"
+      ],
+      "Z_NmZ_12": [
+        5,
+        "-0.54088300",
+        "-2.5545054"
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -18,6 +18,9 @@ Checked against the FULL-word R_k for p, n, 2H (H_3, H_3, H_6) and 3H (H_9). The
 for A <= 12, piece by piece. f = -Li_2^q(-.) (all R_k > 0). No fitting; AME B/A only for rank order.
 Run from the repository root: python3 computations/probes/mtower/f1_derived_pair_probe.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 import time
 from pathlib import Path
@@ -94,8 +97,8 @@ def main():
         print(f"{name:>4} {A:>2} {len(X.pieces(wa)):>4}/{len(X.pieces(wf)):<5} {s(Sa, 10):>16} {s(Sf, 10):>16} "
               f"{s(b, 10):>14} {s((La - Lf) / A, 10):>22}")
     print()
-    BA_REF = {"2H": 1.112, "3H": 2.827, "3He": 2.573, "4He": 7.074, "6Li": 5.332, "7Li": 5.606,
-              "8Be": 7.062, "9Be": 6.463, "10B": 6.475, "11B": 6.928, "12C": 7.680}
+    BA_REF = {"2H": _NI.AME2020_BA_H2_MEV, "3H": _NI.AME2020_BA_H3_MEV, "3He": _NI.AME2020_BA_He3_MEV, "4He": _NI.AME2020_BA_He4_MEV, "6Li": _NI.AME2020_BA_Li6_MEV, "7Li": _NI.AME2020_BA_Li7_MEV,
+              "8Be": _NI.AME2020_BA_Be8_MEV, "9Be": _NI.AME2020_BA_Be9_MEV, "10B": _NI.AME2020_BA_B10_MEV, "11B": _NI.AME2020_BA_B11_MEV, "12C": 7.680}
     ra = {k: i for i, k in enumerate(sorted(BA, key=BA.get))}
     rb = {k: i for i, k in enumerate(sorted(BA_REF, key=BA_REF.get))}
     nn = len(BA)

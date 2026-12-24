@@ -89,13 +89,13 @@ theorem exists_grt_layer {d : ℕ} (hd : 1 ≤ d) {E Φ x x' : F2}
 
 /-! ### Re-aligning a `K`-associator onto a prescribed rational one -/
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-- **Re-alignment.** Let `ε(E) = ε(Φ) = 1`, `1 ≤ d`, `d + 1 ≤ N`, and let `Φ + x` (`x ∈ FF d`)
 be any rational associator in `U4 (d + 1)` for `E`, group-like modulo `FF2 (d + 1)`. Then every
 group-like `K`-associator `Ψ` in `U4 N` with `Ψ ≡ 1 ⊗ Φ (mod FFK d)` can be replaced by a
 group-like `K`-associator `Ψ'` in `U4 N` with `Ψ' ≡ 1 ⊗ (Φ + x) (mod FFK (d + 1))`. -/
-theorem realign {d N : ℕ} (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {E Φ x : F2}
+theorem realign [Nontrivial K] {d N : ℕ} (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {E Φ x : F2}
     (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : FreeAlgebra.algebraMapInv Φ = 1)
     (hx : x ∈ FF d) (ha : AssocU4 (d + 1) E (Φ + x)) (hg : GL (d + 1) (Φ + x))
     {Ψ : K ⊗[ℚ] F2} (hK : AssocK K N E Ψ) (hGL : GLK K N Ψ)
@@ -138,7 +138,7 @@ def LevelInv (E : ℕ → F2) (d : ℕ) (Φ : F2) : Prop :=
 `E (d + 1)`; `realign` then moves the `K`-associator of every higher level `N` onto `Φ + x`,
 which is also an associator in `U4 (d + 1)` for `E N` because `E N ≡ E (d + 1)` modulo
 `FF (d + 1)` (`ExpFamily.assocU4_iff`). -/
-theorem levelStep {E : ℕ → F2} (hE : ExpFamily E) {d : ℕ} (hd : 1 ≤ d)
+theorem levelStep [Nontrivial K] {E : ℕ → F2} (hE : ExpFamily E) {d : ℕ} (hd : 1 ≤ d)
     {Φ : F2} (h : LevelInv K E d Φ) :
     ∃ x ∈ FF d, AssocU4 (d + 1) (E (d + 1)) (Φ + x) ∧ GL (d + 1) (Φ + x) ∧
       LevelInv K E (d + 1) (Φ + x) := by
@@ -153,14 +153,15 @@ theorem levelStep {E : ℕ → F2} (hE : ExpFamily E) {d : ℕ} (hd : 1 ≤ d)
     ((hE.assocU4_iff (by omega)).2 ha) hg hK' hGL' hm'
 
 /-- **A compatible sequence of rational associators from unrelated `K`-associators.** If for
-some field extension `K/ℚ` there is, for every `N ≥ 2`, a group-like `K`-associator for `E N`
+some nontrivial commutative `ℚ`-algebra `K` there is, for every `N ≥ 2`, a group-like
+`K`-associator for `E N`
 modulo `N` (`GroupLikeKAssociatorTower`, no compatibility between the `K`-associators), and `E`
 is a compatible family of exponentials, then there is one sequence `Φ : ℕ → ℚ⟨X, Y⟩` with
 `Φ N` an associator in `U4 N` for `E N` and group-like modulo `FF2 N` for every `N ≥ 2`, and
 `Φ (N + 1) − Φ N ∈ FF N` for every `N ≥ 1`. This is the conclusion of
 `rational_associator_compatible_of_tower` under the weaker hypothesis, and with a per-level
 exponential. -/
-theorem rational_associator_compatible_of_groupLikeTower {E : ℕ → F2}
+theorem rational_associator_compatible_of_groupLikeTower [Nontrivial K] {E : ℕ → F2}
     (hE : ExpFamily E) (hT : GroupLikeKAssociatorTower K E) :
     ∃ Φ : ℕ → F2, (∀ N, 2 ≤ N → AssocU4 N (E N) (Φ N) ∧ GL N (Φ N)) ∧
       ∀ N, 1 ≤ N → Φ (N + 1) - Φ N ∈ FF N := by
@@ -185,7 +186,7 @@ theorem rational_associator_compatible_of_groupLikeTower {E : ℕ → F2}
 
 /-- The compatibility hypothesis of `CompatibleGroupLikeKAssociatorTower` is not needed: the
 two towers give the same conclusion (here for the constant family `fun _ => E`). -/
-theorem rational_associator_compatible_of_tower_via_groupLike {E : F2}
+theorem rational_associator_compatible_of_tower_via_groupLike [Nontrivial K] {E : F2}
     (hE : FreeAlgebra.algebraMapInv E = 1) (hT : CompatibleGroupLikeKAssociatorTower K E) :
     ∃ Φ : ℕ → F2, (∀ N, 2 ≤ N → AssocU4 N E (Φ N) ∧ GL N (Φ N)) ∧
       ∀ N, 1 ≤ N → Φ (N + 1) - Φ N ∈ FF N :=

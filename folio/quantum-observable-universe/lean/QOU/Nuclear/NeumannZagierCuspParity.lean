@@ -46,7 +46,8 @@
      sublattice of the shortest-vector one. Parameterising on `s` with
      `s² = 3` rather than writing `Real.sqrt 3` is deliberate: it exhibits the
      hexagonal structure as a consequence of the DISCRIMINANT, which is the
-     actual content, and keeps the import surface to `Complex.Basic`.
+     actual content. The same goes for `i`: any element with `i² = -1`
+     works, so the statement is over any commutative ring `F` in which 2 is invertible (base ring §7c).
 
   4. `drift_ratio_exactly_four` — for an even quadratic shape
      `τ(u) = c₁ + c₃u²`, the drift at `2u` is exactly `4×` the drift at `u`.
@@ -76,7 +77,9 @@
   -- Ref: [leitner2026] QOU/QBeta/CuspShapeBarParity.lean  (the hexagonal lattice)
   -- Ref: [leitner2026] .beans/qou-yh67 (the NZ-1/2 binary, OPEN)
 -/
-import Mathlib.Data.Complex.Basic
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Algebra.Group.Invertible.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -121,38 +124,39 @@ to `τ₀` is `O(u²)`.
 This is the structural half of the probe's finding that the real modulus
 drift is second order: the quadratic suppression is forced by parity, not
 observed in the numbers. -/
-theorem oddFun_div_even {v : ℝ → ℝ} (hodd : ∀ x, v (-x) = -v x) (u : ℝ) :
+theorem oddFun_div_even {K : Type*} [DivisionMonoid K] [HasDistribNeg K] {v : K → K} (hodd : ∀ x, v (-x) = -v x) (u : K) :
     v (-u) / (-u) = v u / u := by
   rw [hodd u, neg_div_neg_eq]
 
 /-- The even-ness of `τ` in the form actually used downstream: the first-order
 coefficient of an even function vanishes, so writing `τ(u) = c₁ + c₃u²` omits
 no `u¹` term. Stated as the parity identity for the quadratic shape. -/
-theorem tauShape_even (c₁ c₃ u : ℝ) :
+theorem tauShape_even {K : Type*} [CommRing K] (c₁ c₃ u : K) :
     c₁ + c₃ * (-u) ^ 2 = c₁ + c₃ * u ^ 2 := by
   ring
 
 /-! ### 3. The exact lattice identity: NZ's cusp shape sits in the hexagonal
 lattice as an index-4 point -/
 
-variable (s : ℂ)
+variable {F : Type*} [CommRing F] [Invertible (2 : F)] (i s : F)
 
 /-- The corpus's cusp shape: a primitive 6th root of unity, written with its
 discriminant explicit. With `s² = 3` this is `e^{iπ/3} = (1 + i√3)/2`. -/
-noncomputable def omega : ℂ := (1 + Complex.I * s) / 2
+def omega : F := (1 + i * s) * ⅟2
 
 /-- Neumann-Zagier's cusp shape for 4₁: `τ₀ = 2√-3`, written with the
 discriminant explicit. With `s² = 3` this is `2i√3`. -/
-noncomputable def tau0 : ℂ := 2 * Complex.I * s
+def tau0 : F := 2 * i * s
 
 /-- **`ω` is a primitive 6th root of unity**, i.e. a root of the 6th
 cyclotomic polynomial `X² - X + 1`. Needs the discriminant `s² = 3`; this is
 where the hexagonal structure comes from. -/
-theorem omega_primitive_sixth (hs : s ^ 2 = 3) :
-    (omega s) ^ 2 - omega s + 1 = 0 := by
-  have hI : Complex.I ^ 2 = -1 := Complex.I_sq
+theorem omega_primitive_sixth (hI : i ^ 2 = -1) (hs : s ^ 2 = 3) :
+    (omega i s) ^ 2 - omega i s + 1 = 0 := by
   unfold omega
-  linear_combination (s ^ 2 / 4) * hI - (1 / 4 : ℂ) * hs
+  have e1 : (2 : F) * ⅟2 = 1 := mul_invOf_self 2
+  linear_combination ((⅟2 : F) ^ 2 * s ^ 2) * hI - (⅟2 : F) ^ 2 * hs
+    + ((⅟2 : F) * i * s - ⅟2 - 1) * e1
 
 /-- **The exact cross-check: `τ₀ = -2 + 4ω`.**
 
@@ -165,9 +169,10 @@ Note it holds for EVERY `s` — no discriminant hypothesis — because it is a
 statement about the change of basis, not about which quadratic field one is
 in. That is why it is an exact integer relation rather than a numerical
 agreement. -/
-theorem tau0_eq_lattice_point : tau0 s = -2 + 4 * omega s := by
+theorem tau0_eq_lattice_point : tau0 i s = -2 + 4 * omega i s := by
   unfold tau0 omega
-  ring
+  have e1 : (2 : F) * ⅟2 = 1 := mul_invOf_self 2
+  linear_combination (-(2 + 2 * i * s)) * e1
 
 /-- The index of that sublattice is 4: the change-of-basis matrix from
 `(1, ω)` to `(1, τ₀)` is `[[1, 0], [-2, 4]]`, of determinant 4. -/
@@ -180,7 +185,7 @@ exactly 4, whichever is right -/
 /-- The cusp shape to second order, with both coefficients free. Deliberately
 NOT specialised to `c₁ = 2√-3`, `c₃ = c₁/3` — those are numerical results of
 the probe, not theorems of this file. -/
-def tauQuad (c₁ c₃ u : ℝ) : ℝ := c₁ + c₃ * u ^ 2
+def tauQuad {K : Type*} [CommRing K] (c₁ c₃ u : K) : K := c₁ + c₃ * u ^ 2
 
 /-- **The `u` vs `2u` branches differ by exactly a factor of 4.**
 
@@ -192,7 +197,8 @@ moves the drift by a known factor and nothing else.
 
 Holds for all `c₁ c₃ u`, including the degenerate cases, since both sides
 scale together. -/
-theorem drift_ratio_exactly_four (c₁ c₃ u : ℝ) :
+theorem drift_ratio_exactly_four {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (c₁ c₃ u : K) :
     |tauQuad c₁ c₃ (2 * u) - c₁| = 4 * |tauQuad c₁ c₃ u - c₁| := by
   unfold tauQuad
   have h : c₁ + c₃ * (2 * u) ^ 2 - c₁ = 4 * (c₁ + c₃ * u ^ 2 - c₁) := by ring
@@ -202,7 +208,7 @@ theorem drift_ratio_exactly_four (c₁ c₃ u : ℝ) :
 /-- The drift itself is second order: it vanishes to first order in `u`.
 Stated as the exact quadratic dependence, which is what makes the derived
 drift an order of magnitude smaller than a first-order one. -/
-theorem drift_is_quadratic (c₁ c₃ u : ℝ) :
+theorem drift_is_quadratic {K : Type*} [CommRing K] (c₁ c₃ u : K) :
     tauQuad c₁ c₃ u - c₁ = c₃ * u ^ 2 := by
   unfold tauQuad; ring
 

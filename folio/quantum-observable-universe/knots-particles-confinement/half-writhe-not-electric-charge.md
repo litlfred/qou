@@ -1,0 +1,4 @@
+The half-writhe $Q$ of [the Coulomb-charge definition](#def:coulomb-charge) is not the electric charge of the particle words.
+
+- *Quarks.* Read as single crossings with opposite signs, the :refterm[up quark]{#up-quark} and :refterm[down quark]{#down-quark} would have writhes $+1$ and $-1$ against charges $+\tfrac{2}{3}$ and $-\tfrac{1}{3}$, and no linear map $Q = c\,w$ fits both. Up and down are now told apart by the strand weight and both carry a positive crossing, so their writhes are equal while their charges differ; the charge is not a function of the writhe at all.
+- *Nucleons.* The :refterm[proton]{#categorical-proton} and the :refterm[neutron]{#categorical-neutron} carry the same nucleon word $V^3 = (\sigma_i\sigma_{i+1}^{-1})^3$, which has writhe $0$; they differ only in which strands are up and down. Their charges are $1$ and $0$, so the charge is not a function of the writhe of the nucleon word, and $Q = w/2$ gives the proton charge $0$.

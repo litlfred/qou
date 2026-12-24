@@ -21,7 +21,7 @@ building that cone (46 ok, 2 up-to-date, 0 errors):
 
     'QOU.Mathlib.rskBurnsideHolds'        [propext, Classical.choice, Quot.sound]
     'QOU.Mathlib.card_pairs_eq_sum'       [propext, Classical.choice, Quot.sound]
-    'QOU.Mathlib.Schensted.rskEquiv'      [propext, Classical.choice, Quot.sound]
+    'Schensted.rskEquiv'      [propext, Classical.choice, Quot.sound]
 
 No `sorryAx`, no class binder. And the two statements are *definitionally* the
 same — `seminormalDim = QOU.Mathlib.dimSYT` (`Hoefsmit.lean`) and

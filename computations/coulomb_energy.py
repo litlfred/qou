@@ -178,7 +178,8 @@ UNIFORM_SPHERE_FACTOR = mp.mpf(3) / 5
 # SCOPE — where the derivation applies, and nowhere else:
 #   A ≤ 4  every nucleon sits in the l = 0 (0s) shell, 2 spin × 2 isospin, so the
 #          charge density IS an l = 0 density. f = 0.520011 is used.
-#   A ≥ 5  p-shell and higher occupy; no derived shape exists. The uniform ball
+#   A ≥ 5  p-shell and higher occupy. For 5 ≤ A ≤ 16 the derived p-shell f(Z) is now
+#          used (P-SHELL block below); above that no derived shape exists. The uniform ball
 #          3/5 stays, and it is still a classical import.
 # The cut is the derivation's own hypothesis (Pauli filling of 0s), not a choice
 # made against any residual.
@@ -198,6 +199,19 @@ S_SHELL_MAX_A = 4
 _QHANKEL_WITNESS = (Path(__file__).resolve().parent / "probes"
                     / "coulomb-shape-factor-qbessel-probe.witness.json")
 
+# P-SHELL (wired 2026-12-03, owner card "Wire derived p-shell Coulomb"; pre-registration
+# computations/probes/coulomb_pshell_wiring/preregistration.md). For 5 ≤ A ≤ 16 the
+# charge fills 0s² 0p^(Z−2); the same construction as the s-shell (ν = l + ½, step 1/q₀,
+# n = 0) gives f(Z), Z = 3..8, in coulomb_pshell_shape_probe.py (audit 2026-11-28).
+# Z ≤ 2 keeps the s-shell f. Z > 8, or A > 16, keeps the uniform ball, still an import.
+# It is derived, and it makes every p-shell mirror split WORSE at the open radius cell
+# c = 1 (7Li/7Be 16.6 → 27.8 %): reported as is, never tuned. shape="s_shell_then_ball"
+# reproduces the pre-2026-12-03 "derived" value at every A.
+P_SHELL_MAX_A = 16
+P_SHELL_MAX_Z = 8
+_PSHELL_WITNESS = (Path(__file__).resolve().parent / "probes"
+                   / "coulomb-pshell-shape.witness.json")
+
 
 @functools.lru_cache(maxsize=None)
 def _qhankel_shape_factor_str() -> str:
@@ -207,8 +221,46 @@ def _qhankel_shape_factor_str() -> str:
 
 
 def qhankel_shape_factor() -> "mp.mpf":
-    """f = 0.520011… evaluated at the active mp.mp.dps from the pre-registered witness."""
-    return mp.mpf(_qhankel_shape_factor_str())
+    """f = 0.520011…, the 0s q-Hankel shape factor (ν = ½, lattice step 1/q₀), at the
+    active mp.mp.dps.
+
+    EXACT (2026-12-04, milestone qou-sdx0): a certified cut over the whole lattice
+    (computations/qhankel_shape_exact.py), no longer the probe witness's 60-digit
+    string, which was right to 49 digits only (its lattice tail was cut at a
+    heuristic 1e-30).  The pre-registered definition is unchanged; the witness
+    stays the record of the pre-registration (`_qhankel_shape_factor_str`)."""
+    from q_parameter import q_at
+    from qhankel_shape_exact import qhankel_shape_factor_cached
+    from qou_substrate.exact import to_fraction
+    from fractions import Fraction
+    dps = mp.mp.dps
+    q0 = to_fraction(q_at(dps + 20))
+    return qhankel_shape_factor_cached(Fraction(1, 2), q0, dps)
+
+
+@functools.lru_cache(maxsize=None)
+def _pshell_shape_factor_strs() -> dict:
+    """Raw strings f(Z) for Z = 3..8 (pre-registered primary n_p = 0) from the witness."""
+    d = json.loads(_PSHELL_WITNESS.read_text(encoding="utf-8"))
+    return dict(d["data"]["rows"][d["data"]["selected"]])
+
+
+def pshell_shape_factor(Z: int) -> "mp.mpf":
+    """Derived 0s²0p^(Z−2) shape factor f(Z), 3 ≤ Z ≤ 8, at the active mp.mp.dps."""
+    if not 3 <= Z <= P_SHELL_MAX_Z:
+        raise ValueError(f"p-shell filling covers 3 <= Z <= {P_SHELL_MAX_Z}, got Z={Z}")
+    # EXACT (2026-12-04, milestone qou-sdx0): the pre-registered density, 2 electrons
+    # in 0s (ν = ½) and Z − 2 in 0p (ν = 3/2), n = 0, step 1/q₀, as a certified cut
+    # over the whole lattice (computations/qhankel_shape_exact.py).  The witness
+    # strings (`_pshell_shape_factor_strs`, lattice tail cut at 1e-25) agree to
+    # ≥ 40 digits and remain the record of the pre-registration.
+    from q_parameter import q_at
+    from qhankel_shape_exact import mixed_shape_factor_cached
+    from qou_substrate.exact import to_fraction
+    from fractions import Fraction
+    dps = mp.mp.dps
+    comps = ((Fraction(2, Z), Fraction(1, 2)), (Fraction(Z - 2, Z), Fraction(3, 2)))
+    return mixed_shape_factor_cached(comps, to_fraction(q_at(dps + 20)), dps)
 
 
 def uniform_ball_shape_factor() -> "mp.mpf":
@@ -217,11 +269,14 @@ def uniform_ball_shape_factor() -> "mp.mpf":
     return three_fifths * mp.sqrt(three_fifths)
 
 
-def shape_factor(A: int, shape: str = "derived") -> "mp.mpf":
+def shape_factor(A: int, shape: str = "derived", Z: "int | None" = None) -> "mp.mpf":
     """Canonical Coulomb shape factor f (E_C = f·Q²/r_rms) across the corpus.
 
     shape:
-      - "derived": q-Hankel 0s density for A ≤ 4, classical uniform ball (3/5)^{3/2} for A ≥ 5
+      - "derived": q-Hankel 0s density for A ≤ 4; for 5 ≤ A ≤ 16 and a given Z, the derived
+        p-shell f(Z) (3 ≤ Z ≤ 8) or the s-shell f (Z ≤ 2); otherwise the uniform ball.
+        Without Z above A = 4 there is no shell filling to read, so the ball is returned.
+      - "s_shell_then_ball": the pre-2026-12-03 "derived" (0s for A ≤ 4, ball above)
       - "uniform_ball": classical uniform ball (3/5)^{3/2} at all A
       - "qhankel": 0s q-Hankel density forced at any A (stated extrapolation outside A ≤ 4)
     """
@@ -229,8 +284,14 @@ def shape_factor(A: int, shape: str = "derived") -> "mp.mpf":
         return uniform_ball_shape_factor()
     if shape == "qhankel":
         return qhankel_shape_factor()
-    if shape == "derived":
+    if shape == "s_shell_then_ball":
         return qhankel_shape_factor() if A <= S_SHELL_MAX_A else uniform_ball_shape_factor()
+    if shape == "derived":
+        if A <= S_SHELL_MAX_A:
+            return qhankel_shape_factor()
+        if Z is not None and A <= P_SHELL_MAX_A and Z <= P_SHELL_MAX_Z:
+            return qhankel_shape_factor() if Z <= 2 else pshell_shape_factor(Z)
+        return uniform_ball_shape_factor()
     raise ValueError(f"unknown shape {shape!r}")
 
 
@@ -241,41 +302,187 @@ def alpha_em_hbar_c_mev_fm() -> "mp.mpf":
     return HBAR_C_MEV_FM / _alpha_em_inv_derived(Q_MP)
 
 
-def nuclear_radius_fm(A: int) -> "mp.mpf":
-    """R = λ̄_π · A^{1/3} fm — the uniform-charged-sphere radius.
+# ── the cell coefficient c (owner ruling 2026-12-04) ─────────────────────────
+# R = c·λ̄_π·A^{1/3}. Production c = q₀²: the unknot cell as two meridian steps of
+# unsigned holonomy q (owner-confirmed 2026-12-04 15:10:55Z; wired on the owner's
+# card 16:06:34Z). Conditional on `CellFibreSteps` (Lean, no instance). c = 1 was a
+# selected placeholder and is kept as cell="one" for comparison. Known cost: c(A)
+# runs from q₀² at A = 3 toward the FCC packing 0.829 at heavy A (audit
+# 2026-12-04-coulomb-alpha-one-radius-and-quasispin-preformation.md), so q₀² fixes
+# A ≤ 7 and undershoots ΔE_C at A ≥ 11. The A-law is the open part (qou-usft).
+CELL_CHOICES = ("q0sq", "one")
 
-    The length is CAL-3 derived (ℏc/m_π), not the empirical r₀ = 1.2 fm; see the
-    block above. A^{1/3} is still saturation scaling and is still wrong for
-    A ≤ 4 — at A = 3 this lands −19.7 % against the measured equivalent radius,
-    which is better than the empirical constant's −31.8 % but not right."""
-    return R0_FM * mp.mpf(A) ** (mp.mpf(1) / 3)
+
+def cell_coefficient(cell: str = "q0sq") -> "mp.mpf":
+    """Nuclear cell coefficient c in R = c·λ̄_π·A^{1/3}: q₀² (production) or 1."""
+    if cell == "q0sq":
+        from q_parameter import Q_MP
+        return mp.mpf(Q_MP) ** 2
+    if cell == "one":
+        return mp.mpf(1)
+    raise ValueError(f"unknown cell {cell!r}")
 
 
-def coulomb_energy_mev(Z: int, A: int, shape: str = "derived") -> "mp.mpf":
-    """Electrostatic energy E_C = f·Z(Z−1)·α_EM·ℏc/r_rms in MeV, r_rms = √(3/5)·r₀·A^{1/3}.
+def nuclear_radius_fm(A: int, cell: str = "q0sq") -> "mp.mpf":
+    """R = c·λ̄_π·A^{1/3} fm, c = q₀² by default (cell="one" gives the old c = 1).
 
-    f is the derived q-Hankel shape factor for A ≤ 4 and the uniform ball (3/5,
-    i.e. E_C = (3/5)·Z(Z−1)·α_EM·ℏc/R) above; see the SCOPE block. shape=
-    "uniform_ball" reproduces the pre-2026-11-27 value at every A.
+    The length is CAL-3 (ℏc/m_π), not the empirical r₀ = 1.2 fm; see the block
+    above. A^{1/3} is still saturation scaling and is the open part."""
+    return cell_coefficient(cell) * R0_FM * mp.mpf(A) ** (mp.mpf(1) / 3)
+
+
+# ── production for A ≥ 5: the FCC site sum (owner card 2026-12-07 13:37Z) ──────────────
+# Owner tap "Coulomb only, show binding cost" on "How should production Coulomb move to the
+# site-sum calculation?" (thread "Derive the mirror Coulomb shape factors", issue #12889).
+# Charges sit on the first A sites of the site-centred FCC ball: closed radial shells filled, the
+# open shell averaged over every choice of its filled sites (no tie-break), nearest-neighbour spacing d = (3/2)·λ̄_π, each a normalised Yukawa of range
+# a = λ̄_π/2 (strand-pair range, `CrossingStrandBondRangeHypothesis`). Two such charges repel by
+#     V(r) = (α ħc/r)·[1 − e^{−r/a}(1 + r/(2a))],
+# and the isospin average puts a proton pair on a given site pair with probability
+# Z(Z−1)/(A(A−1)) (Lean `pairProb_mul`), so E_C = Z(Z−1)·S(A)/(A(A−1)), S(A) = Σ_{i<j} V(r_ij).
+# Conditional on `QOU.Nuclear.CoulombSiteSum.SitePackedCharge` (no instance). The site sum of
+# PR #12624 (docs/audits/2026-12-07-coulomb-site-sum-all-mirror-pairs.md; 36 mirror pairs, median
+# 1.8 % against the ball's 23.2 %) filled the open shell by coordinate order; production averages
+# the open shell instead (preregistered, adopted whatever it scored): median 2.09 %, trend
+# ρ = +0.54, closed-shell A (13, 19, 43, 55) unchanged, A = 5 / 7 lower by 8.4 / 5.5 %.
+#   NOT DERIVED: the spacing d = (3/2)λ̄_π (bean qou-mbfv; no route derives it, 2026-12-07
+#   reports in the project files); the residual A-trend (ρ = +0.57) and the light p-shell
+#   odd-even staggering (A = 9 +10 %, A = 11 −10 %) are open.
+#   A ≤ 4 keeps the derived 0s q-Hankel shape at cell q₀²: that derivation's own scope is the
+#   filled 0s shell (S_SHELL_MAX_A); a rigid 3-site cluster is not an s-shell density.
+#   KNOWN COST, stated on the owner's card: E_C rises about 40 % at heavy A (²⁰⁸Pb 556 → 781 MeV)
+#   and the production strong part does not carry it, so the binding mean rises from about
+#   6 % to about 16 % until the strong-part shortfall is derived
+#   (docs/audits/2026-12-07-one-density-three-radii.md, V5).
+# Explicit shape= or cell= arguments select the ball (the pre-2026-12-07 production value).
+SITE_SUM_MIN_A = S_SHELL_MAX_A + 1
+SITE_SPACING_OVER_LAMBDA_PI = mp.mpf(3) / 2
+SITE_YUKAWA_RANGE_OVER_LAMBDA_PI = mp.mpf(1) / 2
+
+
+@functools.lru_cache(maxsize=None)
+def _fcc_shells(n: int) -> tuple:
+    """Radial shells of the site-centred FCC ball {x+y+z even}, innermost first, enough to hold n
+    sites: a tuple of (squared radius, tuple of sites)."""
+    import itertools
+    L = 2
+    while True:
+        pts = [p for p in itertools.product(range(-L, L + 1), repeat=3) if sum(p) % 2 == 0]
+        shells: dict = {}
+        for p in pts:
+            r2 = p[0] ** 2 + p[1] ** 2 + p[2] ** 2
+            if r2 <= L * L:  # every site of squared radius <= L^2 lies in the cube
+                shells.setdefault(r2, []).append(p)
+        out, tot = [], 0
+        for r2 in sorted(shells):
+            out.append((r2, tuple(sorted(shells[r2]))))
+            tot += len(shells[r2])
+            if tot >= n:
+                return tuple(out)
+        L += 2
+
+
+@functools.lru_cache(maxsize=None)
+def _site_pair_distances(A: int) -> tuple:
+    """Pair-distance weights {squared distance (lattice units, NN = 2): weight} for A sites.
+
+    Closed radial shells are filled; the m sites of the open shell (n sites) are AVERAGED over
+    all C(n, m) choices (2026-12-07, braid audit row 3: the former coordinate-order tie-break was
+    an arbitrary choice that moved ΔE_C by up to 12 % at A = 5). The average is the exchangeable
+    (S_A, q = 1) one production already uses for isospin: an inner-shell pair has weight 1,
+    an inner–open pair m/n, an open–open pair m(m−1)/(n(n−1)). Weights are exact Fractions.
+    Preregistration: project files coulomb-shape-2026-12-07/shell-average/PREREGISTRATION.md."""
+    from fractions import Fraction
+    shells = _fcc_shells(A)
+    inner: list = []
+    for _r2, sites in shells[:-1]:
+        inner.extend(sites)
+    open_shell = shells[-1][1]
+    m, n = A - len(inner), len(open_shell)
+    w_io = Fraction(m, n)
+    w_oo = Fraction(m * (m - 1), n * (n - 1)) if n > 1 else Fraction(0)
+
+    def d2(a, b):
+        return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2
+
+    cnt: dict = {}
+
+    def add(key, w):
+        if w:
+            cnt[key] = cnt.get(key, Fraction(0)) + w
+
+    for i in range(len(inner)):
+        for j in range(i + 1, len(inner)):
+            add(d2(inner[i], inner[j]), Fraction(1))
+    for a in inner:
+        for b in open_shell:
+            add(d2(a, b), w_io)
+    for i in range(n):
+        for j in range(i + 1, n):
+            add(d2(open_shell[i], open_shell[j]), w_oo)
+    return tuple(sorted(cnt.items()))
+
+
+@functools.lru_cache(maxsize=None)
+def _site_pair_sum_mev(A: int, dps: int) -> "mp.mpf":
+    """S(A) = Σ_{i<j} V(r_ij) in MeV at d = (3/2)λ̄_π, a = λ̄_π/2, derived α_EM."""
+    with mp.workdps(dps + 10):
+        lam = R0_FM
+        d = SITE_SPACING_OVER_LAMBDA_PI * lam
+        a = SITE_YUKAWA_RANGE_OVER_LAMBDA_PI * lam
+        ahc = alpha_em_hbar_c_mev_fm()
+        tot = mp.mpf(0)
+        for s, w in _site_pair_distances(A):
+            r = d * mp.sqrt(mp.mpf(s) / 2)
+            tot += (mp.mpf(w.numerator) / w.denominator) * ahc / r * (1 - mp.exp(-r / a) * (1 + r / (2 * a)))
+        return +tot
+
+
+def site_sum_coulomb_energy_mev(Z: int, A: int) -> "mp.mpf":
+    """FCC site-sum Coulomb E_C = Z(Z−1)·S(A)/(A(A−1)) in MeV (Conditional, SitePackedCharge)."""
+    if Z < 2 or A < 2:
+        return _as_formattable_mpf(mp.mpf(0))
+    S = _site_pair_sum_mev(A, mp.mp.dps)
+    return _as_formattable_mpf(mp.mpf(Z * (Z - 1)) * S / (A * (A - 1)))
+
+
+def coulomb_energy_mev(Z: int, A: int, shape: "str | None" = None,
+                       cell: "str | None" = None) -> "mp.mpf":
+    """Production Coulomb energy E_C(Z, A) in MeV.
+
+    Default (no shape, no cell): the FCC site sum for A ≥ 5 (owner card 2026-12-07,
+    `site_sum_coulomb_energy_mev`), the derived 0s q-Hankel ball at cell q₀² for A ≤ 4.
+
+    With shape= or cell= given: the ball E_C = f·Z(Z−1)·α_EM·ℏc/r_rms, r_rms = √(3/5)·c·λ̄_π·A^{1/3}
+    (the pre-2026-12-07 production value; defaults shape="derived", cell="q0sq").
+    f is the derived q-Hankel shape factor for A ≤ 4, the derived p-shell f(Z) for
+    5 ≤ A ≤ 16 with Z ≤ 8, and the uniform ball (3/5)^{3/2} above; see the SCOPE and P-SHELL
+    blocks. shape="uniform_ball" reproduces the pre-2026-11-27 value at every A;
+    shape="s_shell_then_ball" the pre-2026-12-03 one; cell="one" the pre-2026-12-04 one.
 
     Z = proton number, A = mass number. Returns 0 for Z < 2 (no proton pair).
     This is the energy by which the EM repulsion REDUCES the net nuclear binding.
-
-    Returns an `mpf`, not a float — strictly more precise than the previous
-    float64 return, so callers that wrap it in `mp.mpf(str(...))` are unaffected."""
+    Returns an `mpf`."""
     if Z < 2 or A < 1:
         return _as_formattable_mpf(mp.mpf(0))
-    r_rms = mp.sqrt(UNIFORM_SPHERE_FACTOR) * nuclear_radius_fm(A)
+    if shape is None and cell is None and A >= SITE_SUM_MIN_A:
+        return site_sum_coulomb_energy_mev(Z, A)
+    shape = "derived" if shape is None else shape
+    cell = "q0sq" if cell is None else cell
+    r_rms = mp.sqrt(UNIFORM_SPHERE_FACTOR) * nuclear_radius_fm(A, cell)
     return _as_formattable_mpf(
-        shape_factor(A, shape) * Z * (Z - 1) * alpha_em_hbar_c_mev_fm() / r_rms
+        shape_factor(A, shape, Z) * Z * (Z - 1) * alpha_em_hbar_c_mev_fm() / r_rms
     )
 
 
-def mirror_displacement_mev(Z_hi: int, Z_lo: int, A: int, shape: str = "derived") -> "mp.mpf":
+def mirror_displacement_mev(Z_hi: int, Z_lo: int, A: int, shape: "str | None" = None,
+                            cell: "str | None" = None) -> "mp.mpf":
     """Coulomb displacement energy ΔE_C = E_C(Z_hi, A) − E_C(Z_lo, A) for a mirror
     pair at fixed A (Z_hi > Z_lo). Positive: the higher-Z member is less bound by ΔE_C.
-    On a charge-symmetric strong core this equals the mirror binding split B(lo) − B(hi)."""
-    return _as_formattable_mpf(coulomb_energy_mev(Z_hi, A, shape) - coulomb_energy_mev(Z_lo, A, shape))
+    On a charge-symmetric strong core this equals the mirror binding split B(lo) − B(hi).
+    Same model selection as `coulomb_energy_mev`."""
+    return _as_formattable_mpf(coulomb_energy_mev(Z_hi, A, shape, cell)
+                               - coulomb_energy_mev(Z_lo, A, shape, cell))
 
 
 if __name__ == "__main__":

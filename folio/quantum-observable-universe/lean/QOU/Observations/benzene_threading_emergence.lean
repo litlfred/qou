@@ -6,8 +6,8 @@ import Mathlib.Tactic.Linarith
 /-!
 # QOU.Molecular.benzene_threading_emergence
 
-**Proposition (conditional on [`conj:q-integer-mass-formula`])**
-([`prop:benzene-threading-emergence`](../../../quantum-observable-universe/molecular-construction/benzene-threading-emergence.md)):
+**Conjecture (conditional on [`conj:q-integer-mass-formula`])**
+([`conj:benzene-threading-emergence`](../../../quantum-observable-universe/molecular-construction/benzene-threading-emergence.md)):
 *The LP dual of the benzene molecular braid in `H₁₂₀(q)` selects the
 threading link `T(2,6) = (σ₁σ₂⋯σ₅)²` as the optimal π-electron
 configuration.*
@@ -29,7 +29,7 @@ none is a projected conclusion field:
   (`DihedralGroup.card`). The `symmetry_order` field is *defined* to be
   this cardinality.
 * **(iii) Alexander weight non-vanishing.** The `.md` gives the value
-  `Δ_{T(2,6)}(q) = (q³ − q⁻³)/(q − q⁻¹) = [3]_{q²} = q² + 1 + q⁻²`.
+  `Δ_{T(2,6)}(q) = (q³ − q⁻³)/(q − q⁻¹) = [3]_q = q² + 1 + q⁻²`.
   The context carries that evaluation as a *definitional input*
   (`alexander_weight_def`), and `alexander_weight ≠ 0` is **derived**
   by positivity of `q² + 1 + (q²)⁻¹` over `ℝ`
@@ -55,7 +55,7 @@ verbatim in the conclusion.
 ## Base ring (§7c)
 
 `q` is the Hecke deformation parameter, `alexander_weight` its Alexander
-evaluation `[3]_{q²} = q² + 1 + q⁻²`, and `Φ₁` the LP objective. The proofs
+evaluation `[3]_q = q² + 1 + q⁻²`, and `Φ₁` the LP objective. The proofs
 need division, an order and `positivity`/`linarith` -- an ordered field -- but
 nothing archimedean, so the scalars are a generic `R` and the substrate
 evaluation is `R := ℝ`.
@@ -102,7 +102,7 @@ class BenzeneThreadingEmergenceContext (R : Type*) [Field R] [LinearOrder R]
   /-- Alexander polynomial weight of the threading configuration at `q`. -/
   alexander_weight : R
   /-- The Alexander evaluation (definitional input, from the `.md`):
-      `Δ_{T(2,6)}(q) = (q³ − q⁻³)/(q − q⁻¹) = [3]_{q²} = q² + 1 + q⁻²`. -/
+      `Δ_{T(2,6)}(q) = (q³ − q⁻³)/(q − q⁻¹) = [3]_q = q² + 1 + q⁻²`. -/
   alexander_weight_def : alexander_weight = q ^ 2 + 1 + (q ^ 2)⁻¹
   /-- `Φ₁` of each candidate π-electron configuration. -/
   Phi1_config : BenzeneConfig → R
@@ -120,7 +120,7 @@ class BenzeneThreadingSelection (ctx : BenzeneThreadingEmergenceContext R) : Pro
       ctx.Phi1_config BenzeneConfig.threading ≤ ctx.Phi1_config c
 
 /-- **Alexander weight positivity — derived sorry-free.**  The `.md`'s
-    evaluation `Δ_{T(2,6)}(q) = [3]_{q²} = q² + 1 + q⁻²` is strictly
+    evaluation `Δ_{T(2,6)}(q) = [3]_q = q² + 1 + q⁻²` is strictly
     positive over any ordered field (each summand is non-negative and the middle term
     is `1`; at `q = 0` the inverse vanishes by convention and the value
     is `1`).  Genuine derivation from the definitional input, not a
@@ -156,7 +156,7 @@ theorem benzene_resonance_nonneg (ctx : BenzeneThreadingEmergenceContext R)
     * (ii) `symmetry_order = 12` — *derived* via `DihedralGroup.card`,
       `|D₆| = 2·6 = 12`;
     * (iii) `alexander_weight ≠ 0` — *derived* from the definitional
-      Alexander evaluation `[3]_{q²} = q² + 1 + q⁻²` by positivity
+      Alexander evaluation `[3]_q = q² + 1 + q⁻²` by positivity
       (`benzene_alexander_weight_pos`);
     * (iv) `0 ≤ Φ₁^{Kekulé} − Φ₁^{T(2,6)}` — *derived* by instantiating
       the §3b-cond LP-dual selection hypothesis at Kekulé

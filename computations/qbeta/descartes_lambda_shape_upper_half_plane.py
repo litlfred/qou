@@ -44,6 +44,9 @@ absolute-mass route (computations/canonical_mass.py) does not use xi at all.
 auditOnly: no witness emitted -- this is a consistency/non-degeneracy check, not
 a new production number.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import cmath
 import math
 
@@ -68,7 +71,7 @@ Q_MUON_LIVE_STR = str(_q_muon_at(50))
 # ideal-layer CAL-2 proxy pin.  Both are checked so the conclusion is not
 # anchor-specific.
 ANCHORS = [
-    ("proton (experimental, default)", 1.1099785827513808),
+    ("proton (experimental, default)", _NI.Q0_PROTON_PIN_16DP),
     ("muon (ideal CAL-2 proxy)", float(Q_MUON_LIVE_STR)),
 ]
 
@@ -192,7 +195,7 @@ def main():
     # Catalan G = Vol of the (pi/4, pi/4, pi/2) tetrahedron, since Lambda(pi/2)=0
     # and Lambda(pi/4) = G/2.  That triple is the regular ideal OCTAHEDRON's,
     # i.e. L6a4's unique symmetric point (L6a4AngleStructure), and Vol(B_3)=8G.
-    G = 0.915965594177219015054603514932
+    G = _NI.CATALAN
     print("\n--- OBSERVATION 1 (NEAR-MATCH, not an identity, NOT wired) ---")
     print(f"  z_q            = {z.real:+.9f} {z.imag:+.9f}i   (near i, not i)")
     print(f"  tet angles     = ({a1:.9f}, {a2:.9f}, {a3:.9f})")

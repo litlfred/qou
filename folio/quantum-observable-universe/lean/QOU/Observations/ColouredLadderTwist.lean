@@ -46,7 +46,7 @@ theorem twistExp_top (n : ℤ) : twistExp2 n (3 * n) = -12 * n := by
   unfold twistExp2; ring
 
 /-- The rep-theoretic input, as data: the ladder masses are a finite sum of geometric terms. -/
-structure TwistDecomposition (K : Type*) [Field K] (ι : Type*) [Fintype ι] where
+structure TwistDecomposition (K : Type*) [CommRing K] (ι : Type*) [Fintype ι] where
   /-- coefficients `a_J` -/
   a : ι → K
   /-- ratios `r_J` -/

@@ -8,6 +8,8 @@ description: >
   CORRECTNESS antipatterns (P1-P16) from PERFORMANCE antipatterns
   (P17-P30). Produces a ranked workplan citing concrete files+lines.
 allowed-tools: Read Bash Grep Glob Edit Write Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Compute Audit Skill
@@ -46,8 +48,8 @@ numerical equivalence at q₀ before/after.
    - Cite the matching pattern (P-id) from the catalogue below.
    - Cite a prior successful instance from `docs/audits/`.
    - Provide a numerical-equivalence cross-check at q₀.
-6. Update `proof-objects.json` only if a content block's witness
-   changes — pure perf changes do not change formalization status.
+6. Pure perf changes do not change formalization status. (The legacy
+   `proof-objects.json` index was retired to the Recycle Bin on 2026-12-22 (fsh-guts `retired-legacy-indexes/`).)
 
 ## The 30 Patterns (extracted from 50-commit review, 2026-04 → 2026-05)
 

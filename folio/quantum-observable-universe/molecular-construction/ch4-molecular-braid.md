@@ -1,1 +1,1 @@
-**Methane** $CH_4$ is the **:defterm[molecular braid]{#ch4-molecular-braid}** of one carbon atom $C(6, 6)$ and four hydrogen atoms $H_1, H_2, H_3, H_4$, each sharing one :refterm[electron]{#electron-knot} pair with the carbon (four single bonds).
+**Methane** $CH_4$ is the **:defterm[methane molecular braid]{#ch4-molecular-braid}**, the :refterm[molecular braid]{#molecular-braid} of one carbon atom $C(6, 6)$ and four hydrogen atoms $H_1, H_2, H_3, H_4$, each sharing one :refterm[electron]{#electron-knot} pair with the carbon (four single bonds).

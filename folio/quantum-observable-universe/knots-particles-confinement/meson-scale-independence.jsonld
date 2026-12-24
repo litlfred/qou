@@ -12,7 +12,7 @@
   ],
   "label": "prop:meson-scale-independence",
   "kind": "proposition",
-  "title": "The meson mass scale $m_\\pi$ is independent of $(m_\\mathfrak{e}, q_0)$",
+  "title": "Mass ratios do not fix the meson scale $m_\\pi$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-meson",
     "papers/quantum-observable-universe/blocks/prop-frobenius-lepton-meson-bridge",
@@ -20,7 +20,9 @@
   ],
   "cites": [
     "references/jones1987",
-    "references/wenzl1988c"
+    "references/wenzl1988c",
+    "references/gromov1982",
+    "references/thurston1978"
   ],
   "tags": [
     "meson",

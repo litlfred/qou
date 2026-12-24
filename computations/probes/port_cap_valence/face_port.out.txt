@@ -1,0 +1,6 @@
+A=16 cap: mean total=10.6055 max=16.468
+A=16 R-b: mean total=10.6638 max=17.2847
+A=80 cap: mean total=12.0424 max=17.4379
+A=80 R-b: mean total=13.2287 max=20.0575
+A=208 cap: mean total=12.8026 max=17.923 interior: edge=3.0 face=12.0 total=15.0
+A=208 R-b: mean total=14.4667 max=20.4686 interior: edge=6.0 face=12.0 total=18.0

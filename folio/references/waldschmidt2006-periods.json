@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "waldschmidt2006-periods",
+  "type": "article-journal",
+  "title": "Transcendence of periods: the state of the art",
+  "author": [
+    {
+      "family": "Waldschmidt",
+      "given": "Michel"
+    }
+  ],
+  "container-title": "Pure and Applied Mathematics Quarterly",
+  "volume": "2",
+  "issue": "2",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "note": "Survey of transcendence and algebraic independence of periods, including Gamma values at rational points. Cited in the Rohrlich-Lang literature check, docs/audits/2026-12-04-rohrlich-lang-gaps-literature.md. Title and venue checked via web search (2026-12-04); full text not read, pages not checked."
+}

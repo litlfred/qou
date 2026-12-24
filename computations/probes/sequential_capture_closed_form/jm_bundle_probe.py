@@ -113,7 +113,7 @@ def main():
                            "commutes_with_e_k": [k for k in range(w - 1) if com[k]]}
                     rows.append(row)
                     print(row, flush=True)
-    out = {"bean": "qou-sv7h", "preregistration": "PREREGISTRATION.md", "q": "3/2 (exact fmpq)",
+    out = {"q0Anchor": "independent", "bean": "qou-sv7h", "preregistration": "PREREGISTRATION.md", "q": "3/2 (exact fmpq)",
            "convention": "D (TL quotient)", "controls": ctl, "rows": rows,
            "summary": {"H2_all": all(r["H2_central"] for r in rows),
                        "H1_all": all(r["H1_senders_commute"] for r in rows),

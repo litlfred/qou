@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gouldlekatsas2005",
+  "type": "article",
+  "title": "Some twisted results",
+  "author": [
+    {
+      "family": "Gould",
+      "given": "M. D."
+    },
+    {
+      "family": "Lekatsas",
+      "given": "T."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "publisher": "arXiv",
+  "number": "math/0504184",
+  "URL": "https://arxiv.org/pdf/math/0504184",
+  "note": "Light-ingest 2026-12-06: arXiv preprint (year from the identifier). Section 4: a twist F is an invertible element of H⊗H satisfying the counit property; H with coproduct Delta_F = F Delta F^-1 is again a quasi-bialgebra with the same counit. Underlying algebra unchanged is an inference, not the paper's wording."
+}

@@ -1,13 +1,4 @@
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.NumberTheory.ArithmeticFunction
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence.BorelSummableOfGevrey1
 
 /-!
 # QOU.MassTheory.McSpiritRolenModularResurgence — McSpirit–Rolen, Corollary 1.6 (modular resurgent series)
@@ -56,7 +47,7 @@ variable `z + d/c` in direction `π/2`; for Types 5 and 6, the expansion at `0` 
 1. *(c), "recovers".* The paper's own Prop. (eisenstein med), §3.2, gives
    `g = S^{π/2}_med(φ₀) + (1/2√z) ∫_Γ e^{−u/z} (−4 + 2 log(8πiu))/(2πiu) du/√(πu)`, i.e. median
    resummation of the power series `φ₀` recovers `g` only up to a term coming from the singular
-   leading part `−8 (log(−2πiz) − γ)/(2πiz)` of the expansion (Prop. (eisenstein asymptotic)).
+   leading part `−4 (log(−2πiz) − γ)/(2πiz)` (printed with `−8`, erratum (d)) of the expansion (Prop. (eisenstein asymptotic)).
    We read (c) as: `g = (singular part) + S_med(φ₀)`, i.e. the singular part resums to itself.
    That identification of the contour integral with the singular part is **our reading**, not
    checked against the source (the contour `Γ` is only a figure).
@@ -90,6 +81,26 @@ cusp form has `s = ½`, so (b) is vacuous. Used in `McSpiritRolenCor16b`.
 (c) *Weight range, a choice between two printed ranges* (source issue 3). Thm 1.5's
 `2 − κ ∈ ½ + ℕ₀` is used, not Cor. 1.2's `k ∈ ½ + ℕ`. Used in `HalfIntegralCuspForm`.
 
+(d) *The singular part of the Type-6 expansion.* Printed: `−8 (log(−2πiz) − γ)/(2πiz)`. With
+`t = −2πiz`, `Σ d(n) e^{−nt} = (γ − log t)/t + ¼ + O(t)`, so `1 − 4 Σ d(n) qⁿ` has singular part
+`4 (log t − γ)/t`, constant `−4` in the printed form (checked numerically at `t = 0.02, 0.01`).
+With `−8` no power series satisfies `IsAsymptoticAt` in (c), so (c) would say nothing. Used in
+`type6Singular`.
+
+(e) *Cor. 1.6 (a), the group.* The source gives the multiplier of `f̃` through the Kronecker symbol
+`(c/d)` without a convention for `d < 0`, and `HalfIntegralCuspForm.μ` is given for `d > 0` only.
+Asking quantum modularity for every `γ ∈ Γ₀(N)` would then be false, since `μ γ` is free for
+`d < 0`. Used: `γ ∈ Γ₀(N)` with `d > 0`. Used in `McSpiritRolenCor16a`.
+
+(f) *Cor. 1.6 (a), the L-function condition.* Fantini–Rella's definition of a modular resurgent
+series (arXiv:2404.11550v3, Defs. 3.1 and 3.2; adopted by the owner on 2026-12-23) asks the Stokes
+constants to be the coefficients of an L-function with an Euler product. For a Type-4 Eichler
+integral they are a constant times `a(m) ζ^{am}` (§3.1), so the cusp form's coefficients would
+have to be multiplicative. Tunnell's weight-`3/2` form `η(8z) η(16z) θ(2z)` on `Γ₀(128)` has
+`a(3) a(11) = -4 ≠ 4 = a(33)` (`Tunnell.not_multiplicative`, in `MathlibExt/TunnellCoefficients.lean`), so (a) is false as
+printed under that definition. Owner ruling 2026-12-24: record this, then prove (a) under the
+definition without the Euler product. `ResurgenceTheory.ModularResurgent` stays abstract here.
+
 ## Provenance
 
 Source: McSpirit–Rolen, arXiv:2505.00799v2, from the TeX source held at
@@ -101,42 +112,16 @@ group is `SL₂(ℤ)` and `Γ₀(N) ⊂ SL₂(ℤ)`, as in the source; Gevrey co
 parameter are real.
 
 The cited result is the named hypothesis `McSpiritRolenCor16`; no axiom, no `sorry`.
+
+The earlier steps of this file are a chain of modules under `McSpiritRolenModularResurgence/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 type6_summable
 -/
 
 namespace QOU.MassTheory.McSpiritRolenModularResurgence
-
 open Complex Filter Topology Asymptotics
 open scoped Real
-
-/-! ## Formal power series: Gevrey-1 and the Borel transform (§2.1) -/
-
-/-- **Definition 2.1.** `φ = Σ aₙ zⁿ` is Gevrey-1 if `|aₙ| ≤ A Bⁿ Γ(n + 1)` (`Γ(n + 1) = n!`). -/
-def IsGevrey1 (φ : PowerSeries ℂ) : Prop :=
-  ∃ A B : ℝ, 0 < A ∧ 0 < B ∧ ∀ n, ‖PowerSeries.coeff n φ‖ ≤ A * B ^ n * (n.factorial : ℝ)
-
-/-- **Definition 2.2.** The Borel transform with shift `κ`: `Σ aₙ zⁿ ↦ Σ aₙ / Γ(n + κ) uⁿ`. -/
-noncomputable def borel (κ : ℂ) (φ : PowerSeries ℂ) : PowerSeries ℂ :=
-  PowerSeries.mk fun n => PowerSeries.coeff n φ / Complex.Gamma (n + κ)
-
-/-- **Lemma 2.3.** The Borel transform of a Gevrey-1 series converges absolutely on a disc
-about `0`. -/
-theorem borel_summable_of_gevrey1 {φ : PowerSeries ℂ} (h : IsGevrey1 φ) :
-    ∃ r : ℝ, 0 < r ∧ Summable fun n => ‖PowerSeries.coeff n (borel 1 φ)‖ * r ^ n := by
-  obtain ⟨A, B, hA, hB, hb⟩ := h
-  refine ⟨1 / (2 * B), by positivity, ?_⟩
-  have hgeo : Summable fun n : ℕ => A * (1 / 2 : ℝ) ^ n :=
-    summable_geometric_two.mul_left A
-  refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_) hgeo
-  have hfac : (0 : ℝ) < n.factorial := by exact_mod_cast Nat.factorial_pos n
-  have hcoeff : PowerSeries.coeff n (borel 1 φ) = PowerSeries.coeff n φ / (n.factorial : ℂ) := by
-    simp [borel, Complex.Gamma_nat_eq_factorial]
-  rw [hcoeff, norm_div, Complex.norm_natCast]
-  have h1 : ‖PowerSeries.coeff n φ‖ / (n.factorial : ℝ) ≤ A * B ^ n := by
-    rw [div_le_iff₀ hfac]; exact hb n
-  calc ‖PowerSeries.coeff n φ‖ / (n.factorial : ℝ) * (1 / (2 * B)) ^ n
-      ≤ A * B ^ n * (1 / (2 * B)) ^ n := by gcongr
-    _ = A * (1 / 2) ^ n := by
-      rw [mul_assoc, ← mul_pow]; congr 2; field_simp
 
 /-- The asymptotic expansion of `g` at the real point `x` along the vertical geodesic
 `z = x + it`, `t → 0⁺`, in the variable `z − x` (§2.1). -/
@@ -260,10 +245,11 @@ theorem type6_summable {z : ℂ} (hz : z ∈ upperHalf) :
 noncomputable def eulerGamma : ℝ :=
   limUnder atTop fun n : ℕ => (∑ k ∈ Finset.range n, (1 : ℝ) / (k + 1)) - Real.log n
 
+-- Erratum (d): constant `−4`, not the printed `−8`.
 /-- The singular leading part of the Type-6 expansion at `0`,
-`−8 (log(−2πiz) − γ)/(2πiz)` (Prop. (eisenstein asymptotic), §3.1). -/
+`−4 (log(−2πiz) − γ)/(2πiz)` (Prop. (eisenstein asymptotic), §3.1, with the constant corrected). -/
 noncomputable def type6Singular (z : ℂ) : ℂ :=
-  -8 * (Complex.log (-2 * π * I * z) - eulerGamma) / (2 * π * I * z)
+  -4 * (Complex.log (-2 * π * I * z) - eulerGamma) / (2 * π * I * z)
 
 /-! ## The resurgence foundation (§2.1; "modular resurgent" from [15]) -/
 
@@ -283,13 +269,14 @@ structure ResurgenceTheory where
     (∀ w : ℂ, ‖w‖ < r → HasSum (fun n => PowerSeries.coeff n φ * w ^ n) (F w)) →
     ∀ (θ : ℝ) (z : ℂ), ‖z‖ < r → 0 < (z * Complex.exp (-(θ : ℂ) * I)).re → medianResum φ θ z = F z
 
+-- Erratum (e): quantum modularity is asked for `γ` with `d > 0`, where `F.μ` is given.
 /-- **(a)** Eichler integrals of half-integral-weight cusp forms. -/
 def McSpiritRolenCor16a (R : ResurgenceTheory) : Prop :=
   ∀ (N m : ℕ) (F : HalfIntegralCuspForm N m),
     (∀ γ ∈ Gamma0 N, γ.c ≠ 0 → ∀ φ, IsAsymptoticAt F.eichler (-(γ.d : ℝ) / γ.c) φ →
       R.ModularResurgent φ ∧
         ∀ z ∈ upperHalf, F.eichler z = R.medianResum φ (π / 2) (z + γ.d / γ.c)) ∧
-    IsHolQMF F.eichler (2 - ((m : ℂ) + 1 / 2)) (Gamma0 N) F.μ
+    IsHolQMF F.eichler (2 - ((m : ℂ) + 1 / 2)) {γ ∈ Gamma0 N | 0 < γ.d} F.μ
 
 -- Erratum (b): stated as printed; vacuous on `SL₂(ℤ)` (no Maass cusp form with `s = ½`).
 /-- **(b)** Periodic functions of Maass waveforms with `s = ½` on `SL₂(ℤ)` (weight `κ = 1`). -/

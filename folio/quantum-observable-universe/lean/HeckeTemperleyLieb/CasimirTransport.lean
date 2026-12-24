@@ -25,16 +25,17 @@ That is exactly the hypothesis `casimir_eq_of_dual_pair` asks a caller to
 supply, so with this the Casimir of any trace on a split algebra is computable
 block by block.
 
-Generic over `[Field K]`, `[Ring A]`, `[Algebra K A]` per §7c.
+Generic over `[CommRing K]`, `[Ring A]`, `[Algebra K A]` per §7c.
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open Matrix
 
 section Transport
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
 variable {A : Type*} [Ring A] [Algebra K A]
@@ -55,7 +56,7 @@ noncomputable def pullbackUnitDual (E : A ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     survives the transport and the product-side expansion applies at `E y`. -/
 theorem sum_pullback_expansion (E : A ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (t : A →ₗ[K] K) (ht : ∀ x y : A, t (x * y) = t (y * x)) (a : ∀ i, J i)
-    (hc : ∀ i, traceWeight E t a i ≠ 0) (y : A) :
+    (hc : ∀ i, IsUnit (traceWeight E t a i)) (y : A) :
     (∑ p : (i : ι) × (J i × J i),
         t (pullbackUnit E p * y) • pullbackUnitDual E (traceWeight E t a) p) = y := by
   classical

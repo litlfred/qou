@@ -30,6 +30,13 @@ Audit-only; no wiring.  mpmath end to end (no float64 anywhere, per AGENTS.md).
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import subprocess
 import sys
@@ -39,6 +46,8 @@ from pathlib import Path
 import mpmath as mp
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
+from fractions import Fraction  # noqa: E402
+from closed_form_cuts import logsine_phi_integral  # noqa: E402
 
 
 def phi(x):
@@ -50,13 +59,15 @@ def phi_deriv(x):
 
 
 def interior_defect(h, n):
-    """S(h, n): the interior cells i = 1 .. n-1 (the cells covering [h, nh])."""
-    total = mp.mpf(0)
-    for i in range(1, n):
-        lo = i * h
-        hi = (i + 1) * h
-        total += mp.quad(lambda u: phi(hi) - phi(u), [lo, hi])
-    return total
+    """S(h, n): the interior cells i = 1 .. n-1 (the cells covering [h, nh]).
+
+    h = pi/N. In CLOSED FORM, no quadrature: the integrals of phi over the cells
+    telescope to int_h^{nh} phi = Lambda(h) - Lambda(nh) - [u log u - u]_h^{nh}
+    (closed_form_cuts.logsine_phi_integral, Clausen cuts at rational multiples
+    of pi), so S = h * sum_i phi((i+1)h) - int_h^{nh} phi."""
+    N = Fraction(int(mp.nint(mp.pi / h)))
+    riemann = h * mp.fsum(phi((i + 1) * h) for i in range(1, n))
+    return riemann - logsine_phi_integral(1 / N, n / N)
 
 
 def main() -> int:
@@ -151,7 +162,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=1) + "\n")
+    atomic_write_json(out, witness, indent=1, ensure_ascii=True)
     print(f"  witness -> {out.name}")
     return 0 if (all_hold and order_two and term_matches_old) else 1
 

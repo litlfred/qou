@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "niu-kamien2026-laves",
+  "type": "article",
+  "title": "Variations on the three-sphere: Laves' labyrinth lopped",
+  "author": [
+    {
+      "family": "Niu",
+      "given": "Lauren"
+    },
+    {
+      "family": "Kamien",
+      "given": "Randall D."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2604.12971",
+  "note": "Referenced source (text withheld, fair use): library/niu-kamien2026-laves/. Uploaded copy: 2604.12971v1.pdf."
+}

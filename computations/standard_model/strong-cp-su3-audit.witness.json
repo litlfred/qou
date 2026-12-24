@@ -1,0 +1,233 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-19T12:01:18.633885+00:00",
+  "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "assertions": [
+    {
+      "name": "nearest_neighbor_im_det_I_pm_K_vanishes",
+      "computed": "1.0",
+      "expected": "1.0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "StrongCPNearestNeighborSU3.nearest_neighbor_cayley_det_real_and_equal"
+    },
+    {
+      "name": "nearest_neighbor_det_I_plus_K_equals_det_I_minus_K",
+      "computed": "1.0",
+      "expected": "1.0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "StrongCPNearestNeighborSU3.nearest_neighbor_cayley_det_real_and_equal"
+    },
+    {
+      "name": "nearest_neighbor_su3_unitarity_below_1e_minus_88",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StrongCPNearestNeighborSU3.nearest_neighbor_cayley_su3_unitarity_and_unit_det"
+    },
+    {
+      "name": "nearest_neighbor_su3_unit_determinant",
+      "computed": "1.0",
+      "expected": "1.0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "StrongCPNearestNeighborSU3.nearest_neighbor_cayley_su3_unitarity_and_unit_det"
+    },
+    {
+      "name": "biunitary_quark_mass_det_real_positive_theta_tree_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StrongCPNearestNeighborSU3.biunitary_quark_mass_det_real_positive"
+    },
+    {
+      "name": "ckm_phase_factorization_matches_lean_polynomial",
+      "computed": "1.0",
+      "expected": "1.0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "StrongCPNearestNeighborSU3.ckm_cp_nonzero_coexists_with_zero_strong_cp"
+    },
+    {
+      "name": "jarlskog_plaquette_matches_cleared_lean_definition_and_nonzero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StrongCPNearestNeighborSU3.jarlskog_plaquette_nonzero_with_real_positive_mass_det_int"
+    },
+    {
+      "name": "non_nearest_neighbor_z13_triangle_loop_leak_matches_lean",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StrongCPNearestNeighborSU3.det3_one_plus_skewGen3_general"
+    },
+    {
+      "name": "ellis_gaillard_3loop_shift_well_below_neutron_edm_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StrongCPNearestNeighborSU3.strong_cp_nearest_neighbor_su3_derived"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "strong-cp-su3-audit",
+  "scriptFile": "strong_cp_su3_audit.py",
+  "scriptHash": "e3ea1cb5e131",
+  "scriptCommitSha": "364642bd5ac00e2bc273d5068d21136ccdeb319a",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 60,
+    "guard_digits": 25,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/strong_cp_su3_audit.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/strong_cp_su3_audit.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of QOU/StandardModel/StrongCPNearestNeighborSU3.lean (bean qou-w6s1, Sector I Op #4): nearest-neighbor (z_13 = 0) complex skew-Cayley SU(3) generation mixing on Bring's curve Sigma_4 yields Im det(I_3 +- K) = 0, ||U^dagger U - I_3||_inf < 1e-90, det U = +1, and strictly real positive bi-unitary quark mass determinant det(M_u M_d) > 0 at common RG scale mu_c = 2 GeV (uniquely selecting Vafa-Witten theta_bar_tree = 0 and excluding theta = pi without an axion), while coexisting with non-zero CKM CP violation J_CP = 2.23852e-5 (Fritzsch-Xing common-scale benchmark: 2.88495e-5 vs PDG 3.08e-5) and satisfying the Ellis-Gaillard 3-loop radiative bound |delta theta_bar_loop| = 2.24581e-16 << 1e-10.",
+  "contentBlock": "rem:nearest-neighbor-complex-cayley-su3-comparison",
+  "parameters": {
+    "work_dps": 95,
+    "compute_dps": 85,
+    "output_dps": 85,
+    "q0_anchor": "proton",
+    "common_rg_scale_GeV": "2",
+    "free_parameters": 0,
+    "duration_ms": 13
+  },
+  "data": {
+    "stage_t2_integer_witness_check": {
+      "det_Mu_Md_re_int": "263473523712.0",
+      "det_Mu_Md_im_int": "0.0",
+      "det_V_cl_re_int": "74088.0",
+      "det_V_cl_im_int": "0.0",
+      "Im_V12_conj_V13_int": "224.0",
+      "Im_V12_conj_V13_poly_int": "224.0",
+      "jarlskog_plaquette_12_cleared_int": "161280.0"
+    },
+    "nearest_neighbor_su3_phase_trials": {
+      "n_trials": 5,
+      "max_abs_Im_det_I_plus_K": "0.0",
+      "max_abs_Im_det_I_minus_K": "0.0",
+      "max_det_I_pm_K_diff": "0.0",
+      "max_unitarity_inf_norm": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "max_cayley_vs_inverse_inf_norm": "9.363836056184028799927865894896174907224110477560917750882446105539427630906085047465e-97",
+      "max_abs_det_U_minus_1": "3.745771912069675701834572014886872436762006472255641241665402063421657913981872020972e-96",
+      "trials": [
+        {
+          "label": "bring_orthogonal_pi_over_2",
+          "D_expected": "1.013666",
+          "abs_Im_det_I_plus_K": "0.0",
+          "abs_Im_det_I_minus_K": "0.0",
+          "unitarity_inf_norm": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+          "cayley_vs_inv_inf_norm": "2.340838177346099163577924706929338284957511669397091658168577726930191638336999824743e-97",
+          "abs_det_U_minus_1": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96"
+        },
+        {
+          "label": "irrational_q0_phases",
+          "D_expected": "1.046160505146090757854661599972279372990476281857355595578557671665880310750357556486",
+          "abs_Im_det_I_plus_K": "0.0",
+          "abs_Im_det_I_minus_K": "0.0",
+          "unitarity_inf_norm": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+          "cayley_vs_inv_inf_norm": "9.363354392249890948742366351279197960124531166541038483393387914344430633588561490564e-97",
+          "abs_det_U_minus_1": "3.745771912069675701834572014886872436762006472255641241665402063421657913981872020972e-96"
+        },
+        {
+          "label": "prime_rational_angles_A",
+          "D_expected": "1.0578",
+          "abs_Im_det_I_plus_K": "0.0",
+          "abs_Im_det_I_minus_K": "0.0",
+          "unitarity_inf_norm": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+          "cayley_vs_inv_inf_norm": "9.363836056184028799927865894896174907224110477560917750882446105539427630906085047465e-97",
+          "abs_det_U_minus_1": "3.745368131178721608576079215162509111614423487552741766293516388857797450339576149855e-96"
+        },
+        {
+          "label": "prime_rational_angles_B",
+          "D_expected": "1.173",
+          "abs_Im_det_I_plus_K": "0.0",
+          "abs_Im_det_I_minus_K": "0.0",
+          "unitarity_inf_norm": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+          "cayley_vs_inv_inf_norm": "4.825761528838146214409237503731646612954626544575462957125276594218763633869726238837e-97",
+          "abs_det_U_minus_1": "9.797217970883402967355883060502168801638616510996530755241354822280099819546082806588e-97"
+        },
+        {
+          "label": "large_mixing_test",
+          "D_expected": "2.1069",
+          "abs_Im_det_I_plus_K": "0.0",
+          "abs_Im_det_I_minus_K": "0.0",
+          "unitarity_inf_norm": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+          "cayley_vs_inv_inf_norm": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+          "abs_det_U_minus_1": "2.040218550374507100360607811793126599110292350330428909930532955485108091376250750626e-97"
+        }
+      ]
+    },
+    "common_scale_2gev_biunitary_mass_and_ckm": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "v_weak_GeV": "246.2196435986568216065068806876863802642485875995609058112558555551106842139765471553",
+      "M_W_q0_GeV": "77.60529393840513349851677393494758240854006099657159754576440240590138100170392786409",
+      "Lambda_QCD_Nf3_q0_GeV": "0.3273420047115236958684012272729146989968285209923425682089475525207586231908662452304",
+      "alpha_s_2GeV": "0.2774181210486491181520539345170788820324405343606768032434334803618858496817763017019",
+      "alpha_s_MW": "0.1193809273034677401409110705507552939880771278986027384125380370972143891033302930151",
+      "qou_zero_fit_masses_at_2GeV": {
+        "m_u_GeV": "0.0006121922048228314233128310146497519120850551405405890677239812019808431189600915215871",
+        "m_d_GeV": "0.002707571098495205896567403172987281080997343604644787488868069605292044127350178647128",
+        "m_s_GeV": "0.06220442514711180860179508654190123756222448226602560584218845768336697735386850448944",
+        "m_c_GeV": "0.3949597618174244067647412747611384672716131940542366053099700832313876743788252729058",
+        "m_b_GeV": "3.102476344204213462769509240905413736095412937824663108754845014265659868001810483164",
+        "m_t_GeV": "322.7933044191200719476370185760987884186135524282566784362094933913611283280146553387"
+      },
+      "det_Mu_Md_re_GeV6": "0.00004078258920092269338769737462352987686030122023382472201847641764325034316158040296834",
+      "det_Mu_Md_im_GeV6": "1.755628633009574372683443530197003713718133752047818743626433295197643728752749868557e-97",
+      "rel_err_det_Mu_Md_vs_eigenvalue_product": "1.476008074556460702789637023526464594765090163069441816460815636666189156177261031258e-92",
+      "theta_bar_tree_rad": "4.304848386060426544165731449988891327369559461643715237983125069627393038808075465703e-93",
+      "V_ud_abs_qou": "0.9777542580598546558652322356090432806609588845776191957996861644803475451089625835695",
+      "V_us_abs_qou": "0.2097123565628235894978769761378784773150845096770997955295154311921719917287034190808",
+      "V_ub_abs_qou": "0.004163934520413172993723756346918811902539699249439902001833803421270337964180532639389",
+      "V_cb_abs_qou": "0.03998834963020056238839248733906560972928361492762793918817188296749123207843710076949",
+      "unitarity_V_CKM_inf_norm": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "abs_det_V_CKM_minus_1": "1.872876348912718738229676492147020541402749176282973950948951278004205641515592515305e-96",
+      "J_CP_qou_zero_fit": "0.00002238519016283074646526392559119936307859597344940900860397233893788426689199174291708",
+      "J_CP_from_lean_cleared_plaquette": "0.00002238519016283074646526392559119936307859597344940900860397233893788426689199174291708",
+      "J_CP_fritzsch_xing_common_2GeV_benchmark": "0.00002884950306469588336153216966469496191165938143259807485597185452732606794228598399034",
+      "J_CP_PDG_2024": "3.08e-5",
+      "abs_det_V_CKM_fx_minus_1": "3.745457039231908932038464153700856513996277963600133286859594292103721900565196041653e-96"
+    },
+    "non_nearest_neighbor_z13_triangle_leak_contrast": {
+      "z13_shortcut_abs": "0.0002127654050663634656477901223363868283528403975715221793977450997402328783103209323617",
+      "Im_det_I_plus_K_with_z13": "0.0000001011585351348509742947061396812907340808646103262624659700780312739799453195814756228",
+      "two_Im_z12_z23_conj_z13": "0.0000001011585351348509742947061396812907340808646103262624659700780312739799453195814756228",
+      "triangle_loop_formula_residual": "0.0",
+      "leaked_tree_theta_bar_rad": "0.0000002021797452553727345093252375226967502636133986740400255403185579325459936921410172302",
+      "exceeds_1e_minus_10_bound_by_factor": "2021.797452553727345093252375226967502636133986740400255403185579325459936921410172302"
+    },
+    "ellis_gaillard_3loop_radiative_bound": {
+      "delta_theta_bar_loop_4pi_measure_qou": "0.0000000000000002245813393152517563262571202017806512714794655877587568315696835075247014930685792852",
+      "delta_theta_bar_loop_pi_envelope_qou": "0.00000000000001437320571617611240488045569291396168137468579761656043722045974448158089555638907425",
+      "experimental_theta_bar_upper_bound": "0.0000000001",
+      "safety_margin_orders_of_magnitude": "5.648626332531817036598398954282853589869118866386206344149986555835390004851924906986",
+      "induced_neutron_edm_loop_e_cm": "5.389952143566042151830170884842735630515507174106210163957672404180592835833645902844e-32",
+      "experimental_neutron_edm_upper_bound_e_cm": "0.000000000000000000000000018"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

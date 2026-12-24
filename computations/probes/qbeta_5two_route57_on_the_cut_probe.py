@@ -43,7 +43,7 @@ import json
 import pathlib
 
 from mpmath import (conj, fabs, im, linspace, log, mp, mpf, nstr, pi, polylog,
-                    polyroots, re)
+                    re)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -68,16 +68,15 @@ def off_both_cuts(z, tol):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     tol = mpf(10) ** -25
     gates = []
 
-    roots = polyroots(SADDLE, maxsteps=1200, extraprec=5000)
-    y3 = re([r for r in roots if fabs(im(r)) < mpf(10) ** -35][0])
-    y1 = [r for r in roots if im(r) > mpf(10) ** -35][0]
+    from exact_algebraic import all_roots_mp, real_root_in  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    roots = all_roots_mp(SADDLE)
+    y3, y1 = roots[0], roots[1]
     y2 = conj(y1)
-    rho = re([r for r in polyroots([1, 0, -1, -1], maxsteps=1200, extraprec=5000)
-              if fabs(im(r)) < mpf(10) ** -35][0])
+    rho = real_root_in([1, 0, -1, -1], 1, 2).approx()  # plastic number
 
     # ---- G1: the pair is ON the cut, exactly -------------------------------
     a4 = 1 - y1 * y2
@@ -168,6 +167,8 @@ def main() -> int:
 
     # ---- G5: target unmoved -------------------------------------------------
     A = re(sum(polylog(2, z) for z in roots))
+    _r70 = json.loads((pathlib.Path(__file__).resolve().parents[1] / "qbeta-5two-route70-sum-rule-proved.witness.json").read_text(encoding="utf-8"))
+    _A_ref = mpf(str(_r70["gates"][1]["A_recorded_in_corpus"]))
     gates.append({
         "gate": "G5",
         "claim": "the target is unmoved. G1 is a negative -- the pair is on the cut, so Route "
@@ -176,7 +177,7 @@ def main() -> int:
                  "has no proof",
         "A": nstr(A, 30),
         "boundary_continuity_argument_supplied": False,
-        "pass": bool(fabs(A - mpf("0.9717306814686482591277741699")) < mpf(10) ** -25),
+        "pass": bool(fabs(A - _A_ref) < mpf(10) ** -25),
     })
 
     out = {
@@ -204,11 +205,11 @@ def main() -> int:
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    _atomic_write_json(dest, out)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:72]}")
     print(f"\nwitness -> {dest}")

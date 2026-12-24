@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "soltan2007-bohr",
+  "type": "article",
+  "title": "Quantum Bohr compactification",
+  "author": [
+    {
+      "family": "Soltan",
+      "given": "Piotr M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "number": "arXiv:math/0604620v2",
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). arXiv:math/0604620v2 [math.OA], 17 Jul 2007, 26 pp; title, author and arXiv number from the PDF. UNVERIFIED: journal venue (recalled Illinois J. Math.). Universal compact quantum group bG attached to a quantum group G."
+}

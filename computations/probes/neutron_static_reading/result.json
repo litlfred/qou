@@ -1,0 +1,80 @@
+{
+ "T1": {
+  "eps_ps_bar_odd": true,
+  "factor_eq_qm2_times_inv": true,
+  "inv_bar_invariant": true,
+  "inv_minus_1": "(q - 1)**2*(q + 1)**2/(4*q**2)",
+  "factor_bar_is_(1-o)^-2": true,
+  "factor_bar_over_factor": "q**4",
+  "factor_not_bar_invariant": true
+ },
+ "first_order_ln([n]/n)_over_x": {
+  "2": "1/8",
+  "3": "1/3",
+  "4": "5/8",
+  "5": "1"
+ },
+ "values": {
+  "q0": "1.1099785827513808076",
+  "F_req": "0.824946708496",
+  "x": "0.0437062085325",
+  "lnF_over_x": "-4.4029555"
+ },
+ "T2": {
+  "N": 53,
+  "hits_within_1pct": [],
+  "null_expected": "0.458066",
+  "nearest": [
+   [
+    "([2]/2)^-3 ([3]/3)^-3",
+    "14.1958 %"
+   ],
+   [
+    "([2]/2)^-2 ([3]/3)^-3",
+    "14.818 %"
+   ],
+   [
+    "([2]/2)^-1 ([3]/3)^-3",
+    "15.4436 %"
+   ],
+   [
+    "([2]/2)^-3 ([3]/3)^-2",
+    "15.8595 %"
+   ],
+   [
+    "([2]/2)^0 ([3]/3)^-3",
+    "16.0726 %"
+   ]
+  ],
+  "min_G": "0.9420548",
+  "reach_first_order_bound": "3*(3+8)/24 = 1.375 (in units of x)"
+ },
+ "T3": {
+  "q^-2 (handed piece, into E0)": "-1.61137 %",
+  "[2]^2/4 (invariant piece)": "1.09266 %",
+  "product = (1+o)^-2": "-0.536323 %"
+ },
+ "B": {
+  "muon pin": {
+   "F_req": "0.8249467131",
+   "shift_pct": "5.61587e-7"
+  },
+  "tower none": {
+   "F_req": "0.8331256584",
+   "shift_pct": "0.991452"
+  },
+  "tower mode 2": {
+   "F_req": "0.8000523878",
+   "shift_pct": "-3.01769"
+  },
+  "tower bar-pairing": {
+   "F_req": "0.8422041177",
+   "shift_pct": "2.09194"
+  },
+  "no class unit": {
+   "F_req": "0.8869127748",
+   "shift_pct": "7.51152"
+  },
+  "near_hit_spread_pct": "-0.536 ((1+o)^-2), -0.17 (H_q), +0.354 (1/(1+2o)), +0.539 (composed)"
+ }
+}

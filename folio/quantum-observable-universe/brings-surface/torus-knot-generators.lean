@@ -137,4 +137,17 @@ theorem brings_torus_knot_generators_eq :
     (fullTorusGeneratorFinset 4).card = 7 := by
   decide
 
+/-- **`prop:torus-knot-generators`, bundled.** The coprime torus-knot set cut out
+    by the genus bound is finite for every genus `g`, and at Bring's genus
+    `g = 4` it is exactly the six pairs `bringsTorusKnotFinset`; with the unknot
+    the generator set has seven elements. -/
+-- Ref: [leitner2026] Ch. 5, §torus-knot-generators
+theorem torus_knot_generators :
+    (∀ g : ℕ, (torusKnotPairs g).Finite) ∧
+    (∀ pq : ℕ × ℕ, pq ∈ torusKnotPairs 4 ↔ pq ∈ bringsTorusKnotFinset) ∧
+    (fullTorusGeneratorFinset 4).card = 7 := by
+  obtain ⟨hEq, -, -, h7⟩ := brings_torus_knot_generators_eq
+  refine ⟨fun g => (torus_knot_generators_finite g).1, fun pq => ?_, h7⟩
+  rw [← mem_torusKnotFinset_iff, hEq]
+
 end QOU.Torsion

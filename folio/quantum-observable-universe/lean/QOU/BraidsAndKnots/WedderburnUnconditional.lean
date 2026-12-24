@@ -72,9 +72,11 @@ theorem nuV_top_closed_form (r : ℕ) (hr : 1 ≤ r) (hk' : r + 2 ≤ 20) :
           / (3 * (Nat.factorial (r + 2) : ℝ)) :=
   QOU.BraidsAndKnots.PlancherelNormalisation.nuV_top_closed_form_unconditional r hr hk'
 
-/-- **The Plancherel tilt normalisation at zero, with no hypothesis.** -/
+/-- **The Plancherel tilt normalisation at zero, with no hypothesis.** Stated on the algebraic
+`tiltNormZero` (`Σ_{λ⊢k} f_λ²`); the `θ`-tilted `tiltNorm` now lives behind the transcendental
+boundary in `QOU.Transcendental.BraidKnotOctonion.YoungDiagramKernelPincerReal`. -/
 theorem tiltNorm_zero_eq_factorial (k : ℕ) :
-    QOU.BraidsAndKnots.YoungDiagramKernelPincer.tiltNorm k 0 = (Nat.factorial k : ℝ) :=
+    QOU.BraidsAndKnots.YoungDiagramKernelPincer.tiltNormZero k = (Nat.factorial k : ℝ) :=
   QOU.BraidsAndKnots.PlancherelNormalisation.tiltNorm_zero_eq_factorial k
 
 end QOU.BraidKnot.WedderburnUnconditional

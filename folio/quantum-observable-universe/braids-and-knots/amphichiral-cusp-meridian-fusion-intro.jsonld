@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-amphichiral-cusp-meridian-fusion-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:amphichiral-cusp-meridian-fusion-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-three-strand-color-winding-rigidity"
+  ],
+  "text": "amphichiral-cusp-meridian-fusion-intro.md",
+  "provenance": "authored"
+}

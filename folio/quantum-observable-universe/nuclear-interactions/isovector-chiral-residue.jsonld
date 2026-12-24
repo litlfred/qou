@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-mirror-baseline-cancellation",
     "papers/quantum-observable-universe/blocks/rem-archimedean-chirality"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-isovector-chiral-residue"
+  ],
   "tags": [
     "delta-lambda",
     "isovector",

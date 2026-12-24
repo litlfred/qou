@@ -33,7 +33,7 @@ No topology here. Bean `qou-skn4`.
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S2
 -/
 
-namespace QOU.CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.Genus4
 
 open NerveNormalize (V1 V2 w1 w2 u2 IsCocycle Simplicial)
 
@@ -68,7 +68,6 @@ theorem cob_eq_zero_of_cob_xyz {ι : Type} [LinearOrder ι] {x y z : ι}
     (h0 : NerveNormalize.cob d x y z = 0) :
     ∀ a ∈ ({x, y, z} : Finset ι), ∀ b ∈ ({x, y, z} : Finset ι), ∀ c ∈ ({x, y, z} : Finset ι),
       NerveNormalize.cob d a b c = 0 := by
-  classical
   let t : ι → A := fun a => if a = x then 0 else if a = y then d x y else d x z
   have hx : x ∈ ({x, y, z} : Finset ι) := by simp
   have hy : y ∈ ({x, y, z} : Finset ι) := by simp
@@ -320,4 +319,4 @@ theorem deg_Vg (g : A) : deg (Vg g) = g := by
         Vg_zero g hh hp hq hr) ma mb mc, V2_zero]
   · simp
 
-end QOU.CentralExtension.Cech.Genus4
+end CentralExtension.Cech.Genus4

@@ -5,7 +5,7 @@ import Mathlib.Tactic
 
 The leading traced-volume prediction `Δm = α·|ΔΦ|` (namespace
 `QOU.NeutronProtonSplitting` in
-`folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean`;
+`folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean`;
 `docs/audits/2026-07-11-quark-volume-provenance.md`)
 **over**-predicts the neutron–proton mass difference by `+0.63%`
 (`docs/audits/2026-07-11-np-splitting-residual-not-q0-knob.md`).  Before
@@ -27,7 +27,7 @@ here is wired into production (anti-laundering rule).  Everything is over `ℚ`
 
 The EM self-energy sign of `m_p − m_n` is the standard PDG result.
 
--- Ref: [leitner2026] prop:neutron-proton-mass-splitting
+-- Ref: [leitner2026] def:neutron-proton-mass-splitting
 -/
 
 namespace QOU.MassTheory.NeutronProtonEMSign

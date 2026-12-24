@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:colour-ratio-mobius-matrix",
-  lean: { ref: "qou:QOU.BringsSurface.mobiusMatrix_eq_cayley_mul_diag",
+  lean: { ref: "qou:QOU.BringsSurface.colour_ratio_mobius_matrix",
     validation: "not_checked",
   },
   title: "The colour-ratio Möbius matrix",

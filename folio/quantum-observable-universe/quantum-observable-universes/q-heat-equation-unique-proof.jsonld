@@ -12,7 +12,7 @@
   ],
   "label": "prf:q-heat-equation-unique",
   "kind": "proof",
-  "title": "Proof of uniqueness of $q$-heat equation solutions",
+  "title": "Proof of uniqueness of the formal solution of the $q$-heat equation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-heat-equation-unique"
   ],

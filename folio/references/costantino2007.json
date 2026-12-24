@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "costantino2007",
+  "library": {
+    "docId": "arxiv-math-0611399v4",
+    "dir": "library/arxiv-math-0611399v4",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "$6j$-symbols, hyperbolic structures and the volume conjecture",
+  "author": [
+    {
+      "family": "Costantino",
+      "given": "Francesco"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0611399",
+  "note": "arXiv:math/0611399. Ingested at library/arxiv-math-0611399v4/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v4 (30 Oct 2007); journal data not verified here and left out. Thm 1.2/3.9: for hyperbolic-type 6-tuples, lim (1/n) log|ev_n 6j| = 2 Vol(T) for the hyperbolic truncated tetrahedron with dihedral angles |2π(θ_i−1/2)| (Murakami–Yano–Ushijima volume). Thm 1.5/4.8: Gukov-type generalized volume conjecture for fundamental shadow links in #(S²×S¹). ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

@@ -36,12 +36,12 @@ set_option linter.unusedSectionVars false
 
 noncomputable section
 
-variable {F : Type*} [Field F] [DecidableEq F]
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- A solution of the gluing rows `(A | B)`: shapes `z_j` and `1 − z_j`, all units, with
 `∏_j z_j ^ A_kj (1 − z_j) ^ B_kj = 1` for every row `k`. -/
-structure NZSolution (F : Type*) [Field F] (ι : Type*) [Fintype ι]
+structure NZSolution (F : Type*) [CommRing F] (ι : Type*) [Fintype ι]
     (A B : Matrix ι ι ℤ) where
   /-- The shapes. -/
   w : ι → Fˣ
@@ -124,13 +124,10 @@ theorem det_smul_nzClass_mem_blochGroup (hS : (A * Bᵀ).IsSymm) (s : NZSolution
   · simp [hd]
   have hM := adjugate_mul_isSymm hS hd
   set M := B.adjugate * A
-  have hne : ∀ i, (s.w i : F) ≠ 1 := fun i h => by
-    have := s.hw' i
-    rw [h, sub_self] at this
-    exact (Units.ne_zero _) this
   have hgen : ∀ i, delta (wedge F) (gen (s.w i : F)) =
       wedge F (Additive.ofMul (s.w i)) (Additive.ofMul (s.w' i)) := fun i => by
-    rw [delta_gen _ (s.w i).ne_zero (hne i), ← s.hw' i, u_units, u_units]
+    rw [delta_gen _ (s.w i).isUnit (by rw [← s.hw' i]; exact (s.w' i).isUnit), ← s.hw' i,
+      u_units, u_units]
   simp only [BlochGroup, AddMonoidHom.mem_ker, nzClass, ← QuotientAddGroup.mk_zsmul,
     deltaP_mk, map_zsmul, nzSum, map_sum, hgen, Finset.smul_sum]
   have step : ∀ i, B.det • wedge F (Additive.ofMul (s.w i)) (Additive.ofMul (s.w' i)) =
@@ -192,6 +189,83 @@ theorem raClass_mem_blochGroup {a : ℕ} (h3 : 3 ≤ a) (h8 : a ≤ 8)
     (s : NZSolution F (Fin (a + 1)) (raA a) (raB a)) :
     (raB a).det • nzClass s ∈ BlochGroup F :=
   det_smul_nzClass_mem_blochGroup (ra_isSymm h3 h8) s
+
+/-! ## Gluing data as endomorphisms
+
+The gluing data are two endomorphisms `A, B` of the free module `ι → ℤ`, not two
+matrices. Their coefficients `ent A k j`, the `k`-th coordinate of `A eⱼ`, are what
+the gluing rows read; `adj A` is the transpose for the dot product, and the
+Neumann–Zagier symplectic property is the symmetry of `A ∘ adj B`, stated through
+`adj`. -/
+
+/-- The `(k, j)` coefficient of `A`: the `k`-th coordinate of `A eⱼ`. -/
+def ent (A : Module.End ℤ (ι → ℤ)) (k j : ι) : ℤ := A (Pi.single j 1) k
+
+/-- The transpose of `A` for the dot product: `(adj A x)_j = ∑_k x_k · ent A k j`. -/
+def adj (A : Module.End ℤ (ι → ℤ)) : Module.End ℤ (ι → ℤ) where
+  toFun x j := ∑ k, x k * ent A k j
+  map_add' x y := by funext j; simp [add_mul, Finset.sum_add_distrib]
+  map_smul' c x := by funext j; simp [Finset.mul_sum, mul_assoc]
+
+theorem adj_apply (A : Module.End ℤ (ι → ℤ)) (x : ι → ℤ) (j : ι) :
+    adj A x j = ∑ k, x k * ent A k j := rfl
+
+/-- `A` is determined by its coefficients: `(A u)_k = ∑_j ent A k j · u_j`. -/
+theorem apply_eq_sum (A : Module.End ℤ (ι → ℤ)) (u : ι → ℤ) (k : ι) :
+    A u k = ∑ j, ent A k j * u j := by
+  conv_lhs => rw [← Finset.univ_sum_single u]
+  simp only [map_sum, Finset.sum_apply]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  have e : Pi.single j (u j) = u j • (Pi.single j 1 : ι → ℤ) := by
+    ext i; by_cases h : i = j <;> simp [Pi.single_apply, h]
+  rw [e, map_smul, Pi.smul_apply, smul_eq_mul, ent, mul_comm]
+
+/-- `adj A` is the adjoint of `A` for the dot product. -/
+theorem dotProduct_apply_eq_adj (A : Module.End ℤ (ι → ℤ)) (u x : ι → ℤ) :
+    A u ⬝ᵥ x = u ⬝ᵥ adj A x := by
+  simp only [dotProduct, adj_apply]
+  simp_rw [apply_eq_sum A u, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+
+theorem adj_single (A : Module.End ℤ (ι → ℤ)) (l j : ι) :
+    adj A (Pi.single l 1) j = ent A l j := by
+  simp [adj_apply, Pi.single_apply]
+
+/-- **The Neumann–Zagier symplectic property** of `(A | B)`: `A ∘ adj B` is symmetric,
+`⟨adj A x, adj B y⟩ = ⟨adj A y, adj B x⟩`. -/
+def NZSymm (A B : Module.End ℤ (ι → ℤ)) : Prop :=
+  ∀ x y : ι → ℤ, adj A x ⬝ᵥ adj B y = adj A y ⬝ᵥ adj B x
+
+/-- The symplectic property on coefficients. -/
+theorem NZSymm.ent_sum {A B : Module.End ℤ (ι → ℤ)} (hS : NZSymm A B) (k l : ι) :
+    (∑ j, ent A l j * ent B k j) = ∑ j, ent A k j * ent B l j := by
+  simpa [dotProduct, adj_single] using hS (Pi.single l 1) (Pi.single k 1)
+
+/-- The coefficients of `A` are the entries of its matrix in the standard basis. -/
+@[simp] theorem toMatrix'_apply_eq_ent (A : Module.End ℤ (ι → ℤ)) (k j : ι) :
+    LinearMap.toMatrix' (A : (ι → ℤ) →ₗ[ℤ] (ι → ℤ)) k j = ent A k j := by
+  rw [LinearMap.toMatrix'_apply, ent]
+  rw [show (fun j' => if j' = j then (1 : ℤ) else 0) = Pi.single j 1 from by
+    funext i; simp [Pi.single_apply]]
+
+/-- The dot product of two transposes, expanded on coefficients. -/
+theorem adj_dotProduct_adj (A B : Module.End ℤ (ι → ℤ)) (x y : ι → ℤ) :
+    adj A x ⬝ᵥ adj B y = ∑ k, ∑ l, x k * y l * ∑ j, ent A k j * ent B l j := by
+  conv_rhs => rw [Finset.sum_comm]
+  simp only [dotProduct, adj_apply, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun j _ => by ring
+
+/-- The symplectic property follows from its coefficient form. -/
+theorem nzSymm_of_ent_sum {A B : Module.End ℤ (ι → ℤ)}
+    (h : ∀ k l, (∑ j, ent A l j * ent B k j) = ∑ j, ent A k j * ent B l j) : NZSymm A B := by
+  intro x y
+  rw [adj_dotProduct_adj, adj_dotProduct_adj, Finset.sum_comm]
+  refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun k _ => ?_
+  rw [h l k]; ring
 
 end
 

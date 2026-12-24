@@ -25,10 +25,10 @@ declarations resting on that citation are deleted:
   nothing, and its citation was to the nonexistent theorem.
 
 Neither had a consumer. The Poisson structure, the quotient `U` and its defining relation
-are in `QOU.FormalGroups.SplayPoisson` (sorry-free).
+are in `FormalGroups.SplayPoisson` (sorry-free).
 
-What remains here is the presentation of a tensor product of two GS-presented algebras
-(Bokut–Chen 2014), still axiomatised.
+The presentation of a tensor product of two GS-presented algebras (Bokut–Chen 2014),
+formerly axiomatised here, is now a theorem in `TensorPresentation.lean`.
 -/
 
 
@@ -78,57 +78,49 @@ def TensorGen (G : Type u) := G ⊕ G
 instance {G : Type u} [DecidableEq G] : DecidableEq (TensorGen G) :=
   inferInstanceAs (DecidableEq (G ⊕ G))
 
-/-- The admissible order on `TensorGen G` induced by a base order on `G`.
+/-! ### Three tensor-product axioms, removed 2026-12-03 (bean `qou-zfhp`)
 
-    The tensor product order on `k⟨G₁ ⊔ G₂⟩` is the deg-lex extension:
-    first compare by total degree (word length), then lexicographically
-    using `Sum.inl < Sum.inr` between components and the base order `ord`
-    within each component.
+This section used to declare
 
-    Axiomatised because constructing a well-founded deg-lex order on
-    `List (G ⊕ G)` from `ord : AdmissibleOrder G` requires a decidable
-    linear order on `G ⊕ G` and the well-foundedness proof for the
-    lexicographic product, which needs `Fintype G` or an explicit
-    enumeration.  The result is standard: every admissible order on `G`
-    lifts to an admissible order on `G ⊕ G` via the coproduct ordering.
-
-    Reference: Bokut & Chen, Bull. Math. Sci. 4 (2014), §2.1. -/
--- Ref: [bokutchen2014] https://doi.org/10.1007/s13373-014-0054-6 §2.1 (admissible order lifts to coproduct G⊕G)
+```lean
 axiom tensorOrder {G : Type u} (ord : AdmissibleOrder G) :
     AdmissibleOrder (TensorGen G)
-
-/-- The tensor product rewriting system: given a GS basis for `k⟨G⟩/(Σ)`,
-    the tensor product `k⟨G⟩/(Σ) ⊗ k⟨G⟩/(Σ)` is presented by the
-    rewriting system on `k⟨G₁ ⊔ G₂⟩` with:
-    - Relations `Σ₁` (the original relations acting on `G₁` generators)
-    - Relations `Σ₂` (the original relations acting on `G₂` generators)
-    - Commutativity relations `g₁ · g₂ = g₂ · g₁` for all `g₁ ∈ G₁`, `g₂ ∈ G₂`
-
-    The commutativity relations ensure that `G₁` and `G₂` generators
-    commute, which is the defining property of the tensor product. -/
--- Ref: [bokutchen2014] https://doi.org/10.1007/s13373-014-0054-6 §3 (tensor-product rewriting system on k⟨G₁⊔G₂⟩)
 axiom tensorRewritingSystem {G : Type u} {k : Type v} [Field k] [DecidableEq G]
-    (sys : RewritingSystem G k) :
-    RewritingSystem (TensorGen G) k
-
-/-- A GS basis for `k⟨G⟩/(Σ)` induces a GS basis on the tensor product
-    `k⟨G⟩/(Σ) ⊗ k⟨G⟩/(Σ)` under the tensor order.
-
-    The proof checks that:
-    1. S-polynomials within `Σ₁` or `Σ₂` reduce to zero (by the base GS property).
-    2. S-polynomials between `Σᵢ` and commutativity relations reduce to zero
-       (the commutativity relations have no overlap with `Σᵢ` since they
-       involve generators from different copies).
-    3. S-polynomials among commutativity relations reduce to zero (trivially,
-       since commutativity relations don't overlap with each other). -/
--- Ref: [bokutchen2014] https://doi.org/10.1007/s13373-014-0054-6 §3 (GS basis induced on tensor product)
-axiom tensor_gs_basis
-    {G : Type u} {k : Type v} [Field k] [DecidableEq G]
-    (ord : AdmissibleOrder G)
-    (sys : RewritingSystem G k)
+    (sys : RewritingSystem G k) : RewritingSystem (TensorGen G) k
+axiom tensor_gs_basis {G : Type u} {k : Type v} [Field k] [DecidableEq G]
+    (ord : AdmissibleOrder G) (sys : RewritingSystem G k)
     (hgs : IsGrobnerShirshovBasis G k ord sys) :
-    IsGrobnerShirshovBasis (TensorGen G) k
-      (tensorOrder ord) (tensorRewritingSystem sys)
+    IsGrobnerShirshovBasis (TensorGen G) k (tensorOrder ord) (tensorRewritingSystem sys)
+```
+
+cited to Bokut–Chen [bokutchen2014] §§2.1, 3.
+
+**They asserted nothing about the tensor product.** `tensorOrder` and
+`tensorRewritingSystem` were axiomatised *data* with no specifying property:
+the docstrings said the system carries `Σ₁`, `Σ₂` and the commutation relations
+`g₁ · g₂ = g₂ · g₁`, but no axiom said so. So `tensor_gs_basis` stated only that
+*some unspecified* rewriting system on `TensorGen G`, ordered by *some
+unspecified* admissible order, is a Gröbner–Shirshov basis. No statement about
+`k⟨G⟩/(Σ) ⊗ k⟨G⟩/(Σ)` follows from that, because nothing ties the opaque system
+to `Σ`. Measured before removal (`#print axioms`, lean-direct against current
+source): `tensor_gs_basis` depended on all three, and **no declaration in the
+repository consumed any of them** (grep over `folio/`, `scripts/`, `docs/`).
+
+The genuine statement is Bokut–Chen's composition-lemma argument for the tensor
+presentation. Formalising it needs a *definition* of the coproduct deg-lex order
+on `List (G ⊕ G)` and of the tensor rewriting system (the rules of `Σ` on each
+copy plus the commutators), followed by a proof that every composition among
+them reduces to zero. That is open work, tracked in bean `qou-zfhp`; it is not
+an axiom.
+
+**Done 2026-12-07** in `QOU.GrobnerShirshov.TensorPresentation`: `tensorOrder` (the
+lexicographic order on the `G₁`-letters, the `G₂`-letters and the shape) and
+`tensorSystem` (the two copies of the systems and every commutator `y x − x y`) are
+definitions, and `tensor_isGrobnerShirshovBasis` proves the union is a Gröbner–Shirshov
+basis over any commutative ring when both factors are, with unit leading coefficients
+(`[propext, Classical.choice, Quot.sound]`). The statement is for two different
+alphabets `G₁ ⊕ G₂`; `TensorGen G` above is the case `G₁ = G₂ = G`.
+-/
 
 /-! ## §3  Strong Multiplicativity Theorem -/
 

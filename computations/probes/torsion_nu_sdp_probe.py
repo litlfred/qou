@@ -266,17 +266,22 @@ def main():
     }
     dst = os.path.join(os.path.dirname(__file__),
                        "torsion-vs-nu-sdp.witness.json")
-    with open(dst, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        out.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            out, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(out, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    out.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        out, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        dst,
+        out,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\nwitness → {dst}")
 
 

@@ -26,9 +26,9 @@ affine space of the stated dimension); the source states only the formula.
 -- q-difference equations, Astérisque 355 (2013), §3.3, Thm 3.3.5.
 -/
 
-namespace QOU.MathlibExt.RSZ.Instances
+namespace RSZ.Instances
 
-open QOU.MathlibExt.RSZ
+open RSZ
 
 theorem integralSlopeSetting_01 : IntegralSlopeSetting 2 ![0, 1] where
   two_or_more := le_rfl
@@ -43,4 +43,4 @@ theorem integralSlopeSetting_range (k : ℕ) (hk : 2 ≤ k) :
 theorem rszIsoformalDim_01 : rszIsoformalDim 2 ![1, 1] ![0, 1] = 1 := by
   rw [rszIsoformalDim_two]; simp [rszLevel]
 
-end QOU.MathlibExt.RSZ.Instances
+end RSZ.Instances

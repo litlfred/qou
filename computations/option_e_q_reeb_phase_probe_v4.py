@@ -32,19 +32,21 @@ from pathlib import Path
 from mpmath import mpf, mp, acos
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
-from codata_constants import (
-    AME_B_DEUTERON_MEV_VALIDATION,
-    AME_B_TRITIUM_MEV_VALIDATION,
-)
-from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
 
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
-mp.dps = 50
+set_compute_dps(85)
+
+from codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+)
 
 
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 AME_MeV = {
     "deuteron":  AME_B_DEUTERON_MEV_VALIDATION,
     "tritium":   AME_B_TRITIUM_MEV_VALIDATION,
@@ -123,12 +125,13 @@ def evaluate_variant(name, rows, atom_name, include_chi_factor):
         "closes_within_10pct_positive": bool(abs_match <= mpf("0.10") * B_target),
         "closes_within_2pct_negative": bool(abs_match_neg <= mpf("0.02") * B_target),
         "closes_within_10pct_negative": bool(abs_match_neg <= mpf("0.10") * B_target),
+        "weight_family": "markov_y_lambda_convention_D",
         "per_lambda_terms": per_lambda[:5],  # truncate display
     }
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     repo_root = Path(__file__).resolve().parent.parent
 
     files = {
@@ -196,17 +199,22 @@ def main() -> int:
         repo_root / "computations"
         / "option-e-q-reeb-phase-probe-v4.witness.json"
     )
-    with out.open("w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
 
     print(f"Wrote {out}\n")
     print("=== q-Reeb phase Δ_λ = arccos(χ^λ/d_λ) ===\n")

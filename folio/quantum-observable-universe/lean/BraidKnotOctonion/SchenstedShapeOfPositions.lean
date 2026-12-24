@@ -38,7 +38,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- **Lists of positive naturals agreeing at every index are equal.** Positivity is what pins the
 lengths: past the shorter list `getD` reads the default `0`, which the longer one cannot. -/
@@ -99,4 +100,4 @@ theorem addCellSteps_qPositions {Q : List (List ℕ)} (hQc : ColStrict Q)
   · rw [count_qPositions_past (Nat.not_lt.mp hi) hrange, getD_row_past (Nat.not_lt.mp hi)]
     simp
 
-end QOU.Mathlib.Schensted
+end Schensted

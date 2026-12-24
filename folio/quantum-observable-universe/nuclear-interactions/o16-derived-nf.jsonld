@@ -14,10 +14,10 @@
   "kind": "example",
   "title": "O-16: doubly magic at $Z = N = 8$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-nuclear-operator-regimes",
+    "papers/quantum-observable-universe/blocks/rem-nuclear-operator-regimes",
     "papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-nuclear-operator-regimes",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-nuclear-operator-regimes",
   "tags": [
     "oxygen",
     "normal-form",

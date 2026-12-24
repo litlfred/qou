@@ -1,0 +1,51 @@
+58 I, 2. Einführung von x + iy.
+
+Ueberschiebung über sich selbst identisch verschwindet, als ®, t und f*).
+Eine andere, analoge Eigenschaft hat Hr. Fuchs bei Aufsuchung dieser
+Formen herangezogen**): dass nämlich alle Covarianten dieser Formen,
+welche niederen Grades sind, als die Formen selbst, oder auch Potenzen
+von Formen niederen Grades sind, identisch verschwinden müssen. Hr. Gordan
+hat sodann gezeigt***), dass die hierin liegende Eigenschaft in der
+That zur Charakterisirung der Formen ®, t, f gerade ausreicht. Ich
+gedenke endlich der neuesten Arbeit von Hrn. Halphen‘). Derselbe
+‚geht allgemein von der Forderung dreigliedriger Identitäten (36) aus:
+
+AOFR + Dr + 107 = 0
+und zeigt, dass dieselben nicht anders statt haben können, als eben
+in den von uns untersuchten Fällen. Wir können somit unsere Formen
+auch als duxsh diese Identitäten definirt ansehen. Uebrigens sind
+diese Entwickelungen von Hrn. Halphen mit den anderen enge ver-
+wandt, die wir noch im fünften Kapitel des gegenwärtigen Abschnitts
+erbringen werden, wenn es sich darum handeln wird, überhaupt alle
+endlichen Gruppen binärer homogener Substitutionen aufzustellen.
+
+$ 14. Die fundamentalen rationalen Functionen.
+
+Nachdem wir jetzt bei den invarianten Formen, die zu den homo-
+genen Substitutionsgruppen gehören, hinreichend verweilt ‚haben, ist
+es leicht, den letzten Schritt zu thun und solche rationale Funetionen
+
+vnz= a zu bilden, welche bei den nichthomogenen Substitutionen
+
+2
+des $ 7 überhaupt ungeändert bleiben. In der That werden wir nur
+geeignete Quotienten unserer invarianten Formen, von der nullten
+Dimension in 2, und®,, aufzustellen haben. Wir behaupteten schon in
+$ 1, dass sich in allen Fällen ein solcher Quotient Z bilden lässt, der,
+
+*) Studien im binären ‚Werthgebiet, Carlsruhe 1876, siehe auch .Brioschi:
+Sopra una, classe di forme binarie, Annali di Matem. 2, VIII (1877). Neuerdings
+hat Brioschi auch solche Formen achter Ordnung in Betracht gezogen, welche bis
+auf einen Zahlenfactor mit ihrer vierten Ueberschiebung übereinstimmen, siehe
+Comptes Rendus de l’Academie ...., t. 96 (1883).
+
+**) Siehe Göttinger Nachrichten vom Dec. 1875, sowie die Abhandlungen in
+Borchardt’s Journal Bd. 81, 85 (1876, 78). Die „Primformen“, welche Hr. Fuchs
+daselbst betrachtet, sind genau die von uns im Texte sogenannten „Grundformen“.
+
+***) Math. Annalen Bd. XII (1877): Binäre Formen mit verschwindenden Co-
+varianten.
+
++) M&moires pr6sentes par divers savants ä l’Acad6mie etc., T. 28 (1883):
+Memoire sur la reduction des equations differentielles lineaires aux formes inte-
+grables (der Pariser Akademie als Preisarbeit 1880 eingereicht).

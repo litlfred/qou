@@ -23,10 +23,11 @@ photon product `γ(φ)·γ(ψ)` with `γ(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ�
 (`intertwine_rho`). Hence the plain traces agree on every element (`trace_rhoB_eq_trace_rhoA`).
 
 On a weight space, `K^{⊗3}` and the all-pairs charge insertion are scalars (`Kp = q`,
-`Kn = q⁻¹`, `QPairP = 0`, `QPairN = −1/3`). So for the owner-ruled two-term trace
-`τ_N(X) = tr((K_N + c·Q_pair,N)·ρ_N(X))` with any coupling `c`:
+`Kn = q⁻¹`, `QPairP = 0`, `QPairN = −3` in the ninth-units of `NucleonWeightSpaceTwoTerm` §8,
+`−1/3` in charge units). So for the owner-ruled two-term trace
+`τ_N(X) = tr((K_N + c·Q_pair,N)·ρ_N(X))` with any coupling `c` per ninth-unit:
 
-    τ_p(X) = q·t(X),    τ_n(X) = (q⁻¹ − c/3)·t(X),    t(X) = tr ρ_p(X).
+    τ_p(X) = q·t(X),    τ_n(X) = (q⁻¹ − 3c)·t(X),    t(X) = tr ρ_p(X).
 
 (`tauP_eq`, `tauN_eq`.) The element enters only through the common factor `t(X)`.
 
@@ -41,8 +42,8 @@ On a weight space, `K^{⊗3}` and the all-pairs charge insertion are scalars (`K
    both nucleons. It needs no value of `c`, `S`, `c₀` or `m_e ≥ 0`.
 2. **Gibbs (log) energy map: right sign, for every element.** If `m_N = −E·log τ_N + c₀`
    (`F = −k_BT·log Z`, the route-T reading with `k_BT_q = E₀`), then
-   `m_n − m_p = E·(2·log q − log(1 − c·q/3))` (`gibbs_mass_split_eq`), positive for `q > 1`,
-   `0 ≤ c`, `c·q < 3` (`gibbs_mass_split_pos`). At `c = 0` this is the corpus's route-T cell
+   `m_n − m_p = E·(2·log q − log(1 − 3c·q))` (`gibbs_mass_split_eq`), positive for `q > 1`,
+   `0 ≤ c`, `3c·q < 1` (`gibbs_mass_split_pos`). At `c = 0` this is the corpus's route-T cell
    `2E₀·log q` (`docs/audits/2026-11-21-qbeta-energy-map-spectator.md`); the two-term matter
    term only adds `−E·log(1 − c·q/3) ≥ 0`.
 
@@ -65,6 +66,8 @@ proton `q₀` are in `computations/probes/nucleon_split_single_element_probe.py`
 -- Ref: [leitner2026] docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.NucleonSplitSingleElement
 
 open Matrix
@@ -73,7 +76,10 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
 section Generic
 
-variable {R : Type*} [Field R]
+/-! Over any commutative ring, `q⁻¹` is read as `Ring.inverse q`; the unit hypotheses are
+`q ≠ 0`, `q² + 1 ≠ 0` over a field. -/
+
+variable {R : Type*} [CommRing R]
 
 /-- The four letters `σ₁, σ₂, σ₁⁻¹, σ₂⁻¹` on the proton weight space `W_p`. -/
 def genA (q : R) : Fin 4 → Matrix (Fin 3) (Fin 3) R :=
@@ -92,7 +98,7 @@ noncomputable def rhoA (q : R) : FreeAlgebra R (Fin 4) →ₐ[R] Matrix (Fin 3) 
 noncomputable def rhoB (q : R) : FreeAlgebra R (Fin 4) →ₐ[R] Matrix (Fin 3) (Fin 3) R :=
   FreeAlgebra.lift R (genB q)
 
-theorem intertwine_gen (q : R) (hq : q ≠ 0) (i : Fin 4) :
+theorem intertwine_gen (q : R) (hq : IsUnit q) (i : Fin 4) :
     P q * genA q i = genB q i * P q := by
   fin_cases i
   · exact intertwine₁ q hq
@@ -101,7 +107,7 @@ theorem intertwine_gen (q : R) (hq : q ≠ 0) (i : Fin 4) :
   · exact intertwine₂Inv q hq
 
 /-- `P` intertwines the two representations on the whole free algebra. -/
-theorem intertwine_rho (q : R) (hq : q ≠ 0) (x : FreeAlgebra R (Fin 4)) :
+theorem intertwine_rho (q : R) (hq : IsUnit q) (x : FreeAlgebra R (Fin 4)) :
     P q * rhoA q x = rhoB q x * P q := by
   induction x using FreeAlgebra.induction with
   | grade0 r =>
@@ -115,12 +121,12 @@ theorem intertwine_rho (q : R) (hq : q ≠ 0) (x : FreeAlgebra R (Fin 4)) :
   | add a b ha hb =>
     rw [map_add, map_add, mul_add, add_mul, ha, hb]
 
-theorem isUnit_det_P (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : IsUnit (P q).det := by
+theorem isUnit_det_P (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : IsUnit (P q).det := by
   rw [det_P q hq]
-  exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+  exact hq2.neg.mul (hq.ringInverse.pow 4)
 
 /-- **The plain trace is the same on both nucleons, for every element of the algebra.** -/
-theorem trace_rhoB_eq_trace_rhoA (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+theorem trace_rhoB_eq_trace_rhoA (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
     (x : FreeAlgebra R (Fin 4)) : trace (rhoB q x) = trace (rhoA q x) := by
   have hu := isUnit_det_P q hq hq2
   have hB : rhoB q x = P q * (rhoA q x * (P q)⁻¹) := by
@@ -139,16 +145,18 @@ theorem tauP_eq (q c : R) (x : FreeAlgebra R (Fin 4)) :
     tauP q c x = q * trace (rhoA q x) := by
   simp [tauP, Kp, QPairP, Matrix.trace_smul]
 
-theorem tauN_eq (q c : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (x : FreeAlgebra R (Fin 4)) :
-    tauN q c x = (q⁻¹ - c / 3) * trace (rhoA q x) := by
+theorem tauN_eq (q c : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (x : FreeAlgebra R (Fin 4)) :
+    tauN q c x = (Ring.inverse q - 3 * c) * trace (rhoA q x) := by
   simp only [tauN, Kn, QPairN, smul_smul, ← add_smul, Matrix.smul_mul, Matrix.one_mul,
     Matrix.trace_smul, smul_eq_mul, trace_rhoB_eq_trace_rhoA q hq hq2 x]
   ring
 
 /-- The `n − p` difference of the two-term trace is the common trace times a scalar that does
 not depend on the element. -/
-theorem tau_diff_eq (q c : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (x : FreeAlgebra R (Fin 4)) :
-    tauN q c x - tauP q c x = (q⁻¹ - q - c / 3) * trace (rhoA q x) := by
+theorem tau_diff_eq (q c : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (x : FreeAlgebra R (Fin 4)) :
+    tauN q c x - tauP q c x = (Ring.inverse q - q - 3 * c) * trace (rhoA q x) := by
   rw [tauN_eq q c hq hq2, tauP_eq]
   ring
 
@@ -171,7 +179,7 @@ theorem linear_mass_neutron_lighter {q c S c₀ : ℝ} (hq1 : 1 < q) (hc : 0 ≤
     have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq1
     linarith
   have hd : tauN q c x - tauP q c x < 0 := by
-    rw [tau_diff_eq q c hq0 hq2]
+    rw [tau_diff_eq q c hq0.isUnit hq2.isUnit, Ring.inverse_eq_inv']
     exact mul_neg_of_neg_of_pos (by linarith) ht
   nlinarith
 

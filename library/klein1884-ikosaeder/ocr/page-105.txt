@@ -1,0 +1,49 @@
+96 I, 4. Ueber den algebraischen Charakter
+
+immer müssen erledigen lassen, indem wir zunächst eine Gleichung
+mit einer Gruppe von N Vertauschungen auflösen und dann eine
+Quadratwurzel ziehen. Dies ist nun genau, was wir bereits in $ 2
+des vorigen Kapitels ausgeführt haben, als es sich um die Reduction
+der Formenprobleme handelte. Es wird überflüssig sein, noch aus-
+führlicher bei diesem Gegenstande zu verweilen.
+
+$ 7. Die Auflösung der Gleichungen des Dieders, Tetraeders und
+Oktaeders.
+
+Indem wir jetzt dazu übergehen, die in Aussicht gestellten Auf-
+lösungsformeln für Dieder, Tetraeder und Oktaeder mitzutheilen, be-
+ginnen wir wieder mit der Betrachtung der Oktaedergleichung. Wir
+schreiben sie, wie früher: ws
+
+@ joe = #
+
+Als Wurzel der ersten Hülfsgleichung werden wir sodann eine solche
+rationale Funetion von 2 einführen, welche bei den 12 Tetraeder-
+substitutionen ungeändert bleibt. Offenbar ist es am einfachsten, hier-
+für die rechte Seite der zugehörigen Tetraedergleichung zu wählen.
+Indem wir dieselbe mit Z, bezeichnen, haben wir:
+
+() 2.
+Wir wählen ferner als Unbekannte der zweiten Hülfsgleichung,
+der Vierergruppe entsprechend:
+(4? — 2)?
+(6) zZ
+
+Aa
+
+und endlich als Unbekannte der dritten Hülfsgleichung die rechte Seite
+der binomischen Formel:
+
+2
+ü @-2
+Die vierte Hülfsgleichung wird dann einfach darauf hinauskommen,
+aus diesem Z, das = # selbst zu berechnen.
+Um nun die Hülfsgleiehungen, von denen Z,, Z, Z, und endlich
+= abhängen, wirklich zu bilden, brauchen wir uns nur zu ‚erinnern,
+
+dass alle rationalen Functionen von 2, welche bei den Tetraeder-
+substitutionen ungeändert bleiben, rational in Z, sind, dass ebenso
+alle rationalen Functionep von 2, welche bei den Substitutionen der
+Vierergrappe ungeändert bleiben, rationa] in Z, sind, etc. etc. Daher
+
+ist (wenn wir noch den Grad der in Betracht kommenden Functionen

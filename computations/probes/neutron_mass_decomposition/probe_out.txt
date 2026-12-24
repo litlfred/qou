@@ -1,0 +1,289 @@
+{
+ "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+ "Q_target": "0.78233340931",
+ "Q_scored": "0.948344179391404",
+ "F_req": "0.824946708496",
+ "results": {
+  "P0": {
+   "m_p_pred": "938.272089427324",
+   "m_p_residual_MeV": "-2.6758e-9",
+   "d_n_MeV": "0.1660107674",
+   "d_n_ppm": "176.68889",
+   "d_n_minus_Qexcess": "-2.6758e-9",
+   "held": true
+  },
+  "P1": {
+   "terms": {
+    "ln |eps_flavour(V3)|": "-2.564202686",
+    "ln per-state factor [2]^3/3": "0.997130186",
+    "ln order-zero E0/m_e = -ln(q(q-1))": "2.103128914",
+    "ln tower 1/(1-hbar^2)": "0.009865692754",
+    "ln 1/u (class unit)": "0.07242785165"
+   },
+   "sum": "0.61834995803763902654",
+   "ln(Q/m_e)": "0.61834995803763902654",
+   "diff": "0.0",
+   "ln F_req": "-0.1924364905",
+   "held": true
+  },
+  "P2": {
+   "n_cells": 20,
+   "best": [
+    [
+     "0.116437649448",
+     [
+      "order-zero",
+      "D+ forward"
+     ]
+    ],
+    [
+     "0.127506591889",
+     [
+      "tower-summed",
+      "D+ forward"
+     ]
+    ],
+    [
+     "0.1762287034",
+     [
+      "order-zero",
+      "geometric sqrt(D+D-)"
+     ]
+    ],
+    [
+     "0.187890445389",
+     [
+      "tower-summed",
+      "geometric sqrt(D+D-)"
+     ]
+    ]
+   ],
+   "hits_within_1pct": [],
+   "null_hits_per_q": 0.19815,
+   "multipliers": {
+    "order-zero|D+ forward": "0.921002",
+    "order-zero|D- backward (Planck tick)": "1.02229",
+    "order-zero|h two-sided": "0.484504",
+    "order-zero|harmonic D+D-/h": "1.94329",
+    "order-zero|geometric sqrt(D+D-)": "0.970326",
+    "tower-summed|D+ forward": "0.930133",
+    "tower-summed|D- backward (Planck tick)": "1.03243",
+    "tower-summed|h two-sided": "0.489307",
+    "tower-summed|harmonic D+D-/h": "1.96256",
+    "tower-summed|geometric sqrt(D+D-)": "0.979946",
+    "class-unit|D+ forward": "0.990183",
+    "class-unit|D- backward (Planck tick)": "1.09908",
+    "class-unit|h two-sided": "0.520897",
+    "class-unit|harmonic D+D-/h": "2.08926",
+    "class-unit|geometric sqrt(D+D-)": "1.04321",
+    "canonical|D+ forward": "1.0",
+    "canonical|D- backward (Planck tick)": "1.10998",
+    "canonical|h two-sided": "0.526062",
+    "canonical|harmonic D+D-/h": "2.10998",
+    "canonical|geometric sqrt(D+D-)": "1.05356"
+   }
+  },
+  "P3": {
+   "needed_shift_MeV": "-0.16601077",
+   "needed_over_m_e": "-0.324875",
+   "needed_over_E0": "-0.0365258",
+   "needed_over_alpha_hbar_c_over_lambda_pi (lambda_pi=1.4 fm, hbar c=197.327)": "-0.1614",
+   "candidates": {
+    "raw all-pairs insertion (derived, comparison-only in corpus)": {
+     "shift_MeV": "-0.0565059",
+     "tag": "derived",
+     "Q_after": "0.89183832",
+     "vs_target_pct": "13.997",
+     "closes_1pct": false,
+     "fraction_of_needed": "0.34037"
+    },
+    "raw adjacent insertion (not braid covariant)": {
+     "shift_MeV": "-0.0375434",
+     "tag": "derived",
+     "Q_after": "0.91080083",
+     "vs_target_pct": "16.421",
+     "closes_1pct": false,
+     "fraction_of_needed": "0.22615"
+    },
+    "H-cell + cloud, c-free x measured split (PR 11052)": {
+     "shift_MeV": "-0.551",
+     "tag": "EMPIRICAL (uses measured split; recorded in memory, not re-run)",
+     "Q_after": "0.39734418",
+     "vs_target_pct": "-49.21",
+     "closes_1pct": false,
+     "fraction_of_needed": "3.3191"
+    },
+    "contact nucleon (PR 11085)": {
+     "shift_MeV": "-0.609",
+     "tag": "EMPIRICAL (uses measured split; recorded in memory, not re-run)",
+     "Q_after": "0.33934418",
+     "vs_target_pct": "-56.624",
+     "closes_1pct": false,
+     "fraction_of_needed": "3.6684"
+    },
+    "contact strands (PR 11085)": {
+     "shift_MeV": "-0.648",
+     "tag": "EMPIRICAL (uses measured split; recorded in memory, not re-run)",
+     "Q_after": "0.30034418",
+     "vs_target_pct": "-61.609",
+     "closes_1pct": false,
+     "fraction_of_needed": "3.9034"
+    },
+    "contact both (PR 11085)": {
+     "shift_MeV": "-0.716",
+     "tag": "EMPIRICAL (uses measured split; recorded in memory, not re-run)",
+     "Q_after": "0.23234418",
+     "vs_target_pct": "-70.301",
+     "closes_1pct": false,
+     "fraction_of_needed": "4.313"
+    },
+    "H-cell pair-only c-free x measured split (PR 10962)": {
+     "shift_MeV": "-0.367",
+     "tag": "EMPIRICAL (uses measured split; recorded in memory, not re-run)",
+     "Q_after": "0.58134418",
+     "vs_target_pct": "-25.691",
+     "closes_1pct": false,
+     "fraction_of_needed": "2.2107"
+    }
+   },
+   "closed_loop_self_energy": "UNQUANTIFIED: needs a core radius, no corpus q-function supplies it (PR 10978)"
+  },
+  "P4": {
+   "gamma": "0.950459142",
+   "candidates": {
+    "gamma^-4": {
+     "mult": "1.22537",
+     "Q_after": "1.16207",
+     "vs_target_pct": "48.54",
+     "hit": false
+    },
+    "gamma^-3": {
+     "mult": "1.16466",
+     "Q_after": "1.1045",
+     "vs_target_pct": "41.18",
+     "hit": false
+    },
+    "gamma^-2": {
+     "mult": "1.10696",
+     "Q_after": "1.04978",
+     "vs_target_pct": "34.19",
+     "hit": false
+    },
+    "gamma^-1": {
+     "mult": "1.05212",
+     "Q_after": "0.997775",
+     "vs_target_pct": "27.54",
+     "hit": false
+    },
+    "gamma^0": {
+     "mult": "1.0",
+     "Q_after": "0.948344",
+     "vs_target_pct": "21.22",
+     "hit": false
+    },
+    "gamma^1": {
+     "mult": "0.950459",
+     "Q_after": "0.901362",
+     "vs_target_pct": "15.21",
+     "hit": false
+    },
+    "gamma^2": {
+     "mult": "0.903373",
+     "Q_after": "0.856708",
+     "vs_target_pct": "9.507",
+     "hit": false
+    },
+    "gamma^3": {
+     "mult": "0.858619",
+     "Q_after": "0.814266",
+     "vs_target_pct": "4.082",
+     "hit": false
+    },
+    "gamma^4": {
+     "mult": "0.816082",
+     "Q_after": "0.773927",
+     "vs_target_pct": "-1.075",
+     "hit": false
+    },
+    "ln q / pi": {
+     "mult": "0.0332127",
+     "Q_after": "0.0314971",
+     "vs_target_pct": "-95.97",
+     "hit": false
+    },
+    "tanh(ln q /2)": {
+     "mult": "0.0521231",
+     "Q_after": "0.0494306",
+     "vs_target_pct": "-93.68",
+     "hit": false
+    },
+    "tanh(ln q)": {
+     "mult": "0.103964",
+     "Q_after": "0.0985934",
+     "vs_target_pct": "-87.4",
+     "hit": false
+    },
+    "1/[2]_q": {
+     "mult": "0.497291",
+     "Q_after": "0.471603",
+     "vs_target_pct": "-39.72",
+     "hit": false
+    },
+    "4/[2]_q^2 (=sech^2)": {
+     "mult": "0.989192",
+     "Q_after": "0.938094",
+     "vs_target_pct": "19.91",
+     "hit": false
+    },
+    "2/[2]_q": {
+     "mult": "0.994581",
+     "Q_after": "0.943205",
+     "vs_target_pct": "20.56",
+     "hit": false
+    },
+    "1/q": {
+     "mult": "0.900918",
+     "Q_after": "0.854381",
+     "vs_target_pct": "9.209",
+     "hit": false
+    },
+    "1/q^2": {
+     "mult": "0.811654",
+     "Q_after": "0.769727",
+     "vs_target_pct": "-1.611",
+     "hit": false
+    },
+    "1 - hbar_q": {
+     "mult": "0.900918",
+     "Q_after": "0.854381",
+     "vs_target_pct": "9.209",
+     "hit": false
+    },
+    "1-hbar_q^2": {
+     "mult": "0.990183",
+     "Q_after": "0.939034",
+     "vs_target_pct": "20.03",
+     "hit": false
+    },
+    "1 - 2 hbar_q": {
+     "mult": "0.801837",
+     "Q_after": "0.760417",
+     "vs_target_pct": "-2.801",
+     "hit": false
+    }
+   },
+   "n": 20,
+   "hits": [],
+   "null_hits_expected": "0.173717792761"
+  },
+  "P5": {
+   "method": "first-order closed form, no root finder",
+   "q_star": "1.65275257285",
+   "dq_over_q_pct": "48.8995",
+   "dlnQ_dlnq": "-0.483386",
+   "m_p_at_q_star_MeV": "-5.27442638654",
+   "m_p_shift_ppm": "-1005621.4",
+   "pin_can_absorb": false
+  }
+ }
+}

@@ -88,6 +88,14 @@ the pinned v4.24.0 oleans.
 - [fulton1997] Fulton, *Young Tableaux* (partitions and Young diagrams).
 -/
 
+/- Prefer the instances that do not use Zorn's lemma (bean `qou-wb99`): `K` is free and finite
+over itself by `Module.Free.self` / `Module.Finite.self`, and a module over a division ring has
+no zero smul divisors by `GroupWithZero.toNoZeroSMulDivisors`. Otherwise instance search can
+reach these through `Module.Free.of_divisionRing` or `Module.instFiniteDimensionalOfIsReflexive`,
+which choose a basis by Zorn's lemma. -/
+attribute [local instance high] Module.Free.self Module.Finite.self
+  GroupWithZero.toNoZeroSMulDivisors
+
 open scoped BigOperators
 
 namespace QOU.BraidKnot.SpechtClassification
@@ -96,7 +104,11 @@ open QOU.BraidKnot
 open QOU.BraidKnot.Specht
 open Equiv (Perm)
 
-variable {k : Type} [Field k] [CharZero k]
+section Ring
+
+/-! The definitions and the lemmas on them hold over any commutative ring. -/
+
+variable {k : Type} [CommRing k]
 
 /-! ## 1. The index set: partitions of `n` ↔ Young diagrams of size `n` -/
 
@@ -208,7 +220,6 @@ theorem card_partitionIndex (n : ℕ) :
 
 /-! ### Helper lemmas for `specht_smul_mem` (the `S_n`-stability proof) -/
 
-omit [CharZero k] in
 /-- Conjugation `σ · σ⁻¹` carries `colStab t` into `colStab (σ • t)`. -/
 theorem conj_mem_colStab_fwd {μ : YoungDiagram} (σ : Perm (Fin (Specht.nOf μ)))
     (t : Tableau μ) (π : Perm (Fin (Specht.nOf μ))) (hπ : π ∈ colStab t) :
@@ -216,7 +227,6 @@ theorem conj_mem_colStab_fwd {μ : YoungDiagram} (σ : Perm (Fin (Specht.nOf μ)
   rw [mem_colStab] at hπ ⊢
   rw [colPattern_smul, mul_smul, mul_smul, inv_smul_smul, hπ]
 
-omit [CharZero k] in
 /-- Conjugation `σ⁻¹ · σ` carries `colStab (σ • t)` back into `colStab t`. -/
 theorem conj_mem_colStab_bwd {μ : YoungDiagram} (σ : Perm (Fin (Specht.nOf μ)))
     (t : Tableau μ) (ρ : Perm (Fin (Specht.nOf μ))) (hρ : ρ ∈ colStab (σ • t)) :
@@ -241,7 +251,6 @@ noncomputable def conjStabEquiv {μ : YoungDiagram} (σ : Perm (Fin (Specht.nOf 
     show σ * (σ⁻¹ * (ρ : Perm (Fin (Specht.nOf μ))) * σ) * σ⁻¹ = (ρ : Perm (Fin (Specht.nOf μ)))
     rw [mul_assoc, mul_assoc, mul_inv_cancel, mul_one, ← mul_assoc, mul_inv_cancel, one_mul]
 
-omit [CharZero k] in
 /-- **`rep σ` permutes polytabloids: `σ · e_t = e_{σ•t}`.**  The linear action sends
 the polytabloid of `t` to the polytabloid of `σ • t`, via `map_sum`/`map_zsmul`
 (`rep` is `k`-linear) + `rep_of`, reindexing the column-stabilizer sum along the
@@ -275,7 +284,6 @@ theorem rep_polytabloid {μ : YoungDiagram} (σ : Perm (Fin (Specht.nOf μ)))
     rw [mul_smul, mul_smul, inv_smul_smul, ← mul_smul]
   rw [hsign, htab]
 
-omit [CharZero k] in
 /-- **`S^μ` is `S_n`-stable.**  The Specht submodule is invariant under the
 permutation action `Specht.Mtab.rep`: this is what makes the restricted
 representation `spechtRep` below well-formed.  It holds because `rep σ` permutes
@@ -311,7 +319,6 @@ noncomputable def spechtRep (μ : YoungDiagram) :
     refine LinearMap.ext fun x => Subtype.ext ?_
     simp only [LinearMap.restrict_apply, map_mul, Module.End.mul_apply]
 
-omit [CharZero k] in
 @[simp] theorem spechtRep_apply_coe (μ : YoungDiagram) (σ : Perm (Fin (Specht.nOf μ)))
     (x : SpechtSubmodule (k := k) μ) :
     ((spechtRep (k := k) μ σ x : SpechtSubmodule (k := k) μ) : Mtab (k := k) μ)
@@ -341,11 +348,6 @@ namespace IsRepIso
 variable {G V V' V'' : Type} [Monoid G]
   [AddCommGroup V] [Module k V] [AddCommGroup V'] [Module k V']
   [AddCommGroup V''] [Module k V'']
-
--- `IsRepIso` is an equivalence relation on representations over any field; the
--- `CharZero k` section hypothesis is genuinely unused here (it is only needed for
--- the *classification* theorems below), so we `omit` it to keep the surface clean.
-omit [CharZero k]
 
 /-- Representation isomorphism is reflexive (the identity equiv intertwines). -/
 theorem refl (ρ : Representation k G V) : IsRepIso (k := k) ρ ρ :=
@@ -395,6 +397,10 @@ classification cleanly. -/
 noncomputable def spechtRepOn {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf ν) :
     Representation k (Perm (Fin (Specht.nOf μ))) (SpechtSubmodule (k := k) ν) :=
   (spechtRep (k := k) ν).comp (transportPermHom h)
+
+end Ring
+
+variable {k : Type} [Field k] [CharZero k]
 
 /-! ## 3.5  Dominance (majorization) order on Young diagrams
 
@@ -465,7 +471,6 @@ theorem dom_of_kapCross {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf �
         = Specht.Mtab.rep ν (SpechtCrossKappa.transportPerm h σ) (θ x))
     (ht : θ ⟨Specht.polytabloid (k := k) t, Specht.polytabloid_mem_specht t⟩ ≠ 0) :
     partitionDom μ ν := by
-  classical
   set y : Specht.SpechtSubmodule (k := k) μ :=
     ⟨Specht.polytabloid (k := k) t, Specht.polytabloid_mem_specht t⟩ with hy
   have heyne : θ y ≠ 0 := ht
@@ -541,7 +546,6 @@ theorem dom_of_nonzero_hom {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nO
         = Specht.Mtab.rep ν (SpechtCrossKappa.transportPerm h σ) (θ x))
     (hne : θ ≠ 0) :
     partitionDom μ ν := by
-  classical
   -- some polytabloid survives `θ`: they span `S^μ`
   obtain ⟨t, ht⟩ : ∃ t : Specht.Tableau μ,
       θ ⟨Specht.polytabloid (k := k) t, Specht.polytabloid_mem_specht t⟩ ≠ 0 := by
@@ -575,7 +579,6 @@ theorem dom_of_intertwiner {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nO
     (he : ∀ (σ : Perm (Fin (Specht.nOf μ))) (x : Specht.SpechtSubmodule (k := k) μ),
       e (spechtRep (k := k) μ σ x) = spechtRepOn (k := k) h σ (e x)) :
     partitionDom μ ν := by
-  classical
   refine dom_of_nonzero_hom h ((Specht.SpechtSubmodule (k := k) ν).subtype ∘ₗ (e : _ →ₗ[k] _))
     (fun σ x => ?_) ?_
   · show ((e (spechtRep (k := k) μ σ x) : Specht.SpechtSubmodule (k := k) ν) :
@@ -705,7 +708,7 @@ theorem transportPermHom_surjective {a b : ℕ} (h : a = b) :
 
 /-- `S^μ` as a representation of `Perm (Fin n)`, for `h : nOf μ = n`.  This is
 the composite that `specht_exhausts_irreducibles` compares against. -/
-noncomputable def spechtRepAt {n : ℕ} {μ : YoungDiagram} (h : Specht.nOf μ = n) :
+noncomputable def spechtRepAt {k : Type} [CommRing k] {n : ℕ} {μ : YoungDiagram} (h : Specht.nOf μ = n) :
     Representation k (Perm (Fin n)) (Specht.SpechtSubmodule (k := k) μ) :=
   (spechtRep (k := k) μ).comp (transportPermHom h.symm)
 
@@ -777,9 +780,9 @@ field, `ℚ` included.
 
 | Module | Role |
 |---|---|
-| `QOU.MathlibExt.RepresentationCharacter` | character theory on `Representation`, off Mathlib's `FDRep` category layer; Schur; the count |
-| `QOU.MathlibExt.GroupAlgebraCenter` | class functions and their dimension; conjugacy classes inject into partitions |
-| `QOU.MathlibExt.GramNondegenerate` | a diagonal Gram matrix with nonzero diagonal gives linear independence |
+| `RepresentationCharacter` | character theory on `Representation`, off Mathlib's `FDRep` category layer; Schur; the count |
+| `GroupAlgebraCenter` | class functions and their dimension; conjugacy classes inject into partitions |
+| `GramNondegenerate` | a diagonal Gram matrix with nonzero diagonal gives linear independence |
 
 Closes bean sp06. -/
 theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Module k W]
@@ -788,7 +791,6 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
     ∃ (μ : YoungDiagram) (h : Specht.nOf μ = n),
       IsRepIso (k := k) ρ
         ((spechtRep (k := k) μ).comp (transportPermHom h.symm)) := by
-  classical
   by_contra hcon
   push_neg at hcon
   haveI := hsimple
@@ -805,7 +807,7 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
     refine Module.Finite.of_surjective
       ((LinearMap.applyₗ w).comp ρ.asAlgebraHom.toLinearMap) ?_
     refine LinearMap.range_eq_top.mp ?_
-    refine (QOU.MathlibExt.RepresentationCharacter.stable_eq_bot_or_top ρ _ ?_).resolve_left ?_
+    refine (RepresentationCharacter.stable_eq_bot_or_top ρ _ ?_).resolve_left ?_
     · rintro g _ ⟨r, rfl⟩
       refine ⟨MonoidAlgebra.single g 1 * r, ?_⟩
       show ρ.asAlgebraHom (MonoidAlgebra.single g 1 * r) w = ρ g (ρ.asAlgebraHom r w)
@@ -821,18 +823,18 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
     invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
   -- the characters of the Specht modules together with that of `ρ`
   set χ : Option (PartitionIndex n) → (Perm (Fin n) → k) := fun o =>
-    Option.rec (QOU.MathlibExt.RepresentationCharacter.charOf ρ)
-      (fun i => QOU.MathlibExt.RepresentationCharacter.charOf (spechtRepAt (k := k) i.property)) o with hχ
+    Option.rec (RepresentationCharacter.charOf ρ)
+      (fun i => RepresentationCharacter.charOf (spechtRepAt (k := k) i.property)) o with hχ
   -- simplicity, in the stable-subspace form Schur wants
   have hsimpW : ∀ p : Submodule k W, (∀ g v, v ∈ p → ρ g v ∈ p) → p = ⊥ ∨ p = ⊤ :=
-    QOU.MathlibExt.RepresentationCharacter.stable_eq_bot_or_top ρ
+    RepresentationCharacter.stable_eq_bot_or_top ρ
   have hsimpS : ∀ i : PartitionIndex n,
       ∀ p : Submodule k (Specht.SpechtSubmodule (k := k) i.diagram),
         (∀ g v, v ∈ p → spechtRepAt (k := k) i.property g v ∈ p) → p = ⊥ ∨ p = ⊤ :=
     fun i => spechtRepAt_stable i.property
   -- off-diagonal: non-isomorphic simples have orthogonal characters
   have hoff : ∀ a b, a ≠ b →
-      QOU.MathlibExt.RepresentationCharacter.charForm k (Perm (Fin n)) (χ a) (χ b) = 0 := by
+      RepresentationCharacter.charForm k (Perm (Fin n)) (χ a) (χ b) = 0 := by
     intro a b hab
     have key : ∀ {V₁ V₂ : Type} [AddCommGroup V₁] [Module k V₁] [Module.Finite k V₁]
         [AddCommGroup V₂] [Module k V₂] [Module.Finite k V₂]
@@ -840,11 +842,11 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
         (∀ p : Submodule k V₁, (∀ g v, v ∈ p → ρ₁ g v ∈ p) → p = ⊥ ∨ p = ⊤) →
         (∀ p : Submodule k V₂, (∀ g v, v ∈ p → ρ₂ g v ∈ p) → p = ⊥ ∨ p = ⊤) →
         (∀ e : V₁ ≃ₗ[k] V₂, ¬ ∀ (g : Perm (Fin n)) (v : V₁), e (ρ₁ g v) = ρ₂ g (e v)) →
-        QOU.MathlibExt.RepresentationCharacter.charForm k (Perm (Fin n))
-          (QOU.MathlibExt.RepresentationCharacter.charOf ρ₁) (QOU.MathlibExt.RepresentationCharacter.charOf ρ₂) = 0 := by
+        RepresentationCharacter.charForm k (Perm (Fin n))
+          (RepresentationCharacter.charOf ρ₁) (RepresentationCharacter.charOf ρ₂) = 0 := by
       intro V₁ _ _ _ V₂ _ _ _ ρ₁ ρ₂ h₁ h₂ hno
-      rw [QOU.MathlibExt.RepresentationCharacter.charForm_charOf,
-        QOU.MathlibExt.RepresentationCharacter.homG_eq_bot h₁ h₂ hno]
+      rw [RepresentationCharacter.charForm_charOf,
+        RepresentationCharacter.homG_eq_bot h₁ h₂ hno]
       simp
     match a, b with
     | none, none => exact absurd rfl hab
@@ -862,29 +864,29 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
         exact spechtRepAt_noniso i.property j.property
           (fun hd => hab (congrArg some (Subtype.ext hd))) e
   -- diagonal: the identity is equivariant, so `dim Hom_G ≥ 1`, nonzero in char 0
-  have hdiag : ∀ a, QOU.MathlibExt.RepresentationCharacter.charForm k (Perm (Fin n)) (χ a) (χ a) ≠ 0 := by
+  have hdiag : ∀ a, RepresentationCharacter.charForm k (Perm (Fin n)) (χ a) (χ a) ≠ 0 := by
     have key : ∀ {V₁ : Type} [AddCommGroup V₁] [Module k V₁] [Module.Finite k V₁]
         [Nontrivial V₁] (ρ₁ : Representation k (Perm (Fin n)) V₁),
-        QOU.MathlibExt.RepresentationCharacter.charForm k (Perm (Fin n))
-          (QOU.MathlibExt.RepresentationCharacter.charOf ρ₁) (QOU.MathlibExt.RepresentationCharacter.charOf ρ₁) ≠ 0 := by
+        RepresentationCharacter.charForm k (Perm (Fin n))
+          (RepresentationCharacter.charOf ρ₁) (RepresentationCharacter.charOf ρ₁) ≠ 0 := by
       intro V₁ _ _ _ _ ρ₁
-      rw [QOU.MathlibExt.RepresentationCharacter.charForm_charOf]
+      rw [RepresentationCharacter.charForm_charOf]
       exact Nat.cast_ne_zero.mpr
         (Nat.one_le_iff_ne_zero.mp
-          (QOU.MathlibExt.RepresentationCharacter.one_le_finrank_homG_self ρ₁))
+          (RepresentationCharacter.one_le_finrank_homG_self ρ₁))
     intro a
     match a with
     | none => exact key ρ
     | some i => exact key _
   -- the count, against the number of partitions
-  have hcard := QOU.MathlibExt.RepresentationCharacter.card_le_card_conjClasses_of_orthogonal χ
+  have hcard := RepresentationCharacter.card_le_card_conjClasses_of_orthogonal χ
     (fun a => by
       match a with
-      | none => exact fun g h => QOU.MathlibExt.RepresentationCharacter.charOf_conj ρ g h
-      | some i => exact fun g h => QOU.MathlibExt.RepresentationCharacter.charOf_conj _ g h)
+      | none => exact fun g h => RepresentationCharacter.charOf_conj ρ g h
+      | some i => exact fun g h => RepresentationCharacter.charOf_conj _ g h)
     hoff hdiag
   rw [Fintype.card_option, card_partitionIndex] at hcard
-  have hle := QOU.MathlibExt.GroupAlgebraCenter.card_conjClasses_perm_fin_le n
+  have hle := GroupAlgebraCenter.card_conjClasses_perm_fin_le n
   omega
 
 /-- **The count corollary (the punchline).**  The number of iso-classes of

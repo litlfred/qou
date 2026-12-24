@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions",
   "cites": [
-    "references/bloch2000",
-    "references/suslin1991"
+    "references/borel1974"
   ],
   "tags": [
     "borel-theorem",
@@ -26,7 +25,7 @@
     "graded-mikusinski",
     "explicit-dimensions"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.BorelPartialResolution.borel_partial",
+  "leanRef": "qou:QOU.AppendixSurreals.BorelPartialResolution.borel_partial_resolution_table",
   "text": "borel-partial-resolution.md",
   "provenance": "authored"
 }

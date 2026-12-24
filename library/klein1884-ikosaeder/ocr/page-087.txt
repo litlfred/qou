@@ -1,0 +1,60 @@
+18 I, 3. Die Fundamentalaufgaben,
+
+_ 1 B
+
+(= Sente ar ra Z? +7+0
+wo A, B, C Constante sein werden, und müssen diese nun so be-
+stimmen, dass die Reihenentwickelung, welche r (Z) in der Nähe von
+
+Z= © nach steigenden Potenzen von 4 zulässt, das gerade an-
+2_
+
+gegebene Anfangsglied en besitzt. Der Erfolg zeigt, dass A, B,C
+9 2
+
+durch diese Forderung vollständig bestimmt sind. In der That kommt
+unmittelbar:
+
+0=0, A+B=0, 4! wi Bi
+
+m + 27,? +4=- Er
+
+Indem wir eintragen, wird unsere Differentialgleichung einfach:
+
+ayılıa
+2 _ Een n 5 :
+8) IM,= 5: ip + Tre +” w=0% ’
+
+wo nun für »,, n v, die Zahlenwerthe unserer Tabelle (3) gesetzt
+werden mögen*).
+
+Die drei kritischen Punkte Z=1, 0, oo treten in dieser Diffe-
+rentialgleichung, eben weil der eine dieser Punkte bei Z= ® liegt,
+formal nicht mit derjenigen Symmetrie auf, die ihrer eigentlichen Be-
+deutung entspricht. Wir werden dies sofort verbessern, wenn wir
+statt Z irgend eine lineare Function von, Z, die für Z=1, 0,
+irgend drei endliche Werthe a,, a,, a, annimmt, als neue Veränder-
+liche einführen. Indem wir die Formel (24) benutzen, übrigens aber
+die neue Variable selbst wieder Z nennen, kommt:
+
+(35) m,= 2a. Er ZZ, are (a, — a) (a, —a,)
+
+ED 2% a 4%) (A — 4ı)
+
+I (9 — 4) a},
+
+wo nun, wie man sieht, alle wünschenswerthe Symmetrie herrscht.
+
+$ 9. Lineare Differentialgleichungen zweiter Ordnung für 2, und 2,.
+
+Die Entwickelungen des $ 7 setzen uns jetzt in die Lage, die
+allgemeinste lineare Differentialgleichung zweiter Ordnung mit ratio-
+nalen Üoefficienten anzugeben: ’
+
+*, Für die binomische Gleichung (1) kommt als eulspzecbenE Differential-
+gleichung durch directe Differentiation:
+n—1 1
+
+mz= rn
+
+N

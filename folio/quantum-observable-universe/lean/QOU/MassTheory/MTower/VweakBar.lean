@@ -23,26 +23,37 @@ set_option autoImplicit false
 
 namespace QOU.MTower.VweakBar
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `ħ_q = 1 − q⁻¹`. -/
-def hbarq (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
-theorem hbar_bar (q : K) : hbarq q⁻¹ = hbarq q ↔ q = q⁻¹ := by
-  unfold hbarq; rw [inv_inv]; constructor <;> intro h <;> linear_combination -h
+/-- `ħ_q = 1 − q⁻¹`, for an invertible parameter `q : Kˣ`. -/
+def hbarq (q : Kˣ) : K := QStep.stepBwd (↑q⁻¹ : K)
 
-theorem hsq_bar (q : K) : (q⁻¹ - q⁻¹⁻¹) ^ 2 = (q - q⁻¹) ^ 2 := by
+theorem hbar_bar (q : Kˣ) : hbarq q⁻¹ = hbarq q ↔ q = q⁻¹ := by
+  unfold hbarq; rw [inv_inv]; constructor
+  · intro h; ext; linear_combination -h
+  · intro h; rw [← h]
+
+theorem hsq_bar (q : Kˣ) : ((↑q⁻¹ : K) - ↑q⁻¹⁻¹) ^ 2 = ((q : K) - ↑q⁻¹) ^ 2 := by
   rw [inv_inv]; ring
 
-/-- `z_D = q⁴ (z_D − h)`: one crossing's Markov weight changes by `q⁴` under bar. -/
-theorem zD_bar_ratio (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) = q ^ 4 * (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) := by
-  field_simp
-  ring
+/-- `z_D = q⁴ (z_D − h)`: one crossing's Markov weight changes by `q⁴` under bar.
+Here `z_D = q³ · (q² + 1)⁻¹`, with `q² + 1` a unit. -/
+theorem zD_bar_ratio (q : Kˣ) (h2 : IsUnit ((q : K) ^ 2 + 1)) :
+    (q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1) =
+      (q : K) ^ 4 * ((q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1) - ((q : K) - ↑q⁻¹)) := by
+  have e := Ring.mul_inverse_cancel _ h2
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  · linear_combination (-(q : K)^3*((q : K)^5*Ring.inverse ((q : K) ^ 2
+      + 1)*(↑q⁻¹ : K) - (q : K)^4*Ring.inverse ((q : K) ^ 2 + 1)
+      + (q : K)^2 - (q : K)*Ring.inverse ((q : K) ^ 2 + 1)*(↑q⁻¹ : K) - (q : K)*(↑q⁻¹ : K)
+      + Ring.inverse ((q : K) ^ 2 + 1))) * e + ((q : K)^3*Ring.inverse ((q : K) ^ 2
+      + 1)*((q : K)^2 + 1)*((q : K)^4*Ring.inverse ((q : K) ^ 2
+      + 1) - (q : K)^2 - Ring.inverse ((q : K) ^ 2 + 1))) * hq
 
 /-- The tree's bar defect `q²` (`EwVevGaps.ewTreeF_bar`) squares to `z_D / bar z_D`. -/
-theorem tree_defect_half_crossing (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    (q ^ 2) ^ 2 * (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) = q ^ 3 / (q ^ 2 + 1) := by
-  field_simp
-  ring
+theorem tree_defect_half_crossing (q : Kˣ) (h2 : IsUnit ((q : K) ^ 2 + 1)) :
+    ((q : K) ^ 2) ^ 2 * ((q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1) - ((q : K) - ↑q⁻¹)) =
+      (q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1) := by
+  linear_combination -(zD_bar_ratio q h2)
 
 end QOU.MTower.VweakBar

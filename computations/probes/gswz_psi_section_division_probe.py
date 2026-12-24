@@ -74,6 +74,13 @@ factor differences vs [26]);
 The computed quotient digits are recorded for future adjudication.
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import pathlib
 import sys
@@ -354,8 +361,8 @@ open_reproduction = {
     ),
 }
 
-print(json.dumps(checks, indent=1))
-print(json.dumps(open_reproduction, indent=1))
+print(json.dumps(checks, indent=1, default=_mpf_strict_json_default))
+print(json.dumps(open_reproduction, indent=1, default=_mpf_strict_json_default))
 out_digits = {
     "x1": {c: dig(T1[i], 4) for c, i in (("const", 0), ("alpha", 1), ("alpha2", 2))},
     "x2": {c: dig(T2[i], 4) for c, i in (("const", 0), ("alpha", 1), ("alpha2", 2))},
@@ -363,7 +370,7 @@ out_digits = {
     if T3
     else None,
 }
-print(json.dumps(out_digits, indent=1))
+print(json.dumps(out_digits, indent=1, default=_mpf_strict_json_default))
 npass = sum(checks.values())
 print(f"{npass}/{len(checks)} checks pass")
 
@@ -389,16 +396,21 @@ witness = {
         "CGZ [10] data)"
     ),
 }
-with open(pathlib.Path(__file__).resolve().parent / "gswz_psi_section_division.witness.json", "w") as f:
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-    import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
-    witness.setdefault("scriptFile", _os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
-    json.dump(witness, f, indent=1)
+# Provenance stamp (bean qou-4un2): this producer writes its
+# witness directly, so nothing else records which script made
+# it -- and a re-run of an unstamped producer DELETES the
+# scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+import os as _os  # noqa: E402 -- provenance stamp
+from qou_substrate.witness import WitnessBuilder as _WB
+witness.setdefault("scriptFile", _os.path.basename(__file__))
+_WB.stamp_staleness_metadata(
+    witness, script_path=__file__, engine=None, q0_anchor=False)
+from qou_substrate.witness import atomic_write_json as _atomic_write_json
+_atomic_write_json(
+    pathlib.Path(__file__).resolve().parent / "gswz_psi_section_division.witness.json",
+    witness,
+    indent=1,
+    ensure_ascii=True,
+)
 
 sys.exit(0 if npass == len(checks) else 1)

@@ -49,7 +49,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 
@@ -139,7 +138,9 @@ def main() -> int:
     asinh_half = mp.asinh(mp.mpf(1) / 2)
     golden_ok = abs(asinh_half - mp.log(phi)) < mp.mpf(10) ** (-30)
     #   A₀ = -4 ∫₀^{ln φ} ln(2 sinh s) ds = π²/5
-    A0 = -4 * mp.quad(lambda s: mp.log(2 * mp.sinh(s)), [0, mp.log(phi)])
+    #   Exact closed form via u = e^{-2s}: int_0^a ln(2 sinh s) ds = a^2/2 + (Li_2(e^{-2a}) - pi^2/6)/2.
+    _a_lim = mp.log(phi)
+    A0 = -4 * (_a_lim ** 2 / 2 + (mp.polylog(2, mp.exp(-2 * _a_lim)) - mp.pi ** 2 / 6) / 2)
     pi2_5 = mp.pi ** 2 / 5
     a0_ok = abs(A0 - pi2_5) < mp.mpf(10) ** (-25)
     #   Landen value used in the closed form
@@ -240,17 +241,22 @@ def main() -> int:
     }
     out = os.path.join(os.path.dirname(__file__),
                        "qbeta-fourone-habiro-tail-action.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("\nwitness ->", out)
     return 0 if all_passed else 1
 

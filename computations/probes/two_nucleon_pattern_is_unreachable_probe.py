@@ -152,7 +152,9 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(40, mp.mp.dps))
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
 _Zp = _Q ** 3 / (_Q ** 2 + 1)
@@ -162,8 +164,9 @@ B_N = (0.5, 0.5, 1.0)
 BONDS = {"pp": 0.0, "pn": DPN, "nn": -HF}
 NATURE = {"pp": ("UNBOUND", "diproton"), "pn": ("bound", "deuteron 2.2245 MeV"),
           "nn": ("UNBOUND", "dineutron")}
+from fractions import Fraction as _F
 SCATT = [("a_pp(1S0)", -17.3, "unbound"), ("a_nn(1S0)", -18.9, "unbound"),
-         ("a_np(1S0)", -23.740, "unbound"), ("a_np(3S1)", +5.419, "BOUND")]
+         ("a_np(1S0)", float(_F(-23740, 1000)), "unbound"), ("a_np(3S1)", float(_F(5419, 1000)), "BOUND")]
 
 
 def nucleon_word(betas, g0, g1):
@@ -244,7 +247,10 @@ def main() -> int:
 
     # ── A2. it is structural, not parametric ───────────────────────────
     print("\n  2. no parameter choice can unbind a single crossing")
-    qs = float(mp.findroot(lambda q: q ** 3 - q ** 2 - 1, mp.mpf("1.5")))
+    # supergolden ratio, the real root of q^3 = q^2 + 1, by Cardano (was mp.findroot;
+    # bean qou-sdx5): q* = (1 + cbrt((29 + 3 sqrt93)/2) + cbrt((29 - 3 sqrt93)/2)) / 3
+    r93 = 3 * mp.sqrt(93)
+    qs = float((1 + mp.cbrt((29 + r93) / 2) + mp.cbrt((29 - r93) / 2)) / 3)
     print(f"     d = -beta h with beta in [0,1] => d in [{-HF:.6f}, 0], d <= 0")
     print(f"     so mu = z + d <= z = {ZF:.9f} < 1, so L > 0 ALWAYS")
     print(f"     unbinding needs z > 1, i.e. q^3 > q^2 + 1")

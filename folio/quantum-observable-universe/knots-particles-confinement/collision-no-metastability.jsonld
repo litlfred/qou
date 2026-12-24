@@ -24,7 +24,8 @@
     "tunnelling",
     "negative-result"
   ],
-  "leanRef": "qou:ToricConicOpt.CollisionBarrier.metastable_iff_global_min",
+  "leanRef": "qou:QOU.Confinement.collision_no_metastability",
   "text": "collision-no-metastability.md",
+  "leanSource": "collision-no-metastability.lean",
   "provenance": "authored"
 }

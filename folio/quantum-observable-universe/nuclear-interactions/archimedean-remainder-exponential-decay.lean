@@ -16,8 +16,8 @@ constants `C, c > 0`, depending only on the sector data, with
   |R N| ≤ C · exp(−c · N)   for all N.
 
 This is the **open conjectural input** delegated by
-`prop:categorical-chain-convergence-mechanisms` (Mechanism 1) and used
-as the precision-ceiling by `prop:q-beta-categorical-precision-ladder`.
+`rem:categorical-chain-convergence-mechanisms` (Mechanism 1) and used
+as the precision-ceiling by `rem:q-beta-categorical-precision-ladder`.
 The geometric phrasing `|R N| ≤ ℏ_q^(2(N+1))/(1 − ℏ_q²)` is the same
 bound with `c = −2 ln ℏ_q`, `C = ℏ_q²/(1 − ℏ_q²)`.
 
@@ -49,7 +49,7 @@ namespace QOU.Interactions
     the actual remainder function — exactly the open spectral-tail
     estimate.  No instance is provided here, faithfully representing the
     conjecture's open state. -/
--- Ref: [jones1985] doi:10.2307/1971403   (Markov trace / brane-tower trace structure)
+-- Ref: [jones1987] doi:10.2307/1971403   (Markov trace / brane-tower trace structure)
 -- Ref: [leitner2026] conj:archimedean-remainder-exponential-decay
 class ArchimedeanRemainderExponentialDecay (remainder : ℕ → ℝ) : Prop where
   /-- Exponential-decay control of the truncation remainder: there is a

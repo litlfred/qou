@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rodejohann2011review",
+  "type": "article-journal",
+  "title": "Neutrino-less double beta decay and particle physics",
+  "author": [
+    {
+      "family": "Rodejohann",
+      "given": "Werner"
+    }
+  ],
+  "container-title": "International Journal of Modern Physics E",
+  "volume": "20",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1106.1334",
+  "note": "arXiv:1106.1334v3 (17 Oct 2011). UNVERIFIED: journal ref (IJMPE 20, 1833) from memory. ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. Review; companion of rodejohann2011 (Koide-type relation extended to neutrinos)."
+}

@@ -45,7 +45,7 @@ Bean `qou-bhzt`; successor question of `qou-edt7`.
 -/
 import Mathlib.Algebra.Ring.Defs
 
-namespace QOU.Mass.PairwiseCumulantVanishing
+namespace PairwiseCumulantVanishing
 
 variable {R : Type*} [CommRing R]
 
@@ -200,4 +200,4 @@ theorem no_bondFunctional_of_b3_ne_zero {M : BindingMap R} {i j k : Fin 4}
   intro hEq
   exact h (hEq ▸ b3_eq_zero_ofBondFunctional f μ i j k)
 
-end QOU.Mass.PairwiseCumulantVanishing
+end PairwiseCumulantVanishing

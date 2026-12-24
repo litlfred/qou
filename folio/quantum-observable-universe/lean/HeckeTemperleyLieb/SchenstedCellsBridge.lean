@@ -26,7 +26,7 @@ row-length list, independent of the RSK development.
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 open YoungDiagram Finset
 
 theorem rowLen_getD (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) (i : ℕ) :
@@ -111,4 +111,4 @@ theorem content_eq_cells_map (Q : List (List ℕ))
   rw [row_eq_prod, Finset.sum_product, Finset.sum_singleton, rowLen_getD, shape_getD,
     sum_range_getD]
 
-end QOU.Mathlib.Schensted
+end Schensted

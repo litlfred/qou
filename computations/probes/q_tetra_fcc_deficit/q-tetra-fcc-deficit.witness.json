@@ -1,0 +1,28 @@
+{
+ "description": "FCC edge deficit of regular hyperbolic tetrahedron and octahedron with edge 2 ln q (reading; Taylor-Woodward sec 9 context). Issue #11074.",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "ell": "0.2086814406390390246318125599461447941075",
+ "theta_T_deg": "70.3832724855549849071957907282",
+ "theta_O_deg": "109.180597181112303551966497519",
+ "theta_T_closed_form_deg": "70.3832724855549849071957907282",
+ "deficit_rad": "0.0152238205689523811439128532465",
+ "deficit_deg": "0.872260666665423081675423505793",
+ "deficit_over_ell2_limit": "0.353553390593270079352971785903",
+ "candidates_vs_q0sq": {
+  "delta": "0.015223820568952381144",
+  "delta_over_ell2": "0.34958758754030856518",
+  "2pi_over_2pi_minus_delta": "1.0024288312239111378",
+  "inv_2lnq": "4.7919929867156824092"
+ },
+ "q0_squared": "1.23205245416676393126980451354",
+ "near_q0sq_within_1pct": [],
+ "predictions": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true,
+  "P6": true
+ }
+}

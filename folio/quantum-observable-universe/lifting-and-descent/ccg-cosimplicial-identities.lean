@@ -37,7 +37,13 @@ namespace QOU.LiftingDescent
     A full statement of the categorical identities (`δʲ ∘ δⁱ = δⁱ ∘
     δʲ⁻¹` for `i < j` etc.) would require richer types for the face
     maps; this lemma packages the level-based fragment that is
-    immediately discharged from the structure. -/
+    immediately discharged from the structure.
+
+    Not derived here: this returns the structure fields
+    `CosimplicialCrossedGroupoid.coface_coface` and
+    `CosimplicialCrossedGroupoid.codegen_codegen` as they are, so the
+    content is carried by that structure argument. A derivation is pending
+    (§3b placeholder). -/
 -- Ref: [yekutieli2014-descent] §1, text after Def 1.4 (cosimplicial crossed groupoid = object of Δ(CrGrpd)); existence on the brane tower is ours, not Yekutieli's
 -- Ref: [leitner2026] §3, Lemma: CCG cosimplicial identities
 def ccg_cosimplicial_identities

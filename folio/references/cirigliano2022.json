@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cirigliano2022",
+  "type": "article-journal",
+  "title": "Pion-induced radiative corrections to neutron beta decay",
+  "author": [
+    {
+      "family": "Cirigliano",
+      "given": "V."
+    },
+    {
+      "family": "Vries",
+      "given": "J. de"
+    },
+    {
+      "family": "Hayen",
+      "given": "L."
+    },
+    {
+      "family": "Mereghetti",
+      "given": "E."
+    },
+    {
+      "family": "Walker-Loud",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "129",
+  "page": "121801",
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2202.10439",
+  "note": "UNVERIFIED: all bibliographic fields recalled from memory, not resolved online (arXiv and Crossref blocked in this container); arXiv:2202.10439 (title and id recalled, may be wrong). Beta-decay thread request. ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou. VERIFICATION (2026-12-05, web search, standard): title, journal line and arXiv id 2202.10439 confirmed by search hits (PRL 129 121801). Remaining fields stay UNVERIFIED."
+}

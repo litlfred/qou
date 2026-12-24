@@ -1,7 +1,9 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:mass-side-kernel-formalize-first-gates",
+export default definition({
+  label: "def:mass-side-kernel-formalize-first-gates",
+  defines: ["mass-side-kernel-formalize-first-gates"],
+  renamedFrom: ["prop:mass-side-kernel-formalize-first-gates"],
   title:
     "Mass-side $\\S 4$ formalize-first gates as parametric Lean classes — anchor-stability, $q=1$ shadow, and direction sanity for linking-weight candidates $w(q)$",
   lean: {
@@ -10,7 +12,7 @@ export default proposition({
   },
   uses: [
     "prop:q-beta-bar-even-kernel-invariant",
-    "prop:q-beta-bar-even-kernel-typeclass",
+    "def:q-beta-bar-even-kernel-typeclass",
     "prop:q-beta-q-eq-one-shadow-gate",
     "rem:q-beta-direction-sanity-gate",
   ],

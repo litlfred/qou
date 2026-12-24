@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/cairns1951-schoenflies",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "An elementary proof of the Jordan-Schoenflies theorem",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "stated-restricted",
+    "basis": "Proc. AMS 2 (1951); © American Mathematical Society. PDF not committed. Uploaded copy in litlfred/qou-private uploads/ (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "Library backlog review thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "cairns1951-schoenflies",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/S0002-9939-1951-0046635-9.pdf",
+    "source_sha256": "849577b093517711bc93c15d0b9ac65f2f535a214946782ace1b9e020a560aff",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

@@ -1,6 +1,6 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
+export default conjecture({
   authorNotes: [
     { kind: "caveat", date: "2026-11-21", body: "The Lean proves the iff by composing two hypotheses, one per direction, so the whole content is carried by `p_to_bandwidth` and `bandwidth_to_p` (round-trip audit pass 2, C07). Membership in P is a property of a family of instances, not of one link $L$; the statement needs restating over a family $(L_N)$ with $c(N) = 3N$. The Planck-step cost is a physical comparison, not part of the mathematics." },
     {
@@ -18,7 +18,9 @@ export default proposition({
         "only its evaluation budget is measured in `ℝ`.",
     },
   ],
-  label: "prop:p-bandwidth-bound",
+  label: "conj:p-bandwidth-bound",
+  renamedFrom: ["prop:p-bandwidth-bound"],
+  tracking: ["qou-wbtz", "qou-b1je"],
   lean: { ref: "qou:QOU.InformationTheory.p_bandwidth_bound", validation: "not_checked" },
   title: "Sub-horizon bandwidth characterization of polynomial skein extraction",
   tags: [

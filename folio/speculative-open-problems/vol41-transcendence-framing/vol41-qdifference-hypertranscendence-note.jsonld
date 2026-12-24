@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-vol41-qdifference-hypertranscendence-note",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vol41-qdifference-hypertranscendence-note",
+  "kind": "remark",
+  "title": "Functional q-difference hypertranscendence on the pre-Archimedean tower versus numerical transcendence at a specialized point",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-vol41-function-field-analogue",
+    "papers/quantum-observable-universe/blocks/prop-q-difference-rational-obstruction-and-hypertranscendence"
+  ],
+  "cites": [
+    "references/hendriks-singer1999",
+    "references/hardouin-singer2008"
+  ],
+  "tags": [
+    "transcendence",
+    "q-difference",
+    "difference-galois",
+    "hypertranscendence"
+  ],
+  "text": "vol41-qdifference-hypertranscendence-note.md",
+  "provenance": "authored"
+}

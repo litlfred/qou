@@ -170,14 +170,14 @@ Added 2026-11-20 (bean `qou-dx7g`, triage rank 3), because the six `SurrealField
 axioms give only upper bounds and a flat birthday satisfies them. -/
 
 /-- **Conway simplicity.**  For `x ≠ z`: if every `y` born before `x` lies on the same
-side of `z` as of `x` (`y < x ↔ y < z`), then `z` is born after `x`.  True in `𝐍𝐨`:
+side of `z` as of `x`, then `z` is born after `x`.  True in `𝐍𝐨`:
 `x` is the simplest element of its cut `(L_x, R_x)`, and two distinct numbers with the
 same birthday are separated by their (older) common ancestor in the sign-sequence tree.
 -- Ref: [conway1976] Ch. 2, Theorem 11 (simplicity)
 -- Ref: [ehrlich2012] §3 (s-hierarchical ordered structures) -/
 class ConwaySimplicity (K : Type u) [BirthdayField K] : Prop where
   simplicity : ∀ x z : K, x ≠ z →
-    (∀ y : K, birthday y < birthday x → (y < x ↔ y < z)) →
+    (∀ y : K, birthday y < birthday x → (y < x ↔ y < z) ∧ (x < y ↔ z < y)) →
     birthday x < birthday z
 
 /-- **The flat model fails simplicity**, at `x = 1`, `z = 2`: the only number born before
@@ -185,7 +185,7 @@ class ConwaySimplicity (K : Type u) [BirthdayField K] : Prop where
 theorem flatBirthday_not_simple :
     ¬ (∀ x z : ℝ*, x ≠ z →
         (∀ y : ℝ*, HyperrealTransfer.flatBirthday y < HyperrealTransfer.flatBirthday x →
-          (y < x ↔ y < z)) →
+          (y < x ↔ y < z) ∧ (x < y ↔ z < y)) →
         HyperrealTransfer.flatBirthday x < HyperrealTransfer.flatBirthday z) := by
   intro h
   have key := h 1 2 (by norm_num) (by
@@ -198,7 +198,7 @@ theorem flatBirthday_not_simple :
       rw [this] at hy
       exact lt_irrefl _ hy
     subst hy0
-    constructor <;> intro _ <;> norm_num)
+    norm_num)
   rw [HyperrealTransfer.flatBirthday_one, HyperrealTransfer.flatBirthday_two] at key
   exact lt_irrefl _ key
 
@@ -221,5 +221,18 @@ instance (priority := 100) SurrealField.toBirthdayFaithful (K : Type u) [Surreal
 instance (priority := 100) SurrealField.toConwaySimplicity (K : Type u) [SurrealField K] :
     ConwaySimplicity K :=
   ⟨SurrealField.simplicity⟩
+
+/-- **`thm:birthday-axioms-do-not-pin-the-birthday`, bundled.**
+1. A model of the six birthday axioms exists on `ℝ*` whose birthday is everywhere `≤ 1` (so no
+   unbounded lower bound `birthday x ≥ f x` follows from the axioms) and which fails
+   `birthday n = n` (so `BirthdayFaithful` is not derivable);
+2. in every model, `birthday (n : K) ≤ n`. -/
+theorem birthday_axioms_do_not_pin_the_birthday :
+    (∃ S : BirthdayField.{0, 0} ℝ*, (∀ x : ℝ*, S.birthday x ≤ 1) ∧
+      ¬ (∀ n : ℕ, S.birthday ((n : ℕ) : ℝ*) = (n : Ordinal))) ∧
+    (∀ (K : Type) [BirthdayField K] (n : ℕ), birthday ((n : ℕ) : K) ≤ (n : Ordinal)) :=
+  ⟨⟨HyperrealTransfer.surrealFieldHyperreal, HyperrealTransfer.flatBirthday_le_one,
+      flatBirthday_not_faithful⟩,
+    fun _ _ n => birthday_natCast_le n⟩
 
 end QOU.AppendixSurreals

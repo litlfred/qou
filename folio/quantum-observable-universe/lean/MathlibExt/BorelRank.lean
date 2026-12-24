@@ -9,7 +9,7 @@ number field `F` is not in Mathlib.  This file packages the rank
 formula as a typeclass `BorelRank` together with the explicit
 dimension constants used in
 `prop:borel-partial-resolution` and
-`prop:depth-2-identification-bloch-suslin`.
+`conj:depth-2-identification-bloch-suslin`.
 
 References:
 - Borel (1977), *Cohomologie réelle stable de groupes
@@ -19,17 +19,18 @@ References:
 - [suslin1991] Suslin, *K_3 of a field, and the Bloch group*.
 -/
 
-namespace QOU.Infra.BorelRank
+namespace BorelRank
 
 /-- Borel rank of `K_{2n-1}^{ind}(F) ⊗ ℚ` for a number field with
     `(r_1, r_2)` real-and-complex embeddings.  For `n ≥ 2`:
 
-      n even: `r_1 + r_2`
-      n odd:  `r_2`
+      n even: `r_2`
+      n odd:  `r_1 + r_2`
 
+    (so `K_3` has rank `r_2` and `K_5` has rank `r_1 + r_2`).
     Formula expressed on naturals. -/
 def borelRankPredicted (n : ℕ) (r1 r2 : ℕ) : ℕ :=
-  if n % 2 = 0 then r1 + r2 else r2
+  if n % 2 = 0 then r2 else r1 + r2
 
 /-- **Borel rank as a class.**  Records the rank of the
     indecomposable K-theory at every depth `n ≥ 2` for the
@@ -41,7 +42,7 @@ def borelRankPredicted (n : ℕ) (r1 r2 : ℕ) : ℕ :=
     Per Gemini review: the previous existence-only field
     `∃ d, d = borelRankPredicted n r1 r2` was vacuous (always
     satisfiable by `⟨borelRankPredicted n r1 r2, rfl⟩`).  Mirrors
-    the meaningful pattern used in `QOU.Infra.Polylogarithm.TheoremA`:
+    the meaningful pattern used in `Polylogarithm.TheoremA`:
     a `rank_witness : ℕ → Prop` predicate that concrete instances
     sharpen plus a verified arithmetic identity at depth `2`
     (where Bloch-Suslin discharges unconditionally) and `3`
@@ -64,16 +65,16 @@ class BorelRank (F : Type*) where
       stripped of K-theoretic content — pure case-split. -/
   rank_formula_arith : ∀ n : ℕ, 2 ≤ n →
     borelRankPredicted n r1 r2 =
-      (if n % 2 = 0 then r1 + r2 else r2)
+      (if n % 2 = 0 then r2 else r1 + r2)
 
 /-- Cyclotomic field embeddings: for `ℚ(ζ_K)` with `K` prime `≥ 3`,
     `(r_1, r_2) = (0, (K-1)/2)`.  Borel rank at depth `n`:
 
-      n even: `(K-1)/2`
-      n odd:  `(K-1)/2`
+      n even: `(K-1)/2`  (`= r_2`)
+      n odd:  `(K-1)/2`  (`= r_1 + r_2`)
 
     (same formula in this case since `r_1 = 0`). -/
 def cyclotomicBorelRank (K n : ℕ) : ℕ :=
   borelRankPredicted n 0 ((K - 1) / 2)
 
-end QOU.Infra.BorelRank
+end BorelRank

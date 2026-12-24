@@ -110,7 +110,7 @@ theorem d2 : DK3 (t12 + t13) t14 (t24 + t34) := by
 end DK4
 
 /-- Evaluate a noncommutative polynomial `φ ∈ ℚ⟨X, Y⟩` at `X = a`, `Y = b`. -/
-noncomputable def eval {R : Type*} [Ring R] [Algebra ℚ R] (a b : R) :
+def eval {R : Type*} [Ring R] [Algebra ℚ R] (a b : R) :
     FreeAlgebra ℚ (Fin 2) →ₐ[ℚ] R :=
   FreeAlgebra.lift ℚ ![a, b]
 
@@ -127,7 +127,7 @@ def Pentagon {R : Type*} [Ring R] [Algebra ℚ R] (φ : FreeAlgebra ℚ (Fin 2))
     eval t23 t34 φ * eval (t12 + t13) (t24 + t34) φ * eval t12 t23 φ
 
 /-- The stage-1 associator `φ = 1 + c·[X, Y]` as a noncommutative polynomial. -/
-noncomputable def phiPoly (c : ℚ) : FreeAlgebra ℚ (Fin 2) :=
+def phiPoly (c : ℚ) : FreeAlgebra ℚ (Fin 2) :=
   1 + c • (FreeAlgebra.ι ℚ 0 * FreeAlgebra.ι ℚ 1 - FreeAlgebra.ι ℚ 1 * FreeAlgebra.ι ℚ 0)
 
 theorem eval_phiPoly {R : Type*} [Ring R] [Algebra ℚ R] (c : ℚ) (a b : R) :

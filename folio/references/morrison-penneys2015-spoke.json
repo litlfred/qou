@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morrison-penneys2015-spoke",
+  "type": "article-journal",
+  "title": "Constructing spoke subfactors using the jellyfish algorithm",
+  "author": [
+    {
+      "family": "Morrison",
+      "given": "Kim"
+    },
+    {
+      "family": "Penneys",
+      "given": "David"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "number": "arXiv:1208.3637",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED): Transactions of the AMS 2015. Verdict at full-read depth: Jellyfish relations from Jones quadratic tangles; a complete 1-strand set gives an evaluation algorithm. Linear algebra on tangle spaces plus rewriting; no QOU gap."
+}

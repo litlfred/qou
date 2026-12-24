@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -12,10 +20,14 @@ from qou_substrate.constants import q_at, q_muon_at
 
 M_E_MEV = "0.51099895069"
 M_P_MEV = "938.27208816"
-Q_NEUTRON_MEV = "0.78233341"
+Q_NEUTRON_MEV = str(__import__("codata_constants").Q_BETA_MEV)
 
 def main():
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     q_p = q_at(60)
     q_m = q_muon_at(60)
     
@@ -60,7 +72,7 @@ def main():
         print(f"  diff: {v_m - v_p}")
         
         # Test if it's a multiple of 1/alpha or something
-        alpha = mp.mpf(1)/mp.mpf("137.035999084")
+        alpha = mp.mpf(1)/_ALPHA_EM_INV
         print(f"  v_p * alpha: {v_p * alpha}")
 
 if __name__ == "__main__":

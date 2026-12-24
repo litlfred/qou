@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "hales-jordan-curve",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/hales3.pdf",
+  "sha256": "d7aa9152a55d68e938222f18a54896f86dc08fc74b692288509e7d7bd4698f24"
+ },
+ "provenance": {
+  "title": "The Jordan curve theorem, formally and informally",
+  "year": null
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

@@ -14,7 +14,7 @@ $$
 
 Here $T_{2,3}^{\sigma}$ is the mirror trefoil $T_{2,-3}$; the mirror marks the down-type member of the doublet, not an antiparticle. The arrow names the lepton partner, not the quark's knot type. The heavier quarks follow a similar pattern:
 $\mathfrak{s} \leftarrow T_{2,5}^{\sigma}$, $\mathfrak{c} \leftarrow T_{2,5}$,
-$\mathfrak{b} \leftarrow T_{2,7}^{\sigma}$, $\mathfrak{t} \leftarrow T_{3,4}$.
+$\mathfrak{b} \leftarrow T_{2,7}^{\sigma}$, and the $\mathrm{Hopf}^2$ colour carrier $\leftarrow T_{3,4}$.
 
 **Nucleon shorthand.** 
 The :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} are color-tube-linked triples bound by Hopf links:

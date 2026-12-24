@@ -38,6 +38,8 @@ Mathlib inventory relevant to closing it: `Real.sinc` exists with
 `Real.continuous_sinc` and `Real.sinc_zero`, but **no** differentiability or
 analyticity lemmas — those, plus the first E–M correction for `C¹` functions,
 are what `qou-shrp` must supply.
+
+Archimedean step: T2 smooth_defect_eq_riemann_defect (the smooth defect as a Riemann defect).
 -/
 
 /-
@@ -62,6 +64,7 @@ Audit: `docs/audits/2026-08-19-l41-was-already-proved-on-main.md`.
 -/
 
 import QOU.Transcendental.BraidKnotOctonion.LogSineSmoothPart
+import QOU.Transcendental.BraidKnotOctonion.LogSineSmoothPart.SmoothDefectSqueeze
 
 namespace QOU.Knot.FigureEightVolume
 

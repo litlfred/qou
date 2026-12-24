@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.Conjectures.WeakSpectralCompleteness — EW idempotent decomposition
 
 Formalisation of `prop:weak-spectral-completeness`
-(`folio/quantum-observable-universe/mass-theory/weak-spectral-completeness.md`).
+(`folio/quantum-observable-universe/mass-habiro-plancherel/weak-spectral-completeness.md`).
 
 ## What is proved, and what is conjectural
 
@@ -68,7 +68,7 @@ theorem cellMultiplicities_sum : cellMultiplicities.sum = 20 := by decide
 
 /-- The pure (partial) cell-content trace of `σ₁⁴ σ₃⁶ σ₅⁸`:
     `4(q¹⁸+q⁻¹⁸) + 2(q¹⁰+q⁻¹⁰) + (q⁶+q⁻⁶) + 3(q²+q⁻²)`. -/
-noncomputable def cellTrace (q : R) : R :=
+def cellTrace (q : R) : R :=
   4 * (q ^ 18 + q ^ (-18 : ℤ)) +
   2 * (q ^ 10 + q ^ (-10 : ℤ)) +
   1 * (q ^ 6 + q ^ (-6 : ℤ)) +

@@ -19,6 +19,16 @@
 # when a touched paper has a stale/missing <block>.jsonld or cannot be checked
 # (owner, 2026-11-25). Look for ⚠ lines — they need agent action.
 
+# Story C4 (#14507): a block's QA record may be the in-tree sidecar, the derived
+# report qa-sweep writes, or (judgements only) the attestation store. Print the
+# first that exists, else the sidecar path so the "no sidecar" branch still fires.
+qa_record() {
+  for c in "$1.qa.json" "test/results/block-qa/$1.qa.json" "test/attestations/block-qa/$1.attestations.json"; do
+    [ -f "$c" ] && { echo "$c"; return; }
+  done
+  echo "$1.qa.json"
+}
+
 set -uo pipefail
 ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "not a git repo"; exit 0; }
 cd "$ROOT"
@@ -116,7 +126,7 @@ for f in "${files[@]}"; do
       base="${f%.lean}"
       if [ -f "$base.md" ] || [ -f "$base.ts" ]; then
         # Content-block Lean — has (or should have) a .qa.json sidecar.
-        qa="$base.qa.json"
+        qa="$(qa_record "$base")"
         echo "▸ $f  [content-block Lean]"
         if [ -f "$qa" ]; then
           crits=$(grep -oE '"(q-usage-[a-z0-9-]+|wall-side-correct|[a-z-]+-statement-integrity|da-[a-z0-9-]+|one-voice-[a-z0-9-]+)"' "$qa" 2>/dev/null | tr -d '"' | sort -u | paste -sd', ' -)
@@ -125,7 +135,7 @@ for f in "${files[@]}"; do
         else
           echo "    ⚠ NO sidecar yet"; action=1
         fi
-        echo "    → refresh: bun run folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts $base"
+        echo "    → refresh: bun run cat-harness-tools/pipeline/qa-sweep.ts $base"
       else
         # STANDALONE library Lean — covered by the per-block checker ONLY if some content
         # block's `lean.ref` resolves here (candidate-2); a library file referenced by NO
@@ -297,6 +307,13 @@ for f in "${files[@]}"; do
           echo "▸ $f  [⚠ §7c MIXED generic + archimedean → split into two files per §7c]"
           printf '%s\n' "$body" | grep -nE "$RTYPE|$STRONG" | head -6 | sed 's/^/         /'
           action=1
+        elif [ "$hasR" = 1 ] && [ "$hasJ" = 0 ] \
+             && inherited=$(python3 "$ROOT/scripts/lean_inherited_real.py" "$f"); then
+          # Every ℝ here is fixed by an imported declaration, so this file cannot be
+          # generalized on its own (bean qou-9e7p). Informational: it says where the
+          # ring is set, not that the upstream ℝ is needed.
+          echo "▸ $f  [library Lean — ℝ inherited from an import; to generalize, start there]"
+          printf '%s\n' "$inherited" | head -6 | sed 's/^/         from /'
         elif [ "$hasR" = 1 ] && [ "$hasJ" = 0 ]; then
           echo "▸ $f  [⚠ §7c base-ring-minimal: ℝ in type but NO archimedean construct → likely gratuitous; generalize to {R}/[Field R]]"
           printf '%s\n' "$body" | grep -nE "$RTYPE" | head -6 | sed 's/^/         ℝ: /'
@@ -316,7 +333,7 @@ for f in "${files[@]}"; do
       ;;
     folio/*.md|folio/*.ts)
       base="${f%.*}"
-      qa="$base.qa.json"
+      qa="$(qa_record "$base")"
       # A chapter/paper MANIFEST is `<dir>/<dir>.ts` with no `.md` sibling — it
       # lists blocks, it is not one. 47 of them exist, and without this the arm
       # below reports "(no sidecar yet)" and prints a qa-sweep line that cannot
@@ -332,7 +349,7 @@ for f in "${files[@]}"; do
       else
         echo "    (no sidecar yet)"
       fi
-      echo "    → bun run folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts $base   (refresh stale criteria)"
+      echo "    → bun run cat-harness-tools/pipeline/qa-sweep.ts $base   (refresh stale criteria)"
       ;;
     computations/*.py)
       echo "▸ $f  [compute producer]"
@@ -417,15 +434,93 @@ echo
 # Author-note Lean-coverage freshness (drift gate; PR #3490 mechanism).
 # The advertised proved-counts drift whenever a proof or conjecture
 # lands; refresh-authors-note.ts --check recomputes from the live tree.
-# Soft-skip when bun or the folio-assistant platform link is missing.
-if command -v bun >/dev/null 2>&1 && [ -e "$(dirname "$0")/../folio-assistant" ]; then
+# Soft-skip when bun or the platform is missing.
+if command -v bun >/dev/null 2>&1 && { [ -e "$(dirname "$0")/../cat-harness-tools" ] || [ -e "$(dirname "$0")/../folio-assistant" ]; }; then
   if ! bun run "$(dirname "$0")/refresh-authors-note.ts" --check >/dev/null 2>&1; then
     action=1
     echo "▸ authors-note Lean-coverage stats STALE (proved-counts drifted)"
     echo "    → bun run scripts/refresh-authors-note.ts   (rewrites note + lean-coverage.json; commit both)"
   fi
 else
-  echo "  (authors-note drift check skipped: bun or folio-assistant/ missing — scripts/setup-folio-assistant.sh)"
+  echo "  (authors-note drift check skipped: bun or the root-mounted platform missing — scripts/mount-fsh-guts.sh)"
+fi
+
+echo
+# The strict Lean ratchets (owner, 2026-12-03: "three should be LOTS of lean
+# audits"; scripts/lean-qa.py --fast). Each is a drain-only baseline, so a red
+# gate means this tree added something across a line that only drains:
+#   transcendental-boundary  analysis only inside QOU/Transcendental/
+#   divided-power            no factorial inverted before the archimedean layer;
+#                            restate over a CommRing with `DividedPowers I`
+#   base-ring                generic R, not ℝ, on the algebraic side (§7c)
+#   mathlibext-namespace     MathlibExt files carry no QOU namespace
+# Fix at the source; never widen a baseline. The full table (vacuity, axioms,
+# conventions, ...) is `python3 scripts/lean-qa.py --all`, run on publish.
+if command -v python3 >/dev/null 2>&1; then
+  lq="$(dirname "$0")/lean-qa.py"
+  if [ -f "$lq" ]; then
+    lq_out=$(python3 "$lq" --fast 2>&1); lq_rc=$?
+    if [ "$lq_rc" -ne 0 ]; then
+      action=1
+      echo "🛑 Lean ratchet gate (scripts/lean-qa.py --fast):"
+      printf '%s\n' "$lq_out" | grep "^✗" | sed 's/^/    /'
+      for g in $(printf '%s\n' "$lq_out" | awk '/^✗/{print $2}'); do
+        python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['output_head'])" \
+          "$(dirname "$0")/../test/results/lean-qa/$g.json" 2>/dev/null | tail -6 | sed "s/^/      $g: /"
+      done
+    fi
+  fi
+fi
+
+echo
+# Recycle Bin rule (owner, 2026-12-03: "Fsh-guts =Recycle Bin, default for
+# getting rid of old content.  do not delte." and "agent should not delte
+# anything from a KG w/o epxliect conseng of user"). Every staged
+# deletion vs HEAD must have a byte-identical copy on the fsh-guts branch or a
+# consent entry in docs/coordination/deletion-consent.json.
+# Move content with scripts/retire-to-fsh-guts.sh.
+if command -v python3 >/dev/null 2>&1; then
+  fg="$(dirname "$0")/fsh-guts-deletion-guard.py"
+  if [ -f "$fg" ]; then
+    fg_out=$(python3 "$fg" --staged 2>&1); fg_rc=$?
+    if [ "$fg_rc" -eq 1 ]; then
+      # Warn only (owner card 2026-12-03): report, do not set action.
+      echo "  ⚠ Recycle Bin (scripts/fsh-guts-deletion-guard.py):"
+      printf '%s\n' "$fg_out" | sed 's/^/    /'
+    elif [ "$fg_rc" -eq 2 ]; then
+      echo "  ⚠ Recycle Bin gate could not run (deletions UNCHECKED): $fg_out"
+    fi
+  fi
+  # Auditable events (owner, 2026-12-03): every executed delete, supersession,
+  # rename, merge ruling or promotion in docs/coordination/audit-events.jsonl
+  # carries the steps its kind needs. Warn only, like the deletion guard.
+  ae="$(dirname "$0")/audit-event.py"
+  if [ -f "$ae" ]; then
+    ae_out=$(python3 "$ae" check 2>&1); ae_rc=$?
+    if [ "$ae_rc" -ne 0 ]; then
+      echo "  ⚠ Auditable events (scripts/audit-event.py check):"
+      printf '%s\n' "$ae_out" | sed 's/^/    /'
+    fi
+  fi
+  # Literature first (owner, 2026-12-03): a new audit doc names what
+  # literature it checked before deriving. Advisory here (new docs only).
+  lf="$(dirname "$0")/literature-first-check.py"
+  if [ -f "$lf" ]; then
+    lf_out=$(python3 "$lf" --staged 2>&1); lf_rc=$?
+    if [ "$lf_rc" -eq 1 ]; then
+      echo "  ⚠ Literature-first (scripts/literature-first-check.py):"
+      printf '%s\n' "$lf_out" | sed 's/^/    /'
+    fi
+  fi
+  ch="$(dirname "$0")/chapter-intro-highlight-check.py"
+  if [ -f "$ch" ]; then
+    ch_out=$(python3 "$ch" 2>&1); ch_rc=$?
+    if [ "$ch_rc" -eq 1 ]; then
+      action=1
+      echo "🛑 Chapter-intro highlight check (scripts/chapter-intro-highlight-check.py):"
+      printf '%s\n' "$ch_out" | sed 's/^/    /'
+    fi
+  fi
 fi
 
 echo
@@ -441,16 +536,16 @@ echo
 # Run here rather than only in CI because CI is workflow_dispatch-only
 # (owner directive 2026-06-30), so a script nobody invokes catches nothing.
 if command -v python3 >/dev/null 2>&1; then
-  audit="$(dirname "$0")/lean-one-sided-binder-audit.py"
+  audit="$ROOT/folio-assistant-sci/scripts/lean-assertion-audits.py"
   if [ -f "$audit" ]; then
-    audit_out=$(python3 "$audit" 2>/dev/null || true)
+    audit_out=$(python3 "$audit" --root "$ROOT/folio" --audit one-sided-binder 2>/dev/null || true)
     # Print the whole report rather than a sed slice: the findings sit below
     # a blank line after each section header, so a `/^UNSOUND/,/^$/` range
     # shows the header and drops the actual file list — which is the only
     # part worth reading.
-    if printf '%s\n' "$audit_out" | grep -qE "^(UNSOUND|ADVISORY)"; then
+    if printf '%s\n' "$audit_out" | grep -qE "^one-sided-binder: .*([1-9][0-9]* strong|[1-9][0-9]* medium)"; then
       action=1
-      if printf '%s\n' "$audit_out" | grep -q "^UNSOUND"; then
+      if printf '%s\n' "$audit_out" | grep -qE "^one-sided-binder: [1-9][0-9]* strong"; then
         echo "🛑 UNSOUND quantified statement(s) — these prove False. Fix before commit."
       else
         echo "▸ soundness audit: unconditional claim(s) over an arbitrary structure."
@@ -578,6 +673,18 @@ if printf '%s\n' "${files[@]}" | grep -qE '\.(ts|lean)$'; then
     echo "  bibliography (folio/references/<key>.json + ORDER in folio/schema/references.ts),"
     echo "  or use a documented convention."
     printf '%s\n' "$cite_out" | grep -A1 -E '^\s+[0-9]+\s+(ts-cites|lean-ref|md-cite)' | sed 's/^/    /'
+  fi
+fi
+
+# ── Data-source citations (issue #11025) ──
+# A block naming CODATA, AME, PDG, NUBASE or ENSDF in prose must \cite the
+# evaluation it means. Advisory: --fix inserts the citation.
+mapfile -t dsblocks < <(printf '%s\n' "${files[@]}" | grep -E '^folio/.*\.(md|ts)$' || true)
+if [ "${#dsblocks[@]}" -gt 0 ]; then
+  echo
+  if ! python3 "$ROOT/scripts/data-source-cite-audit.py" --check "${dsblocks[@]}"; then
+    echo "⚠ uncited data-source mentions — run: python3 scripts/data-source-cite-audit.py --fix <files>"
+    action=1
   fi
 fi
 

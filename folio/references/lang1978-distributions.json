@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lang1978-distributions",
+  "type": "chapter",
+  "title": "Relations de distributions et exemples classiques",
+  "author": [
+    {
+      "family": "Lang",
+      "given": "Serge"
+    }
+  ],
+  "container-title": "Séminaire Delange–Pisot–Poitou. Théorie des nombres",
+  "publisher": "Secrétariat mathématique, Paris",
+  "volume": "19",
+  "issue": "2",
+  "URL": "https://www.numdam.org/item/SDPP_1977-1978__19_2_A14_0/",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "note": "Séminaire 1977/78. Distribution relations (Gauss multiplication) and the standard relations among Γ at rational arguments; source of the Rohrlich–Lang conjecture stated as RohrlichLangConjecture (QOU.Transcendental.Zeta.GammaRohrlichLang). Record verified on Numdam (2026-12-04); exposé page range not checked."
+}

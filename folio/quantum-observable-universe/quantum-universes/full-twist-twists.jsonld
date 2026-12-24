@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-full-twist-twists",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:full-twist-twists",
+  "kind": "proposition",
+  "title": "The full twist on three strands acts by twists",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities",
+    "papers/quantum-observable-universe/blocks/rem-markov-curl-twist"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-full-twist-twists"
+  ],
+  "cites": [
+    "references/turaev1994",
+    "references/bakalovkirillov2001",
+    "references/egno2015"
+  ],
+  "tags": [
+    "braid",
+    "twist",
+    "full-twist",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T0FullTwist.full_twist_on_hom",
+  "text": "full-twist-twists.md",
+  "provenance": "authored"
+}

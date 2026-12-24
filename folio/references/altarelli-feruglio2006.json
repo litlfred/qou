@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "altarelli-feruglio2006",
+  "type": "article-journal",
+  "title": "Tri-bimaximal neutrino mixing, $A_4$ and the modular symmetry",
+  "author": [
+    {
+      "family": "Altarelli",
+      "given": "Guido"
+    },
+    {
+      "family": "Feruglio",
+      "given": "Ferruccio"
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "volume": "741",
+  "issue": "1-2",
+  "page": "215-235",
+  "DOI": "10.1016/j.nuclphysb.2006.02.015",
+  "URL": "https://doi.org/10.1016/j.nuclphysb.2006.02.015"
+}

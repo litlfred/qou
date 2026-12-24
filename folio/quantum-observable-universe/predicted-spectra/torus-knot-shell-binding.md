@@ -18,4 +18,4 @@ $$
   \frac{\Delta E_5}{\Delta E_4} \approx \frac{1.409}{0.095} = 14.8 .
 $$
 
-The construction sketch is in [the construction remark](#rem:torus-knot-shell-binding-construction).
+The construction sketch is in the construction remark.

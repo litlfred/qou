@@ -1,0 +1,12 @@
+monomials 15
+ideal pivots 1
+weight-0 unknowns 7
+modular rank 7 of 7 rows 25 in 0.0s
+SU(2) h(u_11 S(u_11)) = 1/5 predicted 1/5 match True
+SU(2) h(u_22 S(u_22)) = 4/5 predicted 4/5 match True
+x 200 deg 4 rank 209 / 227 0s
+modular rank 227 of 227 rows 26473 in 0.4s
+SU(4) h(u_11 S(u_11)) = 1/85 predicted 1/85 match True
+SU(4) h(u_22 S(u_22)) = 4/85 predicted 4/85 match True
+SU(4) h(u_33 S(u_33)) = 16/85 predicted 16/85 match True
+SU(4) h(u_44 S(u_44)) = 64/85 predicted 64/85 match True

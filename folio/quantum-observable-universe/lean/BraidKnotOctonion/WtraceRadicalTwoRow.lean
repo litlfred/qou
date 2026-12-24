@@ -83,7 +83,7 @@ is empty rather than false.
 
 namespace QOU.SchurWeyl.WtraceRadicalTwoRow
 
-open YoungDiagram QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 
 /-- **⊇ : the three-row part is invisible to `wtrace`.**
 

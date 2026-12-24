@@ -381,15 +381,16 @@ theorem corpus_flavours_same_lines (q : K) :
 
 /-! ### The electron and the L↔R relabelling (coordinator question 2, bean `qou-hlx7`)
 
-`breit-wheeler-vertex.md:34-36`: `e⁻ = σ₀σ₁σ₀`, and `e⁺` is the mirror
-`σ₀⁻¹σ₁⁻¹σ₀⁻¹`. The L↔R relabelling replaces every letter `σ` by the other Hecke letter at
+`e⁻ = σ₀σ₁σ₀`; its mirror `e⁻ᵀ = σ₀⁻¹σ₁⁻¹σ₀⁻¹` is the time-reversed electron (Route A, owner
+card 2026-12-05; until then the corpus called it the positron, which is now the electron word
+with dual strand weights). The L↔R relabelling replaces every letter `σ` by the other Hecke letter at
 the SAME parameter, `−σ⁻¹`. -/
 
 /-- The electron `σ₀σ₁σ₀`. -/
 def electron (q : K) : H3A K (q - q⁻¹) := sig0 q * sig1 q * sig0 q
 
-/-- The positron, the mirror word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`. -/
-def positron (q : K) : H3A K (q - q⁻¹) := flip q (sig0 q) * flip q (sig1 q) * flip q (sig0 q)
+/-- The time-reversed electron, the mirror word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`. -/
+def electronTimeReversed (q : K) : H3A K (q - q⁻¹) := flip q (sig0 q) * flip q (sig1 q) * flip q (sig0 q)
 
 theorem flip_sig0_v (q : K) : (flip q (sig0 q)).v = ![-(q - q⁻¹), 1, 0, 0, 0, 0] := by
   funext i; fin_cases i <;> simp [flip, sig0, H3A.smul_v, H3A.one_v, s0, unitNF,
@@ -414,18 +415,18 @@ theorem swap_braid (q : K) :
       swap q (sig1 q) * swap q (sig0 q) * swap q (sig1 q) := by
   rw [swap_word3, swap_word3, flip_braid]
 
-/-- **The relabelling sends the electron to MINUS the positron.** -/
+/-- **The relabelling sends the electron to MINUS the time-reversed electron.** -/
 theorem swap_electron (q : K) :
-    swap q (sig0 q) * swap q (sig1 q) * swap q (sig0 q) = -positron q :=
+    swap q (sig0 q) * swap q (sig1 q) * swap q (sig0 q) = -electronTimeReversed q :=
   swap_word3 _ _
 
 /-- The top coordinate (`σ₀σ₁σ₀`) of the electron is `1`. -/
 theorem electron_top (q : K) : (electron q).v 5 = 1 := by
   simp [electron, sig0, sig1, H3A.mul_v, mulNF, mulσ₀, mulσ₁, s0, s1]
 
-/-- … and of the positron also `1`. -/
-theorem positron_top (q : K) : (positron q).v 5 = 1 := by
-  simp only [positron, H3A.mul_v, flip_sig0_v, flip_sig1_v]
+/-- … and of the time-reversed electron also `1`. -/
+theorem electronTimeReversed_top (q : K) : (electronTimeReversed q).v 5 = 1 := by
+  simp only [electronTimeReversed, H3A.mul_v, flip_sig0_v, flip_sig1_v]
   simp [mulNF, mulσ₀, mulσ₁]
 
 /-- **The relabelling does not fix the electron** (char ≠ 2): the electron is a positive word
@@ -435,23 +436,23 @@ theorem electron_ne_swap (q : K) (h2 : (2 : K) ≠ 0) :
   rw [swap_electron]
   intro he
   have := congrArg (fun x => x.v 5) he
-  simp only [H3A.neg_v, Pi.neg_apply, electron_top, positron_top] at this
+  simp only [H3A.neg_v, Pi.neg_apply, electron_top, electronTimeReversed_top] at this
   apply h2; linear_combination this
 
 /-- `neg` sends the electron to MINUS ITSELF (same word, sign `(−1)^3`). -/
 theorem neg_electron (q : K) : (-sig0 q) * (-sig1 q) * (-sig0 q) = -electron q := by
   simp only [electron, neg_mul, mul_neg, neg_neg]
 
-/-- The positron's `σ₁σ₀` coordinate is `−h`. -/
-theorem positron_v3 (q : K) : (positron q).v 3 = -(q - q⁻¹) := by
-  simp only [positron, H3A.mul_v, flip_sig0_v, flip_sig1_v]
+/-- The time-reversed electron's `σ₁σ₀` coordinate is `−h`. -/
+theorem electronTimeReversed_v3 (q : K) : (electronTimeReversed q).v 3 = -(q - q⁻¹) := by
+  simp only [electronTimeReversed, H3A.mul_v, flip_sig0_v, flip_sig1_v]
   simp [mulNF, mulσ₀, mulσ₁]
 
-/-- **The mirror changes the particle**: `e⁺ ≠ e⁻` whenever `h ≠ 0`. -/
-theorem positron_ne_electron (q : K) (hh : q - q⁻¹ ≠ 0) : positron q ≠ electron q := by
+/-- **The mirror changes the word**: `e⁻ᵀ ≠ e⁻` whenever `h ≠ 0`. -/
+theorem electronTimeReversed_ne_electron (q : K) (hh : q - q⁻¹ ≠ 0) : electronTimeReversed q ≠ electron q := by
   intro he
   have := congrArg (fun x => x.v 3) he
-  simp only [positron_v3] at this
+  simp only [electronTimeReversed_v3] at this
   apply hh
   have h3 : (electron q).v 3 = 0 := by
     simp [electron, sig0, sig1, H3A.mul_v, mulNF, mulσ₀, mulσ₁, s0, s1]

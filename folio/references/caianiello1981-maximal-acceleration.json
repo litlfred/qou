@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "caianiello1981-maximal-acceleration",
+  "type": "article-journal",
+  "title": "Is there a maximal acceleration?",
+  "author": [
+    {
+      "family": "Caianiello",
+      "given": "Eduardo R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "container-title": "Lettere al Nuovo Cimento",
+  "volume": "32",
+  "page": "65-70",
+  "DOI": "10.1007/BF02745135",
+  "URL": "https://doi.org/10.1007/BF02745135",
+  "note": "Maximal proper acceleration from a phase-space line element. Test-particle literature ask, bean qou-vayp item 3 (2026-12-04). Background only: its bound is physical input and does not enter a proof."
+}

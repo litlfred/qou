@@ -1,0 +1,42 @@
+{
+  "q0": "1.1099785827513808075916690956107688798744991218736",
+  "checks": {
+    "P1 J commutes with V3 on Wp": true,
+    "P1 J commutes with V3 on Wn": true,
+    "t_p = t_n": true,
+    "tr J = 3 + [3] on both": true,
+    "tr(J V3) = t + [3]": true,
+    "per-state C1 = -h t/3": true,
+    "P2 loopU/C1 -> 2 at q=1": true,
+    "P4 loopU(1_W) = (3+[3])/3, =2 at q=1": true,
+    "loopS = -h([2]^2 + t - 1)/([2]^2 + 2)": true,
+    "[2]^2 = 1 + [3]": true,
+    "canonical U = 8.8944 m_e": true,
+    "P3 loop cell ~ 1.91 MeV": true,
+    "P5 unital loop inside [0.9474,0.9502]": true
+  },
+  "U_me": "8.89440527685464",
+  "cells_MeV": {
+    "per-state C1": "0.948344179391",
+    "loop unnormalised": "1.91237288266",
+    "loop unital state": "0.949271597598"
+  },
+  "nogo_window_MeV": [
+    "0.94742342",
+    "0.9501857"
+  ],
+  "loop_miss_vs_targets": {
+    "strong, model EM pair only (#11052)": "15.18 %",
+    "strong, model EM total density (#11052)": "3.691 %",
+    "strong, H-cell arm A": "9.341 %",
+    "strong, H-cell arm B": "13.09 %",
+    "strong, Cottingham GLR 2020": "2.266 %",
+    "strong, lattice BMW 2015": "-24.11 %"
+  },
+  "exact": {
+    "C1_per_state": "(q - 1)*(q + 1)*(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/(3*q**7)",
+    "loop_unnormalised": "(q - 1)*(q + 1)*(q**4 + 1)*(q**4 - q**3 - q**2 - q + 1)*(q**4 + q**3 - q**2 + q + 1)/(3*q**7)",
+    "loop_unital": "(q - 1)*(q + 1)*(q**4 + 1)*(q**4 - q**3 - q**2 - q + 1)*(q**4 + q**3 - q**2 + q + 1)/(q**5*(q**4 + 4*q**2 + 1))",
+    "loop_unit_value": "(q**2*(q**2 + 4) + 1)/(3*q**2)"
+  }
+}

@@ -39,7 +39,7 @@ measured at `n = 1, 2, 3`: block dimensions `(1,1)`, `(1,2,1)` and `(1,3,2,3,1)`
 independent.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Equiv Finset
 
@@ -133,4 +133,4 @@ example : Equiv.Perm.sign (prodSwap (Fin 2)) = -1 := by decide
 
 example : Equiv.Perm.sign (prodSwap (Fin 3)) = -1 := by decide
 
-end QOU.MathlibExt
+end MathlibExt

@@ -10,8 +10,8 @@ $$
 
 The force-carrier generators $T_{2,9}$ and $T_{3,5}$ ([force identification](#rem:force-knot-identification)) dictate the crossing numbers $9$ and $10$. The Descartes aether parameter fixes the $q$-integers.
 
-**Derived correction.**
-The leading correction to the bare formula is additive. It derives from the :refterm[photon]{#photon} infrared zero-mode on :refterm[Bring's surface]{#brings-surface} ([photon IR zero-mode](#prop:photon-ir-zero-mode-bring)):
+**Conjectured correction.**
+The leading correction to the bare formula is additive. Conditionally on the conjectured identification of the :refterm[photon]{#photon} infrared zero-mode on :refterm[Bring's surface]{#brings-surface} ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)), it is the zero-mode density of Bring's surface:
 
 $$
   \alpha_{\mathrm{EM}}^{-1}(q) = q \cdot [9]_q \cdot [10]_q + \frac{2}{3\pi},
@@ -19,7 +19,7 @@ $$
   = \frac{2g}{4\pi(g-1)}\Big|_{g=4}.
 $$
 
-The genus-$4$ topology fixes $b_1 = 2g = 8$ and the Gauss–Bonnet area. The corrected value is $137.0354$. This leaves a $-4.2\;\mathrm{ppm}$ residual against the CODATA value of $137.035999$. This additive correction improves the bare form by a factor of $370$.
+The genus-$4$ topology fixes $b_1 = 2g = 8$ and the Gauss–Bonnet area. The corrected value is $137.0354$. This leaves a $-4.2\;\mathrm{ppm}$ residual against the CODATA \cite{codata2022} value of $137.035999$. This additive correction improves the bare form by a factor of $370$.
 
 **Self-energy correction.**
 The remaining $-4.2\;\mathrm{ppm}$ is a Schwinger-type self-energy effect, and its coefficient is not an unknown: it is $H = [2]_q/(8\pi)$, whose denominator $8\pi = \pi\,b_1$ is fixed by the same genus-$4$ topology as the zero mode. Because $[2]_q/2 = 1.00545$ at the :refterm[aether]{#aether} value, $H$ is the $q$-deformation of the classical Schwinger coefficient $1/(4\pi)$, exceeding it by $0.545\%$. Retaining it, together with the cubic factor $(1 - h^2\alpha)$ where $h = q - q^{-1}$ is the Hecke structure constant, gives

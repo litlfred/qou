@@ -68,25 +68,24 @@ Run:  python3 -u computations/probes/qlift_routeB_connection_matrix_probe.py \
 Emits: qlift_routeB_connection_matrix_probe.witness.json (same directory).
 """
 
-import json
 import os
 from datetime import datetime, timezone
 
 from mpmath import mp, mpf, log
 
-mp.dps = 60
 
 M_MAX = 80                       # m = 0..80 (spec window 0..40 contained)
-Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
 TAIL_SPEC = (28, 38)             # window named in the task spec (reported)
 TAIL_ASYM = (60, 78)             # asymptotic window (classifier)
-TOL_SANITY = mpf("1e-45")        # relative residual for the by-construction check
-GAMMA_THETA = mpf("0.15")        # |gamma_est| >= this  => theta class
-GAMMA_FLAT = mpf("0.05")         # |gamma_est| <  this  => no-curvature class
-DEG_RATIONAL = mpf("2.5")        # |d_est| <= this (with flat gamma) => rational plausible
+with mp.workdps(max(60, mp.dps)):
+    Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
+    TOL_SANITY = mpf("1e-45")        # relative residual for the by-construction check
+    GAMMA_THETA = mpf("0.15")        # |gamma_est| >= this  => theta class
+    GAMMA_FLAT = mpf("0.05")         # |gamma_est| <  this  => no-curvature class
+    DEG_RATIONAL = mpf("2.5")        # |d_est| <= this (with flat gamma) => rational plausible
 
-# generic constant M in GL_2 for the gauge-robustness re-run (A = B M Y^{-1})
-M_GENERIC = [[mpf(2), mpf(1)], [mpf(1), mpf(1)]]        # det = 1
+    # generic constant M in GL_2 for the gauge-robustness re-run (A = B M Y^{-1})
+    M_GENERIC = [[mpf(2), mpf(1)], [mpf(1), mpf(1)]]        # det = 1
 
 
 def qint(k, q):
@@ -217,6 +216,11 @@ def run_q(q):
 
 
 def main():
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     print("== Route B: A_m = B_m M Y_m^{-1} connection matrix, C1 <-> GGM eq 49 ==")
     print(f"   dps = {mp.dps}, m = 0..{M_MAX}, windows spec{TAIL_SPEC} / "
           f"asym{TAIL_ASYM}; criterion: |gamma| >= 0.15 theta, "
@@ -282,17 +286,22 @@ def main():
     }
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                        "qlift_routeB_connection_matrix_probe.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"witness written: {out}")
 
 

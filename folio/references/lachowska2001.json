@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lachowska2001",
+  "type": "article",
+  "title": "On the center of the small quantum group",
+  "author": [
+    {
+      "family": "Lachowska",
+      "given": "A."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0107098",
+  "note": "arXiv:math/0107098. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI not recorded. Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+}

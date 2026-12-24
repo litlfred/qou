@@ -1,0 +1,56 @@
+. 42 I, 2. Einführung von x + iy.
+
+Ich will noch auf die einfache Regel aufmerksam machen, ver-
+möge deren sich hier (wie auch schon in den früheren Fällen) die
+Periodieität der einzelnen Drehung auf Grund von Formel (15) be-
+stimmt. Wir erhalten vermöge dieser Formel für den Drehwinkel «
+einer Drehung S" 7”:
+
+_ ge) („Bu 437 _ Zu +2V
+ot I 276 u 2,
+und analog für den Drehwinkel von HTSU:
+_— (2 — 2) (ut 27 _ san +3”)
++ 2y5
+
+Wir haben also bei S“ TS” die Periode 2, wenn u-+ve=(0, bei
+TS U, wenn 3u + 2v = 0 (mod. 5) ist.
+
+Wir haben bei S“TS” die Periode 3, wenn utv=--J]$1, be
+S"TS’U, wenn 3u + 2v= +1 (mod. 5) ist.
+
+In den 20 anderen Fällen S« TS”, bez. ST SU ist die Periode 5.
+
+Hierzu tritt dann noch, wie selbstverständlich, dass alle SU die
+Periode 2, alle $“, mit alleiniger Ausnahme von $° (der Identität),
+die Periode 5 haben.
+
+co8
+
+v|R
+
+8 7. Nicht-homogene Substitutionen. Inbetrachtnahme der erweiterten
+j Gruppen.
+
+Von den homogenen Substitutionen steigen wir natürlich ohne
+alle Rechnung zu den nicht homogenen Substitutionen hinab. Wenn
+ich trotzdem hier die betreffenden Formeln in tabellarischer Zusammen-
+stellung gebe, so geschieht es, weil sich dieselben, unter Verzicht auf
+den bisher festgehaltenen festen Werth der Substitutionsdeterminante,
+etwas zusammenziehen lassen und dadurch in der That sehr übersicht-
+
+- lich werden. Wir finden für” die nicht-homogenen Substitutionen:
+‚ 1) bei den cyclischen Gruppen:
+
+Like
+
+(28) d=er:.2, (k=0,1,:.:-n—1);
+2) beim Dieder:
+zihn il
+(29) dmer n.d-— - FE) (k wie vorhin);
+
+3) beim Tetraeder und erster Annahme hinsichtlich der Lage des
+Coordinatensystems:
+
+N n 1 . —ı i —i
+8).’=+?» +4, +3, + + + Ei
+

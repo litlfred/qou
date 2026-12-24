@@ -9,33 +9,26 @@ import { chapter, section } from "../../schema/builders";
  * collapse postulate are all consequences of how $\tau$ interacts
  * with the rigid-braided substrate; the chapter develops these as
  * categorical statements rather than additional postulates.
- *
- * Part IV chapter (Dynamics, Information, and Emergence). Consolidates
- * ~200 blocks of measurement / decoherence / fibre-functor content
- * currently scattered across braids-and-knots, observations,
- * information-theory, and the surreal-number appendix.
- *
- * Phase 6 scaffold (2026-05-25): chapter directory + manifest exist but
- * blocks not yet migrated.
  */
 export default chapter({
   title: "Measurement and Observation",
   label: "chap:measurement-observation",
   sections: [
     section({
-      title: "Introduction",
-      label: "sec:measurement-observation-intro",
-      blocks: ["measurement-observation-intro"],
-    }),
-    section({
-      title: "Bundle Structure and Observation",
+      title: "State-bundle initial conditions and projective observation",
       label: "sec:bundle-observation",
+      renamedFrom: ["sec:measurement-observation-intro"],
       blocks: [
+        "measurement-observation-intro",
+        "measurement-observation-chapter-thread",
         "bundle-observation-intro",
         "quarks-borromean-picture",
         "bundle-initial-conditions",
         "bundle-initial-conditions-remark",
         "observation-braid",
+        "double-slit-q-phase",
+        "crystal-photon-collision-invariant",
+        "crystal-photon-collision-invariant-proof",
       ],
     }),
     section({
@@ -45,6 +38,7 @@ export default chapter({
         "observation-intention-intro",
         "observation-intent-energy",
         "observation-braid-not-predetermined",
+        "sorting-color-energy-gap",
         "sorting-color-energy",
         "sorting-color-energy-table-data",
         "sorting-color-energy-proof",
@@ -55,6 +49,19 @@ export default chapter({
         "bundle-category",
         "adiabatic-boundary-observational-uncertainty",
         "adiabatic-boundary-observational-uncertainty-proof",
+      ],
+    }),
+    section({
+      title: "The cell expansion of an observable",
+      label: "sec:cell-expansion",
+      blocks: [
+        "cell-expansion-intro",
+        "cell-term",
+        "cell-expansion-exhaustive",
+        "cell-expansion-exhaustive-proof",
+        "cell-expansion-connected",
+        "cell-expansion-connected-proof",
+        "cell-expansion-catalogue",
         "outro-measurement-observation",
       ],
     }),

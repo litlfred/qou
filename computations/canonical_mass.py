@@ -82,7 +82,9 @@ def proton_neutron_mass_mev() -> tuple[float, float]:
     a convention-D phase, labelled 2026-11-16; its +501 ppb on m_n is not a
     convention-D result). Since 2026-11-21 (owner decision, issue #8769) the
     witness m_n uses the SCORED D1 = A Q_β ``q_beta_scored_mev`` =
-    |ε_flavour(V³)|·E₀ (m_n −486 ppm, conditional on conjectures C1–C3);
+    |ε̂|·Λ with the covariant n–p unit Λ = m_e·[2]²/m_rw·tower (owner
+    rulings 2026-12-07, premise H and "Wire K2, quantum [2]2"; Q_β −2.20 %,
+    m_n − m_p −1.33 %, conditional on conjectures C1–C3);
     the retired value survives only as a labelled witness diagnostic. A missing witness therefore raises with a
     regeneration instruction rather than silently substituting a
     non-canonical m_n. (Toroidal-tower over-claim audit:
@@ -134,38 +136,39 @@ def prediction_uncertainty_ppb(Z: int, N: int, layer: str = "canonical") -> floa
 
     This is the theory error bar: a model deviation (err m_sym) far exceeding
     σ_pred is a genuine formula systematic, not calibration noise."""
-    import mpmath as mp
-    # Raised HERE, not at module scope, because `mp` is imported inside this
-    # function — there is no module-level binding to assign to. Every mpmath
-    # value below (q, m_e, the CAL sigmas) was otherwise built at mpmath's
-    # default 15 dps, so what this producer emitted was honestly float64: no
-    # fake precision to detect and no constant built too early, which is why the
-    # padding / raw-float64 / import-time gates all passed it.
-    # Gate: never_raises_dps_audit.py (bean qou-j6gb).
-    mp.mp.dps = 50
+    # Certified cut, no global precision (bean qou-sdx10; design in
+    # docs/audits/2026-12-07-sdx10-interval-cut-design.md). q0, m_e and the CAL sigmas are read
+    # as the exact rationals they are; F_Bor and the scored Q_beta are rational functions of
+    # (q, m_e) and stay exact; Vol(4_1) and the final square root are Arb balls. This function
+    # used to raise the caller's global working precision to 50 digits as a side effect.
+    import certified_cut as cc
+    from flint import ctx
+    from qou_substrate.exact import vol_4_1_ball
     from m_p_substrate_identity_50dps import F_Bor
-    from q_parameter import Q_MP as q0, vol_4_1_at
+    from q_parameter import Q_MP as q0
     from codata_constants import M_E_MEV
     from derived_masses import q_beta_scored_mev
-    q = mp.mpf(str(q0)); m_e = mp.mpf(str(M_E_MEV))
-    vol41 = vol_4_1_at(50)
 
-    def constit(qq, mee):
-        m_p = 2 * (mee * vol41 / ((qq - 1) / qq) ** 2 * F_Bor(qq) - 6 * mee)
-        # Scored D1 = A Q_β (owner decision 2026-11-21, issue #8769), which
-        # depends on q and m_e through ε_flavour(V³) and E₀, so it now moves
-        # with the finite difference (the retired base was held constant).
-        m_n = m_p + q_beta_scored_mev(qq, mee) + mee
-        return Z * m_p + N * m_n
+    with cc.workprec(320):
+        q = cc.fr(q0); m_e = cc.fr(M_E_MEV)
+        vol41 = vol_4_1_ball(ctx.prec)
 
-    base = constit(q, m_e)
-    sig = CAL_SIGMA_REL.get(layer, CAL_SIGMA_REL["canonical"])
-    dq = q * mp.mpf(str(sig["q0"])); dme = m_e * mp.mpf(str(sig["m_e"]))
-    d_q0 = (constit(q + dq, m_e) - constit(q - dq, m_e)) / 2
-    d_me = (constit(q, m_e + dme) - constit(q, m_e - dme)) / 2
-    return _wrap_formattable_mpf(
-        mp.sqrt(d_q0 ** 2 + d_me ** 2) / abs(base) * mp.mpf(10) ** 9
-    )
+        def constit(qq, mee):
+            m_p = 2 * (cc.ball(mee / ((qq - 1) / qq) ** 2 * F_Bor(qq)) * vol41 - cc.ball(6 * mee))
+            # Scored D1 = A Q_β (owner decision 2026-11-21, issue #8769), which
+            # depends on q and m_e through ε_flavour(V³) and E₀, so it now moves
+            # with the finite difference (the retired base was held constant).
+            m_n = m_p + cc.ball(q_beta_scored_mev(qq, mee) + mee)
+            return Z * m_p + N * m_n
+
+        base = constit(q, m_e)
+        sig = CAL_SIGMA_REL.get(layer, CAL_SIGMA_REL["canonical"])
+        dq = q * cc.fr(str(sig["q0"])); dme = m_e * cc.fr(str(sig["m_e"]))
+        d_q0 = (constit(q + dq, m_e) - constit(q - dq, m_e)) / 2
+        d_me = (constit(q, m_e + dme) - constit(q, m_e - dme)) / 2
+        val = (d_q0 ** 2 + d_me ** 2).sqrt() / abs(base) * 10 ** 9
+        assert val.rad() < abs(val).mid() * cc.ball(10) ** -55, "cut too wide"
+        return _wrap_formattable_mpf(cc.to_mpf(val, 60))
 
 
 def _as_formattable_mpf(val):

@@ -62,35 +62,49 @@ theorem t3Count_perNucleon_cleared {R : Type*} [CommRing R] (A : ℕ) :
   push_cast at hcast
   exact hcast
 
-/-- **Per-nucleon T3 count over `[Field K] [CharZero K]`**: `M(A)/A = 3/2 − (3/2)·(A mod 2)/A`. -/
-theorem t3Count_perNucleon_field {K : Type*} [Field K] [CharZero K] (A : ℕ) (hA : 0 < A) :
-    ((t3Count A : K) / A) = 3 / 2 - (3 / 2) * ((A % 2 : ℕ) : K) / A := by
-  have hA' : (A : K) ≠ 0 := Nat.cast_ne_zero.mpr hA.ne'
-  have h2 : (2 : K) ≠ 0 := by exact_mod_cast (by decide : (2 : ℕ) ≠ 0)
+/-- **Per-nucleon T3 count over a commutative ring** in which `2` and `A` are units:
+`M(A)/A = 3/2 − (3/2)·(A mod 2)/A`, with `/x` read as `Ring.inverse x`. -/
+theorem t3Count_perNucleon_field {K : Type*} [CommRing K] (A : ℕ) (h2 : IsUnit (2 : K))
+    (hA : IsUnit (A : K)) :
+    (t3Count A : K) * Ring.inverse (A : K) =
+      3 * Ring.inverse 2 - 3 * Ring.inverse 2 * ((A % 2 : ℕ) : K) * Ring.inverse (A : K) := by
   have hcl := t3Count_perNucleon_cleared (R := K) A
-  rw [eq_sub_iff_add_eq, ← add_div, div_eq_iff hA']
-  apply mul_left_cancel₀ h2
-  linear_combination hcl
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have eA := Ring.mul_inverse_cancel _ hA
+  · linear_combination (Ring.inverse 2*Ring.inverse (A : K)) * hcl
+      + (-(↑(t3Count A) : K)*Ring.inverse (A : K) - 3*(A : K)*Ring.inverse 2*Ring.inverse (A : K)
+      + 3*Ring.inverse 2) * e2 + (6*Ring.inverse 2^2) * eA
 
 /-- **Per-nucleon T3 count**: `M(A)/A = 3/2 − (3/2)·(A mod 2)/A`. -/
 theorem t3Count_perNucleon (A : ℕ) (hA : 0 < A) :
-    ((t3Count A : ℚ) / A) = 3 / 2 - (3 / 2) * ((A % 2 : ℕ) : ℚ) / A :=
-  t3Count_perNucleon_field A hA
+    ((t3Count A : ℚ) / A) = 3 / 2 - (3 / 2) * ((A % 2 : ℕ) : ℚ) / A := by
+  have h := t3Count_perNucleon_field (K := ℚ) A (by norm_num)
+    (isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hA.ne'))
+  simp only [Ring.inverse_eq_inv'] at h
+  rw [div_eq_mul_inv, h]; ring
 
-/-- **Constructive ordered-field `1/A` rate bound**: `|M(A)/A − 3/2| ≤ (3/2)·(1/A)` over any
-strict linearly ordered field `K` (`0` `ℝ` or `Filter.Tendsto`). -/
-theorem t3Count_perNucleon_abs_sub_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (A : ℕ) (hA : 0 < A) :
-    |((t3Count A : K) / A) - 3 / 2| ≤ (3 / 2) * (1 / (A : K)) := by
-  have hr := t3Count_perNucleon_field (K := K) A hA
+/-- **Constructive ordered-ring `1/A` rate bound**: `|M(A)/A − 3/2| ≤ (3/2)·(1/A)` over any
+strict linearly ordered commutative ring `K` in which `2` and `A` are units (`0` `ℝ` or
+`Filter.Tendsto`). -/
+theorem t3Count_perNucleon_abs_sub_le {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (A : ℕ) (hA : 0 < A) (h2 : IsUnit (2 : K)) (hAu : IsUnit (A : K)) :
+    |(t3Count A : K) * Ring.inverse (A : K) - 3 * Ring.inverse 2| ≤
+      3 * Ring.inverse 2 * Ring.inverse (A : K) := by
+  have hr := t3Count_perNucleon_field (K := K) A h2 hAu
   have hA' : (0 : K) < A := Nat.cast_pos.mpr hA
   have hm : ((A % 2 : ℕ) : K) ≤ 1 := by
     exact_mod_cast (Nat.lt_succ_iff.mp (Nat.mod_lt A two_pos))
   have hm0 : (0 : K) ≤ ((A % 2 : ℕ) : K) := Nat.cast_nonneg _
-  rw [hr, show (3 : K) / 2 - 3 / 2 * ((A % 2 : ℕ) : K) / A - 3 / 2
-    = -((3 / 2) * (((A % 2 : ℕ) : K) / A)) by ring, abs_neg,
-    abs_of_nonneg (by positivity)]
-  gcongr
+  have hi2 : 0 < Ring.inverse (2 : K) :=
+    pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel _ h2]; exact one_pos) zero_le_two
+  have hiA : 0 < Ring.inverse (A : K) :=
+    pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel _ hAu]; exact one_pos) hA'.le
+  rw [hr, show 3 * Ring.inverse 2 - 3 * Ring.inverse 2 * ((A % 2 : ℕ) : K) * Ring.inverse (A : K) -
+      3 * Ring.inverse (2 : K) = -(3 * Ring.inverse 2 * (((A % 2 : ℕ) : K) * Ring.inverse (A : K)))
+      by ring, abs_neg, abs_of_nonneg (by positivity)]
+  have : ((A % 2 : ℕ) : K) * Ring.inverse (A : K) ≤ Ring.inverse (A : K) := by
+    nlinarith
+  nlinarith
 
 /-- **Second difference of the T3 count**: `+3` at odd `A`, `−3` at even `A` (`A = n + 1 ≥ 1`). -/
 theorem t3Count_second_diff (n : ℕ) :
@@ -242,7 +256,6 @@ def degOf (E : Finset ι) (ends : ι → Finset V) (v : V) : ℕ := (E.filter fu
 
 theorem two_mul_card_eq_sum_degOf (E : Finset ι) (ends : ι → Finset V)
     (htwo : ∀ e ∈ E, (ends e).card = 2) : 2 * E.card = ∑ v, degOf E ends v := by
-  classical
   have h1 : 2 * E.card = ∑ e ∈ E, (ends e).card := by
     rw [Finset.sum_congr rfl htwo]
     simp [Finset.sum_const, mul_comm]

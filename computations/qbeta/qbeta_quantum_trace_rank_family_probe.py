@@ -31,9 +31,10 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 
-Q_BETA_CODATA_STR = "0.78233341"  # comparison only, never an input
+Q_BETA_CODATA_STR = str(__import__("codata_constants").Q_BETA_MEV)  # comparison only, never an input
 
 
 def exact_checks() -> list[tuple[str, bool]]:
@@ -58,7 +59,7 @@ def exact_checks() -> list[tuple[str, bool]]:
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    set_compute_dps()
     q_codata = mp.mpf(Q_BETA_CODATA_STR)
     ok = True
     for name, passed in exact_checks():
@@ -82,7 +83,7 @@ def main() -> int:
     print(f"   inf | {mp.nstr(v_inf, 10):>12} | {mp.nstr(v_inf * E0, 8)} MeV ({mp.nstr((v_inf * E0 / q_codata - 1) * 100, 5)} %)")
     print("\nDIAGNOSTIC ONLY (not a selection): real N where the family meets CODATA")
     for lab, E in (("order-zero E0", E0), ("tower E0", E0t)):
-        Ns = mp.findroot(lambda N: fam(N) * E - q_codata, 1.2)
+        Ns = mp.findroot(lambda N: fam(N) * E - q_codata, 1.2)  # measured-inverse: target is CODATA Q_beta (diagnostic)
         print(f"  {lab}: N* = {mp.nstr(Ns, 12)}, a* = q^N* = {mp.nstr(q**Ns, 12)}")
     v2 = fam(2)
     print("\nScale on the ruled trace (N = 2):")

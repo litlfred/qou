@@ -14,9 +14,10 @@
   "kind": "remark",
   "title": "Bond equalization from $D_6$ symmetry of $T(2,6)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-benzene-molecular-braid"
+    "papers/quantum-observable-universe/blocks/def-benzene-molecular-braid",
+    "papers/quantum-observable-universe/blocks/conj-benzene-threading-emergence"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-benzene-threading-emergence",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-benzene-threading-emergence",
   "tags": [
     "benzene",
     "bond-equalization",

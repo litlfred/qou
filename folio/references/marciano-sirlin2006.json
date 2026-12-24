@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "marciano-sirlin2006",
+  "type": "article-journal",
+  "title": "Improved calculation of electroweak radiative corrections and the value of $V_{ud}$",
+  "author": [
+    {
+      "literal": "Marciano, Sirlin"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "volume": "96",
+  "page": "032002",
+  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. Title and fields from memory, unverified. Cited in tau-n-rc-ga-matrix."
+}

@@ -112,7 +112,9 @@ theorem PartitionWithCells.content_sum_plus_transpose_content_sum_eq_zero
 
 /-- **Self-pair fixed-point property.** A partition equal to its
     own transpose has content sum zero. This is the "self-dual"
-    partition case (e.g. `(2, 2)`, `(3, 1)`, `(4, 1, 1, 1)` etc.):
+    partition case (e.g. `(2, 1)`, `(2, 2)`, `(3, 2, 1)` etc.; the
+    hypothesis here is list equality, see `self_dual_content_sum_zero`
+    for the set-level, row-major-listing-independent form):
     folding pairs each cell with its transpose, and the
     fixed-point partition sits at the symmetric centre. -/
 theorem self_transpose_content_sum_zero
@@ -122,5 +124,33 @@ theorem self_transpose_content_sum_zero
   have key := PartitionWithCells.content_sum_plus_transpose_content_sum_eq_zero P
   rw [← h] at key
   linarith
+
+/-- **Self-dual partitions have content sum zero (set form).** If the
+    cell list of `P` is a permutation of the cell list of its
+    transpose — i.e. `λ = λ^T` as sets of cells, independent of the
+    order in which the cells are listed — then `Σ_{x ∈ λ} c(x) = 0`.
+    Example: `λ = (2, 1)`, cells `[(0,0),(0,1),(1,0)]`. -/
+theorem self_dual_content_sum_zero
+    (P : PartitionWithCells)
+    (h : P.cells.Perm P.transpose.cells) :
+    P.content_sum = 0 := by
+  have key := PartitionWithCells.content_sum_plus_transpose_content_sum_eq_zero P
+  have heq : P.content_sum = P.transpose.content_sum := by
+    unfold PartitionWithCells.content_sum
+    exact (h.map Cell.content).sum_eq
+  omega
+
+/-- **Statement of `prop:type-b-folded-crystal-combinatorics`.**
+    (i) cell-level cancellation `c(r, col) + c(col, r) = 0`;
+    (ii) its partition-level lift `Σ_{λ} c + Σ_{λ^T} c = 0`;
+    (iii) self-dual partitions (`λ = λ^T` as cell sets) have content
+    sum zero. -/
+theorem type_b_folded_crystal_combinatorics_statement :
+    (∀ x : Cell, x.content + x.transpose.content = 0) ∧
+    (∀ P : PartitionWithCells, P.content_sum + P.transpose.content_sum = 0) ∧
+    (∀ P : PartitionWithCells, P.cells.Perm P.transpose.cells → P.content_sum = 0) :=
+  ⟨content_plus_transpose_content_eq_zero,
+   PartitionWithCells.content_sum_plus_transpose_content_sum_eq_zero,
+   self_dual_content_sum_zero⟩
 
 end QOU.Archimedean.TypeBCrystal

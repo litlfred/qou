@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-integer-stability",
     "papers/quantum-observable-universe/blocks/def-color-tube-fibers",
-    "papers/quantum-observable-universe/blocks/prop-neutron-prediction-comparison",
+    "papers/quantum-observable-universe/blocks/rem-neutron-prediction-comparison",
     "papers/quantum-observable-universe/blocks/prop-beta-stability",
     "papers/quantum-observable-universe/blocks/prop-color-elliptic",
     "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve"

@@ -1,0 +1,5 @@
+The [algebraic residue sum](#prop:sw-period-residue-sum) suggests a body-order reading of the prolonged periods, which the proposition does not prove; it needs an explicit formula for $\lambda_{\mathrm{SW}}^{(n)}$ on the jet bundle.
+
+**Residue support and body order (interpretation).** The branch-point poles support the residues. The $n$-th prolongation lifts the connection to the $n$-jet bundle $J^n E$, so the weight data of rank $n$ grades the residue family at level $n$; the residue sum therefore carries the **body-order grading**, and the period at vertical degree $n$ yields the $n$-body contribution. Each residue constitutes a per-block quantum-dimensional weight on the Wedderburn decomposition restricted to that level.
+
+**Pole-order growth.** What increases with $n$ is expected to be the pole order, $X^{(n)} \sim (z - z_k)^{1/2 - n}$, rather than the cardinality of the pole locus, which stays at six. The bound $p(n) \le 6$ of the proposition constrains only a pole-by-block bijection, not the numerical identity $a_D^{(n)} = \mathrm{lw}(n-1)$ between the six-point residue sum and the sum over the $p(n)$ quantum dimensions.

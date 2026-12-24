@@ -1,0 +1,1 @@
+Between `MathlibExt` and the monograph's domain chapters sit six standalone Lean 4 community libraries—covering Iwahori--Hecke rewriting, Nakayama-twisted Frobenius--Hopf algebras, ordered-field conic duality, Rieffel compact quantum metrics, Jackson $q$-calculus, and braid-octonion geometry—each packaged with zero dependencies on physics-facing modules.

@@ -19,7 +19,7 @@ sorry-free, no cited class, no instance assumed.
   `H_{n+1}(q) ≃ₐ[ℝ] ∏_{λ ⊢ n+1} M_{d_λ}(ℝ)`, at **every** `n`.  Its own chain is
   sorry-free: `rskBurnsideHolds` (`Σ_λ d_λ² = n!` from Robinson–Schensted),
   `heckeProduct_surjective`, and the dimension squeeze.
-* `QOU.MathlibExt.MatrixSemisimple.instIsSemisimpleRing_matrix` — matrix rings
+* `MatrixSemisimple.instIsSemisimpleRing_matrix` — matrix rings
   over a division ring are semisimple, which is Mathlib's `proof_wanted
   IsSemisimpleRing.matrix` filled in for that case.
 * Mathlib's finite-product instance for `IsSemisimpleRing`.

@@ -19,7 +19,9 @@ export default chapter({
       title: "Covalent bonding as shared sub-Hopf links",
       label: "sec:covalent-bonding",
       blocks: [
+        "organic-chemistry-chapter-thread",
         "covalent-bonding-intro",
+        "metallic-character-knot",
         "covalent-bond-types",
         "covalent-bond-types-remark",
         "carbon-valence",
@@ -46,15 +48,9 @@ export default chapter({
       ],
     }),
 
-    // ── §3. Carbon chains, benzene, and organic chain taxonomy ───────
-    // P11 fold (2026-05-18): sec:organic-taxonomy (2 blocks: intro +
-    // remark) had a 1-block remark backed by a draft prose intro. Per
-    // detangler watcher proposal: fold the taxonomy as a coda of the
-    // carbon-chains-benzene section. Result: 3 sections of densities
-    // 2/5/7 (was 2/5/4/2), all within the 3-18 band, eliminates the
-    // 50% cross-section ratio finding on this chapter.
+    // ── §3. Linear C₆, benzene, and the cyclisation barrier ──────────
     section({
-      title: "Carbon chains, benzene, and organic chain taxonomy",
+      title: "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier",
       label: "sec:carbon-chains-benzene",
       blocks: [
         "carbon-chains-benzene-intro",
@@ -63,12 +59,20 @@ export default chapter({
         "chain-ring-energy",
         "chain-ring-comparison",
         "chain-ring-comparison-table3-data",
-        "chain-ring-comparison-table1-data",
-        "chain-ring-comparison-table2-data",
-        "chain-ring-comparison-interpretation",
         "chain-ring-open-problems",
+      ],
+    }),
+
+    // ── §4. Organic chain taxonomy and four-strand confinement ───────
+    section({
+      title: "Organic chain taxonomy and the four-strand confinement toolbox",
+      label: "sec:organic-taxonomy",
+      blocks: [
         "organic-taxonomy-intro",
         "organic-chain-taxonomy",
+        "organic-gb-confinement-toolbox",
+        "organic-gb-confinement-toolbox-proof",
+        "organic-gb-confinement-toolbox-conjecture",
         "outro-organic-chemistry",
       ],
     }),

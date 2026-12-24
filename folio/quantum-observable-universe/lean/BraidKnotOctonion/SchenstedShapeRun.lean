@@ -42,7 +42,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open QOU.Mathlib.SYTEnum (removeCorner)
 
@@ -176,4 +177,4 @@ theorem removeCornerSteps_insertWord (w : List ℕ) :
   rw [← h, uninsertSteps_insertWord_fst]
   rfl
 
-end QOU.Mathlib.Schensted
+end Schensted

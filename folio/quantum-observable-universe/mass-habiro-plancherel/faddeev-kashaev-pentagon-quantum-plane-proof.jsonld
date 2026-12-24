@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-faddeev-kashaev-pentagon-quantum-plane",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:faddeev-kashaev-pentagon-quantum-plane",
+  "kind": "proof",
+  "title": "Proof of the Faddeev–Kashaev pentagon in the corpus normalisation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-faddeev-kashaev-pentagon-quantum-plane"
+  ],
+  "cites": [
+    "references/kirillov1995"
+  ],
+  "text": "faddeev-kashaev-pentagon-quantum-plane-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "foldy-wouthuysen1950",
+  "type": "article-journal",
+  "title": "On the Dirac theory of spin 1/2 particles and its non-relativistic limit",
+  "author": [
+    { "family": "Foldy", "given": "Leslie L." },
+    { "family": "Wouthuysen", "given": "Siegfried A." }
+  ],
+  "container-title": "Physical Review",
+  "volume": "78",
+  "issue": "1",
+  "page": "29-36",
+  "issued": { "date-parts": [[1950]] },
+  "DOI": "10.1103/PhysRev.78.29",
+  "URL": "https://doi.org/10.1103/PhysRev.78.29",
+  "note": "Title, journal and DOI confirmed by web search 2026-12-15; pages recalled. Light ingest: citation only. Cited by the Dirac-Coulomb fine-structure blocks."
+}

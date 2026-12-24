@@ -1,1 +1,0 @@
-On Bring's genus-$4$ surface, the topological mass formula $\mathfrak{m}(K) = \mathrm{Vol}(K)/\hbar_q^2$ and the skein decomposition of the Jones polynomial unite the hyperbolic geometry of link complements with the Picard–Lefschetz thimbles of the exceptional colour tubes, providing the geometric invariants tabulated in the master knot-formula table below.

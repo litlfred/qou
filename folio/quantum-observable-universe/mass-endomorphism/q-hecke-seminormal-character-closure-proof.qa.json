@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "35382437b624",
+          "ts": "7f38318b3354"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-5-reorg",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T02:00:36.591Z",
+        "reviewed_sha": "a2a1a4112d3a9d41324f3331a5a334af0b67f927",
+        "notes": "[re-stamp] 2026-12-19: per-atom numerical table at calibrated q0 removed (moved concern: Vol III rem:recomputed-low-isotope-mass-table table 1); q0 mentions dropped. Statement and proof still match the Lean q_hecke_seminormal_character_closure: exact identity for every element of H_n(q), generic q, three-row weights vanish."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T02:00:36.591Z"
+}

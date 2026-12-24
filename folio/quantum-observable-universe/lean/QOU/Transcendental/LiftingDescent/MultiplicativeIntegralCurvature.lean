@@ -31,15 +31,18 @@ and `qou-tw5z` (MQ2/MQ3):
      relative to `LiTwo x` is `surfaceOrderingShift = -Real.pi ^ 2 / 3`.
 
 All theorems are sorry-free (`0` `sorry`).
+
+Archimedean step: T3 `surfaceOrderingShift_eq_neg_pi_sq_div_three`. The remaining 4 statement(s) of this file are one per module in the `MultiplicativeIntegralCurvature/` chain; import `QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature.NaStokesPartBShiftEqSurfaceOrderingShift` for all of them.
+
 -/
 
 namespace QOU.Torsion.MultiplicativeIntegralCurvature
 
 open Filter Topology
-open QOU.MathlibExt.YekutieliIntegration
-open QOU.Archimedean
+open YekutieliIntegration
+open QOU.Archimedean _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBranchPointSum _root_.DilogPartBIteratedLimit
 open QOU.Archimedean.NaStokesHolonomy
-open QOU.QPochhammer
+open _root_.QPochhammer
 open scoped BigOperators
 
 /-! ## Part 1 (`qou-zbcj`, MQ1): Non-Abelian Multiplicative Integral Ordering & Holonomy Defect -/
@@ -94,11 +97,7 @@ the difference of the two ordered 1-step expansions `(1 + A_ρ)(1 + B_q)` and
 `(1 + B_q)(1 + A_ρ)` is the commutator `[A_ρ, B_q] = A_ρ B_q − B_q A_ρ`. -/
 theorem bch_first_order_commutator_defect {R : Type*} [Ring R] (A_ρ B_q : R) :
     (1 + A_ρ) * (1 + B_q) - (1 + B_q) * (1 + A_ρ) = A_ρ * B_q - B_q * A_ρ := by
-  have h1 : (1 + A_ρ) * (1 + B_q) = (1 + A_ρ + B_q) + A_ρ * B_q := by
-    rw [mul_add, mul_one, add_mul, one_mul, ← add_assoc]
-  have h2 : (1 + B_q) * (1 + A_ρ) = (1 + A_ρ + B_q) + B_q * A_ρ := by
-    rw [mul_add, mul_one, add_mul, one_mul, ← add_assoc, add_right_comm (1 : R) B_q A_ρ]
-  rw [h1, h2, add_sub_add_left_eq_sub]
+  noncomm_ring
 
 /-- **Identification of `Φ_n(x; q)` as a discrete Yekutieli holonomy (`qou-zbcj`).**
 The Part-B partial product `∏_{k < n} (1 − x q^k)⁻¹` equals `partBHolonomy x q n`. -/
@@ -121,30 +120,5 @@ theorem surfaceOrderingShift_eq_neg_pi_sq_div_three :
   rw [h]
   ring
 
-/-- **Basel / dilogarithmic series representation of `−π²/3` (`qou-tw5z`)**:
-`∑_{n ≥ 1} -2 / n² = -2 ζ(2) = -π²/3`. -/
-theorem hasSum_neg_two_zeta_two :
-    HasSum (fun n : ℕ => -2 * (1 / (n : ℝ) ^ 2)) (-Real.pi ^ 2 / 3) := by
-  have h := hasSum_zeta_two.mul_left (-2 : ℝ)
-  have heq : -2 * (Real.pi ^ 2 / 6) = -Real.pi ^ 2 / 3 := by ring
-  rwa [heq] at h
-
-/-- **`tsum` form of `-2 ζ(2) = -π²/3 = surfaceOrderingShift`.** -/
-theorem tsum_neg_two_zeta_two_eq_surfaceOrderingShift :
-    (∑' n : ℕ, -2 * (1 / (n : ℝ) ^ 2)) = -Real.pi ^ 2 / 3 :=
-  hasSum_neg_two_zeta_two.tsum_eq
-
-/-- Subtracting `LiTwo x` from the assembled W-P1 (`LiTwo x − π²/6`) and W-P2 (`π²/6`) limits
-isolates the exact `−π²/3` shift (`qou-tw5z`). -/
-theorem iterated_partB_shift_eq_neg_pi_sq_div_three (x : ℝ) :
-    (LiTwo x - Real.pi ^ 2 / 6) - Real.pi ^ 2 / 6 - LiTwo x = -Real.pi ^ 2 / 3 := by
-  ring
-
-/-- Under `NaStokesPartBOrdering x`, the shift `physicalPartB - LiTwo x` equals
-`surfaceOrderingShift = -Real.pi ^ 2 / 3`. -/
-theorem naStokes_partB_shift_eq_surfaceOrderingShift (x : ℝ) [nrm : NaStokesPartBOrdering x] :
-    nrm.physicalPartB - LiTwo x = surfaceOrderingShift := by
-  rw [naStokes_physical_partB_value x, surfaceOrderingShift_eq_neg_pi_sq_div_three]
-  ring
 
 end QOU.Torsion.MultiplicativeIntegralCurvature

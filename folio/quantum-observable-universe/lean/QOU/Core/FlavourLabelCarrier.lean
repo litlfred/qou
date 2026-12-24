@@ -37,6 +37,18 @@ flavour `SU(3)`; those need further axioms.  Deriving the `ℤ/3` label from the
 algebra, no analytic or empirical input.
 -/
 
+/-! ## Naming note (owner ruling 2026-12-05, card option B)
+
+Identifiers here say "flavour" (`flavourObj`, `flavourVolumeIso`, `Flavoured…`, `Flavour…`) for
+historical reasons. The object `W` they name is the **colour** fundamental: the one rank-three axiom
+datum with `Λ³W ≅ 𝟙`. The flavour triple `u, d, s` is derived (two weights of `V` plus the
+generation-two down strand) and flavour `SU(3)` is approximate. Read every "flavour" identifier in this
+file as "the rank-three colour object `W`". The names stay until the eightfold results are re-based on
+the derived flavour triple (`docs/audits/2026-12-05-colour-vs-flavour-w.md`); the reader-facing term is
+now "colour fundamental". Wording below that contrasts a "flavour phase" with colour predates the
+ruling: the phase is that of the rank-three object `W` itself. No statement in this file changes.
+-/
+
 namespace QOU.FlavourLabelCarrier
 
 open CategoryTheory MonoidalCategory QOU.FlavourCentralPhase

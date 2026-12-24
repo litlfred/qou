@@ -1,0 +1,210 @@
+{
+  "engine": "sympy",
+  "engineVersion": "sympy 1.14.0",
+  "computedAt": "2026-12-03T13:57:43.345035+00:00",
+  "commitSha": "db9b0885bd3150a1c78e65301d6ee31de46b1e5d",
+  "assertions": [
+    {
+      "name": "E1_no_word_tells_mu_from_minus_mu",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered expectation, PREREGISTRATION.md"
+    },
+    {
+      "name": "E2_cartan_ratio_word_independent",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered expectation, PREREGISTRATION.md"
+    },
+    {
+      "name": "E3_triangle_T1/2_unit_modulus",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered expectation, PREREGISTRATION.md"
+    },
+    {
+      "name": "E3_tetrahedron_T0_c4_unit_modulus",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered expectation, PREREGISTRATION.md"
+    },
+    {
+      "name": "E3_tetrahedron_T0_faces_unit_modulus",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered expectation, PREREGISTRATION.md"
+    },
+    {
+      "name": "E4_sixj_bar_invariant",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered expectation, PREREGISTRATION.md"
+    },
+    {
+      "name": "E5_chiral_holonomy_exists",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered expectation, PREREGISTRATION.md"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 9,
+  "computation": "chiral-holonomy",
+  "scriptFile": "chiral_holonomy_probe.py",
+  "scriptHash": "506d21416dfe",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/chiral_holonomy/chiral_holonomy_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/chiral_holonomy/chiral_holonomy_probe.py"
+  },
+  "description": "Chiral (mirror-odd) holonomy of the Jimbo braid connection on the smallest nuclear cycles (n = 3 triangle, n = 4 tetrahedron): charge symmetry of every word on weight spaces, block moduli of cycle holonomies, bar-invariance of the planar q-6j, and a chiral sigma_1^3. Exact sympy, symbolic q, no energy scale, no measured value. Scope (a).",
+  "data": {
+    "results": {
+      "E1_E2": [
+        {
+          "n": 3,
+          "words": 341,
+          "e1_failures": 0,
+          "e2_failures": 0
+        },
+        {
+          "n": 4,
+          "words": 259,
+          "e1_failures": 0,
+          "e2_failures": 0
+        }
+      ],
+      "E3": {
+        "n3_T1/2_c3": {
+          "dim": 2,
+          "charpoly": "x**2 + x + 1",
+          "full_twist_eigs_in_weight": [
+            "1",
+            "q**6"
+          ]
+        },
+        "n3_T3/2_c3": {
+          "dim": 1,
+          "charpoly": "-q**2 + x",
+          "full_twist_eigs_in_weight": [
+            "1",
+            "q**6"
+          ]
+        },
+        "n3_T1/2_c3_mirror": {
+          "dim": 2,
+          "charpoly": "x**2 + x + 1",
+          "full_twist_eigs_in_weight": [
+            "1",
+            "q**6"
+          ]
+        },
+        "n4_T0_c4": {
+          "dim": 2,
+          "charpoly": "(x - 1)*(x + 1)",
+          "full_twist_eigs_in_weight": [
+            "1",
+            "q**4",
+            "q**12"
+          ]
+        },
+        "n4_T0_face123": {
+          "dim": 2,
+          "charpoly": "x**2 + x + 1",
+          "full_twist_eigs_in_weight": [
+            "1",
+            "q**4",
+            "q**12"
+          ]
+        },
+        "n4_T0_face234": {
+          "dim": 2,
+          "charpoly": "x**2 + x + 1",
+          "full_twist_eigs_in_weight": [
+            "1",
+            "q**4",
+            "q**12"
+          ]
+        },
+        "n4_T0_face124": {
+          "dim": 2,
+          "charpoly": "x**2 + x + 1",
+          "full_twist_eigs_in_weight": [
+            "1",
+            "q**4",
+            "q**12"
+          ]
+        },
+        "n4_T0_c4_mirror": {
+          "dim": 2,
+          "charpoly": "(x - 1)*(x + 1)",
+          "full_twist_eigs_in_weight": [
+            "1",
+            "q**4",
+            "q**12"
+          ]
+        }
+      },
+      "E4": {
+        "sixj_checked": 181,
+        "sixj_bar_failures": 0,
+        "R_squared_eigs": [
+          "q**(-2)",
+          "q**2"
+        ],
+        "theta2_over_theta0": "q**4"
+      },
+      "E5": {
+        "qtrace_s1^3": "(q**2 + 1)*(q**6 + q**2 - 1)/q**3",
+        "qtrace_s1^-3": "-(q**2 + 1)*(q**6 - q**4 - 1)/q**5",
+        "mirror_equals_bar": true,
+        "chiral": true,
+        "weight_traces_(w, mirror)": {
+          "2": [
+            "q**3",
+            "q**(-3)"
+          ],
+          "0": [
+            "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**3",
+            "-(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**3"
+          ],
+          "-2": [
+            "q**3",
+            "q**(-3)"
+          ]
+        }
+      }
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "symbolic q, no q0 enters"
+}

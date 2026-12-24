@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/xu-zhao2026-tetrahedral-mass",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Mass probe of tetrahedral symmetry in atomic nuclei",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "arXiv 2606.17728v1; licence not recorded (export.arxiv.org blocked here). Uploaded copy in litlfred/qou-private uploads/ (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "Library backlog review thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "xu-zhao2026-tetrahedral-mass",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/2606.17728v1.pdf",
+    "source_sha256": "7466810a143a469506e647176c81e2235bd2cc737cf48aeb2a715717d7f97ee0",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

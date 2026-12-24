@@ -3,23 +3,21 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:shell-schur-weyl-self-duality",
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration fixed_iff_coeff_symm proves that for an algebra map permuting a linearly independent family by an involution, a combination of the family is fixed exactly when its coefficients are symmetric, and the file proves that $\\sigma_i \\mapsto h - \\sigma_i$ preserves the quadratic and braid relations; that $\\#$ sends $e_\\lambda$ to $e_{\\lambda^*}$ is not formalised." },
+    { kind: "status", date: "2026-12-23", body: "`shell_schur_weyl_self_duality` proves the whole statement over any commutative ring in which q and 1 + q^2 + ... + q^(2(k-1)), 2 <= k <= n, are units: `hash_blockIdem` is $\\#(e_\\lambda) = e_{\\lambda^*}$, `linearIndependent_blockIdem` the linear independence. Its third part says that over a field, q not a root of unity, the hypothesis holds and the $e_\\lambda$ are the idempotents given by the explicit formula (`centralIdem`). Axioms propext, Classical.choice, Quot.sound." },
   ],
   uses: [
     "def:stable-atom",
     "def:quantum-su2",
     "thm:jones-markov-trace",
+    "thm:explicit-central-idempotent-cross-checks",
+    "prop:hecke-semisimple-criterion",
   ],
   title:
     "Schur-Weyl justification of shell-operator self-duality",
-  lean: { ref: "qou:QOU.BraidKnot.ShellSchurWeylSelfDuality.fixed_iff_coeff_symm",
+  lean: { ref: "qou:QOU.BraidKnot.ShellSchurWeylSelfDuality.shell_schur_weyl_self_duality",
     validation: "not_checked",
   },
-  cites: [
-    "kassel1995",
-    "mathas1999",
-    "dipper-james1986",
-  ],
+  cites: [],
   tags: [
     "schur-weyl",
     "representation-duality",

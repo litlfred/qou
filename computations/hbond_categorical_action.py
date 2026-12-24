@@ -41,6 +41,9 @@ tetrahedral-hbond-directions; covalent-bond-shared-trefoil;
 docs/workplans/2026-06-10-boiling-freezing-q-ideal-gas-derivation.md.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from math import isclose
@@ -50,7 +53,8 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 import _path_bridge  # noqa: F401
 from mpmath import mp  # noqa: E402
-mp.dps = 50
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 
 # Canonical substrate q₀ (fallback to the documented pinned value).
 try:
@@ -78,7 +82,7 @@ try:
 except Exception:
     from witness_base import WitnessBuilder  # shim fallback
 
-EV_PER_KJMOL = 1.0 / 96.485  # 1 kJ/mol = 1/96.485 eV
+EV_PER_KJMOL = 1.0 / _NI.FARADAY_KJ_PER_MOL_EV  # 1 kJ/mol = 1/96.485 eV
 
 # THE PERIOD-n SUPPRESSION = THE sp³↔pure-p FLIP (reused, not refitted).
 # hybridization_sp_gap_braid.py derives: the valence ns penetrates the (n−1)
@@ -100,22 +104,22 @@ def is_sp3(period: int) -> bool:
 #   n_LP  = lone pairs on the central atom; period = row (n quantum number)
 MOLECULES = {
     # name : (E_cov_XH_kJmol, n_HB_net, n_LP, L_obs_kJmol, period)
-    "H2O":  (460.0, 2, 2, 40.66, 2),   # 2 donors + 2 acceptors, ÷ shared → 2
-    "HF":   (565.0, 1, 3, 25.18, 2),   # 1 donor (chains) → 1
-    "NH3":  (391.0, 1, 1, 23.33, 2),   # 3 donors but 1 acceptor → 1
-    "H2S":  (347.0, 2, 2, 18.67, 3),   # period-3 pure-p → H-bond OFF (dispersion)
-    "H2Se": (276.0, 2, 2, 19.70, 4),
-    "H2Te": (238.0, 2, 2, 19.20, 5),
-    "CH4":  (439.0, 0, 0,  8.17, 2),   # sp³ but 0 lone pairs → no H-bond (control)
+    "H2O":  (460, 2, 2, "40.66", 2),   # 2 donors + 2 acceptors, ÷ shared → 2
+    "HF":   (565, 1, 3, "25.18", 2),   # 1 donor (chains) → 1
+    "NH3":  (391, 1, 1, "23.33", 2),   # 3 donors but 1 acceptor → 1
+    "H2S":  (347, 2, 2, "18.67", 3),   # period-3 pure-p → H-bond OFF (dispersion)
+    "H2Se": (276, 2, 2, "19.70", 4),
+    "H2Te": (238, 2, 2, "19.20", 5),
+    "CH4":  (439, 0, 0,  "8.17", 2),   # sp³ but 0 lone pairs → no H-bond (control)
 }
 
 
 def main() -> None:
     w = WitnessBuilder("hbond-categorical-action", engine="python")
 
-    h = Q0 - 1.0 / Q0          # substrate q-deformation parameter
+    h = Q0 - 1 / Q0            # substrate q-deformation parameter
     h2 = h * h                 # H-bond suppression factor
-    hbar_q = (Q0 - 1.0) / Q0   # = T_q (quantum temperature)
+    hbar_q = (Q0 - 1) / Q0     # = T_q (quantum temperature)
 
     print("=" * 74)
     print("Hydrogen bond as the h²-suppressed weak crossing  (no fit)")
@@ -131,42 +135,43 @@ def main() -> None:
     print(hdr); print("  " + "-" * (len(hdr) - 2))
 
     rows = []
-    for name, (ecov, n_hb, n_lp, lobs, period) in MOLECULES.items():
+    for name, (ecov, n_hb, n_lp, lobs_s, period) in MOLECULES.items():
         sp3 = is_sp3(period)
         # H-bond active iff sp³-directional lone pair present (the SAME flip
         # that sets the bond-angle base). Pure-p (period-3+) ⇒ H-bond OFF.
         hbond_on = sp3 and n_lp > 0 and n_hb > 0
+        lobs = mp.mpf(lobs_s)
         e_hb = h2 * ecov                       # single H-bond energy (kJ/mol)
-        l_pred = (n_hb * e_hb) if hbond_on else 0.0
-        err = 100.0 * (l_pred - lobs) / lobs if lobs else 0.0
+        l_pred = (n_hb * e_hb) if hbond_on else 0
+        err = (100 * (l_pred - lobs) / lobs) if hbond_on else -100
         if n_hb == 0 or n_lp == 0:
             tier = "control(no-HB)"
-        elif hbond_on and abs(err) <= 5.0:
+        elif hbond_on and abs(err) <= 5:
             tier = "near-match"
         elif hbond_on:
             tier = "near-match?"
         else:                                  # pure-p: H-bond correctly OFF
             tier = "dispersion(no-HB)"
-        rows.append((name, period, sp3, ecov, e_hb, n_hb, l_pred, lobs, err, tier))
+        rows.append((name, period, sp3, ecov, e_hb, n_hb, l_pred, lobs, lobs_s, err, tier))
         print(f"  {name:5s} {period:>3d} {('sp3' if sp3 else 'p'):>4s} "
               f"{float(ecov):7.0f} {float(e_hb):7.2f} {n_hb:4d} {float(l_pred):7.2f} {float(lobs):7.2f} "
               f"{float(err):+7.1f}  {tier}")
 
     # Headline near-matches (period-2 hydrogen-bonders), no fit.
-    # row = (name, period, sp3, ecov, e_hb, n_hb, l_pred, lobs, err, tier)
+    # row = (name, period, sp3, ecov, e_hb, n_hb, l_pred, lobs, lobs_s, err, tier)
     h2o = next(r for r in rows if r[0] == "H2O")
     hf = next(r for r in rows if r[0] == "HF")
     print()
     print(f"  HEADLINE (no fit): the sp³ flip gates the H-bond, so E_HB = h²·E_cov")
     print(f"    reproduces the latent heat of the period-2 (sp³) hydrogen-bonders:")
-    print(f"    H₂O to {float(abs(h2o[8])):.1f}%  ({float(h2o[6]):.1f} vs {float(h2o[7]):.1f} kJ/mol)")
-    print(f"    HF  to {float(abs(hf[8])):.1f}%  ({float(hf[6]):.1f} vs {float(hf[7]):.1f} kJ/mol)")
+    print(f"    H₂O to {float(abs(h2o[9])):.1f}%  ({float(h2o[6]):.1f} vs {float(h2o[7]):.1f} kJ/mol)")
+    print(f"    HF  to {float(abs(hf[9])):.1f}%  ({float(hf[6]):.1f} vs {float(hf[7]):.1f} kJ/mol)")
     print(f"  Period-3+ (H₂S/Se/Te) are pure-p ⇒ H-bond correctly OFF; their L is")
     print(f"    dispersion (separate physics). SAME flip as the bond-angle base.")
 
     # Boiling-point sanity via Trouton (T_boil = L / ΔS_vap); ΔS_vap is the
     # next q-quantity (the ⟨S_q⟩ / ice-residual term). Report water only.
-    dS_water = 0.10902  # kJ/mol/K, measured ΔS_vap(H₂O) (Trouton-violating)
+    dS_water = _NI.DS_VAP_H2O_KJ_PER_MOL_K  # kJ/mol/K, measured ΔS_vap(H₂O) (Trouton-violating)
     t_boil_water = h2o[6] / dS_water
     print()
     print(f"  T_boil(H₂O) ≈ L_pred/ΔS_vap = {float(h2o[6]):.1f}/{float(dS_water):.4f} "
@@ -194,14 +199,14 @@ def main() -> None:
     w.add_data("h_q_minus_qinv", h)
     w.add_data("h_squared_hbond_ratio", h2)
     w.add_data("hbar_q_T_q", hbar_q)
-    for name, period, sp3, ecov, e_hb, n_hb, l_pred, lobs, err, tier in rows:
+    for name, period, sp3, ecov, e_hb, n_hb, l_pred, lobs, lobs_s, err, tier in rows:
         w.add_data(f"{name}_period", period)
         w.add_data(f"{name}_sp3", bool(sp3))
         w.add_data(f"{name}_E_cov_kJmol", ecov)
         w.add_data(f"{name}_E_HB_kJmol", e_hb)
         w.add_data(f"{name}_n_HB", n_hb)
         w.add_data(f"{name}_L_pred_kJmol", l_pred)
-        w.add_data(f"{name}_L_obs_kJmol", lobs)
+        w.add_data(f"{name}_L_obs_kJmol", lobs_s)
         w.add_data(f"{name}_err_pct", err)
         w.add_data(f"{name}_tier", tier)
 
@@ -212,17 +217,17 @@ def main() -> None:
     )
     w.add_assertion(
         "H₂O latent heat near-match within 5% (no fit)",
-        computed=bool(abs(h2o[8]) <= 5.0), expected=True,
+        computed=bool(abs(h2o[9]) <= 5), expected=True,
         source="L_pred = 2·h²·E_OH vs measured 40.66 kJ/mol",
     )
     w.add_assertion(
         "HF latent heat near-match within 5% (no fit)",
-        computed=bool(abs(hf[8]) <= 5.0), expected=True,
+        computed=bool(abs(hf[9]) <= 5), expected=True,
         source="L_pred = 1·h²·E_HF vs measured 25.18 kJ/mol",
     )
     w.add_assertion(
         "sp³ flip gates the H-bond: period-3+ H₂S H-bond correctly OFF (pure-p)",
-        computed=bool(next(r for r in rows if r[0] == "H2S")[6] == 0.0
+        computed=bool(next(r for r in rows if r[0] == "H2S")[6] == 0
                       and not next(r for r in rows if r[0] == "H2S")[2]),
         expected=True,
         source="same Δ(n)∝(n−1) flip as the bond-angle base; period-3 is pure-p",

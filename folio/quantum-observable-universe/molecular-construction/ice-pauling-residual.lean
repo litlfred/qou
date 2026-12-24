@@ -15,9 +15,11 @@ per-molecule multiplicity
 
     W₁ = C(4,2) · (1/2)² = 6/4 = 3/2,
 
-thus the molar residual entropy is `S = R·ln(3/2) ≈ 3.37 J mol⁻¹ K⁻¹`. The
-multiplicity `3/2` is the exact, axiom-free content; `S = R ln W₁` is the
-archimedean evaluation.
+thus Pauling's estimate of the molar residual entropy is
+`S = R·ln(3/2) ≈ 3.37 J mol⁻¹ K⁻¹`. The identity `C(4,2)·(1/2)² = 3/2` is
+the exact, axiom-free content; `3/2` itself is Pauling's
+independent-constraint estimate, not the exact lattice count, and
+`S = R ln W₁` is the archimedean evaluation.
 
 ## References
 - [leitner2026] Ch. 12, Proposition: Pauling residual entropy of ice

@@ -50,7 +50,7 @@ the entry `C A B` of `VortexLinkTopology`.
 
 ## What is NOT here
 
-* Markov II (stabilisation, which changes the strand count) is not proved.
+* Markov II (stabilisation, which changes the strand count) is in `VortexLinkMarkovII`.
 * No statement about Euler or Navier–Stokes; see `VortexLinkTopology` and the
   audit `docs/audits/2026-10-12-ns-v2-vortex-topology.md`.
 
@@ -58,7 +58,7 @@ the entry `C A B` of `VortexLinkTopology`.
 Bean `qou-p6tm`.
 -/
 
-namespace QOU.FluidDynamics.VortexLink
+namespace VortexLink
 
 open Finset
 
@@ -253,4 +253,4 @@ theorem single_twist_one_component :
     compSum (fun _ : Fin 2 => ()) (run (init 1) [((0 : Fin 1), true)]).C () () = 2 := by
   decide
 
-end QOU.FluidDynamics.VortexLink
+end VortexLink

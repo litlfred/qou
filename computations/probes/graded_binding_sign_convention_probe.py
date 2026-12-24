@@ -94,7 +94,6 @@ except Exception:  # pragma: no cover
     from codata_constants import M_E_MEV as _ME  # noqa: E402
     _ME_STR = str(_ME)
 
-mp.mp.dps = COMPUTE_DPS
 T0 = time.time()
 
 # ---------------------------------------------------------------------------
@@ -318,7 +317,20 @@ def ysn_matrices(shape, F: Field):
 
 def mat_mul(A, B, zero):
     n = len(A)
-    return [[sum((A[i][k] * B[k][j] for k in range(n)), zero) for j in range(n)] for i in range(n)]
+    out = [[zero for _ in range(n)] for _ in range(n)]
+    for i in range(n):
+        Ai = A[i]
+        oi = out[i]
+        for k in range(n):
+            aik = Ai[k]
+            if aik == zero:
+                continue
+            Bk = B[k]
+            for j in range(n):
+                bkj = Bk[j]
+                if bkj != zero:
+                    oi[j] = oi[j] + aik * bkj
+    return out
 
 
 def mat_eq(A, B):
@@ -412,8 +424,14 @@ def block_trace(word, S, F: Field):
     """tr_lambda( prod_i (c_i sigma_{g_i} + d_i) ) in the irrep with YSN matrices S."""
     n = len(S[0])
     M = mat_id(n, F.one, F.zero)
+    cache = {}
     for c, d, g in word:
-        M = mat_mul(M, mat_lin(c, d, S[g], F.one, F.zero), F.zero)
+        key = (g, c, tuple(d.c) if isinstance(d, PS) else d)
+        L = cache.get(key)
+        if L is None:
+            L = mat_lin(c, d, S[g], F.one, F.zero)
+            cache[key] = L
+        M = mat_mul(M, L, F.zero)
     return trace(M, F.zero)
 
 
@@ -429,6 +447,11 @@ def uic_order(Z, N):
 
 # ---------------------------------------------------------------------------
 def main() -> int:
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks: list[tuple[str, bool]] = []
     data: dict = {}
 
@@ -437,7 +460,7 @@ def main() -> int:
         print(f"  [{'ok ' if ok else 'FAIL'}] {name}")
 
     print(__doc__.split("\n")[0])
-    print(f"mp.dps = {mp.mp.dps}  (COMPUTE_DPS), h-series order {ORD}, exact Fraction")
+    print(f"working dps = {mp.mp.dps}  (COMPUTE_DPS), h-series order {ORD}, exact Fraction")
 
     # ======================================================================
     print("\n" + "=" * 76)
@@ -463,7 +486,7 @@ def main() -> int:
     tol = mp.mpf(10) ** (-(COMPUTE_DPS - 12))
     check("b_nn = 1/(q(q^2+1))  (ChainTraceFactor.markovZ_sub_heckeH)",
           abs(b["nn"] - 1 / (q0 * (q0 ** 2 + 1))) < tol)
-    check("L_pp + L_nn = 2 log(q + 1/q)  (ChainTraceFactor.L_pp_add_L_nn)",
+    check("L_pp + L_nn = 2 log(q + 1/q)  (ChainTraceFactorLogCuts.bondPPNN_logCut)",
           abs(L["pp"] + L["nn"] - 2 * mp.log(q0 + 1 / q0)) < tol)
     check("b_pp > b_pn > b_nn > 0 at q0  (ChainTraceFactor.factors_strict_mono)",
           b["pp"] > b["pn"] > b["nn"] > 0)

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-sheaf",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-sheaf",
+  "kind": "remark",
+  "title": "Sheaf",
+  "tags": [
+    "glossary",
+    "category-theory"
+  ],
+  "defines": [
+    "sheaf"
+  ],
+  "text": "glossary-sheaf.md",
+  "provenance": "authored"
+}

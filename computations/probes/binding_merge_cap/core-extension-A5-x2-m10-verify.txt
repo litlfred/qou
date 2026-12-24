@@ -1,0 +1,4 @@
+TOL 1.0e-25 dps 40
+V11V12V9V8V1V4V2V5V7V9V5 merges 10 classical_fail [] min char (3, (2, 1)) 0.0007286354895 n cells 71 n<0 0
+V12V11V9V8V1V4V2V5V7V9V5 merges 10 classical_fail [] min char (4, (2, 2)) 0.0007286354895 n cells 71 n<0 0
+V12V9V8V1V4V2V5V7V9V11V5 merges 10 classical_fail [] min char (4, (2, 2)) 0.0007286354895 n cells 71 n<0 0

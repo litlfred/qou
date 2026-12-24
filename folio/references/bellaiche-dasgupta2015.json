@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bellaiche-dasgupta2015",
+  "type": "article-journal",
+  "title": "The p-adic L-functions of evil Eisenstein series",
+  "author": [
+    {
+      "family": "Bellaïche",
+      "given": "Joël"
+    },
+    {
+      "family": "Dasgupta",
+      "given": "Samit"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "container-title": "Compositio Mathematica",
+  "volume": "151",
+  "issue": "6",
+  "page": "999-1040",
+  "URL": "https://arxiv.org/abs/1208.4352",
+  "note": "Title, journal and arXiv id checked against search results (Cambridge Core, Duke, arXiv 1208.4352) 2026-12-04; volume and pages from the standard citation."
+}

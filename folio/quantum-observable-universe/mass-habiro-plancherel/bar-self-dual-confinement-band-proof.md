@@ -1,0 +1,5 @@
+An interval mapped to itself by $q \mapsto q^{-1}$ must be centred on the fixed point $q = 1$ in the multiplicative sense, so it has the form $(a, 1/a)$. Growing such an interval moves both endpoints outward together, and it stops as soon as either endpoint reaches a golden node. Because the two nodes are themselves exchanged by the involution, they are reached at the same moment.
+
+**Invariant intervals.** The involution $\iota(q) = q^{-1}$ reverses order on $\mathbb{R}_{>0}$ and maps an open interval $(a, b)$ onto $(1/b, 1/a)$. The interval is invariant exactly when $(1/b, 1/a) = (a, b)$, that is, when $b = 1/a$. It is non-empty exactly when $a < 1$, and then it contains the unique fixed point $q = 1$.
+
+**Maximality.** The golden nodes $1/\varphi^2$ and $\varphi^2$ are exchanged by $\iota$. An invariant interval $(a, 1/a)$ avoids both nodes when $a \geq 1/\varphi^2$, since then $1/a \leq \varphi^2$ as well. If $a < 1/\varphi^2$, the interval contains $1/\varphi^2$, and with it $\varphi^2$. So the invariant intervals avoiding the nodes are those with $1/\varphi^2 \leq a < 1$, and the largest of them is $\mathcal{B} = (1/\varphi^2, \varphi^2)$. $\square$

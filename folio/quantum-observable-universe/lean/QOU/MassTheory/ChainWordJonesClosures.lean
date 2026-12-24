@@ -26,7 +26,8 @@ LinkInfo Jones polynomials. All four links are amphichiral, so `t ↔ t⁻¹` ca
   state sum and by the Burau formula.
 * Anything about hyperbolic volume.
 
-Base ring: generic `[CommRing R]`; the Jones section is over a generic `[Field K]`.
+Base ring: generic `[CommRing R]`; the Jones section is over a generic `[CommRing K]` with `s` and
+`s² + 1` units (§7c).
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -- Ref: [livingston-moore-knotinfo] https://knotinfo.math.indiana.edu
@@ -197,37 +198,546 @@ end Exact
 
 section Jones
 
-variable {K : Type*} [Field K] (s : K) (hs : s ≠ 0) (hs2 : s ^ 2 + 1 ≠ 0)
+variable {K : Type*} [CommRing K] (s : Kˣ) (hs2 : IsUnit ((s : K) ^ 2 + 1))
 
-include hs hs2
+include hs2
 
 /-- `δ² · tr_M((σ₀σ₁⁻¹)^1) = V(t)` at `t = s²`: the KnotInfo/LinkInfo Jones polynomial of unknot. -/
 theorem jones_chainWord1 :
-    (s + s⁻¹) ^ 2 * chainPoly1 (s - s⁻¹) (s ^ 3 / (s ^ 2 + 1)) = (s^2) / s ^ 2 := by
+    ((s : K) + ↑s⁻¹) ^ 2 * chainPoly1 ((s : K) - ↑s⁻¹) ((s : K) ^ 3 * Ring.inverse ((s : K) ^ 2 + 1)) =
+      ((s : K)^2) * (↑s⁻¹ : K) ^ 2 := by
   unfold chainPoly1
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel _ hs2
+  have hq : (s : K) * ↑s⁻¹ = 1 := s.mul_inv
+  · linear_combination ((s : K)^2*((s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^3
+      + 3*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^3 - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^3
+      + 3*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^3 - 2*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K) - (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^2 - (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^3
+      + (s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^3 - 2*(s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)
+      + (s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - (s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^2 - 2*(s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)^2 + (s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)
+      + (s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3
+      + (s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + (s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K) - (s : K)^2*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - (s : K)*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2 + (↑s⁻¹ : K)^2)) * e
+      + (-(s : K)^2*Ring.inverse ((s : K) ^ 2 + 1)^2*((s : K)^2
+      + 1)^2*((s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + 2*(s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2 - (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 + 2*(s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - (s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)
+      + (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1) - (s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)
+      + (s : K)^2*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2 - (↑s⁻¹ : K)^2)) * hq
 
 /-- `δ² · tr_M((σ₀σ₁⁻¹)^2) = V(t)` at `t = s²`: the KnotInfo/LinkInfo Jones polynomial of figure-eight 4₁. -/
 theorem jones_chainWord2 :
-    (s + s⁻¹) ^ 2 * chainPoly2 (s - s⁻¹) (s ^ 3 / (s ^ 2 + 1)) = (s^8 - s^6 + s^4 - s^2 + 1) / s ^ 4 := by
+    ((s : K) + ↑s⁻¹) ^ 2 * chainPoly2 ((s : K) - ↑s⁻¹) ((s : K) ^ 3 * Ring.inverse ((s : K) ^ 2 + 1)) =
+      ((s : K)^8 - (s : K)^6 + (s : K)^4 - (s : K)^2 + 1) * (↑s⁻¹ : K) ^ 4 := by
   unfold chainPoly2
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel _ hs2
+  have hq : (s : K) * ↑s⁻¹ = 1 := s.mul_inv
+  · linear_combination (-(s : K)^2*((s : K)^15*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^5 - 5*(s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^5 - (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^3 - 5*(s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^5
+      + (s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^5
+      + 2*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^2 - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^4
+      + 2*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K) - (s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - (s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^4
+      + 3*(s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^2
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^3 + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1) - (s : K)^6*(↑s⁻¹ : K)^4
+      + (s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^5
+      + 2*(s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K) - 4*(s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^5
+      + 2*(s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - (s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K) - (s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^4
+      + (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^2 - (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)^2 - 2*(s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + (s : K)^4*(↑s⁻¹ : K)^4 - 2*(s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^5
+      + 3*(s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - (s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + 2*(s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - (s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)
+      + (s : K)^2*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^4
+      + (s : K)^2*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^2*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^2*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + (s : K)^2*Ring.inverse ((s : K) ^ 2 + 1) - (s : K)^2*(↑s⁻¹ : K)^4 + (s : K)^2
+      + (s : K)*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3 - (s : K)*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 + (s : K)*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^4 - 2*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 + (↑s⁻¹ : K)^4 - 2*(↑s⁻¹ : K)^2)) * e
+      + ((s : K)^2*Ring.inverse ((s : K) ^ 2 + 1)^2*((s : K)^2
+      + 1)^2*((s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^4
+      + (s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - (s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^4
+      + (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3
+      + (s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - (s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - 4*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^2 + 2*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - 4*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - (s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + 2*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - (s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K) - (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - 4*(s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2
+      + 3*(s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^4
+      + 2*(s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1) - (s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - 2*(s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + 3*(s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + 2*(s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K) - (s : K)^5*(↑s⁻¹ : K)^3
+      + (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - 3*(s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^4
+      + 3*(s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1) - (s : K)^4*(↑s⁻¹ : K)^4 - (s : K)^4*(↑s⁻¹ : K)^2
+      - 3*(s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + (s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K) - (s : K)^3*(↑s⁻¹ : K) - 2*(s : K)^2*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^2*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + 3*(s : K)^2*(↑s⁻¹ : K)^4 - (s : K)^2 - (s : K)*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 + 2*(s : K)*(↑s⁻¹ : K)^3 - (↑s⁻¹ : K)^4 + 2*(↑s⁻¹ : K)^2)) * hq
 
 /-- `δ² · tr_M((σ₀σ₁⁻¹)^3) = V(t)` at `t = s²`: the KnotInfo/LinkInfo Jones polynomial of Borromean rings L6a4. -/
 theorem jones_chainWord3 :
-    (s + s⁻¹) ^ 2 * chainPoly3 (s - s⁻¹) (s ^ 3 / (s ^ 2 + 1)) = (-s^12 + 3*s^10 - 2*s^8 + 4*s^6 - 2*s^4 + 3*s^2 - 1) / s ^ 6 := by
+    ((s : K) + ↑s⁻¹) ^ 2 * chainPoly3 ((s : K) - ↑s⁻¹) ((s : K) ^ 3 * Ring.inverse ((s : K) ^ 2 + 1)) =
+      (-(s : K)^12 + 3*(s : K)^10 - 2*(s : K)^8 + 4*(s : K)^6 - 2*(s : K)^4 + 3*(s : K)^2 - 1) * (↑s⁻¹ : K) ^ 6 := by
   unfold chainPoly3
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel _ hs2
+  have hq : (s : K) * ↑s⁻¹ = 1 := s.mul_inv
+  · linear_combination ((s : K)^21*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^7 - (s : K)^19*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^7 - 3*(s : K)^17*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^7
+      + 3*(s : K)^15*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^7
+      + (s : K)^15*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^7 - (s : K)^14*Ring.inverse ((s : K) ^ 2
+      + 1)^3 - (s : K)^14*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^6
+      + 3*(s : K)^13*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^7
+      + 2*(s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K) - 2*(s : K)^13*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^7
+      + (s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^2 - (s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)^3
+      + 2*(s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - (s : K)^12*(↑s⁻¹ : K)^6 - 3*(s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^7 - 4*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^3
+      + 2*(s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K) - (s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^7 - (s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + (s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^4
+      + (s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^2
+      + 2*(s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)^2 + (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 + (s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)
+      + 3*(s : K)^10*(↑s⁻¹ : K)^6 - (s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^7
+      + 2*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^5 - 4*(s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^3
+      + 4*(s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^7
+      + (s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - 3*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - 3*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K) - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^6
+      + (s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^4 - 4*(s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^4
+      + (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + 2*(s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^6
+      + (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1) - 2*(s : K)^8*(↑s⁻¹ : K)^6
+      + (s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^7
+      + 2*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^5 - (s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^7
+      + (s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^5
+      + 5*(s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3
+      + 5*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - 2*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K) - (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^6
+      + 2*(s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 - 5*(s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^4
+      + 2*(s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - 5*(s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1) + 4*(s : K)^6*(↑s⁻¹ : K)^6
+      + (s : K)^6 - 3*(s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^7 - (s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - (s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^5
+      + 4*(s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - 2*(s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K) - 2*(s : K)^5*(↑s⁻¹ : K) + 3*(s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 + 4*(s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1) - 2*(s : K)^4*(↑s⁻¹ : K)^6 - (s : K)^4*(↑s⁻¹ : K)^2
+      - (s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^7 - 2*(s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^5
+      + 4*(s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - 2*(s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)
+      + 4*(s : K)^3*(↑s⁻¹ : K)^3 + 3*(s : K)^2*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - (s : K)^2*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^2*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - (s : K)^2*Ring.inverse ((s : K) ^ 2 + 1)
+      + 3*(s : K)^2*(↑s⁻¹ : K)^6 - (s : K)^2*(↑s⁻¹ : K)^4 - (s : K)^2
+      - 2*(s : K)*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - 2*(s : K)*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K) - 2*(s : K)*(↑s⁻¹ : K)^5 - 2*(s : K)*(↑s⁻¹ : K) - Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - (↑s⁻¹ : K)^2) * e + (-Ring.inverse ((s : K) ^ 2 + 1)^2*((s : K)^2
+      + 1)^2*((s : K)^18*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^6
+      + (s : K)^17*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - 2*(s : K)^16*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^6
+      + (s : K)^16*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - (s : K)^16*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - 2*(s : K)^15*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^5
+      + (s : K)^15*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - (s : K)^15*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - (s : K)^14*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 - 2*(s : K)^14*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^4
+      + (s : K)^14*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + 3*(s : K)^14*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - (s : K)^14*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - 2*(s : K)^13*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3
+      + (s : K)^13*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + 3*(s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - (s : K)^13*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + 4*(s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 - (s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - 2*(s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)^2 - (s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 + 3*(s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + 4*(s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - (s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - 2*(s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - (s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^5
+      + 3*(s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - (s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K) - (s : K)^11*(↑s⁻¹ : K)^5 - (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 + 4*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - 5*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - (s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^4
+      + 3*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1) - (s : K)^10*(↑s⁻¹ : K)^6 - (s : K)^10*(↑s⁻¹ : K)^4
+      - (s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^5
+      + 4*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - 5*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - (s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + 3*(s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)
+      + 2*(s : K)^9*(↑s⁻¹ : K)^5 - (s : K)^9*(↑s⁻¹ : K)^3 - 2*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^4
+      + 5*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - 5*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + 4*(s : K)^8*(↑s⁻¹ : K)^6
+      + 2*(s : K)^8*(↑s⁻¹ : K)^4 - (s : K)^8*(↑s⁻¹ : K)^2 - 2*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 + 5*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - 5*(s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + 2*(s : K)^7*(↑s⁻¹ : K)^5 + 2*(s : K)^7*(↑s⁻¹ : K)^3 - (s : K)^7*(↑s⁻¹ : K)
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^6
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^6
+      + 5*(s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^4 - 6*(s : K)^6*(↑s⁻¹ : K)^6
+      + 2*(s : K)^6*(↑s⁻¹ : K)^4 + 2*(s : K)^6*(↑s⁻¹ : K)^2 - (s : K)^6
+      + (s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^5 - 2*(s : K)^5*(↑s⁻¹ : K)^5
+      + 2*(s : K)^5*(↑s⁻¹ : K)^3 + 2*(s : K)^5*(↑s⁻¹ : K) - 3*(s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 + 4*(s : K)^4*(↑s⁻¹ : K)^6 - 2*(s : K)^4*(↑s⁻¹ : K)^4
+      + 2*(s : K)^4*(↑s⁻¹ : K)^2 + 2*(s : K)^3*(↑s⁻¹ : K)^5 - 2*(s : K)^3*(↑s⁻¹ : K)^3
+      + (s : K)^3*(↑s⁻¹ : K) - (s : K)^2*(↑s⁻¹ : K)^6 + 2*(s : K)^2*(↑s⁻¹ : K)^4
+      + 2*(s : K)^2*(↑s⁻¹ : K)^2 + (s : K)^2 + 2*(s : K)*(↑s⁻¹ : K)^5 + (s : K)*(↑s⁻¹ : K)^3
+      + 2*(s : K)*(↑s⁻¹ : K) + (↑s⁻¹ : K)^2)) * hq
 
 /-- `δ² · tr_M((σ₀σ₁⁻¹)^4) = V(t)` at `t = s²`: the KnotInfo/LinkInfo Jones polynomial of 8₁₈. -/
 theorem jones_chainWord4 :
-    (s + s⁻¹) ^ 2 * chainPoly4 (s - s⁻¹) (s ^ 3 / (s ^ 2 + 1)) = (s^16 - 4*s^14 + 6*s^12 - 7*s^10 + 9*s^8 - 7*s^6 + 6*s^4 - 4*s^2 + 1) / s ^ 8 := by
+    ((s : K) + ↑s⁻¹) ^ 2 * chainPoly4 ((s : K) - ↑s⁻¹) ((s : K) ^ 3 * Ring.inverse ((s : K) ^ 2 + 1)) =
+      ((s : K)^16 - 4*(s : K)^14 + 6*(s : K)^12 - 7*(s : K)^10 + 9*(s : K)^8 - 7*(s : K)^6 + 6*(s : K)^4 - 4*(s : K)^2 + 1) * (↑s⁻¹ : K) ^ 8 := by
   unfold chainPoly4
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel _ hs2
+  have hq : (s : K) * ↑s⁻¹ = 1 := s.mul_inv
+  · linear_combination (-(s : K)^25*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^9
+      + 2*(s : K)^23*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^9
+      + 2*(s : K)^21*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^9 - 3*(s : K)^19*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^9 - (s : K)^19*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^9
+      + (s : K)^18*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^8
+      + 4*(s : K)^17*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^9
+      + 3*(s : K)^17*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^9
+      + (s : K)^16*Ring.inverse ((s : K) ^ 2 + 1)^3 - 3*(s : K)^16*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 + (s : K)^16*(↑s⁻¹ : K)^8 + 4*(s : K)^15*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^9 - 4*(s : K)^15*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K) - (s : K)^15*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^9
+      + 4*(s : K)^14*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^2
+      + 2*(s : K)^14*Ring.inverse ((s : K) ^ 2 + 1)^3 + 2*(s : K)^14*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - 4*(s : K)^14*(↑s⁻¹ : K)^8 - 3*(s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^9 + 4*(s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^3 - 6*(s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K) - 2*(s : K)^13*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^9
+      + (s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - 10*(s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^4
+      + 3*(s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^2 - 4*(s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - (s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)^2 - (s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - (s : K)^12*Ring.inverse ((s : K) ^ 2 + 1) + 6*(s : K)^12*(↑s⁻¹ : K)^8
+      + 2*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^9
+      + 4*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^5
+      + 8*(s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^3 - 2*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)
+      + 6*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^9
+      + 4*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3
+      + 6*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + 5*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)
+      + 4*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^6 - 11*(s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^4
+      + (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^2 - 2*(s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)^3
+      + 4*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - 10*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - (s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)^2
+      + 2*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - 8*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - 2*(s : K)^10*Ring.inverse ((s : K) ^ 2 + 1) - 7*(s : K)^10*(↑s⁻¹ : K)^8
+      + 2*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^9 - 4*(s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^7
+      + 2*(s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^5
+      + 4*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^3 - 2*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K) - 2*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^9 - 10*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - (s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3
+      + 2*(s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + 7*(s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)
+      + (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^8
+      + 5*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^6 - 2*(s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^4
+      + (s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^2 - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^3
+      + 4*(s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^6
+      + 18*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^2 + 2*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 + 14*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - 5*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)
+      + 9*(s : K)^8*(↑s⁻¹ : K)^8 - (s : K)^8 - (s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^9 - 4*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^7 - 2*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^5 - 2*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K) - (s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^9
+      + 4*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^7 - 15*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - 3*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - 2*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - 14*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - 9*(s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + 5*(s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K) + 4*(s : K)^7*(↑s⁻¹ : K)
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^3*(↑s⁻¹ : K)^8
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^6 - (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^4 - (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^3*(↑s⁻¹ : K)^2 - 4*(s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^8 - 2*(s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^6
+      + 5*(s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - 4*(s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2 - (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 + 15*(s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - 5*(s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1) - 7*(s : K)^6*(↑s⁻¹ : K)^8 - 4*(s : K)^6*(↑s⁻¹ : K)^2 - (s : K)^6
+      + 4*(s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^9
+      + 9*(s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^7
+      + (s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3
+      + (s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + 8*(s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^7 - 3*(s : K)^5*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - 6*(s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + 3*(s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K) - 4*(s : K)^5*(↑s⁻¹ : K)^3
+      + 2*(s : K)^5*(↑s⁻¹ : K) - 5*(s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^8 - 3*(s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^6
+      + (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - (s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - 3*(s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - 7*(s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^6
+      + 12*(s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - 2*(s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + (s : K)^4*Ring.inverse ((s : K) ^ 2 + 1) + 6*(s : K)^4*(↑s⁻¹ : K)^8
+      + 10*(s : K)^4*(↑s⁻¹ : K)^4 + (s : K)^4*(↑s⁻¹ : K)^2 + (s : K)^4
+      + (s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^7 - (s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - (s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3
+      + (s : K)^3*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^9
+      + 5*(s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^7 - 3*(s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - 5*(s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - 4*(s : K)^3*(↑s⁻¹ : K)^5 - 4*(s : K)^3*(↑s⁻¹ : K)^3
+      - 4*(s : K)^2*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - 5*(s : K)^2*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^6
+      + 2*(s : K)^2*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - 2*(s : K)^2*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - 4*(s : K)^2*(↑s⁻¹ : K)^8 - 4*(s : K)^2*(↑s⁻¹ : K)^6
+      + (s : K)^2*(↑s⁻¹ : K)^4 - 2*(s : K)^2*(↑s⁻¹ : K)^2 + 4*(s : K)*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^7 + 2*(s : K)*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^5
+      + 4*(s : K)*(↑s⁻¹ : K)^7 + 2*(s : K)*(↑s⁻¹ : K)^5 - Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 + Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^4 - (↑s⁻¹ : K)^6
+      + (↑s⁻¹ : K)^4) * e + (Ring.inverse ((s : K) ^ 2 + 1)^2*((s : K)^2
+      + 1)^2*((s : K)^22*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^8
+      + (s : K)^21*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^7 - 3*(s : K)^20*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^8
+      + (s : K)^20*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 - (s : K)^20*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - 3*(s : K)^19*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^7
+      + (s : K)^19*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - (s : K)^19*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^7
+      + (s : K)^18*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^8 - 3*(s : K)^18*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^6
+      + (s : K)^18*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^4
+      + 4*(s : K)^18*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - (s : K)^18*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^6
+      + (s : K)^17*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^7 - 3*(s : K)^17*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^5
+      + (s : K)^17*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3
+      + 4*(s : K)^17*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^7 - (s : K)^17*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^5
+      + 2*(s : K)^16*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^8
+      + (s : K)^16*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 - 3*(s : K)^16*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^4
+      + (s : K)^16*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - 4*(s : K)^16*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^8
+      + 4*(s : K)^16*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - (s : K)^16*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^4
+      + 2*(s : K)^15*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^7
+      + (s : K)^15*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - 3*(s : K)^15*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^3
+      + (s : K)^15*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - 4*(s : K)^15*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^7
+      + 4*(s : K)^15*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - (s : K)^15*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - (s : K)^15*(↑s⁻¹ : K)^7 - 6*(s : K)^14*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^8 + 2*(s : K)^14*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^6
+      + (s : K)^14*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - 3*(s : K)^14*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^14*Ring.inverse ((s : K) ^ 2 + 1)^2 - (s : K)^14*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - 4*(s : K)^14*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^6
+      + 4*(s : K)^14*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^14*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - (s : K)^14*(↑s⁻¹ : K)^8 - (s : K)^14*(↑s⁻¹ : K)^6
+      - 6*(s : K)^13*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^7
+      + 2*(s : K)^13*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^5
+      + (s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - 3*(s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - (s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^7 - 4*(s : K)^13*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^5
+      + 4*(s : K)^13*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - (s : K)^13*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)
+      + 3*(s : K)^13*(↑s⁻¹ : K)^7 - (s : K)^13*(↑s⁻¹ : K)^5
+      + 2*(s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^8 - 6*(s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^6
+      + 2*(s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^4
+      + (s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + (s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)^2 + 8*(s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - (s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - 4*(s : K)^12*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^4
+      + 4*(s : K)^12*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - (s : K)^12*Ring.inverse ((s : K) ^ 2 + 1) + 5*(s : K)^12*(↑s⁻¹ : K)^8
+      + 3*(s : K)^12*(↑s⁻¹ : K)^6 - (s : K)^12*(↑s⁻¹ : K)^4
+      + 2*(s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^7 - 6*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^5
+      + 2*(s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - 3*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + 8*(s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^7 - (s : K)^11*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - 4*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + 4*(s : K)^11*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K) - (s : K)^11*(↑s⁻¹ : K)^7
+      + 3*(s : K)^11*(↑s⁻¹ : K)^5 - (s : K)^11*(↑s⁻¹ : K)^3
+      + (s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^8
+      + 2*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 - 6*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - 2*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^2 - (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)^2 - 8*(s : K)^10*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^8
+      + 8*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - 4*(s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^2 - (s : K)^10*Ring.inverse ((s : K) ^ 2
+      + 1) - 10*(s : K)^10*(↑s⁻¹ : K)^8 - (s : K)^10*(↑s⁻¹ : K)^6
+      + 3*(s : K)^10*(↑s⁻¹ : K)^4 - (s : K)^10*(↑s⁻¹ : K)^2 + (s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^7 + 2*(s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^5
+      + 4*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - (s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K) - 8*(s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^7
+      + 8*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - (s : K)^9*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + 4*(s : K)^9*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K) - 3*(s : K)^9*(↑s⁻¹ : K)^7 - (s : K)^9*(↑s⁻¹ : K)^5
+      + 3*(s : K)^9*(↑s⁻¹ : K)^3 - (s : K)^9*(↑s⁻¹ : K) - 3*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^8 + (s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 - 2*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)^2
+      + (s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - 8*(s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^6
+      + 8*(s : K)^8*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + (s : K)^8*Ring.inverse ((s : K) ^ 2 + 1)
+      + 13*(s : K)^8*(↑s⁻¹ : K)^8 - 3*(s : K)^8*(↑s⁻¹ : K)^6 - (s : K)^8*(↑s⁻¹ : K)^4
+      + 3*(s : K)^8*(↑s⁻¹ : K)^2 - (s : K)^8 - 3*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^7 - 3*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^5 - (s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^3 - 2*(s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)
+      + (s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^7 - 8*(s : K)^7*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - 6*(s : K)^7*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + 4*(s : K)^7*(↑s⁻¹ : K)^7 - 3*(s : K)^7*(↑s⁻¹ : K)^5 - (s : K)^7*(↑s⁻¹ : K)^3
+      + 3*(s : K)^7*(↑s⁻¹ : K) + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^8
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^6 - (s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)^2*(↑s⁻¹ : K)^4 - (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)^2*(↑s⁻¹ : K)^2
+      + 4*(s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^8
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^6
+      + 6*(s : K)^6*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^4 - (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + (s : K)^6*Ring.inverse ((s : K) ^ 2 + 1) - 10*(s : K)^6*(↑s⁻¹ : K)^8
+      + 4*(s : K)^6*(↑s⁻¹ : K)^6 - 3*(s : K)^6*(↑s⁻¹ : K)^4 - (s : K)^6*(↑s⁻¹ : K)^2 - (s : K)^6
+      + 4*(s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^7
+      + (s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^5
+      + (s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^3
+      + (s : K)^5*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K) - 3*(s : K)^5*(↑s⁻¹ : K)^7
+      + 4*(s : K)^5*(↑s⁻¹ : K)^5 - 3*(s : K)^5*(↑s⁻¹ : K)^3
+      + 3*(s : K)^5*(↑s⁻¹ : K) - 4*(s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^8 - 4*(s : K)^4*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^6 - (s : K)^4*Ring.inverse ((s : K) ^ 2 + 1)*(↑s⁻¹ : K)^2
+      + 5*(s : K)^4*(↑s⁻¹ : K)^8 - 3*(s : K)^4*(↑s⁻¹ : K)^6 + 4*(s : K)^4*(↑s⁻¹ : K)^4
+      + (s : K)^4*(↑s⁻¹ : K)^2 + (s : K)^4 + (s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^7 - (s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^5 - (s : K)^3*Ring.inverse ((s : K) ^ 2
+      + 1)*(↑s⁻¹ : K)^3 - (s : K)^3*(↑s⁻¹ : K)^7 - 3*(s : K)^3*(↑s⁻¹ : K)^5
+      - 6*(s : K)^3*(↑s⁻¹ : K)^3 - (s : K)^2*(↑s⁻¹ : K)^8 - (s : K)^2*(↑s⁻¹ : K)^6
+      + (s : K)^2*(↑s⁻¹ : K)^4 - 2*(s : K)^2*(↑s⁻¹ : K)^2 + 3*(s : K)*(↑s⁻¹ : K)^7
+      + 3*(s : K)*(↑s⁻¹ : K)^5 - (↑s⁻¹ : K)^6 + (↑s⁻¹ : K)^4)) * hq
 
 end Jones
 

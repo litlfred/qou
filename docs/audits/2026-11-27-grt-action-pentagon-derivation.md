@@ -2085,3 +2085,183 @@ four-strand relations enter as rewriting rules, obtained from the `DK4` commutat
 - **Confluence.** That the eleven rewriting rules are confluent, so that the PBW normal form is
   unique, is checked by the probe only. The Lean proofs do not depend on it: each identity is
   closed by `module` after rewriting, so the Lean stands alone.
+
+## 17r. The general degree step: reduced to two statements, equivalent to the tower; `d = 3, 4, 5` unconditional (bean `qou-3fdg`)
+
+**Question.** For every `d ≥ 3`, does a rational associator modulo `d` for `expHalfTrunc d`,
+group-like modulo `FF2 d`, lift to one modulo `d + 1` for `expHalfTrunc (d + 1)`? A yes fills
+the per-level tower `RationalTower : ∀ N, ∃ Φ, AssocU4 N (expHalfTrunc N) Φ ∧ GL N Φ`.
+
+**Answer: not proved for `d ≥ 6`.** The step is reduced to the two named statements of §17k,
+`PentagonLiftVanishes (E (d+1)) d` and `FurushoGroupStep (E (d+1)) d` (with
+`E = expHalfTrunc`). The reduction is proved both ways, so the tower is *equivalent* to these
+two statements for `d ≥ 6`. They are explicit hypotheses: there is no `sorry` and no axiom.
+
+### Literature
+
+- **Drinfeld 1991**, §5, p. 14, after Prop. 5.8: the degree-by-degree route needs `H⁴ = 0`,
+  which Drinfeld says he does not know. His existence proof goes through KZ over `ℂ` and a
+  descent argument instead.
+- **Bar-Natan 1997, *Non-associative tangles*** (held:
+  `library/bar-natan-1997-non-associative-tangles`). §4 proves `H^n_Harr(A^P) = 0` for
+  `n ≥ 2` (Thm 5, p. 21, proved p. 24) and `H^n_sym(A^P) = 0` for even `n` (Prop. 4.4). §5
+  (pp. 25–29) uses this to solve the pentagon and both hexagons degree by degree, in five
+  correction steps per degree. **So the cohomological obstruction Drinfeld left open is settled
+  in the literature for the chord-diagram complex `A^P`.** The existence of rational
+  associators is not in doubt.
+- **Furusho 2010**, Thm 10 (pentagon ⇒ hexagons) imports `[F06, Thm 6.2.2]`, which is not
+  held. That argument also starts from an existing associator.
+- `HAdicDrinfeld` (#9920) consumes an associator and supplies nothing toward existence.
+
+**What the literature does not give directly.** Bar-Natan's step is not, as written,
+`PentagonLiftVanishes ∧ FurushoGroupStep`:
+
+1. his induction corrects `R` at every degree (`R_{m,i} = R_{m,i-1} + r_i`), while here `R` is
+   fixed by `expHalfTrunc`;
+2. his corrections `ϕ_i` live in `A^P_3`, while here `Φ` lives in the two-generator free
+   algebra `F2` and each correction must be primitive and homogeneous;
+3. his cochains are in `A^P_n`, while `AssocU4` uses the `U4` presentation.
+
+Bridging these three is the open work. The likely route is to formalise Bar-Natan §4–5 with
+`R` fixed. This is a formalisation gap, not an open mathematical question. *(Corrected in §17s: for difference 3 the horizontal analogue of Bar-Natan's Thm 5 is his Conjecture 1.)*
+
+### What is proved (`GeneralStep.lean`)
+
+- `exists_lift_expHalfTrunc`: for `d ≥ 2`, the two statements lift every associator modulo
+  `d` for `E d` to one modulo `d + 1` for `E (d + 1)`, keeping it group-like.
+- `compatible_tower_of_steps`, `rationalTower_of_steps`: the two statements for every `d ≥ 6`
+  give a **compatible** tower `Φ : ℕ → F2`, with `Φ 6 = phi5Poly` and
+  `Φ (N+1) − Φ N ∈ FF N` for `N ≥ 6`. The seed is level 6 via `assocU4_six` / `GL_six`
+  (`KZLevelSix.lean`, already on main).
+- `steps_of_exists`, `steps_of_rationalTower`: conversely, the tower gives both statements at
+  every `d ≥ 3`.
+- `rationalTower_iff_steps`, and `rationalTower_iff_class` in `pentClass` form.
+- `steps_expHalfTrunc_three`, `_four`, `_five`: both statements hold at `d = 3, 4, 5`
+  **unconditionally**, from the explicit associators modulo 4, 5 and 6. These are the first
+  `μ ≠ 0` instances of the group-level Furusho step that hold with no hypothesis.
+- `lift_all_of_lift_one`: at each degree, one lift implies all.
+- `pentagonLiftVanishes_of_class_one`: given the Furusho step at `d`, `pentClass = 0` at one
+  associator gives `PentagonLiftVanishes` at every one.
+
+This also closes the §17q open item on compatibility: in the tower built here, each level
+reduces to the previous one modulo `FF N`.
+
+### Verification
+
+- `GeneralStep.lean` compiles lean-direct (`lean -DautoImplicit=false -s 65536`) against a
+  private olean overlay, exit 0. The overlay's `ExplicitLevelFive`, `KZLevelFive`,
+  `ExplicitLevelSixAlg` and `KZLevelSix` oleans were compiled from main's sources. The result
+  is container-scoped.
+- `#print axioms` on all 11 new theorems gives `[propext, Classical.choice, Quot.sound]`.
+- Live false-checks in a scratch file outside the repo:
+  - `FurushoGroupStep (expHalfTrunc 6) 6` proved from `assocU4_six` fails with a type
+    mismatch, because the statement at `d = 6` is not obtainable from the level-6 witness;
+  - a `(2 : ℚ) = 3` control fails with unsolved goals.
+- There is no `sorry`, `axiom`, `native_decide`, `: True` or analysis import, and no
+  `lake build` was run.
+
+### What remains open
+
+- `PentagonLiftVanishes (E (d+1)) d` and `FurushoGroupStep (E (d+1)) d` for `d ≥ 6`,
+  equivalently the tower. The concrete next step is the comparison above with Bar-Natan 1997
+  §4–5 (fixed `R`, `F2` versus `A^P_3`, `U4` versus `A^P`).
+- An explicit witness modulo 7 would give `d = 6` the same way `d = 5` was obtained. This is
+  feasible in principle, but the `module` normalisation cost grows quickly with the level.
+
+## 17s. Bar-Natan's degree step with `R` fixed: `R` is rigid; the horizontal `H⁴` is his Conjecture 1 (bean `qou-3fdg`)
+
+**Question.** Can Bar-Natan 1997, §4–5, be formalised in our setting so as to discharge
+`PentagonLiftVanishes (E (d+1)) d` and `FurushoGroupStep (E (d+1)) d` for `d ≥ 6`?
+
+**Answer: not as a formalisation exercise.** One of the three differences of §17r is settled
+here (`R` fixed). Another is not a formalisation gap: in the held literature it is an open
+conjecture. The two statements stay open, as named hypotheses, exactly as in §17r.
+
+### Literature (read before deriving)
+
+- **Bar-Natan 1997** (held: `library/bar-natan-1997-non-associative-tangles`), pp. 25–33.
+  - §5, pp. 25–32: the five steps per degree `m`. Step 1 normalises `‖Φ‖² = 1`. Step 2 picks
+    `r₂ ∈ G_m A^P_2` to kill `ψ_diff` (his (14): `ψ_diff` changes only through `r`, never
+    through `ϕ`). Step 3 symmetrises `R`. Step 4 kills the hexagon defect with
+    `ϕ₄ = −ψ₃/3`, using the total antisymmetry of `ψ₃` from (18). Step 5 kills the pentagon
+    defect with `ϕ₅ ∈ C³_Harr`, using `μ₄ ∈ Z⁴_Harr` and Thm 5 (`H⁴_Harr(A^P) = 0`).
+  - **§6.1, pp. 32–33: horizontal chords.** For `A^P_hor_n` (generators `t_ij`, 4T relations:
+    the setting of our `U4`) the induction of §5 "does [work], with the only exception being that
+    we don't know how to prove theorem 5 in this case". **Conjecture 1:**
+    `G_m H⁴_Harr(A^P_hor) = 0` for all `m`, checked by computer for `m ≤ 5`. The Lie version
+    (`A^P_lie`, solutions in the group of exponentials of Lie elements, our primitive `F2`
+    setting) needs `G_m H⁴_Harr(A^P_lie) = 0`, which is not proved there either. He also notes
+    that for `R ∈ A^P_hor_2` step 3 is unnecessary.
+- **Drinfeld 1991**, p. 14: the same `H⁴` question, left open (§17n).
+- The existence of rational associators is not in doubt (Drinfeld: KZ over `ℂ` plus descent).
+  What the held literature does not supply is a **purely algebraic degree-by-degree proof in the
+  horizontal setting**.
+
+**Correction of §17r.** §17r says that bridging the three differences "is a formalisation gap,
+not an open mathematical question". For difference 3 that is wrong as stated: Bar-Natan's Thm 5
+is about `A^P`, and its horizontal and Lie analogues are his own Conjecture 1 (and its variant).
+The same sentence was in the `GeneralStep.lean` module docstring; a correction bullet is added
+there. The earlier claim was not repeated in any Lean statement, witness or content block
+(searched: `grep -rn "formalisation gap" folio/ docs/audits/`).
+
+### The paper check: does the argument survive with `R` fixed?
+
+With `R = exp(t/2)` fixed, steps 2 and 3 are not available. Two things then have to hold.
+
+1. **No `R`-correction can be needed.** This is now proved (below). On horizontal chords the
+   degree-`m` part of a non-degenerate symmetric `R` is `c·t^m`. Send every generator `tᵢⱼ` to one
+   element `s` of a commutative `ℚ`-algebra with `s^N = 0`; the Drinfeld–Kohno relations hold
+   trivially, so this factors through `U4 N`. Under it `Φ(tᵢⱼ, tₖₗ) ↦ Φ(s, s) = 1` (from (5.12)
+   and `ε(Φ) = 1`), and the hexagon becomes `R(2s) = R(s)²`. A correction `c·t^m` changes the
+   two sides at `s^m` by `c·2^m` and `2c`, so `c(2^m − 2) = 0`, hence `c = 0` for `m ≥ 2`.
+   So, in any degree-`m` solution, Bar-Natan's `r₂ + r₃` is zero once `R` is normalised to
+   `exp(μ t/2)` in lower degrees.
+2. **`ψ_diff` must vanish before any `ϕ` is chosen.** By his (14) no degree-`m` correction of
+   `Φ` touches it. Point 1 shows that if any degree-`m` solution exists, with `R` corrected or
+   not, then `ψ_diff` was already zero at `R` fixed. Whether it is zero **without** knowing a
+   solution exists is the hexagon half of `FurushoGroupStep`; it is not proved here. At levels
+   3 to 6 it holds (the explicit associators of §17q). No obstruction was found.
+
+So fixing `R` does not create an obstruction; it removes a freedom that was never usable. The
+remaining open input is step 5 in the horizontal (and Lie) setting: Conjecture 1.
+
+### What is proved (`HexagonRigidity.lean`)
+
+- `shadow N s hs`: the algebra map `U4 N → B`, `tᵢⱼ ↦ s`, for any commutative `ℚ`-algebra `B`
+  and `s^N = 0`.
+- `eval_self_eq_one`: `Φ(s, s) = 1` from `ε(Φ) = 1` and `Φ(s, s)² = 1`.
+- `hexagon_shadow`: every `AssocU4 N E Φ` gives `E(s + s) = E(s)²` in `B`.
+- `eval_expHalfTrunc_add_self`: `expHalfTrunc N` satisfies the same identity (via Mathlib's
+  `IsNilpotent.exp_add_of_commute`).
+- `hexagon_correction_rigid`: `AssocU4 N (expHalfTrunc N + c • X^m) Φ` with `2 ≤ m < N`
+  forces `c = 0`.
+- `assocU4_of_corrected`: a degree-`m` lift with `R` corrected, `R_m = expHalfTrunc m + c·t^m`,
+  forces `c = 1/(2^m m!)` and is a lift for the fixed `expHalfTrunc (m + 1)`.
+- Live checks: `hexagon_shadow_six` and `assocU4_six_corrected_zero` (the hypothesis sets are
+  inhabited by `Φ₅`), `not_assocU4_six_corrected` (`Φ₅` is not an associator modulo `6` for
+  `expHalfTrunc 6 + X⁵`).
+
+### Verification
+
+- `HexagonRigidity.lean` and the edited `GeneralStep.lean` compile lean-direct
+  (`lean -DautoImplicit=false -s 65536`) against a private olean overlay, exit 0, no warnings.
+  The overlay adds `Mathlib.RingTheory.Nilpotent.Exp`, which the restored Mathlib cache lacked
+  (compiled lean-direct from the pinned Mathlib source). Container-scoped.
+- `#print axioms` on all 10 new declarations: `[propext, Classical.choice, Quot.sound]`.
+- Scratch false-checks (outside the repo), both passing: `¬ AssocU4 6 (expHalfTrunc 5 + 0 • X⁵)
+  phi5Poly` (the forced coefficient is not `0`), and `AssocU4 6 (expHalfTrunc 5 + (2⁵·5!)⁻¹ •
+  X⁵) phi5Poly`.
+- No `sorry`, `axiom`, `native_decide`, `: True`, empty `Prop` class or analysis import. No
+  `lake build`.
+
+### What remains open
+
+- `PentagonLiftVanishes (E (d+1)) d` and `FurushoGroupStep (E (d+1)) d` for `d ≥ 6`, unchanged.
+- The pentagon half is, through Bar-Natan's step 5, the horizontal (Lie) Harrison vanishing of
+  his Conjecture 1. A formal proof of that would be new mathematics relative to the held
+  literature, not a transcription. Before attempting it, check whether a later paper settles
+  Conjecture 1 (none is held; this audit did not search outside the library).
+- The `ψ_diff` half (hexagon at fixed `R` before the pentagon is solved), i.e. the hexagon part
+  of `FurushoGroupStep`: Furusho 2010, Thm 10, via the unheld `[F06]`.
+- Difference 2 (corrections primitive and homogeneous in `F2`) was not separately addressed: it
+  is subsumed by the Lie version of Conjecture 1.

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/klein1884-ikosaeder/sections/sec-131",
+  "@type": [
+    "doco:Section"
+  ],
+  "title": "Figur zu Seite 24 ff. Die stereographische Projection der Kugel auf die Ebene ist vom Punkte 7=0 aus genommen.",
+  "pageStart": 270,
+  "pageEnd": 270,
+  "contains": [
+    "library/klein1884-ikosaeder/blocks/prose-sec-131"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "provenance": "ingested"
+}

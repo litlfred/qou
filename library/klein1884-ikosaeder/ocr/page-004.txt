@@ -1,0 +1,39 @@
+Vorrede.
+
+Die Theorie des Ikosaeders hat in den letzten Jahren für fast
+alle Gebiete der modernen Analysis eine solche Bedeutung gewonnen,
+dass es nützlich schien, eine zusammenhängende Darstellung derselben
+zu veröffentlichen. Erweist sich dieselbe als brauchbar, so denke ich
+in gleicher Richtung weiter zu gehen und die Lehre von den ellipti-
+schen Modulfunetionen sowie die allgemeinen Untersuchungen über
+eindeutige Functionen mit linearen Transformationen in sich, wie sie
+in neuester Zeit entstanden sind, in ähnlichem Sinne zu bearbeiten.
+Es würde auf solche Art ein mehrbändiges Werk entstehen, von
+welchem ich eine Förderung der Wissenschaft jedenfalls insofern er-
+warte, als es Vielen den Zugang zu aussichtsreichen Gebieten der
+neueren Mathematik eröffnen kann.
+
+Indem ich wegen der Begrenzung des Stoffes, welche ich dieses
+Mal eingehalten habe, im Allgemeinen auf die folgende Darstellung
+selbst verweise, möchte ich hier nur besonders auf den zweiten Ab-
+schnitt, der die Auflösung der Gleichungen fünften Grades behandelt,
+aufmerksam machen. Es sind jetzt volle 25 Jahre her, dass die
+Herren Brioschi, Hermite und Kronecker in vereinten Arbeiten die
+moderne Theorie der Gleichungen fünften Grades geschaffen haben.
+Aber so oft auch ihre Untersuchungen genannt werden, ein eigent-
+liches Verständniss in weiteren Kreisen des mathematischen Publikums
+haben dieselben bis jetzt nicht gefunden. Indem ich im Folgenden
+die Lehre vom Ikosaeder voranstelle und als die eigentliche Grund-
+lage des Auflösungsprocesses betrachte, entsteht eine Ansicht der
+Theorie, wie sie einfacher und durchsichtiger wohl nicht mehr ge-
+wünscht werden kann.
+
+Eine besondere Schwierigkeit, die sich bei der Durchführung
+meiner Absicht darbot, lag in der Verschiedenartigkeit der in die Iko-
+saedertheorie eingreifenden mathematischen Disciplinen. Es schien mir
+diesbezüglich am Zweckmässigsten, nach keiner Seite specifische Vor-
+kenntnisse vorauszusetzen, sondern überall solche Erläuterungen und
+Literaturangaben einzuschalten, welche zu einer ersten Orientirung auf
+dem gerade in Betracht kommenden Gebiete ausreichen dürften. Was
+ich dagegen vom Leser verlange, ist eine gewisse Reife des mathe-
+matischen Urtheils, vermöge deren kurzgefasste Schlüsse genügen, um

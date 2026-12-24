@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wilkinson1982",
+  "type": "article-journal",
+  "title": "Analysis of neutron β-decay",
+  "author": [
+    {
+      "family": "Wilkinson",
+      "given": "D. H."
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "volume": "377",
+  "issue": "2-3",
+  "page": "474-504",
+  "DOI": "10.1016/0375-9474(82)90051-3",
+  "note": "Source of the neutron phase-space factor f = 1.6887 (Coulomb, finite size, recoil), as recomputed in Czarnecki-Marciano-Sirlin 2018 (arXiv:1802.01804). Metadata verified via scilit.com 2026-12-05 (bean qou-g0jn).",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  }
+}

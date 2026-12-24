@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-beta-eq-ln-q-dictionary",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:beta-eq-ln-q-dictionary",
+  "kind": "proof",
+  "title": "Proof of the beta = ln q Boltzmann--Frobenius dictionary",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-beta-eq-ln-q-dictionary"
+  ],
+  "text": "beta-eq-ln-q-dictionary-proof.md",
+  "provenance": "authored"
+}

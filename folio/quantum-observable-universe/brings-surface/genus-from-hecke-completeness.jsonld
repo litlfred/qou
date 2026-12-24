@@ -25,7 +25,7 @@
     "completeness",
     "genus"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.genus_from_hecke_completeness",
+  "leanRef": "qou:QOU.Archimedean.genus_from_hecke_completeness",
   "text": "genus-from-hecke-completeness.md",
   "provenance": "authored"
 }

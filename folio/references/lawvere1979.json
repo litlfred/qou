@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lawvere1979",
+  "type": "chapter",
+  "title": "Categorical dynamics",
+  "author": [
+    {
+      "family": "Lawvere",
+      "given": "F. William"
+    }
+  ],
+  "editor": [
+    {
+      "family": "Kock",
+      "given": "Anders"
+    }
+  ],
+  "container-title": "Topos Theoretic Methods in Geometry",
+  "collection-title": "Various Publications Series",
+  "volume": "30",
+  "page": "1-28",
+  "publisher": "Matematisk Institut, Aarhus Universitet",
+  "publisher-place": "Aarhus",
+  "issued": {
+    "date-parts": [
+      [
+        1979
+      ]
+    ]
+  },
+  "note": "Lectures from the May 1978 Aarhus Open House (incorporating Lawvere's 1967 Chicago lectures on categorical dynamics), formulating first-order synthetic tangent dynamics via the dual-number infinitesimal ring R_0[epsilon]/(epsilon^2)."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hurwitz1891",
+  "type": "article-journal",
+  "title": "Ueber Riemann'sche Flächen mit gegebenen Verzweigungspunkten",
+  "author": [
+    {
+      "family": "Hurwitz",
+      "given": "Adolf"
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "issued": {
+    "date-parts": [
+      [
+        1891
+      ]
+    ]
+  },
+  "volume": "39",
+  "issue": "1",
+  "page": "1-60",
+  "DOI": "10.1007/BF01199469",
+  "URL": "https://doi.org/10.1007/BF01199469"
+}

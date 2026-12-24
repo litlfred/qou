@@ -1,0 +1,6 @@
+euclid boundaries <=140: [4, 16, 28, 32, 44, 68, 80, 92, 104, 116, 140]
+  hits [16, 32] matched 2 of 9
+taxicab boundaries <=140: [4, 16, 28, 40, 44, 56, 80, 92, 104, 116, 140]
+  hits [16, 40, 56] matched 3 of 9
+null (random orbit order) mean matches 1.44455 P(>=5) 0.0
+orbit sizes in euclid order [4, 12, 12, 12, 4, 24, 12, 12, 12, 24, 12, 12, 24, 4]

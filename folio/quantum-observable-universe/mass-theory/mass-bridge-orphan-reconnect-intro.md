@@ -1,1 +1,0 @@
-The geometric and algebraic bridges developed across Arcs I–III connect the exceptional-divisor Reeb flow and the crossed-module Euler characteristic to the Ding–Iohara–Miki master pentagon and the rigid-dualizing evaluation of the piecewise geometric invariant $\mathrm{Geom}(K)$.

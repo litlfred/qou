@@ -1,6 +1,13 @@
-The Haar state $h = \int_{A}$ is faithful: for any non-zero $a \in A$
-there exists $b \in A$ with $h(ab) \neq 0$.  This is the content of
-Woronowicz's reconstruction theorem \cite{woronowicz1987}.
-Faithfulness is equivalent to non-degeneracy of
-$(a, b) \mapsto h(ab)$, which yields the isomorphism $A \xrightarrow{\sim}
-A^{\vee}$ required by axiom~(1).  $\square$
+The whole argument is one move: to show that a non-zero $a$ is seen by the pairing, pair it with its own adjoint. Faithfulness says exactly that $h(a a^*)$ is non-zero, so $b = a^*$ is a witness. Everything else is bookkeeping about where $a^*$ lives.
+
+*Trivial left radical on $A$.* Suppose $h(ab) = 0$ for every $b \in A$. Taking $b = a^*$ gives $h(a a^*) = 0$, and faithfulness forces $a = 0$. So the only element pairing to zero with everything is $0$.
+
+*Trivial left radical on a $*$-closed $W$.* The same move works inside $W$, provided the witness $a^*$ is still available there. This is what $*$-closure buys: if $a \in W$ pairs to zero with every $b \in W$, then $a^* \in W$ is one of those $b$, so $h(a a^*) = 0$ and $a = 0$. Without $*$-closure the argument breaks, because the witness may lie outside $W$.
+
+*Perfectness on a finite-dimensional $W$ over a field.* The pairing defines a linear map $W \to W^{\vee}$, $a \mapsto h(a\,\cdot\,)$, and a trivial left radical says this map is injective. When $W$ is finite-dimensional, $W$ and $W^{\vee}$ have the same dimension, so an injective linear map between them is an isomorphism. Finite dimension is needed here: on an infinite-dimensional space a pairing with trivial left radical gives an injection into the dual that is not onto, which is why the perfect pairing is asserted only on finite-dimensional truncations.
+
+*The truncations of $\mathcal{O}_q(\mathrm{SU}(2))$ are $*$-closed.* The four generators $\alpha, \beta, \gamma, \delta$ filter the algebra by word length. A product of at most $n$ generators can be reordered with the quadratic relations, and reordering never makes a word longer, so words of length at most $n$ span the same submodule $F_n$ as the ordered monomials of degree at most $n$. The matrix coefficients of $V_j$ with $2j \le n$ span $F_n$ as well: each is a polynomial of degree at most $2j$, the count of coefficients equals the count of ordered monomials, and the change of basis is invertible because the $q^k - 1$ are units. Now $*$ reverses products and sends each generator to a unit multiple of a generator. It therefore keeps word length, and $A_{\le J} = F_{2J}$ is $*$-closed.
+
+*The Haar pairing is perfect on $A_{\le J}$.* The matrix coefficients $D^j_{ab}$ are a basis of $A_{\le J}$, and they are orthogonal for the form $(x, y) \mapsto h(x^* y)$. The squared length of $D^j_{ab}$ is a power of $q$ times a ratio of $q$-binomial weights, divided by $[2j+1]_q$, and all of these are units under the hypothesis on $q$. An orthogonal basis whose squared lengths are units has a dual basis, so $x \mapsto h(x^*\,\cdot\,)$ is an isomorphism $A_{\le J} \to A_{\le J}^{\vee}$. Since $*$ is a linear bijection of $A_{\le J}$ to itself, composing with it turns this into $a \mapsto h(a\,\cdot\,)$, which is therefore an isomorphism too. Positivity plays no role here.
+
+*Positivity over an ordered ring.* Write $x = \sum c_I D_I$ in the basis of matrix coefficients. Orthogonality gives $h(x^* x) = \sum c_I^2\, h(D_I^* D_I)$, a sum of non-negative terms in which every squared length is positive, so it is positive unless every $c_I$ vanishes. Taking $x = a^*$, which is non-zero when $a$ is, gives $h(a a^*) > 0$. $\square$

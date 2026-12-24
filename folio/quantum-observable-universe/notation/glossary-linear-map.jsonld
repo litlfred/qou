@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-linear-map",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-linear-map",
+  "kind": "remark",
+  "title": "Linear map",
+  "tags": [
+    "glossary",
+    "linear-algebra"
+  ],
+  "defines": [
+    "linear-map"
+  ],
+  "text": "glossary-linear-map.md",
+  "provenance": "authored"
+}

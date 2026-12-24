@@ -1,0 +1,47 @@
+160 IT, 1. Historische Einleitung.
+
+wiederholt andeuteten, die Auflösung der Gleichungen fünften Grades
+in möglichst einfacher und zugleich vielseitiger Weise mit der
+Theorie des Ikosaeders in Verbindung zu setzen. Dass eine solche
+Verbindung möglich ist, geht bereits aus unserer bisherigen Dar-
+stellung in verschiedener Weise hervor: denn die Jacobi’sche Gleichung
+mit A= 0 ist, wie wir sahen, eine Resolvente der Ikosaedergleichung,
+und auch die Bring’sche Form können wir als solche auffassen, wenn
+wir in I, 4, $ 12 das m:n derärt bestimmt denken, dass in der
+Hauptresolvente daselbst der Term mit Y? verschwindet.
+
+Inzwischen ist es nicht unsere Absicht, das Ikosaeder in solch’
+indireeter Weise einzuführen. Vielmehr wollen wir die Theorie der
+Gleichungen fünften Grades im Zusammenhange und von vorne be-
+ginnend derartig darstellen, dass die Bedeutung des Ikosaeders als
+eine nothwendige und principielle erkannt wird. Dabei verwende
+ich, wie schon wiederholt angedeutet, in ausgiebiger Weise Con-
+structionen im Sinne der projectiven Geometrie. Kein Zweifel, dass
+man dieselben überall durch rein algebraische Ueberlegungen ersetzen
+kann. Trotzdem glaube ich, dass dieselben von wesentlichem Nutzen
+sind, und meine, dass sie in ähnlicher Form auch bei höheren Proble-
+men der Gleichungstheorie von Bedeutung sein müssen.
+
+Des Näheren gliedert sich unsere folgende Darstellung in vier
+Kapitel. .
+
+Es handelt sich zunächst darum, die Hauptbegriffe der Gleichungs-
+theorie in geometrische Form zu bringen. Dabei knüpfe ich an eine
+Darstellungsweise an, welche ich 1871 im vierten Bande der Mathe-
+matischen Annalen gegeben habe*), und entwickele im weiteren Ver-
+folg derselben insbesondere die geometrische Auffassung der Tschirn-
+haustransformation und der Resolventenbildung. Mit Rücksicht auf
+später schliesse ich hieran einen kleinen Exeurs über die Elemente
+der Liniengeometrie und die zugehörigen Eigenschaften der Flächen
+zweiten Grades.
+
+Das folgende (dritte) Kapitel ist der besonderen Theorie der
+Hauptgleichungen fünften Grades gewidmet, d. h. derjenigen Gleichungen,
+welche weder die vierte noch die dritte Potenz der Unbekannten ent-
+halten. Auf Grund des Satzes, dass die Flächen zweiten Grades zwei
+Schaaren geradliniger Erzeugender besitzen, ergibt sich für die ge-
+nannten Gleichungen ein ausserordentlich einfacher Zusammenhang
+mit dem Ikosaeder, worauf unsere früheren Entwickelungen betreffs
+der Hauptresolvente der Ikosaedergleichung (I, 4, $ 12) zu explieiten
+
+*) Ueber eine geometrische Interpretation der Resolwenten algebraischer Gleichungen.

@@ -5,8 +5,9 @@ $$
 \mathrm{tr}\,M = -1, \qquad \det M = 1, \qquad M^3 = \mathrm{Id},
 $$
 
-*for every $q$ with $1 - q^4$ invertible. The eigenvalues of $M$ are the
-primitive cube roots of unity, independently of $q$.*
+*for every $q$ with $1 - q^4$ invertible. The characteristic polynomial of $M$ is
+$\lambda^2 + \lambda + 1$, so its eigenvalues are cube roots of unity, primitive
+whenever $3 \neq 0$ in the coefficient domain, independently of $q$.*
 
 The proof is Cayley–Hamilton: trace $-1$ and determinant $1$ give the
 $\zeta_3$ quadratic $M^2 = -M - 1$, hence $M^3 = \mathrm{Id}$. The trace
@@ -33,7 +34,7 @@ tower is **topological**: a $\zeta_3$ (color/triality) rotation that does
 not flow with the :refterm[aether]{#aether} modulus, in contrast to the modulus-carrying
 hyperbolic winding pair $q^{\pm 2k}$ of the $1$-dimensional channels. The
 level-lattice and vortex readings — winding pair $(k,\ k \bmod 3)$ for the
-three-strand (Borromean/nucleon) carrier, and the alternating-word
+three-strand (Borromean) carrier, and the alternating-word
 deformation of the same rotation — are developed in the channel-
 interpolation cross-check and its witnesses
 (`toroidal-level-selection-three-strand-probe`,

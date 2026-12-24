@@ -46,3 +46,17 @@ There are two disadvantages with this construction. The first is that it deforms
 > **Erratum E5.9.** The first line of $S_2$ is printed $(\eta\zeta - \zeta\eta - \pi_<(\eta,\zeta))\zeta^{p-1} - (\zeta^p - R(\zeta))\eta$. The overlap of the leading words $\eta\zeta$ and $\zeta^p$ is $\eta\zeta^p$, so the S-polynomial is $G_{\eta,\zeta}\zeta^{p-1} - \eta F_\zeta = (\eta\zeta - \zeta\eta - \pi_<(\eta,\zeta))\zeta^{p-1} - \eta(\zeta^p - R_<(\zeta))$; the second line, $-\zeta\eta\zeta^{p-1} - \pi_<(\eta,\zeta)\zeta^{p-1} + \eta R_<(\zeta)$, is what this corrected form gives, and the remaining lines follow. $S_1$ and $S_2'$ were checked by the editor and are correct. Typographical: "we loose sight" for "lose", "$R(\zeta)$" for $R_<(\zeta)$.
 
 > **Erratum E5.10.** Gap: the two claims of 5.2.3.2 (the homogenised set stays a Gröbner–Shirshov basis; $\Delta$ descends to the homogenised quotient) are stated with "one checks" and no argument.
+
+
+**Corrected first line of $S_2$ (this edition, erratum E5.9).**
+
+```tex
+\[
+\begin{aligned}
+S_2(\zeta,\eta) &= G_{\eta,\zeta}\,\zeta^{p-1} - \eta\,F_\zeta = (\eta\zeta - \zeta\eta - \pi_<(\eta,\zeta))\zeta^{p-1} - \eta(\zeta^p - R_<(\zeta))\\
+&= -\zeta\eta\zeta^{p-1} - \pi_<(\eta,\zeta)\zeta^{p-1} + \eta R_<(\zeta),
+\end{aligned}
+\]
+```
+
+and the remaining lines are as printed. (Lean: `Leitner2005.Thesis.sPoly_S2_expand`, the identity of the first two lines in any ring.)

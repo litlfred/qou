@@ -56,7 +56,7 @@ theorem descent_index_eq {c : Composition (n + 1)} {v : Perm (Fin (n + 1))}
   have hii : c.index (v i.castSucc) < c.index (v i.succ) := by rw [h1, h2]; exact hlt
   exact absurd (lt_of_index_lt c hii) (by omega)
 
-variable (K : Type*) [Field K] (q : K)
+variable (K : Type*) [CommRing K] (q : K)
 
 /-- **The Murphy element is a `q^ℓ`-eigenvector for the whole Young subgroup**, not merely
 for its generators. -/

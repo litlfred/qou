@@ -1,0 +1,38 @@
+Kapitel II.
+Die Hanptgleichungen vom fünften Grade.
+
+$ 1. Bezeichnungen, der fundamentale Ansatz.
+
+Das neue Kapitel, welches wir nunmehr beginnen, soll in jeder
+Beziehung den Mittelpunkt unserer Entwickelungen abgeben. Wir
+handeln von den Hauptgleichungen fünften Grades und ihren einfachen
+Beziehungen zum Ikosaeder. Dabei entlehnen wir dem Früheren, ins-
+besondere der Bring’schen Transformation, den einen Grundgedanken:
+die geradlinigen Erzeugenden der Hauptfläche zu betrachten. Ich bezeichne
+dabei, wie damals, die Hauptgleichung fünften Grades folgendermassen:
+69) +5 +ößytY—0,
+wo die Factoren 5 bei @, ß aus Zweckmässigkeitsgründen zugefügt
+sind. Auch will ich von vorneherein den Werth der Discriminante
+mittheilen. Indem man die etwas lange Formel benutzt, welche man
+vielfach für die Discriminante der allgemeinen Gleichung fünften
+Grades angegeben findet*), hat man bei (1):
+
+@) II (y: — vu)? = 3125 V?,
+wo V? zur Abkürzung für folgenden Ausdruck gesetzt ist:
+(3) V?—= 1080°y — 13508? + 90a? By? — 3200. B°y -+ 256° + 7%.
+
+Wir knüpfen nun gleich an die soeben (im Schlussparagraphen
+des vorigen Kapitels) gegebenen Entwickelungen an, indem wir uns
+die zweierlei Erzeugenden der Hauptfläche durch Parameter A, u be-
+zeichnet denken. Es seien
+
+(4) Yo Yır Yar Yr Ya
+
+die Wurzeln von (1) in bestimmter Reihenfolge. Wir denken uns
+dann diejenigen 60 Erzeugenden A und 60 Erzeugepnden uw construirt,
+welche einen der 60 Punkte der Hauptfläche enthalten, deren Coordi-
+naten aus (4) durch eine gerade Vertauschung der y hervorgehen.
+Die A, u sind, wie wir wissen, linear gebrochene Functionen der y,
+
+*) Vergl. z. B. Faa di Bruno, bearbeitet von Walter, Einleitung in die
+Theorie der binären Formen (Leipzig 1881), pag. 317.

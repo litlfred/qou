@@ -52,7 +52,7 @@ So the core carries no orientation datum on any single strand: it cannot mark on
 * That either reading in C is the corpus's. Neither is forced: γγ (A, B) does not place a flavour
   sign on any strand, and `def:down-quark` makes the down quark the same unknot as the up quark with
   the opposite crossing orientation, not a different object. Which reading, if any, is an owner call.
-* No numerical value enters. Generic `[Field R]` throughout; the `Real.log` statements live
+* No numerical value enters. Generic `[CommRing R]` throughout (units via `Ring.inverse`, §7c); the `Real.log` statements live
   under `QOU/Transcendental/` (§7c, transcendental boundary).
 
 -- Ref: [leitner2026] docs/audits/2026-11-27-nucleon-down-quark-strand.md
@@ -67,23 +67,23 @@ open QOU.Mass.GammaGammaWordSelection
 
 section A
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Value of one letter under the character `σᵢ ↦ a`, `σᵢ⁻¹ ↦ a⁻¹` (same `a` for every `i`). -/
-def letterChar (a : R) (c : Crossing) : R := if c.pos then a else a⁻¹
+noncomputable def letterChar (a : R) (c : Crossing) : R := if c.pos then a else Ring.inverse a
 
 /-- The multiplicative extension to words. -/
-def wordChar (a : R) (w : Word) : R := (w.map (letterChar a)).prod
+noncomputable def wordChar (a : R) (w : Word) : R := (w.map (letterChar a)).prod
 
 theorem wordChar_append (a : R) (u v : Word) :
     wordChar a (u ++ v) = wordChar a u * wordChar a v := by
   simp [wordChar, List.map_append, List.prod_append]
 
-theorem wordChar_vertex (a : R) (ha : a ≠ 0) (i : ℕ) : wordChar a (vertex i) = 1 := by
-  simp [wordChar, vertex, letterChar, mul_inv_cancel₀ ha]
+theorem wordChar_vertex (a : R) (ha : IsUnit a) (i : ℕ) : wordChar a (vertex i) = 1 := by
+  simp [wordChar, vertex, letterChar, Ring.mul_inverse_cancel _ ha]
 
 /-- **γγ cancels the u/d scalar on every `H_n`.** -/
-theorem wordChar_gammaGamma (a : R) (ha : a ≠ 0) {w : Word} (h : GammaGammaWord w) :
+theorem wordChar_gammaGamma (a : R) (ha : IsUnit a) {w : Word} (h : GammaGammaWord w) :
     wordChar a w = 1 := by
   induction h with
   | nil => simp [wordChar]
@@ -91,7 +91,7 @@ theorem wordChar_gammaGamma (a : R) (ha : a ≠ 0) {w : Word} (h : GammaGammaWor
 
 /-- An up letter has value `a`, a down letter `a⁻¹`; they differ unless `a² = 1`. -/
 theorem up_down_letter_values (a : R) (i : ℕ) :
-    wordChar a [⟨i, true⟩] = a ∧ wordChar a [⟨i, false⟩] = a⁻¹ := by
+    wordChar a [⟨i, true⟩] = a ∧ wordChar a [⟨i, false⟩] = Ring.inverse a := by
   simp [wordChar, letterChar]
 
 /-- **A single quark letter, up or down, is not γγ-produced**, on any generator. -/
@@ -159,49 +159,82 @@ end B
 
 section C
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Convention-D Markov parameter. -/
-def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+local notation "inv" => Ring.inverse
 
-/-- Value of the conditional expectation on a negative stabilisation: `σ⁻¹ = σ − (q − q⁻¹)`. -/
-def zbarD (q : R) : R := zD q - (q - q⁻¹)
+/-- Markov stabilisation weight of a positive curl, `z_D = q³ (q² + 1)⁻¹` (`Ring.inverse`). -/
+noncomputable def zD (q : R) : R := q ^ 3 * inv (q ^ 2 + 1)
 
-theorem zbarD_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    zbarD q = 1 / (q * (q ^ 2 + 1)) := by
+/-- Weight of a negative curl, `z̄_D = z_D − (q − q⁻¹)`. -/
+noncomputable def zbarD (q : R) : R := zD q - (q - inv q)
+
+theorem zbarD_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    zbarD q = inv (q * (q ^ 2 + 1)) := by
   unfold zbarD zD
-  field_simp
-  ring
+  rw [Ring.mul_inverse_rev]
+  have e1 := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  · linear_combination (-q^3*Ring.inverse (q ^ 2 + 1) + q^2*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1) + q + Ring.inverse q*Ring.inverse (q ^ 2 + 1) - Ring.inverse q) * e1
+      + (q*Ring.inverse q*(q - Ring.inverse q)) * e2
 
-theorem curl_ratio (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : zD q = q ^ 4 * zbarD q := by
-  rw [zbarD_eq q hq hq2]; unfold zD; field_simp
+/-- **`z_D = q⁴ · z̄_D`.** -/
+theorem curl_ratio (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : zD q = q ^ 4 * zbarD q := by
+  rw [zbarD_eq q hq hq2, Ring.mul_inverse_rev]; unfold zD
+  have e1 := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  · linear_combination (-q^3*Ring.inverse (q ^ 2 + 1)) * e1
 
-/-- The bar involution `q ↦ q⁻¹` swaps the two curl factors: u ↔ d is bar here. -/
-theorem zD_bar (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : zD q⁻¹ = zbarD q := by
-  rw [zbarD_eq q hq hq2]; unfold zD
-  have : (q⁻¹) ^ 2 + 1 = (q ^ 2 + 1) / q ^ 2 := by field_simp; ring
-  rw [this]; field_simp
+/-- **The bar involution swaps the two curls:** `z_D(q⁻¹) = z̄_D(q)`. -/
+theorem zD_bar (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : zD (inv q) = zbarD q := by
+  have hu3 : IsUnit (inv q ^ 2 + 1) := by
+    have : inv q ^ 2 + 1 = (q ^ 2 + 1) * inv q ^ 2 := by
+      linear_combination (-(inv q) * q - 1) * Ring.mul_inverse_cancel _ hq
+    rw [this]; exact hq2.mul (hq.ringInverse.pow 2)
+  rw [zbarD_eq q hq hq2, Ring.mul_inverse_rev]; unfold zD
+  have e1 := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have e3 := Ring.mul_inverse_cancel _ hu3
+  · linear_combination (Ring.inverse q*(q^4*Ring.inverse q^4*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse (Ring.inverse q ^ 2 + 1) + q^3*Ring.inverse q^3*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse (Ring.inverse q ^ 2
+      + 1) - q^2*Ring.inverse q^4*Ring.inverse (Ring.inverse q ^ 2 + 1)
+      + q^2*Ring.inverse q^2*Ring.inverse (q ^ 2
+      + 1) - q*Ring.inverse q^3*Ring.inverse (Ring.inverse q ^ 2 + 1)
+      + q*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1) - Ring.inverse q^2*Ring.inverse (Ring.inverse q ^ 2 + 1) + Ring.inverse (q ^ 2
+      + 1))) * e1 + (-q^3*Ring.inverse q^4*(Ring.inverse q^2*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse (Ring.inverse q ^ 2 + 1)
+      + Ring.inverse q^2*Ring.inverse (Ring.inverse q ^ 2 + 1) + Ring.inverse (q ^ 2
+      + 1)*Ring.inverse (Ring.inverse q ^ 2 + 1) - Ring.inverse (q ^ 2 + 1))) * e2
+      + (q^3*Ring.inverse q^4*Ring.inverse (q ^ 2 + 1)^2*(q^2 + 1)) * e3
 
-/-- A γγ vertex as two stabilisations: one curl of each sign. -/
-theorem vertex_curls (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    zD q * zbarD q = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
-  rw [zbarD_eq q hq hq2]; unfold zD; field_simp
+/-- **The bar involution swaps the two curls, other direction:** `z̄_D(q⁻¹) = z_D(q)`. -/
+theorem zbarD_bar (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : zbarD (inv q) = zD q := by
+  have hii : inv (inv q) = q := by
+    obtain ⟨v, rfl⟩ := hq
+    rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  have h := zD_bar q hq hq2
+  unfold zbarD at h ⊢
+  rw [hii, h]; ring
 
-/-- …and that product is bar-even (flavour-blind). -/
-theorem vertex_curls_bar_even (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    zD q⁻¹ * zbarD q⁻¹ = zD q * zbarD q := by
-  have hqi : q⁻¹ ≠ 0 := inv_ne_zero hq
-  have hqi2 : (q⁻¹) ^ 2 + 1 ≠ 0 := by
-    have : (q⁻¹) ^ 2 + 1 = (q ^ 2 + 1) / q ^ 2 := by field_simp; ring
-    rw [this]; exact div_ne_zero hq2 (pow_ne_zero 2 hq)
-  rw [vertex_curls q⁻¹ hqi hqi2, vertex_curls q hq hq2]
-  have hq2' : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 hq2
-  rw [div_eq_div_iff (pow_ne_zero 2 hqi2) hq2']
-  field_simp
-  ring
+/-- **A γγ vertex read as two curls:** `z_D · z̄_D = q² (q² + 1)⁻²`. -/
+theorem vertex_curls (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    zD q * zbarD q = q ^ 2 * inv (q ^ 2 + 1) ^ 2 := by
+  rw [zbarD_eq q hq hq2, Ring.mul_inverse_rev]; unfold zD
+  have e1 := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  · linear_combination (q^2*Ring.inverse (q ^ 2 + 1)^2) * e1
+
+/-- **The vertex curl product is bar-even (flavour-blind).** -/
+theorem vertex_curls_bar_even (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    zD (inv q) * zbarD (inv q) = zD q * zbarD q := by
+  rw [zD_bar q hq hq2, zbarD_bar q hq hq2, mul_comm]
 
 /-- Through-strand reading: u ↦ `q`, d ↦ `q⁻¹`, ratio `q²`. -/
-theorem through_ratio (q : R) (hq : q ≠ 0) : q = q ^ 2 * q⁻¹ := by field_simp
+theorem through_ratio (q : R) (hq : IsUnit q) : q = q ^ 2 * inv q := by
+  linear_combination (-q) * Ring.mul_inverse_cancel _ hq
 
 end C
 

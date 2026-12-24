@@ -62,7 +62,7 @@ $$
 assuming $q = e^{i\pi/\kappa}$ acts as a root of unity. The differential $\Phi_+ - \Phi_- = 2\pi/\kappa - \pi$ yields the **statistical angle** — the exact phase distinguishing bosonic from fermionic exchange.
 
 **Connection to helicity.**
-The total Berry phase accumulated by a vortex tangle $L$ executing a closed loop in moduli space equals the [categorical helicity](#prop:helicity-conservation) $\mathcal{H}_q$ of the tangle:
+The total Berry phase accumulated by a vortex tangle $L$ executing a closed loop in moduli space equals the [categorical helicity](#conj:helicity-conservation) $\mathcal{H}_q$ of the tangle:
 
 $$
   \Phi_{\mathrm{Berry}}[L]

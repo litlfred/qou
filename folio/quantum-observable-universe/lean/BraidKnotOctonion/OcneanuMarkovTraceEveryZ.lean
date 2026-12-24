@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.SeminormalCharBranching
 import BraidKnotOctonion.WenzlMarkovTraceInstance
 import HeckeTemperleyLieb.HeckeColimitFamilyTrace
 
@@ -60,8 +61,80 @@ LaTeX label: `thm:ocneanu-trace-every-z`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset QOU.QBeta.WenzlWeight QOU.Mathlib
+open YoungDiagram Finset QOU.QBeta.WenzlWeight QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 open Polynomial (C X eval eval_mul eval_C)
+
+section RingForm
+
+open QOU.QInteger
+
+variable {R : Type*} [CommRing R]
+
+/-- The level-`r` Markov parameter over a commutative ring: `z_r = Q^r · (q · [r]_Q)⁻¹`,
+`Q = q²`, with the ring inverse. Over a field it is `wenzlZ` (`wenzlZ_eq_wenzlZR`). -/
+noncomputable def wenzlZR (q : R) (r : ℕ) : R := (q ^ 2) ^ r * Ring.inverse (q * levelBracket r (q ^ 2))
+
+/-- Per-cell `schurPrincipal` numerator at level `r`, for a unit `q`:
+`Q^i · (1 − Q^{r + c(i,j)}) = Q^i − Q^{r+j}` with `Q = q²`. -/
+theorem schurPrincipalNumFactor_level_ring (q : R) (hq : IsUnit q) (r i j : ℕ) :
+    (q ^ 2) ^ i * (1 - ringZpow (q ^ 2) ((r : ℤ) + content (i, j)))
+      = (q ^ 2) ^ i - (q ^ 2) ^ (r + j) := by
+  have hQ : IsUnit (q ^ 2) := hq.pow 2
+  have hc : (r : ℤ) + content (i, j) = ((r + j : ℕ) : ℤ) - i := by unfold content; push_cast; ring
+  rw [hc]
+  rcases le_or_gt i (r + j) with hij | hij
+  · obtain ⟨d, hd⟩ : ∃ d, r + j = i + d := ⟨r + j - i, by omega⟩
+    have : ((r + j : ℕ) : ℤ) - i = (d : ℕ) := by omega
+    rw [this, ringZpow_natCast, mul_sub, mul_one, ← pow_add, ← hd]
+  · obtain ⟨d, rfl⟩ : ∃ d, i = r + j + d + 1 := ⟨i - (r + j) - 1, by omega⟩
+    have hneg : ¬ (0 : ℤ) ≤ ((r + j : ℕ) : ℤ) - ((r + j + d + 1 : ℕ) : ℤ) := by push_cast; omega
+    have htn : (-(((r + j : ℕ) : ℤ) - ((r + j + d + 1 : ℕ) : ℤ))).toNat = d + 1 := by
+      push_cast; omega
+    have hinv : q ^ 2 * Ring.inverse (q ^ 2) = 1 := Ring.mul_inverse_cancel _ hQ
+    unfold ringZpow
+    rw [if_neg hneg, htn]
+    have e : (q ^ 2) ^ (r + j + d + 1) * Ring.inverse (q ^ 2) ^ (d + 1)
+        = (q ^ 2) ^ (r + j) * (q ^ 2 * Ring.inverse (q ^ 2)) ^ (d + 1) := by ring
+    rw [mul_sub, mul_one, e, hinv, one_pow, mul_one]
+
+/-- Per-cell Ocneanu numerator at `z = z_r`, ring form: `(Q^{r+j} − Q^i) · [r]_Q⁻¹`, for a
+unit `q` and a unit level bracket. -/
+theorem ocneanuNumFactor_wenzlZR (q : R) (hq : IsUnit q) {r : ℕ}
+    (hB : IsUnit (levelBracket r (q ^ 2))) (i j : ℕ) :
+    q ^ (2 * i) * (q ^ 2 - 1 - q * wenzlZR q r) + q ^ (2 * j + 1) * wenzlZR q r
+      = ((q ^ 2) ^ (r + j) - (q ^ 2) ^ i) * Ring.inverse (levelBracket r (q ^ 2)) := by
+  have hq1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hb : levelBracket r (q ^ 2) * Ring.inverse (levelBracket r (q ^ 2)) = 1 :=
+    Ring.mul_inverse_cancel _ hB
+  have hlev := one_sub_pow_eq_mul_levelBracket r (q ^ 2)
+  unfold wenzlZR
+  rw [Ring.mul_inverse_rev]
+  linear_combination (norm := ring1)
+    ((q ^ 2) ^ r * Ring.inverse (levelBracket r (q ^ 2)) * (q ^ (2 * j) - q ^ (2 * i))) * hq1
+      + (q ^ (2 * i) * Ring.inverse (levelBracket r (q ^ 2))) * hlev
+      - (q ^ (2 * i) * (q ^ 2 - 1)) * hb
+
+/-- **The bridge off convention D, over a commutative ring.** At `z = z_r` the Ocneanu weight
+is the level-`r` Wenzl weight, for every Young diagram, given a unit `q` and a unit level
+bracket `[r]_{q²}`. The field form is `ocneanuWeight_wenzlZ`. -/
+theorem ocneanuWeight_wenzlZR (q : R) (hq : IsUnit q) {r : ℕ}
+    (hB : IsUnit (levelBracket r (q ^ 2))) (mu : YoungDiagram) :
+    ocneanuWeight q (wenzlZR q r) mu = wenzlWeightR r (q ^ 2) mu := by
+  rw [ocneanuWeight, wenzlWeightR, schurPrincipal, nPart, ← Finset.prod_pow_eq_pow_sum,
+    QOU.QInteger.inverse_pow, ← Finset.prod_const, QOU.QInteger.inverse_prod, ← Finset.prod_mul_distrib,
+    ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl ?_
+  rintro ⟨i, j⟩ hx
+  have hhk : hookLength mu (i, j) = hook mu (i, j) := hookLength_eq_hook hx
+  rw [ocneanuNumFactor_wenzlZR q hq hB i j, hhk]
+  have hsch := schurPrincipalNumFactor_level_ring q hq r i j
+  have hneg : (1 : R) - (q ^ 2) ^ hook mu (i, j) = -(q ^ (2 * hook mu (i, j)) - 1) := by
+    rw [← pow_mul]; ring
+  rw [hneg, QOU.QInteger.inverse_neg]
+  linear_combination (norm := ring1)
+    (Ring.inverse (q ^ (2 * hook mu (i, j)) - 1) * Ring.inverse (levelBracket r (q ^ 2))) * hsch
+
+end RingForm
 
 variable {K : Type*} [Field K]
 
@@ -73,12 +146,16 @@ noncomputable def wPoly (q : K) (mu : YoungDiagram) : Polynomial K :=
 
 @[simp] theorem wPoly_eval (q z : K) (mu : YoungDiagram) :
     (wPoly q mu).eval z = ocneanuWeight q z mu := by
-  rw [wPoly, eval_mul, eval_C, ocneanuNumPoly_eval, ocneanuWeight, div_eq_mul_inv, mul_comm]
+  rw [wPoly, eval_mul, eval_C, ocneanuNumPoly_eval, ocneanuWeight_eq_div, div_eq_mul_inv, mul_comm]
 
 /-! ## The Wenzl lattice -/
 
 /-- The level-`r` Markov parameter `z_r = Q^r / (q · [r]_Q)`, `Q = q²`. -/
 noncomputable def wenzlZ (q : K) (r : ℕ) : K := (q ^ 2) ^ r / (q * levelBracket r (q ^ 2))
+
+/-- Over a field the ring form of the level-`r` Markov parameter is `wenzlZ`, for every `q`. -/
+theorem wenzlZ_eq_wenzlZR (q : K) (r : ℕ) : wenzlZ q r = wenzlZR q r := by
+  rw [wenzlZ, wenzlZR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- One cell of the bridge: at `z = z_r` the Ocneanu cell factor over its hook factor is the
 hook-content cell factor of `s_μ(1, Q, …, Q^{r−1})`, divided by `[r]_Q`. -/
@@ -108,7 +185,7 @@ weight, for every Young diagram. The case `r = 2` is `wenzlWeight_two_eq_ocneanu
 theorem ocneanuWeight_wenzlZ (q : K) (hq : q ≠ 0) {r : ℕ} (hB : levelBracket r (q ^ 2) ≠ 0)
     (mu : YoungDiagram) :
     ocneanuWeight q (wenzlZ q r) mu = wenzlWeight r (q ^ 2) mu := by
-  rw [ocneanuWeight, ← Finset.prod_div_distrib, wenzlWeight, schurPrincipal, nPart,
+  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib, wenzlWeight, schurPrincipal_def, nPart,
     ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, ← Finset.prod_const,
     ← Finset.prod_div_distrib]
   refine Finset.prod_congr rfl ?_
@@ -165,14 +242,33 @@ theorem sum_addable_ocneanuWeight {q : K} (hq0 : q ≠ 0)
     Polynomial.eval_zero] at h
   exact sub_eq_zero.mp h
 
+/-- **The corner identity for the Ocneanu weights, at every `z`**: for a removable corner `c` of
+`ν`, `Σ_{s addable} w_{ν+s} · a(axialDistance c s) = z · w_ν`. This is the Markov condition, block
+by block. -/
+theorem ocneanuWeight_markov_corner {q : K} (hq0 : q ≠ 0)
+    (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) (ν : YoungDiagram) {c : ℕ × ℕ}
+    (hc : IsCornerCell ν c) :
+    (∑ s : {s : ℕ × ℕ // IsAddableCell ν s}, ocneanuWeight q z (addCell ν s.1 s.2)
+        * Seminormal.seminormalParam q (axialDistance c s.1))
+      = z * ocneanuWeight q z ν := by
+  set P : Polynomial K := (∑ s : {s : ℕ × ℕ // IsAddableCell ν s}, wPoly q (addCell ν s.1 s.2)
+      * C (Seminormal.seminormalParam q (axialDistance c s.1))) - X * wPoly q ν with hPdef
+  have hP : P = 0 := eq_zero_of_eval_wenzlZ hq0 hgen P fun r hr => by
+    have hB := levelBracket_ne_zero_of_gen hgen hr
+    simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
+      Polynomial.eval_X, wPoly_eval, ocneanuWeight_wenzlZ q hq0 hB]
+    rw [wenzlWeight_markov_corner q hq0 hgen hr ν hc, wenzlZ, sub_self]
+  have h := congrArg (Polynomial.eval z) hP
+  simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
+    Polynomial.eval_X, wPoly_eval, Polynomial.eval_zero] at h
+  exact sub_eq_zero.mp h
+
 namespace SeminormalRep
 
-open QOU.Mathlib QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
+open QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
 
-/-- **The representation-level Markov condition at every `z`.** For each `y` both sides are
-linear in the weight with `z`-free coefficients (the block traces), so their difference is one
-polynomial in `z`; `markov_wenzlWeight` makes it vanish on the lattice. -/
-theorem markov_ocneanuWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+/-- The matrix-entry form of the corner identity, the step the End statement reads off. -/
+private theorem markov_ocneanuWeight_entries (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) {m : ℕ} (y : Hecke K q q⁻¹ m) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
         ocneanuWeight q z L.1
@@ -195,6 +291,23 @@ theorem markov_ocneanuWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.Not
     Polynomial.eval_X, wPoly_eval, Polynomial.eval_zero] at h
   exact sub_eq_zero.mp h
 
+/-- **The representation-level Markov condition at every `z`.** For each `y` both sides are
+linear in the weight with `z`-free coefficients (the block traces), so their difference is one
+polynomial in `z`; `markov_wenzlWeight` makes it vanish on the lattice. -/
+theorem markov_ocneanuWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) {m : ℕ} (y : Hecke K q q⁻¹ m) :
+    ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
+        ocneanuWeight q z L.1
+          * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau L.1 → K)
+              (seminormalRepEnd q hq0 hq2 (m + 1) L.2
+                (heckeIncl K q q⁻¹ m y * Hecke.σ K q q⁻¹ (m + 1) (Fin.last m)))
+      = z * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
+          ocneanuWeight q z ν.1 * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau ν.1 → K)
+            (seminormalRepEnd q hq0 hq2 m ν.2 y) := by
+  simp only [trace_seminormalRepEnd_heckeIncl_mul_last]
+  simp only [trace_seminormalRepEnd]
+  exact markov_ocneanuWeight_entries q hq0 hq2 hgen z y
+
 /-- **The Ocneanu Markov trace on the Hecke tower, at every `z`.** -/
 noncomputable def ocneanuMarkovTraceEveryZ (q : K) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q)
@@ -203,7 +316,7 @@ noncomputable def ocneanuMarkovTraceEveryZ (q : K) (hq0 : q ≠ 0)
   markovTraceOfWeight q hq0 hq2 (ocneanuWeight q z) z
     (sum_dim_ocneanuWeight_eq_one hq0 hgen z)
     (sum_addable_ocneanuWeight hq0 hgen z)
-    (fun _ y => markov_ocneanuWeight q hq0 hq2 hgen z y)
+    (fun _ y => markov_ocneanuWeight_entries q hq0 hq2 hgen z y)
 
 theorem ocneanuMarkovTraceEveryZ_tr (q : K) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q)

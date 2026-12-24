@@ -33,6 +33,11 @@ scripts/site-step.sh:
                          /simulators/; any other repository file (a witness .json,
                          a .lean, a .py) links to it on GitHub at this commit.
                          What none of these covers is left for the link check.
+  --simulators SITE      every tracked file under simulators/ copied to
+                         SITE/simulators/ with its directories (so a page's
+                         ./pkg/ WebAssembly and ./three.min.js resolve), and
+                         SITE/simulators/index.html listing each page by its
+                         <title>. The landing links it as "Interactive simulators".
   --lean-roots LAKEFILE  the module roots of one Lake package, comma-separated, for
                          lean-kg-publish --modules (one Lean sub-KG per package).
   --keep-old-root PAGES  a root index.html on the publish checkout that the
@@ -78,6 +83,7 @@ def landing_source(src: Path) -> int:
     items = [
         '<li><a href="en/simulations/double-slit/">Double-slit simulation, with the measured comparison</a></li>',
         '<li><a href="en/simulations/photon-double-slit/">Photon double-slit simulator</a></li>',
+        '<li><a href="simulators/">Interactive simulators</a></li>',
         '<li><a href="contributing/">Contributing</a></li>',
         '<li><a href="LICENSE.txt">License (CC BY 4.0)</a></li>',
     ]
@@ -309,6 +315,65 @@ def contributing(md: Path, out: Path) -> int:
     return 0
 
 
+def simulators(site: Path) -> int:
+    """Copy simulators/ to SITE/simulators/ and write its index page."""
+    r = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z", "simulators"],
+                       capture_output=True, check=True)
+    files = [f for f in r.stdout.decode().split("\0") if f and not f.lower().endswith(".md")]
+    out = site / "simulators"
+    for f in files:
+        dst = out / Path(f).relative_to("simulators")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / f, dst)
+    rows = []
+    for f in sorted(files):
+        rel = Path(f).relative_to("simulators")
+        # Top-level pages only: a page in its own directory (bach2013-double-slit-sim/)
+        # needs files another step builds, and the landing links that page's own route.
+        if rel.suffix != ".html" or len(rel.parts) > 1:
+            continue
+        text = (ROOT / f).read_text(encoding="utf-8", errors="replace")
+        # Data a page fetches from the repository root (../computations/<witness>.json)
+        # is copied to the same place on the site, so the relative fetch resolves.
+        for dep in sorted(set(re.findall(r"\.\./(computations/[A-Za-z0-9_./-]+\.json)", text))):
+            if (ROOT / dep).is_file() and ".." not in dep:
+                (site / dep).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / dep, site / dep)
+        m = re.search(r"<title>(.*?)</title>", text, re.S)
+        title = html.unescape(m.group(1).strip()) if m else rel.stem.replace("_", " ")
+        href = rel.name
+        rows.append(f'<li><a href="{esc(href)}">{esc(title)}</a> <span class="muted"><code>{esc(f)}</code></span></li>')
+    repo = declaration().get("repository", "")
+    src = f' Source: <a href="https://github.com/{esc(repo)}/tree/main/simulators">simulators/</a>.' if repo else ""
+    (out / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive simulators | qou</title>
+<style>
+:root {{ color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; }}
+@media (prefers-color-scheme: dark) {{ :root {{ --fg: #f5f5f7; --bg: #1c1c1e; --muted: #a1a1a6; }} }}
+body {{ margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }}
+main {{ box-sizing: border-box; max-width: 48rem; padding: 1.5rem 1rem 3rem; margin: 0 auto; }}
+li {{ margin: 0.4rem 0; overflow-wrap: anywhere; }}
+.muted {{ color: var(--muted); font-size: 0.85em; }}
+</style>
+</head>
+<body><main>
+<p><a href="../">Home</a></p>
+<h1>Interactive simulators</h1>
+<p>Each page runs in your browser. What a page draws is explained on the page itself.{src}</p>
+<ul>
+{chr(10).join(rows)}
+</ul>
+</main></body>
+</html>
+""", encoding="utf-8")
+    print(f"site-extras: {len(files)} simulator file(s) copied, {len(rows)} page(s) listed at simulators/")
+    return 0
+
+
 def keep_old_root(pages: Path) -> int:
     old = pages / "index.html"
     if not old.is_file():
@@ -338,6 +403,7 @@ def main() -> int:
     ap.add_argument("--keep-old-root", type=Path)
     ap.add_argument("--relink", type=Path)
     ap.add_argument("--lean-roots", type=Path)
+    ap.add_argument("--simulators", type=Path)
     a = ap.parse_args()
     if a.landing_source:
         return landing_source(a.landing_source)
@@ -351,6 +417,8 @@ def main() -> int:
         return keep_old_root(a.keep_old_root)
     if a.relink:
         return relink(a.relink)
+    if a.simulators:
+        return simulators(a.simulators)
     if a.lean_roots:
         return lean_roots(a.lean_roots)
     ap.print_help()

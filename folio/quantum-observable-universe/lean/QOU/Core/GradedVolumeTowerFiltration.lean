@@ -60,7 +60,7 @@ section TowerSeries
 variable {R : Type*} [CommRing R]
 
 /-- Formal `PowerSeries R` encoding of a graded tower level sequence `Φ : ℕ → R`. -/
-noncomputable def towerPowerSeries (Φ : ℕ → R) : PowerSeries R :=
+def towerPowerSeries (Φ : ℕ → R) : PowerSeries R :=
   PowerSeries.mk Φ
 
 @[simp]

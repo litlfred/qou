@@ -1,9 +1,9 @@
 //! Ruled 4-term photon $\gamma^{(s)}(\phi)$ and $k$-photon collision products ($k = 1\ldots 4$).
 //!
 //! Implements the ruled photon (`owner-rulings.md`, 2026-11-18/20):
-//! $$\gamma^{(s)}(\phi_0, \phi_1, \phi_{01}) \;=\; \mathbf{1} + \phi_0\,\sigma_s + \phi_1\,\sigma_{s+1} + \phi_{01}\,\sigma_s\sigma_{s+1}^{-1}$$
-//! at any strand offset $s \ge 0$, where $\sigma_k^{-1} = \sigma_k - h\,\mathbf{1}$ in the balanced
-//! Iwahori–Hecke algebra $H_n(q)$ ($\sigma_k^2 = h\,\sigma_k + \mathbf{1}$, $h = q - q^{-1}$).
+//! $$\gamma^{(s)}(\phi_0, \phi_1, \phi_{01}) \\;=\\; \mathbf{1} + \phi_0\\,\sigma_s + \phi_1\\,\sigma_{s+1} + \phi_{01}\\,\sigma_s\sigma_{s+1}^{-1}$$
+//! at any strand offset $s \ge 0$, where $\sigma_k^{-1} = \sigma_k - h\\,\mathbf{1}$ in the balanced
+//! Iwahori–Hecke algebra $H_n(q)$ ($\sigma_k^2 = h\\,\sigma_k + \mathbf{1}$, $h = q - q^{-1}$).
 
 use gs_basis::peel::markov_tower::LinearFactor;
 use gs_basis::{BokutShiaoHecke, FreeAlg, LaurentPoly, NormalFormBasis, RingScalar};
@@ -162,7 +162,7 @@ impl BraidWord {
     }
 
     /// Expand in the free associative algebra $R\langle \sigma_0, \sigma_1, \dots \rangle$ via
-    /// $\sigma_i^{-1} = \sigma_i - h\,\mathbf{1}$.
+    /// $\sigma_i^{-1} = \sigma_i - h\\,\mathbf{1}$.
     pub fn to_free_alg<R: RingScalar>(&self, h: &R) -> FreeAlg<usize, R> {
         let mut acc = FreeAlg::one();
         for c in &self.crossings {
@@ -227,7 +227,7 @@ impl<R: RingScalar> Photon4Term<R> {
         ]
     }
 
-    /// Expand $\gamma^{(s)}(\phi)$ into `FreeAlg<usize, R>` via $\sigma_{s+1}^{-1} = \sigma_{s+1} - h\,\mathbf{1}$:
+    /// Expand $\gamma^{(s)}(\phi)$ into `FreeAlg<usize, R>` via $\sigma_{s+1}^{-1} = \sigma_{s+1} - h\\,\mathbf{1}$:
     /// $\mathbf{1} + (\phi_0 - h\phi_{01})\sigma_s + \phi_1\sigma_{s+1} + \phi_{01}\sigma_s\sigma_{s+1}$.
     pub fn to_free_alg(&self, h: &R) -> FreeAlg<usize, R> {
         let s = self.strand_offset;

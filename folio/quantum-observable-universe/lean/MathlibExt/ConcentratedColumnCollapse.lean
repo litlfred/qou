@@ -1,7 +1,7 @@
 import MathlibExt.SpectralCollapseCriteria
 
 /-!
-# QOU.Mathlib.ConcentratedColumnCollapse — the collapse the mass formula actually uses
+# ConcentratedColumnCollapse — the collapse the mass formula actually uses
 
 Bean `qou-fngs`.  `QOU/Mathlib/SpectralCollapseCriteria.lean` proves that bounded
 support forces collapse, and `legacyOfPaged` turns a collapsing `PagedSS` into the
@@ -14,9 +14,9 @@ witness is `PUnit`.
 This module supplies the missing side: the page family the corpus's own mass-formula
 proof describes, and the discharge that follows from it.
 
-## What `conj:phi-q-categorical-truncation` asks for
+## The concentration hypothesis
 
-Step 1 of that proof (`mass-theory/phi-q-categorical-truncation-proof.md`) reads
+The truncation argument for the brane tower assumed
 
 ```
 E_∞^{p,*} = Z(A) = ⊕_{λ ⊢ n} R · e_λ   for p = 0,
@@ -62,11 +62,11 @@ takes the real page family rather than `PUnit`.
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory
 -/
 
-namespace QOU.Mathlib.ConcentratedColumnCollapse
+namespace ConcentratedColumnCollapse
 
-open QOU.Mathlib.SpectralSequence
-open QOU.Mathlib.PagedSpectralSequence
-open QOU.Mathlib.SpectralCollapseCriteria
+open SpectralSequence
+open PagedSpectralSequence
+open SpectralCollapseCriteria
 
 universe u
 
@@ -119,8 +119,7 @@ For *every* differential this page family admits — the statement quantifies ov
 unconstrained; collapse asks only about `r ≥ 2`, and there the shift `p ↦ p + r`
 already leaves the window.
 
-This is Step 1 of `conj:phi-q-categorical-truncation` turned from an assertion into
-a consequence of the concentration that step states. -/
+This turns the collapse from an assertion into a consequence of the concentration. -/
 theorem concentrated_collapses (S : PagedSS R (ConcentratedPage R M)) :
     Collapses S 2 := by
   refine collapses_two_of_bounded_support S 0 (by norm_num) ?_
@@ -173,4 +172,4 @@ theorem nonempty_pagedSS_concentrated :
   simp only [incoming, LinearMap.comp_zero, LinearMap.range_zero,
     Submodule.comap_bot, Submodule.ker_subtype]
 
-end QOU.Mathlib.ConcentratedColumnCollapse
+end ConcentratedColumnCollapse

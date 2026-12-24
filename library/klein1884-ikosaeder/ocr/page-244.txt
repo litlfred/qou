@@ -1,0 +1,53 @@
+II, 4. Das Problem der A. 235
+
+barkeit der Formel (39) hervortreten zu lassen. Der Weg, den wir jetzt
+einschlagen wollen, um das Problem der A zu lösen, d. h. auf eine Iko-
+saedergleichung zu reduciren, ist ein sehr viel einfacherer. Wir hatten:
+
+(49) 2A=— (Ad +b4), A=hh, hA=—h, A;
+
+wir wollen die Auflösung jetzt so versuchen, dass wir uns die Ikosacder-
+
+gleichung gebildet denken, von der das hier auftretende a resp. das h abhängt.
+2 2
+
+Geometrisch heisst dies, dass wir den Punkt A durch einen der beiden
+Punkte auf A = 0 zu bestimmen suchen, in welchem eine von A an den
+Kegelschnitt A laufende Tangente berührt, während die allgemeine so-
+eben skizzirte Methode, — wenn anders wir die vorkommenden Func-
+tionen als homogene Functionen der A,, A,, A, voraussetzen —, dem
+Punkte A irgend einen auf A=0 gelegenen covarianten Punkt zu-
+ordnet, sodann auch dessen Coordinaten B,, B,, B,; nicht nur ihrem
+Verhältnisse nach, sondern absolut bestimmt denkt.
+
+Die Analogie unserer Fragestellung mit derjenigen, die wir nach
+Hrn. Gordan im vorigen Kapitel behandelt haben, liegt auf der Hand. Es
+handelt sich, wie wir wissen, beidemal um ein Formenproblem, dessen
+Variabele bilineare Formen solcher zweier Reihen binärer Variabler sind,
+die simultan den Ikosaedersubstitutionen unterworfen werden: beidemal
+suchen wir die Lösung, indem wir auf die Ikosaedergleichung zurück-
+gehen, von der die Variabelen der einen Reihe ihrem Verhältnisse
+nach abhängen. Wir werden dementsprechend genau dem Gedanken-
+gange folgen können, der in $ 6—11 des vorigen Kapitels entwickelt
+wurde: die einzelnen Schritte werden so einfach, dass es überflüssig
+scheint, die jedesmaligen Resultate ausführlich zu begründen.
+
+Wir beginnen damit, solche homogene ganze Functionen der
+A,, A, und A‘, Ay aufzuzählen, welche bei den simultanen (jetzt cogre-
+dienten) Ikosaedersubstitutionen dieser Grössen ungeändert bleiben
+(invariante Formen). Die einfachsten beiden in den A’ linearen Formen
+haben wir in Formel (35) zusammengestellt; es waren die folgenden beiden:
+
+(60) Ay — hh = v4,
+
+[d ‚ ° ‚
+
+Hohe,
+(wo gleich der ausgerechnete Werth der ersten Form angegeben
+und der Buchstabe P für später der Abkürzung halber eingeführt ist).
+Es gehören ferner hierher, wie wir schon in $ 2 bemerkten, alle
+sonstigen Formen, welche aus f(A,, A,), H(A,, A), T(A,, As) durch
+Polarisation nach A,', Ay entstehen*). Unsere A, B, C, D, die
+
+*) Ich urgire nicht weiter, dass mit den solchergestalt aufgezählten Formen
+bereits das volle System der hier in Betracht kommenden Invarianten erschöpft ist.

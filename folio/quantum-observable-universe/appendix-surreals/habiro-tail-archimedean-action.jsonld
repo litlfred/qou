@@ -21,6 +21,7 @@
     "references/zagier-dilogarithm",
     "references/crew2023",
     "references/garoufalidis-wheeler-modular",
+    "references/andersen-hansen2006",
     "references/lovejoy-osburn"
   ],
   "tags": [
@@ -32,7 +33,8 @@
     "archimedean",
     "hbar-N-wall"
   ],
-  "leanRef": "qou:QOU.QBeta.HabiroTailAction.habiroAction_eq_pi_sq_div_five",
+  "leanRef": "qou:QOU.QBeta.HabiroTailAction.habiro_tail_archimedean_action",
   "text": "habiro-tail-archimedean-action.md",
+  "leanSource": "habiro-tail-archimedean-action.lean",
   "provenance": "authored"
 }

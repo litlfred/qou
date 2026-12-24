@@ -82,7 +82,10 @@ def hook_lengths(lam: tuple[int, ...]) -> list[int]:
     hooks = []
     for i, row in enumerate(lam):
         for j in range(row):
-            hooks.append(row - j + conj[j] - i - 1 + 1)
+            # hook(i, j) = arm + leg + 1, arm = row - j - 1, leg = conj[j] - i - 1.
+            # (The earlier form added the +1 twice, so every hook was one too
+            # long and f^λ = n!/Π hooks floored to 0; bean qou-p88a.)
+            hooks.append((row - j - 1) + (conj[j] - i - 1) + 1)
     return hooks
 
 
@@ -208,44 +211,38 @@ def verify_I2_metallic_integer(I1_results: list[dict]) -> list[dict]:
 
 
 def verify_I3_algebraic_integer() -> list[dict]:
-    """χ^λ(σ) at q = δ_n is in ℤ[δ_n]: can be written as a + b·δ_n."""
+    """χ^λ(σ) at q = δ_n is in ℤ[δ_n]: χ = a + b·δ_n with a, b ∈ ℤ.
+
+    δ_n² = n·δ_n + 1 gives δ_n⁻¹ = δ_n − n, so
+    χ^λ(σ) = A·δ_n − B·δ_n⁻¹ = (A − B)·δ_n + n·B. The check confirms this
+    decomposition symbolically (exact, no rounding) with a = n·B and
+    b = A − B, both integers by construction.
+
+    The earlier test split χ into a rational part and a √(n²+4) part and
+    asked both to be integers. Those coefficients are half-integers in
+    general (δ_n = n/2 + √(n²+4)/2), and sympy rewrites √8 as 2√2, so the
+    test failed on 18 of 24 values that are in ℤ[δ_n] (bean qou-p88a).
+    """
     out: list[dict] = []
     for n in (1, 2, 3):
         delta_n_val = sp.Rational(n, 2) + sp.sqrt(n * n + 4) / 2
         for lam in AB_TABLE:
             q = sp.Symbol("q", positive=True)
-            chi_val = sp.simplify(chi_sigma(lam, q).subs(q, delta_n_val))
-            # Expand into a + b · delta
-            chi_expanded = sp.expand(chi_val)
-            # Check whether the rationalised form has only integer
-            # coefficients of 1 and δ_n.
-            chi_simplified = sp.radsimp(chi_val)
-            # The coefficient of √(n²+4): if 0, value is in ℚ;
-            # if non-zero rational, value is in ℤ[δ_n].
-            poly = sp.Poly(chi_simplified, sp.sqrt(n * n + 4))
-            try:
-                rational_part = poly.all_coeffs()[-1]  # constant in √
-                irrational_part = (
-                    poly.all_coeffs()[-2] if len(poly.all_coeffs()) >= 2 else sp.Integer(0)
-                )
-            except Exception:
-                rational_part = chi_simplified
-                irrational_part = sp.Integer(0)
-            in_Z_delta = (
-                sp.Integer(2) * rational_part in sp.Integers
-                or rational_part.is_integer is True
-            ) and (irrational_part.is_integer is True or irrational_part == 0)
-
+            chi_val = sp.radsimp(chi_sigma(lam, q).subs(q, delta_n_val))
             A, B = AB_TABLE[lam]
+            a, b = n * B, A - B
+            diff = sp.simplify(sp.radsimp(chi_val - (a + b * delta_n_val)))
+            in_Z_delta = bool(diff == 0)
             out.append({
                 "n_metallic": n,
                 "lambda": list(lam),
                 "A_lambda": A,
                 "B_lambda": B,
-                "chi_at_delta_n": str(chi_simplified),
-                "rational_part": str(rational_part),
-                "sqrt_part_coefficient": str(irrational_part),
-                "in_Z_delta_n": bool(in_Z_delta),
+                "chi_at_delta_n": str(sp.simplify(chi_val)),
+                "a": a,
+                "b": b,
+                "difference_from_a_plus_b_delta": str(diff),
+                "in_Z_delta_n": in_Z_delta,
             })
     return out
 
@@ -410,6 +407,26 @@ def main() -> None:
             "is in place (via the AB_TABLE encoding).",
         ],
     }
+    # The verdicts above are data keys, which `allPassed` does not read.
+    # Register them as assertions so a failure turns the witness red
+    # (bean qou-p88a). Expected counts are the full population of each check.
+    witness["assertions"] = [
+        {"name": "I1_galois_pair_character_sum_verified_count",
+         "computed": sum(r["verified"] for r in I1), "expected": len(I1),
+         "passed": all(r["verified"] for r in I1)},
+        {"name": "I2_metallic_integer_verified_count",
+         "computed": sum(r["verified"] for r in I2), "expected": len(I2),
+         "passed": all(r["verified"] for r in I2)},
+        {"name": "I3_algebraic_integer_landing_verified_count",
+         "computed": sum(r["in_Z_delta_n"] for r in I3), "expected": len(I3),
+         "passed": all(r["in_Z_delta_n"] for r in I3)},
+        {"name": "I5_silver_cost_coincidence",
+         "computed": int(I5["expected_in_solutions"]), "expected": 1,
+         "passed": bool(I5["expected_in_solutions"])},
+        {"name": "I6_pisot_verified_count",
+         "computed": sum(r["pisot"] for r in I6), "expected": len(I6),
+         "passed": all(r["pisot"] for r in I6)},
+    ]
     import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
     _sys.path.insert(0, str(Path(__file__).resolve().parent / "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
@@ -425,7 +442,7 @@ def main() -> None:
     print(f"  (I.2) Metallic integer specialisation: "
           f"{'✓ verified' if all(r['verified'] for r in I2) else '✗ check'}")
     print(f"  (I.3) Algebraic-integer landing: "
-          f"{sum(r['in_Z_delta_n'] for r in I3)}/{len(I3)} (heuristic; symbolic check may need refinement)")
+          f"{sum(r['in_Z_delta_n'] for r in I3)}/{len(I3)} verified")
     print(f"  (I.5) Silver cost-coincidence: "
           f"{'✓ verified' if I5['expected_in_solutions'] else '✗ check'}")
     print(f"  (I.6) Pisot property: "

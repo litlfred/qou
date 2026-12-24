@@ -42,10 +42,11 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP
 from experimental_constants import M_E_MEV, M_P_MEV
 from _precision import fmt
 
-mp.mp.dps = 80
-Q = Q_MP
-HBAR = (Q - 1) / Q
-G = mp.catalan
+_WORK_DPS = 80
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q = Q_MP
+    HBAR = (Q - 1) / Q
+    G = mp.catalan
 
 # ---------------------------------------------------------------------------
 # Standard hyperbolic 3-manifold volumes
@@ -69,25 +70,28 @@ G = mp.catalan
 # literal cannot be checked by reading it, so prefer the closed form, and
 # where none exists, pin the value with a test that recomputes it.
 #
-# Closed forms (exact, no transcription possible):
-V_TET = mp.im(mp.polylog(2, mp.exp(mp.mpc(0, mp.pi/3))))  # = Cl_2(π/3) ≈ 1.0149
-V_OCT = 4 * G  # = 8·Λ(π/4) ≈ 3.6639 (ideal regular octahedron)
-VOL_4_1 = 2 * V_TET  # figure-eight = 2 ideal tetrahedra ≈ 2.0299
-VOL_B3 = 2 * V_OCT  # Borromean = 2 ideal octahedra ≈ 7.3277
-VOL_WHITEHEAD = V_OCT  # Whitehead link = ONE ideal octahedron ≈ 3.6639
+from knot_volumes import vol_at
 
-# No closed form -- SnapPy census values, 30 significant digits, verified by
-# `tests/test_hyperbolic_volume_table.py` (skipped when snappy is absent).
-VOL_5_2 = mp.mpf("2.82812208833078316276389880928")
-VOL_6_1 = mp.mpf("3.16396322888314398399101471597")
-VOL_6_2 = mp.mpf("4.40083251612304610144120386564")
-VOL_6_3 = mp.mpf("5.69302109128130076511248327748")
-VOL_7_4 = mp.mpf("5.13794120187341776984134833947")
-VOL_8_1 = mp.mpf("3.42720524627401621986353959005")  # the KNOT 8_1, not Whitehead
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    # Closed forms (exact, no transcription possible):
+    V_TET = mp.im(mp.polylog(2, mp.exp(mp.mpc(0, mp.pi/3))))  # = Cl_2(π/3) ≈ 1.0149
+    V_OCT = 4 * G  # = 8·Λ(π/4) ≈ 3.6639 (ideal regular octahedron)
+    VOL_4_1 = 2 * V_TET  # figure-eight = 2 ideal tetrahedra ≈ 2.0299
+    VOL_B3 = 2 * V_OCT  # Borromean = 2 ideal octahedra ≈ 7.3277
+    VOL_WHITEHEAD = V_OCT  # Whitehead link = ONE ideal octahedron ≈ 3.6639
 
-# UNVERIFIED: not in the SnapPy knot/link census under a name this script
-# knows, so the test above cannot cover it. Treat as approximate.
-VOL_BRINGS = mp.mpf("28.5783194")  # Bring's surface volume (approx, 5-cusped)
+    # No closed form -- SnapPy census values routed from canonical `knot_volumes.vol_at`
+    # (`bean qou-ckbv`), verified by `tests/test_hyperbolic_volume_table.py`.
+    VOL_5_2 = vol_at("5_2", mp.mp.dps)
+    VOL_6_1 = vol_at("6_1", mp.mp.dps)
+    VOL_6_2 = vol_at("6_2", mp.mp.dps)
+    VOL_6_3 = vol_at("6_3", mp.mp.dps)
+    VOL_7_4 = vol_at("7_4", mp.mp.dps)
+    VOL_8_1 = mp.mpf("3.42720524627401621986353959005")  # the KNOT 8_1, not Whitehead
+
+    # UNVERIFIED: not in the SnapPy knot/link census under a name this script
+    # knows, so the test above cannot cover it. Treat as approximate.
+    VOL_BRINGS = mp.mpf("28.5783194")  # Bring's surface volume (approx, 5-cusped)
 
 # m_p / m_e target
 #
@@ -99,10 +103,11 @@ VOL_BRINGS = mp.mpf("28.5783194")  # Bring's surface volume (approx, 5-cusped)
 # explicit `dps=` arguments at emission below; see `_precision.fmt`'s own
 # warning about a value that "reads as measured while carrying ~15
 # significant digits".
-M_E_VAL = mp.mpf(M_E_MEV)
-M_P_VAL = mp.mpf(M_P_MEV)
-M_P_OVER_ME = M_P_VAL / M_E_VAL
-VOL_K_P_TARGET = M_P_OVER_ME * HBAR**2
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    M_E_VAL = mp.mpf(M_E_MEV)
+    M_P_VAL = mp.mpf(M_P_MEV)
+    M_P_OVER_ME = M_P_VAL / M_E_VAL
+    VOL_K_P_TARGET = M_P_OVER_ME * HBAR**2
 
 # Digits actually backed by the source, per quantity.
 DPS_FLOAT64_INPUT = 17  # anything downstream of the CODATA float64 masses
@@ -110,13 +115,18 @@ DPS_CENSUS = 30  # the SnapPy census literals above
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("lambda-scale-rd4-k-p-search", engine="mpmath")
     w.set_description(
         "R&D 4 exploration: search for a specific knot/link K_p with "
         "Vol(K_p) = m_p/m_e · ℏ_q² ≈ 18.03, eliminating the λ_scale "
         "fudge factor from the Borromean baryon mass formula."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
 
     print(f"Target Vol(K_p) = m_p/m_e · ℏ_q² = {mp.nstr(VOL_K_P_TARGET, 15)}")
@@ -229,9 +239,30 @@ def main() -> int:
         "level work needed."
     ))
 
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"\nWitness emitted: {out.name}")
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

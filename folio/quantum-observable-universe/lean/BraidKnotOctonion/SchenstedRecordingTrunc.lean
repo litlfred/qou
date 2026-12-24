@@ -37,7 +37,8 @@ general `n` are past that and are not claimed here.
 Pure combinatorics on `ℕ`; nothing archimedean; no fit.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- **The horizon truncation.** `qTrunc Q n` keeps the timestamps of `Q` below `n`, stopping at the
 first row that has emptied. On a standard tableau the emptied rows are exactly the bottom ones, so
@@ -256,4 +257,4 @@ theorem qAppendSteps_qPositions_self {Q : List (List ℕ)} (hc : ColStrict Q)
     qAppendSteps [] (qPositions Q n) 0 = Q :=
   (qAppendSteps_qPositions hc hst hnd n hrange).trans (qTrunc_of_all_lt Q hne hlt)
 
-end QOU.Mathlib.Schensted
+end Schensted

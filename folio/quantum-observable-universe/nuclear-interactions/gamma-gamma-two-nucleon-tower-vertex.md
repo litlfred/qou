@@ -29,7 +29,7 @@ denote the four-term :refterm[photon]{#photon} placed on the adjacent strand tri
    \mathcal{P}_{9 \to 6}\!\bigl(\mathcal{P}_{12 \to 9}(w_{12}\,y^{(3)}\,y^{(4)})\bigr) \;=\; \bigl(\mathrm{tr}_{H_3}(y^{(3)})\,\mathrm{tr}_{H_3}(y^{(4)})\bigr)\,w_{12} \;\in\; B_6.
    $$
 
-   When $w_{12} = x_1\,y^{(2)}$ factors into $x_1 \in B_3$ and a disjoint second-block element $y^{(2)} \in \mathrm{span}_R(\mathrm{word}(s_3, s_4)) \subseteq B_6$ under [two-row Markov weights](#prop:h3-markov-wenzl-weights) and [symmetric-crystal pairing](#conj:symmetric-crystal-pair-production), full descent to $B_3$ yields
+   When $w_{12} = x_1\,y^{(2)}$ factors into $x_1 \in B_3$ and a disjoint second-block element $y^{(2)} \in \mathrm{span}_R(\mathrm{word}(s_3, s_4)) \subseteq B_6$ under [two-row Markov weights](#prop:h3-markov-wenzl-weights), full descent to $B_3$ yields
 
    $$
    \mathcal{P}_{6 \to 3}\!\bigl(\mathcal{P}_{9 \to 6}(\mathcal{P}_{12 \to 9}(x_1\,y^{(2)}\,y^{(3)}\,y^{(4)}))\bigr) \;=\; \bigl(\mathrm{tr}_{H_3}(y^{(2)})\,\mathrm{tr}_{H_3}(y^{(3)})\,\mathrm{tr}_{H_3}(y^{(4)})\bigr)\,x_1 \;\in\; B_3.

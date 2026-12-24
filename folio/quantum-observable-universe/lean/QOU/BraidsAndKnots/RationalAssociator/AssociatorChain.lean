@@ -33,7 +33,7 @@ open TensorProduct Friedrichs
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-! ### The two missing pieces -/
 
@@ -81,7 +81,8 @@ theorem algebraMapInv_add_of_mem_FF {d : ℕ} (hd : 1 ≤ d) {Φ x : F2}
 degree `1 ≤ d ≤ N` there is a rational `Φ` with constant term `1` that, from degree `2` on, is an
 associator in `U4 d` and group-like modulo `FF2 d`, together with a group-like `K`-associator
 `Ψ` in `U4 N` with `Ψ ≡ 1 ⊗ Φ (mod FFK K d)`. -/
-theorem chain_invariant {N : ℕ} (hN : 2 ≤ N) {E : F2} (hE : FreeAlgebra.algebraMapInv E = 1)
+theorem chain_invariant [Nontrivial K] {N : ℕ} (hN : 2 ≤ N) {E : F2}
+    (hE : FreeAlgebra.algebraMapInv E = 1)
     {Ψ₀ : K ⊗[ℚ] F2} (hK : AssocK K N E Ψ₀) (hGL : GLK K N Ψ₀) {d : ℕ} (hd : 1 ≤ d)
     (hdN : d ≤ N) :
     ∃ Φ : F2, FreeAlgebra.algebraMapInv Φ = 1 ∧ (2 ≤ d → AssocU4 d E Φ ∧ GL d Φ) ∧
@@ -99,11 +100,12 @@ theorem chain_invariant {N : ℕ} (hN : 2 ≤ N) {E : F2} (hE : FreeAlgebra.alge
     exact ⟨Φ + x, algebraMapInv_add_of_mem_FF hd hΦ hx, fun _ => ⟨ha, hgl⟩, Ψ', hΨ'K, hΨ'GL,
       hm'⟩
 
-/-- **A rational associator from a group-like `K`-associator.** Let `K/ℚ` be a field extension,
+/-- **A rational associator from a group-like `K`-associator.** Let `K` be a nontrivial commutative
+`ℚ`-algebra,
 `N ≥ 2`, and `E ∈ ℚ⟨X, Y⟩` with constant term `1`. If some `Ψ₀ ∈ K ⊗ ℚ⟨X, Y⟩` is an associator
 in `K ⊗ U4 N` for `E` (`AssocK`) and group-like modulo `FF2K N` (`GLK`), then there is a rational
 `Φ ∈ ℚ⟨X, Y⟩` that is an associator in `U4 N` for `E` and group-like modulo `FF2 N`. -/
-theorem rational_associator_of_groupLikeK {N : ℕ} (hN : 2 ≤ N) {E : F2}
+theorem rational_associator_of_groupLikeK [Nontrivial K] {N : ℕ} (hN : 2 ≤ N) {E : F2}
     (hE : FreeAlgebra.algebraMapInv E = 1) {Ψ₀ : K ⊗[ℚ] F2} (hK : AssocK K N E Ψ₀)
     (hGL : GLK K N Ψ₀) :
     ∃ Φ : F2, AssocU4 N E Φ ∧ GL N Φ := by
@@ -210,9 +212,10 @@ structure GroupLikeKAssociatorTower (E : ℕ → F2) : Prop where
   exists_assoc : ∀ N : ℕ, 2 ≤ N → ∃ Ψ : K ⊗[ℚ] F2, AssocK K N (E N) Ψ ∧ GLK K N Ψ
 
 /-- **Rational associators modulo every `N ≥ 2`, conditional on the `K`-associators.** If for
-some field extension `K/ℚ` group-like `K`-associators for `E N` exist modulo every `N ≥ 2`, then
+some nontrivial commutative `ℚ`-algebra `K` group-like `K`-associators for `E N` exist modulo every
+`N ≥ 2`, then
 rational group-like associators for `E N` exist modulo every `N ≥ 2`. -/
-theorem rational_associator_of_tower {E : ℕ → F2} (hE : ExpFamily E)
+theorem rational_associator_of_tower [Nontrivial K] {E : ℕ → F2} (hE : ExpFamily E)
     (hT : GroupLikeKAssociatorTower K E) {N : ℕ} (hN : 2 ≤ N) :
     ∃ Φ : F2, AssocU4 N (E N) Φ ∧ GL N Φ := by
   obtain ⟨Ψ, hK, hGL⟩ := hT.exists_assoc N hN

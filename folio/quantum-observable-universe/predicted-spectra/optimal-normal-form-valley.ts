@@ -6,7 +6,7 @@ export default theorem({
   ],
   label: "thm:optimal-normal-form-valley",
   title:
-    "Optimal Gröbner–Shirshov normal form has exactly $A$ terms in the valley of stability",
+    "A prefix-closed normal-form support collapses to exactly $A$ terms under $I_8 + I_9$",
   tags: [
     "groebner-basis",
     "normal-form",
@@ -17,7 +17,7 @@ export default theorem({
     "nuclear-structure",
   ],
   lean: {
-    ref: "qou:QOU.OptimalNF.optimal_nf_is_standard_basis",
+    ref: "qou:QOU.OptimalNF.optimal_nf_prefix_closed_count",
     validation: "stub",
   },
   uses: [

@@ -2,13 +2,17 @@ Let $\Gamma$ be the vertex graph of the regular map $\{5,4\}$ of :refterm[Bring'
 $$
   E - (V - 1) - (F - 1) = 2 - \chi = 2g = 8
 $$
-edges remain, and their fundamental cycles give a basis of $H_1$. This matches the dimension of $H^1(\text{Bring}; \mathbb{R})$ proved in Lean.
+edges remain, and their fundamental cycles give a basis of $H_1$.
 
 By Kirchhoff's matrix-tree theorem \cite{biggs1993}, the number of spanning trees is the product of the nonzero Laplace eigenvalues divided by the number of vertices. For $\Gamma$, whose spectrum is given in [the discrete sunset](#prop:bring-discrete-sunset), this is
 $$
   \tau(\Gamma) = \tfrac{1}{30}\, 2^{11}\, 4^{5}\, 5^{4}\, 6^{5}\, 7^{4} = 2^{25}\, 3^{4}\, 5^{3}\, 7^{4}.
 $$
-For the dual graph, which is $5$-regular with Laplace spectrum $\{0, (5 \mp \sqrt{5})^{6}, 4^{5}, 6^{5}, 10\}$, it is $\tau(\Gamma^{*}) = 2^{25}\, 3^{4}\, 5^{7}$. For a planar map the two counts agree, because $T \mapsto$ (the complement of $T$, dualised) is a bijection. At genus $4$ they differ, and the ratio is exactly
+The dual graph is $5$-regular, and its Laplacian $\Delta_{\Gamma^{*}} = d_1 d_1^{\mathsf T}$ satisfies
+$$
+  \Delta_{\Gamma^{*}}\,(\Delta_{\Gamma^{*}} - 4)(\Delta_{\Gamma^{*}} - 6)(\Delta_{\Gamma^{*}} - 10)\,(\Delta_{\Gamma^{*}}^{2} - 10\,\Delta_{\Gamma^{*}} + 20) = 0,
+$$
+with no factor redundant. The power traces $\operatorname{tr}\Delta_{\Gamma^{*}}^{k} = 24, 120, 720, 4800, 34560$ ($k = 0, \dots, 4$) then fix the multiplicities, so the spectrum is $\{0, 4^{5}, 6^{5}, 10, (5 - \sqrt{5})^{6}, (5 + \sqrt{5})^{6}\}$. Under $S_5$ the eigenspaces are the trivial type, $[3,2]$, $[2,2,1]$, the sign, and $[3,1,1]$ for each of the conjugate pair $5 \pm \sqrt{5}$. The golden pair is the only irrational part of either spectrum. Hence $\tau(\Gamma^{*}) = \tfrac{1}{24}\, 4^{5}\, 6^{5}\, 10 \cdot 20^{6} = 2^{25}\, 3^{4}\, 5^{7}$. For a planar map the two counts agree, because $T \mapsto$ (the complement of $T$, dualised) is a bijection. At genus $4$ they differ, and the ratio is exactly
 $$
   \frac{\tau(\Gamma)}{\tau(\Gamma^{*})} = \Bigl(\frac{7}{5}\Bigr)^{4}.
 $$

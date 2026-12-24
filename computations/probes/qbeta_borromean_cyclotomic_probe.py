@@ -142,7 +142,7 @@ Q0_MUON_STR = mp.nstr(q_muon_at(50), 50, strip_zeros=False)
 C2_SHADOW = sp.Integer(-1)
 C3_SHADOW = sp.Integer(-2)
 C3_EMP = {
-    "proton_quoted": mp.mpf("-2.06934257711516783787971951725"),
+    "proton_quoted": __import__("qbeta_utils").c3_proton_extracted(60),
     "muon_quoted": mp.mpf("-2.0097"),
     "cache_computations_q0": mp.mpf("-2.02018812814143945582016855395"),
 }

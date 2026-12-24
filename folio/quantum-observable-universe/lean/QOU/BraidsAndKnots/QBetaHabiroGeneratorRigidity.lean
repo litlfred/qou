@@ -83,7 +83,7 @@ predicts, and proves uniqueness. Both derive **no** `c_k` value and wire
 nothing.
 
 **DISCIPLINE.** This derives NO `c_k` value (in particular says nothing
-about `c_3 = -2` vs the empirical `-2.0693`); it wires NOTHING to
+about `c_3 = -2` vs the empirical `-2.0693` [AME-2020 Q; CODATA-2022 re-extraction −1.7605, σ≈0.79]); it wires NOTHING to
 production; the generator's existence is an OPEN class with no instance.
 It is the bar-odd mirror of the bar-even
 `HabiroNewtonLadder.casoratian_eq_zero` (4₁ Newton nodes) and is a

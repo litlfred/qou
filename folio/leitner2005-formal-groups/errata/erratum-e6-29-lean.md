@@ -1,0 +1,1 @@
+An additive anti-homomorphism $F$ satisfies $F(\eta\zeta - \zeta\eta) = F(\zeta)F(\eta) - F(\eta)F(\zeta)$: the change of ordering of [Remark 6.3.5](#rem:change-of-ordering) carries the bracket to the bracket with its arguments swapped, so it is anti-skew-Poisson.

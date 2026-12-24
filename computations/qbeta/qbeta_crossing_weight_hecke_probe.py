@@ -36,7 +36,6 @@ c_2 = -1" check is moot for the full-GS-net-as-ladder hypothesis.
 """
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -120,18 +119,20 @@ def main():
     # committed G / z drift) -- unlike the model identity ε=<·,G^-1 1>=net, which
     # holds for any G by construction and is therefore NOT a drift gate.
     try:
-        import numpy as np
         import mpmath as _mp
         from pyhecke import gram
-        hv, zv = gram.h, gram.z
-        v = np.array([hv * hv / 2, -hv / 2, -hv / 2, 0.0, 0.0, 0.0])
-        # (a) Markov trace tr_M(v) = <v, e_γ>_G = h^2/2 - h*z : uses G's Markov
-        # column non-trivially -> genuine G-dependent check.
-        egamma = np.array([1, 0, 0, 0, 0, 0.0])
-        trM_pairing = float(v @ gram.G @ egamma)
-        check("W1_trM_pairing_G_dependent",
-              abs(trM_pairing - float(hv * hv / 2 - hv * zv)) < 1e-12,
-              f"<v,e_γ>_G={trM_pairing:.12g} vs h^2/2-h*z={float(hv*hv/2-hv*zv):.12g}")
+        with _mp.workdps(max(60, _mp.mp.dps)):
+            hv, zv = gram.h_mp(60), gram.z_mp(60)
+            G_mp = gram.gram_matrix_mp(60)
+            v = [hv * hv / 2, -hv / 2, -hv / 2, _mp.mpf(0), _mp.mpf(0), _mp.mpf(0)]
+            # (a) Markov trace tr_M(v) = <v, e_γ>_G = h^2/2 - h*z : uses G's Markov
+            # column non-trivially -> genuine G-dependent check.
+            trM_pairing = _mp.fsum(v[i] * G_mp[i][0] for i in range(6))
+            trM_expected = hv * hv / 2 - hv * zv
+            trM_gap = abs(trM_pairing - trM_expected)
+            trM_ok = trM_gap < _mp.power(10, -50)
+            trM_detail = f"<v,e_γ>_G={_mp.nstr(trM_pairing, 12)} vs h^2/2-h*z={_mp.nstr(trM_expected, 12)}"
+        check("W1_trM_pairing_G_dependent", trM_ok, trM_detail)
         # (b) the cointegral ω = G^-1·1.
         #
         # 🛑 UNDER CONVENTION D THIS OBJECT DOES NOT EXIST, and the previous
@@ -347,17 +348,22 @@ def main():
         },
     }
     out = os.path.join(_HERE, "qbeta-crossing-weight-hecke.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
 
     print("=== Q_beta crossing-weight from H_3 GS reducer (W1/W2) ===")
     print("VERDICT:", verdict)

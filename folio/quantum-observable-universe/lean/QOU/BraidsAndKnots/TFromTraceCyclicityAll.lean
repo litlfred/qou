@@ -59,16 +59,35 @@ theorem eval_eq_evalWord (ρ : HeckeRep n d) (w : Archimedean.BraidWord n) :
       simp [letter, stdα, stdβ, genFamily_of_lt ρ hi]
 
 /-- **`conj:t-from-trace-cyclicity`, unconditionally, for every `n` and `d`.** -/
-theorem markovTrace_timeReversal (ρ : HeckeRep n d) (w : Archimedean.BraidWord n) :
-    MathlibExt.MarkovTrace.markovTrace ρ (timeReversal w)
+theorem markovTrace_orientationReversal (ρ : HeckeRep n d) (w : Archimedean.BraidWord n) :
+    MathlibExt.MarkovTrace.markovTrace ρ (orientationReversal w)
       = MathlibExt.MarkovTrace.markovTrace ρ w := by
-  simp only [MathlibExt.MarkovTrace.markovTrace, HeckeRep.character, timeReversal,
+  simp only [MathlibExt.MarkovTrace.markovTrace, HeckeRep.character, orientationReversal,
     eval_eq_evalWord]
   exact cyclic_reverse (genFamily_hecke ρ) (Matrix.traceLinearMap (Fin d) R_t R_t)
     (fun x y => Matrix.trace_mul_comm x y) _ _ w
 
+@[deprecated markovTrace_orientationReversal (since := "2026-12-05")]
+alias markovTrace_timeReversal := markovTrace_orientationReversal
+
 /-- The instance: the T conjecture holds for every `n` and `d`. -/
 instance tFromTraceCyclicity : TFromTraceCyclicity n d where
-  trace_reversal_invariant := markovTrace_timeReversal
+  trace_reversal_invariant := markovTrace_orientationReversal
+
+/-- **Bundled package for `prop:t-from-trace-cyclicity`:** for every strand count `n`,
+    dimension `d`, Hecke representation `ρ : HeckeRep n d`, and signed braid word `w`,
+    orientation reversal `orientationReversal` (word reversal) preserves the Markov
+    character/trace, is an involution (`R² = id`), and preserves crossing count and the
+    multiset of signed generators while reversing crossing order. -/
+theorem t_from_trace_cyclicity_package (ρ : HeckeRep n d) (w : Archimedean.BraidWord n) :
+    MathlibExt.MarkovTrace.markovTrace ρ (orientationReversal w)
+      = MathlibExt.MarkovTrace.markovTrace ρ w ∧
+    orientationReversal (orientationReversal w) = w ∧
+    (orientationReversal w).length = w.length ∧
+    (orientationReversal w).Perm w :=
+  ⟨markovTrace_orientationReversal ρ w,
+    orientationReversal_involutive w,
+    orientationReversal_crossings w,
+    orientationReversal_perm w⟩
 
 end QOU.BraidsAndKnots.TFromTraceCyclicityAll

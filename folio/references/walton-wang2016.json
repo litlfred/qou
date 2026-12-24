@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "walton-wang2016",
+  "type": "article-journal",
+  "title": "On quantum groups associated to non-Noetherian regular algebras of dimension 2",
+  "author": [
+    {
+      "family": "Walton",
+      "given": "Chelsea"
+    },
+    {
+      "family": "Wang",
+      "given": "Xingting"
+    }
+  ],
+  "container-title": "Mathematische Zeitschrift",
+  "volume": "284",
+  "issue": "1",
+  "page": "543-574",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "note": "The universal quantum groups coacting on the dimension-2 Artin–Schelter regular algebra in n generators (a quotient of the free algebra by one non-degenerate quadratic relation, the quantum symmetric algebra of a Bichon fibre) have finite Gelfand–Kirillov dimension if and only if n = 2 (abstract; Theorem 0.3). Cited for named choice N46 (conj:fibre-polynomial-growth). Added 2026-12-07. Verified 2026-12-07 against the Springer publisher record: Math. Z. 284(1) (2016), pp. 543-574, DOI 10.1007/s00209-016-1666-1; arXiv preprint 1503.09185.",
+  "DOI": "10.1007/s00209-016-1666-1",
+  "URL": "https://arxiv.org/abs/1503.09185"
+}

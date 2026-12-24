@@ -81,6 +81,8 @@ def _alpha_em_inv_derived(q, order=None):
     needs no truncation at all. `order` is retained only so the sweep below
     can show that the truncated values converge onto the exact one.
     """
+    if order is None:
+        return _alpha_em_inv_exact(q)
     pi = mp.pi
     qi = 1 / q
     bare = q * q_int(9, q) * q_int(10, q)
@@ -112,14 +114,80 @@ def _alpha_em_inv_derived(q, order=None):
 
     kappa_gram = det_cl / det_q
 
-    if order is None:
-        tower = 1 + c1 / (1 - c1 * kappa_gram)      # exact, all orders
+    if order is None:  # unreachable: the exact path above returns first
+        tower = 1 + c1 / (1 - c1 * kappa_gram)
     else:
         tower = mp.mpf(1)
         for k in range(1, order + 1):
             tower += c1**k * kappa_gram**(k - 1)
     return bare * tower
 
+
+
+# ── EXACT α_em⁻¹ (2026-12-04, milestone qou-sdx0, all-compute strangler) ──
+# Every Gram entry is π² times an element of Q(q), so
+#   bare   = q[9][10]                 ∈ Q(q)
+#   c₁     = π²·c(q),  c ∈ Q(q)
+#   κ_gram = det G_cl / det G_q       ∈ Q(q)   (the π⁴ cancels)
+#   α⁻¹    = bare·(1 + π²c/(1 − π²cκ))
+# an element of Q(q)(π²).  The Q(q) parts are built once, exactly
+# (qou_substrate.exact.RationalFunction); at a given q (an mpf is a binary
+# rational) they are exact rationals, and the only real number left is π²,
+# taken as an Arb ball with a proved radius.  The returned mpf is the
+# certified ball rounded to the working precision.  The |lk_q| in the
+# Gram pairing enters squared, so no sign choice is made.
+_ALPHA_PARTS = None
+
+
+def _alpha_parts():
+    global _ALPHA_PARTS
+    if _ALPHA_PARTS is None:
+        from qou_substrate.exact import RationalFunction as _RFn, q_poly
+        Q = q_poly()
+
+        def qi(k):
+            return (Q ** k - Q ** (-k)) / (Q - Q ** (-1))
+
+        n2, n3, n5, n9, n10 = qi(2), qi(3), qi(5), qi(9), qi(10)
+        bare = Q * n9 * n10
+        c = (_RFn(10) / 9 + _RFn(16) / 15) * (n2 / 2) * (1 - Q ** (-1)) ** 2 / bare
+        sl, linking = 8, 17
+        g11 = _RFn(10) / 9 + _RFn(sl * sl) / (2 * 9) ** 2
+        g22 = _RFn(16) / 15 + _RFn(sl * sl) / (3 * 5) ** 2
+        g12 = _RFn(linking * linking) / ((2 * 9) * (3 * 5))
+        det_cl = g11 * g22 - g12 * g12
+        lk = n2 * n5 - n3 * n9
+        gq11 = (n2 ** 2 - 1) * (n9 ** 2 - 1) / (12 * n2 * n9) + ((n2 - 1) * (n9 - 1)) ** 2 / (n2 * n9) ** 2
+        gq22 = (n3 ** 2 - 1) * (n5 ** 2 - 1) / (12 * n3 * n5) + ((n3 - 1) * (n5 - 1)) ** 2 / (n3 * n5) ** 2
+        gq12 = lk ** 2 / (n2 * n9 * n3 * n5)
+        det_q = gq11 * gq22 - gq12 * gq12
+        _ALPHA_PARTS = (bare, c, det_cl / det_q)
+    return _ALPHA_PARTS
+
+
+_ALPHA_CACHE: dict = {}
+
+
+def _alpha_em_inv_exact(q):
+    """α_em⁻¹ at q ∈ Q (an mpf is read exactly), certified to the working
+    precision; cached per (q, dps) — production calls it once per nucleus."""
+    from flint import arb, ctx, fmpq
+    from qou_substrate.exact import _certified, ball_to_mpf, to_fraction
+    fq = to_fraction(q)
+    key = (fq, mp.mp.dps)
+    v = _ALPHA_CACHE.get(key)
+    if v is None:
+        bare, c, kappa = (f.at_fraction(fq) for f in _alpha_parts())
+
+        def build():
+            pi2 = arb.pi() ** 2
+            cb = arb(fmpq(c.numerator, c.denominator)) * pi2
+            kb = arb(fmpq(kappa.numerator, kappa.denominator))
+            return arb(fmpq(bare.numerator, bare.denominator)) * (1 + cb / (1 - cb * kb))
+
+        v = ball_to_mpf(_certified(build, mp.mp.dps), mp.mp.dps)
+        _ALPHA_CACHE[key] = v
+    return v
 
 
 def alpha_em_inv_derived(q, order=None):
@@ -280,16 +348,16 @@ def main():
     print("  Log-series truncation order vs m_K/m_π error (the fit test)")
     print("-" * 70)
     print()
-    trunc_sweep = []
+    order_sweep = []
     _partial = mp.mpf(0)
     for _N in range(1, 9):
         _partial += (-1) ** (_N + 1) * hbar_q ** _N / _N
         _pred = mp.sqrt(prod_34 + alpha_em / mp.pi * (1 + _partial))
         _err = abs(_pred - m_K / m_pi) / (m_K / m_pi) * mp.mpf(10) ** 9
-        trunc_sweep.append((_N, _err))
+        order_sweep.append((_N, _err))
         print(f"    stop at ℏ^{_N} → {mp.nstr(_err, 8):>12s} ppb")
     _conv = abs(mp.sqrt(prediction) - m_K / m_pi) / (m_K / m_pi) * mp.mpf(10) ** 9
-    trunc_sweep.append((None, _conv))
+    order_sweep.append((None, _conv))
     print(f"    untruncated  → {mp.nstr(_conv, 8):>12s} ppb   ← SHIPPED")
     print()
     print("    Order 2 is the ONLY order below the converged limit. Every")
@@ -320,7 +388,7 @@ def main():
     w.add_data("em_factor_at_q0", str(mp.nstr(em_factor, 20)))
     w.add_data("em_truncation_order_sweep_ppb",
                [{"stop_at_hbar_power": k, "m_K_over_m_pi_err_ppb": fmt(v, 12)}
-                for k, v in trunc_sweep])
+                for k, v in order_sweep])
     w.add_data("em_truncation_order_sweep_note",
                "Order 2 is the ONLY stopping order below the converged "
                "limit (51.4754 ppb) — a non-monotonic dip. That is why the "
@@ -341,7 +409,10 @@ def main():
                     computed=1 if abs(miss_ppm) < 1 else 0,
                     expected=1, tolerance=0,
                     source="full m_K²/m_π² closure < 1 ppm with closed form")
-    print(f"  Witness: {w.save()}")
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    print(f"  Witness: {w.save(_Q0_STAMP)}")
 
 
 if __name__ == "__main__":

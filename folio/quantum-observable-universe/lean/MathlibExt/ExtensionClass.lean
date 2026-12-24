@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Projection
 import Mathlib.Tactic
 
 /-!
-# QOU.Mathlib.ExtensionClass — the topological charge as a splitting obstruction
+# ExtensionClass — the topological charge as a splitting obstruction
 
 Beans `qou-fngs`, `qou-zut2`. The corpus reaches its topological integer **two**
 ways, neither of them homotopy theory. A third candidate was on the books; this
@@ -86,9 +86,9 @@ somewhere. It is just not nonzero here.
 -- Ref: [leitner2026] quantum-observable-universe/information-theory
 -/
 
-namespace QOU.Mathlib.ExtensionClass
+namespace ExtensionClass
 
-open QOU.SelfDualSES
+open SelfDualSES
 
 universe u v
 
@@ -407,7 +407,7 @@ normalisation `phase-transition-boundary` actually uses. -/
 
     The inverse is carried as a hypothesis `q * u = 1` rather than written
     `q⁻¹`, because `R_q = ℤ[q, q⁻¹]` is a ring with no `Inv` instance even
-    though `q` is invertible in it (`QOU.GroundRing`).
+    though `q` is invertible in it (`GroundRing`).
 
     In the corpus's normalisation `(σ − q)(σ + q⁻¹) = 0`
     (`rem:hecke-algebra-from-braiding`) the eigenvalue difference is
@@ -454,4 +454,4 @@ theorem heckeSES_isSplit_of_ordered {R : Type u} [Field R] [LinearOrder R]
     IsSplit (heckeSES f q) :=
   heckeSES_isSplit f q q⁻¹ hquad (isUnit_iff_ne_zero.mpr (twoQ_ne_zero_of_ordered hq))
 
-end QOU.Mathlib.ExtensionClass
+end ExtensionClass

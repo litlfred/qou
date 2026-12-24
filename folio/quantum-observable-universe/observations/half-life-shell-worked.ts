@@ -15,7 +15,7 @@ export default example({
   ],
   uses: [
     "ex:hadron-half-life-verification",
-    "prop:hadron-q-self-correction",
-    "prop:skein-coulomb-enhancement",
+    "def:hadron-q-self-correction",
+    "rem:skein-coulomb-enhancement",
   ],
 });

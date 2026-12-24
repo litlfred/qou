@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "QOU's Hecke-NF + Bring-$S_5$ infrastructure discharges Goncharov's depth-3 conjecture at $F = \\mathbb{Q}(\\zeta_5)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin",
+    "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin",
     "papers/quantum-observable-universe/blocks/rem-conway-kt-vol-injectivity-test"
   ],
   "cites": [
@@ -22,7 +22,8 @@
     "references/bloch2000",
     "references/kontsevich1995",
     "references/zagier1986",
-    "references/malkin2021"
+    "references/malkin2021",
+    "references/neumann2004"
   ],
   "tags": [
     "tier:famous",

@@ -2,6 +2,8 @@
 name: qou-merge-workflow
 description: "How work moves to main in qou: fast merges with one pre-merge gate, rebuilding the site after every merge, sibling-intent coordination, branch naming, combining related work, and the branch + PR rules."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # QOU branch, PR and merge workflow
@@ -16,10 +18,61 @@ github action w/ runner queue issues."* (and: *"current harness merge/CI
 workflow WAY TOO SLOW"*). Recorded in
 [`docs/coordination/owner-rulings.md`](../../docs/coordination/owner-rulings.md), 2026-11-27.
 
-- **Before a merge, only two things can block it:** the merge guard run by the
+- **Before a merge, only three things can block it:** the merge guard run by the
   merging agent, `bun run cat merge:guard <pr>` (never `--full-tier`; CI is
-  advisory on a non-release merge), and the JSON-LD KG publication check
-  (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
+  advisory on a non-release merge), the JSON-LD KG publication check
+  (`gen-block-jsonld --check` on the PR head), and a NEW strangler crossing
+  (third bullet below; owner card 2026-12-04). Nothing else is a red gate.
+- **Merges go through the merge steward.** A thread whose PR is ready sends its
+  head SHA to the session holding the merge-steward lane (today the thread
+  "Take over the swarm"), never merges it itself, and pushes nothing more
+  unless the steward sends it back. The steward merges under the owner's grant
+  recorded in `docs/coordination/owner-rulings.md`; axiom, core-definition and
+  held PRs still need the owner's own tap.
+- **Every agent updates the KG; the check is a skill with a contract**
+  (owner, 2026-12-04): [`kg-update`](kg-update.md). Siblings regenerate and
+  commit their `.jsonld` nodes and paste the `KG-UPDATE: PASS` line from
+  `bash scripts/kg-update-check.sh --check` into the PR body; the merging
+  agent re-runs it on the merged tree (train head or rebased PR) and puts the
+  line in the merge report. The `preview` label (staging preview, owner card
+  2026-12-04) is review help, set by the author or reviewer per that skill,
+  and never a merge gate.
+- **The merging agent also runs the Recycle Bin deletion guard, as a WARNING,
+  not a merge block** (owner card 2026-12-03, "Warn only").
+  `python3 scripts/fsh-guts-deletion-guard.py --base origin/main` on the PR
+  head takes seconds. A finding means the PR deletes content with no fsh-guts
+  copy and no recorded owner consent: name it in the merge report so the owner
+  sees it, and retire the files to the bin in a follow-up. See
+  [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
+- **The merging agent also runs the voice-leak diff, as a WARNING, not a merge
+  block** (owner card 2026-12-22, *"Reword, and warn on new ones"*).
+  `bun run folio/pipeline/voice-leak-diff.ts --base origin/main` on the PR head
+  takes seconds. It lists each prose line the PR adds that names Lean or one of
+  its declarations, or speaks in the first person. Name the findings in the
+  merge report and send them to the PR's thread for a follow-up. Exit 2 means
+  the PR is unchecked, not clean.
+- **Third merge-queue block: NEW strangler crossings** (owner card 2026-12-04,
+  *"Block on merge queue only"*). The merging agent runs
+  `python3 scripts/strangler-ratchet-diff.py` on the PR head. Exit 1 (the PR
+  itself adds a transcendental-boundary / base-ring / MathlibExt-namespace /
+  divided-power / coev-routing crossing, or grows a baseline without a designed
+  `Strangler-admit:` line) means **do not merge**: send it back to the PR's
+  thread. Exit 3 is UNKNOWN, never a pass. The backlog never blocks; the commit
+  hook and PR checks stay warnings. See [`strangler-guard`](strangler-guard.md).
+- **Fourth merge-queue block: the paper preflight** (owner card 2026-12-13,
+  *"A: PR check, blocks new breakage"*; issue #14147). A PR touching `folio/`,
+  `references.bib` or the paper build scripts runs `Paper preflight`
+  (`.github/workflows/paper-preflight.yml`: `scripts/paper-preflight.sh --base
+  <PR base>`, a few minutes, no TeX). Red means the PR itself adds a
+  `\ref`/`\hyperref` target with no `\label`, or the LaTeX build stops:
+  **do not merge**; send it back with the listed keys. Bibliography findings
+  (`references.bib` drift, a `\cite` key with no entry, library-record
+  completeness) are QA warnings only and never block a merge or a site/PDF
+  publish (owner, 2026-12-19 01:59Z: *"Biblio is not supposed to be merge
+  gate. Only qa"*).
+  What main already has is printed as carried and never blocks. No run (the PR
+  touches none of those paths) is a pass. When Actions cannot run, the steward
+  runs the script by hand. It is not a GitHub required status check.
 - **Everything else runs after the merge, on `main`:** the Lean sweep,
   `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,
   `scripts/lint-gates.sh` (every language's linter, see below), producer re-runs,
@@ -27,12 +80,47 @@ workflow WAY TOO SLOW"*). Recorded in
   `scripts/publish-main-local.sh --deploy` when Actions cannot run). A
   post-merge failure becomes a bean and a follow-up PR, never a revert by
   default.
-- **No GitHub Actions merge gating on qou:** no `harness-pr-checks.yml`, no
-  Actions merge-guard callers, no required status checks.
+- **No other GitHub Actions merge gating on qou:** no `harness-pr-checks.yml`,
+  no Actions merge-guard callers, no required status checks. The one PR
+  workflow the steward reads is `Paper preflight` (above).
+- **A failed or stale publish opens an issue by itself:** `publish-health.yml`
+  opens "Publish failing on main: <workflow>" (label `publish-alert`) when Paper
+  PDF or Site publish fails on main, and "Live site lags main" when the site or
+  the default PDF is more than 6 h behind. The merge steward treats an open
+  `publish-alert` issue as its next post-merge job.
 - **This supersedes** the Phase 1b / Phase 4 "verification gate" in §Branch +
   PR workflow rule 10 and in `prepare-merge-auto`, wherever they make the
   listed checks pre-merge. Those checks still run; they run after.
 - **KG node:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#never-self-merge`.
+
+### Merge-Steward Queue Discovery & Fast-Lane Finisher Hardening (`2026-12-16` — STRICT)
+
+1. **Paginated `READY_FOR_REVIEW_EVENT` sweep for owner-clicked Ready PRs (`first: 40`, omit `statusCheckRollup`):**
+   Label-only queue queries (`merge:watch --queue`, which filters on `ready-to-merge` / `needs-repin`) miss PRs where the owner (`litlfred`) clicked **Ready for review** directly in the GitHub UI without adding `ready-to-merge`. On every merge-steward sweep (on local/steward hosts with GraphQL access), paginate open non-draft PRs in pages of **`first: 40`** (NEVER `first: 100` and **NEVER request `statusCheckRollup`**, which triggers GitHub GraphQL `HTTP 502` timeouts on large PR queues) and inspect `timelineItems(last: 5, itemTypes: [READY_FOR_REVIEW_EVENT])`:
+   ```graphql
+   query($cursor: String) {
+     repository(owner: "litlfred", name: "qou") {
+       pullRequests(states: OPEN, first: 40, after: $cursor, orderBy: {field: UPDATED_AT, direction: DESC}) {
+         pageInfo { hasNextPage endCursor }
+         nodes {
+           number isDraft headRefOid headRefName
+           labels(first: 10) { nodes { name } }
+           timelineItems(last: 5, itemTypes: [READY_FOR_REVIEW_EVENT]) {
+             nodes { ... on ReadyForReviewEvent { createdAt actor { login } } }
+           }
+         }
+       }
+     }
+   }
+   ```
+   (In cloud sessions where GraphQL is `403`-blocked per rule 8a below, query REST `GET /repos/litlfred/qou/pulls?state=open&sort=updated&direction=desc&per_page=40` and check `GET /repos/litlfred/qou/issues/<n>/timeline` for `event == "ready_for_review"`.) Any non-draft PR with a `ReadyForReviewEvent` by `litlfred` (`ready_for_review@litlfred`) and no `needs-merge-human` hold enters the steward's verification & promotion lane even if `ready-to-merge` was not yet applied.
+
+2. **Fast-lane independent finisher check (`#never-self-merge`) for owner-approved net-new Stage-`T2` math PR batches:**
+   When the owner approves a batch of sibling math Draft PRs that touch **only net-new files** (`0` modified existing files or baselines), an independent finisher / merge-steward lane (distinct from the PR's authoring session, preserving Check 2 `#never-self-merge`) can verify each PR in seconds without extracting redundant `~587 MB` full-tree merge-base archives per PR:
+   - Verify `git diff --name-status origin/main...HEAD` has **only `A` (Added) rows** (`0` `M`/`D`/`R` rows on existing files, `ACCURACY.md`, or `*-baseline.json`, and `0` `qou-v0t8` contended audit witnesses);
+   - Verify each added Stage-`T2` `.lean` file compiles exit `0` under single-threaded `scripts/lean-direct-env.sh` (`LEAN_NUM_THREADS=1 nice -n 15 lean -j 1` into a `< 50 MB` `/tmp/lean-ovl-*` deleted immediately), passes `#print axioms` (`0` `sorryAx`, `0` custom axioms), and carries `0` Stage-`T2` strangler tokens (`Matrix`, `Module`, `Classical`/`classical`, `[Field`, `DivisionRing`, `field_simp`, `ℝ`/`ℂ`, `LinearOrderedCommRing`);
+   - Verify each added `.witness.json` satisfies `allPassed == true`, `scriptCommitSha == git log -n 1 --format=%H -- <probe.py>` (`0` `SELF-stale`), explicit `q0Anchor`, and `selected == "none"` (`fitted_parameters == 0`);
+   - Run `bash scripts/kg-update-check.sh --check` (`KG-UPDATE: PASS`) and one shared `strangler-ratchet-diff.py` pass on the combined batch train head before landing.
 
 ## 🟥 REBUILD THE SITE AFTER EVERY MERGE TO MAIN (owner directive 2026-11-23) — STRICT
 
@@ -41,7 +129,7 @@ enabled"*. Actions is dispatch-only here, so a merge does not rebuild the
 site. The agent that merges runs `bash scripts/publish-main-local.sh --deploy`
 on the merged `main` and reports in the merge report whether it pushed and
 whether the Lean render (`lean/`) was rebuilt or skipped. Skill:
-[`post-merge-rebuild`](../../.claude/skills/local/post-merge-rebuild.md). The
+[`post-merge-rebuild`](post-merge-rebuild.md). The
 dispatchable route is `build.yml`, which calls the platform's
 `folio-staging.yml` with `build_command: bash scripts/build-site.sh`.
 
@@ -60,6 +148,14 @@ dispatchable route is `build.yml`, which calls the platform's
 - **Combine related work into one branch / one PR. Minimize their creation.** Default to stacking commits on an existing in-flight branch when the new work shares a theme (detangler structural cleanup, watcher infrastructure, doc currency, etc.) with what's already there. Before creating a new branch, check whether the active branches host related scope — if yes, switch to that branch and add a commit there. Only spin a new branch when the work is genuinely unrelated (different domain) or when the existing branch is already large enough that adding more would hurt reviewer comprehension. Reviewers prefer one coherent 6-commit PR to six 1-commit PRs covering the same theme. Mirrors `.claude/skills/local/integration-watcher.md` §0a item 1 and item 3 ("cluster aggressively", "group a lot").
 - **Small-moderate fixes for related bugs ride on the active PR.** When working on PR X surfaces a bug in adjacent code (a sibling probe, an upstream stale witness, a producer-vs-manifest mismatch, an invalid Hecke representation in a related script, etc.), default to fixing it inline on PR X — do **not** spawn a new branch / PR Y unless the fix is large or in a clearly unrelated domain. The reviewer is already loaded on the area; an extra 1-3 commit fix is far cheaper to review than a separate PR that re-establishes the context. State the bug + chosen scope in the PR description or a top comment so the reviewer sees the rationale; file the lower-priority leftover (e.g. "centralise the Hoefsmit utility module") as a follow-up. This rule complements "combine related work into one branch" above, applying it specifically to bugs surfaced mid-review.
 ## Branch + PR workflow (STRICT — supersedes default "no auto-PR" guidance for this repo)
+
+**Ask before any math PR (owner card, 2026-12-07 18:47Z, *"Ask before any math PR"*).**
+A math PR is one that changes paper content (`folio/`), Lean, or a computed or
+scored result. Before opening one, post a decision card offering the PR (what it
+adds, what moves), and open it only on the owner's tap. This replaces the
+2026-12-03 rule that every new result opens a PR without asking. Branches,
+commits and pushes stay pre-authorised, and a PR that changes only process,
+tooling or docs (skills, scripts, ledgers, audits) still opens without asking.
 
 **Always create a branch and open a PR at the start of every work
 tranche.** Don't accumulate uncommitted work on `main` or on a stale
@@ -91,7 +187,7 @@ ephemeral.
    `claude/laurent-q-trace-optimization-2026-05-20`, not
    `claude/respond-to-user-2026-05-20`.
 
-2. **Open the PR FIRST — ASAP, and NEVER ask permission.** The PR
+2. **Open the PR FIRST — ASAP; for a math PR, after the owner's tap (box above).** The PR
    is the very first action after the first commit — before any
    further work. Create the branch, make the first commit (even a
    stub), open the PR immediately. Then continue working. The PR body
@@ -99,9 +195,10 @@ ephemeral.
    accumulate multiple commits before opening the PR** — the PR is
    the visibility artifact, not the code.
 
-   **Do NOT ask "want me to open the PR?" / "should I open a PR?".**
-   Asking is itself a policy violation: branch + PR creation carries a
-   standing authorization (supersession note above), so just do it.
+   **For a non-math PR, do NOT ask "want me to open the PR?".**
+   Branch + PR creation for process, tooling and docs carries a standing
+   authorization (supersession note above), so just do it. A math PR is
+   offered on a decision card first (owner card 2026-12-07).
    The branch, the commits, the push, and the PR are **all
    pre-authorized** — the only git action that ever requires explicit
    user permission is the **merge** (rule 7). If you catch yourself
@@ -179,30 +276,42 @@ ephemeral.
      terminates cleanly; future readers see the work, not the
      branch ceremony.
 
-   Exceptions (require explicit user instruction at merge time):
-   - **Squash** — **NEVER squash onto main unless the user gives
-     explicit per-PR permission** (owner directive, 2026-07-29).
-     "The branch looks noisy" is NOT sufficient justification —
-     clean the branch locally with `git rebase -i` and
-     rebase-merge the cleaned-up history instead. The only
-     acceptable trigger for squash is an explicit user message
-     like "squash this one" or "squash OK" on the specific PR.
-   - **Create a merge commit** when the PR is a sub-merge of
-     several already-merged sibling branches and the merge
-     commit serves as a navigable boundary marker.
+   Exceptions:
+   - **Merge commit when the rebase is refused** (owner card
+     2026-11-29, *"Land them with merge commits"*). GitHub refuses
+     rebase-merge once `main` has been merged into the branch; then
+     use `merge_method: "merge"`. Never force-push a linear rebase
+     onto another session's branch to avoid this. A merge commit is
+     also fine for a sub-merge of already-merged sibling branches.
+   - **Squash: never.** The swarm merge grants (2026-11-30 onward,
+     latest 2026-12-07) say "never squash"; no per-PR exception
+     remains. A noisy branch is cleaned by its own author before it
+     is handed over, not squashed at merge.
 
-   The standing-authorization rule for ALWAYS-PR (above) applies
-   here too: agents do not need to ask "which merge method?" each
-   time — default to rebase-merge. Do NOT auto-squash.
+   Agents do not ask "which merge method?": rebase-merge, a merge
+   commit when the rebase is refused, never squash.
 
    **Supersedes older guidance.** This rule overrides any
    conflicting merge-method recommendation that appears in
    `.claude/skills/local/*.md` skill documents. Where a skill
    (e.g. `integration-backlog.md`) historically suggested
-   `merge_method: "merge"` or `"squash"` as a default, those
-   options now apply only as the exceptions described above.
+   `merge_method: "merge"` or `"squash"` as a default: merge applies
+   only as the exception above, and squash never.
    Skill authors updating skill docs should refer to this rule
    rather than restating the policy in their own words.
+
+8b. **Generated indices are regenerated, never merged by hand.** On a
+   conflict in `folio/quantum-observable-universe/notation/definition-index.md`,
+   `volume-index-*.md` or `notation-sources.md`, resolve the conflict, then run
+   `bun scripts/gen-volume-indices.ts` and commit its output;
+   `bun scripts/gen-volume-indices.ts --check` must exit 0 before the head
+   goes to the merge steward. The same holds for every other generated file
+   (block `.jsonld` nodes: [`kg-update`](kg-update.md); ACCURACY.md:
+   [`accuracy-scorecard`](accuracy-scorecard.md); `references.bib`: keep both
+   sides in `folio/references/` and in ORDER in `folio/schema/references.ts`,
+   then `bun run scripts/check-references-bib.ts --write`). Keeping both sides
+   of `references.bib` by hand drops the closing brace between them, which
+   broke the bibliography three times on 2026-12-22.
 
 8a. **Draft → ready: ONE REST CALL, and READ THE STATUS CODE — a 403
    never clears, a 503 does. Never close-and-reopen a PR to get past

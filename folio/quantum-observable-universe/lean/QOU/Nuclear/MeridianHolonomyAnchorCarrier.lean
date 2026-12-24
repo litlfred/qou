@@ -84,7 +84,7 @@ they order magnitudes), which is the correct wall placement.
 
 namespace QOU.QBeta.MeridianHolonomyAnchorCarrier
 
-open QOU.QBeta.BarParityZeta4Swap
+open BarParityZeta4Swap
 open QOU.Knot.CuspShapeBarParity
 
 /-- **Boost-hyperbola sensitivity identity.** The logarithmic `q`-sensitivity of
@@ -95,7 +95,7 @@ exactly by the boost hyperbola `barEven² − barOdd² = 4` to
 theorem sensitivity_sq {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
     (hodd : barOdd q ≠ 0) :
     (barEven q / barOdd q) ^ 2 = 1 + 4 / (barOdd q) ^ 2 := by
-  have hhyp : barEven q ^ 2 - barOdd q ^ 2 = 4 := holonomy_hyperbola hq
+  have hhyp : barEven q ^ 2 - barOdd q ^ 2 = 4 := holonomy_hyperbola hq.isUnit
   have hodd2 : (barOdd q) ^ 2 ≠ 0 := pow_ne_zero 2 hodd
   field_simp
   linear_combination hhyp

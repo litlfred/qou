@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Monoidal
+import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
 
 /-!
 # The braiding of `D_ℏ`: definition, inverse, equivariance, naturality
@@ -44,16 +45,6 @@ theorem commute_expi {L : Type*} [Fintype L] [DecidableEq L] {X M : EndL L} (h :
     Commute X (expi M) :=
   Commute.exp_right ℂ (h.smul_right _)
 
-/-- The blocks of `X ⊗ Y`. -/
-def bL (X Y : Obj) : Finset (Leaves (tensor X Y)) := univ.map Function.Embedding.inl
-def bR (X Y : Obj) : Finset (Leaves (tensor X Y)) := univ.map Function.Embedding.inr
-
-theorem disj_bLR (X Y : Obj) : Disjoint (bL X Y) (bR X Y) := by
-  rw [Finset.disjoint_left]; intro k; rcases k with k | k <;> simp [bL, bR]
-
-/-- The braiding legs `X ⊗ Y ≃ Y ⊗ X`. -/
-def swapLegs (X Y : Obj) : Leaves (tensor X Y) ≃ Leaves (tensor Y X) := Equiv.sumComm _ _
-
 variable (c : ℂ)
 
 /-- The braiding matrix. -/
@@ -72,13 +63,6 @@ theorem βinv_mul_βmat (X Y : Obj) : βinv c X Y * βmat c X Y = 1 := by
   rw [βmat, βinv, Matrix.mul_assoc, ← Matrix.mul_assoc (reidx _), reidx_mul,
     Equiv.self_trans_symm, reidx_refl, Matrix.one_mul, expi_neg_mul_expi]
 
-theorem commute_diag_tsl {L : Type*} [Fintype L] [DecidableEq L] {S T : Finset L}
-    (h : Disjoint S T) (a : Matrix (Fin 2) (Fin 2) ℂ) : Commute (diag L a) (tsl S T) := by
-  have e : tsl S T = tB ℂ 2 S T - ((1 / 2 : ℂ) * (S.card * T.card : ℕ)) • 1 := by
-    rw [tB_eq_tsl h]; abel
-  rw [e]
-  exact ((commute_tB_diag S T a).symm).sub_right ((Commute.one_right _).smul_right _)
-
 theorem equivariant_βmat (X Y : Obj) : Equivariant (βmat c X Y) := by
   intro a _
   rw [ρ_eq_diag, ρ_eq_diag, βmat, ← Matrix.mul_assoc, ← reidx_diag, Matrix.mul_assoc,
@@ -91,21 +75,6 @@ theorem equivariant_βinv (X Y : Obj) : Equivariant (βinv c X Y) := by
     Matrix.mul_assoc, Matrix.mul_assoc]
   congr 1
   exact (reidx_diag (swapLegs X Y).symm a).symm
-
-theorem blk_bL (X Y : Obj) (a : Matrix (Fin 2) (Fin 2) ℂ) :
-    blk (bL X Y) a = kron (ρ X a) (1 : EndL (Leaves Y)) := by
-  rw [bL, blk_inl, blk_univ, ρ_eq_diag]
-
-theorem blk_bR (X Y : Obj) (a : Matrix (Fin 2) (Fin 2) ℂ) :
-    blk (bR X Y) a = kron (1 : EndL (Leaves X)) (ρ Y a) := by
-  rw [bR, blk_inr, blk_univ, ρ_eq_diag]
-
-theorem reidx_swap_kron {X₁ X₂ Y₁ Y₂ : Obj} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) :
-    reidx (swapLegs Y₁ Y₂) * kron f.1 g.1 = kron g.1 f.1 * reidx (swapLegs X₁ X₂) := by
-  ext y x
-  rw [reidx_mul_apply, mul_reidx_apply]
-  simp only [kron_apply, mul_comm]
-  rfl
 
 /-- **Naturality of the braiding** (matrix form). -/
 theorem βmat_natural {X₁ X₂ Y₁ Y₂ : Obj} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) :

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-07T16:33:25.572429+00:00",
-  "commitSha": "38c702feb491aeee7bea215cb83542a1e48c2876",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-07T03:52:21.212037+00:00",
+  "commitSha": "ff94afa3721669f6a4699e8b7772f488e32aad0a",
   "assertions": [
     {
       "name": "bar_symmetry_identity_holds",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 24,
+  "durationMs": 17,
   "computation": "derived-chi-catalogue-bar-symmetry-audit",
   "scriptFile": "derived_chi_catalogue_bar_symmetry_audit.py",
   "scriptHash": "18efb2d89d9d",
-  "scriptCommitSha": "7d3351311104106fb9464799a1a8b36baaed3cff",
+  "scriptCommitSha": "a45a9cb256e0820e17514f0879c80ba2585cfafb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,12 +25,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
+  },
+  "invocation": {
+    "argv": [
+      "computations/derived_chi_catalogue_bar_symmetry_audit.py"
+    ],
+    "reproduce": "python3 -u computations/derived_chi_catalogue_bar_symmetry_audit.py"
   },
   "description": "Verifies the bar-conjugate identity χ^{λᵀ}(T_β) = ε(β) · χ^λ(T_β)|_{q → −q⁻¹} on the 715-cell derived-χ catalogue. If the identity holds with a stable sign rule, the catalogue sweep can be ~halved in compute.",
   "data": {

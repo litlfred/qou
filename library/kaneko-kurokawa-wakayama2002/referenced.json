@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "A variation of Euler's approach to values of the Riemann zeta function",
+    "date": "2002",
+    "version": "arXiv v2",
+    "document_number": "arXiv:math/0206171",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/0206171v2.pdf",
+    "sha256": "4bcafc858a6f58aa104c7c7df1fd1ee8b4aa2711c8650a7d2e70447a848635f5",
+    "bytes": 156311,
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "mtime": "2026-12-04T17:32:07Z"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/0206171v2.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (arXiv or publisher)",
+      "url": "https://arxiv.org/abs/math/0206171"
+    }
+  ]
+}

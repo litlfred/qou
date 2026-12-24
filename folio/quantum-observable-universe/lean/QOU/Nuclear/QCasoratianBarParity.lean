@@ -39,9 +39,8 @@ Sorry-free.
 (Garoufalidis–Lê, the colored-Jones function is q-holonomic — the order-2
 recurrence whose Casoratian this file studies).
 -/
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 namespace QOU.QBeta
@@ -99,16 +98,33 @@ theorem casoratian_ratio_bar_invariant (q x qi xi : R)
   have hD := casDen_reciprocal q x qi xi hq hx
   linear_combination casDen qi xi * hN - casNum qi xi * hD
 
-/-- **`Field` corollary (literal ratio form).** Over a field, with `q, x ≠ 0`, the
-    bar-involution `q ↦ q⁻¹, x ↦ x⁻¹` fixes the ratio `casNum/casDen`. Derived from
-    the division-free `casoratian_ratio_bar_invariant` above; a convenience
-    restatement, not the primary result. -/
-theorem casoratian_ratio_bar_self_reciprocal {K : Type*} [Field K]
-    (q x : K) (hq : q ≠ 0) (hx : x ≠ 0) (hd : casDen q x ≠ 0)
-    (hd' : casDen q⁻¹ x⁻¹ ≠ 0) :
-    casNum q⁻¹ x⁻¹ / casDen q⁻¹ x⁻¹ = casNum q x / casDen q x := by
-  rw [div_eq_div_iff hd' hd]
-  linear_combination casoratian_ratio_bar_invariant q x q⁻¹ x⁻¹
-    (mul_inv_cancel₀ hq) (mul_inv_cancel₀ hx)
+/-- **Invertible-denominator corollary (unit ratio form over `[CommRing R]`).**
+When `q, x : Rˣ` and the denominators `casDen q x` and `casDen q⁻¹ x⁻¹` are
+represented by units `d, dBar : Rˣ`, the bar involution `q ↦ q⁻¹, x ↦ x⁻¹`
+fixes the ratio `casNum · casDen⁻¹`. -/
+theorem casoratian_ratio_bar_self_reciprocal
+    (q x d dBar : Rˣ)
+    (hd : (d : R) = casDen (q : R) (x : R))
+    (hdBar : (dBar : R) = casDen ((q⁻¹ : Rˣ) : R) ((x⁻¹ : Rˣ) : R)) :
+    casNum ((q⁻¹ : Rˣ) : R) ((x⁻¹ : Rˣ) : R) * ((dBar⁻¹ : Rˣ) : R) =
+      casNum (q : R) (x : R) * ((d⁻¹ : Rˣ) : R) := by
+  have hd_inv : casDen (q : R) (x : R) * ((d⁻¹ : Rˣ) : R) = 1 := by
+    rw [← hd]; exact d.mul_inv
+  have hdb_inv : casDen ((q⁻¹ : Rˣ) : R) ((x⁻¹ : Rˣ) : R) * ((dBar⁻¹ : Rˣ) : R) = 1 := by
+    rw [← hdBar]; exact dBar.mul_inv
+  have hinv := casoratian_ratio_bar_invariant (q : R) (x : R)
+    ((q⁻¹ : Rˣ) : R) ((x⁻¹ : Rˣ) : R) q.mul_inv x.mul_inv
+  calc
+    casNum ((q⁻¹ : Rˣ) : R) ((x⁻¹ : Rˣ) : R) * ((dBar⁻¹ : Rˣ) : R)
+        = casNum ((q⁻¹ : Rˣ) : R) ((x⁻¹ : Rˣ) : R) *
+            (casDen (q : R) (x : R) * ((d⁻¹ : Rˣ) : R)) * ((dBar⁻¹ : Rˣ) : R) := by
+            rw [hd_inv, mul_one]
+    _ = (casNum ((q⁻¹ : Rˣ) : R) ((x⁻¹ : Rˣ) : R) * casDen (q : R) (x : R)) *
+          ((d⁻¹ : Rˣ) : R) * ((dBar⁻¹ : Rˣ) : R) := by ring
+    _ = (casNum (q : R) (x : R) * casDen ((q⁻¹ : Rˣ) : R) ((x⁻¹ : Rˣ) : R)) *
+          ((d⁻¹ : Rˣ) : R) * ((dBar⁻¹ : Rˣ) : R) := by rw [hinv]
+    _ = casNum (q : R) (x : R) * ((d⁻¹ : Rˣ) : R) *
+          (casDen ((q⁻¹ : Rˣ) : R) ((x⁻¹ : Rˣ) : R) * ((dBar⁻¹ : Rˣ) : R)) := by ring
+    _ = casNum (q : R) (x : R) * ((d⁻¹ : Rˣ) : R) := by rw [hdb_inv, mul_one]
 
 end QOU.QBeta

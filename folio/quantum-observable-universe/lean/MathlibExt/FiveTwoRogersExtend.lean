@@ -72,7 +72,7 @@ the `DilogReflection` cone.
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
-namespace QOU.QBeta.FiveTwoRogersExtend
+namespace FiveTwoRogersExtend
 
 variable (c : ℝ) (f : ℝ → ℝ)
 
@@ -160,4 +160,4 @@ theorem extend_reflection_eq {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1)
   have h := extend_reflection c f hx0 hx1 hrefl
   linarith
 
-end QOU.QBeta.FiveTwoRogersExtend
+end FiveTwoRogersExtend

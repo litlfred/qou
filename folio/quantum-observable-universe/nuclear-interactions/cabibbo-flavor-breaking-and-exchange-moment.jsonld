@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cabibbo-flavor-breaking-and-exchange-moment",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cabibbo-flavor-breaking-and-exchange-moment",
+  "kind": "proposition",
+  "title": "Pre-fibre $\\mathrm{SU}(3)_F$ Ademollo--Gatto $q$-octet Cayley Cabibbo dressing and Siegert--Miyazawa two-body exchange magnetic-current split",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/def-constituent-magnetic-moment",
+    "papers/quantum-observable-universe/blocks/prop-magnetic-axial-joint-closure",
+    "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cabibbo-flavor-breaking-and-exchange-moment"
+  ],
+  "cites": [
+    "references/ademollo-gatto1964",
+    "references/cabibbo1963",
+    "references/gellmannoakesrenner1968",
+    "references/siegert1937",
+    "references/miyazawa1951"
+  ],
+  "tags": [
+    "cabibbo",
+    "ademollo-gatto",
+    "su3-flavor",
+    "magnetic-moment",
+    "siegert-theorem",
+    "exchange-current",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment.cabibbo_flavor_breaking_and_exchange_moment_package",
+  "text": "cabibbo-flavor-breaking-and-exchange-moment.md",
+  "leanSource": "cabibbo-flavor-breaking-and-exchange-moment.lean",
+  "provenance": "authored"
+}

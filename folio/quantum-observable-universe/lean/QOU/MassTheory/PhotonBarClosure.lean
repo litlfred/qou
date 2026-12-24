@@ -26,6 +26,8 @@
 import QOU.StandardModel.Photon
 import QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
+noncomputable section
+
 namespace QOU.MassTheory.PhotonBarClosure
 
 open QOU.Photon

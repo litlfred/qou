@@ -1,11 +1,11 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Ring.Basic
 
 /-!
 # QOU.BraidsKnots.ReebBundleComplementEqualsVolume
 
 **Proposition** ([`prop:reeb-bundle-complement-equals-volume`](../../../mass-theory/reeb-bundle-complement-equals-volume.md)),
-conditional on [`conj:mass-volume-factorization`](../../../mass-theory/mass-volume-factorization.md).
+conditional on `conj:mass-volume-factorization` (retired to fsh-guts 2026-12-07, `retired-blocks/mass-theory/2026-12-07/`).
 
 *Let `𝓡_p ≅ S³` be the Reeb bundle and `K_β` the closure of the colour-tube
 trajectory under `β ∈ B₃`.  The categorical Markov-trace observable equals
@@ -17,7 +17,7 @@ the JSJ-graded sum over the hyperbolic pieces `P_i` of the knot complement
 ## 2026-09-03 — a second class of the same name, and the JSJ sum collapsed
 
 This file declared `QOU.BraidsKnots.MassVolumeFactorization` with three
-fields — `markov_trace : ℝ`, `jsj_volume_sum : ℝ`, and
+fields — `markov_trace : K`, `jsj_volume_sum : K`, and
 `factorization_identity : markov_trace = jsj_volume_sum` — and
 `ReebBundleComplementEqualsVolume` returned that field.  It cited AGENTS.md
 §3b-cond for the pattern, and it is the case §3b-cond **item 5** forbids: the
@@ -27,7 +27,7 @@ are chosen by the instance).
 
 **The conjecture already has a carrier, and this was a second one under the
 same name.**
-[`QOU.ParticleInteractions.MassVolumeFactorization`](../../../mass-theory/mass-volume-factorization.lean)
+`QOU.ParticleInteractions.MassVolumeFactorization` (retired to fsh-guts 2026-12-07)
 is the real one, and it has the shape §3b-cond actually describes:
 parameterised over the link configuration `K` and strand count `n`, with
 `density`, `volume` and `mass` as **functions on `K`** and
@@ -68,22 +68,26 @@ supplies.  The substantive bridge lives in `QOU.PhiQJSJ.bridge`.
 Bean `qou-z9ws`.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/reeb-bundle-complement-equals-volume.md
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/mass-volume-factorization.md
 -/
 
 namespace QOU.BraidsKnots
+
+/-! Base ring (§7c): the values live in any commutative ring `R`; the real
+hyperbolic volume is one realisation, behind the cut. No `ℝ`. -/
+
+variable {R : Type*} [CommRing R]
 
 /-- **The claim of `prop:reeb-bundle-complement-equals-volume`**, as a
 proposition over caller-supplied data:
 
     tr_M(ρ(β)) = Σ_{P_i ∈ hyperbolicPieces} ρ_F(P_i) · V_hyp(P_i).
 
-**Named, not asserted**, and conditional on `conj:mass-volume-factorization`.
+**Named, not asserted**, and conditional on the mass-volume factorization (retired to fsh-guts 2026-12-07).
 The sum is explicit rather than collapsed into one scalar — see the module
 docstring for why that distinction is the proposition's content. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/reeb-bundle-complement-equals-volume.md
 def ReebBundleComplementEqualsVolume {P : Type} (hyperbolicPieces : Finset P)
-    (rhoF volHyp : P → ℝ) (markovTrace : ℝ) : Prop :=
+    (rhoF volHyp : P → R) (markovTrace : R) : Prop :=
   markovTrace = hyperbolicPieces.sum (fun p => rhoF p * volHyp p)
 
 /-- **The Seifert-fibered case, derived**: no hyperbolic piece ⇒ the
@@ -94,7 +98,7 @@ leaving a Seifert-fibered complement where `V_hyp = 0`"* — obtained from the
 graded sum rather than assumed. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/reeb-bundle-complement-equals-volume.md
 theorem markovTrace_eq_zero_of_no_hyperbolic_pieces {P : Type}
-    {rhoF volHyp : P → ℝ} {markovTrace : ℝ}
+    {rhoF volHyp : P → R} {markovTrace : R}
     (h : ReebBundleComplementEqualsVolume (∅ : Finset P) rhoF volHyp
           markovTrace) :
     markovTrace = 0 := by
@@ -108,7 +112,7 @@ because an empty piece set and a set of volume-zero pieces are different
 geometric situations that happen to share a conclusion. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/reeb-bundle-complement-equals-volume.md
 theorem markovTrace_eq_zero_of_volumes_vanish {P : Type}
-    {hyperbolicPieces : Finset P} {rhoF volHyp : P → ℝ} {markovTrace : ℝ}
+    {hyperbolicPieces : Finset P} {rhoF volHyp : P → R} {markovTrace : R}
     (hvol : ∀ p ∈ hyperbolicPieces, volHyp p = 0)
     (h : ReebBundleComplementEqualsVolume hyperbolicPieces rhoF volHyp
           markovTrace) :
@@ -121,9 +125,9 @@ theorem markovTrace_eq_zero_of_volumes_vanish {P : Type}
 named rather than carried as a `sorry`.
 
 With no hyperbolic pieces the sum is empty, so a nonzero observable fails. -/
-theorem not_ReebBundleComplementEqualsVolume_of_free_data :
+theorem not_ReebBundleComplementEqualsVolume_of_free_data [Nontrivial R] :
     ¬ ReebBundleComplementEqualsVolume (∅ : Finset ℕ)
-        (fun _ => 0) (fun _ => 0) 1 := by
-  simp [ReebBundleComplementEqualsVolume]
+        (fun _ => (0 : R)) (fun _ => 0) 1 := by
+  simpa [ReebBundleComplementEqualsVolume] using (one_ne_zero (α := R))
 
 end QOU.BraidsKnots

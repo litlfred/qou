@@ -1,0 +1,24 @@
+PASS P1 y3=[4]/[2]^3
+PASS P1 y21=1/[2]^2
+PASS P1 y111=0
+PASS P2 y_(n)=h_n(p) for n<=12
+PASS P2 p+ + p- = 1
+PASS P2 Markov branching, all two-row shapes n<=10
+PASS P2 e_1=y_(1)=1, e_2=y_(11)=1/[2]^2
+PASS P3 Y(s)*sum(-s)^k y_(1^k)=1 to order 14
+PASS P4 H_q=Y(-h)
+PASS P4 1/H_q = sum y_(1^k) h^k
+PASS P4 left twin Y(h)=1/(1-h+o^2)
+PASS P5 zb=z(1/q)
+PASS P5 z=q(1+o)/2
+PASS P5 1+o=2z/q
+PASS P5 -o=(zb-z)/[2]
+PASS P5 h=z(q)-z(1/q)
+PASS P6 y_(n+1)=p+ y_n + p-^(n+1)
+PASS P8 D6=25/49 differs from H_q=50/143 and (1+o)^-2=25/64
+PASS P8 D7=625/1036 differs from H_q=50/143 and (1+o)^-2=25/64
+PASS P8 D8=1036/625 differs from H_q=50/143 and (1+o)^-2=25/64
+PASS P8 D9=-50/7 differs from H_q=50/143 and (1+o)^-2=25/64
+PASS P7 stabilisation sum 1/(1-tz) differs from H_q at q=2
+PASS P9 Y(s)=1/((1-s p+)(1-s p-))
+23/23 pass

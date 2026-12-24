@@ -1,0 +1,171 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "fr",
+ "note": "Refresh 2026-12-04: the 7 Key results segments rewritten in plain voice (qou#11245). Machine translations by an agent, back-translated blind by a second agent that saw only the target text, adjudicated against the English. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 1,
+   "segment": "K01",
+   "locale": "fr",
+   "backTranslation": "Each result below says clearly what is proved from the axioms, what rests on a named hypothesis or a modeling choice, and what remains open. The <a0>precision dashboard</a0> records each numerical comparison with experiment.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Status words (proved, Conditional/conditional, selected, still open, not a prediction, modelling choices, derived), every number, math span and link tag survive the blind round trip.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 3,
+   "segment": "K03",
+   "locale": "fr",
+   "backTranslation": "Spin, charge and circuits come out of the rules. One starts from very little. There are processes that one can chain one after the other. There is a non-degenerate trace (a way of closing a process back into a loop and reading a number from it). And there is a way of observing the result in the form of vectors (modules over a commutative ring). One asks for two more things: volumes behave classically, and probabilities add (unitarity, which here emerges instead of being posited). Then the smallest interesting state space is forced to be of dimension two, like the two faces of a coin. This fact alone gives spin $1/2$ with its quantum symmetry $\\mathrm{SU}_q(2)$; electric charge in exact integer units, counted by the torsion of a braid (its twisting); Kirchhoff's laws for the currents that meet where the strands join; the vector product of three-dimensional space; and a discrete form of Maxwell's equations on a mesh of cells. All this is proved from the axioms.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Status words (proved, Conditional/conditional, selected, still open, not a prediction, modelling choices, derived), every number, math span and link tag survive the blind round trip.",
+   "uncertainties": [
+    "'torsion' in the main clause, 'vrillage' (twisting) in the parenthesis."
+   ]
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 5,
+   "segment": "K05",
+   "locale": "fr",
+   "backTranslation": "Particles are braids, and confinement is a knot that cannot come undone. In this model, each particle is a braid, strands that wind around one another, and it changes only by local moves of these strands. A proton or a neutron is made of three strands woven according to the Borromean pattern: three rings locked together while no pair is linked. Its stability signature (the trace characters of its irreducible pieces remain positive) holds over a whole algebraic window of values around $q_0$. The electron is also a three-strand braid, and it never comes undone, for any $q > 0$. By multiplying pairs of photons together, one obtains all the elementary ways in which three strands can interact. Asking for the simplest option fixes the Borromean core, in its electrically neutral channel. The rest is not derived: $27$ precise choices of braid words and of states are modeling choices, each listed by its name in <a0>Named choices</a0>.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Status words (proved, Conditional/conditional, selected, still open, not a prediction, modelling choices, derived), every number, math span and link tag survive the blind round trip.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 7,
+   "segment": "K07",
+   "locale": "fr",
+   "backTranslation": "Mass ratios from three calibrations and no fit. Three measured data calibrate the model, and nothing else is tuned. The main one is a single number, $q_0 \\approx 1.10998$, which says how far the algebra departs from the ordinary case $q = 1$; it is fixed by the ratio of the masses of the proton and the electron. This number fixed, one takes the only cyclic trace (a trace to which it is all the same where the loop begins) on the two-dimensional space that carries the three generations of particles (<a0>post-transcription generation weight</a0>). It gives a derived ratio of the masses of the tau and the electron of about $3477.44$. The measured value is $3477.23 \\pm 0.23$: the two are within $0.006\\%$ of each other ($61$ parts per million), at less than one standard deviation, the measurement's own error bar. Two other agreements carry a reservation. The muon mass comes out right to within $0.000021\\%$ ($211$ parts per billion) from the relation of the connector in eight evaluated at $q_0$, but this result is conditional on two structural integers of the proton relation. The ratio of the masses of the charged kaon and the pion agrees to within $0.000005\\%$ ($51$ parts per billion), but its fusion channel was selected in a finite sweep instead of being derived as the only option. Not everything works: the neutron–proton mass difference of an isolated nucleon comes out $35\\%$ too small ($486$ parts per million of the neutron rest mass), and the reason remains open. A separate nine-strand amplitude for the $\\beta^-$ decay of the neutron (a neutron that becomes a proton by emitting an electron) gives a released energy $Q_{\\beta^-}(n) \\approx 0.78140\\;\\mathrm{MeV}$ against $0.782334\\;\\mathrm{MeV}$ measured (to within $0.12\\%$). This value is Conditional: it rests on three named conjectures (C9-F, C9-H and C9-Λ) and on an energy scale selected among the scales of the corpus; it is therefore not a prediction.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Status words (proved, Conditional/conditional, selected, still open, not a prediction, modelling choices, derived), every number, math span and link tag survive the blind round trip.",
+   "uncertainties": [
+    "'connecteur en huit' = 'connector in eight' (odd; presumably figure-eight). 'sort juste' ambiguous: 'comes out right' or 'comes out just'. 'Conditionnelle' capitalized mid-sentence."
+   ]
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 9,
+   "segment": "K09",
+   "locale": "fr",
+   "backTranslation": "The intensity of electromagnetism. The fine-structure constant $\\alpha$ measures the strength with which light and electric charge interact, and $1/\\alpha$ is close to $137$. At $q_0$, by adding the corrections loop by loop on the four-handle surface (of genus four), one obtains $1/\\alpha \\approx 137.03599913$ after one loop and $137.035999174$ after two, against $137.035999177$ measured. That is to within $0.37$ and $0.024$ parts per billion, i.e. $2.4$ and $0.16$ standard deviations. A companion fixed-point equation (an equation whose answer is fed back into itself) gives the electroweak scale to within $29$ parts per billion ($0.11$ standard deviation). Both results are conditional: they rest on named premises on the way the loops assemble, or on the fixed point, and these proofs remain open. Neither yet reaches the target that the monograph sets itself, an error of one hundredth of the experimental uncertainty.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Status words (proved, Conditional/conditional, selected, still open, not a prediction, modelling choices, derived), every number, math span and link tag survive the blind round trip.",
+   "uncertainties": [
+    "'(0.11 écart-type)' singular."
+   ]
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 11,
+   "segment": "K11",
+   "locale": "fr",
+   "backTranslation": "Nuclei, the loops of the network, and where fusion stalls. Imagine a nucleus as a network of strands, a bit like a circuit of resistors. Take the smallest nuclei, with four nucleons or fewer ($A \\le 4$). There, a classical network of pairwise links cannot, it is proved, bind helium-4 strongly enough: a passive resistor network is concave (adding links yields less and less), and that forbids it. Loops where the order matters (non-abelian loops) can reroute the current and raise the weights of four-body loops above $8$. Now add the cubic factor $(1 - q^{-1})^{-3}$ coming from the <a0>holonomy loop currents</a0>, currents that circulate along closed loops. Then three-dimensional cells in the shape of tetrahedra reproduce the binding of helium-4 to within $3.7\\%$, starting from a deuteron scale selected by a finite sweep of channels. Over $2{,}542$ measured nuclides, the three-dimensional $q$-tetrahedral network has no fitted parameter, but it is conditional on its three-strand port ceiling and on its linear spectral measure. It gives nuclear binding energies with a median error of $5.7\\%$ (mean of $7.6\\%$). It reproduces the gaps at mass $5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) and at mass $8$ (${}^8\\mathrm{Be}$), where no bound nucleus exists: the gaps that nucleosynthesis (the making of heavier elements) must cross. It predicts that $11$ of the $12$ light-ion fusion fuels release energy. Closing an equatorial belt of strands at the magic numbers $(82, 126)$, headcounts where nuclei are particularly stable, gives the $\\alpha$ decay energy of ${}^{212}\\mathrm{Po}$ to within $9.3\\%$. Remaining open: the composite $\\beta^-$ decay energies ($60\\%$ median error over $1{,}009$ transitions) and the complete scheme of $\\alpha$ emitters over $1{,}051$ heavy nuclides.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Status words (proved, Conditional/conditional, selected, still open, not a prediction, modelling choices, derived), every number, math span and link tag survive the blind round trip.",
+   "uncertainties": [
+    "'cale' = stalls (as an engine). 'effectifs' = headcounts/numbers of members, an odd word for 'counts'. 'des 12' = 'of the 12' (definite)."
+   ]
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 13,
+   "segment": "K13",
+   "locale": "fr",
+   "backTranslation": "Collisions, fluids and random motion. Two nucleons graze each other with too little energy to rewrite links. The resistance of the strand network (convex in shape) then gives a slight attraction, then a hard core that sends them back and stiffens. That corresponds to the opposite signs of the triplet and singlet nucleon–nucleon scattering lengths (the low-energy measure of the way two nucleons scatter [each other]), even if their conversion into femtometers remains open. Passing to the scale of a continuum, braided whirlpools/vortices carried off together give a $q$-deformed Navier–Stokes equation, the equation of the flow of fluids; the value of its kinematic viscosity (how runny the fluid is) remains open. Finally, the <a0>Markov trace</a0> induces a discrete quantum diffusion process: a random walk at the quantum level.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_0151ZZJw8so5Cbv9qp9dk4Rd"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Status words (proved, Conditional/conditional, selected, still open, not a prediction, modelling choices, derived), every number, math span and link tag survive the blind round trip.",
+   "uncertainties": [
+    "'se diffusent' reflexive, could be 'scatter each other'. 'tourbillons' = whirlpools/vortices. 'emportés' = carried off/swept away."
+   ]
+  }
+ ]
+}

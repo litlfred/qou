@@ -1,0 +1,21 @@
+clasp identity (tau(s^2)-(1+h))/2 - (z-1)h/2 = 0;  tau(s^2-s+s^-1) - (1+(z-1)h) = 0
+alpha(q0) = -0.040485777340642765017  (convention D)
+n=3 s x s     charpoly = (-lam*q**2 - lam + q**4 + 1)*(-lam*q**2 - lam + q**4 - q**2)/(q**2 + 1)**2
+     eigenvalue (q**4 + 1)/(q**2 + 1)  (x1),  real: True,  at q0: 1.128088744114353786135732
+     eigenvalue q**2*(q - 1)*(q + 1)/(q**2 + 1)  (x1),  real: True,  at q0: 0.1280887441143537861357321
+n=3 s x s^-1  charpoly = lam*(lam - 1)
+     eigenvalue 1  (x1),  real: True,  at q0: 1.000000000000000000000000
+     eigenvalue 0  (x1),  real: True,  at q0: 0
+n=3 s^-1 x s  charpoly = lam*(lam - 1)
+     eigenvalue 1  (x1),  real: True,  at q0: 1.000000000000000000000000
+     eigenvalue 0  (x1),  real: True,  at q0: 0
+n=4 s x s     charpoly = (-lam*q**2 - lam + q**4 + 1)**2*(-lam*q**2 - lam + q**4 - q**2)**4/(q**2 + 1)**6
+     eigenvalue (q**4 + 1)/(q**2 + 1)  (x2),  real: True,  at q0: 1.128088744114353786135732
+     eigenvalue q**2*(q - 1)*(q + 1)/(q**2 + 1)  (x4),  real: True,  at q0: 0.1280887441143537861357321
+n=4 s x s^-1  charpoly = lam**4*(lam - 1)**2
+     eigenvalue 1  (x2),  real: True,  at q0: 1.000000000000000000000000
+     eigenvalue 0  (x4),  real: True,  at q0: 0
+n=4 s^-1 x s  charpoly = lam**4*(lam - 1)**2
+     eigenvalue 1  (x2),  real: True,  at q0: 1.000000000000000000000000
+     eigenvalue 0  (x4),  real: True,  at q0: 0
+tau(s^2) = 1 + h z = (q**4 + 1)/(q**2 + 1) ; h z = q**2*(q - 1)*(q + 1)/(q**2 + 1)

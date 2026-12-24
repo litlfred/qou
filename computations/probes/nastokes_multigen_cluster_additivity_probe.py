@@ -129,6 +129,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
@@ -452,7 +453,7 @@ def mp_verdict(shape, q, word, subset, gp):
 # 5.  Main
 # ---------------------------------------------------------------------------
 
-ISOTOPES = [("D", 1, 1), ("T", 1, 2), ("He3", 2, 1), ("He4", 2, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "He3", "He4")]
 # lambda |- 12, moderate dim, both 2-row and >= 3-row (the stratum Delta_lambda
 # lives on).  n = 12 = 3*4, so the A = 2, 3, 4 words all embed in ONE algebra
 # and their operators are directly comparable.

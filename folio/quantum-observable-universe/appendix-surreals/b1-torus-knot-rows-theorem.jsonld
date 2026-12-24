@@ -12,21 +12,22 @@
   ],
   "label": "prop:b1-torus-knot-rows-theorem",
   "kind": "proposition",
-  "title": "The depth correspondence is theorem-level at the torus-knot rows (Bloch--Suslin + Garoufalidis--Lê)",
+  "title": "Period depths at the torus-knot rows",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-b1-figure-8-row-theorem"
+    "papers/quantum-observable-universe/blocks/rem-b1-figure-8-row-depth-reading",
+    "papers/quantum-observable-universe/blocks/prop-torus-links-not-hyperbolic"
   ],
   "cites": [
-    "references/bloch2000",
-    "references/suslin1991"
+    "references/kashaev-tirkkonen2014",
+    "references/neumann2004",
+    "references/dubois-kashaev2007"
   ],
   "tags": [
     "B1-discharge",
     "torus-knots",
-    "garoufalidis-le",
+    "kashaev-tirkkonen",
     "chern-simons-rational",
     "tate-twist",
-    "theorem-level",
     "graded-mikusinski"
   ],
   "leanRef": "qou:QOU.AppendixSurreals.B1TorusKnotRowsTheorem.b1_torus_knot_rows",

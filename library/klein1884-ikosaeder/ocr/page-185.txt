@@ -1,0 +1,53 @@
+176 ll, 2. Geometrische Interpretation.
+
+betrachtet man als homogene Liniencoordinaten sümmtliche zweigliedrige
+Determinanten, die sich aus den Coordinaten dieser Punkte zusammen-
+setzen lassen.
+
+Legen wir zunächst, um bei der gebräuchlichen Darstellung zu
+bleiben, ein Coordinatentetraeder zu Grunde. Wir bezeichnen dann
+die Coordinaten von X, Y folgendermassen:
+
+X, X, X, X; Y, Y, I, Yu
+
+setzen:
+
+(19) Pr = X Kai YıXı
+und haben zuvörderst:
+
+(20) Pr = — Mi,
+
+wodurch die zwölf verschiedenen p;x, die es gibt, auf sechs .linear
+unabhängige zurückgebracht werden, für welche wir etwa folgende
+auswählen wollen:
+
+(21) Pız» Pıs> Pıar Por Pas, Pax
+Zwischen diesen besteht dann noch die leicht zu erweisende Identität:
+(22) P= PP + PısPaa + PP =.
+
+Zwei Linien p, p’ schneiden sich, wenn eine bilineare Relation
+zwischen ihren Coordinaten statthat, die man kurzweg folgendermassen
+bezeichnen kann:
+
+(@3) Ipir:
+
+20 5;
+die Summation hat sich dabei über die sechs Combinationen (21) zu
+erstrecken. Offenbar ist dies keineswegs die allgemeine lineare Glei-
+chung für die 9:x, denn auch’ die 9, sind einer Identität von der
+Form (22) unterworfen. Indem wir unter a; beliebige Grössen ver-
+stehen und an der Tabelle (21) festhalten, wollen wir die in Rede
+stehende allgemeine Gleichung in Dsender Form schreiben
+
+(24) Dan 0.
+
+re
+Die Gesammtheit der geraden Linien, welche eine solche Gleichung
+befriedigen, ist das, was Plücker einen linearen Complex genannt, übri-
+gens Möbius bereits 1833 in ausführlicher Weise diseutirt hat*). Mit
+den geometrischen Eigenschaften des linearen Complexes werden wir
+uns hier nicht weiter beschäftigen. Wir wollen nur noch verabreden,
+dass wir die Coeffieienten a;, als Coordinaten des. linearen Complexes
+
+*) Crelle’s Journal Bd. X: Ueber eine besondere Art dualer Verhältnisse zwi-
+schen Figuren im Raume.

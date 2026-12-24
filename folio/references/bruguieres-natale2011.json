@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bruguieres-natale2011",
+  "type": "article-journal",
+  "title": "Exact sequences of tensor categories",
+  "author": [
+    {
+      "family": "Bruguières",
+      "given": "Alain"
+    },
+    {
+      "family": "Natale",
+      "given": "Sonia"
+    }
+  ],
+  "container-title": "International Mathematics Research Notices",
+  "volume": "2011",
+  "issue": "24",
+  "page": "5644-5705",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.1093/imrn/rnq294",
+  "URL": "https://doi.org/10.1093/imrn/rnq294"
+}

@@ -12,18 +12,22 @@
   ],
   "label": "lem:categorical-irreducible",
   "kind": "lemma",
-  "title": "Irreducibility from observability",
+  "title": "Irreducibility from Schur's lemma",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-instanton"
+    "papers/quantum-observable-universe/blocks/def-categorical-instanton",
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-irreducible"
+  ],
+  "cites": [
+    "references/kassel1995"
   ],
   "tags": [
     "irreducibility",
     "instanton"
   ],
-  "leanRef": "qou:QOU.categorical_irreducible",
+  "leanRef": "qou:QOU.CategoricalIrreducible.hom_unit_adjoint_eq_zero",
   "text": "categorical-irreducible.md",
   "leanSource": "categorical-irreducible.lean",
   "provenance": "authored"

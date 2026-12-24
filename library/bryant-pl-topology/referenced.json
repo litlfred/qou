@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Piecewise linear topology",
+    "version": "uploaded copy (see source.file)",
+    "document_number": "none on the uploaded copy",
+    "date": "not stated on the copy",
+    "publisher": "author"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/pltop.pdf",
+    "sha256": "eb5d25148f2b08f3a5994006fdb66a32c3c277ebfe85f144f71d56fbfe0f97cf",
+    "bytes": 396909,
+    "mtime": "2026-12-04T18:20:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/pltop.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  }
+}

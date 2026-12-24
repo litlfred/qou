@@ -32,10 +32,10 @@ import ast
 import json
 import sys
 from datetime import datetime, timezone
-from decimal import Decimal as D, getcontext
+from decimal import Decimal as D, localcontext
 from pathlib import Path
 
-getcontext().prec = 40
+_DEC_PREC = 40
 
 M_E_MEV = D("0.51099895069")
 M_PI_MEV = D("139.57039")
@@ -47,12 +47,16 @@ M_PI_MEV = D("139.57039")
 # at THIS stale q0. Re-pinning would silently alter a recorded historical
 # result and delete that probe's subject. Do not read it as a live pin.
 Q_0 = D("1.1097090249")
-H_Q = 1 - 1 / Q_0
-H = Q_0 - 1 / Q_0
-MU_0 = M_E_MEV / (D(3) * H / D(2))
+with localcontext() as _ctx:
+    _ctx.prec = _DEC_PREC
+    H_Q = 1 - 1 / Q_0
+    H = Q_0 - 1 / Q_0
+    MU_0 = M_E_MEV / (D(3) * H / D(2))
 
 # AME2020 binding energies (MeV), same source as v7/v8/v9.
 AME_MeV = {"D": D("2.224566"), "T": D("8.481798"), "3He": D("7.71806")}
+# Archival quote from PR #1570 (v9 difference fit), never enters arithmetic here.
+MIRROR_DIFF_ERR_PCT_PR1570 = "0.1131772975"
 
 
 def load_chi_atom(repo_root, atom_label):
@@ -94,57 +98,64 @@ def sum_y_chi(y, chi_atom):
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
 
-    base = {}
-    for atom in ["D", "T", "3He"]:
-        chi = load_chi_atom(repo_root, atom)
-        y = load_y(repo_root, atom)
-        base[atom] = sum_y_chi(y, chi)
-
-    # Candidate scales (same family the v7/v8/v9 saga used).
-    scales = {
-        "m_pi*hbar_q": M_PI_MEV * H_Q,
-        "m_pi*hbar_q*(1+q)/2": M_PI_MEV * H_Q * (1 + Q_0) / 2,
-        "mu_0": MU_0,
-        "mu_0*(1+q)/2": MU_0 * (1 + Q_0) / 2,
-    }
-
-    print("=== Option-3: does v9 structure generalize to ABSOLUTE B(D,T,3He)? ===\n")
-    print(f"  Per-atom base Sigma y_lambda chi^lambda(atom):")
-    for atom in ["D", "T", "3He"]:
-        print(f"    {atom:4s}: base={float(base[atom]):+.6f}  AME B={float(AME_MeV[atom]):.4f} MeV")
-    print()
-
-    abs_results = {}
-    for sname, scale in scales.items():
-        row = {}
+    with localcontext() as ctx:
+        ctx.prec = _DEC_PREC
+        base = {}
         for atom in ["D", "T", "3He"]:
-            pred = scale * base[atom]
-            err = (pred - AME_MeV[atom]) / AME_MeV[atom] * 100
-            row[atom] = {"pred_MeV": float(pred), "err_pct": float(err)}
-        row["max_abs_err_pct"] = max(abs(row[a]["err_pct"]) for a in ["D", "T", "3He"])
-        abs_results[sname] = row
-        print(f"  scale = {sname}")
+            chi = load_chi_atom(repo_root, atom)
+            y = load_y(repo_root, atom)
+            base[atom] = sum_y_chi(y, chi)
+
+        # Candidate scales (same family the v7/v8/v9 saga used).
+        scales = {
+            "m_pi*hbar_q": M_PI_MEV * H_Q,
+            "m_pi*hbar_q*(1+q)/2": M_PI_MEV * H_Q * (1 + Q_0) / 2,
+            "mu_0": MU_0,
+            "mu_0*(1+q)/2": MU_0 * (1 + Q_0) / 2,
+        }
+
+        print("=== Option-3: does v9 structure generalize to ABSOLUTE B(D,T,3He)? ===\n")
+        print(f"  Per-atom base Sigma y_lambda chi^lambda(atom):")
         for atom in ["D", "T", "3He"]:
-            print(f"    {atom:4s}: pred={row[atom]['pred_MeV']:+9.4f}  err={row[atom]['err_pct']:+8.2f}%")
-        print(f"    -> max abs err = {row['max_abs_err_pct']:.2f}%\n")
+            print(f"    {atom:4s}: base={float(base[atom]):+.6f}  AME B={float(AME_MeV[atom]):.4f} MeV")
+        print()
 
-    # The key falsification test: compare the (1+q)/2 multiplier's effect on
-    # the mirror DIFFERENCE (where it was tuned, ~0.11%) vs on the ABSOLUTE
-    # energies (where it was not). If absolute errors stay huge, (1+q)/2 did
-    # NOT generalize -> the 0.11% was specific to the difference.
-    best_abs_with_factor = abs_results["m_pi*hbar_q*(1+q)/2"]["max_abs_err_pct"]
-    best_abs_without = abs_results["m_pi*hbar_q"]["max_abs_err_pct"]
+        abs_results = {}
+        abs_max_dec = {}
+        for sname, scale in scales.items():
+            row = {}
+            errs_dec = []
+            for atom in ["D", "T", "3He"]:
+                pred = scale * base[atom]
+                err = (pred - AME_MeV[atom]) / AME_MeV[atom] * 100
+                errs_dec.append(abs(err))
+                row[atom] = {"pred_MeV": str(pred), "err_pct": str(err)}
+            max_err = max(errs_dec)
+            abs_max_dec[sname] = max_err
+            row["max_abs_err_pct"] = str(max_err)
+            abs_results[sname] = row
+            print(f"  scale = {sname}")
+            for atom in ["D", "T", "3He"]:
+                print(f"    {atom:4s}: pred={float(D(row[atom]['pred_MeV'])):+9.4f}  err={float(D(row[atom]['err_pct'])):+8.2f}%")
+            print(f"    -> max abs err = {float(max_err):.2f}%\n")
 
-    # "generalizes" would mean the (1+q)/2 family gets absolute energies to a
-    # comparable (<~2%) accuracy as it got the difference. Define refutation:
-    GENERALIZE_THRESHOLD_PCT = 2.0
-    generalizes = best_abs_with_factor <= GENERALIZE_THRESHOLD_PCT
-    refuted = int(not generalizes)
+        # The key falsification test: compare the (1+q)/2 multiplier's effect on
+        # the mirror DIFFERENCE (where it was tuned, ~0.11%) vs on the ABSOLUTE
+        # energies (where it was not). If absolute errors stay huge, (1+q)/2 did
+        # NOT generalize -> the 0.11% was specific to the difference.
+        best_abs_with_factor = abs_max_dec["m_pi*hbar_q*(1+q)/2"]
+        best_abs_without = abs_max_dec["m_pi*hbar_q"]
+
+        # "generalizes" would mean the (1+q)/2 family gets absolute energies to a
+        # comparable (<~2%) accuracy as it got the difference. Define refutation:
+        GENERALIZE_THRESHOLD_PCT = D(2)
+        generalizes = best_abs_with_factor <= GENERALIZE_THRESHOLD_PCT
+        refuted = int(not generalizes)
 
     print("=== Verdict ===")
     print(f"  mirror DIFFERENCE err with (1+q)/2 (PR #1570): 0.11%")
-    print(f"  ABSOLUTE B max err with same (1+q)/2 family:   {best_abs_with_factor:.2f}%")
-    print(f"  ABSOLUTE B max err WITHOUT (1+q)/2:            {best_abs_without:.2f}%")
+    print(f"  ABSOLUTE B max err with same (1+q)/2 family:   {float(best_abs_with_factor):.2f}%")
+    print(f"  ABSOLUTE B max err WITHOUT (1+q)/2:            {float(best_abs_without):.2f}%")
     print(f"  generalizes (<= {GENERALIZE_THRESHOLD_PCT}% absolute)? {generalizes}")
     print(f"  => {'OVERFIT CONFIRMED: 0.11% was specific to the difference' if refuted else 'generalizes'}")
 
@@ -167,10 +178,10 @@ def main() -> int:
         "per_atom_base_sum_y_chi": {a: str(base[a]) for a in base},
         "AME_MeV": {a: str(AME_MeV[a]) for a in AME_MeV},
         "absolute_energy_results": abs_results,
-        "mirror_difference_err_pct_PR1570": 0.1131772975,
-        "absolute_max_err_with_1plusq_over_2_pct": best_abs_with_factor,
-        "absolute_max_err_without_factor_pct": best_abs_without,
-        "generalize_threshold_pct": GENERALIZE_THRESHOLD_PCT,
+        "mirror_difference_err_pct_PR1570": MIRROR_DIFF_ERR_PCT_PR1570,
+        "absolute_max_err_with_1plusq_over_2_pct": str(best_abs_with_factor),
+        "absolute_max_err_without_factor_pct": str(best_abs_without),
+        "generalize_threshold_pct": int(GENERALIZE_THRESHOLD_PCT),
         "assertions": [
             {
                 "name": "v9_structure_does_not_generalize_to_absolute_energies",
@@ -184,17 +195,22 @@ def main() -> int:
     }
     out = (repo_root / "computations"
            / "probe-isospin-mirror-v9-generalization.witness.json")
-    with out.open("w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\nWrote {out}")
     return 0
 

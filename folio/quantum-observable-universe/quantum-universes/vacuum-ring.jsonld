@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:vacuum-ring",
+  "kind": "corollary",
+  "title": "The vacuum ring of a preadditive monoidal category",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vacuum-monoid",
+    "papers/quantum-observable-universe/blocks/rem-glossary-vacuum-monoid"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vacuum-ring"
+  ],
+  "cites": [
+    "references/egno2015"
+  ],
+  "tags": [
+    "category-theory",
+    "monoidal",
+    "pre-transcription",
+    "vacuum-ring"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2VacuumRing.vacuum_ring_and_hom_action",
+  "text": "vacuum-ring.md",
+  "provenance": "authored"
+}

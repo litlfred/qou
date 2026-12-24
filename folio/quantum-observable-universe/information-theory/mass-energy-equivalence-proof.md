@@ -1,4 +1,4 @@
-The rest energy $\mathfrak{E} = \mathfrak{m} \cdot c_q^2$ ([mass--energy equivalence](#prop:mass-energy)) and the crossing energy $\mathfrak{E}_{\mathrm{cross}}$ ([crossing energy](#def:crossing-energy)) are distinct quantities. No identity $\mathfrak{E}_{\mathrm{cross}} = \mathfrak{E}$ holds across all braids.
+The rest energy $\mathfrak{E} = \mathfrak{m} \cdot c_q^2$ ([rest energy of a braid class](#cor:braid-rest-energy)) and the crossing energy $\mathfrak{E}_{\mathrm{cross}}$ ([crossing energy](#def:crossing-energy)) are distinct quantities. No identity $\mathfrak{E}_{\mathrm{cross}} = \mathfrak{E}$ holds across all braids.
 
 **Counterexample.** The mass of a braid class is the framing-corrected trace $(1+q^2)^n q^{-n-2w(\beta)} \int_A \rho(\beta)$ ([mass identity](#def:mass-identity)). Take the trivial braid on $n$ strands and a normalised Markov trace, $\int_A \rho(1) = 1$. Then $\mathfrak{E}_{\mathrm{cross}} = 0$ because there are no crossings, whereas $\mathfrak{m} = (1+q^2)^n q^{-n} \neq 0$, so the Legendre rest energy $\mathfrak{E} = \mathfrak{m}\,c_q^2$ is nonzero.
 

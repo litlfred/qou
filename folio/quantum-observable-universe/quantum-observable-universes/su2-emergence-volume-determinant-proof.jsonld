@@ -15,7 +15,9 @@
   "title": "Proof: volume constraint forces $\\det(g_V) = 1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-volume-determinant",
-    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
   ],
   "text": "su2-emergence-volume-determinant-proof.md",
   "provenance": "authored"

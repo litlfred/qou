@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.SeminormalCharBranching
 import BraidKnotOctonion.WenzlMarkovTraceInstance
 import HeckeTemperleyLieb.OcneanuWeightWenzl
 import BraidKnotOctonion.BranchingGenericity
@@ -59,7 +60,7 @@ LaTeX label: `thm:molien-symmetrising-trace`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset Polynomial QOU.QBeta.WenzlWeight QOU.Mathlib
+open YoungDiagram Finset Polynomial QOU.QBeta.WenzlWeight QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
 section Generic
 
@@ -72,7 +73,7 @@ noncomputable def molienWeight (Q : F) (μ : YoungDiagram) : F :=
 /-- **The Molien weight is the Ocneanu weight at Markov parameter `z = 0`.** -/
 theorem ocneanuWeight_zero_eq_molienWeight (q : F) (μ : YoungDiagram) :
     ocneanuWeight q 0 μ = molienWeight (q ^ 2) μ := by
-  unfold ocneanuWeight molienWeight nPart
+  unfold molienWeight nPart; simp only [ocneanuWeight_eq_div]
   simp only [mul_zero, sub_zero, add_zero]
   rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, ← Finset.prod_div_distrib]
   refine Finset.prod_congr rfl fun x hx => ?_
@@ -96,7 +97,7 @@ theorem eval_zero_wenzlPoly (Q : F) (μ : YoungDiagram) :
 theorem eval_pow_wenzlPoly (Q : F) (hQ0 : Q ≠ 0) {r : ℕ} (hbr : levelBracket r Q ≠ 0)
     (μ : YoungDiagram) :
     (wenzlPoly Q μ).eval (Q ^ r) = (1 - Q ^ r) ^ μ.cells.card * wenzlWeight r Q μ := by
-  rw [eval_wenzlPoly, wenzlWeight, schurPrincipal, one_sub_pow_eq_mul_levelBracket r Q, mul_pow]
+  rw [eval_wenzlPoly, wenzlWeight, schurPrincipal_def, one_sub_pow_eq_mul_levelBracket r Q, mul_pow]
   have key : ∀ x ∈ μ.cells, (1 - Q) / (1 - Q ^ hook μ x) * (1 - Q ^ content x * Q ^ r)
       = (1 - Q) * ((1 - Q ^ ((r : ℤ) + content x)) / (1 - Q ^ hook μ x)) := by
     intro x _
@@ -222,8 +223,8 @@ variable {K : Type*} [Field K]
 
 open QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
 
-/-- **The Markov corner identity for the Molien weight, at `z = 0`.** -/
-theorem markov_molienWeight (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+/-- The matrix-entry form of the corner identity, the step the End statement reads off. -/
+private theorem markov_molienWeight_entries (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     {m : ℕ} (y : Hecke K q q⁻¹ m) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
         molienWeight (q ^ 2) L.1
@@ -239,6 +240,21 @@ theorem markov_molienWeight (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRo
     (fun ν => (seminormalRep q hq hq2 m ν.2 y).trace)
     (fun r hr => markov_wenzlWeight q hq hq2 (gen_of_notRootOfUnity hq2) hr y)
 
+/-- **The Markov corner identity for the Molien weight, at `z = 0`.** -/
+theorem markov_molienWeight (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    {m : ℕ} (y : Hecke K q q⁻¹ m) :
+    ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
+        molienWeight (q ^ 2) L.1
+          * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau L.1 → K)
+              (seminormalRepEnd q hq hq2 (m + 1) L.2
+                (heckeIncl K q q⁻¹ m y * Hecke.σ K q q⁻¹ (m + 1) (Fin.last m)))
+      = 0 * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
+          molienWeight (q ^ 2) ν.1 * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau ν.1 → K)
+            (seminormalRepEnd q hq hq2 m ν.2 y) := by
+  simp only [trace_seminormalRepEnd_heckeIncl_mul_last]
+  simp only [trace_seminormalRepEnd]
+  exact markov_molienWeight_entries q hq hq2 y
+
 /-- **The Molien Markov trace**: the seminormal trace weighted by `M_μ(q²)`, a Markov trace with
 parameter `z = 0`. -/
 noncomputable def molienMarkovTrace (q : K) (hq0 : q ≠ 0)
@@ -248,7 +264,7 @@ noncomputable def molienMarkovTrace (q : K) (hq0 : q ≠ 0)
       (gen_of_notRootOfUnity hq2) n)
     (fun ν => sum_addable_molienWeight (q ^ 2) (pow_ne_zero 2 hq0)
       (gen_of_notRootOfUnity hq2) ν)
-    (fun _ y => markov_molienWeight q hq0 hq2 y)
+    (fun _ y => markov_molienWeight_entries q hq0 hq2 y)
 
 theorem molienMarkovTrace_tr (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) :
     (molienMarkovTrace q hq0 hq2).tr = wtraceW q hq0 hq2 (molienWeight (q ^ 2)) := rfl

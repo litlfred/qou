@@ -133,6 +133,11 @@ target of the operator-selection LP for each atom.
 
 ### §3  LP active-set bound on δ_cross
 
+> **Withdrawn, 2026-12-22.** The linear program of this section has no minimum for D, ³He, ⁴He, ⁵Li and
+> ⁶Li, so the active sets, the bound 4 and the duality gaps below certify nothing. The proof is in
+> [`2026-12-22-compound-shift-lp-unbounded.md`](2026-12-22-compound-shift-lp-unbounded.md). The code and the
+> numbers are in the Recycle Bin.
+
 Per [`prop:operator-selection-lp`](https://github.com/litlfred/qou/blob/claude/hecke-nf-shift-impl-0rNDy/content/quantum-observable-universe/particle-interactions/operator-selection-lp.md)
 dual, the cross-partition cancellation $\delta_{\mathrm{cross}}$ is
 bounded above by $|A| - 1$, where $A$ is the active demand set

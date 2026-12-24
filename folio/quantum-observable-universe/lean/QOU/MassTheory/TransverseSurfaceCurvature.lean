@@ -43,7 +43,7 @@ No `q₀`, no AME target, zero free parameters, nothing inverted.
   multiplicative integration and Stokes on surfaces.
 - Ref: [leitner2026] germ-commutator-q-curvature (`F_q = [δq₁, δq₂]`).
 - Companion discrete-holonomy (boundary / 1-form) layer:
-  `QOU.MathlibExt.YekutieliIntegration`.
+  `YekutieliIntegration`.
 
 **Base ring (§7c).** Part B is purely algebraic — a generic non-commutative
 `Ring R` (the curvature bracket `a*b - b*a`); no `ℝ`, no ordering. Part A is

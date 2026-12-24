@@ -1,0 +1,8 @@
+The [multi-index, transfer-matrix, and quantum-pressure unification](#thm:gqou-multiindex-transfer-and-quantum-pressure-unification) and the [two-port transfer-channel calculus](#prop:two-port-transfer-channel-calculus) are statements about steps, eliminations and Laurent polynomials. Attaching operator rows to channels is a reading of those statements, not a further result:
+
+- the gyrator channel, which by Item 1 of the [transfer-channel calculus](#prop:two-port-transfer-channel-calculus) is the commutator of two non-commuting reciprocal steps, is read as carrying the $(2,1)$-hook rows $H[(2,1); \ast]$ (Rows 28--29; compare the [Leonard-hinge $q$-tetrahedron bridge](#prop:q-tetrahedron-algebra-leonard-hinge-bridge)) and the tetrahedral cumulant $K[3; A_3]$ (Row 32), whose $K_4$ star--mesh elimination is Item 3 and whose non-reciprocal part, under directed elimination, is Item 4;
+- the contact coupling $-u_1 u_2$ created by [Kron elimination](#prop:kron-reduction) of an internal node (Item 2) is read as the arity-$2$ contacts $K[2; (0,0)]$ and $K[2; (3,2)]$ (Rows 30--31), the heavy internal node being the sterile or colour--weak sector;
+- a closed loop with no ports ($u = 0$) receives no contact term by Item 2, which is read as the gauge-silence of $Z[\ker G_{\mathrm{SM}}]$ (Row 36);
+- the quantum-pressure identities of Rows 33--35 are the Euler-derivation identities of [Item 3 of the tetrahedral proposition](#prop:tetrahedral-drift-sweedler-mean-and-euler-operator), and the cancellation of linear drift over the tetrahedral cell is its Item 1.
+
+The braid-relation and tetrahedral-operation columns of the correspondence table in the Introduction are readings of the same kind.

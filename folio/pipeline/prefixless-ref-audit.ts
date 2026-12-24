@@ -41,14 +41,14 @@
  * which is unambiguously a content defect rather than a convention nit.
  *
  * Usage:
- *   bun run content/pipeline/prefixless-ref-audit.ts
- *   bun run content/pipeline/prefixless-ref-audit.ts --paper quantum-observable-universe
+ *   bun run folio/pipeline/prefixless-ref-audit.ts
+ *   bun run folio/pipeline/prefixless-ref-audit.ts --paper quantum-observable-universe
  *
- * @module content/pipeline/prefixless-ref-audit
+ * @module folio/pipeline/prefixless-ref-audit
  */
 
-import { loadBlocksUnder, reportLoadFailures } from "../../folio-assistant/cat-harness-tools/pipeline/block-module";
-import { parseReference } from "../../folio-assistant/cat-harness-tools/schemas/kg/jsonld";
+import { loadBlocksUnder, reportLoadFailures } from "../../cat-harness-tools/pipeline/block-module";
+import { parseReference } from "../../cat-harness-tools/schemas/kg/jsonld";
 
 /** The fields `gen-block-jsonld` resolves as references, plus scalar `interprets`. */
 const REF_LIST_FIELDS = ["uses", "foreshadows", "proofs", "examples"] as const;
@@ -158,7 +158,7 @@ export async function auditPaper(paperDir: string): Promise<number> {
 if (import.meta.main) {
   const i = process.argv.indexOf("--paper");
   const paper = i >= 0 ? process.argv[i + 1] : "quantum-observable-universe";
-  const root = new URL("../../content/", import.meta.url).pathname + paper;
+  const root = new URL("../../folio/", import.meta.url).pathname + paper;
   auditPaper(root)
     .then((c) => process.exit(c))
     .catch((e) => {

@@ -1,6 +1,4 @@
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.NormNum
 
@@ -30,7 +28,7 @@ that shape, each machine-checked below:
 3. **Releasing the hypotheses releases the conclusion completely**
    (`asymmetry_attainable_with_distinct_scalars`, `distinct_positive_scalars_reach_any_ratio`).
    If the isospin `SU(2)` carries scalars `ν±` different from the spin `SU(2)`'s `μ±`,
-   the channel ratio is *any* element of the field — with positivity preserved over `ℝ`,
+   the channel ratio is *any* element of the base ring — with positivity preserved over `ℝ`,
    so the escape is not an artefact of admitting unphysical negative weights. In
    particular the measured two-nucleon asymmetry `33.7055` is attainable
    (`measured_asymmetry_attainable`).
@@ -124,7 +122,7 @@ does not re-derive it as though it were news.
 There is a second, independent reason, and it is sharper: bean `qou-4g4a` proves the
 admissible interface band `[z − h, z] = [0.40362773835082593616, 0.61268803714646525160]`
 lies **strictly between** the two isospin weights — `μ₋` is 63.22 % below the floor and
-`μ₊` 22.85 % above the ceiling, with a 7.56 % margin on the tighter of the two `q`
+`μ₊` 22.85 % above the ceiling, with a 12.6 % margin on the tighter of the two `q`
 conditions, so it is not a knife-edge and not fixable by a better `q`. Using an isospin
 projector *as* the interface is therefore not merely unmotivated but **unavailable**: the
 two mechanisms compute on disjoint sets. (That separation on the lower side is a
@@ -137,7 +135,7 @@ as its converse. It is scope-(a) throughout: a statement about what the Lean ass
 the invariant named where it becomes (b) — see `asymmetry_attainable_with_distinct_scalars`,
 whose content is that the conclusion is *unconstrained* once the antecedent is dropped.
 
-**Base ring (§7c).** Everything here is generic — `CommRing`, `CommMonoid`, `Field` —
+**Base ring (§7c).** Everything here is generic — `CommRing` and `CommMonoid` —
 with the non-degeneracy `(5 : R) ≠ 6` carried as a hypothesis rather than obtained from an
 ordering. The archimedean half (positivity of the projector weights, and the measured
 asymmetry as a real numeral) lives in the sibling
@@ -191,11 +189,11 @@ for every `r` there is such a pair. So no bound on the achievable asymmetry surv
 loss of `hplus`/`hminus` — not a weakened bound, none at all.
 
 Scope (b) on the conjunction {separable interface, distinct scalar pairs}, invariant
-named: a field has no nontrivial multiplicative constraint between two free elements. -/
-theorem asymmetry_attainable_with_distinct_scalars {R : Type*} [Field R]
-    (μp μm r : R) (hμp : μp ≠ 0) :
-    ∃ νp νm : R, μp * νm = r * (μm * νp) := by
-  refine ⟨1, r * μm / μp, ?_⟩
-  field_simp
+named: over any commutative ring two free pairs carry no multiplicative constraint. The
+witness `ν₊ = μ₊`, `ν₋ = r μ₋` needs no division, so no hypothesis on `μ₊` is required. -/
+theorem asymmetry_attainable_with_distinct_scalars {R : Type*} [CommRing R]
+    (μp μm r : R) :
+    ∃ νp νm : R, μp * νm = r * (μm * νp) :=
+  ⟨μp, r * μm, by ring⟩
 
 end QOU.QBeta.SeparableInterfaceContent

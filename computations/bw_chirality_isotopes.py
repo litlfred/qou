@@ -36,6 +36,35 @@ Verify against mass_table_best and paper's quoted errors:
   T: 0.5%, ³He: 0.9%
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -52,7 +81,7 @@ import mpmath as mp
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 
-from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP
+from q_parameter import Q_50_DIGIT_STR, Q_MP, Q_INV_MP
 from experimental_constants import M_E_MEV, M_P_MEV, M_N_MEV
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_LI6_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 
@@ -188,7 +217,7 @@ def main() -> int:
     print("=" * 100)
     print("Paper's BW + chirality formula for light isotopes")
     print("=" * 100)
-    print(f"  q_0 = {Q0_FLOAT}")
+    print(f"  q_0 = {Q_50_DIGIT_STR[:18]}")
     print(f"  [2]_q={float(B2):.6f}  [3]_q={float(B3):.6f}  "
           f"[4]_q={float(B4):.6f}  [6]_q={float(B6):.6f}  [7]_q={float(B7):.6f}")
     print(f"  h = q - q⁻¹ = {float(h):.6f}")
@@ -215,11 +244,11 @@ def main() -> int:
         "3He":  (2, 1, 3, float(AME_B_HE3_MEV_VALIDATION)),
         "4He":  (2, 2, 4, float(AME_B_HE4_MEV_VALIDATION)),
         "6Li":  (3, 3, 6, float(AME_B_LI6_MEV_VALIDATION)),
-        "7Li":  (3, 4, 7, 39.24452),
-        "9Be":  (4, 5, 9, 58.16505),
-        "11B":  (5, 6, 11, 76.20546),
-        "12C":  (6, 6, 12, 92.16175),
-        "16O":  (8, 8, 16, 127.61931),
+        "7Li":  (3, 4, 7, _NI.AME2020_B_Li7_MEV),
+        "9Be":  (4, 5, 9, _NI.AME2020_B_Be9_MEV),
+        "11B":  (5, 6, 11, _NI.AME2020_B_B11_MEV),
+        "12C":  (6, 6, 12, _NI.AME2020_B_C12_MEV),
+        "16O":  (8, 8, 16, _NI.AME2020_B_O16_MEV),
     }
 
     chirality_map = {
@@ -281,7 +310,7 @@ def main() -> int:
             "A≥5 where chirality limit → 1."
         ),
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "q_0": Q0_FLOAT,
+        "q_0": mp.nstr(Q_MP, 20),
         "coefficients_MeV": {
             "lambda_V": float(lambda_V),
             "lambda_S": float(lambda_S),
@@ -299,10 +328,10 @@ def main() -> int:
         "rows": rows,
     }
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "bw-chirality-isotopes", witness,
         script_path=__file__, engine="mpmath",
-    ).save()
+    ))
     print(f"  Witness: {out}")
     return 0
 

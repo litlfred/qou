@@ -71,10 +71,10 @@ pub struct Generation {
 }
 
 /// The proton pin (`m_p/m_e`) — the production default since 2026-08-07.
-pub const Q0_PROTON: f64 = 1.1099785827513808;
+pub const Q0_PROTON: f64 = qou_named_inputs::Q0_PROTON_PIN_16DP; // provenance-ok: label, pinned to qou_constants::q0::proton by test pins_match_the_solver
 /// The muon pin (`m_mu/m_e`) — the ideal-layer CAL-2 proxy, superseded for
 /// production compute. Kept only so an older certificate can be *labelled*.
-pub const Q0_MUON: f64 = 1.1099785955541805;
+pub const Q0_MUON: f64 = qou_named_inputs::Q0_MUON_PIN_CODATA2018; // provenance-ok: CODATA-2018 label, pinned to qou_constants::q0::muon_with by test pins_match_the_solver
 
 /// Classify an anchor by DISTANCE, in ppb from the proton pin.
 ///
@@ -160,6 +160,16 @@ impl Generation {
 mod tests {
     use super::*;
 
+    /// The two labels are f64 shadows of solved pins (issue #11247). The muon
+    /// label is the CODATA-2018 derivation, which is what older certificates carry.
+    #[test]
+    #[cfg(feature = "mpfr")]
+    fn pins_match_the_solver() {
+        use qou_constants::{codata2018, q0};
+        assert_eq!(Q0_PROTON, q0::proton(320).to_f64());
+        assert_eq!(Q0_MUON, q0::muon_with(320, codata2018::MMU_OVER_ME.value).to_f64());
+    }
+
     #[test]
     fn classifies_both_pins_and_neither() {
         assert_eq!(classify_pin(Q0_PROTON), "proton");
@@ -177,10 +187,12 @@ mod tests {
     /// below does — structurally could not catch that.
     #[test]
     fn the_corpus_muon_value_classifies_as_muon() {
-        assert_eq!(classify_pin(1.1099785955733347), "muon");
+        let corpus_muon = "1.1099785955733347".parse().unwrap();
+        let five_digit = "1.10998".parse().unwrap();
+        assert_eq!(classify_pin(corpus_muon), "muon");
         assert_eq!(classify_pin(Q0_MUON), "muon");
         // And the 5-digit literal is called out, not lumped into "other".
-        assert_eq!(classify_pin(1.10998), "truncated-5-digit");
+        assert_eq!(classify_pin(five_digit), "truncated-5-digit");
     }
 
     /// Every value `classify_pin` can emit must be in the schema's enum.
@@ -211,8 +223,8 @@ mod tests {
         for q in [
             Q0_PROTON,
             Q0_MUON,
-            1.1099785955733347,
-            1.10998,
+            "1.1099785955733347".parse().unwrap(),
+            "1.10998".parse().unwrap(),
             1.5,
             0.0,
             f64::NAN,
@@ -236,7 +248,7 @@ mod tests {
     #[test]
     fn classification_survives_a_string_round_trip() {
         let s = format!("{Q0_PROTON}");
-        assert_eq!(classify_pin(s.parse::<f64>().unwrap()), "proton");
+        assert_eq!(classify_pin(s.parse().unwrap()), "proton");
     }
 
     #[test]

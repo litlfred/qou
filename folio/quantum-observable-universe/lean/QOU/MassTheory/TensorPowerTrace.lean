@@ -49,6 +49,9 @@ open scoped TensorProduct
 open Equiv Equiv.Perm Finset
 
 namespace QOU.MassTheory
+open _root_.OrbitQuotientCount _root_.OrbitCount _root_.AtomWordShadow
+open _root_.PiTensorMonomialBasis
+open _root_.TensorTraceCharacter
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 

@@ -38,4 +38,35 @@
   \AddToHook{env/\folio@env/begin}{\pushQED{\qed}\renewcommand{\qedsymbol}{\folioendmark}}%
   \AddToHook{env/\folio@env/end}{\popQED}%
 }
+
+% Franco-Russian pure-mathematics section headings ("Задачи: ...",
+% "Notes et remarques: ...", "Compléments sur ...: ...") in pdflatex.
+% fontenc resets ver@fontenc.sty so [T2A,T1] reloads cleanly after the shared
+% preamble's [T1], keeping T1 as \encodingdefault (for French accents, English
+% hyphenation, and microtype) while loading T2A + t2aenc.dfu. Declaring T2A as
+% the default symbol encoding for Cyrillic LICR commands lets raw UTF-8
+% Cyrillic render in T2A Computer Modern (cm-super Type 1 vector outlines) in
+% headings, TOC, running heads, and prose, while hyperref emits Unicode PU
+% bookmarks directly.
+\@ifundefined{folio@cyrillic@ready}{%
+  \gdef\folio@cyrillic@ready{1}%
+  \IfFileExists{t2aenc.def}{%
+    \usepackage[T2A,T1]{fontenc}%
+    \@for\folio@cyr:={%
+      CYRA,cyra,CYRB,cyrb,CYRV,cyrv,CYRG,cyrg,CYRD,cyrd,%
+      CYRE,cyre,CYRYO,cyryo,CYRZH,cyrzh,CYRZ,cyrz,CYRI,cyri,%
+      CYRISHRT,cyrishrt,CYRK,cyrk,CYRL,cyrl,CYRM,cyrm,CYRN,cyrn,%
+      CYRO,cyro,CYRP,cyrp,CYRR,cyrr,CYRS,cyrs,CYRT,cyrt,%
+      CYRU,cyru,CYRF,cyrf,CYRH,cyrh,CYRC,cyrc,CYRCH,cyrch,%
+      CYRSH,cyrsh,CYRSHCH,cyrshch,CYRHRDSN,cyrhrdsn,CYRERY,cyrery,%
+      CYRSFTSN,cyrsftsn,CYREREV,cyrerev,CYRYU,cyryu,CYRYA,cyrya,%
+      CYRIE,cyrie,CYRII,cyrii,CYRYI,cyryi,CYRUSHRT,cyrushrt,%
+      CYRDJE,cyrdje,CYRGUP,cyrgup,CYRDZE,cyrdze,CYRJE,cyrje,%
+      CYRLJE,cyrlje,CYRNJE,cyrnje,CYRTSHE,cyrtshe,CYRDZHE,cyrdzhe,%
+      textnumero%
+    }\do{%
+      \expandafter\DeclareTextSymbolDefault\csname\folio@cyr\endcsname{T2A}%
+    }%
+  }{}%
+}{}
 \makeatother

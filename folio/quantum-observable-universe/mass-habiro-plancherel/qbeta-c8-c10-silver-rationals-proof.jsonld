@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-qbeta-c8-c10-silver-rationals",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:qbeta-c8-c10-silver-rationals",
+  "kind": "proof",
+  "title": "Proof of the silver-ratio values of $c_8, c_9, c_{10}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qbeta-c8-c10-silver-rationals",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-binding-amplitude",
+    "papers/quantum-observable-universe/blocks/rem-q-beta-c3-hopf-three-fold-markov"
+  ],
+  "text": "qbeta-c8-c10-silver-rationals-proof.md",
+  "provenance": "authored"
+}

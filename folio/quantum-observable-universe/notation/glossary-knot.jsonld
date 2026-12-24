@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-knot",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-knot",
+  "kind": "remark",
+  "title": "Knot",
+  "tags": [
+    "glossary",
+    "topology"
+  ],
+  "defines": [
+    "knot"
+  ],
+  "text": "glossary-knot.md",
+  "provenance": "authored"
+}

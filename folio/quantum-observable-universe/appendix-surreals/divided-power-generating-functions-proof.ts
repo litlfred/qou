@@ -6,4 +6,7 @@ export default proof({
   title: "Proof of the divided-power generating-function identities",
   uses: ["thm:divided-power-generating-functions", "thm:divided-power-exp-log"],
   cites: ["berthelot1974"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): Formalised in `MathlibExt/RingTheory/DividedPowers/ExpLog.lean` (theorems `dpSeries_mul`, `derivative_dpSeries`, `dpSeries_eq_egf`, `moment_cumulant_ode`, `involution_ode`, `todd_mul_oneSubExpNeg`)." },
+  ],
 });

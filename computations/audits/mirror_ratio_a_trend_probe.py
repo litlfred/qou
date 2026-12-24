@@ -40,10 +40,10 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
-from decimal import Decimal, getcontext
+from decimal import Decimal, localcontext
 from fractions import Fraction as F
 
-getcontext().prec = 50
+_DECIMAL_PREC = 50
 
 _HERE = pathlib.Path(__file__).resolve()
 _COMPUTATIONS = _HERE.parents[1]
@@ -93,6 +93,11 @@ def trend(A: list[F], R: list[F]) -> dict:
 
 
 def main() -> int:
+    with localcontext(prec=_DECIMAL_PREC):
+        return _main()
+
+
+def _main() -> int:
     rows = json.loads(WITNESS.read_text())["data"]["mirror_pairs"]
     A = [F(int(r["A"])) for r in rows]
     R_stale = [F(str(r["ratio"])) for r in rows]
@@ -100,7 +105,7 @@ def main() -> int:
     R_live, factors = [], []
     for (nm, Z1, Z2, Aa), row in zip(PAIRS, rows):
         s = F(str(_ame_binding_mev(Z1, Aa))) - F(str(_ame_binding_mev(Z2, Aa)))
-        c = F(str(mirror_displacement_mev(Z2, Z1, Aa)))
+        c = F(str(mirror_displacement_mev(Z2, Z1, Aa, cell="one")))
         R_live.append(s / c)
         factors.append(F(str(row["coulomb_canonical"])) / c)
 

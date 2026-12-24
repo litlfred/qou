@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-physics-sm-infrared-incompleteness-branch",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:physics-sm-infrared-incompleteness-branch",
+  "kind": "conjecture",
+  "title": "Branch II Hypothesis: Infrared Incompleteness of the $27$-Term Physics Standard Model via Surviving $G_{\\mathrm{SM}}$-Neutral Topological Knot States in $\\ker\\rho_{G_{\\mathrm{SM}}}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou",
+    "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization"
+  ],
+  "cites": [
+    "references/pdg2024"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "open-problem",
+    "operator-completeness",
+    "dark-sector",
+    "hecke-kernel"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmInfraredIncompleteAgainstQou",
+  "text": "physics-sm-infrared-incompleteness-branch.md",
+  "leanSource": "physics-sm-infrared-incompleteness-branch.lean",
+  "provenance": "authored"
+}

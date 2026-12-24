@@ -239,16 +239,16 @@ theorem subd_eq (m : ℕ) (hp1 : (q : K) * q - 1 ≠ 0) :
 /-! ## The closed forms, as rational functions of `P = q²` and `z = P^m` -/
 
 /-- `D_m / q`, the scaled top-but-one coefficient of `P_{m+1}`. -/
-noncomputable def dx (P z : K) : K := (P * z - 1) ^ 2 / ((P - 1) * (P ^ 2 * z ^ 2 - 1))
+def dx (P z : K) : K := (P * z - 1) ^ 2 / ((P - 1) * (P ^ 2 * z ^ 2 - 1))
 
 /-- `E_m / q²`, the scaled top-but-two coefficient of `P_{m+2}`. -/
-noncomputable def ex (P z : K) : K :=
+def ex (P z : K) : K :=
   P * (P ^ 2 * z - 1) ^ 2 * (P * z - 1) ^ 2 /
     ((P - 1) * (P ^ 4 * z ^ 2 - 1) * (P ^ 2 - 1) * (P ^ 3 * z ^ 2 - 1))
 
 /-- The norm ratio `H_{k+1} / H_k`, at `z = P^k`:
 `P² z² (P z − 1)⁴ / ((P z² − 1)(P² z² − 1)²(P³ z² − 1))`. -/
-noncomputable def nf (P z : K) : K :=
+def nf (P z : K) : K :=
   P ^ 2 * z ^ 2 * (P * z - 1) ^ 4 /
     ((P * z ^ 2 - 1) * (P ^ 2 * z ^ 2 - 1) ^ 2 * (P ^ 3 * z ^ 2 - 1))
 

@@ -23,7 +23,7 @@
     "hydrogen-bond",
     "bond-angle"
   ],
-  "leanRef": "qou:QOU.Molecular.tetrahedral_cos",
+  "leanRef": "qou:QOU.Molecular.tetrahedral_hbond_directions",
   "text": "tetrahedral-hbond-directions.md",
   "leanSource": "tetrahedral-hbond-directions.lean",
   "provenance": "authored"

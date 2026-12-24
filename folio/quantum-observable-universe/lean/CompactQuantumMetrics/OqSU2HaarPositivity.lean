@@ -77,13 +77,16 @@ theorem add (hK : IsWSOS s K) (hL : IsWSOS s L) : IsWSOS s fun i j => K i j + L 
 
 theorem sum {κ : Type*} (u : Finset κ) {F : κ → ι → ι → 𝕜} (hF : ∀ k ∈ u, IsWSOS s (F k)) :
     IsWSOS s fun i j => ∑ k ∈ u, F k i j := by
-  classical
-  induction u using Finset.induction_on with
-  | empty => simpa using (zero (s := s) (𝕜 := 𝕜))
-  | insert a u ha ih =>
-    have h1 := hF a (mem_insert_self a u)
-    have h2 := ih fun k hk => hF k (mem_insert_of_mem hk)
-    exact (h1.add h2).congr_on fun i _ j _ => by rw [sum_insert ha]
+  change ∀ k ∈ u.val, IsWSOS s (F k) at hF
+  change IsWSOS s fun i j => (u.val.map fun k => F k i j).sum
+  revert hF
+  induction u.val using Multiset.induction_on with
+  | empty => intro _; simpa using (zero (s := s) (𝕜 := 𝕜))
+  | cons a m ih =>
+    intro hF
+    have h1 := hF a (Multiset.mem_cons_self a m)
+    have h2 := ih fun k hk => hF k (Multiset.mem_cons_of_mem hk)
+    exact (h1.add h2).congr_on fun i _ j _ => by simp
 
 omit [IsStrictOrderedRing 𝕜] in
 /-- Pull back along an index map. -/
@@ -99,7 +102,6 @@ each block is a weighted sum of squares. -/
 theorem of_blocks {κ : Type*} [DecidableEq κ] (key : ι → κ)
     (hoff : ∀ i ∈ s, ∀ j ∈ s, key i ≠ key j → K i j = 0)
     (hblk : ∀ k ∈ s.image key, IsWSOS (s.filter fun i => key i = k) K) : IsWSOS s K := by
-  classical
   have hterm : ∀ k ∈ s.image key,
       IsWSOS s fun i j => if key i = k ∧ key j = k then K i j else 0 := by
     intro k hk
@@ -498,9 +500,9 @@ theorem haarMoment_eq_lamQ (hq2 : (q : K) ^ 2 ≠ 1) (k : ℕ) :
     rw [qSqNum]
     linear_combination -this
   have h1 : (1 : K) - (q : K) ^ 2 ≠ 0 := sub_ne_zero.2 (Ne.symm hq2)
-  rw [haarMoment, lamQ, ← hg, mul_comm (qSqNum q k), mul_div_mul_left _ _ h1]
+  rw [haarMoment_eq_div, lamQ, ← hg, mul_comm (qSqNum q k), mul_div_mul_left _ _ h1]
 
-theorem haarState_zeta_pow (k : ℕ) : haarState q (zeta q ^ k) = haarMoment q k :=
+theorem haarState_zeta_pow {R : Type*} [CommRing R] (q : Rˣ) (k : ℕ) : haarState q (zeta q ^ k) = haarMoment q k :=
   zeroWeight_zeta_pow q _ k
 
 theorem haarState_normSq_nat (hq2 : (q : K) ^ 2 ≠ 1) (n k : ℕ) :
@@ -617,12 +619,12 @@ def blkA : ℤ → ℕ
   | Int.negSucc d => d + 2
 
 /-- The positive constant of the weight-`a` block. -/
-noncomputable def blkC : ℤ → K
+def blkC : ℤ → K
   | Int.ofNat n => (1 - (q : K) ^ 2) * (q : K) ^ (2 * n) * pochQ (q : K) n
   | Int.negSucc d => (1 - (q : K) ^ 2) * pochQ (q : K) (d + 1)
 
 /-- The scale `r ≥ 0` of the weight-`a` block (`ρ = -q r`). -/
-noncomputable def blkR : ℤ → K
+def blkR : ℤ → K
   | Int.ofNat n => (q : K) ^ (2 * n)
   | Int.negSucc _ => 1
 
@@ -661,7 +663,7 @@ theorem haarState_normSq (a : ℤ) (k : ℕ) :
 end
 
 /-- The sign-and-power prefactor of a weight-`n` block. -/
-noncomputable def blkP (n : ℤ) : K :=
+def blkP (n : ℤ) : K :=
   if 0 ≤ n then (-(q : K)) ^ n.natAbs else (-((q⁻¹ : Kˣ) : K)) ^ n.natAbs
 
 theorem prefactor (C ρ : K) (D : ℕ → K) (b c b' c' : ℕ) (n : ℤ) (hn : (b : ℤ) - c = n)
@@ -717,7 +719,6 @@ theorem blkP_mul_nonneg (hq0 : 0 < (q : K)) (n : ℤ) {r : K} (hr : 0 ≤ r) :
 /-- **The Gram kernel of the ordered monomials is a weighted sum of squares** (`0 < q < 1`). -/
 theorem gram_isWSOS (hq0 : 0 < (q : K)) (hq1 : (q : K) < 1) (s : Finset MonoIdx) :
     IsWSOS s (gram q) := by
-  classical
   refine IsWSOS.of_blocks (fun I : MonoIdx => (I.1, (I.2.1 : ℤ) - I.2.2)) ?_ ?_
   · rintro ⟨a, b, c⟩ - ⟨a', b', c'⟩ - hne
     exact haarState_star_mono_mul_ne q a b c a' b' c' hne
@@ -852,7 +853,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The Haar moments are symmetric under `q ↦ q⁻¹`. -/
 theorem haarMoment_inv (k : ℕ) : haarMoment q⁻¹ k = haarMoment q k := by
   have hq : (q : K) ≠ 0 := q.ne_zero
-  rw [haarMoment, haarMoment, ← qSqNum_inv q k, mul_comm, ← div_div, pow_mul, ← div_pow,
+  rw [haarMoment_eq_div, haarMoment_eq_div, ← qSqNum_inv q k, mul_comm, ← div_div, pow_mul, ← div_pow,
     Units.val_inv_eq_inv_val]
   congr 2
   field_simp

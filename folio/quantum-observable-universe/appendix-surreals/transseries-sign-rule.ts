@@ -3,8 +3,8 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:transseries-sign-rule",
   lean: {
-    ref: "qou:QOU.Observations.TransseriesDepthOne.pos_add_iff_of_orderTop_lt",
-    validation: "not_checked",
+    ref: "qou:QOU.Observations.TransseriesDepthOne.transseries_sign_rule",
+    validation: "leanok",
   },
   title:
     "The sign of a transseries is the sign of its leading coefficient, and smaller sectors cannot change it",

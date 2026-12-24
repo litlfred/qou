@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:46:13.279962+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T12:40:34.166610+00:00",
+  "commitSha": "2ba9ae737585c6f25ff0c94c6fc9a097b7d3759a",
   "assertions": [
     {
       "name": "saddle_Im_zero_at_real_meridian",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 7,
   "computation": "qbeta-c3-phib-saddle-state-integral",
   "scriptFile": "qbeta_c3_phib_saddle_state_integral_probe.py",
-  "scriptHash": "4fa47362372b",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "e80deb2adcce",
+  "scriptCommitSha": "997594c1a63f1d18d3c7457a257358a906f09d81",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -49,7 +47,7 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_c3_phib_saddle_state_integral_probe.py"
   },
-  "description": "Owner-directed 'build it': the Φ_b state-integral SADDLE 𝔙(m) (= the validated gluing Newton solve vol_of_m, Vol(4₁) to 4e-18) at the substrate meridian m=q₀. Result: Re 𝔙=2.02048069 (volume deficit 0.00940 from complete Vol(4₁) — the S(muon) scale), Im 𝔙=0 EXACTLY at both anchors (real m ⇒ CS=0, amphichirality); finite-b adds i·t·κ₁=0.058 (imaginary, #3654). Both smooth + anchor-blind. So the state integral supplies the S scale from two geometric handles (deficit, finite-b), no fit, but no anchor-dependence — CONFIRMING no physical near-singular substrate→u map: S's sign-flip is the 1/u³ ladder artifact (merged #3636), not a term in 𝔙. Route 1 closes: the saddle does NOT give the sign-flip because it is not physical; a complex m=q₀+iε (the smooth ε) is needed for nonzero saddle Im. Scope-(a); C14; no c_k wired; no fit.",
+  "description": "Owner-directed 'build it': the Phi_b state-integral SADDLE V(m) (= the validated gluing Newton solve vol_of_m, Vol(4_1) to 4e-18) at the substrate meridian m=q0. Result: volume deficit 0.00940252 from the complete Vol(4_1), compared with S = c_3 + Vol(4_1) = 0.269428 (proton) and 0.31891 (muon) at the live CODATA 2022 pins; Im V=0 EXACTLY at both anchors (real m => CS=0, amphichirality); finite-b adds i*t*kappa1 = 0.05783 (imaginary). Both handles are smooth + anchor-blind, so the state integral carries no anchor-dependence. At the live pins S has the same sign at both anchors (no sign flip; the old flip was a CODATA-2018 c_3 artifact, withdrawn in PR 12428). Scope-(a); C14; no c_k wired; no fit.",
   "contentBlock": "conj:im-q-physical-role",
   "data": {
     "saddle": [
@@ -59,7 +57,7 @@
         "Im_V_saddle": "0.0",
         "vol_deficit": "0.0094025196796714085423",
         "finite_b_im": "0.057827345943670363948",
-        "S_target": "-0.03945936"
+        "S_target": "0.269428354487"
       },
       {
         "anchor": "muon",
@@ -67,14 +65,14 @@
         "Im_V_saddle": "0.0",
         "vol_deficit": "0.0094025217670291493852",
         "finite_b_im": "0.057827352380373879954",
-        "S_target": "0.00968298"
+        "S_target": "0.318910433087"
       }
     ],
     "conclusion": {
       "im_V_real_m_zero_both_anchors": true,
       "deficit_anchor_blind": true,
-      "S_scale_reproduced": "deficit 0.0094 ~ |S(muon)|; finite-b 0.058 ~ |S| (no fit)",
-      "verdict": "state integral is smooth+anchor-blind => confirms no physical singular map; S sign-flip is the 1/u^3 ladder artifact (#3636), not a term in V"
+      "S_vs_handles": "deficit 0.009403, finite-b 0.05783, S(proton) 0.2694, S(muon) 0.3189 (live pins, no fit)",
+      "verdict": "state integral is smooth + anchor-blind; it supplies no anchor-dependence of S"
     }
   }
 }

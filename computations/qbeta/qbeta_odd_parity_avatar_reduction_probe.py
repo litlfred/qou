@@ -114,7 +114,7 @@ def taylor_c2_c3(F: Callable[[mpf], mpf], step: mpf = mpf("1e-7")) -> tuple[mpf,
     """Return (c_2, c_3) of F at u=0 via central finite differences.
 
     c_2 = F''(0)/2!,  c_3 = F'''(0)/3!.  Central differences are
-    even/odd-symmetric so the leading error is O(step²); at mp.dps=70
+    even/odd-symmetric so the leading error is O(step²); at 70 dps
     with step 1e-7 this resolves c_2, c_3 to ample precision.
     """
     # 2nd derivative: F(h) - 2F(0) + F(-h) = F''(0)·h² + O(h⁴)
@@ -193,7 +193,7 @@ def main() -> int:
     # ── Step 1: confirm the reduction c_3 = g for F = cos(√2 u)·(1 + g u³) ──
     print("  Step 1 — reduction check: F(u) = cos(√2·u)·(1 + g·u³)")
     SQRT2 = sqrt(mpf(2))
-    g_probe = mpf("-2.069342577115168")  # arbitrary test g
+    g_probe = mpf("-1.5")  # arbitrary test g (any value works; not a c_3 figure)
 
     def F(u, _g=g_probe):                  # even baseline · (1 + g·u³)
         return cos(SQRT2 * u) * (1 + _g * u ** 3)
@@ -218,16 +218,16 @@ def main() -> int:
     for name in gp.keys():
         vp, vm = gp[name], gm[name]
         bar_odd = is_bar_odd(vp, g_inv[name])
-        pm = float(fabs(vp - c3_p) / fabs(c3_p) * 1e6)
-        mm = float(fabs(vm - c3_m) / fabs(c3_m) * 1e6)
-        closure = pm < TOL_PPM and mm < TOL_PPM
+        pm = fabs(vp - c3_p) / fabs(c3_p) * mpf("1e6")
+        mm = fabs(vm - c3_m) / fabs(c3_m) * mpf("1e6")
+        closure = bool(pm < TOL_PPM and mm < TOL_PPM)
         print(f"  {name:<26}{('yes' if bar_odd else 'no'):>9}"
-              f"{float(vp):>14.6f}{pm:>13.1f}{mm:>13.1f}"
+              f"{float(vp):>14.6f}{float(pm):>13.1f}{float(mm):>13.1f}"
               f"{'  CLOSURE' if closure else ''}")
         rows.append({
             "candidate": name, "bar_odd": bar_odd,
             "g_proton": fmt(vp), "g_muon": fmt(vm),
-            "proton_miss_ppm": pm, "muon_miss_ppm": mm, "closure": closure,
+            "proton_miss_ppm": fmt(pm), "muon_miss_ppm": fmt(mm), "closure": closure,
         })
         if closure:
             closures.append(name)
@@ -298,16 +298,16 @@ def main() -> int:
     # Real invariant: the reduction c_3 = g holds (Step 1).
     wb.add_assertion(
         "reduction_c3_equals_g",
-        computed=1.0 if reduction_ok else 0.0,
-        expected=1.0,
+        computed=1 if reduction_ok else 0,
+        expected=1,
         source=("For F(u)=cos(√2·u)·(1+g·u³): c_2=-1 independent of g, and "
                 "c_3=g exactly (the odd-parity content collapses to one scalar)."),
     )
     # Real invariant: cross-anchor c_3 swing is resolvable (test has power).
     wb.add_assertion(
         "cross_anchor_swing_resolvable",
-        computed=1.0 if fabs(c3_p - c3_m) > mpf("1e-3") else 0.0,
-        expected=1.0,
+        computed=1 if fabs(c3_p - c3_m) > mpf("1e-3") else 0,
+        expected=1,
     )
     wb.save()
     print()

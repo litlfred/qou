@@ -11,6 +11,8 @@ description: >
   flake handling — that every concrete watcher inherits. Children
   fill nine domain-specific slots; everything else is shared here.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # integration-watcher (abstract parent)
@@ -203,7 +205,9 @@ waiting for the user to prompt. Walk the priority order:
    - **Sidecar staleness** — any block where either:
      (a) the SHA-256 prefix of the current `.md` / `.ts` / `.lean`
      file content differs from the value stored under
-     `source_hashes.{md,ts,lean}` in the `.qa.json`, OR
+     `criteria.<crit>[-1].field_hash.{md,ts,lean}` in the `.qa.json`
+     (not the top-level `source_hashes`, which can lag behind entries
+     that are current), OR
      (b) the SHA-256 prefix of the current checker script
      (e.g. `content/pipeline/qa-checkers-extended.ts`) differs
      from the `criteria.<crit>[-1].reviewer.script_hash` value
@@ -236,7 +240,7 @@ waiting for the user to prompt. Walk the priority order:
      script's file content) differs from a freshly-computed
      hash of the current producer script. Refresh by re-running
      the producer with `2>&1 | tee /tmp/<script>.log` per the
-     [`compute-audit` long-compute logging discipline](.claude/skills/local/compute-audit.md).
+     [`compute-audit` long-compute logging discipline](compute-audit.md).
    - **`scriptCommitSha` is NOT a staleness signal** — it was
      criterion (a) here until 2026-08-10. Rebase-merge (AGENTS.md
      rule 8) replays branch commits onto `main` with new shas, so
@@ -1108,9 +1112,9 @@ Per prepared PR:
    through `Process_MergeTrain` (`merge-overlap` batching) /
    `Process_MergeToMain`. See:
    - [`.claude/skills/local/prepare-merge-auto.md`](prepare-merge-auto.md)
-   - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md` (`merge-steward`)
-   - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-queue.md` (`Process_MergeTrain` + `merge-overlap`)
-   - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-to-main.md` (`Process_MergeToMain` + mandatory post-merge bean closure)
+   - `cat-harness:sdlc/skills/sdlc-core/merge-manager-watcher.md` (`merge-steward`)
+   - `cat-harness:sdlc/skills/sdlc-core/merge-queue.md` (`Process_MergeTrain` + `merge-overlap`)
+   - `cat-harness:sdlc/skills/sdlc-core/merge-to-main.md` (`Process_MergeToMain` + mandatory post-merge bean closure)
 6. **Reconcile beans & stop on merge (MANDATORY).** Because `beans`
    lives on orphan branch `origin/cat/cat-harness/beans` rather than
    `origin/main`, merging a PR to `main` does **not** automatically close
@@ -1640,9 +1644,9 @@ queues the violation as `critical`, and asks the author.
   `local/coordinate` (PR triage helpers),
   `local/bean-coordination` + [`scripts/close-merged-pr-beans.py`](../../scripts/close-merged-pr-beans.py) (post-merge bean closure on `origin/cat/cat-harness/beans`).
 - **Merge & Sibling Stewardship (`cat-harness/sdlc` upstream)**:
-  - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md` (`merge-steward` lane)
-  - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-queue.md` (`Process_MergeTrain` + `merge-overlap`)
-  - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-to-main.md` (`Process_MergeToMain` + work-item closure)
+  - `cat-harness:sdlc/skills/sdlc-core/merge-manager-watcher.md` (`merge-steward` lane)
+  - `cat-harness:sdlc/skills/sdlc-core/merge-queue.md` (`Process_MergeTrain` + `merge-overlap`)
+  - `cat-harness:sdlc/skills/sdlc-core/merge-to-main.md` (`Process_MergeToMain` + work-item closure)
   - `local/swarm-sibling-launch` (mandatory Turn-0 sibling launch briefing & fence/CPU hygiene when spawning workers)
 - **Dispatches**: see each child's Slot C.
 - **Produces**: `.beans/${NAME}-queue.json` (live state) +

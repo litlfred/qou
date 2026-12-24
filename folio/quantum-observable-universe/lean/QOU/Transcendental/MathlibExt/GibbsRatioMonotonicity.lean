@@ -48,7 +48,7 @@ a finite combinatorial certificate rather than an analytic gap.
 Base ring: archimedean (`Real.exp`, ordering) ⇒ `ℝ`, the correct §7c placement.
 -/
 
-namespace QOU.MathlibExt.GibbsRatioMonotonicity
+namespace GibbsRatioMonotonicity
 
 open Finset Real
 
@@ -204,4 +204,4 @@ theorem target_unreachable_of_gt_initial {a C : ι → ℝ} {b D : κ → ℝ}
   fun _ hτ =>
     lt_of_le_of_lt (ratio_le_initial_of_energies_le ha hb hi₀ hCD hτ) htarget
 
-end QOU.MathlibExt.GibbsRatioMonotonicity
+end GibbsRatioMonotonicity

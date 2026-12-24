@@ -12,6 +12,6 @@ export default remark({
     "wedderburn",
     "jucys-murphy",
   ],
-  interprets: "prop:gram-weighted-qvalue",
-  uses: ["prop:gram-weighted-qvalue"],
+  interprets: "rem:gram-weighted-qvalue",
+  uses: ["rem:gram-weighted-qvalue"],
 });

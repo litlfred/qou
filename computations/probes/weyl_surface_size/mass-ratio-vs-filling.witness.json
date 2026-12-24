@@ -1,0 +1,24 @@
+{
+ "1/16": {
+  "m*_DOS/m": "1.37452",
+  "a_band/a_cont": "0.727529"
+ },
+ "1/8": {
+  "m*_DOS/m": "1.68324",
+  "a_band/a_cont": "0.594092"
+ },
+ "1/4": {
+  "m*_DOS/m": "2.43655",
+  "a_band/a_cont": "0.410417"
+ },
+ "3/8": {
+  "m*_DOS/m": "3.88124",
+  "a_band/a_cont": "0.25765"
+ },
+ "1/2": {
+  "m*_DOS/m": "4.19277",
+  "a_band/a_cont": "0.238506"
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "tight-binding band tables against the continuum Fermi gas at equal density; no q pin is read"
+}

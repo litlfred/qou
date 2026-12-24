@@ -25,7 +25,7 @@ open QOU.BraidKnot.CompositionYoung QOU.BraidKnot.CompositionMinimal
 open QOU.BraidKnot.CompositionMurphy QOU.BraidKnot.HeckeMurphy Equiv
 open QOU.Hecke.TwBasis
 
-variable (K : Type*) [Field K] (q : K) {n : ℕ}
+variable (K : Type*) [CommRing K] (q : K) {n : ℕ}
 
 /-- Conjugation by `d` carries `c`'s Young subgroup into `c'`'s.  This is
 `youngOfComp_conj_of_blockMatch` read elementwise. -/
@@ -55,7 +55,6 @@ each product collapse to a single `T`. -/
 theorem Tw_sortPerm_mul_xComp {c c' : Composition (n + 1)} (m : BlockMatch c c')
     [DecidablePred (· ∈ youngOfComp c)] [DecidablePred (· ∈ youngOfComp c')] :
     Tw K q n (sortPerm m) * xComp K q c = xComp K q c' * Tw K q n (sortPerm m) := by
-  classical
   rw [xComp, xComp, murphySum, murphySum, Finset.mul_sum, Finset.sum_mul]
   refine Finset.sum_nbij' (fun v => (sortPerm m)⁻¹ * v * sortPerm m)
     (fun w => sortPerm m * w * (sortPerm m)⁻¹) ?_ ?_ ?_ ?_ ?_

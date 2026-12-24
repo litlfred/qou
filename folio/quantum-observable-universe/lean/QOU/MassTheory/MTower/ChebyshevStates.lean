@@ -1,20 +1,20 @@
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.Units
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Data.Rat.Init
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Algebraic `K₀(Rep U_q(sl₂))` Chebyshev States (`[CommRing R]` / `[Field R]`)
+# Algebraic `K₀(Rep U_q(sl₂))` Chebyshev States (`[CommRing R]`)
 
 Pure algebraic half (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/SuqStates.lean`
 (`prop:mass-states-classification`), with **zero** `ℝ` and **zero** transcendental imports:
 * `qi`, `qi_two`, `qi_add_two` (`[CommRing R]`)
 * `multiplicative_state_forced` (`[CommRing R]`)
-* `qdim_bridge` (`[Field R]`)
+* `qdim_bridge_mul`, `qdim_bridge` (`[CommRing R]`, `q : Rˣ`)
 * `classical_dim` (`[CommRing R]`)
-* `frobenius_h2_iff` (`[Field R]`)
+* `frobenius_h2_iff` (`[CommRing R]`, `q : Rˣ`)
 * `q_one_states_differ` (`ℚ`)
 
 Imported by `SuqStates.lean`, `SuqStatesUpstream.lean`, and `HalfRatioState.lean` so all
@@ -53,20 +53,34 @@ theorem multiplicative_state_forced {R : Type*} [CommRing R] (φ : ℕ → R) (h
       rw [show qi (φ 1) (n + 3) = φ 1 * qi (φ 1) (n + 2) - qi (φ 1) (n + 1) from rfl, ← a, ← b]
       linear_combination -e
 
-/-- The pivotal value `δ = q + q⁻¹` gives the quantum dimension. -/
-theorem qdim_bridge {R : Type*} [Field R] (q : R) (hq : q ≠ 0) (hd : q - q⁻¹ ≠ 0) :
-    ∀ n, qi (q + q⁻¹) n = (q ^ n - (q ^ n)⁻¹) / (q - q⁻¹) := by
+/-- The pivotal value `δ = q + q⁻¹` gives the quantum dimension, in cleared form:
+`[n] (q − q⁻¹) = qⁿ − q⁻ⁿ` for every invertible `q`. -/
+theorem qdim_bridge_mul {R : Type*} [CommRing R] (q : Rˣ) :
+    ∀ n, qi ((q : R) + ↑q⁻¹) n * ((q : R) - ↑q⁻¹) = (q : R) ^ n - (↑q⁻¹ : R) ^ n := by
+  have hq : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     match n, ih with
     | 0, _ => simp [qi]
-    | 1, _ => simp [qi, div_self hd]
+    | 1, _ => simp [qi]
     | m + 2, ih =>
-      rw [show qi (q + q⁻¹) (m + 2) = (q + q⁻¹) * qi (q + q⁻¹) (m + 1) - qi (q + q⁻¹) m from rfl,
-        ih (m + 1) (by omega), ih m (by omega)]
-      field_simp
-      ring
+      have a := ih m (by omega)
+      have b := ih (m + 1) (by omega)
+      have c1 : (q : R) * (↑q⁻¹ : R) ^ (m + 1) = (↑q⁻¹ : R) ^ m := by
+        rw [pow_succ]; linear_combination (↑q⁻¹ : R) ^ m * hq
+      have c2 : (↑q⁻¹ : R) * (q : R) ^ (m + 1) = (q : R) ^ m := by
+        rw [pow_succ]; linear_combination (q : R) ^ m * hq
+      rw [qi_add_two_eq]
+      linear_combination ((q : R) + ↑q⁻¹) * b - a - c1 + c2
+
+/-- The pivotal value `δ = q + q⁻¹` gives the quantum dimension
+`[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)` when `q − q⁻¹` is a unit (over a field: `q − q⁻¹ ≠ 0`). -/
+theorem qdim_bridge {R : Type*} [CommRing R] (q : Rˣ) (hd : IsUnit ((q : R) - ↑q⁻¹)) :
+    ∀ n, qi ((q : R) + ↑q⁻¹) n =
+      ((q : R) ^ n - (↑q⁻¹ : R) ^ n) * Ring.inverse ((q : R) - ↑q⁻¹) := by
+  intro n
+  rw [← qdim_bridge_mul q n, mul_assoc, Ring.mul_inverse_cancel _ hd, mul_one]
 
 /-- `δ = 2` (q = 1) gives the classical dimension. -/
 theorem classical_dim {R : Type*} [CommRing R] : ∀ n, qi (2 : R) n = n := by
@@ -82,15 +96,18 @@ theorem classical_dim {R : Type*} [CommRing R] : ∀ n, qi (2 : R) n = n := by
       push_cast; ring
 
 /-- On H₂ a trace with t(1) = 1, t(T) = z sends the symmetric idempotent `(1 + qT)/(1 + q²)` to
-`1/(1 + q²) = 1/P_{S₂}(q²)` iff z = 0, the symmetrising axiom. -/
-theorem frobenius_h2_iff {R : Type*} [Field R] (q z : R) (hq : q ≠ 0) (hP : 1 + q ^ 2 ≠ 0) :
-    (1 + q * z) / (1 + q ^ 2) = 1 / (1 + q ^ 2) ↔ z = 0 := by
+`1/(1 + q²) = 1/P_{S₂}(q²)` iff z = 0, the symmetrising axiom (`q`, `1 + q²` units). -/
+theorem frobenius_h2_iff {R : Type*} [CommRing R] (q : Rˣ) (z : R) (hP : IsUnit (1 + (q : R) ^ 2)) :
+    (1 + (q : R) * z) * Ring.inverse (1 + (q : R) ^ 2) = Ring.inverse (1 + (q : R) ^ 2) ↔
+      z = 0 := by
   constructor
   · intro h
-    rw [div_eq_div_iff hP hP] at h
-    have h2 : 1 + q * z = 1 := mul_right_cancel₀ hP h
-    have : q * z = 0 := by linear_combination h2
-    exact (mul_eq_zero.mp this).resolve_left hq
+    have h2 : 1 + (q : R) * z = 1 := by
+      have := congrArg (· * (1 + (q : R) ^ 2)) h
+      simpa only [mul_assoc, Ring.inverse_mul_cancel _ hP, mul_one, one_mul] using this
+    have hz : (q : R) * z = 0 := by linear_combination h2
+    have := congrArg ((↑q⁻¹ : R) * ·) hz
+    simpa only [← mul_assoc, q.inv_mul, one_mul, mul_zero] using this
   · rintro rfl; simp
 
 /-- At q = 1: the Frobenius value `1/2` ≠ the normalised dimension value `3/4`. -/

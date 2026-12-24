@@ -1,0 +1,62 @@
+import QOU.Transcendental.Zeta.ArchimedeanGammaCut.LogGammaFeq
+
+/-!
+# The archimedean half of `ζ`, primitive T1: `log Γ` at a non-integer index as a located cut
+
+Primitive T1 of the transcendental strangulation strategy is **index continuation**: the
+divided power `γ_a(ℓ) = ℓ^a / Γ(a + 1)` continued from `a ∈ ℕ` to non-integer `a`. Its only
+analytic content is `Γ` at a non-integer argument. Bohr–Mollerup pins `Γ` as the unique
+log-convex interpolation of the factorials; the uniqueness proof (Mathlib's `BohrMollerup`)
+runs through two-sided bounds at every level `n`, by Gauss's product
+
+`G_n(x) = x log n + log n! − Σ_{m ≤ n} log (x + m)`  (`BohrMollerup.logGammaSeq`),
+
+`G_n(x) ≤ log Γ(x) ≤ G_n(x) + x (log (n+1) − log n)`  for `0 < x ≤ 1`, `n ≥ 1`.
+
+This file reads those bounds as a **located cut** (`gammaCut`, built with
+`QOU.Core.BracketCut.bracketCut`) with the explicit modulus `x/(n+1) ≤ ε`
+(`located_gammaCut`), and states the one archimedean fact: `log Γ(x)` lies in it
+(`logGamma_mem_gammaCut`).
+
+Scope. Bohr–Mollerup's *uniqueness* and Carlson's theorem use completeness of `ℝ`; the cut
+form keeps the value with its modulus and needs no uniqueness theorem, because a located cut
+contains at most one point (`Cut.Located.eq_of_contains`). The probes `G_n(x)` are themselves
+finite sums of logarithms of rationals, i.e. T2 evaluations; this file does not re-cut them.
+
+Part of the transcendental strangulation strategy (T1 index continuation, T2 archimedean
+evaluation of a divided-power series, T3 geometric/measure step); speculations remark
+`rem:rh-adelic-split`.
+
+Sorry-free, axiom-free.
+
+The other archimedean statements of this file are one per module in the `ArchimedeanGammaCut/` chain; import `QOU.Transcendental.Zeta.ArchimedeanGammaCut.LocatedGammaCut` for all of them.
+
+The earlier steps of this file are a chain of modules under `ArchimedeanGammaCut/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 logGamma_mem_brackets
+-/
+
+namespace QOU.Transcendental.Zeta.ArchimedeanGammaCut
+open QOU.Core.LawvereCut QOU.Core.BracketCut
+open Real
+
+/-- **T1: `log Γ(x)` lies in every Gauss bracket** (`0 < x ≤ 1`). -/
+theorem logGamma_mem_brackets {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) (n : ℕ) :
+    gammaLo x n ≤ log (Gamma x) ∧ log (Gamma x) ≤ gammaHi x n := by
+  have hf1 : (log ∘ Gamma) 1 = 0 := by simp
+  have hlo := BohrMollerup.ge_logGammaSeq convexOn_log_Gamma (@logGamma_feq) hx
+    (Nat.succ_ne_zero n)
+  have hhi := BohrMollerup.le_logGammaSeq convexOn_log_Gamma (@logGamma_feq) hx hx1 (n + 1)
+  rw [hf1] at hlo hhi
+  simp only [Function.comp_apply] at hlo hhi
+  refine ⟨by unfold gammaLo; linarith, ?_⟩
+  unfold gammaHi
+  push_cast at hhi ⊢
+  linarith
+
+/-- The Gauss/Bohr–Mollerup cut of `log Γ(x)`. -/
+noncomputable def gammaCut {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) : Cut ℝ :=
+  bracketCut (gammaLo x) (gammaHi x) (bracket_ev_of_mem (logGamma_mem_brackets hx hx1))
+
+end QOU.Transcendental.Zeta.ArchimedeanGammaCut

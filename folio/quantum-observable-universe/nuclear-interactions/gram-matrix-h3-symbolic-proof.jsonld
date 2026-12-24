@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gram-matrix-h3-symbolic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gram-matrix-h3-symbolic",
+  "kind": "proof",
+  "title": "Proof of the symbolic Gram determinant of the Markov trace on $H_3(q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gram-matrix-h3-symbolic",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "text": "gram-matrix-h3-symbolic-proof.md",
+  "provenance": "authored"
+}

@@ -22,17 +22,18 @@
   that relation and its de-entanglement partner `(1 − b²) · [2]_q² = 1`
   division-free, over any commutative ring.
 
-  A field is used only in the `RatioForm` section, where the two
-  quotient presentations quoted in the narrative (`b² = [3]_q/[2]_q²`
-  and `1 − b² = 1/[2]_q²`) are recovered. Specialise with `(R := ℝ)` at
+  The `RatioForm` section recovers the two quotient presentations quoted in
+  the narrative (`b² = [3]_q/[2]_q²` and `1 − b² = 1/[2]_q²`) when `[2]_q` is
+  a unit. Specialise with `(R := ℝ)` at
   the archimedean evaluation site if a numerical value is ever needed.
 
   -- Ref: [wenzl1988c] https://doi.org/10.1007/BF01388470
 -/
 
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.FinCases
 import HeckeTemperleyLieb.QIntegerCanonical
 
 namespace QOU.BraidsAndKnots
@@ -50,25 +51,20 @@ def qInt3 : R := (q : R) ^ 2 + 1 + (↑q⁻¹ : R) ^ 2
 
 /-- **Bridge to the canonical balanced bracket** for the `[2]_q` shorthand.
 
-The canonical `qIntBal` is a guarded division and stays over a field; this is
-where the unit-valued shorthand above meets it. -/
-theorem qInt2_eq_canonical {S : Type*} [Field S] (q : Sˣ)
-    (h : (q : S) - (q : S)⁻¹ ≠ 0) :
-    qInt2 q = QOU.QInteger.qIntBal (q : S) 2 := by
+The canonical `qIntBal` divides by `q − q⁻¹`, so this element must be a unit. -/
+theorem qInt2_eq_canonical (h : IsUnit ((q : R) - (↑q⁻¹ : R))) :
+    qInt2 q = QOU.QInteger.qIntBal (q : R) 2 := by
   unfold qInt2
-  rw [QOU.QInteger.qIntBal_two (q : S) h, Units.val_inv_eq_inv_val]
+  rw [QOU.QInteger.qIntBal_two_of_isUnit (q : R) (by rwa [Ring.inverse_unit]), Ring.inverse_unit]
 
 /-- **Bridge to the canonical balanced bracket** for the `[3]_q` shorthand.
 
-Over a field the field-valued form needed `q ≠ 0` on top of `q − q⁻¹ ≠ 0`: the
-middle term of `q² + 1 + q⁻²` is `1 = q·q⁻¹`, which is `0` rather than `1` at
-`q = 0` under Lean's `0⁻¹ = 0`.  Carrying `q` as a **unit** discharges that
-hypothesis at the type level, so only the denominator guard survives. -/
-theorem qInt3_eq_canonical {S : Type*} [Field S] (q : Sˣ)
-    (h : (q : S) - (q : S)⁻¹ ≠ 0) :
-    qInt3 q = QOU.QInteger.qIntBal (q : S) 3 := by
+The middle term of `q² + 1 + q⁻²` is `1 = q·q⁻¹`, which uses that `q` is a unit. -/
+theorem qInt3_eq_canonical (h : IsUnit ((q : R) - (↑q⁻¹ : R))) :
+    qInt3 q = QOU.QInteger.qIntBal (q : R) 3 := by
   unfold qInt3
-  rw [QOU.QInteger.qIntBal_three (q : S) q.ne_zero h, Units.val_inv_eq_inv_val]
+  rw [QOU.QInteger.qIntBal_three_of_isUnit (q : R) q.isUnit (by rwa [Ring.inverse_unit]),
+    Ring.inverse_unit]
 
 /-- Key identity: [2]_q² = h² + 4.
   Proof: (q+q⁻¹)² = q² + 2 + q⁻² = (q-q⁻¹)² + 4 = h² + 4. -/
@@ -104,26 +100,25 @@ theorem binding_amplitude_iff (b : R) :
   · intro hb
     linear_combination -hb - qInt3_eq_qInt2_sq_minus_one q
 
-/-! ## Ratio presentations (a field is needed only to divide)
+/-! ## Ratio presentations at a unit `[2]_q`
 
 The narrative quotes the amplitude as the quotient `[3]_q / [2]_q²`.
-A quotient needs division, so these two — and only these two — are
-stated over a field; both follow from `qInt3_eq_qInt2_sq_minus_one`. -/
+These two hold when `[2]_q` is a unit; both follow from `qInt3_eq_qInt2_sq_minus_one`. -/
 
 section RatioForm
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- The Hoefsmit binding amplitude identity:
   b² = [3]_q / [2]_q² = 1 - 1/[2]_q². -/
-theorem hoefsmit_b_sq_eq_q3_over_q2sq (hq2 : qInt2 q ≠ 0) :
-    qInt3 q / (qInt2 q) ^ 2 = 1 - 1 / (qInt2 q) ^ 2 := by
-  have h2 : (qInt2 q) ^ 2 ≠ 0 := pow_ne_zero 2 hq2
-  rw [qInt3_eq_qInt2_sq_minus_one, sub_div, div_self h2]
+theorem hoefsmit_b_sq_eq_q3_over_q2sq (hq2 : IsUnit (qInt2 q)) :
+    qInt3 q * Ring.inverse (qInt2 q) ^ 2 = 1 - Ring.inverse (qInt2 q) ^ 2 := by
+  rw [qInt3_eq_qInt2_sq_minus_one]
+  linear_combination (qInt2 q * Ring.inverse (qInt2 q) + 1) * Ring.mul_inverse_cancel _ hq2
 
 /-- The de-entanglement fraction: 1 - b² = 1/[2]_q². -/
-theorem de_entanglement_fraction (hq2 : qInt2 q ≠ 0) :
-    1 - qInt3 q / (qInt2 q) ^ 2 = 1 / (qInt2 q) ^ 2 := by
+theorem de_entanglement_fraction (hq2 : IsUnit (qInt2 q)) :
+    1 - qInt3 q * Ring.inverse (qInt2 q) ^ 2 = Ring.inverse (qInt2 q) ^ 2 := by
   rw [hoefsmit_b_sq_eq_q3_over_q2sq q hq2]
   ring
 
@@ -151,30 +146,23 @@ defect. -/
 
 section VanishingLocus
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- **The amplitude vanishes exactly when `[3]_q` does** (given `[2]_q ≠ 0`). -/
-theorem hoefsmit_b_sq_eq_zero_iff (hq2 : qInt2 q ≠ 0) :
-    qInt3 q / (qInt2 q) ^ 2 = 0 ↔ qInt3 q = 0 := by
-  rw [div_eq_zero_iff]
-  simp [pow_eq_zero_iff, hq2]
+theorem hoefsmit_b_sq_eq_zero_iff (hq2 : IsUnit (qInt2 q)) :
+    qInt3 q * Ring.inverse (qInt2 q) ^ 2 = 0 ↔ qInt3 q = 0 :=
+  (hq2.ringInverse.pow 2).mul_left_eq_zero
 
 /-- `[3]_q = 0` is the cyclotomic condition `q⁴ + q² + 1 = 0`.
     (`qInt3 q = q² + 1 + q⁻²`, so multiply through by `q²`.) -/
 theorem qInt3_eq_zero_iff_cyclotomic :
     qInt3 q = 0 ↔ (q : K) ^ 4 + (q : K) ^ 2 + 1 = 0 := by
-  have hq : (q : K) ≠ 0 := q.ne_zero
-  have hinv : (↑q⁻¹ : K) = (q : K)⁻¹ := by
-    simp [Units.val_inv_eq_inv_val]
-  unfold qInt3
-  rw [hinv]
-  constructor
-  · intro h
-    field_simp at h
-    linear_combination h
-  · intro h
-    field_simp
-    linear_combination h
+  have e := q.mul_inv
+  have key : (q : K) ^ 2 * qInt3 q = (q : K) ^ 4 + (q : K) ^ 2 + 1 := by
+    unfold qInt3
+    linear_combination ((q : K) * (↑q⁻¹ : K) + 1) * e
+  rw [← key]
+  exact ((q.isUnit.pow 2).mul_right_eq_zero).symm
 
 /-- **The vanishing locus is a sixth root of unity.**  `q⁶ - 1 = (q² - 1)(q⁴ + q² + 1)`,
     so `[3]_q = 0` forces `q⁶ = 1`. -/
@@ -197,5 +185,81 @@ theorem q_sq_ne_one_of_qInt3_eq_zero (h3 : (3 : K) ≠ 0) (h : qInt3 q = 0) :
   linear_combination hc - h4 - hq2
 
 end VanishingLocus
+
+/-! ## The amplitude is forced by the Hecke relation on the seminormal block
+
+The identity above is the arithmetic.  What makes `b² = [3]_q / [2]_q²` the
+square of the **Hoefsmit off-diagonal entry** is the Hecke relation on the
+`(2,1)` block of `σ₂`.  The seminormal diagonal entries at axial distance
+`ρ = ±2` are `a₊ = h / (1 − q⁻⁴)` and `a₋ = h / (1 − q⁴)`; ring-first they are
+carried through their defining equations `a₊ · (1 − q⁻⁴) = h` and
+`a₋ · (1 − q⁴) = h`, with `1 − q⁴` a unit (the condition `q⁴ ≠ 1` of the
+statement).  The theorem `hoefsmit_block_hecke_iff` says the symmetric block
+`!![a₊, b; b, a₋]` satisfies `T² = h·T + 1`, the quadratic relation
+`(T − q)(T + q⁻¹) = 0`, exactly when `b² · [2]_q² = [3]_q`. -/
+
+section SeminormalBlock
+
+variable {R : Type*} [CommRing R] (q : Rˣ)
+
+/-- The two seminormal diagonal entries, solved from their defining equations:
+`ap = −h q⁴ v` and `am = h v`, where `v` inverts `1 − q⁴`. -/
+theorem seminormal_diag_solve (v ap am : R) (hv : (1 - (q : R) ^ 4) * v = 1)
+    (hp : ap * (1 - (↑q⁻¹ : R) ^ 4) = hecke_h q) (hm : am * (1 - (q : R) ^ 4) = hecke_h q) :
+    ap = -(hecke_h q) * (q : R) ^ 4 * v ∧ am = hecke_h q * v := by
+  have hw : (q : R) * (↑q⁻¹ : R) = 1 := q.mul_inv
+  constructor
+  · linear_combination (-(q : R) ^ 4 * v) * hp
+      - (ap * v * ((q : R) ^ 3 * (↑q⁻¹ : R) ^ 3 + (q : R) ^ 2 * (↑q⁻¹ : R) ^ 2
+        + (q : R) * (↑q⁻¹ : R) + 1)) * hw - ap * hv
+  · linear_combination v * hm - am * hv
+
+/-- **Trace and product of the seminormal diagonal.**  `ap + am = h` (the trace
+the Hecke relation demands) and `ap · am · [2]_q² = −1`, i.e.
+`ap am = −1/[2]_q²`. -/
+theorem seminormal_diag_trace_prod (ap am : R) (hu : IsUnit (1 - (q : R) ^ 4))
+    (hp : ap * (1 - (↑q⁻¹ : R) ^ 4) = hecke_h q) (hm : am * (1 - (q : R) ^ 4) = hecke_h q) :
+    ap + am = hecke_h q ∧ ap * am * (qInt2 q) ^ 2 = -1 := by
+  obtain ⟨v, hv⟩ := hu.exists_right_inv
+  have hw : (q : R) * (↑q⁻¹ : R) = 1 := q.mul_inv
+  obtain ⟨h1, h2⟩ := seminormal_diag_solve q v ap am hv hp hm
+  subst h1 h2
+  unfold hecke_h qInt2
+  constructor
+  · linear_combination ((q : R) - (↑q⁻¹ : R)) * hv
+  · -- −q⁴ v² (q² − q⁻²)² = −v² (q⁴ − 1)² modulo q q⁻¹ = 1, and (1 − q⁴) v = 1.
+    linear_combination
+      v ^ 2 * ((q : R) * (↑q⁻¹ : R) + 1)
+          * (2 * (q : R) ^ 4 - 1 - (q : R) ^ 2 * (↑q⁻¹ : R) ^ 2) * hw
+        - (1 + (1 - (q : R) ^ 4) * v) * hv
+
+/-- **The Hoefsmit binding amplitude is forced by the Hecke relation.**  For the
+symmetric seminormal block of `σ₂` on `V_(2,1)` with diagonal entries `ap, am`
+(axial distance `±2`) and off-diagonal entry `b`, the block satisfies the Hecke
+quadratic relation `T² = h·T + 1` if and only if `b² · [2]_q² = [3]_q`. -/
+theorem hoefsmit_block_hecke_iff (ap am b : R) (hu : IsUnit (1 - (q : R) ^ 4))
+    (hp : ap * (1 - (↑q⁻¹ : R) ^ 4) = hecke_h q) (hm : am * (1 - (q : R) ^ 4) = hecke_h q) :
+    (!![ap, b; b, am] * !![ap, b; b, am]
+        = hecke_h q • !![ap, b; b, am] + 1) ↔ b ^ 2 * (qInt2 q) ^ 2 = qInt3 q := by
+  obtain ⟨htr, hpr⟩ := seminormal_diag_trace_prod q ap am hu hp hm
+  have h3 := qInt3_eq_qInt2_sq_minus_one q
+  constructor
+  · intro hM
+    have h00 := congrFun (congrFun hM 0) 0
+    simp [Matrix.mul_apply, Fin.sum_univ_two] at h00
+    -- h00 : ap ap + b b = h ap + 1, and h = ap + am, so b² = 1 + ap am.
+    linear_combination (qInt2 q) ^ 2 * h00 - (qInt2 q) ^ 2 * ap * htr + hpr - h3
+  · intro hb
+    -- b² = 1 + ap am: multiply `hb` by `−ap am`, which inverts `[2]_q²`.
+    have hb' : b ^ 2 = 1 + ap * am := by
+      linear_combination (-(ap * am)) * hb - (ap * am) * h3 + (b ^ 2 - 1) * hpr
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+      first
+        | linear_combination hb' + ap * htr
+        | linear_combination b * htr
+        | linear_combination hb' + am * htr
+end SeminormalBlock
 
 end QOU.BraidsAndKnots

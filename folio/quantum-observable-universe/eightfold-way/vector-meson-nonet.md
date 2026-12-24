@@ -8,7 +8,7 @@ octet and singlet almost oppositely, and no $\mathrm{SU}(3)_{\mathrm{f}}$-symmet
 statement distinguishes them.**  That makes the mixing the first
 eightfold-way quantity whose derivation would carry information.
 
-## The contrast
+**The contrast**
 
 Reported as quark content rather than as a mixing angle: angle conventions
 differ across the literature ($\theta_V \approx 39^\circ$ and
@@ -23,7 +23,7 @@ $s\bar{s}$ probability of the heavy state is convention-independent, and
 
 The vector nonet is **ideally mixed** --- the $\phi$ is $s\bar{s}$ to within
 half a percentage point --- while the pseudoscalar nonet sits about as far
-from ideal as it can.  PDG central values are comparators, and nothing here is fitted.
+from ideal as it can.  PDG \cite{pdg2024} central values are comparators, and nothing here is fitted.
 
 This is also why Gell-Mann--Okubo appears to *fail* on the vector nonet.
 Applied to the physical states, the relation deviates by $\approx 6\%$ for the
@@ -31,7 +31,7 @@ pseudoscalar $\eta$ but by $\approx 32\%$ for the physical $\omega$.  The
 discrepancy is not a failure of $\mathrm{SU}(3)_{\mathrm{f}}$: it is that the physical
 $\omega$ is not the octet member at all, because the nonet is ideally mixed.
 
-## Why this target is different
+**Why this target is different**
 
 [The GMO relation](#rem:meson-mass-splitting) is an **identity** of the
 first-order octet-breaking ansatz: it holds for every choice of the breaking
@@ -55,7 +55,7 @@ $(x - \lambda_1)(x - \lambda_2)$.  The ansatz therefore constrains the mixing
 $e = 0$ recovers the unmixed states, so the mixing is carried entirely by that
 one parameter --- the parameter on which the two nonets disagree.
 
-## Availability of the nonet in the framework
+**Availability of the nonet in the framework**
 
 **Open, and not currently attemptable.**  The nonet needs the singlet, which is
 unavailable at $\dim V = 2$: the alternating channel vanishes below $N = 3$

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goto-watanabe-1978",
+  "type": "article-journal",
+  "title": "On graded rings, I",
+  "author": [
+    {
+      "family": "Goto",
+      "given": "Shiro"
+    },
+    {
+      "family": "Watanabe",
+      "given": "Keiichi"
+    }
+  ],
+  "container-title": "Journal of the Mathematical Society of Japan",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "volume": "30",
+  "issue": "2",
+  "page": "179-213",
+  "DOI": "10.2969/jmsj/03020179",
+  "note": "Cited for the graded canonical module of a section ring: for L = ω on a smooth projective curve, ω_R ≅ R(1) for the canonical ring R. Not ingested."
+}

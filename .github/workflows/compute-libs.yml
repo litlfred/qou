@@ -1,0 +1,22 @@
+# Compute library skeletons for the GPU engine (issue #11112): qou-modular,
+# qou-tower, qou-scene, qou-shaders. Native tests, clippy, wasm32 build check.
+# Dispatch-only like every workflow here (owner directive 2026-06-30, Actions
+# billing); the same steps run locally via scripts/check-compute-libs.sh.
+name: compute-libs
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - run: CARGO_TARGET_DIR=target bash scripts/check-compute-libs.sh

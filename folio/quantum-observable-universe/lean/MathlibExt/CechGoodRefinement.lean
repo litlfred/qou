@@ -26,7 +26,7 @@ Bean `qou-skn4`.
 
 universe w' w v u
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
 open CategoryTheory Opposite
 
@@ -146,4 +146,4 @@ theorem toCech_bijective_of_good (hdir : IsCoverDirected Cov) (𝒰₀ : Cover.{
     rw [← H2.toCech_pull 𝒰₀ 𝒲 h₀ h𝒲 σ z, hz]
     exact cechClass_pull 𝒱 𝒲 h𝒱 h𝒲 τ c
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe

@@ -1,8 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:aether-consistency-window",
-  renamedFrom: ["prop:substrate-consistency-window"],
+export default remark({
+  label: "rem:aether-consistency-window",
+  renamedFrom: ["prop:substrate-consistency-window", "prop:aether-consistency-window"],
   lean: { ref: "qou:QOU.Observations.aether_consistency_window", validation: "not_checked" },
   title: "Overdetermination of the aether parameter",
   tags: [

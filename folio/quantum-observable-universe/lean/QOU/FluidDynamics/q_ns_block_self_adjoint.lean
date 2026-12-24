@@ -220,6 +220,7 @@ theorem fieldMinus_fieldPlus_zeta_pow_betaDelta_pow (r n : ℕ) :
     simp only [add_mul, smul_mul_assoc, smul_add, smul_smul]
     have hr := jk_inv_mul_pow q r
     have hk := jk_inv_mul_pow q k
+    simp only [Units.val_inv_eq_inv_val] at hr hk
     match_scalars <;> simp only [← hr, ← hk] <;> field_simp <;> ring
 
 theorem fieldMinus_fieldPlus_ev_betaDelta_pow (r : ℕ) (P : K[X]) :
@@ -249,7 +250,7 @@ include hq
 theorem haarState_mul_fieldPlus (f g : OqSU2 K q) :
     haarState q (f * fieldPlus q g) =
       -haarState q (fieldPlus q f * torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ g) := by
-  have h0 := haarState_fieldPlus_eq_zero q hq (f * g)
+  have h0 := haarState_fieldPlus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit) (f * g)
   rw [field_leibniz, map_add] at h0
   linear_combination h0
 
@@ -257,7 +258,7 @@ theorem haarState_mul_fieldPlus (f g : OqSU2 K q) :
 theorem haarState_mul_fieldMinus (f g : OqSU2 K q) :
     haarState q (f * fieldMinus q g) =
       -haarState q (fieldMinus q f * torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ g) := by
-  have h0 := haarState_fieldMinus_eq_zero q hq (f * g)
+  have h0 := haarState_fieldMinus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit) (f * g)
   rw [field_leibniz, map_add] at h0
   linear_combination h0
 
@@ -325,14 +326,14 @@ variable {K : Type*} [Field K] (q : Kˣ)
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
 /-- Diagonal entry of `Lb r`: the coefficient of `X^n` in `Lb r (X^n)`. -/
-noncomputable def bdiag (r : ℕ) : ℕ → K
+def bdiag (r : ℕ) : ℕ → K
   | 0 => qi * (((q : K) + qi) * jk ((qi * qi) * (qi * qi)) (r + 1))
   | k + 1 => (((q : K) + qi) * jk ((qi * qi) * (qi * qi)) (r + 1) +
           jk (qi * qi) (k + 1) * (((q : K) * q) ^ k * ((q : K) * q * q))) *
         (qi * jk (qi * qi) (k + 2))
 
 /-- Off-diagonal entry of `Lb r`: the coefficient of `X^k` in `Lb r (X^{k+1})`. -/
-noncomputable def bsub (r k : ℕ) : K :=
+def bsub (r k : ℕ) : K :=
   (jk (qi * qi) (r + 1) + jk (qi * qi) (k + 1) * (((q : K) * q) ^ k * ((q : K) * q))) *
     (qi * jk (qi * qi) (k + 1))
 
@@ -388,19 +389,29 @@ theorem blapX_mem (r k : ℕ) : blapX q r k ∈ degreeLT K (k + 1) := by
   | zero => rw [blapX_zero, ← mul_one (C _), ← pow_zero X]; exact CX_mem _ (by omega)
   | succ k => exact Submodule.add_mem _ (CX_mem _ (by omega)) (CX_mem _ (by omega))
 
+private lemma degreeLT_le_of_X_pow {K : Type*} [Semiring K] {n : ℕ} {W : Submodule K K[X]}
+    (h : ∀ k < n, (X : K[X]) ^ k ∈ W) : degreeLT K n ≤ W := by
+  intro P hP
+  have hsum : P = ∑ k ∈ Finset.range n, P.coeff k • (X : K[X]) ^ k := by
+    ext j
+    simp only [finset_sum_coeff, coeff_smul, coeff_X_pow, smul_eq_mul, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq, Finset.mem_range]
+    split_ifs with hj
+    · rfl
+    · exact coeff_eq_zero_of_degree_lt
+        ((mem_degreeLT.mp hP).trans_le (by exact_mod_cast not_lt.mp hj))
+  rw [hsum]
+  exact W.sum_mem fun k hk => W.smul_mem _ (h k (Finset.mem_range.mp hk))
+
 /-- `(Lb r − bdiag r m)` maps degree `≤ m` into degree `< m`. -/
 theorem Lb_sub_mem (r m : ℕ) {P : K[X]} (hP : P ∈ degreeLT K (m + 1)) :
     Lb q r P - bdiag q r m • P ∈ degreeLT K m := by
-  classical
   let M : K[X] →ₗ[K] K[X] := Lb q r - bdiag q r m • LinearMap.id
   have hM : ∀ R, M R = Lb q r R - bdiag q r m • R := fun R => rfl
   suffices h : degreeLT K (m + 1) ≤ (degreeLT K m).comap M by
     have := h hP; rwa [Submodule.mem_comap, hM] at this
-  rw [degreeLT_eq_span_X_pow, Submodule.span_le]
-  intro x hx
-  simp only [coe_image, coe_range, Set.mem_image, Set.mem_Iio] at hx
-  obtain ⟨k, hk, rfl⟩ := hx
-  rw [SetLike.mem_coe, Submodule.mem_comap, hM, Lb_X_pow]
+  refine degreeLT_le_of_X_pow fun k hk => ?_
+  rw [Submodule.mem_comap, hM, Lb_X_pow]
   rcases Nat.lt_or_ge k m with hkm | hkm
   · exact Submodule.sub_mem _ ((degreeLT_mono hkm) (blapX_mem q r k))
       (Submodule.smul_mem _ _ (X_pow_mem hkm))
@@ -525,17 +536,13 @@ theorem coeff_blockPoly_ne_zero (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1
 /-- **The block eigenpolynomials span `K[X]`.** -/
 theorem blockPoly_span (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r : ℕ) :
     Submodule.span K (Set.range (blockPoly q r)) = ⊤ := by
-  classical
   set S := Submodule.span K (Set.range (blockPoly q r))
   have hlt : ∀ n, degreeLT K n ≤ S := by
     intro n
     induction n with
     | zero => intro P hP; rw [eq_zero_of_mem_degreeLT_zero hP]; exact S.zero_mem
     | succ n ih =>
-      rw [degreeLT_eq_span_X_pow, Submodule.span_le]
-      intro x hx
-      simp only [coe_image, coe_range, Set.mem_image, Set.mem_Iio] at hx
-      obtain ⟨k, hk, rfl⟩ := hx
+      refine degreeLT_le_of_X_pow fun k hk => ?_
       rcases Nat.lt_or_ge k n with hkn | hkn
       · exact ih (X_pow_mem hkn)
       · have hk' : k = n := by omega
@@ -554,7 +561,7 @@ theorem blockPoly_span (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r : �
             rw [coeff_sub, coeff_smul, coeff_X_pow, if_pos rfl, smul_eq_mul, mul_one, sub_self]
         have hx : (X ^ k : K[X]) = c⁻¹ • (blockPoly q r k - (blockPoly q r k - c • X ^ k)) := by
           rw [sub_sub_cancel, smul_smul, inv_mul_cancel₀ hc, one_smul]
-        rw [SetLike.mem_coe, hx]
+        rw [hx]
         exact S.smul_mem _ (S.sub_mem (Submodule.subset_span ⟨k, rfl⟩) (ih hrest))
   rw [eq_top_iff]
   intro P _

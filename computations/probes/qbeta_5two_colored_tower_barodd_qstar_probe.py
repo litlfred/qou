@@ -62,6 +62,9 @@ Run: python3 -u computations/probes/qbeta_5two_colored_tower_barodd_qstar_probe.
        2>&1 | tee /tmp/qbeta_5two_colored_tower.log
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 import time
@@ -114,9 +117,25 @@ def c_prime(n, p, a):
     if p == -1:
         return a ** (-n * (n + 3) / 2)
     if p == 2:
+        one = mp.mpc(1) if isinstance(a, mp.mpc) else mp.mpf(1)
+        a2 = a * a
+        a2_inv = one / a2
+        denom = a2 - a2_inv
+        # Precompute [m] for m = 1..n in O(n) via running powers of a^2, a^{-2}
+        qbr = [one * 0] * (n + 1)
+        p_pos = one
+        p_neg = one
+        for m in range(1, n + 1):
+            p_pos *= a2
+            p_neg *= a2_inv
+            qbr[m] = (p_pos - p_neg) / denom
+        # Running exact q-binomial [n; k] = [n; k-1] * [n - k + 1] / [k]
         s = a * 0
+        qb = one
         for k in range(n + 1):
-            s += a ** (k * k - 2 * k - 3 * n * k) * qbinom(n, k, a)
+            if k > 0:
+                qb = qb * qbr[n - k + 1] / qbr[k]
+            s += a ** (k * k - 2 * k - 3 * n * k) * qb
         return (-1) ** n * a ** ((5 * n * n + 7 * n) / 2) * s
     raise ValueError(p)
 
@@ -144,16 +163,26 @@ def gz79(N):
     """GZ 2111.06645 eq (7.9): ⟨5₂⟩ = Σ_{m,k≤m} q^{−(m+1)k}(q;q)_m²/(q⁻¹;q⁻¹)_k
     at q = e^{2πi/N} — the independent arbiter (converges to the proven VC)."""
     q = mp.e ** (2j * mp.pi / N)
+    q_inv = 1 / q
+    # Precompute (q;q)_m and (q^{-1};q^{-1})_k in O(N)
+    qp = [mp.mpc(1)] * N
+    qn = [mp.mpc(1)] * N
+    q_pow = mp.mpc(1)
+    q_inv_pow = mp.mpc(1)
+    for j in range(1, N):
+        q_pow *= q
+        q_inv_pow *= q_inv
+        qp[j] = qp[j - 1] * (1 - q_pow)
+        qn[j] = qn[j - 1] * (1 - q_inv_pow)
     tot = mp.mpc(0)
     for m in range(N):
-        qm = mp.mpc(1)
-        for j in range(1, m + 1):
-            qm *= (1 - q ** j)
+        qm2 = qp[m] * qp[m]
+        step = q_inv ** (m + 1)
+        pref = mp.mpc(1)
         for k in range(m + 1):
-            qk = mp.mpc(1)
-            for j in range(1, k + 1):
-                qk *= (1 - q ** -j)
-            tot += q ** (-(m + 1) * k) * qm ** 2 / qk
+            if k > 0:
+                pref *= step
+            tot += pref * qm2 / qn[k]
     return tot
 
 
@@ -220,7 +249,7 @@ def main() -> int:
         ctrl.append(float(v))
         print(f"    N={N:>3}: {float(v):.4f}")
     g4a_ok = all(ctrl[i + 1] > ctrl[i] for i in range(len(ctrl) - 1)) and \
-        abs(ctrl[-1] - 2.0299) < 0.05
+        abs(ctrl[-1] - _NI.VOL_4_1_4DP) < 0.05
     print(f"    increasing toward 2.0299: {'PASS' if g4a_ok else 'FAIL'}")
 
     # ---- G4b: THE DISCREPANCY — K₂ tower vs GZ (7.9) at Kashaev points ----
@@ -244,7 +273,7 @@ def main() -> int:
     tower_sub_150 = growth[-1] - float(3 * mp.pi * mp.log(150) / 150)
     # the discrepancy is CONFIRMED when GZ tracks Vol(5₂) while the tower does
     # not, and the ratio diverges
-    g4b_disc = (abs(disc[80]["gz_growth_sub"] - 2.828) < 0.1
+    g4b_disc = (abs(disc[80]["gz_growth_sub"] - float(VOL_5_2)) < 0.1
                 and tower_sub_150 < 2.2
                 and disc[80]["ratio_gz_over_tower"] > 100)
     print(f"    tower(N=150)−3πlogN/N = {tower_sub_150:.4f} (≈2.03, NOT 2.828); "

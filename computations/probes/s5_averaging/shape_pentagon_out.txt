@@ -1,0 +1,7 @@
+sequence x2..x6: [(x1 + 1)/x0, (x0 + x1 + 1)/(x0*x1), (x0 + 1)/x1, x0, x1]
+period 5: x5 = x0, x6 = x1 (exact)
+no period 1..4
+fixed point of x = (1+x)/x: [1/2 - sqrt(5)/2, 1/2 + sqrt(5)/2]  = phi and 1-phi (Galois pair)
+Z/3 on shapes: z -> 1/(1-z) -> 1-1/z -> z : True
+isosceles shape z=e^{2 pi i/5}: dihedral angles/pi: [2/5, 3/10, 3/10] sum = 1
+five around an edge: 5*(2/5) = 2 -> edge equation sum arg = 2 pi holds; |z|=1.

@@ -1,0 +1,42 @@
+=== q=1 centre=centroid
+  refined: negative weights {(0, 1): '-1.0', (1, 2): '-2.0', (0, 2): '-1.0', (1, 3): '-1.0', (2, 3): '-1.0'}
+  refined+flip: negative weights {(0, 1): '-1.0', (0, 2): '-1.0', (1, 3): '-1.0', (2, 3): '-1.0'}
+  data (0, 1, 0, 0): coarse 4.0  refined 4.0  flipped 3.71428571429  drop 0.28571429
+  data (1, 0, 0, 0): coarse 2.0  refined 2.0  flipped 1.71428571429  drop 0.28571429
+  data (2, -1, 3, 1): coarse 50.0  refined 50.0  flipped 49.7142857143  drop 0.28571429
+  global affine: refined 8.94 flipped 8.94 diff -1.2446e-60
+=== q=1 centre=q-barycentre
+  refined: negative weights {(0, 1): '-1.0', (1, 2): '-2.0', (0, 2): '-1.0', (1, 3): '-1.0', (2, 3): '-1.0'}
+  refined+flip: negative weights {(0, 1): '-1.0', (0, 2): '-1.0', (1, 3): '-1.0', (2, 3): '-1.0'}
+  data (0, 1, 0, 0): coarse 4.0  refined 4.0  flipped 3.71428571429  drop 0.28571429
+  data (1, 0, 0, 0): coarse 2.0  refined 2.0  flipped 1.71428571429  drop 0.28571429
+  data (2, -1, 3, 1): coarse 50.0  refined 50.0  flipped 49.7142857143  drop 0.28571429
+  global affine: refined 8.94 flipped 8.94 diff -1.2446e-60
+=== q=1.1 centre=centroid
+  refined: negative weights {(0, 1): '-1.0969697', (1, 2): '-2.0121212', (0, 2): '-0.90606061', (1, 3): '-0.90606061', (2, 3): '-1.0969697'}
+  refined+flip: negative weights {(0, 1): '-1.0969697', (0, 2): '-0.90606061', (1, 3): '-0.90606061', (2, 3): '-1.0969697'}
+  data (0, 1, 0, 0): coarse 4.00909090909  refined 4.00909090909  flipped 3.72139668826  drop 0.28769422
+  data (1, 0, 0, 0): coarse 2.00909090909  refined 2.00909090909  flipped 1.72139668826  drop 0.28769422
+  data (2, -1, 3, 1): coarse 49.3181818182  refined 49.3181818182  flipped 49.0304875974  drop 0.28769422
+  global affine: refined 8.92651583710407 flipped 8.92651583710407 diff 0.0
+=== q=1.1 centre=q-barycentre
+  refined: negative weights {(0, 1): '-0.90909091', (1, 2): '-2.0', (0, 2): '-1.1', (1, 3): '-1.1', (2, 3): '-0.90909091'}
+  refined+flip: negative weights {(0, 1): '-0.90909091', (0, 2): '-1.1', (1, 3): '-1.1', (2, 3): '-0.90909091'}
+  data (0, 1, 0, 0): coarse 4.00909090909  refined 4.00909090909  flipped 3.7255890757  drop 0.28350183
+  data (1, 0, 0, 0): coarse 2.00909090909  refined 2.00909090909  flipped 1.7255890757  drop 0.28350183
+  data (2, -1, 3, 1): coarse 49.3181818182  refined 49.3181818182  flipped 49.0346799848  drop 0.28350183
+  global affine: refined 8.92651583710407 flipped 8.92651583710407 diff -1.2446e-60
+=== q=2 centre=centroid
+  refined: negative weights {(0, 1): '-1.8333333', (1, 2): '-2.6666667', (0, 2): '-0.33333333', (1, 3): '-0.33333333', (2, 3): '-1.8333333'}
+  refined+flip: negative weights {(0, 1): '-1.8333333', (0, 2): '-0.33333333', (1, 3): '-0.33333333', (2, 3): '-1.8333333'}
+  data (0, 1, 0, 0): coarse 4.5  refined 4.5  flipped 4.10283687943  drop 0.39716312
+  data (1, 0, 0, 0): coarse 2.5  refined 2.5  flipped 2.10283687943  drop 0.39716312
+  data (2, -1, 3, 1): coarse 48.5  refined 48.5  flipped 48.1028368794  drop 0.39716312
+  global affine: refined 8.344 flipped 8.344 diff 0.0
+=== q=2 centre=q-barycentre
+  refined: negative weights {(0, 1): '-0.5', (1, 2): '-2.0', (0, 2): '-2.0', (1, 3): '-2.0', (2, 3): '-0.5'}
+  refined+flip: negative weights {(0, 1): '-0.5', (0, 2): '-2.0', (1, 3): '-2.0', (2, 3): '-0.5'}
+  data (0, 1, 0, 0): coarse 4.5  refined 4.5  flipped 4.30487804878  drop 0.19512195
+  data (1, 0, 0, 0): coarse 2.5  refined 2.5  flipped 2.30487804878  drop 0.19512195
+  data (2, -1, 3, 1): coarse 48.5  refined 48.5  flipped 48.3048780488  drop 0.19512195
+  global affine: refined 8.344 flipped 8.344 diff 1.2446e-60

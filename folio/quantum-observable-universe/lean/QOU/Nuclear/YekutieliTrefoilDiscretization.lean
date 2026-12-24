@@ -39,7 +39,7 @@ No fit; nothing wired.
 
 ## References
 - [leitner2026] bean `qou-prjo` (transverse surface-curvature surviving object); `qou-yczy`
-  (Yekutieli 2-form discretization); `QOU.MathlibExt.YekutieliIntegration`;
+  (Yekutieli 2-form discretization); `YekutieliIntegration`;
   `docs/audits/2026-07-24-eunit-magnus-order2.md` §2 (single-generator ⇒ transverse).
 - [yekutieli2015] A. Yekutieli, *Nonabelian multiplicative integration on surfaces* (the
   surface-ordered `[F,F]` term this discretizes).

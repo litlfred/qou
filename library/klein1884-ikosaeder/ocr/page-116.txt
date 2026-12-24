@@ -1,0 +1,55 @@
+unserer l'undamentalaufgaben. 107
+
+Was « angeht, so erreichen wir dies sofort, indem wir für 7 den
+Werth (35) eintragen. Wir finden so:
+36 U
+(86) 7? — 10r + 45
+Um » entsprechend darzustellen, erinnern wir uns, dass nach den Ent-
+
+wickelungen von $ 10 die Punkte Hi = () zugleich durch r—3=0
+
+dargestellt sind. Es wird also nn mit t? — 3/ bis auf einen Zahlen-
+
+faetor übereinstimmen. Der Vergleich eines beliebigen Terms in der
+
+Entwickelung nach 2,, 2, zeigt, dass dieser Factor = + 1 ist. Daher
+
+kommt ohne Weiteres:
+
+7) 0.
+
+Tragen wir endlich die Werthe von (36), (37) in (33) ein, so ergibt sich:
+12m —3)—1
+
+(38) a a eg
+
+Natürlich würden wir jetzt die Resolvente der « und die Hauptresol-
+
+vente auch berechnen können, indem wir zwischen (21) und (36), be-
+
+ziehungsweise (38), das r eliminirten®).
+
+$ 14. Ueber die Differenzenproducte der u und der Y.
+
+Ebenfalls mit Rücksicht auf die späteren Anwendungen berechnen
+wir jetzt noch die, wie wir wissen, in Z rationalen Differenzenproducte
+der w und der Y. Wir betrachten etwa zunächst das folgende Product:
+
+II«-»:
+vr
+wo die dem Productzeichen beigesetzte Bemerkung bedeuten soll, dass
+nur diejenigen 10 Factoren ausmultiplicirt werden sollen, bei denen
+v <v’ ist (während gleichzeitig v und v’ der Werthe 0, 1, 2, 3, 4
+fähig sein sollen). Bekanutlich ist dieses. Product gleich der Deter-
+minante:
+Wen is
+ee:
+
+!
+|
+|
+ae ee
+
+*) Dies ist die Art, vermöge deren Hr. Kiepert die Hauptresolvente abgeleitet
+hat: Auflösung der Gleichungen fünften Grades (Göttinger Nachrichten vom 6. Juli
+1878, Borchardt’s Journal Bd. 79).

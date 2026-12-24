@@ -14,7 +14,7 @@ derivation of the one premise left in the H₂ bond selection (`pure_writhe_zero
 The Borromean step `V³ = (σᵢσᵢ₊₁⁻¹)³` is conjugate to its mirror (`mirror_vPow_three_conj`), so
 it meets the premise; `σ₅²` (writhe 2) does not.
 
-No numerical value enters. -- Ref: [leitner2026] prop:ilp-covalent-bond; issue #8879
+No numerical value enters. -- Ref: [leitner2026] rem:ilp-covalent-bond; issue #8879
 -/
 
 namespace QOU.Molecular.H2BondMirror

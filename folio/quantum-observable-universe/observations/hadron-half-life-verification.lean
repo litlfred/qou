@@ -6,7 +6,7 @@ import Mathlib.Tactic
 # QOU.Archimedean.HalfLifeVerification — Observed vs predicted beta-decay half-lives
 
 Six representative beta emitters compared against QOU predictions derived
-from the q-deformed Fermi golden rule (prop:hadron-half-life) with
+from the q-deformed Fermi golden rule (def:hadron-half-life) with
 q = 1.110.  The weak vertex is the T_{3,5} torus knot (10 crossings);
 current predictions use the single-crossing approximation s².
 Systematic overshoot (10-17%) for heavy nuclei is attributed to the
@@ -83,7 +83,7 @@ noncomputable def obs_bismuth210 : ℝ := 5.012 * sec_per_day
 -- ═══════════════════════════════════════════════════════════════════
 -- QOU predicted half-lives (seconds)
 --
--- From the q-deformed decay rate formula (prop:hadron-half-life):
+-- From the q-deformed decay rate formula (def:hadron-half-life):
 --   Γ_β = (s² · μ₀ / 2π³) · [2]_q · |M_q|² · f(Q_β)
 -- where s = q^½ - q^{-½} (Skein amplitude), μ₀ is the single
 -- dimensional scale (unit choice), and all other factors are
@@ -127,7 +127,7 @@ noncomputable def pred_bismuth210 : ℝ := 5.8 * sec_per_day
 -- q_eff-corrected predicted half-lives (seconds)
 --
 -- After applying the hadron self-deformation correction
--- (prop:hadron-q-self-correction), the differential shift
+-- (def:hadron-q-self-correction, prop:hadron-q-self-correction-sign), the differential shift
 -- Δq_eff = (A-1)/A² · ℏ_q² modifies the Q-value and hence Γ_β.
 -- The self-deformation modifies the effective q at the converting nucleon.
 -- ═══════════════════════════════════════════════════════════════════
@@ -521,31 +521,48 @@ theorem all_six_corrected_agree :
 -- Witness-backed numeric constants from computation
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- Substrate parameter q = 1/(1 - √(Vol(4₁)/m_μ/m_e)) ≈ 1.110.
-    Source: q_parameter.py witness (CODATA 2022 + SnapPy 3.3.2). -/
--- Ref: [leitner2026] §6/hadron-half-life-verification
-noncomputable def q_substrate : ℝ := 1.10997
+/- The decimal `q_substrate := 1.10997` is retired (owner card 2026-12-11, "Restate symbolic, retire windows"; copy in
+   fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`). `hbarQSq` takes the substrate parameter as an argument. -/
 
-/-- ℏ_q² = Vol(4₁)/(m_μ/m_e) ≈ 0.009816. -/
+/-- ℏ_q² = (1 − q⁻¹)² at substrate parameter `q` (≈ 0.009816 at the substrate, prose). -/
 -- Ref: [leitner2026] §6/hadron-half-life-verification
-noncomputable def hbarQSq : ℝ := (1 - q_substrate⁻¹) ^ 2
+noncomputable def hbarQSq (q : ℝ) : ℝ := (1 - q⁻¹) ^ 2
 
-/-- Crossing energy E_× = ½(q - q⁻¹) ≈ 0.10452. -/
+/-- Crossing energy `E_×(q) = ½(q − q⁻¹)`, a closed form in the substrate
+    parameter `q` (owner card 2026-12-11, "Closed forms in q, decimals in
+    prose"). At the substrate value `QSubstrate.q_0` it is ≈ 0.10452 (prose
+    only; the decimal is not a Lean constant). -/
 -- Ref: [leitner2026] §6/hadron-half-life-verification
-noncomputable def E_cross : ℝ := 0.10452
+noncomputable def E_cross (q : ℝ) : ℝ := (q - q⁻¹) / 2
 
 /-- Dimensional scale μ₀ ≈ 1.6296 MeV/Skein. -/
 -- Ref: [leitner2026] §6/hadron-half-life-verification
 noncomputable def mu_0 : ℝ := 1.6296
 
-/-- Sensitivity: 1% shift in q changes decay rate by ~48%.
-    Formula: (q²-1)/(q²+1) + 5(q²+1)/(q²-1). -/
+/-- Sensitivity of the decay rate to `q`, as a closed form:
+    `S(q) = (q² − 1)/(q² + 1) + 5(q² + 1)/(q² − 1)`
+    (owner card 2026-12-11, "Closed forms in q, decimals in prose").
+    At the substrate value `QSubstrate.q_0` it is ≈ 48.2: a 1 % shift in `q`
+    changes the decay rate by about 48 % (prose only). -/
 -- Ref: [leitner2026] beta-decay-from-q.witness.json
-noncomputable def sensitivity : ℝ := 48.2
+noncomputable def sensitivity (q : ℝ) : ℝ :=
+  (q ^ 2 - 1) / (q ^ 2 + 1) + 5 * (q ^ 2 + 1) / (q ^ 2 - 1)
 
-/-- Sensitivity > 40 (the decay rate is highly sensitive to q). -/
+/-- The decay rate is highly sensitive to `q`: `40 < S(q)` for every
+    `1 < q` with `q² < 9/7`. The threshold is exact, not measured: the second
+    term exceeds 40 exactly when `q² + 1 > 8(q² − 1)`, i.e. `q² < 9/7`, and the
+    first term is positive for `q > 1`. The substrate value satisfies it
+    (`q_0² ≈ 1.232 < 9/7 ≈ 1.286`, prose). -/
 -- Ref: [leitner2026] beta-decay-from-q.witness.json
-theorem sensitivity_large : 40 < sensitivity := by
-  unfold sensitivity; norm_num
+theorem sensitivity_large (q : ℝ) (h1 : 1 < q) (h2 : q ^ 2 < 9 / 7) :
+    40 < sensitivity q := by
+  unfold sensitivity
+  have hq2 : 1 < q ^ 2 := by nlinarith
+  have hm : 0 < q ^ 2 - 1 := by linarith
+  have hp : 0 < q ^ 2 + 1 := by linarith
+  have ht1 : 0 < (q ^ 2 - 1) / (q ^ 2 + 1) := div_pos hm hp
+  have ht2 : 40 < 5 * (q ^ 2 + 1) / (q ^ 2 - 1) := by
+    rw [lt_div_iff₀ hm]; nlinarith
+  linarith
 
 end QOU.Archimedean.HalfLifeVerification

@@ -308,7 +308,7 @@ d
 ​
  
  
-prop:recursive-atom-knot-atlas (hp_volume@50 dps)	6	WIRED	recursive_atom_knot_atlas_render.py + SnapPy 50 dps
+def:recursive-atom-knot-atlas (hp_volume@50 dps)	6	WIRED	recursive_atom_knot_atlas_render.py + SnapPy 50 dps
 prop:kashaev-volume-density	5	PARTIAL	narrative + Lean spec; numeric path is via SnapPy at step 6, no separate Kashaev evaluator
 prop:frobenius-pairing (mass via categorical trace)	3	NOT-WIRED	Lean stub only. Step 3 is implicit in the Markov trace.
 prop:categorical-action	1	NOT-WIRED	Lean stub; never evaluated numerically (it's the framing axiom, this is correct).

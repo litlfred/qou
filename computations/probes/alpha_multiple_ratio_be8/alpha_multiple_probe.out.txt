@@ -1,0 +1,10 @@
+A= 4 strong=20.866521 E_C=0.699213 shell=0.0 B_pred=20.167308
+A= 8 strong=47.998052 E_C=3.27687 shell=0.0 B_pred=44.721178
+A=12 strong=80.512194 E_C=7.12804 shell=0.0 B_pred=73.384152
+A=16 strong=118.59459 E_C=12.0679 shell=11.1726 B_pred=117.6993
+A=20 strong=158.12543 E_C=16.4455 shell=-0.123276 B_pred=141.55667
+AME Delta_2 = -0.091846
+n=2 A= 8: model Delta=4.38656  AME Delta=-0.091846  diff=4.47841
+n=3 A=12: model Delta=12.8822  AME Delta=7.27498  diff=5.60725
+n=4 A=16: model Delta=37.0301  AME Delta=14.4363  diff=22.5938
+n=5 A=20: model Delta=40.7201  AME Delta=19.1666  diff=21.5535

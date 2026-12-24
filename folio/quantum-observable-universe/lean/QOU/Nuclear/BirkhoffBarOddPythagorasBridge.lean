@@ -113,7 +113,7 @@ theorem barOdd_carrier_quadrature {K : Type*} [CommRing K] (σ : K →+* K)
 (`E² ≥ 0 > −1`). With Part 1 this is the exact statement of the "real `E` vs complex phase"
 type tension: the bar-odd unit-modulus carrier `E = χ(P)` **cannot** live in the real ordered
 lift field of `A3AntiSelfAdjointLift` — it is genuinely transverse (imaginary-`q`). -/
-theorem sq_ne_neg_one_of_ordered {K : Type*} [Field K] [LinearOrder K]
+theorem sq_ne_neg_one_of_ordered {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] (E : K) : E ^ 2 ≠ -1 := by
   intro h
   have h0 : (0 : K) ≤ E ^ 2 := sq_nonneg E

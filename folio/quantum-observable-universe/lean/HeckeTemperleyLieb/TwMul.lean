@@ -38,7 +38,7 @@ namespace QOU.Hecke.TwBasis
 open QOU.Hecke.SymmetricCoxeter
 open QOU.Hecke.IwahoriHecke (σ)
 
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
 /-- `orbitMap` turns a product into the left factor acting on the right
     factor's orbit — the right factor acts first. -/

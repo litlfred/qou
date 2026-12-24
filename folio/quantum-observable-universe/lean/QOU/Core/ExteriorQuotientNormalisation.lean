@@ -31,7 +31,7 @@ Generic commutative ring `R`, sorry-free, no analytic or empirical input.
 
 namespace QOU.ExteriorQuotientNormalisation
 
-open CategoryTheory MonoidalCategory BraidedCategory QOU.MathlibExt QOU.FlavourCentralPhase
+open CategoryTheory MonoidalCategory BraidedCategory QOU.MathlibExt _root_.MathlibExt QOU.FlavourCentralPhase
 
 universe v u
 

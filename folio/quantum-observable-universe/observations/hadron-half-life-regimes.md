@@ -1,4 +1,4 @@
-The half-life formula ([hadron half-life](#prop:hadron-half-life)) exhibits three regimes:
+The half-life formula ([hadron half-life](#def:hadron-half-life)) exhibits three regimes:
 
 | Regime | $q$ range | $(q - q^{-1})^5$ | $(q + q^{-1})$ | Half-life behaviour |
 | --- | --- | --- | --- | --- |

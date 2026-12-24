@@ -1,0 +1,44 @@
+142 II, 1. Historische Einleitung.
+
+Uebrigens sei noch hervorgehoben, dass zwischen den zweierlei
+Arbeitsrichtungen, die wir unterschieden, kein eigentlich prineipieller
+Gegensatz besteht. Gelingt es, eine vorgegebene Gleichung n'” Grades
+durch Transformation in eine andere zu verwandeln, welche nur eine
+geringe Zahl von Parametern. enthält, so können wir hinterher von
+letzterer Resolventen ableiten und diese als besonders einfache Resol-
+venten der ursprünglichen Gleichung betrachten; oder umgekehrt:
+sind wir durch irgend welche Methoden in den Besitz einer ausge-
+zeichneten Resolvente der anfänglichen Gleichung gekommen, so können
+wir von ihr durch erneute Resolventenbildung zu einer Gleichung
+n“" Grades zurückgehen, welch’ letztere dann sich auch direet durch
+Transformation aus der vorgegebenen Gleichung wird arbeiten lassen
+
+$ 2. Elementares über Tschirnhaus-Transformation.
+Die Bring’sche Form.
+
+Um die Gleichung n'® Grades zu berechnen, der die y der
+Formel (2) genügen, ist es am bequemsten, die Coöffieienten derselben
+direct als symmetrische Functionen der y aus den symmetrischen
+Funetionen der x zusammenzusetzen. Man erkennt auf solche Weise
+sofort: Der Coefficient von y"—* ist eine ganze, homogene Function
+Grades der unbestimmien Grössen a, ß, y,--*-v. ' Hiernach haben wir
+eine lineare Gleichung mit » Unbekannten zu lösen, wenn wir aus der
+transformirten Gleichung den Term mit 4”! fortschaffen wollen, es
+tritt eine quadratische Gleichung derselben Art hinzu, wenn auch noch
+der Term mit y*—? verschwinden soll. Wir befriedigen beide Glei-
+chungen zusammen, indem wir n — 2 der Unbekannten als Parameter
+betrachten und eine der übrigen unter Elimination der letzten Unbe-
+kannten durch eine quadratische Gleichung bestimmen. Ich werde
+eine Gleichung, in welcher die Terme mit y*—!, y"—? fehlen, weiter-
+hin als Hauptgleichung bezeichnen. Die Tschirnhaustransformation ge-
+stattet uns also, mit Hülfe einer blossen Quadratwurzel jede Gleichung
+auf ‚eine Hauptgleichung zu reduciren. — Dagegen stossen wir sofort
+auf Schwierigkeiten, wenn wir das Verschwinden noch weiterer Terme
+in der Gleichung der y verlangen. In der That kommen wir dann
+zu Eliminationsgleichungen höheren Grades, die wir mit elementaren
+Mitteln nicht weiter zu behandeln wissen. Hier ist es nun, wo eine
+tiefer gehende Untersuchung ein wichtiges, für unsere folgende Dar-
+stellung fundamentales Ergebniss zu Tage gefördert hat. Die in
+Rede stehende Eliminationsgleichung wird vom sechsten Grade, wenn
+wir das simultane Verschwinden der Terme mit y?!, yr=?, yr—3
+verlangen: es hat sich gezeigt, dass vermöge zweckmässiger Annahme der

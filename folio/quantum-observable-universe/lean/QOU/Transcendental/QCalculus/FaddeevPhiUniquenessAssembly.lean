@@ -34,6 +34,8 @@ So this is the §3b-cond reduction: proportionality is *derived* from `hr_entire
 plus the (gated, non-axiomatized) locus density; the conjecture
 `conj:algebraic-geometric-dilog-equivalence` stays open until `hr_entire` is
 proved for `Φ_b`. Verified `lean`-direct against pinned Mathlib (exit 0).
+
+Archimedean step: T1 faddeevPhi_proportional_of_ratio_entire
 -/
 
 open Complex
@@ -62,7 +64,7 @@ theorem faddeevPhi_proportional_of_ratio_entire
       (1 : ℂ) + Complex.exp (2 * (Real.pi : ℂ) * (z + I / (2 * b)) / b) ≠ 0
         ∧ Φ₂ z ≠ 0 ∧ Φ₂ (z + I / b) ≠ 0) :
     ∃ c, ∀ z, Φ₂ z ≠ 0 → Φ₁ z = c * Φ₂ z := by
-  obtain ⟨bas, hbas0, hbas1⟩ := QOU.QBeta.PeriodLatticeBasis.exists_period_basis hb2
+  obtain ⟨bas, hbas0, hbas1⟩ := PeriodLatticeBasis.exists_period_basis hb2
   refine QOU.QBeta.FaddeevRigidityMeromorphic.uniqueUpToScalar_of_ratio_dense_periodic
     (bas := bas) hr_entire hr_ratio hS₀ hS₁ ?_ ?_
   · intro z hz

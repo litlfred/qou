@@ -92,4 +92,44 @@ theorem HyperchargeInvariant.exists_writhe_degenerate_pair
   push_neg at hall
   exact hnf ((factors_through_iff Y w).mpr hall)
 
+/-! ## Audit 2026-11-28: the class is satisfiable whenever two orbits share a writhe
+
+`I₃` is not pinned to anything, so `I₃ := Q − Y/2` absorbs any choice of `Y`.
+The only content left is that `Y` separates two states of equal writhe in
+different gauge orbits, and any `Y` that is `2` on one orbit and `0` elsewhere
+does that. So the class does not yet constrain `Y`: the intended content needs
+`I₃` fixed (for example by the writhe-to-isospin map of the hypercharge audit)
+and a hypercharge spectrum to match. -/
+
+/-- In a groupoid, "there is an arrow from `X₀`" is constant along arrows. -/
+theorem nonempty_hom_from_iff {S : Type u} [Groupoid.{v} S] (X₀ : S) {X X' : S}
+    (f : X ⟶ X') : Nonempty (X₀ ⟶ X) ↔ Nonempty (X₀ ⟶ X') :=
+  ⟨fun ⟨g⟩ => ⟨g ≫ f⟩, fun ⟨g⟩ => ⟨g ≫ Groupoid.inv f⟩⟩
+
+/-- **The hypercharge class is trivially satisfiable.** If the charge `Q` is
+constant along arrows and two states `X₀`, `X₁` have equal writhe but no arrow
+between them, then `HyperchargeInvariant S Q w` holds, with `Y` the indicator
+(times 2) of the orbit of `X₀` and `I₃ := Q − Y/2`. -/
+theorem hyperchargeInvariant_of_two_orbits {S : Type u} [Groupoid.{v} S]
+    (Q : S → ℚ) (w : S → ℤ)
+    (hQ : ∀ {X X' : S}, (X ⟶ X') → Q X = Q X')
+    (X₀ X₁ : S) (hw : w X₀ = w X₁) (hsep : IsEmpty (X₀ ⟶ X₁)) :
+    HyperchargeInvariant S Q w := by
+  classical
+  let Y : S → ℚ := fun X => if Nonempty (X₀ ⟶ X) then 2 else 0
+  have hY : ∀ {X X' : S}, (X ⟶ X') → Y X = Y X' := by
+    intro X X' f
+    simp only [Y, (nonempty_hom_from_iff X₀ f)]
+  refine ⟨⟨fun X => Q X - Y X / 2, Y, ?_, hY, ?_, ?_⟩⟩
+  · intro X X' f
+    simp only [hQ f, hY f]
+  · intro X; exact (sub_add_cancel (Q X) (Y X / 2)).symm
+  · rintro ⟨g, hg⟩
+    have h0 : Y X₀ = 2 := by simp [Y, show Nonempty (X₀ ⟶ X₀) from ⟨𝟙 _⟩]
+    have h1 : Y X₁ = 0 := by
+      simp [Y, not_nonempty_iff.mpr hsep]
+    have := (hg X₀).trans ((congrArg g hw).trans (hg X₁).symm)
+    rw [h0, h1] at this
+    exact absurd this (by decide)
+
 end QOU.StandardModel

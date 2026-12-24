@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T16:08:40.356234+00:00",
-  "commitSha": "6ed523fa472ebfa3a7f5732b5552543ba4974b8c",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T15:19:01.595487+00:00",
+  "commitSha": "a4ce00b57407df14a8d4646a676bac823a38e063",
   "assertions": [
     {
       "name": "untwisted_8x8_schur_weyl_idempotent_rank_4_eq_4_at_q0",
@@ -46,27 +46,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 122,
   "computation": "koide-topological-protection-whitehead-probe",
   "scriptFile": "koide_topological_protection_whitehead_probe.py",
-  "scriptHash": "b371545da188",
-  "scriptCommitSha": "6ed523fa472ebfa3a7f5732b5552543ba4974b8c",
+  "scriptHash": "48d853682608",
+  "scriptCommitSha": "a4ce00b57407df14a8d4646a676bac823a38e063",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -94,7 +92,7 @@
       "koide_Q_ribbon_k_twisted_q0": "0.659538080318647313379561629834694452182830123612348671551266",
       "m_tau_over_m_e_untwisted_proton_pin": "3477.44230641587302254989135891453305268231576034191181569033",
       "pull_vs_codata22_sigma": "0.923071373360967608223299628404576879633740617007894305778732",
-      "pull_vs_pdg24_sigma": "0.437440705828547591924361986939636799842705044093552703576936",
+      "pull_vs_pdg24_sigma": "0.437440705828547591924361986939636799842705044071704958565026",
       "remaining_rule13a_axiom": "UntwistedYukawaProjectorBridge (open-strand Hilbert trace vs closed-braid K-trace)"
     },
     "mechanism_b_whitehead_dehn_surgery_and_habiro_bridge": {

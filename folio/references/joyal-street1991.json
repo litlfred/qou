@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "joyal-street1991",
+  "type": "article-journal",
+  "title": "The geometry of tensor calculus, I",
+  "author": [
+    {
+      "family": "Joyal",
+      "given": "André"
+    },
+    {
+      "family": "Street",
+      "given": "Ross"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "volume": "88",
+  "issue": "1",
+  "page": "55-112",
+  "DOI": "10.1016/0001-8708(91)90003-P",
+  "URL": "https://doi.org/10.1016/0001-8708(91)90003-P"
+}

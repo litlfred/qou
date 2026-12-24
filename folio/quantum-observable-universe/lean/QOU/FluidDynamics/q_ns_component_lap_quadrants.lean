@@ -606,7 +606,7 @@ theorem ev_X_pow (n : ℕ) : ev q ((X : K[X]) ^ n) = zetaB q ^ n := by
   simp [ev]
 
 /-- Subdiagonal entry on `α^a γ^m K[ζ]`: `q [m+k+1]_{q⁻²} [k+1]_{q²}`. -/
-noncomputable def csubAG (m k : ℕ) : K := (q : K) * jk (qi * qi) (m + k + 1) * jk ((q : K) * q) (k + 1)
+def csubAG (m k : ℕ) : K := (q : K) * jk (qi * qi) (m + k + 1) * jk ((q : K) * q) (k + 1)
 
 /-- `L` on `α^a γ^m K[ζ]`, transported to `K[X]`. -/
 noncomputable def LcAG (a m : ℕ) : K[X] →ₗ[K] K[X] := bidiag (cdiag q (a + m) 0) (csubAG q m)

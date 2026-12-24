@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "weil1952-jacobi",
+  "type": "article-journal",
+  "title": "Jacobi sums as \"Grössencharaktere\"",
+  "author": [
+    {
+      "family": "Weil",
+      "given": "André"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1952
+      ]
+    ]
+  },
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "73",
+  "page": "487-495"
+}

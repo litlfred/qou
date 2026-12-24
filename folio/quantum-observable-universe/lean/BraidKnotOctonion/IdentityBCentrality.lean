@@ -143,7 +143,6 @@ with `i = σ⁻¹(k)`, `j = σ(k)` (the other ordering gives `σ⁻¹`). -/
 theorem centralC2_apply_threecycle (n : ℕ) (σ : Equiv.Perm (Fin n))
     (hσ : σ.IsThreeCycle) :
     (centralC2 (R := R) n) σ = 1 := by
-  classical
   -- basic support data: card 3, the max element m, σ⁻¹ m and σ m in support
   have hcard : σ.support.card = 3 := hσ.card_support
   have hne : σ.support.Nonempty := Finset.card_pos.mp (by rw [hcard]; norm_num)

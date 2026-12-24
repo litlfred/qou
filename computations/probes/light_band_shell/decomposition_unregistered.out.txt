@@ -1,0 +1,14 @@
+E mean|err|% 14.311
+LE mean|err|% 27.319
+(1, 1) A 2 E% 2.4146 LE% 1047.1 contrib_to_mean 11.0 ladder_shift 23.3464 B_AME 2.22457
+(1, 2) A 3 E% 3.6125 LE% 141.24 contrib_to_mean 1.449 ladder_shift 11.6732 B_AME 8.4818
+(5, 2) A 7 E% 5.4355 LE% 79.072 contrib_to_mean 0.7751 ladder_shift 18.3436 B_AME 24.9109
+(6, 2) A 8 E% 22.41 LE% 71.682 contrib_to_mean 0.5187 ladder_shift 23.3464 B_AME 24.8122
+(6, 3) A 9 E% 0.80256 LE% 37.351 contrib_to_mean 0.3847 ladder_shift 14.2673 B_AME 39.0368
+(4, 2) A 6 E% 4.9589 LE% 33.864 contrib_to_mean 0.3043 ladder_shift 7.78214 B_AME 26.9235
+(10, 5) A 15 E% 0.86208 LE% 27.909 contrib_to_mean 0.2847 ladder_shift 21.0118 B_AME 73.0309
+(3, 2) A 5 E% 23.777 LE% 50.377 contrib_to_mean 0.28 ladder_shift 7.00393 B_AME 26.3307
+excl [(1, 1)] E 14.437
+excl [(1, 1)] LE 16.47
+excl [(1, 1), (1, 2)] E 14.554
+excl [(1, 1), (1, 2)] LE 15.129

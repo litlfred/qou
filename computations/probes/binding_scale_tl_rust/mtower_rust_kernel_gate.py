@@ -87,7 +87,7 @@ def main():
     ok = all(r["inside_arb_ball"] for r in rows)
     out = {"bean": "qou-sv7h", "K": K, "q0Anchor": "proton", "arb_prec_bits": 360, "rust_prec_bits": 448,
            "traces": len(rows), "all_inside_arb_ball": ok, "max_dev_over_radius": mp.nstr(worst, 4),
-           "seconds_arb_qtrace": round(t_arb, 1), "seconds_rust_incl_serialisation": round(t_rust, 1),
+           "seconds_arb_qtrace": f"{t_arb:.1f}", "seconds_rust_incl_serialisation": f"{t_rust:.1f}",
            "note": "Acceptance gate for the Rust default (owner, 2026-12-03); compares against qtrace_arb. Python time includes nothing but qtrace itself; "
                    "Rust time includes building and serialising the blocks.",
            "rows": rows}

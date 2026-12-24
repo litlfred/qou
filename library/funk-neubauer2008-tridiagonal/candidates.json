@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "funk-neubauer2008-tridiagonal",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0806.0901v3.pdf",
+  "sha256": "59b7e2cdf6168e67a8580a30209cfea75ab1c7e88ebe4f66b1a96b8062ababbb"
+ },
+ "provenance": {
+  "title": "Tridiagonal pairs and the q-tetrahedron algebra",
+  "year": 2008
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

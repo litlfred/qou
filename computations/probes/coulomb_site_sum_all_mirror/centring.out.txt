@@ -1,0 +1,42 @@
+  5 site  -7.76%  oct  -7.76%  tet  -8.96%  mean  -8.16%
+  7 site  -2.38%  oct -0.556%  tet  -2.38%  mean  -1.77%
+  9 site   10.4%  oct   11.5%  tet   11.0%  mean   11.0%
+ 11 site  -10.5%  oct  -10.9%  tet  -10.7%  mean  -10.7%
+ 13 site  -2.29%  oct  -5.11%  tet  -4.66%  mean  -4.02%
+ 15 site  -6.42%  oct  -9.19%  tet  -7.82%  mean  -7.81%
+ 17 site   3.59%  oct    1.1%  tet   2.74%  mean   2.48%
+ 19 site -0.0402%  oct   -1.5%  tet -0.789%  mean -0.777%
+ 21 site -0.152%  oct -0.372%  tet  0.586%  mean 0.0208%
+ 23 site  -4.07%  oct  -3.91%  tet  -3.07%  mean  -3.68%
+ 25 site  -1.78%  oct  -1.34%  tet  -1.12%  mean  -1.41%
+ 27 site  -5.16%  oct  -4.93%  tet  -4.69%  mean  -4.93%
+ 29 site  -1.87%  oct  -1.55%  tet  -1.39%  mean   -1.6%
+ 31 site  -3.89%  oct  -3.58%  tet  -3.81%  mean  -3.76%
+ 33 site  -2.34%  oct   -1.4%  tet  -2.05%  mean  -1.93%
+ 35 site  -3.61%  oct  -2.46%  tet  -3.38%  mean  -3.15%
+ 37 site  -2.17%  oct -0.418%  tet  -1.77%  mean  -1.45%
+ 39 site  -3.29%  oct  -1.62%  tet  -2.91%  mean   -2.6%
+ 41 site   1.15%  oct   2.18%  tet    1.3%  mean   1.54%
+ 43 site  0.142%  oct  0.561%  tet -0.138%  mean  0.189%
+ 45 site  0.428%  oct  0.548%  tet   0.11%  mean  0.362%
+ 47 site -0.132%  oct -0.159%  tet -0.588%  mean -0.293%
+ 49 site -0.0996%  oct  -0.21%  tet -0.534%  mean -0.281%
+ 51 site -0.955%  oct  -1.14%  tet  -1.33%  mean  -1.14%
+ 53 site -0.619%  oct -0.977%  tet -0.924%  mean  -0.84%
+ 55 site  -2.09%  oct  -2.66%  tet  -2.32%  mean  -2.36%
+ 57 site -0.399%  oct  -1.04%  tet -0.463%  mean -0.633%
+ 59 site  -1.47%  oct  -2.36%  tet  -1.69%  mean  -1.84%
+ 61 site    0.2%  oct -0.719%  tet 0.0889%  mean -0.143%
+ 63 site  -1.51%  oct   -2.3%  tet  -1.49%  mean  -1.76%
+ 65 site   1.65%  oct  0.816%  tet   1.72%  mean    1.4%
+ 67 site  -0.51%  oct  -1.24%  tet -0.307%  mean -0.685%
+ 69 site  0.145%  oct -0.563%  tet  0.376%  mean -0.014%
+ 71 site   2.31%  oct   1.61%  tet   2.46%  mean   2.13%
+ 73 site   1.17%  oct  0.446%  tet   1.24%  mean  0.953%
+ 75 site   2.76%  oct    2.0%  tet   2.72%  mean   2.49%
+median |err| A>=7: {'site': '1.783', 'oct': '1.402', 'tet': '1.688', 'mean': '1.604'}
+rho A>=11: {'site': '0.5662', 'oct': '0.5027', 'tet': '0.5498', 'mean': '0.5404'}
+{
+ "C1_medians_within_1p5_points": true,
+ "C2_no_centre_flattens_trend": true
+}

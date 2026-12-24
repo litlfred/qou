@@ -24,7 +24,6 @@ export default conjecture({
   },
   uses: [
     "prop:shell-capacity-self-square",
-    "conj:orbital-space-normal-bundle",
   ],
   tags: [
     "shell-capacity",
@@ -35,6 +34,12 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-15", body: "Relocated from prose when conj:orbital-space-normal-bundle went to the Recycle Bin (audit 2026-11-28 P0: false as stated; issue #14945): **Relation to the normal-bundle model.** [The orbital space at shell $n$ is the space of framing-$k$ sections of the normal bundle](#conj:orbital-space-normal-bundle) describes the same space $\\mathcal{O}_n$ geometrically, as framing-$k$ sections of the trefoil's normal bundle in :refterm[Bring's surface]{#brings-surface} cut off by a $q$-Laplacian eigenvalue bound. The two are independent descriptions of one object: the present conjecture supplies its categorical structure, the normal-bundle conjecture its geometric realisation. Establishing an isomorphism between them would close both at once." },
+    {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **NOT-A-CONJECTURE (definition in disguise).** 𝒪_n has no definition independent of V_{j_n}⊗V_{j_n}; the Lean class is \"shellDim n = [n]² (cleared)\" for a free `shellDim`. The identity [n]² = Σ[2ℓ+1] is the q-Clebsch–Gordan rule, proved (`qCG_self_square`). Content would come from an independent 𝒪_n, e.g. the normal-bundle conjecture. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): proved for every $n$ in the Lean sibling as `qCG_self_square`." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean sibling records this as `subshell_decomposition_of_self_square`, derived from the conjectural hypothesis rather than assumed alongside it, together with a concrete refuting witness `not_selfSquare_linear` showing that the class is not satisfied by an arbitrary dimension function." },
     {

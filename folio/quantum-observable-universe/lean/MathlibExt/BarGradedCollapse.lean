@@ -2,7 +2,7 @@ import MathlibExt.PagedSpectralSequence
 import Mathlib.Tactic
 
 /-!
-# QOU.Mathlib.BarGradedCollapse — collapse *proved* from a parity grading
+# BarGradedCollapse — collapse *proved* from a parity grading
 
 Bean `qou-fngs`, continuing the arc. `PagedSpectralSequence.lean` made
 `Collapses` mean something; this file gives the first way to **prove** it
@@ -48,9 +48,9 @@ works, and not only after specialising to `ℝ`.
 -- Ref: [leitner2026] quantum-observable-universe/qbeta
 -/
 
-namespace QOU.Mathlib.BarGradedCollapse
+namespace BarGradedCollapse
 
-open QOU.Mathlib.SpectralSequence QOU.Mathlib.PagedSpectralSequence
+open SpectralSequence PagedSpectralSequence
 
 universe u v
 
@@ -151,4 +151,4 @@ theorem page_stabilises_of_parity {page : CellIndex → Type v}
   page_stabilises_of_collapse S r₀
     (collapses_of_parity_mismatch S r₀ b hequiv heven hodd htors) c hc
 
-end QOU.Mathlib.BarGradedCollapse
+end BarGradedCollapse

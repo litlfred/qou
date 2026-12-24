@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-delta-pre-archimedean"
+  ],
   "cites": [
     "references/kassel1995"
   ],

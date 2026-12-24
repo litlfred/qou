@@ -38,7 +38,7 @@ export default remark({
   // result: two different six-parameter breaking patterns give the same
   // (vanishing) combination, so the relation selects no mechanism.
   lean: {
-    ref: "qou:QOU.EightfoldWay.ColemanGlashowIdentity.cg_cannot_discriminate",
+    ref: "qou:QOU.Eightfold.ColemanGlashowIdentity.cg_cannot_discriminate",
   },
   uses: [
     "prop:borromean-decuplet",
@@ -46,6 +46,15 @@ export default remark({
     "rem:decuplet-equal-spacing",
   ],
   cites: ["colemanglashow1961"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_quark_nf_coleman_glashow_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): This is\na theorem, machine-checked in\n`QOU/EightfoldWay/ColemanGlashowIdentity.lean`: the combination" },
     {

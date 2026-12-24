@@ -352,4 +352,61 @@ theorem far_commute_at_pair {R : Type*} [CommRing R] (hm : M i j = 2)
           (mulStep (commutingTransversal cs i j hm hred).Di h v) :=
   CommutingCosetStructure.far_commute_of_commuting _ h v
 
+/-! ## `prop:coxeter-parabolic-transversal`, bundled -/
+
+/-- **`prop:coxeter-parabolic-transversal`, items 1–3 for both pair types.** For a pair with
+`M i j = 3` and `sᵢsⱼsᵢ` reduced (respectively `M i j = 2` and `sᵢsⱼ` reduced):
+(1) the parabolic `W_{i,j}` is exactly the image of the six (respectively four) distinct cell
+words; (2) each left coset has a unique minimal representative, the factorization
+`(minimal representatives) × cell → W` is a bijection, and lengths add,
+`ℓ(u · x) = ℓ u + ℓ x`; (3) on the length-rule module `W → R` the right actions of `sᵢ`, `sⱼ`
+satisfy the braid relation (respectively commute). -/
+theorem coxeter_parabolic_transversal {R : Type*} [CommRing R] :
+    (M i j = 3 → cs.IsReduced [i, j, i] →
+      (∀ x : W, x ∈ parabolic cs ({i, j} : Set B) ↔ ∃ k, x = cellElem3 cs i j k) ∧
+      Function.Injective (cellElem3 cs i j) ∧
+      (∀ u u' : W, IsMinRep cs ({i, j} : Set B) u → IsMinRep cs ({i, j} : Set B) u' →
+        SameCosetJ cs ({i, j} : Set B) u u' → u = u') ∧
+      Function.Bijective (cellMap3 cs i j) ∧
+      (∀ u : W, IsMinRep cs ({i, j} : Set B) u → ∀ k,
+        ℓ (u * cellElem3 cs i j k) = ℓ u + ℓ (cellElem3 cs i j k)) ∧
+      (∀ (hm : M i j = 3) (hred : cs.IsReduced [i, j, i]) (h : R) (v : W → R),
+        mulStep (dihedralTransversal cs i j hm hred).Di h
+            (mulStep (dihedralTransversal cs i j hm hred).Dj h
+              (mulStep (dihedralTransversal cs i j hm hred).Di h v))
+          = mulStep (dihedralTransversal cs i j hm hred).Dj h
+              (mulStep (dihedralTransversal cs i j hm hred).Di h
+                (mulStep (dihedralTransversal cs i j hm hred).Dj h v)))) ∧
+    (M i j = 2 → cs.IsReduced [i, j] →
+      (∀ x : W, x ∈ parabolic cs ({i, j} : Set B) ↔ ∃ k, x = cellElem2 cs i j k) ∧
+      Function.Injective (cellElem2 cs i j) ∧
+      (∀ u u' : W, IsMinRep cs ({i, j} : Set B) u → IsMinRep cs ({i, j} : Set B) u' →
+        SameCosetJ cs ({i, j} : Set B) u u' → u = u') ∧
+      Function.Bijective (cellMap2 cs i j) ∧
+      (∀ u : W, IsMinRep cs ({i, j} : Set B) u → ∀ k,
+        ℓ (u * cellElem2 cs i j k) = ℓ u + ℓ (cellElem2 cs i j k)) ∧
+      (∀ (hm : M i j = 2) (hred : cs.IsReduced [i, j]) (h : R) (v : W → R),
+        mulStep (commutingTransversal cs i j hm hred).Di h
+            (mulStep (commutingTransversal cs i j hm hred).Dj h v)
+          = mulStep (commutingTransversal cs i j hm hred).Dj h
+              (mulStep (commutingTransversal cs i j hm hred).Di h v))) := by
+  refine ⟨fun hm hred => ⟨fun x => ⟨mem_parabolic3 cs i j hm, ?_⟩,
+      cellElem3_injective cs i j hred,
+      fun u u' hu hu' hc => isMinRep_unique cs i j hm hred hu hu' hc,
+      cellMap3_bijective cs i j hm hred, fun u hu k => ?_,
+      fun hm hred h v => braid_at_pair cs i j hm hred h v⟩,
+    fun hm hred => ⟨fun x => ⟨mem_parabolic2 cs i j hm, ?_⟩,
+      cellElem2_injective cs i j hred,
+      fun u u' hu hu' hc => isMinRep_unique2 cs i j hm hred hu hu' hc,
+      cellMap2_bijective cs i j hm hred, fun u hu k => ?_,
+      fun hm hred h v => far_commute_at_pair cs i j hm hred h v⟩⟩
+  · rintro ⟨k, rfl⟩
+    exact wordProd_mem_parabolic cs _ (cellWord3_mem i j k)
+  · rw [length_minRep_mul_cell3 cs i j hred hu k]
+    exact congrArg _ (cellWord3_isReduced cs i j hred k).symm
+  · rintro ⟨k, rfl⟩
+    exact wordProd_mem_parabolic cs _ (cellWord2_mem i j k)
+  · rw [length_minRep_mul_cell2 cs i j hred hu k]
+    exact congrArg _ (cellWord2_isReduced cs i j hred k).symm
+
 end QOU.Machinery.CoxeterParabolic

@@ -1,0 +1,46 @@
+IT, 1. Historische Einleitung. 161
+
+Formeln für die Wurzeln der vorgelegten Gleichung führen. Hier-
+durch gewinnen wir, wie ich beiläufig entwiekele, namentlich auch die
+Mittel, um die Bring’sche Transformation in definitive Gestalt zu
+setzen und ihrem inneren Wesen nach zu verstehen.
+
+Unser viertes Kapitel erläutert sodann die Stellung des Ikosaeders
+zur Lehre von den allgemeinen Jacobi'schen Gleichungen sechsten Grades.
+Es zeigt sich, dass letztere im Sinne von I, 5, $ 4 ein ternüres
+Formenproblem vertreten, und zwar ein solches, das aus dem bis-
+herigen binären Ikosaederprobleme durch einen gewissen, einfachen
+Uebertragungsprocess entsteht. Auf demselben Wege ergeben sich
+wie von selbst, und zum Theil in verbesserter Form, alle die
+mannigfachen Resultate, die man in der Theorie der Jacobi’schen
+Gleichungen sechsten Grades gewonnen hat. Insbesondere werde ich
+entwickeln, wie man die Auflösung der allgemeinen Jacobi’schen Glei-
+chung unter Adjunetion einer accessorischen Quadratwurzel am zweck-
+mässigsten mit Hülfe der Ikosaedergleichung bewerkstelligt.
+
+Zwei Wege öffnen sich jetzt, wie wir im fünften Kapitel aus-
+führen, um die allgemeine Gleichung fünften Grades durch die Ikosaeder-
+gleichung aufzulösen, indem es uns nämlich frei steht, entweder die
+gegebene Gleichung durch Tsehirnhaustransformation in eine Haupt-
+gleichung fünften Grades zu verwandeln, oder sie durch Resolventen-
+bildung mit dem gerade besprochenen ternären Formenprobleme in
+Verbindung zu setzen. Der eine ergibt, wenn wir wollen, eine Ver-
+einfachung der Methode von Bring, der andere eine Modifieation der-
+jenigen von Kronecker. Aber zugleich erkennt man, dass die Operationen,
+welche bei den zweierlei Ansätzen gebraucht werden, nicht ihrem Wesen
+nach, sondern nur hinsichtlich der Reihenfolge verschieden sind. Wir
+haben so das Mittel, um sämmtliche in den vorangehenden Paragraphen
+besprochenen älteren Arbeiten von einem Gesichtspunkte aus zu ver-
+stehen. Dabei gelingt es denn auch, jenen indirecten, von Herrn
+Kronecker aufgestellten Satz zu beweisen, von dem wir soeben berich-
+teten, und der als prineipieller Abschluss nieht nur des Auflösungs-
+problems in abstraeter Form, sondern speciell auch unserer Ueber-
+legungen aufgefasst werden kann.
+
+Vielleicht interessirt es besonders, dass vermöge unserer Dar-
+stellung die Theorie der Gleichungen fünften Grades derjenigen der
+Gleichungen dritten und vierten Grades wieder nahe gerückt ist: wir
+haben darauf, wo immer es nützlich schien, in kurzen Noten unter
+dem Text Bezug genommen.
+
+Klein, Gleichungen 5. Grades. >

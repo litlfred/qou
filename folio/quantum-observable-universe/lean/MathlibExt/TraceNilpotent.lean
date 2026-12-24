@@ -13,14 +13,14 @@ The keystone of Wenzl's criterion is: *a finite-dimensional algebra
 whose regular trace form is nondegenerate is semisimple.*  Its
 mathematical heart is that the trace form annihilates the (nilpotent)
 Jacobson radical, which rests on two facts proved here, sorry-free,
-over any field.
+over any reduced commutative ring.
 
 **Base-ring note.**  Mathlib's `Algebra.trace` / `Algebra.traceForm`
 are **commutative-only** (`CommRing S`), so they do *not* apply to the
 noncommutative Hecke algebra.  We therefore use the **regular
 representation trace** `regTrace x = LinearMap.trace K A (lmul K A x)`
 directly (the trace of left-multiplication as a `K`-endomorphism),
-which is defined for any finite-dimensional algebra, commutative or
+which is defined for any algebra, commutative or
 not.  This is exactly the object Wenzl's / Geck–Pfeiffer's criterion
 uses.
 
@@ -30,11 +30,11 @@ Jacobson ideal (`Ring.jacobson` / `TwoSidedIdeal`) and
 the noncommutative ideal API is the identified hard joint.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Algebra
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- **Left multiplication by a nilpotent element is nilpotent
     (sorry-free).**  `lmul K A` is an algebra homomorphism into the
@@ -51,11 +51,12 @@ variable (K A) in
 noncomputable def regTraceForm (x y : A) : K :=
   LinearMap.trace K A (lmul K A (x * y))
 
-variable [FiniteDimensional K A]
+variable [IsReduced K]
 
 /-- **The regular trace of a nilpotent element vanishes (sorry-free).**
     A nilpotent `z` has nilpotent `lmul z`, whose `LinearMap.trace` is a
-    nilpotent element of the field `K`, hence `0` (a field is reduced). -/
+    nilpotent element of the reduced ring `K`, hence `0`. Reducedness is needed: over
+    `K = ℤ[ε]/(ε²)` with `A = K`, the nilpotent `ε` has trace `ε ≠ 0`. -/
 theorem trace_lmul_eq_zero_of_isNilpotent {z : A} (hz : IsNilpotent z) :
     LinearMap.trace K A (lmul K A z) = 0 :=
   (LinearMap.isNilpotent_trace_of_isNilpotent
@@ -70,4 +71,4 @@ theorem regTraceForm_eq_zero_of_mul_isNilpotent {x y : A}
     (hxy : IsNilpotent (x * y)) : regTraceForm K A x y = 0 :=
   trace_lmul_eq_zero_of_isNilpotent hxy
 
-end QOU.MathlibExt
+end MathlibExt

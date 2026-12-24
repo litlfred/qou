@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "strutinsky1967",
+  "type": "article-journal",
+  "title": "Shell effects in nuclear masses and deformation energies",
+  "author": [
+    {
+      "family": "Strutinsky",
+      "given": "V. M."
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "volume": "95",
+  "page": "420-442",
+  "issued": {
+    "date-parts": [
+      [
+        1967
+      ]
+    ]
+  },
+  "note": "The shell-correction (Strutinsky smoothing) method; already named in prose by observations/strutinsky-from-graded-trace and mass-theory/graded-trace-strutinsky-interpretation. Title checked 2026-12-04 (Scilit record). Volume and page range from secondary citations, not from the publisher page; DOI omitted rather than guessed (Elsevier redirect returned no record). ACCESS: Elsevier; open-archive status undetermined. Light ingest: citation only. Bean qou-zghj."
+}

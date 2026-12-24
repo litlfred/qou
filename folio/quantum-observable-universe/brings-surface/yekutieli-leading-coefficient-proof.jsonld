@@ -14,7 +14,10 @@
   "kind": "proof",
   "title": "Proof that obstruction equals the leading Chebyshev coefficient",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-yekutieli-leading-coefficient"
+    "papers/quantum-observable-universe/blocks/lem-yekutieli-leading-coefficient",
+    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
+    "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
+    "papers/quantum-observable-universe/blocks/lem-chebyshev-degree-genus"
   ],
   "text": "yekutieli-leading-coefficient-proof.md",
   "provenance": "authored"

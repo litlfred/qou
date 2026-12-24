@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koornwinder1984jacobi",
+  "type": "chapter",
+  "title": "Jacobi functions and analysis on noncompact semisimple Lie groups",
+  "author": [
+    {
+      "family": "Koornwinder",
+      "given": "Tom H."
+    }
+  ],
+  "container-title": "Special Functions: Group Theoretical Aspects and Applications",
+  "publisher": "Reidel",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  },
+  "page": "1-85",
+  "DOI": "10.1007/978-94-010-9787-1_1",
+  "URL": "https://doi.org/10.1007/978-94-010-9787-1_1",
+  "note": "Survey: Jacobi polynomials as spherical functions of compact rank-one symmetric spaces, Jacobi functions for the noncompact ones, Bessel functions in the flat (motion-group) limit. HUMAN-REVIEW: unreviewed."
+}

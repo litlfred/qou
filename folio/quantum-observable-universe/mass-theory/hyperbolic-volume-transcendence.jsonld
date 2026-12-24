@@ -21,7 +21,7 @@
     "bloch-wigner",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Archimedean.HyperbolicVolumeIndependence",
+  "leanRef": "qou:QOU.Archimedean.VolumeTripleAlgebraicallyIndependent",
   "text": "hyperbolic-volume-transcendence.md",
   "provenance": "authored"
 }

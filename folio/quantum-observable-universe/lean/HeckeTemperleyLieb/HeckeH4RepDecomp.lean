@@ -42,8 +42,8 @@ since been deleted, and its cone is under 10 minutes. What this file offers is a
 Wedderburn blocks rather than the generators — which is worth having only on
 its own merits, not because anything depends on it.
 
-Base ring (§7c): generic `[Field K]` — inherited from `wedderburnHom₄`, which
-needs inverses for `-q⁻¹`. No ordering and no archimedean construct.
+Base ring (§7c): any commutative ring; `q`, `q ^ 2 + 1` and `q ^ 4 + q ^ 2 + 1`
+are units, as `wedderburnHom₄` requires. No ordering and no archimedean construct.
 
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01239526
 -- Ref: [leitner2026] bean `qou-x64l`, step 4.
@@ -51,9 +51,9 @@ needs inverses for `-q⁻¹`. No ordering and no archimedean construct.
 
 namespace QOU.Machinery.H4
 
-open QOU.Machinery.BilinearTrace
+open BilinearTrace
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The five Wedderburn blocks of `H₄(q)`, indexed by the partitions of 4 that
 survive: `(4)`, `(3,1)`, `(2,2)`, `(2,1,1)`, `(1,1,1,1)`. -/
@@ -93,7 +93,7 @@ noncomputable def rho (q : K) : ∀ l : Block, (Fin 24 → K) → Matrix l.dim l
   | .threeOne => fun v => blockOf31 q v
   | .twoTwo => fun v => blockOf22 q v
   | .twoOneOne => fun v => blockOf211 q v
-  | .oneOneOneOne => fun v => scalarBlock (chiNF₄ (-q⁻¹) v)
+  | .oneOneOneOne => fun v => scalarBlock (chiNF₄ (-(Ring.inverse q)) v)
 
 section Structural
 
@@ -110,9 +110,9 @@ private def wrap (h : K) (v : Fin 24 → K) : H4A K h := ⟨v⟩
 /-- **Multiplicativity.** Each block is multiplicative on `mulNF₄`, because
 `wedderburnHom₄` is an `AlgHom` and `H4A`'s multiplication *is* `mulNF₄` on the
 coordinate field. -/
-theorem rho_mul (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (l : Block) (u v : Fin 24 → K) :
-    rho q l (mulNF₄ (q - q⁻¹) u v) = rho q l u * rho q l v := by
-  have hmul := map_mul (wedderburnHom₄ q hq h2 h3) (wrap (q - q⁻¹) u) (wrap (q - q⁻¹) v)
+theorem rho_mul (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (l : Block) (u v : Fin 24 → K) :
+    rho q l (mulNF₄ (q - (Ring.inverse q)) u v) = rho q l u * rho q l v := by
+  have hmul := map_mul (wedderburnHom₄ q hq h2 h3) (wrap (q - (Ring.inverse q)) u) (wrap (q - (Ring.inverse q)) v)
   simp only [wedderburnHom₄_apply] at hmul
   cases l
   · have := congrArg (fun p => p.1) hmul
@@ -124,9 +124,9 @@ theorem rho_mul (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 �
     simpa [rho, wrap, scalarBlock_mul] using congrArg scalarBlock this
 
 /-- **Additivity**, from `map_add` on the same `AlgHom`. -/
-theorem rho_add (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (l : Block) (u v : Fin 24 → K) :
+theorem rho_add (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (l : Block) (u v : Fin 24 → K) :
     rho q l (u + v) = rho q l u + rho q l v := by
-  have hadd := map_add (wedderburnHom₄ q hq h2 h3) (wrap (q - q⁻¹) u) (wrap (q - q⁻¹) v)
+  have hadd := map_add (wedderburnHom₄ q hq h2 h3) (wrap (q - (Ring.inverse q)) u) (wrap (q - (Ring.inverse q)) v)
   simp only [wedderburnHom₄_apply] at hadd
   cases l
   · have := congrArg (fun p => p.1) hadd
@@ -138,9 +138,9 @@ theorem rho_add (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 �
     ext i j; fin_cases i; fin_cases j; simpa [rho, wrap, scalarBlock] using this
 
 /-- **Homogeneity**, from `map_smul` on the same `AlgHom`. -/
-theorem rho_smul (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (l : Block) (c : K) (v : Fin 24 → K) :
+theorem rho_smul (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (l : Block) (c : K) (v : Fin 24 → K) :
     rho q l (c • v) = c • rho q l v := by
-  have hsm := map_smul (wedderburnHom₄ q hq h2 h3) c (wrap (q - q⁻¹) v)
+  have hsm := map_smul (wedderburnHom₄ q hq h2 h3) c (wrap (q - (Ring.inverse q)) v)
   simp only [wedderburnHom₄_apply] at hsm
   cases l
   · have := congrArg (fun p => p.1) hsm
@@ -167,18 +167,18 @@ basis-level Markov decomposition.**
 Given the 24 scalar identities `hbasis`, the level-4 Markov trace is
 Gram-symmetric on the subscript normal-form basis — with no reference to the
 ASCII presentation and no 576-entry closure. -/
-theorem trM4_gram_symm_of_markov_basis (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (z : K) (w : Block → K)
-    (hbasis : ∀ i, trM4 z (q - q⁻¹) (e (R := K) i)
+theorem trM4_gram_symm_of_markov_basis (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (z : K) (w : Block → K)
+    (hbasis : ∀ i, trM4 z (q - (Ring.inverse q)) (e (R := K) i)
       = ∑ l ∈ (Finset.univ : Finset Block), w l * (rho q l (e (R := K) i)).trace)
     (i j : Fin 24) :
-    trM4 z (q - q⁻¹) (mulNF₄ (q - q⁻¹) (e (R := K) i) (e (R := K) j))
-      = trM4 z (q - q⁻¹) (mulNF₄ (q - q⁻¹) (e (R := K) j) (e (R := K) i)) :=
-  gram_symm_of_rep_decomp_of_basis (mulNF₄ (q - q⁻¹)) (trM4 z (q - q⁻¹))
+    trM4 z (q - (Ring.inverse q)) (mulNF₄ (q - (Ring.inverse q)) (e (R := K) i) (e (R := K) j))
+      = trM4 z (q - (Ring.inverse q)) (mulNF₄ (q - (Ring.inverse q)) (e (R := K) j) (e (R := K) i)) :=
+  gram_symm_of_rep_decomp_of_basis (mulNF₄ (q - (Ring.inverse q))) (trM4 z (q - (Ring.inverse q)))
     Finset.univ w (rho q)
     (fun l u v => rho_mul q hq h2 h3 l u v)
-    (fun u v => trM4_add z (q - q⁻¹) u v)
-    (fun c v => trM4_smul z (q - q⁻¹) c v)
+    (fun u v => trM4_add z (q - (Ring.inverse q)) u v)
+    (fun c v => trM4_smul z (q - (Ring.inverse q)) c v)
     (fun l u v => rho_add q hq h2 h3 l u v)
     (fun l c v => rho_smul q hq h2 h3 l c v)
     hbasis i j

@@ -1,0 +1,47 @@
+26 I, 1. Die regulären Körper
+
+Es soll jetzt mit U eine dritte Ikosaederdrehung, ebenfalls von
+der Periode 2, bezeichnet sein, von der wir allerdings sehen werden,
+dass sie keine unabhängige Bedeutung besitzt, sich vielmehr aus
+den beiden S, T zusammensetzt. Die Axe von U soll mit einer der
+horizontal verlaufenden Querlinien zusammenfallen, und zwar wollen wir,
+damit Alles bestimmt sei, insbesondere diejenige horizontale Querlinie
+wählen, welche senkrecht zur Axe von 7 steht. Offenbar verwandelt
+die so bestimmte Drehung U die bisher betrachteten 6 oberen Fünf-
+ecke des Pentagondodekaeders in die 6 noch fehlenden unteren Fünf-
+ecke desselben. Daher haben wir ohne Weiteres, dass die 30 noch
+fehlenden Fundamentalbereiche der Ikosaedergruppe durch folgende Be-
+nennungen gegeben sind:
+
+SU, S"TS’U, (uv=0,1,2,3, 4).
+
+Von den Fundamentalbereichen gehen wir nunmehr zu den Drehungen
+
+zurück. Dann haben wir den Satz, dessen Ableitung bei unserer jetzigen
+
+Betrachtung der Zielpunkt war, dass nämlich die 60 Drehungen der
+Ikosaedergruppe durch folgendes Schema gegeben sind:
+
+Su, SETS, S“U, S“TS’UV, (vv=0,1, 2,3, 4).
+Hier bilden die Rotationen
+Se, SU
+die zur verticalen Diagonale des Ikosaeders gehörige Diedergruppe
+n=5, und die Drehungen:
+T, U, TU
+ergeben, mit der Identität zusammengenommen, eine der 5 beim
+Ikosaeder auftretenden Vierergruppen.
+
+Entwirft man sich, wie es zum vollen Verständrisse der hier ent-
+wickelten Sätze unerlässlich scheint, eine Figur, oder operirt man,
+was noch bequemer ist, mit einem Modelle des Ikosaeders, auf welchem
+man die verschiedenen Fundamentalbereiche abgrenzt und die zu-
+gehörigen Benennungen einträgt, so kann man natürlich sofort alle
+Operationen ablesen, welche irgend eine Untergruppe der Ikosaeder-
+gruppe ausmachen. Man hat nur diejenigen Fundamentalbereiche zu
+markiren, welche aus dem Bereiche 1 durch die Operationen der Unter-
+gruppe hervorgehen*).
+
+*) Z. B. finde ich "für die Tetracdergruppe, welche die gerade us
+Vierergruppe umfasst:
+1,T, ST$S°, S8TS, sera, STS®,
+U, TU, STS’U, 'S’TSU, TU, HTS’U.

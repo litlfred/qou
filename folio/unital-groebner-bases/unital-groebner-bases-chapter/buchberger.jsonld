@@ -28,11 +28,12 @@
     "buchberger",
     "s-polynomial"
   ],
+  "leanRef": "ugb:UGB.UnitalGroebner.BuchbergerConverse.isGroebnerBasis_iff_sPolysReduce",
   "text": "buchberger.md",
   "meta": {
     "paperNumber": "8",
     "paperLocation": "§2, p. 8",
-    "formalStatus": "none"
+    "formalStatus": "proved"
   },
   "provenance": "authored"
 }

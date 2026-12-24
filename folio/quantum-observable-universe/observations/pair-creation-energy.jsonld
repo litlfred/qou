@@ -15,7 +15,8 @@
   "title": "Energy cost of electron--positron conversion",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-trefoil-vortex-chirality-flip",
-    "papers/quantum-observable-universe/blocks/rem-mass-comparison-table"
+    "papers/quantum-observable-universe/blocks/rem-mass-comparison-table",
+    "papers/quantum-observable-universe/blocks/def-antiparticle-mass-readout"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-crossing-energy",
   "tags": [

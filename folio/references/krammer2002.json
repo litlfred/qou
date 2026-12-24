@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "krammer2002",
+  "type": "article-journal",
+  "title": "Braid groups are linear",
+  "author": [
+    {
+      "family": "Krammer",
+      "given": "Daan"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "155",
+  "issue": "1",
+  "page": "131-156",
+  "URL": "https://annals.math.princeton.edu/2002/155-1/p03",
+  "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Faithfulness of the Lawrence–Krammer representation for all n (survey row A3). Metadata checked against the Annals page.",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  }
+}

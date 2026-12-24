@@ -58,28 +58,29 @@ Run:  python3 -u computations/probes/qlift_doorIII_followup_twist_crossterm_prob
 Emits: qlift_doorIII_followup_twist_crossterm_probe.witness.json (same dir).
 """
 
-import json
 import os
 from datetime import datetime, timezone
 
 import mpmath
 from mpmath import mp, mpf, log, fabs
 
-mp.dps = 60
 
 M_MAX = 50                          # solution index m = 0..50 (task spec)
 N_FIT = 14                          # fit window m = 0..N_FIT (low m)
 TAIL = list(range(34, M_MAX + 1))   # extrapolation window (disjoint from fit)
 M_MILLER = 140                      # backward-recursion start (minimal solution)
-Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
-TOL_CONSISTENT = mpf("1e-40")
-# small alpha grid for OPTION 1 (fixed scalar twist exponent)
-ALPHA_GRID = [mpf(a) for a in
-              ("-2", "-1.5", "-1", "-0.5", "-0.25", "0",
-               "0.25", "0.5", "1", "1.5", "2")]
+with mp.workdps(max(60, mp.dps)):
+    Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
+    TOL_CONSISTENT = mpf("1e-40")
+    # small alpha grid for OPTION 1 (fixed scalar twist exponent)
+    ALPHA_GRID = [mpf(a) for a in
+                  ("-2", "-1.5", "-1", "-0.5", "-0.25", "0",
+                   "0.25", "0.5", "1", "1.5", "2")]
 
 
 def q_int(n, q):
+    """Unbalanced (classical) q-integer [n]_q = (q^n - 1)/(q - 1), n at q = 1;
+    the same bracket as the qlift_doorIII/IV/V sibling probes."""
     if q == 1:
         return mpf(n)
     return (q ** n - 1) / (q - 1)
@@ -319,6 +320,11 @@ def solver_selftest(q):
 
 
 def main():
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     selftest = [solver_selftest(q) for q in Q_LIST]
     print("SOLVER SELF-TEST (in-span twisted target must give ~0 residual):")
     for st in selftest:
@@ -453,17 +459,22 @@ def main():
     }
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                        "qlift_doorIII_followup_twist_crossterm_probe.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"witness written: {out}")
 
 

@@ -1,5 +1,5 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -32,12 +32,14 @@ being the sign of `(q²−1)⁵` times polynomials whose shifted coefficients ar
 nothing about a closure with further terms. The factor `(q²−1)⁵` is also why the magnitude at
 `q₀ ≈ 1.11` is small (ratio `1.00061`).
 
-Base ring: any ordered field (§7c), since the statement needs the order.
+Base ring: any strict ordered commutative ring (§7c, owner ruling 2026-11-27), since the statement
+needs the order. Division is `Ring.inverse`; each statement assumes the units it divides by
+(`q`, `2`, `q² + 1`, `q⁴ + 1`, `mP(q²)`, `nN(q²)`), all automatic over an ordered field at `q > 1`.
 -/
 
 namespace QOU.MassTheory.GammaGammaDeuteron
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- Numerator polynomial of the proton-block trace, in `x = q²`. -/
 def mP (x : R) : R :=
@@ -54,14 +56,15 @@ def mA (x : R) : R :=
     - 9 * x ^ 2 + 4 * x - 1
 
 /-- Convention-D trace of the proton block (closed form from the probe). -/
-def trP (q : R) : R := (q ^ 4 + 1) * mP (q ^ 2) / (4 * q ^ 9 * (q ^ 2 + 1) ^ 2)
+noncomputable def trP (q : R) : R :=
+  (q ^ 4 + 1) * mP (q ^ 2) * Ring.inverse (4 * q ^ 9 * (q ^ 2 + 1) ^ 2)
 
 /-- Convention-D trace of the neutron block (closed form from the probe). -/
-def trN (q : R) : R := (q ^ 4 + 1) * nN (q ^ 2) / (4 * q ^ 9)
+noncomputable def trN (q : R) : R := (q ^ 4 + 1) * nN (q ^ 2) * Ring.inverse (4 * q ^ 9)
 
 /-- Convention-D trace of the γγ-bonded deuteron word (closed form from the probe). -/
-def trAtom (q : R) : R :=
-  (q ^ 4 + 1) ^ 2 * mP (q ^ 2) * mA (q ^ 2) / (16 * q ^ 20 * (q ^ 2 + 1) ^ 3)
+noncomputable def trAtom (q : R) : R :=
+  (q ^ 4 + 1) ^ 2 * mP (q ^ 2) * mA (q ^ 2) * Ring.inverse (16 * q ^ 20 * (q ^ 2 + 1) ^ 3)
 
 lemma mP_pos {x : R} (hx : 1 ≤ x) : 0 < mP x := by
   obtain ⟨t, ht, rfl⟩ : ∃ t : R, 0 ≤ t ∧ x = 1 + t := ⟨x - 1, by linarith, by ring⟩
@@ -88,39 +91,138 @@ lemma mA_sub (x : R) : mA x - x * (x + 1) * nN x = (x - 1) ^ 5 * (x ^ 4 + x ^ 2 
 
 lemma one_le_sq {q : R} (hq : 1 < q) : 1 ≤ q ^ 2 := by nlinarith
 
-lemma ratio_eq {q : R} (hq : 1 < q) :
-    trAtom q / (trP q * trN q) = mA (q ^ 2) / (q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2)) := by
-  have h0 : (0 : R) < q := by linarith
-  have hP := (mP_pos (one_le_sq hq)).ne'
-  have hN := (nN_pos (one_le_sq hq)).ne'
-  have h4 : q ^ 4 + 1 ≠ 0 := by positivity
-  have h2 : q ^ 2 + 1 ≠ 0 := by positivity
-  have hq0 : q ≠ 0 := h0.ne'
-  unfold trAtom trP trN
-  field_simp
-  ring
+/-- In a strict ordered ring the inverse of a positive unit is positive. -/
+lemma inverse_pos' {x : R} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  have e : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel _ hu
+  by_contra hn; push_neg at hn; nlinarith
 
-theorem ratio_sub_one {q : R} (hq : 1 < q) :
-    trAtom q / (trP q * trN q) - 1
-      = (q ^ 2 - 1) ^ 5 * (q ^ 8 + q ^ 4 + 1) / (q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2)) := by
-  rw [ratio_eq hq]
-  have hN := (nN_pos (one_le_sq hq)).ne'
-  have h2 : q ^ 2 + 1 ≠ 0 := by positivity
-  have hq0 : q ≠ 0 := by intro h; rw [h] at hq; linarith
+lemma ratio_eq {q : R} (hu : IsUnit q) (h2u : IsUnit (2 : R)) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + 1)) (hP : IsUnit (mP (q ^ 2))) (hN : IsUnit (nN (q ^ 2))) :
+    trAtom q * Ring.inverse (trP q * trN q) =
+      mA (q ^ 2) * Ring.inverse (q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2)) := by
+  have h4u : IsUnit (4 : R) := by simpa [show (4 : R) = 2 * 2 by norm_num] using h2u.mul h2u
+  have h16u : IsUnit (16 : R) := by simpa [show (16 : R) = 4 * 4 by norm_num] using h4u.mul h4u
+  have eQ : (q ^ 4 + 1) ^ 2 * mP (q ^ 2) * nN (q ^ 2) *
+      Ring.inverse ((q ^ 4 + 1) ^ 2 * mP (q ^ 2) * nN (q ^ 2)) = 1 :=
+    Ring.mul_inverse_cancel _ (((h4.pow 2).mul hP).mul hN)
+  have eA : 4 * q ^ 9 * (q ^ 2 + 1) ^ 2 * Ring.inverse (4 * q ^ 9 * (q ^ 2 + 1) ^ 2) = 1 :=
+    Ring.mul_inverse_cancel _ ((h4u.mul (hu.pow 9)).mul (h2.pow 2))
+  have eB : 4 * q ^ 9 * Ring.inverse (4 * q ^ 9) = 1 := Ring.mul_inverse_cancel _ (h4u.mul (hu.pow 9))
+  have eC : 16 * q ^ 20 * (q ^ 2 + 1) ^ 3 * Ring.inverse (16 * q ^ 20 * (q ^ 2 + 1) ^ 3) = 1 :=
+    Ring.mul_inverse_cancel _ ((h16u.mul (hu.pow 20)).mul (h2.pow 3))
+  have eD : q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2) * Ring.inverse (q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2)) = 1 :=
+    Ring.mul_inverse_cancel _ (((hu.pow 2).mul h2).mul hN)
+  have hPN : IsUnit (trP q * trN q) := by
+    unfold trP trN
+    exact (((h4.mul hP).mul ((h4u.mul (hu.pow 9)).mul (h2.pow 2)).ringInverse).mul
+      ((h4.mul hN).mul (h4u.mul (hu.pow 9)).ringInverse))
+  have hy : trP q * trN q * (16 * q ^ 18 * (q ^ 2 + 1) ^ 2 *
+      Ring.inverse ((q ^ 4 + 1) ^ 2 * mP (q ^ 2) * nN (q ^ 2))) = 1 := by
+    unfold trP trN
+    generalize mP (q ^ 2) = P at eQ ⊢
+    generalize nN (q ^ 2) = N at eQ ⊢
+    linear_combination (1) * eA + (4*q^9*Ring.inverse (4 * q ^ 9 * (q ^ 2 + 1) ^ 2)*(q^2
+        + 1)^2) * eB + (16*q^18*Ring.inverse (4 * q ^ 9 * (q ^ 2
+        + 1) ^ 2)*Ring.inverse (4 * q ^ 9)*(q^2 + 1)^2) * eQ
+  have hinv : Ring.inverse (trP q * trN q) = 16 * q ^ 18 * (q ^ 2 + 1) ^ 2 *
+      Ring.inverse ((q ^ 4 + 1) ^ 2 * mP (q ^ 2) * nN (q ^ 2)) := by
+    have := Ring.inverse_mul_cancel_left (trP q * trN q) (16 * q ^ 18 * (q ^ 2 + 1) ^ 2 *
+      Ring.inverse ((q ^ 4 + 1) ^ 2 * mP (q ^ 2) * nN (q ^ 2))) hPN
+    rwa [hy, mul_one] at this
+  rw [hinv]
+  unfold trAtom
+  generalize mP (q ^ 2) = P at eQ ⊢
+  generalize nN (q ^ 2) = N at eQ eD ⊢
+  generalize mA (q ^ 2) = A
+  linear_combination (A*(16*q^34*N*P*Ring.inverse (q ^ 2 * (q ^ 2
+      + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2 + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) + 48*q^32*N*P*Ring.inverse (q ^ 2 * (q ^ 2
+      + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2 + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) + 80*q^30*N*P*Ring.inverse (q ^ 2 * (q ^ 2
+      + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2 + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 16*q^30*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)
+      + 112*q^28*N*P*Ring.inverse (q ^ 2 * (q ^ 2 + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 32*q^28*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)
+      + 112*q^26*N*P*Ring.inverse (q ^ 2 * (q ^ 2 + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 48*q^26*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)
+      + 80*q^24*N*P*Ring.inverse (q ^ 2 * (q ^ 2 + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 64*q^24*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)
+      + 48*q^22*N*P*Ring.inverse (q ^ 2 * (q ^ 2 + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 48*q^22*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)
+      + 16*q^20*N*P*Ring.inverse (q ^ 2 * (q ^ 2 + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 32*q^20*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 16*q^18*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N) + Ring.inverse (q ^ 2 * (q ^ 2
+      + 1) * N))) * eC + (16*q^20*A*Ring.inverse (16 * q ^ 20 * (q ^ 2 + 1) ^ 3)*(q^2
+      + 1)^3*(16*q^34*N*P*Ring.inverse (q ^ 2 * (q ^ 2
+      + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2 + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) + 48*q^32*N*P*Ring.inverse (q ^ 2 * (q ^ 2
+      + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2 + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) + 80*q^30*N*P*Ring.inverse (q ^ 2 * (q ^ 2
+      + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2 + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 16*q^30*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)
+      + 112*q^28*N*P*Ring.inverse (q ^ 2 * (q ^ 2 + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 32*q^28*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)
+      + 112*q^26*N*P*Ring.inverse (q ^ 2 * (q ^ 2 + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 48*q^26*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)
+      + 80*q^24*N*P*Ring.inverse (q ^ 2 * (q ^ 2 + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 64*q^24*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)
+      + 48*q^22*N*P*Ring.inverse (q ^ 2 * (q ^ 2 + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 48*q^22*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)
+      + 16*q^20*N*P*Ring.inverse (q ^ 2 * (q ^ 2 + 1) * N)*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 32*q^20*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4
+      + 1) ^ 2 * P * N) - 16*q^18*P*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N) + Ring.inverse (q ^ 2 * (q ^ 2
+      + 1) * N))) * eQ + (-256*q^38*N*A*P^2*Ring.inverse (16 * q ^ 20 * (q ^ 2
+      + 1) ^ 3)^2*Ring.inverse ((q ^ 4 + 1) ^ 2 * P * N)^2*(q^2 + 1)^5*(q^4 + 1)^4) * eD
+
+theorem ratio_sub_one {q : R} (hu : IsUnit q) (h2u : IsUnit (2 : R)) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + 1)) (hP : IsUnit (mP (q ^ 2))) (hN : IsUnit (nN (q ^ 2))) :
+    trAtom q * Ring.inverse (trP q * trN q) - 1
+      = (q ^ 2 - 1) ^ 5 * (q ^ 8 + q ^ 4 + 1) *
+        Ring.inverse (q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2)) := by
+  rw [ratio_eq hu h2u h2 h4 hP hN]
+  have eD : q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2) * Ring.inverse (q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2)) = 1 :=
+    Ring.mul_inverse_cancel _ (((hu.pow 2).mul h2).mul hN)
   have key := mA_sub (q ^ 2)
-  rw [div_sub_one (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hq0) h2) hN)]
-  congr 1
-  linear_combination key
+  linear_combination Ring.inverse (q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2)) * key + eD
 
 /-- **The γγ bond alone raises the deuteron trace for every `q > 1`**, so under the log law it
 unbinds. -/
-theorem one_lt_ratio {q : R} (hq : 1 < q) : 1 < trAtom q / (trP q * trN q) := by
-  have h := ratio_sub_one hq
-  have hN := nN_pos (one_le_sq hq)
+theorem one_lt_ratio {q : R} (hq : 1 < q) (hu : IsUnit q) (h2u : IsUnit (2 : R))
+    (h2 : IsUnit (q ^ 2 + 1)) (h4 : IsUnit (q ^ 4 + 1)) (hP : IsUnit (mP (q ^ 2)))
+    (hN : IsUnit (nN (q ^ 2))) : 1 < trAtom q * Ring.inverse (trP q * trN q) := by
+  have h := ratio_sub_one hu h2u h2 h4 hP hN
+  have hNp := nN_pos (one_le_sq hq)
   have hs : (0 : R) < q ^ 2 - 1 := by nlinarith
   have hq2 : (0 : R) < q ^ 2 := pow_pos (by linarith) 2
-  have hpos : 0 < (q ^ 2 - 1) ^ 5 * (q ^ 8 + q ^ 4 + 1) / (q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2)) :=
-    div_pos (mul_pos (pow_pos hs 5) (by positivity)) (mul_pos (mul_pos hq2 (by positivity)) hN)
+  have hDi := inverse_pos' (mul_pos (mul_pos hq2 (by positivity)) hNp)
+    (((hu.pow 2).mul h2).mul hN)
+  have hpos : 0 < (q ^ 2 - 1) ^ 5 * (q ^ 8 + q ^ 4 + 1) *
+      Ring.inverse (q ^ 2 * (q ^ 2 + 1) * nN (q ^ 2)) :=
+    mul_pos (mul_pos (pow_pos hs 5) (by positivity)) hDi
   linarith
 
 end QOU.MassTheory.GammaGammaDeuteron

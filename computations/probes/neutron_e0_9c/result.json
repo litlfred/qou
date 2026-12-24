@@ -1,0 +1,114 @@
+{
+ "i_c": "1",
+ "I1_trV": "-(q**4 - q**2 + 1)/q**2",
+ "I1_trV_eq_-1-h2": true,
+ "I1_detV_eq_1": true,
+ "I2_2-trV3": "(q - 1)**4*(q + 1)**4*(q**2 - q + 1)*(q**2 + q + 1)/q**6",
+ "I2_eq_h4[3]": true,
+ "I2_eq_P2(P+4)^2[3]": true,
+ "I2_[3]_eq_3+h2": true,
+ "I1_CH": true,
+ "I3_ord_E0": -1,
+ "I3_ord_4sin2(d/2)": 4,
+ "comparison_only": {
+  "q0": "1.1099785827513808076",
+  "m_e_MeV": "0.51099895069",
+  "theta0_minus_2pi/3": "0.0254231003226996",
+  "delta0": "0.0762693009680988",
+  "sqrt3_h2": "0.0757013737845285",
+  "check_4sin2(delta0/2)_vs_exact": "6.712e-64",
+  "E0_order_zero_MeV": "4.18598136329448",
+  "E0_tower_MeV": "4.22748335562903",
+  "candidates_MeV_and_ratio_to_E0_tower": {
+   "me*delta": [
+    "0.0389735327646",
+    "0.009219086"
+   ],
+   "me*delta/P": [
+    "3.57658158185",
+    "0.84603091"
+   ],
+   "me/delta": [
+    "6.69992964671",
+    "1.5848506"
+   ],
+   "me*hbar/delta": [
+    "0.663840526772",
+    "0.15702972"
+   ],
+   "me*4sin2/P": [
+    "0.272651170856",
+    "0.064494913"
+   ],
+   "me/(4sin2)": [
+    "87.8882892706",
+    "20.789742"
+   ]
+  }
+ },
+ "I3_delta_over_h2_at_q=1+1e-6": "1.73205080757003",
+ "C1": {
+  "q^-2": {
+   "3P/2*w": {
+    "ord": 2,
+    "eq_E0": false,
+    "eq_E0_tower": false,
+    "ratio_to_E0_tower_at_q0": "0.0016036212"
+   },
+   "w*(([2]/2)^3-1)": {
+    "ord": 2,
+    "eq_E0": false,
+    "ratio_to_E0_tower_at_q0": "0.0016123743"
+   }
+  },
+  "2q^-1 hbar": {
+   "3P/2*w": {
+    "ord": 3,
+    "eq_E0": false,
+    "eq_E0_tower": false,
+    "ratio_to_E0_tower_at_q0": "0.00035272798"
+   },
+   "w*(([2]/2)^3-1)": {
+    "ord": 3,
+    "eq_E0": false,
+    "ratio_to_E0_tower_at_q0": "0.00035465329"
+   }
+  },
+  "hbar^2": {
+   "3P/2*w": {
+    "ord": 4,
+    "eq_E0": false,
+    "eq_E0_tower": false,
+    "ratio_to_E0_tower_at_q0": "1.9396262e-5"
+   },
+   "w*(([2]/2)^3-1)": {
+    "ord": 4,
+    "eq_E0": false,
+    "ratio_to_E0_tower_at_q0": "1.9502133e-5"
+   }
+  },
+  "1": {
+   "3P/2*w": {
+    "ord": 2,
+    "eq_E0": false,
+    "eq_E0_tower": false,
+    "ratio_to_E0_tower_at_q0": "0.0019757455"
+   },
+   "w*(([2]/2)^3-1)": {
+    "ord": 2,
+    "eq_E0": false,
+    "ratio_to_E0_tower_at_q0": "0.0019865298"
+   }
+  }
+ },
+ "C2_needed_unit_U/me": "2/(3*(q - 1)**3)",
+ "C2_ord_U": -3,
+ "C2_E0_times_P_eq_qinv_hbar": true,
+ "T1_V_on_trivial": true,
+ "T1_V_on_sign": true,
+ "T1_disc_2dim": "(q**2 - q - 1)*(q**2 - q + 1)*(q**2 + q - 1)*(q**2 + q + 1)/q**4",
+ "T2_1-hbar2_eq_down_weights": true,
+ "T2_tower_closed": "q**2/(2*q - 1)",
+ "T2_truncations_exact_N1..5": true,
+ "T1_abs_eig_2dim_at_q0": "1 (exact: det 1, discriminant < 0)"
+}

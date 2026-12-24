@@ -38,7 +38,7 @@ no `ℝ`.
 -- Ref: [leitner2026] bean `qou-x64l`, step 4 (retire the ASCII H₄ Gram chain).
 -/
 
-namespace QOU.Machinery.BilinearTrace
+namespace BilinearTrace
 
 variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι]
 -- `Matrix.trace` needs only `Fintype` on the index; `DecidableEq (dim l)` is
@@ -107,4 +107,4 @@ theorem gram_symm_of_rep_decomp_of_basis
   gram_symm_of_rep_decomp B τ s w ρ hmul
     (rep_decomp_of_basis τ s w ρ hτadd hτsmul hρadd hρsmul hbasis) i j
 
-end QOU.Machinery.BilinearTrace
+end BilinearTrace

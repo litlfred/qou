@@ -92,7 +92,6 @@ a KZ/Kohno-Drinfeld derivation would justify the cosine independently of anythin
 measured here. Anchor: experimental (proton) pin, per the 2026-08-07 directive.
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -109,7 +108,8 @@ import _path_bridge  # noqa: E402, F401
 from q_parameter import q_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(70, mp.mp.dps))  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 Q0 = q_at(mp.mp.dps)
 H = Q0 - 1 / Q0
@@ -163,11 +163,11 @@ def main() -> int:
     for nm, z in (("C", Z_C), ("D", Z_D)):
         th = theta_of(z)
         cosv = mp.cos(th)
-        quad = 1 - th ** 2 / 2
-        signature = mp.fabs(cosv - quad)
+        quad_term = 1 - th ** 2 / 2
+        signature = mp.fabs(cosv - quad_term)
         residual = mp.fabs(TARGET / cosv - 1)
         rows[nm] = {
-            "z": z, "theta": th, "cos": cosv, "quad": quad,
+            "z": z, "theta": th, "cos": cosv, "quad": quad_term,
             "explains_pct": (1 - cosv) / dev * 100,
             "explains_no_offset_pct": (1 - mp.cos((z - 1) * H / 2)) / dev * 100,
             "signature": signature, "signature_sigma": signature / SIGMA,
@@ -338,14 +338,18 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out = HERE / "qbeta-cosine-parametrisation-justification.witness.json"
-    with open(out, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if all_passed else 1
 

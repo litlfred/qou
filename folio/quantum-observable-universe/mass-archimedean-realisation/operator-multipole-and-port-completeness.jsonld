@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-operator-multipole-and-port-completeness",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:operator-multipole-and-port-completeness",
+  "kind": "theorem",
+  "title": "Algebraic operator, multipole, cumulant, and comparison-boundary completeness",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-subset-cumulant-recursion"
+  ],
+  "cites": [
+    "references/humphreys1990",
+    "references/macdonald1995",
+    "references/stanley1999",
+    "references/wigner1937"
+  ],
+  "tags": [
+    "mass-theory",
+    "operator-completeness",
+    "multipole-invariants",
+    "wigner-supermultiplet",
+    "mobius-inversion",
+    "comparison-boundary"
+  ],
+  "leanRef": "qou:QOU.Core.OperatorAndMultipoleCompleteness.operator_and_multipole_completeness_package",
+  "text": "operator-multipole-and-port-completeness.md",
+  "provenance": "authored"
+}

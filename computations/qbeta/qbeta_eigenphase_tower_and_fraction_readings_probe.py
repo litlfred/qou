@@ -87,7 +87,6 @@ the tower's measured spectra are consistent with it across k = 3..6.
 Anchor: experimental (proton) pin, per the 2026-08-07 directive.
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -106,20 +105,20 @@ from hecke_characters import build_seminormal_matrices_mp, partitions_of  # noqa
 from hecke_core import build_nucleon_nf_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
-mp.mp.dps = 30
-Q0 = q_at(mp.mp.dps)
-H = Q0 - 1 / Q0
-HB = (Q0 - 1) / Q0
-B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
-U = B_SUB * HB ** 2
-Z_C = mp.sqrt(Q0) / (1 + Q0)
-Z_D = Q0 ** 3 / (Q0 ** 2 + 1)
-TH_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
-WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
-# mpf builder, not `mp.mpf(str(build_nucleon_nf(...)))`: the float64 builder
-# would put a 1e-16 floor under a difference of two nearly-equal vectors.
-DL = [a - b for a, b in zip(build_nucleon_nf_mp(list("udd"), mp.mp.dps),
-                            build_nucleon_nf_mp(list("uud"), mp.mp.dps))]
+with mp.workdps(max(30, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
+    H = Q0 - 1 / Q0
+    HB = (Q0 - 1) / Q0
+    B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
+    U = B_SUB * HB ** 2
+    Z_C = mp.sqrt(Q0) / (1 + Q0)
+    Z_D = Q0 ** 3 / (Q0 ** 2 + 1)
+    TH_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
+    WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
+    # mpf builder, not `mp.mpf(str(build_nucleon_nf(...)))`: the float64 builder
+    # would put a 1e-16 floor under a difference of two nearly-equal vectors.
+    DL = [a - b for a, b in zip(build_nucleon_nf_mp(list("udd"), mp.mp.dps),
+                                build_nucleon_nf_mp(list("uud"), mp.mp.dps))]
 
 
 def blockmat(shape):
@@ -157,6 +156,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" Step 24: both readings of the 0.0566-vs-2.0204 gap")
@@ -303,14 +307,18 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out_p = HERE / "qbeta-eigenphase-tower-and-fraction-readings.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if ok else 1
 

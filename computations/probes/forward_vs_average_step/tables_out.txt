@@ -1,0 +1,17 @@
+measured nuclei 2542 beta- transitions 1009
+m_ruled_MeV
+scenario                                                    dm_p ppm  dm_n ppm mean|err|%  median% signed MeV beta- med% beta- mean%
+forward, p pinned, F=scored                                     0.00      0.00    0.60781  0.61881    745.821     81.991     109.443
+midpoint, M_N held, F=scored                                   -0.00      0.00    0.60781  0.61881    745.821     81.991     109.443
+forward, p pinned, F=(1+o)^-2                                   0.00   -181.12    0.59729  0.60826    732.629     84.644     103.431
+midpoint, M_N held, F=(1+o)^-2                                 90.70    -90.56    0.60642  0.61740    743.946     84.644     103.431
+forward, p pinned, F=trapezoid ((1-o/2)/(1+o/2))^2              0.00   -189.61    0.59680  0.60776    732.011     84.801     103.156
+midpoint, M_N held, F=trapezoid ((1-o/2)/(1+o/2))^2            94.95    -94.80    0.60636  0.61733    743.859     84.801     103.156
+m_symbolic_MeV
+scenario                                                    dm_p ppm  dm_n ppm mean|err|%  median% signed MeV beta- med% beta- mean%
+forward, p pinned, F=scored                                     0.00      0.00    0.06224  0.05798     60.809    119.867     371.557
+midpoint, M_N held, F=scored                                   -0.00      0.00    0.06224  0.05798     60.809    119.867     371.557
+forward, p pinned, F=(1+o)^-2                                   0.00   -181.12    0.05224  0.04754     47.617    121.467     380.696
+midpoint, M_N held, F=(1+o)^-2                                 90.70    -90.56    0.06095  0.05653     58.935    121.467     380.696
+forward, p pinned, F=trapezoid ((1-o/2)/(1+o/2))^2              0.00   -189.61    0.05179  0.04703     46.999    121.575     381.128
+midpoint, M_N held, F=trapezoid ((1-o/2)/(1+o/2))^2            94.95    -94.80    0.06089  0.05646     58.847    121.575     381.128

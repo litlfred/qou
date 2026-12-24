@@ -17,6 +17,8 @@ description: >
   backlog-found PR spin-up, handover docs) from
   `local/integration-watcher`.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /canonical-watcher
@@ -33,7 +35,7 @@ nine domain-specific slots A-I.
 **Authoritative reference:** the three-calibration discipline is
 fixed by:
 - [`prop:three-calibration-inputs`](../../../folio/quantum-observable-universe/braids-and-knots/three-calibration-inputs.md)
-- [`prop:three-calibration-discipline`](../../../folio/quantum-observable-universe/observations/three-calibration-discipline.md)
+- [`prop:three-calibration-discipline`](../../../folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md)
 
 Read both before opening any author ask — the proposition's
 "What is forbidden" section is the closed list of violations.

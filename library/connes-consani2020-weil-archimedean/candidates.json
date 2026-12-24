@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "connes-consani2020-weil-archimedean",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2006.13771v1.pdf",
+  "sha256": "b8e0b54ade8535cf3ca633d1ef325bfc5c793b407da577a83d111726935b58e0"
+ },
+ "provenance": {
+  "title": "Weil positivity and trace formula, the archimedean place",
+  "authors": "Alain Connes; Caterina Consani",
+  "year": 2020
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

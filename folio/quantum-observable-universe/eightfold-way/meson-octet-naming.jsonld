@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-meson-octet-naming",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:meson-octet-naming",
+  "kind": "remark",
+  "title": "The octet of the trace splitting is the meson octet",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/def-categorical-meson"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "octet"
+  ],
+  "text": "meson-octet-naming.md",
+  "provenance": "authored"
+}

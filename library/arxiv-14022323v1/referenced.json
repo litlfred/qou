@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Deformed phase space for 3d loop gravity and hyperbolic discrete geometries",
+    "version": "v1",
+    "document_number": "arXiv:1402.2323v1",
+    "date": "2014",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1402.2323v1.pdf",
+    "sha256": "f1882e3b56971717e72403b9596f9b51c5895e54ec105c66a8bcfdff5fd2dda8",
+    "bytes": 5381791,
+    "mtime": "2026-12-04T16:44:21Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1402.2323"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld by the owner's fair-use ruling (Carl, 2026-12-04): 'this is not fothleitner where we can have full paper in KG. only fair use for lean w/ links back to source'. Licence not confirmed (export.arxiv.org refused). The KG holds identity, outline, and short excerpts of the results the folio formalises, each linked back to the source."
+  }
+}

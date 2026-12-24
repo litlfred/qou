@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of Jet object splitting and the failure of Hopf inheritance",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-jet-prolongation"
+    "papers/quantum-observable-universe/blocks/prop-categorical-jet-prolongation",
+    "papers/quantum-observable-universe/blocks/lem-jet-prolongation-categorical-jet",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
   ],
   "text": "categorical-jet-prolongation-proof.md",
   "provenance": "authored"

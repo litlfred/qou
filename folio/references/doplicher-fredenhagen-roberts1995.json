@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "doplicher-fredenhagen-roberts1995",
+  "type": "article-journal",
+  "title": "The quantum structure of spacetime at the Planck scale and quantum fields",
+  "author": [
+    {
+      "family": "Doplicher",
+      "given": "Sergio"
+    },
+    {
+      "family": "Fredenhagen",
+      "given": "Klaus"
+    },
+    {
+      "family": "Roberts",
+      "given": "John E."
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "172",
+  "issue": "1",
+  "page": "187-220",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02104515",
+  "URL": "https://doi.org/10.1007/BF02104515"
+}

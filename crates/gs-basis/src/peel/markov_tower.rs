@@ -5,7 +5,7 @@
 //! Bokut–Shiao Gröbner–Shirshov normal form keeps intermediate support bounded by $n!$.
 //! Because every reduced Coxeter word in $S_k$ uses the top generator $\sigma_{k-2}$ at most
 //! once, peeling $H_k(q) \to H_{k-1}(q)$ replaces each $\sigma_{k-2}$-containing word
-//! $u\,\sigma_{k-2}\,v$ ($u, v \in H_{k-1}$) by $z \cdot \operatorname{nf}_{H_{k-1}}(v\,u)$
+//! $u\\,\sigma_{k-2}\\,v$ ($u, v \in H_{k-1}$) by $z \cdot \operatorname{nf}_{H_{k-1}}(v\\,u)$
 //! (via cyclic trace invariance $\operatorname{tr}(u\sigma_{k-2}v) = \operatorname{tr}(vu\sigma_{k-2})$
 //! and the Markov property), and passes $\sigma_{k-2}$-free words down unchanged.
 
@@ -14,7 +14,7 @@ use crate::hecke::BokutShiaoHecke;
 use crate::scalar::RingScalar;
 use crate::shirshov::NormalFormBasis;
 
-/// Linear crossing factor $c\,\sigma_{\text{gen}} + d\,\mathbf{1} \in H_n(q)$.
+/// Linear crossing factor $c\\,\sigma_{\text{gen}} + d\\,\mathbf{1} \in H_n(q)$.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct LinearFactor<R> {
     /// Coefficient $c$ of $\sigma_{\text{gen}}$.
@@ -35,7 +35,7 @@ impl<R: RingScalar> LinearFactor<R> {
         }
     }
 
-    /// Balanced inverse generator $\sigma_{\text{gen}}^{-1} = \sigma_{\text{gen}} - h\,\mathbf{1}$.
+    /// Balanced inverse generator $\sigma_{\text{gen}}^{-1} = \sigma_{\text{gen}} - h\\,\mathbf{1}$.
     pub fn sigma_inv(gen: usize, h: &R) -> Self {
         Self {
             c: R::one(),
@@ -44,7 +44,7 @@ impl<R: RingScalar> LinearFactor<R> {
         }
     }
 
-    /// Arbitrary linear combination $c\,\sigma_{\text{gen}} + d\,\mathbf{1}$.
+    /// Arbitrary linear combination $c\\,\sigma_{\text{gen}} + d\\,\mathbf{1}$.
     pub fn new(c: R, d: R, gen: usize) -> Self {
         Self { c, d, gen }
     }
@@ -94,7 +94,7 @@ impl<R: RingScalar> StreamingHeckeAccumulator<R> {
         self.push_linear(&LinearFactor::sigma(gen));
     }
 
-    /// Multiply on the right by $c\,\sigma_{\text{gen}} + d\,\mathbf{1}$ and reduce immediately.
+    /// Multiply on the right by $c\\,\sigma_{\text{gen}} + d\\,\mathbf{1}$ and reduce immediately.
     pub fn push_linear(&mut self, factor: &LinearFactor<R>) {
         let mut next = FreeAlg::zero();
         if !factor.d.is_zero() {
@@ -128,7 +128,7 @@ impl<R: RingScalar> StreamingHeckeAccumulator<R> {
 
 /// Peel a single top generator `top_gen = k - 2` ($H_k(q) \to H_{k-1}(q)$) from an element
 /// whose support uses only generators `<= top_gen`, applying cyclic invariance and the Markov
-/// rule $\operatorname{tr}(u\,\sigma_{\text{top\_gen}}\,v) = z\,\operatorname{tr}(v\,u)$.
+/// rule $\operatorname{tr}(u\\,\sigma_{\text{top\\_gen}}\\,v) = z\\,\operatorname{tr}(v\\,u)$.
 pub fn peel_top_layer<R: RingScalar>(
     elem: &FreeAlg<usize, R>,
     top_gen: usize,
@@ -281,7 +281,7 @@ pub fn streaming_markov_trace<R: RingScalar>(
 
 /// Homogeneous division-free peel of a single top generator `top_gen = k - 2` ($H_k \to H_{k-1}$)
 /// for rational Markov parameters $z = z_{\mathrm{num}} / z_{\mathrm{den}}$:
-/// multiplies $\sigma_{\text{top\_gen}}$-linear words by `z_num` and $\sigma_{\text{top\_gen}}$-free
+/// multiplies $\sigma_{\text{top\\_gen}}$-linear words by `z_num` and $\sigma_{\text{top\\_gen}}$-free
 /// words by `z_den`, avoiding fraction-field GCDs entirely.
 pub fn peel_top_layer_homogeneous<R: RingScalar>(
     elem: &FreeAlg<usize, R>,
@@ -315,7 +315,7 @@ pub fn peel_top_layer_homogeneous<R: RingScalar>(
 }
 
 /// Stream linear factors on `num_strands` strands and perform homogeneous division-free Markov
-/// tower peeling, returning exact $z_{\mathrm{den}}^{\,n-1}\,\operatorname{tr}_{M, z_{\mathrm{num}}/z_{\mathrm{den}}}(\prod_t (c_t\sigma_{g_t} + d_t)) \in R$.
+/// tower peeling, returning exact $z_{\mathrm{den}}^{\\,n-1}\\,\operatorname{tr}_{M, z_{\mathrm{num}}/z_{\mathrm{den}}}(\prod_t (c_t\sigma_{g_t} + d_t)) \in R$.
 pub fn streaming_markov_trace_homogeneous<R: RingScalar>(
     factors: &[LinearFactor<R>],
     num_strands: usize,

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "collins-duncan2019-hopf-frobenius",
+  "type": "paper-conference",
+  "title": "Hopf-Frobenius algebras and a simpler Drinfeld double",
+  "author": [
+    {
+      "family": "Collins",
+      "given": "Joseph"
+    },
+    {
+      "family": "Duncan",
+      "given": "Ross"
+    }
+  ],
+  "container-title": "Quantum Physics and Logic (QPL 2019)",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1905.00797",
+  "note": "arXiv:1905.00797. QPL 2019. A Hopf algebra with an integral carries a second, Frobenius comultiplication on the same algebra; the antipode is the composite of the two Frobenius dualities, S(a) = sum Lambda_1 lambda(a Lambda_2). Moved here from a hand edit of references.bib (PR 11696), which the generator would drop."
+}

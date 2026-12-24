@@ -1,10 +1,10 @@
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Algebra.Module.Defs
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Data.Fin.Basic
 import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -145,48 +145,43 @@ end Additive
 
 section CrossingEnergy
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The crossing energy `E = q·n₊ − q⁻¹·n₋` of `def:crossing-energy`, as a
-crossing-additive functional: weight `q` on `σᵢ`, weight `−q⁻¹` on `σᵢ⁻¹`. -/
-def crossingEnergy {n : ℕ} (q : R) (w : List (Letter n)) : R :=
-  energy (fun _ => q) (fun _ => -q⁻¹) w
+crossing-additive functional: weight `q` on `σᵢ`, weight `−q⁻¹` on `σᵢ⁻¹`,
+for a unit `q` of a commutative ring. -/
+def crossingEnergy {n : ℕ} (q : Rˣ) (w : List (Letter n)) : R :=
+  energy (fun _ => (q : R)) (fun _ => -(↑q⁻¹ : R)) w
 
 /-- **The crossing energy is not a braid function away from `q² = 1`.**
 If it is invariant under free cancellation, then `q² = 1`. -/
-theorem sq_eq_one_of_crossingEnergy_cancellation_invariant {m : ℕ} {q : R}
-    (hq : q ≠ 0)
-    (h : CancellationInvariant (n := m + 1) (A := R) (fun _ => q) (fun _ => -q⁻¹)) :
-    q ^ 2 = 1 := by
+theorem sq_eq_one_of_crossingEnergy_cancellation_invariant {m : ℕ} {q : Rˣ}
+    (h : CancellationInvariant (n := m + 1) (A := R) (fun _ => (q : R)) (fun _ => -(↑q⁻¹ : R))) :
+    (q : R) ^ 2 = 1 := by
   have hb := neg_weight_of_cancellation h 0
   simp only [neg_inj] at hb
   -- hb : q⁻¹ = q
-  have : q * q = 1 := by
-    calc q * q = q * q⁻¹ := by rw [hb]
-      _ = 1 := mul_inv_cancel₀ hq
-  simpa [sq] using this
+  linear_combination q.mul_inv - (q : R) * hb
 
-/-- Contrapositive form: for `q ≠ 0` with `q² ≠ 1` the crossing energy is not
+/-- Contrapositive form: for a unit `q` with `q² ≠ 1` the crossing energy is not
 invariant under free cancellation, so it is a function of the word, not of the
 braid. -/
-theorem crossingEnergy_not_cancellation_invariant {m : ℕ} {q : R}
-    (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
-    ¬ CancellationInvariant (n := m + 1) (A := R) (fun _ => q) (fun _ => -q⁻¹) :=
-  fun h => hq2 (sq_eq_one_of_crossingEnergy_cancellation_invariant hq h)
+theorem crossingEnergy_not_cancellation_invariant {m : ℕ} {q : Rˣ} (hq2 : (q : R) ^ 2 ≠ 1) :
+    ¬ CancellationInvariant (n := m + 1) (A := R) (fun _ => (q : R)) (fun _ => -(↑q⁻¹ : R)) :=
+  fun h => hq2 (sq_eq_one_of_crossingEnergy_cancellation_invariant h)
 
 /-- The crossing energy splits into a writhe part and a length part:
-`E = w · (q + q⁻¹)/2 + ℓ · (q − q⁻¹)/2` (char ≠ 2). With `q = e^λ` this is
-`w cosh λ + ℓ sinh λ`. Only the first summand is a braid function. -/
-theorem crossingEnergy_eq_writhe_add_length {n : ℕ} (q : R) (h2 : (2 : R) ≠ 0)
-    (w : List (Letter n)) :
-    crossingEnergy q w
-      = (writhe w : R) * ((q + q⁻¹) / 2) + (w.length : R) * ((q - q⁻¹) / 2) := by
+`2E = w · (q + q⁻¹) + ℓ · (q − q⁻¹)`, over any commutative ring. With `q = e^λ` this is
+`E = w cosh λ + ℓ sinh λ`. Only the first summand is a braid function. -/
+theorem crossingEnergy_eq_writhe_add_length {n : ℕ} (q : Rˣ) (w : List (Letter n)) :
+    2 * crossingEnergy q w
+      = (writhe w : R) * (q + ↑q⁻¹) + (w.length : R) * (q - ↑q⁻¹) := by
   unfold crossingEnergy
   induction w with
   | nil => simp
   | cons l w ih =>
-    rw [energy_cons, ih, writhe_cons, List.length_cons]
-    cases l.2 <;> (simp only [Bool.false_eq_true, ite_false, ite_true]; push_cast; field_simp; ring)
+    rw [energy_cons, mul_add, ih, writhe_cons, List.length_cons]
+    cases l.2 <;> (simp only [Bool.false_eq_true, ite_false, ite_true]; push_cast; ring)
 
 end CrossingEnergy
 

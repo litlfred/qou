@@ -387,15 +387,18 @@ def main() -> int:
         mirror_33_over_dd_ame = dq_33_ame_mev / dq_dd_ame_mev
 
         # Zero-fit QOU electrostatic evaluations of the single internal pp pair in 3He:
-        # (i) FCC uniform-sphere nuclear radius R(3He) = r0_FCC * 3^{1/3}, E_C = (3/5) alpha_FormB hbar*c / R(3He)
+        # (i) FCC uniform-sphere nuclear radius R(3He) = r0_FCC * 3^{1/3}. The uniform-sphere law
+        # E_C = (3/5) Z(Z-1) alpha hbar c / R is Z(Z-1)/2 pairs at 6/(5R) each, so the one pp pair of
+        # 3He (Z = 2) carries (6/5) alpha hbar c / R. Corrected 2026-12-04 from (3/5), which is half
+        # the pair (conj:uniform-sphere-fcc-charge; Lean UniformSphereFccCharge.he3).
         r_3he_fcc_fm = r0_fcc_fm * mp.cbrt(three)
-        dq_dd_qou_fcc_mev = (three / five) * alpha_q * hbar_c_mev_fm / r_3he_fcc_fm
+        dq_dd_qou_fcc_mev = (two * three / five) * alpha_q * hbar_c_mev_fm / r_3he_fcc_fm
         dq_dd_fcc_rel_err = (dq_dd_qou_fcc_mev - dq_dd_ame_mev) / dq_dd_ame_mev
         dq_dd_fcc_pull = (dq_dd_qou_fcc_mev - dq_dd_ame_mev) / dq_dd_ame_unc_mev
 
-        # (ii) Pion-Compton single-pair radius R = r_pi * 3^{1/3}: E_C = (3/5) alpha_FormB hbar*c / (r_pi * 3^{1/3})
+        # (ii) Pion-Compton single-pair radius R = r_pi * 3^{1/3}: one pair, E_C = (6/5) alpha_FormB hbar*c / (r_pi * 3^{1/3})
         r_3he_rpi_fm = r_pi_fm * mp.cbrt(three)
-        dq_dd_qou_rpi_pair_mev = (three / five) * alpha_q * hbar_c_mev_fm / r_3he_rpi_fm
+        dq_dd_qou_rpi_pair_mev = (two * three / five) * alpha_q * hbar_c_mev_fm / r_3he_rpi_fm
 
         # (iii) Cross-check existing repo witnesses (`charge-coulomb-tn3he-derived` & `mirror-nuclei`)
         cc_data = json.loads(
@@ -603,7 +606,7 @@ def main() -> int:
                     "Sn_5He_unc_MeV": fmt(sn_5he_unc_mev, dps=OUT_DPS),
                     "Sp_5Li_AME2020_MeV": fmt(sp_5li_mev, dps=OUT_DPS),
                     "Sp_5Li_unc_MeV": fmt(sp_5li_unc_mev, dps=OUT_DPS),
-                    "lean_theorem": "QOU.Optimization.FusionResonance.tait_five_gap",
+                    "lean_theorem": "ToricConicOpt.FusionResonance.tait_five_gap",
                 },
                 "mass8_gap": {
                     "n_tait_8": n_tait(8),
@@ -613,7 +616,7 @@ def main() -> int:
                     "Q_alpha_8Be_AME2020_MeV": fmt(q_alpha_8be_mev, dps=OUT_DPS),
                     "Q_alpha_8Be_unc_MeV": fmt(q_alpha_8be_unc_mev, dps=OUT_DPS),
                     "B_minus_2Balpha_MeV": fmt(b_2alpha_8be_mev, dps=OUT_DPS),
-                    "lean_theorem": "QOU.Optimization.FusionResonance.tait_eight_gap",
+                    "lean_theorem": "ToricConicOpt.FusionResonance.tait_eight_gap",
                 },
                 "li6_excess": {
                     "n_tait_6": n_tait(6),
@@ -623,7 +626,7 @@ def main() -> int:
                     "bound_predicted": True,
                     "Sd_6Li_AME2020_MeV": fmt(sd_6li_mev, dps=OUT_DPS),
                     "Sd_6Li_unc_MeV": fmt(sd_6li_unc_mev, dps=OUT_DPS),
-                    "lean_theorem": "QOU.Optimization.FusionResonance.tait_six",
+                    "lean_theorem": "ToricConicOpt.FusionResonance.tait_six",
                 },
                 "twelve_fuel_reactions": {
                     "n_reactions": len(PREREGISTERED_FUSION_REACTIONS),
@@ -634,7 +637,7 @@ def main() -> int:
                     "spearman_tait_vs_AME": fmt(rho_spearman_tait, dps=OUT_DPS),
                     "spearman_chain_vs_AME": fmt(rho_spearman_chain, dps=OUT_DPS),
                     "reactions": reaction_rows,
-                    "lean_theorem": "QOU.Optimization.FusionResonance.taitQ_table",
+                    "lean_theorem": "ToricConicOpt.FusionResonance.taitQ_table",
                 },
                 "dd_mirror_branch_splitting": {
                     "Q_dd_to_tp_AME2020_MeV": fmt(q_dd_tp_ame, dps=OUT_DPS),
@@ -650,7 +653,7 @@ def main() -> int:
                     "delta_Q_dd_mirror_sphere_MeV": fmt(dq_dd_mirror_sphere_mev, dps=OUT_DPS),
                     "mirror_ratio_3He3He_tt_over_dd_pred": "2",
                     "mirror_ratio_3He3He_tt_over_dd_AME": fmt(mirror_33_over_dd_ame, dps=OUT_DPS),
-                    "lean_theorem": "QOU.Optimization.FusionResonance.gap_branch_symm",
+                    "lean_theorem": "ToricConicOpt.FusionResonance.gap_branch_symm",
                 },
             },
         )

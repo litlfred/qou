@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Finite-$N$ signs are decided along the sign expansion, at a finite birthday",
   lean: {
-    ref: "qou:QOU.Core.TarskiSign.pos_of_window",
+    ref: "qou:QOU.Core.TarskiSign.tarski_sign_decision_depth",
     validation: "leanok",
   },
   uses: ["def:birthday-grading", "def:sign-sequence-of-braid"],

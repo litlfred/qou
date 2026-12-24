@@ -1,6 +1,6 @@
 {
   "computation": "joint-tower-sdp-h6-h9",
-  "computedAt": "2026-08-24T14:21:29.282659+00:00",
+  "computedAt": "2026-12-04T20:03:58.732797+00:00",
   "description": "Phase 3b: extend joint-tower SDP solver from H_3 ground truth to H_6 (²H), H_9 (³H, ³He). Historical knot identifications (6_2, 8_11, L6a4) consumed; cvxpy SDP feasibility checked on H_3 Hoefsmit blocks for ²H and ³He (B_3 braids); ³H (B_5 braid) deferred to Rust.",
   "design_spec": "prop:joint-tower-sdp-confinement",
   "consumed_by": "prop:atom-knot-mass-derivation",
@@ -26,7 +26,7 @@
       ],
       "binding_link": "L_H (Hopf)",
       "rho_factor": 1,
-      "B_AME_MeV": 2.2246,
+      "B_AME_MeV": 2.2245662,
       "methodology": "manual-historical-volume-match"
     },
     {
@@ -80,7 +80,7 @@
       ],
       "binding_link": "L6a4 (link)",
       "rho_factor": 2,
-      "B_AME_MeV": 7.718,
+      "B_AME_MeV": 7.71804132,
       "methodology": "manual-historical-volume-match"
     }
   ],
@@ -433,7 +433,7 @@
       "atomic_n_0": 6,
       "knot_name": "6_2",
       "binding_link": "L_H (Hopf)",
-      "B_AME_MeV": 2.2246,
+      "B_AME_MeV": 2.2245662,
       "methodology": "manual-historical-volume-match",
       "sdp_feasibility_status": "error: No module named 'cvxpy'"
     },
@@ -7523,7 +7523,7 @@
       "atomic_n_0": 9,
       "knot_name": "L6a4",
       "binding_link": "L6a4 (link)",
-      "B_AME_MeV": 7.718,
+      "B_AME_MeV": 7.71804132,
       "methodology": "manual-historical-volume-match",
       "sdp_feasibility_status": "error: No module named 'cvxpy'"
     }
@@ -7539,12 +7539,12 @@
       "Once Rust emitter lands, ³H (B_5 / 8_11) gets its Hoefsmit-PSD check for free."
     ]
   },
-  "scriptHash": "0982905d9b7d",
-  "scriptCommitSha": "7f9474204b81a19d3044c75259238003c8c47037",
-  "commitSha": "f8dae9f5eb2a3b3dcc28b8cde7a0acbee1479679",
+  "scriptFile": "joint_tower_sdp_solver_v2.py",
+  "scriptHash": "b238e6da944b",
+  "scriptCommitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
+  "commitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "joint_tower_sdp_solver_v2.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

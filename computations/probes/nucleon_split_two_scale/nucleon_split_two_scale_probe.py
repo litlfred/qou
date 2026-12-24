@@ -22,6 +22,13 @@ Measured values are printed last, under the comparison boundary only. mpmath 85 
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import os
@@ -36,14 +43,19 @@ sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
 
 from qou_substrate.constants import q_at  # noqa: E402
+from tetrahedral_3d_simplicial_binding import solve_form_b_alpha  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 WORK_DPS = 85
-mp.dps = WORK_DPS
 
 
 def run_probe() -> dict:
-    mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        return _run_probe()
+
+
+def _run_probe() -> dict:
     q = q_at(WORK_DPS)
     h = q - mpf(1) / q
     L = log(q)
@@ -55,16 +67,16 @@ def run_probe() -> dict:
     )
     # Exact Form-B Habiro self-energy normalization: [2]_q / (8 * pi)
     hab_norm = ((q**2 - q ** (-2)) / h) / (mpf(8) * pi)
-    alpha_inv = mp.findroot(
-        lambda a: a**3 - t0_em * a**2 - hab_norm * a + h**2 * hab_norm,
-        t0_em,
-    )
-    alpha = mpf(1) / alpha_inv
+    # The Form-B cubic a^3 - T a^2 - H a + h^2 H = 0 for a = alpha^-1, as a certified cut:
+    # the root is algebraic over Q(q, 1/pi), isolated by interval Newton on Arb balls
+    # (solve_form_b_alpha; was mp.findroot from T, bean qou-sdx5).
+    alpha = solve_form_b_alpha(q)
+    alpha_inv = mpf(1) / alpha
     fp_resid = abs(alpha_inv - (t0_em + hab_norm * alpha * (mpf(1) - h**2 * alpha)))
     assert fp_resid < mpf(10) ** (-80)
     assert abs(alpha_inv - mpf("137.03599912695091242")) < mpf("1e-16")
 
-    M = mpf("1836.152673426")  # model m_p / m_e under the proton pin
+    M = mpf(_codata_value("proton-electron mass ratio"))  # model m_p / m_e under the proton pin
     E0 = mpf(1) / (q * (q - mpf(1)))  # m_e units
     hbar = mpf(1) - mpf(1) / q
     tau_e = q**3 * (q**4 + mpf(1)) / (q**2 + mpf(1)) ** 2
@@ -110,7 +122,8 @@ def run_probe() -> dict:
 
     print()
     print("-- comparison boundary (data enter only here) --")
-    me = mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E
     lbar_p = mpf("0.21030891")
     print(
         "m_n - m_p measured 1.29333 MeV; literature QED part -0.58 (GLR 2020),"
@@ -176,7 +189,7 @@ def main() -> int:
             witness, script_path=str(here), engine="mpmath", q0_anchor="proton"
         )
         out_path = here.with_suffix(".witness.json")
-        out_path.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
+        atomic_write_json(out_path, witness, indent=2, ensure_ascii=True)
     return 0
 
 

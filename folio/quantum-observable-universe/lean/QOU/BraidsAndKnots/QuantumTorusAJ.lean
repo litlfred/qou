@@ -60,8 +60,8 @@ compatibility — pure infrastructure, no module-theoretic claim.
 
 ## Base ring (§7c)
 
-Generic `{K : Type*} [Field K]` throughout (inverses appear only through
-`q`-powers and the `field`-valued coefficients); no `ℝ`, no ordering, no
+Generic `{K : Type*} [CommRing K]`; only the comparison with `figureEightOperator` is over a field (through
+the integer powers of `q`); no `ℝ`, no ordering, no
 archimedean construct.  The diagonal action and the evaluation are algebraic.
 
   -- Ref: [nguyen-tran-2021] strong AJ for 4₁;
@@ -74,10 +74,10 @@ noncomputable section
 namespace QOU.Machinery.QuantumTorusAJ
 
 open SkewMonoidAlgebra
-open QOU.Machinery.QuantumTorus
+open _root_.QuantumTorus
 
--- The colored-Jones / binding towers this file evaluates on; field-generic.
-variable {K : Type*} [Field K]
+-- The colored-Jones / binding towers this file evaluates on; ring-generic.
+variable {K : Type*} [CommRing K]
 
 /-! ### The coefficient ring: diagonal M-operators `A = ℤ → K` with the σ-twist -/
 
@@ -169,7 +169,7 @@ theorem act2_ggmElement (a0 a1 a2 J : ℤ → K) (N : ℤ) :
     (`∑_{j≤2} coeff_j(q, q^N)·J(N+j)`).  So the sorry-free GGM/AJ annihilator of
     `QOU.BraidKnot.AJFigureEight` is genuinely an element of the abstract
     quantum torus, and `act2` realises it. -/
-theorem act2_ggmElement_matches_figureEight (q : K) (J : ℤ → K) (N : ℤ) :
+theorem act2_ggmElement_matches_figureEight {K : Type*} [Field K] (q : K) (J : ℤ → K) (N : ℤ) :
     act2 (ggmElement
           (fun M => (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff 0 q (q ^ M))
           (fun M => (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff 1 q (q ^ M))

@@ -1,0 +1,28 @@
+{
+ "premise_(q0-1)/2": "0.054989291375690403796",
+ "T1_tanh_half_lambda": "0.05212308013476154117",
+ "T2_eigs": [
+  "-1.05493224336",
+  "-1.05493224336",
+  "-1.00204073379",
+  "-1.00204073379",
+  "-0.950508788788",
+  "-0.950508788788",
+  "3.00748176593",
+  "3.00748176593"
+ ],
+ "T2_max_split_over_mean_spacing": "0.03805516489701996916",
+ "T2_min_nonzero_gap_over_bandwidth": "0.012685054965673323053",
+ "T3_note": "cross term [P,x] = -i cosh(lambda p/2), expectation >= 1: lattice momentum cannot reduce l.s/(hbar Omega) below 2",
+ "T1_tanh_half_lambda_rel_gap_to_premise": "-0.0521231",
+ "T1_tanh_half_lambda_in_window": true,
+ "T1_tanh_half_lambda_equals_premise": false,
+ "T2_max_split_over_mean_spacing_rel_gap_to_premise": "-0.307953",
+ "T2_max_split_over_mean_spacing_in_window": false,
+ "T2_max_split_over_mean_spacing_equals_premise": false,
+ "T2_min_nonzero_gap_over_bandwidth_rel_gap_to_premise": "-0.769318",
+ "T2_min_nonzero_gap_over_bandwidth_in_window": false,
+ "T2_min_nonzero_gap_over_bandwidth_equals_premise": false,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

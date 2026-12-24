@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Skein/EM-strong ratio, intermediate $4_1$ state, and observable double-beta signature",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-strangelet-double-beta",
+    "papers/quantum-observable-universe/blocks/rem-strangelet-double-beta",
     "papers/quantum-observable-universe/blocks/prop-crossing-energy-decomposition",
     "papers/quantum-observable-universe/blocks/rem-building-block-knots"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-strangelet-double-beta",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-strangelet-double-beta",
   "tags": [
     "strangelet",
     "double-beta-decay",

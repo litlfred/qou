@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "casselman1994",
+  "type": "article-journal",
+  "title": "Machine calculations in Weyl groups",
+  "author": [
+    {
+      "family": "Casselman",
+      "given": "William A."
+    }
+  ],
+  "container-title": "Inventiones mathematicae",
+  "volume": "116",
+  "issue": "1",
+  "page": "95-108",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01231558",
+  "URL": "https://doi.org/10.1007/BF01231558"
+}

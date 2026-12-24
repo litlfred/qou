@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-bring-joukowski-aw3-q-heun-accessory-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bring-joukowski-aw3-q-heun-accessory-remark",
+  "kind": "remark",
+  "title": "Bring's $2 + 4 \\to 4$ Joukowski bar-folding and the Heun--Askey--Wilson $\\mathrm{AW}(3)$ accessory map",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-spacetime-aw3-unimodular-td-pachner",
+    "papers/quantum-observable-universe/blocks/lem-bring-map-euler-characteristic"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-spacetime-aw3-unimodular-td-pachner",
+  "cites": [
+    "references/bring1786",
+    "references/zhedanov1991",
+    "references/takemura2018",
+    "references/baseilhac-tsujimoto-vinet-zhedanov2019"
+  ],
+  "tags": [
+    "brings-surface",
+    "askey-wilson-algebra",
+    "q-heun-equation",
+    "accessory-parameter",
+    "bar-involution"
+  ],
+  "text": "bring-joukowski-aw3-q-heun-accessory-remark.md",
+  "provenance": "authored"
+}

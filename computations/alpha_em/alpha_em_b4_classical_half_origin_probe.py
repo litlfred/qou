@@ -29,8 +29,9 @@ FINDINGS (V1-V4, all symbolic-exact):
       reading that would put its OWN q-dependence inside the measure —
       (a) as 1/[2]_q(q) or (c) as tr_M(sigma)(q) — is EXCLUDED as the
       q-carrying form: at general q they disagree with a constant x
-      (verified at q=4: 1/[2]_4 = 4/17, tr_M(sigma) = 2/5, both != any
-      fixed 1/2). The classical normalization must be EVALUATED AT q=1 —
+      (verified at q=4: 1/[2]_4 = 4/17, tr_M(sigma) = 64/17, both != any
+      fixed 1/2; tr_M(sigma) was 2/5 under the convention-C weights this
+      probe first ran with, and y_lambda_at is convention D since 2026-08-09). The classical normalization must be EVALUATED AT q=1 —
       the 1/2 is a decategorification-point constant. This is precisely
       the KL/decategorification route (AGENTS 7b item 2): the classical
       limit is a functor applied AT q=1, not a q-family.
@@ -55,7 +56,6 @@ Uses the corpus's canonical y_lambda_at (wedderburn_jones_markov). sympy-exact.
 """
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -106,7 +106,7 @@ def main():
     q4_c = sp.nsimplify(tr_sigma.subs(q, 4))
     a_dep = sp.simplify(sp.diff(1 / (q + 1 / q), q)) != 0
     c_dep = sp.simplify(sp.diff(tr_sigma, q)) != 0
-    v3 = (a_dep and c_dep and q4_a == sp.Rational(4, 17) and q4_c == sp.Rational(2, 5)
+    v3 = (a_dep and c_dep and q4_a == sp.Rational(4, 17) and q4_c == sp.Rational(64, 17)
           and q4_a != sp.Rational(1, 2) and q4_c != sp.Rational(1, 2))
     check("q_independence_of_x_discriminates", v3,
           f"readings (a) 1/[2]_q and (c) tr_M(σ) are q-DEPENDENT (at q=4: {q4_a}, {q4_c} — "
@@ -185,7 +185,7 @@ def main():
             "half_origins": {
                 "idempotent_normalization": "1/[2]_q -> 1/2 at q=1 (q-dependent; 4/17 at q=4)",
                 "s2_plancherel": "dim^2/2! = 1/2 (constant)",
-                "markov_trace_of_crossing": "tr_M(sigma) -> 1/2 at q=1 (q-dependent; 2/5 at q=4)",
+                "markov_trace_of_crossing": "tr_M(sigma) -> 1/2 at q=1 (q-dependent; 64/17 at q=4)",
             },
             "discrimination": "x q-independent (merged F3) => normalization evaluated AT q=1; "
                               "the 1/2 is a decategorification-point constant",
@@ -202,17 +202,22 @@ def main():
         },
     }
     out = os.path.join(_here, "alpha-em-b4-classical-half-origin.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("witness ->", out)
     return 0 if all_passed else 1
 

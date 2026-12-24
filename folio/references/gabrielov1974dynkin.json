@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gabrielov1974dynkin",
+  "type": "article-journal",
+  "title": "Dynkin diagrams of unimodal singularities",
+  "author": [
+    {
+      "family": "Gabrielov",
+      "given": "A. M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "container-title": "Funct. Anal. Appl. 8, 192-196",
+  "note": "Source of the Gabrielov numbers in strange duality. Citation details UNVERIFIED; identification of the staged file (faa*) by title only. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+}

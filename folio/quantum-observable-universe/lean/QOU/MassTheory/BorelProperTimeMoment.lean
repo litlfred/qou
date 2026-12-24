@@ -1,6 +1,6 @@
 /-
 # (Algebraic half, after the transcendental-boundary split: the unit-forcing
-# identity and the generic-field bar-covariance falsifier. The moment integral,
+# identity and the bar-covariance falsifier over a commutative ring. The moment integral,
 # the Carleman minorant/divergence and the conditional reduction class live in
 # QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic, same namespace.)
 #
@@ -44,7 +44,7 @@ PROVED here (sorry-free):
   `e^{−s}·ds` — which is the identification. The class fields (positivity,
   integrability, representability) are exactly the two OPEN hypotheses the
   conjecture reduces to.
-* Attack-E falsifier core (generic field, §7c — pre-archimedean algebra):
+* Attack-E falsifier core (any commutative ring, §7c — pre-archimedean algebra):
   `qint_reflect` / `qfact_reflect` — the one-sided quantum integer and
   q-factorial are bar-COVARIANT with exact monomial weight:
   `[k+1]_q = q^k·[k+1]_{q⁻¹}` and `[m]_q! = q^{C(m,2)}·[m]_{q⁻¹}!`.
@@ -69,8 +69,8 @@ CONJECTURAL (NOT proved here — the honest residual):
   proves its hypothesis (the divergence minorant), not the theorem.
 
 Base rings (§7c): the moment/Carleman legs are wall-side (`ℝ` — integrals,
-`Real.exp`, ordering); the bar-covariance legs are generic `[Field K]`
-(algebraic inverses only, no ordering, no `ℝ`).
+`Real.exp`, ordering); the bar-covariance legs hold over any commutative
+ring, for a unit `q` with inverse `qi` (no ordering, no `ℝ`).
 
 Probe: computations/probes/borel_propertime_moment_attack_probe.py
 (exact sympy verifications of every identity here, n = 1..8, + the
@@ -120,27 +120,26 @@ theorem half_unit_fails (n : ℕ) :
   have := unit_forced (1/2) n h
   norm_num at this
 
-/-! ## Attack E — the bar-covariance falsifier core (generic field, §7c) -/
+/-! ## Attack E — the bar-covariance falsifier core (any commutative ring, §7c) -/
 
 section BarCovariance
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Bar reflection of the one-sided quantum integer.**
 `[k+1]_q = q^k·[k+1]_{q⁻¹}` — the one-sided `[k]_q = 1 + q + … + q^{k−1}`
 (the corpus convention, `QDifferenceConfluentObstruction.qint`) is
 bar-covariant with monomial weight. Index stated at `k+1` so the exponent
 `k` is subtraction-free. -/
-theorem qint_reflect (q : K) (hq : q ≠ 0) (k : ℕ) :
-    qint q (k + 1) = q ^ k * qint q⁻¹ (k + 1) := by
+theorem qint_reflect (q qi : K) (hq : q * qi = 1) (k : ℕ) :
+    qint q (k + 1) = q ^ k * qint qi (k + 1) := by
   have hrefl := Finset.sum_range_reflect (fun j => q ^ j) (k + 1)
   rw [qint, qint, ← hrefl, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i hi => ?_
-  have hik : i ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-  have h1 : k + 1 - 1 - i = k - i := by omega
-  rw [h1, inv_pow, eq_mul_inv_iff_mul_eq₀ (pow_ne_zero i hq), ← pow_add]
-  congr 1
-  omega
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))
+  have h : q ^ i * qi ^ i = 1 := by rw [← mul_pow, hq, one_pow]
+  rw [show i + d + 1 - 1 - i = d by omega, pow_add]
+  linear_combination -q ^ d * h
 
 /-- **Bar reflection of the q-factorial.**
 `[m]_q! = q^{C(m,2)}·[m]_{q⁻¹}!` with `C(m,2) = m(m−1)/2`. Applied to the
@@ -150,34 +149,29 @@ loop proper time (`s` real) is bar-INVARIANT. This is the Attack-E
 falsifier: the identification with the unbalanced kernel fails at `q ≠ 1`
 (scope-(a); at `q = 1` the weight is 1 and the classical identification is
 untouched). -/
-theorem qfact_reflect (q : K) (hq : q ≠ 0) (n : ℕ) :
-    qfact q n = q ^ n.choose 2 * qfact q⁻¹ n := by
+theorem qfact_reflect (q qi : K) (hq : q * qi = 1) (n : ℕ) :
+    qfact q n = q ^ n.choose 2 * qfact qi n := by
   induction n with
   | zero => simp [qfact]
   | succ m ih =>
     have h1 : qfact q (m + 1) = qint q (m + 1) * qfact q m := rfl
-    have h2 : qfact q⁻¹ (m + 1) = qint q⁻¹ (m + 1) * qfact q⁻¹ m := rfl
+    have h2 : qfact qi (m + 1) = qint qi (m + 1) * qfact qi m := rfl
     have hch : (m + 1).choose 2 = m + m.choose 2 := by
       rw [Nat.choose_succ_succ, Nat.choose_one_right]
-    rw [h1, h2, qint_reflect q hq m, ih, hch, pow_add]
+    rw [h1, h2, qint_reflect q qi hq m, ih, hch, pow_add]
     ring
 
 /-- **The falsifier fires.** If the bar weight is nontrivial
-(`q^{C(m,2)} ≠ 1`) and the reflected factorial is nonzero, the one-sided
+(`q^{C(m,2)} ≠ 1`) and the reflected factorial is not a zero divisor, the one-sided
 q-factorial is NOT bar-invariant: `[m]_q! ≠ [m]_{q⁻¹}!`. For the keystone
 normalizer (`m = n−1`) the weight is nontrivial for every `n ≥ 3` at
 generic `q ≠ 1` — the unbalanced-kernel identification is refuted at
 `q ≠ 1` (scope-(a): this stated form only). -/
-theorem keystone_normalizer_not_bar_invariant (q : K) (hq : q ≠ 0) (m : ℕ)
-    (hw : q ^ m.choose 2 ≠ 1) (hf : qfact q⁻¹ m ≠ 0) :
-    qfact q m ≠ qfact q⁻¹ m := by
-  intro h
-  have hr := qfact_reflect q hq m
-  rw [h] at hr
-  have := (mul_left_eq_self₀).mp hr.symm
-  rcases this with h1 | h1
-  · exact hw h1
-  · exact hf h1
+theorem keystone_normalizer_not_bar_invariant (q qi : K) (hq : q * qi = 1) (m : ℕ)
+    (hw : q ^ m.choose 2 ≠ 1) (hf : qfact qi m ∈ nonZeroDivisors K) :
+    qfact q m ≠ qfact qi m := fun h =>
+  hw <| sub_eq_zero.mp <| (mul_right_mem_nonZeroDivisors_eq_zero_iff hf).mp <| by
+    linear_combination h - qfact_reflect q qi hq m
 
 /-- **The balanced repair (the bar-projection caveat, exact).** In the
 doubled variable (`q_paper = Q²`, the `BalancedQuantumTwist` convention)
@@ -188,10 +182,9 @@ by `Q^{C(m,2)}` matches term for term. The identification survives iff the
 conjecture's kernel is read in this balanced convention — matching the
 proper time's reality (bar-invariance), with vanishing first-order
 `q`-correction (probe E3). -/
-theorem balanced_bar_invariance (q : K) (hq : q ≠ 0) (m : ℕ) :
-    qfact (q ^ 2) m = (q ^ 2) ^ m.choose 2 * qfact ((q⁻¹) ^ 2) m := by
-  rw [inv_pow]
-  exact qfact_reflect (q ^ 2) (pow_ne_zero 2 hq) m
+theorem balanced_bar_invariance (q qi : K) (hq : q * qi = 1) (m : ℕ) :
+    qfact (q ^ 2) m = (q ^ 2) ^ m.choose 2 * qfact (qi ^ 2) m :=
+  qfact_reflect (q ^ 2) (qi ^ 2) (by rw [← mul_pow, hq, one_pow]) m
 
 end BarCovariance
 

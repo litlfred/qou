@@ -33,7 +33,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 
@@ -62,7 +61,10 @@ KAPPA_COEF = {
 # #3898 tranche B measured corpus tower singularity (Murakami regime).
 CORPUS_TOWER_SINGULARITY = mp.mpc("0.6310", "0.0210")
 # C1 stabilized Borel-plane action band (qbeta-borel-conformal-pade).
-C1_BAND = (mp.mpf("0.634"), mp.mpf("0.683"))
+import json as _json  # noqa: E402
+C1_BAND = tuple(mp.mpf(str(a)) for a in _json.loads(open(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "qbeta-borel-conformal-pade.witness.json"),
+    encoding="utf-8").read())["result"]["A_range"])  # read, not typed (bean qou-q5pf)
 
 
 def _repo_root():
@@ -230,17 +232,22 @@ def main() -> int:
     }
     out = os.path.join(os.path.dirname(__file__),
                        "qbeta-dkappa-bridge-shared-action.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("\nwitness ->", out)
     return 0 if all_passed else 1
 

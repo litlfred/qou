@@ -1,0 +1,59 @@
+I, 3. Theorie der Hauptgleichungen. 193
+
+[)
+Aus der ersten der Gleichungen (31) gewinnen wir:
+(32) ” _12ßm+ 7
+
+1-7 1%
+Andererseits bilden wir uns:
+
+| (in,
+ED) 2 4 1—Z P Lv
+a 5 (ma + 2p — = (Am? —ır
+
+und hieraus:
+
+4 1-4 < 4 ?
+415° ana + 20 (nr - ch)
+
+Hier brauchen wir nur den Werth (32) von
+
+n? R
+7 _- inzutragen, um
+für m eine quadratische Gleichung zu erhalten. Ordnen wir dieselbe,
+
+indem wir mit den Nennern heraufmultiplieiren, so kommt:
+(34) 16m! (# — BP -+ aßy) — 3 m(l1e’ß + 2B%y — ap?)
++4 (Ga? — 2ody — By) —0.
+
+Durch Auflösung derselben finden wir:
+
+A 110° 2ß?y — ey?) + eV
+et,
+
+wo V? genau mit (3) zusammenfällt (wie man verificiren mag) und
+das Vorzeichen + einstweilen natürlich noch unbestimmt bleibt. —
+Mit diesem Werthe von m sind die übrigen Unbekannten ohne Wei-
+teres mitbestimmt. Zunächst, was den Werth von Z angeht, so ge-
+
+nügt es, den Werth von u aus (32) in die erste der Gleichungen
+
+(33) einzutragen; wir finden so:
+_ (a8am? — 12m —y’, } b
+(86) Fir (18 (a - m
+Wir erhalten » in entsprechender Weise, wenn wir die erste der
+Gleichungen (31) folgendermassen schreiben:
+
+(12 m’ +; 7) n— a2 — 8m’ — 6m;
+
+und nun m und Z als bekannt betrachten. Die Schlussformel wird:
+96cm? + 72Bm? + 6ym — 120” 7,
+
+2) n=— Gigamt F 1aßm Fr
+
+Um jetzt das Vorzeichen von V in (35), und also in (36) und
+(87), so zu bestimmen, wie es der Bevorzugung des 4 und der
+Bezeichnung m,, %,, Z, entspricht, vergleichen wir (30) mit dem
+
+Klein, Gleichungen 5. Grades. . 13
+

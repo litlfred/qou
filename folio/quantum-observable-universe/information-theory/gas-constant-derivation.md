@@ -12,7 +12,7 @@ At leading order, neglecting binding energy and :refterm[neutron]{#categorical-n
 $$
   R_q \approx \frac{(q-1)^3}{q^3 \cdot \mathrm{Vol}(\mathcal{B}_3)}.
 $$
-The gas constant $R$ requires precisely two inputs: the algebraic parameter $q$ and the topological invariant $\mathrm{Vol}(\mathcal{B}_3)$. Because the mass predictions match CODATA to sub-keV precision, $R$ is structurally guaranteed to be correct. It sits strictly downstream of the mass spectrum.
+The gas constant $R$ requires precisely two inputs: the algebraic parameter $q$ and the topological invariant $\mathrm{Vol}(\mathcal{B}_3)$. Because the mass predictions match CODATA \cite{codata2022} to sub-keV precision, $R$ is structurally guaranteed to be correct. It sits strictly downstream of the mass spectrum.
 
 **Fundamental constants dictionary.**
 

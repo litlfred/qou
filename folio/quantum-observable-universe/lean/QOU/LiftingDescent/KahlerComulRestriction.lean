@@ -80,7 +80,7 @@ section Summand
 variable (R A : Type*) [CommRing R] [Ring A] [Algebra R A]
 
 /-- `a ↦ a ⊗ 1`, a right inverse of `m`. -/
-noncomputable def tensorOne : A →ₗ[R] A ⊗[R] A := (TensorProduct.mk R A A).flip 1
+def tensorOne : A →ₗ[R] A ⊗[R] A := (TensorProduct.mk R A A).flip 1
 
 theorem mul'_tensorOne (a : A) : LinearMap.mul' R A (tensorOne R A a) = a := by
   simp [tensorOne]

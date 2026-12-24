@@ -40,7 +40,7 @@ colimit `Ȟ²` (steps S3–S4). Bean `qou-skn4`.
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S1
 -/
 
-namespace QOU.CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.Genus4
 
 def fA : Fin 50 → Fin 19 := ![1, 2, 3, 4, 5, 6, 3, 4, 5, 6, 0, 1, 2, 1, 7, 0, 8, 9, 10, 0, 8, 9, 10, 3, 1, 1, 11, 7, 12, 13, 14, 7, 12, 13, 14, 10, 1, 1, 15, 11, 16, 17, 18, 11, 16, 17, 18, 14, 1, 15]
 
@@ -220,4 +220,4 @@ theorem sum_cob_eq_zero (u : Fin 19 → Fin 19 → A) (hu : ∀ x y, u y x = - u
   rw [Finset.sum_comm]
   simp [← Finset.sum_smul, colD]
 
-end QOU.CentralExtension.Cech.Genus4
+end CentralExtension.Cech.Genus4

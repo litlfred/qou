@@ -1,0 +1,20 @@
+{
+ "T6_uniform_mean": "(3*q**2 - 1)/(4*q)",
+ "T6_zD_minus_uniform": "(q - 1)**2*(q + 1)**2/(4*q*(q**2 + 1))",
+ "T6_gibbs_product_mean": "q**3/(q**2 + 1)",
+ "T6_zD_minus_gibbs": "0",
+ "T6_numeric_at_q0": {
+  "zD": "0.612688037146",
+  "uniform_mean": "0.607254366075",
+  "gibbs_mean": "0.612688037146",
+  "1/[2]": "0.497290545605"
+ },
+ "T7_F_ratio_equals_(1-o)^-2": true,
+ "T7_beta_ratio": "q**(-4)",
+ "T7_F_over_E": "q**4",
+ "T7_F_over_E_at_q0": "1.51795324982",
+ "T8_e1_ratio": true,
+ "T8_e2_ratio": true,
+ "T8_beta_solutions": "[1]",
+ "T9_colour_singlet_ratio": "(q**2 - q + 1)**3*(q**2 + q + 1)**3/(27*q**6)"
+}

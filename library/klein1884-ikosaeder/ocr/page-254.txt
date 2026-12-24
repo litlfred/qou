@@ -1,0 +1,49 @@
+ll, 5. Die allgemeinen Gleichungen fünften Grades. 245
+
+der zugehörigen Ikosaedergleichung die in I, 5, $ 7 gegebene Formel be-
+nutzen. Hermite’s Benutzung der Bring’schen Forın kann fürderhin nur
+dann noch in Betracht kommen, wenn man statt der rationalen Invariante
+” ?
+gehörige x? benutzen will. In der That sahen wir ja in II, 3, $ 14,
+dass die cubische Hülfsgleichung von Bring redueibel wird, sobald
+wir das x als bekannt erachten. — Auch will ich hier noch beson-
+ders den Fortschritt hervorheben, der darin liegt, dass wir die Mög-
+lichkeit, die Iksosaedergleichung durch elliptische Funetionen zu lösen,
+früher unmittelbar aus der Gestalt des Ikosaeders abgeleitet haben
+(siehe I, 5, 8 7). ö
+
+der die rechte Seite der Ikosaedergleichung gleich wird, das zu-
+
+$ 4. Vorbereitungen zu unserer zweiten Auflösungsmethode.
+
+Der geometrische Ansatz, den wir für unsere zweite Auflösungs-
+methode gegeben haben, verlangt, die quadratische Gleichung aufzu-
+stellen, von welcher die beiden Erzeugenden erster Art der Haupt-
+fläche, die einen bestimmten linearen Complexe angehören, abhängen.
+Genau (diese Aufgabe haben wir in II, 2, $ 10 für eine beliebige
+Fläche zweiten Grades gelöst, aber wohlverstanden unter Benutzung
+eines partieulären Coordinatensystems. Wir hatten damals als Gleichung
+der Fläche die folgende genommen:
+
+(8) XXL, HK —0,
+
+hatten sodann den Parameter A der Erzeugenden erster Art in nach-
+stehender Weise definirt:
+
+(9) ı=—- y=y=-7r
+
+und endlich, unter A,,, die Coordinaten des linearen Complexes ver-
+standen, die Gleichung erhalten:
+
+(10) Ayd + (Ay = A) Ady + Ayd? —0.
+Ich füge hier gleich die entsprechenden Formeln für die Erzeugenden
+zweiter Art hinzu. Wir fanden als Definition des Parameters u:
+
+- _L__M
+aD ee re a”
+
+und als zugehörige quadratische Gleichung:
+
+(12) — Aut? + (Ay + Ars) la + Au? = 0.
+Wir erinnern uns jetzt zunächst der Art und Weise, vermöge
+deren wir in II, 3, $ 2, 3 die Parameter A, u speciell bei der Haupt-

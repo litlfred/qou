@@ -4,8 +4,8 @@ import Mathlib.Tactic.Ring
 /-!
 # QOU.ParticleInteractions.positron_correction
 
-**Proposition** for content block
-[`prop:positron-correction`](../../../quantum-observable-universe/particle-interactions/positron-correction.md):
+**Remark** for content block
+[`rem:positron-correction`](../../../quantum-observable-universe/nuclear-interactions/positron-correction.md):
 *The character sum `Σ_λ χ_λ(Δ)` subtracts the categorical action of both
 fermions produced in pair creation (2 units of `m_e`), but the `Q`-value
 subtracts only the emitted electron (1 unit). The difference is the positron
@@ -19,7 +19,7 @@ boxed identity `Q = Σ_char·m_e + m_e` is **derived** from them by ring
 algebra.  The regime-applicability case split is encoded by an `if`-defined
 `applied_correction` and both branches are derived, not projected.
 
--- Ref: [leitner2026] quantum-observable-universe/particle-interactions/positron-correction.md
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/positron-correction.md
 -/
 
 namespace QOU.ParticleInteractions
@@ -59,7 +59,7 @@ noncomputable def appliedPositronCorrection [ctx : PositronCorrectionContext] : 
     `Q = Σ_char · m_e + m_e`, where the `+m_e` is the positron action
     `(m_{e⁺}/m_e)·m_e = 1·m_e`.  Derived from the structural form
     `Q = (Σ_char + r)·m_e` and `r = 1` by ring algebra — not a projection. -/
--- Ref: [leitner2026] quantum-observable-universe/particle-interactions/positron-correction.md
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/positron-correction.md
 theorem positron_correction [ctx : PositronCorrectionContext] :
     ctx.Q = ctx.«Σ_char» * ctx.m_e + ctx.m_e ∧
     (ctx.is_pair_creation → appliedPositronCorrection = ctx.m_e) ∧

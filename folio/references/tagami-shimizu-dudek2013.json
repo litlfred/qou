@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tagami-shimizu-dudek2013",
+  "type": "article",
+  "title": "Efficient method for quantum number projection and its application to tetrahedral nuclear states",
+  "author": [
+    {
+      "family": "Tagami",
+      "given": "Shingo"
+    },
+    {
+      "family": "Shimizu",
+      "given": "Yoshifumi R."
+    },
+    {
+      "family": "Dudek",
+      "given": "Jerzy"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1301.3278",
+  "note": "Referenced source (text withheld, fair use): library/tagami-shimizu-dudek2013/. Uploaded copy: 1301.3278v1.pdf. ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

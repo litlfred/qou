@@ -15,6 +15,7 @@ name = "qou-values"
 path = "src/main.rs"
 
 [dependencies]
+qou-constants = { path = "../qou-constants" }
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
 clap = { version = "4", features = ["derive"] }
 rug = "1.26"

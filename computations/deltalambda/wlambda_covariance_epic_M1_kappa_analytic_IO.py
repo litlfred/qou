@@ -46,6 +46,8 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+import sympy as sp  # noqa: E402
+from closed_form_cuts import T, to_mpf, u_hat_exact  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
@@ -57,13 +59,20 @@ def Omega_of_2cos(t):
 
 
 def hat(func_of_2cos, k):
-    """hhat_k = (2/pi) int_0^pi h(2 cos t) sin(k t) sin t dt."""
-    integrand = lambda t: func_of_2cos(t) * mp.sin(k * t) * mp.sin(t)
-    return (2 / mp.pi) * mp.quad(integrand, [0, mp.pi])
+    """hhat_k = (2/pi) int_0^pi h(2 cos t) sin(k t) sin t dt, EXACT (sympy antiderivative),
+    not quadrature (milestone qou-sdx0, bean sdx9). ``func_of_2cos`` is one of the
+    module's h-functions; its sympy form is looked up in _SYMPY_FORM."""
+    return to_mpf(u_hat_exact([(_SYMPY_FORM[func_of_2cos.__name__], 0, sp.pi)], k))
 
 
 def x2_of_2cos(t):
     return (2 * mp.cos(t)) ** 2
+
+
+_SYMPY_FORM = {
+    "Omega_of_2cos": (4 / sp.pi) * (sp.cos(T) * (sp.pi / 2 - T) + sp.sin(T)),
+    "x2_of_2cos": (2 * sp.cos(T)) ** 2,
+}
 
 
 def main() -> int:
@@ -77,7 +86,7 @@ def main() -> int:
     closed_kappa = mp.mpf(128) / (225 * mp.pi**2)
     print()
     print("## (1) leading constant")
-    print(f"  Omega_hat_3 (quad)      = {mp.nstr(Oh3, 25)}")
+    print(f"  Omega_hat_3 (exact)     = {mp.nstr(Oh3, 25)}")
     print(f"  128/(75 pi^2) (closed)  = {mp.nstr(closed_Oh3, 25)}")
     print(f"  |diff|                  = {mp.nstr(abs(Oh3 - closed_Oh3), 6)}")
     print(f"  kappa = Omega_hat_3/3   = {mp.nstr(kappa, 25)}")

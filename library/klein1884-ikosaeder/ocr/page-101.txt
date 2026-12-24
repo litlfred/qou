@@ -1,0 +1,53 @@
+92 I, 4. Ueber den algebraischen Charakter
+
+Ebenso wird die Operation 8, diejenige sein, welche %,(R,) durch
+%;yı(R,), oder, was dasselbe ist, welche %;Y,(R,) durch Y; dr Yı (R,)
+ersetzt (wo wir. beidemal ö von 0, 1, bis (N — 1) laufen lassen wer-
+den). Combiniren wir die beiden so erhaltenen Sätze, indem wir zu-
+erst S; und dann .S, in Anwendung bringen, so folgt:
+
+Bei der Operation 8; 8, wird d; (R,) durch wa dı(R,) ersetzt.
+
+Die Beziehung, welche wir solehergestalt zwischen den Gruppen
+des 8 und der % finden, ist zunächst kein Isomorphismus. Denn
+848; bedeutet, dass man zuerst S; und dann $, in Anwendung bringt,
+während x%, (R,) besagt, dass man zuerst das %, von R, und dann
+hiervon das %, berechnet. Aber wir können die Beziehung sofort so
+umändern, dass Isomorphismus resultirt. Wir brauchen zu dem Zwecke
+S; nur der inversen Operation ww entsprechend zu setzen. In der
+
+. That ist ja CT =» ‘95 ‘. Daher haben wir:
+
+Die Gruppen der S und der % sind holoedrisch isomorph. —
+
+Die hiermit formulirten Sätze sind um so wichtiger, als man sie
+olıne Weiteres umkehren kann. In der That finden wir, indem wir
+das bisher Gesagte in umgeänderter Reihenfolge wiederholen:
+
+Wenn eine irreduecible Gleichung Nter Grades durch N rationale
+Transformationen in sich übergeht:
+
+R= % (BR), RV= % (B), [| ’
+so ist sie ihre eigene Galois’sche Resolvente und steht ihre Gruppe T zur
+Gruppe der % in der eben geschilderten Beziehung*).
+
+Soll dann bei einer solchen Gleichung eine rationale Function
+der Wurzeln gebildet werden, die bei den Vertauschungen $; einer
+gewissen in der Galois’schen Gruppe enthaltenen Untergruppe un-
+geändert bleibt und somit als Wurzel einer entsprechenden Resolvente
+eingeführt werden kann, so genügt es, eine, rationale Function der
+einzelnen Wurzel R, aufzustellen, welche bei den zugehörigen », in
+sich selbst transformirt wird; denn die Untergruppe der %, enthält
+
+zugleich alle Fr und entspricht also bei der isomorphen Zuordnung
+der Untergruppe des 9%.
+
+$ 5. Einordnung unserer Fundamentalgleichungen.
+
+Ich habe den vorigen Paragraphen so ausführlich gestaltet, um
+jetzt unsere Fundamentalgleichungen: die binomischen Gleichungen und
+
+*) Man verwechsele diesen Satz nicht (wie es gelegentlich geschehen ist) mit
+der Definition der Abel’schen Gleichungen. Auch bei letzteren gibt es N rationale
+Transformationen R’ = %, (R), aber man setzt überdies voraus, dass die % ver-
+tauschbar sind, also 9,9%, = », », ist.

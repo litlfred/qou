@@ -43,7 +43,7 @@ coefficients (T2b), gerbes (T3) and the general theorem (T4) remain.
 
 -- Ref: [manuscript] lifting-and-descent, prop:yekutieli-lifting (Čech, constant coefficients)
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 variable {A E G I : Type*} [CommGroup A] [Group E] [Group G]
 variable {S : GroupExtension A E G}
@@ -171,4 +171,4 @@ theorem exists_cocycle_lift_iff :
             rw [map_mul S.inl, map_mul S.inl]; group
         _ = S.inl (a i k)⁻¹ * x i k := by rw [hA]
 
-end QOU.CentralExtension
+end CentralExtension

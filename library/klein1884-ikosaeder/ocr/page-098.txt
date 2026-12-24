@@ -1,0 +1,45 @@
+unserer Fundamentalaufgaben. 89
+
+rational zusammensetzen. Die ursprüngliche Gleichung ist also selbst
+eine Resolvente der Resolvente: die Auflösung der einen Gleiehung zieht
+die der anderen nach sich, und umgekehrt. Indem wir die Gleichung
+f(@) =0 durch ihre Resolvente ersetzen, haben wir wohl eine Um-
+formung der ursprünglichen Aufgabe, aber keinerlei Vereinfachung
+erreicht. N
+
+Ganz anders im zweiten Falle. Die & sind bei ihm keineswegs
+in den R, rational. Haben wir die R; berechnet, so ist immer noch
+die ursprüngliche Gleichung f(x) = 0 zu lösen. Diese Aufgabe ist jetzt
+nur insofern vereinfacht, als jetzt die Gruppe G (nach Adjunetion der R,)
+durch y ersetzt ist*). Dafür aber ist die Bestimmung der R; selber
+leichter auszuführen, als die Berechnung der &: denn die Gruppe T der
+zugehörigen Gleichung ist kleiner als G. Wir haben also das ursprüng-
+liche Problem in zwei Schritte von einfacherem Charakter zerlegt.
+
+Offenbar sind die Resolventen der zweiten Art die wichtigeren.
+Sie können nur dann auftreten, wenn die Gruppe @ der vor-
+gelegten Gleichung zusammengesetzt ist. Indem wir in einem solchen
+Falle die Zerlegung von @ studiren, haben wir damit zugleich die
+Mittel, die Gleichung f(x) = 0 durch eine ganze Reihenfolge resolviren-
+der Hülfsgleichungen schrittweise zu vereinfachen. Eben dies ist die
+Bedeutung der Resolventen, welche die gewöhnliche Theorie bei der
+Auflösung der Gleichungen dritten und vierten Grades benutzt.
+
+$ 4. Die Galois’sche Resolvente insbesondere.
+
+Nach dem, was gerade gesagt wurde, repräsentiren alle Resolventen,
+deren Gruppe F mit der Gruppe @ der vorgelegten Gleichung /(«) =0
+holoedrisch isomorph ist, abstract zu reden, äquivalente Probleme.
+Aber unter ihnen ist eine, welche für Zwecke der algebraischen Dar-
+stellung ganz besondere Bedeutung besitzt: es ist diejenige, die man mit
+dem Namen der Galois’schen Resolwente zu benennen pflegt, und die da-
+durch defimirt ist, dass ihre einzelne Wurzel bei jeder in G enthaltenen
+Vertauschung der & umgeändert wird. Es redueiren sich dann also die
+Gruppen 96 9, , die wir soeben den A,, R,, -  - entsprechen
+liessen, alle auf die Identität, und es wird gleichzeitig der Grad der
+Resolvente so hoch wie möglich, nämlich gleich N. Dafür aber bietet
+sie.den Vortheil, dass man nur eine ihrer Wurzeln zu berechnen braucht.
+In der That müssen sich nach dem Lagrange’schen Satze alle ratio-.
+
+*) Hierdurch kann /(x)=0 (wenn eben y, iu den x geschrieben, nicht trans-
+itiy ist) möglicherweise reducibel geworden sein.

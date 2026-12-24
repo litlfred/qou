@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Saturation, and notation for the full-twist and mass endomorphism",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-neutrality-saturated-shells"
+    "papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-neutrality-saturated-shells",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells",
   "tags": [
     "saturated-shells",
     "full-twist",

@@ -1,0 +1,107 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-05T10:11:14.755132+00:00",
+  "commitSha": "59971a2e28df0ea56d91ae110eb0470b2bbdc9df",
+  "assertions": [
+    {
+      "name": "prediction_P25",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D16"
+    },
+    {
+      "name": "prediction_P26",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D16"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 3,
+  "computation": "shell-coulomb-attribution-budget-baseline",
+  "scriptFile": "budget_baseline_probe.py",
+  "scriptHash": "df5335a16eeb",
+  "scriptCommitSha": "59971a2e28df0ea56d91ae110eb0470b2bbdc9df",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/budget_baseline_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/budget_baseline_probe.py"
+  },
+  "description": "D16: D12a shell energy on the contact-dependent bond budget (PR #11764, main 9e8b0c702), radial and layered placements, D1 refit with and without it; nothing wired.",
+  "data": {
+    "radial": {
+      "n": 2484,
+      "D16a": {
+        "rms_heavy_D1": "12.4578241792",
+        "rms_heavy_D15a": "11.5834186487",
+        "rms_light_D1": "9.83776148208",
+        "rms_light_D15a": "9.59543789523",
+        "Pb208_D1": "-25.8206821429",
+        "Pb208_D15a": "-11.7882129827",
+        "s_star_joint_DIAGNOSTIC": "1.36986384713"
+      },
+      "raw": {
+        "rms_heavy_raw": "140.752781703",
+        "rms_heavy_raw_plus_dB": "143.89472313",
+        "mean_signed_heavy_raw": "-133.617322357"
+      },
+      "D16b_A_ge_69": {
+        "rms_heavy_D1": "11.7999467169",
+        "rms_heavy_D15a": "10.6550145409",
+        "rms_light_D1": "0.0",
+        "rms_light_D15a": "0.0",
+        "Pb208_D1": "-23.7829214731",
+        "Pb208_D15a": "-9.60561452229",
+        "s_star_joint_DIAGNOSTIC": "1.58335455512"
+      }
+    },
+    "layered": {
+      "n": 2484,
+      "D16a": {
+        "rms_heavy_D1": "16.7923568911",
+        "rms_heavy_D15a": "18.6342291434",
+        "rms_light_D1": "9.68332071075",
+        "rms_light_D15a": "9.60997793748",
+        "Pb208_D1": "20.890767156",
+        "Pb208_D15a": "34.9232363163",
+        "s_star_joint_DIAGNOSTIC": "-2.14549198078"
+      },
+      "raw": {
+        "rms_heavy_raw": "150.397196391",
+        "rms_heavy_raw_plus_dB": "153.816181441",
+        "mean_signed_heavy_raw": "-142.449239117"
+      },
+      "D16b_A_ge_69": {
+        "rms_heavy_D1": "17.0917412508",
+        "rms_heavy_D15a": "19.1153239862",
+        "rms_light_D1": "0.0",
+        "rms_light_D15a": "0.0",
+        "Pb208_D1": "21.5631198383",
+        "Pb208_D15a": "35.7404267891",
+        "s_star_joint_DIAGNOSTIC": "-2.58739952599"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1,0 +1,48 @@
+IT, 2. Geometrische Interpretation. 175
+
+Die Betrachtung covarianter, auf das ursprüngliche Pentacder be-
+zogener Punkte liefert natürlich nichts Neues, sondern führt zu der
+bereits erledigten Tschirnhaustransformation zurück. Wir haben dabei
+nur die p, q, r, s als Invarianten der & einzuführen, d. h. als symme-
+trische Funetionen derselben, oder doch als solche Functionen, die bei
+den 60 geraden Vertauschungen ungeändert bleiben. Ebensowenig
+fördert die Benutzung covarianter Ebenen. Betrachten wir nämlich
+als Coordinaten der Ebene, wie es natürlich ist, die Coeffieienten «
+ihrer Gleichung:
+
+a) UpRo + WR + Ur + Ur + u = 0,
+
+wobei wir uns diese Gleichung mit Hülfe von 22 — 0 in der Weise
+normirt denken, dass immer auch Zu = 0 ist, so gehört zu jeder Ebene
+ein covarianter Punkt mit genau denselben Coordinaten. Es ist dies ihr
+Pol in Bezug auf die Hauptfläche 22? —= 0. In der That, sind
+% *"&y die Coordinaten des Pols (wobei Zr’ = 0), so lautet die
+Gleichung der Polarebene, wie man sofort findet:
+
+(18) ot tt ty — 0
+und ist also mit (17) identisch, sobald wir die einzelnen « den x’
+gleichsetzen. Hiernach können immer dieselben fünf Grössen ebensowohl
+als Punkt- wie als Ebenen-Coordinaten betrachtet werden, und eine ge-
+sonderte Betrachtung der Ebene als Raumelement ist ohne Bedeutung.
+Es bleiben somit als einfachste Resolventen, die wir in Betracht
+ziehen können, diejenigen übrig, welche eine zum Punkte x covariante
+Gerade zu Grunde legen. Ehe ich hierauf genauer eingehe, werde
+ich betreffs der Linieneoordinaten im Raume und überhaupt der Prin-
+cipien der Liniengeometrie einige Vorbemerkungen machen*), einmal,
+weil diese Dinge ausserhalb der specifisch geometrischen Kreise immer
+noch wenig bekannt sein dürften, dann auch, weil wir statt des ge-
+wöhnlichen Coordinatentetraeders ein Pentaeder betrachten müssen.
+
+$ 8. Ueber Liniencoordinaten im Raume.
+
+Das eigentliche Prineip der Liniencoordinaten im Raume, welches
+wir ebensowohl beim Gebrauche des Coordinatenpentaeders wie bei
+dem des Tetraeders festhalten können, ist bereits 1844 von Grassmann
+in der ersten Auflage seiner Ausdehnungslehre (Leipzig, Wigand**)
+gegeben worden. Es seien X, Y zwei Punkte der Geraden; dann
+
+*) Man sehe Plücher’s: Neue Geometrie des Raumes, gegründet“ auf die Be-
+trachtung der geraden Linie als Raumelement (Leipzig 1868, 69), sowie die neuen
+Auflagen von Salmon-Fiedler’s analytischer Geometrie des Raumes.
+
+*+) Neu abgedruckt 1878.

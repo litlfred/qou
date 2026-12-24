@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-aether-parameter-formal-group",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:aether-parameter-formal-group",
+  "kind": "proposition",
+  "title": "The deviation from the classical point is a coordinate of the multiplicative formal group",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "tags": [
+    "deformation",
+    "formal-group",
+    "classical-limit"
+  ],
+  "leanRef": "qou:QOU.PhotonDiscussionChecks.hbar_mul",
+  "text": "aether-parameter-formal-group.md",
+  "provenance": "authored"
+}

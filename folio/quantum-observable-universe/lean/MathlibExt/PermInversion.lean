@@ -19,7 +19,7 @@ missing the (now-resolved) inversion `(a, a+1)`.
 Pure combinatorics on `Fin n`; §7c-clean; no fit.
 -/
 
-namespace QOU.Mathlib
+namespace PermInversion
 
 open Finset
 
@@ -57,7 +57,6 @@ theorem swap_lt_of_ne {a b : Fin n} (hb : (b : ℕ) = (a : ℕ) + 1) {i j : Fin 
 theorem invCount_mul_swap_lt (π : Equiv.Perm (Fin n)) {a b : Fin n}
     (hb : (b : ℕ) = (a : ℕ) + 1) (hdesc : π b < π a) :
     invCount (π * Equiv.swap a b) < invCount π := by
-  classical
   have hab : a < b := by rw [Fin.lt_def, hb]; omega
   unfold invCount
   set S : Finset (Fin n × Fin n) :=
@@ -173,4 +172,4 @@ theorem exists_adjacent_descent_of_ne_one {π : Equiv.Perm (Fin n)} (hπ : π �
   · exact h'
   · exact absurd (π.injective h') (by intro heq; simp only [Fin.ext_iff] at heq; omega)
 
-end QOU.Mathlib
+end PermInversion

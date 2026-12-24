@@ -1,0 +1,112 @@
+{
+  "S1": {
+    "ratio_shift_under_tau_scaling": "0",
+    "absolute_level_factor": "1/lam",
+    "E1_over_We_with_tauW=1/(2q^2)": "-alpha**2/2",
+    "scale_s_at_minimum": "2*n**2*tau/kappa",
+    "scale_factor_under_tau_scaling": "lam"
+  },
+  "S2": {
+    "Q_bulk": "-(q - 1)**2/q",
+    "Q_bulk_equals_-q*hbar_q^2": true,
+    "Q_boundary_V0": "-q + 1 - 1/q",
+    "bulk_force_Q4-Q3": "0",
+    "boundary_force_Q1-Q0": "1",
+    "Q_bulk_at_q1": "0",
+    "Q_V0_at_q1": "-1",
+    "Q_bulk_at_q0": "-0.0108968667071223",
+    "series_Q_bulk_about_q1": "(q - 1)**3 - (q - 1)**2",
+    "kappa_scaling_force_factor": "k"
+  },
+  "S3": {
+    "Qup_markov_q=1": {
+      "1": {
+        "(1, 0)": "1"
+      },
+      "2": {
+        "(2, 0)": "1",
+        "(1, 1)": "0"
+      },
+      "3": {
+        "(3, 0)": "1",
+        "(2, 1)": "1"
+      },
+      "4": {
+        "(4, 0)": "1",
+        "(3, 1)": "1",
+        "(2, 2)": "0"
+      },
+      "5": {
+        "(5, 0)": "1",
+        "(4, 1)": "1",
+        "(3, 2)": "1"
+      },
+      "6": {
+        "(6, 0)": "1",
+        "(5, 1)": "1",
+        "(4, 2)": "1",
+        "(3, 3)": "0"
+      },
+      "7": {
+        "(7, 0)": "1",
+        "(6, 1)": "1",
+        "(5, 2)": "1",
+        "(4, 3)": "1"
+      },
+      "8": {
+        "(8, 0)": "1",
+        "(7, 1)": "1",
+        "(6, 2)": "1",
+        "(5, 3)": "1",
+        "(4, 4)": "0"
+      }
+    },
+    "identical_at_q=1,2,q0": true
+  },
+  "S5": {
+    "a_kin_MeV": "8.02317448440",
+    "n_isobar_rows": 2540,
+    "n_qbeta": 1009,
+    "scan": {
+      "0": {
+        "missing_curvature_MeV": "9.93520",
+        "qbeta_median_rel": "1.89565"
+      },
+      "0.5": {
+        "missing_curvature_MeV": "5.92361",
+        "qbeta_median_rel": "1.24602"
+      },
+      "1": {
+        "missing_curvature_MeV": "1.91202",
+        "qbeta_median_rel": "0.855179"
+      },
+      "1.5": {
+        "missing_curvature_MeV": "-2.09956",
+        "qbeta_median_rel": "0.555034"
+      },
+      "2": {
+        "missing_curvature_MeV": "-6.11115",
+        "qbeta_median_rel": "0.688452"
+      }
+    },
+    "total_binding_affected": "no: a_kin(N-Z)^2/A is not in production; probe-only term"
+  },
+  "S6": {
+    "computations/mass_table_comprehensive.py": [],
+    "computations/scorecard_epistemic_status.py": [
+      "\"production binding minus the two-species Pauli-ladder energy at spacing 8 eps_F/(3A); \"",
+      "\"ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its defa",
+      "\"damping proved over CommRing R, evaluated with Weyl kinetic symmetry 13.1426 MeV and discrete FCC \"",
+      "\"A16\": (\"Symmetry term a_kin/(1+κA^(-1/3))·[D² + D(D+4)]/A, D = |N − Z| (production Q_β/Q_α and #13355 arms)\",",
+      "\"`computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`; `QOU/Nuclear/PauliKineticSymmetryShape.lean` (#",
+      "\"D² half derived: kinetic a_kin = ε_F/3 = 11.6732 MeV at r₀^FCC (#13387); Pauli filling gives pure D². \""
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "S2/S3 evaluate at the proton-pinned q0; S5 reads the proton-pinned production mass table",
+  "engine": "python",
+  "computedAt": "2026-12-23T01:10:22.528758+00:00",
+  "scriptFile": "quantum_pressure_stability_probe.py",
+  "scriptHash": "6f64c059e45d",
+  "commitSha": "fa97320e72bf724d37b98f7a370a59118c581746"
+}

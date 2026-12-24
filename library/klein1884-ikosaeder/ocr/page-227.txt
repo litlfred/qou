@@ -1,0 +1,47 @@
+218 II, 4. Das Problem der A.
+
+die 15 Verbindungsgeraden der 6 Fundamentalpunkte. Dem entspricht
+die folgende algebraische Decomposition: "
+
+(3) D= Il (A, — &’A,)- II (A+Y5)A,+ A, + etrA,)
+
+U (a — Y)A+EA+ eA,),
+w=0,1, 2,3, 4),
+
+die man leicht verifieirt. Wir könnten über die 15 hier auftretenden
+geraden Linien eine Menge interessanter Sätze aufstellen: sie sind die
+15 Geraden, welche zu den Punktpaaren von 7 gehören, sie laufen zu
+drei durch die 10 Punkte, die wir den Punktepaaren von H coordi-
+nirten*®), ete. Ich gehe hier auf diese Sätze nicht näher ein, weil
+wir sie des Weiteren nicht gebrauchen; übrigens sind dieselben leicht
+erkennbare Debertragungen der Gruppirungsverhältnisse, welche beim
+Ikosaeder Statt haben.
+
+Was die Curven B’=0, 0’ = 0 angeht, so haben dieselben zu
+unseren sechs Fundamentalpunkten keinerlei ausgezeichnete Relation.
+Eben diesen Umstand wollen wir jetzt benutzen, um B’ und C’ durch
+zwei andere Ausdrücke zu ersetzen. Wir werden statt B’ eine lineare
+Combination B von B’ und A? einführen, derart, dass die Curve
+B= 0 den Fundamentalpunkt AA=0, A,=0 und daher (als inva-
+riante Curve) sämmtliche Fundamentalpunkte enthält. Desgleichen
+werden wir C’ durch eine lineare Combination CO von ‚(0’, A?B, 4°
+ersetzen, welche, gleich Null gesetzt, eine Curve repräsentirt, die in
+A=0,A,=(), also in sämmtlichen Fundamentalpunkten, einen mög-
+lichst hohen singulären Punkt hat. Auf diese Weise finden wir (unter
+Abtrennung geeigneter Zahlenfactoren):
+
+BE FM ga DAARATHABAS—A(AHA,),
+
+— 0’ -—- 512. 4° + 1760 4?B
+(14) en
+= B20A FA 2A? — 160A, HABA + 2OA RA FA, + GA,JA,
+— AA (A SH Ay) (B2AT— OA A,A, + BAYPA,S) + Aut HA,
+Offenbar hat B=0 in A=0, A,=0 und somit in sämmtlichen
+
+*) Olebsch hat sich gelegentlich, bei verwandten und doch wieder ganz
+anders formulirten Betrachtungen, mit eben der Figur des Textes beschäftigt und
+die letztgenannte Eigenschaft so ausgesprochen: dass die sechs Fundamentalpunkte
+ein 10-fach Brianchon’sches Sechseck bilden. (Math. Annalen, t. IV: Ueber die
+Anwendung der quadratischen Substitution auf die Gleichungen 5. Grades und die
+
+: geometrische Theorie des ebenen Fünfseits, 1871.)

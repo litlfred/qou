@@ -29,12 +29,12 @@ noncomputable abbrev qBracket (q : ℝ) (e : ℤ) : ℝ :=
 
 /-- `[+1]_q = 1`. -/
 theorem qBracket_one (q : ℝ) (hq : q - q⁻¹ ≠ 0) : qBracket q 1 = 1 := by
-  simp only [qBracket, QOU.QInteger.qIntBalZ]
+  simp only [qBracket, QOU.QInteger.qIntBalZ_def]
   rw [zpow_one, zpow_neg, zpow_one, div_self hq]
 
 /-- `[−1]_q = −1`. -/
 theorem qBracket_neg_one (q : ℝ) (hq : q - q⁻¹ ≠ 0) : qBracket q (-1) = -1 := by
-  simp only [qBracket, QOU.QInteger.qIntBalZ]
+  simp only [qBracket, QOU.QInteger.qIntBalZ_def]
   rw [zpow_neg, zpow_one, neg_neg, zpow_one]
   rw [div_eq_iff hq]
   ring

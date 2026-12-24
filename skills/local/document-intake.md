@@ -2,15 +2,27 @@
 name: document-intake
 roles: [collaborator, owner]
 description: >
-  Process uploaded documents (PDFs, scans, LaTeX, WHO L1/L2 guidelines, etc.)
-  from library/ into structured content objects. Handles OCR extraction,
-  environment detection, structural analysis, and content-object generation.
-  Supports multi-stage pipelines: raw upload → extracted text → structured
-  blocks → .ts/.md content objects.
+  qou overlay of the folio-assistant-core `document-intake` skill: turn an
+  uploaded or fetched document in library/ into structured content. Use when a
+  paper, scan or guideline is added or a cited result needs its source. Holds
+  only qou's folder, fetch routes, licence rule, ledger rows, Lean pages,
+  usefulness report and re-scan rule.
 allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
-# Document Intake
+# Document intake (qou overlay)
+
+**Follow the core skill first:**
+[`folio-assistant-core/skills/library/ingestion/document-intake.md`](../../folio-assistant-core/skills/library/ingestion/document-intake.md)
+(`skill_fetch("document-intake")`).
+It has the overview, the stages from upload to generated content (mapping and
+generation unchanged) and the checklist. This file holds only what is qou's;
+where the two differ on a qou rule, this file wins. Read `content/` in the
+core skill as `folio/`.
+
+qou's intake folder is `library/<document-id>/`, with its state in `intake.json`.
 
 > **Bib human-review integration (2026-06-09).** Track per-upload ingestion
 > status in `library/intake.json` (identified passage, formalised?, matched?) and
@@ -32,22 +44,6 @@ allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
 > or year in the ledger — bibliographic metadata belongs in
 > `folio/schema/references.ts` alone.
 
-## Overview
-
-This skill manages the `library/` directory as an intake pipeline for
-converting raw documents into structured content objects. It handles:
-
-1. **Scanned PDFs / images** — OCR extraction → text → blocks
-2. **LaTeX source** — environment extraction → blocks
-3. **WHO L1 → L2 guidelines** — normative structure → blocks
-4. **arXiv papers** — fetched source → blocks (delegates to paper-importer)
-5. **Arbitrary documents** — best-effort structural analysis
-
-The key distinction from `paper-importer`: this skill owns the full
-lifecycle of `library/`, including tracking processing state, partial
-extractions, and multi-pass refinement. Paper-importer focuses on the
-final content-object generation step.
-
 ## When to Use This Skill
 
 - User says "upload", "scan", "process document", "intake"
@@ -55,20 +51,6 @@ final content-object generation step.
 - User mentions WHO, L1, L2, guideline, normative
 - User wants to convert a raw document into content objects
 - Files appear in `library/` that haven't been processed yet
-
-## library/ Directory Convention
-
-```
-library/
-  <document-id>/
-    intake.json                  ← processing state + metadata
-    original.pdf                 ← raw upload (PDF, scan, etc.)
-    original.tex                 ← or LaTeX source
-    extracted-text.md            ← OCR or parser output (intermediate)
-    extracted-blocks.json        ← structured extraction (intermediate)
-    mapping.json                 ← label/section mapping decisions
-    README.md                    ← human notes about the document
-```
 
 ### intake.json schema
 
@@ -99,8 +81,6 @@ library/
   "targetPaper": "content/<paper-id>/"
 }
 ```
-
-## Pipeline Stages
 
 ### Stage 1: Upload (→ `uploaded`)
 
@@ -148,17 +128,20 @@ Convert raw format to `extracted-text.md`:
 > (`gen-skill-docs.ts --check`) covers the published docs site only — nothing
 > checks this file against its source, so assume it can go stale again and
 > diff it against
-> [`skills/folio-paper-adapter/document-intake.md`](https://github.com/litlfred/folio-assistant/blob/main/skills/folio-paper-adapter/document-intake.md)
+> [`skills/folio-paper-adapter/document-intake.md`](https://github.com/litlfred/folio-assistant-core/blob/main/skills/library/ingestion/document-intake.md)
 > before trusting it.
 
 **The scripts live in the `folio-assistant` clone, not in qou.** Invoke them
-across the boundary, as `scripts/migrate-uploads-to-library.py` already does:
+across the boundary, as `scripts/migrate-uploads-to-library.py` already does.
+The PDF rungs moved to `cat-harness-tools/scripts/` (mounted at the qou
+root); `folio-assistant/scripts/pdf-structure.py`
+no longer exists (checked 2026-12-04):
 
 | Format | Extraction method |
 |--------|-------------------|
 | PDF (text) | `folio-assistant/scripts/pdf-extract.py` — a 5-rung ladder, not one tool |
 | PDF (scan) | `pdf-extract.py` exits **2**, then `folio-assistant/scripts/pdf-ocr.py` (Tesseract) or Claude vision |
-| PDF (sections) | `folio-assistant/scripts/pdf-structure.py` → `structure.json` + `sections/*.md` |
+| PDF (sections) | `cat-harness-tools/scripts/pdf-structure.py` → `structure.json` + `sections/*.md` |
 | PDF (tables/figures) | `folio-assistant/scripts/pdf-tables.py` → `tables.json`, multipage stitching included |
 | LaTeX | Direct parse (strip preamble) |
 | HTML | Readability + turndown |
@@ -168,7 +151,7 @@ across the boundary, as `scripts/migrate-uploads-to-library.py` already does:
 ```bash
 python3 folio-assistant/scripts/pdf-extract.py FILE.pdf -o extracted-text.md
 python3 folio-assistant/scripts/pdf-ocr.py FILE.pdf --outdir library/<doc-id>/   # scans only
-python3 folio-assistant/scripts/pdf-structure.py FILE.pdf --outdir library --ocr
+python3 cat-harness-tools/scripts/pdf-structure.py FILE.pdf --outdir library --ocr
 python3 folio-assistant/scripts/extract-candidates.py library/<doc-id>/
 ```
 
@@ -205,7 +188,7 @@ Four things that matter here and are not guessable from the table:
 Analyze extracted text for formal environments, scientific claims, and document structure:
 
 #### For academic papers (Math + Deductive Logic vs Science + Empirical Evidence):
-Stage-B extraction (`folio-assistant/cat-harness-tools/scripts/extract-candidates.py`, loading `folio-assistant-sci/scripts/extractors/math-environments.py` scoped to `qou`'s `needs` closure) populates `library/<doc-id>/candidates.json` (`ingest-candidates/v1`) and typed `blocks/*.jsonld` nodes. It explicitly differentiates:
+Stage-B extraction (`cat-harness-tools/scripts/extract-candidates.py`, loading `folio-assistant-sci/scripts/extractors/math-environments.py` scoped to `qou`'s `needs` closure) populates `library/<doc-id>/candidates.json` (`ingest-candidates/v1`) and typed `blocks/*.jsonld` nodes. It explicitly differentiates:
 
 1. **Math Claim + Deductive Logic (`claim_domain: "math"`)**:
    - Multi-line formal declarations (`Theorem`, `Proposition`, `Lemma`, `Corollary`, `Definition`, `Conjecture`, `Claim`, `Axiom`, `Postulate`, `Property`, `Fact`, `Criterion`, `Hypothesis`, `Remark`, `Example`), supporting both `Theorem 2.1.` and Bourbaki `2.1. Theorem.` headers and filtering out prose cross-references (`"Theorem 2.1 has..."`).
@@ -247,39 +230,6 @@ the content-object type system.
 
 **Output**: `extracted-blocks.json` — array of detected blocks with
 provisional kinds, titles, and content.
-
-### Stage 4: Mapping (→ `mapped`)
-
-Interactive step — present extracted blocks to user for review:
-
-1. Show block count by kind
-2. Let user rename, reclassify, skip, or merge blocks
-3. Let user define chapter/section structure
-4. Let user set the target paper ID
-5. Generate `mapping.json` with confirmed decisions
-
-### Stage 5: Content Generation (→ `generated`)
-
-Generate content objects under `content/<paper-id>/`:
-
-1. **`.ts` manifests** via `folio/schema/builders.ts`
-2. **`.md` content** in project markdown conventions
-3. **Chapter `.ts` manifests** with section structure
-4. **Paper `.ts` manifest** (new or updated)
-
-Tag all generated blocks with:
-```typescript
-tags: ["imported", "source:<document-id>"]
-```
-
-Add `meta.source` referencing the upload:
-```typescript
-meta: {
-  source: "library/<document-id>",
-  originalSection: "3.2",
-  importedAt: "2026-03-25T..."
-}
-```
 
 ## WHO-Specific Processing
 
@@ -332,6 +282,80 @@ export default definition({
 });
 ```
 
+## Licence check: full text or fair use (owner 2026-12-04)
+
+**Decide what the KG may hold before running any rung that writes text.** Owner,
+2026-12-04: "want propoer attribution... this is not fothleitner where we can
+have full paper in KG. only fair use for lean w/ links back to source". So a
+copyrighted paper (most arXiv papers: the arXiv licence lets arXiv distribute,
+not us) is **recorded by reference**, not copied. Only a source whose licence
+allows redistribution (CC BY, CC0, public domain, or the owner's written
+permission, as for the Fothleitner corpus) gets `sections/` and `blocks/`.
+
+| licence | what the entry holds |
+|---|---|
+| CC BY / CC0 / public domain / written permission | the full paged ingest: `structure.json`, `sections/`, `blocks/`, `candidates.json` |
+| anything else, **or unknown** | the `referenced` kind: `referenced.json` (identity, sha256, outline, why withheld), `candidates.json` as a result index, `licence.json`, `manifest.jsonld`. No `sections/`, no `blocks/`, no `structure.json`, no images |
+
+Unknown means fair use: when the licence cannot be read (export.arxiv.org
+refuses this sandbox with a 403), record `licence.json` status `unknown` and take
+the referenced path.
+
+The referenced recipe:
+
+```bash
+# identity: read off the PDF's first page, never guessed
+#   {title, version, document_number, date, publisher, url (the arXiv abs page), withheld}
+python3 cat-harness-tools/scripts/referenced-source.py -o <tmp> FILE.pdf --identity ID.json
+mv <tmp>/<slug>/referenced.json library/<doc-id>/     # keep the doc id the reference already names
+bun run cat-harness-tools/pipeline/gen-library-jsonld.ts --doc <doc-id>
+bun run cat-harness-tools/scripts/check-l1-complete.ts library/<doc-id>   # referenced-record must be met
+```
+
+`candidates.json` stays as the **result index**: kind, the source's number,
+section title, pages, `evidence_location`, `external_refs`. A `statement` is
+kept **only for a result the folio formalises or cites**, as a short statement
+in our own words (or an excerpt of at most a sentence or two), with a
+`fair_use` note; every other statement is `null`. Never a proof, an example or
+a remark. `section_file` is `null` (there are no sections). A result the
+extractor missed is added by hand with `added_by_hand` and, when stating it in
+Lean shows the printed statement has a typo, an `extraction_note`. The
+`library/INDEX.md` row is our own one-line description plus the source URL,
+never the abstract.
+
+Requires `pymupdf` (`pip install pymupdf`) for the outline.
+
+## Ledger rows and regenerators without churn (2026-12-04)
+
+* **A relevance row joins its reference only through an upload source**:
+  `source: {kind: "upload", file: "library/<doc-id>/<pdf name>"}`, written with
+  `writeSourceLedger` from `cat-harness-tools/schemas/library/bib-attestations.ts`.
+  An `external` source does not join, and `sync-references-library.py` then
+  reports the reference as unexamined.
+* **The repo-wide regenerators are stale on main.** `sync-references-library.py
+  --apply` and `summarize-library.py --apply` rewrite 400+ unrelated files.
+  Run them, then `git checkout --` every file that is not yours, and keep only
+  your references and your `INDEX.md` rows. The ledger writer also renumbers
+  `position` in neighbouring files: restore those too.
+
+## Each paper's Lean, documented on its own page (owner 2026-12-04)
+
+Once a paper's cited results have Lean, the paper gets a **"this paper's Lean"
+overview page**, the way the mathlib4 site documents Mathlib: built from the
+entry's `referenced.json` (identity, outline, source link), its
+`candidates.json` result index, and the realisation file that
+`python3 folio-assistant-sci/scripts/cited-result-audit.py --root . --realisations <dir>`
+writes. Per result it shows the L1 short excerpt with section and pages, the L2
+doc comment, the L3 declaration with its rung (`stated`, `proved`), and the
+folio blocks that cite it. Attribution at the top (authors, title, venue, the
+arXiv link) and no text beyond fair-use excerpts.
+
+A theorem that proves only **part** of a cited result (one case of a
+multi-part proposition, the arithmetic half of an existence theorem) does not
+carry `Cited result:`: the audit would read it as the whole result proved. Put
+the link on the named hypothesis that states the rest, and say in the doc
+comment which part the theorem proves.
+
 ## Ingest requested for a cited result (owner 2026-11-28)
 
 An ingest request often exists because a QOU block or Lean file **cites a
@@ -357,15 +381,50 @@ or not), an issue, a chat request. The platform rule is
    A result the source proves elsewhere names the external work, which gets
    its own ingest request.
 
-## Integration with Other Skills
+## Usefulness report (owner 2026-12-04)
 
-| Skill | Integration point |
-|-------|-------------------|
-| `paper-importer` | Delegates Phase 5 generation for academic papers |
-| `content-validation` | Validates generated content objects |
-| `editor` | Reviews generated narrative content |
-| `scientific-accuracy` | Checks extracted statements |
-| `ontologist` | Maps terminology to glossary |
+Owner, 2026-12-04: "ingestion agent should report back when part of research project - was
+anything useful". Every ingest done for a research project ends with a **usefulness report**,
+sent to the project (the coordinator, which posts it in the project chat) and written into the
+PR's audit doc (`docs/audits/<date>-<topic>-intake.md`). Per paper, one short entry:
+
+1. **Verdict**: useful now, useful later, or not useful. Say "not useful" plainly; a list that
+   finds every paper useful is not a report.
+2. **What it proved or unblocked**: the Lean declarations and PRs it produced, the named `Prop`
+   or hypothesis it discharged, or the derivation step it supplies. "Recorded only" if nothing.
+3. **Which open gaps and threads it helps**: name the gap (bean, register row, named `Prop`) and
+   the thread, and send that thread a message with what it can use.
+4. **Impact**: one line. Does it close a gap, narrow one, or only give literature support?
+   Name any result that would need a measured value or an analytic input that cannot enter a
+   formal proof, and leave it out of the proofs.
+
+Lead with the papers that changed something. Group the papers that changed nothing in one line
+at the end. Check the open threads (`list_threads`) and the open gaps (register, beans) before
+writing, not only the thread that asked for the ingest.
+
+## Re-scan the library for every new question (owner 2026-12-04)
+
+Owner, 2026-12-04: "some of it ingested long ago w/o 'is it useful' and for only very
+specific context. Update the research skills ... so that the Library can be re-looked at
+whenever there is a new question to see if there's anything relevant."
+
+A document is ingested for one question; it must stay findable for the next. So:
+
+1. **On every new question** (a research thread, a gap, a derivation route), run
+   `bun run folio-assistant-core/scripts/library-question-scan.ts "<question terms>"` before any new ingest. It scores
+   every held document, full or referenced, on what the library already holds about it, with
+   no network. Batch form: `--questions FILE`, one `label: terms` per line.
+2. **Open the top hits and give each a verdict** (on point / background / not relevant) in
+   the audit doc's literature section. The score is topical proximity, not relevance.
+3. **Write for the next question at ingest time.** The scan can only find what the record
+   says, so give each new entry a brief, a manifest narrative or candidate statements written
+   in the general terms of its results, not only in the words of the question that brought
+   it in. A referenced (fair-use) entry carries its result index for the same reason.
+4. **Report what the re-scan found** in the usefulness report below, as "re-found": an old
+   document that helps the new question counts the same as a new one.
+
+The process is `processes/content/evidence-gathering-and-provenance.bpmn`
+(`Task_RescanLibrary` first, `Task_UsefulnessReport` last).
 
 ## Resuming Partial Processing
 
@@ -383,7 +442,8 @@ This allows multi-session processing of large documents.
 
 Before marking intake complete:
 
-- [ ] Raw files committed to `library/<document-id>/`
+- [ ] Licence checked: full ingest only for CC BY / CC0 / public domain / written permission; otherwise the `referenced` kind
+- [ ] Raw files committed to `library/<document-id>/` (redistributable sources only; PDFs of others stay in qou-private)
 - [ ] `intake.json` has complete metadata
 - [ ] `extracted-text.md` reviewed for OCR errors
 - [ ] `extracted-blocks.json` reviewed and confirmed by user
@@ -393,3 +453,4 @@ Before marking intake complete:
 - [ ] Cross-references mapped to `uses[]`
 - [ ] `intake.json` stage set to `generated`
 - [ ] Content validation passes (`content_validate`)
+- [ ] Research-project ingest: usefulness report sent to the project and written in the audit doc (§Usefulness report)

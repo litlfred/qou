@@ -62,7 +62,6 @@ LEAN: `QOU/QBeta/TracelessDifferenceEllipticity.lean`, sorry-free.
 """
 
 import itertools
-import json
 import os
 import random
 import subprocess
@@ -82,10 +81,10 @@ from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
 from hecke_core import build_nucleon_nf_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
-mp.mp.dps = 30
-Q0 = q_at(mp.mp.dps)
-WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
-H = Q0 - 1 / Q0
+with mp.workdps(max(30, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
+    WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
+    H = Q0 - 1 / Q0
 
 
 def basis(qv):
@@ -99,7 +98,8 @@ def basis(qv):
     return out
 
 
-BAS = basis(Q0)
+with mp.workdps(max(30, mp.mp.dps)):
+    BAS = basis(Q0)
 
 
 def blk(v, bas=None):
@@ -138,6 +138,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" is Delta_L's ellipticity structural, or a word-choice artefact?")
@@ -314,14 +319,18 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out_p = HERE / "qbeta-nucleon-difference-ellipticity-structural.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if ok else 1
 

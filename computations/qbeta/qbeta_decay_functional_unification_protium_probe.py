@@ -136,7 +136,17 @@ T_ATOMIC = QB                    # n -> 1H + nubar :  Q_beta = m_n - m(1H)
 T_NUCLEAR = MN_V - MP_V          # bare nucleon difference, electron NOT in the daughter
 
 # The decay channel's data/theory ratio, from the 2026-08-29 witness.
-F_REQUIRED_TRM = mp.mpf("1.75923699054610623")
+_ADMISSIBLE_BASE_W = json.loads(
+    (HERE / "qbeta-d-frame-admissible-base-correction-search.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+_REQ_MARKOV_W = json.loads(
+    (HERE / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+F_REQUIRED_TRM = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_trM"]))
 
 # TR_M on the NF basis is [1, z, z, z^2, z^2, h*z^2 + z] (pyhecke.gram; the Rust
 # mirror's `trace_weights` ends `h*z^2 + z`), so the trace is a QUADRATIC in z.
@@ -233,7 +243,7 @@ def main() -> int:
                         zs_b_atomic.append(r)
                     print(f"    Delta_b vs {tname:8s} z = {mp.nstr(r, 10):>14s}   "
                           f"|z - z_D| = {mp.nstr(mp.fabs(r - Z_D), 6)}")
-    z_tr_corpus = mp.mpf("0.998500302563013")
+    z_tr_corpus = mp.mpf(str(_REQ_MARKOV_W["data"]["required"]["tr_M base"]["z_required"]))
     closest_b = min(mp.fabs(z - Z_D) for z in zs_b)
     closest_b_phys = min(mp.fabs(z - Z_D) for z in zs_b_atomic)
     d_corpus = mp.fabs(z_tr_corpus - Z_D)
@@ -250,8 +260,8 @@ def main() -> int:
     target = QB / QA
     d_aff = 2 * Q0 / (2 * Q0 - Q0 ** 2 + 1)
     d_cos = mp.sin(U / 2) * H / 2
-    z_aff = mp.findroot(lambda z: affine(z) - target, mp.mpf("0.99"))
-    z_cos = mp.findroot(lambda z: cosfac(z) - target, mp.mpf("0.5"))
+    z_aff = mp.findroot(lambda z: affine(z) - target, mp.mpf("0.99"))  # measured-inverse: target = Q_beta(CODATA)/Q_A
+    z_cos = mp.findroot(lambda z: cosfac(z) - target, mp.mpf("0.5"))  # measured-inverse: target = Q_beta(CODATA)/Q_A
     print(f"\n[4] ONE FUNCTIONAL, TWO COORDINATES — both invert to the same number")
     print(f"    measured Q_beta/Q_A = {mp.nstr(target, 14)}")
     print(f"    affine slope at z=1 = {mp.nstr(d_aff, 10)}     -> z = {mp.nstr(z_aff, 12)}")
@@ -392,14 +402,18 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out = HERE / "qbeta-decay-functional-unification-protium.witness.json"
-    with open(out, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if all_passed else 1
 

@@ -8,6 +8,15 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: ["def:gauge-action-groupoid", "def:coulomb-charge"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/sm_weinberg_gim_neutral_current_probe.py",
+    witness:
+      "computations/standard_model/sm_weinberg_gim_neutral_current_probe.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   tags: [
     "appendix",
     "standard-model",
@@ -16,6 +25,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: TRIVIALLY-SATISFIABLE. I₃ is unconstrained, so I₃ := Q − Y/2 works for any orbit-invariant Y. Any groupoid with two non-isomorphic states of equal writhe satisfies the class. Lean: `QOU.StandardModel.hyperchargeInvariant_of_two_orbits` — the class is inhabited for any (Q, w) with two orbits sharing a w-value, because I₃ is unconstrained.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-07-31",

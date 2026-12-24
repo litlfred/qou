@@ -14,16 +14,16 @@ namespace QOU.QuantumObservableUniverse
 
 /-- Abstract context for the `exists_axiom_4_volume` claim — manuscript-themed
     typed fields below; `holds` carries the residual `Prop` claim. -/
-class ExistsAxiom4VolumeContext where
+class ExistsAxiom4VolumeContext (R : Type*) where
   /-- The categorical object / monoidal structure. -/
   CategoricalObj : Type
   /-- The Tannaka group `G = Aut⊗(τ)` (abstract group type). -/
   G : Type
   /-- The quantum determinant `ε : Λ^n V → 𝟙`, encoded as a scalar
-      value `ε : G → ℝ` post-functor evaluation. -/
-  ε : G → ℝ
+      value `ε : G → R` post-functor evaluation, in any value type `R`. -/
+  ε : G → R
   /-- The constant determinant value. -/
-  const_val : ℝ
+  const_val : R
   /-- The determinant function evaluates to this constant. -/
   det_eq_const : ∀ g : G, ε g = const_val
 
@@ -43,7 +43,7 @@ $$
 
     The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from substrate primitives remains pending. -/
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4.ts
-theorem exists_axiom_4_volume [ctx : ExistsAxiom4VolumeContext] :
+theorem exists_axiom_4_volume {R : Type*} [ctx : ExistsAxiom4VolumeContext R] :
     ∀ g h : ctx.G, ctx.ε g = ctx.ε h := by
   intro g h
   rw [ctx.det_eq_const g, ctx.det_eq_const h]

@@ -191,7 +191,7 @@ pub fn chi_factor(lambda: &[usize], factor: &WenzlFactor) -> LaurentPolyQ {
 /// χ^λ for a *tensor-product* braid via LR decomposition — this
 /// function computes χ^λ(β) directly for an arbitrary single
 /// braid β ∈ H_n via the Hoefsmit seminormal evaluation
-/// (`seminormal::chi_lambda_braid`), at numerical q.  The
+/// ([`seminormal::chi_lambda_braid`]), at numerical q.  The
 /// `seminormal::chi_lambda_braid` path has no negative-generator
 /// bailout (it works in f64 throughout), so it scales to atomic
 /// braids at H_12 (⁴He) and beyond where the symbolic-q path
@@ -337,7 +337,32 @@ pub fn chi_lambda_canonical_all_partitions_mpfr_shift(
     dps: u32,
     avg_shifts: Option<&[String]>,
 ) -> Vec<(Vec<usize>, String)> {
-    let parts = partitions_of(n_strands);
+    chi_lambda_canonical_partitions_max_rows_mpfr_shift(
+        n_strands, word_with_averaged, q_str, dps, avg_shifts, None,
+    )
+}
+
+/// As [`chi_lambda_canonical_all_partitions_mpfr_shift`], restricted to
+/// shapes with at most `max_rows` rows when `max_rows` is `Some`.
+///
+/// Use `Some(2)` for the convention-D Markov trace `z = q³/(q²+1)`: its
+/// Ocneanu weight vanishes on every shape with three or more rows
+/// (`QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows`,
+/// sorry-free; Jones 1987, the Temperley–Lieb quotient), so χ^λ on those
+/// shapes is never used. The values returned for the kept shapes are the
+/// same as the unfiltered call; only the dropped shapes are not computed.
+pub fn chi_lambda_canonical_partitions_max_rows_mpfr_shift(
+    n_strands: usize,
+    word_with_averaged: &[CrossingPair],
+    q_str: &str,
+    dps: u32,
+    avg_shifts: Option<&[String]>,
+    max_rows: Option<usize>,
+) -> Vec<(Vec<usize>, String)> {
+    let parts: Vec<Vec<usize>> = partitions_of(n_strands)
+        .into_iter()
+        .filter(|l| max_rows.map_or(true, |m| l.len() <= m))
+        .collect();
     parts
         .par_iter()
         .map(|lambda| {

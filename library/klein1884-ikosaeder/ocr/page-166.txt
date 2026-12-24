@@ -1,0 +1,46 @@
+I, 1. Historische Einleitung. 157
+
+Gleichungen sechsten Grades für Herrn Kronecker nur vermöge ihrer
+algebraischen Eigenthümlichkeiten, nicht aber vermöge ihres Zusammen-
+hangs mit den elliptischen Functionen in Betracht.
+
+Sodann: Hr. Kronecker bemerkt, dass man bei den Irrationalitäten,
+welche zum Zwecke der Reduction algebraischer Gleichungen einge-
+führt werden, eine wesentliche Unterscheidung machen muss. Die
+Irrationalitäten der ersten Art, — man könnte sie die natürlichen
+nennen —, sind diejenigen, welche von den zu bestimmenden Wurzeln
+x rational abhängen, also dieselben, die wir im vierten Kapitel des
+vorigen Abschnitts als Wurzeln „rationaler“ Resolventen bezeichnet
+haben. Daneben stellen sich andere, die man accessorisch nennen
+könnte, weil sie irrationale Funetionen der & sind. Solche aceesso-
+rische Irrationalitäten brauchen nicht etwa complieirter zu sein, als
+die natürlichen, es kann sich bei ihnen z. B. um die Quadratwurzel
+aus einem Coöfficienten der vorgelegten Gleichung handeln. So ist
+es bei den Ausdrücken (29), die wir eben betrachteten: dieselben
+bezeichnen an sich natürliche Irrationalitäten, welche aber accesso-
+risch werden, wenn man das v in der erwähnten Weise mit Hülfe
+einer quadratischen Gleichung bestimmt.
+
+Dieser Unterscheidung entsprechend fragt sich Hr. Kronecker des
+Weiteren, bis zu welchem Punkte man bei der Auflösung der Glei-
+chungen fünften Grades mit der Specification der allgemeinen Jacobi-
+schen Gleichung gehen kann, sofern man sich das Gesetz auferlegt,
+nur natürliche Irrationalitäten benutzen zu wollen. Die Jacobi’sche
+Gleichung sechsten Grades enthält zuvörderst drei Parameter: eben
+die drei von uns mit A, B, C bezeichneten Grössen. Hr. Kronecker
+bemerkt, dass man durch geeignete Abänderung seiner Methode, ohne
+aus dem Kreise der natürlichen Irrationalitäten herauszutreten, diese
+Parameter durch nur zwei a, b ersetzen könne. Dagegen sei es, be-
+hauptet er, unmöglich, ohne Zuhülfenahme accessorischer Irrationalitäten
+aus der allgemeinen Gleichung fünften Grades eine Jacobi’sche Gleichung
+mit nur einem Parameter oder überhaupt eine Resolvente mit nur einem
+Parameter herzustellen.
+
+Was die erste dieser beiden Angaben betrifft, so können wir uns
+über dieselbe gleich hier Rechenschaft geben. Wir werden nämlich
+im vierten Kapitel des Folgenden zeigen, dass neben den Aus-
+drücken zweiten, sechsten und zehnten Grades in A,, A,, A,, die wir
+A, B, C nannten, auch noch ein Ausdruck fünfzehnten Grades, D,
+rational bekannt ist, dessen Quadrat eine ganze Function der A, B, C
+ist. Dieses D ist uns als vierte Wurzel aus der durch 5° dividirten
+Discriminante der Jacobi’schen Gleichung bereits in dem constanten

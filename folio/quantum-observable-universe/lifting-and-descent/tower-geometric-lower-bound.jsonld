@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tower-geometric-lower-bound",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tower-geometric-lower-bound",
+  "kind": "proposition",
+  "title": "Brane-tower growth above the containment threshold (GAP-A-3)",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tower-geometric-lower-bound"
+  ],
+  "tags": [
+    "binding",
+    "brane-tower",
+    "level-selection",
+    "gap-a-3",
+    "plancherel"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.TowerGeometricLowerBound.tower_geometric_lower_bound",
+  "text": "tower-geometric-lower-bound.md",
+  "provenance": "authored"
+}

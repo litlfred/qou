@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-delta-lambda-dt-index-unification",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:delta-lambda-dt-index-unification",
+  "kind": "proof",
+  "title": "Proof that $\\Delta_\\lambda$ is a DT/3d-index Euler characteristic with geometric chirality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification"
+  ],
+  "cites": [
+    "references/springer1976",
+    "references/macdonald1995"
+  ],
+  "text": "delta-lambda-dt-index-unification-proof.md",
+  "provenance": "authored"
+}

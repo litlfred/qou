@@ -27,7 +27,7 @@
     "vertex",
     "golden-ratio"
   ],
-  "leanRef": "qou:QOU.TransferMatrixLie.vertex_trace_classification",
+  "leanRef": "qou:QOU.MassTheory.Backing.PhotonVertexSl2.photon_vertex_sl2",
   "text": "photon-vertex-sl2.md",
   "provenance": "authored"
 }

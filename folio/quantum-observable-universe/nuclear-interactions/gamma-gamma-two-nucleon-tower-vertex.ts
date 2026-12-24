@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Iterated $\\gamma\\gamma$ tower descent, linking-neutral chiral-vertex reduction, and the $H_{12} \\to H_6 \\to H_3$ two-nucleon Ocneanu factorisation",
   lean: {
-    ref: "qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.two_nucleon_H12_to_H6_descent",
+    ref: "qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.gamma_gamma_two_nucleon_tower_vertex_complete",
     validation: "validated",
   },
   uses: [

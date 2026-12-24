@@ -58,7 +58,8 @@ producer would be a separate and much larger undertaking.
 -- Ref: [leitner2026] bean qou-tjys; computations/probes/atom_word_merge_count_probe.py
 -/
 
-namespace QOU.MassTheory
+namespace AtomWordShadow
+open _root_.OrbitCount
 
 open Equiv Equiv.Perm Finset
 
@@ -310,4 +311,4 @@ theorem orbitCount_freeShadow_sub_atomShadow {A : ℕ}
   rw [orbitCount_freeShadow x hcard hx, orbitCount_atomShadow x hcard hx]
   omega
 
-end QOU.MassTheory
+end AtomWordShadow

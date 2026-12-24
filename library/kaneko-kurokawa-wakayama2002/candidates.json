@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "kaneko-kurokawa-wakayama2002",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0206171v2.pdf",
+  "sha256": "4bcafc858a6f58aa104c7c7df1fd1ee8b4aa2711c8650a7d2e70447a848635f5"
+ },
+ "provenance": {
+  "title": "A variation of Euler's approach to values of the Riemann zeta function",
+  "authors": "Masanobu Kaneko; Nobushige Kurokawa; Masato Wakayama",
+  "year": 2002
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

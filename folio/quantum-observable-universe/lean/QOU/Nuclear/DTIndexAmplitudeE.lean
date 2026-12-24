@@ -61,12 +61,8 @@ datum, `BerezinianSelfAdjointCrossTerm` / `OddDecayWeightParity`), which is a *s
 the observable's parity* — not the conclusion; the theorem DERIVES `E`'s bar-oddness and then the
 exclusion from it.
 
-**Base ring (§7c).**  Generic `{R : Type*} [Field R]` throughout (scalar inverses `D⁻¹` genuinely
-required — the §7c `[Field R]` inverse carve-out); the char≠2 collapse adds `[CharZero R]` (the
-only archimedean-adjacent hypothesis, and the weakest one that gives `(2 : R) ≠ 0`; a
-`LinearOrderedField` such as `ℝ` is `CharZero`, so downstream specialisation is free).  No `ℝ`, no
-`Real.*`; the numerics `r* ≈ 1.585`, `μ₃`, `c₃`, and the DT integers `−2` / `3` live only in the
-Python witness / audit, downstream of the substrate→archimedean wall.
+**Base ring (§7c).**  Generic `{R : Type*} [CommRing R] [NoZeroDivisors R]` throughout (with unit
+diagonal `D : Rˣ` and `[CharZero R]` where `2 ≠ 0` is used).  No `ℝ`, no `Real.*`.
 
 **Relation to the established corpus bar-parity invariant.**  The bar-parity *exclusion
 principle* is already accepted corpus infrastructure — `QOU.BraidKnot.BarParityInvariant`
@@ -128,7 +124,8 @@ theorem dtIndex_barEven {R : Type*} [Ring R] (σ : R →+* R) (d : ℤ) :
 /-- **Bar-even ∧ bar-odd ⇒ zero (sorry-free; invariant: `char R ≠ 2`).**  If `σ x = x` (bar-even)
     and `σ x = −x` (bar-odd) then `x = −x`, so `2·x = 0`; in a field of characteristic zero
     `(2 : R) ≠ 0`, hence `x = 0`.  The bar-parity sectors intersect only at `0`. -/
-theorem barEven_barOdd_eq_zero {R : Type*} [Field R] [CharZero R] (σ : R →+* R) (x : R)
+theorem barEven_barOdd_eq_zero {R : Type*} [CommRing R] [NoZeroDivisors R] [CharZero R]
+    (σ : R →+* R) (x : R)
     (he : BarEven σ x) (ho : BarOdd σ x) : x = 0 := by
   have hxx : x = -x := he.symm.trans ho
   have h2 : (2 : R) * x = 0 := by linear_combination hxx
@@ -138,7 +135,7 @@ theorem barEven_barOdd_eq_zero {R : Type*} [Field R] [CharZero R] (σ : R →+* 
 /-- **A nonzero bar-odd element is not equal to any bar-even element (sorry-free).**  The general
     limitative core: the bar-odd amplitude `E ≠ 0` cannot coincide with any bar-even quantity —
     in particular with any DT-index / graded-Euler value (`dtIndex_barEven`). -/
-theorem barOdd_ne_barEven {R : Type*} [Field R] [CharZero R] (σ : R →+* R)
+theorem barOdd_ne_barEven {R : Type*} [CommRing R] [NoZeroDivisors R] [CharZero R] (σ : R →+* R)
     (E x : R) (hEodd : BarOdd σ E) (hEne : E ≠ 0) (hxeven : BarEven σ x) : E ≠ x := by
   intro h
   subst h
@@ -146,34 +143,30 @@ theorem barOdd_ne_barEven {R : Type*} [Field R] [CharZero R] (σ : R →+* R)
 
 /-! ### The anti-self-adjoint amplitude `E` is BAR-ODD (derived, not assumed). -/
 
-/-- **A bar-even mass-face cross-term forces the off-block `C` bar-ODD (sorry-free).**  The
-    physical mass / C1 face carries a **bar-even** Berezinian cross-term `t = B·D⁻¹·C`
-    (`BerezinianSelfAdjointCrossTerm`; the parity of `r* = μ₃/c₃`).  With the branching datum
-    `B` bar-odd (`σ B = −B`, `A3OffBlockDerivation.offBlockNum_bar_odd`) and the odd diagonal `D`
-    bar-even (`σ D = D`, the bar-conjugate 1-dim blocks give `D = a + σ a`), applying `σ` to `t`
-    gives `−B·D⁻¹·σ C = B·D⁻¹·C`; cancelling the nonzero `B·D⁻¹` yields `σ C = −C`.  So the
-    off-block that produces a bar-even mass face is itself bar-odd. -/
-theorem crossTermBarEven_imp_C_barOdd {R : Type*} [Field R] (σ : R →+* R)
-    (B C D : R) (hB : B ≠ 0) (hD : D ≠ 0)
-    (hBodd : BarOdd σ B) (hDeven : BarEven σ D)
-    (hcross : BarEven σ (B * D⁻¹ * C)) : BarOdd σ C := by
+/-- **A bar-even mass-face cross-term forces the off-block `C` bar-ODD (sorry-free).** -/
+theorem crossTermBarEven_imp_C_barOdd {R : Type*} [CommRing R] [NoZeroDivisors R] (σ : R →+* R)
+    (B C : R) (D : Rˣ) (hB : B ≠ 0)
+    (hBodd : BarOdd σ B) (hDeven : BarEven σ (D : R))
+    (hcross : BarEven σ (B * (↑D⁻¹ : R) * C)) : BarOdd σ C := by
   simp only [BarEven, BarOdd] at *
-  rw [map_mul, map_mul, map_inv₀, hBodd, hDeven] at hcross
-  -- hcross : -B * D⁻¹ * σ C = B * D⁻¹ * C
-  have hBD : B * D⁻¹ ≠ 0 := mul_ne_zero hB (inv_ne_zero hD)
-  have h1 : B * D⁻¹ * σ C = B * D⁻¹ * (-C) := by linear_combination -hcross
-  exact mul_left_cancel₀ hBD h1
+  have hDinv_even : σ (↑D⁻¹ : R) = (↑D⁻¹ : R) := by
+    apply Units.eq_inv_of_mul_eq_one_left
+    rw [← hDeven, ← map_mul, D.mul_inv, map_one]
+  rw [map_mul, map_mul, hBodd, hDinv_even] at hcross
+  have hBC : B * (σ C + C) = 0 := by
+    calc B * (σ C + C)
+        = B * ((D : R) * (↑D⁻¹ : R)) * (σ C + C) := by rw [D.mul_inv, mul_one]
+      _ = (D : R) * (-B * (↑D⁻¹ : R) * σ C - B * (↑D⁻¹ : R) * C) * (-1) := by ring
+      _ = 0 := by rw [sub_eq_zero.mpr hcross, mul_zero, zero_mul]
+  exact eq_neg_of_add_eq_zero_left ((mul_eq_zero.mp hBC).resolve_left hB)
 
-/-- **The anti-self-adjoint amplitude `E = C + σ B` is bar-ODD (sorry-free).**  From `C` bar-odd
-    (`crossTermBarEven_imp_C_barOdd`), `B` bar-odd, and `σ` involutive (`σ (σ B) = B`):
-    `σ(C + σ B) = σ C + B = −C + B = −(C + σ B)`.  `E` sits in the anti-self-adjoint /
-    resurgent-Stokes-phase sector — the OPPOSITE bar-parity from any DT-index value. -/
-theorem amplitude_barOdd {R : Type*} [Field R] (σ : R →+* R)
-    (B C D : R) (hB : B ≠ 0) (hD : D ≠ 0) (hinv : ∀ x, σ (σ x) = x)
-    (hBodd : BarOdd σ B) (hDeven : BarEven σ D)
-    (hcross : BarEven σ (B * D⁻¹ * C)) :
+/-- **The anti-self-adjoint amplitude `E = C + σ B` is bar-ODD (sorry-free).** -/
+theorem amplitude_barOdd {R : Type*} [CommRing R] [NoZeroDivisors R] (σ : R →+* R)
+    (B C : R) (D : Rˣ) (hB : B ≠ 0) (hinv : ∀ x, σ (σ x) = x)
+    (hBodd : BarOdd σ B) (hDeven : BarEven σ (D : R))
+    (hcross : BarEven σ (B * (↑D⁻¹ : R) * C)) :
     BarOdd σ (C + σ B) := by
-  have hCodd : σ C = -C := crossTermBarEven_imp_C_barOdd σ B C D hB hD hBodd hDeven hcross
+  have hCodd : σ C = -C := crossTermBarEven_imp_C_barOdd σ B C D hB hBodd hDeven hcross
   have hBodd' : σ B = -B := hBodd
   show σ (C + σ B) = -(C + σ B)
   rw [map_add, hinv B, hCodd, hBodd']
@@ -181,24 +174,14 @@ theorem amplitude_barOdd {R : Type*} [Field R] (σ : R →+* R)
 
 /-! ### The scope-(b) exclusion: no DT-index value supplies the lift amplitude. -/
 
-/-- **THE SCOPE-(b) STRUCTURAL EXCLUSION (sorry-free; invariant cited: bar-parity + `char ≠ 2`).**
-    The nonzero anti-self-adjoint amplitude `E = C + σ B` that a genuine A=3 lift forces
-    (`A3AntiSelfAdjointLift.amplitude_nonzero` supplies `hlift : C + σ B ≠ 0`) is **NOT** equal to
-    any DT-invariant / 3d-index / graded-Euler value `(d : R)`, `d : ℤ`.
-
-    The DT datum is bar-even (`dtIndex_barEven`); `E` is bar-odd (`amplitude_barOdd`, derived from
-    the bar-even mass-face cross-term); a nonzero element cannot be both (`barEven_barOdd_eq_zero`).
-    So the DT-invariant / 3d-index / graded-Euler route — which produces integer Behrend counts —
-    **cannot** supply the amplitude that hits `r*`.  The amplitude belongs to the bar-ODD
-    resurgent-Stokes / DM q-cubic sector (`conj:qdifference-kernel-prolongation-symbol`), not the
-    bar-EVEN DT-index sector. -/
-theorem dtIndex_cannot_supply_amplitude {R : Type*} [Field R] [CharZero R] (σ : R →+* R)
-    (B C D : R) (hB : B ≠ 0) (hD : D ≠ 0) (hinv : ∀ x, σ (σ x) = x)
-    (hBodd : BarOdd σ B) (hDeven : BarEven σ D)
-    (hcross : BarEven σ (B * D⁻¹ * C))
+/-- **THE SCOPE-(b) STRUCTURAL EXCLUSION (sorry-free; invariant cited: bar-parity + `char ≠ 2`).** -/
+theorem dtIndex_cannot_supply_amplitude {R : Type*} [CommRing R] [NoZeroDivisors R] [CharZero R]
+    (σ : R →+* R) (B C : R) (D : Rˣ) (hB : B ≠ 0) (hinv : ∀ x, σ (σ x) = x)
+    (hBodd : BarOdd σ B) (hDeven : BarEven σ (D : R))
+    (hcross : BarEven σ (B * (↑D⁻¹ : R) * C))
     (hlift : C + σ B ≠ 0) (d : ℤ) :
     C + σ B ≠ (d : R) :=
   barOdd_ne_barEven σ (C + σ B) (d : R)
-    (amplitude_barOdd σ B C D hB hD hinv hBodd hDeven hcross) hlift (dtIndex_barEven σ d)
+    (amplitude_barOdd σ B C D hB hinv hBodd hDeven hcross) hlift (dtIndex_barEven σ d)
 
 end QOU.QBeta.DTIndexAmplitudeE

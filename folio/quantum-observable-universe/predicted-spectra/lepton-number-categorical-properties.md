@@ -3,7 +3,7 @@ The categorical :refterm[lepton number]{#lepton-number-categorical} possesses se
 Each :refterm[beta decay]{#beta-decay-skein} applies the Skein relation at one crossing. This produces a smoothing $L_0^{\pm}$. It contains exactly one lepton–antilepton pair. Lepton number counts these smoothings.
 
 Each smoothing $L_0^{\pm}$ contributes:
-- One charged lepton ($e^- = \sigma_0\sigma_1\sigma_0$ or $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$) with lepton number $\pm 1$.
+- One charged lepton ($e^- = \sigma_0\sigma_1\sigma_0$, or $e^+$, its mirror word with dual strand weights by [antiparticle](#def:antiparticle)) with lepton number $\pm 1$.
 - One :refterm[neutrino]{#neutrino-knot} or antineutrino ($K_{0_1}$ or $K_{0_1}^{\sigma}$) with lepton number $-1$.
 
 The net lepton number of each $L_0^{\pm}$ pair is zero.
@@ -46,13 +46,13 @@ The carrier is the **braid word**, not the knot type. This is forced:
 $L$ cannot factor
 through the unframed knot type, since the mirror must move the carrier and the
 unknot is amphichiral. It is also the convention of
-[Antiparticles from crossing reversal](#prop:antiparticle-crossing-reversal), which takes the mirror to be
-$\sigma_i \mapsto \sigma_i^{-1}$ on braid words and records that it
-*preserves the knot type*.
+[Crossing reversal is the word part of the antiparticle](#prop:antiparticle-crossing-reversal), which takes the mirror to be
+$\sigma_i \mapsto \sigma_i^{-1}$ on braid words, records that it
+*preserves the knot type*, and notes that it agrees with braid inversion on traces.
 
 The braid words are $\nu_e = \sigma_1$ and, under the three-strand electron assignment
 ([electron](#def:electron-knot)), $e^- = \sigma_0\sigma_1\sigma_0$, with
-antiparticles $\sigma_1^{-1}$ and $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ --- distinct braid words
+mirrors $\sigma_1^{-1}$ and $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ --- distinct braid words
 (the neutrino words close to the unknot, the electron words to the positive and
 negative Hopf links), which is exactly how the mirror acts freely. Both electron
 words have writhe $\pm 3$, as $\sigma_1^{\pm 3}$ did, so the signs below are unchanged.
@@ -91,12 +91,14 @@ route are untouched, and what the refutation locates is that $L$ must come from
 data the writhe does not carry --- the framing or the smoothing history, not the
 crossing sum.
 
+**The antiparticle moves the word.** Under [antiparticle](#def:antiparticle) the antilepton is the mirror of the lepton's word with the dual strand weights, so the mirror pairs in the paragraphs above are the words of a lepton and its antilepton, and the word separates them by its orientation. The refutation of $L = \mathrm{sign}(w)$ above does not depend on this and still stands. The weights are data the writhe does not carry, of the kind the refutation calls for.
+
 **Individual lepton assignments.**
 
 | Particle | Knot type | Lepton number $L$ | Origin |
 |----------|-----------|:---:|--------|
 | $e^-$ | $\sigma_0\sigma_1\sigma_0$ (closure: Hopf link) | $+1$ | $L_0^{-}$ charged component ($\beta^-$) |
-| $e^+$ | $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ (closure: negative Hopf link) | $-1$ | $L_0^{+}$ charged component ($\beta^+$) |
+| $e^+$ | $\sigma_0\sigma_1\sigma_0$ with dual weights (closure: Hopf link) | $-1$ | $L_0^{+}$ charged component ($\beta^+$) |
 | $\nu_e$ | $K_{0_1}$ (unknot) | $+1$ | $L_0^{+}$ neutral component ($\beta^+$) |
 | $\nu_e^{\sigma}$ | $K_{0_1}^{\sigma}$ (:refterm[mirror unknot]{#antineutrino-knot}) | $-1$ | $L_0^{-}$ neutral component ($\beta^-$) |
 

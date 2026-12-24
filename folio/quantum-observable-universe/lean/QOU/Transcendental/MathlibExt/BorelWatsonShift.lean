@@ -36,7 +36,7 @@
 import Mathlib.Analysis.Calculus.DiffContOnCl
 import Mathlib.Analysis.Complex.ReImTopology
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Set Complex
 
@@ -70,4 +70,4 @@ theorem diffContOnCl_comp_add_const {E : Type*} [NormedAddCommGroup E]
     simp only [mem_setOf_eq, hval] at hw ⊢
     linarith
 
-end QOU.Mathlib.Borel
+end Borel

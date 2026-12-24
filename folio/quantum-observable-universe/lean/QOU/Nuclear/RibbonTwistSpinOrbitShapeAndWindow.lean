@@ -37,7 +37,7 @@ and intruder-window analysis (`qou-frso`, `qou-mgq3`):
      `N_osc = 0..5` equal the pure 3D harmonic-oscillator closures `[2, 8, 20, 40, 70, 112]` with
      `{28, 50, 82, 126}` absent (`ho_cumulative_closures_zero_coupling`).
    - Partitions all `36` subshells (`N_osc = 0..7`) into the Mayer–Jensen major shells `0..7` whose
-     cumulative closures equal `[2, 8, 20, 28, 50, 82, 126]` (`QOU.Common.magicSet`), and proves over
+     cumulative closures equal `[2, 8, 20, 28, 50, 82, 126]` (`MagicNumbers.magicSet`), and proves over
      any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (`0 ≤ D`) the **exact `↔` polyhedral
      cone theorem** (`all_major_shells_strictly_separated_iff_cone`): all `7` Mayer–Jensen major
      shells are strictly energy-separated across `N_osc = 0..7` **if and only if** `(ω, C, D)` lies
@@ -289,10 +289,10 @@ def mayerJensenCumulative (k : ℕ) : ℕ :=
 
 /-- **Exact Mayer–Jensen Cumulative Closure Theorem:**
 The cumulative degeneracies of major shells `k = 0..6` equal `[2, 8, 20, 28, 50, 82, 126]`, whose
-underlying finset is `QOU.Common.magicSet`. -/
+underlying finset is `MagicNumbers.magicSet`. -/
 theorem mayerJensenMajorShell_cumulative_eq_magic :
     (List.range 7).map mayerJensenCumulative = [2, 8, 20, 28, 50, 82, 126] ∧
-      ((List.range 7).map mayerJensenCumulative).toFinset = QOU.Common.magicSet := by
+      ((List.range 7).map mayerJensenCumulative).toFinset = MagicNumbers.magicSet := by
   decide
 
 section MayerJensenHamiltonian
@@ -799,15 +799,15 @@ def chamberOrderedSubshells30 : List NuclearSubshell :=
 def magicCutIndices : List ℕ := [0, 2, 5, 6, 10, 15, 21]
 
 /-- Cumulative degeneracies of `chamberOrderedSubshells30` at `magicCutIndices` equal
-`[2, 8, 20, 28, 50, 82, 126]` (`QOU.Common.magicSet`), and no other prefix in `0..28` (`cum ≤ 184`)
-is in `QOU.Common.magicSet`. -/
+`[2, 8, 20, 28, 50, 82, 126]` (`MagicNumbers.magicSet`), and no other prefix in `0..28` (`cum ≤ 184`)
+is in `MagicNumbers.magicSet`. -/
 theorem chamberOrderedSubshells30_magic_cuts :
     magicCutIndices.map (fun idx =>
       (((chamberOrderedSubshells30.take (idx + 1)).map subshellDegeneracy).sum)) =
         [2, 8, 20, 28, 50, 82, 126] ∧
     ∀ idx ∈ List.range 29,
       (((chamberOrderedSubshells30.take (idx + 1)).map subshellDegeneracy).sum ∈
-        QOU.Common.magicSet) ↔ idx ∈ magicCutIndices := by
+        MagicNumbers.magicSet) ↔ idx ∈ magicCutIndices := by
   decide
 
 /-- Adjacent gap `twiceNilssonCentroidEnergy(s_{idx+1}) - twiceNilssonCentroidEnergy(s_{idx})` along

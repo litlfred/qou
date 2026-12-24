@@ -1,4 +1,4 @@
-Throughout, $\Gamma(U, A_k)$ is a module over $\mathcal{O}(U)$ and $\Gamma(U, A_0) \subseteq \Gamma(U, A_k)$ is an $\mathcal{O}(U)$-submodule; this is the structure presupposed by the expression $\lambda A_0$ in the statement.
+By hypothesis $\Gamma(U, A_k)$ is a module over $\mathcal{O}(U)$ and $\Gamma(U, A_0) \subseteq \Gamma(U, A_k)$ is an $\mathcal{O}(U)$-submodule; this is the structure that gives the expression $\lambda A_0$ in the statement a meaning.
 
 Let $\lambda \in \mathcal{O}(U)^{\times}$. Since $A_0$ is closed under multiplication by $\mathcal{O}(U)$, $\lambda A_0 \subseteq A_0$. Conversely, every $s \in A_0$ satisfies $s = \lambda(\lambda^{-1}s)$ with $\lambda^{-1}s \in A_0$, so $A_0 \subseteq \lambda A_0$. Hence $\lambda A_0 = A_0$ as submodules of each $A_k$, and therefore $A_k/\lambda A_0 = A_k/A_0$ for $k = 1, 2$. Restricting both sides to $\mathcal{H}$ gives the displayed equality.
 

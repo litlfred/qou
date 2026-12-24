@@ -1,7 +1,6 @@
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Algebra.Group.Prod
 import Mathlib.Data.Int.Cast.Lemmas
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic
 
 /-!
@@ -30,7 +29,7 @@ preprint).  Burau is **unfaithful** for `n ≥ 5` (Moody, Long–Paton, Bigelow)
 full Hecke representation of `B_n` is faithful for `n ≥ 5` is an open problem.  So for
 `n ≥ 5` the conjecture contains a known open problem of low-dimensional topology.
 
-Base: an arbitrary field `K`; nothing archimedean, no numerical anchor for `q`.
+Base: an arbitrary commutative ring `K`; nothing archimedean, no numerical anchor for `q`.
 -/
 
 namespace QOU.StandardModel.GaugeHeckeCanonical
@@ -49,7 +48,7 @@ theorem exists_injective_of_faithfulVia {M H : Type*} [Monoid M] [Monoid H] (φ 
 
 /-! ## The `n = 2` instance -/
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The Hecke image of `σ₁^k ∈ B₂ ≅ ℤ`, read on the two eigenlines of `T`
 (eigenvalues `q` and `-q⁻¹`): the pair `(q^k, (-q⁻¹)^k)`. -/

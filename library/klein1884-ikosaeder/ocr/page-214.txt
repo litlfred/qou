@@ -1,0 +1,47 @@
+II, 3. Theorie der Hauptgleichungen. 205
+
+berechnen, bekommen wir jetzt hinterher dieselben Grössen, die wir
+früher mit W,(A,, A,) und £,(A,, A,)- W,(A,, A,) bezeichnet haben. In
+der That muss ja Formel (61), in unseren früheren Bezeichnungen ge-
+schrieben, folgendermassen lauten:
+(62) HA, 4)» =W(A, %).M, + blh,, A,)- Wu(ä,, Ay): N;
+man vergleiche etwa Formel (46) oben. Wir können sagen, dass
+Gordan’s hiermit geschilderte Entwickelung dieser Formel die genaue
+Umkehr der unsrigen ist. Der weitere Gang der Rechnung ist dann
+beiderseits derselbe. Um die y, durch die A und die sonst gegebenen
+Grössen auszudrücken, führen wir in (62) statt M,, N, die Ausdrücke
+m, N-n
+pp Mia,
+ein, d. h. Quotienten, welche in A,, A, und u,, u, gemeinsam von der
+ersten Dimension sind, und berechnen dann diese als rationale Functionen
+der @, ß, y, V in der Weise, wie es in $ 9 speciell für m, ausge-
+führt wurde.
+
+Wir verweilen noch einen Augenblick bei Gordan’s Ableitung der
+Formel (62). Offenbar können wir dieselbe folgenderinassen in Worte
+fassen. Da die y, bilineare Formen der A,, A, und u,, u, sind, so
+verlangt ihre Bestimmung, wenn wir A, (was gestattet ist) beliebig
+annehmen, sodann A, :A, aus der zugehörigen Ikosaedergleichung ge-
+
+m,
+
+funden haben, nur noch die Kenntniss der u,, us. Diese nun gewinnen
+wir, indem wir die beiden in u, ü, linearen Invarianten M,, N,
+heranziehen und sie als rationale Functionen der A,, A; und a, ß,
+y, V berechnen. In der That haben wir so zwei lineare Gleichungen
+für u, Ms; lösen wir dieselben nach w,, u, auf und tragen die ent-
+stehenden Werthe in die Formel für y, ein, so haben wir das gesuchte
+Resultat, dasselbe, welches in abgekürzter Form durch (62) vorgestellt
+wird. — Oder wir können auch so sagen. Setzen wir M,=0, so
+bestimmen wir damit in der binären Mannigfaltigkeit u, : u, ein erstes,
+zu dem Elemente A, : A, contragredientes, oder, allgemeiner ausgedrückt,
+covariantes Element. Ein zweites, ebensolches Element gewinnen wir,
+wenn wir N)—(0 nehmen. Unsere Aufgabe ist es, dasjenige Ele-
+ment innerhalb 1, : u, zu finden, welches durch y, —= 0 repräsentirt
+wird. Wir erledigen diese Aufgabe in (62), indem wir y, aus den
+beiden covarianten Elementen M,, N, mit Hülfe geeigneter Coeffi-
+cienten zusammensetzen, also genau nach denselben Grundsätzen der
+„typischen Darstellung“ verfahren, welche wir schon oben bei Be-
+sprechung der Tschirnhaustransformation benutzten. — Die hiermit
+bezeichnete Auffassungsweise wird später in verallgemeinerter Form
+wiederholt zur Geltung kommen.

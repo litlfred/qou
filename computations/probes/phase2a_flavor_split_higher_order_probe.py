@@ -219,7 +219,7 @@ def main():
 
     print(f"    With exact X (anchored to m_n_CODATA):")
     print(f"      m_n = {mp.nstr(m_n_tightened, 15)} MeV (Δ = {mp.nstr((m_n_tightened - m_n_codata)/m_n_codata*1e6, 8)} ppm)")
-    print(f"      Q_β = {mp.nstr(Q_beta_tightened, 12)} MeV (Δ = {mp.nstr((Q_beta_tightened - mp.mpf('0.78233341'))/mp.mpf('0.78233341')*1e6, 8)} ppm)")
+    print(f"      Q_β = {mp.nstr(Q_beta_tightened, 12)} MeV (Δ = {mp.nstr((Q_beta_tightened - mp.mpf(str(__import__("codata_constants").Q_BETA_MEV)))/mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))*1e6, 8)} ppm)")
 
     elapsed = time.time() - t0
     print(f"\n  Wall time: {elapsed:.1f}s")
@@ -246,7 +246,10 @@ def main():
         tolerance=0,
         source="δX should be non-zero (formula is approximate)"
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates higher-order flavor-split corrections at canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"\n  Witness: {out}")
 
 

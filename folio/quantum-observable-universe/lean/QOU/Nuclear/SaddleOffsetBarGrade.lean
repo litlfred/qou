@@ -11,8 +11,8 @@ import QOU.Nuclear.FiveTwoDTSpectrumSplit
 The sibling gate `IotaOddSaddleOffsetAmphichiral` (#4577) proves the certified
 saddle offset `o = c⁺ − c⁻` vanishes iff the knot is (ι-fixed) amphichiral, by
 *modelling* the chirality swap `(a,b) ↦ (b,a)` **as** the bar involution
-`q ↔ q⁻¹`.  The numerical probe `saddle_offset_zero_location_probe.py`
-(`qou-q86o`, #4583) shows those two involutions are **genuinely different at the
+`q ↔ q⁻¹`.  The exact integer coefficients of `o` (from the certified sandwich,
+`saddle_offset_zero_location_probe.py`, `qou-q86o`, #4583) show those two involutions are **genuinely different at the
 q-series level**: the certified offset is odd under the *chirality* swap, but its
 *q*-dependence is **not** odd under `q ↔ q⁻¹` — its `q → 0` constant coefficient
 is the certified datum `chiralityOdd 4 3 = 1 ≠ 0`, whereas any object that is
@@ -23,9 +23,9 @@ offset is origin-centred **only** at `q = 1`" leg is **not** delivered by the
 bar-fixed-point argument: that argument makes any genuinely `q ↔ q⁻¹`-odd object
 vanish at the fixed point `q = q⁻¹ = 1` for free, but the certified DT offset is
 **not** such an object — it is a cross-chirality difference whose non-trivial
-content lives at `q → 0`, with its own zero-crossing at a small finite
-`q ≈ 0.089` (the root of the DT expansion `1 − 9q − 28q² + …`, a substrate-free
-convergence-region root — see the probe/audit).
+content lives at `q → 0`, with its own zero-crossing at a small finite `q` in the
+rational cut `(893108/10⁷, 893109/10⁷)` of `QOU.Mass.SaddleOffsetZeroCut` (a
+substrate-free point inside the region of convergence).
 
 ## The two gradings
 

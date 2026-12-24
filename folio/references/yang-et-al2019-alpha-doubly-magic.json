@@ -1,0 +1,57 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yang-et-al2019-alpha-doubly-magic",
+  "type": "article",
+  "title": "Alpha decay to doubly magic core in quartetting wave function approach",
+  "author": [
+    {
+      "family": "Yang",
+      "given": "Shuo"
+    },
+    {
+      "family": "Xu",
+      "given": "Chang"
+    },
+    {
+      "family": "Röpke",
+      "given": "Gerd"
+    },
+    {
+      "family": "Schuck",
+      "given": "Peter"
+    },
+    {
+      "family": "Ren",
+      "given": "Zhongzhou"
+    },
+    {
+      "family": "Funaki",
+      "given": "Yasuro"
+    },
+    {
+      "family": "Horiuchi",
+      "given": "Hisashi"
+    },
+    {
+      "family": "Tohsaki",
+      "given": "Akihiro"
+    },
+    {
+      "family": "Yamada",
+      "given": "Taiichi"
+    },
+    {
+      "family": "Zhou",
+      "given": "Bo"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1912.01151",
+  "note": "Referenced source (text withheld, fair use): library/yang-et-al2019-alpha-doubly-magic/. Uploaded copy: 1912.01151v1.pdf."
+}

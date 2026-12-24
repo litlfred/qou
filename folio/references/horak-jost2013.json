@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "horak-jost2013",
+  "type": "article-journal",
+  "title": "Spectra of combinatorial Laplace operators on simplicial complexes",
+  "author": [
+    {
+      "family": "Horak",
+      "given": "Danijela"
+    },
+    {
+      "family": "Jost",
+      "given": "Jürgen"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "244",
+  "page": "303-336",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.aim.2013.05.007",
+  "URL": "https://doi.org/10.1016/j.aim.2013.05.007"
+}

@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Ito–Terwilliger $q$-tetrahedron algebra $\\boxtimes_q$: five-edge $U_q(L(\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
   lean: {
-    ref: "qou:QOU.MassEndomorphism.q_tetrahedron_algebra_leonard_hinge_bridge",
+    ref: "qou:QOU.MassEndomorphism.q_tetrahedron_algebra_leonard_hinge_bridge_full",
   },
   uses: [
     "conj:binding-qbeta-complex-volume",
@@ -16,6 +16,7 @@ export default proposition({
     "ito-rosengren-terwilliger2014",
     "zhedanov1991",
     "terwilliger2001",
+    "taylor-woodward2005",
   ],
   computation: {
     engine: "mpmath",

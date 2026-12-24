@@ -33,17 +33,23 @@ z_C = u/(1+u^2)). markov_peel.tr_M_atomic is exact in q with no anchor, so
 its denominator IS the D-frame D(u). Compute it per atom and read off the
 three factors, rather than fitting them.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import sys, time
 from pathlib import Path
-HERE = Path("/home/user/qou/computations").resolve()
+HERE = Path(_os_rr.path.join(_REPO, "computations")).resolve()
 for p in (HERE, HERE/"substrate", HERE/"hecke", HERE/"markov",
-          Path("/home/user/qou/tools/pyhecke/python")):
+          Path(_os_rr.path.join(_REPO, "tools/pyhecke/python"))):
     sys.path.insert(0, str(p))
 import sympy as sp
 from markov_peel import tr_M_atomic
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 q, u = sp.symbols('q u', positive=True)
-ATOMS = [("D",1,1), ("T",1,2), ("3He",2,1), ("4He",2,2)]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
 
 print(f"{'atom':5s} {'Z':>2s} {'N':>2s} {'A':>2s} | {'pref':>7s} {'u-exp':>6s} {'(1+u^4)^k':>10s} | C-law pref/exp/k")
 print("-"*86)

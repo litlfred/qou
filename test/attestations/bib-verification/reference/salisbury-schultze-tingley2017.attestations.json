@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "salisbury-schultze-tingley2017",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 546,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1606.01978v2/arxiv-1606.01978v2.pdf"
+        },
+        "id": "salisbury-schultze-tingley2017",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1606.01978v2. The intake brief listed 1606.01978 as a crystal-base paper; confirmed. Source arXiv page: https://arxiv.org/abs/1606.01978. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Gives explicit crystal operators on B(infinity) in PBW (Kostant-partition / Lusztig-data) coordinates by a bracketing rule, for 'simply braided' reduced words of w_0. In type A_n the word (s_1..s_n)(s_1..s_{n-1})...(s_1) works. This is the concrete combinatorics a crystal-based filter over braid words would need, instead of computing canonical bases.",
+          "keyResults": [
+            {
+              "locator": "Def 4.1, Thm 4.5",
+              "statement": "For i simply braided for i, f_i on i-Lusztig data is given by a bracketing rule on rank-2 pieces; otherwise c_{alpha_i} increases by 1.",
+              "useForFolio": "Explicit Kashiwara operators for an A_2 / A_n crystal enumeration.",
+              "targets": [
+                "computations/klr_canonical_basis_filter.py"
+              ]
+            },
+            {
+              "locator": "Thm 2.5, Thm 2.12",
+              "statement": "Reduced words of w_0 = convex orders on positive roots; PBW bases give B(infinity) mod q.",
+              "useForFolio": "Background for the PBW-crystal dictionary."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "compute-check",
+              "rationale": "Prototype the A_2 bracketing rule against the KLR canonical-basis filter's B_3 classes.",
+              "target": "computations/klr_canonical_basis_filter.py"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

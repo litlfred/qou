@@ -70,7 +70,7 @@ theorem sum_sum_eq_zero_of_antisymm {ι G : Type*} [Fintype ι] [AddCommGroup G]
     subst hij
     exact hne (hdiag j)
 
-variable {F : Type*} [Field F] [DecidableEq F]
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
 variable {G : Type*} [AddCommGroup G]
 
 /-- An alternating biadditive pairing is antisymmetric. -/
@@ -80,15 +80,11 @@ theorem antisymm_of_alternating (β : Additive Fˣ →+ Additive Fˣ →+ G)
   simp only [map_add, AddMonoidHom.add_apply, hβ a, hβ b, zero_add, add_zero] at h
   exact eq_neg_of_add_eq_zero_left h
 
-/-- On a unit, `u` is `Additive.ofMul`. -/
-theorem u_units (v : Fˣ) : u (v : F) = Additive.ofMul v := by
-  simp [u, v.ne_zero]
-
 /-! ## Nahm data and their solutions -/
 
 /-- A solution of the Nahm equations `1 − z_i = ∏_j z_j ^ A_ij` of an integer
 matrix `A`, with every shape a unit. -/
-structure NahmSolution (F : Type*) [Field F] (ι : Type*) [Fintype ι]
+structure NahmSolution (F : Type*) [CommRing F] (ι : Type*) [Fintype ι]
     (A : Matrix ι ι ℤ) where
   /-- The shapes. -/
   w : ι → Fˣ
@@ -97,12 +93,17 @@ structure NahmSolution (F : Type*) [Field F] (ι : Type*) [Fintype ι]
 
 variable {ι : Type*} [Fintype ι] {A : Matrix ι ι ℤ}
 
+/-- `1 − z_i` is a unit: it is the right-hand side of the Nahm equation. -/
+theorem NahmSolution.isUnit_one_sub (s : NahmSolution F ι A) (i : ι) :
+    IsUnit ((1 : F) - s.w i) := by
+  rw [s.nahm i]; exact Units.isUnit _
+
 /-- No shape equals `1`: the right-hand side of each Nahm equation is a unit. -/
 theorem NahmSolution.ne_one (s : NahmSolution F ι A) (i : ι) : (s.w i : F) ≠ 1 := by
   intro h
-  have := s.nahm i
+  have := s.isUnit_one_sub i
   rw [h, sub_self] at this
-  exact (Units.ne_zero _) this.symm
+  exact not_isUnit_zero this
 
 /-- The Nahm class `∑_i [z_i]` on the free group. -/
 def nahmSum (s : NahmSolution F ι A) : PreBlochGroup F :=
@@ -117,7 +118,7 @@ theorem delta_gen_nahm (β : Additive Fˣ →+ Additive Fˣ →+ G)
     (s : NahmSolution F ι A) (i : ι) :
     delta β (gen (s.w i : F)) =
       ∑ j, A i j • β (Additive.ofMul (s.w i)) (Additive.ofMul (s.w j)) := by
-  rw [delta_gen β (s.w i).ne_zero (s.ne_one i), s.nahm i, u_units, u_units, ofMul_prod,
+  rw [delta_gen β (s.w i).isUnit (s.isUnit_one_sub i), s.nahm i, u_units, u_units, ofMul_prod,
     map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [ofMul_zpow, map_zsmul]
@@ -156,7 +157,8 @@ theorem v23_self (a : Additive ℚˣ) : v23 a a = 0 := by
 shape `3`: membership in `B(F)` is a real constraint, which the Nahm equations
 supply. -/
 theorem delta_gen_three : delta v23 (gen (3 : ℚ)) = -1 := by
-  rw [delta_gen v23 (z := (3 : ℚ)) (by norm_num) (by norm_num),
+  rw [delta_gen v23 (z := (3 : ℚ)) (isUnit_iff_ne_zero.2 (by norm_num))
+      (isUnit_iff_ne_zero.2 (by norm_num)),
     show (1 : ℚ) - 3 = -2 by norm_num]
   have h3 : (3 : ℚ) ≠ 0 := by norm_num
   have h2 : (-2 : ℚ) ≠ 0 := by norm_num
@@ -166,7 +168,7 @@ theorem delta_gen_three : delta v23 (gen (3 : ℚ)) = -1 := by
     have := pv 3 3 1 (by simp); exact_mod_cast this
   have e22 : padicValRat 2 (2 : ℚ) = 1 := by
     have := pv 2 2 1 (by simp); exact_mod_cast this
-  simp [v23, vp, u, h3, h2, padicValRat.neg, e23, e33, e22]
+  simp [v23, vp, u, isUnit_iff_ne_zero, h3, h2, padicValRat.neg, e23, e33, e22]
 
 theorem delta_gen_three_ne_zero : delta v23 (gen (3 : ℚ)) ≠ 0 := by
   rw [delta_gen_three]
@@ -180,32 +182,29 @@ def negOne : Matrix Unit Unit ℤ := fun _ _ => -1
 theorem negOne_isSymm : negOne.IsSymm := Matrix.IsSymm.ext fun _ _ => rfl
 
 /-- **The shapes are forced.** A unit `z` solves the Nahm equation of `A = (−1)`,
-`1 − z = z⁻¹`, exactly when `z² − z + 1 = 0`. -/
+`1 − z = z⁻¹` (the inverse in `F^×`), exactly when `z² − z + 1 = 0`. -/
 theorem nahmNegOne_iff_phi6 (z : Fˣ) :
     (1 : F) - z = ((z ^ (-1 : ℤ) : Fˣ) : F) ↔ (z : F) ^ 2 - z + 1 = 0 := by
-  have hz : (z : F) ≠ 0 := z.ne_zero
-  rw [zpow_neg_one, Units.val_inv_eq_inv_val]
+  have e : (z : F) * ((z⁻¹ : Fˣ) : F) = 1 := z.mul_inv
+  rw [zpow_neg_one]
   constructor
   · intro h
-    have : (z : F) * (1 - z) = z * (z : F)⁻¹ := by rw [h]
-    rw [mul_inv_cancel₀ hz] at this
-    linear_combination -this
+    linear_combination (-(z : F)) * h - e
   · intro h
-    field_simp
-    linear_combination -h
+    linear_combination (-((z⁻¹ : Fˣ) : F)) * h + ((z : F) - 1) * e
 
 /-- **The `4₁` Habiro sum gives the datum `A = (−1)`.** Its `q → 1` shift ratio
 `(1 − X)(1 − X⁻¹)` equals `1` exactly when `X` solves the Nahm equation of `(−1)`. -/
 theorem habiro41_nahm_iff (z : Fˣ) :
-    (1 - (z : F)) * (1 - (z : F)⁻¹) = 1 ↔ (1 : F) - z = ((z ^ (-1 : ℤ) : Fˣ) : F) := by
-  rw [nahm41_iff_phi6 z.ne_zero, nahmNegOne_iff_phi6]
+    (1 - (z : F)) * (1 - Ring.inverse (z : F)) = 1 ↔ (1 : F) - z = ((z ^ (-1 : ℤ) : Fˣ) : F) := by
+  rw [nahm41_iff_phi6 z.isUnit, nahmNegOne_iff_phi6]
 
 /-- The Nahm solution of `A = (−1)` at a root of `X² − X + 1`. -/
 def fig8Nahm {ζ : F} (h : ζ ^ 2 - ζ + 1 = 0) : NahmSolution F Unit negOne where
-  w _ := Units.mk0 ζ (phi6_facts h).1
+  w _ := (phi6_facts h).1.unit
   nahm _ := by
     simp only [negOne, Finset.univ_unique, Finset.prod_singleton]
-    exact (nahmNegOne_iff_phi6 (Units.mk0 ζ (phi6_facts h).1)).2 h
+    exact (nahmNegOne_iff_phi6 ((phi6_facts h).1.unit)).2 h
 
 /-- The rank-two datum `A = −I`: two tetrahedra, no interaction. -/
 def negId : Matrix (Fin 2) (Fin 2) ℤ := -1
@@ -215,9 +214,9 @@ theorem negId_isSymm : negId.IsSymm := by
 
 /-- The Nahm solution of `A = −I` at `(ζ, ζ)`. -/
 def fig8Nahm2 {ζ : F} (h : ζ ^ 2 - ζ + 1 = 0) : NahmSolution F (Fin 2) negId where
-  w _ := Units.mk0 ζ (phi6_facts h).1
+  w _ := (phi6_facts h).1.unit
   nahm i := by
-    have key := (nahmNegOne_iff_phi6 (F := F) (Units.mk0 ζ (phi6_facts h).1)).2 h
+    have key := (nahmNegOne_iff_phi6 (F := F) ((phi6_facts h).1.unit)).2 h
     rw [key]
     congr 1
     fin_cases i <;> simp [negId, Matrix.one_apply]
@@ -226,7 +225,7 @@ def fig8Nahm2 {ζ : F} (h : ζ ^ 2 - ζ + 1 = 0) : NahmSolution F (Fin 2) negId 
 class of `A = −I` at `(ζ, ζ)`. -/
 theorem fig8Class_eq_nahmClass {ζ : F} (h : ζ ^ 2 - ζ + 1 = 0) :
     fig8Class ζ = nahmClass (fig8Nahm2 h) := by
-  simp only [fig8Class, nahmClass, nahmSum, fig8Nahm2, Units.val_mk0, Finset.sum_const,
+  simp only [fig8Class, nahmClass, nahmSum, fig8Nahm2, IsUnit.unit_spec, Finset.sum_const,
     Finset.card_univ, Fintype.card_fin, QuotientAddGroup.mk_nsmul]
 
 /-- `fig8Class_mem_blochGroup` recovered from the general theorem. -/

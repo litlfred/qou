@@ -7,6 +7,13 @@ Photon: γᵢ(a,b,c) = 1 + aσᵢ + bσᵢ₊₁ + cσᵢσᵢ₊₁⁻¹ (large
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import itertools
 import json
 import sys
@@ -269,7 +276,7 @@ def main() -> int:
     for r in m3:
         if r["match"] != "mirror":
             sect[r["word"]] = {str(q): str(sector_trace(gg_word(r["verts"]), N, q, 3)) for q in QS}
-    vals = {json.dumps(v, sort_keys=True) for v in sect.values()}
+    vals = {json.dumps(v, sort_keys=True, default=_mpf_strict_json_default) for v in sect.values()}
     check("P1_zero_charge_sector_trace_reported", True,
           f"trace on the zero-charge K-sector (3 up, 3 down) for the 9 minimal e- words takes "
           f"{len(vals)} distinct value pair(s) at q = 2, 3: {sorted(vals)}.")

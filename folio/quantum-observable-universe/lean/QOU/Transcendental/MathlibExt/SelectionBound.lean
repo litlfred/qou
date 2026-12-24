@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 
 /-!
-# QOU.MathlibExt.SelectionBound — a menu minimum is not evidence
+# SelectionBound — a menu minimum is not evidence
 
 This repository has a documented fitting problem
 (`docs/audits/2026-06-04-hidden-fitting-verification-gap-mass-binding-walkthrough.md`,
@@ -34,9 +34,12 @@ above, with `N = 81` and candidate errors uniform on `[0, 1]`,
 
 A result reproducible by chance seven times in eight is not evidence for the
 structure that produced it.
+
+Archimedean step: T3 `pow_one_sub_le_exp`. The remaining 2 statement(s) of this file are one per module in the `SelectionBound/` chain; import `QOU.Transcendental.MathlibExt.SelectionBound.SelectionNeedsSmallNp` for all of them.
+
 -/
 
-namespace QOU.MathlibExt.SelectionBound
+namespace SelectionBound
 
 /-- `(1 - p)^N ≤ exp(-(N·p))` for `p ≤ 1`. The elementary step behind the
 selection bound. No lower bound on `p` is needed — only `1 - p ≥ 0`, so that
@@ -53,24 +56,5 @@ theorem pow_one_sub_le_exp (N : ℕ) {p : ℝ} (hp1 : p ≤ 1) :
         rw [← Real.exp_nat_mul]
         ring_nf
 
-/-- **A menu minimum is expected, not surprising.** With `N` independent
-candidates each landing inside the tolerance with probability `p`, the chance
-that the best of them does is at least `1 - exp(-N p)`. -/
-theorem menu_min_prob_ge (N : ℕ) {p : ℝ} (hp1 : p ≤ 1) :
-    1 - Real.exp (-(N * p)) ≤ 1 - (1 - p) ^ N := by
-  have := pow_one_sub_le_exp N hp1
-  linarith
 
-/-- The contrapositive, in the form a reviewer wants: to make a best-of-`N`
-result surprising at level `α` — i.e. to force the chance of getting it by
-selection below `α` — the per-candidate probability must satisfy
-`N · p ≤ -log α`. With `N = 81` and `α = 0.05` that is `p ≤ 0.037`: each
-individual candidate must already have been a 3.7 % shot. -/
-theorem selection_needs_small_Np {N : ℕ} {p α : ℝ} (hp1 : p ≤ 1)
-    (h : 1 - (1 - p) ^ N < α) :
-    Real.exp (-(N * p)) > 1 - α := by
-  have := pow_one_sub_le_exp N hp1
-  have hlt : (1 - p) ^ N > 1 - α := by linarith
-  linarith
-
-end QOU.MathlibExt.SelectionBound
+end SelectionBound

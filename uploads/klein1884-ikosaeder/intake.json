@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-intake/v1",
+  "doc_id": "klein1884-ikosaeder",
+  "title": "Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade",
+  "_comment": "Felix Klein, Leipzig: Teubner, 1884. Scan digitised by the Niedersächsische Staats- und Universitätsbibliothek Göttingen (GDZ, Werk PPN516762672), cover sheet dated 2017. Stored in qou library on 2026-12-06 (commit 41a2020301, PR #12401) as a public-domain scan with owner approval; ingest finished 2026-12-07. Bib key klein1884ikosaeder.",
+  "source": {
+    "upstream": "http://resolver.sub.uni-goettingen.de/purl?PPN516762672",
+    "capturedAt": "2026-12-06T13:03:49Z",
+    "capturedBy": "qou agent session (PR #12401), on owner approval"
+  },
+  "files": [
+    {
+      "path": "klein1884-ikosaeder.pdf",
+      "bytes": 30864703,
+      "sha256": "f542ec4a9f270708dd9e66adb663fc536b46ae65a32eee7ea3e63960af246c11",
+      "mimetype_sniffed": "application/pdf",
+      "type": "publication",
+      "role": "original-bitstream"
+    }
+  ],
+  "licence": {
+    "status": "stated",
+    "id": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "The work: Felix Klein (1849-1925), published Leipzig 1884; the author died more than 70 years ago, so the text is in the public domain. Owner approved storing it as a public-domain scan on 2026-12-06 (PR #12401).",
+    "note": "The digitisation's GDZ cover sheet (2017) asks that reproductions not be passed to other repositories without the library's written permission. That is a term of the digitiser's site, not a copyright in the 1884 text; recorded here so the owner can weigh it."
+  }
+}

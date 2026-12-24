@@ -1,0 +1,50 @@
+Il, 4. Das Problem der A. 229
+
+so folgt aus dem gerade aufgestellten Satze, dass jede der von uns
+gesuchten Formen sich aus F,, F, in folgender Form zusammensetzt:
+
+(33) F=-R-KH+R-F,
+
+wo R,, I, rationale Funetionen der f(A,, A,), H(A,, A,), T(A,, A,)
+sind. Umgekehrt aber, wenn wir R,, R, als solche rationale Fune-
+tionen annehmen und dabei nur dem Gesetze Rechnung tragen, dass
+F in A,, A, homogen sein soll, wird F eine Form der von uns ge-
+suchten Art sein. ‚Daher enthält (33) überhaupt die Lösung unserer
+Aufgabe, sobald wir nur zwei unserer Formen, F\, F,, als bekannt an-
+sehen dürfen. Diese Voraussetzung trifft aber, sowohl im contragre-
+dienten als im cogredienten Falle, in der That zu. Wir kennen sogar
+beidemal die niedrigsten Formen F,, F,, d. h. diejenigen, deren Grad
+in A,, A, möglichst gering ist. Im contragredienten Falle sind dies
+die beiden N,, M,, die wir im vorigen Kapitel immer benutzten:
+
+FR=N-u(A HAN) + u (— AT + TAAP),
+
+(34) F,=M, = u (1? — 394°4,° — 264,°4,)
+
++ 12 (262, '02,? — 391,°2,° — Ay"),
+im cogredienten Falle aber die folgenden beiden:
+(35) F,= hu — At,
+35 of öf
+
+R=;, + da, Mr
+
+Hiermit ist unsere Fragestellung, soweit das binäre Gebiet in Betracht
+kommt, vollständig erledigt*).
+
+$ 9. Durchführung der rationalen Transformation.
+
+Indem wir jetzt zu den A zurückkehren, können wir bei ihnen
+mit einem Schritte beginnen, welcher dem Uebergange von (80) zu
+(31) analog ist; mit anderen Worten: statt Elemente B,, B,, B, zu
+suchen, welche zu A,, A,, A, in dem einen oder anderen Sinne cova-
+riant sind, suchen wir lieber eine Invariante, welche beide Reihen von
+Variabelen simultan enthält. Die Möglichkeit hierfür ist, geometrisch
+zu reden, darin begründet, dass in der Ebene B ein unveränderlicher
+Kegelschnitt liegt:
+
+B’+ BB, —=0
+
+*) Was den contragredienten Fall angeht, so hatten wir einen particu-
+lären Fall, der sich hier subsumirt, bereits in Formel (25) von II, 3, $ 4
+
+kennen gelernt.

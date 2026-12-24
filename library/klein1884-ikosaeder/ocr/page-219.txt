@@ -1,0 +1,39 @@
+210 U, 3. Theorie der Hauptgleichungen.
+
+nicht mit den rationalen Invariamten gs, 93, sondern durchweg mit »?
+operirte.
+
+Berechnen wir jetzt für die Hermite’sche Gleichung, oder, was auf
+dasselbe hinauskommt, für (70) das zugehörige Z,, so kommen wir
+
+natürlich bei richtiger Wahl des Vorzeichens von V zu 5° zurück*).
+
+Aber auch für Z, kommt ein sehr einfacher Werth; man findet, indem
+man in dem Ausdrucke für Z, das Vorzeichen von V umkehrt:
+
+1 + 142° + 9°
+(12) ei)
+
+Es ist dies, wie in der Theorie der elliptischen Fumctionen gezeigt wird,
+3
+einer der drei Werthe, welche aus n durch quadratische Transformation
+
+des elliptischen Integrals entstehen. Wir können den interessanten Zu-
+sammenhang der Bring’schen Curve mit der quadratischen Transfor-
+mation der elliptischen Functionen, der sich hier darbietet, an dieser
+Stelle leider nicht weiter verfolgen***).
+
+Wir begnügen uns hier, indem wir bis auf Weiteres diese Ent-
+wickelungen abbrechen, mit der Thatsache, dass sich die Bring’schen
+und Hermite’schen Formeln den unseren einfügen. Erst im fünften
+Kapitel werden wir unter allgemeinen Gesichtspunkten auf unsere
+jetzigen Resultate zurückkommen und die Frage zu beantworten
+suchen, welchen theoretischen Werth dieselben besitzen mögen.
+
+*) Man hat dabei (für (70)) V= 2"? . 32°. u (1 — „®)* (1 — 6%? + xt) zu
+nehmen.
+**) Vergl. Gordan, 1. c., oder auch meine bereits genannte Mittheilung in
+den Rendiconti des Istituto Lombardo vom 26. April 1877.
+***) Man vergl. meine Abhandlung: Ueber die Transformation der elliptischen
+Functionen und die Auflösung der Gleichungen fünften Grades im 14. Bande der
+Mathem. Annalen (1878), insbesondere p. 166 ff. dortselbst.

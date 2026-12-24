@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of uniqueness of the Frobenius pairing",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-frobenius-pairing-unique"
+    "papers/quantum-observable-universe/blocks/prop-frobenius-pairing-unique",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
   ],
   "text": "frobenius-pairing-unique-proof.md",
   "provenance": "authored"

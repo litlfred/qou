@@ -15,6 +15,9 @@
   "title": "Prior art: the Ohtsuki series of $\\Sigma(2,3,5)$ grows like $(30/\\pi^2)^n\\,n!$",
   "interprets": "papers/quantum-observable-universe/blocks/conj-klein-bring-icosahedral-bridge",
   "cites": [
+    "references/habiro2002",
+    "references/habiro2004",
+    "references/habiro2008",
     "references/jacoby-lawrence2004"
   ],
   "tags": [

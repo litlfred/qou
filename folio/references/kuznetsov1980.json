@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuznetsov1980",
+  "type": "article-journal",
+  "title": "Petersson's conjecture for cusp forms of weight zero and Linnik's conjecture. Sums of Kloosterman sums",
+  "author": [
+    {
+      "family": "Kuznetsov",
+      "given": "N. V."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "container-title": "Matematicheskii Sbornik (N.S.)",
+  "volume": "111",
+  "page": "334-383"
+}

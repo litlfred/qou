@@ -131,28 +131,28 @@ theorem photon_tet_admissible (a b : ℕ) :
 
 section Bar
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- The quantum integer `[n] = Σ_{k<n} q^(n−1−2k)`. -/
-noncomputable def qint (q : K) (n : ℕ) : K :=
-  ∑ k ∈ Finset.range n, q ^ ((n : ℤ) - 1 - 2 * k)
+/-- The quantum integer `[n] = Σ_{k<n} q^(n−1−2k)`, for `q` a unit. -/
+def qint (q : Kˣ) (n : ℕ) : K :=
+  ∑ k ∈ Finset.range n, ((q ^ ((n : ℤ) - 1 - 2 * k) : Kˣ) : K)
 
 /-- **`[n]` is bar-invariant.** -/
-theorem qint_inv (q : K) (n : ℕ) : qint q⁻¹ n = qint q n := by
+theorem qint_inv (q : Kˣ) (n : ℕ) : qint q⁻¹ n = qint q n := by
   unfold qint
   rw [← Finset.sum_range_reflect]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' : k < n := Finset.mem_range.mp hk
   rw [inv_zpow', Nat.cast_sub (by omega)]
-  congr 1
+  congr 2
   rw [Nat.cast_sub (by omega)]
   push_cast
   ring
 
 /-- **The twist is inverted by the bar involution.** -/
-theorem twist_inv_mul (q : K) (hq : q ≠ 0) (a : ℕ) :
-    q⁻¹ ^ ((a : ℤ) * (a + 2)) * q ^ ((a : ℤ) * (a + 2)) = 1 := by
-  rw [inv_zpow', ← zpow_add₀ hq]; simp
+theorem twist_inv_mul (q : Kˣ) (a : ℕ) :
+    ((q⁻¹ ^ ((a : ℤ) * (a + 2)) : Kˣ) : K) * ((q ^ ((a : ℤ) * (a + 2)) : Kˣ) : K) = 1 := by
+  rw [← Units.val_mul, inv_zpow', ← zpow_add]; simp
 
 end Bar
 

@@ -62,7 +62,7 @@ namespace QOU
 structure AetherParameter (M : Type*) where
   /-- The categorical substrate field `q : M → R_q`. Records the local value
       of the `End(𝟙) ≅ R_q`-element at each point `p`. -/
-  field : M → QOU.GroundRing.R_q
+  field : M → GroundRing.R_q
 
 @[deprecated AetherParameter (since := "2026-11-27")]
 abbrev SubstrateParameter := @AetherParameter

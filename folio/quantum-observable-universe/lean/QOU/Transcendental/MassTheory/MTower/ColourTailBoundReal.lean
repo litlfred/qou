@@ -28,6 +28,7 @@ theorem dilogq_partial_le {q x : ℝ} (hq : 1 < q) (hx : 0 ≤ x) (M : ℕ) :
     have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < 1 + x * q⁻¹ * (q⁻¹ ^ 2) ^ m)
     linarith
   exact (mul_le_mul_of_nonneg_left (sum_le_sum hlog) hh.le).trans
-    (dilogq_linear_majorant_le hq hx M)
+    (by simpa only [Ring.inverse_eq_inv'] using
+      dilogq_linear_majorant_le hq (isUnit_iff_ne_zero.mpr hq0.ne') hx M)
 
 end QOU.MTower.ColourTailBound

@@ -1,0 +1,10 @@
+# Preregistration: what share an edge carries in the Stokes walk, lone vs in a cycle (2026-12-05), written before the run
+Issue 12112 / PR 12113. Owner: "derive from the actual geometry of walking the nonabelian Stokes". Scope (a)/(b). Nothing wired; no AME value; exact Fractions at proton-pin rational q; no float64.
+Reuses the validated Hoefsmit seminormal setup of `../tetra_stokes_walk/` (validation asserts repeated here for n=9).
+Definition (declared, not fitted): the share of an edge = tr_M(word with the edge's interface letter) / tr_M(word without it), at z_D, same ordered product otherwise.
+Lone edge: Borromean cells B on strands 1-3 and 4-6, letter sigma_3 (n=6). Prediction P1 (scope b, derivation): share = z_D exactly, and sigma_3^-1 gives z_D-(q-1/q), because tr_M(x sigma_n)=z tr_M(x) for x in H_n (Ocneanu/Markov property). Already seen numerically in `../tetra_stokes_walk/probe.out.txt` (0.6109/0.9971); this probe asserts it exactly.
+Cell around the edge: three Borromean cells on strands 1-9 (n=9, 30 shapes, all asserted). Words: Wc = B1 B2 B3 (no bonds); Wp = Wc sigma_3 sigma_6 (path, two edges, no cell);
+Wk = Wp * c, c = (sigma_6 sigma_5 sigma_4) sigma_3 (sigma_6 sigma_5 sigma_4)^-1 declared as the closing letter that crosses strand 3 with strand 7 (third edge, closing the oriented cycle).
+Reported: share(edge 12) in Wc, share(edge 23) given edge 12 present (Wp/(Wc sigma_3)), share(closing edge) = tr_M(Wk)/tr_M(Wp), and the same for sigma^-1 versions. Comparisons declared: 3 shares for sigma, 3 for sigma^-1 = 6 numbers.
+Predictions: P2 the path edges each give exactly z_D (both letters are last-strand letters: Markov property again). P3 the closing edge share differs from z_D (the cycle changes the share; no Markov shortcut for a non-last-strand letter). P4 if P3, the closing share is not a rational function of z_D alone: reported as ratio to z_D, nothing identified.
+Classification: P1,P2 scope (b) identities. P3 scope (a). No claim about which share production should use. Not tested: the 4-node tetra, face weights rho, higher cells.

@@ -20,8 +20,8 @@ universe u v
 
 /-- **Categorical q-deformed exterior derivative**.
 
-    On a quantum observable universe with weight decomposition `π_H, π_V`
-    and substrate parameter `q`, the q-deformed exterior derivative is
+    On a quantum observable universe with contact projections
+    `π_V = θ_A ∧ ι_ξ`, `π_H = id − π_V` and substrate parameter `q`, the q-deformed exterior derivative is
     `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d`.
 
     LaTeX: `\label{def:categorical-q-ext-deriv}` -/
@@ -31,14 +31,14 @@ structure CategoricalQExtDeriv (C : Type u) [CategoryTheory.Category.{v} C]
   frobHopf : @FrobeniusHopfData C _ _ _
   /-- The classical differential `d : Ωᵏ(A) → Ωᵏ⁺¹(A)`. -/
   d_classical : frobHopf.obj ⟶ frobHopf.obj
-  /-- The vertical projection `π_V`. -/
+  /-- The vertical contact projection `π_V = θ_A ∧ ι_ξ`. -/
   proj_V : frobHopf.obj ⟶ frobHopf.obj
   /-- The deformation parameter `q`, over the formal ground ring.
 
       Was `q : ℝ`. `def:aether-parameter` puts the deformation parameter in
       `End(𝟙) ≅ R_q`, not in `ℝ`, and the co-located sibling had already made
       the move (bean `qou-u87j`); this copy is the one that had not. -/
-  q : QOU.GroundRing.R_q
+  q : GroundRing.R_q
   /-- A two-sided inverse for `q`, carried as **data**.
 
       `R_q = ℤ[q, q⁻¹]` is a ring, not a field: it has no `Inv` instance, so
@@ -48,7 +48,7 @@ structure CategoricalQExtDeriv (C : Type u) [CategoryTheory.Category.{v} C]
       invertible is not implied by nonzero. And the block needs the stronger
       form: `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d` requires `q⁻¹` to *exist*, which
       `q ≠ 0` does not give. -/
-  qinv : QOU.GroundRing.R_q
+  qinv : GroundRing.R_q
   /-- `qinv` is the inverse of `q`. Replaces the former `q_ne_zero`. -/
   q_mul_qinv : q * qinv = 1
   /-- Idempotency of the vertical projection: `π_V ∘ π_V = π_V`. -/
@@ -61,18 +61,27 @@ def proj_H {C : Type u}
     (cqd : CategoricalQExtDeriv C) : cqd.frobHopf.obj ⟶ cqd.frobHopf.obj :=
   𝟙 _ - cqd.proj_V
 
-/-- The q-deformed derivative `d_q` as a morphism: `q⁻¹ d + (1 − q⁻¹) π_V ≫ d`. -/
+/-- The q-deformed derivative `d_q` as a morphism, in the paper's order:
+    `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d`, written diagrammatically as
+    `qinv • d + (1 − qinv) • (d ≫ π_V)` — `π_V` projects the *output* of `d`.
+
+    Until 2026-12-07 this read `(1 − qinv) • (π_V ≫ d)`, i.e. the paper's
+    `d ∘ π_V` (projection of the *input*), which is a different morphism in
+    general (`QOU.QExtDeriv.dqSource_ne_dq_example`). Flipped to the paper's
+    order by owner decision (card 2026-12-07, "Flip order and repoint both");
+    `QOU.QExtDeriv.dq_universal` proves this is the unique morphism with the
+    paper's horizontal/vertical conditions. -/
 noncomputable def CategoricalQExtDeriv.dq {C : Type u}
     [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] [CategoryTheory.Linear QOU.GroundRing.R_q C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear GroundRing.R_q C]
     (cqd : CategoricalQExtDeriv C) : cqd.frobHopf.obj ⟶ cqd.frobHopf.obj :=
   -- `q⁻¹` supplied by `qinv`; `R_q` has no `Inv` instance to write it with.
-  cqd.qinv • cqd.d_classical + (1 - cqd.qinv) • (cqd.proj_V ≫ cqd.d_classical)
+  cqd.qinv • cqd.d_classical + (1 - cqd.qinv) • (cqd.d_classical ≫ cqd.proj_V)
 
 /-- When `q = 1`, `d_q` reduces to `d`. -/
 theorem CategoricalQExtDeriv.dq_classical {C : Type u}
     [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] [CategoryTheory.Linear QOU.GroundRing.R_q C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear GroundRing.R_q C]
     (cqd : CategoricalQExtDeriv C) (hq : cqd.q = 1) :
     cqd.dq = cqd.d_classical := by
   -- `q = 1` forces `qinv = 1` through the defining relation, rather than
@@ -226,36 +235,9 @@ theorem categorical_irreducible {C : Type u} [CategoryTheory.Category.{v} C]
   haveI := h.form_mono
   exact ⟨fun s t => (CategoryTheory.cancel_mono _).mp (h.form_indistinguishes s t)⟩
 
-/-- **Proposition (Categorical self-duality).**
-    LaTeX: `\label{prop:categorical-self-duality}`
-
-    Any `CategoricalInstanton` is self-dual by construction: self-duality
-    is encoded as the `self_dual` field of the structure.  This is a
-    structural accessor theorem and derives nothing.
-
-    The pointer this docstring carried until 2026-09-07 — "for the
-    derivation of self-duality from the variational principle see
-    `variational_einstein`" — went to the wrong place.
-    `QOU.variational_einstein` states `ca.gravity = einsteinTensor +
-    stressTensor`, the Einstein equation, and is itself a projection of
-    `HasCategoricalEOM.einstein`; `variational_yang_mills` states the
-    gauge equation of motion.  Neither is the self-duality step.
-
-    The derivation the block claims — that every critical point of the
-    categorical Yang-Mills functional is an instanton — is the Bogomolny
-    decomposition, and it lives in the manuscript proof
-    `prf:categorical-self-duality`, not in Lean.  Formalising it needs the
-    dagger-category decomposition `∫(F* · F) = 2∫(F⁻* · F⁻) + ∫(F ∧_q F)`
-    and the topological invariance of the second term; the structure here
-    carries no variational data at all, so the implication cannot be
-    stated against it. -/
--- Ref: [leitner2026] §1-quantum-observable-universe
-theorem categorical_self_duality {C : Type u} [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    (fh : @FrobeniusHopfData C _ _ _)
-    (inst : @CategoricalInstanton C _ _ _ fh) :
-    inst.hodge.IsSelfDual inst.curvature :=
-  inst.self_dual
+-- `categorical_self_duality` restated the hypothesis `CategoricalInstanton.self_dual` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CategoricalInstanton.self_dual`.
 
 /-- **Classical limit of d_q².**
     LaTeX: `\label{prop:categorical-dq-squared}`
@@ -267,7 +249,7 @@ theorem categorical_self_duality {C : Type u} [CategoryTheory.Category.{v} C]
 theorem categorical_dq_squared_classical_limit {C : Type u}
     [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] [CategoryTheory.Linear QOU.GroundRing.R_q C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear GroundRing.R_q C]
     (cqd : CategoricalQExtDeriv C)
     (hq : cqd.q = 1)
     (hd_sq : cqd.d_classical ≫ cqd.d_classical = 0) :
@@ -298,6 +280,13 @@ The hypothesis `hcross` represents the geometric content: the vertical
 projection `π_V` does not commute with the classical differential `d`,
 so the cross-term is generically non-zero.
 
+`hcross` is written in the paper's order, `π_V ∘ d ∘ π_V ∘ d` read
+diagrammatically as `d ≫ π_V ≫ d ≫ π_V`; it used to read
+`π_V ≫ d ≫ π_V ≫ d`, the input-projection order, and was flipped together
+with `CategoricalQExtDeriv.dq` (owner card 2026-12-07). For the exact
+criterion see `QOU.QExtDeriv.dq_sq_eq_zero_iff`: given `d² = 0`,
+`d_q² = 0 ↔ (1 − q⁻¹) • (d ≫ π_V ≫ d) = 0`.
+
 Ref: Connes, *Noncommutative Geometry*, Ch IV (spectral deformations).
 
 References:
@@ -313,11 +302,11 @@ References:
 class HasDqSquaredNonvanishing {C : Type u}
     [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] [CategoryTheory.Linear QOU.GroundRing.R_q C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear GroundRing.R_q C]
     (cqd : CategoricalQExtDeriv C)
     (hq : cqd.q ≠ 1)
     (hd_sq : cqd.d_classical ≫ cqd.d_classical = 0)
-    (hcross : cqd.proj_V ≫ cqd.d_classical ≫ cqd.proj_V ≫ cqd.d_classical ≠ 0) : Prop where
+    (hcross : cqd.d_classical ≫ cqd.proj_V ≫ cqd.d_classical ≫ cqd.proj_V ≠ 0) : Prop where
   /-- The non-vanishing conclusion. -/
   nonvanishing : cqd.dq ≫ cqd.dq ≠ 0
 
@@ -336,7 +325,7 @@ class HasDqSquaredNonvanishing {C : Type u}
     ever load-bearing.
 
     Removed (0 references outside this file), leaving the class as an honest
-    open carrier.  Whether `hq`/`hd_sq`/`hcross` actually imply the
+    open carrier. Whether `hq`/`hd_sq`/`hcross` actually imply the
     non-vanishing is the open question the file should answer; until it
     does, no instance should be derivable from the conclusion.
 
@@ -355,18 +344,18 @@ class HasDqSquaredNonvanishing {C : Type u}
 theorem categorical_dq_squared_nonvanishing {C : Type u}
     [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] [CategoryTheory.Linear QOU.GroundRing.R_q C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear GroundRing.R_q C]
     (cqd : CategoricalQExtDeriv C)
     (hq : cqd.q ≠ 1)
     (hd_sq : cqd.d_classical ≫ cqd.d_classical = 0)
-    (hcross : cqd.proj_V ≫ cqd.d_classical ≫ cqd.proj_V ≫ cqd.d_classical ≠ 0)
+    (hcross : cqd.d_classical ≫ cqd.proj_V ≫ cqd.d_classical ≫ cqd.proj_V ≠ 0)
     [h : HasDqSquaredNonvanishing cqd hq hd_sq hcross] :
     cqd.dq ≫ cqd.dq ≠ 0 :=
   h.nonvanishing
 
 /-- **Categorical jet object**: `J¹(A) = (A ⊗ A)/I²`, `I = ker m`, a split extension
     of `A` by `Ω¹(A) = I/I²` (owner ruling 2026-11-22; the commutative case is
-    `QOU.LiftingDescent.jetRetract_comp_jetSection`).
+    `JetModuleSplitting.jetRetract_comp_jetSection`).
     LaTeX: `\label{def:categorical-jet}` -/
 structure CategoricalJet (C : Type u) [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
@@ -388,12 +377,9 @@ structure CategoricalJet (C : Type u) [CategoryTheory.Category.{v} C]
   /-- **Exactness**: `kernelIncl ≫ jetEval = 0`. -/
   exact : kernelIncl ≫ jetEval = 0
 
-theorem kernelIncl_exact {C : Type u}
-    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C]
-    (cj : CategoricalJet C) :
-    cj.kernelIncl ≫ cj.jetEval = 0 :=
-  cj.exact
+-- `kernelIncl_exact` restated the hypothesis `CategoricalJet.exact` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch2/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CategoricalJet.exact`.
 
 /-- **Proposition (Jet prolongation).**
     LaTeX: `\label{prop:categorical-jet-prolongation}` -/
@@ -408,12 +394,9 @@ structure CategoricalJetProlongation {C : Type u}
   /-- **Prolongation compatibility**: `j¹ ≫ ∇ = ∇' ≫ j¹`. -/
   commutes : cj.jetEval ≫ connection = prolonged_connection ≫ cj.jetEval
 
-theorem categorical_jet_prolongation {C : Type u}
-    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C]
-    (cj : CategoricalJet C) (jp : CategoricalJetProlongation cj) :
-    cj.jetEval ≫ jp.connection = jp.prolonged_connection ≫ cj.jetEval :=
-  jp.commutes
+-- `categorical_jet_prolongation` restated the hypothesis `CategoricalJetProlongation.commutes` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch3/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CategoricalJetProlongation.commutes`.
 
 /-- **Categorical transport equation**: `ℏ_q π_V(∇ψ) = Ĥ_q(ψ)`.
     (In LaTeX: `\hat{H}_q`; distinct from the q-shuffle Hopf algebra

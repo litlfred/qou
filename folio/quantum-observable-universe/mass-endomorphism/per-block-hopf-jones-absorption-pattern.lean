@@ -40,7 +40,7 @@ coefficient of the Q_β precision ladder (per
 `q-beta-c3-hopf-three-fold-markov`): the single Hopf-Jones value at
 $q=1$ is realised structurally per Wedderburn block.
 -/
--- Ref: [jones1985] doi:10.2307/1971403 (Hopf-link Jones polynomial)
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2 (Hopf-link Jones polynomial)
 -- Ref: [wenzl1988] doi:10.1007/BF01394204 (Wenzl Markov trace)
 -- Ref: [hoefsmit1974] (Hoefsmit seminormal forms)
 
@@ -68,7 +68,7 @@ def jones_hopf_at_q1 : R := -2
 
 The leading-order term of `chi_V3_diff` in (q − 1) is `-2·(q-1)` plus
 higher orders. -/
--- Ref: [leitner2026] prop:q-beta-c3-hopf-three-fold-markov (Fact 3)
+-- Ref: [leitner2026] rem:q-beta-c3-hopf-three-fold-markov (Fact 3)
 theorem chi_V3_diff_value_at_1 : chi_V3_diff (1 : Rˣ) = (0 : R) := by
   unfold chi_V3_diff; simp
 

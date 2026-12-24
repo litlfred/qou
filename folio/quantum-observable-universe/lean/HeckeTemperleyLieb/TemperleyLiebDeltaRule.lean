@@ -52,7 +52,7 @@ is not cosmetic: `A[r]` carries its bounds proof, so `rw` finds no syntactic
 occurrence and silently fails to fire. Recorded because the failure looks like a
 missing lemma and is not one.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.MathlibExt.TemperleyLiebDeltaRule
@@ -131,7 +131,6 @@ of `(I,J)` splits as `pre ++ k :: post` with every letter of `pre` far from
 theorem word_split (p : NormalIdx m) {k : Fin m}
     (hk : k ∈ p.1.1) (hk1 : ∀ j ∈ p.1.1, j.val + 1 ≠ k.val) :
     ∃ pre post, p.word = pre ++ k :: post ∧ ∀ t ∈ pre, ¬ adjFin k t ∧ k ≠ t := by
-  classical
   set A := elems p.1.1 with hA
   set B := elems p.1.2 with hB
   have hkA : k ∈ A := mem_elems.mpr hk

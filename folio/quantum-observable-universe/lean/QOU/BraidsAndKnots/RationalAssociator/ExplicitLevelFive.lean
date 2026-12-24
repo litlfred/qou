@@ -39,14 +39,14 @@ local notation "F2" => FreeAlgebra ℚ (Fin 2)
 /-! ### The polynomial and its evaluation -/
 
 /-- `[X, Y]`. -/
-noncomputable abbrev LXY : F2 :=
+abbrev LXY : F2 :=
   FreeAlgebra.ι ℚ 0 * FreeAlgebra.ι ℚ 1 - FreeAlgebra.ι ℚ 1 * FreeAlgebra.ι ℚ 0
 
 /-- The commutator in `ℚ⟨X, Y⟩`. -/
-noncomputable def brF (p q : F2) : F2 := p * q - q * p
+def brF (p q : F2) : F2 := p * q - q * p
 
 /-- The degree-`4` part of `Φ₅`. -/
-noncomputable def phi5Deg4 : F2 :=
+def phi5Deg4 : F2 :=
   (1 / 1152 : ℚ) • (LXY * LXY)
     - (1 / 1440 : ℚ) • brF (FreeAlgebra.ι ℚ 0) (brF (FreeAlgebra.ι ℚ 0) LXY)
     - (1 / 5760 : ℚ) • brF (FreeAlgebra.ι ℚ 1) (brF (FreeAlgebra.ι ℚ 0) LXY)

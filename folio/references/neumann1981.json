@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "neumann1981",
+  "type": "article-journal",
+  "title": "A calculus for plumbing applied to the topology of complex surface singularities and degenerating complex curves",
+  "author": [
+    {
+      "family": "Neumann",
+      "given": "Walter D."
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "268",
+  "issue": "2",
+  "page": "299-344",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0002-9947-1981-0632532-8",
+  "note": "Plumbing calculus: blow-up, zero-weight and normal-form moves on weighted plumbing graphs. Cited for the plumbing-tree surgery sum in rem:kirby-moves-chain-surgery (Lean: BraidKnotOctonion/KirbyPlumbingTree.lean). DOI from MR0632532, not network-verified (CrossRef unreachable from the agent container)."
+}

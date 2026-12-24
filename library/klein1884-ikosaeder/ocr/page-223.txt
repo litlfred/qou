@@ -1,0 +1,49 @@
+214 II, 4. Das Problem der A.
+
+die, gleich (3), alle die Determinante + 1 haben. Aus ihnen setzen
+sich die 60 überhaupt existirenden linearen Substitutionen der A nach
+dem alten Schema (I, 1, $ 12) zusammen:
+
+6) Ss“, STE, SU, STEU (wv—=0,1, 2,3, 4).
+
+Was jetzt die invarianten Formen angeht, d. h. diejenigen ganzen
+homogenen Functionen der A, welche bei den Substitutionen (5) un-
+geändert bleiben, so gehört zu ihnen jedenfalls die Determinante von (2):
+(6) A=A2-+ARA,.
+
+In der That wird dieselbe durch Einführung der A, A gleich
+(A,Ag — AyA,)® und bleibt also überhaupt invariant, wenn man die
+4, A simultan irgendwelcher homogenen Substitution von der Determi-
+nante Eins unterwirft. Neben A wird das volle System der gesuchten
+‚Formen, wie ich behaupte, nur noch drei Formen beziehungsweise vom
+6, 10m md 15% Grade enthalten. Ist nämlich A=0, so wird
+A = MA,, Ay = MA,, unter M eine beliebige Zahl verstanden, also,
+nach (1):
+
+0) A—=— Mil, A=Mi}, = — MAR.
+
+Die gesuchten Formen verwandeln sich dementsprechend in Multipla
+solcher Formen von A,, A,, deren Grad in den A doppelt so gross ist,
+als der ursprüngliche Grad in den A, und die ausserdem die Eigen-
+schaft haben, durch die homogenen Ikosaedersubstitutionen von A,, A,
+in sich überzugehen. Nun wird aber das System aller Ikosaederformen
+von der Form zwölfter Ordnung f{A,, A,), der Form zwanzigster Ord-
+nung H(A,, A,) und der Form dreissigster Ordnung 7(A,, A,) gebildet.
+Hieraus folgt unsere Behauptung durch Umkehr. Wir werden sogar
+sagen dürfen, dass, der Identität entsprechend:
+
+(8) 7 = 1728? — H°,
+
+eine einzige identische Beziehung zwischen den neuen Formen bestehen
+wird, welche in (8) übergeht, sobald wir A= 0 setzten.
+
+Ich will die drei gesuchten Formen mit B, C, D bezeichnen.
+Indem wir ihre Existenz durch Zurückgehen auf die Ikosaederformen
+f H, T erschlossen, haben wir bereits von dem algebraischen Ueber-
+tragungsprincip, welches wir oben in Aussicht nahmen, Gebrauch ge-
+macht. Wir werden dies in höherem Maasse thun, indem wir jetzt
+B, C, D, wenn auch nur in vorläufiger Form, wirklich aufstellen. Es
+handelt sich dabei um einen zweckmässig angewandten Polarisa-
+tionsprocess. Ist P(A,, A,) irgend eine Form, welche bei den homo-
+genen Ikosaedersubstitutionen der A,, A, ungeändert bleibt, und sind
+Ay, Ay mit A,, A, cogredient, so werden sämmtliche Polaren:

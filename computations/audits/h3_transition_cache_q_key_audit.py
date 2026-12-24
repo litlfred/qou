@@ -41,6 +41,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import mpmath as mp  # noqa: E402
 
 import reduced_block_kernel as RBK  # noqa: E402
@@ -77,7 +78,7 @@ _PRODUCTION = {
     "3He": ("0.0585962536544363802189567154521", "0.188178642999488779263479037146"),
     "4He": ("0.0112374176597674215641995493744", "0.0894099805019306003820475658199"),
 }
-_ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+_ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 # One fixed (ab0, ab1, ab2, shape_in, c_in) reused at two different `q`. The
 # ab tuples are held FIXED on purpose: in the wild they would move with `q`

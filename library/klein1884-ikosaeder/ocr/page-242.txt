@@ -1,0 +1,45 @@
+li, 4. Das Problem der A. 233
+
+$ 12). Wir werden die Zuordnung, die wir suchen, bestimmt haben,
+sobald wir angeben, welche Operationen S’, 7’ den 8, T entsprechen
+sollen. Hier wird $’ jedenfalls wieder die Periode 5 besitzen müssen.
+Nach I, 1, $ 8 gibt es aber innerhalb der Ikosaedergruppe überhaupt
+24 Operationen von der Periode 5, von denen 12 mit 8, 12 andere
+mit S? gleichberechtigt sind. Wenn wir also bei der von uns ge-
+suchten Zuordnung eine Modification derselben durch geeignete Trans-
+formation der Gruppe zu Hülfe nehmen, können wir auf alle Fälle $’
+entweder = $ oder = S? setzen. Ist dies geschehen, so bleibt $’ un-
+geändert, wenn wir V; allgemein durch $="V,$” ersetzen (v = 0),
+1, 2, 3, 4). Man beachte jetzt die 15 Operationen von der Periode 2,
+welche in (48) enthalten sind. Wemu wir » in der gerade genannten
+Transformation geeignet wählen, so können wir die einzelne Operation
+von der Periode 2 immer auf eine der folgenden drei zurückführen:
+T, TU, U,
+
+wo U in I, 1, $ 8 definirt ist [man vergl. I, 2, $ 6]. Haben wir
+daher über 8’ in der gerade genannten Weise verfügt, so genügt es, T’ irgend
+einer der drei Operationen T, TU, U gleich zu setzen. Man vergleiche jetzt
+die Periodieitätsangaben in I, 2, $ 6. Denselben zufolge hat ST die
+Periode 3; es muss also auch $’7’ die Periode 3 haben. Nun findet
+man aber ebendort für ST, STU, SU, 8’T, S’TU, S?U beziehungs-
+weise die Perioden 3, 5, 2, 5, 3, 2 angegeben. Daher kann 8’7’ nur
+entweder wieder ST’ oder S?TU sein. Es bleiben also überhaupt bloss
+zwei Möglichkeiten: das eine Mal setzen wir 8’ = 8, T’ = T, das andere
+Mal $ = 8°, T’= TU. Schreiben wir, die zugehörigen Ikosaeder-
+substitutionen hin, so erkennen wir, dass 8? und TU aus S und 7’
+hervorgehen, indem wir & in e* verwandeln. Somit werden wir in
+der That genau zu den beiden Fällen der Cogredienz und Contra-
+gredienz, und nur zu ihnen, hingeführt, was zu beweisen war.
+
+Offenbar können wir die Frage, welche hiermit beim Ikosaeder
+beantwortet ist, bei jeder Gruppe wiederholen. Ist dann ein Formen-
+problem vorgelegt, welches zu einer bereits untersuchten Gruppe ge-
+hört, so können wir algebraische Entwickelungen verlangen, die den
+in ‘$ 8, 9 gegebenen entsprechen. Ich will wich hier nicht auf all-
+gemeine Erläuterungen einlassen, die über unser Thema hinausführen
+würden (siehe indess I, 5, $ 5). Nur diese eine Bemerkung finde hier
+ihre Stelle, dass der cogrediente Fall (der natürlich jedesmal existirt) immer
+dann durch Polarenbildung erledigt werden kann, wenn unter den Inva-
+rianten des Formenproblems eine solche vom zweiten Grade ist. Dies
+tritt zumal bei denjenigen Formenproblemen ein, deren Variabele
+& % *" &n—ı einfach permutirt werden, die also durch Gleichungen

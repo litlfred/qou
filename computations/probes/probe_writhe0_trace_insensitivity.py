@@ -60,11 +60,11 @@ for _sub in ("markov", "substrate", "hecke"):
 import sympy as sp  # noqa: E402
 
 from hecke_character_symbolic import q_character_on_braid_word  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 qs = sp.symbols("q", positive=True)
 z = sp.symbols("z")
-q0 = sp.Float(str(Q0), 50)
+q0 = sp.Float(Q_50_DIGIT_STR, 50)
 
 PARTS = [(3,), (2, 1), (1, 1, 1)]
 DIMS = {(3,): 1, (2, 1): 2, (1, 1, 1): 1}
@@ -76,7 +76,8 @@ CLASSES = {
 TARGET = {"1": sp.Integer(1), "s0": z, "s0s1": z ** 2}
 
 # beta_Bor = (sigma_0 sigma_1^-1)^3 -- writhe 0, pi = id in S_3.
-BOR = [(0, "sigma"), (1, "sigma_inv")] * 3
+import named_braid_words as NBW  # noqa: E402
+BOR = NBW.borromean_core("gen_name")
 
 
 def qint(n):

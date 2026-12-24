@@ -1,0 +1,61 @@
+192 II, 3. Theorie der Hauptgleichungen.
+
+sammengehörigkeit unserer Formel mit der Ikosaedergleichung (28)
+evident sei. Wir haben dann:
+(29) vn) HN (A): 0A);
+betrachten wir später statt A das u, so werden Z,, m,, n, simultan
+in Z,, Mg, N, zu verwandeln sein. Damit die Auflösung der Haupt-
+gleichung mit Hülfe der Ikosaedergleichung vollständig sei, haben wir offen-
+bar nur noch die Z,, mı, n, als rationale Functionen der vorgegebenen
+Grössen «, ß, y, V zu bestimmen.
+
+Wir werden später sehen, wie man die hiermit geforderte Berechnung
+a priori ausführen kann. Einstweilen folgen wir einem viel elemen-
+tareren Ansatze. Wir haben in I, 4, $ 12 die Hauptresolvente der Iko-
+saedergleichung explieite berechnet, indem wir Z, m, n als willkürliche
+Grössen betrachteten, auch in $ 14 daselbst die zugehörige Quadratwurzel
+aus der Diseriminante angegeben. Nun folgt aus den Betrachtungen des
+vorigen Paragraphen, das jede Hauptgleichung fünften Grades nach Fixi-
+rung eines bestimmten Werthes von V gerade einmal in die Gestalt der
+Hauptresolvente gesetzt werden kann. Wir werden also Z,, m,, n, in
+rationaler Weise bestimmen können, indem wir einfach die Coefficienten
+der allgemeinen Hauptresolvente und die Quadratwurzel aus ihrer Diserimi-
+nante mit dem Coefficienten «, ß, y der gegebenen Hauptgleichung (1) und
+dem adjungirten Werthe des zugehörigen V vergleichen. Wir wollen dabei
+V, wie wir es in I, 4, $ 14 thaten, immer folgendermassen definiren:
+(80) »y5-v-]]w-w,
+
+vv
+
+was mit den Formeln (2), (3) des gegenwärtigen Kapitels verträg-
+lich ist.
+
+Indem wir jetzt zunächst nur die beiderlei Coefficienten verglei-
+chen, erhalten wir:
+
+Z-a= 8m? + 12m’n +
+
+ZB
+= — 4m! +
+
+Z- könne Tamm 4nd
+a te
+Ich habe dabei statt Z,, m,, n, zuvörderst noch Z, m, n geschrie-
+ben, weil diesen Gleichungen ja ebensowohl Z,, m,, N, genügen.
+
+Die fernere Rechnung gestaltet sich nun folgendermassen*).
+
+*) Ich entnehme das im Texte benutzte Eliminationsverfahren einer Vor-
+lesung von Gordan aus dem Winter 1880/81. Auch Hr. Kiepert hat bereits den
+Vergleich mit der Hauptresolvente in ähnlicher Weise benutzt (Auflösung der
+Gleichungen fünften Grades, in den Göttinger Nachrichten vom 17. Juli 1878, oder
+auch Borchardt’s Journal t. 87 (1879)).
+
+6mn? + n°®
+1-2’
+6m? +} 4mn® n*
+
++ re =2%
+
+1)
+

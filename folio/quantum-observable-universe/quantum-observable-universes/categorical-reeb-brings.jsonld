@@ -14,12 +14,12 @@
   "kind": "example",
   "title": "Constructive Reeb derivation on Bring's coordinate ring",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-categorical-reeb-exists",
+    "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",
     "papers/quantum-observable-universe/blocks/ex-reeb-su2",
     "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring",
     "papers/quantum-observable-universe/blocks/ex-weight-decomposition-su2"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/thm-categorical-reeb-exists",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",
   "cites": [
     "references/woronowicz1987-twisted-su2",
     "references/woronowicz1989"

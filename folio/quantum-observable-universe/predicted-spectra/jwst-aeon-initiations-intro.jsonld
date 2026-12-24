@@ -13,6 +13,10 @@
   "label": "prose:jwst-aeon-initiations-intro",
   "kind": "prose",
   "title": "JWST observations and aeon initiations",
+  "cites": [
+    "references/matthee2024",
+    "references/greene2024"
+  ],
   "text": "jwst-aeon-initiations-intro.md",
   "provenance": "authored"
 }

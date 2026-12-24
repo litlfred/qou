@@ -1,0 +1,1 @@
+**:defterm[Topological space]{#topological-space}.** A topological space is a set $X$ with a collection of subsets, the open sets, that contains $X$ and is closed under finite intersections and arbitrary unions.

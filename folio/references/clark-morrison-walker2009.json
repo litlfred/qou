@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "clark-morrison-walker2009",
+  "type": "article-journal",
+  "title": "Fixing the functoriality of Khovanov homology",
+  "author": [
+    {
+      "family": "Clark",
+      "given": "David"
+    },
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    },
+    {
+      "family": "Walker",
+      "given": "Kevin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "number": "arXiv:math/0701339",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED): Geometry & Topology 2009. Verdict at full-read depth: Disoriented Bar-Natan category makes Khovanov homology functorial for link cobordisms. Cobordism-category bookkeeping; no QOU gap."
+}

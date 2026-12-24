@@ -29,7 +29,7 @@ The exceptional point may be an endpoint or lie outside `[a,b]` entirely; those
 cases are subsumed, since then the hypothesis simply holds everywhere needed.
 -/
 
-namespace QOU.Archimedean
+namespace ConstantOffOnePoint
 
 open Set Filter Topology
 
@@ -89,4 +89,4 @@ theorem constant_of_hasDerivWithinAt_zero_off_point {f : ℝ → ℝ} {a b c : �
           (ne_of_gt (lt_of_lt_of_le hca hy.1))
       · exact ⟨hx.1, le_rfl⟩
 
-end QOU.Archimedean
+end ConstantOffOnePoint

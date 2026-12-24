@@ -20,7 +20,7 @@ constructive `StagedCut` tightening for both `π` and the figure-eight hyperboli
 1. **§1 Algebraic Residue, Constant Term, Formal Derivative, and Euler Operator (`[CommRing R]`):**
    On `LaurentPolynomial R` (`R[z, z⁻¹]` with `T k = z^k`), we define the `R`-linear functionals
    `constantTerm f = coeff_0(f)` and `algebraicResidue f = coeff_{-1}(f)` (bridging directly to
-   `QOU.Mathlib.FormalLaurentResidue.fresidue`), together with the formal Laurent derivative
+   `FormalLaurentResidue.fresidue`), together with the formal Laurent derivative
    `laurentDeriv` (`d/dz`) and homogeneous Euler derivation `eulerTheta` (`ϑ_z = z d/dz`).
    We prove the exactness laws `algebraicResidue (laurentDeriv f) = 0` (`Res_{z=0}(df) = 0`) and
    `constantTerm (eulerTheta f) = 0` (`CT_z(ϑ_z f) = 0`), plus the Leibniz rule `eulerTheta_mul`.
@@ -63,7 +63,7 @@ open scoped BigOperators
 open LaurentPolynomial
 open QOU.Core.LawvereCut
 open QOU.Core.StagedSurrealLawvereCut
-open QOU.Mathlib.FormalLaurentResidue
+open FormalLaurentResidue
 
 /-! ## §1 Algebraic Residue, Constant Term, Formal Derivative, and Euler Operator (`[CommRing R]`) -/
 
@@ -214,7 +214,6 @@ theorem eulerTheta_one : eulerTheta (1 : LaurentPolynomial R) = 0 := by
 @[simp]
 theorem eulerTheta_C_mul (r : R) (f : LaurentPolynomial R) :
     eulerTheta (C r * f) = C r * eulerTheta f := by
-  classical
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add g h ihg ihh => rw [mul_add, eulerTheta_add, eulerTheta_add, ihg, ihh, mul_add]
@@ -239,7 +238,6 @@ theorem eulerTheta_sub (f g : LaurentPolynomial R) :
 /-- Operator relation `ϑ_z(f) = (df/dz) · z` and `(df/dz) = ϑ_z(f) · z⁻¹`. -/
 theorem eulerTheta_eq_laurentDeriv_mul_T (f : LaurentPolynomial R) :
     eulerTheta f = laurentDeriv f * T 1 := by
-  classical
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add g h ihg ihh => rw [eulerTheta_add, laurentDeriv_add, add_mul, ihg, ihh]
@@ -255,7 +253,6 @@ theorem laurentDeriv_eq_eulerTheta_mul_T_neg_one (f : LaurentPolynomial R) :
 /-- Coefficient formula for `eulerTheta`: `coeff_m(ϑ_z f) = m * coeff_m(f)`. -/
 theorem laurentCoeff_eulerTheta (f : LaurentPolynomial R) (m : ℤ) :
     laurentCoeff (eulerTheta f) m = (m : R) * laurentCoeff f m := by
-  classical
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add g h ihg ihh =>
@@ -268,11 +265,11 @@ theorem laurentCoeff_eulerTheta (f : LaurentPolynomial R) (m : ℤ) :
 
 /-- Exact compatibility between `laurentDeriv` and `FormalLaurentResidue.fderiv`. -/
 theorem laurentCoeff_laurentDeriv_eq_fderiv (f : LaurentPolynomial R) :
-    laurentCoeff (laurentDeriv f) = QOU.Mathlib.FormalLaurentResidue.fderiv (laurentCoeff f) := by
+    laurentCoeff (laurentDeriv f) = FormalLaurentResidue.fderiv (laurentCoeff f) := by
   funext m
   rw [laurentDeriv_eq_eulerTheta_mul_T_neg_one, laurentCoeff_mul_T, sub_neg_eq_add,
     laurentCoeff_eulerTheta]
-  simp only [QOU.Mathlib.FormalLaurentResidue.fderiv]
+  simp only [FormalLaurentResidue.fderiv]
   rw [zsmul_eq_mul]
 
 /-- **Vanishing Constant Term of an Euler Derivative (`CT_z(ϑ_z f) = 0`):**
@@ -293,7 +290,6 @@ theorem algebraicResidue_laurentDeriv_eq_zero (f : LaurentPolynomial R) :
 /-- **Leibniz Derivation Law for `eulerTheta` (`ϑ_z(f g) = (ϑ_z f) g + f (ϑ_z g)`):** -/
 theorem eulerTheta_mul (f g : LaurentPolynomial R) :
     eulerTheta (f * g) = eulerTheta f * g + f * eulerTheta g := by
-  classical
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add f₁ f₂ ih₁ ih₂ =>

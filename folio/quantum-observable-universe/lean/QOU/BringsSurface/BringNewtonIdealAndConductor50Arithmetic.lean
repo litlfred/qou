@@ -519,7 +519,7 @@ noncomputable def mvNewtonPow (R : Type*) [CommRing R] (k : ℕ) : MvPolynomial 
   ∑ i : Fin 5, (MvPolynomial.X i) ^ k
 
 /-- Homogeneous Bring ideal `⟨p₁, p₂, p₃⟩ ◁ R[x₀, x₁, x₂, x₃, x₄]`. -/
-noncomputable def bringHomogeneousIdeal (R : Type*) [CommRing R] :
+def bringHomogeneousIdeal (R : Type*) [CommRing R] :
     Ideal (MvPolynomial (Fin 5) R) :=
   Ideal.span ({mvNewtonPow R 1, mvNewtonPow R 2, mvNewtonPow R 3} : Set (MvPolynomial (Fin 5) R))
 

@@ -354,7 +354,7 @@ def main():
     s0 = mp.mpf('0.8')
     xs = mp.exp(s0) - 1
     Fstar = s0 * mp.log(xs) + mp.polylog(2, 1 - mp.exp(s0))
-    ub = mp.findroot(lambda u: mp.log(1 + mp.exp(u)) - s0, 0)
+    ub = mp.log(xs)  # exact inverse (qou-sdx8): log(1 + e^u) = s  <=>  u = log(e^s - 1)
     Fnum = s0 * ub - (-mp.polylog(2, -mp.exp(ub)))
     print(f"  q = 1 only: F*(s) = s ln(e^s - 1) + Li2(1 - e^s); at s = 0.8: closed {e(Fstar, 18)} vs sup {e(Fnum, 18)}")
 

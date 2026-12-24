@@ -1,0 +1,21 @@
+Extending Rung 0's [lacunary $q$-series dichotomy](#rem:lacunary-qseries-logical-bridge) across the archimedean evaluation $q \mapsto 1/10$ turns each $\Pi_1$ or $\Sigma_2$ open problem into a statement that one explicit computable real number is algebraic or transcendental, translating quantifier complexity into diophantine approximation without bypassing the underlying barrier.
+
+**The digit tower over a commutative ring.** For a binary sequence $d_n \in \{0,1\}$ and any element $t$ of a commutative ring $R$, the partial sums $s_N = \sum_{n \le N,\ d_n = 1} t^{n!}$ agree modulo $(t^{(n+1)!})$ and form a compatible $t$-adic tower. Whenever no power of $t$ vanishes in $R$, the tower is eventually stationary if and only if $d_n$ is eventually zero.
+
+**The single archimedean Liouville step.** Specialising to $t = 1/10$ over $\mathbb{Q}$ with tail bound $2\cdot 10^{-(n+1)!}$ realises the real number $x_d = \sum_{d_n = 1} 10^{-n!}$. If only finitely many digits equal $1$, $x_d \in \mathbb{Q}$; if infinitely many digits equal $1$, each stage $s_N = a/10^{N!}$ satisfies $0 < |x_d - s_N| < 10^{-N!\,n}$ at $N = n + 1$, making $x_d$ a Liouville number and hence transcendental. Thus $x_d$ is algebraic if and only if $x_d \in \mathbb{Q}$, if and only if $d_n$ is eventually zero.
+
+**Riemann hypothesis ($\Pi_1$).** Davis, Matiyasevich and Robinson \cite{davismatiyasevichrobinson1976} define $\eta(p^k) = p$ on prime powers, $\eta(j) = 1$ otherwise, and $\delta(x) = \prod_{n<x}\prod_{j\le n}\eta(j)$, proving that the Riemann hypothesis holds if and only if $\bigl(H_{\delta(n)} - n^2/2\bigr)^2 < 36\,n^3$ for every $n \ge 1$, where $H_m$ is the $m$-th harmonic number. Setting $d_n = 1$ when all instances $1, \dots, n + 1$ hold defines $x_{\mathrm{RH}}$, yielding (conditional on the cited Davis--Matiyasevich--Robinson equivalence):
+$$
+  \mathrm{RH} \iff x_{\mathrm{RH}} \text{ is transcendental}, \qquad \neg\mathrm{RH} \iff x_{\mathrm{RH}} \in \mathbb{Q}.
+$$
+
+**P versus NP ($\Sigma_2$).** Clocked $\mathrm{P} = \mathrm{NP}$ asserts that some polynomial-time machine decides satisfiability across all input lengths. Advancing from candidate machine $j$ to $j + 1$ whenever $j$ fails on an input and setting $d_n = 1$ at each candidate change defines $x_{\mathrm{PNP}}$, which settles if and only if $\mathrm{P} = \mathrm{NP}$:
+$$
+  \mathrm{P} = \mathrm{NP} \iff x_{\mathrm{PNP}} \in \mathbb{Q} \iff x_{\mathrm{PNP}} \text{ is algebraic}, \qquad \mathrm{P} \neq \mathrm{NP} \iff x_{\mathrm{PNP}} \text{ is Liouville}.
+$$
+
+**Function-field $q$-series and internal $q$-Navier--Stokes.** Replacing $1/10$ by the formal parameter $q$ produces $X_d(q) = \sum_{d_n = 1} q^{(n+1)!} \in R[[q]]$, which is rational over $R(q)$ if and only if $d_n$ is eventually zero. Similarly, level-wise vanishing $\forall n,\ \mathrm{res}_\Sigma(\kappa_n) = 0$ of internal Yekutieli flow obstructions is a $\Pi_1$ predicate whose associated number $x_{\mathrm{NS}}$ is transcendental when every internal level vanishes and rational otherwise (carrying no implication for classical $\mathbb{R}^3$ Navier--Stokes).
+
+**Intrinsic growth counterparts.** Because $x_d$ is either rational or Liouville—never algebraic of degree $\ge 2$—folklore digit towers carry no motivic structure; genuine arithmetic-complexity connections enter instead through problem-native polynomial towers:
+- *Báez-Duarte tower for RH:* Báez-Duarte \cite{baezduarte2005} proves that RH holds if and only if $c_k = \sum_{j \le k} (-1)^j \binom{k}{j} \zeta(2j+2)^{-1} = O(k^{-3/4+\varepsilon})$ for all $\varepsilon > 0$, where Euler's even-zeta identity makes each $c_k$ a rational polynomial evaluated at the single period $\pi^{-2}$.
+- *Shub--Smale $\tau$-conjecture versus $q$-Pochhammer roots of unity:* In algebraic circuit complexity, the Shub--Smale $\tau$-conjecture \cite{shubsmale1995} (and its adelic refinement \cite{phillipsonrojas2010}) bounds the circuit size of $(X - 1)\cdots(X - n)$ from its $n$ distinct integer roots, implying $\mathrm{VP}^0 \neq \mathrm{VNP}^0$ \cite{burgisser2009}; by contrast, $(q; q)_n$ retains at most $\pm 1$ as integer roots while displacing all remaining roots to roots of unity $\zeta_k$, connecting Rung 1b's complexity tower directly to Rung 2a's cyclotomic tower.

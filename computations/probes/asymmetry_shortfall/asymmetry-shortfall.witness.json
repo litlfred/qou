@@ -1,0 +1,87 @@
+{
+  "probe": "asymmetry_shortfall",
+  "issue": 12270,
+  "data": {
+    "n_rows": 2484,
+    "n_chains": 121,
+    "a_kin_MeV": "8.025",
+    "overall_fraction": {
+      "base": "0.28073",
+      "M1": "0.66279"
+    },
+    "bands": {
+      "16-40": {
+        "n": 12,
+        "ame_c2A": "-75.169",
+        "model_c2A": "-44.177",
+        "base_fraction": "0.6368",
+        "M1_fraction": "1.094",
+        "post_M1_resid_c2A": "6.2866",
+        "medA": 29
+      },
+      "41-90": {
+        "n": 25,
+        "ame_c2A": "-78.793",
+        "model_c2A": "-30.302",
+        "base_fraction": "0.3538",
+        "M1_fraction": "0.7084",
+        "post_M1_resid_c2A": "-24.132",
+        "medA": 65
+      },
+      "91-150": {
+        "n": 30,
+        "ame_c2A": "-86.581",
+        "model_c2A": "-13.231",
+        "base_fraction": "0.1604",
+        "M1_fraction": "0.5123",
+        "post_M1_resid_c2A": "-39.127",
+        "medA": 121
+      },
+      "151-250": {
+        "n": 50,
+        "ame_c2A": "-102.67",
+        "model_c2A": "-16.095",
+        "base_fraction": "0.2058",
+        "M1_fraction": "0.591",
+        "post_M1_resid_c2A": "-37.484",
+        "medA": 201
+      }
+    },
+    "P3": {
+      "corr_resid_vs_A^-1/3": "0.96578",
+      "resid_by_band": [
+        "6.2866",
+        "-24.132",
+        "-39.127",
+        "-37.484"
+      ],
+      "monotone_growing_magnitude": false
+    },
+    "straddle": {
+      "n": 30,
+      "median_AME_c2": "-1.516",
+      "median_AME_cusp": "-1.7813",
+      "median_model_cusp": "-11.374",
+      "model_cusp_over_AME_cusp_median": "5.4888",
+      "M1_changes_model_cusp": false,
+      "AME_cusp_over_c2_in_[0.5,2]_fraction": "0.7",
+      "AME_cusp_over_c2_median": "1.0973",
+      "model_cusp_over_c2_median": "18.903"
+    },
+    "M4": {
+      "S0_linear_over_quadratic": "5.3595",
+      "T(T+1)_only": "1"
+    }
+  },
+  "scriptFile": "asymmetry_shortfall_probe.py",
+  "status": "diagnostic scope (a); preregistered; nothing wired; shell excluded; odd A",
+  "scriptHash": "78b7acc54152",
+  "scriptCommitSha": "unknown",
+  "commitSha": "f73fce17641fdec7175e2312aa5c172aa37c1072",
+  "engine": "python",
+  "computedAt": "2026-12-05T23:40:26.976741+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluator at q_at(85), proton pin"
+}

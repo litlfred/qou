@@ -1,0 +1,5 @@
+A=2 n=4: B(lowest channel)=1.5556241  B(highest channel)=1.2749467
+A=3 n=5: B(lowest channel)=1.3555609  B(highest channel)=1.4381102
+A=4 n=6: B(lowest channel)=1.63597  B(highest channel)=1.59575
+lowest: B3/B2=0.871394 B4/B2=1.05165  u3=-3.31131  u4=5.54747
+highest: B3/B2=1.12798 B4/B2=1.25162  u3=-2.38673  u4=3.49299

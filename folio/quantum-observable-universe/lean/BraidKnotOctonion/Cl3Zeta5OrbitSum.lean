@@ -12,7 +12,7 @@ K = 5 specialisation of Theorem B's closed-form orbit sum.
 
 namespace QOU.BraidKnot.Cl3Zeta5OrbitSum
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- **Proposition (`prop:cl3-zeta5-orbit-sum-identity`,
     arithmetic core).**

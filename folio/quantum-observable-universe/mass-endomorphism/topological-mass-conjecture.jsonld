@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Conjectural Topological Decomposition of Mass",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-quantum-dilogarithm"
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm"
   ],
   "tags": [
     "mass",
@@ -23,7 +23,7 @@
     "vortex",
     "holonomy"
   ],
-  "leanRef": "qou:QOU.TopologicalMass.TopologicalDecompositionMass",
+  "leanRef": "qou:QOU.TopologicalMass.TopologicalDecompositionMassOf",
   "text": "topological-mass-conjecture.md",
   "leanSource": "topological-mass-conjecture.lean",
   "provenance": "authored"

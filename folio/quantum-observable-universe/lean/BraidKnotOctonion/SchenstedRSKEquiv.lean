@@ -40,7 +40,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open YoungDiagram
 
@@ -73,4 +74,4 @@ noncomputable def rskEquiv (n : ℕ) :
     ((rskEquiv n) σ : Σ μ : YoungDiagram, QOU.Mathlib.StandardYoungTableau μ ×
       QOU.Mathlib.StandardYoungTableau μ) = rskPair σ := rfl
 
-end QOU.Mathlib.Schensted
+end Schensted

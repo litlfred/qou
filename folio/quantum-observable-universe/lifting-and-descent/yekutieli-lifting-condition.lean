@@ -68,7 +68,7 @@ The two fields `lift_of_zero` and `no_lift_of_nonzero` are the content of the
 definition. The construction below shows they are **satisfiable by derived
 theorems, not by assumption**: for any tower of central group extensions
 `1 → Aₙ → Eₙ → Gₙ → 1` and homomorphisms `φₙ : Hₙ →* Gₙ`, both fields are
-discharged by `QOU.CentralExtension.obstructionClass_eq_one_iff`. The
+discharged by `CentralExtension.obstructionClass_eq_one_iff`. The
 obstruction space is `∏ₙ H²(Hₙ, Aₙ)` (written additively), and level `n`
 places its class `κ(φₙ)` in the `n`-th factor.
 
@@ -76,7 +76,7 @@ This is the group-level (single-object groupoid) case of Yekutieli Thm 4.17;
 the gerbe-level case over a site is the subject of bean `qou-533l`, tiers
 T3–T4. -/
 
-open QOU.CentralExtension in
+open _root_.CentralExtension in
 /-- **Derived instance** of `def:yekutieli-lifting-condition` for a tower of
 central group extensions. No field is assumed: each is proved from the
 class-form lifting criterion. -/
@@ -115,9 +115,9 @@ section StackGerbeTower
 universe w' w v u
 
 open CategoryTheory Opposite
-open QOU.CentralExtension
-open QOU.CentralExtension.CechGerbe
-open QOU.MathlibExt.StackGerbe
+open _root_.CentralExtension
+open _root_.CentralExtension.CechGerbe
+open StackGerbe
 open MathlibExt.GerbeCentralExtensionAndCocycleComparison
 open MathlibExt.StackGerbeCentralExtensionTheorem417
 

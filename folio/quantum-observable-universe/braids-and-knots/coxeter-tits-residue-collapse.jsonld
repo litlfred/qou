@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-coxeter-strong-exchange",
     "papers/quantum-observable-universe/blocks/prop-coxeter-parabolic-transversal"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-coxeter-tits-residue-collapse"
+  ],
   "cites": [
     "references/kassel1995",
     "references/jones1987"

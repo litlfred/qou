@@ -24,12 +24,12 @@
  * Exit 0 iff every named block passes (0 hits).
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { checkBaseRingMinimal } from "../folio-assistant/folio-assistant-sci/pipeline/qa-checkers-wall.ts";
+import { checkBaseRingMinimal } from "../folio-assistant-sci/pipeline/qa-checkers-wall.ts";
 import {
   resolveCanonicalLean,
   type LakeTreeCache,
-} from "../folio-assistant/cat-harness-tools/pipeline/qa-utils.ts";
-import { configureLeanPackages } from "../folio-assistant/folio-assistant-sci/pipeline/lean-formal-ref";
+} from "../cat-harness-tools/pipeline/qa-utils.ts";
+import { configureLeanPackages } from "../folio-assistant-sci/pipeline/lean-formal-ref";
 import { LEAN_PACKAGES } from "../schemas/lean-packages";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

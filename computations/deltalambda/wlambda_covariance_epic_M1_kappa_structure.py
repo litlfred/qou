@@ -102,6 +102,13 @@ FINDING 1, that the first and second hook power sums are positively correlated.
 That is a strictly weaker target than pinning kappa, and it is the target this
 probe recommends. NOT PROVED HERE -- rho -> 1 is measured, over n = 100..1600.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import random
 import time
@@ -110,6 +117,10 @@ from fractions import Fraction as F
 from pathlib import Path
 
 from mpmath import mp, mpf, nstr
+import sys as _sys_cfc
+import sympy as sp
+_sys_cfc.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from closed_form_cuts import T, rational_series_exact, to_mpf, u_hat_exact, u_hat_named  # noqa: E402
 
 mp.dps = 30
 
@@ -225,20 +236,20 @@ def main():
     # series starts at m = 2, so only m = 3 survives: e_3 = pi/8.
     var_c = (64 / mp.pi ** 2) * (mp.pi / 8) ** 2 / 3
     sigma_c_pred = mp.sqrt(var_c)
-    dec_err = mp.quad(
-        lambda t: abs(mp.cos(t) ** 2 * mp.sin(t)
-                      - (mp.sin(t) + mp.sin(3 * t)) / 4), [0, mp.pi])
+    # EXACT (sympy), not quadrature (milestone qou-sdx0, bean sdx9): the product-to-
+    # sum identity is checked symbolically and each e_m is an exact antiderivative.
+    dec_err = mpf(0) if sp.simplify(sp.expand_trig(
+        sp.cos(T) ** 2 * sp.sin(T) - (sp.sin(T) + sp.sin(3 * T)) / 4)) == 0 else mpf(1)
     e_err = mpf(0)
     for m in (2, 3, 4, 5):
-        q = mp.quad(lambda t, m=m: mp.cos(t) ** 2 * mp.sin(t) * mp.sin(m * t),
-                    [0, mp.pi])
+        q = to_mpf(sp.pi / 2 * u_hat_exact([(sp.cos(T) ** 2, 0, sp.pi)], m))
         e_err = max(e_err, abs(q - (mp.pi / 8 if m == 3 else mpf(0))))
     checks.append({
         "name": "FINDING 3: sigma_c = 1/sqrt(3), derived from Kerov",
         "pass": (abs(sigma_c_pred - 1 / mp.sqrt(3)) < mpf(1) / 10 ** 12
                  and dec_err < mpf(1) / 10 ** 12 and e_err < mpf(1) / 10 ** 12),
         "detail": (
-            f"cos^2 t sin t = (sin t + sin 3t)/4 (quadrature residual "
+            f"cos^2 t sin t = (sin t + sin 3t)/4 (sympy identity residual "
             f"{nstr(dec_err, 3)}), so against the sine series only m = 3 "
             f"survives -- m = 1 is absent because Ivanov-Olshanski starts at "
             f"m = 2. CONTROL: the mode integrals at m = 2,3,4,5 match "
@@ -336,8 +347,7 @@ def main():
     })
 
     ms = (time.monotonic_ns() - t0) // 1_000_000
-    Path(__file__).with_name("m1-kappa-structure.witness.json").write_text(
-        json.dumps({
+    atomic_write_json(Path(__file__).with_name("m1-kappa-structure.witness.json"), {
         "q0Anchor": "independent",
         "q0AnchorReason": "No substrate pin enters this computation: neither the producer nor its transitive import cone inside computations/ references q_at, q_muon_at, Q_50_DIGIT_STR, q_parameter or resolve_q0_anchor outside comments (AST import-cone walk, 2026-09-03). The probe computes: M_1>0: the structure of kappa -- sign reduces to a CORRELATION sign.",
             "probe": "m1_kappa_structure", "bean": ["qou-t6hc", "qou-k5r5"],
@@ -346,7 +356,7 @@ def main():
             "sampled": rows, "checks": checks,
             "passed": sum(1 for c in checks if c["pass"]),
             "total": len(checks), "ms": int(ms),
-        }, indent=1) + "\n")
+        }, indent=1, ensure_ascii=True)
     for c in checks:
         print(("  PASS  " if c["pass"] else "  FAIL  ") + c["name"] + " -- " + c["detail"])
     print()

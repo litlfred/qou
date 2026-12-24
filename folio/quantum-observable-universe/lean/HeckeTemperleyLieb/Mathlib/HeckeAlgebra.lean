@@ -26,14 +26,11 @@ smallest API the QOU substrate consumes:
 
 1. `IwahoriHeckeAlgebra n q` (a `class`) — abstract carrier with
    the braid + Hecke relations as fields.
-2. `MarkovTrace` (a `class`) — the unique trace satisfying the
-   Markov-axiom `tr_M(x · σ_n) = z · tr_M(x)` plus
-   `tr_M(1) = 1`.
-3. `WedderburnDecomposition` (a `class`) — at generic `q`,
-   `H_n(q) ≅ ⊕_{λ ⊢ n} M_{d_λ}(R)`.
-4. `WenzlBridge` (a `class`) — the central-character expansion
-   `tr_M(σ_w) = Σ_λ y_λ · χ_λ(σ_w)` with closed-form
-   `y_λ = dim_q(λ) · d_λ / [n]_q!`.
+2. The abstract `MarkovTrace`, `WedderburnDecomposition` and `WenzlBridge`
+   classes that used to sit here were retired to fsh-guts on 2026-12-07
+   (bean `qou-ar7f`): they shadowed the concrete development
+   (`QOU.SchurWeyl.Hecke`, `SeminormalRep.wtrace`, `QOU.Hecke.WedderburnDecomp`)
+   and their only model was the one-element algebra.
 
 **Class structure**: each is a `class` in AGENTS.md §3b-cond
 form so downstream theorems take `[Instance]` hypotheses and
@@ -101,35 +98,6 @@ class IwahoriHeckeAlgebra (R : Type u) [CommRing R] (n : ℕ) (q : R) where
 
 attribute [instance] IwahoriHeckeAlgebra.carrier_addCommGroup
 
-/-- Abstract Markov trace on `H_n(q)`.  The class wraps the
-    Jones–Wenzl uniqueness theorem: at generic `q`, the unique
-    trace `tr_M : H_n(q) → R` satisfying
-      (i) `tr_M(1) = 1`, and
-      (ii) `tr_M(x · σ_n) = z · tr_M(x)` (Markov axiom)
-    is the Jones–Markov trace.  The class field
-    `markov_axiom_holds` packages both. -/
-class MarkovTrace (R : Type u) [CommRing R] (n : ℕ) (q z : R)
-    [H : IwahoriHeckeAlgebra R n q] where
-  /-- The trace map. -/
-  trace : H.carrier → R
-  /-- Normalisation: `tr_M(1) = 1`. -/
-  trace_one : trace H.one = 1
-  /-- **The Markov axiom**: `tr_M(x · σ_{n-1}) = z · tr_M(x)`, for the LAST
-      generator.
-
-      "Last" is a hypothesis on the underlying naturals (`i + 2 = n`) rather
-      than `Fin` arithmetic, for the reason recorded at `IwahoriHeckeAlgebra.braid`:
-      `n - 1` is truncated subtraction and an on-the-nose top index wraps.  At
-      `n ≤ 1` there is no generator and `Fin (n - 1)` is empty, so the field is
-      vacuously true there — correctly, since `H_0` and `H_1` have no Markov
-      peel to perform.
-
-      Was `markov_axiom : Prop` with a sibling `markov_axiom_holds`, i.e. a
-      proposition the instance CHOSE.  Its own docstring called itself a
-      "placeholder shape". -/
-  markov_axiom : ∀ (x : H.carrier) (i : Fin (n - 1)), (i : ℕ) + 2 = n →
-    trace (H.mul x (H.sigma i)) = z * trace x
-
 /-- **Standard-Young-tableau count** `d_λ = #SYT(λ)`, together with the Burnside/RSK identity
 `∑_{λ ⊢ n} d_λ² = n!`.
 
@@ -166,58 +134,6 @@ class StandardYoungCount (n : ℕ) where
   /-- **Burnside/RSK**: `∑_{λ ⊢ n} d_λ² = n!`, stated rather than nominated. -/
   squares_sum : ∑ lam : Nat.Partition n, (dim lam) ^ 2 = n.factorial
 
-/-- **Wedderburn decomposition** at generic `q`: `H_n(q) ≅
-    ⊕_{λ ⊢ n} M_{d_λ}(R)`.  Encoded as a class hypothesis
-    asserting the existence of block-projection idempotents
-    `p_λ` summing to `1` and pairwise orthogonal. -/
-class WedderburnDecomposition (R : Type u) [CommRing R] (n : ℕ) (q : R)
-    [H : IwahoriHeckeAlgebra R n q] where
-  /-- The block-projection idempotents `p_λ ∈ H_n(q)`.
-
-      Indexed by `Nat.Partition n`, not `ℕ`.  The change is forced by writing
-      the real `blocks_sum` below — a sum over blocks needs a finite index, and
-      `ℕ → H.carrier` cannot express one.  This is the same move the
-      `StandardYoungCount` docstring above records for its own repair; the
-      index is the partition set in both cases because that is what indexes the
-      Wedderburn blocks of `H_n(q)`. -/
-  block_proj : Nat.Partition n → H.carrier
-  /-- **Completeness**: `Σ_λ p_λ = 1`. -/
-  blocks_sum : ∑ lam : Nat.Partition n, block_proj lam = H.one
-  /-- **Pairwise orthogonality**: `p_λ · p_μ = 0` for `λ ≠ μ`. -/
-  blocks_orthogonal : ∀ lam mu : Nat.Partition n, lam ≠ mu →
-    H.mul (block_proj lam) (block_proj mu) = 0
-  /-- **Idempotence**: `p_λ² = p_λ`.  The class docstring called these
-      "idempotents" and nothing said so; now something does. -/
-  blocks_idem : ∀ lam : Nat.Partition n,
-    H.mul (block_proj lam) (block_proj lam) = block_proj lam
-
-/-- The **Wenzl-bridge formula**: `tr_M(T_w) = Σ_λ y_λ ·
-    χ_λ(T_w)` with closed-form `y_λ = dim_q(λ) · d_λ / [n]_q!`.
-
-    This class supplies the concrete `y_λ`-coefficient function
-    plus the bridge identity (as a Prop placeholder; concrete
-    instances at generic `q` discharge it from
-    `WedderburnDecomposition` + `MarkovTrace` uniqueness). -/
-class WenzlBridge (R : Type u) [CommRing R] (n : ℕ) (q z : R)
-    [H : IwahoriHeckeAlgebra R n q]
-    [_M : MarkovTrace R n q z]
-    [W : WedderburnDecomposition R n q] where
-  /-- The Jones-Markov central coefficient `y_λ : R`, indexed by partitions to
-      match `WedderburnDecomposition.block_proj`. -/
-  y_coeff : Nat.Partition n → R
-  /-- The irreducible characters `χ_λ : H_n(q) → R`.
-
-      A new field, and it is what writing the real identity costs: the bridge
-      is a statement ABOUT the characters, and the class named them in its
-      docstring while carrying no way to refer to them. -/
-  chi : Nat.Partition n → H.carrier → R
-  /-- **The Wenzl bridge**: `tr_M(x) = Σ_λ y_λ · χ_λ(x)`.
-
-      Was `bridge_identity : Prop` with a sibling witness — the instance chose
-      the identity.  `_M` is now used rather than merely bound. -/
-  bridge : ∀ x : H.carrier,
-    _M.trace x = ∑ lam : Nat.Partition n, y_coeff lam * chi lam x
-
 /-- **Trivial model of the Hecke class** — every field is filled with the
     structurally-trivial value (`carrier := PUnit`, all three relations
     `:= True`).  Genuine models at `R = ℚ(q)` arrive when Mathlib's
@@ -241,7 +157,7 @@ class WenzlBridge (R : Type u) [CommRing R] (n : ℕ) (q z : R)
     As a `def` the trivial model stays available to anyone who deliberately
     wants it (`letI := triv_hecke R n q`), and nothing is discharged behind
     a caller's back.  Blast radius of the demotion, measured: **one** error,
-    `triv_wedderburn` below, fixed in place.  Nothing else in the corpus
+    `triv_wedderburn` (retired 2026-12-07, bean `qou-ar7f`), fixed in place.  Nothing else in the corpus
     depended on the global resolution.
 
     Probe: `docs/audits/2026-08-23-trivial-global-instance-probe.lean`. -/
@@ -264,108 +180,11 @@ def triv_hecke (R : Type u) [CommRing R] (n : ℕ) (q : R) :
   braid _ _ _ := Subsingleton.elim _ _
   far_commute _ _ _ := Subsingleton.elim _ _
 
-/-- Trivial Wedderburn decomposition over the trivial Hecke carrier.
-
-    Demoted from `instance` to `def` alongside `triv_hecke`, for the same
-    reason and with the same evidence — before the change,
-    `#synth WedderburnDecomposition ℤ 3 1` answered `triv_wedderburn ℤ 3 1`,
-    so this step of the canonical derivation chain also had an inert Lean
-    hypothesis.
-
-    The instance binder is what the demotion cost: `WedderburnDecomposition
-    R n q` takes an `[IwahoriHeckeAlgebra R n q]`, which resolution used to
-    supply from the global `triv_hecke`. It is now a hypothesis, so a caller
-    wanting the fully-trivial pair writes `triv_wedderburn R n q
-    (self := triv_hecke R n q)` and the dependence is visible at the use site
-    rather than inferred behind it.
-
-    (A `letI := triv_hecke R n q` in the *type* does not work: it binds for the
-    ascription but not for the `where` fields, which elaborate against the
-    class and need the instance again.)
-
-    ## 2026-09-07: it is no longer generic in the Hecke model, and that is a
-    ## finding, not an inconvenience
-
-    This used to take an arbitrary `[self : IwahoriHeckeAlgebra R n q]` and set
-    `block_proj _ := self.one`.  It could, because `blocks_sum_to_one` and
-    `blocks_orthogonal` were `Prop` fields it answered with `True`.
-
-    With the real statements it cannot, and the reason is mathematics rather
-    than plumbing: over an arbitrary carrier, `∑_{λ ⊢ n} 1 = 1` says `p(n) · 1
-    = 1`, and `1 · 1 = 0` says `1 = 0`.  Both are false in any Hecke model with
-    more than one element.  **There is no trivial Wedderburn decomposition of a
-    nontrivial algebra** — which is exactly right, and was invisible while the
-    fields were variables.
-
-    So it now carries `[Subsingleton self.carrier]`, which is the precise
-    hypothesis under which a trivial decomposition exists.  The generic form is
-    kept — this is not pinned to `triv_hecke` — but a caller who wants it must
-    now say that their algebra has one element, rather than asserting something
-    false about it without being told.  `triv_hecke` satisfies it; nothing else
-    in the corpus does. -/
-def triv_wedderburn (R : Type u) [CommRing R] (n : ℕ) (q : R)
-    [self : IwahoriHeckeAlgebra R n q] [Subsingleton self.carrier] :
-    WedderburnDecomposition R n q where
-  -- The projector still lands in `self.carrier`, and its unit is the only
-  -- element the class provides — the honest reading of "trivial projector".
-  block_proj _ := self.one
-  blocks_sum := Subsingleton.elim _ _
-  blocks_orthogonal _ _ _ := Subsingleton.elim _ _
-  blocks_idem _ := Subsingleton.elim _ _
-
 /-- The trivial Hecke model does satisfy that hypothesis, so the pair is still
     constructible — and only there.  Recorded as a `def` so the claim is
     checked rather than asserted in a docstring. -/
 def triv_hecke_carrier_subsingleton (R : Type u) [CommRing R] (n : ℕ) (q : R) :
     Subsingleton (triv_hecke R n q).carrier := inferInstanceAs (Subsingleton PUnit)
-
-/-! ### What encoding these three does NOT establish
-
-`IwahoriHeckeAlgebra` got both halves on 2026-09-07: real relations AND
-`H3.heckeAlgebra`, a model on a carrier where `σ₁ ≠ 1`.  **`MarkovTrace`,
-`WedderburnDecomposition` and `WenzlBridge` have only the first half.**
-
-Their only model is the trivial one, and `triv_wedderburn` now says so in its
-type (`[Subsingleton self.carrier]`).  By the `qou-z9ws` inhabitation
-discriminator that means the same thing it meant before: satisfying these
-constraints over a one-element carrier is evidence the axioms are consistent
-and no evidence that they constrain anything, so a `[WedderburnDecomposition
-…]`-conditional theorem is still dischargeable by an algebra with one element.
-
-The encoding is still strictly better than what it replaced — the class now
-*says* which proposition it means, so the statement can be read, cited and
-contradicted, none of which was possible while an instance chose it.  But it is
-half the repair, and calling it done would be the exact over-claim this file's
-own docstrings kept making.
-
-What the missing half needs, concretely:
-
-* **Wedderburn** — the three `H_3` block projectors (`e_[3]`, `e_[2,1]`,
-  `e_[1,1,1]`, the q-symmetrizer family whose formulas are written out below)
-  as elements of `H3Carrier R`, plus `blocks_sum`, `blocks_orthogonal` and
-  `blocks_idem` proved of them in `H3.mul`.  Real work: the projectors carry
-  the Poincaré-polynomial denominators, so it needs `P(q)` invertible.
-* **MarkovTrace** — `H3.markovTrace` already exists in this file with
-  `trace_one` proved; what is missing is the peel identity `tr_M(x · σ₂) = z ·
-  tr_M(x)` for every `x`, which is six coefficient equations.
-* **WenzlBridge** — needs the characters `χ_λ`, so it is downstream of the
-  Wedderburn blocks.
-
-Tracked as bean `qou-9yt9`.  Do not read the tightened fields as a claim that
-these three are now non-vacuous; they are not, and the one carrier that is says
-so by exhibiting a witness rather than by asserting it. -/
-
-/-! **No trivial `MarkovTrace` instance is provided** because over
-    a generic `CommRing R`, the normalisation `tr_M(1) = 1`
-    forbids the constant-zero map (`0 ≠ 1`).  Genuine Markov-trace
-    instances arrive over `ℚ(q)` once Mathlib's Iwahori–Hecke
-    representation theory lands.  Downstream `WenzlBridge` requires
-    a `MarkovTrace` instance, so its trivial form likewise waits.
-
-    Callers that need `[MarkovTrace R n q z]` for a placeholder R
-    can supply a one-off instance over a trivial `Subsingleton`
-    ring; this is the §3b-cond escape hatch documented in
-    AGENTS.md §3b. -/
 
 /-! ### Concrete instance hooks for small n
 
@@ -441,33 +260,33 @@ def one (R : Type u) [CommRing R] : H2Carrier R := (1, 0)
 def sigma (R : Type u) [CommRing R] : H2Carrier R := (0, 1)
 
 /-- Multiplication on `H_2(q)`: derived from the Hecke relation
-    `σ_1² = (q - q⁻¹) σ_1 + 1`. -/
-def mul {R : Type u} [Field R] (q : R)
+    `σ_1² = (q - Ring.inverse q) σ_1 + 1`. -/
+noncomputable def mul {R : Type u} [CommRing R] (q : R)
     (x y : H2Carrier R) : H2Carrier R :=
   (x.1 * y.1 + x.2 * y.2,
-   x.1 * y.2 + x.2 * y.1 + x.2 * y.2 * (q - q⁻¹))
+   x.1 * y.2 + x.2 * y.1 + x.2 * y.2 * (q - Ring.inverse q))
 
 end H2
 
 /-- Identity: `1 · σ_1 = σ_1`. -/
-theorem one_mul_sigma {R : Type u} [Field R] (q : R) :
+theorem one_mul_sigma {R : Type u} [CommRing R] (q : R) :
     H2.mul q (H2.one R) (H2.sigma R) = H2.sigma R := by
-  show (1 * 0 + 0 * 1, 1 * 1 + 0 * 0 + 0 * 1 * (q - q⁻¹)) = (0, 1)
+  show (1 * 0 + 0 * 1, 1 * 1 + 0 * 0 + 0 * 1 * (q - Ring.inverse q)) = (0, 1)
   simp
 
 /-- Identity: `σ_1 · 1 = σ_1`. -/
-theorem sigma_mul_one {R : Type u} [Field R] (q : R) :
+theorem sigma_mul_one {R : Type u} [CommRing R] (q : R) :
     H2.mul q (H2.sigma R) (H2.one R) = H2.sigma R := by
-  show (0 * 1 + 1 * 0, 0 * 0 + 1 * 1 + 1 * 0 * (q - q⁻¹)) = (0, 1)
+  show (0 * 1 + 1 * 0, 0 * 0 + 1 * 1 + 1 * 0 * (q - Ring.inverse q)) = (0, 1)
   simp
 
-/-- Hecke relation `σ_1² = (q - q⁻¹) · σ_1 + 1`: in carrier form,
-    `H2.mul q σ σ = ((q - q⁻¹), 1) · σ + (1, 0)` ... actually
-    `σ_1² = 1 · 1 + (q - q⁻¹) · σ_1`, so the carrier value is
-    `(1, q - q⁻¹)`. -/
-theorem sigma_sq_eq {R : Type u} [Field R] (q : R) :
-    H2.mul q (H2.sigma R) (H2.sigma R) = (1, q - q⁻¹) := by
-  show (0 * 0 + 1 * 1, 0 * 1 + 1 * 0 + 1 * 1 * (q - q⁻¹)) = (1, q - q⁻¹)
+/-- Hecke relation `σ_1² = (q - Ring.inverse q) · σ_1 + 1`: in carrier form,
+    `H2.mul q σ σ = ((q - Ring.inverse q), 1) · σ + (1, 0)` ... actually
+    `σ_1² = 1 · 1 + (q - Ring.inverse q) · σ_1`, so the carrier value is
+    `(1, q - Ring.inverse q)`. -/
+theorem sigma_sq_eq {R : Type u} [CommRing R] (q : R) :
+    H2.mul q (H2.sigma R) (H2.sigma R) = (1, q - Ring.inverse q) := by
+  show (0 * 0 + 1 * 1, 0 * 1 + 1 * 0 + 1 * 1 * (q - Ring.inverse q)) = (1, q - Ring.inverse q)
   simp
 
 /-! ### Markov trace on H_2 (concrete)
@@ -642,33 +461,33 @@ def H3.smul {R : Type u} [CommRing R] (a : R) (x : H3Carrier R) : H3Carrier R :=
     - `σ_1 · σ_2 σ_1 = σ_1 σ_2 σ_1` (basis position 6).
     - `σ_1 · σ_1 σ_2 σ_1 = (q-q⁻¹) σ_1 σ_2 σ_1 + σ_2 σ_1`
       (positions 5, 6). -/
-def H3.mulSigma1 {R : Type u} [Field R] (q : R) (x : H3Carrier R) :
+noncomputable def H3.mulSigma1 {R : Type u} [CommRing R] (q : R) (x : H3Carrier R) :
     H3Carrier R :=
   (x.2.1,
-   x.1 + x.2.1 * (q - q⁻¹),
+   x.1 + x.2.1 * (q - Ring.inverse q),
    x.2.2.2.1,
-   x.2.2.1 + x.2.2.2.1 * (q - q⁻¹),
+   x.2.2.1 + x.2.2.2.1 * (q - Ring.inverse q),
    x.2.2.2.2.2,
-   x.2.2.2.2.1 + x.2.2.2.2.2 * (q - q⁻¹))
+   x.2.2.2.2.1 + x.2.2.2.2.2 * (q - Ring.inverse q))
 
 /-- **Left-multiplication by `σ_2`**: linear map on the carrier.
     Case analysis (using the braid relation `σ_2 σ_1 σ_2 =
     σ_1 σ_2 σ_1` to reduce `σ_2 · σ_1 σ_2`):
     - `σ_2 · 1 = σ_2` (position 3).
     - `σ_2 · σ_1 = σ_2 σ_1` (position 5).
-    - `σ_2 · σ_2 = (q-q⁻¹) σ_2 + 1` (positions 1, 3).
+    - `σ_2 · σ_2 = (q-Ring.inverse q) σ_2 + 1` (positions 1, 3).
     - `σ_2 · σ_1 σ_2 = σ_1 σ_2 σ_1` (braid; position 6).
-    - `σ_2 · σ_2 σ_1 = (q-q⁻¹) σ_2 σ_1 + σ_1` (positions 2, 5).
-    - `σ_2 · σ_1 σ_2 σ_1 = (q-q⁻¹) σ_1 σ_2 σ_1 + σ_1 σ_2`
+    - `σ_2 · σ_2 σ_1 = (q-Ring.inverse q) σ_2 σ_1 + σ_1` (positions 2, 5).
+    - `σ_2 · σ_1 σ_2 σ_1 = (q-Ring.inverse q) σ_1 σ_2 σ_1 + σ_1 σ_2`
       (positions 4, 6). -/
-def H3.mulSigma2 {R : Type u} [Field R] (q : R) (x : H3Carrier R) :
+noncomputable def H3.mulSigma2 {R : Type u} [CommRing R] (q : R) (x : H3Carrier R) :
     H3Carrier R :=
   (x.2.2.1,
    x.2.2.2.2.1,
-   x.1 + x.2.2.1 * (q - q⁻¹),
+   x.1 + x.2.2.1 * (q - Ring.inverse q),
    x.2.2.2.2.2,
-   x.2.1 + x.2.2.2.2.1 * (q - q⁻¹),
-   x.2.2.2.1 + x.2.2.2.2.2 * (q - q⁻¹))
+   x.2.1 + x.2.2.2.2.1 * (q - Ring.inverse q),
+   x.2.2.2.1 + x.2.2.2.2.2 * (q - Ring.inverse q))
 
 /-- **Hecke relation on σ_1**: `H3.mulSigma1 σ_1 = (q - q⁻¹) · σ_1 + 1`.
 
@@ -677,14 +496,14 @@ def H3.mulSigma2 {R : Type u} [Field R] (q : R) (x : H3Carrier R) :
 theorem H3.sigma1_sq_eq (q : ℝ) :
     H3.mulSigma1 q (H3.sigma1 ℝ) = (1, q - q⁻¹, 0, 0, 0, 0) := by
   unfold H3.mulSigma1 H3.sigma1
-  simp
+  simp [Ring.inverse_eq_inv']
 
 /-- **Hecke relation on σ_2**: `H3.mulSigma2 σ_2 = (q - q⁻¹) · σ_2 + 1`.
     Carrier form: positions `(1, 0, q - q⁻¹, 0, 0, 0)`. -/
 theorem H3.sigma2_sq_eq (q : ℝ) :
     H3.mulSigma2 q (H3.sigma2 ℝ) = (1, 0, q - q⁻¹, 0, 0, 0) := by
   unfold H3.mulSigma2 H3.sigma2
-  simp
+  simp [Ring.inverse_eq_inv']
 
 /-- **Braid relation**: `σ_1 σ_2 σ_1 = σ_2 σ_1 σ_2`.  Both sides
     reduce to basis position 6 (the longest element of `S_3`). -/
@@ -699,7 +518,7 @@ theorem H3.braid_relation (q : ℝ) :
     + a₃·σ_2 + a₄·σ_1σ_2 + a₅·σ_2σ_1 + a₆·σ_1σ_2σ_1`, with
     each basis-element-times-y computed by iterated generator
     action. -/
-def H3.mul {R : Type u} [Field R] (q : R) (x y : H3Carrier R) :
+noncomputable def H3.mul {R : Type u} [CommRing R] (q : R) (x y : H3Carrier R) :
     H3Carrier R :=
   let c1 := H3.smul x.1 y                                    -- 1 · y
   let c2 := H3.smul x.2.1 (H3.mulSigma1 q y)                 -- σ_1 · y
@@ -714,7 +533,7 @@ def H3.mul {R : Type u} [Field R] (q : R) (x y : H3Carrier R) :
   H3.add c1 (H3.add c2 (H3.add c3 (H3.add c4 (H3.add c5 c6))))
 
 /-- Identity law: `1 · y = y`. -/
-theorem H3.one_mul {R : Type u} [Field R] (q : R) (y : H3Carrier R) :
+theorem H3.one_mul {R : Type u} [CommRing R] (q : R) (y : H3Carrier R) :
     H3.mul q (H3.one R) y = y := by
   unfold H3.mul H3.one H3.smul H3.add
   obtain ⟨_, _, _, _, _, _⟩ := y
@@ -724,7 +543,7 @@ theorem H3.one_mul {R : Type u} [Field R] (q : R) (y : H3Carrier R) :
 immediate from the basis decomposition, this needs the six generator-action maps
 to send `1` to the right basis vector — which is exactly what makes the basis
 *ordering* above correct. -/
-theorem H3.mul_one {R : Type u} [Field R] (q : R) (x : H3Carrier R) :
+theorem H3.mul_one {R : Type u} [CommRing R] (q : R) (x : H3Carrier R) :
     H3.mul q x (H3.one R) = x := by
   obtain ⟨a1, a2, a3, a4, a5, a6⟩ := x
   simp only [H3.mul, H3.one, H3.mulSigma1, H3.mulSigma2, H3.smul, H3.add,
@@ -732,7 +551,7 @@ theorem H3.mul_one {R : Type u} [Field R] (q : R) (x : H3Carrier R) :
   refine ⟨by ring, by ring, by ring, by ring, by ring, by ring⟩
 
 /-- **Associativity of `H3.mul`.**  Each of the six output coefficients is a
-polynomial in the eighteen input coefficients and `q - q⁻¹`, so `ring` settles it
+polynomial in the eighteen input coefficients and `q - Ring.inverse q`, so `ring` settles it
 componentwise.
 
 That it *is* an identity is the content: it fails for an arbitrary pair of `6 × 6`
@@ -745,7 +564,7 @@ This is a statement about *this* table.  The tree's other `H₃(q)` —
 `Algebra`, `wedderburn₃`, and the `QOU.Hecke.HeckeAlgebra` instance live — is a
 different normal-form basis with its own `mulNF₃_assoc`.  Neither implies the
 other without a change of basis. -/
-theorem H3.mul_assoc {R : Type u} [Field R] (q : R) (x y z : H3Carrier R) :
+theorem H3.mul_assoc {R : Type u} [CommRing R] (q : R) (x y z : H3Carrier R) :
     H3.mul q (H3.mul q x y) z = H3.mul q x (H3.mul q y z) := by
   obtain ⟨a1, a2, a3, a4, a5, a6⟩ := x
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := y
@@ -753,11 +572,12 @@ theorem H3.mul_assoc {R : Type u} [Field R] (q : R) (x y z : H3Carrier R) :
   simp only [H3.mul, H3.mulSigma1, H3.mulSigma2, H3.smul, H3.add, Prod.mk.injEq]
   refine ⟨by ring, by ring, by ring, by ring, by ring, by ring⟩
 
-/-! ### The H_3 relations in `H3.mul` form, over an arbitrary field
+/-! ### The H_3 relations in `H3.mul` form, over an arbitrary commutative ring
 
 `H3.sigma1_sq_eq`, `H3.sigma2_sq_eq` and `H3.braid_relation` above are stated over
 `ℝ` and in *generator-action* form (`H3.mulSigma1 q (H3.sigma1 ℝ) = …`).  These
-three are their counterparts over an arbitrary field and as equations in the
+three are their counterparts over an arbitrary commutative ring (with
+`q⁻¹` read as `Ring.inverse q`, which is `q⁻¹` over a field) and as equations in the
 multiplication — the form a ring-level statement of the presentation asks for.
 
 They come from the retired `QOU.Hecke.InstanceH3` (bean qou-ti7p), which used
@@ -767,23 +587,23 @@ synonym for `H3Carrier R`.  That carrier is gone —
 `IsHeckeOfFullRank K 3` holds of the same carrier — but the relations are about
 `H3.mul`, so they belong here. -/
 
-theorem H3.sigma1_sq_mul {R : Type u} [Field R] (q : R) :
+theorem H3.sigma1_sq_mul {R : Type u} [CommRing R] (q : R) :
     H3.mul q (H3.sigma1 R) (H3.sigma1 R)
-      = (q - q⁻¹) • H3.sigma1 R + H3.one R := by
+      = (q - Ring.inverse q) • H3.sigma1 R + H3.one R := by
   simp only [H3.mul, H3.sigma1, H3.one, H3.mulSigma1, H3.mulSigma2, H3.smul,
     H3.add, Prod.smul_mk, smul_eq_mul, Prod.mk_add_mk, Prod.mk.injEq]
   refine ⟨by ring, by ring, by ring, by ring, by ring, by ring⟩
 
-theorem H3.sigma2_sq_mul {R : Type u} [Field R] (q : R) :
+theorem H3.sigma2_sq_mul {R : Type u} [CommRing R] (q : R) :
     H3.mul q (H3.sigma2 R) (H3.sigma2 R)
-      = (q - q⁻¹) • H3.sigma2 R + H3.one R := by
+      = (q - Ring.inverse q) • H3.sigma2 R + H3.one R := by
   simp only [H3.mul, H3.sigma2, H3.one, H3.mulSigma1, H3.mulSigma2, H3.smul,
     H3.add, Prod.smul_mk, smul_eq_mul, Prod.mk_add_mk, Prod.mk.injEq]
   refine ⟨by ring, by ring, by ring, by ring, by ring, by ring⟩
 
 /-- **The braid relation** `σ₁σ₂σ₁ = σ₂σ₁σ₂` as an equation in `H3.mul`: both
 sides are the longest element of `S₃`, basis position 6. -/
-theorem H3.braid_mul {R : Type u} [Field R] (q : R) :
+theorem H3.braid_mul {R : Type u} [CommRing R] (q : R) :
     H3.mul q (H3.mul q (H3.sigma1 R) (H3.sigma2 R)) (H3.sigma1 R)
       = H3.mul q (H3.mul q (H3.sigma2 R) (H3.sigma1 R)) (H3.sigma2 R) := by
   simp only [H3.mul, H3.sigma1, H3.sigma2, H3.mulSigma1, H3.mulSigma2, H3.smul,
@@ -810,7 +630,7 @@ proved beside a class that could not consume them.
 
 **No genericity hypothesis is needed, and the first draft of this section
 carried one that was unused.**  `q ≠ 0` was written in on the expectation that
-`Ring.inverse q = q⁻¹` would require it; over a `GroupWithZero` the two agree
+`Ring.inverse q = Ring.inverse q` would require it; over a `GroupWithZero` the two agree
 unconditionally (`Ring.inverse_eq_inv'`), because both send `0` to `0`.  Since
 `H3.sigma1_sq_mul` and friends are proved for an arbitrary `q : R`, the model
 goes through at every `q`, `0` included.  The hypothesis was dropped rather than
@@ -819,15 +639,15 @@ careful than it is.
 
 What is lost at `q = 0` is not the *relations* but the *algebra* — at a
 non-generic parameter `H_3(q)` is no longer semisimple with the three
-Wedderburn blocks below.  That content lives in `WedderburnDecomposition`, not
+Wedderburn blocks below.  That content lives in the Wedderburn decomposition, not
 in the presentation, so it is correctly absent here. -/
 
 /-- The two generators of `H_3(q)`, as a family indexed by `Fin (3 - 1)`. -/
 def H3.sigmaFamily (R : Type u) [CommRing R] : Fin (3 - 1) → H3Carrier R :=
   fun i => if (i : ℕ) = 0 then H3.sigma1 R else H3.sigma2 R
 
-/-- **`H_3(q)` is a model of `IwahoriHeckeAlgebra R 3 q`** for any field `R` and
-any nonzero `q`.
+/-- **`H_3(q)` is a model of `IwahoriHeckeAlgebra R 3 q`** for any commutative ring `R` and
+any `q` (no unit hypothesis is needed: the relations hold at every `q`).
 
 A `def`, deliberately, not an `instance` — for the reason recorded at
 `triv_hecke`: a global instance discharges every downstream `[IwahoriHeckeAlgebra
@@ -839,7 +659,7 @@ What it establishes that `triv_hecke` cannot: the three relation fields are
 without being vacuous.  Both models are now needed to read the class correctly —
 `triv_hecke` says the axioms are consistent, this one says they are not
 degenerate. -/
-def H3.heckeAlgebra {R : Type u} [Field R] (q : R) :
+noncomputable def H3.heckeAlgebra {R : Type u} [CommRing R] (q : R) :
     IwahoriHeckeAlgebra R 3 q where
   carrier := H3Carrier R
   carrier_addCommGroup := by infer_instance
@@ -848,9 +668,8 @@ def H3.heckeAlgebra {R : Type u} [Field R] (q : R) :
   smul := fun r x => r • x
   sigma := H3.sigmaFamily R
   hecke i := by
-    have hinv : Ring.inverse q = q⁻¹ := Ring.inverse_eq_inv' (G₀ := R) ▸ rfl
     fin_cases i <;>
-      simp only [H3.sigmaFamily, hinv] <;>
+      simp only [H3.sigmaFamily] <;>
       norm_num [H3.sigma1_sq_mul, H3.sigma2_sq_mul]
   braid i j hij := by
     -- `(j : ℕ) = (i : ℕ) + 1` with `i j : Fin 2` forces `i = 0`, `j = 1`.
@@ -912,45 +731,46 @@ theorem H3.heckeAlgebra_nondegenerate (q : ℚ) :
     `{0, 1, 1, 2, 2, 3}`).  Correct normalizer for the
     trivial-representation idempotent `e_[3]`; the sign
     idempotent `e_[1,1,1]` uses `P(q⁻¹)`. -/
-noncomputable def H3.poincare {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) : K :=
+def H3.poincare {K : Type u} [CommRing K] (q : K) : K :=
   1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6
 
 /-- `P(q) ≥ 1 > 0` for every real `q` (even powers, positive
     coefficients): the Poincaré normalizer is unconditionally
     non-zero — no genericity hypothesis needed. -/
-theorem H3.poincare_pos {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+theorem H3.poincare_pos {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
     0 < H3.poincare q := by
   unfold H3.poincare
   nlinarith [sq_nonneg q, sq_nonneg (q ^ 2), sq_nonneg (q ^ 3)]
 
 /-- The Poincaré normalizer never vanishes (any real `q`). -/
-theorem H3.poincare_ne_zero {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+theorem H3.poincare_ne_zero {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
     H3.poincare q ≠ 0 :=
   ne_of_gt (H3.poincare_pos q)
 
 /-- The symmetric Wedderburn projector `e_[3]` for `H_3(q)`
     over `ℝ`.  Coefficient list `(1, q, q, q², q², q³) / P(q)`
     with `P = H3.poincare` the S_3 Poincaré polynomial. -/
-noncomputable def H3.blockSym3 {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+noncomputable def H3.blockSym3 {K : Type u} [CommRing K] (q : K) :
     H3Carrier K :=
-  let z := H3.poincare q
-  (1 / z, q / z, q / z, q ^ 2 / z, q ^ 2 / z, q ^ 3 / z)
+  let z := Ring.inverse (H3.poincare q)
+  (z, q * z, q * z, q ^ 2 * z, q ^ 2 * z, q ^ 3 * z)
 
 /-- The antisymmetric Wedderburn projector `e_[1,1,1]` for
     `H_3(q)` over `ℝ`.  Coefficient list `(1, -q⁻¹, -q⁻¹, q⁻²,
     q⁻², -q⁻³) / P(q⁻¹)` — the sign block is normalized by the
     Poincaré polynomial evaluated at `q⁻¹`. -/
-noncomputable def H3.blockAlt3 {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+noncomputable def H3.blockAlt3 {K : Type u} [CommRing K] (q : K) :
     H3Carrier K :=
-  let z := H3.poincare q⁻¹
-  (1 / z, -q⁻¹ / z, -q⁻¹ / z, q⁻¹ ^ 2 / z, q⁻¹ ^ 2 / z, -q⁻¹ ^ 3 / z)
+  let z := Ring.inverse (H3.poincare (Ring.inverse q))
+  (z, -Ring.inverse q * z, -Ring.inverse q * z, Ring.inverse q ^ 2 * z,
+    Ring.inverse q ^ 2 * z, -Ring.inverse q ^ 3 * z)
 
 /-- The mixed Wedderburn projector `e_[2,1] = 1 - e_[3] - e_[1,1,1]`
     for `H_3(q)` over `ℝ`. -/
-noncomputable def H3.blockMixed21 (q : ℝ) : H3Carrier ℝ :=
-  H3.add (H3.one ℝ)
-    (H3.add (H3.smul (-1 : ℝ) (H3.blockSym3 q))
-            (H3.smul (-1 : ℝ) (H3.blockAlt3 q)))
+noncomputable def H3.blockMixed21 {K : Type u} [CommRing K] (q : K) : H3Carrier K :=
+  H3.add (H3.one K)
+    (H3.add (H3.smul (-1 : K) (H3.blockSym3 q))
+            (H3.smul (-1 : K) (H3.blockAlt3 q)))
 
 /-- The three block projectors sum to `1` (definitionally,
     via the choice `e_[2,1] := 1 - e_[3] - e_[1,1,1]`).
@@ -1034,19 +854,19 @@ theorem H4.basis_count : (Finset.univ : Finset (Fin 24)).card = 24 := by
     `1,3,5,6,5,3,1` over `ℓ = 0..6`; coefficient sum `24 = 4!`).
     Correct normalizer for the trivial idempotent `e_[4]`; the
     sign idempotent `e_[1⁴]` uses `P₄(q⁻¹)`. -/
-noncomputable def H4.poincare {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) : K :=
+def H4.poincare {K : Type u} [CommRing K] (q : K) : K :=
   1 + 3 * q ^ 2 + 5 * q ^ 4 + 6 * q ^ 6 + 5 * q ^ 8 + 3 * q ^ 10 + q ^ 12
 
 /-- `P₄(q) ≥ 1 > 0` for every real `q` (even powers, positive
     coefficients) — unconditionally non-zero, like `H3.poincare_pos`. -/
-theorem H4.poincare_pos {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+theorem H4.poincare_pos {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
     0 < H4.poincare q := by
   unfold H4.poincare
   nlinarith [sq_nonneg q, sq_nonneg (q ^ 2), sq_nonneg (q ^ 3),
              sq_nonneg (q ^ 4), sq_nonneg (q ^ 5), sq_nonneg (q ^ 6)]
 
 /-- The `S_4` Poincaré normalizer never vanishes (any real `q`). -/
-theorem H4.poincare_ne_zero {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+theorem H4.poincare_ne_zero {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
     H4.poincare q ≠ 0 :=
   ne_of_gt (H4.poincare_pos q)
 
@@ -1068,7 +888,7 @@ example : (0 : ℚ) < H4.poincare (-3 / 7 : ℚ) := H4.poincare_pos _
 example : H4.poincare (2 : ℝ) ≠ 0 := H4.poincare_ne_zero 2
 
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- Symmetric Wedderburn projector `e_[4]` for `H_4(q)` over `ℝ`:
     the **length-weighted** coefficient function
     `i ↦ q^{ℓ(i)} / P₄(q)` with `ℓ = lengthFn 4` the Coxeter
@@ -1077,20 +897,20 @@ open QOU.Mathlib.PermutationEnumeration in
     invariant statement (sums, traces, length fibers) is
     enumeration-independent.  Normalizer forced by
     `T_w e_[4] = q^{ℓ(w)} e_[4]` (cf. `H3.blockSym3`). -/
-noncomputable def H4.blockSym4 {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+noncomputable def H4.blockSym4 {K : Type u} [CommRing K] (q : K) :
     H4Carrier K :=
   fun i =>
-    q ^ (lengthFn 4 i) / H4.poincare q
+    q ^ (lengthFn 4 i) * Ring.inverse (H4.poincare q)
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- Antisymmetric Wedderburn projector `e_[1^4]` for `H_4(q)`:
     `i ↦ (-q⁻¹)^{ℓ(i)} / P₄(q⁻¹)` — sign-block weights at the
     `-q⁻¹` Hecke eigenvalue, normalized by the Poincaré
     polynomial at `q⁻¹` (cf. `H3.blockAlt3`). -/
-noncomputable def H4.blockAlt4 {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+noncomputable def H4.blockAlt4 {K : Type u} [CommRing K] (q : K) :
     H4Carrier K :=
   fun i =>
-    (-q⁻¹) ^ (lengthFn 4 i) / H4.poincare q⁻¹
+    (-Ring.inverse q) ^ (lengthFn 4 i) * Ring.inverse (H4.poincare (Ring.inverse q))
 
 /-! **Over `ℚ` the H₄ Wedderburn projector is available and exact** — the point of
 generalising the normalizers off `ℝ` (bean qou-yax5).
@@ -1099,18 +919,20 @@ Stated as the defining identity rather than at a fixed index: per-index values
 depend on the noncomputable basis enumeration, as `blockSym4`'s docstring says, so
 `blockSym4 q 0 = 1 / P(q)` would silently assume the identity permutation sits at
 index `0`. It does not follow from anything here. -/
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 example :
-    H4.blockSym4 (2 : ℚ) = fun i => (2 : ℚ) ^ (lengthFn 4 i) / H4.poincare (2 : ℚ) :=
-  rfl
+    H4.blockSym4 (2 : ℚ) = fun i => (2 : ℚ) ^ (lengthFn 4 i) / H4.poincare (2 : ℚ) := by
+  funext i
+  simp only [H4.blockSym4, Ring.inverse_eq_inv', div_eq_mul_inv]
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 example :
-    H4.blockSym4 (2 : ℝ) = fun i => (2 : ℝ) ^ (lengthFn 4 i) / H4.poincare (2 : ℝ) :=
-  rfl
+    H4.blockSym4 (2 : ℝ) = fun i => (2 : ℝ) ^ (lengthFn 4 i) / H4.poincare (2 : ℝ) := by
+  funext i
+  simp only [H4.blockSym4, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- **`S_4` length distribution**: the number of permutations at
     Coxeter length `0,…,6` is `1, 3, 5, 6, 5, 3, 1` (the
     coefficient row of `P₄`; total `24 = 4!`).  Evaluated by
@@ -1132,7 +954,7 @@ theorem H4.s4_length_card :
       (fun w => coxeterLength w = 6)).card = 1) := by
   decide
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- **Poincaré sum identity** for the `H_4` basis:
     `Σ_{i} q^{2 ℓ(i)} = P₄(q)` — the squared-length weights over
     the 24 basis indices sum to the `S_4` Poincaré polynomial.
@@ -1531,7 +1353,7 @@ action is not a degenerate model of this class; it is not a model at all, and
 the `Prop` fields were the only reason it looked like one.
 
 This is the second time in this file that encoding a relation killed a "trivial
-model" (see `triv_wedderburn`), and the two failures are different in kind.
+model" (see `triv_wedderburn`, retired 2026-12-07), and the two failures are different in kind.
 `triv_wedderburn` survived under a stated hypothesis (`Subsingleton carrier`),
 because the trivial decomposition really does exist over the trivial algebra.
 Here there is no hypothesis to add: `q` is fixed by the class and the carrier is
@@ -1568,8 +1390,7 @@ noncomputable def HasGeneratorAction.indexRep (n : ℕ) (q : ℝ) (hq : q ≠ 0)
   hecke _ x := by
     ext k
     simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul]
-    field_simp
-    ring
+    linear_combination x k * mul_inv_cancel₀ hq
   braid _ _ _ x := by ext k; simp only [Pi.smul_apply, smul_eq_mul]
   far_commute _ _ _ x := by ext k; simp only [Pi.smul_apply, smul_eq_mul]
 
@@ -1582,8 +1403,7 @@ noncomputable def HasGeneratorAction.signRep (n : ℕ) (q : ℝ) (hq : q ≠ 0) 
   hecke _ x := by
     ext k
     simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul]
-    field_simp
-    ring
+    linear_combination x k * mul_inv_cancel₀ hq
   braid _ _ _ x := by ext k; simp only [Pi.smul_apply, smul_eq_mul]
   far_commute _ _ _ x := by ext k; simp only [Pi.smul_apply, smul_eq_mul]
 
@@ -2375,6 +2195,114 @@ class H3WedderburnIdempotency (q : ℝ) where
     User note: lake-build will catch any algebraic mismatches
     inline; iterate from there. -/
 
+/-! ### H_3 Wedderburn projectors over a commutative ring
+
+The block projectors are defined with `Ring.inverse` (`H3.blockSym3`, `H3.blockAlt3`),
+so their idempotency is a statement over any commutative ring. The hypotheses are
+the ones the identities use: `q` a unit (the structure constant `q − q⁻¹` needs
+`q · q⁻¹ = 1`) and the Poincaré normalizer that appears a unit. Over a field both
+are automatic away from `q = 0`, and over `ℝ` the normalizers never vanish, so the
+`ℝ` theorems below are these at `K = ℝ`. Orthogonality needs no normalizer at all.
+Each component closes by an explicit `linear_combination` certificate in the
+ideal `(q·q⁻¹ − 1, P(q)·a − 1, P(q⁻¹)·b − 1)`. -/
+
+/-- **Idempotency of `e_[3]` over a commutative ring.** -/
+theorem H3.blockSym3_sq_of_isUnit {K : Type u} [CommRing K] (q : K) (hq : IsUnit q)
+    (hP : IsUnit (H3.poincare q)) :
+    H3.mul q (H3.blockSym3 q) (H3.blockSym3 q) = H3.blockSym3 q := by
+  have hq' := Ring.mul_inverse_cancel q hq
+  have hP' := Ring.mul_inverse_cancel _ hP
+  simp only [H3.mul, H3.smul, H3.add, H3.mulSigma1, H3.mulSigma2, H3.blockSym3, Prod.mk.injEq]
+  generalize Ring.inverse (H3.poincare q) = a at *
+  generalize Ring.inverse q = qi at *
+  simp only [H3.poincare] at *
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · linear_combination (a) * hP'
+  · linear_combination (-a^2*q*(q^2 - q + 1)*(q^2 + q + 1)) * hq' + (a*q) * hP'
+  · linear_combination (-a^2*q*(q^2 - q + 1)*(q^2 + q + 1)) * hq' + (a*q) * hP'
+  · linear_combination (-a^2*q^2*(2*q^4 - q^3*qi + 3*q^2 + 2)) * hq' + (a*q^2) * hP'
+  · linear_combination (-a^2*q^2*(2*q^4 - q^3*qi + 3*q^2 + 2)) * hq' + (a*q^2) * hP'
+  · linear_combination (-a^2*q^3*(3*q^4 - 3*q^3*qi + q^2*qi^2 + 6*q^2 - 3*q*qi + 5)) * hq'
+      + (a*q^3) * hP'
+
+/-- **Idempotency of `e_[1,1,1]` over a commutative ring.** -/
+theorem H3.blockAlt3_sq_of_isUnit {K : Type u} [CommRing K] (q : K) (hq : IsUnit q)
+    (hPi : IsUnit (H3.poincare (Ring.inverse q))) :
+    H3.mul q (H3.blockAlt3 q) (H3.blockAlt3 q) = H3.blockAlt3 q := by
+  have hq' := Ring.mul_inverse_cancel q hq
+  have hPi' := Ring.mul_inverse_cancel _ hPi
+  simp only [H3.mul, H3.smul, H3.add, H3.mulSigma1, H3.mulSigma2, H3.blockAlt3, Prod.mk.injEq]
+  generalize Ring.inverse (H3.poincare (Ring.inverse q)) = b at *
+  generalize Ring.inverse q = qi at *
+  simp only [H3.poincare] at *
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · linear_combination (b) * hPi'
+  · linear_combination (b^2*qi*(qi^2 - qi + 1)*(qi^2 + qi + 1)) * hq' + (-b*qi) * hPi'
+  · linear_combination (b^2*qi*(qi^2 - qi + 1)*(qi^2 + qi + 1)) * hq' + (-b*qi) * hPi'
+  · linear_combination (b^2*qi^2*(q*qi^3 - 2*qi^4 - 3*qi^2 - 2)) * hq' + (b*qi^2) * hPi'
+  · linear_combination (b^2*qi^2*(q*qi^3 - 2*qi^4 - 3*qi^2 - 2)) * hq' + (b*qi^2) * hPi'
+  · linear_combination (b^2*qi^3*(q^2*qi^2 - 3*q*qi^3 - 3*q*qi + 3*qi^4 + 6*qi^2 + 5)) * hq'
+      + (-b*qi^3) * hPi'
+
+/-- **Orthogonality `e_[3] · e_[1,1,1] = 0` over a commutative ring.** Only
+`q · q⁻¹ = 1` is used: the alternating sum `Σ_w (-1)^{ℓ(w)}` over `S_3` vanishes. -/
+theorem H3.blockSym3_blockAlt3_orthogonal_of_isUnit {K : Type u} [CommRing K] (q : K)
+    (hq : IsUnit q) :
+    H3.mul q (H3.blockSym3 q) (H3.blockAlt3 q) = (0, 0, 0, 0, 0, 0) := by
+  have hq' := Ring.mul_inverse_cancel q hq
+  simp only [H3.mul, H3.smul, H3.add, H3.mulSigma1, H3.mulSigma2, H3.blockSym3, H3.blockAlt3,
+      Prod.mk.injEq]
+  generalize Ring.inverse (H3.poincare (Ring.inverse q)) = b at *
+  generalize Ring.inverse (H3.poincare q) = a at *
+  generalize Ring.inverse q = qi at *
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · linear_combination (-a*b*(q^2*qi^2 - q*qi + 1)) * hq'
+  · linear_combination (-a*b*(q - qi)*(q^2*qi^2 - q*qi + 1)) * hq'
+  · linear_combination (-a*b*(q - qi)*(q^2*qi^2 - q*qi + 1)) * hq'
+  · linear_combination (-a*b*(q^4*qi^2 - 2*q^3*qi^3 - q^3*qi + q^2*qi^4 + 2*q^2*qi^2 + q^2
+      - q*qi^3 - q*qi + qi^2)) * hq'
+  · linear_combination (-a*b*(q^4*qi^2 - 2*q^3*qi^3 - q^3*qi + q^2*qi^4 + 2*q^2*qi^2 + q^2
+      - q*qi^3 - q*qi + qi^2)) * hq'
+  · linear_combination (-a*b*(q - qi)*(q^4*qi^2 - 2*q^3*qi^3 - q^3*qi + q^2*qi^4 + 3*q^2*qi^2
+      + q^2 - q*qi^3 - q*qi + qi^2)) * hq'
+
+set_option maxHeartbeats 800000 in
+/-- **Idempotency of `e_[2,1] = 1 − e_[3] − e_[1,1,1]` over a commutative ring.** -/
+theorem H3.blockMixed21_sq_of_isUnit {K : Type u} [CommRing K] (q : K) (hq : IsUnit q)
+    (hP : IsUnit (H3.poincare q)) (hPi : IsUnit (H3.poincare (Ring.inverse q))) :
+    H3.mul q (H3.blockMixed21 q) (H3.blockMixed21 q) = H3.blockMixed21 q := by
+  have hq' := Ring.mul_inverse_cancel q hq
+  have hP' := Ring.mul_inverse_cancel _ hP
+  have hPi' := Ring.mul_inverse_cancel _ hPi
+  simp only [H3.mul, H3.smul, H3.add, H3.mulSigma1, H3.mulSigma2, H3.blockMixed21, H3.blockSym3,
+      H3.blockAlt3, H3.one, Prod.mk.injEq]
+  generalize Ring.inverse (H3.poincare (Ring.inverse q)) = b at *
+  generalize Ring.inverse (H3.poincare q) = a at *
+  generalize Ring.inverse q = qi at *
+  simp only [H3.poincare] at *
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · linear_combination (-2*a*b*(q^2*qi^2 - q*qi + 1)) * hq' + (a) * hP' + (b) * hPi'
+  · linear_combination (-a^2*q^5 - a^2*q^3 - a^2*q - 2*a*b*q^3*qi^2 + 2*a*b*q^2*qi^3
+      + 2*a*b*q^2*qi - 2*a*b*q*qi^2 - 2*a*b*q + 2*a*b*qi + b^2*qi^5 + b^2*qi^3 + b^2*qi) * hq'
+      + (a*q) * hP' + (-b*qi) * hPi'
+  · linear_combination (-a^2*q^5 - a^2*q^3 - a^2*q - 2*a*b*q^3*qi^2 + 2*a*b*q^2*qi^3
+      + 2*a*b*q^2*qi - 2*a*b*q*qi^2 - 2*a*b*q + 2*a*b*qi + b^2*qi^5 + b^2*qi^3 + b^2*qi) * hq'
+      + (a*q) * hP' + (-b*qi) * hPi'
+  · linear_combination (-2*a^2*q^6 + a^2*q^5*qi - 3*a^2*q^4 - 2*a^2*q^2 - 2*a*b*q^4*qi^2
+      + 4*a*b*q^3*qi^3 + 2*a*b*q^3*qi - 2*a*b*q^2*qi^4 - 4*a*b*q^2*qi^2 - 2*a*b*q^2 + 2*a*b*q*qi^3
+      + 2*a*b*q*qi - 2*a*b*qi^2 + b^2*q*qi^5 - 2*b^2*qi^6 - 3*b^2*qi^4 - 2*b^2*qi^2) * hq'
+      + (a*q^2) * hP' + (b*qi^2) * hPi'
+  · linear_combination (-2*a^2*q^6 + a^2*q^5*qi - 3*a^2*q^4 - 2*a^2*q^2 - 2*a*b*q^4*qi^2
+      + 4*a*b*q^3*qi^3 + 2*a*b*q^3*qi - 2*a*b*q^2*qi^4 - 4*a*b*q^2*qi^2 - 2*a*b*q^2 + 2*a*b*q*qi^3
+      + 2*a*b*q*qi - 2*a*b*qi^2 + b^2*q*qi^5 - 2*b^2*qi^6 - 3*b^2*qi^4 - 2*b^2*qi^2) * hq'
+      + (a*q^2) * hP' + (b*qi^2) * hPi'
+  · linear_combination (-3*a^2*q^7 + 3*a^2*q^6*qi - a^2*q^5*qi^2 - 6*a^2*q^5 + 3*a^2*q^4*qi
+      - 5*a^2*q^3 - 2*a*b*q^5*qi^2 + 6*a*b*q^4*qi^3 + 2*a*b*q^4*qi - 6*a*b*q^3*qi^4
+      - 8*a*b*q^3*qi^2 - 2*a*b*q^3 + 2*a*b*q^2*qi^5 + 8*a*b*q^2*qi^3 + 4*a*b*q^2*qi - 2*a*b*q*qi^4
+      - 4*a*b*q*qi^2 + 2*a*b*qi^3 + b^2*q^2*qi^5 - 3*b^2*q*qi^6 - 3*b^2*q*qi^4 + 3*b^2*qi^7
+      + 6*b^2*qi^5 + 5*b^2*qi^3) * hq' + (a*q^3) * hP' + (-b*qi^3) * hPi'
+
+
 /-- **First-component idempotency** for `e_[3]`: the structurally
     simplest case of the full `H3WedderburnIdempotency` instance.
     Hypothesis-free: the Poincaré normalizer `P(q)` is
@@ -2383,12 +2311,12 @@ class H3WedderburnIdempotency (q : ℝ) where
 theorem blockSym3_sq_first_component (q : ℝ) :
     (H3.mul q (H3.blockSym3 q) (H3.blockSym3 q)).1
       = (H3.blockSym3 q).1 := by
-  have hP : ((1 : ℝ) + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) ≠ 0 :=
-    H3.poincare_ne_zero q
-  unfold H3.mul H3.smul H3.add H3.blockSym3 H3.poincare
-         H3.mulSigma1 H3.mulSigma2
-  field_simp
-  ring
+  have hP' := Ring.mul_inverse_cancel _ (H3.poincare_ne_zero q).isUnit
+  simp only [H3.mul, H3.smul, H3.add, H3.mulSigma1, H3.mulSigma2, H3.blockSym3]
+  generalize Ring.inverse (H3.poincare q) = a at *
+  generalize Ring.inverse q = qi at *
+  simp only [H3.poincare] at *
+  linear_combination a * hP'
 
 /-- **First-component orthogonality** for `e_[3] · e_[1,1,1]`:
     the symmetric and antisymmetric blocks are orthogonal at the
@@ -2397,95 +2325,40 @@ theorem blockSym3_sq_first_component (q : ℝ) :
     uses `q · q⁻¹ = 1`. -/
 theorem blockSym3_blockAlt3_orthogonal_first (q : ℝ) (hq : q ≠ 0) :
     (H3.mul q (H3.blockSym3 q) (H3.blockAlt3 q)).1 = 0 := by
-  have hP : ((1 : ℝ) + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) ≠ 0 :=
-    H3.poincare_ne_zero q
-  have hPd : ((q : ℝ) ^ 6 + 2 * q ^ 4 + 2 * q ^ 2 + 1) ≠ 0 := fun h =>
-    H3.poincare_ne_zero q (by unfold H3.poincare; linarith)
-  have hPi : ((1 : ℝ) + 2 * q⁻¹ ^ 2 + 2 * q⁻¹ ^ 4 + q⁻¹ ^ 6) ≠ 0 :=
-    H3.poincare_ne_zero q⁻¹
-  unfold H3.mul H3.smul H3.add H3.blockSym3 H3.blockAlt3 H3.poincare
-         H3.mulSigma1 H3.mulSigma2
-  field_simp
-  ring
+  rw [H3.blockSym3_blockAlt3_orthogonal_of_isUnit q hq.isUnit]
 
-set_option maxHeartbeats 2000000 in
-/-- **Full idempotency of `e_[3]`** (all six carrier components).
-    Each component clears its `P(q)` denominators by `field_simp`
-    (the normalizer is unconditionally non-zero; `q ≠ 0` clears the
-    `q - q⁻¹` structure constants) and closes by `ring` against the
-    Poincaré identity `Σ_w q^{2ℓ(w)} = P(q)`. -/
+/-- **Full idempotency of `e_[3]`** (all six carrier components) over `ℝ`:
+    `H3.blockSym3_sq_of_isUnit` at `K = ℝ`, the Poincaré normalizer
+    being unconditionally non-zero. -/
 theorem H3.blockSym3_sq (q : ℝ) (hq : q ≠ 0) :
-    H3.mul q (H3.blockSym3 q) (H3.blockSym3 q) = H3.blockSym3 q := by
-  have hP : ((1 : ℝ) + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) ≠ 0 :=
-    H3.poincare_ne_zero q
-  have hPd : ((q : ℝ) ^ 6 + 2 * q ^ 4 + 2 * q ^ 2 + 1) ≠ 0 := fun h =>
-    H3.poincare_ne_zero q (by unfold H3.poincare; linarith)
-  unfold H3.mul H3.smul H3.add H3.blockSym3 H3.poincare
-         H3.mulSigma1 H3.mulSigma2
-  refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_
-    (Prod.ext ?_ (Prod.ext ?_ ?_))))
-  all_goals (field_simp; ring)
+    H3.mul q (H3.blockSym3 q) (H3.blockSym3 q) = H3.blockSym3 q :=
+  H3.blockSym3_sq_of_isUnit q hq.isUnit (H3.poincare_ne_zero q).isUnit
 
-set_option maxHeartbeats 2000000 in
 /-- **Full idempotency of `e_[1,1,1]`** (all six carrier
     components), with the sign block's `P(q⁻¹)` normalizer. -/
 theorem H3.blockAlt3_sq (q : ℝ) (hq : q ≠ 0) :
-    H3.mul q (H3.blockAlt3 q) (H3.blockAlt3 q) = H3.blockAlt3 q := by
-  have hPd : ((q : ℝ) ^ 6 + 2 * q ^ 4 + 2 * q ^ 2 + 1) ≠ 0 := fun h =>
-    H3.poincare_ne_zero q (by unfold H3.poincare; linarith)
-  have hPi : ((1 : ℝ) + 2 * q⁻¹ ^ 2 + 2 * q⁻¹ ^ 4 + q⁻¹ ^ 6) ≠ 0 :=
-    H3.poincare_ne_zero q⁻¹
-  unfold H3.mul H3.smul H3.add H3.blockAlt3 H3.poincare
-         H3.mulSigma1 H3.mulSigma2
-  refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_
-    (Prod.ext ?_ (Prod.ext ?_ ?_))))
-  all_goals (field_simp; ring)
+    H3.mul q (H3.blockAlt3 q) (H3.blockAlt3 q) = H3.blockAlt3 q :=
+  H3.blockAlt3_sq_of_isUnit q hq.isUnit (H3.poincare_ne_zero _).isUnit
 
-set_option maxHeartbeats 4000000 in
-/-- **Full idempotency of `e_[2,1]`** (all six carrier components).
-    The largest expansion of the four (three blocks plus the unit);
-    heartbeats raised accordingly. -/
+/-- **Full idempotency of `e_[2,1]`** (all six carrier components). -/
 theorem H3.blockMixed21_sq (q : ℝ) (hq : q ≠ 0) :
-    H3.mul q (H3.blockMixed21 q) (H3.blockMixed21 q) = H3.blockMixed21 q := by
-  have hP : ((1 : ℝ) + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) ≠ 0 :=
-    H3.poincare_ne_zero q
-  have hPd : ((q : ℝ) ^ 6 + 2 * q ^ 4 + 2 * q ^ 2 + 1) ≠ 0 := fun h =>
-    H3.poincare_ne_zero q (by unfold H3.poincare; linarith)
-  have hPi : ((1 : ℝ) + 2 * q⁻¹ ^ 2 + 2 * q⁻¹ ^ 4 + q⁻¹ ^ 6) ≠ 0 :=
-    H3.poincare_ne_zero q⁻¹
-  -- `simp only` (not `unfold`): the definitions unfold to fixpoint
-  -- regardless of nesting order — `blockMixed21`'s body re-exposes
-  -- `H3.add`/`H3.smul`, which a sequential `unfold` list misses.
-  simp only [H3.mul, H3.smul, H3.add, H3.blockMixed21, H3.blockSym3,
-             H3.blockAlt3, H3.poincare, H3.mulSigma1, H3.mulSigma2, H3.one]
-  refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_
-    (Prod.ext ?_ (Prod.ext ?_ ?_))))
-  all_goals (field_simp; ring)
+    H3.mul q (H3.blockMixed21 q) (H3.blockMixed21 q) = H3.blockMixed21 q :=
+  H3.blockMixed21_sq_of_isUnit q hq.isUnit (H3.poincare_ne_zero q).isUnit
+    (H3.poincare_ne_zero _).isUnit
 
-set_option maxHeartbeats 2000000 in
 /-- **Full orthogonality `e_[3] · e_[1,1,1] = 0`** (all six carrier
     components).  Componentwise, the alternating-sign cancellation
     `Σ_w (-1)^{ℓ(w)} = 0` over `S_3` after `q · q⁻¹ = 1`. -/
 theorem H3.blockSym3_blockAlt3_orthogonal (q : ℝ) (hq : q ≠ 0) :
-    H3.mul q (H3.blockSym3 q) (H3.blockAlt3 q) = (0, 0, 0, 0, 0, 0) := by
-  have hP : ((1 : ℝ) + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) ≠ 0 :=
-    H3.poincare_ne_zero q
-  have hPd : ((q : ℝ) ^ 6 + 2 * q ^ 4 + 2 * q ^ 2 + 1) ≠ 0 := fun h =>
-    H3.poincare_ne_zero q (by unfold H3.poincare; linarith)
-  have hPi : ((1 : ℝ) + 2 * q⁻¹ ^ 2 + 2 * q⁻¹ ^ 4 + q⁻¹ ^ 6) ≠ 0 :=
-    H3.poincare_ne_zero q⁻¹
-  unfold H3.mul H3.smul H3.add H3.blockSym3 H3.blockAlt3 H3.poincare
-         H3.mulSigma1 H3.mulSigma2
-  refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_
-    (Prod.ext ?_ (Prod.ext ?_ ?_))))
-  all_goals (field_simp; ring)
+    H3.mul q (H3.blockSym3 q) (H3.blockAlt3 q) = (0, 0, 0, 0, 0, 0) :=
+  H3.blockSym3_blockAlt3_orthogonal_of_isUnit q hq.isUnit
 
 /-- **Canonical instance** for `H3WedderburnIdempotency`: the four
     fields are discharged by the standalone block theorems above
     (`H3.blockSym3_sq`, `H3.blockAlt3_sq`, `H3.blockMixed21_sq`,
     `H3.blockSym3_blockAlt3_orthogonal`), each verified
-    component-by-component via `field_simp; ring` against the
-    Poincaré normalizers.  Only `q ≠ 0` is required. -/
+    component-by-component by `linear_combination` certificates
+    against the Poincaré normalizers.  Only `q ≠ 0` is required. -/
 noncomputable instance H3WedderburnIdempotency_canonical (q : ℝ)
     (hq : q ≠ 0) :
     H3WedderburnIdempotency q where

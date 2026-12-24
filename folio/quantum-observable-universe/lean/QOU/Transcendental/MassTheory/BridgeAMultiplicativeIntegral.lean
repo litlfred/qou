@@ -12,7 +12,7 @@ were on `main` and had not been joined:
   continuous coefficient `X` on `[0,1]` in a complete normed algebra, the `N`-step time-ordered
   product `∏_{k=1}^{N} (1 + ∫_{(k-1)/N}^{k/N} X)` converges to the fundamental solution `U(1)` of
   `U' = X U`, `U(0) = 1` (Grönwall bound `O(1/N)`).
-* `QOU.Mass.KZHolonomy.kzBraidRep`: the KZ holonomy representation, whose generator `σ_j` is
+* `KZHolonomy.kzBraidRep`: the KZ holonomy representation, whose generator `σ_j` is
   `ρ(s_j) · T_j` with `T_j` the fundamental solution of the KZ transport equation along the
   half-turn `γ_j`; and `QOU.Mass.KohnoWeighted.siteWeight_trace_kz_eq_jimbo`, the site-weighted
   trace of the Hecke-factored KZ holonomy equals that of Jimbo's R-matrix action
@@ -67,7 +67,7 @@ noncomputable section
 namespace QOU.Mass.BridgeAMultiplicativeIntegral
 
 open Filter Topology Set
-open QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
+open _root_.KZHolonomy QOU.MathlibExt.Braid
 open QOU.Torsion.ChenMultiplicativeIntegralBridge
 open QOU.Transcendental.LiftingDescent.AnalyticChenKZODE
 
@@ -270,7 +270,11 @@ theorem tendsto_siteWeight_trace (hκ : GenericParameter.NotRootOfUnity (qC κ))
     Tendsto (fun N => (QOU.IwahoriHecke.QuantumTrace.siteWeight w * scaledMultInt c κ N ℓ).trace)
       atTop (𝓝 ((QOU.IwahoriHecke.QuantumTrace.siteWeight w *
         jimboRep (qC κ) (qC_ne_zero κ) m (heckeWord κ ℓ)).trace)) := by
-  rw [← QOU.Mass.KohnoWeighted.siteWeight_trace_kz_eq_jimbo c κ hκ w]
+  have h := QOU.Mass.KohnoWeighted.siteWeight_trace_kz_eq_jimbo c κ hκ w (heckeWord κ ℓ)
+  simp only [QOU.Mass.KohnoWeighted.kzEnd, QOU.Mass.KohnoWeighted.jimboEnd, AlgHom.comp_apply,
+    AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at h
+  rw [QOU.Mass.KohnoWeighted.trace_toEnd_mul, QOU.Mass.KohnoWeighted.trace_toEnd_mul] at h
+  rw [← h]
   exact ((continuous_trace_mul _).tendsto _).comp (tendsto_scaledMultInt c κ ℓ)
 
 end Jimbo
@@ -368,6 +372,9 @@ theorem tendsto_massClass (hκ : GenericParameter.NotRootOfUnity (qC κ))
       (𝓝 (massClass (qC κ) (qC κ)⁻¹ wi (mul_inv_cancel₀ (qC_ne_zero κ)) w hw h0 h1
         (QOU.MathlibExt.MarkovMoves.classOf artinTower ⟨m, artinWord ℓ⟩))) := by
   rw [QOU.Mass.KohnoWeightedClass.massClass_kz c κ hκ w wi hw h0 h1, ← heckeWord_eq]
+  simp only [QOU.Mass.KohnoWeighted.kzEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe,
+    AlgHom.coe_coe]
+  rw [QOU.Mass.KohnoWeighted.trace_toEnd_mul]
   refine tendsto_const_nhds.mul (tendsto_const_nhds.mul ?_)
   exact ((continuous_trace_mul _).tendsto _).comp (tendsto_scaledMultInt c κ ℓ)
 

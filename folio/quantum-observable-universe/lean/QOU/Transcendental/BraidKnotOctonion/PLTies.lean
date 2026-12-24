@@ -17,7 +17,7 @@ open Set Filter Topology
 
 section EdgeTrack
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L L' : PolygonalLink E}
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L L' : PolygonalLink ℝ E}
 
 /-- **The edge track is PL**: `(t, s) ↦ H_t (a + s • (b - a))`. -/
 theorem AmbientIsotopy.isPL_edgeTrack (I : AmbientIsotopy L L') (h : IsPL ℝ I.track) (a b : E) :

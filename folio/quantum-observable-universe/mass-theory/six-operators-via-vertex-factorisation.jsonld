@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-six-canonical-knot-operators",
     "papers/quantum-observable-universe/blocks/prop-ramified-disc-fusion"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-vertex-is-exceptional-divisor",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor",
   "tags": [
     "vertex-factorisation",
     "knot-operator",

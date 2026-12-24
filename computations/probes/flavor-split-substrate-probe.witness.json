@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-24T18:02:07.759886+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "computedAt": "2026-12-23T03:08:28.274714+00:00",
+  "commitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "assertions": [
     {
       "name": "flavor_split_matches_codata",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 18,
   "computation": "flavor-split-substrate-probe",
   "scriptFile": "flavor_split_substrate_probe.py",
-  "scriptHash": "6d74cf2f914c",
-  "scriptCommitSha": "4fbd51cd16b5a174806eb35839200bee4feb5cce",
+  "scriptHash": "61e030332df0",
+  "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -71,7 +69,7 @@
       "identity_gap": "3.53737464017e-74",
       "delta_codata": "0.00137747009756603805743263050556",
       "rel_error": "0.00127718964067",
-      "rel_error_percent": 0.1277189640668556,
+      "rel_error_percent": "0.127718964066855597108771403992",
       "tolerance": "0.002",
       "verdict": "PASS"
     }

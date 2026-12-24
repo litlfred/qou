@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-phi-q-lepton-mass-tower-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:phi-q-lepton-mass-tower-intro",
+  "kind": "prose",
+  "text": "phi-q-lepton-mass-tower-intro.md",
+  "provenance": "authored"
+}

@@ -46,6 +46,18 @@ export default conjecture({
     "crew2023",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "2026-12-23: the text said the order of r_N was not derived and the saddle hypotheses were assumed. Lean has `tendsto_kashaev_constant` (the constant 3^(-1/4), no hypotheses) and `abs_kashaev_sub_oneOverN_cut` (the 1/N term with an explicit error at every N and pair of cut points). That the error is o(1/N) along a choice of cut points is not in Lean." },
+    {
+      kind: "status",
+      date: "2026-12-04",
+      body: "Stale muon anchor removed: q0 is pinned by the proton (CAL-2), per the owner ruling of 2026-11-28 that the relation m_mu/m_e = Vol(4_1)/hbar_q^2 is a stale leftover. Found by conjecture audit S (docs/audits/2026-11-28-conjecture-audit-S.md).",
+    },
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body:
+        "**Audit 2026-11-28 (chunk S): the reformulation's premise is false.** $J_K(q,n)$ is not polynomial in $n$: for hyperbolic $K$, $|J_K(\\zeta_n,n)|$ grows exponentially in $n$ (that is the volume conjecture), and a polynomial would give $\\mathrm{st}(2\\pi\\log|J|/\\omega) = 0$. Evaluating the Kashaev sequence at $n=\\omega$ needs an $\\omega$-evaluation (conj:surreal-limit-transfer), after which the statement is equivalent to the classical VC. The $4_1$ case of the VC is due to Ekholm (full asymptotics: Andersen–Hansen 2006), not murakami-murakami2001. The muon-anchor sentence uses the CAL-2 relation ruled stale on 2026-11-28. See docs/audits/2026-11-28-conjecture-audit-S.md.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): \"provenance and the Lean axiomatisation live in that block\"; \"Lean `c_pow_four_eq_third`\"; step 5: \"Use `QOU.AppendixSurreals.gonshorIn` and `omegaSurreal` to express the surreal evaluations.\"; **Required infrastructure**:\n- Coloured Jones polynomial in Lean (does not exist in mathlib).\n- Berarducci–Mantova exponential/logarithm on $\\mathbf{No}$\n (partial in mathlib).\n- Hyperbolic-volume formalisation (does not exist in mathlib). ; \"provable in Lean (transfer principle)\"." },
     {
       kind: "note",
@@ -60,7 +72,7 @@ export default conjecture({
         "to *\"the cited Ohtsuki / Andersen\u2013Hansen expansion\"*, and " +
         "state that it is not re-derived here. That framing is weaker than " +
         "the truth and was written without checking: " +
-        "[`prop:one-loop-prefactor-provenance`](../mass-theory/one-loop-prefactor-provenance.md) " +
+        "[`prop:one-loop-prefactor-provenance`](../mass-archimedean-realisation/one-loop-prefactor-provenance.md) " +
         "**derives** both $3^{-1/4}$ and the power $3/2$ from the " +
         "one-variable saddle at $\\theta^\\ast = 5\\pi/6$ " +
         "(Lean `c_pow_four_eq_third`), and records that the $4_1$ " +
@@ -71,7 +83,7 @@ export default conjecture({
         "asymptotic and leaves the step from its two machine-checked " +
         "analytic inputs to the saddle hypotheses assumed; and the scope " +
         "stays (a), an asymptotic statement about $4_1$ alone.",
-      see: "folio/quantum-observable-universe/mass-theory/one-loop-prefactor-provenance.md",
+      see: "folio/quantum-observable-universe/mass-archimedean-realisation/one-loop-prefactor-provenance.md",
     },
     {
       kind: "status",

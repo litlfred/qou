@@ -9,7 +9,7 @@ Bean `qou-b7fc`; audit `docs/audits/2026-11-25-holography-qns-essay-review.md`
 item 3. The essay's edge values `tr(ψ·w_e)` are not a 1-cochain
 (`TraceCochainObstructions.trace_add_inverse_conventionD_pos`). Owner question,
 2026-11-25: use Yekutieli's non-abelian Stokes instead (corpus:
-`QOU.MathlibExt.YekutieliIntegration`, whose `holonomy` is a path-ordered list
+`YekutieliIntegration`, whose `holonomy` is a path-ordered list
 product). This file records what that buys, over an arbitrary group `G` (§7c).
 
 1. `gaugeHol_eq`: under a vertex gauge `g_i ↦ h_{i+1} g_i h_i⁻¹` the holonomy of

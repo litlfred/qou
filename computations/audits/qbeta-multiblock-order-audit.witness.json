@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T02:34:44.675350+00:00",
-  "commitSha": "0c3e2cc5d78758ba46b6d10a19e073359f0195ae",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-06T14:25:58.551101+00:00",
+  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
   "assertions": [
     {
       "name": "block_contributions_are_sqrt_u_order",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 589,
+  "durationMs": 438,
   "computation": "qbeta-multiblock-order-audit",
   "scriptFile": "qbeta_multiblock_order_audit.py",
-  "scriptHash": "43d5ebd23dd2",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "3d2b9c152a0a",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -115,8 +116,8 @@
       },
       "anchor_invariant": true,
       "empirical_c3_muon_pin": "-2.02018812814",
-      "empirical_c3_mp_pin": "-2.0693",
-      "empirical_swing_pct": 2.3733567805538107,
+      "empirical_c3_mp_pin": "-1.760454858332441137299412485379266227850949316971429314554471911423402",
+      "empirical_swing_pct": 14.75375915367614,
       "conclusion": "Per-block ε-coefficients are fixed rationals (identical at both q₀ anchors); the empirical c_3 swing lives entirely in the categorical map f."
     },
     "open_problem_characterization": {
@@ -129,11 +130,11 @@
     "upstream_witness_hashes": [
       {
         "path": "qbeta-per-block-paper-closed-forms.witness.json",
-        "sha256": "5111d4d8d33fe4c23095c35d848fe64919afa369ec04f3a5602a865b332d131a",
-        "size_bytes": 3199,
-        "commitSha": "3e62ef7b0d3910e2bd9e8034188d5ba7d908c0c0",
-        "scriptCommitSha": "90140791dd7b29a05f48b107248b74875214d63c",
-        "computedAt": "2026-08-11T11:02:39.299498+00:00"
+        "sha256": "3dbf01ca4d687e834bd9bdd0e45a0ac87a59e0f05111ad69b3757fc7a6a2c9d5",
+        "size_bytes": 3498,
+        "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+        "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
+        "computedAt": "2026-11-24T18:07:24.303293+00:00"
       }
     ]
   }

@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-kron-reduction",
     "papers/quantum-observable-universe/blocks/prop-kron-groebner-elimination",
     "papers/quantum-observable-universe/blocks/prop-suq2-kirchhoff-gyrator-right-hand-rule",
-    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge"
+    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge",
+    "papers/quantum-observable-universe/blocks/prop-high-energy-impact-folding-rebound"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-tetrahedron-plaquette-hinge-spectral-bridge"

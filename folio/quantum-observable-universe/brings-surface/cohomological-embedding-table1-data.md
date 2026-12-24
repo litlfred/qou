@@ -1,4 +1,4 @@
-| Knot | $r$ | $s$ | Seifert rank | Degree $k$ | Genus needed |
+| Knot | $r$ | $s$ | Seifert genus | Degree $k$ | Genus needed |
 |:----:|:---:|:---:|:---:|:---:|:---:|
 | $T_{2,3}$ | $2$ | $3 = 3^1$ | $1$ | $1$ | $1$ |
 | $T_{2,5}$ | $2$ | $5 = 5^1$ | $2$ | $1$ | $2$ |

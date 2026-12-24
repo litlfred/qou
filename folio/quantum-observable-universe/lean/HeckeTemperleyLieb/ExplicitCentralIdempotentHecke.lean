@@ -76,13 +76,13 @@ theorem pair_mul (hqi : q * qi = 1) (α β γ δ : K) :
 
 /-- Spectra of the Murphy elements of `H_2(q)`: `L_0 = 1`, and `L_1 = σ₀²` with eigenvalues
     `q²` (on the trivial block, `σ₀ = q`) and `qi²` (on the sign block, `σ₀ = −qi`). -/
-noncomputable def specTwo (q qi : K) : ℕ → Finset K := fun k => if k = 0 then {1} else {q ^ 2, qi ^ 2}
+def specTwo (q qi : K) : ℕ → Finset K := fun k => if k = 0 then {1} else {q ^ 2, qi ^ 2}
 
 /-- Joint eigenvalue vector of the tableau of shape `(2)`. -/
-noncomputable def tTriv (q : K) : ℕ → K := fun k => if k = 0 then 1 else q ^ 2
+def tTriv (q : K) : ℕ → K := fun k => if k = 0 then 1 else q ^ 2
 
 /-- Joint eigenvalue vector of the tableau of shape `(1,1)`. -/
-noncomputable def tSign (qi : K) : ℕ → K := fun k => if k = 0 then 1 else qi ^ 2
+def tSign (qi : K) : ℕ → K := fun k => if k = 0 then 1 else qi ^ 2
 
 omit [DecidableEq K] in
 theorem qJM_one_two (hqi : q * qi = 1) :
@@ -129,33 +129,68 @@ theorem murphyLagrangeComplete_two (hqi : q * qi = 1) (hne : q ^ 2 ≠ qi ^ 2) :
   subst hqi'
   have h4 : q ^ 4 - 1 ≠ 0 := by
     intro h; apply hd
-    have : q ^ 2 - q⁻¹ ^ 2 = (q ^ 4 - 1) / q ^ 2 := by field_simp
-    rw [this, h, zero_div]
+    linear_combination q⁻¹ ^ 2 * h - q ^ 2 * (q * q⁻¹ + 1) * mul_inv_cancel₀ hq0
   have h4' : 1 - q ^ 4 ≠ 0 := fun h => h4 (by linear_combination -h)
+  have eq := mul_inv_cancel₀ hq0
+  have eD := mul_inv_cancel₀ hd
+  have eD' := mul_inv_cancel₀ hd'
+  set D := q ^ 2 - q⁻¹ ^ 2 with hD
+  set D' := q⁻¹ ^ 2 - q ^ 2 with hD'
   refine ⟨?_, ?_, ?_⟩
   · intro t ht
     rcases Finset.mem_insert.mp ht with rfl | ht
     · rw [hP, pair_mul hqi]
-      apply pair_congr <;> (field_simp; ring)
+      apply pair_congr
+      · linear_combination (-D⁻¹*(q^5*q⁻¹^2*D⁻¹
+          + q^4*q⁻¹*D⁻¹ - q^3*q⁻¹^4*D⁻¹ - q^3*q⁻¹^2*D⁻¹ - q^3*q⁻¹^2
+          + q^3*D⁻¹ - q^2*D*q⁻¹^3*D⁻¹ - q^2*q⁻¹^3*D⁻¹ + q^2*q⁻¹^3 - q^2*q⁻¹*D⁻¹ - q^2*q⁻¹
+          + q*q⁻¹^4*D⁻¹ - q*q⁻¹^2*D⁻¹ + q*q⁻¹^2 + 2*q*D⁻¹ - q + q⁻¹^3*D⁻¹ - 2*q⁻¹*D⁻¹
+          + q⁻¹)) * eq + (q^3*q⁻¹^3*D⁻¹*(q - q⁻¹)) * eD + (-q^2*q⁻¹^3*D⁻¹^2*(q - 1)*(q + 1)) * hD
+      · linear_combination (-D⁻¹*(q^5*q⁻¹^3*D⁻¹ + q^4*q⁻¹^2*D⁻¹ - q^3*D*q⁻¹^5*D⁻¹ - q^3*q⁻¹^5*D⁻¹
+          + q^3*q⁻¹^5 - q^3*q⁻¹^3*D⁻¹ - q^3*q⁻¹^3 + q^3*q⁻¹*D⁻¹ - q^2*D*q⁻¹^4*D⁻¹ - q^2*q⁻¹^4*D⁻¹
+          + q^2*q⁻¹^4 - q^2*q⁻¹^2*D⁻¹ - q^2*q⁻¹^2 + q^2*D⁻¹ + q*q⁻¹^5*D⁻¹ - q*q⁻¹^3*D⁻¹
+          + q*q⁻¹^3 - q*q⁻¹*D⁻¹ - q*q⁻¹ + q⁻¹^4*D⁻¹ - q⁻¹^2*D⁻¹ + q⁻¹^2 + D⁻¹ - 1)) * eq
+          + (-q^4*q⁻¹^4*D⁻¹*(q⁻¹ - 1)*(q⁻¹ + 1)) * eD + (-q^2*q⁻¹^4*D⁻¹^2*(q - 1)*(q + 1)) * hD
     · rw [Finset.mem_singleton.mp ht, hQ, pair_mul hqi]
-      apply pair_congr <;> (field_simp; ring)
+      apply pair_congr
+      · linear_combination (D'⁻¹*(q^5*q⁻¹^2*D'⁻¹ + q^4*q⁻¹*D'⁻¹ - q^3*q⁻¹^4*D'⁻¹ - q^3*q⁻¹^2*D'⁻¹
+          + q^3*q⁻¹^2 + q^3*D'⁻¹ + q^2*D'*q⁻¹^3*D'⁻¹ - q^2*q⁻¹^3*D'⁻¹ - q^2*q⁻¹^3 - q^2*q⁻¹*D'⁻¹
+          + q^2*q⁻¹ + q*q⁻¹^4*D'⁻¹ - q*q⁻¹^2*D'⁻¹ - q*q⁻¹^2 - 2*q*D'⁻¹ + q + q⁻¹^3*D'⁻¹
+          + 2*q⁻¹*D'⁻¹ - q⁻¹)) * eq + (q^3*q⁻¹^3*D'⁻¹*(q - q⁻¹)) * eD'
+          + (-q^2*q⁻¹^3*D'⁻¹^2*(q - 1)*(q + 1)) * hD'
+      · linear_combination (-D'⁻¹*(q^5*q⁻¹*D'⁻¹ + q^4*D'⁻¹ - q^3*q⁻¹^3*D'⁻¹ - q^3*q⁻¹*D'⁻¹
+          + q^3*q⁻¹ - q^2*q⁻¹^2*D'⁻¹ - q^2*D'⁻¹ + q^2 + q*q⁻¹^3*D'⁻¹ - q*q⁻¹*D'⁻¹ - q*q⁻¹
+          + q⁻¹^2*D'⁻¹ + D'⁻¹ - 1)) * eq + (-q^2*q⁻¹^2*D'⁻¹*(q - 1)*(q + 1)) * eD'
+          + (q^2*q⁻¹^2*D'⁻¹^2*(q - 1)*(q + 1)) * hD'
   · intro t ht t' ht' htt'
     rcases Finset.mem_insert.mp ht with rfl | ht <;>
       rcases Finset.mem_insert.mp ht' with rfl | ht'
     · exact absurd rfl htt'
     · rw [Finset.mem_singleton.mp ht', hP, hQ, pair_mul hqi]
       rw [show (0 : Hecke K q q⁻¹ 1) = (0 : K) • s0 q q⁻¹ + (0 : K) • 1 by simp]
-      apply pair_congr <;> (field_simp; ring)
+      apply pair_congr
+      · linear_combination (-2*D⁻¹*D'⁻¹*(q - q⁻¹)) * eq
+      · linear_combination (D⁻¹*D'⁻¹*(q*q⁻¹ - 1)) * eq
     · rw [Finset.mem_singleton.mp ht, hQ, hP, pair_mul hqi]
       rw [show (0 : Hecke K q q⁻¹ 1) = (0 : K) • s0 q q⁻¹ + (0 : K) • 1 by simp]
-      apply pair_congr <;> (field_simp; ring)
+      apply pair_congr
+      · linear_combination (-2*D⁻¹*D'⁻¹*(q - q⁻¹)) * eq
+      · linear_combination (D⁻¹*D'⁻¹*(q*q⁻¹ - 1)) * eq
     · rw [Finset.mem_singleton.mp ht, Finset.mem_singleton.mp ht'] at htt'
       exact absurd rfl htt'
   · rw [Finset.sum_pair htne, hP, hQ, add_add_add_comm, ← add_smul, ← add_smul]
-    have e1 : (q ^ 2 - q⁻¹ ^ 2)⁻¹ * (q - q⁻¹) + (q⁻¹ ^ 2 - q ^ 2)⁻¹ * (q - q⁻¹) = 0 := by
-      field_simp; ring
-    have e2 : (q ^ 2 - q⁻¹ ^ 2)⁻¹ * (1 - q⁻¹ ^ 2) + (q⁻¹ ^ 2 - q ^ 2)⁻¹ * (1 - q ^ 2) = 1 := by
-      field_simp; ring
+    have e1 : D⁻¹ * (q - q⁻¹) + D'⁻¹ * (q - q⁻¹) = 0 := by
+      · linear_combination (-q*D⁻¹ - q*D'⁻¹ - D*q⁻¹*D⁻¹*D'⁻¹ - D'*q⁻¹*D⁻¹*D'⁻¹ + q⁻¹*D⁻¹
+          + q⁻¹*D'⁻¹) * eq + (q*q⁻¹*(q - q⁻¹)*(D'*D⁻¹*D'⁻¹ - D⁻¹ - D'⁻¹)) * eD
+          + (q⁻¹*D⁻¹*D'⁻¹*(q - 1)*(q + 1)) * hD + (-q*D*q⁻¹*D⁻¹^2*(q - q⁻¹)) * eD'
+          + (q⁻¹*D⁻¹*D'⁻¹*(q - 1)*(q + 1)) * hD'
+    have e2 : D⁻¹ * (1 - q⁻¹ ^ 2) + D'⁻¹ * (1 - q ^ 2) = 1 := by
+      · linear_combination (-(q*q⁻¹ + 1)*(q^2*q⁻¹^2*D⁻¹*D'⁻¹ - q^2*D'⁻¹
+          + D'*q⁻¹^2*D⁻¹*D'⁻¹ - q⁻¹^4*D⁻¹*D'⁻¹ - q⁻¹^2*D⁻¹ + D⁻¹ + D'⁻¹ - 1)) * eq
+          + (q^2*q⁻¹^2*(q^2*D'⁻¹ - D'*q⁻¹^2*D⁻¹*D'⁻¹ + D'*D⁻¹*D'⁻¹ + q⁻¹^2*D⁻¹ - D⁻¹ - D'⁻¹
+          + 1)) * eD + (-q^2*q⁻¹^2*D⁻¹*D'⁻¹*(q^2 + D' - 1)) * hD
+          + (q^2*D*q⁻¹^2*D⁻¹*(q⁻¹^2*D⁻¹ - D⁻¹ + 1)) * eD'
+          + (-q⁻¹^2*D⁻¹*D'⁻¹*(q^4 - q^2*q⁻¹^2 - q^2 + 1)) * hD'
     rw [e1, e2, zero_smul, zero_add, one_smul]
 
 omit [DecidableEq K] in
@@ -212,14 +247,19 @@ theorem eTriv_ne_eSign (hqi : q * qi = 1) (hne : q ^ 2 ≠ qi ^ 2) : eTriv q qi 
   have hd' : q⁻¹ ^ 2 - q ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hne)
   have h4 : q ^ 4 - 1 ≠ 0 := by
     intro h; apply hd
-    have : q ^ 2 - q⁻¹ ^ 2 = (q ^ 4 - 1) / q ^ 2 := by field_simp
-    rw [this, h, zero_div]
+    linear_combination q⁻¹ ^ 2 * h - q ^ 2 * (q * q⁻¹ + 1) * mul_inv_cancel₀ hq0
   have h4' : -1 + q ^ 4 ≠ 0 := fun h => h4 (by linear_combination h)
   have h4'' : 1 - q ^ 4 ≠ 0 := fun h => h4 (by linear_combination -h)
-  have e1 : (q ^ 2 - q⁻¹ ^ 2)⁻¹ * (q - q⁻¹) * q + (q ^ 2 - q⁻¹ ^ 2)⁻¹ * (1 - q⁻¹ ^ 2) = 1 := by
-    field_simp; ring
-  have e2 : (q⁻¹ ^ 2 - q ^ 2)⁻¹ * (q - q⁻¹) * q + (q⁻¹ ^ 2 - q ^ 2)⁻¹ * (1 - q ^ 2) = 0 := by
-    field_simp; ring
+  have eq := mul_inv_cancel₀ hq0
+  have eD := mul_inv_cancel₀ hd
+  have eD' := mul_inv_cancel₀ hd'
+  set D := q ^ 2 - q⁻¹ ^ 2 with hD
+  set D' := q⁻¹ ^ 2 - q ^ 2 with hD'
+  have e1 : D⁻¹ * (q - q⁻¹) * q + D⁻¹ * (1 - q⁻¹ ^ 2) = 1 := by
+    · linear_combination (-q^3*q⁻¹*D⁻¹ - q^2*D⁻¹ + q*q⁻¹^3*D⁻¹ + q*q⁻¹ + q⁻¹^2*D⁻¹ - D⁻¹
+        + 1) * eq + (q^2*q⁻¹^2) * eD + (-q^2*q⁻¹^2*D⁻¹) * hD
+  have e2 : D'⁻¹ * (q - q⁻¹) * q + D'⁻¹ * (1 - q ^ 2) = 0 := by
+    · linear_combination (-D'⁻¹) * eq
   rw [e1, e2] at h1
   exact one_ne_zero h1
 
@@ -254,11 +294,25 @@ theorem bar_fixes_eTriv (hqi : q * qi = 1) (hne : q ^ 2 ≠ qi ^ 2) (τ : K →+
     have hd' : q⁻¹ ^ 2 - q ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hne)
     have h4 : q ^ 4 - 1 ≠ 0 := by
       intro h; apply hd
-      have : q ^ 2 - q⁻¹ ^ 2 = (q ^ 4 - 1) / q ^ 2 := by field_simp
-      rw [this, h, zero_div]
+      linear_combination q⁻¹ ^ 2 * h - q ^ 2 * (q * q⁻¹ + 1) * mul_inv_cancel₀ hq0
     have h4' : -1 + q ^ 4 ≠ 0 := fun h => h4 (by linear_combination h)
     have h4'' : 1 - q ^ 4 ≠ 0 := fun h => h4 (by linear_combination -h)
-    apply pair_congr <;> (field_simp; ring)
+    have eq := mul_inv_cancel₀ hq0
+    have eD := mul_inv_cancel₀ hd
+    have eD' := mul_inv_cancel₀ hd'
+    set D := q ^ 2 - q⁻¹ ^ 2 with hD
+    set D' := q⁻¹ ^ 2 - q ^ 2 with hD'
+    apply pair_congr
+    · linear_combination (q*D⁻¹ + q*D'⁻¹ + D*q⁻¹*D⁻¹*D'⁻¹
+        + D'*q⁻¹*D⁻¹*D'⁻¹ - q⁻¹*D⁻¹ - q⁻¹*D'⁻¹) * eq
+        + (-q*q⁻¹*(q - q⁻¹)*(D'*D⁻¹*D'⁻¹ - D⁻¹ - D'⁻¹)) * eD + (-q⁻¹*D⁻¹*D'⁻¹*(q - 1)*(q
+        + 1)) * hD + (q*D*q⁻¹*D⁻¹^2*(q - q⁻¹)) * eD' + (-q⁻¹*D⁻¹*D'⁻¹*(q - 1)*(q + 1)) * hD'
+    · linear_combination (-2*q^2*D*q⁻¹^2*D⁻¹*D'⁻¹ + 2*q^2*q⁻¹^2*D'⁻¹ + q*D*q⁻¹^3*D⁻¹*D'⁻¹
+        + q*D'*q⁻¹^3*D⁻¹*D'⁻¹ - q*q⁻¹^3*D⁻¹ - q*q⁻¹^3*D'⁻¹ + q*q⁻¹*D⁻¹ + q*q⁻¹*D'⁻¹
+        + D*q⁻¹^2*D⁻¹*D'⁻¹ + D'*q⁻¹^2*D⁻¹*D'⁻¹ - q⁻¹^2*D⁻¹ - q⁻¹^2*D'⁻¹ + D⁻¹ - D'⁻¹) * eq
+        + (q^2*q⁻¹^2*(2*q*q⁻¹*D'⁻¹ + D'*q⁻¹^2*D⁻¹*D'⁻¹ - D'*D⁻¹*D'⁻¹ - q⁻¹^2*D⁻¹ - q⁻¹^2*D'⁻¹
+        + D⁻¹ - D'⁻¹)) * eD + (-q⁻¹^2*D⁻¹*D'⁻¹*(q - 1)*(q + 1)) * hD
+        + (-q^2*D*q⁻¹^2*D⁻¹^2*(q⁻¹ - 1)*(q⁻¹ + 1)) * eD' + (-q⁻¹^2*D⁻¹*D'⁻¹*(q - 1)*(q + 1)) * hD'
   exact ⟨hfix, by rw [hfix]; exact eTriv_ne_eSign hqi hne⟩
 
 omit [DecidableEq K] in
@@ -286,11 +340,23 @@ theorem hash_swaps_eTriv (hqi : q * qi = 1) (hne : q ^ 2 ≠ qi ^ 2)
   have hd' : q⁻¹ ^ 2 - q ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hne)
   have h4 : q ^ 4 - 1 ≠ 0 := by
     intro h; apply hd
-    have : q ^ 2 - q⁻¹ ^ 2 = (q ^ 4 - 1) / q ^ 2 := by field_simp
-    rw [this, h, zero_div]
+    linear_combination q⁻¹ ^ 2 * h - q ^ 2 * (q * q⁻¹ + 1) * mul_inv_cancel₀ hq0
   have h4' : -1 + q ^ 4 ≠ 0 := fun h => h4 (by linear_combination h)
   have h4'' : 1 - q ^ 4 ≠ 0 := fun h => h4 (by linear_combination -h)
-  apply pair_congr <;> (field_simp; ring)
+  have eq := mul_inv_cancel₀ hq0
+  have eD := mul_inv_cancel₀ hd
+  have eD' := mul_inv_cancel₀ hd'
+  set D := q ^ 2 - q⁻¹ ^ 2 with hD
+  set D' := q⁻¹ ^ 2 - q ^ 2 with hD'
+  apply pair_congr
+  · linear_combination (q*D⁻¹ + q*D'⁻¹ + D'*q⁻¹*D⁻¹*D'⁻¹
+      + D*q⁻¹*D⁻¹*D'⁻¹ - q⁻¹*D⁻¹ - q⁻¹*D'⁻¹) * eq
+      + (-q*q⁻¹*(q - q⁻¹)*(D'*D⁻¹*D'⁻¹ - D⁻¹ - D'⁻¹)) * eD + (-q⁻¹*D⁻¹*D'⁻¹*(q - 1)*(q + 1)) * hD
+      + (q*D*q⁻¹*D⁻¹^2*(q - q⁻¹)) * eD' + (-q⁻¹*D⁻¹*D'⁻¹*(q - 1)*(q + 1)) * hD'
+  · linear_combination (-q^2*D⁻¹ - q^2*D'⁻¹ - 2*q*D'*q⁻¹*D⁻¹*D'⁻¹ + 2*q*q⁻¹*D⁻¹ - D⁻¹
+      + D'⁻¹) * eq + (q*q⁻¹*(q^2*D'*D⁻¹*D'⁻¹ - q^2*D⁻¹ - q^2*D'⁻¹ - 2*q*D'*q⁻¹*D⁻¹*D'⁻¹
+      + 2*q*q⁻¹*D⁻¹ + D'*D⁻¹*D'⁻¹ - D⁻¹ + D'⁻¹)) * eD + (q*q⁻¹*D⁻¹*D'⁻¹*(q - 1)*(q + 1)) * hD
+      + (-q*D*q⁻¹*D⁻¹^2*(q^2 - 2*q*q⁻¹ + 1)) * eD' + (q*q⁻¹*D⁻¹*D'⁻¹*(q - 1)*(q + 1)) * hD'
 
 end NTwo
 

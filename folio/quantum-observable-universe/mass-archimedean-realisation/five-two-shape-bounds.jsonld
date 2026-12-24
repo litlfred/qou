@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-five-two-shape-bounds",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:five-two-shape-bounds",
+  "kind": "lemma",
+  "title": "Rational brackets on the $5_2$ shape $y_1$, and $|y_1| > 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-five-two-volume-constant"
+  ],
+  "tags": [
+    "five-two",
+    "ideal-tetrahedron",
+    "certified-bounds"
+  ],
+  "leanRef": "qou:QOU.Knot.FiveTwoShapeBounds.fiveTwoShape_im_bounds",
+  "text": "five-two-shape-bounds.md",
+  "provenance": "authored"
+}

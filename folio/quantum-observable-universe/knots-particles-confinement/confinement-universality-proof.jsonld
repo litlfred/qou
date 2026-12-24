@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of Confinement universality: the confinement stage depends only on the flavours",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-confinement-universality"
+    "papers/quantum-observable-universe/blocks/rem-confinement-universality"
   ],
   "text": "confinement-universality-proof.md",
   "provenance": "authored"

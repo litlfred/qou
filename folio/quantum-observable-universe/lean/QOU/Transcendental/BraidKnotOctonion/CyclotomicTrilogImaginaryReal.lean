@@ -5,7 +5,7 @@ import BraidKnotOctonion.CyclotomicTrilogImaginary
 # Im Li_3(ζ_n) closed form at every root of unity (archimedean Fourier series)
 
 Archimedean formalisation of `prop:cyclotomic-trilog-imaginary-closed-form`
-consuming the polynomial evaluation `bernoulli3_eval` from
+consuming the polynomial evaluation `two_mul_bernoulli3_eval` from
 `BraidKnotOctonion.CyclotomicTrilogImaginary`.
 
 -- Ref: [lewin1981] Polylogarithms and Associated Functions, Ch. 7
@@ -13,7 +13,7 @@ consuming the polynomial evaluation `bernoulli3_eval` from
 
 namespace QOU.BraidKnot.CyclotomicTrilogImaginary
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- **Theorem A, proved for every `n ≥ 1`.** With `Im Li₃(ζₙ) = Σ_{m ≥ 1} sin(2πm/n)/m³`,
 `Im Li₃(ζₙ) = (n − 1)(n − 2) π³ / (3 n³)` via the Fourier series of `B₃` at `x = 1/n`
@@ -28,7 +28,9 @@ theorem imLi3_zeta_hasSum (n : ℕ) (hn : 1 ≤ n) :
     · positivity
     · rw [div_le_one (by linarith)]; exact this
   have h := hasSum_one_div_nat_pow_mul_sin (k := 1) one_ne_zero hx
-  rw [bernoulli3_eval] at h
+  rw [show Polynomial.eval (1 / (n : ℝ)) (Polynomial.map (algebraMap ℚ ℝ) (Polynomial.bernoulli 3))
+      = (1 / (n : ℝ)) ^ 3 - 3 / 2 * (1 / (n : ℝ)) ^ 2 + 1 / 2 * (1 / (n : ℝ)) by
+    linarith [two_mul_bernoulli3_eval (1 / (n : ℝ))]] at h
   have hn0 : (n : ℝ) ≠ 0 := by
     have : (1 : ℝ) ≤ n := by exact_mod_cast hn
     linarith

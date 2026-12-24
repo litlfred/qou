@@ -1,0 +1,241 @@
+{
+  "anchor_R3_rms_fm": "1.9459802117272921864",
+  "L_fm": "1.411421392830167426",
+  "variants": {
+    "n_p=0": {
+      "rho_p_over_rho_s": "0.954324614798",
+      "rows": {
+        "3H/3He": {
+          "A": 3,
+          "r_rms_lo_fm": "1.9459802",
+          "r_rms_hi_fm": "1.9459802",
+          "r_rms_volume_law_fm": "1.9459802",
+          "S_own_MeV": "0.7695834934",
+          "S_lowZ_radius_MeV": "0.7695834934",
+          "volume_law_MeV": "0.7695834934",
+          "AME_MeV_comparison": "0.763750",
+          "S_own_pct": "0.7638",
+          "S_low_pct": "0.7638",
+          "volume_pct": "0.7638"
+        },
+        "7Li/7Be": {
+          "A": 7,
+          "r_rms_lo_fm": "1.9168104",
+          "r_rms_hi_fm": "1.9020578",
+          "r_rms_volume_law_fm": "2.5810555",
+          "S_own_MeV": "2.331645955",
+          "S_lowZ_radius_MeV": "2.295864774",
+          "volume_law_MeV": "1.705014662",
+          "AME_MeV_comparison": "1.643920",
+          "S_own_pct": "41.835",
+          "S_low_pct": "39.658",
+          "volume_pct": "3.7164"
+        },
+        "11B/11C": {
+          "A": 11,
+          "r_rms_lo_fm": "1.893151",
+          "r_rms_hi_fm": "1.8871898",
+          "r_rms_volume_law_fm": "3.0007437",
+          "S_own_MeV": "3.901911533",
+          "S_lowZ_radius_MeV": "3.865172475",
+          "volume_law_MeV": "2.43851392",
+          "AME_MeV_comparison": "2.763600",
+          "S_own_pct": "41.189",
+          "S_low_pct": "39.86",
+          "volume_pct": "-11.763"
+        },
+        "13C/13N": {
+          "A": 13,
+          "r_rms_lo_fm": "1.8871898",
+          "r_rms_hi_fm": "1.8829203",
+          "r_rms_volume_law_fm": "3.1725791",
+          "S_own_MeV": "4.687390558",
+          "S_lowZ_radius_MeV": "4.650389353",
+          "volume_law_MeV": "2.766256495",
+          "AME_MeV_comparison": "3.003000",
+          "S_own_pct": "56.09",
+          "S_low_pct": "54.858",
+          "volume_pct": "-7.8836"
+        },
+        "15N/15O": {
+          "A": 15,
+          "r_rms_lo_fm": "1.8829203",
+          "r_rms_hi_fm": "1.8797117",
+          "r_rms_volume_law_fm": "3.3275794",
+          "S_own_MeV": "5.472949482",
+          "S_lowZ_radius_MeV": "5.435754373",
+          "volume_law_MeV": "3.075837098",
+          "AME_MeV_comparison": "3.536700",
+          "S_own_pct": "54.747",
+          "S_low_pct": "53.696",
+          "volume_pct": "-13.031"
+        }
+      },
+      "drift_slope": {
+        "S_own": "0.2633462",
+        "volume": "-0.094895697"
+      }
+    },
+    "n_p=1": {
+      "rho_p_over_rho_s": "1.05927988342",
+      "rows": {
+        "3H/3He": {
+          "A": 3,
+          "r_rms_lo_fm": "1.9459802",
+          "r_rms_hi_fm": "1.9459802",
+          "r_rms_volume_law_fm": "1.9459802",
+          "S_own_MeV": "0.7695834934",
+          "S_lowZ_radius_MeV": "0.7695834934",
+          "volume_law_MeV": "0.7695834934",
+          "AME_MeV_comparison": "0.763750",
+          "S_own_pct": "0.7638",
+          "S_low_pct": "0.7638",
+          "volume_pct": "0.7638"
+        },
+        "7Li/7Be": {
+          "A": 7,
+          "r_rms_lo_fm": "1.9851777",
+          "r_rms_hi_fm": "2.004489",
+          "r_rms_volume_law_fm": "2.5810555",
+          "S_own_MeV": "2.172354191",
+          "S_lowZ_radius_MeV": "2.215244136",
+          "volume_law_MeV": "1.703819668",
+          "AME_MeV_comparison": "1.643920",
+          "S_own_pct": "32.145",
+          "S_low_pct": "34.754",
+          "volume_pct": "3.6437"
+        },
+        "11B/11C": {
+          "A": 11,
+          "r_rms_lo_fm": "2.015987",
+          "r_rms_hi_fm": "2.023616",
+          "r_rms_volume_law_fm": "3.0007437",
+          "S_own_MeV": "3.586492769",
+          "S_lowZ_radius_MeV": "3.627645508",
+          "volume_law_MeV": "2.437157883",
+          "AME_MeV_comparison": "2.763600",
+          "S_own_pct": "29.776",
+          "S_low_pct": "31.265",
+          "volume_pct": "-11.812"
+        },
+        "13C/13N": {
+          "A": 13,
+          "r_rms_lo_fm": "2.023616",
+          "r_rms_hi_fm": "2.0290477",
+          "r_rms_volume_law_fm": "3.1725791",
+          "S_own_MeV": "4.294041871",
+          "S_lowZ_radius_MeV": "4.33475747",
+          "volume_law_MeV": "2.764906541",
+          "AME_MeV_comparison": "3.003000",
+          "S_own_pct": "42.992",
+          "S_low_pct": "44.348",
+          "volume_pct": "-7.9285"
+        },
+        "15N/15O": {
+          "A": 15,
+          "r_rms_lo_fm": "2.0290477",
+          "r_rms_hi_fm": "2.033112",
+          "r_rms_volume_law_fm": "3.3275794",
+          "S_own_MeV": "5.001701699",
+          "S_lowZ_radius_MeV": "5.042104127",
+          "volume_law_MeV": "3.074508205",
+          "AME_MeV_comparison": "3.536700",
+          "S_own_pct": "41.423",
+          "S_low_pct": "42.565",
+          "volume_pct": "-13.068"
+        }
+      },
+      "drift_slope": {
+        "S_own": "0.20697915",
+        "volume": "-0.095161302"
+      }
+    },
+    "n_p=-1": {
+      "rho_p_over_rho_s": "0.859768494301",
+      "rows": {
+        "3H/3He": {
+          "A": 3,
+          "r_rms_lo_fm": "1.9459802",
+          "r_rms_hi_fm": "1.9459802",
+          "r_rms_volume_law_fm": "1.9459802",
+          "S_own_MeV": "0.7695834934",
+          "S_lowZ_radius_MeV": "0.7695834934",
+          "volume_law_MeV": "0.7695834934",
+          "AME_MeV_comparison": "0.763750",
+          "S_own_pct": "0.7638",
+          "S_low_pct": "0.7638",
+          "volume_pct": "0.7638"
+        },
+        "7Li/7Be": {
+          "A": 7,
+          "r_rms_lo_fm": "1.8594727",
+          "r_rms_hi_fm": "1.8146732",
+          "r_rms_volume_law_fm": "2.5810555",
+          "S_own_MeV": "2.49741807",
+          "S_lowZ_radius_MeV": "2.379470481",
+          "volume_law_MeV": "1.714244579",
+          "AME_MeV_comparison": "1.643920",
+          "S_own_pct": "51.918",
+          "S_low_pct": "44.744",
+          "volume_pct": "4.2779"
+        },
+        "11B/11C": {
+          "A": 11,
+          "r_rms_lo_fm": "1.7872545",
+          "r_rms_hi_fm": "1.7687393",
+          "r_rms_volume_law_fm": "3.0007437",
+          "S_own_MeV": "4.239656675",
+          "S_lowZ_radius_MeV": "4.110125939",
+          "volume_law_MeV": "2.448006872",
+          "AME_MeV_comparison": "2.763600",
+          "S_own_pct": "53.411",
+          "S_low_pct": "48.724",
+          "volume_pct": "-11.42"
+        },
+        "13C/13N": {
+          "A": 13,
+          "r_rms_lo_fm": "1.7687393",
+          "r_rms_hi_fm": "1.7553945",
+          "r_rms_volume_law_fm": "3.1725791",
+          "S_own_MeV": "5.111383939",
+          "S_lowZ_radius_MeV": "4.978484061",
+          "volume_law_MeV": "2.775546374",
+          "AME_MeV_comparison": "3.003000",
+          "S_own_pct": "70.209",
+          "S_low_pct": "65.784",
+          "volume_pct": "-7.5742"
+        },
+        "15N/15O": {
+          "A": 15,
+          "r_rms_lo_fm": "1.7553945",
+          "r_rms_hi_fm": "1.745319",
+          "r_rms_volume_law_fm": "3.3275794",
+          "S_own_MeV": "5.983251502",
+          "S_lowZ_radius_MeV": "5.847804658",
+          "volume_law_MeV": "3.084886436",
+          "AME_MeV_comparison": "3.536700",
+          "S_own_pct": "69.176",
+          "S_low_pct": "65.346",
+          "volume_pct": "-12.775"
+        }
+      },
+      "drift_slope": {
+        "S_own": "0.31920727",
+        "volume": "-0.093123006"
+      }
+    }
+  },
+  "checks": {
+    "anchor: S reproduces volume law at A=3": true
+  },
+  "predictions": {
+    "P1 rho_p/rho_s > 1": false,
+    "P2 S over-predicts every p-shell split by +10..+40 %": false,
+    "P2b volume law under-predicts A=11,13,15": true,
+    "P3 slope negative (volume), positive (S)": true,
+    "P4 n_p=+-1 moves rho_p by about q0^-+1 (within 5 %)": false
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "mp_dps": 60
+}

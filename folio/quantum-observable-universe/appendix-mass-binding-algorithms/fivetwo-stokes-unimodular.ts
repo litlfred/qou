@@ -3,11 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fivetwo-stokes-unimodular",
   lean: {
-    ref: "qou:QOU.QBeta.FiveTwoStokes.Splus0_transpose_mul_Sminus0",
+    ref: "qou:QCalculus.FiveTwoStokesQSeries.fiveTwo_stokes_all_orders",
     validation: "not_checked",
   },
   title:
-    "The leading $5_2$ Stokes matrices are unimodular and mutually inverse under transposition, and the $W_{-1}$ block has determinant $-2$",
+    "The $5_2$ Stokes matrices are integral, unimodular and mutually inverse under transposition, and $\\det W_m(q) = 2$",
   tags: [
     "five-two",
     "stokes-matrix",
@@ -17,6 +17,7 @@ export default proposition({
   ],
   uses: ["prop:fivetwo-dt-spectrum-split"],
   cites: [
+    "garoufalidis-gu-marino2023peacock",
     "faddeev_kashaev1994",
     "andersen-kashaev2014",
     "dimofte-gaiotto-gukov2013",
@@ -31,6 +32,21 @@ export default proposition({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-23",
+      body:
+        "**Proved to all orders in $q$, for the formulas of the source.** `lean.ref` is " +
+        "`fiveTwo_stokes_all_orders` in `QCalculus/FiveTwoStokesSource.lean` (standard axioms " +
+        "only). It contains GGM Theorem 11 for $m \\ge -1$ (determinant) and $m \\ge 0$ " +
+        "(orthogonality), integrality, $\\det S^\\pm(q) = 1$, $(S^+)^T S^- = I$ and the " +
+        "constant terms. The recursions are in `FiveTwoStokesQSeries.lean`, the pairing in " +
+        "`FiveTwoStokesDeterminant.lean`, and the duality for equations of any order over any " +
+        "commutative ring in `MathlibExt/QDifferenceDuality.lean`. The notes of 2026-08-19 and " +
+        "2026-11-28 below describe the earlier statement at $q^0$; its theorem " +
+        "`fiveTwo_stokes_unimodular`, with the columns of $W_{-1}$ reversed and determinant " +
+        "$-2$, stays in `QOU/Nuclear/FiveTwoStokesMatrixIdentities.lean`.",
+    },
+    {
       kind: "note",
       date: "2026-11-28",
       body:
@@ -43,8 +59,9 @@ export default proposition({
       body:
         "**Proved sorry-free** — Lean namespace `QOU.QBeta.FiveTwoStokes`: " +
         "`Splus0_det`, `Sminus0_det` ($= 1$), " +
-        "`Splus0_transpose_mul_Sminus0` (the inversion relation, cited as " +
-        "the block's `lean.ref`), `Wminus1_0_det` ($= -2$) with " +
+        "`Splus0_transpose_mul_Sminus0` (the inversion relation), " +
+        "`Wminus1_0_det` ($= -2$; the four bundled as " +
+        "`fiveTwo_stokes_unimodular`, the block's `lean.ref`) with " +
         "`Wminus1_0_det_abs`, and `inversion_coeff0` through " +
         "`inversion_coeff3` carrying the relation to the first four orders in " +
         "$q$. All finite decidable identities about concrete matrices — no " +

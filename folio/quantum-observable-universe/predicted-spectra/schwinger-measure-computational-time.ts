@@ -45,6 +45,12 @@ export default conjecture({
     "prop:em-coupling-fixed-point",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Bean qou-mfs1. The archimedean leg no longer assumes a classical theorem: Prokhorov selection, moment passage, the Fréchet–Shohat theorem and the determinacy of {k!} are proved in Lean (`BalancedKernelConfluence.balanced_kernel_tendsto_schwinger`, `BalancedMomentConfluence.balanced_kernel_tendsto_schwinger_of_confluence`). The 2026-08-01 note below that calls them instance-free classes is superseded on this point." },
+    {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **NOT-A-CONJECTURE (premise).** ∫₀^∞ sⁿe^{−s}ds/s = (n−1)! is Euler's Γ; the identification of the Borel variable with proper time is the premise P2, a dictionary choice. Lean class has free N and ς. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): ([Boltzmann constant in QOU natural units](#def:boltzmann-constant))" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean-proved identity $n \\cdot N(n) = n!$\n\n(an exact distinguisher, proved unconditionally in the sibling Lean)\n\nand the binding side's is Lean-forced;\n\ntightness is Lean-proved from the second-moment confluence\n\ntheorems, carried as instance-free Lean classes)\n\nthe bar-fixed classes are Lean-proved to be exactly\n\n— Lean-proved at general order\n\nBoth ratio identities and the vanishing are Lean-proved." },
     {

@@ -1,5 +1,5 @@
 {
- "producer": "computations/eightfold/quantum_g2_colour_stabilizer_probe.py",
+ "scriptFile": "computations/eightfold/quantum_g2_colour_stabilizer_probe.py",
  "bean": "qou-cb3r",
  "arithmetic": "fractions.Fraction (exact)",
  "q0Anchor": "independent",

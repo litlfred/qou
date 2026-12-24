@@ -1,0 +1,12 @@
+P1 dictionary test
+M1 D symbolic match: False | C at q0: [0.012161783, 0.28092963, 0.77687240] match 7dp: False
+M2 D symbolic match: False | C at q0: [0.22211327, 0.28092963, 0.042537547] match 7dp: False
+P2 z_paper(D) = -1/(q**2 + 1) == -1/(1+Q): True
+ n=3 lambda with >=3 rows and s!=0: []
+ n=4 lambda with >=3 rows and s!=0: []
+ n=5 lambda with >=3 rows and s!=0: []
+ n=6 lambda with >=3 rows and s!=0: []
+P3 t(D) = q**4/(q**4 - 1) ; t-1 = 1/(q**4 - 1) > 0 at q0: 1.930676177
+ positivity of s_lambda, rows<=2, n<=8 at q0:
+  all positive: True
+P4 c=2 factor numerator zero: True

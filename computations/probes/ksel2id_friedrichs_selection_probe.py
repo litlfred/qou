@@ -178,6 +178,9 @@ def qd_jacobi(ms, K):
     q_{k+1}^{(n)} = q_k^{(n+1)} e_k^{(n+1)} / e_k^{(n)};
     alpha_0 = q_1^{(0)}, alpha_k = q_{k+1}^{(0)} + e_k^{(0)},
     beta_k = q_k^{(0)} e_k^{(0)}. Field-agnostic (Fraction or mpf)."""
+    use_fmpq = _flint is not None and isinstance(ms[0], Fr)
+    if use_fmpq:
+        ms = [_flint.fmpq(m.numerator, m.denominator) for m in ms]
     N = len(ms) - 1
     qc = [ms[n + 1] / ms[n] for n in range(N)]
     ec = [ms[0] * 0] * N
@@ -195,6 +198,9 @@ def qd_jacobi(ms, K):
     al = [q0[0]] + [q0[k] + e0[k - 1] for k in range(1, len(q0))]
     be = [q0[k - 1] * e0[k - 1]
           for k in range(1, min(len(q0), len(e0)) + 1)]
+    if use_fmpq:
+        al = [Fr(int(x.p), int(x.q)) for x in al]
+        be = [Fr(int(x.p), int(x.q)) for x in be]
     return al, be
 
 
@@ -226,9 +232,52 @@ def monic_p_at_zero(al, be, K):
     return P0
 
 
+try:
+    import flint as _flint
+except ImportError:  # pragma: no cover
+    _flint = None
+
+
 def sym_trunc_eig(al_f, be_f, N, tshift=None):
     """Eigen-decomposition of the symmetric N-truncation (diag alpha,
     off-diag sqrt(beta)); optional last-diagonal boundary shift."""
+    if _flint is not None:
+        wdps = mp.dps + 24
+        with _flint.ctx.workdps(wdps):
+            M = _flint.arb_mat(N, N)
+            for i in range(N):
+                di = _flint.arb(mp.nstr(al_f[i], wdps))
+                if i == N - 1 and tshift is not None:
+                    di = di + _flint.arb(mp.nstr(tshift, wdps))
+                M[i, i] = di
+                if i + 1 < N:
+                    off = _flint.arb(mp.nstr(be_f[i], wdps)).sqrt()
+                    M[i, i + 1] = off
+                    M[i + 1, i] = off
+            vals, vecs = M.eig(right=True, algorithm="approx")
+            pairs = []
+            ok_fl = True
+            for j in range(N):
+                lr = vals[j].real
+                if not lr.is_finite():
+                    ok_fl = False
+                    break
+                v0 = vecs[0, j].real
+                n2 = _flint.arb(0)
+                for k in range(N):
+                    vk = vecs[k, j].real
+                    n2 = n2 + vk * vk
+                wj = (v0 * v0) / n2
+                if not wj.is_finite():
+                    ok_fl = False
+                    break
+                pairs.append((
+                    mpf(lr.str(mp.dps + 12, radius=False)),
+                    mpf(wj.str(mp.dps + 12, radius=False)),
+                ))
+            if ok_fl:
+                pairs.sort(key=lambda p: p[0])
+                return [p[0] for p in pairs], [p[1] for p in pairs]
     A = mp.zeros(N)
     for i in range(N):
         A[i, i] = al_f[i]
@@ -291,35 +340,35 @@ def block_f1_exact(wb: WitnessBuilder):
 
 def block_f2_deformation_qd(wb: WitnessBuilder):
     _ok: list[bool] = []
-    mp.dps = QD_DPS
-    r = mpf(6) / 5
-    ms = balanced_moments(r, 2 * K_DEF + 2)
-    al, be = qd_jacobi(ms, K_DEF)
-    _ok.append(bool(all((b > 0 for b in be))))
-    assert _ok[-1], 'beta > 0 at r = 6/5'
-    worst = max(abs(pow00(al, be, n) / ms[n] - 1) for n in range(1, 25))
-    _ok.append(bool(worst < mpf('1e-300')))
-    assert _ok[-1], worst
-    # cross-check vs exact rational qd at K = 12
-    re_ = Fr(6, 5)
-    mse = balanced_moments(re_, 2 * 12 + 2)
-    ale, bee = qd_jacobi(mse, 12)
-    xworst = mpf(0)
-    for k in range(12):
-        ev = mpf(ale[k].numerator) / mpf(ale[k].denominator)
-        xworst = max(xworst, abs(al[k] / ev - 1))
-        if k < 11:
-            ev = mpf(bee[k].numerator) / mpf(bee[k].denominator)
-            xworst = max(xworst, abs(be[k] / ev - 1))
-    _ok.append(bool(xworst < mpf('1e-350')))
-    assert _ok[-1], xworst
-    wb.add_assertion(
-        "f2_deformation_qd_certified", computed=all(_ok), expected=True,
-        tolerance=1e-300,
-        source=f"mpf qd at r = 6/5 (q = 2.0736), dps {QD_DPS}, "
-               f"K = {K_DEF}: beta_k > 0 all k, moment reproduction "
-               f"rel < 1e-300 (measured {mp.nstr(worst, 3)}), and "
-               "agreement with the exact-Q qd (K = 12) to rel < 1e-350")
+    with mp.workdps(QD_DPS):
+        r = mpf(6) / 5
+        ms = balanced_moments(r, 2 * K_DEF + 2)
+        al, be = qd_jacobi(ms, K_DEF)
+        _ok.append(bool(all((b > 0 for b in be))))
+        assert _ok[-1], 'beta > 0 at r = 6/5'
+        worst = max(abs(pow00(al, be, n) / ms[n] - 1) for n in range(1, 25))
+        _ok.append(bool(worst < mpf('1e-300')))
+        assert _ok[-1], worst
+        # cross-check vs exact rational qd at K = 12
+        re_ = Fr(6, 5)
+        mse = balanced_moments(re_, 2 * 12 + 2)
+        ale, bee = qd_jacobi(mse, 12)
+        xworst = mpf(0)
+        for k in range(12):
+            ev = mpf(ale[k].numerator) / mpf(ale[k].denominator)
+            xworst = max(xworst, abs(al[k] / ev - 1))
+            if k < 11:
+                ev = mpf(bee[k].numerator) / mpf(bee[k].denominator)
+                xworst = max(xworst, abs(be[k] / ev - 1))
+        _ok.append(bool(xworst < mpf('1e-350')))
+        assert _ok[-1], xworst
+        wb.add_assertion(
+            "f2_deformation_qd_certified", computed=all(_ok), expected=True,
+            tolerance=1e-300,
+            source=f"mpf qd at r = 6/5 (q = 2.0736), dps {QD_DPS}, "
+                   f"K = {K_DEF}: beta_k > 0 all k, moment reproduction "
+                   f"rel < 1e-300 (measured {mp.nstr(worst, 3)}), and "
+                   "agreement with the exact-Q qd (K = 12) to rel < 1e-350")
     return al, be, ms
 
 
@@ -327,42 +376,42 @@ def block_f2_deformation_qd(wb: WitnessBuilder):
 
 def block_f3_friedrichs(wb: WitnessBuilder, al, be):
     _ok: list[bool] = []
-    mp.dps = EIG_DPS
-    alf = [+a for a in al]
-    bef = [+b for b in be]
-    res = {}
-    for N in (36, 42, 48):
-        lam, w = sym_trunc_eig(alf, bef, N)
-        res[N] = (lam, w)
-    # min-max monotonicity: lambda_j(N) strictly decreasing in N
-    for j in range(36):
-        _ok.append(bool(res[48][0][j] < res[42][0][j] < res[36][0][j]))
-        assert _ok[-1], j
-    lam48, w48 = res[48]
-    cauchy0 = abs(res[48][0][0] / res[42][0][0] - 1)
-    _ok.append(bool(cauchy0 < mpf('1e-4')))
-    assert _ok[-1], cauchy0
-    _ok.append(bool(mpf('0.33') < lam48[0] < mpf('0.34')))
-    assert _ok[-1], lam48[0]
-    # per-j convergence table for the class window
-    conv = [abs(res[48][0][j] / res[42][0][j] - 1) for j in range(20)]
-    wb.add_assertion(
-        "f3_friedrichs_limit_positive", computed=all(_ok), expected=True,
-        tolerance=1e-4,
-        source="r = 6/5: truncation eigenvalues lambda_j(N) strictly "
-               "decrease in N for every j (polynomials are a form core "
-               "of the Friedrichs extension => min-max; the truncation "
-               "limit IS J_F, [simon1998] / [pedersen1995]); "
-               f"lambda_min(48) = {mp.nstr(lam48[0], 12)}, Cauchy rel "
-               f"{mp.nstr(cauchy0, 3)} (N = 42 vs 48): lambda_F in "
-               "(0.33, 0.34) STRICTLY POSITIVE — the Friedrichs "
-               "measure has no support near 0")
-    wb.add_data("f3_friedrichs", {
-        "lambda_low_N48": [mp.nstr(lam48[j], 15) for j in range(8)],
-        "cauchy_rel_per_j_42_48": [mp.nstr(c, 3) for c in conv],
-        "monotone": "lambda_j(48) < lambda_j(42) < lambda_j(36) for "
-                    "all j < 36 — verified",
-    })
+    with mp.workdps(EIG_DPS):
+        alf = [+a for a in al]
+        bef = [+b for b in be]
+        res = {}
+        for N in (36, 42, 48):
+            lam, w = sym_trunc_eig(alf, bef, N)
+            res[N] = (lam, w)
+        # min-max monotonicity: lambda_j(N) strictly decreasing in N
+        for j in range(36):
+            _ok.append(bool(res[48][0][j] < res[42][0][j] < res[36][0][j]))
+            assert _ok[-1], j
+        lam48, w48 = res[48]
+        cauchy0 = abs(res[48][0][0] / res[42][0][0] - 1)
+        _ok.append(bool(cauchy0 < mpf('1e-4')))
+        assert _ok[-1], cauchy0
+        _ok.append(bool(mpf('0.33') < lam48[0] < mpf('0.34')))
+        assert _ok[-1], lam48[0]
+        # per-j convergence table for the class window
+        conv = [abs(res[48][0][j] / res[42][0][j] - 1) for j in range(20)]
+        wb.add_assertion(
+            "f3_friedrichs_limit_positive", computed=all(_ok), expected=True,
+            tolerance=1e-4,
+            source="r = 6/5: truncation eigenvalues lambda_j(N) strictly "
+                   "decrease in N for every j (polynomials are a form core "
+                   "of the Friedrichs extension => min-max; the truncation "
+                   "limit IS J_F, [simon1998] / [pedersen1995]); "
+                   f"lambda_min(48) = {mp.nstr(lam48[0], 12)}, Cauchy rel "
+                   f"{mp.nstr(cauchy0, 3)} (N = 42 vs 48): lambda_F in "
+                   "(0.33, 0.34) STRICTLY POSITIVE — the Friedrichs "
+                   "measure has no support near 0")
+        wb.add_data("f3_friedrichs", {
+            "lambda_low_N48": [mp.nstr(lam48[j], 15) for j in range(8)],
+            "cauchy_rel_per_j_42_48": [mp.nstr(c, 3) for c in conv],
+            "monotone": "lambda_j(48) < lambda_j(42) < lambda_j(36) for "
+                        "all j < 36 — verified",
+        })
     return lam48, w48
 
 
@@ -370,67 +419,65 @@ def block_f3_friedrichs(wb: WitnessBuilder, al, be):
 
 def block_f4_krein(wb: WitnessBuilder, al, be, lamF):
     _ok: list[bool] = []
-    mp.dps = QD_DPS
-    P0 = monic_p_at_zero(al, be, K_DEF)
-    mp.dps = EIG_DPS
-    alf = [+a for a in al]
-    bef = [+b for b in be]
+    with mp.workdps(QD_DPS):
+        P0 = monic_p_at_zero(al, be, K_DEF)
     N = 48
-    tsh = +(P0[N] / P0[N - 1])
-    lamK, wK = sym_trunc_eig(alf, bef, N, tshift=tsh)
-    _ok.append(bool(abs(lamK[0]) < mpf('1e-80')))
-    assert _ok[-1], lamK[0]
-    _ok.append(bool(all((x > 0 for x in lamK[1:]))))
-    assert _ok[-1], 'Krein atoms positive'
+    with mp.workdps(EIG_DPS):
+        alf = [+a for a in al]
+        bef = [+b for b in be]
+        tsh = +(P0[N] / P0[N - 1])
+        lamK, wK = sym_trunc_eig(alf, bef, N, tshift=tsh)
+        _ok.append(bool(abs(lamK[0]) < mpf('1e-80')))
+        assert _ok[-1], lamK[0]
+        _ok.append(bool(all((x > 0 for x in lamK[1:]))))
+        assert _ok[-1], 'Krein atoms positive'
     # Radau mass-at-0 identity: w_0 = 1 / sum_{k<N} p_k(0)^2
-    mp.dps = QD_DPS
-    D = [mpf(1)]
-    for b in be:
-        D.append(D[-1] * b)
-    Ssum = mp.fsum(P0[k] ** 2 / D[k] for k in range(N))
-    mp.dps = EIG_DPS
-    massid = abs(wK[0] * Ssum - 1)
-    _ok.append(bool(massid < mpf('1e-25')))
-    assert _ok[-1], massid
-    # indeterminacy corroboration: sum p_k(0)^2 partials converge
-    mp.dps = QD_DPS
-    parts = [mp.fsum(P0[k] ** 2 / D[k] for k in range(m))
-             for m in (16, 26, 36, 48)]
-    incs = [parts[i + 1] - parts[i] for i in range(3)]
-    _ok.append(bool(incs[2] < incs[1] < incs[0]))
-    assert _ok[-1], 'sum p_k(0)^2 increments'
-    _ok.append(bool(incs[2] / incs[1] < mpf('0.9')))
-    assert _ok[-1], 'convergent trend'
-    # convergence of the first Krein atoms (N = 42 vs 48)
-    mp.dps = EIG_DPS
-    tsh42 = +(P0[42] / P0[41])
-    lamK42, _ = sym_trunc_eig(alf, bef, 42, tshift=tsh42)
-    ck = abs(lamK[1] / lamK42[1] - 1)
-    _ok.append(bool(ck < mpf('1e-4')))
-    assert _ok[-1], ck
-    # interlacing with Friedrichs
-    for j in range(6):
-        _ok.append(bool(lamF[j] < lamK[j + 1] < lamF[j + 1]))
-        assert _ok[-1], (j, 'interlace')
-    wb.add_assertion(
-        "f4_krein_radau_pinned_at_zero", computed=all(_ok), expected=True,
-        tolerance=1e-25,
-        source="r = 6/5, N = 48 Gauss-Radau truncation with node pinned "
-               "at 0 (boundary shift t_N = P_N(0)/P_{N-1}(0)) — the "
-               "canonical solution with 0 in supp = the KREIN extension "
-               "measure ([pedersen1995]): pinned eigenvalue < 1e-80, "
-               "all other atoms > 0 and Cauchy (rel < 1e-4), mass at 0 "
-               "= 1/sum_{k<48} p_k(0)^2 to < 1e-25, sum p_k(0)^2 "
-               "convergent (indeterminacy corroboration), and the "
-               "positive Krein atoms INTERLACE the Friedrichs atoms")
-    wb.add_data("f4_krein", {
-        "krein_atoms_low": [mp.nstr(lamK[j], 12) for j in range(1, 8)],
-        "mass_at_zero": mp.nstr(wK[0], 10),
-        "sum_pk0_sq_partials": [mp.nstr(x, 10) for x in parts],
-        "inf_supp": "0 (atom) — vs Friedrichs inf supp ~ 0.3367: the "
-                    "Friedrichs solution has the LARGEST smallest "
-                    "support point (Pedersen), Krein the smallest",
-    })
+    with mp.workdps(QD_DPS):
+        D = [mpf(1)]
+        for b in be:
+            D.append(D[-1] * b)
+        Ssum = mp.fsum(P0[k] ** 2 / D[k] for k in range(N))
+        # indeterminacy corroboration: sum p_k(0)^2 partials converge
+        parts = [mp.fsum(P0[k] ** 2 / D[k] for k in range(m))
+                 for m in (16, 26, 36, 48)]
+        incs = [parts[i + 1] - parts[i] for i in range(3)]
+        _ok.append(bool(incs[2] < incs[1] < incs[0]))
+        assert _ok[-1], 'sum p_k(0)^2 increments'
+        _ok.append(bool(incs[2] / incs[1] < mpf('0.9')))
+        assert _ok[-1], 'convergent trend'
+    with mp.workdps(EIG_DPS):
+        massid = abs(wK[0] * Ssum - 1)
+        _ok.append(bool(massid < mpf('1e-25')))
+        assert _ok[-1], massid
+        # convergence of the first Krein atoms (N = 42 vs 48)
+        tsh42 = +(P0[42] / P0[41])
+        lamK42, _ = sym_trunc_eig(alf, bef, 42, tshift=tsh42)
+        ck = abs(lamK[1] / lamK42[1] - 1)
+        _ok.append(bool(ck < mpf('1e-4')))
+        assert _ok[-1], ck
+        # interlacing with Friedrichs
+        for j in range(6):
+            _ok.append(bool(lamF[j] < lamK[j + 1] < lamF[j + 1]))
+            assert _ok[-1], (j, 'interlace')
+        wb.add_assertion(
+            "f4_krein_radau_pinned_at_zero", computed=all(_ok), expected=True,
+            tolerance=1e-25,
+            source="r = 6/5, N = 48 Gauss-Radau truncation with node pinned "
+                   "at 0 (boundary shift t_N = P_N(0)/P_{N-1}(0)) — the "
+                   "canonical solution with 0 in supp = the KREIN extension "
+                   "measure ([pedersen1995]): pinned eigenvalue < 1e-80, "
+                   "all other atoms > 0 and Cauchy (rel < 1e-4), mass at 0 "
+                   "= 1/sum_{k<48} p_k(0)^2 to < 1e-25, sum p_k(0)^2 "
+                   "convergent (indeterminacy corroboration), and the "
+                   "positive Krein atoms INTERLACE the Friedrichs atoms")
+        wb.add_data("f4_krein", {
+            "krein_atoms_low": [mp.nstr(lamK[j], 12) for j in range(1, 8)],
+            "mass_at_zero": mp.nstr(wK[0], 10),
+            "sum_pk0_sq_partials": [mp.nstr(x, 10) for x in parts],
+            "inf_supp": "0 (atom) — vs Friedrichs inf supp ~ 0.3367: the "
+                        "Friedrichs solution has the LARGEST smallest "
+                        "support point (Pedersen), Krein the smallest",
+        })
     return lamK, wK
 
 
@@ -438,130 +485,130 @@ def block_f4_krein(wb: WitnessBuilder, al, be, lamF):
 
 def block_f5_grid(wb: WitnessBuilder, lamF, wF, lamK):
     _ok: list[bool] = []
-    mp.dps = EIG_DPS
-    r = mpf(6) / 5
-    q = r ** 4
-    qt = r ** 2
-    Lq = mlog(qt)
-    p = 1 / q
-    phi1 = frac1(mlog(1 / (1 - p)) / Lq)     # u = 1 class
-    phi_half = frac1(phi1 + mpf(1) / 2)      # u = qtilde^{1/2} class
-    # spacing in qtilde-steps: monotone decreasing to 2
-    steps = [mlog(lamF[j + 1] / lamF[j]) / Lq for j in range(3, 18)]
-    _ok.append(bool(all((steps[i + 1] < steps[i] for i in range(len(steps) - 1)))))
-    assert _ok[-1], 'spacing monotone'
-    _ok.append(bool(mpf('1.995') < steps[-1] < mpf('2.05')))
-    assert _ok[-1], steps[-1]
-    # Friedrichs class drift -> phi1 (Aitken on the monotone tail)
-    classesF = [frac1(mlog(lamF[j]) / Lq) for j in range(3, 19)]
-    tail = classesF[:]
-    while len(tail) > 3 and not all(
-            tail[i + 1] > tail[i] for i in range(len(tail) - 1)):
-        tail = tail[1:]
-    _ok.append(bool(len(tail) >= 6))
-    assert _ok[-1], 'monotone class tail'
-    extF = aitken(tail)
-    dF = circ_dist(extF, phi1)
-    dFh = circ_dist(extF, phi_half)
-    _ok.append(bool(dF < mpf('0.01')))
-    assert _ok[-1], (extF, phi1)
-    _ok.append(bool(dFh > mpf('0.4')))
-    assert _ok[-1], dFh
-    # Krein class drift -> same class
-    classesK = [frac1(mlog(lamK[j]) / Lq) for j in range(3, 14)]
-    tailK = classesK[:]
-    while len(tailK) > 3 and not all(
-            tailK[i + 1] > tailK[i] for i in range(len(tailK) - 1)):
-        tailK = tailK[1:]
-    _ok.append(bool(len(tailK) >= 4))
-    assert _ok[-1], 'monotone Krein class tail'
-    extK = aitken(tailK)
-    dK = circ_dist(extK, phi1)
-    _ok.append(bool(dK < mpf('0.04')))
-    assert _ok[-1], (extK, phi1)
-    # exact low-end mismatch: lowest Friedrichs atom is OFF the u=1 grid
-    d0 = circ_dist(mlog(lamF[0]) / Lq, phi1)
-    _ok.append(bool(d0 > mpf('0.1')))
-    assert _ok[-1], d0
-    wb.add_assertion(
-        "f5_extremal_grids_q_lattice_u1_class", computed=all(_ok),
-        expected=True, tolerance=0.01,
-        source="r = 6/5: Friedrichs atom spacing in qtilde-steps "
-               "decreases monotonically to 2 (last window value "
-               f"{mp.nstr(steps[-1], 8)}) — the extremal supports are "
-               "asymptotically q-LATTICES, incommensurate with the "
-               "u-continuum's qtilde-grids; the qtilde-class of the "
-               f"Friedrichs atoms Aitken-extrapolates to "
-               f"{mp.nstr(extF, 6)} vs the u = 1 class phi_1 = "
-               f"{mp.nstr(phi1, 6)} (circ dist {mp.nstr(dF, 3)}; "
-               f"half-shifted class rejected, dist {mp.nstr(dFh, 3)}), "
-               f"and the Krein class extrapolates to {mp.nstr(extK, 6)} "
-               f"(dist {mp.nstr(dK, 3)}) — F and K asymptotically "
-               "occupy complementary q-sublattices of the ONE u = 1 "
-               "qtilde-grid; the LOW Friedrichs atoms are off that "
-               f"grid (lambda_0 class dist {mp.nstr(d0, 3)} > 0.1)")
-    wb.add_data("f5_grid", {
-        "phi_u1": mp.nstr(phi1, 8),
-        "phi_u_sqrt_qtilde": mp.nstr(phi_half, 8),
-        "steps_qtilde_window": [mp.nstr(s, 8) for s in steps],
-        "classesF_window": [mp.nstr(c, 6) for c in classesF],
-        "aitken_F": mp.nstr(extF, 8), "aitken_K": mp.nstr(extK, 8),
-        "classesK_window": [mp.nstr(c, 6) for c in classesK],
-        "verdict": "NONE of the named candidates (u=1 grid, "
-                   "qtilde^(1/2) grid, a.c. log-normal) is Friedrichs "
-                   "or Krein: extension spectra are discrete with no "
-                   "finite accumulation point (compact resolvent, "
-                   "indeterminate case, [simon1998]) and lambda_F > 0, "
-                   "while the u-grids accumulate at 0 and the a.c. "
-                   "kernel is continuous. The u-continuum members are "
-                   "interior (non-extremal) Nevanlinna solutions. NEW "
-                   "STRUCTURE: F/K = complementary q-sublattices "
-                   "asymptotically aligned with the u = 1 class — the "
-                   "extension circle's canonical pair selects the "
-                   "u = 1 class (asymptotic-class sense, measured), "
-                   "answering the KSel-1 half-step discriminator "
-                   "toward u = 1, not qtilde^(1/2).",
-    })
+    with mp.workdps(EIG_DPS):
+        r = mpf(6) / 5
+        q = r ** 4
+        qt = r ** 2
+        Lq = mlog(qt)
+        p = 1 / q
+        phi1 = frac1(mlog(1 / (1 - p)) / Lq)     # u = 1 class
+        phi_half = frac1(phi1 + mpf(1) / 2)      # u = qtilde^{1/2} class
+        # spacing in qtilde-steps: monotone decreasing to 2
+        steps = [mlog(lamF[j + 1] / lamF[j]) / Lq for j in range(3, 18)]
+        _ok.append(bool(all((steps[i + 1] < steps[i] for i in range(len(steps) - 1)))))
+        assert _ok[-1], 'spacing monotone'
+        _ok.append(bool(mpf('1.995') < steps[-1] < mpf('2.05')))
+        assert _ok[-1], steps[-1]
+        # Friedrichs class drift -> phi1 (Aitken on the monotone tail)
+        classesF = [frac1(mlog(lamF[j]) / Lq) for j in range(3, 19)]
+        tail = classesF[:]
+        while len(tail) > 3 and not all(
+                tail[i + 1] > tail[i] for i in range(len(tail) - 1)):
+            tail = tail[1:]
+        _ok.append(bool(len(tail) >= 6))
+        assert _ok[-1], 'monotone class tail'
+        extF = aitken(tail)
+        dF = circ_dist(extF, phi1)
+        dFh = circ_dist(extF, phi_half)
+        _ok.append(bool(dF < mpf('0.01')))
+        assert _ok[-1], (extF, phi1)
+        _ok.append(bool(dFh > mpf('0.4')))
+        assert _ok[-1], dFh
+        # Krein class drift -> same class
+        classesK = [frac1(mlog(lamK[j]) / Lq) for j in range(3, 14)]
+        tailK = classesK[:]
+        while len(tailK) > 3 and not all(
+                tailK[i + 1] > tailK[i] for i in range(len(tailK) - 1)):
+            tailK = tailK[1:]
+        _ok.append(bool(len(tailK) >= 4))
+        assert _ok[-1], 'monotone Krein class tail'
+        extK = aitken(tailK)
+        dK = circ_dist(extK, phi1)
+        _ok.append(bool(dK < mpf('0.04')))
+        assert _ok[-1], (extK, phi1)
+        # exact low-end mismatch: lowest Friedrichs atom is OFF the u=1 grid
+        d0 = circ_dist(mlog(lamF[0]) / Lq, phi1)
+        _ok.append(bool(d0 > mpf('0.1')))
+        assert _ok[-1], d0
+        wb.add_assertion(
+            "f5_extremal_grids_q_lattice_u1_class", computed=all(_ok),
+            expected=True, tolerance=0.01,
+            source="r = 6/5: Friedrichs atom spacing in qtilde-steps "
+                   "decreases monotonically to 2 (last window value "
+                   f"{mp.nstr(steps[-1], 8)}) — the extremal supports are "
+                   "asymptotically q-LATTICES, incommensurate with the "
+                   "u-continuum's qtilde-grids; the qtilde-class of the "
+                   f"Friedrichs atoms Aitken-extrapolates to "
+                   f"{mp.nstr(extF, 6)} vs the u = 1 class phi_1 = "
+                   f"{mp.nstr(phi1, 6)} (circ dist {mp.nstr(dF, 3)}; "
+                   f"half-shifted class rejected, dist {mp.nstr(dFh, 3)}), "
+                   f"and the Krein class extrapolates to {mp.nstr(extK, 6)} "
+                   f"(dist {mp.nstr(dK, 3)}) — F and K asymptotically "
+                   "occupy complementary q-sublattices of the ONE u = 1 "
+                   "qtilde-grid; the LOW Friedrichs atoms are off that "
+                   f"grid (lambda_0 class dist {mp.nstr(d0, 3)} > 0.1)")
+        wb.add_data("f5_grid", {
+            "phi_u1": mp.nstr(phi1, 8),
+            "phi_u_sqrt_qtilde": mp.nstr(phi_half, 8),
+            "steps_qtilde_window": [mp.nstr(s, 8) for s in steps],
+            "classesF_window": [mp.nstr(c, 6) for c in classesF],
+            "aitken_F": mp.nstr(extF, 8), "aitken_K": mp.nstr(extK, 8),
+            "classesK_window": [mp.nstr(c, 6) for c in classesK],
+            "verdict": "NONE of the named candidates (u=1 grid, "
+                       "qtilde^(1/2) grid, a.c. log-normal) is Friedrichs "
+                       "or Krein: extension spectra are discrete with no "
+                       "finite accumulation point (compact resolvent, "
+                       "indeterminate case, [simon1998]) and lambda_F > 0, "
+                       "while the u-grids accumulate at 0 and the a.c. "
+                       "kernel is continuous. The u-continuum members are "
+                       "interior (non-extremal) Nevanlinna solutions. NEW "
+                       "STRUCTURE: F/K = complementary q-sublattices "
+                       "asymptotically aligned with the u = 1 class — the "
+                       "extension circle's canonical pair selects the "
+                       "u = 1 class (asymptotic-class sense, measured), "
+                       "answering the KSel-1 half-step discriminator "
+                       "toward u = 1, not qtilde^(1/2).",
+        })
 
 
 # ------------------------------------------------------ F6 circle sweep
 
 def block_f6_sweep(wb: WitnessBuilder, al, be):
     _ok: list[bool] = []
-    mp.dps = QD_DPS
-    P0 = monic_p_at_zero(al, be, K_DEF)
     N = 44
-    tK = +(P0[N] / P0[N - 1])
-    mp.dps = EIG_DPS
-    alf = [+a for a in al]
-    bef = [+b for b in be]
-    lam_mins = []
-    for snum in (0, 1, 2, 3, 4):
-        s = mpf(snum) / 4
-        lam, _ = sym_trunc_eig(alf, bef, N,
-                               tshift=(s * tK if snum else None))
-        lam_mins.append(lam[0])
-    _ok.append(bool(all((lam_mins[i + 1] < lam_mins[i] for i in range(4)))))
-    assert _ok[-1], lam_mins
-    _ok.append(bool(abs(lam_mins[-1]) < mpf('1e-80')))
-    assert _ok[-1], lam_mins[-1]
-    lam_beyond, _ = sym_trunc_eig(alf, bef, N, tshift=mpf(3) / 2 * tK)
-    _ok.append(bool(lam_beyond[0] < 0))
-    assert _ok[-1], lam_beyond[0]
-    wb.add_assertion(
-        "f6_extension_circle_sweep", computed=all(_ok), expected=True,
-        tolerance=0,
-        source="r = 6/5, N = 44: boundary shifts s*t_N, s in {0, 1/4, "
-               "1/2, 3/4, 1} interpolate the truncated extension "
-               "family — lambda_min strictly decreasing from the "
-               "Friedrichs value to 0 at the Krein pin (s = 1); at "
-               "s = 3/2 the smallest eigenvalue is NEGATIVE: "
-               "boundary conditions beyond Krein leave the Stieltjes "
-               "(nonnegative) sector of the extension circle")
-    wb.add_data("f6_sweep", {
-        "lambda_min_path": [mp.nstr(x, 10) for x in lam_mins],
-        "lambda_min_beyond_krein_s1_5": mp.nstr(lam_beyond[0], 6),
-    })
+    with mp.workdps(QD_DPS):
+        P0 = monic_p_at_zero(al, be, K_DEF)
+        tK = +(P0[N] / P0[N - 1])
+    with mp.workdps(EIG_DPS):
+        alf = [+a for a in al]
+        bef = [+b for b in be]
+        lam_mins = []
+        for snum in (0, 1, 2, 3, 4):
+            s = mpf(snum) / 4
+            lam, _ = sym_trunc_eig(alf, bef, N,
+                                   tshift=(s * tK if snum else None))
+            lam_mins.append(lam[0])
+        _ok.append(bool(all((lam_mins[i + 1] < lam_mins[i] for i in range(4)))))
+        assert _ok[-1], lam_mins
+        _ok.append(bool(abs(lam_mins[-1]) < mpf('1e-80')))
+        assert _ok[-1], lam_mins[-1]
+        lam_beyond, _ = sym_trunc_eig(alf, bef, N, tshift=mpf(3) / 2 * tK)
+        _ok.append(bool(lam_beyond[0] < 0))
+        assert _ok[-1], lam_beyond[0]
+        wb.add_assertion(
+            "f6_extension_circle_sweep", computed=all(_ok), expected=True,
+            tolerance=0,
+            source="r = 6/5, N = 44: boundary shifts s*t_N, s in {0, 1/4, "
+                   "1/2, 3/4, 1} interpolate the truncated extension "
+                   "family — lambda_min strictly decreasing from the "
+                   "Friedrichs value to 0 at the Krein pin (s = 1); at "
+                   "s = 3/2 the smallest eigenvalue is NEGATIVE: "
+                   "boundary conditions beyond Krein leave the Stieltjes "
+                   "(nonnegative) sector of the extension circle")
+        wb.add_data("f6_sweep", {
+            "lambda_min_path": [mp.nstr(x, 10) for x in lam_mins],
+            "lambda_min_beyond_krein_s1_5": mp.nstr(lam_beyond[0], 6),
+        })
 
 
 # ------------------------------------------------------- F7 pin legs
@@ -570,47 +617,47 @@ def block_f7_pins(wb: WitnessBuilder):
     _ok: list[bool] = []
     out = {}
     for tag, qs in (("muon", Q0_MUON_STR), ("proton", Q0_PROTON_STR)):
-        mp.dps = PIN_DPS
-        q0 = mpf(qs)
-        r = q0 ** mpf("0.25")
-        ms = balanced_moments(r, 2 * K_PIN + 2)
-        al, be = qd_jacobi(ms, K_PIN)
-        _ok.append(bool(all((b > 0 for b in be))))
-        assert _ok[-1], (tag, 'beta > 0')
-        worst = max(abs(pow00(al, be, n) / ms[n] - 1)
-                    for n in range(1, 13))
-        _ok.append(bool(worst < mpf('1e-150')))
-        assert _ok[-1], (tag, worst)
-        P0 = monic_p_at_zero(al, be, K_PIN)
-        D = [mpf(1)]
-        for b in be:
-            D.append(D[-1] * b)
-        Ssum = mp.fsum(P0[k] ** 2 / D[k] for k in range(K_PIN))
-        mp.dps = 150
-        alf = [+a for a in al]
-        bef = [+b for b in be]
-        lam_mins = []
-        for N in (16, 20, 24):
-            lam, _ = sym_trunc_eig(alf, bef, N)
-            lam_mins.append(lam[0])
-        _ok.append(bool(lam_mins[2] < lam_mins[1] < lam_mins[0]))
-        assert _ok[-1], (tag, lam_mins)
-        _ok.append(bool(lam_mins[2] > 0))
-        assert _ok[-1], tag
-        tsh = +(P0[K_PIN] / P0[K_PIN - 1])
-        lamK, wK = sym_trunc_eig(alf, bef, K_PIN, tshift=tsh)
-        _ok.append(bool(abs(lamK[0]) < mpf('1e-40')))
-        assert _ok[-1], (tag, lamK[0])
-        massid = abs(wK[0] * Ssum - 1)
-        _ok.append(bool(massid < mpf('1e-20')))
-        assert _ok[-1], (tag, massid)
-        out[tag] = {
-            "lambda_min_N16_20_24": [mp.nstr(x, 10) for x in lam_mins],
-            "krein_first_pos_atoms": [mp.nstr(lamK[i], 8)
-                                      for i in (1, 2, 3)],
-            "mass_at_zero_N24": mp.nstr(wK[0], 8),
-            "repro_worst": mp.nstr(worst, 3),
-        }
+        with mp.workdps(PIN_DPS):
+            q0 = mpf(qs)
+            r = q0 ** mpf("0.25")
+            ms = balanced_moments(r, 2 * K_PIN + 2)
+            al, be = qd_jacobi(ms, K_PIN)
+            _ok.append(bool(all((b > 0 for b in be))))
+            assert _ok[-1], (tag, 'beta > 0')
+            worst = max(abs(pow00(al, be, n) / ms[n] - 1)
+                        for n in range(1, 13))
+            _ok.append(bool(worst < mpf('1e-150')))
+            assert _ok[-1], (tag, worst)
+            P0 = monic_p_at_zero(al, be, K_PIN)
+            D = [mpf(1)]
+            for b in be:
+                D.append(D[-1] * b)
+            Ssum = mp.fsum(P0[k] ** 2 / D[k] for k in range(K_PIN))
+        with mp.workdps(150):
+            alf = [+a for a in al]
+            bef = [+b for b in be]
+            lam_mins = []
+            for N in (16, 20, 24):
+                lam, _ = sym_trunc_eig(alf, bef, N)
+                lam_mins.append(lam[0])
+            _ok.append(bool(lam_mins[2] < lam_mins[1] < lam_mins[0]))
+            assert _ok[-1], (tag, lam_mins)
+            _ok.append(bool(lam_mins[2] > 0))
+            assert _ok[-1], tag
+            tsh = +(P0[K_PIN] / P0[K_PIN - 1])
+            lamK, wK = sym_trunc_eig(alf, bef, K_PIN, tshift=tsh)
+            _ok.append(bool(abs(lamK[0]) < mpf('1e-40')))
+            assert _ok[-1], (tag, lamK[0])
+            massid = abs(wK[0] * Ssum - 1)
+            _ok.append(bool(massid < mpf('1e-20')))
+            assert _ok[-1], (tag, massid)
+            out[tag] = {
+                "lambda_min_N16_20_24": [mp.nstr(x, 10) for x in lam_mins],
+                "krein_first_pos_atoms": [mp.nstr(lamK[i], 8)
+                                          for i in (1, 2, 3)],
+                "mass_at_zero_N24": mp.nstr(wK[0], 8),
+                "repro_worst": mp.nstr(worst, 3),
+            }
     wb.add_assertion(
         "f7_pins_machinery", computed=all(_ok), expected=True,
         tolerance=1e-20,
@@ -658,31 +705,31 @@ def block_f8_bar_reflection(wb: WitnessBuilder, al6, be6, lamF, wF,
     assert _ok[-1]
     # (iii) numeric: sigma-pushforward of the truncated Friedrichs
     # measure fails moment representation at r = 6/5 ...
-    mp.dps = EIG_DPS
-    r = mpf(6) / 5
-    qt = r ** 2
-    msf = balanced_moments(r, 12)
-    sig_ratios = []
-    for k in (1, 2, 8):
-        s = mp.fsum(wF[i] * (1 / (qt * lamF[i])) ** k
-                    for i in range(len(lamF)))
-        sig_ratios.append(s / msf[k])
-    _ok.append(bool(abs(sig_ratios[0] - 1) > mpf('0.2')))
-    assert _ok[-1], sig_ratios[0]
-    _ok.append(bool(sig_ratios[2] < mpf('0.1')))
-    assert _ok[-1], sig_ratios[2]
-    # ... and at r = 21/20 (exact-leg Jacobi data, N = 26)
-    alf = [mpf(a.numerator) / mpf(a.denominator) for a in al_e]
-    bef = [mpf(b.numerator) / mpf(b.denominator) for b in be_e]
-    lam26, w26 = sym_trunc_eig(alf, bef, 26)
-    r2 = mpf(21) / 20
-    qt2 = r2 ** 2
-    ms2 = balanced_moments(r2, 6)
-    s1 = mp.fsum(w26[i] * (1 / (qt2 * lam26[i])) ** 1
-                 for i in range(26))
-    ratio_2120 = s1 / ms2[1]
-    _ok.append(bool(abs(ratio_2120 - 1) > mpf('1')))
-    assert _ok[-1], ratio_2120
+    with mp.workdps(EIG_DPS):
+        r = mpf(6) / 5
+        qt = r ** 2
+        msf = balanced_moments(r, 12)
+        sig_ratios = []
+        for k in (1, 2, 8):
+            s = mp.fsum(wF[i] * (1 / (qt * lamF[i])) ** k
+                        for i in range(len(lamF)))
+            sig_ratios.append(s / msf[k])
+        _ok.append(bool(abs(sig_ratios[0] - 1) > mpf('0.2')))
+        assert _ok[-1], sig_ratios[0]
+        _ok.append(bool(sig_ratios[2] < mpf('0.1')))
+        assert _ok[-1], sig_ratios[2]
+        # ... and at r = 21/20 (exact-leg Jacobi data, N = 26)
+        alf = [mpf(a.numerator) / mpf(a.denominator) for a in al_e]
+        bef = [mpf(b.numerator) / mpf(b.denominator) for b in be_e]
+        lam26, w26 = sym_trunc_eig(alf, bef, 26)
+        r2 = mpf(21) / 20
+        qt2 = r2 ** 2
+        ms2 = balanced_moments(r2, 6)
+        s1 = mp.fsum(w26[i] * (1 / (qt2 * lam26[i])) ** 1
+                     for i in range(26))
+        ratio_2120 = s1 / ms2[1]
+        _ok.append(bool(abs(ratio_2120 - 1) > mpf('1')))
+        assert _ok[-1], ratio_2120
     wb.add_assertion(
         "f8_bar_reflection_no_pushforward_action", computed=all(_ok),
         expected=True, tolerance=0,
@@ -726,7 +773,7 @@ def block_f8_bar_reflection(wb: WitnessBuilder, al6, be6, lamF, wF,
 # ------------------------------------------------------------------ main
 
 def main() -> int:
-    set_compute_dps(60)
+    set_compute_dps()
     wb = WitnessBuilder("ksel2id-friedrichs-selection",
                         engine="sympy+mpmath+fractions")
     wb.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed

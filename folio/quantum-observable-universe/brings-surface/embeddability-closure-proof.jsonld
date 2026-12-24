@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-embeddability-closure",
     "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
   ],
+  "leanVerified": true,
   "text": "embeddability-closure-proof.md",
   "provenance": "authored"
 }

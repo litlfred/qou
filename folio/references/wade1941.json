@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wade1941",
+  "type": "article-journal",
+  "title": "Certain quantities transcendental over $GF(p^n, x)$",
+  "author": [
+    {
+      "family": "Wade",
+      "given": "L. I."
+    }
+  ],
+  "container-title": "Duke Mathematical Journal",
+  "volume": "8",
+  "page": "701-720",
+  "issued": {
+    "date-parts": [
+      [
+        1941
+      ]
+    ]
+  },
+  "note": "Transcendence of the Carlitz period."
+}

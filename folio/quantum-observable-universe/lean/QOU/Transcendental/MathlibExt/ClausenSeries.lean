@@ -13,16 +13,18 @@ is not yet in Mathlib.  This file packages the *closed-form
 predictions* used downstream as axiomatic functions, with the
 substantive series-identification deferred to the `TheoremA` /
 `TheoremB` / `JonquiereGeneral` classes in
-`QOU.Infra.Polylogarithm`.
+`Polylogarithm`.
 
 References:
 - [zagier1986] Zagier, polylogarithms and L-values.
 - Lewin (1991), *Polylogarithms and Associated Functions*, Ch. 4.
+
+Archimedean step: T2 `clNAtZetaPredicted` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.Infra.Clausen
+namespace Clausen
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- Closed form for `Cl_n` at every depth and root of unity index,
     predicted by Theorems E + F + G (the all-depths generalisation
@@ -47,4 +49,4 @@ noncomputable def jonquiereWrongParity
     (n : ℕ) (K : ℕ) (bernoulliAtOneOverK : ℝ) : ℝ :=
   -(((2 * Real.pi) ^ n) / (Nat.factorial n : ℝ)) * bernoulliAtOneOverK
 
-end QOU.Infra.Clausen
+end Clausen

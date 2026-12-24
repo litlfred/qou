@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lyubashenko1994-modular-properties-ribbon-abelian",
+  "type": "article",
+  "title": "Modular properties of ribbon abelian categories",
+  "author": [
+    {
+      "family": "Lyubashenko",
+      "given": "Volodimir"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "number": "arXiv:hep-th/9405168",
+  "note": "ACCESS: arXiv open page; v2 20 Feb 2008, hep-th, 52 pp. Distinct from lyubashenko1995 (Modular transformations for tensor categories, JPAA 98). UNVERIFIED: journal venue (recalled Symposia Gaussiana, 1995). Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

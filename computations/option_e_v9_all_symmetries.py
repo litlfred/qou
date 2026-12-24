@@ -30,17 +30,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from mpmath import mpf, mp, fabs, acos, sqrt
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 from codata_constants import AME_B_TRITIUM_MEV_VALIDATION
 from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
 
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
-mp.dps = 50
+set_compute_dps()
 
 
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 M_PI_MEV = mpf("139.57039")
 # ARCHIVAL: the v9-era substrate literal, 243,000 ppb (0.024 %) from
 # both live pins. NOT migrated on purpose — these files ARE the record
@@ -193,18 +194,18 @@ def main() -> int:
     for sname, scale in scales.items():
         for iname, ivalue in inputs.items():
             value = scale * ivalue
-            err = float((value - diff_target) / diff_target * 100)
+            err = (value - diff_target) / diff_target * 100
             results[f"{sname} · ({iname})"] = {
-                "value_MeV": float(value),
+                "value_MeV": value,
                 "err_pct": err,
             }
 
     # Sort and print top 15
-    sorted_results = sorted(results.items(), key=lambda x: abs(x[1]["err_pct"]))
+    sorted_results = sorted(results.items(), key=lambda x: fabs(x[1]["err_pct"]))
     print(f"  {'Formula':55s}  value      err")
     for name, r in sorted_results[:15]:
-        marker = "  ✓✓" if abs(r["err_pct"]) <= 2 else "  ✓" if abs(r["err_pct"]) <= 10 else "   "
-        print(f"{marker} {name:55s}  {r['value_MeV']:+9.4f}  {r['err_pct']:+8.2f}%")
+        marker = "  ✓✓" if fabs(r["err_pct"]) <= 2 else "  ✓" if fabs(r["err_pct"]) <= 10 else "   "
+        print(f"{marker} {name:55s}  {float(r['value_MeV']):+9.4f}  {float(r['err_pct']):+8.2f}%")
 
     # Also try the v8 base scaled by a correction factor derived from substrate
     print(f"\n=== v8 base + multiplicative correction ===")
@@ -225,9 +226,9 @@ def main() -> int:
         ("1 + h_q + h_q²", 1 + H_Q + H_Q ** 2),
     ]
     for name, val in cands:
-        err = float((val - correction_target) / correction_target * 100)
-        marker = "  ✓✓" if abs(err) <= 2 else "  ✓" if abs(err) <= 10 else "   "
-        print(f"{marker} {name:25s} = {float(val):.6f}  (err vs target {err:+.2f}%)")
+        err = (val - correction_target) / correction_target * 100
+        marker = "  ✓✓" if fabs(err) <= 2 else "  ✓" if fabs(err) <= 10 else "   "
+        print(f"{marker} {name:25s} = {float(val):.6f}  (err vs target {float(err):+.2f}%)")
 
     witness = {
         "engine": "python",
@@ -241,31 +242,43 @@ def main() -> int:
         "mirror_target_MeV": str(diff_target),
         "base_quantities": {k: str(v) for k, v in inputs.items()},
         "results_top15": [
-            {"formula": name, **r} for name, r in sorted_results[:15]
+            {"formula": name, "value_MeV": fmt(r["value_MeV"]), "err_pct": fmt(r["err_pct"])}
+            for name, r in sorted_results[:15]
         ],
         "best_formula": sorted_results[0][0],
-        "best_err_pct": sorted_results[0][1]["err_pct"],
+        "best_err_pct": fmt(sorted_results[0][1]["err_pct"]),
         "correction_factor_search": {
-            "v8_base_MeV": float(base_v8),
-            "target_factor": float(correction_target),
-            "candidates": {n: {"value": float(v), "err_vs_target_pct": float((v - correction_target) / correction_target * 100)} for n, v in cands},
+            "v8_base_MeV": fmt(base_v8),
+            "target_factor": fmt(correction_target),
+            "candidates": {
+                n: {
+                    "value": fmt(v),
+                    "err_vs_target_pct": fmt((v - correction_target) / correction_target * 100),
+                }
+                for n, v in cands
+            },
         },
     }
     out = (repo_root / "computations"
            / "option-e-v9-all-symmetries.witness.json")
-    with out.open("w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\nWrote {out}")
-    print(f"\nBest: {sorted_results[0][0]} (err {sorted_results[0][1]['err_pct']:+.2f}%)")
+    print(f"\nBest: {sorted_results[0][0]} (err {float(sorted_results[0][1]['err_pct']):+.2f}%)")
     return 0
 
 

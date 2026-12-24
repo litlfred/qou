@@ -2,7 +2,12 @@
 # build-paper-pdf.sh — build the qou paper PDF with LaTeX (traditional math
 # typesetting), from the content blocks, and verify the log.
 #
-#   scripts/build-paper-pdf.sh [--out-dir DIR] [--paper SLUG] [--engine pdf|lua]
+#   scripts/build-paper-pdf.sh [--out-dir DIR] [--paper SLUG] [--engine pdf|lua] [--tex-only]
+#
+# --tex-only stops after the LaTeX sources and the PDF's bibliography copy are
+# written to the out dir, before latexmk. It needs no TeX Live, and is what
+# scripts/paper-preflight.sh runs to check citation and reference keys in
+# seconds instead of a full build.
 #
 # Pipeline (one command, the same locally and in CI):
 #   1. compose the preamble: the shared paper template
@@ -26,12 +31,14 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PAPER="$DEFAULT_PAPER"
 OUT="$ROOT/build/paper"
 ENGINE="pdf"
+TEX_ONLY=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --out-dir) OUT="$2"; shift 2 ;;
     --paper)   PAPER="$2"; shift 2 ;;
     --engine)  ENGINE="$2"; shift 2 ;;
-    -h|--help) sed -n 2,21p "$0"; exit 0 ;;
+    --tex-only) TEX_ONLY=1; shift ;;
+    -h|--help) sed -n 2,26p "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -42,7 +49,19 @@ FA=$(qou_platform_root "$ROOT") || FA="$ROOT/folio-assistant"
 TEMPLATE="$FA/folio-assistant-sci/adapters/paper/latex/paper-preamble.tex"
 LAYOUT="$ROOT/folio/$PAPER/latex/layout.tex"
 [ -f "$TEMPLATE" ] || { echo "missing $TEMPLATE — run scripts/setup-folio-assistant.sh" >&2; exit 2; }
-command -v latexmk >/dev/null || { echo "latexmk not found — install TeX Live" >&2; exit 2; }
+[ "$TEX_ONLY" = 1 ] || command -v latexmk >/dev/null || { echo "latexmk not found — install TeX Live" >&2; exit 2; }
+# Ensure T2A Cyrillic encoding definitions and LH metrics (t2aenc.def, t2acmr.fd)
+# are present for "Задачи: ..." section headings; cm-super Type 1 outlines are
+# already installed by paper-pdf.yml.
+if command -v kpsewhich >/dev/null && ! kpsewhich t2aenc.def >/dev/null 2>&1; then
+  if [ "${GITHUB_ACTIONS:-}" = "true" ] && command -v sudo >/dev/null && command -v apt-get >/dev/null; then
+    echo "==> installing texlive-lang-cyrillic for T2A Cyrillic section headings"
+    sudo apt-get install -y -q --no-install-recommends texlive-lang-cyrillic
+  elif command -v tlmgr >/dev/null; then
+    echo "==> installing cyrillic, lh, lhcyr via tlmgr for T2A Cyrillic section headings"
+    tlmgr install cyrillic lh lhcyr || true
+  fi
+fi
 
 mkdir -p "$OUT"
 # Clean any previous paper's generated chapters, .aux/.bbl/.fdb_latexmk, and
@@ -74,6 +93,12 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
   # the declaration's page in the Lean viewer on gh-pages; else source search.
   # The lookups are written below.
   cat <<'TEX'
+% Lean's composition arrow and lattice top/bottom, written inside code spans in
+% proof prose (categorical-q-ext-deriv-unique-proof, qou-exists-axiom-2-proof);
+% without a mapping pdflatex stops on them and the bibliography never runs.
+\newunicodechar{≫}{\unimathsafe{\gg}}
+\DeclareUnicodeCharacter{22A5}{\unimathsafe{\bot}}
+\DeclareUnicodeCharacter{22A4}{\unimathsafe{\top}}
 \makeatletter
 % paper-preamble.tex passes #1 unbraced into \item[\hskip\labelsep\itshape #1.],
 % which prematurely closes \item[...] on any ']' inside a proof title (such as
@@ -133,12 +158,38 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
 }
 \makeatother
 \usepackage{multicol}
+\usepackage{longtable}
 \DeclareUnicodeCharacter{201C}{``}
 \DeclareUnicodeCharacter{201D}{''}
 \DeclareUnicodeCharacter{FB01}{fi}
 \DeclareUnicodeCharacter{FB02}{fl}
 \DeclareUnicodeCharacter{021A}{\unitextsafe{\c T}}
 \DeclareUnicodeCharacter{021B}{\unitextsafe{\c t}}
+% UTF-8 Russian Cyrillic ("Задачи: ...") + accented French ("Compléments ...")
+% across every paper built by build-paper-pdf.sh (idempotent with layout.tex).
+\makeatletter
+\@ifundefined{folio@cyrillic@ready}{%
+  \gdef\folio@cyrillic@ready{1}%
+  \IfFileExists{t2aenc.def}{%
+    \usepackage[T2A,T1]{fontenc}%
+    \@for\folio@cyr:={%
+      CYRA,cyra,CYRB,cyrb,CYRV,cyrv,CYRG,cyrg,CYRD,cyrd,%
+      CYRE,cyre,CYRYO,cyryo,CYRZH,cyrzh,CYRZ,cyrz,CYRI,cyri,%
+      CYRISHRT,cyrishrt,CYRK,cyrk,CYRL,cyrl,CYRM,cyrm,CYRN,cyrn,%
+      CYRO,cyro,CYRP,cyrp,CYRR,cyrr,CYRS,cyrs,CYRT,cyrt,%
+      CYRU,cyru,CYRF,cyrf,CYRH,cyrh,CYRC,cyrc,CYRCH,cyrch,%
+      CYRSH,cyrsh,CYRSHCH,cyrshch,CYRHRDSN,cyrhrdsn,CYRERY,cyrery,%
+      CYRSFTSN,cyrsftsn,CYREREV,cyrerev,CYRYU,cyryu,CYRYA,cyrya,%
+      CYRIE,cyrie,CYRII,cyrii,CYRYI,cyryi,CYRUSHRT,cyrushrt,%
+      CYRDJE,cyrdje,CYRGUP,cyrgup,CYRDZE,cyrdze,CYRJE,cyrje,%
+      CYRLJE,cyrlje,CYRNJE,cyrnje,CYRTSHE,cyrtshe,CYRDZHE,cyrdzhe,%
+      textnumero%
+    }\do{%
+      \expandafter\DeclareTextSymbolDefault\csname\folio@cyr\endcsname{T2A}%
+    }%
+  }{}%
+}{}
+\makeatother
 \InputIfFileExists{lean-doc-links.tex}{}{}
 TEX
 } > "$PRE"
@@ -161,9 +212,9 @@ echo "==> content -> LaTeX"
 # The fix is a platform allowlist entry, not a content change.
 # The generator writes the manifest's fixed date both into \date and as a
 # literal on the title page; both become the commit date.
-python3 -I - "$OUT/main.tex" "$BUILD_DATE" <<'PY2'
-import re, sys
-p, d = sys.argv[1], sys.argv[2]
+python3 -I - "$OUT/main.tex" "$BUILD_DATE" "$ROOT/folio/$PAPER/$PAPER.ts" <<'PY2'
+import pathlib, re, sys
+p, d, manifest_path = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 s = open(p, encoding="utf-8").read()
 # Only the date itself is replaced: since cat-harness-tools#2593 the line
 # goes on to a linked commit, "\\date{2026-11-29 (commit \\href{..}{\\texttt{..}})}",
@@ -178,8 +229,34 @@ s, n2 = re.subn(r"(\\begin\{titlepage\}.*?\{\\large )\d{4}-\d{2}-\d{2}",
 # \InputIfFileExists does the same thing and latexpand leaves it alone.
 s, n3 = re.subn(r"\\IfFileExists\{print-mode\.tex\}\{\\input\{print-mode\.tex\}\}\{\}",
                 lambda m: r"\InputIfFileExists{print-mode.tex}{}{}", s)
+# Idempotent bridge until index.lock.json re-pins cat-harness-tools with native
+# generateMainTex paper.emails support: attach a symbol footnote (\fnsymbol) to
+# the title-page author line when the manifest declares emails: [...] and the
+# titlepage does not yet contain a mailto: footnote.
+n_email = 0
+if manifest_path.exists():
+    msrc = manifest_path.read_text(encoding="utf-8")
+    em_block = re.search(r"emails\s*:\s*\[([^\]]*)\]", msrc)
+    emails = re.findall(r'"([^"]+)"|\'([^\']+)\'', em_block.group(1)) if em_block else []
+    first_email = next((a or b for a, b in emails if (a or b).strip()), "")
+    tp = re.search(r"\\begin\{titlepage\}[\s\S]*?\\end\{titlepage\}", s)
+    if first_email and tp and "mailto:" not in tp.group(0):
+        esc_url = re.sub(r"(?<!\\)([#%])", r"\\\1", first_email)
+        esc_txt = (first_email.replace("&", r"\&").replace("#", r"\#")
+                   .replace("%", r"\%").replace("_", r"\_"))
+        fn = (r"\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}"
+              rf"\footnote{{\href{{mailto:{esc_url}}}{{\texttt{{{esc_txt}}}}}}}"
+              r"\endgroup\setcounter{footnote}{0}")
+        tp_new, n_email = re.subn(
+            r"(\{\\LARGE\\bfseries [^\n]*\}\\\\\[0\.8em\]\n(?:\s*\\ifshowaffiliations[\s\S]*?\\else\n)?\s*\{\\large [^\n{}]+)(\}\\\\\[0\.4em\])",
+            lambda m: m.group(1) + fn + m.group(2),
+            tp.group(0),
+            count=1,
+        )
+        if n_email:
+            s = s[:tp.start()] + tp_new + s[tp.end():]
 open(p, "w", encoding="utf-8").write(s)
-print(f"==> date {d} (\\date: {n1}, title page: {n2}); print-mode read: {n3}")
+print(f"==> date {d} (\\date: {n1}, title page: {n2}); print-mode read: {n3}; author-email-footnote: {n_email}")
 PY2
 
 # Normalize back-matter appendix chaptering (\appendix + numbered \chapter{}),
@@ -451,6 +528,36 @@ for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
 print(f"==> {n} measured value(s) re-set as one formula")
 PY7
 
+# A generated table is one unbreakable box inside adjustbox. When its text
+# columns already wrap (every column p{...}) and it has many rows, it can be
+# taller than TeX's largest dimension, and pdflatex stops with "Dimension too
+# large" before the bibliography runs (the named-choices table in the
+# introduction, 2026-12-14). Set such a table as a longtable, which breaks
+# across pages; the column widths already fit, so adjustbox had nothing to
+# scale. Tables inside a float are left alone. A platform renderer limit
+# (cat-harness-tools render-latex.ts); this keeps the build whole.
+python3 -I - "$OUT/chapters" <<'PY8'
+import pathlib, re, sys
+pat = re.compile(r"\\begin\{adjustbox\}\{max width=\\linewidth\}\n\\begin\{tabular\}\{((?:>\{\\raggedright\\arraybackslash\}p\{[0-9.]+\\linewidth\})+)\}\n(.*?)\\end\{tabular\}\n\\end\{adjustbox\}", re.S)
+MIN_ROWS = 25
+n = 0
+for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
+    s = f.read_text(encoding="utf-8")
+    def sub(m):
+        global n
+        before = s[:m.start()]
+        if before.rfind("\\begin{table") > before.rfind("\\end{table"):
+            return m.group(0)
+        if m.group(2).count("\\\\") < MIN_ROWS:
+            return m.group(0)
+        n += 1
+        return f"\\begin{{longtable}}{{{m.group(1)}}}\n{m.group(2)}\\end{{longtable}}"
+    t = pat.sub(sub, s)
+    if t != s:
+        f.write_text(t, encoding="utf-8")
+print(f"==> {n} tall table(s) set as longtable")
+PY8
+
 # A sentence that continues after display math ("... the composites $$...$$
 # and its mirror equal id") is written in markdown with a blank line after the
 # display, which LaTeX reads as a new, indented paragraph. Fold the blank line
@@ -482,8 +589,20 @@ python3 -I - "$ROOT/references.bib" references.bib <<'PY'
 import sys
 src, dst = sys.argv[1], sys.argv[2]
 out, skip, depth = [], False, 0
+# A merge that keeps both of two new neighbouring entries loses the first one's
+# closing brace (git treats the shared "}" line as common): three times on
+# 2026-12-22, and the first stopped all six papers. Close such an entry here;
+# the committed file still needs `scripts/check-references-bib.ts --write`.
+entry = None
 for line in open(src, encoding="utf-8"):
     s = line.lstrip()
+    if line.startswith("@"):
+        if entry:
+            print(f"::warning::references.bib: {entry} has no closing brace; closed it for this build", file=sys.stderr)
+            out.append("}\n")
+        entry, skip = line.strip(), False
+    elif line.startswith("}"):
+        entry = None
     if not skip and s.lower().startswith("note") and "=" in s.split("{", 1)[0]:
         skip, depth = True, 0
     if skip:
@@ -495,9 +614,17 @@ for line in open(src, encoding="utf-8"):
 open(dst, "w", encoding="utf-8").writelines(out)
 PY
 
+if [ "$TEX_ONLY" = 1 ]; then
+  echo "==> --tex-only: LaTeX sources in $OUT; latexmk skipped"
+  exit 0
+fi
+
 echo "==> latexmk ($ENGINE)"
 set +e
-latexmk -"$ENGINE" -interaction=nonstopmode -file-line-error main.tex > latexmk.log 2>&1
+# -f: carry on past an error. Without it one bad bibliography title stops the run
+# one pass early and every citation prints as "?". The errors are still counted
+# from main.log below, and the publish step still reads those counts.
+latexmk -"$ENGINE" -f -interaction=nonstopmode -file-line-error main.tex > latexmk.log 2>&1
 rc=$?
 set -e
 
@@ -508,6 +635,13 @@ cites=$(grep -c 'Citation .* undefined' "$L" || true)
 refs=$(grep -c 'LaTeX Warning: Reference' "$L" || true)
 pages=$( { grep -oE '\(([0-9]+) pages' "$L" || true; } | tail -1 | tr -dc 0-9)
 echo "==> pages=$pages errors=$errs undefined-citations=$cites undefined-refs=$refs latexmk-exit=$rc"
+# Name the first fatal errors in the run log: one "!" error stops the first
+# pass, bibtex then sees no citations, and the counts above (1959 undefined
+# citations on 2026-12-13, issue #14147) describe the abort, not the bib.
+if [ "$errs" != 0 ]; then
+  echo "==> first LaTeX errors (main.log):"
+  grep -n -E '^! |:[0-9]*: ' -A 2 "$L" | head -n 45 | sed 's/^/    /' || true
+fi
 [ -f main.pdf ] || { echo "no PDF produced"; exit 1; }
 echo "PDF: $OUT/main.pdf ($(du -h main.pdf | cut -f1))"
 # Render QA: what the reader of the PDF trips on (Lean names and raw labels in

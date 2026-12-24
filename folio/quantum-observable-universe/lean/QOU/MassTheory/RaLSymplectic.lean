@@ -101,7 +101,7 @@ theorem ra_isSymm_all {a : ℕ} (h3 : 3 ≤ a) : (raA a * (raB a)ᵀ).IsSymm := 
     sum_rowA_mul h2 (Nat.lt_succ_iff.1 k.isLt) (rowB a l)]
   exact evA_rowB_symm h3 (Nat.lt_succ_iff.1 l.isLt) (Nat.lt_succ_iff.1 k.isLt)
 
-variable {F : Type*} [Field F] [DecidableEq F]
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
 
 /-- **Every solution of the `RᵃL` gluing rows gives a Bloch class up to `det B`, for every
 `a ≥ 3`.** -/
@@ -109,5 +109,24 @@ theorem raClass_mem_blochGroup_all {a : ℕ} (h3 : 3 ≤ a)
     (s : NZSolution F (Fin (a + 1)) (raA a) (raB a)) :
     (raB a).det • nzClass s ∈ PreArchimedeanBloch.BlochGroup F :=
   det_smul_nzClass_mem_blochGroup (ra_isSymm_all h3) s
+
+/-! ## The `RᵃL` gluing data as endomorphisms -/
+
+/-- The `RᵃL` gluing data as endomorphisms of `Fin (a + 1) → ℤ`. -/
+abbrev raAE (a : ℕ) : Module.End ℤ (Fin (a + 1) → ℤ) := toLin' (raA a)
+
+/-- The `RᵃL` gluing data as endomorphisms of `Fin (a + 1) → ℤ`. -/
+abbrev raBE (a : ℕ) : Module.End ℤ (Fin (a + 1) → ℤ) := toLin' (raB a)
+
+theorem ent_raAE (a : ℕ) (k j : Fin (a + 1)) : ent (raAE a) k j = raA a k j := by
+  rw [← toMatrix'_apply_eq_ent, LinearMap.toMatrix'_toLin']
+
+theorem ent_raBE (a : ℕ) (k j : Fin (a + 1)) : ent (raBE a) k j = raB a k j := by
+  rw [← toMatrix'_apply_eq_ent, LinearMap.toMatrix'_toLin']
+
+/-- The symplectic property of the `RᵃL` gluing data, as endomorphisms. -/
+theorem ra_nzSymm {a : ℕ} (h3 : 3 ≤ a) : NZSymm (raAE a) (raBE a) :=
+  nzSymm_of_ent_sum fun k l => by
+    simpa [ent_raAE, ent_raBE, mul_apply] using (ra_isSymm_all h3).apply k l
 
 end QOU.Archimedean.RaLSymplectic

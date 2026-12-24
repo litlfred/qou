@@ -193,19 +193,21 @@ theorem det_feffermanGram {R : Type*} [CommRing R] (cR ℓ₁ ℓ₂ : R) :
   have h12 : Fin.succAbove (1 : Fin 4) 2 = 3 := rfl
   simp [h10, h11, h12]
 
-/-- For a positive-definite Levi form (`0 < ℓ₁`, `0 < ℓ₂`) over any ordered field `K`,
-`det (feffermanGram cR ℓ₁ ℓ₂) < 0` (strictly Lorentzian determinant sign). -/
-theorem det_feffermanGram_neg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- For a positive-definite Levi form (`0 < ℓ₁`, `0 < ℓ₂`) over any ordered commutative
+ring `K`, `det (feffermanGram cR ℓ₁ ℓ₂) < 0` (strictly Lorentzian determinant sign). -/
+theorem det_feffermanGram_neg {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (cR : K) {ℓ₁ ℓ₂ : K} (hℓ₁ : 0 < ℓ₁) (hℓ₂ : 0 < ℓ₂) :
     Matrix.det (feffermanGram cR ℓ₁ ℓ₂) < 0 := by
   rw [det_feffermanGram]
   exact neg_lt_zero.mpr (mul_pos hℓ₁ hℓ₂)
 
 /-- Explicit unimodular `SL₄(K)` basis matrix `P(cR)` diagonalizing `feffermanGram cR ℓ₁ ℓ₂`
-to `diag(-1, 1, ℓ₁, ℓ₂)` over any field `K` (`(2 : K) ≠ 0`, zero square roots needed). -/
-def feffermanSylvesterBasis {K : Type*} [Field K] (cR : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![(2 : K)⁻¹,            (2 : K)⁻¹,            0, 0;
-     -((2 : K)⁻¹ * cR + 1), -((2 : K)⁻¹ * cR - 1), 0, 0;
+to `diag(-1, 1, ℓ₁, ℓ₂)` over any commutative ring `K` in which `2` is a unit (no square roots
+needed). -/
+noncomputable def feffermanSylvesterBasis {K : Type*} [CommRing K] (cR : K) :
+    Matrix (Fin 4) (Fin 4) K :=
+  !![Ring.inverse 2,            Ring.inverse 2,            0, 0;
+     -(Ring.inverse 2 * cR + 1), -(Ring.inverse 2 * cR - 1), 0, 0;
      0,                    0,                    1, 0;
      0,                    0,                    0, 1]
 
@@ -214,7 +216,7 @@ def lorentzianDiag31 {R : Type*} [CommRing R] (ℓ₁ ℓ₂ : R) : Matrix (Fin 
   Matrix.diagonal ![-1, 1, ℓ₁, ℓ₂]
 
 /-- `feffermanSylvesterBasis cR` is unimodular (`det P(cR) = 1`, hence invertible in `GL₄(K)`). -/
-theorem det_feffermanSylvesterBasis {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (cR : K) :
+theorem det_feffermanSylvesterBasis {K : Type*} [CommRing K] (h2 : IsUnit (2 : K)) (cR : K) :
     Matrix.det (feffermanSylvesterBasis cR) = 1 := by
   unfold feffermanSylvesterBasis
   rw [Matrix.det_succ_row_zero]
@@ -223,28 +225,28 @@ theorem det_feffermanSylvesterBasis {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (
   have h11 : Fin.succAbove (1 : Fin 4) 1 = 2 := rfl
   have h12 : Fin.succAbove (1 : Fin 4) 2 = 3 := rfl
   simp [h10, h11, h12]
-  field_simp [h2]
-  ring
+  linear_combination Ring.mul_inverse_cancel _ h2
 
 /-- **Exact `SL₄(K)` Sylvester `(3, 1)` Congruence Theorem:**
-Over any field `K` with `(2 : K) ≠ 0`, `(P(cR)).transpose * G_Feff(cR, ℓ₁, ℓ₂) * P(cR) = diag(-1, 1, ℓ₁, ℓ₂)`. -/
-theorem fefferman_sylvester_congruence_3_1 {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
+Over any commutative ring `K` with `2` a unit, `(P(cR)).transpose * G_Feff(cR, ℓ₁, ℓ₂) * P(cR) = diag(-1, 1, ℓ₁, ℓ₂)`. -/
+theorem fefferman_sylvester_congruence_3_1 {K : Type*} [CommRing K] (h2 : IsUnit (2 : K))
     (cR ℓ₁ ℓ₂ : K) :
     (feffermanSylvesterBasis cR).transpose * feffermanGram cR ℓ₁ ℓ₂ * feffermanSylvesterBasis cR =
       lorentzianDiag31 ℓ₁ ℓ₂ := by
+  have e := Ring.mul_inverse_cancel _ h2
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [feffermanSylvesterBasis, feffermanGram, lorentzianDiag31,
       Matrix.mul_apply, Fin.sum_univ_four] <;>
-    (try field_simp [h2]) <;> ring
+    grind
 
 /-- **Exact `(3, 1, 0)` Lorentzian Quadratic-Form Inertia & Sign Certificate:**
-Over any ordered field `K` (`0 < ℓ₁`, `0 < ℓ₂`), in the unimodular Sylvester coordinates `P(cR) *ᵥ y`:
+Over any ordered commutative ring `K` with `2` a unit (`0 < ℓ₁`, `0 < ℓ₂`), in the unimodular Sylvester coordinates `P(cR) *ᵥ y`:
 1. `g_θ(P y, P y) = -y₀² + y₁² + ℓ₁ y₂² + ℓ₂ y₃²`, and
 2. The four principal diagonal weights `d = ![-1, 1, ℓ₁, ℓ₂]` satisfy
    `d 0 < 0 ∧ 0 < d 1 ∧ 0 < d 2 ∧ 0 < d 3` (1 timelike `-`, 3 spacelike `+`, 0 degenerate). -/
 theorem fefferman_lorentzian_quadratic_inertia {K : Type*}
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (h2 : IsUnit (2 : K))
     (cR : K) {ℓ₁ ℓ₂ : K} (hℓ₁ : 0 < ℓ₁) (hℓ₂ : 0 < ℓ₂) (y : Fin 4 → K) :
     let d : Fin 4 → K := ![-1, 1, ℓ₁, ℓ₂]
     feffermanBilinear cR ℓ₁ ℓ₂
@@ -252,23 +254,23 @@ theorem fefferman_lorentzian_quadratic_inertia {K : Type*}
         (Matrix.mulVec (feffermanSylvesterBasis cR) y) =
       -(y 0) ^ 2 + (y 1) ^ 2 + ℓ₁ * (y 2) ^ 2 + ℓ₂ * (y 3) ^ 2 ∧
       (d 0 < 0 ∧ 0 < d 1 ∧ 0 < d 2 ∧ 0 < d 3) := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
+  have e := Ring.mul_inverse_cancel _ h2
   dsimp only
   refine ⟨?_, by norm_num, by norm_num, hℓ₁, hℓ₂⟩
   unfold feffermanBilinear contactPullback feffermanConnForm leviFormHoriz feffermanSylvesterBasis
   simp [Matrix.mulVec, dotProduct, Fin.sum_univ_four]
-  field_simp [h2]
-  ring
+  grind
 
 /-- **Zero-Parameter Lock under Unit Reeb-Circuit Normalization (`ℓ_P(q) = ℏ_q t_P(q) = 1`):**
 Once the conformal scale `Ω` is pinned to QOU's unit Reeb circuit `normalisedCircuitLength q = 1`
-(`q ≠ 1`), `Ω = 1` identically, leaving zero adjustable parameters in `g_θ`. -/
-theorem fefferman_locked_by_unit_reeb_circuit {K : Type*} [Field K] {q : K} (hq1 : q ≠ 1)
+(`q` and `q - 1` units), `Ω = 1` identically, leaving zero adjustable parameters in `g_θ`. -/
+theorem fefferman_locked_by_unit_reeb_circuit {K : Type*} [CommRing K] {q : K}
+    (hq : IsUnit q) (hq1 : IsUnit (q - 1))
     (cR ℓ₁ ℓ₂ : K) :
     let Ω := normalisedCircuitLength q
     Ω = 1 ∧ feffermanGram (Ω * cR) (Ω * ℓ₁) (Ω * ℓ₂) = feffermanGram cR ℓ₁ ℓ₂ := by
   dsimp only
-  have hΩ : normalisedCircuitLength q = 1 := normalisedCircuitLength_eq_one hq1
+  have hΩ : normalisedCircuitLength q = 1 := normalisedCircuitLength_eq_one hq hq1
   refine ⟨hΩ, ?_⟩
   rw [hΩ, one_mul, one_mul, one_mul]
 
@@ -280,65 +282,64 @@ section SparlingGrahamLeeCurvature
 
 /-- Principal Weyl-curvature factor `(2 R_W λ₀ - R_W + 2 c_R) / 3` of the Cartan curvature of
 `g_θ = 2 θ ⊙ σ_θ + L_θ` on a constant-Webster-curvature Sasakian CR 3-manifold (`n = 1`). -/
-def feffermanWeylFactor {K : Type*} [Field K] (R_W lam0 cR : K) : K :=
-  (2 * R_W * lam0 - R_W + 2 * cR) / 3
+noncomputable def feffermanWeylFactor {K : Type*} [CommRing K] (R_W lam0 cR : K) : K :=
+  (2 * R_W * lam0 - R_W + 2 * cR) * Ring.inverse 3
 
 /-- **Lee Conformal-Flatness Lock (`Lee 1986, Thm. 3.7 & Cor. 6.6`):**
-At the canonical `K_M = Λ^{2,0}` weight `λ₀ = 1 / (n + 2) = 1 / 3` (`n = 1`, `CharZero K`),
+At the canonical `K_M = Λ^{2,0}` weight `λ₀ = 1 / (n + 2) = 1 / 3` (`n = 1`, `2` and `3` units),
 the Weyl curvature factor vanishes iff `c_R = R_W / 6`, uniquely fixing the Webster scalar shift. -/
-theorem lee_conformal_flatness_lock_iff {K : Type*} [Field K] [CharZero K] (R_W cR : K) :
-    feffermanWeylFactor R_W ((1 : K) / 3) cR = 0 ↔ cR = R_W / 6 := by
-  have h3 : (3 : K) ≠ 0 := by exact_mod_cast (by decide : (3 : ℕ) ≠ 0)
-  have h6 : (6 : K) ≠ 0 := by exact_mod_cast (by decide : (6 : ℕ) ≠ 0)
+theorem lee_conformal_flatness_lock_iff {K : Type*} [CommRing K] (h2 : IsUnit (2 : K))
+    (h3 : IsUnit (3 : K)) (R_W cR : K) :
+    feffermanWeylFactor R_W (Ring.inverse 3) cR = 0 ↔ cR = R_W * Ring.inverse 6 := by
+  have e3 := Ring.mul_inverse_cancel _ h3
+  have e6 : (6 : K) * Ring.inverse 6 = 1 :=
+    Ring.mul_inverse_cancel _ (by simpa [show (2 : K) * 3 = 6 by norm_num] using h2.mul h3)
   unfold feffermanWeylFactor
-  rw [div_eq_zero_iff]
   constructor
   · intro h
-    rcases h with hnum | h3z
-    · rw [eq_div_iff h6]
-      have hclear : (3 : K) * (2 * R_W * (1 / 3) - R_W + 2 * cR) = 0 := by
-        rw [hnum, mul_zero]
-      field_simp [h3] at hclear
-      linear_combination hclear
-    · exact False.elim (h3 h3z)
-  · intro hc
-    left
-    rw [hc]
-    field_simp [h3, h6]
-    ring
+    linear_combination (9 * Ring.inverse 6) * h
+      - (3 * Ring.inverse 6 * (2 * R_W * Ring.inverse 3 - R_W + 2 * cR)
+          + 2 * R_W * Ring.inverse 6) * e3 - cR * e6
+  · rintro rfl
+    linear_combination (R_W * Ring.inverse 3 * Ring.inverse 3) * e6
+      + (R_W * Ring.inverse 3 * (1 - 2 * Ring.inverse 6)) * e3
 
 /-- **Exact Sparling–Graham–Lee Ricci Tensor (`Graham 1987, Thm. 2.1`)** of `g_θ` in the
 null-adapted coframe `(E⁰ = θ, E¹ = σ_θ, E² = η¹, E³ = η²)` on any constant-Webster-curvature
 Sasakian CR 3-manifold (`S³` with `R_W > 0`, `ℍ¹` with `R_W = 0`, `UT(Σ_Bring)` with `R_W < 0`). -/
-def feffermanRicci {K : Type*} [Field K] (R_W : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![R_W ^ 2 / 8, R_W / 4, 0,       0;
-     R_W / 4,     1 / 2,   0,       0;
-     0,           0,       R_W / 2, 0;
-     0,           0,       0,       R_W / 2]
+noncomputable def feffermanRicci {K : Type*} [CommRing K] (R_W : K) :
+    Matrix (Fin 4) (Fin 4) K :=
+  !![R_W ^ 2 * Ring.inverse 2 ^ 3, R_W * Ring.inverse 2 ^ 2, 0, 0;
+     R_W * Ring.inverse 2 ^ 2,     Ring.inverse 2,           0, 0;
+     0,                            0, R_W * Ring.inverse 2,  0;
+     0,                            0, 0, R_W * Ring.inverse 2]
 
 /-- Scalar curvature `R(g_θ) = (3 / 2) R_W` of Lee's Fefferman metric (`g^{ab} R_{ab}`). -/
-def feffermanScalarCurv {K : Type*} [Field K] (R_W : K) : K :=
-  3 * R_W / 2
+noncomputable def feffermanScalarCurv {K : Type*} [CommRing K] (R_W : K) : K :=
+  3 * R_W * Ring.inverse 2
 
 /-- Einstein tensor `G_{ab}(R_W) = Ric_{ab}(R_W) - (1 / 2) R(g_θ) g_{ab}` in the null-adapted
 coframe where `g_{ab} = feffermanGram 0 1 1`. -/
-def feffermanEinstein {K : Type*} [Field K] (R_W : K) : Matrix (Fin 4) (Fin 4) K :=
-  feffermanRicci R_W - (feffermanScalarCurv R_W / 2) • feffermanGram 0 1 1
+noncomputable def feffermanEinstein {K : Type*} [CommRing K] (R_W : K) :
+    Matrix (Fin 4) (Fin 4) K :=
+  feffermanRicci R_W - (feffermanScalarCurv R_W * Ring.inverse 2) • feffermanGram 0 1 1
 
 /-- Canonical Sparling–Graham wave covector `ξ = σ_θ - (R_W / 2) θ = (-R_W / 2, 1, 0, 0)`. -/
-def feffermanWaveCovec {K : Type*} [Field K] (R_W : K) : Fin 4 → K :=
-  ![-R_W / 2, 1, 0, 0]
+noncomputable def feffermanWaveCovec {K : Type*} [CommRing K] (R_W : K) : Fin 4 → K :=
+  ![-R_W * Ring.inverse 2, 1, 0, 0]
 
 /-- **Sparling–Graham Vacuum-Einstein Obstruction (`Graham 1987`):**
 Along the null Killing `S¹`-fibre generator `K_fib = ∂_σ = (0, 1, 0, 0)`:
 1. `g(K_fib, K_fib) = 0`,
 2. `Ric(K_fib, K_fib) = 1 / 2 ≠ 0` (driven by contact twist `ω_{ab} ω^{ab} = 1 / 2`), and
 3. Consequently, **no** cosmological constant `Λ ∈ K` satisfies the vacuum Einstein equation
-   `feffermanRicci R_W = Λ • feffermanGram 0 1 1`! -/
-theorem sparling_graham_vacuum_einstein_obstruction {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
-    (R_W : K) :
+   `feffermanRicci R_W = Λ • feffermanGram 0 1 1`.
+
+The ring is commutative and nontrivial, with `2` a unit. -/
+theorem sparling_graham_vacuum_einstein_obstruction {K : Type*} [CommRing K] [Nontrivial K]
+    (h2 : IsUnit (2 : K)) (R_W : K) :
     dotProduct fibreGenVec (Matrix.mulVec (feffermanGram (0 : K) 1 1) fibreGenVec) = 0 ∧
-      dotProduct fibreGenVec (Matrix.mulVec (feffermanRicci R_W) fibreGenVec) = 1 / 2 ∧
+      dotProduct fibreGenVec (Matrix.mulVec (feffermanRicci R_W) fibreGenVec) = Ring.inverse 2 ∧
       (∀ Λ : K, feffermanRicci R_W ≠ Λ • feffermanGram (0 : K) 1 1) := by
   refine ⟨?_, ?_, ?_⟩
   · simp [fibreGenVec, feffermanGram, dotProduct, Matrix.mulVec, Fin.sum_univ_four]
@@ -346,77 +347,55 @@ theorem sparling_graham_vacuum_einstein_obstruction {K : Type*} [Field K] (h2 : 
   · intro Λ hEq
     have h11 := congr_arg (fun M : Matrix (Fin 4) (Fin 4) K => M 1 1) hEq
     simp [feffermanRicci, feffermanGram] at h11
-    exact h2 h11
+    exact h2.ringInverse.ne_zero h11
 
 /-- **Exact Einstein–`Λ_W` Rank-1 Wave Decomposition:**
-Over any field `K` (`CharZero K`), for every Webster scalar curvature `R_W : K` and all tangent
+Over any commutative ring `K` with `2` a unit, for every Webster scalar curvature `R_W : K` and all tangent
 vectors `u, v : Fin 4 → K`:
 `u ⬝ᵥ ((G_Ein(R_W) + (R_W / 4) g) *ᵥ v) = (1 / 2) * (ξ ⬝ᵥ u) * (ξ ⬝ᵥ v)`,
 showing that `g_θ` satisfies Einstein's equations with effective cosmological constant `Λ_W = R_W / 4`
 sourced by the rank-1 pure-radiation / wave tensor `(1 / 2) ξ ⊗ ξ`. -/
-theorem fefferman_einstein_rank_one_decomposition {K : Type*} [Field K] [CharZero K]
-    (R_W : K) (u v : Fin 4 → K) :
+theorem fefferman_einstein_rank_one_decomposition {K : Type*} [CommRing K]
+    (h2 : IsUnit (2 : K)) (R_W : K) (u v : Fin 4 → K) :
     dotProduct u
-        (Matrix.mulVec (feffermanEinstein R_W + (R_W / 4) • feffermanGram 0 1 1) v) =
-      (1 / 2 : K) * dotProduct (feffermanWaveCovec R_W) u *
+        (Matrix.mulVec (feffermanEinstein R_W + (R_W * Ring.inverse 2 ^ 2) • feffermanGram 0 1 1) v) =
+      Ring.inverse 2 * dotProduct (feffermanWaveCovec R_W) u *
         dotProduct (feffermanWaveCovec R_W) v := by
-  have h2 : (2 : K) ≠ 0 := by exact_mod_cast (by decide : (2 : ℕ) ≠ 0)
-  have h4 : (4 : K) ≠ 0 := by exact_mod_cast (by decide : (4 : ℕ) ≠ 0)
-  have h8 : (8 : K) ≠ 0 := by exact_mod_cast (by decide : (8 : ℕ) ≠ 0)
+  have e := Ring.mul_inverse_cancel _ h2
   unfold feffermanEinstein feffermanRicci feffermanScalarCurv feffermanGram feffermanWaveCovec
   simp [dotProduct, Matrix.mulVec, Fin.sum_univ_four]
-  field_simp [h2, h4, h8]
-  ring
+  generalize Ring.inverse (2 : K) = t at *
+  grind
 
 /-- **Universal Null-Cone Raychaudhuri Positivity (`Ric(k, k) = (1/2)(k₁ - (R_W/2) k₀)² ≥ 0`):**
-Over any ordered field `K`, for **every** null vector `k : Fin 4 → K` (`2 k₀ k₁ + k₂² + k₃² = 0`)
+Over any ordered commutative ring `K` with `2` a unit, for **every** null vector `k : Fin 4 → K` (`2 k₀ k₁ + k₂² + k₃² = 0`)
 and **every** Webster scalar curvature `R_W` (`S³` `R_W > 0`, `ℍ¹` `R_W = 0`, `UT(Σ_Bring)` `R_W < 0`):
 `Ric_{ab}(R_W) k^a k^b = G_{ab}(R_W) k^a k^b = (1 / 2) * (k 1 - (R_W / 2) * k 0) ^ 2 ≥ 0`. -/
 theorem fefferman_null_cone_ricci_nonneg {K : Type*}
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (h2 : IsUnit (2 : K))
     (R_W : K) {k : Fin 4 → K}
     (hnull : 2 * k 0 * k 1 + (k 2) ^ 2 + (k 3) ^ 2 = 0) :
     dotProduct k (Matrix.mulVec (feffermanRicci R_W) k) =
-        (1 / 2 : K) * (k 1 - (R_W / 2) * k 0) ^ 2 ∧
+        Ring.inverse 2 * (k 1 - (R_W * Ring.inverse 2) * k 0) ^ 2 ∧
       dotProduct k (Matrix.mulVec (feffermanEinstein R_W) k) =
-        (1 / 2 : K) * (k 1 - (R_W / 2) * k 0) ^ 2 ∧
+        Ring.inverse 2 * (k 1 - (R_W * Ring.inverse 2) * k 0) ^ 2 ∧
       0 ≤ dotProduct k (Matrix.mulVec (feffermanRicci R_W) k) := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
-  have h4 : (4 : K) ≠ 0 := by norm_num
-  have h8 : (8 : K) ≠ 0 := by norm_num
   have hric :
       dotProduct k (Matrix.mulVec (feffermanRicci R_W) k) =
-        (1 / 2 : K) * (k 1 - (R_W / 2) * k 0) ^ 2 := by
+        Ring.inverse 2 * (k 1 - (R_W * Ring.inverse 2) * k 0) ^ 2 := by
     unfold feffermanRicci
     simp [dotProduct, Matrix.mulVec, Fin.sum_univ_four]
-    have hsq : (k 2) ^ 2 + (k 3) ^ 2 = -(2 * k 0 * k 1) := by linarith
-    have hgoal :
-        k 0 * (R_W ^ 2 / 8 * k 0 + R_W / 4 * k 1) +
-          k 1 * (R_W / 4 * k 0 + 2⁻¹ * k 1) +
-          (k 2 * (R_W / 2 * k 2) + k 3 * (R_W / 2 * k 3)) =
-        2⁻¹ * (k 1 - R_W / 2 * k 0) ^ 2 := by
-      calc k 0 * (R_W ^ 2 / 8 * k 0 + R_W / 4 * k 1) +
-            k 1 * (R_W / 4 * k 0 + 2⁻¹ * k 1) +
-            (k 2 * (R_W / 2 * k 2) + k 3 * (R_W / 2 * k 3))
-          = k 0 * (R_W ^ 2 / 8 * k 0 + R_W / 4 * k 1) +
-              k 1 * (R_W / 4 * k 0 + 2⁻¹ * k 1) +
-              (R_W / 2) * ((k 2) ^ 2 + (k 3) ^ 2) := by ring
-        _ = k 0 * (R_W ^ 2 / 8 * k 0 + R_W / 4 * k 1) +
-              k 1 * (R_W / 4 * k 0 + 2⁻¹ * k 1) +
-              (R_W / 2) * (-(2 * k 0 * k 1)) := by rw [hsq]
-        _ = 2⁻¹ * (k 1 - R_W / 2 * k 0) ^ 2 := by
-              field_simp [h2, h4, h8]
-              ring
-    linear_combination hgoal
+    linear_combination R_W * Ring.inverse 2 * hnull
+      + (2 * k 0 * k 1 * R_W * Ring.inverse 2) * Ring.mul_inverse_cancel _ h2
   have hein :
       dotProduct k (Matrix.mulVec (feffermanEinstein R_W) k) =
         dotProduct k (Matrix.mulVec (feffermanRicci R_W) k) := by
     unfold feffermanEinstein feffermanGram
     simp [dotProduct, Matrix.mulVec, Fin.sum_univ_four]
-    linear_combination -(feffermanScalarCurv R_W / 2) * hnull
+    linear_combination -(feffermanScalarCurv R_W * Ring.inverse 2) * hnull
   refine ⟨hric, hein.trans hric, ?_⟩
   rw [hric]
-  exact mul_nonneg (by norm_num) (sq_nonneg _)
+  exact mul_nonneg (QOU.Core.RingInverse.inverse_pos_of_pos two_pos h2).le (sq_nonneg _)
 
 end SparlingGrahamLeeCurvature
 
@@ -424,127 +403,139 @@ end SparlingGrahamLeeCurvature
 
 section ModularRaychaudhuriAndDualNormalizations
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Unruh / Bisognano–Wichmann Rindler modular temperature `T_U = (ℏ · a) / (2π · c)`
 in terms of proper Rindler acceleration `a` (`[a] = L / T²`). -/
-def unruhTempAccel (pi hbar c accel : K) : K :=
-  (hbar * accel) / (2 * pi * c)
+noncomputable def unruhTempAccel (pi hbar c accel : K) : K :=
+  (hbar * accel) * Ring.inverse (2 * pi * c)
 
 /-- Unruh / Bisognano–Wichmann modular temperature `T_U = (ℏ · κ) / (2π)` in terms of horizon
 surface gravity `κ = a / c` (`[κ] = 1 / T`). -/
-def unruhTempSurfGrav (pi hbar kappa : K) : K :=
-  (hbar * kappa) / (2 * pi)
+noncomputable def unruhTempSurfGrav (pi hbar kappa : K) : K :=
+  (hbar * kappa) * Ring.inverse (2 * pi)
 
 /-- Jacobson–Einstein–Raychaudhuri horizon heat flux `δQ = (c² · a / (8π · G)) · δA`
 in terms of proper Rindler acceleration `a`. -/
-def raychaudhuriHeatFluxAccel (pi c G_grav accel dA : K) : K :=
-  (c ^ 2 * accel / (8 * pi * G_grav)) * dA
+noncomputable def raychaudhuriHeatFluxAccel (pi c G_grav accel dA : K) : K :=
+  (c ^ 2 * accel * Ring.inverse (8 * pi * G_grav)) * dA
 
 /-- Jacobson–Einstein–Raychaudhuri horizon heat flux `δQ = (c³ · κ / (8π · G)) · δA`
 in terms of horizon surface gravity `κ = a / c`. -/
-def raychaudhuriHeatFluxSurfGrav (pi c G_grav kappa dA : K) : K :=
-  (c ^ 3 * kappa / (8 * pi * G_grav)) * dA
+noncomputable def raychaudhuriHeatFluxSurfGrav (pi c G_grav kappa dA : K) : K :=
+  (c ^ 3 * kappa * Ring.inverse (8 * pi * G_grav)) * dA
 
-/-- Under `a = c · κ` (`c ≠ 0`), proper-acceleration and surface-gravity conventions agree identically. -/
-theorem unruh_and_raychaudhuri_accel_surfGrav_equiv {pi hbar c G_grav kappa dA : K} (hc : c ≠ 0) :
+/-- Under `a = c · κ` (`c` a unit), proper-acceleration and surface-gravity conventions agree identically. -/
+theorem unruh_and_raychaudhuri_accel_surfGrav_equiv {pi hbar c G_grav kappa dA : K}
+    (hc : IsUnit c) :
     unruhTempAccel pi hbar c (c * kappa) = unruhTempSurfGrav pi hbar kappa ∧
       raychaudhuriHeatFluxAccel pi c G_grav (c * kappa) dA =
         raychaudhuriHeatFluxSurfGrav pi c G_grav kappa dA := by
   unfold unruhTempAccel unruhTempSurfGrav raychaudhuriHeatFluxAccel raychaudhuriHeatFluxSurfGrav
-  refine ⟨?_, ?_⟩
-  · calc (hbar * (c * kappa)) / (2 * pi * c)
-        = (c * (hbar * kappa)) / (c * (2 * pi)) := by ring_nf
-      _ = (hbar * kappa) / (2 * pi) := mul_div_mul_left _ _ hc
-  · congr 1
-    congr 1
-    ring
+  refine ⟨?_, by ring⟩
+  rw [Ring.mul_inverse_rev]
+  linear_combination (hbar * kappa * Ring.inverse (2 * pi)) * Ring.mul_inverse_cancel _ hc
 
 /-- **Modular–Raychaudhuri `(2π)/(8π) = 1/4` Horizon Entropy Cancellation Theorem:**
-Over any field `K` (`(2 : K) ≠ 0`, `pi ≠ 0`, `hbar ≠ 0`, `c ≠ 0`, `G_grav ≠ 0`, `accel ≠ 0`, `dA ≠ 0`),
+Over any commutative ring `K` in which `2`, `pi`, `hbar`, `c`, `G_grav`, `accel` and `dA` are units,
 dividing the Einstein–Raychaudhuri heat flux `δQ` by the Unruh/Bisognano–Wichmann modular
 temperature `T_U` cancels `pi`, `accel`, and `dA` identically and simplifies `(2π)/(8π)` to `1/4`:
 `(δQ / T_U) / δA = c³ / (4 ℏ G_grav) = 1 / (4 · (ℏ G_grav / c³))`. -/
-theorem modular_raychaudhuri_quarter_law (h2 : (2 : K) ≠ 0)
+theorem modular_raychaudhuri_quarter_law (h2 : IsUnit (2 : K))
     {pi hbar c G_grav accel dA : K}
-    (hpi : pi ≠ 0) (hhbar : hbar ≠ 0) (hc : c ≠ 0) (hG : G_grav ≠ 0)
-    (ha : accel ≠ 0) (hdA : dA ≠ 0) :
+    (hpi : IsUnit pi) (hhbar : IsUnit hbar) (hc : IsUnit c) (hG : IsUnit G_grav)
+    (ha : IsUnit accel) (hdA : IsUnit dA) :
     let dQ := raychaudhuriHeatFluxAccel pi c G_grav accel dA
     let T_U := unruhTempAccel pi hbar c accel
-    let ellGravSq := hbar * G_grav / c ^ 3
-    (dQ / T_U) / dA = c ^ 3 / (4 * hbar * G_grav) ∧
-      (dQ / T_U) / dA = 1 / (4 * ellGravSq) := by
+    let ellGravSq := hbar * G_grav * Ring.inverse c ^ 3
+    (dQ * Ring.inverse T_U) * Ring.inverse dA = c ^ 3 * Ring.inverse (4 * hbar * G_grav) ∧
+      (dQ * Ring.inverse T_U) * Ring.inverse dA = Ring.inverse (4 * ellGravSq) := by
   dsimp only
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]
-    exact mul_ne_zero h2 h2
-  have h8 : (8 : K) ≠ 0 := by
-    have : (8 : K) = 2 * 4 := by norm_num
-    rw [this]
-    exact mul_ne_zero h2 h4
-  have hc3 : c ^ 3 ≠ 0 := pow_ne_zero 3 hc
-  unfold raychaudhuriHeatFluxAccel unruhTempAccel
-  refine ⟨?_, ?_⟩
-  · field_simp [h2, h4, h8, hpi, hhbar, hc, hG, ha, hdA]
-    ring
-  · field_simp [h2, h4, h8, hpi, hhbar, hc, hc3, hG, ha, hdA]
-    ring
+  have h4 : IsUnit (4 : K) := by simpa [show (2 : K) * 2 = 4 by norm_num] using h2.mul h2
+  have ew := Ring.mul_inverse_cancel _ ((h2.mul hpi).mul hc)
+  have ev := Ring.mul_inverse_cancel _ ((h4.mul hhbar).mul hG)
+  have ec := Ring.mul_inverse_cancel _ hc
+  have hT : IsUnit (unruhTempAccel pi hbar c accel) :=
+    (hhbar.mul ha).mul ((h2.mul hpi).mul hc).ringInverse
+  have hu : Ring.inverse (8 * pi * G_grav) =
+      hbar * c * Ring.inverse (4 * hbar * G_grav) * Ring.inverse (2 * pi * c) := by
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
+    linear_combination (4 * hbar * G_grav * Ring.inverse (4 * hbar * G_grav)) * ew + ev
+  have key : (raychaudhuriHeatFluxAccel pi c G_grav accel dA *
+      Ring.inverse (unruhTempAccel pi hbar c accel)) * Ring.inverse dA =
+        c ^ 3 * Ring.inverse (4 * hbar * G_grav) := by
+    have hQ : raychaudhuriHeatFluxAccel pi c G_grav accel dA =
+        c ^ 3 * Ring.inverse (4 * hbar * G_grav) * dA * unruhTempAccel pi hbar c accel := by
+      unfold raychaudhuriHeatFluxAccel unruhTempAccel
+      rw [hu]; ring
+    rw [hQ]
+    linear_combination (c ^ 3 * Ring.inverse (4 * hbar * G_grav) * dA * Ring.inverse dA) *
+        Ring.mul_inverse_cancel _ hT
+      + (c ^ 3 * Ring.inverse (4 * hbar * G_grav)) * Ring.mul_inverse_cancel _ hdA
+  refine ⟨key, key.trans (Eq.symm ?_)⟩
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
+  linear_combination ((c * Ring.inverse c) ^ 3) * ev
+    + ((c * Ring.inverse c) ^ 2 + c * Ring.inverse c + 1) * ec
 
 /-- **Arm N1 (`def:gravitational-constant` Planck Area `G_q (ℏ_q / c_q)² = 1`):**
 Substrate horizon entropy density per unit Reeb-circuit area cell (`ℓ_P(q)² = 1`) under the
 native QOU Planck normalization `ℓ_{grav,N1}² = G_q · (ℏ_q / c_q)²`. -/
-def entropyDensityNativePlanck (q : K) : K :=
-  1 / (4 * (gravCouplingG q * (hbarQ q / causalSpeed q) ^ 2))
+noncomputable def entropyDensityNativePlanck (q : K) : K :=
+  Ring.inverse (4 * (gravCouplingG q * (hbarQ q * Ring.inverse (causalSpeed q)) ^ 2))
 
 /-- **Arm N2 (Direct Relativistic `ℓ_{grav,N2}² = ℏ_q G_q / c_q³ = q`):**
 Substrate horizon entropy density per unit Reeb-circuit area cell (`ℓ_P(q)² = 1`) obtained by
 substituting `(ℏ_q, c_q, G_q)` directly into `c_q³ / (4 ℏ_q G_q)`. -/
-def entropyDensityRelativisticQ (q : K) : K :=
-  (causalSpeed q) ^ 3 / (4 * hbarQ q * gravCouplingG q)
+noncomputable def entropyDensityRelativisticQ (q : K) : K :=
+  (causalSpeed q) ^ 3 * Ring.inverse (4 * hbarQ q * gravCouplingG q)
 
 /-- **Dual Substrate Normalization Split Theorem (`1 / 4` vs `1 / (4 q)`):**
-Over any field `K` (`(2 : K) ≠ 0`, `q ≠ 0`, `q ≠ 1`, `2q - 1 ≠ 0`):
+Over any nontrivial commutative ring `K` in which `2`, `q`, `q - 1` and `2q - 1` are units:
 1. **Arm N1:** `entropyDensityNativePlanck q = 1 / 4` (exact Bekenstein–Hawking `1/4`),
 2. **Arm N2:** `entropyDensityRelativisticQ q = 1 / (4 * q)` (shifted by `q⁻¹`),
 3. **Origin of the shift:** `entropyDensityRelativisticQ q / entropyDensityNativePlanck q = hbarQ q * causalSpeed q` (`= q⁻¹`),
 4. **Exact relative discrepancy:** `(entropyDensityRelativisticQ q - 1 / 4) / (1 / 4) = -hbarQ q`
    (`-9.90817...%` at the proton pin `q₀ = 1.10997858...`, vanishing in the classical limit `q → 1`),
 5. **Non-coincidence at `q ≠ 1`:** `entropyDensityRelativisticQ q ≠ 1 / 4`. -/
-theorem substrate_modular_entropy_density_dual_arms (h2 : (2 : K) ≠ 0) {q : K}
-    (hq0 : q ≠ 0) (hq1 : q ≠ 1) (h2q : 2 * q - 1 ≠ 0) :
-    entropyDensityNativePlanck q = 1 / 4 ∧
-      entropyDensityRelativisticQ q = 1 / (4 * q) ∧
-      entropyDensityRelativisticQ q / entropyDensityNativePlanck q = hbarQ q * causalSpeed q ∧
-      (entropyDensityRelativisticQ q - 1 / 4) / (1 / 4) = -hbarQ q ∧
-      entropyDensityRelativisticQ q ≠ 1 / 4 := by
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]
-    exact mul_ne_zero h2 h2
-  have hdual := gravCoupling_planck_units_and_newton_area hq0 hq1 h2q
-  have hn1 : entropyDensityNativePlanck q = 1 / 4 := by
+theorem substrate_modular_entropy_density_dual_arms [Nontrivial K] (h2 : IsUnit (2 : K)) {q : K}
+    (hq : IsUnit q) (hq1 : IsUnit (q - 1)) (h2q : IsUnit (2 * q - 1)) :
+    entropyDensityNativePlanck q = Ring.inverse 4 ∧
+      entropyDensityRelativisticQ q = Ring.inverse (4 * q) ∧
+      entropyDensityRelativisticQ q * Ring.inverse (entropyDensityNativePlanck q) =
+        hbarQ q * causalSpeed q ∧
+      (entropyDensityRelativisticQ q - Ring.inverse 4) * Ring.inverse (Ring.inverse 4) =
+        -hbarQ q ∧
+      entropyDensityRelativisticQ q ≠ Ring.inverse 4 := by
+  have h4 : IsUnit (4 : K) := by simpa [show (2 : K) * 2 = 4 by norm_num] using h2.mul h2
+  have e4 := Ring.mul_inverse_cancel _ h4
+  have e := Ring.mul_inverse_cancel _ hq
+  have i4 := QOU.Core.RingInverse.inverse_inverse_of_isUnit h4
+  have hcu : IsUnit (causalSpeed q) := hq1.ringInverse
+  have ec := Ring.mul_inverse_cancel _ hcu
+  have hdual := gravCoupling_planck_units_and_newton_area hq hq1 h2q
+  have hn1 : entropyDensityNativePlanck q = Ring.inverse 4 := by
     unfold entropyDensityNativePlanck
     rw [hdual.1, mul_one]
-  have hn2 : entropyDensityRelativisticQ q = 1 / (4 * q) := by
+  have hn2 : entropyDensityRelativisticQ q = Ring.inverse (4 * q) := by
     unfold entropyDensityRelativisticQ
-    have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-    rw [gravCouplingG_closed_form hq0 hq1 h2q]
-    unfold hbarQ causalSpeed
-    field_simp [hq0, hsub, h4]
+    have h : 4 * hbarQ q * gravCouplingG q = 4 * q * causalSpeed q ^ 3 := by
+      linear_combination (4 * causalSpeed q ^ 3) * hdual.2.1
+        - (4 * hbarQ q * gravCouplingG q) * ((causalSpeed q * Ring.inverse (causalSpeed q)) ^ 2
+          + causalSpeed q * Ring.inverse (causalSpeed q) + 1) * ec
+    rw [h, Ring.mul_inverse_rev (4 * q), ← mul_assoc, Ring.mul_inverse_cancel _ (hcu.pow 3),
+      one_mul]
+  have hn3 : Ring.inverse (4 * q) = Ring.inverse q * Ring.inverse 4 := Ring.mul_inverse_rev _ _
   refine ⟨hn1, hn2, ?_, ?_, ?_⟩
-  · rw [hn1, hn2, hbarQ_mul_causalSpeed hq0 hq1]
-    field_simp [hq0, h4]
-  · rw [hn2]
+  · rw [hn1, hn2, i4, hbarQ_mul_causalSpeed hq hq1, hn3]
+    linear_combination Ring.inverse q * e4
+  · rw [hn2, i4, hn3]
     unfold hbarQ
-    field_simp [hq0, h4]
-    ring
-  · rw [hn2]
+    linear_combination (Ring.inverse q - 1) * e4
+  · rw [hn2, hn3]
     intro heq
-    have h4q : 4 * q ≠ 0 := mul_ne_zero h4 hq0
-    rw [div_eq_div_iff h4q h4] at heq
-    apply hq1
-    exact mul_left_cancel₀ h4 (by linear_combination -heq)
+    have h1 : q - 1 = 0 := by
+      linear_combination -(4 * q) * heq + (4 * Ring.inverse 4) * e + (1 - q) * e4
+    exact hq1.ne_zero h1
 
 end ModularRaychaudhuriAndDualNormalizations
 
@@ -564,45 +555,44 @@ discharge `LCQHorizonPunctureAreaConjecture` from QOU's action:
    action on `(C(M³), g_θ)` induce Einstein–Raychaudhuri horizon focusing
    `A_hor(N) = (4 * twoPi * ellGravSq / hbar_eff) * K_boost(N)` with fixed Planck-area scale `ellGravSq`. -/
 -- @conjecture: primary
-class FeffermanDynamicalEinsteinHorizonConjecture {K : Type*} [Field K]
+class FeffermanDynamicalEinsteinHorizonConjecture {K : Type*} [CommRing K]
     (twoPi hbar_eff ellGravSq s_punct : K)
     (S_hor A_hor K_boost : K → K) : Prop where
   /-- Extensive puncture channel entropy `S_hor(N) = N * s_punct`. -/
   microscopic_puncture_extensivity : ∀ nPunct : K, S_hor nPunct = nPunct * s_punct
   /-- Bisognano–Wichmann modular boost relation on Rindler cuts of `(C(M³), g_θ)`. -/
   fefferman_rindler_modular_boost : ∀ nPunct : K,
-    S_hor nPunct = (twoPi / hbar_eff) * K_boost nPunct
+    S_hor nPunct = (twoPi * Ring.inverse hbar_eff) * K_boost nPunct
   /-- Induced dynamical Einstein–Raychaudhuri horizon focusing on `(C(M³), g_θ)`. -/
   sakharov_induced_raychaudhuri_focusing : ∀ nPunct : K,
-    A_hor nPunct = (4 * twoPi * ellGravSq / hbar_eff) * K_boost nPunct
+    A_hor nPunct = (4 * twoPi * ellGravSq * Ring.inverse hbar_eff) * K_boost nPunct
 
 /-- **Conditional Bridge Theorem (`§3b-cond`):**
 Assuming `FeffermanDynamicalEinsteinHorizonConjecture`, the `(2π)/(8π) = 1/4` cancellation holds
 on `(C(M³), g_θ)`, yielding `S_hor(N) = A_hor(N) / (4 * ellGravSq)` and locking the elementary
-puncture area ratio to `a0 = 4 * s_punct`. -/
-theorem quarter_law_and_puncture_lock_of_fefferman_horizon {K : Type*} [Field K] [CharZero K]
-    {twoPi hbar_eff ellGravSq s_punct : K} {S_hor A_hor K_boost : K → K}
+puncture area ratio to `a0 = 4 * s_punct`. The ring is commutative, `4` and `ellGravSq` are
+units, and `N` is not a zero divisor; nothing is asked of `twoPi` or `hbar_eff`. -/
+theorem quarter_law_and_puncture_lock_of_fefferman_horizon {K : Type*} [CommRing K]
+    (h4 : IsUnit (4 : K)) {twoPi hbar_eff ellGravSq s_punct : K} {S_hor A_hor K_boost : K → K}
     [hFeff : FeffermanDynamicalEinsteinHorizonConjecture twoPi hbar_eff ellGravSq s_punct
       S_hor A_hor K_boost]
-    (htwoPi : twoPi ≠ 0) (hhbar : hbar_eff ≠ 0) (hell : ellGravSq ≠ 0) :
-    (∀ nPunct : K, S_hor nPunct = A_hor nPunct / (4 * ellGravSq)) ∧
-      (∀ nPunct a0 : K, nPunct ≠ 0 → A_hor nPunct = nPunct * a0 * ellGravSq →
+    (hell : IsUnit ellGravSq) :
+    (∀ nPunct : K, S_hor nPunct = A_hor nPunct * Ring.inverse (4 * ellGravSq)) ∧
+      (∀ nPunct a0 : K, IsRegular nPunct → A_hor nPunct = nPunct * a0 * ellGravSq →
         a0 = 4 * s_punct) := by
-  have h4 : (4 : K) ≠ 0 := by exact_mod_cast (by decide : (4 : ℕ) ≠ 0)
-  have hquarter : ∀ nPunct : K, S_hor nPunct = A_hor nPunct / (4 * ellGravSq) := by
+  have e := Ring.mul_inverse_cancel _ (h4.mul hell)
+  have hquarter : ∀ nPunct : K, S_hor nPunct = A_hor nPunct * Ring.inverse (4 * ellGravSq) := by
     intro nPunct
     rw [hFeff.fefferman_rindler_modular_boost nPunct,
         hFeff.sakharov_induced_raychaudhuri_focusing nPunct]
-    field_simp [htwoPi, hhbar, hell, h4]
+    linear_combination -(twoPi * Ring.inverse hbar_eff * K_boost nPunct) * e
   refine ⟨hquarter, ?_⟩
   intro nPunct a0 hN hA
   have hS := hquarter nPunct
   rw [hFeff.microscopic_puncture_extensivity nPunct, hA] at hS
-  have h4ell : 4 * ellGravSq ≠ 0 := mul_ne_zero h4 hell
-  rw [eq_div_iff h4ell] at hS
-  have hcancel : (nPunct * ellGravSq) * a0 = (nPunct * ellGravSq) * (4 * s_punct) := by
-    linear_combination -hS
-  exact mul_left_cancel₀ (mul_ne_zero hN hell) hcancel
+  apply hN.left
+  dsimp only
+  linear_combination -4 * hS - nPunct * a0 * e
 
 end DynamicalHorizonConjectureBridge
 

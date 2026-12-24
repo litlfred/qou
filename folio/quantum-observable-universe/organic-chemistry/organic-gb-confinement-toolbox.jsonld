@@ -1,0 +1,47 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-organic-gb-confinement-toolbox",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:organic-gb-confinement-toolbox",
+  "kind": "theorem",
+  "title": "Four-strand Catalan Temperley--Lieb valence algebra, Gr\\\"obner--Shirshov inductive attenuation, edge-gauche alkane branching and chair zero-strain geometry, H\\\"uckel $4m+2$ versus $4m$ cyclic parity dichotomy, and Woodward--Hoffmann cycloaddition parity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-molecular-hopf-chain",
+    "papers/quantum-observable-universe/blocks/def-molecular-hopf-ring",
+    "papers/quantum-observable-universe/blocks/rem-carbon-valence",
+    "papers/quantum-observable-universe/blocks/rem-organic-chain-taxonomy"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-organic-gb-confinement-toolbox"
+  ],
+  "cites": [
+    "references/temperley-lieb1971",
+    "references/wenzl1987",
+    "references/pauling1931",
+    "references/bent1961",
+    "references/baeyer1885",
+    "references/huckel1931",
+    "references/woodward-hoffmann1969"
+  ],
+  "tags": [
+    "organic",
+    "temperley-lieb",
+    "groebner-shirshov",
+    "alkane",
+    "aromatic",
+    "huckel",
+    "woodward-hoffmann",
+    "bond-order"
+  ],
+  "leanRef": "qou:QOU.Molecular.OrganicConfinementAndToolbox.organic_confinement_and_toolbox_package",
+  "text": "organic-gb-confinement-toolbox.md",
+  "provenance": "authored"
+}

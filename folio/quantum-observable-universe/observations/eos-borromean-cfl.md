@@ -61,35 +61,16 @@ $$
   + 
   \frac{3\Delta_{\mathrm{CFL}}^2 \mu_q^2}{\pi^2 P_B}.
 $$
-*The first term gives the dominant contribution. At $q = q_0$:*
-$$
-  \frac{M_B}{M_D}
-  = 
-  \frac{V_B / \hbar_q^2}{\frac{1}{3}(q + q^{-1})}
-  = 
-  \frac{746.4}{0.670}
-   \approx  1114.
-$$
-*Including the $3^{5/3} \approx 6.24$ factor gives:*
-$$
-  \frac{P_D}{P_B}
-   \approx 
-  1118 \times 6.24
-   \approx  6977.
-$$
-*The CFL equation of state is nearly $7000\times$ stiffer than the Borromean EOS at equal baryon density.*
+*The first term is independent of density; the gap term falls off as $n_B^{-1}$ relative to it.*
 
-*4. Speed of sound and the conformal limit*
-*In the CFL phase at high density, $E_F \gg M_D$ and*
+*4. Speed of sound at high density*
+*Both equations of state are non-relativistic in form: in each phase the energy density is a constant mass term plus a kinetic term $\tfrac{3}{2}P$. Hence, in the Borromean phase, and in the CFL phase up to the gap term,*
 $$
-  c_{s,D}^2
-   \to 
-  \frac{1}{3}
-  \qquad (\text{as } n_B \to \infty).
+  c_s^2 \,=\, \frac{dP/dn_B}{d\varepsilon/dn_B} \,=\, \frac{2}{3}\,\frac{E_F}{M + E_F}
+  \;\longrightarrow\; \frac{2}{3}
+  \qquad (\text{as } n_B \to \infty),
 $$
-*This is the conformal limit $c_s^2 = 1/3$. The CFL phase approaches this limit because its mass contribution is constant ($M_D = (q + q^{-1})/3$ is independent of density). At high density, the kinetic term dominates. This renders the fluid approximately conformal.*
-
-*In contrast, the Borromean phase approaches $c_{s,B}^2 \to 1/3$ only at extreme densities where $E_F \sim M_B = 749$ Skein units. This lies far beyond physical baryon density. At nuclear saturation density $\rho_0$, $c_{s,B}^2 \sim 0.01$. It remains deeply non-relativistic.*
+*with $M = M_B$ or $M_D$ and $E_F$ the Fermi energy of that phase. The gap term contributes a correction of relative order $n_B^{-1}$ to $dP/dn_B$ and to $d\varepsilon/dn_B$, so it does not change the limit. The limit $2/3$ lies outside the range in which a non-relativistic equation of state applies; the conformal value $c_s^2 = 1/3$ is the ultra-relativistic limit of a Fermi gas, $\varepsilon = 3P$, which these formulas do not describe. Since $M_D < M_B$, the CFL phase reaches a given ratio $E_F/M$ at a lower density than the Borromean phase.*
 
 **Summary.**
 See [Table](#tbl:eos-borromean-cfl-table-data).

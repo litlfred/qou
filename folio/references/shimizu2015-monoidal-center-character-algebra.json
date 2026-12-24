@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "shimizu2015-monoidal-center-character-algebra",
+  "type": "article",
+  "title": "The monoidal center and the character algebra",
+  "author": [
+    {
+      "family": "Shimizu",
+      "given": "Kenichi"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "number": "arXiv:1504.01178",
+  "note": "ACCESS: arXiv open page; v3 24 Dec 2016, math.QA, 32 pp. Class functions CF(C), internal character, integrals and Fourier transform in a unimodular finite tensor category. UNVERIFIED: journal venue (recalled J. Pure Appl. Algebra). Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

@@ -1,0 +1,48 @@
+88 I, 4. Ueber den algebraischen Charakter
+
+$;T® die inverse Operation 8; ! So verwandelt sich R, wieder rück-
+wärts in R.. Daher bleibt R, bei allen Vertauschungen
+
+T® — 8. 7°. 87"
+ungeändert. Nun lässt sich umgekehrt aus jedem 7®, bei welchem
+R; ungeändert bleibt, durch den entsprechenden Ansatz ein 7 in der
+Gestalt: ”
+
+TO — Ss .T9. $
+ableiten. Diese neue Formel ist, wie man sieht, die unmittelbare Auf-
+lösung der gerade gegebenen; wir haben also mit letzterer überhaupt
+alle Vertauschungen, welche R; ungeändert lassen, d. h. die Gruppe g,;,
+definirt. Die Gruppe 9; erwächst also aus 9, dürch Transformation ver-
+möge S:;.
+
+Hier kann nun $; (wenn wir alle Wurzeln R,, RB, Ru _ı in
+Betracht ziehen wollen) jede beliebige Vertauschung von @ sein. Denn
+durch 87" muss aus R, doch immer irgend eines der R; hervorgehen.
+Mithin können wir die Gruppen 9,, 99, °'"w—ı als die Gesammtheit
+derjenigen bezeichnen, die aus g, durch Transformation innerhalb @
+entstehen. Solche Gruppen haben wir früher als gleichberechtigt be-
+zeichnet. Daher haben wir endlich, als Zusammenfassung des Bisherigen,
+den präcisen Satz: duss es so viel verschiedenartige Resolventen einer vor-
+gelegten Gleichung f(x) = 0 gibt, als innerhalb der zugehörigen Gruppe G
+verschiedene Systeme gleichberechtigter Untergruppen existiren.
+
+Wir bestimmen jetzt die Gruppe T der einzelnen so erhaltenen
+Resolvente. Ich sage, dass sie von denjenigen Vertauschungen der R
+gebildet wird, die entstehen, wenn man die x den Vertauschungen von G
+unterwirft. Denn eine rationale Function der R, welche bei den ge-
+nannten Vertauschungen der R invariant bleibt, ist zugleich, als Funetion
+der x betrachtet, bei den Vertauschungen von G@ unveränderlich, und
+umgekehrt kann sie das letztere nicht sein, wenn nicht zugleich das
+erstere der Fall ist. Die Gruppe T ist also auf jeden Fall der Gruppe G
+isomorph.
+
+Hier müssen wir nun eine wichtige Unterscheidung machen, Der
+gefundene Isomorphismus kann holoedrisch oder meriedrisch sein. Das
+letztere tritt dann und nur dann ein, wenn innerhalb @ solche Ver-
+tauschungen der x existiren, welche sämmtliche R; ungeändert lassen;
+diese Vertauschungen werden dann eine Gruppe y bilden, die inner-
+halb G ausgezeichnet ist. ‚Die Resolvente spielt in beiden Fällen der
+ursprünglichen Gleichung gegenüber eine ganz verschiedene Rolle.
+
+Im ersteren Falle können wir jede rationale Function der x, und
+insbesondere die x selbst, aus den R; mit Hülfe der bekannten Grössen

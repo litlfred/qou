@@ -1,0 +1,202 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T13:56:28.507746+00:00",
+  "commitSha": "30b9cb3f868678a26a37b5ffff5ced35c3e95a3f",
+  "assertions": [
+    {
+      "name": "qou_gn6z_z3_triality_singlet_selection_and_B1_minimality_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.BaryonTrialitySuperselectionAndN6CoCasimir.proton_mod3_stability_from_cluster_floor"
+    },
+    {
+      "name": "qou_ibck_n6_11_partition_cleared_cocasimir_symbolic_and_85dps_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.BaryonTrialitySuperselectionAndN6CoCasimir.cleared_n6_coCasimir_trace_pinned"
+    },
+    {
+      "name": "qou_8p1e_s4_p2_obstruction_and_minimal_premise_independence_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.BaryonTrialitySuperselectionAndN6CoCasimir.marked_pair_minimal_premise_independence"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 21,
+  "computation": "eightfold-baryon-triality-n6-cocasimir",
+  "scriptFile": "eightfold_baryon_triality_n6_cocasimir_probe.py",
+  "scriptHash": "6b0bce346f9f",
+  "scriptCommitSha": "30b9cb3f868678a26a37b5ffff5ced35c3e95a3f",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_baryon_triality_n6_cocasimir_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_baryon_triality_n6_cocasimir_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe draining Wave-3 Eightfold Way & hadron gaps: Z/3Z exterior colour-centre triality superselection & B=1 mod-3 ground minimality (qou-gn6z), cleared 11-partition n=6 Frobenius co-Casimir trace N_6(q)/D_6(q) over R[q, q^-1] across locally varying q(x) > 1 (qou-ibck), and S_4 marked-pair minimal-premise independence across (H1, H2, H3) (qou-8p1e).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "calibration_and_patch_scope": {
+      "q0Anchor": "proton",
+      "q_field_semantics": "q(x) > 1 is a locally varying substrate deformation field across cosmic patches; q_0 is solely the local ambient benchmark value in our solar/galactic patch.",
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "work_dps": 95,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "qou_gn6z_baryon_triality_and_mod3_superselection": {
+      "exterior_ranks_Lambda_p_W_p0_to_5": {
+        "0": 1,
+        "1": 3,
+        "2": 3,
+        "3": 1,
+        "4": 0,
+        "5": 0
+      },
+      "triality_projector_sums_1_plus_w_p_plus_w2_p_p0_to_6": {
+        "0": 3,
+        "1": 0,
+        "2": 0,
+        "3": 3,
+        "4": 0,
+        "5": 0,
+        "6": 3
+      },
+      "surviving_colour_singlet_exterior_degrees": [
+        0,
+        3
+      ],
+      "mod3_residue_class_1_window_m15_to_15": [
+        -14,
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10,
+        13
+      ],
+      "unique_lowest_positive_baryon_number": 1,
+      "next_positive_baryon_number_in_mod3_class": 4,
+      "minimum_abs_baryon_count_for_B_ne_1_in_mod3_class": 2,
+      "isolated_remaining_kinematic_premise_for_Gamma_p_eq_0": "Multi-(anti)baryon cluster rest-energy floor: every physical colour-singlet channel with |B| >= 2 (B <= -2 carrying >= 2 antibaryons or B >= 4 carrying >= 4 baryons) has total energy E_i >= E_p, complementing B = 1 single-baryon minimality (E_p < E_n) and Z/3Z + N_g = 3 't Hooft B-mod-3 conservation.",
+      "all_exact": true
+    },
+    "qou_ibck_n6_eleven_partition_cleared_cocasimir_trace": {
+      "partition_count_p6": 11,
+      "symbolic_11_partition_hook_identities_exact": true,
+      "symbolic_cleared_numerator_over_lcm_exact": true,
+      "classical_q_eq_1_checks": {
+        "burnside_sum_f_lambda_sq": 720,
+        "lcm_D6_at_q1": 720,
+        "cleared_N6_at_q1": 2365,
+        "reduced_fraction_at_q1": "473/144"
+      },
+      "local_ambient_patch_q0_n6_evaluation_85dps": {
+        "lcm_D6_q0": "838.8393566737276887543893721925975965803371862220744519032070093203790548711350626780",
+        "cleared_N6_q0": "2686.076025567919172898095399759237350602863089107734841135264015867078538547893519802",
+        "coCasimirTrace_n6_full_11_partitions": "3.202134001221746244787688845726382440735183005892841188997735431047318154145539527368",
+        "coCasimirTrace_n6_two_row_TL_4_partitions": "1.478510633547685099040471362617088413228611762441814119488955960693201309505292692098",
+        "three_plus_row_7_partitions_contribution": "1.723623367674061145747217483109294027506571243451027069508779470354116844640246835270",
+        "cleared_vs_direct_sum_residual": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+        "max_11_partition_hook_dim_residual": "5.992545734006013858759487249739106009491229873656554644911558980941290594142719551343e-95",
+        "dims_by_partition_85dps": {
+          "(6)": "1",
+          "(5,1)": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+          "(4,2)": "9.669048245665018946103436965569947555999583822813257315310344356986095305753388253097",
+          "(4,1,1)": "10.66904824566501894610343696556994755599958382281325731531034435698609530575338825310",
+          "(3,3)": "5.448606970338120701143003712576046104767135520590106641517112534546289500293182033683",
+          "(3,2,1)": "17.34467327674696545443439371658203548654080299894688176294398450207928402652836390774",
+          "(3,1,1,1)": "10.66904824566501894610343696556994755599958382281325731531034435698609530575338825310",
+          "(2,2,2)": "5.448606970338120701143003712576046104767135520590106641517112534546289500293182033683",
+          "(2,2,1,1)": "9.669048245665018946103436965569947555999583822813257315310344356986095305753388253097",
+          "(2,1,1,1,1)": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+          "(1,1,1,1,1,1)": "1"
+        }
+      },
+      "coCasimir_trace_ladder_n2_to_n6_at_local_patch_q0_85dps": {
+        "n=2_p=2": "2",
+        "n=3_p=3": "2.497290545604915555995839231664869631848190730328513976348527555077607815289695433289",
+        "n=4_p=5": "3.146400763219617336663670038275724405756320451285381495741366029306170820206748981918",
+        "n=5_p=7": "3.030525285037071531391170403921000890477327088761264701507016202392941652624112681303",
+        "n=6_p=11": "3.202134001221746244787688845726382440735183005892841188997735431047318154145539527368"
+      },
+      "varying_patch_q_x_profile_n6_coCasimir_85dps": {
+        "classical_q_eq_1_exact": "473/144",
+        "underdense_patch_41_over_37": "3.204664147865894088484896784453439745199996604211951375299961297876662910200261012469",
+        "local_solar_galactic_patch_q0": "3.202134001221746244787688845726382440735183005892841188997735431047318154145539527368",
+        "steep_cusp_5_over_4": "2.961137752577495897963038881583717718001987038525352306112595768433484298452130592966",
+        "infinite_q_asymptotic_floor_two_1d_reps": "2",
+        "strict_monotone_interpolation_473_over_144_down_to_2": true
+      },
+      "all_exact": true
+    },
+    "qou_8p1e_s4_marked_pair_premise_independence": {
+      "s4_order": 24,
+      "a4_derived_order": 12,
+      "s4_character_norm_irrep": "24/24 = 1",
+      "a4_character_norm_irrep": "12/12 = 1",
+      "p2_special_orbit_sizes_under_faithful_S4": {
+        "[1:0:0]_coordinate_axes": 3,
+        "[1:1:1]_body_diagonals": 4,
+        "[1:1:0]_face_diagonals": 6,
+        "minimum_possible_P2_orbit_size": 3
+      },
+      "minimal_premise_independence_models": {
+        "joint_H1_H2_H3": "INCONSISTENT (scope-(b) exclusion: H1 gives 2 marked points, H2+H3 require P^2 orbit size >= 3)",
+        "escape_1_drop_H3_hyperelliptic": {
+          "satisfies": "H1 and H2 and not H3",
+          "curve": "y^2 = x^8 + 14*x^4 + 1 (g_norm = 3, |Aut| = 48 >= |S_4| = 24, 1 node -> 2 hyperelliptic sheet points)",
+          "cost": "Target is hyperelliptic rather than the Klein quartic; octonionic Fano/G_2 colour algebra is unaffected (2026-08-07 Klein dependency audit)."
+        },
+        "escape_2_drop_H1_multinode": {
+          "satisfies": "not H1 and H2 and H3",
+          "model": "nodes = 3 (marked_points = 6, realized on P^2 by [1:1:0] size-6 orbit or two size-3 orbits)",
+          "cost": "Alters single-node g_arith = 4 -> g_norm = 3 genus bookkeeping."
+        },
+        "escape_3_drop_H2_nonfaithful_quotient": {
+          "satisfies": "H1 and not H2 and H3",
+          "model": "S_4 -> S_4 / V_4 = S_3 (order 6) on P^2 fixes [1:1:1] (orbit size 1 <= 2)",
+          "cost": "Drops faithful S_4 survival on the normalization."
+        }
+      },
+      "all_exact": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

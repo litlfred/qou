@@ -21,6 +21,7 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-kron-reduction",
   "cites": [
+    "references/baez-fong2018",
     "references/lam-pylyavskyy2015"
   ],
   "tags": [

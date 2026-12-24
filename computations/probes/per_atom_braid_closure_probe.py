@@ -56,7 +56,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
 
 import _path_bridge  # noqa: E402, F401
 
-from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
+from canonical_braid_crossings import atom_canonical_crossings, sign_for_ctype  # noqa: E402
 
 ATOMS = [("protium", 1, 0), ("deuterium", 1, 1), ("tritium", 1, 2),
          ("he3", 2, 1), ("he4", 2, 2), ("li6", 3, 3), ("li7", 3, 4),
@@ -67,8 +67,8 @@ def exponent_sum(word) -> int:
     """Writhe-like exponent sum: +1 per sigma, -1 per sigma_inv, 0 otherwise.
     An invariant of the WORD, not of its closure — recorded as a cheap
     discriminator between words, never as a link invariant."""
-    return sum(1 if t == "sigma" else -1 if t == "sigma_inv" else 0
-               for _, t in word)
+    # canonical encoding (bean qou-odkf): raises on an unknown ctype
+    return sum(sign_for_ctype(t) for _, t in word)
 
 
 def main() -> int:

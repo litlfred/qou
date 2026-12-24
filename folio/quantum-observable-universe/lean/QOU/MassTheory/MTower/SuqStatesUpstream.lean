@@ -9,13 +9,13 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 /-!
 # F12m: where the states on the K₀-valued mass come from (upstream, categorical, `0` `Real.log`)
 
-Pure algebraic & ordered-field core (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/SuqStatesUpstream.lean`
+Pure algebraic & ordered-ring core (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/SuqStatesUpstream.lean`
 (`prop:transcription-fibre-rank-two`), with **zero** `Real.log` and **zero** transcendental imports:
 * `n_le_sum_of_prod_one` is proved purely algebraically over **every** strict ordered commutative
   ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` via the replacement identity
   `(1 - x_i)(x_j - 1) > 0 ⟹ x_i + x_j - x_i x_j > 1` (`0` `Real.log`!).
 * `unitary_rank_two`, `even_of_neg_pow_pos`, `q0_qtwo_lt_four`, `classical_dim_of_unitary` hold
-  over any strict ordered field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`.
+  over any strict ordered commutative ring (`q` a unit; inverses as `Ring.inverse`).
 
 No `sorry`, no axiom.
 -/
@@ -239,24 +239,37 @@ theorem even_of_neg_pow_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOr
   · exact he
   · exact absurd h (not_lt.2 (Odd.pow_nonpos ho hc.le))
 
-/-- **Unitarity forces rank 2 whenever `[2]_q < 4` (over any strict ordered field).** -/
-theorem unitary_rank_two {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (n : ℕ) (q : K) (h2 : 2 ≤ n) (he : Even n)
-    (hle : (n : K) ≤ q + q⁻¹) (h4 : q + q⁻¹ < 4) : n = 2 := by
+/-- **Unitarity forces rank 2 whenever `[2]_q < 4` (over any strict ordered commutative ring,
+`q` a unit).** -/
+theorem unitary_rank_two {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (n : ℕ) (q : Kˣ) (h2 : 2 ≤ n) (he : Even n)
+    (hle : (n : K) ≤ (q : K) + ↑q⁻¹) (h4 : (q : K) + ↑q⁻¹ < 4) : n = 2 := by
   have : (n : K) < 4 := lt_of_le_of_lt hle h4
   have hn : n < 4 := by exact_mod_cast this
   obtain ⟨k, rfl⟩ := he
   omega
 
-theorem q0_qtwo_lt_four {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
-    (110998 / 100000 : K) + (110998 / 100000 : K)⁻¹ < 4 := by norm_num
+/-- `q₀ + q₀⁻¹ < 4` at `q₀ = 110998/100000`, over any strict ordered commutative ring in which
+`100000` and `110998` are units (inverses as `Ring.inverse`). -/
+theorem q0_qtwo_lt_four {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (h1 : IsUnit (100000 : K)) (h2 : IsUnit (110998 : K)) :
+    (110998 : K) * Ring.inverse 100000 + 100000 * Ring.inverse 110998 < 4 := by
+  have e1 : (100000 : K) * Ring.inverse 100000 = 1 := Ring.mul_inverse_cancel _ h1
+  have e2 : (110998 : K) * Ring.inverse 110998 = 1 := Ring.mul_inverse_cancel _ h2
+  have p1 : (0 : K) < Ring.inverse 100000 := by
+    by_contra h; push_neg at h; nlinarith
+  have p2 : (0 : K) < Ring.inverse 110998 := by
+    by_contra h; push_neg at h; nlinarith
+  have hx : (110998 : K) * Ring.inverse 100000 < 2 := by nlinarith
+  have hy : (100000 : K) * Ring.inverse 110998 < 1 := by nlinarith
+  linarith
 
 /-- With rank two derived, the ranks of the fibre functor are the classical dimensions. -/
-theorem classical_dim_of_unitary {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (d : ℕ → ℤ) (q : K) (h0 : d 0 = 1)
+theorem classical_dim_of_unitary {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (d : ℕ → ℤ) (q : Kˣ) (h0 : d 0 = 1)
     (hCG : ∀ k, d 1 * d (k + 1) = d (k + 2) + d k)
-    (h2 : 2 ≤ (d 1).toNat) (he : Even (d 1).toNat) (hle : ((d 1).toNat : K) ≤ q + q⁻¹)
-    (h4 : q + q⁻¹ < 4) (hpos : 0 ≤ d 1) : ∀ k, d k = k + 1 := by
+    (h2 : 2 ≤ (d 1).toNat) (he : Even (d 1).toNat) (hle : ((d 1).toNat : K) ≤ (q : K) + ↑q⁻¹)
+    (h4 : (q : K) + ↑q⁻¹ < 4) (hpos : 0 ≤ d 1) : ∀ k, d k = k + 1 := by
   have hn := unitary_rank_two _ q h2 he hle h4
   have h1 : d 1 = 2 := by omega
   exact fibre_state_two d h0 hCG h1
@@ -264,26 +277,30 @@ theorem classical_dim_of_unitary {K : Type*} [Field K] [LinearOrder K] [IsStrict
 theorem rank_two_not_from_states_alone : qi (3 : ℤ) (1 + 1) ≠ 2 := by
   simp [qi]
 
-/-- §4: the pivotal element on the fundamental two-dimensional module. -/
-def pivotalK {K : Type*} [Field K] (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 0, q⁻¹]
+/-- §4: the pivotal element on the fundamental two-dimensional module (`q` a unit). -/
+def pivotalK {K : Type*} [CommRing K] (q : Kˣ) : Matrix (Fin 2) (Fin 2) K :=
+  !![(q : K), 0; 0, ↑q⁻¹]
 
-theorem pivotal_trace_V1 {K : Type*} [Field K] (q : K) : trace (pivotalK q) = q + q⁻¹ := by
+theorem pivotal_trace_V1 {K : Type*} [CommRing K] (q : Kˣ) :
+    trace (pivotalK q) = (q : K) + ↑q⁻¹ := by
   simp [pivotalK, trace, Fin.sum_univ_two]
 
-theorem pivotal_trace_V1_neg {K : Type*} [Field K] (q : K) :
-    trace (-pivotalK q) = -(q + q⁻¹) := by
+theorem pivotal_trace_V1_neg {K : Type*} [CommRing K] (q : Kˣ) :
+    trace (-pivotalK q) = -((q : K) + ↑q⁻¹) := by
   rw [trace_neg, pivotal_trace_V1]
 
-theorem pivotal_trace_V1_at_one {K : Type*} [Field K] : trace (pivotalK (1 : K)) = 2 := by
-  rw [pivotal_trace_V1]; norm_num
+theorem pivotal_trace_V1_at_one {K : Type*} [CommRing K] : trace (pivotalK (1 : Kˣ)) = 2 := by
+  rw [pivotal_trace_V1]; simp; norm_num
 
-def gramDetH2 {K : Type*} [Field K] (q z : K) : K := 1 * ((q - q⁻¹) * z + 1) - z * z
+/-- Gram determinant of the trace form on `H₂` with `t(T) = z` (`q` a unit). -/
+def gramDetH2 {K : Type*} [CommRing K] (q : Kˣ) (z : K) : K :=
+  1 * (((q : K) - ↑q⁻¹) * z + 1) - z * z
 
-theorem frobenius_gram_det_tau0 {K : Type*} [Field K] (q : K) : gramDetH2 q 0 = 1 := by
+theorem frobenius_gram_det_tau0 {K : Type*} [CommRing K] (q : Kˣ) : gramDetH2 q 0 = 1 := by
   simp [gramDetH2]
 
 theorem frobenius_axioms_admit_zD :
-    gramDetH2 (2 : ℚ) ((2 : ℚ) ^ 3 / ((2 : ℚ) ^ 2 + 1)) = 21 / 25 := by
-  norm_num [gramDetH2]
+    gramDetH2 (Units.mk0 (2 : ℚ) two_ne_zero) ((2 : ℚ) ^ 3 / ((2 : ℚ) ^ 2 + 1)) = 21 / 25 := by
+  norm_num [gramDetH2, Units.val_inv_eq_inv_val, Units.val_mk0]
 
 end QOU.MTower.SuqStatesUpstream

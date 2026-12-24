@@ -1,0 +1,12 @@
+progress 0 2542
+progress 400 2542
+progress 800 2542
+progress 1200 2542
+progress 1600 2542
+progress 2000 2542
+progress 2400 2542
+V5_one_density {"mean_abs_pct": "16.1595", "median_abs_pct": "16.5485", "weighted_abs_pct": "16.7009", "signed_mean_pct_by_band": {"A_2_to_16": "-4.3132", "A_17_to_56": "-11.721", "A_57_to_150": "-15.402", "A_151_plus": "-17.542"}}
+V5_plus_octahedra {"mean_abs_pct": "7.90088", "median_abs_pct": "7.72205", "weighted_abs_pct": "7.45758", "signed_mean_pct_by_band": {"A_2_to_16": "3.3805", "A_17_to_56": "-4.8283", "A_57_to_150": "-7.3078", "A_151_plus": "-7.572"}}
+V5_TF_edges_plus_octahedra {"mean_abs_pct": "4.76834", "median_abs_pct": "4.1946", "weighted_abs_pct": "4.07574", "signed_mean_pct_by_band": {"A_2_to_16": "10.277", "A_17_to_56": "0.0052514", "A_57_to_150": "-3.543", "A_151_plus": "-4.1545"}}
+✓ Witness: one-density-octahedral-row.witness.json  (1 assertions, all passed)
+/home/claude/qou/computations/probes/octahedral_cells/one-density-octahedral-row.witness.json

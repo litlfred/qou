@@ -1,0 +1,45 @@
+{
+ "q0": "1.1099785827513808076",
+ "per_state": "2.7104920482074",
+ "eps_flavour": "0.0769805346013642",
+ "base_mev": "0.948344179391404",
+ "F_required": "0.824946909572",
+ "forms": {
+  "order_zero": {
+   "E0_mev": "4.18598136329",
+   "ratio_to_canonical": "0.921001564153",
+   "base_mev": "0.873426472575",
+   "F_required": "0.895706306787",
+   "base_vs_Qcodata_pct": "11.6437"
+  },
+  "tower_summed": {
+   "E0_mev": "4.22748335563",
+   "ratio_to_canonical": "0.930132851786",
+   "base_mev": "0.882086076052",
+   "F_required": "0.886912990965",
+   "base_vs_Qcodata_pct": "12.7506"
+  },
+  "class_unit": {
+   "E0_mev": "4.50041233922",
+   "ratio_to_canonical": "0.990182813546",
+   "base_mev": "0.939034107759",
+   "F_required": "0.833125861495",
+   "base_vs_Qcodata_pct": "20.0299"
+  },
+  "canonical": {
+   "E0_mev": "4.54503176348",
+   "ratio_to_canonical": "1.0",
+   "base_mev": "0.948344179391",
+   "F_required": "0.824946909572",
+   "base_vs_Qcodata_pct": "21.2199"
+  }
+ },
+ "best_E0_form": "order_zero",
+ "residual_factor_after_best_E0": "0.895706306787",
+ "E0_ratio_needed_alone": "0.824946909572",
+ "E0_ratio_min_over_canonical": "0.921001564153",
+ "P1_E0_spread_ok": true,
+ "P2_none_within_1pct": true,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

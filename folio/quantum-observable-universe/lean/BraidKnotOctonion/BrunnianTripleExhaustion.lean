@@ -110,7 +110,7 @@ import Mathlib.Data.Real.Basic
 
 namespace QOU.Mass.BrunnianTripleExhaustion
 
-open QOU.Mass.CarrierCrossingQuantisation
+open CarrierCrossingQuantisation
 
 /-! ## 1. The triple collapses to its sum -/
 

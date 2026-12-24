@@ -12,7 +12,7 @@
   ],
   "label": "ex:descent-involution-su2",
   "kind": "example",
-  "title": "Descent involution for $\\mathrm{SU}(2)$",
+  "title": "Descent projection for $\\mathrm{SU}(2)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-descent-involution",
     "papers/quantum-observable-universe/blocks/ex-jet-prolongation-su2"

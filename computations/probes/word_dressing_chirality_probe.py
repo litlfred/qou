@@ -88,7 +88,7 @@ def main():
         rows.append({"word": name, "A_corpus": str(ac), "A_mirror": str(am),
                      "abs_ratio_sq_corpus_over_mirror": str(ratio),
                      "magnitudes_differ": bool(sp.simplify(ac**2 - am**2) != 0)})
-    res = {"producer": "computations/probes/word_dressing_chirality_probe.py", "bean": "qou-g0jn",
+    res = {"scriptFile": "computations/probes/word_dressing_chirality_probe.py", "bean": "qou-g0jn",
            "arithmetic": "exact (sympy over Q(q)); no floats", "q0_anchor": "none (symbolic in q)",
            "q0Anchor": "independent",
            "q0AnchorReason": "probe never reads q0: every quantity is exact over Q(q) (sympy), with q a free symbol; its import cone (w_braid_reconcile_probe) evaluates nothing at a substrate pin",

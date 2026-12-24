@@ -43,7 +43,7 @@ sides were a count and a formula with no bridge; now they agree, for every `n`.
 
 namespace QOU.SchurWeyl.TraceQuotCatalan
 
-open QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 open QOU.SchurWeyl.TwoRowIdxReindex QOU.SchurWeyl.TwoRowSYTBallot
 open QOU.QBeta.MarkovTraceQuotient
 

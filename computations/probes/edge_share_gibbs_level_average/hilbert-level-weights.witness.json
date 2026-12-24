@@ -1,0 +1,112 @@
+{
+ "tl3_hilbert_by_length": "[(0, 1), (1, 2), (2, 2)]",
+ "bulk_values": {
+  "P": "0.5",
+  "L1": "0.5",
+  "G2_tl3_hilbert": "0.49403733",
+  "V1_molien_fake_degree": "0.41713519",
+  "V2_plancherel_f2": "0.42284691"
+ },
+ "P|all": {
+  "n": 2542,
+  "mean_abs_pct": "6.107",
+  "weighted_abs_pct": "4.554"
+ },
+ "P|light A<=20": {
+  "n": 95,
+  "mean_abs_pct": "15.79",
+  "weighted_abs_pct": "13.72"
+ },
+ "P|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "11.36",
+  "weighted_abs_pct": "11.48"
+ },
+ "P|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "4.869",
+  "weighted_abs_pct": "4.231"
+ },
+ "L1|all": {
+  "n": 2542,
+  "mean_abs_pct": "2.906",
+  "weighted_abs_pct": "2.139"
+ },
+ "L1|light A<=20": {
+  "n": 95,
+  "mean_abs_pct": "13.7",
+  "weighted_abs_pct": "10.5"
+ },
+ "L1|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "6.188",
+  "weighted_abs_pct": "5.915"
+ },
+ "L1|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "1.921",
+  "weighted_abs_pct": "1.953"
+ },
+ "G2_tl3_hilbert|all": {
+  "n": 2542,
+  "mean_abs_pct": "2.875",
+  "weighted_abs_pct": "1.998"
+ },
+ "G2_tl3_hilbert|light A<=20": {
+  "n": 95,
+  "mean_abs_pct": "13.7",
+  "weighted_abs_pct": "10.5"
+ },
+ "G2_tl3_hilbert|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "6.34",
+  "weighted_abs_pct": "6.091"
+ },
+ "G2_tl3_hilbert|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "1.86",
+  "weighted_abs_pct": "1.797"
+ },
+ "V1_molien_fake_degree|all": {
+  "n": 2542,
+  "mean_abs_pct": "6.391",
+  "weighted_abs_pct": "5.542"
+ },
+ "V1_molien_fake_degree|light A<=20": {
+  "n": 95,
+  "mean_abs_pct": "13.66",
+  "weighted_abs_pct": "10.58"
+ },
+ "V1_molien_fake_degree|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "8.527",
+  "weighted_abs_pct": "8.565"
+ },
+ "V1_molien_fake_degree|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "5.738",
+  "weighted_abs_pct": "5.398"
+ },
+ "V2_plancherel_f2|all": {
+  "n": 2542,
+  "mean_abs_pct": "6.03",
+  "weighted_abs_pct": "5.128"
+ },
+ "V2_plancherel_f2|light A<=20": {
+  "n": 95,
+  "mean_abs_pct": "13.65",
+  "weighted_abs_pct": "10.56"
+ },
+ "V2_plancherel_f2|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "8.354",
+  "weighted_abs_pct": "8.372"
+ },
+ "V2_plancherel_f2|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "5.332",
+  "weighted_abs_pct": "4.973"
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

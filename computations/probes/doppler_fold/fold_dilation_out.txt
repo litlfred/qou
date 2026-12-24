@@ -1,0 +1,9 @@
+fold letters (side, orient): [(0, 1), (1, -1), (0, 1), (1, -1), (0, 1), (1, -1), (3, 1), (4, -1), (3, 1), (4, -1), (4, 1), (5, -1)]
+D2 (8, 1) dim 8: L_(s+1)=sigma L_s sigma exact: True; D_s==q^2 on 0.766, ==q^-2 on 0.016, other 0.219 of basis x steps
+D3 (8, 1): word X, det X = 1; exists j with X L_j = t L_j X, t != 1: False; D1 tau^N == 1? False
+D2 (7, 2) dim 27: L_(s+1)=sigma L_s sigma exact: True; D_s==q^2 on 0.588, ==q^-2 on 0.032, other 0.380 of basis x steps
+D3 (7, 2): word X, det X = 1; exists j with X L_j = t L_j X, t != 1: False; D1 tau^N == 1? False
+D2 (3, 3, 3) dim 42: L_(s+1)=sigma L_s sigma exact: True; D_s==q^2 on 0.250, ==q^-2 on 0.250, other 0.500 of basis x steps
+D3 (3, 3, 3): word X, det X = 1; exists j with X L_j = t L_j X, t != 1: False; D1 tau^N == 1? False
+D4 random invertible X: X L = tau L X? False
+D4 finite truncation of the plane Casimir: C T = tau T C fails at boundary sites: [-5, 5]

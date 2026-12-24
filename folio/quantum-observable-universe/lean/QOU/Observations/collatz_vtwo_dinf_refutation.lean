@@ -74,7 +74,7 @@ the Laurent ring.
 
 namespace QOU.AppendixSurreals.CollatzVTwoDinfRefutation
 
-open LaurentPolynomial QOU.MathlibExt.LaurentTwoValuation
+open LaurentPolynomial LaurentTwoValuation
 
 /-! ## Part 1 — the general obstruction
 

@@ -1,0 +1,30 @@
+PASS q=1: A == M_V as matrices 
+PASS q=1 chiral C1 s->s^-1: dA == dV dA=0 (X O X^-1)
+PASS q=1 chiral C2 s->(s+s^-1)/2: dA == dV dA=0 (X O X^-1)
+PASS q=1 chiral C3 s->1: dA == dV dA=0 (X O X^-1)
+PASS q=1 chiral C4 s->s^2: dA == dV dA=0 (X O X^-1)
+PASS q=1 chiral C5 s->q-s: dA == dV dA=6.33333 (X O X)
+PASS q=1 mirror C1 s->s^-1: dA == dV dA=0 (X O X^-1)
+PASS q=1 mirror C2 s->(s+s^-1)/2: dA == dV dA=0 (X O X^-1)
+PASS q=1 mirror C3 s->1: dA == dV dA=0 (X O X^-1)
+PASS q=1 mirror C4 s->s^2: dA == dV dA=0 (X O X^-1)
+PASS q=1 mirror C5 s->q-s: dA == dV dA=6.33333 (X O X)
+PASS q=1: single-factor odd part = (h/2) I 
+PASS q=1: joint odd part = (h/2)(1⊗R + R^-1⊗1) 
+q=1: <p|joint odd|p> = 0, G_A base = 1.6666667
+PASS q^(1/2)=21/20: A == M_V as matrices 
+PASS q^(1/2)=21/20 chiral C1 s->s^-1: dA == dV dA=0.0413855 (X O X^-1)
+PASS q^(1/2)=21/20 chiral C2 s->(s+s^-1)/2: dA == dV dA=0 (X O X^-1)
+PASS q^(1/2)=21/20 chiral C3 s->1: dA == dV dA=0 (X O X^-1)
+PASS q^(1/2)=21/20 chiral C4 s->s^2: dA == dV dA=0.171927 (X O X^-1)
+PASS q^(1/2)=21/20 chiral C5 s->q-s: dA == dV dA=6.62442 (X O X)
+PASS q^(1/2)=21/20 mirror C1 s->s^-1: dA == dV dA=0 (X O X^-1)
+PASS q^(1/2)=21/20 mirror C2 s->(s+s^-1)/2: dA == dV dA=0 (X O X^-1)
+PASS q^(1/2)=21/20 mirror C3 s->1: dA == dV dA=0 (X O X^-1)
+PASS q^(1/2)=21/20 mirror C4 s->s^2: dA == dV dA=0 (X O X^-1)
+PASS q^(1/2)=21/20 mirror C5 s->q-s: dA == dV dA=8.31927 (X O X)
+PASS q^(1/2)=21/20: single-factor odd part = (h/2) I 
+PASS q^(1/2)=21/20: joint odd part = (h/2)(1⊗R + R^-1⊗1) 
+q^(1/2)=21/20: <p|joint odd|p> = 0, G_A base = 1.6834348
+PASS q=1: joint odd part vanishes on p (prediction: mirror-odd is O(h)) 
+27/27

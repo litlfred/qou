@@ -35,7 +35,7 @@ open UGB.GrobnerShirshov AlgElement SU2Gen
 abbrev wK : Monomial SU2Gen := [K]
 
 /-- The relation `2·K + 1`. -/
-noncomputable def rel : AlgElement SU2Gen ℤ := add (single wK 2) (single [] 1)
+def rel : AlgElement SU2Gen ℤ := add (single wK 2) (single [] 1)
 
 theorem rel_coeff (m : Monomial SU2Gen) :
     rel.coeff m = if m = wK then 2 else if m = [] then 1 else 0 := by
@@ -54,7 +54,7 @@ theorem rel_support_nonempty : rel.support.Nonempty := by
   rw [rel_support]; exact ⟨wK, by simp⟩
 
 /-- The rule `2·K + 1`. -/
-noncomputable def rule : ReductionRule SU2Gen ℤ := ⟨rel, rel_support_nonempty⟩
+def rule : ReductionRule SU2Gen ℤ := ⟨rel, rel_support_nonempty⟩
 
 theorem nil_lt_wK : degLexOrder.lt [] wK := by
   rcases degLexOrder.trichotomy [] wK with h | h | h
@@ -78,7 +78,7 @@ theorem rule_lc : rule.lc degLexOrder = 2 := by
   rw [rule_lm, rel_coeff]; simp
 
 /-- The one-rule system. -/
-noncomputable def sys : RewritingSystem SU2Gen ℤ := .ofList [rule] (by simp)
+def sys : RewritingSystem SU2Gen ℤ := .ofList [rule] (by simp)
 
 theorem sys_isGS : IsGrobnerShirshovBasis SU2Gen ℤ degLexOrder sys :=
   isGrobnerShirshovBasis_of_single_letter_rule degLexOrder rule K rule_lm
@@ -87,14 +87,14 @@ theorem sys_noQuasiZeros : NoQuasiZerosFree SU2Gen ℤ :=
   noQuasiZerosFree_of_generator K
 
 /-- The source `f = 2·K E₊ K`. -/
-noncomputable def f : AlgElement SU2Gen ℤ := single [K, E_plus, K] 2
+def f : AlgElement SU2Gen ℤ := single [K, E_plus, K] 2
 
 /-- Left reduct, `f − (2K+1)·E₊K`. -/
-noncomputable def g₁ : AlgElement SU2Gen ℤ :=
+def g₁ : AlgElement SU2Gen ℤ :=
   sub f (smul 1 (contextMul [] rule.relation [E_plus, K]))
 
 /-- Right reduct, `f − K E₊·(2K+1)`. -/
-noncomputable def g₂ : AlgElement SU2Gen ℤ :=
+def g₂ : AlgElement SU2Gen ℤ :=
   sub f (smul 1 (contextMul [K, E_plus] rule.relation []))
 
 theorem step₁ : SingleStepReduction degLexOrder sys f g₁ := by

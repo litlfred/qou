@@ -24,7 +24,7 @@ in the block (`rem:hkr-theorem`), not formalised. Base ring generic (§7c).
 
 namespace QOU.QuantumUniverses
 
-open QOU.Machinery.BilinearTrace (IsCyclic)
+open BilinearTrace (IsCyclic)
 
 variable (R : Type*) [CommRing R] (A : Type*) [Ring A] [Algebra R A]
 

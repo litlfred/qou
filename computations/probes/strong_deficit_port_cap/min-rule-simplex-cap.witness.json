@@ -1,0 +1,96 @@
+{
+  "description": "P = 3 with the MIN of the vertex caps on every simplex (edges, faces, tets, hinges) vs production's\ngeometric mean (diagnostic; thread \"Test the nuclear binding conjectures\", 2026-12-04).",
+  "exploratory": false,
+  "q0Anchor": "proton",
+  "data": {
+    "count": 2548,
+    "mean_abs_pct": "44.183",
+    "median_abs_pct": "44.798",
+    "production_same_coulomb_mean_abs_pct": "30.757",
+    "production_same_coulomb_median_abs_pct": "31.779",
+    "status": "Conditional on QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget (no instance); owner card 2026-12-04 'Add it as a Conditional row'",
+    "coulomb": "corpus coulomb_energy_mev (same for both columns)",
+    "signed_pct_2-16": "-2.8098",
+    "signed_pct_17-56": "-40.177",
+    "signed_pct_57-150": "-43.544",
+    "signed_pct_151-400": "-46.531"
+  },
+  "results": {
+    "geometric_mean_production": {
+      "all": {
+        "n": 2548,
+        "mean_abs": "0.30757",
+        "median_abs": "0.31779",
+        "mean_signed": "-0.29263"
+      },
+      "2-16": {
+        "n": 71,
+        "mean_abs": "0.32147",
+        "median_abs": "0.15742",
+        "mean_signed": "0.17304"
+      },
+      "17-56": {
+        "n": 327,
+        "mean_abs": "0.22399",
+        "median_abs": "0.23229",
+        "mean_signed": "-0.21494"
+      },
+      "57-150": {
+        "n": 1083,
+        "mean_abs": "0.29568",
+        "median_abs": "0.29934",
+        "mean_signed": "-0.29568"
+      },
+      "151-400": {
+        "n": 1067,
+        "mean_abs": "0.34432",
+        "median_abs": "0.3463",
+        "mean_signed": "-0.34432"
+      },
+      "strong_2_4_MeV": "27.218588",
+      "strong_8_16_MeV": "117.60605",
+      "strong_20_40_MeV": "326.67686",
+      "strong_26_56_MeV": "460.89666",
+      "strong_50_120_MeV": "1012.5026",
+      "strong_82_208_MeV": "1790.6961"
+    },
+    "min_rule": {
+      "all": {
+        "n": 2548,
+        "mean_abs": "0.44183",
+        "median_abs": "0.44798",
+        "mean_signed": "-0.43227"
+      },
+      "2-16": {
+        "n": 71,
+        "mean_abs": "0.36791",
+        "median_abs": "0.27377",
+        "mean_signed": "-0.028098"
+      },
+      "17-56": {
+        "n": 327,
+        "mean_abs": "0.40244",
+        "median_abs": "0.40645",
+        "mean_signed": "-0.40177"
+      },
+      "57-150": {
+        "n": 1083,
+        "mean_abs": "0.43544",
+        "median_abs": "0.43628",
+        "mean_signed": "-0.43544"
+      },
+      "151-400": {
+        "n": 1067,
+        "mean_abs": "0.46531",
+        "median_abs": "0.46566",
+        "mean_signed": "-0.46531"
+      },
+      "strong_2_4_MeV": "27.218588",
+      "strong_8_16_MeV": "96.423044",
+      "strong_20_40_MeV": "271.11122",
+      "strong_26_56_MeV": "375.95961",
+      "strong_50_120_MeV": "879.01974",
+      "strong_82_208_MeV": "1608.9137"
+    }
+  }
+}

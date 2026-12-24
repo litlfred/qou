@@ -264,6 +264,7 @@ theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket
     linarith
   have htree_lt : ewDressedTreeComplexity q < 287 := by
     unfold ewDressedTreeComplexity ewBareCrossingComplexity
+    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
     have hm1 : q * qIntBal q 4 < (1111 / 1000) * (42 / 10) :=
       mul_lt_mul'' hq_hi hb4 hq_pos.le hb4_pos.le
     have hm2 : q * qIntBal q 4 * qIntBal q 6 < (1111 / 1000) * (42 / 10) * (66 / 10) :=
@@ -290,17 +291,16 @@ theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket
   exact ⟨htree_lt, h_gt300, by linarith⟩
 
 /-- Exact 1-loop Habiro shift when replacing a symbolic self-consistent root `α_v`
-(`IsElectroweakVevFixedPointP p q α_v`) by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴`
+(`IsElectroweakVevFixedPointP p q α_v`, loop sign `σ = ewLoopSign`) by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴`
 inside the `EwVevGaps` loop assembly (`[Field K] [CharZero K]`). -/
 theorem ewVev_sweedler_loop_shift_eq {K : Type*} [Field K] [CharZero K]
     (p q α_v : K) (hfp : IsElectroweakVevFixedPointP p q α_v) :
-    (ewFixedPointConstP p q - (q ^ 2 - 1) ^ 4 * ewHabiroNormP p q *
-        (1 - (hbarQ q) ^ 2 * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
-      -ewHabiroNormP p q * ((q ^ 2 - 1) ^ 4 - α_v) *
-        (1 - (hbarQ q) ^ 2 * ((q ^ 2 - 1) ^ 4 + α_v)) := by
-  rw [hfp]
-  exact QOU.StandardModel.EwVevGaps.loopShift_identity
-    (ewFixedPointConstP p q) (ewHabiroNormP p q) ((hbarQ q) ^ 2) ((q ^ 2 - 1) ^ 4) α_v
+    (ewFixedPointConstP p q + ewLoopSign * ((q ^ 2 - 1) ^ 4 * ewHabiroNormP p q *
+        (1 - ewLoopContraction q * (q ^ 2 - 1) ^ 4))) - (1 / α_v) =
+      ewLoopSign * ewHabiroNormP p q * ((q ^ 2 - 1) ^ 4 - α_v) *
+        (1 - ewLoopContraction q * ((q ^ 2 - 1) ^ 4 + α_v)) := by
+  rw [one_div, ← Ring.inverse_eq_inv', hfp]
+  ring
 
 end SweedlerBridge
 
@@ -380,12 +380,13 @@ of `phiSq = Φ†Φ`. -/
 def higgsPotential {R : Type*} [CommRing R] (muSq lam phiSq : R) : R :=
   -muSq * phiSq + lam * phiSq ^ 2
 
-/-- **Completing the square on the Higgs potential (`μ² = λ_H v²`):**
-`V(Φ†Φ) = λ_H (Φ†Φ - v² / 2)² - λ_H v⁴ / 4`. -/
-theorem higgsPotential_complete_square {K : Type*} [Field K] [CharZero K]
-    (lam vSq phiSq : K) :
-    higgsPotential (lam * vSq) lam phiSq =
-      lam * (phiSq - vSq / 2) ^ 2 - lam * vSq ^ 2 / 4 := by
+/-- **Completing the square on the Higgs potential (`μ² = λ_H v²`), integer units:**
+`4 · V(Φ†Φ) = λ_H (2 Φ†Φ - v²)² - λ_H v⁴`, that is `V = λ_H (Φ†Φ - v²/2)² - λ_H v⁴/4`, over any
+commutative ring (no fractions, owner ruling 2026-12-07). -/
+theorem higgsPotential_complete_square {R : Type*} [CommRing R]
+    (lam vSq phiSq : R) :
+    4 * higgsPotential (lam * vSq) lam phiSq =
+      lam * (2 * phiSq - vSq) ^ 2 - lam * vSq ^ 2 := by
   unfold higgsPotential
   ring
 
@@ -410,32 +411,36 @@ theorem higgsPotential_unique_global_min_of_pos_quartic
     have hv2 : 0 < vSq ^ 2 := sq_pos_of_pos hv
     nlinarith
   · intro phiSq
-    rw [hv_min, higgsPotential_complete_square]
-    have hsq : 0 ≤ (phiSq - vSq / 2) ^ 2 := sq_nonneg _
-    nlinarith
+    rw [hv_min]
+    have h4 := higgsPotential_complete_square lam vSq phiSq
+    have hsq : 0 ≤ lam * (2 * phiSq - vSq) ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
+    linarith
   · intro phiSq
-    rw [hv_min, higgsPotential_complete_square]
+    rw [hv_min]
+    have h4 := higgsPotential_complete_square lam vSq phiSq
     constructor
     · intro h
-      have hsq0 : lam * (phiSq - vSq / 2) ^ 2 = 0 := by linarith
+      have hsq0 : lam * (2 * phiSq - vSq) ^ 2 = 0 := by linarith
       rcases mul_eq_zero.mp hsq0 with h0 | h0
       · exact absurd h0 hlam.ne'
-      · have hd : phiSq - vSq / 2 = 0 := sq_eq_zero_iff.mp h0
+      · have hd : 2 * phiSq - vSq = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h0
         linarith
     · intro h
-      rw [h]; ring
+      rw [h]; unfold higgsPotential; ring
 
-/-- **Physical radial Higgs mass identity (`m_H² = 2 λ_H v²`):**
-Expanding `Φ†Φ = (v + H)² / 2` around the VEV `v` yields
-`V((v + H)² / 2) - V(v² / 2) = (1 / 2) (2 λ_H v²) H² + λ_H v H³ + (λ_H / 4) H⁴`,
-identifying the physical scalar mass-squared `m_H² = 2 λ_H v²` and proving `λ_H = m_H² / (2 v²)`. -/
-theorem higgs_radial_expansion_mass_sq {K : Type*} [Field K] [CharZero K]
-    (lam v H : K) :
-    higgsPotential (lam * v ^ 2) lam ((v + H) ^ 2 / 2) -
-        higgsPotential (lam * v ^ 2) lam (v ^ 2 / 2) =
-      (1 / 2 : K) * (2 * lam * v ^ 2) * H ^ 2 + lam * v * H ^ 3 + (lam / 4) * H ^ 4 := by
+/-- **Physical radial Higgs mass identity (`m_H² = 2 λ_H v²`), integer units:**
+Expanding `Φ†Φ = (v + H)² / 2` around the VEV `v`: whenever `2 φ₁ = (v + H)²` and `2 φ₀ = v²`,
+`4 · (V(φ₁) - V(φ₀)) = 2 (2 λ_H v²) H² + 4 λ_H v H³ + λ_H H⁴`, that is
+`V(φ₁) - V(φ₀) = (1/2)(2 λ_H v²) H² + λ_H v H³ + (λ_H/4) H⁴`, identifying the physical scalar
+mass-squared `m_H² = 2 λ_H v²`. Over any commutative ring (no fractions, owner ruling
+2026-12-07). -/
+theorem higgs_radial_expansion_mass_sq {R : Type*} [CommRing R]
+    (lam v H φ₁ φ₀ : R) (h₁ : 2 * φ₁ = (v + H) ^ 2) (h₀ : 2 * φ₀ = v ^ 2) :
+    4 * (higgsPotential (lam * v ^ 2) lam φ₁ - higgsPotential (lam * v ^ 2) lam φ₀) =
+      2 * (2 * lam * v ^ 2) * H ^ 2 + 4 * (lam * v * H ^ 3) + lam * H ^ 4 := by
   unfold higgsPotential
-  ring
+  linear_combination (-2 * lam * v ^ 2 + lam * (2 * φ₁ + (v + H) ^ 2)) * h₁
+    - (-2 * lam * v ^ 2 + lam * (2 * φ₀ + v ^ 2)) * h₀
 
 /-- **Converse vacuum instability (`λ_H < 0`):** If `λ_H < 0`, the potential is unbounded below on
 `Φ†Φ ≥ 0`. -/
@@ -800,13 +805,15 @@ section OrderedThresholdBounds
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- **Honest minimal-SM single-step `α_s(M_Z)` bound:**
-Whenever `127 < α_EM⁻¹ < 129`, `(231 / 1000) α_EM⁻¹ < α₂⁻¹ < (232 / 1000) α_EM⁻¹`, and single-step
-1-loop unification holds (`smTriangleInv = 0`), `α₃⁻¹ > 13` (so `α_s = 1 / α₃⁻¹ < 1 / 13`), proving
-algebraically why single-step minimal-SM running without intermediate thresholds undershoots
-`α_s(M_Z) ≈ 3 / 25`. -/
+Whenever `23862 α_EM⁻¹ > 2834000` (that is `α_EM⁻¹ > 2834000 / 23862 ≈ 118.8`, a threshold derived
+from the one-loop coefficients), `(231 / 1000) α_EM⁻¹ < α₂⁻¹`, and single-step 1-loop unification
+holds (`smTriangleInv = 0`), `α₃⁻¹ > 13` (so `α_s = 1 / α₃⁻¹ < 1 / 13`), proving algebraically why
+single-step minimal-SM running without intermediate thresholds undershoots `α_s(M_Z) ≈ 3 / 25`.
+No measured value enters the statement; the measured `α_EM⁻¹(M_Z)` is compared against the
+threshold outside the proof (owner ruling 2026-12-13, bean `qou-r127`). -/
 theorem sm_oneLoop_invAlpha3_gt_thirteen_of_msbar_window
     (invA1 invA2 invA3 : F)
-    (hEM_lo : 127 < invAlphaEMOf invA1 invA2)
+    (hEM_lo : 2834000 < 23862 * invAlphaEMOf invA1 invA2)
     (hW_lo : (231 / 1000 : F) * invAlphaEMOf invA1 invA2 < invA2)
     (htri : smTriangleInv invA1 invA2 invA3 = 0) :
     13 < invA3 := by
@@ -817,21 +824,21 @@ theorem sm_oneLoop_invAlpha3_gt_thirteen_of_msbar_window
 
 /-- **Honest low-threshold Weinberg bound (`t ∈ (0, 1)`, covering `μ_UV / M_Z = (q₀² - 1)⁻⁴`):**
 Since `-4 ln(q₀² - 1) < 2π` corresponds to `0 < t < 1`, starting from `sin²θ_W⁰ = 3 / 8` with
-`α_EM⁻¹(t) > 127` keeps `sin²θ_W(t) > 33 / 100`, proving that a single 4-hop ratio `(q₀² - 1)⁻⁴`
-cannot reach `sin²θ_W ≈ 231 / 1000` without higher-power UV/Bring running (`t > 5`). -/
+`108 α_EM⁻¹(t) ≥ 10900` (that is `α_EM⁻¹(t) ≥ 10900 / 108 ≈ 100.9`, a threshold derived from the
+one-loop coefficients) keeps `sin²θ_W(t) > 33 / 100`, proving that a single 4-hop ratio
+`(q₀² - 1)⁻⁴` cannot reach `sin²θ_W ≈ 231 / 1000` without higher-power UV/Bring running (`t > 5`).
+No measured value enters the statement (owner ruling 2026-12-13, bean `qou-r127`). -/
 theorem sweedler_low_threshold_weinberg_gt_thirtyThree_hundredths_of_unit_log
     (invAUV t : F) (ht_pos : 0 < t) (ht_lt1 : t < 1)
-    (hEM_lo : 127 < invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t)) :
+    (hEM_lo : 10900 ≤ 108 * invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t)) :
     (33 / 100 : F) < sinSqThetaWOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) := by
   set invEM := invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t)
   have hEM_pos : 0 < invEM := by linarith
   have hgqw := (georgi_quinn_weinberg_oneLoop_identity invAUV t hEM_pos.ne').2
   rw [hgqw]
-  have hdiv : (109 / 24 : F) * t / invEM < (109 / 24 : F) / 127 := by
+  -- `(109/24) t / α⁻¹ < 9/200 = 3/8 - 33/100`, since `(9/200) α⁻¹ ≥ (9/200)(10900/108) = 109/24`
+  have hdiv : (109 / 24 : F) * t / invEM < 9 / 200 := by
     rw [div_lt_iff₀ hEM_pos]
-    have h1 : (109 / 24 : F) * t < 109 / 24 := by linarith
-    have h2 : (109 / 24 : F) / 127 * 127 < (109 / 24 : F) / 127 * invEM :=
-      mul_lt_mul_of_pos_left hEM_lo (by norm_num)
     linarith
   linarith
 

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jarlskog1985",
+  "type": "article-journal",
+  "title": "Commutator of the Quark Mass Matrices in the Standard Electroweak Model and a Measure of Maximal CP Nonconservation",
+  "author": [
+    {
+      "family": "Jarlskog",
+      "given": "C."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "55",
+  "issue": "10",
+  "page": "1039-1042",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.55.1039",
+  "URL": "https://doi.org/10.1103/PhysRevLett.55.1039"
+}

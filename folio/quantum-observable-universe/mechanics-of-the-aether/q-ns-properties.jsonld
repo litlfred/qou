@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-ns-properties",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-ns-properties",
+  "kind": "remark",
+  "title": "Properties of the $q$-Navier--Stokes system",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-navier-stokes",
+    "papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-q-navier-stokes",
+  "text": "q-ns-properties.md",
+  "provenance": "authored"
+}

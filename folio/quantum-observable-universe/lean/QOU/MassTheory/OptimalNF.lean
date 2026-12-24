@@ -1,9 +1,14 @@
 /-
   Optimal Normal Form Theorem.
 
-  For any nucleus N(Z, N) with N ≥ Z − 1 (valley of stability),
-  the Gröbner normal form in H_A(q) after quotient ideals I₈+I₉
-  has exactly A = Z + N terms: {𝟏, σ₀, σ₁, …, σ_{A-2}}.
+  For A ≥ 2 and a prefix-closed support S of words in σ₀, …, σ_{A-2}
+  containing 𝟏 and every generator, the words of S surviving the quotient
+  ideals I₈+I₉ are exactly the A words {𝟏, σ₀, σ₁, …, σ_{A-2}}
+  (`optimal_nf_prefix_closed_count`, §9). No valley-of-stability hypothesis
+  is used. That the normal form of a nucleus in the valley has such a
+  support is conj:optimal-normal-form-valley-coefficients and is NOT proved
+  here: `nf_support_prefix_closed` below exhibits the standard basis itself
+  as a witness, it does not compute any nucleus's normal form.
 
   -- Ref: [leitner2026] https://doi.org/10.xxxx/qou
 -/
@@ -269,6 +274,27 @@ theorem optimal_nf_is_standard_basis (Z N : ℕ)
     nf_support_prefix_closed Z N h_stable h_pos
   exact ⟨support, h_len, h_val, h_closed,
     optimal_from_prefix_closed (Z + N - 1) support h_closed h_bounded⟩
+
+/-- **Theorem `thm:optimal-normal-form-valley` (support count).** Let `A ≥ 2`
+    and let `S` be a finite set of words in the generators `σ₀, …, σ_{A−2}`
+    that is prefix-closed and contains the empty word and every generator.
+    Then the words of `S` absorbed by neither `I₈` nor `I₉` relative to `S`
+    are exactly `1, σ₀, …, σ_{A−2}` (`standardBasis (A − 1)`), which are `A`
+    words. No valley-of-stability hypothesis is used; that the nuclear normal
+    form has such a support is `conj:optimal-normal-form-valley-coefficients`. -/
+-- Ref: [leitner2026] quantum-observable-universe/predicted-spectra/optimal-normal-form-valley-proof.md
+theorem optimal_nf_prefix_closed_count (A : ℕ) (hA : 2 ≤ A) (S : List HeckeWord)
+    (h_closed : IsPrefixClosed S) (h_bounded : ∀ w ∈ S, ∀ g ∈ w, g < A - 1)
+    (h_nil : ([] : HeckeWord) ∈ S) (h_gen : ∀ i, i < A - 1 → [i] ∈ S) :
+    (∀ w, (w ∈ S ∧ ¬ IsAbsorbable S w) ↔ w ∈ standardBasis (A - 1)) ∧
+    (standardBasis (A - 1)).length = A := by
+  refine ⟨fun w => ⟨fun ⟨hw, hna⟩ => optimal_from_prefix_closed (A - 1) S h_closed h_bounded w hw
+      (fun h9 => hna (Or.inr h9)), fun hw => ?_⟩, by rw [standardBasis_length]; omega⟩
+  simp only [standardBasis, List.mem_append, List.mem_singleton, List.mem_map,
+    List.mem_range] at hw
+  rcases hw with rfl | ⟨i, hi, rfl⟩
+  · exact ⟨h_nil, by rintro (⟨j, h, -⟩ | ⟨h, -⟩) <;> simp at h⟩
+  · exact ⟨h_gen i hi, by rintro (⟨j, h, -⟩ | ⟨h, -⟩) <;> simp at h⟩
 
 /-- The standard basis has exactly A terms and none are absorbable. -/
 -- Ref: [leitner2026]

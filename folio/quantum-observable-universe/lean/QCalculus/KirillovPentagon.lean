@@ -1,9 +1,8 @@
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
-import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # Kirillov, Theorem I (Faddeev–Kashaev pentagon): `e_q(a) e_q(b) = e_q(b) e_q(-ba) e_q(a)`
@@ -14,7 +13,7 @@ eq. (2.60). Let `a, b` satisfy `ab = q·ba`. Let `e_q(x) = Σ_{n≥0} xⁿ/(q;q)
 
 ## The algebra
 
-The identity lives in the completed quantum plane over a field `K`. Its elements are formal
+The identity lives in the completed quantum plane over a commutative ring `K`. Its elements are formal
 series `Σ c_{k,n} bᵏ aⁿ` in normal order, so an element is its coefficient function
 `ℕ × ℕ → K`. Products are normal-ordered using `aⁿ bᵏ = q^{nk} bᵏ aⁿ`:
 `(f·g)_{k,n} = Σ_{k₁+k₂=k} Σ_{n₁+n₂=n} q^{n₁k₂} f_{k₁,n₁} g_{k₂,n₂}` (`qmul`).
@@ -31,7 +30,8 @@ Comparing coefficients of `bᵏaⁿ` reduces the identity to a `q`-Chu–Vanderm
 `Σ_j (-1)^j q^{C(j,2)} P(k,j) P(n,j)/(q;q)_j = q^{nk}` (`chuVdm`). Here
 `P(m,j) = Π_{i<j}(1-q^{m-i})`. The sum is proved by induction on `n`, using `q`-Pascal for `P`.
 
-**Hypothesis.** `q` is not a root of unity (`∀ i, q^(i+1) ≠ 1`), so every `(q;q)_n ≠ 0`.
+**Hypothesis.** every `1 − q^(i+1)` is a unit, so every `(q;q)_n` is a unit (over a field:
+`q` is not a root of unity).
 No numerical value of `q` enters.
 
 -- Ref: [kirillov1995] §2.5, Theorem I, eq. (2.60)
@@ -41,7 +41,7 @@ namespace QCalculus.KirillovPentagon
 
 open Finset
 
-variable {K : Type*} [Field K] (q : K)
+variable {K : Type*} [CommRing K] (q : K)
 
 /-! ## 1. The `q`-Chu–Vandermonde sum -/
 
@@ -54,9 +54,10 @@ def fall (m j : ℕ) : K := ∏ i ∈ range j, (1 - q ^ (m - i))
 theorem poch_succ (m : ℕ) : poch q (m + 1) = poch q m * (1 - q ^ (m + 1)) := by
   simp [poch, prod_range_succ]
 
-theorem poch_ne_zero (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) (m : ℕ) : poch q m ≠ 0 := by
-  unfold poch
-  exact prod_ne_zero_iff.mpr fun i _ => sub_ne_zero.mpr (hq i).symm
+theorem poch_isUnit (hq : ∀ i : ℕ, IsUnit (1 - q ^ (i + 1))) (m : ℕ) : IsUnit (poch q m) := by
+  induction m with
+  | zero => simp [poch]
+  | succ m ih => rw [poch_succ]; exact ih.mul (hq m)
 
 theorem fall_zero (m : ℕ) : fall q m 0 = 1 := by simp [fall]
 
@@ -104,28 +105,28 @@ theorem fall_mul_aux (k i : ℕ) :
   · rw [fall_eq_zero q h]; ring
 
 /-- The summand weight `(-1)^j q^{C(j,2)} P(k,j)/(q;q)_j`. -/
-def wt (k j : ℕ) : K := (-1) ^ j * q ^ (j.choose 2) * fall q k j * (poch q j)⁻¹
+noncomputable def wt (k j : ℕ) : K := (-1) ^ j * q ^ (j.choose 2) * fall q k j * Ring.inverse (poch q j)
 
 /-- The `q`-Chu–Vandermonde sum `T(k,n) = Σ_{j≤n} wt(k,j) P(n,j)`. -/
-def T (k n : ℕ) : K := ∑ j ∈ range (n + 1), wt q k j * fall q n j
+noncomputable def T (k n : ℕ) : K := ∑ j ∈ range (n + 1), wt q k j * fall q n j
 
 theorem wt_zero (k : ℕ) : wt q k 0 = 1 := by simp [wt, fall_zero, poch]
 
-theorem wt_succ_mul (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) (k i : ℕ) :
+theorem wt_succ_mul (hq : ∀ i : ℕ, IsUnit (1 - q ^ (i + 1))) (k i : ℕ) :
     wt q k (i + 1) * (1 - q ^ (i + 1)) = -(wt q k i) * (q ^ i - q ^ k) := by
-  have hne : (1 - q ^ (i + 1)) ≠ 0 := sub_ne_zero.mpr (hq i).symm
-  have h1 : (poch q (i + 1))⁻¹ * (1 - q ^ (i + 1)) = (poch q i)⁻¹ := by
-    rw [poch_succ, mul_inv, mul_assoc, inv_mul_cancel₀ hne, mul_one]
+  have h1 : Ring.inverse (poch q (i + 1)) * (1 - q ^ (i + 1)) = Ring.inverse (poch q i) := by
+    rw [poch_succ, Ring.mul_inverse_rev, mul_comm, ← mul_assoc,
+      Ring.mul_inverse_cancel _ (hq i), one_mul]
   have hk := fall_mul_aux q k i
   have hc : (i + 1).choose 2 = i.choose 2 + i := by
     rw [Nat.choose_succ_succ', Nat.choose_one_right, add_comm]
   unfold wt
   rw [fall_succ, hc]
   linear_combination ((-1) ^ (i + 1) * q ^ (i.choose 2 + i) * fall q k i * (1 - q ^ (k - i))) * h1
-    - ((-1) ^ i * q ^ (i.choose 2) * (poch q i)⁻¹) * hk
+    - ((-1) ^ i * q ^ (i.choose 2) * Ring.inverse (poch q i)) * hk
 
 /-- **The `q`-Chu–Vandermonde sum.** `Σ_j (-1)^j q^{C(j,2)} P(k,j) P(n,j)/(q;q)_j = q^{nk}`. -/
-theorem chuVdm (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) (k n : ℕ) : T q k n = q ^ (n * k) := by
+theorem chuVdm (hq : ∀ i : ℕ, IsUnit (1 - q ^ (i + 1))) (k n : ℕ) : T q k n = q ^ (n * k) := by
   induction n with
   | zero => simp [T, wt_zero, fall_zero]
   | succ n ih =>
@@ -223,18 +224,18 @@ theorem qpow_mono (p : ℕ × ℕ) (c : K) (j : ℕ) :
 
 /-- `e_q(x) = Σ_j x^j/(q;q)_j` for `x` with no constant term. Each `x^j` then has no terms
 of total degree below `j`, so the `(k,n)` coefficient is a finite sum over `j ≤ k + n`. -/
-def eSeries (x : ℕ × ℕ → K) : ℕ × ℕ → K := fun kn =>
-  ∑ j ∈ range (kn.1 + kn.2 + 1), (poch q j)⁻¹ * qpow q x j kn
+noncomputable def eSeries (x : ℕ × ℕ → K) : ℕ × ℕ → K := fun kn =>
+  ∑ j ∈ range (kn.1 + kn.2 + 1), Ring.inverse (poch q j) * qpow q x j kn
 
 /-- `e_q(a) = Σ aⁿ/(q;q)_n`. -/
-def EA : ℕ × ℕ → K := fun kn => if kn.1 = 0 then (poch q kn.2)⁻¹ else 0
+noncomputable def EA : ℕ × ℕ → K := fun kn => if kn.1 = 0 then Ring.inverse (poch q kn.2) else 0
 
 /-- `e_q(b) = Σ bᵏ/(q;q)_k`. -/
-def EB : ℕ × ℕ → K := fun kn => if kn.2 = 0 then (poch q kn.1)⁻¹ else 0
+noncomputable def EB : ℕ × ℕ → K := fun kn => if kn.2 = 0 then Ring.inverse (poch q kn.1) else 0
 
 /-- `e_q(-ba) = Σ (-1)^j q^{C(j,2)} b^j a^j/(q;q)_j`. -/
-def EBA : ℕ × ℕ → K := fun kn =>
-  if kn.1 = kn.2 then (-1) ^ kn.1 * q ^ (kn.1.choose 2) * (poch q kn.1)⁻¹ else 0
+noncomputable def EBA : ℕ × ℕ → K := fun kn =>
+  if kn.1 = kn.2 then (-1) ^ kn.1 * q ^ (kn.1.choose 2) * Ring.inverse (poch q kn.1) else 0
 
 theorem eSeries_a : eSeries q (gen_a) = EA q := by
   funext kn
@@ -301,23 +302,26 @@ theorem EB_supp (k n : ℕ) (h : n ≠ 0) : EB q (k, n) = 0 := by simp [EB, h]
 
 /-- The summand of the right-hand side, `(-1)^j q^{C(j,2)}/((q;q)_{k-j}(q;q)_j(q;q)_{n-j})`,
 written so that it vanishes for `j > k` or `j > n`. -/
-theorem summand_eq (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) (k n j : ℕ) (hjk : j ≤ k) (hjn : j ≤ n) :
-    (poch q (k - j))⁻¹ * ((-1) ^ j * q ^ (j.choose 2) * (poch q j)⁻¹) * (poch q (n - j))⁻¹ =
-      (poch q n)⁻¹ * (poch q k)⁻¹ * (wt q k j * fall q n j) := by
+theorem summand_eq (hq : ∀ i : ℕ, IsUnit (1 - q ^ (i + 1))) (k n j : ℕ) (hjk : j ≤ k) (hjn : j ≤ n) :
+    Ring.inverse (poch q (k - j)) * ((-1) ^ j * q ^ (j.choose 2) * Ring.inverse (poch q j)) * Ring.inverse (poch q (n - j)) =
+      Ring.inverse (poch q n) * Ring.inverse (poch q k) * (wt q k j * fall q n j) := by
   have hk := poch_eq_fall_mul q k j hjk
   have hn := poch_eq_fall_mul q n j hjn
-  have h1 := poch_ne_zero q hq (k - j)
-  have h2 := poch_ne_zero q hq (n - j)
-  have h3 := poch_ne_zero q hq j
-  have h4 : fall q k j ≠ 0 := left_ne_zero_of_mul (hk ▸ poch_ne_zero q hq k)
-  have h5 : fall q n j ≠ 0 := left_ne_zero_of_mul (hn ▸ poch_ne_zero q hq n)
+  have uk : IsUnit (fall q k j) := isUnit_of_mul_isUnit_left (hk ▸ poch_isUnit q hq k)
+  have un : IsUnit (fall q n j) := isUnit_of_mul_isUnit_left (hn ▸ poch_isUnit q hq n)
+  have ek := Ring.mul_inverse_cancel _ uk
+  have en := Ring.mul_inverse_cancel _ un
   unfold wt
-  rw [hk, hn]
-  field_simp
+  rw [hk, hn, Ring.mul_inverse_rev, Ring.mul_inverse_rev]
+  linear_combination (-(Ring.inverse (poch q (n - j)) * Ring.inverse (poch q (k - j)) *
+      ((-1) ^ j * q ^ (j.choose 2) * Ring.inverse (poch q j))) * fall q k j
+      * Ring.inverse (fall q k j)) * en
+    - (Ring.inverse (poch q (n - j)) * Ring.inverse (poch q (k - j)) *
+      ((-1) ^ j * q ^ (j.choose 2) * Ring.inverse (poch q j))) * ek
 
 /-- The left-hand side `e_q(a) e_q(b)` has coefficient `q^{nk}/((q;q)_n (q;q)_k)`. -/
 theorem lhs_coeff (k n : ℕ) :
-    qmul q (EA q) (EB q) (k, n) = q ^ (n * k) * (poch q n)⁻¹ * (poch q k)⁻¹ := by
+    qmul q (EA q) (EB q) (k, n) = q ^ (n * k) * Ring.inverse (poch q n) * Ring.inverse (poch q k) := by
   unfold qmul
   rw [sum_eq_single (0, k), sum_eq_single (n, 0)]
   · simp [EA, EB]
@@ -333,10 +337,10 @@ theorem lhs_coeff (k n : ℕ) :
   · intro h; simp at h
 
 /-- `T(k,n)` as a sum over `j ≤ k + n` of the right-hand summand. -/
-theorem rhs_sum (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) (k n : ℕ) :
+theorem rhs_sum (hq : ∀ i : ℕ, IsUnit (1 - q ^ (i + 1))) (k n : ℕ) :
     ∑ j ∈ range (k + n + 1), (if j ≤ k ∧ j ≤ n then
-      (poch q (k - j))⁻¹ * ((-1) ^ j * q ^ (j.choose 2) * (poch q j)⁻¹) * (poch q (n - j))⁻¹
-      else 0) = q ^ (n * k) * (poch q n)⁻¹ * (poch q k)⁻¹ := by
+      Ring.inverse (poch q (k - j)) * ((-1) ^ j * q ^ (j.choose 2) * Ring.inverse (poch q j)) * Ring.inverse (poch q (n - j))
+      else 0) = q ^ (n * k) * Ring.inverse (poch q n) * Ring.inverse (poch q k) := by
   have hT := T_range q k n (k + n + 1) (by omega)
   rw [chuVdm q hq] at hT
   rw [← hT, sum_mul, sum_mul]
@@ -348,9 +352,9 @@ theorem rhs_sum (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) (k n : ℕ) :
     · rw [fall_eq_zero q (by omega : n < j)]; ring
 
 /-- Coefficient of `(e_q(b) e_q(-ba)) e_q(a)`. -/
-theorem rhs1_coeff (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) (k n : ℕ) :
+theorem rhs1_coeff (hq : ∀ i : ℕ, IsUnit (1 - q ^ (i + 1))) (k n : ℕ) :
     qmul q (qmul q (EB q) (EBA q)) (EA q) (k, n) =
-      q ^ (n * k) * (poch q n)⁻¹ * (poch q k)⁻¹ := by
+      q ^ (n * k) * Ring.inverse (poch q n) * Ring.inverse (poch q k) := by
   rw [qmul_right_a q _ _ (EA_supp q), ← rhs_sum q hq k n,
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
   rw [← sum_subset (range_mono (by omega : n + 1 ≤ k + n + 1))]
@@ -370,9 +374,9 @@ theorem rhs1_coeff (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) (k n : ℕ) :
     rw [if_neg (by simp at hj; omega)]
 
 /-- Coefficient of `e_q(b) (e_q(-ba) e_q(a))`. -/
-theorem rhs2_coeff (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) (k n : ℕ) :
+theorem rhs2_coeff (hq : ∀ i : ℕ, IsUnit (1 - q ^ (i + 1))) (k n : ℕ) :
     qmul q (EB q) (qmul q (EBA q) (EA q)) (k, n) =
-      q ^ (n * k) * (poch q n)⁻¹ * (poch q k)⁻¹ := by
+      q ^ (n * k) * Ring.inverse (poch q n) * Ring.inverse (poch q k) := by
   rw [qmul_left_b q _ _ (EB_supp q), ← rhs_sum q hq k n,
     ← Finset.Nat.sum_antidiagonal_swap, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
   rw [← sum_subset (range_mono (by omega : k + 1 ≤ k + n + 1))]
@@ -395,10 +399,11 @@ theorem rhs2_coeff (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) (k n : ℕ) :
 /-! ## 4. Theorem I -/
 
 /-- **Kirillov (1995), Theorem I (eq. (2.60)), the Faddeev–Kashaev pentagon.** In the completed
-quantum plane over a field, with `ab = q·ba` (`gen_a_mul_gen_b`) and `q` not a root of unity,
+quantum plane over a commutative ring, with `ab = q·ba` (`gen_a_mul_gen_b`) and every
+`1 − q^(i+1)` a unit (over a field: `q` not a root of unity),
 `e_q(a) e_q(b) = e_q(b) e_q(-ba) e_q(a)`. Both bracketings of the right-hand side are proved.
 Cited result: arxiv-hep-th-9408113v2#theorem:I -/
-theorem kirillov_theorem_I (hq : ∀ i : ℕ, q ^ (i + 1) ≠ 1) :
+theorem kirillov_theorem_I (hq : ∀ i : ℕ, IsUnit (1 - q ^ (i + 1))) :
     qmul q (eSeries q gen_a) (eSeries q gen_b) =
         qmul q (qmul q (eSeries q gen_b) (eSeries q fun kn => -(qmul q gen_b gen_a kn)))
           (eSeries q gen_a) ∧

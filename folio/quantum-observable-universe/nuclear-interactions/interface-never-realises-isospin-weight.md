@@ -1,18 +1,21 @@
-*Under the hypotheses of the band separation, every admissible interface scalar
-$\mu = z + d$ with $d \in [-h,\,0]$ satisfies*
+*Under the hypotheses of [the band separation](#prop:interface-band-between-isospin-weights)
+(over a strictly linearly ordered field $R$, with $q + q^{-1} > 0$,
+$q - z < (z - h)(q + q^{-1})$, and $z(q + q^{-1}) < z + q^{-1}$), every admissible
+interface scalar $\mu = z + d$ with $-h \le d \le 0$ satisfies*
 
 $$
   \mu \;\ne\; \mu_-
   \qquad\text{and}\qquad
-  \mu \;\ne\; \mu_+ .
+  \mu \;\ne\; \mu_+ ,
 $$
 
-Strict inequalities on both sides give the two non-equalities directly. Stated this
-way the result is the sharpest form of the obstruction: it is not that the interface
-reproduces an isospin weight badly, it is that the interface never reproduces one at
-all.
+*where $\mu_- = (q - z)/(q + q^{-1})$ and $\mu_+ = (z + q^{-1})/(q + q^{-1})$.*
 
-## Two mechanisms, disjoint ranges
+Stated this way the result is the sharpest form of the obstruction: it is not that the
+interface reproduces an isospin weight badly, it is that the interface never reproduces
+one at all.
+
+**Two mechanisms, disjoint ranges**
 
 The isospin mechanism selects the bound channel and the interface mechanism produces
 the binding number, and it has never been shown that they are the same object. The
@@ -22,7 +25,7 @@ $\mu_+$; and the interval separates the points without containing either. Using 
 $T = 0$ projector *as* the interface element is therefore not an unmotivated choice; it
 is an unavailable one.
 
-## What a repair would have to change
+**What a repair would have to change**
 
 The obstruction was first posed as a dimension count: the bond family
 $\mathrm{span}\{1, \sigma_2\}$ reaches only a $2$-plane of the four-dimensional

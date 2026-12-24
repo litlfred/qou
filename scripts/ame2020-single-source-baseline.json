@@ -1,0 +1,4 @@
+{
+ "$comment": "Typed values matching an AME2020 quantity, per file (scripts/ame2020-single-source.py). Drains, never grows.",
+ "files": {}
+}

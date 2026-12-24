@@ -1,14 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.Algebra.Polynomial.Splits
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # A Hecke generator's determinant and trace from its two eigenvalues
 
 A matrix `A` with `A² = h·A + 1`, `h = q − q⁻¹`, has spectrum in `{q, −q⁻¹}`.
-When its characteristic polynomial splits there are `d₊, d₋` with
+Over an integral domain, when its characteristic polynomial has all its roots there are `d₊, d₋` with
 `d₊ + d₋ = dim`, `det A = q^{d₊}(−q⁻¹)^{d₋}` and `tr A = d₊q − d₋q⁻¹`.
 So the determinant exponent `c₁ = d₊ − d₋` is fixed by the trace:
 `c₁·(q + q⁻¹) = 2·tr A − dim·(q − q⁻¹)`.
@@ -22,12 +20,12 @@ namespace QOU.Braiding.HeckeEigenSplit
 
 open Matrix Polynomial
 
-variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K]
+variable {n K : Type*} [Fintype n] [DecidableEq n] [CommRing K] [IsDomain K]
 
-/-- Every eigenvalue `r` of a Hecke generator satisfies `r² = h·r + 1`. -/
+/-- Every root `r` of the characteristic polynomial of a Hecke generator satisfies `r² = h·r + 1`. -/
 theorem eigen_quadratic (A : Matrix n n K) (h : K) (hA : A * A = h • A + 1)
-    {r : K} (hr : r ∈ spectrum K A) : r * r = h * r + 1 := by
-  rw [Matrix.mem_spectrum_iff_isRoot_charpoly, IsRoot, Matrix.eval_charpoly] at hr
+    {r : K} (hr : A.charpoly.IsRoot r) : r * r = h * r + 1 := by
+  rw [IsRoot, Matrix.eval_charpoly] at hr
   obtain ⟨v, hv0, hv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hr
   have hAv : A *ᵥ v = r • v := by
     have e : (scalar n r - A) *ᵥ v = r • v - A *ᵥ v := by
@@ -44,44 +42,50 @@ theorem eigen_quadratic (A : Matrix n n K) (h : K) (hA : A * A = h • A + 1)
   · exact absurd h4 hv0
 
 /-- **Determinant and trace from the two eigenvalues.** -/
-theorem det_trace_split (A : Matrix n n K) (q : K) (hq : q ≠ 0) (hsep : q ≠ -q⁻¹)
-    (hA : A * A = (q - q⁻¹) • A + 1) (hs : A.charpoly.Splits (RingHom.id K)) :
-    ∃ dp dm : ℕ, dp + dm = Fintype.card n ∧ A.det = q ^ dp * (-q⁻¹) ^ dm ∧
-      A.trace = dp * q - dm * q⁻¹ := by
-  classical
+theorem det_trace_split [DecidableEq K] (A : Matrix n n K) (q : Kˣ)
+    (hsep : (q : K) ≠ -(↑q⁻¹ : K))
+    (hA : A * A = (q - (↑q⁻¹ : K)) • A + 1) 
+    (hs : A.charpoly.roots.card = Fintype.card n) :
+    ∃ dp dm : ℕ, dp + dm = Fintype.card n ∧ A.det = q ^ dp * (-(↑q⁻¹ : K)) ^ dm ∧
+      A.trace = dp * q - dm * (↑q⁻¹ : K) := by
   set R := A.charpoly.roots with hR
-  have hmem : ∀ r ∈ R, r = q ∨ r = -q⁻¹ := by
+  have hmem : ∀ r ∈ R, r = (q : K) ∨ r = -(↑q⁻¹ : K) := by
     intro r hr
     have hroot : IsRoot A.charpoly r := (mem_roots (A.charpoly_monic.ne_zero)).mp hr
-    have := eigen_quadratic A _ hA ((Matrix.mem_spectrum_iff_isRoot_charpoly).mpr hroot)
-    have hfac : (r - q) * (r + q⁻¹) = 0 := by
-      field_simp at this ⊢; linear_combination this
+    have hfac : (r - q) * (r + (↑q⁻¹ : K)) = 0 := by
+      linear_combination eigen_quadratic A _ hA hroot - q.mul_inv
     rcases mul_eq_zero.mp hfac with h | h
     · exact Or.inl (sub_eq_zero.mp h)
     · exact Or.inr (eq_neg_of_add_eq_zero_left h)
-  have hsplitR : R = Multiset.replicate (R.count q) q
-      + Multiset.replicate (R.count (-q⁻¹)) (-q⁻¹) := by
+  have hsplitR : R = Multiset.replicate (R.count (q : K)) (q : K)
+      + Multiset.replicate (R.count (-(↑q⁻¹ : K))) (-(↑q⁻¹ : K)) := by
     rw [← Multiset.filter_eq', ← Multiset.filter_eq']
-    conv_lhs => rw [← Multiset.filter_add_not (· = q) R]
+    conv_lhs => rw [← Multiset.filter_add_not (· = (q : K)) R]
     congr 1
     refine Multiset.filter_congr fun r hr => ?_
     rcases hmem r hr with h | h
     · subst h; simp [hsep]
     · subst h; simp [Ne.symm hsep]
-  have hcard : R.card = Fintype.card n := by
-    rw [hR, splits_iff_card_roots.mp hs, Matrix.charpoly_natDegree_eq_dim]
+  have hprod : (R.map fun r => X - C r).prod = A.charpoly :=
+    prod_multiset_X_sub_C_of_monic_of_roots_card_eq A.charpoly_monic
+      (by rw [hs, Matrix.charpoly_natDegree_eq_dim])
   obtain ⟨a, b, hab⟩ : ∃ a b : ℕ,
-      R = Multiset.replicate a q + Multiset.replicate b (-q⁻¹) := ⟨_, _, hsplitR⟩
+      R = Multiset.replicate a (q : K) + Multiset.replicate b (-(↑q⁻¹ : K)) := ⟨_, _, hsplitR⟩
   refine ⟨a, b, ?_, ?_, ?_⟩
-  · rw [← hcard, hab]; simp
-  · rw [det_eq_prod_roots_charpoly_of_splits hs, ← hR, hab]; simp
-  · rw [trace_eq_sum_roots_charpoly_of_splits hs, ← hR, hab]
+  · rw [← hs, hab]; simp
+  · have hn : a + b = Fintype.card n := by rw [← hs, hab]; simp
+    rw [det_eq_sign_charpoly_coeff, ← hprod, coeff_zero_eq_eval_zero, hab, ← hn]
+    simp only [Multiset.map_add, Multiset.map_replicate, Multiset.prod_add,
+      Multiset.prod_replicate, eval_mul, eval_pow, eval_sub, eval_X, eval_C, zero_sub, pow_add]
+    rw [mul_mul_mul_comm, ← mul_pow, ← mul_pow]
+    simp
+  · rw [trace_eq_neg_charpoly_nextCoeff, ← hprod, multiset_prod_X_sub_C_nextCoeff, hab]
     simp [sub_eq_add_neg, nsmul_eq_mul]
 
-/-- **`c₁` is fixed by the character:** `(d₊ − d₋)(q + q⁻¹) = 2·tr A − dim·(q − q⁻¹)`. -/
-theorem c1_from_trace (q t : K) (dp dm N : ℕ) (hN : dp + dm = N)
-    (ht : t = dp * q - dm * q⁻¹) :
-    ((dp : K) - dm) * (q + q⁻¹) = 2 * t - N * (q - q⁻¹) := by
+/-- **`c₁` is fixed by the character:** `(d₊ − d₋)(q + (↑q⁻¹ : K)) = 2·tr A − dim·(q − (↑q⁻¹ : K))`. -/
+theorem c1_from_trace (q : Kˣ) (t : K) (dp dm N : ℕ) (hN : dp + dm = N)
+    (ht : t = dp * q - dm * (↑q⁻¹ : K)) :
+    ((dp : K) - dm) * (q + (↑q⁻¹ : K)) = 2 * t - N * (q - (↑q⁻¹ : K)) := by
   subst ht hN; push_cast; ring
 
 end QOU.Braiding.HeckeEigenSplit

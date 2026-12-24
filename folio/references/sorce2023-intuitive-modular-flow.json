@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sorce2023-intuitive-modular-flow",
+  "type": "article-journal",
+  "title": "An intuitive construction of modular flow",
+  "author": [
+    {
+      "family": "Sorce",
+      "given": "Jonathan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "number": "arXiv:2309.16766",
+  "note": "ACCESS: arXiv open page (v2, 7 Dec 2023); owner-supplied copy 2026-12-06, not placed in library/. UNVERIFIED: journal venue. Appendix A (p. 38) explains Carlson's theorem and applies it to prove Tomita's theorem; Section on KMS gives modular flow from the thermal-time condition. Relevance: an open, physics-readable treatment of Carlson's theorem, and KMS/modular background for the Reeb thermal-circle work."
+}

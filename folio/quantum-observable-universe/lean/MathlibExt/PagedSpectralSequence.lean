@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Tactic
 
 /-!
-# QOU.Mathlib.PagedSpectralSequence — collapse that actually says something
+# PagedSpectralSequence — collapse that actually says something
 
 Bean `qou-fngs`. `QOU/Mathlib/SpectralSequence.lean` has an `E_r`-page API whose
 `CollapsesAt` predicate is weaker than its name, in two ways that file now
@@ -50,9 +50,9 @@ model can fake.
 -- Ref: [leitner2026] quantum-observable-universe/eightfold-way
 -/
 
-namespace QOU.Mathlib.PagedSpectralSequence
+namespace PagedSpectralSequence
 
-open QOU.Mathlib.SpectralSequence
+open SpectralSequence
 
 universe u v
 
@@ -164,4 +164,4 @@ theorem page_stabilises_of_collapse (S : PagedSS R page) (r₀ : ℕ)
     module structure on every page, an `R`-**linear** differential squaring to
     zero, and an isomorphism onto the actual subquotient. -/
 
-end QOU.Mathlib.PagedSpectralSequence
+end PagedSpectralSequence

@@ -117,13 +117,14 @@ end Ring
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- For `0 < q` the ladder coefficient `q⁻¹[k+1]_{q⁻²}` is positive. -/
 theorem ladder_coeff_pos (q : Kˣ) (hq : 0 < (q : K)) (k : ℕ) :
     0 < (((q⁻¹ : Kˣ) : K)) * jk ((((q⁻¹ : Kˣ) : K)) * (((q⁻¹ : Kˣ) : K))) (k + 1) := by
   have hi : 0 < (((q⁻¹ : Kˣ) : K)) := by
-    rw [Units.val_inv_eq_inv_val]; exact inv_pos.2 hq
+    have h1 : (q : K) * (((q⁻¹ : Kˣ) : K)) = 1 := q.mul_inv
+    exact pos_of_mul_pos_right (h1 ▸ one_pos) hq.le
   have hj : 0 < jk ((((q⁻¹ : Kˣ) : K)) * (((q⁻¹ : Kˣ) : K))) (k + 1) := by
     induction k with
     | zero => simp

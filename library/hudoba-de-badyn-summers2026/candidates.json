@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "hudoba-de-badyn-summers2026",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2602.03763v1.pdf",
+  "sha256": "bb0b5870775c4eb3ff8e149a5370014d602230f8bf00f658103e4808201d4a37"
+ },
+ "provenance": {
+  "title": "Optimizing weighted Hodge Laplacian flows on simplicial complexes",
+  "year": 2026
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

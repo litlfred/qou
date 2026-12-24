@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-gram-weighted-qvalue",
+  "@id": "papers/quantum-observable-universe/blocks/rem-gram-weighted-qvalue",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:gram-weighted-qvalue",
-  "kind": "proposition",
+  "label": "rem:gram-weighted-qvalue",
+  "kind": "remark",
   "title": "Gram-weighted $\\mathcal{Q}_q$-value from Frobenius norm of conversion channels",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-typed-garside-element",

@@ -44,6 +44,13 @@ Usage:  python3 chi_via_rust_lossless.py 5Li 6Li [7Li 8Be ...] [--fresh] [--back
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import WitnessBuilder, _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -71,7 +78,7 @@ from derived_chi_catalogue_matrix_m import (  # noqa: E402
     ISOSPIN_DEGENERACY_NOTE,
     _word_for_braid_word_3a,
 )
-from derived_chi_catalogue_matrix_m_mpfr import chi_rust_at_q_mpf  # noqa: E402
+from derived_chi_catalogue_matrix_m_mpfr import chi_rust_at_q_mpf_batch  # noqa: E402
 from chi_path_sum_seminormal import (  # noqa: E402
     NotLevelLocal, build_segments, chi_lambda_path_sum, segments_of,
 )
@@ -136,6 +143,10 @@ def _stamp_anchor(out: Path, cached: dict) -> None:
         cached["isospinDegeneracyNote"] = ISOSPIN_DEGENERACY_NOTE
         dirty = True
 
+    if "weight_family" not in cached:
+        cached["weight_family"] = "markov_y_lambda_convention_D"
+        dirty = True
+
     recorded = str(cached.get("q_0_50dps", ""))
     if not cached.get("q0Anchor") and recorded:
         import qou_substrate.witness as _qw
@@ -150,16 +161,13 @@ def _stamp_anchor(out: Path, cached: dict) -> None:
                 break
 
     if dirty:
-        out.write_text(json.dumps(cached, indent=2, ensure_ascii=False),
-                       encoding="utf-8")
+        WitnessBuilder.stamp_staleness_metadata(cached, script_path=__file__, engine=None)
+        atomic_write_json(out, cached, indent=2, ensure_ascii=False)
 
 
 def _atomic_write(out: Path, payload: dict) -> None:
-    """tmp + os.replace: a kill inside the write leaves the old cache intact
-    (bean qou-d9wf named this gap; the old bare write_text could truncate)."""
-    tmp = out.with_suffix(out.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, out)
+    """Crash-safe atomic JSON write via qou_substrate.witness.atomic_write_json."""
+    atomic_write_json(out, payload, indent=2, ensure_ascii=False, default=_mpf_strict_json_default)
 
 
 def compute_atom(atom: str, q: mp.mpf, fresh: bool = False,
@@ -177,6 +185,8 @@ def compute_atom(atom: str, q: mp.mpf, fresh: bool = False,
     n_strands, word = _word_for_braid_word_3a(Z, N)
     n = n_strands
     out = HERE / f"chi-{atom}-h{n}-at-q0-50dps-matrix-m.witness.json"
+    from _witness_owner import check_witness_owner  # noqa: E402
+    check_witness_owner(out, __file__)  # bean qou-s5ik
 
     # Idempotent / resumable: a COMPLETE cache (lossless, all λ) is reused as-is
     # so a batch re-run (e.g. to refresh the summary witness) never recomputes a
@@ -239,6 +249,13 @@ def compute_atom(atom: str, q: mp.mpf, fresh: bool = False,
                  if len(tuple(s)) <= 2 and y_table.get(tuple(s)) is not None)
     step = max(1, n_todo // 20)
     last_log = t0
+    gp_chi = {}
+    if backend != "path-sum":
+        # One Geck–Pfeiffer reduction for every computed λ (bean qou-mtx9);
+        # values identical to the per-shape call.
+        todo = [tuple(s) for s in shapes
+                if len(tuple(s)) <= 2 and y_table.get(tuple(s)) is not None]
+        gp_chi = dict(zip(todo, chi_rust_at_q_mpf_batch(todo, n_strands, word, q)))
     for shape in shapes:
         shape_t = tuple(shape)
         # Convention D (Wenzl level r = 2) vanishes identically on >2-row
@@ -252,7 +269,7 @@ def compute_atom(atom: str, q: mp.mpf, fresh: bool = False,
         if backend == "path-sum":
             chi = chi_lambda_path_sum(shape_t, n, word, q, _segs=segs)
         else:
-            chi = chi_rust_at_q_mpf(shape_t, n_strands, word, q)
+            chi = gp_chi[shape_t]
         contrib = mp.mpf(str(y_lam)) * chi
         running += contrib
         per_partition.append({
@@ -332,8 +349,10 @@ def compute_atom(atom: str, q: mp.mpf, fresh: bool = False,
         "partial": False,
         "compute_time_sec": int(elapsed),
         "tr_M_at_q0": str(running),
+        "weight_family": "markov_y_lambda_convention_D",
         "by_partition": per_partition,
     }
+    WitnessBuilder.stamp_staleness_metadata(payload, script_path=__file__, engine=None)
     _atomic_write(out, payload)
     print(f"  {atom:>10} LOSSLESS: {len(per_partition)} λ, "
           f"tr_M(q0)={mp.nstr(running,16)}, {elapsed:.1f}s  →  {out.name}",

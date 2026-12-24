@@ -2,7 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:nucleon-hecke-element",
-  defines: ["nucleon-hecke-element"],
+  defines: ["nucleon-hecke-element", "nucleon"],
   title: "Nucleon Hecke element",
   tags: [
     "nucleon",

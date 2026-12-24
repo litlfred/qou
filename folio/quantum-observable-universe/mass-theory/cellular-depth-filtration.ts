@@ -3,26 +3,20 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:cellular-depth-filtration",
   title:
-    "Cell-depth filtration of $Z(H_n(q))$: GB-depth as Lusztig's $a$-function, a filtration by ideals that the Goldman involution carries to the $n(\\lambda)$-filtration; conditional parity transfer",
+    "Cell-depth filtration of $Z(H_n(q))$: GB-depth $a(\\lambda)=\\sum_i\\binom{\\lambda_i}{2}$, a filtration by ideals that the Goldman involution carries to the $n(\\lambda)$-filtration; conditional parity transfer",
   lean: {
-    ref: "qou:QOU.MassCore.CellularDepth.map_mem_F_comp",
+    ref: "qou:QOU.MassCore.CellularDepth.cellular_depth_filtration",
   },
-  uses: ["prop:shell-schur-weyl-self-duality"],
+  uses: ["prop:hecke-semisimple-criterion"],
   cites: ["kazhdan-lusztig1979", "mathas1999", "dipper-james1986", "macdonald1995"],
   tags: ["two-filtration", "gb-depth", "a-function", "kazhdan-lusztig", "centre", "goldman-involution"],
   authorNotes: [
     {
-      kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration map_mem_F_comp proves that an algebra map permuting the central idempotents by an involution $t$ sends $F^\\delta_k$ into $F^{\\delta \\circ t}_k$, and companion results in the same file prove the ideal properties of item 1 and $a(\\lambda') = n(\\lambda)$; the identification of the GB-depth with Lusztig's $a$-function and the action of the Goldman involution on $e_\\lambda$ are not formalised.",
+      kind: "status",
+      date: "2026-12-23",
+      body: "Proved in Lean as one theorem, `cellular_depth_filtration`, over any nonzero commutative ring in which q and 1 + q^2 + ... + q^(2(k-1)), 1 <= k <= n, are units (n = m + 1). It contains the basis of the centre, #(e_lambda) = e_(lambda'), the two statistics, and items 1 to 4 with the ranks of the eigenspaces. #(e_lambda) = e_(lambda') is `HashBlock.hash_blockIdem` in `BraidKnotOctonion/HashBlockIdempotent.lean`. The hypotheses of item 4 are part of the statement. GB-depth is the a-function by owner ruling of 2026-11-16 (issue #8094); the identification of a(lambda) with Lusztig's a-function is background and is not used. Axioms propext, Classical.choice, Quot.sound only.",
     },
-    { kind: "note", date: "2026-11-24", body: "Relocated from block prose (paper-commentary-audit drain): the item 3 dimension count dim Z^± = (p(n) ± sc(n))/2 is cited in prose rather than formalised in the Lean sibling." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): , and the values $2$ and $3$ of that conjecture need an additional non-vanishing that item 4 does not give" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): is the provable part of [Two-filtration bridge map in full generality](#conj:two-filtration-bridge-general). It" },
-    {
-      kind: "status",
-      date: "2026-11-16",
-      body: "Proved algebraic core of conj:two-filtration-bridge-general (issue #8094). GB-depth is fixed as Lusztig's a-function (owner ruling 2026-11-16, card 'Fix GB-depth as which definition?'). The former max-hook statistic is kept under the name max-hook depth. Inputs cited, not formalised: #(e_lambda) = e_lambda' and the identification of the cell a-value with sum_i C(lambda_i, 2). Sibling .lean sorry-free, lean-direct exit 0.",
-    },
   ],
 });

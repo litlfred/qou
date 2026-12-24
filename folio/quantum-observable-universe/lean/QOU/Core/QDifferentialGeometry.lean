@@ -62,6 +62,21 @@ structure CategoricalDiracOperator (R : Type*) [CommRing R]
   /-- **Defining formula**: `𝒟_∇ = q⁻¹ ∇ + (1 − q⁻¹) ι_ξ∇`. -/
   dirac_formula : dirac = qinv • nablaEndo + (1 - qinv) • reeb
 
+/-- **Categorical Dirac operator with its interior product** (`def:categorical-dirac-operator`):
+    a categorical Dirac operator together with the interior product `ι : Ω¹ ⟶ A` from which its
+    Reeb term is built, `reeb = ∇ ≫ (A ◁ ι) ≫ μ` (the paper's `P = μ ∘ (1_A ⊗ ι) ∘ ∇`). An
+    extension rather than new fields of `CategoricalDiracOperator`, so existing instances whose
+    Reeb term is given directly keep compiling. -/
+structure CategoricalDiracOperatorWithContraction (R : Type*) [CommRing R]
+    (C : Type u) [CategoryTheory.Category.{v} C]
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear R C]
+    (fh : FrobeniusHopfData C) extends CategoricalDiracOperator R C fh where
+  /-- The interior product `ι : Ω¹ ⟶ A`. -/
+  iota : connection.Omega1 ⟶ fh.obj
+  /-- **Constraint**: the Reeb term is `P = μ ∘ (1_A ⊗ ι) ∘ ∇`. -/
+  reeb_formula : reeb = connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul
+
 /-- **Adjoint section** of a state `ψ : 𝟙 → A`:
     `ψ* = ∫_A ∘ μ ∘ ((S ∘ ψ) ⊗ id_A) ∘ ℓ_A⁻¹ : A → 𝟙`, i.e. `ψ*(a) = ∫_A S(ψ) a`,
     where `∫_A = λ` is the Frobenius form, `S` the antipode and `ℓ_A` the left

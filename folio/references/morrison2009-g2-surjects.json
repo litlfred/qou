@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morrison2009-g2-surjects",
+  "type": "article-journal",
+  "title": "The braid group surjects onto G2 tensor space",
+  "author": [
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "number": "arXiv:0907.0256",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED). Verdict at full-read depth for 0907.0256 and 0704.1503 (key theorems, relations and proofs read); abstract, introduction and main theorems only for 1004.0665 and 1710.07362: Diagrammatic proof, via Kuperberg's G2 spider (web basis: loop-free diagrams with every internal face of at least 6 edges), that the braid group algebra surjects onto End of V^{tensor n}, V the 7-dim U_q(g2) module: Euler-measure induction on vertices plus a computer-found basis of 35 braids for End(V^{tensor 3}). A normal-form (reduction) argument, 7 pages. Relevant only if a QOU strand carried the G2 7-dim module; none is claimed. Scope (a)."
+}

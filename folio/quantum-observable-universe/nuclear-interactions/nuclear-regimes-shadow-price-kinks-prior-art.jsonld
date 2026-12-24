@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Prior art for toric chamber flips, magic-shell shadow-price kinks, and finite-nucleon phase walls",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-nuclear-operator-regimes",
+    "papers/quantum-observable-universe/blocks/rem-nuclear-operator-regimes",
     "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-nuclear-operator-regimes",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-nuclear-operator-regimes",
   "cites": [
     "references/bokut2001",
     "references/kangleeleeoh2002",

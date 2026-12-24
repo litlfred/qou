@@ -87,7 +87,7 @@ never solved from `r*`/`μ₃`/`c₃`; *deriving* `χ(P)` is the goal, *choosing
 is the forbidden fit and is not done.  The carrier has **no instance**; `q₀`-derivation is
 not routed through.
 
-**Base ring (§7c).**  Parts 1–3 and the cross-ratio: generic `{K : Type*} [Field K]` (scalar
+**Base ring (§7c).**  Part 1: any commutative ring.  Parts 2–3: generic `{K : Type*} [Field K]` (scalar
 inverses genuinely required — the §7c `[Field K]` carve-out).  The lift/carrier reuse A3's
 `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` (the `> 1` ordering is genuinely
 archimedean).  No `ℝ`, no `Real.*`; the numerics live only in the Python witness / audit.
@@ -96,7 +96,7 @@ archimedean).  No `ℝ`, no `Real.*`; the numerics live only in the Python witne
 
 - [ramis-sauloy-zhang-2013] https://arxiv.org/abs/0903.0853 (q-characters, connection matrix,
   isoformal classification).
-- [leitner2026] `QOU.MathlibExt.QCharacter` (`IsQChar`, `IsQChar.ratio_qInvariant`);
+- [leitner2026] `QCharacter` (`IsQChar`, `IsQChar.ratio_qInvariant`);
   `QOU.QBeta.A3AntiSelfAdjointLift` (`amplitude_nonzero`, `amplitude_surjective`,
   `amplitude_injective`, `evenFaceCorrection`, `crossTerm`);
   `QOU.QBeta.BirkhoffAmplitudeWellPosed` (`AmplitudeIsGaugeInvariantCrossRatio`,
@@ -115,7 +115,7 @@ noncomputable section
 namespace QOU.QBeta.BirkhoffAmplitudeE
 
 open QOU.QBeta.A3AntiSelfAdjointLift
-open QOU.MathlibExt.QCharacter
+open QCharacter
 
 /-! ### Part 1 — CONSTRUCTION: the connection cross-ratio is elliptic because the exponent
 multipliers cancel.
@@ -125,56 +125,53 @@ pseudo-constant, `C1ConnectionPoles.thetaRatio_multiplier`) with σ_q-multiplier
 `c_{0,j}/c_{∞,i}` — the `0`-exponent of column `j` over the `∞`-exponent of row `i`.  Built on
 `QCharacter.IsQChar`. -/
 
-/-- **An off-block entry's σ_q-multiplier is the exponent ratio `c₀/c∞` (sorry-free).**  If a
+/-- **An off-block entry's σ_q-multiplier is the exponent ratio `c₀ : c∞` (sorry-free).**  If a
     `0`-side component is a q-character (multiplier `c₀`) and an `∞`-side component a
-    q-character (multiplier `c∞`), their ratio — the connection off-block model — satisfies
-    `h(q·x) = (c₀/c∞)·h(x)` unconditionally in a field.  Amplitude-level content of
-    `C1ConnectionPoles.thetaRatio_multiplier` for a ratio of two *different* exponents. -/
-theorem offBlock_multiplier {K : Type*} [Field K] {q c0 cinf : K} {f g : K → K}
-    (hf : IsQChar q c0 f) (hg : IsQChar q cinf g) (x : K) :
-    f (q * x) / g (q * x) = (c0 / cinf) * (f x / g x) := by
-  rw [hf x, hg x, mul_div_mul_comm]
+    q-character (multiplier `c∞`), their ratio `h = f : g` — the connection off-block model —
+    satisfies `h(q·x) = (c₀ : c∞)·h(x)`, stated without division over any commutative ring.
+    Amplitude-level content of `C1ConnectionPoles.thetaRatio_multiplier` for a ratio of two
+    *different* exponents. -/
+theorem offBlock_multiplier {R : Type*} [CommRing R] {q c0 cinf : R} {f g : R → R}
+    (hf : IsQChar q c0 f) (hg : IsQChar q cinf g) (x : R) :
+    cinf * (f (q * x) * g x) = c0 * (f x * g (q * x)) := by
+  rw [hf x, hg x]; ring
 
 /-- **The CONSTRUCTION lemma — the connection cross-ratio is σ_q-invariant (elliptic) because
     the exponent multipliers cancel (sorry-free).**  Let the four entries `P₀₀,P₀₁,P₁₀,P₁₁`
     be q-characters with multipliers `c₀₀,c₀₁,c₁₀,c₁₁`.  For a genuine connection matrix the
-    multipliers are `c_{ij} = c_{0,j}/c_{∞,i}`, which satisfy the **balance**
-    `c₀₁·c₁₀ = c₀₀·c₁₁` (both equal `c₀₀c₀₁/(c∞₀c∞₁)`).  Then the cross-ratio
-    `χ(P) = P₀₁P₁₀/(P₀₀P₁₁)` is `q`-invariant: its σ_q-multiplier is `(c₀₁c₁₀)/(c₀₀c₁₁) = 1`.
+    multipliers satisfy the **balance** `c₀₁·c₁₀ = c₀₀·c₁₁` (`connMultiplier_balance`).  Then the
+    cross-ratio `χ(P) = P₀₁P₁₀ : P₀₀P₁₁` is `q`-invariant, stated by cross-multiplication over
+    any commutative ring; no multiplier has to be invertible.
 
     This *constructs* the frame-free object's ellipticity directly from the q-character
     algebra — the abstract reason `χ(P)` is theta-valued and `C1ConnectionPoles.connRatio_elliptic`
     holds — and singles out the cross-ratio (not any entry) as the well-posed `E`-carrier. -/
-theorem crossRatio_conn_qInvariant {K : Type*} [Field K] {q c00 c01 c10 c11 : K}
-    {P00 P01 P10 P11 : K → K}
+theorem crossRatio_conn_qInvariant {R : Type*} [CommRing R] {q c00 c01 c10 c11 : R}
+    {P00 P01 P10 P11 : R → R}
     (h00 : IsQChar q c00 P00) (h01 : IsQChar q c01 P01)
     (h10 : IsQChar q c10 P10) (h11 : IsQChar q c11 P11)
-    (hbal : c01 * c10 = c00 * c11) (h00ne : c00 ≠ 0) (h11ne : c11 ≠ 0) :
-    QInvariant q (fun x => (P01 x * P10 x) / (P00 x * P11 x)) := by
-  intro x
-  show (P01 (q * x) * P10 (q * x)) / (P00 (q * x) * P11 (q * x))
-      = P01 x * P10 x / (P00 x * P11 x)
-  rw [h00 x, h01 x, h10 x, h11 x,
-      show c01 * P01 x * (c10 * P10 x) = (c01 * c10) * (P01 x * P10 x) by ring,
-      show c00 * P00 x * (c11 * P11 x) = (c00 * c11) * (P00 x * P11 x) by ring,
-      hbal, mul_div_mul_left _ _ (mul_ne_zero h00ne h11ne)]
+    (hbal : c01 * c10 = c00 * c11) (x : R) :
+    (P01 (q * x) * P10 (q * x)) * (P00 x * P11 x)
+      = (P01 x * P10 x) * (P00 (q * x) * P11 (q * x)) := by
+  rw [h00 x, h01 x, h10 x, h11 x]
+  linear_combination P01 x * P10 x * P00 x * P11 x * hbal
 
-/-- **The connection multipliers `c_{ij} = c_{0,j}/c_{∞,i}` satisfy the balance
-    `c₀₁·c₁₀ = c₀₀·c₁₁` (sorry-free).**  So `crossRatio_conn_qInvariant` applies to any genuine
-    connection matrix: the ellipticity of `χ(P)` is automatic from the exponent structure, not
-    an extra hypothesis.  Both sides equal `c₀₀c₀₁/(c∞₀c∞₁)`. -/
-theorem connMultiplier_balance {K : Type*} [Field K] (x0 x1 y0 y1 : K) :
-    (x1 / y0) * (x0 / y1) = (x0 / y0) * (x1 / y1) := by
+/-- **The connection multipliers `c_{ij} = c_{0,j}·c_{∞,i}⁻¹` satisfy the balance
+    `c₀₁·c₁₀ = c₀₀·c₁₁` (sorry-free)**, for units `c_{∞,i}` of a commutative ring.  So
+    `crossRatio_conn_qInvariant` applies to any genuine connection matrix: the ellipticity of
+    `χ(P)` is automatic from the exponent structure, not an extra hypothesis. -/
+theorem connMultiplier_balance {R : Type*} [CommRing R] (x0 x1 : R) (y0 y1 : Rˣ) :
+    (x1 * ↑y0⁻¹) * (x0 * ↑y1⁻¹) = (x0 * ↑y0⁻¹) * (x1 * ↑y1⁻¹ : R) := by
   ring
 
 /-- **Resonance `c₀ = c∞` ⇒ an off-block entry is itself elliptic (sorry-free).**  When the two
-    exponents agree the multiplier is `1`, so the entry is σ_q-invariant — `IsQChar.ratio_qInvariant`.
+    exponents agree the entry is σ_q-invariant — `IsQChar.ratio_qInvariant`.
     A generic connection entry is *non-resonant* (`c₀ ≠ c∞`), hence genuinely quasi-periodic;
     only the balanced cross-ratio, not the entry, is elliptic. -/
-theorem offBlock_elliptic_of_resonant {K : Type*} [Field K] {q c : K} {f g : K → K}
-    (hf : IsQChar q c f) (hg : IsQChar q c g) (hc : c ≠ 0) :
-    QInvariant q (fun x => f x / g x) :=
-  hf.ratio_qInvariant hg hc
+theorem offBlock_elliptic_of_resonant {R : Type*} [CommRing R] {q c : R} {f g : R → R}
+    (hf : IsQChar q c f) (hg : IsQChar q c g) (x : R) :
+    f (q * x) * g x = f x * g (q * x) :=
+  hf.ratio_qInvariant hg x
 
 /-! ### Part 2 — WELL-POSEDNESS: the cross-ratio is the invariant; a bare entry is not.
 

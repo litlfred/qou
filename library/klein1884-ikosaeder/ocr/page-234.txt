@@ -1,0 +1,48 @@
+II, 4. Das Problem der A. 225
+
+(IL 1, $ 5) mit IT bezeichneten. Rechter Hand aber liefern die con-
+stanten Factoren + Y5°, die übrigen gerade 2 so dass also
+
+en Di Vi, oder D= VA
+wird.
+
+Das D selbst erscheint hier, wir wir sehen, als eine accessorische
+Irrationalität, d. h. als irrationale Function der 2. Dies wird sofort
+anders, wenn wir, mit Hrn. Kronecker, nicht die z, sondern die Vz
+als Unbekannte von (26) auffassen: denn wir können ja durch die
+Vz die A,, A,, A, unmittelbar linear ausdrücken. Aber auch dann ist
+die Problemstellung durch (26) allein noch nicht fixirt, sondern es
+muss der Werth von D ausdrücklich hinzugegeben werden. Ich
+glaube also, dass es nicht zweckmässig ist, die Jacobi’schen Glei-
+chungen sechsten Grades an die Spitze der Theorie zu stellen, dass
+es vielmehr besser ist, wie wir es thaten, mit dem Probleme der A als
+solchem zu beginnen.
+
+$ 7. Die Brioschi’sche Resolvente.
+
+Wir verfolgen den Zusammenhang unserer Betrachtungen mit den
+Entwickelungen von Brioschi und Kronecker des Weiteren, indenı wir
+jetzt zuvörderst diejenige einfachste Resolvente fünften Grades studiren,
+deren Wurzeln die Ausdrücke ö, (23) sind. Es muss dies genau die
+Brioschi’sche ResoWwente liefern, über die wir in II, 1, $ 5 Bericht er-
+statteten. Denn in der That stimmen die ö,, wie ein nunmehriger
+Vergleich lehrt, mit den damals [Formel (22)] als x, bezeichneten
+Grössen vollständig überein.
+
+Um unsere Gleichung fünften Grades zu berechnen, fragen wir
+wieder zunächst nach der geometrischen Bedeutung der d,. Wir be-
+merken zuvörderst, dass sämmtliche 6, für A =0, A,=0 verschwinden.
+Sie stellen daher, gleich Null gesetzt, On dritter Ordnung vor,
+welche durch sämmitliche Fundamentalpunkte durchlaufen. Aber mehr:
+das Product der d, muss als invariante Form 15'® Grades in den A
+bis auf eirten Zahlenfactor mit D übereinstimmen, D = 0 aber reprä-
+sentirt, wir wir wissen, die 15 Verbindungsgeraden der 6 Fundamen-
+talpunkte. Daher stellt jedes ö,, gleich Null gesetzt, solche drei gerade
+Linien dar, welche zusammengenommen sämmtliche Fundamentalpunkte
+enthalten. Dementsprechend verifieirt man die folgende Zerlegung:
+
+2)  b=(@Aea)- (IH VD)AtEA+eA,)
+’ (a = v5) Ant E&’A, +eA,).
+Wir schliessen aus ihr, dass das Product 0,0, 0,0,6, mit D nicht nur
+
+Klein, Gleichungen 5 Grades, 15

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:archimedean-functor-uniqueness",
+  proofs: ["prf:archimedean-functor-uniqueness-sketch"],
   renamedFrom: ["prop:archimedean-functor-uniqueness"],
   title:
     "Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)",
@@ -25,12 +26,10 @@ export default conjecture({
     "pre-archimedean",
     "conditional-class",
   ],
-  foreshadows: ["conj:dilogarithm-archimedean-limit"],
   uses: [
-    "prop:quantum-dilogarithm-volume",
-    "conj:dilogarithm-archimedean-limit",
+    "def:quantum-dilogarithm-volume",
     "conj:mass-endomorphism",
-    "prop:cosimplicial-crossed-groupoid",
+    "conj:cosimplicial-crossed-groupoid",
   ],
   cites: [
     "suslin1991",
@@ -46,6 +45,7 @@ export default conjecture({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "conj:dilogarithm-archimedean-limit is proved (thm:dilogarithm-archimedean-limit), so the reason given on 2026-12-01 for the demotion is gone. The block stays a conjecture: it still uses `conj:mass-endomorphism` and `conj:cosimplicial-crossed-groupoid` (C1), and the Lean uniqueness is over the reals only." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:dilogarithm-archimedean-limit` (owner: propagation runs both ways). The statement is conditional on it, and the Lean declaration takes `BlochSuslinUniqueness` but not the `ArchimedeanLimit` class, so it is not a §3b-cond conditional. Flip back when `conj:dilogarithm-archimedean-limit` is proved." },
     {
       kind: "caveat",
@@ -57,7 +57,7 @@ export default conjecture({
       date: "2026-11-21",
       body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner: fix issues): Hypothesis (C1) ended \"together with the archimedean limit\n   ([$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ under $\\tau_{\\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit)).\"; the same conjecture is already the block's opening conditional banner.",
     },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): > The upstream conjecture is axiomatised in Lean as the typeclass\n> [`QOU.QPochhammer.ArchimedeanLimit`](dilogarithm-archimedean-limit.lean);\n> the Bloch-Suslin pentagon-uniqueness theorem [`suslin1991`,\n> `bloch2000`] is similarly axiomatised as\n> [`QOU.Archimedean.BlochSuslinUniqueness`](archimedean-functor-uniqueness.lean).\n> The Lean theorem\n> [`QOU.Archimedean.archimedean_functor_uniqueness`](archimedean-functor-uniqueness.lean)\n> takes both classes as `[Instance]` hypotheses and is proved\n> **without `sorry`**; the uniqueness statement therefore qualifies as a\n> *rigorous conditional result* rather than an unproved\n> conjecture." },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): together with the archimedean-limit class `QOU.QPochhammer.ArchimedeanLimit`" },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): > The upstream conjecture is axiomatised in Lean as the typeclass\n> [`QPochhammer.ArchimedeanLimit`](dilogarithm-archimedean-limit.lean);\n> the Bloch-Suslin pentagon-uniqueness theorem [`suslin1991`,\n> `bloch2000`] is similarly axiomatised as\n> [`QOU.Archimedean.BlochSuslinUniqueness`](archimedean-functor-uniqueness.lean).\n> The Lean theorem\n> [`QOU.Archimedean.archimedean_functor_uniqueness`](archimedean-functor-uniqueness.lean)\n> takes both classes as `[Instance]` hypotheses and is proved\n> **without `sorry`**; the uniqueness statement therefore qualifies as a\n> *rigorous conditional result* rather than an unproved\n> conjecture." },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): together with the archimedean-limit class `QPochhammer.ArchimedeanLimit`" },
   ],
 });

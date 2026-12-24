@@ -27,11 +27,11 @@ section Poly
 variable {R : Type*} [Ring R] [Algebra ℚ R]
 
 /-- `g(B, A)`: the two variables swapped. -/
-noncomputable def swapPoly (g : FreeAlgebra ℚ (Fin 2)) : FreeAlgebra ℚ (Fin 2) :=
+def swapPoly (g : FreeAlgebra ℚ (Fin 2)) : FreeAlgebra ℚ (Fin 2) :=
   FreeAlgebra.lift ℚ ![FreeAlgebra.ι ℚ 1, FreeAlgebra.ι ℚ 0] g
 
 /-- Drinfeld's (5.16) as a polynomial, inverses written through (5.12). -/
-noncomputable def compPoly (g1 g2 : FreeAlgebra ℚ (Fin 2)) : FreeAlgebra ℚ (Fin 2) :=
+def compPoly (g1 g2 : FreeAlgebra ℚ (Fin 2)) : FreeAlgebra ℚ (Fin 2) :=
   FreeAlgebra.lift ℚ ![g2 * FreeAlgebra.ι ℚ 0 * swapPoly g2, FreeAlgebra.ι ℚ 1] g1 * g2
 
 /-- Evaluation after substitution is evaluation at the substituted values. -/

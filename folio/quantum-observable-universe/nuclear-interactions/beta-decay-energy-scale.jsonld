@@ -15,7 +15,9 @@
   "title": "Energy scale of the Hecke normal form: from dimensionless debt to MeV",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-nucleon-nf-observability",
-    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix"
+    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/rem-energy-scale-planck",
+    "papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-nucleon-nf-observability",
   "tags": [

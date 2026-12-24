@@ -1,0 +1,104 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-13T17:30:18.099998+00:00",
+  "commitSha": "e462b42521e5e86b4f69679aba13023357235034",
+  "assertions": [
+    {
+      "name": "prediction_P41",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D21"
+    },
+    {
+      "name": "prediction_P42",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D21"
+    },
+    {
+      "name": "prediction_P43",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D21"
+    },
+    {
+      "name": "prediction_P44",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D21"
+    },
+    {
+      "name": "prediction_P45",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D21"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 8,
+  "computation": "shell-coulomb-attribution-thomas-profile",
+  "scriptFile": "thomas_profile_probe.py",
+  "scriptHash": "df85ba51c9a0",
+  "scriptCommitSha": "530978388ee07c9c0dd6acaf33af34278fcaf985",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/thomas_profile_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/thomas_profile_probe.py"
+  },
+  "description": "D21: S2n drop G(N) with the spin-orbit in Thomas form (1/r)V' of the D12a k = 2 well, normalised to the corpus C in the oscillator limit; profile ratios per orbit; AME2020 comparison only; nothing wired.",
+  "data": {
+    "G_MeV": {
+      "AME": {
+        "20": "6.3768458",
+        "28": "5.1081094",
+        "50": "4.49240866667",
+        "82": "4.4744906",
+        "126": "3.62538943333"
+      },
+      "THOMAS": {
+        "20": "22.0323889182",
+        "28": "12.428498048",
+        "50": "3.73297380405",
+        "82": "5.86332013691",
+        "126": "9.04497505716"
+      }
+    },
+    "rho_orbit": {
+      "0p_A16": "0.779490346451",
+      "0g_A90": "1.07434172625",
+      "0h_A132": "1.1531110162",
+      "0i_A208": "1.17303235157"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

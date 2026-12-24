@@ -24,7 +24,7 @@
     "genus",
     "riemann-roch"
   ],
-  "leanRef": "qou:QOU.MassTheory.genus_maximal_descent",
+  "leanRef": "qou:QOU.Archimedean.genus_maximal_descent",
   "text": "genus-maximal-descent.md",
   "leanSource": "genus-maximal-descent.lean",
   "provenance": "authored"

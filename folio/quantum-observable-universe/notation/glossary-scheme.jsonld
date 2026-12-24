@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-scheme",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-scheme",
+  "kind": "remark",
+  "title": "Scheme",
+  "tags": [
+    "glossary",
+    "category-theory"
+  ],
+  "defines": [
+    "scheme"
+  ],
+  "text": "glossary-scheme.md",
+  "provenance": "authored"
+}

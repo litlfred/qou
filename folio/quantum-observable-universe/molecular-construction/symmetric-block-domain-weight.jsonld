@@ -26,7 +26,7 @@
     "AXE",
     "molecular-geometry"
   ],
-  "leanRef": "qou:QOU.Molecular.symmetric_block_domain_weight",
+  "leanRef": "qou:QOU.Molecular.symmetric_block_domain_weight_hecke",
   "text": "symmetric-block-domain-weight.md",
   "leanSource": "symmetric-block-domain-weight.lean",
   "provenance": "authored"

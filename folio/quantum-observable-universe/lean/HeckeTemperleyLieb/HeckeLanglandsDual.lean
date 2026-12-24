@@ -72,7 +72,7 @@ theorem lift_rel {q : K} {n : ℕ} {s : Fin n → A} (hs : IsHeckeFamily q n s)
       exact hs.commute i j hij
 
 /-- The algebra map `H_n(q) → A` determined by a Hecke family. -/
-noncomputable def liftFamily (q : K) (n : ℕ) (s : Fin n → A) (hs : IsHeckeFamily q n s) :
+def liftFamily (q : K) (n : ℕ) (s : Fin n → A) (hs : IsHeckeFamily q n s) :
     IwahoriHecke K q n →ₐ[K] A :=
   RingQuot.liftAlgHom K ⟨FreeAlgebra.lift K s, fun _ _ h => lift_rel hs h⟩
 
@@ -164,16 +164,16 @@ section Equivs
 variable (q : K) [Invertible q] (n : ℕ)
 
 /-- `H_n(q⁻¹) → H_n(q)`, `σ_i ↦ -q⁻¹ σ_i`. -/
-noncomputable def rescaleHom : IwahoriHecke K (⅟q) n →ₐ[K] IwahoriHecke K q n :=
+def rescaleHom : IwahoriHecke K (⅟q) n →ₐ[K] IwahoriHecke K q n :=
   liftFamily (⅟q) n _ (isHeckeFamily_rescale (isHeckeFamily_σ q n) (invOf_mul_self q))
 
 /-- `H_n(q) → H_n(q⁻¹)`, `σ_i ↦ -q σ_i`. -/
-noncomputable def rescaleHomInv : IwahoriHecke K q n →ₐ[K] IwahoriHecke K (⅟q) n :=
+def rescaleHomInv : IwahoriHecke K q n →ₐ[K] IwahoriHecke K (⅟q) n :=
   liftFamily q n _ (isHeckeFamily_rescale (isHeckeFamily_σ (⅟q) n) (mul_invOf_self q))
 
 /-- **Quantum Langlands dual, rescaling form.**  `H_n(q⁻¹) ≃ₐ[K] H_n(q)` for every
     `n`, sending `σ_i ↦ -q⁻¹ σ_i`. -/
-noncomputable def rescaleEquiv : IwahoriHecke K (⅟q) n ≃ₐ[K] IwahoriHecke K q n :=
+def rescaleEquiv : IwahoriHecke K (⅟q) n ≃ₐ[K] IwahoriHecke K q n :=
   AlgEquiv.ofAlgHom (rescaleHom q n) (rescaleHomInv q n)
     (algHom_ext fun i => by
       simp only [AlgHom.comp_apply, AlgHom.coe_id, id_eq, rescaleHomInv, rescaleHom,
@@ -198,11 +198,11 @@ private theorem map_inverse_of {B C : Type*} [Ring B] [Ring C] [Algebra K B] [Al
     _ = y' := by rw [hx, map_one, one_mul]
 
 /-- `H_n(q⁻¹) → H_n(q)`, `σ_i ↦ σ_i⁻¹`. -/
-noncomputable def inverseHom : IwahoriHecke K (⅟q) n →ₐ[K] IwahoriHecke K q n :=
+def inverseHom : IwahoriHecke K (⅟q) n →ₐ[K] IwahoriHecke K q n :=
   liftFamily (⅟q) n _ (isHeckeFamily_σInv q n)
 
 /-- `H_n(q) → H_n(q⁻¹)`, `σ_i ↦ σ_i⁻¹`. -/
-noncomputable def inverseHomInv : IwahoriHecke K q n →ₐ[K] IwahoriHecke K (⅟q) n :=
+def inverseHomInv : IwahoriHecke K q n →ₐ[K] IwahoriHecke K (⅟q) n :=
   liftFamily q n _ ((invOf_invOf q) ▸ isHeckeFamily_σInv (⅟q) n)
 
 theorem inverseHomInv_σ (i : Fin n) :
@@ -211,7 +211,7 @@ theorem inverseHomInv_σ (i : Fin n) :
 
 /-- **Quantum Langlands dual, inversion form.**  `H_n(q⁻¹) ≃ₐ[K] H_n(q)` for every
     `n`, sending `σ_i ↦ σ_i⁻¹`. -/
-noncomputable def inverseEquiv : IwahoriHecke K (⅟q) n ≃ₐ[K] IwahoriHecke K q n :=
+def inverseEquiv : IwahoriHecke K (⅟q) n ≃ₐ[K] IwahoriHecke K q n :=
   AlgEquiv.ofAlgHom (inverseHom q n) (inverseHomInv q n)
     (algHom_ext fun i => by
       simp only [AlgHom.comp_apply, AlgHom.coe_id, id_eq]
@@ -242,7 +242,7 @@ theorem isHeckeFamily_theta :
   exact h
 
 /-- `θ : H_n(q) → H_n(q)`, `σ_i ↦ (q - 1) - σ_i`. -/
-noncomputable def thetaHom : IwahoriHecke K q n →ₐ[K] IwahoriHecke K q n :=
+def thetaHom : IwahoriHecke K q n →ₐ[K] IwahoriHecke K q n :=
   liftFamily q n _ (isHeckeFamily_theta q n)
 
 @[simp] theorem thetaHom_σ (i : Fin n) :
@@ -256,7 +256,7 @@ theorem thetaHom_involutive : (thetaHom q n).comp (thetaHom q n) = AlgHom.id K _
 
 /-- **The `ℤ/2` duality as an automorphism of `H_n(q)`.**  `θ` is an involutive
     algebra automorphism, `σ_i ↦ (q - 1) - σ_i`. -/
-noncomputable def theta : IwahoriHecke K q n ≃ₐ[K] IwahoriHecke K q n :=
+def theta : IwahoriHecke K q n ≃ₐ[K] IwahoriHecke K q n :=
   AlgEquiv.ofAlgHom (thetaHom q n) (thetaHom q n) (thetaHom_involutive q n)
     (thetaHom_involutive q n)
 
@@ -293,14 +293,14 @@ section Characters
 variable (q : K) (n : ℕ)
 
 /-- The index character `σ_i ↦ q`. -/
-noncomputable def indexChar : IwahoriHecke K q n →ₐ[K] K :=
+def indexChar : IwahoriHecke K q n →ₐ[K] K :=
   liftFamily q n (fun _ => q) {
     quadratic := fun _ => by simp only [smul_eq_mul, mul_one]; ring
     braid := fun _ _ => rfl
     commute := fun _ _ _ => rfl }
 
 /-- The sign character `σ_i ↦ -1`. -/
-noncomputable def signChar : IwahoriHecke K q n →ₐ[K] K :=
+def signChar : IwahoriHecke K q n →ₐ[K] K :=
   liftFamily q n (fun _ => -1) {
     quadratic := fun _ => by simp only [smul_eq_mul, mul_one]; ring
     braid := fun _ _ => rfl

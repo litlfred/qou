@@ -38,10 +38,15 @@ FRAMEWORK deviation (structure in B_pred's T₃ dependence), not nuclear.
 Not wired; near-match tier; no fit.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402
+import json
 import math
 import time
+from pathlib import Path
 
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -49,10 +54,10 @@ from q_parameter import q_at  # noqa: E402
 # (name, Z, N, B_AME[MeV]) ordered T₃ = -3/2, -1/2, +1/2, +3/2.
 # B_AME: AME2020 total binding energies.
 QUARTET_A9 = [
-    ("9Li", 3, 6, 45.3414),
-    ("9Be", 4, 5, 58.1645),
-    ("9B",  5, 4, 56.3145),
-    ("9C",  6, 3, 39.0366),
+    ("9Li", 3, 6, _NI.AME2020_B_Li9_MEV),
+    ("9Be", 4, 5, _NI.AME2020_B_Be9_MEV),
+    ("9B",  5, 4, _NI.AME2020_B_B9_MEV),
+    ("9C",  6, 3, _NI.AME2020_B_C9_MEV),
 ]
 
 # T=3/2 IAS excitation energies for the inner (T=1/2 ground-state)
@@ -115,6 +120,10 @@ def main() -> int:
     passed = d_over_b < 0.10
     print(f"  |d/b| (same-T) = {d_over_b:.3f}  →  Δ³≈0 {'HOLDS' if passed else 'FAILS'}")
 
+    triplets = json.loads(
+        (Path(__file__).resolve().parent / "delta-lambda-imme-triplet.witness.json")
+        .read_text())["data"]["triplets"]
+
     b = WitnessBuilder("delta-lambda-imme-quartet",
                        engine="python+canonical-binding", start_time=t0)
     (b.set_description(
@@ -137,9 +146,9 @@ def main() -> int:
      .add_data("imme_form",
                "log_q0 Δ_λ(T₃) = a + b·T₃ + c·T₃² (+ d·T₃³ ← tested here)")
      .add_data("triplet_crossref", {
-         "b_by_A_triplets": {"6": -1.727, "8": -1.795, "10": -1.727, "12": -1.717},
-         "c_sameT_by_A_triplets": {"6": -0.109, "8": -0.096, "10": -0.062,
-                                    "12": -0.037},
+         "b_by_A_triplets": {str(r["A"]): r["imme_b_linear"] for r in triplets},
+         "c_sameT_by_A_triplets": {str(r["A"]): r["imme_c_quadratic_sameT"]
+                                   for r in triplets},
          "source": "delta-lambda-imme-triplet.witness.json"}))
     b.add_assertion("third_diff_small_sameT",
                     computed=bool(passed), expected=True,

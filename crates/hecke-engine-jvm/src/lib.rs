@@ -48,6 +48,8 @@ pub fn version() -> String {
 /// Markov parameter `z = q^3 / (q^2 + 1)` — trace convention D
 /// (SU(2)/Temperley-Lieb). Convention C excised 2026-08-09; see
 /// `docs/coordination/trace-convention-registry.md`.
+///
+/// lean-ref: qou:QOU.MathlibExt.MarkovBondRule.markovZ computes
 pub fn markov_z(q: f64) -> f64 {
     gram::markov_z(q)
 }
@@ -143,7 +145,7 @@ pub fn tr_m_atomic_mpfr(
 mod tests {
     use super::*;
 
-    const Q_SUBSTRATE: f64 = 1.10998;
+    const Q_SUBSTRATE: f64 = hecke_engine::gram::Q_0;
 
     #[test]
     fn version_is_set() {
@@ -197,13 +199,11 @@ mod tests {
 
     #[test]
     fn gram_det_finite() {
-        // The Gram matrix at the substrate q_0 is INDEFINITE (has
-        // negative eigenvalues in some Wedderburn blocks). The
-        // determinant is non-zero but its sign isn't constrained.
-        // Just verify the call returns a finite non-zero value.
+        // Under trace convention D (qou-m7py 2026-08-15), det(G) ≡ 0 identically
+        // over ℚ(q) (see hecke_engine::gram::tests::det_at_q0_is_zero_under_the_correct_trace).
         let d = gram_det(Q_SUBSTRATE);
         assert!(d.is_finite(), "gram_det non-finite: {d}");
-        assert!(d.abs() > 1e-30, "gram_det too close to zero: {d}");
+        assert!(d.abs() < 1e-12, "expected singular Gram det ≈ 0, got {d}");
     }
 
     // ── Phase B ──
@@ -244,7 +244,7 @@ mod tests {
         let s = tr_m_atomic_mpfr(
             vec![vec![1, 1]],
             3,
-            "1.10998".to_string(),
+            format!("{Q_SUBSTRATE}"),
             20,
         ).expect("tr_m_atomic_mpfr smoke");
         assert!(s.starts_with("6.12"), "expected '6.12...', got '{s}'");

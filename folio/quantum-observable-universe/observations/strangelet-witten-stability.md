@@ -3,10 +3,10 @@ Witten \cite{witten1984} conjectured that strange quark matter (SQM)—bulk matt
 The [strangelet crossing energy](#prop:strangelet-crossing-energy) provides a translation of Witten's hypothesis.
 
 **Crossing-energy argument.**
-The strangelet proposition yields three facts.
-1. SQM is electromagnetically neutral ($Q = 0$).
-2. Its :refterm[crossing energy]{#crossing-energy} is purely strong.
-3. Its strong binding per baryon exceeds :refterm[neutron]{#categorical-neutron} matter by a factor of $4/3$.
+The strangelet proposition and [its model reading](#rem:strangelet-quark-charges) yield three facts.
+1. Each baryon-number unit has writhe $0$, so its Coulomb charge vanishes ($Q = 0$).
+2. Its :refterm[crossing energy]{#crossing-energy} is purely antisymmetric.
+3. In the model reading, its strong binding per baryon exceeds :refterm[neutron]{#categorical-neutron} matter by a factor of $4/3$.
 
 Replacing down quarks (lepton partner $T_{2,3}^{\sigma}$, $3$ negative crossings) with strange quarks (lepton partner $T_{2,5}^{\sigma}$, $5$ negative crossings) grants each baryon $2q^{-1}$ additional strong binding. At $q = q_0$, this gives $1.802$ Skein units per baryon.
 
@@ -66,7 +66,7 @@ Strangelets require hadrons (confinement) and accessible strange quarks. This li
 
 | Regime | $q$ range | Strangelets? | Why |
 |--------|-----------|:------------|-----|
-| Deconfined | $q < q_{\mathrm{gold}} \approx 0.382$ | **No** | No hadrons; elliptic fiber degenerate, $S_5$ broken, quarks free |
+| Deconfined | $q < q_{\mathrm{gold}} \approx 0.382$ | **No** | No hadrons; elliptic fiber past the golden point ($r < 0$), $S_5$ broken, quarks free |
 | Sub-classical | $q_{\mathrm{gold}} < q < 1$ | **No** | Hadrons exist, but $\lvert J_{\mathfrak{s}}\rvert/\lvert J_{\mathfrak{d}}\rvert$ diverges as $q \to q_{\mathrm{gold}}$ |
 | :refterm[Classical limit]{#classical-limit-functor} | $q = 1$ | **Trivial** | All Jones polynomials evaluate to $1$; no mass differences |
 | Physical | $q > 1$ (observed: $q_0$) | **Yes, at high density** | Jones polynomial cost finite; Fermi energy overcomes it at $\rho \gtrsim 2\rho_0$ |

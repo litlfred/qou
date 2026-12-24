@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. Released under CC BY 4.0.
 -/
 import Mathlib.Topology.Instances.RealVectorSpace
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import QOU.Core.LogFormUniqueness
 
 /-!
 # The log form of the binding law is the unique extensive form
@@ -68,15 +69,5 @@ theorem binding_eq_neg_mul_log (B : ℝ → ℝ) (hB : ContinuousOn B (Set.Ioi 0
     ∃ c : ℝ, ∀ r : ℝ, 0 < r → B r = -c * log r :=
   ⟨-B (exp 1), fun r hr => by
     rw [eq_mul_log_of_mul_add B hB hext r hr]; ring⟩
-
-/-- The linear form `B r = a (1 - r)` is not of this shape unless `a = 0`: it is
-continuous, so by `binding_eq_neg_mul_log` it can be extensive only if it is a
-multiple of `log`, which it is not (compare at `r = 2` and `r = 4`). -/
-theorem linear_form_not_extensive_unless_zero (a : ℝ)
-    (hext : ∀ r₁ r₂ : ℝ, 0 < r₁ → 0 < r₂ →
-      a * (1 - r₁ * r₂) = a * (1 - r₁) + a * (1 - r₂)) :
-    a = 0 := by
-  have h := hext 2 2 (by norm_num) (by norm_num)
-  nlinarith [h]
 
 end QOU.Nuclear.LogFormUniqueness

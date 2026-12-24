@@ -41,7 +41,8 @@ from derived_chi_catalogue_matrix_m import (  # noqa: E402
     _word_for_braid_word_3a,
 )
 from chi_via_rust_lossless import PN_SPLIT_NOTE  # noqa: E402
-from derived_chi_catalogue_matrix_m_mpfr import chi_rust_at_q_mpf  # noqa: E402
+from derived_chi_catalogue_matrix_m_mpfr import chi_rust_at_q_mpf_batch  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
@@ -71,11 +72,14 @@ def main() -> int:
     per_partition = []
     running = mp.mpf(0)
     print(f"⁴He n={n}: {len(shapes)} partitions via Rust chi_q_via_gp ({dps} dps, proton pin)", flush=True)
-    for i, shape in enumerate(shapes):
+    # One Geck–Pfeiffer reduction for all 77 shapes (bean qou-mtx9): the
+    # values are identical to the per-shape call, 466 s → 6.6 s.
+    t1 = time.time()
+    chis = chi_rust_at_q_mpf_batch([tuple(s) for s in shapes], n_strands, word, q)
+    batch_sec = (time.time() - t1) / max(len(shapes), 1)
+    for i, (shape, chi) in enumerate(zip(shapes, chis)):
         shape_t = tuple(shape)
         y_lam = mp.mpf(0) if len(shape_t) > 2 else y_table.get(shape_t, mp.mpf(0))
-        t1 = time.time()
-        chi = chi_rust_at_q_mpf(shape_t, n_strands, word, q)
         contrib = y_lam * chi
         running += contrib
         per_partition.append({
@@ -85,7 +89,7 @@ def main() -> int:
             "contribution": "0" if contrib == 0 else mp.nstr(contrib, dps),
             # wall clock, not a measurement — string keeps raw float64 out
             # of the witness and stops per-run jitter rewriting the file
-            "compute_time_sec": f"{time.time() - t1:.4f}",
+            "compute_time_sec": f"{batch_sec:.4f}",  # batch wall / 77
         })
         if (i + 1) % 15 == 0:
             print(f"   [{i+1}/{len(shapes)}] {time.time()-t0:.1f}s", flush=True)
@@ -124,15 +128,18 @@ def main() -> int:
         "partial": False,
         "compute_time_sec": f"{elapsed:.2f}",
         "tr_M_at_q0": mp.nstr(running, dps),
+        "weight_family": "markov_y_lambda_convention_D",
         "by_partition": per_partition,
     }
     out = HERE / f"chi-{atom}-h{n}-at-q0-50dps-matrix-m.witness.json"
+    from _witness_owner import check_witness_owner  # noqa: E402
+    check_witness_owner(out, __file__)  # bean qou-s5ik
     WitnessBuilder.stamp_staleness_metadata(
         payload, script_path=__file__, engine="mpmath+rust"
     )
     payload["q0Anchor"] = "proton"
     payload["q0Value"] = Q_50_DIGIT_STR
-    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    atomic_write_json(out, payload, indent=2, ensure_ascii=False)
 
     wb = WitnessBuilder("chi-at-q0-rust-lossless-helium-4", engine="mpmath",
                         start_time=t0)

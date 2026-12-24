@@ -3,7 +3,7 @@ import { example } from "../../schema/builders";
 export default example({
   label: "ex:li6-derived-nf",
   title: "Li-6: post-magic operator transition",
-  interprets: "prop:nuclear-operator-regimes",
+  interprets: "rem:nuclear-operator-regimes",
   tags: [
     "lithium",
     "normal-form",
@@ -12,5 +12,5 @@ export default example({
     "post-magic",
     "open-shell",
   ],
-  uses: ["prop:nuclear-operator-regimes"],
+  uses: ["rem:nuclear-operator-regimes"],
 });

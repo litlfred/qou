@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/mayer1991-selberg",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "stated-restricted",
+    "basis": "Bull. AMS 25 (1991); © American Mathematical Society. PDF not committed.",
+    "written_by": "Bost–Connes ingest thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "mayer1991-selberg",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/Download (2).pdf",
+    "source_sha256": "f14b6feac9311e7a487df7c16ed0d39540562c7d78833f73b79666b2d9e9f859",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

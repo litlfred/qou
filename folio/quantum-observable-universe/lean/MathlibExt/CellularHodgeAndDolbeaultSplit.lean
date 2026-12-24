@@ -66,9 +66,9 @@ Strict base-ring discipline: **zero `ℝ`, zero `ℂ`, zero `Real.pi`, zero `Nor
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CellularHodge
+namespace CellularHodge
 
-open QOU.RiemannSurface.CombinatorialMapEuler
+open CombinatorialMapEuler
 
 /-! ## 1. Cellular Cochain Complex & Orthogonal Hodge Decomposition over `[LinearOrderedField K]` -/
 
@@ -673,4 +673,4 @@ def cellularAlgQHarmonicForm {K : Type*} [Field K] [LinearOrder K] [IsStrictOrde
 
 end DolbeaultAndQOUCarriers
 
-end QOU.MathlibExt.CellularHodge
+end CellularHodge

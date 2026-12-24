@@ -32,7 +32,7 @@ LaTeX label: `def:weierstrass-projection`
 **Ground ring**: `R_q = ℤ[q, q⁻¹]` embedded into `R_q_rat = ℚ[q, q⁻¹]` (`LaurentPolynomial ℚ`).
 -/
 
-open QOU.GroundRing
+open GroundRing
 
 namespace QOU.MassTheory.WeierstrassProjection
 
@@ -57,25 +57,25 @@ associated to invariants `g₂, g₃ ∈ R_q`:
 `P(Z) = 1 + (g₂/20) Z^4 + (g₃/28) Z^6 + ⋯`. -/
 -- Ref: [leitner2026] §5/weierstrass-projection
 noncomputable def weierstrassProjection (g2 g3 : R_q) : PowerSeries R_q_rat :=
-  QOU.MathlibExt.weierstrassPSeries (coeffEmbed g2) (coeffEmbed g3)
+  MathlibExt.weierstrassPSeries (coeffEmbed g2) (coeffEmbed g3)
 
 /-- **Cleared-pole formal Weierstrass derivative** `Q(Z) = Z^3 ℘'_q(Z) ∈ ℚ[q, q⁻¹]⟦Z⟧`:
 `Q(Z) = Z P'(Z) - 2 P(Z) = -2 + (g₂/10) Z^4 + (g₃/7) Z^6 + ⋯`. -/
 -- Ref: [leitner2026] §5/weierstrass-projection
 noncomputable def weierstrassProjectionDeriv (g2 g3 : R_q) : PowerSeries R_q_rat :=
-  QOU.MathlibExt.weierstrassQSeries (coeffEmbed g2) (coeffEmbed g3)
+  MathlibExt.weierstrassQSeries (coeffEmbed g2) (coeffEmbed g3)
 
 /-- Principal-part normalization `P(0) = 1` (`℘_q(Z) = Z^{-2} + O(Z^2)`). -/
 @[simp]
 theorem weierstrassProjection_coeff_zero (g2 g3 : R_q) :
     PowerSeries.coeff 0 (weierstrassProjection g2 g3) = 1 :=
-  QOU.MathlibExt.coeff_zero_weierstrassPSeries (coeffEmbed g2) (coeffEmbed g3)
+  MathlibExt.coeff_zero_weierstrassPSeries (coeffEmbed g2) (coeffEmbed g3)
 
 /-- Principal-part slope normalization `Q(0) = -2` (`℘'_q(Z) = -2 Z^{-3} + O(Z)`). -/
 @[simp]
 theorem weierstrassProjectionDeriv_coeff_zero (g2 g3 : R_q) :
     PowerSeries.coeff 0 (weierstrassProjectionDeriv g2 g3) = -2 :=
-  QOU.MathlibExt.coeff_zero_weierstrassQSeries (coeffEmbed g2) (coeffEmbed g3)
+  MathlibExt.coeff_zero_weierstrassQSeries (coeffEmbed g2) (coeffEmbed g3)
 
 /-- **The formal Weierstrass differential equation (proved theorem, zero axioms):**
 $$(Z^3 \wp'_q(Z))^2 = 4 (Z^2 \wp_q(Z))^3 - g_2 Z^4 (Z^2 \wp_q(Z)) - g_3 Z^6$$
@@ -87,7 +87,7 @@ theorem weierstrass_diff_eq (g2 g3 : R_q) :
       = 4 * weierstrassProjection g2 g3 ^ 3
           - coeffSeries g2 * PowerSeries.X ^ 4 * weierstrassProjection g2 g3
           - coeffSeries g3 * PowerSeries.X ^ 6 :=
-  QOU.MathlibExt.formal_weierstrass_laurent_ode (coeffEmbed g2) (coeffEmbed g3)
+  MathlibExt.formal_weierstrass_laurent_ode (coeffEmbed g2) (coeffEmbed g3)
 
 /-- **The formal Weierstrass parametrization `(P, Q)` lies on the cleared-pole Descartes
 Weierstrass cubic** with non-degenerate principal part `P(0) = 1`, `Q(0) = -2`. -/

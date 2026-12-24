@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mohapatra-senjanovic1980",
+  "type": "article-journal",
+  "title": "Neutrino mass and spontaneous parity nonconservation",
+  "author": [
+    {
+      "family": "Mohapatra",
+      "given": "Rabindra N."
+    },
+    {
+      "family": "Senjanović",
+      "given": "Goran"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "volume": "44",
+  "issue": "14",
+  "page": "912-915",
+  "DOI": "10.1103/PhysRevLett.44.912",
+  "URL": "https://doi.org/10.1103/PhysRevLett.44.912"
+}

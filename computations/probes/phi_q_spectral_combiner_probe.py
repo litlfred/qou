@@ -166,7 +166,7 @@ def main() -> int:
     print()
 
     # Empirical c_3 targets (per qbeta_ck_truncation_order_analysis.py docstring)
-    EMPIRICAL_C3_PROTON = mpf("-2.0693")   # m_p-pin anchor
+    EMPIRICAL_C3_PROTON = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)   # m_p-pin anchor
     from qbeta.qbeta_utils import c3_muon_extracted
     EMPIRICAL_C3_MUON = c3_muon_extracted()    # muon-pin anchor
 

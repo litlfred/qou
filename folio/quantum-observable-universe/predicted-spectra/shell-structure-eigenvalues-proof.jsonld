@@ -14,7 +14,10 @@
   "kind": "proof",
   "title": "Proof of Orbital shells from eigenvalues of the photon-electron transfer matrix",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues"
+    "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark",
+    "papers/quantum-observable-universe/blocks/prop-parity-violation-skein"
   ],
   "text": "shell-structure-eigenvalues-proof.md",
   "provenance": "authored"

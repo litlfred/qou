@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "miller2006",
+  "type": "article-journal",
+  "title": "Charge Symmetry Breaking and QCD",
+  "author": [
+    {
+      "family": "Miller",
+      "given": "G. A."
+    },
+    {
+      "family": "Opper",
+      "given": "A. K."
+    },
+    {
+      "family": "Stephenson",
+      "given": "E. J."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/nucl-ex/0602021",
+  "note": "arXiv:nucl-ex/0602021. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Annu. Rev. Nucl. Part. Sci. (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1146/annurev.nucl.56.080805.140446"
+}

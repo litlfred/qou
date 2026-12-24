@@ -62,15 +62,22 @@ Archimedean (ℝ, ℂ): `arg`, `Λ`, the hyperbolic measure, ordering, `π` — 
 -- Ref: [milnor1982] Appendix (the Λ-sum volume of an ideal tetrahedron)
 -- Ref: [thurston1978] Ch. 7 (shape parameters and ideal simplices)
 -- Ref: [leitner2026] beans qou-idvt (T2, still open), qou-krvm (iv), qou-7y3g
+
+Archimedean step: T3 blochWigner_lob_eq_hypVolume_chimney. This is the hyperbolic-volume
+family's one geometric identification (bean `qou-tnz6`): the measure `dx dy dz / z³` of
+the chimney equals the Bloch–Wigner value `D(z)`. The shape algebra feeding it (shape
+cycle, admissible shapes) is in `QOU.Core.IdealTetrahedronShapeCycle`.
 -/
 
 import QOU.Transcendental.MassTheory.OrthoschemeTiling
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 
 namespace QOU.Archimedean.IdealTetVolumeChimneyBridge
+open _root_.BlochWignerLobachevsky
 
 open MeasureTheory
-open QOU.Archimedean
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 open QOU.Archimedean.HyperbolicVolume
 
 /-- **The Bloch–Wigner ideal-tetrahedron volume `D(z)` equals the genuine

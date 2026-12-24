@@ -10,7 +10,7 @@ Lean names for the main constructions of F. Leitner, *Non-Commutative Formal Gro
 Characteristic*, arXiv:math/0602138 (`library/arxiv-math-0602138v1`) [leitner2006], used by the
 `leitner2005-formal-groups` folio, which mirrors the 2005 thesis [leitner2005]
 (`library/leitner2005-thesis`). The thesis's own definitions are in `Leitner2005.Thesis`. The
-foundational constructions live in `QOU.FormalGroups`, `QOU.FormalGroups.PBW`,
+foundational constructions live in `FormalGroups`, `FormalGroups.PBW`,
 `UGB.GrobnerShirshov`, and `Leitner2005.DistPresentation`.
 
 The arXiv numbering in the docstrings below is the preprint's. The thesis item each declaration
@@ -35,7 +35,7 @@ over a general commutative ring `R`.
 
 namespace Leitner2005
 
-open QOU.FormalGroups QOU.FormalGroups.PBW
+open FormalGroups FormalGroups.PBW
 open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.BlockSplay
 open LinearAlgebra TensorProduct
 
@@ -60,7 +60,7 @@ algebra by `J = (fg − gf − π(f, g))`. -/
 abbrev IntegrationQuotient (R : Type*) [CommRing R] {I : Type*} [DecidableEq I]
     (A : I → Type*) [∀ i, CommRing (A i)] [∀ i, Algebra R (A i)]
     (π : SkewedPoissonStructure R A) : Type _ :=
-  QOU.FormalGroups.IntegrationQuotient π.toPoissonStructure
+  FormalGroups.IntegrationQuotient π.toPoissonStructure
 
 /-- In `U = T / J` the bracket becomes the commutator. -/
 theorem integration_commutator {R : Type*} [CommRing R] {I : Type*} [DecidableEq I]
@@ -154,7 +154,7 @@ theorem skew_poisson_integrates {R : Type*} [CommRing R] [Nontrivial R] [Decidab
       ρ.toPoissonStructure.bracket)
     (hε : ∀ f g, splayCounit R A (ρ.toPoissonStructure.bracket f g) = 0) :
     ∃ (B : Module.Basis (I →₀ ℕ) R (IntegrationQuotient R A ρ)),
-      (∀ J, B J = QOU.FormalGroups.orderedMono (divPow b ρ) allIdx J) ∧
+      (∀ J, B J = FormalGroups.orderedMono (divPow b ρ) allIdx J) ∧
       letI := quotBialgebra ρ.toPoissonStructure hΔ hε
       ∃ G : NoncommutativeFormalGroup R I, G.F = cartierF B ∧
         (∀ u v, B.repr (u * v) = conv G (B.repr u) (B.repr v)) ∧ B.repr 1 = one :=

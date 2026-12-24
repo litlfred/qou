@@ -1,11 +1,9 @@
-*Let $V = V_{1/2}$ be the fundamental representation of $\mathcal{U}_q(\mathfrak{su}(2))$, and let $B_n$ act on $V^{\otimes n}$ via the $R$-matrix braiding, through the Iwahori–Hecke algebra $H_n(R, q)$. By $q$-Schur–Weyl duality, $V^{\otimes n}$ decomposes into irreducible summands labelled by the partitions $\lambda \vdash n$ with at most two rows.*
+*Let $V = V_{1/2}$ be the fundamental representation of $\mathcal{U}_q(\mathfrak{su}(2))$ at $q \in \mathbb{C}^{\times}$ not a root of unity, and let $B_n$ act on $V^{\otimes n}$ via the $R$-matrix braiding. By [quantum Schur–Weyl duality](#prop:knot-eigenbasis-complete) the isotypic summands of $V^{\otimes n}$ are labelled by the two-row partitions $\lambda = (n - j, j) \vdash n$, $0 \le j \le \lfloor n/2 \rfloor$, which are $\lfloor n/2 \rfloor + 1$ in number. For $n \ge 2$ the closures of $n$-strand braids have infinitely many link types, a link type being a class of oriented link diagrams under the Reidemeister moves. So no map from the summands to these link types is surjective: there is no bijection between summands and link types.*
 
-*The Markov trace is a weighted sum of the irreducible characters,*
+*Every summand still enters the Jones polynomial of every closure with a non-zero weight. For a braid $\beta \in B_n$ with exponent sum $w$, the Jones polynomial of the closure $\hat\beta$ at $t = q^{-2}$, $\sqrt t = -q^{-1}$, is*
 
 $$
-  \mathrm{tr}_M \;=\; \sum_{\lambda} y_\lambda\, \chi_\lambda ,
+  V_{\hat\beta} \;=\; [2]_q^{\,n-1}\, q^{-2w} \sum_{\lambda \vdash n} y_\lambda\, \chi_\lambda(\beta) ,
 $$
 
-*and the link invariant of the closure $\hat\beta$ is a normalisation of $\mathrm{tr}_M(\beta)$. Every irreducible summand therefore contributes, with weight $y_\lambda\,\chi_\lambda(\beta)$, to the invariant of every $n$-strand closure.*
-
-*This is not a bijection between summands and link types. There are $\lfloor n/2 \rfloor + 1$ summands, while for $n \ge 2$ the closures of $n$-strand braids include infinitely many distinct link types, for example the torus links $T(2, k)$.*
+*where $\chi_\lambda$ are the irreducible characters of the Hecke algebra $H_n(q)$, and the weight $y_\lambda$ is non-zero for every two-row partition and zero for all others. The correspondence between summands and links is therefore a weighting, not a labelling.*

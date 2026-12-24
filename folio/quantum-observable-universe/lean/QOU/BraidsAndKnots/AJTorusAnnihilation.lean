@@ -83,7 +83,7 @@ noncomputable section
 
 namespace QOU.Machinery.AJTorusAnnihilation
 
-open QOU.Machinery.QuantumTorus
+open _root_.QuantumTorus
 open QOU.Machinery.QuantumTorusAJ
 open QOU.BraidKnot.AJFigureEight
 open QOU.BraidKnot.HabiroNewtonLadder
@@ -94,14 +94,14 @@ variable {K : Type*} [Field K]
 
 /-- The colored-Jones tower of `4₁` as a ℤ-indexed function (torus degree),
     agreeing with `coloredJones41 q` at nonnegative colours. -/
-def J41 (q : K) : ℤ → K := fun N => coloredJones41 q N.toNat
+noncomputable def J41 (q : K) : ℤ → K := fun N => coloredJones41 q N.toNat
 
 /-- The `j`-th figure-eight coefficient as a ℤ→K function of the torus degree:
     `aⱼ(N) = feCoeff j q (q^N)` at nonnegative `N`. -/
-def aFn (q : K) (j : ℕ) : ℤ → K := fun N => feCoeff j q (q ^ N.toNat)
+noncomputable def aFn (q : K) (j : ℕ) : ℤ → K := fun N => feCoeff j q (q ^ N.toNat)
 
 /-- The inhomogeneous right-hand side as a ℤ→K function: `b(N) = feRhs(q,q^N)`. -/
-def bFn (q : K) : ℤ → K := fun N => feRhs q (q ^ N.toNat)
+noncomputable def bFn (q : K) : ℤ → K := fun N => feRhs q (q ^ N.toNat)
 
 /-! ### The order-≤3 function-model action `act3` (extends `act2`) -/
 
@@ -137,7 +137,7 @@ theorem annih {q : K} (hq : q ≠ 0) (n : ℕ) :
       + feCoeff 1 q (q ^ n) * coloredJones41 q (n + 1)
       + feCoeff 2 q (q ^ n) * coloredJones41 q (n + 2)
       = feRhs q (q ^ n) := by
-  have h := figureEightOperator_annihilates (K := K) hq n
+  have h := figureEightOperator_annihilates (A := K) hq.isUnit n
   simpa [Annihilates, figureEightOperator, Finset.sum_range_succ,
     Finset.sum_range_zero] using h
 
@@ -162,16 +162,16 @@ theorem act2_ggmElement_inhom {q : K} (hq : q ≠ 0) (M : ℕ) :
 /-! ### 2. The homogenised order-3 operator annihilates the tower to `0` (the real `aj_mem`) -/
 
 /-- The order-3 homogeneous coefficients `c₀,c₁,c₂,c₃` of `Â_hom = (L − ρ)·P_FE`. -/
-def hc0 (q : K) : ℤ → K := fun N => bFn q (N + 1) * aFn q 0 N
-def hc1 (q : K) : ℤ → K := fun N => bFn q (N + 1) * aFn q 1 N - bFn q N * aFn q 0 (N + 1)
-def hc2 (q : K) : ℤ → K := fun N => bFn q (N + 1) * aFn q 2 N - bFn q N * aFn q 1 (N + 1)
-def hc3 (q : K) : ℤ → K := fun N => -(bFn q N * aFn q 2 (N + 1))
+noncomputable def hc0 (q : K) : ℤ → K := fun N => bFn q (N + 1) * aFn q 0 N
+noncomputable def hc1 (q : K) : ℤ → K := fun N => bFn q (N + 1) * aFn q 1 N - bFn q N * aFn q 0 (N + 1)
+noncomputable def hc2 (q : K) : ℤ → K := fun N => bFn q (N + 1) * aFn q 2 N - bFn q N * aFn q 1 (N + 1)
+noncomputable def hc3 (q : K) : ℤ → K := fun N => -(bFn q N * aFn q 2 (N + 1))
 
 /-- **The homogenised order-3 AJ operator as a torus element.**  `Â_hom =
     c₀ + c₁L + c₂L² + c₃L³ ∈ QuantumTorus (ℤ→K)` — the order-raised
     homogenisation `(L − ρ)·P_FE` of the corpus inhomogeneous operator, with `ρ`
     the shift ratio `b(N+1)/b(N)` cleared into the coefficients. -/
-def ajHomElement (q : K) : QuantumTorus (ℤ → K) :=
+noncomputable def ajHomElement (q : K) : QuantumTorus (ℤ → K) :=
   homElement (hc0 q) (hc1 q) (hc2 q) (hc3 q)
 
 /-- **The GGM/AJ operator annihilates the 4₁ colored-Jones tower as a torus

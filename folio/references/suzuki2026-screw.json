@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "suzuki2026-screw",
+  "type": "article",
+  "title": "Weil's quadratic form via the screw function",
+  "author": [
+    {
+      "family": "Suzuki",
+      "given": "Masatoshi"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2606.09096",
+  "note": "Referenced source (text withheld, fair use): library/suzuki2026-screw/. Uploaded copy: 2606.09096v4.pdf."
+}

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-reeb-pressure-braided-monodromy",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:reeb-pressure-braided-monodromy",
+  "kind": "remark",
+  "title": "The Reeb pressure of the braid monodromy is the squared Hecke coefficient",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/rem-discrete-quantum-pressure-madelung-factor"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+  "tags": [
+    "quantum-pressure",
+    "hecke",
+    "braided-monoidal",
+    "reeb"
+  ],
+  "text": "reeb-pressure-braided-monodromy.md",
+  "provenance": "authored"
+}

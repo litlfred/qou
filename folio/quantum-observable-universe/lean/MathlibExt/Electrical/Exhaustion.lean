@@ -47,7 +47,7 @@ variable {W : Type*} [DecidableEq W]
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A network on an arbitrary (possibly infinite) vertex type. -/
-structure InfNetwork (W K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
+structure InfNetwork (W K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   c : W → W → K
   symm : ∀ x y, c x y = c y x
   nonneg : ∀ x y, 0 ≤ c x y

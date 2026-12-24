@@ -1,0 +1,5 @@
+# Preregistration F: face conductances, scope (a)
+Written and committed before any face quantity was computed. Same arithmetic and rules as PREREGISTRATION_NETWORK_W.md.
+Readout: each triangle is a star with a fresh node and unit conductance on each of its three arms (the Y-Delta of the corpus star-triangle audit); eliminating the fresh node gives a Delta with conductance 1/3 per triangle edge. So the conductance of edge e is c_e = 1 + t_e/3, t_e the number of triangles through e (tc in parts()). R_e is the effective resistance across e, u_e = 1 * R_e the direct-current fraction through the edge's own unit conductance.
+Candidates: FL: s_e = u_e. FZ1: s_e = z_D^(1 - u_e). Shares weighted by b_e.
+Predictions: PF1: face conductances add parallel paths, lower u_e, raise the exponent and lower the share, so FZ1 median signed error at A 5..40 is below NZ1's +8.6 % (less over-binding). PF2: the same lowering makes 4He worse than NZ1's -16.0 % (more negative), since 4He is under-bound. PF3: FZ1 is not supported by the verdict rule (light nuclei within 5 % fails on 4He). PF4: FL fails (whole-population median signed below -10 %).

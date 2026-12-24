@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sambataro-sandulescu2015-four-body",
+  "type": "article",
+  "title": "Four-body correlations in nuclei",
+  "author": [
+    {
+      "family": "Sambataro",
+      "given": "M."
+    },
+    {
+      "family": "Sandulescu",
+      "given": "N."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1501.04017",
+  "note": "Referenced source (text withheld, fair use): library/sambataro-sandulescu2015-four-body/. Uploaded copy: 1501.04017v1.pdf."
+}

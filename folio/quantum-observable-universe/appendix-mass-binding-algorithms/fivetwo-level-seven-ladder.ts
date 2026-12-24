@@ -3,11 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fivetwo-level-seven-ladder",
   lean: {
-    ref: "qou:QOU.QBeta.FiveTwoLevelSevenLadder.sum_of_numerators",
+    ref: "qou:FiveTwoLevelSevenLadder.level_seven_ladder",
     validation: "not_checked",
   },
   title:
-    "The level-seven ladder: three five-term instances give the three $\\mathbb{Q}(\\zeta_7)^{+}$ numerators, with the $7$ supplied by the quadratic residues mod $7$",
+    "The level-seven ladder: three five-term instances give the three $\\mathbb{Q}(\\zeta_7)^{+}$ numerators, with the $7$ the determinant of the reflected system",
   tags: [
     "five-two",
     "level-seven",
@@ -23,7 +23,7 @@ export default proposition({
       date: "2026-08-19",
       body:
         "**Proved sorry-free** over a generic `CommRing` — Lean " +
-        "`QOU.QBeta.FiveTwoLevelSevenLadder.sum_of_numerators`, with " +
+        "`FiveTwoLevelSevenLadder.sum_of_numerators`, with " +
         "`numerators_of_five_term` supplying the three numerators " +
         "individually and `numerators_original_form` restating them. `L` is " +
         "an **abstract** function and the reflection identities are explicit " +

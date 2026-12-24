@@ -1,0 +1,75 @@
+{
+  "inputs": {
+    "m_pi_MeV": "139.57039",
+    "m_N_model_MeV": "938.910134145244"
+  },
+  "eps_F_MeV": "24.0695234532118",
+  "P1_a_kin_MeV": "8.02317448440394",
+  "P2_A_times_meanfield_Delta3_even_MeV": "32.0926979376158",
+  "P1_comparison": {
+    "A4-300": {
+      "n": 2540,
+      "missing_asym_before": "9.93520",
+      "missing_asym_after_kin": "1.91202",
+      "mean_signed_pct_before": "-15.4097",
+      "mean_signed_pct_after": "-18.7811",
+      "mean_abs_pct_before": "15.9040",
+      "mean_abs_pct_after": "18.7831"
+    },
+    "A4-16": {
+      "n": 63,
+      "missing_asym_before": "9.41256",
+      "missing_asym_after_kin": "1.38938",
+      "mean_signed_pct_before": "-0.388127",
+      "mean_signed_pct_after": "-17.7524",
+      "mean_abs_pct_before": "14.8911",
+      "mean_abs_pct_after": "17.8319"
+    },
+    "A17-56": {
+      "n": 327,
+      "missing_asym_before": "9.60779",
+      "missing_asym_after_kin": "1.58461",
+      "mean_signed_pct_before": "-12.2313",
+      "mean_signed_pct_after": "-16.0438",
+      "mean_abs_pct_before": "13.2768",
+      "mean_abs_pct_after": "16.0438"
+    },
+    "A57-150": {
+      "n": 1083,
+      "missing_asym_before": "9.78229",
+      "missing_asym_after_kin": "1.75912",
+      "mean_signed_pct_before": "-15.2191",
+      "mean_signed_pct_after": "-17.6507",
+      "mean_abs_pct_before": "15.2191",
+      "mean_abs_pct_after": "17.6507"
+    },
+    "A151-300": {
+      "n": 1067,
+      "missing_asym_before": "10.2236",
+      "missing_asym_after_kin": "2.20041",
+      "mean_signed_pct_before": "-17.4641",
+      "mean_signed_pct_after": "-20.8282",
+      "mean_abs_pct_before": "17.4641",
+      "mean_abs_pct_after": "20.8282"
+    }
+  },
+  "P2_P3_residual_Delta3_medians": {
+    "N_even_A": "105.236853650000",
+    "N_even_sqrtA": "11.5224906977583",
+    "N_odd_A": "63.1717002000000",
+    "N_odd_sqrtA": "6.95371410802518",
+    "Z_odd_A": "68.4926131500000",
+    "Z_odd_sqrtA": "8.03672569345153",
+    "Z_even_A": "115.706487700000",
+    "Z_even_sqrtA": "13.0071999977510"
+  },
+  "P2_N_A*(even-odd)_median_diff": "42.0651534500000",
+  "P2_Z_A*(even-odd)_median_diff": "47.2138745500000",
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:53:05.910991+00:00",
+  "scriptFile": "pauli_ladder_probe.py",
+  "scriptHash": "b16f63fb7dca",
+  "commitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d"
+}

@@ -39,7 +39,7 @@ LaTeX label: `lem:branching-genericity`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset QOU.Mathlib QOU.Mathlib.SYTBeta
+open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio QOU.Mathlib.SYTBeta
 
 variable {F : Type*} [Field F]
 
@@ -126,7 +126,7 @@ the shift each contribute one.  Hence **no** other β equals `β_i + 1`: rows ab
 
 `betaR_lt` alone does not give this.  It says the β are strictly decreasing, which allows
 `β_{i−1} = β_i + 1`; ruling that out is exactly what addability buys, and it is what discharges the
-`hne` hypothesis of `QOU.Mathlib.sum_prod_qratio_weighted` — the hypothesis whose failure would make
+`hne` hypothesis of `LagrangeCoeffSum.sum_prod_qratio_weighted` — the hypothesis whose failure would make
 a summand `0/0`. -/
 theorem betaR_ne_succ_of_addable {r : ℕ} {μ : YoungDiagram} {i b : ℕ}
     (hs : IsAddableCell μ (i, μ.rowLen i)) (hi : i < r) (hb : b < r) (hbi : b ≠ i) :
@@ -175,7 +175,7 @@ theorem sum_schurPrincipal_addCellOrSelf (Q : F) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1)
           QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCellOrSelf μ (a, μ.rowLen a)) else 0))
       = (∑ k ∈ Finset.range r, Q ^ k) * QOU.QBeta.WenzlWeight.schurPrincipal r Q μ := by
   classical
-  have hkey := QOU.Mathlib.sum_eq_bracket_mul_of_qratio_scaling
+  have hkey := LagrangeCoeffSum.sum_eq_bracket_mul_of_qratio_scaling
     (s := Finset.range r) (v := fun i => Q ^ betaR r μ i)
     (betaR_pow_injOn hQ0 hgen r μ) (fun i _ => pow_ne_zero _ hQ0) hQ0 hQ1
     (fun a => if IsAddableCell μ (a, μ.rowLen a) then

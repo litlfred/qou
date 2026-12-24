@@ -85,11 +85,13 @@ sys.path.insert(0, str(ROOT / "computations"))
 # at the end of main(); without it the script died on its last line and its
 # witness could never be regenerated (bean qou-4383).
 import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
-DPS = 40
-mp.mp.dps = DPS
-Q0S = "1.1099785827513808075916690956107688798744991218736"
-Q0 = mp.mpf(Q0S)
+DPS = 85
+set_compute_dps(DPS)
+Q0 = q_at(DPS)
+Q0S = mp.nstr(Q0, 50)
 Z_MARKOV = Q0**3 / (Q0**2 + 1)                     # convention D
 
 # ── FRAME MISMATCH, VERIFIED 2026-09-07 (bean qou-4383) ────────────────
@@ -118,8 +120,8 @@ Z_MARKOV = Q0**3 / (Q0**2 + 1)                     # convention D
 # witnesses should be read in the grouped frame instead, is a call for whoever
 # owns that derivation. Flagged rather than changed.
 T_P = mp.mpf("1.1457596924573008697")
-T_N = mp.mpf(json.loads((Path(__file__).resolve().parents[1] / "cross-check-trM-wenzl-lr-1ppb.witness.json").read_text())["rows"][7]["value_a"])
-R_HOMOG = mp.mpf("0.7019932570132013577923154")    # derived symbolically earlier
+T_N = mp.mpf(json.loads((Path(__file__).resolve().parents[1] / "cross-check-trM-wenzl-lr-1ppb.witness.json").read_text(encoding="utf-8"))["rows"][7]["value_a"])
+R_HOMOG = mp.mpf(str(json.loads((HERE / "qbeta-chain-closed-form.witness.json").read_text(encoding="utf-8"))["parameters"]["r_at_q0"]))  # derived symbolically earlier
 
 PURE_P = {2: "0.804315578262543954", 3: "0.56462411245097933",
           4: "0.396362319687651834"}
@@ -271,17 +273,21 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out_p = HERE / "qbeta-mixed-chain-closed-form.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton",
-            q0_anchor_reason="experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin", q0_value=Q0S)
-        # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
-        # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
-        json.dump(witness, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton",
+        q0_anchor_reason="experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin", q0_value=Q0S)
+    # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
+    # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if ok else 1
 

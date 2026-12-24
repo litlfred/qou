@@ -5,6 +5,8 @@ import HeckeTemperleyLieb.QHookBound
 
 The `O(1/√k)` rate class of `HeckeTemperleyLieb.QHookBound`, kept inside the
 transcendental boundary because it is stated with `Real.sqrt` (bean `qou-dk7p`).
+
+Archimedean step: T2 ConvergenceRate (the `O(1/√k)` rate class is stated with `Real.sqrt`; the hook bound itself is algebraic).
 -/
 
 namespace QOU.Archimedean.QHookBound

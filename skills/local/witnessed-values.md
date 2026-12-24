@@ -1,6 +1,8 @@
 ---
 name: witnessed-values
 roles: [reader, collaborator, owner]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Witnessed Values Skill
@@ -243,7 +245,6 @@ via a sibling codemod
 
 ```lean
 volume     := 2.029883212819307  -- :leanval[Vol_4_1]{precision=15}
-mostow_gap := 0.5                -- :leanval[mostow_gap_4_1]{precision=1}
 show (0 : ℝ) < 2.029883212819307  -- :leanval[Vol_4_1]{precision=15}
 ```
 

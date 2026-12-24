@@ -1,0 +1,158 @@
+{
+ "F1": {
+  "0": {
+   "regina": "T x I / [ 2,1 | 1,1 ]",
+   "H1": "Z",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 0.0
+  },
+  "1": {
+   "regina": null,
+   "H1": "0",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 0.0
+  },
+  "-1": {
+   "regina": "SFS [S2: (2,1) (3,1) (7,-6)]",
+   "H1": "0",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 0.0
+  },
+  "2": {
+   "regina": null,
+   "H1": "Z_2",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 0.0
+  },
+  "-2": {
+   "regina": null,
+   "H1": "Z_2",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 0.0
+  },
+  "3": {
+   "regina": null,
+   "H1": "Z_3",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 0.0
+  },
+  "-3": {
+   "regina": null,
+   "H1": "Z_3",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 0.0
+  },
+  "4": {
+   "regina": "SFS [D: (2,1) (2,1)] U/m SFS [D: (2,1) (3,1)], m = [ 0,1 | 1,0 ]",
+   "H1": "Z_4",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 5.318545822281868e-05
+  },
+  "-4": {
+   "regina": "SFS [D: (2,1) (2,1)] U/m SFS [D: (2,1) (3,1)], m = [ 0,1 | 1,0 ]",
+   "H1": "Z_4",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 3.013399091783553e-07
+  },
+  "5": {
+   "regina": null,
+   "H1": "Z_5",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 9,
+   "snappy_volume": 0.981368828892231
+  },
+  "-5": {
+   "regina": null,
+   "H1": "Z_5",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 9,
+   "snappy_volume": 0.981368828892232
+  }
+ },
+ "F2": {
+  "(1, 1, 1)": {
+   "regina": "S3/P120",
+   "H1": "0",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 5,
+   "snappy_volume": -5.079456386059e-07
+  },
+  "(1, 1, -1)": {
+   "regina": null,
+   "H1": "0",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 1.5543122344752192e-15
+  },
+  "(1, -1, 1)": {
+   "regina": "SFS [S2: (2,1) (3,1) (7,-6)]",
+   "H1": "0",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 1.1102230246251565e-15
+  },
+  "(1, -1, -1)": {
+   "regina": "SFS [S2: (2,1) (3,1) (7,-6)]",
+   "H1": "0",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": -1.1102230246251565e-16
+  },
+  "(-1, 1, 1)": {
+   "regina": "SFS [S2: (2,1) (3,1) (7,-6)]",
+   "H1": "0",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": -4.440892098500626e-16
+  },
+  "(-1, 1, -1)": {
+   "regina": "SFS [S2: (2,1) (3,1) (7,-6)]",
+   "H1": "0",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 6.106226635438361e-16
+  },
+  "(-1, -1, 1)": {
+   "regina": "SFS [S2: (2,1) (3,1) (7,-6)]",
+   "H1": "0",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 7,
+   "snappy_volume": 7.771561172376096e-16
+  },
+  "(-1, -1, -1)": {
+   "regina": "S3/P120",
+   "H1": "0",
+   "closed": true,
+   "valid": true,
+   "simplified_tets": 5,
+   "snappy_volume": 1.19533943998551e-06
+  }
+ }
+}

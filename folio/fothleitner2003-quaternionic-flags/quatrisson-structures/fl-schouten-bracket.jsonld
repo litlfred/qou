@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-schouten-bracket",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fl-schouten-bracket",
+  "kind": "proposition",
+  "title": "Proposition 3.2 (The Schouten bracket)",
+  "proofs": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-schouten-bracket"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/vaisman1994"
+  ],
+  "leanRef": "fothleitner2003:FothLeitner2003.Multivector.schouten_bracket",
+  "text": "fl-schouten-bracket.md",
+  "provenance": "authored"
+}

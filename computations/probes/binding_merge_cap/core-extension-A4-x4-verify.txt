@@ -1,0 +1,9 @@
+TOL 1.0e-25 dps 40
+V9V8V1V4V2V5V7V9V5 merges 8 classical_fail [] min char (3, (2, 1)) 0.002894904207 n cells 48 n<0 0
+V9V9V1V4V2V5V7V7V5 merges 8 classical_fail [] min char (4, (2, 2)) 0.003280010008 n cells 48 n<0 0
+V9V1V4V2V5V7V7V9V5 merges 8 classical_fail [] min char (3, (2, 1)) 0.003280010008 n cells 48 n<0 0
+V9V1V4V2V5V7V9V7V5 merges 8 classical_fail [] min char (3, (2, 1)) 0.003417987176 n cells 48 n<0 0
+V1V4V2V5V7V7V9V8V5 merges 8 classical_fail [] min char (3, (2, 1)) 0.002896086755 n cells 48 n<0 0
+V1V4V2V5V7V7V9V9V5 merges 8 classical_fail [] min char (3, (2, 1)) 0.003280010008 n cells 48 n<0 0
+V1V4V2V5V7V9V7V9V5 merges 8 classical_fail [] min char (3, (2, 1)) 0.003417987176 n cells 48 n<0 0
+V1V4V2V5V7V9V8V7V5 merges 8 classical_fail [] min char (3, (2, 1)) 0.002894904207 n cells 48 n<0 0

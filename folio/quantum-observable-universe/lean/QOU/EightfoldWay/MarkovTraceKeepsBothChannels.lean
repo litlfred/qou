@@ -1,5 +1,5 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Commute
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -19,91 +19,102 @@ A Markov trace with parameter `z` has `tr 1 = 1`, `tr σ = z`, so on `a + bσ` i
 * `trace_sym_eq_zero_iff` — `tr_z p₊ = 0` iff `z = -q⁻¹`.
 * `zD_trace_sign`, `zD_trace_sym` — at convention D, `z_D = q³/(q² + 1)`, the weights are
   `q²/(q² + 1)²` and `(q⁴ + q² + 1)/(q² + 1)²`.
-* `zD_keeps_both` — for `q ≠ 0`, `q² + 1 ≠ 0`, `q⁴ + q² + 1 ≠ 0`, both weights are nonzero.
+* `zD_keeps_both` — for `q`, `q² + 1`, `q⁴ + q² + 1` units (in a nonzero ring), both weights are
+  nonzero.
 
 So convention D keeps both channels and does not choose between them. This is a scope-(a)
 negative: it says the Markov trace at `z_D` does not supply the choice, not that no
 construction does. The one trace that does kill a channel, the augmentation `z = q`, kills
 the Fermi channel, which is the opposite of what matter needs.
 
-Base ring: a generic field `K` (§7c). No empirical input.
+Base ring: a generic commutative ring `K` (§7c), with `q`, `q² + 1` units (over a field:
+`q ≠ 0`, `q² + 1 ≠ 0`); `x⁻¹` and `a / b` are `Ring.inverse x` and `a * Ring.inverse b`. No empirical input.
 -/
 
 namespace QOU.EightfoldWay.MarkovTraceKeepsBothChannels
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Markov trace with parameter `z` on `a + b σ ∈ H₂(q)`. -/
 def tr (z a b : K) : K := a + b * z
 
 /-- `tr_z p₋`, with `p₋ = (q - σ)/(q + q⁻¹)`. -/
-def trSign (q z : K) : K := tr z (q / (q + q⁻¹)) (-1 / (q + q⁻¹))
+noncomputable def trSign (q z : K) : K :=
+  tr z (q * Ring.inverse (q + Ring.inverse q)) (-1 * Ring.inverse (q + Ring.inverse q))
 
 /-- `tr_z p₊`, with `p₊ = (σ + q⁻¹)/(q + q⁻¹)`. -/
-def trSym (q z : K) : K := tr z (q⁻¹ / (q + q⁻¹)) (1 / (q + q⁻¹))
+noncomputable def trSym (q z : K) : K :=
+  tr z (Ring.inverse q * Ring.inverse (q + Ring.inverse q)) (1 * Ring.inverse (q + Ring.inverse q))
 
 /-- Convention D. -/
-def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
+noncomputable def zD (q : K) : K := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
-private theorem two_ne {q : K} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : q + q⁻¹ ≠ 0 := by
-  intro h
-  apply h2
-  have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-  rw [← this, h, mul_zero]
+/-- `(q + q⁻¹)⁻¹ = q/(q² + 1)`. -/
+private theorem inverse_two {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    Ring.inverse (q + Ring.inverse q) = q * Ring.inverse (q ^ 2 + 1) := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hA : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h2
+  have hm : (q + Ring.inverse q) * (q * Ring.inverse (q ^ 2 + 1)) = 1 := by
+    linear_combination hA + Ring.inverse (q ^ 2 + 1) * h1
+  exact Ring.inverse_unit (⟨_, _, hm, by rw [mul_comm]; exact hm⟩ : Kˣ)
 
-theorem trace_sign_eq_zero_iff {q : K} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (z : K) :
+theorem trace_sign_eq_zero_iff {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (z : K) :
     trSign q z = 0 ↔ z = q := by
-  have hs := two_ne hq h2
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hA : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h2
   unfold trSign tr
+  rw [inverse_two hq h2]
   constructor
   · intro h
-    have h' : (q - z) / (q + q⁻¹) = 0 := by rw [← h]; ring
-    have : q - z = 0 := (div_eq_zero_iff.mp h').resolve_right hs
-    linear_combination -this
+    linear_combination (-(q + Ring.inverse q)) * h + (q - z) * hA + (q - z) * Ring.inverse (q ^ 2 + 1) * h1
   · rintro rfl
-    field_simp
     ring
 
-theorem trace_sym_eq_zero_iff {q : K} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (z : K) :
-    trSym q z = 0 ↔ z = -q⁻¹ := by
-  have hs := two_ne hq h2
+theorem trace_sym_eq_zero_iff {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (z : K) :
+    trSym q z = 0 ↔ z = -Ring.inverse q := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hA : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h2
   unfold trSym tr
+  rw [inverse_two hq h2]
   constructor
   · intro h
-    have h' : (q⁻¹ + z) / (q + q⁻¹) = 0 := by rw [← h]; ring
-    have : q⁻¹ + z = 0 := (div_eq_zero_iff.mp h').resolve_right hs
-    linear_combination this
+    linear_combination (q + Ring.inverse q) * h - (Ring.inverse q + z) * hA -
+      (Ring.inverse q + z) * Ring.inverse (q ^ 2 + 1) * h1
   · rintro rfl
-    field_simp
     ring
 
-theorem zD_trace_sign {q : K} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    trSign q (zD q) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
-  have hs := two_ne hq h2
+theorem zD_trace_sign {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    trSign q (zD q) = q ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ 2) := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hA : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h2
   unfold trSign tr zD
-  field_simp
-  ring
+  rw [inverse_two hq h2, ← Ring.inverse_pow]
+  linear_combination (-(Ring.inverse (q ^ 2 + 1))*q^2) * hA
 
-theorem zD_trace_sym {q : K} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    trSym q (zD q) = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-  have hs := two_ne hq h2
+theorem zD_trace_sym {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    trSym q (zD q) = (q ^ 4 + q ^ 2 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2) := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hA : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h2
   unfold trSym tr zD
-  field_simp
-  ring
+  rw [inverse_two hq h2, ← Ring.inverse_pow]
+  linear_combination ((Ring.inverse (q ^ 2 + 1))) * h1 + (-(Ring.inverse (q ^ 2 + 1))) * hA
 
 /-- Convention D gives both two-strand channels nonzero weight. -/
-theorem zD_keeps_both {q : K} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+theorem zD_keeps_both [Nontrivial K] {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     trSign q (zD q) ≠ 0 ∧ trSym q (zD q) ≠ 0 := by
   rw [zD_trace_sign hq h2, zD_trace_sym hq h2]
-  exact ⟨div_ne_zero (pow_ne_zero 2 hq) (pow_ne_zero 2 h2),
-    div_ne_zero h4 (pow_ne_zero 2 h2)⟩
+  have hi : IsUnit (Ring.inverse ((q ^ 2 + 1) ^ 2)) := by
+    rw [Ring.inverse_of_isUnit (h2.pow 2)]; exact Units.isUnit _
+  exact ⟨((hq.pow 2).mul hi).ne_zero, (h4.mul hi).ne_zero⟩
 
 /-- The two weights sum to `1` for every `z` (the trace of `p₊ + p₋ = 1`). -/
-theorem trSign_add_trSym {q : K} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (z : K) :
+theorem trSign_add_trSym {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (z : K) :
     trSign q z + trSym q z = 1 := by
-  have hs := two_ne hq h2
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hA : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h2
   unfold trSign trSym tr
-  field_simp
-  ring
+  rw [inverse_two hq h2]
+  linear_combination ((Ring.inverse (q ^ 2 + 1))) * h1 + (1) * hA
 
 end QOU.EightfoldWay.MarkovTraceKeepsBothChannels

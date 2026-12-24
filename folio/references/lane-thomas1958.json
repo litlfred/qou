@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lane-thomas1958",
+  "type": "article-journal",
+  "title": "R-Matrix Theory of Nuclear Reactions",
+  "author": [
+    {
+      "family": "Lane",
+      "given": "A. M."
+    },
+    {
+      "family": "Thomas",
+      "given": "R. G."
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "30",
+  "issue": "2",
+  "page": "257-353",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "DOI": "10.1103/RevModPhys.30.257",
+  "URL": "https://doi.org/10.1103/RevModPhys.30.257"
+}

@@ -1,0 +1,139 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T21:41:11.635186+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
+  "assertions": [
+    {
+      "name": "base_ground_state_mean",
+      "computed": "4.47",
+      "expected": "4.47",
+      "passed": true,
+      "source": "strong-ground-state-placement.witness.json ground_state mean 4.4772 %"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 27,
+  "computation": "strong-light-pauli",
+  "scriptFile": "probe.py",
+  "scriptHash": "9887932c1ad1",
+  "scriptCommitSha": "cc4a3050b9ec22ff9118b16a9b8f5d4d7d0e49aa",
+  "precisionMetadata": {
+    "compute_dps": 50,
+    "output_dps": 60,
+    "guard_digits": -10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/strong_light_pauli/probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/strong_light_pauli/probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): derived Pauli ladder (eps_F at the FCC core, Yukawa fold g(A)) subtracted from the strong ground-state base and the p_pref row; nothing wired.",
+  "id": "strong-light-pauli",
+  "prereg": "PREREGISTRATION.md",
+  "eps_F_fcc_MeV": "35.02305653",
+  "n": 2542,
+  "variants": {
+    "G": {
+      "mean_abs_pct": "4.4772",
+      "median_abs_pct": "3.34665",
+      "weighted_abs_pct": "3.25463",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "26.362",
+        "A_17_to_56": "5.1494",
+        "A_57_to_150": "-2.6166",
+        "A_151_plus": "-2.9997"
+      },
+      "far_light_mean_abs_pct": "48.138",
+      "O16_pct": "20.226",
+      "residual_projection_MeV_diagnostic_only": {
+        "vol": "1.7855",
+        "surf": "-4.8961",
+        "asym": "-12.676",
+        "coul": "-0.05043"
+      }
+    },
+    "G+L": {
+      "mean_abs_pct": "6.5375",
+      "median_abs_pct": "6.29299",
+      "weighted_abs_pct": "6.45187",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "3.6554",
+        "A_17_to_56": "1.2157",
+        "A_57_to_150": "-5.4032",
+        "A_151_plus": "-7.0308"
+      },
+      "far_light_mean_abs_pct": "23.089",
+      "O16_pct": "20.226",
+      "residual_projection_MeV_diagnostic_only": {
+        "vol": "1.8846",
+        "surf": "-5.333",
+        "asym": "-3.391",
+        "coul": "-0.052583"
+      }
+    },
+    "P+L": {
+      "mean_abs_pct": "7.21071",
+      "median_abs_pct": "7.30622",
+      "weighted_abs_pct": "7.47408",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "-7.8711",
+        "A_17_to_56": "-2.2827",
+        "A_57_to_150": "-6.3211",
+        "A_151_plus": "-8.1856"
+      },
+      "far_light_mean_abs_pct": "12.05",
+      "O16_pct": "20.226",
+      "residual_projection_MeV_diagnostic_only": {
+        "vol": "1.5006",
+        "surf": "-3.7939",
+        "asym": "-1.382",
+        "coul": "-0.028663"
+      }
+    },
+    "P": {
+      "mean_abs_pct": "4.67805",
+      "median_abs_pct": "4.13942",
+      "weighted_abs_pct": "4.03482",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "14.836",
+        "A_17_to_56": "1.651",
+        "A_57_to_150": "-3.5345",
+        "A_151_plus": "-4.1545"
+      },
+      "far_light_mean_abs_pct": "35.039",
+      "O16_pct": "20.226",
+      "residual_projection_MeV_diagnostic_only": {
+        "vol": "1.4016",
+        "surf": "-3.357",
+        "asym": "-10.667",
+        "coul": "-0.02651"
+      }
+    }
+  },
+  "predictions": {
+    "P1_light_below_10": true,
+    "P2_far_light_halves": true,
+    "P3_heavy_drop_3_to_8": true,
+    "P4_asym_within_4": true,
+    "P5_O16_unchanged": true
+  },
+  "light_pass": true
+}

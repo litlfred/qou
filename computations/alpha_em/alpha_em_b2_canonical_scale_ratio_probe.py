@@ -149,7 +149,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -172,7 +171,7 @@ try:
 except Exception:
     q_at = None
 
-mp.mp.dps = 60  # 50 target + 10 guard
+_WORK_DPS = 60  # 50 target + 10 guard
 SHAPE = (4, 1)
 N = 5
 
@@ -272,6 +271,11 @@ def frac_log5(x):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" B2 tau-scale: normalization-independent restatement of "
           "25 = deg(5-isogeny)^2?")
@@ -334,7 +338,7 @@ def main() -> int:
         f"invariantForm_pullback_smul) — full normalization-freedom of the "
         f"magnitude is impossible with two pins; the third scale IS the "
         f"tau-scale gate",
-        computed=abs(c4_t / c4_0 - expected_factor), expected=0.0,
+        computed=abs(c4_t / c4_0 - expected_factor), expected="0",
         tolerance="1e-40")
 
     # ---- K2: theta_5 — the conditional invariant restatement ---------------
@@ -350,7 +354,7 @@ def main() -> int:
         f"narrowing, Markov leg UNVERIFIED) theta_5 is gauge-invariant and "
         f"'25 = deg^2' restates normalization-independently as theta_5 = 0. "
         f"CONDITIONAL, not derived; H5's Markov leg is tested next",
-        computed=theta5, expected=0.0, tolerance="5e-5")
+        computed=theta5, expected="0", tolerance="5e-5")
 
     # ---- K3: Markov-side canonical pins ------------------------------------
     # (a) Jones-Markov y_(4,1)(q0) — corpus-canonical producer.
@@ -413,7 +417,7 @@ def main() -> int:
         f"corpus-STRICT presentation, dictionary T = q*sigma exact "
         f"({dict_ok}); its two unverified convention legs NAMED "
         f"(tableau-0 = T^lam; Hoefsmit-natural = Murphy-unitriangular)",
-        computed=[float(y41), float(w41), float(gamma_anchor)],
+        computed=[mp.nstr(y41, 30), mp.nstr(w41, 30), mp.nstr(gamma_anchor, 30)],
         expected="three declared intrinsic candidates", tolerance=None)
 
     # F1: mutual 5-class inequivalence
@@ -432,7 +436,7 @@ def main() -> int:
         f"> 1e-3: the intrinsic Markov candidates are MUTUALLY "
         f"INEQUIVALENT mod 5^Z; there is no unique canonical Markov "
         f"5-class, so H5's Markov leg FAILS for the declared pin menu",
-        computed=[float(d) for d in pair_dev], expected="all > 1e-3",
+        computed=[mp.nstr(d, 30) for d in pair_dev], expected="all > 1e-3",
         tolerance="1e-3")
 
     # F2: structural — trace pins transmit no module scale.
@@ -455,7 +459,7 @@ def main() -> int:
         f"form scale cancels — the canonical trace normalizations (a),(b) "
         f"are ALGEBRA scalars and transmit NO canonical scale to the module "
         f"Gram entering c. A trace pin is not a module pin (structural)",
-        computed=adj_dev, expected=0.0, tolerance="1e-45")
+        computed=adj_dev, expected="0", tolerance="1e-45")
 
     # ---- K4: does the 25 survive the declared pins? (per-pin rows) ---------
     # Replacing entry-[0,0]=1 by pin p rescales G_M by lam_p = p (the
@@ -635,23 +639,29 @@ def main() -> int:
     }
     out = os.path.join(str(_HERE),
                        "alpha-em-b2-canonical-scale-ratio.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        # `default=str` is what lets an mpf reach the file at full precision;
-        # without it this hand-rolled dump raises "Object of type mpf is not
-        # JSON serializable" and the producer is forced to float() its results
-        # at the assertion, throwing the digits away. This is the same
-        # serialization the canonical WitnessBuilder path uses
-        # (qou_substrate/witness.py).
-        json.dump(witness, f, indent=2, default=str)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    # `default=str` is what lets an mpf reach the file at full precision;
+    # without it this hand-rolled dump raises "Object of type mpf is not
+    # JSON serializable" and the producer is forced to float() its results
+    # at the assertion, throwing the digits away. This is the same
+    # serialization the canonical WitnessBuilder path uses
+    # (qou_substrate/witness.py).
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+        default=str,
+    )
     print("witness ->", out)
     return 0 if all_passed else 1
 

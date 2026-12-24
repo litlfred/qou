@@ -1,6 +1,21 @@
-*The tensor product of the fundamental triplet and its conjugate
-decomposes as $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8}
-\oplus \mathbf{1}$, yielding the :refterm[meson]{#categorical-meson} octet and the flavor singlet.*
+*Let $V$ be free of rank $3$ over a commutative ring $R$. The tensor product of the fundamental triplet and its conjugate
+splits canonically as $V \otimes V^* = \operatorname{im} c \oplus \ker e$,
+the image of coevaluation and the kernel of evaluation, of ranks $1$
+and $8 = (\operatorname{rk} V)^2 - 1$, whenever the scalar $e \circ c$ is a unit: the flavor singlet and the octet.
+The octet is irreducible, so the splitting is
+$\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$
+into irreducibles, in each of these settings:*
+
+1. *$\mathrm{SL}(V)$ over $R$, when $3$ is a unit of $R$: the stable submodules of $\ker e$ are exactly the $I(V \otimes V^*) \cap \ker e$, for $I$ an ideal of $R$. Over a field these are $0$ and $\ker e$.*
+2. *$\mathrm{SU}(3)$ over $\mathbb{C}$: the only stable complex subspaces of $\ker e$ are $0$ and $\ker e$.*
+3. *$U_q(\mathfrak{sl}_3)$ over $R$, when $q$ and $[3]_q = q^2 + 1 + q^{-2}$ are units of $R$: the submodules of $V \otimes V^*$ are exactly the $I \cdot \ker e \oplus J \cdot \operatorname{im} c$, for $I$ and $J$ ideals of $R$. So for every real $q \neq 0$ the only submodules of $\ker e$ are $0$ and $\ker e$.*
+
+> **Scope.** The idempotent algebra of the splitting is valid in any linear
+> category over a commutative ring. Items 1 to 3 hold for $V$ of any rank
+> $n \ge 1$, with $3$ replaced by $n$, $8$ by $n^2 - 1$ and $[3]_q$ by
+> $[n]_q = q^{n-1} + q^{n-3} + \cdots + q^{1-n}$. No condition is put on the order of $q$.
+> The weight table below follows from the narrative argument of the proof.
+> The decomposition under $\mathrm{SU}(3)$ is classical \cite{fulton-harris1991}.
 
 A meson is a quark--antiquark bound state.  In the flavor
 $\mathrm{SU}(3)_{\mathrm{f}}$ classification, a quark transforms in the fundamental
@@ -60,13 +75,15 @@ acts on $V^{\otimes 3}$ by Schur--Weyl duality, which is the baryon side.
 The idempotent algebra holds in any $k$-linear category: given
 $c\colon U \to W$ and $e\colon W \to U$ with $e \circ c = d \cdot 1_U$ and
 $d \neq 0$, the maps $p$ and $1 - p$ are complementary idempotents,
-$p \circ c = c$, $e \circ p = e$, and $e \circ (1 - p) = 0$.  The octet is not
-proved irreducible here, and
-$U_q(\mathfrak{sl}_3)$ is not constructed.
+$p \circ c = c$, $e \circ p = e$, and $e \circ (1 - p) = 0$.  The octet carries the
+action of $U_q(\mathfrak{sl}_3)$ on $V \otimes V^* = \operatorname{End}(V)$ given by the
+coproduct $\Delta(E_i) = E_i \otimes K_i + 1 \otimes E_i$,
+$\Delta(F_i) = F_i \otimes 1 + K_i^{-1} \otimes F_i$ and the antipode, with the generators in the
+vector representation. By item 3 it is irreducible.
 
 **Conditional on $N = 3$.**
-This decomposition requires the flavor fundamental to be
-three-dimensional ($N = 3$).  The $N = 3$ question is
+This decomposition requires a three-dimensional fundamental
+($N = 3$): the rank-three object $W$, read as the colour triple, or the derived approximate flavour triple.  The $N = 3$ question is
 the chapter's central open problem.  The tensor decomposition itself
 is a theorem of $\mathrm{SU}(3)$ representation theory; its applicability
 to QOU depends on resolving how the three-dimensional flavor space

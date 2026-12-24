@@ -9,11 +9,11 @@ by its compatibility with the Frobenius-Hopf :refterm[aether]{#aether} axioms ac
 every sub-tensor-factor of $A^{\otimes n}$, not by an additive
 combination of local pieces.
 
-## Necessity of dropping locality
+**Necessity of dropping locality**
 
-Local trivialisation—"screening"—provided the framework's earlier
-explanation of shell closure: that something local at each vortex
-trivialises the full-twist action. That picture carries two flaws:
+A local explanation of shell closure, "screening", would have
+something local at each vortex trivialise the full-twist action.
+That picture carries two flaws:
 
 1. **Anomalous ribbon flux.** A non-trivial ribbon (= framing)
    action on $\Phi_n$ at a non-magic level $n$ would propagate
@@ -23,19 +23,18 @@ trivialises the full-twist action. That picture carries two flaws:
    framing flux. Without a global cancellation mechanism, the
    accumulated flux at the :refterm[descent]{#descent} limit diverges.
 2. **Finite observable mass.** The categorical mass identity is finite:
-   $\mathfrak{m}(\varrho) \in \mathbb{R}$ for every observed
-   hadron. Finite observable mass remains incompatible with
+   $\mathfrak{m}(\varrho) \in \mathbb{R}$ for every observed colour-neutral state. Finite observable mass remains incompatible with
    unbounded framing flux.
 
 The only consistent reconciliation requires global topological
-neutrality at saturation: at $n \in \mathfrak{M}$, the ribbon
+neutrality at saturation: at $n \in \mathfrak{M}$ with $n \geq 8$, the ribbon
 action on $\Phi_n$ evaluates globally to zero (in the centre-of-the-braid-group sense), not locally trivialised by some spectator structure.
 This forms precisely the
-[categorical neutrality of saturated shells](#prop:categorical-neutrality-saturated-shells)
+[categorical neutrality of saturated shells](#conj:categorical-neutrality-saturated-shells)
 statement. It provides the structural reason a non-trivial action
 cannot coexist with finite mass at saturated $n$.
 
-## The categorical-functor view
+**The categorical-functor view**
 
 In the language of monoidal functors, $\Phi_n$ is
 
@@ -58,19 +57,19 @@ section, rather than a colimit of local pieces, enforces the
 aether-level constraint that the central action vanishes at
 saturated $n$.
 
-## Implications for the conjecture
+**Implications for the conjecture**
 
 [Mass endomorphism conjecture](#conj:mass-endomorphism) (the open
-problem of finding a closed-form NF for $\Phi_{\mathrm{mass}}$) is
-correspondingly reframed. The conjecture is no longer "find the
-local NF generators and combine". It becomes "find the categorical
-global section that satisfies the saturated-shell global-neutrality
-constraint". The reframing constructs the magic-number ladder as a
+problem of finding a closed-form NF for $\Phi_{\mathrm{mass}}$) takes
+the following form in this view: find the categorical global
+section that satisfies the saturated-shell global-neutrality
+constraint, rather than local NF generators combined by tensor
+product. This form constructs the magic-number ladder as a
 structural prediction rather than a numerical phenomenon.
 
 This remark interprets the [mass endomorphism conjecture](#conj:mass-endomorphism) only. It makes no
 new logical claim. The mathematical content resides in the
 saturated-shell
-and [shell-condensation](./homological-shell-condensation.md)
+and [shell-condensation](../mass-archimedean-realisation/homological-shell-condensation.md)
 conjectures, which are themselves conditional on this global-section
 formulation.

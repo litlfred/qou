@@ -8,6 +8,7 @@ import Mathlib.GroupTheory.SpecificGroups.Quaternion
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import QOU.BraidsAndKnots.BurauB3Faithful
 
 /-!
 # QOU.Archimedean.descartes_braid_structure
@@ -383,5 +384,120 @@ theorem thirty_factorization : (30 : ℕ) = 2 * 3 * 5 := by norm_num
 theorem dic3_divides_s5 :
     Fintype.card Dic3 ∣ Fintype.card (Equiv.Perm (Fin 5)) :=
   colour_sectors_in_s5.2.2.1
+
+/-! ## 5. Item 1: faithfulness of `ρ₃` -/
+
+/-- The braiding `QOU.BurauB3.rck` used for `ρ₃` is this file's `rCheckOp`. -/
+theorem rCheckOp_eq_rck {R : Type*} [CommRing R] (q qinv : R) (v : Fin 2 × Fin 2 → R)
+    (i j : Fin 2) :
+    rCheckOp q qinv v (i, j) = QOU.BurauB3.rck q qinv (fun x y => v (x, y)) i j := by
+  fin_cases i <;> fin_cases j <;> simp [rCheckOp, QOU.BurauB3.rck]
+
+/-- **Corollary with item 1** ([`cor:descartes-braid-structure`]): everything in
+`descartes_braid_structure`, together with item 1. The representation
+`ρ₃ : B₃ → GL(V^{⊗3})`, `σ₁ ↦ Ř ⊗ 1`, `σ₂ ↦ 1 ⊗ Ř`, built from the same `Ř`
+(`rCheckOp_eq_rck`), is faithful for generic `q` (`R = ℤ[q, q⁻¹]`), and for any `q`
+for which `q⁻²` generates a Laurent polynomial ring, in particular transcendental `q`.
+The proof finds the Burau representation at `t = q⁻²`, twisted by `q^{writhe}`, inside
+`V^{⊗3}`; the Burau representation of `B₃` is faithful because its `t = -1`
+specialisation `B₃ → SL(2, ℤ)` has kernel `⟨Δ⁴⟩` and `Δ⁴ ↦ t⁶`. -/
+-- Ref: [kassel-turaev2008] Kassel–Turaev, *Braid Groups*, Ch. 3
+theorem descartes_braid_structure_faithful {R : Type*} [CommRing R] {q qinv : R}
+    (hq : q * qinv = 1) :
+    ((braidGen1 q qinv).comp ((braidGen2 q qinv).comp (braidGen1 q qinv)) =
+      (braidGen2 q qinv).comp ((braidGen1 q qinv).comp (braidGen2 q qinv)) ∧
+    Fintype.card Dic3 = 12 ∧
+    dic3Sigma1 * dic3Sigma2 * dic3Sigma1 = dic3Sigma2 * dic3Sigma1 * dic3Sigma2 ∧
+    Subgroup.closure ({dic3Sigma1, dic3Sigma2} : Set Dic3) = ⊤ ∧
+    Function.Surjective dic3ToS3 ∧
+    Fintype.card (Equiv.Perm (Fin 3)) = 6 ∧
+    Fintype.card (Equiv.Perm (Fin 5)) = 120 ∧
+    (∀ c : Fin 3, Function.Injective (colourSectorHom c)) ∧
+    (∀ c₁ c₂ : Fin 3, c₁ ≠ c₂ →
+      ∃ σ : Equiv.Perm (Fin 3),
+        colourSectorHom c₁ σ ∉ (colourSectorHom c₂).range)) ∧
+    (∀ (v : Fin 2 × Fin 2 → R) (i j : Fin 2),
+      rCheckOp q qinv v (i, j) = QOU.BurauB3.rck q qinv (fun x y => v (x, y)) i j) ∧
+    Function.Injective (QOU.BurauB3.rho3 QOU.BurauB3.tL) ∧
+    (∀ (S : Type) [CommRing S] (qU : Sˣ) (φ : LaurentPolynomial ℤ →+* S),
+      Function.Injective φ → φ (LaurentPolynomial.T 1) = ((qU⁻¹ : Sˣ) : S) ^ 2 →
+      Function.Injective (QOU.BurauB3.rho3 qU)) :=
+  ⟨descartes_braid_structure hq, rCheckOp_eq_rck q qinv,
+    QOU.BurauB3.rho3_generic_injective,
+    fun _ _ qU φ hφ hT => QOU.BurauB3.rho3_injective qU φ hφ hT⟩
+
+/-! ## 5. The statement of `cor:descartes-braid-structure`
+
+The narrative takes `ψ(σ₁) = β` and `ψ(σ₂) = α²β`, with `α = a 1` and `β = xa 0` in
+`QuaternionGroup 3` (so `α³ = β² = a³` is the central element `-I` and `βαβ⁻¹ = α⁻¹`).
+In Mathlib's convention `a i * xa j = xa (j - i)`, so `α²β = xa 4`. The generator
+`dic3Sigma2 = xa 2 = βα²` used above is the conjugate choice; the statement below uses
+`xa 4`, which is the element of the narrative. -/
+
+/-- The narrative's `ψ(σ₂) = α²β`. -/
+def dic3Psi2 : Dic3 := QuaternionGroup.xa 4
+
+theorem dic3Psi2_eq : dic3Psi2 = dic3GenA ^ 2 * dic3GenX := by decide
+
+/-- `ψ(σ₁) = β`, `ψ(σ₂) = α²β` satisfy the braid relation, generate `Dic₃`, and map
+to the transpositions `(0 1)` and `(1 2)` of `S₃`. -/
+theorem dic3Psi_braid_closure_image :
+    dic3Sigma1 * dic3Psi2 * dic3Sigma1 = dic3Psi2 * dic3Sigma1 * dic3Psi2 ∧
+    Subgroup.closure ({dic3Sigma1, dic3Psi2} : Set Dic3) = ⊤ ∧
+    dic3ToS3 dic3Sigma1 = Equiv.swap 0 1 ∧
+    dic3ToS3 dic3Psi2 = Equiv.swap 1 2 := by
+  refine ⟨by decide, ?_, by decide, by decide⟩
+  rw [eq_top_iff]
+  intro g _hg
+  have h1 : dic3Sigma1 ∈ Subgroup.closure ({dic3Sigma1, dic3Psi2} : Set Dic3) :=
+    Subgroup.subset_closure (by simp)
+  have h2 : dic3Psi2 ∈ Subgroup.closure ({dic3Sigma1, dic3Psi2} : Set Dic3) :=
+    Subgroup.subset_closure (by simp)
+  -- `σ₁ ψ(σ₂) = β α² β = α`, so `α` and `β` both lie in the closure.
+  have hA : dic3GenA ∈ Subgroup.closure ({dic3Sigma1, dic3Psi2} : Set Dic3) := by
+    have : dic3GenA = dic3Sigma1 * dic3Psi2 := by decide
+    rw [this]; exact Subgroup.mul_mem _ h1 h2
+  have ha : ∀ k : ZMod (2 * 3), (QuaternionGroup.a k : Dic3) = dic3GenA ^ k.val := by decide
+  have hx : ∀ k : ZMod (2 * 3),
+      (QuaternionGroup.xa k : Dic3) = dic3Sigma1 * dic3GenA ^ k.val := by decide
+  rcases g with k | k
+  · rw [ha k]; exact Subgroup.pow_mem _ hA _
+  · rw [hx k]; exact Subgroup.mul_mem _ h1 (Subgroup.pow_mem _ hA _)
+
+/-- **`cor:descartes-braid-structure`, as stated.** Item 1: `ρ₃` is faithful for
+`q` with `q⁻²` generating a Laurent polynomial ring (transcendental `q`), and is built
+from the `Ř`-operator of `V ⊗ V`. Item 2: `ψ(σ₁) = β`, `ψ(σ₂) = α²β` satisfy the braid
+relation and generate `Dic₃` of order `12`. Item 3: the composite to `S₃` hits two distinct
+transpositions and `dic3ToS3` is onto; the three colour-sector embeddings `S₃ ↪ S₅` are
+injective, conjugate in `S₅` and pairwise distinct. -/
+theorem descartes_braid_structure_statement {R : Type*} [CommRing R] {q qinv : R}
+    (hq : q * qinv = 1) :
+    (braidGen1 q qinv).comp ((braidGen2 q qinv).comp (braidGen1 q qinv)) =
+      (braidGen2 q qinv).comp ((braidGen1 q qinv).comp (braidGen2 q qinv)) ∧
+    (∀ (v : Fin 2 × Fin 2 → R) (i j : Fin 2),
+      rCheckOp q qinv v (i, j) = QOU.BurauB3.rck q qinv (fun x y => v (x, y)) i j) ∧
+    Function.Injective (QOU.BurauB3.rho3 QOU.BurauB3.tL) ∧
+    (∀ (S : Type) [CommRing S] (qU : Sˣ) (φ : LaurentPolynomial ℤ →+* S),
+      Function.Injective φ → φ (LaurentPolynomial.T 1) = ((qU⁻¹ : Sˣ) : S) ^ 2 →
+      Function.Injective (QOU.BurauB3.rho3 qU)) ∧
+    Fintype.card Dic3 = 12 ∧
+    dic3Psi2 = dic3GenA ^ 2 * dic3GenX ∧
+    dic3Sigma1 * dic3Psi2 * dic3Sigma1 = dic3Psi2 * dic3Sigma1 * dic3Psi2 ∧
+    Subgroup.closure ({dic3Sigma1, dic3Psi2} : Set Dic3) = ⊤ ∧
+    Function.Surjective dic3ToS3 ∧
+    dic3ToS3 dic3Sigma1 = Equiv.swap 0 1 ∧
+    dic3ToS3 dic3Psi2 = Equiv.swap 1 2 ∧
+    (∀ c : Fin 3, Function.Injective (colourSectorHom c)) ∧
+    (∀ c : Fin 3, ∃ g : Equiv.Perm (Fin 5),
+      ∀ σ : Equiv.Perm (Fin 3),
+        colourSectorHom c σ = g * colourSectorHom 0 σ * g⁻¹) ∧
+    (∀ c₁ c₂ : Fin 3, c₁ ≠ c₂ →
+      ∃ σ : Equiv.Perm (Fin 3),
+        colourSectorHom c₁ σ ∉ (colourSectorHom c₂).range) := by
+  obtain ⟨h0, hR, hgen, hinj⟩ := descartes_braid_structure_faithful hq
+  obtain ⟨b1, b2, b3, b4⟩ := dic3Psi_braid_closure_image
+  exact ⟨h0.1, hR, hgen, hinj, dic3_presentation_and_card.1, dic3Psi2_eq, b1, b2,
+    dic3ToS3_surjective_and_ker.1, b3, b4, colour_sectors_in_s5.2.2.2.1,
+    colour_sectors_in_s5.2.2.2.2.1, colour_sectors_in_s5.2.2.2.2.2⟩
 
 end QOU.Archimedean

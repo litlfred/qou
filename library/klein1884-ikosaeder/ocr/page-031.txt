@@ -1,0 +1,48 @@
+22 I, 1. Die regulären Körper
+
+betrachten zunächst die Punkigruppen, welche entstehen, wenn wir einen
+beliebigen Kugelpunkt den N Drehungen unserer Gruppen unterwerfen,
+und die wir die zur Operationsgruppe gehörigen Punktaggregate (oder
+Punktgruppen) nennen wollen. Dabei wollen wir, um zugleich eine
+bessere Vorstellung und eine bequemere Bezeichnung zu haben, die
+auf der Kugel abgegrenzten Gebiete abwechselnd schraffirt und nicht
+schraffirt denken. Von vornherein ist ersichtlich, dass bei den Drehungen
+der einzelnen Gruppe jedes schraffirte Gebiet einmal und nur einmal in
+jedes andere schraffirte Gebiet übergeführt wird, und ebenso jedes nicht
+schraffirte Gebiet einmal und nur einmal in jedes nicht schraffirte Gebiet.
+In der That stimmt die Zahl N der. Drehungen, ‚wie schon bemerkt,
+allemal mit der halben Anzahl sämmtlicher Gebiete überein. — Ist
+jetzt irgend ein Kugelpunkt gegeben (der einem schraffirten oder einem
+nicht schraffirten Gebiete angehören mag), so könuen wir, dank unserer
+Gebietseintheilung, ohne weiteres die (N — 1) neuen Lagen angeben,
+die er vermöge der (N — 1) von der Identität verschiedenen Drehungen
+unserer Gruppe annimmt; es sind einfach diejenigen (N — 1) Punkte
+zu markiren, die innerhalb der übrigen (N — 1) schraffirten oder nicht
+schraffirten Gebiete genau so liegen, wie der anfängliche: Punkt in
+dem ursprünglichen Gebiete. Im Allgemeinen sind die N Punkte der
+so entstehenden Punktgruppe alle verschieden; sie fallen nur dann zum
+Theil zusammen, wenn der anfängliche Punkt in eine Zicke des ihn
+umschliessenden Gebietes hineinrückt. Stossen in dieser Ecke im’Ganzen
+v schraffirte (und natürlich ebenso viele nicht schraffirte) Gebiete zu-
+sammen, so wird der Punkt bei v Drehungen der Gruppe ungeändert
+
+e . N . .
+bleiben und im Ganzen nur - verschiedene Lagen annehmen. Die
+
+solchergestalt entstehenden besonderen Punktgruppen sind keine anderen,
+als diejenigen, die wir in den vorangehenden Paragraphen bei 'Unter-
+suchung der einzelnen Gruppen ohnehin in Betracht gezogen haben*).
+
+An die hiermit construirten Punktgruppen knüpft sich eine Be-
+griffsbildung, welche uns später nützlich wird. Wir bezeichnen als
+Fr undamentalbereich einer Gruppe von Punkttransformationen allgemein
+einen solchen Raumtheil, der von jeder zugehörigen Punktgruppe einen und
+nur einen Punkt enthält**). Die Randpunkte eines solchen Bereiches
+
+*) Wegen der allgemeinen im Texte besprochenen Punktgruppen vergl. das
+bereits genannte Werk von Hess, wo selbige für Zwecke der Polyedertheorie ver-
+wendet werden.
+
+®®) Vergl. wegen anderweitiger Verwendungen dieses bei allen Anwendungen
+der Gruppentheorie auf Geometrie wesentlichen Begriffes meine „Neuen Beiträge
+zar Riemann’schen Functionentheorie“ im XXI. Bande der Math. Annalen (1882).-

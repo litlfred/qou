@@ -1,0 +1,32 @@
+reading 3 swap s2 {'min_char_q0': '0.17977487125534', 'at_q0': [4, [2, 2]], 'pass_q0': True, 'min_char_q1': '0', 'pass_q1': True}
+reading 3 V(2)^3 {'min_char_q0': '0.991479662553989', 'at_q0': [2, [2, 0]], 'pass_q0': True, 'min_char_q1': '1', 'pass_q1': True}
+reading 3 B10 {'min_char_q0': '0.0332160872795396', 'at_q0': [6, [3, 3]], 'pass_q0': True, 'min_char_q1': '-1', 'pass_q1': False}
+reading 3 B10 reverse {'min_char_q0': '0.0685315191225105', 'at_q0': [5, [3, 2]], 'pass_q0': True, 'min_char_q1': '-1', 'pass_q1': False}
+reading 3 V(2)^1 {'min_char_q0': '-1.11871788629603', 'at_q0': [5, [3, 2]], 'pass_q0': False, 'min_char_q1': '-1', 'pass_q1': False}
+reading 3 V(2)^2 {'min_char_q0': '-0.946911255672473', 'at_q0': [6, [3, 3]], 'pass_q0': False, 'min_char_q1': '-1', 'pass_q1': False}
+reading 3 V(2)^4 {'min_char_q0': '-1.37342823852141', 'at_q0': [5, [3, 2]], 'pass_q0': False, 'min_char_q1': '-1', 'pass_q1': False}
+reading 3 V(2)^5 {'min_char_q0': '-0.673112585582011', 'at_q0': [6, [3, 3]], 'pass_q0': False, 'min_char_q1': '-1', 'pass_q1': False}
+reading 3 V(2)^6 {'min_char_q0': '0.985727584182464', 'at_q0': [4, [4, 0]], 'pass_q0': True, 'min_char_q1': '1', 'pass_q1': True}
+enum: 126 words; 12 identity at q=1; non-trivial without physical sign: [('12', '0', '0'), ('2211', '0', '0'), ('11112', '0', '0'), ('12111', '0', '0'), ('12222', '0', '0'), ('22212', '0', '0'), ('112122', '0', '0'), ('121212', '0', '0'), ('122121', '0', '0'), ('211221', '0', '0'), ('212112', '0', '0')]
+distinct q=1 elements of the alphabet: 12
+   {'shortest_word': '(empty)', 'r0': '1', 'r1': '1', 'sign': 0}
+   {'shortest_word': '1', 'r0': '-1/6', 'r1': '1/18', 'sign': 1}
+   {'shortest_word': '2', 'r0': '-1/6', 'r1': '1/18', 'sign': 1}
+   {'shortest_word': '11', 'r0': '-1/6', 'r1': '1/18', 'sign': 1}
+   {'shortest_word': '12', 'r0': '0', 'r1': '0', 'sign': 0}
+   {'shortest_word': '21', 'r0': '1/6', 'r1': '7/18', 'sign': 1}
+   {'shortest_word': '22', 'r0': '-1/6', 'r1': '1/18', 'sign': 1}
+   {'shortest_word': '112', 'r0': '-1/6', 'r1': '1/18', 'sign': 1}
+   {'shortest_word': '122', 'r0': '-1/6', 'r1': '1/18', 'sign': 1}
+   {'shortest_word': '211', 'r0': '-1/6', 'r1': '1/18', 'sign': 1}
+   {'shortest_word': '221', 'r0': '-1/6', 'r1': '1/18', 'sign': 1}
+   {'shortest_word': '1221', 'r0': '1/6', 'r1': '7/18', 'sign': 1}
+S6 permutations with r0 > r1: 354 of 720
+PASS P1 swap s2 passes reading 3 at q0
+PASS P2 V(2)^k passers at q0 are exactly {3, 6}
+PASS calibration: swap r0 = 1/3, r1 = 5/9
+PASS calibration: B10 r0 = -1/6, r1 = 1/18
+FAIL P3 (as preregistered, strict) every non-trivial gg_enum word has the physical sign at q = 1
+PASS P3' the alphabet's q = 1 group has 12 elements (A4 on strands 1-4)
+PASS P3' no element of that group has the wrong sign (r0 > r1)
+PASS contrast: some S6 permutations have the wrong sign

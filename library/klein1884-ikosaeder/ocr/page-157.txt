@@ -1,0 +1,48 @@
+148 II, 1. Historische Einleitung.
+
+theoreme des plus importants dans la theorie algebrique de la trans-
+formation et de la division des fonctions elliptiques. Unser weiterer
+Bericht wird zeigen, wie richtig diese Bemerkung gewesen ist. In
+den Händen von Kronecker und .Brioschi haben die Formeln (13),
+(14) eine allgemeine Bedeutung für die Algebra gewonnen, indem sich
+die genannten Forscher entschlossen, Jacobr’sche Gleichungen (n + 1)
+Grades, d. h. also Gleichungen, deren (an + 1) Wurzeln den aufge-
+stellten Relationen genügen, auch unabhängig von ihrem Zusammen-
+hange mit der Theorie der elliptischen Functionen in Betracht zu
+ziehen*). Insbesondere aber ruht auf der Existenz der Jacobi’schen
+Gleichungen sechsten Grades (welche n==5 entsprechen) die Kro-
+necker’sche Theorie der Gleichungen fünften Grades, wie wir dies bald
+auszuführen haben werden.
+
+$ 4. Ueber Hermite’s Arbeit von 1858.
+
+Wir haben jetzt alle Vorbedingungen, um Hermite's erste hier-
+hergehörige Arbeit, die vielgenannte Abhandlung vom April 1858**),
+zu verstehen. Schon frühe hatte sich Hermite, wie andererseits Bett,
+mit dem Beweise der Galois’schen Angaben, betreffend die Gruppe der
+Modulargleichung, beschäftigt. Aber es galt, was den Fall n = 5 be-,
+traf, jene Resolvente fünften Grades, welche die Modulargleichung (7)
+besitzen sollte, in einfachster Form wirklich zu bilden. Dies ist, was
+Hermite jetzt erreichte, indem er
+
+(15) y= (le u) m 0) (% —%)
+setzte und folgende zugehörige Gleichung fünften Grades fand:
+(16) Pt LI y VERA AH) = 0,
+Hier haben wir genau die Bring’sche Form, welche wir oben kennen
+lernten, und in der That ist es leicht, eine beliebige Bring’sche Glei-
+chung mit (16) durch zweckmässige Annahme von u zu identifieiren.
+Es genügt, auf die vereinfachte Form zurückzugreifen, die wir unter
+(5) mittheilten:
+
+B—t—4A=0.
+
+*) Ich folge in Bezeichnung und Benennung, wie ich dies in meinen früheren
+Publicationen that, durchweg den Vorschlägen von Hrn. Brioschi. Hr. Kronecker
+weicht namentlich insofern ab, als er z = f? schreibt und also Gleichungen
+(2n +4 2)ten Grades für f erhält, wobei dann zwischen den Grössen f den Formeln
+(14) entsprechend lineare Identitäten bestehen. Ich verkenne nicht, dass diese
+Schreibweise mancherlei Vorzüge besitzt.
+
+**) Comptes Rendus t. 46: Sur la resolution de T’equation du cinquiöme degre.
+#*##) Wegen des Beweises vergl. etwa Briot- Bouquet, Theorie des fonctions
+elliptiques (Paris 1875), p. 654 ff.

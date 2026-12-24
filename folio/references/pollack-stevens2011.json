@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pollack-stevens2011",
+  "type": "article-journal",
+  "title": "Overconvergent modular symbols and p-adic L-functions",
+  "author": [
+    {
+      "family": "Pollack",
+      "given": "Robert"
+    },
+    {
+      "family": "Stevens",
+      "given": "Glenn"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "container-title": "Annales Scientifiques de l'École Normale Supérieure (4)",
+  "volume": "44",
+  "issue": "1",
+  "page": "1-42",
+  "DOI": "10.24033/asens.2139",
+  "note": "Metadata checked against the Numdam landing page (search result) 2026-12-04."
+}

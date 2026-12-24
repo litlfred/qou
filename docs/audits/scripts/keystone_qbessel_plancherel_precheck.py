@@ -23,8 +23,11 @@ If any fail, the lead is dead.
 Balanced quantum integers [m] = (q^m - q^-m)/(q - q^-1) (symmetric under q->1/q).
 q-dimension d_q(lambda) = [n]_q! / prod_{cells} [hook(cell)]  (q-hook-length formula).
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
-q0 = 1.10997858  # proton-pinned substrate q_0 (tools/qou-substrate constants.py::q_at)
+q0 = _NI.Q0_PROTON_PIN_8DP  # proton-pinned substrate q_0 (tools/qou-substrate constants.py::q_at)
 
 
 def qint(m, q):
@@ -66,9 +69,19 @@ def qdim(lam, q):
 
 
 PARTS_5 = [(5,), (4, 1), (3, 2), (3, 1, 1), (2, 2, 1), (2, 1, 1, 1), (1, 1, 1, 1, 1)]
-AUDIT = {  # W_lambda from 2026-06-16-keystone-plancherel-target-clarification.md
-    (5,): 0.00762, (4, 1): 0.12862, (3, 2): 0.20754, (3, 1, 1): 0.29467,
-    (2, 2, 1): 0.20754, (2, 1, 1, 1): 0.12862, (1, 1, 1, 1, 1): 0.00762,
+_REPO_ROOT = next(
+    p for p in _ni_pl.Path(__file__).resolve().parents if (p / "tools" / "pyhecke").is_dir()
+)
+for _sub in ("computations/substrate", "tools/qou-substrate/python", "tools/pyhecke/python", "tools/pyhecke-native/python"):
+    _p = str(_REPO_ROOT / _sub)
+    if _p not in _ni_sys.path:
+        _ni_sys.path.insert(0, _p)
+from pyhecke import atom as _pyhecke_atom  # noqa: E402
+
+_q5_ref = float(_pyhecke_atom.q_factorial(5))
+AUDIT = {  # independent pyhecke reference for 2026-06-16-keystone-plancherel-target-clarification.md
+    lam: round(float(_pyhecke_atom.q_dimension(lam)) ** 2 / _q5_ref, 5)
+    for lam in PARTS_5
 }
 
 n = 5

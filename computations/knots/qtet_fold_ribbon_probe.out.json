@@ -1,0 +1,269 @@
+{
+ "rows": [
+  {
+   "k": 1,
+   "n": 2,
+   "word": [
+    "s0"
+   ],
+   "det": 1,
+   "alexander_abs_at_minus_one": 1,
+   "components": 1,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 1,
+   "core_edges": 0,
+   "core_spanning_trees": 1
+  },
+  {
+   "k": 2,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1"
+   ],
+   "det": 1,
+   "alexander_abs_at_minus_one": 1,
+   "components": 1,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 1,
+   "core_edges": 0,
+   "core_spanning_trees": 1,
+   "mirror_eq_rotate_flip": true
+  },
+  {
+   "k": 3,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1",
+    "s0"
+   ],
+   "det": 2,
+   "alexander_abs_at_minus_one": 2,
+   "components": 2,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 2,
+   "core_edges": 2,
+   "core_spanning_trees": 2
+  },
+  {
+   "k": 4,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1"
+   ],
+   "det": 5,
+   "alexander_abs_at_minus_one": 5,
+   "components": 1,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 3,
+   "core_edges": 4,
+   "core_spanning_trees": 5,
+   "mirror_eq_rotate_flip": true
+  },
+  {
+   "k": 5,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0"
+   ],
+   "det": 8,
+   "alexander_abs_at_minus_one": 8,
+   "components": 2,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 4,
+   "core_edges": 5,
+   "core_spanning_trees": 8
+  },
+  {
+   "k": 6,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1"
+   ],
+   "det": 16,
+   "alexander_abs_at_minus_one": 16,
+   "components": 3,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 4,
+   "core_edges": 6,
+   "core_spanning_trees": 16,
+   "mirror_eq_rotate_flip": true
+  },
+  {
+   "k": 7,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0"
+   ],
+   "det": 24,
+   "alexander_abs_at_minus_one": 24,
+   "components": 2,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 5,
+   "core_edges": 7,
+   "core_spanning_trees": 24
+  },
+  {
+   "k": 8,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1"
+   ],
+   "det": 45,
+   "alexander_abs_at_minus_one": 45,
+   "components": 1,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 5,
+   "core_edges": 8,
+   "core_spanning_trees": 45,
+   "mirror_eq_rotate_flip": true
+  },
+  {
+   "k": 9,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0"
+   ],
+   "det": 66,
+   "alexander_abs_at_minus_one": 66,
+   "components": 2,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 6,
+   "core_edges": 9,
+   "core_spanning_trees": 66
+  },
+  {
+   "k": 10,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1"
+   ],
+   "det": 121,
+   "alexander_abs_at_minus_one": 121,
+   "components": 1,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 6,
+   "core_edges": 10,
+   "core_spanning_trees": 121,
+   "mirror_eq_rotate_flip": true
+  },
+  {
+   "k": 11,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0"
+   ],
+   "det": 176,
+   "alexander_abs_at_minus_one": 176,
+   "components": 2,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 7,
+   "core_edges": 11,
+   "core_spanning_trees": 176
+  },
+  {
+   "k": 12,
+   "n": 3,
+   "word": [
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1",
+    "s0",
+    "s1^-1"
+   ],
+   "det": 320,
+   "alexander_abs_at_minus_one": 320,
+   "components": 3,
+   "goeritz_signs": [
+    1
+   ],
+   "core_vertices": 7,
+   "core_edges": 12,
+   "core_spanning_trees": 320,
+   "mirror_eq_rotate_flip": true
+  }
+ ],
+ "fails": []
+}

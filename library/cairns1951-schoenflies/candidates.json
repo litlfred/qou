@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "cairns1951-schoenflies",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/S0002-9939-1951-0046635-9.pdf",
+  "sha256": "849577b093517711bc93c15d0b9ac65f2f535a214946782ace1b9e020a560aff"
+ },
+ "provenance": {
+  "title": "An elementary proof of the Jordan-Schoenflies theorem",
+  "year": 1951
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

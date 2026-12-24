@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "qi-liotta-wyss2020-single-particle-unit",
+  "type": "article",
+  "title": "The single-particle unit for alpha decay",
+  "author": [
+    {
+      "family": "Qi",
+      "given": "Chong"
+    },
+    {
+      "family": "Liotta",
+      "given": "Roberto J."
+    },
+    {
+      "family": "Wyss",
+      "given": "Ramon"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2003.00859",
+  "note": "Referenced source (text withheld, fair use): library/qi-liotta-wyss2020-single-particle-unit/. Uploaded copy: 2003.00859v1.pdf."
+}

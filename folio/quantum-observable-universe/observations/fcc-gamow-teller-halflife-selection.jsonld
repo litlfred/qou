@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-fcc-gamow-teller-halflife-selection",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:fcc-gamow-teller-halflife-selection",
+  "kind": "conjecture",
+  "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements",
+  "cites": [
+    "references/behrens-buhring1982",
+    "references/hardy-towner2020"
+  ],
+  "tags": [
+    "beta-decay",
+    "half-life",
+    "gamow-teller",
+    "superallowed"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
+  "text": "fcc-gamow-teller-halflife-selection.md",
+  "provenance": "authored"
+}

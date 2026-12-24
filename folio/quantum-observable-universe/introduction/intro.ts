@@ -9,18 +9,32 @@ export default introduction({
   label: "prose:intro-philosophical-ramblings",
   renamedFrom: ["sec:introduction-overview", "sec:introduction-philosophical-ramblings"],
   meta: { position: "opening" },
+  uses: [
+    "prop:transcription-fibre-rank-two",
+    "prop:colour-strand-count",
+    "sec:introduction-named-choices",
+  ],
+  // Epigraph (Born) at the head of the block (owner, 2026-12-07). It enters no proof.
   cites: [
+    "born1978",
     "wigner1960",
     "heisenberg1958",
     "leibniz-clarke1717",
     "earman1989",
-    "gelfand-naimark1943",
-    "segal1947",
-    "rieffel1999",
-    "barbour-bertotti1982",
-    "rovelli1996",
+    "tannaka1939",
+    "takesaki1970",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-03",
+      body:
+        "Rewritten in plain language (owner, 2026-12-03): physical intuition first, then " +
+        "transcription as the point where counting starts. Two technical passages left this " +
+        "block and still need a home: the trace-radical / Temperley-Lieb / Rieffel / " +
+        "Barbour-Bertotti / Rovelli / Fefferman paragraph, and the Dirac operator / " +
+        "Lagrangian / action paragraph. Their text is kept in the PR description.",
+    },
     {
       kind: "note",
       date: "2026-11-24",

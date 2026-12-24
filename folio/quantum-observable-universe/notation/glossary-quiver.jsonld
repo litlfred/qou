@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-quiver",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-quiver",
+  "kind": "remark",
+  "title": "Quiver",
+  "tags": [
+    "glossary",
+    "category-theory"
+  ],
+  "defines": [
+    "quiver"
+  ],
+  "text": "glossary-quiver.md",
+  "provenance": "authored"
+}

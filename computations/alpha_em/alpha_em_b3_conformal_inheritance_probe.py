@@ -46,25 +46,47 @@ Self-contained (numpy + sympy).
 """
 import datetime
 import hashlib
-import itertools
-import json
 import os
 import subprocess
 import sys
+from collections import Counter
+from fractions import Fraction
+from pathlib import Path as _Path
 
-import numpy as np
+import mpmath as mp
 import sympy as sp
 
+sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 
-def heat_ratio(G, t, R=60):
-    Gi = np.linalg.inv(G)
-    pts = np.array(list(itertools.product(range(-R, R + 1), repeat=2)), float)
-    q = np.einsum('ij,jk,ik->i', pts, Gi, pts)
-    tr = np.sum(np.exp(-4 * np.pi ** 2 * t * q))
-    return tr * (4 * np.pi * t) / np.sqrt(np.linalg.det(G))
+
+def _frac_to_mp(f: Fraction) -> mp.mpf:
+    return mp.mpf(f.numerator) / f.denominator
+
+
+def heat_ratio(G, t: Fraction, R: int = 60):
+    """Exact Fraction 2x2 Gram inverse + arbitrary-precision mpmath lattice heat trace."""
+    det = G[0][0] * G[1][1] - G[0][1] * G[1][0]
+    gi00 = G[1][1] / det
+    gi01 = -G[0][1] / det
+    gi11 = G[0][0] / det
+    counts: Counter[Fraction] = Counter()
+    for m1 in range(-R, R + 1):
+        m1_2 = m1 * m1
+        for m2 in range(-R, R + 1):
+            q = gi00 * m1_2 + 2 * gi01 * m1 * m2 + gi11 * (m2 * m2)
+            # Cutoff 4*pi^2*t*q < 220 (exp(-220) < 1e-95, negligible at 70 dps)
+            if q * t * 40 < 220:
+                counts[q] += 1
+    t_mp = _frac_to_mp(t)
+    coef = -4 * (mp.pi ** 2) * t_mp
+    tr = mp.fsum(mult * mp.exp(coef * _frac_to_mp(q)) for q, mult in counts.items())
+    return tr * (4 * mp.pi * t_mp) / mp.sqrt(_frac_to_mp(det))
 
 
 def main():
+    set_compute_dps()
     assertions = []
 
     def check(name, passed, detail=""):
@@ -72,26 +94,28 @@ def main():
         print(f"  [{'PASS' if passed else 'FAIL'}] {name}  {detail}")
 
     metrics = {
-        "square": np.eye(2),
-        "hexagonal": np.array([[2, 1], [1, 2]], float),
-        "skew": np.array([[1, 0.7], [0.7, 2]], float),
-        "anisotropic_9to1": np.diag([1, 9.0]),
+        "square": [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]],
+        "hexagonal": [[Fraction(2), Fraction(1)], [Fraction(1), Fraction(2)]],
+        "skew": [[Fraction(1), Fraction(7, 10)], [Fraction(7, 10), Fraction(2)]],
+        "anisotropic_9to1": [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(9)]],
     }
 
     # V1: universality across shapes
-    ratios = {n: heat_ratio(G, 1e-3) for n, G in metrics.items()}
-    v1 = all(abs(r - 1) < 1e-6 for r in ratios.values())
+    tol_v = mp.mpf("1e-6")
+    ratios = {n: heat_ratio(G, Fraction(1, 1000)) for n, G in metrics.items()}
+    v1 = all(abs(r - 1) < tol_v for r in ratios.values())
     check("a0_universality_across_metrics", v1,
-          "Tr e^{tΔ}·(4πt)/Area = " + ", ".join(f"{n}:{r:.8f}" for n, r in ratios.items())
+          "Tr e^{tΔ}·(4πt)/Area = " + ", ".join(f"{n}:{float(r):.8f}" for n, r in ratios.items())
           + " at t=1e-3 — the leading heat coefficient is 1/(4π) PER UNIT AREA for every "
           "metric shape (square/hex/skew/9:1): the per-mode weight carries no metric data "
           "beyond area — a0 is UNIVERSAL")
 
     # V2: t-convergence for the worst-conditioned metric
-    seq = [heat_ratio(metrics["anisotropic_9to1"], t) for t in (1e-2, 3e-3, 1e-3)]
-    v2 = all(abs(r - 1) < 1e-6 for r in seq)
+    seq = [heat_ratio(metrics["anisotropic_9to1"], t)
+           for t in (Fraction(1, 100), Fraction(3, 1000), Fraction(1, 1000))]
+    v2 = all(abs(r - 1) < tol_v for r in seq)
     check("convergence_uniform_in_shape", v2,
-          f"anisotropic 9:1 ratios at t=1e-2,3e-3,1e-3: {[f'{r:.8f}' for r in seq]} — "
+          f"anisotropic 9:1 ratios at t=1e-2,3e-3,1e-3: {[f'{float(r):.8f}' for r in seq]} — "
           "flat-family approach is exponential (dual-lattice term), already exact at the "
           "checked scales even for the worst-conditioned shape")
 
@@ -146,15 +170,15 @@ def main():
                        "the loop geometry carries the universal a0; Clause A reduces to B2-lift + B4. "
                        "Nothing wired.",
         "auditOnly": "docs/audits/2026-07-18-alpha-em-b3-conformal-inheritance.md",
-        "tier": "verified core (numpy lattice heat traces + sympy exact GB arithmetic) + "
+        "tier": "verified core (mpmath lattice heat traces + sympy exact GB arithmetic) + "
                 "conditional chain (J<=>conformal cited; B2-lift open; B4 open)",
         "computedAt": now, "commitSha": _sha(),
-        "engine": "numpy+sympy", "engineVersion": np.__version__ + "/" + sp.__version__,
+        "engine": "mpmath+sympy", "engineVersion": mp.__version__ + "/" + sp.__version__,
         "scriptFile": os.path.basename(__file__),
         "scriptHash": hashlib.sha256(src).hexdigest()[:12],
         "assertions": assertions, "allPassed": all_passed,
         "result": {
-            "a0_universality": {n: float(r) for n, r in ratios.items()},
+            "a0_universality": {n: mp.nstr(r, 40) for n, r in ratios.items()},
             "chain": "(i) J<=>conformal std cited; (ii) a0 universal VERIFIED; (iii) conditional on "
                      "B2-lift + B4",
             "verdict": verdict,
@@ -169,17 +193,22 @@ def main():
         },
     }
     out = os.path.join(_here, "alpha-em-b3-conformal-inheritance.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("witness ->", out)
     return 0 if all_passed else 1
 

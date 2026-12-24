@@ -88,7 +88,7 @@ section LmQ
 variable {A : Type*} [Ring A] [Algebra ℚ A] (Q : Submodule ℚ A)
 
 /-- Left multiplication of `A` on `A ⧸ Q`, for `Q` closed under left multiplication. -/
-noncomputable def lmQ (hQ : ∀ (a : A) {q : A}, q ∈ Q → a * q ∈ Q) :
+def lmQ (hQ : ∀ (a : A) {q : A}, q ∈ Q → a * q ∈ Q) :
     A →ₐ[ℚ] Module.End ℚ (A ⧸ Q) where
   toFun a := Q.mapQ Q (LinearMap.mulLeft ℚ a) (fun q hq => hQ a hq)
   map_one' := by ext x; simp
@@ -126,7 +126,7 @@ end LmQ
 section ScaleF
 
 /-- The scaling `X ↦ r X`, `Y ↦ r Y`. -/
-noncomputable def scF (r : ℚ) : FreeAlgebra ℚ (Fin 2) →ₐ[ℚ] FreeAlgebra ℚ (Fin 2) :=
+def scF (r : ℚ) : FreeAlgebra ℚ (Fin 2) →ₐ[ℚ] FreeAlgebra ℚ (Fin 2) :=
   FreeAlgebra.lift ℚ fun i => r • FreeAlgebra.ι ℚ i
 
 /-- `p` is homogeneous of degree `d`. -/
@@ -216,7 +216,7 @@ theorem prod_map_smul (r : ℚ) (w : List (Fin 6)) :
       List.length_cons, pow_succ, mul_comm]
 
 /-- The scaling `tᵢⱼ ↦ r tᵢⱼ` of `U4 M`. -/
-noncomputable def scU (M : ℕ) (r : ℚ) : U4 M →ₐ[ℚ] U4 M :=
+def scU (M : ℕ) (r : ℚ) : U4 M →ₐ[ℚ] U4 M :=
   lift M (fun i => r • t M i) (dk4_smul r) fun w hw => by
     rw [prod_map_smul, word_eq_zero M w hw, smul_zero]
 
@@ -262,7 +262,7 @@ theorem fil_mul_right (d : ℕ) {q : U4 M} (a : U4 M) (hq : q ∈ Fil M (d + 1))
   simpa using mul_mem_Fil hq (mem_Fil_zero a)
 
 /-- `U4 (d + 1)` acts on `U4 M ⧸ Fil M (d + 1)` through left multiplication by the generators. -/
-noncomputable def toQuot (M d : ℕ) : U4 (d + 1) →ₐ[ℚ] Module.End ℚ (U4 M ⧸ Fil M (d + 1)) :=
+def toQuot (M d : ℕ) : U4 (d + 1) →ₐ[ℚ] Module.End ℚ (U4 M ⧸ Fil M (d + 1)) :=
   lift (d + 1) (fun i => lmQ (Fil M (d + 1)) (fil_mul_left d) (t M i))
     (DK4.map' (lmQ (Fil M (d + 1)) (fil_mul_left d)).toRingHom (dk4 M)) fun w hw => by
       have : (w.map fun i => lmQ (Fil M (d + 1)) (fil_mul_left d) (t M i)).prod =
@@ -291,7 +291,7 @@ theorem ff_mul_right (d : ℕ) {q : FreeAlgebra ℚ (Fin 2)} (a : FreeAlgebra �
   simpa using mul_mem_FF hq (mem_FF_zero a)
 
 /-- The free pair: `t₁₂ ↦ X`, `t₁₃ ↦ −X − Y`, `t₂₃ ↦ Y`, the others `↦ 0`. -/
-noncomputable def pairVals : Fin 6 → FreeAlgebra ℚ (Fin 2) :=
+def pairVals : Fin 6 → FreeAlgebra ℚ (Fin 2) :=
   ![FreeAlgebra.ι ℚ 0, -FreeAlgebra.ι ℚ 0 - FreeAlgebra.ι ℚ 1, 0, FreeAlgebra.ι ℚ 1, 0, 0]
 
 theorem pairVals_mem (i : Fin 6) : pairVals i ∈ FF 1 := by
@@ -311,7 +311,7 @@ theorem dk4_pairVals {S : Type*} [Ring S] [Algebra ℚ S] (f : FreeAlgebra ℚ (
   simpa [pairVals] using h4
 
 /-- `U4 (d + 1)` maps the pair `(t₁₂, t₂₃)` onto `(X, Y)` acting on `ℚ⟨X, Y⟩ ⧸ FF (d + 1)`. -/
-noncomputable def toFree (d : ℕ) :
+def toFree (d : ℕ) :
     U4 (d + 1) →ₐ[ℚ] Module.End ℚ (FreeAlgebra ℚ (Fin 2) ⧸ FF (d + 1)) :=
   lift (d + 1) (fun i => lmQ (FF (d + 1)) (ff_mul_left d) (pairVals i))
     (dk4_pairVals (lmQ (FF (d + 1)) (ff_mul_left d))) fun w hw => by
@@ -366,11 +366,11 @@ theorem scU_t_add (r : ℚ) (i j : Fin 6) : scU M r (t M i + t M j) = r • (t M
   rw [map_add, scU_t, scU_t, smul_add]
 
 /-- The three-term (5.18) expression. -/
-noncomputable def lin513Expr (M : ℕ) (y : FreeAlgebra ℚ (Fin 2)) : U4 M :=
+def lin513Expr (M : ℕ) (y : FreeAlgebra ℚ (Fin 2)) : U4 M :=
   eval (t M 1) (t M 0) y + eval (t M 3) (t M 1) y + eval (t M 0) (t M 3) y
 
 /-- The five-term (5.20) expression, in the form of `assocLin`. -/
-noncomputable def lin515Expr (M : ℕ) (y : FreeAlgebra ℚ (Fin 2)) : U4 M :=
+def lin515Expr (M : ℕ) (y : FreeAlgebra ℚ (Fin 2)) : U4 M :=
   eval (t M 3) (t M 5) y + eval (t M 0 + t M 1) (t M 4 + t M 5) y + eval (t M 0) (t M 3) y -
     eval (t M 0) (t M 3 + t M 4) y - eval (t M 1 + t M 3) (t M 5) y
 

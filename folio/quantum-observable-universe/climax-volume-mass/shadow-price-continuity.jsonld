@@ -16,13 +16,16 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-local-shadow-ordering"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-shadow-price-continuity"
+  ],
   "tags": [
     "shadow-price",
     "continuity",
     "rational-function",
     "generic-locus"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ShadowPriceContinuity",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.ShadowPriceContinuity.shadow_price_continuity",
   "text": "shadow-price-continuity.md",
   "leanSource": "shadow-price-continuity.lean",
   "provenance": "authored"

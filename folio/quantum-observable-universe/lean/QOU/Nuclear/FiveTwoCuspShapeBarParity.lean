@@ -3,7 +3,7 @@ import MathlibExt.BarParityZeta4Swap
 /-!
 # The 5₂ cusp shapes in bar-parity coordinates — two cubic classes, and `Φ₆` reappears
 
-The **5₂ analogue** of `QOU.QBeta.CuspShapeBarParity`, which does the same job for
+The **5₂ analogue** of `CuspShapeBarParity`, which does the same job for
 the figure-eight. That file records the 4₁ complete structure — both ideal
 tetrahedra at the sixth root of unity `ω`, `Φ₆(ω) = ω² − ω + 1 = 0`, trace field
 `ℚ(√−3)` — and reads its bar-parity split `barEven ω = 1`, `(barOdd ω)² = −3` as
@@ -62,7 +62,7 @@ a cubic field rather than in `ℚ` plus `√−3`.
 
 `lean`-direct **exit 0**, sorry-free, on all 19 declarations of this file
 (16 theorems + 3 definitions) — **this file as written, compiled against its
-real `import QOU.QBeta.BarParityZeta4Swap`, itself rebuilt from current source
+real `import BarParityZeta4Swap`, itself rebuilt from current source
 into a shadow directory placed first on `LEAN_PATH`.**
 
 **The shadow rebuild is the load-bearing half, and a plain restored-cache run
@@ -109,9 +109,9 @@ symbolically.
 
 namespace QOU.QBeta.FiveTwoCuspShapeBarParity
 
-open QOU.QBeta.BarParityZeta4Swap
+open BarParityZeta4Swap
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ### §1  The two shape classes -/
 
@@ -129,36 +129,32 @@ def cyclotomic_six (z : R) : R := z ^ 2 - z + 1
 
 /-! ### §2  Both shapes are units, with polynomial inverses -/
 
-theorem shape52A_ne_zero {z : R} (hz : IsShape52A z) : z ≠ 0 := by
-  intro h
-  rw [IsShape52A, h] at hz
-  norm_num at hz
-
-theorem shape52B_ne_zero {z : R} (hz : IsShape52B z) : z ≠ 0 := by
-  intro h
-  rw [IsShape52B, h] at hz
-  norm_num at hz
-
 /-- `z · (z² − 2z + 3) = 1` on the A-shape. -/
 theorem shape52A_mul_inv {z : R} (hz : IsShape52A z) :
     z * (z ^ 2 - 2 * z + 3) = 1 := by
   have h : z ^ 3 - 2 * z ^ 2 + 3 * z - 1 = 0 := hz
   linear_combination h
 
+theorem shape52A_isUnit {z : R} (hz : IsShape52A z) : IsUnit z :=
+  isUnit_iff_exists_inv.2 ⟨_, shape52A_mul_inv hz⟩
+
 /-- The A-shape's inverse is the polynomial `z² − 2z + 3`. -/
-theorem shape52A_inv {z : R} (hz : IsShape52A z) : z⁻¹ = z ^ 2 - 2 * z + 3 :=
-  eq_comm.mp (eq_inv_of_mul_eq_one_left (by
-    rw [mul_comm]; exact shape52A_mul_inv hz))
+theorem shape52A_inv {z : R} (hz : IsShape52A z) : Ring.inverse z = z ^ 2 - 2 * z + 3 := by
+  have h := Ring.inverse_mul_cancel_left z (z ^ 2 - 2 * z + 3) (shape52A_isUnit hz)
+  rwa [shape52A_mul_inv hz, mul_one] at h
 
 /-- `z · (z − 1)² = 1` on the B-shape. -/
 theorem shape52B_mul_inv {z : R} (hz : IsShape52B z) : z * (z - 1) ^ 2 = 1 := by
   have h : z ^ 3 - 2 * z ^ 2 + z - 1 = 0 := hz
   linear_combination h
 
+theorem shape52B_isUnit {z : R} (hz : IsShape52B z) : IsUnit z :=
+  isUnit_iff_exists_inv.2 ⟨_, shape52B_mul_inv hz⟩
+
 /-- The B-shape's inverse is the polynomial `(z − 1)²`. -/
-theorem shape52B_inv {z : R} (hz : IsShape52B z) : z⁻¹ = (z - 1) ^ 2 :=
-  eq_comm.mp (eq_inv_of_mul_eq_one_left (by
-    rw [mul_comm]; exact shape52B_mul_inv hz))
+theorem shape52B_inv {z : R} (hz : IsShape52B z) : Ring.inverse z = (z - 1) ^ 2 := by
+  have h := Ring.inverse_mul_cancel_left z ((z - 1) ^ 2) (shape52B_isUnit hz)
+  rwa [shape52B_mul_inv hz, mul_one] at h
 
 /-! ### §3  Bar-parity coordinates -/
 
@@ -196,8 +192,8 @@ theorem shape52_reconstruct (z : R) : barEven z + barOdd z = 2 * z := by
   rw [barEven, barOdd]; ring
 
 /-- **The two 5₂ shapes are distinct** away from characteristic 2: subtracting
-the cubics forces `2z = 0`, and with `2 ≠ 0` that gives `z = 0`, which
-`shape52A_ne_zero` excludes. This is the algebraic form of the measured
+the cubics forces `2z = 0`, and `z` is a unit (`shape52A_isUnit`), so `2 = 0`.
+This is the algebraic form of the measured
 `z₁ = z₃ ≠ z₂`. The `2 ≠ 0` hypothesis is NOT decoration — see the next
 theorem. -/
 theorem shape52A_not_shape52B {z : R} (htwo : (2 : R) ≠ 0)
@@ -206,18 +202,14 @@ theorem shape52A_not_shape52B {z : R} (htwo : (2 : R) ≠ 0)
   have hA' : z ^ 3 - 2 * z ^ 2 + 3 * z - 1 = 0 := hA
   have hB' : z ^ 3 - 2 * z ^ 2 + z - 1 = 0 := hB
   have h2 : (2 : R) * z = 0 := by linear_combination hA' - hB'
-  have hz : z = 0 := by
-    rcases mul_eq_zero.mp h2 with h | h
-    · exact absurd h htwo
-    · exact h
-  exact shape52A_ne_zero hA hz
+  exact htwo ((shape52A_isUnit hA).mul_left_eq_zero.mp h2)
 
 /-- **The hypothesis is necessary, and Lean is what caught that.** In
 characteristic 2 the two cubics COINCIDE — `−2z² = 0` and `3z = z` — so both
 read `z³ + z + 1 = 0` and a single element satisfies both. The distinctness of
 the 5₂ shape classes is a characteristic-0 fact about this knot, not a formal
 consequence of the two polynomials being different as symbols. -/
-theorem shape52_cubics_agree_in_char_two {S : Type*} [Field S] (h : (2 : S) = 0)
+theorem shape52_cubics_agree_in_char_two {S : Type*} [CommRing S] (h : (2 : S) = 0)
     (z : S) : (z ^ 3 - 2 * z ^ 2 + 3 * z - 1) = (z ^ 3 - 2 * z ^ 2 + z - 1) := by
   have h2 : (2 : S) * z = 0 := by rw [h]; ring
   linear_combination h2

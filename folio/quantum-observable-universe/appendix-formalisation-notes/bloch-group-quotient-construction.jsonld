@@ -12,7 +12,7 @@
   ],
   "label": "prop:bloch-group-quotient-construction",
   "kind": "proposition",
-  "title": "Concrete construction of $B(F)$ as the free abelian quotient by the pentagon subgroup (closes substantive Mathlib gap 1)",
+  "title": "Concrete construction of the pre-Bloch group $\\mathcal{P}(F)$ as the free abelian quotient by the pentagon subgroup (closes substantive Mathlib gap 1)",
   "cites": [
     "references/bloch2000",
     "references/suslin1991"
@@ -25,7 +25,7 @@
     "pentagon-relation",
     "lean-construction"
   ],
-  "leanRef": "qou:QOU.Archimedean.PreArchimedeanBloch.BlochGroup",
+  "leanRef": "qou:QOU.Archimedean.BlochQuotient.bloch_group_quotient_construction",
   "text": "bloch-group-quotient-construction.md",
   "leanSource": "bloch-group-quotient-construction.lean",
   "provenance": "authored"

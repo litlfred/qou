@@ -1,13 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Tactic
-import QOU.Nuclear.OhtsukiKappaSign
+import QOU.Transcendental.Nuclear.OhtsukiKappaVsCkSign.C2NeKappa1
 
 /-!
 # The Ohtsuki κ-tower cannot be the Q_β `c_k` ladder — the sign invariant
 
-The "prize" question of the S-channel saddle-point tranche: is the Q_β truncation
-ladder `c_k` the figure-eight (4₁) Chern–Simons perturbative (Ohtsuki) series
+The "prize" question of the S-channel saddle-point tranche: is the Q_β formal
+jet ladder `c_k` the figure-eight (4₁) Chern–Simons perturbative (Ohtsuki) series
 `κ_n`? The probe
 `computations/qbeta/qbeta_ohtsuki_kappa_vs_ck_direct_comparison.py` answers **no**,
 with four independent obstructions. This file formalizes the crispest of them —
@@ -42,41 +39,27 @@ Base ring is `ℝ` (archimedean §7c: `Real.sqrt`, `Real.pi`, ordering).
 -- Ref: [leitner2026] docs/audits/2026-08-01-schannel-saddle-point-ohtsuki-vs-ck.md
 -- Ref: [andersen-hansen2006] https://doi.org/10.1142/S0218216506004555 (κ-tower)
 -- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
+
+The earlier steps of this file are a chain of modules under `OhtsukiKappaVsCkSign/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 neg_ck_ne_kappa
 -/
 
 namespace QOU.QBeta.OhtsukiKappaVsCkSign
-
 open Real
-
-/-! ## The DERIVED Ohtsuki closed forms (ℝ instantiation)
-
-Transcendental subgraph (moved 2026-11-27, bean `qou-gfsr`). The positivity
-and the sign obstruction are proved over any ordered field in
-`QOU.Nuclear.OhtsukiKappaSign`, with `√3` and `π` as ring symbols `s`, `p`.
-This module only instantiates them at `s = √3`, `p = π` in `ℝ`. -/
-
 open QOU.QBeta.OhtsukiKappaSign
 
-/-- Ohtsuki `κ₁ = 11√3π/108` (odd rung, ℚ(√3)·π). -/
-noncomputable def kappa1 : ℝ := kappa1Sym (Real.sqrt 3) Real.pi
-/-- Ohtsuki `κ₂ = 2π²/27` (even rung, ℚ·π²). -/
-noncomputable def kappa2 : ℝ := kappa2Sym Real.pi
-/-- Ohtsuki `κ₃ = 1081√3π³/21870` (odd rung). -/
-noncomputable def kappa3 : ℝ := kappa3Sym (Real.sqrt 3) Real.pi
-/-- Ohtsuki `κ₄ = 98π⁴/729` (even rung). -/
-noncomputable def kappa4 : ℝ := kappa4Sym Real.pi
+/-- **Concrete: any negative `c_k` differs from every κ_n.** -/
+theorem neg_ck_ne_kappa {c : ℝ} (hc : c < 0) :
+    c ≠ kappa1 ∧ c ≠ kappa2 ∧ c ≠ kappa3 ∧ c ≠ kappa4 :=
+  neg_ck_ne_kappaSym hc sqrt3_pos Real.pi_pos
 
-theorem kappa1_eq : kappa1 = 11 * Real.sqrt 3 * Real.pi / 108 := rfl
-theorem kappa2_eq : kappa2 = 2 * Real.pi ^ 2 / 27 := rfl
-theorem kappa3_eq : kappa3 = 1081 * Real.sqrt 3 * Real.pi ^ 3 / 21870 := rfl
-theorem kappa4_eq : kappa4 = 98 * Real.pi ^ 4 / 729 := rfl
+end QOU.QBeta.OhtsukiKappaVsCkSign
 
-private theorem sqrt3_pos : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
-
-theorem kappa1_pos : 0 < kappa1 := kappa1Sym_pos sqrt3_pos Real.pi_pos
-theorem kappa2_pos : 0 < kappa2 := kappa2Sym_pos Real.pi_pos
-theorem kappa3_pos : 0 < kappa3 := kappa3Sym_pos sqrt3_pos Real.pi_pos
-theorem kappa4_pos : 0 < kappa4 := kappa4Sym_pos Real.pi_pos
+namespace QOU.QBeta.OhtsukiKappaVsCkSign
+open Real
+open QOU.QBeta.OhtsukiKappaSign
 
 /-! ## The sign obstruction (ℝ forms of the generic lemmas) -/
 
@@ -84,19 +67,15 @@ theorem even_rung_positive_ne_neg {κ c : ℝ} (hκ : 0 < κ) (hc : c < 0) (lam 
     κ * lam ^ 2 ≠ c :=
   OhtsukiKappaSign.even_rung_positive_ne_neg hκ hc lam
 
+end QOU.QBeta.OhtsukiKappaVsCkSign
+
+namespace QOU.QBeta.OhtsukiKappaVsCkSign
+open Real
+open QOU.QBeta.OhtsukiKappaSign
+
 theorem no_real_rescaling_aligns
     {κ₁' κ₂' c₂ c₃ : ℝ} (hκ₂ : 0 < κ₂') (hc₃ : c₃ < 0) :
     ¬ ∃ lam : ℝ, κ₁' * lam = c₂ ∧ κ₂' * lam ^ 2 = c₃ :=
   OhtsukiKappaSign.no_real_rescaling_aligns hκ₂ hc₃
-
-/-- **Concrete: `c₂ = −1 ≠ κ₁` (sign).** -/
-theorem c2_ne_kappa1 : (-1 : ℝ) ≠ kappa1 := by
-  have := kappa1_pos
-  linarith
-
-/-- **Concrete: any negative `c_k` differs from every κ_n.** -/
-theorem neg_ck_ne_kappa {c : ℝ} (hc : c < 0) :
-    c ≠ kappa1 ∧ c ≠ kappa2 ∧ c ≠ kappa3 ∧ c ≠ kappa4 :=
-  neg_ck_ne_kappaSym hc sqrt3_pos Real.pi_pos
 
 end QOU.QBeta.OhtsukiKappaVsCkSign

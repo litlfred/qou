@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lax-phillips1974-scattering",
+  "type": "paper-conference",
+  "title": "A scattering theory for automorphic functions",
+  "author": [
+    {
+      "family": "Lax",
+      "given": "Peter D."
+    },
+    {
+      "family": "Phillips",
+      "given": "Ralph S."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "container-title": "Séminaire Équations aux dérivées partielles (Polytechnique), 1973-1974, exp. no. 23",
+  "URL": "http://www.numdam.org/item?id=SEDP_1973-1974____A21_0",
+  "note": "Referenced source (text withheld, fair use): library/lax-phillips1974-scattering/. Uploaded copy: SEDP_1973-1974____A21_0.pdf."
+}

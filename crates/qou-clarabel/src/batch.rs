@@ -218,6 +218,8 @@ pub struct LpBatchItemResult {
     pub dual_obj_str: String,
     pub duality_gap_str: String,
     /// `QOU.Mathlib.LPDuality.duality_gap_decomposition` independent MPFR residuals.
+    ///
+    /// lean-ref: qou:QOU.Mathlib.LPDuality.duality_gap_decomposition
     pub kkt_primal_residual_str: String,
     pub kkt_dual_residual_str: String,
     pub residual_primal_str: String,
@@ -476,7 +478,7 @@ fn solve_item_inner(
     // Frobenius slack vector `gx[i] = sum_j G[i][j] * x[j]`
     let mut gx_rug: Vec<Float> = Vec::with_capacity(d);
     let mut kkt_primal_res = (sum_x_rug.clone() - &n_rug).abs();
-    let mut min_slack = Float::with_val(work, f64::INFINITY);
+    let mut min_slack = Float::with_val(work, rug::float::Special::Infinity);
     for i in 0..d {
         let mut s = Float::with_val(work, 0);
         for j in 0..d {
@@ -499,7 +501,7 @@ fn solve_item_inner(
     // KKT dual stationarity residual & LPDuality decomposition residuals (`duality_gap_residuals`)
     let mut kkt_dual_res = Float::with_val(work, 0);
     let mut max_dual_ineq_viol = Float::with_val(work, 0);
-    let mut min_y_val = Float::with_val(work, f64::INFINITY);
+    let mut min_y_val = Float::with_val(work, rug::float::Special::Infinity);
     let mut res_primal_decomp = Float::with_val(work, 0);
     for j in 0..d {
         if y_rug[j] < min_y_val {

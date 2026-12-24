@@ -8,7 +8,9 @@ export default remark({
   uses: [
     "prop:hoefsmit-is-surreal-construction",
     "prop:hoefsmit-seminormal-form",
+    "thm:conway-gonshor-sign-expansion",
   ],
+  cites: ["gonshor1986"],
   tags: [
     "surreal",
     "hoefsmit",

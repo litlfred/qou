@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vaksman-soibelman1988",
+  "type": "article-journal",
+  "title": "Algebra of functions on the quantum group SU(2)",
+  "author": [
+    {
+      "family": "Vaksman",
+      "given": "Leonid L."
+    },
+    {
+      "family": "Soibelman",
+      "given": "Yan S."
+    }
+  ],
+  "container-title": "Functional Analysis and Its Applications",
+  "volume": "22",
+  "issue": "3",
+  "page": "170-181",
+  "issued": {
+    "date-parts": [
+      [
+        1988
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01077623",
+  "URL": "https://doi.org/10.1007/BF01077623"
+}

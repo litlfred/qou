@@ -6,7 +6,7 @@ corpus assemblies provably cannot:
 
 * `QOU.MassTheory.MayerThreeBodySign.lt_of_b3_pos` — the multiplicative Mayer
   form `W = 1 - Π f` forces `b₃ < 0` at every measured bond factor;
-* `QOU.Mass.PairwiseCumulantVanishing.b3_eq_zero_of_isPairwise` — the
+* `PairwiseCumulantVanishing.b3_eq_zero_of_isPairwise` — the
   pairwise-additive form forces `b₃ = 0`, exactly, whatever the bond functional.
 
 This file does **not** propose a third functional. Choosing a functional because
@@ -123,7 +123,7 @@ theorem b4_eq_diff_of_diff (w : ℕ → R) :
 /-- **The pairwise wall, recovered.** A constant coordination weight — which is
 what a pairwise-additive assembly with a transferable bond is — has vanishing
 connected three-body cumulant. This is
-`QOU.Mass.PairwiseCumulantVanishing.b3_eq_zero_of_isPairwise` as the `Δw = 0`
+`PairwiseCumulantVanishing.b3_eq_zero_of_isPairwise` as the `Δw = 0`
 case; the point is that it is no longer a separate fact. -/
 theorem b3_eq_zero_of_const (w : ℕ → R) (c : R) (hw : ∀ z, w z = c) :
     b3 w = 0 := by

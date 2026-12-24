@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Novelty of aether self-deformation by linking density",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction"
+    "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction",
+  "interprets": "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction",
   "text": "hadron-q-self-correction-interpretation.md",
   "provenance": "authored"
 }

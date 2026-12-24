@@ -25,7 +25,7 @@
     "hadron",
     "isotopy"
   ],
-  "leanRef": "qou:QOU.Hadron.unique_up_to_isotopy",
+  "leanRef": "qou:QOU.HadronUnique.hadron_unique_hecke",
   "text": "hadron-unique.md",
   "leanSource": "hadron-unique.lean",
   "provenance": "authored"

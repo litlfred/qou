@@ -22,7 +22,7 @@ recording content, in every branch (new row, no-bump append, or bump-recursion).
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 open List
 
@@ -82,4 +82,4 @@ theorem insertWordRec_snd_content_nodup (w : List ℕ) :
   rw [insertWordRec_snd_content, Multiset.coe_nodup]
   exact List.nodup_range
 
-end QOU.Mathlib.Schensted
+end Schensted

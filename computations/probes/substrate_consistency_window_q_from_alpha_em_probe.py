@@ -75,8 +75,9 @@ sys.path.insert(0, str(COMP / "substrate"))
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps()
 
 #: CODATA central values for `alpha^-1`, the two vintages the block compares.
 CODATA = (("2018", "137.035999084", "1.11023043771"),
@@ -95,7 +96,7 @@ def alpha_inv_bare(q):
 
 def q_from_alpha(alpha_inv):
     """Invert the bare form at a measured `alpha^-1`."""
-    return mp.findroot(lambda q: alpha_inv_bare(q) - mp.mpf(alpha_inv),
+    return mp.findroot(lambda q: alpha_inv_bare(q) - mp.mpf(alpha_inv),  # measured-inverse: target is the measured alpha^-1
                        mp.mpf("1.11"))
 
 

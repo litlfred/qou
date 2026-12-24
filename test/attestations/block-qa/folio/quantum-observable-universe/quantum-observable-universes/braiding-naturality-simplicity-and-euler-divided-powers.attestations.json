@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "88dcaf4ac957",
+          "ts": "ce448ca014f8",
+          "lean": "97d8075ff8fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ntable-monograph-wiring-w8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T06:42:58.412Z",
+        "reviewed_sha": "fc19cf4337f42e11eb14f6aa2639ce7774a07ed4",
+        "notes": "Clause-by-clause equivalence verified against QOU/StandardModel/BraidingNaturalitySimplicityN68AndEulerPositivityN20.lean: Item 1 matches dj_braiding_naturality_iff_entry_equations, n68_schur_simplicity_from_chiral_braiding_naturality, n68_schur_simplicity_ordered_patch, classical_flip_commutes_with_all_end2, and n68_classical_five_axiom_independence_witness; Item 2 matches n20_euler_divided_power_qderiv_and_positivity and n20_slot_euler_divided_power_positivity."
+      }
+    ]
+  }
+}

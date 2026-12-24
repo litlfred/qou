@@ -65,7 +65,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
-from mpmath import mpf, findroot
+from mpmath import mpf, sqrt
 
 sys.path.insert(0, str(Path(__file__).parent))
 from _precision import set_compute_dps  # noqa: E402
@@ -99,7 +99,9 @@ def main() -> int:
     # muon-pinned q_0
     V = vol_4_1_at(50)
     ratio_mu = mpf(M_MU_MEV_VALIDATION) / m_e
-    qm = findroot(lambda q: V / ((q - 1) / q) ** 2 - ratio_mu, mpf("1.11"))
+    # V / (1 - 1/q)^2 = ratio_mu with q > 1 gives 1/q = 1 - sqrt(V / ratio_mu):
+    # a closed form, no root finder.
+    qm = 1 / (1 - sqrt(V / ratio_mu))  # measured-inverse: q pinned to the measured m_mu/m_e
 
     c4p = required_c4(qp)
     c4m = required_c4(qm)

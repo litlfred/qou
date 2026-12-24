@@ -25,7 +25,7 @@ needs division by exponents, hence `Field K` + `CharZero K` — an algebraic
 hypothesis, not an archimedean one.
 -/
 
-namespace QOU.FormalResidue
+namespace FormalResidue
 
 section CommRing
 
@@ -80,39 +80,41 @@ every point. -/
 
 end CommRing
 
-section CharZeroField
+section RatAlgebra
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
-/-- Candidate termwise antiderivative: `(t⁻¹ ↦ dropped, tᵉ⁻¹ ↦ tᵉ/e)`.
-Only its values at `e ≠ 0` matter; the value at `0` is a free integration
-constant, set to `0`. -/
-noncomputable def antideriv (f : ℤ → K) : ℤ → K :=
-  fun e => if e = 0 then 0 else (e : K)⁻¹ * f (e - 1)
+/-- **Exactness over any commutative ring:** `f` is a termwise derivative iff every coefficient
+`f e` is divisible by the integer `e + 1`. -/
+theorem exists_antideriv_iff_dvd {R : Type*} [CommRing R] (f : ℤ → R) :
+    (∃ g : ℤ → R, fderiv g = f) ↔ ∀ e : ℤ, ((e + 1 : ℤ) : R) ∣ f e := by
+  constructor
+  · rintro ⟨g, rfl⟩ e
+    exact ⟨g (e + 1), zsmul_eq_mul _ _⟩
+  · intro h
+    choose c hc using h
+    refine ⟨fun e => c (e - 1), funext fun e => ?_⟩
+    show (e + 1) • c (e + 1 - 1) = f e
+    rw [zsmul_eq_mul, add_sub_cancel_right, ← hc]
 
-/-- **The residue is the complete obstruction to exactness** (char-0 field):
-a formal Laurent expansion is a termwise derivative iff its residue
-vanishes. Forward direction is `fresidue_fderiv`; the converse divides each
-coefficient by its shifted exponent, which is where `CharZero` enters. -/
+/-- **The residue is the complete obstruction to exactness** over a commutative `ℚ`-algebra:
+a formal Laurent expansion is a termwise derivative iff its residue vanishes. The nonzero
+integers are units there, so `exists_antideriv_iff_dvd` leaves only the condition at `e = -1`. -/
 theorem exists_antideriv_iff_fresidue_eq_zero (f : ℤ → K) :
     (∃ g : ℤ → K, fderiv g = f) ↔ fresidue f = 0 := by
+  rw [exists_antideriv_iff_dvd]
   constructor
-  · rintro ⟨g, rfl⟩
-    exact fresidue_fderiv g
-  · intro hres
-    refine ⟨antideriv f, funext fun e => ?_⟩
+  · intro h
+    simpa using h (-1)
+  · intro h e
     by_cases he : e = -1
     · subst he
-      have h0 : f (-1) = 0 := hres
-      show ((-1 : ℤ) + 1) • antideriv f (-1 + 1) = f (-1)
-      rw [h0]
-      norm_num
-    · have he1 : e + 1 ≠ 0 := fun h => he (by omega)
-      have hK : ((e + 1 : ℤ) : K) ≠ 0 := Int.cast_ne_zero.mpr he1
-      show ((e + 1 : ℤ)) • antideriv f (e + 1) = f e
-      rw [zsmul_eq_mul, antideriv, if_neg he1, add_sub_cancel_right,
-        mul_inv_cancel_left₀ hK]
+      exact (show f (-1) = 0 from h) ▸ dvd_zero _
+    · have hu : IsUnit ((e + 1 : ℤ) : ℚ) := isUnit_iff_ne_zero.mpr (Int.cast_ne_zero.mpr (by omega))
+      have := hu.map (algebraMap ℚ K)
+      rw [map_intCast] at this
+      exact this.dvd
 
-end CharZeroField
+end RatAlgebra
 
-end QOU.FormalResidue
+end FormalResidue

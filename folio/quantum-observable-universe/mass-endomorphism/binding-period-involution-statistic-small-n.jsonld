@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic-small-n",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:binding-period-involution-statistic-small-n",
+  "kind": "proposition",
+  "title": "The involution-statistic identity for $n = 3, 4, 5$, checked shape by shape",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-binding-period-involution-statistic"
+  ],
+  "tags": [
+    "involution-statistic",
+    "rsk",
+    "major-index",
+    "hook-length",
+    "kernel-decided"
+  ],
+  "leanRef": "qou:QOU.Mass.BindingInvolutionStatistic.binding_period_involution_statistic",
+  "text": "binding-period-involution-statistic-small-n.md",
+  "provenance": "authored"
+}

@@ -18,22 +18,30 @@ $$
 $$
 
 *This arrangement does **not** minimise $\Phi_q$.  Explicitly, at
-$A = 5$, $Z = 1$, $N = 4$ it is the strict maximiser: the sorted
-arrangement $p\,n\,n\,n\,n$ satisfies*
+$A = 5$, $Z = 1$, $N = 4$ the sorted arrangement $p\,n\,n\,n\,n$
+satisfies*
 
 $$
   \Phi_q(p\,n\,n\,n\,n) < \Phi_q(n\,p\,n\,n\,n)
 $$
 
-*for every $q$ in an interval containing the :refterm[aether]{#aether} anchor
-$q_0 \approx 1.10998$ and for every Markov parameter lying strictly
-between the two transfer-matrix eigenvalues, with equality only in the
-undeformed limit $q \to 1$.*
+*for every $1 < q \le 6/5$ at the canonical Markov parameter
+$z = q^3/(q^2+1)$.  More generally the inequality holds for every
+$q > 1$ and every Markov parameter $z$ strictly between the two
+transfer-matrix eigenvalues, $-q^{-1} < z < q$, at which the sorted
+readout at position $1$ is non-negative and the shared readouts at
+positions $2$ and $3$ are non-zero.  At $q = 1$ the two volumes are
+equal.*
+
+Numerically, near the :refterm[aether]{#aether} anchor the interleaved
+arrangement is in fact the strict maximiser of $\Phi_q$ among all five
+arrangements with $A = 5$, $Z = 1$; this is read off the sweep described
+below and is not part of the proposition.
 
 The eigenvalue relation $\lambda_+\lambda_- = -1$ for the transfer
 matrix survives; the ordering claim does not.
 
-## Status of the three rules
+**Status of the three rules**
 
 The proposition previously asserted three rules.  An exhaustive sweep of
 $\Phi_q$ over every $\binom{A}{Z}$ arrangement for $A \leq 16$, at the
@@ -60,7 +68,7 @@ the crossing coefficients only as a multiset — so sorted does not
 *beat* interleaving; and with the electron tail appended, sorted is
 strictly the worse of the two.
 
-## Two readouts, not one
+**Two readouts, not one**
 
 $\Phi_q$ is computed in two inequivalent ways in the corpus: over the
 bare nucleon chain, and over the nucleon chain with an electron tail
@@ -68,7 +76,7 @@ appended.  The verdicts above are stated for both.  They differ only for
 rule (iii) at $A = 2$, a case that the production path special-cases and
 never routes through the ordering at all.
 
-## The readout as a two-parameter object
+**The readout as a two-parameter object**
 
 Each transfer factor is $T(d) = S + d\,\mathbf{1}$ for a single fixed
 matrix $S$ with $\mathrm{tr}\, S = q - q^{-1}$ and $\det S = -1$.
@@ -97,7 +105,7 @@ $$
 The sum is $1$ identically in $z$, and $z$ enters the readout nowhere
 else.
 
-## Independence of the Markov-parameter convention
+**Independence of the Markov-parameter convention**
 
 The two arrangements differ at positions $0$ and $1$ only, and that
 comparison collapses to a single identity in which $z$ survives only
@@ -111,17 +119,26 @@ $$
 $$
 
 the fourth power being the mixed proton–neutron eigenfactor, which carries
-no $z$.  For $q > 1$ every other factor is positive, so the counterexample
-holds exactly when $-q^{-1} < z < q$ — the Markov parameter strictly
-between the two eigenvalues.  The canonical Markov parameter $z = q^3/(q^2+1)$ lies in that window for every $q > 1$ (since $-q^{-1} < 0 < q^3/(q^2+1) < q$), so the refutation is a fact about the readout across the entire admissible interval $(-q^{-1}, q)$ rather than an artefact of a particular parameter choice; it degenerates to equality only
-at $q = 1$, where the deformation switches off, which is why it holds on a
-whole interval rather than at a single anchor.
+no $z$.  For $q > 1$ every other factor is positive, so the signed gap is
+positive exactly when $-q^{-1} < z < q$ — the Markov parameter strictly
+between the two eigenvalues.  Since $\Phi_q$ compares absolute values,
+the signed gap becomes the counterexample wherever the sorted
+position-$1$ readout is also non-negative; near $z = -q^{-1}$ that
+readout is negative and the comparison can fail (at $q = 11/10$, $z = 0$,
+for instance).  The canonical Markov parameter $z = q^3/(q^2+1)$ lies in
+the window for every $q > 1$ (since $-q^{-1} < 0 < q^3/(q^2+1) < q$), and
+its sorted position-$1$ readout is non-negative for $1 < q \le 6/5$.  The
+gap degenerates to equality only at $q = 1$, where the deformation
+switches off, which is why the inequality holds on a whole interval rather
+than at a single anchor.
 
-## Scope
+**Scope**
 
 The $A \geq 4$ refutation is a structural exclusion: an explicit
-arrangement with strictly smaller $\Phi_q$, proved for an interval of $q$
-containing the anchor and for every Markov parameter in the window above.
+arrangement with strictly smaller $\Phi_q$, proved for $1 < q \le 6/5$ at
+the canonical Markov parameter and, more generally, for every Markov
+parameter in the window above at which the sorted position-$1$ readout is
+non-negative.
 The description of the actual minimising family
 is empirical, covering $A \leq 16$ only, and no claim is made beyond that
 range.  Which ordering the mass and binding computations should use is a

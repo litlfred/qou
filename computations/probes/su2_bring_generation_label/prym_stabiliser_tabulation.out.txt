@@ -1,0 +1,8 @@
+stabiliser order, contains V4, contains Z3 : classes, orbits
+(1, False, False) 5040 42
+(2, False, False) 720 12
+(3, False, True) 480 12
+(4, False, False) 120 4
+(6, False, True) 160 8
+(12, True, True) 40 4
+total nonzero classes 6560

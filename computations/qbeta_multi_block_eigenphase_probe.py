@@ -39,10 +39,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 
-try:
-    from _precision import set_compute_dps
-except ImportError:
-    def set_compute_dps(): mp.mp.dps = 50
+from _precision import set_compute_dps
 set_compute_dps()
 
 try:
@@ -55,7 +52,7 @@ from experimental_constants import M_E_MEV
 
 # Stale muon-pin q₀ for the q₀-stability test (vs canonical m_p-pin).
 Q0_STALE_MUON_PIN = "1.10997859555418057528159407960950937799328227995870"
-Q_BETA_CODATA_MEV = mp.mpf("0.78233341")  # CODATA 2022
+Q_BETA_CODATA_MEV = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))  # CODATA 2022
 
 
 def bridge_test(q0_str: str) -> dict:
@@ -165,31 +162,33 @@ def main() -> int:
     err_canon = canon["err_ppb"]
     err_stale = stale["err_ppb"]
     drift = abs(err_canon - err_stale)
-    drift_pct = float(drift / abs(err_canon) * 100) if err_canon != 0 else float("inf")
+    drift_pct = (drift / abs(err_canon) * 100) if err_canon != 0 else mp.inf
     print(f"  {'pin':<25} {'err_ppb':<22}")
     print(f"  {'canonical (m_p-pin)':<25} {mp.nstr(err_canon, 10):<22}")
     print(f"  {'stale (muon-pin)':<25} {mp.nstr(err_stale, 10):<22}")
-    print(f"  q₀-drift between pins: {drift_pct:.4f}%")
+    print(f"  q₀-drift between pins: {float(drift_pct):.4f}%")
     print()
 
     # Verdict
-    abs_err_canon = abs(float(err_canon))
+    abs_err_canon = abs(err_canon)
+    _drift_thresh = mp.mpf("0.01")
+    _ruled_in_tol = mp.mpf("0.001")
     print("=" * 78)
     print(" VERDICT")
     print("=" * 78)
-    if abs_err_canon < 0.001:
+    if abs_err_canon < _ruled_in_tol:
         verdict = "ruled-in (Taylor-exact at canonical q₀)"
         msg = f"""
   ✓ BREAKTHROUGH. Q_β closes to {mp.nstr(err_canon, 6)} ppb (< compute precision).
     The multi-block fundamental-rep eigenphase IS the bridge.
-    Next: q₀-stability check across pins ⟹ drift = {drift_pct:.4f}%.
+    Next: q₀-stability check across pins ⟹ drift = {float(drift_pct):.4f}%.
     Higher-order corrections + Lean formalisation follow."""
-    elif drift_pct > 0.01:
+    elif drift_pct > _drift_thresh:
         verdict = "ruled-OUT (q₀-drift > 0.01%, form-fitting signature)"
         msg = f"""
   ✗ The multi-block fundamental-rep eigenphase candidate has the same
     failure mode as mechanisms 1–6 in the bridge-narrowing doc:
-    q₀-drift of {drift_pct:.4f}% across pins flags it as form-fitting at
+    q₀-drift of {float(drift_pct):.4f}% across pins flags it as form-fitting at
     one specific q₀. Discipline lock §4 rules it out.
 
     Honest reading: even the fundamental-rep lesson from #1521 doesn't
@@ -202,7 +201,7 @@ def main() -> int:
     else:
         verdict = "open (q₀-stable but not Taylor-exact)"
         msg = f"""
-  ◐ The eigenphase candidate is q₀-stable (drift {drift_pct:.4f}%) but
+  ◐ The eigenphase candidate is q₀-stable (drift {float(drift_pct):.4f}%) but
     its residual {mp.nstr(err_canon, 6)} ppb is above compute precision.
     This is closer than the 6 prior mechanisms but not closing the bridge.
     Suggests the LO-only treatment is incomplete — higher-order ε
@@ -239,13 +238,13 @@ def main() -> int:
         "Q_bridge_stale_MeV": mp.nstr(stale["Q_bridge"], 18),
         "err_canonical_ppb": mp.nstr(canon["err_ppb"], 12),
         "err_stale_ppb": mp.nstr(stale["err_ppb"], 12),
-        "q0_drift_pct": drift_pct,
+        "q0_drift_pct": mp.nstr(drift_pct, 30),
     })
     builder.add_data("verdict", {
         "classification": verdict,
-        "q0_stable": drift_pct < 0.01,
-        "taylor_exact_at_canonical": abs_err_canon < 0.001,
-        "production_action": "Q_β stays at Q_N2 (1279 ppb)" if abs_err_canon >= 0.001
+        "q0_stable": bool(drift_pct < _drift_thresh),
+        "taylor_exact_at_canonical": bool(abs_err_canon < _ruled_in_tol),
+        "production_action": "Q_β stays at Q_N2 (1279 ppb)" if abs_err_canon >= _ruled_in_tol
                               else "wire fund-rep eigenphase as Q_β bridge",
     })
     # Was `computed=1.0, expected=1.0` (bean `qou-26f2`) — the same literal on
@@ -257,7 +256,7 @@ def main() -> int:
     #     own threshold, quoted from the branch above, not chosen here.
     builder.add_assertion(
         "q0_drift_within_discipline_lock_threshold",
-        computed=mp.nstr(mp.mpf(drift_pct), 8),
+        computed=mp.nstr(drift_pct, 8),
         expected="0",
         tolerance="0.01",
         unit="% drift in err_ppb between the m_p pin and the stale muon pin",

@@ -14,12 +14,16 @@
   "kind": "proposition",
   "title": "Tannaka--Krein reconstruction of the quantum gauge group",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
+    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
+    "papers/quantum-observable-universe/blocks/def-quantum-su2",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tannaka-krein-reconstruction"
   ],
   "cites": [
     "references/woronowicz1988",
     "references/deligne1990",
-    "references/tannaka1939",
     "references/kassel1995"
   ],
   "tags": [

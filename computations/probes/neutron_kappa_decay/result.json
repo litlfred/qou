@@ -1,0 +1,43 @@
+{
+  "R3_perm_of_V": [
+    2,
+    0,
+    1
+  ],
+  "R3_strands_moved": [
+    0,
+    1,
+    2
+  ],
+  "n_raised": 3,
+  "perm_of_V3_is_identity": true,
+  "kappa_exact_in_P": "P**2/8 + 3*P/4 + 3/2",
+  "kappa_first_order": "3/2",
+  "P_at_q0": "0.010896866707122299752",
+  "kappa_needed": "1.50298357073",
+  "kappa_effective_at_q0": "1.50818749274",
+  "residual_by_strand_count": {
+    "1": {
+      "kappa_first_order": 0.5,
+      "rel_residual_pct": "-1.0753263"
+    },
+    "2": {
+      "kappa_first_order": 1.0,
+      "rel_residual_pct": "-0.53634184"
+    },
+    "3": {
+      "kappa_first_order": 1.5,
+      "rel_residual_pct": "0.0055792683"
+    },
+    "4": {
+      "kappa_first_order": 2.0,
+      "rel_residual_pct": "0.550453"
+    },
+    "6": {
+      "kappa_first_order": 3.0,
+      "rel_residual_pct": "1.6491228"
+    }
+  },
+  "P1_three_strands": true,
+  "P3_residual_le_0.01pct": true
+}

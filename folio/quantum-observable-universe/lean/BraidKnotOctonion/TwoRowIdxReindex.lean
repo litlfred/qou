@@ -32,7 +32,7 @@ prove `finrank_traceQuot = catalan (n+1)`, and the sum it produces is still over
 
 namespace QOU.SchurWeyl.TwoRowIdxReindex
 
-open QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 open QOU.SchurWeyl.WtraceRadicalIdeal QOU.SchurWeyl.WtraceRadicalSemisimple
 open QOU.QBeta.MarkovTraceQuotient
 

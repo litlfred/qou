@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-difference-hypertranscendence-galois-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-difference-hypertranscendence-galois-remark",
+  "kind": "remark",
+  "title": "Difference-Galois and parameterized differential-Galois reading: hypertranscendence of E_q, Gamma_q, and Li_{2,q}",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-binding-genfun-qdifference",
+    "papers/quantum-observable-universe/blocks/prop-q-difference-rational-obstruction-and-hypertranscendence"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-q-difference-rational-obstruction-and-hypertranscendence",
+  "cites": [
+    "references/hendriks-singer1999",
+    "references/hardouin-singer2008"
+  ],
+  "tags": [
+    "mass-theory",
+    "q-difference",
+    "difference-galois",
+    "hypertranscendence"
+  ],
+  "text": "q-difference-hypertranscendence-galois-remark.md",
+  "provenance": "authored"
+}

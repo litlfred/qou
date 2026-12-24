@@ -1,0 +1,106 @@
+{
+ "dropped": 0,
+ "arms": {
+  "J0": "ground state + ladder",
+  "J1": "isospin-projected + ladder",
+  "J2": "J1 + T=1 pairing"
+ },
+ "Q1_pass": false,
+ "bands": {
+  "2-16": {
+   "n": 27,
+   "need_mean": 15.576,
+   "J0": {
+    "step_mean": 14.678,
+    "rms_need_minus_step": 5.301,
+    "median_relerr_pct": 21.91
+   },
+   "J1": {
+    "step_mean": 16.466,
+    "rms_need_minus_step": 5.378,
+    "median_relerr_pct": 25.29
+   },
+   "J2": {
+    "step_mean": 16.371,
+    "rms_need_minus_step": 5.332,
+    "median_relerr_pct": 26.17
+   }
+  },
+  "17-56": {
+   "n": 175,
+   "need_mean": 13.161,
+   "J0": {
+    "step_mean": 13.837,
+    "rms_need_minus_step": 2.19,
+    "median_relerr_pct": 16.54
+   },
+   "J1": {
+    "step_mean": 14.85,
+    "rms_need_minus_step": 2.773,
+    "median_relerr_pct": 22.78
+   },
+   "J2": {
+    "step_mean": 14.952,
+    "rms_need_minus_step": 2.631,
+    "median_relerr_pct": 22.43
+   }
+  },
+  "57-150": {
+   "n": 514,
+   "need_mean": 13.445,
+   "J0": {
+    "step_mean": 16.07,
+    "rms_need_minus_step": 3.309,
+    "median_relerr_pct": 54.62
+   },
+   "J1": {
+    "step_mean": 16.571,
+    "rms_need_minus_step": 3.727,
+    "median_relerr_pct": 63.93
+   },
+   "J2": {
+    "step_mean": 16.733,
+    "rms_need_minus_step": 3.702,
+    "median_relerr_pct": 65.77
+   }
+  },
+  "151-300": {
+   "n": 293,
+   "need_mean": 14.62,
+   "J0": {
+    "step_mean": 17.908,
+    "rms_need_minus_step": 3.515,
+    "median_relerr_pct": 181.78
+   },
+   "J1": {
+    "step_mean": 18.248,
+    "rms_need_minus_step": 3.844,
+    "median_relerr_pct": 203.35
+   },
+   "J2": {
+    "step_mean": 18.488,
+    "rms_need_minus_step": 4.027,
+    "median_relerr_pct": 206.43
+   }
+  },
+  "2-300": {
+   "n": 1009,
+   "need_mean": 13.794,
+   "J0": {
+    "step_mean": 16.179,
+    "rms_need_minus_step": 3.278,
+    "median_relerr_pct": 63.3
+   },
+   "J1": {
+    "step_mean": 16.757,
+    "rms_need_minus_step": 3.671,
+    "median_relerr_pct": 75.03
+   },
+   "J2": {
+    "step_mean": 16.924,
+    "rms_need_minus_step": 3.695,
+    "median_relerr_pct": 78.14
+   }
+  }
+ }
+}

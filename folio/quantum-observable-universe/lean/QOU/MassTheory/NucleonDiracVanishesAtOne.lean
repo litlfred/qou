@@ -14,8 +14,10 @@ With `∇ = hol − q^{writhe}·1` (the mass-identity Temperley–Lieb reading, 
   (`trace_electron_D_sq_one`).
 
 Consequence (§28): any linear energy map calibrated on the electron gives an n − p difference
-that vanishes at `q = 1`. Generic field, characteristic ≠ 2 where `½` appears. No empirical input.
+that vanishes at `q = 1`. Any commutative ring; `4 ≠ 0` for the nonvanishing. No empirical input.
 -/
+
+noncomputable section
 
 namespace QOU.MassTheory.NucleonDiracVanishesAtOne
 
@@ -25,7 +27,7 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 open QOU.MassTheory.HolonomyConnectionSplit
 open QOU.MassTheory.DeltaNPMatrixIdentity
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `V(1) = σ₀σ₁⁻¹` at `q = 1` on the proton block is a 3-cycle. -/
 theorem Vp_one : Vp (1 : R) = !![0, 1, 0; 0, 0, 1; 1, 0, 0] := by
@@ -58,8 +60,8 @@ theorem trace_mul_Dblock_one (t : R) (M N : Matrix (Fin 3) (Fin 3) R) :
 
 /-- The electron `𝒟` on the proton block, `∇_e = σ₀σ₁σ₀ − q³·1`. -/
 def DelectronP (q t : R) : Matrix (Fin 3) (Fin 3) R :=
-  q⁻¹ • (halfTwistA q - q ^ 3 • (1 : Matrix (Fin 3) (Fin 3) R)) +
-    ((1 - q⁻¹) * t) • (1 : Matrix (Fin 3) (Fin 3) R)
+  Ring.inverse q • (halfTwistA q - q ^ 3 • (1 : Matrix (Fin 3) (Fin 3) R)) +
+    ((1 - Ring.inverse q) * t) • (1 : Matrix (Fin 3) (Fin 3) R)
 
 theorem DelectronP_one (t : R) :
     DelectronP (1 : R) t = halfTwistA 1 - 1 := by
@@ -75,9 +77,9 @@ theorem trace_electron_D_sq_one (t : R) : trace (DelectronP (1 : R) t ^ 2) = 4 :
   simp [sq, Matrix.trace, Fin.sum_univ_three, Matrix.mul_apply, Matrix.sub_apply, Matrix.one_apply]
   norm_num
 
-/-- So the electron trace is nonzero at `q = 1` (characteristic ≠ 2). -/
-theorem trace_electron_D_sq_one_ne_zero [CharZero R] (t : R) :
+/-- So the electron trace is nonzero at `q = 1` wherever `4 ≠ 0`. -/
+theorem trace_electron_D_sq_one_ne_zero (h4 : (4 : R) ≠ 0) (t : R) :
     trace (DelectronP (1 : R) t ^ 2) ≠ 0 := by
-  rw [trace_electron_D_sq_one]; norm_num
+  rwa [trace_electron_D_sq_one]
 
 end QOU.MassTheory.NucleonDiracVanishesAtOne

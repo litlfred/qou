@@ -1,3 +1,4 @@
+import QOU.Core.RingInverse
 import QOU.Core.CategoricalLagrangianTwoTermBridge
 import MathlibExt.MagicNumbers
 import Mathlib.Algebra.Order.Field.Basic
@@ -43,7 +44,7 @@ literals, zero `sorry`) the exact relationship between:
      Under the explicit radial surface-flatness hypothesis `D = -(q - 1) / 4` alongside
      the Dirac kinetic-normalized spin-orbit coupling `C = -(q - 1)` on the exact rational
      interval `43 / 39 < q < 19 / 17`, all seven closures `{2, 8, 20, 28, 50, 82, 126}`
-     (`QOU.Common.magicSet`) strictly dominate the competing non-magic sub-shell gaps at
+     (`MagicNumbers.magicSet`) strictly dominate the competing non-magic sub-shell gaps at
      `14`, `40`, `64`, `100`, and `114`.
 
 ## References
@@ -160,71 +161,72 @@ end CategoricalDiracScale
 
 section HadronicAndRibbonCasimir
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 open QOU.CategoricalLagrangianTwoTermBridge
 
 /-- **Hadronic scale times kinetic-normalized Dirac spin-orbit ratio**:
     `E₀(q) * (q - 1) = m_e / q`. -/
-theorem hadronicScale_mul_kinetic_so_ratio (m_e q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
-    hadronicScale m_e q * (q - 1) = m_e / q := by
+theorem hadronicScale_mul_kinetic_so_ratio (m_e q : F) (hq : IsUnit q)
+    (hq1 : IsUnit (q - 1)) :
+    hadronicScale m_e q * (q - 1) = m_e * Ring.inverse q := by
   unfold hadronicScale
-  field_simp
+  rw [QOU.Core.RingInverse.inverse_mul_of_isUnit hq hq1]
+  linear_combination m_e * Ring.inverse q * Ring.mul_inverse_cancel _ hq1
 
 /-- **Hadronic scale times raw Dirac spin-orbit weight**:
     `E₀(q) * (q⁻¹ (1 - q⁻¹)) = m_e / q³`. -/
-theorem hadronicScale_mul_diracSpinOrbitWeight (m_e q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
-    hadronicScale m_e q * diracSpinOrbitWeight q⁻¹ = m_e / q ^ 3 := by
-  unfold hadronicScale diracSpinOrbitWeight
-  have h1q : 1 - q⁻¹ = (q - 1) / q := by field_simp
-  rw [h1q]
-  field_simp
+theorem hadronicScale_mul_diracSpinOrbitWeight (m_e q : F) (hq : IsUnit q)
+    (hq1 : IsUnit (q - 1)) :
+    hadronicScale m_e q * diracSpinOrbitWeight (Ring.inverse q) = m_e * Ring.inverse q ^ 3 := by
+  have h := hadronicScale_mul_kinetic_so_ratio m_e q hq hq1
+  unfold diracSpinOrbitWeight
+  linear_combination Ring.inverse q ^ 2 * h -
+    hadronicScale m_e q * Ring.inverse q * Ring.mul_inverse_cancel q hq
 
 /-- Quadratic SU(2) / ribbon twist Casimir `C(x) = x(x + 1)`. -/
 def casimirVal (x : F) : F :=
   x * (x + 1)
 
+/-! In the rest of this section `2` is invertible, and `x / 2` reads `x * ⅟2`. -/
+
+variable [Invertible (2 : F)]
+
 /-- Landé spin-orbit eigenvalue `(C(j) - C(ℓ) - C(1/2)) / 2` for spin `s = 1/2`. -/
 def spinOrbitEigen (j l : F) : F :=
-  (casimirVal j - casimirVal l - casimirVal (1 / 2)) / 2
+  (casimirVal j - casimirVal l - casimirVal ⅟2) * ⅟2
 
 /-- **Parameter-free ribbon Casimir difference (`def:strand-twist-datum`)**:
     Between `j_+ = ℓ + 1/2` and `j_- = ℓ - 1/2`, `C(ℓ + 1/2) - C(ℓ - 1/2) = 2ℓ + 1`. -/
-theorem casimir_spin_half_split (l : F) (h2 : (2 : F) ≠ 0) :
-    casimirVal (l + 1 / 2) - casimirVal (l - 1 / 2) = 2 * l + 1 := by
+theorem casimir_spin_half_split (l : F) :
+    casimirVal (l + ⅟2) - casimirVal (l - ⅟2) = 2 * l + 1 := by
   unfold casimirVal
-  field_simp
-  ring
+  linear_combination (2 * l + 1) * mul_invOf_self (2 : F)
 
 /-- Aligned spin-orbit eigenvalue `j_+ = ℓ + 1/2` equals `ℓ / 2`. -/
-theorem spinOrbitEigen_aligned (l : F) (h2 : (2 : F) ≠ 0) :
-    spinOrbitEigen (l + 1 / 2) l = l / 2 := by
+theorem spinOrbitEigen_aligned (l : F) : spinOrbitEigen (l + ⅟2) l = l * ⅟2 := by
   unfold spinOrbitEigen casimirVal
-  field_simp
-  ring
+  linear_combination l * ⅟2 * mul_invOf_self (2 : F)
 
 /-- Anti-aligned spin-orbit eigenvalue `j_- = ℓ - 1/2` equals `-(ℓ + 1) / 2`. -/
-theorem spinOrbitEigen_antialigned (l : F) (h2 : (2 : F) ≠ 0) :
-    spinOrbitEigen (l - 1 / 2) l = -(l + 1) / 2 := by
+theorem spinOrbitEigen_antialigned (l : F) :
+    spinOrbitEigen (l - ⅟2) l = -(l + 1) * ⅟2 := by
   unfold spinOrbitEigen casimirVal
-  field_simp
-  ring
+  linear_combination -(l + 1) * ⅟2 * mul_invOf_self (2 : F)
 
 /-- **Pauli–Dirac `2(l·s)` doublet splitting equals `2ℓ + 1`**. -/
-theorem two_spinOrbitEigen_split (l : F) (h2 : (2 : F) ≠ 0) :
-    2 * spinOrbitEigen (l + 1 / 2) l - 2 * spinOrbitEigen (l - 1 / 2) l = 2 * l + 1 := by
-  rw [spinOrbitEigen_aligned l h2, spinOrbitEigen_antialigned l h2]
-  field_simp
-  ring
+theorem two_spinOrbitEigen_split (l : F) :
+    2 * spinOrbitEigen (l + ⅟2) l - 2 * spinOrbitEigen (l - ⅟2) l = 2 * l + 1 := by
+  rw [spinOrbitEigen_aligned, spinOrbitEigen_antialigned]
+  linear_combination (2 * l + 1) * mul_invOf_self (2 : F)
 
 /-- **Degeneracy-weighted multiplet centroid conservation**:
     `(2j_+ + 1)(l·s)_+ + (2j_- + 1)(l·s)_- = 0` for every orbital `ℓ`. -/
-theorem spinOrbitEigen_multiplet_trace_zero (l : F) (h2 : (2 : F) ≠ 0) :
-    (2 * (l + 1 / 2) + 1) * spinOrbitEigen (l + 1 / 2) l +
-      (2 * (l - 1 / 2) + 1) * spinOrbitEigen (l - 1 / 2) l = 0 := by
-  rw [spinOrbitEigen_aligned l h2, spinOrbitEigen_antialigned l h2]
-  field_simp
-  ring
+theorem spinOrbitEigen_multiplet_trace_zero (l : F) :
+    (2 * (l + ⅟2) + 1) * spinOrbitEigen (l + ⅟2) l +
+      (2 * (l - ⅟2) + 1) * spinOrbitEigen (l - ⅟2) l = 0 := by
+  rw [spinOrbitEigen_aligned, spinOrbitEigen_antialigned]
+  linear_combination (2 * l + 1) * ⅟2 * mul_invOf_self (2 : F)
 
 end HadronicAndRibbonCasimir
 
@@ -232,7 +234,10 @@ end HadronicAndRibbonCasimir
 
 section NilssonSpectrumAndPrune
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+/-! Over an ordered commutative ring with `2` invertible: `x / 2` reads `x * ⅟2`, and the rational
+bounds are cleared (`43/39 < q` as `43 < 39 q`). Over an ordered field these are the field forms. -/
+
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F] [Invertible (2 : F)]
 
 /-- Single-particle energy `E / ħω₀` of the centroid-subtracted Nilsson oscillator:
     `N + 3/2 + D * (ℓ(ℓ + 1) - N(N + 3)/2) + C * (l·s)`.
@@ -240,8 +245,8 @@ variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
     oscillator shell's centroid and removes the artificial `N = 6` shell-collapse cap
     of the unsubtracted scan in `qou-frso`. -/
 def nilssonCentroidLevel (C D N l : F) (aligned : Bool) : F :=
-  N + 3 / 2 + D * (l * (l + 1) - N * (N + 3) / 2) +
-    C * (match aligned with | true => l / 2 | false => -(l + 1) / 2)
+  N + 3 * ⅟2 + D * (l * (l + 1) - N * (N + 3) * ⅟2) +
+    C * (match aligned with | true => l * ⅟2 | false => -(l + 1) * ⅟2)
 
 /-- **Unconditional Scope-(a) Negative Prune**:
     With the kinetic-normalized Dirac spin-orbit ratio `C = -(q - 1)` and the **bare**
@@ -252,13 +257,16 @@ def nilssonCentroidLevel (C D N l : F) (aligned : Bool) : F :=
     Hence closing `{28, 50, 82, 126}` in a global oscillator spectrum requires a
     genuinely 3D radial surface-flatness matrix element beyond the 1D algebraic `(q - 1)²`. -/
 theorem pure_dirac_reeb_flatness_fails_magic28_vs_ho40
-    (q : F) (hq1 : 1 < q) (hq98 : q < 9 / 8) :
+    (q : F) (hq1 : 1 < q) (hq98 : 8 * q < 9) :
     nilssonCentroidLevel (-(q - 1)) (-(q - 1) ^ 2) 3 1 true -
         nilssonCentroidLevel (-(q - 1)) (-(q - 1) ^ 2) 3 3 true <
       nilssonCentroidLevel (-(q - 1)) (-(q - 1) ^ 2) 4 4 true -
         nilssonCentroidLevel (-(q - 1)) (-(q - 1) ^ 2) 3 1 false := by
+  have e2 : (2 : F) * ⅟2 = 1 := mul_invOf_self 2
+  have ht : 0 < (⅟2 : F) := pos_of_mul_pos_right (e2 ▸ one_pos) zero_le_two
   unfold nilssonCentroidLevel
-  nlinarith [sq_nonneg (q - 1)]
+  nlinarith [sq_nonneg (q - 1), mul_pos ht (sq_pos_of_pos (sub_pos.2 hq1)),
+    mul_pos ht (sub_pos.2 hq1), mul_pos (mul_pos ht (sub_pos.2 hq1)) (sub_pos.2 hq1)]
 
 /-! ## §4. Explicit `§3b-cond` Radial-Reduction Hypothesis & `7/7` Magic-Gap Dominance -/
 
@@ -272,23 +280,25 @@ theorem pure_dirac_reeb_flatness_fails_magic28_vs_ho40
        Nilsson's surface-to-spin-orbit ratio `D = -(q - 1) / 4` (`μ_Nilsson = 2D/C = 1/2`);
     3. `h_q_lower`, `h_q_upper`: `q` lies in the rational window `(43 / 39, 19 / 17)`. -/
 class RadialSpinOrbitReductionHypothesis
-    (F : Type*) [Field F] [LinearOrder F] [IsStrictOrderedRing F] (q : F) where
+    (F : Type*) [CommRing F] [LinearOrder F] [IsStrictOrderedRing F] (q : F) where
   /-- Dimensionless spin-orbit coupling `C = -2κ_Nilsson`. -/
   spinOrbitCoupling : F
   /-- Dimensionless centrifugal flatness coefficient `D = -κ_Nilsson μ_Nilsson`. -/
   centrifugalFlatness : F
   /-- Spin-orbit strength fixed by the kinetic-normalized Dirac cross-term `-(q - 1)`. -/
   h_so_dirac : spinOrbitCoupling = -(q - 1)
-  /-- Woods–Saxon centrifugal flatness fixed by `D = -(q - 1) / 4`. -/
-  h_woods_saxon_ratio : centrifugalFlatness = -(q - 1) / 4
-  /-- Rational lower threshold `43 / 39 < q` (`28` intruder beats `40` harmonic closure). -/
-  h_q_lower : (43 : F) / 39 < q
-  /-- Rational upper threshold `q < 19 / 17` (prevents `N = 6` intruder crossover at `126`). -/
-  h_q_upper : q < (19 : F) / 17
+  /-- Woods–Saxon centrifugal flatness fixed by `D = -(q - 1) / 4`, cleared: `4 D = -(q - 1)`. -/
+  h_woods_saxon_ratio : 4 * centrifugalFlatness = -(q - 1)
+  /-- Rational lower threshold `43 / 39 < q`, cleared: `43 < 39 q` (`28` intruder beats `40`
+  harmonic closure). -/
+  h_q_lower : (43 : F) < 39 * q
+  /-- Rational upper threshold `q < 19 / 17`, cleared: `17 q < 19` (prevents `N = 6` intruder
+  crossover at `126`). -/
+  h_q_upper : 17 * q < 19
 
 /-- **Conditional `7/7` Magic-Closure Dominance Theorem (`§3b-cond`, `0 sorry`)**:
     Under `[h : RadialSpinOrbitReductionHypothesis F q]`, every one of the seven magic
-    shell gaps `{2, 8, 20, 28, 50, 82, 126}` (`QOU.Common.magicSet`) in the centroid-subtracted
+    shell gaps `{2, 8, 20, 28, 50, 82, 126}` (`MagicNumbers.magicSet`) in the centroid-subtracted
     Nilsson spectrum strictly dominates both the competing `N = 3` harmonic-oscillator
     sub-closure gap at `40` and the largest spin-orbit sub-shell gaps at `14` (`= 64`)
     and `114`. -/
@@ -313,9 +323,16 @@ theorem magic_seven_gaps_strictly_dominate_competitors
   have hD := h.h_woods_saxon_ratio
   have hlo := h.h_q_lower
   have hhi := h.h_q_upper
+  have e2 : (2 : F) * ⅟2 = 1 := mul_invOf_self 2
+  set t : F := ⅟2 with ht
+  set D := h.centrifugalFlatness with hDdef
+  have htD : 8 * (t * D) = -(q - 1) := by linear_combination (4 * D) * e2 + hD
+  have htq : 2 * (t * q) = q := by linear_combination q * e2
   dsimp only
   unfold nilssonCentroidLevel
-  rw [hC, hD]
+  rw [hC]
+  ring_nf
+  ring_nf at htD htq e2
   refine ⟨by linarith, by linarith, by linarith, by linarith,
           by linarith, by linarith, by linarith,
           by linarith, by linarith, by linarith⟩
@@ -330,14 +347,14 @@ def hoCumulative (N : ℕ) : ℕ :=
 def intruderClosure (N : ℕ) : ℕ :=
   hoCumulative N + (2 * N + 4)
 
-/-- **Exact bridge to `QOU.Common.magicSet`**: the three light harmonic closures
+/-- **Exact bridge to `MagicNumbers.magicSet`**: the three light harmonic closures
     `(N = 0, 1, 2 -> 2, 8, 20)` together with the four high-`j` spin-orbit intruder
     closures `(N = 2, 3, 4, 5 -> 28, 50, 82, 126)` equal the canonical seven-element
-    finset `QOU.Common.magicSet`. -/
+    finset `MagicNumbers.magicSet`. -/
 theorem mayer_jensen_closures_eq_magicSet :
     ({hoCumulative 0, hoCumulative 1, hoCumulative 2,
       intruderClosure 2, intruderClosure 3, intruderClosure 4, intruderClosure 5} : Finset ℕ) =
-      QOU.Common.magicSet := by
+      MagicNumbers.magicSet := by
   decide
 
 end NilssonSpectrumAndPrune

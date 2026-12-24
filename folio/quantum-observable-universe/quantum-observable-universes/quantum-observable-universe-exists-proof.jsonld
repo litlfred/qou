@@ -15,6 +15,7 @@
   "title": "Proof of existence of quantum observable universes",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1",
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-2",
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3",

@@ -74,10 +74,11 @@ from the Dimofte–Gaiotto–Gukov tetrahedral index in the companion probe
   perturbative series of `4₁`. That identification is GGM Conjecture 10 plus
   their resurgence analysis; it is analytic and is cited, not formalized. If it
   is ever stated in Lean it belongs behind `QOU/Transcendental/`.
-* Integrality of `S⁺ = (twoStokesPlus)/2` beyond `q⁰`; GGM Theorem 9
-  (`det W_m = 2` for all `q`); and the equality with the 3D index beyond the
-  probe's `q⁶`. The higher coefficients are checked only by the exact-integer
-  probe, not here.
+* The equality with the 3D index. It is proved to all orders in
+  `QOU.Nuclear.FourOneIndexStokes` (`rotIndex_eq_stokes`).
+
+Integrality of `S^±`, `det W_{-1} = 2` and `det S^± = 1` to all orders in `q` are
+proved in `QCalculus.FigureEightStokesDeterminant`.
 
 No empirical value enters this file.
 
@@ -128,7 +129,7 @@ lemma constantCoeff_ratio (j : ℕ) : constantCoeff (ratio R j) = 1 := by
 
 /-- The Eisenstein series `E₁(q) = 1 - 4 Σ_{n≥1} qⁿ/(1-qⁿ) = 1 - 4 Σ_{n≥1} d(n) qⁿ`,
 where `d(n)` is the number of divisors of `n`. -/
-noncomputable def E1 : PowerSeries R :=
+def E1 : PowerSeries R :=
   PowerSeries.mk fun i => if i = 0 then 1 else -4 * (i.divisors.card : R)
 
 lemma constantCoeff_E1 : constantCoeff (E1 R) = 1 := by
@@ -252,5 +253,52 @@ theorem stokesMinus_zero :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-! ### The proposition, bundled -/
+
+/-- **`prop:figure-eight-stokes-leading`, constant terms.** `W_{-1}(0) = [[0, -2], [1, 1]]`,
+`det W_{-1}(0) = 2`, `2 S⁺(0) = [[2, 6], [0, 2]]` and `2 S⁻(0) = [[2, 0], [-6, 2]]`, over any
+commutative ring. -/
+theorem figureEight_stokes_leading_constant_terms :
+    (W R).map constantCoeff = !![0, -2; 1, 1]
+      ∧ Matrix.det ((W R).map constantCoeff) = 2
+      ∧ (twoStokesPlus R).map constantCoeff = !![2, 6; 0, 2]
+      ∧ (twoStokesMinus R).map constantCoeff = !![2, 0; -6, 2] :=
+  ⟨constantCoeff_W R, det_W_zero R, stokesPlus_zero R, stokesMinus_zero R⟩
+
+/-- **`prop:figure-eight-stokes-leading`, halved.** If `2` is not a zero divisor in `R`
+(`IsLeftRegular 2`, e.g. over `ℤ`), any matrices `S⁺(0)`, `S⁻(0)` with
+`2 S^±(0)` the constant terms above are `[[1, 3], [0, 1]]` and `[[1, 0], [-3, 1]]`. -/
+theorem figureEight_stokes_leading_halved (h2 : IsLeftRegular (2 : R))
+    {Sp Sm : Matrix (Fin 2) (Fin 2) R}
+    (hp : (2 : R) • Sp = (twoStokesPlus R).map constantCoeff)
+    (hm : (2 : R) • Sm = (twoStokesMinus R).map constantCoeff) :
+    Sp = !![1, 3; 0, 1] ∧ Sm = !![1, 0; -3, 1] := by
+  have cancel : ∀ a b : R, 2 * a = 2 * b → a = b := fun a b h => h2 h
+  rw [stokesPlus_zero] at hp
+  rw [stokesMinus_zero] at hm
+  constructor
+  · ext i j
+    have h := congrFun (congrFun hp i) j
+    fin_cases i <;> fin_cases j <;> simp at h <;> simp <;> apply cancel <;>
+      rw [h] <;> norm_num
+  · ext i j
+    have h := congrFun (congrFun hm i) j
+    fin_cases i <;> fin_cases j <;> simp at h <;> simp <;> apply cancel <;>
+      rw [h] <;> norm_num
+
+/-- **`prop:figure-eight-stokes-leading`.** The constant terms of `W_{-1}` and `2 S^±`, and,
+where `2` is not a zero divisor, the halved leading Stokes matrices. -/
+theorem figureEight_stokes_leading :
+    ((W R).map constantCoeff = !![0, -2; 1, 1]
+      ∧ Matrix.det ((W R).map constantCoeff) = 2
+      ∧ (twoStokesPlus R).map constantCoeff = !![2, 6; 0, 2]
+      ∧ (twoStokesMinus R).map constantCoeff = !![2, 0; -6, 2])
+    ∧ (IsLeftRegular (2 : R) → ∀ Sp Sm : Matrix (Fin 2) (Fin 2) R,
+        (2 : R) • Sp = (twoStokesPlus R).map constantCoeff →
+        (2 : R) • Sm = (twoStokesMinus R).map constantCoeff →
+        Sp = !![1, 3; 0, 1] ∧ Sm = !![1, 0; -3, 1]) :=
+  ⟨figureEight_stokes_leading_constant_terms R,
+    fun h2 _ _ hp hm => figureEight_stokes_leading_halved R h2 hp hm⟩
 
 end QCalculus.FigureEightStokesQSeries

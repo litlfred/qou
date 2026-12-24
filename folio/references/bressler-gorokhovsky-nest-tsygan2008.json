@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bressler-gorokhovsky-nest-tsygan2008",
+  "type": "article-journal",
+  "title": "Deformations of algebroid stacks",
+  "author": [
+    {
+      "family": "Bressler",
+      "given": "Paul"
+    },
+    {
+      "family": "Gorokhovsky",
+      "given": "Alexander"
+    },
+    {
+      "family": "Nest",
+      "given": "Ryszard"
+    },
+    {
+      "family": "Tsygan",
+      "given": "Boris"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "226",
+  "issue": "4",
+  "page": "3018-3087",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.aim.2010.10.008",
+  "URL": "https://doi.org/10.1016/j.aim.2010.10.008",
+  "note": "arXiv:0810.0030 (2008); published in Advances in Mathematics 226(4) (2011), 3018-3087. Algebroid stacks and pre-fibre gerbe categories prior to global module representation fibres (beans qou-5vkl, qou-pt01)."
+}

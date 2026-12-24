@@ -61,7 +61,7 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- Reading an in-range position with `getD` lands in the list. `getD` is used throughout the
 column machinery to dodge dependent-index proofs, so this is the bridge back to membership. -/
@@ -237,4 +237,4 @@ theorem rowUninsert_rightmost_witness_index :
   | 2 => decide
   | (n + 3) => omega
 
-end QOU.Mathlib.Schensted
+end Schensted

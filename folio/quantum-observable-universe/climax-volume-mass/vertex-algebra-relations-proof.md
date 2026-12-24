@@ -1,0 +1,7 @@
+Both parts use only two facts about the generators: they generate the algebra, and each satisfies a quadratic relation with constant term $1$, so that it is invertible with an inverse that is linear in it. Write $h = q - q^{-1}$.
+
+*Observability.* Multiplying $\sigma_i w \sigma_i^{-1} = w$ on the right by $\sigma_i$ turns it into $\sigma_i w = w \sigma_i$: a conjugation-fixed element is one that commutes with every generator. The elements of $H_n(R, q)$ that commute with $w$ form a subalgebra, since sums, products and scalar multiples of elements commuting with $w$ commute with $w$. This subalgebra contains every $\sigma_i$, and the $\sigma_i$ generate $H_n(R, q)$, so it is all of $H_n(R, q)$; that is, $w$ is central. Conversely, a central $w$ commutes with $\sigma_i$, so $\sigma_i w \sigma_i^{-1} = w \sigma_i \sigma_i^{-1} = w$.
+
+*Skein balance.* Multiplying the Hecke relation $\sigma_i^2 = h\sigma_i + 1$ by $\sigma_i^{-1}$ gives $\sigma_i = h + \sigma_i^{-1}$, that is, $\sigma_i^{-1} = \sigma_i - h \cdot 1$. This is the skein relation $L_+ - L_- = (q - q^{-1}) L_0$ in the algebra. Applying a linear functional $\tau$ gives $\tau(\sigma_i) - \tau(\sigma_i^{-1}) = h\,\tau(1)$, the same value for every $i$, and summing over the $n - 1$ generators gives $(n-1)\,h\,\tau(1)$.
+
+Only linearity of $\tau$ is used, so the balance holds for every linear trace. In particular, when $q^2 \neq 1$ and $\tau(1) \neq 0$ the sum is nonzero, so it cannot express the vanishing of a first Chern class $c_1(\mathrm{Ad}(A))$. $\square$

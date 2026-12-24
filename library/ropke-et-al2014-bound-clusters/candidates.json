@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "ropke-et-al2014-bound-clusters",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1407.0510v1.pdf",
+  "sha256": "cf9fb4092a3ce8a5a2993d91b9e245bfe4d1e2474ad4b2f4ae3211fecbce5ca1"
+ },
+ "provenance": {
+  "title": "Bound clusters on top of doubly magic nuclei",
+  "year": 2014
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

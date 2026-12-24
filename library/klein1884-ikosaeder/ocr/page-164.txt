@@ -1,0 +1,51 @@
+II, 1. Historische Einleitung. 155
+
+fünften Grades und der Quadratwurcel aus ihrer Diseriminante zu Coöffi-
+cienten besitzt:
+
+[ on = (lin v5 +++ ++ u),
+= (eo + u ++ — u),
+4) 4 = (em tn VE —m ty + 1),
+43 = (to +, — + VB — +),
+3 = ++ ww tn V5 — u),
+4 = le - vu tw — + YV5).
+Diese Formeln werden noch übersichtlicher, wenn wir die Bestand-
+
+theile A,, A,, A, angeben, aus denen sich die Vz in Uebereinstimmung
+mit (13) zusammensetzen. Der Vergleich liefert einfach:
+
+A,V5 = u» V5 +++ +, +W,
+
+(35) m AB=-wtEen ++ Eu + eu,
+1
+
+RA >=wtn ten tet eu,
+in
+
+we=e?,VY5=:+8#-.2— 8. Die Formeln (20) sind, wie
+bereits angedeutet, in (34) als specieller Fall einbegriffen; Herr
+Kronecker hat dabei die Functionen » oder «, die er benutzte, von
+vornherein mit, einem linear vorkommenden Parameter v ausgestattet,
+um der zutretenden Bedingung. A= 0 genügen zu können. Herr
+Brioschi gibt für einen anderen, mit den Invarianten der binären
+Form fünfter Ordnung zusammenhängenden Fäll die volle Berechnung
+der Schlussgleichung sechsten Grades.
+
+Wir haben soeben, unter (23), Brioschi’s einfache Resolvente
+fünften Grades der Jacobi’schen Gleichung sechsten Grades kennen
+gelernt. Indem wir jetzt die Jacobi'sche Gleichung sechsten Grades
+ihrerseits als Resolvente der allgemeinen Gleichung fünften Grades
+betrachten, erkennen wir die Möglichkeit, die allgemeine Gleichung
+fünften Grades durch eine Tschirnhaustransformation, deren Coefficienten
+nach Adjunction der Quadratwurzel aus der Discriminante der vorge-
+legten Gleichung rational sind, in eine Gleichung (23) überzuführen, d. h.
+in eine Gleichung, in welcher die vierte und die zweite Potenz der Unbe-
+kannten fehlen*). Insbesondere können wir, wenn wir noch die Kronecker-
+sche Hülfsgleichung für v hinzunehmen, in dieser Gleichung A = 0
+machen und so die Form (26) erzielen, welche, ähnlich wie die Bring’sche
+
+*) Die Ausdrucksweise des Textes setzt bereits voraus, was wir sogleich über
+
+4
+73
+die Rationalität von VE bemerken werden,

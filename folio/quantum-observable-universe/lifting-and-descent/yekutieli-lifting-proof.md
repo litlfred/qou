@@ -1,37 +1,11 @@
-**Proof sketch.** This argument identifies the obstruction with $\kappa_n$ only after Steps 1 and 2 are granted: the [jet prolongation](#prop:jet-prolongation) provides at each level the Hopf algebra $T(A)$ with the splitting $r \circ \ell = \mathrm{id}_A$, which is not a quantum observable universe, so the stack of lifts in Step 1 is a stack of Hopf lifts over $T(A)$, and its banding by $\mathcal{B}$ in Step 2 is the hypothesis of the statement (proof in the case that the stack of Hopf lifts is a $\mathcal{B}$-banded gerbe).
+The statement is the Čech form of Yekutieli's lifting theorem for central extensions of gerbes \cite[Theorem 4.17]{yekutieli2010}. The work lies in seeing why the obstruction sits in degree two and how the class decides the lift. Each $n$ is treated separately, so fix one and drop it from the notation: $\mathfrak{G}' \to \mathfrak{G}$ is a central extension with kernel $\mathcal{B}$, $x$ is an object of $\mathfrak{G}$, and $\mathcal{U} = \{U_i\}$ is the covering.
 
-By \cite[Theorem 4.17]{yekutieli2010}, any central extension of gerbes
-banded by an abelian sheaf on a ringed space satisfies the lifting
-criterion: an object in the base gerbe admits a lift to the total gerbe
-if and only if its obstruction class in $H^2$ vanishes. One verifies that
-the :refterm[brane]{#brane} tower fits this setup.
+*The class.* Choose local lifts $y_i$ of $x$ over $U_i$ and, on overlaps, isomorphisms $f_{ij} \colon y_j \to y_i$ that lie over the identity of $x$. On a triple overlap $f_{ij} f_{jk} f_{ik}^{-1}$ is an automorphism of $y_i$ over the identity of $x$. The kernel of the extension consists exactly of these automorphisms, so $f_{ij} f_{jk} f_{ik}^{-1} = c_{ijk}$ is a section of $\mathcal{B}$. Because $\mathcal{B}$ is central, $c_{ijk}$ can be moved past the $f$'s, and expanding $f_{ij} f_{jk} f_{kl}$ in two ways gives the cocycle rule for $c$. Another choice of the $f_{ij}$ changes them by sections $b_{ij}$ of $\mathcal{B}$ and changes $c$ by the coboundary of $b$. The class $\kappa = [c] \in \check{H}^2(\mathcal{U}, \mathcal{B})$ is the obstruction.
 
-**Step 1 (jet prolongation is a gerbe).** By
-[jet prolongation](#prop:jet-prolongation), the assignment
-$(\mathbf{C}, A, \tau) \mapsto (\mathbf{C}, J^1(A), \tau', q)$ sends
-level $n$ to level $n+1$, with the Hopf algebra $T(A)$ and the
-splitting $r \circ \ell = \mathrm{id}_A$ at each level. The stack of
-Hopf lifts over $T(A)$ is non-empty (constructed from $J^1(A)$), and
-two lifts differing by an automorphism of $J^1(A)$ over $A$ are
-2-isomorphic; this is the gerbe property assumed in the statement.
+*Item 1.* If $\kappa = 0$, write $c$ as the coboundary of $b$. The isomorphisms $b_{ij}^{-1} f_{ij}$ then satisfy the cocycle rule $f_{ij} f_{jk} = f_{ik}$, so the $y_i$ glue to an object $y$ over all of $\mathcal{S}$. Its image in $\mathfrak{G}$ is glued from the restrictions of $x$ along identities, so it is isomorphic to $x$, and $y$ is a lift. Conversely let $y$ be a lift. On the covering, choose isomorphisms $h_i \colon y \to y_i$ over the identity of $x$. Then $h_i h_j^{-1}$ and $f_{ij}$ are two isomorphisms $y_j \to y_i$ over the identity of $x$, so they differ by a section $b_{ij}$ of $\mathcal{B}$. The $h_i h_j^{-1}$ satisfy the cocycle rule, hence $c$ is the coboundary of $b$, and $\kappa = 0$.
 
-**Step 2 (banding by $\mathcal{B}$, the hypothesis of the
-statement).** The banding hypothesis says that the automorphisms of a
-Hopf lift over a fixed base are parameterised by the abelian sheaf
-$\mathcal{B}$ of
-[quantum characteristic classes](#def:quantum-characteristic-classes):
-an automorphism of $J^1(A)$ compatible with the Hopf structure over
-$T(A)$ is determined by a global section of $\mathcal{B}$. Granting
-this, the gerbe is banded by $\mathcal{B}$ in the
-sense of Yekutieli 2010 §1.3.
+The degree is one higher than for torsors. The isomorphisms between two given lifts form a $\mathcal{B}$-torsor, classified in degree one, which measures the ambiguity of a lift once it exists. Degree two measures whether one exists at all.
 
-**Step 3 (obstruction matches $\kappa_n$).** Under the banding of
-Step 2, the Giraud obstruction class of the level-$(n{+}1)$ gerbe
-over the level-$n$ gerbe lives in $H^2(M; \mathcal{B})$ and coincides
-with the categorical characteristic class $\kappa_n$ of the brane
-tower at level $n$ — both arise from the same 2-cocycle classifying
-the $\mathcal{B}$-torsor structure on the set of lifts.
+*Item 2.* Induction on $n$ gives $\kappa_n \neq 0$ for every $n$, and by item 1 no $x_n$ lifts. $\square$
 
-**Conclusion.** \cite[Theorem 4.17]{yekutieli2010} applies with
-obstruction class $\kappa_n$; the lift exists iff $\kappa_n = 0$,
-which is precisely the categorical lifting condition.
+*The case of groups.* A central extension of groups $1 \to B \to E \to G \to 1$ and a homomorphism $\varphi \colon H \to G$ are the case of one object. A set-theoretic section of $E \to G$ plays the part of the local lifts, its failure to be multiplicative along $\varphi$ is a $2$-cocycle of $H$ with values in $B$, and $\varphi$ lifts to $E$ exactly when its class in $H^2(H, B)$ vanishes. The argument is given with the [Quantum lifting condition](#def:yekutieli-lifting-condition).

@@ -118,7 +118,7 @@ theorem haarState_fieldPlus_betaDelta (hq : ∀ n, qSqNum q n ≠ 0) :
   rw [pow_one] at h1
   rw [pow_zero] at h0
   rw [fieldPlus_betaDelta, map_add, map_smul, map_smul, h1, h0]
-  simp only [haarMoment, smul_eq_mul]
+  simp only [haarMoment_eq_div, smul_eq_mul]
   have := hq 0
   have := hq 1
   simp [qSqNum, Finset.sum_range_succ] at *

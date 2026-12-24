@@ -25,7 +25,9 @@ cm = g(1 / (1 + v / (z - h) ** 2))                # sigma^-1 = -h + 1 sigma
 print(f"dps = {mp.mp.dps}  c_+ = g(1/R(sigma)) = {mp.nstr(cp, 25)}  R(sigma) = {mp.nstr(1 + v / z**2, 20)}")
 print(f"           c_- = g(1/R(sigma^-1)) = {mp.nstr(cm, 25)}  R(sigma^-1) = {mp.nstr(1 + v / (z - h)**2, 20)}")
 s, si = (1, 0), (1, -h)
-bor = [(1, 0, 0), (1, -h, 1)] * 3
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # computations/ for named_braid_words
+import named_braid_words as NBW  # noqa: E402
+bor = NBW.borromean_core("triple", h=h)
 tests = {"p": M.atom_braid_word_3A(1, 0, q=q), "n": M.atom_braid_word_3A(0, 1, q=q), "beta_Bor": bor,
          "s0 s1 s0 (e)": [(1, 0, 0), (1, 0, 1), (1, 0, 0)]}
 worst = mp.mpf(0)

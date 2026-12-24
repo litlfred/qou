@@ -1,0 +1,17 @@
+{
+  "H1": {
+    "w_nu": 1,
+    "w_nubar": -1,
+    "size_G1": 1,
+    "size_G2": 0
+  },
+  "H2_residual_pct": {
+    "direct a^w(nubar)": "51.8038",
+    "carried_away a^-w(nubar)": "0.00557927",
+    "empty_word w=0": "23.2121"
+  },
+  "H3": {
+    "betaplus_factor": "q**2",
+    "is_bar_image": true
+  }
+}

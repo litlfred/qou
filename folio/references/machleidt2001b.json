@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "machleidt2001b",
+  "type": "article-journal",
+  "title": "Charge symmetry breaking of the nucleon-nucleon interaction: rho-omega mixing versus nucleon mass splitting",
+  "author": [
+    {
+      "family": "Machleidt",
+      "given": "R."
+    },
+    {
+      "family": "Muther",
+      "given": "H."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/nucl-th/0011057",
+  "note": "arXiv:nucl-th/0011057. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. C 63, 034005 (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1103/PhysRevC.63.034005"
+}

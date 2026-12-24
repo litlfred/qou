@@ -23,7 +23,7 @@
     "self-duality",
     "yang-mills"
   ],
-  "leanRef": "qou:QOU.categorical_self_duality",
+  "leanRef": "qou:QOU.CategoricalSelfDuality.Bogomolny.categorical_self_duality",
   "text": "categorical-self-duality.md",
   "leanSource": "categorical-self-duality.lean",
   "provenance": "authored"

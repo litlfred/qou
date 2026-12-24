@@ -15,13 +15,13 @@ Sakharov required C and CP violation for baryogenesis. The Standard Model CKM ph
 
 **QOU interpretation.**
 
-In the [complex chirality rotation](#conj:complex-chirality-rotation) framework the :refterm[aether parameter]{#aether-parameter} is complex, $q = |q|e^{i\theta}$, and the matter-antimatter asymmetry is measured by the discriminant of the two crossing-energy magnitudes,
+In the [complex chirality rotation](#prop:mirror-conjugation-unit-circle) framework the :refterm[aether parameter]{#aether-parameter} is complex, $q = |q|e^{i\theta}$, and the matter-antimatter asymmetry is measured by the discriminant of the two crossing-energy magnitudes,
 
 $$
 \delta_{\mathrm{CP}} = \frac{\lVert\mathfrak{E}_+\rVert - \lVert\mathfrak{E}_-\rVert}{\lVert\mathfrak{E}_+\rVert + \lVert\mathfrak{E}_-\rVert}.
 $$
 
-**The phase does not enter it.** Writing the particle's crossing energy as $n q$ and the mirror's as $-n/q$, per [crossing energy](#def:crossing-energy) on an all-positive braid together with [antiparticle crossing reversal](#prop:antiparticle-crossing-reversal), the discriminant of their norms is
+**The phase does not enter it.** Writing the particle's crossing energy as $n q$ and the mirror's as $-n/q$, per [crossing energy](#def:crossing-energy) on an all-positive braid together with [crossing reversal](#prop:antiparticle-crossing-reversal), the discriminant of their norms is
 
 $$
 \delta_{\mathrm{CP}} = \frac{r^2 - 1}{r^2 + 1}, \qquad r = \lvert q\rvert,

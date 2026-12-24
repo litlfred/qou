@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "buchstaber-kornev2026-logarithm-two-valued-fgl",
+  "type": "article",
+  "title": "Logarithm of the Universal Two-Valued Formal Group",
+  "author": [
+    {
+      "family": "Buchstaber",
+      "given": "Victor"
+    },
+    {
+      "family": "Kornev",
+      "given": "Mikhail"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2609.15878",
+  "note": "ACCESS: arXiv open page; v1 14 Sep 2026, math.AT, 71 pp. Exact denominators of the coefficients of the logarithm of the modulus-square formal group from complex cobordism. UNVERIFIED: publication venue. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

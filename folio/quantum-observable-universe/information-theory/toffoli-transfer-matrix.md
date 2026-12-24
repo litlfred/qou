@@ -6,23 +6,23 @@ $$
 
 the parent context being the input state. Then:
 
-1. **(Type-dependence of the control crossing.)** The traced volume at $\sigma_1$ is
+1. **(Type-dependence of the $(2,3)$ crossing.)** The traced volume at $\sigma_1$, the crossing of strands $2$ and $3$, is
 $$
-  \hat{V}_1(k_1,k_2) = z(q)\,c_{k_1k_2} + d_{k_1k_2},
+  \hat{V}_1 = z(q)\,c_{23} + d_{23},
 $$
 which is **type-dependent through $d$**, not through $c$:
 
-| Control pair | $c_{k_1 k_2}$ | $d_{k_1 k_2}$ |
+| Crossing type of $(2,3)$ | $c_{23}$ | $d_{23}$ |
 |:------------:|:--------------:|:--------------:|
 | $\mathfrak{p}\mathfrak{p}$ | $1$ | $0$ |
 | mixed | $1$ | $-\frac{q - q^{-1}}{2}$ |
 | $\mathfrak{n}\mathfrak{n}$ | $1$ | $-(q - q^{-1})$ |
 
-2. **(No universal core.)** The three target-flip amplitudes are **distinct**. At $q = 111/100$,
+2. **(No universal core.)** The three target-flip amplitudes are **distinct** for $q > 0$, $q \neq 1$. With $\hbar_\times = q - q^{-1}$,
 $$
-  P_{\mathrm{flip}}(\mathfrak{p}\mathfrak{p}) = -0.13061590, \qquad P_{\mathrm{flip}}(\text{mixed}) = -0.11767065, \qquad P_{\mathrm{flip}}(\mathfrak{n}\mathfrak{n}) = -0.10701099 .
+  P_{\mathrm{flip}}(\mathfrak{p}\mathfrak{p}) = -\tfrac{\hbar_\times}{2}\bigl(z^2 + 1\bigr), \qquad P_{\mathrm{flip}}(\text{mixed}) = -\tfrac{\hbar_\times}{8}\bigl(3\hbar_\times^2 - 6\hbar_\times z + 4z^2 + 4\bigr), \qquad P_{\mathrm{flip}}(\mathfrak{n}\mathfrak{n}) = -\tfrac{\hbar_\times}{2}\bigl(2\hbar_\times^2 - 3\hbar_\times z + z^2 + 1\bigr) .
 $$
-There is no factorisation $P_{\mathrm{flip}} = c_{k_1k_2}\,\Phi$ with a control-independent core: since $c = 1$ for every pair, such a factorisation would force the three to coincide, and the type-dependence resides in $d$.
+There is no factorisation $P_{\mathrm{flip}} = c\,\Phi$ with $c$ a crossing coefficient and $\Phi$ a control-independent core: since $c = 1$ for every crossing type, such a factorisation would force the three to coincide, and the type-dependence resides in $d$.
 
 3. **(The q-AND.)** For the all-proton control pair, with Markov parameter $z = q^3/(q^2+1)$,
 $$

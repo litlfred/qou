@@ -1,0 +1,16 @@
+# Exact forms everywhere (milestone qou-sdx0), thread cmsg_011bkBLBMGfXd4kzKFRJBWKu7zuJ5Ha6dqvKD41QXdopxN
+
+- 2026-12-05: thread took over the stopped outside swarm's exactness PRs. Merged: 11476, 11477, 11486, 11495, 11504, 11456 (via merge train), and the red-drain PRs 11904 + follow-up 11993. Python, Rust, Lean non-exact gates and the strangler diff are green on main.
+- Owner choices on the drain: exclude cross-checks and code the rest; relabel 2/exclude 2/code 2; fold two_photon into the Groebner probe (two_photon_exact.py); drop the cubic polyfit in curvature_origin_probe.
+- Exact Laplacian PRs (owner: "All"), open with merge steward: 12003 capacitance, 12014 ball matching, 12018 f8 tower, 12009 qou-mesh Schur elimination. No witness values changed. Method: bordered Schur update grows G exactly over Q (L_A is leading block of L_{A+1}); Collatz-Wielandt arb brackets for lambda_min; Sherman-Morrison/series/Y-Delta/Kron.
+- Optional follow-up: pauli probe per-A cache.
+- TRAP: after a rebase-merge, stacked PRs show spurious conflicts. Fix: replay the PR's own commits on main, then commit-tree with parents PR head and main. A PR merged before a late push needs a follow-up PR.
+- TRAP: agents share one worktree; a branch switch under another agent misplaces commits. Use separate worktrees (/tmp/wt).
+- New probes on main keep reopening the non-exact gate; draining is recurring. Never --rebaseline.
+- Open children: sdx1 tail growth bound, sdx4 root selector, sdx8 (root finders/PSLQ), sdx10 (mp.dps, recurring), sdx12 AME values, sdx13 c_S derivation.
+- 2026-12-06 precision-gate drain: merged 12321, 12327, 12384; with merge steward 12399 (mpf json encoder), 12403 (q0 stamps, never-raises-dps), 12410 (reference literals), 12421 (failed assertions: 15 fixed, ~90 documented negatives, ~43 unresolved; lists in /mnt/project-files/exact-forms/failed-assertions-triage.md). Braid-word gate: 0 derivable, 21 first-principles, 3 unclear; annotation class is the owner's call via coordinator.
+- TRAP: comma import `import os, bisect` makes the non-exact audit count bisect as rootfind; put it on its own line. TRAP: precision-gates.sh truncates output; run each blocking gate directly.
+- FINDING: CAL-3 Q_beta_n_MeV is now CODATA 2022 (0.78233355931), invalidating committed c_3 corpus (c3_proton_extracted now -1.7605). Needs upstream re-baseline (qou-cds1 / qou-xyk3).
+- Not drainable here: capped_probe.py (needs absent evaluator); no-free-parameter certificate fails by design (A_omega=3). Container lacks pyhecke_native, clarabel, mpmath 1.4.1.
+- Queued, not started: user remark on semi-direct product / quantum involution.
+- 2026-12-06 (later): merged 12427 (braid-word registry computations/named_braid_words.py; probes call braid_word(spec)), 12441 (convention-C probes retired to fsh-guts/retired/convention-c-probes-2026-12-06, user "Retired convention C"), 12442 (3 mpf-encoder drains), 12448 (c_3 re-derive on CODATA 2022: saddle S_TARGET = c3_extracted_at_q + Vol(4_1); swing/kc19/h1 restated as measured outcomes; sigma(c_3)=0.786 via qbeta_utils.c3_sigma_at_q). 12449 (retire muon-edition-attribution probe) open with steward. Remaining red: classes stale expectations, sandbox-only probes, real disagreements (left per recommendation).

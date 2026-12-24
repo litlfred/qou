@@ -9,12 +9,12 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:cpt-d6-d7-d8-closure",
+    "prop:type-b-folding-half-twist",
+    "prop:cpt-d6-d7-d8-closure",
     "conj:c-from-color-flavor-swap",
-    "conj:p-from-braid-mirror",
+    "prop:p-from-braid-mirror",
     "prop:t-from-trace-cyclicity",
     "rem:breit-wheeler-vertex",
-    "conj:symmetric-crystal-pair-production",
   ],
   cites: [
     "kashiwara1991",
@@ -26,9 +26,14 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-15",
+      body: "Restated (owner card \"All six as proposed\", 2026-12-15; issue #14952): the type-B claim is now at the level of Coxeter groups only. The fixed algebra of θ is not the type-B Hecke algebra: θ permutes the T_w basis, so dim H_n(q)^θ = (n! + |C(w₀)|)/2 (4, 16, 64 for n = 3, 4, 5) against |W(B_⌊n/2⌋)| = 2, 8, 8. Proved and added: θ is conjugation by the half twist, so stable matter is the centraliser of Δ_n (prop:type-b-folding-half-twist). The C·P·T reading stays the conjecture. Superseded wording in fsh-guts retired-content/2026-12-15-t2-restatements/.",
+    },
+    {
       kind: "note",
       date: "2026-11-15",
-      body: "Scope at fixed q (owner decision D-H5 = D, relayed 2026-11-15; bean qou-hlx7). Lean, `QOU/QuarkState/HelicityCommonSource.lean`: Klein four-group `flip_flip`, `swap_swap`, `flip_neg`, `flip_swap`, `neg_hecke`; profiles `flip_Pp`, `swap_Pp`, `neg_Pp`, `positron_ne_electron`, `swap_electron`, `neg_electron`; non-linearity `no_linear_flip`, `no_linear_neg`. That q -> 1/q has no field automorphism of the reals behind it is a standard fact, not formalised. The conjecture's kind is unchanged.",
+      body: "Scope at fixed q (owner decision D-H5 = D, relayed 2026-11-15; bean qou-hlx7). Lean, `QOU/QuarkState/HelicityCommonSource.lean`: Klein four-group `flip_flip`, `swap_swap`, `flip_neg`, `flip_swap`, `neg_hecke`; profiles `flip_Pp`, `swap_Pp`, `neg_Pp`, `electronTimeReversed_ne_electron` (named `positron_ne_electron` until 2026-12-05), `swap_electron`, `neg_electron`; non-linearity `no_linear_flip`, `no_linear_neg`. That q -> 1/q has no field automorphism of the reals behind it is a standard fact, not formalised. The conjecture's kind is unchanged.",
     },
   ],
   tags: [

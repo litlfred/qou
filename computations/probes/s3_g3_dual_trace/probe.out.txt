@@ -1,0 +1,16 @@
+q 2 A 1 dual weight (A,A,A) at z_D: nonzero
+q 2 A 2 dual weight (A,A,A) at z_D: nonzero
+q 2 A 3 dual weight (A,A,A) at z_D: 0
+q 2 A 4 dual weight (A,A,A) at z_D: 0
+q 2 A 5 dual weight (A,A,A) at z_D: 0
+q 3 A 1 dual weight (A,A,A) at z_D: nonzero
+q 3 A 2 dual weight (A,A,A) at z_D: nonzero
+q 3 A 3 dual weight (A,A,A) at z_D: 0
+q 3 A 4 dual weight (A,A,A) at z_D: 0
+q 3 A 5 dual weight (A,A,A) at z_D: 0
+q 5/3 A 1 dual weight (A,A,A) at z_D: nonzero
+q 5/3 A 2 dual weight (A,A,A) at z_D: nonzero
+q 5/3 A 3 dual weight (A,A,A) at z_D: 0
+q 5/3 A 4 dual weight (A,A,A) at z_D: 0
+q 5/3 A 5 dual weight (A,A,A) at z_D: 0
+identity verified for all partitions of n<=8

@@ -121,12 +121,12 @@ theorem trace_does_not_separate_p21 :
 
 /-- And every trace-factoring functional at `(2,1)` — the Markov trace included —
 is blind to that difference. -/
-theorem indistinguishable_p21 :
+theorem indistinguishable_p21 (r : QSubstrate.SubstrateRoot) :
     ∃ x y : WedderburnDecomposition 3, x ≠ y ∧
       (∀ c : Nat.Partition 3 → ℝ,
         WedderburnTrace.traceFunctional c x = WedderburnTrace.traceFunctional c y) ∧
-      MarkovTrace.markovTraceOnWedderburn x = MarkovTrace.markovTraceOnWedderburn y :=
-  WedderburnTrace.exists_indistinguishable_by_every_traceFunctional p21
+      MarkovTrace.markovTraceOnWedderburn r x = MarkovTrace.markovTraceOnWedderburn r y :=
+  WedderburnTrace.exists_indistinguishable_by_every_traceFunctional r p21
     two_le_seminormalDim_p21
 
 /-! ### The complement: three *block-reading* functionals at (2,1) ARE independent
@@ -172,7 +172,6 @@ theorem three_blockEntry_independent_p21
           + c * blockEntry p21 ⟨1, by rw [seminormalDim_p21]; omega⟩
               ⟨0, by rw [seminormalDim_p21]; omega⟩ x = 0) :
     a = 0 ∧ b = 0 ∧ c = 0 := by
-  classical
   set i0 : Fin (seminormalDim p21) := ⟨0, by rw [seminormalDim_p21]; omega⟩
   set i1 : Fin (seminormalDim p21) := ⟨1, by rw [seminormalDim_p21]; omega⟩
   have hne : i0 ≠ i1 := by simp [i0, i1, Fin.ext_iff]

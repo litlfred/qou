@@ -23,7 +23,7 @@
     "uniqueness",
     "hodge-star"
   ],
-  "leanRef": "qou:QOU.CategoricalHodgeStar.unique",
+  "leanRef": "qou:QOU.CategoricalHodgeStar.unique_of_nondegenerate",
   "text": "categorical-hodge-star-unique.md",
   "leanSource": "categorical-hodge-star-unique.lean",
   "provenance": "authored"

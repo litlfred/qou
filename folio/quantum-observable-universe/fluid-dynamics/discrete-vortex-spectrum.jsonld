@@ -12,17 +12,23 @@
   ],
   "label": "prop:discrete-vortex-spectrum",
   "kind": "proposition",
-  "title": "Discrete vortex mode spectrum",
+  "title": "Discrete intensity levels of a vortex",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-vortex-intensity-modes"
+    "papers/quantum-observable-universe/blocks/def-vortex-q-rotor"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-discrete-vortex-spectrum"
+  ],
+  "cites": [
+    "references/kassel1995"
   ],
   "tags": [
     "vortex",
     "quantization",
-    "spectral"
+    "spectral",
+    "q-rotor"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.discrete_vortex_spectrum",
+  "leanRef": "qou:QOU.FluidDynamics.VortexRotorSpectrum.discrete_vortex_spectrum",
   "text": "discrete-vortex-spectrum.md",
-  "leanSource": "discrete-vortex-spectrum.lean",
   "provenance": "authored"
 }

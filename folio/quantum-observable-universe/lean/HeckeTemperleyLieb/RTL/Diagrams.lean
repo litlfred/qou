@@ -266,7 +266,7 @@ theorem cap_cup_loop :
 
 section Linear
 
-variable {𝕜 : Type*} [Field 𝕜] (δ : 𝕜)
+variable {𝕜 : Type*} [CommRing 𝕜] (δ : 𝕜)
 
 /-- Morphisms n → m: 𝕜-linear combinations of diagrams. -/
 abbrev Hom (n m : ℕ) := TLDiagram n m → 𝕜
@@ -418,13 +418,13 @@ theorem diag_id_small (n m : Fin 5) (d : TLDiagram n m) :
   id_of_check (idCheck_small n m) d
 
 /-- TL(δ) on objects 0..3: the linear composition is associative. -/
-theorem compLin_assoc_small {𝕜 : Type*} [Field 𝕜] (δ : 𝕜) (n m k l : Fin 4)
+theorem compLin_assoc_small {𝕜 : Type*} [CommRing 𝕜] (δ : 𝕜) (n m k l : Fin 4)
     (f : Hom (𝕜 := 𝕜) n m) (g : Hom (𝕜 := 𝕜) m k) (h : Hom (𝕜 := 𝕜) k l) :
     compLin δ (compLin δ f g) h = compLin δ f (compLin δ g h) :=
   compLin_assoc δ (diag_assoc_small n m k l) f g h
 
 /-- TL(δ) on objects 0..4: the identity diagrams are two-sided units. -/
-theorem compLin_id_small {𝕜 : Type*} [Field 𝕜] (δ : 𝕜) (n m : Fin 5) (f : Hom (𝕜 := 𝕜) n m) :
+theorem compLin_id_small {𝕜 : Type*} [CommRing 𝕜] (δ : 𝕜) (n m : Fin 5) (f : Hom (𝕜 := 𝕜) n m) :
     compLin δ (idHom n) f = f ∧ compLin δ f (idHom m) = f :=
   ⟨compLin_id_left δ (fun d => (diag_id_small n m d).1) f,
    compLin_id_right δ (fun d => (diag_id_small n m d).2) f⟩

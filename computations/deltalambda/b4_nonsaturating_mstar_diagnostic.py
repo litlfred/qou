@@ -31,6 +31,7 @@ b4-1four-complete-graph-writhe-signs (E₀ normalization); closed_form_tau_M (z,
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -65,12 +66,16 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 # ---- derived substrate constants (0-fit) -----------------------------------
 Q0 = Q_MP
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
 Z_MK = C.markov_z(Q0)
 H_MK = C.hecke_h(Q0)
-TAU_P = mp.mpf("1.22036288908669305595736107223")
+_LINKED_CLUSTER_W = json.loads(
+    (COMP / "binding-additive-linked-cluster-scan.witness.json").read_text(encoding="utf-8")
+)
+TAU_P = mp.mpf(str(_LINKED_CLUSTER_W["parameters"]["tau_p"]))
 TRM_D = mp.mpf("0.7280918153466761555460727563")
 TAU_N = TRM_D / (TAU_P * Z_MK)
 TAU_VAC4 = TAU_P ** 2 * TAU_N ** 2         # ⁴He (Z=2,N=2)

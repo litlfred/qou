@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:skein-polynomial-transfer-matrix",
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration skein_polynomial_transfer_matrix returns the product form, a degree bound $(Z+N)^2 - 1$ and the count $\\binom{A}{2}$ as fields of the context class SkeinPolynomialTransferMatrixContext, so it assumes the conclusion; the denominator bound $(q^2+1)^{A-1}$ and the span bound $(A-1)(A+3)$ are not formalised." },
+    { kind: "note", date: "2026-12-11", body: "Restated in the $z \\cdot a_i + b_i$ convention of thm:markov-trace-factorization (owner card, recommended option: restate to the Markov convention). The proof read $\\hat V_i = z (M_i)_{11} + (M_i)_{21}$, the first column, which is the chain $\\sigma_i X_i$ with one crossing too many (for one pp crossing it gave $zh + 1$ instead of $z$); the readout is the second row, $(a_i, b_i) = ((M_i)_{21}, (M_i)_{22})$. The grouping hypothesis of the factorization theorem is now stated. lean.ref moved from the context-class stub QOU.MassTheory.skein_polynomial_transfer_matrix (which assumed its conclusion) to the sibling SkeinTransfer.skein_transfer_matrix_product, ring-first; the readout is chain_readout. The span and denominator bounds and the count are proved there. Dependents checked: prop:skein-finiteness-bound carried the old readout and is restated to match." },
   ],
   title:
     "The nuclear Skein polynomial as a transfer matrix product in $q$",
@@ -17,7 +17,7 @@ export default proposition({
     "q-variable",
     "factored-form",
   ],
-  lean: { ref: "qou:QOU.MassTheory.skein_polynomial_transfer_matrix",
+  lean: { ref: "qou:QOU.Archimedean.SkeinTransfer.skein_transfer_matrix_product",
     validation: "not_checked",
   },
   uses: ["thm:markov-trace-factorization"],

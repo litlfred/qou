@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Mathematical novelty of the full-shell characterization",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-noble-gas-characterization"
+    "papers/quantum-observable-universe/blocks/rem-noble-gas-characterization"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-noble-gas-characterization",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-noble-gas-characterization",
   "text": "noble-gas-characterization-interpretation.md",
   "provenance": "authored"
 }

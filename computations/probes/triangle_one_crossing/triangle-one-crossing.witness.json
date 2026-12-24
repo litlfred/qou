@@ -1,0 +1,1450 @@
+{
+ "R1": [
+  {
+   "A": 3,
+   "n_t": 1,
+   "all_triangles_have_triple_class": true,
+   "example": {
+    "tri": [
+     0,
+     1,
+     2
+    ],
+    "classes": [
+     [
+      "ab"
+     ],
+     [
+      "ac",
+      "ba",
+      "cb"
+     ],
+     [
+      "bc"
+     ],
+     [
+      "ca"
+     ]
+    ],
+    "has_triple_class": true
+   }
+  },
+  {
+   "A": 4,
+   "n_t": 4,
+   "all_triangles_have_triple_class": true,
+   "example": {
+    "tri": [
+     0,
+     1,
+     2
+    ],
+    "classes": [
+     [
+      "ab"
+     ],
+     [
+      "ac",
+      "ba",
+      "cb"
+     ],
+     [
+      "bc"
+     ],
+     [
+      "ca"
+     ]
+    ],
+    "has_triple_class": true
+   }
+  },
+  {
+   "A": 5,
+   "n_t": 5,
+   "all_triangles_have_triple_class": true,
+   "example": {
+    "tri": [
+     0,
+     1,
+     2
+    ],
+    "classes": [
+     [
+      "ab"
+     ],
+     [
+      "ac",
+      "ba",
+      "cb"
+     ],
+     [
+      "bc"
+     ],
+     [
+      "ca"
+     ]
+    ],
+    "has_triple_class": true
+   }
+  },
+  {
+   "A": 6,
+   "n_t": 8,
+   "all_triangles_have_triple_class": true,
+   "example": {
+    "tri": [
+     0,
+     1,
+     2
+    ],
+    "classes": [
+     [
+      "ab"
+     ],
+     [
+      "ac",
+      "ba",
+      "cb"
+     ],
+     [
+      "bc"
+     ],
+     [
+      "ca"
+     ]
+    ],
+    "has_triple_class": true
+   }
+  },
+  {
+   "A": 7,
+   "n_t": 10,
+   "all_triangles_have_triple_class": true,
+   "example": {
+    "tri": [
+     0,
+     1,
+     2
+    ],
+    "classes": [
+     [
+      "ab"
+     ],
+     [
+      "ac",
+      "ba",
+      "cb"
+     ],
+     [
+      "bc"
+     ],
+     [
+      "ca"
+     ]
+    ],
+    "has_triple_class": true
+   }
+  },
+  {
+   "A": 8,
+   "n_t": 14,
+   "all_triangles_have_triple_class": true,
+   "example": {
+    "tri": [
+     0,
+     1,
+     2
+    ],
+    "classes": [
+     [
+      "ab"
+     ],
+     [
+      "ac",
+      "ba",
+      "cb"
+     ],
+     [
+      "bc"
+     ],
+     [
+      "ca"
+     ]
+    ],
+    "has_triple_class": true
+   }
+  }
+ ],
+ "R2": [
+  {
+   "A": 3,
+   "n_e": 3,
+   "n_t": 1,
+   "strands": 4,
+   "faces": [
+    {
+     "tri": [
+      0,
+      1,
+      2
+     ],
+     "star_equals_fresh_times_two_edges": [
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        3
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        3
+       ],
+       "edges": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        3
+       ],
+       "edges": [
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        2,
+        3
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        2,
+        3
+       ],
+       "edges": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        2,
+        3
+       ],
+       "edges": [
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     ],
+     "tau_ratio_star": "0.709033921292",
+     "tau_ratio_lone": "0.612688037146",
+     "tau_ratio_star_Dinv": "0.332763386587",
+     "tau_ratio_star_twoinv": "0.612688037146"
+    }
+   ],
+   "e": {
+    "lone": "1.0",
+    "star": "0.70188271",
+    "star_Dinv": "2.2460195",
+    "star_Dinv_first": "2.2460195"
+   },
+   "two_edge_cancellers_available": true
+  },
+  {
+   "A": 4,
+   "n_e": 6,
+   "n_t": 4,
+   "strands": 8,
+   "faces": [
+    {
+     "tri": [
+      0,
+      1,
+      2
+     ],
+     "star_equals_fresh_times_two_edges": [
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        4
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        4
+       ],
+       "edges": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        4
+       ],
+       "edges": [
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        2,
+        4
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        2,
+        4
+       ],
+       "edges": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        2,
+        4
+       ],
+       "edges": [
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     ],
+     "tau_ratio_star": "0.843258350004",
+     "tau_ratio_lone": "0.612688037146",
+     "tau_ratio_star_Dinv": "0.39823001255",
+     "tau_ratio_star_twoinv": "0.612688037146"
+    },
+    {
+     "tri": [
+      0,
+      1,
+      3
+     ],
+     "star_equals_fresh_times_two_edges": [
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        5
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        5
+       ],
+       "edges": [
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        5
+       ],
+       "edges": [
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        5
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        5
+       ],
+       "edges": [
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        5
+       ],
+       "edges": [
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     ],
+     "tau_ratio_star": "0.722720393676",
+     "tau_ratio_lone": "0.612688037146",
+     "tau_ratio_star_Dinv": "0.39823001255",
+     "tau_ratio_star_twoinv": "0.612688037146"
+    },
+    {
+     "tri": [
+      0,
+      2,
+      3
+     ],
+     "star_equals_fresh_times_two_edges": [
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        6
+       ],
+       "edges": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        6
+       ],
+       "edges": [
+        [
+         0,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        6
+       ],
+       "edges": [
+        [
+         2,
+         3
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        6
+       ],
+       "edges": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        6
+       ],
+       "edges": [
+        [
+         0,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        6
+       ],
+       "edges": [
+        [
+         2,
+         3
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      }
+     ],
+     "tau_ratio_star": "0.722720393676",
+     "tau_ratio_lone": "0.612688037146",
+     "tau_ratio_star_Dinv": "0.39823001255",
+     "tau_ratio_star_twoinv": "0.612688037146"
+    },
+    {
+     "tri": [
+      1,
+      2,
+      3
+     ],
+     "star_equals_fresh_times_two_edges": [
+      {
+       "order": "edges_first",
+       "fresh": [
+        1,
+        7
+       ],
+       "edges": [
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        1,
+        7
+       ],
+       "edges": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        1,
+        7
+       ],
+       "edges": [
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        7
+       ],
+       "edges": [
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        7
+       ],
+       "edges": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        7
+       ],
+       "edges": [
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      }
+     ],
+     "tau_ratio_star": "0.843258350004",
+     "tau_ratio_lone": "0.612688037146",
+     "tau_ratio_star_Dinv": "0.974800298834",
+     "tau_ratio_star_twoinv": "0.612688037146"
+    }
+   ],
+   "e": {
+    "lone": "1.0",
+    "star": "0.51022858",
+    "star_Dinv": "1.1303377",
+    "star_Dinv_first": "1.1303377"
+   },
+   "two_edge_cancellers_available": false
+  },
+  {
+   "A": 5,
+   "n_e": 8,
+   "n_t": 5,
+   "strands": 10,
+   "faces": [
+    {
+     "tri": [
+      0,
+      1,
+      2
+     ],
+     "star_equals_fresh_times_two_edges": [
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        5
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        5
+       ],
+       "edges": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        5
+       ],
+       "edges": [
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        2,
+        5
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        2,
+        5
+       ],
+       "edges": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        2,
+        5
+       ],
+       "edges": [
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     ],
+     "tau_ratio_star": "0.817909495907",
+     "tau_ratio_lone": "0.612688037146",
+     "tau_ratio_star_Dinv": "0.713230577685",
+     "tau_ratio_star_twoinv": "0.612688037146"
+    },
+    {
+     "tri": [
+      0,
+      1,
+      3
+     ],
+     "star_equals_fresh_times_two_edges": [
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        6
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        6
+       ],
+       "edges": [
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        6
+       ],
+       "edges": [
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        6
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        6
+       ],
+       "edges": [
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        6
+       ],
+       "edges": [
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     ],
+     "tau_ratio_star": "1.48909537425",
+     "tau_ratio_lone": "0.612688037146",
+     "tau_ratio_star_Dinv": "0.713230577685",
+     "tau_ratio_star_twoinv": "0.612688037146"
+    },
+    {
+     "tri": [
+      0,
+      1,
+      4
+     ],
+     "star_equals_fresh_times_two_edges": [
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        7
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         4
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        7
+       ],
+       "edges": [
+        [
+         0,
+         4
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        7
+       ],
+       "edges": [
+        [
+         1,
+         4
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        4,
+        7
+       ],
+       "edges": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         4
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        4,
+        7
+       ],
+       "edges": [
+        [
+         0,
+         4
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        4,
+        7
+       ],
+       "edges": [
+        [
+         1,
+         4
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     ],
+     "tau_ratio_star": "0.788574505944",
+     "tau_ratio_lone": "0.612688037146",
+     "tau_ratio_star_Dinv": "0.713230577685",
+     "tau_ratio_star_twoinv": "0.612688037146"
+    },
+    {
+     "tri": [
+      0,
+      2,
+      3
+     ],
+     "star_equals_fresh_times_two_edges": [
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        8
+       ],
+       "edges": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        8
+       ],
+       "edges": [
+        [
+         0,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        0,
+        8
+       ],
+       "edges": [
+        [
+         2,
+         3
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        8
+       ],
+       "edges": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        8
+       ],
+       "edges": [
+        [
+         0,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        8
+       ],
+       "edges": [
+        [
+         2,
+         3
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      }
+     ],
+     "tau_ratio_star": "1.48909537425",
+     "tau_ratio_lone": "0.612688037146",
+     "tau_ratio_star_Dinv": "0.853548897959",
+     "tau_ratio_star_twoinv": "0.612688037146"
+    },
+    {
+     "tri": [
+      1,
+      2,
+      3
+     ],
+     "star_equals_fresh_times_two_edges": [
+      {
+       "order": "edges_first",
+       "fresh": [
+        1,
+        9
+       ],
+       "edges": [
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        1,
+        9
+       ],
+       "edges": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "edges_first",
+       "fresh": [
+        1,
+        9
+       ],
+       "edges": [
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        9
+       ],
+       "edges": [
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        9
+       ],
+       "edges": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "order": "fresh_first",
+       "fresh": [
+        3,
+        9
+       ],
+       "edges": [
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      }
+     ],
+     "tau_ratio_star": "0.817909495907",
+     "tau_ratio_lone": "0.612688037146",
+     "tau_ratio_star_Dinv": "0.853548897959",
+     "tau_ratio_star_twoinv": "0.612688037146"
+    }
+   ],
+   "e": {
+    "lone": "1.0",
+    "star": "0.48009645",
+    "star_Dinv": "1.0422375",
+    "star_Dinv_first": "1.167978"
+   },
+   "two_edge_cancellers_available": false
+  }
+ ],
+ "R3": [],
+ "C3": {
+  "rows": [
+   {
+    "A": 3,
+    "n_e": 3,
+    "n_t": 1,
+    "L": "0.753980454528",
+    "sign": 1
+   },
+   {
+    "A": 4,
+    "n_e": 6,
+    "n_t": 4,
+    "L": "1.45586316921",
+    "sign": 1
+   },
+   {
+    "A": 5,
+    "n_e": 8,
+    "n_t": 5,
+    "L": "2.76602658062",
+    "sign": 1
+   },
+   {
+    "A": 6,
+    "n_e": 11,
+    "n_t": 8,
+    "L": "3.25087794795",
+    "sign": 1
+   },
+   {
+    "A": 7,
+    "n_e": 14,
+    "n_t": 10,
+    "L": "2.64710555105",
+    "sign": 1
+   },
+   {
+    "A": 8,
+    "n_e": 18,
+    "n_t": 14,
+    "L": "3.73713048555",
+    "sign": 1
+   }
+  ],
+  "integer_combinations_found(a n_e + b n_t + c V)": [],
+  "residual_L_minus_n_e": [
+   "-2.2460195",
+   "-4.5441368",
+   "-5.2339734",
+   "-7.7491221",
+   "-11.352894",
+   "-14.26287"
+  ],
+  "residual_L_minus_n_t": [
+   "-0.24601955",
+   "-2.5441368",
+   "-2.2339734",
+   "-4.7491221",
+   "-7.3528944",
+   "-10.26287"
+  ]
+ },
+ "pachner": {
+  "tau_D": "0.691166478358",
+  "tau_star": "0.229994898034",
+  "inplace_ratio_over_zD": "0.543120424118",
+  "inplace_ratio": "0.332763386587",
+  "tau_D_then_star_over_tau_D": "0.709033921292",
+  "tau_D_then_lone_over_tau_D": "0.612688037146",
+  "zD": "0.612688037146"
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

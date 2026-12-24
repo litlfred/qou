@@ -3,15 +3,12 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:s-polynomial",
   title: "Definition 5.3 (S-polynomial)",
-  lean: {
-    ref: "ugb:UGB.UnitalGroebner.sPolynomial",
-    validation: "not_checked",
-  },
+  lean: { ref: "ugb:UGB.UnitalGroebner.Defs.SPolyConstructible", validation: "leanok" },
   tags: ["groebner-basis", "s-polynomial"],
   meta: {
     paperNumber: "5.3",
     paperLocation: "§2, p. 5",
-    formalStatus: "related-different-statement",
+    formalStatus: "states-definition",
   },
   uses: ["def:admissible-system", "def:leading-term-data"],
   authorNotes: [
@@ -23,7 +20,12 @@ export default definition({
     {
       kind: "caveat",
       date: "2026-11-28",
-      body: "**Formal status: the linked Lean is a related statement, not this definition.** `UGB.UnitalGroebner.sPolynomial` is the normalised difference $a_1^{-1}f_1 - a_2^{-1}f_2$ of two elements of a free algebra over a field, the special form used in Proposition 7. It does not express constructibility (the equation of leading terms with multipliers $u, u', v, v'$).",
+      body: "*Superseded 2026-12-04 by the next note; kept as the record of the 2026-11-28 state.* **Formal status: the linked Lean is a related statement, not this definition.** `UGB.UnitalGroebner.sPolynomial` is the normalised difference $a_1^{-1}f_1 - a_2^{-1}f_2$ of two elements of a free algebra over a field, the special form used in Proposition 7. It does not express constructibility (the equation of leading terms with multipliers $u, u', v, v'$).",
+    },
+    {
+      kind: "caveat",
+      date: "2026-12-04",
+      body: "**Formal status: the definition is stated in Lean, compiled sorry-free.** `SPolyConstructible` and `sPoly` in `UGB.UnitalGroebner.Defs` state Definition 5.3 (with editorial notes (a), (b) applied).",
     },
   ],
 });

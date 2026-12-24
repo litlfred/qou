@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Physical interpretation of the three nuclear binding regimes",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-nuclear-operator-regimes"
+    "papers/quantum-observable-universe/blocks/rem-nuclear-operator-regimes"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-nuclear-operator-regimes",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-nuclear-operator-regimes",
   "tags": [
     "nuclear-binding",
     "operator-selection",

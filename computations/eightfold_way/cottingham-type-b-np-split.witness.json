@@ -1,0 +1,226 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-09T05:47:01.230819+00:00",
+  "commitSha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+  "assertions": [
+    {
+      "name": "rt04_rt05_stage_t2_s3_trace_su6_contrast_and_pauli_f2_bridge_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.{qIsoCleared_full_S3_trace_zero, su6_spin_flavor_weighted_contrast, ghlr_sub_wlcm_born_cleared_eq_pauli_f2}"
+    },
+    {
+      "name": "rt05_2d_qx_vs_1d_i0_i2_angular_reduction_within_1e80",
+      "computed": "5.107809877364806376260552e-88",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "REQ-S3-01 Part 2: Direct 2D (Q, x) numerical integration vs 1D (I_0(tau), I_2(tau)) closed-form angular reduction"
+    },
+    {
+      "name": "rt05_1d_i0_i2_vs_elementary_closed_form_within_1e85",
+      "computed": "2.621738758627631063207276e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Exact elementary closed-form reduction on t = Q / sqrt(Q^2 + 4 m_N^2) in [0, 1]"
+    },
+    {
+      "name": "rt05_static_dipole_limit_minus_5_over_32_alpha_lambdaD_within_1e10",
+      "computed": "2.454367934094112824321782e-14",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-10",
+      "source": "QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal.cottingham_born_exact_asymptotics_and_bracket (static limit -(5/32) alpha_EM Lambda_D)"
+    },
+    {
+      "name": "rt05_uv_Q_minus_11_power_counting_strict_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CottinghamElasticBornReal: 0 < f_E^WL(Q^2/(4 m_N^2)) G_D(Q)^2 < 6 m_N^3 Lambda_D^8 / Q^11"
+    },
+    {
+      "name": "cottingham_plus_type_b_strong_closes_delta_m_np_sign_and_scale",
+      "computed": "0.85544022605156492294",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "4",
+      "source": "REQ-S3-01 Parts 1 & 3: Zero-fit Cottingham + #13260 Type-B (3,1) strong split vs CODATA 2022 Delta m_np = 1.29333251 MeV (+0.86% Reeb-SU6, +2.54% Miyazawa once-sub, +3.42% full polarizability)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 36,
+  "computation": "cottingham-type-b-np-split",
+  "scriptFile": "cottingham_and_type_b_np_split_probe.py",
+  "scriptHash": "bb4352fd580b",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/cottingham_and_type_b_np_split_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/cottingham_and_type_b_np_split_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit probe for Wave-4 Phase 2A (qou-w4m3, RT-04 & RT-05): exact relativistic elastic Born Cottingham (I_0, I_2) & elementary closed-form reductions, direct 2D (Q, x) vs 1D (I_0, I_2) cross-check (< 1e-87), static dipole limit -(5/32) alpha_EM Lambda_D, SU(6) diquark charge-quadrupole Q_iso spin-flavor contrast, HBchiPT isovector magnetic-polarizability subtraction, and reconciliation with #13260 Type-B (3, 1) strong split (+2.72065 MeV) and #13268.",
+  "contentBlock": "prop:cottingham-np-split",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "calibration_inputs": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "h0_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "two_q0_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "three_q0_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "five_q0_85dps": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+      "alpha_EM_inv_FormB_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+      "alpha_EM_FormB_85dps": "0.007297352566996606733739295319743013923484321819212778810739297977974365056056187066106",
+      "m_e_MeV": "0.5109989506900000000000000",
+      "m_e_sigma_MeV": "1.600000000000000000000000e-10",
+      "mass_ratio_p_e": "1836.152673426000000000000",
+      "mass_ratio_p_e_sigma": "3.200000000000000000000000e-8",
+      "m_p_calibrated_MeV": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_p_direct_CODATA_MeV": "938.2720894300000000000000",
+      "m_p_direct_sigma_MeV": "0.0000002900000000000000000000000",
+      "m_pi_charged_MeV": "139.57039",
+      "m_pi_charged_sigma_MeV": "0.00018",
+      "dq0_drpe_analytic": "-0.00014736020971631772045064887794869852"
+    },
+    "stage_t2_rt04_rt05_symbolic": {
+      "total_symbolic_defects": 0,
+      "su6_contrast_spin1": -18,
+      "su6_contrast_spin0": 18,
+      "su6_contrast_diff": -36,
+      "su6_unpolarized_sum": 0,
+      "quark_alphabet_8_triples_match_chargeQuad": true,
+      "ghlr_minus_wlcm_pauli_f2_bridge_exact": true
+    },
+    "zero_fit_hadronic_scales": {
+      "Lambda_D_Reeb_MeV": "845.3064806904329810215120246316701101633967985890776341288542189692222786751229845501",
+      "r_p_Reeb_fm": "0.8086542894543697938006789",
+      "eta_LambdaD_over_mpi": "6.056488634089458236962095",
+      "r_core_2Compton_fm": "0.4206178199768018535298794",
+      "r_p_4Compton_fm": "0.8412356399536037070597587",
+      "Lambda_D_4Compton_MeV": "812.5674651059674086615691093393767277110405029112150890741916749651149920546821372611",
+      "mu_p_Miyazawa_Reeb_muN": "2.627100433971353232255312",
+      "mu_n_Miyazawa_Reeb_muN": "-1.726182150015611740094489",
+      "mu_p_over_mu_n_Miyazawa": "-1.521913799159372323237510",
+      "mu_p_over_mu_n_CODATA2022": "-1.459898020000000000000000",
+      "mu_s_isoscalar_Reeb_muN": "0.9009182839557414921608229",
+      "g_A_Sym3_q0": "1.254503522086609002656299",
+      "f_pi_GoldbergerTreiman_MeV": "93.66790754341960570527478",
+      "m_Delta_10_over_8_MeV": "1211.313109938120224085077",
+      "m_rho_VMD_2_over_3_MeV": "766.0959529973238496717085"
+    },
+    "cottingham_elastic_born_rt05": {
+      "kappa_Reeb": "0.4504591419778707460804114412405469680073708133052770903455590928614115323281165593852",
+      "static_dipole_limit_Reeb_MeV": "-0.9638280338695622963184236244749919782143270301115641603054139779262347263451228738843",
+      "static_dipole_limit_4Compton_MeV": "-0.9264986370857745216954607761723443915702239773425049822654768080284453972563858800073",
+      "static_limit_large_mN_abs_diff_MeV": "2.45436793409411282432178239996e-14",
+      "static_recoil_second_order_diff_MeV": "2.40957008467400800612664631539e-28",
+      "max_2d_qx_vs_1d_i0_i2_diff": "5.10780987736480637626055180788e-88",
+      "max_1d_i0_i2_vs_closed_form_diff": "2.62173875862763106320727567176e-95",
+      "max_pointwise_angular_diff": "5.10780987736480637626055180788e-88",
+      "uv_Q_minus_11_ratio_at_100mP": "0.9992090856992605972730847",
+      "dm_np_WL_once_subtracted_disp_MeV": "-1.394461755050976432466882879095835507814761662777287697599587939678521084389722006495",
+      "dm_np_WL_born_sub_el_MeV": "0.5888069519024665469014965789586490897564756680463512723979380241198855698083377215446",
+      "dm_np_WL_full_born_MeV": "-0.8056548031485098855653863001371864180582859947309364252016499155586355145813842849507",
+      "dm_np_GL_causal_born_MeV": "-0.7998055144878552106214760376669118210698252310759724824637629310983460883004878927760",
+      "dm_np_GL_minus_WL_Pauli_F2_MeV": "0.005849288660654674943910262470274596988460763654963942737886984460289426280896392174738",
+      "dm_np_WL_disp_Reeb_SU6_1body_MeV": "-1.416258725960105548409988",
+      "dm_np_GL_born_Reeb_SU6_1body_MeV": "-0.7938601758812490549440131",
+      "dm_np_WL_disp_4Compton_MeV": "-1.330238702032903927230463",
+      "dm_np_GL_born_4Compton_MeV": "-0.7777530607932014919896921",
+      "bmw_2015_QED_exp_MeV": "-1.000000000",
+      "bmw_2015_QED_sigma_MeV": "0.1565247584",
+      "wlcm_2012_QED_exp_MeV": "-1.300000000",
+      "wlcm_2012_QED_sigma_MeV": "0.4709564736"
+    },
+    "polarizability_and_type_b_closure": {
+      "beta_M_n_minus_p_1e4_fm3": "1.321467995059141980270512",
+      "dm_sub_inel_at_Lambda0_mDelta_MeV": "-0.3807893723236613567768758541469953309880951092509281532256656287107310898665497391012",
+      "dm_sub_inel_at_Lambda0_2mRho_MeV": "-0.5723937044376852956018192470797503664368624721646560336377380855732548480552604140182",
+      "dm_ope_high_Q2_counterterm_MeV": "-0.005080210964632839864683850",
+      "dm_strong_TypeB_31_MeV": "2.720654922507247926922073370523504273235937901322499233140705068391794738957761377871",
+      "arm_A_su6_1body_typeB_plus_WL_once_sub_elastic": {
+        "dm_EM_MeV": "-1.416258725960105548409988382331583866349736044231124079752177541640889963657433825231",
+        "dm_np_pred_MeV": "1.304396196547142378512084988191920406886201857091375153388527526750904775300327552639",
+        "dm_np_rel_pct": "0.85544022605156492294",
+        "m_n_pred_MeV": "939.5764856238713897424520849881919204068862018570913751533885275267509047753003275526",
+        "m_n_rel_ppm": "11.775320390724491429",
+        "q_beta_pred_MeV": "0.7933972458571423785120849881919204068862018570913751533885275267509047753003275526394",
+        "q_beta_rel_pct": "1.4141904582107269786"
+      },
+      "arm_A_typeB_plus_WL_once_sub_elastic": {
+        "dm_EM_MeV": "-1.394461755050976432466882879095835507814761662777287697599587939678521084389722006495",
+        "dm_np_pred_MeV": "1.326193167456271494455190491427668765421176238545211535541117128713273654568039371375",
+        "dm_np_sigma_pred_MeV": "6.498657159911618254633663e-10",
+        "dm_np_rel_pct": "2.5407741011838861497",
+        "dm_np_abs_rel_pct": "2.5407741011838861497",
+        "m_n_pred_MeV": "939.5982825947805188583951904914276687654211762385452115355411171287132736545680393714",
+        "m_n_sigma_pred_MeV": "0.0000002946264362369050955691578",
+        "m_n_rel_ppm": "34.974312605788207850",
+        "m_n_abs_rel_ppm": "34.974312605788207850",
+        "q_beta_pred_MeV": "0.8151942167662714944551904914276687654211762385452115355411171287132736545680393713752",
+        "q_beta_sigma_pred_MeV": "5.612898807386705068603441e-10",
+        "q_beta_rel_pct": "4.2003384701090708545",
+        "q_beta_abs_rel_pct": "4.2003384701090708545"
+      },
+      "arm_B_typeB_plus_WL_full_born_polarizability_2mRho": {
+        "dm_EM_MeV": "-1.383128718550828021031889397197118269800458195541223842778296766977241700381915966970",
+        "dm_np_pred_MeV": "1.337526203956419905890183973326386003435479705781275390362408301414553038575845410901",
+        "dm_np_sigma_pred_MeV": "6.519874473254028312276281e-10",
+        "dm_np_rel_pct": "3.4170403677875464439",
+        "m_n_pred_MeV": "939.6096156312806672698301839733263860034354797057812753903624083014145530385758454109",
+        "m_n_sigma_pred_MeV": "0.0000002946299902355959275880944",
+        "m_n_rel_ppm": "47.036310882340504526",
+        "q_beta_pred_MeV": "0.8265272532664199058901839733263860034354797057812753903624083014145530385758454109008",
+        "q_beta_sigma_pred_MeV": "5.627370514473956319850393e-10",
+        "q_beta_rel_pct": "5.6489579707404749310"
+      },
+      "arm_C_typeB_plus_GL_causal_born_polarizability_mDelta": {
+        "dm_EM_MeV": "-1.185675097776149407263035741794088637363230068972532019628337325654428515912308899878",
+        "dm_np_pred_MeV": "1.534979824731098519659037628729415635872707832349967213512367742737366223045452477993",
+        "dm_np_rel_pct": "18.684082620879801410",
+        "m_n_pred_MeV": "939.8070692520553458835990376287294156358727078323499672135123677427373662230454524780",
+        "q_beta_pred_MeV": "1.023980874041098519659037628729415635872707832349967213512367742737366223045452477993"
+      },
+      "reconciliation_13268_borromean_diquark_quadrupole_net_MeV": "1.301396299188538968993323",
+      "codata2022_comparators": {
+        "dm_np_exp_MeV": "1.293332510000000000000000",
+        "dm_np_sigma_MeV": "0.0000003800000000000000000000000",
+        "m_n_exp_MeV": "939.5654219400000000000000",
+        "m_n_sigma_MeV": "0.0000004800000000000000000000000",
+        "q_beta_exp_MeV": "0.7823335593100000000000000",
+        "q_beta_sigma_MeV": "0.0000003800000336842090333869234"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

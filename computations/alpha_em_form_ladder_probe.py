@@ -50,6 +50,14 @@ Companion: docs/audits/2026-07-11-path-to-1ppq-alpha-em-opportunity.md.
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 
@@ -65,7 +73,7 @@ from qou_substrate import codata as _codata  # noqa: E402
 set_compute_dps()
 # CODATA reference: READ FROM THE REGISTRY, never hand-typed.
 #
-# This file used to carry `CODATA_ALPHA_INV = mp.mpf("137.035999084")` (CODATA
+# This file used to carry `CODATA_ALPHA_INV = _ALPHA_EM_INV` (CODATA
 # 2018) and `SIGMA_PPB = mp.mpf("0.15")`, with a witness note calling the 2018
 # pin deliberate because "bumping it alone would desynchronise the recorded
 # residuals". That is an argument for re-running, not for freezing, and the
@@ -115,9 +123,9 @@ def forms(q):
     H = qb(2, q) / (8 * mp.pi)
     T = additive
     alpha_fp = (-T + mp.sqrt(T * T + 4 * H)) / (2 * H)
-    fixed_point = 1 / alpha_fp
+    alpha_inv_fp = 1 / alpha_fp  # closed form: positive root of H a^2 + T a - 1
     return {"tree": tree, "zero_mode": zero_mode, "additive": additive,
-            "plus_oalpha": plus_oalpha, "fixed_point": fixed_point}
+            "plus_oalpha": plus_oalpha, "fixed_point": alpha_inv_fp}
 
 
 def main() -> int:

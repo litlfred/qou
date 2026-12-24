@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morrison-walker2014-haagerup-centre",
+  "type": "article-journal",
+  "title": "The centre of the extended Haagerup subfactor has 22 simple objects",
+  "author": [
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    },
+    {
+      "family": "Walker",
+      "given": "Kevin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "number": "arXiv:1404.3955",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED). Verdict at full-read depth: Finds the number of simples of Z(C) from the fusion ring and dimension function by induction/restriction matrices on Grothendieck rings; computer search. Not used by QOU."
+}

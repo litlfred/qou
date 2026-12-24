@@ -30,7 +30,7 @@ mathlib source (`Mathlib.Analysis.Meromorphic.{Order,NormalForm}`).
 
 open Filter Topology
 
-namespace QOU.QBeta.RatioEntire
+namespace RatioEntire
 
 /-- **Same divisor ⇒ entire ratio.** If `Φ, Ψ` are meromorphic on `ℂ`, `Φ` is
 nowhere locally zero (`meromorphicOrderAt Φ ≠ ⊤` everywhere), and they have the
@@ -60,4 +60,4 @@ theorem entire_toMeromorphicNFOn_div_of_same_order
   exact ((hrNF (Set.mem_univ z)).meromorphicOrderAt_nonneg_iff_analyticAt.1
     (le_of_eq (hord z).symm)).differentiableAt
 
-end QOU.QBeta.RatioEntire
+end RatioEntire

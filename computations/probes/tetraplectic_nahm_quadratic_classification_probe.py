@@ -87,6 +87,7 @@ for _p in (
 
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
+from exact_algebraic import all_roots_mp, roots as exact_roots, upper_half_root  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 import qou_substrate.precision as _qsp  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -208,11 +209,11 @@ def classify_ra_quadratic_forms(a_min: int, a_max: int) -> list[RowDict]:
         v_prev = sp.Matrix(v_prev_vec(a))
         col_last_ok = (sb * v_last) == (a - 2) * sa[:, a]
         col_prev_ok = (sb * v_prev) == (a - 2) * sa[:, a - 1]
-        # Exact rational LDL / Sylvester signature of N_a via characteristic polynomial roots
-        eigs = [mp.re(ev) for ev in mp.polyroots([mp.mpf(int(c)) for c in nahm_q.charpoly().all_coeffs()])]
-        thresh = mp.mpf(10) ** (-50)
-        n_pos = sum(1 for ev in eigs if ev > thresh)
-        n_neg = sum(1 for ev in eigs if ev < -thresh)
+        # Exact Sylvester signature of N_a via exact algebraic roots of charpoly over Q (sdx8);
+        # pass exact rational coefficients directly (avoids truncating non-integral charpoly terms).
+        char_roots = exact_roots(nahm_q.charpoly().all_coeffs(), multiplicity=True)
+        n_pos = sum(1 for ev in char_roots if ev.is_real and ev.root > 0)
+        n_neg = sum(1 for ev in char_roots if ev.is_real and ev.root < 0)
         n_zero = (a + 1) - n_pos - n_neg
         rows.append(
             {
@@ -248,19 +249,6 @@ def poly_deriv_coeffs(coeffs_desc: list[Fraction]) -> list[Fraction]:
     return [coeffs_desc[idx] * Fraction(deg - idx, 1) for idx in range(deg)]
 
 
-def newton_root_mp(coeffs_desc: list[Fraction], z0: mp.mpc) -> mp.mpc:
-    """115-dps complex Newton refinement of a simple algebraic root."""
-    dcoeffs = poly_deriv_coeffs(coeffs_desc)
-    z = z0
-    for _ in range(45):
-        fz = poly_eval_mp(coeffs_desc, z)
-        if abs(fz) < mp.mpf(10) ** (-108):
-            break
-        dfz = poly_eval_mp(dcoeffs, z)
-        z = z - fz / dfz
-    return z
-
-
 def reduce_mod_minpoly(expr: sp.Expr, gen: sp.Symbol, minpoly: sp.Expr) -> sp.Expr:
     """Exact reduction of a rational expression in Q(gen) modulo minpoly."""
     num, den = sp.fraction(sp.together(expr))
@@ -286,10 +274,7 @@ def verify_exact_algebraic_models() -> dict[str, RowDict]:
         == 0
         for i in range(2)
     )
-    w_root = newton_root_mp(
-        [Fraction(1), Fraction(-1), Fraction(1)],
-        mp.mpc(mp.mpf(1) / 2, mp.mpf(866) / 1000),
-    )
+    w_root = upper_half_root([1, -1, 1]).approx(WORK_DPS)
     reg_rl = 2 * bloch_wigner_mp(w_root)
     out["RL_4_1"] = {
         "discriminant": int(sp.discriminant(mp_rl, w)),
@@ -311,10 +296,7 @@ def verify_exact_algebraic_models() -> dict[str, RowDict]:
         == 0
         for i in range(3)
     )
-    y_root = newton_root_mp(
-        [Fraction(2), Fraction(-3), Fraction(2)],
-        mp.mpc(mp.mpf(3) / 4, mp.mpf(661) / 1000),
-    )
+    y_root = upper_half_root([2, -3, 2]).approx(WORK_DPS)
     zs_r2l = [mp.mpf(1) / 2 + y_root, y_root, y_root]
     reg_r2l = sum((bloch_wigner_mp(zv) for zv in zs_r2l), mp.mpf(0))
     out["R2L"] = {
@@ -341,19 +323,19 @@ def verify_exact_algebraic_models() -> dict[str, RowDict]:
     )
     # Find the unique root of s^4 - 4*s^3 + 9*s^2 - 9*s + 4 = 0 with Im(s) > 0 and Im(x(s)) > 0
     r3l_coeffs = [Fraction(1), Fraction(-4), Fraction(9), Fraction(-9), Fraction(4)]
-    cand_roots = mp.polyroots([mp.mpf(c.numerator) for c in r3l_coeffs])
+    # Exact algebraic roots over Q (exact_algebraic, sdx8)
+    cand_roots = all_roots_mp(r3l_coeffs, dps=WORK_DPS)
     s_r3l_root = mp.mpc(0)
     x_r3l_root = mp.mpc(0)
     for cr in cand_roots:
-        cr_ref = newton_root_mp(r3l_coeffs, cr)
         xr_ref = (
             mp.mpf(1) / 2
-            + (mp.mpf(3) / 2) * cr_ref
-            - cr_ref**2
-            + (mp.mpf(1) / 2) * cr_ref**3
+            + (mp.mpf(3) / 2) * cr
+            - cr**2
+            + (mp.mpf(1) / 2) * cr**3
         )
-        if mp.im(cr_ref) > mp.mpf(1) / 100 and mp.im(xr_ref) > mp.mpf(1) / 100:
-            s_r3l_root = cr_ref
+        if mp.im(cr) > mp.mpf(1) / 100 and mp.im(xr_ref) > mp.mpf(1) / 100:
+            s_r3l_root = cr
             x_r3l_root = xr_ref
             break
     zs_r3l = [x_r3l_root, x_r3l_root, s_r3l_root, s_r3l_root]
@@ -386,10 +368,7 @@ def verify_exact_algebraic_models() -> dict[str, RowDict]:
         == 0
         for i in range(5)
     )
-    s_r4l_root = newton_root_mp(
-        [Fraction(1), Fraction(-6), Fraction(8), Fraction(-4)],
-        mp.mpc(mp.mpf(809) / 1000, mp.mpf(509) / 1000),
-    )
+    s_r4l_root = upper_half_root([1, -6, 8, -4]).approx(WORK_DPS)
     a_r4l_root = mp.mpf(1) / 2 + s_r4l_root - (s_r4l_root**2) / 4
     b_r4l_root = 2 * s_r4l_root - s_r4l_root**2
     zs_r4l = [a_r4l_root, b_r4l_root, a_r4l_root, s_r4l_root, s_r4l_root]
@@ -407,10 +386,7 @@ def verify_exact_algebraic_models() -> dict[str, RowDict]:
     eq_n_52 = reduce_mod_minpoly((1 - x_52) ** 3 - (1 - x_52 * t) * (1 - x_52 / t), t, mp_52) == 0
     eq_k_52 = reduce_mod_minpoly(-(t**5) * (1 - x_52 / t) - (1 - x_52 * t), t, mp_52) == 0
     sq_52 = reduce_mod_minpoly(t - (1 - t + t**2) ** 2, t, mp_52) == 0
-    t_52_root = newton_root_mp(
-        [Fraction(1), Fraction(-1), Fraction(2), Fraction(-1)],
-        mp.mpc(mp.mpf(215) / 1000, mp.mpf(1307) / 1000),
-    )
+    t_52_root = upper_half_root([1, -1, 2, -1]).approx(WORK_DPS)
     x_52_root = 1 + t_52_root
     # Note: the geometric conjugate in H has positive regulator 3*D(X) - D(X*Y) - D(X/Y) > 0;
     # choose t_conj if needed so regulator > 0.
@@ -644,7 +620,6 @@ def evaluate_finite_q0_shift_deformation(
 
 def main() -> int:
     set_compute_dps(WORK_DPS)
-    mp.mp.dps = WORK_DPS
 
     q0 = q_at(WORK_DPS)
     tol_85 = fmt85(mp.mpf(10) ** (-85))

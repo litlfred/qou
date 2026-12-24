@@ -1,0 +1,3 @@
+**Definition 3.5.** Let $\xi$ be a 4-vector field on a $4m$-dimensional manifold $M$. Then we call $\xi$ *non-degenerate* if $\xi^{\wedge m}$ is a nowhere vanishing $4m$-vector field.
+
+If $\xi$ is a non-degenerate vector field on $M$, then $\xi$ induces a surjection $\wedge^3\mathrm{T}^\ast_x M\to\mathrm{T}_x M$ for all $x\in M$, obtained by contraction with $\xi$. If $(M,\xi)$ is quatrisson, we define the *rank* of $\xi$ at $x\in M$ as the dimension of the image of this map. One can see that a quatrisson structure $\xi$ on $M$ is non-degenerate if the rank of $\xi$ at any point of $M$ is equal to the dimension of $M$.

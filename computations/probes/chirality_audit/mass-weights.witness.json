@@ -1,0 +1,67 @@
+{
+ "markov_scalars": [
+  "q**2",
+  "q**(-2)"
+ ],
+ "results": {
+  "electron s1 s2 s1": {
+   "None": {
+    "mirror_equal": false,
+    "diff_at_q1": "0",
+    "diff_q=11/10": "-2.37172733358942"
+   },
+   "2": {
+    "mirror_equal": false,
+    "diff_at_q1": "0",
+    "diff_q=11/10": "-0.637653719008265"
+   },
+   "1": {
+    "mirror_equal": false,
+    "diff_at_q1": "0",
+    "diff_q=11/10": "-0.526986544634929"
+   }
+  },
+  "trefoil s1^3 s2": {
+   "None": {
+    "mirror_equal": false,
+    "diff_at_q1": "0",
+    "diff_q=11/10": "0.173667105679157"
+   },
+   "2": {
+    "mirror_equal": false,
+    "diff_at_q1": "0",
+    "diff_q=11/10": "0.985594373670871"
+   },
+   "1": {
+    "mirror_equal": false,
+    "diff_at_q1": "0",
+    "diff_q=11/10": "0.814540804686670"
+   }
+  },
+  "V^3": {
+   "None": {
+    "mirror_equal": true,
+    "diff_at_q1": "0",
+    "diff_q=11/10": "0"
+   },
+   "2": {
+    "mirror_equal": true,
+    "diff_at_q1": "0",
+    "diff_q=11/10": "0"
+   },
+   "1": {
+    "mirror_equal": true,
+    "diff_at_q1": "0",
+    "diff_q=11/10": "0"
+   }
+  }
+ },
+ "predictions_held": {
+  "Q1": true,
+  "Q2": false,
+  "Q3": true
+ },
+ "scope": "(a) exact, no measured input, nothing wired",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "symbolic in formal q; never reads the q0 anchor"
+}

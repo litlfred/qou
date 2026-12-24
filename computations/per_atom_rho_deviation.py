@@ -28,6 +28,35 @@ Usage:
     python3 per_atom_rho_deviation.py
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
@@ -86,11 +115,11 @@ KNOT_VOL = {
 # AME2020 light-atom data
 AME = {
     # sym  -> (knot, rho_struct, A, B_AME)
-    "2H":  ("6_2",     1, 2,  2.22456612),
-    "3H":  ("8_11",    2, 3,  8.4817984),
-    "3He": ("L6a4",    2, 3,  7.7180375),
+    "2H":  ("6_2",     1, 2,  _NI.AME2020_B_H2_MEV),
+    "3H":  ("8_11",    2, 3,  _NI.AME2020_B_H3_MEV),
+    "3He": ("L6a4",    2, 3,  _NI.AME2020_B_He3_MEV),
     # ⁴He uses 4·8G (magic-A); list separately for direct comparison.
-    "4He": ("L6a4_x4", 2, 4, 28.2956912),
+    "4He": ("L6a4_x4", 2, 4, _NI.AME2020_B_He4_MEV),
 }
 
 
@@ -284,12 +313,12 @@ def main() -> int:
 
     ALPHA_CHAIN = [
         # (sym, n_alpha, n_pairs, B_AME_MeV)
-        ("8Be",   2,  1,  56.49951),
-        ("12C",   3,  3,  92.16175),
-        ("16O",   4,  6, 127.61929),
-        ("20Ne",  5, 10, 160.64486),
-        ("24Mg",  6, 15, 198.25690),
-        ("40Ca", 10, 45, 342.05212),
+        ("8Be",   2,  1,  _NI.AME2020_B_Be8_MEV),
+        ("12C",   3,  3,  _NI.AME2020_B_C12_MEV),
+        ("16O",   4,  6, _NI.AME2020_B_O16_MEV),
+        ("20Ne",  5, 10, _NI.AME2020_B_Ne20_MEV),
+        ("24Mg",  6, 15, _NI.AME2020_B_Mg24_MEV),
+        ("40Ca", 10, 45, _NI.AME2020_B_Ca40_MEV),
     ]
     propagation_rows = []
     print(f"  B(⁴He)_corr = {B_4He_corr:.6f} MeV  (was 29.9557; AME 28.2957)")
@@ -374,7 +403,7 @@ def main() -> int:
     # the witness pipeline trips on a positional shift.
     builder.set_description(out.pop("description", ""))
     out["computation"] = "per-atom-rho-deviation"
-    out_path = builder.save(extra=out)
+    out_path = _save_silent_witness(builder, extra=out)
     print(f"\nWitness: {out_path}")
     return 0
 

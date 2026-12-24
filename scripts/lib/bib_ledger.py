@@ -1,5 +1,5 @@
 """Read this folio's two bibliography judgement ledgers — the Python twin of the
-platform's ONE reader, `folio-assistant/cat-harness-tools/schemas/library/bib-attestations.ts`.
+platform's ONE reader, `cat-harness-tools/schemas/library/bib-attestations.ts`.
 
 Since C9 stories B3/B4 (2026-10-05) the ledgers live in the attestation store,
 one file per reference:
@@ -152,7 +152,10 @@ def read_human_reviews(repo: str) -> tuple[dict, str]:
 
 
 def _parity(repo: str) -> int:
-    script = os.path.join(repo, "folio-assistant", "cat-harness-tools", "scripts", "migrate-bib-attestations.ts")
+    tail = os.path.join("cat-harness-tools", "scripts", "migrate-bib-attestations.ts")
+    script = os.path.join(repo, tail)  # the root mount; else the light platform's link
+    if not os.path.exists(script):
+        script = os.path.join(repo, "folio-assistant", tail)
     if not os.path.exists(script):
         print(f"parity: SKIPPED — the platform reader is not reachable at {script} "
               "(run scripts/setup-folio-assistant.sh)")

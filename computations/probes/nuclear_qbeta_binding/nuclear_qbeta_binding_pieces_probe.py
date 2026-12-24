@@ -6,7 +6,7 @@ Assembles nuclear Q_β = Q_n − ΔB for ³H → ³He and ¹⁴C → ¹⁴N from
 No new constant is introduced and nothing is chosen here:
 
   ΔB_model = ΔE_C − Δ_twist
-  ΔE_C     = coulomb_energy.mirror_displacement_mev(Z+1, Z, A)   (cell radius c = 1 selected)
+  ΔE_C     = coulomb_energy.mirror_displacement_mev(Z+1, Z, A, cell="one")   (cell radius c = 1 selected)
   Δ_twist  = κ·[T(T+1)_parent − T(T+1)_daughter], lowest block T = |T_z|,
              κ = 2·(8G·m_e)·ln q₀   (proxy scale; G5 open)
   Q_n arm  = 2·(8G·m_e)·ln q₀       (9-strand row, conditional on C9-F, C9-H, C9-Λ)
@@ -37,7 +37,8 @@ except ImportError:  # pragma: no cover
 
 set_compute_dps()
 
-M_E = mp.mpf("0.51099895069")  # the literal the scorecard and the twist probe use
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E  # the literal the scorecard and the twist probe use
 
 # Comparison only (MeV). AME2020 binding energies, Q_n, ENSDF 14N T=1 analog (2312.80 keV).
 CMP = {
@@ -68,7 +69,7 @@ def main() -> int:
     }
     rows = {}
     for name, (z, a, tp, td) in cases.items():
-        dEC = ce.mirror_displacement_mev(z + 1, z, a)
+        dEC = ce.mirror_displacement_mev(z + 1, z, a, cell="one")
         dtw = kappa * (tt1(tp) - tt1(td))
         dB = dEC - dtw
         rows[name] = {}

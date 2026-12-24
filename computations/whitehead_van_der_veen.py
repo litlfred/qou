@@ -31,38 +31,53 @@ window product) reaches N≫23 (the state-sum TN ceiling) for the sharper VC
 estimate; here we only push to a few hundred.  Audit-only; no wiring.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
-import cmath
 import json
-import math
 from datetime import datetime, timezone
 from pathlib import Path
+import mpmath as mp
 
-VOL_4G = 3.663862376708876   # Vol(Whitehead) = 4·Catalan = 8·Λ(π/4)
+import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
+
+VOL_4G = 4 * mp.catalan   # Vol(Whitehead) = 4·Catalan = 8·Λ(π/4)
 
 # Whitehead link parameters in van der Veen's W_{a,b,c,d} notation.
 WHITEHEAD_ABCD = (0, 1, 1, 0)
 
 
 def _S(n, k, N):
-    p = 1.0
+    p = mp.mpf(1)
     for j in range(1, n + 1):
-        p *= 2 * math.sin((k + j) * math.pi / N) ** 2 / math.sin(j * math.pi / N)
+        p *= 2 * mp.sin((k + j) * mp.pi / N) ** 2 / mp.sin(j * mp.pi / N)
     return p
 
 
 def _chi(N, n):
-    return cmath.exp(n * (n + 1 - N) / (2 * N) * math.pi * 1j)
+    return mp.exp(mp.mpc(0, mp.mpf(n * (n + 1 - N)) / (2 * N) * mp.pi))
 
 
 def colored_jones(N, a=0, c=1, d=0):
     """J_N(W_{a,1,c,d})(e^{2πi/N}) — van der Veen Lemma 1, b=1 (hyperbolic)."""
-    phi = cmath.exp((N - 1) * (c - d) / N * math.pi * 1j) if (c + d) == 1 \
-        else (-1) ** ((N - 1) * (c - d))
-    tot = 0j
+    phi = mp.exp(mp.mpc(0, mp.mpf((N - 1) * (c - d)) / N * mp.pi)) if (c + d) == 1 \
+        else mp.mpf((-1) ** ((N - 1) * (c - d)))
+    sin_tab = [mp.sin(m * mp.pi / N) for m in range(N + 1)]
+    two_sin2 = [2 * s * s for s in sin_tab]
+    # Sliding-window recurrence: S_{0,k} = 1; S_{n,k} = S_{n-1,k} * 2 sin^2((k+n)pi/N) / sin(n pi/N)
+    s_cur = [mp.mpf(1)] * N
+    tot = mp.mpc(0)
+    exp_chi = 4 * a - c + d
     for n in range(N):
-        inner = sum(_S(n, k, N) for k in range(N - n))   # k = 0 .. N-1-n
-        tot += (2 * n + 1) * _chi(N, n) ** (4 * a - c + d) * inner ** (c + d)
+        if n > 0:
+            inv_sn = mp.mpf(1) / sin_tab[n]
+            s_cur = [s_cur[k] * two_sin2[k + n] * inv_sn for k in range(N - n)]
+        inner = mp.fsum(s_cur)   # k = 0 .. N-1-n
+        tot += (2 * n + 1) * (_chi(N, n) ** exp_chi) * (inner ** (c + d))
     return phi * tot
 
 
@@ -74,7 +89,7 @@ def whitehead_kashaev(N):
 def _richardson(gs):
     Ns = sorted(gs)
     n1, n2 = Ns[-2], Ns[-1]
-    x1, x2 = math.log(n1) / n1, math.log(n2) / n2
+    x1, x2 = mp.log(n1) / n1, mp.log(n2) / n2
     return (gs[n1] * x2 - gs[n2] * x1) / (x2 - x1)
 
 
@@ -90,10 +105,10 @@ if __name__ == "__main__":
         from kashaev_link_statesum import whitehead_state_sum
         for N in (3, 5, 7, 9, 11):
             v = whitehead_kashaev(N)
-            s = whitehead_state_sum(N)
-            match = abs(v - s) < 1e-2 * s
+            s = mp.mpf(str(whitehead_state_sum(N)))
+            match = abs(v - s) < mp.mpf("1e-2") * s
             ok = ok and match
-            print(f"    N={N:2d}: vdV={v:.4f}  state-sum={s:.4f}  {'✓' if match else '✗'}")
+            print(f"    N={N:2d}: vdV={float(v):.4f}  state-sum={float(s):.4f}  {'✓' if match else '✗'}")
         print(f"    => {'AGREE — formula validated against the state sum' if ok else 'MISMATCH'}")
     except Exception as e:  # noqa: BLE001 — state sum optional at runtime
         print(f"    (state sum unavailable: {e})")
@@ -102,12 +117,12 @@ if __name__ == "__main__":
     print("\n  Volume Conjecture growth (2π/N)·log|J_N|  →  Vol(Whitehead)=4G:")
     gs = {}
     for N in (11, 21, 41, 81, 161, 321, 641):
-        g = 2 * math.pi * math.log(whitehead_kashaev(N)) / N
+        g = 2 * mp.pi * mp.log(whitehead_kashaev(N)) / N
         gs[N] = g
-        print(f"    N={N:4d}: {g:.5f}   (err {g - VOL_4G:+.4f})")
+        print(f"    N={N:4d}: {float(g):.5f}   (err {float(g - VOL_4G):+.4f})")
     rich = _richardson(gs)
-    print(f"    Richardson[{sorted(gs)[-2]},{sorted(gs)[-1]}] → {rich:.5f}   "
-          f"(4G={VOL_4G:.5f}, err {rich - VOL_4G:+.5f})")
+    print(f"    Richardson[{sorted(gs)[-2]},{sorted(gs)[-1]}] → {float(rich):.5f}   "
+          f"(4G={float(VOL_4G):.5f}, err {float(rich - VOL_4G):+.5f})")
 
     wit = {
         "description": "Whitehead link colored Jones via van der Veen's positive-sum formula (arXiv:math/0611181, Lemma 1), validated against the independent [Kas95] §3 state sum, and its Volume-Conjecture growth → Vol(Whitehead)=4G. Positive-sum form (S_{n,k}>0) toward the squeeze proof (bean qou-x76e/qou-t2sc).",
@@ -115,16 +130,16 @@ if __name__ == "__main__":
         "reference": "van der Veen, Proof of the volume conjecture for Whitehead chains, arXiv:math/0611181 (library/arxiv-math-0611181v2/0611181v2.pdf), Lemma 1",
         "whitehead_abcd": list(WHITEHEAD_ABCD),
         "state_sum_agreement": bool(ok),
-        "vol_4G": VOL_4G,
-        "growth": {str(N): gs[N] for N in sorted(gs)},
-        "richardson_volume": rich,
-        "richardson_err_vs_4G": rich - VOL_4G,
+        "vol_4G": mp.nstr(VOL_4G, 30),
+        "growth": {str(N): mp.nstr(gs[N], 30) for N in sorted(gs)},
+        "richardson_volume": mp.nstr(rich, 30),
+        "richardson_err_vs_4G": mp.nstr(rich - VOL_4G, 30),
         "positive_sum_kernel": "S_{n,k} = prod_{j=1}^n 2 sin^2((k+j)pi/N)/sin(j pi/N) > 0",
         "note": "van der Veen PROVES the VC for the Whitehead link in this paper; the positive-sum form is the squeeze-proof ingredient (parallels 4_1 E1-E5 / Borromean B1-B5).",
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     from _kashaev_prov import add_provenance
-    add_provenance(wit, __file__, engine="python")
+    add_provenance(wit, __file__, engine="mpmath")
     out = Path(__file__).resolve().parent / "whitehead-van-der-veen.witness.json"
     # Provenance stamp (bean qou-4un2): this producer writes its
     # witness directly, so nothing else records which script made

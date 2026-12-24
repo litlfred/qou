@@ -1,21 +1,18 @@
-The correspondence between the Feynman path integral formalism and the QOU categorical trace is strict.
+The structural correspondence between the Feynman path-integral formalism and the categorical Hecke--Markov trace separates local history branching from sector block collapse and commutative subalgebra diagonalisation.
 
 See [Table](#tbl:feynman-qou-dictionary-table-data).
 
-**Three finite computations of the path integral.**
-The categorical trace admits three independent evaluation methods, each producing the same finite answer without regularisation:
+**Three algebraic tiers of the discrete transition amplitude.**
+By [folded-walk history sum vs two-row Schur--Weyl sector collapse](#thm:feynman-history-vs-spectral-collapse), evaluating the Markov trace of a braid word $W \in B_n$ of crossing length $L$ organises into three exact tiers:
 
-1. **Multiplicative integral** (analytic):
-   $\mathfrak{m} = \lVert\mathrm{MI}\int_\Sigma(\nabla_A q, L \wedge F^+)\rVert$.
-   The surface $\Sigma$ is the disc swept by the :refterm[photon]{#photon} threading the :refterm[hadron]{#hadron} braid. The multiplicative integral accumulates the connection along this surface.
+1. **Local-crossing folded-history sum (permutation basis).**
+   Expanding $\rho(W) = \sum_{u \in S_n} c_u(h_A)\,T_u$ via $\sigma_i^2 = h_A \sigma_i + 1$ ($h_A = q - q^{-1}$) generates a discrete Feynman sum over up to $2^{\lfloor L/2 \rfloor}$ positively and negatively folded Coxeter walks weighted by $(\pm h_A)^m$ \cite{ram2006}, mirroring continuum time-slice insertion in a local configuration basis that does not commute with the generator ($[x, H] \neq 0$). In the $N$-th jet quotient $R_N$ where $h_A^{N+1} = 0$, walks with $m > N$ folds vanish identically.
 
-2. **Ribbon trace** (algebraic):
-   $\mathfrak{m} = \lVert\mathrm{tr}_{\mathrm{ribbon}}(\rho(\beta))\rVert \cdot (q-1)^2$.
-   The Reshetikhin--Turaev invariant evaluated in the ribbon category gives the :refterm[crossing energy]{#crossing-energy}. The factor $(q-1)^2 = c_q^{-2}$ converts to mass.
+2. **Schur--Weyl and Ocneanu two-row block collapse.**
+   Passing from $\{T_u\}_{u \in S_n}$ to the irreducible $H_n(R, q)$-modules collapses the $2^{\lfloor L/2 \rfloor}$ folded-history sum to $\lfloor n/2 \rfloor + 1$ finite $d_\lambda \times d_\lambda$ matrix traces over two-row partitions $\lambda = (n-k, k) \vdash n$ ($d_{(n-k,k)} = \binom{n}{k} - \binom{n}{k-1}$), independent of crossing length $L$ and finite at fixed strand count $n$ because $\operatorname{rank}_R V = 2$. Along the surface $\Sigma$ swept by a :refterm[photon]{#photon} threading a :refterm[hadron]{#hadron} braid, this trace coincides with the ribbon Reshetikhin--Turaev evaluation and multiplicative connection holonomy \cite{yekutieli2015}.
 
-3. **Gröbner--Shirshov reduction** (computational):
-   $\mathfrak{m} = (q-1)^2 \sum |c_w| \cdot |q - q^{-1}|$.
-   Each Hecke step $\sigma_i^2 \to (q - q^{-1})\sigma_i + 1$ contributes a discrete term. Yang--Baxter moves are free. Confluence ensures path independence (gauge invariance).
+3. **Gelfand--Tsetlin $1 \times 1$ eigenbasis dichotomy.**
+   Because $H_n(R, q)$ is non-commutative for $n \ge 3$, no single basis diagonalises all braids simultaneously. On the maximal commutative Gelfand--Tsetlin subalgebra $\mathcal{A}_n = \langle J_1, \dots, J_n \rangle$ (all $2$-strand braids, Jucys--Murphy observables, and central full twists), the Young seminormal basis $\{v_T\}_{T \in \mathrm{SYT}(\lambda)}$ is an exact simultaneous $1 \times 1$ eigenbasis ($J_m v_T = q^{2 c_T(m)} v_T$) \cite{hoefsmit1974,okounkov-vershik1996}. Outside $\mathcal{A}_n$ (such as the figure-eight braid $(\sigma_1 \sigma_2^{-1})^2 \in B_3$), off-diagonal Hoefsmit transitions mix distinct tableaux $T \neq T'$ inside each fixed $d_\lambda \times d_\lambda$ block while leaving the block trace finite and length-independent.
 
-**Photon threading as insertion of a complete set of states.**
-The Feynman propagator inserts a complete set of intermediate states. The QOU analogue is photon threading. The photon strand $\gamma$ passes through the hadron braid $\beta_{\mathfrak{H}}$, encountering each crossing sequentially. Each crossing contributes a Hecke step (eigenvalue insertion). The braid crossings act as intermediate states. The Hecke relation provides the eigenvalue decomposition at each insertion.
+**Photon threading as sequential skein resolution.**
+When a photon strand $\gamma$ threads a hadron braid $\beta_{\mathfrak{H}}$, each crossing encounter applies a local Hecke step $\sigma_i^{\pm 1}$: in the permutation basis each descent branches into an unfolded walk and an $h_A$-weighted fold, whereas in the two-row Schur--Weyl decomposition the entire $L$-crossing sequence multiplies inside fixed $d_\lambda \times d_\lambda$ blocks.

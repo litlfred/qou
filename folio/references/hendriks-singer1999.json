@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hendriks-singer1999",
+  "type": "article-journal",
+  "title": "Solving difference equations in finite terms",
+  "author": [
+    {
+      "family": "Hendriks",
+      "given": "Peter A."
+    },
+    {
+      "family": "Singer",
+      "given": "Michael F."
+    }
+  ],
+  "container-title": "Journal of Symbolic Computation",
+  "volume": "27",
+  "issue": "3",
+  "page": "239-259",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "DOI": "10.1006/jsco.1998.0251",
+  "note": "Difference Galois characterization of Liouvillian solutions of linear difference equations over rational function fields, together with degree-valuation and pole-dispersion obstructions to rational and hypergeometric solutions."
+}

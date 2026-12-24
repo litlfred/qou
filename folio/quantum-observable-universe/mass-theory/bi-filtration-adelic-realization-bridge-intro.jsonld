@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-bi-filtration-adelic-realization-bridge-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:bi-filtration-adelic-realization-bridge-intro",
+  "kind": "prose",
+  "text": "bi-filtration-adelic-realization-bridge-intro.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,97 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-05T09:42:06.077475+00:00",
+  "commitSha": "268997fab5027dbc4699592dd19699faadbf6b44",
+  "assertions": [
+    {
+      "name": "axial_log_coeff_is_3Y",
+      "computed": "1.0",
+      "expected": "1.0",
+      "passed": true,
+      "tolerance": "1e-35",
+      "source": "NeutronInnerRadiativeBox.axialLogCoeff_eq"
+    },
+    {
+      "name": "total_leading_log_is_4_at_Y_one_third",
+      "computed": "4.0",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-35",
+      "source": "NeutronInnerRadiativeBox.leadingLogCoeff_eq_four_iff (2alpha/pi enhancement)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "neutron-inner-box-decomposition-probe",
+  "scriptFile": "neutron_inner_box_decomposition_probe.py",
+  "scriptHash": "661a10637e0e",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/neutron_inner_box_decomposition_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/neutron_inner_box_decomposition_probe.py"
+  },
+  "description": "Inner radiative correction Delta_R^V to neutron decay, term by term: which pieces the model supplies (alpha, the log coefficients, the latter conditional on the open quark hypercharge) and which stay outside (M_Z, m_A, C_Born, A_g). Literature values only on the comparison side.",
+  "parameters": {
+    "compute_dps": 40,
+    "q0_anchor": "proton",
+    "zero_fitting": true
+  },
+  "data": {
+    "terms_with_literature_scales": {
+      "alpha_over_2pi_model": "0.0011614097325218412902697727475",
+      "short_3ln_MZ_over_mp": "0.0159460425839",
+      "axial_6Qbar_ln_MZ_over_mA": "0.00502959792866",
+      "born_2C_Born": "0.00192561733652",
+      "A_g": "-0.000394879309057",
+      "sum_leading": "0.02250637854",
+      "Delta_R_V_marciano_sirlin_2006": "0.02361",
+      "rest_implied_MS2006": "0.00110362145997",
+      "Delta_R_V_seng_2018": "0.02467",
+      "box_share_of_seng_minus_short": "0.353626161982",
+      "note": "M_Z, m_A, C_Born, A_g are literature comparison values; none is derived in the corpus."
+    },
+    "sensitivities": {
+      "dDelta_dY": "0.015088793786",
+      "shift_if_Y_off_by_0.01": "0.00015088793786",
+      "v_weak_model_GeV": "246.219643561712",
+      "shift_if_MZ_replaced_by_model_v_weak": "0.00461453672426",
+      "note": "Replacing M_Z by the only model electroweak scale (v_weak, conditional) moves Delta_R^V by ~0.46 %; choosing the scale would be choosing the answer."
+    },
+    "tau_n_comparison_diagnostic": {
+      "none": {
+        "tau_n_s": "916.04474065",
+        "rel_err_pct": "4.2856034"
+      },
+      "MS2006": {
+        "tau_n_s": "894.915779106",
+        "rel_err_pct": "1.8802116"
+      },
+      "Seng2018": {
+        "tau_n_s": "893.990007173",
+        "rel_err_pct": "1.7748187"
+      },
+      "leading_only": {
+        "tau_n_s": "895.881688248",
+        "rel_err_pct": "1.990174"
+      },
+      "note": "Diagnostic: the inner factor is not a model number; even with it, |V_ud| and g_A misses remain (attribution in neutron-outer-rc-and-ft-ratio-probe). The tau_n/Ft ratio needs no Delta_R^V."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744953038773"
+}

@@ -54,6 +54,11 @@ except ImportError:
 
 # Re-export everything public.
 from qou_substrate.witness import *  # noqa: F401,F403,E402
+# qou_substrate.witness now declares __all__ (its documented API), so the
+# star import above no longer brings its other public names. This shim
+# re-exports every public name, as it did before, so no caller changes.
+import qou_substrate.witness as _qs_witness  # noqa: E402
+globals().update({_k: _v for _k, _v in vars(_qs_witness).items() if not _k.startswith("_")})
 
 # Re-export private helpers a handful of older scripts may use directly
 # (the e0_calibration_audit comment cites _witnesses_substantively_equal;

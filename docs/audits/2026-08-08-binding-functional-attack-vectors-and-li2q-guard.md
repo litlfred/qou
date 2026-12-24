@@ -271,6 +271,19 @@ proved ingredient does not matter numerically.
 
 ## §10a. The functional is DERIVED, not chosen — and it is the log form
 
+> **Currency note (2026-12-15, bean qou-4x8r).** Every number in §10 uses
+> Markov convention C, `z = 1/(√q₀ + 1/√q₀)`. Convention D has been canonical
+> since 2026-08-15. Re-measured on main with
+> `computations/probes/ursell_alternation_sign_identity_probe.py`
+> (`check_boltzmann_chain`; same α and formula, only z changed):
+> convention D gives μ_pn = 0.5082297894 and B(²H) = 2.833162572 MeV, which is
+> 1.2736 × AME (**+27.4%**). Convention C gives μ_pn = 0.3948620864 and
+> B(²H) = 3.88969225844 MeV (+74.9%, the figure recorded below). The derivation
+> does not depend on the convention; only the numbers move. The other §10
+> tables (the linear-form ceiling and the B_can⁰ column) are also in
+> convention C and need re-measuring before they are quoted. This figure does
+> not appear in the paper.
+
 The choice between `B = −α·ln μ` and `B = α·(tr_free − tr_atom)` is not a
 preference. Two facts force it, one checked here and one physical.
 

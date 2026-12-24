@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "sun-yagi2022-cluster-tetrahedron",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2211.10702v2.pdf",
+  "sha256": "b84dc81e09da56f69f5c13507a69229f9d97cd23814fb52520eadf5037237b4e"
+ },
+ "provenance": {
+  "title": "Cluster transformations, the tetrahedron equation and three-dimensional gauge theories",
+  "year": 2022
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

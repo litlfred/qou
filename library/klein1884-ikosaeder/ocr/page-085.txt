@@ -1,0 +1,60 @@
+76 I, 3. Die Fundamentalaufgaben, -
+
+Umlaufe haben sich y,, Y%, in gewisse lineare Combinationen von
+Yı, Y% verwandelt. Daher schliessen wir, dass unser n einer Differential-
+gleichung dritter Ordnung der gerade betrachteten Art. genügt:
+
+(26) M,=r(2),
+unter r (Z) eine rationale Function von Z verstanden.
+Es soll sich jetzt darum handeln, dieses r (Z) aus den Coeffieienten
+p, q von (25) zu berechnen. Nach Voraussetzung ist:
+Ytrytaen—d,
+Brom ten—d,
+also durch Combination beider Gleichungen:
+
+(27) Wr) tr).
+
+Wir haben ferner:
+
+28 Hy We IL Z
+
+(28) en,
+
+woraus durch logarithmisches Differentüren:
+HuZuh gm
+WHY — Ur Yı Yı 7
+
+oder, vermöge (27):
+
+29 Ip 2%.
+
+(29) : P—2-,
+
+Durch nochmaliges Differentiiren folgt hieraus:
+
+ı__(AY-_p-2 ER
+
+7 (7) 23th)
+und also durch Combination mit (29):
+
+mM=-4r-n 2 pH.
+
+A
+
+Nun sind die Terme, welche hier rechter Hand das y, enthalten, ver-
+möge der für y, geltenden Differentialgleichung zweiter Ordnung gerade
+gleich 29. Daher finden wir:
+
+. (80) In,=24- 3 —P,
+
+was die gewünschte Endformel ist.
+
+Gehört so zu jeder linearen Differentialgleichung zweiter Ordnung (25)
+eine bestimmte Differentialgleichung dritter Ordnung (26), so gehören
+offenbarzu jeder Differentialgleichung (26) unendlich vieleGleichungen (25).
+Wir haben nur zu setzen:
+
+(81) 5 U-ipr-y-r
+
+und werden dabei das p (als rationale Function von Z, wenn wir
+darauf Gewicht legen) noch beliebig annehmen können, worauf das q

@@ -31,7 +31,7 @@ load-bearing (b)-invariant. Everything is over a generic `CommRing R`
 - [leitner2026] §5-brings-surface/sw-classical-jet-exactness
 -/
 
-namespace QOU.Mathlib.FormalLaurentResidue
+namespace FormalLaurentResidue
 
 open scoped BigOperators
 
@@ -84,4 +84,4 @@ theorem fresidue_sum_jet_succ {ι : Type*} (s : Finset ι) (Xs : ι → ℤ → 
     ∑ i ∈ s, fresidue (jet (Xs i) (n + 1)) = 0 := by
   simp [fresidue_jet_succ]
 
-end QOU.Mathlib.FormalLaurentResidue
+end FormalLaurentResidue

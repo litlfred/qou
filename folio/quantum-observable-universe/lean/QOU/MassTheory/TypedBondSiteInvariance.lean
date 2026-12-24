@@ -102,7 +102,7 @@ It does **not** exclude:
 * the typed scalars as a *contribution* inside a larger functional (AGENTS.md
   permanence principle 1). What is excluded is their supplying the binding alone.
 * anything about the bond functional `f` applied to a trace — that is
-  `QOU.Mass.PairwiseCumulantVanishing`, and it is orthogonal: this file is about
+  `PairwiseCumulantVanishing`, and it is orthogonal: this file is about
   which *arguments* the assembly may depend on, that one about which *function*.
 * any magnitude claim. Nothing here is fitted; `L_pp`, `L_pn`, `L_nn` and `k`
   are free throughout, and the two numerical facts entering
@@ -115,7 +115,7 @@ content is an ordering fact.
 
 Bean `qou-edt7` (negative half), `qou-brng` (the amplitude question it narrows).
 
--- Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/bk-coordination-multiplicity.md
+-- Ref: [leitner2026] folio/quantum-observable-universe/mass-habiro-plancherel/bk-coordination-multiplicity.md
 -/
 import Mathlib.Tactic
 set_option linter.unusedSectionVars false

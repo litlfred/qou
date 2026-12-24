@@ -114,24 +114,27 @@ comparison is withdrawn.
 Two-strand torus closures $T(2, n)$ have vanishing hyperbolic volume and
 cannot distinguish an ordered constituent pair $(n_1, n_2)$ from its
 swap $(n_2, n_1)$ under symmetric content maps.  Mapping the ordered
-antiquark--quark generation pair $(n_1, n_2) \in \{3, 5, 7\}^2$ to the
+antiquark--quark generation pair $(n_1, n_2) \in \{2, 4, 6\}^2$ to the
 parameter-free 3-strand gluon-clasp braid
 $\beta_{\mathrm{clasp}}(n_1, n_2) = \sigma_1^{n_1}\sigma_2^{-n_2}\sigma_1\sigma_2^{-1} \in B_3$
 gives $\mathrm{SL}_2(\mathbb{Z})$ monodromy determinant $1$ and trace
-$2 n_1 n_2 + n_1 + n_2 + 3 \in \{27, 41, 55, 63, 85, 115\} > 2$
+$2 n_1 n_2 + n_1 + n_2 + 3 \in \{15, 25, 35, 43, 61, 87\} > 2$
 (strictly pseudo-Anosov across all nine generation pairs, while the
-real-aether $S^{(2,1)}$ trace at $q_0$ stays inside $(-0.760, -0.291)$
+real-aether $S^{(2,1)}$ trace at $q_0$ stays inside $(-1.582, -1.182)$
 near its $q = 1$ value $-1$).  Although the $2 \times 2$ $S^{(2,1)}$
 trace is symmetric under $n_1 \leftrightarrow n_2$, both the rank-$2$
 ($z_2$) and rank-$3$ ($z_3$) full $H_3(q)$ Markov traces separate
-$\bar D^0 \mapsto (5, 3)$ from $K^0 \mapsto (3, 5)$ by exact closed-form
+$\bar D^0 \mapsto (4, 2)$ from $K^0 \mapsto (2, 4)$ by exact closed-form
 multiples of $q^2 - q^{-2}$ ($+0.2125$ at $z_2$ and $+0.1442$ at $z_3$
 for $q = q_0$).
 
 **Conditional on $N = 3$ and on $Y$.**
 Mass splittings between isospin multiplets (for example $\pi$ against
 $K$) depend on the hypercharge $Y$, which is open
-([the flavour-representations section](#sec:flavor-representations)).
+([the $q$-deformed lattice and flavour-charges section](#sec:q-deformed-eightfold)).
 Within an isospin multiplet (for example $K^+$ against $K^0$), the
-splitting is purely electromagnetic and arises from the writhe
-difference, which is derived.
+model supplies one splitting term, from the writhe difference, which is
+derived. The model reads this term as electromagnetic. In QCD the
+$K^0$–$K^+$ splitting is mostly strong, from $m_d > m_u$, with a smaller
+electromagnetic part \cite{flag2024}; the model has no quark-mass
+difference term yet, so the writhe term alone is not the whole splitting.

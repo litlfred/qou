@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bullock-przytycki2000",
+  "type": "article-journal",
+  "title": "Multiplicative structure of Kauffman bracket skein module quantizations",
+  "author": [
+    {
+      "family": "Bullock",
+      "given": "Doug"
+    },
+    {
+      "family": "Przytycki",
+      "given": "Józef H."
+    }
+  ],
+  "container-title": "Proceedings of the American Mathematical Society",
+  "volume": "128",
+  "issue": "3",
+  "page": "923-931",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0002-9939-99-05043-1",
+  "URL": "https://arxiv.org/abs/math/9902117",
+  "note": "arXiv:math/9902117. Presentations of Kauffman bracket skein algebras of small surfaces; the punctured torus gives the cyclically symmetric algebra U'_q(so_3)."
+}

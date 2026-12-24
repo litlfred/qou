@@ -131,7 +131,6 @@ SCOPE. Scope-(a). Nothing derived, proposed, wired or readmitted. Anchor:
 experimental (proton) pin.
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -149,8 +148,8 @@ import _path_bridge  # noqa: E402, F401
 
 import qou_substrate.constants as CONST  # noqa: E402
 
-mp.mp.dps = 40
-Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
+with mp.workdps(max(40, mp.mp.dps)):
+    Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
 T = sp.Symbol("t")
 Q = 1 + T
 
@@ -180,6 +179,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" qou-pdix: the carrier's classical-limit filter, and what it excludes")
@@ -445,17 +449,21 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out_p = HERE / "qbeta-eigenphase-carrier-classical-limit.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="sympy+mpmath",
-            q0_anchor="proton",
-            q0_anchor_reason="experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin", q0_value=mp.nstr(Q0, 30))
-        # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
-        # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
-        json.dump(witness, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="sympy+mpmath",
+        q0_anchor="proton",
+        q0_anchor_reason="experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin", q0_value=mp.nstr(Q0, 30))
+    # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
+    # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if ok else 1
 

@@ -1,0 +1,13 @@
+proton  AME2020 direct      c3=  -2.06934257712  dc3/dQ=2.06877e+6  sigma_c3(from sigma_Q)=1.262
+proton  CODATA2022 derived  c3=  -1.76045485833  dc3/dQ=2.06877e+6  sigma_c3(from sigma_Q)=0.7861
+muon    AME2020 direct      c3=  -2.01986031187  dc3/dQ=2.06877e+6  sigma_c3(from sigma_Q)=1.262
+muon    CODATA2022 derived  c3=  -1.71097277973  dc3/dQ=2.06877e+6  sigma_c3(from sigma_Q)=0.7861
+AME2020 direct      proton-muon swing -0.049482265
+   proton  gap to -2: 3.4671 %   S_leak=c3+Vol41: -0.039459364
+   muon    gap to -2: 0.99302 %   S_leak=c3+Vol41: 0.010022901
+CODATA2022 derived  proton-muon swing -0.049482079
+   proton  gap to -2: 11.977 %   S_leak=c3+Vol41: 0.26942835
+   muon    gap to -2: 14.451 %   S_leak=c3+Vol41: 0.31891043
+AME2020 direct      S(proton)=-0.039459364  S(muon)=0.010022901  sign change between anchors (q* exists there)=True
+CODATA2022 derived  S(proton)=0.26942835  S(muon)=0.31891043  sign change between anchors (q* exists there)=False
+Q edition shift (MeV): 1.4931e-7  ppb: 190.85213

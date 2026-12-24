@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron
+import QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron.DegH2Injective
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Convex.Topology
 
@@ -32,7 +33,7 @@ cover, not over all open covers of `S²`. That this cover computes the full `Ȟ�
 -- Ref: [manuscript] lifting-and-descent, route R3, surface step C1
 -/
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open TopologicalSpace CechGerbe
 
 /-- An open convex cone not containing `0` meets the unit sphere in a
@@ -151,7 +152,7 @@ theorem ne3_hemi (i j k : Fin 4) :
 theorem tetCover_hemi : TetCover hemi := ⟨ne3_hemi, pre3_hemi, pre2_hemi⟩
 
 /-- The four hemispheres cover the sphere. -/
-theorem hemi_isOpenCover : IsOpenCover (tetCover hemi) := by
+theorem hemi_isOpenCover : SupForm.IsOpenCover (tetCover hemi) := by
   intro p _
   refine Opens.mem_iSup.2 ?_
   by_contra h
@@ -181,4 +182,4 @@ noncomputable def kummerSurfaceData_sphereHemi (n : ℕ) [NeZero n] :
     KummerSurfaceData S2 n (· = tetCover hemi) :=
   kummerSurfaceData_tet tetCover_hemi n
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

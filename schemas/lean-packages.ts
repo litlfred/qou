@@ -15,6 +15,8 @@
  *   3. Update `defaultTargets` in the root `lakefile.toml`.
  *
  * @module folio-assistant/cat-harness/schemas/lean-packages
+ *
+ * @graphNode none — a registry the pipeline imports, not a schema document
  */
 
 export interface LeanPackage {
@@ -46,6 +48,12 @@ export const LEAN_PACKAGES: readonly LeanPackage[] = [
     paperDir: "leitner2005-formal-groups",
     lakeRoot: "folio/leitner2005-formal-groups/lean",
     lib: "Leitner2005",
+  },
+  {
+    name: "fothleitner2003",
+    paperDir: "fothleitner2003-quaternionic-flags",
+    lakeRoot: "folio/fothleitner2003-quaternionic-flags/lean",
+    lib: "FothLeitner2003",
   },
 ] as const;
 

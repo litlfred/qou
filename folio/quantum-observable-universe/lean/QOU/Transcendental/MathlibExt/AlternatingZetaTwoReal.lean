@@ -1,5 +1,5 @@
 import Mathlib.NumberTheory.ZetaValues
-import MathlibExt.AlternatingZetaTwo
+import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
 
 /-!
 # The alternating `ζ(2)` — a Mathlib gap, and the Landen base value
@@ -29,7 +29,7 @@ discipline `ComplexDilogarithm.lean` follows.
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real
 
@@ -89,4 +89,4 @@ theorem hasSum_alternating_zeta_two :
   convert h using 1
   ring
 
-end QOU.MathlibExt
+end MathlibExt

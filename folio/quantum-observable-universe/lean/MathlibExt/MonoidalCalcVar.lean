@@ -3,7 +3,7 @@ import Mathlib.CategoryTheory.Preadditive.Basic
 import Mathlib.Tactic.Abel
 
 /-!
-# QOU.MathlibExt.MonoidalCalcVar — Monoidal calculus of variations
+# MonoidalCalcVar — Monoidal calculus of variations
 
 A skeleton framework for variational equations of motion in
 monoidal categories. Candidate for upstream contribution to
@@ -127,7 +127,7 @@ A concrete instance at a real-analytic category supplies `(R := ℝ)`.
   https://doi.org/10.1002/9780470316559
 -/
 
-namespace QOU.MathlibExt.MonoidalCalcVar
+namespace MonoidalCalcVar
 
 universe u v
 
@@ -367,4 +367,4 @@ theorem exists_stress_for_every_einstein (g G : PairingSpace C X Y) :
 
 end Bridge
 
-end QOU.MathlibExt.MonoidalCalcVar
+end MonoidalCalcVar

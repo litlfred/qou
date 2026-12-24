@@ -183,7 +183,7 @@ theorem counit_comp_unit
 /-- **`A ≅ 𝟙_C`.**  Adding the second unit-side bimonoid axiom
     `η ≫ ε = 𝟙` (Mathlib's `BimonObj.one_counit`) upgrades the retract to an
     isomorphism: the substrate object *is* the tensor unit. -/
-noncomputable def isoUnit
+def isoUnit
     (h : F.unit ≫ F.comul
       = (λ_ (𝟙_ C)).inv ≫ (MonoidalCategory.tensorHom F.unit F.unit))
     (h' : F.unit ≫ F.counit = 𝟙 (𝟙_ C)) :
@@ -302,7 +302,7 @@ theorem counit_comp_unit_of_unital (hconv : F.ConvolutionLeft)
   simp
 
 /-- **`A ≅ 𝟙_C`** from unitality of the counit alone. -/
-noncomputable def isoUnitOfUnital (hconv : F.ConvolutionLeft)
+def isoUnitOfUnital (hconv : F.ConvolutionLeft)
     (h : F.unit ≫ F.counit = 𝟙 (𝟙_ C)) :
     F.obj ≅ 𝟙_ C where
   hom := F.counit

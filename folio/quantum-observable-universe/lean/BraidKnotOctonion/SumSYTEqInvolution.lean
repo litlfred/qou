@@ -12,7 +12,7 @@ The Robinson–Schensted corollary, proved **without RSK**.
 
     s(n+2) = s(n+1) + (n+1)·s(n),        s(k) := ∑_{|μ| = k} #SYT(μ),
 
-which is verbatim the recurrence defining `QOU.Mass.involutionNumber`
+which is verbatim the recurrence defining `InvolutionNumbers.involutionNumber`
 (`involutionNumber_succ_succ`).  All that is left is the two base cases, and this file
 supplies them:
 
@@ -94,9 +94,11 @@ theorem cornerCells_bot : cornerCells (⊥ : YoungDiagram) = ∅ := by
 /-! ### The two base cases -/
 
 /-- `s(0) = 1`. -/
+private instance decEqYoungDiagramLocal : DecidableEq YoungDiagram := fun μ ν =>
+  decidable_of_iff (μ.cells = ν.cells) YoungDiagram.ext_iff.symm
+
 theorem sum_numSYT_size_zero :
     ∑ μ : {μ : YoungDiagram // μ.cells.card = 0}, numStandardYoungTableaux μ.1 = 1 := by
-  classical
   have hbot : (⊥ : YoungDiagram).cells.card = 0 := by simp
   have huniq : ∀ x : {μ : YoungDiagram // μ.cells.card = 0}, x = ⟨⊥, hbot⟩ :=
     fun x => Subtype.ext (eq_bot_of_card_eq_zero x.2)
@@ -113,7 +115,6 @@ theorem sum_numSYT_size_zero :
 term vanishes because `⊥` has no removable corner. -/
 theorem sum_numSYT_size_one :
     ∑ μ : {μ : YoungDiagram // μ.cells.card = 1}, numStandardYoungTableaux μ.1 = 1 := by
-  classical
   have hbot : (⊥ : YoungDiagram).cells.card = 0 := by simp
   have hzero : ∀ ν : {ν : YoungDiagram // ν.cells.card = 0},
       numStandardYoungTableaux ν.1 * (cornerCells ν.1).card = 0 := by
@@ -129,6 +130,7 @@ theorem sum_numSYT_size_one :
 end QOU.Mathlib
 
 namespace QOU.Mass
+open _root_.InvolutionNumbers
 
 open QOU.Mathlib
 
@@ -162,7 +164,6 @@ theorem sum_numSYT_eq_card_involutions (n : ℕ) :
 `#SYT (partitionShape p)`, and `partitionShapeEquiv` matches the two index types. -/
 theorem sum_dimSYT_eq_involutionNumber (n : ℕ) :
     (∑ p : Nat.Partition n, dimSYT p) = involutionNumber n := by
-  classical
   rw [← sum_numSYT_eq_involutionNumber n]
   refine Fintype.sum_equiv (partitionShapeEquiv n) _ _ (fun p => ?_)
   rw [partitionShapeEquiv_apply]

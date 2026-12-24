@@ -13,7 +13,7 @@ show its bar-odd (decay) part is *linear* in the crossing-weight departure
 `(w − w₀)` times a **fixed** bar-odd kernel `2h/(4w₀² − h²)`.
 
 Bar involution: `q ↦ q⁻¹` acts as `h ↦ −h` (`h = q − q⁻¹` is bar-ODD); the
-crossing weights `w, w₀` are bar-EVEN (`z` is bar-even, `QOU.QBeta.z_bar_invariant`,
+crossing weights `w, w₀` are bar-EVEN (`z` is bar-even, `ZBarParity.z_bar_invariant`,
 KC13). So the bar image of `L(w)` is `L̄(w) = E₋(w)/E₋(w₀)` with
 `E₋(w) = h²/2 + h·w`, and the even/odd parts are `(L ± L̄)/2`.
 

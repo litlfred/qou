@@ -88,7 +88,8 @@ theorem pivotal_trace_diff_eq_epsFlavourV3 (q : R) :
     (trace (Kn q * borromeanV3B q) - trace (Kp q * borromeanV3A q)) / (q + q⁻¹) ^ 3 =
       epsFlavourV3 q := by
   rw [trace_Kn_mul, trace_Kp_mul]
-  unfold epsFlavourV3 epsN epsP qd2
+  unfold epsFlavourV3
+  simp only [epsN_eq, epsP_eq, qd2_eq]
   ring
 
 /-- **Reshetikhin–Turaev pivotal quantum-trace identity (`uud - udd` sign convention):**
@@ -99,7 +100,8 @@ theorem pivotal_proton_minus_neutron_eq_neg_epsFlavourV3 (q : R) :
       -epsFlavourV3 q ∧
     (q⁻¹ * trace (borromeanV3B q) - q * trace (borromeanV3A q)) / (q + q⁻¹) ^ 3 =
       epsFlavourV3 q := by
-  unfold epsFlavourV3 epsN epsP qd2
+  unfold epsFlavourV3
+  simp only [epsN_eq, epsP_eq, qd2_eq]
   exact ⟨by ring, by ring⟩
 
 /-- Skew-Howe parameter mirror `q ↦ -q⁻¹` preserves the Hecke linear parameter `h = q - q⁻¹`. -/
@@ -112,8 +114,9 @@ theorem heckeH_skewHowe_invariant (q : R) :
 `X12 q B` acts on the flavour factor by `(-q⁻¹) • B f`. -/
 theorem skewHowe_singlet_scalar_twist (q : R) (hq : q ≠ 0)
     {M : Type*} [AddCommGroup M] [Module R M] (B : M →ₗ[R] M) (f : M) :
-    X12 q B (pure (eps q) f) = pure (eps q) ((-q⁻¹) • B f) :=
-  X12_singlet q hq B f
+    X12 q B (pure (eps q) f) = pure (eps q) ((-q⁻¹) • B f) := by
+  have h := X12_singlet q (isUnit_iff_ne_zero.mpr hq) B f
+  rwa [Ring.inverse_eq_inv] at h
 
 /-- `polyP` is even, so `polyP (-q) = polyP q`. -/
 theorem polyP_neg_arg (q : R) : polyP (-q) = polyP q := by

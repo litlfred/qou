@@ -50,6 +50,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import fmt_datum  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -57,9 +58,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 from witness_base import WitnessBuilder  # noqa: E402
 from qbeta_utils import c3_target_at, substrate_ladder_quantities  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 70
+set_compute_dps()
 
 ME = mp.mpf(str(C.M_E_MEV))          # CAL-1 electron mass (CODATA-2022), experimental
 QCOD = mp.mpf(str(C.Q_BETA_MEV))     # experimental neutron β-decay Q-value (cal-3 witness)
@@ -95,11 +97,11 @@ def main() -> int:
 
     # ── q* to full precision, two independent ways ──
     q0 = mp.mpf("1.10997859303152328840")
-    qstar = mp.findroot(S, q0)
+    qstar = mp.findroot(S, q0)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     print(f"\n[q*] root of S(q)=c₃+Vol41 : {mp.nstr(qstar, 40)}")
 
     R = QCOD / ME
-    qstar_phi = mp.findroot(lambda q: Phi(q) - R, q0)
+    qstar_phi = mp.findroot(lambda q: Phi(q) - R, q0)  # measured-inverse: R = Q_beta(CODATA)/m_e
     print(f"[q*] root of Φ(q)=Q/m_e     : {mp.nstr(qstar_phi, 40)}")
     recast_diff = abs(qstar - qstar_phi)
     print(f"[P1] closed-form recast reproduces q* : |Δ| = {mp.nstr(recast_diff, 5)}")
@@ -114,7 +116,7 @@ def main() -> int:
     # dq*/dQ_codata via implicit function on Φ(q*) = Q/m_e  ⟹  = 1/(m_e·Φ'(q*))
     dq_dQ_identity = 1 / (ME * phip)
     # direct (matches the committed −0.539 from #3636)
-    dq_dQ_direct = mp.diff(lambda Qb: mp.findroot(lambda q: c3_target_at(q, Qb, ME) + VOL41_clausen, qstar), QCOD)
+    dq_dQ_direct = mp.diff(lambda Qb: mp.findroot(lambda q: c3_target_at(q, Qb, ME) + VOL41_clausen, qstar), QCOD)  # measured-inverse: target is the measured Q_beta
     print(f"[N1] dq*/dQ_β = 1/(m_e·Φ'(q*)) = {mp.nstr(dq_dQ_identity, 10)}")
     print(f"[N1] dq*/dQ_β direct (findroot) = {mp.nstr(dq_dQ_direct, 10)}  (committed ≈ −0.5389653)")
     identity_resid = abs(dq_dQ_identity - dq_dQ_direct)
@@ -191,8 +193,8 @@ def main() -> int:
     })
     wb.add_data("exclusion_invariant", {
         "R_eq_Qcodata_over_me": mp.nstr(R, 25),
-        "Q_codata_MeV_measured": str(C.Q_BETA_MEV),
-        "m_e_MeV_measured": str(C.M_E_MEV),
+        "Q_codata_MeV_measured": fmt_datum(C.Q_BETA_MEV, 8),  # datum, qou-rj7d
+        "m_e_MeV_measured": fmt_datum(C.M_E_MEV, 11),
         "phi_prime_qstar": mp.nstr(phip, 12),
         "dqstar_dQbeta_identity": mp.nstr(dq_dQ_identity, 10),
         "dqstar_dQbeta_direct": mp.nstr(dq_dQ_direct, 10),

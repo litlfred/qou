@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-quaternion",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-quaternion",
+  "kind": "remark",
+  "title": "Quaternion",
+  "tags": [
+    "glossary",
+    "algebra"
+  ],
+  "defines": [
+    "quaternion"
+  ],
+  "text": "glossary-quaternion.md",
+  "provenance": "authored"
+}

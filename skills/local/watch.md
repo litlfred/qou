@@ -3,6 +3,8 @@ name: watch
 description: Background-watch a branch (default origin/main) or a GitHub PR for new activity while you work, and on every event report whether to integrate / whether it conflicts with the current branch / whether it lets you simplify exposition / proofs / computations
 roles: [reader, collaborator, owner]
 user_invocable: true
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /watch — background watcher with integration check
@@ -13,7 +15,7 @@ walk the §3 integration checklist and either act, defer, or flag the
 user.
 
 > **Merge Steward vs Sibling Watcher Routing (`STRICT`):**
-> - If you hold the active **`merge-steward`** lane watching the merge queue, follow [`folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md`](../../folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md), [`merge-queue.md`](../../folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-queue.md) (`Process_MergeTrain` + `merge-overlap`), [`merge-to-main.md`](../../folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-to-main.md) (`Process_MergeToMain`), and [`prepare-merge-auto.md`](prepare-merge-auto.md) — **never** poll in an intra-turn loop.
+> - If you hold the active **`merge-steward`** lane watching the merge queue, follow [`cat-harness:sdlc/skills/sdlc-core/merge-manager-watcher.md`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-manager-watcher.md), [`merge-queue.md`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-queue.md) (`Process_MergeTrain` + `merge-overlap`), [`merge-to-main.md`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-to-main.md) (`Process_MergeToMain`), and [`prepare-merge-auto.md`](prepare-merge-auto.md) — **never** poll in an intra-turn loop.
 > - If you are a **`sibling-session`** watching your submitted Ready PR in the queue, follow `merge-queue.md` §"After submitting: do not spend CI you do not need yet": **never self-merge onto `main`**, and stand still (do not churn rebases on non-overlapping `main` advances) unless your PR conflicts or the `merge-steward` notifies you that your PR is in the next train.
 
 ## Invocation
@@ -274,7 +276,7 @@ Stop when the branch ships (PR merged, or you switch branches):
   check `cat .lake/packages/mathlib/lean-toolchain` aligns with our
   branch's `lean-toolchain` before continuing the Lean build.
 - **Schema migrations**: if `folio/schema/` changed, run
-  `cd content && bun run migrate-lean-refs` and `bun run validate`
+  `bun run scripts/run-validate.ts folio/quantum-observable-universe`
   before continuing.
 - **Routine review-cycle commits** (Gemini/Copilot fixes on unrelated
   PRs):  almost always Q1 = no overlap = skip with one-liner.

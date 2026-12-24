@@ -1,0 +1,58 @@
+I, 2. Einführung von x + iy. 33
+
+nach der Drehung das Argument 2° besitzen. Wir fragen, wie 2’ mit z
+zusammenhängt. Offenbar in derselben Weise, wie @ + in) mit
+(&+ in), wenn wir die &n-Ebene (die Aequatorebene) in der ange-
+gebenen Weise drehen, denn der Nenner (1 — £) in den Formeln (6)
+bleibt bei der De ungeändert, Nun haben wir aber für die ge-
+nannte Drehung der &n-Ebene, wenn wir, wie üblich, die positive
+$-Axe nach rechts, die positive 7-Axe von uns weg sich erstrecken
+lassen:
+
+=$.080—y-sine,
+n=&-.sna+n-cose,
+
+8 + in’ = (cosa +isine) (E+ in).
+Daher kommt in bekamnter Weise:
+(10) d=ede.n.
+
+Wollen wir nun analog eine Drehung durch den Winkel « dar-
+stellen, bei der die Punkte &, n, & und — 8, —n, — & auf der Kugel
+fest bleiben, und bei welcher der erstere Punkt dieselbe Rolle spielt,
+wie vorhin der Punkt ©0,—so dass also, wenn wir auf &, n, & von aussen
+hinblicken, die Drehung entgegengesetzt. dem Sinne des Uhrzeigers ge-
+schieht —, so haben wir in (10) statt z, resp. 2’ eine solche lineare
+Function von z, bez. 2’ zu setzen, welche in &, n, & unendlich wird
+und in —&, —n, —£ verschwindet. Eine solche lineare Function ist
+allerdings nur bis auf einen Factor bestimmt; sie lautet in allgemeinster
+Form:
+
+oder
+
+ $H+tin
+Pe IE.
+„_ tin’
+1-8
+
+aber es ist unnöthig, diesen Factor noch durch irgend eine Fest-
+setzung genauer zu bestimmen, weil er aus der aufzustellenden Formel
+ohnehin herausfallen muss. In der That erhalten wir, indem wir statt z
+unseren neuen Ausdruck in (10) eintragen, unabhängig- von C:
+
+D &E-+in &+in
+ER HE u. HIEE
+vn „ta
+
+1-8 1-8
+
+oder nach leichter Umsetzung:
+
+Ze vatH+etm _E suto+atin,
+aD et ade ad
+Dies also ist die gesuchte allgemeine Formel für eine beliebige Drehung.
+Löst man sie nach #° auf, so; wird es bequem, folgende Abktirzungen
+eizuführen:
+
+Klein, Gleichungen 5. Grades. 8
+Fr ?
+

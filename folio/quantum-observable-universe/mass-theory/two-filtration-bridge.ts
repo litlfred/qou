@@ -6,7 +6,7 @@ export default conjecture({
     "Two-filtration bridge: iterated-integral depth $\\leftrightarrow$ partition-cellular GB-depth via $e_\\lambda$",
   lean: { ref: "qou:BraidKnotOctonion.TwoFiltrationBridge", validation: "stub" },
   uses: ["prop:explicit-central-idempotent", "prop:cellular-depth-filtration"],
-  cites: ["bloch2000"],
+  cites: ["bloch2000", "neumann2004"],
   tags: [
     "tier:S",
     "two-filtration-bridge",
@@ -17,6 +17,12 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Chern--Simons moved from depth 3 to depth 2 (owner card 2026-12-22, \"Correct it everywhere\"; bean qou-k63a): it no longer witnesses the chiral branch, and (H-parity) fails on it. The conjecture itself is unchanged. The last status note below still names a Chern--Simons computation as a discharge route; that route is closed." },
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict UNFORMALIZED. The 'canonical lift' is undefined; the Lean has free dII and isChiralPair.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated by the reading-order drain (qou-d4kh, owner ruling: every chapter strict), from text main added concurrently: (this conjecture **presupposes** a word-to-partition step that is unestablished)," },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): (attributed to\n  [curvature-rank GB stratification](#prop:curvature-rank-gb-stratification),\n  [stratified $\\Phi_q$](#conj:quantum-dilogarithm-stratified) — but the\n  first stratifies by the curvature rank of **words** and supplies no\n  partition-indexed filtration, so this conjecture **presupposes** the very\n  word-to-partition step that is unestablished)," },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([depth correspondence](#conj:gb-depth-period-correspondence))" },

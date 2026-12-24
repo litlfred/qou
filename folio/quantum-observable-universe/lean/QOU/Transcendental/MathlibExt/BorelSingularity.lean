@@ -23,11 +23,11 @@
   -- Ref: [costin2020] Asymptotics and Borel Summability, Ch. 3
 -/
 
-import QOU.Transcendental.MathlibExt.BorelResummation
+import QOU.Transcendental.MathlibExt.BorelResummation.AbsBorelTransformValueLeOfGevrey1
 
-namespace QOU.Mathlib.Borel.BorelSingularity
+namespace Borel.BorelSingularity
 
-open QOU.Mathlib.Borel
+open Borel
 
 /-! ### §1  Borel convergence disc from Gevrey-1 growth (sorry-free) -/
 
@@ -85,4 +85,4 @@ theorem borel_singularity_lower_bound {a : ℕ → ℝ} {C A : ℝ}
       Summable (fun n => |borelCoeff a n * t ^ n|) :=
   fun t ht => borel_convergence_radius_lower hA hgev t ht
 
-end QOU.Mathlib.Borel.BorelSingularity
+end Borel.BorelSingularity

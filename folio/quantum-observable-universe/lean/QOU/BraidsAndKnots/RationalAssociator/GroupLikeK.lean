@@ -20,6 +20,7 @@ re-established one degree up.
   `exp(x H) ∈ GRT₁(U4 N)`, preserves `GLK N`.
 * `inductionStep_of_groupLike`: the induction step with `hprim` replaced by `GLK N` of the input;
   the output `K`-associator is again `GLK N`.
+* `GL_of_letters`: group-likeness from one identity for commuting pairs of letters.
 -/
 
 namespace QOU.BraidsAndKnots.RationalAssociator
@@ -107,7 +108,7 @@ end FF2
 section Layer
 
 /-- The scaling `scF r ⊗ scF r`. -/
-noncomputable def sc2 (r : ℚ) : F2 ⊗[ℚ] F2 →ₐ[ℚ] F2 ⊗[ℚ] F2 :=
+def sc2 (r : ℚ) : F2 ⊗[ℚ] F2 →ₐ[ℚ] F2 ⊗[ℚ] F2 :=
   Algebra.TensorProduct.map (scF r) (scF r)
 
 /-- **`Δ` commutes with the scaling:** `Δ ∘ scF r = (scF r ⊗ scF r) ∘ Δ`. -/
@@ -127,7 +128,7 @@ theorem decomp_FF2 (k : ℕ) {y : F2 ⊗[ℚ] F2} (hy : y ∈ FF2 k) :
     smul_tmul_smul, pow_add]
 
 /-- The primitivity defect `Δ p − p ⊗ 1 − 1 ⊗ p`. -/
-noncomputable def primDef : F2 →ₗ[ℚ] F2 ⊗[ℚ] F2 :=
+def primDef : F2 →ₗ[ℚ] F2 ⊗[ℚ] F2 :=
   cop.toLinearMap - (TensorProduct.mk ℚ F2 F2).flip 1 - TensorProduct.mk ℚ F2 F2 1
 
 theorem primDef_apply (p : F2) : primDef p = cop p - p ⊗ₜ 1 - 1 ⊗ₜ p := rfl
@@ -167,22 +168,22 @@ end Layer
 
 section OverK
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 variable (K) in
 /-- `Δ` with coefficients in `K`: `K ⊗ ℚ⟨X, Y⟩ → K ⊗ (ℚ⟨X, Y⟩ ⊗ ℚ⟨X, Y⟩)`. -/
-noncomputable def copK : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
+def copK : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
   Algebra.TensorProduct.map (AlgHom.id K K) cop
 
 variable (K) in
 /-- `p ↦ p ⊗ 1` with coefficients in `K`. -/
-noncomputable def i1K : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
+def i1K : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
   Algebra.TensorProduct.map (AlgHom.id K K)
     (Algebra.TensorProduct.includeLeft : F2 →ₐ[ℚ] F2 ⊗[ℚ] F2)
 
 variable (K) in
 /-- `p ↦ 1 ⊗ p` with coefficients in `K`. -/
-noncomputable def i2K : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
+def i2K : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
   Algebra.TensorProduct.map (AlgHom.id K K)
     (Algebra.TensorProduct.includeRight : F2 →ₐ[ℚ] F2 ⊗[ℚ] F2)
 
@@ -354,8 +355,19 @@ theorem GLK.anti {m n : ℕ} (h : m ≤ n) {Ψ : K ⊗[ℚ] F2} (hΨ : GLK K n �
 /-- **Rational group-likeness modulo `FF2 m`:** `Δ y ≡ y ⊗ y`. -/
 def GL (m : ℕ) (y : F2) : Prop := cop y - y ⊗ₜ y ∈ FF2 m
 
+/-- Group-likeness modulo total length `N` depends only on the element modulo words of length `N`. -/
+theorem GL.congr {N : ℕ} {Φ Ψ : F2} (hG : GL N Φ) (h : Φ - Ψ ∈ FF N) : GL N Ψ := by
+  unfold GL at hG ⊢
+  have e : cop Ψ - Ψ ⊗ₜ[ℚ] Ψ = cop Φ - Φ ⊗ₜ[ℚ] Φ - cop (Φ - Ψ) + (Φ - Ψ) ⊗ₜ[ℚ] Φ +
+      Ψ ⊗ₜ[ℚ] (Φ - Ψ) := by
+    rw [map_sub, TensorProduct.sub_tmul, TensorProduct.tmul_sub]; abel
+  rw [e]
+  refine add_mem (add_mem (sub_mem hG (cop_mem_FF2 h)) ?_) ?_
+  · simpa using tmul_mem_FF2 h (mem_FF_zero Φ)
+  · simpa using tmul_mem_FF2 (mem_FF_zero Ψ) h
+
 /-- Group-likeness of `1 ⊗ y` over `K` gives group-likeness of `y` over `ℚ`. -/
-theorem GL_of_GLK {m : ℕ} {y : F2} (h : GLK K m ((1 : K) ⊗ₜ y)) : GL m y := by
+theorem GL_of_GLK [Nontrivial K] {m : ℕ} {y : F2} (h : GLK K m ((1 : K) ⊗ₜ y)) : GL m y := by
   obtain ⟨π, hπ⟩ := exists_retraction (k := ℚ) (K := K)
   have := contract_mem_FF2 π h
   simp only [copK_tmul, i1K_tmul, i2K_tmul, Algebra.TensorProduct.tmul_mul_tmul, mul_one,
@@ -540,7 +552,7 @@ end ExpGroupLike
 
 section Subst
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-- Two `K`-algebra maps out of `K ⊗ ℚ⟨X, Y⟩` congruent modulo `FF2K m` on `X` and `Y` are
 congruent modulo `FF2K m` everywhere. -/
@@ -580,12 +592,12 @@ theorem sub_mem_FF2K_of_gen {m : ℕ} (f g : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] 
 
 variable (K) in
 /-- Substitution `X ↦ a`, `Y ↦ b` with coefficients in `K`. -/
-noncomputable def substK (a b : F2) : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] F2 :=
+def substK (a b : F2) : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] F2 :=
   Algebra.TensorProduct.map (AlgHom.id K K) (eval a b)
 
 variable (K) in
 /-- The same substitution in both tensor factors of `K ⊗ (ℚ⟨X, Y⟩ ⊗ ℚ⟨X, Y⟩)`. -/
-noncomputable def substK2 (a b : F2) :
+def substK2 (a b : F2) :
     K ⊗[ℚ] (F2 ⊗[ℚ] F2) →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
   Algebra.TensorProduct.map (AlgHom.id K K) (Algebra.TensorProduct.map (eval a b) (eval a b))
 
@@ -760,7 +772,7 @@ end Subst
 
 section GroupLikeInduction
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N d : ℕ}
+variable {K : Type*} [CommRing K] [Algebra ℚ K] {N d : ℕ}
 
 /-- **The induction step of gap B1, with `hprim` derived from group-likeness.** If the
 `K`-associator `1 ⊗ Φ + z` is group-like modulo `FF2K N` (`GLK`), then there is a rational
@@ -768,7 +780,8 @@ variable {K : Type*} [Field K] [Algebra ℚ K] {N d : ℕ}
 `K`-associator `Ψ` in `U4 N`, group-like modulo `FF2K N`, agreeing with `1 ⊗ (Φ + x)` modulo
 `FFK (d + 1)`. The output `Ψ` satisfies the input hypotheses `hK`, `hGL` again, so the step can be
 iterated. -/
-theorem inductionStep_of_groupLike (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {n : ℕ} (hn : 2 ≤ n)
+theorem inductionStep_of_groupLike [Nontrivial K] (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {n : ℕ}
+    (hn : 2 ≤ n)
     (hNn : N ≤ n) {E Φ : F2} (hE : FreeAlgebra.algebraMapInv E = 1)
     (hΦ : FreeAlgebra.algebraMapInv Φ = 1) (z : K ⊗[ℚ] FF d)
     (hK : AssocK K N E ((1 : K) ⊗ₜ Φ + LinearMap.lTensor K (FF d).subtype z))
@@ -784,5 +797,31 @@ theorem inductionStep_of_groupLike (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {n : ℕ} 
   exact ⟨x, hx, ha, GL_of_GLK (GLK.congr (GLK.anti hdN hΨgl) hm), Ψ, hΨ, hΨgl, hm⟩
 
 end GroupLikeInduction
+
+/-- Group-likeness from an identity for commuting pairs: it is enough that a nonzero multiple of
+`Φ(x + a₀, y + a₁) − Φ(x, y) Φ(a₀, a₁)` lies in `FF2 n` whenever `x, y` commute with `a₀, a₁`. -/
+theorem GL_of_letters {n : ℕ} {c : ℚ} (hc : c ≠ 0) {Φ : F2}
+    (h : ∀ {x y a0 a1 : F2 ⊗[ℚ] F2}, x ∈ FF2 1 → y ∈ FF2 1 → a0 ∈ FF2 1 → a1 ∈ FF2 1 →
+      Commute x a0 → Commute x a1 → Commute y a0 → Commute y a1 →
+      c • (eval (x + a0) (y + a1) Φ - eval x y Φ * eval a0 a1 Φ) ∈ FF2 n) : GL n Φ := by
+  have one0 : (1 : F2) ∈ FF 0 := mem_FF_zero 1
+  have hl : ∀ i, (FreeAlgebra.ι ℚ i : F2) ⊗ₜ[ℚ] (1 : F2) ∈ FF2 1 := fun i =>
+    tmul_mem_FF2 (i := 1) (j := 0) (ι_mem_FF_one i) one0
+  have hr : ∀ i, (1 : F2) ⊗ₜ[ℚ] (FreeAlgebra.ι ℚ i : F2) ∈ FF2 1 := fun i =>
+    tmul_mem_FF2 (i := 0) (j := 1) one0 (ι_mem_FF_one i)
+  have cc : ∀ p q : F2, Commute (p ⊗ₜ[ℚ] (1 : F2)) ((1 : F2) ⊗ₜ[ℚ] q) := fun p q => by
+    simp [Commute, SemiconjBy, Algebra.TensorProduct.tmul_mul_tmul]
+  have key := h (hl 0) (hl 1) (hr 0) (hr 1) (cc _ _) (cc _ _) (cc _ _) (cc _ _)
+  rw [show eval ((FreeAlgebra.ι ℚ 0 : F2) ⊗ₜ[ℚ] (1 : F2) + (1 : F2) ⊗ₜ[ℚ] FreeAlgebra.ι ℚ 0)
+        (FreeAlgebra.ι ℚ 1 ⊗ₜ[ℚ] (1 : F2) + (1 : F2) ⊗ₜ[ℚ] FreeAlgebra.ι ℚ 1) = cop from by
+      apply FreeAlgebra.hom_ext; funext i; fin_cases i <;> simp [cop],
+    show eval ((FreeAlgebra.ι ℚ 0 : F2) ⊗ₜ[ℚ] (1 : F2)) (FreeAlgebra.ι ℚ 1 ⊗ₜ[ℚ] (1 : F2)) =
+        Algebra.TensorProduct.includeLeft from by
+      apply FreeAlgebra.hom_ext; funext i; fin_cases i <;> simp,
+    show eval ((1 : F2) ⊗ₜ[ℚ] (FreeAlgebra.ι ℚ 0 : F2)) ((1 : F2) ⊗ₜ[ℚ] FreeAlgebra.ι ℚ 1) =
+        Algebra.TensorProduct.includeRight from by
+      apply FreeAlgebra.hom_ext; funext i; fin_cases i <;> simp] at key
+  have key := (Submodule.smul_mem_iff _ hc).1 key
+  simpa [Algebra.TensorProduct.tmul_mul_tmul] using key
 
 end QOU.BraidsAndKnots.RationalAssociator

@@ -1,0 +1,99 @@
+{
+  "probe": "period_polynomial_dims",
+  "arithmetic": "exact (sympy)",
+  "rows": [
+    {
+      "w": 2,
+      "dim_W": 1,
+      "dim_S_w_plus_2": 0,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 4,
+      "dim_W": 1,
+      "dim_S_w_plus_2": 0,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 6,
+      "dim_W": 1,
+      "dim_S_w_plus_2": 0,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 8,
+      "dim_W": 1,
+      "dim_S_w_plus_2": 0,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 10,
+      "dim_W": 3,
+      "dim_S_w_plus_2": 1,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 12,
+      "dim_W": 1,
+      "dim_S_w_plus_2": 0,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 14,
+      "dim_W": 3,
+      "dim_S_w_plus_2": 1,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 16,
+      "dim_W": 3,
+      "dim_S_w_plus_2": 1,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 18,
+      "dim_W": 3,
+      "dim_S_w_plus_2": 1,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 20,
+      "dim_W": 3,
+      "dim_S_w_plus_2": 1,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 22,
+      "dim_W": 5,
+      "dim_S_w_plus_2": 2,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 24,
+      "dim_W": 3,
+      "dim_S_w_plus_2": 1,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 26,
+      "dim_W": 5,
+      "dim_S_w_plus_2": 2,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 28,
+      "dim_W": 5,
+      "dim_S_w_plus_2": 2,
+      "matches_2dimS_plus_1": true
+    },
+    {
+      "w": 30,
+      "dim_W": 5,
+      "dim_S_w_plus_2": 2,
+      "matches_2dimS_plus_1": true
+    }
+  ],
+  "all_match": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor"
+}

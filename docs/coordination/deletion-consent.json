@@ -1,0 +1,79 @@
+{
+  "$schema": "deletion-consent/v1",
+  "_comment": "Owner consent for deleting content OUTRIGHT, instead of moving it to the Recycle Bin (fsh-guts, branch cat/cat-harness/fsh-guts). Read by scripts/fsh-guts-deletion-guard.py. Owner ruling 2026-12-03: fsh-guts is the Recycle Bin and the default for getting rid of old content; do not delete; an agent never deletes anything from a KG without the user's explicit consent. An entry is valid only with the date and the owner's OWN words (verbatim) saying to delete THIS content; an agent's judgement, a sibling's request or a general clean-up instruction is not consent. `exempt` is for machine output with no content of its own; keep it short and give a reason for each glob. Skill: skills/local/fsh-guts-recycle-bin.md.",
+  "entries": [
+    {
+      "paths": [
+        "library/*.pdf",
+        "library/*.PDF",
+        "uploads/*.pdf",
+        "uploads/*.PDF"
+      ],
+      "exclude": [
+        "library/arxiv-math-0104104v3/*",
+        "library/arxiv-math-0409565v2/*",
+        "library/arxiv-math-0602138v1/*"
+      ],
+      "date": "2026-12-03",
+      "owner_words": "Delete outright, PDFs only (owner's tap on the decision card \"May agents delete the one tracked third-party PDF outright?\", whose option read: record consent for third-party PDFs only, Leitner papers excluded, then remove this one)",
+      "ref": "project thread cmsg_011bkBLBMGfXd4kzKFRJBWKu3jfKQHi22kGhnWnyw8zDYP, card cmsg_011bkBLBMGfXd4kzKFRJBWKuLNQcjhwD7mvd78wfw7Gb9B, 2026-12-03T22:27:22Z",
+      "scope": "Tracked third-party PDFs only. The owner's own papers (Leitner) are excluded. The ingested text (sections/, structure.json) is not covered and stays."
+    },
+    {
+      "paths": [
+        "library/arxiv-1001.0586v3/sections/",
+        "library/arxiv-1001.0586v3/blocks/",
+        "library/arxiv-1001.0586v3/structure.json",
+        "library/arxiv-1208.1586v4/sections/",
+        "library/arxiv-1208.1586v4/blocks/",
+        "library/arxiv-1208.1586v4/structure.json",
+        "library/arxiv-1301.1844v2/sections/",
+        "library/arxiv-1301.1844v2/blocks/",
+        "library/arxiv-1301.1844v2/structure.json",
+        "library/arxiv-1302.6298v3/sections/",
+        "library/arxiv-1302.6298v3/blocks/",
+        "library/arxiv-1302.6298v3/structure.json",
+        "library/arxiv-14022323v1/sections/",
+        "library/arxiv-14022323v1/blocks/",
+        "library/arxiv-14022323v1/structure.json",
+        "library/arxiv-1403.7482v1/sections/",
+        "library/arxiv-1403.7482v1/blocks/",
+        "library/arxiv-1403.7482v1/structure.json",
+        "library/arxiv-1411.7824v1/sections/",
+        "library/arxiv-1411.7824v1/blocks/",
+        "library/arxiv-1411.7824v1/structure.json",
+        "library/arxiv-1501.00855v1/sections/",
+        "library/arxiv-1501.00855v1/blocks/",
+        "library/arxiv-1501.00855v1/structure.json",
+        "library/arxiv-1606.01978v2/sections/",
+        "library/arxiv-1606.01978v2/blocks/",
+        "library/arxiv-1606.01978v2/structure.json",
+        "library/arxiv-1704.05621v2/sections/",
+        "library/arxiv-1704.05621v2/blocks/",
+        "library/arxiv-1704.05621v2/structure.json",
+        "library/arxiv-2505.22900v2/sections/",
+        "library/arxiv-2505.22900v2/blocks/",
+        "library/arxiv-2505.22900v2/structure.json",
+        "library/arxiv-math-0305113v3/sections/",
+        "library/arxiv-math-0305113v3/blocks/",
+        "library/arxiv-math-0305113v3/structure.json",
+        "library/arxiv-math-0611399v4/sections/",
+        "library/arxiv-math-0611399v4/blocks/",
+        "library/arxiv-math-0611399v4/structure.json"
+      ],
+      "date": "2026-12-04",
+      "owner_words": "Delete outright, record consent (owner's tap on the decision card \"Delete the 13 papers' full text from the KG outright, not to fsh-guts?\", whose option read: your words go in deletion-consent.json for these 13 entries' sections, blocks and structure files; PR 11389 removes them with no bin copy). The words it records, owner message cmsg_01CLiYvjTLE97k3bqmy2GDQMXXMNv1N6FsbNebSTj6gzEd: \"want propoer attribution... this is not fothleitner where we can have full paper in KG. only fair use for lean w/ links back to source\"",
+      "ref": "project thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2v5FjYNtrAZ4s2g8H1DZok, card cmsg_01CLiYvjTLE97k3bqmy2GDQMRQZRFdiv6N5TF3sfmwBxpB, tapped 2026-12-04T17:58:11Z, PR 11389"
+    }
+  ],
+  "exempt": [
+    {
+      "glob": "*__pycache__/*",
+      "reason": "Python bytecode; regenerated from source, never authored."
+    },
+    {
+      "glob": "*.pyc",
+      "reason": "Python bytecode; regenerated from source, never authored."
+    }
+  ]
+}

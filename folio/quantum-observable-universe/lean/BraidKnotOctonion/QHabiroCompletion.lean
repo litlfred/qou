@@ -83,7 +83,7 @@ theorem qPoch_dvd_of_le {N M : ℕ} (h : N ≤ M) : qPoch N ∣ qPoch M :=
   Finset.prod_dvd_prod_of_subset _ _ _ (Finset.range_subset_range.mpr h)
 
 /-- The level-`N` ideal `((q;q)_N) ⊆ ℤ[q]`. -/
-noncomputable abbrev qPochIdeal (N : ℕ) : Ideal ℤ[X] :=
+abbrev qPochIdeal (N : ℕ) : Ideal ℤ[X] :=
   Ideal.span {qPoch N}
 
 /-- The ideals descend: `((q;q)_M) ≤ ((q;q)_N)` for `N ≤ M`. -/
@@ -100,7 +100,7 @@ noncomputable abbrev bond {N M : ℕ} (h : N ≤ M) :
     iff `bond h (x M) = x N` for every `N ≤ M`. Closure under the ring
     operations holds because each `bond h` is a ring homomorphism. -/
 -- Ref: [habiro2004cyclotomic]
-noncomputable def Habiro : Subring (∀ N, ℤ[X] ⧸ qPochIdeal N) where
+def Habiro : Subring (∀ N, ℤ[X] ⧸ qPochIdeal N) where
   carrier := { x | ∀ N M (h : N ≤ M), bond h (x M) = x N }
   mul_mem' {x y} hx hy N M h := by
     simp only [Pi.mul_apply, map_mul, hx N M h, hy N M h]
@@ -150,7 +150,7 @@ theorem project_apply (n : ℕ) (hn : n ≠ 0) (x : Habiro) :
   rfl
 
 /-- The constant threads: `p ↦ (N ↦ p mod (q;q)_N)`. -/
-noncomputable def ofPoly : ℤ[X] →+* Habiro :=
+def ofPoly : ℤ[X] →+* Habiro :=
   RingHom.codRestrict (Pi.ringHom fun N => Ideal.Quotient.mk (qPochIdeal N)) Habiro
     (fun p N M h => by
       simp only [Pi.ringHom_apply, bond, Ideal.Quotient.factor_mk])

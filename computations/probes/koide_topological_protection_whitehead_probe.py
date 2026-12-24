@@ -66,10 +66,20 @@ for _p in (COMP / "substrate", COMP):
 
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
+from exact_algebraic import upper_half_root  # noqa: E402
 import sympy as sp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
+
+
+def _sibling_cal2_excess_ppb() -> "mp.mpf":
+    """The +211.2 ppb CAL-2 excess at the proton pin, as recorded by its
+    producer (proton_muon_stokes_carrier_and_counterterm_probe). Read, not
+    typed, so a re-run of that producer cannot leave this check stale."""
+    import json as _json
+    w = _json.loads((HERE / "proton-muon-stokes-carrier-and-counterterm-probe.witness.json").read_text())
+    return mp.mpf(w["data"]["substrate_and_codata_inputs"]["baseline_mmu_me_rel_ppb"])
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -87,7 +97,6 @@ _WH_L1 = ([2, 0, 2, 0], [1, 1, -1, -1])
 
 def _configure_precision() -> int:
     set_compute_dps(WORK_DPS)
-    mp.mp.dps = max(int(mp.mp.dps), WORK_DPS)
     return int(mp.mp.dps)
 
 
@@ -234,71 +243,144 @@ def _vdv_whitehead_diag_mp(b: int, q: mp.mpf) -> mp.mpf:
 
 
 def _derive_four_one_omega_rungs_exact() -> dict[int, tuple[sp.Expr, mp.mpf]]:
-    """Derive exact omega_1..omega_4(4_1) symbolically via Euler-Maclaurin + Wick saddle."""
-    u, eps, y = sp.symbols("u eps y")
-    s3 = sp.sqrt(3)
+    """Derive exact omega_1..omega_4(4_1) symbolically via Euler-Maclaurin + Wick saddle
+    using exact arithmetic in Q(sqrt(3))[pi, y][[eps]]/(eps^9)."""
+    from fractions import Fraction  # noqa: PLC0415
+    import math  # noqa: PLC0415
+
     k_max = 4
+    max_e = 2 * k_max
     ord_u = 2 * k_max + 4
-    arg_s = sp.series(sp.cos(sp.pi * u) - s3 * sp.sin(sp.pi * u), u, 0, ord_u + 2).removeO()
-    f_poly = sp.Poly(
-        sp.expand(2 * sp.series(sp.log(arg_s), u, 0, ord_u + 2).removeO()),
-        u,
-    )
+    z0 = (Fraction(0), Fraction(0))
+    one_q3 = (Fraction(1), Fraction(0))
 
-    def f_deriv(m: int) -> sp.Expr:
-        return sp.simplify(sp.factorial(m) * f_poly.nth(m))
+    def q3_add(x, y):
+        return (x[0] + y[0], x[1] + y[1])
 
-    exp_pert = sp.Integer(0)
+    def q3_mul(x, y):
+        return (x[0] * y[0] + 3 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+    def q3_scale(r: Fraction, x):
+        return (r * x[0], r * x[1])
+
+    # g_arg(v) = cos(v) - sqrt(3)*sin(v) = sum c[n] v^n, with v = pi * u
+    n_ser = ord_u + 2
+    c_arg = [z0] * n_ser
+    for n in range(n_ser):
+        inv_f = Fraction(1, math.factorial(n))
+        if n % 2 == 0:
+            m = n // 2
+            c_arg[n] = (inv_f if m % 2 == 0 else -inv_f, Fraction(0))
+        else:
+            m = (n - 1) // 2
+            c_arg[n] = (Fraction(0), -inv_f if m % 2 == 0 else inv_f)
+
+    # g(v) = 2 * log(g_arg(v)) via exact recurrence: n*g[n] = 2*n*c[n] - sum_{j=1}^{n-1} j*g[j]*c[n-j]
+    g_coeff = [z0] * n_ser
+    for n in range(1, n_ser):
+        acc = q3_scale(Fraction(2 * n), c_arg[n])
+        for j in range(1, n):
+            term = q3_mul(q3_scale(Fraction(j), g_coeff[j]), c_arg[n - j])
+            acc = (acc[0] - term[0], acc[1] - term[1])
+        g_coeff[n] = q3_scale(Fraction(1, n), acc)
+
+    # f^(m)(0) = pi^m * g_deriv[m], with g_deriv[m] = m! * g_coeff[m] in Q(sqrt(3))
+    g_deriv = [q3_scale(Fraction(math.factorial(m)), g_coeff[m]) for m in range(n_ser)]
+
+    # Sparse polynomial in (e_deg, y_deg, p_deg) -> Q(sqrt(3))
+    def poly_add_term(poly: dict, key: tuple[int, int, int], val):
+        if val == z0:
+            return
+        cur = poly.get(key)
+        nv = val if cur is None else q3_add(cur, val)
+        if nv == z0:
+            poly.pop(key, None)
+        else:
+            poly[key] = nv
+
+    pert: dict[tuple[int, int, int], tuple[Fraction, Fraction]] = {}
     for j in range(3, 2 * k_max + 3):
-        exp_pert += sp.Rational(1, sp.factorial(j)) * f_deriv(j - 1) * (y ** j) * (eps ** (j - 2))
+        e_d = j - 2
+        if 1 <= e_d <= max_e:
+            poly_add_term(pert, (e_d, j, j - 1), q3_scale(Fraction(1, math.factorial(j)), g_deriv[j - 1]))
     for j in range(1, 2 * k_max + 1):
-        exp_pert += sp.Rational(1, 2 * sp.factorial(j)) * f_deriv(j) * (y ** j) * (eps ** j)
+        poly_add_term(pert, (j, j, j), q3_scale(Fraction(1, 2 * math.factorial(j)), g_deriv[j]))
     for r in range(1, k_max + 1):
-        pref = sp.bernoulli(2 * r) / sp.factorial(2 * r)
+        b2r = sp.bernoulli(2 * r)
+        pref = Fraction(int(b2r.p), int(b2r.q)) / Fraction(math.factorial(2 * r))
         for j in range(0, 2 * k_max - (4 * r - 2) + 1):
-            exp_pert += (
-                pref
-                * (f_deriv(2 * r - 1 + j) / sp.factorial(j))
-                * (y ** j)
-                * (eps ** (4 * r - 2 + j))
-            )
+            e_d = 4 * r - 2 + j
+            if 1 <= e_d <= max_e:
+                poly_add_term(
+                    pert,
+                    (e_d, j, 2 * r - 1 + j),
+                    q3_scale(pref / Fraction(math.factorial(j)), g_deriv[2 * r - 1 + j]),
+                )
 
-    exp_pert_p = sp.Poly(sp.expand(exp_pert), eps)
-    pert_trunc = sum(exp_pert_p.nth(m) * (eps ** m) for m in range(1, 2 * k_max + 1))
+    def poly_mul_mod_e(p1: dict, p2: dict) -> dict:
+        out: dict = {}
+        for (e1, y1, p1d), v1 in p1.items():
+            for (e2, y2, p2d), v2 in p2.items():
+                ee = e1 + e2
+                if ee <= max_e:
+                    poly_add_term(out, (ee, y1 + y2, p1d + p2d), q3_mul(v1, v2))
+        return out
 
-    density_poly = sp.Integer(1)
-    term_pow = sp.Integer(1)
-    for n_pow in range(1, 2 * k_max + 1):
-        term_pow = sp.Poly(sp.expand(term_pow * pert_trunc), eps)
-        term_pow = sum(term_pow.nth(m) * (eps ** m) for m in range(n_pow, 2 * k_max + 1))
-        density_poly = sp.expand(density_poly + term_pow / sp.factorial(n_pow))
+    density: dict = {(0, 0, 0): one_q3}
+    term_pow: dict = {(0, 0, 0): one_q3}
+    for n_pow in range(1, max_e + 1):
+        term_pow = poly_mul_mod_e(term_pow, pert)
+        inv_f = Fraction(1, math.factorial(n_pow))
+        for key, val in term_pow.items():
+            poly_add_term(density, key, q3_scale(inv_f, val))
 
-    density_by_eps = sp.Poly(density_poly, eps)
-    a_gauss = sp.pi * s3
+    # Precompute (sqrt(3)/3)^m in Q(sqrt(3)) for Gaussian moments
+    inv_s3 = (Fraction(0), Fraction(1, 3))
+    inv_s3_pow = [one_q3]
+    for _ in range(30):
+        inv_s3_pow.append(q3_mul(inv_s3_pow[-1], inv_s3))
 
-    def gauss_moment(deg_y: int) -> sp.Expr:
-        if deg_y % 2 == 1:
-            return sp.Integer(0)
-        m = deg_y // 2
-        return sp.factorial(deg_y) / (sp.factorial(m) * ((4 * a_gauss) ** m))
+    # z_ratio(eps) = 1 + sum_{k=1..k_max} z_k * (pi^k) * eps^(2k) with z_k in Q(sqrt(3))
+    z_even: dict[int, tuple[Fraction, Fraction]] = {}
+    for (e_d, y_d, p_d), val in density.items():
+        if e_d == 0 or e_d % 2 != 0 or y_d % 2 != 0:
+            continue
+        m = y_d // 2
+        k = e_d // 2
+        assert p_d - m == k, f"unexpected pi power: {p_d} - {m} != {k}"
+        gm_rat = Fraction(math.factorial(y_d), math.factorial(m) * (4 ** m))
+        contrib = q3_mul(q3_scale(gm_rat, val), inv_s3_pow[m])
+        z_even[k] = q3_add(z_even.get(k, z0), contrib)
 
-    z_ratio = sp.Integer(1)
-    for m_eps in range(2, 2 * k_max + 1, 2):
-        poly_y = sp.Poly(density_by_eps.nth(m_eps), y)
-        coeff_k = sum(
-            poly_y.nth(deg_y) * gauss_moment(deg_y) for deg_y in range(poly_y.degree() + 1)
-        )
-        z_ratio += sp.simplify(coeff_k) * (eps ** m_eps)
+    # log(1 + delta) up to eps^(2*k_max): delta = sum_{k=1..k_max} z_even[k] * (pi*eps^2)^k
+    log_c: dict[int, tuple[Fraction, Fraction]] = {}
+    d_pow: dict[int, tuple[Fraction, Fraction]] = {0: one_q3}
+    for n_log in range(1, k_max + 1):
+        nxt: dict[int, tuple[Fraction, Fraction]] = {}
+        for k1, v1 in d_pow.items():
+            for k2, v2 in z_even.items():
+                if k1 + k2 <= k_max:
+                    nxt[k1 + k2] = q3_add(nxt.get(k1 + k2, z0), q3_mul(v1, v2))
+        d_pow = nxt
+        sgn = Fraction(1, n_log) if (n_log % 2 == 1) else Fraction(-1, n_log)
+        for k, v in d_pow.items():
+            log_c[k] = q3_add(log_c.get(k, z0), q3_scale(sgn, v))
 
-    log_z = sp.Poly(sp.expand(sp.series(sp.log(z_ratio), eps, 0, 2 * k_max + 2).removeO()), eps)
+    s3 = sp.sqrt(3)
+    s3_pow = [one_q3]
+    for _ in range(k_max + 1):
+        s3_pow.append(q3_mul(s3_pow[-1], (Fraction(0), Fraction(1))))
+
     out: dict[int, tuple[sp.Expr, mp.mpf]] = {}
     r3_mp = mp.sqrt(mp.mpf(3))
     for k in range(1, k_max + 1):
-        om_sym = sp.simplify(log_z.nth(2 * k))
-        # Convert rational * (pi / sqrt(3))^k to 85-dps mpf without float64
-        rat = sp.simplify(om_sym / ((sp.pi / s3) ** k))
-        num_i, den_i = int(sp.fraction(rat)[0]), int(sp.fraction(rat)[1])
-        om_mp = (mp.mpf(num_i) / mp.mpf(den_i)) * ((mp.pi / r3_mp) ** k)
+        c_k = log_c.get(k, z0)
+        # om_sym = c_k * pi^k = rat * (pi / sqrt(3))^k => rat = c_k * (sqrt(3))^k
+        rat_q3 = q3_mul(c_k, s3_pow[k])
+        assert rat_q3[1] == 0, f"expected rational multiple of (pi/sqrt(3))^{k}, got {rat_q3}"
+        rat_f = rat_q3[0]
+        om_sym = sp.simplify(sp.Rational(rat_f.numerator, rat_f.denominator) * ((sp.pi / s3) ** k))
+        om_mp = (mp.mpf(rat_f.numerator) / mp.mpf(rat_f.denominator)) * ((mp.pi / r3_mp) ** k)
         out[k] = (om_sym, om_mp)
     return out
 
@@ -382,9 +464,8 @@ def main() -> int:
 
     # ── Mechanism (b): Thurston Dehn Surgery on 5^2_1 & Habiro-Kirby Bridge ──
     vol_wh_exact = four * mp.catalan
-    z_plastic = mp.findroot(
-        lambda w: w ** 3 - w ** 2 + one, mp.mpc("0.877438833", "0.744861767")
-    )
+    # the root of w^3 - w^2 + 1 with Im > 0, isolated exactly over Q (exact_algebraic, sdx8)
+    z_plastic = upper_half_root([1, -1, 0, 1]).approx()
     vol_52_exact = three * _bloch_wigner(z_plastic)
 
     vol_wh_41, res_wh_41 = _solve_whitehead_dehn_filling(None, (1, 1), steps_homotopy=45)
@@ -571,7 +652,7 @@ def main() -> int:
         (
             "kashaev_omega1_omega2_and_211ppb_residual_quantified",
             omega_formula_res < tol_exact
-            and abs(r_mu_excess_ppb - mp.mpf("211.205864458677")) < mp.mpf("1e-9"),
+            and abs(r_mu_excess_ppb - _sibling_cal2_excess_ppb()) < mp.mpf("1e-9"),
             f"Exact omega_1 = 11*sqrt(3)*pi/108, omega_2 = 2*pi^2/27 verified (< 1e-75); bare saddle/QED terms >> 211.206 ppb while unadopted -(alpha/pi)*hbar_q^4 = -223.867 ppb.",
         ),
     ]

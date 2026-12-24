@@ -12,7 +12,7 @@
   ],
   "label": "rem:surreal-rate-calculus-interpretation",
   "kind": "remark",
-  "title": "Interpretation: the squeeze mechanism behind the millennium bounds",
+  "title": "Interpretation: the order separation behind the surreal squeeze",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-surreal-rate-calculus"
   ],

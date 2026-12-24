@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 # An invertible Gram matrix makes a bilinear form nondegenerate on the span
 
 For a bilinear form `B` and a finite family `v : ι → V`, if the Gram matrix
-`(B (v i) (v j))` has nonzero determinant then
+`(B (v i) (v j))` has determinant that is not a zero divisor then
 
   `span k (range v) ⊓ (span k (range v))ᗮ = ⊥`.
 
@@ -19,8 +19,8 @@ Gram matrix of an arbitrary spanning family to triviality of the radical.
 
 This is the last link of the chain that closes `specht_form_nondegenerate`:
 
-* `MathlibExt.RankMinor` turns linear independence into a nonzero minor;
-* `MathlibExt.CauchyBinet` turns a nonzero minor into `det (M Mᵀ) ≠ 0` over any
+* `RankMinor` turns linear independence into a nonzero minor;
+* `CauchyBinet` turns a nonzero minor into `det (M Mᵀ) ≠ 0` over any
   characteristic-zero field;
 * this file turns `det Gram ≠ 0` into `W ⊓ Wᗮ = ⊥`.
 
@@ -37,11 +37,11 @@ symmetric form the distinction is invisible, but the theorem does not assume
 symmetry and this is the side that works without it.
 -/
 
-namespace QOU.MathlibExt.GramNondegenerate
+namespace GramNondegenerate
 
 open Matrix
 
-variable {k V ι : Type*} [Field k] [AddCommGroup V] [Module k V]
+variable {k V ι : Type*} [CommRing k] [AddCommGroup V] [Module k V]
 
 /-- The **Gram matrix** of a family of vectors under a bilinear form:
 `gramMatrix B v i j = B (v i) (v j)`. -/
@@ -54,10 +54,10 @@ def gramMatrix (B : V →ₗ[k] V →ₗ[k] k) (v : ι → V) : Matrix ι ι k :
 /-- **The radical is trivial when the Gram matrix is invertible.**
 
 `x` in both the span and its orthogonal complement is a combination `∑ cᵢ vᵢ`
-whose coefficient vector is killed by the Gram matrix; a nonzero determinant
-makes `mulVec` injective, so `c = 0` and `x = 0`. -/
+whose coefficient vector is killed by the Gram matrix; `adj(G) G = det G`
+is not a zero divisor, so `c = 0` and `x = 0`. -/
 theorem span_inf_orthogonalBilin_eq_bot [Fintype ι] [DecidableEq ι]
-    (B : V →ₗ[k] V →ₗ[k] k) (v : ι → V) (hdet : (gramMatrix B v).det ≠ 0) :
+    (B : V →ₗ[k] V →ₗ[k] k) (v : ι → V) (hdet : (gramMatrix B v).det ∈ nonZeroDivisors k) :
     Submodule.span k (Set.range v) ⊓
         (Submodule.span k (Set.range v)).orthogonalBilin B = ⊥ := by
   refine le_antisymm (fun x hx => ?_) bot_le
@@ -69,11 +69,12 @@ theorem span_inf_orthogonalBilin_eq_bot [Fintype ι] [DecidableEq ι]
     have hj : B (v j) x = 0 := hxperp (v j) (Submodule.subset_span ⟨j, rfl⟩)
     rw [← hc, map_sum] at hj
     simpa [Matrix.mulVec, dotProduct, mul_comm] using hj
-  -- a nonzero determinant makes `mulVec` injective, so `c = 0`
-  have hunit : IsUnit (gramMatrix B v) :=
-    (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hdet)
-  have hc0 : c = 0 :=
-    Matrix.mulVec_injective_iff_isUnit.mpr hunit (by rw [hzero, Matrix.mulVec_zero])
+  -- `adj(G) · G = det G`, so the determinant kills `c`, and `c = 0`
+  have hc0 : c = 0 := by
+    funext j
+    refine (mul_left_mem_nonZeroDivisors_eq_zero_iff hdet).mp ?_
+    have h := congrArg (fun w => (gramMatrix B v).adjugate.mulVec w j) hzero
+    simpa [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec] using h
   rw [Submodule.mem_bot, ← hc, hc0]
   simp
 
@@ -82,7 +83,7 @@ shape a caller has when `W` is *defined* as `Submodule.span k (Set.range v)`. -/
 theorem inf_orthogonalBilin_eq_bot [Fintype ι] [DecidableEq ι]
     (B : V →ₗ[k] V →ₗ[k] k) (v : ι → V) (W : Submodule k V)
     (hW : Submodule.span k (Set.range v) = W)
-    (hdet : (gramMatrix B v).det ≠ 0) :
+    (hdet : (gramMatrix B v).det ∈ nonZeroDivisors k) :
     W ⊓ W.orthogonalBilin B = ⊥ := by
   rw [← hW]
   exact span_inf_orthogonalBilin_eq_bot B v hdet
@@ -98,14 +99,13 @@ This is the step that lets the Specht completeness count avoid
 `[IsAlgClosed k]`: `FDRep.char_orthonormal` pins the diagonal to `1` and needs
 algebraic closure to do it, but a *bound* only needs the diagonal nonzero. -/
 
-/-- **A family with a diagonal, nonvanishing Gram matrix is linearly
-independent.** No symmetry, no nondegeneracy of `B` elsewhere. -/
+/-- **A family with a diagonal Gram matrix whose diagonal entries are not zero divisors is
+linearly independent.** No symmetry, no nondegeneracy of `B` elsewhere. -/
 theorem linearIndependent_of_gram_diagonal {ι : Type*} [Fintype ι]
     (B : V →ₗ[k] V →ₗ[k] k) (v : ι → V)
     (hoff : ∀ i j, i ≠ j → B (v i) (v j) = 0)
-    (hdiag : ∀ i, B (v i) (v i) ≠ 0) :
+    (hdiag : ∀ i, B (v i) (v i) ∈ nonZeroDivisors k) :
     LinearIndependent k v := by
-  classical
   refine Fintype.linearIndependent_iff.mpr (fun c hc j => ?_)
   -- pair the relation with `v j`: every cross term dies
   have h0 : B (∑ i, c i • v i) (v j) = 0 := by rw [hc]; simp
@@ -113,6 +113,6 @@ theorem linearIndependent_of_gram_diagonal {ι : Type*} [Fintype ι]
   simp only [map_smul, LinearMap.smul_apply, smul_eq_mul] at h0
   rw [Finset.sum_eq_single j (fun i _ hij => by rw [hoff i j hij, mul_zero])
     (fun hj => absurd (Finset.mem_univ j) hj)] at h0
-  exact (mul_eq_zero.mp h0).resolve_right (hdiag j)
+  exact (mul_right_mem_nonZeroDivisors_eq_zero_iff (hdiag j)).mp h0
 
-end QOU.MathlibExt.GramNondegenerate
+end GramNondegenerate

@@ -1,0 +1,8 @@
+validation at real q0: max |U_engine - U_racah| = 1.1479e-40
+unitary point q = exp(i theta), theta = log q0 = 0.10434072032
+k=1: braid rel 5.85e-41  Bor-Com 5.81e-41  unitarity 2.98e-40  <beta> = (0.99859313 + 2.7199983e-43j)
+k=2: braid rel 8.63e-41  Bor-Com 1.02e-40  unitarity 3.67e-40  <beta> = (0.97480409 + 2.5674492e-41j)
+k=3: braid rel 8.61e-41  Bor-Com 1.18e-40  unitarity 3.1e-40  <beta> = (0.8504964 + 3.4619667e-41j)
+k=4: braid rel 1.57e-40  Bor-Com 1.54e-40  unitarity 5.97e-40  <beta> = (0.50899166 + 8.9720389e-42j)
+k=5: braid rel 1.45e-40  Bor-Com 9.83e-41  unitarity 5.51e-40  <beta> = (0.043286503 + 1.0767523e-41j)
+k=6: braid rel 1.57e-40  Bor-Com 1.21e-40  unitarity 5.51e-40  <beta> = (-0.047928952 + 5.0810047e-42j)

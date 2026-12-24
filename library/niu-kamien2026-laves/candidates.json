@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "niu-kamien2026-laves",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2604.12971v1.pdf",
+  "sha256": "527e30a61b3f6c244c0c59e0638eb14b33a912a91053fa2a897c40c6bfcd4320"
+ },
+ "provenance": {
+  "title": "Variations on the three-sphere: Laves' labyrinth lopped",
+  "year": 2026
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

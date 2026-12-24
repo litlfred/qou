@@ -114,9 +114,9 @@ qou-rc7b on the build-closure gap.
 | Module | What it supplies |
 |---|---|
 | `QOU.BraidKnot.SpechtBaseChange` | polytabloid integrality; `ℚ`-relations survive base change |
-| `QOU.MathlibExt.RankMinor` | independent rows ⇒ some maximal minor is nonzero |
-| `QOU.MathlibExt.CauchyBinet` | that minor ⇒ `det (N Nᵀ) ≠ 0` over any `CharZero` field |
-| `QOU.MathlibExt.GramNondegenerate` | invertible Gram ⇒ `W ⊓ Wᗮ = ⊥` |
+| `RankMinor` | independent rows ⇒ some maximal minor is nonzero |
+| `CauchyBinet` | that minor ⇒ `det (N Nᵀ) ≠ 0` over any `CharZero` field |
+| `GramNondegenerate` | invertible Gram ⇒ `W ⊓ Wᗮ = ⊥` |
 
 The last three are Mathlib gaps, stated and proved generically; none mentions
 Specht modules.
@@ -127,6 +127,14 @@ Specht modules.
 - [sagan2001] Sagan, *The Symmetric Group*, §2.4 — irreducibility of `S^μ` and the
   bilinear form.
 -/
+
+/- Prefer the instances that do not use Zorn's lemma (bean `qou-wb99`): `K` is free and finite
+over itself by `Module.Free.self` / `Module.Finite.self`, and a module over a division ring has
+no zero smul divisors by `GroupWithZero.toNoZeroSMulDivisors`. Otherwise instance search can
+reach these through `Module.Free.of_divisionRing` or `Module.instFiniteDimensionalOfIsReflexive`,
+which choose a basis by Zorn's lemma. -/
+attribute [local instance high] Module.Free.self Module.Finite.self
+  GroupWithZero.toNoZeroSMulDivisors
 
 open QOU.BraidKnot.Specht
 open scoped BigOperators
@@ -397,7 +405,6 @@ theorem kap_of_mem_line_clash (μ : YoungDiagram) (t s : Tableau μ)
     (hcol : colPattern t a = colPattern t b)
     (hrow : rowPattern s a = rowPattern s b) :
     kapL (k := k) μ t (Mtab.of s) ∈ Submodule.span k {polytabloid (k := k) t} := by
-  classical
   set τ : Equiv.Perm (Fin (nOf μ)) := Equiv.swap a b with hτ
   -- `τ` stabilizes the column pattern of `t`.
   have hτcol : τ ∈ colStab t := by
@@ -466,7 +473,6 @@ theorem kap_of_mem_line_match (μ : YoungDiagram) (t s : Tableau μ)
     (π₀ : Equiv.Perm (Fin (nOf μ))) (hπ₀ : π₀ ∈ colStab t)
     (hmk : Tabloid.mk (π₀ • s) = Tabloid.mk t) :
     kapL (k := k) μ t (Mtab.of s) ∈ Submodule.span k {polytabloid (k := k) t} := by
-  classical
   rw [kapL_of]
   have hrel : ∀ ρ : Equiv.Perm (Fin (nOf μ)),
       Mtab.of (k := k) ((ρ * π₀) • s) = Mtab.of (k := k) (ρ • t) := by
@@ -505,7 +511,6 @@ cell-filter on `μ.cells`. -/
 theorem filterCard_reindex {μ : YoungDiagram} (e : Tableau μ) (P : ℕ × ℕ → Prop)
     [DecidablePred P] :
     (Finset.univ.filter (fun l => P ((e l : ℕ × ℕ)))).card = (μ.cells.filter P).card := by
-  classical
   refine Finset.card_bij'
     (fun l _ => ((e l : ℕ × ℕ)))
     (fun c hc => e.symm ⟨c, (Finset.mem_filter.mp hc).1⟩)
@@ -520,7 +525,6 @@ theorem filterCard_reindex {μ : YoungDiagram} (e : Tableau μ) (P : ℕ × ℕ 
 downward-closed initial segments of rows). -/
 theorem colCells_card {μ : YoungDiagram} (r c : ℕ) :
     (μ.cells.filter (fun cell => cell.1 < r ∧ cell.2 = c)).card = min r (μ.colLen c) := by
-  classical
   rw [← Finset.card_range (min r (μ.colLen c))]
   refine Finset.card_bij' (fun cell _ => cell.1) (fun a _ => (a, c)) ?_ ?_ ?_ ?_
   · intro cell hcell; rw [Finset.mem_filter] at hcell
@@ -536,7 +540,6 @@ theorem colCells_card {μ : YoungDiagram} (r c : ℕ) :
 /-- The labels in column `c` of a tableau `t` number `colLen c`. -/
 theorem Col_card {μ : YoungDiagram} (t : Tableau μ) (c : ℕ) :
     (Finset.univ.filter (fun l => colPattern t l = c)).card = μ.colLen c := by
-  classical
   have h := filterCard_reindex t (fun cell => cell.2 = c)
   simp only [colPattern] at *
   rw [h, YoungDiagram.colLen_eq_card]
@@ -554,7 +557,6 @@ private theorem row_lt_colLen {μ : YoungDiagram} (t s : Tableau μ)
       colPattern t a = colPattern t b → rowPattern s a = rowPattern s b → a = b)
     (l₀ : Fin (nOf μ)) :
     rowPattern s l₀ < μ.colLen (colPattern t l₀) := by
-  classical
   have hmapT_univ : ∀ l : Fin (nOf μ), colPattern t l ∈ μ.cells.image Prod.snd := by
     intro l
     exact Finset.mem_image.2 ⟨(t l : ℕ × ℕ), (t l).2, rfl⟩
@@ -643,7 +645,6 @@ theorem noclash_match_exists {μ : YoungDiagram} (t s : Tableau μ)
     (hnoclash : ∀ a b : Fin (nOf μ),
       colPattern t a = colPattern t b → rowPattern s a = rowPattern s b → a = b) :
     ∃ π₀ ∈ colStab t, Tabloid.mk (π₀ • s) = Tabloid.mk t := by
-  classical
   have hmem : ∀ l : Fin (nOf μ), (rowPattern s l, colPattern t l) ∈ μ.cells := by
     intro l
     exact (YoungDiagram.mem_cells _).2
@@ -716,7 +717,6 @@ former opaque `specht_submodule_dichotomy` stub entirely (mirroring how
 combinatorial obligation also carried out). -/
 theorem kap_of_mem_line (μ : YoungDiagram) (t s : Tableau μ) :
     kapL (k := k) μ t (Mtab.of s) ∈ Submodule.span k {polytabloid (k := k) t} := by
-  classical
   by_cases hcl : ∃ a b : Fin (nOf μ), a ≠ b ∧
       colPattern t a = colPattern t b ∧ rowPattern s a = rowPattern s b
   · -- column clash: `κ_t {s} = 0` (sign-reversing involution)
@@ -866,7 +866,7 @@ tabloid basis together with `a * a ≥ 0`.
 /-- **The form is positive definite over an ordered field.**  In the tabloid
 basis `⟨x, x⟩ = Σ_d (x d)^2` is a sum of squares, so it vanishes exactly at
 `x = 0`.  No Specht theory enters — this is a statement about `M^μ`. -/
-theorem bilinM_self_eq_zero_iff {k : Type} [Field k] [LinearOrder k]
+theorem bilinM_self_eq_zero_iff {k : Type} [CommRing k] [LinearOrder k]
     [IsStrictOrderedRing k] (μ : YoungDiagram) (x : Mtab (k := k) μ) :
     bilinM (k := k) μ x x = 0 ↔ x = 0 := by
   constructor
@@ -891,7 +891,7 @@ the intersection is orthogonal to itself, hence zero.
 Note this needs **no** `μ.card ≠ 0` hypothesis and no standard-basis or Gram
 input, so on the fields it covers it is strictly stronger than the `CharZero`
 statement below. -/
-theorem specht_form_nondegenerate_ordered {k : Type} [Field k] [LinearOrder k]
+theorem specht_form_nondegenerate_ordered {k : Type} [CommRing k] [LinearOrder k]
     [IsStrictOrderedRing k] (μ : YoungDiagram) :
     SpechtSubmodule (k := k) μ ⊓ spechtPerp (k := k) μ = ⊥ := by
   rw [eq_bot_iff]
@@ -948,7 +948,6 @@ theorem bilinM_polytabloid_self {k : Type} [CommRing k] (μ : YoungDiagram)
     (t : Tableau μ) :
     bilinM (k := k) μ (polytabloid (k := k) t) (polytabloid (k := k) t)
       = (Fintype.card (colStab t) : k) := by
-  classical
   rw [polytabloid]
   simp_rw [map_sum, LinearMap.sum_apply, bilinM_zsmul_left, bilinM_zsmul_right,
     Mtab.of, bilinM_single_single, mul_one]
@@ -1011,7 +1010,7 @@ applied to the radical `R = S^μ ⊓ (S^μ)ᗮ`.  As the section note above expl
 the surviving branch is vacuous, so this is *not* a route to
 `specht_form_nondegenerate` — it is the honest statement of how much the
 diagonal Gram entry buys on its own. -/
-theorem specht_not_le_perp {k : Type} [Field k] [CharZero k] (μ : YoungDiagram)
+theorem specht_not_le_perp {k : Type} [CommRing k] [CharZero k] (μ : YoungDiagram)
     (t : Tableau μ) :
     ¬ (SpechtSubmodule (k := k) μ ≤ spechtPerp (k := k) μ) := by
   intro hle
@@ -1126,7 +1125,6 @@ theorem specht_form_nondegenerate {k : Type} [Field k] [CharZero k] (μ : YoungD
   -- The sub-family spans over `k` and not just ℚ because polytabloid
   -- coordinates are integers, so a ℚ-relation among them survives base change
   -- (`SpechtBaseChange.spechtSubmodule_eq_span_of_rat`).
-  classical
   -- 1. thin the polytabloids over ℚ
   obtain ⟨b, -, -, hcover, hind⟩ :=
     exists_linearIndepOn_extension (K := ℚ) (v := polytabloid (k := ℚ) (μ := μ))
@@ -1156,21 +1154,22 @@ theorem specht_form_nondegenerate {k : Type} [Field k] [CharZero k] (μ : YoungD
     refine hind.map' _ (LinearMap.ker_eq_bot.mpr ?_)
     exact (Finsupp.linearEquivFunOnFinite ℚ ℚ (Specht.Tabloid μ)).injective
   -- 3. + 4. the Gram matrix of the family is `N Nᵀ`, and its determinant is nonzero
-  have hgram : QOU.MathlibExt.GramNondegenerate.gramMatrix (bilinM (k := k) μ)
+  have hgram : GramNondegenerate.gramMatrix (bilinM (k := k) μ)
         (fun i : b => polytabloid (k := k) (i : Specht.Tableau μ))
       = (Mz.map (Int.cast : ℤ → k)) * Matrix.transpose (Mz.map (Int.cast : ℤ → k)) := by
     ext i j
-    rw [Matrix.mul_apply, QOU.MathlibExt.GramNondegenerate.gramMatrix_apply, bilinM_apply,
+    rw [Matrix.mul_apply, GramNondegenerate.gramMatrix_apply, bilinM_apply,
       Finsupp.sum_fintype _ _ (by simp)]
     refine Finset.sum_congr rfl (fun d _ => ?_)
     simp only [hMz, Matrix.map_apply, Matrix.transpose_apply, SpechtBaseChange.coordMatrix,
       ← SpechtBaseChange.polytabloid_apply_eq_intCast]
-  have hdet : (QOU.MathlibExt.GramNondegenerate.gramMatrix (bilinM (k := k) μ)
+  have hdet : (GramNondegenerate.gramMatrix (bilinM (k := k) μ)
       (fun i : b => polytabloid (k := k) (i : Specht.Tableau μ))).det ≠ 0 := by
     rw [hgram]
-    exact QOU.MathlibExt.RankMinor.det_gram_map_ne_zero_of_linearIndependent' (k := k) Mz hrows
+    exact RankMinor.det_gram_map_ne_zero_of_linearIndependent' (k := k) Mz hrows
   -- 5. invertible Gram ⇒ the radical is trivial
-  exact QOU.MathlibExt.GramNondegenerate.inf_orthogonalBilin_eq_bot _ _ _ hspan hdet
+  exact GramNondegenerate.inf_orthogonalBilin_eq_bot _ _ _ hspan
+    (mem_nonZeroDivisors_of_ne_zero hdet)
 
 /-! ### 4.4-bis. The orthogonal decomposition `M^μ = S^μ ⊕ (S^μ)ᗮ`
 
@@ -1210,7 +1209,7 @@ theorem isCompl_specht_perp {k : Type} [Field k] [CharZero k] (μ : YoungDiagram
 by `isCompl_specht_perp` is a complement **of representations**, not merely of
 `k`-modules.  This is the half that makes the extension in Sagan §2.4.4 a
 homomorphism of `k[S_n]`-modules. -/
-theorem spechtPerp_stable {k : Type} [Field k] (μ : YoungDiagram)
+theorem spechtPerp_stable {k : Type} [CommRing k] (μ : YoungDiagram)
     (σ : Equiv.Perm (Fin (nOf μ))) {x : Mtab (k := k) μ}
     (hx : x ∈ spechtPerp (k := k) μ) :
     Mtab.rep μ σ x ∈ spechtPerp (k := k) μ := by

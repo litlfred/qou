@@ -46,6 +46,7 @@ PROTON PIN &amp; 80-DPS CERTIFICATES (Ruling A3, 2026-11-28). All active Rust an
         <bpmn:flowNodeRef>StartEvent_CrateChange</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_AuthorCrate</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_SyncCrateTools</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LeanRefCheck</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_NeedsWitnessWrite</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_EvalValues</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_VerifyGates</bpmn:flowNodeRef>
@@ -78,9 +79,20 @@ PROTON PIN &amp; 80-DPS CERTIFICATES (Ruling A3, 2026-11-28). All active Rust an
       <bpmn:outgoing>Flow_3</bpmn:outgoing>
     </bpmn:serviceTask>
 
+    <bpmn:serviceTask id="Task_LeanRefCheck" name="Design API &amp; schema:&#10;reuse first, tie to Lean">
+      <bpmn:documentation>Before adding a JSON Schema or a public API type, find the one existing schema it belongs in and extend it; a new schema needs a recorded reason, and several unrelated schemas are not stitched together (skill `data-modelling` §6a, requirement `req:skill-io-contract#reuse-first`). Then every public API function and JSON Schema field that means a Lean definition names it: `x-leanRef` (+ optional `x-leanRole`) on a schema property, a `lean-ref: pkg:Decl [role]` line on a Rust/Python/TypeScript function (owner, issue #11069, option A). Each public API item also needs a source link, its own or inherited from its module or type (owner, 2026-12-04): bare one-kind-per-line tags `lean-ref:`, `defined-in: &lt;block label&gt;`, `term: &lt;glossary id&gt;`, `cite: &lt;bibtex key&gt;`, `satisfies: req:&lt;id&gt;#&lt;key&gt;`, `data-ref: qou.library.&lt;entry&gt;.&lt;slug&gt;`. Run `python3 scripts/lean-ref-check.py --strict`; an unresolved schema, API or source-link tag fails. Its coverage report (`--coverage`) lists the items with no source link and warns, never blocks. The report feeds the "Source links" chips on the generated API hub (`scripts/build-rust-api-site.py --lean-refs`), so the published page is derived from this step, not written by hand.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="data-modelling" />
+        <bootstrap.processes:skill ref="lean-ref-check" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_LeanRef</bpmn:outgoing>
+    </bpmn:serviceTask>
+
     <bpmn:exclusiveGateway id="Gateway_NeedsWitnessWrite" name="Writes committed&#10;witness JSON?">
       <bpmn:documentation>Read-only library/crate changes proceed straight to gate verification; rewriting a committed `*.witness.json` requires owner approval (`witness-refresh.bpmn`).</bpmn:documentation>
-      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:incoming>Flow_LeanRef</bpmn:incoming>
       <bpmn:outgoing>Flow_NoWrite</bpmn:outgoing>
       <bpmn:outgoing>Flow_NeedsApproval</bpmn:outgoing>
     </bpmn:exclusiveGateway>
@@ -122,7 +134,8 @@ PROTON PIN &amp; 80-DPS CERTIFICATES (Ruling A3, 2026-11-28). All active Rust an
 
     <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_CrateChange" targetRef="Task_AuthorCrate" />
     <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_AuthorCrate" targetRef="Task_SyncCrateTools" />
-    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_SyncCrateTools" targetRef="Gateway_NeedsWitnessWrite" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_SyncCrateTools" targetRef="Task_LeanRefCheck" />
+    <bpmn:sequenceFlow id="Flow_LeanRef" sourceRef="Task_LeanRefCheck" targetRef="Gateway_NeedsWitnessWrite" />
     <bpmn:sequenceFlow id="Flow_NoWrite" name="no" sourceRef="Gateway_NeedsWitnessWrite" targetRef="Task_VerifyGates" />
     <bpmn:sequenceFlow id="Flow_NeedsApproval" name="yes" sourceRef="Gateway_NeedsWitnessWrite" targetRef="Task_ApproveWitnesses" />
     <bpmn:sequenceFlow id="Flow_Approved" sourceRef="Task_ApproveWitnesses" targetRef="Task_EvalValues" />
@@ -133,13 +146,13 @@ PROTON PIN &amp; 80-DPS CERTIFICATES (Ruling A3, 2026-11-28). All active Rust an
   <bpmndi:BPMNDiagram id="BPMNDiagram_RustCratesAndValues">
     <bpmndi:BPMNPlane id="BPMNPlane_RustCratesAndValues" bpmnElement="Collaboration_RustCratesAndValues">
       <bpmndi:BPMNShape id="Participant_RustCratesAndValues_di" bpmnElement="Participant_RustCratesAndValues" isHorizontal="true">
-        <dc:Bounds x="40" y="40" width="1120" height="360" />
+        <dc:Bounds x="40" y="40" width="1300" height="360" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Owner_di" bpmnElement="Lane_Owner" isHorizontal="true">
-        <dc:Bounds x="70" y="40" width="1090" height="150" />
+        <dc:Bounds x="70" y="40" width="1270" height="150" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Agent_di" bpmnElement="Lane_Agent" isHorizontal="true">
-        <dc:Bounds x="70" y="190" width="1090" height="210" />
+        <dc:Bounds x="70" y="190" width="1270" height="210" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="StartEvent_CrateChange_di" bpmnElement="StartEvent_CrateChange">
         <dc:Bounds x="112" y="272" width="36" height="36" />
@@ -150,20 +163,23 @@ PROTON PIN &amp; 80-DPS CERTIFICATES (Ruling A3, 2026-11-28). All active Rust an
       <bpmndi:BPMNShape id="Task_SyncCrateTools_di" bpmnElement="Task_SyncCrateTools">
         <dc:Bounds x="370" y="250" width="140" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_LeanRefCheck_di" bpmnElement="Task_LeanRefCheck">
+        <dc:Bounds x="550" y="250" width="140" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_NeedsWitnessWrite_di" bpmnElement="Gateway_NeedsWitnessWrite" isMarkerVisible="true">
-        <dc:Bounds x="555" y="265" width="50" height="50" />
+        <dc:Bounds x="735" y="265" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_ApproveWitnesses_di" bpmnElement="Task_ApproveWitnesses">
-        <dc:Bounds x="640" y="75" width="140" height="80" />
+        <dc:Bounds x="820" y="75" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_EvalValues_di" bpmnElement="Task_EvalValues">
-        <dc:Bounds x="740" y="250" width="140" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_VerifyGates_di" bpmnElement="Task_VerifyGates">
         <dc:Bounds x="920" y="250" width="140" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_VerifyGates_di" bpmnElement="Task_VerifyGates">
+        <dc:Bounds x="1100" y="250" width="140" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="EndEvent_Ready_di" bpmnElement="EndEvent_Ready">
-        <dc:Bounds x="1092" y="272" width="36" height="36" />
+        <dc:Bounds x="1272" y="272" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
         <di:waypoint x="148" y="290" /><di:waypoint x="190" y="290" />
@@ -172,22 +188,25 @@ PROTON PIN &amp; 80-DPS CERTIFICATES (Ruling A3, 2026-11-28). All active Rust an
         <di:waypoint x="330" y="290" /><di:waypoint x="370" y="290" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
-        <di:waypoint x="510" y="290" /><di:waypoint x="555" y="290" />
+        <di:waypoint x="510" y="290" /><di:waypoint x="550" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_LeanRef_di" bpmnElement="Flow_LeanRef">
+        <di:waypoint x="690" y="290" /><di:waypoint x="735" y="290" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_NoWrite_di" bpmnElement="Flow_NoWrite">
-        <di:waypoint x="580" y="315" /><di:waypoint x="580" y="365" /><di:waypoint x="990" y="365" /><di:waypoint x="990" y="330" />
+        <di:waypoint x="760" y="315" /><di:waypoint x="760" y="365" /><di:waypoint x="1170" y="365" /><di:waypoint x="1170" y="330" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_NeedsApproval_di" bpmnElement="Flow_NeedsApproval">
-        <di:waypoint x="580" y="265" /><di:waypoint x="580" y="115" /><di:waypoint x="640" y="115" />
+        <di:waypoint x="760" y="265" /><di:waypoint x="760" y="115" /><di:waypoint x="820" y="115" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Approved_di" bpmnElement="Flow_Approved">
-        <di:waypoint x="780" y="115" /><di:waypoint x="810" y="115" /><di:waypoint x="810" y="250" />
+        <di:waypoint x="960" y="115" /><di:waypoint x="990" y="115" /><di:waypoint x="990" y="250" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
-        <di:waypoint x="880" y="290" /><di:waypoint x="920" y="290" />
+        <di:waypoint x="1060" y="290" /><di:waypoint x="1100" y="290" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
-        <di:waypoint x="1060" y="290" /><di:waypoint x="1092" y="290" />
+        <di:waypoint x="1240" y="290" /><di:waypoint x="1272" y="290" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

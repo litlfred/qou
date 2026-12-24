@@ -1,0 +1,49 @@
+6 I, 1. Die regulären Körper
+
+den wird) mit einer der äusführlicheren Darstellungen bekannt zu
+machen, welche die Gruppentheorie neuerdings gefunden hat*).
+
+Wir betrachten im Folgenden, von einzelnen Ausnahmen abgesehen,
+nur endliche Gruppen. Eine solche Gruppe ist zunächst charakterisirt
+durch die Anzahl, N, der Operationen, welche sie umfasst, wobei man
+die sogenannte „identische“ Operation immer als eine mitzählt; wir
+bezeichnen diese Zahl als Grad der Gruppe. Des Weiteren werden
+wir die Periodieität der einzelnen Operationen angeben, d. h. die
+Anzahl der Wiederholungen, deren die einzelne Operation bedarf, um
+zur Identität zurückzuführen, hierüber hinaus aber die Gesammtheit
+der Untergruppen unserer Gruppe, d. h. alle solche Zusammenstellungen
+eines Theiles unserer Operationen, welche für sich genommen Gruppen-
+charakter besitzen. Der Grad einer Untergruppe ist immer ein Theiler
+des Grades N der Hauptgruppe. Die einfachsten Untergruppen (und
+überhaupt Gruppen) sind allemal jene, welche aus den Wiederholungen
+einer einzelnen Operation entstehen, deren Grad.also gleich der Periode
+der betreffenden Operation ist; sie mögen cyclische Untergruppen, bez.
+Gruppen, genannt werden.
+
+Aber eine blosse Aufzählung der hiermit geforderten Dinge genügt
+nicht; wir wünschen vielmehr auch über die Stellung der einzelnen
+Operationen, Untergruppen u. s. w. innerhalb der Gesammtgruppe
+orientirt zu werden. In dieser Beziehung beachte man die folgenden
+Definitionen. .
+
+Verabreden wir zunächst, dass wir unter dem Producte zweier
+Operationen $ und 7’.
+
+" ‚ST
+diejenige Operation verstehen wollen, welehe entsteht, wenn wir zuerst
+S$ und dann 7 eintreten lassen. Im Allgemeinen ist keineswegs:
+
+ST=T8, _
+tritt dies im besonderen Falle ein, so nennt man die beiden Operationen
+S$ und T vertauschbar. Man bilde sich nun allgemein:
+
+STS!=T
+(wo $-! diejenige Operation bezeichnet, welche mit S verbunden, die 1,
+d. h. die Identität, erzeugt). Sind $ und 7 nicht vertauschbar, so ist
+
+*) Cf. J. A. Serret, Traits d’algebre superieure (Parir, 4. 6d. 1879), deutsch
+von Wertheim (Leipzig, 2. Aufl., 1878—79); C. Jordan, Traite des substitutions et '
+des 6quations algebriques (Paris 1870); .E. Netto, Substitutionentheorie und ihre An-
+wendung auf die Algebra (Leipzig 1882). Insbesondere sei noch auf die Aufsätze
+verwiesen, welche Hr. Dyck in den Bänden 20 und 22 der Mathematischen Annalen
+(1882, 88) als „Gruppentheoretische Studien“ hat erscheinen lassen.

@@ -2,7 +2,7 @@
 # Definition 4.1.2 (Formal group)
 
 Sibling of content block [`def:formal-group`](formal-group.md).
-The block's `lean.ref` is `qou:QOU.FormalGroups.FormalGroupLaw`; this file carries no declaration of its own,
+The block's `lean.ref` is `qou:FormalGroups.FormalGroupLaw`; this file carries no declaration of its own,
 so it does not shadow that one. See the block's Lean note for how far `FormalGroupLaw`
 matches the thesis statement. The declaration is in `lean/Leitner2005/Thesis/Basic.lean` (or the existing module the ref names).
 

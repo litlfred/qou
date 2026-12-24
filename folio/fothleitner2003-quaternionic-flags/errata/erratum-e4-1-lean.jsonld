@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/rem-erratum-e4-1-lean",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:erratum-e4-1-lean",
+  "kind": "remark",
+  "title": "Erratum E4.1, formalised",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/sp2-commutator-table"
+  ],
+  "interprets": "papers/fothleitner2003-quaternionic-flags/blocks/sp2-commutator-table",
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "tags": [
+    "erratum",
+    "lean"
+  ],
+  "leanRef": "fothleitner2003:FothLeitner2003.Sp2.comm_S_E_unit",
+  "text": "erratum-e4-1-lean.md",
+  "provenance": "authored"
+}

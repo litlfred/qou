@@ -23,7 +23,7 @@
     "uniqueness",
     "resolvent"
   ],
-  "leanRef": "qou:QOU.QResolvent.unique",
+  "leanRef": "qou:QOU.QResolventUnique.q_resolvent_existsUnique",
   "text": "q-resolvent-unique.md",
   "leanSource": "q-resolvent-unique.lean",
   "provenance": "authored"

@@ -126,7 +126,6 @@ SCOPE. Scope-(a). No convention adjudicated — the premise is left open exactly
 proposed (that is `qou-8pl3`'s). Anchor: experimental (proton) pin.
 """
 
-import json
 import math  # float64-ok: only comb/factorial, exact integer arithmetic
 import os
 import subprocess
@@ -146,9 +145,9 @@ import qou_substrate.constants as CONST  # noqa: E402
 from hecke_characters import build_seminormal_matrices_mp, partitions_of  # noqa: E402
 from ocneanu_weights import omega_lambda_via_inversion  # noqa: E402
 
-mp.mp.dps = 30
-Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
-Z_D0 = Q0 ** 3 / (Q0 ** 2 + 1)
+with mp.workdps(max(30, mp.mp.dps)):
+    Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
+    Z_D0 = Q0 ** 3 / (Q0 ** 2 + 1)
 FVZM_DETAIL = (
     'qou-fvzm is COMPLETED and its line 18 CLOSES the paragraph that claim rests on: "my reopened form (\'N>=3 is necessary for the >=3-body term, making the N=3-route load-bearing for binding\') is closed -- the route is UNAVAILABLE, not merely hard", and "THE MISSING ADDITIVE TERM IS NOT A HECKE-TRACE OBJECT AT ALL". Moving to N=3 re-weights channels the mass pipeline already evaluates (y_(2,1)/y_(3) = q[2]_q[N-1]_q/[N+2]_q differs at every q), so it is a regression risk, not an opening.'
 )
@@ -169,6 +168,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" qou-i9gk hole 1: the blind sector is the TL kernel, and Step 27's")
@@ -351,16 +355,20 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out_p = HERE / "qbeta-blind-sector-is-the-tl-kernel.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
-        # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
-        # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
-        json.dump(witness, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
+    # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
+    # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if ok else 1
 

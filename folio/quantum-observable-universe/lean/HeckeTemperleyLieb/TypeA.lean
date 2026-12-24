@@ -1,8 +1,7 @@
-import HeckeTemperleyLieb.Quotient
 import HeckeTemperleyLieb.IwahoriHeckeAlgebra
 import Mathlib.GroupTheory.Coxeter.Matrix
 import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -11,7 +10,7 @@ import Mathlib.Tactic.Ring
 **Sprint 3 of the Iwahori-Hecke Mathlib infrastructure plan**
 (see [`docs/workplans/2026-05-30-iwahori-hecke-mathlib-infra-plan.md`](../../../../../../docs/workplans/2026-05-30-iwahori-hecke-mathlib-infra-plan.md)).
 
-Specialises Sprint 2's [`QOU.IwahoriHecke.Quotient`](Quotient.lean)
+Specialises Sprint 2's `QOU.IwahoriHecke.Quotient` (retired to fsh-guts 2026-12-07)
 construction to the Type-A case: $W = S_n$ (symmetric group),
 generators are the adjacent transpositions $s_i = (i, i+1)$.
 
@@ -79,7 +78,7 @@ def strandMatrix : Fin (n - 1) → Fin (n - 1) → ℕ :=
 **Rebuilt 2026-08-30.**  This read
 
 ```
-noncomputable def IwahoriHeckeOfSn : Type max 0 v :=
+def IwahoriHeckeOfSn : Type max 0 v :=
   Quotient.IwahoriHeckeQuot R q (adjacentTranspositionIndex n)
 ```
 
@@ -91,7 +90,7 @@ which no braid relation held.
 
 Now built on `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra` at the type-A Coxeter matrix, so
 both families hold. -/
-noncomputable def IwahoriHeckeOfSn : Type max 0 v :=
+def IwahoriHeckeOfSn : Type max 0 v :=
   QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q (strandMatrix n)
 
 noncomputable instance : Ring (IwahoriHeckeOfSn R q n) :=
@@ -148,13 +147,15 @@ involution at the canonical-basis level requires Hoefsmit basis
     into `σ² - (q⁻¹ - 1) σ - q⁻¹`, which equals `q⁻¹` times a
     re-scaling of the original quadratic.
 
-    Stated over a `Field R` (so `q⁻¹` exists when `q ≠ 0`); the
+    Stated over a commutative ring with `q` a unit and `q⁻¹` read as
+    `Ring.inverse q` (§7c); over a field this is `q ≠ 0` and `q⁻¹`. The
     framework's substrate `q_0 ≈ 1.11` is in this regime. -/
 theorem bar_image_hecke_quadratic
-    {R : Type v} [Field R] (q : R) (hq : q ≠ 0) (X : R) :
-    (X^2 - (q⁻¹ - 1) * X - q⁻¹) =
-    q⁻¹ * (q * X^2 - (1 - q) * X - 1) := by
-  field_simp
+    {R : Type v} [CommRing R] (q : R) (hq : IsUnit q) (X : R) :
+    (X^2 - (Ring.inverse q - 1) * X - Ring.inverse q) =
+    Ring.inverse q * (q * X^2 - (1 - q) * X - 1) := by
+  have hq' := Ring.mul_inverse_cancel q hq
+  linear_combination (-(X ^ 2 + X)) * hq'
 
 /-- **Discharge of `conj:reverse-limit-q-to-infinity` (algebraic
     fragment).** The bar involution `q ↦ q⁻¹` exchanges the Hecke
@@ -166,10 +167,10 @@ theorem bar_image_hecke_quadratic
     The full categorical bar (acting on the canonical basis) is
     Sprint 5 scope. -/
 theorem reverse_limit_q_to_infinity_structural
-    {R : Type v} [Field R] (q : R) (hq : q ≠ 0) :
+    {R : Type v} [CommRing R] (q : R) (hq : IsUnit q) :
     ∀ X : R,
-      (X^2 - (q⁻¹ - 1) * X - q⁻¹) =
-      q⁻¹ * (q * X^2 - (1 - q) * X - 1) :=
+      (X^2 - (Ring.inverse q - 1) * X - Ring.inverse q) =
+      Ring.inverse q * (q * X^2 - (1 - q) * X - 1) :=
   fun X => bar_image_hecke_quadratic q hq X
 
 /-! ## §3b-cond compatibility shim
@@ -183,22 +184,22 @@ above (not a `True` marker). -/
     (algebraic fragment).** The single field encodes the bar-image
     structural identity itself: under the bar involution `q ↦ q⁻¹` the
     Hecke quadratic at `q⁻¹` equals `q⁻¹` times a re-scaling of the
-    quadratic at `q`, for every `X`. An instance over a nonzero `q : R`
+    quadratic at `q`, for every `X`. An instance over a unit `q` of `R`
     is discharged from `reverse_limit_q_to_infinity_structural`; the
     full categorical bar (canonical-basis level) is Sprint 5 scope. -/
-class ReverseLimitQToInfinity (R : Type v) [Field R] (q : R) where
+class ReverseLimitQToInfinity (R : Type v) [CommRing R] (q : R) where
   /-- The bar-image structural identity holds for all `X`. -/
   bar_image_quadratic_holds :
-    ∀ X : R, (X^2 - (q⁻¹ - 1) * X - q⁻¹) =
-      q⁻¹ * (q * X^2 - (1 - q) * X - 1)
+    ∀ X : R, (X^2 - (Ring.inverse q - 1) * X - Ring.inverse q) =
+      Ring.inverse q * (q * X^2 - (1 - q) * X - 1)
 
-/-- The carrier is inhabited at any nonzero `q` by the proved
+/-- The carrier is inhabited at any unit `q` by the proved
     structural identity — the conjecture's algebraic fragment is
     closed, not assumed. -/
 instance instReverseLimitQToInfinity
-    {R : Type v} [Field R] (q : R) [NeZero q] :
-    ReverseLimitQToInfinity R q where
+    {R : Type v} [CommRing R] (q : Rˣ) :
+    ReverseLimitQToInfinity R (q : R) where
   bar_image_quadratic_holds :=
-    reverse_limit_q_to_infinity_structural q (NeZero.ne q)
+    reverse_limit_q_to_infinity_structural (q : R) q.isUnit
 
 end QOU.IwahoriHecke.TypeA

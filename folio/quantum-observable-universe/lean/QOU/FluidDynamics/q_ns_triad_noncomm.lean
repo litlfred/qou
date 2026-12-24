@@ -79,7 +79,7 @@ variable {K : Type*} [Field K]
 variable {A : Type*} [Ring A] [Algebra K A]
 
 /-- The symmetrised bilinear form `B(f, g) = (φ(fg) + φ(gf)) / 2`. -/
-noncomputable def symForm (φ : A →ₗ[K] K) (f g : A) : K :=
+def symForm (φ : A →ₗ[K] K) (f g : A) : K :=
   (φ (f * g) + φ (g * f)) / 2
 
 theorem symForm_comm (φ : A →ₗ[K] K) (f g : A) : symForm φ f g = symForm φ g f := by
@@ -116,7 +116,7 @@ theorem symForm_skew (X : A →ₗ[K] A)
 
 /-- Modal couplings against the symmetrised form:
     `Dₙₚᵣ = B(eₙ, Xₚ eᵣ) / B(eₙ, eₙ)`. -/
-noncomputable def modalDnc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[K] A)
+def modalDnc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[K] A)
     (n p r : ℕ) : K :=
   symForm φ (e n) (X p (e r)) / φ (e n * e n)
 
@@ -132,7 +132,7 @@ theorem modalDnc_skew (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ
 /-- **The triad system of a divergence-free advection on a noncommutative
     algebra.** The conservation field is proved from the untwisted Leibniz rule;
     no trace property of `φ` is used. -/
-noncomputable def advectionTriadNc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[K] A)
+def advectionTriadNc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[K] A)
     (hleib : ∀ p f g, X p (f * g) = X p f * g + f * X p g)
     (hdiv : ∀ p f, φ (X p f) = 0)
     (hw : ∀ n, φ (e n * e n) ≠ 0)

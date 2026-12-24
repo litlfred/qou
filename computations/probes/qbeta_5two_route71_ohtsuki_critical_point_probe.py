@@ -40,10 +40,17 @@ The 5_2 VOLUME conjecture is Ohtsuki's theorem, not the corpus's, and is not
 formalized here.
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import (fabs, im, mp, mpc, mpf, nstr, pi, polylog, polyroots, re)
+from mpmath import (fabs, im, mp, mpc, mpf, nstr, pi, polylog, re)
 
 # The corpus's own recorded value: qou-mass/_internal/knot_volumes.py,
 # `_SNAPPY_HP_50` -- SnapPy high-precision, 50 dps.  NOT a typed-from-memory
@@ -60,14 +67,37 @@ def vhat(x, y):
             - polylog(2, 1 / y) - polylog(2, 1 / x) - polylog(2, mpf(1)))
 
 
+def _cubic_roots_cardano(coeffs):
+    """Exact Cardano closed-form roots [real, Im>0, Im<0] for monic cubic with 1 real root."""
+    a, b, c, d = coeffs
+    assert a == 1
+    with mp.workdps(mp.dps + 20):
+        b_ = mpf(b)
+        p = mpf(c) - b_ * b_ / 3
+        q = 2 * b_ ** 3 / 27 - b_ * mpf(c) / 3 + mpf(d)
+        disc0 = (q / 2) ** 2 + (p / 3) ** 3
+        s = mp.sqrt(disc0)
+        t1, t2 = -q / 2 + s, -q / 2 - s
+        u = -mp.cbrt(-t1) if t1 < 0 else mp.cbrt(t1)
+        v = -mp.cbrt(-t2) if t2 < 0 else mp.cbrt(t2)
+        r0 = u + v - b_ / 3
+        re_c = -(u + v) / 2 - b_ / 3
+        im_c = mp.sqrt(3) * fabs(u - v) / 2
+    return [mpf(r0), mpc(re_c, im_c), mpc(re_c, -im_c)]
+
+
 def main() -> int:
-    mp.dps = 80
+    with mp.workdps(max(80, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     tol = mpf(10) ** -60
     gates = []
     vol = mpf(VOL_5_2_SNAPPY_50)
 
-    oh = polyroots(OHTSUKI_CUBIC, maxsteps=2000, extraprec=9000)
-    co = polyroots(CORPUS_CUBIC, maxsteps=2000, extraprec=9000)
+    oh = _cubic_roots_cardano(OHTSUKI_CUBIC)
+    co = _cubic_roots_cardano(CORPUS_CUBIC)
 
     # ---- G1: the critical system eliminates to x^3 = (1-x)^2 ---------------
     resid = []
@@ -186,7 +216,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:72]}")
     print(f"\nwitness -> {dest}")

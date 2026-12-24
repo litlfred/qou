@@ -16,7 +16,8 @@ derived only if a natural observable of `4₁ = (σ₁σ₂⁻¹)²` had vanishi
 photon-projector insertion class, `e_i = (q − σ_i)/[2]_q`, in the 3-dimensional
 representation used by the corpus's muon probes, with SU(2) Markov weights.
 
-Everything here is a statement over a generic field `K`. No measured quantity
+Everything here is a statement over a generic commutative ring `K` with `q` and the
+relevant denominators units (`Ring.inverse`). No measured quantity
 enters any statement.
 
 ## What is proved (sorry-free)
@@ -49,107 +50,153 @@ namespace QOU.BraidsAndKnots.MuPProjectorInsertionWOrder
 
 open Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 /-- `σ₁` in the 3-dimensional representation (eigenvalues `q`, `q`, `−q⁻¹`). -/
-def A1 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q, 0, 0; 0, 0, 1; 0, 1, q - q⁻¹]
+noncomputable def A1 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q, 0, 0; 0, 0, 1; 0, 1, q - inv q]
 
 /-- `σ₂` in the 3-dimensional representation. -/
-def A2 (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, 0; 1, q - q⁻¹, 0; 0, 0, q]
+noncomputable def A2 (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, 0; 1, q - inv q, 0; 0, 0, q]
 
 /-- `σ₂⁻¹`. -/
-def A2inv (q : K) : Matrix (Fin 3) (Fin 3) K := !![q⁻¹ - q, 1, 0; 1, 0, 0; 0, 0, q⁻¹]
+noncomputable def A2inv (q : K) : Matrix (Fin 3) (Fin 3) K :=
+  !![inv q - q, 1, 0; 1, 0, 0; 0, 0, inv q]
 
-theorem A2_mul_A2inv (q : K) (hq : q ≠ 0) : A2 q * A2inv q = 1 := by
+/-- Unit facts used by every identity below: `q·q⁻¹ = 1` and `(q²+1)·(q²+1)⁻¹ = 1`. -/
+private theorem unit_fact {x : K} (hx : IsUnit x) : x * inv x = 1 := Ring.mul_inverse_cancel x hx
+
+/-- `[2]_q = q + q⁻¹ = (q² + 1)·q⁻¹` is a unit when `q` and `q² + 1` are. -/
+theorem isUnit_s {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) : IsUnit (q + inv q) := by
+  have e := unit_fact hq
+  have : q + inv q = (q ^ 2 + 1) * inv q := by linear_combination (-q) * e
+  rw [this]; exact h2.mul (Ring.inverse_unit hq.unit ▸ (hq.unit⁻¹).isUnit)
+
+theorem A2_mul_A2inv (q : K) (hq : IsUnit q) : A2 q * A2inv q = 1 := by
+  have e := unit_fact hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [A2, A2inv, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp
+    simp [A2, A2inv, Matrix.mul_apply, Fin.sum_univ_three]
+  all_goals first | ring1 | grind
 
 /-- The photon projector `e₁ = (q − σ₁)/[2]_q`. -/
-def E1 (q : K) : Matrix (Fin 3) (Fin 3) K := (q + q⁻¹)⁻¹ • (q • (1 : Matrix (Fin 3) (Fin 3) K) - A1 q)
+noncomputable def E1 (q : K) : Matrix (Fin 3) (Fin 3) K :=
+  inv (q + inv q) • (q • (1 : Matrix (Fin 3) (Fin 3) K) - A1 q)
 
 /-- The photon projector `e₂ = (q − σ₂)/[2]_q`. -/
-def E2 (q : K) : Matrix (Fin 3) (Fin 3) K := (q + q⁻¹)⁻¹ • (q • (1 : Matrix (Fin 3) (Fin 3) K) - A2 q)
+noncomputable def E2 (q : K) : Matrix (Fin 3) (Fin 3) K :=
+  inv (q + inv q) • (q • (1 : Matrix (Fin 3) (Fin 3) K) - A2 q)
 
 /-- The muon carrier word `4₁ = (σ₁σ₂⁻¹)²`. -/
-def word41 (q : K) : Matrix (Fin 3) (Fin 3) K := A1 q * A2inv q * A1 q * A2inv q
+noncomputable def word41 (q : K) : Matrix (Fin 3) (Fin 3) K := A1 q * A2inv q * A1 q * A2inv q
 
-theorem trace_E1_word41 (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    trace (E1 q * word41 q) = -(q ^ 6 + q ^ 2 - 1) / (q ^ 4 * (q ^ 2 + 1)) := by
-  have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply h2; field_simp at h; linear_combination h
+theorem trace_E1_word41 (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    trace (E1 q * word41 q) = -(q ^ 6 + q ^ 2 - 1) * inv (q ^ 4 * (q ^ 2 + 1)) := by
+  have e := unit_fact hq
+  have eI := unit_fact h2
+  have es := unit_fact (isUnit_s hq h2)
+  have eD := unit_fact ((hq.pow 4).mul h2)
   simp [trace, E1, A1, A2inv, word41, Matrix.mul_apply, Fin.sum_univ_three,
     Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply]
-  field_simp
-  ring
+  grind
 
-theorem trace_E2_word41 (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    trace (E2 q * word41 q) = (q ^ 6 - q ^ 4 - 1) / (q ^ 2 + 1) := by
-  have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply h2; field_simp at h; linear_combination h
+theorem trace_E2_word41 (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    trace (E2 q * word41 q) = (q ^ 6 - q ^ 4 - 1) * inv (q ^ 2 + 1) := by
+  have e := unit_fact hq
+  have eI := unit_fact h2
+  have es := unit_fact (isUnit_s hq h2)
   simp [trace, E2, A1, A2, A2inv, word41, Matrix.mul_apply, Fin.sum_univ_three,
     Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply]
-  field_simp
-  ring
+  grind
 
-theorem trace_word41 (q : K) (hq : q ≠ 0) :
-    trace (word41 q) = (q ^ 2 - 1) ^ 2 * (q ^ 4 + 1) / q ^ 4 := by
+theorem trace_word41 (q : K) (hq : IsUnit q) :
+    trace (word41 q) = (q ^ 2 - 1) ^ 2 * (q ^ 4 + 1) * inv (q ^ 4) := by
+  have e := unit_fact hq
+  have e4 := unit_fact (hq.pow 4)
   simp [trace, A1, A2inv, word41, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp
-  ring
+  grind
 
 /-- SU(2) Markov weights (the `(1,1,1)` weight is zero). -/
-def y3 (q : K) : K := (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
-def y21 (q : K) : K := q ^ 2 / (q ^ 2 + 1) ^ 2
+noncomputable def y3 (q : K) : K := (q ^ 4 + 1) * inv ((q ^ 2 + 1) ^ 2)
+noncomputable def y21 (q : K) : K := q ^ 2 * inv ((q ^ 2 + 1) ^ 2)
 
 /-- `tr_M(4₁) = y₃·χ_(3) + y₂₁·χ_(21)`; `4₁` has exponent sum 0, so `χ_(3) = 1`
 and `χ_(21) = tr − 1` in the 3-dimensional representation. -/
-def trM41 (q : K) : K := y3 q + y21 q * (trace (word41 q) - 1)
+noncomputable def trM41 (q : K) : K := y3 q + y21 q * (trace (word41 q) - 1)
 
-theorem trM41_eq (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    trM41 q = (q ^ 10 + 1) / (q ^ 2 * (q ^ 2 + 1) ^ 3) := by
-  rw [trM41, trace_word41 q hq, y3, y21]
-  field_simp
-  ring
+theorem trM41_eq (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    trM41 q = (q ^ 10 + 1) * inv (q ^ 2 * (q ^ 2 + 1) ^ 3) := by
+  have e := unit_fact hq
+  have eI := unit_fact h2
+  have e4 := unit_fact (hq.pow 4)
+  have eI2 := unit_fact (h2.pow 2)
+  rw [trM41, trace_word41 q hq, y3, y21,
+    Ring.eq_mul_inverse_iff_mul_eq _ _ _ ((hq.pow 2).mul (h2.pow 3))]
+  simp only [← Ring.inverse_pow]
+  grind
 
 /-- The bar-symmetric single insertion `⟨e₁⟩ + ⟨e₂⟩`, normalised by `tr_M(4₁)`.
 The projectors kill the trivial representation, so only `y₂₁` contributes. -/
-def pairCorr (q : K) : K := y21 q * (trace (E1 q * word41 q) + trace (E2 q * word41 q)) / trM41 q
+noncomputable def pairCorr (q : K) : K :=
+  y21 q * (trace (E1 q * word41 q) + trace (E2 q * word41 q)) * inv (trM41 q)
 
 /-- The pair correlator as a rational function of `q`. -/
-theorem pairCorr_eq_q (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h8 : q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1 ≠ 0) :
-    pairCorr q = (q ^ 8 - 2 * q ^ 6 + q ^ 4 - 2 * q ^ 2 + 1) / (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) := by
-  have hq2 : q ^ 2 * (q ^ 2 + 1) ^ 2 ≠ 0 := mul_ne_zero (pow_ne_zero 2 hq) (pow_ne_zero 2 h2)
-  have hZ : trM41 q = (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) / (q ^ 2 * (q ^ 2 + 1) ^ 2) := by
-    rw [trM41_eq q hq h2, div_eq_div_iff (mul_ne_zero (pow_ne_zero 2 hq) (pow_ne_zero 3 h2)) hq2]
-    ring
-  have hZne : trM41 q ≠ 0 := by rw [hZ]; exact div_ne_zero h8 hq2
+theorem pairCorr_eq_q (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h8 : IsUnit (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1)) :
+    pairCorr q = (q ^ 8 - 2 * q ^ 6 + q ^ 4 - 2 * q ^ 2 + 1) *
+      inv (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) := by
+  have e := unit_fact hq
+  have eI := unit_fact h2
+  have e8 := unit_fact h8
+  have hD : IsUnit (q ^ 2 * (q ^ 2 + 1) ^ 2) := (hq.pow 2).mul (h2.pow 2)
+  have hZ : trM41 q = (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) * inv (q ^ 2 * (q ^ 2 + 1) ^ 2) := by
+    rw [trM41_eq q hq h2, Ring.eq_mul_inverse_iff_mul_eq _ _ _ hD,
+      Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow]
+    grind
+  have hZu : IsUnit (trM41 q) := by
+    rw [hZ]; exact h8.mul ((Ring.inverse_unit hD.unit) ▸ (hD.unit⁻¹).isUnit)
+  have eD := unit_fact hD
+  have hinvZ : inv (trM41 q) = q ^ 2 * (q ^ 2 + 1) ^ 2 * inv (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) := by
+    have k := (Ring.inverse_mul_eq_iff_eq_mul (trM41 q) 1
+      (q ^ 2 * (q ^ 2 + 1) ^ 2 * inv (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1)) hZu).mpr (by
+        rw [hZ]; clear hZ hZu; linear_combination
+          (-(q ^ 2 * (q ^ 2 + 1) ^ 2 * inv (q ^ 2 * (q ^ 2 + 1) ^ 2))) * e8 - eD)
+    simpa using k
   unfold pairCorr
-  rw [div_eq_div_iff hZne h8, hZ, trace_E1_word41 q hq h2, trace_E2_word41 q hq h2, y21]
-  field_simp
-  ring
+  rw [hinvZ, trace_E1_word41 q hq h2, trace_E2_word41 q hq h2, y21,
+    Ring.eq_mul_inverse_iff_mul_eq _ _ _ h8]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  clear hinvZ hZ hZu eD hD
+  generalize inv q = r at *
+  generalize inv (q ^ 2 + 1) = I at *
+  generalize inv (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) = M at *
+  grind
 
 /-- The pair correlator in `s = q + q⁻¹ = [2]_q`. -/
-theorem pairCorr_eq (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (hZ : (q + q⁻¹) ^ 4 - 5 * (q + q⁻¹) ^ 2 + 5 ≠ 0) :
-    pairCorr q = ((q + q⁻¹) ^ 4 - 6 * (q + q⁻¹) ^ 2 + 7) /
-      ((q + q⁻¹) ^ 4 - 5 * (q + q⁻¹) ^ 2 + 5) := by
-  have hfac : (q + q⁻¹) ^ 4 - 5 * (q + q⁻¹) ^ 2 + 5 =
-      (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) / q ^ 4 := by
-    field_simp; ring
-  have h8 : q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1 ≠ 0 := by
-    intro h; apply hZ; rw [hfac, h, zero_div]
-  have hnum : (q + q⁻¹) ^ 4 - 6 * (q + q⁻¹) ^ 2 + 7 =
-      (q ^ 8 - 2 * q ^ 6 + q ^ 4 - 2 * q ^ 2 + 1) / q ^ 4 := by
-    field_simp; ring
-  rw [pairCorr_eq_q q hq h2 h8, hfac, hnum, div_div_div_cancel_right₀ (pow_ne_zero 4 hq)]
+theorem pairCorr_eq (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (hZ : IsUnit ((q + inv q) ^ 4 - 5 * (q + inv q) ^ 2 + 5)) :
+    pairCorr q = ((q + inv q) ^ 4 - 6 * (q + inv q) ^ 2 + 7) *
+      inv ((q + inv q) ^ 4 - 5 * (q + inv q) ^ 2 + 5) := by
+  have e := unit_fact hq
+  have e4 := unit_fact (hq.pow 4)
+  have hfac : (q + inv q) ^ 4 - 5 * (q + inv q) ^ 2 + 5 =
+      (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) * inv (q ^ 4) := by grind
+  have h8 : IsUnit (q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) := by
+    have : q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1 =
+        ((q + inv q) ^ 4 - 5 * (q + inv q) ^ 2 + 5) * q ^ 4 := by grind
+    rw [this]; exact hZ.mul (hq.pow 4)
+  have e8 := unit_fact h8
+  have eZ := unit_fact hZ
+  rw [pairCorr_eq_q q hq h2 h8]
+  grind
 
 /-- At `q = 1` the bar-symmetric single insertion is `−1`: the `O(w⁰)` term
 is nonzero. -/
 theorem pairCorr_at_one : pairCorr (1 : ℚ) = -1 := by
-  rw [pairCorr_eq (1 : ℚ) one_ne_zero (by norm_num) (by norm_num)]
-  norm_num
+  rw [pairCorr_eq (1 : ℚ) isUnit_one (isUnit_iff_ne_zero.mpr (by norm_num))
+    (isUnit_iff_ne_zero.mpr (by norm_num [Ring.inverse_one]))]
+  norm_num [Ring.inverse_one]
 
 /-! ## The same correlators in `w = s − 2`, and their Taylor data -/
 

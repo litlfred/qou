@@ -1,0 +1,45 @@
+II, 3. Theorie der Hauptgleichungen. 183
+
+die 60 in Rede stehenden Werthe von A oder u hängen also von
+einer Gleichung 60%" Grades ab, die eine rationale Resolwente unserer
+Hauptgleichung ist und deren Coefficienten dementsprechend rationale
+Functionen der «, ß, y, V sind. Num behaupte ich — und damit
+haben wir den eigentlichen Ansatz zu unseren weiteren Entwicke-
+lungen —, dass unsere Resolventen 60! Grades bei geschickter Einführung
+der k, u nothwendig Ikosaedergleichungen sind, also olme Weiteres folgen-
+dermassen geschrieben werden können:
+
+H°(% P H°
+62) ar 2, ram =Z2,
+wo allein Z,, Z, von den a, ß, y, V abhängen.
+
+Der Beweis bietet sich auf Grund unserer früheren Angaben un-
+mittelbar. Wir haben die Raumcollineationen, welche eine Fläche
+zweiten Grades in sich selbst transformiren, soeben in zwei Arten getheilt,
+je nachdem dieselben das einzelne Erzeugendensystem der Fläche in
+sich verwandeln oder mit dem anderen Erzeugendensysteme vertau-
+schen. Nun geht die Hauptfläche zweiten Grades bei den 120 Raum-
+collineationen, die den Permutationen der y entsprechen, in sich über.
+Wir wollen es hier zunächst dahin gestellt sein lassen, wie sich die
+Erzeugendensysteme der Fläche der Gesammtheit dieser Collineationen
+gegenüber verhalten. Sollten nicht alle Collineationen das einzelne
+Erzeugendensystem in sich transformiren, so muss es jedenfalls die
+Hälfte derselben thun. Diese Hälfte unserer Collineationen muss dabei
+für sich genommen nothwendig eine Gruppe und sogar eine in der
+Gesammtheit ausgezeichnete Gruppe bilden; sie kann also nur aus den
+geraden Collineationen bestehen. Daher haben — und dieses ist ein
+erstes Regultat — jedenfalls die 60 geraden Oollineationen die Eigen-
+schaft, jedes der beiden Erzeugendensysteme der Hauptfläche in sich selbst
+zu verwandeln. Wir erinnern uns jetzt, dass nach der soeben unter
+(37) gegebenen Formel [II, 2, $ 10*)] der Parameter A, wie auch der
+Parameter u, bei jeder derartigen Collineation seinerseits eine lineare
+Transformation erfährt. .Die 60 Werthe A, welche unserer Resolvente
+60m Grades genügen, hängen also unter sich (wie auch die entsprechenden
+Werthe von w) linear mit constanten Coefficienten zusammen, oder auch:
+die Gleichungen für A und w gehen beziehungsweise durch eine Gruppe
+von 60 linearen Substitutionen in sich selbst über. Hieraus aber folgt
+die Richtigkeit unserer Behauptung unmittelbar nach den Entwicke-
+lungen von I, 5, $ 2, sobald wir noch hinzunehmen, dass die Gruppe
+
+*) Mit der römischen Zahl bezeichne ich wieder den Abschnitt, mit der
+folgenden arabischen Zahl das Kapitel.

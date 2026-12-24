@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-five-two-level-seven-log-correction",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:five-two-level-seven-log-correction",
+  "kind": "lemma",
+  "title": "The logarithmic correction at the roots of the level-seven cubic sums to $-\\pi^2$",
+  "tags": [
+    "five-two",
+    "level-seven",
+    "cubic",
+    "logarithm",
+    "principal-branch"
+  ],
+  "leanRef": "qou:QOU.QBeta.FiveTwoDeformedSaddle.corr_sum_eq_neg_pi_sq",
+  "text": "five-two-level-seven-log-correction.md",
+  "provenance": "authored"
+}

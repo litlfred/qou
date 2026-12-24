@@ -26,7 +26,9 @@ cycle.
 **Corollary** (`counterexample_shape`). If a domain-stable orbit never reaches
 a known cycle, then (a) its support is not contained in any fixed window, and
 (b) the classical Syracuse orbit of its value at `q = 1` is not eventually
-periodic, so it is unbounded.
+periodic, and (c) it is unbounded (`unbounded_of_not_eventually_periodic`: a
+bounded integer orbit takes finitely many values, so by pigeonhole it repeats).
+`laurent_bounded_window` bundles the theorem and the corollary.
 
 Axioms: the standard three.
 -/
@@ -180,17 +182,32 @@ theorem reaches_cycle_of_bounded_window (P : ℕ → LaurentPolynomial ℤ)
   · left; exact this
   · right; exact this
 
+/-- **A bounded integer orbit is eventually periodic.** If the iterates `f^[j] x` all lie in
+`[-B, B]`, they take finitely many values, so two of them coincide, `f^[i] x = f^[i + K] x`
+with `K ≥ 1`. Contrapositively, an orbit that never repeats is unbounded. -/
+theorem unbounded_of_not_eventually_periodic (f : ℤ → ℤ) (x : ℤ)
+    (hnp : ∀ N K : ℕ, 1 ≤ K → f^[N + K] x ≠ f^[N] x) :
+    ¬ ∃ B : ℤ, ∀ j : ℕ, |f^[j] x| ≤ B := by
+  rintro ⟨B, hB⟩
+  let v : ℕ → Set.Icc (-B) B := fun j => ⟨f^[j] x, abs_le.mp (hB j)⟩
+  obtain ⟨i, j, hij, hv⟩ := Finite.exists_ne_map_eq_of_infinite v
+  have hval : f^[i] x = f^[j] x := congrArg Subtype.val hv
+  rcases Nat.lt_or_gt_of_ne hij with h | h
+  · exact hnp i (j - i) (by omega) (by rw [show i + (j - i) = j by omega]; exact hval.symm)
+  · exact hnp j (i - j) (by omega) (by rw [show j + (i - j) = i by omega]; exact hval)
+
 /-- **Shape of a counterexample.** A domain-stable orbit that never reaches a
 known cycle has support in no fixed window, and the Syracuse orbit of its value
-at `q = 1` is not eventually periodic. -/
+at `q = 1` is not eventually periodic and is unbounded. -/
 theorem counterexample_shape (P : ℕ → LaurentPolynomial ℤ) (hP : DomainStableOrbit P)
     (hno : ∀ N, ¬ OnKnownCycle (P N)) :
     ¬ BoundedWindow P ∧
-      ∀ N K : ℕ, 1 ≤ K → syracuse^[N + K] (evalOne (P 0)) ≠ syracuse^[N] (evalOne (P 0)) := by
-  refine ⟨fun hB => ?_, fun N K hK hNK => ?_⟩
-  · obtain ⟨N, hN⟩ := reaches_cycle_of_bounded_window P hP hB
-    exact hno N hN
-  · obtain ⟨w, hstep⟩ := hP
+      (∀ N K : ℕ, 1 ≤ K → syracuse^[N + K] (evalOne (P 0)) ≠ syracuse^[N] (evalOne (P 0))) ∧
+      ¬ ∃ B : ℤ, ∀ j : ℕ, |syracuse^[j] (evalOne (P 0))| ≤ B := by
+  have hnp : ∀ N K : ℕ, 1 ≤ K →
+      syracuse^[N + K] (evalOne (P 0)) ≠ syracuse^[N] (evalOne (P 0)) := by
+    intro N K hK hNK
+    obtain ⟨w, hstep⟩ := hP
     have hit : ∀ j, evalOne (P j) = syracuse^[j] (evalOne (P 0)) := by
       intro j
       induction j with
@@ -201,5 +218,22 @@ theorem counterexample_shape (P : ℕ → LaurentPolynomial ℤ) (hP : DomainSta
     have := reaches_cycle_of_classical_periodic evalOne evalOne_T1 P w hstep N K hK
       (by rw [hit (N + K), hit N]; exact hNK)
     exact hno N this
+  refine ⟨fun hB => ?_, hnp, unbounded_of_not_eventually_periodic _ _ hnp⟩
+  obtain ⟨N, hN⟩ := reaches_cycle_of_bounded_window P hP hB
+  exact hno N hN
+
+/-- **`prop:laurent-bounded-window`, both items.**
+1. A domain-stable orbit with support in a fixed window reaches one of the three cycles.
+2. A domain-stable orbit that never reaches one of them has support in no fixed window, and
+   the Syracuse orbit of its value at `q = 1` is neither eventually periodic nor bounded. -/
+theorem laurent_bounded_window :
+    (∀ P : ℕ → LaurentPolynomial ℤ, DomainStableOrbit P → BoundedWindow P →
+      ∃ N, OnKnownCycle (P N)) ∧
+    (∀ P : ℕ → LaurentPolynomial ℤ, DomainStableOrbit P → (∀ N, ¬ OnKnownCycle (P N)) →
+      ¬ BoundedWindow P ∧
+        (∀ N K : ℕ, 1 ≤ K →
+          syracuse^[N + K] (evalOne (P 0)) ≠ syracuse^[N] (evalOne (P 0))) ∧
+        ¬ ∃ B : ℤ, ∀ j : ℕ, |syracuse^[j] (evalOne (P 0))| ≤ B) :=
+  ⟨reaches_cycle_of_bounded_window, counterexample_shape⟩
 
 end QOU.AppendixSurreals.CollatzBoundedWindow

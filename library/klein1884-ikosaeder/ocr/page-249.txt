@@ -1,0 +1,45 @@
+240 II, 5. Die allgemeinen Gleichungen fünften Grades.
+
+fünften Grades verwandeln und dann diese nach der im dritten Kapitel
+des gegenwärtigen Abschnitts dargelegten Methode auflösen.
+
+Die Tschirnhaustransformation, welche bei dem hiermit bezeich-
+neten Verfahren benöthigt wird, haben wir bereits in II, 2, $ 6 ge
+nauer besprochen und dort in der Weise formulirt, dass wir dem
+Punkte x zunächst eine Raumgerade zuordneten, welche zwei rationale,
+zu % covariante Punkte verbindet, um dann von den Schnittpunkten,
+die diese Raumgerade mit der Hauptfläche gemein hat, den einen als
+Punkt y zu wählen. Dabei wurde zur Trennung der beiden Schnitt-
+punkte, allgemein zu reden, eine accessorische Quadratwurzel gebraucht.
+Wollen wir uns kurz fassen, so können wir bei Beschreibung dieser
+Construction den Punkt y auch bei Seite lassen. Es handelt sich für uns
+dann einfach darum, eine der beiden Erzeugenden erster Art der Haupt-
+fläche zu benutzen, welche einer zu x covarianten Raumgeraden be-
+gegnen. Die accessorische Quadratwurzel beruht darauf, dass es neben
+einer ersten Erzeugenden dieser Art, die wir A nennen, immer noch
+eine zweite, mit A gleichberechtigte gibt, die wir einen Augenblick
+mit A’ bezeichnen wollen. Indem wir uns so ausdrücken, erkennen
+wir die Möglichkeit, die Benutzung der accessorischen Irrationalität
+noch etwas hinauszuschieben. Statt gleich die Ikosaedergleichung auf-
+zusuchen, von welcher A abhängt, werden wir vorab das Gleichungs-
+system aufstellen, durch welches die symmetrischen Functionen der
+A, A bestimmt werden, und erst später aus diesem Gleichungssysteme die
+vorbenannte Ikosaedergleichung ableiten. Das aber heisst augenscheinlich
+nichts Anderes, als dass wir auf die Entwickelungen unseres soeben
+abgeschlossenen vierten Kapitels zurückgreifen. In der That: unsere
+A, X sind cogrediente Variabele; das Gleichungssytem, von dem wir
+sprechen, ist also ein Gleichungssystem der A, bei dessen Behandlung
+wir übrigens sofort, wie wir sehen werden, zur homogenen Fassung,
+d. h. zum Formenproblem der A hingeführt werden. Zugleich ist die
+Ikosaedergleichung, von welcher A abhängt, dieselbe, die wir ohnehin
+bei Auflösung des Problems der A benutzen würden. Wir finden also
+eine zweite Lösungsmethode der allgemeinen Gleichung fünften Grades, bei
+der wir die Entwickelungen von II, 4 genau so verwerthen, wie bei der
+ersten Lösungsmethode diejenigen von II, 3.
+
+Uebrigens ist die Formulirung, welche wir gerade für die zweite
+Lösungsmethode aufstellten, noch unnöthig particulär. Indem wir uns
+der Betrachtungen .erinnern, die wir in II, 2, $ 9 gegeben haben,
+erkennen wir, dass wir dem Punkte x statt einer Raumgeraden bei
+Durchführung der zweiten Methode einen allgemeinen linearen Complex
+zuordnen können. Die Erzeugenden A, A’ sind dann diejenigen beiden,

@@ -14,14 +14,15 @@ Canonical Lean for content block
 ## Structure
 
 - **Claim (i), derived sorry-free** (`observation_energy_hbar_diff`,
-  `observation_energy_hbar_diff_pos`): from `ℏ_x = 1 - x⁻¹` and `1 < q`, `0 < δq`,
+  `observation_energy_hbar_diff_pos`): from `ℏ_x = 1 - x⁻¹` and `0 < q`, `0 < δq`,
   `ℏ_{q+δq} - ℏ_q = δq / (q(q+δq)) > 0`.
 - **Claim (ii), derived sorry-free** (`observation_energy_action_deformation`,
   `observation_energy_remainder_quadratic`): `S(q + δq) = S(q) + δq · dS_dq + R₂(δq)`
   and `|R₂(δ)| ≤ L · δ²` from the Hadamard/chord-slope Lipschitz regularity of `S`
   (`S(q + δ) - S(q) = δ · chordSlope(δ)` with `|chordSlope(δ) - dS_dq| ≤ L · |δ|`).
   The real-calculus constructor deriving this chord-slope regularity from `C^{1,1}`
-  differentiability (`HasDerivAt` + Lipschitz derivative) via the mean-value inequality
+  differentiability near `q` (`HasDerivAt` and a Lipschitz derivative on `|x - q| ≤ δq`) via the
+  mean-value inequality
   lives in `QOU.Transcendental.Core.observation_energyReal`.
 - **Claim (iii), derived sorry-free** (`observation_energy_classical_sign`): the quantum
   data (`q`, `δq`, `ℏ`, `S`) leave the sign of `E_classical(q + δq) - E_classical(q)`
@@ -38,8 +39,8 @@ namespace QOU.QuantumObservableUniverse
 class ObservationEnergyContext where
   /-- Substrate parameter `q : ℝ`. -/
   q : ℝ
-  /-- Substrate regime `q > 1`. -/
-  q_gt_one : 1 < q
+  /-- The substrate parameter is positive, `q > 0`. -/
+  q_pos : 0 < q
   /-- Substrate perturbation `δq`. -/
   δq : ℝ
   /-- The perturbation is positive. -/
@@ -74,7 +75,7 @@ class ObservationEnergyContext where
 theorem observation_energy_hbar_diff [ctx : ObservationEnergyContext] :
     ctx.hbar (ctx.q + ctx.δq) - ctx.hbar ctx.q =
       ctx.δq / (ctx.q * (ctx.q + ctx.δq)) := by
-  have hq : (0 : ℝ) < ctx.q := lt_trans one_pos ctx.q_gt_one
+  have hq : (0 : ℝ) < ctx.q := ctx.q_pos
   have hqδ : (0 : ℝ) < ctx.q + ctx.δq := by linarith [ctx.δq_pos]
   rw [ctx.hbar_eq, ctx.hbar_eq]
   field_simp
@@ -83,7 +84,7 @@ theorem observation_energy_hbar_diff [ctx : ObservationEnergyContext] :
 /-- **Claim (i), positivity — derived sorry-free.** -/
 theorem observation_energy_hbar_diff_pos [ctx : ObservationEnergyContext] :
     0 < ctx.δq / (ctx.q * (ctx.q + ctx.δq)) := by
-  have hq : (0 : ℝ) < ctx.q := lt_trans one_pos ctx.q_gt_one
+  have hq : (0 : ℝ) < ctx.q := ctx.q_pos
   have hqδ : (0 : ℝ) < ctx.q + ctx.δq := by linarith [ctx.δq_pos]
   exact div_pos ctx.δq_pos (mul_pos hq hqδ)
 

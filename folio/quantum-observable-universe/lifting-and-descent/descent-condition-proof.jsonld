@@ -15,7 +15,9 @@
   "title": "Proof of Descent condition --- twisted $2$-cocycle",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-descent-condition",
-    "papers/quantum-observable-universe/blocks/lem-descent-cocycle-deviation"
+    "papers/quantum-observable-universe/blocks/rem-descent-cocycle-deviation-computation",
+    "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
+    "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting"
   ],
   "text": "descent-condition-proof.md",
   "provenance": "authored"

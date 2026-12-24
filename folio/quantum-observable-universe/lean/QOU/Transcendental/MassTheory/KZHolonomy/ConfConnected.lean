@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm
+import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm.IsTransportCompPerm
 import Mathlib.Analysis.NormedSpace.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
@@ -13,7 +14,7 @@ contains `0` and `1`, so `z` and `w` are joined inside `Conf_n(ℂ)`.
 
 set_option autoImplicit false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Set
 
@@ -66,4 +67,4 @@ theorem isPathConnected_confSet (n : ℕ) : IsPathConnected (confSet n) := by
 instance (n : ℕ) : PathConnectedSpace (confSet n) :=
   isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_confSet n)
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

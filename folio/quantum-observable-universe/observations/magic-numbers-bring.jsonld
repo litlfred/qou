@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/conj-homological-shell-condensation"
   ],
   "cites": [
-    "references/klein1888",
+    "references/klein1884ikosaeder",
+    "references/riera-rodriguez-1992",
     "references/kassel1995",
     "references/geckpfeiffer2000"
   ],

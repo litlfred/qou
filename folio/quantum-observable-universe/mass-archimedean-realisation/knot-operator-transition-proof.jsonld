@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-knot-operator-transition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:knot-operator-transition",
+  "kind": "proof",
+  "title": "Proof of the dominant normal-form terms and knot types of the nucleon-addition operators",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-operator-transition",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/markov1936",
+    "references/birman1974"
+  ],
+  "text": "knot-operator-transition-proof.md",
+  "provenance": "authored"
+}

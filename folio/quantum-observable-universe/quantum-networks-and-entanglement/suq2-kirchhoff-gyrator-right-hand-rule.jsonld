@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/thm-su2-emergence",
     "papers/quantum-observable-universe/blocks/prop-spin-labels",
+    "papers/quantum-observable-universe/blocks/prop-rank-two-fibre-jimbo-braiding",
     "papers/quantum-observable-universe/blocks/def-electrical-network",
     "papers/quantum-observable-universe/blocks/prop-kron-groebner-elimination"
   ],
@@ -24,7 +25,6 @@
     "papers/quantum-observable-universe/blocks/prf-suq2-kirchhoff-gyrator-right-hand-rule"
   ],
   "cites": [
-    "references/kassel1995",
     "references/weyl1923",
     "references/temperley-lieb1971",
     "references/maxwell1873treatise2"
@@ -39,7 +39,7 @@
     "right-hand-rule",
     "temperley-lieb"
   ],
-  "leanRef": "qou:QOU.Core.Suq2NetworkElectrodynamics.suq2_network_electrodynamics_package",
+  "leanRef": "qou:QOU.Core.Suq2NetworkElectrodynamics.suq2_network_electrodynamics_full",
   "text": "suq2-kirchhoff-gyrator-right-hand-rule.md",
   "provenance": "authored"
 }

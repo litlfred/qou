@@ -1,0 +1,8 @@
+factor C: 4*x**3 - 3*x**2 + 3*x - 1 | irreducible over Q: True
+[3]_q 3.0437062 rel to needed dimW 3.349: -0.09116 fail
+[3]_{q^2} 3.1767351 rel to needed dimW 3.349: -0.051438 fail
+3q^{1/2} 3.1606656 rel to needed dimW 3.349: -0.056236 fail
+3q^{2/3} 3.2161107 rel to needed dimW 3.349: -0.03968 fail
+3q^{1/3} 3.1061764 rel to needed dimW 3.349: -0.072506 fail
+3q 3.3299357 rel to needed dimW 3.349: -0.0056925 fail
+q^-1 vs needed 0.8957: 0.90091828 0.0058259

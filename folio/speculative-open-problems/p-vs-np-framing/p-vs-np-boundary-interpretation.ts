@@ -8,7 +8,7 @@ export default remark({
     "conj:p-vs-np-boundary",
     "tbl:p-vs-np-boundary-table1-data",
     "tbl:p-vs-np-boundary-table2-data",
-    "quantum-observable-universe:prop:p-bandwidth-bound",
+    "quantum-observable-universe:conj:p-bandwidth-bound",
   ],
   tags: ["P-vs-NP", "interpretation", "computational-horizon"],
 });

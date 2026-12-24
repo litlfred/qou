@@ -40,7 +40,7 @@ holonomy* / discrete curvature of a square loop.
 ordered product, independent of any archimedean structure.
 -/
 
-namespace QOU.MathlibExt.YekutieliIntegration
+namespace YekutieliIntegration
 
 variable {G : Type*}
 
@@ -310,4 +310,4 @@ theorem fourPhiHolonomy_inv [Group G] (Φ₁ Φ₂ Φ₃ Φ₄ : G) :
   simp only [List.prod_cons, List.prod_nil, mul_one]
   group
 
-end QOU.MathlibExt.YekutieliIntegration
+end YekutieliIntegration

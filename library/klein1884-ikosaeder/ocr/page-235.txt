@@ -1,0 +1,53 @@
+226 I, 4. Das Problem der A.
+
+bis auf einen Zahlenfactor übereinstimmt, sondern geradezu mit D
+identisch ist. — Was die anderen symmetrischen Functionen der ö
+angeht, so ist jedenfalls:
+
+Z=0, 2-0,
+
+denn es gibt keine invarianten Formen vom dritten oder neunten
+Grade. Wir schliessen ferner aus dem Verhalten der ö gegen die
+Fundamentalpunkte:
+
+Ze —=IhB, 2 =1B?+mAC,
+
+unter k, I, m geeignete Zahlenfactoren verstanden. Indem wir letztere
+bestimmen, haben wir endlich:
+
+(29) ®-+10B-°+590B’— A0O)$— D=0,
+
+in Uebereinstimmung mit Brioschi*), in Uebereinstimmung ferner mit
+der besonderen Formel, die wir in I, 4, $ 11 unter der Voraussetzung
+A = 0 abgeleitet haben. Die Diseriminante von (29) ist natürlich ein
+volles Quadrat. Es hat keine Schwierigkeit, das Product Il — ö,)
+
+ver
+als ganze Function der A, B, C zu berechnen. Für A= 0 wird
+dasselbe, nach I, 4, $ 14, in — 25 Y5 - 0? übergehen.
+
+Gleichung (29) muss um so interessanter erscheinen, als sie, im
+Sinne unserer früheren Terminologie, die allgemeine Diagonalgleichung
+fünften Grades repräsentirt. Sollen wir es geometrisch ausdrücken, so
+können wir sagen, dass die Formeln (23) für ö,, indem sie die Rela-
+tionen Z2ö=0, Zö°—=0 identisch befriedigen, eine eindeutige Ab-
+bildung der Diagonalfläche auf die Ebene der A vermitteln. Diese Ab-
+bildung ist ein specieller Fall jener wohlbekannten, die von COlebsch
+und Cremona für die allgemeinen Flächen dritter Ordnung gegeben
+wurde**), und die dann Clebsch genau in der hier vorliegenden Form
+bei der Diagonalfläche studirt hat***)., Denn den ebenen Schnitten
+der Diagonalfläche entsprechen vermöge (23) allgemein solche Curven
+dritter Ordnung, die sich in den sechs Fundamentalpunkten der Ebene,
+welche jetzt die Fundamentalpunkte der Abbildung werden, durchkreuzen.
+
+*) Bei Brioschi finden sich ursprünglich etwas andere Zahlencoefficienten,
+dieselben sind später von Hrn. Joubert (Sur Vequation du sixieme degre, Comptes
+rendus t. 64 (1867, 1)) rectifieirt worden, siehe insbesondere p. 1237—1240
+daselbst.
+
+**) Man vergl. Salmon-Fiiedler’s analytische Geometrie des Raumes (3. Auflage
+1879, 80).-
+
+®##) Nämlich in der bereits soeben genannten Abhandlung: Ueber die Anwen-
+dung der quadratischen Substitution auf die Gleichungen 5. Grades etc. im vierten
+Bande der Math. Annalen (1871).

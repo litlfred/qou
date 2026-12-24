@@ -84,6 +84,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 from mpmath import mp  # noqa: E402
 
@@ -92,7 +93,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps()
 if mp.dps < 70:
-    mp.dps = 70
+    set_compute_dps(70)
 
 import hecke_core_legacy as H  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
@@ -133,7 +134,7 @@ def mu_mp(partition) -> "mp.mpf":
 
 
 KEXACT = 4          # cheapest level that carries the whole phenomenon
-ATOMS = [(1, 1, "2H"), (2, 2, "4He")]
+ATOMS = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "4He")]
 
 
 def final_traces(entry, ordering):
@@ -164,7 +165,7 @@ def ground_ordering(Z: int, N: int) -> list[str]:
 def main() -> int:
     print(__doc__.split("\n\n")[0])
     print()
-    print(f"  mp.dps = {mp.dps}  (COMPUTE_DPS = {COMPUTE_DPS})")
+    print(f"  dps    = {mp.dps}  (COMPUTE_DPS = {COMPUTE_DPS})")
     print(f"  q0     = {mp.nstr(Q, 20)}   (proton pin, qou_substrate.constants.q_at)")
     print(f"  s_*    = {mp.nstr(S_STAR, 20)}")
     print(f"  z_D    = {mp.nstr(Z_D, 20)}   (convention D, frame record)")

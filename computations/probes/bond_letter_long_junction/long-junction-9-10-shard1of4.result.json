@@ -1,0 +1,3473 @@
+{
+ "summary": {
+  "9": {
+   "words": 128,
+   "pass_q0": 12,
+   "nontrivial_pass_q0": 4
+  },
+  "10": {
+   "words": 256,
+   "pass_q0": 43,
+   "nontrivial_pass_q0": 18
+  }
+ },
+ "full_interval_passers": [],
+ "words": [
+  {
+   "word": "111111112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.59953189387",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "111111212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.786452594924",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "111112112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.75723581997",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "111112212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0164782676366",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "111121112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.116769917233",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "111121212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.421465049385",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "111122112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.175366400459",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "111122212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.22651444148",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "111211112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.905739778561",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "111211212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0888631839741",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "111212112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.10478411501",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "111212212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.82469955946",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "111221112",
+   "len": 9,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.985378230795",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "111221212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.33235424754",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "111222112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.44608571578",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "111222212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.909338459214",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112111112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.76103545851",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112111212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0920141041634",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "112112112",
+   "len": 9,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "112112212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.44299783213",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112121112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0705941308572",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "112121212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.98311745782",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112122112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.39330730325",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112122212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.14580043264",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112211112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0268636328142",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "112211212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.468741417564",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112212112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.20704565858",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112212212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.15239028607",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112221112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.43631077211",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112221212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.910739971691",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112222112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.90601375701",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "112222212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0554640838147",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "121111112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0624470486217",
+   "min_q1": "-1",
+   "min_grid": "-0.988595469239"
+  },
+  {
+   "word": "121111212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.420252183348",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "121112112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.157562734717",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "121112212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.1780637855",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "121121112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.1533756849",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "121121212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.327617059545",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "121122112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.655043583693",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "121122212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.337051843133",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "121211112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.420252183348",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "121211212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.926297848229",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "121212112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.377185975402",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "121212212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.66911619687",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "121221112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.29708930525",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "121221212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.52945400903",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "121222112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.323019544178",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "121222212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.376307155754",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "122111112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.217988175126",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "122111212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.17382152366",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "122112112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.47162075494",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "122112212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.23989616074",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "122121112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.19456825247",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "122121212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.65911713119",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "122122112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.37314831859",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "122122212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.151811858272",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "122211112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.22669985466",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "122211212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.925579008859",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "122212112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.14649569107",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "122212212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0375120306008",
+   "min_q1": "0",
+   "min_grid": "-0.00306328931601"
+  },
+  {
+   "word": "122221112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.294151031132",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "122221212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.37582546848",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "122222112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.199699564386",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "122222212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.827258142965",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211111112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.01714101745",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211111212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0144971879004",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "211112112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0370706619754",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "211112212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.718446457806",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211121112",
+   "len": 9,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.980428553006",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "211121212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.33847183123",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211122112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.65118564475",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211122212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.02264529089",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211211112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0212579755824",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "211211212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.28330503163",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211212112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.548399632445",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211212212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.32355103915",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211221112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.71897973459",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211221212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.30555078013",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211222112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.14389987219",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "211222212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0661150768249",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "212111112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0344154669332",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "212111212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.828921127154",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "212112112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.38669596983",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "212112212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.38440238484",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "212121112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.29721316653",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "212121212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.53743976032",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "212122112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.06479343285",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "212122212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0207923347843",
+   "min_q1": "0",
+   "min_grid": "-0.0043618862194"
+  },
+  {
+   "word": "212211112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.71876385387",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "212211212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.17743504916",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "212212112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.30289652469",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "212212212",
+   "len": 9,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "212221112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.02357838771",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "212221212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0408006655649",
+   "min_q1": "0",
+   "min_grid": "-0.00293438256645"
+  },
+  {
+   "word": "212222112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0811374673007",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "212222212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.705142104938",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221111112",
+   "len": 9,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.977333137264",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "221111212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.38845295724",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221112112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.44657105589",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221112212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.02848554842",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221121112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.29940432842",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221121212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.315271087628",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221122112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.804968251385",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221122212",
+   "len": 9,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.988193904774",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "221211112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.38568620187",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221211212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.06684179195",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221212112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.279690462385",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221212212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0318559358624",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "221221112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.675377442557",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "221221212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.305446959544",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "221222112",
+   "len": 9,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.98540983566",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "221222212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.21960326852",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "222111112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.45781064067",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "222111212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.908613931117",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "222112112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.89588494018",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "222112212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0677927351615",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "222121112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.293681203075",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "222121212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.376328208478",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "222122112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.159908911912",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "222122212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.06122654075",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "222211112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.0270367698",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "222211212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0537131013929",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "222212112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0689880549129",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "222212212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.69002310924",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "222221112",
+   "len": 9,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.977577181096",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "222221212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.990495148826",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "222222112",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.27916930929",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "222222212",
+   "len": 9,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.02144705993",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.799012081927",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111111212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1111112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0759643839458",
+   "min_q1": "0",
+   "min_grid": "-0.000798347312499"
+  },
+  {
+   "word": "1111112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.31443975292",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.198521989735",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1111121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.90705587764",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.740573923096",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.988989582332",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111211112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1111211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.04272762839",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.90960844374",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.809329685335",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.28482835428",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.212937262875",
+   "min_q1": "-1",
+   "min_grid": "-0.977852002962"
+  },
+  {
+   "word": "1111222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.988450262878",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1111222212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1112111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.00474850079599",
+   "min_q1": "0",
+   "min_grid": "-0.00506097452953"
+  },
+  {
+   "word": "1112111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.31177480066",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1112112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.944898734604",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1112112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.25570369107",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1112121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.25932758841",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1112121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.867391587746",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1112122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.50704679063",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1112122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0439391934789",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1112211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.45284832926",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1112211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.07718076961",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1112212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.06758392887",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1112212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.118090820127",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1112221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.16727496593",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1112221212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1112222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0402206579944",
+   "min_q1": "0",
+   "min_grid": "-0.00160993104439"
+  },
+  {
+   "word": "1112222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.14226240414",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.205065764026",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1121111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.87525417414",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.928923294189",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.791874420903",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.876740068665",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.52772756458",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.16462396711",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.165891807569",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1121211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.87880407476",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.726070498335",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.49793334847",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.420613154012",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1121221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.663399264535",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1121221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.416485805322",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1121222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.166921484709",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1121222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.49049162425",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1122111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.749207706763",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1122111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.0220089288",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1122112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.550085885296",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1122112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0303547045788",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1122121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.45736136823",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1122121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0434615292296",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1122122112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1122122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.577021509574",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1122211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.983650799488",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1122211212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1122212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0474048885665",
+   "min_q1": "0",
+   "min_grid": "-0.00154656821653"
+  },
+  {
+   "word": "1122212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.918578616556",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1122221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.221958433973",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1122221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.75152748134",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1122222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.545095455629",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1122222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.14927511959",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1211111112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1211111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.07932923516",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1211112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.90743227817",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1211112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.906525665524",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1211121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.13346231646",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1211121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.384845491569",
+   "min_q1": "-1",
+   "min_grid": "-0.977732348807"
+  },
+  {
+   "word": "1211122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.03701056159",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1211122212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1211211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.04609843973",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1211211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.39210195563",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1211212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.315374103059",
+   "min_q1": "-1",
+   "min_grid": "-0.977613128282"
+  },
+  {
+   "word": "1211212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.444236234321",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1211221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.13049961957",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1211221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.288589658343",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1211222112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1211222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.92567377502",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1212111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.93343209441",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1212111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.79480596782",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1212112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-2.53758521514",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1212112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0409040730283",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1212121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.352835069762",
+   "min_q1": "-1",
+   "min_grid": "-0.977732767785"
+  },
+  {
+   "word": "1212121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.47813142515",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1212122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.293535283782",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1212122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.48801725321",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1212211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.906812535305",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1212211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0409040730283",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1212212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.444236234321",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1212212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.642723452553",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1212221112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1212221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.63562714041",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1212222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.78721178007",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1212222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.903257212164",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1221111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.13854744346",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1221111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.211257535117",
+   "min_q1": "-1",
+   "min_grid": "-0.977852002982"
+  },
+  {
+   "word": "1221112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.796302095928",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1221112212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1221121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.43521910413",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1221121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.154789767337",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1221122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0571448686542",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1221122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.931567364909",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1221211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.3609304556",
+   "min_q1": "-1",
+   "min_grid": "-0.977732359681"
+  },
+  {
+   "word": "1221211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.416004118048",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1221212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.647195009034",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1221212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.1856304439",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1221221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.153365406702",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1221221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.551268912571",
+   "min_q1": "-1",
+   "min_grid": "-0.966926341011"
+  },
+  {
+   "word": "1221222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.760947542575",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1221222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.000752705561767",
+   "min_q1": "-1",
+   "min_grid": "-0.977973283277"
+  },
+  {
+   "word": "1222111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.994251193325",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1222111212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1222112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0471808020006",
+   "min_q1": "0",
+   "min_grid": "-0.00154023204334"
+  },
+  {
+   "word": "1222112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.10885239625",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1222121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.218031765519",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "1222121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.46125125148",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1222122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.573168788562",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1222122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.16179699627",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1222211112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "1222211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.91902875766",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1222212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.51842746643",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1222212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.933945879277",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1222221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.973064485",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1222221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0655102044729",
+   "min_q1": "-1",
+   "min_grid": "-0.977972611721"
+  },
+  {
+   "word": "1222222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.16004486824",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "1222222212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2111111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0533174866149",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2111111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.31646819464",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2111112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.807470195614",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2111112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.31336899405",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2111121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.40921583715",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2111121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.973772174164",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2111122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.31427341262",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2111122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.115791094896",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2111211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.45373202283",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2111211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.853614459677",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2111212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.21230303429",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2111212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.115912467693",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2111221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.15071656961",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2111221212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2111222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.016716264999",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2111222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.13245016914",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2112111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.807937543579",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2112111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.25716583494",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2112112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.732694087143",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2112112212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2112121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.21116781196",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2112121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0392192673851",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2112122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.135388839338",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2112122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.811830522248",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2112211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.05381321627",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2112211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.020247703888",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2112212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.119254096913",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2112212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.53174566524",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2112221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0198973924506",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2112221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.11114572492",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2112222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.673474033659",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2112222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.43052547957",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2121111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.2672608987",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2121111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.88327357947",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2121112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.51050906745",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2121112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.117680850019",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2121121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.644561307473",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2121121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.445951840356",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2121122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0279888595289",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2121122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.862861671497",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2121211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.973750516725",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2121211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.411106255352",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2121212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0782320591573",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2121212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.709997760485",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2121221112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2121221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.36852358287",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2121222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.06889616165",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2121222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.991744877285",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.56417933892",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.121471837631",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2122112112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2122112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.67596247265",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.135416592199",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2122121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.708265885295",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.69578659579",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.91974882445",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.115719869929",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2122211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.918560619973",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.811490376075",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.67774867266",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.08115539316",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.992854003435",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.68956886308",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2122222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.16204385149",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2211111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.58029621831",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2211111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.03728922446",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2211112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.20507418379",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2211112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.114156774525",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2211121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.17361657508",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2211121212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2211122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0155588726403",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2211122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.2725794055",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2211211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.04380041262",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2211211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.205226387399",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2211212112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.893309255274",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2211212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.03371421652",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2211221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.13413454571",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2211221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.941122765865",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2211222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.26916205269",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2211222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.38565180738",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.20203934962",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0419067625168",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2212112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.00082565279504",
+   "min_q1": "0",
+   "min_grid": "-0.00659220300743"
+  },
+  {
+   "word": "2212112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.78569189269",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212121112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.887665197401",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2212121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.68212545052",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.08153553591",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.19832292396",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.111028110001",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2212211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.42689902685",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.04113807752",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.85569850935",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.27402509245",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.21263024376",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.36639178354",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2212222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0783876176757",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2221111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.16636057576",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2221111212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2221112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0400756080351",
+   "min_q1": "0",
+   "min_grid": "-0.00160999196692"
+  },
+  {
+   "word": "2221112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.1313771718",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2221121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.140023281122",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2221121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.75961459355",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2221122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.409184923963",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2221122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.33668516042",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2221211112",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2221211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.66327362029",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2221212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.79075982936",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2221212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.912260477841",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2221221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.955158006031",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2221221212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.00235535654702",
+   "min_q1": "-1",
+   "min_grid": "-0.977973283257"
+  },
+  {
+   "word": "2221222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.34119905892",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2221222212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2222111112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.016176537047",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2222111212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.14338229812",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2222112112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.7854988848",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2222112212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.4288772841",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2222121112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.10023240061",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2222121212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.975009323135",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2222122112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.67527132333",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2222122212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.0802349478387",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2222211112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.2724799466",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2222211212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.20434527953",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2222212112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.19757941065",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2222212212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.16011578153",
+   "min_q1": "0",
+   "min_grid": null
+  },
+  {
+   "word": "2222221112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-1.51591257046",
+   "min_q1": "-1",
+   "min_grid": null
+  },
+  {
+   "word": "2222221212",
+   "len": 10,
+   "identity_q1": true,
+   "pass_q0": true,
+   "min_q0": "0.994401726639",
+   "min_q1": "1",
+   "min_grid": null
+  },
+  {
+   "word": "2222222112",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": true,
+   "min_q0": "0.0205875194932",
+   "min_q1": "0",
+   "min_grid": "-0.00361290917977"
+  },
+  {
+   "word": "2222222212",
+   "len": 10,
+   "identity_q1": false,
+   "pass_q0": false,
+   "min_q0": "-0.940181493508",
+   "min_q1": "-1",
+   "min_grid": null
+  }
+ ]
+}

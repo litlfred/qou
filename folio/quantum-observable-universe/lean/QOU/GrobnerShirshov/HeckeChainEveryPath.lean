@@ -1,5 +1,6 @@
 import QOU.GrobnerShirshov.HeckeChainNormalForm
 import Mathlib.Tactic.FinCases
+import QOU.BraidsAndKnots.GSNormalForm
 
 /-!
 # Every reduction of the block-ordered element uses the Hecke rule only
@@ -24,9 +25,9 @@ system, in any order, is a reduction sequence of the Hecke-only system
 from `Ξ` reaches a normal form: `Ξ` has two non-normal words, `σ₀σ₀σ₁` and
 `σ₀σ₀`, and one step rewrites one of them. The `C(A − 1, 2)` count is the number
 of block multiplications in the transfer-matrix computation (`heckeStepBound` in
-`QOU/TransferMatrices/GSNormalForm.lean`), not a bound on rewriting steps.
+`QOU/BraidsAndKnots/GSNormalForm.lean`), not a bound on rewriting steps.
 
--- Ref: [leitner2026] folio/quantum-observable-universe/appendix-transfer-matrices/tm-gs-normal-form.md
+-- Ref: [leitner2026] folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-gs-normal-form.md
 -/
 
 set_option linter.unusedSectionVars false
@@ -330,5 +331,51 @@ theorem chainXi_L3_needs_two_steps (hn : 0 < 2) :
     rw [key _ (by decide) (by decide) (by decide), coeff_L3]; simp
 
 end StepCount
+
+/-! ### The proposition, bundled -/
+
+section Bundle
+
+variable {n : ℕ} (hp : HeckeParams)
+
+/-- **Block-multiplication count tied to `Ξ`.** In the block-ordered element of
+`prop:tm-gs-normal-form`, block `i` (generator `σᵢ`, `0 ≤ i < n`) carries one crossing factor
+for each nucleon `j > i`, i.e. `n − i` factors. Multiplying the factors of a block together
+takes one block multiplication per factor after the first, so the whole computation takes
+`Σᵢ (|Lᵢ| − 1) = C(n, 2)` block multiplications, `n = A − 1`. -/
+theorem chainXi_block_multiplications (L : Fin n → List (ℝ × ℝ))
+    (hL : ∀ i : Fin n, (L i).length = n - i) :
+    ∑ i : Fin n, ((L i).length - 1) = n.choose 2 := by
+  simp only [hL]
+  rw [Fin.sum_univ_eq_sum_range (fun i => n - i - 1) n, Nat.choose_two_right,
+    ← Finset.sum_range_id]
+  rw [← Finset.sum_range_reflect (fun i => i) n]
+  refine Finset.sum_congr rfl fun i _ => by omega
+
+/-- **`prop:tm-gs-normal-form`, bundled.** For the block-ordered element `Ξ` on `n = A − 1`
+generators, with real crossing coefficients and the real Hecke parameter of `hp`:
+`Ξ` minus the chain form lies in the two-sided ideal of the Hecke relations alone; every
+reduction sequence of `Ξ` in the completed system is a Hecke-only sequence; `Ξ` has a normal
+form and every normal form is the chain form (up to `CoeffEq`); and when block `i` carries
+the `n − i` crossings of nucleons `j > i`, the block computation takes `C(n, 2) = C(A − 1, 2)`
+block multiplications (`chainXi_block_multiplications`). -/
+theorem tm_gs_normal_form_full (hn : 0 < n) (L : Fin n → List (ℝ × ℝ)) :
+    TwoIdeal (heckeOnlySet hp) (chainXi L - chainForm hp L)
+      ∧ (∀ {g : AlgElement (HeckeGen n) ℝ},
+          MultiStepReduction (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
+            (ofMA (chainXi L)) g →
+          MultiStepReduction (heckeOrder n) (heckeOnlySystem n hn hp) (ofMA (chainXi L)) g)
+      ∧ (∃ nf, ReducesToNF (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
+          (ofMA (chainXi L)) nf ∧ CoeffEq nf (ofMA (chainForm hp L)))
+      ∧ (∀ nf : AlgElement (HeckeGen n) ℝ,
+          ReducesToNF (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
+            (ofMA (chainXi L)) nf → CoeffEq nf (ofMA (chainForm hp L)))
+      ∧ ((∀ i : Fin n, (L i).length = n - i) →
+          ∑ i : Fin n, ((L i).length - 1) = n.choose 2) := by
+  obtain ⟨h1, h2, h3⟩ := tm_gs_normal_form hp hn L
+  exact ⟨h1, fun h => chainXi_every_reduction_heckeOnly hp hn L h, h2, h3,
+    chainXi_block_multiplications L⟩
+
+end Bundle
 
 end QOU.GrobnerShirshov.Diamond

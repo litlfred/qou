@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "manin-marcolli2002",
+  "type": "article-journal",
+  "title": "Continued fractions, modular symbols, and noncommutative geometry",
+  "author": [
+    {
+      "family": "Manin",
+      "given": "Y. I."
+    },
+    {
+      "family": "Marcolli",
+      "given": "M."
+    }
+  ],
+  "container-title": "Selecta Mathematica",
+  "volume": "8",
+  "issue": "3",
+  "page": "475-521",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00029-002-8113-3",
+  "URL": "https://doi.org/10.1007/s00029-002-8113-3"
+}

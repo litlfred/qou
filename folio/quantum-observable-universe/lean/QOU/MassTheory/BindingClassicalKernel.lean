@@ -44,12 +44,13 @@ Audit: `docs/audits/2026-07-12-lever1-sw-period-lw-rate-refine.md`.
 import BraidKnotOctonion.KeystoneC8SuperExpBound
 
 namespace QOU.Mass.BindingClassicalKernel
+open _root_.InvolutionNumbers
 
 open QOU.BraidKnot.KeystoneC8SuperExpBound
 
 /-- Classical-limit (`q = 1`) binding period `a_D^(n) = I(n)/n`, `I =` involution numbers
 (`= (Σ_{λ⊢n} f^λ)/n` via Identity I). -/
-noncomputable def aDClassical (n : ℕ) : ℚ := (involutionNumber n : ℚ) / n
+def aDClassical (n : ℕ) : ℚ := (involutionNumber n : ℚ) / n
 
 /-- The telephone recurrence, in the shape needed below (definitional). -/
 theorem involutionNumber_shift (n : ℕ) :
@@ -76,7 +77,8 @@ theorem aDClassical_variable_coeff (n : ℕ) :
   have h2 : ((n : ℚ) + 2) ≠ 0 := by positivity
   have h3 : ((n : ℚ) + 3) ≠ 0 := by positivity
   push_cast
-  field_simp
+  rw [mul_div_cancel₀ _ h3, mul_div_cancel₀ _ h2, mul_assoc ((n : ℚ) + 2),
+    mul_div_cancel₀ _ h1]
 
 /-- The classical kernel is **not** the fixed-`τ` model: at a place where the variable
 coefficient `(n+2)` differs from the constant one, the two recurrences disagree. Concretely

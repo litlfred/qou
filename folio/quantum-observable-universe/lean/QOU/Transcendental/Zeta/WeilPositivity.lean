@@ -1,0 +1,88 @@
+import QOU.Transcendental.Zeta.WeilPositivity.ZeroMultEqZero
+
+/-!
+# Weil positivity and the Riemann hypothesis
+
+Weil's criterion (Weil 1952; Bombieri 2000, Theorem 1; Connes–Consani 2020): the Riemann
+hypothesis holds **iff** Weil's quadratic functional is positive. For a test function `g`
+on the multiplicative group `(0, ∞)` with Mellin transform `ĝ(s) = ∫₀^∞ g(x) x^{s-1} dx`,
+the functional is the sum over the nontrivial zeros `ρ` of `ζ`, with multiplicity,
+
+  `W(g ⋆ g^♯) = Σ_ρ ĝ(ρ) · conj(ĝ(1 - conj ρ))`,
+
+where `g^♯(x) = conj(g(1/x))/x` is the adjoint for the multiplicative convolution `⋆`. By the
+explicit formula the same number is a sum over primes plus an archimedean term, and that is
+where its content lies; this file only uses the zero side.
+
+This file states the criterion concretely; the modules under `WeilPositivity/` prove both halves:
+
+* `riemannXi`: Riemann's `ξ(s) = ½ s(s-1) π^{-s/2} Γ(s/2) ζ(s)`, written as
+  `½ (s(s-1) Λ₀(s) + 1)` with Mathlib's entire `completedRiemannZeta₀`, so entire;
+  `riemannXi_eq` checks the identification with `Λ = completedRiemannZeta` off `0, 1`;
+* `zeroMult ρ`: the order of vanishing of `ξ` at `ρ` (zero when `ξ(ρ) ≠ 0`);
+* `WeilSum g W`: the zero side of Weil's functional at `g ⋆ g^♯` sums to `W` (`HasSum` of the
+  terms over the zeros, with multiplicity);
+* `WeilPositivity`: `0 ≤ W(g ⋆ g^♯)` in `ℂ` (real and nonnegative) for every smooth `g` with
+  compact support in `(0, ∞)`, that is, every value `W` of the sum is nonnegative;
+* `re_half_of_xi_eq_zero`: under Mathlib's `RiemannHypothesis`, every zero of `ξ` lies on
+  `Re s = 1/2` (the zeros of `ξ` are exactly the nontrivial zeros of `ζ`);
+* `weilPositivity_of_RH`: **RH ⇒ Weil positivity**, proved. On the line `1 - conj ρ = ρ`, so
+  each term is `mult(ρ) |ĝ(ρ)|² ≥ 0`.
+* `rh_of_weilPositivity`: the converse, **Weil positivity ⇒ RH**, proved. A zero off the line makes
+  the functional negative at some test function (`WeilForm.exists_negative`).
+* `rh_iff_weilPositivity`: the equivalence. Neither side is claimed: RH is open.
+
+The functional is stated as a relation, `HasSum (weilTerm g) W`, not as a `tsum` value, so no
+junk value enters and no limit is assumed to exist. For smooth compactly supported `g`, `ĝ`
+decays faster than any power on vertical lines and the sum converges absolutely, so `W` exists and
+is unique (`existsUnique_weilSum`).
+
+This sits beside `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`: both are
+equivalences turning RH into a positivity or growth statement (that one is proved). 
+Mellin transform and the zeros of `ξ` live at the real place).
+
+The other archimedean statements of this file are one per module in the `WeilPositivity/` chain; import `QOU.Transcendental.Zeta.WeilPositivity.RhIffWeilPositivity` for all of them.
+
+The earlier steps of this file are a chain of modules under `WeilPositivity/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 riemannZeta_nat_ne_zero
+-/
+
+namespace QOU.Transcendental.Zeta.Weil
+open Complex ComplexConjugate
+open scoped ComplexOrder
+
+/-- The term of Weil's functional at the zero `ρ`: `mult(ρ) ĝ(ρ) conj(ĝ(1 - conj ρ))`. -/
+noncomputable def weilTerm (g : ℝ → ℂ) (ρ : ℂ) : ℂ :=
+  (zeroMult ρ : ℂ) * (mellin g ρ * conj (mellin g (1 - conj ρ)))
+
+/-- The zero side of Weil's quadratic functional has value `W`:
+`W(g ⋆ g^♯) = Σ_ρ ĝ(ρ) conj(ĝ(1 - conj ρ)) = W`, as an unconditional sum over the zeros. -/
+def WeilSum (g : ℝ → ℂ) (W : ℂ) : Prop := HasSum (weilTerm g) W
+
+/-- Weil's test functions: smooth, compactly supported in `(0, ∞)`. -/
+def IsWeilTest (g : ℝ → ℂ) : Prop :=
+  ContDiff ℝ (⊤ : ℕ∞) g ∧ HasCompactSupport g ∧ tsupport g ⊆ Set.Ioi 0
+
+/-- **Weil positivity:** `W(g ⋆ g^♯)` is real and nonnegative for every test function. -/
+def WeilPositivity : Prop := ∀ g : ℝ → ℂ, IsWeilTest g → ∀ W : ℂ, WeilSum g W → 0 ≤ W
+
+/-- `ζ(k) ≠ 0` for an integer `k ≥ 2`: its real Dirichlet series is at least its first
+term `1`. -/
+theorem riemannZeta_nat_ne_zero {k : ℕ} (hk : 1 < k) : riemannZeta k ≠ 0 := by
+  rw [zeta_nat_eq_tsum_of_gt_one hk]
+  have hsum : Summable (fun n : ℕ => 1 / (n : ℝ) ^ k) :=
+    Real.summable_one_div_nat_pow.mpr hk
+  have hcast : (∑' n : ℕ, 1 / (n : ℂ) ^ k) = ((∑' n : ℕ, 1 / (n : ℝ) ^ k : ℝ) : ℂ) := by
+    rw [Complex.ofReal_tsum]; push_cast; rfl
+  rw [hcast, Complex.ofReal_ne_zero]
+  have h1 : (1 : ℝ) ≤ ∑' n : ℕ, 1 / (n : ℝ) ^ k := by
+    have := hsum.le_tsum 1 (fun j _ => by positivity)
+    simpa using this
+  linarith
+
+/- `re_half_of_xi_eq_zero` lives in `QOU.Core.RiemannXiAlgebra` (same namespace,
+re-exported via `ZeroMultEqZero` -> `DifferentiableRiemannXi`). -/
+
+end QOU.Transcendental.Zeta.Weil

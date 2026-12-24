@@ -1,0 +1,1 @@
+**:defterm[Ideal]{#ideal}.** An ideal of a ring $R$ is an additive subgroup $I \subseteq R$ closed under multiplication by elements of $R$ (equivalently, a submodule of $R$ regarded as a module over itself).

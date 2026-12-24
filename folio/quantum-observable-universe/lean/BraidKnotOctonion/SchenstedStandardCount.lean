@@ -46,7 +46,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- How many entries of a row lie strictly below `k`. -/
 def countLt (row : List ℕ) (k : ℕ) : ℕ := (row.filter (· < k)).length
@@ -324,7 +325,6 @@ row `i` below the horizon. -/
 theorem count_qPositions {Q : List (List ℕ)} (hnd : Q.flatten.Nodup) {k i : ℕ}
     (hi : i < Q.length) (hrange : ∀ t, t < k → t ∈ Q.flatten) :
     (qPositions Q k).count i = countLt (Q.getD i []) k := by
-  classical
   have hrow : Q.getD i [] ∈ Q := by rw [getD_row_eq hi]; exact List.getElem_mem _
   have hrowNodup : (Q.getD i []).Nodup := nodup_of_mem_of_flatten_nodup Q hnd _ hrow
   -- rewrite both sides as lengths of filters
@@ -431,4 +431,4 @@ theorem insertWord_uninsertSteps_of_standard {P Q : List (List ℕ)}
   rw [← hshape] at hsca hempty
   exact insertWord_uninsertSteps_of_shape hPs hPc hPn hsca hempty
 
-end QOU.Mathlib.Schensted
+end Schensted

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-31T18:26:35.269779+00:00",
-  "commitSha": "3e0c7104f8f16fd91efc95e6ff4155488add6526",
+  "computedAt": "2026-12-06T13:57:03.742547+00:00",
+  "commitSha": "7b9b838ee3acf6e8fcd22812f92b786e60e488ba",
   "assertions": [
     {
       "name": "published_2_98_pct_does_not_reproduce_from_current_anchors",
@@ -10,7 +10,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "current swing is 2.39121 % (proton-normalised) or 2.47411 % (candidate-normalised); neither is 2.98 %."
+      "source": "current swing is 2.81076 % (proton-normalised) or 2.4741 % (candidate-normalised); neither is 2.98 %."
     },
     {
       "name": "published_figures_reproduce_from_the_SUPERSEDED_muon_value",
@@ -18,7 +18,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "against the pre-#1422 muon c_3 = -2.00973976098 the gap is 2.98014 % normalised by 2 and 2.88028 % normalised by |c_3 proton| — i.e. exactly the corpus's 2.98 % and 2.88 %. They are one stale gap under two normalisations, not two measurements."
+      "source": "against the pre-#1422 muon c_3 = -2.00973976098 the gap is 2.98014 % normalised by 2 and 2.88028 % normalised by |c_3 proton| (proton extracted on the AME-2020 direct Q) — i.e. exactly the corpus's 2.98 % and 2.88 %. They are one stale gap under two normalisations, not two measurements."
     },
     {
       "name": "stale_extraction_and_candidate_model_are_distinct_objects",
@@ -33,8 +33,8 @@
   "durationMs": 4,
   "computation": "qbeta-c3-crossanchor-swing-provenance",
   "scriptFile": "qbeta_c3_crossanchor_swing_provenance_probe.py",
-  "scriptHash": "7104cf2eef38",
-  "scriptCommitSha": "07487a54c6504f4806f5472108257cb141efba09",
+  "scriptHash": "ca1fa815582c",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,13 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e114ae83ee1a611f"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -56,29 +58,29 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_c3_crossanchor_swing_provenance_probe.py"
   },
-  "description": "Resolves the provenance of the c_3 'cross-anchor swing 2.98 %' cited across ~6 audit docs and in the qbeta-ck-truncation-canonical authorNote. It does not reproduce from the current anchor pair: the figure was computed against a superseded muon-anchor c_3 = -2.0097 (pre-#1422), whereas today's muon extraction is -2.019860312 at the CODATA-2022 pin (it was -2.02020024 at the CODATA-2018 pin, which registry section 9g still carries). The current swing is 2.3912 % proton-normalised (2.4741 % normalised by the candidate -2). The corpus's 2.88 % and 2.98 % are the SAME stale gap under the two normalisations — the same trap as c_2/c-tilde_2 and as the 3.47 %/3.35 % pair. Also records a coincidence guard: the stale muon extraction (-2.00973976) and the candidate model J_Hopf - hbar_q^2 (-2.00981718) agree to four decimals while being different objects, which misled an earlier pass of this same investigation. VERDICT UNCHANGED: c_3 remains a q_0-dependent NEAR-MATCH refuted as a real-q fibre element; this is a scope-(a) correction to the evidence, not to the finding. No tier moves.",
+  "description": "Resolves the provenance of the c_3 'cross-anchor swing 2.98 %' cited across ~6 audit docs and in the qbeta-ck-truncation-canonical authorNote. It does not reproduce from the current anchor pair: the figure was computed against a superseded muon-anchor c_3 = -2.0097 (pre-#1422), whereas today's muon extraction is -1.71097278 at the CODATA-2022 pin (it was -2.02020024 at the CODATA-2018 pin, which registry section 9g still carries). The current swing is 2.8108 % proton-normalised (2.4741 % normalised by the candidate -2). The corpus's 2.88 % and 2.98 % are the SAME stale gap under the two normalisations — the same trap as c_2/c-tilde_2 and as the 3.47 %/3.35 % pair. Also records a coincidence guard: the stale muon extraction (-2.00973976) and the candidate model J_Hopf - hbar_q^2 (-2.00981718) agree to four decimals while being different objects, which misled an earlier pass of this same investigation. VERDICT UNCHANGED: c_3 remains a q_0-dependent NEAR-MATCH refuted as a real-q fibre element; this is a scope-(a) correction to the evidence, not to the finding. No tier moves.",
   "data": {
     "ladder_frame": "u",
     "anchors": {
       "proton": {
         "q": "1.10997858275138080759166909561076887987449912187357873607281",
-        "c3": "-2.06934257711516783787971951724962858902203099810343886691284"
+        "c3": "-1.76045485833244113729941248537926622785094931846760078724592"
       },
       "muon": {
         "q": "1.10997859564273904668179512938000175270006556102901155697405",
-        "c3": "-2.01986031187400546349321995587646029747377592135260349078716"
+        "c3": "-1.71097277973195176697774085810501554513190946153355049220390"
       }
     },
     "superseded_muon_c3": "-2.00973976097900000000000000000000000000000000000000000000000",
     "swing_current": {
-      "absolute": "0.0494822652411623743864995613731682915482550767508353761256743",
-      "pct_normalised_by_c3_proton": "2.39120703301551374532742740502525118660268175256994217859027",
-      "pct_normalised_by_candidate_2": "2.47411326205811871932497806865841457741275383754176880628371"
+      "absolute": "0.0494820786004893703216716272742506827190398569340502950420240",
+      "pct_normalised_by_c3_proton": "2.81075532077887925976972545826795715529397310798108295950253",
+      "pct_normalised_by_candidate_2": "2.47410393002446851608358136371253413595199284670251475210120"
     },
     "swing_stale_as_published": {
-      "absolute": "0.0596028161361678378797195172496285890220309981034388669128384",
-      "pct_normalised_by_c3_proton": "2.88027786193134923068878456722044173761383269359440416212500",
-      "pct_normalised_by_candidate_2": "2.98014080680839189398597586248142945110154990517194334564192"
+      "absolute": "0.0596028161361678378797195172496285890220309968825133609103461",
+      "pct_normalised_by_c3_proton": "2.88027786193134923068878456722044173761383263629313988352138",
+      "pct_normalised_by_candidate_2": "2.98014080680839189398597586248142945110154984412566804551731"
     },
     "coincidence_guard": {
       "stale_muon_extraction": "-2.00973976097900000000000000000000000000000000000000000000000",
@@ -86,5 +88,7 @@
       "abs_difference": "0.0000774275487224254377502024325176666560542005945702018641129731"
     },
     "verdict_unchanged": true
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

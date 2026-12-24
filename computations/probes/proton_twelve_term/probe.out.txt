@@ -1,0 +1,35 @@
+round trip at proton pin: m_p/m_e = 1836.152673426  rel vs CODATA (ppb): -3.99578e-40
+at muon pin, c=12: rel err (ppb): -243.86
+c needed at muon pin: 11.99955223542  delta = 12 - c = 0.00044776458 m_e;  on the 6: relative 3.73137e-5
+
+orientation ratios of delta (scale only, nothing selected):
+  delta / h=q-1/q^1 = 0.0021418
+  delta / h=q-1/q^2 = 0.0102449
+  delta / h=q-1/q^3 = 0.0490044
+  delta / h=q-1/q^4 = 0.234403
+  delta / hbar_q^1 = 0.00451914
+  delta / hbar_q^2 = 0.0456103
+  delta / hbar_q^3 = 0.46033
+  delta / hbar_q^4 = 4.64596
+  delta / (q-1)^1 = 0.00407138
+  delta / (q-1)^2 = 0.0370197
+  delta / (q-1)^3 = 0.336609
+  delta / (q-1)^4 = 3.06067
+  delta / alpha^1 = 0.0613599
+  delta / alpha^2 = 8.40851
+  delta / alpha^3 = 1152.27
+  delta / alpha^4 = 157902.0
+  delta / 1/Vol^1 = 0.00090891
+  delta / 1/Vol^2 = 0.00184498
+  delta / 1/Vol^3 = 0.0037451
+  delta / 1/Vol^4 = 0.00760211
+
+q-deformations of the integer 6 = |S_3| (alt readings of the same slot), value of the slot and resulting m_p error at the MUON pin:
+  slot 6 (production)           =              6.0   m_p err -243.86021 ppb   (slot - 6)/6 = 0.0
+  slot [3]_q!                   =    6.12057930494   m_p err -131582.94 ppb   (slot - 6)/6 = 0.0201
+  slot [3]_q                    =     3.0437062183   m_p err 3219852.0 ppb   (slot - 6)/6 = -0.4927
+  slot P_3(q^2)=prod(1+q^2..)   =    8.37020976332   m_p err -2581957.0 ppb   (slot - 6)/6 = 0.395
+  slot q^-3 [3]_q!              =    4.47557374156   m_p err 1660213.1 ppb   (slot - 6)/6 = -0.2541
+  slot [3]_{q^2}!               =    6.49231329146   m_p err -536488.26 ppb   (slot - 6)/6 = 0.08205
+
+required relative change of the slot 6: 3.73137e-5  ; h^2 = 0.0437062  hbar^4 = 9.63772e-5

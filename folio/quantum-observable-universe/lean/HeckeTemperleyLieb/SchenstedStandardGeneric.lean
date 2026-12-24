@@ -22,7 +22,8 @@ same shape — the input to the RSK map `Sym n → Σ_λ SYT(λ)²` toward Ident
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open YoungDiagram Finset
 
@@ -94,4 +95,4 @@ theorem insertWordSYT_eq (w : List ℕ) :
     insertWordSYT w = listStandardYT (shiftT_rowsSorted (insertWordRec_snd_rowsSorted w))
       (shiftT_colStrict (insertWordRec_colStrict w)) (content_shiftT_recording w) := rfl
 
-end QOU.Mathlib.Schensted
+end Schensted

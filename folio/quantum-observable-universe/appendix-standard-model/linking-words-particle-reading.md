@@ -1,0 +1,1 @@
+In the particle reading of [the linking proposition](#prop:linking-does-not-fix-charge), the word $\sigma_1\sigma_2\sigma_1$ is the :refterm[electron]{#electron-knot} and the three-strand block word $(\sigma_1\sigma_2^{-1})^3$ is the :refterm[proton]{#categorical-proton}; the charges listed there are the charges of these particles.

@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "das2000",
+  "type": "article-journal",
+  "title": "Algebraic Gamma monomials and double coverings of cyclotomic fields",
+  "author": [
+    {
+      "family": "Das",
+      "given": "Pinaki"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "352",
+  "page": "3557-3594"
+}

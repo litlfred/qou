@@ -1,0 +1,68 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "kuniba-okado2012",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 543,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1208.1586v4/arxiv-1208.1586v4.pdf"
+        },
+        "id": "kuniba-okado2012",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1208.1586v4. Source arXiv page: https://arxiv.org/abs/1208.1586. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Puts the tetrahedron equation on a quantum-group footing: the 3D R is the intertwiner of A_q(SL_3) Fock modules for the cubic Coxeter relation, with matrix elements polynomial in q. The same R comes in a triad: quantum (q generic), combinatorial (q = 0, a bijection of lattice points with conserved a+c, b+c) and birational, and the combinatorial one is the tropicalisation (min, +) of the birational one. Eq. (2.42)-(2.45): the birational R solves the functional tetrahedron equation, and the text links its general solution to the star-triangle electric-circuit transformation. This is the bridge between StarTriangleDuality (Kennelly Y-Delta) and the tetrahedron equation, and between the crystal (q = 0) limit and an integer piecewise-linear (ILP-type) map.",
+          "keyResults": [
+            {
+              "locator": "Thm 2.3, eq. (2.29)",
+              "statement": "The intertwiner Phi for pi_1 pi_2 pi_1 = pi_2 pi_1 pi_2 is the Bazhanov-Mangazeev-Sergeev 3D R and solves the tetrahedron equation.",
+              "useForFolio": "Algebraic origin of the 3D R the corpus cites via kashaev-korepanov-sergeev1998 and bazhanov-mangazeev-sergeev2008/2010."
+            },
+            {
+              "locator": "eq. (2.32)",
+              "statement": "Combinatorial R at q = 0: R_{abc}^{ijk} = delta... with i = b + (a-c)_+, j = min(a,c), k = b + (c-a)_+.",
+              "useForFolio": "Crystal limit as an explicit integer piecewise-linear bijection: the ILP-side object.",
+              "targets": [
+                "PR #11348 docs/audits/2026-12-04-q-ilp-partition-function.md (Z(q) of the reading-3 photon-pair chain)"
+              ]
+            },
+            {
+              "locator": "eqs. (2.42)-(2.45)",
+              "statement": "Birational R solves G_i(a)G_j(b)G_i(c) = G_j(a~)G_i(b~)G_j(c~) and the functional tetrahedron equation; general solutions relate to star-triangle electric circuits.",
+              "useForFolio": "Links MathlibExt/Electrical/StarTriangleDuality to the tetrahedron equation.",
+              "targets": [
+                "qou:MathlibExt.Electrical.StarTriangleDuality"
+              ]
+            },
+            {
+              "locator": "Thm 3.4",
+              "statement": "3D K for the quartic Coxeter relation of A_q(Sp_{2n}); first solution of the Isaev-Kulish 3D reflection equation.",
+              "useForFolio": "Background; B/C-type analogue."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "new-remark",
+              "rationale": "A remark linking the Kennelly Y-Delta map in StarTriangleDuality to the birational 3D R and its tropical (crystal) limit.",
+              "target": "qou:MathlibExt.Electrical.StarTriangleDuality"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

@@ -26,15 +26,16 @@ for sub in ("markov", "substrate", "hecke"):
 
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_symbolic
 from hecke_character_symbolic import q_character_on_braid_word
-from q_parameter import Q as Q0
+from q_parameter import Q_50_DIGIT_STR
 
 t = sp.symbols("t", positive=True)
 qs = sp.symbols("q", positive=True)
 q_of_t = t**2
 h_of_t = t**2 - 1/t**2
-t0 = sp.sqrt(sp.Float(str(Q0), 50))
+t0 = sp.sqrt(sp.Float(Q_50_DIGIT_STR, 50))
 
-BOR = [(0, "sigma"), (1, "sigma_inv")] * 3
+import named_braid_words as NBW  # noqa: E402
+BOR = NBW.borromean_core("gen_name")
 PARTS = [(3,), (2, 1), (1, 1, 1)]
 DIMS = {(3,): 1, (2, 1): 2, (1, 1, 1): 1}
 

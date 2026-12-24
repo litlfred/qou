@@ -56,7 +56,7 @@ def sweep_traces_raw(programs, q, prec=256, digits=None, log_every=0):
         raise TypeError("q must be a decimal string (no float64 path)")
     if not os.path.exists(BIN):
         raise FileNotFoundError(f"{BIN} not found: build tl-sweep-mpfr or set TL_SWEEP_BIN")
-    digits = digits or max(60, int(prec * 0.30103) - 5)
+    digits = digits or max(60, (prec * 30103) // 100000 - 5)
     payload = json.dumps(default=_refuse, obj={
         "prec": int(prec), "q": q, "digits": int(digits), "log_every": int(log_every),
         "jobs": [{"name": n, "program": encode(p)} for n, p in programs.items()]})
@@ -70,14 +70,14 @@ def sweep_traces_raw(programs, q, prec=256, digits=None, log_every=0):
 def sweep_traces(programs, q, prec=256, **kw):
     """{name: program} -> {name: mpmath.mpf}. Parse at a working precision above prec."""
     raw = sweep_traces_raw(programs, q, prec, **kw)
-    with mp.workdps(int(prec * 0.30103) + 20):
+    with mp.workdps((prec * 30103) // 100000 + 20):
         return {n: +mp.mpf(r["value"]) for n, r in raw.items()}
 
 
 def sweep_trace(program, q, prec=256, **kw):
     """Single program, same shape as hecke_tl.sweep_trace: (value, stats)."""
     r = sweep_traces_raw({"p": program}, q, prec, **kw)["p"]
-    with mp.workdps(int(prec * 0.30103) + 20):
+    with mp.workdps((prec * 30103) // 100000 + 20):
         v = +mp.mpf(r["value"])
     return v, {k: r[k] for k in ("peak_terms", "peak_width", "final_width", "steps")} | {"seconds": r["secs"]}
 
@@ -87,7 +87,7 @@ def sweep_traces_checked(programs, q, prec=256, **kw):
     lo = sweep_traces(programs, q, prec, **kw)
     hi = sweep_traces(programs, q, 2 * prec, **kw)
     out = {}
-    with mp.workdps(int(2 * prec * 0.30103) + 20):
+    with mp.workdps((2 * prec * 30103) // 100000 + 20):
         for n in programs:
             a, b = lo[n], hi[n]
             d = mp.inf if a == b else -mp.log10(abs(a - b) / abs(b))

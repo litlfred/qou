@@ -1,0 +1,24 @@
+{
+ "d_fm": "2.1207254",
+ "lambda_pi_fm": "1.4138169",
+ "arms": {
+  "smeared_a=lam/2": {
+   "V_sigma0": "0.59448343",
+   "V_sigma_max": "0.49113195",
+   "monotone_decreasing": true,
+   "max_over_sigma": "0.59448343",
+   "reaches_AME": false,
+   "err_pct_sigma0": "-22.163"
+  },
+  "point": {
+   "V_sigma0": "0.67899655",
+   "V_sigma_max": "0.58827283",
+   "monotone_decreasing": true,
+   "max_over_sigma": "0.67899655",
+   "reaches_AME": false,
+   "err_pct_sigma0": "-11.098"
+  }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

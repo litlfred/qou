@@ -144,7 +144,7 @@ end Reconnection
 
 section Tower
 
-variable {R : Type u} [Field R] (A : ℕ → Type v) [∀ n, Ring (A n)] [∀ n, Algebra R (A n)]
+variable {R : Type u} [CommRing R] (A : ℕ → Type v) [∀ n, Ring (A n)] [∀ n, Algebra R (A n)]
 
 /-- A tower of braid algebras: inclusions `A n → A (n+1)` and the new generator
 `s n = σₙ ∈ A (n+1)`. -/
@@ -192,15 +192,15 @@ theorem MarkovMove.val_eq {p q : Σ n, A n} {c : R} (hm : MarkovMove M p q c) :
   | stabNeg n x => exact M.stab_neg n x
 
 /-- A step of a Markov path: a move taken forwards (factor `c`) or backwards, i.e. a
-destabilisation (factor `c⁻¹`). -/
+destabilisation, possible when the factor is a unit `c` (factor `c⁻¹`). -/
 def PathStep (p q : Σ n, A n) (e : R) : Prop :=
-  (∃ c, MarkovMove M p q c ∧ e = c) ∨ (∃ c, c ≠ 0 ∧ MarkovMove M q p c ∧ e = c⁻¹)
+  (∃ c, MarkovMove M p q c ∧ e = c) ∨ (∃ c : Rˣ, MarkovMove M q p c ∧ e = ↑c⁻¹)
 
 theorem PathStep.val_eq {p q : Σ n, A n} {e : R} (h : PathStep M p q e) :
     M.val q = e * M.val p := by
-  rcases h with ⟨c, hm, rfl⟩ | ⟨c, hc, hm, rfl⟩
+  rcases h with ⟨c, hm, rfl⟩ | ⟨c, hm, rfl⟩
   · exact hm.val_eq M
-  · rw [hm.val_eq M, ← mul_assoc, inv_mul_cancel₀ hc, one_mul]
+  · rw [hm.val_eq M, ← mul_assoc, Units.inv_mul, one_mul]
 
 /-- **Along any Markov path the trace changes exactly by the product of the recorded factors.**
 If `p 0, p 1, …` are braid words with each consecutive pair related by a Markov move or its
@@ -249,5 +249,34 @@ theorem bell_pairing (X : Matrix n n R) :
   simp [dotProduct, Fintype.sum_prod_type, bell, trace, diag]
 
 end Bell
+
+section Bundle
+
+open Matrix
+open scoped Kronecker
+
+variable {R : Type u} [CommRing R] {A : Type v} [Ring A] [Algebra R A]
+  {n : Type v} [Fintype n] [DecidableEq n]
+
+/-- **`prop:closure-unseen-subword`, items (1)–(3).** (1) no trace distinguishes `a` from `b`
+exactly when `a - b ∈ [A, A]`, and the quotient map `A → A ⧸ [A, A]` is the universal trace:
+it is a trace, and every trace factors through it by a unique linear map; (2) conjugation by a
+unit is unseen by every trace; (3) the ricochet identity and the Bell pairing
+`⟨Ω, (X ⊗ 1) Ω⟩ = tr X`. -/
+theorem closure_unseen_subword :
+    (∀ a b : A, Unseen (R := R) a b ↔ a - b ∈ commSpan R A) ∧
+    IsTrace (univTrace (R := R) (A := A)) ∧
+    (∀ (M : Type*) [AddCommGroup M] [Module R M] (t : A →ₗ[R] M), IsTrace t →
+      ∃! g : (A ⧸ commSpan R A) →ₗ[R] M, t = g ∘ₗ univTrace) ∧
+    (∀ (u : Aˣ) (w : A), Unseen (R := R) ((u : A) * w * (↑u⁻¹ : A)) w) ∧
+    (∀ X : Matrix n n R,
+      (X ⊗ₖ (1 : Matrix n n R)) *ᵥ bell = ((1 : Matrix n n R) ⊗ₖ Xᵀ) *ᵥ bell ∧
+      bell ⬝ᵥ ((X ⊗ₖ (1 : Matrix n n R)) *ᵥ bell) = trace X) := by
+  refine ⟨unseen_iff, univTrace_isTrace, ?_, unseen_conj, fun X => ⟨ricochet X, bell_pairing X⟩⟩
+  intro M _ _ t ht
+  refine ⟨_, trace_factors ht, fun g hg => ?_⟩
+  exact Submodule.linearMap_qext _ (hg.symm.trans (trace_factors ht))
+
+end Bundle
 
 end QOU.BraidsAndKnots.ClosureUnseen

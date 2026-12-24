@@ -12,31 +12,21 @@
   ],
   "label": "prop:b1-figure-8-row-theorem",
   "kind": "proposition",
-  "title": "The depth correspondence is theorem-level at the figure-8 row (Bloch--Suslin + Murakami--Murakami)",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-b1-soft-sharpness-theorem"
-  ],
+  "title": "The trace evaluation at the figure-8 row",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-b1-figure-8-row-theorem"
   ],
   "cites": [
-    "references/murakami-murakami2001",
-    "references/andersen-hansen2006",
-    "references/murakami2008-acta-vietnam",
-    "references/bloch2000",
-    "references/suslin1991",
-    "references/thurston1978"
+    "references/thurston1978",
+    "references/milnor1982"
   ],
   "tags": [
     "B1-discharge",
     "figure-8-knot",
-    "volume-conjecture-discharged",
-    "bloch-suslin",
-    "murakami-murakami",
-    "theorem-level",
-    "graded-mikusinski"
+    "temperley-lieb",
+    "quantum-dilogarithm"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.B1Figure8RowTheorem.b1_figure_8_row",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.FigureEightTraceEvaluation.trace_evaluation",
   "text": "b1-figure-8-row-theorem.md",
   "provenance": "authored"
 }

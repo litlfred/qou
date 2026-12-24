@@ -1,1 +1,2 @@
-import BraidKnotOctonion.PLMoiseGap
+import QOU.Transcendental.BraidKnotOctonion.PLMoiseGap
+import QOU.Transcendental.BraidKnotOctonion.PLMoiseGap.AmbientIsotopicLinkTypeEqOfMoiseBing

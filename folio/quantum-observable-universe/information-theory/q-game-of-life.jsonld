@@ -37,7 +37,7 @@
     "hadamard",
     "planck-time"
   ],
-  "leanRef": "qou:QOU.Information.qGameOfLife",
+  "leanRef": "qou:QOU.Information.qGameOfLife_reversible_and_well_defined",
   "text": "q-game-of-life.md",
   "leanSource": "q-game-of-life.lean",
   "provenance": "authored"

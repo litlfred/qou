@@ -1,0 +1,48 @@
+74 I, 3. Die Fundamentalaufgaben,
+
+ihnen sind, und zwar auf folgende Weise: Unter n eine beliebige
+
+Function von Z verstanden, eliminire man allgemein zwischen vn 4 ß
+
+und seinem ersten, zweiten und dritten Differentialquotienten die 3.Con-
+stanten @: ß:y:0. So gewinnen wir einen Differentiälausdruck dritten
+Grades, welcher bei beliebigen linearen Transformationen von n ungeändert
+bleibt. Indem wir jetzt für n unser 2 substituiren, wird dieser' Diffe-
+rentialausdruck, wegen der erwähnten Eigenschaft der N Functions-
+zweige von 2, unabhängig von dem Zweige, den wir auswählen mögen,
+einen bestimmten Werth annehmen. Daher ist für m =z besagter
+Differentialausdruck eine eindeutige Function von Z, und also auch (weil
+2 in Z algebraisch ist) eine rationale Function von Z. Indem wir ihn
+der geeigneten rationalen Function von Z gleich setzen, haben wir
+die in Aussicht genommene Differentialgleichung dritter Ordnung, der
+n=» als Partieularlösung genügt.
+
+Es handelt sich zunächst darum, den betreffenden Differentialausdruck
+
+dritter Ordnung wirklich zu bilden. Sei $= at, oder, wie wir
+en— an +dg— B—=0,
+so folgt durch successives Differentiiren nach Z:
+va tn) un +9 —0,
+ymctme tn) —an +0,
+POT H STEHE HEN) un” +" 0.
+In den drei so gewonnenen Gleichungen ist ß von selbst in Wegfall
+
+gekommen; die Elimination der anderen Constanten gibt nach leichter
+Reduction:
+
+schreiben wollen:
+
+0 a
+0= EL en Ze BP
+rt
+oder auch, unter Trennung der Variabelen:
+AN 3 (m\8
+er (?) -7-:(7) "
+Der gesuchte Differentialausdruck ist also:
+(22) 7-37);
+7 2\m)?’
+wir werden denselben in der Folge mit [n], oder auch mit [n], bezeichnen*‘).
+
+j *) Nach einer Mittheilung, welche ich Hrn. Schwarz verdanke, kommt dieser
+Ausdruck bereits in Lagrange’s Untersuchungen über conforme Abbildung vor
+(Sur la construction des cartes geographiques, Nouveaux Memoires de l’Acad6mie

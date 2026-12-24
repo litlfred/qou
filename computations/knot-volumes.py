@@ -16,6 +16,9 @@ Output:
 Dependencies:
     pip install snappy
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -38,12 +41,31 @@ from qou_substrate.witness import declared_tolerance as _tol  # noqa: E402
 try:
     import snappy
 except ImportError:
-    print("ERROR: snappy not installed. Run: pip install snappy", file=sys.stderr)
-    sys.exit(1)
+    # No hard exit: without SnapPy the hyperbolic entries are still checked
+    # against the substrate registry's closed-form / high-precision volumes
+    # (`substrate/knot_volumes.vol_at`), which are computed independently of
+    # the "expected" literals below. The non-hyperbolic entries are reported
+    # as unchecked, and NO witness is written: the cited witness records a
+    # SnapPy run, and a weaker run must not overwrite it.
+    snappy = None
 
 
 # 8·G from the substrate registry, as binary64: this registry compares in float.
 from knot_volumes import VOL_BORROMEAN_F64 as _EIGHT_CATALAN  # noqa: E402
+
+
+def _vol_5_2_closed_form() -> float:
+    """Exact Vol(5_2) = 3·D(z) where z (Im > 0) solves z³ − z² + 1 = 0 (Cardano)."""
+    import mpmath as _mp
+    with _mp.workdps(50):
+        u = -_mp.cbrt((25 - 3 * _mp.sqrt(69)) / 54)
+        v = -_mp.cbrt((25 + 3 * _mp.sqrt(69)) / 54)
+        z = _mp.mpf(1) / 3 - (u + v) / 2 + 1j * _mp.sqrt(3) / 2 * (u - v)
+        d_z = _mp.im(_mp.polylog(2, z)) + _mp.arg(1 - z) * _mp.log(abs(z))
+        return float(3 * d_z)
+
+
+_VOL_5_2_CLOSED_FORM = _vol_5_2_closed_form()
 
 
 # ── Registry: knot → expected volume ─────────────────────────────
@@ -84,7 +106,7 @@ KNOT_REGISTRY = [
         # the muon's identity with the Higgs that gives it mass.
         "name": "Vol(4_1) — figure-eight (Higgs field / mass mechanism)",
         "manifold": "4_1",
-        "expected": 2.02988321281931,
+        "expected": _NI.VOL_4_1_14DP,
         "tolerance": _tol(1e-10),
         "source": "OEIS A091518, 2·Cl₂(π/3) = 6Λ(π/3)",
         "unit": "volume",
@@ -113,9 +135,9 @@ KNOT_REGISTRY = [
     {
         "name": "Vol(5_2) — three-twist (strange quark)",
         "manifold": "5_2",
-        "expected": 2.82812208832975,
+        "expected": _VOL_5_2_CLOSED_FORM,
         "tolerance": _tol(1e-10),
-        "source": "SnapPy census",
+        "source": "3·D(z_{5_2}) exact Bloch-Wigner closed form (z³−z²+1=0, Cardano)",
         "unit": "volume",
         "particle": "strange",
     },
@@ -180,6 +202,7 @@ MASS_ASSERTIONS = [
     },
     {
         "name": "substrate q from Vol(4_1) and m_μ/m_e",
+        # reference-literal-intentional: coarse 5-sig-fig check (tol 1e-3) on forward-derived CAL-2 output q; importing q_parameter here would falsify q0Anchor='independent'.
         "expected": 1.10997,
         "tolerance": _tol(0.001),
         "source": "QOU derivation (Ch11)",
@@ -187,7 +210,10 @@ MASS_ASSERTIONS = [
     },
     {
         "name": "ℏ_q = 1 - 1/q",
-        "expected": 0.09905,
+        # Derived from the coarse q check above, not typed: the literal was
+        # 0.09905, which is 1 - 1/q for NEITHER pin (both give 0.09908) and
+        # sat 3e-5 off the computed value inside a 1e-3 tolerance (qou-q2xx).
+        "expected": round(1 - 1 / 1.10997, 5),
         "tolerance": _tol(0.001),
         "source": "QOU definition (Ch1)",
         "unit": "dimensionless",
@@ -196,17 +222,38 @@ MASS_ASSERTIONS = [
 
 
 def compute_volume(manifold_name: str) -> float:
-    """Compute hyperbolic volume of a knot/link complement via SnapPy."""
+    """Compute hyperbolic volume of a knot/link complement via SnapPy.
+
+    Without SnapPy, returns the substrate registry volume
+    (`knot_volumes.vol_at`) for a hyperbolic entry it knows, and None for one
+    it does not (the torus knots/links, whose volume 0 is not computed there).
+    A SnapPy failure on both the Manifold and the Link route now raises: it
+    used to return 0.0, which silently "passed" every expected-0 entry.
+    """
+    if snappy is None:
+        from knot_volumes import vol_at  # noqa: E402
+        try:
+            return float(vol_at(manifold_name))  # registry compares in float
+        except KeyError:
+            return None
+    if manifold_name == "0_1":
+        # The unknot complement is a solid torus: not hyperbolic, volume 0, and
+        # SnapPy has no census entry for it (both routes raise). Before the
+        # raise below existed, the blanket `except: return 0.0` produced this
+        # same 0 for it by accident.
+        return 0.0
     try:
         M = snappy.Manifold(manifold_name)
         return float(M.volume())
-    except Exception:
+    except Exception as e_manifold:
         # Some manifolds may need Link instead of Manifold
         try:
             M = snappy.Link(manifold_name)
             return float(M.complement().volume())
-        except Exception:
-            return 0.0
+        except Exception as e_link:
+            raise RuntimeError(
+                f"SnapPy could not build {manifold_name!r}: Manifold -> "
+                f"{e_manifold!r}; Link -> {e_link!r}") from e_link
 
 
 def main():
@@ -215,9 +262,14 @@ def main():
     all_passed = True
 
     # ── Knot volumes ──────────────────────────────────────────
+    unchecked = []
     for entry in KNOT_REGISTRY + LINK_REGISTRY:
         computed = compute_volume(entry["manifold"])
         expected = entry["expected"]
+        if computed is None:
+            unchecked.append(entry["name"])
+            print(f"  SKIP (needs SnapPy): {entry['name']}")
+            continue
         tol = entry["tolerance"]
         passed = abs(computed - expected) <= float(tol)  # _tol may return a str
 
@@ -276,6 +328,16 @@ def main():
         })
 
     duration_ms = int((time.monotonic() - start) * 1000)
+
+    if snappy is None:
+        print("\nSnapPy is not installed: hyperbolic volumes were checked "
+              "against the substrate registry (substrate/knot_volumes.py); "
+              f"{len(unchecked)} non-hyperbolic entries were NOT checked "
+              f"({', '.join(unchecked)}).")
+        print("Witness NOT written (the cited witness records a SnapPy run). "
+              "To re-stamp it: pip install snappy, then re-run.")
+        print(f"All checked passed: {all_passed} ({len(assertions)} assertions)")
+        sys.exit(0 if all_passed else 1)
 
     # ── Write witness ─────────────────────────────────────────
     witness = {

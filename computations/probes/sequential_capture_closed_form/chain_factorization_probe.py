@@ -34,7 +34,7 @@ def ratio(order, v):
     return T.sweep_trace(T.atom_program(order, bonds, v, lazy_c=True), R)[0] / f
 
 
-out = {"bean": "qou-sv7h", "q": "3/2 (exact fmpq)", "convention": "D (TL quotient)", "variants": {}}
+out = {"q0Anchor": "independent", "bean": "qou-sv7h", "q": "3/2 (exact fmpq)", "convention": "D (TL quotient)", "variants": {}}
 for v in ("over", "under"):
     rho2 = {a + b: ratio(a + b, v) for a in "pn" for b in "pn"}
     receiver_only = rho2["pp"] == rho2["np"] and rho2["pn"] == rho2["nn"]

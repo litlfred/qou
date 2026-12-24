@@ -14,7 +14,7 @@ namespace QOU.BringsSurface.GenusFourFromGermStabilisers
 
 open MulAction Filter Topology
 open QOU.BringsSurface.RiemannHurwitzCellular
-open QOU.RiemannSurface.GermStabiliserCyclic
+open GermStabiliserCyclic
 
 /-- **Genus 4 from germ actions at the fixed points.** As above, with cyclicity of each vertex
 stabiliser derived from an effective germ action at its point (M1b). The germ actions are the

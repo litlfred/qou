@@ -7,6 +7,8 @@ description: >-
   5-minute idle trigger into a reusable skill. Use whenever blocked on an async
   wait with no substantive output to produce.
 roles: [reader]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # idle-backlog

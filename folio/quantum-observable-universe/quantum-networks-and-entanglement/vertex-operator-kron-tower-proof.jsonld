@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-vertex-operator-kron-tower",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:vertex-operator-kron-tower",
+  "kind": "proof",
+  "title": "Proof of the Kron-tower proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-kron-tower",
+    "papers/quantum-observable-universe/blocks/def-vertex-operator",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.peeled_pivot_defect",
+  "text": "vertex-operator-kron-tower-proof.md",
+  "provenance": "authored"
+}

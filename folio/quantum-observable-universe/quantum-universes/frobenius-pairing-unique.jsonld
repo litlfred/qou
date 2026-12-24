@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Uniqueness of the Frobenius pairing",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/prop-frobenius-pairing-exists"
   ],
   "proofs": [
@@ -24,7 +25,7 @@
     "frobenius-pairing",
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.FrobeniusHopfData.frobeniusForm_unique_of_schur",
+  "leanRef": "qou:QOU.frobenius_pairing_unique",
   "text": "frobenius-pairing-unique.md",
   "leanSource": "frobenius-pairing-unique.lean",
   "provenance": "authored"

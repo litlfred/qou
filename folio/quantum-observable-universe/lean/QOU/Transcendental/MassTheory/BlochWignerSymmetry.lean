@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
+import QOU.Core.IdealTetrahedronShapeCycle
 
 /-!
 # QOU.Archimedean.BlochWignerSymmetry — the cyclic symmetry of `D`
@@ -49,46 +50,23 @@ Archimedean (ℂ → ℝ).
 
 -- Ref: [thurston1978] ideal tetrahedra and their three shape parameters
 -- Ref: [zagier1986] the Bloch–Wigner dilogarithm
+
+Archimedean step: T3 `BlochWigner_lob_inv`. The remaining 3 statement(s) of this file are one per module in the `BlochWignerSymmetry/` chain; import `QOU.Transcendental.MassTheory.BlochWignerSymmetry.BlochWignerLobConjInv` for all of them.
+
 -/
 
 namespace QOU.Archimedean
+open _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 open Complex
 
-/-! ## The three field identities
+/-! ## The three shape identities (algebraic, `QOU.Core`)
 
-Everything below rests on these. They are `field_simp`/`ring` facts about the
-order-3 Möbius map `z ↦ 1 − 1/z`, with no complex analysis in sight. -/
-
-/-- Under `w = 1 − 1/z`, the "one minus" slot returns `1/z`. -/
-theorem one_sub_mobius (z : ℂ) : 1 - (1 - 1 / z) = 1 / z := by ring
-
-/-- Under `w = 1 − 1/z`, the second shape parameter returns `z` itself.
-This is the step that closes the 3-cycle. -/
-theorem inv_one_sub_mobius (z : ℂ) (hz : z ≠ 0) :
-    1 / (1 - (1 - 1 / z)) = z := by
-  rw [one_sub_mobius]
-  field_simp
-
-/-- Under `w = 1 − 1/z`, the third shape parameter returns `1/(1−z)`.
-
-Note the shape of the proof: rewrite `1 − 1/z` as `(z−1)/z` **first**, so the
-nested division becomes a single quotient and `field_simp` has the non-vanishing
-facts it needs already in hand. Trying to `field_simp` the nested form directly
-asks it to discharge `1 − 1/z ≠ 0` on its own.
-
-**Both** orientations of the non-vanishing fact have to be in context. `field_simp`
-matches hypotheses syntactically, so `z − 1 ≠ 0` does not discharge the `(1 − z)⁻¹`
-that the right-hand side contributes: with only that one, the goal reduces to
-`-1 = z * (1 - z)⁻¹ - (1 - z)⁻¹` and stalls there. -/
-theorem one_sub_inv_mobius (z : ℂ) (hz : z ≠ 0) (hz1 : z ≠ 1) :
-    1 - 1 / (1 - 1 / z) = 1 / (1 - z) := by
-  have hz1' : z - 1 ≠ 0 := sub_ne_zero.mpr hz1
-  have h1z : (1 : ℂ) - z ≠ 0 := sub_ne_zero.mpr (Ne.symm hz1)
-  have hzm : (1 : ℂ) - 1 / z = (z - 1) / z := by field_simp
-  rw [hzm, one_div_div]
-  field_simp
-  ring
+Everything below rests on `1 − w = 1/z`, `1/(1 − w) = z`, `1 − 1/w = 1/(1 − z)` for the
+order-3 Möbius map `w = 1 − 1/z`. They hold over any commutative ring for admissible
+shapes (`z`, `1 − z` units) and are proved in `QOU.Core.IdealTetrahedronShapeCycle`; at
+`ℂ` they are read off through `Ring.inverse = Inv.inv` where they are used. -/
 
 /-! ## The angles are permuted, not recomputed -/
 
@@ -100,13 +78,20 @@ theorem tetAngle₁_mobius (z : ℂ) : tetAngle₁ (1 - 1 / z) = tetAngle₃ z :
 theorem tetAngle₂_mobius (z : ℂ) (hz : z ≠ 0) :
     tetAngle₂ (1 - 1 / z) = tetAngle₁ z := by
   unfold tetAngle₂ tetAngle₁
-  rw [inv_one_sub_mobius z hz]
+  have h : (1 : ℂ) / (1 - (1 - 1 / z)) = z := by
+    simpa only [Ring.inverse_eq_inv', one_div] using
+      QOU.Core.IdealTetrahedronShapeCycle.inverse_one_sub_mobius (isUnit_iff_ne_zero.2 hz)
+  rw [h]
 
 /-- `tetAngle₃` of the rotated shape is `tetAngle₂` of the original. -/
 theorem tetAngle₃_mobius (z : ℂ) (hz : z ≠ 0) (hz1 : z ≠ 1) :
     tetAngle₃ (1 - 1 / z) = tetAngle₂ z := by
   unfold tetAngle₃ tetAngle₂
-  rw [one_sub_inv_mobius z hz hz1]
+  have h : (1 : ℂ) - 1 / (1 - 1 / z) = 1 / (1 - z) := by
+    simpa only [Ring.inverse_eq_inv', one_div] using
+      QOU.Core.IdealTetrahedronShapeCycle.one_sub_inverse_mobius (isUnit_iff_ne_zero.2 hz)
+        (isUnit_iff_ne_zero.2 (sub_ne_zero.2 (Ne.symm hz1)))
+  rw [h]
 
 /-! ## The symmetry -/
 
@@ -185,51 +170,5 @@ theorem BlochWigner_lob_inv {z : ℂ} (hz : z.im ≠ 0) :
     Lob_neg, Lob_neg, Lob_neg]
   ring
 
-/-! ## And the third: conjugation
-
-`z ↦ z̄` is the *other* orientation reversal. Unlike inversion it does not
-permute the three angles at all — it negates each one where it stands — so the
-proof is one line shorter and the sign is the same. Both are needed: the `5₂`
-bridge reaches the corpus's triangulation shape `y₊` from Ohtsuki's `y₀` by
-composing them, `y₊ = conj (1/y₀)`. -/
-
-/-- `arg z̄ = −arg z` off the real axis, discharging the same branch-cut `if`. -/
-theorem arg_conj_of_im_ne_zero {z : ℂ} (hz : z.im ≠ 0) :
-    ((starRingEnd ℂ) z).arg = -z.arg := by
-  rw [Complex.arg_conj, if_neg (arg_ne_pi_of_im_ne_zero hz)]
-
-/-- **`D` is odd under conjugation**: `D(z̄) = −D(z)` for `z` off the real axis.
-
-Conjugation commutes with all three Möbius maps (`1 − z̄ = conj (1 − z)`,
-`1/(1 − z̄) = conj (1/(1 − z))`, `1 − 1/z̄ = conj (1 − 1/z)`), because they have
-*real* coefficients. So each angle is negated in place and `Λ` is odd.
-
-This is the formal content of the remark in `FiveTwoOhtsukiBridge` that the
-conjugation half of the two-cubic reconciliation is `D(z̄) = −D(z)`. -/
-theorem BlochWigner_lob_conj {z : ℂ} (hz : z.im ≠ 0) :
-    BlochWigner_lob ((starRingEnd ℂ) z) = -BlochWigner_lob z := by
-  have h1z : ((1 : ℂ) - z).im ≠ 0 := by simpa using hz
-  have h2 : ((1 : ℂ) / (1 - z)).im ≠ 0 := one_div_im_ne_zero h1z
-  have h3 : ((1 : ℂ) - 1 / z).im ≠ 0 := by simpa using one_div_im_ne_zero hz
-  have c1 : (1 : ℂ) - (starRingEnd ℂ) z = (starRingEnd ℂ) (1 - z) := by simp
-  have c2 : (1 : ℂ) / ((starRingEnd ℂ) (1 - z)) = (starRingEnd ℂ) (1 / (1 - z)) := by simp
-  have c3 : (1 : ℂ) - 1 / ((starRingEnd ℂ) z) = (starRingEnd ℂ) (1 - 1 / z) := by simp
-  unfold BlochWigner_lob tetAngle₁ tetAngle₂ tetAngle₃
-  rw [c1, c2, c3, arg_conj_of_im_ne_zero hz, arg_conj_of_im_ne_zero h2,
-    arg_conj_of_im_ne_zero h3, Lob_neg, Lob_neg, Lob_neg]
-  ring
-
-/-- **`D(conj (1/z)) = D(z)`** — the two orientation reversals compose back to
-the identity on `D`.
-
-This is the step that connects Ohtsuki's shape `y₀` (a root of `y³ − 3y² + 2y −
-1` in the *upper* half plane) to the corpus's triangulation shape `y₊` (a root
-of the reciprocal cubic `y³ − 2y² + 3y − 1`, also upper): the reciprocal drops
-into the lower half plane, and conjugation lifts it back. Measured,
-`y₊ = 0.7849201454990266… + 1.3071412786820454…i = conj (1/y₀)`, and both give
-`D = 0.9427073627769277…`. -/
-theorem BlochWigner_lob_conj_inv {z : ℂ} (hz : z.im ≠ 0) :
-    BlochWigner_lob ((starRingEnd ℂ) (1 / z)) = BlochWigner_lob z := by
-  rw [BlochWigner_lob_conj (one_div_im_ne_zero hz), BlochWigner_lob_inv hz, neg_neg]
 
 end QOU.Archimedean

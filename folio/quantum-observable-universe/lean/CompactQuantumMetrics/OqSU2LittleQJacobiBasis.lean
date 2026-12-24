@@ -46,7 +46,7 @@ namespace QOU.AlgebraicSubstrate.OqSU2
 
 open Polynomial Finset
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] [IsDomain K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -104,19 +104,29 @@ theorem lapX_mem (k : ℕ) : lapX q k ∈ degreeLT K (k + 1) := by
   | succ k =>
     exact Submodule.add_mem _ (CX_mem _ (by omega)) (CX_mem _ (by omega))
 
+private lemma degreeLT_le_of_X_pow {K : Type*} [Semiring K] {n : ℕ} {W : Submodule K K[X]}
+    (h : ∀ k < n, (X : K[X]) ^ k ∈ W) : degreeLT K n ≤ W := by
+  intro P hP
+  have hsum : P = ∑ k ∈ Finset.range n, P.coeff k • (X : K[X]) ^ k := by
+    ext j
+    simp only [finset_sum_coeff, coeff_smul, coeff_X_pow, smul_eq_mul, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq, Finset.mem_range]
+    split_ifs with hj
+    · rfl
+    · exact coeff_eq_zero_of_degree_lt
+        ((mem_degreeLT.mp hP).trans_le (by exact_mod_cast not_lt.mp hj))
+  rw [hsum]
+  exact W.sum_mem fun k hk => W.smul_mem _ (h k (Finset.mem_range.mp hk))
+
 /-- `(L − lam m)` maps degree `≤ m` into degree `< m`. -/
 theorem Lp_sub_mem (m : ℕ) {P : K[X]} (hP : P ∈ degreeLT K (m + 1)) :
     Lp q P - lam q m • P ∈ degreeLT K m := by
-  classical
   let M : K[X] →ₗ[K] K[X] := Lp q - lam q m • LinearMap.id
   have hM : ∀ R, M R = Lp q R - lam q m • R := fun R => rfl
   suffices h : degreeLT K (m + 1) ≤ (degreeLT K m).comap M by
     have := h hP; rwa [Submodule.mem_comap, hM] at this
-  rw [degreeLT_eq_span_X_pow, Submodule.span_le]
-  intro x hx
-  simp only [coe_image, coe_range, Set.mem_image, Set.mem_Iio] at hx
-  obtain ⟨k, hk, rfl⟩ := hx
-  rw [SetLike.mem_coe, Submodule.mem_comap, hM, Lp_X_pow]
+  refine degreeLT_le_of_X_pow fun k hk => ?_
+  rw [Submodule.mem_comap, hM, Lp_X_pow]
   rcases Nat.lt_or_ge k m with hkm | hkm
   · exact Submodule.sub_mem _ ((degreeLT_mono hkm) (lapX_mem q k))
       (Submodule.smul_mem _ _ (X_pow_mem hkm))
@@ -257,28 +267,55 @@ theorem coeff_jacobiPoly_ne_zero (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 
   intro k hk
   exact sub_ne_zero.mpr (lam_injective_of_not_root q hp (mem_range.mp hk))
 
+/-- **Eigenvalue gaps are units** when every `1 − q^{2(m+1)}` is (over a field: `q²` not a
+root of unity, where this is `lam_injective_of_not_root`). -/
+theorem lam_sub_isUnit (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1))) {k n : ℕ}
+    (hkn : k < n) : IsUnit (lam q n - lam q k) := by
+  set p : K := (q : K) * q
+  have hp0 : IsUnit p := by simp [p]
+  have hm1 : ∀ m : ℕ, IsUnit (p ^ (m + 1) - 1) := fun m => by
+    rw [show p ^ (m + 1) - 1 = -(1 - p ^ (m + 1)) by ring]; exact (hu m).neg
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt hkn
+  have en := lam_mul_eq q (k + d + 1)
+  have ek := lam_mul_eq q k
+  set u := p ^ k
+  set v := p ^ (d + 1)
+  have hu' : p ^ (k + d + 1) = u * v := by rw [add_assoc, pow_add]
+  have hu1 : p ^ (k + d + 1 + 1) = p * u * v := by rw [pow_succ, hu']; ring
+  have hk1 : p ^ (k + 1) = p * u := by rw [pow_succ]; ring
+  rw [hu', hu1] at en
+  rw [hk1] at ek
+  have key : (lam q (k + d + 1) - lam q k) * ((p - 1) ^ 2 * u * v) =
+      p * ((v - 1) * (p * u ^ 2 * v - 1)) := by
+    linear_combination en - v * ek
+  have hw : p * u ^ 2 * v - 1 = p ^ (2 * k + d + 1 + 1) - 1 := by
+    simp only [u, v]; ring
+  have hR : IsUnit (p * ((v - 1) * (p * u ^ 2 * v - 1))) :=
+    hp0.mul ((hm1 d).mul (hw ▸ hm1 _))
+  rw [← key] at hR
+  exact isUnit_of_mul_isUnit_left hR
+
 /-! ## Exhaustiveness -/
 
 /-- **The little q-Jacobi polynomials span `K[X]`.** -/
-theorem jacobiPoly_span (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) :
+theorem jacobiPoly_span (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1))) :
     Submodule.span K (Set.range (jacobiPoly q)) = ⊤ := by
-  classical
   set S := Submodule.span K (Set.range (jacobiPoly q))
   have hlt : ∀ n, degreeLT K n ≤ S := by
     intro n
     induction n with
     | zero => intro P hP; rw [eq_zero_of_mem_degreeLT_zero hP]; exact S.zero_mem
     | succ n ih =>
-      rw [degreeLT_eq_span_X_pow, Submodule.span_le]
-      intro x hx
-      simp only [coe_image, coe_range, Set.mem_image, Set.mem_Iio] at hx
-      obtain ⟨k, hk, rfl⟩ := hx
+      refine degreeLT_le_of_X_pow fun k hk => ?_
       rcases Nat.lt_or_ge k n with hkn | hkn
       · exact ih (X_pow_mem hkn)
       · have hk' : k = n := by omega
         subst hk'
         set c := (jacobiPoly q k).coeff k
-        have hc : c ≠ 0 := coeff_jacobiPoly_ne_zero q hp k
+        have hc : IsUnit c := by
+          show IsUnit ((jacobiPoly q k).coeff k)
+          rw [coeff_jacobiPoly, IsUnit.prod_iff]
+          intro j hj; exact lam_sub_isUnit q hu (mem_range.mp hj)
         have hrest : jacobiPoly q k - c • X ^ k ∈ degreeLT K k := by
           rw [mem_degreeLT, degree_lt_iff_coeff_zero]
           intro m hm
@@ -289,9 +326,9 @@ theorem jacobiPoly_span (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) :
           · have : m = k := by omega
             subst this
             rw [coeff_sub, coeff_smul, coeff_X_pow, if_pos rfl, smul_eq_mul, mul_one, sub_self]
-        have hx : (X ^ k : K[X]) = c⁻¹ • (jacobiPoly q k - (jacobiPoly q k - c • X ^ k)) := by
-          rw [sub_sub_cancel, smul_smul, inv_mul_cancel₀ hc, one_smul]
-        rw [SetLike.mem_coe, hx]
+        have hx : (X ^ k : K[X]) = ((hc.unit⁻¹ : Kˣ) : K) • (jacobiPoly q k - (jacobiPoly q k - c • X ^ k)) := by
+          rw [sub_sub_cancel, smul_smul, IsUnit.val_inv_mul, one_smul]
+        rw [hx]
         exact S.smul_mem _ (S.sub_mem (Submodule.subset_span ⟨k, rfl⟩) (ih hrest))
   rw [eq_top_iff]
   intro P _
@@ -304,33 +341,34 @@ theorem lap_ev_jacobiPoly (n : ℕ) :
     lap q (ev q (jacobiPoly q n)) = lam q n • ev q (jacobiPoly q n) := by
   rw [← ev_Lp, Lp_jacobiPoly, map_smul]
 
-theorem haarState_jacobiPoly_orthogonal (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1)
+theorem haarState_jacobiPoly_orthogonal (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
     {m n : ℕ} (hmn : m ≠ n) :
     haarState q (ev q (jacobiPoly q m) * ev q (jacobiPoly q n)) = 0 := by
-  have hq : ∀ n, qSqNum q n ≠ 0 := qSqNum_ne_zero_of_not_root q hp
-  refine haarState_eigen_orthogonal q hq (lap_ev_jacobiPoly q m) (lap_ev_jacobiPoly q n) ?_
+  have hp := not_root_of_isUnit_one_sub hu
+  refine haarState_eigen_orthogonal q (qSqNum_isUnit q hu) (lap_ev_jacobiPoly q m) (lap_ev_jacobiPoly q n) ?_
   rcases Nat.lt_or_gt_of_ne hmn with h | h
   · exact (lam_injective_of_not_root q hp h).symm
   · exact lam_injective_of_not_root q hp h
 
 /-- **Nonzero norms.** `h(p_n²) ≠ 0`. -/
-theorem haarState_jacobiPoly_sq_ne_zero (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (n : ℕ) :
+theorem haarState_jacobiPoly_sq_ne_zero (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
+    (n : ℕ) :
     haarState q (ev q (jacobiPoly q n) * ev q (jacobiPoly q n)) ≠ 0 := by
   intro h0
   have hall : ∀ Q : K[X], haarState q (ev q (jacobiPoly q n) * ev q Q) = 0 := by
     intro Q
     have hQ : Q ∈ Submodule.span K (Set.range (jacobiPoly q)) := by
-      rw [jacobiPoly_span q hp]; trivial
+      rw [jacobiPoly_span q hu]; trivial
     induction hQ using Submodule.span_induction with
     | mem x hx =>
       obtain ⟨m, rfl⟩ := hx
       by_cases hmn : n = m
       · subst hmn; exact h0
-      · exact haarState_jacobiPoly_orthogonal q hp hmn
+      · exact haarState_jacobiPoly_orthogonal q hu hmn
     | zero => simp
     | add x y _ _ hx hy => rw [map_add, mul_add, map_add, hx, hy, add_zero]
     | smul a x _ hx => rw [map_smul, mul_smul_comm, map_smul, hx, smul_zero]
-  have hz := cartan_pairing_nondegenerate' q hp _ hall
-  exact coeff_jacobiPoly_ne_zero q hp n (by rw [hz, coeff_zero])
+  have hz := cartan_pairing_nondegenerate' q hu _ hall
+  exact coeff_jacobiPoly_ne_zero q (not_root_of_isUnit_one_sub hu) n (by rw [hz, coeff_zero])
 
 end QOU.AlgebraicSubstrate.OqSU2

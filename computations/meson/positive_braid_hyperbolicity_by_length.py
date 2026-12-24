@@ -44,6 +44,13 @@ controls are checked against their exact known values.
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_COMP_ROOT = next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"
+_ni_sys.path.insert(0, str(_COMP_ROOT))
+import _path_bridge as _pb  # noqa: E402, F401
+from named_inputs import NI as _NI  # noqa: E402
+from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
 import itertools
 import warnings
@@ -72,8 +79,8 @@ DICTIONARY = {6: "pion   (u-bar 3 + d 3)",
 #: (word, label, expected volume) -- exact known values, checked before trusting
 #: anything else this probe prints.
 CONTROLS = [
-    ([1, -2, 1, -2, 1, -2], "Borromean (s0 s1^-1)^3", 7.32772475342),
-    ([1, -2, 1, -2], "figure-eight 4_1", 2.02988321282),
+    ([1, -2, 1, -2, 1, -2], "Borromean (s0 s1^-1)^3", _NI.VOL_BORROMEAN_11DP),
+    ([1, -2, 1, -2], "figure-eight 4_1", _NI.VOL_4_1_11DP),
 ]
 
 PION = [1, 2, 1, 2, 2, 1]          # (s0 s1)^2 s1 s0, the corpus meson braid
@@ -85,7 +92,8 @@ MIXED_GENS = (1, -1, 2, -2)
 #: target table.  Quoted only to ask whether the mixed-sign range BRACKETS it --
 #: see the warning in the verdict about why nearest-point selection is not a
 #: result.
-PION_TARGET = 2.681392089
+_Q0_85 = q_at(85)
+PION_TARGET = float((M_PI_PM_MEV_VALIDATION / M_E_MEV) * (1 - 1 / _Q0_85) ** 2)
 
 
 def closure_volume(word):

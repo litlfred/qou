@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "saito2014-qboson",
+  "library": {
+    "docId": "arxiv-1411.7824v1",
+    "dir": "library/arxiv-1411.7824v1",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "Quantized coordinate rings, PBW-type bases and $q$-boson algebras",
+  "author": [
+    {
+      "family": "Saito",
+      "given": "Yoshihisa"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1411.7824",
+  "note": "arXiv:1411.7824. Ingested at library/arxiv-1411.7824v1/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v1 (28 Nov 2014); journal data not verified here. Uniform proof of the Kuniba–Okado–Yamada theorem via Kashiwara's q-boson algebra B_q(g) (the algebra used to build the crystal B(∞)) and the Drinfeld pairing: F_i ≅ U_q^+(g) as B_q(g)-modules (Thm 4.2.5), PBW basis = natural Fock basis (Thm 4.3.2)."
+}

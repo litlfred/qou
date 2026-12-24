@@ -10,6 +10,6 @@
 | QU-3b | $\mathrm{tr}_M(w \sigma_n) = z\,\mathrm{tr}_M(w),\; \mathrm{tr}_M(w\sigma_n^{-1}) = z_-\mathrm{tr}_M(w)$ | Markov II |
 | QU-4a | $[L_{-1}, a_m] = -ma_{m-1}$ | Translation |
 | QUO-1 | $\det G\rvert_{\mathrm{TL}_n(q)} \neq 0$ ($\det G = 0$ on $H_n$ for $n \geq 3$) | Quotient non-degeneracy |
-| QUO-2 | $\sigma_i w \sigma_i^{-1} = w\forall i \Rightarrow w \in R$ | Observability |
+| QUO-2 | $\sigma_i w \sigma_i^{-1} = w\forall i \Leftrightarrow w \in Z(H_n)$ | Observability |
 | QUO-3b | $\sum_{i<j} \mathrm{tr}_M([\sigma_i,\sigma_j][\sigma_i,\sigma_j]^{\dagger}) = 0$ | $c_2 = 0$ |
 | QUO-4 | $\epsilon \circ \Lambda^2 g_V = \epsilon$ | Volume |

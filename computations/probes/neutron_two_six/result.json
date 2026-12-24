@@ -1,0 +1,28 @@
+{
+  "D1": {
+    "release_at_q1": "1",
+    "per_state_at_q1": "8/3",
+    "corrected_classical_value": "2",
+    "ruled_classical_value": "2"
+  },
+  "D2": {
+    "per_state_eq_8over3_times_release": true,
+    "corrected_over_share": "(q**2 + 1)**6/(24*q**6)"
+  },
+  "D3_residual_pct_by_k": {
+    "0": "-3.20222",
+    "1": "-2.67482",
+    "2": "-2.14455",
+    "3": "-1.61139",
+    "4": "-1.07533",
+    "5": "-0.536342",
+    "6": "0.00557927",
+    "7": "0.550453",
+    "8": "1.0983",
+    "9": "1.64912"
+  },
+  "D3_hits": [
+    "6"
+  ],
+  "D1_no_normalisation_double_count": true
+}

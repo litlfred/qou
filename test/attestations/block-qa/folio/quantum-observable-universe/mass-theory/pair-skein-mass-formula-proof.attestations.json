@@ -291,6 +291,57 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. Current prf is 3 sentences: 'a double application of the Skein relation yields S_ab = (q mu_a + q^-1 mu_b)/(q^1/2 + q^-1/2)' with no computation shown, then m_N = S_12 + S_13 + S_23. The prf itself says the denominator 'is not derived' and is the reciprocal of the excised convention-C weight, so the argument holds only in the convention-C frame. Further gaps: the decomposition of the Borromean braid into three crossing pairs each contributing additively is asserted, not derived from the Hecke/Markov structure; mu_a ('dressed quark Skein mass ... strong-field dressing from the Hopf-link interaction') is undefined in the proof; additivity of mass over crossing pairs is a physical premise. The lemma is therefore unproved; the diff since the last review only reflowed the text. No direct ruling conflict, but the 'quark strand' masses mu_a are not tied to the owner-ruled up-quark-as-unknot-strand form."
+      },
+      {
+        "field_hash": {
+          "md": "3da06551cec6",
+          "ts": "9a6ac3f9b883"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:17:09.000Z",
+        "reviewed_sha": "73082e8e76457f888406eb509b787d5eeeeedffc",
+        "evidence": "Re-read in full. The earlier objection (no computation, underived convention-C denominator) is fixed: the proof now rewrites sigma^{-1} = sigma - h in H_2(q) and evaluates the Markov trace at z = q^3/(q^2+1), giving (q^3 mu_a + q^{-1} mu_b)/(q^2+1), matching the sorry-free Lean pairMassD_closed / pair_skein_mass_formula_of_pairMassD; the q=1 limit and the exchange difference are derived. Remaining gap is in the statement: 'The total nucleon mass is' S_12 + S_13 + S_23 is presented as a consequence, but no argument shows the Markov trace of the three-strand Borromean braid splits additively over crossing pairs; the proof now says the sum is a definition. Needs a statement change (label the sum as the definition of the nucleon pair Skein mass, or a modelling assumption) to pass. mu_a (dressed strand mass) is also undefined in the statement."
+      },
+      {
+        "field_hash": {
+          "md": "48149500579d",
+          "ts": "9a6ac3f9b883"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:48:34.000Z",
+        "reviewed_sha": "d65d4e86c19bce479d5a39ac17fa9aafd644a992",
+        "evidence": "Statement restated (owner card): mu_a are named free scalar weights and m_N = sum of the three pair masses is stated as a definition. Every remaining claim is derived in the proof: sigma^{-1} = sigma - h from the quadratic relation, linearity of tr_M, z - h = q^{-1}/(q^2+1), the q = 1 mean, and the exchange identity via q^3 - q^{-1} = (q - q^{-1})(q^2+1)."
+      },
+      {
+        "field_hash": {
+          "md": "48149500579d",
+          "ts": "27f3ea8d397e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Statement restated (owner card): mu_a are named free scalar weights and m_N = sum of the three pair masses is stated as a definition. Every remaining claim is derived in the proof: sigma^{-1} = sigma - h from the quadratic relation, linearity of tr_M, z - h = q^{-1}/(q^2+1), the q = 1 mean, and the exchange identity via q^3 - q^{-1} = (q - q^{-1})(q^2+1)."
       }
     ],
     "da-lean-narrative-divergence": [

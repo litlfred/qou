@@ -1,1 +1,3 @@
-*For any closed braid $K$ with normal form $T_w \in H_{n(K)}(q)$ at $q$ in the generic locus, the :refterm[confinement level]{#confinement-level} $\ell(K, q)$ exists and is finite.*
+*Let $K$ be a closed braid with normal form $T_w \in H_{n(K)}(q)$ at $q$ in the generic locus, so that the central primitive idempotents $e_\lambda$, $\lambda \vdash n(K)$, of $H_{n(K)}(q)$ sum to $1$. Then $T_w$ lies in the top level $J^{m}(q)$ of the [confinement filtration](#def:confinement-level), and the :refterm[confinement level]{#confinement-level} $\ell(K, q) = \min\{\ell : T_w \in J^\ell(q)\}$ exists, is at most $m$, and is unique.*
+
+The membership $T_w \in J^{m}(q)$ comes from the definition: the filtration sums the Wedderburn blocks of $H_{n(K)}(q)$ by energy, and every block energy is at most the top value $E_m(q)$, so the top level is the whole algebra.

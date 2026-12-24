@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/connes-consani2020-weil-archimedean",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Weil positivity and trace formula, the archimedean place",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "arXiv 2006.13771v1; licence not recorded.",
+    "written_by": "Bost–Connes ingest thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "connes-consani2020-weil-archimedean",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/2006.13771v1.pdf",
+    "source_sha256": "b8e0b54ade8535cf3ca633d1ef325bfc5c793b407da577a83d111726935b58e0",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

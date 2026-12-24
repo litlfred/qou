@@ -53,11 +53,13 @@ import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps(50)
+from fractions import Fraction  # noqa: E402
+from closed_form_cuts import clausen2 as clausen2_cut  # noqa: E402
+set_compute_dps(80)
 
 from qou_substrate.constants import q_at  # mpmath-native proton pin; NOT the f64 `Q`
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
-from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION
+from codata_constants import M_E_MEV, M_N_MEV_VALIDATION, M_P_MEV_VALIDATION
 from codata_constants import M_C12_ATOMIC_MEV_VALIDATION, M_HE4_ATOMIC_MEV_VALIDATION  # noqa: E402  (AME registry)
 from mpmath import nstr as _ame_nstr  # noqa: E402  (AME registry, string form)
 
@@ -66,10 +68,10 @@ from mpmath import nstr as _ame_nstr  # noqa: E402  (AME registry, string form)
 # and every value below would carry it. `q_at` solves in mpmath at the same
 # (proton) pin. Flagged as the corpus's only `mpf(str(<f64>))` laundering
 # site by computations/f64_into_mpmath_audit.py.
-Q = q_at(50)
+Q = q_at(80)
 H = Q - 1 / Q
 Z_D = Q ** 3 / (Q ** 2 + 1)
-M_E, M_P, M_N = mp.mpf("0.51099895"), M_P_MEV_VALIDATION, M_N_MEV_VALIDATION
+M_E, M_P, M_N = +M_E_MEV, +M_P_MEV_VALIDATION, +M_N_MEV_VALIDATION
 ALPHA = M_E * 8 * mp.catalan
 BETA2 = -2 * (Q ** 2 + 1 + Q ** -2)
 BETA3 = H ** 2
@@ -332,7 +334,10 @@ def main() -> int:
     #       beta_2 = −2[3]_q, [3]_q re-derived as (q³−q⁻³)/(q−q⁻¹) rather than
     #                the expanded q²+1+q⁻²
     #       beta_3 = h_A²,   re-derived as q² − 2 + q⁻² rather than (q−1/q)²
-    G_series = mp.nsum(lambda k: (-1) ** k / (2 * k + 1) ** 2, [0, mp.inf])
+    # Second closed form for G: Cl₂(π/2) by its Bernoulli jet with proved
+    # remainder (closed_form_cuts; Lean Polylog/Clausen.lean), not the
+    # extrapolated Dirichlet-beta series sum.
+    G_series = clausen2_cut(Fraction(1, 2)).mid
     redrv = {
         "alpha": (ALPHA, M_E * 8 * G_series),
         "beta2": (BETA2, -2 * (Q ** 3 - Q ** -3) / (Q - Q ** -1)),

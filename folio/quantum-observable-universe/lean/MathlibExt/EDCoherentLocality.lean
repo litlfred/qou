@@ -2,18 +2,18 @@
 Copyright (c) 2026 QOU Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Ordered-Field Coherent Overlap Decay (`overlapFromCos`)
+# Coherent Overlap Decay over an Ordered Ring (`overlapFromCos`)
 
-Pure strict-linear-ordered-field skeleton of spin-coherent overlap decay (`qou-dk7p`): given any
-base overlap amplitude `c : K` satisfying the rational Padé bound `c² ≤ 1 / (1 + γ²/4)`, the
-`2n`-th power `overlapFromCos n c = c^(2n)` satisfies `(1 + γ²/4)^(-n)` and `1 / (1 + n γ²/4)`
-locality bounds with zero trigonometric or real-completion imports. The `Real.cos` specialization
+Strictly ordered commutative ring skeleton of spin-coherent overlap decay (`qou-dk7p`): given any
+base overlap amplitude `c : K` satisfying the Padé bound `c² (1 + a) ≤ 1` with `a ≥ 0` (for the
+cosine, `a = γ²/4`), the `2n`-th power `overlapFromCos n c = c^(2n)` satisfies the locality bounds
+`c^(2n) (1 + a)ⁿ ≤ 1` and `c^(2n) (1 + n a) ≤ 1`, stated without fractions, with zero trigonometric or real-completion imports. The `Real.cos` specialization
 lives in `QOU/Transcendental/MathlibExt/EDCoherentLocalityReal.lean`.
 
 TODO upstream: `Mathlib.Algebra.Order.Ring.Pow` — Bernoulli rational-decay helper.
@@ -21,11 +21,11 @@ TODO upstream: `Mathlib.Algebra.Order.Ring.Pow` — Bernoulli rational-decay hel
 
 set_option autoImplicit false
 
-namespace QOU.Archimedean.EDCoherentLocality
+namespace EDCoherentLocality
 
-section OrderedField
+section OrderedRing
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Algebraic spin-coherent overlap `c ^ (2 * n)` from a single-half-step amplitude `c`. -/
 def overlapFromCos (n : ℕ) (c : K) : K := c ^ (2 * n)
@@ -35,18 +35,18 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 @[simp] theorem overlapFromCos_one (n : ℕ) : overlapFromCos n (1 : K) = 1 := by
   simp [overlapFromCos]
 
-/-- Nonnegativity of `c ^ (2 * n)` over any strict linear ordered field. -/
+/-- Nonnegativity of `c ^ (2 * n)` over any strict linear ordered commutative ring. -/
 theorem overlapFromCos_nonneg (n : ℕ) (c : K) : 0 ≤ overlapFromCos n c := by
   unfold overlapFromCos; rw [pow_mul]; exact pow_nonneg (sq_nonneg c) n
 
-/-- Rational power decay from a single-step quadratic bound `c² ≤ 1 / (1 + γ²/4)`. -/
-theorem overlapFromCos_le (n : ℕ) {c γ : K} (hc : c ^ 2 ≤ 1 / (1 + γ ^ 2 / 4)) :
-    overlapFromCos n c ≤ (1 / (1 + γ ^ 2 / 4)) ^ n := by
-  unfold overlapFromCos
-  rw [pow_mul]
-  exact pow_le_pow_left₀ (sq_nonneg c) hc n
+/-- Power decay from a single-step quadratic bound: `c² (1 + a) ≤ 1` gives
+`c^(2n) (1 + a)ⁿ ≤ 1`. -/
+theorem overlapFromCos_mul_pow_le (n : ℕ) {c a : K} (ha : 0 ≤ a) (hc : c ^ 2 * (1 + a) ≤ 1) :
+    overlapFromCos n c * (1 + a) ^ n ≤ 1 := by
+  rw [overlapFromCos, pow_mul, ← mul_pow]
+  exact pow_le_one₀ (mul_nonneg (sq_nonneg c) (by linarith)) hc
 
-/-- Nonnegative Bernoulli inequality `1 + n · a ≤ (1 + a) ^ n` over any strict linear ordered field. -/
+/-- Nonnegative Bernoulli inequality `1 + n · a ≤ (1 + a) ^ n` over any strict linear ordered commutative ring. -/
 theorem one_add_nat_mul_le_pow {a : K} (ha : 0 ≤ a) (n : ℕ) :
     1 + (n : K) * a ≤ (1 + a) ^ n := by
   induction n with
@@ -59,18 +59,12 @@ theorem one_add_nat_mul_le_pow {a : K} (ha : 0 ≤ a) (n : ℕ) :
     rw [pow_succ, Nat.cast_add, Nat.cast_one]
     linarith
 
-/-- Explicit rational locality radius `overlapFromCos n c ≤ 1 / (1 + n · γ²/4)` via Bernoulli. -/
-theorem overlapFromCos_le_inv (n : ℕ) {c γ : K} (hc : c ^ 2 ≤ 1 / (1 + γ ^ 2 / 4)) :
-    overlapFromCos n c ≤ 1 / (1 + (n : K) * (γ ^ 2 / 4)) := by
-  have h := overlapFromCos_le n hc
-  have ha : 0 ≤ γ ^ 2 / 4 := by positivity
-  have hb : 1 + (n : K) * (γ ^ 2 / 4) ≤ (1 + γ ^ 2 / 4) ^ n :=
-    one_add_nat_mul_le_pow ha n
-  have hpos : 0 < 1 + (n : K) * (γ ^ 2 / 4) := by positivity
-  calc overlapFromCos n c ≤ (1 / (1 + γ ^ 2 / 4)) ^ n := h
-    _ = 1 / (1 + γ ^ 2 / 4) ^ n := by rw [div_pow, one_pow]
-    _ ≤ 1 / (1 + (n : K) * (γ ^ 2 / 4)) := one_div_le_one_div_of_le hpos hb
+/-- Explicit locality radius `c^(2n) (1 + n a) ≤ 1` via Bernoulli. -/
+theorem overlapFromCos_mul_le (n : ℕ) {c a : K} (ha : 0 ≤ a) (hc : c ^ 2 * (1 + a) ≤ 1) :
+    overlapFromCos n c * (1 + n * a) ≤ 1 :=
+  (mul_le_mul_of_nonneg_left (one_add_nat_mul_le_pow ha n) (overlapFromCos_nonneg n c)).trans
+    (overlapFromCos_mul_pow_le n ha hc)
 
-end OrderedField
+end OrderedRing
 
-end QOU.Archimedean.EDCoherentLocality
+end EDCoherentLocality

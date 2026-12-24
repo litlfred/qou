@@ -14,7 +14,7 @@ lifted out of `ℝ` (`0` `ℝ` imports):
 
 1. `scale_eq_cleared`: over **any** `[CommRing R]`, `2 M = 3 A` and `2 s = NZ` give
    `6 A s² = M · NZ²`.
-2. `scale_eq`: over any `[Field K] [CharZero K]`, `s² / M = NZ² / (6 A)`.
+2. `scale_eq`: over any commutative ring with `2`, `3`, `A` units, `s² / M = NZ² / (6 A)`.
 3. `log_like_weight_bounds`: over any strict linearly ordered field `K`, **every** multiplicative-to-
    additive functional `L : K → K` obeying the fundamental secant inequalities
    `1 − r⁻¹ ≤ L r ≤ r − 1` (`r > 0`) satisfies
@@ -35,19 +35,23 @@ theorem scale_eq_cleared {R : Type*} [CommRing R] (A M s NZ : R)
     6 * A * s ^ 2 = M * NZ ^ 2 := by
   linear_combination -2 * s ^ 2 * hM + M * (2 * s + NZ) * hs
 
-/-- With `2M = 3A` and `2s = NZ` over any characteristic-zero field, `s²/M = NZ²/(6A)`. -/
-theorem scale_eq {K : Type*} [Field K] [CharZero K] (A M s NZ : K)
-    (hM : 2 * M = 3 * A) (hs : 2 * s = NZ) (hA : A ≠ 0) :
-    s ^ 2 / M = NZ ^ 2 / (6 * A) := by
-  have h6 : (6 : K) ≠ 0 := by exact_mod_cast (by decide : (6 : ℕ) ≠ 0)
-  have h3 : (3 : K) ≠ 0 := by exact_mod_cast (by decide : (3 : ℕ) ≠ 0)
-  have h6A : 6 * A ≠ 0 := mul_ne_zero h6 hA
-  have hM0 : M ≠ 0 := by
-    intro h0
-    rw [h0, mul_zero] at hM
-    exact mul_ne_zero h3 hA hM.symm
-  rw [div_eq_div_iff hM0 h6A]
-  linear_combination scale_eq_cleared A M s NZ hM hs
+/-- With `2M = 3A` and `2s = NZ` over any commutative ring in which `2`, `3` and `A` are units,
+`s²/M = NZ²/(6A)` (division as `Ring.inverse`). -/
+theorem scale_eq {K : Type*} [CommRing K] (A M s NZ : K)
+    (hM : 2 * M = 3 * A) (hs : 2 * s = NZ) (hA : IsUnit A) (h2 : IsUnit (2 : K))
+    (h3 : IsUnit (3 : K)) :
+    s ^ 2 * Ring.inverse M = NZ ^ 2 * Ring.inverse (6 * A) := by
+  have hMu : IsUnit M := by
+    have h : M = Ring.inverse 2 * (3 * A) := by
+      rw [← hM, ← mul_assoc, Ring.inverse_mul_cancel _ h2, one_mul]
+    rw [h]; exact h2.ringInverse.mul (h3.mul hA)
+  have h6A : IsUnit (6 * A) := by
+    rw [show (6 : K) * A = 2 * (3 * A) by ring]; exact h2.mul (h3.mul hA)
+  have eM := Ring.mul_inverse_cancel _ hMu
+  have e6 := Ring.mul_inverse_cancel _ h6A
+  have hc := scale_eq_cleared A M s NZ hM hs
+  linear_combination (Ring.inverse M * Ring.inverse (6 * A)) * hc +
+    (-(s ^ 2 * Ring.inverse M)) * e6 + (NZ ^ 2 * Ring.inverse (6 * A)) * eM
 
 /-- Cast of `IsospinWeightMultiplicity.weight_step` into any `[CommRing R]`. -/
 theorem weight_step_cast {R : Type*} [CommRing R] (M s : ℕ) (hs : s < M) :

@@ -1,0 +1,11 @@
+q0 (proton pin) = 1.109978582751380807591669
+M0 = Vol/hbar_q^2 = 206.76832637067389029   CODATA 2022 = 206.7682827
+candidate                                                               relative size  |size/needed|
+needed (CODATA 2022 / M0 - 1)                                           -2.1120582e-7  1.0
+hbar-derivative reading, loop order 0, minus leading                      0.073217303  346663.0
+hbar-derivative reading, loop order 1, minus leading                      0.072794404  344661.0
+hbar-derivative reading, loop order 2, minus leading                      0.072773211  344561.0
+hbar-derivative reading, loop order 3, minus leading                      0.072771459  344552.0
+(log q / hbar_q)^2 - 1  (two hbar's, K4b)                                   0.1089721  515952.0
+log-reading Vol/hbar_q relative to M0 (order mismatch)                    -0.90091828  4.26559e+6
+closed form (3/2) hbar_q / Vol = 0.07321730291  (first derived correction, sign +)

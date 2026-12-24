@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-bstarstar-exact-difference-laws",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:bstarstar-exact-difference-laws",
+  "kind": "theorem",
+  "title": "Exact mirror Coulomb isolation, isobaric $\\beta^-$ bulk cancellation, $\\alpha$-decay Kramers parity invariance, and zero-mean shell-band orthogonality of the five-channel nuclear functional",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split",
+    "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedron-mirror-invariance",
+    "papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bstarstar-exact-difference-laws"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/mayer1949",
+    "references/haxel-jensen-suess1949",
+    "references/strutinsky1967",
+    "references/nolen-schiffer1969",
+    "references/danielewicz-lee2009"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "mirror-nuclei",
+    "coulomb-energy",
+    "beta-decay",
+    "alpha-decay",
+    "kramers-pairing",
+    "spin-orbit",
+    "strutinsky"
+  ],
+  "leanRef": "qou:QOU.Nuclear.UnifiedHamiltonianDifferenceLaws.unified_bstarstar_difference_laws_package",
+  "text": "bstarstar-exact-difference-laws.md",
+  "leanSource": "bstarstar-exact-difference-laws.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,10 @@
+Hopf # trefoil   k=1  #-ratio alpha=1/2,1,2,3: n/a (pi<0)  n/a (pi<0)  n/a (pi<0)  n/a (pi<0)
+Hopf # trefoil   k=2  #-ratio alpha=1/2,1,2,3: n/a (pi<0)  n/a (pi<0)  n/a (pi<0)  n/a (pi<0)
+Hopf # Hopf      k=1  #-ratio alpha=1/2,1,2,3: 0.995192005  0.9913902368  0.9863338788  0.9838588992
+Hopf # Hopf      k=2  #-ratio alpha=1/2,1,2,3: 0.9710755501  0.9541491564  0.9445552208  0.9494786344
+trefoil # fig-8  k=1  #-ratio alpha=1/2,1,2,3: n/a (pi<0)  n/a (pi<0)  n/a (pi<0)  n/a (pi<0)
+trefoil # fig-8  k=2  #-ratio alpha=1/2,1,2,3: n/a (pi<0)  n/a (pi<0)  n/a (pi<0)  n/a (pi<0)
+Hopf s0^2    k=1  stab+ ratio alpha=1/2,1,2,3: n/a (pi<0)  n/a (pi<0)  n/a (pi<0)  n/a (pi<0)
+Hopf s0^2    k=2  stab+ ratio alpha=1/2,1,2,3: n/a (pi<0)  n/a (pi<0)  n/a (pi<0)  n/a (pi<0)
+trefoil      k=1  stab+ ratio alpha=1/2,1,2,3: n/a (pi<0)  n/a (pi<0)  n/a (pi<0)  n/a (pi<0)
+trefoil      k=2  stab+ ratio alpha=1/2,1,2,3: n/a (pi<0)  n/a (pi<0)  n/a (pi<0)  n/a (pi<0)

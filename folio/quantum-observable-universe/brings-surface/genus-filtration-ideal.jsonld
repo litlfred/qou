@@ -33,7 +33,7 @@
     "hecke-algebra",
     "completeness"
   ],
-  "leanRef": "qou:QOU.MassTheory.genus_filtration_ideal",
+  "leanRef": "qou:QOU.Archimedean.genus_filtration_obstruction",
   "text": "genus-filtration-ideal.md",
   "leanSource": "genus-filtration-ideal.lean",
   "provenance": "authored"

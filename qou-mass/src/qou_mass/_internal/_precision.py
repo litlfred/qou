@@ -70,6 +70,11 @@ except ImportError:
         sys.path.insert(0, str(_QOU_SUBSTRATE_PYTHON))
 
 from qou_substrate.precision import *  # noqa: F401,F403,E402
+# qou_substrate.precision now declares __all__ (its documented API), so the
+# star import above no longer brings its other public names. This shim
+# re-exports every public name, as it did before, so no caller changes.
+import qou_substrate.precision as _qs_precision  # noqa: E402
+globals().update({_k: _v for _k, _v in vars(_qs_precision).items() if not _k.startswith("_")})
 from qou_substrate.precision import (  # noqa: F401,E402
     _env_int,
 )

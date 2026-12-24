@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -13,7 +13,8 @@ Front F9 of epic `qou-mfx2` (PR #10489) and `qou-dk7p` §7c split.
 * `radial_weights_powerSeries` (`[CommRing R]`, `PowerSeries R`): in `R⟦p⟧` (`p = q⁻¹`),
   `(1 - p²) · Σ_{m ≥ 0} p^{2m+1} = p`, i.e., multiplying by `h = p⁻¹(1 - p²) = q - q⁻¹`
   normalises the total Verma / radial weight to `1` without `ℝ` or `HasSum`.
-* `markov_param_convD` (`[Field K]`): `q − 1/(q + q⁻¹) = q³/(q² + 1)`.
+* `markov_param_convD_units` (`[CommRing R]`, `q : Rˣ`, `q² + 1` a unit):
+  `q − 1/(q + q⁻¹) = q³/(q² + 1)`.
 
 The archimedean `HasSum` specialization on `ℝ` (`q > 1`) lives in
 `QOU/Transcendental/QCalculus/MTowerPrefactorReal.lean`. No `sorry`, no axiom.
@@ -55,12 +56,16 @@ theorem one_sub_sq_mul_formalRadialWeightSeries (R : Type*) [CommRing R] :
     · simp
     · omega
 
-/-- The convention-D Markov parameter over any `[Field K]`:
-`q − 1/[2] = q³/(q² + 1)`, `[2] = q + q⁻¹`. -/
-theorem markov_param_convD_field {K : Type*} [Field K] (q : K)
-    (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) (_h2 : q + q⁻¹ ≠ 0) :
-    q - 1 / (q + q⁻¹) = q ^ 3 / (q ^ 2 + 1) := by
-  field_simp
-  ring
+/-- The convention-D Markov parameter over any `[CommRing R]` with `q : Rˣ` and
+`q² + 1 = e` a unit: `q − 1/[2] = q³/(q² + 1)`, `[2] = q + q⁻¹` (then a unit too). -/
+theorem markov_param_convD_units {R : Type*} [CommRing R] (q e : Rˣ)
+    (he : (e : R) = (q : R) ^ 2 + 1) :
+    (q : R) - Ring.inverse ((q : R) + ↑q⁻¹) = (q : R) ^ 3 * ↑e⁻¹ := by
+  have hq : (q : R) * ↑q⁻¹ = 1 := Units.mul_inv q
+  have he' : (e : R) * ↑e⁻¹ = 1 := Units.mul_inv e
+  have h1 : (q : R) + ↑q⁻¹ = ↑(e * q⁻¹) := by
+    rw [Units.val_mul, he]; linear_combination (-(q : R)) * hq
+  rw [h1, Ring.inverse_unit, mul_inv_rev, inv_inv, Units.val_mul]
+  linear_combination (-(q : R)) * he' + ((q : R) * ↑e⁻¹) * he
 
 end QOU.BraidKnot.MTowerPrefactor

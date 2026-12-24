@@ -44,7 +44,8 @@ import hecke_flint as F  # noqa: E402
 import hecke_tl as T  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 
-mp.mp.dps = 100
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(100)
 # --lazy-c: open each c strand at its block (hecke_tl.atom_program lazy_c; same word, exact
 # equality checked in light_nuclei_a2_a3/test_lazy_c.py). Recorded per row as "sweep".
 LAZY_C = "--lazy-c" in sys.argv
@@ -91,7 +92,7 @@ def encode(program):
 
 def run(jobs, prec, q, digits=None, log_every=0):
     """One subprocess per batch. Returns {name: result dict}, and the child's peak RSS in GB."""
-    digits = digits or max(60, int(prec * 0.30103) - 5)
+    digits = digits or max(60, (prec * 30103) // 100000 - 5)
     payload = json.dumps(default=_refuse, obj={"prec": prec, "q": q, "digits": digits, "log_every": log_every,
                           "jobs": [{"name": n, "program": encode(p)} for n, p in jobs]})
     before = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
@@ -245,8 +246,8 @@ def main():
             worst_r2 = min(worst_r2, -mp.log10(d2) if d2 else mp.inf)
         r2_rows.append({**extra, "nucleus": r["nucleus"], "route": r["route"], "variant": r["variant"],
                         "witness_seconds": r["seconds"], "witness_prec_bits": r.get("prec_bits", 768),
-                        "rust_seconds_256": round(per[256][1]["secs"], 2),
-                        "rust_seconds_512": round(per[512][1]["secs"], 2),
+                        "rust_seconds_256": f'{per[256][1]["secs"]:.2f}',
+                        "rust_seconds_512": f'{per[512][1]["secs"]:.2f}',
                         "abs_diff_vs_witness": mp.nstr(d2, 3),
                         "digits_256_vs_512": mp.nstr(d3, 4)})
     checks["R2_witness_rows_1e-39"] = {"rows": len(r2_rows), "min_digits": mp.nstr(worst_r2, 4),
@@ -284,8 +285,8 @@ def new_rows(checks, r2_rows, rows):
                          "B_diff_over_trfree_keV": mp.nstr(E0 * 1000 * (1 - ratio), 30),
                          "peak_width": per[512][1]["peak_width"], "peak_dim": per[512][1]["peak_dim"],
                          "letters": per[512][1]["steps"],
-                         "seconds_256": round(per[256][1]["secs"], 1),
-                         "seconds_512": round(per[512][1]["secs"], 1),
+                         "seconds_256": f'{per[256][1]["secs"]:.1f}',
+                         "seconds_512": f'{per[512][1]["secs"]:.1f}',
                          "peak_rss_gb": round(max(per[256][2], per[512][2]), 2),
                          "AME_keV_comparison_only": mp.nstr(_ame_binding_mev(Z, Z + N) * 1000, 12)})
             log(f"{name} {route} {v}: B_log {rows[-1]['B_log_keV'][:14]} keV")

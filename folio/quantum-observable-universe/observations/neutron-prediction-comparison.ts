@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:neutron-prediction-comparison",
+export default remark({
+  label: "rem:neutron-prediction-comparison",
+  renamedFrom: ["prop:neutron-prediction-comparison"],
   title:
     "Comparison of predicted and observed stable neutron numbers for $p \\leq 103$",
   tags: [

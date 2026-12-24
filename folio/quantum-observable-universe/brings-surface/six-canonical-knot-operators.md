@@ -1,0 +1,6 @@
+**Conditional on [The $q$-Reeb flow in color-sector coordinates](#def:q-reeb-flow-on-color-coords).**
+*Let $\mathcal{R}_p$ be the :refterm[Reeb bundle]{#reeb-bundle} over the :refterm[exceptional divisor]{#exceptional-divisor} at :refterm[brane]{#brane} point $p$. Read the $q$-Reeb flow so that the trajectory of a generator $\sigma_i$ exchanges the end-points of its two active colour tubes and leaves the spectator tube in place, and so that the trajectory of a braid word is the concatenation of the trajectories of its letters. For each of the six elements $w \in S_3$, the corresponding canonical braid word $\beta_w \in B_3$ (namely $\mathbf{1}$, $\sigma_1$, $\sigma_2$, $\sigma_1\sigma_2\sigma_1$, $\sigma_1\sigma_2$, $\sigma_2\sigma_1$) generates a trajectory across $\mathcal{R}_p$, unique for each starting point. Its boundary footprint is the image of $\beta_w$ under the permutation map $B_3 \to S_3$, which is $w$; the six footprints are pairwise distinct and exhaust $S_3$, so each $w$ is realised as a Galois permutation of the colour tubes.*
+
+The trajectory-by-trajectory construction of the six boundary
+permutations is given in
+[the Reeb-bundle trajectory trace](#rem:six-canonical-knot-operators-context).

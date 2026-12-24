@@ -80,7 +80,8 @@ def main() -> int:
         })
 
     B_D_MeV = AME_B_DEUTERON_MEV_VALIDATION
-    m_e_MeV = mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e_MeV = +_CODATA_M_E
     closure_threshold = mpf("0.10") * B_D_MeV
 
     # Richer Δ_λ candidate rules
@@ -232,18 +233,23 @@ def main() -> int:
         / "computations"
         / "option-e-deuteron-delta-lambda-probe-v2.witness.json"
     )
-    with out_path.open("w") as f:
-        witness["lean_uniqueness_ref"] = lean_uniqueness_ref("deuteron (²H)")
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    witness["lean_uniqueness_ref"] = lean_uniqueness_ref("deuteron (²H)")
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_path,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
 
     print(f"Wrote {out_path}")
     print(f"\n=== v2 results (11 BK content-based rules) ===")

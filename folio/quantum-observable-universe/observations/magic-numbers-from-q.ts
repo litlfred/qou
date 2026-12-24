@@ -14,10 +14,25 @@ export default conjecture({
   ],
   lean: {
     ref: "qou:QOU.AtomicMass.magic_numbers_from_q",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-20",
+      body: "Lean restated (owner card 2026-12-20, \"State it, bin the table\"): `magic_numbers_from_q` is now the conjectured property as a `Prop`, with no instance claimed. The earlier q-independent table and the positivity theorems proved from it are in fsh-guts (retired-lean/magic-numbers-table-2026-12-20/). Work item qou-pz4m.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-5zjp: what proves, refutes or supersedes this conjecture.",
+    },
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **VACUOUS (unfalsifiable); ALREADY-RETIRED in substance.** \"Some functional of the Hoefsmit data carries shell structure\" is trivially true (the indicator of 𝔐 is such a functional). The block's own scope refutes the specific functional. Lean `Phi_signal` ignores q and returns tabulated values. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     {
       kind: "caveat",
       date: "2026-09-03",

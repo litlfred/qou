@@ -20,7 +20,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:bohr-radius-categorical",
-  lean: { ref: "qou:QOU.MassTheory.bohr_radius_categorical", validation: "not_checked" },
+  lean: { ref: "qou:QOU.MassTheory.bohr_radius_categorical", validation: "leanok" },
   title:
     "Categorical Bohr radius $a_0^{\\mathrm{cat}} = \\hbar/(m_e c\\,\\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)",
   tags: [
@@ -33,7 +33,18 @@ export default conjecture({
     "transport-sketch",
     "derivation-open",
   ],
+  uses: ["prop:bohr-model-from-scale-balance", "cor:bohr-model-physical-scale", "conj:bohr-model-closure", "cor:bohr-kinetic-scale-from-dirac"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-21",
+      body: "Owner card 2026-12-21 (\"Revive 14740, then derive τ\"): the balance is reduced to the scale balance of PR #14740. Phi_kin(s) = 2τ/s², Phi_Coul(s) = κ/s; at r_1 the Lean `QOU.Observations.BohrModel.bohr_virial` gives the equality, and `bohr_physical_reading` gives m_e α c r_1 = ħ under `BohrScaleHypotheses`. Open: the four premises of conj:bohr-model-closure (beans qou-ezhl, qou-5cni, qou-okca).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Open conjecture, tracked by bean qou-x0k9 (prove, cite as proved elsewhere, refute, or retire with the owner's consent).",
+    },
     {
       kind: "status",
       body: "This proposition is **not yet derived from QOU/Hecke structure**.\nThe formula $a_0 = \\hbar/(m_e c \\alpha)$ is *transported* from\nthe standard QED virial-balance argument by analogy. The\ncomponents $\\Phi_{1}^{\\mathrm{kin}}$ and $\\Phi_{1}^{\\mathrm{Coul}}$\nare *postulated* (their dimensional behavior asserted by analogy\nwith QED kinetic/Coulomb energies); they have **not** been\nconstructed as Hecke-algebraic quantities.\n\nSpecifically, a direct computational test\n([`computations/h2-molecular-binding.py`](computations/h2-molecular-binding.py))\nshows that per-generator transfer-matrix updates are in general\n*multiplicative*, mixing intra-atomic (dressed/kinetic-like) and\ninter-atomic (bare/Coulomb-like) crossing contributions\nnonlinearly within each $V_i$. Round-8 below finds that the\ncross-terms $h_b \\cdot h_d$ happen to **cancel for the optimal\nordering** $[p_1, e_2, e_1, p_2]$ of $H_2$, leaving an additive\n$\\{h_b, h_d\\}$ decomposition there; but this cancellation is\npermutation-specific and does not give a uniform\nHecke-algebraic definition of $\\Phi_1^{\\mathrm{kin}}$ vs\n$\\Phi_1^{\\mathrm{Coul}}$ that holds for arbitrary molecular\nbraids.\n\nThe proposition is recorded with this caveat — not as a closed\ntheorem — to preserve the structural mapping between QOU and\nstandard physics. Genuine categorical closure remains an open\nresearch direction; five candidate routes are surveyed below.",

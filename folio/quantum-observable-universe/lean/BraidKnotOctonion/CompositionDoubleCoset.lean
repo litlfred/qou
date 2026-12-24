@@ -41,7 +41,7 @@ open QOU.BraidKnot.CompositionCosetSum QOU.BraidKnot.CompositionCosetReduce
 open QOU.BraidKnot.CompositionCosetReduceMirror
 open QOU.Hecke.SymmetricCoxeter QOU.Hecke.TwBasis Equiv
 
-variable {n : ℕ} (K : Type*) [Field K] (q : K)
+variable {n : ℕ} (K : Type*) [CommRing K] (q : K)
 
 /-- **The double-coset span**: everything of the form `T_d · x_μ · T_e` with `d`
 distinguished on the right and `e` on the left. -/

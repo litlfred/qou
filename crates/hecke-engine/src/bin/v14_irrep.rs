@@ -14,720 +14,923 @@
 // Usage:
 //   hecke-irrep ORDERING [max_dim]
 
-use std::time::Instant;
-use rayon::prelude::*;
+#[cfg(feature = "mpfr")]
+mod imp {
+    use qou_constants::{codata, CodataValue};
+    use rayon::prelude::*;
+    use rug::ops::Pow;
+    use rug::Float;
+    use std::cmp::Ordering;
+    use std::collections::HashMap;
+    use std::time::Instant;
 
-// ════════════════════════════════════════════════════════════════
-// CODATA (same as v13)
-// ════════════════════════════════════════════════════════════════
+    const PREC: u32 = 192;
 
-const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
-const MASS_RATIO_MU_E: f64 = 206.7682830;
-const M_E_MEV: f64 = 0.51099895000;
+    fn fi(v: i64) -> Float {
+        Float::with_val(PREC, v)
+    }
 
-fn compute_q0() -> f64 {
-    let hbar_q = (VOL_FIGURE_EIGHT / MASS_RATIO_MU_E).sqrt();
-    1.0 / (1.0 - hbar_q)
-}
+    fn fparse(s: &str) -> Float {
+        Float::with_val(PREC, Float::parse(s).expect("valid decimal string"))
+    }
 
-// ════════════════════════════════════════════════════════════════
-// Standard Young tableaux for 2-row partitions
-// ════════════════════════════════════════════════════════════════
+    fn fstr(v: &Float, digits: usize) -> String {
+        v.to_string_radix(10, Some(digits))
+    }
 
-/// A standard Young tableau for shape (a,b) is encoded as a Vec<bool>
-/// of length n = a+b. entry[i] = true means value i+1 is in row 1.
-/// This is valid iff at every prefix, #row1 ≥ #row2 (ballot condition)
-/// AND #row1 ≤ a, #row2 ≤ b.
-fn generate_syt(a: usize, b: usize) -> Vec<Vec<bool>> {
-    let n = a + b;
-    let mut result = Vec::new();
-    let mut current = Vec::with_capacity(n);
+    fn fpowi(base: &Float, k: i32) -> Float {
+        Float::with_val(PREC, base.pow(k))
+    }
 
-    fn recurse(current: &mut Vec<bool>, a: usize, b: usize, r1: usize, r2: usize, result: &mut Vec<Vec<bool>>) {
+    fn codata_mpfr(v: &CodataValue) -> Float {
+        fparse(v.value)
+    }
+
+    fn vol_figure_eight() -> Float {
+        qou_constants::q0::compute_vol_figure_eight(PREC)
+    }
+
+    fn compute_q0() -> Float {
+        let ratio = codata_mpfr(&codata::MMU_OVER_ME);
+        let hbar_q = Float::with_val(PREC, vol_figure_eight() / ratio).sqrt();
+        Float::with_val(PREC, fi(1) / (fi(1) - hbar_q))
+    }
+
+    fn isqrt_usize(n: usize) -> usize {
+        if n < 2 {
+            return n;
+        }
+        let mut x = n;
+        let mut y = (x + 1) / 2;
+        while y < x {
+            x = y;
+            y = (x + n / x) / 2;
+        }
+        x
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // Standard Young tableaux for 2-row partitions
+    // ════════════════════════════════════════════════════════════════
+
+    fn generate_syt(a: usize, b: usize) -> Vec<Vec<bool>> {
         let n = a + b;
-        if current.len() == n {
-            result.push(current.clone());
-            return;
-        }
-        // Try row 1
-        if r1 < a {
-            current.push(true);
-            recurse(current, a, b, r1 + 1, r2, result);
-            current.pop();
-        }
-        // Try row 2 (must have r2 < r1 for standardness)
-        if r2 < b && r2 < r1 {
-            current.push(false);
-            recurse(current, a, b, r1, r2 + 1, result);
-            current.pop();
-        }
-    }
+        let mut result = Vec::new();
+        let mut current = Vec::with_capacity(n);
 
-    recurse(&mut current, a, b, 0, 0, &mut result);
-    result
-}
-
-/// Content of value v (1-indexed) in tableau T: col - row.
-fn syt_content(tab: &[bool], v: usize) -> i32 {
-    // v is 1-indexed, tab[v-1] gives the row
-    let mut r1_count = 0;
-    let mut r2_count = 0;
-    for i in 0..v {
-        if tab[i] { r1_count += 1; } else { r2_count += 1; }
-    }
-    // Position of v: if in row 1, it's at column r1_count-1, row 0
-    // if in row 2, it's at column r2_count-1, row 1
-    if tab[v - 1] {
-        (r1_count - 1) as i32 // col - row = col - 0
-    } else {
-        (r2_count - 1) as i32 - 1 // col - row = col - 1
-    }
-}
-
-/// Swap values k and k+1 in tableau. Returns None if result is not standard.
-fn syt_swap(tab: &[bool], k: usize) -> Option<Vec<bool>> {
-    // k is 1-indexed. Swap entries at positions k-1 and k.
-    // They must be in different rows for the swap to potentially be standard.
-    if tab[k - 1] == tab[k] { return None; } // same row, swap is identity in SYT terms
-
-    let mut new_tab = tab.to_vec();
-    new_tab[k - 1] = tab[k];
-    new_tab[k] = tab[k - 1];
-
-    // Check ballot condition: at every prefix, #row1 >= #row2
-    let mut r1 = 0i32;
-    let mut r2 = 0i32;
-    for &in_row1 in &new_tab {
-        if in_row1 { r1 += 1; } else { r2 += 1; }
-        if r2 > r1 { return None; }
-    }
-    Some(new_tab)
-}
-
-// ════════════════════════════════════════════════════════════════
-// Per-irrep Garside computation
-// ════════════════════════════════════════════════════════════════
-
-/// Compute σ_{gen_k} matrix element for two tableaux in seminormal form.
-/// Returns (diagonal, off_diagonal_to_swapped).
-fn seminormal_entry(tab: &[bool], gen_k: usize, q: f64) -> (f64, Option<f64>) {
-    let k = gen_k + 1; // values to swap (1-indexed)
-    let qi = 1.0 / q;
-    let ha = q - qi;
-
-    let d = syt_content(tab, k + 1) - syt_content(tab, k);
-
-    if d == 0 { panic!("d=0 at gen_k={}", gen_k); }
-
-    if d == 1 {
-        (q, None)
-    } else if d == -1 {
-        (-qi, None)
-    } else {
-        let qd = q.powi(d);
-        let qdi = q.powi(-d);
-        let diag = ha / (qd - qdi);
-        let off = (1.0 - diag * diag).max(0.0).sqrt();
-        (diag, Some(off))
-    }
-}
-
-/// Build the crossing list for the Garside staircase.
-/// Returns Vec of (sweep, level+1) pairs.
-fn garside_crossings(n: usize) -> Vec<(usize, usize)> {
-    let mut crossings = Vec::new();
-    for level in 0..n-1 {
-        for sweep in (0..=level).rev() {
-            crossings.push((sweep, level + 1));
-        }
-    }
-    crossings
-}
-
-/// Compute tr(ρ_λ(Δ_n)) for BOTH parent and daughter orderings
-/// with common-prefix optimization.
-///
-/// Splits the Garside staircase into prefix / branch / suffix.
-/// Prefix and suffix are computed once (shared crossings).
-/// Branch is computed separately for parent and daughter.
-fn garside_trace_pair(
-    a: usize, b: usize,
-    par_ordering: &[u8], dau_ordering: &[u8],
-    q: f64,
-) -> (f64, f64) {
-    let n = a + b;
-    assert_eq!(n, par_ordering.len());
-    assert_eq!(n, dau_ordering.len());
-
-    let ha = q - 1.0 / q;
-    let tabs = generate_syt(a, b);
-    let dim = tabs.len();
-    if dim == 0 { return (0.0, 0.0); }
-
-    let mut tab_idx: std::collections::HashMap<Vec<bool>, usize> = std::collections::HashMap::new();
-    for (i, t) in tabs.iter().enumerate() {
-        tab_idx.insert(t.clone(), i);
-    }
-
-    let crossings = garside_crossings(n);
-
-    // Find which crossings differ
-    let differs: Vec<bool> = crossings.iter().map(|&(s, l)| {
-        par_ordering[s] != dau_ordering[s] || par_ordering[l] != dau_ordering[l]
-    }).collect();
-
-    let first_diff = differs.iter().position(|&d| d).unwrap_or(crossings.len());
-    let last_diff = differs.iter().rposition(|&d| d).unwrap_or(0);
-
-    // Helper: apply one crossing to matrix
-    let apply_crossing = |result: &mut Vec<f64>, sweep: usize, ordering: &[u8]| {
-        let ti = ordering[sweep];
-        let tj = ordering[crossings.iter().find(|&&(s,_)| s == sweep).map(|&(_,l)| l).unwrap_or(0)];
-        // Actually we need the specific (sweep, level) pair, not just sweep
-        // This closure needs the level too. Let me restructure.
-    };
-
-    // Simpler: just split into prefix, branch_par, branch_dau, suffix
-    // and use the existing garside_trace logic for each section.
-
-    let apply_section = |result: &mut Vec<f64>, crossings_slice: &[(usize, usize)], ordering: &[u8]| {
-        for &(sweep, level_plus_1) in crossings_slice {
-            let ti = ordering[sweep];
-            let tj = ordering[level_plus_1];
-            let d_coeff = match (ti, tj) {
-                (b'p', b'p') | (b'u', b'u') => 0.0,
-                (b'n', b'n') | (b'd', b'd') => -ha,
-                _ => -ha / 2.0,
-            };
-
-            let mut new_result = vec![0.0f64; dim * dim];
-            for j in 0..dim {
-                let (diag, off) = seminormal_entry(&tabs[j], sweep, q);
-                let diag_total = diag + d_coeff;
-                let swap_info = if let Some(off_val) = off {
-                    if let Some(swapped) = syt_swap(&tabs[j], sweep + 1) {
-                        tab_idx.get(&swapped).map(|&j2| (j2, off_val))
-                    } else { None }
-                } else { None };
-                for i in 0..dim {
-                    let r_ij = result[i * dim + j];
-                    if r_ij.abs() < 1e-300 { continue; }
-                    new_result[i * dim + j] += r_ij * diag_total;
-                    if let Some((j2, off_val)) = swap_info {
-                        new_result[i * dim + j2] += r_ij * off_val;
-                    }
-                }
+        fn recurse(
+            current: &mut Vec<bool>,
+            a: usize,
+            b: usize,
+            r1: usize,
+            r2: usize,
+            result: &mut Vec<Vec<bool>>,
+        ) {
+            let n = a + b;
+            if current.len() == n {
+                result.push(current.clone());
+                return;
             }
-            *result = new_result;
+            if r1 < a {
+                current.push(true);
+                recurse(current, a, b, r1 + 1, r2, result);
+                current.pop();
+            }
+            if r2 < b && r2 < r1 {
+                current.push(false);
+                recurse(current, a, b, r1, r2 + 1, result);
+                current.pop();
+            }
         }
-    };
 
-    // Prefix: identical for parent and daughter
-    let prefix = &crossings[..first_diff];
-    let mut prefix_result = vec![0.0f64; dim * dim];
-    for i in 0..dim { prefix_result[i * dim + i] = 1.0; }
-    apply_section(&mut prefix_result, prefix, par_ordering); // same for both
-
-    // Branch: different for parent and daughter
-    let branch = &crossings[first_diff..=last_diff.min(crossings.len()-1)];
-    let mut par_result = prefix_result.clone();
-    let mut dau_result = prefix_result;
-    apply_section(&mut par_result, branch, par_ordering);
-    apply_section(&mut dau_result, branch, dau_ordering);
-
-    // Suffix: identical again
-    let suffix = &crossings[last_diff+1..];
-    apply_section(&mut par_result, suffix, par_ordering);
-    apply_section(&mut dau_result, suffix, dau_ordering);
-
-    // Traces
-    let tr_par: f64 = (0..dim).map(|i| par_result[i * dim + i]).sum();
-    let tr_dau: f64 = (0..dim).map(|i| dau_result[i * dim + i]).sum();
-
-    (tr_par, tr_dau)
-}
-
-/// Compute tr(ρ_λ(Δ_n)) for a typed quark ordering (single).
-/// Only builds ONE matrix at a time (the accumulated result).
-/// The crossing matrix is applied row-by-row without materializing it.
-fn garside_trace(a: usize, b: usize, quark_ordering: &[u8], q: f64) -> f64 {
-    let n = a + b;
-    assert_eq!(n, quark_ordering.len());
-
-    let ha = q - 1.0 / q;
-    let tabs = generate_syt(a, b);
-    let dim = tabs.len();
-    if dim == 0 { return 0.0; }
-
-    // Index lookup for swapped tableaux
-    let mut tab_idx: std::collections::HashMap<Vec<bool>, usize> = std::collections::HashMap::new();
-    for (i, t) in tabs.iter().enumerate() {
-        tab_idx.insert(t.clone(), i);
+        recurse(&mut current, a, b, 0, 0, &mut result);
+        result
     }
 
-    // Result matrix: start with identity
-    let mut result = vec![0.0f64; dim * dim];
-    for i in 0..dim { result[i * dim + i] = 1.0; }
+    /// Content of value v (1-indexed) in tableau T: col - row.
+    fn syt_content(tab: &[bool], v: usize) -> i32 {
+        let mut r1_count = 0;
+        let mut r2_count = 0;
+        for &in_r1 in tab.iter().take(v) {
+            if in_r1 {
+                r1_count += 1;
+            } else {
+                r2_count += 1;
+            }
+        }
+        if tab[v - 1] {
+            (r1_count - 1) as i32
+        } else {
+            (r2_count - 1) as i32 - 1
+        }
+    }
 
-    // Apply each crossing in Garside order (right-to-left sweep)
-    for level in 0..n - 1 {
-        for sweep in (0..=level).rev() {
-            // Typed crossing coefficient
-            let ti = quark_ordering[sweep];
-            let tj = quark_ordering[level + 1];
-            let d_coeff = match (ti, tj) {
-                (b'u', b'u') | (b'p', b'p') => 0.0,
-                (b'd', b'd') | (b'n', b'n') => -ha,
-                _ => -ha / 2.0,
-            };
+    /// Swap values k and k+1 in tableau. Returns None if result is not standard.
+    fn syt_swap(tab: &[bool], k: usize) -> Option<Vec<bool>> {
+        if tab[k - 1] == tab[k] {
+            return None;
+        }
 
-            // SPARSE IN-PLACE: each crossing is a 2×2 block on column pairs.
-            // Precompute the crossing structure for this generator.
-            // Process swap pairs together, unpaired columns just scale.
-            // NO allocation — update result in place.
+        let mut new_tab = tab.to_vec();
+        new_tab[k - 1] = tab[k];
+        new_tab[k] = tab[k - 1];
 
-            let mut processed = vec![false; dim];
-            for j in 0..dim {
-                if processed[j] { continue; }
-                let (diag_j, off_j) = seminormal_entry(&tabs[j], sweep, q);
-                let dj = diag_j + d_coeff;
+        let mut r1 = 0i32;
+        let mut r2 = 0i32;
+        for &in_row1 in &new_tab {
+            if in_row1 {
+                r1 += 1;
+            } else {
+                r2 += 1;
+            }
+            if r2 > r1 {
+                return None;
+            }
+        }
+        Some(new_tab)
+    }
 
-                if let Some(off_val_j) = off_j {
-                    // j has a swap partner — find it
-                    if let Some(swapped) = syt_swap(&tabs[j], sweep + 1) {
-                        if let Some(&j2) = tab_idx.get(&swapped) {
-                            if !processed[j2] {
-                                // Process pair (j, j2) as a 2×2 block
-                                let (diag_j2, _) = seminormal_entry(&tabs[j2], sweep, q);
-                                let dj2 = diag_j2 + d_coeff;
-                                // The off-diagonal from j2 to j
-                                let off_val_j2 = if let Some(sw2) = syt_swap(&tabs[j2], sweep + 1) {
-                                    if tab_idx.get(&sw2) == Some(&j) {
-                                        seminormal_entry(&tabs[j2], sweep, q).1.unwrap_or(0.0)
-                                    } else { 0.0 }
-                                } else { 0.0 };
+    // ════════════════════════════════════════════════════════════════
+    // Per-irrep Garside computation
+    // ════════════════════════════════════════════════════════════════
 
-                                // In-place 2×2: for each row i:
-                                //   result[i,j]  = old[i,j]*dj + old[i,j2]*off_j2
-                                //   result[i,j2] = old[i,j]*off_j + old[i,j2]*dj2
-                                for i in 0..dim {
-                                    let rj = result[i * dim + j];
-                                    let rj2 = result[i * dim + j2];
-                                    result[i * dim + j]  = rj * dj  + rj2 * off_val_j2;
-                                    result[i * dim + j2] = rj * off_val_j + rj2 * dj2;
-                                }
-                                processed[j] = true;
-                                processed[j2] = true;
+    /// Compute σ_{gen_k} matrix element for two tableaux in seminormal form.
+    /// Returns (diagonal, off_diagonal_to_swapped).
+    fn seminormal_entry(tab: &[bool], gen_k: usize, q: &Float) -> (Float, Option<Float>) {
+        let k = gen_k + 1;
+        let qi = Float::with_val(PREC, fi(1) / q);
+        let ha = Float::with_val(PREC, q - &qi);
+
+        let d = syt_content(tab, k + 1) - syt_content(tab, k);
+
+        if d == 0 {
+            panic!("d=0 at gen_k={}", gen_k);
+        }
+
+        if d == 1 {
+            (q.clone(), None)
+        } else if d == -1 {
+            (Float::with_val(PREC, -&qi), None)
+        } else {
+            let qd = fpowi(q, d);
+            let qdi = fpowi(q, -d);
+            let diag = Float::with_val(PREC, &ha / (qd - qdi));
+            let rad = Float::with_val(PREC, fi(1) - Float::with_val(PREC, &diag * &diag));
+            let off = if rad > 0 { rad.sqrt() } else { fi(0) };
+            (diag, Some(off))
+        }
+    }
+
+    /// Build the crossing list for the Garside staircase.
+    fn garside_crossings(n: usize) -> Vec<(usize, usize)> {
+        let mut crossings = Vec::new();
+        for level in 0..n - 1 {
+            for sweep in (0..=level).rev() {
+                crossings.push((sweep, level + 1));
+            }
+        }
+        crossings
+    }
+
+    /// Compute tr(ρ_λ(Δ_n)) for BOTH parent and daughter orderings
+    /// with common-prefix optimization.
+    fn garside_trace_pair(
+        a: usize,
+        b: usize,
+        par_ordering: &[u8],
+        dau_ordering: &[u8],
+        q: &Float,
+    ) -> (Float, Float) {
+        let n = a + b;
+        assert_eq!(n, par_ordering.len());
+        assert_eq!(n, dau_ordering.len());
+
+        let ha = Float::with_val(PREC, q - Float::with_val(PREC, fi(1) / q));
+        let neg_ha = Float::with_val(PREC, -&ha);
+        let neg_half_ha: Float = Float::with_val(PREC, -&ha) / 2;
+        let zero_tol = Float::with_val(PREC, fi(10).pow(-300i32));
+
+        let tabs = generate_syt(a, b);
+        let dim = tabs.len();
+        if dim == 0 {
+            return (fi(0), fi(0));
+        }
+
+        let mut tab_idx: HashMap<Vec<bool>, usize> = HashMap::new();
+        for (i, t) in tabs.iter().enumerate() {
+            tab_idx.insert(t.clone(), i);
+        }
+
+        let crossings = garside_crossings(n);
+
+        let differs: Vec<bool> = crossings
+            .iter()
+            .map(|&(s, l)| par_ordering[s] != dau_ordering[s] || par_ordering[l] != dau_ordering[l])
+            .collect();
+
+        let first_diff = differs.iter().position(|&d| d).unwrap_or(crossings.len());
+        let last_diff = differs.iter().rposition(|&d| d).unwrap_or(0);
+
+        let apply_section =
+            |result: &mut Vec<Float>, crossings_slice: &[(usize, usize)], ordering: &[u8]| {
+                for &(sweep, level_plus_1) in crossings_slice {
+                    let ti = ordering[sweep];
+                    let tj = ordering[level_plus_1];
+                    let d_coeff = match (ti, tj) {
+                        (b'p', b'p') | (b'u', b'u') => fi(0),
+                        (b'n', b'n') | (b'd', b'd') => neg_ha.clone(),
+                        _ => neg_half_ha.clone(),
+                    };
+
+                    let mut new_result = vec![fi(0); dim * dim];
+                    for j in 0..dim {
+                        let (diag, off) = seminormal_entry(&tabs[j], sweep, q);
+                        let diag_total = Float::with_val(PREC, &diag + &d_coeff);
+                        let swap_info = if let Some(off_val) = off {
+                            if let Some(swapped) = syt_swap(&tabs[j], sweep + 1) {
+                                tab_idx.get(&swapped).map(|&j2| (j2, off_val))
+                            } else {
+                                None
+                            }
+                        } else {
+                            None
+                        };
+                        for i in 0..dim {
+                            let r_ij = &result[i * dim + j];
+                            if r_ij.clone().abs() < zero_tol {
                                 continue;
+                            }
+                            new_result[i * dim + j] += Float::with_val(PREC, r_ij * &diag_total);
+                            if let Some((j2, ref off_val)) = swap_info {
+                                new_result[i * dim + j2] += Float::with_val(PREC, r_ij * off_val);
                             }
                         }
                     }
+                    *result = new_result;
                 }
+            };
 
-                // Unpaired or partner already processed: just scale column j
-                if !processed[j] {
-                    for i in 0..dim {
-                        result[i * dim + j] *= dj;
-                    }
-                    processed[j] = true;
-                }
-            }
+        let prefix = &crossings[..first_diff];
+        let mut prefix_result = vec![fi(0); dim * dim];
+        for i in 0..dim {
+            prefix_result[i * dim + i] = fi(1);
         }
+        apply_section(&mut prefix_result, prefix, par_ordering);
+
+        if first_diff >= crossings.len() {
+            let mut tr = fi(0);
+            for i in 0..dim {
+                tr += &prefix_result[i * dim + i];
+            }
+            return (tr.clone(), tr);
+        }
+
+        let branch = &crossings[first_diff..=last_diff.min(crossings.len() - 1)];
+        let mut par_result = prefix_result.clone();
+        let mut dau_result = prefix_result;
+        apply_section(&mut par_result, branch, par_ordering);
+        apply_section(&mut dau_result, branch, dau_ordering);
+
+        let suffix = &crossings[last_diff + 1..];
+        apply_section(&mut par_result, suffix, par_ordering);
+        apply_section(&mut dau_result, suffix, dau_ordering);
+
+        let mut tr_par = fi(0);
+        let mut tr_dau = fi(0);
+        for i in 0..dim {
+            tr_par += &par_result[i * dim + i];
+            tr_dau += &dau_result[i * dim + i];
+        }
+
+        (tr_par, tr_dau)
     }
 
-    // Trace
-    let mut tr = 0.0;
-    for i in 0..dim { tr += result[i * dim + i]; }
-    tr
-}
+    /// Compute tr(ρ_λ(Δ_n)) for a typed quark ordering (single).
+    #[allow(dead_code)]
+    fn garside_trace(a: usize, b: usize, quark_ordering: &[u8], q: &Float) -> Float {
+        let n = a + b;
+        assert_eq!(n, quark_ordering.len());
 
-// ════════════════════════════════════════════════════════════════
-// Vector action: O(dim) per crossing instead of O(dim²)
-// ════════════════════════════════════════════════════════════════
+        let ha = Float::with_val(PREC, q - Float::with_val(PREC, fi(1) / q));
+        let neg_ha = Float::with_val(PREC, -&ha);
+        let neg_half_ha: Float = Float::with_val(PREC, -&ha) / 2;
 
-/// Apply one crossing to a vector (not matrix). O(dim) per crossing.
-fn apply_crossing_to_vec(
-    vec: &mut [f64],
-    tabs: &[Vec<bool>],
-    tab_idx: &std::collections::HashMap<Vec<bool>, usize>,
-    sweep: usize,
-    d_coeff: f64,
-    q: f64,
-) {
-    let dim = vec.len();
-    let mut processed = vec![false; dim];
-    for j in 0..dim {
-        if processed[j] { continue; }
-        let (diag_j, off_j) = seminormal_entry(&tabs[j], sweep, q);
-        let dj = diag_j + d_coeff;
+        let tabs = generate_syt(a, b);
+        let dim = tabs.len();
+        if dim == 0 {
+            return fi(0);
+        }
 
-        if let Some(off_val) = off_j {
-            if let Some(swapped) = syt_swap(&tabs[j], sweep + 1) {
-                if let Some(&j2) = tab_idx.get(&swapped) {
-                    if !processed[j2] {
-                        let (diag_j2, _) = seminormal_entry(&tabs[j2], sweep, q);
-                        let dj2 = diag_j2 + d_coeff;
-                        let off_val_j2 = seminormal_entry(&tabs[j2], sweep, q).1.unwrap_or(0.0);
-                        let vj = vec[j];
-                        let vj2 = vec[j2];
-                        vec[j]  = vj * dj  + vj2 * off_val_j2;
-                        vec[j2] = vj * off_val + vj2 * dj2;
-                        processed[j] = true;
-                        processed[j2] = true;
+        let mut tab_idx: HashMap<Vec<bool>, usize> = HashMap::new();
+        for (i, t) in tabs.iter().enumerate() {
+            tab_idx.insert(t.clone(), i);
+        }
+
+        let mut result = vec![fi(0); dim * dim];
+        for i in 0..dim {
+            result[i * dim + i] = fi(1);
+        }
+
+        for level in 0..n - 1 {
+            for sweep in (0..=level).rev() {
+                let ti = quark_ordering[sweep];
+                let tj = quark_ordering[level + 1];
+                let d_coeff = match (ti, tj) {
+                    (b'u', b'u') | (b'p', b'p') => fi(0),
+                    (b'd', b'd') | (b'n', b'n') => neg_ha.clone(),
+                    _ => neg_half_ha.clone(),
+                };
+
+                let mut processed = vec![false; dim];
+                for j in 0..dim {
+                    if processed[j] {
                         continue;
                     }
+                    let (diag_j, off_j) = seminormal_entry(&tabs[j], sweep, q);
+                    let dj = Float::with_val(PREC, &diag_j + &d_coeff);
+
+                    if let Some(off_val_j) = off_j {
+                        if let Some(swapped) = syt_swap(&tabs[j], sweep + 1) {
+                            if let Some(&j2) = tab_idx.get(&swapped) {
+                                if !processed[j2] {
+                                    let (diag_j2, off_j2_opt) =
+                                        seminormal_entry(&tabs[j2], sweep, q);
+                                    let dj2 = Float::with_val(PREC, &diag_j2 + &d_coeff);
+                                    let off_val_j2 = if let Some(sw2) = syt_swap(&tabs[j2], sweep + 1)
+                                    {
+                                        if tab_idx.get(&sw2) == Some(&j) {
+                                            off_j2_opt.unwrap_or_else(|| fi(0))
+                                        } else {
+                                            fi(0)
+                                        }
+                                    } else {
+                                        fi(0)
+                                    };
+
+                                    for i in 0..dim {
+                                        let rj = result[i * dim + j].clone();
+                                        let rj2 = result[i * dim + j2].clone();
+                                        result[i * dim + j] = Float::with_val(PREC, &rj * &dj)
+                                            + Float::with_val(PREC, &rj2 * &off_val_j2);
+                                        result[i * dim + j2] = Float::with_val(PREC, &rj * &off_val_j)
+                                            + Float::with_val(PREC, &rj2 * &dj2);
+                                    }
+                                    processed[j] = true;
+                                    processed[j2] = true;
+                                    continue;
+                                }
+                            }
+                        }
+                    }
+
+                    if !processed[j] {
+                        for i in 0..dim {
+                            result[i * dim + j] *= &dj;
+                        }
+                        processed[j] = true;
+                    }
                 }
             }
         }
-        if !processed[j] {
-            vec[j] *= dj;
-            processed[j] = true;
+
+        let mut tr = fi(0);
+        for i in 0..dim {
+            tr += &result[i * dim + i];
         }
-    }
-}
-
-/// Apply full Garside staircase to a vector. Returns the resulting vector.
-fn garside_vec_action(
-    a: usize, b: usize,
-    quark_ordering: &[u8],
-    initial: &[f64],
-    q: f64,
-) -> Vec<f64> {
-    let n = a + b;
-    let ha = q - 1.0 / q;
-    let tabs = generate_syt(a, b);
-    let dim = tabs.len();
-
-    let mut tab_idx: std::collections::HashMap<Vec<bool>, usize> = std::collections::HashMap::new();
-    for (i, t) in tabs.iter().enumerate() {
-        tab_idx.insert(t.clone(), i);
+        tr
     }
 
-    let mut vec = initial.to_vec();
-    for level in 0..n-1 {
-        for sweep in (0..=level).rev() {
-            let ti = quark_ordering[sweep];
-            let tj = quark_ordering[level + 1];
-            let d_coeff = match (ti, tj) {
-                (b'u', b'u') | (b'p', b'p') => 0.0,
-                (b'd', b'd') | (b'n', b'n') => -ha,
-                _ => -ha / 2.0,
-            };
-            apply_crossing_to_vec(&mut vec, &tabs, &tab_idx, sweep, d_coeff, q);
-        }
-    }
-    vec
-}
+    // ════════════════════════════════════════════════════════════════
+    // Vector action: O(dim) per crossing instead of O(dim²)
+    // ════════════════════════════════════════════════════════════════
 
-// ════════════════════════════════════════════════════════════════
-// Knot operator eigenvectors (confinement)
-// ════════════════════════════════════════════════════════════════
-
-/// Knot operator braid words.
-fn knot_braid(name: &str) -> Vec<i32> {
-    match name {
-        "T23" | "trefoil" => vec![1, 2, 1],
-        "T25" | "cinquefoil" => vec![1, 2, 1, 2, 1],
-        "T34" => vec![1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3],
-        "T35" | "weak" => vec![1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3],
-        "borromean" | "B3" => vec![1, -2, 1, -2, 1, -2],  // σ₁σ₂⁻¹σ₁σ₂⁻¹σ₁σ₂⁻¹
-        "figure8" | "41" => vec![1, -2, 1, -2],  // σ₁σ₂⁻¹σ₁σ₂⁻¹
-        _ => vec![1, 2, 1],  // default: trefoil
-    }
-}
-
-/// Apply a knot operator (braid word) to a vector.
-fn apply_knot_to_vec(
-    vec: &mut [f64],
-    tabs: &[Vec<bool>],
-    tab_idx: &std::collections::HashMap<Vec<bool>, usize>,
-    braid: &[i32],
-    q: f64,
-) {
-    let ha = q - 1.0 / q;
-    for &gen in braid {
-        let (sweep, d_coeff) = if gen >= 0 {
-            (gen as usize, 0.0)  // positive crossing: σ
-        } else {
-            ((-gen - 1) as usize, -ha)  // negative crossing: σ⁻¹ = σ - h
-        };
-        apply_crossing_to_vec(vec, tabs, tab_idx, sweep, d_coeff, q);
-    }
-}
-
-/// Find min-eigenvalue eigenvector of a knot operator via shift-and-invert.
-/// Power iteration on (λ_max·I - K) finds the vector with smallest eigenvalue of K.
-fn knot_eigenvector_min(
-    a: usize, b: usize, knot_name: &str, q: f64, n_iter: usize,
-) -> (Vec<f64>, f64) {
-    let tabs = generate_syt(a, b);
-    let dim = tabs.len();
-    if dim == 0 { return (vec![], 0.0); }
-
-    let mut tab_idx: std::collections::HashMap<Vec<bool>, usize> = std::collections::HashMap::new();
-    for (i, t) in tabs.iter().enumerate() {
-        tab_idx.insert(t.clone(), i);
-    }
-
-    let braid = knot_braid(knot_name);
-
-    // First find λ_max via power iteration
-    let mut v = vec![1.0 / (dim as f64).sqrt(); dim];
-    let mut lambda_max = 0.0f64;
-    for _ in 0..n_iter {
-        apply_knot_to_vec(&mut v, &tabs, &tab_idx, &braid, q);
-        let norm: f64 = v.iter().map(|x| x * x).sum::<f64>().sqrt();
-        if norm < 1e-300 { break; }
-        lambda_max = norm * v.iter().sum::<f64>().signum();  // signed
-        for x in v.iter_mut() { *x /= norm; }
-    }
-    lambda_max = lambda_max.abs() * 1.1;  // shift slightly above max
-
-    // Now power iteration on (λ_max·I - K) to find min eigenvalue of K
-    let mut v = vec![1.0 / (dim as f64).sqrt(); dim];
-    let mut lambda_shifted = 0.0f64;
-    for _ in 0..n_iter {
-        // Apply K
-        let mut kv = v.clone();
-        apply_knot_to_vec(&mut kv, &tabs, &tab_idx, &braid, q);
-        // shifted = λ_max * v - Kv
+    fn apply_crossing_to_vec(
+        vec: &mut [Float],
+        tabs: &[Vec<bool>],
+        tab_idx: &HashMap<Vec<bool>, usize>,
+        sweep: usize,
+        d_coeff: &Float,
+        q: &Float,
+    ) {
+        let dim = vec.len();
+        let mut processed = vec![false; dim];
         for j in 0..dim {
-            v[j] = lambda_max * v[j] - kv[j];
+            if processed[j] {
+                continue;
+            }
+            let (diag_j, off_j) = seminormal_entry(&tabs[j], sweep, q);
+            let dj = Float::with_val(PREC, &diag_j + d_coeff);
+
+            if let Some(off_val) = off_j {
+                if let Some(swapped) = syt_swap(&tabs[j], sweep + 1) {
+                    if let Some(&j2) = tab_idx.get(&swapped) {
+                        if !processed[j2] {
+                            let (diag_j2, off_j2) = seminormal_entry(&tabs[j2], sweep, q);
+                            let dj2 = Float::with_val(PREC, &diag_j2 + d_coeff);
+                            let off_val_j2 = off_j2.unwrap_or_else(|| fi(0));
+                            let vj = vec[j].clone();
+                            let vj2 = vec[j2].clone();
+                            vec[j] = Float::with_val(PREC, &vj * &dj)
+                                + Float::with_val(PREC, &vj2 * &off_val_j2);
+                            vec[j2] = Float::with_val(PREC, &vj * &off_val)
+                                + Float::with_val(PREC, &vj2 * &dj2);
+                            processed[j] = true;
+                            processed[j2] = true;
+                            continue;
+                        }
+                    }
+                }
+            }
+            if !processed[j] {
+                vec[j] *= &dj;
+                processed[j] = true;
+            }
         }
-        let norm: f64 = v.iter().map(|x| x * x).sum::<f64>().sqrt();
-        if norm < 1e-300 { break; }
-        lambda_shifted = norm;
-        for x in v.iter_mut() { *x /= norm; }
-    }
-    let lambda_min = lambda_max - lambda_shifted;
-
-    (v, lambda_min)
-}
-
-// ════════════════════════════════════════════════════════════════
-// Main
-// ════════════════════════════════════════════════════════════════
-
-fn main() {
-    let args: Vec<String> = std::env::args().collect();
-    if args.len() < 2 {
-        eprintln!("hecke-irrep v14 — Per-irrep Garside via Young's seminormal form");
-        eprintln!("Usage:");
-        eprintln!("  hecke-irrep PARENT DAUGHTER [max_dim]     # matrix mode (full trace)");
-        eprintln!("  hecke-irrep --vector PARENT DAUGHTER      # vector mode (all diagonals)");
-        eprintln!("  hecke-irrep --confine PARENT DAUGHTER [KNOT]  # confinement eigenvector");
-        eprintln!("  hecke-irrep --knots PARENT DAUGHTER       # all 6 knot operators");
-        std::process::exit(1);
     }
 
-    // Check for mode flags
-    let mode = if args[1] == "--vector" { "vector" }
-        else if args[1] == "--confine" { "confine" }
-        else if args[1] == "--knots" { "knots" }
-        else { "matrix" };
+    fn garside_vec_action(
+        a: usize,
+        b: usize,
+        quark_ordering: &[u8],
+        initial: &[Float],
+        q: &Float,
+    ) -> Vec<Float> {
+        let n = a + b;
+        let ha = Float::with_val(PREC, q - Float::with_val(PREC, fi(1) / q));
+        let neg_ha = Float::with_val(PREC, -&ha);
+        let neg_half_ha: Float = Float::with_val(PREC, -&ha) / 2;
+        let tabs = generate_syt(a, b);
 
-    let arg_offset = if mode != "matrix" { 1 } else { 0 };
+        let mut tab_idx: HashMap<Vec<bool>, usize> = HashMap::new();
+        for (i, t) in tabs.iter().enumerate() {
+            tab_idx.insert(t.clone(), i);
+        }
 
-    let q0 = compute_q0();
-    let ha = q0 - 1.0 / q0;
+        let mut vec = initial.to_vec();
+        for level in 0..n - 1 {
+            for sweep in (0..=level).rev() {
+                let ti = quark_ordering[sweep];
+                let tj = quark_ordering[level + 1];
+                let d_coeff = match (ti, tj) {
+                    (b'u', b'u') | (b'p', b'p') => fi(0),
+                    (b'd', b'd') | (b'n', b'n') => neg_ha.clone(),
+                    _ => neg_half_ha.clone(),
+                };
+                apply_crossing_to_vec(&mut vec, &tabs, &tab_idx, sweep, &d_coeff, q);
+            }
+        }
+        vec
+    }
 
-    let par_str = &args[1 + arg_offset];
-    let dau_str = if args.len() > 2 + arg_offset { &args[2 + arg_offset] } else { par_str };
-    let max_dim: usize = args.get(3 + arg_offset).and_then(|s| s.parse().ok()).unwrap_or(usize::MAX);
+    // ════════════════════════════════════════════════════════════════
+    // Knot operator eigenvectors (confinement)
+    // ════════════════════════════════════════════════════════════════
 
-    let par_types: Vec<u8> = par_str.chars().map(|c| match c {
-        'u' | 'p' | '1' => b'p', _ => b'n',
-    }).collect();
-    let dau_types: Vec<u8> = dau_str.chars().map(|c| match c {
-        'u' | 'p' | '1' => b'p', _ => b'n',
-    }).collect();
+    fn knot_braid(name: &str) -> Vec<i32> {
+        match name {
+            "T23" | "trefoil" => vec![1, 2, 1],
+            "T25" | "cinquefoil" => vec![1, 2, 1, 2, 1],
+            "T34" => vec![1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3],
+            "T35" | "weak" => vec![1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3],
+            "borromean" | "B3" => vec![1, -2, 1, -2, 1, -2],
+            "figure8" | "41" => vec![1, -2, 1, -2],
+            _ => vec![1, 2, 1],
+        }
+    }
 
-    let n = par_types.len();
-    assert_eq!(n, dau_types.len(), "Parent and daughter must have same length");
+    fn apply_knot_to_vec(
+        vec: &mut [Float],
+        tabs: &[Vec<bool>],
+        tab_idx: &HashMap<Vec<bool>, usize>,
+        braid: &[i32],
+        q: &Float,
+    ) {
+        let ha = Float::with_val(PREC, q - Float::with_val(PREC, fi(1) / q));
+        let neg_ha = Float::with_val(PREC, -&ha);
+        for &gen in braid {
+            let (sweep, d_coeff) = if gen >= 0 {
+                (gen as usize, fi(0))
+            } else {
+                ((-gen - 1) as usize, neg_ha.clone())
+            };
+            apply_crossing_to_vec(vec, tabs, tab_idx, sweep, &d_coeff, q);
+        }
+    }
 
-    eprintln!("hecke-irrep v14 — q₀ = {:.15} (mode: {})", q0, mode);
-    eprintln!("  parent:   {} (n={})", par_str, n);
-    eprintln!("  daughter: {}", dau_str);
+    fn vec_norm(v: &[Float]) -> Float {
+        let mut s = fi(0);
+        for x in v {
+            s += Float::with_val(PREC, x * x);
+        }
+        s.sqrt()
+    }
 
-    // ── Confine mode: single knot operator, min-eigenvalue ──────
-    if mode == "confine" || mode == "knots" {
-        // Filter knot operators by strand count (max generator index + 1 ≤ n)
-        let all_knots = vec!["trefoil", "cinquefoil", "T34", "weak", "borromean", "figure8"];
-        let knot_names: Vec<&str> = if mode == "knots" {
-            all_knots.into_iter().filter(|kn| {
-                let max_gen = knot_braid(kn).iter().map(|g| if *g >= 0 { *g } else { -g - 1 }).max().unwrap_or(0);
-                (max_gen as usize + 1) < n  // need at least max_gen+2 strands
-            }).collect()
+    fn knot_eigenvector_min(
+        a: usize,
+        b: usize,
+        knot_name: &str,
+        q: &Float,
+        n_iter: usize,
+    ) -> (Vec<Float>, Float) {
+        let tabs = generate_syt(a, b);
+        let dim = tabs.len();
+        if dim == 0 {
+            return (vec![], fi(0));
+        }
+
+        let mut tab_idx: HashMap<Vec<bool>, usize> = HashMap::new();
+        for (i, t) in tabs.iter().enumerate() {
+            tab_idx.insert(t.clone(), i);
+        }
+
+        let braid = knot_braid(knot_name);
+        let zero_tol = Float::with_val(PREC, fi(10).pow(-300i32));
+        let inv_sqrt_dim = Float::with_val(PREC, fi(1) / Float::with_val(PREC, dim as u64).sqrt());
+
+        let mut v = vec![inv_sqrt_dim.clone(); dim];
+        let mut lambda_max = fi(0);
+        for _ in 0..n_iter {
+            apply_knot_to_vec(&mut v, &tabs, &tab_idx, &braid, q);
+            let norm = vec_norm(&v);
+            if norm < zero_tol {
+                break;
+            }
+            let mut sum_v = fi(0);
+            for x in &v {
+                sum_v += x;
+            }
+            let sign = match sum_v.cmp0() {
+                Some(Ordering::Less) => -1,
+                _ => 1,
+            };
+            lambda_max = Float::with_val(PREC, &norm * sign);
+            for x in v.iter_mut() {
+                *x /= &norm;
+            }
+        }
+        let shift_factor = Float::with_val(PREC, fi(11) / 10);
+        lambda_max = Float::with_val(PREC, lambda_max.abs() * &shift_factor);
+
+        let mut v = vec![inv_sqrt_dim; dim];
+        let mut lambda_shifted = fi(0);
+        for _ in 0..n_iter {
+            let mut kv = v.clone();
+            apply_knot_to_vec(&mut kv, &tabs, &tab_idx, &braid, q);
+            for j in 0..dim {
+                v[j] = Float::with_val(PREC, &lambda_max * &v[j]) - &kv[j];
+            }
+            let norm = vec_norm(&v);
+            if norm < zero_tol {
+                break;
+            }
+            lambda_shifted = norm.clone();
+            for x in v.iter_mut() {
+                *x /= &norm;
+            }
+        }
+        let lambda_min = Float::with_val(PREC, &lambda_max - &lambda_shifted);
+
+        (v, lambda_min)
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // Main
+    // ════════════════════════════════════════════════════════════════
+
+    pub fn run() {
+        let args: Vec<String> = std::env::args().collect();
+        if args.len() < 2 {
+            eprintln!("hecke-irrep v14 — Per-irrep Garside via Young's seminormal form (192-bit MPFR)");
+            eprintln!("Usage:");
+            eprintln!("  hecke-irrep PARENT DAUGHTER [max_dim]     # matrix mode (full trace)");
+            eprintln!("  hecke-irrep --vector PARENT DAUGHTER      # vector mode (all diagonals)");
+            eprintln!("  hecke-irrep --confine PARENT DAUGHTER [KNOT]  # confinement eigenvector");
+            eprintln!("  hecke-irrep --knots PARENT DAUGHTER       # all 6 knot operators");
+            std::process::exit(1);
+        }
+
+        let mode = if args[1] == "--vector" {
+            "vector"
+        } else if args[1] == "--confine" {
+            "confine"
+        } else if args[1] == "--knots" {
+            "knots"
         } else {
-            let kn = args.get(3 + arg_offset).map(|s| s.as_str()).unwrap_or("borromean");
-            vec![kn]
+            "matrix"
         };
 
-        let partitions: Vec<(usize, usize)> = (0..=n/2).map(|b| (n - b, b)).collect();
-        let t_total = Instant::now();
+        let arg_offset = if mode != "matrix" { 1 } else { 0 };
 
-        for knot_name in &knot_names {
-            let mut total_dme = 0.0f64;
-            eprintln!("\n  Knot: {} ({})", knot_name, knot_braid(knot_name).iter()
-                .map(|g| if *g >= 0 { format!("σ{}", g) } else { format!("σ{}⁻¹", -g-1) })
-                .collect::<Vec<_>>().join("·"));
+        let m_e_mev = codata_mpfr(&codata::M_E_MEV);
+        let q0 = compute_q0();
+
+        let par_str = &args[1 + arg_offset];
+        let dau_str = if args.len() > 2 + arg_offset {
+            &args[2 + arg_offset]
+        } else {
+            par_str
+        };
+        let max_dim: usize = args
+            .get(3 + arg_offset)
+            .and_then(|s| s.parse().ok())
+            .unwrap_or(usize::MAX);
+
+        let par_types: Vec<u8> = par_str
+            .chars()
+            .map(|c| match c {
+                'u' | 'p' | '1' => b'p',
+                _ => b'n',
+            })
+            .collect();
+        let dau_types: Vec<u8> = dau_str
+            .chars()
+            .map(|c| match c {
+                'u' | 'p' | '1' => b'p',
+                _ => b'n',
+            })
+            .collect();
+
+        let n = par_types.len();
+        assert_eq!(n, dau_types.len(), "Parent and daughter must have same length");
+
+        eprintln!("hecke-irrep v14 — q₀ = {} (mode: {}, 192-bit MPFR)", fstr(&q0, 16), mode);
+        eprintln!("  parent:   {} (n={})", par_str, n);
+        eprintln!("  daughter: {}", dau_str);
+
+        if mode == "confine" || mode == "knots" {
+            let all_knots = vec!["trefoil", "cinquefoil", "T34", "weak", "borromean", "figure8"];
+            let knot_names: Vec<&str> = if mode == "knots" {
+                all_knots
+                    .into_iter()
+                    .filter(|kn| {
+                        let max_gen = knot_braid(kn)
+                            .iter()
+                            .map(|g| if *g >= 0 { *g } else { -g - 1 })
+                            .max()
+                            .unwrap_or(0);
+                        (max_gen as usize + 1) < n
+                    })
+                    .collect()
+            } else {
+                let kn = args.get(3 + arg_offset).map(|s| s.as_str()).unwrap_or("borromean");
+                vec![kn]
+            };
+
+            let partitions: Vec<(usize, usize)> = (0..=n / 2).map(|b| (n - b, b)).collect();
+            let t_total = Instant::now();
+
+            for knot_name in &knot_names {
+                let mut total_dme = fi(0);
+                eprintln!(
+                    "\n  Knot: {} ({})",
+                    knot_name,
+                    knot_braid(knot_name)
+                        .iter()
+                        .map(|g| if *g >= 0 {
+                            format!("σ{}", g)
+                        } else {
+                            format!("σ{}⁻¹", -g - 1)
+                        })
+                        .collect::<Vec<_>>()
+                        .join("·")
+                );
+
+                for &(a, b) in &partitions {
+                    let tabs = generate_syt(a, b);
+                    let dim = tabs.len();
+                    if dim == 0 || dim > max_dim {
+                        continue;
+                    }
+
+                    let t0 = Instant::now();
+                    let (eigvec, lambda_min) = knot_eigenvector_min(a, b, knot_name, &q0, 50);
+                    if eigvec.is_empty() {
+                        continue;
+                    }
+
+                    let v_par = garside_vec_action(a, b, &par_types, &eigvec, &q0);
+                    let v_dau = garside_vec_action(a, b, &dau_types, &eigvec, &q0);
+
+                    let mut me_par = fi(0);
+                    let mut me_dau = fi(0);
+                    for (e, (vp, vd)) in eigvec.iter().zip(v_par.iter().zip(v_dau.iter())) {
+                        me_par += Float::with_val(PREC, e * vp);
+                        me_dau += Float::with_val(PREC, e * vd);
+                    }
+                    let dme = Float::with_val(PREC, &me_par - &me_dau);
+                    total_dme += &dme;
+
+                    eprintln!(
+                        "    λ=({},{}): dim={:>6}, λ_min={}, Δme={}, {}ms",
+                        a,
+                        b,
+                        dim,
+                        fstr(&lambda_min, 8),
+                        fstr(&dme, 10),
+                        t0.elapsed().as_millis()
+                    );
+                }
+
+                let q_pred = Float::with_val(PREC, total_dme.clone().abs() * &m_e_mev);
+                eprintln!(
+                    "  {} → Q = {} MeV (Σ Δme = {})",
+                    knot_name,
+                    fstr(&q_pred, 8),
+                    fstr(&total_dme, 12)
+                );
+
+                println!(
+                    "{}",
+                    serde_json::json!({
+                        "knot": knot_name,
+                        "total_dme": fstr(&total_dme, 18),
+                        "q_mev": fstr(&q_pred, 12),
+                    })
+                );
+            }
+
+            eprintln!("\n  Total: {}ms", t_total.elapsed().as_millis());
+            return;
+        }
+
+        if mode == "vector" {
+            let partitions: Vec<(usize, usize)> = (0..=n / 2).map(|b| (n - b, b)).collect();
+            let t_total = Instant::now();
+            let mut total_dtr = fi(0);
 
             for &(a, b) in &partitions {
                 let tabs = generate_syt(a, b);
                 let dim = tabs.len();
-                if dim == 0 || dim > max_dim { continue; }
+                if dim == 0 || dim > max_dim {
+                    continue;
+                }
 
                 let t0 = Instant::now();
+                let mut sum_dme = fi(0);
 
-                // Find min-eigenvalue eigenvector for this knot in this irrep
-                // Use 3-strand knot in the first 3 strands of n-strand rep
-                let (eigvec, lambda_min) = knot_eigenvector_min(a, b, knot_name, q0, 50);
-                if eigvec.is_empty() { continue; }
+                for j in 0..dim {
+                    let mut e_j = vec![fi(0); dim];
+                    e_j[j] = fi(1);
 
-                // Apply Garside to eigenvector for parent and daughter
-                let v_par = garside_vec_action(a, b, &par_types, &eigvec, q0);
-                let v_dau = garside_vec_action(a, b, &dau_types, &eigvec, q0);
+                    let v_par = garside_vec_action(a, b, &par_types, &e_j, &q0);
+                    let v_dau = garside_vec_action(a, b, &dau_types, &e_j, &q0);
 
-                // Matrix elements
-                let me_par: f64 = eigvec.iter().zip(v_par.iter()).map(|(a, b)| a * b).sum();
-                let me_dau: f64 = eigvec.iter().zip(v_dau.iter()).map(|(a, b)| a * b).sum();
-                let dme = me_par - me_dau;
-                total_dme += dme;
+                    sum_dme += Float::with_val(PREC, &v_par[j] - &v_dau[j]);
+                }
+                total_dtr += &sum_dme;
 
-                let elapsed = t0.elapsed().as_secs_f64();
-                eprintln!("    λ=({},{}): dim={:>6}, λ_min={:>+.4}, Δme={:>+.6e}, {:.3}s",
-                    a, b, dim, lambda_min, dme, elapsed);
+                eprintln!(
+                    "  λ=({},{}): dim={:>6}, Δtr={}, {}ms",
+                    a,
+                    b,
+                    dim,
+                    fstr(&sum_dme, 10),
+                    t0.elapsed().as_millis()
+                );
             }
 
-            let q_pred = total_dme.abs() * M_E_MEV;
-            eprintln!("  {} → Q = {:.4} MeV (Σ Δme = {:+.6e})", knot_name, q_pred, total_dme);
-
-            // JSON line
-            println!("{{\"knot\":\"{}\",\"total_dme\":{:.10e},\"q_mev\":{:.6}}}",
-                knot_name, total_dme, q_pred);
+            let q_pred = Float::with_val(PREC, total_dtr.clone().abs() * &m_e_mev);
+            let elapsed_ms = t_total.elapsed().as_millis();
+            eprintln!("\n  Σ Δtr = {}", fstr(&total_dtr, 14));
+            eprintln!("  Q = |Σ Δtr| × m_e = {} MeV", fstr(&q_pred, 8));
+            eprintln!("  Total: {}ms", elapsed_ms);
+            println!(
+                "{}",
+                serde_json::json!({
+                    "mode": "vector",
+                    "total_dtr": fstr(&total_dtr, 18),
+                    "q_mev": fstr(&q_pred, 12),
+                    "elapsed_ms": elapsed_ms,
+                })
+            );
+            return;
         }
 
-        let elapsed_total = t_total.elapsed().as_secs_f64();
-        eprintln!("\n  Total: {:.1}s", elapsed_total);
-        return;
-    }
+        // ── Matrix mode (original) ──────────────────────────────────
+        let partitions: Vec<(usize, usize)> = (0..=n / 2).map(|b| (n - b, b)).collect();
 
-    // ── Vector mode: all diagonal elements ──────────────────────
-    if mode == "vector" {
-        let partitions: Vec<(usize, usize)> = (0..=n/2).map(|b| (n - b, b)).collect();
+        eprintln!("  {} two-row irreps", partitions.len());
+
         let t_total = Instant::now();
-        let mut total_dtr = 0.0f64;
+
+        let mem_limit: usize = 2 * 1024 * 1024 * 1024; // 2 GB budget
+        let dim_threshold = isqrt_usize(mem_limit / 16);
+
+        eprintln!(
+            "  Memory budget: {} GB, parallel threshold: dim ≤ {}",
+            mem_limit / (1024 * 1024 * 1024),
+            dim_threshold
+        );
+
+        let mut small_parts: Vec<(usize, usize)> = Vec::new();
+        let mut large_parts: Vec<(usize, usize)> = Vec::new();
 
         for &(a, b) in &partitions {
-            let tabs = generate_syt(a, b);
-            let dim = tabs.len();
-            if dim == 0 || dim > max_dim { continue; }
-
-            let t0 = Instant::now();
-            let mut sum_dme = 0.0f64;
-
-            // For each basis vector, compute diagonal matrix element
-            for j in 0..dim {
-                let mut e_j = vec![0.0f64; dim];
-                e_j[j] = 1.0;
-
-                let v_par = garside_vec_action(a, b, &par_types, &e_j, q0);
-                let v_dau = garside_vec_action(a, b, &dau_types, &e_j, q0);
-
-                sum_dme += v_par[j] - v_dau[j];
+            let dim = generate_syt(a, b).len();
+            if dim > max_dim {
+                continue;
             }
-            total_dtr += sum_dme;
-
-            let elapsed = t0.elapsed().as_secs_f64();
-            eprintln!("  λ=({},{}): dim={:>6}, Δtr={:>+.6e}, {:.1}s", a, b, dim, sum_dme, elapsed);
+            if dim <= dim_threshold {
+                small_parts.push((a, b));
+            } else {
+                large_parts.push((a, b));
+            }
         }
 
-        let q_pred = total_dtr.abs() * M_E_MEV;
-        let elapsed_total = t_total.elapsed().as_secs_f64();
-        eprintln!("\n  Σ Δtr = {:+.10e}", total_dtr);
-        eprintln!("  Q = |Σ Δtr| × m_e = {:.4} MeV", q_pred);
-        eprintln!("  Total: {:.1}s", elapsed_total);
-        println!("{{\"mode\":\"vector\",\"total_dtr\":{:.10e},\"q_mev\":{:.6},\"elapsed_s\":{:.3}}}",
-            total_dtr, q_pred, elapsed_total);
-        return;
-    }
+        eprintln!(
+            "  {} small irreps (parallel), {} large irreps (sequential)",
+            small_parts.len(),
+            large_parts.len()
+        );
 
-    // ── Matrix mode (original) ──────────────────────────────────
-    // 2-row partitions of n
-    let partitions: Vec<(usize, usize)> = (0..=n/2).map(|b| (n - b, b)).collect();
+        let small_results: Vec<(usize, usize, usize, Float, Float, Float, u128)> = small_parts
+            .par_iter()
+            .map(|&(a, b)| {
+                let dim = generate_syt(a, b).len();
+                let t0 = Instant::now();
+                let (tr_par, tr_dau) = garside_trace_pair(a, b, &par_types, &dau_types, &q0);
+                let dtr = Float::with_val(PREC, &tr_par - &tr_dau);
+                let elapsed_ms = t0.elapsed().as_millis();
+                eprintln!(
+                    "  λ=({},{}): dim={:>6}, Δtr={}, {}ms",
+                    a,
+                    b,
+                    dim,
+                    fstr(&dtr, 10),
+                    elapsed_ms
+                );
+                (a, b, dim, tr_par, tr_dau, dtr, elapsed_ms)
+            })
+            .collect();
 
-    eprintln!("  {} two-row irreps", partitions.len());
-
-    let t_total = Instant::now();
-
-    // Memory-aware scheduling: parallel for small irreps, sequential for large
-    // Each irrep needs 2 × dim² × 8 bytes of working memory
-    let mem_limit: usize = 2 * 1024 * 1024 * 1024; // 2 GB budget
-    let dim_threshold = ((mem_limit / 16) as f64).sqrt() as usize; // max dim for parallel
-
-    eprintln!("  Memory budget: {} GB, parallel threshold: dim ≤ {}", mem_limit / (1024*1024*1024), dim_threshold);
-
-    // Split into small (parallel) and large (sequential)
-    let mut small_parts: Vec<(usize, usize)> = Vec::new();
-    let mut large_parts: Vec<(usize, usize)> = Vec::new();
-
-    for &(a, b) in &partitions {
-        let dim = generate_syt(a, b).len();
-        if dim > max_dim { continue; }
-        if dim <= dim_threshold { small_parts.push((a, b)); }
-        else { large_parts.push((a, b)); }
-    }
-
-    eprintln!("  {} small irreps (parallel), {} large irreps (sequential)",
-        small_parts.len(), large_parts.len());
-
-    // Small irreps in parallel — use pair optimization
-    let small_results: Vec<(usize, usize, usize, f64, f64, f64, f64)> = small_parts.par_iter()
-        .map(|&(a, b)| {
+        let mut large_results: Vec<(usize, usize, usize, Float, Float, Float, u128)> = Vec::new();
+        for &(a, b) in &large_parts {
             let dim = generate_syt(a, b).len();
+            let mem_mb = 3 * dim * dim * 8 / (1024 * 1024);
+            eprintln!("  λ=({},{}): dim={:>6} ({} MB, prefix/branch/suffix) ...", a, b, dim, mem_mb);
             let t0 = Instant::now();
-            let (tr_par, tr_dau) = garside_trace_pair(a, b, &par_types, &dau_types, q0);
-            let dtr = tr_par - tr_dau;
-            let elapsed = t0.elapsed().as_secs_f64();
-            eprintln!("  λ=({},{}): dim={:>6}, Δtr={:>+14.6e}, {:.1}s", a, b, dim, dtr, elapsed);
-            (a, b, dim, tr_par, tr_dau, dtr, elapsed)
-        })
-        .collect();
+            let (tr_par, tr_dau) = garside_trace_pair(a, b, &par_types, &dau_types, &q0);
+            let dtr = Float::with_val(PREC, &tr_par - &tr_dau);
+            let elapsed_ms = t0.elapsed().as_millis();
+            eprintln!("    Δtr={}, {}ms", fstr(&dtr, 10), elapsed_ms);
+            large_results.push((a, b, dim, tr_par, tr_dau, dtr, elapsed_ms));
+        }
 
-    // Large irreps sequentially — use pair optimization
-    let mut large_results: Vec<(usize, usize, usize, f64, f64, f64, f64)> = Vec::new();
-    for &(a, b) in &large_parts {
-        let dim = generate_syt(a, b).len();
-        let mem_mb = 3 * dim * dim * 8 / (1024 * 1024); // prefix + par + dau
-        eprintln!("  λ=({},{}): dim={:>6} ({} MB, prefix/branch/suffix) ...", a, b, dim, mem_mb);
-        let t0 = Instant::now();
-        let (tr_par, tr_dau) = garside_trace_pair(a, b, &par_types, &dau_types, q0);
-        let dtr = tr_par - tr_dau;
-        let elapsed = t0.elapsed().as_secs_f64();
-        eprintln!("    Δtr={:>+14.6e}, {:.1}s", dtr, elapsed);
-        large_results.push((a, b, dim, tr_par, tr_dau, dtr, elapsed));
+        let mut results = small_results;
+        results.extend(large_results);
+        results.sort_by_key(|r| r.1);
+
+        let mut total_dtr = fi(0);
+        for r in &results {
+            total_dtr += &r.5;
+        }
+        let q_pred = Float::with_val(PREC, total_dtr.clone().abs() * &m_e_mev);
+        let elapsed_ms = t_total.elapsed().as_millis();
+
+        eprintln!("\n  Σ Δtr = {}", fstr(&total_dtr, 14));
+        eprintln!("  Q = |Σ Δtr| × m_e = {} MeV", fstr(&q_pred, 8));
+        eprintln!("  Total: {}ms", elapsed_ms);
+
+        let irreps_json: Vec<serde_json::Value> = results
+            .iter()
+            .map(|(a, b, dim, tr_p, tr_d, dtr, t_ms)| {
+                serde_json::json!({
+                    "a": a,
+                    "b": b,
+                    "dim": dim,
+                    "tr_par": fstr(tr_p, 18),
+                    "tr_dau": fstr(tr_d, 18),
+                    "dtr": fstr(dtr, 18),
+                    "time_ms": t_ms,
+                })
+            })
+            .collect();
+
+        println!(
+            "{}",
+            serde_json::json!({
+                "parent": par_str,
+                "daughter": dau_str,
+                "n": n,
+                "n_irreps": results.len(),
+                "irreps": irreps_json,
+                "total_dtr": fstr(&total_dtr, 18),
+                "q_mev": fstr(&q_pred, 12),
+                "q0": fstr(&q0, 20),
+                "m_e_mev": fstr(&m_e_mev, 16),
+                "elapsed_ms": elapsed_ms,
+            })
+        );
     }
+}
 
-    let mut results: Vec<(usize, usize, usize, f64, f64, f64, f64)> = small_results;
-    results.extend(large_results);
-    results.sort_by_key(|r| r.1); // sort by b (second part of partition)
+#[cfg(feature = "mpfr")]
+fn main() {
+    imp::run();
+}
 
-    let total_dtr: f64 = results.iter().map(|r| r.5).sum();
-    let q_pred = total_dtr.abs() * M_E_MEV;
-    let elapsed_total = t_total.elapsed().as_secs_f64();
-
-    eprintln!("\n  Σ Δtr = {:+.10e}", total_dtr);
-    eprintln!("  Q = |Σ Δtr| × m_e = {:.4} MeV", q_pred);
-    eprintln!("  Total: {:.1}s", elapsed_total);
-
-    // JSON output
-    print!("{{\"parent\":\"{}\",\"daughter\":\"{}\",\"n\":{},\"n_irreps\":{}", par_str, dau_str, n, results.len());
-    print!(",\"irreps\":[");
-    for (i, (a, b, dim, tr_p, tr_d, dtr, t)) in results.iter().enumerate() {
-        if i > 0 { print!(","); }
-        print!("{{\"a\":{},\"b\":{},\"dim\":{},\"tr_par\":{:.10e},\"tr_dau\":{:.10e},\"dtr\":{:.10e},\"time\":{:.3}}}",
-            a, b, dim, tr_p, tr_d, dtr, t);
-    }
-    println!("],\"total_dtr\":{:.10e},\"q_mev\":{:.6},\"q0\":{:.15},\"m_e_mev\":{},\"elapsed_s\":{:.3}}}",
-        total_dtr, q_pred, q0, M_E_MEV, elapsed_total);
+#[cfg(not(feature = "mpfr"))]
+fn main() {
+    eprintln!("hecke-irrep requires the `mpfr` feature");
+    std::process::exit(2);
 }

@@ -586,3 +586,115 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
   (`x / 2 = 0` there). Machine-checked counterexample at ZMod 2 (needs `import Mathlib.Algebra.Field.ZMod`; `decide` gets stuck
   on field division, so use `norm_num [h2, h4]` + `rw [h4, div_zero]`). Fixing it needs `[CharZero K]`, which is a statement change.
 - STABLE: `#print axioms` on a scratch copy works with `ELAN_TOOLCHAIN=leanprover/lean4:v4.24.0` from a scratchpad cwd.
+
+## 2026-12-03 — fresh container, no elan (GammaGammaBondTraceOrder verify)
+- STABLE: GitHub release asset for v4.24.0 reachable (460 MB); `zstd` absent and apt failed, `pip install zstandard` + python `copy_stream | tar -x` works. Throwaway-repo fetch of cache head `7c61a1b` 2m06s; streamed extract (no tarball) 56 s, 3697 mathlib oleans at root.
+- TRAP: `simp [V, S0, S1, Matrix.mul_apply, ...]` on a product of `!![..]` literals rewrites to `vecMul` (`![a,b] ᵥ* M`) and stalls. Fix: `rw [Matrix.trace_fin_two]`/`det_fin_two`, then `simp only [V, Matrix.mul_apply, Fin.sum_univ_two]` BEFORE unfolding the literals, then `simp [defs]; field_simp; ring`.
+## 2026-12-03 — fresh container, NucleonMagneticMoment.lean (branch claude/project-thread-e35kzd)
+
+- STABLE: no elan, no `zstd`, no apt. Toolchain = GitHub release `lean-4.24.0-linux.tar.zst`
+  (460 MB) decompressed with `pip install zstandard` + `ZstdDecompressor().copy_stream` piped
+  into `tar -x -C ~/.elan/toolchains/leanprover--lean4---v4.24.0 --strip-components=1`.
+  `scripts/lean-direct-env.sh` needs only that dir (no elan binary).
+- Restore: branch `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` head `7c61a1ba876`, 24 parts,
+  throwaway-repo fetch 2m18s, streamed into tar (PIPESTATUS 0 0). Disk 16G -> 26G used.
+- autoImplicit control re-run: bare exit 0 / flagged exit 1 (still live).
+- TRAP (authoring, v4.24.0 field_simp): goal `G = (6G/(1-3G)) / (3*(2/(1-3G)))` — `field_simp; ring`
+  leaves `G*6 = G*(1-G*3)⁻¹*6 - …` (field_simp did not clear the nested inverse). Fix:
+  `rw [eq_div_iff (mul_ne_zero three_ne_zero (div_ne_zero two_ne_zero h))]` first, then `field_simp; ring`.
+## 2026-12-03 — NucleonEMSharedCell.lean (new, untracked; branch claude/project-thread-fmqxiv), Mathlib.Tactic only
+- STABLE fresh container had NO elan and NO `.lake`. Toolchain: `mkdir -p .lake/packages/mathlib/.lake/build/lib` FIRST (suppresses setup-lean-toolchain.sh step 6 auto-restore into the real .git), then `scripts/setup-lean-toolchain.sh` 1m12s.
+- BASELINE (2026-12-03): throwaway-repo fetch of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` head 7c61a1ba876 (24 parts): 2m18s, 2.1G; streamed extract with `--exclude='folio/*' --exclude='content/*'` 1m07s -> 3697 mathlib oleans; disk 33% -> 35% after `rm -rf`.
+- Error seen again: `field_simp` closes the goal; trailing `ring` -> `No goals to be solved` (line 68). Dropped `ring`.
+## 2026-12-03 — TowerDissipativeReadings / LogDetThreeBodySign / BringHeatTrace (branch claude/project-thread-ap1eq2), fresh container
+- BASELINE: toolchain via `setup-lean-toolchain.sh` (mkdir trick) in parallel with throwaway fetch of head 7c61a1b (1m51s); streamed extract PIPESTATUS 0 0 -> 3697 mathlib / 3466 QOU; then gap + refresh addon scripts. `lean-direct-cone.sh QOU.BringsSurface.BringFosterSunsetOperator -j2`: 8-module cone, 7 built, 595 s (BringDiscreteSunset 417 s).
+- TRAP (v4.24 Mathlib): `hasSum_geometric_of_abs_lt_one` lives in `Mathlib.Analysis.SpecificLimits.Normed`, not `.Basic` — `Unknown identifier` from a Basic-only import. Fix = import Normed.
+
+## 2026-12-03 — fresh container, Mathlib-only file (BindingIntegerWeights.lean)
+- No elan, no zstd: installed toolchain from GitHub asset `lean-4.24.0-linux.zip` (unzip) into
+  `~/.elan/toolchains/leanprover--lean4---v4.24.0` (real dir, not /tmp symlink). Worked.
+- Restore: throwaway repo fetch of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` (head
+  `7c61a1ba876`, 24 parts) 2m51s; streamed into tar with `--exclude='content/*' --exclude='folio/*'`
+  (Mathlib-only cone) -> 3975 package oleans, disk 19G->25G used. `lean-direct-env.sh` sufficed.
+- TRAP (authoring): with `open Equiv Equiv.Perm`, bare `sign_mul` is AMBIGUOUS
+  (`_root_.sign_mul` for SignType vs `Perm.sign_mul`) — write `Perm.sign_mul`.
+- TRAP (v4.24 field_simp): `field_simp` now closes `(1+1)/((1+1)*(1+1)) = 1/2`-style goals; a
+  trailing `ring` errors "No goals". 
+
+## 2026-12-03 — ReebStepReadings.lean (new; branch claude/project-thread-r9rzzj), Mathlib-only cone + 1 QOU dep
+- BASELINE: mkdir trick + `setup-lean-toolchain.sh` 1m16s (zip from GitHub). Throwaway fetch of head 7c61a1ba876 2m29s; streamed extract excluding `content/*` `folio/*` 1m08s, PIPESTATUS all 0, 3697 mathlib oleans, disk 32%.
+- STABLE: a QOU dep that imports only Mathlib (here `QOU.Core.ReebWeightGrading`, post-Q3 path absent from cache) needs no paper-tree restore: `lean ... -o $SCRATCH/olean/QOU/Core/X.olean`, prepend `$SCRATCH/olean` to LEAN_PATH. 2.5 s.
+## 2026-12-03 — fresh container (/home/user/qou, branch claude/project-thread-b6ri25), setup for MassTheory new file
+- BASELINE: hooks never ran. `setup-elan-symlinks.sh` + (mkdir trick) `setup-lean-toolchain.sh` 57 s; throwaway fetch of head 7c61a1ba876 2m01s; streamed extract WITH paper tree + `--transform 's,^content/,folio/,'` 52 s (PIPESTATUS 0 0); gap addon 11 s; refresh addon 2m11s (3961 srcsha). Disk 16G -> 31G used.
+- STABLE: srcsha stamps live at `<Mod>.olean.srcsha` (sha256 of source), not `<Mod>.srcsha`. `BridgeADeligneGauge` and `LagrangianKZIdentification` are Mathlib-only cones, own-fresh by stamp; `lean-direct-cone.sh` reports both up-to-date. Namespaces are `QOU.Mass.*` despite the `MassTheory/` path.
+- TRAP: `lean-library-sweep.py --report --only-exact X` prints the selection line under EVERY package (incl. UGB with "11 dirty"); the UGB block's counts are about UGB, not X.
+## 2026-12-04 — gg red-team wave 2 (W1–W4, W6), branch claude/project-thread-0bhk21, fresh container
+- BASELINE: `scripts/lean-cache-restore.sh` from zero 5m33s (base + gap 91643168ca5 + refresh bedc1a000a1); toolchain via `setup-lean-toolchain.sh` (mkdir trick) 1m08s in parallel. Disk 19G -> 36G used.
+- STABLE: `scripts/lean-direct-cone.sh QOU.Transcendental.MassTheory.KohnoAssembly HeckeTemperleyLieb.OcneanuWeight -k -j3`: 195-module cone, 104 built / 91 up-to-date, 201 s, 0 errors. The tool accepts non-QOU lib modules (HeckeTemperleyLieb.*).
+- STABLE: `kz_conj_jimbo`, `kz_conj_jimbo_σ` (+ `_hecke`, `_σ'`, `_pin`, `kzQuad_holds`) are kernel-clean: std-3 axioms only.
+- TRAP (v4.24 Mathlib): no `Matrix.rank_add_le`; bound a block-diagonal rank by factoring `fromBlocks A 0 0 B = fromBlocks A 0 0 1 * fromBlocks 1 0 0 B` + `rank_mul_le_right` + `rank_le_card_height`. `fromColumns` is now `fromCols`, in `Mathlib.Data.Matrix.ColumnRowPartitioned`.
+
+## 2026-12-04 — partial-file retirements to fsh-guts (owner card "All 7 fixes")
+
+TRAP: `scripts/retire-to-fsh-guts.sh` REFUSES paths with uncommitted changes and bins the HEAD bytes,
+so for a *declaration-level* retirement run it with `--no-remove` on the whole file BEFORE editing
+(bin gets the pre-edit file), then edit. It pushes only to `cat/cat-harness/fsh-guts` via a private
+GIT_INDEX_FILE — the shared working tree/index is untouched. Bin commit this run: `e9772f65b`.
+Negative control for "class is uninstantiated": append `#synth C Unit` to a copy; expect `failed to synthesize`.
+
+- 2026-12-04 (IsospinStabilizerG5, Mathlib-only file): container had NO toolchain and NO `.lake`. GitHub release zip
+  `leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.zip` 27 s (730 MB), unzipped to `/opt/lean`, no elan needed —
+  call `lean` by path. Cache head now `7c61a1ba876` (24 parts) on `cat/folio-assistant-sci/lake-cache/qou-v4-24-0`; streamed
+  with `--exclude='content/*' --exclude='folio/*'` (Mathlib-only file needs no paper oleans): fetch 1m37s, 3975 package
+  oleans, disk 16→22 G. LEAN_PATH = the 8 root `.lake/packages/*/.lake/build/lib/lean`. File: exit 0, 1.8 s.
+
+## 2026-12-04 — NineStrandConditionalDischarge verify (fresh container, no elan)
+- STABLE: no elan needed for lean-direct — `curl -sSL` the GitHub release `lean-4.24.0-linux.zip`, unzip to /tmp, prepend its `bin` to PATH (~1 min). `scripts/lean-direct-cone.sh` picks it up from PATH.
+- BASELINE (re-measure): streamed restore of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` head `7c61a1ba876` (24 parts): fetch 2m20s; mathlib 3697 / QOU 3466 / UGB 35 / Fred2005 2 oleans. 24 of the target's 25-module QOU cone (all of `QOU/Nuclear/*` used) were ABSENT from that seed — newer than 2026-11-21. `lean-direct-cone.sh -B -j3` on the two direct imports: 26 modules ok in 102 s; target 33 s wall.
+## 2026-12-04 — fresh container at /home/user/qou, two new QOU/Nuclear files
+- **BASELINE** no zstd and apt failed; `pip install zstandard` + python `ZstdDecompressor().copy_stream` decompressed the 460 MB asset fine. Download 20 s; installed to `~/.elan/toolchains/leanprover--lean4---v4.24.0` (no elan binary, call `lean` by full path).
+- **BASELINE** throwaway fetch of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` (head 7c61a1ba876, 24 parts) 115 s; streamed extract PIPESTATUS 0 0; mathlib 3697 / QOU pkg 3466 oleans; disk 47G→41G free.
+- **STABLE** a Mathlib-only-import QOU module absent from the cache (post-Q3 layout) builds in seconds into a scratch dir put FIRST on LEAN_PATH; no cone tool needed.
+- **TRAP** `rw [lemma hd]` where the lemma's implicit `share : K → K` is fixed only by an instance arg fails as "pattern is a metavariable"; fix `(share := share)`.
+
+## 2026-12-04 — /home/claude/qou, beta-decay conjecture tests (7 files), after a KILLED `lake build`
+- STABLE: the killed build had only touched the per-paper `.lake/packages/mathlib` (558 oleans); root mathlib (3744) and per-paper QOU build tree (7062) intact, so no restore. `lean-direct-cone.sh <6 mods> -k -j3`: 43-module cone, 29 rebuilt / 12 up-to-date (all 12 own-srcsha-match; builder also forces rebuild when a dep was rebuilt), 136 s.
+- TRAP: a class gaining a factor (`radCorr`) in its rate-law field broke an internal `have hrhs_pos : 0 < …` whose TYPE lacked the new factor while its proof term already had it (mul_pos mismatch + downstream linarith fail). Fix was the `have` type only.
+- STABLE: the `map₂` + `collectAxioms` all-local-decls sweep has a working negative control (`theorem ctlBad … := sorry` → `NONSTD ctlBad: [sorryAx]`).
+- 2026-12-04 follow-up: TritiumMirrorCoulombClosure -> StrongChargeSymmetryK3 edit re-verified: cone 42 mods (2 rebuilt) 35 s, all green, no fixes needed.
+
+## 2026-12-07 — /home/claude/qou, AetherTLCellMarkov{,JW}.lean (authoring, Markov + JW indicator)
+- **TRAP** this agent's own prompt said MEMORY.md is "419 lines"; it was 837. Quote the measured `wc -l` in the compliance line, not the prompt's figure.
+- **TRAP** `.olean.srcsha` showed `AetherJonesTrace` stale vs its source while the rest of the Aether cone matched; `lean-direct-cone.sh QOU.FluidDynamics.AetherTLCellTower -j4 -B` rebuilt the 8-module cone in 2m34s (user 35 s). Compare srcsha (`sha256sum`) per module before trusting a restored olean.
+- **TRAP** `induction hz using Submodule.span_induction` silently generalises every hypothesis mentioning the element (e.g. `hyz : y + z = x` from `Submodule.mem_sup`), leaving goals like `y + v = x`; `clear` them first.
+- **TRAP** `rw [hδ]` with `hδ : δ = q + t` fails (motive not type correct) once a `TLFin K δ n` term is in the goal; close with `congrArg (fun s => _ * s) hδ` instead.
+- **BASELINE** lean-direct on each new ~500-line file: ~2 s wall warm; strangler-ratchet-diff 3m06s, clean (note `divided-power-survey.py` lists files with `git ls-files`, so it cannot see untracked files — grep them by hand).
+
+## 2026-12-14 — fresh container, no elan; `CalibrationLengths.lean` (Mathlib-only)
+
+- STABLE: repo at `/home/claude/qou` here (older entries say `/home/user/qou`). `scripts/setup-lean-toolchain.sh`
+  alone does the whole job on a bare container: elan bootstrap from GitHub, toolchain zip, override, then
+  `lean-cache-restore.sh` (base + mathlib-gap + lean-direct-refresh addons). Then `source scripts/lean-direct-env.sh`.
+- BASELINE (re-measure): `time ./scripts/setup-lean-toolchain.sh` = **7m03s** wall, reported 3697 mathlib + 3465 QOU oleans.
+  3-Mathlib-import file lean-direct **5.8 s** first run.
+- BASELINE (re-measure): `time python3 scripts/strangler-ratchet-diff.py` = **10m43s** (runs every ratchet on tree AND base) —
+  not a "quick" check; run it in the background from the start.
+## 2026-12-14 — SchurWeylCommutantQ.lean (new, uncommitted; branch claude/project-thread-klezt3)
+- BASELINE: fresh container, no elan, no `.lake`. mkdir trick + `setup-lean-toolchain.sh` 58 s in parallel with `scripts/lean-cache-restore.sh` 6m31s (base 3697 mathlib / 3465 QOU + gap + refresh). `lean-direct-cone.sh QOU.StandardModel.ColourBridge -k -j3`: 9-module cone, 1 rebuilt (ColourBridge, stale in cache), 174 s. New file compiles in ~13 s.
+- TRAP (authoring): `Pi.single w 1` in a lemma statement elaborates `1 : ℕ` ("failed to synthesize Field ℕ") — write `(1 : K)`; a tuple literal needs `((0,1,2) : SW3)` and the whole vector `(… : SW3 → K)` before `•`.
+- TRAP (authoring): after `fin_cases u` on `Fin 3 × Fin 3 × Fin 3`, `norm_num` leaves `if ⟨2, ⋯⟩ = 2` undecided; add `Fin.ext_iff, Prod.ext_iff` to the simp set.
+- TRAP (authoring): 9 nested `by_cases` + `simp_all` on a 3-term lie3 column times out; split the sum with `congr 1` and `split_ifs <;> simp_all [Pi.single_apply]` per summand.
+- STABLE: an unnamed `instance` checked from a scratch copy gets a `__stdin` name suffix; name the instance to `#print axioms` it.
+
+## 2026-12-14 (b) — SchurWeylCommutantQ ring-first + new SchurWeylCommutantJimbo.lean (same container)
+- STABLE: column formula for a Kronecker kernel with generic `i : Fin 2` closes by `split_ifs <;> by_cases ... <;> simp_all [kK]` ONLY after adding `hne : i.castSucc ≠ i.succ` (and its symm) to context; without it `simp_all` hits max recursion / leaves `i.succ = i.castSucc` branches. Distribute first (`mul_add, ← add_assoc`) so `congr 1` pairs the three summands.
+- STABLE: weight cancellation on concrete tuples without normalising `q * q * qi`: state the eigenvalue as `q ^ cnt a u * qi ^ cnt b u` and `exact cancel _ _ (by decide) (by decide) (by decide) w` after `fin_cases u` — `decide` evaluates the counts; no simp touches the power form.
+- TRAP: `Pi.single b (1 : R)` inside `•`/`+` in a lemma statement still times out typeclass search on the codomain; an `abbrev ev (b) : ι → R := Pi.single b 1` fixes it, and simp lemmas stated with `ev` still fire on `Pi.single`.
+- TRAP: to co-import two new uncommitted modules, LEAN_PATH order shadows the whole `QOU` prefix; use a `cp -al` mirror of the paper `QOU` olean dir + copy the two new oleans in (safe only because those olean names did not already exist — `cp` onto an existing hardlink writes through).
+- `LaurentPolynomial ℤ`: `T n ≠ 1` for `n ≠ 0` via `congrArg degree` + `degree_T` + `WithBot.coe_inj`; IsDomain instance is found.
+
+## 2026-12-15 — MuonBlochRelation.lean (new, untracked; branch claude/project-thread-pw8ydb), fresh container
+- BASELINE (re-measure): no elan, no `.lake`. mkdir trick + `setup-lean-toolchain.sh` 54 s, in parallel with `scripts/lean-cache-restore.sh` 6m09s (3697 mathlib / 3465 QOU; gap 91643168ca5; refresh d382db700d6, 7507 srcsha). Disk 14G used before.
+- `LEAN_NUM_THREADS=1 nice lean-direct-cone.sh QOU.MassTheory.MuonLeptonRelation QOU.MassTheory.PreArchimedeanBloch -B -j2`: 3-module cone, 13 s. Target file 2.6 s, exit 0, no edits. Std-3 axioms on all four decls. autoImplicit control still live (bare 0 / flagged 1).
+## 2026-12-13 — StrongChargeSymmetry{,K3}FromWeightMirror (branch claude/project-thread-90yzf5), container with toolchain at /tmp/lean-tc
+- BASELINE: paper olean tree ABSENT (no `folio/.../lean/.lake`), root mathlib 3697. `lean-direct-cone.sh` with PATH=/tmp/lean-tc/lean-4.24.0-linux/bin: first file 3-module cone 4 s; K3 file (NineStrandConditionalDischarge cone) 31 modules, 28 built, 144 s, -j3. Not heavy.

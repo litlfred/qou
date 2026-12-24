@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/bruggeman-lewis-zagier2015",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Period functions for Maass wave forms and cohomology",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "Author preprint dated 2013-08-26; licence not stated. PDF not committed.",
+    "written_by": "Bost–Connes ingest thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "bruggeman-lewis-zagier2015",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/pfmw-coh130826.pdf",
+    "source_sha256": "721531b9c7915f009dad8cbd62d4067ca09818d52d615ddec8e2a2c2b6553c56",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

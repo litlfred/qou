@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-time-reeb-planck-dynamics-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:time-reeb-planck-dynamics-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/sec-planck-info-unit"
+  ],
+  "text": "time-reeb-planck-dynamics-intro.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,55 @@
+unserer Fundamentalaufgaben. 103
+
+$ 10. Berechnung der Formen { und W.
+Wir berechnen jetzt nachträglich die Formen t und W, wodurch
+
+?
+wir einerseits dazu gelangen, den Zusammenhang der im vorigen Para-
+
+graphen benutzten Grösse r mit dem = der Ikosaedergleichung ex-
+
+plieite darzulegen, andererseits die nothwendige Grundlage gewinnen
+
+für die invariantentheoretische Methode der Resolventenbildung.
+Schon in $ 12 des ersten Kapitels bemerkten wir, dass zu der
+
+Tetraedergruppe, die wir hier zu betrachten haben, die Drehungen
+
+T, U, TU
+gehören, denen wir sodann in $ 7 des zweiten Kapitels die Sub-
+stitutionen: .
+
+Pa (—2) 2+( — ®)
+
+ee) (ie ?’
+v 1
+
+En
+
+P E-Nz+le —
+
+( — e)2— (ee — E)
+entsprechend setzten. Wir berechnen für die Punktepaare, welche bei
+diesen Substitutionen fest bleiben, in homogener Form die folgenden
+Gleichungen:
+22 +9), — 2-0,
++20,
+2 —2e +M)a% — a0.
+Nun wird aber das Oktaeder t genau von diesen 3 Punktepaaren gebildet.
+Indem wir noch berücksichtigen, dass die Form i den Term + 2, ent-
+halten soll, ergibt sich hiernach für letztere:
+(22) (at) (2 HN 2)
+(2 + EN) 2 2)
+= 2422, dat det +.
+
+Wollen wir jetzt das zugehörige W berechnen, so kann dies nach
+unseren früheren Entwickelungen geschehen, indem wir die Hesse'sche
+Form von £ (2,, 2,) aufstellen. Wir mögen noch festsetzen, was für
+die spätere Rechnung bequem ist, dass W (2, 2,) den Term — z,*
+enthalten soll. Solchergestalt kommt:
+
+(23) Va,n)=-ar+ au — Tara’ — LER
+
++12 — Ta — Aa,
+und wir haben hiermit bereits den nächsten Zweck des gegenwärtigen
+Paragraphen erledigt.

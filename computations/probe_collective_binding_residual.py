@@ -48,6 +48,7 @@ Usage:
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys  # noqa: E402
 from pathlib import Path  # noqa: E402
 
@@ -63,9 +64,7 @@ DPS = 50
 
 # Every isotope is instant: B_sym needs only the three cached bond constants.
 # (Z, N) chosen to span the ⁴He saturation peak + the Li dip + the slow rise.
-TOWER = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-         ("6Li", 3, 3), ("7Li", 3, 4), ("9Be", 4, 5), ("12C", 6, 6),
-         ("16O", 8, 8)]
+TOWER = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "9Be", "12C", "16O")]
 
 
 def B_sym(alpha, Lbond, Z, N):

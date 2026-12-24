@@ -174,7 +174,7 @@ def markovTraceH4A (z : K) : MarkovTrace 4 q (H4A K (q - q⁻¹)) where
 `contextH2`'s `cyclic` and `trace_prod_gen` are free; `contextH3`'s carry
 content but cannot reach a far-commuting pair. This one does both, on a carrier
 that also carries `wedderburn₄` and `IsHeckeOfFullRank K 4`. -/
-noncomputable def contextH4 : QOU.Shared.MarkovTraceContext where
+def contextH4 : QOU.Shared.MarkovTraceContext where
   R := ℚ
   ringR := inferInstance
   invR := inferInstance

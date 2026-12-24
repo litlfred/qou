@@ -1,0 +1,59 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "taylor-woodward2005",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 540,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-math-0305113v3/arxiv-math-0305113v3.pdf"
+        },
+        "id": "taylor-woodward2005",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-math-0305113v3. The reference was already cited at prop:q-cell-fcc-deficit-closed-form; this row records the in-repo copy. Source arXiv page: https://arxiv.org/abs/math/0305113. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Already cited for the hyperbolic reading of real q. Two parts matter. (1) Prop 4.1.1, the q-Schulten-Gordon recursion: the U_q(sl_2) 6j symbol satisfies a three-term recursion in one label, with coefficients built from quantum integers. That is a statement over Z[q, q^-1] fractions and is the same tridiagonal shape as ChannelLeonardDuality.row_three_term in QTetrahedronAlgebraBridge. (2) Thm 1.0.1 and Thm 9.0.6, the semiclassical asymptotics (spherical at roots of unity, hyperbolic at real q). These are analytic and belong in QOU/Transcendental only.",
+          "keyResults": [
+            {
+              "locator": "Prop 4.1.1",
+              "statement": "Three-term recursion P(j) {6j} + [2j]Q(j+1){6j}_{j+1} + [2j+2]Q(j){6j}_{j-1} = 0 in the label j_23.",
+              "useForFolio": "Algebraic three-term recursion for the 6j symbol: candidate input for the Racah-sum integrality lemma and the Leonard-duality bridge.",
+              "targets": [
+                "qou:QOU.MassTheory.QTetrahedronAlgebraBridge",
+                "QOU/MassTheory/RacahSumIntegrality.lean (queued, PR #11348 thread)"
+              ]
+            },
+            {
+              "locator": "Thm 9.0.6 (stated without proof)",
+              "statement": "At q = exp(pi/r) the 6j symbols are governed by hyperbolic tetrahedra with Gram matrix -cosh(l_ab) and phase sum theta l + 2 Vol.",
+              "useForFolio": "Prior art for the real-q hyperbolic reading; analytic, Transcendental-only.",
+              "targets": [
+                "prop:q-cell-fcc-deficit-closed-form"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "aid-proof",
+              "rationale": "Use the q-Schulten-Gordon recursion as the three-term relation for a Racah/6j instance of ChannelLeonardDuality.",
+              "target": "qou:QOU.MassTheory.QTetrahedronAlgebraBridge"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

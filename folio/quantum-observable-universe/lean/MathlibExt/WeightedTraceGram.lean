@@ -29,7 +29,7 @@ weight**:
 
 `s_λ` is the **Schur element** of the block, and the second row is Geck–Pfeiffer's identity.
 Proving the *weighted* statement therefore subsumes
-`QOU.MathlibExt.regTraceGram_pi_matrix_det` (the regular case, `c_λ = d_λ`) and supplies the
+`MathlibExt.regTraceGram_pi_matrix_det` (the regular case, `c_λ = d_λ`) and supplies the
 determinant side of the symmetrizing case at the same time.
 
 ## What is proved
@@ -59,13 +59,13 @@ with the Schur elements doing no work at all, which would misrepresent a Wedderb
 a Schur-theoretic one.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open LinearMap Matrix BigOperators
 
 section Weighted
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
 
@@ -137,7 +137,7 @@ theorem weightedGram_apply_same (c : ι → K) (i : ι) (a b a' b' : J i) :
 /-- **The determinant of a weighted-trace Gram matrix.**
 
 `∏_λ ± c_λ^(d_λ²)`, the sign being the signature of the transpose involution on `J λ × J λ`,
-evaluated in closed form by `QOU.MathlibExt.sign_prodComm` as `(-1)^(d_λ(d_λ-1)/2)`.
+evaluated in closed form by `MathlibExt.sign_prodComm` as `(-1)^(d_λ(d_λ-1)/2)`.
 
 With `c_λ = 1/s_λ` this is the determinant identity of [geckpfeiffer2000] Thm 7.2.6 for a
 split semisimple algebra; with `c_λ = d_λ` it is the regular-trace case already merged. -/
@@ -163,7 +163,7 @@ theorem weightedGram_det (c : ι → K) :
 /-- **The determinant with the sign evaluated**: `∏_λ (-1)^(d_λ(d_λ-1)/2) · c_λ^(d_λ²)`.
 
 `weightedGram_det` leaves the sign as the signature of the transpose involution, matching the
-style of `QOU.MathlibExt.regTraceGram_pi_matrix_det`; `QOU.MathlibExt.sign_prodComm` evaluates
+style of `MathlibExt.regTraceGram_pi_matrix_det`; `MathlibExt.sign_prodComm` evaluates
 it. The two are separated because the signature is an equation in `ℤˣ` while the determinant
 lives in `K`, so the substitution is a cast step rather than a rewrite. -/
 theorem weightedGram_det_explicit (c : ι → K) :
@@ -186,7 +186,7 @@ Schur element is nonzero* — [geckpfeiffer2000] Thm 7.2.6.
 
 **It is not yet an instance of that class**, and must not be made one: see the module
 docstring for the two algebra-specific facts still missing. -/
-theorem weightedGram_det_ne_zero_iff (c : ι → K) [∀ i, Nonempty (J i)] :
+theorem weightedGram_det_ne_zero_iff [IsDomain K] (c : ι → K) [∀ i, Nonempty (J i)] :
     (weightedGram (J := J) c).det ≠ 0 ↔ ∀ i, c i ≠ 0 := by
   rw [weightedGram_det (J := J), Finset.prod_ne_zero_iff]
   simp only [Finset.mem_univ, forall_const]
@@ -201,10 +201,9 @@ theorem weightedGram_det_ne_zero_iff (c : ι → K) [∀ i, Nonempty (J i)] :
 
 /-- **The regular trace is the `c_λ = d_λ` case.**
 
-So `QOU.MathlibExt.regTraceGram_pi_matrix_det` is the weight-`d` specialisation of
+So `MathlibExt.regTraceGram_pi_matrix_det` is the weight-`d` specialisation of
 `weightedGram_det`, not an independent result. -/
 theorem weightedTrace_card_eq_regTraceForm
-    [∀ i, FiniteDimensional K (Matrix (J i) (J i) K)]
     (x : ∀ i, Matrix (J i) (J i) K) :
     weightedTrace (fun i => (Fintype.card (J i) : K)) x
       = regTraceForm K (∀ i, Matrix (J i) (J i) K) x 1 := by
@@ -214,4 +213,4 @@ theorem weightedTrace_card_eq_regTraceForm
 
 end Weighted
 
-end QOU.MathlibExt
+end MathlibExt

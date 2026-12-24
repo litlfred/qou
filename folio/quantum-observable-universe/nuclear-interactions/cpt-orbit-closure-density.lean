@@ -30,6 +30,8 @@
 
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.List.Basic
+import Mathlib.Data.List.Sort
+import Mathlib.Tactic
 
 namespace QOU.ParticleInteractions
 
@@ -55,7 +57,8 @@ instance partitionDecEq (n : ℕ) : DecidableEq (Partition n) :=
     carrier as the column-length sequence
     `λ^T_j = #{ i : λ_i ≥ j }`; on a genuine (weakly-decreasing)
     partition it is the standard conjugate, identifying `(k) ↔ (1^k)`
-    and acting as an involution (`partitionTranspose_involutive`).
+    and acting as an involution on genuine partitions
+    (`partitionTranspose_involutive_of_genuine`).
     The canonical construction is `YoungDiagram.transpose` in
     Mathlib. -/
 def partitionTranspose {n : ℕ} (lam : Partition n) : Partition n :=
@@ -65,12 +68,140 @@ def partitionTranspose {n : ℕ} (lam : Partition n) : Partition n :=
       let maxPart := parts.foldr max 0
       (List.range maxPart).map (fun j => (parts.filter (fun p => decide (j + 1 ≤ p))).length)
 
-/-- `partitionTranspose` is involutive. -/
--- Ref: [fulton1997] https://doi.org/10.1017/CBO9780511626241 §1 (conjugate/transpose partition is an involution λ^{TT}=λ)
-axiom partitionTranspose_involutive {n : ℕ} :
-    Function.Involutive (@partitionTranspose n)
-  -- See Mathlib module Mathlib.Combinatorics.Young.YoungDiagram —
-  --      YoungDiagram.transpose_transpose
+/-! ## Involutivity holds on genuine partitions only
+
+Until 2026-12-05 this file declared
+
+    axiom partitionTranspose_involutive {n : ℕ} :
+        Function.Involutive (@partitionTranspose n)
+
+That axiom was **false**: the carrier is a bare `List ℕ`, and
+`partitionTranspose [0] = []` (also `[1, 2] ↦ [2, 1] ↦ [2, 1]`), so the file
+could prove `False` (`partitionTranspose_not_involutive` below). Nothing used
+it. It is replaced by the true statement on genuine partitions (weakly
+decreasing, positive parts), proved here, per the owner card of 2026-12-05
+(beans `qou-i6cn`, `qou-zfhp`). -/
+
+/-- The retired axiom's statement is false on the `List ℕ` carrier. -/
+theorem partitionTranspose_not_involutive :
+    ¬ Function.Involutive (@partitionTranspose 0) := by
+  intro h; exact absurd (h ([0] : Partition 0)) (by decide)
+
+/-- Genuine partition: weakly decreasing, positive parts. -/
+def IsGenuinePartition (l : List ℕ) : Prop := l.Sorted (· ≥ ·) ∧ ∀ p ∈ l, 0 < p
+
+private lemma pt_eq {n : ℕ} (l : Partition n) :
+    partitionTranspose l = (List.range (l.foldr max 0)).map
+      (fun j => l.countP (fun p => decide (j + 1 ≤ p))) := by
+  cases l with
+  | nil => rfl
+  | cons a t => simp [partitionTranspose, List.countP_eq_length_filter]
+
+private lemma pt_countP_zero_of_lt (t : List ℕ) (c : ℕ) (h : ∀ b ∈ t, b < c) :
+    t.countP (fun p => decide (c ≤ p)) = 0 := by
+  rw [List.countP_eq_zero]; intro b hb; simpa using h b hb
+
+private lemma pt_countP_gt_iff (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (c i : ℕ)
+    (hi : i < l.length) :
+    i < l.countP (fun p => decide (c ≤ p)) ↔ c ≤ l[i] := by
+  induction l generalizing i with
+  | nil => simp at hi
+  | cons a t ih =>
+    rw [List.sorted_cons] at hs
+    obtain ⟨hle, hst⟩ := hs
+    by_cases hc : c ≤ a
+    · rw [List.countP_cons_of_pos (by simpa using hc)]
+      cases i with
+      | zero => simp [hc]
+      | succ k =>
+        simp only [List.getElem_cons_succ]
+        have := ih hst k (by simpa using hi)
+        omega
+    · rw [List.countP_cons_of_neg (by simpa using hc),
+        pt_countP_zero_of_lt t c (fun b hb => by have := hle b hb; omega)]
+      constructor
+      · intro h; omega
+      · intro h
+        exfalso
+        cases i with
+        | zero => simp at h; omega
+        | succ k =>
+          simp only [List.getElem_cons_succ] at h
+          have := hle _ (List.getElem_mem (by simpa using hi)); omega
+
+private lemma pt_foldr_max_eq (L : List ℕ) (m : ℕ) (hle : ∀ x ∈ L, x ≤ m) (hm : m ∈ L) :
+    L.foldr max 0 = m := by
+  induction L with
+  | nil => simp at hm
+  | cons a t ih =>
+    simp only [List.foldr_cons]
+    have ha : a ≤ m := hle a (by simp)
+    have ht : t.foldr max 0 ≤ m := by
+      clear ih hm
+      induction t with
+      | nil => simp
+      | cons b u ihu =>
+        simp only [List.foldr_cons, max_le_iff]
+        exact ⟨hle b (by simp), ihu (fun x hx => hle x (by rcases List.mem_cons.mp hx with h | h <;> simp [h]))⟩
+    rcases List.mem_cons.mp hm with h | h
+    · subst h; exact le_antisymm (max_le le_rfl ht) (le_max_left _ _)
+    · rw [ih (fun x hx => hle x (by simp [hx])) h]; exact max_eq_right ha
+
+private lemma pt_countP_range (M c : ℕ) (h : c ≤ M) :
+    (List.range M).countP (fun j => decide (j + 1 ≤ c)) = c := by
+  induction M with
+  | zero => simp; omega
+  | succ M ih =>
+    rw [List.range_succ, List.countP_append]
+    rcases Nat.lt_or_ge M c with h' | h'
+    · have hc : c = M + 1 := by omega
+      rw [List.countP_eq_length.mpr (by intro x hx; simp at hx ⊢; omega)]
+      simp [hc]
+    · rw [ih h']; simp; omega
+
+-- Ref: [fulton1997] https://doi.org/10.1017/CBO9780511626241 §1 (λ^{TT} = λ)
+theorem partitionTranspose_involutive_of_genuine {n : ℕ} (l : Partition n)
+    (hg : IsGenuinePartition l) :
+    partitionTranspose (n := n) (partitionTranspose l) = l := by
+  obtain ⟨hs, hp⟩ := hg
+  rcases l with _ | ⟨a, t⟩
+  · rfl
+  set l : List ℕ := a :: t with hl
+  have hM : l.foldr max 0 = a :=
+    pt_foldr_max_eq l a (fun x hx => by
+      rcases List.mem_cons.mp hx with h | h
+      · omega
+      · exact (List.sorted_cons.mp hs).1 x h) (by simp [hl])
+  have h1 := pt_eq (n := n) l
+  rw [h1, pt_eq, hM]
+  -- max of the transpose is the length of l
+  have hT : ((List.range a).map fun j => l.countP (fun p => decide (j + 1 ≤ p))).foldr max 0
+      = l.length := by
+    apply pt_foldr_max_eq
+    · intro x hx
+      obtain ⟨j, -, rfl⟩ := List.mem_map.mp hx
+      exact List.countP_le_length
+    · have ha : 0 < a := hp a (by simp [hl])
+      refine List.mem_map.mpr ⟨0, by simpa using ha, ?_⟩
+      exact List.countP_eq_length.mpr (fun p hp' => by simpa using hp p hp')
+  rw [hT]
+  apply List.ext_getElem (by simp)
+  intro i h1 h2
+  simp only [List.getElem_map, List.getElem_range, List.countP_map]
+  have hi : i < l.length := by simpa using h1
+  have hcongr : (List.range a).countP
+      ((fun p => decide (i + 1 ≤ p)) ∘ fun j => l.countP (fun p => decide (j + 1 ≤ p)))
+      = (List.range a).countP (fun j => decide (j + 1 ≤ l[i])) := by
+    apply List.countP_congr
+    intro j _
+    simp only [Function.comp, decide_eq_true_eq]
+    exact pt_countP_gt_iff l hs (j + 1) i hi
+  rw [hcongr]
+  apply pt_countP_range
+  have := (List.sorted_cons.mp hs)
+  rcases i with _ | k
+  · simp [hl]
+  · exact this.1 _ (List.getElem_mem _)
 
 /-! ## Orbit-closure predicate -/
 

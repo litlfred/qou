@@ -1,0 +1,149 @@
+{
+ "checks": {
+  "E7.b_pp_eigen_q": {
+   "pass": true,
+   "detail": ""
+  },
+  "E7.b_nn_eigen_1_over_q": {
+   "pass": true,
+   "detail": "nn crossing acts as T_pp^-1"
+  },
+  "E7.b_mixed_eigen_pm_half_2": {
+   "pass": true,
+   "detail": "[-(q**2 + 1)/(2*q), (q**2 + 1)/(2*q)]"
+  },
+  "E7.b_not_hecke": {
+   "pass": true,
+   "detail": ""
+  },
+  "E7.a_hecke": {
+   "pass": true,
+   "detail": ""
+  },
+  "E8.a_jimbo.braid": {
+   "pass": true,
+   "detail": "braid relation holds: True"
+  },
+  "E9.a_jimbo.isospin_commutes": {
+   "pass": true,
+   "detail": "commutes with Delta(E): True"
+  },
+  "E8.b_label.braid": {
+   "pass": true,
+   "detail": "braid relation holds: False"
+  },
+  "E9.b_label.isospin_commutes": {
+   "pass": true,
+   "detail": "commutes with Delta(E): False"
+  },
+  "E10.a_hcs_exact": {
+   "pass": true,
+   "detail": "Jimbo: chi_pp = chi_nn exactly (plain sector trace)"
+  },
+  "E10.a_mirror_exact": {
+   "pass": true,
+   "detail": "Jimbo: every 3-strand word has equal ppn and pnn sector traces"
+  },
+  "E10.b_one_crossing_csb_is_h": {
+   "pass": true,
+   "detail": "(q - 1)*(q + 1)/q"
+  },
+  "E10.b_mirror_broken": {
+   "pass": true,
+   "detail": "nonzero for: ['3strand.photon vertex s0 s1^-1', '3strand.proton core (s0 s1^-1)^3', '3strand.electron s0 s1 s0', '3strand.trefoil s0^3']"
+  }
+ },
+ "csb": {
+  "a_jimbo": {
+   "2strand.sigma": {
+    "pp": "q",
+    "nn": "q",
+    "pp-nn": "0",
+    "pp-nn (K^-1 weighted)": "-(q - 1)*(q + 1)*(q**2 + 1)/q"
+   },
+   "2strand.sigma^-1": {
+    "pp": "1/q",
+    "nn": "1/q",
+    "pp-nn": "0",
+    "pp-nn (K^-1 weighted)": "-(q - 1)*(q + 1)*(q**2 + 1)/q**3"
+   },
+   "3strand.sigma0 sigma1": {
+    "Tz=+1/2 (ppn)": "(q - 1)*(q + 1)",
+    "Tz=-1/2 (pnn)": "(q - 1)*(q + 1)",
+    "mirror difference": "0",
+    "mirror difference (K^-1 weighted)": "-(q - 1)**2*(q + 1)**2/q"
+   },
+   "3strand.photon vertex s0 s1^-1": {
+    "Tz=+1/2 (ppn)": "-(q - 1)**2*(q + 1)**2/q**2",
+    "Tz=-1/2 (pnn)": "-(q - 1)**2*(q + 1)**2/q**2",
+    "mirror difference": "0",
+    "mirror difference (K^-1 weighted)": "(q - 1)**3*(q + 1)**3/q**3"
+   },
+   "3strand.proton core (s0 s1^-1)^3": {
+    "Tz=+1/2 (ppn)": "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**6",
+    "Tz=-1/2 (pnn)": "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**6",
+    "mirror difference": "0",
+    "mirror difference (K^-1 weighted)": "(q - 1)*(q + 1)*(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**7"
+   },
+   "3strand.electron s0 s1 s0": {
+    "Tz=+1/2 (ppn)": "q**3",
+    "Tz=-1/2 (pnn)": "q**3",
+    "mirror difference": "0",
+    "mirror difference (K^-1 weighted)": "-q**2*(q - 1)*(q + 1)"
+   },
+   "3strand.trefoil s0^3": {
+    "Tz=+1/2 (ppn)": "(2*q**6 - 1)/q**3",
+    "Tz=-1/2 (pnn)": "(2*q**6 - 1)/q**3",
+    "mirror difference": "0",
+    "mirror difference (K^-1 weighted)": "-(q - 1)*(q + 1)*(2*q**6 - 1)/q**4"
+   }
+  },
+  "b_label": {
+   "2strand.sigma": {
+    "pp": "q",
+    "nn": "1/q",
+    "pp-nn": "(q - 1)*(q + 1)/q",
+    "pp-nn (K^-1 weighted)": "-(q - 1)*(q + 1)/q"
+   },
+   "2strand.sigma^-1": {
+    "pp": "1/q",
+    "nn": "q",
+    "pp-nn": "-(q - 1)*(q + 1)/q",
+    "pp-nn (K^-1 weighted)": "-(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**3"
+   },
+   "3strand.sigma0 sigma1": {
+    "Tz=+1/2 (ppn)": "-(q - 1)**2*(q + 1)**2/(4*q**2)",
+    "Tz=-1/2 (pnn)": "-(q - 1)**2*(q + 1)**2/(4*q**2)",
+    "mirror difference": "0",
+    "mirror difference (K^-1 weighted)": "(q - 1)**3*(q + 1)**3/(4*q**3)"
+   },
+   "3strand.photon vertex s0 s1^-1": {
+    "Tz=+1/2 (ppn)": "-(q - 1)**2*(q + 1)**2*(5*q**2 + 1)/(2*q**2*(q**2 + 1)**2)",
+    "Tz=-1/2 (pnn)": "-(q - 1)**2*(q + 1)**2*(q**2 + 5)/(2*(q**2 + 1)**2)",
+    "mirror difference": "(q - 1)**3*(q + 1)**3/(2*q**2*(q**2 + 1))",
+    "mirror difference (K^-1 weighted)": "(q - 1)**3*(q + 1)**3*(q**4 + 6*q**2 + 1)/(2*q**3*(q**2 + 1)**2)"
+   },
+   "3strand.proton core (s0 s1^-1)^3": {
+    "Tz=+1/2 (ppn)": "-(71*q**18 - 795*q**16 + 1176*q**14 - 2016*q**12 + 126*q**10 + 18*q**8 - 96*q**6 - 24*q**4 + 3*q**2 + 1)/(8*q**6*(q**2 + 1)**6)",
+    "Tz=-1/2 (pnn)": "-(q**18 + 3*q**16 - 24*q**14 - 96*q**12 + 18*q**10 + 126*q**8 - 2016*q**6 + 1176*q**4 - 795*q**2 + 71)/(8*(q**2 + 1)**6)",
+    "mirror difference": "(q - 1)**5*(q + 1)**5*(q**12 + 7*q**10 - q**8 - 206*q**6 - q**4 + 7*q**2 + 1)/(8*q**6*(q**2 + 1)**5)",
+    "mirror difference (K^-1 weighted)": "(q - 1)*(q + 1)*(q**24 + 4*q**22 - 20*q**20 - 116*q**18 - 169*q**16 + 752*q**14 - 2440*q**12 + 752*q**10 - 169*q**8 - 116*q**6 - 20*q**4 + 4*q**2 + 1)/(8*q**7*(q**2 + 1)**6)"
+   },
+   "3strand.electron s0 s1 s0": {
+    "Tz=+1/2 (ppn)": "-(q**6 - 9*q**4 - q**2 + 1)/(8*q**3)",
+    "Tz=-1/2 (pnn)": "-(q**6 - q**4 - 9*q**2 + 1)/(8*q**3)",
+    "mirror difference": "(q - 1)*(q + 1)/q",
+    "mirror difference (K^-1 weighted)": "(q - 1)**3*(q + 1)**3*(q**2 + 1)/(8*q**4)"
+   },
+   "3strand.trefoil s0^3": {
+    "Tz=+1/2 (ppn)": "q**3",
+    "Tz=-1/2 (pnn)": "q**(-3)",
+    "mirror difference": "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**3",
+    "mirror difference (K^-1 weighted)": "(q - 1)*(q + 1)*(q**2 + 1)/q**2"
+   }
+  }
+ },
+ "b_braid_defect_nonzero_entries": 14,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0"
+}

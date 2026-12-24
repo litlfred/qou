@@ -28,13 +28,13 @@ No injectivity of the `f n` is assumed or used: `H n` is the *image* of level `n
 Sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound`.
 -/
 
-namespace QOU.MathlibExt.AlgebraTowerColimit
+namespace AlgebraTowerColimit
 
 variable {K : Type*} [CommRing K] (G : ℕ → Type*) [∀ n, Ring (G n)] [∀ n, Algebra K (G n)]
   (f : ∀ n, G n →ₐ[K] G (n + 1))
 
 /-- The iterated tower map `G i →ₐ G j` for `i ≤ j`. -/
-noncomputable def inclLE : ∀ (i j : ℕ), i ≤ j → (G i →ₐ[K] G j) :=
+def inclLE : ∀ (i j : ℕ), i ≤ j → (G i →ₐ[K] G j) :=
   fun i _j h =>
     Nat.leRec (motive := fun n (_ : i ≤ n) => G i →ₐ[K] G n)
       (AlgHom.id K _) (fun n _ prev => (f n).comp prev) h
@@ -65,7 +65,7 @@ instance directedSystem :
     exact inclLE_trans G f i j k hij hjk x
 
 /-- The colimit of the tower. -/
-noncomputable abbrev Lim : Type _ := DirectLimit G (inclLE G f)
+abbrev Lim : Type _ := DirectLimit G (inclLE G f)
 
 /-- Level `n` as a ring map into the colimit. -/
 noncomputable abbrev ofLim (n : ℕ) : G n →+* Lim G f :=
@@ -136,4 +136,4 @@ theorem exists_ofₐ (y : Lim G f) : ∃ n x, ofₐ G f n x = y := by
   induction y using DirectLimit.induction (f := inclLE G f) with
   | ih i x => exact ⟨i, x, rfl⟩
 
-end QOU.MathlibExt.AlgebraTowerColimit
+end AlgebraTowerColimit

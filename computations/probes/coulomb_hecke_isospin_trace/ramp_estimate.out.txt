@@ -1,0 +1,6 @@
+A=11 ramp estimate -0.5808 %  exact -0.6327 %
+A=13 ramp estimate -0.2974 %  exact None %
+A=40 ramp ±9 %: -0.9881 %
+A=90 ramp ±9 %: -1.063 %
+A=140 ramp ±9 %: -1.036 %
+A=208 ramp ±9 %: -1.074 %

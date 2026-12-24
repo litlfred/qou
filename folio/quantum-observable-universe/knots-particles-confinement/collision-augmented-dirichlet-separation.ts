@@ -29,6 +29,7 @@ export default proposition({
     "ultrametric",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-08", body: "Lean statement QOU.Confinement.collision_augmented_dirichlet_separation states every clause of the proposition: weak duality and complementary-slackness ties, $H_{\\mu,\\rho}(s) = L_\\mu(s)$ on every confined state for every $\\rho$ (augHeight_eq_linLagr_of_confined), $H_{\\mu,\\rho}(s) = c(s)$ when $\\chi(s) = 0$, the lift of every unconfined state strictly above $g(\\mu)$ for $\\rho > 0$, separation above $\\rho_{\\min}$, the $(0,10,0)$ example, the ripple $(0,6,2,6,0)$ as a collision gap on a five-state path (ripple_gap_eq_six), and parallel-cut additivity. The 108- and 1944-state values are in rem:collision-augmented-dirichlet-numerics, backed by the probe witness. Sorry-free; axioms propext, Classical.choice, Quot.sound." },
     {
       kind: "status",
       date: "2026-12-01",

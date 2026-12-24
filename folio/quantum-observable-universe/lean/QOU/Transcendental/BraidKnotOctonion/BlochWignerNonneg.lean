@@ -48,11 +48,13 @@
   -- Ref: [neumann-zagier1985] §2
 -/
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
+import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.VolumeConst
 import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.LobSumNonneg
 
 namespace QOU.Archimedean.BlochWignerNonneg
 
-open QOU.Archimedean QOU.MathlibExt
+open QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.MathlibExt
 
 /-- **An ideal tetrahedron has nonnegative volume.**
 

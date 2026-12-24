@@ -53,7 +53,7 @@ namespace QOU.Machinery.HeckeRank
 
 open QOU.Machinery.H3 QOU.Machinery.HeckeTower
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## The instance: genuine H₃(q) at rank 3 -/
 
@@ -85,17 +85,17 @@ theorem braid_s0_s1 (h : R) : s0 h * s1 h * s0 h = s1 h * s0 h * s1 h := by
 `H₃(q)` on the six-element normal-form basis, with its two true generators: the
 Hecke quadratic for each and the braid relation between them. Nothing padded,
 nothing constant. -/
-instance heckePresentationOfRank_H3A (q : R) :
-    HeckeBraidedPresentationOfRank q 3 (H3A R (q - q⁻¹)) (gen (q - q⁻¹)) where
+instance heckePresentationOfRank_H3A (q : Rˣ) :
+    HeckeBraidedPresentationOfRank q 3 (H3A R (q - (↑q⁻¹ : R))) (gen (q - (↑q⁻¹ : R))) where
   hecke_quadratic i hi := by
     have hlt : i < 2 := by omega
     interval_cases i
-    · simpa [gen] using s0_mul_s0 (R := R) (q - q⁻¹)
-    · simpa [gen] using s1_mul_s1 (R := R) (q - q⁻¹)
+    · simpa [gen] using s0_mul_s0 (R := R) (q - (↑q⁻¹ : R))
+    · simpa [gen] using s1_mul_s1 (R := R) (q - (↑q⁻¹ : R))
   braid_adjacent i hi := by
     have hlt : i < 1 := by omega
     interval_cases i
-    · simpa [gen] using braid_s0_s1 (R := R) (q - q⁻¹)
+    · simpa [gen] using braid_s0_s1 (R := R) (q - (↑q⁻¹ : R))
   far_commute i j hij hj := by omega
 
 /-! ## The instance is not the degenerate one
@@ -147,12 +147,12 @@ theorem t0_mul_t0 (h : R) : t0 h * t0 h = h • t0 h + 1 := by
   apply H2A.ext <;> simp [t0]
 
 /-- Rank-2 presentation instance for `H₂(q)`. -/
-instance heckePresentationOfRank_H2A (q : R) :
-    HeckeBraidedPresentationOfRank q 2 (H2A R (q - q⁻¹)) (gen2 (q - q⁻¹)) where
+instance heckePresentationOfRank_H2A (q : Rˣ) :
+    HeckeBraidedPresentationOfRank q 2 (H2A R (q - (↑q⁻¹ : R))) (gen2 (q - (↑q⁻¹ : R))) where
   hecke_quadratic i hi := by
     have hlt : i < 1 := by omega
     interval_cases i
-    · simpa [gen2] using t0_mul_t0 (R := R) (q - q⁻¹)
+    · simpa [gen2] using t0_mul_t0 (R := R) (q - (↑q⁻¹ : R))
   braid_adjacent i hi := by omega
   far_commute i j hij hj := by omega
 
@@ -162,9 +162,9 @@ coordinates 2–5 and `a` reading off 0–1.
 
 This is the class's first instance, and the statement is discharged by an
 explicit decomposition rather than by any abstract argument. -/
-instance heckeCosetSpanning_H2_H3 (q : R) :
-    HeckeCosetSpanning R q 3 (H2A R (q - q⁻¹)) (H3A R (q - q⁻¹))
-      (gen (q - q⁻¹)) (H2A.iotaAlg (h := q - q⁻¹)) 1 where
+instance heckeCosetSpanning_H2_H3 (q : Rˣ) :
+    HeckeCosetSpanning R q 3 (H2A R (q - (↑q⁻¹ : R))) (H3A R (q - (↑q⁻¹ : R)))
+      (gen (q - (↑q⁻¹ : R))) (H2A.iotaAlg (h := q - (↑q⁻¹ : R))) 1 where
   spanning w := by
     classical
     refine ⟨⟨w.v 0, w.v 1⟩, Finset.range 4,
@@ -241,18 +241,18 @@ With `HeckeConditionalExpectation` and `HeckeMarkovExpectation` re-pointed at
 fields, so both classes are now inhabited at this rung. -/
 
 /-- **`HeckeConditionalExpectation`, instantiated** for `H₂ ⊂ H₃`. -/
-instance heckeConditionalExpectation_H2_H3 (q z : R) :
-    HeckeConditionalExpectation R q 3 (H2A R (q - q⁻¹)) (H3A R (q - q⁻¹))
-      (gen (q - q⁻¹)) (H2A.iotaAlg (h := q - q⁻¹)) (epsLin (q - q⁻¹) z) where
-  retract := epsLin_retract (q - q⁻¹) z
-  bimodule x zz y := epsLin_bimodule (q - q⁻¹) z x zz y
+instance heckeConditionalExpectation_H2_H3 (q : Rˣ) (z : R) :
+    HeckeConditionalExpectation R q 3 (H2A R (q - (↑q⁻¹ : R))) (H3A R (q - (↑q⁻¹ : R)))
+      (gen (q - (↑q⁻¹ : R))) (H2A.iotaAlg (h := q - (↑q⁻¹ : R))) (epsLin (q - (↑q⁻¹ : R)) z) where
+  retract := epsLin_retract (q - (↑q⁻¹ : R)) z
+  bimodule x zz y := epsLin_bimodule (q - (↑q⁻¹ : R)) z x zz y
 
 /-- **`HeckeMarkovExpectation`, instantiated** for `H₂ ⊂ H₃` at the coset
 generator `σ₁`, with the Ocneanu scalar `z`. -/
-instance heckeMarkovExpectation_H2_H3 (q z : R) :
-    HeckeMarkovExpectation R q 3 (H2A R (q - q⁻¹)) (H3A R (q - q⁻¹))
-      (gen (q - q⁻¹)) (H2A.iotaAlg (h := q - q⁻¹)) (epsLin (q - q⁻¹) z) 1 z where
-  markov b c := by simpa [gen] using epsLin_markov (q - q⁻¹) z b c
+instance heckeMarkovExpectation_H2_H3 (q : Rˣ) (z : R) :
+    HeckeMarkovExpectation R q 3 (H2A R (q - (↑q⁻¹ : R))) (H3A R (q - (↑q⁻¹ : R)))
+      (gen (q - (↑q⁻¹ : R))) (H2A.iotaAlg (h := q - (↑q⁻¹ : R))) (epsLin (q - (↑q⁻¹ : R)) z) 1 z where
+  markov b c := by simpa [gen] using epsLin_markov (q - (↑q⁻¹ : R)) z b c
 
 /-- **All four tower classes are inhabited at `H₂ ⊂ H₃`, and found by instance
 search.** Recorded as one statement so the milestone is checkable rather than
@@ -261,14 +261,14 @@ quietly breaks resolution for any one of them fails here.
 
 What this does NOT say: nothing about general `n`. Every component is fixed at
 rank 3, and `WenzlTowerStep` is not among them. -/
-theorem tower_classes_inhabited_H2_H3 (q z : R) :
-    HeckeBraidedPresentationOfRank q 3 (H3A R (q - q⁻¹)) (gen (q - q⁻¹))
-      ∧ HeckeCosetSpanning R q 3 (H2A R (q - q⁻¹)) (H3A R (q - q⁻¹))
-          (gen (q - q⁻¹)) (H2A.iotaAlg (h := q - q⁻¹)) 1
-      ∧ HeckeConditionalExpectation R q 3 (H2A R (q - q⁻¹)) (H3A R (q - q⁻¹))
-          (gen (q - q⁻¹)) (H2A.iotaAlg (h := q - q⁻¹)) (epsLin (q - q⁻¹) z)
-      ∧ HeckeMarkovExpectation R q 3 (H2A R (q - q⁻¹)) (H3A R (q - q⁻¹))
-          (gen (q - q⁻¹)) (H2A.iotaAlg (h := q - q⁻¹)) (epsLin (q - q⁻¹) z) 1 z :=
+theorem tower_classes_inhabited_H2_H3 (q : Rˣ) (z : R) :
+    HeckeBraidedPresentationOfRank q 3 (H3A R (q - (↑q⁻¹ : R))) (gen (q - (↑q⁻¹ : R)))
+      ∧ HeckeCosetSpanning R q 3 (H2A R (q - (↑q⁻¹ : R))) (H3A R (q - (↑q⁻¹ : R)))
+          (gen (q - (↑q⁻¹ : R))) (H2A.iotaAlg (h := q - (↑q⁻¹ : R))) 1
+      ∧ HeckeConditionalExpectation R q 3 (H2A R (q - (↑q⁻¹ : R))) (H3A R (q - (↑q⁻¹ : R)))
+          (gen (q - (↑q⁻¹ : R))) (H2A.iotaAlg (h := q - (↑q⁻¹ : R))) (epsLin (q - (↑q⁻¹ : R)) z)
+      ∧ HeckeMarkovExpectation R q 3 (H2A R (q - (↑q⁻¹ : R))) (H3A R (q - (↑q⁻¹ : R)))
+          (gen (q - (↑q⁻¹ : R))) (H2A.iotaAlg (h := q - (↑q⁻¹ : R))) (epsLin (q - (↑q⁻¹ : R)) z) 1 z :=
   ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
 
 /-! ## `WenzlTowerStep` at this rung is a TRIVIAL discharge — read this before citing it
@@ -297,12 +297,15 @@ discarded; the conclusion is `isSemisimpleRing_H3A`.
 Stated as a theorem taking the genericity conditions explicitly rather than as an
 `instance`, for two reasons: `isSemisimpleRing_H3A` needs them, and an instance
 would invite instance search to present a trivial discharge as though it were the
-ascent. -/
-theorem wenzlTowerStep_H2_H3_trivial (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (trn1 : H3A R (q - q⁻¹) → R) :
-    WenzlTowerStep R q 3 (H2A R (q - q⁻¹)) (H3A R (q - q⁻¹))
-      (gen (q - q⁻¹)) (H2A.iotaAlg (h := q - q⁻¹)) trn1 where
-  semisimple_ascend _ _ := isSemisimpleRing_H3A q hq h2 h3
+ascent. The base ring is semisimple because it is a factor of `H₃(q)`. -/
+theorem wenzlTowerStep_H2_H3_trivial {K : Type*} [CommRing K] [IsSemisimpleRing K]
+    (q : Kˣ) (h2 : IsUnit ((q : K) ^ 2 + 1)) (h3 : IsUnit ((q : K) ^ 4 + (q : K) ^ 2 + 1))
+    (trn1 : H3A K (q - (↑q⁻¹ : K)) → K) :
+    WenzlTowerStep K q 3 (H2A K (q - (↑q⁻¹ : K))) (H3A K (q - (↑q⁻¹ : K)))
+      (gen (q - (↑q⁻¹ : K))) (H2A.iotaAlg (h := q - (↑q⁻¹ : K))) trn1 where
+  semisimple_ascend _ _ := by
+    have h := isSemisimpleRing_H3A (q : K) q.isUnit h2 h3
+    rwa [Ring.inverse_unit] at h
 
 /-! ## `WenzlTowerStep` at GENERAL rank, for the regular trace
 
@@ -341,7 +344,7 @@ left-nondegeneracy alone; the `IsSemisimpleRing Hn` hypothesis is discarded
 because it is not needed.
 
 The semisimplicity engine is NOT proved here — it is
-`QOU.MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate`, which the
+`MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate`, which the
 corpus has carried since brick B3d (epic `qou-hnhg`). What this adds is only
 the adapter: `WenzlTowerStep` states nondegeneracy existentially (`∀ y ≠ 0,
 ∃ z, tr (y * z) ≠ 0`) where that theorem states it as a left-kernel condition
@@ -352,13 +355,13 @@ Contrast `wenzlTowerStep_H2_H3_trivial`, which discards BOTH hypotheses and
 therefore carries no content. Here the nondegeneracy hypothesis does the work. -/
 theorem wenzlTowerStep_regTrace {rank : ℕ}
     {Hn Hn1 : Type*} [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
-    [FiniteDimensional R Hn1]
-    (q : R) (σn1 : ℕ → Hn1) [HeckeBraidedPresentationOfRank q rank Hn1 σn1]
+    [IsArtinianRing R] [IsReduced R] [Module.Finite R Hn1]
+    (q : Rˣ) (σn1 : ℕ → Hn1) [HeckeBraidedPresentationOfRank q rank Hn1 σn1]
     (ι : Hn →ₐ[R] Hn1) :
     WenzlTowerStep R q rank Hn Hn1 σn1 ι
       (fun w => LinearMap.trace R Hn1 (Algebra.lmul R Hn1 w)) where
   semisimple_ascend _ hnd := by
-    refine QOU.MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate (K := R) ?_
+    refine MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate (K := R) ?_
     intro x hx
     by_contra hne
     obtain ⟨z, hz⟩ := hnd x hne
@@ -417,7 +420,7 @@ instance of it was created at the `wtrace` quotient carrier, where
 unconditional. -/
 theorem wenzlTowerStep_vacuous_of_isSemisimpleRing {rank : ℕ}
     {Hn Hn1 : Type*} [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
-    (q : R) (σn1 : ℕ → Hn1) [HeckeBraidedPresentationOfRank q rank Hn1 σn1]
+    (q : Rˣ) (σn1 : ℕ → Hn1) [HeckeBraidedPresentationOfRank q rank Hn1 σn1]
     (ι : Hn →ₐ[R] Hn1) (trn1 : Hn1 → R)
     (hss : IsSemisimpleRing Hn1) :
     WenzlTowerStep R q rank Hn Hn1 σn1 ι trn1 where

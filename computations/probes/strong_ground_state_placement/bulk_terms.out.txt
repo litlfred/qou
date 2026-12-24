@@ -1,0 +1,7 @@
+pn_edges    bulk 4.492  surface 4.598 MeV
+like_edges  bulk 1.796  surface 1.891 MeV
+faces       bulk 5.344  surface 4.459 MeV
+tets        bulk 1.618  surface 2.294 MeV
+hinges      bulk 0.4957  surface 1.21 MeV
+octahedra   bulk 1.079  surface 1.634 MeV
+total bulk 14.825 MeV per nucleon

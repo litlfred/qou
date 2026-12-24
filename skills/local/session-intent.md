@@ -3,6 +3,8 @@ name: session-intent
 description: Session-start intent declaration + session-end results recording, against the goal-scoped master ledger and queue file. Enforces the durable-handoff discipline so any agent can pick up another's thread.
 roles: [reader, collaborator, owner]
 user_invocable: true
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # /session-intent — durable session intent + results

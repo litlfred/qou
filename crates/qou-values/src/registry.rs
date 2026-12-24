@@ -6,11 +6,12 @@ use rug::Float;
 use serde::{Deserialize, Serialize};
 
 use crate::math::{
-    catalan, f_i64, f_str, f_u128, fmt_sig, pi, q_int, qhankel_coulomb_shape_factor,
+    catalan, deriv_verified, f_i64, f_str, f_u128, fmt_sig, jacobian_passes, pi, q_int,
+    qhankel_coulomb_shape_factor,
 };
 use crate::solvers::{
     alpha_em_inv_cs_at, alpha_em_inv_cs_seifert_at, alpha_em_inv_form_b_at, alpha_em_inv_form_c_at,
-    codata_pdg, e0_base_mev_at, e0_electron_log_unit_mev_at, e0_tower_mev_at,
+    codata_pdg, e0_base_mev_at, e0_class_unit_mev_at, e0_electron_log_unit_mev_at, e0_tower_mev_at,
     eval_electroweak_bosons, f_bor_at, h3_gram_det_at, m_tau_over_m_e_koide_at, mk_over_mpi_at,
     n_v_ew_at, proton_ratio_phi_at, q_beta_base_mev_at, t3_bond_count, tau_n_two_term_s_at,
     tm_qbare_mev_at, vsepr_c2h4_deg_at, vsepr_h2o_deg_at, vsepr_nh3_deg_at,
@@ -109,6 +110,9 @@ pub struct JacobianRecord {
     pub do_dm_e: String,
     pub do_dq0: String,
     pub do_dm_pi: String,
+    /// Worst relative disagreement between the two elevated-precision stencil passes over the
+    /// three partials; below `10^-(dps + 10)` certifies every serialized digit.
+    pub max_pass_rel_disagreement: String,
 }
 
 /// Evaluated observable payload with full Fréchet–Jacobian uncertainty propagation and
@@ -447,15 +451,28 @@ pub static OBSERVABLES: &[ObservableSpec] = &[
     ObservableSpec {
         id: "e0_tower",
         atlas_val_key: Some("E_0_full_MeV"),
-        aliases: &["e0_canonical_MeV"],
+        aliases: &["e0_tower_backup_MeV"],
         category: Category::AetherKnot,
         epistemic_tier: EpistemicTier::Conditional,
         unit: Some("MeV"),
         is_calibration_pin: false,
         formula: "m_e / (q_0 * (q_0 - 1) * (1 - hbar_q^2))",
-        description: "Canonical tower-summed hadronic energy scale E_0^full.",
+        description: "Tower-summed order-zero scale E_0^full; backup since the 2026-12-04 U-1 class-unit ruling.",
         exp_ref: None,
         eval_fn: |p| e0_tower_mev_at(p.m_e_mev, p.q),
+    },
+    ObservableSpec {
+        id: "e0_class_unit",
+        atlas_val_key: Some("E_0_class_MeV"),
+        aliases: &["e0_canonical_MeV"],
+        category: Category::AetherKnot,
+        epistemic_tier: EpistemicTier::Conditional,
+        unit: Some("MeV"),
+        is_calibration_pin: false,
+        formula: "m_e * (q_0^4 + 1) / (q_0^2 * (q_0^2 - 1) * (1 - hbar_q^2))",
+        description: "Canonical energy scale (owner 2026-12-04): U-1 on the braid class, m_e over the electron's rewrite share, tower-summed.",
+        exp_ref: None,
+        eval_fn: |p| e0_class_unit_mev_at(p.m_e_mev, p.q),
     },
     ObservableSpec {
         id: "e0_log_unit",
@@ -615,7 +632,7 @@ pub static OBSERVABLES: &[ObservableSpec] = &[
         epistemic_tier: EpistemicTier::Conditional,
         unit: Some("MeV"),
         is_calibration_pin: false,
-        formula: "|eps_n - eps_p| * E_0^full on V^3",
+        formula: "([2]^3/3) |eps_flavour(V^3)| * m_e [2]^2 / m_rw / (1 - hbar_q^2) - m_e (per-state, covariant n-p unit, reading R2)",
         description: "Conditional T^3 weight-trace free-neutron Q_beta^- base (conjectures C1-C3).",
         exp_ref: Some(ExpRefSpec::Dynamic(exp_q_beta_mev, "CODATA 2022")),
         eval_fn: |p| q_beta_base_mev_at(p.m_e_mev, p.q),
@@ -806,8 +823,8 @@ pub static OBSERVABLES: &[ObservableSpec] = &[
         epistemic_tier: EpistemicTier::Conditional,
         unit: None,
         is_calibration_pin: false,
-        formula: "1/alpha_v = q_0([2]/2)[4][6][8] + 1/pi - alpha_v*H*(1 - hbar_q^2*alpha_v)",
-        description: "Bring-Schwinger electroweak crossing fixed point N_v = v / m_p (-29.37 ppb).",
+        formula: "1/alpha_v = q_0([2]/2)[4][6][8] + 1/pi + alpha_v*H*(1 - h^2*alpha_v), h = q - 1/q",
+        description: "Bring-Schwinger electroweak crossing fixed point N_v = v / m_p (+2.294 ppm).",
         exp_ref: Some(ExpRefSpec::Dynamic(exp_nv_ew, "CODATA 2022")),
         eval_fn: |p| n_v_ew_at(p.q),
     },
@@ -820,7 +837,7 @@ pub static OBSERVABLES: &[ObservableSpec] = &[
         unit: Some("GeV"),
         is_calibration_pin: false,
         formula: "(m_p(q_0) / 1000) * N_v(q_0)",
-        description: "Electroweak Higgs VEV v_weak from Bring-Schwinger fixed point (-29.37 ppb, -0.11 sigma).",
+        description: "Electroweak Higgs VEV v_weak from Bring-Schwinger fixed point (+2.294 ppm, +8.9 sigma).",
         exp_ref: Some(ExpRefSpec::Dynamic(exp_v_ew_gev, "CODATA 2022 / PDG 2024")),
         eval_fn: |p| {
             let prec = p.q.prec();
@@ -1310,6 +1327,50 @@ pub fn list_observables(category_filter: Option<&str>) -> Vec<ObservableListEntr
         .collect()
 }
 
+/// Certified Fréchet–Jacobian `(dO/dm_e, dO/dq_0, dO/dm_{\pi^\pm})` of one observable at the
+/// proton pin, plus the worst relative disagreement between the two elevated-precision passes
+/// (`math::deriv_verified`, `SubstrateContext::jacobian_pass_contexts`). Values are at the last
+/// pass's precision; a disagreement below `math::deriv_agree_tolerance` certifies all output digits.
+pub fn certified_jacobian(spec: &ObservableSpec, ctx: &SubstrateContext) -> ([Float; 3], Float) {
+    let pass_ctx = ctx.jacobian_pass_contexts();
+    let passes = jacobian_passes(ctx.cfg.output_dps);
+    let eval = |c: &SubstrateContext, m_e: &Float, q: &Float, m_pi: &Float| {
+        (spec.eval_fn)(&EvalPoint {
+            m_e_mev: m_e,
+            q,
+            m_pi_mev: m_pi,
+            ctx: c,
+            is_perturbed: true,
+        })
+    };
+    let (d_me, a_me) = deriv_verified(
+        &passes,
+        |i| pass_ctx[i].m_e_mev.clone(),
+        |i, x| {
+            let c = &pass_ctx[i];
+            eval(c, x, &c.q0_proton, &c.m_pi_pm_mev)
+        },
+    );
+    let (d_q, a_q) = deriv_verified(
+        &passes,
+        |i| pass_ctx[i].q0_proton.clone(),
+        |i, x| {
+            let c = &pass_ctx[i];
+            eval(c, &c.m_e_mev, x, &c.m_pi_pm_mev)
+        },
+    );
+    let (d_mpi, a_mpi) = deriv_verified(
+        &passes,
+        |i| pass_ctx[i].m_pi_pm_mev.clone(),
+        |i, x| {
+            let c = &pass_ctx[i];
+            eval(c, &c.m_e_mev, &c.q0_proton, x)
+        },
+    );
+    let worst = [a_q, a_mpi].into_iter().fold(a_me, |w, a| if a > w { a } else { w });
+    ([d_me, d_q, d_mpi], worst)
+}
+
 /// Evaluate one `ObservableSpec` with full central-difference MPFR Fréchet–Jacobian
 /// covariance propagation wrt `(m_e, R_p = m_p/m_e, m_{\pi^\pm})`.
 pub fn evaluate_spec(spec: &ObservableSpec, ctx: &SubstrateContext) -> EvaluatedObservable {
@@ -1324,65 +1385,21 @@ pub fn evaluate_spec(spec: &ObservableSpec, ctx: &SubstrateContext) -> Evaluated
         is_perturbed: false,
     });
 
-    let eps = f_str(prec, "1e-30");
-    let dme_h = Float::with_val(prec, &ctx.m_e_mev * &eps);
-    let dq_h = Float::with_val(prec, &ctx.q0_proton * &eps);
-    let dmpi_h = Float::with_val(prec, &ctx.m_pi_pm_mev * &eps);
+    // Frechet-Jacobian: each partial is a 4th-order central stencil evaluated twice at elevated
+    // precision on proton-pinned contexts at the passes `jacobian_passes(dps)` ((200 dps,
+    // h = 1e-40|x|) and (260 dps, h = 1e-52|x|) at 80 output digits); the passes must agree to
+    // 10^-(dps + 10) relative, which certifies every serialized digit. Port of the verified
+    // stencil in computations/master_atlas_jacobian_80dps.py (bean qou-zl0p); replaces the old
+    // 2-point stencil at `prec` with eps = 1e-30 (good to ~58 of 80 digits).
+    let (jac, agree) = certified_jacobian(spec, ctx);
+    let [do_dme, do_dq, do_dmpi] = jac.map(|d| Float::with_val(prec, d));
 
-    let me_p = Float::with_val(prec, &ctx.m_e_mev + &dme_h);
-    let me_m = Float::with_val(prec, &ctx.m_e_mev - &dme_h);
-    let do_dme = ((spec.eval_fn)(&EvalPoint {
-        m_e_mev: &me_p,
-        q: &ctx.q0_proton,
-        m_pi_mev: &ctx.m_pi_pm_mev,
-        ctx,
-        is_perturbed: true,
-    }) - (spec.eval_fn)(&EvalPoint {
-        m_e_mev: &me_m,
-        q: &ctx.q0_proton,
-        m_pi_mev: &ctx.m_pi_pm_mev,
-        ctx,
-        is_perturbed: true,
-    })) / (f_i64(prec, 2) * &dme_h);
-
-    let q_p = Float::with_val(prec, &ctx.q0_proton + &dq_h);
-    let q_m = Float::with_val(prec, &ctx.q0_proton - &dq_h);
-    let do_dq = ((spec.eval_fn)(&EvalPoint {
-        m_e_mev: &ctx.m_e_mev,
-        q: &q_p,
-        m_pi_mev: &ctx.m_pi_pm_mev,
-        ctx,
-        is_perturbed: true,
-    }) - (spec.eval_fn)(&EvalPoint {
-        m_e_mev: &ctx.m_e_mev,
-        q: &q_m,
-        m_pi_mev: &ctx.m_pi_pm_mev,
-        ctx,
-        is_perturbed: true,
-    })) / (f_i64(prec, 2) * &dq_h);
-
-    let mpi_p = Float::with_val(prec, &ctx.m_pi_pm_mev + &dmpi_h);
-    let mpi_m = Float::with_val(prec, &ctx.m_pi_pm_mev - &dmpi_h);
-    let do_dmpi = ((spec.eval_fn)(&EvalPoint {
-        m_e_mev: &ctx.m_e_mev,
-        q: &ctx.q0_proton,
-        m_pi_mev: &mpi_p,
-        ctx,
-        is_perturbed: true,
-    }) - (spec.eval_fn)(&EvalPoint {
-        m_e_mev: &ctx.m_e_mev,
-        q: &ctx.q0_proton,
-        m_pi_mev: &mpi_m,
-        ctx,
-        is_perturbed: true,
-    })) / (f_i64(prec, 2) * &dmpi_h);
-
-    // Truncation floor 10^{-dps}
-    let trunc_floor = f_i64(prec, 1) / f_i64(prec, 10).pow(dps as u32);
+    // Digit serialization floor 10^{-dps}
+    let digit_floor = f_i64(prec, 1) / f_i64(prec, 10).pow(dps as u32);
     let var_pred: Float = Float::with_val(prec, &do_dme * &ctx.m_e_sigma_mev).pow(2)
         + Float::with_val(prec, &do_dq * &ctx.q0_proton_sigma).pow(2)
         + Float::with_val(prec, &do_dmpi * &ctx.m_pi_pm_sigma_mev).pow(2)
-        + trunc_floor.pow(2);
+        + digit_floor.pow(2);
     let sigma_pred = var_pred.sqrt();
 
     let delta_mu_pin_on_hold = ctx.q0_muon_opt.as_ref().map(|q_mu| {
@@ -1477,6 +1494,7 @@ pub fn evaluate_spec(spec: &ObservableSpec, ctx: &SubstrateContext) -> Evaluated
             do_dm_e: fmt_sig(&do_dme, dps),
             do_dq0: fmt_sig(&do_dq, dps),
             do_dm_pi: fmt_sig(&do_dmpi, dps),
+            max_pass_rel_disagreement: fmt_sig(&agree, 6),
         },
         exp_value,
         exp_sigma,
@@ -1520,6 +1538,7 @@ pub fn evaluate_by_key(
                 do_dm_e: "0.0".to_string(),
                 do_dq0: "0.0".to_string(),
                 do_dm_pi: "0.0".to_string(),
+                max_pass_rel_disagreement: "0.0".to_string(),
             },
             exp_value: None,
             exp_sigma: None,

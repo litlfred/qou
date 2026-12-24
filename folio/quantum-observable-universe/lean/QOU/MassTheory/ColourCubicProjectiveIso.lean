@@ -21,8 +21,8 @@ as an identity of cubic forms. The adjugate `N = [[1, 1, 2], [0, −1, 1], [−2
 plane that carries the colour cubic onto `E`. This file proves:
 
 * `W50a1`: the curve as a Mathlib `WeierstrassCurve` (`a₁ = 1, a₂ = 0, a₃ = 1, a₄ = −1, a₆ = −2`),
-  with `c₄ = 25`, `c₆ = 1475`, `Δ = −1250` over any commutative ring, and over a field with
-  `2 ≠ 0`, `5 ≠ 0`: `IsElliptic` and `j = −25/2`.
+  with `c₄ = 25`, `c₆ = 1475`, `Δ = −1250` over any commutative ring, and with `2` and `5`
+  units: `IsElliptic` and `2 j = −25`.
 * `toE_toC`, `toC_toE`: `M·N = N·M = 5·I`.
 * `equation_toE_iff`, `colour_toC_iff`: `v` is on the colour cubic iff `M·v` is on `E`, and `p`
   is on `E` iff `N·p` is on the colour cubic (when `5` is a unit).
@@ -38,13 +38,13 @@ So the earlier caveat "birational ⇒ isomorphic is not formalised" is discharge
 is explicit and global. The Cremona label "50a1" itself is a database fact; what is proved here is
 that the curve has the invariants `c₄ = 25`, `c₆ = 1475`, `Δ = −1250` that the label records.
 
-Base ring §7c: `CommRing` (with `IsUnit (5 : R)` where needed), and `Field` for the point
-equivalence. No ordering, no `ℝ`.
+Base ring §7c: `CommRing` (with `IsUnit (2 : R)`, `IsUnit (5 : R)` where needed), and `Field` for the point
+equivalence, whose proof needs a nonzero coordinate to be a unit. No ordering, no `ℝ`.
 -/
 
 namespace QOU.Mass.ColourCubicProjectiveIso
 
-open QOU.Mass.ColourCubicHomogeneous WeierstrassCurve WeierstrassCurve.Projective
+open ColourCubicHomogeneous WeierstrassCurve WeierstrassCurve.Projective
 
 section Generic
 
@@ -152,27 +152,38 @@ omit h5 in
 theorem colourAt_smul (u : R) (v : Fin 3 → R) : colourAt (u • v) = u ^ 3 * colourAt v := by
   simp [colourAt, colourCubicHom]; ring
 
+omit h5 in
+/-- When `2` and `5` are units, `W50a1` is an elliptic curve (`Δ = −1250 = −2·5⁴`). -/
+theorem isElliptic (h2 : IsUnit (2 : R)) (h5 : IsUnit (5 : R)) : (W50a1 R).IsElliptic := by
+  refine ⟨?_⟩
+  rw [W50a1_Δ, show (-1250 : R) = -(2 * 5 ^ 4) by norm_num]
+  exact (h2.mul (h5.pow 4)).neg
+
+omit h5 in
+/-- `j(W50a1) = −25/2`, without the fraction. -/
+theorem two_mul_j (h2 : IsUnit (2 : R)) (h5 : IsUnit (5 : R)) :
+    2 * @WeierstrassCurve.j R _ (W50a1 R) (isElliptic h2 h5) = -25 := by
+  letI := isElliptic h2 h5
+  have h : ((W50a1 R).Δ'⁻¹ : Rˣ) * (-1250 : R) = 1 := by
+    rw [← W50a1_Δ, ← coe_Δ', Units.inv_mul]
+  rw [WeierstrassCurve.j, W50a1_c₄]
+  linear_combination -25 * h
+
+/-- The points of the colour cubic: nonzero classes with `h₃ = 0`. -/
+def ColourLift (P : PointClass R) : Prop :=
+  P.lift (fun v => v ≠ 0 ∧ colourAt v = 0) fun v v' h => by
+    obtain ⟨u, rfl⟩ := h
+    simp only [Units.smul_def, colourAt_smul, ne_eq, ← Units.val_pow_eq_pow_val, Units.mul_right_eq_zero]
+    simp only [← Units.smul_def, smul_eq_zero_iff_eq]
+
+/-- The points of the colour cubic over `R`. -/
+def ColourPoint (R : Type*) [CommRing R] := {P : PointClass R // ColourLift P}
+
 end Generic
 
 section Field
 
 variable {F : Type*} [Field F]
-
-/-- Over a field with `2 ≠ 0` and `5 ≠ 0`, `W50a1` is an elliptic curve (`Δ = −1250 = −2·5⁴`). -/
-theorem isElliptic (h2 : (2 : F) ≠ 0) (h5 : (5 : F) ≠ 0) : (W50a1 F).IsElliptic := by
-  refine ⟨?_⟩
-  rw [W50a1_Δ, show (-1250 : F) = -(2 * 5 ^ 4) by norm_num]
-  exact (IsUnit.mk0 _ (mul_ne_zero h2 (pow_ne_zero 4 h5))).neg
-
-/-- `j(W50a1) = −25/2`. -/
-theorem j_eq (h2 : (2 : F) ≠ 0) (h5 : (5 : F) ≠ 0) :
-    @WeierstrassCurve.j F _ (W50a1 F) (isElliptic h2 h5) = -25 / 2 := by
-  letI := isElliptic h2 h5
-  rw [WeierstrassCurve.j, Units.val_inv_eq_inv_val, coe_Δ', W50a1_Δ, W50a1_c₄]
-  have h1250 : (-1250 : F) = -(2 * 5 ^ 4) := by norm_num
-  rw [h1250]
-  field_simp
-  norm_num
 
 /-- Every nonzero solution of the equation of `W50a1` is a nonsingular point (`2, 5 ≠ 0`). -/
 theorem nonsingular_of_equation (h2 : (2 : F) ≠ 0) (h5 : (5 : F) ≠ 0) {p : Fin 3 → F}
@@ -187,18 +198,8 @@ theorem nonsingular_of_equation (h2 : (2 : F) ≠ 0) (h5 : (5 : F) ≠ 0) {p : F
     simpa [W50a1, hx] using pow_ne_zero 2 hy
   · rw [nonsingular_of_Z_ne_zero hz]
     rw [equation_of_Z_ne_zero hz] at he
-    letI := isElliptic h2 h5
+    letI := isElliptic (IsUnit.mk0 _ h2) (IsUnit.mk0 _ h5)
     exact (Affine.equation_iff_nonsingular).mp he
-
-/-- The points of the colour cubic: nonzero classes with `h₃ = 0`. -/
-def ColourLift (P : PointClass F) : Prop :=
-  P.lift (fun v => v ≠ 0 ∧ colourAt v = 0) fun v v' h => by
-    obtain ⟨u, rfl⟩ := h
-    simp only [Units.smul_def, colourAt_smul, ne_eq, smul_eq_zero, Units.ne_zero, false_or,
-      mul_eq_zero, pow_eq_zero_iff, three_ne_zero, not_false_eq_true, Units.ne_zero]
-
-/-- The points of the colour cubic over `F`. -/
-def ColourPoint (F : Type*) [Field F] := {P : PointClass F // ColourLift P}
 
 /-- **The colour cubic and 50a1 have the same points.** Over a field with `2 ≠ 0`, `5 ≠ 0`, the
 linear map `v ↦ M·v` is a bijection from the points of `h₃ = 0` onto the points of the elliptic

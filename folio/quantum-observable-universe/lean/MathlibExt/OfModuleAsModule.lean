@@ -2,7 +2,7 @@ import Mathlib.RepresentationTheory.Basic
 import Mathlib.RingTheory.SimpleModule.Basic
 
 /-!
-# QOU.MathlibExt.OfModuleAsModule — the `ofModule` / `asModule` round-trip
+# OfModuleAsModule — the `ofModule` / `asModule` round-trip
 
 Closes bean `qou-ltzf`.
 
@@ -37,7 +37,7 @@ Generic: `[CommSemiring k]` / `[Monoid G]` for the equivalence, strengthened to
 `[Ring]`-level typeclasses only where `IsSimpleModule` requires them. No `ℝ`, no ordering.
 -/
 
-namespace QOU.MathlibExt.OfModuleAsModule
+namespace OfModuleAsModule
 
 open Representation
 
@@ -62,7 +62,7 @@ If `M` is a simple `k[G]`-module then so is `(ofModule M).asModule` — which is
 `Representation`-stated theorem asks for. Stated as an `instance` so that
 `specht_exhausts_irreducibles`-shaped hypotheses are discharged by typeclass inference at the
 use site. -/
-instance isSimpleModule_ofModule_asModule {k G : Type*} [Field k] [Group G] (M : Type*)
+instance isSimpleModule_ofModule_asModule {k G : Type*} [CommRing k] [Group G] (M : Type*)
     [AddCommGroup M] [Module (MonoidAlgebra k G) M]
     [IsSimpleModule (MonoidAlgebra k G) M] :
     IsSimpleModule (MonoidAlgebra k G) (ofModule (k := k) (G := G) M).asModule :=
@@ -72,9 +72,9 @@ instance isSimpleModule_ofModule_asModule {k G : Type*} [Field k] [Group G] (M :
 discharged by instance search alone. Kept as an `example` so a future Mathlib bump that changes
 the `RestrictScalars` plumbing fails here, at the source of the gap, rather than at a distant
 call site. -/
-example (k G : Type) [Field k] [Group G] (M : Type) [AddCommGroup M]
+example (k G : Type) [CommRing k] [Group G] (M : Type) [AddCommGroup M]
     [Module (MonoidAlgebra k G) M] [IsSimpleModule (MonoidAlgebra k G) M] :
     IsSimpleModule (MonoidAlgebra k G) (ofModule (k := k) (G := G) M).asModule :=
   inferInstance
 
-end QOU.MathlibExt.OfModuleAsModule
+end OfModuleAsModule

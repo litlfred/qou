@@ -124,10 +124,10 @@ theorem Δ_conj₂ (q qi : R) (hq : q * qi = 1) :
 def gens (X Y : M3 R) : Fin 2 → M3 R := ![X, Y]
 
 /-- `σ₀ ↦ A₁, σ₁ ↦ A₂` (the `(2,1)` weight space). -/
-noncomputable def ρp (q qi : R) : FreeAlgebra R (Fin 2) →ₐ[R] M3 R :=
+def ρp (q qi : R) : FreeAlgebra R (Fin 2) →ₐ[R] M3 R :=
   FreeAlgebra.lift R (gens (A₁ q qi) (A₂ q qi))
 /-- `σ₀ ↦ A₂, σ₁ ↦ A₁` (the `(1,2)` weight space). -/
-noncomputable def ρn (q qi : R) : FreeAlgebra R (Fin 2) →ₐ[R] M3 R :=
+def ρn (q qi : R) : FreeAlgebra R (Fin 2) →ₐ[R] M3 R :=
   FreeAlgebra.lift R (gens (A₂ q qi) (A₁ q qi))
 
 theorem ρn_eq_conj (q qi : R) (hq : q * qi = 1) (x : FreeAlgebra R (Fin 2)) :
@@ -162,7 +162,7 @@ def unitA₁ (q qi : R) (hq : q * qi = 1) : (M3 R)ˣ :=
   ⟨A₁ q qi, A₁ q qi - (q - qi) • 1, hecke₁ q qi hq, hecke₁' q qi hq⟩
 
 /-- The photon `γ(φ)` as a free-algebra element, with `σ₁⁻¹` written `σ₁ - h`. -/
-noncomputable def freePhoton (q qi : R) (c : QOU.Photon.Colour R) : FreeAlgebra R (Fin 2) :=
+def freePhoton (q qi : R) (c : QOU.Photon.Colour R) : FreeAlgebra R (Fin 2) :=
   1 + c.phi0 • FreeAlgebra.ι R 0 + c.phi1 • FreeAlgebra.ι R 1 +
     c.phi01 • (FreeAlgebra.ι R 0 * (FreeAlgebra.ι R 1 - algebraMap R _ (q - qi)))
 
@@ -205,13 +205,17 @@ theorem flavour_split (q qi : R) (hq : q * qi = 1) (x : FreeAlgebra R (Fin 2)) :
 
 /-! ### Agreement with `NucleonWeightSpaceTraces` -/
 
-theorem B₁_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.B₁ q = A₂ q q⁻¹ := rfl
-theorem B₂_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.B₂ q = A₁ q q⁻¹ := rfl
-theorem A₁_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.A₁ q = A₁ q q⁻¹ := rfl
-theorem A₂_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.A₂ q = A₂ q q⁻¹ := rfl
+theorem B₁_eq (q : Rˣ) :
+    NucleonWeightSpaceTraces.B₁ (q : R) = A₂ (q : R) (↑q⁻¹ : R) := by
+  simp only [NucleonWeightSpaceTraces.B₁, Ring.inverse_unit]; rfl
+theorem B₂_eq (q : Rˣ) :
+    NucleonWeightSpaceTraces.B₂ (q : R) = A₁ (q : R) (↑q⁻¹ : R) := by
+  simp only [NucleonWeightSpaceTraces.B₂, Ring.inverse_unit]; rfl
+theorem A₁_eq (q : Rˣ) :
+    NucleonWeightSpaceTraces.A₁ (q : R) = A₁ (q : R) (↑q⁻¹ : R) := by
+  simp only [NucleonWeightSpaceTraces.A₁, Ring.inverse_unit]; rfl
+theorem A₂_eq (q : Rˣ) :
+    NucleonWeightSpaceTraces.A₂ (q : R) = A₂ (q : R) (↑q⁻¹ : R) := by
+  simp only [NucleonWeightSpaceTraces.A₂, Ring.inverse_unit]; rfl
 
 end QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry

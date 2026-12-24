@@ -1,0 +1,27 @@
+S5 shapes: [(5,), (4, 1), (3, 2), (3, 1, 1), (2, 2, 1), (2, 1, 1, 1), (1, 1, 1, 1, 1)]
+
+T1 restriction norm to A5 (1 = stays irreducible, 2 = splits):
+  (5,): dim 1, rows 1, norm 1
+  (4, 1): dim 4, rows 2, norm 1
+  (3, 2): dim 5, rows 2, norm 1
+  (3, 1, 1): dim 6, rows 3, norm 2
+  (2, 2, 1): dim 5, rows 3, norm 1
+  (2, 1, 1, 1): dim 4, rows 4, norm 1
+  (1, 1, 1, 1, 1): dim 1, rows 5, norm 1
+splitting shapes: [(3, 1, 1)]
+
+T2 two-row shapes (SU_q(2) Schur-Weyl): [(5,), (4, 1), (3, 2)] dims [1, 4, 5] spins [Fraction(5, 2), Fraction(3, 2), Fraction(1, 2)]
+
+T3 chi_(3,1,1)(5-cycle) = 1 (rational); A5 pieces are (1+-sqrt5)/2 with sum 1
+
+T4 [n]_q at q=e^{i pi/5} as a+b*phi, and Galois average (x + sigma x)/2:
+  [1] = 1 + 0 phi ; average = 1 + 0 phi
+  [2] = 0 + 1 phi ; average = 1/2 + 0 phi
+  [3] = 0 + 1 phi ; average = 1/2 + 0 phi
+  [4] = 1 + 0 phi ; average = 1 + 0 phi
+  [5] = 0 + 0 phi ; average = 0 + 0 phi
+
+T5 sum f^2 = 120
+Convention-D support (<=2 rows) dims squared sum = 42 of 120
+
+ALL ASSERTIONS PASSED

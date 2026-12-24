@@ -1,5 +1,5 @@
 ---
-description: "LaTeX build performance — findings + what's safe. The headline goal was to cache the paper's build (a 35-chapter / ~2900-block `report` with a heavy `pgf`/`tikz`/`tikz-cd`/`hyperref` preamble + 74..."
+description: "qou overlay of the folio-assistant-sci `latex-build-cache` skill (LaTeX build performance: the iterative loop, and why there is no preamble or diagram cache). Holds only qou's measurements, CI imag..."
 argument-hint: "[what to run it on]"
 generated: cat-harness-tools/scripts/gen-skill-commands.ts
 ---

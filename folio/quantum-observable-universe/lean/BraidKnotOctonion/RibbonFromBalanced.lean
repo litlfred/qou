@@ -20,6 +20,6 @@ import MathlibExt.Ribbon
 
 namespace QOU.BraidKnot.Balanced
 
-export QOU.MathlibExt (RibbonCategory)
+export MathlibExt (RibbonCategory)
 
 end QOU.BraidKnot.Balanced

@@ -37,7 +37,6 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 WORK_DPS = 80
 OUT_DPS = 50
-mp.dps = WORK_DPS
 set_compute_dps(WORK_DPS)
 
 
@@ -517,7 +516,7 @@ def main() -> int:
         sigma_hat_neg = -mp.log(z3_neg_q0)
 
         # Creutz ratio perimeter-cancellation check across (R, T) in {(1,1), (2,3), (4,5)}
-        c0_test = mpf("1.7320508075688772")
+        c0_test = mp.sqrt(3)
         p_perim_test = mpf("0.8319472615")
 
         def wilson_rect(r_len: int, t_len: int) -> mpf:

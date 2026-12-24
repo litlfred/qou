@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yoneyama2021-3d-reflection",
+  "type": "article",
+  "title": "Boundary from bulk integrability in three dimensions: 3D reflection maps from tetrahedron maps",
+  "author": [
+    {
+      "family": "Yoneyama",
+      "given": "Akihito"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2103.01105",
+  "note": "Referenced source (text withheld, fair use): library/yoneyama2021-3d-reflection/. Uploaded copy: 2103.01105v2.pdf."
+}

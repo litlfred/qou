@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "charles-livine2015",
+  "library": {
+    "docId": "arxiv-1501.00855v1",
+    "dir": "library/arxiv-1501.00855v1",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "Closure constraints for hyperbolic tetrahedra",
+  "author": [
+    {
+      "family": "Charles",
+      "given": "Christoph"
+    },
+    {
+      "family": "Livine",
+      "given": "Etera R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1501.00855",
+  "note": "arXiv:1501.00855. Ingested at library/arxiv-1501.00855v1/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v1 (5 Jan 2015). Physics paper with geometric content: two closure constraints (compact, SU(2) normals; non-compact, SB(2,C) triangular matrices) each determine a unique hyperbolic tetrahedron up to translations on the one-sheet hyperboloid, hence are equivalent."
+}

@@ -1,7 +1,7 @@
 """per_atom_hyperbolic_volume_witness.py
 
-Compute Vol(K_atom) for the canonical atom-knot atlas (per
-`folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.md`)
+Compute Vol(K_atom) for the canonical atom-word atlas (per
+`folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.md`)
 using SnapPy.  These volumes are the input to the per-knot
 `per_knot_density_per_block(vol_K, tr_M_K, q)` evaluation for Subgoal-1
 m_avg closure.
@@ -47,8 +47,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
-# Canonical atom-knot atlas (recursive-atom-knot-atlas.md §"Detailed entries")
+# Canonical atom-word atlas (recursive-atom-atlas.md §"Detailed entries")
 # Each entry: (knot_name, snappy_identifier, braid_word_or_None)
 ATLAS = {
     "p":   ("B_3 (Borromean)", "braid:[1,-2,1,-2,1,-2]", "principled-derivation"),
@@ -63,7 +67,7 @@ ATLAS = {
 def compute_vol(snappy_id: str, atom: str) -> float:
     """Compute Vol(K) via rigorous per-crossing Q-CLT functional."""
     # Map atom string to Z, N
-    zn_map = {"p": (1, 0), "n": (0, 1), "D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+    zn_map = {_lab: _nuclide(_lab).zn for _lab in ("p", "n", "D", "T", "3He", "4He")}
     if atom not in zn_map:
         raise ValueError(f"Unknown atom {atom}")
     Z, N = zn_map[atom]
@@ -105,7 +109,7 @@ def main() -> int:
     w = WitnessBuilder("per-atom-hyperbolic-volume", engine="snappea")
     w.set_description(
         "Per-atom hyperbolic volumes Vol(K_atom) for the canonical "
-        "atom-knot atlas (proton=𝓑₃, ²H=6_2, ³H=8_11, ³He=L6a4, "
+        "atom-word atlas (proton=𝓑₃, ²H=6_2, ³H=8_11, ³He=L6a4, "
         "⁴He=4·8G magic-A). Input to Subgoal-1 per-knot mass formula "
         "via per_knot_density_per_block(vol_K, tr_M_K, q)."
     )
@@ -119,7 +123,7 @@ def main() -> int:
             computed=(v == v),  # NaN check
             expected=True,
             tolerance=0,
-            source=f"Canonical knot {knot} per recursive-atom-knot-atlas.md",
+            source=f"Canonical knot {knot} per recursive-atom-atlas.md",
         )
 
     out = w.save()

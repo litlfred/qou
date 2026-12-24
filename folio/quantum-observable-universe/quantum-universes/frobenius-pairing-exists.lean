@@ -1,4 +1,6 @@
 import QOU.Core.CategoricalFoundations
+import TwistedFrobeniusHopf.frobenius_relation
+import Mathlib.LinearAlgebra.Dual.Defs
 
 
 /-!
@@ -107,3 +109,38 @@ noncomputable def FrobeniusHopfData.frobeniusForm_exists
   ⟨qu.frobHopf.nonDegeneratePairing⟩
 
 end QOU
+
+open TensorProduct
+
+namespace QOU.FrobeniusPairing
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+
+/-- The Frobenius pairing `a ↦ (b ↦ ∫(a b))`, as a map `A → A^∨`. -/
+def pairing (ε : A →ₗ[R] R) : A →ₗ[R] Module.Dual R A :=
+  (LinearMap.mul R A).compr₂ ε
+
+/-- **The Frobenius pairing exists and is non-degenerate.** Given the Frobenius
+    form `ε` and copairing `γ` with both snake identities
+    (`∑ ε(a γ'ᵢ) γ''ᵢ = a` and `∑ ε(γ'ᵢ b) γ''ᵢ = b`), the adjoint
+    `A → A^∨` of `⟨a, b⟩ = ε(a b)` is bijective, so `A ≅ A^∨`. -/
+theorem pairing_bijective [F : FrobeniusCopairingData R A]
+    (snake2 : ∀ b : A,
+      TensorProduct.lid R A (LinearMap.rTensor A (F.ε ∘ₗ LinearMap.mulRight R b) F.γ) = b) :
+    Function.Bijective (pairing (R := R) (A := A) F.ε) := by
+  constructor
+  · intro a a' h
+    have key : ∀ x : A, pairing (R := R) F.ε x = F.ε ∘ₗ LinearMap.mulLeft R x := by
+      intro x; ext b; simp [pairing]
+    rw [← F.snake a, ← F.snake a', ← key, ← key, h]
+  · intro φ
+    refine ⟨TensorProduct.rid R A (LinearMap.lTensor A φ F.γ), ?_⟩
+    ext b
+    conv_rhs => rw [← snake2 b]
+    simp only [pairing, LinearMap.compr₂_apply, LinearMap.mul_apply']
+    induction F.γ using TensorProduct.induction_on with
+    | zero => simp
+    | tmul x y => simp [mul_comm]
+    | add x y hx hy => simp_all [add_mul]
+
+end QOU.FrobeniusPairing

@@ -41,7 +41,7 @@ no first-isomorphism lemma at that generality: `Mathlib/RingTheory/Congruence/` 
 `Mathlib/RingTheory/TwoSidedIdeal/` contain `ker`, `mem_ker` and `ker_eq_bot`, and no
 `lift` or `quotientKerEquivOfSurjective`.  So the remaining step is a construction, and it
 is not done here.  Three artifacts record the isomorphism as open —
-`mass-theory/hecke-radical-is-temperley-lieb.md`, `MathlibExt/HeckeToTemperleyLieb.lean`'s
+`mass-endomorphism/hecke-radical-is-temperley-lieb.md`, `MathlibExt/HeckeToTemperleyLieb.lean`'s
 §"What this file does NOT claim", and bean `qou-0cyu` item G3 — and **they stay correct**.
 
 **Nor does it re-prove the dimension count.**  `Mathlib/TwoRowDimCatalan.dimHLF_two_row_sq_sum`
@@ -62,7 +62,7 @@ restatement `QOU.SchurWeyl.TraceQuotGeneric` takes only `hq0` and `hq2`.
 
 namespace QOU.SchurWeyl.WtraceRadicalIdeal
 
-open YoungDiagram QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 open QOU.SchurWeyl.WtraceRadicalTwoRow
 open QOU.QBeta.TemperleyLiebTower QOU.QBeta.MarkovTraceQuotient
 
@@ -94,7 +94,6 @@ extends the target by zero off the two-row blocks. -/
 theorem twoRowProduct_surjective (q : ℝ) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
     Function.Surjective (twoRowProduct q hq0 hq2 n) := by
-  classical
   intro f
   obtain ⟨b, hb⟩ := heckeProduct_surjective q hq0 hq2 n
     (fun lam => if h : (partitionShape lam).rowLen 2 = 0 then f ⟨lam, h⟩ else 0)

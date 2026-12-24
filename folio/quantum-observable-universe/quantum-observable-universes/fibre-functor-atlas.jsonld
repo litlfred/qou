@@ -25,7 +25,7 @@
     "G-torsor",
     "cocycle"
   ],
-  "leanRef": "qou:QOU.Core.fibre_functor_atlas",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.fibre_functor_atlas_torsor",
   "text": "fibre-functor-atlas.md",
   "provenance": "authored"
 }

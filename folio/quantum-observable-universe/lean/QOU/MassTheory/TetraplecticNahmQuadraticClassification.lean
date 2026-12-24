@@ -229,10 +229,10 @@ theorem r3l_rect_identity : raA 3 + raB 3 * r3lNahm = 0 := by decide
 
 theorem r3lNahm_isSymm : r3lNahm.IsSymm := by decide
 
-/-- At `a = 4`, `(raA 4, raB 4)` is a row-permuted polarization of `(tauRectA, tauRectB)`
+/-- At `a = 4`, `(raA 4, raB 4)` is a row-permuted polarization of `(muRectA, muRectB)`
 (putting the cusp row at index `0` instead of index `4`), so the same symmetric `5 × 5`
-integer Nahm datum `tauNahm` solves `raA 4 + raB 4 * tauNahm = 0`. -/
-theorem ra4_rect_identity : raA 4 + raB 4 * tauNahm = 0 := by decide
+integer Nahm datum `muNahm` solves `raA 4 + raB 4 * muNahm = 0`. -/
+theorem ra4_rect_identity : raA 4 + raB 4 * muNahm = 0 := by decide
 
 section R3LQuarticField
 
@@ -337,7 +337,7 @@ theorem le_four_of_ra_nahm_integral {a : ℕ} (h3 : 3 ≤ a)
 In the standard Floyd–Hatcher `(cusp₀, edge₂..a)` polarization, the rational Nahm quadratic
 form `N_a = -(raB a)⁻¹(raA a)` has integer entries if and only if `a = 3` or `a = 4`.
 Moreover, when it is integral (`a ∈ {3, 4}`), it is automatically symmetric (`r3lNahm` at
-`a = 3`, `tauNahm` at `a = 4`). -/
+`a = 3`, `muNahm` at `a = 4`). -/
 theorem ra_nahm_integral_iff {a : ℕ} (h3 : 3 ≤ a) :
     (∃ N : Matrix (Fin (a + 1)) (Fin (a + 1)) ℤ, raA a + raB a * N = 0) ↔
       a = 3 ∨ a = 4 := by
@@ -347,7 +347,7 @@ theorem ra_nahm_integral_iff {a : ℕ} (h3 : 3 ≤ a) :
     omega
   · rintro (rfl | rfl)
     · exact ⟨r3lNahm, r3l_rect_identity⟩
-    · exact ⟨tauNahm, ra4_rect_identity⟩
+    · exact ⟨muNahm, ra4_rect_identity⟩
 
 /-- Corollary at `a ≥ 5`: no integer Nahm matrix solves `raA a + raB a * N = 0` in the
 standard polarization, whereas the cleared symmetric integer matrix

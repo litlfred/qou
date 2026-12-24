@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vandaele1995-haar",
+  "type": "article-journal",
+  "title": "The Haar measure on a compact quantum group",
+  "author": [
+    {
+      "family": "Van Daele",
+      "given": "Alfons"
+    }
+  ],
+  "container-title": "Proceedings of the American Mathematical Society",
+  "volume": "123",
+  "issue": "10",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0002-9939-1995-1277138-0",
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Volume 123, number 10, October 1995, 4 pp; DOI taken from the filename pattern (S0002-9939-1995-1277138-0). UNVERIFIED: page range. Existence and uniqueness of the Haar state on a compact quantum group from a non-zero comultiplication on a C*-algebra."
+}

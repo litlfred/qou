@@ -39,46 +39,46 @@ namespace QOU.Nuclear.CoulombRingMu
 
 open QOU.Nuclear.CoulombIsospinChannel QOU.Nuclear.CoulombRingLedger
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `h = q − q⁻¹`. -/
-def hq (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def hq (q : Kˣ) : K := QStep.stepTwo (q : K) ↑q⁻¹
 /-- The one-exchange EM ring factor `μ₁ = 1 − α h²`. -/
-def mu1 (α q : K) : K := 1 - α * hq q ^ 2
+def mu1 (α : K) (q : Kˣ) : K := 1 - α * hq q ^ 2
 
 /-- **`μ₁(1) = 1`.** -/
-theorem mu1_at_one (α : K) : mu1 α (1 : K) = 1 := by
+theorem mu1_at_one (α : K) : mu1 α (1 : Kˣ) = 1 := by
   simp [mu1, hq]
 
 /-- For a Leibniz map with `D q = 1` and `q ≠ 0`, `D q⁻¹ = −q⁻²`. -/
-theorem leibniz_inv (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x) (q : K)
-    (hq0 : q ≠ 0) (hDq : D q = 1) : D q⁻¹ = -(q⁻¹) ^ 2 := by
+theorem leibniz_inv (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x) (q : Kˣ)
+    (hDq : D q = 1) : D ↑q⁻¹ = -(↑q⁻¹ : K) ^ 2 := by
   have h1 : D 1 = 0 := by
     have h := hD 1 1
     simp only [mul_one, one_mul] at h
     linear_combination -h
-  have h := hD q q⁻¹
-  rw [mul_inv_cancel₀ hq0, h1, hDq] at h
-  have : q * D q⁻¹ = -q⁻¹ := by linear_combination -h
-  have e : D q⁻¹ = q⁻¹ * (q * D q⁻¹) := by field_simp
-  rw [e, this]
-  ring
+  have h := hD q ↑q⁻¹
+  rw [Units.mul_inv, h1, hDq] at h
+  have hqi : (↑q⁻¹ : K) * q = 1 := q.inv_mul
+  · linear_combination (-(q : K)*(↑q⁻¹ : K)^2) * h
+      + (-(D (↑q⁻¹ : K))*(q : K)*(↑q⁻¹ : K) - (D (↑q⁻¹ : K)) - (↑q⁻¹ : K)^2) * hqi
 
 /-- **`q·D h = [2]`.** Needs additivity of `D` on the difference. -/
 theorem euler_h (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x)
-    (hsub : ∀ x y, D (x - y) = D x - D y) (q : K) (hq0 : q ≠ 0) (hDq : D q = 1) :
-    q * D (hq q) = q + q⁻¹ := by
+    (hsub : ∀ x y, D (x - y) = D x - D y) (q : Kˣ) (hDq : D q = 1) :
+    (q : K) * D (hq q) = q + ↑q⁻¹ := by
   unfold hq
-  rw [hsub, hDq, leibniz_inv D hD q hq0 hDq]
-  field_simp
-  ring
+  rw [QStep.stepTwo, hsub, hDq, leibniz_inv D hD q hDq]
+  have hqi : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  · linear_combination ((↑q⁻¹ : K)) * hqi
 
 /-- **Energy reading of `μ₁`.** If `D` is Leibniz, additive, kills the constant `α`, and
 `D q = 1`, then `−q·D μ₁ / μ₁ = 2 α h [2] / μ₁`. -/
 theorem energy_mu1 (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x)
-    (hsub : ∀ x y, D (x - y) = D x - D y) (α q : K) (hq0 : q ≠ 0) (hDq : D q = 1)
+    (hsub : ∀ x y, D (x - y) = D x - D y) (α : K) (q : Kˣ) (hDq : D q = 1)
     (hα : D α = 0) :
-    -q * logDer D (mu1 α q) = 2 * α * hq q * (q + q⁻¹) / mu1 α q := by
+    -(q : K) * logDer D (mu1 α q) =
+      2 * α * hq q * ((q : K) + ↑q⁻¹) * Ring.inverse (mu1 α q) := by
   have h1 : D 1 = 0 := by
     have h := hD 1 1
     simp only [mul_one, one_mul] at h
@@ -89,18 +89,18 @@ theorem energy_mu1 (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x)
     unfold mu1
     rw [hsub, h1, hD, hsq, hα]
     ring
-  have he := euler_h D hD hsub q hq0 hDq
+  have he := euler_h D hD hsub q hDq
   unfold logDer
   rw [hDmu]
-  have : -q * (-(α * (2 * hq q * D (hq q)))) = 2 * α * hq q * (q * D (hq q)) := by ring
-  rw [div_eq_mul_inv, ← mul_assoc, this, he, ← div_eq_mul_inv]
+  linear_combination (2 * α * hq q * Ring.inverse (mu1 α q)) * he
 
 /-- **Mirror split at `A = 3` is one pair weight.** For any reading `ρ` of `μ`,
 `E(½) − E(−½) = ρ(μ)` at `A = 3`. -/
-theorem mirror_A3_mu1 [CharZero K] {M : Type*} [CommMonoid M] (ρ : Reading M K) (μ : M) :
-    imme (ρ.toFun μ * emA 3) (ρ.toFun μ * emB 3) (ρ.toFun μ * emC) (1 / 2)
-      - imme (ρ.toFun μ * emA 3) (ρ.toFun μ * emB 3) (ρ.toFun μ * emC) (-(1 / 2))
+theorem mirror_A3_mu1 (h2 : IsUnit (2 : K)) {M : Type*} [CommMonoid M] (ρ : Reading M K)
+    (μ : M) :
+    imme (ρ.toFun μ * emA 3) (ρ.toFun μ * emB 3) (ρ.toFun μ * emC) (Ring.inverse 2)
+      - imme (ρ.toFun μ * emA 3) (ρ.toFun μ * emB 3) (ρ.toFun μ * emC) (-(Ring.inverse 2))
       = ρ.toFun μ :=
-  emEnergy_mirror_A3 _
+  emEnergy_mirror_A3 h2 _
 
 end QOU.Nuclear.CoulombRingMu

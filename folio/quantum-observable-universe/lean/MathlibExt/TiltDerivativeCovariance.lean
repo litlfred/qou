@@ -41,7 +41,7 @@ This proves the *reformulation*, not the gap. `M₁ > 0` remains OPEN — nothin
 bounds `R'(1)` below, and the file makes no claim about the sign.
 -/
 
-namespace QOU.MassTheory
+namespace TiltDerivativeCovariance
 
 open Polynomial Finset
 
@@ -125,4 +125,4 @@ theorem tilt_deriv_ne_wCov_of_mean_ne_zero :
 
 end AntiVacuity
 
-end QOU.MassTheory
+end TiltDerivativeCovariance

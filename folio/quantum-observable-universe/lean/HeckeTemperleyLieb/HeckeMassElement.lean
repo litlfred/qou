@@ -12,7 +12,7 @@ of A via left multiplication in the Frobenius–Hopf algebra.
 By quantum Schur–Weyl duality, every SU_q(2)-equivariant endomorphism
 of V^{⊗n} is an element of H_n(q), so the mass element is well-defined.
 
-The descent involution decomposes it:
+The descent projection decomposes it:
   Φ_mass = Φ^desc + Φ^trans
 
 and the Markov trace of Φ_mass recovers the categorical mass.

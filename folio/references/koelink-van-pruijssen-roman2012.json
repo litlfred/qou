@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koelink-van-pruijssen-roman2012",
+  "type": "article",
+  "title": "Matrix valued orthogonal polynomials related to (SU(2) x SU(2), diag)",
+  "author": [
+    {
+      "family": "Koelink",
+      "given": "Erik"
+    },
+    {
+      "family": "van Pruijssen",
+      "given": "Maarten"
+    },
+    {
+      "family": "Roman",
+      "given": "Pablo"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1012.2719",
+  "note": "arXiv:1012.2719v2 (18 Jan 2011). UNVERIFIED: journal ref (believed Int. Math. Res. Not. 2012) not checked. ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. Matrix-valued spherical functions for (K x K, K), K = SU(2): orthogonal polynomials, three-term recurrence from tensor product decompositions."
+}

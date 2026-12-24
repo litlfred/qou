@@ -29,6 +29,10 @@ f6b_colour_tower_probe.J on k = 1, 2, 3.
 from __future__ import annotations
 
 import argparse
+import multiprocessing as mpr
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures.process import BrokenProcessPool
+import os
 import sys
 import time
 from functools import lru_cache
@@ -49,12 +53,14 @@ for _p in (
         sys.path.insert(0, _p)
 
 import _path_bridge  # noqa: F401,E402
+import flint  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 WORK_DPS = 85
 OUT_DPS = 35
 FIXED_DEC = 105
 SCALE_INT = 10 ** FIXED_DEC
+FLINT_PREC = 310  # ~93 dps rigorous Arb ball precision (> WORK_DPS + 8 guard digits)
 
 _saved_argv = sys.argv[:]
 sys.argv = sys.argv[:1]
@@ -95,7 +101,7 @@ def from_fixed(v: int) -> mp.mpf:
 def make_slot_k_engine(q: mp.mpf):
     """Exact 85-dps quantum-6j recoupling engine for arbitrary colour k >= 1 (both unfactored and
     boundary-factored W = block[0] * block[A-1] * M_core)."""
-    mp.mp.dps = WORK_DPS
+    set_compute_dps(WORK_DPS)
     h = q - 1 / q
     scale_mp = mp.mpf(SCALE_INT)
     scale_sq_mp = scale_mp * scale_mp
@@ -225,6 +231,12 @@ def make_slot_k_engine(q: mp.mpf):
 
     unfactored_cache: dict = {}
 
+    def _arb_to_mp(a: flint.arb) -> mp.mpf:
+        return mp.mpf(a.mid().str(WORK_DPS + 10, radius=False))
+
+    def _mp_to_arb(x: mp.mpf) -> flint.arb:
+        return flint.arb(mp.nstr(x, WORK_DPS + 12))
+
     def sector_data_unfactored(k: int, word):
         sh = X.shift(word)[0]
         n = X.strands(sh)
@@ -236,27 +248,45 @@ def make_slot_k_engine(q: mp.mpf):
         dims, tr_w, tr_dw = {}, {}, {}
         an = A_fr ** n
         a2n = A_fr ** (2 * n)
-        for J, plist in paths_full(k, n).items():
-            d_dim = len(plist)
-            P = [[mp.mpf(1 if r == j else 0) for r in range(d_dim)] for j in range(d_dim)]
-            for g, cp, cm in letters:
-                op_p = ops_full_sparse(k, n, g, 1)[J]
-                op_m = ops_full_sparse(k, n, g, -1)[J]
-                newP = []
+        with flint.ctx.workprec(FLINT_PREC):
+            one_a = flint.arb(1)
+            zero_a = flint.arb(0)
+            for J, plist in paths_full(k, n).items():
+                d_dim = len(plist)
+                # P[j] is column j as arb_poly of degree < d_dim
+                P = []
                 for j in range(d_dim):
-                    merged: dict[int, mp.mpf] = {}
-                    for r, v in op_p[j]:
-                        merged[r] = merged.get(r, mp.mpf(0)) + cp * v
-                    for r, v in op_m[j]:
-                        merged[r] = merged.get(r, mp.mpf(0)) + cm * v
-                    newP.append([
-                        mp.fsum(c_val * P[r_idx][row] for r_idx, c_val in merged.items())
-                        for row in range(d_dim)
-                    ])
-                P = newP
-            dims[J] = mp.mpf(d_dim)
-            tr_w[J] = an * mp.fsum(P[i][i] for i in range(d_dim))
-            tr_dw[J] = a2n * mp.fsum(x * x for col in P for x in col)
+                    cs = [zero_a] * (j + 1)
+                    cs[j] = one_a
+                    P.append(flint.arb_poly(cs))
+                for g, cp, cm in letters:
+                    op_p = ops_full_sparse(k, n, g, 1)[J]
+                    op_m = ops_full_sparse(k, n, g, -1)[J]
+                    newP = []
+                    for j in range(d_dim):
+                        merged: dict[int, mp.mpf] = {}
+                        for r, v in op_p[j]:
+                            merged[r] = merged.get(r, mp.mpf(0)) + cp * v
+                        for r, v in op_m[j]:
+                            merged[r] = merged.get(r, mp.mpf(0)) + cm * v
+                        terms = [(r_idx, _mp_to_arb(c_val)) for r_idx, c_val in merged.items() if c_val != 0]
+                        if not terms:
+                            newP.append(flint.arb_poly([]))
+                        else:
+                            acc = terms[0][1] * P[terms[0][0]]
+                            for r_idx, c_a in terms[1:]:
+                                acc = acc + c_a * P[r_idx]
+                            newP.append(acc)
+                    P = newP
+                dims[J] = mp.mpf(d_dim)
+                tr_a = sum((P[i][i] for i in range(d_dim)), zero_a)
+                # Frobenius norm squared via arb_mat row-wise or poly coeffs
+                dw_a = zero_a
+                for col in P:
+                    for x in col.coeffs():
+                        dw_a = dw_a + x * x
+                tr_w[J] = an * _arb_to_mp(tr_a)
+                tr_dw[J] = a2n * _arb_to_mp(dw_a)
         val = (n, dims, tr_w, tr_dw)
         unfactored_cache[sig] = val
         return val
@@ -291,72 +321,177 @@ def make_slot_k_engine(q: mp.mpf):
         return blocks, idx_map, m_groups, j_vals
 
     @lru_cache(maxsize=None)
-    def core_op_letter_fixed(k: int, n: int, g: int, cp_str: str, cm_str: str):
-        """Fixed-point integer sparse columns for cp*sigma_g + cm*sigma_g^-1 (2 <= g <= n-3)."""
+    def core_op_letter_arb_T(k: int, n: int, g: int, cp_str: str, cm_str: str):
+        """Transposed sparse columns for (cp*sigma_g + cm*sigma_g^-1)^T as (row_idx, arb_coeff) lists."""
         cp = mp.mpf(cp_str)
         cm = mp.mpf(cm_str)
         blocks, idx_map, _mg, _jv = core_blocks_meta(k, n)
         out = {}
-        for key, plist in blocks.items():
-            idx = idx_map[key]
-            cols = []
-            for p in plist:
-                a, e, Jr = p[g - 1], p[g], p[g + 1]
-                merged: dict[int, mp.mpf] = {}
-                for e2, v in local_recouple(k, a, e, Jr, 1):
-                    p2 = p[:g] + (e2,) + p[g + 1 :]
-                    if p2 in idx:
-                        merged[idx[p2]] = merged.get(idx[p2], mp.mpf(0)) + cp * v
-                for e2, v in local_recouple(k, a, e, Jr, -1):
-                    p2 = p[:g] + (e2,) + p[g + 1 :]
-                    if p2 in idx:
-                        merged[idx[p2]] = merged.get(idx[p2], mp.mpf(0)) + cm * v
-                cols.append([(r, to_fixed(val)) for r, val in merged.items() if val != 0])
-            out[key] = cols
+        with flint.ctx.workprec(FLINT_PREC):
+            for key, plist in blocks.items():
+                idx = idx_map[key]
+                d_dim = len(plist)
+                # Build Op^T columns: Op^T[col_idx, row_idx] = Op[row_idx, col_idx]
+                cols_T: list[list[tuple[int, flint.arb]]] = [[] for _ in range(d_dim)]
+                for col_j, p in enumerate(plist):
+                    a, e, Jr = p[g - 1], p[g], p[g + 1]
+                    merged: dict[int, mp.mpf] = {}
+                    for e2, v in local_recouple(k, a, e, Jr, 1):
+                        p2 = p[:g] + (e2,) + p[g + 1 :]
+                        if p2 in idx:
+                            merged[idx[p2]] = merged.get(idx[p2], mp.mpf(0)) + cp * v
+                    for e2, v in local_recouple(k, a, e, Jr, -1):
+                        p2 = p[:g] + (e2,) + p[g + 1 :]
+                        if p2 in idx:
+                            merged[idx[p2]] = merged.get(idx[p2], mp.mpf(0)) + cm * v
+                    for r_i, val in merged.items():
+                        if val != 0:
+                            cols_T[r_i].append((col_j, _mp_to_arb(val)))
+                out[key] = cols_T
         return out
 
-    def step_core_blocks(k: int, n: int, init_mats, core_letters):
-        blocks, _idx, _mg, _jv = core_blocks_meta(k, n)
-        op_seq = [
-            core_op_letter_fixed(k, n, g, mp.nstr(cp, WORK_DPS), mp.nstr(cm, WORK_DPS))
-            for g, cp, cm in core_letters
+    @lru_cache(maxsize=None)
+    def local_two_gen_block(k: int, a: int, b: int, g_lo: int, run_sig: tuple):
+        """Exact local matrix M[row, col] on the tiny fiber (e, f) between (a=p[g-1], b=p[g+2])
+        for a run of letters acting only on adjacent generators {g_lo, g_lo+1}."""
+        states = [
+            (e, f)
+            for e in range(abs(a - k), a + k + 1, 2)
+            for f in range(abs(e - k), e + k + 1, 2)
+            if _tri(f, k, b)
         ]
-        mats = {}
-        for key, plist in blocks.items():
-            d_dim = len(plist)
-            if init_mats is None:
-                P = [[SCALE_INT if r == j else 0 for r in range(d_dim)] for j in range(d_dim)]
-            else:
-                P = [col[:] for col in init_mats[key]]
-            for op_dict in op_seq:
-                cols_op = op_dict[key]
-                newP = []
-                for j in range(d_dim):
-                    terms = cols_op[j]
-                    nt = len(terms)
-                    if nt == 1:
-                        r0, c0 = terms[0]
-                        p0 = P[r0]
-                        newP.append([(c0 * x) // SCALE_INT for x in p0])
-                    elif nt == 2:
-                        (r0, c0), (r1, c1) = terms
-                        p0, p1 = P[r0], P[r1]
-                        newP.append([(c0 * x + c1 * y) // SCALE_INT for x, y in zip(p0, p1)])
-                    elif nt == 3:
-                        (r0, c0), (r1, c1), (r2, c2) = terms
-                        p0, p1, p2 = P[r0], P[r1], P[r2]
-                        newP.append([
-                            (c0 * x + c1 * y + c2 * z) // SCALE_INT
-                            for x, y, z in zip(p0, p1, p2)
-                        ])
+        m = len(states)
+        sidx = {st: i for i, st in enumerate(states)}
+        with flint.ctx.workprec(FLINT_PREC):
+            M = flint.arb_mat(m, m)
+            for i in range(m):
+                M[i, i] = flint.arb(1)
+            for rel_g, cp_s, cm_s in run_sig:
+                cp = mp.mpf(cp_s)
+                cm = mp.mpf(cm_s)
+                L = flint.arb_mat(m, m)
+                for col_j, (e, f) in enumerate(states):
+                    merged: dict[int, mp.mpf] = {}
+                    if rel_g == 0:
+                        for e2, v in local_recouple(k, a, e, f, 1):
+                            if (e2, f) in sidx:
+                                merged[sidx[(e2, f)]] = merged.get(sidx[(e2, f)], mp.mpf(0)) + cp * v
+                        for e2, v in local_recouple(k, a, e, f, -1):
+                            if (e2, f) in sidx:
+                                merged[sidx[(e2, f)]] = merged.get(sidx[(e2, f)], mp.mpf(0)) + cm * v
                     else:
-                        newP.append([
-                            sum(c_v * P[r_i][row] for r_i, c_v in terms) // SCALE_INT
-                            for row in range(d_dim)
-                        ])
-                P = newP
-            mats[key] = P
-        return mats
+                        for f2, v in local_recouple(k, e, f, b, 1):
+                            if (e, f2) in sidx:
+                                merged[sidx[(e, f2)]] = merged.get(sidx[(e, f2)], mp.mpf(0)) + cp * v
+                        for f2, v in local_recouple(k, e, f, b, -1):
+                            if (e, f2) in sidx:
+                                merged[sidx[(e, f2)]] = merged.get(sidx[(e, f2)], mp.mpf(0)) + cm * v
+                    for row_i, val in merged.items():
+                        if val != 0:
+                            L[row_i, col_j] = _mp_to_arb(val)
+                M = M * L
+            # Return row-indexed sparse entries for M^T (i.e. columns of M^T = rows of M):
+            # cols_T_local[row_i] = [(col_j, M[row_i, col_j]), ...]
+            rows_sparse = []
+            for row_i in range(m):
+                ent = []
+                for col_j in range(m):
+                    val = M[row_i, col_j]
+                    if val != 0:
+                        ent.append((states[col_j], val))
+                rows_sparse.append((states[row_i], ent))
+        return rows_sparse
+
+    @lru_cache(maxsize=None)
+    def core_op_twogen_arb_T(k: int, n: int, g_lo: int, run_sig: tuple):
+        """Transposed sparse columns for a fused run on adjacent generators {g_lo, g_lo+1}."""
+        blocks, idx_map, _mg, _jv = core_blocks_meta(k, n)
+        out = {}
+        for key, plist in blocks.items():
+            idx = idx_map[key]
+            d_dim = len(plist)
+            cols_T: list[list[tuple[int, flint.arb]]] = [[] for _ in range(d_dim)]
+            # Group paths by fixed (p[:g_lo], p[g_lo+2:])
+            fibers: dict[tuple, dict[tuple[int, int], int]] = {}
+            for pos, p in enumerate(plist):
+                fkey = (p[:g_lo], p[g_lo + 2 :])
+                fibers.setdefault(fkey, {})[(p[g_lo], p[g_lo + 1])] = pos
+            for (pref, suff), st_to_pos in fibers.items():
+                a = pref[-1]
+                b = suff[0]
+                for st_row, ent in local_two_gen_block(k, a, b, g_lo, run_sig):
+                    r_pos = st_to_pos.get(st_row)
+                    if r_pos is None:
+                        continue
+                    col_list = cols_T[r_pos]
+                    for st_col, val in ent:
+                        c_pos = st_to_pos.get(st_col)
+                        if c_pos is not None:
+                            col_list.append((c_pos, val))
+            out[key] = cols_T
+        return out
+
+    def _compile_op_seq_T(k: int, n: int, core_letters):
+        """Compile core_letters into transposed sparse operators (reversed order), fusing
+        consecutive runs of >= 3 letters on adjacent generators {g, g+1} into single exact ops."""
+        chunks = []
+        i = 0
+        m = len(core_letters)
+        while i < m:
+            g0 = core_letters[i][0]
+            # Check if we have a run of >= 3 letters on {g_lo, g_lo + 1}
+            if i + 2 < m:
+                g1 = core_letters[i + 1][0]
+                if abs(g1 - g0) == 1:
+                    g_lo = min(g0, g1)
+                    j = i + 2
+                    while j < m and core_letters[j][0] in (g_lo, g_lo + 1):
+                        j += 1
+                    if j - i >= 3:
+                        run_sig = tuple(
+                            (g - g_lo, mp.nstr(cp, WORK_DPS), mp.nstr(cm, WORK_DPS))
+                            for g, cp, cm in core_letters[i:j]
+                        )
+                        chunks.append(("twogen", g_lo, run_sig))
+                        i = j
+                        continue
+            g, cp, cm = core_letters[i]
+            chunks.append(("onegen", g, mp.nstr(cp, WORK_DPS), mp.nstr(cm, WORK_DPS)))
+            i += 1
+        op_seq_T = []
+        for ch in reversed(chunks):
+            if ch[0] == "twogen":
+                op_seq_T.append(core_op_twogen_arb_T(k, n, ch[1], ch[2]))
+            else:
+                op_seq_T.append(core_op_letter_arb_T(k, n, ch[1], ch[2], ch[3]))
+        return op_seq_T
+
+    def compute_core_chunk_T(key, d_dim: int, c0: int, c1: int, op_seq_T):
+        """Compute column slice [c0, c1) of M_core^T stored as arb_poly of length <= (c1 - c0)."""
+        empty_p = flint.arb_poly([])
+        one_a = flint.arb(1)
+        zero_a = flint.arb(0)
+        Q = [empty_p] * d_dim
+        for j in range(c0, c1):
+            u = j - c0
+            cs = [zero_a] * (u + 1)
+            cs[u] = one_a
+            Q[j] = flint.arb_poly(cs)
+        for op_dict in op_seq_T:
+            cols_op = op_dict[key]
+            newQ = [empty_p] * d_dim
+            for j in range(d_dim):
+                terms = cols_op[j]
+                acc = None
+                for r_i, c_v in terms:
+                    q_r = Q[r_i]
+                    if q_r:
+                        term = c_v * q_r
+                        acc = term if acc is None else acc + term
+                if acc is not None:
+                    newQ[j] = acc
+            Q = newQ
+        return Q
 
     def build_left_boundary(k: int, blk0_word):
         """U^(0)_{p2}[p1_row, p1_col] and Q^(0)_{p2} = (U^(0))^T U^(0) on generators {0, 1}."""
@@ -449,7 +584,7 @@ def make_slot_k_engine(q: mp.mpf):
                 QR[(aR, J)] = q_map
         return UR, QR
 
-    core_prefix_cache: dict = {}
+    factored_opts = {"prefix_cache": False}
     factored_cache: dict = {}
 
     def sector_data_factored(k: int, n: int, blk0_word, blk_last_word, core_word, prefix_len: int = 0):
@@ -464,19 +599,49 @@ def make_slot_k_engine(q: mp.mpf):
         if sig in factored_cache:
             return factored_cache[sig]
 
+        cache_dir = os.environ.get("QOU_K4_CACHE_DIR", "").strip()
+        cache_file = None
+        blk_dir = None
+        if cache_dir:
+            import hashlib, json
+            key_hash = hashlib.sha256(repr(sig).encode("utf-8")).hexdigest()[:24]
+            cdir = Path(cache_dir)
+            cdir.mkdir(parents=True, exist_ok=True)
+            cache_file = cdir / f"sector_{k}_{n}_{key_hash}.json"
+            if cache_file.exists():
+                rec = json.loads(cache_file.read_text())
+                val = (
+                    int(rec["n"]),
+                    {int(j): mp.mpf(v) for j, v in rec["dims"].items()},
+                    {int(j): mp.mpf(v) for j, v in rec["tr_w"].items()},
+                    {int(j): mp.mpf(v) for j, v in rec["tr_dw"].items()},
+                )
+                factored_cache[sig] = val
+                return val
+            blk_dir = cdir / f"blks_{k}_{n}_{key_hash}"
+            blk_dir.mkdir(parents=True, exist_ok=True)
+
         A_fr, _B = framing(k)
         an = A_fr ** n
         a2n = A_fr ** (2 * n)
         blocks, _idx, m_groups, j_vals = core_blocks_meta(k, n)
         c_letters = hecke_coeffs(k, core_word)
 
-        if 0 < prefix_len < len(c_letters):
-            psig = (k, n, tuple((mp.nstr(d, WORK_DPS - 5), int(g)) for _c, d, g in core_word[:prefix_len]))
-            if psig not in core_prefix_cache:
-                core_prefix_cache[psig] = step_core_blocks(k, n, None, c_letters[:prefix_len])
-            core_mats = step_core_blocks(k, n, core_prefix_cache[psig], c_letters[prefix_len:])
-        else:
-            core_mats = step_core_blocks(k, n, None, c_letters)
+        skip_keys = set()
+        blk_contribs: dict[tuple[int, int], tuple[dict[int, mp.mpf], dict[int, mp.mpf]]] = {}
+        if blk_dir is not None:
+            import json
+            for (p1, pn2) in blocks:
+                bf = blk_dir / f"b_{p1}_{pn2}.json"
+                if bf.exists():
+                    rec = json.loads(bf.read_text())
+                    blk_contribs[(p1, pn2)] = (
+                        {int(j): mp.mpf(v) for j, v in rec["tr_w"].items()},
+                        {int(j): mp.mpf(v) for j, v in rec["tr_dw"].items()},
+                    )
+                    skip_keys.add((p1, pn2))
+
+        op_seq_T = _compile_op_seq_T(k, n, c_letters) if len(skip_keys) < len(blocks) else None
 
         U0, Q0_diag = build_left_boundary(k, blk0_word)
         UR, QR = build_right_boundary(k, n, blk_last_word, j_vals)
@@ -485,67 +650,156 @@ def make_slot_k_engine(q: mp.mpf):
         tr_w = {J: mp.mpf(0) for J in j_vals}
         tr_dw = {J: mp.mpf(0) for J in j_vals}
 
-        for (p1, pn2), P in core_mats.items():
-            plist = blocks[(p1, pn2)]
+        CHUNK = 256
+        with flint.ctx.workprec(FLINT_PREC):
+            zero_a = flint.arb(0)
+            for (p1, pn2), plist in blocks.items():
+                if (p1, pn2) in skip_keys:
+                    continue
+                d_blk = len(plist)
+                j_adm = [J for J in j_vals if _tri(pn2, k, J)]
+                blk_tr_w = {J: mp.mpf(0) for J in j_adm}
+                blk_tr_dw = {J: mp.mpf(0) for J in j_adm}
+
+                for c0 in range(0, d_blk, CHUNK):
+                    c1 = min(c0 + CHUNK, d_blk)
+                    w_chk = c1 - c0
+                    cf = None
+                    if blk_dir is not None and d_blk > CHUNK:
+                        import json
+                        cf = blk_dir / f"c_{p1}_{pn2}_{c0}.json"
+                        if cf.exists():
+                            crec = json.loads(cf.read_text())
+                            for J in j_adm:
+                                blk_tr_w[J] += mp.mpf(crec["tr_w"][str(J)])
+                                blk_tr_dw[J] += mp.mpf(crec["tr_dw"][str(J)])
+                            continue
+
+                    Q = compute_core_chunk_T((p1, pn2), d_blk, c0, c1, op_seq_T)
+
+                    gram_acc: dict[tuple[int, int], dict[tuple[int, int], flint.arb]] = {}
+                    trace_acc: dict[tuple[int, int], dict[tuple[int, int], flint.arb]] = {}
+
+                    for m_vec, e_idx_list in m_groups[(p1, pn2)]:
+                        ends = (m_vec[0], m_vec[-1])
+                        t_sub = trace_acc.setdefault(ends, {})
+                        g_sub = gram_acc.setdefault(ends, {})
+                        for e_col, i_col in e_idx_list:
+                            if c0 <= i_col < c1:
+                                u_col = i_col - c0
+                                for e_row, i_row in e_idx_list:
+                                    t_sub[(e_col, e_row)] = t_sub.get((e_col, e_row), zero_a) + Q[i_row][u_col]
+
+                        # Frobenius Gram contribution for slice [c0, c1): sum_c M[:,c] M[:,c]^T is additive over chunks
+                        k_len = len(e_idx_list)
+                        rows_sub = []
+                        any_nz = False
+                        for _e1, r1 in e_idx_list:
+                            q_r = Q[r1]
+                            if q_r:
+                                any_nz = True
+                                cs = q_r.coeffs()
+                                if len(cs) < w_chk:
+                                    cs = cs + [zero_a] * (w_chk - len(cs))
+                            else:
+                                cs = [zero_a] * w_chk
+                            rows_sub.append(cs)
+                        if any_nz:
+                            M_sub = flint.arb_mat(rows_sub)
+                            G_sub = M_sub * M_sub.transpose()
+                            for a_i in range(k_len):
+                                e1 = e_idx_list[a_i][0]
+                                g_sub[(e1, e1)] = g_sub.get((e1, e1), zero_a) + G_sub[a_i, a_i]
+                                for b_i in range(a_i + 1, k_len):
+                                    e2 = e_idx_list[b_i][0]
+                                    s12 = G_sub[a_i, b_i]
+                                    g_sub[(e1, e2)] = g_sub.get((e1, e2), zero_a) + s12
+                                    g_sub[(e2, e1)] = g_sub.get((e2, e1), zero_a) + s12
+
+                    del Q
+
+                    chk_tr_w = {J: mp.mpf(0) for J in j_adm}
+                    chk_tr_dw = {J: mp.mpf(0) for J in j_adm}
+                    for (m0, m_last), t_sub in trace_acc.items():
+                        u0_val = U0[m0][p1]
+                        for J in j_adm:
+                            ur_map = UR[(m_last, J)]
+                            s_tr = mp.mpf(0)
+                            for (e_col, e_row), av in t_sub.items():
+                                s_tr += ur_map[((e_col, pn2), (e_row, pn2))] * _arb_to_mp(av)
+                            chk_tr_w[J] += an * u0_val * s_tr
+
+                    for (m0, m_last), g_sub in gram_acc.items():
+                        q0_val = Q0_diag[m0][p1]
+                        for J in j_adm:
+                            qr_map = QR[(m_last, J)]
+                            s_gr = mp.mpf(0)
+                            for (e1, e2), av in g_sub.items():
+                                s_gr += qr_map[((e1, pn2), (e2, pn2))] * _arb_to_mp(av)
+                            chk_tr_dw[J] += a2n * q0_val * s_gr
+
+                    for J in j_adm:
+                        blk_tr_w[J] += chk_tr_w[J]
+                        blk_tr_dw[J] += chk_tr_dw[J]
+
+                    if cf is not None:
+                        import json
+                        tmp_cf = cf.with_suffix(f".tmp.{os.getpid()}")
+                        tmp_cf.write_text(json.dumps({
+                            "tr_w": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in chk_tr_w.items()},
+                            "tr_dw": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in chk_tr_dw.items()},
+                        }))
+                        tmp_cf.replace(cf)
+
+                blk_contribs[(p1, pn2)] = (blk_tr_w, blk_tr_dw)
+                if blk_dir is not None:
+                    import json
+                    bf = blk_dir / f"b_{p1}_{pn2}.json"
+                    tmp_bf = bf.with_suffix(f".tmp.{os.getpid()}")
+                    tmp_bf.write_text(json.dumps({
+                        "tr_w": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in blk_tr_w.items()},
+                        "tr_dw": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in blk_tr_dw.items()},
+                    }))
+                    tmp_bf.replace(bf)
+
+        for (p1, pn2), plist in blocks.items():
             d_blk = len(plist)
             j_adm = [J for J in j_vals if _tri(pn2, k, J)]
+            blk_tr_w, blk_tr_dw = blk_contribs[(p1, pn2)]
             for J in j_adm:
                 dims[J] += d_blk
-
-            # 1. Accumulate trace entries (row m_vec == col m_vec) and J-independent Gram sums
-            # gram_acc[(m0, m_last)][(e1, e2)] = sum_{cols c} sum_{m_vec with ends (m0, m_last)} P[c][i1] * P[c][i2]
-            gram_acc: dict[tuple[int, int], dict[tuple[int, int], int]] = {}
-            trace_acc: dict[tuple[int, int], dict[tuple[int, int], int]] = {}
-
-            for m_vec, e_idx_list in m_groups[(p1, pn2)]:
-                ends = (m_vec[0], m_vec[-1])
-                t_sub = trace_acc.setdefault(ends, {})
-                g_sub = gram_acc.setdefault(ends, {})
-                # Trace contribution: col = i_col (e_col), row = i_row (e_row) sharing m_vec
-                for e_col, i_col in e_idx_list:
-                    col_vec = P[i_col]
-                    for e_row, i_row in e_idx_list:
-                        t_sub[(e_col, e_row)] = t_sub.get((e_col, e_row), 0) + col_vec[i_row]
-
-                # Frobenius Gram contribution summed over all columns c in 0..d_blk-1
-                k_len = len(e_idx_list)
-                for a_i in range(k_len):
-                    e1, r1 = e_idx_list[a_i]
-                    s11 = 0
-                    for c_idx in range(d_blk):
-                        v1 = P[c_idx][r1]
-                        s11 += v1 * v1
-                    g_sub[(e1, e1)] = g_sub.get((e1, e1), 0) + s11
-                    for b_i in range(a_i + 1, k_len):
-                        e2, r2 = e_idx_list[b_i]
-                        s12 = 0
-                        for c_idx in range(d_blk):
-                            s12 += P[c_idx][r1] * P[c_idx][r2]
-                        g_sub[(e1, e2)] = g_sub.get((e1, e2), 0) + s12
-                        g_sub[(e2, e1)] = g_sub.get((e2, e1), 0) + s12
-
-            # 2. Contract tiny (m0, m_last) accumulators with U0/UR and Q0/QR for each admissible J
-            for (m0, m_last), t_sub in trace_acc.items():
-                u0_val = U0[m0][p1]
-                for J in j_adm:
-                    ur_map = UR[(m_last, J)]
-                    s_tr = mp.mpf(0)
-                    for (e_col, e_row), iv in t_sub.items():
-                        s_tr += ur_map[((e_col, pn2), (e_row, pn2))] * (mp.mpf(iv) / scale_mp)
-                    tr_w[J] += an * u0_val * s_tr
-
-            for (m0, m_last), g_sub in gram_acc.items():
-                q0_val = Q0_diag[m0][p1]
-                for J in j_adm:
-                    qr_map = QR[(m_last, J)]
-                    s_gr = mp.mpf(0)
-                    for (e1, e2), iv in g_sub.items():
-                        s_gr += qr_map[((e1, pn2), (e2, pn2))] * (mp.mpf(iv) / scale_sq_mp)
-                    tr_dw[J] += a2n * q0_val * s_gr
+                tr_w[J] += blk_tr_w[J]
+                tr_dw[J] += blk_tr_dw[J]
 
         val = (n, dims, tr_w, tr_dw)
         factored_cache[sig] = val
+        if cache_file is not None:
+            import json
+            tmp_file = cache_file.with_suffix(f".tmp.{os.getpid()}")
+            tmp_file.write_text(json.dumps({
+                "n": n,
+                "dims": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in dims.items()},
+                "tr_w": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in tr_w.items()},
+                "tr_dw": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in tr_dw.items()},
+            }))
+            tmp_file.replace(cache_file)
         return val
+
+    # Exposed so main() can fill the cache from worker processes. A cached entry
+    # holds exactly what the serial call would compute: same arithmetic, same order.
+    sector_data_factored.cache = factored_cache
+    sector_data_factored.opts = factored_opts
+
+    def factored_sig(k: int, n: int, blk0_word, blk_last_word, core_word):
+        return (
+            k,
+            n,
+            tuple((mp.nstr(d, WORK_DPS - 5), int(g)) for _c, d, g in blk0_word),
+            tuple((mp.nstr(d, WORK_DPS - 5), int(g)) for _c, d, g in blk_last_word),
+            tuple((mp.nstr(d, WORK_DPS - 5), int(g)) for _c, d, g in core_word),
+        )
+
+    sector_data_factored.sig = factored_sig
 
     return qint, qfact, ops_full_sparse, sector_data_unfactored, sector_data_factored
 
@@ -556,6 +810,24 @@ def transported_G3(i: int, j: int, variant: str, h: mp.mpf) -> list:
     up, down = ((one, zero), (one, -h)) if variant == "over" else ((one, -h), (one, zero))
     g3 = [(one, zero, 3 * j - 1), (one, -h, 3 * j)] * 3
     return [(up[0], up[1], g) for g in gens] + g3 + [(down[0], down[1], g) for g in reversed(gens)]
+
+
+# Filled by main() before the worker pool forks; each worker reads its task
+# from here by index, so only an int crosses the process boundary going out.
+_FACTORED_TASKS: list = []
+_FACTORED_FN = None
+
+
+def _factored_task(i: int):
+    # One task is one sector. Workers skip the prefix cache (see factored_opts).
+    _FACTORED_FN.opts["prefix_cache"] = False
+    out = []
+    for j, (k, n, b0, bl, cw, pl) in _FACTORED_TASKS[i]:
+        t0 = time.time()
+        log(f"  [pid {os.getpid()}] start sector k={k} n={n} letters={len(cw)}")
+        val = _FACTORED_FN(k, n, b0, bl, cw, prefix_len=pl)
+        out.append((j, val, time.time() - t0))
+    return out
 
 
 def build_factored_word(order: list[str], bonds: list[tuple[int, int]], variant: str, cell: str, wp, wn, wg, h: mp.mpf, shared_bond_prefix: int = 0):
@@ -583,7 +855,6 @@ def main() -> int:
     args = ap.parse_args()
 
     set_compute_dps(WORK_DPS)
-    mp.mp.dps = WORK_DPS
     wb = WitnessBuilder(
         "k4-colour-tower-slots-k2",
         engine="mpmath (85-dps boundary-factored q-6j recoupling + 105-digit exact fixed-point core)",
@@ -713,6 +984,56 @@ def main() -> int:
             ("4He", ["p", "p", "n", "n"], "K_4", 6, 3, "D+D pairing a", ROUTES_HE4["D+D pairing a"], "under", 2, "G", (1, 2)),
             ("4He", ["p", "p", "n", "n"], "K_4", 6, 3, "3H+p", ROUTES_HE4["3H+p"], "over", 1, "G", (1, 2)),
         ]
+
+    # --- Parallel prefill of the boundary-factored sectors ---
+    # Every (config, k) sector is independent. Compute them in forked workers,
+    # largest first, and seed the cache; the serial loops below then read the
+    # cache. Each worker runs the same code at the same precision, so the values
+    # are bit-identical to a serial run. QOU_K4_PROCS=1 keeps it serial.
+    global _FACTORED_FN
+    tasks = []
+    for _nuc, order, _g, _e, _b1, _r, bonds, variant, sh_pref, cell, k_list in configs:
+        v_arg = "over" if variant == "-" else variant
+        _fw, b0_w, bl_w, cw, pl = build_factored_word(order, bonds, v_arg, cell, wp_90, wn_90, wg_90, h, shared_bond_prefix=sh_pref)
+        for k in k_list:
+            tasks.append((k, 3 * len(order), b0_w, bl_w, cw, pl))
+    if args.max_a >= 4:
+        for bonds_x in (
+            [(0, 1), (1, 2), (0, 2), (0, 1), (1, 3), (0, 3), (0, 2), (2, 3), (0, 3), (1, 2), (2, 3), (1, 3)],
+            [(1, 2), (0, 1), (0, 1), (1, 3), (1, 3), (0, 2), (0, 2), (2, 3), (2, 3)],
+        ):
+            _fw, b0_w, bl_w, cw, pl = build_factored_word(["p", "p", "n", "n"], bonds_x, "over", "G", wp_90, wn_90, wg_90, h, shared_bond_prefix=0)
+            tasks.append((1, 12, b0_w, bl_w, cw, pl))
+    fcache, fsig = sector_data_factored.cache, sector_data_factored.sig
+    seen, todo = set(), []
+    for t in tasks:
+        sg = fsig(t[0], t[1], t[2], t[3], t[4])
+        if sg not in fcache and sg not in seen:
+            seen.add(sg)
+            todo.append(t)
+    groups: dict = {}
+    for j, t in enumerate(todo):
+        k, n, _b0, _bl, cw, pl = t
+        groups.setdefault(j, []).append((j, t))
+    glist = sorted(groups.values(), key=lambda g: sum(len(t[4]) * (t[1] ** 3) * (t[0] ** 2) for _j, t in g), reverse=True)
+    # Default 3 processes. A worker killed for memory would hang
+    # multiprocessing.Pool, so use an executor, which raises instead; any sector
+    # it did not finish is then computed by the serial loop below.
+    nproc = int(os.environ.get("QOU_K4_PROCS", "3"))
+    if nproc > 1 and len(glist) > 1:
+        _FACTORED_TASKS[:] = glist
+        _FACTORED_FN = sector_data_factored
+        try:
+            with ProcessPoolExecutor(min(nproc, len(glist)), mp_context=mpr.get_context("fork")) as ex:
+                for fut in as_completed([ex.submit(_factored_task, i) for i in range(len(glist))]):
+                    for j, val, dt in fut.result():
+                        t = todo[j]
+                        fcache[fsig(t[0], t[1], t[2], t[3], t[4])] = val
+                        log(f"  sector k={t[0]} n={t[1]} letters={len(t[4])} done in {dt:.1f}s")
+        except BrokenProcessPool:
+            log("  a worker died (probably out of memory); the rest run serially")
+        _FACTORED_TASKS.clear()
+    log(f"Prefilled {len(todo)} factored sectors on {min(nproc, max(len(glist), 1))} processes (QOU_K4_PROCS)")
 
     slot_results = []
     deuteron_slot: dict[tuple[str, int, str], mp.mpf] = {}

@@ -16,6 +16,8 @@ description: >
   new events; this skill WORKS the backlog the watcher already
   catalogued.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill AskUserQuestion
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # /integration-backlog — drive the backlog to zero, one PR at a time

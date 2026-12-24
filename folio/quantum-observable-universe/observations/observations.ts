@@ -19,6 +19,8 @@ export default chapter({
       renamedFrom: ["sec:substrate-consistency"],
       blocks: [
         "observations-intro",
+        "observations-chapter-thread",
+        "aether-consistency-intro",
         "einstein-ether-substrate",
         "substrate-consistency-window",
         "substrate-consistency-window-interpretation",
@@ -26,7 +28,6 @@ export default chapter({
         "substrate-consistency-window-table3-data",
         "substrate-consistency-window-table2-data",
         "substrate-consistency-window-table1-data",
-        "three-calibration-discipline",
         "three-calibration-discipline-remark",
         "three-calibration-discipline-discussion",
       ],
@@ -39,10 +40,6 @@ export default chapter({
       blocks: [
         "particle-conjectures-intro",
         "higgs-t28",
-        "s5-equivariant-torus-knots",
-        "s5-equivariant-torus-knots-table-data",
-        "s5-equivariant-torus-knots-proof",
-        "symmetry-preserving-leptons",
       ],
     }),
 
@@ -52,8 +49,8 @@ export default chapter({
       label: "sec:double-slit-experiment",
       blocks: [
         "double-slit-intro",
-        "double-slit-q-phase",
         "double-slit-massive-pattern",
+        "q-double-slit-pattern-figure",
         "double-slit-two-modes",
         "q-deformed-double-slit",
       ],
@@ -116,6 +113,98 @@ export default chapter({
         "atom-mass-full-hecke-table-data",
       ],
     }),
+    // Owner, 2026-12-04: "condtional needs conjecture in a paper and llinked in things like
+    // accuracy dashboard... conditonallity should be clear". One conjecture per hypothesis
+    // behind a Conditional row of the accuracy scorecard; each row links here.
+    section({
+      title: "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry",
+      label: "sec:conditional-prediction-hypotheses",
+      blocks: [
+        "conditional-hypotheses-intro",
+        "layer-spacing-law",
+        "fold-level-ladder-how-it-fits",
+        "edge-share-markov-power-uncapped",
+        "closed-edge-carries-turnback",
+        "bond-share-is-projector-trace",
+        "projector-share-port-bound",
+        "projector-share-port-bound-proof",
+        "bond-energy-counts-both-ends",
+        "two-ended-share-half",
+        "two-ended-share-half-proof",
+        "edge-share-unknown-mechanism",
+        "folded-yukawa-shell-term",
+        "coulomb-cell-fibre-steps",
+        "fcc-site-sum-ball-limit-conjectures",
+        "watson-fcc-thomson-blob-coulomb",
+        "fcc-discrete-poisson-coulomb",
+      ],
+    }),
+    section({
+      title: "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles",
+      label: "sec:conditional-hypotheses-electroweak-nine-strand",
+      blocks: [
+        "conditional-hypotheses-ew-nine-strand-intro",
+        "alpha-em-two-loop-bloch-schwinger",
+        "electroweak-vev-fixed-point",
+        "electroweak-vev-tree-factor-pointer",
+        "electroweak-unitarity-triangle-conjecture",
+        "weak-axial-cabibbo-cayley",
+        "heavy-quark-yukawa-boundary-locks",
+        "heavy-quark-q-clebsch-quantum-trace",
+        "chiral-light-quark-mass-laws",
+        "neutron-lifetime-weak-bridge",
+        "nine-strand-saddle-factorises",
+        "nine-strand-hopf-quantum",
+        "weyl-balanced-finite-qdilog-scale",
+        "tritium-mirror-coulomb-closure",
+        "nine-strand-electron-anchor",
+      ],
+    }),
+    section({
+      title: "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      label: "sec:conditional-hypotheses-ports-beta-leptons",
+      blocks: [
+        "conditional-hypotheses-ports-beta-leptons-intro",
+        "per-nucleon-port-budget",
+        "bond-uses-one-fundamental-port",
+        "bond-share-is-contact-count",
+        "hbar-derivative-reading",
+        "np-split-galois-pairing",
+        "np-bound-electron-linking",
+        "weak-amplitude-weight-trace",
+        "em-insertion-adds-to-qbeta",
+        "one-sided-vertex-normalisation",
+        "gibbs-vertex-state",
+        "em-coupling-form-b-additive",
+        "muon-lepton-relation",
+        "cone-sum-figure-eight-volume",
+        "cone-sum-figure-eight-volume-proof",
+        "rem-hbar-square-cone-jackson",
+        "rem-cone-nonabelian-stokes",
+      ],
+    }),
+    section({
+      title: "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts",
+      label: "sec:conditional-hypotheses-isospin-deuteron-radiative",
+      blocks: [
+        "conditional-hypotheses-isospin-deuteron-radiative-intro",
+        "type-b-higgs-pole-split-conjecture",
+        "borromean-diquark-quadrupole-split-conjecture",
+        "cabibbo-flavor-breaking-and-exchange-moment-conjecture",
+        "cottingham-np-split-conjecture",
+        "baryon-number-superselection",
+        "ruled-trace-deuteron-bond",
+        "deuteron-counit-skein-binding",
+        "seifert-gram-jacobian",
+        "uniform-sphere-fcc-charge",
+        "alpha-preformation-unity",
+        "neutron-outer-radiative-dressing",
+        "beta-transfer-matrix-per-quark-scale",
+        "fcc-gamow-teller-halflife-selection",
+        "inner-gamma-w-radiative-box-beta-shift-conjecture",
+        "substrate-parameter-locality",
+      ],
+    }),
     section({
       title: "Mass predictions vs Feynman amplitudes",
       label: "sec:mass-predictions-method-feynman-qou-comparison",
@@ -124,17 +213,13 @@ export default chapter({
         "feynman-qou-comparison",
         "feynman-qou-comparison-table2-data",
         "feynman-qou-comparison-table1-data",
-        "neutron-proton-mass-splitting",
-        "neutron-proton-mass-splitting-proof",
         "neutron-proton-mass-splitting-comparison",
-        "photon-channel-wedderburn-chain",
         "mass-formula-validation",
 
         "mass-formula-validation-table1-data",
         "mass-formula-validation-table2-data",
         "mass-formula-validation-table3-data",
         "mass-formula-validation-table4-data",
-        "mass-formula-validation-table5-data",
         "mass-formula-validation-table6-data",
         "mass-formula-validation-table7-data",
         "mass-formula-validation-table8-data",
@@ -149,6 +234,9 @@ export default chapter({
         "dressed-quark-numerology-at-q0",
         // Phase 7 orphan reconnection (2026-05-25):
         "m-tau-knot-prediction",
+        "miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+        "miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison",
+        "coupled-qou-beyond-sm-predictive-system-comparison",
       ],
     }),
     section({
@@ -156,7 +244,6 @@ export default chapter({
       label: "sec:mass-predictions-derivations-terminal-resolution-proof",
       blocks: [
         "mass-predictions-derivations-terminal-resolution-proof-intro",
-        "terminal-resolution-proof",
         "terminal-resolution-cz",
 
       ],
@@ -193,7 +280,6 @@ export default chapter({
         "beta-decay-mechanism-hadron-half-life-intro",
         "hadron-half-life-verification-table7-data",
         "hadron-half-life-regimes",
-        "n-v-bring-action",
         "n-v-tower-depth-ninety",
         "n-v-leading-order-derivation",
         "half-life-shell-worked",
@@ -201,7 +287,6 @@ export default chapter({
         "half-life-as-q-probe",
         "finiteness-bound-interpretation",
         "tritium-decay-knot-equation",
-        "tritium-qvalue-audit",
       ],
     }),
     section({
@@ -216,10 +301,6 @@ export default chapter({
         // trace-ratio table extracted from
         // trace-ratio-interpretation.md.
         "trace-ratio-interpretation-table-data",
-        "diagrammatic-double-magic-lr-fusion",
-        "diagrammatic-double-magic-lr-fusion-context",
-        "double-magic-Ca40-diagram",
-        "double-magic-Ca40-diagram-table-data",
         "double-magic-delta-i-bound",
       ],
     }),
@@ -228,10 +309,11 @@ export default chapter({
       label: "sec:beta-decay-magic-shells-k12-barrier-bypass",
       blocks: [
         "beta-decay-magic-shells-k12-barrier-bypass-intro",
-        "double-magic-delta-i-bound-table2-data",
         "double-magic-delta-i-bound-table1-data",
         "magic-numbers-from-q",
         "magic-numbers-from-q-computation",
+        "spin-orbit-ladder-ribbon-exclusion",
+        "spin-orbit-ladder-ribbon-exclusion-proof",
         // Relocated from quantum-observable-universes/
         // sec:algebraic-layer-reeb (2026-07-07): the conjectured
         // full-seven-magic-numbers ↔ S₅-stable Bring period-lattice
@@ -240,9 +322,7 @@ export default chapter({
         "magic-numbers-bring",
         "k12-barrier-bypass",
         "q-deformed-nuclear-models-comparison",
-        "non-magic-Li6-diagram",
         "shell-threading-conjecture",
-        "single-magic-O18-diagram",
         "bw-mass-decomposition-dictionary",
         // Detangler R3 (2026-05-23): 7-row BW-to-Schur-Weyl
         // dictionary extracted from bw-mass-decomposition-dictionary.md.
@@ -257,11 +337,8 @@ export default chapter({
       label: "sec:large-scale",
       blocks: [
         "large-scale-intro",
-        "cmb-q-torsion",
         "cmb-torsion-data",
         "gravity-emergent",
-        "gravity-spectral-prefactor",
-        "gravity-spectral-prefactor-proof",
         "gravity-spectral-prefactor-interpretation",
         "gravity-emergent-data",
         "topological-defects",
@@ -288,40 +365,35 @@ export default chapter({
         "sdp-regime-switch-table-data",
         "sdp-regime-switch-interpretation",
         "alpha-decay-gamow-tunneling",
+        "row2-coulson-bent-and-bcs-alpha-preformation-comparison",
+        "surface-symmetry-skin-and-alpha-quartet-hypothesis",
+        "surface-symmetry-skin-and-alpha-quartet-comparison",
       ],
     }),
 
     // ── Strangelet stability ─────────────────────────────────────────────
-    // Three subsections: (1) why strange matter binds harder,
-    // (2) what happens at extreme density, (3) how to observe it.
     section({
-      title: "Strangelet Stability and Deconfinement",
+      title: "Strangelet crossing energy and Hopf-diquark deconfinement",
       label: "sec:strangelet-stability",
       blocks: [
         "strangelet-intro",
-
-        // — Why strange matter binds harder (and why it's not the ground state)
-        "crossing-energy-decomposition",
-        "strangelet-crossing-energy",
-        "strangelet-crossing-energy-proof",
+        "strangelet-quark-charges",
         "strangelet-witten-stability",
-
-        // — Phase diagram: deconfinement, CFL, equation of state
-        "deconfinement-golden-threshold",
-        "hopf-diquark",
         "hopf-diquark-remark",
         "hopf-diquark-physical",
         "hopf-diquark-crossing-energy",
-        "borromean-hopf-energy-crossover",
-        "borromean-hopf-energy-crossover-proof",
+      ],
+    }),
+    section({
+      title: "Colour-flavour-locked equation of state and neutron-star signatures",
+      label: "sec:strangelet-cfl-eos-signatures",
+      blocks: [
+        "strangelet-cfl-eos-signatures-intro",
         "borromean-hopf-energy-crossover-factor-250",
-        "color-superconductivity-borromean",
         "eos-borromean-cfl",
         "eos-borromean-cfl-proof",
         "eos-borromean-cfl-comparison",
         "eos-borromean-cfl-table-data",
-
-        // — Observable signatures
         "cfl-neutron-star-observables",
         "strangelet-merger-signature",
         "strangelet-double-beta",
@@ -337,7 +409,6 @@ export default chapter({
       label: "sec:precision-tests",
       blocks: [
         "precision-tests-intro",
-        "photonic-hall",
         "photonic-hall-data",
         "fine-structure-observation",
         "fine-structure-observation-table2-data",
@@ -345,7 +416,6 @@ export default chapter({
         "fine-structure-data",
         "color-confinement-observation",
         "color-confinement-observation-table-data",
-        "confinement-curvature-rank",
         "physics-names-knot-operations",
         "physics-names-knot-operations-table-data",
         "lepton-discrepancies",
@@ -363,8 +433,6 @@ export default chapter({
         "proton-radius-data",
         "entropic-gravity",
         "entropic-gravity-data",
-        "local-substrate-q",
-        "local-substrate-q-proof",
         "local-aether-q-comparison",
         "w-boson-mass-discrepancy",
         "w-boson-mass-discrepancy-table1-data",
@@ -383,10 +451,11 @@ export default chapter({
       label: "sec:crystal-resonance",
       blocks: [
         "crystal-resonance-intro",
+        "fcc-bragg-reflection",
+        "fcc-bragg-reflection-proof",
         "crystal-probe-q",
         "substrate-telescope",
         "lattice-layout",
-        "crystal-photon-collision-invariant",
         "magnetic-friction",
         "crystal-resonance-data",
         "crystal-resonance-planned",
@@ -403,7 +472,6 @@ export default chapter({
       blocks: [
         "breit-wheeler-pair-creation-intro",
         "pair-creation-energy",
-        "breit-wheeler-observation",
       ],
     }),
 
@@ -415,58 +483,44 @@ export default chapter({
         "complexity-interpretation-intro",
         "fermion-boson-chart-localization",
         "complex-chirality-rotation",
-        "trefoil-vortex-chirality-flip",
-        "crossing-energy-pair-cancellation",
+        "mirror-conjugation-unit-circle-proof",
         "crossing-energy-interpretation",
         "einstein-nonsymmetric-metric-comparison",
         "time-reversal-energy-barrier",
-        "virtual-particles-exceptional-divisor",
-        "virtual-subword",
         "virtual-subword-remark",
         "vacuum-polarization-virtual-pairs",
         // Detangler R3 (2026-05-23): 6-row QFT-to-QOU dictionary
         // extracted from vacuum-polarization-virtual-pairs.md.
         "vacuum-polarization-virtual-pairs-table-data",
         "cp-violation-evidence",
-        "cp-violation-spectral-form",
-        "cosmological-chirality-flip",
-        "electron-immortality",
       ],
     }),
 
     // ── Non-comm probability framework (broadly useful, resolves #649) ─
     section({
-      title:
-        "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit",
+      title: "Markov-trace GNS subfactor and centred Hecke variance",
       label: "sec:non-comm-probability-q-clt",
       blocks: [
         "non-comm-probability-intro",
-        "algebraic-gns-embedding",
-        "algebraic-gns-embedding-proof",
+        "algebraic-gns-completion",
         "algebraic-gns-embedding-interpretation",
-        "algebraic-gns-embedding-cfs-consequence",
-        "non-commutative-probability-dictionary",
         "non-commutative-probability-dictionary-table-data",
         "q-plancherel-asymptotic-skeleton",
-        "centered-hecke-variance-positive",
         "centered-hecke-variance-positive-interpretation",
         "centered-hecke-variance-positive-table-data",
-        "centered-hecke-variance-positive-proof",
         "centered-hecke-variance-positive-comparison",
-        "archimedean-macroscopic-washout",
-        "brane-tower-q-laplacian-decay",
-        "brane-tower-q-laplacian-decay-interpretation",
-        "brane-tower-q-laplacian-decay-proof",
-        "brane-tower-q-laplacian-decay-comparison",
-        "cfs-comparison-summary",
       ],
     }),
-
-    // ── Transcendence falsifiability signatures ──────────────────────
     section({
-      title: "Transcendence Falsifiability Signatures",
-      label: "sec:transcendence-signatures",
+      title: "Macroscopic Gaussian wash-out, brane-tower decay, and transcendence signatures",
+      label: "sec:macroscopic-washout-transcendence-signatures",
+      renamedFrom: ["sec:transcendence-signatures"],
       blocks: [
+        "macroscopic-washout-transcendence-intro",
+        "archimedean-macroscopic-washout",
+        "brane-tower-q-laplacian-decay-interpretation",
+        "brane-tower-q-laplacian-decay-comparison",
+        "cfs-comparison-summary",
         "transcendence-signatures-intro",
         "observables-algebraic-independence",
       ],
@@ -485,6 +539,184 @@ export default chapter({
         "beta-decay-simulator",
         "beta-decay-simulator-table-data",
         "outro-observations",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the quantum-networks-and-entanglement chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Quantum Networks and Entanglement",
+      label: "sec:comparisons-quantum-networks-and-entanglement",
+      blocks: [
+        "comparisons-quantum-networks-and-entanglement-intro",
+        "tetrahedral-electrical-stokes-binding-benchmark",
+        "tetrahedron-loop-routing-numerical-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    section({
+      title: "Comparisons: Bring's Surface",
+      label: "sec:comparisons-brings-surface",
+      blocks: [
+        "comparisons-brings-surface-intro",
+        "bring-s5-isotropy-and-lattice-greens-pole-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the mass-endomorphism chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: The Mass Endomorphism",
+      label: "sec:comparisons-mass-endomorphism",
+      blocks: [
+        "comparisons-mass-endomorphism-intro",
+        "recomputed-low-isotope-mass-table",
+        "recomputed-low-isotope-mass-table-table1-data",
+        "recomputed-low-isotope-mass-table-table2-data",
+        "recomputed-low-isotope-mass-table-table3-data",
+        "recomputed-low-isotope-mass-table-table4-data",
+        "categorical-mass-markov-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    section({
+      title: "Comparisons: Knots, Particles, and Confinement",
+      label: "sec:comparisons-knots-particles-confinement",
+      blocks: [
+        "comparisons-knots-particles-confinement-intro",
+        "lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison",
+        "borromean-pure-braid-uniqueness-and-neutron-orientation-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the eightfold-way chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: The Eightfold Way and Flavor Structure",
+      label: "sec:comparisons-eightfold-way",
+      blocks: [
+        "comparisons-eightfold-way-intro",
+        "strange-fusion-pair-selection-and-dashen-shift-comparison",
+        "cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison",
+        "cottingham-inelastic-breit-darwin-comparison",
+        "kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison",
+        "nonet-annular-singlet-and-borromean-discharge-comparison",
+        "chiral-quark-b3-slots-and-jarlskog-cp-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the mass-theory chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Mass Analysis",
+      label: "sec:comparisons-mass-theory",
+      blocks: [
+        "comparisons-mass-theory-intro",
+        "proton-muon-stokes-ahat-and-factor-two-comparison",
+        "flavor-split-substrate-comparison",
+        "flavor-split-substrate-codata-comparison",
+        "q-beta-categorical-precision-ladder-table2-data",
+        "derived-mass-formula-light-isotopes-comparison",
+        "derived-mass-formula-light-isotopes-table1-data",
+        "unified-iterative-correction-comparison",
+        "atomic-q-reeb-mirror-comparison",
+        "type-b-muon-equipartition-discharge-comparison",
+        "muon-n5-connector-and-frechet-comparison",
+        "meson-kaon-pion-hecke-seifert-comparison-exponent",
+        "binding-error-amplification-comparison",
+        "tower-pair-equality-fixed-level-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the nuclear-interactions chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Nuclear Interactions and Binding",
+      label: "sec:comparisons-nuclear-interactions",
+      blocks: [
+        "comparisons-nuclear-interactions-intro",
+        "inner-gamma-w-radiative-box-beta-shift-comparison",
+        "cabibbo-flavor-breaking-and-exchange-moment-comparison",
+        "fcc-gamow-teller-halflife-benchmarks",
+        "electroweak-unitarity-triangle-comparison",
+        "borromean-diquark-quadrupole-split-comparison",
+        "cottingham-np-split-comparison",
+        "neutron-proton-cottingham-kms-comparison",
+        "type-b-higgs-pole-split-comparison",
+        "qbeta-counit-descending-comparison",
+        "few-body-tensor-hall-post-comparison",
+        "yukawa-resolvent-formfactor-a3-coulomb-shape-comparison",
+        "triton-axial-mec-and-zerofit-h2o-lvap-comparison",
+        "fujita-miyazawa-3n-bbn-qvalues-comparison",
+        "alpha-cluster-dumbbell-and-halo-geometry-comparison",
+        "simplicial-jm4-topological-regime-splice-comparison",
+        "color-tube-extensive-channel-and-spectral-pair-weight-comparison",
+        "fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison",
+        "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark",
+        "unified-2548-nuclide-topological-atlas-weld-comparison",
+        "unified-bstarstar-comparison",
+        "jucys-murphy-four-row-wigner-cusp-benchmark",
+        "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison",
+        "nilsson-deformed-shell-and-oddodd-pairing-comparison",
+        "otsuka-monopole-tensor-iron-peak-comparison",
+        "level-3a-two-row-isobaric-parabola-benchmark",
+        "isobaric-perturbation-wigner-and-atomic-rearrangement-comparison",
+        "lipkin-nogami-shared-core-qbeta-qalpha-comparison",
+        "droplet-isobaric-and-davies-nix-slope-comparison",
+        "seniority-alpha-preformation-and-qalpha-split-benchmark",
+        "radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark",
+        "shared-cluster-octupole-alpha-and-spin-projected-beta-comparison",
+        "composite-beta-shape-and-benchmark-upgrade-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the molecular-construction chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Molecular Construction from Nucleon Braids",
+      label: "sec:comparisons-molecular-construction",
+      blocks: [
+        "comparisons-molecular-construction-intro",
+        "kutzelnigg-hybridization-and-zero-fit-lvap-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the organic-chemistry chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Organic Chemistry from Hopf Chains",
+      label: "sec:comparisons-organic-chemistry",
+      blocks: [
+        "comparisons-organic-chemistry-intro",
+        "chain-ring-comparison-table1-data",
+        "chain-ring-comparison-table2-data",
+        "chain-ring-comparison-interpretation",
+        "organic-gb-confinement-toolbox-comparison",
+      ],
+    }),
+
+    // Owner tap 2026-12-18 23:21Z (intro-review correction 4): evaluations at
+    // the physical q0 move out of the Vol I chapter Mechanics of the Aether.
+    section({
+      title: "Comparisons: Mechanics of the Aether",
+      label: "sec:comparisons-mechanics-of-the-aether",
+      blocks: [
+        "comparisons-mechanics-of-the-aether-intro",
+        "planck-computation-at-q0",
+        "q-heat-kernel-computational-fallback",
+      ],
+    }),
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the fluid-dynamics chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Fluid Dynamics of the Brane",
+      label: "sec:comparisons-fluid-dynamics",
+      blocks: [
+        "comparisons-fluid-dynamics-intro",
+        "equatorial-polar-kinetic-and-simplicial-hodge-benchmark",
+        "half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark",
       ],
     }),
   ],

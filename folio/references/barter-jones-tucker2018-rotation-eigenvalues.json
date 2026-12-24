@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "barter-jones-tucker2018-rotation-eigenvalues",
+  "type": "article",
+  "title": "Eigenvalues of rotations and braids in spherical fusion categories",
+  "author": [
+    {
+      "family": "Barter",
+      "given": "Daniel"
+    },
+    {
+      "family": "Jones",
+      "given": "Corey"
+    },
+    {
+      "family": "Tucker",
+      "given": "Henry"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "number": "arXiv:1611.00071",
+  "note": "ACCESS: arXiv open page; v2 9 Oct 2018, math.QA, 20 pp. Multiplicities of rotation eigenvalues via generalized Frobenius-Schur indicators. UNVERIFIED: journal venue. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

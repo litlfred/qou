@@ -8,6 +8,8 @@ description: >
   Uses Graphviz for visualisation and brute-force permutation search
   for optimal section ordering.
 allowed-tools: Read Edit Write Bash Grep Glob Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Chapter Complexity Review

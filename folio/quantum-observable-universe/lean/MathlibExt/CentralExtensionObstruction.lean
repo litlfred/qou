@@ -68,7 +68,7 @@ is later tiers (T2-T4).
 
 -- Ref: [manuscript] lifting-and-descent, prop:yekutieli-lifting (group-level case)
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 variable {A E G H : Type*} [CommGroup A] [Group E] [Group G] [Group H]
 variable (S : GroupExtension A E G)
@@ -225,4 +225,4 @@ theorem obstruction_section_change (σ' : S.Section) :
   rw [eq_mul_inv_of_mul_eq e, div_eq_mul_inv]
   ac_rfl
 
-end QOU.CentralExtension
+end CentralExtension

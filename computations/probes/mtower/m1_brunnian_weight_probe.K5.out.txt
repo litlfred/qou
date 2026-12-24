@@ -1,0 +1,12 @@
+3H k=1: rho_k (Markov = Plancherel expectation of beta) = 0.719737640952
+3H k=2: rho_k (Markov = Plancherel expectation of beta) = -0.0762955846512
+3H k=3: rho_k (Markov = Plancherel expectation of beta) = 5601.52423525
+3H k=4: rho_k (Markov = Plancherel expectation of beta) = -1247921881.56
+3H k=5: rho_k (Markov = Plancherel expectation of beta) = 6.77598037657e+14
+3H w=1 (full coupler): u3 cum to K=5 = 0.7593600127
+3He k=1: rho_k (Markov = Plancherel expectation of beta) = 0.728783307803
+3He k=2: rho_k (Markov = Plancherel expectation of beta) = -0.0389519074932
+3He k=3: rho_k (Markov = Plancherel expectation of beta) = 12438.6925602
+3He k=4: rho_k (Markov = Plancherel expectation of beta) = -9522429760.71
+3He k=5: rho_k (Markov = Plancherel expectation of beta) = 2.66738696324e+16
+3He w=1 (full coupler): u3 cum to K=5 = 0.6880926777

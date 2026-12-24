@@ -91,7 +91,6 @@ os.environ.setdefault("QOU_OUTPUT_DPS", "50")
 from _precision import fmt as _fmt, set_compute_dps  # noqa: E402
 set_compute_dps(65)
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 65
 
 import sympy as sp  # noqa: E402
 
@@ -198,15 +197,15 @@ def chi_repo_mpfr(shape, word, q_str, dps=50):
     """χ_λ(word) at `q_str` through the canonical repo route.
 
     Uses the Rust mpfr kernel when it is present (exact at `dps`), and
-    the Python fallback otherwise, tagging which answered so the
-    witness never presents an f64 number as a 50-dps one.
+    exact symbolic evaluation in mpmath otherwise.
     """
     if hc._RUST_CHI_AVAILABLE:
         return mp.mpf(hc.chi_lambda_braid(
             list(shape), word, q_value=q_str, precision=f"mpfr_{dps}dps")), \
             f"mpfr_{dps}dps"
-    return mp.mpf(hc.chi_lambda_braid(
-        list(shape), word, q_value=q_str)), "f64_numeric_fallback"
+    q_sym = sp.Symbol("q")
+    expr = chi_repo_symbolic(shape, word)
+    return mp.mpf(sp.lambdify(q_sym, expr, "mpmath")(mp.mpf(q_str))), "symbolic_q_mpmath"
 
 
 def main() -> int:

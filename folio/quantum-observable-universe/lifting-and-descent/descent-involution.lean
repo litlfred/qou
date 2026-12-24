@@ -3,9 +3,9 @@ import Mathlib.Algebra.Module.LinearMap.Defs
 
 
 /-!
-# QOU.DescentInvolution — The descent involution τₙ = ℓₙ ∘ 𝔡_{n+1}
+# QOU.DescentInvolution — The descent projection τₙ = ℓₙ ∘ 𝔡_{n+1}
 
-The descent involution is the idempotent endomorphism on End_𝒞(A_{n+1})
+The descent projection is the idempotent endomorphism on End_𝒞(A_{n+1})
 formed by composing jet prolongation with descent.  Its eigenspace
 decomposition gives the descended/transient splitting.
 
@@ -18,13 +18,13 @@ namespace QOU
 
 variable {R : Type*} [CommRing R]
 
-/-- The descent involution τₙ = ℓₙ ∘ 𝔡_{n+1} at level n of the brane tower.
+/-- The descent projection τₙ = ℓₙ ∘ 𝔡_{n+1} at level n of the brane tower.
 
     Given ascent ℓₙ : End(Aₙ) → End(A_{n+1}) and descent 𝔡_{n+1},
     the composition τₙ is idempotent: τₙ² = τₙ.
 
     LaTeX: `\label{def:descent-involution}` -/
--- Ref: [leitner2026] §3, Definition: Descent involution
+-- Ref: [leitner2026] §3, Definition: Descent projection
 structure DescentInvolution (M : Type*) [AddCommGroup M] [Module R M] where
   /-- The ascent embedding ℓₙ. -/
   ascent : M →ₗ[R] M
@@ -33,7 +33,7 @@ structure DescentInvolution (M : Type*) [AddCommGroup M] [Module R M] where
   /-- Retraction: 𝔡 ∘ ℓ = id. -/
   retraction : descent ∘ₗ ascent = LinearMap.id
 
-/-- The involution τ = ℓ ∘ 𝔡. -/
+/-- The projection τ = ℓ ∘ 𝔡. -/
 def DescentInvolution.tau {M : Type*} [AddCommGroup M] [Module R M]
     (di : DescentInvolution (R := R) M) : M →ₗ[R] M :=
   di.ascent ∘ₗ di.descent

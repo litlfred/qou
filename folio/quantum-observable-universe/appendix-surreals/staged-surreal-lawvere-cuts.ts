@@ -15,7 +15,7 @@ export default theorem({
     "kashaev-invariant",
   ],
   lean: {
-    ref: "qou:QOU.Core.StagedSurrealLawvereCut.StagedCut.no_hom_w0_to_w2",
+    ref: "qou:QOU.Core.StagedSurrealLawvereCut.staged_surreal_lawvere_cuts",
     validation: "leanok",
   },
   computation: {

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "connes-consani2020-weil-archimedean",
+  "type": "article",
+  "title": "Weil positivity and trace formula, the archimedean place",
+  "author": [
+    {
+      "family": "Connes",
+      "given": "Alain"
+    },
+    {
+      "family": "Consani",
+      "given": "Caterina"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2006.13771",
+  "note": "Referenced source (text withheld, fair use): library/connes-consani2020-weil-archimedean/. Uploaded copy: 2006.13771v1.pdf."
+}

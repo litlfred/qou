@@ -24,7 +24,8 @@ exponential of level `N` being `E N`. This file supplies the family the KZ assoc
   `D = X^d / (2^d d!)`: so passing from level `d` to level `d + 1` adds exactly that degree-`d`
   term to the right-hand side of the linear system of `assocU4_add_iff`.
 * `assocU4_three`, `GL_three`: `1 + [X, Y]/24` is a rational associator for `expHalfTrunc 3`
-  modulo `3`, group-like modulo `FF2 3`; `kzLevel_three`: its base change at every field `K`.
+  modulo `3`, group-like modulo `FF2 3`; `kzLevel_three`: its base change to every commutative
+  `ℚ`-algebra `K`.
   `assocU4_three_expHalfTrunc_four`: the same `Φ` is an associator modulo `3` for the level-`4`
   exponential, so the hypotheses of the one-degree statements at `d = 3` for
   `E = expHalfTrunc` are met (they are not vacuous).
@@ -45,7 +46,7 @@ local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
 /-- `exp(X/2)` truncated at degree `N`: `Σ_{k<N} X^k / (2^k k!)`. In `U4 N` (words of length
 `N` vanish) its evaluations are those of the full exponential. -/
-noncomputable def expHalfTrunc (N : ℕ) : F2 :=
+def expHalfTrunc (N : ℕ) : F2 :=
   ∑ k ∈ Finset.range N, ((2 ^ k * k.factorial : ℕ) : ℚ)⁻¹ • FreeAlgebra.ι ℚ 0 ^ k
 
 theorem expHalfTrunc_three : expHalfTrunc 3 = expHalfPoly := by
@@ -245,9 +246,10 @@ theorem assocU4_three_expHalfTrunc_four : AssocU4 3 (expHalfTrunc 4) (phiPoly (1
   (expFamily_expHalfTrunc.assocU4_iff (by norm_num : 3 ≤ 4)).2
     (by rw [expHalfTrunc_three]; exact assocU4_three)
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
-/-- **The KZ field at level `3`, with no analysis.** Over every field `K` there is a
+/-- **The KZ field at level `3`, with no analysis.** Over every commutative `ℚ`-algebra `K` there
+is a
 group-like `K`-associator modulo `3` for `expHalfTrunc 3`: the base change of `1 + [X, Y]/24`. -/
 theorem kzLevel_three :
     ∃ Ψ : K ⊗[ℚ] F2, AssocK K 3 (expHalfTrunc 3) Ψ ∧ GLK K 3 Ψ := by
@@ -260,22 +262,23 @@ theorem kzLevel_three :
 rational associator modulo `d` for `expHalfTrunc d`, group-like modulo `FF2 d`, extends by some
 `x ∈ FF d` to one modulo `d + 1` for `expHalfTrunc (d + 1)`. At `d = 3` the hypotheses are met by
 `1 + [X, Y]/24` (`assocU4_three`, `GL_three`). -/
-theorem exists_lift_expHalfTrunc_of_tower (hT : GroupLikeKAssociatorTower K expHalfTrunc)
+theorem exists_lift_expHalfTrunc_of_tower [Nontrivial K]
+    (hT : GroupLikeKAssociatorTower K expHalfTrunc)
     {d : ℕ} (hd : 3 ≤ d) {Φ : F2} (hA : AssocU4 d (expHalfTrunc d) Φ) (hG : GL d Φ) :
     ∃ x ∈ FF d, AssocU4 (d + 1) (expHalfTrunc (d + 1)) (Φ + x) ∧ GL (d + 1) (Φ + x) :=
   exists_lift_of_tower expFamily_expHalfTrunc hT hd hA hG
 
-theorem obstructionVanishesAt_expHalfTrunc_of_tower
+theorem obstructionVanishesAt_expHalfTrunc_of_tower [Nontrivial K]
     (hT : GroupLikeKAssociatorTower K expHalfTrunc) {d : ℕ} (hd : 3 ≤ d) :
     ObstructionVanishesAt (expHalfTrunc (d + 1)) d :=
   obstructionVanishesAt_of_tower expFamily_expHalfTrunc hT hd
 
-theorem furushoGroupStep_expHalfTrunc_of_tower
+theorem furushoGroupStep_expHalfTrunc_of_tower [Nontrivial K]
     (hT : GroupLikeKAssociatorTower K expHalfTrunc) {d : ℕ} (hd : 3 ≤ d) :
     FurushoGroupStep (expHalfTrunc (d + 1)) d :=
   furushoGroupStep_of_tower expFamily_expHalfTrunc hT hd
 
-theorem pentagonLiftVanishes_expHalfTrunc_of_tower
+theorem pentagonLiftVanishes_expHalfTrunc_of_tower [Nontrivial K]
     (hT : GroupLikeKAssociatorTower K expHalfTrunc) {d : ℕ} (hd : 3 ≤ d) :
     PentagonLiftVanishes (expHalfTrunc (d + 1)) d :=
   pentagonLiftVanishes_of_tower expFamily_expHalfTrunc hT hd

@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Four-body correlations in nuclei",
+    "version": "arXiv v1",
+    "document_number": "arXiv:1501.04017",
+    "date": "2015",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/1501.04017v1.pdf",
+    "sha256": "10990a95a2f88030b2c6de5b02dd36a6802841016f5371570b967abed3639b8c",
+    "bytes": 121242,
+    "mtime": "2026-12-04T18:20:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/1501.04017v1.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (arXiv or publisher)",
+      "url": "https://arxiv.org/abs/1501.04017"
+    }
+  ]
+}

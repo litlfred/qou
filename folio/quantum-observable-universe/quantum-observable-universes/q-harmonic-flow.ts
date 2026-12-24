@@ -2,12 +2,12 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:q-harmonic-flow",
+  tracking: ["qou-d5fo"],
   title:
     "The aether field $q(p)$ evolves by the $q$-harmonic-map heat flow $\\partial_t q = -\\Delta_q q$",
   uses: [
     "prop:germ-commutator-q-curvature",
     "prop:q-gaussian-solves-q-heat",
-    "def:q-flat-connection",
   ],
   lean: {
     ref: "qou:QOU.LocalQ.QHarmonicFlow",
@@ -21,6 +21,11 @@ export default conjecture({
     "ansatz",
   ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **NOT-A-CONJECTURE (postulate); VACUOUS-LEAN.** The block calls the PDE an ansatz; a dynamical law is a postulate, not a conjecture. Lean class has free Δq. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     {
       kind: "note",
       date: "2026-06-16",

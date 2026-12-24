@@ -1,0 +1,4 @@
+# Preregistration addendum: direct local difference, A<=20 (written before the run)
+Production strong part is a sum over complex cells labelled by which sites are protons. Z->Z+1 flips one site, so every cell not incident to that site cancels exactly. Computing the local sum of incident cells only should equal the difference of the two absolute strong sums to working precision (exactness test E1, pass if |diff| < 1e-40 MeV).
+Claim to test: the direct local route changes the amplification (it cannot: same number). Pass for "reduces amplification": local-difference error relative to AME dB smaller than the two-absolute route. Expected: identical.
+Isospin slope: regress the local strong dB on x=4(N-Z-1)/A (A<=20, measured transitions) and report slope and R^2 vs AME (slope 9.8, R^2 0.52 for A 1-19). Scope (a). Comparison only.

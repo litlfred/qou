@@ -1,0 +1,199 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-05T22:08:47.630661+00:00",
+  "commitSha": "ea4f1abe52f460c7cad16c28a19266c12fbe2765",
+  "assertions": [
+    {
+      "name": "S4_zD",
+      "computed": "0.6127",
+      "expected": "0.6127",
+      "passed": true,
+      "source": "z_D = q^3/(q^2+1) at proton pin"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 9,
+  "computation": "alpha-cluster-share",
+  "scriptFile": "alpha_cluster_probe.py",
+  "scriptHash": "30be4bc0b5d0",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/edge_share_isolated_edges/alpha_cluster_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/edge_share_isolated_edges/alpha_cluster_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): D(n alpha) under share variants, corpus Coulomb; nothing wired.",
+  "results": {
+    "S0": {
+      "B_He4": "20.1673",
+      "B_He4_AME": "28.2957",
+      "D": {
+        "8": {
+          "D_total": "4.38656",
+          "D_AME": "-0.09184",
+          "D_strong": "6.26501",
+          "D_coul": "-1.87845",
+          "D_cells": "-0.087057",
+          "D_noshell": "4.38656"
+        },
+        "12": {
+          "D_total": "12.8822",
+          "D_AME": "7.27475",
+          "D_strong": "17.9126",
+          "D_coul": "-5.0304",
+          "D_cells": "2.93022",
+          "D_noshell": "12.8822"
+        },
+        "16": {
+          "D_total": "37.0301",
+          "D_AME": "14.4367",
+          "D_strong": "35.1285",
+          "D_coul": "-9.27105",
+          "D_cells": "9.72024",
+          "D_noshell": "25.8575"
+        },
+        "20": {
+          "D_total": "40.7201",
+          "D_AME": "19.1665",
+          "D_strong": "53.7928",
+          "D_coul": "-12.9494",
+          "D_cells": "18.8565",
+          "D_noshell": "40.8434"
+        }
+      }
+    },
+    "S4": {
+      "B_He4": "21.5989",
+      "B_He4_AME": "28.2957",
+      "D": {
+        "8": {
+          "D_total": "5.81817",
+          "D_AME": "-0.09184",
+          "D_strong": "7.69661",
+          "D_coul": "-1.87845",
+          "D_cells": "-0.087057",
+          "D_noshell": "5.81817"
+        },
+        "12": {
+          "D_total": "16.2589",
+          "D_AME": "7.27475",
+          "D_strong": "21.2893",
+          "D_coul": "-5.0304",
+          "D_cells": "2.93022",
+          "D_noshell": "16.2589"
+        },
+        "16": {
+          "D_total": "43.8374",
+          "D_AME": "14.4367",
+          "D_strong": "40.8549",
+          "D_coul": "-9.27105",
+          "D_cells": "9.72024",
+          "D_noshell": "31.5839"
+        },
+        "20": {
+          "D_total": "49.0917",
+          "D_AME": "19.1665",
+          "D_strong": "61.6666",
+          "D_coul": "-12.9494",
+          "D_cells": "18.8565",
+          "D_noshell": "48.7172"
+        }
+      }
+    },
+    "S6": {
+      "B_He4": "22.9797",
+      "B_He4_AME": "28.2957",
+      "D": {
+        "8": {
+          "D_total": "5.74236",
+          "D_AME": "-0.09184",
+          "D_strong": "7.62081",
+          "D_coul": "-1.87845",
+          "D_cells": "-0.087057",
+          "D_noshell": "5.74236"
+        },
+        "12": {
+          "D_total": "15.4348",
+          "D_AME": "7.27475",
+          "D_strong": "20.4652",
+          "D_coul": "-5.0304",
+          "D_cells": "2.93022",
+          "D_noshell": "15.4348"
+        },
+        "16": {
+          "D_total": "41.1425",
+          "D_AME": "14.4367",
+          "D_strong": "37.9267",
+          "D_coul": "-9.27105",
+          "D_cells": "9.72024",
+          "D_noshell": "28.6557"
+        },
+        "20": {
+          "D_total": "44.177",
+          "D_AME": "19.1665",
+          "D_strong": "56.692",
+          "D_coul": "-12.9494",
+          "D_cells": "18.8565",
+          "D_noshell": "43.7425"
+        }
+      }
+    },
+    "S8": {
+      "B_He4": "22.9797",
+      "B_He4_AME": "28.2957",
+      "D": {
+        "8": {
+          "D_total": "5.74236",
+          "D_AME": "-0.09184",
+          "D_strong": "7.62081",
+          "D_coul": "-1.87845",
+          "D_cells": "-0.087057",
+          "D_noshell": "5.74236"
+        },
+        "12": {
+          "D_total": "15.4348",
+          "D_AME": "7.27475",
+          "D_strong": "20.4652",
+          "D_coul": "-5.0304",
+          "D_cells": "2.93022",
+          "D_noshell": "15.4348"
+        },
+        "16": {
+          "D_total": "41.1425",
+          "D_AME": "14.4367",
+          "D_strong": "37.9267",
+          "D_coul": "-9.27105",
+          "D_cells": "9.72024",
+          "D_noshell": "28.6557"
+        },
+        "20": {
+          "D_total": "40.3116",
+          "D_AME": "19.1665",
+          "D_strong": "52.944",
+          "D_coul": "-12.9494",
+          "D_cells": "18.8565",
+          "D_noshell": "39.9945"
+        }
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

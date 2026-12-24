@@ -1,0 +1,50 @@
+256 II, 5. Die allgemeinen Gleichungen fünften Grades.
+
+2% = (0 annehmen; denn jede Gleichung fünften Grades kann rational
+in eine solche mit &x = 0) verwandelt werden. —
+
+Vergleichen wir, um den Kern des Beweises noch besser zu fassen,
+die Theorie der Hauptgleichungen fünften Grades. Bei ihnen haben
+wir ausser 22=0 auch noch Zx?—= 0; schreiben wir also Glei-
+chung (30) etwa folgendermassen:
+
+(32) vo Yp+ IH) =V (ap + BP),
+so ist im Falle der Hauptgleichungen keineswegs nöthig, dass die
+beiden Flächen:
+
+ey Hr) =0, Vly+ßW)=0
+unter sich identisch sind, sondern nur, dass sie die durch jene Be-
+dingungen dargestellte Hauptfläche zweiten Grades je in derselben Curve
+durchsetzen. Nun haben wir allerdings ausgeschlossen, dass @, %, und
+somit auch, dass 9’, %’ einen Theiler gemein haben. Ebensowenig
+soll sich, werden wir verlangen, ein Theiler absondern lassen, wenn
+wir die vorkommenden Functionen durch Hinzufügen geeigneter Multipla
+von &x, 2x? modifieiren. Trotzdem aber können die Durchschnitts-
+ceurven der Hauptfläche mit 9 =0, y’ —=0 einen Bestandtheil ge-
+meinsam haben: es muss dieser Bestandtheil nur eine unvollständige
+Durchschnittscurve sein und sich also nicht für sich genommen durch
+eine zur Hauptfläche hinzutretende Fläche ausschneiden lassen. . Nehmen
+wir an, dass dies eintritt, so ist für die Entstehung der Formel (31)
+(aus welch’ letzterer wir unseren Widerspruch ableiteten) in der That
+kein Grund vorhanden. — Ich unterlasse es, das hier Gesagte noch
+specieller auszuführen und zu zeigen, dass sich unsere frühere Be-
+handlung der Hauptgleichungen fünften Grades in der That unter die
+hiermit gegebene Ueberlegung subsumirt. —
+
+Den Beweis, den wir für unsere anfängliche Behauptung gegeben
+haben, erstreckt sich ohne wesentliche Modification auch auf andere
+Fälle Zunächst dürfen wir ohne Weiteres. statt der allgemeinen
+Gleichung fünften Grades das Problem der A substituiren: wir erkennen,
+dass es bei Zurückführung dieses Problems auf eine Ikosaedergleichung
+
+unmöglich ist, die früher ‚benutzte Quadratwurzel YA (oder eine äqui-
+valente accessorische Irrationalität) zu vermeiden. Wir erkennen ferner,
+dass es unmöglich ist, die allgemeinen Gleichungen vierten Grades
+durch rationale Resolventenbildung auf eine Oktaedergleichung, oder
+auch, nach Adjunetion der Quadratwurzel aus der Discriminante, auf
+eine Tetraedergleichung zu reduciren*). — Uebrigens können wir
+
+*) Was die Gleichungen vierten Grades betrifft, so lässt sich bei ihnen, wie ich
+
+hier beiläufig anführe, eine Auflösung mit Hülfe der Oktaedergleichung (resp. der
+‚Tetraedergleichung) bewerkstelligen, welche sozusagen eine Verschmelzung der

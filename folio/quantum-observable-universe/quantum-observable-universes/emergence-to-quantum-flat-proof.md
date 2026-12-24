@@ -1,4 +1,4 @@
-The argument proceeds in three steps.
+The proposition connects two conditions on a connection: quantum flatness, which is a statement about a $2$-connection $(A, B)$ for the $2$-group $\mathrm{INN}(G_q)$, and the instanton equation $F_A^- = 0$, which is a statement about $A$ alone. Steps 1 and 2 identify the Lie algebra in which $A$ and $B$ take values. Step 3 shows that flatness together with simplicity of $B$ gives the instanton equation, and Step 4 runs the argument backwards, which is the direction the statement asserts.
 
 *Step 1: The volume constraint determines the Lie algebra.*
 The categorical volume constraint provides a non-degenerate epimorphism
@@ -25,10 +25,7 @@ equation.*
 Imposing the simplicity constraint
 $B \in \Gamma(\Lambda^+\!H^* \otimes \mathrm{Ad}(P))$
 ([self-dual 2-group](#rem:self-dual-2group)) and combining with $F_A = B$
-yields $F_A = F_A^+$, hence $F_A^- = 0$. Infinitesimally, the equivalence between vanishing fake curvature and $F_A^- = 0$ under simplicity holds for any crossed module whose Lie-algebra differential $\mathrm{d}\partial \colon \mathfrak{h} \to \mathfrak{g}_q$ is an isomorphism; selecting $\mathrm{INN}(G_q)$ uniquely among strict $2$-groups over $G_q$ requires in addition group-level faithfulness $\ker(\partial) = 1$ and surjectivity $\mathrm{coker}(\partial) = 1$ so no discrete central kernel or outer quotient remains. Step 1 guarantees the
-structure group is $\mathrm{SU}_q(2)$---not a quotient of
-$\mathrm{GL}_q(2)$---so the instanton moduli space carries the
-gauge symmetry dictated by the categorical axioms.
+yields $F_A = F_A^+$, hence $F_A^- = 0$. Infinitesimally, the equivalence between vanishing fake curvature and $F_A^- = 0$ under simplicity holds for any crossed module whose Lie-algebra differential $\mathrm{d}\partial \colon \mathfrak{h} \to \mathfrak{g}_q$ is an isomorphism; selecting $\mathrm{INN}(G_q)$ uniquely among strict $2$-groups over $G_q$ requires in addition group-level faithfulness $\ker(\partial) = 1$ and surjectivity $\mathrm{coker}(\partial) = 1$ so no discrete central kernel or outer quotient remains.
 
 *Step 4: The instanton axiom gives quantum flatness.*
 Conversely, let $A$ satisfy the instanton axiom $F_A^- = 0$, so
@@ -38,4 +35,7 @@ satisfies the simplicity constraint and the vanishing fake-curvature
 condition $F_A = B$, i.e. quantum flatness; and by Step 3 this is the only
 simple $B$ with vanishing fake curvature for the given $A$. So quantum
 flatness is a consequence of the instanton axiom, and under simplicity the
-two conditions are equivalent. $\square$
+two conditions are equivalent.
+
+Steps 1 and 2 rest on
+[$\mathrm{SU}(2)$ emergence](#thm:su2-emergence) and are not re-proved here. $\square$

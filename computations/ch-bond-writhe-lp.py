@@ -14,6 +14,9 @@ Usage:
     cd computations
     python3 ch-bond-writhe-lp.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
@@ -23,8 +26,12 @@ from pathlib import Path
 from mpmath import mp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as q0, Q_INV as qi0, HA as h, q_int
-from witness_base import WitnessBuilder
+from _precision import fmt, set_compute_dps  # noqa: E402
+set_compute_dps()
+
+from q_parameter import Q_MP as q0, Q_INV_MP as qi0, HA_MP as h  # noqa: E402
+from pyhecke.constants import e_hartree_ev_mp  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
 
 z = q0**3 / (q0**2 + 1)
 # 6th weight is the Ocneanu value on the longest element:
@@ -32,62 +39,115 @@ z = q0**3 / (q0**2 + 1)
 # defining Markov property tr(x T_n y) = z tr(xy) plus T^2 = h T + 1.
 # z^3 (the z^len(w) guess) is NOT a trace: it is non-cyclic, so the
 # Gram tr(b_i b_j) comes out asymmetric. Bean qou-isu5.
-TR_M = [1.0, z, z, z**2, z**2, h * z**2 + z]
+TR_M = [mp.mpf(1), z, z, z**2, z**2, h * z**2 + z]
 TWO_Q = q0 + qi0
-from hecke_core import alpha_em, E_MOL as E_mol
+E_mol = e_hartree_ev_mp(mp.dps) / TWO_Q**2
+
+_TRACE_FLOOR = mp.mpf("1e-300")
+
 
 def hm(nf, c, d, g):
-    r = [0.0]*6
+    r = [mp.mpf(0)] * 6
     if g == 0:
-        t = [(0,[(1,c),(0,d)]),(1,[(1,c*h),(0,c),(1,d)]),(2,[(3,c),(2,d)]),(3,[(3,c*h),(2,c),(3,d)]),(4,[(5,c),(4,d)]),(5,[(5,c*h),(4,c),(5,d)])]
+        t = [(0, [(1, c), (0, d)]), (1, [(1, c * h), (0, c), (1, d)]), (2, [(3, c), (2, d)]), (3, [(3, c * h), (2, c), (3, d)]), (4, [(5, c), (4, d)]), (5, [(5, c * h), (4, c), (5, d)])]
     else:
-        t = [(0,[(2,c),(0,d)]),(1,[(4,c),(1,d)]),(2,[(2,c*h),(0,c),(2,d)]),(3,[(5,c),(3,d)]),(4,[(4,c*h),(1,c),(4,d)]),(5,[(5,c*h),(3,c),(5,d)])]
+        t = [(0, [(2, c), (0, d)]), (1, [(4, c), (1, d)]), (2, [(2, c * h), (0, c), (2, d)]), (3, [(5, c), (3, d)]), (4, [(4, c * h), (1, c), (4, d)]), (5, [(5, c * h), (3, c), (5, d)])]
     for si, tgts in t:
-        if abs(nf[si]) < 1e-15: continue
-        for ti, co in tgts: r[ti] += nf[si] * co
+        v = nf[si]
+        if v == 0:
+            continue
+        for ti, co in tgts:
+            r[ti] += v * co
     return r
 
+
 def tr(nf):
-    return sum(nf[i] * TR_M[i] for i in range(6))
+    return mp.fsum(nf[i] * TR_M[i] for i in range(6))
+
+
+_DUAL_ATOM_CACHE = {}
+
+
+def dual_trace_atom(Z, N):
+    """Exact 6-vector w such that dot(nf, w) == tr(apply_atom(nf, Z, N))."""
+    key = (Z, N)
+    if key not in _DUAL_ATOM_CACHE:
+        w = []
+        for i in range(6):
+            ei = [mp.mpf(0)] * 6
+            ei[i] = mp.mpf(1)
+            w.append(tr(apply_atom(ei, Z, N)))
+        _DUAL_ATOM_CACHE[key] = w
+    return _DUAL_ATOM_CACHE[key]
+
 
 def build_atom(Z, N):
-    nf = [1,0,0,0,0,0]
+    nf = [mp.mpf(1), mp.mpf(0), mp.mpf(0), mp.mpf(0), mp.mpf(0), mp.mpf(0)]
+    one, zero, half_h = mp.mpf(1), mp.mpf(0), -h / 2
     pc, nc = 0, 0
-    for k in range(Z+N):
-        ip = (k%2==0 and pc<Z) or nc>=N
+    for k in range(Z + N):
+        ip = (k % 2 == 0 and pc < Z) or nc >= N
         if ip:
-            for _ in range(3): nf=hm(nf,1,0,0); nf=hm(nf,1,-h,1)
-            nf=hm(nf,1,0,0); nf=hm(nf,1,-h/2,1); nf=hm(nf,1,-h/2,0)
-            nf=hm(nf,1,0,0); nf=hm(nf,1,0,0); pc+=1
+            for _ in range(3):
+                nf = hm(nf, one, zero, 0)
+                nf = hm(nf, one, -h, 1)
+            nf = hm(nf, one, zero, 0)
+            nf = hm(nf, one, half_h, 1)
+            nf = hm(nf, one, half_h, 0)
+            nf = hm(nf, one, zero, 0)
+            nf = hm(nf, one, zero, 0)
+            pc += 1
         else:
-            for _ in range(3): nf=hm(nf,1,0,0); nf=hm(nf,1,-h,1)
-            nf=hm(nf,1,0,0); nf=hm(nf,1,-h/2,1); nf=hm(nf,1,-h/2,0)
-            for _ in range(4): nf=hm(nf,1,0,0); nc+=1
-    for _ in range(Z): nf=hm(nf,1,-h,1)
+            for _ in range(3):
+                nf = hm(nf, one, zero, 0)
+                nf = hm(nf, one, -h, 1)
+            nf = hm(nf, one, zero, 0)
+            nf = hm(nf, one, half_h, 1)
+            nf = hm(nf, one, half_h, 0)
+            for _ in range(4):
+                nf = hm(nf, one, zero, 0)
+                nc += 1
+    for _ in range(Z):
+        nf = hm(nf, one, -h, 1)
     return nf
 
+
 def apply_atom(nf, Z, N):
+    one, zero, half_h = mp.mpf(1), mp.mpf(0), -h / 2
     pc, nc = 0, 0
-    for k in range(Z+N):
-        ip = (k%2==0 and pc<Z) or nc>=N
+    for k in range(Z + N):
+        ip = (k % 2 == 0 and pc < Z) or nc >= N
         if ip:
-            for _ in range(3): nf=hm(nf,1,0,0); nf=hm(nf,1,-h,1)
-            nf=hm(nf,1,0,0); nf=hm(nf,1,-h/2,1); nf=hm(nf,1,-h/2,0)
-            nf=hm(nf,1,0,0); nf=hm(nf,1,0,0); pc+=1
+            for _ in range(3):
+                nf = hm(nf, one, zero, 0)
+                nf = hm(nf, one, -h, 1)
+            nf = hm(nf, one, zero, 0)
+            nf = hm(nf, one, half_h, 1)
+            nf = hm(nf, one, half_h, 0)
+            nf = hm(nf, one, zero, 0)
+            nf = hm(nf, one, zero, 0)
+            pc += 1
         else:
-            for _ in range(3): nf=hm(nf,1,0,0); nf=hm(nf,1,-h,1)
-            nf=hm(nf,1,0,0); nf=hm(nf,1,-h/2,1); nf=hm(nf,1,-h/2,0)
-            for _ in range(4): nf=hm(nf,1,0,0); nc+=1
-    for _ in range(Z): nf=hm(nf,1,-h,1)
+            for _ in range(3):
+                nf = hm(nf, one, zero, 0)
+                nf = hm(nf, one, -h, 1)
+            nf = hm(nf, one, zero, 0)
+            nf = hm(nf, one, half_h, 1)
+            nf = hm(nf, one, half_h, 0)
+            for _ in range(4):
+                nf = hm(nf, one, zero, 0)
+                nc += 1
+    for _ in range(Z):
+        nf = hm(nf, one, -h, 1)
     return nf
 
 # Operators with writhe annotation
 # σ: writhe +1, σ⁻¹: writhe -1
 OPS = [
-    ("σ₀",   0, 1.0, 0.0,  +1),
-    ("σ₁",   1, 1.0, 0.0,  +1),
-    ("σ₀⁻¹", 0, 1.0, -h,   -1),
-    ("σ₁⁻¹", 1, 1.0, -h,   -1),
+    ("σ₀",   0, mp.mpf(1), mp.mpf(0),  +1),
+    ("σ₁",   1, mp.mpf(1), mp.mpf(0),  +1),
+    ("σ₀⁻¹", 0, mp.mpf(1), -h,         -1),
+    ("σ₁⁻¹", 1, mp.mpf(1), -h,         -1),
 ]
 
 print("=" * 70)
@@ -95,14 +155,14 @@ print("C-H BOND: TWO-LEVEL LP DUAL")
 print("  Degree 0: minimize trace")
 print("  Degree 1: minimize writhe")
 print("=" * 70)
-print(f"q = {q0:.10f}, E_mol = {E_mol:.4f} eV")
+print(f"q = {float(q0):.10f}, E_mol = {float(E_mol):.4f} eV")
 print()
 
 nf_C = build_atom(6, 6)
 nf_ub = apply_atom(list(nf_C), 1, 0)
 tr_ub = tr(nf_ub)
 Phi_ub = mp.log(abs(tr_ub))
-print(f"Unbonded C×H: tr_M = {tr_ub:.6e}, Phi_1 = {float(Phi_ub):.6f}")
+print(f"Unbonded C×H: tr_M = {float(tr_ub):.6e}, Phi_1 = {float(Phi_ub):.6f}")
 print()
 
 # ══════════════════════════════════════════════════════════════
@@ -118,6 +178,7 @@ print(f"{'n':>3} {'w':>4} {'best operator':>28} {'|tr_M|':>12} "
 print("-" * 82)
 
 all_data = []
+dual_H = dual_trace_atom(1, 0)
 
 for n in range(1, 5):
     # Group by writhe
@@ -130,10 +191,9 @@ for n in range(1, 5):
         nf = list(nf_C)
         for name, gen, c, d, _ in ops:
             nf = hm(nf, c, d, gen)
-        nf = apply_atom(nf, 1, 0)
 
-        t = tr(nf)
-        if abs(t) < 1e-300:
+        t = mp.fsum(nf[i] * dual_H[i] for i in range(6))
+        if abs(t) < _TRACE_FLOOR:
             continue
         Phi = mp.log(abs(t))
         bind = Phi_ub - Phi
@@ -151,9 +211,9 @@ for n in range(1, 5):
         # Degree 0: min |tr_M|
         best = min(group, key=lambda r: r['abs_tr'])
         marker = ""
-        if 3.5 < best['E'] < 5.5:
+        if mp.mpf("3.5") < best['E'] < mp.mpf("5.5"):
             marker = " ←←←"
-        print(f"{n:>3} {w:>+4} {best['ops']:>28} {best['abs_tr']:>12.4e} "
+        print(f"{n:>3} {w:>+4} {best['ops']:>28} {float(best['abs_tr']):>12.4e} "
               f"{float(best['Phi']):>10.4f} {float(best['bind']):>10.6f} {float(best['E']):>10.4f}{marker}")
 
         all_data.append({
@@ -172,7 +232,7 @@ print("DEGREE 1 SELECTION: minimize writhe subject to positive binding")
 print("=" * 70)
 print()
 
-obs_E = 4.48
+obs_E = mp.mpf("4.48")
 
 for n in range(1, 5):
     n_data = [d for d in all_data if d['n'] == n]
@@ -192,7 +252,7 @@ for n in range(1, 5):
     print(f"  n={n}:")
     print(f"    Min writhe with binding > 0: w={best_w['w']}, "
           f"ops={best_w['ops']}, E={float(best_w['E']):.4f} eV")
-    print(f"    Closest to {obs_E} eV:       w={closest['w']}, "
+    print(f"    Closest to {float(obs_E)} eV:       w={closest['w']}, "
           f"ops={closest['ops']}, E={float(closest['E']):.4f} eV "
           f"(err: {float((closest['E']/obs_E - 1)*100):+.1f}%)")
     print()
@@ -207,7 +267,7 @@ print("=" * 70)
 print()
 
 bond_types = [
-    ("H-H", 1, 0, 1, 0, 4.478),
+    ("H-H", 1, 0, 1, 0, _NI.D0_H2_EV),
     ("C-H", 6, 6, 1, 0, 4.48),
     ("C-O", 6, 6, 8, 8, 3.70),
     ("C-C", 6, 6, 6, 6, 3.60),
@@ -218,9 +278,9 @@ bond_results = {}
 
 for bname, ZA, NA, ZB, NB, obs in bond_types:
     nfA = build_atom(ZA, NA)
-    nf_u = apply_atom(list(nfA), ZB, NB)
-    tr_u = tr(nf_u)
-    Phi_u = mp.log(abs(tr_u)) if abs(tr_u) > 1e-300 else float('inf')
+    dual_B = dual_trace_atom(ZB, NB)
+    tr_u = mp.fsum(nfA[i] * dual_B[i] for i in range(6))
+    Phi_u = mp.log(abs(tr_u)) if abs(tr_u) > _TRACE_FLOOR else mp.inf
 
     print(f"--- {bname} ---")
 
@@ -232,9 +292,9 @@ for bname, ZA, NA, ZB, NB, obs in bond_types:
             nf = list(nfA)
             for name, gen, c, d, _ in ops:
                 nf = hm(nf, c, d, gen)
-            nf = apply_atom(nf, ZB, NB)
-            t = tr(nf)
-            if abs(t) < 1e-300: continue
+            t = mp.fsum(nf[i] * dual_B[i] for i in range(6))
+            if abs(t) < _TRACE_FLOOR:
+                continue
             Phi = mp.log(abs(t))
             bind = Phi_u - Phi
             E = bind * E_mol
@@ -272,23 +332,25 @@ print("MOLECULES (min-writhe LP selection)")
 print("=" * 70)
 print()
 
-hh = bond_results.get('H-H', {}).get('E', 0)
-ch = bond_results.get('C-H', {}).get('E', 0)
-co = bond_results.get('C-O', {}).get('E', 0)
-cc = bond_results.get('C-C', {}).get('E', 0)
+hh = bond_results.get('H-H', {}).get('E', mp.mpf(0))
+ch = bond_results.get('C-H', {}).get('E', mp.mpf(0))
+co = bond_results.get('C-O', {}).get('E', mp.mpf(0))
+cc = bond_results.get('C-C', {}).get('E', mp.mpf(0))
+
+from experimental_constants import D0_CO2_DOUBLE_EV  # noqa: E402
 
 molecules = [
-    ("H₂",   1*hh,          4.478),
-    ("CO",    3*co,          11.09),
-    ("CO₂",  4*co,          16.56),
-    ("CH₄",  4*ch,          17.9),
-    ("C₆H₆", 9*cc + 6*ch,  57.4),
+    ("H₂",   1 * hh,          _NI.D0_H2_EV),
+    ("CO",   3 * co,          _NI.D0_CO_EV),
+    ("CO₂",  4 * co,          2 * float(D0_CO2_DOUBLE_EV)),
+    ("CH₄",  4 * ch,          17.9),
+    ("C₆H₆", 9 * cc + 6 * ch, 57.4),
 ]
 
 print(f"  {'Mol':>6} {'Predicted':>10} {'Observed':>10} {'Error':>8}")
 print("  " + "-" * 38)
 for name, pred, obs in molecules:
-    err = float((pred/obs - 1)*100) if pred > 0 and obs > 0 else float('nan')
+    err = float((pred / obs - 1) * 100) if pred > 0 and obs > 0 else float('nan')
     print(f"  {name:>6} {float(pred):>8.2f} eV {obs:>8.2f} eV {err:>+7.1f}%")
 
 print()
@@ -297,31 +359,31 @@ print()
 # Witness
 # ══════════════════════════════════════════════════════════════
 
-w = WitnessBuilder("ch-bond-writhe-lp", engine="python")
+w = WitnessBuilder("ch-bond-writhe-lp", engine="mpmath")
 w.set_description(
     "Molecular bonds from two-level LP dual. "
     "Degree 0: minimize |tr_M|. Degree 1: minimize writhe. "
     "Selects smallest n with positive binding at minimum writhe."
 )
 w.set_content_block("def:molecular-braid")
-w.add_parameter("q", q0)
-w.add_parameter("E_mol_eV", E_mol)
+w.add_parameter("q", fmt(q0))
+w.add_parameter("E_mol_eV", fmt(E_mol))
 
 for bname, data in bond_results.items():
     w.add_data(f"bond_{bname}", {
         "n": len(data['ops'].split(',')),
         "writhe": data['w'],
         "ops": data['ops'],
-        "E_eV": float(data['E']),
+        "E_eV": fmt(data['E']),
     })
 
-w.add_data("molecules", [{"name": n, "pred_eV": p, "obs_eV": o}
+w.add_data("molecules", [{"name": n, "pred_eV": fmt(p), "obs_eV": o}
                           for n, p, o in molecules])
 
 for name, pred, obs in molecules:
     w.add_assertion(
         f"{name} positive binding",
-        computed=pred > 0,
+        computed=bool(pred > 0),
         expected=True,
         source="min-writhe LP",
     )

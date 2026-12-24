@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-cottingham-np-split",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:cottingham-np-split",
+  "kind": "conjecture",
+  "title": "Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy closure for the nucleon mass difference",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split",
+    "papers/quantum-observable-universe/blocks/prop-type-b-higgs-pole-split",
+    "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split",
+    "papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly"
+  ],
+  "cites": [
+    "references/cottingham1963",
+    "references/gasser-leutwyler1975",
+    "references/walker-loud-carlson-miller2012",
+    "references/borsanyi-et-al-2015",
+    "references/codata2022"
+  ],
+  "tags": [
+    "cottingham",
+    "isospin",
+    "type-b-hecke",
+    "diquark",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.CottinghamTypeBNucleonSplitClass",
+  "text": "cottingham-np-split-conjecture.md",
+  "provenance": "authored"
+}

@@ -91,8 +91,13 @@ def main() -> int:
     mu = mp.eig(M_q)[0]
     mu_max = max(abs(mu[0]), abs(mu[1]))
     # I3 — projection (sin from tan)
-    g_i3 = z / mp.sqrt(1 + z * z)
-    theta = mp.atan(z)
+    # The tangent in I3 is 1/[2]_v BY DEFINITION of the identity (module docstring:
+    # z = 1/[2]_v).  It is NOT the loader's Markov parameter: under canonical
+    # convention D the loader's z is q^3/(q^2+1) = 0.6127 != 1/[2]_v = 0.4993
+    # (that value was convention C), so using the loader's z made I3 false.
+    z_tan = 1 / two_v
+    g_i3 = z_tan / mp.sqrt(1 + z_tan * z_tan)
+    theta = mp.atan(z_tan)
     # headroom = substrate deformation / 10 (leading order)
     headroom = 1 - mp.sqrt(5) * g_landed
     defo = (v - 1 / v) ** 2
@@ -103,7 +108,8 @@ def main() -> int:
 
     result = {
         "constants": {"q0": mp.nstr(q, 12), "v": mp.nstr(v, 12),
-                      "[2]_v": mp.nstr(two_v, 12), "z=1/[2]_v": mp.nstr(z, 12),
+                      "[2]_v": mp.nstr(two_v, 12), "z=1/[2]_v": mp.nstr(z_tan, 12),
+                      "markov_z_convention_D (NOT the I3 tangent)": mp.nstr(z, 12),
                       "g_landed": mp.nstr(g_landed, 15), "E0_MeV": mp.nstr(E0, 8)},
         "I1_polynomial": {"lhs_5+(v-1/v)^2": mp.nstr(i1_lhs, 15),
                           "rhs_1+[2]^2": mp.nstr(i1_rhs, 15)},

@@ -24,7 +24,7 @@ affine chart, restated in homogeneous coordinates where the chart bookkeeping
    telescoping identity, with no `q ≠ 0` hypotheses.
 -/
 
-namespace QOU.Mass.HomogeneousCoordinates
+namespace HomogeneousCoordinates
 
 section Bring
 variable {R : Type*} [CommRing R]
@@ -46,14 +46,14 @@ theorem bring_h3_certificate (x₀ x₁ x₂ x₃ x₄ : R) :
       + 2 * p x₀ x₁ x₂ x₃ x₄ 3 := by
   unfold h3 ColourCubicHomogeneous.colourCubicHom p; ring
 
-/-- On Bring's curve, the colour cubic holds in homogeneous form. -/
-theorem h3_of_bring {K : Type*} [Field K] [CharZero K] {x₀ x₁ x₂ x₃ x₄ : K}
+/-- On Bring's curve, the colour cubic holds in homogeneous form, over any commutative ring in
+which `6` is not a zero divisor. -/
+theorem h3_of_bring (h6 : IsRegular (6 : R)) {x₀ x₁ x₂ x₃ x₄ : R}
     (h1 : p x₀ x₁ x₂ x₃ x₄ 1 = 0) (h2 : p x₀ x₁ x₂ x₃ x₄ 2 = 0)
     (h3' : p x₀ x₁ x₂ x₃ x₄ 3 = 0) : h3 x₂ x₀ x₁ = 0 := by
   have h := bring_h3_certificate x₀ x₁ x₂ x₃ x₄
   rw [h1, h2, h3'] at h
-  have : (6 : K) ≠ 0 := by norm_num
-  simpa [this] using h
+  exact h6.left (by simpa using h)
 
 /-- Dehomogenisation: `h₃(X, z, 1)` is the corpus colour cubic. -/
 theorem h3_dehom (X z : R) :
@@ -63,7 +63,7 @@ theorem h3_dehom (X z : R) :
 end Bring
 
 section Smooth
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The three partial derivatives of `h₃`. -/
 def dX (X z w : K) : K := 3*X^2 + 2*X*z + 2*X*w + z^2 + z*w + w^2
@@ -85,26 +85,22 @@ theorem dX_perm' (X z w : K) : dX w z X = dw X z w := by unfold dX dw; ring
 theorem dz_perm' (X z w : K) : dz w z X = dz X z w := by unfold dz; ring
 theorem dw_perm' (X z w : K) : dw w z X = dX X z w := by unfold dX dw; ring
 
-private theorem first_zero [CharZero K] {X z w : K}
+private theorem first_zero [IsReduced K] (h120 : IsRegular (120 : K)) {X z w : K}
     (h1 : dX X z w = 0) (h2 : dz X z w = 0) (h3 : dw X z w = 0) : X = 0 := by
   have h := X4_cert X z w
   rw [h1, h2, h3] at h
-  have : (120 : K) * X^4 = 0 := by simpa using h
-  have hX : X^4 = 0 := by
-    rcases mul_eq_zero.mp this with h | h
-    · norm_num at h
-    · exact h
-  exact pow_eq_zero_iff (by norm_num) |>.mp hX
+  exact IsReduced.eq_zero X ⟨4, h120.left (by simpa using h)⟩
 
 /-- **The colour curve is a smooth plane cubic.** If all three partials of
-`h₃` vanish at `(X,z,w)`, then `X = z = w = 0`; so no point of `ℙ²` is singular. -/
-theorem h3_nonsingular [CharZero K] {X z w : K}
+`h₃` vanish at `(X,z,w)`, then `X = z = w = 0`; so no point of `ℙ²` is singular. The ring is
+commutative and reduced, and `120` is not a zero divisor. -/
+theorem h3_nonsingular [IsReduced K] (h120 : IsRegular (120 : K)) {X z w : K}
     (h1 : dX X z w = 0) (h2 : dz X z w = 0) (h3 : dw X z w = 0) :
     X = 0 ∧ z = 0 ∧ w = 0 := by
-  refine ⟨first_zero h1 h2 h3, ?_, ?_⟩
-  · exact first_zero (X := z) (z := X) (w := w)
+  refine ⟨first_zero h120 h1 h2 h3, ?_, ?_⟩
+  · exact first_zero h120 (X := z) (z := X) (w := w)
       (by rw [dX_perm]; exact h2) (by rw [dz_perm]; exact h1) (by rw [dw_perm]; exact h3)
-  · exact first_zero (X := w) (z := z) (w := X)
+  · exact first_zero h120 (X := w) (z := z) (w := X)
       (by rw [dX_perm']; exact h3) (by rw [dz_perm']; exact h2) (by rw [dw_perm']; exact h1)
 
 end Smooth
@@ -203,4 +199,4 @@ theorem qIntHom_twist (q : Rˣ) (n : ℕ) :
 
 end QInt
 
-end QOU.Mass.HomogeneousCoordinates
+end HomogeneousCoordinates

@@ -1,0 +1,53 @@
+{
+ "description": "Colour-fidelity tower on the whole cluster word W_A (drop bond premise P), preregistered in\nPREREGISTRATION.md. Chart-free ratios B3/B2, B4/B2 only; nothing wired.",
+ "exploratory": true,
+ "q0Anchor": "proton",
+ "data": {
+  "K": 6,
+  "by_K": [
+   {
+    "K": 1,
+    "B3_over_B2": "1.962506428",
+    "B4_over_B2": "2.906056452"
+   },
+   {
+    "K": 2,
+    "B3_over_B2": "1.726704281",
+    "B4_over_B2": "2.20640881"
+   },
+   {
+    "K": 3,
+    "B3_over_B2": "0.001596924983",
+    "B4_over_B2": "-1.294062129"
+   },
+   {
+    "K": 4,
+    "B3_over_B2": "3.644480238",
+    "B4_over_B2": "6.529355308"
+   },
+   {
+    "K": 5,
+    "B3_over_B2": "2.770868056",
+    "B4_over_B2": "4.654422731"
+   },
+   {
+    "K": 6,
+    "B3_over_B2": "2.586015519",
+    "B4_over_B2": "4.257696558"
+   }
+  ],
+  "final": {
+   "K": 6,
+   "B3_over_B2": "2.586015519",
+   "B4_over_B2": "4.257696558"
+  },
+  "ame": {
+   "B3_over_B2": "3.81",
+   "B4_over_B2": "12.72"
+  },
+  "piece_local_P": {
+   "B3_over_B2": "2",
+   "B4_over_B2": "3"
+  }
+ }
+}

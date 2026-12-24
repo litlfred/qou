@@ -35,10 +35,10 @@ complexification `M ↦ M.map ofReal` is the `H^{1,0} ⊕ H^{0,1}` embedding.
 import MathlibExt.TauRhoHodgeLiftInterface
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 
-namespace QOU.Archimedean.HodgeGramLift
+namespace HodgeGramLift
 
 open Matrix
-open QOU.Archimedean.TauRhoHodgeLiftInterface
+open TauRhoHodgeLiftInterface
 
 /-- **Complexification** of a real matrix: entrywise `Complex.ofReal`. Models the
 `H^{1,0} ⊕ H^{0,1}` embedding of a real Hodge datum into the complexified
@@ -109,4 +109,4 @@ theorem tauRhoHodgeLift_of_loopWeightIsHodgeGram {g : ℕ}
   subst hB
   exact ⟨hodgeGramLift B⟩
 
-end QOU.Archimedean.HodgeGramLift
+end HodgeGramLift

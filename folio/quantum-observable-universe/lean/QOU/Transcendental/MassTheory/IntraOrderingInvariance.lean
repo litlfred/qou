@@ -2,6 +2,8 @@ import QOU.Transcendental.MassTheory.ChainTraceFactorReal
 import BraidKnotOctonion.BorromeanMarkovTrace
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
+import QOU.Core.IntraOrderingInvarianceAlgebra
+import QOU.Core.IntraOrderingInvarianceConfinement
 
 /-!
 # The intra-nucleon ordering: what it moves, and what it provably cannot
@@ -60,19 +62,6 @@ open QOU.Mass.ChainTraceFactor QOU.BraidsAndKnots
 
 /-! ## The bond model cannot see the intra ordering -/
 
-/-- The chain ratio `tr_M(W_atom)/tr_M(W_free)` when the trace factors as
-`intra × interfaces`: the intra factor cancels. -/
-theorem chainRatio_eq_interfaceProd {F P : ℝ} (hF : F ≠ 0) : (F * P) / F = P :=
-  mul_div_cancel_left₀ _ hF
-
-/-- **Ordering invariance of the bond model.** Two intra orderings produce intra
-factors `F₁` and `F₂`; no hypothesis relates them — in the measurement they differ by
-up to `14.325×` — and yet the chain ratio is the same. This is why `L`, the three bond
-constants, and every log-ratio binding number are untouched by the ordering. -/
-theorem chainRatio_eq_of_intra {F₁ F₂ P : ℝ} (h₁ : F₁ ≠ 0) (h₂ : F₂ ≠ 0) :
-    (F₁ * P) / F₁ = (F₂ * P) / F₂ := by
-  rw [chainRatio_eq_interfaceProd h₁, chainRatio_eq_interfaceProd h₂]
-
 /-- **`L` is the interface sum whatever the intra ordering is.** For an arbitrary
 nonzero intra factor `F`, the bond constant read off the chain ratio is the sum of
 `-log(z + dᵢ)` over the interfaces. This is `ChainTraceFactor.neg_log_prod` transported
@@ -100,45 +89,12 @@ theorem chainDiff_scales {F₁ F₂ P : ℝ} (h₂ : F₂ ≠ 0) :
     F₁ - F₁ * P = (F₁ / F₂) * (F₂ - F₂ * P) := by
   field_simp
 
-/-- And it genuinely moves: the difference route distinguishes the orderings whenever
-the intra factors differ and the interface product is not `1`. (At `q₀` every factor
-`z + d` lies in `(0,1)`, so `P ≠ 1` holds for every nonempty chain.) -/
-theorem chainDiff_ne {F₁ F₂ P : ℝ} (hP : P ≠ 1) (hF : F₁ ≠ F₂) :
-    F₁ - F₁ * P ≠ F₂ - F₂ * P := by
-  intro hEq
-  apply hF
-  have h1 : F₁ * (1 - P) = F₂ * (1 - P) := by ring_nf; ring_nf at hEq; linarith
-  have : (1 : ℝ) - P ≠ 0 := sub_ne_zero.mpr (Ne.symm hP)
-  exact mul_right_cancel₀ this h1
-
 /-! ## The two confinement words are different objects
 
 `tr₂(σᵏ) = w₊ qᵏ + w₋ (−q⁻¹)ᵏ`, the level-2 Wenzl expectation of the block eigenvalues.
 The grouped word `σ₀³σ₁⁻³` has each generator's letters contiguous, so its trace is the
 per-generator product `tr₂(σ³) · tr₂(σ⁻³)`. The interleaved word `(σ₀σ₁⁻¹)³` does not,
 and its trace is the Borromean closed form. -/
-
-/-- `tr₂(σ³) = w₊ q³ + w₋ (−q⁻¹)³`. -/
-noncomputable def twoStrandCube (q : ℝ) : ℝ := wPlus q * q ^ 3 + wMinus q * (-q⁻¹) ^ 3
-
-/-- `tr₂(σ⁻³) = w₊ (q⁻¹)³ + w₋ (−q)³`, the mirror letter. -/
-noncomputable def twoStrandCubeInv (q : ℝ) : ℝ :=
-  wPlus q * (q⁻¹) ^ 3 + wMinus q * (-q) ^ 3
-
-/-- The **grouped** confinement value: the per-generator product, which is what a
-word with each generator's letters contiguous contributes. -/
-noncomputable def groupedConfinement (q : ℝ) : ℝ := twoStrandCube q * twoStrandCubeInv q
-
-/-- The **interleaved** confinement value: `|tr_M(β_Bor)|`, the closed form
-`(4 + h² − 3h⁴ − h⁶)/(h² + 4)` in `h = q − q⁻¹`. -/
-noncomputable def borromeanConfinement (q : ℝ) : ℝ :=
-  trM_borromean_num (heckeH q) / trM_borromean_den (heckeH q)
-
-theorem heckeH_at_one : heckeH (1 : ℝ) = 0 := by
-  unfold heckeH QOU.Core.QStep.stepTwo; norm_num
-
-theorem trM_borromean_den_pos_real (h : ℝ) : (0 : ℝ) < trM_borromean_den h := by
-  unfold trM_borromean_den; positivity
 
 /-- The Borromean factor in the form that makes its size obvious:
 `1 − (3h⁴ + h⁶)/(h² + 4)`, so it is at most `1` and falls away from `1` at order `h⁴`.
@@ -158,44 +114,5 @@ theorem borromeanConfinement_le_one (q : ℝ) : borromeanConfinement q ≤ 1 := 
   have : (0 : ℝ) ≤ (3 * (heckeH q) ^ 4 + (heckeH q) ^ 6) / ((heckeH q) ^ 2 + 4) :=
     div_nonneg hnum hden.le
   linarith
-
-/-- At the undeformed point `q = 1` the Borromean factor is `1`. -/
-theorem borromeanConfinement_at_one : borromeanConfinement 1 = 1 := by
-  unfold borromeanConfinement trM_borromean_num trM_borromean_den
-  rw [heckeH_at_one]
-  norm_num
-
-theorem wPlus_at_one : wPlus (1 : ℝ) = 3 / 4 := by
-  unfold wPlus qint3; norm_num
-
-theorem wMinus_at_one : wMinus (1 : ℝ) = 1 / 4 := by
-  unfold wMinus qint3; norm_num
-
-/-- At `q = 1` the grouped per-generator product is `1/4`: each factor is
-`3/4 − 1/4 = 1/2`. -/
-theorem groupedConfinement_at_one : groupedConfinement 1 = 1 / 4 := by
-  unfold groupedConfinement twoStrandCube twoStrandCubeInv
-  rw [wPlus_at_one, wMinus_at_one]
-  norm_num
-
-/-- **The grouped word is not `β_Bor`.** They already disagree at `q = 1`, where both
-are elementary — `1/4` against `1` — so the `82 %` gap measured at `q₀` is not a
-deformation artefact but a difference of objects. -/
-theorem grouped_ne_borromean_at_one :
-    groupedConfinement 1 ≠ borromeanConfinement 1 := by
-  rw [groupedConfinement_at_one, borromeanConfinement_at_one]
-  norm_num
-
-/-- As functions of `q`. -/
-theorem grouped_ne_borromean : groupedConfinement ≠ borromeanConfinement := by
-  intro hEq
-  exact grouped_ne_borromean_at_one (congrFun hEq 1)
-
-/-- The per-generator form is what the *grouped* assembly computes, by definition.
-Stated so the contrast with `grouped_ne_borromean` is explicit: the identity
-`tr_M = ∏_gen tr₂` holds for the word whose generators are contiguous, and the
-interleaved word does not satisfy it. -/
-theorem perGeneratorProduct_eq_grouped (q : ℝ) :
-    twoStrandCube q * twoStrandCubeInv q = groupedConfinement q := rfl
 
 end QOU.Mass.IntraOrdering

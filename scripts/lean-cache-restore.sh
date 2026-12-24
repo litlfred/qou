@@ -12,16 +12,52 @@
 #   docs/coordination/2026-06-08-lean-cache-architecture.md
 #   .claude/skills/local/lean-environment-setup.md  ("PRESERVE THE BUILD")
 #
-# Usage:  scripts/lean-cache-restore.sh
-# Exit:   0 = oleans present (restored or already there); non-zero = no
-#         matching cache branch / empty payload.
+# Usage:  scripts/lean-cache-restore.sh [--check]
+#   --check  resolve the cache branch and confirm it exists on origin, then
+#            stop: no fetch, no download, nothing written.
+# Exit:   0 = oleans present (restored or already there), or with --check the
+#         branch exists; 1 = no such cache branch / empty payload; 2 = the
+#         branch exists but could not be looked up or fetched (git's own error
+#         is printed).
 set -uo pipefail
 source "$(dirname "$0")/lib/lean-env.sh"
 source "$(dirname "$0")/lib/lake-cache-family.sh"
 
+CHECK_ONLY=0
+[ "${1:-}" = "--check" ] && CHECK_ONLY=1
+
 slug="$(lean_toolchain_slug)"
 branch="$(lake_cache_read_branch "qou-$slug")"
 echo "lean-cache-restore: toolchain slug=$slug  branch=$branch"
+
+# branch_on_origin: does origin have refs/heads/$branch?  `ls-remote
+# --exit-code` returns 2 for "no such ref" and something else for "could not
+# ask" (network, auth), and those must not be reported the same way.  Until
+# 2026-12-03 this script had no lookup of its own: it ran `git fetch ...
+# 2>/dev/null` and printed "not found on origin" for ANY fetch failure, so a
+# lock held by a concurrent fetch in the shared shallow checkout, a network
+# error or a full disk all read as a missing branch (issue #10987).
+branch_on_origin() {
+  local err rc
+  err=$(git -C "$REPO_ROOT" ls-remote --exit-code --heads origin "$branch" 2>&1 >/dev/null)
+  rc=$?
+  [ "$rc" -eq 0 ] && return 0
+  if [ "$rc" -eq 2 ]; then
+    echo "lean-cache-restore: branch '$branch' not found on origin." >&2
+    echo "  available lake-cache branches:" >&2
+    lake_cache_ls_remote 2>/dev/null | awk '{print "    " $2}' >&2
+    return 1
+  fi
+  echo "lean-cache-restore: could not look up '$branch' on origin (git ls-remote exit $rc):" >&2
+  printf '%s\n' "$err" | sed 's/^/    /' >&2
+  return 2
+}
+
+if [ "$CHECK_ONLY" = 1 ]; then
+  branch_on_origin || exit $?
+  echo "lean-cache-restore: --check: '$branch' exists on origin at $(git -C "$REPO_ROOT" ls-remote --heads origin "$branch" | cut -c1-12); nothing fetched."
+  exit 0
+fi
 
 # Paper oleans: QOU's own library tree under the DECLARED lake root.  Counting
 # mathlib alone (the only check here until 2026-10-10) cannot see the paper half
@@ -103,21 +139,32 @@ if [ "${existing:-0}" -ge 2000 ]; then
   echo "lean-cache-restore: $existing mathlib oleans present but 0 QOU oleans under folio/ — re-extracting."
 fi
 
-if ! git -C "$REPO_ROOT" fetch --depth=1 origin "$branch" 2>/dev/null; then
-  echo "lean-cache-restore: branch '$branch' not found on origin." >&2
-  echo "  available lake-cache branches:" >&2
-  lake_cache_ls_remote 2>/dev/null \
-    | awk '{print "    " $2}' >&2
-  exit 1
-fi
+branch_on_origin || exit $?
 
+# Fetch into a private ref, not FETCH_HEAD: a concurrent `git fetch` anywhere
+# in the checkout repoints FETCH_HEAD, and the parts would then be read from
+# the wrong commit.  Keep git's error: the branch exists (checked above), so a
+# failure here is a lock, the network or the disk, and saying which is the fix.
+priv="refs/lake-cache-restore/qou-$slug"
 tgz="$(mktemp)"
-trap 'rm -f "$tgz"' EXIT
+trap 'rm -f "$tgz"; git -C "$REPO_ROOT" update-ref -d "$priv" 2>/dev/null || true' EXIT
+fetch_err=""
+for attempt in 1 2; do
+  if fetch_err=$(git -C "$REPO_ROOT" fetch --depth=1 origin "+refs/heads/$branch:$priv" 2>&1); then
+    fetch_err=""; break
+  fi
+  [ "$attempt" = 1 ] && sleep 10
+done
+if [ -n "$fetch_err" ]; then
+  echo "lean-cache-restore: '$branch' exists on origin, but fetching it failed:" >&2
+  printf '%s\n' "$fetch_err" | sed 's/^/    /' >&2
+  exit 2
+fi
 # The payload is chunked into lake-oleans.tgz.part* blobs; concatenate
 # them in order back into one tarball.
-git -C "$REPO_ROOT" ls-tree --name-only FETCH_HEAD \
+git -C "$REPO_ROOT" ls-tree --name-only "$priv" \
   | grep '^lake-oleans\.tgz\.part' | sort \
-  | while read -r p; do git -C "$REPO_ROOT" show "FETCH_HEAD:$p"; done > "$tgz"
+  | while read -r p; do git -C "$REPO_ROOT" show "$priv:$p"; done > "$tgz"
 if [ ! -s "$tgz" ]; then
   echo "lean-cache-restore: no 'lake-oleans.tgz.part*' blobs on $branch." >&2
   exit 1

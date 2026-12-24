@@ -12,9 +12,12 @@
   ],
   "label": "prop:symbolic-character-table",
   "kind": "proposition",
-  "title": "Symbolic character table $\\chi_\\lambda(\\sigma)$ for all partitions $H_2$--$H_7$",
+  "title": "Symbolic single-generator character table $\\chi_\\lambda(\\sigma)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-symbolic-character-table"
   ],
   "tags": [
     "character",
@@ -23,7 +26,7 @@
     "partition",
     "self-conjugate"
   ],
-  "leanRef": "qou:BraidKnotOctonion.symbolic_character_table",
+  "leanRef": "qou:QOU.SchurWeyl.SigmaOneTrace.trace_sigmaOne_mul",
   "text": "symbolic-character-table.md",
   "provenance": "authored"
 }

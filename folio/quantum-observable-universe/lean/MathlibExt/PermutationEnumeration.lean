@@ -8,7 +8,7 @@ import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Tactic.FinCases
 
 /-!
-# QOU.Mathlib.PermutationEnumeration — `Fin n! ≃ Equiv.Perm (Fin n)`
+# PermutationEnumeration — `Fin n! ≃ Equiv.Perm (Fin n)`
 
 For the QOU substrate's per-σ_i action tables on `H_4`, `H_5`,
 `H_6`, we need a concrete enumeration of the basis elements of
@@ -28,7 +28,7 @@ ready for use in encoding the H_n basis.
 existing Mathlib infrastructure.
 -/
 
-namespace QOU.Mathlib.PermutationEnumeration
+namespace PermutationEnumeration
 
 /-- The cardinality of `Equiv.Perm (Fin n)` equals `n!`. -/
 theorem card_perm_fin (n : ℕ) :
@@ -748,4 +748,4 @@ theorem card_S5 : Fintype.card (Equiv.Perm (Fin 5)) = 120 := by
   rw [Fintype.card_perm, Fintype.card_fin]
   decide
 
-end QOU.Mathlib.PermutationEnumeration
+end PermutationEnumeration

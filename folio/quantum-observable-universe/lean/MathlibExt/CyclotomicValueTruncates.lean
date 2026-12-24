@@ -6,7 +6,7 @@ import Mathlib.Algebra.Ring.Defs
 
 Structural core supporting
 `prop:habiro-residue-sum-equivalence`
-(`content/.../mass-theory/habiro-residue-sum-equivalence.md`) and the audit
+(`content/.../mass-archimedean-realisation/habiro-residue-sum-equivalence.md`) and the audit
 `docs/audits/2026-07-18-residue-habiro-tail-algebraic-not-analytic.md`.
 
 The identity between the Habiro cyclotomic expansion `Σ_m a_m (q;q)_m` and the
@@ -29,7 +29,7 @@ Ref: [habiro2004] https://doi.org/10.2140/gt.2004.8.1127
 
 open Finset
 
-namespace QOU.Common
+namespace CyclotomicValueTruncates
 
 variable {R : Type*} [CommRing R]
 
@@ -68,4 +68,4 @@ theorem cyclotomic_value_truncates
     rw [qPochDiag_eq_zero_of_ge ζ hζ hk.2, mul_zero]
   rw [hz, zero_add]
 
-end QOU.Common
+end CyclotomicValueTruncates

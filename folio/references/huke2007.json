@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "huke2007",
+  "type": "article-journal",
+  "title": "Measurement of the Enhanced Screening Effect of the d+d Reactions in Metals",
+  "author": [
+    {
+      "family": "Huke",
+      "given": "A."
+    },
+    {
+      "family": "Czerski",
+      "given": "K."
+    },
+    {
+      "family": "Heide",
+      "given": "P."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/nucl-ex/0701065",
+  "note": "arXiv:nucl-ex/0701065. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Nucl. Instrum. Methods B (inferred from DOI, possibly)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1016/j.nimb.2007.01.082"
+}

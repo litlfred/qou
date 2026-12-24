@@ -3,9 +3,9 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:markov-disambiguation",
   title: "Three uses of Markov in this paper",
-  interprets: "thm:jones-markov-trace",
+  interprets: "thm:markov-trace-ring-level",
   uses: [
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
   tags: [
     "notation",

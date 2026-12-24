@@ -27,7 +27,7 @@ supplies it and transports the braided Markov trace across.
 * `skeinBalancedEquiv_heckeIncl` — **the inclusions agree**:
   `e_{n+1} ∘ heckeIncl = coxIncl ∘ e_n` (and `skeinBalancedEquiv_inclLE` for the
   iterates).
-* `CoxLim q` — the colimit of the Coxeter tower (via `MathlibExt.AlgebraTowerColimit`),
+* `CoxLim q` — the colimit of the Coxeter tower (via `AlgebraTowerColimit`),
   and `colimEquiv hq : HeckeLim K q q⁻¹ ≃ₐ[K] CoxLim q`, the induced equivalence of
   colimits, with `colimEquiv_ofLim` (it is `e_n` on level `n`).
 * Generic: `transportMarkovTrace T e` moves an `OcneanuTrace.MarkovTrace` along an algebra
@@ -40,7 +40,7 @@ supplies it and transports the braided Markov trace across.
   `coxeterMarkovTrace_z` (`z = q³/(q²+1)`).
 * `braidedTower_coxeter` (`h = q − q⁻¹`), `towerSpan_coxeter`, `disjointBlock_coxeter`.
 
-Hypotheses: `[Field K]`, `q ≠ 0`, `q² + 1 ≠ 0`.
+Hypotheses: `[CommRing K]`, `q` and `q² + 1` units; `q⁻¹` is `Ring.inverse q`.
 
 ## What is NOT proved here
 
@@ -55,7 +55,7 @@ namespace QOU.IwahoriHecke.CoxeterTower
 open QOU.MathlibExt.IwahoriHecke QOU.IwahoriHecke.CoxeterCarrier
 open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.HeckeSandwichReduces
 open QOU.MathlibExt.TowerSpanReduction QOU.MathlibExt.DisjointBlockTrace
-open QOU.MathlibExt.AlgebraTowerColimit
+open AlgebraTowerColimit
 
 /-! ## Transporting a Markov trace along an algebra equivalence -/
 
@@ -138,21 +138,21 @@ noncomputable def coxIncl (Q : K) (n : ℕ) :
 
 variable {K}
 
-theorem skeinBalancedEquiv_σ {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ)
+theorem skeinBalancedEquiv_σ {K : Type*} [CommRing K] (q : K) (hq : IsUnit q) (n : ℕ)
     (i : Fin n) :
-    skeinBalancedEquiv q hq n (QOU.SchurWeyl.Hecke.σ K q q⁻¹ n i)
-      = q⁻¹ • T K (q * q) (AMat n) i := by
+    skeinBalancedEquiv q hq n (QOU.SchurWeyl.Hecke.σ K q (Ring.inverse q) n i)
+      = Ring.inverse q • T K (q * q) (AMat n) i := by
   simp only [skeinBalancedEquiv, AlgEquiv.trans_apply, QOU.SchurWeyl.carrierEquiv,
     AlgEquiv.ofAlgHom_apply, QOU.SchurWeyl.toIwahori, QOU.SchurWeyl.Hecke.lift_σ, map_smul,
     coxeterCarrierEquiv_σ]
 
 /-- **The inclusions agree**: `e_{n+1} ∘ heckeIncl = coxIncl ∘ e_n`. -/
-theorem skeinBalancedEquiv_heckeIncl {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ)
-    (x : QOU.SchurWeyl.Hecke K q q⁻¹ n) :
-    skeinBalancedEquiv q hq (n + 1) (QOU.SchurWeyl.HeckeInclusion.heckeIncl K q q⁻¹ n x)
+theorem skeinBalancedEquiv_heckeIncl {K : Type*} [CommRing K] (q : K) (hq : IsUnit q) (n : ℕ)
+    (x : QOU.SchurWeyl.Hecke K q (Ring.inverse q) n) :
+    skeinBalancedEquiv q hq (n + 1) (QOU.SchurWeyl.HeckeInclusion.heckeIncl K q (Ring.inverse q) n x)
       = coxIncl K (q * q) n (skeinBalancedEquiv q hq n x) := by
   have h : (skeinBalancedEquiv q hq (n + 1)).toAlgHom.comp
-        (QOU.SchurWeyl.HeckeInclusion.heckeIncl K q q⁻¹ n)
+        (QOU.SchurWeyl.HeckeInclusion.heckeIncl K q (Ring.inverse q) n)
       = (coxIncl K (q * q) n).comp (skeinBalancedEquiv q hq n).toAlgHom := by
     apply QOU.SchurWeyl.Hecke.hom_ext
     intro i
@@ -164,7 +164,7 @@ theorem skeinBalancedEquiv_heckeIncl {K : Type*} [Field K] (q : K) (hq : q ≠ 0
 
 section Colimit
 
-variable {K : Type*} [Field K] (q : K)
+variable {K : Type*} [CommRing K] (q : K)
 
 /-- The levels of the Coxeter tower, `HeckeAlgebra K (q*q) (Aₙ n)` (= `BalancedHecke`). -/
 abbrev CoxLevel (n : ℕ) : Type _ := HeckeAlgebra K (q * q) (AMat n)
@@ -176,64 +176,64 @@ noncomputable abbrev CoxLim : Type _ :=
 variable {q}
 
 open QOU.SchurWeyl.HeckeDirectedSystem QOU.SchurWeyl.HeckeColimit in
-theorem skeinBalancedEquiv_inclLE (hq : q ≠ 0) (i j : ℕ) (hij : i ≤ j)
-    (x : QOU.SchurWeyl.Hecke K q q⁻¹ i) :
-    skeinBalancedEquiv q hq j (heckeInclLE K q q⁻¹ i j hij x)
+theorem skeinBalancedEquiv_inclLE (hq : IsUnit q) (i j : ℕ) (hij : i ≤ j)
+    (x : QOU.SchurWeyl.Hecke K q (Ring.inverse q) i) :
+    skeinBalancedEquiv q hq j (heckeInclLE K q (Ring.inverse q) i j hij x)
       = inclLE (CoxLevel q) (fun n => coxIncl K (q * q) n) i j hij
           (skeinBalancedEquiv q hq i x) := by
   induction j, hij using Nat.le_induction with
   | base => rw [heckeInclLE_self, inclLE_self]; rfl
   | succ n hn ih =>
-      rw [heckeInclLE_succ K q q⁻¹ i n hn, inclLE_succ (CoxLevel q) (fun n => coxIncl K (q * q) n) i n hn, AlgHom.comp_apply,
+      rw [heckeInclLE_succ K q (Ring.inverse q) i n hn, inclLE_succ (CoxLevel q) (fun n => coxIncl K (q * q) n) i n hn, AlgHom.comp_apply,
         AlgHom.comp_apply, skeinBalancedEquiv_heckeIncl, ih]
 
 open QOU.SchurWeyl.HeckeDirectedSystem QOU.SchurWeyl.HeckeColimit in
 /-- The forward map of colimits, as a ring map. -/
-noncomputable def colimFwd (hq : q ≠ 0) : HeckeLim K q q⁻¹ →+* CoxLim q :=
-  DirectLimit.Ring.lift (QOU.SchurWeyl.Hecke K q q⁻¹) (heckeF K q q⁻¹) (CoxLim q)
+noncomputable def colimFwd (hq : IsUnit q) : HeckeLim K q (Ring.inverse q) →+* CoxLim q :=
+  DirectLimit.Ring.lift (QOU.SchurWeyl.Hecke K q (Ring.inverse q)) (heckeF K q (Ring.inverse q)) (CoxLim q)
     (fun i => (ofₐ (CoxLevel q) (fun n => coxIncl K (q * q) n) i).toRingHom.comp
       (skeinBalancedEquiv q hq i).toRingEquiv.toRingHom)
     (fun i j hij x => by
       show ofₐ (CoxLevel q) (fun n => coxIncl K (q * q) n) j
-          (skeinBalancedEquiv q hq j (heckeInclLE K q q⁻¹ i j hij x))
+          (skeinBalancedEquiv q hq j (heckeInclLE K q (Ring.inverse q) i j hij x))
         = ofₐ (CoxLevel q) (fun n => coxIncl K (q * q) n) i (skeinBalancedEquiv q hq i x)
       rw [skeinBalancedEquiv_inclLE, ofₐ_comp])
 
 open QOU.SchurWeyl.HeckeDirectedSystem QOU.SchurWeyl.HeckeColimit in
 /-- The backward map of colimits, as a ring map. -/
-noncomputable def colimBwd (hq : q ≠ 0) : CoxLim q →+* HeckeLim K q q⁻¹ :=
+noncomputable def colimBwd (hq : IsUnit q) : CoxLim q →+* HeckeLim K q (Ring.inverse q) :=
   DirectLimit.Ring.lift (CoxLevel q) (inclLE (CoxLevel q) (fun n => coxIncl K (q * q) n))
-    (HeckeLim K q q⁻¹)
-    (fun i => (ofLimₐ K q q⁻¹ i).toRingHom.comp
+    (HeckeLim K q (Ring.inverse q))
+    (fun i => (ofLimₐ K q (Ring.inverse q) i).toRingHom.comp
       (skeinBalancedEquiv q hq i).symm.toRingEquiv.toRingHom)
     (fun i j hij y => by
-      show ofLimₐ K q q⁻¹ j ((skeinBalancedEquiv q hq j).symm
+      show ofLimₐ K q (Ring.inverse q) j ((skeinBalancedEquiv q hq j).symm
           (inclLE (CoxLevel q) (fun n => coxIncl K (q * q) n) i j hij y))
-        = ofLimₐ K q q⁻¹ i ((skeinBalancedEquiv q hq i).symm y)
+        = ofLimₐ K q (Ring.inverse q) i ((skeinBalancedEquiv q hq i).symm y)
       have h := skeinBalancedEquiv_inclLE hq i j hij ((skeinBalancedEquiv q hq i).symm y)
       rw [AlgEquiv.apply_symm_apply] at h
       rw [← h, AlgEquiv.symm_apply_apply, ofLimₐ_comp])
 
 open QOU.SchurWeyl.HeckeColimit in
-theorem colimFwd_ofLim (hq : q ≠ 0) (n : ℕ) (x : QOU.SchurWeyl.Hecke K q q⁻¹ n) :
-    colimFwd hq (ofLimₐ K q q⁻¹ n x)
+theorem colimFwd_ofLim (hq : IsUnit q) (n : ℕ) (x : QOU.SchurWeyl.Hecke K q (Ring.inverse q) n) :
+    colimFwd hq (ofLimₐ K q (Ring.inverse q) n x)
       = ofₐ (CoxLevel q) (fun n => coxIncl K (q * q) n) n (skeinBalancedEquiv q hq n x) :=
   rfl
 
 open QOU.SchurWeyl.HeckeColimit in
-theorem colimBwd_ofₐ (hq : q ≠ 0) (n : ℕ) (y : CoxLevel q n) :
+theorem colimBwd_ofₐ (hq : IsUnit q) (n : ℕ) (y : CoxLevel q n) :
     colimBwd hq (ofₐ (CoxLevel q) (fun n => coxIncl K (q * q) n) n y)
-      = ofLimₐ K q q⁻¹ n ((skeinBalancedEquiv q hq n).symm y) :=
+      = ofLimₐ K q (Ring.inverse q) n ((skeinBalancedEquiv q hq n).symm y) :=
   rfl
 
 open QOU.SchurWeyl.HeckeColimit in
 /-- **The colimit of the skein tower is the colimit of the Coxeter tower.** -/
-noncomputable def colimEquiv (hq : q ≠ 0) : HeckeLim K q q⁻¹ ≃ₐ[K] CoxLim q :=
+noncomputable def colimEquiv (hq : IsUnit q) : HeckeLim K q (Ring.inverse q) ≃ₐ[K] CoxLim q :=
   AlgEquiv.ofAlgHom
     (AlgHom.mk' (colimFwd hq) (fun c x => by
-      induction x using DirectLimit.induction (f := heckeF K q q⁻¹) with
+      induction x using DirectLimit.induction (f := heckeF K q (Ring.inverse q)) with
       | ih i x =>
-        show colimFwd hq (c • ofLimₐ K q q⁻¹ i x) = c • colimFwd hq (ofLimₐ K q q⁻¹ i x)
+        show colimFwd hq (c • ofLimₐ K q (Ring.inverse q) i x) = c • colimFwd hq (ofLimₐ K q (Ring.inverse q) i x)
         rw [← map_smul, colimFwd_ofLim, colimFwd_ofLim, map_smul, map_smul]))
     (AlgHom.mk' (colimBwd hq) (fun c y => by
       induction y using DirectLimit.induction
@@ -254,14 +254,14 @@ noncomputable def colimEquiv (hq : q ≠ 0) : HeckeLim K q q⁻¹ ≃ₐ[K] CoxL
     (by
       apply AlgHom.ext
       intro x
-      induction x using DirectLimit.induction (f := heckeF K q q⁻¹) with
+      induction x using DirectLimit.induction (f := heckeF K q (Ring.inverse q)) with
       | ih i x =>
-        show colimBwd hq (colimFwd hq (ofLimₐ K q q⁻¹ i x)) = ofLimₐ K q q⁻¹ i x
+        show colimBwd hq (colimFwd hq (ofLimₐ K q (Ring.inverse q) i x)) = ofLimₐ K q (Ring.inverse q) i x
         rw [colimFwd_ofLim, colimBwd_ofₐ, AlgEquiv.symm_apply_apply])
 
 open QOU.SchurWeyl.HeckeColimit in
-@[simp] theorem colimEquiv_ofLim (hq : q ≠ 0) (n : ℕ) (x : QOU.SchurWeyl.Hecke K q q⁻¹ n) :
-    colimEquiv hq (ofLimₐ K q q⁻¹ n x)
+@[simp] theorem colimEquiv_ofLim (hq : IsUnit q) (n : ℕ) (x : QOU.SchurWeyl.Hecke K q (Ring.inverse q) n) :
+    colimEquiv hq (ofLimₐ K q (Ring.inverse q) n x)
       = ofₐ (CoxLevel q) (fun n => coxIncl K (q * q) n) n (skeinBalancedEquiv q hq n x) :=
   rfl
 
@@ -273,7 +273,7 @@ section Trace
 
 open QOU.IwahoriHecke.HeckeColimitTensorTrace QOU.SchurWeyl.HeckeColimit
 
-variable {K : Type*} [Field K] {q : K} (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
+variable {K : Type*} [CommRing K] {q : K} (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1))
 
 /-- **The Ocneanu (tensor-model) Markov trace on the Coxeter-presentation Hecke tower.** -/
 noncomputable def coxeterMarkovTrace : MarkovTrace K (CoxLim q) :=
@@ -292,9 +292,9 @@ theorem coxeterMarkovTrace_H (n : ℕ) :
     obtain ⟨a, ⟨x, rfl⟩, rfl⟩ := Subalgebra.mem_map.mp hy
     exact ⟨skeinBalancedEquiv q hq n x, (colimEquiv_ofLim hq n x).symm⟩
   · rintro ⟨y, rfl⟩
-    refine Subalgebra.mem_map.mpr ⟨ofLimₐ K q q⁻¹ n ((skeinBalancedEquiv q hq n).symm y),
+    refine Subalgebra.mem_map.mpr ⟨ofLimₐ K q (Ring.inverse q) n ((skeinBalancedEquiv q hq n).symm y),
       ⟨_, rfl⟩, ?_⟩
-    show colimEquiv hq (ofLimₐ K q q⁻¹ n ((skeinBalancedEquiv q hq n).symm y)) = _
+    show colimEquiv hq (ofLimₐ K q (Ring.inverse q) n ((skeinBalancedEquiv q hq n).symm y)) = _
     rw [colimEquiv_ofLim, AlgEquiv.apply_symm_apply]
     rfl
 
@@ -302,8 +302,8 @@ theorem coxeterMarkovTrace_H (n : ℕ) :
 theorem coxeterMarkovTrace_g (n : ℕ) :
     (coxeterMarkovTrace hq hq1).g n
       = ofₐ (CoxLevel q) (fun n => coxIncl K (q * q) n) (n + 1)
-          (Balanced.sigma (AMat (n + 1)) q q⁻¹ ⟨n, Nat.lt_succ_self n⟩) := by
-  show colimEquiv hq (gLim K q q⁻¹ n) = _
+          (Balanced.sigma (AMat (n + 1)) q (Ring.inverse q) ⟨n, Nat.lt_succ_self n⟩) := by
+  show colimEquiv hq (gLim K q (Ring.inverse q) n) = _
   rw [gLim, colimEquiv_ofLim, skeinBalancedEquiv_σ, Balanced.sigma, Algebra.smul_def]
 
 /-- On level `n` of the Coxeter tower the trace is the level trace pulled back along `e_n`. -/
@@ -312,12 +312,12 @@ theorem coxeterMarkovTrace_tr_ofₐ (n : ℕ) (y : CoxLevel q n) :
       = levelTrace hq n ((skeinBalancedEquiv q hq n).symm y) := by
   show trT hq hq1 ((colimEquiv hq).symm (ofₐ _ _ n y)) = _
   have : (colimEquiv hq).symm (ofₐ (CoxLevel q) (fun n => coxIncl K (q * q) n) n y)
-      = ofLimₐ K q q⁻¹ n ((skeinBalancedEquiv q hq n).symm y) := by
+      = ofLimₐ K q (Ring.inverse q) n ((skeinBalancedEquiv q hq n).symm y) := by
     rw [AlgEquiv.symm_apply_eq, colimEquiv_ofLim, AlgEquiv.apply_symm_apply]
   rw [this, trT_ofLim]
 
 theorem coxeterMarkovTrace_z :
-    (coxeterMarkovTrace hq hq1).z = q ^ 3 / (q ^ 2 + 1) := rfl
+    (coxeterMarkovTrace hq hq1).z = q ^ 3 * Ring.inverse (q ^ 2 + 1) := rfl
 
 /-- **`TowerSpan`** on the Coxeter-presentation Hecke tower. -/
 theorem towerSpan_coxeter : TowerSpan (coxeterMarkovTrace hq hq1) :=

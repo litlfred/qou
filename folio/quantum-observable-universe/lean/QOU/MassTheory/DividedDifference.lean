@@ -26,7 +26,7 @@ namespace QOU.Mass.DividedDifference
 open Finset Polynomial
 
 /-- Divided difference of `g` on the node set `S`. -/
-noncomputable def dd (S : Finset ℚ) (g : ℚ → ℚ) : ℚ :=
+def dd (S : Finset ℚ) (g : ℚ → ℚ) : ℚ :=
   ∑ s ∈ S, g s * (∏ t ∈ S.erase s, (s - t))⁻¹
 
 lemma dd_congr (S : Finset ℚ) {g g' : ℚ → ℚ} (h : ∀ s ∈ S, g s = g' s) : dd S g = dd S g' := by
@@ -70,7 +70,7 @@ lemma dd_insert (S : Finset ℚ) (hS : S.Nonempty) {a : ℚ} (ha : a ∉ S) (g :
     have hsa : s - a ≠ 0 := sub_ne_zero.mpr (fun h => ha (h ▸ hs))
     have has : a - s ≠ 0 := sub_ne_zero.mpr (fun h => ha (h.symm ▸ hs))
     have : (a - s)⁻¹ = -(s - a)⁻¹ := by rw [← neg_sub, inv_neg]
-    rw [this]; field_simp; ring
+    rw [this, div_eq_mul_inv]; ring
   rw [sum_congr rfl hsub, sum_add_distrib, ← mul_sum, pf]
   ring
 
@@ -153,7 +153,7 @@ def ec (R : Finset ℚ) : ℕ → ℚ
   | _ => 0
 
 /-- `T S R i = dd_S (x^i ∏_{r∈R} (x - r))`. -/
-noncomputable def T (S R : Finset ℚ) (i : ℕ) : ℚ := dd S (fun x => x ^ i * ∏ r ∈ R, (x - r))
+def T (S R : Finset ℚ) (i : ℕ) : ℚ := dd S (fun x => x ^ i * ∏ r ∈ R, (x - r))
 
 lemma T_insert (S R : Finset ℚ) {r : ℚ} (hr : r ∉ R) (i : ℕ) :
     T S (insert r R) i = T S R (i + 1) - r * T S R i := by
@@ -196,11 +196,11 @@ theorem T_closed (S : Finset ℚ) (hS : S.Nonempty) (R : Finset ℚ) :
 /-! ### Branching weights on a beta-set -/
 
 /-- Weight of adding a box at bead `b` (ratio `w(B ∖ b ∪ (b+1)) / w(B)`). -/
-noncomputable def wUp (S : Finset ℚ) (b : ℚ) : ℚ :=
+def wUp (S : Finset ℚ) (b : ℚ) : ℚ :=
   (b + 1)⁻¹ * ∏ c ∈ S.erase b, ((b + 1 - c) / (b - c))
 
 /-- Weight of removing a box at bead `b` (ratio `n · w(B ∖ b ∪ (b-1)) / w(B)`). -/
-noncomputable def wDown (S : Finset ℚ) (b : ℚ) : ℚ :=
+def wDown (S : Finset ℚ) (b : ℚ) : ℚ :=
   b * ∏ c ∈ S.erase b, ((b - 1 - c) / (b - c))
 
 /-- Up-nodes: `R = {c - 1 : c ∈ S, c ≠ 0}`. -/
@@ -230,8 +230,10 @@ lemma wUp_eq (S : Finset ℚ) (h0 : (0 : ℚ) ∈ S) (hpos : ∀ s ∈ S, 0 ≤ 
       (insert_erase (mem_erase.mpr ⟨hb0, hb⟩)).symm
     rw [e1, e2, prod_insert (notMem_erase _ _), prod_insert (notMem_erase _ _),
       erase_right_comm]
-    field_simp
-    ring_nf
+    have hp : ∏ x ∈ (S.erase 0).erase b, (b - (x - 1)) = ∏ x ∈ (S.erase 0).erase b, (b + 1 - x) :=
+      prod_congr rfl (fun x _ => by ring)
+    rw [hp, sub_zero, ← mul_assoc, inv_mul_cancel₀ hb1]
+    ring
 
 lemma wDown_eq (S : Finset ℚ) {b : ℚ} (hb : b ∈ S) :
     wDown S b = -(b * ∏ r ∈ downNodes S, (b - r)) * (∏ c ∈ S.erase b, (b - c))⁻¹ := by

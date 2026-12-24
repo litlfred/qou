@@ -1,0 +1,55 @@
+150 II, 1. Historische Einleitung.
+
+über die Jacobi’schen Gleichungen sechsten Grades angestellt haben*).
+Bemerken wir vorab das Folgende. Wo immer zwei Forscher, gleich-
+zeitig und auf einander Bezug nehmend, über denselben Gegenstand
+gearbeitet haben, ist es schwierig zu sondern, was zuerst von dem
+einen, was von dem anderen gefunden sein mag. Das chronologi-
+sche Verfahren, welches auf das Datum der einzelnen Publicationen
+zurückgeht, ist gewiss nicht immer zutreffend; aber es ist schliesslich
+das einzige, welches mit einiger Sicherheit gehandhabt werden kann.
+In diesem Sinne soll dasselbe nunmehr zu Grunde gelegt werden. Ich
+beginne mit Besprechung der Arbeiten, welche Herr Brioschi im ersten
+Bande der Annali di Matematica (Serie I, 1858) publieirt hat.
+
+Nachdem Herr Brioschi daselbst zunächst die Angaben Jacobi’s
+bewiesen**), beschäftigt er sich mit der wirklichen Aufstellung der
+allgemeinen Jacobi’schen Gleichung sechsten Grades. Sein Resultat
+ist das folgende***). Es seien A,, A;, A, die drei Grössen, welche
+n= 5 entsprechend in (13) auftreten; es sei ferner:
+
+A=A)+ AA,
+
+B= 8Ay'A,A, ur 2A ArAy + AA, — A,(Ar? + AP),
+(19) 0 = 320A PA, PA? — 160A,tA,FAz? + 20 AA Ay: + GA,SA,>
+
+— 4A, (A)? + A,P) (32A,t — 20 Ay’A,A, + 5A,?A,?)
+HA LHAM.
+
+Dann wird .die allgemeine Jacob’sche Gleichung sechsten Grades nach-
+stehende sein:
+
+(20) («— A) —44A(@— AP +10 B@— AP —C@—A)+ (5 B’—AC)=0.
+
+Brioschi sucht ferner eine möglichst einfache Resolvente fünften
+Grades dieser Gleichung zu bilden und setzt zu diesem Zwecke zu-
+nächst), dem Vorgange von Hermite folgend:
+
+(21) yo 4) A) a — 3);
+
+bemerkt dann aber, an einen Brief von Hermite anknüpfend, dass be-
+reits die Quadratwurzel aus diesem Ausdrucke in den A rational ist
+und zu einer Gleichung fünften Grades Anlass gibtff). Sei x diese
+Quadratwurzel, so findet Brioschi für die fünf Werthe, deren x fähig
+ist, die folgenden Formeln:
+
+*) Man vergl. die Darstellung dieser Verhältnisse durch Hermite in dessen’
+bereits genannter Abhandlung: Sur Vequation du cinquieme degre, Comptes
+Rendus, insbesondere t. 62 (1866, 1) p. 245—247. "
+
+**) pag. 175 1. c. (Mai 1858).
+
+®es) pag. 256 1. c. (Juni 1858).
++) Ebenda.
+
++D pag. 326 1. c. (Sept. 1858).

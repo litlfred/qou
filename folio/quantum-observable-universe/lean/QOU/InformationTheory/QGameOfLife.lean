@@ -359,4 +359,41 @@ theorem qGameOfLife_stable :
 
 end ConventionDWellDefinedness
 
+/-! ## §4 — Capstone for `prop:q-game-of-life` -/
+
+section Capstone
+
+/-- **The `q`-Game of Life: reversibility and well-definedness** (`prop:q-game-of-life`, item 4 and
+the well-definedness condition). Over an ordered commutative ring `R` and any `R`-algebra `A`, with `q > 0`:
+
+* every finite schedule of Hecke crossings (`σ² = (q − q⁻¹)σ + 1`) is a unit of `A`, with inverse the
+  reversed schedule of `σ − (q − q⁻¹)` — reversibility from the quadratic relation alone;
+* a Hecke crossing equals its own inverse only at `q = q⁻¹` (faithful `A`), so the gate is not an
+  involution away from the classical point;
+* the cleared numerator and denominator of `P_{7,7}(q) = q³(q⁴+1)/(q²+1)²` are strictly positive;
+* the cleared `q`-AND numerator of `P_{7,6}(q)` vanishes exactly at `q = 1`, and its denominator
+  `2q(q²+1)²` is positive.
+
+Items 2 (universality at `q = 1`, cited), 3 (the rule circuit, a construction) and 5 (the bandwidth
+budget) are not part of this statement. -/
+theorem qGameOfLife_reversible_and_well_defined
+    {R A : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A] [Algebra R A]
+    (q : Rˣ) (hq : 0 < (q : R)) (gates : List A)
+    (hquad : ∀ g ∈ gates, g ^ 2 = ((q : R) - ((q⁻¹ : Rˣ) : R)) • g + 1)
+    (hinj : Function.Injective (algebraMap R A)) :
+    (qGameOfLifeAlgebraTick gates *
+        qGameOfLifeAlgebraTick ((gates.map (heckeCrossingInv q)).reverse) = 1 ∧
+      IsUnit (qGameOfLifeAlgebraTick gates)) ∧
+    (∀ σ : A, heckeCrossingInv q σ = σ ↔ (q : R) = ((q⁻¹ : Rˣ) : R)) ∧
+    (0 < toffoliDiagNumD (q : R) ∧ 0 < toffoliDiagDenD (q : R)) ∧
+    (toffoliQAndNumD (q : R) = 0 ↔ (q : R) = 1) ∧
+    0 < toffoliQAndDenD (q : R) :=
+  ⟨qGameOfLifeAlgebraTick_isUnit_of_heckeCrossings q gates hquad,
+   fun σ => heckeCrossing_involutive_iff_classical hinj q σ,
+   toffoliDiagD_pos_everywhere hq,
+   toffoliQAndD_eq_zero_iff_eq_one hq,
+   (toffoliQAndD_aux_and_den_pos hq).2⟩
+
+end Capstone
+
 end QOU.Information

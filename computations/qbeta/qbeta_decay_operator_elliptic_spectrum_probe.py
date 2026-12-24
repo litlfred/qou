@@ -94,7 +94,6 @@ spectrum (the formal content of the Step-21 error), and that the two models
 differ in kind on the measured data.
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -114,29 +113,29 @@ from hecke_core import build_nucleon_nf_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 40
 
-Q0 = q_at(mp.mp.dps)
-H = Q0 - 1 / Q0
-HBAR_Q = (Q0 - 1) / Q0
-B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
-U = B_SUB * HBAR_Q ** 2
-Z_C = mp.sqrt(Q0) / (1 + Q0)
-THETA_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
+with mp.workdps(max(40, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
+    H = Q0 - 1 / Q0
+    HBAR_Q = (Q0 - 1) / Q0
+    B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
+    U = B_SUB * HBAR_Q ** 2
+    Z_C = mp.sqrt(Q0) / (1 + Q0)
+    THETA_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
 
-ME = mp.mpf(str(C.M_E_MEV))
-QB = mp.mpf(str(C.Q_BETA_MEV))
-QA = ME * mp.fabs(Q0 ** 2 - 2 * Q0 - 1) * (Q0 + 1) / (2 * Q0 ** 3)
+    ME = mp.mpf(str(C.M_E_MEV))
+    QB = mp.mpf(str(C.Q_BETA_MEV))
+    QA = ME * mp.fabs(Q0 ** 2 - 2 * Q0 - 1) * (Q0 + 1) / (2 * Q0 ** 3)
 
-# The H_3 normal-form basis, as words in the generators. `e^-` (the electron) is
-# the longest element (closure: Hopf link, owner ruling 2026-11-21).
-WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
-BASIS_NAMES = ["gamma", "sigma_0", "sigma_1", "L+", "L-", "e^- (trefoil)"]
+    # The H_3 normal-form basis, as words in the generators. `e^-` (the electron) is
+    # the longest element (closure: Hopf link, owner ruling 2026-11-21).
+    WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
+    BASIS_NAMES = ["gamma", "sigma_0", "sigma_1", "L+", "L-", "e^- (trefoil)"]
 
-# The CODATA-2018 muon c_3, for the flagged coincidence only. SUPERSEDED value
-# (Step 16); carried here because that is the number theta lands near, and saying
-# so is part of reporting the coincidence honestly.
-C3_MUON_2018 = mp.mpf("2.02020024")
+    # The CODATA-2018 muon c_3, for the flagged coincidence only. SUPERSEDED value
+    # (Step 16); carried here because that is the number theta lands near, and saying
+    # so is part of reporting the coincidence honestly.
+    C3_MUON_2018 = mp.mpf("2.02020024")
 
 
 def block(shape, vec):
@@ -160,6 +159,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" the decay OPERATOR is elliptic — traces cannot see a spectrum")
@@ -332,14 +336,18 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out_p = HERE / "qbeta-decay-operator-elliptic-spectrum.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if all_passed else 1
 

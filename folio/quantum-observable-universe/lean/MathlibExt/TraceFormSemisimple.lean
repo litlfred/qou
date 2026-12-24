@@ -9,13 +9,13 @@ import Mathlib.RingTheory.Jacobson.Ideal
 Brick B3d (epic `qou-hnhg`, track 3): the keystone of Wenzl's
 semisimplicity criterion, as a general Mathlib statement.
 
-> **Theorem.**  A finite-dimensional algebra `A` over a field `K` whose
+> **Theorem.**  A finite algebra `A` over a reduced Artinian commutative ring `K` whose
 > **regular trace form** `regTraceForm K A x y = trace(L_{xy})` is
 > nondegenerate is a semisimple ring.
 
 Proof (assembled from the `TraceNilpotent` core):
 
-1. `A` is Artinian (finite-dimensional over a field), so its Jacobson
+1. `A` is Artinian (finite over an Artinian ring), so its Jacobson
    radical `Ring.jacobson A = Ideal.jacobson ⊥` is a **nilpotent** ideal
    (`IsArtinianRing.isNilpotent_jacobson_bot`).
 2. For `x` in that radical and any `y`, `y * x` lies in the radical (a
@@ -33,11 +33,11 @@ nondegeneracy with `[n]_q! ≠ 0` (bricks `qou-t2ot`/`qou-8irr`), turns
 the cited `WenzlCriterion` class into a theorem.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Algebra
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- **The regular trace form is symmetric/cyclic (sorry-free).**
     `B(x, y) = trace(L_x L_y) = trace(L_y L_x) = B(y, x)`. -/
@@ -48,13 +48,17 @@ theorem regTraceForm_comm (x y : A) :
   exact LinearMap.trace_mul_comm K (lmul K A x) (lmul K A y)
 
 /-- **Abstract semisimplicity from a nondegenerate regular trace form
-    (sorry-free).**  A finite-dimensional `K`-algebra whose regular trace
-    form is nondegenerate is a semisimple ring.  This is the general
+    (sorry-free).**  Over a reduced Artinian commutative ring `K` (a finite product of
+    fields), a finite `K`-algebra whose regular trace
+    form is nondegenerate is a semisimple ring. Both conditions on `K` are needed: with
+    `A = K` the form is `xy`, nondegenerate, while `ℤ` (not Artinian) and `ℤ/4` (not reduced)
+    are not semisimple.  This is the general
     engine behind Wenzl's / Geck–Pfeiffer's criterion. -/
 theorem isSemisimpleRing_of_regTraceForm_nondegenerate
+    [IsArtinianRing K] [IsReduced K] [Module.Finite K A]
     (h : ∀ x : A, (∀ y : A, regTraceForm K A x y = 0) → x = 0) :
     IsSemisimpleRing A := by
-  -- A finite-dimensional algebra over a field is an Artinian ring.
+  -- A finite algebra over an Artinian ring is an Artinian ring.
   haveI : IsArtinianRing A := IsArtinianRing.of_finite K A
   rw [IsArtinianRing.isSemisimpleRing_iff_jacobson, eq_bot_iff]
   -- The Jacobson radical is nilpotent (A is Artinian).
@@ -76,4 +80,4 @@ theorem isSemisimpleRing_of_regTraceForm_nondegenerate
     exact Ideal.mem_bot.mp hmem
   exact regTraceForm_eq_zero_of_mul_isNilpotent hnil
 
-end QOU.MathlibExt
+end MathlibExt

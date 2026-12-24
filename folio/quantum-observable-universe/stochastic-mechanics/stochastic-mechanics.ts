@@ -6,62 +6,43 @@ import { chapter, section } from "../../schema/builders";
  * The Markov trace $\mathrm{tr}_M$ that packages braid-word combinatorics
  * also admits an interpretation as a transition kernel of a stochastic
  * dynamics on the categorical state space. This chapter develops the
- * Nelson-style stochastic mechanics that emerges from the Markov trace,
- * including Itô / Fokker-Planck representations, diffusion processes on
- * the brane, and the classical limit recovering Brownian motion.
- *
- * Part IV chapter (Dynamics, Information, and Emergence). Consolidates
- * ~250 blocks of Markov / stochastic content currently scattered across
- * braids-and-knots and other chapters.
- *
- * Phase 6 scaffold (2026-05-25): chapter directory + manifest exist but
- * blocks not yet migrated.
+ * stochastic mechanics that emerges from the Markov trace, bar-involution
+ * parity decompositions, Temperley--Lieb Bratteli walks, and the classical
+ * and reverse limits of the deformed Hopf machinery.
  */
 export default chapter({
   title: "Stochastic Mechanics",
   label: "chap:stochastic-mechanics",
   sections: [
     section({
-      title: "Introduction",
-      label: "sec:stochastic-mechanics-intro",
-      blocks: ["stochastic-mechanics-intro"],
+      title: "The stochastic reading",
+      label: "sec:pilot-wave-scope",
+      renamedFrom: ["sec:stochastic-mechanics-intro"],
+      blocks: [
+        "stochastic-mechanics-intro",
+        "stochastic-mechanics-chapter-thread",
+        "gibbs-weight",
+        "vertex-factor",
+      ],
     }),
     section({
-      title: "Markov axioms and braid-link enumeration",
-      label: "sec:markov-axioms-braid-link",
+      title: "Leibniz bar decomposition of $c_5$",
+      label: "sec:bar-leibniz-c5-bratteli-walks",
+      renamedFrom: ["sec:markov-axioms-braid-link"],
       blocks: [
-        "intro-markov-axioms-braid-link",
-        "bar-involution-table1-data",
-        "bar-involution-table2-data",
-        "bar-involution-table3-data",
-        "bar-involution-table4-data",
-        "bar-involution-table5-data",
-        "bar-involution-table6-data",
-        "bar-involution-table7-data",
-        "bar-involution-table8-data",
-        "polynomial-bar-involution",
-        "polynomial-bar-involution-proof",
-        // Merged from the former auto-split "... : generation" [4] — an
-        // over-split that cut polynomial-bar-involution-table-data off
-        // its own block (polynomial-bar-involution). Small,
-        // strongly-related continuation -> merge (13+4=17, in band).
-        "markov-axioms-braid-link-li2q-phiq-bar-intro",
-        "polynomial-bar-involution-table-data",
+        "c5-leibniz-decomposition-intro",
         "c5-involution-leibniz-decomposition",
         "c5-involution-leibniz-decomposition-proof",
         "c5-involution-leibniz-decomposition-comparison",
         "c5-involution-leibniz-decomposition-interpretation",
-        "braid-group-n-strand-table3-data",
-        "tl-bratteli-walk",
-        "tl-bratteli-walk-proof",
+        "bar-involution-table3-data",
       ],
     }),
     section({
       title: "The Markov closure map and $c_k$ extraction",
       label: "sec:markov-axioms-braid-link-markov-closure-map",
       blocks: [
-        "markov-axioms-braid-link-markov-closure-map-intro",
-        "braid-group-n-strand-table1-data",
+        "markov-closure-ck-extraction-intro",
         "F3-eps6-leading-eq-neg-2b-cubed",
         "markov-closure-map-axiomatic",
         "braid-group-n-strand-table2-data",
@@ -71,69 +52,27 @@ export default chapter({
       ],
     }),
     section({
-      title: "Classical limit: construction",
-      label: "sec:classical-limit-construction",
+      title: "The Reeb infinitesimal and motivic-Galois braid commutation",
+      label: "sec:reeb-infinitesimal-galois-braid-commutation",
       blocks: [
-        "classical-limit-intro",
-        "classical-limit-functor",
-        "classical-limit-functor-remark",
-        "classical-limit-adelic-assembly",
-        "quantum-gap-collapse",
-        "classical-limit-obstruction",
-        "classical-limit-obstruction-remark",
-        "classical-limit-obstruction-properties",
-        "classical-limit-topology-free",
-        "classical-shadow-of-the-substrate",
-        "wigner-axiom",
-        "qou-obstruction-reduction",
-        "qou-obstruction-reduction-proof",
-        "qou-obstruction-reduction-interpretation",
-        "qou-obstruction-reduction-table4-data",
-        "qou-obstruction-reduction-table3-data",
-        "qou-obstruction-reduction-table2-data",
-        "qou-obstruction-reduction-table1-data",
-        "skein-resolution-obstruction",
-        "surreal-notation-cheat-sheet",
-        "surreal-notation-cheat-sheet-table-data",
-        "reeb-epsilon",
-        "reeb-epsilon-remark",
-        "q-from-epsilon",
-        "q-from-epsilon-remark",
-        "q-from-epsilon-rationale",
+        "reeb-infinitesimal-galois-braid-commutation-intro",
         "joint-galois-braid-figure-8-verified",
         "joint-galois-braid-figure-8-verified-proof",
         "joint-galois-braid-figure-8-verified-interpretation",
-        "joint-galois-braid-discharged",
-        "joint-galois-braid-discharged-proof",
-        "joint-galois-braid-discharged-interpretation",
       ],
     }),
     section({
-      title: "Classical limit: implications",
-      label: "sec:classical-limit-implications",
+      title: "Lusztig canonical basis, the AJ correspondence, and the reverse limit",
+      label: "sec:canonical-basis-reverse-limits",
+      renamedFrom: ["sec:stochastic-mechanics-orphan-reconnect", "sec:classical-limit-implications"],
       blocks: [
-        "classical-limit-implications-intro",
-        "graded-baer-star-Hq",
-        "two-filtration-bridge-small-cases",
-        "two-filtration-bridge-small-cases-table-data",
-        "classical-riemann-zeta",
-        "classical-riemann-zeta-remark",
-        "adelic-reeb-restricted-product",
-        "adelic-reeb-restricted-product-proof",
-        "adelic-tate-squeeze",
-        "adelic-tate-motivic-dual",
-        "outro-substrate-arithmetic",
-      ],
-    }),
-    section({
-      title: "Classical and reverse limits of the $q$-machinery",
-      label: "sec:stochastic-mechanics-orphan-reconnect",
-      blocks: [
-        "stochastic-mechanics-orphan-reconnect-intro",
+        "canonical-basis-reverse-limits-intro",
         "lusztig-canonical-basis-q-eq-1",
         "phi-q-aj-machinery-identification",
         "phi-q-aj-machinery-identification-details",
         "reverse-limit-q-to-infinity",
+        "jackson-depth-filtration",
+        "graded-baer-star-Hq",
         "outro-stochastic-mechanics",
       ],
     }),

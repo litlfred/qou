@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "bettin-conrey2013",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1111.0931v2.pdf",
+  "sha256": "ee472e78ff606211e83c236f5fe9ce6980969df6fc52da9959216e9b9cd260b1"
+ },
+ "provenance": {
+  "title": "Period functions and cotangent sums",
+  "authors": "Sandro Bettin; Brian Conrey",
+  "year": 2013
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

@@ -36,7 +36,7 @@ III.2.4.
 
 universe w
 
-namespace QOU.MathlibExt.StackGerbe
+namespace StackGerbe
 
 open CategoryTheory Opposite
 
@@ -186,4 +186,4 @@ noncomputable def descentIso : P.carrier ≅ twistedPresheaf (transition P s) :=
     funext p
     exact descentMap_natural P s hA f.unop p)
 
-end QOU.MathlibExt.StackGerbe
+end StackGerbe

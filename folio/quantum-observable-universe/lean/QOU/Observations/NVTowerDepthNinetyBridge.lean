@@ -40,14 +40,6 @@ tower_depth_m_e_to_v_is_ninety`) with **`0 sorry`**, **standard 3 axioms only**,
    - the classical `q = 1` electromagnetic force-carrier Clebsch–Gordan dimension
      `[9]₁ [10]₁ = 18 + 16 + 14 + 12 + 10 + 8 + 6 + 4 + 2 = 90`.
 
-3. **Unconditional Proton-Pinned Integer-Depth Minimizer Theorem (`ninety_unique_integer_depth_proton_q0`):**
-   Proves over `ℚ` (`0 Real.*`, `0` CODATA literals) that across the proton-pinned `q₀^{(p)}`
-   enclosure `[554989/500000, 1109979/1000000]` and weak-to-electron model ratio box
-   `R_ve ∈ [481839, 481841]` (derived from `ElectroweakConditionalDischarge`'s `ewNvProtonCut`),
-   **`L = 90` is the UNIQUE natural number `L : ℕ`** satisfying `|40 * q^L - R_ve| ≤ (5 / 100) * R_ve`
-   (specifically within `0.6%`, whereas every `L ≤ 89` undershoots by `> 10.4%` and every `L ≥ 91`
-   overshoots by `> 10.3%`).
-
 -- Ref: [leitner2026] conj:n-v-tower-depth-ninety, bean qou-lyp3
 -- Ref: [edge1978] Edge, Bring's curve, J. London Math. Soc. 1978
 -/
@@ -58,7 +50,7 @@ namespace QOU.Observations
 
 open QOU.BringRegularMap (A S)
 open QOU.BringsSurface.BringMapChain (σ α orderOf_AS numCycles_σ numCycles_α bring_chi)
-open QOU.RiemannSurface.CombinatorialMapEuler (numCycles)
+open CombinatorialMapEuler (numCycles)
 open QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge (bringFiniteEuler)
 
 /-! ## §1 Three-Way Structural Coincidence of `90` on Bring's `{5, 4}` Regular Map -/
@@ -201,71 +193,7 @@ def canonicalFiveCycleTowerWitness :
     change 18 * (i.val + 1) - 18 * i.val = 2 * 3 ^ 2
     omega
 
-/-! ## §3 Unconditional Proton-Pinned Integer-Depth Minimizer Theorem (`0 Real.*`, `0` CODATA Literals) -/
-
-/-- **Unique Integer-Depth Theorem at Proton-Pinned `q₀^{(p)}` (`ninety_unique_integer_depth_proton_q0`):**
-For every `q : ℚ` inside the proton-pin bracket `[554989/500000, 1109979/1000000]` (`[1.109978, 1.109979]`)
-and every model weak-to-electron ratio `R_ve ∈ [481839, 481841]` (derived from `ewNvProtonCut`):
-1. At `L = 90`, `|40 * q ^ 90 - R_ve| ≤ (6 / 1000) * R_ve` (`< 0.6%`, specifically `-0.5806%`);
-2. For every `L ≤ 89`, `40 * q ^ L < (9 / 10) * R_ve` (`> 10%` undershoot);
-3. For every `91 ≤ L`, `(11 / 10) * R_ve < 40 * q ^ L` (`> 10%` overshoot);
-4. **`L = 90` is the UNIQUE natural number `L : ℕ`** satisfying `|40 * q ^ L - R_ve| ≤ (5 / 100) * R_ve`. -/
-theorem ninety_unique_integer_depth_proton_q0
-    (q R_ve : ℚ)
-    (hq_lo : 554989 / 500000 ≤ q)
-    (hq_hi : q ≤ 1109979 / 1000000)
-    (hR_lo : 481839 ≤ R_ve)
-    (hR_hi : R_ve ≤ 481841) :
-    |40 * q ^ 90 - R_ve| ≤ (6 / 1000) * R_ve ∧
-    (∀ L : ℕ, L ≤ 89 → 40 * q ^ L < (9 / 10) * R_ve) ∧
-    (∀ L : ℕ, 91 ≤ L → (11 / 10) * R_ve < 40 * q ^ L) ∧
-    (∀ L : ℕ, |40 * q ^ L - R_ve| ≤ (5 / 100) * R_ve ↔ L = 90) := by
-  have hq0 : (0 : ℚ) ≤ q := by linarith
-  have hq1 : (1 : ℚ) ≤ q := by linarith
-  have h90_lo : (479019 : ℚ) < 40 * q ^ 90 := by
-    have hpow : (554989 / 500000 : ℚ) ^ 90 ≤ q ^ 90 :=
-      pow_le_pow_left₀ (by norm_num) hq_lo 90
-    have hnum : (479019 : ℚ) < 40 * (554989 / 500000 : ℚ) ^ 90 := by norm_num
-    linarith
-  have h90_hi : 40 * q ^ 90 < (479059 : ℚ) := by
-    have hpow : q ^ 90 ≤ (1109979 / 1000000 : ℚ) ^ 90 :=
-      pow_le_pow_left₀ hq0 hq_hi 90
-    have hnum : 40 * (1109979 / 1000000 : ℚ) ^ 90 < (479059 : ℚ) := by norm_num
-    linarith
-  have h89_hi : 40 * q ^ 89 < (431593 : ℚ) := by
-    have hpow : q ^ 89 ≤ (1109979 / 1000000 : ℚ) ^ 89 :=
-      pow_le_pow_left₀ hq0 hq_hi 89
-    have hnum : 40 * (1109979 / 1000000 : ℚ) ^ 89 < (431593 : ℚ) := by norm_num
-    linarith
-  have h91_lo : (531701 : ℚ) < 40 * q ^ 91 := by
-    have hpow : (554989 / 500000 : ℚ) ^ 91 ≤ q ^ 91 :=
-      pow_le_pow_left₀ (by norm_num) hq_lo 91
-    have hnum : (531701 : ℚ) < 40 * (554989 / 500000 : ℚ) ^ 91 := by norm_num
-    linarith
-  have habs90 : |40 * q ^ 90 - R_ve| ≤ (6 / 1000) * R_ve := by
-    rw [abs_le]
-    constructor <;> linarith
-  have hlt89 : ∀ L : ℕ, L ≤ 89 → 40 * q ^ L < (9 / 10) * R_ve := by
-    intro L hL
-    have hmono : q ^ L ≤ q ^ 89 := pow_le_pow_right₀ hq1 hL
-    linarith
-  have hgt91 : ∀ L : ℕ, 91 ≤ L → (11 / 10) * R_ve < 40 * q ^ L := by
-    intro L hL
-    have hmono : q ^ 91 ≤ q ^ L := pow_le_pow_right₀ hq1 hL
-    linarith
-  refine ⟨habs90, hlt89, hgt91, fun L => ?_⟩
-  constructor
-  · intro hclose
-    rw [abs_le] at hclose
-    by_contra hne
-    rcases Nat.lt_or_gt_of_ne hne with hlt | hgt
-    · have hle : L ≤ 89 := by omega
-      have hbad := hlt89 L hle
-      linarith
-    · have hge : 91 ≤ L := by omega
-      have hbad := hgt91 L hge
-      linarith
-  · rintro rfl
-    linarith [habs90]
+-- §3 `ninety_unique_integer_depth_proton_q0` (an integer-depth evaluation at a q₀ window) is retired to
+-- the Recycle Bin: fsh-guts/deprecated/lean-q0-window-2026-12-07 (bin commit 771c48bcf); owner card 2026-12-07.
 
 end QOU.Observations

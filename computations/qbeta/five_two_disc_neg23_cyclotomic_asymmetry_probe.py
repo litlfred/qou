@@ -72,7 +72,6 @@ from __future__ import annotations
 
 import datetime as _dt
 from fractions import Fraction
-import json
 import os
 import sys
 
@@ -191,12 +190,11 @@ def main() -> None:
     # Part 2: Closed-form bar-odd projection in K_{5_2} * Q(sqrt(-23))
     # -----------------------------------------------------------------------
     # High-precision roots of x^3 - 2x^2 + 3x - 1 = 0
-    roots = mp.polyroots([1, -2, 3, -1], maxsteps=200, extraprec=100)
-    r_real = [r for r in roots if abs(mp.im(r)) < mp.mpf("1e-50")]
-    r_cplx = [r for r in roots if r not in r_real]
-    xi0 = mp.re(r_real[0])
-    xi1 = [r for r in r_cplx if mp.im(r) > 0][0]
-    xi2 = [r for r in r_cplx if mp.im(r) < 0][0]
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    roots = all_roots_mp([1, -2, 3, -1])
+    xi0, xi1, xi2 = roots  # real, Im > 0, Im < 0
 
     # Verify (xi_1 - xi_2) / i = ((10*xi_0^2 - 17*xi_0 + 18) / 23) * sqrt(23)
     # Note: 10*xi_0^2 - 17*xi_0 + 18 = 23 / (3*xi_0^2 - 4*xi_0 + 3) > 0, so
@@ -473,14 +471,18 @@ def main() -> None:
         os.path.dirname(__file__),
         "five-two-disc-neg23-cyclotomic-asymmetry.witness.json",
     )
-    with open(out_path, "w", encoding="utf-8") as fh:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False
-        )
-        json.dump(witness, fh, indent=2)
-        fh.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False
+    )
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_path,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
 
     print(f"disc(K_5_2) = {disc_x}, disc(Alex_5_2) = {disc_alex}")
     print(f"1-loop GSWZ odd datum Im(P_1^sigma1 - P_1^sigma2) = {mp.nstr(im_delta_p1, 16)}")

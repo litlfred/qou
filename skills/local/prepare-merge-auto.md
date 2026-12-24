@@ -4,6 +4,8 @@ description: Full autonomous prepare-merge → resolve → merge pipeline. Coord
 roles:
   - collaborator
   - owner
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /prepare-merge-auto — Autonomous merge pipeline
@@ -33,10 +35,10 @@ Runs the full `/prepare-merge` workflow PLUS:
 
 This skill composes directly with the platform SDLC merge architecture; read these alongside this file:
 
-- **Merge Steward Watch Loop (`merge-manager-watch.bpmn`):** [`folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md`](../../folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md)
-- **Merge Queue & Merge Train (`Process_MergeTrain` + `merge-overlap`):** [`folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-queue.md`](../../folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-queue.md) and [`folio-assistant/cat-harness-tools/scripts/merge-overlap.ts`](../../folio-assistant/cat-harness-tools/scripts/merge-overlap.ts) (`bun run cat merge:overlap`)
-- **Merge to `main` Gate (`Process_MergeToMain`):** [`folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-to-main.md`](../../folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-to-main.md)
-- **Declared Conflict Patterns & Refusal Hand-Back (`Process_MergeRefusal`):** [`folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-conflict-patterns.md`](../../folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-conflict-patterns.md)
+- **Merge Steward Watch Loop (`merge-manager-watch.bpmn`):** [`cat-harness:sdlc/skills/sdlc-core/merge-manager-watcher.md`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-manager-watcher.md)
+- **Merge Queue & Merge Train (`Process_MergeTrain` + `merge-overlap`):** [`cat-harness:sdlc/skills/sdlc-core/merge-queue.md`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-queue.md) and [`cat-harness-tools/scripts/merge-overlap.ts`](../../cat-harness-tools/scripts/merge-overlap.ts) (`bun run cat merge:overlap`)
+- **Merge to `main` Gate (`Process_MergeToMain`):** [`cat-harness:sdlc/skills/sdlc-core/merge-to-main.md`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-to-main.md)
+- **Declared Conflict Patterns & Refusal Hand-Back (`Process_MergeRefusal`):** [`cat-harness:sdlc/skills/sdlc-core/merge-conflict-patterns.md`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-conflict-patterns.md)
 - **Mandatory Swarm Launch Briefing:** [`swarm-sibling-launch.md`](swarm-sibling-launch.md)
 
 ### 1. Only the Active `merge-steward` Merges onto `main`
@@ -51,7 +53,7 @@ This skill composes directly with the platform SDLC merge architecture; read the
 
 When `>= 2` Ready PRs are queued, the `merge-steward` MUST NOT rebase, sweep, and rebuild `main` $N$ separate times sequentially. Instead, execute `Process_MergeTrain`:
 
-1. **Overlap Partition (`merge-overlap`):** Run `bun run cat merge:overlap` (`folio-assistant/cat-harness-tools/scripts/merge-overlap.ts`) over the open Ready PRs to classify authored vs generated/additive paths and partition admissible PRs into mutually independent batches of **`4–8` PRs** on **`merge-train/<base>-<n>`** (broadcasting `hold` to pushing siblings before assembling/landing the train, and `done` when finished per `merge-manager-watcher.md`).
+1. **Overlap Partition (`merge-overlap`):** Run `bun run cat merge:overlap` (`cat-harness-tools/scripts/merge-overlap.ts`) over the open Ready PRs to classify authored vs generated/additive paths and partition admissible PRs into mutually independent batches of **`4–8` PRs** on **`merge-train/<base>-<n>`** (broadcasting `hold` to pushing siblings before assembling/landing the train, and `done` when finished per `merge-manager-watcher.md`).
 2. **Stack Members & Regenerate Shared Additive Regions ONCE:** Merge each admitted member onto `merge-train/<base>-<n>` in priority/PR order (`--no-regen`), then reconcile and regenerate additive/generated regions **once** across the combined train:
    - `computations/q0_anchor_manifest.json` (additive union of producer entries, `+0` removals),
    - `folio/quantum-observable-universe/lean/QOU.lean` (sorted module umbrella imports),
@@ -402,7 +404,7 @@ do not skip it silently.
 ## Anti-patterns
 
 - Do NOT merge without resolving review comments (even if CI is green).
-- Do NOT squash unless the user explicitly says "squash" on this PR.
+- Do NOT squash, ever. Rebase-merge; a merge commit when GitHub refuses the rebase.
 - Do NOT wait on a Gemini review — Gemini Code Assist is sunset.
 - Do NOT **block** on a Copilot review — but do NOT skip reading it either.
   The "n=5, never enqueues" line that stood here is **refuted**; see the

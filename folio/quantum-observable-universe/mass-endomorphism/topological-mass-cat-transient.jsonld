@@ -26,7 +26,7 @@
     "brane-boundary",
     "mass-defect"
   ],
-  "leanRef": "qou:QOU.MassTheory.cat_transient_localises_blowup",
+  "leanRef": "qou:QOU.TopologicalMass.cat_transient_localises_blowup_unique",
   "text": "topological-mass-cat-transient.md",
   "provenance": "authored"
 }

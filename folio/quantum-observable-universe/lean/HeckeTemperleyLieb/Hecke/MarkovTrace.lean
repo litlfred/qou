@@ -148,7 +148,9 @@ The concrete traces satisfy (M3), for every Markov parameter `z`:
 (`markovTraceH2`, `markovTraceH3A`, `markovTraceH4A`). So `markov_trace_unique` applies:
 `markovTraceH4A_unique` says every (M3) trace on the tree's `H₄(q)` is the Ocneanu trace
 at its own `z`, and `mixMarkov_not_isMarkov` shows the counterexample trace above fails
-(M3). No `MarkovTrace` on `H_n(q)` is constructed for `n ≥ 5`. -/
+(M3). This file constructs no `MarkovTrace` for `n ≥ 5`; one exists for every `n`, built from the
+every-`z` Ocneanu trace, in `BraidKnotOctonion/MarkovTraceEveryStrandCount.lean`
+(`ocneanuMarkovTraceAllN`, with `IsMarkov`). -/
 
 section Uniqueness
 

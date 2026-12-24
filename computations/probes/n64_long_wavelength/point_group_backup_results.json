@@ -1,0 +1,17 @@
+{
+ "A_hypercubic": {
+  "order": 384,
+  "deg2_dim": 1,
+  "deg4_dim": 2
+ },
+ "B_S5_on_A4": {
+  "order": 120,
+  "deg2_dim": 1,
+  "deg4_dim": 2
+ },
+ "Bprime_S5xZ2_on_A4": {
+  "order": 240,
+  "deg2_dim": 1,
+  "deg4_dim": 2
+ }
+}

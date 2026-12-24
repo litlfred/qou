@@ -2,6 +2,8 @@
 name: calibration-and-fitting
 description: "QOU's instance of the fitting discipline: the model-by-default ruling, no fitting except CAL-1/2/3, the canonical derivation chain cheat sheet, and the ≈ convention with its surreal-equality form."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Calibration and fitting in QOU
@@ -357,7 +359,7 @@ When working on math-affecting code or content, **trace the change to a step in 
 > for C** and are kept as recorded — they need *scoping*, not correction; do
 > **not** "fix" them. **The ladder must be RE-DERIVED under D, and that is not
 > a z-swap** — `QOU.QBeta.decayLadder_zC_threeRow_ne_zero`
-> ([`MarkovZFullBarCondition.lean`](../../folio/quantum-observable-universe/lean/QOU/QBeta/MarkovZFullBarCondition.lean),
+> ([`MarkovZFullBarCondition.lean`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovZFullBarCondition.lean),
 > sorry-free) makes the C-frame ladder and the mass channel's three-row forcing
 > mutually exclusive, so substituting `z_D` into the existing ladder is not a
 > valid move. Until the re-derivation lands, treat every `c_k` conclusion —

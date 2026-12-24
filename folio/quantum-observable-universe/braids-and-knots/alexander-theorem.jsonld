@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Alexander's theorem: every oriented link is a closed braid",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-braid-closure",
     "papers/quantum-observable-universe/blocks/def-polygonal-link-type"
   ],
   "cites": [
@@ -26,7 +27,7 @@
     "classical",
     "link-type"
   ],
-  "leanRef": "qou:QOU.LinkCarrier.AlexanderTheorem",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.alexanderTheorem_linkTypes",
   "text": "alexander-theorem.md",
   "provenance": "authored"
 }

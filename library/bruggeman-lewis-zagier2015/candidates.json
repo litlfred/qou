@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "bruggeman-lewis-zagier2015",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/pfmw-coh130826.pdf",
+  "sha256": "721531b9c7915f009dad8cbd62d4067ca09818d52d615ddec8e2a2c2b6553c56"
+ },
+ "provenance": {
+  "title": "Period functions for Maass wave forms and cohomology",
+  "authors": "Roelof Bruggeman; John Lewis; Don Zagier",
+  "year": 2015
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

@@ -9,7 +9,7 @@ set_option autoImplicit false
 /-!
 # An explicit polygonal Hopf link, with cone linking number one
 
-Two triangles with integer vertices:
+Two triangles with integer vertices, over any linearly ordered commutative ring `𝕜`:
 
 * `hopfP = (0,0,0), (4,0,0), (0,4,0)`, in the plane `x₂ = 0`;
 * `hopfQ = (1,1,-2), (1,1,2), (-3,-1,1)`. Its first edge pierces the interior of `hopfP` at
@@ -39,35 +39,36 @@ namespace QOU.MathlibExt.PL
 
 open Polygon
 
-local notation "E3" => Fin 3 → ℝ
+variable (𝕜 : Type*) [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 /-- The first component: a triangle in the plane `x₂ = 0`. -/
-def hopfP : Polygon E3 where
+def hopfP : Polygon 𝕜 (Fin 3 → 𝕜) where
   n := 2
   two_le := le_rfl
   v := ![![0, 0, 0], ![4, 0, 0], ![0, 4, 0]]
 
 /-- The second component: a triangle threading `hopfP` once. -/
-def hopfQ : Polygon E3 where
+def hopfQ : Polygon 𝕜 (Fin 3 → 𝕜) where
   n := 2
   two_le := le_rfl
   v := ![![1, 1, -2], ![1, 1, 2], ![-3, -1, 1]]
 
 /-- The cone point. -/
-def hopfO : E3 := ![2, 1, 3]
+def hopfO : Fin 3 → 𝕜 := ![2, 1, 3]
 
 /-- A second cone point, on the other side of the plane of `hopfP`. -/
-def hopfO' : E3 := ![1, 2, -3]
+def hopfO' : Fin 3 → 𝕜 := ![1, 2, -3]
 
-@[simp] lemma vec3_two (a b c : ℝ) : (![a, b, c] : E3) 2 = c := rfl
-@[simp] lemma vec3_two' (a b c : E3) : (![a, b, c] : Fin 3 → E3) 2 = c := rfl
+@[simp] lemma vec3_two {𝕜 : Type*} (a b c : 𝕜) : (![a, b, c] : Fin 3 → 𝕜) 2 = c := rfl
+@[simp] lemma vec3_two' {𝕜 : Type*} (a b c : Fin 3 → 𝕜) :
+    (![a, b, c] : Fin 3 → Fin 3 → 𝕜) 2 = c := rfl
 
-lemma lkCone_hopf_unfold : lkCone hopfO hopfP hopfQ =
-    ∑ j : Fin 3, ∑ i : Fin 3, iota (hopfQ.v j) (hopfQ.v (finRotate 3 j)) hopfO
-      (hopfP.v i) (hopfP.v (finRotate 3 i)) := rfl
+lemma lkCone_hopf_unfold : lkCone (hopfO 𝕜) (hopfP 𝕜) (hopfQ 𝕜) =
+    ∑ j : Fin 3, ∑ i : Fin 3, iota ((hopfQ 𝕜).v j) ((hopfQ 𝕜).v (finRotate 3 j)) (hopfO 𝕜)
+      ((hopfP 𝕜).v i) ((hopfP 𝕜).v (finRotate 3 i)) := rfl
 
 /-- **The Hopf link has cone linking number one.** Exact evaluation of the nine crossings. -/
-theorem hopf_lkCone : lkCone hopfO hopfP hopfQ = 1 := by
+theorem hopf_lkCone : lkCone (hopfO 𝕜) (hopfP 𝕜) (hopfQ 𝕜) = 1 := by
   rw [lkCone_hopf_unfold]
   simp only [Fin.sum_univ_three]
   have r0 : finRotate 3 0 = 1 := by decide
@@ -81,7 +82,8 @@ theorem hopf_lkCone : lkCone hopfO hopfP hopfQ = 1 := by
 of `P`, no four of `p, q, o, o', a, b` are coplanar (`GenPos6`): the 15 orientations are
 explicit nonzero rationals. In particular `o` alone is generic for the cone over `P`. -/
 theorem hopf_genPos6 : ∀ (i j : Fin 3),
-    GenPos6 (hopfQ.v j) (hopfQ.v (hopfQ.next j)) hopfO hopfO' (hopfP.v i) (hopfP.v (hopfP.next i)) := by
+    GenPos6 ((hopfQ 𝕜).v j) ((hopfQ 𝕜).v ((hopfQ 𝕜).next j)) (hopfO 𝕜)
+      (hopfO' 𝕜) ((hopfP 𝕜).v i) ((hopfP 𝕜).v ((hopfP 𝕜).next i)) := by
   have r0 : finRotate 3 0 = 1 := by decide
   have r1 : finRotate 3 1 = 2 := by decide
   have r2 : finRotate 3 2 = 0 := by decide
@@ -92,12 +94,22 @@ theorem hopf_genPos6 : ∀ (i j : Fin 3),
     norm_num
 
 /-- The count from the second cone point, by cone-point independence. -/
-theorem hopf_lkCone' : lkCone hopfO' hopfP hopfQ = 1 := by
-  rw [← lkCone_indep hopfO hopfO' hopfP hopfQ hopf_genPos6, hopf_lkCone]
+theorem hopf_lkCone' : lkCone (hopfO' 𝕜) (hopfP 𝕜) (hopfQ 𝕜) = 1 := by
+  rw [← lkCone_indep (hopfO 𝕜) (hopfO' 𝕜) (hopfP 𝕜) (hopfQ 𝕜) (hopf_genPos6 𝕜),
+    hopf_lkCone]
 
 /-! ## The Hopf link as a polygonal link -/
 
-theorem hopfP_isSimple : hopfP.IsSimple := by
+variable {𝕜} in
+/-- The coordinates of a point of a segment. -/
+private lemma coord_of_mem_segment {p q x : Fin 3 → 𝕜} (hx : x ∈ segment 𝕜 p q) :
+    ∃ t : 𝕜, 0 ≤ t ∧ t ≤ 1 ∧ ∀ i, x i = (1 - t) * p i + t * q i := by
+  obtain ⟨a, b, ha, hb, hab, rfl⟩ := hx
+  refine ⟨b, hb, by linarith, fun i => ?_⟩
+  obtain rfl : a = 1 - b := by linarith
+  simp
+
+theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
   refine ⟨?_, fun i j hij => ?_⟩
   · intro i j hij
     fin_cases i <;> fin_cases j <;>
@@ -114,18 +126,18 @@ theorem hopfP_isSimple : hopfP.IsSimple := by
       simp [Polygon.next, Polygon.edge, hopfP] <;>
       (constructor
        · rintro ⟨h1, h2⟩
-         obtain ⟨t, ht0, ht1, hx⟩ := mem_segment_coord h1
-         obtain ⟨s, hs0, hs1, hy⟩ := mem_segment_coord h2
+         obtain ⟨t, ht0, ht1, hx⟩ := coord_of_mem_segment h1
+         obtain ⟨s, hs0, hs1, hy⟩ := coord_of_mem_segment h2
          have a0 := hx 0; have a1 := hx 1; have a2 := hx 2
          have b0 := hy 0; have b1 := hy 1; have b2 := hy 2
          simp at a0 a1 a2 b0 b1 b2
          funext k; fin_cases k <;> simp <;> linarith
        · rintro rfl
          first
-         | exact ⟨left_mem_segment ℝ _ _, right_mem_segment ℝ _ _⟩
-         | exact ⟨right_mem_segment ℝ _ _, left_mem_segment ℝ _ _⟩)
+         | exact ⟨left_mem_segment 𝕜 _ _, right_mem_segment 𝕜 _ _⟩
+         | exact ⟨right_mem_segment 𝕜 _ _, left_mem_segment 𝕜 _ _⟩)
 
-theorem hopfQ_isSimple : hopfQ.IsSimple := by
+theorem hopfQ_isSimple : (hopfQ 𝕜).IsSimple := by
   refine ⟨?_, fun i j hij => ?_⟩
   · intro i j hij
     fin_cases i <;> fin_cases j <;>
@@ -142,48 +154,50 @@ theorem hopfQ_isSimple : hopfQ.IsSimple := by
       simp [Polygon.next, Polygon.edge, hopfQ] <;>
       (constructor
        · rintro ⟨h1, h2⟩
-         obtain ⟨t, ht0, ht1, hx⟩ := mem_segment_coord h1
-         obtain ⟨s, hs0, hs1, hy⟩ := mem_segment_coord h2
+         obtain ⟨t, ht0, ht1, hx⟩ := coord_of_mem_segment h1
+         obtain ⟨s, hs0, hs1, hy⟩ := coord_of_mem_segment h2
          have a0 := hx 0; have a1 := hx 1; have a2 := hx 2
          have b0 := hy 0; have b1 := hy 1; have b2 := hy 2
          simp at a0 a1 a2 b0 b1 b2
          funext k; fin_cases k <;> simp <;> linarith
        · rintro rfl
          first
-         | exact ⟨left_mem_segment ℝ _ _, right_mem_segment ℝ _ _⟩
-         | exact ⟨right_mem_segment ℝ _ _, left_mem_segment ℝ _ _⟩)
+         | exact ⟨left_mem_segment 𝕜 _ _, right_mem_segment 𝕜 _ _⟩
+         | exact ⟨right_mem_segment 𝕜 _ _, left_mem_segment 𝕜 _ _⟩)
 
-theorem hopf_disjoint : Disjoint hopfP.carrier hopfQ.carrier := by
+theorem hopf_disjoint : Disjoint (hopfP 𝕜).carrier (hopfQ 𝕜).carrier := by
   rw [Set.disjoint_left]
   intro x hP hQ
   simp only [Polygon.carrier, Set.mem_iUnion] at hP hQ
   obtain ⟨i, hi⟩ := hP
   obtain ⟨j, hj⟩ := hQ
-  obtain ⟨t, ht0, ht1, hx⟩ := mem_segment_coord hi
-  obtain ⟨s, hs0, hs1, hy⟩ := mem_segment_coord hj
+  obtain ⟨t, ht0, ht1, hx⟩ := coord_of_mem_segment hi
+  obtain ⟨s, hs0, hs1, hy⟩ := coord_of_mem_segment hj
   have a0 := hx 0; have a1 := hx 1; have a2 := hx 2
   have b0 := hy 0; have b1 := hy 1; have b2 := hy 2
   fin_cases i <;> fin_cases j <;>
     simp [hopfP, hopfQ, Polygon.next] at a0 a1 a2 b0 b1 b2 <;> linarith
 
 /-- **The polygonal Hopf link**: components `hopfP` and `hopfQ`. -/
-def hopfLink : PolygonalLink E3 where
+def hopfLink : PolygonalLink 𝕜 (Fin 3 → 𝕜) where
   k := 2
-  comp := ![hopfP, hopfQ]
+  comp := ![hopfP 𝕜, hopfQ 𝕜]
   simple := by
     intro i
     fin_cases i
-    · exact hopfP_isSimple
-    · exact hopfQ_isSimple
+    · exact hopfP_isSimple 𝕜
+    · exact hopfQ_isSimple 𝕜
   disjoint := by
     intro i j hij
     fin_cases i <;> fin_cases j
     · exact absurd rfl hij
-    · exact hopf_disjoint
-    · exact hopf_disjoint.symm
+    · exact hopf_disjoint 𝕜
+    · exact (hopf_disjoint 𝕜).symm
     · exact absurd rfl hij
 
 /-- The cone count of `hopfLink`'s two components. -/
-theorem hopfLink_lkCone : lkCone hopfO (hopfLink.comp (0 : Fin 2)) (hopfLink.comp (1 : Fin 2)) = 1 := hopf_lkCone
+theorem hopfLink_lkCone : 
+    lkCone (hopfO 𝕜) ((hopfLink 𝕜).comp (0 : Fin 2)) ((hopfLink 𝕜).comp (1 : Fin 2)) = 1 :=
+  hopf_lkCone 𝕜
 
 end QOU.MathlibExt.PL

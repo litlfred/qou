@@ -76,6 +76,13 @@ future derivation to be checked AGAINST.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import subprocess
 import sys
@@ -97,15 +104,15 @@ from qou_mass._internal.hecke_characters import (  # noqa: E402
 from markov_weights_symbolic import y_lambda_symbolic  # noqa: E402
 
 DPS = 40
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-H = Q0 - 1/Q0
-Z_M = Q0**3 / (Q0**2 + 1)
-DELTA = (Q0 - 1)**2 * (1 - Q0**-4) / 3
-ONE, ZERO = mp.mpf(1), mp.mpf(0)
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    H = Q0 - 1/Q0
+    Z_M = Q0**3 / (Q0**2 + 1)
+    DELTA = (Q0 - 1)**2 * (1 - Q0**-4) / 3
+    ONE, ZERO = mp.mpf(1), mp.mpf(0)
 
-LETTERS = {"pp": (ONE, ZERO), "nn": (ONE, -H),
-           "pn": (ONE, -H*(ONE/2 - DELTA/4))}
+    LETTERS = {"pp": (ONE, ZERO), "nn": (ONE, -H),
+               "pn": (ONE, -H*(ONE/2 - DELTA/4))}
 
 _W: dict = {}
 _S: dict = {}
@@ -167,6 +174,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
     TOL = mp.mpf("1e-30")
@@ -209,8 +221,9 @@ def main() -> int:
     print("1. THE TEST — identical NON-TRIVIAL words on disjoint non-adjacent blocks")
     print("=" * 78)
     print("    W = s0 s1 s0  on {0,1};  W' = s3 s4 s3  on {3,4};  |1-3| = 2")
-    W = [(ONE, ZERO, 0), (ONE, ZERO, 1), (ONE, ZERO, 0)]
-    Wp = [(ONE, ZERO, 3), (ONE, ZERO, 4), (ONE, ZERO, 3)]
+    import named_braid_words as NBW  # noqa: E402
+    W = NBW.braid_word("s0 s1 s0", "triple", coeff=(ONE, ZERO))
+    Wp = NBW.braid_word("s3 s4 s3", "triple", coeff=(ONE, ZERO))
     tw, twp, tww = tr_M(6, W), tr_M(6, Wp), tr_M(6, W + Wp)
     rel = abs(tww/(tw*twp) - 1)
     print(f"    tr(W)  = {mp.nstr(tw, 22)}")
@@ -224,8 +237,8 @@ def main() -> int:
     bonds = {}
     print("\n    and with the physical bond letters, a repeated-generator chain per block:")
     for nm, (c, d) in LETTERS.items():
-        V = [(c, d, 0), (c, d, 1), (c, d, 0)]
-        Vp = [(c, d, 3), (c, d, 4), (c, d, 3)]
+        V = NBW.braid_word("s0 s1 s0", "triple", coeff=(c, d))
+        Vp = NBW.braid_word("s3 s4 s3", "triple", coeff=(c, d))
         x, y, xy = tr_M(6, V), tr_M(6, Vp), tr_M(6, V + Vp)
         r = abs(xy/(x*y) - 1)
         bonds[nm] = {"tr_V": mp.nstr(x, 20), "tr_VVp": mp.nstr(xy, 20),
@@ -292,7 +305,7 @@ def main() -> int:
                        "elapsed_sec": round(time.monotonic() - t0, 3)},
     }
     out = HERE / "qbeta-disjoint-support-factorisation.witness.json"
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwitness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

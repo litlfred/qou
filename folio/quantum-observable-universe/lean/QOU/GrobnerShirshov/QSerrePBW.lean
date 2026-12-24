@@ -207,7 +207,7 @@ section Basis
 variable (k : Type v) [Field k] (qs : QSerreRelations k)
 
 /-- `(c, a, n) ↦ F^c E^a K^n` is a bijection onto the normal words. -/
-noncomputable def pbwEquiv :
+def pbwEquiv :
     ℕ × ℕ × ℤ ≃ {m : Monomial SU2Gen //
       NormalFormMonomial degLexOrder (qSerreRewritingSystem k qs) m} where
   toFun p := ⟨pbwWord p.1 p.2.1 p.2.2,

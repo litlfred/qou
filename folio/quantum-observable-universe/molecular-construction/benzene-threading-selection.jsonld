@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-benzene-molecular-braid"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-benzene-threading-emergence",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-benzene-threading-emergence",
   "tags": [
     "benzene",
     "threading-link",

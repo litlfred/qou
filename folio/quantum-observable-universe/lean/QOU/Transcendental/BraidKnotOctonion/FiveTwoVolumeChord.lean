@@ -51,14 +51,16 @@
   -- Ref: [leitner2026] bean qou-52ch
 -/
 
-import QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower.AllAnglesGtTwoPiDivNine
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoAngleSum
 import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.LobSumNonneg
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
+import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine
 
 namespace QOU.Knot.FiveTwoVolumeChord
 
-open Real QOU.Archimedean QOU.Knot.FiveTwoVolume QOU.Knot.FiveTwoNinthPower
+open Real QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Knot.FiveTwoVolume QOU.Knot.FiveTwoNinthPower
 
 /-- Shorthand for the three dihedral angles. -/
 private noncomputable def a₁ : ℝ := fiveTwoTet.angle₁
@@ -109,7 +111,7 @@ private theorem f0 :
     QOU.Knot.Rivin.tetVolLine (π / 3) (π / 3) (π / 3) u v w 0 = Cl_2 (π / 3) := by
   unfold QOU.Knot.Rivin.tetVolLine
   simp only [zero_mul, add_zero]
-  have h := QOU.Archimedean.three_Lob_pi_div_three
+  have h := BlochWignerLobachevsky.three_Lob_pi_div_three
   unfold Lob at h ⊢
   linarith
 

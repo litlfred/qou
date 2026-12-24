@@ -1,3 +1,5 @@
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 
@@ -6,75 +8,22 @@ import Mathlib.Tactic.Ring
 
 **Lemma** ([`lem:topological-mass-cat-eigenspace`](../../../mass-endomorphism/topological-mass-cat-eigenspace.md)).
 
-Let `α = (∫_A ⊗ id) ∘ Δ ∘ ρ` be the categorical mass integrand of a
-closed cycle `ρ`. When the Frobenius pairing is compatible with the
-`*`-involution, the descent involution `τ̂_n` gives an orthogonal
-decomposition of `α` into descended and transient components:
+`E` is `End_C(A_{n+1})` with its Frobenius inner product (a complex inner
+product space), `F` the descended level, `ℓ : F → E` the ascent embedding and
+`𝔡 : E → F` the descent map with `𝔡 ∘ ℓ = id`, so `τ̂ = ℓ ∘ 𝔡` is idempotent.
+Under
 
-`m(ρ) = ‖tr(τ̂_n(α))‖ + ‖tr(α − τ̂_n(α))‖`.
+* (S) `τ̂` is self-adjoint, `⟪τ̂ x, y⟫ = ⟪x, τ̂ y⟫`,
 
-## 2026-09-03 — the docstring described a repair that was never made
+`α = τ̂α + (α − τ̂α)` is an orthogonal decomposition and
+`‖α‖² = ‖τ̂α‖² + ‖α − τ̂α‖²` (`cat_eigenspace_decomposition`).  For a linear
+trace `tr : E → ℂ` and `m(ρ) = ‖tr α‖`, if in addition
+`Re(tr(τ̂α) · conj(tr(α − τ̂α))) = 0` then
+`m(ρ)² = ‖tr(τ̂α)‖² + ‖tr(α − τ̂α)‖²` (`cat_eigenspace_mass_sq`).
+Orthogonality in `E` alone does not give the second identity
+(`trace_orthogonality_needed`).
 
-This module's own notes said:
-
-> *"the body is an **honest `sorry`** with a manuscript citation (§1a item
-> 2), not a self-assuming projection."*
-
-The body was `ctx.decomposition` — the projection — and the file contained no
-`sorry` at all.  Fifth file in this drain whose prose asserts the repair while
-the code does the opposite.
-
-Its neighbouring sentence is accurate and worth keeping, because it records
-that this file has been through one repair already: the version before that
-laundered `α = α_descended + α_transient` through a fictitious
-`intermediate_sum`.  So the history is tautology → projection-described-as-
-`sorry`, and both descriptions were written at the time of the code they
-describe.
-
-## `nrm` was a free function, so the statement was not about norms
-
-Beyond the projection: `α`, `tau_hat`, `tr`, `nrm` and `m_rho` were all class
-**fields**, so the instance chose them.  In particular `nrm : ℝ → ℝ` is an
-arbitrary function — nothing makes it a norm, sub-additive, or even
-non-negative — and `tr` likewise.  A `[CatEigenspaceDecompositionContext]`
-binder therefore assumed nothing, and the equation it carried was not a claim
-about traces and norms but about three unconstrained functions.
-
-## Disposition: name it, assert nothing (AGENTS.md §1a, disposition 3)
-
-`cat_eigenspace_decomposition` is now a **`Prop`-valued definition over
-caller-supplied data**, and two genuinely different things are separated:
-
-* `split_eq` — the **algebraic** identity `α = τ̂α + (α − τ̂α)`, proved by
-  `ring`. This is a tautology and is stated here **as** one, because it is
-  precisely what the pre-2026 version laundered as the lemma's content. It
-  holds for every `τ̂` whatever, so it says nothing about descent.
-* `transient_antiInvariant` — real content: if `τ̂` is additive on differences
-  and involutive, the transient component is **anti-invariant**,
-  `τ̂(α − τ̂α) = −(α − τ̂α)`. That is the eigenspace statement the lemma's name
-  promises, and it is proved sorry-free.
-* `not_cat_eigenspace_decomposition_of_free_data` — the norm-additivity
-  equation is refutable at free data, so a `sorry` over it would read as
-  "true, not yet proved" about something false.
-
-## What is still open, stated rather than implied
-
-**Norm-additivity itself.** This is the lemma's whole content, and it is
-**not** Pythagoras. Pythagoras for the `*`-compatible Frobenius pairing gives
-additivity of *squared* norms, `‖a + b‖² = ‖a‖² + ‖b‖²`. For two non-zero
-orthogonal vectors it forces the triangle inequality to be **strict**
-(`QOU.Torsion.norm_add_lt_of_inner_eq_zero`, PR #8581). An earlier version of
-this docstring called norm-additivity "Pythagoras"; that was wrong. Norm
-additivity holds iff the two trace values lie on a common ray
-(`QOU.Torsion.mass_decomposition_eq_iff`), i.e. share a sign or phase, and
-that is open (beans `qou-27ys`, `qou-tmeq`). It also cannot be stated honestly
-while `nrm` is an arbitrary `ℝ → ℝ`. Nothing in this file builds `α` from
-`(∫_A ⊗ id) ∘ Δ ∘ ρ`, the descent involution `τ̂_n`, the Frobenius trace, or the
-`*`-involution.
-
-**Base ring (§7c).** `ℝ`: the mass norm is an archimedean (real) norm.
-
-Bean `qou-z9ws`.
+**Base ring (§7c).** `ℂ` / `ℝ`: norms are archimedean.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-endomorphism/topological-mass-cat-eigenspace.md
 -/
@@ -105,25 +54,60 @@ theorem transient_antiInvariant {tau_hat : ℝ → ℝ}
     tau_hat (α - tau_hat α) = -(α - tau_hat α) := by
   rw [hsub, hinv]; ring
 
-/-- **Orthogonal decomposition of the categorical mass**
-([`lem:topological-mass-cat-eigenspace`]), as a proposition over
-caller-supplied data:
+section Orthogonal
 
-`m(ρ) = ‖tr(τ̂_n(α))‖ + ‖tr(α − τ̂_n(α))‖`.
+open ComplexConjugate
 
-**Named, not asserted.** Read the module docstring first: with `nrm` and `tr`
-arbitrary functions this is not yet a statement about norms or traces, and
-the norm-additivity that is the lemma's actual content is open. -/
+variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [AddCommGroup F]
+  [Module ℂ F]
+
+/-- The descent projection `τ̂ = ℓ ∘ 𝔡` is idempotent when `𝔡 ∘ ℓ = id`. -/
+theorem descent_proj_idem (ℓ : F →ₗ[ℂ] E) (𝔡 : E →ₗ[ℂ] F)
+    (hdl : ∀ y, 𝔡 (ℓ y) = y) (x : E) :
+    ℓ (𝔡 (ℓ (𝔡 x))) = ℓ (𝔡 x) := by
+  rw [hdl]
+
+/-- **Orthogonal decomposition** ([`lem:topological-mass-cat-eigenspace`],
+first identity).  Under (S), `τ̂α ⟂ α − τ̂α` and
+`‖α‖² = ‖τ̂α‖² + ‖α − τ̂α‖²`. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-endomorphism/topological-mass-cat-eigenspace.md
-def cat_eigenspace_decomposition (m_rho α : ℝ) (tau_hat tr nrm : ℝ → ℝ) : Prop :=
-  m_rho = nrm (tr (tau_hat α)) + nrm (tr (α - tau_hat α))
+theorem cat_eigenspace_decomposition (ℓ : F →ₗ[ℂ] E) (𝔡 : E →ₗ[ℂ] F)
+    (hdl : ∀ y, 𝔡 (ℓ y) = y)
+    (hS : ∀ x y : E, inner ℂ (ℓ (𝔡 x)) y = inner ℂ x (ℓ (𝔡 y))) (α : E) :
+    inner ℂ (ℓ (𝔡 α)) (α - ℓ (𝔡 α)) = 0 ∧
+      ‖α‖ ^ 2 = ‖ℓ (𝔡 α)‖ ^ 2 + ‖α - ℓ (𝔡 α)‖ ^ 2 := by
+  have horth : inner ℂ (ℓ (𝔡 α)) (α - ℓ (𝔡 α)) = (0 : ℂ) := by
+    rw [hS, map_sub, map_sub, hdl, sub_self, inner_zero_right]
+  refine ⟨horth, ?_⟩
+  have h := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
+    (ℓ (𝔡 α)) (α - ℓ (𝔡 α)) horth
+  rw [add_sub_cancel] at h
+  rw [sq, sq, sq]
+  exact h
 
-/-- **The decomposition is refutable at freely-chosen data**, which is why it
-is named rather than carried as a `sorry`.
+/-- **Mass in quadrature** (second identity).  With `m = ‖tr α‖` for a
+linear `tr`, and `Re(tr(τ̂α) · conj tr(α − τ̂α)) = 0`,
+`m² = ‖tr(τ̂α)‖² + ‖tr(α − τ̂α)‖²`. -/
+-- Ref: [leitner2026] quantum-observable-universe/mass-endomorphism/topological-mass-cat-eigenspace.md
+theorem cat_eigenspace_mass_sq (ℓ : F →ₗ[ℂ] E) (𝔡 : E →ₗ[ℂ] F) (tr : E →ₗ[ℂ] ℂ)
+    (α : E) (m : ℝ) (hm : m = ‖tr α‖)
+    (hre : (tr (ℓ (𝔡 α)) * conj (tr (α - ℓ (𝔡 α)))).re = 0) :
+    m ^ 2 = ‖tr (ℓ (𝔡 α))‖ ^ 2 + ‖tr (α - ℓ (𝔡 α))‖ ^ 2 := by
+  have hsplit : tr α = tr (ℓ (𝔡 α)) + tr (α - ℓ (𝔡 α)) := by
+    rw [← map_add, add_sub_cancel]
+  rw [hm, hsplit, Complex.sq_norm, Complex.sq_norm, Complex.sq_norm,
+    Complex.normSq_add, hre]
+  ring
 
-With every function constantly zero and `m(ρ) = 1` it reads `1 = 0`. -/
-theorem not_cat_eigenspace_decomposition_of_free_data :
-    ¬ cat_eigenspace_decomposition 1 0 (fun _ => 0) (fun _ => 0) (fun _ => 0) := by
-  simp [cat_eigenspace_decomposition]
+end Orthogonal
+
+/-- **The trace condition is needed.**  Scalars add in quadrature only when
+`Re(a · conj b) = 0`: for `a = b = 1` (the traces, under `tr(z, w) = z + w`,
+of the orthogonal vectors `(1, 0)`, `(0, 1)` of `ℂ²`),
+`‖a + b‖² = 4 ≠ 2 = ‖a‖² + ‖b‖²`. -/
+theorem trace_orthogonality_needed :
+    ‖(1 : ℂ) + 1‖ ^ 2 ≠ ‖(1 : ℂ)‖ ^ 2 + ‖(1 : ℂ)‖ ^ 2 := by
+  rw [Complex.sq_norm, Complex.sq_norm, Complex.normSq_add]
+  norm_num
 
 end QOU.TopologicalMass

@@ -4,7 +4,7 @@
 
 *Item 3.* A midpoint of degree $2c(x,y)$ contributes $c(x,y)^2/(2c(x,y)) = c(x,y)/2$ between $x$ and $y$, and the two midpoints of the pair restore $c(x,y)$.
 
-*Item 4.* The Schur complement at the centroid of the $5 \times 5$ Laplacian is checked entry by entry over a field: each old edge gets back $w \cdot w/(4w) = w/4$. Positivity of $g - w/4$ is $w < 4g$.
+*Item 4.* The Schur complement at the centroid of the $5 \times 5$ Laplacian is checked entry by entry over any commutative ring in which $w$ and $4$ are invertible: each old edge gets back $w \cdot w/(4w) = w/4$. Positivity of $g - w/4$ is $w < 4g$. For the star with $n$ equal legs, the centre has degree $nw > 0$, so the star–mesh formula of [the reduction proposition](#prop:kron-reduction), item 5, adds $w \cdot w/(nw) = w/n$ between any two corners; the tetrahedron is the case $n = 4$ of this count, and the triangle of item 2 the case $n = 3$.
 
 *Item 5.* The eliminated entry is $0 + c(a,p)\,c(p,b)/d_p > 0$.
 

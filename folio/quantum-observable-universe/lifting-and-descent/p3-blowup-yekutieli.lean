@@ -4,7 +4,7 @@ import Mathlib.Logic.Basic
 /-!
 # QOU.FluidDynamics.BlowupYekutieli — blowup as Yekutieli lifting obstruction
 
-**Proposition** ([`prop:blowup-yekutieli`](../../../quantum-observable-universe/lifting-and-descent/p3-blowup-yekutieli.md)).
+**Definition** ([`def:blowup-yekutieli`](../../../quantum-observable-universe/lifting-and-descent/p3-blowup-yekutieli.md)).
 
 The *unconditional reformulation* of NS regularity in the Yekutieli
 brane-tower framework: a velocity field is smooth **iff** every brane-tower
@@ -33,7 +33,7 @@ existence of a finite obstruction level `n*` at which lifting first fails.
   archimedean structure is used.
 
 -- Ref: [leitner2026] quantum-observable-universe/lifting-and-descent/p3-blowup-yekutieli.md
--- Ref: [yekutieli2010] https://doi.org/10.1007/s00029-010-0029-8
+-- Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
 -/
 
 namespace QOU.FluidDynamics
@@ -58,7 +58,7 @@ class BlowupYekutieli where
   smooth_iff_all_obstructions_vanish :
     smooth ↔ ∀ n : ℕ, obstruction n = 0
 
-/-- **Blowup as Yekutieli lifting obstruction** ([`prop:blowup-yekutieli`]).
+/-- **Blowup as Yekutieli lifting obstruction** ([`def:blowup-yekutieli`]).
 
     The two equivalences of the manuscript reformulation:
 

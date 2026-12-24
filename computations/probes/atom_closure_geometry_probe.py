@@ -53,6 +53,9 @@ bare container is the default here.
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -78,13 +81,16 @@ def _close(atom_canonical_crossings, spherogram, Z, N, inter, order, avg):
     """Markov-close the word and ask SnapPy for a hyperbolic structure."""
     crossings = atom_canonical_crossings(Z, N, include_inter=inter,
                                          intra_order=order)
+    from canonical_braid_crossings import sign_for_ctype  # noqa: PLC0415
     word: list[int] = []
     for gen, ctype in crossings:
         letter = gen + 1
-        if ctype == "sigma":
-            word.append(letter)
-        elif ctype == "sigma_inv":
-            word.append(-letter)
+        # Braid sign via the canonical encoding, 0 for BOTH averaged kinds
+        # (bean qou-odkf: it raises on an unknown ctype, where a private
+        # `elif` chain would have resolved it as an averaged letter).
+        sign = sign_for_ctype(ctype)
+        if sign:
+            word.append(sign * letter)
         elif avg == "+":
             word.append(letter)
         elif avg == "-":
@@ -126,7 +132,7 @@ def main() -> int:
     # Calibrate against a value the corpus proves elsewhere, before trusting
     # anything this probe says. Vol(4_1) = 2*Cl_2(pi/3), the muon anchor.
     fig8 = snappy.Manifold("4_1").volume()
-    if abs(float(fig8) - 2.0298832128) > 1e-6:
+    if abs(float(fig8) - _NI.VOL_4_1_10DP) > 1e-6:
         print(f"ABORT — SnapPy fig-8 sanity failed: {fig8}")
         return 1
     print(f"SnapPy calibrated: Vol(4_1) = {fig8} (corpus: 2.0298832128)\n")

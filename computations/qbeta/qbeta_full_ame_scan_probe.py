@@ -83,18 +83,19 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 30
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-QB = mp.mpf("0.78233340931")
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    from qou_substrate.constants import Q_NEUTRON_MEV_STR as _Q_N_STR  # noqa: E402  Q_beta(n) = m_n - m_p - m_e, one source (bean qou-q5pf)
+    QB = mp.mpf(_Q_N_STR)
 
-T_P = ((Q0**22 + Q0**20 + 2*Q0**18 + 2*Q0**16 + 3*Q0**14 + 2*Q0**12
-        + Q0**10 - Q0**8 - Q0**4 - Q0**2 - 1) / (4*Q0**9*(Q0**2 + 1)**2))
-T_N = ((Q0**18 - Q0**16 + 2*Q0**14 - 2*Q0**12 + 4*Q0**10 - 3*Q0**8
-        + 3*Q0**6 - 2*Q0**4 + Q0**2 - 1) / (4*Q0**9))
-B_PP = Q0**3 / (Q0**2 + 1)
-B_NN = 1 / (Q0**3 + Q0)
-B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
-         + Q0**2 - 2*Q0 + 1) / (12*Q0**5*(Q0**2 + 1)))
+    T_P = ((Q0**22 + Q0**20 + 2*Q0**18 + 2*Q0**16 + 3*Q0**14 + 2*Q0**12
+            + Q0**10 - Q0**8 - Q0**4 - Q0**2 - 1) / (4*Q0**9*(Q0**2 + 1)**2))
+    T_N = ((Q0**18 - Q0**16 + 2*Q0**14 - 2*Q0**12 + 4*Q0**10 - 3*Q0**8
+            + 3*Q0**6 - 2*Q0**4 + Q0**2 - 1) / (4*Q0**9))
+    B_PP = Q0**3 / (Q0**2 + 1)
+    B_NN = 1 / (Q0**3 + Q0)
+    B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
+             + Q0**2 - 2*Q0 + 1) / (12*Q0**5*(Q0**2 + 1)))
 
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
 
@@ -116,6 +117,11 @@ def delta_tr(Z: int, N: int):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 
@@ -258,17 +264,21 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out_p = HERE / "qbeta-full-ame-scan.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton",
-            q0_anchor_reason="experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin", q0_value=mp.nstr(Q0, 30))
-        # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
-        # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
-        json.dump(witness, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton",
+        q0_anchor_reason="experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin", q0_value=mp.nstr(Q0, 30))
+    # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
+    # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if ok else 1
 

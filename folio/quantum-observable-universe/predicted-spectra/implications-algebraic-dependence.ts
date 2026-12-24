@@ -15,7 +15,7 @@ export default remark({
   uses: [
     "rem:yekutieli-transcendence-shadow",
     "rem:formal-chain-transcendence",
-    "prop:cs-evaluation-faithfulness",
+    "conj:cs-evaluation-faithfulness",
   ],
   cites: ["yekutieli2010"],
   authorNotes: [

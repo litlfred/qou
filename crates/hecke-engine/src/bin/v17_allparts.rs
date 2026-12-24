@@ -8,15 +8,16 @@
 //
 // Usage: hecke-allparts Z1,N1 Z2,N2 --scan K
 
-use std::time::Instant;
 use std::collections::HashMap;
+use std::time::Instant;
 
-const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
-const MASS_RATIO_MU_E: f64 = 206.7682830;
+use rug::ops::Pow;
+use rug::Float;
 
-fn compute_q0() -> f64 {
-    let hbar_q = (VOL_FIGURE_EIGHT / MASS_RATIO_MU_E).sqrt();
-    1.0 / (1.0 - hbar_q)
+const PREC: u32 = 256;
+
+fn compute_q0() -> Float {
+    qou_constants::q0::muon(PREC)
 }
 
 // ════════════════════════════════════════════════════════════════
@@ -51,7 +52,7 @@ struct SYT {
 fn generate_syt_general(shape: &[usize]) -> Vec<SYT> {
     let n: usize = shape.iter().sum();
     let mut result = Vec::new();
-    let mut current_fill = vec![0usize; shape.len()]; // how many cells filled in each row
+    let mut current_fill = vec![0usize; shape.len()];
     let mut placement = Vec::with_capacity(n);
 
     fn recurse(
@@ -65,8 +66,6 @@ fn generate_syt_general(shape: &[usize]) -> Vec<SYT> {
         }
         for row in 0..shape.len() {
             if current_fill[row] >= shape[row] { continue; }
-            // Check: placing val in (row, current_fill[row]) must maintain column-strict
-            // i.e., if row > 0, the cell above (row-1, current_fill[row]) must be filled
             let col = current_fill[row];
             if row > 0 && current_fill[row - 1] <= col { continue; }
 
@@ -92,25 +91,15 @@ fn content(tab: &SYT, v: usize) -> i32 {
 fn swap_values(tab: &SYT, k: usize) -> Option<SYT> {
     let n = tab.placement.len();
     if k >= n { return None; }
-    // k and k+1 are 1-indexed; placement indices are k-1 and k
     let (r1, c1) = tab.placement[k - 1];
-    let (r2, c2) = tab.placement[k]; // value k+1
+    let (r2, c2) = tab.placement[k];
 
     let mut new_tab = tab.clone();
     new_tab.placement[k - 1] = (r2, c2);
     new_tab.placement[k] = (r1, c1);
 
-    // Check standardness: for every row, values must increase left-to-right
-    // and for every column, values must increase top-to-bottom
-    // Faster: only check the two swapped values
-    // Value k is now at (r2, c2), value k+1 is now at (r1, c1)
-    // k < k+1, so k must be in an earlier position (up-left) than k+1 (down-right)
-    // Standard: row-reading is increasing along rows and columns
-    // Just verify the full tableau
     for v in 1..=n {
         let (rv, cv) = new_tab.placement[v - 1];
-        // Check: any value v' < v in the same row must have col < cv
-        // Any value v' < v in the same col must have row < rv
         for w in 1..v {
             let (rw, cw) = new_tab.placement[w - 1];
             if rw == rv && cw >= cv { return None; }
@@ -122,18 +111,19 @@ fn swap_values(tab: &SYT, k: usize) -> Option<SYT> {
 }
 
 /// Seminormal form entry for transposition (k, k+1) in tableau tab.
-fn seminormal_entry_gen(tab: &SYT, k: usize, q: f64) -> (f64, Option<f64>) {
-    let qi = 1.0 / q;
-    let ha = q - qi;
+fn seminormal_entry_gen(tab: &SYT, k: usize, q: &Float) -> (Float, Option<Float>) {
+    let qi = Float::with_val(PREC, 1) / q;
+    let ha = Float::with_val(PREC, q - &qi);
     let d = content(tab, k + 1) - content(tab, k);
     if d == 0 { panic!("d=0"); }
-    if d == 1 { (q, None) }
+    if d == 1 { (q.clone(), None) }
     else if d == -1 { (-qi, None) }
     else {
-        let qd = q.powi(d);
-        let qdi = q.powi(-d);
+        let qd = Float::with_val(PREC, q.pow(d));
+        let qdi = Float::with_val(PREC, q.pow(-d));
         let diag = ha / (qd - qdi);
-        let off = (1.0 - diag * diag).max(0.0).sqrt();
+        let rad = Float::with_val(PREC, 1) - Float::with_val(PREC, &diag * &diag);
+        let off = if rad > 0 { rad.sqrt() } else { Float::with_val(PREC, 0) };
         (diag, Some(off))
     }
 }
@@ -143,32 +133,38 @@ fn seminormal_entry_gen(tab: &SYT, k: usize, q: f64) -> (f64, Option<f64>) {
 // ════════════════════════════════════════════════════════════════
 
 fn apply_crossing(
-    vec: &mut [f64], tabs: &[SYT],
+    vec: &mut [Float], tabs: &[SYT],
     tab_idx: &HashMap<SYT, usize>,
-    sweep: usize, d_coeff: f64, q: f64,
+    sweep: usize, d_coeff: &Float, q: &Float,
 ) {
     let dim = vec.len();
     let mut processed = vec![false; dim];
     for j in 0..dim {
         if processed[j] { continue; }
         let (diag, off) = seminormal_entry_gen(&tabs[j], sweep + 1, q);
-        let dj = diag + d_coeff;
+        let dj = Float::with_val(PREC, &diag + d_coeff);
         if let Some(ov) = off {
             if let Some(sw) = swap_values(&tabs[j], sweep + 1) {
                 if let Some(&j2) = tab_idx.get(&sw) {
                     if !processed[j2] {
-                        let (d2, _) = seminormal_entry_gen(&tabs[j2], sweep + 1, q);
-                        let dj2 = d2 + d_coeff;
-                        let ov2 = seminormal_entry_gen(&tabs[j2], sweep + 1, q).1.unwrap_or(0.0);
-                        let vj = vec[j]; let vj2 = vec[j2];
-                        vec[j] = vj*dj + vj2*ov2;
-                        vec[j2] = vj*ov + vj2*dj2;
-                        processed[j] = true; processed[j2] = true; continue;
+                        let (d2, ov2_opt) = seminormal_entry_gen(&tabs[j2], sweep + 1, q);
+                        let dj2 = Float::with_val(PREC, &d2 + d_coeff);
+                        let ov2 = ov2_opt.unwrap_or_else(|| Float::with_val(PREC, 0));
+                        let vj = vec[j].clone();
+                        let vj2 = vec[j2].clone();
+                        vec[j] = Float::with_val(PREC, &vj * &dj) + Float::with_val(PREC, &vj2 * &ov2);
+                        vec[j2] = Float::with_val(PREC, &vj * &ov) + Float::with_val(PREC, &vj2 * &dj2);
+                        processed[j] = true;
+                        processed[j2] = true;
+                        continue;
                     }
                 }
             }
         }
-        if !processed[j] { vec[j] *= dj; processed[j] = true; }
+        if !processed[j] {
+            vec[j] *= &dj;
+            processed[j] = true;
+        }
     }
 }
 
@@ -193,22 +189,25 @@ fn is_identity(ti: u8, tj: u8) -> bool {
     (ti==b'n'&&tj==b'e')||(ti==b'e'&&tj==b'n')
 }
 
-fn cross_coeff(ti: u8, tj: u8, ha: f64) -> f64 {
-    match (ti,tj) {
-        (b'p',b'p')=>0.0, (b'n',b'n')=>-ha,
-        (b'p',b'n')|(b'n',b'p')=>-ha/2.0,
-        (b'p',b'e')|(b'e',b'p')=>-ha,
-        (b'e',b'e')=>0.0,
-        _=>0.0
+fn cross_coeff(ti: u8, tj: u8, ha: &Float) -> Float {
+    match (ti, tj) {
+        (b'p', b'p') => Float::with_val(PREC, 0),
+        (b'n', b'n') => Float::with_val(PREC, -ha),
+        (b'p', b'n') | (b'n', b'p') => Float::with_val(PREC, -ha) / 2u32,
+        (b'p', b'e') | (b'e', b'p') => Float::with_val(PREC, -ha),
+        (b'e', b'e') => Float::with_val(PREC, 0),
+        _ => Float::with_val(PREC, 0),
     }
 }
 
 /// q-dimension of partition λ via hook length formula.
-fn q_dim(shape: &[usize], q: f64) -> f64 {
-    let ha = q - 1.0/q;
-    let q_int = |k: i32| -> f64 { (q.powi(k) - q.powi(-k)) / ha };
-    let q_fact = |n: usize| -> f64 {
-        let mut r = 1.0;
+fn q_dim(shape: &[usize], q: &Float) -> Float {
+    let ha = Float::with_val(PREC, q - Float::with_val(PREC, 1) / q);
+    let q_int = |k: i32| -> Float {
+        (Float::with_val(PREC, q.pow(k)) - Float::with_val(PREC, q.pow(-k))) / &ha
+    };
+    let q_fact = |n: usize| -> Float {
+        let mut r = Float::with_val(PREC, 1);
         for k in 1..=n { r *= q_int(k as i32); }
         r
     };
@@ -216,13 +215,12 @@ fn q_dim(shape: &[usize], q: f64) -> f64 {
     let n: usize = shape.iter().sum();
     let numer = q_fact(n);
 
-    // Hook lengths
-    let mut denom = 1.0;
+    let mut denom = Float::with_val(PREC, 1);
     for (r, &row_len) in shape.iter().enumerate() {
         for c in 0..row_len {
             let arm = row_len - c - 1;
             let mut leg = 0;
-            for r2 in (r+1)..shape.len() {
+            for r2 in (r + 1)..shape.len() {
                 if c < shape[r2] { leg += 1; }
             }
             let hook = arm + leg + 1;
@@ -241,39 +239,45 @@ fn main() {
     }
 
     let q0 = compute_q0();
-    let ha = q0 - 1.0/q0;
+    let ha = Float::with_val(PREC, &q0 - Float::with_val(PREC, 1) / &q0);
+    let neg_ha = Float::with_val(PREC, -&ha);
+    let zero = Float::with_val(PREC, 0);
 
-    let parse = |s: &str| -> (usize,usize) {
+    let parse = |s: &str| -> (usize, usize) {
         let p: Vec<&str> = s.split(',').collect();
         (p[0].parse().unwrap(), p[1].parse().unwrap())
     };
-    let (z1,n1) = parse(&args[1]);
-    let (z2,n2) = parse(&args[2]);
+    let (z1, n1) = parse(&args[1]);
+    let (z2, n2) = parse(&args[2]);
 
-    let sa = atom_strands(z1,n1);
-    let sb = atom_strands(z2,n2);
+    let sa = atom_strands(z1, n1);
+    let sb = atom_strands(z2, n2);
     let mut mol: Vec<u8> = Vec::new();
     mol.extend(&sa); mol.extend(&sb);
     let n = mol.len();
     let na = sa.len();
 
-    let q_int_f = |k: i32| -> f64 { (q0.powi(k) - q0.powi(-k)) / ha };
-    let alpha_em = (1.0/q0) / (q_int_f(9) * q_int_f(10));
-    let e_mol = 511000.0 * alpha_em * alpha_em / (q0 + 1.0/q0).powi(2);
+    let q_int_f = |k: i32| -> Float {
+        (Float::with_val(PREC, (&q0).pow(k)) - Float::with_val(PREC, (&q0).pow(-k))) / &ha
+    };
+    let alpha_em = (Float::with_val(PREC, 1) / &q0) / (q_int_f(9) * q_int_f(10));
+    let two_q = Float::with_val(PREC, &q0 + Float::with_val(PREC, 1) / &q0);
+    let e_mol = Float::with_val(PREC, 511_000u32) * &alpha_em * &alpha_em
+        / Float::with_val(PREC, &two_q * &two_q);
 
     eprintln!("hecke-allparts v17");
     eprintln!("  A: Z={},N={} ({} strands)", z1, n1, na);
     eprintln!("  B: Z={},N={} ({} strands)", z2, n2, sb.len());
     eprintln!("  Molecular: {} strands", n);
-    eprintln!("  E_mol = {:.4} eV", e_mol);
+    eprintln!("  E_mol = {:.4} eV", e_mol.to_f64());
 
     let max_k: usize = args.iter().position(|a| a == "--scan")
-        .and_then(|p| args.get(p+1))
+        .and_then(|p| args.get(p + 1))
         .and_then(|s| s.parse().ok())
         .unwrap_or(6);
 
     let max_dim: usize = args.iter().position(|a| a == "--maxdim")
-        .and_then(|p| args.get(p+1))
+        .and_then(|p| args.get(p + 1))
         .and_then(|s| s.parse().ok())
         .unwrap_or(1000);
 
@@ -282,14 +286,14 @@ fn main() {
     eprintln!("  {} total partitions of {}", all_parts.len(), n);
 
     // Filter by dimension
-    let mut parts_with_dim: Vec<(Vec<usize>, usize, f64)> = Vec::new();
-    let mut total_dsq = 0.0f64;
+    let mut parts_with_dim: Vec<(Vec<usize>, usize, Float)> = Vec::new();
+    let mut total_dsq = Float::with_val(PREC, 0);
     for p in &all_parts {
         let tabs = generate_syt_general(p);
         let dim = tabs.len();
         if dim == 0 || dim > max_dim { continue; }
-        let dq = q_dim(p, q0);
-        let dsq = dq * dq;
+        let dq = q_dim(p, &q0);
+        let dsq = Float::with_val(PREC, &dq * &dq);
         total_dsq += dsq;
         parts_with_dim.push((p.clone(), dim, dq));
     }
@@ -297,12 +301,12 @@ fn main() {
     eprintln!("  {} feasible partitions (dim ≤ {})", parts_with_dim.len(), max_dim);
 
     // Wedderburn weights
-    let weights: Vec<(Vec<usize>, usize, f64)> = parts_with_dim.iter()
-        .map(|(p, dim, dq)| (p.clone(), *dim, dq*dq / total_dsq))
+    let weights: Vec<(Vec<usize>, usize, Float)> = parts_with_dim.iter()
+        .map(|(p, dim, dq)| (p.clone(), *dim, Float::with_val(PREC, dq * dq) / &total_dsq))
         .collect();
 
     for (p, dim, w) in &weights {
-        eprintln!("    {:?}: dim={}, w={:.6}", p, dim, w);
+        eprintln!("    {:?}: dim={}, w={:.6}", p, dim, w.to_f64());
     }
 
     let t0 = Instant::now();
@@ -311,10 +315,13 @@ fn main() {
     eprintln!("\n  {:>4} {:>14} {:>14} {:>10}", "k", "weighted_tr", "Phi_w", "E(eV)");
     eprintln!("  {}", "-".repeat(46));
 
-    let mut phi_ref = 0.0f64;
+    let mut phi_ref = Float::with_val(PREC, 0);
+    let floor = Float::with_val(PREC, 10u32).pow(-300i32);
+    let d0_h2 = Float::with_val(PREC, qou_named_inputs::D0_H2_EV);
+    let half = Float::with_val(PREC, 1) / 2u32;
 
     for k in 0..=max_k {
-        let mut weighted_tr = 0.0f64;
+        let mut weighted_tr = Float::with_val(PREC, 0);
 
         for (part, _dim, w) in &weights {
             let tabs = generate_syt_general(part);
@@ -322,44 +329,30 @@ fn main() {
             let mut tab_idx = HashMap::new();
             for (i, t) in tabs.iter().enumerate() { tab_idx.insert(t.clone(), i); }
 
-            let mut trace = 0.0f64;
+            let mut trace = Float::with_val(PREC, 0);
             for j in 0..dim {
-                let mut v = vec![0.0f64; dim];
-                v[j] = 1.0;
+                let mut v: Vec<Float> = (0..dim).map(|_| Float::with_val(PREC, 0)).collect();
+                v[j] = Float::with_val(PREC, 1);
 
-                // Atom A: physical braid from transfer matrix chain.
-                //
-                // At each generator i (i = 0..n_A-2):
-                //   - Gluon crossings (if nucleon)
-                //   - Typed crossing with EVERY strand j > i
-                //     (accumulated at generator i, same as all-nuclei-transfer-matrix.py)
-                //
-                // This matches the per-generator vertex volume V̂_i = z·a + b
-                // where (a,b) is the 2×2 chain product of all crossings at gen i.
-                //
-                // In the per-irrep basis, each crossing at generator i acts
-                // via the seminormal matrix for σ_i with coefficient d.
                 let a_nucleons = z1 + n1;
                 for i in 0..na.saturating_sub(1) {
-                    // Gluon for nucleon at position i
                     if i < a_nucleons {
                         let n_gluon = if mol[i] == b'p' { 2 } else { 4 };
                         for _ in 0..n_gluon {
-                            apply_crossing(&mut v, &tabs, &tab_idx, i, 0.0, q0);
+                            apply_crossing(&mut v, &tabs, &tab_idx, i, &zero, &q0);
                         }
                     }
-                    // ALL crossings from strand i to strands j > i (within atom A)
-                    for jj in (i+1)..na {
+                    for jj in (i + 1)..na {
                         let ti = mol[i]; let tj = mol[jj];
-                        if is_identity(ti,tj) { continue; }
-                        let dc = cross_coeff(ti,tj,ha);
-                        apply_crossing(&mut v, &tabs, &tab_idx, i, dc, q0);
+                        if is_identity(ti, tj) { continue; }
+                        let dc = cross_coeff(ti, tj, &ha);
+                        apply_crossing(&mut v, &tabs, &tab_idx, i, &dc, &q0);
                     }
                 }
 
                 // Bond: k inverse crossings at generator na-1
                 for _ in 0..k {
-                    apply_crossing(&mut v, &tabs, &tab_idx, na-1, -ha, q0);
+                    apply_crossing(&mut v, &tabs, &tab_idx, na - 1, &neg_ha, &q0);
                 }
 
                 // Atom B: same chain structure
@@ -367,40 +360,43 @@ fn main() {
                 let nb = sb.len();
                 for i in 0..nb.saturating_sub(1) {
                     let gi = na + i;
-                    // Gluon
                     if i < b_nucleons {
                         let n_gluon = if mol[gi] == b'p' { 2 } else { 4 };
                         for _ in 0..n_gluon {
-                            apply_crossing(&mut v, &tabs, &tab_idx, gi, 0.0, q0);
+                            apply_crossing(&mut v, &tabs, &tab_idx, gi, &zero, &q0);
                         }
                     }
-                    // ALL crossings from strand gi to strands gj > gi (within atom B)
-                    for jj in (i+1)..nb {
+                    for jj in (i + 1)..nb {
                         let gj = na + jj;
                         let ti = mol[gi]; let tj = mol[gj];
-                        if is_identity(ti,tj) { continue; }
-                        let dc = cross_coeff(ti,tj,ha);
-                        apply_crossing(&mut v, &tabs, &tab_idx, gi, dc, q0);
+                        if is_identity(ti, tj) { continue; }
+                        let dc = cross_coeff(ti, tj, &ha);
+                        apply_crossing(&mut v, &tabs, &tab_idx, gi, &dc, &q0);
                     }
                 }
 
-                trace += v[j];
+                trace += &v[j];
             }
 
-            weighted_tr += w * trace;
+            weighted_tr += Float::with_val(PREC, w * &trace);
         }
 
-        let phi_w = if weighted_tr.abs() > 1e-300 { weighted_tr.abs().ln() } else { -999.0 };
-        if k == 0 { phi_ref = phi_w; }
-        let binding = phi_ref - phi_w;
-        let e_ev = binding * e_mol;
+        let wtr_abs = weighted_tr.clone().abs();
+        let phi_w = if wtr_abs > floor { wtr_abs.ln() } else { Float::with_val(PREC, -999i32) };
+        if k == 0 { phi_ref = phi_w.clone(); }
+        let binding = Float::with_val(PREC, &phi_ref - &phi_w);
+        let e_ev = Float::with_val(PREC, &binding * &e_mol);
 
-        let marker = if (e_ev - 4.478).abs() < 0.5 { " <--" } else { "" };
-        eprintln!("  {:>4} {:>14.6e} {:>14.6} {:>10.4}{}",
-            k, weighted_tr, phi_w, e_ev, marker);
+        let marker = if Float::with_val(PREC, &e_ev - &d0_h2).abs() < half { " <--" } else { "" };
+        eprintln!(
+            "  {:>4} {:>14.6e} {:>14.6} {:>10.4}{}",
+            k, weighted_tr.to_f64(), phi_w.to_f64(), e_ev.to_f64(), marker
+        );
 
-        println!("{{\"k\":{},\"weighted_tr\":{:.10e},\"phi\":{:.10},\"e_ev\":{:.6}}}",
-            k, weighted_tr, phi_w, e_ev);
+        println!(
+            "{{\"k\":{},\"weighted_tr\":{:.10e},\"phi\":{:.10},\"e_ev\":{:.6}}}",
+            k, weighted_tr.to_f64(), phi_w.to_f64(), e_ev.to_f64()
+        );
     }
 
     let elapsed = t0.elapsed().as_secs_f64();

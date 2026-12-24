@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/fig-facet-split-net-depth2",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:facet-split-net-depth2",
+  "kind": "diagram",
+  "title": "Facet split net at depth 2, Kennelly q-barycentre, q = 1.1",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-facet-stellar-area-split"
+  ],
+  "tags": [
+    "electrical-network",
+    "refinement",
+    "cotangent-weights",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "facet-split-net-depth2-figure.md",
+  "meta": {
+    "file": "figures/facet-split-net-depth2.pdf",
+    "altFile": "figures/facet-split-net-depth2.svg",
+    "generator": "simulators/facet_split_net.html",
+    "provenance": "figures/facet-split-net-depth2.provenance.json",
+    "lean": [
+      "qou:MathlibExt.Electrical.FacetStellarCotan.child_share",
+      "qou:MathlibExt.Electrical.FacetStellarCotan.Tri.leafEnergies_sum",
+      "qou:MathlibExt.Electrical.FacetStellarCotan.qBarycentre_weights"
+    ]
+  },
+  "provenance": "authored"
+}

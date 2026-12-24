@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kostant1963",
+  "type": "article-journal",
+  "title": "Lie algebra cohomology and generalized Schubert cells",
+  "author": [
+    {
+      "family": "Kostant",
+      "given": "Bertram"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "77",
+  "page": "72-144",
+  "issued": {
+    "date-parts": [
+      [
+        1963
+      ]
+    ]
+  },
+  "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+}

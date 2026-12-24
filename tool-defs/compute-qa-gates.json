@@ -101,6 +101,15 @@
       "command": "python3 scripts/generate-accuracy-scorecard.py --check"
     },
     {
+      "id": "liquid-placeholders",
+      "node": "Task_Staleness",
+      "title": "Computed-value placeholders are well formed and resolve",
+      "mode": "strict",
+      "diff": false,
+      "setup": null,
+      "command": "python3 scripts/liquid-placeholder-check.py"
+    },
+    {
       "id": "qou-mass-vendor-drift",
       "node": "Task_Staleness",
       "title": "qou-mass vendored _internal/ vs computations/ (warn)",

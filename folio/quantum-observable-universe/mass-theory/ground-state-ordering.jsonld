@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
     "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ground-state-ordering"
+  ],
   "tags": [
     "ground-state",
     "refuted",
@@ -26,7 +29,7 @@
     "nuclear",
     "shell-model"
   ],
-  "leanRef": "qou:QOU.MassTheory.GroundStateOrderingRefutation.prescribed_not_minimiser_A5",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.GroundStateOrdering.ground_state_ordering",
   "text": "ground-state-ordering.md",
   "provenance": "authored"
 }

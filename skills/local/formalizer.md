@@ -8,6 +8,8 @@ description: >
   subgraph placement, single-threaded `lean-overlay-env.sh` verification, and
   `scripts/lean-best-practices-lint.py --diff` pre-commit hygiene.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean 4 Formalizer (Narrative to Proof)
@@ -62,10 +64,10 @@ commits — Lean and narrative must move together.
      Hecke algebras, operators, differential forms, trace functionals) with
      stand-alone `Int`, `Nat`, or `Bool` record fields (`structure FooDatum where trA : Int ...`),
      and **never** write definitional-subtraction tautologies of the form
-     `f d - (<body of f d>) = 0 := by dsimp [f]; omega`. Both
-     `scripts/lean-borrowed-name-audit.py` (`no-import-wrapper`) and
-     `scripts/lean-definition-collapsed-audit.py` (`sub-zero-tautology`) flag
-     these as `CRITICAL`.
+     `f d - (<body of f d>) = 0 := by dsimp [f]; omega`. The audits
+     `borrowed-name` and
+     `definition-collapsed` of `folio-assistant-sci/scripts/lean-local-definition-audits.py` flag
+     these as `strong`.
 2. **It Is OK for a Formalization Attempt to Fail — Document the Blocker for Handoff:**
    - If you cannot close a proof over the real `QOU.*` / `Mathlib.*` types after
      bounded attempts, **do not weaken or fake the statement**.
@@ -94,12 +96,9 @@ assignment before formalization can proceed.
 ### Pre-flight: rebase + lean-ref migration
 
 Before authoring or editing `.lean` siblings, the working branch must
-be on the current `lean.ref` URI shape.  If the branch was rebased
-or merged from upstream, run the idempotent migration **first**:
-
-```bash
-cd content && bun run migrate-lean-refs
-```
+be on the current `lean.ref` URI shape. No block still uses the old
+`decl:` shape, and `scripts/run-validate.ts` rejects one that does;
+rewrite it by hand as `lean: { ref: "<pkg>:<Decl>" }`.
 
 When authoring the `.ts` manifest for a new block, set
 `lean: { ref: "<pkg>:<Decl>" }` (never the legacy `decl:` / `file:`
@@ -164,10 +163,12 @@ Instead of the Python script for import synthesis:
 **Witnessed values in narrative.** Whenever the narrative statement
 of a theorem, lemma, proposition, conjecture, corollary, or its proof
 quotes a substrate-derived numerical literal (`q_0`, `\hbar_q`,
-`Vol(4_1)`, CODATA inputs, binding energies, etc.), the **`.md`
-narrative** must use the `:val[name]` directive — not a hard-coded
-number — so the rendered statement tracks the canonical witness JSON.
-See [`witnessed-values.md`](./witnessed-values.md).
+`Vol(4_1)`, etc.), the **`.md` narrative** must use the `:val[name]`
+directive — not a hard-coded number — so the rendered statement tracks
+the canonical witness JSON. See [`witnessed-values.md`](./witnessed-values.md).
+**Measured values (CODATA, AME, binding energies) never enter a statement,
+a narrative proof or a Lean proof** (`req:content-lifecycle#no-measured-values-in-proofs`);
+they belong to labelled input tables read by compute and the scorecard.
 
 ### 2. Tactic translation
 
@@ -184,6 +185,17 @@ The Formalizer maps narrative proof phrases to Lean tactics:
 | "By definition"                    | `rfl`                   | `simp only`                     |
 
 ### 3. Zero-Sorry Policy & Citation Rule for Genuinely Blocked Subgoals
+
+- **The result trichotomy (owner, 2026-12-07):** a result block ends up proved
+  (narrative statement, explanatory narrative proof, consistent non-vacuous Lean),
+  restated as a `conj:` with tracking beans, or cited to an external paper. A
+  Lean proof you cannot finish does not stay as a proposition with a `sorry`:
+  hand it back so the block is restated as a conjecture or cited.
+  [`qou-content-architecture`](qou-content-architecture.md) §3.
+- **Ring first, no fractions:** state over `[CommRing R]`, field-only steps as
+  named hypotheses, rational constants by divided powers (`qou-lean-rules` §7c);
+  never add a strangler crossing, local `classical` included
+  ([`strangler-guard`](strangler-guard.md)).
 
 - **Tier-A (`MathlibExt`) and Tier-B (6 Reservoir `lean_lib` packages):** **strictly zero `sorry` and zero custom `axiom`s** (`BP007c`). Do not merge partial stubs into community libraries.
 - **QOU domain / sibling blocks:** Always target a complete, `sorry`-free proof. Only when a genuine mathematical subgoal remains blocked after bounded attempts (see §Anti-laundering item 2 above) may an intermediate lemma retain an annotated `-- Ref: [key] url` + `sorry` paired with a full **Handoff & Blocker Note** on the bean, AND run the small-instance check from [`lean-proof-vacuity-audit.md`](lean-proof-vacuity-audit.md) §9 so no `sorry` ever stands in front of a false statement!
@@ -215,6 +227,34 @@ specialised to `ℝ`. The archimedean wall is the structural cut:
 specialisation is cheap (drop the parameter); `ℝ` → generic refactor
 is much harder once downstream code accretes archimedean assumptions
 silently. When in doubt, start generic.
+
+### Transcendental results: one archimedean step (STRICT, owner 2026-12-04)
+
+Before drafting anything that touches exp, log, π, Γ, ζ, Li_s, θ, Φ_b, a limit, an
+integral or a norm: follow `qou-lean-rules` §7e. State it on cuts in Core
+(`QOU.Core.ArchimedeanStep.AdelicStep`: q-tower + one tail rate), reach ℝ only through
+`QOU/Transcendental/Realisation/`, identify Mathlib functions only in
+`QOU/Transcendental/Bridges/`, and give any other Transcendental file exactly one
+`Archimedean step: T1|T2|T3 <decl>`. Run
+`python3 scripts/transcendental-per-theorem-audit.py --check` before committing.
+
+### Pre-commit Lean ratchets (STRICT, owner 2026-12-03)
+
+Before committing any `.lean` change, run `python3 scripts/lean-qa.py --fast`.
+It fails when the tree adds a module outside `QOU/Transcendental/` that uses
+analysis, a factorial division before the archimedean layer (restate with
+Mathlib `DividedPowers I`, `hI.dpow`), gratuitous `ℝ` on the algebraic side, or
+a `QOU` namespace inside `MathlibExt`. Fix the source; never widen a baseline.
+For a new MathlibExt family, pick one Mathlib-style top-level namespace per
+topic (e.g. `Hypermap`, `VoltageGraph`), not a child of a sibling family:
+a child namespace sees every parent name, so `Hypermap.restr` shadowed
+`Sys.restr` when the voltage files were first renamed to `Hypermap.Voltage`
+(MathlibExt namespace drain, 2026-12-04). After a rename, grep for relative references
+such as `MathlibExt.Foo.bar` that only resolved inside the old `QOU.` prefix.
+Inside any `QOU.*` namespace write `open _root_.MathlibExt`, never bare
+`open MathlibExt`: once `QOU.MathlibExt` is in the import closure the bare form
+opens that one instead, and a later import silently changes what it means.
+The full table (`--all`) runs on publish; see `qou-qa-gates`.
 
 ### Pre-commit base-ring GATE (STRICT — "it compiles" is NOT the gate)
 
@@ -267,8 +307,8 @@ Concrete cheat-sheet:
 | Construction | Typeclass | Example |
 |--------------|-----------|---------|
 | Polynomial identity | `[CommRing R]` | `theorem foo (x : R) : (x + 1)^2 = x^2 + 2*x + 1` |
-| Inverse / `x⁻¹` | `[Field R]` / `[GroupWithZero R]` | `def bar (Q : R) := 1 / (1 - Q)` |
-| Negative `ℤ` powers | `[GroupWithZero R]` | `Q ^ (contentSum λ)` where `contentSum λ : ℤ` |
+| Inverse / `x⁻¹` | `[CommRing R]` with a unit | `(q : Rˣ)`, `IsUnit q`, or `q qi` with `q * qi = 1` |
+| Negative `ℤ` powers | `[CommRing R]` with a unit | `(q : Rˣ)`, `((q ^ contentSum λ : Rˣ) : R)` where `contentSum λ : ℤ` |
 | Square root / radical | `ℝ` | `noncomputable def hoefsmitB (q : ℝ) := …` |
 | Ordering / `linarith` | `ℝ` (or `[LinearOrderedField R]`) | `theorem bar_inv (q : ℝ) (hq : 0 < q)` |
 | `Real.cos`, `Real.exp` | `ℝ` | `Real.cos (α - b * ℏ_q^2 / 2)` |

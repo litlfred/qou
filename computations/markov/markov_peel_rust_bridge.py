@@ -160,8 +160,15 @@ def tr_M_atomic_rust(Z: int, N: int, *,
     # Rust call — single PyO3 boundary crossing; rayon-parallel inside;
     # MPFR throughout the rust side at `dps` precision; returns
     # decimal strings for each (partition, χ^λ).
+    # Only shapes with at most two rows carry weight: y_lambda_at is the
+    # convention-D (SU(2)) weight family, which vanishes on every shape
+    # with three or more rows
+    # (QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows).
+    # Those chi^lambda were computed and then dropped below, so skip them in
+    # Rust. Bean qou-xgtd. Needs pyhecke_native built from this tree
+    # (crates/pyhecke-native) — an older build raises TypeError here.
     chi_pairs_str = pyhecke_native.chi_lambda_all_partitions_mpfr(
-        n_strands, signed_word, Q_50_DIGIT_STR, dps
+        n_strands, signed_word, Q_50_DIGIT_STR, dps, max_rows=2
     )
 
     # Sum: tr_M(β, q) = Σ_λ y_λ(q) · χ^λ(β, q) at `dps` precision
@@ -417,13 +424,12 @@ def tr_M_atomic_rust_full(Z: int, N: int, *,
         return mp.mpf(result_str)
 
 
-if __name__ == "__main__":
+def _run_smoke_test() -> None:
     # Smoke test: cross-check Rust vs sympy + Phase-1 LaurentQ paths
     # on the canonical atom set.
     import time
     import mpmath as mp
     from q_parameter import Q_50_DIGIT_STR
-    mp.mp.dps = 50
     q_mp = mp.mpf(Q_50_DIGIT_STR)
 
     print("=" * 80)
@@ -469,3 +475,9 @@ if __name__ == "__main__":
         rel = abs(tr_rs - tr_sym) / max(abs(tr_sym), mp.mpf("1e-50"))
         print(f"  {label:<6} {mp.nstr(tr_rs, 17):<22} {mp.nstr(tr_sym, 17):<22} "
               f"{mp.nstr(rel, 3):<10} {wall_rs:<8.3f} {wall_sym:<8.3f}")
+
+
+if __name__ == "__main__":
+    import mpmath as _mp
+    with _mp.workdps(max(70, _mp.mp.dps)):
+        _run_smoke_test()

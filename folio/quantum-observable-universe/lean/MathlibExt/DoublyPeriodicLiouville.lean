@@ -18,7 +18,7 @@ TODO upstream: `Mathlib.Algebra.Periodic` — integer-multiple propagation and f
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.DoublyPeriodicLiouville
+namespace DoublyPeriodicLiouville
 
 /-- **Periodicity under a single period propagates to its integer multiples.** If
 `f (z + c) = f z` for all `z`, then `f (z + a • c) = f z` for every `a : ℤ`. -/
@@ -42,4 +42,4 @@ theorem fract_smul_add_floor_zsmul (r : ℝ) (v : ℂ) :
     Int.fract r • v + (⌊r⌋ : ℤ) • v = r • v := by
   rw [← Int.cast_smul_eq_zsmul ℝ ⌊r⌋ v, ← add_smul, Int.fract_add_floor]
 
-end QOU.MathlibExt.DoublyPeriodicLiouville
+end DoublyPeriodicLiouville

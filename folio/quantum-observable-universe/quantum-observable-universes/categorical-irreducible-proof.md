@@ -1,15 +1,3 @@
-Suppose $s \colon \mathbf{1} \to \mathrm{Ad}(A)$ is a morphism.  By the
-$\mathrm{SU}(2)$ emergence theorem
-([$\mathrm{SU}(2)$ emergence](#thm:su2-emergence)) the reconstructed
-gauge group is $G \cong \mathrm{SU}(2)$, and $\mathrm{Ad}(A)$, the
-trace-free part of $A \otimes A^*$, carries the adjoint representation
-$\mathfrak{su}(2)$, which is simple of dimension $3$ and not isomorphic
-to the unit object $\mathbf{1}$.  A morphism between non-isomorphic simple
-objects is zero by Schur's lemma, so $s = 0$.  Hence
-$\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) = 0$, and every
-categorical instanton $\nabla$ is irreducible.
+This is Schur's lemma: a simple object has no proper non-zero subobject, so a non-zero morphism between two simple objects has nothing to lose and nothing to miss.
 
-The Frobenius form plays no role in this step: $\int_A$ vanishes on
-every trace-free morphism, so its non-degeneracy on $A$ cannot by
-itself exclude a non-zero $s$; the exclusion comes from simplicity of
-the adjoint object.  $\square$
+Let $s \colon \mathbf{1} \to \mathrm{Ad}(A)$ be a morphism and suppose $s \neq 0$. Its kernel is a subobject of the simple object $\mathbf{1}$ and is not all of $\mathbf{1}$, because $s \neq 0$; so the kernel is zero and $s$ is a monomorphism. A non-zero monomorphism into the simple object $\mathrm{Ad}(A)$ is an isomorphism. That contradicts $\mathrm{Ad}(A) \not\cong \mathbf{1}$, so $s = 0$. $\square$

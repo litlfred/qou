@@ -1,0 +1,1 @@
+**:defterm[Young diagram]{#young-diagram}.** A Young diagram is a finite set of cells $(i, j) \in \mathbb{N} \times \mathbb{N}$ that is closed under moving up or left; its row lengths form a partition.

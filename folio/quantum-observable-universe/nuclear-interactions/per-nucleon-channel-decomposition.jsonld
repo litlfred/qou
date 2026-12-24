@@ -15,7 +15,7 @@
   "title": "Per-nucleon channel decomposition via $S_3^A$ branching",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-per-nucleon-channel-decomposition"

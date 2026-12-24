@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "habbestad-neshveyev2021-subproduct",
+  "type": "article",
+  "title": "Subproduct systems with quantum group symmetry",
+  "author": [
+    {
+      "family": "Habbestad",
+      "given": "Erik"
+    },
+    {
+      "family": "Neshveyev",
+      "given": "Sergey"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2111.10911",
+  "note": "Referenced source (text withheld, fair use): library/habbestad-neshveyev2021-subproduct/. Uploaded copy: 2111.10911v2.pdf."
+}

@@ -38,6 +38,13 @@ on completion to `sublemma-2-1-A-operator-extract-h12-{iface}.witness.json`.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import argparse
 import gc
@@ -52,9 +59,15 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
 from char_fast import _compiled_sigmas, chi_lambda_fast  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 from lr_coefficients import get_lr_table, partitions_of  # noqa: E402
 from murnaghan_nakayama import dim_specht  # noqa: E402  # combinatorial d_λ
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
+Q0 = q_at(85)
+H_MP = Q0 - 1 / Q0
 
 # Re-use the EXACT test-word sets + interface helper from the
 # non-streamed sibling so checkpoint / witness comparisons are valid
@@ -74,7 +87,7 @@ from sublemma_2_1_A_operator_extract_h12_nn import (  # noqa: E402
 from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 
 
-H = float(Q0 - 1 / Q0)
+H = float(H_MP)
 
 INTERFACE_COEFS = {
     "pp": (1.0, 0.0),
@@ -189,7 +202,7 @@ def _save_checkpoint(path: Path | None, ckpt: dict) -> None:
     if path is None:
         return
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(ckpt))
+    tmp.write_text(json.dumps(ckpt, default=_mpf_strict_json_default))
     tmp.replace(path)
 
 
@@ -523,9 +536,9 @@ def main() -> int:
             "docs/coordination/2026-05-20-lambda-p-followons-ledger.md"
         )
         .add_data("interface_type", interface)
-        .add_data("interface_coefs", list(INTERFACE_COEFS[interface]))
-        .add_data("q_0", float(Q0))
-        .add_data("h", H)
+        .add_data("interface_coefs", f64_repr_strings(list(INTERFACE_COEFS[interface])))
+        .add_data("q_0", fmt(Q0, strip_zeros=True))
+        .add_data("h", fmt(H_MP, strip_zeros=True))
         .add_data("K_9_h9_test_words", K_9)
         .add_data("K_3_h3_test_words", K_3)
         .add_data("n_test_pairs", K_9 * K_3)
@@ -537,7 +550,7 @@ def main() -> int:
         .add_data("n_error", n_error)
         .add_data("n_skipped", n_skipped)
         .add_data("max_lambda_dim_filter", args.max_lambda_dim)
-        .add_data("results_per_lambda", ckpt["results_per_lambda"])
+        .add_data("results_per_lambda", f64_repr_strings(ckpt["results_per_lambda"]))
         .add_data("streamed", True)
         .add_caveat(
             f"Phase 1 streamed run: K_9·K_3 = {K_9*K_3} equations is "

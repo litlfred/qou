@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "weil1948-kloosterman",
+  "type": "article-journal",
+  "title": "On some exponential sums",
+  "author": [
+    {
+      "family": "Weil",
+      "given": "André"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1948
+      ]
+    ]
+  },
+  "container-title": "Proceedings of the National Academy of Sciences of the USA",
+  "volume": "34",
+  "page": "204-207"
+}

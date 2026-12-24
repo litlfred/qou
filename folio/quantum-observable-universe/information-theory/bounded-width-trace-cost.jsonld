@@ -22,7 +22,7 @@
     "computational-horizon",
     "matrix-trace"
   ],
-  "leanRef": "qou:QOU.Information.WordEval.traceCost_fst",
+  "leanRef": "qou:QOU.Information.WordEval.bounded_width_trace_cost",
   "text": "bounded-width-trace-cost.md",
   "provenance": "authored"
 }

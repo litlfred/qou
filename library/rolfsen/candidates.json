@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "rolfsen",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/rolfsen.pdf",
+  "sha256": "11b0c3fcaa2f3905c7a3faa4f8f1a6b7339f7aed65ab1f9e877c41a2141d8afb"
+ },
+ "provenance": {
+  "title": "Knots and Links",
+  "year": 1976
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

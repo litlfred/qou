@@ -1,0 +1,9 @@
+H1: 72 (x, v, sign) cases, 0 fail
+H1 L_1: attach fresh strand 4 to strand 1: failures 0 of 6
+H1 L_2: attach fresh strand 4 to strand 2: failures 0 of 6
+H1 L_3: attach fresh strand 4 to strand 3: failures 0 of 6
+H2 path g1g2 + g1: ratio = (q**2*z + q - z)/(q*z);  ratio - z = -(-q + z)*(q*z + 1)/(q*z);  at z=q^3/(q^2+1): (q**2 - q + 1)*(q**2 + q + 1)/(q**3*(q**2 + 1))
+H2 path g1g2 + g2: ratio = (q**2*z + q - z)/(q*z);  ratio - z = -(-q + z)*(q*z + 1)/(q*z);  at z=q^3/(q^2+1): (q**2 - q + 1)*(q**2 + q + 1)/(q**3*(q**2 + 1))
+H2 path g1g2 + g1^-1 g2 g1: ratio = (-q**4*z + 2*q**3*z**2 - q**3 + 3*q**2*z - 2*q*z**2 + q - z)/(q**2*z**2);  ratio - z = -(-q + z)*(q*z + 1)*(-q**2 + q*z + 1)/(q**2*z**2);  at z=q^3/(q^2+1): (q**2 - q + 1)*(q**2 + q + 1)/(q**7*(q**2 + 1))
+H2 path g1g2 + g2 g1 g2^-1: ratio = (-q**4*z + 2*q**3*z**2 - q**3 + 3*q**2*z - 2*q*z**2 + q - z)/(q**2*z**2);  ratio - z = -(-q + z)*(q*z + 1)*(-q**2 + q*z + 1)/(q**2*z**2);  at z=q^3/(q^2+1): (q**2 - q + 1)*(q**2 + q + 1)/(q**7*(q**2 + 1))
+H2 double bond g1*g1: ratio = (q**2*z + q - z)/(q*z) ; ratio - z = -(-q + z)*(q*z + 1)/(q*z)

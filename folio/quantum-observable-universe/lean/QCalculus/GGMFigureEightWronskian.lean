@@ -32,6 +32,8 @@ topology, **zero** `HasSum` / `tsum`, and **zero** `Ring.inverse`:
   `formalSum_shift_zero`.
 * Specialisations to `S = PowerSeries ℤ` preserve all original Theorem 9 signatures.
 
+All integer indices `m, ℓ` and the symmetry (53) are in `QCalculus.GGMFigureEightAllIndices`.
+
 -- Ref: [garoufalidis-gu-marino2023peacock] Theorem 9, eqs. (49)–(55), §3.1, pp. 14–15
 -/
 
@@ -69,7 +71,7 @@ theorem coeff_mul_X_pow_eq (g : PowerSeries R) (m k : ℕ) :
     rw [if_neg (by omega : b ≠ m)]
 
 /-- Explicit geometric inverse `(1 - q^{j+1})⁻¹ ∈ R⟦q⟧` without `Ring.inverse`. -/
-noncomputable def invOneSubPow (R : Type*) [CommRing R] (j : ℕ) : PowerSeries R :=
+def invOneSubPow (R : Type*) [CommRing R] (j : ℕ) : PowerSeries R :=
   PowerSeries.mk fun k => if (j + 1) ∣ k then 1 else 0
 
 theorem invOneSubPow_mul (j : ℕ) :
@@ -417,11 +419,13 @@ theorem D_eq_two (m : ℕ) : D m = 2 := DR_eq_two m
 noncomputable abbrev W (m : ℕ) : Matrix (Fin 2) (Fin 2) S := WR ℤ m
 
 /-- **Garoufalidis–Gu–Mariño, Theorem 9, eq. (52):** `det W_m(q) = 2`.
-Cited result: arxiv-2012.00062v3#theorem:9 -/
+Cited result: arxiv-2012.00062v3#theorem:9 (part; missing:
+the symmetry in eq. 53, and negative indices) -/
 theorem det_W (m : ℕ) : (W m).det = 2 := det_WR m
 
 /-- **Garoufalidis–Gu–Mariño, Theorem 9, eq. (54)**, cleared of `1/2`: `W_m J W_mᵀ = 2 J`.
-Cited result: arxiv-2012.00062v3#theorem:9 -/
+Cited result: arxiv-2012.00062v3#theorem:9 (part; missing:
+the symmetry in eq. 53, and negative indices) -/
 theorem W_J_W_transpose (m : ℕ) : W m * J * (W m).transpose = 2 • J := WR_J_WR_transpose m
 
 /-- The transfer matrix of (49), with polynomial entries: `W_{m+1} = T_m W_m`. -/
@@ -429,7 +433,7 @@ noncomputable def T (m : ℕ) : Matrix (Fin 2) (Fin 2) (Polynomial ℤ) :=
   !![0, 1; -1, 2 - Polynomial.X ^ (m + 1)]
 
 /-- The coercion `ℤ[q] → ℤ⟦q⟧`. -/
-noncomputable abbrev φ : Polynomial ℤ →+* S := Polynomial.coeToPowerSeries.ringHom
+abbrev φ : Polynomial ℤ →+* S := Polynomial.coeToPowerSeries.ringHom
 
 theorem det_T (m : ℕ) : (T m).det = 1 := by
   rw [T, Matrix.det_fin_two_of]; ring
@@ -461,7 +465,8 @@ theorem W_add (l d : ℕ) : W (l + d) = (Q l d).map φ * W l := by
 
 /-- **Garoufalidis–Gu–Mariño, Theorem 9, eq. (55)**, for `m, ℓ ≥ 0`: `W_m J W_ℓᵀ = 2 P` for a
 polynomial matrix `P ∈ SL(2, ℤ[q])`.
-Cited result: arxiv-2012.00062v3#theorem:9 -/
+Cited result: arxiv-2012.00062v3#theorem:9 (part; missing:
+the symmetry in eq. 53, and negative indices) -/
 theorem W_J_W_transpose_SL (m l : ℕ) :
     ∃ P : Matrix (Fin 2) (Fin 2) (Polynomial ℤ),
       P.det = 1 ∧ W m * J * (W l).transpose = 2 • P.map φ := by

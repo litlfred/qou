@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "alekseev2010",
+  "type": "article",
+  "title": "On rational Drinfeld associators",
+  "author": [
+    {
+      "family": "Alekseev",
+      "given": "A."
+    },
+    {
+      "family": "Podkopaeva",
+      "given": "M."
+    },
+    {
+      "family": "Severa",
+      "given": "P."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1002.2331",
+  "note": "arXiv:1002.2331. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI not recorded. Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+}

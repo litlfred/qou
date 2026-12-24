@@ -98,7 +98,7 @@ theorem nilIdeal_Fil : NilIdeal (Fil N 1) where
   nil x hx := ⟨N, eq_zero_of_mem_Fil (pow_mem_Fil hx N)⟩
 
 /-- A sum of generators of `U4 N`. -/
-noncomputable def genSum (N : ℕ) (l : List (Fin 6)) : U4 N := (l.map (t N)).sum
+def genSum (N : ℕ) (l : List (Fin 6)) : U4 N := (l.map (t N)).sum
 
 theorem genSum_mem (l : List (Fin 6)) : genSum N l ∈ Fil N 1 := by
   induction l with

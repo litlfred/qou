@@ -127,7 +127,7 @@ const FX_HALF_128: i128 = 1i128 << (FX_LIMB_BITS - 1);
 
 /// Stack-allocated 364-bit signed fixed-point scalar (`6 × 52 = 312` fractional bits
 /// + `52` signed integer bits; `0` heap allocations, `0` `f64`).
-/// Represents $\sum_{k=0}^{6} d_k \, 2^{52(k - 6)}$ with $d_0 \dots d_5 \in [0, 2^{52})$
+/// Represents $\sum_{k=0}^{6} d_k \\, 2^{52(k - 6)}$ with $d_0 \dots d_5 \in [0, 2^{52})$
 /// and $d_6 \in [-2^{51}, 2^{51})$.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Fx312(pub [i64; 7]);

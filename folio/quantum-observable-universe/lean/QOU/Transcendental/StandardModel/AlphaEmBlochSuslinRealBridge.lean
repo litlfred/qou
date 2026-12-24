@@ -1,12 +1,9 @@
+import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge.FormCConnectedCumulantIff
+
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
-import QOU.StandardModel.AlphaEmConditionalReduction
-import QOU.Transcendental.MathlibExt.DilogPartAConvergence
-import QOU.Transcendental.MassTheory.ArchimedeanLimitDomain
-import QOU.MassTheory.BlochRigidity.Instance
 
 /-!
 # Archimedean `ℂ` / `ℝ` Bloch–Suslin, Faddeev–`Li₂`, & Form-B / Form-C Minimal Kernel Bridge (`qou-aemd`)
@@ -46,17 +43,21 @@ pure-`ℚ` Catalan–Apéry module `QOU.StandardModel.AlphaEmBlochCatalanConditi
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group, Trudy Mat. Inst. Steklova 183 (1991) 217-239
 -- Ref: [faddeev1994] Faddeev, Current-like variables in massive and massless integrable models (1994)
 -- Ref: [leitner2026] QOU Scorecard Bean qou-aemd
+
+The earlier steps of this file are a chain of modules under `AlphaEmBlochSuslinRealBridge/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 formCPinned_exists_on_hyperbolic_Ioc
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Transcendental.StandardModel
 namespace AlphaEmBlochSuslinRealBridge
-
 open QOU.QInteger (qIntBal)
-open QOU.QPochhammer (ArchimedeanLimit archimedeanLimit_zero LiTwo LiTwo_duplication)
+open _root_.QPochhammer (ArchimedeanLimit archimedeanLimit_zero LiTwo LiTwo_duplication)
+open _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogPartAConvergence _root_.DilogReflection _root_.BlochWignerLobachevsky
 open QOU.Archimedean
-  (archimedeanLimit_Ioo BlochSymmetric SuslinFiveTerm BlochSuslinRigidity blochSuslinRigidity_blochD
+  (BlochSymmetric SuslinFiveTerm BlochSuslinRigidity blochSuslinRigidity_blochD
    real_slice_eq_zero archimedean_functor_uniqueness_complex figure8_calibration_complex
    not_archimedeanLimit_of_lt_neg_one bringSurfaceArea bringZeroModeValue firstBetti)
 open QOU.Archimedean.BringSchwingerNormalizationDerivation
@@ -71,86 +72,7 @@ open QOU.StandardModel.ElectroweakConditionalDischarge (bringMapBettiOne)
 open QOU.StandardModel.AlphaEmConditionalReduction
   (em_bringZeroMode_from_finite_map FormBMinimalKernelClass
    formBMinimalKernel_imp_twoLoopZeroFixedPoint trivialModelFormB)
-
-/-! ## §1 Unconditional Faddeev `ArchimedeanLimit` Discharge on `[0, 1)` & Hyperbolic `q⁻¹`, `q⁻²` -/
-
-section ArchimedeanLimitDischarged
-
-/-- **Unconditional Faddeev `ArchimedeanLimit` on `[0, 1)` (`archimedeanLimit_Ico_zero_one`):**
-Every `x ∈ [0, 1)` satisfies `ArchimedeanLimit x` with **zero unproved hypotheses**, whereas every
-`x < -1` refutes the uncontinued `tsum` statement (`not_archimedeanLimit_of_lt_neg_one`). -/
-theorem archimedeanLimit_Ico_zero_one {x : ℝ} (hx : x ∈ Set.Ico (0 : ℝ) 1) :
-    ArchimedeanLimit x := by
-  rcases eq_or_lt_of_le hx.1 with rfl | hpos
-  · exact archimedeanLimit_zero
-  · exact archimedeanLimit_Ioo hpos hx.2
-
-/-- **Hyperbolic Substrate Arguments `q⁻¹` and `q⁻²` Satisfy `ArchimedeanLimit` Unconditionally:**
-For every `q : ℝ` with `1 < q` (in particular at the proton pin `q₀^{(p)} ≈ 1.10997858`), both
-`q⁻¹` and `(q ^ 2)⁻¹` lie strictly inside `(0, 1)` and satisfy `ArchimedeanLimit` + Landen duplication. -/
-theorem archimedeanLimit_hyperbolic_inv_and_inv_sq {q : ℝ} (hq : 1 < q) :
-    q⁻¹ ∈ Set.Ioo (0 : ℝ) 1 ∧
-    (q ^ 2)⁻¹ ∈ Set.Ioo (0 : ℝ) 1 ∧
-    ArchimedeanLimit q⁻¹ ∧
-    ArchimedeanLimit (q ^ 2)⁻¹ ∧
-    LiTwo q⁻¹ + LiTwo (-q⁻¹) = (1 / 2) * LiTwo ((q ^ 2)⁻¹) := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hq2_gt : 1 < q ^ 2 := one_lt_pow₀ hq (by norm_num)
-  have hinv_pos : 0 < q⁻¹ := inv_pos.mpr hq0
-  have hinv_lt : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hinv2_pos : 0 < (q ^ 2)⁻¹ := inv_pos.mpr (lt_trans zero_lt_one hq2_gt)
-  have hinv2_lt : (q ^ 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq2_gt
-  have habs : |q⁻¹| < 1 := by rwa [abs_of_pos hinv_pos]
-  have hsq : (q⁻¹) ^ 2 = (q ^ 2)⁻¹ := inv_pow q 2
-  refine ⟨⟨hinv_pos, hinv_lt⟩, ⟨hinv2_pos, hinv2_lt⟩,
-    archimedeanLimit_Ioo hinv_pos hinv_lt,
-    archimedeanLimit_Ioo hinv2_pos hinv2_lt, ?_⟩
-  rw [← hsq]
-  exact LiTwo_duplication q⁻¹ habs
-
-end ArchimedeanLimitDischarged
-
-/-! ## §2 Unconditional `ℂ \ {0, 1}` Bloch–Suslin Rigidity vs Real-Slice Collapse -/
-
-section BlochSuslinComplexDischarged
-
-/-- **Unconditional `ℂ \ {0, 1}` Bloch–Suslin Rigidity & Real-Slice Vanishing Theorem:**
-1. Every `BlochSymmetric` function vanishes identically on the real line (`real_slice_eq_zero`);
-2. Off the real line (`ℂ \ {0, 1}`), `BlochSuslinRigidity QOU.Archimedean.FiveTermProof.blochD`
-   holds **unconditionally** (`blochSuslinRigidity_blochD`): any continuous `BlochSymmetric`
-   function `τ_arch` satisfying `SuslinFiveTerm` is uniquely proportional to `FiveTermProof.blochD`. -/
-theorem bloch_suslin_rigidity_discharged (τ_arch : ℂ → ℝ)
-    (h_cont : ContinuousOn τ_arch {0, 1}ᶜ)
-    (h_sym : BlochSymmetric τ_arch)
-    (h_five : SuslinFiveTerm τ_arch) :
-    (∀ x : ℝ, τ_arch (x : ℂ) = 0) ∧
-    ∃ c : ℝ, ∀ z : ℂ, z ≠ 0 → z ≠ 1 → τ_arch z = c * QOU.Archimedean.FiveTermProof.blochD z :=
-  ⟨real_slice_eq_zero τ_arch h_sym,
-    archimedean_functor_uniqueness_complex
-      QOU.Archimedean.FiveTermProof.blochD τ_arch h_cont h_sym h_five⟩
-
-end BlochSuslinComplexDischarged
-
-/-! ## §3 Minimal Irreducible Physical Kernels for Form B & Form C + Non-Vacuity Witnesses -/
-
 section MinimalPhysicalKernelsAndFormCExistence
-
-/-- **Exact Connected-Cumulant Characterization of the Form-C Bloch-`B₃` Slot (`formC_connected_cumulant_iff`):**
-For any `LoopMeasure ℝ` with `μ.μ₁ = 1 / (8 * Real.pi)` and one-loop graph value `θ = q + q⁻¹`
-(`q + q⁻¹ ≠ 0`), realizing the additive Form-C weight-3 slot
-`habiroNorm q * (deltaB3 q / (Real.pi * firstBetti 4))` as `θ * connected μ` is equivalent to
-`connected μ = deltaB3 q / (64 * Real.pi ^ 2)`. -/
-theorem formC_connected_cumulant_iff {q : ℝ} (hq : 0 < q) (μ : LoopMeasure ℝ) :
-    (q + q⁻¹) * connected μ = habiroNorm q * (deltaB3 q / (Real.pi * firstBetti 4)) ↔
-      connected μ = deltaB3 q / (64 * Real.pi ^ 2) := by
-  have htwo_pos : 0 < q + q⁻¹ := add_pos hq (inv_pos.mpr hq)
-  have htwo_ne : q + q⁻¹ ≠ 0 := ne_of_gt htwo_pos
-  have htiling := (twoLoop_blochB3_tiling_measure q (deltaB3 q)).1
-  rw [htiling]
-  have hrhs : ((q + q⁻¹) * deltaB3 q) / (64 * Real.pi ^ 2) =
-      (q + q⁻¹) * (deltaB3 q / (64 * Real.pi ^ 2)) := by ring
-  rw [hrhs]
-  exact mul_right_inj' htwo_ne
 
 /-- **Existence of a Positive `FormCPinned` Root Across `(1, 2]` (`formCPinned_exists_on_hyperbolic_Ioc`):**
 For every `q ∈ (1, 2]` (which contains both the physical proton pin `q₀^{(p)} ≈ 1.10998` and `q = 2`),

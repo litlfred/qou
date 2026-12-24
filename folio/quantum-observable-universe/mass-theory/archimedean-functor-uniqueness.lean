@@ -18,7 +18,7 @@ The proof is conditional in the §3b-cond sense: it takes the
 Bloch-Suslin pentagon-uniqueness theorem (Suslin 1991) as a Lean
 class hypothesis `BlochSuslinUniqueness`, and the Faddeev-Kashaev
 archimedean-limit conjecture as the existing class
-`QOU.QPochhammer.ArchimedeanLimit`. With both classes provided, the
+`QPochhammer.ArchimedeanLimit`. With both classes provided, the
 uniqueness statement is proved unconditionally — there is no `sorry`.
 
 Closure of the two class instances themselves depends on Mathlib
@@ -99,7 +99,7 @@ archimedean realization on QOU motivic inputs. Assume
 * `τ_arch` is continuous, antisymmetric, and pentagon-coherent —
   the structural content provided by the cosimplicial / Yekutieli
   triple machinery and the archimedean-limit conjecture
-  `QOU.QPochhammer.ArchimedeanLimit`.
+  `QPochhammer.ArchimedeanLimit`.
 
 Then `τ_arch` coincides with `D` up to a single overall real scalar.
 
@@ -124,7 +124,7 @@ theorem archimedean_functor_uniqueness
 
 Once a scalar `c` realising `τ_arch = c · D` has been fixed by the
 classical Faddeev-Kashaev limit (the role played by
-`QOU.QPochhammer.ArchimedeanLimit`), the figure-8 archimedean
+`QPochhammer.ArchimedeanLimit`), the figure-8 archimedean
 volume is determined: `Vol(4_1) = c · 2 · D(e^{iπ/3})`. The
 classical normalisation gives `c = 1`, hence
 `Vol(4_1) = 2 · D(e^{iπ/3}) = 2 · Cl_2(π/3)` (Thurston 1978).

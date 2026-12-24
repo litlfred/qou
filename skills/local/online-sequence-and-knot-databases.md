@@ -7,13 +7,15 @@ description: >
   LinkInfo / SnapPy / Regina, LMFDB, and >= 80 dps PSLQ) for QOU computational
   and mathematical research (owner directive 2026-11-28, bean qou-oeis).
 allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Online Sequence, Knot-Census & Number-Theory Database Protocol
 
 Upstream KG skill & governing BPMN processes:
 - `online-sequence-and-knot-databases` (`cat-harness` `authoring-core`);
-- `Process_EvidenceGatheringAndProvenance` (`processes/content/evidence-gathering-and-provenance.bpmn`);
+- `Process_QouEvidenceGatheringAndProvenance` (`processes/content/evidence-gathering-and-provenance.bpmn`);
 - `Process_ResearchDelegationAndNicheRouting` (`sdlc/processes/research-delegation-and-niche-routing.bpmn`).
 
 Owner directive (`2026-11-28`, bean `qou-oeis`):

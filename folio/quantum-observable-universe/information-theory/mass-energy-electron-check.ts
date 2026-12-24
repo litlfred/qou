@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:mass-energy",
+  interprets: "cor:braid-rest-energy",
   label: "rem:mass-energy-electron-check",
   title: "Electron: crossing energy does not determine energy",
   tags: [
@@ -12,7 +12,7 @@ export default remark({
     "information-theory",
   ],
   uses: [
-    "prop:mass-energy",
+    "cor:braid-rest-energy",
     "def:crossing-energy",
     "def:mass-identity",
     "rem:mass-energy-not-crossing-energy",

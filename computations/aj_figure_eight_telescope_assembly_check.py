@@ -101,7 +101,7 @@ def risingB(qv, xv, k):
     return out
 
 
-def newton(qv, xv, k):
+def newton_basis(qv, xv, k):
     # ladder at Lambda = x + 1/x on nodes lam_j
     out = Fraction(1)
     for j in range(1, k + 1):
@@ -139,14 +139,14 @@ for N in range(1, 7):
     # local identities for every k < N+2
     loc_ok = True
     for k in range(N + 2):
-        lhs = (a2v * newton(qv, qv ** (N + 2), k)
-               + a1v * newton(qv, qv ** (N + 1), k)
-               + a0v * newton(qv, xv, k))
+        lhs = (a2v * newton_basis(qv, qv ** (N + 2), k)
+               + a1v * newton_basis(qv, qv ** (N + 1), k)
+               + a0v * newton_basis(qv, xv, k))
         loc_ok &= (lhs == Wfun(k + 1) - Wfun(k))
     top_ok = (Wfun(N + 2) == 0)
     # full annihilation
     def J(M):
-        return sum(newton(qv, qv**M, k) for k in range(M))
+        return sum(newton_basis(qv, qv**M, k) for k in range(M))
     ann_ok = (a2v * J(N + 2) + a1v * J(N + 1) + a0v * J(N) == bv)
     sim_ok &= loc_ok and top_ok and ann_ok
     print(f"  [SIM N={N}] local:{'PASS' if loc_ok else 'FAIL'} "

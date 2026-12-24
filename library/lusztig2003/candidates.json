@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "lusztig2003",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0208154v2.pdf",
+  "sha256": "6329366ceac9317cb3883c4cc8a807ff1e974fb96135e2bb5653677f1702fc1e"
+ },
+ "provenance": {
+  "title": "Hecke Algebras with Unequal Parameters",
+  "year": 2003
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

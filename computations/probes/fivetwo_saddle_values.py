@@ -107,11 +107,13 @@ def saddle_roots():
     (`y² = (1−y)³`) = GGMW eq (184) (`(1−ξ)³ = ξ²`). These are the same
     equation; the corpus's long-standing `x³ − 2x² + 3x − 1` is correct.
     """
-    rts = mp.polyroots([1, -2, 3, -1], maxsteps=300, extraprec=300)
-    y3 = next(r for r in rts if abs(mp.im(r)) < mp.mpf(10) ** (-mp.mp.dps // 2))
-    y1 = next(r for r in rts if mp.im(r) > 0)
-    y2 = next(r for r in rts if mp.im(r) < 0)
-    return y1, y2, y3
+    # Exact (milestone qou-sdx0 / bean sdx8): the roots are CRootOf objects of
+    # the irreducible cubic, selected by exact isolating regions; the decimal
+    # is a cut of that region, not a polyroots iterate.
+    from exact_algebraic import real_root_in, upper_half_root
+    y1 = upper_half_root([1, -2, 3, -1]).approx()
+    y3 = real_root_in([1, -2, 3, -1], 0, 1).approx()
+    return y1, mp.conj(y1), y3
 
 
 def V_GGM(y, branch: int):
@@ -169,7 +171,8 @@ def _self_check():
     literal that is `1.08e-4` away; the claim was prose, so nothing caught
     it. These gates exist so the next such slip fails loudly.
     """
-    set_compute_dps()
+    import json
+    set_compute_dps(85)
     y1, y2, y3 = saddle_roots()
     ok = True
 
@@ -187,8 +190,10 @@ def _self_check():
          < mp.mpf("1e-30"))
 
     # attribution of the extraction convention to the correct legacy literal
+    _prov_wit = json.loads((_Path(__file__).resolve().parent / "qbeta-5two-saddle-sum-rule-and-provenance.witness.json").read_text(encoding="utf-8"))
+    _legacy_im_v1 = mp.mpf(str(_prov_wit["data"]["provenance"]["legacy_im_V1"]))
     d_dom = abs(ext - mp.mpf("1.37919426157"))     # V_DOM, median-Borel probe
-    d_v1 = abs(ext - mp.mpf("1.3790860299"))       # legacy Im V₁
+    d_v1 = abs(ext - _legacy_im_v1)                # legacy Im V₁
     gate("extraction identifies V_DOM 1.37919426157",
          d_dom < mp.mpf("5e-8"), f"  (|Δ| = {mp.nstr(d_dom, 4)})")
     gate("extraction does NOT identify legacy Im V₁ 1.3790860299",

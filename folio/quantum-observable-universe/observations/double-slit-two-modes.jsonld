@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Two scattering modes and band-width anomalies",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-double-slit-massive-pattern",
+    "papers/quantum-observable-universe/blocks/rem-double-slit-massive-pattern",
     "papers/quantum-observable-universe/blocks/def-observation",
     "papers/quantum-observable-universe/blocks/rem-knot-basis-color-content"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-double-slit-massive-pattern",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-double-slit-massive-pattern",
   "tags": [
     "double-slit",
     "scattering",

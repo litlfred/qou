@@ -1,0 +1,40 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "dupuis-girelli-livine2014",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 548,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1403.7482v1/arxiv-1403.7482v1.pdf"
+        },
+        "id": "dupuis-girelli-livine2014",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1403.7482v1. Source arXiv page: https://arxiv.org/abs/1403.7482. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "tangential",
+          "rationale": "Physics: spinor variables for the same deformed SL(2,C) phase space. Same field as the corpus's real-q hyperbolic reading but no result the paper can consume.",
+          "keyResults": [],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Hold in library; no citation needed."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

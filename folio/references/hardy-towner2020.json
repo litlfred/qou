@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hardy-towner2020",
+  "type": "article-journal",
+  "title": "Superallowed $0^+ \\to 0^+$ nuclear beta decays: 2020 critical survey, with implications for $V_{ud}$ and CKM unitarity",
+  "author": [
+    {
+      "literal": "Hardy, Towner"
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "volume": "102",
+  "page": "045501",
+  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. Title confirmed from a search result record; volume and page from the query, unverified."
+}

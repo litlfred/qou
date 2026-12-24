@@ -206,16 +206,9 @@ theorem marginalPeak_compatible_with_monotone
     s0 ≤ s1 ∧ s1 < s2 ∧ s2 ≤ s3 ∧ (s3 - 2 * s2 + s1 < 0) := by
   refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-/-- **Shell-closure stability, claim (2) — noble-gas multiplicity.**
-At `Z ∈ nobleGasMagic`, the binding multiplicity satisfies `μ(S, q) ≥ 2`,
-placing the closed shell in the multi-operator SDP regime. -/
--- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
-theorem shell_closure_noble_multiplicity
-    (D : DressedParticle) [HasBindingMultiplicity D.shell] (q : R_q)
-    (h : D.shell.nElectrons ∈ nobleGasMagic)
-    [NobleGasMultiOperator D.shell q h] :
-    bindingMultiplicity D.shell q ≥ 2 :=
-  noble_gas_multi_operator D.shell q h
+-- `shell_closure_noble_multiplicity` restated the hypothesis `NobleGasMultiOperator.multi` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `NobleGasMultiOperator.multi`.
 
 /-! ## §3  Claim (3) — Multi-block terminality barrier -/
 
@@ -233,7 +226,7 @@ theorem shell_closure_terminality_barrier
     (hbarrier : emScale < 2 * deltaEshell) :
     emScale < (bindingMultiplicity D.shell q : ℝ) * deltaEshell := by
   have hmu_nat : 2 ≤ bindingMultiplicity D.shell q :=
-    shell_closure_noble_multiplicity D q h_noble
+    NobleGasMultiOperator.multi (_h := h_noble)
   have hmu_real : (2 : ℝ) ≤ (bindingMultiplicity D.shell q : ℝ) := by
     exact_mod_cast hmu_nat
   calc
@@ -258,19 +251,59 @@ theorem shell_closure_terminality
     bindingMultiplicity D.shell q ≥ 2 ∧
     D'.shell.nStrandsTotal = D.shell.nStrandsTotal + 1 :=
   ⟨shell_closure_monotone D D' q h_step hi,
-   shell_closure_noble_multiplicity D q h_noble,
+   NobleGasMultiOperator.multi (_h := h_noble),
    isOneStepDressing_cabling_succ D D' h_step⟩
 
 /-! ## §4  Headline theorem -/
 
-/-- **Shell-closure stability (headline).** For a noble-gas-dressed particle,
-active-block multiplicity satisfies `μ ≥ 2`. -/
--- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
-theorem shell_closure_stability
-    (D : DressedParticle) [HasBindingMultiplicity D.shell] (q : R_q)
-    (h : D.shell.nElectrons ∈ nobleGasMagic)
-    [NobleGasMultiOperator D.shell q h] :
-    bindingMultiplicity D.shell q ≥ 2 :=
-  shell_closure_noble_multiplicity D q h
+-- `shell_closure_stability` restated the hypothesis `NobleGasMultiOperator.multi` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `NobleGasMultiOperator.multi`.
+
+/-! ## The dual-lift argument of claim 1, and the statement -/
+
+/-- **Dual lift (claim 1).** The dual problem at the larger step has one constraint
+`ok b u₀ u_b` per Wedderburn block `b ∈ new`, the blocks of the smaller step `old` keeping
+their constraints (the cost splits as `ι_* T ⊕ T_new`; this is the cost-splitting hypothesis of
+claim 1, encoded by using the same predicate `ok` at both steps). If `(u₀, u)` is feasible on the old
+blocks and block domination holds, i.e. every newly opened block accepts `u₀` with multiplier
+`0`, then the extension of `u` by `0` is feasible at the larger step, so its objective `n u₀`
+is at most the optimum `σ_next` of the larger problem. -/
+theorem dual_lift_le_optimum {R B : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    [DecidableEq B]
+    (old new : Finset B) (ok : B → R → R → Prop) (n u0 σnext : R) (u : B → R)
+    (hu : ∀ b, 0 ≤ u b) (hold : ∀ b ∈ old, ok b u0 (u b))
+    (hdom : ∀ b ∈ new, b ∉ old → ok b u0 0)
+    (hopt : ∀ (v0 : R) (v : B → R), (∀ b, 0 ≤ v b) → (∀ b ∈ new, ok b v0 (v b)) →
+      n * v0 ≤ σnext) :
+    n * u0 ≤ σnext := by
+  refine hopt u0 (fun b => if b ∈ old then u b else 0) (fun b => ?_) (fun b hb => ?_)
+  · by_cases h : b ∈ old
+    · simp only [h, if_true]; exact hu b
+    · simp only [h, if_false]; exact le_refl 0
+  · by_cases h : b ∈ old
+    · simp only [h, if_true]; exact hold b h
+    · simp only [h, if_false]; exact hdom b hb h
+
+/-- **Proposition `prop:shell-closure-stability`** (resolving declaration).
+(1) Under cost splitting (one constraint predicate `ok` per block, shared by both steps, so the
+old blocks keep their constraints: hypothesis `hold`) and block domination (`hdom`), the dual
+lift gives `σ_F(P^{(Z-1)}) = n u₀* ≤ σ_F(P^{(Z)})`;
+(2) if the increments around a closure index are non-negative and the closure increment
+exceeds both neighbours, `σ_F` still rises through the closure while its second difference
+there is negative. -/
+theorem shell_closure_stability_statement {R B : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] [DecidableEq B] :
+    (∀ (old new : Finset B) (ok : B → R → R → Prop) (n u0 σnext : R) (u : B → R),
+      (∀ b, 0 ≤ u b) → (∀ b ∈ old, ok b u0 (u b)) → (∀ b ∈ new, b ∉ old → ok b u0 0) →
+      (∀ (v0 : R) (v : B → R), (∀ b, 0 ≤ v b) → (∀ b ∈ new, ok b v0 (v b)) →
+        n * v0 ≤ σnext) →
+      n * u0 ≤ σnext) ∧
+    (∀ s0 s1 s2 s3 : R, 0 ≤ s1 - s0 → 0 ≤ s3 - s2 → s1 - s0 < s2 - s1 → s3 - s2 < s2 - s1 →
+      s0 ≤ s1 ∧ s1 < s2 ∧ s2 ≤ s3 ∧ s3 - 2 * s2 + s1 < 0) := by
+  refine ⟨fun old new ok n u0 σnext u hu hold hdom hopt =>
+    dual_lift_le_optimum old new ok n u0 σnext u hu hold hdom hopt, ?_⟩
+  intro s0 s1 s2 s3 h1 h2 h3 h4
+  refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 end QOU.BraidKnot

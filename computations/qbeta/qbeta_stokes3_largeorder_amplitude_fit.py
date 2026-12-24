@@ -27,8 +27,11 @@ import os
 import subprocess
 
 import mpmath as mp
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
-mp.mp.dps = 60
 
 
 def _repo_root() -> str:
@@ -75,6 +78,11 @@ def accel(seq, rounds=3):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     pi = mp.pi
     Vol = 2 * mp.clsin(2, pi / 3)
     VolPi = Vol / pi
@@ -117,7 +125,7 @@ def main() -> int:
     pade_lead = None
     try:
         _, qd = mp.pade(a, L, L)
-        roots = mp.polyroots(list(reversed(qd)), maxsteps=500, extraprec=400)
+        roots = poly_roots(list(reversed(qd)))
         roots = sorted(roots, key=lambda z: abs(z))
         for z in roots[:4]:
             print(f"     t={mp.nstr(z,8)}  |t|={mp.nstr(abs(z),10)}  "
@@ -209,17 +217,22 @@ def main() -> int:
     with open(os.path.abspath(__file__), "rb") as f:
         out["scriptHash"] = hashlib.sha256(f.read()).hexdigest()[:12]
     outp = os.path.join(here, "qbeta-stokes3-largeorder-amplitude-fit.witness.json")
-    with open(outp, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        out.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            out, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(out, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    out.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        out, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        outp,
+        out,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("\nwitness ->", outp)
     return 0
 

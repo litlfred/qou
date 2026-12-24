@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-layer-spacing-law",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:layer-spacing-law",
+  "kind": "conjecture",
+  "title": "Pauli-ladder spacing law over the tetrahedral fold layers",
+  "tags": [
+    "nuclear-binding",
+    "symmetry-energy",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw",
+  "text": "layer-spacing-law.md",
+  "provenance": "authored"
+}

@@ -1,46 +1,32 @@
-**Proof sketch.** The argument is incomplete at Step 3: the value $2D(\zeta_6)$ of the Markov-trace pairing of $e_{(2,2)}$ with $\mathrm{Li}_2^q(\zeta_6)$ is stated rather than computed, and the conclusion rests on that evaluation.
+**Proof.** The factor $2$ is a count: there are two ways to join four points by non-crossing arcs, and the trace of $e_{(2,2)}$ counts them. The limit is then a statement about one power series on the unit circle.
 
-**Step 1.** [Depth-2 identification of $G^{(2)}(\mathcal{H}_q)$ with $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$](#prop:depth-2-identification-bloch-suslin)
-establishes that, *over any number field $F$*, the depth-2
-grouplike image $\tau_{\mathrm{arch}}(G^{(2)}|_F) / \mathcal{P}_1$ is
-isomorphic to $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ via the
-Bloch–Suslin regulator.
-
-**Step 2.** For $F = \mathbb{Q}(\zeta_6) = \mathbb{Q}(\sqrt{-3})$:
-$\dim_\mathbb{Q} K_3^{\mathrm{ind}}(\mathbb{Q}(\zeta_6)) \otimes \mathbb{Q} = 1$
-([Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions](#prop:borel-partial-resolution)).
-The Bloch–Suslin regulator's image is the $\mathbb{Q}$-line spanned
-by $D(\zeta_6) = \mathrm{Cl}_2(\pi/3)$.
-
-**Step 3.** The pairing of $e_{(2,2)} \in Z(H_4(q))$ with
-$\mathrm{Li}_2^q(\zeta_6) \in G^{(2)}(\mathcal{H}_q)$ via the
-Markov trace yields, after Hoefsmit + Schur–Weyl combinatorics, the
-specific number $2 D(\zeta_6) = 2\,\mathrm{Cl}_2(\pi/3)$.
-
-**Step 4.** By the colored-Jones specialization identity $\langle 4_1\rangle_N = J_{4_1}^{(N)}(e^{2\pi i/N})$ of Murakami--Murakami \cite[Theorem~4.9]{murakami-murakami2001} together with the proved figure-eight asymptotic limit \cite{andersen-hansen2006, murakami2008-acta-vietnam}:
+**The ideal and its unit.** Write $\delta = [2]_q$ and let $u_1, u_2, u_3$ be the Temperley--Lieb generators, with $u_i^2 = \delta u_i$. Call the pattern of two arcs side by side $1$ and the pattern of one arc inside the other $2$. A diagram with no through strand is a pair of patterns, one at the top and one at the bottom, so there are four:
 
 $$
-  \lim_{N \to \infty} \frac{2\pi}{N} \log\!\bigl|J_{4_1}^{(N)}(e^{2\pi i/N})\bigr|
-  \;=\;
-  \mathrm{Vol}(S^3 \setminus 4_1)
-  \;=\;
-  2\,\mathrm{Cl}_2(\pi/3).
+  c_{11} = u_1 u_3, \quad c_{12} = u_1 u_3 u_2, \quad c_{21} = u_2 u_1 u_3, \quad c_{22} = u_2 u_1 u_3 u_2 .
 $$
 
-The asymptotic is proved via Faddeev--Kashaev quantum-dilogarithm
-expansion and saddle-point analysis \cite{andersen-hansen2006, murakami2008-acta-vietnam}.
+Stacking $c_{ij}$ on $c_{kl}$ glues pattern $j$ to pattern $k$ and leaves $c_{il}$, with one factor $\delta$ for each closed loop. Gluing a pattern to itself closes two loops and gluing different patterns closes one, so $c_{ij}\, c_{kl} = G_{jk}\, c_{il}$ with
 
-**Step 5 (combination).** Steps 1–3 give: $\tau_{\mathrm{arch}}(e_{(2,2)} \cdot
-\mathrm{Li}_2^q(\zeta_6)) = 2\,\mathrm{Cl}_2(\pi/3)$ matches the
-Bloch–Suslin regulator image. Step 4 confirms this is precisely
-$\mathrm{Vol}(4_1)$, the geometric invariant the Volume
-Conjecture predicts. Granted Step 3, the depth correspondence at this row follows:
+$$
+  G = \begin{pmatrix} \delta^2 & \delta \\ \delta & \delta^2 \end{pmatrix},
+  \qquad \det G = \delta^2 (\delta^2 - 1) .
+$$
 
-- Depth match (yes, by construction): $\mathrm{Li}_2^q$ at depth 2,
-  $\mathrm{Vol}(4_1)$ at Goncharov depth 2.
-- Value match (yes, Steps 3 and 4).
-- Inclusion (yes, Step 1).
-- Strong sharpness at this row (yes, Step 2 — Borel-rank is 1, exactly
-  matching the line spanned by $\mathrm{Vol}(4_1)$).
+For $q > 0$ the value $\delta^2 = q^2 + q^{-2} + 2$ is greater than $1$, so $G$ is invertible. The unit of the ideal is $e_{(2,2)} = \sum_{i,j} (G^{-1})_{ij}\, c_{ij}$, because multiplying by $c_{kl}$ on either side cancels $G$ against $G^{-1}$. Explicitly,
 
-$\square$
+$$
+  e_{(2,2)} = \frac{\delta\,(c_{11} + c_{22}) - (c_{12} + c_{21})}{\delta(\delta^2 - 1)} .
+$$
+
+It commutes with each $u_i$: multiplying by $u_i$ on either side keeps a diagram in the ideal, where $e = e_{(2,2)}$ acts as the identity, so $u_i e = e\,(u_i e) = (e u_i)\,e = e u_i$.
+
+**Its trace.** Two properties of $\operatorname{tr}_q$ are used: it is cyclic on Temperley--Lieb diagrams, and each closed loop contributes a factor $\delta$. Closing up $c_{ij}$ glues pattern $i$ to pattern $j$, so $\operatorname{tr}_q(c_{ij}) = G_{ij}$. As $G$ is symmetric,
+
+$$
+  \operatorname{tr}_q\bigl(e_{(2,2)}\bigr) = \sum_{i,j} (G^{-1})_{ij}\, G_{ji} = \operatorname{tr}(I_2) = 2 .
+$$
+
+All dependence on $q$ has cancelled. The number $\mathrm{Li}_2^q(\zeta_6)$ is a scalar, so it comes out of the trace, and this gives the second formula of the statement.
+
+**The limit.** For $q > 0$ the symmetric $q$-integer satisfies $[n]_q \ge n$, with equality at $q = 1$: its terms pair off as $x + x^{-1} \ge 2$, with a middle term $1$ when $n$ is odd. On $|z| \le 1$ the $n$-th term of $\mathrm{Li}_2^q(z)$ is therefore at most $1/n^2$ in absolute value, whatever $q$ is. This bound is summable, and each $[n]_q$ is continuous in $q$ with value $n$ at $q = 1$, so the limit $q \to 1$ may be taken term by term, and $\mathrm{Li}_2^q(z) \to \sum_{n \ge 1} z^n / n^2$. At $z = \zeta_6$ the imaginary part of the $n$-th term is $\sin(n\pi/3)/n^2$, and the sum of these is $\mathrm{Cl}_2(\pi/3)$. Multiplying by the trace gives $2\,\mathrm{Cl}_2(\pi/3)$. $\qquad\blacksquare$

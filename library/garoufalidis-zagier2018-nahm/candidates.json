@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "garoufalidis-zagier2018-nahm",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1812.07690v1.pdf",
+  "sha256": "c8e810047d40b52ffc139553e8c9833853675f139070f3d1d4cf365267ae5b66"
+ },
+ "provenance": {
+  "title": "Asymptotics of Nahm sums at roots of unity",
+  "authors": "Stavros Garoufalidis; Don Zagier",
+  "year": 2018
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

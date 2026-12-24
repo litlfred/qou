@@ -2,7 +2,7 @@ import MathlibExt.CycleCountSwap
 import Mathlib.Logic.Relation
 
 /-!
-# `QOU.RiemannSurface.MapGenusNonneg` — the genus of a connected combinatorial map is `≥ 0`
+# `MapGenusNonneg` — the genus of a connected combinatorial map is `≥ 0`
 
 Bean `qou-m3tr` (Bring milestone M3, step 2), parent `qou-qhcr`.
 
@@ -38,10 +38,10 @@ Ref: this is Ree's inequality, R. Ree, *A theorem on permutations*, J. Combin. T
 (1971); the cellular reading is [farkas-kra1992] §I.2.
 -/
 
-namespace QOU.RiemannSurface.MapGenusNonneg
+namespace MapGenusNonneg
 
 open Equiv Equiv.Perm Relation
-open QOU.RiemannSurface.CombinatorialMapEuler QOU.RiemannSurface.CycleCountSwap
+open CombinatorialMapEuler CycleCountSwap
 
 set_option linter.unusedSectionVars false
 
@@ -312,4 +312,4 @@ theorem exists_genus_nonneg (σ α : Perm D) (hinv : α * α = 1) (hfix : ∀ x,
   have : 0 ≤ g := by omega
   rw [Int.toNat_of_nonneg this]
 
-end QOU.RiemannSurface.MapGenusNonneg
+end MapGenusNonneg

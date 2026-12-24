@@ -1,4 +1,5 @@
 {
+ "q0Anchor": "independent",
  "description": "Through-strand (defect <= 2s) truncation of the sequential-capture TL sweep vs the full sweep, exact fmpq. Preregistered T1/T2 in PREREGISTRATION.md addendum.",
  "q_note": "111/100 is a rational near q0, not the pin; used for error size only",
  "T1_exact_reduction": false,

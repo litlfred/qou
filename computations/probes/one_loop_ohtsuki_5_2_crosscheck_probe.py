@@ -73,6 +73,13 @@ Audit-only. No float64 enters the witness.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from datetime import datetime, timezone
@@ -99,9 +106,11 @@ PRINTED_DIGITS = 10
 def main() -> int:
     import snappy
 
-    y0 = mp.findroot(lambda t: (t - 1) ** 3 - t,
-                     mp.mpc(OHTSUKI_Y0_RE, OHTSUKI_Y0_IM),
-                     tol=mp.mpf(10) ** -120)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    # (t-1)^3 - t = t^3 - 3t^2 + 2t - 1; Ohtsuki's y0 is the root with Im > 0
+    y0 = all_roots_mp([1, -3, 2, -1])[1]
     omega = mp.e ** (-mp.pi * 1j / 4) * mp.sqrt((1 - y0) / (2 * y0 + 1))
     paper_omega = mp.mpc(OHTSUKI_OMEGA_RE, OHTSUKI_OMEGA_IM)
 
@@ -202,7 +211,7 @@ def main() -> int:
     wit.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         wit, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(wit, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, wit, indent=2, ensure_ascii=False)
     print(f"\nWitness: {out.name}")
     return 0 if ok else 1
 

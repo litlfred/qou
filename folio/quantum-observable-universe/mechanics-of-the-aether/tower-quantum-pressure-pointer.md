@@ -1,0 +1,1 @@
+On the Hecke tower, quantum pressure resolved level by level is already given by the [tower quantum pressure](#prop:tower-quantum-pressure), on the induction graph of the tower; the [group-like lemma](#lem:group-like-quantum-stress) is its single-algebra, coproduct form.

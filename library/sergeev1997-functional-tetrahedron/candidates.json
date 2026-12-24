@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "sergeev1997-functional-tetrahedron",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/9709006v1.pdf",
+  "sha256": "70e64f0b7461fe6d9cbc0d2c19787d9245c231c5c43af13c378d4e3bf008a4ac"
+ },
+ "provenance": {
+  "title": "Solutions of the functional tetrahedron equation connected with the local Yang-Baxter equation for the ferro-electric",
+  "year": 1997
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

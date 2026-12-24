@@ -1,7 +1,7 @@
 **Existing data sets.**
 
-- CODATA recommended values of fundamental constants (:refterm[electron]{#electron-knot}, muon, tau masses; fine-structure constant).
-- Particle Data Group (PDG) Review of Particle Physics.
+- CODATA \cite{codata2022} recommended values of fundamental constants (:refterm[electron]{#electron-knot}, muon, tau masses; fine-structure constant).
+- Particle Data Group (PDG \cite{pdg2024}) Review of Particle Physics.
 - Precision atomic spectroscopy measurements (hydrogen, muonium, positronium).
 
 **Planned observations.**

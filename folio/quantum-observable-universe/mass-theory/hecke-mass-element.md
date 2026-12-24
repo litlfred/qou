@@ -3,7 +3,7 @@ Let $(\mathbf{C}, A, \tau)$ be a
 Hecke algebra $H_n(R, q)$
 ([Hecke algebra](#rem:hecke-algebra-from-braiding)) and Markov trace
 $\mathrm{tr}_M \colon H_n(R, q) \to k$
-([Jones--Markov trace](#thm:jones-markov-trace)).
+([Jones--Markov trace](#thm:markov-trace-ring-level)).
 
 Let $\varrho \colon \mathbf{1} \to A$ be a vortex morphism with braid
 representative $\beta \in B_n$.  The **mass integrand**
@@ -37,4 +37,4 @@ $$
   \Phi^{\mathrm{trans}}(\beta) := \tau\bigl(L_{\alpha_\varrho} - \hat{\tau}_n(L_{\alpha_\varrho})\bigr),
 $$
 
-where $\hat{\tau}_n$ is the :refterm[descent]{#descent} involution ([:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces)).
+where $\hat{\tau}_n$ is the :refterm[descent projection]{#descent-involution} ([:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces)).

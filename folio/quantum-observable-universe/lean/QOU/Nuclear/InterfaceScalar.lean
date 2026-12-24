@@ -154,7 +154,7 @@ section OrderedLogComparison
 /-- Algebraic specification of a strictly increasing multiplicative-to-additive comparison map
 on positive elements of an ordered field `R` (the ring-side boundary interface of `log`,
 instantiated by `Real.log` in `QOU.Transcendental.Nuclear.InterfaceScalarReal`). -/
-structure OrderedLogComparison (R : Type*) [Field R] [LinearOrder R] [IsStrictOrderedRing R] where
+structure OrderedLogComparison (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
   /-- Comparison logarithm on `R`. -/
   log : R → R
   /-- Cauchy multiplicativity on `(0, ∞)`: products map to sums. -/
@@ -209,7 +209,7 @@ section FunctionalIsTheLog
 
 /-- **The log form is extensive.** Under any `OrderedLogComparison`, a product of positive
 bond scalars becomes a sum of bond energies. -/
-theorem logForm_extensive {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+theorem logForm_extensive {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (L : OrderedLogComparison R) (a x y : R) (hx : 0 < x) (hy : 0 < y) :
     -a * L.log (x * y) = -a * L.log x + -a * L.log y := by
   rw [L.log_mul hx hy]
@@ -232,7 +232,7 @@ theorem linearForm_not_extensive {R : Type*} [CommRing R] [IsDomain R]
 
 /-- **The linear form's ceiling:** whenever `a > 0` and `t_atom > 0`,
 `a * (t_free - t_atom) < a * t_free`. -/
-theorem linearForm_ceiling {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+theorem linearForm_ceiling {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (a t_free t_atom : R) (ha : 0 < a) (ht : 0 < t_atom) :
     a * (t_free - t_atom) < a * t_free := by
   nlinarith [mul_pos ha ht]
@@ -267,7 +267,7 @@ theorem mirror_split_eq_L_diff {R : Type*} [CommRing R] (a L_pp L_pn L_nn : R) :
     a * (L_pn + L_nn) - a * (L_pp + L_pn) = a * (L_nn - L_pp) := by ring
 
 /-- **The nucleon free trace cancels out of the logarithmic binding.** -/
-theorem binding_indep_of_free_trace {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+theorem binding_indep_of_free_trace {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (L : OrderedLogComparison R) (a trf mu : R) (hf : 0 < trf) (hm : 0 < mu) :
     -a * L.log (trf * mu) - -a * L.log trf = -a * L.log mu := by
   rw [L.log_mul hf hm]
@@ -377,7 +377,7 @@ section ChannelSelection
 
 /-- **Any interface keyed on nucleon CONTENT is refuted by the two pn channels.** -/
 theorem content_keyed_interface_refuted
-    {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {Channel Content : Type*} (content : Channel → Content) (B : Content → R)
     (pn_triplet pn_singlet : Channel)
     (hsame : content pn_triplet = content pn_singlet)
@@ -564,6 +564,27 @@ theorem stacked_crossing_trace_conventionD (q : R) (hq : 0 < q) :
   have hden : q ^ 2 + 1 ≠ 0 := by positivity
   field_simp
   ring
+
+/-- **Package: only the log functional is extensive.** Over an ordered field with an
+`OrderedLogComparison`: the log form sends products to sums; the linear form's
+extensivity defect is exactly `-(a (1 - x)(1 - y))`, nonzero whenever `a ≠ 0`, `x ≠ 1`
+and `y ≠ 1`; and the linear form has the ceiling `a (t_free - t_atom) < a t_free` for
+`a > 0`, `t_atom > 0`. Bundles `logForm_extensive`, `linearForm_extensivity_defect`,
+`linearForm_not_extensive` and `linearForm_ceiling` (stated in this section to reuse its
+ordered-field variable). -/
+theorem binding_functional_is_the_log_package (L : OrderedLogComparison R) :
+    (∀ a x y : R, 0 < x → 0 < y →
+      -a * L.log (x * y) = -a * L.log x + -a * L.log y) ∧
+    (∀ a x y : R,
+      a * (1 - x * y) - (a * (1 - x) + a * (1 - y)) = -(a * ((1 - x) * (1 - y)))) ∧
+    (∀ a x y : R, a ≠ 0 → x ≠ 1 → y ≠ 1 →
+      a * (1 - x * y) - (a * (1 - x) + a * (1 - y)) ≠ 0) ∧
+    (∀ a t_free t_atom : R, 0 < a → 0 < t_atom →
+      a * (t_free - t_atom) < a * t_free) :=
+  ⟨fun a x y hx hy => logForm_extensive L a x y hx hy,
+   fun a x y => linearForm_extensivity_defect a x y,
+   fun a x y ha hx hy => linearForm_not_extensive a x y ha hx hy,
+   fun a t_free t_atom ha ht => linearForm_ceiling a t_free t_atom ha ht⟩
 
 end MarkovRepeatConventionD
 

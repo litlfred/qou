@@ -1,0 +1,49 @@
+{
+  "probe": "reading_three_trace_floor",
+  "beans": [
+    "qou-brng"
+  ],
+  "scriptFile": "reading_three_trace_floor_probe.py",
+  "data": {
+    "tau3_V3": "0.998562163836787265951213135147",
+    "ceiling_bits": {
+      "1": "0.982414514015",
+      "2": "3.1120807952",
+      "3": "5.49212881071",
+      "4": "7.96988422792",
+      "5": "10.4927994374",
+      "6": "13.0381640261"
+    },
+    "checks": {
+      "F1_trivial_block_character_is_1_max_dev": "7.81e-40",
+      "F2_tau_x_multiplicative_max_dev": "9.18e-41",
+      "F3_known_passers": 509
+    },
+    "closest_to_ceiling": {
+      "2": {
+        "bits": "2.556509685",
+        "gap": "0.555571",
+        "word": "V1V2V1V3V2V2"
+      },
+      "3": {
+        "bits": "2.466643776",
+        "gap": "3.02549",
+        "word": "V2V3V4V2"
+      },
+      "4": {
+        "bits": "7.036811826",
+        "gap": "0.933072",
+        "word": "V9V8V1V4V2V5V7V9V5"
+      }
+    }
+  },
+  "scriptHash": "afcbd77a6723",
+  "scriptCommitSha": "unknown",
+  "commitSha": "3a3f077c4a52b148f9b9ac11733a6e0380c4e877",
+  "engine": "python",
+  "computedAt": "2026-12-05T04:56:10.247287+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "corpus helpers at the proton pin"
+}

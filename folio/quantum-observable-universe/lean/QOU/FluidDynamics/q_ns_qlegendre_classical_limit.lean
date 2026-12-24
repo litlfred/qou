@@ -61,7 +61,7 @@ open QOU.FluidDynamics.TriadRaising QOU.FluidDynamics.QLegendreNorm
 variable {K : Type*} [Field K]
 
 /-- The cancelled norm factor: `P^{2k+2}[k+1]⁴ / ([2k+1][2k+2]²[2k+3])`. -/
-noncomputable def nfc (P : K) (k : ℕ) : K :=
+def nfc (P : K) (k : ℕ) : K :=
   P ^ (2 * k + 2) * jk P (k + 1) ^ 4 /
     (jk P (2 * k + 1) * jk P (2 * k + 2) ^ 2 * jk P (2 * k + 3))
 
@@ -96,7 +96,7 @@ local notation "qi" => (((q⁻¹ : Kˣ) : K))
 local notation "PP" => ((q : K) * q)
 
 /-- The normalised squared raising coupling, as a rational function of `q` defined at `q = 1`. -/
-noncomputable def Rc (s : ℕ) : K := (kap q s * qi) ^ 2 * nfc PP (s + 1)
+def Rc (s : ℕ) : K := (kap q s * qi) ^ 2 * nfc PP (s + 1)
 
 open QOU.FluidDynamics.HaarFieldInvariance in
 /-- **The normalised squared raising coupling equals `Rc`.**

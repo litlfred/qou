@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "carlson1914",
+  "type": "thesis",
+  "title": "Sur une classe de séries de Taylor",
+  "author": [
+    {
+      "family": "Carlson",
+      "given": "Fritz"
+    }
+  ],
+  "publisher": "Uppsala University",
+  "issued": {
+    "date-parts": [
+      [
+        1914
+      ]
+    ]
+  },
+  "note": "Carlson's theorem: type below pi on the right half-plane and zero on the naturals implies zero. Cited by QOU.Transcendental.Zeta.CarlsonReduction (2026-12-04)."
+}

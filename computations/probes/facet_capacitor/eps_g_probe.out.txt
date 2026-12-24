@@ -1,0 +1,8 @@
+S1 scale factors (C, U_V, F_V, F_Q): [1, 1, 1/s, 1/s]
+P1 Q^2/2C=E0, Q=1 tet-oct eps*a*E0 = 0.707106781187
+P1 Q^2/2C=E0, Q=1 tet-tet eps*a*E0 = 0.471404520791
+P2 Q^2/2C=h*E0, Q=1 tet-oct eps*a*E0 = 3.38231020074
+P2 Q^2/2C=h*E0, Q=1 tet-tet eps*a*E0 = 2.25487346716
+S2 trials: 4 premises/facets x 12 candidates = 48 ; hits: []
+S3 Planck q/(q-1) 10.09267946
+S3 Planck sqrt(q)(q-1) 0.115868509

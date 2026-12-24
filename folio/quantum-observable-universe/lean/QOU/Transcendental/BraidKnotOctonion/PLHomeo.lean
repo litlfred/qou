@@ -67,7 +67,7 @@ theorem PLIsotopicToId.trans {g h : E ≃ₜ E} (hg : PLIsotopicToId g) (hh : PL
 
 /-- **A PL isotopy from the identity to a homeomorphism carrying `L` onto `L'` is a PL ambient
 isotopy.** -/
-theorem PLAmbientIsotopic.of_plIsotopy {L L' : PolygonalLink E} {h : E ≃ₜ E} (I : PLIsotopy h)
+theorem PLAmbientIsotopic.of_plIsotopy {L L' : PolygonalLink ℝ E} {h : E ≃ₜ E} (I : PLIsotopy h)
     (e : Fin L.k ≃ Fin L'.k)
     (hfin : ∀ i, ∃ φ : ℝ → ℝ, OrientedReparam φ ∧
       ∀ t, h ((L.comp i).param t) = (L'.comp (e i)).param (φ t)) :

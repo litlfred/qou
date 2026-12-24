@@ -37,7 +37,7 @@ float literals, h/q0/qi were the float64 hecke_core constants, the LP
 inputs were np.asarray(dtype=float) and every witness value went through
 float() (QA re-adjudication 2026-11-20).
 
-# Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/knot-operator-lp-selection.md
+# Ref: [leitner2026] folio/quantum-observable-universe/mass-habiro-plancherel/knot-operator-lp-selection.md
 """
 from __future__ import annotations
 
@@ -87,6 +87,9 @@ from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 
 
 
+# OWNER CARD 2026-12-07 (option A, "Report D beside, switch nothing"): the paper's tower
+# (-Li_2^q(-x)) has no pole on convention-D volumes; only Phi_q does. The convention-D column
+# is reported beside this mixture by computations/vhat_convention_d_beside.py. No number moves.
 VHAT_WEIGHTS_LABEL = (
     "pre-convention-D mixture (q-Plancherel W_sym/W_std/W_alt), kept by owner "
     "ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; "
@@ -405,4 +408,7 @@ if __name__ == "__main__":
                 "lp_dual_solver.solve_operator_selection_lp)."),
     )
 
-    w.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    w.save(_Q0_STAMP)

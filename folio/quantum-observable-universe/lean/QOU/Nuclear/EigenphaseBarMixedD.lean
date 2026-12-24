@@ -1,5 +1,5 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import QOU.Core.QStep
@@ -33,7 +33,7 @@ namespace QOU.QBeta.EigenphaseBarMixedD
 noncomputable def zD (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
 
 /-- Hecke–Skein differential `h(q) = q − q⁻¹` (bar-odd). -/
-noncomputable def heckeH (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def heckeH (q : ℝ) : ℝ := QStep.stepTwo q q⁻¹
 /-- Twice the D rung phase, `2α_D(q) = (z_D(q) − 1)·h(q)` — the counit-minus-trace
     gap in the D frame. -/
 noncomputable def twoAlphaD (q : ℝ) : ℝ := (zD q - 1) * heckeH q
@@ -44,10 +44,26 @@ noncomputable def twoAlphaD (q : ℝ) : ℝ := (zD q - 1) * heckeH q
     D-frame contrast. -/
 theorem twoAlphaD_bar_even_sum (q : ℝ) (hq : q ≠ 0) :
     twoAlphaD q⁻¹ + twoAlphaD q = (q ^ 2 - 1) ^ 2 / q ^ 2 := by
-  unfold twoAlphaD zD heckeH
+  unfold twoAlphaD zD heckeH QStep.stepTwo
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : (q⁻¹) ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
+  have ha : (q⁻¹) ^ 3 / ((q⁻¹) ^ 2 + 1) = q⁻¹ / (q ^ 2 + 1) := by
+    rw [div_eq_div_iff h2 h1]
+    have h22 : (q⁻¹) ^ 2 * q ^ 2 = 1 := by
+      rw [← mul_pow, inv_mul_cancel₀ hq, one_pow]
+    linear_combination q⁻¹ * h22
+  rw [inv_inv, ha]
+  have hdiff :
+      (q⁻¹ / (q ^ 2 + 1) - 1) * (q⁻¹ - q) + (q ^ 3 / (q ^ 2 + 1) - 1) * (q - q⁻¹)
+        = ((q ^ 3 - q⁻¹) / (q ^ 2 + 1)) * (q - q⁻¹) := by
+    rw [sub_div]
+    ring
+  rw [hdiff]
+  have hsub : q ^ 3 - q⁻¹ = (q⁻¹ * (q ^ 2 - 1)) * (q ^ 2 + 1) := by
+    linear_combination -(q ^ 3) * inv_mul_cancel₀ hq
+  have hstep : q - q⁻¹ = q⁻¹ * (q ^ 2 - 1) := by
+    linear_combination -q * inv_mul_cancel₀ hq
+  rw [hsub, mul_div_cancel_right₀ _ h1, hstep, div_eq_mul_inv, ← inv_pow]
   ring
 
 /-- **α_D is NOT bar-odd** at any admissible substrate point (`q ∉ {0, ±1}`): its

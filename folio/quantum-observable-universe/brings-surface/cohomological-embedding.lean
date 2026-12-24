@@ -3,6 +3,7 @@ import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
+import QOU.BringsSurface.TorusEvaluationBlockRank
 
 
 /-!
@@ -14,7 +15,8 @@ The torus knots embeddable on the moduli surface Σ_g of a QOU form a
 complete set of representations.  The proposition has four parts:
 (i)   Embeddability = representation (Seifert rank ≤ g),
 (ii)  Fiber degree for T_{r,p^k},
-(iii) Completeness via Jones polynomial spanning,
+(iii) Rank bound: the 6×5 evaluation matrix has rank ≤ 4 (corrected
+      2026-12-04; the earlier rank-5 completeness claim is false),
 (iv)  Genus 4 is forced by the QOU axioms.
 
 LaTeX label: `prop:cohomological-embedding`
@@ -82,17 +84,21 @@ structure CohomologicalEmbedding where
   knots : Fin 6 → TorusKnotRep
   /-- (i) Each knot satisfies the embeddability constraint. -/
   all_embeddable : ∀ i, embeddable (knots i).r (knots i).s genus
-  /-- (iii) The 6×5 character matrix has rank 5 (= number of irreps).
-      Encoded as: the number of linearly independent rows is
-      the total number of Hecke irreps. -/
-  spanning_rank : ℕ
-  spanning_rank_eq : spanning_rank = 5
+  /-- (iii) **Rank bound** (corrected 2026-12-04, owner card). Any 6×5
+      evaluation matrix of the four `r = 2` and two `r = 3` knots on the
+      irreducibles of `H₂(q) ⊕ H₃(q)` with the block-support pattern has rank
+      at most 4, over every field, so it never spans the 5 irreps. The
+      previous field `spanning_rank := 5` was set by `rfl` and is false. -/
+  rank_le_four : ∀ (K : Type) [Field K]
+    (M : Matrix (Fin 4 ⊕ Fin 2) (Fin 2 ⊕ Fin 3) K),
+    (∀ i j, M (Sum.inl i) (Sum.inr j) = 0) →
+    (∀ i j, M (Sum.inr i) (Sum.inl j) = 0) → M.rank ≤ 4
 
 /-- **Existence of the cohomological embedding for the QOU.**
 
     The QOU axioms force g = 4, and the six torus knots
     T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}
-    exhaust H¹(Σ₄). -/
+    have Seifert ranks ≤ 4; their evaluation matrix has rank ≤ 4. -/
 -- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
 --      — Jones, "Hecke algebra representations of braid groups and link
 --      polynomials," Ann. Math. 126 (1987). Verified against the
@@ -101,11 +107,12 @@ structure CohomologicalEmbedding where
 --      — Kassel, "Quantum Groups," Springer GTM 155, 1995.
 --      DOI: 10.1007/978-1-4612-0783-2
 theorem cohomological_embedding :
-    ∃ (ce : CohomologicalEmbedding), ce.genus = 4 ∧ ce.spanning_rank = 5 := by
+    ∃ (ce : CohomologicalEmbedding), ce.genus = 4 := by
   -- The proof combines:
   -- (1) QOU axioms → T_{2,3} and T_{2,9} must embed → g ≥ 4
   -- (2) T_{2,11} must NOT embed → g ≤ 4
-  -- (3) Jones polynomial character matrix has rank 5
+  -- (3) the evaluation matrix is block-diagonal, so rank ≤ 4
+  --     (`TorusEvaluationBlockRank.rank_le_four_of_support`)
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
   refine ⟨{
     genus := 4
@@ -116,9 +123,9 @@ theorem cohomological_embedding :
       ⟨3, 4, by decide, seifertRank 3 4, 2⟩, ⟨3, 5, by decide, seifertRank 3 5, 1⟩]
     all_embeddable := by
       intro i; fin_cases i <;> exact ⟨by decide, by decide⟩
-    spanning_rank := 5
-    spanning_rank_eq := rfl
-  }, rfl, rfl⟩
+    rank_le_four := fun _ _ M h23 h32 =>
+      QOU.BringsSurface.TorusEvaluationBlockRank.rank_le_four_of_support M h23 h32
+  }, rfl⟩
 
 /-- No additional torus knot embeds at genus 4: T_{2,11} has Seifert
     rank 5, which exceeds g = 4. -/
@@ -130,5 +137,64 @@ theorem t211_not_embeddable : ¬ embeddable 2 11 4 := by
 
 /-- The Euler characteristic of Σ₄ is −6. -/
 theorem euler_char_genus_4 : (2 : ℤ) - 2 * 4 = -6 := by decide
+
+
+/-! ## The statement, derived
+
+`prop:cohomological-embedding` (iv) deduces `g = 4` from the admissibility hypotheses; the record
+above fixes the genus by construction, so the deduction is proved here, together with the list
+of the six knots admitted at genus `4` (for every coprime `2 ≤ r < s`, not only the six) and the
+monotonicity behind the fiber degree of (ii). -/
+
+/-- **(iv) Genus four is forced.** -/
+theorem genus_four_forced (g : ℕ) (h23 : embeddable 2 3 g) (h29 : embeddable 2 9 g)
+    (h211 : ¬ embeddable 2 11 g) : g = 4 ∧ (2 : ℤ) - 2 * g = -6 := by
+  unfold embeddable seifertRank at h23 h29 h211
+  have hc : Nat.Coprime 2 11 := by decide
+  have h5 : ¬ (5 ≤ g) := fun h => h211 ⟨hc, by simpa using h⟩
+  have h4 : 4 ≤ g := by simpa using h29.2
+  have : g = 4 := by omega
+  subst this; norm_num
+
+/-- **(iv) The six knots.** At genus `4` the admitted torus knots `T_{r,s}`, `2 ≤ r < s`, are
+exactly `T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}`. -/
+theorem embeddable_at_four_iff (r s : ℕ) (hr : 2 ≤ r) (hrs : r < s) :
+    embeddable r s 4 ↔
+      (r, s) ∈ ([(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)] : List (ℕ × ℕ)) := by
+  by_cases hs : s ≤ 10
+  · interval_cases s <;> interval_cases r <;> simp [embeddable, seifertRank] <;> decide
+  · have hbig : 5 ≤ seifertRank r s := by
+      unfold seifertRank
+      have h1 : 1 ≤ r - 1 := by omega
+      have h2 : 10 ≤ s - 1 := by omega
+      have : 10 ≤ (r - 1) * (s - 1) := by nlinarith
+      omega
+    constructor
+    · intro h; exact absurd h.2 (by omega)
+    · intro h
+      simp only [List.mem_cons, Prod.mk.injEq, List.mem_nil_iff, or_false] at h
+      omega
+
+/-- **(ii) Fiber degree.** The Seifert rank of `T_{r, p^k}` is monotone in `k`, so the admitted
+`k` form an initial segment and `k_max` is its largest element. -/
+theorem fiber_degree_monotone (r p : ℕ) (hp : 1 ≤ p) {k k' : ℕ} (h : k ≤ k') :
+    seifertRank r (p ^ k) ≤ seifertRank r (p ^ k') := by
+  unfold seifertRank
+  exact Nat.div_le_div_right
+    (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right (Nat.pow_le_pow_right hp h) 1))
+
+/-- **`prop:cohomological-embedding`, (ii)–(iv).** -/
+theorem cohomological_embedding_statement :
+    (∀ r p : ℕ, 1 ≤ p → ∀ {k k' : ℕ}, k ≤ k' → seifertRank r (p ^ k) ≤ seifertRank r (p ^ k'))
+    ∧ (∀ {R : Type} [Field R] (M : Matrix (Fin 4 ⊕ Fin 2) (Fin 2 ⊕ Fin 3) R),
+        (∀ i j, M (Sum.inl i) (Sum.inr j) = 0) → (∀ i j, M (Sum.inr i) (Sum.inl j) = 0) →
+        M.rank ≤ 4)
+    ∧ (∀ g : ℕ, embeddable 2 3 g → embeddable 2 9 g → ¬ embeddable 2 11 g →
+        g = 4 ∧ (2 : ℤ) - 2 * g = -6)
+    ∧ (∀ r s : ℕ, 2 ≤ r → r < s → (embeddable r s 4 ↔
+        (r, s) ∈ ([(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)] : List (ℕ × ℕ)))) :=
+  ⟨fun r p hp _ _ h => fiber_degree_monotone r p hp h,
+    fun M h23 h32 => QOU.BringsSurface.TorusEvaluationBlockRank.rank_le_four_of_support M h23 h32,
+    genus_four_forced, embeddable_at_four_iff⟩
 
 end QOU.Archimedean

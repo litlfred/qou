@@ -10,7 +10,7 @@ Canonical Lean declaration for content block at
 [`quantum-observable-universe/archimedean-universe/genus-filtration-ideal.ts`](quantum-observable-universe/archimedean-universe/genus-filtration-ideal.ts).
 
 The manuscript sub-claims (the Hecke-completeness genus selection
-`g = 4`, the evaluation-matrix rank `5`, the genus-filtration ideal
+`g = 4`, the evaluation-matrix rank bound `≤ 4`, the genus-filtration ideal
 `I_4 = (u^5)`, and that it kills `T_{2,p}` for every odd prime
 `p ≥ 11`) are stated over **opaque categorical data** (the braid /
 partition / link / obstruction types and the abstract `kills_T_2p`
@@ -48,15 +48,15 @@ class GenusFiltrationIdealContext where
 
 /-- **Manuscript statement** (full body):
 
-The genus of the moduli surface is not assumed --- it is
-**determined by the Iwahori--Hecke algebra**.  The QOU axioms force
-$g = 4$ through a completeness condition on the irreducible
-representations of $H_2(q) \oplus H_3(q)$, and the
+At $g = 4$ the embeddable torus knots first number at least the
+five irreducible representations of $H_2(q) \oplus H_3(q)$; their
+evaluations do not span them (rank at most $4$), so $g = 4$ is taken
+as given, and the
 genus-filtration ideal $\mathfrak{I}_4 = (u^5)$ is the
 algebraic obstruction that kills $T_{2,p}$ for all primes
 $p \geq 11$.
 
-## Part 0: the genus is determined by the algebra
+## Part 0: the irreducible count at genus 4
 
 **Proposition (Genus from Hecke completeness).**
 *Let $(\mathbf{C}, A, \tau)$ be a QOU with
@@ -72,11 +72,13 @@ counts are $n = 2$ and $n = 3$:*
 
 *At genus $g$, the embeddable torus knots $T_{r,s}$ with
 $(r-1)(s-1) \leq 2g$ and $\gcd(r,s) = 1$ are the ones whose
-Jones polynomials can be evaluated on $\Sigma_g$.  Completeness
-([cohomological embedding](#prop:cohomological-embedding))
-requires that these evaluations **span all $5$ irrep
-characters**: the evaluation matrix
-$M_{ij} = \chi_{\lambda_j}(\sigma_i)$ must have rank $5$.*
+Jones polynomials can be evaluated on $\Sigma_g$.  A $T_{r,s}$
+evaluates only in the $H_r(q)$ columns, so the evaluation matrix
+$M_{ij} = \chi_{\lambda_j}(\sigma_i)$ is block-diagonal and has
+rank at most $2 + 2 = 4$ for every $q$
+([cohomological embedding](#prop:cohomological-embedding)(iii)):
+these evaluations **do not span the $5$ irrep characters**, and
+$g = 4$ is an input rather than a consequence of completeness.*
 
 *The strand counts $m \geq 4$ contribute no new knots: at genus
 $g$, the constraint $(m-1)(s-1) \leq 2g$ with $m \geq 4$ and
@@ -92,7 +94,7 @@ algebra of the QOU.*
 |:---:|:---|:---:|:---:|:---:|
 | $2$ | $T_{2,3}$, $T_{2,5}$ | $2$ | $\leq 2$ | No |
 | $3$ | $T_{2,3}$, $T_{2,5}$, $T_{2,7}$, $T_{3,4}$ | $4$ | $\leq 4$ | **No** |
-| $4$ | $T_{2,3}$, $T_{2,5}$, $T_{2,7}$, $T_{2,9}$, $T_{3,4}$, $T_{3,5}$ | $6$ | $5$ | **
+| $4$ | $T_{2,3}$, $T_{2,5}$, $T_{2,7}$, $T_{2,9}$, $T_{3,4}$, $T_{3,5}$ | $6$ | $\leq 4$ | **No** |
 
 […truncated; see manuscript for remainder…]
 
@@ -104,7 +106,7 @@ algebra of the QOU.*
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/genus-filtration-ideal.ts
 def genus_filtration_ideal (ctx : GenusFiltrationIdealContext) : Prop :=
   ctx.genus = 4 ∧
-  ctx.EvalMatrixRank = 5 ∧
+  ctx.EvalMatrixRank ≤ 4 ∧
   ctx.ideal_exponent = 5 ∧
   (∀ p : ℕ, 11 ≤ p → Nat.Prime p → Odd p → ctx.kills_T_2p p)
 

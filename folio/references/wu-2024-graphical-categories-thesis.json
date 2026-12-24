@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wu-2024-graphical-categories-thesis",
+  "type": "thesis",
+  "title": "Graphical categories and representations of quantum groups",
+  "author": [
+    {
+      "family": "Wu",
+      "given": "Haihan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "URL": "https://escholarship.org/uc/item/7ws45990",
+  "note": "ACCESS: eScholarship open page (UC Davis dissertation, advisor Kuperberg); extracted text file read (front matter, abstract, headings, targeted searches) for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). Reviews WRT invariants, Hecke and BMW algebras, web categories (G2, type A, C, orthogonal) and clasp formulas. Verdict: background for web categories; no QOU gap-closing statement found at this depth (not read in full: 32,800 words)."
+}

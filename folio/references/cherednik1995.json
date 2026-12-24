@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cherednik1995",
+  "type": "article-journal",
+  "title": "Double affine Hecke algebras and Macdonald's conjectures",
+  "author": [
+    {
+      "family": "Cherednik",
+      "given": "Ivan"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "volume": "141",
+  "URL": "https://arxiv.org/abs/q-alg/9412016",
+  "note": "arXiv:q-alg/9412016. DAHA proof of Macdonald's conjectures; Macdonald polynomials as eigenfunctions of DAHA difference operators. DOI not recorded here (unverified). HUMAN-REVIEW: unreviewed."
+}

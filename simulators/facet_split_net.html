@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facet Split Net</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Two linked views of the same mesh: the folded tetrahedron (projected SVG) and its unfolded net.
+   Colour carries one job each: sign of an edge weight (blue +, orange −, also dashed) and the centre (aqua).
+   Palette: reference categorical slots 1-3, validated all-pairs in light and dark. */
+:root{
+  --bg:#eef1f7; --panel:#ffffff; --ink:#17213a; --dim:#5a6684; --line:#d3d9e6; --face:#8a93a8;
+  --pos:#257de0; --neg:#f47230; --ctr:#00b894;
+  --tag-proved:#0b7a4b; --tag-reading:#7a4fd0; --tag-draw:#b3261e;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1120; --panel:#131b2f; --ink:#e3e9f7; --dim:#8b97b6; --line:#27324e; --face:#8b95ad;
+  --pos:#338ced; --neg:#e76624; --ctr:#00a888;
+  --tag-proved:#43c98a; --tag-reading:#b39bff; --tag-draw:#ff7a70; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1120; --panel:#131b2f; --ink:#e3e9f7; --dim:#8b97b6; --line:#27324e; --face:#8b95ad;
+  --pos:#338ced; --neg:#e76624; --ctr:#00a888;
+  --tag-proved:#43c98a; --tag-reading:#b39bff; --tag-draw:#ff7a70; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);padding:20px 16px 40px}
+h1{font-family:var(--display);font-size:1.45rem;margin:0 0 6px}
+h2{font-family:var(--display);font-size:1rem;margin:0 0 6px}
+.sub{color:var(--dim);max-width:820px;line-height:1.5;margin:0 0 14px;font-size:.92rem}
+.wrap{max-width:1300px;margin:0 auto;display:grid;gap:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.85rem}
+.ctl .grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.ctl .grp>span{color:var(--dim);margin-right:4px}
+button{font:inherit;font-size:.82rem;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:not-allowed}
+input[type=range]{max-width:100%}
+.views{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0;position:relative}
+.panel svg{width:100%;height:auto;display:block;touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:5px;vertical-align:3px}
+.legend i.dot{width:10px;height:10px;border:0;border-radius:50%;vertical-align:-1px}
+.legend i.sh{width:14px;height:10px;border:0;border-radius:2px;vertical-align:-1px}
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+td,th{padding:3px 4px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-family:var(--mono)}
+.tag{font-family:var(--mono);font-size:.68rem;padding:0 4px;border:1px solid;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.t-proved{color:var(--tag-proved)}.t-reading{color:var(--tag-reading)}.t-draw{color:var(--tag-draw)}
+.note{font-size:.82rem;line-height:1.55;color:var(--ink)}
+.note p{margin:0 0 8px}
+.warn{color:var(--neg);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 7px;font:12px var(--mono);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;max-width:280px;white-space:normal;z-index:5}
+code{font-family:var(--mono);font-size:.85em}
+a{color:var(--pos)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header data-qou-chrome>
+    <h1>Facet split on the chiral q-tetrahedron: folded and unfolded</h1>
+    <p class="sub">Each facet of the chiral q-tetrahedron is split 1→3 at its Kennelly q-barycentre, and the split can be repeated. The same mesh is shown folded in 3D, unfolded as a flat net (the four facets open into one big triangle), and as a single facet. Every edge is drawn with its cotangent conductance: blue is positive, orange dashed is negative.</p>
+  </header>
+
+  <section class="panel ctl" aria-label="Controls" data-qou-chrome>
+    <div class="grp"><span>View</span><span id="vbtn"></span></div>
+    <div class="grp"><span>Depth</span><span id="dbtn"></span></div>
+    <div class="grp"><span>Centre</span><span id="cbtn"></span></div>
+    <div class="grp"><label for="flip">√3 hinge flip</label><input type="checkbox" id="flip"><span id="flipnote" style="color:var(--dim);font-size:.78rem">(depth 1 only)</span></div>
+    <div class="grp"><label for="qv">q</label><input id="qv" type="range" min="1" max="3" step="0.01" value="1.1" aria-label="q, free parameter"><span id="ql" style="font-family:var(--mono)">1.10</span></div>
+    <div class="legend" style="flex-basis:100%">
+      <span><i style="border-color:var(--pos)"></i>positive conductance (width ∝ √|w|)</span>
+      <span><i style="border-color:var(--neg);border-top-style:dashed"></i>negative conductance</span>
+      <span><i class="dot" style="background:var(--ctr)"></i>split centre</span>
+      <span><i class="sh" style="background:var(--face);opacity:.6"></i>shade = share of the facet's area = share of its energy</span>
+    </div>
+  </section>
+
+  <div class="views" id="views">
+    <section class="panel" id="p3d"><h2>Folded tetrahedron <span style="font-weight:400;color:var(--dim);font-size:.8rem">drag to rotate</span></h2><svg id="s3d" viewBox="0 0 460 420" aria-label="Folded tetrahedron with subdivided facets"></svg><div class="tip" id="t3d"></div></section>
+    <section class="panel" id="pnet"><h2>Unfolded net</h2><svg id="snet" viewBox="0 0 460 420" aria-label="Unfolded net of the tetrahedron"></svg><div class="tip" id="tnet"></div></section>
+    <section class="panel" id="pone"><h2>One facet, v1 v2 v3</h2><svg id="sone" viewBox="0 0 460 420" aria-label="Single facet"></svg><div class="tip" id="tone"></div></section>
+  </div>
+
+  <div class="grid2" data-qou-chrome>
+    <section class="panel">
+      <h2>Numbers for the current mesh</h2>
+      <table id="nums"></table>
+    </section>
+    <section class="panel">
+      <h2>Depth-1 split of one facet (sides 1, q, q⁻¹)</h2>
+      <table id="split"></table>
+    </section>
+  </div>
+
+  <section class="panel note" data-qou-chrome>
+    <p><b>What is proved.</b> In <code>MathlibExt/Electrical/FacetStellarCotan.lean</code> <span class="tag t-proved">proved</span>: the Kennelly q-barycentre has weights (1 : q² : q)/(1+q+q²) (<code>qBarycentre_weights</code>) and is the corpus Kennelly star's affine average (<code>aff_qBarycentre_eq_kennelly</code>). With cotangent weights each child's energy share is its area share (<code>child_share</code>, <code>split_sum</code>), and the shares add up at every depth (<code>leafEnergies_sum</code>). At this centre the legs are doubled and the old sides reversed (<code>doubledKennelly_reversed_kronExact</code>). Statement: <code>prop:facet-stellar-area-split</code>.</p>
+    <p><b>What is a reading or a drawing.</b> The facet triangle is the cotangent triangle of its conductances (cot of the angle opposite a side = side/√s, s = xy+yz+zx) <span class="tag t-reading">reading</span>; with the edge assignment of <code>prop:high-energy-impact-folding-rebound</code> (v1v2 = v0v3 = 1, v1v3 = v0v2 = q, v0v1 = v2v3 = q⁻¹) all four facets are congruent, so the tetrahedron is a disphenoid and its net is one triangle. Depth ≥ 2 repeats the split with the parent's weights carried to the matching corners, as on the q-tetrahedra page <span class="tag t-draw">drawing choice</span>. The √3 flip result (all weights positive at q = 1 and 1.1, not at q = 2 for the q-barycentre) is an exploratory 60-digit probe, <code>computations/probes/facet-subdivision/sqrt3_tet_probe.py</code>, recomputed here in double precision. Edge weight shown = Σ over triangles containing the edge of (√s/2)·cot(opposite angle), so an unsplit facet side reads 1, q or q⁻¹. q is a free symbol; no measured value is used.</p>
+  </section>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const st={view:"all",depth:1,centre:"qbary",flip:false,q:1.1,yaw:.7,pitch:.35};
+// URL parameters (the names the sim:facet-split-net views use): view, depth,
+// centre, flip, q, yaw, pitch. Unknown or malformed values keep the default.
+{const P=(window.QouSim&&QouSim.params)||{},num=(k,lo,hi)=>{const v=Number(P[k]);if(P[k]!=null&&Number.isFinite(v)&&v>=lo&&v<=hi)st[k]=v};
+  if(["all","3d","net","one"].includes(P.view))st.view=P.view;
+  if(["qbary","centroid","circum"].includes(P.centre))st.centre=P.centre;
+  num("depth",0,4);st.depth=Math.round(st.depth);num("q",1,3);num("yaw",-10,10);num("pitch",-1.4,1.4);
+  if(P.flip==="1"||P.flip==="true")st.flip=st.depth===1;}
+const VIEWS=[["all","All three"],["3d","Folded"],["net","Net"],["one","One facet"]];
+const CENTRES=[["qbary","q-barycentre"],["centroid","centroid"],["circum","circumcentre"]];
+$("vbtn").innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}">${l}</button>`).join(" ");
+$("dbtn").innerHTML=[0,1,2,3,4].map(k=>`<button data-d="${k}">${k}</button>`).join(" ");
+$("cbtn").innerHTML=CENTRES.map(([k,l])=>`<button data-c="${k}">${l}</button>`).join(" ");
+
+// ---------- geometry ----------
+const key2=(i,j)=>i<j?""+i+j:""+j+i;
+function geom(q){
+  const C={"12":1,"03":1,"13":q,"02":q,"01":1/q,"23":1/q};const c=(i,j)=>C[key2(i,j)];
+  const s=q+1+1/q,r=Math.sqrt(s);
+  const L=(i,j)=>1/Math.sqrt(1+(c(i,j)/r)**2);             // ∝ sin(opposite angle)
+  const a2=(L(0,2)**2+L(0,3)**2-L(0,1)**2)/8,b2=(L(0,1)**2+L(0,3)**2-L(0,2)**2)/8,c2=(L(0,1)**2+L(0,2)**2-L(0,3)**2)/8;
+  const A=Math.sqrt(a2),B=Math.sqrt(b2),Cc=Math.sqrt(c2);
+  const V=[[A,B,Cc],[A,-B,-Cc],[-A,B,-Cc],[-A,-B,Cc]];
+  // net: central face v1v2v3, flaps glued on each of its sides; v0 appears three times
+  const P1=[0,0],P2=[L(1,2),0];const d13=L(1,3),d23=L(2,3);const x=(d13*d13-d23*d23+P2[0]**2)/(2*P2[0]);const P3=[x,Math.sqrt(Math.max(0,d13*d13-x*x))];
+  const N={1:P1,2:P2,3:P3};const add=(p,q2,m)=>[p[0]+q2[0]-m[0],p[1]+q2[1]-m[1]];
+  const FACES=[
+    {v:[1,2,3],net:[N[1],N[2],N[3]]},
+    {v:[0,2,3],net:[add(N[2],N[3],N[1]),N[2],N[3]]},
+    {v:[0,1,3],net:[add(N[1],N[3],N[2]),N[1],N[3]]},
+    {v:[0,1,2],net:[add(N[1],N[2],N[3]),N[1],N[2]]}];
+  FACES.forEach(f=>{f.p3=f.v.map(i=>V[i]);f.w=f.v.map((vi,k)=>1/c(f.v[(k+1)%3],f.v[(k+2)%3]));});
+  return {C,c,s,r,V,FACES};
+}
+const lerp3=(P,w)=>[0,1,2].map(i=>w[0]*P[0][i]+w[1]*P[1][i]+w[2]*P[2][i]);
+const lerp2=(P,w)=>[0,1].map(i=>w[0]*P[0][i]+w[1]*P[1][i]+w[2]*P[2][i]);
+const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+const cotOpp=(a,b,cc)=>{const A=Math.sqrt(Math.max(1e-30,(a+b+cc)*(-a+b+cc)*(a-b+cc)*(a+b-cc)))/4;return (b*b+cc*cc-a*a)/(4*A)};
+const area2=(a,b,c)=>Math.abs((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]))/2;
+
+function centreWeights(f,G,mode,net){ // barycentric weights of the centre in the facet's own corners
+  if(mode==="centroid")return[1/3,1/3,1/3];
+  let w;
+  if(mode==="qbary")w=f.w.slice();
+  else{const [A,B,C]=net;const a=dist(B,C),b=dist(C,A),c=dist(A,B);w=[a*a*(b*b+c*c-a*a),b*b*(c*c+a*a-b*b),c*c*(a*a+b*b-c*c)]}
+  const S=w[0]+w[1]+w[2];return w.map(x=>x/S);
+}
+
+function build(){
+  const G=geom(st.q);const tris=[],centres=[];
+  G.FACES.forEach((f,fi)=>{
+    const w=centreWeights(f,G,st.centre,f.net),A0=area2(...f.net);
+    const rec=(p3,p2,d,word)=>{if(d===0){tris.push({fi,p3,p2,share:area2(...p2)/A0,word});return}
+      const c3=lerp3(p3,w),c2=lerp2(p2,w);centres.push({fi,c3,c2,depth:st.depth-d});
+      rec([p3[0],p3[1],c3],[p2[0],p2[1],c2],d-1,word.concat(2));
+      rec([p3[1],p3[2],c3],[p2[1],p2[2],c2],d-1,word.concat(0));
+      rec([p3[2],p3[0],c3],[p2[2],p2[0],c2],d-1,word.concat(1));};
+    rec(f.p3,f.net,st.depth,[]);
+  });
+  // edges: key by rounded 3D endpoints; weight = Σ (√s/2) cot(opposite angle) from each triangle (intrinsic, net coords)
+  const E=new Map();const k3=p=>p.map(x=>x.toFixed(7)).join(",");
+  const addE=(a3,b3,a2,b2,fi,wt,old)=>{const ka=k3(a3),kb=k3(b3),k=ka<kb?ka+"|"+kb:kb+"|"+ka;
+    if(!E.has(k))E.set(k,{a3,b3,segs:[],w:0,old});const e=E.get(k);e.w+=wt;e.segs.push({fi,a2,b2});};
+  let flipped=false;
+  if(st.flip&&st.depth===1){flipped=true;buildFlip(G,tris,centres,addE);}
+  else tris.forEach(t=>{for(let k=0;k<3;k++){const i=(k+1)%3,j=(k+2)%3;
+    const a=dist(t.p2[i],t.p2[j]),b=dist(t.p2[j],t.p2[k]),c=dist(t.p2[k],t.p2[i]);
+    addE(t.p3[i],t.p3[j],t.p2[i],t.p2[j],t.fi,(G.r/2)*cotOpp(a,b,c));}});
+  return {G,tris,centres,edges:[...E.values()],flipped};
+}
+
+// √3 flip at depth 1: replace each old edge (i,j) by the edge between the two facet centres, crossing the hinge
+function buildFlip(G,tris,centres,addE){
+  const F=G.FACES,cen=F.map((f,fi)=>centres.find(c=>c.fi===fi));
+  for(let f=0;f<4;f++)for(let g=f+1;g<4;g++){
+    const sh=F[f].v.filter(v=>F[g].v.includes(v));if(sh.length!==2)continue;const [i,j]=sh;
+    const pos=(fi,v)=>F[fi].net[F[fi].v.indexOf(v)];
+    // unfold g onto f across (i,j): reflect g's third net vertex position relative to the shared edge in f's frame
+    const Ai=pos(f,i),Aj=pos(f,j),Bi=pos(g,i),Bj=pos(g,j);
+    const toF=p=>{ // rigid map g-frame -> f-frame sending Bi->Ai, Bj->Aj, then reflect so g lies on the other side
+      const u=[Bj[0]-Bi[0],Bj[1]-Bi[1]],v=[Aj[0]-Ai[0],Aj[1]-Ai[1]];const lu=Math.hypot(...u),lv=Math.hypot(...v);
+      const eu=[u[0]/lu,u[1]/lu],nu=[-eu[1],eu[0]],ev=[v[0]/lv,v[1]/lv],nv=[-ev[1],ev[0]];
+      const d=[p[0]-Bi[0],p[1]-Bi[1]];const x=d[0]*eu[0]+d[1]*eu[1],y=d[0]*nu[0]+d[1]*nu[1];
+      return [x,y];};
+    const fy=p=>{const v=[Aj[0]-Ai[0],Aj[1]-Ai[1]],lv=Math.hypot(...v),ev=[v[0]/lv,v[1]/lv],nv=[-ev[1],ev[0]];const d=[p[0]-Ai[0],p[1]-Ai[1]];return [d[0]*ev[0]+d[1]*ev[1],d[0]*nv[0]+d[1]*nv[1]]};
+    const cf=fy(cen[f].c2);let cg=toF(cen[g].c2);if(Math.sign(cg[1])===Math.sign(cf[1]))cg=[cg[0],-cg[1]];
+    const lij=dist(Ai,Aj),Pi=[0,0],Pj=[lij,0];
+    const dfg=dist(cf,cg),tcross=cf[0]+(cg[0]-cf[0])*(cf[1])/(cf[1]-cg[1]); // crossing of the hinge line, parameter along (i,j)
+    const t=tcross/lij;
+    const X3=[0,1,2].map(k=>G.V[i][k]+(G.V[j][k]-G.V[i][k])*t);
+    const Xf=[Ai[0]+(Aj[0]-Ai[0])*t,Ai[1]+(Aj[1]-Ai[1])*t],Xg=[Bi[0]+(Bj[0]-Bi[0])*t,Bi[1]+(Bj[1]-Bi[1])*t];
+    let wfg=0;
+    [[i,Pi],[j,Pj]].forEach(([v,pv])=>{
+      const a_fg=dfg,a_vf=dist(pv,cf),a_vg=dist(pv,cg);
+      wfg+=(G.r/2)*cotOpp(a_fg,a_vf,a_vg);
+      addE(G.V[v],cen[f].c3,pos(f,v),cen[f].c2,f,(G.r/2)*cotOpp(a_vg,a_fg,a_vf));
+      addE(G.V[v],cen[g].c3,pos(g,v),cen[g].c2,g,(G.r/2)*cotOpp(a_vf,a_fg,a_vg));
+    });
+    const kk=cen[f].c3.map(x=>x.toFixed(7)).join(",")+"#"+cen[g].c3.map(x=>x.toFixed(7)).join(",");
+    addE(cen[f].c3,cen[g].c3,cen[f].c2,Xf,f,wfg,false);
+    const E=addE; // second half-segment in g's frame for the net, zero extra weight
+    addE(cen[f].c3,cen[g].c3,Xg,cen[g].c2,g,0,false);
+    // mark crossing point for the 3D drawing
+    lastCross.push({f,g,X3});
+  }
+}
+let lastCross=[];
+
+// ---------- drawing helpers ----------
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=(x,d=4)=>Math.abs(x)<1e-12?"0":x.toFixed(d);
+function edgeStyle(w,maxw){const neg=w<-1e-9;const wd=1+3.2*Math.sqrt(Math.abs(w)/maxw);
+  return `stroke="var(${neg?"--neg":"--pos"})" stroke-width="${wd.toFixed(2)}" ${neg?'stroke-dasharray="5 4"':""} stroke-linecap="round"`}
+const hit=(a,b,txt)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="transparent" stroke-width="12" data-tip="${txt}"/>`;
+function wordStr(wd){if(!wd.length)return"whole facet";const n=wd.reduce((a,b)=>a+b,0);const sup="⁰¹²³⁴⁵⁶⁷⁸⁹";const p=k=>String(k).split("").map(c=>sup[c]).join("");
+  return wd.map(e=>e===0?"1":e===1?"q":"q²").join("·")+(st.centre==="qbary"?` = q${p(n)}/(1+q+q²)${wd.length>1?p(wd.length):""}`:"")}
+function fit(pts,W,H,pad){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const sc=Math.min((W-2*pad)/(x1-x0||1),(H-2*pad)/(y1-y0||1));const ox=(W-(x1-x0)*sc)/2,oy=(H-(y1-y0)*sc)/2;
+  return p=>[+(ox+(p[0]-x0)*sc).toFixed(2),+(H-oy-(p[1]-y0)*sc).toFixed(2)];}
+function triSvg(pp,share,maxs,txt,extraOp=1){return `<polygon points="${pp.map(p=>p.join(",")).join(" ")}" fill="var(--face)" fill-opacity="${((.08+.55*share/maxs)*extraOp).toFixed(3)}" stroke="none" data-tip="${txt}"/>`}
+
+function drawNet(M,id,onlyFace){
+  const W=460,H=420;let pts=[];M.tris.forEach(t=>{if(onlyFace==null||t.fi===onlyFace)pts.push(...t.p2)});
+  const T=fit(pts,W,H,26);let o="";const maxs=Math.max(...M.tris.map(t=>t.share));
+  M.tris.forEach(t=>{if(onlyFace!=null&&t.fi!==onlyFace)return;o+=triSvg(t.p2.map(T),t.share,maxs,`facet v${M.G.FACES[t.fi].v.join("v")} · share ${fmt(t.share,5)} · word ${wordStr(t.word)}`)});
+  const maxw=Math.max(...M.edges.map(e=>Math.abs(e.w)));
+  M.edges.forEach(e=>e.segs.forEach(sg=>{if(onlyFace!=null&&sg.fi!==onlyFace)return;const a=T(sg.a2),b=T(sg.b2);
+    o+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${edgeStyle(e.w,maxw)}/>`+hit(a,b,`edge weight w = ${fmt(e.w)}${e.w<-1e-9?" (negative)":""}`)}));
+  M.centres.forEach(c=>{if(onlyFace!=null&&c.fi!==onlyFace)return;if(c.depth>1&&onlyFace==null)return;const p=T(c.c2);o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${c.depth===0?4.5:3}" fill="var(--ctr)" stroke="var(--panel)" stroke-width="1.5"/>`});
+  // vertex labels
+  const G=M.G;G.FACES.forEach((f,fi)=>{if(onlyFace!=null&&fi!==onlyFace)return;f.net.forEach((p,k)=>{const q=T(p);
+    const cx=T(lerp2(f.net,[1/3,1/3,1/3]));const dx=q[0]-cx[0],dy=q[1]-cx[1],l=Math.hypot(dx,dy)||1;
+    o+=`<text x="${(q[0]+dx/l*13).toFixed(1)}" y="${(q[1]+dy/l*13+4).toFixed(1)}" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">v${f.v[k]}</text>`})});
+  if(onlyFace!=null){const f=G.FACES[onlyFace];[[1,2],[2,0],[0,1]].forEach(([a,b])=>{const pa=T(f.net[a]),pb=T(f.net[b]);const c=G.c(f.v[a],f.v[b]);
+    const mx=(pa[0]+pb[0])/2,my=(pa[1]+pb[1])/2,cx=T(lerp2(f.net,[1/3,1/3,1/3]));const dx=mx-cx[0],dy=my-cx[1],l=Math.hypot(dx,dy)||1;
+    o+=`<text x="${(mx+dx/l*14).toFixed(1)}" y="${(my+dy/l*14+4).toFixed(1)}" font-size="11" text-anchor="middle" fill="var(--dim)" font-family="var(--mono)">${c===1?"1":c>1?"q":"q⁻¹"}</text>`})}
+  $(id).innerHTML=o;
+}
+
+function rot(p){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+  const x=cy*p[0]+sy*p[2],z=-sy*p[0]+cy*p[2];const y=cp*p[1]-sp*z,z2=sp*p[1]+cp*z;return [x,y,z2]}
+function draw3d(M){
+  const W=460,H=420,sc=Math.min(W,H)*.8,P=p=>{const v=rot(p);return [+(W/2+v[0]*sc).toFixed(2),+(H/2-v[1]*sc).toFixed(2),v[2]]};
+  const maxs=Math.max(...M.tris.map(t=>t.share));
+  const items=[];
+  M.tris.forEach(t=>{const pp=t.p3.map(P);const z=(pp[0][2]+pp[1][2]+pp[2][2])/3;items.push({z,s:triSvg(pp.map(p=>p.slice(0,2)),t.share,maxs,`facet v${M.G.FACES[t.fi].v.join("v")} · share ${fmt(t.share,5)}`,.55+.45*(z+.6))})});
+  const maxw=Math.max(...M.edges.map(e=>Math.abs(e.w)));
+  M.edges.forEach(e=>{let a=P(e.a3),b=P(e.b3);
+    if(M.flipped&&!M.G.V.some(v=>dist(v,e.a3)<1e-6||dist(v,e.b3)<1e-6)){ // centre-centre edge: bend over the hinge
+      const cr=lastCross.find(c=>{const cf=M.centres.find(x=>x.fi===c.f),cg=M.centres.find(x=>x.fi===c.g);return (dist(cf.c3,e.a3)<1e-6&&dist(cg.c3,e.b3)<1e-6)||(dist(cf.c3,e.b3)<1e-6&&dist(cg.c3,e.a3)<1e-6)});
+      if(cr){const x=P(cr.X3);[[a,x],[x,b]].forEach(([u,v])=>items.push({z:(u[2]+v[2])/2+.02,s:`<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" ${edgeStyle(e.w,maxw)}/>`+hit(u,v,`flipped edge, weight w = ${fmt(e.w)}`)}));return}}
+    items.push({z:(a[2]+b[2])/2+.02,s:`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${edgeStyle(e.w,maxw)}/>`+hit(a,b,`edge weight w = ${fmt(e.w)}${e.w<-1e-9?" (negative)":""}`)})});
+  M.centres.forEach(c=>{if(c.depth>1)return;const p=P(c.c3);items.push({z:p[2]+.03,s:`<circle cx="${p[0]}" cy="${p[1]}" r="${c.depth===0?4.5:3}" fill="var(--ctr)" stroke="var(--panel)" stroke-width="1.5"/>`})});
+  M.G.V.forEach((v,i)=>{const p=P(v);items.push({z:p[2]+.04,s:`<text x="${p[0]+8}" y="${p[1]-8}" font-size="12" fill="var(--ink)" font-family="var(--mono)">v${i}</text>`})});
+  items.sort((a,b)=>a.z-b.z);$("s3d").innerHTML=items.map(x=>x.s).join("");
+}
+
+function tables(M){
+  const ws=M.edges.map(e=>e.w),neg=ws.filter(w=>w<-1e-9);
+  const qbW=[1,st.q*st.q,st.q].map(x=>x/(1+st.q+st.q*st.q));
+  const rows=[["triangles",M.tris.length],["edges",M.edges.length],["negative edges",neg.length+(neg.length?"":" ✓")],["smallest weight",fmt(Math.min(...ws))],["largest weight",fmt(Math.max(...ws))],
+    ["sum of shares per facet","1 (area adds; energy follows area)"]];
+  if(M.flipped)rows.push(["√3 flip status",neg.length?`<span class="warn">${neg.length} negative weights at q = ${st.q.toFixed(2)}</span>`:"all weights positive"]);
+  $("nums").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join("");
+  // depth-1 split of facet v1v2v3 with sides ab=1 (v1v2), bc=q (v2v3)... use the facet whose sides read 1, q, q⁻¹ in order
+  const G=M.G,f=G.FACES[0],w=centreWeights(f,G,st.centre,f.net);const A0=area2(...f.net),c2=lerp2(f.net,w);
+  const ch=[[0,1],[1,2],[2,0]].map(([i,j])=>({lab:`v${f.v[i]}v${f.v[j]} + centre`,side:G.c(f.v[i],f.v[j]),sh:area2(f.net[i],f.net[j],c2)/A0}));
+  $("split").innerHTML=`<tr><th>child triangle</th><th class="n">old side</th><th class="n">share of area = energy</th></tr>`+
+    ch.map(c=>`<tr><td>${c.lab}</td><td class="n">${fmt(c.side,3)}</td><td class="n">${fmt(c.sh,5)}</td></tr>`).join("")+
+    `<tr><td colspan="3" style="color:var(--dim)">centre weights on v${f.v.join(", v")}: ${w.map(x=>fmt(x,4)).join(" : ")}${st.centre==="qbary"?` (proved form (1 : q² : q)/(1+q+q²) for sides 1, q, q⁻¹)`:""}</td></tr>`;
+}
+
+function render(){
+  lastCross=[];const M=build();
+  $("p3d").hidden=!(st.view==="all"||st.view==="3d");$("pnet").hidden=!(st.view==="all"||st.view==="net");$("pone").hidden=!(st.view==="all"||st.view==="one");
+  if(!$("p3d").hidden)draw3d(M);if(!$("pnet").hidden)drawNet(M,"snet",null);if(!$("pone").hidden)drawNet(M,"sone",0);
+  tables(M);$("ql").textContent=st.q.toFixed(2);
+  $("flip").disabled=st.depth!==1;if(st.depth!==1)$("flip").checked=false;
+  document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.view));
+  document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===st.depth));
+  document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===st.centre));
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.v){st.view=b.dataset.v}if(b.dataset.d!=null){st.depth=+b.dataset.d;if(st.depth!==1)st.flip=false}if(b.dataset.c){st.centre=b.dataset.c}render()});
+$("flip").addEventListener("change",e=>{st.flip=e.target.checked;render()});
+$("qv").addEventListener("input",e=>{st.q=+e.target.value;render()});
+// hover tooltips
+[["s3d","t3d"],["snet","tnet"],["sone","tone"]].forEach(([s,t])=>{const sv=$(s),tp=$(t);
+  sv.addEventListener("pointermove",e=>{const el=e.target.closest("[data-tip]");if(!el||drag){tp.style.display="none";return}
+    const r=sv.parentElement.getBoundingClientRect();tp.textContent=el.dataset.tip;tp.style.display="block";
+    tp.style.left=Math.min(e.clientX-r.left+12,r.width-tp.offsetWidth-6)+"px";tp.style.top=(e.clientY-r.top+14)+"px"});
+  sv.addEventListener("pointerleave",()=>tp.style.display="none")});
+// drag to rotate the folded view
+let drag=null;$("s3d").addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];$("s3d").setPointerCapture(e.pointerId)});
+$("s3d").addEventListener("pointermove",e=>{if(!drag)return;st.yaw+=(e.clientX-drag[0])*.01;st.pitch=Math.max(-1.4,Math.min(1.4,st.pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw3d(build())});
+$("s3d").addEventListener("pointerup",()=>drag=null);
+$("qv").value=st.q;$("flip").checked=st.flip;
+render();
+if(window.QouSim){
+  QouSim.register({ref:"sim:facet-split-net",title:"Facet split net",
+    figure:st.view==="3d"?"#s3d":st.view==="one"?"#sone":"#snet",
+    lean:["qou:MathlibExt.Electrical.FacetStellarCotan.child_share","qou:MathlibExt.Electrical.FacetStellarCotan.qBarycentre_weights"],
+    uses:["prop:facet-stellar-area-split"],empiricalInputs:false,
+    mirrors:["computations/probes/facet-subdivision/sqrt3_tet_probe.py"],
+    getData:()=>{const b=build();return{precision:"double",q:st.q,depth:st.depth,centre:st.centre,flipped:b.flipped,
+      triangles:b.tris.map(t=>({facet:t.fi,word:t.word,share:t.share})),edgeWeights:b.edges.map(e=>e.w)}},
+    getParams:()=>({view:st.view,depth:st.depth,centre:st.centre,flip:st.flip,q:+st.q.toFixed(2),yaw:+st.yaw.toFixed(3),pitch:+st.pitch.toFixed(3)})});
+  QouSim.ready();
+}
+})();
+</script>
+</body>
+</html>

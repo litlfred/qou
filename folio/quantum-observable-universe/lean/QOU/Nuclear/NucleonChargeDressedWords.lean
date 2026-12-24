@@ -65,6 +65,8 @@ enters this file. Numbers at the proton `q₀` are in
 -- Ref: [leitner2026] docs/audits/2026-11-22-strand-colour-downstream-impact.md
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.NucleonChargeDressedWords
 
 open Matrix

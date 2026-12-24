@@ -146,7 +146,7 @@ from q_parameter import q_at, q_muon_at  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-from qbeta_utils import c3_target_at, substrate_ladder_quantities  # noqa: E402
+from qbeta_utils import c3_target_at, c3_proton_extracted, substrate_ladder_quantities  # noqa: E402
 
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
@@ -495,7 +495,7 @@ def main() -> int:
     wb.add_assertion(
         "c3_target_proton_matches_canonical",
         computed=cp,
-        expected=-2.06934257711516783787971951725,
+        expected=c3_proton_extracted(),  # live CODATA-2022 extraction, read not typed
         tolerance=1e-12,
     )
     # Real invariant: the cross-anchor swing is non-trivial (the test has

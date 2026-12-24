@@ -16,13 +16,17 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-nucleon-borromean-topology"
   ],
+  "cites": [
+    "references/thurston1978",
+    "references/gromov1982"
+  ],
   "tags": [
     "nucleon",
     "borromean",
     "hopf-link",
     "color-exchange"
   ],
-  "leanRef": "qou:QOU.MassTheory.nucleon_borromean_topology",
+  "leanRef": "qou:QOU.Transcendental.Topology.HopfVolumeZero.nucleon_borromean_topology_of_volume",
   "text": "nucleon-borromean-topology.md",
   "leanSource": "nucleon-borromean-topology.lean",
   "provenance": "authored"

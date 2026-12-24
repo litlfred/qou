@@ -1,0 +1,55 @@
+206 II, 3. Theorie der Hauptgleichungen.
+
+$ 12. Die Normalgleichung der r,.
+
+In unserer allgemeinen Uebersicht der verschiedenen zur Lösung
+der Gleichung fünften Grades eingeschlagenen Wege haben wir oben
+(II, 1, $ 1) die Methode der Resolventenbildung von derjenigen- der
+Tschirnhaustransformation getrennt, dabei aber bemerkt, dass man die
+eine Methode immer in die andere umsetzen kann. Indem wir die
+Hauptgleichungen fünften Grades direct mit Hülfe der Ikosaederglei-
+chung lösten, haben wir die Methode der Resolventenbildung befolgt.
+Sollen wir statt ihrer die Methode der Tschirnhaustransformation zur
+Darstellung bringen, so werden wir irgend eine der Resolventen
+fünften Grades, die wir in I, 4 für die Ikosaedergleichung aufgestellt
+haben, als Normalgleichung zu Grunde legen müssen.
+
+Am zweckmässigsten scheint in dieser Hinsicht die Resolvente
+der 7,, die wir in $ 9 I. c. construirten und der wir damals die fol-
+gende Form ertheilt haben:
+
+(63) 2:Z—1:1=(r— 3) (r? — Ilr + 64)
+
+ır (r? — 10r + 45)?
+
+:— 1728.
+In der That haben wir bereits früher ($ 13 1. c.) die ,, v, durch
+r, rational dargestellt:
+
+12 12
+
+Wenn, te To
+
+tragen wir diese Formeln in unsere jetzige:
+Y m U + N: U d
+ein, so erhalten wir unmittelbar die Darstellung der y, durch die Wurzeln
+der Normalgleichung (63):
+12(r, —3)m, + 144n,
+(64) Then,
+Es fragt sich nur noch, wie wir:
+u A, A)
+n=7Go7,
+fs A)
+als rationale Function des %, berechnen. Wir werden hier einen
+ähnlichen Weg einschlagen, wie soeben (in $ 9) bei der Berechnung
+von m,. Sei der Kürze halber:
+
+WA, A)=bn, bla w) tus,
+so schreiben wir der Reihe nach:
+yıh
+Rh? .
+N
+— Ach \
+
+=
+

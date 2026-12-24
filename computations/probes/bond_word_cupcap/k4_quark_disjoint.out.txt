@@ -1,0 +1,6 @@
+bare over L/ln[2]= 6.000000000 B_tower= 17.719433 MeV
+bare under L/ln[2]= 6.000000000 B_tower= 17.719433 MeV
+vvvv over L/ln[2]= 5.999996405 B_tower= 17.719422 MeV
+vvvv under L/ln[2]= 5.999999829 B_tower= 17.719432 MeV
+ppnn over L/ln[2]= 5.903108154 B_tower= 17.433288 MeV
+ppnn under L/ln[2]= 5.987585368 B_tower= 17.682769 MeV

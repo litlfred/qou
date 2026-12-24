@@ -68,7 +68,9 @@ T = {
     (1, -1): [[{-1: 1}, ZERO], [{-1: 1}, {1: -1}]],
 }
 IDM = [[ONE, ZERO], [ZERO, ONE]]
-LETTERS = [(0, 1), (0, -1), (1, 1), (1, -1)]
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # computations/ for named_braid_words
+import named_braid_words as NBW  # noqa: E402
+LETTERS = NBW.letter_alphabet((0, 1))
 
 
 def char(word):
@@ -182,7 +184,7 @@ def show(w):
     return "".join(f"s{g}" + ("" if s > 0 else "'") for g, s in w)
 
 
-BOR = ((0, 1), (1, -1)) * 3
+BOR = tuple(NBW.borromean_core("gen_sign"))
 
 
 def main():

@@ -1,0 +1,104 @@
+{
+ "zD": "0.612688037146465",
+ "bulk_analytic": {
+  "A": "0.520378",
+  "B": "1.38625"
+ },
+ "N3|all": {
+  "n": 2542,
+  "mean_abs_pct": "3.4319",
+  "weighted_abs_pct": "1.9745",
+  "median_signed_pct": "-1.464"
+ },
+ "N3|light A<=8": {
+  "n": 16,
+  "mean_abs_pct": "101.68",
+  "weighted_abs_pct": "34.608",
+  "median_signed_pct": "-28.05"
+ },
+ "N3|A<=20": {
+  "n": 95,
+  "mean_abs_pct": "27.319",
+  "weighted_abs_pct": "11.177",
+  "median_signed_pct": "-10.03"
+ },
+ "N3|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "5.949",
+  "weighted_abs_pct": "5.8464",
+  "median_signed_pct": "-5.56"
+ },
+ "N3|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "1.977",
+  "weighted_abs_pct": "1.7815",
+  "median_signed_pct": "-1.031"
+ },
+ "A|all": {
+  "n": 2542,
+  "mean_abs_pct": "3.2918",
+  "weighted_abs_pct": "1.9042",
+  "median_signed_pct": "-1.066"
+ },
+ "A|light A<=8": {
+  "n": 16,
+  "mean_abs_pct": "101.49",
+  "weighted_abs_pct": "34.416",
+  "median_signed_pct": "-28.12"
+ },
+ "A|A<=20": {
+  "n": 95,
+  "mean_abs_pct": "27.025",
+  "weighted_abs_pct": "10.899",
+  "median_signed_pct": "-9.678"
+ },
+ "A|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "5.5176",
+  "weighted_abs_pct": "5.4233",
+  "median_signed_pct": "-5.093"
+ },
+ "A|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "1.8884",
+  "weighted_abs_pct": "1.7268",
+  "median_signed_pct": "-0.6233"
+ },
+ "B|all": {
+  "n": 2542,
+  "mean_abs_pct": "27.768",
+  "weighted_abs_pct": "30.419",
+  "median_signed_pct": "27.9"
+ },
+ "B|light A<=8": {
+  "n": 16,
+  "mean_abs_pct": "91.962",
+  "weighted_abs_pct": "24.395",
+  "median_signed_pct": "-14.8"
+ },
+ "B|A<=20": {
+  "n": 95,
+  "mean_abs_pct": "23.442",
+  "weighted_abs_pct": "10.174",
+  "median_signed_pct": "3.581"
+ },
+ "B|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "15.415",
+  "weighted_abs_pct": "15.544",
+  "median_signed_pct": "15.59"
+ },
+ "B|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "29.854",
+  "weighted_abs_pct": "31.115",
+  "median_signed_pct": "29.83"
+ },
+ "identity_sum_t_e_eq_3n_t": true,
+ "max_A_minus_N3_share": "0.00759387",
+ "chordal_by_A": "11111000000000000000000000000000000000000000000000000000000",
+ "N3_mean_abs_err_chordal_A<=60": "189.17 (n=7)",
+ "N3_mean_abs_err_nonchordal_A<=60": "7.7136 (n=422)",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

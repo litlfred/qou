@@ -9,11 +9,6 @@ export default remark({
   interprets: "lem:crossing-application-chains",
   label: "rem:no-goedel-closed-chains",
   title: "No closed causal chains under the tick definition: the Gödel universe",
-  lean: {
-    ref: "qou:QOU.word_no_closedChainAt",
-    sorryFree: true,
-    validation: "not_checked",
-  },
   uses: [
     "prop:braiding-induced-ordering",
     "prf:braiding-induced-ordering",

@@ -1,0 +1,52 @@
+120 1,5. Allgemeine Theoreme und Gesichtspunkte.
+
+Unsere Behauptung wird bewiesen sein, wenn wir zeigen, dass in
+Folge dieser zweierlei Gleichungen 2 eine lineare Function von & ist:
+
+ex +ß,
+
+P=n.r+s
+
+Zu dem Zwecke erinnern wir uns der Differentialgleichung dritter Ord-
+
+nung, die wir früher für z als Function von Z aufgestellt haben (siehe
+$ 8 des 3. Kapitels):
+
+Eu 1
+
+tet "a
+Indem wir die Beweisgründe durchgehen, die wir bei Aufstellung dieser
+Gleichung benutzten, erkennen wir, dass x in Bezug auf Z jeweils der-
+selben Differentialgleichung genügt. Nun sind, wie wir wissen, alle
+Lösungen einer solchen Differentialgleichung lineare Functionen einer
+beliebigen Particularlösung. Daher ist auch z lineare Function von &,
+was zu beweisen war. — \
+Wir wollen das hiermit gewonnene Resultat noch genauer zu-
+sammenfassen. Es handelte sich darum, alle endlichen Gruppen linearer
+Bubstitutionen:
+
+x" =u(R), i=0,1,....(N—1),
+aufzusuchen. Wir erkennen jetzt, dass wir dieselben alle gewinnen,
+indem wir die endlichen Gruppen, die wir in $ 7 des zweiten Kapitels
+zusammenstellten, als Ausgangspunkt wählen und nun in die damals
+gegebenen Formeln statt z ein beliebiges x durch die Gleichung
+
+= an: einführen, worauf natürlich 2’ in entsprechender Weise
+Bar vr
+durch 2 = eh ersetzt werden muss.
+
+83. Algebraisch integrirbare lineare, homogene Differentialgleichungen
+der zweiten Ordnung.
+
+Wie wir in $ 1 in Aussicht nahmen, beschäftigen wir uns jetzt,
+mit Unterbrechung unseres allgemeinen Gedankenganges, mit der Auf-
+gabe: alle linearen homogenen Differentialgleichungen zweiter Ordnung mit
+rationalen Ooefficienten anzugeben:
+
+6) Vtrytay—d,
+
+welche durchaus algebraische Lösungen besitzen. In der That erledigt
+sich diese Aufgabe unter Zugrundelegung derjenigen Entwickelungen,
+die wir im dritten Kapitel hinsichtlich der linearen Differential-
+gleichungen zweiter Ordnung ohnehin erbracht haben, nunmehr so ein-
+fach, dass es unrichtig scheinen würde, sie hier bei Seite zu lassen.

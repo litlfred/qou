@@ -139,7 +139,7 @@ def frobDualEquiv {ι : Type*} (s : Finset ι) (e f : ι → A)
     refine (Finset.sum_congr rfl fun i _ => mul_comm _ _).trans hx
 
 /-- Evaluation `(τ ⊗ id_N) : A ⊗[R] N →ₗ[R] N`, `a ⊗ n ↦ τ a • n`. -/
-noncomputable def tauEval {N : Type*} [AddCommGroup N] [Module R N] :
+def tauEval {N : Type*} [AddCommGroup N] [Module R N] :
     A ⊗[R] N →ₗ[R] N :=
   TensorProduct.lift (LinearMap.mk₂ R (fun a n => τ a • n)
     (fun a₁ a₂ n => by simp [map_add, add_smul])
@@ -153,7 +153,7 @@ theorem tauEval_tmul {N : Type*} [AddCommGroup N] [Module R N] (a : A) (n : N) :
   rfl
 
 /-- Left multiplication on the `A` factor of `A ⊗[R] N`: `y ⊗ n ↦ (b * y) ⊗ n`. -/
-noncomputable def tmulLeft {N : Type*} [AddCommGroup N] [Module R N] (b : A) :
+def tmulLeft {N : Type*} [AddCommGroup N] [Module R N] (b : A) :
     A ⊗[R] N →ₗ[R] A ⊗[R] N :=
   TensorProduct.lift (LinearMap.mk₂ R (fun y n => (b * y) ⊗ₜ[R] n)
     (fun y₁ y₂ n => by simp [mul_add, TensorProduct.add_tmul])
@@ -167,7 +167,7 @@ theorem tmulLeft_tmul {N : Type*} [AddCommGroup N] [Module R N] (b y : A) (n : N
   rfl
 
 /-- Right multiplication on the `A` factor of `A ⊗[R] N`: `y ⊗ n ↦ (y * b) ⊗ n`. -/
-noncomputable def tmulRight {N : Type*} [AddCommGroup N] [Module R N] (b : A) :
+def tmulRight {N : Type*} [AddCommGroup N] [Module R N] (b : A) :
     A ⊗[R] N →ₗ[R] A ⊗[R] N :=
   TensorProduct.lift (LinearMap.mk₂ R (fun y n => (y * b) ⊗ₜ[R] n)
     (fun y₁ y₂ n => by simp [add_mul, TensorProduct.add_tmul])
@@ -183,7 +183,7 @@ theorem tmulRight_tmul {N : Type*} [AddCommGroup N] [Module R N] (b y : A) (n : 
 /-- The `R`-submodule of maps `Φ : M →ₗ[R] A ⊗[R] N` intertwining the left `A`-action on `M`
 with the `ν⁻¹`-twisted left action `y ⊗ n ↦ (ν⁻¹ a * y) ⊗ n` on `A ⊗[R] N` (the left-module
 realisation of the twisted coinduced module `₁A_ν ⊗[R] N ≃ ₍ν⁻¹₎A₁ ⊗[R] N`). -/
-noncomputable def TwistedIndHomSubmodule (M N : Type*)
+def TwistedIndHomSubmodule (M N : Type*)
     [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
     [AddCommGroup N] [Module R N] :
     Submodule R (M →ₗ[R] A ⊗[R] N) where
@@ -193,7 +193,7 @@ noncomputable def TwistedIndHomSubmodule (M N : Type*)
   smul_mem' r {Φ} h a m := by simp [h a m]
 
 /-- Coevaluation lift `g ↦ (m ↦ ∑ᵢ fᵢ ⊗ g(eᵢ • m))` from `M →ₗ[R] N` to `M →ₗ[R] A ⊗[R] N`. -/
-noncomputable def twistedCoindLift {ι : Type*} (s : Finset ι) (e f : ι → A)
+def twistedCoindLift {ι : Type*} (s : Finset ι) (e f : ι → A)
     {M N : Type*} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
     [AddCommGroup N] [Module R N] (g : M →ₗ[R] N) :
     M →ₗ[R] A ⊗[R] N where
@@ -208,12 +208,12 @@ noncomputable def twistedCoindLift {ι : Type*} (s : Finset ι) (e f : ι → A)
         ← mul_smul, ← mul_smul, Algebra.commutes]
     rw [hcomm, map_smul, TensorProduct.tmul_smul]
 
-private theorem finset_sum_smul {ι M' : Type*} [AddCommGroup M'] [Module A M'] [DecidableEq ι]
+private theorem finset_sum_smul {ι M' : Type*} [AddCommGroup M'] [Module A M']
     (s : Finset ι) (c : ι → A) (m : M') :
     (∑ i ∈ s, c i) • m = ∑ i ∈ s, c i • m := by
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert i t hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, add_smul, ih]
+  | cons i t hi ih => rw [Finset.sum_cons, Finset.sum_cons, add_smul, ih]
 
 include hν in
 theorem twistedCoindLift_mem {ι : Type*} (s : Finset ι) (e f : ι → A)
@@ -222,7 +222,6 @@ theorem twistedCoindLift_mem {ι : Type*} (s : Finset ι) (e f : ι → A)
     {M N : Type*} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
     [AddCommGroup N] [Module R N] (g : M →ₗ[R] N) :
     twistedCoindLift s e f g ∈ TwistedIndHomSubmodule ν M N := by
-  classical
   intro a m
   change ∑ i ∈ s, f i ⊗ₜ[R] g (e i • (a • m)) =
     tmulLeft (R := R) (ν.symm a) (∑ j ∈ s, f j ⊗ₜ[R] g (e j • m))
@@ -265,7 +264,7 @@ theorem sum_tmul_tauEval_tmulLeft {ι : Type*} (s : Finset ι) (e f : ι → A)
 form `τ : A →ₗ[R] R` with Nakayama automorphism `ν` and finite dual bases `e, f`, left
 `A`-equivariant maps `M → ₍ν⁻¹₎A ⊗[R] N` are `R`-linearly isomorphic to underlying `R`-linear
 maps `M →ₗ[R] N`. -/
-noncomputable def twistedAmbidextrousEquiv {ι : Type*} (s : Finset ι) (e f : ι → A)
+def twistedAmbidextrousEquiv {ι : Type*} (s : Finset ι) (e f : ι → A)
     (hdual_left : ∀ a : A, ∑ i ∈ s, τ (a * e i) • f i = a)
     (hdual_right : ∀ a : A, ∑ i ∈ s, τ (f i * a) • e i = a)
     (M N : Type*) [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
@@ -285,7 +284,6 @@ noncomputable def twistedAmbidextrousEquiv {ι : Type*} (s : Finset ι) (e f : �
     rw [Finset.sum_congr rfl hstep]
     exact sum_tmul_tauEval_tmulLeft τ ν hν s e f hdual_left (Φ.1 m)
   right_inv g := by
-    classical
     ext m
     change tauEval τ (∑ i ∈ s, f i ⊗ₜ[R] g (e i • m)) = g m
     rw [map_sum]
@@ -301,7 +299,7 @@ noncomputable def twistedAmbidextrousEquiv {ι : Type*} (s : Finset ι) (e f : �
 (`τ (a * b) = τ (b * a)`), left `A`-module maps `M → A ⊗[R] N` (with untwisted left
 multiplication on `A`) are `R`-linearly isomorphic to `M →ₗ[R] N`, giving `Res ⊣ Ind`
 alongside `Ind ⊣ Res`. -/
-noncomputable def ambidextrousEquiv_of_refl {ι : Type*} (s : Finset ι) (e f : ι → A)
+def ambidextrousEquiv_of_refl {ι : Type*} (s : Finset ι) (e f : ι → A)
     (hsymm : ∀ a b : A, τ (a * b) = τ (b * a))
     (hdual_left : ∀ a : A, ∑ i ∈ s, τ (a * e i) • f i = a)
     (hdual_right : ∀ a : A, ∑ i ∈ s, τ (f i * a) • e i = a)
@@ -312,7 +310,7 @@ noncomputable def ambidextrousEquiv_of_refl {ι : Type*} (s : Finset ι) (e f : 
 
 /-- The `R`-submodule of `ν`-twisted bimodule invariants in `A ⊗[R] N`:
 `{ z | ∀ b, (b * ·) z = (· * ν b) z }`, isomorphic to `Hom_{A-A}(A, ₁A_ν ⊗[R] N)`. -/
-noncomputable def TwistedCenterSubmodule (N : Type*) [AddCommGroup N] [Module R N] :
+def TwistedCenterSubmodule (N : Type*) [AddCommGroup N] [Module R N] :
     Submodule R (A ⊗[R] N) where
   carrier := { z | ∀ b : A, tmulLeft (R := R) b z = tmulRight (R := R) (ν b) z }
   zero_mem' b := by simp
@@ -342,7 +340,7 @@ theorem tauEval_tmulLeft_tmulRight_nu {N : Type*} [AddCommGroup N] [Module R N]
 /-- **Twisted bimodule-trace equivalence.** `ν`-twisted bimodule invariants in `A ⊗[R] N`
 (`≃ Hom_{A-A}(A, ₁A_ν ⊗[R] N)`) are `R`-linearly isomorphic to symmetric traces
 `{ g : A →ₗ[R] N | ∀ a b, g (a * b) = g (b * a) }`. -/
-noncomputable def twistedCenterTraceEquiv {ι : Type*} (s : Finset ι) (e f : ι → A)
+def twistedCenterTraceEquiv {ι : Type*} (s : Finset ι) (e f : ι → A)
     (hdual_left : ∀ a : A, ∑ i ∈ s, τ (a * e i) • f i = a)
     (hdual_right : ∀ a : A, ∑ i ∈ s, τ (f i * a) • e i = a)
     (N : Type*) [AddCommGroup N] [Module R N] :

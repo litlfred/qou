@@ -209,6 +209,34 @@ theorem gns_action_faithful (tr : A →ₗ[ℝ] ℝ) (hpos : ∀ a : A, 0 ≤ tr
   refine ⟨fun h => by simpa using h 1, fun ha b => ?_⟩
   exact (markov_gns_null_ideal tr hpos hcyc).2.2.2 a b ha
 
+/-- **The algebraic GNS construction, bundled** (`prop:algebraic-gns-embedding`,
+the part that holds for every positive, tracial, hermitian functional on a real
+unital `*`-algebra). The null set `𝒩` is a two-sided ideal; the form
+`⟨[x], [y]⟩ = tr(x* y)` is well defined and definite on `A/𝒩`; left
+multiplication descends to `A/𝒩`, is a `*`-action, and is faithful on the
+quotient. Positivity of the Markov trace on `H_∞(q)` (Jones, Wenzl) and the
+Hilbert-space completion are not proved here. -/
+theorem algebraic_gns_construction (tr : A →ₗ[ℝ] ℝ) (hpos : ∀ a : A, 0 ≤ tr (star a * a))
+    (hcyc : ∀ a b : A, tr (a * b) = tr (b * a)) (hherm : ∀ a : A, tr (star a) = tr a) :
+    (tr (star (0 : A) * 0) = 0 ∧
+      (∀ x y : A, tr (star x * x) = 0 → tr (star y * y) = 0 →
+        tr (star (x + y) * (x + y)) = 0) ∧
+      (∀ a x : A, tr (star x * x) = 0 → tr (star (a * x) * (a * x)) = 0) ∧
+      (∀ x a : A, tr (star x * x) = 0 → tr (star (x * a) * (x * a)) = 0)) ∧
+    (∀ x x' y y' : A, tr (star (x - x') * (x - x')) = 0 →
+      tr (star (y - y') * (y - y')) = 0 → tr (star x * y) = tr (star x' * y')) ∧
+    (∀ x : A, tr (star x * x) = 0 ↔ ∀ y : A, tr (star y * x) = 0) ∧
+    (∀ a x x' : A, tr (star (x - x') * (x - x')) = 0 →
+      tr (star (a * x - a * x') * (a * x - a * x')) = 0) ∧
+    (∀ a x y : A, tr (star (a * x) * y) = tr (star x * (star a * y))) ∧
+    (∀ a : A, (∀ b : A, tr (star (a * b) * (a * b)) = 0) ↔ tr (star a * a) = 0) :=
+  ⟨markov_gns_null_ideal tr hpos hcyc,
+    fun _ _ _ _ hx hy => gns_form_well_defined tr hpos hherm hx hy,
+    gns_form_definite tr hpos hherm,
+    fun a _ _ hx => gns_action_well_defined tr hpos hcyc a hx,
+    gns_action_adjoint tr,
+    gns_action_faithful tr hpos hcyc⟩
+
 end PreHilbert
 
 /-! ### Removed 2026-08-30 — self-assuming projections

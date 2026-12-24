@@ -1,22 +1,30 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:reverse-limit-q-to-infinity",
+export default proposition({
+  label: "prop:reverse-crystal-bar-image",
+  renamedFrom: ["conj:reverse-limit-q-to-infinity"],
   title:
-    "Reverse limit $q \\to \\infty$ — symmetric counterpart of Kashiwara crystal $q \\to 0$ via bar involution (algebraic fragment)",
+    "The reverse crystal at $q \\to \\infty$ is the bar image of the Kashiwara crystal",
   lean: {
-    ref: "qou:HeckeTemperleyLieb.HeckeReverseLimitZeroHeckeDuality.evalAtInfty_comp_polyToInvPolyEquiv",
-    validation: "leanok",
+    ref: "qou:QuantumStrings.reverse_crystal",
   },
   uses: [
     "def:bar-involution",
-    "conj:crystal-isospin-degeneracy",
+    "conj:crystal-graph-realization",
   ],
   cites: [
     "kashiwara1991",
     "lusztig1990",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The whole proposition is proved in Lean over a commutative ring, for every integrable weight module with a bar involution and every crystal base: `MathlibExt/CrystalBase.lean`, `QuantumStrings.reverse_crystal`. The string decomposition, until now a cited input, is `QuantumStrings.Integrable.existsUnique_strings` in `MathlibExt/KashiwaraOperators.lean`, with the rank-one existence and uniqueness in `MathlibExt/QuantumStrings.lean`. That V(λ) has a bar involution and a crystal base is cited as the main example and is not used. The notes below are superseded where they differ." },
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (issue #17303). Former wording: **What the Lean covers.** `QOU.StochasticMechanics.ReverseCrystal` proves the three facts for an abstract module with a semilinear $\\psi$: `smul_mem_image` ($\\psi L$ is stable under $A_\\infty$), `weight_preserved` (weights) and `kashiwara_commute` ($\\tilde f_i$; the same argument for $\\tilde e_i$, which needs the string decomposition restricted to non-zero terms, is in the prose only). The existence of the crystal base, the bar involution of $V(\\lambda)$ and the uniqueness of the string decomposition are the cited inputs. Freeness of $\\psi L$, the identity $\\psi(qL) = q^{-1}\\psi L$ and the induced isomorphism $L/qL \\to \\psi L/q^{-1}\\psi L$ are argued in the prose only. The Hecke-algebra fragment of the same duality, the isomorphism intertwining the $q \\to 0$ and $q \\to \\infty$ $0$-Hecke specialisations, is `HeckeTemperleyLieb.HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA`." },
+    {
+      kind: "status",
+      date: "2026-12-15",
+      body:
+        "Restated as a definition plus a proposition by owner card tap 17:27:41Z 2026-12-15, option \"Bar-image definition, fix arrows\" (thread \"Define and report the T3 braid conjectures\", issue #14939). The earlier statement that colour-i arrows become colour -i arrows was false, since the bar involution preserves weights; the old text is in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15. The Lean ref moved from the Hecke fragment (evalAtInfty_comp_polyToInvPolyHomA, still cited in the prose) to the bar-image steps.",
+    },
     {
       kind: "status",
       date: "2026-11-29",
@@ -44,5 +52,6 @@ export default conjecture({
     "closure-tier-b",
     "phase-2-sprint-3-discharge",
     "partial-closure-algebraic",
+    "crystal-base",
   ],
 });

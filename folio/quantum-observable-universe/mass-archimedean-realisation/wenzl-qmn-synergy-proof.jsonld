@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-wenzl-qmn-synergy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:wenzl-qmn-synergy",
+  "kind": "proof",
+  "title": "Proof of the character expansion of $\\mathrm{tr}_M(T_w)$ behind the Wenzl-bridge and q-Murnaghan-Nakayama evaluation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wenzl-qmn-synergy",
+    "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge",
+    "papers/quantum-observable-universe/blocks/prop-y-lambda-recipe-from-partition"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/ram1991"
+  ],
+  "text": "wenzl-qmn-synergy-proof.md",
+  "provenance": "authored"
+}

@@ -34,9 +34,10 @@ The moves:
 * `r2par` / `r2anti`: two joins become a bigon, with the strands parallel or antiparallel; the
   antiparallel bigon carries the turn `bigonTurn` on its over strand on both sides;
 * `r3`: the braid-like positive triangle move, read off `σ₁σ₂σ₁ = σ₂σ₁σ₂`.
-* `slide`: move `t` turns from both incoming edges of a crossing onto both outgoing edges. In the
-  plane this is an isotopy that rotates a crossing neighbourhood through full turns; it is needed
-  to cycle the strands of a braid closure (conjugation).
+
+A full turn of a crossing neighbourhood, which moves turns from both incoming edges of a crossing
+onto both outgoing edges, is a consequence of these moves: `ReidemeisterEquiv.slide` in
+`LinkDiagramTurnSlide`. It is what cycles the strands of a braid closure (conjugation).
 
 `ReidemeisterEquiv` is the equivalence relation they generate on bundled codes.
 
@@ -50,7 +51,7 @@ not claimed here. Polyak's minimal generating sets are the reference for that co
 -- Ref: [kassel2008] Kassel–Turaev, "Braid Groups", GTM 247, Ch. 2–3 (closure, Markov)
 -/
 
-namespace QOU.MathlibExt.PL.Diagram
+namespace PLDiagram
 
 universe u
 
@@ -118,13 +119,12 @@ def ofJs (js : Multiset (E × E × ℤ)) : Code E := ⟨0, js⟩
 def Occurs (D : Code E) (e : E) : Prop :=
   (∃ x ∈ D.xs, x.Mentions e) ∨ (∃ j ∈ D.js, j.1 = e ∨ j.2.1 = e)
 
-open Classical in
 /-- Each edge has exactly one head and one tail: it leaves exactly one crossing or join and enters
 exactly one. This is what makes a code describe a closed oriented 1-manifold. -/
-def WellFormed (D : Code E) : Prop :=
+def WellFormed [DecidableEq E] (D : Code E) : Prop :=
   ∀ e : E, Occurs D e →
-    (D.xs.countP (fun x => x.uout = e ∨ x.oout = e) + D.js.countP (fun j => j.1 = e) = 1) ∧
-    (D.xs.countP (fun x => x.uin = e ∨ x.oin = e) + D.js.countP (fun j => j.2.1 = e) = 1)
+    (D.xs.countP (fun x => x.uout = e ∨ x.oout = e) + D.js.countP (fun j => j.2.1 = e) = 1) ∧
+    (D.xs.countP (fun x => x.uin = e ∨ x.oin = e) + D.js.countP (fun j => j.1 = e) = 1)
 
 end Code
 
@@ -205,13 +205,6 @@ inductive Move : Bundled.{u} → Bundled.{u} → Prop
       (hbd : ∀ x ∈ ({a₀, a₂, b₀, b₂, c₀, c₂} : Set E), x ≠ a₁ ∧ x ≠ b₁ ∧ x ≠ c₁) :
       Move ⟨E, R + Code.ofXs (triL a₀ a₁ a₂ b₀ b₁ b₂ c₀ c₁ c₂)⟩
         ⟨E, R + Code.ofXs (triR a₀ a₁ a₂ b₀ b₁ b₂ c₀ c₁ c₂)⟩
-  /-- **Turn slide**: a full turn of the neighbourhood of a crossing, a planar isotopy. It moves `t`
-  turns from both incoming edges onto both outgoing edges. -/
-  | slide {E : Type u} [Fintype E] [DecidableEq E] (R : Code E) (uin uout oin oout e f : E)
-      (s : Bool) (t : ℤ) (he : ¬ R.Occurs e) (hf : ¬ R.Occurs f) (hef : e ≠ f)
-      (hbd : ∀ x ∈ ({uin, uout, oin, oout} : Set E), x ≠ e ∧ x ≠ f) :
-      Move ⟨E, R + (Code.ofXs {⟨e, uout, f, oout, s⟩} + Code.ofJs {(uin, e, t), (oin, f, t)})⟩
-        ⟨E, R + (Code.ofXs {⟨uin, e, oin, f, s⟩} + Code.ofJs {(e, uout, t), (f, oout, t)})⟩
 
 /-- Reidemeister equivalence of bundled codes. -/
 def ReidemeisterEquiv : Bundled.{u} → Bundled.{u} → Prop := Relation.EqvGen Move
@@ -265,4 +258,4 @@ def braidClosure {m : ℕ} (w : List (Fin m × Bool)) : Code (Fin (w.length + 1)
   js := (Finset.univ.val : Multiset (Fin w.length)).bind (fun k => letterJoins k (w.get k).1) +
     (Finset.univ.val : Multiset (Fin (m + 1))).map fun p => ((Fin.last _, p), (0, p), 1)
 
-end QOU.MathlibExt.PL.Diagram
+end PLDiagram

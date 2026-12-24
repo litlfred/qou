@@ -40,6 +40,9 @@ constraints (Hebeler+, Annala+, etc.).
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import math
 from pathlib import Path
@@ -58,15 +61,15 @@ HERE = Path(__file__).parent
 NICER_DATA = {
     # (mass M☉, R km, err_M, err_R, label, color, ref)
     "J0030+0451 (Miller+ 2021)":
-        (1.44, 13.02, 0.15, 1.06, "tab:blue", "Miller+ 2021"),
+        (1.44, _NI.NICER_J0030_R_KM_MILLER, 0.15, 1.06, "tab:blue", "Miller+ 2021"),
     "J0030+0451 (Riley+ 2019)":
-        (1.34, 12.71, 0.16, 1.20, "tab:cyan", "Riley+ 2019"),
+        (1.34, _NI.NICER_J0030_R_KM_RILEY2019, 0.16, 1.20, "tab:cyan", "Riley+ 2019"),
     "J0740+6620 (Miller+ 2021)":
-        (2.072, 13.7, 0.07, 2.6, "tab:red", "Miller+ 2021"),
+        (_NI.PSR_J0740_MASS_MSUN, 13.7, 0.07, 2.6, "tab:red", "Miller+ 2021"),
     "J0740+6620 (Riley+ 2021)":
-        (2.072, 12.39, 0.07, 1.55, "tab:orange", "Riley+ 2021"),
+        (_NI.PSR_J0740_MASS_MSUN, _NI.NICER_J0740_R_KM_RILEY2021, 0.07, 1.55, "tab:orange", "Riley+ 2021"),
     "J0740+6620 (Salmi+ 2024)":
-        (2.072, 12.49, 0.07, 0.93, "tab:purple", "Salmi+ 2024"),
+        (_NI.PSR_J0740_MASS_MSUN, 12.49, 0.07, 0.93, "tab:purple", "Salmi+ 2024"),
     "J0437-4715 (Choudhury+ 2024)":
         (1.418, 11.36, 0.037, 0.95, "tab:green", "Choudhury+ 2024"),
 }

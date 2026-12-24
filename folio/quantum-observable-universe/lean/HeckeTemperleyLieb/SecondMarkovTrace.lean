@@ -100,8 +100,8 @@ noncomputable def massAndColour (q : ℝ) (hq : 1 < q) : TwoTraces q where
 /-- The colour member is the one that carries the alternating channel
 `Λ³(ℂ^N)`: one-dimensional at `N = 3`, absent at `N = 2`. -/
 theorem alternating_channel_rank :
-    QOU.Eightfold.RowCapObstruction.weylDimAlt 3 = 1 ∧
-      QOU.Eightfold.RowCapObstruction.weylDimAlt 2 = 0 := by
+    RowCapObstruction.weylDimAlt 3 = 1 ∧
+      RowCapObstruction.weylDimAlt 2 = 0 := by
   decide
 
 end QOU.Eightfold.SecondMarkovTrace

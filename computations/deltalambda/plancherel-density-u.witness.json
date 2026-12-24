@@ -686,30 +686,30 @@
   ]
  },
  "deuteron_test": {
-  "target_signed": "-4.35336749125644275987857606299",
+  "target_signed": "-4.35336778479911989738649613821",
   "tol": "1",
   "results": {
    "cocasimir": {
     "sum": "0.17312047167782761792",
-    "gap": "4.5264879629342703778",
+    "gap": "4.5264882564769475153",
     "refuted_by_tol": true,
     "wrong_sign": true
    },
    "u_b": {
     "sum": "16.804605751612048435",
-    "gap": "21.157973242868491194",
+    "gap": "21.157973536411168332",
     "refuted_by_tol": true,
     "wrong_sign": true
    },
    "u_bkappa": {
     "sum": "81.627546509288749206",
-    "gap": "85.980914000545191966",
+    "gap": "85.980914294087869104",
     "refuted_by_tol": true,
     "wrong_sign": true
    },
    "signed_value_(-1)^n f": {
     "sum": "0.53158040874586910817",
-    "gap": "4.884947900002311868",
+    "gap": "4.8849481935449890056",
     "refuted_by_tol": true,
     "wrong_sign": true
    }
@@ -720,11 +720,11 @@
  "assertions_fail": 0,
  "allPassed": true,
  "scriptFile": "plancherel_density_u_probe.py",
- "scriptHash": "48cbb3171a26",
- "scriptCommitSha": "616e4ee24ed09769eb93704e83dd34ae59d71974",
- "commitSha": "a060adae919a3eb204994a4bfbb31dd05eb30ab1",
+ "scriptHash": "cd7b972c6397",
+ "scriptCommitSha": "5c23da67b91255d7cce4331fb105d129d662a6b3",
+ "commitSha": "5c23da67b91255d7cce4331fb105d129d662a6b3",
  "engine": "python",
- "computedAt": "2026-11-15T12:11:50.153271+00:00",
+ "computedAt": "2026-12-23T13:48:01.665840+00:00",
  "durationMs": 0,
  "q0Anchor": "proton"
 }

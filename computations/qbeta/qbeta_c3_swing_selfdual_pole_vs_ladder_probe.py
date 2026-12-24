@@ -76,9 +76,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from qbeta_utils import c3_target_at, substrate_ladder_quantities  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()
 ME = mp.mpf(str(C.M_E_MEV))
 QCOD = mp.mpf(str(C.Q_BETA_MEV))
 with mp.workdps(60):
@@ -95,13 +96,18 @@ def main() -> int:
     print("=" * 78)
 
     qp, qm = q_at(60), q_muon_at(60)
-    print("\n[0] anchors (deterministic extractor; genuine opposite-sign crossing):")
+    print("\n[0] anchors (deterministic extractor, live CODATA 2022 pins):")
     print(f"    S(proton)={mp.nstr(S(qp),8)}   S(muon)={mp.nstr(S(qm),8)}")
-    repro = (abs(S(qp) - mp.mpf("-0.03945936")) < mp.mpf("1e-6")
-             and abs(S(qm) - mp.mpf("0.00968298")) < mp.mpf("1e-6"))
+    # Cross-check against the upstream saddle witness, which now derives S_target
+    # from the live (CODATA 2022) c_3 extraction instead of typed 2018 literals.
+    import json as _json
+    _sw = {r["anchor"]: mp.mpf(r["S_target"]) for r in _json.load(
+        open(Path(__file__).resolve().parent / "qbeta-c3-phib-saddle-state-integral.witness.json"))["data"]["saddle"]}
+    repro = (abs(S(qp) - _sw["proton"]) < mp.mpf("1e-6")
+             and abs(S(qm) - _sw["muon"]) < mp.mpf("1e-6"))
 
     # ---- q* root-found ----
-    qstar = mp.findroot(S, (qp + qm) / 2)
+    qstar = mp.findroot(S, (qp + qm) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     frac = (qstar - qp) / (qm - qp)
     print("\n[1] q* (S=0, CS→0 / ε=0 point):")
     print(f"    q* = {mp.nstr(qstar,25)}   ({mp.nstr(frac*100,5)}% muon-ward)")
@@ -213,14 +219,14 @@ def main() -> int:
                "swing S'(q*) ~ 3.84e6; scale gap = 1/u^3 up to O(1); q0 not near a u^2->1 locus")
     wb.add_assertion(
         "swing_is_ladder_1_over_u3_smooth_prefactor",
-        computed=prefactor, expected=2.37, tolerance=0.5,
+        computed=prefactor, expected=mp.mpf("2.37"), tolerance=0.5,
         source="S'(q*) = 2.37 x (1/u^3), smooth O(1) prefactor -- the merged 1/u^3 capstone "
                "(#3636) stands; the swing is a representation artifact, not a self-dual pole")
     wb.add_assertion(
         "anchors_reproduced_exactly",
         computed=1.0 if repro else 0.0, expected=1.0, tolerance=0.5,
         source="S(proton)/S(muon) from c3_target_at match the committed anchor-blind witness "
-               "(genuine opposite-sign crossing at q*)")
+               "(measured at the live CODATA 2022 pins)")
     wb.save()
     print("\n  RESULT: self-dual-pole reinterpretation of the swing REFUTED (scope-(a)); "
           "q* is a simple zero; the 1/u³ capstone stands.")

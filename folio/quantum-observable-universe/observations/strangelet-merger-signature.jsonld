@@ -15,7 +15,7 @@
   "title": "Strangelet deconversion energy in neutron star mergers",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability",
-    "papers/quantum-observable-universe/blocks/prop-eos-borromean-cfl",
+    "papers/quantum-observable-universe/blocks/rem-eos-borromean-cfl",
     "papers/quantum-observable-universe/blocks/rem-cfl-neutron-star-observables"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability",

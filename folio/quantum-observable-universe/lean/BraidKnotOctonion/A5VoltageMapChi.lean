@@ -24,8 +24,8 @@ No `sorry`, no axiom, no `native_decide`.
 namespace QOU.BringsSurface.A5VoltageMapChi
 
 open MulAction Equiv
-open QOU.RiemannSurface.CombinatorialMapQuotient QOU.RiemannSurface.MapGenusNonneg
-  QOU.RiemannSurface.CombinatorialMapEuler QOU.RiemannSurface.VoltageLift
+open CombinatorialMapQuotient MapGenusNonneg
+  CombinatorialMapEuler VoltageLift
   QOU.BringsSurface.A5LeastHyperbolicChi
 
 abbrev A5 := alternatingGroup (Fin 5)

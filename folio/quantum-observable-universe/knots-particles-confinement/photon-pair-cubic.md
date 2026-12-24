@@ -1,7 +1,8 @@
-*Let $V = \sigma_0\sigma_1^{-1}$ and $h = q - q^{-1}$, and let $(A_k, B_k, C_k)$ be [the photon-pair coefficient triple](#def:photon-pair-transfer) at $x = h^2$.*
+*Let $R$ be a commutative ring and $q \in R$ a unit. Let $V = \sigma_0\sigma_1^{-1}$ and $h = q - q^{-1}$, and let $(A_k, B_k, C_k)$ be [the photon-pair coefficient triple](#def:photon-pair-transfer) at $x = h^2$.*
 
-1. *On the two-dimensional block $V_{(2,1)}$ of $H_3(q)$, $\operatorname{tr} V = -(1 + h^2)$, $\det V = 1$ and $V^2 + (1+h^2)V + 1 = 0$. On the two one-dimensional blocks $V = 1$. Hence $V$ satisfies the photon-pair cubic*
-   $$ V^3 = 1 + h^2 V - h^2 V^2 . $$
+1. *In $H_3(q)$, $V$ satisfies the photon-pair cubic*
+   $$ V^3 = 1 + h^2 V - h^2 V^2 , $$
+   *and so does $\sigma_i\sigma_{i+1}^{-1}$ in every $H_n(q)$. On the two-dimensional block $V_{(2,1)}$, $\operatorname{tr} V = -(1 + h^2)$, $\det V = 1$ and $V^2 + (1+h^2)V + 1 = 0$. On the two one-dimensional blocks $V = 1$.*
 2. *If an element $X$ of a ring satisfies $X^3 = 1 + xX - xX^2$ with $x$ central, then $X^k = A_k + B_k X + C_k X^2$ for every $k \geq 0$.*
 3. *If $X, Y, Z$ each satisfy the cubic, then for every $W$ and every $a, b, c \geq 0$*
    $$ X^a Y^b Z^c\, W = \sum_{i,j,l \in \{0,1,2\}} A^{(i)}_a A^{(j)}_b A^{(l)}_c \; X^i Y^j Z^l\, W, $$

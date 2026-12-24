@@ -1,0 +1,21 @@
+C0a_sl2_Delta_over_chi_is_tanh PASS
+C0b_sl2_addition_law PASS
+C0c_sl2_o_injective_on_torus_(one_solution_with_q>0) PASS
+C_sanity_Delta_antisym_transposition PASS
+C_sanity_chi_symmetric PASS
+O1 on principal subtorus x=(q^2,1,q^-2), A=q^2,B=1: (q - 1)**3*(q + 1)**3*(q**2 + 1)/(q**2*(q**2 - q + 1)*(q**2 + q + 1))
+C1_O_dominant_rank2 PASS
+rank (O1(nu nu'), O1(nu), O1(nu')) at 2 pts: [3, 3]  for O2: [3, 3]
+C2_not_componentwise_rank3 PASS
+decoy Cayley rank: [2, 2]
+C2_decoy_cayley_componentwise_rank2 PASS
+C2_decoy_cayley_satisfies_hyperbolic_law_exactly PASS
+C3a_O_invariant_under_cyclic_perm_exact PASS
+   O1(nu.nu') = -2310947/904470   O1(g nu.nu') = 17756201/2769060
+   O1(nu.nu') = -1102172773/326770290   O1(g nu.nu') = -15899345503/24208167060
+C3b_addition_law_multivalued_(same_O(nu)_different_O(nu.nu')) PASS
+C3_decoy_cayley_distinguishes_g_nu_from_nu PASS
+C4: dim of quotient (solutions of O(nu)=O(nu0) counted with multiplicity) = 12
+C4: lex basis last poly (in B): (B - 3)*(B - 2)*(6*B - 1)*(9692646*B**9 - 23363057*B**8 + 36504079*B**7 - 14946030*B**6 - 58363610*B**5 + 84552070*B**4 - 23088330*B**3 - 33166649*B**2 + 30899527*B - 9692646)
+SUMMARY {'C0a_sl2_Delta_over_chi_is_tanh': True, 'C0b_sl2_addition_law': True, 'C0c_sl2_o_injective_on_torus_(one_solution_with_q>0)': True, 'C_sanity_Delta_antisym_transposition': True, 'C_sanity_chi_symmetric': True, 'C1_O_dominant_rank2': True, 'C2_not_componentwise_rank3': True, 'C2_decoy_cayley_componentwise_rank2': True, 'C2_decoy_cayley_satisfies_hyperbolic_law_exactly': True, 'C3a_O_invariant_under_cyclic_perm_exact': True, "C3b_addition_law_multivalued_(same_O(nu)_different_O(nu.nu'))": True, 'C3_decoy_cayley_distinguishes_g_nu_from_nu': True}
+ALL PASS

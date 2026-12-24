@@ -84,18 +84,17 @@ Run: python3 -u computations/probes/qlift_doorV_stokes_automorphism_probe.py \
         2>&1 | tee /tmp/qlift-doorV.log
 """
 
-import json
 import os
 from datetime import datetime, timezone
 
 import mpmath
 from mpmath import mp, mpf, log, fabs, sign
 
-mp.dps = 70
 
 M_MAX = 60
 M_MILLER = 240                      # backward-recursion start (recessive soln)
-Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
+with mp.workdps(max(70, mp.dps)):
+    Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
 # analysis window: column-normalized 2x2 -> [[1,~0],[~0,1]] as m grows (growing
 # col -> (1,0), decaying col -> (0,1)), so the inverse is WELL-conditioned even
 # at large m -- push the window out so the 1/x = q^{-m} formal convergence shows.
@@ -105,7 +104,8 @@ TAIL = list(range(44, 59))          # convergence measured on the tail of WIN
 # constant, INVARIANT to whatever sits in the diagonal D_m: slope AND any (-1)^m
 # character).  Landing bar is (a) R off/diag decays geometrically to < 1e-6 AND
 # (b) it tracks the same-operator positive control (genuine constant Stokes).
-TOL_ROFF = mpf("1e-6")
+with mp.workdps(max(70, mp.dps)):
+    TOL_ROFF = mpf("1e-6")
 
 
 def q_int(n, q):
@@ -305,6 +305,11 @@ def _s(x):
 
 
 def main():
+    with mp.workdps(max(70, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     results = []
     # Decision uses the SUBSTRATE q=1.10998 (q>1, clean theta separation); q=0.9
     # is a degenerate regime (slopes ~ 0) reported for completeness only.
@@ -474,17 +479,22 @@ def main():
     }
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                        "qlift_doorV_stokes_automorphism_probe.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\nwitness written: {out}")
 
 

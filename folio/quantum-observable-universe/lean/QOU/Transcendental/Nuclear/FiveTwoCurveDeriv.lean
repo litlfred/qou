@@ -49,11 +49,14 @@ supplies the value anyway because the IFT gives it for nothing.
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. This is one hypothesis
 of the envelope step, not the envelope step.
+
+Archimedean step: T3 `hasStrictFDerivAt_curve`. The remaining 2 statement(s) of this file are one per module in the `FiveTwoCurveDeriv/` chain; import `QOU.Transcendental.Nuclear.FiveTwoCurveDeriv.ExistsHasDerivAtRootNonvacuous` for all of them.
+
 -/
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
 
-open QOU.MathlibExt
+open _root_.MathlibExt
 
 /-- `∂(curve)/∂x` at `(x, y)`. -/
 noncomputable def curveDx (x y : ℂ) : ℂ := y ^ 3 - 2 * x * y ^ 2 + (2 * x + 1) * y - 1
@@ -79,38 +82,5 @@ theorem hasStrictFDerivAt_curve (x₀ y₀ : ℂ) :
   simp [curveDx, curveDy]
   ring
 
-/-- **Off the discriminant locus, a root of the GGM curve is locally a
-differentiable function of `x`.**
-
-This is `exists_hasDerivAt_implicit` specialised to the curve. The hypothesis
-`curveDy x₀ y₀ ≠ 0` is "`y₀` is a simple root"; it is exactly what fails at the
-branch point on the transport arc. -/
-theorem exists_hasDerivAt_root {x₀ y₀ : ℂ} (hc : curve x₀ y₀ = 0)
-    (hdy : curveDy x₀ y₀ ≠ 0) :
-    ∃ g : ℂ → ℂ, g x₀ = y₀ ∧ (∀ᶠ x in nhds x₀, curve x (g x) = 0) ∧
-      HasDerivAt g (-(curveDx x₀ y₀) / curveDy x₀ y₀) x₀ := by
-  set F' : (ℂ × ℂ) →L[ℂ] ℂ :=
-    curveDx x₀ y₀ • ContinuousLinearMap.fst ℂ ℂ ℂ
-      + curveDy x₀ y₀ • ContinuousLinearMap.snd ℂ ℂ ℂ with hF'
-  have hf : HasStrictFDerivAt (fun q : ℂ × ℂ => curve q.1 q.2) F' (x₀, y₀) :=
-    hasStrictFDerivAt_curve x₀ y₀
-  have hA : F' (1, 0) = curveDx x₀ y₀ := by simp [hF']
-  have hB : F' (0, 1) = curveDy x₀ y₀ := by simp [hF']
-  obtain ⟨g, hg0, hgeq, hgd⟩ :=
-    exists_hasDerivAt_implicit hf (by simpa using hc) (by rw [hB]; exact hdy)
-  exact ⟨g, hg0, hgeq, by rwa [hA, hB] at hgd⟩
-
-/-- **Non-vacuity.** `exists_hasDerivAt_root` is an existence theorem, and one
-whose hypotheses nothing satisfies proves nothing. They are satisfiable:
-`(x, y) = (0, 0)` lies on the curve, and `curveDy 0 0 = 1 ≠ 0`.
-
-The check with real content is numerical and lives in Route 26: along the
-transport arc `|curveDy|` is bounded away from zero except at the branch point
-`φ₀`, where it vanishes — so the IFT applies on `[0,π] ∖ {φ₀}` and nowhere
-fails except exactly where `exists_unit_circle_disc_zero` says it must. -/
-theorem exists_hasDerivAt_root_nonvacuous :
-    ∃ g : ℂ → ℂ, g 0 = 0 ∧ (∀ᶠ x in nhds (0 : ℂ), curve x (g x) = 0) ∧
-      HasDerivAt g (-(curveDx 0 0) / curveDy 0 0) 0 :=
-  exists_hasDerivAt_root (by simp [curve]) (by norm_num [curveDy])
 
 end QOU.QBeta.FiveTwoDeformedSaddle

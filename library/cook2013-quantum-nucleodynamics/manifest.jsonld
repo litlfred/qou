@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/cook2013-quantum-nucleodynamics",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Quantum nucleodynamics",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "arXiv 1310.3338v2; licence not recorded (export.arxiv.org blocked here). Uploaded copy in litlfred/qou-private uploads/ (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "Library backlog review thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "cook2013-quantum-nucleodynamics",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/1310.3338v2.pdf",
+    "source_sha256": "93ebbc45e01c1a46506fac144c47be5fbbfec8a4111229c45e7f33cbd50bd7cc",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

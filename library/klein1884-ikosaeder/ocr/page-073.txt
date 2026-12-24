@@ -1,0 +1,52 @@
+64 1, 3. Die Fundamentalaufgaben,
+
+IV. Oktaedergruppe.
+
+©) Formen: R=W, F=#% FR=yt;
+Identität: (48)? = #? (W? — 108 1%).
+V. Ikosaedergruppe.
+&) (Formen: R=T,R=H, R=f;
+Identität: 7° + H° — 1728 = 0.
+
+Wir denken uns jetzt im einzelnen Falle die drei in die Tabelle auf-
+genommenen Formen, in Uebereinstimmung mit der zwischen ihnen
+bestehenden Identität, aber sonst beliebig, ihrem Zahlenwerthe nach
+gegeben und verlangen, die Werthe der beiden Variabeln 2,, 2, hieraus
+zu berechnen. So haben wir, was wir das zugehörige Formenproblem
+nennen wollen. Die Anzahl der Lösungssysteme eines Formenproblems
+beträgt immer 2. N 2N, u unter N den Grad der correspondirenden Gleichung
+verstanden. Alle” Ben Lösungssysteme gehen dabei aus einem be-
+liebigen derselben genau so vermöge der 2N homogenen Substitutionen
+hervor, wie dies bei den N Lösungen der jedesmaligen Gleichung mit
+Bezug auf die N nichthomogenen Substitutionen augenscheinlich der
+Fall ist.
+
+$ 2. Reduction der Formenprobleme.
+
+Was die Lösung der Formenprobleme angeht, so können wir die-
+selbe allemal vermöge der entsprechenden Gleichung und einer zu-
+tretenden Quadratwurzel bewerkstelligen. Nehmen wir z. B. die cyclischen
+Gruppen. So berechnen wir uns zuvörderst aus den Formen (4) die
+rechte Seite von (1):
+
+n 2n
+Ze Aa" __a_
+2 (@& 2)" ’
+lösen dann (1), wodurch wir a = z erfahren, und gewinnen endlich
+2
+
+. B . 2 > . ”
+2, 2, selber, indem wir diesen Werth von —- in die angegebene Form
+2
+
+zweiten Grades 2,2, (die wir jetzt X nennen wollen) eintragen, worauf
+
+x
+(9) = V:, 1=8:%
+
+wird. Im Falle der anderen Gruppen gestaltet sich die Sache ganz
+entsprechend. Denn nicht nur, dass das jedesmalige Z (2) sich auch
+bei ihnen rational aus den Formen (5) —(8) zusammensetzt, wir können
+aus diesen Formen auch immer rational einen Ausdruck aufbauen, der
+vom zweiten Grade in 2,, 2 ist. Ich wähle als solchen in allen
+Fällen:

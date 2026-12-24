@@ -11,7 +11,7 @@ levels has trace the product of its piece traces) and `letter_sq_trace` (τ(L²)
 * `bond_ratio` — the bond piece's R is a single-letter ratio:
   `τ(L L) / τ(L)² = (a² + 2abz + b²(1 + hz)) / (a + bz)²` (F2b/F2c: `R_bond = τ(l²)/τ(l)²`).
 * `colour_one_connected_sum` — at colour 1 the framed value `d^n · θ · τ` of a word cut into
-  pieces is the product of the piece values divided by `d^c`, `c` = number of cuts
+  pieces is the product of the piece values divided by `d^c` (`d` a unit; `Ring.inverse`), `c` = number of cuts
   (`d = [2]`; F6b's `J_k(nucleus) = ∏ J_k(pieces)/[k+1]^cuts` at `k = 1`).
 * `ursell_pair_coefficient_one` — the pair-truncated Möbius (Ursell) expansion of any set
   function on a pair carries the pair term with coefficient `1` (F2b: the derived coefficient).
@@ -33,7 +33,7 @@ open QOU.Brings.AtomWordCut Finset
 
 section Bond
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A]
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 variable (T : QOU.MathlibExt.OcneanuTrace.MarkovTrace R A)
 
 /-- `τ(a + b g) = a + b z`. -/
@@ -43,9 +43,9 @@ theorem letter_trace (n : ℕ) (a b : R) :
 
 /-- **The bond ratio** `R_bond = τ(L²)/τ(L)²` in closed form. -/
 theorem bond_ratio (n : ℕ) (h a b : R) (hq : T.g n * T.g n = h • T.g n + 1) :
-    T.tr ((a • (1 : A) + b • T.g n) * (a • (1 : A) + b • T.g n)) /
-        T.tr (a • (1 : A) + b • T.g n) ^ 2 =
-      (a ^ 2 + 2 * a * b * T.z + b ^ 2 * (1 + h * T.z)) / (a + b * T.z) ^ 2 := by
+    T.tr ((a • (1 : A) + b • T.g n) * (a • (1 : A) + b • T.g n)) *
+        Ring.inverse (T.tr (a • (1 : A) + b • T.g n) ^ 2) =
+      (a ^ 2 + 2 * a * b * T.z + b ^ 2 * (1 + h * T.z)) * Ring.inverse ((a + b * T.z) ^ 2) := by
   rw [letter_sq_trace T n h a b hq, letter_trace T n a b]
 
 end Bond
@@ -55,12 +55,13 @@ end Bond
 /-- **Colour-one connected sum.** If the trace of a word is the product of its piece traces, the
 framing factors multiply, and the strand counts satisfy `n + c = Σ nᵢ` (`c` cuts, one shared
 strand each), then the framed value `dⁿ θ τ` equals `∏ (d^{nᵢ} θᵢ τᵢ) / d^c`. -/
-theorem colour_one_connected_sum {K : Type*} [Field K] {ι : Type*} (s : Finset ι)
-    (d : K) (hd : d ≠ 0) (n c : ℕ) (ni : ι → ℕ) (θ τ : K) (θi τi : ι → K)
+theorem colour_one_connected_sum {K : Type*} [CommRing K] {ι : Type*} (s : Finset ι)
+    (d : K) (hd : IsUnit d) (n c : ℕ) (ni : ι → ℕ) (θ τ : K) (θi τi : ι → K)
     (hτ : τ = ∏ i ∈ s, τi i) (hθ : θ = ∏ i ∈ s, θi i) (hn : n + c = ∑ i ∈ s, ni i) :
-    d ^ n * θ * τ = (∏ i ∈ s, (d ^ ni i * θi i * τi i)) / d ^ c := by
+    d ^ n * θ * τ = (∏ i ∈ s, (d ^ ni i * θi i * τi i)) * Ring.inverse (d ^ c) := by
+  have e : d ^ c * Ring.inverse (d ^ c) = 1 := Ring.mul_inverse_cancel _ (hd.pow c)
   rw [prod_mul_distrib, prod_mul_distrib, prod_pow_eq_pow_sum, ← hn, ← hθ, ← hτ, pow_add]
-  field_simp
+  linear_combination -(d ^ n * θ * τ) * e
 
 /-! ## Pair Ursell coefficient -/
 

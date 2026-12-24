@@ -1,5 +1,4 @@
-import QOU.Transcendental.QCalculus.PhiBProd
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
+import QOU.Transcendental.QCalculus.PhiBProdDivisor.TprodDenFactorNeZero
 
 /-!
 # `phiBProd`'s products have no spurious zeros (divisor-rigidity narrowing)
@@ -27,90 +26,16 @@ the honest, formalizable narrowing.
 Verified `lean`-direct against the pinned Mathlib `Log.Summable` cone + `PhiBProd`. Sorry-free.
 
 -- Ref: [leitner2026] docs/audits/2026-07-25-faddeev-uniqueness-keystone-state.md
+
+The earlier steps of this file are a chain of modules under `PhiBProdDivisor/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 phiBProd_ne_zero_off_lattice
 -/
 
 open Complex
 open QOU.MathlibExt.PhiBProd
-
 namespace QOU.QBeta.PhiBProdDivisor
-
-/-- Summability of the numerator factor exponentials' norms on the branch `Im b² > 0`
-(the geometric `q`-suppression, `Re(2πi b²) < 0`). -/
-private theorem summable_norm_numExp (b z : ℂ) (hβ : 0 < (b ^ 2).im) :
-    Summable (fun k : ℕ =>
-      ‖Complex.exp ((Real.pi : ℂ) * I * b ^ 2 * (2 * (k : ℂ) + 1)
-        + 2 * (Real.pi : ℂ) * b * z)‖) := by
-  have hc : (2 * (Real.pi : ℂ) * I * b ^ 2).re < 0 := by
-    have h : (2 * (Real.pi : ℂ) * I * b ^ 2).re = -(2 * Real.pi * (b ^ 2).im) := by
-      simp [Complex.mul_re, Complex.mul_im]
-    rw [h]; have : (0 : ℝ) < 2 * Real.pi * (b ^ 2).im := by positivity
-    linarith
-  have hnorm : (fun k : ℕ =>
-      ‖Complex.exp ((Real.pi : ℂ) * I * b ^ 2 * (2 * (k : ℂ) + 1) + 2 * (Real.pi : ℂ) * b * z)‖)
-      = fun k => Real.exp ((Real.pi : ℂ) * I * b ^ 2 + 2 * (Real.pi : ℂ) * b * z).re
-          * Real.exp (2 * (Real.pi : ℂ) * I * b ^ 2).re ^ k := by
-    funext k
-    rw [show (Real.pi : ℂ) * I * b ^ 2 * (2 * (k : ℂ) + 1) + 2 * (Real.pi : ℂ) * b * z
-        = ((Real.pi : ℂ) * I * b ^ 2 + 2 * (Real.pi : ℂ) * b * z)
-          + (k : ℂ) * (2 * (Real.pi : ℂ) * I * b ^ 2) from by ring, Complex.norm_exp]
-    have hre : (((Real.pi : ℂ) * I * b ^ 2 + 2 * (Real.pi : ℂ) * b * z)
-        + (k : ℂ) * (2 * (Real.pi : ℂ) * I * b ^ 2)).re
-        = ((Real.pi : ℂ) * I * b ^ 2 + 2 * (Real.pi : ℂ) * b * z).re
-          + (k : ℝ) * (2 * (Real.pi : ℂ) * I * b ^ 2).re := by
-      simp [Complex.add_re, Complex.mul_re, Complex.natCast_re, Complex.natCast_im]
-    rw [hre, Real.exp_add, Real.exp_nat_mul]
-  rw [hnorm]
-  exact (summable_geometric_of_lt_one (Real.exp_pos _).le
-    (Real.exp_lt_one_iff.mpr hc)).mul_left _
-
-/-- Summability of the denominator (modular-dual) factor exponentials' norms
-(`Re(−2πi/b²) < 0` on the branch). -/
-private theorem summable_norm_denExp (b z : ℂ) (hβ : 0 < (b ^ 2).im) :
-    Summable (fun k : ℕ =>
-      ‖Complex.exp (-((Real.pi : ℂ) * I) / b ^ 2 * (2 * (k : ℂ) + 1)
-        + 2 * (Real.pi : ℂ) * z / b)‖) := by
-  have hc : (-(2 * (Real.pi : ℂ) * I) / b ^ 2).re < 0 := by
-    have h1 : (-(2 * (Real.pi : ℂ) * I) / b ^ 2).re
-        = -(2 * Real.pi * (b ^ 2).im) / Complex.normSq (b ^ 2) := by
-      simp [Complex.div_re, Complex.mul_re, Complex.mul_im, neg_div]
-    have hns : 0 < Complex.normSq (b ^ 2) :=
-      Complex.normSq_pos.mpr (fun h => by simp [h] at hβ)
-    rw [h1]; have : (0 : ℝ) < 2 * Real.pi * (b ^ 2).im := by positivity
-    exact div_neg_of_neg_of_pos (by linarith) hns
-  have hnorm : (fun k : ℕ =>
-      ‖Complex.exp (-((Real.pi : ℂ) * I) / b ^ 2 * (2 * (k : ℂ) + 1) + 2 * (Real.pi : ℂ) * z / b)‖)
-      = fun k => Real.exp (-((Real.pi : ℂ) * I) / b ^ 2 + 2 * (Real.pi : ℂ) * z / b).re
-          * Real.exp (-(2 * (Real.pi : ℂ) * I) / b ^ 2).re ^ k := by
-    funext k
-    rw [show -((Real.pi : ℂ) * I) / b ^ 2 * (2 * (k : ℂ) + 1) + 2 * (Real.pi : ℂ) * z / b
-        = (-((Real.pi : ℂ) * I) / b ^ 2 + 2 * (Real.pi : ℂ) * z / b)
-          + (k : ℂ) * (-(2 * (Real.pi : ℂ) * I) / b ^ 2) from by ring, Complex.norm_exp]
-    have hre : ((-((Real.pi : ℂ) * I) / b ^ 2 + 2 * (Real.pi : ℂ) * z / b)
-        + (k : ℂ) * (-(2 * (Real.pi : ℂ) * I) / b ^ 2)).re
-        = (-((Real.pi : ℂ) * I) / b ^ 2 + 2 * (Real.pi : ℂ) * z / b).re
-          + (k : ℝ) * (-(2 * (Real.pi : ℂ) * I) / b ^ 2).re := by
-      simp [Complex.add_re, Complex.mul_re, Complex.natCast_re, Complex.natCast_im]
-    rw [hre, Real.exp_add, Real.exp_nat_mul]
-  rw [hnorm]
-  exact (summable_geometric_of_lt_one (Real.exp_pos _).le
-    (Real.exp_lt_one_iff.mpr hc)).mul_left _
-
-/-- **The numerator product has no spurious zeros.** On the branch `Im b² > 0`, if every
-`numFactor b z k ≠ 0` (i.e. `z` is off the `b`-zero-lattice), the whole product
-`∏' k, numFactor b z k ≠ 0`. So `phiBProd`'s numerator vanishes *exactly* where a factor
-does — no hidden zeros. -/
-theorem tprod_numFactor_ne_zero (b z : ℂ) (hβ : 0 < (b ^ 2).im)
-    (hz : ∀ k, numFactor b z k ≠ 0) :
-    (∏' k, numFactor b z k) ≠ 0 :=
-  tprod_one_add_ne_zero_of_summable hz (summable_norm_numExp b z hβ)
-
-/-- **The denominator product has no spurious zeros** (hence `phiBProd` has no spurious
-poles). On the branch `Im b² > 0`, if every `denFactor b z k ≠ 0` (`z` off the dual
-lattice), then `∏' k, denFactor b z k ≠ 0`. -/
-theorem tprod_denFactor_ne_zero (b z : ℂ) (hβ : 0 < (b ^ 2).im)
-    (hz : ∀ k, denFactor b z k ≠ 0) :
-    (∏' k, denFactor b z k) ≠ 0 :=
-  tprod_one_add_ne_zero_of_summable hz (summable_norm_denExp b z hβ)
 
 /-- **`phiBProd` is nonzero off the union of the two lattices.** Where every numerator and
 denominator factor is nonzero, `phiBProd b z = (∏ num)/(∏ den) ≠ 0`: it has neither a zero

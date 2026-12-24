@@ -1,19 +1,17 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:sdp-regime-switch",
+export default remark({
+  label: "rem:sdp-regime-switch",
+  renamedFrom: ["prop:sdp-regime-switch"],
   title:
     "Discrete regime switches in SDP cross-channel couplings across isotopes",
   lean: { ref: "qou:QOU.Observations.SDPRegimeSwitch",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
-    "prop:unified-iterative-correction",
+    "rem:unified-iterative-correction",
     "prop:q-heat-kernel-peter-weyl",
     "prop:wigner-2-coefficient",
-  ],
-  authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([$q$-heat kernel Peter-Weyl](#prop:q-heat-kernel-peter-weyl))" },
   ],
   tags: [
     "sdp",
@@ -21,5 +19,8 @@ export default proposition({
     "cross-channel",
     "shell-closure",
     "isotope-scan",
+  ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Bean qsb4: the text said that the block drops from rank 2 to rank 1 when the coupling vanishes. A diagonal positive definite block has rank 2; the rank drops where the determinant vanishes. Also removed: an end-of-proof mark on a remark, and \"The SDP is solved numerically, with a scalar-LP fallback.\"" },
   ],
 });

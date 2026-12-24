@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/def-observable-mtc"
   ],
   "cites": [
-    "references/kitaev2006"
+    "references/kitaev2006",
+    "references/kassel1995"
   ],
   "tags": [
     "braid-group",
@@ -25,7 +26,7 @@
     "anyons",
     "fractional-statistics"
   ],
-  "leanRef": "qou:QOU.bnAction",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff_of_semisimple",
   "text": "bn-mtc-action.md",
   "leanSource": "bn-mtc-action.lean",
   "provenance": "authored"

@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "lickorish1999-simplicial-moves",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/gtm-1999-02-016p.pdf",
+  "sha256": "7277dcfcb22cfc6e295c21a01db858ccc6b5fcdcdf21f57a0edaee6df6774770"
+ },
+ "provenance": {
+  "title": "Simplicial moves on complexes and manifolds",
+  "year": 1999
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

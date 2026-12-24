@@ -13,7 +13,7 @@ noncomputable def tr_alt_3he : LaurentPolynomial ℤ :=
 noncomputable def net_3he : LaurentPolynomial ℤ :=
   -LaurentPolynomial.T (-2) - LaurentPolynomial.T (-1) + 1 + 3 • LaurentPolynomial.T 1 - 2 • LaurentPolynomial.T 3 + 2 • LaurentPolynomial.T 5 + 2 • LaurentPolynomial.T 6 - LaurentPolynomial.T 7 + LaurentPolynomial.T 8 - LaurentPolynomial.T 9 + LaurentPolynomial.T 10
 
-noncomputable def F_Pauli_3he_denom : ℕ := 4
+def F_Pauli_3he_denom : ℕ := 4
 
 /-- Observable amplitude: net(0) + net(1) — the optimal basis.
     Degree 0 + 1 content of the Gröbner NF. -/

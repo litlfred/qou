@@ -135,7 +135,7 @@ def main() -> int:
     set_compute_dps()
 
     c2_target = mpf(-1)
-    c3_proton = mpf("-2.06934257711516784")
+    c3_proton = __import__("qbeta_utils").c3_proton_extracted(60)
     c3_muon = mpf("-2.02020023502125517")
 
     print("=" * 88)

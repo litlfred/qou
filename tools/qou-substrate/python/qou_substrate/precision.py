@@ -73,8 +73,16 @@ CONSTANTS
 from __future__ import annotations
 
 import os
-from typing import Any
+from typing import Any, Union
 from mpmath import mp, mpf
+
+#: Type alias for annotations: an mpmath arbitrary-precision real.
+#: ``Mpf`` is ``mpmath.mpf`` itself, so ``isinstance(x, Mpf)`` works too.
+Mpf = mpf
+
+#: Anything ``mpmath.mpf(...)`` accepts exactly: an ``mpf``, an ``int``, or a
+#: decimal string. ``float`` is left out on purpose (it carries ~16 digits).
+MpfLike = Union[mpf, int, str]
 
 # ── Defaults ────────────────────────────────────────────────────
 # Bumped 2026-05-31 (PR #1595): 50→60 output, 65→70 compute. See
@@ -119,6 +127,16 @@ def set_compute_dps(dps: int | None = None) -> int:
 
     Returns the actual value of ``mp.mp.dps`` after the set.
     Idempotent.
+
+    Parameters
+    ----------
+    dps : int, optional
+        Decimal digits of working precision; ``COMPUTE_DPS`` when omitted.
+
+    Returns
+    -------
+    int
+        ``mp.mp.dps`` after the call.
     """
     if dps is None:
         dps = COMPUTE_DPS
@@ -185,6 +203,20 @@ def fmt(value: Any, dps: int | None = None, strip_zeros: bool = False) -> str:
       Python repr (no spurious mpf-promotion noise on a 0.1-style
       float).  Use ``str(...)`` directly for non-numeric witness
       fields; ``fmt`` tolerates them only as a safety net.
+
+    Parameters
+    ----------
+    value : Any
+        The value to serialise; ``mpf`` and ``mpc`` take the numeric path.
+    dps : int, optional
+        Significant digits; ``OUTPUT_DPS`` when omitted.
+    strip_zeros : bool, optional
+        Drop trailing zeros. Off by default for byte-stable witnesses.
+
+    Returns
+    -------
+    str
+        The decimal string.
     """
     if dps is None:
         dps = OUTPUT_DPS
@@ -192,6 +224,41 @@ def fmt(value: Any, dps: int | None = None, strip_zeros: bool = False) -> str:
     if isinstance(value, (mpf, mpc)):
         return mp.nstr(value, dps, strip_zeros=strip_zeros)
     return str(value)
+
+def fmt_datum(value: Any, sig_digits: int) -> str:
+    """Serialize an INPUT DATUM at the significant figures it is known to.
+
+    For a field that records a measured or tabulated input (CAL-1 m_e, a
+    CODATA mass, an AME binding energy), not a computed result. ``fmt``
+    prints at ``OUTPUT_DPS`` (60), and such a constant is usually built at
+    50 dps from a short decimal, so ``fmt`` publishes the binary tail:
+    ``2.22456619999999999999999999999999999999999999999999734095406`` for
+    the AME datum ``2.2245662``. Sixty digits, eight of them known. This
+    writes the datum as it is known: ``fmt_datum(AME_B_2H, 8)`` gives
+    ``"2.2245662"``.
+
+    Owner card 2026-12-15 ("Fix at the record, plus a ratchet", bean
+    qou-rj7d): producers switch their input-constant fields to this helper
+    as each is touched; ``computations/audits/short_decimal_padding_audit.py
+    --strict`` keeps the count of padded fields from growing.
+
+    Parameters
+    ----------
+    value : mpf, int, or str
+        The datum. A string is read as an exact decimal.
+    sig_digits : int
+        Significant figures of the source table entry (``2.2245662`` -> 8,
+        ``0.51099895069`` -> 11).
+    """
+    if isinstance(sig_digits, bool) or not isinstance(sig_digits, int) \
+            or sig_digits < 1:
+        raise ValueError(f"sig_digits must be a positive int, got {sig_digits!r}")
+    if isinstance(value, float):
+        raise TypeError("fmt_datum takes an mpf, int or decimal string, not a "
+                        "float64 (it would print the double's digits)")
+    with mp.workdps(max(sig_digits + 10, mp.dps)):
+        return mp.nstr(mpf(value), sig_digits, strip_zeros=False)
+
 
 # ── JSON-safe non-finite serialization ───────────────────────────
 #
@@ -217,6 +284,29 @@ def fmt(value: Any, dps: int | None = None, strip_zeros: bool = False) -> str:
 # Case 2 is what this helper is for, and its absence is the structural reason
 # these literals kept appearing: a producer with a legitimate infinity had no
 # sanctioned way to write it, so it wrote the bare literal.
+
+def f64_repr_strings(value: Any) -> Any:
+    """Return `value` with every float64 replaced by its shortest round-trip STRING.
+
+    For producers that are float64 by construction (timings, ratios, a numpy
+    eigenvalue): the string claims exactly the digits the double carries, so a
+    witness neither reads as a raw JSON float64 nor pads an mpf(float) expansion
+    out to 60 fake digits. Non-finite floats become the `json_safe_float`
+    markers. Dicts, lists and tuples are rebuilt; everything else is untouched.
+    """
+    import math as _math
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, float):
+        if _math.isnan(value) or _math.isinf(value):
+            return json_safe_float(value)
+        return repr(value)
+    if isinstance(value, dict):
+        return {k: f64_repr_strings(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [f64_repr_strings(v) for v in value]
+    return value
+
 
 NONFINITE_MARKERS = {"nan": "nan", "inf": "inf", "-inf": "-inf"}
 
@@ -295,3 +385,39 @@ def f_1_witness(): return -(mpf('7') / mpf('6')) * mpsqrt(3)
 def f_2_witness(): return -(mpf('5407') / mpf('72')) + (mpf('1') / mpf('3')) * mpsqrt(3)
 def f_4_witness(): return -(mpf('2774900693') / mpf('120960')) - (mpf('2461') / mpf('108')) * mpsqrt(3)
 def f_5_witness(): return (mpf('8572817') / mpf('9720')) + (mpf('11795319232141') / mpf('97977600')) * mpsqrt(3)
+
+
+# The public API of this module: what `from qou_substrate.precision import *`
+# exports and what the API pages document. Names that start with an
+# underscore are private. tests/test_public_api.py checks this list.
+__all__ = [
+    "Mpf",
+    "MpfLike",
+    "PRECISION_GUARD_DEFAULT",
+    "OUTPUT_DPS_DEFAULT",
+    "COMPUTE_DPS_DEFAULT",
+    "COMPUTE_DPS",
+    "OUTPUT_DPS",
+    "PRECISION_GUARD",
+    "set_compute_dps",
+    "str_at_true_precision",
+    "fmt",
+    "fmt_datum",
+    "NONFINITE_MARKERS",
+    "json_safe_float",
+    "f64_repr_strings",
+    "mpsin",
+    "mpcos",
+    "mpsqrt",
+    "mpexp",
+    "mpasin",
+    "mpacos",
+    "mpatan2",
+    "mppi",
+    "QOU_OPM1",
+    "f_3_witness",
+    "f_1_witness",
+    "f_2_witness",
+    "f_4_witness",
+    "f_5_witness",
+]

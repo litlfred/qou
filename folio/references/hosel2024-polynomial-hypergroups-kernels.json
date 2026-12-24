@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hosel2024-polynomial-hypergroups-kernels",
+  "type": "article",
+  "title": "Positive Definite Kernels and Random Sequences Connected to Polynomial Hypergroups",
+  "author": [
+    {
+      "family": "Hösel",
+      "given": "Volker"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "number": "arXiv:2411.16864",
+  "note": "ACCESS: arXiv open page; 123-page monograph-style preprint, math.FA, v1 25 Nov 2024. Polynomial hypergroups (Chebyshev and Dickson families appear as the standard 1D examples; verify the section before citing). UNVERIFIED: publication venue. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

@@ -1,0 +1,8 @@
+real k=1: max |s0s1s0 - s1s0s1| = 0.0   max |Bor - Com| = 0.0
+real k=2: max |s0s1s0 - s1s0s1| = 0.0   max |Bor - Com| = 0.0
+real k=3: max |s0s1s0 - s1s0s1| = 0.0   max |Bor - Com| = 0.0
+real k=4: max |s0s1s0 - s1s0s1| = 0.0   max |Bor - Com| = 0.0
+polar k=1: max |s0s1s0 - s1s0s1| = 0.016271   max |Bor - Com| = 0.018754
+polar k=2: max |s0s1s0 - s1s0s1| = 0.064366   max |Bor - Com| = 0.073755
+polar k=3: max |s0s1s0 - s1s0s1| = 0.18466   max |Bor - Com| = 0.1611
+polar k=4: max |s0s1s0 - s1s0s1| = 0.35461   max |Bor - Com| = 0.29736

@@ -53,7 +53,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 # q0 read BY NAME (bean qou-9ugp, 2026-09-04). This was a hardcoded PROTON
 # literal -- the right VALUE by the wrong MECHANISM: it cannot follow the
@@ -116,6 +116,7 @@ def main():
     me = mp.mpf(M_E_MEV)
     isos = ["d", "t", "3he", "4he"]
     rows = {}
+    num_rows = {}
     for iso in isos:
         with open(os.path.join(_ROOT, "computations", f"atom-chi-rust-{iso}.witness.json")) as f:
             atom = json.load(f)["data"]["atom"]
@@ -130,11 +131,17 @@ def main():
         Bmev = me * B
         A = A_OF[iso]
         bame = mp.mpf(B_AME_MEV[iso])
+        resid = bame / abs(Bmev)
+        bame_per_a = bame / A
+        bdim_per_a = abs(Bmev) / A
+        num_rows[iso] = {
+            "residual": resid, "B_AME_per_A": bame_per_a, "B_dim_per_A": bdim_per_a,
+        }
         rows[iso] = {
             "A": A, "n_strands": n, "n_partitions": npart,
-            "B_dim_MeV": float(Bmev), "B_AME_MeV": float(bame),
-            "residual": float(bame / abs(Bmev)),
-            "B_AME_per_A": float(bame / A), "B_dim_per_A": float(abs(Bmev) / A),
+            "B_dim_MeV": fmt(Bmev), "B_AME_MeV": fmt(bame),
+            "residual": fmt(resid),
+            "B_AME_per_A": fmt(bame_per_a), "B_dim_per_A": fmt(bdim_per_a),
         }
 
     assertions = []
@@ -153,22 +160,22 @@ def main():
     # A2: T and ³He share braid topology but differ in residual => not topological.
     topo_same = (rows["t"]["n_strands"] == rows["3he"]["n_strands"] and
                  rows["t"]["n_partitions"] == rows["3he"]["n_partitions"])
-    resid_diff = abs(rows["t"]["residual"] - rows["3he"]["residual"]) / \
-        min(rows["t"]["residual"], rows["3he"]["residual"])
+    resid_diff = abs(num_rows["t"]["residual"] - num_rows["3he"]["residual"]) / \
+        min(num_rows["t"]["residual"], num_rows["3he"]["residual"])
     check("residual_not_topological_TvsHe3",
-          topo_same and resid_diff > 0.20,
+          topo_same and resid_diff > mp.mpf("0.20"),
           f"T and ³He share braid topology (n_strands=9, n_partitions=30) but residuals "
-          f"differ {rows['t']['residual']:.2f} vs {rows['3he']['residual']:.2f} "
-          f"({resid_diff*100:.0f}%) => residual is NOT a topological O(1) constant")
+          f"differ {mp.nstr(num_rows['t']['residual'], 4)} vs {mp.nstr(num_rows['3he']['residual'], 4)} "
+          f"({int(mp.nint(resid_diff * 100))}%) => residual is NOT a topological O(1) constant")
 
     # A3: residual maximal at doubly-magic ⁴He (α-saturation), where B_AME/A peaks but
     #     B_dim/A does not => residual = missing many-body term, not a constant.
-    resid_max_iso = max(isos, key=lambda i: rows[i]["residual"])
-    bame_per_A_max = max(isos, key=lambda i: rows[i]["B_AME_per_A"])
-    bdim_per_A_max = max(isos, key=lambda i: rows[i]["B_dim_per_A"])
+    resid_max_iso = max(isos, key=lambda i: num_rows[i]["residual"])
+    bame_per_A_max = max(isos, key=lambda i: num_rows[i]["B_AME_per_A"])
+    bdim_per_A_max = max(isos, key=lambda i: num_rows[i]["B_dim_per_A"])
     check("residual_max_at_alpha_manybody",
           resid_max_iso == "4he" and bame_per_A_max == "4he" and bdim_per_A_max != "4he",
-          f"residual max at {resid_max_iso} (⁴He, {rows['4he']['residual']:.1f}); "
+          f"residual max at {resid_max_iso} (⁴He, {mp.nstr(num_rows['4he']['residual'], 3)}); "
           f"B_AME/A max at {bame_per_A_max} (α-saturation) but B_dim/A max at {bdim_per_A_max} "
           "(NOT ⁴He) => the residual is the missing many-body α-saturation term, not a constant")
 
@@ -227,17 +234,22 @@ def main():
         },
     }
     out = os.path.join(_HERE, "deltalambda-o1-manybody-residual.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("witness ->", out)
     return 0 if all_passed else 1
 

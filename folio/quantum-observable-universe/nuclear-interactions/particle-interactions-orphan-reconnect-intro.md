@@ -1,1 +1,0 @@
-At the global level of the base-surface fibration, geometric universality and the $q \to 0$ crystal Stokes-region identification connect the algebraic normal-form engine on $H_A(q)$ to the resurgent complex-volume asymptotics of Part III.

@@ -2,6 +2,8 @@
 name: qou-lean-rules
 description: "QOU's Lean specifics: the root Lake workspace, package-qualified lean.ref URIs, sorry citations with qou's keys, audit-dodging cases, conjecture propagation with qou's audits and exemplars, remarks, tactics, base ring, universes and file hygiene."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # QOU Lean rules
@@ -31,7 +33,7 @@ The repo uses a **single root Lake workspace** (`/lakefile.toml`,
 **Preferred build commands** (always run from repo root):
 
 ```bash
-lake build QOU UGB Leitner2005   # build every paper package
+lake build $(python3 scripts/lean-build-coverage.py --targets)   # every library of every paper package
 lake build QOU                # single paper library
 lake exe cache get            # fetch Mathlib cache for the workspace
 ```
@@ -70,7 +72,7 @@ root-workspace commands are the standardized entry point used by CI
 > skill's §"Rule for agents going forward" for the route table.
 > Full proven recipe + restore/seed commands:
 > [`.claude/skills/local/lean-environment-setup.md` §"PROVEN sandbox build
-> recipe" + §"PRESERVE THE BUILD"](../../.claude/skills/local/lean-environment-setup.md).
+> recipe" + §"PRESERVE THE BUILD"](lean-environment-setup.md).
 > Strategy: [`docs/workplans/2026-05-24-lean-cache-strategy.md`](../../docs/workplans/2026-05-24-lean-cache-strategy.md).
 
 ### 0a. Content-block `lean.ref` is a package-qualified URI
@@ -87,7 +89,7 @@ lean: { ref: "ugb:UGB.GrobnerShirshov.Basis" }
 ```
 
 - **Package prefix** must be one of `qou`, `ugb`, `leitner2005` — see
-  `folio-assistant/schemas/lean-packages.ts` for the registry and
+  `schemas/lean-packages.ts` for the registry and the
   `parseLeanRef()` helper.
 - The legacy `decl:` / `file:` shape is **removed**.  Validation fails
   on blocks that still use it.
@@ -112,7 +114,7 @@ lean: { ref: "ugb:UGB.GrobnerShirshov.Basis" }
 >   or be a `conjecture`), never `: True := trivial` and never a
 >   `: True ∧ True := ⟨…⟩` self-assuming projection.
 >
-> Audit + drain: [`lean-proof-vacuity-audit`](../../.claude/skills/local/lean-proof-vacuity-audit.md)
+> Audit + drain: [`lean-proof-vacuity-audit`](lean-proof-vacuity-audit.md)
 > + [`docs/audits/2026-06-14-lean-vacuous-proof-audit.md`](../../docs/audits/2026-06-14-lean-vacuous-proof-audit.md).
 
 To register a **new paper** as a Lake package: add a `[[require]]`
@@ -121,44 +123,15 @@ stanza to the root `lakefile.toml`, append to `LEAN_PACKAGES` in
 
 ### 0b. Rebasing across the `lean.ref` migration — instructions for agents
 
-If you are an agent working on an older branch and you **rebase or
-merge onto a commit that contains this standardization**, your
-content blocks may still use the legacy `lean: { decl: "...", file? }`
-shape.  Zod validation will fail with a message pointing at this
-procedure.  **Run the migration, do not hand-edit each block** (it runs in
-the external `litlfred/folio-assistant` pipeline / CI — see the currency
-note below; the qou `bun run` aliases were pruned by miga):
-
-```text
-# CONCEPTUAL — runs in the folio-assistant pipeline / CI, NOT inside qou.
-# miga pruned the qou aliases; invoke from a litlfred/folio-assistant
-# checkout per that repo's docs (exact cwd/alias is defined there):
-migrate-lean-refs        # apply (writes content blocks in place)
-migrate-lean-refs --dry  # preview only (no writes)
-```
-
-The script (`migrate-lean-refs.ts`, relocated to the folio-assistant pipeline by miga)
-is **idempotent** — safe to re-run after any rebase, merge, or
-cherry-pick.  It rewrites every `lean: { decl: "<Decl>", file? }`
-into `lean: { ref: "<pkg>:<Decl>" }` using the paper directory to
-choose the Lake package prefix (see `LEAN_PACKAGES` in
-`folio-assistant/schemas/lean-packages.ts`).
-
-After the migration, re-run `bun run scripts/run-validate.ts content/<paper>`
-to confirm the schema is clean before continuing your task.  **Do not add
-`decl` back** to unblock a merge — that field was removed from the schema on
-purpose.
-
-> **Currency note (miga, 2026-06-23).** The content pipeline + schemas now live
-> in the separate `litlfred/folio-assistant` repo, wired into this checkout by
-> [`scripts/setup-folio-assistant.sh`](../../scripts/setup-folio-assistant.sh) (clones
-> the platform as a sibling + symlinks `folio-assistant/`). Run it **once** before
-> any validate / pipeline command. The former `package.json` shortcuts
-> (`bun run validate`, `migrate-lean-refs`, `validate-refs`, `export-bibtex`) were
-> dropped in the migration; only `scripts/run-validate.ts` has a standalone
-> replacement so far — the others await re-wiring (track under the `miga` epic).
-> The lean.ref migration above is corpus-complete (0 legacy `decl:` shapes
-> remain), so it is now historical.
+No block in the corpus still uses the old `lean: { decl: "...", file? }`
+shape. A branch from before the change can still bring one in, and Zod
+validation then fails on it. Rewrite each such block by hand as
+`lean: { ref: "<pkg>:<Decl>" }`, with the prefix of its paper from
+`LEAN_PACKAGES` in `schemas/lean-packages.ts`, and re-run
+`bun run scripts/run-validate.ts folio/<paper>`. **Do not add `decl` back**
+to unblock a merge: that field was removed from the schema on purpose. The
+script that did the conversion, `migrate-lean-refs.ts`, is retired to the
+Recycle Bin (owner card, 2026-12-23).
 
 If new `.lean` files were added on your branch, their content-block
 `lean.ref` URIs must use the correct `<package>:` prefix for the
@@ -248,8 +221,10 @@ use provable block kinds.
     class and the downstream block's Lean statement carries that
     class as an explicit `[Instance]` hypothesis.
 - "Proof" blocks downstream of conjectures (without conditional-
-  class) become `remark` blocks with `interprets: "conj:..."`
-  (proof *sketches*, not proofs).
+  class) are proof *sketches*, not proofs: a `proof` block with
+  `sketch: true` and `of: "conj:..."`, rendered "Proof (sketch)"
+  (owner, 2026-12-18, "Convert them back"; these were `remark`
+  blocks with `interprets` before).
 - `remark` blocks may freely interpret conjectures (they make no
   logical claims).
 
@@ -429,7 +404,7 @@ archimedean smallness, …) while encoding only a weak `≠`
 non-triviality under-delivers on its own prose. Class fields must carry
 the conjecture's **content** — a parameter-quantified inequality in the
 *shape* of the claim (the Round-11 pattern in
-[`ConditionalClasses.lean`](../../folio/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean)),
+[`ConditionalClasses.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ConditionalClasses.lean)),
 never a bare `True` or an empty body. An unproved primary is honestly
 represented by a **content-bearing class with no instance** (the open
 state); do not fabricate a trivial instance to "close" it.
@@ -464,7 +439,7 @@ candidates as `needs-agent`; `--check-ledger` exits 1 unless every non-exempt
 candidate carries a **fresh** agent verdict (`genuine` / `legit` / `advisory`)
 whose recorded `.lean` sha still matches. A verdict goes stale the moment the
 file changes — the machine can flag, only an agent can clear. Workflow +
-discipline: [`lean-proof-vacuity-audit.md` §Agent-inspection ledger](../../.claude/skills/local/lean-proof-vacuity-audit.md).
+discipline: [`lean-proof-vacuity-audit.md` §Agent-inspection ledger](lean-proof-vacuity-audit.md).
 
 The primary/dependent split itself is **not a criterion** — it is the
 derived `conjecture_graph` in the witness (primary count, dependent
@@ -472,7 +447,7 @@ edges). There is nothing to "drain": classification is recomputed from
 the Lean each run.
 
 Worked exemplar (the bug that motivated these checks):
-[`ReebEpsilon.lean`](../../folio/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/ReebEpsilon.lean)
+[`ReebEpsilon.lean`](../../folio/quantum-observable-universe/lean/QOU/BringsSurface/ReebEpsilon.lean)
 — `ArchimedeanInfinitesimal` was an empty marker `: Prop` that passed
 every existing check; it is now a content-bearing primary-conjecture
 class alongside `ReebPositive`, each classified `@conjecture: primary`.
@@ -556,8 +531,8 @@ with the weakest typeclass that admits the construction:
 | Construction | Typeclass | Example |
 |--------------|-----------|---------|
 | Polynomial identity | `[CommRing R]` | `theorem foo (x : R) : (x + 1)^2 = ...` |
-| Inverse / `x⁻¹` | `[Field R]` or `[GroupWithZero R]` | `def bar (Q : R) := 1 / (1 - Q)` |
-| Negative-integer powers `x^(n : ℤ)` | `[GroupWithZero R]` | `Q ^ (contentSum λ)` |
+| Inverse / `x⁻¹` | `[CommRing R]` with a unit | `(q : Rˣ)`, `IsUnit q`, or `q qi` with `q * qi = 1` |
+| Negative-integer powers `x^(n : ℤ)` | `[CommRing R]` with a unit | `(q : Rˣ)`, `((q ^ contentSum λ : Rˣ) : R)` |
 | Square root / radical | `ℝ` | `noncomputable def hoefsmitB (q : ℝ) := …` |
 | Ordering `0 < q` | `ℝ` (or `[LinearOrderedField R]`) | `theorem bar_inv (q : ℝ) (hq : 0 < q) : …` |
 | `Real.cos`, `Real.exp`, … | `ℝ` | `noncomputable def alpha_N1 (q : ℝ) := Real.cos …` |
@@ -570,11 +545,56 @@ the parameter). What is *not* cheap is the downstream code that
 inherits the wrong specialisation and accretes archimedean assumptions
 silently. Prefer the more general signature at the point of authoring.
 
-**Lean integer / rational literals** — `(2 : R)`, `((3 : ℕ) : R)`,
-`((p / q : ℚ) : R)` — are uniformly available over any `CommRing R`
-(via `Nat.cast`, `Int.cast`, `Rat.cast`), so concrete combinatorial
-identities like `[2]_q = q + q⁻¹` state cleanly over generic `R` with
-`q : R`.
+**Ring first; a field only where the argument needs one (STRICT, owner 2026-12-07).**
+Owner, on the generic-q Schur–Weyl PR: "change over all... this is part of strangulation
+milestone" / "should have been done this way in first place, why not? update skills/processes"
+/ "QOU preference". The table row "Inverse ⇒ `[Field R]`" is **not** a licence to state a
+whole file over a field. Before writing a `[Field K]` binder:
+
+1. State the structural result over `{R : Type*} [CommRing R]`. Write an inverse as a unit
+   (`q : Rˣ`, `IsUnit q`, or a pair `q qi` with `q * qi = 1`, as `QuantumGLJantzen` does),
+   never `q⁻¹` in a field.
+2. Where the proof needs something a ring lacks, turn that thing into a **named hypothesis
+   of the ring theorem**: semisimplicity, a Wedderburn split `A ≃ₐ[R] Π λ, Matrix _ _ R`, a
+   unit determinant, or a nonzero quantum integer as `IsUnit`. Then discharge that
+   hypothesis over a field in a separate, small instantiation lemma.
+3. Dimension counting (`finrank`, ranks, "dim A ≤ dim B so equal") is the usual reason a
+   proof is a field proof. Keep it in the instantiation layer. Don't let it decide the
+   signature of the main theorem.
+4. Each `docs/audits/base-ring-exceptions.json` entry must say **why the ring statement
+   fails**, with an example over a ring (ℤ[q,q⁻¹], a root of unity, a non-domain). "The
+   proof uses dimensions" is not a reason. Strangler crossings with no such reason are
+   refactored before merge.
+
+Why this rule exists: the 2026-12-07 double-centraliser work was first written over
+fields, following the field-based APIs it built on, and its base-ring crossings went into
+exceptions instead of being designed away. Field-first signatures spread downstream and
+cost the strangulation milestone a refactor later.
+
+**Proofs already over a field are reproved over a commutative ring (STRICT, owner 2026-12-23).**
+Owner: *"If a proof is over a field, reprove COMMRING r"*. The ring-first rule is not only
+for new files. When you touch a file with a `[Field K]` binder, restate it by steps 1 to 3
+above, and keep the old name when the new statement contains the old one. "It fails when
+`[Field K]` is replaced by `[CommRing K]`" describes the old proof, not the theorem, so it
+is not a reason for an exception. If the statement is false over a general ring, prove it
+under the weakest hypotheses that make it true, and give the counterexample in the exception
+entry.
+
+**No fractions in a ring statement; use divided powers (STRICT, owner 2026-12-07).**
+Owner, 02:09:57Z: *"Yes ... No fractions.  Lots doing divided powers.   Follow corpus"*.
+Integer literals `(2 : R)`, `((3 : ℕ) : R)` are available over any `CommRing R` and
+state identities like `[2]_q = q + q⁻¹` (with `q` a unit) cleanly. A rational constant
+such as 1/2, 3/8 or 2/3 is **not**: do not bring it in as `⅟2`, `[Invertible 2]`,
+`Ring.inverse 2` or `((p / q : ℚ) : R)` (which needs a division ring anyway). Clear the
+denominator, or state the quantity as a divided power (`x^[n] = xⁿ/n!` as the corpus's
+`MathlibExt/DividedPowerHurwitzRing.lean` and the q-divided-power files do), and follow
+the divided-power conventions already in the corpus. The `divided-power` strangler
+ratchet ([`strangler-guard`](strangler-guard.md)) holds the line.
+
+**Measured values never enter a formal proof** (`req:content-lifecycle#no-measured-values-in-proofs`;
+the owner is a mathematician). The CODATA row of the table above is for a labelled
+input definition behind the archimedean wall, read only by compute and witnesses;
+no theorem's hypotheses or proof may use it.
 
 **Archimedean specialisation** — when a generic-`R` block needs to
 specialise to `ℝ` for a numerical evaluation (e.g. computing the
@@ -586,6 +606,48 @@ without ever mentioning `ℝ`.
 
 See `notation/notation-collisions.md §Base ring convention` for the
 notation-table entry and the §7c row in this rule's table.
+
+### 7e. One archimedean step per transcendental file (STRICT, owner 2026-12-04)
+
+Owner (Carl, 2026-12-04): "i want transcendal results leaned up and their lean proofs
+strangled individually"; "each thing in transcendal should reduce to one single
+transcendal statement ... restated in surreal/qou/q-tower algebraically/formally until
+archimedan functor"; card "Build the tiny-Transcendental layout: one ℝ realisation, named
+bridges, everything else on cuts" (chosen 2026-12-04 20:34Z). Keep this in mind **while
+drafting**, not as a cleanup:
+
+1. **State on cuts first.** A transcendental quantity is a q-tower (an `AdicCut` over a
+   commutative ring: the finite places, located for free) realised in an ordered field with
+   one explicit tail rate: `QOU.Core.ArchimedeanStep.AdelicStep`. Its cut is located by a
+   theorem (`AdelicStep.located`), not by `[Coev]`. Write the result as "for every located
+   cut satisfying the tower relations, P", in Core.
+2. **The real place is used once.** `QOU/Transcendental/Realisation/CutRealisation.lean`
+   gives every located cut over `ℚ` its unique real point (`realise`, `value`,
+   `tendsto_realise`). Do not re-prove completeness elsewhere.
+3. **Naming bridges are isolated.** Identifying a Mathlib function with a cut
+   (`Real.exp x = value (expStep x)`, likewise log, π, Γ, ζ, Li_s, θ, Φ_b) goes in
+   `QOU/Transcendental/Bridges/<Family>/<Function>.lean`, one file per function. The family
+   folders are `Periods/` (π, log, ζ(n), MZVs, Li_s, Catalan, volumes, KZ coefficients),
+   `Exponential/` (exp at algebraic points, e^π, θ, Bessel, γ), `Gamma/` (Γ at rationals)
+   and `Liouville/` (encoding numbers). Factorial (divided-power) denominators in a T2 tower
+   give exponential periods; harmonic denominators Σ zⁿ/nᵏ give periods. Bridges are their
+   own sub-KG: only another bridge or the root imports them.
+4. **Everything else in `QOU/Transcendental/` names its one archimedean statement** in the
+   module docstring, `Archimedean step: T1|T2|T3 <decl>`, and keeps nothing algebraic:
+   - T1: continuing a divided-power index from ℕ to ℂ (Bohr–Mollerup). At a rational index
+     it is a T2 tower (Gauss product), so T1 is only holomorphy in a complex variable;
+   - T2: an integer-index divided-power tower summed at a point, with a rate;
+   - T3: a cited geometric or measure identification (volume as an integral, Čech ≅
+     singular, moment determinacy).
+5. **Algebraic lemmas go to Core over a commutative ring** (ordered ring for signs), and the
+   old name is kept with `export` (example: `QOU/Core/MatrixPolynomialConj.lean`).
+   Do not prove an algebraic statement through ℝ for convenience (`positivity` on a
+   polynomial, `Real.sqrt` for a square root of an algebraic number, exp/log inverse
+   identities): that is "algebraic statement, analytic proof" debt.
+
+Gate: `scripts/transcendental-per-theorem-audit.py --check` (lean-qa `transcendental-per-theorem`,
+strict ratchet, merge-time warning like every strangler; diff-scoped by
+`strangler-ratchet-diff.py`). `--triage` lists convenience vs genuine analytic proofs.
 
 ### 7d. Universe conventions (STRICT) — pinning universe-carrying structures
 

@@ -1,0 +1,73 @@
+== model side ==
+q0 (proton) = 1.10997858275138080759166909561
+E0 (tower)  = 4.227483355629030550268056 MeV ;  cell C = 2 E0 ln q0 = 0.882197316930225041262328 MeV ; [2]_q = 2.010896866707122299752492
+
+Scale-free ratios (model):
+  A cell per flipped strand (log Cartan q^H1)   Sigma/N = 2.0   Xi/N = 1.0
+  B linear isospin Cartan q^H1                  Sigma/N = 2.01089686670712   Xi/N = 1.0
+  C full sl3 weight q^2rho                      Sigma/N = 1.47043557134179   Xi/N = 0.534702735056491
+  D charge Jucys-Murphy tr M_Q                  Sigma/N = 1.84987202937294   Xi/N = 0.849872029372942
+  Murphy-Q implied a2/a1 = (1-Xi/N)/(1+2 Xi/N) = 0.05560822336
+Signs: dK_iso(N) = -0.2090602988 (<0: I3-low member lighter if mass ~ +K), tr V^3 = 2.994185813
+
+Absolute strong splittings |model|, MeV (N normalised to the cell):
+  flips     x1:  N 0.882197   Sigma 1.76439   Xi 0.882197
+  flips     x2:  N 1.76439   Sigma 3.52879   Xi 1.76439
+  dK_iso    x1:  N 0.882197   Sigma 1.77401   Xi 0.882197
+  dK_iso    x2:  N 1.76439   Sigma 3.54802   Xi 1.76439
+  dK_rho    x1:  N 0.882197   Sigma 1.29721   Xi 0.471713
+  dK_rho    x2:  N 1.76439   Sigma 2.59443   Xi 0.943427
+  dMurphyQ  x1:  N 0.882197   Sigma 1.63195   Xi 0.749755
+  dMurphyQ  x2:  N 1.76439   Sigma 3.2639   Xi 1.49951
+
+== comparison boundary (physics enters only here) ==
+Ratios: model vs scheme (M-level; M^2-level ratio in brackets)
+  flips     QCDSF2012_SU3     Sigma: model 2.0 vs 2.5879 (-22.72 %) [M^2: 3.2886, -39.18 %]
+  flips     QCDSF2012_SU3     Xi   : model 1.0 vs 1.5911 (-37.15 %) [M^2: 2.2339, -55.24 %]
+  flips     QCDSF2016_Dashen  Sigma: model 2.0 vs 2.584 (-22.6 % z=-2.207) [M^2: 3.2837, -39.09 %]
+  flips     QCDSF2016_Dashen  Xi   : model 1.0 vs 1.5897 (-37.1 % z=-3.555) [M^2: 2.2321, -55.2 %]
+  flips     BMW2015_Sigma     Sigma: model 2.0 vs 3.2063 (-37.62 %) [M^2: 4.0745, -50.91 %]
+  dK_iso    QCDSF2012_SU3     Sigma: model 2.0109 vs 2.5879 (-22.29 %) [M^2: 3.2886, -38.85 %]
+  dK_iso    QCDSF2012_SU3     Xi   : model 1.0 vs 1.5911 (-37.15 %) [M^2: 2.2339, -55.24 %]
+  dK_iso    QCDSF2016_Dashen  Sigma: model 2.0109 vs 2.584 (-22.18 % z=-2.166) [M^2: 3.2837, -38.76 %]
+  dK_iso    QCDSF2016_Dashen  Xi   : model 1.0 vs 1.5897 (-37.1 % z=-3.555) [M^2: 2.2321, -55.2 %]
+  dK_iso    BMW2015_Sigma     Sigma: model 2.0109 vs 3.2063 (-37.28 %) [M^2: 4.0745, -50.65 %]
+  dK_rho    QCDSF2012_SU3     Sigma: model 1.47044 vs 2.5879 (-43.18 %) [M^2: 3.2886, -55.29 %]
+  dK_rho    QCDSF2012_SU3     Xi   : model 0.534703 vs 1.5911 (-66.39 %) [M^2: 2.2339, -76.06 %]
+  dK_rho    QCDSF2016_Dashen  Sigma: model 1.47044 vs 2.584 (-43.1 % z=-4.209) [M^2: 3.2837, -55.22 %]
+  dK_rho    QCDSF2016_Dashen  Xi   : model 0.534703 vs 1.5897 (-66.37 % z=-6.361) [M^2: 2.2321, -76.04 %]
+  dK_rho    BMW2015_Sigma     Sigma: model 1.47044 vs 3.2063 (-54.14 %) [M^2: 4.0745, -63.91 %]
+  dMurphyQ  QCDSF2012_SU3     Sigma: model 1.84987 vs 2.5879 (-28.52 %) [M^2: 3.2886, -43.75 %]
+  dMurphyQ  QCDSF2012_SU3     Xi   : model 0.849872 vs 1.5911 (-46.58 %) [M^2: 2.2339, -61.96 %]
+  dMurphyQ  QCDSF2016_Dashen  Sigma: model 1.84987 vs 2.584 (-28.41 % z=-2.775) [M^2: 3.2837, -43.67 %]
+  dMurphyQ  QCDSF2016_Dashen  Xi   : model 0.849872 vs 1.5897 (-46.54 % z=-4.46) [M^2: 2.2321, -61.92 %]
+  dMurphyQ  BMW2015_Sigma     Sigma: model 1.84987 vs 3.2063 (-42.31 %) [M^2: 4.0745, -54.6 %]
+
+Absolute Sigma, Xi (strong) vs schemes:
+  flips     x1: Sigma 1.7644 vs 8.08/8.10/9.07(47): -78.16 % vs BMW, z(QCDSF16)=-15.54;  Xi 0.8822 vs 4.98/5.58(31): z(QCDSF16)=-15.15
+  flips     x2: Sigma 3.5288 vs 8.08/8.10/9.07(47): -56.33 % vs BMW, z(QCDSF16)=-11.79;  Xi 1.7644 vs 4.98/5.58(31): z(QCDSF16)=-12.31
+  dK_iso    x1: Sigma 1.774 vs 8.08/8.10/9.07(47): -78.04 % vs BMW, z(QCDSF16)=-15.52;  Xi 0.8822 vs 4.98/5.58(31): z(QCDSF16)=-15.15
+  dK_iso    x2: Sigma 3.548 vs 8.08/8.10/9.07(47): -56.09 % vs BMW, z(QCDSF16)=-11.75;  Xi 1.7644 vs 4.98/5.58(31): z(QCDSF16)=-12.31
+  dK_rho    x1: Sigma 1.2972 vs 8.08/8.10/9.07(47): -83.95 % vs BMW, z(QCDSF16)=-16.54;  Xi 0.47171 vs 4.98/5.58(31): z(QCDSF16)=-16.48
+  dK_rho    x2: Sigma 2.5944 vs 8.08/8.10/9.07(47): -67.89 % vs BMW, z(QCDSF16)=-13.78;  Xi 0.94343 vs 4.98/5.58(31): z(QCDSF16)=-14.96
+  dMurphyQ  x1: Sigma 1.632 vs 8.08/8.10/9.07(47): -79.8 % vs BMW, z(QCDSF16)=-15.83;  Xi 0.74975 vs 4.98/5.58(31): z(QCDSF16)=-15.58
+  dMurphyQ  x2: Sigma 3.2639 vs 8.08/8.10/9.07(47): -59.61 % vs BMW, z(QCDSF16)=-12.35;  Xi 1.4995 vs 4.98/5.58(31): z(QCDSF16)=-13.16
+Totals (report only): Sigma 8.079(76), Xi 6.85(21), N 1.29333; BMW Sigma scheme sets EM(Sigma)=0 so strong Sigma = 8.079 there. Required cells for Sigma at BMW: 9.15782; for N at BMW 2.52: 2.8565; for Xi at QCDSF16 5.58: 6.32512
+
+Checks:
+  [PASS] N: weight-space braid matrices = sl2 nucleon matrices (hi-type, lo-type)
+  [PASS] N: tr V^3 equal on both members (plain trace splits nothing)
+  [PASS] Sigma: weight-space braid matrices = sl2 nucleon matrices (hi-type, hi-type)
+  [PASS] Sigma: tr V^3 equal on both members (plain trace splits nothing)
+  [PASS] Xi: weight-space braid matrices = sl2 nucleon matrices (lo-type, lo-type)
+  [PASS] Xi: tr V^3 equal on both members (plain trace splits nothing)
+  [PASS] tr V^3 identical across N, Sigma, Xi
+  [PASS] tr V^3 closed form -q^6+3q^4-3q^2+5-3q^-2+3q^-4-q^-6
+  [PASS] Murphy-Q: Coleman-Glashow Sigma - N - Xi = 0 (Lean coleman_glashow_jimbo)
+  [PASS] A equals dlogK under q^H1 (flip count = log Cartan)
+  [PASS] B Sigma/N == [2]_q exactly
+  [PASS] B Xi/N == 1
+  [PASS] C Sigma/N == (q^2+1)/q^4
+  [PASS] C Xi/N == q^-6
+  [PASS] cell C == 2 E0 ln q0 recorded 0.88220 MeV
+15/15 pass

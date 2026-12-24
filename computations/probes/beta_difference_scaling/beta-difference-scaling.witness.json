@@ -1,0 +1,82 @@
+{
+ "description": "Beta- Q difference-then-scale diagnostic (scope a; prereg PREREGISTRATION.md); exact rational arithmetic",
+ "q0Anchor": "proton",
+ "checks": {
+  "n_is_1009": true
+ },
+ "allPassed": true,
+ "data": {
+  "n": 1009,
+  "bands": {
+   "1-19": {
+    "n": 37,
+    "T1_corr_e0_e1": "0.85446",
+    "median_abs_e": "0.095991",
+    "median_abs_e1_minus_e0": "0.13384",
+    "T2_median_B_over_Q": "5.2436",
+    "T2_error_ratio_dQ_over_dB": "6.6832",
+    "T3_k_median": "0.33391",
+    "T3_k_q25": "0.21294",
+    "T3_k_q75": "0.52453",
+    "T3_iqr_over_median": "0.93317",
+    "T4_median_relQ_err_raw": "0.64153",
+    "T4_with_band_k_oracle": "0.34856",
+    "T4_decoy_shuffled_k": "0.75323",
+    "T5_sign_flip_fraction": "0.13514"
+   },
+   "20-59": {
+    "n": 180,
+    "T1_corr_e0_e1": "0.95224",
+    "median_abs_e": "0.13378",
+    "median_abs_e1_minus_e0": "0.021263",
+    "T2_median_B_over_Q": "40.923",
+    "T2_error_ratio_dQ_over_dB": "6.3223",
+    "T3_k_median": "0.12129",
+    "T3_k_q25": "-0.27747",
+    "T3_k_q75": "0.38202",
+    "T3_iqr_over_median": "5.4375",
+    "T4_median_relQ_err_raw": "0.84578",
+    "T4_with_band_k_oracle": "2.0559",
+    "T4_decoy_shuffled_k": "1.3055",
+    "T5_sign_flip_fraction": "0.41111"
+   },
+   "60-149": {
+    "n": 493,
+    "T1_corr_e0_e1": "0.97855",
+    "median_abs_e": "0.13782",
+    "median_abs_e1_minus_e0": "0.0090467",
+    "T2_median_B_over_Q": "182.11",
+    "T2_error_ratio_dQ_over_dB": "12.476",
+    "T3_k_median": "-0.6905",
+    "T3_k_q25": "-1.9885",
+    "T3_k_q75": "-0.044044",
+    "T3_iqr_over_median": "2.816",
+    "T4_median_relQ_err_raw": "1.7194",
+    "T4_with_band_k_oracle": "0.98906",
+    "T4_decoy_shuffled_k": "0.93897",
+    "T5_sign_flip_fraction": "0.77079"
+   },
+   "150-399": {
+    "n": 299,
+    "T1_corr_e0_e1": "0.96662",
+    "median_abs_e": "0.15804",
+    "median_abs_e1_minus_e0": "0.0073058",
+    "T2_median_B_over_Q": "782.72",
+    "T2_error_ratio_dQ_over_dB": "33.752",
+    "T3_k_median": "-3.2925",
+    "T3_k_q25": "-9.3411",
+    "T3_k_q75": "-0.77941",
+    "T3_iqr_over_median": "2.6003",
+    "T4_median_relQ_err_raw": "5.3343",
+    "T4_with_band_k_oracle": "0.81238",
+    "T4_decoy_shuffled_k": "0.79401",
+    "T5_sign_flip_fraction": "0.7893"
+   }
+  }
+ },
+ "engine": "python",
+ "computedAt": "2026-12-22T22:08:12.533148+00:00",
+ "scriptFile": "beta_difference_scaling_probe.py",
+ "scriptHash": "61c9b187c3b3",
+ "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
+}

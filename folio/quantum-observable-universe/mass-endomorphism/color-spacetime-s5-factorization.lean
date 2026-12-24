@@ -33,7 +33,7 @@ phase cannot factor through a finite group, so `arg tr_M` (nonzero winding)
 is never a color character. This is the formal statement that closes
 "color ≠ phase".
 
-Ref: [jones1985] https://doi.org/10.2307/1971403
+Ref: [jones1987] https://doi.org/10.2307/1971403
 Ref: [neumann-zagier1985] https://doi.org/10.1016/0040-9383(85)90004-7
 -/
 

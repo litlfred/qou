@@ -44,7 +44,7 @@ open Matrix
 abbrev StateVec := Fin 2 → R_t
 
 /-- Construct a state vector from crossing and identity coefficients. -/
-noncomputable def mkState (a b : R_t) : StateVec :=
+def mkState (a b : R_t) : StateVec :=
   ![a, b]
 
 /-- The initial state vector `(1, 0)ᵀ`: a bare generator σ_i with
@@ -54,10 +54,10 @@ noncomputable def initialState : StateVec :=
   mkState 1 0
 
 /-- Extract the σ-coefficient (crossing coefficient) from a state. -/
-noncomputable def sigmaCoeff (v : StateVec) : R_t := v 0
+def sigmaCoeff (v : StateVec) : R_t := v 0
 
 /-- Extract the 𝟏-coefficient (identity coefficient) from a state. -/
-noncomputable def identCoeff (v : StateVec) : R_t := v 1
+def identCoeff (v : StateVec) : R_t := v 1
 
 -- ════════════════════════════════════════════════════════════════
 -- §2  The Hecke multiplication rule
@@ -223,7 +223,14 @@ theorem traced_vol_from_state (M : TMatrix) :
     Specifically, let `seq_i` be the crossing sequence at generator i
     (the crossings that accumulate onto chain i). Then:
 
-    - The Hecke element at generator i is `heckeChain (1, 0) seq_i`
+    - The Hecke element at generator i is `heckeChain (1, 0) seq_i`, the
+      chain `σ_i · (c₁σ_i + d₁)⋯(cₙσ_i + dₙ)` that starts from a bare `σ_i`.
+      (Convention note, 2026-12-11: the factor `X_i = ∏ (cⱼσ_i + dⱼ)` of
+      `prop:skein-polynomial-transfer-matrix` starts from `𝟏`, state `(0, 1)ᵀ`;
+      `chain_correspondence` holds for that initial state too, and its
+      readout is the second column of `matrixChain seq_i`, the second-row
+      readout of the block's `M_i`. The statements below are about the
+      `σ_i`-started chain.)
     - The transfer matrix chain is `M_i = matrixChain seq_i`
     - The state vector is `M_i · (1, 0)ᵀ = (a_i, b_i)ᵀ`
     - The optimal NF coefficient of σ_i is `a_i`
@@ -318,7 +325,7 @@ theorem matrixChain_eq_reverse_prod (seq : CrossingSeq) :
 
     Proved, sorry-free, depending on no class instance: `transferMatrix_comm`
     (a theorem since 2026-06-07) makes any two transfer matrices commute, so
-    `QOU.MathlibExt.prod_reverse_eq_of_pairwise_commute` removes the reversal
+    `MathlibExt.prod_reverse_eq_of_pairwise_commute` removes the reversal
     introduced by the recursion.
 
     This is the whole of the "different association order" half of
@@ -328,9 +335,9 @@ theorem matrixChain_eq_reverse_prod (seq : CrossingSeq) :
 theorem matrixChain_eq_prod (seq : CrossingSeq) :
     matrixChain seq = (seq.map (fun cd => transferMatrix cd.1 cd.2)).prod := by
   rw [matrixChain_eq_reverse_prod]
-  exact QOU.MathlibExt.prod_reverse_eq_of_pairwise_commute _
+  exact MathlibExt.prod_reverse_eq_of_pairwise_commute _
     (List.pairwise_map.mpr
-      (QOU.MathlibExt.pairwise_of_forall seq
+      (MathlibExt.pairwise_of_forall seq
         (fun a b => transferMatrix_comm a.1 a.2 b.1 b.2)))
 
 -- `simp` closes three of the four entries outright, so the
@@ -579,19 +586,10 @@ instance instMatrixChainEqBuildChains (config : NuclearConfig) (j : ℕ)
     (hj : j + 1 < config.length) : MatrixChainEqBuildChains config j hj :=
   ⟨matrixChain_eq_buildChains_unconditional config j hj⟩
 
-/-- Per-instance form, kept for compatibility.
-
-    **The name is now a misnomer and the disclosure it used to carry is
-    withdrawn**: this is no longer an axiom pass-through, because the class
-    is proved (`instMatrixChainEqBuildChains`).  Prefer
-    `matrixChain_eq_buildChains_unconditional`.  Retained so that any caller
-    written against the conditional API keeps working. -/
-theorem matrixChain_eq_buildChains_axiom (config : NuclearConfig) (j : ℕ)
-    (hj : j + 1 < config.length)
-    [hi : MatrixChainEqBuildChains config j hj] :
-    matrixChain (chainCrossings config j) =
-    (buildChains config).get! j :=
-  hi.eq
+-- `matrixChain_eq_buildChains_axiom` returned the field `MatrixChainEqBuildChains.eq`
+-- verbatim and had no callers; retired to fsh-guts/retired-lean/vacuous-batch2/ on
+-- 2026-12-15 (owner card "Fix all 30 in batches now"). The statement is proved:
+-- use `matrixChain_eq_buildChains_unconditional`.
 
 /-- The matrix chain from `chainCrossings` equals the corresponding
     entry in `buildChains`.

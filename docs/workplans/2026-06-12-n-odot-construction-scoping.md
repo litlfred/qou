@@ -63,7 +63,7 @@ model via the n-stability selection (Lean:
 `CasimirNStability.lean`) and the free-field ↔ disjoint-unknot
 identification (grounded in
 `rem:trivial-knot-photon-interpretation` /
-`prop:recursive-atom-knot-atlas` /
+`def:recursive-atom-knot-atlas` /
 `lem:degree-one-braid-trivial-volume`, per the 2026-06-01 audit).
 
 - **Deliverable:** definition block + functoriality proposition;

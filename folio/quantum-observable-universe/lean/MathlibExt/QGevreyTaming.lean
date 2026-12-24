@@ -46,7 +46,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.Order.Field.Basic
 
-namespace QOU.Mathlib.QGevreyTaming
+namespace QGevreyTaming
 
 /-- The q-Borel coefficient for a general exponent sequence `e`: `aₙ / q^{e n}`.
 
@@ -117,4 +117,4 @@ example : (3 : ℕ).factorial * (3 : ℕ).factorial = 36 := by decide
 
 example : (2 : ℕ) ^ (3 * 3) = 512 := by decide
 
-end QOU.Mathlib.QGevreyTaming
+end QGevreyTaming

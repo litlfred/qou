@@ -213,6 +213,105 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice only ('We define' became 'One defines'). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] `lean.ref` `QOU.JetProlongation` is a `structure`, not a theorem: the inherited (Δ', ε', S'), the Frobenius relation `jet_frobenius` and the embedding are all fields; nothing asserts that J¹(A) carries them. The only theorem, `jet_prolongation_preserves_observability`, transfers `Subsingleton` along a caller-supplied injective map (`h_inj` is the whole content). The QOU claim and τ' = τ∘(−⊗Ω¹) are unencoded. S↔P: the vanishing step is a non-sequitur: from Ad(A) ↪ Ad(J¹(A)) (a subobject) it concludes that invariants of the larger object project injectively to the smaller one, which a subobject inclusion does not give; \"uniqueness of A' follows from irreducibility of A'\" is circular in A'; the Frobenius–Hopf inheritance is delegated to lem:jet-prolongation-categorical-jet, which fails above"
+      },
+      {
+        "field_hash": {
+          "md": "c4a2326df487",
+          "ts": "6771e518470b",
+          "lean": "cbef3f270db2",
+          "lean_statement": "73a6ecefcdca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:06:02.684Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read .ts/.md/-proof.md; Lean tangentRetract_comp_tangentSection and tangentRetract_ι (TangentAlgebraSplitting.lean) and additive_no_integral (TangentNoIntegral.lean), both exit 0 sorry-free. Splitting for any commutative R-algebra matches; the additive-group integral computation matches; T(O(G)) = O(TG), Hopf maps, and Sullivan's linearly-reductive criterion are cited and disclosed as not formalised. Square-zero extension and integral arguments are correct."
+      },
+      {
+        "field_hash": {
+          "md": "0650e73d9805",
+          "ts": "2d7df68bfc07",
+          "lean": "6c30ad806e19",
+          "lean_statement": "73a6ecefcdca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:41:26.085Z",
+        "reviewed_sha": "3d75d71abfa2eb1d3d5c48d5e4715ec13c5e7754",
+        "evidence": "Independent reviewers, three rounds. TangentAlgebra.retrHom_comp_inclHom and instHopfAlgebra (MathlibExt/TangentHopfAlgebra.lean) prove the Hopf structure and the split Hopf pair for any commutative Hopf algebra over a commutative ring; TangentAlgebra.integral_eq_zero (MathlibExt/TangentHopfIntegral.lean) is the no-integral clause. Truncation, dim G >= 1 implies Lie(G) nonzero, and TG = G x Lie(G) are disclosed as not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "98b175d20f11",
+          "ts": "79326e5114a7",
+          "lean": "6c30ad806e19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane-r5-f2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:47:09.000Z",
+        "reviewed_sha": "a8a9a9fdce783f67a1710472311f263e369dda7d",
+        "evidence": "The splitting, and the absence of an integral in the case the Lean covers, are as before; the change of 2026-12-22 corrects the reason for the cited negative clause (Lie(G) is a normal vector subgroup of TG) and defines TG by its points, with the semidirect product for smooth G. The Hopf structure of O(TG) stays cited in the text.",
+        "notes": "Text changed after an independent review of PR #17497. Written by the author of that text change."
+      },
+      {
+        "field_hash": {
+          "md": "98b175d20f11",
+          "ts": "e652ba66afa5",
+          "lean": "6c30ad806e19",
+          "lean_statement": "73a6ecefcdca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-resolution-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T21:01:03.997Z",
+        "reviewed_sha": "3f742049de5b92a669cdb5b6f3f3fcb938cd836c",
+        "evidence": "Combination of two reviewed versions, checked by the agent that resolved the merge, not by an independent reviewer. The statement is the one on main (TG defined by its points; semidirect product for smooth G). The splitting is TangentAlgebra.retrHom_comp_inclHom, the Hopf structure instHopfAlgebra, the vanishing of integrals integral_eq_zero, as in the independent review of the same day; the semidirect decomposition for smooth G is cited."
+      },
+      {
+        "field_hash": {
+          "md": "e5e1bf551636",
+          "ts": "b9e526d23824"
+        },
+        "result": "warn",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:28:38.000Z",
+        "reviewed_sha": "2eeb052370a67546e7dcf258df3a1aa5cbd2ae66",
+        "evidence": "Read .md, .ts, -proof.md and MathlibExt/JetProlongationTheorem.lean with its imports; compiled, standard axioms only. Truncation, Hopf splitting, semidirect product with adjoint action and vanishing of left integrals match. 'TG is not reductive' is proved nowhere. The smooth case, naturality, the pull-back description of l and r, and J1(A) = A + Omega are proved in separate declarations, not in jet_prolongation. Only left integrals are treated."
+      },
+      {
+        "field_hash": {
+          "md": "0c1c741f9a2e",
+          "ts": "1d5789280947"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:35:33.000Z",
+        "reviewed_sha": "6584280b516fc84531194dd032f61340812f75d8",
+        "evidence": "Re-read .md, .ts, -proof.md, JetProlongationTheorem.lean and HopfIntegralAntipode.lean; compiled both, jet_prolongation uses only propext, Classical.choice, Quot.sound. The four differences reported at 2eeb052370 are closed: the reductivity clause is dropped, naturality, pull-backs and the Lie(G) base change are in jet_prolongation, right integrals are proved by the antipode, and the note states the Lean setting. The smooth case and J1(A) = A + Omega are separate declarations and the note names them. The smooth case takes A and R in the same universe."
       }
     ],
     "proof-rater-strategy-clarity": [

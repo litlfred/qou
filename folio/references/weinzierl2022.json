@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "weinzierl2022",
+  "type": "article",
+  "title": "Feynman Integrals",
+  "author": [
+    {
+      "family": "Weinzierl",
+      "given": "S."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2201.03593",
+  "note": "arXiv:2201.03593. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI not recorded. Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+}

@@ -56,13 +56,13 @@ which is the correct statement and is weaker.  Nothing here touches the `q`-part
 Schur elements live, so this is **not** a proof of Geck–Pfeiffer 7.2.6.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open LinearMap Matrix
 
 section BasisChange
 
-variable {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
+variable {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- **A Gram determinant is basis-dependent exactly up to a square.**
@@ -106,8 +106,7 @@ end BasisChange
 
 section AlgEquivTransport
 
-variable {K A B : Type*} [Field K] [Ring A] [Ring B] [Algebra K A] [Algebra K B]
-variable [FiniteDimensional K A] [FiniteDimensional K B]
+variable {K A B : Type*} [CommRing K] [Ring A] [Ring B] [Algebra K A] [Algebra K B]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- **Pulling a basis back along an algebra equivalence leaves the regular-trace Gram matrix
@@ -129,7 +128,7 @@ end AlgEquivTransport
 
 section Composed
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {ι' : Type*} [Fintype ι'] [DecidableEq ι']
 variable {J : ι' → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
@@ -165,4 +164,4 @@ theorem regTraceGram_det_eq_sq_mul_prod_matrix
 
 end Composed
 
-end QOU.MathlibExt
+end MathlibExt

@@ -17,7 +17,10 @@ from the sorry-free Lean modules:
   4. `QOU.MassTheory.H4GPMTModifiedDimensionCumulants`
      (`dMod211`, `dMod1111`, `sRow3GPMT_H4`, `mu4GPMT_H4_lt_zero`, `dMod_alternating_signs`)
   5. `QOU.QuantumObservableUniverses.CategoricalLagrangianTwoTermBridge`
-     (`twoTermMass_diff_decomposition`, `neutron_twoTerm_mass_lt_oneTerm_mass`)
+     (`twoTermMass_diff_decomposition` is cited here but is NOT a declaration in the tree:
+     `QOU.QuantumObservableUniverses` has no such module; the live module is
+     `QOU.CategoricalLagrangianTwoTermBridge`, which proves the trace split, not a mass inequality.
+     `neutron_twoTerm_mass_lt_oneTerm_mass` never existed in git history.)
   6. `QOU.MassTheory.ThreeRowSpringerSYTDerivation`
      (`sRow3_derived_from_dimSYT`, `bextGPMT_derived_from_dimSYT`)
 
@@ -600,7 +603,7 @@ def compute_all() -> dict:
 
         # Two-term charge-symmetric strong core (`twoTerm_mirror_split_A3`) evaluated across
         # parameter-free EM bond scales:
-        ec_cal3_A3 = mirror_displacement_mev(2, 1, 3)  # +0.847422 MeV (+10.95% vs AME)
+        ec_cal3_A3 = mirror_displacement_mev(2, 1, 3, cell="q0sq")  # production cell c = q0^2 (+0.76% vs AME)
         ec_cal3_err_pct = (ec_cal3_A3 - mirror_split_ame_A3) / mirror_split_ame_A3 * 100
         em_hecke_qfact3_err_pct = (c_em_hecke_qfact3 - mirror_split_ame_A3) / mirror_split_ame_A3 * 100
         em_markov_zD_err_pct = (c_em_markov_zD - mirror_split_ame_A3) / mirror_split_ame_A3 * 100
@@ -814,10 +817,15 @@ def main() -> int:
         ),
     )
     w.add_assertion(
-        "two_term_neutron_mass_reduces_codata_residual",
-        computed=abs(raw["mn_2term_plain_err_ppb"]) < abs(raw["mn_1term_err_ppb"]),
+        "two_term_neutron_mass_does_not_reduce_codata_residual",
+        computed=abs(raw["mn_2term_plain_err_ppb"]) > abs(raw["mn_1term_err_ppb"]),
         expected=True,
-        source="QOU.QuantumObservableUniverses.CategoricalLagrangianTwoTermBridge.neutron_twoTerm_mass_lt_oneTerm_mass",
+        # DOCUMENTED NEGATIVE (2026-12-06), flipped to assert the measured sign (owner: 'just give it a try'). The old claim is False on the ruled convention-D base. The 2-term QED
+        # shift moves m_n from -486288 to -486641 ppb, i.e. away from CODATA. The previously cited
+        # Lean theorem (QOU.QuantumObservableUniverses.CategoricalLagrangianTwoTermBridge.
+        # neutron_twoTerm_mass_lt_oneTerm_mass) does not exist; the inequality was a numeric
+        # observation of an older, small-error base.
+        source="numeric only, no Lean theorem (see docs/audits/2026-12-06-numeric-vs-lean-disagreements-closure.md)",
     )
     w.add_assertion(
         "uspin_coleman_glashow_borromean_qed_zero",

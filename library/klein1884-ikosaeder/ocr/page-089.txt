@@ -1,0 +1,57 @@
+80 I, 3. Die Fundamentalaufgaben,
+
+FR FP@D.F, &D), „
+
+j — Fett &, 2 7-1,
+oder auch, unter Einführung eines anderen geigneten Multiplicators c”:
+„ F, (@, 1) __
+Be Pr re ra
+Hier setzen wir jetzt = = So kommt:
+2
+„ FW: % ‚
+0 rn: ___ YR—-ny)—1
+
+PR, y,yw)-F, Q, y%) .
+oder endlich, indem wir die Bezeichnung X und übrigens die Formel
+(32) heranziehen:
+8 X(y,y)=h-c".Z.e/raz,
+was die gewünschte Formel ist.
+Nun war für die Lösungen z,, 2, unserer Formenprobleme nicht
+
+2,
+nur wu sondern es war auch bestimmt, dass X (2,, 3) von Z
+
+unabhängig sein sollte. Wir werden also den Coefficienten p der ent-
+sprechenden linearen Differentialgleichung zweiter Ordnung so annehmen
+müssen, dass Z aus der zugehörigen Formel (37) überhaupt herausfällt.
+
+Dies gibt, wie man sieht,
+
+1
+er —=Z ode p=z:
+
+Indem wir diesen Werth in (36) eintragen, haben wir die gesuchte
+Differentialgleichung gewonnen. Dieselbe lautet nach leichter Umsetzung *):
+
+Er Y Y 1 1,1 1 ze
+BI) YNYAZtrIIEmZ [-4+2 rue u u) ara
+
+$ 10. Beziehungen zu Riemann’s P-Function.
+
+a
+2
+der Umgebung irgend einer Stelle Z= Z, durch Potenzreihen zu be-
+rechnen. In der That sahen wir in $ 5, wie man im einzelnen Falle
+die Art dieser Potenzreihen bestimmen kann, und haben nun einfach,
+um die noch unbekannten Cofficienten der Reihenentwickelung zu finden,
+die Reihen selbst in (38) zu substituiren. Wollen wir dies insbesondere
+für die Umgebung des Punktes Z= oo ausführen, so können wir un-
+mittelbar die Formeln (21), benutzen.
+
+—t
+*) Für die Lösungen z,, 2, des Formenproblems der cyclischen Gruppen findet
+man in ähnlicher Weise:
+
+Wir haben jetzt alle Mittel, um 2,, 2, und aus ihnen 2= in
+
+V+z man

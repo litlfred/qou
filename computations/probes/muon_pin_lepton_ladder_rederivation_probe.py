@@ -48,11 +48,21 @@ for _p in (COMP / "substrate", COMP):
         sys.path.insert(0, str(_p))
 
 import _path_bridge  # noqa: E402, F401
+from exact_algebraic import real_root_in  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV, M_MU_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
+
+
+def _sibling_cal2_excess_ppb() -> "mp.mpf":
+    """The +211.2 ppb CAL-2 excess at the proton pin, as recorded by its
+    producer (proton_muon_stokes_carrier_and_counterterm_probe). Read, not
+    typed, so a re-run of that producer cannot leave this check stale."""
+    import json as _json
+    w = _json.loads((HERE / "proton-muon-stokes-carrier-and-counterterm-probe.witness.json").read_text())
+    return mp.mpf(w["data"]["substrate_and_codata_inputs"]["baseline_mmu_me_rel_ppb"])
 from witness_base import WitnessBuilder  # noqa: E402
 
 
@@ -61,7 +71,6 @@ WORK_DPS = 85
 
 def _configure_precision() -> int:
     set_compute_dps(WORK_DPS)
-    mp.mp.dps = max(int(mp.mp.dps), WORK_DPS)
     return int(mp.mp.dps)
 
 
@@ -292,7 +301,9 @@ def main() -> int:
     p14_at_109_100 = _fulltwist_cofactor_p14(mp.mpf(109) / mp.mpf(100))
     p14_at_11_10 = _fulltwist_cofactor_p14(mp.mpf(11) / mp.mpf(10))
     p14_at_q0 = _fulltwist_cofactor_p14(q0)
-    q_star = mp.findroot(_fulltwist_cofactor_p14, mp.mpf("1.096"))
+    # exact: the root of the integer cofactor in (109/100, 11/10) (minpoly + interval)
+    q_star = real_root_in([1, 0, 0, 0, 1, 0, -2, 0, 1, 0, -2, 0, 1, 0, -2],
+                          "109/100", "11/10").approx()
 
     # Framed zero-writhe Convention-D GNS norms ||W~||_D^2 at q_0^{(p)}
     y3_d = (q0 ** 4 + one) / ((q0 ** 2 + one) ** 2)
@@ -444,7 +455,7 @@ def main() -> int:
     assertions = [
         (
             "proton_pin_cal2_excess_is_211_21_ppb",
-            abs(r_mu_rel_ppb - mp.mpf("211.205864458677")) < mp.mpf("1e-9"),
+            abs(r_mu_rel_ppb - _sibling_cal2_excess_ppb()) < mp.mpf("1e-9"),
             f"Vol(4_1)/hbar_q^2 at proton pin q_0^(p) gives +211.205864 ppb (+{mp.nstr(r_mu_pull_sigma, 5)} sigma) vs CODATA-2022.",
         ),
         (

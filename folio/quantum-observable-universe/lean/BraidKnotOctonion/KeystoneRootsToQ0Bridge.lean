@@ -79,10 +79,9 @@ at `q₀`.
 This is the formal price of leaving the analytic (rational) class: a candidate
 that is merely *defined* at `q₀` — rather than analytically continued there —
 inherits **no** constraint from matching at roots of unity. -/
-theorem q0_value_arbitrary_on_gate
+theorem q0_value_arbitrary_on_gate [DecidableEq α]
     (S : Set α) (q0 : α) (hq0 : q0 ∉ S) (f : α → β) (v : β) :
     ∃ g : α → β, (∀ z ∈ S, g z = f z) ∧ g q0 = v := by
-  classical
   refine ⟨fun z => if z = q0 then v else f z, ?_, ?_⟩
   · intro z hz
     have hzq : z ≠ q0 := fun h => hq0 (h ▸ hz)
@@ -98,7 +97,7 @@ So "matches the Hecke row at all roots of unity" is, by itself, consistent with
 *any* value at the substrate anchor. Determination requires an extra hypothesis
 tying `q₀` to `S` — rationality (the sibling's route, which then forces `f = 0`)
 or an analytic bridge. Absent that, the root-of-unity gate is silent at `q₀`. -/
-theorem gate_does_not_determine_q0
+theorem gate_does_not_determine_q0 [DecidableEq α]
     (S : Set α) (q0 : α) (hq0 : q0 ∉ S) (f : α → β) {v₁ v₂ : β} (hv : v₁ ≠ v₂) :
     ∃ g₁ g₂ : α → β,
       (∀ z ∈ S, g₁ z = f z) ∧ (∀ z ∈ S, g₂ z = f z) ∧

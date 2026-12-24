@@ -1,0 +1,14 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nilsson1955",
+  "type": "article-journal",
+  "title": "Binding states of individual nucleons in strongly deformed nuclei",
+  "author": [
+    { "family": "Nilsson", "given": "S. G." }
+  ],
+  "container-title": "Kongelige Danske Videnskabernes Selskab, Matematisk-fysiske Meddelelser",
+  "volume": "29",
+  "issue": "16",
+  "issued": { "date-parts": [[1955]] },
+  "note": "Axially deformed single-particle well: a spherical j level splits into (2j+1)/2 Kramers doublets labelled by Omega. Record checked 2026-12-05 at lup.lub.lu.se/record/4941137. Cited by QOU/Nuclear/DeformedShellQuadrupole.lean (bean qou-jn4w, D18). Light ingest: citation only."
+}

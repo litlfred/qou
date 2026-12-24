@@ -51,7 +51,7 @@ this determines the constant only up to a square — and says nothing at all abo
 `q`-part, where the Schur elements live.  **This is not a proof of Geck–Pfeiffer 7.2.6.**
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open LinearMap Matrix BigOperators
 
@@ -101,10 +101,10 @@ end GeneralDet
 
 section PiGram
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {B : ι → Type*} [∀ i, Ring (B i)] [∀ i, Algebra K (B i)]
-variable [∀ i, FiniteDimensional K (B i)]
+variable [∀ i, Module.Free K (B i)] [∀ i, Module.Finite K (B i)]
 
 /-- **Different factors of a product algebra are orthogonal for the regular trace form.**
 
@@ -195,11 +195,12 @@ theorem regTraceGram_pi_matrix_det :
 /-- **The product Gram determinant vanishes exactly when some block dimension dies in `K`.**
 
 The sharp characteristic statement for a semisimple algebra in Wedderburn form: the regular
-trace form degenerates iff `char K` divides one of the block dimensions.  Over a
+trace form degenerates iff `char K` divides one of the block dimensions.  Stated over a domain:
+over `ℤ/6`, blocks of sizes `2` and `3` have determinant `0` and neither size is `0`.  Over a
 characteristic-zero field no block can die, which is the route
 `RegTraceGramNondegenerate` takes to `det(twGram) ≠ 0` — this says the char-zero hypothesis
 there is not merely sufficient but exactly right. -/
-theorem regTraceGram_pi_matrix_det_ne_zero_iff [∀ i, Nonempty (J i)] :
+theorem regTraceGram_pi_matrix_det_ne_zero_iff [IsDomain K] [∀ i, Nonempty (J i)] :
     (BilinForm.toMatrix (Pi.basis fun i => Matrix.stdBasis K (J i) (J i))
         (regTraceBilin K (∀ i, Matrix (J i) (J i) K))).det ≠ 0
       ↔ ∀ i, (Fintype.card (J i) : K) ≠ 0 := by
@@ -209,4 +210,4 @@ theorem regTraceGram_pi_matrix_det_ne_zero_iff [∀ i, Nonempty (J i)] :
 
 end PiGram
 
-end QOU.MathlibExt
+end MathlibExt

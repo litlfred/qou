@@ -81,6 +81,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
 from witness_base import WitnessBuilder  # noqa: E402
+from exact_algebraic import real_roots  # noqa: E402
 
 # The two cubics, as coefficient tuples (c0, c1, c2, c3) for c0 + c1 z + c2 z² + c3 z³
 CUBIC_A = (-1, 3, -2, 1)     # z³ − 2z² + 3z − 1   (z₁ = z₃)
@@ -180,9 +181,8 @@ def main() -> int:
     dA, dB = disc_cubic(*CUBIC_A), disc_cubic(*CUBIC_B)
     sigs = {}
     for nm, cc in (("A", CUBIC_A), ("B", CUBIC_B)):
-        roots = mp.polyroots([cc[3], cc[2], cc[1], cc[0]],
-                             maxsteps=300, extraprec=300)
-        r1 = sum(1 for r in roots if abs(mp.im(r)) < mp.mpf("1e-40"))
+        # Real roots counted exactly (Sturm / CRootOf), not by an |Im| < eps test.
+        r1 = len(real_roots([cc[3], cc[2], cc[1], cc[0]]))
         sigs[nm] = (r1, (3 - r1) // 2)
     c3 = (dA == -23 and dB == -23 and sigs["A"] == sigs["B"] == (1, 1))
     print("\n  ── C3: both generate the cubic field of discriminant −23 ──")

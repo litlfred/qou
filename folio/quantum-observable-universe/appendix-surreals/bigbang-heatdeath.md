@@ -16,7 +16,7 @@ $$
 2. **Big Bang as evaluation at $q = \omega$**: $\mathbf{BigBang} := \mathrm{St}_{\mathrm{QOU}}(\mathbf{QOU}_{q = \omega})$.
 3. **Both functors are well-defined**: The QOU mass formula and $\mathcal{Q}$-value derivations are rational in $q$, evaluating at any non-zero, non-pole element of $\mathbf{No}$. $\mathbf{HeatDeath}$ yields massless particles and equivalent knots. $\mathbf{BigBang}$ yields classical/quantum identification.
 4. **Approximation by intermediate $\varepsilon$**: $\mathbf{QOU}_{1 + \varepsilon}$ for finite real $\varepsilon$ approximates $\mathbf{HeatDeath}$ to leading order.
-5. **Aeon crossover (speculative)**: in conformal cyclic cosmology the massless end of one aeon is identified with the start of the next. Here that would identify $\mathbf{HeatDeath}$ of one aeon with $\mathbf{BigBang}$ of the next, which needs a map sending $q \to 1^+$ to $q \to \infty$. The involution $q \mapsto q/(q-1)$ does this and fixes $q = 2$, but nothing in the corpus derives it.
+5. **Aeon crossover (conjecture, open)**: in conformal cyclic cosmology the massless end of one aeon is identified with the start of the next. Here that would identify $\mathbf{HeatDeath}$ of one aeon with $\mathbf{BigBang}$ of the next, which needs a map sending $q \to 1^+$ to $q \to \infty$. The involution $q \mapsto q/(q-1)$ does this and fixes $q = 2$, but nothing in the corpus derives it.
 
 If true, cosmological endpoints become objects in the category of archimedean QOUs. The Big Bang singularity is resolved into the standard-part of a surreal QOU. Observables near either endpoint are computed by perturbation in $\varepsilon$. Cosmological-time evolution $t \mapsto \mathbf{QOU}_{q(t)}$ becomes a functor from surreal times to archimedean QOUs.
 

@@ -1,0 +1,47 @@
+unserer Fundamentalaufgaben. 105
+
+wo #, A, w Zahlenfactoren sind. Zu ihrer Bestimmung tragen wir
+entweder den Werth von £ (22) und die Werthe von f, H, T, wie
+wir sie früher angaben, in diese Gleichung ein, ordnen nach ERLAEAUE RRREı
+und verlangen, dass die drei höchsten nicht identisch verschwindenden
+Terme vermöge geeigneter Werthe der x, A, u zu Null gemacht wer-
+den. Oder auch, wir bestimmen in den geeigneten symmetrischen
+Functionen der t, (24) jedesmal den höchsten nicht verschwindenden
+Term und vergleichen denselben mit dem höchsten Term in RAT.
+Auf beide Weisen kommt übereinstimmend:
+
+»=—-Wi=-b,u—=—1,
+und unsere Gleichung fünften Grades lautet somit*):
+(27) P— 10f-P + Bft —- T=0.
+
+Um jetzt zu einer Resolvente der Ikosaedergleichung übergehen,
+setzen wir etwa:
+
+(28) = ul
+
+(wo jetzt u allein von -_ abhängt). So kommt durch einfaches Ein-
+
+tragen:
+(29) 4830# (1— ZY —- 20 - ZB 2-0.
+Ich werde diese Gleichung weiterhin als Resolvente der u bezeichnen.
+
+$ 12. Die Hauptresolvente der Y.
+
+In unseren späteren Untersuchungen über Gleichungen fünften
+Grades werden solche Gleichungen, in denen die vierte und die dritte
+Potenz der Unbekannten gleichzeitig fehlen, eine besonders wichtige
+Rolle spielen. Offenbar gehört zu ihnen die Gleichung fünften Grades,
+der unsere W, genügen. Denn es ist identisch: 2W,=0, 2W,=0,
+indem es keine Ikosaederformen von den Graden 8 oder 16 gibt. Ge-
+nau so gehört zu ihnen die Gleichung fünften Grades, die man für die
+nächsthöhere Tetraederform, t- W, aufstellen kann. Denn es ist wie-
+der identisch (und aus dem entsprechenden Grunde): 24, W,= 0,
+2(,W,)?—=0. Aber auch Z(W,)-(t,W,) wird, vermüge derselben
+Ueberlegung, identisch Null sein. Daher werden zu unseren Gleichungen
+fünften Grades überhaupt diejenigen gehören, deren Wurzeln lineare Com-
+binationen der W, und t, W, mit constanten Coefficienten sind:
+
+(80) Y=0:.W,+:4W,
+
+*) Dies ist eben jene Gleichung, welche, wie schon erwähnt, bereits in den
+ersten Arbeiten von Brioschi auftritt.

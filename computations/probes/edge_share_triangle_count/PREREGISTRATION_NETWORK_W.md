@@ -1,0 +1,6 @@
+# Preregistration W: bond-weighted conductances, scope (a)
+Follow-up to PR 12267 (not yet merged; this branch is stacked on it). Written and committed before any weighted quantity was computed. Arithmetic: python-flint arb + mpmath mpf, shares kept as mpf, no float64. Nothing wired, no fit.
+Literature: as in PREREGISTRATION_IMPEDANCE.md (Foster's theorem sum_e c_e R_e = A-1 for any conductances; PR 12091 not a repeat).
+Readout: edge conductance c_e = b_e / b_pair (the corpus pair strength of the edge over the unlike-pair strength; like pairs get w_like_ratio), R_e the effective resistance across e in that network, l_e = c_e R_e the direct-current fraction (sums to A-1).
+Candidates: WL: s_e = l_e. WZ1: s_e = z_D^(1 - l_e). Shares weighted by b_e as in PR 12267.
+Predictions: PW1: Foster makes the mean l_e = (A-1)/sum c_e; since like-pair c_e < 1 this sum is below n_e, so l_e is larger than the unit-conductance value on average and WZ1 over-shares more than NZ1: WZ1 median signed error at A 5..40 is above NZ1's (+8.6 %). PW2: WZ1 is not supported (same verdict rule as PR 12267: light nuclei within 5 %, whole-population median signed within 2 %, per-A band at most 8.4 %). PW3: WL fails as NL did (whole-population median signed below -10 %).

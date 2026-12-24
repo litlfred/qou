@@ -2,7 +2,7 @@ import Mathlib.GroupTheory.Perm.Cycle.Basic
 import Mathlib.GroupTheory.GroupAction.Quotient
 
 /-!
-# `QOU.RiemannSurface.CombinatorialMapQuotient` — cells of a quotient map are orbits of cells
+# `CombinatorialMapQuotient` — cells of a quotient map are orbits of cells
 
 Bean `qou-m3tr` (Bring milestone M3), step 1, parent `qou-qhcr`.
 
@@ -42,7 +42,7 @@ half.
 Ref: [farkas-kra1992] Farkas–Kra, *Riemann Surfaces*, §V.1.
 -/
 
-namespace QOU.RiemannSurface.CombinatorialMapQuotient
+namespace CombinatorialMapQuotient
 
 open MulAction Equiv
 
@@ -227,4 +227,4 @@ theorem quotAlpha_fixedPointFree {α : Perm D} (hα : Equivariant α G)
   subst h1
   exact hfix x (by rw [← hgx, one_smul])
 
-end QOU.RiemannSurface.CombinatorialMapQuotient
+end CombinatorialMapQuotient

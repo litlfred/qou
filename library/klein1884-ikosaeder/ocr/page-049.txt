@@ -1,0 +1,52 @@
+40 I, 2. Einführung von x + iy.
+
+gegen das Coordinatensystem ertheilen, dass jene Drehung durch er 5
+welche wir früher ($ 12 des vorigen Kapitels) mit $ bezeichneten, in
+positivem Sinne um die &-Axe geschiehs, während gleichzeitig die
+Querlinie, um welche die Umklappung U (siehe ebenda) statt hat, mit
+der n-Axe coineidirt. Dann haben wir den Operationen S, U entsprechend
+sofort folgende Substitutionen:
+S: [ =+e+a,
+
+y=Hte®%;
+U: [e =+
+
+»=H+t A
+welche zusammengenommen die zur verticalen Ikosaederdiagonale ge-
+hörige Diedergruppe erzeugen*). Unter & ist dabei, wie immer in der
+Folge, die fünfte Einheitswurzel:
+
+(25) 2in
+
+e=e’
+
+(24)
+
+verstanden.
+
+Unsere Festsetzung hinsichtlich der Lage des Coordinatensystems
+lässt hinsichtlich der Umklappung T, die wir nun noch in Betracht zu
+ziehen haben, eine doppelte Möglichkeit zu. Die Axe von 7 kann
+innerhalb der &£-Ebene noch entweder durch den ersten und dritten
+Quadranten des Coordinatensystems && hindurchlaufen, oder durch den
+zweiten und vierten. Wir wollen festsetzen, dass das letztere der Fall
+sein soll. Verstehen wir dann unter y den spitzen Winkel, den besagte
+Axe mit O8 einschliesst, so wird einer ihrer beiden Endpunkte die
+Coordinaten erhalten:
+
+= —siny n=0, $=cosy,
+und es werden also nach (12) (da es sich um eine Drehung durch 180°
+handelt) die Parameter der zugehörigen Drehung:
+a=Tfsiny, b=0, c=+cosy, d=(0,
+wo, wie immer in diesen Formeln, die oberen und die unteren Vor-
+zeichen zusammengehören.
+
+Es fragt sich jetzt, wie wir den Winkel y berechnen. Ich will
+
+zu dem Zwecke auf die Parameter von $ (24):
+d=b=(, e=+sint, d=+cot
+und auf die Zusammensetzungsformeln (17) zurückgreifen. Auf Grund
+dieser Formeln findet sich für den Parameter d” der Operation ST:
+
+*) Dieselbe ist hier auf ein etwas anderes Coordinatensystem bezogen, als in
+Formel (20).

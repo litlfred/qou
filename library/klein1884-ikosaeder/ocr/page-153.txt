@@ -1,0 +1,48 @@
+144 II, 1. Historische Einleitung.
+
+so wird es zweckmässig sein, auch bei der Bring’schen Form an dem
+Coefficienten 5 festzuhalten. Indem wir zugleich, der Unterscheidung
+halber, 2 stätt y substituiren, haben wir:
+
+(4) S+5bet+c-0.
+
+Die Bring’sche Gleichung enthält, wie man sieht, zunächst noch
+zwei Coöffieienten. Inzwischen können wir einen derselben sofort weg-
+schaffen, indem wir 2= et setzen und nun o passend bestimmen.
+Man kann also durch geeignete Tschirnhaustransformation erreichen,
+dass die fünf Wurzeln der Gleichung fünften Grades nur noch von einer
+einzigen variabelen Grösse abhängig erscheinen. Dies Resultat ist darum
+ausserordentlich wichtig, weil wir die Functionen eines einzelnen Argu-
+ments sehr viel vollständiger beherrschen, als diejenigen einer grösseren
+“ Zahl von Veränderlichen. Schreiben wir (4) z. B. folgendermassen (wie
+es Hermite in seinen sogleich zu nennenden Untersuchungen gethan hat):
+(5) BP—t—A=0,
+so ist es sehr leicht, einerseits die Abhängigkeit der fünf Wurzeln t
+von A durch Riemann’sche Methoden anschaulich zu machen, anderer-
+seits für beliebige Werthe von A geeignete Potenzentwickelungen auf-
+zustellen, welche die fünf Wurzeln # mit beliebiger Annäherung be-
+rechnen lassen.
+
+Haben wir so das Resultat von Bring kennen gelernt, so mögen
+wir ein näheres Eingehen auf dessen Begründung, sowie eine Kritik
+seiner Bedeutung, bis später verschieben, wo wir im Zusammenhange
+mit unseren eigenen Entwickelungen wiederholten Anlass dazu haben.
+Auch unterlasse ich, die zahlreichen Bearbeitungen alle aufzuzählen,
+welche die Untersuchungen von Bring, bez. Jerrard, im Laufe der
+Jahre gefunden haben. Eine der ersten Darstellungen des Verfahrens,
+welche zugleich die verbreitetste geworden ist, dürfte diejenige in
+Serret's Traite d’algebfe superieure sein (1. &d. 1849). Auch Hermite
+hat sich mit der Bring’schen Transformation beschäftigt*), wobei aber,
+wie schon angedeutet, der Schwerpunkt in der Verwendung der Inva-
+rianten der binären Form fünfter Ordnung liegt; wir müssen hervorheben,
+dass Hermite die bei der Transformation nöthig werdenden Irrationalitäten
+sehr viel ausführlicher bestimmt hat, als sonst zu. geschehen pflegt.
+
+$ 3. Angaben, elliptische Functionen betreffend.
+
+Die speeiellen Fragen aus der Theorie der elliptischen Functionen,
+über die wir‘ uns jetzt unterrichten müssen, liegen auf dem Gebiete
+
+*) In, der wiederholt zu nennenden zusammenfassenden Abhandlung: Sur
+Vequation du einguieme degre, Comptes Rendus t. 61, 62 (1865, 66), vergl. insbe-
+sondere t. 61 pag. 877, 965, 1073, t. 62 pag. 65.

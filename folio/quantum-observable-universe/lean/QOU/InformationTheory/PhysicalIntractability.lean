@@ -1,5 +1,4 @@
 import Mathlib.Tactic
-import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 # QOU.Information.PhysicalIntractability — the honest, derived lower bound
@@ -74,36 +73,39 @@ theorem steps_lower_bound (B : ℕ) (hB : 0 < B) (info steps : ℕ → ℕ)
     (`PolyGrowthAlgebra.not_superPolynomial_of_polyGrowth`) provable. -/
 def SuperPolynomial (f : ℕ → ℕ) : Prop := ∀ c k : ℕ, ∃ n, 1 ≤ n ∧ c * n ^ k < f n
 
-open Filter Asymptotics in
-/-- **`2^n` is super-polynomial (sorry-free).**  The standard "exponential
-    dominates every polynomial" fact, discharged from Mathlib's little-o
-    (`isLittleO_pow_const_const_pow_of_one_lt`).  Makes the QOU
-    physical-intractability theorem below *unconditional*. -/
+/-- `m² + m < 2^m` from `m = 5` on: the elementary step behind `superPoly_two_pow`. -/
+theorem sq_add_self_lt_two_pow {m : ℕ} (hm : 5 ≤ m) : m ^ 2 + m < 2 ^ m := by
+  induction m, hm using Nat.le_induction with
+  | base => norm_num
+  | succ m hm ih =>
+    have h2 : 2 ^ (m + 1) = 2 * 2 ^ m := by rw [pow_succ, Nat.mul_comm]
+    rw [h2]
+    nlinarith [ih, hm]
+
+/-- **`2^n` is super-polynomial (sorry-free, over `ℕ`).**  The standard
+    "exponential dominates every polynomial" fact, proved by counting in `ℕ`
+    with no limit or little-o: the witness is `n = 2^m` with
+    `m = max k c + 5`, and `c · 2^{mk} < 2^{c + mk} ≤ 2^{2^m}` because
+    `c + mk ≤ m² + m < 2^m` (`sq_add_self_lt_two_pow`).  Makes the QOU
+    physical-intractability theorem below *unconditional*.  (Before
+    2026-12-04 this went through Mathlib's `isLittleO_pow_const_const_pow_of_one_lt`
+    over `ℝ`; the transcendental strangler, epic `qou-dk7p`, replaced it.) -/
 theorem superPoly_two_pow : SuperPolynomial (fun n => 2 ^ n) := by
   intro c k
-  have h : (fun n : ℕ => (n : ℝ) ^ k) =o[atTop] (fun n : ℕ => (2 : ℝ) ^ n) :=
-    isLittleO_pow_const_const_pow_of_one_lt k (by norm_num)
-  have hc : (0 : ℝ) < 1 / ((c : ℝ) + 1) := by positivity
-  obtain ⟨n, hn, hn1⟩ := ((h.def hc).and (eventually_ge_atTop 1)).exists
-  have hnpos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn1
-  have hnk_pos : (0 : ℝ) < (n : ℝ) ^ k := pow_pos hnpos k
-  have hcp : (0 : ℝ) < (c : ℝ) + 1 := by positivity
-  have hnorm : (n : ℝ) ^ k ≤ (1 / ((c : ℝ) + 1)) * (2 : ℝ) ^ n := by
-    have e1 : ‖(n : ℝ) ^ k‖ = (n : ℝ) ^ k := by
-      rw [Real.norm_eq_abs, abs_of_nonneg (le_of_lt hnk_pos)]
-    have e2 : ‖(2 : ℝ) ^ n‖ = (2 : ℝ) ^ n := by
-      rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
-    rw [e1, e2] at hn; exact hn
-  have h2 : ((c : ℝ) + 1) * (n : ℝ) ^ k ≤ (2 : ℝ) ^ n := by
-    calc ((c : ℝ) + 1) * (n : ℝ) ^ k
-        ≤ ((c : ℝ) + 1) * ((1 / ((c : ℝ) + 1)) * (2 : ℝ) ^ n) :=
-          mul_le_mul_of_nonneg_left hnorm (le_of_lt hcp)
-      _ = (2 : ℝ) ^ n := by field_simp
-  refine ⟨n, hn1, ?_⟩
-  have key : (c : ℝ) * (n : ℝ) ^ k < (2 : ℝ) ^ n := by nlinarith [h2, hnk_pos]
-  have : ((c * n ^ k : ℕ) : ℝ) < (((2 : ℕ) ^ n : ℕ) : ℝ) := by
-    push_cast; push_cast at key; linarith
-  exact_mod_cast this
+  set m := max k c + 5 with hmdef
+  have hm5 : 5 ≤ m := by omega
+  have hkm : k ≤ m := by omega
+  have hcm : c ≤ m := by omega
+  have hmk : m * k ≤ m ^ 2 := by rw [sq]; exact Nat.mul_le_mul_left m hkm
+  have hlt : c + m * k < 2 ^ m := by
+    have := sq_add_self_lt_two_pow hm5; omega
+  refine ⟨2 ^ m, Nat.one_le_two_pow, ?_⟩
+  show c * (2 ^ m) ^ k < 2 ^ 2 ^ m
+  have hc : c < 2 ^ c := Nat.lt_two_pow_self
+  calc c * (2 ^ m) ^ k = c * 2 ^ (m * k) := by rw [← pow_mul]
+    _ < 2 ^ c * 2 ^ (m * k) := Nat.mul_lt_mul_of_pos_right hc (by positivity)
+    _ = 2 ^ (c + m * k) := by rw [pow_add]
+    _ ≤ 2 ^ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hlt.le
 
 /-- **Physical intractability (sorry-free).**  If the information required to
     decide `L` (per bandwidth unit, `info n / B`) is super-polynomial, then the

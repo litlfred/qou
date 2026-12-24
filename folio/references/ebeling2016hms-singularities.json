@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ebeling2016hms-singularities",
+  "type": "article",
+  "title": "Homological mirror symmetry for singularities",
+  "author": [
+    {
+      "family": "Ebeling",
+      "given": "Wolfgang"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "container-title": "arXiv:1601.06027",
+  "note": "Survey; Table 1 lists strange duality (E13 <-> Z11, W12 self-dual) with Dolgachev/Gabrielov numbers. Journal version UNVERIFIED. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+}

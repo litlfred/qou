@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:pauli-ladder-fermi-spacing",
+  "kind": "conjecture",
+  "title": "Pauli-ladder spacing at the radius-law Fermi energy",
+  "tags": [
+    "nuclear-binding",
+    "symmetry-energy",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
+  "text": "pauli-ladder-fermi-spacing.md",
+  "provenance": "authored"
+}

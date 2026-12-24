@@ -35,7 +35,7 @@ set_option autoImplicit false
 
 namespace QOU.BringsSurface.ConstructiveRRAndCellularHodgeBridge
 
-open CategoryTheory QOU.MathlibExt.RiemannRochRational QOU.MathlibExt.CellularHodge
+open CategoryTheory RiemannRochRational CellularHodge
 
 /-- Bring's `{5, 4}` regular map packaged as a `FiniteDartMap (Equiv.Perm (Fin 5))`, where
 `σ` is right multiplication by `S` (order `4`) and `α` is right multiplication by `A` (order `2`). -/

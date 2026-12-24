@@ -12,7 +12,7 @@
   ],
   "label": "lem:topological-mass-eigenspace-decomp",
   "kind": "lemma",
-  "title": "Eigenspace decomposition of the mass integrand (descent involution)",
+  "title": "Eigenspace decomposition of the mass integrand (descent projection)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces"

@@ -13,6 +13,7 @@ export default conjecture({
   tags: ["legendrian", "knot", "contact-geometry", "torsion-leaf"],
   cites: ["geiges2008"],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN. `θ ≫ supp = zero ≫ supp` over free morphisms; holds at θ = zero. No contact structure (A, Θ) is defined in Lean.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-10-10",

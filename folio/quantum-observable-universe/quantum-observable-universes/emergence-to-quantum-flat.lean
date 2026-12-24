@@ -1,80 +1,54 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.Algebra.Module.Equiv.Defs
 
 /-!
-# QOU.emergence_to_quantum_flat — Quantum flatness from instanton equation
+# Quantum flatness and the instanton equation for `INN(G)`
 
-The inner-automorphism 2-group INN(G_q) is the unique strict 2-group
-whose quantum flatness condition F_A = B reproduces the instanton
-equation under the simplicity constraint.
-
-Quantum flatness is not an independent assumption — it follows from
-F_A⁻ = 0 under the volume constraint.
-
-LaTeX label: `prop:emergence-to-quantum-flat`
-
-## References
-
-- [baez2004] https://arxiv.org/abs/math/0307200 (Baez–Lauda, 2-groups)
-- [baez-schreiber2007] https://arxiv.org/abs/math/0511710 §4 (2-connections:
-  the vanishing fake curvature condition)
-- [leitner2026] §1-quantum-observable-universe/emergence-to-quantum-flat
-
-**Ground ring**: `ℝ` (geometric/analytic realisation).
-Uses ℝ-specific analysis (trig, norms, real powers).
-NOT part of the formal proof chain.
-See `GroundRingAnnotations.lean`.
+Content block `prop:emergence-to-quantum-flat`. Curvatures and 2-form fields
+take values in an `R`-module `Ω` (the `Ad(P)`-valued 2-forms) split by a
+projection `p⁻` onto the anti-self-dual part (`p⁻ ∘ p⁻ = p⁻`). A crossed
+module enters through its Lie-algebra differential `∂ : 𝔥 → Ω`; for the
+inner-automorphism 2-group `INN(G)` it is the identity, and in general the
+statement needs only that `∂` is a linear isomorphism. Vanishing fake
+curvature is `F = ∂ B`, and simplicity of `B` is `p⁻ B = 0`.
 -/
 
-namespace QOU
+namespace QOU.QuantumFlatness
 
-/-- **Quantum flatness emergence data**.
+variable {R Ω H : Type*} [Ring R] [AddCommGroup Ω] [Module R Ω] [AddCommGroup H] [Module R H]
 
-    The quantum flatness condition F_A = B is equivalent to the
-    instanton equation F_A⁻ = 0 under the simplicity constraint.
-    The 2-group INN(G_q) is the unique strict 2-group for which
-    this equivalence holds. -/
--- Ref: [baez2004], [baez-schreiber2007] §4, [leitner2026] §1
-structure QuantumFlatnessEmergence where
-  /-- The curvature F_A (scalar representative of the norm). -/
-  curvature_norm : ℝ
-  /-- The B-field (2-form background). -/
-  b_field_norm : ℝ
-  /-- The anti-self-dual component F⁻. -/
-  anti_self_dual : ℝ
-  /-- The self-dual component F⁺. -/
-  self_dual : ℝ
-  /-- The anti-self-dual component of the B-field, B⁻. -/
-  b_anti_self_dual : ℝ
-  /-- Curvature decomposes: ‖F‖² = ‖F⁺‖² + ‖F⁻‖². -/
-  curvature_decomp : curvature_norm = self_dual + anti_self_dual
-  /-- Quantum flatness: F = B means curvature equals B-field. -/
-  quantum_flat : curvature_norm = b_field_norm
-  /-- Quantum flatness on the anti-self-dual component: F⁻ = B⁻
-      (the F = B condition read off the anti-self-dual projection). -/
-  quantum_flat_anti : anti_self_dual = b_anti_self_dual
-  /-- Simplicity constraint: the B-field is self-dual, so B⁻ = 0. -/
-  simplicity : b_anti_self_dual = 0
+/-- Step 3: vanishing fake curvature plus simplicity of `B` gives `F⁻ = 0`,
+for any crossed module whose differential commutes with the projection. -/
+theorem instanton_of_flat_simple (pm : Ω →ₗ[R] Ω) (pmH : H →ₗ[R] H) (dd : H →ₗ[R] Ω)
+    (hcomm : ∀ x, pm (dd x) = dd (pmH x)) (F : Ω) (B : H)
+    (hflat : F = dd B) (hsimple : pmH B = 0) : pm F = 0 := by
+  rw [hflat, hcomm, hsimple, map_zero]
 
-/-- Under the simplicity constraint, quantum flatness implies
-    the instanton equation: F⁻ = 0 follows from F⁻ = B⁻ (quantum
-    flatness on the anti-self-dual component) and B⁻ = 0 (simplicity).
-    The conclusion is *derived* by composing the two hypotheses — it is
-    no longer carried as a field. -/
--- Ref: [baez-schreiber2007] §4, [leitner2026] §1
-theorem emergence_to_quantum_flat
-    (qfe : QuantumFlatnessEmergence) :
-    qfe.anti_self_dual = 0 :=
-  qfe.quantum_flat_anti.trans qfe.simplicity
+/-- Step 4 and uniqueness: when `∂` is a linear isomorphism (the identity for
+`INN(G)`) commuting with the projections, a connection with `F⁻ = 0` has
+exactly one 2-form field `B` that is simple and has vanishing fake curvature,
+namely `B = ∂⁻¹ F`. -/
+theorem existsUnique_flat_simple (pm : Ω →ₗ[R] Ω) (pmH : H →ₗ[R] H) (dd : H ≃ₗ[R] Ω)
+    (hcomm : ∀ x, pm (dd x) = dd (pmH x)) (F : Ω) (hF : pm F = 0) :
+    ∃! B : H, F = dd B ∧ pmH B = 0 := by
+  refine ⟨dd.symm F, ⟨by simp, ?_⟩, ?_⟩
+  · apply dd.injective
+    rw [← hcomm, LinearEquiv.apply_symm_apply, hF, map_zero]
+  · rintro B ⟨hB, -⟩
+    rw [hB, LinearEquiv.symm_apply_apply]
 
-/-- The self-dual part equals the B-field when F⁻ = 0. -/
--- Ref: [leitner2026] §1
-theorem self_dual_eq_b_field (qfe : QuantumFlatnessEmergence) :
-    qfe.self_dual = qfe.b_field_norm := by
-  have h1 := qfe.curvature_decomp
-  have h2 := qfe.quantum_flat
-  have h3 : qfe.anti_self_dual = 0 := qfe.quantum_flat_anti.trans qfe.simplicity
-  linarith
+/-- **Emergence of quantum flatness for `INN(G)`.** For the identity crossed
+module (`∂ = id`), quantum flatness under simplicity is equivalent to the
+instanton equation: `F⁻ = 0` iff some simple `B` has `F = B`, and that `B` is
+unique (it is `F`). -/
+theorem emergence_to_quantum_flat (pm : Ω →ₗ[R] Ω) (F : Ω) :
+    pm F = 0 ↔ ∃! B : Ω, F = B ∧ pm B = 0 := by
+  constructor
+  · intro hF
+    exact existsUnique_flat_simple pm pm (LinearEquiv.refl R Ω) (fun _ => rfl) F hF
+  · rintro ⟨B, ⟨hB, hs⟩, -⟩
+    exact instanton_of_flat_simple pm pm LinearMap.id (fun _ => rfl) F B hB hs
 
-end QOU
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/emergence-to-quantum-flat.ts
+-- Ref: [baez-schreiber2007] §4 (vanishing fake curvature); [baez2004] (INN(G))
+end QOU.QuantumFlatness

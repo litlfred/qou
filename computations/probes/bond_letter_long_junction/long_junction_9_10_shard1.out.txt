@@ -1,0 +1,26 @@
+{'word': '121111112', 'len': 9, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0624470486217', 'min_q1': '-1', 'min_grid': '-0.988595469239'}
+{'word': '122212212', 'len': 9, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0375120306008', 'min_q1': '0', 'min_grid': '-0.00306328931601'}
+{'word': '212122212', 'len': 9, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0207923347843', 'min_q1': '0', 'min_grid': '-0.0043618862194'}
+{'word': '212221212', 'len': 9, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0408006655649', 'min_q1': '0', 'min_grid': '-0.00293438256645'}
+{'word': '1111112112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0759643839458', 'min_q1': '0', 'min_grid': '-0.000798347312499'}
+{'word': '1111221212', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.212937262875', 'min_q1': '-1', 'min_grid': '-0.977852002962'}
+{'word': '1112111112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.00474850079599', 'min_q1': '0', 'min_grid': '-0.00506097452953'}
+{'word': '1112222112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0402206579944', 'min_q1': '0', 'min_grid': '-0.00160993104439'}
+{'word': '1122212112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0474048885665', 'min_q1': '0', 'min_grid': '-0.00154656821653'}
+{'word': '1211121212', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.384845491569', 'min_q1': '-1', 'min_grid': '-0.977732348807'}
+{'word': '1211212112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.315374103059', 'min_q1': '-1', 'min_grid': '-0.977613128282'}
+{'word': '1212121112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.352835069762', 'min_q1': '-1', 'min_grid': '-0.977732767785'}
+{'word': '1221111212', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.211257535117', 'min_q1': '-1', 'min_grid': '-0.977852002982'}
+{'word': '1221211112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.3609304556', 'min_q1': '-1', 'min_grid': '-0.977732359681'}
+{'word': '1221221212', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.551268912571', 'min_q1': '-1', 'min_grid': '-0.966926341011'}
+{'word': '1221222212', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.000752705561767', 'min_q1': '-1', 'min_grid': '-0.977973283277'}
+{'word': '1222112112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0471808020006', 'min_q1': '0', 'min_grid': '-0.00154023204334'}
+{'word': '1222221212', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0655102044729', 'min_q1': '-1', 'min_grid': '-0.977972611721'}
+{'word': '2212112112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.00082565279504', 'min_q1': '0', 'min_grid': '-0.00659220300743'}
+{'word': '2221112112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0400756080351', 'min_q1': '0', 'min_grid': '-0.00160999196692'}
+{'word': '2221221212', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.00235535654702', 'min_q1': '-1', 'min_grid': '-0.977973283257'}
+{'word': '2222222112', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0205875194932', 'min_q1': '0', 'min_grid': '-0.00361290917977'}
+summary {9: {'words': 128, 'pass_q0': 12, 'nontrivial_pass_q0': 4}, 10: {'words': 256, 'pass_q0': 43, 'nontrivial_pass_q0': 18}}
+non-trivial words passing at q0, q = 1 and the grid: []
+PASS P1 no non-trivial word passes at q = 1 and on the grid
+PASS P2 some non-trivial word passes at q0

@@ -40,6 +40,7 @@ looks like a no-op and is not.  Do not "simplify it away".
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open CategoryTheory MonoidalCategory Category BraidedCategory
 

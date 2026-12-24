@@ -1,0 +1,48 @@
+{
+ "KMAX": 24,
+ "MMAX": 8,
+ "passing_k": [
+  3,
+  6,
+  9,
+  12,
+  15,
+  18,
+  21,
+  23,
+  24
+ ],
+ "n_feasible": 21088,
+ "undecided": [],
+ "prec_bits": 3000,
+ "feasible": "omitted (> 2000 states)",
+ "Z_box_q0_20digits": "294752185828915688051",
+ "P7_probeB": {
+  "weight1": {
+   "trD": {
+    "mean": "0.5180460093",
+    "spread": "0.4573719502"
+   },
+   "cost": {
+    "mean": "59.49882489",
+    "spread": "17.73547580"
+   }
+  },
+  "traceweight": {
+   "trD": {
+    "mean": "0.9218501060",
+    "spread": "0.5295208956"
+   },
+   "cost": {
+    "mean": "62.72789288",
+    "spread": "18.34169978"
+   }
+  },
+  "all_trD_positive": true
+ },
+ "cost_min": 30,
+ "seconds_char_tables": "43.4",
+ "seconds_states": "12.3",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

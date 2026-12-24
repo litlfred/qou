@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-rho-k-graded-expansion-accuracy",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:rho-k-graded-expansion-accuracy",
+  "kind": "remark",
+  "title": "Accuracy of the truncated graded $\\rho_K$ expansion against measured masses",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-rho-k-graded-expansion",
+    "papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading",
+    "papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-rho-k-graded-expansion",
+  "tags": [
+    "rho-k",
+    "accuracy",
+    "codata-comparison",
+    "production-wiring"
+  ],
+  "text": "rho-k-graded-expansion-accuracy.md",
+  "provenance": "authored"
+}

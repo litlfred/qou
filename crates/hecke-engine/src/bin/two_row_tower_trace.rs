@@ -72,7 +72,11 @@ use rug::{Assign, Float};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Instant;
 
-const Q0_STR: &str = "1.1099785827513808075916690956107688798744991218736";
+/// The proton pin as a 50-significant-digit decimal, SOLVED from the KG's CODATA
+/// `m_p/m_e` by [`qou_constants::q0`] (issue #11247) rather than typed.
+fn q0_str() -> String {
+    qou_constants::q0::decimal(&qou_constants::q0::proton(320), 50)
+}
 
 // ---------------------------------------------------------------- tableaux
 
@@ -294,9 +298,8 @@ fn trace_of_word(
     let last = std::sync::Mutex::new(Instant::now());
     if progress {
         eprintln!(
-            "level {nlev}: irrep dims {:?}, columns {total}, factor applications x dim = {total_work:.3e}",
+            "level {nlev}: irrep dims {:?}, columns {total}, factor applications x dim = {total_work}",
             reps.iter().map(|r| r.dim).collect::<Vec<_>>(),
-            total_work = total_work as f64 // display only
         );
     }
     // Chunks run in order; each finished chunk's exact sum is appended to the
@@ -334,14 +337,24 @@ fn trace_of_word(
                     let mut l = last.lock().unwrap();
                     if l.elapsed().as_secs() >= 10 || c == total {
                         *l = Instant::now();
-                        let el = t0.elapsed().as_secs_f64();
-                        let frac = w as f64 / total_work as f64; // display only
+                        let el_secs = t0.elapsed().as_secs();
+                        let permille = if total_work > 0 {
+                            ((w as u128) * 1000) / (total_work as u128)
+                        } else {
+                            1000
+                        };
                         // ETA from the work done in THIS process, not the resumed part.
-                        let fresh = (w - resumed_work) as f64 / (total_work - resumed_work) as f64;
-                        let eta = if fresh > 0.0 { el / fresh - el } else { 0.0 };
+                        let fresh_done = w.saturating_sub(resumed_work) as u128;
+                        let fresh_rem = total_work.saturating_sub(w) as u128;
+                        let eta_secs = if fresh_done > 0 {
+                            ((el_secs as u128) * fresh_rem) / fresh_done
+                        } else {
+                            0
+                        };
                         eprintln!(
-                            "  [{c}/{total} cols, {:.1}% work] elapsed {el:.0}s eta {eta:.0}s",
-                            100.0 * frac
+                            "  [{c}/{total} cols, {}.{}% work] elapsed {el_secs}s eta {eta_secs}s",
+                            permille / 10,
+                            permille % 10
                         );
                     }
                 }
@@ -421,7 +434,7 @@ fn self_check(q: &Float, prec: u32) -> Float {
         for (k, t) in tabs.iter().enumerate() {
             let rep = Irrep::new(n, k, t);
             let sig = factor_coeffs(q, &zero, &one, n + 1, prec);
-            let quad = factor_coeffs(q, &one, &h, n + 1, prec);
+            let hecke_quad = factor_coeffs(q, &one, &h, n + 1, prec);
             let mut t1 = Float::with_val(prec, 0);
             let mut t2 = Float::with_val(prec, 0);
             for j in 0..rep.dim {
@@ -436,7 +449,7 @@ fn self_check(q: &Float, prec: u32) -> Float {
                     apply(&rep, i, &sig, &mut a, &mut t1, &mut t2);
                     apply(&rep, i, &sig, &mut a, &mut t1, &mut t2);
                     let mut b = e(j);
-                    apply(&rep, i, &quad, &mut b, &mut t1, &mut t2);
+                    apply(&rep, i, &hecke_quad, &mut b, &mut t1, &mut t2);
                     for (x, y) in a.iter().zip(b.iter()) {
                         upd(Float::with_val(prec, x - y));
                     }
@@ -504,7 +517,7 @@ fn main() {
     let z: usize = pos[0].parse().unwrap();
     let n: usize = pos[1].parse().unwrap();
     rayon::ThreadPoolBuilder::new().num_threads(threads).build_global().unwrap();
-    let q = Float::with_val(prec, Float::parse(Q0_STR).unwrap());
+    let q = Float::with_val(prec, Float::parse(q0_str()).unwrap());
     let t0 = Instant::now();
 
     let worst = self_check(&q, prec);
@@ -528,7 +541,7 @@ fn main() {
         factors.len());
     let ck = ckpt_path.map(|path| Checkpoint {
         path,
-        header: format!("two-row-tower-trace Z={z} N={n} prec={prec} chunk={chunk} q0={Q0_STR}"),
+        header: format!("two-row-tower-trace Z={z} N={n} prec={prec} chunk={chunk} q0={}", q0_str()),
         chunk,
     });
     let tr = trace_of_word(&q, a, &factors, prec, true, ck.as_ref());
@@ -539,9 +552,9 @@ fn main() {
     println!("Z={z} N={n} A={a} pn={pn} tr_markov_d={s} elapsed={el:.1}s");
     if let Some(path) = out {
         let json = serde_json::json!({
-            "q0": Q0_STR,
+            "q0": q0_str(),
             "q0Anchor": "proton",
-            "q0Value": Q0_STR,
+            "q0Value": q0_str(),
             "z": "q^3/(q^2+1)",
             "method": "two-row seminormal characters, column-by-column (two-row-tower-trace, Rust/MPFR)",
             "prec_bits": prec,

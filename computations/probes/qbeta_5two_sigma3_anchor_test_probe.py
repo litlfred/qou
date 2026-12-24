@@ -41,7 +41,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -225,26 +224,31 @@ def main() -> int:
     }
     out = os.path.join(os.path.dirname(__file__),
                        "qbeta-5two-sigma3-anchor-test.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        # Explicit `comparison` stamp (bean qou-9ugp): this producer reads BOTH
-        # pins deliberately, so no anchor list can classify it and it was going
-        # out unstamped. The reason string is kept ASCII on purpose: this
-        # witness is written with json.dump, whose ensure_ascii=True turns any
-        # non-ASCII into a \\uXXXX escape and collapses the shape guard.
-        apply_q0_comparison(witness,
-            muon=Q0_MUON, proton=Q0_PROTON,
-            reason='is an ANCHOR TEST: it evaluates sigma_3 at both pins and reports the difference; both pins are read on purpose',
-        )
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    # Explicit `comparison` stamp (bean qou-9ugp): this producer reads BOTH
+    # pins deliberately, so no anchor list can classify it and it was going
+    # out unstamped. The reason string is kept ASCII on purpose: this
+    # witness is written with json.dump, whose ensure_ascii=True turns any
+    # non-ASCII into a \\uXXXX escape and collapses the shape guard.
+    apply_q0_comparison(witness,
+        muon=Q0_MUON, proton=Q0_PROTON,
+        reason='is an ANCHOR TEST: it evaluates sigma_3 at both pins and reports the difference; both pins are read on purpose',
+    )
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("\nwitness ->", out)
     return 0 if all_passed else 1
 

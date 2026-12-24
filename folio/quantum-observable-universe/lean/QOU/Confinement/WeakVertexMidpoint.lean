@@ -37,7 +37,7 @@ variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
 variable {q : K} {s : A}
 
 /-- The symmetric crossing `½(s + s⁻¹)`, with `s⁻¹ = flip q s = s − h`. -/
-noncomputable def symCrossing (q : K) (s : A) : A := (2 : K)⁻¹ • (s + Helicity.flip q s)
+def symCrossing (q : K) (s : A) : A := (2 : K)⁻¹ • (s + Helicity.flip q s)
 
 /-- `½(s + s⁻¹) = s − h/2`. -/
 theorem symCrossing_eq (h2 : (2 : K) ≠ 0) (q : K) (s : A) :

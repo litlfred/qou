@@ -21,6 +21,7 @@ export default chapter({
         "ugb-example-pbw",
         "ugb-intro-discussion",
         "ugb-main-theorem-statement",
+        "erratum-ugb-theorem2-lean",
         "ugb-remark-left-ideals",
       ],
     }),

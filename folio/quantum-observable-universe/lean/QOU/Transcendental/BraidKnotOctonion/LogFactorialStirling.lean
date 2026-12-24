@@ -15,6 +15,8 @@ n! / (√(2n)·(n/e)^n) → √π` — so the whole content here is taking logs
 and bookkeeping the split; no new analysis.  The remaining L4-1 input is
 the uniform second-order cell remainder (`qou-q8lc`), the genuinely new
 estimate.
+
+Archimedean step: T2 tendsto_log_factorial_stirling (Stirling for log n!).
 -/
 
 /-

@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Dimensionless observables evaluated at $q_0$ versus experimental measurements",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-aether-consistency-window"
+    "papers/quantum-observable-universe/blocks/rem-aether-consistency-window"
   ],
   "tags": [
     "extracted-table"

@@ -1,0 +1,17 @@
+{
+ "control_unprojected_matches": true,
+ "C1_residual_components": [
+  "b*m*(-a*x*Derivative(f0(x, y, z), x) + I*a*x*Derivative(f0(x, y, z), y) - a*x*Derivative(f1(x, y, z), z) - I*a*y*Derivative(f0(x, y, z), x) - a*y*Derivative(f0(x, y, z), y) + I*a*y*Derivative(f1(x, y,",
+  "b*m*(a*x*Derivative(f0(x, y, z), z) - a*x*Derivative(f1(x, y, z), x) - I*a*x*Derivative(f1(x, y, z), y) + I*a*y*Derivative(f0(x, y, z), z) + I*a*y*Derivative(f1(x, y, z), x) - a*y*Derivative(f1(x, y, ",
+  "b*m*(-a*x*Derivative(f2(x, y, z), x) - I*a*x*Derivative(f2(x, y, z), y) + a*x*Derivative(f3(x, y, z), z) + I*a*y*Derivative(f2(x, y, z), x) - a*y*Derivative(f2(x, y, z), y) - I*a*y*Derivative(f3(x, y,",
+  "b*m*(-a*x*Derivative(f2(x, y, z), z) - a*x*Derivative(f3(x, y, z), x) + I*a*x*Derivative(f3(x, y, z), y) - I*a*y*Derivative(f2(x, y, z), z) - I*a*y*Derivative(f3(x, y, z), x) - a*y*Derivative(f3(x, y,"
+ ],
+ "C1_equals_half_of_unprojected": false,
+ "C1_equals_unprojected": false,
+ "C2_degeneracy_weighted_mean": "0",
+ "C2_unweighted_mean": "-1/4",
+ "C2_unweighted_mean_over_ls_plus_minus_gap": "-1/(4*l + 2)",
+ "C3_average_over_signs_of_cross_term": "0",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure sympy symbolic algebra; never reads q0"
+}

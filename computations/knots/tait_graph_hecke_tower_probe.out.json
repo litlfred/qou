@@ -1,0 +1,586 @@
+{
+ "cases": {
+  "Hopf sigma0^2": [
+   {
+    "n": 2,
+    "word": [
+     "s0",
+     "s0"
+    ],
+    "vertices": 2,
+    "edges": 2,
+    "loops": 0,
+    "core_vertices": 2,
+    "core_edges": 2,
+    "core_spanning_trees": 2,
+    "goeritz_det": 2,
+    "alexander_abs_at_minus_one": 2
+   },
+   {
+    "n": 3,
+    "word": [
+     "s0",
+     "s0",
+     "s1"
+    ],
+    "vertices": 3,
+    "edges": 3,
+    "loops": 0,
+    "core_vertices": 2,
+    "core_edges": 2,
+    "core_spanning_trees": 2,
+    "goeritz_det": 2,
+    "alexander_abs_at_minus_one": 2,
+    "added_edge": "pendant"
+   },
+   {
+    "n": 4,
+    "word": [
+     "s0",
+     "s0",
+     "s1",
+     "s2"
+    ],
+    "vertices": 3,
+    "edges": 4,
+    "loops": 1,
+    "core_vertices": 2,
+    "core_edges": 2,
+    "core_spanning_trees": 2,
+    "goeritz_det": 2,
+    "alexander_abs_at_minus_one": 2,
+    "added_edge": "loop"
+   },
+   {
+    "n": 5,
+    "word": [
+     "s0",
+     "s0",
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "vertices": 4,
+    "edges": 5,
+    "loops": 1,
+    "core_vertices": 2,
+    "core_edges": 2,
+    "core_spanning_trees": 2,
+    "goeritz_det": 2,
+    "alexander_abs_at_minus_one": 2,
+    "added_edge": "pendant"
+   }
+  ],
+  "trefoil T(2,3) sigma0^3": [
+   {
+    "n": 2,
+    "word": [
+     "s0",
+     "s0",
+     "s0"
+    ],
+    "vertices": 3,
+    "edges": 3,
+    "loops": 0,
+    "core_vertices": 3,
+    "core_edges": 3,
+    "core_spanning_trees": 3,
+    "goeritz_det": 3,
+    "alexander_abs_at_minus_one": 3
+   },
+   {
+    "n": 3,
+    "word": [
+     "s0",
+     "s0",
+     "s0",
+     "s1"
+    ],
+    "vertices": 4,
+    "edges": 4,
+    "loops": 0,
+    "core_vertices": 3,
+    "core_edges": 3,
+    "core_spanning_trees": 3,
+    "goeritz_det": 3,
+    "alexander_abs_at_minus_one": 3,
+    "added_edge": "pendant"
+   },
+   {
+    "n": 4,
+    "word": [
+     "s0",
+     "s0",
+     "s0",
+     "s1",
+     "s2"
+    ],
+    "vertices": 4,
+    "edges": 5,
+    "loops": 1,
+    "core_vertices": 3,
+    "core_edges": 3,
+    "core_spanning_trees": 3,
+    "goeritz_det": 3,
+    "alexander_abs_at_minus_one": 3,
+    "added_edge": "loop"
+   },
+   {
+    "n": 5,
+    "word": [
+     "s0",
+     "s0",
+     "s0",
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "vertices": 5,
+    "edges": 6,
+    "loops": 1,
+    "core_vertices": 3,
+    "core_edges": 3,
+    "core_spanning_trees": 3,
+    "goeritz_det": 3,
+    "alexander_abs_at_minus_one": 3,
+    "added_edge": "pendant"
+   }
+  ],
+  "T(2,5) sigma0^5": [
+   {
+    "n": 2,
+    "word": [
+     "s0",
+     "s0",
+     "s0",
+     "s0",
+     "s0"
+    ],
+    "vertices": 5,
+    "edges": 5,
+    "loops": 0,
+    "core_vertices": 5,
+    "core_edges": 5,
+    "core_spanning_trees": 5,
+    "goeritz_det": 5,
+    "alexander_abs_at_minus_one": 5
+   },
+   {
+    "n": 3,
+    "word": [
+     "s0",
+     "s0",
+     "s0",
+     "s0",
+     "s0",
+     "s1"
+    ],
+    "vertices": 6,
+    "edges": 6,
+    "loops": 0,
+    "core_vertices": 5,
+    "core_edges": 5,
+    "core_spanning_trees": 5,
+    "goeritz_det": 5,
+    "alexander_abs_at_minus_one": 5,
+    "added_edge": "pendant"
+   },
+   {
+    "n": 4,
+    "word": [
+     "s0",
+     "s0",
+     "s0",
+     "s0",
+     "s0",
+     "s1",
+     "s2"
+    ],
+    "vertices": 6,
+    "edges": 7,
+    "loops": 1,
+    "core_vertices": 5,
+    "core_edges": 5,
+    "core_spanning_trees": 5,
+    "goeritz_det": 5,
+    "alexander_abs_at_minus_one": 5,
+    "added_edge": "loop"
+   },
+   {
+    "n": 5,
+    "word": [
+     "s0",
+     "s0",
+     "s0",
+     "s0",
+     "s0",
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "vertices": 7,
+    "edges": 8,
+    "loops": 1,
+    "core_vertices": 5,
+    "core_edges": 5,
+    "core_spanning_trees": 5,
+    "goeritz_det": 5,
+    "alexander_abs_at_minus_one": 5,
+    "added_edge": "pendant"
+   }
+  ],
+  "T(3,4) (sigma0 sigma1)^4": [
+   {
+    "n": 3,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1"
+    ],
+    "vertices": 5,
+    "edges": 8,
+    "loops": 0,
+    "core_vertices": 5,
+    "core_edges": 8,
+    "core_spanning_trees": 45,
+    "goeritz_det": 3,
+    "alexander_abs_at_minus_one": 3
+   },
+   {
+    "n": 4,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s2"
+    ],
+    "vertices": 5,
+    "edges": 9,
+    "loops": 1,
+    "core_vertices": 5,
+    "core_edges": 8,
+    "core_spanning_trees": 45,
+    "goeritz_det": 3,
+    "alexander_abs_at_minus_one": 3,
+    "added_edge": "loop"
+   },
+   {
+    "n": 5,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "vertices": 6,
+    "edges": 10,
+    "loops": 1,
+    "core_vertices": 5,
+    "core_edges": 8,
+    "core_spanning_trees": 45,
+    "goeritz_det": 3,
+    "alexander_abs_at_minus_one": 3,
+    "added_edge": "pendant"
+   },
+   {
+    "n": 6,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "vertices": 6,
+    "edges": 11,
+    "loops": 2,
+    "core_vertices": 5,
+    "core_edges": 8,
+    "core_spanning_trees": 45,
+    "goeritz_det": 3,
+    "alexander_abs_at_minus_one": 3,
+    "added_edge": "loop"
+   }
+  ],
+  "T(3,5) (sigma0 sigma1)^5": [
+   {
+    "n": 3,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1"
+    ],
+    "vertices": 6,
+    "edges": 10,
+    "loops": 0,
+    "core_vertices": 6,
+    "core_edges": 10,
+    "core_spanning_trees": 121,
+    "goeritz_det": 1,
+    "alexander_abs_at_minus_one": 1
+   },
+   {
+    "n": 4,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s2"
+    ],
+    "vertices": 6,
+    "edges": 11,
+    "loops": 1,
+    "core_vertices": 6,
+    "core_edges": 10,
+    "core_spanning_trees": 121,
+    "goeritz_det": 1,
+    "alexander_abs_at_minus_one": 1,
+    "added_edge": "loop"
+   },
+   {
+    "n": 5,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "vertices": 7,
+    "edges": 12,
+    "loops": 1,
+    "core_vertices": 6,
+    "core_edges": 10,
+    "core_spanning_trees": 121,
+    "goeritz_det": 1,
+    "alexander_abs_at_minus_one": 1,
+    "added_edge": "pendant"
+   },
+   {
+    "n": 6,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s0",
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "vertices": 7,
+    "edges": 13,
+    "loops": 2,
+    "core_vertices": 6,
+    "core_edges": 10,
+    "core_spanning_trees": 121,
+    "goeritz_det": 1,
+    "alexander_abs_at_minus_one": 1,
+    "added_edge": "loop"
+   }
+  ],
+  "figure-eight (sigma0 sigma1^-1)^2": [
+   {
+    "n": 3,
+    "word": [
+     "s0",
+     "s1^-1",
+     "s0",
+     "s1^-1"
+    ],
+    "vertices": 3,
+    "edges": 4,
+    "loops": 0,
+    "core_vertices": 3,
+    "core_edges": 4,
+    "core_spanning_trees": 5,
+    "goeritz_det": 5,
+    "alexander_abs_at_minus_one": 5
+   },
+   {
+    "n": 4,
+    "word": [
+     "s0",
+     "s1^-1",
+     "s0",
+     "s1^-1",
+     "s2"
+    ],
+    "vertices": 3,
+    "edges": 5,
+    "loops": 1,
+    "core_vertices": 3,
+    "core_edges": 4,
+    "core_spanning_trees": 5,
+    "goeritz_det": 5,
+    "alexander_abs_at_minus_one": 5,
+    "added_edge": "loop"
+   },
+   {
+    "n": 5,
+    "word": [
+     "s0",
+     "s1^-1",
+     "s0",
+     "s1^-1",
+     "s2",
+     "s3"
+    ],
+    "vertices": 4,
+    "edges": 6,
+    "loops": 1,
+    "core_vertices": 3,
+    "core_edges": 4,
+    "core_spanning_trees": 5,
+    "goeritz_det": 5,
+    "alexander_abs_at_minus_one": 5,
+    "added_edge": "pendant"
+   },
+   {
+    "n": 6,
+    "word": [
+     "s0",
+     "s1^-1",
+     "s0",
+     "s1^-1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "vertices": 4,
+    "edges": 7,
+    "loops": 2,
+    "core_vertices": 3,
+    "core_edges": 4,
+    "core_spanning_trees": 5,
+    "goeritz_det": 5,
+    "alexander_abs_at_minus_one": 5,
+    "added_edge": "loop"
+   }
+  ],
+  "electron sigma0 sigma1 sigma0": [
+   {
+    "n": 3,
+    "word": [
+     "s0",
+     "s1",
+     "s0"
+    ],
+    "vertices": 3,
+    "edges": 3,
+    "loops": 0,
+    "core_vertices": 2,
+    "core_edges": 2,
+    "core_spanning_trees": 2,
+    "goeritz_det": 2,
+    "alexander_abs_at_minus_one": 2
+   },
+   {
+    "n": 4,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s2"
+    ],
+    "vertices": 3,
+    "edges": 4,
+    "loops": 1,
+    "core_vertices": 2,
+    "core_edges": 2,
+    "core_spanning_trees": 2,
+    "goeritz_det": 2,
+    "alexander_abs_at_minus_one": 2,
+    "added_edge": "loop"
+   },
+   {
+    "n": 5,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s2",
+     "s3"
+    ],
+    "vertices": 4,
+    "edges": 5,
+    "loops": 1,
+    "core_vertices": 2,
+    "core_edges": 2,
+    "core_spanning_trees": 2,
+    "goeritz_det": 2,
+    "alexander_abs_at_minus_one": 2,
+    "added_edge": "pendant"
+   },
+   {
+    "n": 6,
+    "word": [
+     "s0",
+     "s1",
+     "s0",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "vertices": 4,
+    "edges": 6,
+    "loops": 2,
+    "core_vertices": 2,
+    "core_edges": 2,
+    "core_spanning_trees": 2,
+    "goeritz_det": 2,
+    "alexander_abs_at_minus_one": 2,
+    "added_edge": "loop"
+   }
+  ]
+ },
+ "fails": []
+}

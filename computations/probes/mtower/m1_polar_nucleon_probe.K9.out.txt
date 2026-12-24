@@ -1,0 +1,22 @@
+validate p k=1: channels [1, 3] max |mine - engine| = 0.0
+validate p k=2: channels [0, 2, 4, 6] max |mine - engine| = 0.0
+validate n k=1: channels [1, 3] max |mine - engine| = 0.0
+validate n k=2: channels [0, 2, 4, 6] max |mine - engine| = 0.0
+3H k=1: polar split x=0.44674134 polar coupled x=0.44233928 u3 cum=0.003644825453
+3H k=2: polar split x=0.37510962 polar coupled x=0.33090847 u3 cum=0.03215842414
+3H k=3: polar split x=0.33457372 polar coupled x=0.13682794 u3 cum=0.1220077379
+3H k=4: polar split x=0.29416154 polar coupled x=0.011382012 u3 cum=0.206196833
+3H k=5: polar split x=0.2612439 polar coupled x=0.00092075847 u3 cum=0.2538069064
+3H k=6: polar split x=0.2336057 polar coupled x=0.00045869601 u3 cum=0.2792723485
+3H k=7: polar split x=0.21146784 polar coupled x=0.00018157514 u3 cum=0.2928020213
+3H k=8: polar split x=0.19368646 polar coupled x=0.00029185263 u3 cum=0.2999644177
+3H k=9: polar split x=0.17959554 polar coupled x=6.6736673e-5 u3 cum=0.3037713597
+3He k=1: polar split x=0.44674134 polar coupled x=0.44233928 u3 cum=0.003644825453
+3He k=2: polar split x=0.37510962 polar coupled x=0.33090847 u3 cum=0.03215842414
+3He k=3: polar split x=0.33457372 polar coupled x=0.13682794 u3 cum=0.1220077379
+3He k=4: polar split x=0.29416154 polar coupled x=0.011382012 u3 cum=0.206196833
+3He k=5: polar split x=0.2612439 polar coupled x=0.00092075847 u3 cum=0.2538069064
+3He k=6: polar split x=0.2336057 polar coupled x=0.00045869601 u3 cum=0.2792723485
+3He k=7: polar split x=0.21146784 polar coupled x=0.00018157514 u3 cum=0.2928020213
+3He k=8: polar split x=0.19368646 polar coupled x=0.00029185263 u3 cum=0.2999644177
+3He k=9: polar split x=0.17959554 polar coupled x=6.6736673e-5 u3 cum=0.3037713597

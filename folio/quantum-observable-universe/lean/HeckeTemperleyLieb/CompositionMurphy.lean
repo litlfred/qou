@@ -21,7 +21,7 @@ namespace QOU.BraidKnot.CompositionMurphy
 
 open QOU.BraidKnot.CompositionYoung QOU.BraidKnot.HeckeMurphy Equiv
 
-variable (K : Type*) [Field K] (q : K) {n : ℕ}
+variable (K : Type*) [CommRing K] (q : K) {n : ℕ}
 
 /-- Membership of a **simple transposition** in a composition's Young subgroup is
 exactly the statement that the two labels it swaps share a block.

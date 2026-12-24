@@ -1,0 +1,1 @@
+**:defterm[Chebyshev polynomial]{#chebyshev-polynomial}.** The Chebyshev polynomials of the first kind are the integer polynomials with $T_0 = 1$, $T_1 = X$ and $T_{n+2} = 2X\,T_{n+1} - T_n$, so that $T_n(\cos\theta) = \cos(n\theta)$.

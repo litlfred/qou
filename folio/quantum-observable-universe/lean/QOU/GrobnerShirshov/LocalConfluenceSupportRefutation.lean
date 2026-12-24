@@ -33,13 +33,13 @@ open UGB.GrobnerShirshov QOU.GrobnerShirshov AlgElement SU2Gen
 abbrev wK : Monomial SU2Gen := [K]
 
 /-- The relation `K`. -/
-noncomputable def rel : AlgElement SU2Gen ℤ := single wK 1
+def rel : AlgElement SU2Gen ℤ := single wK 1
 
 theorem rel_support : rel.support = {wK} := by
   show (if (1:ℤ) = 0 then ∅ else {wK}) = _
   norm_num
 
-noncomputable def rule : ReductionRule SU2Gen ℤ := ⟨rel, by rw [rel_support]; simp⟩
+def rule : ReductionRule SU2Gen ℤ := ⟨rel, by rw [rel_support]; simp⟩
 
 theorem rule_lm : rule.lm degLexOrder = wK := by
   apply leadingMonomial_eq_of_max
@@ -53,7 +53,7 @@ theorem rule_lc : rule.lc degLexOrder = 1 := by
   show rel.coeff (rule.lm degLexOrder) = 1
   rw [rule_lm]; simp [rel]
 
-noncomputable def sys : RewritingSystem SU2Gen ℤ := .ofList [rule] (by simp)
+def sys : RewritingSystem SU2Gen ℤ := .ofList [rule] (by simp)
 
 theorem sys_isGS : IsGrobnerShirshovBasis SU2Gen ℤ degLexOrder sys :=
   isGrobnerShirshovBasis_of_single_letter_rule degLexOrder rule K rule_lm
@@ -66,13 +66,13 @@ theorem sys_lc : ∀ r ∈ sys.rules, IsUnit (r.lc degLexOrder) := by
   simp only [sys, RewritingSystem.mem_ofList_rules, List.mem_singleton] at hr
   subst hr; rw [rule_lc]; exact isUnit_one
 
-noncomputable def f : AlgElement SU2Gen ℤ := single wK 1
+def f : AlgElement SU2Gen ℤ := single wK 1
 
 /-- The zero element, with empty support. -/
-noncomputable def g₁ : AlgElement SU2Gen ℤ := zero
+def g₁ : AlgElement SU2Gen ℤ := zero
 
 /-- The zero element, carrying the monomial `K` in its (superset) support. -/
-noncomputable def g₂ : AlgElement SU2Gen ℤ where
+def g₂ : AlgElement SU2Gen ℤ where
   coeff := fun _ => 0
   support := {wK}
   support_spec := fun _ _ => rfl

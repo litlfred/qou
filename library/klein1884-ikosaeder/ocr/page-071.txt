@@ -1,0 +1,40 @@
+Kapitel II.
+
+Formulirung und functionentheoretische Diseussion der
+Fundamentalaufgaben.
+
+& 1. Definition der Fundamentalaufgaben.
+
+Die Untersuchungen des vorigen Kapitels haben uns in den Formeln
+(59) — (63) des vorletzten Paragraphen zur Kenntniss gewisser rationaler
+Functionen Z von z geführt, die bei den jeweils in Betracht kommen-
+den Gruppen nichthomogener Substitutionen ungeändert bleiben, und
+durch welche sich alle anderen ungeändert bleibenden rationalen
+Functionen von z rational ausdrücken. Wir knüpfen an dieses Ergebniss
+eine Aufgabenstellung, welche wir als die zur jedesmaligen Gruppe
+gehörige Gleichung bezeichnen. Wir denken uns nämlich Z seinem Zahlen-
+werthe nach beliebig gegeben und verlangen, aus ihm das zugehörige 2
+als Unbekannte zu berechnen, oder anders ausgedrückt: wir betrachten
+nicht mehr Z als Function von 2, sondern 2 als Function von Z. Die
+Gleichung, welche solchergestalt der eyclischen Gruppe entspricht, ist
+nach Formel (59) 1. e. keine andere, als die binomische Gleichung:
+
+0 ()-2
+
+Die anderen Gleichungen correspondiren genau so den Formeln (60) (63) ;
+ich will sie hier kurz in der Gestalt
+
+@) 7-2
+
+zusammenfassen, die wir schon im vorigen Kapitel gelegentlich ge- .
+brauchten. Dabei bedeuten F,, F, mit F, zusammen jene drei Haupt-
+formen, aus denen sich alle anderen invarianten Formen als ganze
+Functionen zusammensetzen, und »,, v, sind jeweils der Tabelle zu ent-
+nehmen, die in $9 des ersten Kapitels mitgetheilt wurde, und die ich
+hier der besseren Uebersicht halber noch einmal hersetze:
+
+. L v | v vg | N
+Dieder 2 2 n 2n
+(8%) Tetraeder 2 3 3 12
+Oktaeder 2 3, 4 24
+Ikosaeder 2 3° 5 60°

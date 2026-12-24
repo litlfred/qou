@@ -15,7 +15,8 @@
   "title": "Categorical--geometric correspondence",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-spatial-realization-functor",
-    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv"
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-archimedean-bridge"
@@ -37,7 +38,7 @@
     "fibre-functor",
     "contact-geometry"
   ],
-  "leanRef": "qou:QOU.categorical_archimedean_bridge",
+  "leanRef": "qou:QOU.categorical_archimedean_bridge_square",
   "text": "categorical-archimedean-bridge.md",
   "leanSource": "categorical-archimedean-bridge.lean",
   "provenance": "authored"

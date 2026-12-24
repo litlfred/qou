@@ -19,8 +19,11 @@ need an isobaric TRIPLET (T₃ = −1, 0, +1): the symmetric second difference
 
 ## Result (A=6 triplet ⁶He / ⁶Li / ⁶Be, all 18 strands)
 
-    a = 36.12 (isoscalar leading)   b = −1.73 (linear, matches mirror b's
-    −1.34@A3, −1.77@A7)   c = −1.24  ← nonzero bar-even QUADRATIC.
+    a = 70.58 (isoscalar leading)   b = −2.96 (linear)
+    c = −1.23  ← nonzero bar-even QUADRATIC.
+
+(Trace convention D and CODATA-2022 inputs, 2026-12-23. The values quoted
+before, a = 36.12 and b = −1.73, predate the move to convention D.)
 
 The quadratic is real and substantial. The Askey connection: the body-order
 b-ladder `a(n+2)=2cosh(10η)·a(n+1)−a(n)` is a three-term recurrence (continuous
@@ -39,6 +42,9 @@ a NONZERO bar-even, T₃-even (quadratic) component beyond leading+linear — wh
 mirror pairs structurally cannot see. NOT wired; near-match tier; no fit.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402
 import math
@@ -49,10 +55,10 @@ from qou_substrate.constants import q_at  # noqa: E402
 
 # (name, Z, N, B_AME[MeV])  per isobaric triplet, ordered T₃ = -1, 0, +1.
 TRIPLETS = {
-    6: [("6He", 2, 4, 29.2712), ("6Li", 3, 3, 31.9946), ("6Be", 4, 2, 26.9241)],
-    8: [("8Li", 3, 5, 41.2770), ("8Be", 4, 4, 56.4995), ("8B", 5, 3, 37.7375)],
-    10: [("10Be", 4, 6, 64.9771), ("10B", 5, 5, 64.7511), ("10C", 6, 4, 60.3210)],
-    12: [("12B", 5, 7, 79.5746), ("12C", 6, 6, 92.1618), ("12N", 7, 5, 74.0410)],
+    6: [("6He", 2, 4, _NI.AME2020_B_He6_MEV), ("6Li", 3, 3, _NI.AME2020_B_Li6_MEV), ("6Be", 4, 2, _NI.AME2020_B_Be6_MEV)],
+    8: [("8Li", 3, 5, _NI.AME2020_B_Li8_MEV), ("8Be", 4, 4, _NI.AME2020_B_Be8_MEV), ("8B", 5, 3, _NI.AME2020_B_B8_MEV)],
+    10: [("10Be", 4, 6, _NI.AME2020_B_Be10_MEV), ("10B", 5, 5, _NI.AME2020_B_B10_MEV), ("10C", 6, 4, _NI.AME2020_B_C10_MEV)],
+    12: [("12B", 5, 7, _NI.AME2020_B_B12_MEV), ("12C", 6, 6, _NI.AME2020_B_C12_MEV), ("12N", 7, 5, _NI.AME2020_B_N12_MEV)],
 }
 
 # SAME-T correction: the T₃=0 GROUND state is T=0; its T=1 isobaric-analog state
@@ -124,13 +130,16 @@ def main() -> int:
         "log_q0 Δ_λ = a + b·T₃ + c·T₃². Mirror PAIRS (PR #3089) measure only "
         "the bar-odd b; the bar-even QUADRATIC c is invisible to them (it "
         "cancels in the mirror difference, Lean mirror_baseline_cancels) and "
-        "needs a TRIPLET. A=6 (⁶He/⁶Li/⁶Be): a=36.12, b=−1.73 (consistent with "
-        "the mirror b's −1.34@A3,−1.77@A7), c=−1.24 NONZERO. Askey: body-order "
+        f"needs a TRIPLET. A=6 (⁶He/⁶Li/⁶Be): a={out_rows[0]['imme_a']}, "
+        f"b={out_rows[0]['imme_b_linear']}, "
+        f"c={out_rows[0]['imme_c_quadratic']} NONZERO. Askey: body-order "
         "b-ladder is continuous q-Hermite (3-term recurrence); IMME is the "
         "degree-2 T₃ truncation (Wigner rank-≤2 isotensor = Askey–Racah cutoff). "
         "SAME-T RESOLUTION: correcting the T₃=0 member to its T=1 isobaric "
         "analog state (IAS: ⁶Li 3.563, ⁸Be 16.626 MeV) COLLAPSES the quadratic "
-        "c: A=6 −1.24→−0.11, A=8 −3.44→−0.10 — small and A-independent. The raw "
+        f"c: A=6 {out_rows[0]['imme_c_quadratic']}→{out_rows[0]['imme_c_quadratic_sameT']}, "
+        f"A=8 {out_rows[1]['imme_c_quadratic']}→{out_rows[1]['imme_c_quadratic_sameT']} "
+        "— small and A-independent. The raw "
         "growth was T=0/T=1 structure (Wigner energy), NOT the IMME quadratic; "
         "the genuine same-T c≈−0.1 is small vs the linear b, so the cleaned "
         "residual is linear(writhe)-dominated. Not wired; near-match; no fit.")
@@ -152,7 +161,7 @@ def main() -> int:
          "ias_ex_MeV": IAS_EX_MEV,
          "c_raw_T0_contaminated": {r["A"]: r["imme_c_quadratic"] for r in out_rows},
          "c_sameT_clean": {r["A"]: r["imme_c_quadratic_sameT"] for r in out_rows},
-         "finding": "raw c (−1.24,−3.44, growing) was mostly T=0/T=1 Wigner-energy "
+         "finding": f"raw c ({out_rows[0]['imme_c_quadratic']},{out_rows[1]['imme_c_quadratic']}, growing) was mostly T=0/T=1 Wigner-energy "
                     "structure; the clean same-T c≈−0.1 is SMALL and A-INDEPENDENT — "
                     "the residual is linear(writhe)-dominated once same-T"}))
     b.add_assertion("quadratic_c_nonzero",

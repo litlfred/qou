@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goss1996",
+  "type": "book",
+  "title": "Basic Structures of Function Field Arithmetic",
+  "author": [
+    {
+      "family": "Goss",
+      "given": "David"
+    }
+  ],
+  "collection-title": "Ergebnisse der Mathematik und ihrer Grenzgebiete (3)",
+  "volume": "35",
+  "publisher": "Springer",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "note": "Carlitz factorial and Γ-functions over F_q[θ] (Ch. 9)."
+}

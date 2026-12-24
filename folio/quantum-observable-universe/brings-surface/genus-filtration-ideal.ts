@@ -17,7 +17,7 @@ export default proposition({
     "hecke-algebra",
     "completeness",
   ],
-  lean: { ref: "qou:QOU.MassTheory.genus_filtration_ideal",
+  lean: { ref: "qou:QOU.Archimedean.genus_filtration_obstruction",
     validation: "not_checked",
   },
   uses: [

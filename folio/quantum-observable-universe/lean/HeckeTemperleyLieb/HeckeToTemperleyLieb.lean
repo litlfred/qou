@@ -61,7 +61,7 @@ compatibility between `q` and `δ` beyond what the loop relation already forces,
 and the proof needs no commutation hypothesis on `Q`. The `v·δ = v² + 1`
 condition enters only through the loop relation.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403 — the Temperley–Lieb
+-- Ref: [jones1987] https://doi.org/10.2307/1971403 — the Temperley–Lieb
 -- quotient of the Hecke algebra and the Markov trace that detects it.
 -/
 

@@ -1,0 +1,58 @@
+II, 4. Das Problem der A. 237
+
+5 L HH’ _ Hin
+
+(54) A= mas — ms
+—_ ARr+HN HAN — HR)
+
+3456f,5%,°
+
+— @u(4, B, CO) +YA-D-Gu(4,B, 0),
+3456 [G,, (4, B, 6)]®
+Neben (51), (52) habe ich dabei den Umstand verwendet, dass unter
+den gegebenen Grössen A, B, C, D das D allein von ungeradem
+Grade in den A, sowie, dass D® eine ganze Function von A, B, C
+ist. — Die ganzen Functionen @,s, @44, @, von A, B, C bleiben aus-
+zuwerthen, indem man auf die explieiten Werthe der in Betracht
+kommenden Grössen in den A,, A,, A, recurrirt. Die betreffende
+Rechnung ist natürlich etwas umständlich; ich unterlasse sie, weil sie
+keinerlei principielles Interesse bietet.
+
+Wir wenden uns jetzt zur Berechnung von P, oder vielmehr von
+P,. Die Form P, ist in den A’ von der ersten, in den A von der
+elften Dimension; wollen wir ein Verfahren, wie das eben bei Z, an-
+gewandte, benutzen, so werden wir P, vorab mit solchen nur von
+Ay, A, abhängigen Factoren behaften müssen, dass das entstehende
+Aggregat in den A, A’ gleichförmig die erste Dimension besitzt. Wir
+setzen dementsprechend:
+
+(55) 941 = A
+
+T,
+
+’
+
+und haben dann der Reihe nach:
+
+(56) a une 7 Ju
+_ PAHR+PRHT)+RHR—PRET)
+— 2 T, 7 7
+_D:@,(4, B, O+YA:G„(4, B, 0)
+u 2T,, (4, B,.C) 5
+
+wo die ganzen Functionen G,4, Gy, Is, auszuwerthen bleiben. —
+Tragen wir ein, so kommt:
+
+5 T, D:61.(4,B, 0) + VA:G,(4, B, 0)
+2) = TGnaBo j
+
+Wir suchen jetzt, wie verabredet, aus YA und P, die A’, A,.
+Die entstehenden Formeln lauten einfach:
+
+hl
+Mo—VAa HD
+
+Ah
+yHrVÄ ht Be ge
+
+(88)

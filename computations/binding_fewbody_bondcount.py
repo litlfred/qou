@@ -27,6 +27,9 @@ one Coulomb model). No tier change.
 Audit: docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-refute.md §Part 6
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from math import comb
 from pathlib import Path
@@ -73,9 +76,9 @@ from codata_constants import (
     AME_B_HE4_MEV_VALIDATION,
 )
 M_E = mp.mpf(str(_M_E_MEV))  # CODATA-2022 m_e (full precision; prior literal was 8 sig figs)
-ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (8.481821, 1, 3), "3He": (7.718058, 2, 3),
-       "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4), "6Li": (31.99464, 3, 6), "7Li": (39.24454, 3, 7),
-       "9Be": (58.16497, 4, 9), "12C": (92.16172, 6, 12)}
+ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (_NI.AME2020_B_H3_MEV, 1, 3), "3He": (_NI.AME2020_B_He3_MEV, 2, 3),
+       "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4), "6Li": (_NI.AME2020_B_Li6_MEV, 3, 6), "7Li": (_NI.AME2020_B_Li7_MEV, 3, 7),
+       "9Be": (_NI.AME2020_B_Be9_MEV, 4, 9), "12C": (_NI.AME2020_B_C12_MEV, 6, 12)}
 
 
 def qint(k):
@@ -145,7 +148,7 @@ def main() -> int:
     print(f"  {'iso':>5}{'A':>3}{'#bonds':>9}{'#bonds/A':>10}{'C(A,2)':>8}")
     for K, (B, Z, A) in ISO.items():
         nb = b_strong(B, Z, A) / (M_E * a_D(2) * w2)
-        coord[K] = float(nb / A)
+        coord[K] = mp.nstr(nb / A, 30)
         print(f"  {K:>5}{A:>3}{float(nb):>9.2f}{float(nb / A):>10.2f}{comb(A, 2):>8}")
     print("  → #bonds/A rises 0.5 (D) → plateau ~2.6-3.8 (A≥6): the saturation curve.")
     print("    ⁴He 3.28 (magic α; > 6 pairwise bonds ÷ 4 → needs n=3 term).\n")
@@ -164,12 +167,12 @@ def main() -> int:
             "~2.6-3.8 for A≥6). Synthesis: a_D=per-cluster energy, knot topology=cluster "
             "count; missing piece is geometric (bond-count), not an algebraic weight kernel. "
             "Weights anchored on D,T; no free fit.")
-        wb.add_data("w2_w3_anchored", {"w2": float(w2), "w3": float(w3)})
+        wb.add_data("w2_w3_anchored", {"w2": mp.nstr(w2, 30), "w3": mp.nstr(w3, 30)})
         wb.add_data("coordination_bonds_per_A", coord)
-        wb.add_data("chain_worst_err_pct", float(mx) * 100)
+        wb.add_data("chain_worst_err_pct", mp.nstr(mx * 100, 30))
         wb.add_assertion(
             name="fewbody_truncation_tames_overshoot",
-            computed=str(int(float(mx) * 100 < 100)), expected="1", tolerance=0,
+            computed=str(int(mx * 100 < 100)), expected="1", tolerance=0,
             source=(f"n_max=3 chain truncation worst |err| = {float(mx) * 100:.0f}% "
                     "(vs full-tower ~2e6%); residual is the geometric bond-count M_n(K)."))
         out = wb.save()

@@ -1,0 +1,29 @@
+28 I, 1. Die regulären Körper und die Gruppentheorie.
+
+wir U nennen wollen, hinzunehmen. Die 12 Drehungen des Tetraeders
+werden dann durch folgende Tabelle gegeben:
+
+1, 8, T, ST,
+
+U, SU, TU, STU,
+
+U?, SU?, TU?, STU?.
+
+Endlich bekommen wir die 24 Drehungen der Oktaedergruppe,
+indem wir den 12 hiermit aufgezählten Drehungen noch die anderen
+12 hinzufügen:
+
+v, 80, TV, STV,
+
+uVv, SUV, TUV, STUV,
+
+U?Vy, SU?V, TU?V, STU?V.
+“ Hier bedeutet V irgend eine Oktaederdrehung, die nicht in der
+Tetraedergruppe enthalten ist, z. B. eine Drehung von der Periode 4
+um eine der Oktaederdiagonalen.
+
+Wir schliessen hiermit diese vorläufigen Betrachtungen. Ihre Auf-
+gabe war, an relativ elementaren geometrischen Gebilden die Begriffe
+der Gruppentheorie in solcher Form einzuführen, dass die gruppen-
+theoretische Ueberlegung und die geometrische Anschauung fortwährend
+ineinander greifen.

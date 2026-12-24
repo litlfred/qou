@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic
 
 /-!
-# QOU.MathlibExt.PosSemidefDiagZero
+# PosSemidefDiagZero
 
 The "PSD with zero diagonal entry has zero row/column" lemma —
 the key Mathlib piece needed by the general spectral-reduction
@@ -53,7 +53,7 @@ diagonalised product `D · C` is zero when `tr(D · C) = 0`.
   decomposition" — that section was previously cited here in error.
 -/
 
-namespace QOU.MathlibExt.PosSemidefDiagZero
+namespace PosSemidefDiagZero
 
 open Matrix
 
@@ -209,4 +209,4 @@ theorem Matrix.PosSemidef.col_zero_of_diag_zero
   rw [h_sym]
   exact Matrix.PosSemidef.entry_zero_of_diag_zero hC h_diag j
 
-end QOU.MathlibExt.PosSemidefDiagZero
+end PosSemidefDiagZero

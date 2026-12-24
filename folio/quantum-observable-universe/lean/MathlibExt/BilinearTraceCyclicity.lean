@@ -25,7 +25,7 @@ the abstract Ocneanu-induction / character-decomposition argument supplies; this
 file does not close it, it reduces to it (honestly).
 -/
 
-namespace QOU.Machinery.BilinearTrace
+namespace BilinearTrace
 
 variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
@@ -222,4 +222,4 @@ theorem gram_symm_of_rep_decomp
 
 end Bridge
 
-end QOU.Machinery.BilinearTrace
+end BilinearTrace

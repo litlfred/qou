@@ -8,8 +8,8 @@ use rug::ops::Pow;
 use rug::Float;
 
 use crate::math::{
-    catalan, f_i64, f_str, pi, polylog3_real, q_int, qhankel_coulomb_shape_factor,
-    trace_poly_two_p, vol_4_1, vol_5_2, PrecisionConfig,
+    catalan, deriv_verified, f_i64, f_str, jacobian_passes, pi, polylog3_real, q_int,
+    qhankel_coulomb_shape_factor, trace_poly_two_p, vol_4_1, vol_5_2, PrecisionConfig,
 };
 
 /// Errors returned by `qou-values`.
@@ -30,9 +30,11 @@ impl fmt::Display for QouValueError {
         match self {
             Self::MuonPinOnHold => write!(
                 f,
-                "muon pin is ON HOLD per the 2026-11-28 owner ruling (pending lepton-word rederivation); \
-                 default evaluation is strictly proton-pinned. Pass `--allow-on-hold-muon-comparison` \
-                 only for explicit cross-anchor diagnostics."
+                concat!(
+                    "muon pin is ON HOLD per the 2026-11-28 owner ruling (pending lepton-word rederivation); ",
+                    "default evaluation is strictly proton-pinned. Pass `--allow-on-hold-muon-comparison` ",
+                    "only for explicit cross-anchor diagnostics."
+                )
             ),
             Self::UnknownObservable(k) => write!(f, "unknown observable or `:val[...]` key: `{k}`"),
             Self::InvalidParameter(msg) => write!(f, "invalid parameter: {msg}"),
@@ -56,46 +58,58 @@ pub enum PinMode {
 
 /// Authoritative CODATA-2022 and PDG-2024 calibration + validation constants (exact digit strings).
 pub mod codata_pdg {
+    //! CODATA and AME values come from `qou-constants` (generated from the KG library entries
+    //! `library/codata-*` and `library/ame-2020`); only PDG values, which have no KG dataset
+    //! yet, are still typed here (issue #11247).
+
+    /// The uncertainty string of a measured value (`"0"` for an exact one).
+    const fn sigma(c: qou_constants::CodataValue) -> &'static str {
+        match c.sigma {
+            Some(s) => s,
+            None => "0",
+        }
+    }
+
     // Three admissible calibration inputs (CAL-1 m_e, CAL-2 m_p/m_e <-> q_0, CAL-3 m_{pi+-})
-    pub const M_E_MEV: &str = "0.51099895069";
-    pub const M_E_SIGMA_MEV: &str = "0.00000000016";
+    pub const M_E_MEV: &str = qou_constants::codata::M_E_MEV.value;
+    pub const M_E_SIGMA_MEV: &str = sigma(qou_constants::codata::M_E_MEV);
 
-    pub const MASS_RATIO_P_E: &str = "1836.152673426";
-    pub const MASS_RATIO_P_E_SIGMA: &str = "0.000000032";
+    pub const MASS_RATIO_P_E: &str = qou_constants::codata::MP_OVER_ME.value;
+    pub const MASS_RATIO_P_E_SIGMA: &str = sigma(qou_constants::codata::MP_OVER_ME);
 
-    pub const M_PI_PM_MEV: &str = "139.57039";
-    pub const M_PI_PM_SIGMA_MEV: &str = "0.00018";
+    pub const M_PI_PM_MEV: &str = qou_constants::pdg2024::M_PI_PM_MEV.value;
+    pub const M_PI_PM_SIGMA_MEV: &str = sigma(qou_constants::pdg2024::M_PI_PM_MEV);
 
     // External comparison targets ONLY (never upstream model inputs)
-    pub const MASS_RATIO_MU_E: &str = "206.7682827";
-    pub const MASS_RATIO_MU_E_SIGMA: &str = "0.0000046";
-    pub const M_MU_SIGMA_MEV: &str = "0.0000023";
+    pub const MASS_RATIO_MU_E: &str = qou_constants::codata::MMU_OVER_ME.value;
+    pub const MASS_RATIO_MU_E_SIGMA: &str = sigma(qou_constants::codata::MMU_OVER_ME);
+    pub const M_MU_SIGMA_MEV: &str = sigma(qou_constants::codata::M_MU_MEV);
 
-    pub const M_P_EXP_MEV: &str = "938.27208943";
-    pub const M_P_EXP_SIGMA_MEV: &str = "0.00000029";
+    pub const M_P_EXP_MEV: &str = qou_constants::codata::M_P_MEV.value;
+    pub const M_P_EXP_SIGMA_MEV: &str = sigma(qou_constants::codata::M_P_MEV);
 
-    pub const M_N_EXP_MEV: &str = "939.56542194";
-    pub const M_N_EXP_SIGMA_MEV: &str = "0.00000048";
+    pub const M_N_EXP_MEV: &str = qou_constants::codata::M_N_MEV.value;
+    pub const M_N_EXP_SIGMA_MEV: &str = sigma(qou_constants::codata::M_N_MEV);
 
-    pub const DELTA_M_NP_EXP_MEV: &str = "1.29333251";
-    pub const DELTA_M_NP_EXP_SIGMA_MEV: &str = "0.00000038";
+    pub const DELTA_M_NP_EXP_MEV: &str = qou_constants::codata::M_N_MINUS_M_P_MEV.value;
+    pub const DELTA_M_NP_EXP_SIGMA_MEV: &str = sigma(qou_constants::codata::M_N_MINUS_M_P_MEV);
 
-    pub const M_TAU_OVER_M_E_CODATA22: &str = "3477.23";
-    pub const M_TAU_OVER_M_E_CODATA22_SIGMA: &str = "0.23";
-    pub const M_TAU_PDG24_MEV: &str = "1776.93";
-    pub const M_TAU_PDG24_SIGMA_MEV: &str = "0.09";
+    pub const M_TAU_OVER_M_E_CODATA22: &str = qou_constants::codata2022::MTAU_OVER_ME.value;
+    pub const M_TAU_OVER_M_E_CODATA22_SIGMA: &str = sigma(qou_constants::codata2022::MTAU_OVER_ME);
+    pub const M_TAU_PDG24_MEV: &str = qou_constants::pdg2024::M_TAU_MEV.value;
+    pub const M_TAU_PDG24_SIGMA_MEV: &str = sigma(qou_constants::pdg2024::M_TAU_MEV);
 
-    pub const M_K_PM_EXP_MEV: &str = "493.677";
-    pub const M_K_PM_EXP_SIGMA_MEV: &str = "0.013";
+    pub const M_K_PM_EXP_MEV: &str = qou_constants::pdg2024::M_K_PM_MEV.value;
+    pub const M_K_PM_EXP_SIGMA_MEV: &str = sigma(qou_constants::pdg2024::M_K_PM_MEV);
 
-    pub const ALPHA_EM_INV_CODATA22: &str = "137.035999177";
-    pub const ALPHA_EM_INV_CODATA22_SIGMA: &str = "0.000000021";
+    pub const ALPHA_EM_INV_CODATA22: &str = qou_constants::codata2022::ALPHA_INV.value;
+    pub const ALPHA_EM_INV_CODATA22_SIGMA: &str = sigma(qou_constants::codata2022::ALPHA_INV);
 
-    pub const RYDBERG_HC_EV_CODATA22: &str = "13.605693122990";
-    pub const RYDBERG_HC_EV_CODATA22_SIGMA: &str = "0.000000000015";
+    pub const RYDBERG_HC_EV_CODATA22: &str = qou_constants::codata2022::RYDBERG_HC_EV.value;
+    pub const RYDBERG_HC_EV_CODATA22_SIGMA: &str = sigma(qou_constants::codata2022::RYDBERG_HC_EV);
 
-    pub const RYDBERG_M_INV_CODATA22: &str = "10973731.568157";
-    pub const RYDBERG_M_INV_CODATA22_SIGMA: &str = "0.000012";
+    pub const RYDBERG_M_INV_CODATA22: &str = qou_constants::codata2022::RYDBERG_M_INV.value;
+    pub const RYDBERG_M_INV_CODATA22_SIGMA: &str = sigma(qou_constants::codata2022::RYDBERG_M_INV);
 
     // Exact 2019 SI definitions for h/e and hc:
     // h = 6.62607015e-34 J*s = 662607015e-42 J*s, e = 1.602176634e-19 C = 1602176634e-28 C
@@ -107,24 +121,24 @@ pub mod codata_pdg {
     pub const FERMI_GF_GEV_INV2: &str = "0.000011663788";
     pub const FERMI_GF_SIGMA_GEV_INV2: &str = "0.000000000006";
     // Note: master_atlas_jacobian_80dps.py reads NIST CODATA-2022 `Fermi coupling constant` = 1.1663787e-5 +- 6e-12
-    pub const FERMI_GF_NIST22_GEV_INV2: &str = "0.000011663787";
-    pub const FERMI_GF_NIST22_SIGMA_GEV_INV2: &str = "0.000000000006";
+    pub const FERMI_GF_NIST22_GEV_INV2: &str = qou_constants::codata2022::FERMI_GF_GEV_INV2.value;
+    pub const FERMI_GF_NIST22_SIGMA_GEV_INV2: &str = sigma(qou_constants::codata2022::FERMI_GF_GEV_INV2);
 
-    pub const PDG_MW_GEV: &str = "80.3692";
-    pub const PDG_MW_SIGMA_GEV: &str = "0.0133";
-    pub const PDG_MZ_GEV: &str = "91.1876";
-    pub const PDG_MZ_SIGMA_GEV: &str = "0.0021";
-    pub const PDG_MH_GEV: &str = "125.20";
-    pub const PDG_MH_SIGMA_GEV: &str = "0.11";
-    pub const PDG_GAMMA_Z_GEV: &str = "2.4955";
-    pub const PDG_GAMMA_Z_SIGMA_GEV: &str = "0.0023";
+    pub const PDG_MW_GEV: &str = qou_constants::pdg2024::M_W_GEV.value;
+    pub const PDG_MW_SIGMA_GEV: &str = sigma(qou_constants::pdg2024::M_W_GEV);
+    pub const PDG_MZ_GEV: &str = qou_constants::pdg2024::M_Z_GEV.value;
+    pub const PDG_MZ_SIGMA_GEV: &str = sigma(qou_constants::pdg2024::M_Z_GEV);
+    pub const PDG_MH_GEV: &str = qou_constants::pdg2024::M_H_GEV.value;
+    pub const PDG_MH_SIGMA_GEV: &str = sigma(qou_constants::pdg2024::M_H_GEV);
+    pub const PDG_GAMMA_Z_GEV: &str = qou_constants::pdg2024::GAMMA_Z_GEV.value;
+    pub const PDG_GAMMA_Z_SIGMA_GEV: &str = sigma(qou_constants::pdg2024::GAMMA_Z_GEV);
     pub const PDG_SIN2_THETA_W_MZ: &str = "0.23122";
     pub const PDG_SIN2_THETA_W_MZ_SIGMA: &str = "0.00004";
-    pub const PDG_TAU_N_S: &str = "878.4";
-    pub const PDG_TAU_N_SIGMA_S: &str = "0.5";
+    pub const PDG_TAU_N_S: &str = qou_constants::pdg2024::TAU_N_S.value;
+    pub const PDG_TAU_N_SIGMA_S: &str = sigma(qou_constants::pdg2024::TAU_N_S);
 
-    pub const B_HE4_AME20_MEV: &str = "28.2956624";
-    pub const B_HE4_AME20_SIGMA_MEV: &str = "0.0000008";
+    pub const B_HE4_AME20_MEV: &str = qou_constants::ame2020::B_4HE_MEV.value;
+    pub const B_HE4_AME20_SIGMA_MEV: &str = sigma(qou_constants::ame2020::B_4HE_MEV);
 }
 
 /// Dimensionless Borromean factor `F_Bor(q) = |tr_M(\beta_Bor, q)| [3]_q! / q^3`.
@@ -203,6 +217,8 @@ pub fn solve_q0_muon_gated(
 
 /// Form-B 4-topology Schwinger cubic `1/\alpha = T(q) + \alpha H(q)(1 - h^2 \alpha)`
 /// (`QOU.Archimedean.EmFermionLoopFourTopology`).
+///
+/// lean-ref: qou:QOU.Archimedean.EmFermionLoopFourTopology
 pub fn alpha_em_inv_form_b_at(q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -235,6 +251,8 @@ pub fn alpha_em_inv_form_b_at(q: &Float) -> Float {
 
 /// Conditional Form-C two-loop Bloch-`B_3(\mathbb{C})` trilogarithm cubic
 /// (`QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger`).
+///
+/// lean-ref: qou:QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger
 pub fn alpha_em_inv_form_c_at(q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -346,12 +364,17 @@ pub fn alpha_em_inv_cs_at(q: &Float) -> Float {
 }
 
 /// Conditional Bring–Schwinger electroweak crossing fixed point `N_v = v / m_p`
-/// (`QOU.StandardModel.ElectroweakBringSchwingerBridge`).
+/// (`QOU.StandardModel.ElectroweakBringSchwingerBridge`):
+/// `1/\alpha_v = T_{EW}(q) + \alpha_v H(q) (1 - h^2 \alpha_v)`, `h = q - 1/q`.
+/// The skein parameter `h^2` is the owner ruling of 2026-12-18 and the loop sign `+1` that of
+/// 2026-12-19; `_n_v_ew_at` in `master_atlas_jacobian_80dps.py` solves the same cubic.
+///
+/// lean-ref: qou:QOU.StandardModel.ElectroweakBringSchwingerBridge
 pub fn n_v_ew_at(q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
     let pi_v = pi(prec);
-    let hbar_q = &one - Float::with_val(prec, &one / q);
+    let h_skein = Float::with_val(prec, q - Float::with_val(prec, &one / q));
     let q2 = q_int(2, q);
     let t_ew = Float::with_val(prec, q * q_int(4, q))
         * q_int(6, q)
@@ -359,19 +382,18 @@ pub fn n_v_ew_at(q: &Float) -> Float {
         * Float::with_val(prec, &q2 / f_i64(prec, 2))
         + Float::with_val(prec, &one / &pi_v);
     let h_hab = Float::with_val(prec, &q2 / (f_i64(prec, 8) * &pi_v));
-    let c3 = Float::with_val(prec, &hbar_q * &hbar_q) * &h_hab;
+    let c3 = Float::with_val(prec, &h_skein * &h_skein) * &h_hab;
 
     let mut a_val = Float::with_val(prec, &one / &t_ew);
     let tol = f_i64(prec, 1) >> prec.saturating_sub(6);
     for _ in 0..30 {
         let a2 = Float::with_val(prec, &a_val * &a_val);
         let a3 = Float::with_val(prec, &a2 * &a_val);
-        let f_val = Float::with_val(prec, &c3 * &a3)
-            - Float::with_val(prec, &h_hab * &a2)
+        let f_val = Float::with_val(prec, &h_hab * &a2) - Float::with_val(prec, &c3 * &a3)
             + Float::with_val(prec, &t_ew * &a_val)
             - &one;
-        let fp_val = f_i64(prec, 3) * Float::with_val(prec, &c3 * &a2)
-            - f_i64(prec, 2) * Float::with_val(prec, &h_hab * &a_val)
+        let fp_val = f_i64(prec, 2) * Float::with_val(prec, &h_hab * &a_val)
+            - f_i64(prec, 3) * Float::with_val(prec, &c3 * &a2)
             + &t_ew;
         let step = f_val / fp_val;
         a_val -= &step;
@@ -415,14 +437,33 @@ pub fn e0_base_mev_at(m_e: &Float, q: &Float) -> Float {
     Float::with_val(prec, m_e / Float::with_val(prec, q * &q_minus_1))
 }
 
-/// Canonical tower-summed hadronic scale `E_0^{\mathrm{full}} = m_e / (q(q - 1)(1 - \hbar_q^2))`
-/// (`qbeta_e0.py::canonical`).
+/// Tower-summed order-zero scale `E_0^{\mathrm{full}} = m_e / (q(q - 1)(1 - \hbar_q^2))`.
+/// BACKUP since the owner ruling of 2026-12-04 (U-1 = class unit); the canonical scale is
+/// [`e0_class_unit_mev_at`] (`qbeta_e0.py::canonical`).
 pub fn e0_tower_mev_at(m_e: &Float, q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
     let hbar = &one - Float::with_val(prec, &one / q);
     let denom_tower = &one - Float::with_val(prec, &hbar * &hbar);
     e0_base_mev_at(m_e, q) / denom_tower
+}
+
+/// U-1 class factor `u = q(q + 1)/(q^4 + 1)`: the electron's rewrite share is `f = q(q - 1) u`.
+pub fn u1_class_factor_at(q: &Float) -> Float {
+    let prec = q.prec();
+    let one = f_i64(prec, 1);
+    let q2 = Float::with_val(prec, q * q);
+    let q4 = Float::with_val(prec, &q2 * &q2);
+    let num = Float::with_val(prec, q * Float::with_val(prec, q + &one));
+    Float::with_val(prec, num / Float::with_val(prec, &q4 + &one))
+}
+
+/// CANONICAL scale (owner ruling 2026-12-04, U-1 on the braid class): `m_e / f / (1 - \hbar_q^2)`
+/// with `f = q^2 (q^2 - 1)/(q^4 + 1)` the rewrite share of the electron's class mass
+/// (`QOU.Observations.E0BraidClassUnit`). Equals `e0_tower_mev_at / u`.
+pub fn e0_class_unit_mev_at(m_e: &Float, q: &Float) -> Float {
+    let prec = q.prec();
+    Float::with_val(prec, e0_tower_mev_at(m_e, q) / u1_class_factor_at(q))
 }
 
 /// Derived per-nat electron log-energy unit `m_e / (-\ln \tau_e)` (`\tau_e = q^3(q^4+1)/(q^2+1)^2`).
@@ -437,7 +478,27 @@ pub fn e0_electron_log_unit_mev_at(m_e: &Float, q: &Float) -> Float {
     Float::with_val(prec, m_e / (-tau_e.ln()))
 }
 
-/// Conditional pivotal `T^3` weight-trace base `Q_\beta^{\mathrm{base}}` on Borromean `V^3`.
+/// Covariant n–p unit `m_e [2]^2 / m_rw / (1 - \hbar_q^2)`, `m_rw = [2] q^{-2} (q - q^{-1})`
+/// (owner rulings 2026-12-07: premise H, "Wire K2, quantum [2]^2"); used only for the n–p cell.
+/// Port of `computations/qbeta/qbeta_e0.py::covariant_np_unit`; Lean `QOU.Nuclear.NPU1UnitCovariance`.
+pub fn covariant_np_unit_mev_at(m_e: &Float, q: &Float) -> Float {
+    let prec = q.prec();
+    let one = f_i64(prec, 1);
+    let q_inv = Float::with_val(prec, &one / q);
+    let hbar = Float::with_val(prec, &one - &q_inv);
+    let two = Float::with_val(prec, q + &q_inv);
+    let q_minus = Float::with_val(prec, q - &q_inv);
+    let m_rw = Float::with_val(prec, &two * &q_minus) / Float::with_val(prec, q * q);
+    let tower = Float::with_val(prec, &one - Float::with_val(prec, &hbar * &hbar));
+    let two_sq = Float::with_val(prec, &two * &two);
+    Float::with_val(prec, m_e * two_sq) / m_rw / tower
+}
+
+/// Conditional pivotal `T^3` weight-trace base `Q_\beta^{\mathrm{base}}` on Borromean `V^3`:
+/// `([2]^3 / 3) |eps_flavour(V^3)| * covariant_np_unit - m_e` (per-state normalisation, owner cards
+/// 2026-12-05; covariant n–p unit and reading R2 "it is m_n - m_p", owner 2026-12-07).
+/// Port of `_qbeta_base_mev_at` in `computations/master_atlas_jacobian_80dps.py` (same as
+/// `derived_masses.q_beta_scored_mev`); conditional on C1–C3 (`QOU.Nuclear.DecayConjectures`).
 pub fn q_beta_base_mev_at(m_e: &Float, q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -452,9 +513,10 @@ pub fn q_beta_base_mev_at(m_e: &Float, q: &Float) -> Float {
         - f_i64(prec, 3) * &q2
         + &one;
     let q2p1 = Float::with_val(prec, &q2 + &one);
-    let denom = Float::with_val(prec, &q4 * q2p1.pow(3));
+    let denom = Float::with_val(prec, &q4 * q2p1.clone().pow(3));
     let eps_flavour = (Float::with_val(prec, &q2 - &one) * poly / denom).abs();
-    eps_flavour * e0_tower_mev_at(m_e, q)
+    let per_state = Float::with_val(prec, q2p1.pow(3)) / (f_i64(prec, 3) * q.clone().pow(3));
+    Float::with_val(prec, per_state * eps_flavour * covariant_np_unit_mev_at(m_e, q)) - m_e
 }
 
 /// Exact `H_3(q)` 6x6 Frobenius Gram determinant `\det G_D(q)` at canonical Convention-D Markov
@@ -462,6 +524,8 @@ pub fn q_beta_base_mev_at(m_e: &Float, q: &Float) -> Float {
 /// `gram-matrix-dual`). Under the `N = 2` Temperley–Lieb `TL_3` quotient, the antisymmetric `(1^3)`
 /// sign representation spans a 1D radical, so `\det G_D(q) == 0` identically (`3.998e-17` in
 /// legacy float64 witnesses was IEEE rounding noise).
+///
+/// lean-ref: qou:QOU.Nuclear.GramSignature
 pub fn h3_gram_det_at(q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -721,6 +785,8 @@ pub fn eval_electroweak_bosons(m_e_mev: &Float, q: &Float, _m_pi_mev: &Float, vo
 
 /// Two-term weak-vertex traces `(t_1(q), t_{2,\mathrm{lep}}(q), 2 t_2 / t_1)` on `T(3,5) = (\sigma_0\sigma_1)^5`
 /// (`QOU.Nuclear.WeakVertexTwoTerm` / `weak_vertex_two_term_probe.py`).
+///
+/// lean-ref: qou:QOU.Nuclear.WeakVertexTwoTerm
 pub fn weak_vertex_two_term_at(q: &Float) -> (Float, Float, Float) {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -1000,6 +1066,8 @@ pub fn vsepr_c2h4_deg_at(q: &Float) -> Float {
 /// Ruled `T_3` colour-valence pair-cap bond count `t3_bond_count(A) = min(A(A-1)/2, 3 * floor(A/2))`
 /// (`QOU.MassTheory.NucleusBondValence`, PR `#9710` / `#9998`).
 /// Equals `0` for `A <= 1`, `1` for `A = 2`, and `3 * (A / 2)` for `A >= 3`.
+///
+/// lean-ref: qou:QOU.MassTheory.NucleusBondValence
 pub const fn t3_bond_count(a: u64) -> u64 {
     if a <= 1 {
         return 0;
@@ -1061,8 +1129,9 @@ pub fn load_he4_m3a_dimless_eigenvalue(prec: u32) -> Result<Float, QouValueError
     Ok(f_str(prec, eig_str).abs())
 }
 
-/// Cached precomputed MPFR context so single-observable queries finish in `< 5 ms`
-/// and full-registry evaluations (`all`, ~50 observables + Jacobians) finish in `< 20 ms`.
+/// Cached precomputed MPFR context. With the certified two-pass Jacobian, a single-observable
+/// query takes `~40 ms` and the full registry (`all`, ~50 observables + Jacobians) `~2.6 s` at
+/// 80 dps, dominated by `f_coulomb_qhankel` at the elevated passes.
 pub struct SubstrateContext {
     pub cfg: PrecisionConfig,
     pub pin_mode: PinMode,
@@ -1081,6 +1150,7 @@ pub struct SubstrateContext {
     pub q0_muon_opt: Option<Float>,
     f_qhankel_cache: std::sync::OnceLock<Float>,
     he4_m3a_cache: std::sync::OnceLock<Option<Float>>,
+    jacobian_ctx_cache: std::sync::OnceLock<Vec<SubstrateContext>>,
 }
 
 impl SubstrateContext {
@@ -1097,8 +1167,37 @@ impl SubstrateContext {
             .as_ref()
     }
 
+    /// Lazily build and cache one proton-pinned context per elevated-precision Jacobian pass
+    /// (`jacobian_passes(cfg.output_dps)`), so `registry::evaluate_spec` can difference every
+    /// observable at `(200 dps, h = 1e-40|x|)` and `(260 dps, h = 1e-52|x|)` (at 80 output digits).
+    /// These contexts carry no `dq0_drp` / `q0_proton_sigma` (set to NaN): only their anchors
+    /// (`q_0^{(p)}`, `Vol(4_1)`, `Vol(5_2)`, `m_e`, `m_{\pi^\pm}`) are read.
+    pub fn jacobian_pass_contexts(&self) -> &[SubstrateContext] {
+        self.jacobian_ctx_cache.get_or_init(|| {
+            jacobian_passes(self.cfg.output_dps)
+                .iter()
+                .map(|pass| {
+                    Self::build_inner(
+                        PrecisionConfig::exact_work_dps(pass.dps),
+                        PinMode::ProtonDefault,
+                        false,
+                    )
+                    .expect("elevated-precision proton context for the Jacobian passes")
+                })
+                .collect()
+        })
+    }
+
     /// Build the proton-pinned MPFR substrate context at `cfg` precision.
     pub fn build(cfg: PrecisionConfig, pin_mode: PinMode) -> Result<Self, QouValueError> {
+        Self::build_inner(cfg, pin_mode, true)
+    }
+
+    fn build_inner(
+        cfg: PrecisionConfig,
+        pin_mode: PinMode,
+        certify_dq0: bool,
+    ) -> Result<Self, QouValueError> {
         let prec = cfg.prec_bits;
         let dprec = prec + 256;
         let v41_hi = vol_4_1(dprec);
@@ -1115,25 +1214,29 @@ impl SubstrateContext {
         let q_p_hi = solve_q0_proton(&r_p_hi, &v41_hi, dprec);
         let q_p = Float::with_val(prec, &q_p_hi);
 
-        // Implicit derivative dq_0^(p) / d(m_p/m_e) = 1 / Phi_p'(q_0^(p)) evaluated at dprec = prec + 256 bits
-        // with eps1 = 1e-50 so O(eps1^2) = 1e-100 AND >135 digits survive subtraction (>100 true sig figs).
-        let eps1 = f_str(dprec, "1e-50");
-        let h1 = Float::with_val(dprec, &q_p_hi * &eps1);
-        let dphi_1 = (proton_ratio_phi_at(&Float::with_val(dprec, &q_p_hi + &h1), &v41_hi)
-            - proton_ratio_phi_at(&Float::with_val(dprec, &q_p_hi - &h1), &v41_hi))
-            / (f_i64(dprec, 2) * &h1);
-
-        let eps2 = f_str(dprec, "1e-44");
-        let h2 = Float::with_val(dprec, &q_p_hi * &eps2);
-        let dphi_2 = (proton_ratio_phi_at(&Float::with_val(dprec, &q_p_hi + &h2), &v41_hi)
-            - proton_ratio_phi_at(&Float::with_val(dprec, &q_p_hi - &h2), &v41_hi))
-            / (f_i64(dprec, 2) * &h2);
-
-        let deriv_agree_hi =
-            Float::with_val(dprec, &dphi_1 - &dphi_2).abs() / dphi_1.clone().abs();
-        let deriv_agree = Float::with_val(prec, deriv_agree_hi);
-        let dq0_drp = Float::with_val(prec, f_i64(dprec, 1) / dphi_1);
-        let sigma_qp = Float::with_val(prec, dq0_drp.clone().abs() * &sigma_rp);
+        // Implicit derivative dq_0^(p) / d(m_p/m_e) = 1 / Phi_p'(q_0^(p)), with Phi_p' from the
+        // same two elevated-precision 4th-order stencils as every Jacobian entry
+        // (`math::deriv_verified`, passes `jacobian_passes(output_dps)`); the passes must agree to
+        // 10^-(output_dps + 10) relative (asserted in the emitted witness), which certifies every
+        // serialized digit of q0_proton_sigma. Port of master_atlas_jacobian_80dps.py (qou-zl0p).
+        let (dq0_drp, sigma_qp, deriv_agree) = if certify_dq0 {
+            let passes = jacobian_passes(cfg.output_dps);
+            let vols: Vec<Float> = passes
+                .iter()
+                .map(|ps| vol_4_1(PrecisionConfig::exact_work_dps(ps.dps).prec_bits))
+                .collect();
+            let (dphi, rel) = deriv_verified(
+                &passes,
+                |i| Float::with_val(PrecisionConfig::exact_work_dps(passes[i].dps).prec_bits, &q_p_hi),
+                |i, x| proton_ratio_phi_at(x, &vols[i]),
+            );
+            let dq0_drp = Float::with_val(prec, Float::with_val(dphi.prec(), dphi.recip_ref()));
+            let sigma_qp = Float::with_val(prec, dq0_drp.clone().abs() * &sigma_rp);
+            (dq0_drp, sigma_qp, Float::with_val(prec, rel))
+        } else {
+            let nan = Float::with_val(prec, rug::float::Special::Nan);
+            (nan.clone(), nan.clone(), nan)
+        };
 
         let q0_muon_opt = if pin_mode == PinMode::AllowOnHoldMuonComparison {
             let r_mu = f_str(prec, codata_pdg::MASS_RATIO_MU_E);
@@ -1160,6 +1263,7 @@ impl SubstrateContext {
             q0_muon_opt,
             f_qhankel_cache: std::sync::OnceLock::new(),
             he4_m3a_cache: std::sync::OnceLock::new(),
+            jacobian_ctx_cache: std::sync::OnceLock::new(),
         })
     }
 }

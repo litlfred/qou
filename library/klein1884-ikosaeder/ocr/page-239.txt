@@ -1,0 +1,44 @@
+230 II, 4. Das Problem der A.
+
+und dass in Bezug auf diesen Kegelschnitt jedem Punkte B,, B,, B,
+eine gerade Linie, nämlich die zugehörige Polare:
+2B,.Ay + By-Ay +B,-Ay = 0,%)
+in covarianter Weise zugeordnet ist. Wenn also folgende Formeln:
+(86) B,= 9 (Aı, Ay, Ay), Bı = Pı (Ay, Ar, Ay), Be = 95 (Ay, Ay, A,)
+die B den A cogredient oder contragredient zuordnen, so wird die aus
+ihnen abgeleitete Form:
+(37) FA, Ay As; An, Ay, Ay)= 29 An + PA + PAY,
+sofern wir die A ebenso substituiren, wie die B, invariant sein. Umge-
+kehrt, sobald F in dem erwähnten Sinne invariant ist, sind:
+i 1 öF or oF
+(88) B=y m Bein Bi
+Formeln der von uns gesuchten Beschaffenheit.
+Wir bemerken jetzt, dass jedes F sich aus dreien, die linear un-
+abhängig sind, in der Form zusammensetzen lässt:
+(89) F=RF+RR+ R,F,,
+wo die R,, R,, R, rationale Functionen der von A,, A,, A, allein ab-
+hängigen invarianten Formen, d. h. rationale Functionen der A, B,
+0, D sind. Umgekehrt werden wir, sobald wir R,, R,, R, als solche
+rationale Functionen annehmen, aus (39) immer eine Form F der
+gewünschten Art gewinnen, wobei wir es in der Hand haben, sofern
+wir darauf Werth legen, F zu einer homogenen Function der A,,
+A,, A, zu machen. Alles kommt also darauf an, nur noch in beiden
+Fällen drei, in den A möglichst niedrige Formen F,, Fy, F, zu finden.
+Im cogredienten Falle erledigen wir diese Aufgabe direct durch
+Polarenbildung, denen wir die niedersten, bloss A enthaltenden inva-
+rianten Formen, d. h. A, B, CO, unterwerfen. Wir werden nämlich setzen:
+FR=2A, Ay +A, A HA, Ay,
+oB 2 oB ‚ oB ‚
+(40) Ba At At A
+4 ‚ [4 ‚ oc ‚
+BR=an'Nh Er aa N + FI
+Im contragredienten Falle dagegen recurriren wir noch einmal auf
+das Uebertragungsprincip des & 2. Wir werden uns zunächst drei
+
+Formen
+(Ay, Ay; kr Me)
+
+verschaffen, welche, bei contragredienten Ikosaedersubstitutionen in-
+variant, in den # vom zweiten, in den A von möglichst niederem,
+
+*) Ay, A,', A, bedeuten hier die laufenden Punktcoordinaten.

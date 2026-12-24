@@ -39,6 +39,9 @@ is clean.
 Output: `no-free-parameter-certificate.witness.json`.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import ast
@@ -432,7 +435,7 @@ def self_test() -> int:
         (1e6, True), (1e9, True), (1e-9, True),      # unit conversions
         (0.5, True), (1.0, True), (1.5, True), (2.0, True), (8.0, True),
         (4.73124891, False),                          # a fitted constant
-        (0.1723456, False), (2.718281828, False),     # ditto
+        (0.1723456, False), (_NI.E_EULER, False),     # ditto
         (12.5, False),                                # half-odd beyond the bound
         (137.036, False),                             # a plausible-looking fit
         (23.5, False),                                # would have passed at |n|<=48

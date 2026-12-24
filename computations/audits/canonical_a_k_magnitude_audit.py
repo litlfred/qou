@@ -43,6 +43,9 @@ binding energy for compounds. This script audits whether:
 Output: canonical-a-k-magnitude-audit.witness.json
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 # Path bridge (subdirectory refactor — Phase 2, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
@@ -53,6 +56,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _sys, _Path, _bridge
 
 import json
@@ -132,18 +136,18 @@ CANONICAL_A_K = {
 M_CODATA = {
     "p":    M_P_MEV_VALIDATION,  # noqa: P31 — audit-only comparison value (6Li sweep dict; not in `_VALIDATION` registry)
     "n":    M_N_MEV_VALIDATION,  # noqa: P31 — audit-only comparison value
-    "D":   1875.61294257,
-    "T":   2808.92113298,
-    "3He": 2808.39160743,
-    "4He": 3727.379378,
-    "6Li": 5601.518600,
+    "D":   _NI.AME2020_NUCLEAR_MASS_H2_MEV,
+    "T":   _NI.AME2020_NUCLEAR_MASS_H3_MEV,
+    "3He": _NI.AME2020_NUCLEAR_MASS_He3_MEV,
+    "4He": _NI.AME2020_NUCLEAR_MASS_He4_MEV,
+    "6Li": _NI.AME2020_NUCLEAR_MASS_Li6_MEV,
 }
 B_CODATA = {
     "D":   AME_B_DEUTERON_MEV_VALIDATION,
     "T":   AME_B_TRITIUM_MEV_VALIDATION,
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
-    "6Li": 31.994576,
+    "6Li": _NI.AME2020_B_Li6_MEV,
 }
 
 
@@ -230,7 +234,7 @@ def main() -> int:
     print()
     print(f"  {'atom':<6} {'Z':>2} {'N':>2} {'disjoint':<14} {'·a_k':<14} {'expected':<14}")
 
-    atom_zn = {"3H": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+    atom_zn = {_lab: _nuclide(_lab).zn for _lab in ("3H", "3He", "4He")}
     for atom_label, (Z, N) in atom_zn.items():
         canonical_key = atom_label.replace("3", "³").replace("4", "⁴")
         a_k = CANONICAL_A_K.get(canonical_key)

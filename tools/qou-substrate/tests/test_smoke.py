@@ -6,7 +6,7 @@ import json
 def test_package_importable():
     """Top-level import must succeed and expose __version__."""
     import qou_substrate
-    assert qou_substrate.__version__ == "0.1.0"
+    assert isinstance(qou_substrate.__version__, str)  # value checked in test_public_api.py
 
 
 def test_substrate_constants_have_expected_values():
@@ -107,13 +107,13 @@ def test_precision_set_compute_dps():
     from qou_substrate import set_compute_dps, COMPUTE_DPS
     from mpmath import mp
     set_compute_dps()
-    assert mp.dps == COMPUTE_DPS
+    assert COMPUTE_DPS == mp.dps
     set_compute_dps()
-    assert mp.dps == COMPUTE_DPS
+    assert COMPUTE_DPS == mp.dps
     set_compute_dps(80)
-    assert mp.dps == 80
+    assert 80 == mp.dps
     set_compute_dps()
-    assert mp.dps == COMPUTE_DPS
+    assert COMPUTE_DPS == mp.dps
 
 
 def test_precision_fmt_short_circuits_non_mpf():

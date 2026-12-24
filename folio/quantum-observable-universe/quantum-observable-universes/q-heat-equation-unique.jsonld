@@ -12,7 +12,7 @@
   ],
   "label": "prop:q-heat-equation-unique",
   "kind": "proposition",
-  "title": "Uniqueness of solutions of the $q$-heat equation",
+  "title": "Uniqueness of the formal solution of the $q$-heat equation, component by component",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-heat-equation-exists"
   ],
@@ -23,7 +23,7 @@
     "uniqueness",
     "q-heat-equation"
   ],
-  "leanRef": "qou:QOU.QHeatEquation.unique_solution",
+  "leanRef": "qou:QOU.QHeatEquation.exists_unique",
   "text": "q-heat-equation-unique.md",
   "leanSource": "q-heat-equation-unique.lean",
   "provenance": "authored"

@@ -1,5 +1,6 @@
 import QOU.MassTheory.BridgeADeligneGauge
 import QOU.Transcendental.MassTheory.KohnoAssembly
+import QOU.Transcendental.MassTheory.KohnoAssembly.KzConjJimboComplexSigma
 
 /-!
 # Bridge A, route B, on the KZ connection (mass-pipeline gap 3)
@@ -34,7 +35,7 @@ No hypothesis is placed on the Lagrangian connection beyond its monodromy.
 
 namespace QOU.Mass.BridgeADeligneKZ
 
-open QOU.Mass.BridgeADeligneGauge QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy
+open QOU.Mass.BridgeADeligneGauge QOU.Mass.KohnoAssembly _root_.KZHolonomy
 open QOU.IwahoriHecke.TensorEmbed QOU.MathlibExt.Braid QOU.SchurWeyl
 open Complex
 

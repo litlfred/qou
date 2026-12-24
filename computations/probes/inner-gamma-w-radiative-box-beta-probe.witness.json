@@ -1,0 +1,384 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-19T11:56:01.163983+00:00",
+  "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "assertions": [
+    {
+      "name": "stage_t2_radiative_kln_born_and_atomic_symbolic_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift (Stage-T2 [CommRing R] identities)"
+    },
+    {
+      "name": "lean_cleared_born_and_ft_tau_ratio_identities_85dps",
+      "computed": "2.10174321812191247151076149397e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "axialMinusVectorBornSym3Cleared_eq_pos_poly & neutron_ft_product_cancels_couplings_and_inner_box"
+    },
+    {
+      "name": "zero_fit_inner_delta_rv_within_2sigma_marciano_sirlin2006",
+      "computed": "1.2428528193743384117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "2",
+      "source": "Marciano-Sirlin PRL 96 (2006) 032002 (0.02361 +- 0.00038; QOU zero-fit 0.0231377, -1.24 sigma)"
+    },
+    {
+      "name": "tau_n_sym3_residual_cut_over_3x_and_shared_g_under_1pct",
+      "computed": "0.47767047283801800354",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1",
+      "source": "PDG 2024 tau_n = 878.4 +- 0.5 s (+4.29% outer -> +1.41% Sym^3 full; +0.020% / -0.48% shared-G)"
+    },
+    {
+      "name": "superallowed_ft_rad_under_1pct_and_ht_implied_vud_under_0p1pct",
+      "computed": "0.95107331552227526355",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1",
+      "source": "Hardy-Towner PRC 102 (2020) 045501 Ft = 3072.27 +- 0.72 s (+1.34% tree -> -0.95% rad; implied |V_ud| +0.067%)"
+    },
+    {
+      "name": "beta_plus_atomic_electron_binding_strictly_reduces_phase_space_all_8_emitters",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "betaPlus_atomic_shift_lowers_endpoint_and_sargent5 across 34Cl..74Rb (-0.200% to -0.295%)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 16,
+  "computation": "inner-gamma-w-radiative-box-beta-probe",
+  "scriptFile": "inner_gamma_w_radiative_box_beta_probe.py",
+  "scriptHash": "df9f2807d1b3",
+  "scriptCommitSha": "364642bd5ac00e2bc273d5068d21136ccdeb319a",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 60,
+    "guard_digits": 35,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/inner_gamma_w_radiative_box_beta_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/inner_gamma_w_radiative_box_beta_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit probe for QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean: Bring-Schwinger inner gamma-W radiative box Delta_R^V(q_0) = 0.0231377 (-1.24 sigma vs Marciano-Sirlin 2006), constituent SU(6) elastic Born axial dressing delta_RC^lambda = +0.307%, Sirlin (1967) KLN relativistic outer average, Roberts-Thomas-Fermi opposite-sign atomic electron-binding shift across 8 superallowed 0+ -> 0+ beta+ emitters, free-neutron tau_n (916.04 s -> 890.80 s [+1.41%] on Sym^3; 898.90 s -> 878.58 s [+0.020%] / 874.20 s [-0.48%] on shared-G), and superallowed Ft (3113.46 s [+1.34%] -> 3043.05 s [-0.95%], implied |V_ud| +0.067%).",
+  "contentBlock": "prop:inner-gamma-w-radiative-box-beta-shift",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true
+  },
+  "data": {
+    "calibration_and_electroweak_scales": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "dq0_drpe_analytic": "-0.00014736020971631772045064887794869852",
+      "alpha_em_inv_form_b": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+      "alpha_over_2pi": "0.001161409732521841290269772747502523731415945823236729997400110071975232573027855093835",
+      "N_v_bring_schwinger": "262.4181688586061895574298308804507962939006186318392877808057344166506292676823873398",
+      "v_weak_GeV": "246.2196435986568216065068806876863802642485875995609058112558555551106842139765471553",
+      "K_beta_s": "5968.862705634497690842917612916821419654804223293526769306861323847492688741367307724",
+      "r_zw_plancherel_dressed": "1.134806998805784202477448134814008819771117881395075783624738033963151602313670754418",
+      "sin2_thetaW_plancherel": "0.2234740228021060312613284474229852805928914045449397436443563452787769862402089556136",
+      "MW_L0_tree_GeV": "78.8618164230353800900269326583",
+      "MZ_L0_tree_GeV": "89.4929412153974835801109185120",
+      "MW_L2_sirlin_1step_GeV": "80.2396723974222433159779787556",
+      "MZ_L2_sirlin_1step_GeV": "91.0565418184780593056391266175",
+      "MZ_over_mp_L2": "97.04705366868000284060730725568062154481812525652779735213919284512695890048430655613",
+      "mA_two_pion_threshold_GeV": "1.21741286942732424736394000000",
+      "mA_over_mp_two_pion": "1.297505151379248621238660278117297322856970673692308810096967001488060581922070221379",
+      "g_A_sym3_zero": "1.254503522086609002656298919367060229716959331458174468876713595170541328317468677553",
+      "g_A_shared_g_qcg": "1.268914792763757811156455461341652964811229192124332769282197099716273578933368445721",
+      "V_ud_cayley": "0.9790596960504208106453431438080055572355900403342891462087161881235673950709757241751",
+      "V_ud_sq_cayley": "0.9585578884303423830875487025308339549607347931612735024382226231424314361916691585115"
+    },
+    "stage_t2_symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "kln_L2_infrared_coeff": 0,
+      "sirlin1967_outer_moments_exact": {
+        "norm": "1",
+        "ln_2Em_coeff": "-3",
+        "rational_const": "81/10",
+        "pi2_coeff": "-4/3"
+      },
+      "constituent_sachs_moments_nuclear_magnetons": {
+        "mu_p_0": 3,
+        "mu_n_0": -2,
+        "isoscalar_sum_G_MS": 1,
+        "isovector_diff_G_MV": 5,
+        "hayen_spin_born_sum_2mu_p": 6
+      },
+      "born_sym3_cleared_factorization": "3 * (29 * h^4 + 282 * h^2 + 639)",
+      "roberts_tf_virial_constant_formula": "1225 / (144 * (12 * pi)^(2/3))"
+    },
+    "inner_gamma_w_radiative_box": {
+      "C_Born_vector_sym3": "0.9408776415649567519922241895252951722877194985936308516575351963779059962381015081645",
+      "C_Born_axial_sym3": "3.587076417701222594902342251256971682100801608920258959359530077927156760544007475014",
+      "C_Born_vector_shared_g": "0.9516860945728183583673415960062397236084218940932495769616478247872051842000263342910",
+      "C_Born_axial_shared_g": "3.546337410251780800364290403407825020688616316392647704753497124249575726907256511544",
+      "Delta_R_V_qou_pred": "0.02313771592863775140355638844891637647907023513251856498063597677367358227745316862397",
+      "Delta_R_V_qou_sigma_pred": "3.43439375883414241291505826379e-10",
+      "Delta_R_V_tree_MZ_sensitivity": "0.0230572492851879347821202758554",
+      "Delta_R_V_pure_UV_4ln_MZ_mp": "0.0212547084192752777982260120472",
+      "Delta_R_V_qratio_mA_sensitivity": "0.0229587986813181182896501123158",
+      "Delta_R_V_marciano_sirlin2006_exp": "0.02361",
+      "Delta_R_V_marciano_sirlin2006_pull_sigma": "-1.2428528193743384117",
+      "Delta_R_V_seng2018_disp": "0.02467",
+      "Delta_R_V_seng2018_pull_sigma": "-6.9649275971011299838",
+      "delta_RC_lambda_born_sym3": "0.003073321012792044291744236815687395400375503195374748870929099401932770070430774879889",
+      "delta_RC_lambda_born_sym3_pct": "0.3073321012792044291744237",
+      "delta_RC_lambda_born_shared_g": "0.003013453290530147358171815060056984466941084233448628733140519911012245210345174321464",
+      "delta_RC_lambda_born_shared_g_pct": "0.3013453290530147358171815",
+      "lambda_dressed_sym3": "1.258359014121659406541632625424753395045016612731309424160602308140267990655533338728",
+      "lambda_dressed_shared_g": "1.272738608221414137150376923149433795586761407589490951927198895659800129743657071192"
+    },
+    "free_neutron_lifetime_matrix": {
+      "delta_out_sirlin_model": "0.015035062362373609601325903781400000",
+      "total_radiative_factor_1p_dout_1p_drv_minus_1": "0.0385206552929213148117659059231",
+      "tau_n_exp_pdg2024_s": "878.4",
+      "tau_n_exp_pdg2024_unc_s": "0.5",
+      "sym3_5_over_3_axial_arm": {
+        "outer_only_baseline": {
+          "lambda_eff": "1.254503522086609002656298919367060229716959331458174468876713595170541328317468677553",
+          "lambda_rel_pct_vs_pdg": "-1.638425428366865088889845",
+          "lambda_pull_sigma_vs_pdg": "-16.074213779531536418",
+          "tau_n_pred_s": "916.0447412001989009759164282331319118953266523056526693513728139631188717166405146505",
+          "rel_err": "0.0428560350639787124042764437991",
+          "rel_pct": "4.285603506397871240427644",
+          "pull_exp_sigma": "75.289482400397801952"
+        },
+        "outer_plus_inner_delta_rv": {
+          "lambda_eff": "1.254503522086609002656298919367060229716959331458174468876713595170541328317468677553",
+          "lambda_rel_pct_vs_pdg": "-1.638425428366865088889845",
+          "lambda_pull_sigma_vs_pdg": "-16.074213779531536418",
+          "tau_n_pred_s": "895.3288760045002414913653832233422189163917517556266803253672787233987488803083395173",
+          "rel_err": "0.0192723998229738632643048533963",
+          "rel_pct": "1.927239982297386326430485",
+          "pull_exp_sigma": "33.857752009000482983"
+        },
+        "outer_plus_inner_plus_born_delta_rc_lambda": {
+          "lambda_eff": "1.258359014121659406541632625424753395045016612731309424160602308140267990655533338728",
+          "lambda_rel_pct_vs_pdg": "-1.336128734384553352545662",
+          "lambda_pull_sigma_vs_pdg": "-13.108450675646610353",
+          "tau_n_pred_s": "890.8035052634444031111360533230265588426172961985918276282239517652487783132207220410",
+          "rel_err": "0.0141205661013711328678689131637",
+          "rel_pct": "1.412056610137113286786891",
+          "pull_exp_sigma": "24.807010526888806222"
+        },
+        "error_reduction_factor_vs_outer": "3.03500828198505"
+      },
+      "shared_g_qcg_axial_arm": {
+        "outer_only_baseline": {
+          "lambda_eff": "1.268914792763757811156455461341652964811229192124332769282197099716273578933368445721",
+          "lambda_rel_pct_vs_pdg": "-0.5084841803545702402026453",
+          "lambda_pull_sigma_vs_pdg": "-4.9886209509555298796",
+          "tau_n_pred_s": "898.9040407893668992636955764392004744580294882996729791418843296737193532457778930738",
+          "rel_err": "0.0233424872374395483420942354727",
+          "rel_pct": "2.334248723743954834209424",
+          "pull_exp_sigma": "41.008081578733798527"
+        },
+        "outer_plus_inner_delta_rv": {
+          "lambda_eff": "1.268914792763757811156455461341652964811229192124332769282197099716273578933368445721",
+          "lambda_rel_pct_vs_pdg": "-0.5084841803545702402026453",
+          "lambda_pull_sigma_vs_pdg": "-4.9886209509555298796",
+          "tau_n_pred_s": "878.5758034278779770432546345194237511616226702967716537969749520319420086452825913341",
+          "rel_err": "0.000200140514433033974561287021202",
+          "rel_pct": "0.02001405144330339745612870",
+          "pull_exp_sigma": "0.35160685575595408651"
+        },
+        "outer_plus_inner_plus_born_delta_rc_lambda": {
+          "lambda_eff": "1.272738608221414137150376923149433795586761407589490951927198895659800129743657071192",
+          "lambda_rel_pct_vs_pdg": "-0.2086711446280275089872257",
+          "lambda_pull_sigma_vs_pdg": "-2.0472244450660483459",
+          "tau_n_pred_s": "874.2041425665908498568662554292516557404208918429211181713794748218651714630099645802",
+          "rel_err": "-0.00477670472838018003544369828182",
+          "rel_pct": "-0.4776704728380180035443698",
+          "pull_exp_sigma": "-8.3917148668183002863"
+        },
+        "error_reduction_factor_inner_vs_outer": "116.630494847908"
+      },
+      "borromean_diquark_qbeta_and_hydrogen_atomic_shift": {
+        "q_beta_bare_borromean_MeV": "0.790397348498538968993322965574",
+        "hydrogen_Be1_rydberg_eV": "13.59828727413979752375066",
+        "q_beta_atomic_borromean_MeV": "0.790410946785813108790846716231",
+        "f0_bare_borromean": "1.703836825084362907513311"
+      }
+    },
+    "superallowed_00_and_atomic_electron_binding": {
+      "Ft_exp_hardy_towner2020_s": "3072.27",
+      "Ft_exp_hardy_towner2020_unc_s": "0.72",
+      "Ft_tree_pred_s": "3113.459696945705150559260614526104384117776565672221913175515986521906680347326836955",
+      "Ft_tree_rel_pct": "1.340692613139637810454830",
+      "Ft_tree_pull_sigma": "57.207912424590486888",
+      "Ft_rad_pred_s": "3043.050459849203793760391044624161976076838128884726489773029414637375685084969459396",
+      "Ft_rad_rel_pct": "-0.9510733155222752635546015",
+      "Ft_rad_pull_sigma": "-40.582694653883619777",
+      "Ft_rad_pure_UV_pred_s": "3048.66129015434300569912313622",
+      "Ft_rad_pure_UV_rel_pct": "-0.7684451511636996195281295",
+      "Ft_error_reduction_factor_tree_to_rad": "1.40966273709762",
+      "implied_ckm_Vud_from_hardy_towner_and_qou_box": {
+        "V_ud_implied_tree_no_box": "0.985600935081331623994930048104",
+        "V_ud_implied_tree_rel_pct_vs_pdg": "1.2191197848820128778",
+        "V_ud_implied_with_qou_Delta_R_V": "0.9743927853487255852675137707801238580810193996704925305921534657423528529402485346486",
+        "V_ud_implied_rel_pct_vs_pdg": "0.06806664565388611499222277",
+        "V_ud_implied_pull_sigma_vs_pdg": "2.1380172539535008629",
+        "first_row_unitarity_sum_with_pdg_Vus": "0.9997562762396476135807450"
+      },
+      "roberts_thomas_fermi_virial_c_TF": "0.7566345772293287553065369541812670226310381695603870537390920022262818815477165426000",
+      "eight_ground_state_00_beta_plus_emitters": [
+        {
+          "emitter": "34Cl",
+          "Z_parent": 17,
+          "N_parent": 17,
+          "Z_daughter": 16,
+          "Q_EC_AME2020_MeV": "5.49160300000000000",
+          "delta_Be_Roberts_TF_keV": "2.01815771993705331",
+          "Q_beta_plus_atomic_MeV": "4.46960509862000000",
+          "Q_beta_plus_bare_nuclear_MeV": "4.47162325633993705",
+          "W0_atomic": "9.74679897597579938",
+          "f0_atomic": "2784.4733063136856720",
+          "f0_bare_nuclear": "2790.2347420322675913",
+          "atomic_phase_space_shift_pct": "-0.2064856992779603",
+          "sirlin1967_rel_outer_delta_R_pct": "0.9960891347826858",
+          "total_outer_plus_inner_dressing": "0.033329079550866652620"
+        },
+        {
+          "emitter": "34Ar",
+          "Z_parent": 18,
+          "N_parent": 16,
+          "Z_daughter": 17,
+          "Q_EC_AME2020_MeV": "6.06179300000000000",
+          "delta_Be_Roberts_TF_keV": "2.18285035178840237",
+          "Q_beta_plus_atomic_MeV": "5.03979509862000000",
+          "Q_beta_plus_bare_nuclear_MeV": "5.04197794897178840",
+          "W0_atomic": "10.8626329698227036",
+          "f0_atomic": "4835.4932934855898493",
+          "f0_bare_nuclear": "4845.1657830612734775",
+          "atomic_phase_space_shift_pct": "-0.1996317568636909",
+          "sirlin1967_rel_outer_delta_R_pct": "0.9583236404495913",
+          "total_outer_plus_inner_dressing": "0.032942686534737870564"
+        },
+        {
+          "emitter": "42Sc",
+          "Z_parent": 21,
+          "N_parent": 21,
+          "Z_daughter": 20,
+          "Q_EC_AME2020_MeV": "6.42629000000000000",
+          "delta_Be_Roberts_TF_keV": "2.69549122450117633",
+          "Q_beta_plus_atomic_MeV": "5.40429209862000000",
+          "Q_beta_plus_bare_nuclear_MeV": "5.40698758984450118",
+          "W0_atomic": "11.5759358044133051",
+          "f0_atomic": "6678.6580025639238952",
+          "f0_bare_nuclear": "6694.1106310085401700",
+          "atomic_phase_space_shift_pct": "-0.2308391554366673",
+          "sirlin1967_rel_outer_delta_R_pct": "0.9361640430846404",
+          "total_outer_plus_inner_dressing": "0.032715963336399129821"
+        },
+        {
+          "emitter": "46V",
+          "Z_parent": 23,
+          "N_parent": 23,
+          "Z_daughter": 22,
+          "Q_EC_AME2020_MeV": "7.05237200000000000",
+          "delta_Be_Roberts_TF_keV": "3.05168390582613905",
+          "Q_beta_plus_atomic_MeV": "6.03037409862000000",
+          "Q_beta_plus_bare_nuclear_MeV": "6.03342578252582614",
+          "W0_atomic": "12.8011477136640067",
+          "f0_atomic": "11118.341534322183531",
+          "f0_bare_nuclear": "11144.610746584616244",
+          "atomic_phase_space_shift_pct": "-0.2357122456742887",
+          "sirlin1967_rel_outer_delta_R_pct": "0.9011104715276915",
+          "total_outer_plus_inner_dressing": "0.032357317025019952074"
+        },
+        {
+          "emitter": "50Mn",
+          "Z_parent": 25,
+          "N_parent": 25,
+          "Z_daughter": 24,
+          "Q_EC_AME2020_MeV": "7.63447800000000000",
+          "delta_Be_Roberts_TF_keV": "3.41860151754814756",
+          "Q_beta_plus_atomic_MeV": "6.61248009862000000",
+          "Q_beta_plus_bare_nuclear_MeV": "6.61589870013754815",
+          "W0_atomic": "13.9403007377827146",
+          "f0_atomic": "17107.698791205676074",
+          "f0_bare_nuclear": "17149.203804954595634",
+          "atomic_phase_space_shift_pct": "-0.2420229779818017",
+          "sirlin1967_rel_outer_delta_R_pct": "0.8714077148953870",
+          "total_outer_plus_inner_dressing": "0.032053416919244349538"
+        },
+        {
+          "emitter": "54Co",
+          "Z_parent": 27,
+          "N_parent": 27,
+          "Z_daughter": 26,
+          "Q_EC_AME2020_MeV": "8.24454700000000000",
+          "delta_Be_Roberts_TF_keV": "3.79565083396983780",
+          "Q_beta_plus_atomic_MeV": "7.22254909862000000",
+          "Q_beta_plus_bare_nuclear_MeV": "7.22634474945396984",
+          "W0_atomic": "15.1341759877733967",
+          "f0_atomic": "25899.273012748982751",
+          "f0_bare_nuclear": "25963.439103938570315",
+          "atomic_phase_space_shift_pct": "-0.2471401840592596",
+          "sirlin1967_rel_outer_delta_R_pct": "0.8427772746689000",
+          "total_outer_plus_inner_dressing": "0.031760488087050757099"
+        },
+        {
+          "emitter": "62Ga",
+          "Z_parent": 31,
+          "N_parent": 31,
+          "Z_daughter": 30,
+          "Q_EC_AME2020_MeV": "9.18106600000000000",
+          "delta_Be_Roberts_TF_keV": "4.57813647170200287",
+          "Q_beta_plus_atomic_MeV": "8.15906809862000000",
+          "Q_beta_plus_bare_nuclear_MeV": "8.16364623509170200",
+          "W0_atomic": "16.9668979507743419",
+          "f0_atomic": "46069.402584190129876",
+          "f0_bare_nuclear": "46191.997552072570747",
+          "atomic_phase_space_shift_pct": "-0.2654030446382811",
+          "sirlin1967_rel_outer_delta_R_pct": "0.8029494794001906",
+          "total_outer_plus_inner_dressing": "0.031352994892233748833"
+        },
+        {
+          "emitter": "74Rb",
+          "Z_parent": 37,
+          "N_parent": 37,
+          "Z_daughter": 36,
+          "Q_EC_AME2020_MeV": "10.4158280000000000",
+          "delta_Be_Roberts_TF_keV": "5.81670215136631142",
+          "Q_beta_plus_atomic_MeV": "9.39383009862000000",
+          "Q_beta_plus_bare_nuclear_MeV": "9.39964680077136631",
+          "W0_atomic": "19.3832669048254323",
+          "f0_atomic": "90006.707497174192693",
+          "f0_bare_nuclear": "90272.696934622072484",
+          "atomic_phase_space_shift_pct": "-0.2946510367808292",
+          "sirlin1967_rel_outer_delta_R_pct": "0.7565583973097257",
+          "total_outer_plus_inner_dressing": "0.030878350234538787354"
+        }
+      ],
+      "mean_atomic_phase_space_shift_pct": "-0.24023576258909735807",
+      "mean_sirlin1967_rel_outer_delta_R_pct": "0.88317251951485154254"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

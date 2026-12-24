@@ -52,11 +52,11 @@ open Matrix
 variable {n : ℕ} {K : Type*} [Field K]
 
 /-- The scalar coefficient extracted from a matrix: `tr M / n`. -/
-noncomputable def scalarCoeff (M : Matrix (Fin n) (Fin n) K) : K :=
+def scalarCoeff (M : Matrix (Fin n) (Fin n) K) : K :=
   Matrix.trace M / (n : K)
 
 /-- The traceless part: `M` minus its scalar part. -/
-noncomputable def tracelessPart (M : Matrix (Fin n) (Fin n) K) : Matrix (Fin n) (Fin n) K :=
+def tracelessPart (M : Matrix (Fin n) (Fin n) K) : Matrix (Fin n) (Fin n) K :=
   M - (scalarCoeff M) • (1 : Matrix (Fin n) (Fin n) K)
 
 /-- **The splitting exists.**  Every endomorphism is traceless-part plus scalar-part. -/

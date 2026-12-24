@@ -165,6 +165,7 @@ name = "hecke-qvalues"
 path = "src/main.rs"
 
 [dependencies]
+qou-named-inputs = { path = "../qou-named-inputs" }  # named inputs (milestone qou-sdx0, bean sdx7)
 rustc-hash = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -174,6 +175,8 @@ serde_json = "1"
 # --lib --no-default-features`. See crates/hecke-engine-wasm/ for
 # the canonical WASM consumer of the rug-free surface.
 rug = { version = "1.26", optional = true }
+# q0 is solved from the KG CODATA values (qou_constants::q0), never typed (issue #11247).
+qou-constants = { path = "../qou-constants" }
 num-bigint = "0.4"
 num-rational = "0.4"
 num-traits = "0.2"
@@ -209,7 +212,7 @@ default = ["mpfr"]
 # joint_tower_sdp_certificate, littlewood_richardson, rational_round,
 # sdp_verifier, seminormal, sturm_psd, wedderburn_psd — 11 modules,
 # ~3 500 LOC of pure-Rust compute).
-mpfr = ["dep:rug"]
+mpfr = ["dep:rug", "qou-constants/mpfr"]
 # wasm-core: explicit signal that an intentional WASM-targetable build
 # is in progress. No-op flag — the actual exclusion is done via
 # `--no-default-features`. Used by crates/hecke-engine-wasm/ for intent

@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 /**
- * Interpretive follow-on to prop:co2-lp-dual-binding: the braid-theoretic VSEPR
+ * Interpretive follow-on to conj:co2-lp-dual-binding: the braid-theoretic VSEPR
  * reading (Φ₁ minimisation = electron-pair repulsion minimisation) and the
  * CO-triple vs CO₂-double per-shared-pair energy comparison. Carries the two
  * witnesses consumed by the :val directives.
@@ -9,7 +9,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:co2-vsepr-and-per-bond-energy",
   title: "VSEPR as $\\Phi_1$ minimisation; per-bond energy by bond order",
-  interprets: "prop:co2-lp-dual-binding",
+  interprets: "conj:co2-lp-dual-binding",
   uses: ["def:co2-molecular-braid"],
   computation: {
     engine: "python",

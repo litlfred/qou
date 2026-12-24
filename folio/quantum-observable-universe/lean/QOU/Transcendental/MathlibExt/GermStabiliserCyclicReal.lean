@@ -11,7 +11,7 @@ import MathlibExt.GermStabiliserCyclic
 set_option autoImplicit false
 
 /-!
-# `QOU.RiemannSurface.GermStabiliserCyclic` — finite groups of germs fixing a point are cyclic
+# `GermStabiliserCyclic` — finite groups of germs fixing a point are cyclic
 
 Bean `qou-m1bg` (Bring milestone M1b), parent `qou-qhcr`.
 
@@ -59,7 +59,7 @@ Ref: [farkas-kra1992] Farkas–Kra, *Riemann Surfaces*, §III.7.7 (stabilisers a
 averaging linearizer is the standard proof of Cartan's linearization lemma.
 -/
 
-namespace QOU.RiemannSurface.GermStabiliserCyclic
+namespace GermStabiliserCyclic
 
 open Filter Topology
 
@@ -197,4 +197,4 @@ end Linearizer
 end GermAction
 
 
-end QOU.RiemannSurface.GermStabiliserCyclic
+end GermStabiliserCyclic

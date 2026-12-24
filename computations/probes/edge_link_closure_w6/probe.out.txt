@@ -1,0 +1,12 @@
+progress 0 2548
+progress 400 2548
+progress 800 2548
+progress 1200 2548
+progress 1600 2548
+progress 2000 2548
+progress 2400 2548
+TF {"mean_pct": "3.60039", "weighted_pct": "2.12191", "mean_signed_MeV": "-9.94661", "mean_pct_A<=20": "21.7814", "mean_pct_21-59": "7.71024", "mean_pct_A>=60": "2.10559", "err_4He_pct": "-24.741", "D_8": ["4.9054", "-0.09184"], "D_12": ["14.154", "7.2747"], "D_16": ["38.85", "14.437"], "D_20": ["43.242", "19.167"], "residual_projection_MeV": {"vol": "1.7097", "surf": "-1.9684", "asym": "-9.8018", "coul": "-0.19064"}}
+TF6 {"mean_pct": "62.5573", "weighted_pct": "66.5446", "mean_signed_MeV": "708.696", "mean_pct_A<=20": "50.1965", "mean_pct_21-59": "46.8157", "mean_pct_A>=60": "65.5565", "err_4He_pct": "-24.741", "D_8": ["22.035", "-0.09184"], "D_12": ["49.048", "7.2747"], "D_16": ["97.87", "14.437"], "D_20": ["125.03", "19.167"], "residual_projection_MeV": {"vol": "-5.9865", "surf": "7.6124", "asym": "1.3519", "coul": "-0.16797"}}
+S06 {"mean_pct": "58.7911", "weighted_pct": "63.0028", "mean_signed_MeV": "670.963", "mean_pct_A<=20": "44.4247", "mean_pct_21-59": "42.3605", "mean_pct_A>=60": "61.9914", "err_4He_pct": "-28.727", "D_8": ["21.516", "-0.09184"], "D_12": ["47.777", "7.2747"], "D_16": ["96.261", "14.437"], "D_20": ["122.71", "19.167"], "residual_projection_MeV": {"vol": "-5.7632", "surf": "8.2382", "asym": "0.85208", "coul": "-0.17628"}}
+✓ Witness: edge-link-closure-w6.witness.json  (1 assertions, all passed)
+/home/claude/qou/computations/probes/edge_link_closure_w6/edge-link-closure-w6.witness.json

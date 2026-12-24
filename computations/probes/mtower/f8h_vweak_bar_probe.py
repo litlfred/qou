@@ -16,10 +16,9 @@ sys.path.insert(0, str(ROOT / "computations"))
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
 from mpmath import mpf  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 
-mp.mp.dps = 60
 
 
 def qbal(k: int, q):
@@ -30,12 +29,19 @@ def solve(tree_pref, loop_hbar2, q):
     """N_v = 1/alpha_v for 1/a = T - a H (1 - loop_hbar2 a), root near 1/T."""
     T = tree_pref * (qbal(2, q) / 2) * qbal(4, q) * qbal(6, q) * qbal(8, q) + 1 / mp.pi
     H = qbal(2, q) / (8 * mp.pi)
-    f = lambda a: loop_hbar2 * H * a ** 3 - H * a ** 2 + T * a - 1  # noqa: E731
-    return 1 / mp.findroot(f, 1 / T)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[2]))
+    from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+    return 1 / schwinger_branch(T, H, loop_hbar2, s=-1)
 
 
 def main() -> None:
-    q = mpf(Q_50_DIGIT_STR)
+    with mp.workdps(max(60, mp.mp.dps)):
+        _run_main()
+
+
+def _run_main() -> None:
+    q = Q_MP
     qi = 1 / q
     h = q - qi
     m_p = M_P_MEV_VALIDATION / mpf(1000)

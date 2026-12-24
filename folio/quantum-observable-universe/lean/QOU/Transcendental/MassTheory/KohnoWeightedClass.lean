@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KohnoWeighted
+import QOU.Transcendental.MassTheory.KohnoWeighted.BraidTraceEqKz
 import BraidKnotOctonion.MassTraceMarkovClass
 
 set_option autoImplicit false
@@ -24,7 +25,7 @@ namespace QOU.Mass.KohnoWeightedClass
 
 open QOU.IwahoriHecke.BraidGroup QOU.IwahoriHecke.JonesNormalisation QOU.IwahoriHecke.TensorEmbed
 open QOU.Mass.KohnoWeighted QOU.Torsion.MassTraceMarkovClass QOU.IwahoriHecke.Balanced
-open QOU.Mass.KohnoAssembly QOU.SchurWeyl QOU.Mass.KZHolonomy QOU.Mass.BraidHeckeFactor
+open QOU.Mass.KohnoAssembly QOU.SchurWeyl _root_.KZHolonomy QOU.Mass.BraidHeckeFactor
 
 /-- **The mass identity on braid classes, KZ form.** For a complex coupling `κ` with
 `q = e^{2πiκ}` not a root of unity, the mass of the class of a braid `β` on `m+1` strands is the
@@ -39,12 +40,12 @@ theorem massClass_kz (c κ : ℂ) (hκ : GenericParameter.NotRootOfUnity (qC κ)
       = ((strandFactor (qC κ) (qC κ)⁻¹ wi (mul_inv_cancel₀ (qC_ne_zero κ)) hw ^ (m + 1) : ℂˣ) : ℂ)
         * ((writheFactor (qC κ) (qC κ)⁻¹ (mul_inv_cancel₀ (qC_ne_zero κ))
             ^ braidWritheZ β : ℂˣ) : ℂ)
-        * (wi ^ (m + 1) * (QOU.IwahoriHecke.QuantumTrace.siteWeight w *
-            kzHeckeC m c κ ((JimboActionKernel.skeinCoxAEquiv (qC κ)
+        * (wi ^ (m + 1) * LinearMap.trace ℂ _ (toEnd (QOU.IwahoriHecke.QuantumTrace.siteWeight w) *
+            kzEnd m c κ ((JimboActionKernel.skeinCoxAEquiv (qC κ)
               (qC_ne_zero κ) m).symm
               ((heckeRep (coxA m) (mul_inv_cancel₀ (qC_ne_zero κ))
                 coxA_symm β : (BalancedHecke (coxA m) (qC κ))ˣ) :
-                BalancedHecke (coxA m) (qC κ)))).trace) := by
+                BalancedHecke (coxA m) (qC κ))))) := by
   rw [massClass_classOf, jonesFn, braidTrace_eq_kz c κ hκ w wi β]
 
 end QOU.Mass.KohnoWeightedClass

@@ -25,7 +25,7 @@
   The positivity hypothesis of `pos_of_margin` is discharged by an exact `L D Lᵀ`
   factorisation with positive pivots (`qf_pos_of_ldl`).
 
-  Everything is over a generic ordered field.  The exact arithmetic that
+  Everything is over a generic ordered commutative ring.  The exact arithmetic that
   checks the hypotheses at `t₀` (the factorisation identity, the pivot
   signs, a witness vector's quadratic form) is done by
   `computations/hadic_matrix_test/certify_ldl.py`, not in Lean.
@@ -46,7 +46,7 @@ namespace QOU.Confinement.MatrixTestCertificate
 open Finset Matrix
 
 variable {n : Type*} [Fintype n]
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The quadratic form `vᵀ A v = Σᵢⱼ vᵢ Aᵢⱼ vⱼ`. -/
 def qf (A : Matrix n n R) (v : n → R) : R :=
@@ -106,13 +106,12 @@ theorem qf_sum_smul_le {ι : Type*} (s : Finset ι) (c N : ι → R)
     (A : ι → Matrix n n R) (v : n → R)
     (hA : ∀ l ∈ s, |qf (A l) v| ≤ N l * lenSq v) :
     |qf (∑ l ∈ s, c l • A l) v| ≤ (∑ l ∈ s, |c l| * N l) * lenSq v := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp [qf]
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, qf_add, qf_smul, add_mul]
-    have hs := ih fun l hl => hA l (Finset.mem_insert_of_mem hl)
-    have ha' := hA a (Finset.mem_insert_self a s)
+  | cons a s ha ih =>
+    rw [Finset.sum_cons, Finset.sum_cons, qf_add, qf_smul, add_mul]
+    have hs := ih fun l hl => hA l (Finset.mem_cons_of_mem hl)
+    have ha' := hA a (Finset.mem_cons_self a s)
     calc |c a * qf (A a) v + qf (∑ l ∈ s, c l • A l) v|
         ≤ |c a * qf (A a) v| + |qf (∑ l ∈ s, c l • A l) v| := abs_add_le _ _
       _ ≤ |c a| * N a * lenSq v + (∑ l ∈ s, |c l| * N l) * lenSq v := by
@@ -154,9 +153,9 @@ at most `r`, `|vᵀ A v| ≤ r · vᵀ v`. -/
 theorem qf_abs_le_rowSum (A : Matrix n n R) (hsym : ∀ i j, A i j = A j i)
     (r : R) (hr : ∀ i, ∑ j, |A i j| ≤ r) (v : n → R) :
     |qf A v| ≤ r * lenSq v := by
-  -- |vᵢ Aᵢⱼ vⱼ| ≤ |Aᵢⱼ| (vᵢ² + vⱼ²) / 2
-  have hterm : ∀ i j, |v i * A i j * v j| ≤
-      |A i j| * (v i * v i) / 2 + |A i j| * (v j * v j) / 2 := by
+  -- 2 |vᵢ Aᵢⱼ vⱼ| ≤ |Aᵢⱼ| (vᵢ² + vⱼ²)  (the factor 2 is cleared, no division)
+  have hterm : ∀ i j, 2 * |v i * A i j * v j| ≤
+      |A i j| * (v i * v i) + |A i j| * (v j * v j) := by
     intro i j
     have h2 : 2 * |v i * v j| ≤ v i * v i + v j * v j := by
       rw [abs_mul]
@@ -165,26 +164,34 @@ theorem qf_abs_le_rowSum (A : Matrix n n R) (hsym : ∀ i j, A i j = A j i)
       rw [abs_mul, abs_mul, abs_mul]; ring
     rw [this]
     nlinarith [abs_nonneg (A i j), abs_nonneg (v i * v j)]
-  have hsplit : ∑ i, ∑ j, (|A i j| * (v i * v i) / 2 + |A i j| * (v j * v j) / 2)
-      = ∑ i, (∑ j, |A i j|) * (v i * v i) := by
+  have hsplit : ∑ i, ∑ j, (|A i j| * (v i * v i) + |A i j| * (v j * v j))
+      = 2 * ∑ i, (∑ j, |A i j|) * (v i * v i) := by
     simp only [Finset.sum_add_distrib]
-    rw [Finset.sum_comm (f := fun i j => |A i j| * (v j * v j) / 2)]
-    have : ∀ i j, |A j i| * (v i * v i) / 2 = |A i j| * (v i * v i) / 2 := by
+    rw [Finset.sum_comm (f := fun i j => |A i j| * (v j * v j))]
+    have : ∀ i j, |A j i| * (v i * v i) = |A i j| * (v i * v i) := by
       intro i j; rw [hsym j i]
-    simp only [this, ← Finset.sum_add_distrib, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    simp only [this, Finset.sum_mul, Finset.mul_sum]
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
     ring
-  calc |qf A v| ≤ ∑ i, ∑ j, |v i * A i j * v j| := by
-        rw [qf]
-        exact (Finset.abs_sum_le_sum_abs _ _).trans
-          (Finset.sum_le_sum fun i _ => Finset.abs_sum_le_sum_abs _ _)
-    _ ≤ ∑ i, ∑ j, (|A i j| * (v i * v i) / 2 + |A i j| * (v j * v j) / 2) :=
-        Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hterm i j
-    _ = ∑ i, (∑ j, |A i j|) * (v i * v i) := hsplit
-    _ ≤ ∑ i, r * (v i * v i) :=
-        Finset.sum_le_sum fun i _ =>
-          mul_le_mul_of_nonneg_right (hr i) (mul_self_nonneg (v i))
-    _ = r * lenSq v := by rw [lenSq, Finset.mul_sum]
+  have h2 : 2 * |qf A v| ≤ 2 * (r * lenSq v) := by
+    calc 2 * |qf A v| ≤ 2 * ∑ i, ∑ j, |v i * A i j * v j| := by
+          gcongr
+          rw [qf]
+          exact (Finset.abs_sum_le_sum_abs _ _).trans
+            (Finset.sum_le_sum fun i _ => Finset.abs_sum_le_sum_abs _ _)
+      _ = ∑ i, ∑ j, 2 * |v i * A i j * v j| := by simp only [Finset.mul_sum]
+      _ ≤ ∑ i, ∑ j, (|A i j| * (v i * v i) + |A i j| * (v j * v j)) :=
+          Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hterm i j
+      _ = 2 * ∑ i, (∑ j, |A i j|) * (v i * v i) := hsplit
+      _ ≤ 2 * ∑ i, r * (v i * v i) := by
+          gcongr with i
+          · exact mul_self_nonneg (v i)
+          · exact hr i
+      _ = 2 * (r * lenSq v) := by rw [lenSq, Finset.mul_sum (s := Finset.univ) (a := r)]
+  exact le_of_mul_le_mul_left h2 two_pos
 
 /-! ### Exact positivity certificate: an `L D Lᵀ` factorisation
 

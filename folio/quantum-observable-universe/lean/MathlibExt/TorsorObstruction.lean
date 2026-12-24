@@ -33,9 +33,9 @@ Yekutieli, *Central Extensions of Gerbes* (arXiv 0801.0083, held at
 
 universe w
 
-namespace QOU.MathlibExt.StackGerbe
+namespace StackGerbe
 
-open CategoryTheory Opposite QOU.CentralExtension
+open CategoryTheory Opposite _root_.CentralExtension
 
 variable {C : Type w} [Category.{w} C] {I : Type w} {U : I → C}
 
@@ -99,4 +99,4 @@ theorem exists_liftAlong_iff_isCoboundary :
   · rintro ⟨η, hη⟩
     exact ⟨ofOneCocycle η, hη⟩
 
-end QOU.MathlibExt.StackGerbe
+end StackGerbe

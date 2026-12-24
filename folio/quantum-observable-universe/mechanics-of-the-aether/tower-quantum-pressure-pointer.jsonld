@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-tower-quantum-pressure-pointer",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tower-quantum-pressure-pointer",
+  "kind": "remark",
+  "title": "Quantum pressure resolved by level",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-group-like-quantum-stress",
+    "papers/quantum-observable-universe/blocks/prop-tower-quantum-pressure"
+  ],
+  "tags": [
+    "quantum-pressure",
+    "tower",
+    "fluid-dynamics"
+  ],
+  "text": "tower-quantum-pressure-pointer.md",
+  "provenance": "authored"
+}

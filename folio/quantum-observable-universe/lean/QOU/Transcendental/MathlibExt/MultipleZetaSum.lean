@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.MultipleZetaEuler
+import QOU.Transcendental.MathlibExt.MultipleZetaEuler.MzvTwoOne
 
 /-!
 # QOU.Transcendental.MathlibExt.MultipleZetaSum — Euler's Depth-Two Sum Theorem & `ζ(3, 1) = π⁴/360`
@@ -7,7 +7,7 @@ Relocated behind `QOU/Transcendental/` (`qou-dk7p`); uses the generic-field geom
 identity `geom_pair_identity_field` from `MathlibExt.MultipleZeta`.
 -/
 
-namespace QOU.MathlibExt.MZV
+namespace MZV
 
 open Finset Filter Topology Real
 open scoped ENNReal
@@ -129,4 +129,4 @@ theorem mzv_three_one_eq : mzv [3, 1] = mzv [4] / 4 := by
   rw [mzv_three_one, mzv_singleton_four]
   ring
 
-end QOU.MathlibExt.MZV
+end MZV

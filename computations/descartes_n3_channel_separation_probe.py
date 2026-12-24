@@ -70,15 +70,25 @@ Algebras of the Symmetric Group*.  Bean `qou-qhs3`.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
 
-from mpmath import mp, mpf, findroot
+from mpmath import mp, mpf
 
 import pyhecke_native as pn
 
 mp.dps = 60
+
+import _path_bridge  # noqa: E402,F401  (puts computations/substrate on sys.path)
+from q_parameter import q_str  # noqa: E402
 
 # Tolerance for the closed-form checks.  Well above the 50-dps native
 # precision floor and well below any quantity being distinguished.
@@ -102,7 +112,7 @@ WORDS = {
 # q = 1 (the seminormal pole, checked separately).
 SAMPLE_Q = [
     "0.779544663820934968877573423932",   # q*, the Jones-coincidence root
-    "1.1099785956427390466817951293800017527",  # substrate q0 (muon pin)
+    q_str(40),  # substrate q0: the proton pin (was the muon pin under this label)
     "0.5",
     "2.0",
     "0.1",
@@ -131,7 +141,11 @@ def chi_pair(q_str: str, word: list[tuple[int, int]]) -> tuple[mpf, mpf]:
 def main() -> int:
     # The coincidence point, re-derived here rather than quoted: the Lean
     # reduces jonesSymmetric = jonesMixed to this quintic over q > 0.
-    qstar = findroot(lambda q: q ** 5 - q ** 4 + q ** 3 + q ** 2 - 1, mpf("0.78"))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[0]))
+    from exact_algebraic import real_root_in  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    # the quintic's only real root; unique in [0, 1] by exact isolation
+    qstar = real_root_in([1, -1, 1, 1, 0, -1], 0, 1).approx()
     qstar_str = mp.nstr(qstar, 50)
 
     # Sanity: the two Jones values really do coincide there.
@@ -217,7 +231,7 @@ def main() -> int:
         "q0Anchor": "independent",
         "q0AnchorReason": (
             "every value is evaluated at q* ~ 0.7795, the root of "
-            "jonesSymmetric(q) = jonesMixed(q) found by findroot, and the "
+            "jonesSymmetric(q) = jonesMixed(q) isolated exactly (CRootOf), and the "
             "closed forms are checked pointwise at eight sample q (one of "
             "them a typed copy of the muon pin, used only as a sample point "
             "for an identity that holds at every q); no substrate pin is "
@@ -256,7 +270,7 @@ def main() -> int:
                    else "0.9.0"},
     }
     path = Path(__file__).with_name("descartes-n3-channel-separation.witness.json")
-    path.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(path, out, indent=2, ensure_ascii=True)
     print(f"wrote {path.name}")
     return 0 if "INCONCLUSIVE" not in verdict else 1
 

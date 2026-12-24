@@ -1,0 +1,50 @@
+II, 4. Das Problem der A. 215
+& B [% ‚
+ht
+2 m 2 2
+Pu 442 En Ay + 2. + 2g>, etc.
+bei den simultanen Substitutionen der A, A’ invariant sein. Man bilde '
+nun insbesondere für f(A,, A,), H(A,, As), T(A,, A,) beziehungsweise
+die sechste, zehnte und fünfzehnte Polare. Wir erhalten so invariante
+Formen, welche in den A, A’ symmetrisch sind, also ganze Functionen
+von A,, A,, A, vorstellen. Indem wir sie als solche anschreiben,
+haben wir die gesuchten Formen B, C, D gefunden. In der That
+sind diese Formen jetzt nothwendig bei den Substitutionen (4) oder
+(5) invariant, sie haben überdies in den A die Grade 6, 10, 15 und
+verwandeln sich, wenn man die Formeln (7) anwendet, in Multipla
+von f(A,, Ay), H(A,, A,), T(A,, A,). Ich will hier gleich das Resultat
+der Rechnung mittheilen. Nach Abtrennung geeigneter Zahlenfactoren
+
+findet man in der geschilderten Weise:
+B’ = 16A,°—120A,tA,A,+ 90A A PA +21A, (AHA) —BA A,
+
+0 = — 512 A, 11520A 3A, A,— 40320 A SA, 2A,?4+33600 A,tA PA,
+— 6300A,FA,FA,t — 187(A,' + A,1) + 126A,5A,
+(9) A, (A + A,) (22176A,! — 18480A,?A,A, + 1980A2A,2),
+
+D = [A — A] {— 1024, + 3840A,5A,A, — 3840A,FA,?A,?
++ 1200A,! A BA, — 100 A 2A tAyt + A, Az0--2A,PA,S
++ A,(A,® + Ay) (352Ayt — 160APA,A, + 10APAP)).
+
+Ich habe dabei die beiden ersten Formen noch nicht mit B und
+C, sondern mit B’ und 0” benannt, weil ich dieselben hernach durch
+Zufügen von Factoren, welche A als Factor enthalten, noch modifi-
+ciren will. Erst wenn dies geschehen ist, werde ich die Relation auf-
+stellen, welche D® gleich einer ganzen Function von A, B, C setzt.
+Wenden wir die Substitution (7) auf vorstehende Formen an, wobei
+wir der Einfachheit halber M— 1 setzen wollen, so kommt in Ueber-
+stimmung mit dem früher Gesagten:
+
+B= 2: fu Rh),
+(10) GC =187.H(A,, A),
+_ D= T (A, %).*)
+
+*) Das im Texte eingehaltene Rechenverfahren wird in den Lehrbüchern der
+Invariantentheorie nach dem Vorgange von Gordan als Ueberschiebung der qua-
+dratischen Form (2) bezeichnet, und zwar ist (von Zahlenfactoren abgesehen) B’
+die sechste, 0’ die zehnte, D die fünfzehnte Ueberschiebung der entsprechenden
+Potenz von (2) bez. über /, H, 7. Ich habe diese Ausdruckweise und die zu-
+
+gehörige symbolische Beziehung im Texte nicht angewandt, weil ich in dieser
+Hinsicht keinerlei specifische Vorkenntnisse des Lesers voraussetzen wollte,
+

@@ -1,4 +1,4 @@
-**$\mathrm{SU}(5)$ is not derived here, and nothing below should be read as
+**$\mathrm{SU}(5)$ is not derived in this paper, and nothing below should be read as
 deriving it.**  What the framework possesses is a *family of levels among
 which $\mathrm{SU}(5)$ is one*, together with a proved statement about what
 occupying that level would force.  It does not possess anything occupying it.
@@ -15,7 +15,7 @@ whose $r = 2$ member is $z_2 = q^3/(q^2+1)$ — the canonical trace parameter th
 framework actually runs on — and whose $r = 5$ member is
 $z_5 \approx 0.32275$ at the :refterm[aether]{#aether} anchor.  The Schur–Weyl row cap at level
 $r$ is $\ell(\lambda) \le r$, so each level fixes an admissible row count: the
-framework sits at $r = 2$, the :refterm[flavour fundamental]{#flavour-fundamental} would need $r = 3$, and
+framework sits at $r = 2$, the rank-three axiom datum $W$ (the :refterm[colour fundamental]{#colour-fundamental}, read as the colour triple) would need $r = 3$, and
 $\mathrm{SU}(5)$ is $r = 5$.
 
 **These levels are alternatives, not stages.**  The framework carries a
@@ -55,7 +55,7 @@ gate, and is further from reach than the flavour $\mathrm{SU}(3)$ the framework
 has been unable to construct.  It offers no route around that gate, since it
 presupposes it.
 
-## What the grand-unified organisation contributes anyway
+**What the grand-unified organisation contributes anyway**
 
 One observation survives independently of whether any other level is ever
 reached, and

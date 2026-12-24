@@ -1,30 +1,16 @@
-/-
-  Conditional corollaries under the q-NS conjecture cone.
-
-  Each theorem in this module takes one or more of the
-  `[QAubinLions]`, `[NSCounterexample]`, `[CriticalExponent]`,
-  `[BlowupYekutieli]`, `[RegularityBreakdown]` instance hypotheses
-  and proves a conditional consequence, demonstrating that the
-  §3b-cond pattern composes — multiple class hypotheses can be
-  combined without circularity.
-
-  **"The classes' existential fields" is history.** That was the Round 11
-  design, and every one of those existentials was satisfiable by zero, which is
-  why all five carriers were re-encoded or replaced on 2026-08-30 (bean
-  `qou-rq9n`). The fields are now refutable statements about caller-supplied
-  parameters, and each theorem below records what its own conclusion used to
-  be.
-
-  Ref: [leitner2026]
-    - conj:q-aubin-lions
-    - conj:ns-counterexample
-    - conj:critical-exponent
-    - prop:blowup-yekutieli  (no `conj:` label exists; see ConditionalClasses)
-    - conj:regularity-breakdown
--/
-
 import QOU.Transcendental.BringsSurface.ConditionalClasses
+import QOU.Core.ConditionalCorollaries
 
+/-!
+# ConditionalCorollaries: the archimedean step
+
+The algebraic part of this module lives in `QOU.Core.ConditionalCorollaries` (same namespace, same
+declaration names). This file keeps what needs the real place.
+
+The real place enters through `regularity_breakdown_subset_null` (kept with it, because their statements or proofs are analytic or use it: `qAubinLions_zero_energy`, `qAubinLions_monotone`, `ns_counterexample_unbounded`, `critical_exponent_enstrophy_unbounded`, `blowup_yekutieli_iff_obstruction`, `qNS_combined`, `qNS_critical_exponent_with_compactness`, `qNS_cone_full_composition`). Every declaration whose statement and proof are algebraic lives in Core.
+
+Archimedean step: T3 regularity_breakdown_subset_null
+-/
 namespace QOU.AlgebraicSubstrate
 
 /-- **Compactness vanishes at zero energy** — a consequence of linearity.
@@ -141,76 +127,5 @@ theorem qNS_critical_exponent_with_compactness (α : ℝ) (K enstrophy : ℝ →
     [BlowupYekutieli obstruction smooth] :
     ∀ M : ℝ, ∃ q : ℝ, 1 < q ∧ M < enstrophy q :=
   critical_exponent_enstrophy_unbounded enstrophy α
-
-/-- **Full q-NS-cone composition** (all 5 classes).
-
-    Until 2026-08-30 this concluded that "every conjectural existential field
-    admits a witness simultaneously" — five existentials, all witnessed by
-    zero, so the conjunction was provable with none of the hypotheses. Four of
-    the five conjuncts now say something the corresponding class is needed for:
-    a determined zero-energy compactness, an unbounded vorticity, the exponent's
-    value, a null breakdown locus.
-
-    **The fourth conjunct WAS the exception and no longer is.** It read
-    `∃ r, 0 ≤ r` — satisfied by zero, the one place this composition stayed as
-    weak as the whole thing used to be — because `BlowupYekutieli` had not been
-    re-encoded. On 2026-08-30 that carrier was **replaced** by the upstream
-    obstruction statement (`qou-88nf`), so all five conjuncts now need their
-    class. Note the replacement is not a strengthening of the old leg: a
-    blow-up *rate* and obstruction-class *vanishing* are different
-    propositions that shared a name.
-
-    The third conjunct read `α = 4/3` until 2026-08-30. That was a projection
-    of a class field asserting a value the corpus calls open; both the field
-    and this conjunct are gone (`qou-4670`). What replaces it is the
-    divergence consequence, which is derived rather than returned. -/
-theorem qNS_cone_full_composition (α : ℝ) (K ω enstrophy : ℝ → ℝ) (S : Set ℝ)
-    (obstruction : ℕ → ℕ) (smooth : Prop)
-    [QAubinLions K] [NSCounterexample ω] [CriticalExponent enstrophy α]
-    [BlowupYekutieli obstruction smooth] [RegularityBreakdown S] :
-    K 0 = 0 ∧
-    (∀ M : ℝ, ∃ t : ℝ, M < ω t) ∧
-    (∀ M : ℝ, ∃ q : ℝ, 1 < q ∧ M < enstrophy q) ∧
-    (¬ smooth ↔ ∃ n : ℕ, obstruction n ≠ 0) ∧
-    MeasureTheory.volume S = 0 :=
-  ⟨qAubinLions_zero_energy K, ns_counterexample_unbounded ω,
-   critical_exponent_enstrophy_unbounded enstrophy α,
-   blowup_yekutieli_iff_obstruction obstruction smooth,
-   RegularityBreakdown.breakdown_measure_zero⟩
-
-/-- **Reeb-period bound**: `Ω · ε ≥ 0` for non-negative `Ω` and `ε`.
-
-    Unconditional, and its class binders are dropped for the same reason as
-    `qNS_enstrophy_cube_bound` above: the proof is `mul_nonneg` and used none
-    of them. -/
-theorem qNS_reeb_period_bound
-    (Ω ε : ℝ) (h_Ω : 0 ≤ Ω) (h_ε : 0 ≤ ε) :
-    0 ≤ Ω * ε :=
-  mul_nonneg h_Ω h_ε
-
-/-- **Enstrophy cube bound**: every non-negative enstrophy `Z ≥ 0` satisfies
-    `Z³ ≥ 0`.
-
-    **This is UNCONDITIONAL and used to pretend otherwise.** It carried all
-    five q-NS class hypotheses while its proof is `pow_nonneg h_Z 3`, which
-    uses none of them — `0 ≤ Z ^ 3` follows from `0 ≤ Z` alone. I flagged that
-    in a note here and left the binders; a reviewer then flagged the same thing
-    on PR #6122, observing that it makes dependency tracking noisy and reads
-    later as a genuine conditional consequence. Two independent reads agreeing
-    is enough: the binders are gone.
-
-    Verified safe to drop: these corollaries have no external callers, so
-    removing hypotheses breaks nothing. -/
-theorem qNS_enstrophy_cube_bound (Z : ℝ) (h_Z : 0 ≤ Z) :
-    0 ≤ Z ^ 3 :=
-  pow_nonneg h_Z 3
-
-/-- **Conditional rogue-zero cost bound**: under Aubin-Lions +
-    blow-up, the rogue-zero energy cost `E(δ) = δ²/ε ≥ 0` for
-    `δ : ℝ` and `ε > 0`. -/
-theorem qNS_rogue_zero_cost_nonneg
-    (δ ε : ℝ) (h_ε : 0 < ε) :
-    0 ≤ δ ^ 2 / ε :=
-  div_nonneg (sq_nonneg δ) (le_of_lt h_ε)
 
 end QOU.AlgebraicSubstrate

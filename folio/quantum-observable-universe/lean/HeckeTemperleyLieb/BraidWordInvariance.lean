@@ -47,7 +47,7 @@ against **reduced** words, is `TwMatsumoto.exists_Tw_of_matsumoto`.
 
 ## Relation to `QOU.IwahoriHecke.Tw`
 
-That file's `wordProduct` is built over `QOU.IwahoriHecke.Quotient.IwahoriHeckeQuot`,
+That file (retired to fsh-guts 2026-12-07) built `wordProduct` over `QOU.IwahoriHecke.Quotient.IwahoriHeckeQuot`,
 which by its own scope note **imposes the quadratic relation only** and no braid relations.
 Nothing of this file's content can hold there: with no braid relation, a braid move changes
 the product. The word product belongs over
@@ -179,7 +179,6 @@ a placeholder. -/
 theorem exists_Tw_of_braidEquiv {W : Type*} (π : List B → W) (hsurj : Function.Surjective π)
     (hmat : ∀ u v : List B, π u = π v → BraidEquiv M u v) :
     ∃ Tw : W → HeckeAlgebra R q M, ∀ l : List B, Tw (π l) = heckeWord q M l := by
-  classical
   obtain ⟨g, hg⟩ := hsurj.hasRightInverse
   refine ⟨fun w => heckeWord q M (g w), fun l => ?_⟩
   exact heckeWord_eq_of_braidEquiv q M (hmat _ _ (hg (π l)))

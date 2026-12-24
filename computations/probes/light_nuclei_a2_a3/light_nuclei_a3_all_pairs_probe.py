@@ -9,6 +9,13 @@ computed quantity; mpmath only formats. AME is comparison only.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import itertools
 import json
 import os
@@ -67,8 +74,11 @@ def roots_gt1(poly):
     for (a, b), m in P.intervals(eps=sp.Rational(1, 10**12)):
         if b > 1:
             assert a > 1, "root interval straddles q = 1"
-            r = sp.nsolve(P.as_expr(), qq, (a + b) / 2, prec=40)
-            out.append({"interval": [str(a), str(b)], "value": mp.nstr(mp.mpf(str(r)), 30),
+            # value: the exact isolating interval refined to width < 1e-40, read at its
+            # midpoint (a rational cut; was sp.nsolve, bean qou-sdx5)
+            lo, hi = P.refine_root(a, b, eps=sp.Rational(1, 10**40))
+            r = (lo + hi) / 2
+            out.append({"interval": [str(a), str(b)], "value": mp.nstr(mp.mpf(r.p) / r.q, 30),
                         "multiplicity": int(m)})
     return out
 
@@ -198,6 +208,5 @@ out = {"q0Anchor": "proton", "q0AnchorReason": "exact Fractions at the proton 50
        "rulings": "owner-rulings 2026-11-22: reading A, right-hand closure (bond enters newer nucleon)",
        "E0_MeV": str(E0_MEV), "symbolic": sym, "rows": rows, "checks": checks,
        "note": "PROBE, adopts nothing. AME values are comparison fields only."}
-with open(os.path.join(HERE, "light-nuclei-a3-all-pairs.witness.json"), "w") as fh:
-    json.dump(out, fh, indent=1, ensure_ascii=False)
+atomic_write_json(os.path.join(HERE, "light-nuclei-a3-all-pairs.witness.json"), out, indent=1, ensure_ascii=False)
 log("witness written")

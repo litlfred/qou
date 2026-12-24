@@ -49,7 +49,7 @@ exchange fires the two snakes are contiguous and `coevaluation_evaluation''` /
 -- Ref: [leitner2026] docs/coordination/s5-so3-keystone.md
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open CategoryTheory MonoidalCategory
 
@@ -166,4 +166,4 @@ theorem rightDualIso_tensorExactPairing {X X₁ X₂ Y Y₁ Y₂ : C}
     -- and now the `Y`-comparison
     _ = _ := by rw [hY]
 
-end QOU.MathlibExt
+end MathlibExt

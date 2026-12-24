@@ -7,9 +7,8 @@ export default introduction({
   label: "prose:intro-opening",
   uses: [
     "sec:introduction-key-results",
-    "sec:authors-note-accuracy-dashboard",
+    "prose:accuracy-dashboard",
     "sec:introduction-philosophical-ramblings",
-    "sec:introduction-physics",
     "sec:introduction-for-physicists",
     "sec:introduction-mathematics",
     "sec:chapter-overview",

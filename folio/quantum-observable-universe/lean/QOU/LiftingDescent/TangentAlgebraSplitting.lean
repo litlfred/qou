@@ -16,8 +16,9 @@ in characteristic zero (`QOU.LiftingDescent.jet_polynomial_no_bialgebra`).
 * `tangentRetract : T(S) →ₐ[R] S` sends `Ω` to `0` (pull-back along the zero section).
 * `tangentRetract_comp_tangentSection`: `r ∘ ℓ = id`, so `S` is a direct summand of `T(S)`.
 
-Not formalised here: for a commutative Hopf algebra `S = 𝒪(G)`, `T(S) = 𝒪(TG)` is a Hopf
-algebra (the tangent group `TG = G ⋉ 𝔤`) and both maps are Hopf maps. That is cited, not proved.
+For a commutative Hopf algebra `S = 𝒪(G)`, `T(S) = 𝒪(TG)` is a Hopf algebra and both maps are
+Hopf maps: proved in `MathlibExt.TangentHopfAlgebra` (`TangentAlgebra.instHopfAlgebra`,
+`TangentAlgebra.retrHom_comp_inclHom`).
 
 No `sorry`, no axiom beyond Lean's three.
 
@@ -33,11 +34,11 @@ variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
 abbrev tangentAlgebra : Type _ := SymmetricAlgebra S (Ω[S⁄R])
 
 /-- Section `ℓ : S → T(S)`, the structure map. -/
-noncomputable def tangentSection : S →ₐ[R] tangentAlgebra R S :=
+def tangentSection : S →ₐ[R] tangentAlgebra R S :=
   (IsScalarTower.toAlgHom R S (tangentAlgebra R S))
 
 /-- Retraction `r : T(S) → S`, killing `Ω`. -/
-noncomputable def tangentRetract : tangentAlgebra R S →ₐ[R] S :=
+def tangentRetract : tangentAlgebra R S →ₐ[R] S :=
   (SymmetricAlgebra.algebraMapInv (R := S) (M := Ω[S⁄R])).restrictScalars R
 
 /-- **`S` is a direct summand of `T(S)`**: `r ∘ ℓ = id`. -/

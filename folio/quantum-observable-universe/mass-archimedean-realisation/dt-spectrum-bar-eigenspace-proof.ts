@@ -1,0 +1,8 @@
+import { proof } from "../../schema/builders";
+
+export default proof({
+  label: "prf:dt-spectrum-bar-eigenspace",
+  title: "Proof that the $5_2$ DT-spectrum split is a bar-eigenspace decomposition",
+  uses: ["prop:dt-spectrum-bar-eigenspace", "def:bar-involution"],
+  cites: ["garoufalidis-gu-marino2023peacock", "garoufalidis-gu-marino2021"],
+});

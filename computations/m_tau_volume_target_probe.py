@@ -25,6 +25,9 @@ qou-ejxn).
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401
 from _precision import set_compute_dps  # noqa: E402
@@ -44,16 +47,18 @@ M_TAU_OVER_M_E = mpf("3477.23")
 # Census-reach reference points (Rolfsen/SnapPea standard values, quoted
 # to 6 dp for orientation only — the verdicts depend on order of
 # magnitude, not on these digits).
+from substrate.knot_volumes import vol_at as _vol_at  # noqa: E402
+
 CENSUS_LANDMARKS = {
-    "4_1": 2.029883,
-    "5_2": 2.828122,
-    "6_1": 3.163963,
-    "6_2": 4.400833,
-    "7_2": 3.331744,
-    "8_15 (max 8-crossing)": 9.93065,
-    "9_x max (approx)": 12.5,
-    "16-crossing max (approx)": 25.0,
-    "weaving W(5,4) (approx)": 30.0,
+    "4_1": str(_NI.VOL_4_1_6DP),
+    "5_2": str(_NI.VOL_THREE_TWIST_6DP),
+    "6_1": mp.nstr(_vol_at("6_1", 50), 30),
+    "6_2": str(_NI.VOL_6_2),
+    "7_2": "3.331744",
+    "8_15 (max 8-crossing)": "9.93065",
+    "9_x max (approx)": "12.5",
+    "16-crossing max (approx)": 25,
+    "weaving W(5,4) (approx)": 30,
 }
 
 
@@ -92,7 +97,7 @@ def main() -> None:
     wb.set_audit_only("docs/audits/2026-08-01-tau-knot-discussion-review.md")
     wb.add_assertion(
         name="k2_target_value",
-        computed=targets[2], expected=34.14, tolerance=0.05,
+        computed=targets[2], expected="34.14", tolerance="0.05",
         unit="hyperbolic volume",
         source="(m_tau/m_e)*hbar_q^2 at canonical q0.")
     wb.add_assertion(
@@ -104,7 +109,7 @@ def main() -> None:
                 "25-knot low-crossing census cannot contain it."))
     wb.add_assertion(
         name="k3_target_value",
-        computed=targets[3], expected=3.383, tolerance=0.005,
+        computed=targets[3], expected="3.383", tolerance="0.005",
         unit="hyperbolic volume",
         source="(m_tau/m_e)*hbar_q^3 at canonical q0.")
     wb.add_assertion(

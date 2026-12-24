@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "feldvoss2009",
+  "type": "article",
+  "title": "Support varieties and representation type of small quantum groups",
+  "author": [
+    {
+      "family": "Feldvoss",
+      "given": "J."
+    },
+    {
+      "family": "Witherspoon",
+      "given": "S."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0910.1383",
+  "note": "arXiv:0910.1383. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI not recorded. Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+}

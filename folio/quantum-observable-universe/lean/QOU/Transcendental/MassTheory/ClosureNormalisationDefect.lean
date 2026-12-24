@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.MarkovTraceMultiplicative
 import QOU.Transcendental.MassTheory.ArchimedeanTraceBridge
 import Mathlib.Tactic
+import QOU.Core.ClosureNormalisationDefectAlgebra
 
 /-!
 # Juxtaposition carries one loop factor, so the free energy is not additive
@@ -112,19 +113,6 @@ theorem freeEnergy_closureNorm_additive_iff {δ : ℝ} (hδ : 0 < δ) (a b : ℕ
     · exact h1
     · linarith
   · intro h; subst h; simp
-
-/-- The canonical (Wenzl) loop value `δ = [2]_q = q + q⁻¹`. -/
-noncomputable def loopValue (q : ℝ) : ℝ := q + q⁻¹
-
-/-- **The substrate never sits at the exceptional point.** For `q > 1` the loop value exceeds one —
-`q + q⁻¹ > 1` — so `freeEnergy_closureNorm_additive_iff`'s escape hatch is closed and the `log δ`
-term is always present. At `q₀` it is `log 2.01089686671 = 0.6985808249` per juxtaposition. -/
-theorem loopValue_ne_one {q : ℝ} (hq : 1 < q) : loopValue q ≠ 1 := by
-  have hq0 : (0:ℝ) < q := lt_trans one_pos hq
-  have hinv : 0 < q⁻¹ := inv_pos.mpr hq0
-  unfold loopValue
-  intro h
-  linarith
 
 /-! ### `A` components, not two
 

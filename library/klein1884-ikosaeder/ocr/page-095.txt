@@ -1,0 +1,45 @@
+86 I, 4. Ueber den algebraischen Charakter.
+
+ihren numerischen Werth nicht wechselt. Es gibt dann immer eine solche
+Gruppe:-G von Vertauschungen der x, dass alle rationalen Functionen der
+x, welche bei G ungeändert bleiben, und nur diese, rational bekannt sind.
+Ueberdies gilt das Gesetz, dass alle Vertauschungen von G, die eine
+irgendwie gegebene rationale Function der x ungeändert lassen, jedesmal
+eine Gruppe bilden, so dass in Bezug auf die Vertauschungen von G. die
+eben besprochene Classification der rationalen Functionen und auch der
+Satz von Lagrange ausnahmslos erhalten bleibt. Die Gruppe G ist dann
+diejenige, welche Galois als Gruppe der Gleichung bezeichnet*).
+
+Die Schwierigkeiten der Galois’schen Theorie liegen vielleicht
+weniger in den hiermit formulirten allgemeinen Sätzen, als in dem
+dabei verwendeten Begriffe des Rational-Bekanntseins.. Wann werden
+wir Functionen mit dieser Bezeichnung belegen? Wir müssen es
+thun, wenn sie (in Folge besonderer Werthe der &,, &, - - -) ratio-
+nale Werthe haben, d. h. rationalen Functionen der s; (mit rationalen
+Zahlencoefficienten) gleich sind. Aber wir können es bei ganz be-
+liebigen Functionen R,, R,, - - - thun, indem wir eben annehmen,
+dass wir die Werthe von R,, R,, - - - bereits irgendwie berechnet
+haben. Wir adjungiren dann, wie Galois es ausdrückt, diese R,, R,,--
+und erweitern dementsprechend, um mit Hrn. Kronecker zu reden**),
+den Rationalitätsbereich, in welchem wir operiren. In diesem Sinne
+‚sind die Aussagen, welche die Galois’sche Theorie betreffis der ein-
+zelnen Gleichung /(x) = 0 liefert, bis zu einem gewissen Grade von
+unserem subjectiven Ermessen abhängig. Adjungiren wir sämmtliche
+Wurzeln von f(x) = 0, so besteht die Gruppe der Gleichung immer
+nur aus der Identität. Man muss sich also der Vorstellung entwöhnen,
+als müsse eine Gleichung n‘® Grades, deren Gruppe wir als wenig
+ausgedehnt bezeichnen, darum nothwendigerweise irgendwie specifieirte
+Coefficienten haben.
+
+$ 3. Allgemeines über Resolventen.
+
+Es sei jetzt wieder G die Gruppe der Gleichung f(x)=0, N der
+Grad der Gruppe. Die einzige Annahme, der wir G unterwerfen, ist die,
+transitiv zu sein, d.h. Vertauschungen zu umfassen, vermöge deren die ein-
+zelne Wurzel x; von f= 0 an die Stelle jeder anderen Wurzel &, treten
+kann. Es würde anderenfalls f(x) = © reducibel sein, d. h. in rationale
+Factoren zerfallen, und wir würden also statt f(x) = 0 zweckmässiger-
+
+*) Man sehe Oeuvres de Galois in Liouville’s Journal t. XI, 1846.
+**) Man vergleiche hier: Kronecker, Grundsüge einer arithmetischen Theorie
+der algebraischen Grössen (Bd. 92 des Journals für Mathematik, 1881).

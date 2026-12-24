@@ -75,7 +75,7 @@ unchanged.
 Archimedean (ℂ).
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Finset Complex
 
@@ -149,4 +149,4 @@ theorem cos_mul_sum_norm_le_norm_sum (s : Finset ι) (z : ι → ℂ) (θ : ℝ)
             exact mul_le_mul_of_nonneg_right hcos (norm_nonneg _)
         _ = w.re := by rw [hre]; ring
 
-end QOU.MathlibExt
+end MathlibExt

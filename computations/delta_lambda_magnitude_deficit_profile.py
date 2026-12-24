@@ -25,6 +25,10 @@ Inputs READ from canonical pinned witnesses (no recompute) — env-skew-immune.
 Producer for: computations/delta-lambda-magnitude-deficit-profile.witness.json
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
 import json, math, os, hashlib, datetime
@@ -60,12 +64,12 @@ def delta_sgndim(part):
     return sgn_w0_young(conj(part)) * dim_irrep(part)
 
 
-M_E_MEV = 0.51099895069
+M_E_MEV = _NI.M_E_MEV_11DP
 ISOTOPES = {
-    "D":   ("atom-chi-rust-d.witness.json",   "6",  2.224566, 2),
-    "T":   ("atom-chi-rust-t.witness.json",   "9",  8.481798, 3),
-    "3He": ("atom-chi-rust-3he.witness.json", "9",  7.718043, 3),
-    "4He": ("atom-chi-rust-4he.witness.json", "12", 28.295673, 4),
+    "D":   ("atom-chi-rust-d.witness.json",   "6",  _NI.AME2020_B_H2_MEV, 2),
+    "T":   ("atom-chi-rust-t.witness.json",   "9",  _NI.AME2020_B_H3_MEV, 3),
+    "3He": ("atom-chi-rust-3he.witness.json", "9",  _NI.AME2020_B_He3_MEV, 3),
+    "4He": ("atom-chi-rust-4he.witness.json", "12", _NI.AME2020_B_He4_MEV, 4),
 }
 
 
@@ -132,10 +136,10 @@ def main():
     import sys as _sys  # noqa: E402
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
-        "delta-lambda-magnitude-deficit-profile", witness,
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
+        "delta-lambda-magnitude-deficit-profile", f64_repr_strings(witness),
         script_path=__file__, engine="mpmath", start_time=_T0,
-    ).save()
+    ))
 
     for name, r in out_rows.items():
         doms = ", ".join(f"{d['partition']}({d['sign']:+d})" for d in r["dominant_blocks"][:4])
@@ -143,6 +147,27 @@ def main():
               f"({r['irreducible_shortfall_frac_of_target']*100:4.1f}% of target)  "
               f"90% ℓ¹ in {r['n_blocks_for_90pct_l1']} blocks  | top: {doms}")
     print(f"wrote {out}")
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-hopf-algebra",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-hopf-algebra",
+  "kind": "remark",
+  "title": "Hopf algebra",
+  "tags": [
+    "glossary",
+    "algebra"
+  ],
+  "defines": [
+    "hopf-algebra"
+  ],
+  "text": "glossary-hopf-algebra.md",
+  "provenance": "authored"
+}

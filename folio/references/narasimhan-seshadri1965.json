@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "narasimhan-seshadri1965",
+  "type": "article-journal",
+  "title": "Stable and unitary vector bundles on a compact Riemann surface",
+  "author": [
+    {
+      "family": "Narasimhan",
+      "given": "M. S."
+    },
+    {
+      "family": "Seshadri",
+      "given": "C. S."
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "82",
+  "issue": "3",
+  "page": "540-567",
+  "issued": {
+    "date-parts": [
+      [
+        1965
+      ]
+    ]
+  },
+  "DOI": "10.2307/1970710",
+  "URL": "https://doi.org/10.2307/1970710"
+}

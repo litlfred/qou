@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-parity-regime-selection"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-positivity-filter"
+  ],
   "tags": [
     "frobenius",
     "positivity",
@@ -23,7 +26,8 @@
     "even-A",
     "config-exclusion"
   ],
-  "leanRef": "qou:TwistedFrobeniusHopf.frobenius_positivity_filter",
+  "leanRef": "qou:QOU.Nuclear.FrobeniusPositivityFilter.frobenius_positivity_filter_package",
   "text": "frobenius-positivity-filter.md",
+  "leanSource": "frobenius-positivity-filter.lean",
   "provenance": "authored"
 }

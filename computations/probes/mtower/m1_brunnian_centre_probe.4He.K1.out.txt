@@ -1,0 +1,1 @@
+4He k=1: centre x(split)=0.2337562406 x(+coupler)=0.275499037 u3 cum=-0.0372077 | herm x(split)=0.002064387277 x(+coupler)=0.002427748062 u3 cum=-0.00036295553  [42s]

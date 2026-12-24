@@ -60,7 +60,7 @@ namespace QOU.MassTheory
 
 open Finset BigOperators
 
-variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A]
 
 /-- The nearest-neighbour commutator sum `Σ_a [σ_a, σ_{a+1}]` — the projector curvature `Ω₂^P`
 without its constant `4/[2]_q²` prefactor. Mirrors `MagnusGaugeCurvatureHookColumn.curvatureSum`;
@@ -71,7 +71,7 @@ def commSum (σ : ℕ → A) (m : ℕ) : A :=
 /-- **One commutator, rewritten onto `[ρ, σ_a]`.** For a cyclic linear functional,
 `tr (ρ · [x, y]) = tr ([ρ, x] · y)`. This is the whole content of `(★)`; the sum is a
 `Finset.sum_congr` over it. -/
-theorem trace_mul_commutator_eq (tr : A →ₗ[R] R)
+theorem trace_mul_commutator_eq (tr : A →+ R)
     (hcyc : ∀ x y : A, tr (x * y) = tr (y * x)) (ρ x y : A) :
     tr (ρ * (x * y - y * x)) = tr ((ρ * x - x * ρ) * y) := by
   have h : tr (ρ * (y * x)) = tr ((x * ρ) * y) := by
@@ -81,7 +81,7 @@ theorem trace_mul_commutator_eq (tr : A →ₗ[R] R)
 /-- **(★) The curvature trace is a commutator-with-`ρ` sum.**
 `tr (ρ · Σ_a [σ_a, σ_{a+1}]) = Σ_a tr ([ρ, σ_a] · σ_{a+1})`, in every representation — no
 Burau, no R-matrix, no family restriction. Sorry-free; the only hypothesis is cyclicity of `tr`. -/
-theorem trace_mul_commSum_eq_sum_comm (tr : A →ₗ[R] R)
+theorem trace_mul_commSum_eq_sum_comm (tr : A →+ R)
     (hcyc : ∀ x y : A, tr (x * y) = tr (y * x)) (ρ : A) (σ : ℕ → A) (m : ℕ) :
     tr (ρ * commSum σ m) = ∑ a ∈ range m, tr ((ρ * σ a - σ a * ρ) * σ (a + 1)) := by
   unfold commSum
@@ -93,7 +93,7 @@ theorem trace_mul_commSum_eq_sum_comm (tr : A →ₗ[R] R)
 /-- **The vanishing corollary.** If `ρ` commutes with every generator, the curvature trace is
 zero in every representation. This is the sharp statement of what `(★)` identifies as the source
 of the whole decay object: it is entirely a failure-to-commute effect. -/
-theorem trace_mul_commSum_eq_zero_of_commute (tr : A →ₗ[R] R)
+theorem trace_mul_commSum_eq_zero_of_commute (tr : A →+ R)
     (hcyc : ∀ x y : A, tr (x * y) = tr (y * x)) (ρ : A) (σ : ℕ → A) (m : ℕ)
     (hcomm : ∀ a, ρ * σ a = σ a * ρ) :
     tr (ρ * commSum σ m) = 0 := by
@@ -105,7 +105,7 @@ theorem trace_mul_commSum_eq_zero_of_commute (tr : A →ₗ[R] R)
 /-- **The curvature sum is annihilated by every cyclic functional.**  `ρ = 1` in the vanishing
 corollary above: the identity commutes with everything, so `tr (Ω₂) = 0` for ANY cyclic linear
 `tr`, in every representation, with no hypothesis on `tr` beyond cyclicity. -/
-theorem trace_commSum_eq_zero (tr : A →ₗ[R] R)
+theorem trace_commSum_eq_zero (tr : A →+ R)
     (hcyc : ∀ x y : A, tr (x * y) = tr (y * x)) (σ : ℕ → A) (m : ℕ) :
     tr (commSum σ m) = 0 := by
   have h := trace_mul_commSum_eq_zero_of_commute tr hcyc 1 σ m
@@ -135,7 +135,7 @@ the control.  It is fixed instead by the Markov-trace characterisation —
 Note the scope precisely: this says the control cannot DISCRIMINATE.  It does not say the
 control is worthless — a control that FAILED would mean the germ or the trace was broken, which
 is exactly how the probes use it. -/
-theorem trace_commSum_indep_of_cyclic (tr₁ tr₂ : A →ₗ[R] R)
+theorem trace_commSum_indep_of_cyclic (tr₁ tr₂ : A →+ R)
     (h₁ : ∀ x y : A, tr₁ (x * y) = tr₁ (y * x))
     (h₂ : ∀ x y : A, tr₂ (x * y) = tr₂ (y * x)) (σ : ℕ → A) (m : ℕ) :
     tr₁ (commSum σ m) = tr₂ (commSum σ m) := by

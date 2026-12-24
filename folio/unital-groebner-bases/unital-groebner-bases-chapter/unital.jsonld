@@ -21,13 +21,12 @@
     "groebner-basis",
     "unital"
   ],
-  "leanRef": "ugb:QOU.UnitalGroebner.IsUnital",
+  "leanRef": "ugb:UGB.UnitalGroebner.Defs.IsUnital",
   "text": "unital.md",
-  "leanSource": "unital.lean",
   "meta": {
     "paperNumber": "5.2",
     "paperLocation": "§2, p. 5",
-    "formalStatus": "states-conditions"
+    "formalStatus": "states-definition"
   },
   "provenance": "authored"
 }

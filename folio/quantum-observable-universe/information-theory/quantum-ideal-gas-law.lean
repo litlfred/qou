@@ -76,10 +76,10 @@ theorem correctionFactor_vanishes_at_zero (S : R_q) (q2 : R_q) (hq2 : q2 ≠ 0) 
     (0 : R_q) ^ 2 * S / q2 = 0 := by
   simp
 
-/-- **Leading-order quantum ideal gas law**: P · V = N · T_q.
-
-    This encodes the equation of state at zeroth order in ℏ_q.
-    The full equation includes the correction 1 + ℏ_q²⟨S_q⟩/[2]_q. -/
+/-- Rewrites the hypothesis `P V = N ℏ_q` as `P V = N T_q`, using `T_q := ℏ_q`.
+    This takes the equation of state as a hypothesis and does not derive it.
+    The derivation from the partition function is
+    `QOU.Information.IdealGasSiteCounting.pV_eq_NT`. -/
 theorem ideal_gas_leading_order {M : Type*}
     (sp : ArchimedeanAetherField M) (p : M)
     (hq : sp.field p > 1)
@@ -90,10 +90,10 @@ theorem ideal_gas_leading_order {M : Type*}
   unfold quantumTemperature
   ring
 
-/-- **Full quantum ideal gas law**: P · V = N · T_q · (1 + correction).
-
-    Given the equation of state with correction factor, the pressure-volume
-    product decomposes into the classical part N·T_q and the q-anomaly part. -/
+/-- If the anomaly-corrected equation of state is assumed, with `S_q ≥ 0`, then
+    `P V ≥ N T_q`.  The corrected equation of state is a hypothesis here.  It is
+    not derived, and for the free knot gas it holds only with zero correction
+    (`QOU.Information.IdealGasSiteCounting.freeGas_anomaly_iff`). -/
 theorem ideal_gas_full {M : Type*}
     (sp : ArchimedeanAetherField M) (p : M)
     (hq : sp.field p > 1)

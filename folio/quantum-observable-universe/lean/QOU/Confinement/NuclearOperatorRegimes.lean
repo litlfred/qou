@@ -14,7 +14,7 @@ distinct regimes. L₊ ≠ L₋ is proved symbolically.
 
 ## References
 
-- [prop:nuclear-operator-regimes]
+- [rem:nuclear-operator-regimes]
 - [prop:demand-stability]
 -/
 

@@ -60,7 +60,7 @@ the standard diagrammatic definition).
   (`markovI_conj`).
 -/
 
-namespace QOU.FluidDynamics.VortexLink
+namespace VortexLink
 
 /-- A braid letter on `n + 1` strands: generator index and sign (`true` = `σᵢ`). -/
 abbrev Letter (n : ℕ) := Fin n × Bool
@@ -350,4 +350,4 @@ theorem single_crossing_C : (run (init 1) [((0 : Fin 1), true)]).C 0 1 = 1 := by
 theorem unlink_C : (run (init 1) [((0 : Fin 1), true), ((0 : Fin 1), false)]).C 0 1 = 0 := by
   decide
 
-end QOU.FluidDynamics.VortexLink
+end VortexLink

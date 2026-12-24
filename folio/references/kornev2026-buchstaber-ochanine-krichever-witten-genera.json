@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kornev2026-buchstaber-ochanine-krichever-witten-genera",
+  "type": "article",
+  "title": "Buchstaber, Ochanine, Krichever, and Witten Genera",
+  "author": [
+    {
+      "family": "Kornev",
+      "given": "Mikhail"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2603.21118",
+  "note": "ACCESS: arXiv open page; v2 7 Sep 2026, math.AT, 29 pp. Introduces a class of 1D commutative formal group laws with inverse -u whose modulus-square construction gives Buchstaber's polynomial family; universal over Z[1/2]-algebras. UNVERIFIED: publication venue. Claim as stated in the abstract; not checked here. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

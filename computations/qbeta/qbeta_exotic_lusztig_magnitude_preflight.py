@@ -32,13 +32,19 @@ without the divisor pathology). NO fit, NO c_k value, nothing wired.
 """
 import datetime
 import hashlib
-import json
 import os
+from pathlib import Path
 import subprocess
 import sys
-from itertools import permutations
 
+import mpmath as mp
 import sympy as sp
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import fmt, set_compute_dps  # noqa: E402
+
+set_compute_dps()
 
 
 def _repo_head_sha():
@@ -52,13 +58,18 @@ def _repo_head_sha():
 
 
 def _len2_count(n):
-    return sum(
-        1 for p in permutations(range(n))
-        if sum(1 for i in range(n) for j in range(i + 1, n) if p[i] > p[j]) == 2
-    )
+    # Number of permutations in S_n with Coxeter length (inversion count) 2:
+    # 2*(n-2) adjacent-pair products s_i s_{i+1} / s_{i+1} s_i plus
+    # C(n-2, 2) commuting pairs s_i s_j (|i-j| >= 2) = (n-2)*(n+1)//2.
+    return (n - 2) * (n + 1) // 2 if n >= 2 else 0
+
+
+def _rat_to_mpf(r: sp.Rational) -> mp.mpf:
+    return mp.mpf(int(r.p)) / int(r.q)
 
 
 def main():
+    set_compute_dps()
     q = sp.symbols("q", positive=True)
     q0 = sp.Rational(110998, 100000)   # substrate q0 ~ 1.10998
     h = q - 1 / q
@@ -70,20 +81,25 @@ def main():
 
     # (1) the ~39.4 target is the (q;q)_2 divisor artifact
     qq2 = (1 - q) * (1 - q ** 2)
-    qq2_val = float(qq2.subs(q, q0))
-    target = float(sp.Rational(-1) / qq2.subs(q, q0))     # c_2 / (q;q)_2
+    qq2_rat = sp.Rational(qq2.subs(q, q0))
+    target_rat = sp.Rational(-1) / qq2_rat     # c_2 / (q;q)_2
+    qq2_val = _rat_to_mpf(qq2_rat)
+    target = _rat_to_mpf(target_rat)
     check("target_is_qq2_divisor_artifact_~-39",
-          abs(target) > 30 and abs(qq2_val) < 0.03)
+          abs(target_rat) > 30 and abs(qq2_rat) < sp.Rational(3, 100))
 
     # (2) Demazure-Lusztig eigenvalues q, -1/q; length-2 char magnitude <= q0^2
     eig_p, eig_m = q0, -1 / q0
-    max_len2 = float(max(abs(eig_p ** 2), abs(eig_m ** 2), abs(eig_p * eig_m)))
-    check("demazure_lusztig_len2_magnitude_bounded_~1.2", max_len2 < 1.3)
+    max_len2_rat = max(abs(eig_p ** 2), abs(eig_m ** 2), abs(eig_p * eig_m))
+    max_len2 = _rat_to_mpf(max_len2_rat)
+    check("demazure_lusztig_len2_magnitude_bounded_~1.2",
+          max_len2_rat < sp.Rational(13, 10))
 
     # rank needed to reach |Σ| ~ |target| by summing O(q0^2) terms
-    terms_needed = abs(target) / (float(q0) ** 2)
+    terms_needed_rat = abs(target_rat) / (q0 ** 2)
+    terms_needed = _rat_to_mpf(terms_needed_rat)
     counts = {n: _len2_count(n) for n in range(3, 11)}
-    min_rank = min((n for n, c in counts.items() if c >= terms_needed), default=None)
+    min_rank = min((n for n, c in counts.items() if c >= terms_needed_rat), default=None)
     check("required_rank_geq_9_physically_absurd",
           min_rank is not None and min_rank >= 9)
 
@@ -92,6 +108,7 @@ def main():
           sp.simplify((q + (-1 / q)) - h) == 0)
 
     all_passed = all(a["passed"] for a in assertions)
+    terms_rounded = int(mp.nint(terms_needed))
     verdict = (
         "N4 NARROWING (scope-(a)): the exotic-signed Lusztig escape's |Σ D_w| ~ 39.4 "
         "requirement is an ARTIFACT of the Composite-1 u-series ansatz routing c_2 "
@@ -99,7 +116,7 @@ def main():
         "showed is obstructed, and c_2 = -1 is already proved without it (Kashiwara "
         "f̃₁²; eval-map KC18). The Demazure-Lusztig operator (eigenvalues q, -1/q; "
         "eigenvalue-sum = h, the KC18 odd-channel carrier) has length-2 character "
-        f"magnitude <= q0^2 ~ 1.23, so reaching |Σ| ~ 40 needs ~{terms_needed:.0f} "
+        f"magnitude <= q0^2 ~ 1.23, so reaching |Σ| ~ 40 needs ~{terms_rounded} "
         f"length-2 Weyl elements ⇒ rank n >= {min_rank} -- physically absurd for a "
         "nucleon (H_3/H_4 Hecke, rank 3-4). Combined with N1-N3 + Lusztig 1990 "
         "positivity, the physically-motivated Demazure-Lusztig family does NOT escape. "
@@ -130,11 +147,11 @@ def main():
         "assertions": assertions,
         "allPassed": all_passed,
         "result": {
-            "qq2_at_q0": qq2_val,
-            "sigma_target_c2_over_qq2": target,
-            "demazure_lusztig_len2_max_magnitude": max_len2,
+            "qq2_at_q0": fmt(qq2_val),
+            "sigma_target_c2_over_qq2": fmt(target),
+            "demazure_lusztig_len2_max_magnitude": fmt(max_len2),
             "len2_weyl_counts_S3_to_S10": counts,
-            "terms_needed_for_target": terms_needed,
+            "terms_needed_for_target": fmt(terms_needed),
             "min_rank_required": min_rank,
             "nucleon_physical_rank": "3-4 (H_3/H_4 Hecke)",
             "verdict": verdict,
@@ -150,20 +167,25 @@ def main():
     }
     out = os.path.join(os.path.dirname(__file__),
                        "qbeta-exotic-lusztig-magnitude-preflight.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
 
     print("=== exotic-signed Lusztig — N4 magnitude/rank preflight ===")
-    print(f"target |Σ| ~ {abs(target):.1f}  | DL len-2 magnitude ~ {max_len2:.2f}  | "
+    print(f"target |Σ| ~ {mp.nstr(abs(target), 4)}  | DL len-2 magnitude ~ {mp.nstr(max_len2, 3)}  | "
           f"rank needed >= {min_rank}")
     print("VERDICT:", verdict)
     print("witness ->", out)

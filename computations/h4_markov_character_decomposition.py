@@ -5,7 +5,7 @@ level-4 Markov trace, derived from the COMMITTED Lean block maps.
 RELATION TO EXISTING WORK — READ THIS FIRST
 -------------------------------------------
 **These weights are not new.** `computations/h4_markov_weights_closed_form.py`
-already derives the same five closed forms, and `QOU/Machinery/H4Cyclicity.lean`
+already derives the same five closed forms, and `QOU/BraidsAndKnots/H4Cyclicity.lean`
 has since proved `trM4_cyclic` outright from the generator actions — so the
 ASCII Gram chain is **already retired**, and this file does not retire it. I
 wrote this before checking `main`; the duplication is mine, and recording it is
@@ -84,7 +84,6 @@ there is nothing for the NO-FLOAT64 family to catch.
 from __future__ import annotations
 
 import itertools
-import json
 import os
 import re
 import sys
@@ -92,7 +91,7 @@ import sys
 import sympy as sp
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEAN = os.path.join(REPO, "folio/quantum-observable-universe/lean/QOU/Machinery")
+LEAN = os.path.join(REPO, "folio/quantum-observable-universe/lean/HeckeTemperleyLieb")
 
 q, z = sp.symbols("q z")
 V = sp.symbols("v0:24")
@@ -238,7 +237,7 @@ def main() -> int:
         "description": "Frobenius decomposition of the level-4 Markov trace over "
                        "the five H4(q) Wedderburn blocks, with characters read "
                        "off the committed Lean block maps.",
-        "producer": "computations/h4_markov_character_decomposition.py",
+        "scriptFile": "computations/h4_markov_character_decomposition.py",
         "consumes": [
             "QOU.Machinery.HeckeH4BlockMap22.blockOf22",
             "QOU.Machinery.HeckeH4BlockMap31.blockOf31",
@@ -276,18 +275,22 @@ def main() -> int:
         ),
     }
     out = os.path.join(REPO, "computations/h4-markov-character-decomposition.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+    )
     print(f"  wrote {os.path.relpath(out, REPO)}")
     return 1 if bad else 0
 

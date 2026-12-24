@@ -1,51 +1,79 @@
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic
 
-namespace QOU.ParticleInteractions
+/-!
+# `prop:meson-scale-independence` — mass ratios do not fix the meson scale
 
-/-! ## Meson scale independence — geometric content
+Suppose the meson masses are constrained only by **ratio** conditions, such as one on
+`m_K / m_π`. (That the Hecke character ratios under additional crossings are conditions of this
+kind is not proved here; it is the hypothesis under which this statement applies to them.)
+A ratio condition `m_i / m_j = a / b` is written without division as the
+homogeneous relation `b · m_i = a · m_j` (`RatioConstraint.Holds`). Homogeneous relations are
+unchanged when every mass is multiplied by the same `c`, so any positive mass assignment that
+satisfies a family of ratio conditions can be rescaled to another positive assignment that
+satisfies them all and gives a different `m_π`. No family of ratio conditions fixes `m_π`.
 
-The substantive reason `m_π` cannot be set from `(m_e, q_0)` alone is
-geometric: the per-knot mass scale is carried by the **hyperbolic
-volume** of the knot/link complement (`m(K) ∝ Vol(K) · ρ(K) / ℏ_q²`),
-and the meson's binding topology is the **Hopf link**, whose complement
-is a solid torus with hyperbolic volume `0`. The baryon (Borromean)
-complement, by contrast, has positive hyperbolic volume `8G ≈ 7.328`.
-With a vanishing geometric invariant the meson has no scale-setting
-datum derivable from `(m_e, q_0)`; the absolute scale must enter as the
-independent calibration input CAL-3 (`P_avg^π`, the pion-sector bar-even channel).
+Everything is over an ordered commutative ring `R` (positivity of masses is the only order
+fact used); there are no measured values.
+
+The other half of the proposition's discussion — that the hyperbolic-volume normalisation
+vanishes on the Hopf link because its complement is Seifert fibred, with simplicial volume `0`
+— is a cited fact of 3-manifold topology and is not formalised here.
 
 Ref: [leitner2026] prop:meson-scale-independence
 -/
 
-/-- Hyperbolic volume of the Hopf-link complement (a solid torus): `0`. -/
-def hopfComplementVolume : ℝ := 0
+namespace QOU.ParticleInteractions
 
-/-- Hyperbolic volume of the Borromean complement `Vol(𝓑₃) = 8G`
-    (`G` = Catalan's constant), the baryon geometric mass scale. -/
-def borromeanComplementVolume : ℝ := 7.32772
+universe u v
 
-/-- **Meson scale independence (geometric core).**
+/-- A ratio condition `m_num / m_den = a / b`, stored without division. -/
+structure RatioConstraint (ι : Type u) (R : Type v) where
+  /-- The particle in the numerator. -/
+  num : ι
+  /-- The particle in the denominator. -/
+  den : ι
+  /-- Numerator of the ratio value. -/
+  a : R
+  /-- Denominator of the ratio value. -/
+  b : R
 
-    The pion mass `m_π` cannot be derived from the substrate parameters
-    `(m_e, q_0)` alone. The per-knot mass scale is the product
-    `m_e · Vol(K) · ρ(K) / ℏ_q²`; for the meson the binding topology is
-    the Hopf link, whose complement has hyperbolic volume `0`, whereas
-    the baryon's Borromean complement has strictly positive volume. So
-    the geometric invariant that would fix a mass scale from `(m_e, q_0)`
-    **vanishes** for the meson — the scale must come from the independent
-    calibration `P_avg^π` (CAL-3).
+variable {ι : Type u} {R : Type v}
 
-    The Lean content is exactly this geometric obstruction: the meson
-    volume is `0` while the baryon volume is positive, so the linear
-    volume-scaling map sends the meson's geometric scale to `0`
-    independently of `(m_e, q_0)`. -/
+/-- The mass assignment `m` satisfies the ratio condition: `b · m_num = a · m_den`. -/
+def RatioConstraint.Holds [Mul R] (C : RatioConstraint ι R) (m : ι → R) : Prop :=
+  C.b * m C.num = C.a * m C.den
+
+/-- **Ratio conditions are scale invariant**: if `m` satisfies one, so does `c · m`. -/
+theorem RatioConstraint.Holds.smul [CommRing R] {C : RatioConstraint ι R} {m : ι → R}
+    (h : C.Holds m) (c : R) : C.Holds (fun i => c * m i) := by
+  unfold RatioConstraint.Holds at h ⊢
+  calc C.b * (c * m C.num) = c * (C.b * m C.num) := by ring
+    _ = c * (C.a * m C.den) := by rw [h]
+    _ = C.a * (c * m C.den) := by ring
+
+/-- **Rescaling.** For every `c > 0`, the rescaled assignment `c · m` is positive, satisfies
+    every ratio condition that `m` satisfies, and has pion mass `c · m_π`. -/
+theorem ratio_rescale [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
+    (cs : Set (RatioConstraint ι R)) (m : ι → R) (hpos : ∀ i, 0 < m i)
+    (hm : ∀ C ∈ cs, C.Holds m) (c : R) (hc : 0 < c) :
+    (∀ i, 0 < c * m i) ∧ (∀ C ∈ cs, C.Holds (fun i => c * m i)) :=
+  ⟨fun i => mul_pos hc (hpos i), fun C hC => (hm C hC).smul c⟩
+
+/-- **`prop:meson-scale-independence`.** Ratio conditions do not determine `m_π`: given any
+    positive mass assignment `m` satisfying a family `cs` of ratio conditions, (1) for every
+    `c > 0` the rescaled assignment `c · m` is positive and satisfies all of `cs`, and (2) there
+    is another positive assignment satisfying all of `cs` whose pion mass differs from `m_π`. -/
 -- Ref: [leitner2026] prop:meson-scale-independence
-theorem meson_scale_independence :
-    hopfComplementVolume = 0
-      ∧ 0 < borromeanComplementVolume
-      ∧ ∀ m_e ℏq_inv2 : ℝ, m_e * hopfComplementVolume * ℏq_inv2 = 0 := by
-  refine ⟨rfl, by norm_num [borromeanComplementVolume], ?_⟩
-  intro m_e ℏq_inv2
-  simp [hopfComplementVolume]
+theorem meson_scale_independence [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
+    (cs : Set (RatioConstraint ι R)) (π : ι) (m : ι → R) (hpos : ∀ i, 0 < m i)
+    (hm : ∀ C ∈ cs, C.Holds m) :
+    (∀ c : R, 0 < c → (∀ i, 0 < c * m i) ∧ (∀ C ∈ cs, C.Holds (fun i => c * m i))) ∧
+    ∃ m' : ι → R, (∀ i, 0 < m' i) ∧ (∀ C ∈ cs, C.Holds m') ∧ m' π ≠ m π := by
+  refine ⟨fun c hc => ratio_rescale cs m hpos hm c hc, ?_⟩
+  obtain ⟨hpos', hm'⟩ := ratio_rescale cs m hpos hm 2 zero_lt_two
+  refine ⟨fun i => 2 * m i, hpos', hm', fun h => ?_⟩
+  have h0 : m π = 0 := by linear_combination h
+  exact (hpos π).ne' h0
 
 end QOU.ParticleInteractions

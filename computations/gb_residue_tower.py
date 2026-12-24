@@ -10,6 +10,9 @@ The compute-integration-watcher I9 audit therefore classifies this
 script as `ok_acknowledged_anchor` rather than as a registry-bypass
 violation.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 — full-precision m_p per-nucleon scale
@@ -72,7 +75,7 @@ from datetime import datetime, timezone
 import mpmath
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as _Q_CANONICAL
+from q_parameter import Q_MP as _Q_CANONICAL
 from crt_markov import (
     markov_trace_symbolic_eval,
     _build_crossings,
@@ -103,8 +106,8 @@ def primitive_root_of_unity(n, precision=50):
     For n=1 this is the classical limit q=1. For n=2 it's q=-1.
     Higher n give finer Hecke degeneration loci.
     """
-    mpmath.mp.dps = precision
-    return mpmath.expjpi(mpmath.mpf(2) / mpmath.mpf(n))
+    with mpmath.workdps(precision):
+        return mpmath.expjpi(mpmath.mpf(2) / mpmath.mpf(n))
 
 
 def residue_at_root(Z, N, include_inter, m_pp, m_pn, m_nn,
@@ -124,46 +127,46 @@ def residue_at_root(Z, N, include_inter, m_pp, m_pn, m_nn,
 
     Returns mpmath complex value of the residue.
     """
-    mpmath.mp.dps = precision
-    zeta = primitive_root_of_unity(root_n, precision)
+    with mpmath.workdps(precision):
+        zeta = primitive_root_of_unity(root_n, precision)
 
-    residue_sum = mpmath.mpc(0)
-    for k in range(n_contour):
-        theta = mpmath.mpf(2) * mpmath.pi * k / n_contour
-        w = zeta + epsilon * mpmath.exp(mpmath.mpc(0, theta))
-        # Evaluate Φ_q · tr_M at w. tr_M takes real input historically;
-        # for a complex contour we need complex arithmetic. Here we take
-        # the real-part approximation (Hecke algebra is defined over ℂ
-        # but our transfer matrices are real for real q — for complex q
-        # near a root of unity, we use |w| as a stand-in for the
-        # magnitude of the relevant q-integer factors).
-        w_real = mpmath.fabs(w)
-        try:
-            # `channel` arg of the outer function is accepted for API
-            # stability but the current `markov_trace_symbolic_eval` returns
-            # the canonical Jones-Markov full-channel value (no per-channel
-            # split); keeping the outer param for caller compatibility.
-            tr_w = markov_trace_symbolic_eval(
-                Z, N, include_inter, m_pp, m_pn, m_nn, w_real,
-                precision=precision)
-            qi = 1 / w_real
-            # Use tr_M itself as the "Φ_q-weighted graded trace" surrogate;
-            # the true Φ_q(tr_M) is finite wherever |tr_M| < w_real.
-            if abs(tr_w) < w_real:
-                phi = _Phi_q_mp(abs(tr_w), w_real, qi)
-                if mpmath.isinf(phi):
-                    return mpmath.inf
-                f_w = phi * tr_w
-            else:
-                # Graded stratum is trivial at this root — no residue.
+        residue_sum = mpmath.mpc(0)
+        for k in range(n_contour):
+            theta = mpmath.mpf(2) * mpmath.pi * k / n_contour
+            w = zeta + epsilon * mpmath.exp(mpmath.mpc(0, theta))
+            # Evaluate Φ_q · tr_M at w. tr_M takes real input historically;
+            # for a complex contour we need complex arithmetic. Here we take
+            # the real-part approximation (Hecke algebra is defined over ℂ
+            # but our transfer matrices are real for real q — for complex q
+            # near a root of unity, we use |w| as a stand-in for the
+            # magnitude of the relevant q-integer factors).
+            w_real = mpmath.fabs(w)
+            try:
+                # `channel` arg of the outer function is accepted for API
+                # stability but the current `markov_trace_symbolic_eval` returns
+                # the canonical Jones-Markov full-channel value (no per-channel
+                # split); keeping the outer param for caller compatibility.
+                tr_w = markov_trace_symbolic_eval(
+                    Z, N, include_inter, m_pp, m_pn, m_nn, w_real,
+                    precision=precision)
+                qi = 1 / w_real
+                # Use tr_M itself as the "Φ_q-weighted graded trace" surrogate;
+                # the true Φ_q(tr_M) is finite wherever |tr_M| < w_real.
+                if abs(tr_w) < w_real:
+                    phi = _Phi_q_mp(abs(tr_w), w_real, qi)
+                    if mpmath.isinf(phi):
+                        return mpmath.inf
+                    f_w = phi * tr_w
+                else:
+                    # Graded stratum is trivial at this root — no residue.
+                    f_w = mpmath.mpf(0)
+            except (ZeroDivisionError, ValueError):
                 f_w = mpmath.mpf(0)
-        except (ZeroDivisionError, ValueError):
-            f_w = mpmath.mpf(0)
-        # Cauchy contour weight: e^{iθ} * (εi)
-        weight = mpmath.exp(mpmath.mpc(0, theta))
-        residue_sum += f_w * weight
-    residue = epsilon * residue_sum / n_contour
-    return residue
+            # Cauchy contour weight: e^{iθ} * (εi)
+            weight = mpmath.exp(mpmath.mpc(0, theta))
+            residue_sum += f_w * weight
+        residue = epsilon * residue_sum / n_contour
+        return residue
 
 
 def spectral_sum_mass(Z, N, include_inter, m_pp, m_pn, m_nn,
@@ -177,48 +180,49 @@ def spectral_sum_mass(Z, N, include_inter, m_pp, m_pn, m_nn,
 
     Returns dict with descended, residues[], total.
     """
-    mpmath.mp.dps = precision
-    q0 = mpmath.mpf(str(q0_val))
+    with mpmath.workdps(precision):
+        q0 = mpmath.mpf(str(q0_val))
 
-    # Descended (E⁰) term: |tr_full(T_w)|
-    ch = markov_trace_three_channels(Z, N, include_inter, m_pp, m_pn, m_nn,
-                                      q0, precision)
-    desc = ch["full"]
+        # Descended (E⁰) term: |tr_full(T_w)|
+        ch = markov_trace_three_channels(Z, N, include_inter, m_pp, m_pn, m_nn,
+                                          q0, precision)
+        desc = ch["full"]
 
-    # Residue contributions at ζ_1, ζ_2, ..., ζ_{k_max}
-    residue_contribs = []
-    residue_total = mpmath.mpc(0)
-    for level in range(1, k_max + 1):
-        zeta = primitive_root_of_unity(level, precision)
-        res = residue_at_root(Z, N, include_inter, m_pp, m_pn, m_nn,
-                               level, q0, precision)
-        kernel = 1 / (q0 - zeta)
-        transported = res * kernel
-        residue_contribs.append({
-            "level": level,
-            "zeta_n": level,
-            "distance_to_q0": str(abs(q0 - zeta)),
-            "residue_raw": str(res),
-            "kernel": str(kernel),
-            "transported": str(transported),
-            "|transported|": str(abs(transported)),
-        })
-        residue_total += transported
+        # Residue contributions at ζ_1, ζ_2, ..., ζ_{k_max}
+        residue_contribs = []
+        residue_total = mpmath.mpc(0)
+        for level in range(1, k_max + 1):
+            zeta = primitive_root_of_unity(level, precision)
+            res = residue_at_root(Z, N, include_inter, m_pp, m_pn, m_nn,
+                                   level, q0, precision)
+            kernel = 1 / (q0 - zeta)
+            transported = res * kernel
+            residue_contribs.append({
+                "level": level,
+                "zeta_n": level,
+                "distance_to_q0": str(abs(q0 - zeta)),
+                "residue_raw": str(res),
+                "kernel": str(kernel),
+                "transported": str(transported),
+                "|transported|": str(abs(transported)),
+            })
+            residue_total += transported
 
-    total = desc + abs(residue_total)
-    return {
-        "descended": desc,
-        "residue_contribs": residue_contribs,
-        "residue_sum_abs": abs(residue_total),
-        "total": total,
-    }
+        total = desc + abs(residue_total)
+        return {
+            "descended": desc,
+            "residue_contribs": residue_contribs,
+            "residue_sum_abs": abs(residue_total),
+            "total": total,
+        }
 
 
 if __name__ == "__main__":
     print("GB RESIDUE SPECTRAL SUM — Mittag-Leffler mass formula")
     print("=" * 80)
-    mpmath.mp.dps = 50
-    q0 = mpmath.mpf(repr(_Q_CANONICAL))
+    from _precision import set_compute_dps  # noqa: E402
+    set_compute_dps(50)
+    q0 = _Q_CANONICAL
     print(f"q_0 = {q0}")
     print(f"Per prop:gb-residue-spectral-sum "
           f"(content/braids-and-knots/gb-residue-spectral-sum.md).\n")
@@ -231,8 +235,8 @@ if __name__ == "__main__":
         ("3He", 2,  1,   7.72),
         ("4He", 2,  2,  28.30),
         ("6Li", 3,  3,  32.00),
-        ("12C", 6,  6,  92.16),
-        ("16O", 8,  8, 127.62),
+        ("12C", 6,  6,  _NI.AME2020_B_C12_MEV),
+        ("16O", 8,  8, _NI.AME2020_B_O16_MEV),
     ]
 
     # β-decay calibration (same as crt_markov.py __main__).

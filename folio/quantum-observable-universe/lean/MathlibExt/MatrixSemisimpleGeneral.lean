@@ -2,7 +2,7 @@ import MathlibExt.MatrixSemisimple
 import Mathlib.Data.Matrix.Composition
 import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
-namespace QOU.MathlibExt.MatrixSemisimpleGeneral
+namespace MatrixSemisimpleGeneral
 
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
@@ -52,11 +52,10 @@ exist:
 instance instIsSemisimpleRing_matrix_of_isSemisimpleRing
     {R : Type*} [Ring R] [IsSemisimpleRing R] :
     IsSemisimpleRing (Matrix m m R) := by
-  classical
   obtain ⟨N, D, d, _, _, ⟨e⟩⟩ :=
     IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing R
   have hblock : ∀ i, IsSemisimpleRing (Matrix m m (Matrix (Fin (d i)) (Fin (d i)) (D i))) :=
     fun i => (Matrix.compRingEquiv m (Fin (d i)) (D i)).symm.isSemisimpleRing
   exact ((e.mapMatrix (m := m)).trans (matrixPiRingEquiv _)).symm.isSemisimpleRing
 
-end QOU.MathlibExt.MatrixSemisimpleGeneral
+end MatrixSemisimpleGeneral

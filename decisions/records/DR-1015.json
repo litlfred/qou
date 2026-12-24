@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1015",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Result-completeness drain batch 3: chirality and reeb-u1-chart-swap become conjectures",
+  "decides": "Should PR #13412 land: Result-completeness drain batch 3: chirality and reeb-u1-chart-swap become conjectures?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13412",
+      "url": "https://github.com/litlfred/qou/pull/13412"
+    }
+  ],
+  "raisedAt": "2026-12-11T00:58:43Z",
+  "history": [
+    {
+      "at": "2026-12-11T00:58:43Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "Result-completeness drain batch 3: chirality and reeb-u1-chart-swap become conjectures",
+  "createdAt": "2026-12-11T00:58:43Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13412",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13412",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

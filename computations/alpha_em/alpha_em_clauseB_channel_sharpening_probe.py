@@ -38,7 +38,6 @@ NARROWS Clause B, it does not derive it. Self-contained (sympy).
 """
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -85,7 +84,8 @@ def main():
     wp0, wm0 = float(wp.subs(q, q0)), float(wm.subs(q, q0))
     f2 = (pf == 0 and sp.simplify(wp + wm - 1) == 0
           and all(not sym.is_real for sym in eq_half)
-          and abs(wp0 - 5.309) < 0.01 and abs(wm0 + 4.309) < 0.01)
+          and abs(wp0 - sp.Rational(5309, 1000)) < 0.01
+          and abs(wm0 + sp.Rational(4309, 1000)) < 0.01)
     check("half_is_not_a_channel_weight", f2,
           f"partial fractions: w+ = q^2/(q^2-1), w- = -1/(q^2-1) (sum 1, exact); "
           f"(w+,w-) = (1/2,1/2) iff q^2 = -1 (roots {eq_half}, never real); at q0: "
@@ -167,17 +167,22 @@ def main():
         },
     }
     out = os.path.join(_here, "alpha-em-clauseB-channel-sharpening.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("witness ->", out)
     return 0 if all_passed else 1
 

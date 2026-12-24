@@ -1,0 +1,23 @@
+{"word": "x", "pos_over_total": 1.0, "neg_over_total": 0.0, "neg_entries": 0, "entries": 126}
+{"word": "V1V2V3V5V6", "merges": 4, "r": 0.06433908190532864, "pos_over_total": 1.9609, "neg_over_total": -0.9609, "neg_entries": 64, "entries": 126, "min_irreducible_term_over_total": 0.005396}
+{"word": "V1V2V3V6V5", "merges": 4, "r": 0.06433908190532862, "pos_over_total": 2.0225, "neg_over_total": -1.0225, "neg_entries": 64, "entries": 126, "min_irreducible_term_over_total": 0.005396}
+{"word": "V1V4V2V5V5", "merges": 4, "r": 0.09780855864310804, "pos_over_total": 1.5264, "neg_over_total": -0.5264, "neg_entries": 64, "entries": 126, "min_irreducible_term_over_total": 0.011716}
+{"word": "V1V4V2V5V6", "merges": 4, "r": 0.07162425420932132, "pos_over_total": 1.8183, "neg_over_total": -0.8183, "neg_entries": 61, "entries": 126, "min_irreducible_term_over_total": 0.011981}
+{"word": "V1V6V4V2V5", "merges": 4, "r": 0.07162425420932132, "pos_over_total": 1.8407, "neg_over_total": -0.8407, "neg_entries": 61, "entries": 126, "min_irreducible_term_over_total": 0.011981}
+{"word": "V2V3V4V6V4", "merges": 4, "r": 0.08762766495929782, "pos_over_total": 1.7972, "neg_over_total": -0.7972, "neg_entries": 63, "entries": 126, "min_irreducible_term_over_total": 0.02773}
+{"word": "V2V3V5V6V6", "merges": 4, "r": 0.08666483845368386, "pos_over_total": 1.8058, "neg_over_total": -0.8058, "neg_entries": 72, "entries": 126, "min_irreducible_term_over_total": 0.014242}
+{"word": "V2V3V6V6V5", "merges": 4, "r": 0.0866648384536839, "pos_over_total": 1.7688, "neg_over_total": -0.7688, "neg_entries": 70, "entries": 126, "min_irreducible_term_over_total": 0.014242}
+{"word": "V2V5V3V1V6", "merges": 4, "r": 0.06353339069050483, "pos_over_total": 1.9786, "neg_over_total": -0.9786, "neg_entries": 64, "entries": 126, "min_irreducible_term_over_total": 0.002144}
+{"word": "V2V5V5V4V3", "merges": 4, "r": 0.0850984003961905, "pos_over_total": 1.8649, "neg_over_total": -0.8649, "neg_entries": 58, "entries": 126, "min_irreducible_term_over_total": 0.057195}
+{"word": "V2V6V5V3V1", "merges": 4, "r": 0.06353339069050483, "pos_over_total": 2.0355, "neg_over_total": -1.0355, "neg_entries": 64, "entries": 126, "min_irreducible_term_over_total": 0.002144}
+{"word": "V3V2V5V5V4", "merges": 4, "r": 0.08509840039619052, "pos_over_total": 1.8588, "neg_over_total": -0.8588, "neg_entries": 73, "entries": 126, "min_irreducible_term_over_total": 0.057195}
+{"word": "V3V4V6V4V2", "merges": 4, "r": 0.08762766495929783, "pos_over_total": 1.675, "neg_over_total": -0.675, "neg_entries": 64, "entries": 126, "min_irreducible_term_over_total": 0.02773}
+{"word": "V4V2V3V4V6", "merges": 4, "r": 0.0752566461447814, "pos_over_total": 2.1794, "neg_over_total": -1.1794, "neg_entries": 64, "entries": 126, "min_irreducible_term_over_total": 0.009117}
+{"word": "V4V2V3V6V4", "merges": 4, "r": 0.0888836335950241, "pos_over_total": 1.8636, "neg_over_total": -0.8636, "neg_entries": 69, "entries": 126, "min_irreducible_term_over_total": 0.01579}
+{"word": "V4V6V4V2V3", "merges": 4, "r": 0.0876276649592978, "pos_over_total": 1.7953, "neg_over_total": -0.7953, "neg_entries": 61, "entries": 126, "min_irreducible_term_over_total": 0.02773}
+{"word": "V5V3V1V2V6", "merges": 4, "r": 0.06433908190532858, "pos_over_total": 1.9209, "neg_over_total": -0.9209, "neg_entries": 62, "entries": 126, "min_irreducible_term_over_total": 0.005396}
+{"word": "V5V3V2V6V6", "merges": 4, "r": 0.08666483845368392, "pos_over_total": 1.7575, "neg_over_total": -0.7575, "neg_entries": 65, "entries": 126, "min_irreducible_term_over_total": 0.014242}
+{"word": "V5V5V4V3V2", "merges": 4, "r": 0.08653801823320839, "pos_over_total": 1.7975, "neg_over_total": -0.7975, "neg_entries": 68, "entries": 126, "min_irreducible_term_over_total": 0.054306}
+{"word": "V6V4V2V3V4", "merges": 4, "r": 0.07525664614478139, "pos_over_total": 2.165, "neg_over_total": -1.165, "neg_entries": 64, "entries": 126, "min_irreducible_term_over_total": 0.009117}
+{"word": "V6V5V3V1V2", "merges": 4, "r": 0.0643390819053286, "pos_over_total": 1.9809, "neg_over_total": -0.9809, "neg_entries": 61, "entries": 126, "min_irreducible_term_over_total": 0.005396}
+{"word": "V6V6V5V3V2", "merges": 4, "r": 0.0866648384536839, "pos_over_total": 1.7307, "neg_over_total": -0.7307, "neg_entries": 64, "entries": 126, "min_irreducible_term_over_total": 0.014242}

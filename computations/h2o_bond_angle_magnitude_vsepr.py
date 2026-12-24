@@ -43,11 +43,13 @@ either a larger effective domain asymmetry or a non-Coulomb kernel, and
 tuning the kernel to hit 104.5° is exactly the magnitude-fit the
 three-calibration / formalize-first discipline forbids.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import minimize
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -59,9 +61,11 @@ for _p in (str(_HERE),
         sys.path.insert(0, _p)
 
 import _path_bridge  # noqa: F401
+from vsepr_c2v_stationary import c2v_vsepr_stationary  # noqa: E402 — certified stationary point (Krawczyk cut)
 from pyhecke.gram import z, nf_of_word, nf_tr
 from q_parameter import HA as h  # h = q − q⁻¹
 from witness_base import WitnessBuilder
+from qou_substrate.precision import f64_repr_strings  # 53-bit angles: record them as such, not mpf-padded
 from experimental_constants import ANGLE_H2O_HOH_DEG, ANGLE_H2O_TETRAHEDRAL_DEG
 
 W_BOND = float(nf_tr(nf_of_word((0,))))      # z
@@ -80,10 +84,10 @@ def _energy(x, wH, wL, n=1.0):
 
 
 def _minimise(wH, wL, n=1.0):
-    r = minimize(_energy, [np.radians(109.47), np.radians(109.47)],
-                 args=(wH, wL, n), method="Nelder-Mead",
-                 options={"xatol": 1e-7, "fatol": 1e-12})
-    return float(np.degrees(r.x[0])), float(np.degrees(r.x[1]))
+    """(θ_HOH, φ_LL) in degrees at the minimum of `_energy`: the certified
+    stationary point (vsepr_c2v_stationary), was scipy Nelder–Mead."""
+    th, ph = c2v_vsepr_stationary(wH, wL, n)
+    return float(th), float(ph)  # float64-ok: this probe reports float64 degrees
 
 
 def main() -> None:
@@ -119,6 +123,7 @@ def main() -> None:
     ctrl_ok = abs(th_ctrl - theta0) < 0.05
     narrows = th1 < theta0
 
+    from qou_substrate.precision import f64_repr_strings
     w = WitnessBuilder("h2o-bond-angle-magnitude-vsepr", engine="python")
     w.set_description(
         "H₂O H–O–H angle magnitude via trace-weighted VSEPR (points-on-a-"
@@ -140,8 +145,8 @@ def main() -> None:
     w.add_data("phi_LL_coulomb_n1_deg", preds[1.0][1])
     w.add_data("theta_pred_n2_deg", preds[2.0][0])
     w.add_data("theta_pred_n6_deg", preds[6.0][0])
-    w.add_data("narrowing_pred_n1_deg", theta0 - preds[1.0][0])
-    w.add_data("narrowing_observed_deg", theta0 - theta_obs)
+    w.add_data("narrowing_pred_n1_deg", f64_repr_strings(float(theta0 - preds[1.0][0])))
+    w.add_data("narrowing_observed_deg", f64_repr_strings(float(theta0 - theta_obs)))
     w.add_assertion(
         "model self-validates: equal weights ⇒ tetrahedral 109.47°",
         computed=bool(ctrl_ok), expected=True,

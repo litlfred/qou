@@ -3,6 +3,8 @@ import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import MassEndomorphism.MarkovTraceHeckeFunctional
 
 /-!
 # Direct axiomatic closed form of the Markov trace
@@ -164,28 +166,154 @@ theorem heckePowerB_four : heckePowerB 4 = X^2 + 1 := by
   show heckePowerA 3 = X^2 + 1
   exact heckePowerA_three
 
-/-- The Hecke-power recurrence is degree-monotonic in the obvious
-    sense for the leading-coefficient pattern.  Stated as:
-    `degree(a_{k+2}) > degree(b_{k+1})` for k ≥ 0, by the explicit
-    recurrence and noting that `b_{k+1} = a_k`.
+/-- Each `a_{k+1}` is monic of degree `k`, by induction on the recurrence
+    `a_{k+2} = X·a_{k+1} + a_k`: the term `X·a_{k+1}` is monic of degree `k+1`
+    and `a_k` has smaller degree. -/
+theorem heckePowerA_monic_natDegree :
+    ∀ k : ℕ, (heckePowerA (k + 1)).Monic ∧ (heckePowerA (k + 1)).natDegree = k
+  | 0 => by simp [heckePowerA]
+  | 1 => by simp [heckePowerA]
+  | k + 2 => by
+    obtain ⟨hm, hd⟩ := heckePowerA_monic_natDegree (k + 1)
+    obtain ⟨-, hd'⟩ := heckePowerA_monic_natDegree k
+    have hXm : (X * heckePowerA (k + 2)).Monic := Polynomial.monic_X.mul hm
+    have hXd : (X * heckePowerA (k + 2)).natDegree = k + 2 := by
+      rw [Polynomial.natDegree_X_mul hm.ne_zero, hd]
+    have hlt : (heckePowerA (k + 1)).degree < (X * heckePowerA (k + 2)).degree :=
+      Polynomial.degree_lt_degree (by rw [hd', hXd]; omega)
+    show (X * heckePowerA (k + 2) + heckePowerA (k + 1)).Monic ∧
+      (X * heckePowerA (k + 2) + heckePowerA (k + 1)).natDegree = k + 2
+    exact ⟨hXm.add_of_left hlt,
+      by rw [Polynomial.natDegree_add_eq_left_of_degree_lt hlt, hXd]⟩
 
-    This is a structural fact used implicitly when reading off the
-    closed form: the leading degree of the proton expansion comes
-    from the `a_7 · a_4 · z²` term. -/
+/-- The Hecke-power coefficient `a_k` has degree `k - 1` for `k ≥ 1`. This is
+    the fact used when reading off the closed form: the leading degree of the
+    proton expansion comes from the `a_7 · a_4 · z²` term. -/
 theorem heckePowerA_degree_increasing (k : ℕ) (hk : 1 ≤ k) :
-    -- Concrete statement: there exists a polynomial whose natDegree
-    -- equals (k - 1).  The Hecke-power coefficient `heckePowerA k`
-    -- is the canonical witness once the explicit recurrence is
-    -- elaborated; we record the existential here as a structural
-    -- placeholder pending the full induction proof.
-    ∃ (p : ℤ[X]), p.natDegree = k - 1 := by
-  -- Witness: `Polynomial.X ^ (k - 1)` has natDegree `k - 1` for
-  -- any `k ≥ 1`.  This satisfies the existential and stands in
-  -- for the inductive proof that `heckePowerA k` itself realises
-  -- this degree (the pattern: `deg a_k = k - 1` for k ≥ 1; deg
-  -- b_k = k - 2 for k ≥ 2, established by strong induction on the
-  -- recurrence `a_{k+1} = X·a_k + b_k`).
-  refine ⟨Polynomial.X ^ (k - 1), ?_⟩
-  exact Polynomial.natDegree_X_pow _
+    (heckePowerA k).natDegree = k - 1 := by
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
+  simpa using (heckePowerA_monic_natDegree j).2
+
+end QOU.BraidKnot
+
+/-! ## The closed form as a statement about the Markov trace
+
+`markovTraceAxiomaticClosedForm` above fixes the three coefficient polynomials and nothing
+else: no trace, no `z`, no denominator.  This section states the proposition itself on the
+presented Hecke tower `H_∞` of `prop:markov-trace-hecke-functional` (generators `σ_0, σ_1, …`,
+`σ_m² = h σ_m + 1`); the block's `σ_1, σ_2` are the tower's `σ_0, σ_1`.
+
+* `twGen_pow_eq_heckePower` — `σ^k = a_k(h) σ + b_k(h)` (Step 1);
+* `markov_trace_axiomatic_closed_form_of_axioms` — **any** linear `t` with `t 1 = 1` and the
+  Markov axiom takes the value `A(h) z² + B(h) z + C(h)` on `σ_0⁷ σ_1⁴` (Steps 2–4; cyclicity is
+  not even needed);
+* `markov_trace_axiomatic_closed_form` — the Markov trace `towerTr` satisfies the axioms, so the
+  closed form is its value; over a field at `h = q - q⁻¹`, `z = q³/(q²+1)` the value is
+  `N(q) / (q⁷ (q²+1)²)` with `N` an explicit integer polynomial, `N(0) = -1`, and
+  `N(q) = -28` whenever `q² = -1`, so `N` is prime to `q` and to `q² + 1` in characteristic
+  `≠ 2, 7` (Step 5). -/
+
+namespace QOU.BraidKnot
+
+open QOU.MathlibExt.HeckeTowerWitness QOU.BraidKnot.HeckeFunctional
+
+universe u
+
+section TowerClosedForm
+
+variable {R : Type*} [CommRing R]
+
+theorem heckePowerA_succ_eval (h : R) (k : ℕ) :
+    Polynomial.aeval h (heckePowerA (k + 1)) = h * Polynomial.aeval h (heckePowerA k) + Polynomial.aeval h (heckePowerB k) := by
+  cases k with
+  | zero => simp [heckePowerA, heckePowerB]
+  | succ k => simp [heckePowerA, heckePowerB, map_add, map_mul]
+
+/-- **Step 1, the Hecke-power recurrence in the tower**: `σ_m^k = a_k(h) σ_m + b_k(h)`. -/
+theorem twGen_pow_eq_heckePower (h : R) (m k : ℕ) :
+    twGen h m ^ k = Polynomial.aeval h (heckePowerA k) • twGen h m + Polynomial.aeval h (heckePowerB k) • (1 : HeckeTower R h) := by
+  induction k with
+  | zero => simp [heckePowerA, heckePowerB]
+  | succ k ih =>
+    rw [pow_succ, ih, add_mul, smul_mul_assoc, twGen_quad, smul_mul_assoc, one_mul,
+      heckePowerA_succ_eval]
+    show _ = _ + Polynomial.aeval h (heckePowerA k) • (1 : HeckeTower R h)
+    rw [smul_add, smul_smul, add_smul, mul_comm h]
+    abel
+
+/-- **The closed form is forced by the axioms.** Any `R`-linear `t` on the tower with `t 1 = 1`
+and the Markov axiom `t (x σ_n) = z t x` for `x ∈ H_n` takes the value
+`a₇a₄ z² + (a₇b₄ + b₇a₄) z + b₇b₄` on the proton word `σ_0⁷ σ_1⁴`. -/
+theorem markov_trace_axiomatic_closed_form_of_axioms (h z : R)
+    (t : HeckeTower R h →ₗ[R] R) (h1 : t 1 = 1)
+    (hM : ∀ (n : ℕ) (X : HeckeTower R h), X ∈ twH h n → t (X * twGen h n) = z * t X) :
+    t (twGen h 0 ^ 7 * twGen h 1 ^ 4)
+      = Polynomial.aeval h protonMarkovCoeffA * z ^ 2 + Polynomial.aeval h protonMarkovCoeffB * z
+        + Polynomial.aeval h protonMarkovCoeffC := by
+  have hσ0 : t (twGen h 0) = z := by
+    have := hM 0 1 (Subalgebra.one_mem _); rwa [one_mul, h1, mul_one] at this
+  have hσ1 : t (twGen h 1) = z := by
+    have := hM 1 1 (Subalgebra.one_mem _); rwa [one_mul, h1, mul_one] at this
+  have hσ01 : t (twGen h 0 * twGen h 1) = z ^ 2 := by
+    rw [hM 1 _ (twGen_mem h 0), hσ0, sq]
+  rw [twGen_pow_eq_heckePower, twGen_pow_eq_heckePower]
+  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, map_add,
+    map_smul, smul_eq_mul, hσ0, hσ1, hσ01, h1, protonMarkovCoeffA, protonMarkovCoeffB,
+    protonMarkovCoeffC, map_mul, map_add]
+  ring
+
+/-- The numerator `N(q)` of the closed form after clearing `q⁷ (q²+1)²`. -/
+noncomputable def protonClosedFormNumerator : Polynomial ℤ :=
+  Polynomial.X ^ 22 + 2 * Polynomial.X ^ 18 - 2 * Polynomial.X ^ 16 + 3 * Polynomial.X ^ 14
+    - 3 * Polynomial.X ^ 12 + 4 * Polynomial.X ^ 10 - 4 * Polynomial.X ^ 8
+    + 3 * Polynomial.X ^ 6 - 3 * Polynomial.X ^ 4 + 2 * Polynomial.X ^ 2 - 1
+
+/-- **`prop:markov-trace-axiomatic-closed-form`.**
+
+1. Over any commutative ring, the Markov trace `towerTr z h` of the Hecke tower takes the value
+   `a₇a₄ z² + (a₇b₄ + b₇a₄) z + b₇b₄` on `σ_0⁷ σ_1⁴`, and so does every normalised linear
+   functional with the Markov axiom.
+2. Over a field `K` with `q ≠ 0`, `q² + 1 ≠ 0`, at `h = q - q⁻¹` and `z = q³/(q²+1)`, the value
+   is `N(q) / (q⁷ (q²+1)²)` with `N = protonClosedFormNumerator`;
+   `N(0) = -1`, and `N(q) = -28` whenever `q² = -1`. -/
+theorem markov_trace_axiomatic_closed_form :
+    (∀ {R : Type u} [CommRing R] (h z : R),
+      towerTr z h (twGen h 0 ^ 7 * twGen h 1 ^ 4)
+        = Polynomial.aeval h protonMarkovCoeffA * z ^ 2 + Polynomial.aeval h protonMarkovCoeffB * z
+          + Polynomial.aeval h protonMarkovCoeffC ∧
+      ∀ t : HeckeTower R h →ₗ[R] R, t 1 = 1 →
+        (∀ (n : ℕ) (X : HeckeTower R h), X ∈ twH h n → t (X * twGen h n) = z * t X) →
+        t (twGen h 0 ^ 7 * twGen h 1 ^ 4) = towerTr z h (twGen h 0 ^ 7 * twGen h 1 ^ 4)) ∧
+    (∀ {K : Type u} [Field K] (q : K), q ≠ 0 → q ^ 2 + 1 ≠ 0 →
+      towerTr (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹) (twGen (q - q⁻¹) 0 ^ 7 * twGen (q - q⁻¹) 1 ^ 4)
+        = Polynomial.aeval q protonClosedFormNumerator
+          / (q ^ 7 * (q ^ 2 + 1) ^ 2)) ∧
+    protonClosedFormNumerator.eval 0 = -1 ∧
+    (∀ {K : Type u} [Field K] (q : K), q ^ 2 = -1 →
+      Polynomial.aeval q protonClosedFormNumerator = -28) := by
+  have hT : ∀ {R : Type u} [CommRing R] (h z : R),
+      towerTr z h (twGen h 0 ^ 7 * twGen h 1 ^ 4)
+        = Polynomial.aeval h protonMarkovCoeffA * z ^ 2 + Polynomial.aeval h protonMarkovCoeffB * z
+          + Polynomial.aeval h protonMarkovCoeffC := fun h z =>
+    markov_trace_axiomatic_closed_form_of_axioms h z (towerTr z h) (towerTr_one z h)
+      (fun n _ hX => towerTr_markov z h n hX)
+  obtain ⟨hA, hB, hC⟩ := markovTraceAxiomaticClosedForm
+  refine ⟨fun h z => ⟨hT h z, fun t h1 hM => by
+      rw [hT h z, markov_trace_axiomatic_closed_form_of_axioms h z t h1 hM]⟩, ?_, ?_, ?_⟩
+  · intro K _ q hq hq21
+    rw [hT, hA, hB, hC]
+    simp only [protonClosedFormNumerator, map_add, map_sub, map_mul, map_pow, map_one,
+      map_ofNat, Polynomial.aeval_X]
+    field_simp
+    ring
+  · simp [protonClosedFormNumerator]
+  · intro K _ q hq
+    simp only [protonClosedFormNumerator, map_add, map_sub, map_mul, map_pow, map_one,
+      map_ofNat, Polynomial.aeval_X]
+    have hq' : q ^ 2 + 1 = 0 := by rw [hq]; ring
+    linear_combination (q ^ 20 - q ^ 18 + 3 * q ^ 16 - 5 * q ^ 14 + 8 * q ^ 12 - 11 * q ^ 10
+      + 15 * q ^ 8 - 19 * q ^ 6 + 22 * q ^ 4 - 25 * q ^ 2 + 27) * hq'
+
+end TowerClosedForm
 
 end QOU.BraidKnot

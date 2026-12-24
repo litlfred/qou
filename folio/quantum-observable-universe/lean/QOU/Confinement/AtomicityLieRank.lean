@@ -64,11 +64,11 @@ open Matrix LieAlgebra.SpecialLinear
 variable (R : Type*) [CommRing R]
 
 /-- `e = E₀₁ ∈ 𝔰𝔩₂`. -/
-noncomputable def sl2E : sl (Fin 2) R := single 0 1 (by decide) 1
+def sl2E : sl (Fin 2) R := single 0 1 (by decide) 1
 /-- `f = E₁₀ ∈ 𝔰𝔩₂`. -/
-noncomputable def sl2F : sl (Fin 2) R := single 1 0 (by decide) 1
+def sl2F : sl (Fin 2) R := single 1 0 (by decide) 1
 /-- `h = diag(1,−1) ∈ 𝔰𝔩₂`. -/
-noncomputable def sl2H : sl (Fin 2) R := singleSubSingle 0 1 1
+def sl2H : sl (Fin 2) R := singleSubSingle 0 1 1
 
 /-- **`[h,e] = 2e`** — the raising eigenvalue. -/
 theorem sl2_bracket_h_e : ⁅sl2H R, sl2E R⁆ = (2 : R) • sl2E R := by
@@ -341,6 +341,7 @@ theorem sl2_ker_ad_le_span {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
       have hy01 : y.val 0 1 = 0 := by
         have hh : X.val 1 0 * y.val 0 1 = 0 := by linear_combination -k00 + y.val 1 0 * hb
         exact (mul_eq_zero.mp hh).resolve_left hc
+      have e := mul_inv_cancel₀ hc
       refine ⟨y.val 1 0 / X.val 1 0, ?_⟩
       apply Subtype.ext
       ext i j
@@ -350,13 +351,14 @@ theorem sl2_ker_ad_le_span {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
       · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_zero, Fin.mk_one, hb, mul_zero]
         exact hy01.symm
       · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_zero, Fin.mk_one]
-        field_simp
+        rw [div_eq_mul_inv]; linear_combination y.val 1 0 * e
       · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_one, hXtr, hytr, ha,
           hy00, mul_zero, neg_zero]
     · -- `X₀₀ = 0`, `X₀₁ ≠ 0`; scale by `y₀₁ / X₀₁`.
       have hy00 : y.val 0 0 = 0 := by
         have hh : X.val 0 1 * y.val 0 0 = 0 := by linear_combination -k01 + y.val 0 1 * ha
         exact (mul_eq_zero.mp hh).resolve_left hb
+      have e := mul_inv_cancel₀ hb
       refine ⟨y.val 0 1 / X.val 0 1, ?_⟩
       apply Subtype.ext
       ext i j
@@ -364,27 +366,25 @@ theorem sl2_ker_ad_le_span {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
       · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_zero, ha, mul_zero]
         exact hy00.symm
       · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_zero, Fin.mk_one]
-        field_simp
+        rw [div_eq_mul_inv]; linear_combination y.val 0 1 * e
       · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_zero, Fin.mk_one]
-        field_simp
-        linear_combination -k00
+        rw [div_eq_mul_inv]; linear_combination -(X.val 0 1)⁻¹ * k00 + y.val 1 0 * e
       · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_one, hXtr, hytr, ha,
           hy00, mul_zero, neg_zero]
   · -- `X₀₀ ≠ 0`; scale by `y₀₀ / X₀₀`.
+    have e := mul_inv_cancel₀ ha
     refine ⟨y.val 0 0 / X.val 0 0, ?_⟩
     apply Subtype.ext
     ext i j
     fin_cases i <;> fin_cases j
     · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_zero]
-      field_simp
+      rw [div_eq_mul_inv]; linear_combination y.val 0 0 * e
     · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_zero, Fin.mk_one]
-      field_simp
-      linear_combination -k01
+      rw [div_eq_mul_inv]; linear_combination -(X.val 0 0)⁻¹ * k01 + y.val 0 1 * e
     · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_zero, Fin.mk_one]
-      field_simp
-      linear_combination k10
+      rw [div_eq_mul_inv]; linear_combination (X.val 0 0)⁻¹ * k10 + y.val 1 0 * e
     · simp only [SetLike.val_smul, Matrix.smul_apply, smul_eq_mul, Fin.mk_one, hXtr, hytr]
-      field_simp
+      rw [div_eq_mul_inv]; linear_combination -(y.val 0 0) * e
 
 /-- **Corollary: the centralizer of a nonzero `X ∈ 𝔰𝔩₂` has `finrank ≤ 1`.** Immediate from
 `sl2_ker_ad_le_span` (`ker (ad X) ≤ K ∙ X`) and `finrank (K ∙ X) = 1`. -/

@@ -1,18 +1,14 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:categorical-laplace-unique",
+export default conjecture({
+  label: "conj:categorical-laplace-unique",
   title: "Uniqueness of the categorical Laplace transform",
-  lean: { ref: "qou:QOU.CategoricalLaplace.unique",
-    validation: "not_checked",
-  },
   uses: [
     "prop:categorical-laplace-exists",
     "prop:q-exponential-unique",
+    "conj:categorical-laplace-monoidal",
+    "def:frobenius-pairing",
   ],
-  proofs: ["prf:categorical-laplace-unique"],
-  tags: ["uniqueness", "laplace"],
-  authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration CategoricalLaplace.unique proves only that two CategoricalLaplace structures with equal transform field are equal; the characterisation of the transform as the mate of $\\Delta_q$ under the Frobenius pairing is not formalised." },
-  ],
+  tracking: ["qou-gm4q"],
+  tags: ["uniqueness", "laplace", "conditional"],
 });

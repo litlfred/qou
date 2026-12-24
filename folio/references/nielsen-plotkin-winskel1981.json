@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nielsen-plotkin-winskel1981",
+  "type": "article-journal",
+  "title": "Petri nets, event structures and domains, part I",
+  "author": [
+    {
+      "family": "Nielsen",
+      "given": "Mogens"
+    },
+    {
+      "family": "Plotkin",
+      "given": "Gordon"
+    },
+    {
+      "family": "Winskel",
+      "given": "Glynn"
+    }
+  ],
+  "container-title": "Theoretical Computer Science",
+  "volume": "13",
+  "issue": "1",
+  "page": "85-108",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "DOI": "10.1016/0304-3975(81)90112-2",
+  "URL": "https://doi.org/10.1016/0304-3975(81)90112-2",
+  "note": "Verified 2026-12-10 by web search (doi.org unreachable from the sandbox); DOI from the MaRDI portal; volume, issue and pages from the Utah TCS bibliography. Configurations of event structures."
+}

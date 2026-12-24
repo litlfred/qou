@@ -1,0 +1,1 @@
+The **:defterm[deuteron]{#deuteron}** is the [nuclide](#def:nuclide) with $(Z, N) = (1, 1)$. Its free word lies in $B_6$, has twelve crossings and writhe $0$, and closes to six components. The bond word between the two blocks is not part of this definition.

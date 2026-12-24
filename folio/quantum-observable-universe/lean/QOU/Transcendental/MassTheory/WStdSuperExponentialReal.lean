@@ -10,6 +10,7 @@ file keeps the original `√2` statement and instance.
 -/
 
 namespace QOU.Mass.WStd
+open _root_.InvolutionNumbers
 
 /-- **The geometric bound: `(1/30)·(√2)^k ≤ w_std(k)` for `k ≥ 3`.** -/
 theorem wStd_geometric_from_three (k : ℕ) (hk : 3 ≤ k) :

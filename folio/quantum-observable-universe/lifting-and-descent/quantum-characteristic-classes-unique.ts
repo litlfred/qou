@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:quantum-characteristic-classes-unique",
   title: "Uniqueness of quantum characteristic classes",
-  lean: { ref: "qou:QOU.QuantumCharClasses.unique",
+  lean: { ref: "qou:QOU.QuantumCharClasses.defect_cohomologous",
     validation: "not_checked",
   },
   uses: ["prop:quantum-characteristic-classes-exists"],

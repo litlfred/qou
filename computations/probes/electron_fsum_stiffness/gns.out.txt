@@ -1,0 +1,5 @@
+L_f(GNS) = 0  at q=1: 0
+   equals L_U2: False  equals L_U1: False
+Var_omega(c3) = 2*(5*q**8 + 5*q**4 + 2)/(q**8 + q**4 + 2)**2  at q=1: 3/2
+   1/(2 Var) equals L_U2: False
+   Var * L_f at q=1: 0

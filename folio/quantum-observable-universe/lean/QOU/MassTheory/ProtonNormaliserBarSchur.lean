@@ -59,6 +59,7 @@ the comparison above is stated through square constants instead, which does not 
 -/
 
 namespace QOU.MassTheory.ProtonNormaliserBarSchur
+open _root_.PiTensorMonomialBasis
 
 open QOU.SchurWeyl QOU.SchurWeyl.GenericParameter
 open QOU.IwahoriHecke.TLKernelRootOfUnity QOU.IwahoriHecke.HeckeTrivialBlockWeight

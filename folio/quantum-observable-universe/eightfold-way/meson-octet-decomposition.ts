@@ -19,15 +19,19 @@ export default proposition({
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
   uses: ["prop:a2-from-three-strands"],
-  // Lean backs the DIMENSION shadow the block states — "(9 = 8 + 1)":
-  // meson_octet_at_three proves sorry-free that the fundamental ⊗ anti-
-  // fundamental (dim N² = 9) splits as adjoint (octet, dim N²−1 = 8) ⊕ singlet
-  // (1), i.e. 9 = 8 + 1 at N = 3. It does NOT formalise the rep-level Clebsch-
-  // Gordan 𝟑⊗𝟑̄ = 𝟖⊕𝟏 nor the weight/quantum-number assignments (SU(3) content,
-  // a Mathlib gap — as on the baryon side, RowCapObstruction); this backs the
-  // dimension arithmetic only.
-  lean: { ref: "qou:QOU.Eightfold.MesonOctet.meson_octet_at_three" },
+  cites: ["fulton-harris1991"],
+  // Lean backs the splitting (idempotents, any linear category over a
+  // commutative ring), rank ker e = 8, and irreducibility for SL(V) over a
+  // commutative ring, SU(3) over C, and U_q(sl_3) over a commutative ring. The weight table
+  // is narrative.
+  lean: { ref: "qou:QOU.Eightfold.MesonOctet.meson_octet_decomposition" },
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Item 3 is stronger than before: `meson_octet` (`MathlibExt/QuantumVectorModule.lean`, `MathlibExt/QuantumAdjointModule.lean`) classifies all submodules of $V \\otimes V^*$ under $U_q(\\mathfrak{sl}_n)$ over a commutative ring in which $q$ and $[n]_q$ are units, with no condition on the order of $q$ (issue #18273, owner card, DR-1856). `quantum_octet` stays as the version for the adjoint action on $\\operatorname{End} V$." },
+    { kind: "note", date: "2026-12-23", body: "Irreducibility of the octet is proved in Lean: `special_stable_iff` and `finrank_ker_trace` (`MathlibExt/AdjointUnits.lean`, any finite free module over a commutative ring whose rank is a unit), `special_unitary_irreducible` (`MathlibExt/AdjointUnitary.lean`, any finite-dimensional complex inner product space), `quantum_stable_iff`, `quantum_irreducible` and `finrank_ker_qtr` (`MathlibExt/AdjointQuantum.lean`, every $n$). `meson_octet_decomposition` bundles them at $n = 3$ with the idempotent splitting, now over a commutative ring. The adjoint action is written with the generators in the vector representation; that these operators satisfy the relations of $U_q(\\mathfrak{sl}_3)$ is `QOU.EightfoldWay.UqSl3FundamentalGenerators`. This supersedes the older notes below that call irreducibility cited." },
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): cited; its Lean statement is pending. | The machine-checked part is the idempotent algebra of the | table below are the narrative argument of the proof, not formalised." },
+    { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): the italic headline asserted $\\mathbf{3} \\otimes \\bar{\\mathbf{3}} = \\mathbf{8} \\oplus \\mathbf{1}$ unscoped, while `meson_octet_splitting` proves the idempotent algebra and the numeral $9 = 8 + 1$ with `adjointDim` defined as $N^2 - 1$. The headline now states the canonical splitting $\\operatorname{im} c \\oplus \\ker e$ of dimensions $1$ and $8$ and marks irreducibility as the cited classical decomposition (fulton-harris1991); a Scope note says $\\dim \\ker e = 8$ and the weight table are narrative, not Lean. Proof now says the rank--nullity step is not formalised. Lean that would close the gap: finrank of the kernel of the trace on $3 \\times 3$ matrices equals $8$." },
+    { kind: "note", date: "2026-12-07", body: "The Lean ref now points to `QOU.Eightfold.MesonOctet.meson_octet_splitting`, which bundles the canonical trace splitting (complementary idempotents through coevaluation and killed by evaluation, from `QOU.Eightfold.TraceSplitting`), $[3]_q \\neq 0$ for real $q \\neq 0$, and $9 = 8 + 1$. The previous ref `meson_octet_at_three` checked only the dimension count. Irreducibility of the octet is not formalised." },
+    { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: triple since the 2026-12-05 owner ruling, or" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The idempotent algebra is formalised for any $k$-linear category:\n\nThe Lean does not\nprove that the octet is irreducible, and it does not construct" },
     {
       kind: "refined-framing",

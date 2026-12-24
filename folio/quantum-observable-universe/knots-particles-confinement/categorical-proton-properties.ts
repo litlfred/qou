@@ -5,7 +5,7 @@ export default remark({
   interprets: "def:categorical-proton",
   title: "Proton: NF construction, mass, charge, and computational backing",
   tags: ["proton", "hadron", "baryon", "color-tube", "knot", "categorical"],
-  uses: ["def:categorical-proton", "conj:borromean-quark"],
+  uses: ["def:categorical-proton", "def:borromean-quark"],
   cites: ["leitner2026"],
   computation: {
     engine: "python",

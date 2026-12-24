@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "efimov1970",
+  "type": "article-journal",
+  "title": "Energy levels arising from resonant two-body forces in a three-body system",
+  "author": [
+    {
+      "family": "Efimov",
+      "given": "V."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "33",
+  "page": "563",
+  "issued": {
+    "date-parts": [
+      [
+        1970
+      ]
+    ]
+  },
+  "note": "UNVERIFIED: all bibliographic fields recalled from memory, not resolved online (arXiv and Crossref blocked in this container); Efimov effect, three-body binding (A=3 binding threads). ACCESS (checked 2026-12-05, issue qou#12166): not opened; publisher/library copy, licence not checked, presumed paywalled or in copyright. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+}

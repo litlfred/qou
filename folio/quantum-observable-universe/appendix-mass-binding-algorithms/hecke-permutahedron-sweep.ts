@@ -21,6 +21,7 @@ export default algorithm({
   },
   tags: ["mba", "groebner-shirshov", "permutahedron", "flag-graph", "graph-rewriting"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): Verification witnesses: `dense-permutahedron-sweep.witness.json` and `flag-graph-gs.witness.json`." },
     {
       kind: "note",
       date: "2026-11-29",

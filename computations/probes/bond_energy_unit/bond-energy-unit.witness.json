@@ -1,0 +1,35 @@
+{
+ "rows": {
+  "U-a m_pi": {
+   "eps_MeV": "139.57",
+   "D_MeV": "3.4744",
+   "D_over_2.22": "1.56505",
+   "hbar_omega_MeV": "33.9609"
+  },
+  "U-b hbar c/d": {
+   "eps_MeV": "93.0469",
+   "D_MeV": "2.31627",
+   "D_over_2.22": "1.04336",
+   "hbar_omega_MeV": "27.729"
+  },
+  "U-c hbar c/a": {
+   "eps_MeV": "279.141",
+   "D_MeV": "6.9488",
+   "D_over_2.22": "3.13009",
+   "hbar_omega_MeV": "48.028"
+  },
+  "U-d E0=m_e/(q0(q0-1))": {
+   "eps_MeV": "4.18598",
+   "D_MeV": "0.104204",
+   "D_over_2.22": "0.0469387",
+   "hbar_omega_MeV": "5.88141"
+  }
+ },
+ "checks": {
+  "E1_D_m_pi_is_3p47": true,
+  "E2_span_gt_30": true,
+  "E3_ab_within_3x_deuteron": true
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

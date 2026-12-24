@@ -250,7 +250,7 @@ theorem direct_limit_terminates (n : ℕ) (w : List ℕ)
     level-`n` generators.  It is **transient** if the leading
     monomial contains at least one new generator.
 
-    The descent involution `τ̂ₙ` projects transient rules to zero
+    The descent projection `τ̂ₙ` projects transient rules to zero
     and fixes descended rules (vertex-algebra-jet-relations, D-1/D-2). -/
 inductive RuleClass where
   | descended : RuleClass
@@ -536,7 +536,7 @@ def spolySavings (m _k : ℕ) : ℕ := m * (m - 1) / 2
 -- Ref: [leitner2005] §3, Proposition 3.8
 -- Ref: [bergman1978] Bergman, "The diamond lemma for ring theory," Adv. Math. 29 (1978)
 theorem jet_stratified_correct
-    {G : Type u} {k : Type v} [Field k] [DecidableEq G]
+    {G : Type u} {k : Type v} [CommRing k] [DecidableEq G]
     (cfg : JetReductionConfig G k)
     (h_new_resolved : ∀ (oc : OverlapComposition G k cfg.ord),
       oc.rule₁ ∈ cfg.system.full.rules →

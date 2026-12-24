@@ -1,7 +1,7 @@
-Let $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional divisor]{#exceptional-divisor} at a branch point $z_c$ ([Bring's surface smoothness](#rem:brings-smoothness)). Let $\nabla_A$ be the $\mathrm{SU}(2)$-connection of the :refterm[mass identity]{#mass-identity} restricted to $\mathcal{S}_c$. Then:
+Let $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional divisor]{#exceptional-divisor} at a branch point $z_c$ ([Bring's surface smoothness](#rem:brings-smoothness)). Let $\nabla_A$ be the $\mathrm{SU}(2)$-connection of the :refterm[mass identity]{#mass-identity} restricted to $\mathcal{S}_c$, and fix a smooth trivialisation of the principal $\mathrm{SU}(2)$-bundle over $\mathcal{S}_c$, which exists because [every smooth principal $\mathrm{SU}(2)$-bundle over the sphere is smoothly trivial](#prop:su2-bundle-sphere-trivial). Then:
 
-1. The principal $\mathrm{SU}(2)$-bundle trivialises over $\mathcal{S}_c$ (because $\pi_1(\mathrm{SU}(2)) = 0$ classifies every $\mathrm{SU}(2)$-bundle over $S^2$). Thus $\nabla_A$ reduces to an $\mathfrak{su}(2)$-valued $1$-form $A|_{\mathcal{S}_c}$.
-2. Under the weight-space decomposition ([weight space decomposition](#rem:weight-space-decomposition)), the restriction splits as
+1. $\nabla_A$ is given by a single $\mathfrak{su}(2)$-valued $1$-form $A|_{\mathcal{S}_c}$ on $\mathcal{S}_c$, determined by the trivialisation, and every $\mathfrak{su}(2)$-valued $1$-form on $\mathcal{S}_c$ is given by exactly one connection. The bundle is smooth, and the form is smooth if and only if the connection is; for a bundle and a trivialisation of class $C^n$ the same holds with class $C^m$ in place of smooth, for every $m \leq n - 1$. With $\mathrm{SU}(2)$ acting on the left, another trivialisation, which differs from the first by a smooth map $g \colon \mathcal{S}_c \to \mathrm{SU}(2)$, changes $A$ to $g A g^{-1} + dg\, g^{-1}$.
+2. Under the weight-space decomposition ([weight space decomposition](#rem:weight-space-decomposition)), the restriction splits uniquely as
 
    $$
      A\big|_{\mathcal{S}_c}
@@ -10,11 +10,6 @@ Let $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional d
          A^- \otimes E_-,
    $$
 
-   with $H, E_\pm$ the standard generators of $\mathfrak{sl}_2(\mathbb{C}) = \mathfrak{su}(2) \otimes_{\mathbb{R}} \mathbb{C}$ (the decomposition uses the complexified form) and $A^0$ a $\mathrm{U}(1)$-valued $1$-form.
-3. The Cartan component provides the Seiberg--Witten differential:
+   with $H, E_\pm$ the standard generators of $\mathfrak{sl}_2(\mathbb{C}) = \mathfrak{su}(2) \otimes_{\mathbb{R}} \mathbb{C}$ (the decomposition uses the complexified form) and complex-valued $1$-forms $A^0, A^\pm$. Because $A$ takes values in $\mathfrak{su}(2)$, $A^0$ is purely imaginary, a $\mathfrak{u}(1)$-valued $1$-form, and $A^- = -\overline{A^+}$. The three forms are smooth when $A$ is.
 
-   $$
-     A^0 = X\, dz = \lambda_{\mathrm{SW}}.
-   $$
-
-   Here $X$ is the color coordinate cut out as the Higgs-field eigenvalue on the single sheet to which the spectral curve ([color bundles](#rem:color-bundles)) restricts over $\mathcal{S}_c$. The identity holds in the trivialising gauge of item 1; the Cartan component of a connection form is not gauge-invariant.
+The Seiberg--Witten differential can be the Cartan component only of a complexified, $\mathfrak{sl}_2(\mathbb{C})$-valued connection, under a further hypothesis, since $A^0$ itself is purely imaginary. This is discussed in [the Cartan reduction remark](#rem:mi-sw-cartan-seiberg-witten).

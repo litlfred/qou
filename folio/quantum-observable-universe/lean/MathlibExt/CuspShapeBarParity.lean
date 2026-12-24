@@ -11,8 +11,8 @@ the root of the cyclotomic `Φ₆(z) = z² − z + 1` whose splitting field is t
 figure-eight **trace field `ℚ(√−3)`**.
 
 This file makes the shape explicit **in the bar-parity coordinates** of
-`QOU.QBeta.BarParityZeta4Swap` (reusing `barEven`/`barOdd`), and proves — over a
-generic field, no archimedean structure — that the shape's bar-parity split is
+`BarParityZeta4Swap` (reusing `barEven`/`barOdd`), and proves — over a
+over any commutative ring, no archimedean structure — that the shape's bar-parity split is
 **exactly the `𝔙 = Vol + i·CS` split**:
 
 * `barEven ω = ω + ω⁻¹ = 1` — the **bar-even / mass / `Re 𝔙` = `Vol`** coordinate
@@ -31,7 +31,7 @@ the **complete-point (`u = 0`) coordinate data**, proved exactly.
 Also proved: `ω` is a primitive sixth root of unity (`ω³ = −1`, `ω⁶ = 1`) — the
 root-of-unity structure the bar-odd phase channel accumulates in.
 
-Generic field, §7c. No `c_k` wired; no archimedean evaluation.
+Any commutative ring, §7c. No `c_k` wired; no archimedean evaluation.
 
 -- Ref: [neumann-zagier1985] https://doi.org/10.1016/0040-9383(85)90004-7 (§4, Lemma 4.1(a)–(b))
 -- Ref: [dimofte-garoufalidis-2013] https://doi.org/10.2140/gt.2013.17.1253 (Defns. 1.1–1.2, §2.6 4₁ NZ datum)
@@ -39,11 +39,11 @@ Generic field, §7c. No `c_k` wired; no archimedean evaluation.
 -- Ref: [leitner2026] docs/audits/2026-07-11-qbeta-c3-barodd-nz-deformation-gap.md
 -/
 
-namespace QOU.QBeta.CuspShapeBarParity
+namespace CuspShapeBarParity
 
-open QOU.QBeta.BarParityZeta4Swap
+open BarParityZeta4Swap
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The figure-eight cusp shape `ω` is a root of the cyclotomic `Φ₆(z) = z²−z+1`
 (trace field `ℚ(√−3)`).  We take that minimal polynomial as the defining
@@ -51,10 +51,12 @@ hypothesis; the archimedean realisation is `ω = e^{iπ/3}`. -/
 def IsCuspShape (ω : R) : Prop := ω ^ 2 - ω + 1 = 0
 
 /-- The cusp shape is nonzero (`Φ₆(0) = 1 ≠ 0`). -/
-theorem cuspShape_ne_zero {ω : R} (hω : IsCuspShape ω) : ω ≠ 0 := by
-  intro h
+theorem cuspShape_isUnit {ω : R} (hω : IsCuspShape ω) : IsUnit ω := by
   have hp : ω ^ 2 - ω + 1 = 0 := hω
-  rw [h] at hp; norm_num at hp
+  exact isUnit_of_mul_eq_one _ (1 - ω) (by linear_combination -hp)
+
+theorem cuspShape_ne_zero [Nontrivial R] {ω : R} (hω : IsCuspShape ω) : ω ≠ 0 :=
+  (cuspShape_isUnit hω).ne_zero
 
 /-- `ω² = ω − 1` (the minimal-polynomial rewrite). -/
 theorem cuspShape_sq {ω : R} (hω : IsCuspShape ω) : ω ^ 2 = ω - 1 := by
@@ -64,8 +66,8 @@ theorem cuspShape_sq {ω : R} (hω : IsCuspShape ω) : ω ^ 2 = ω - 1 := by
 /-- **The inverse in shape coordinates:** `ω⁻¹ = 1 − ω`.  The bar involution
 `ω ↦ ω⁻¹` acts as the reflection `ω ↦ 1 − ω` on the cusp shape (the
 `z ↦ 1 − 1/z ↦ …` tetrahedral symmetry, here at the symmetric point). -/
-theorem cuspShape_inv {ω : R} (hω : IsCuspShape ω) : ω⁻¹ = 1 - ω := by
-  refine inv_eq_of_mul_eq_one_right ?_
+theorem cuspShape_inv {ω : R} (hω : IsCuspShape ω) : Ring.inverse ω = 1 - ω := by
+  refine Ring.inverse_eq_of_mul_eq_one ?_
   have h2 := cuspShape_sq hω
   linear_combination -h2
 
@@ -80,7 +82,7 @@ theorem cuspShape_barOdd {ω : R} (hω : IsCuspShape ω) : barOdd ω = 2 * ω - 
 
 /-- **The cusp modulus `√−3`:** the bar-odd coordinate squares to `−3`, i.e.
 `(barOdd ω)² = −3`.  This is the figure-eight trace-field discriminant / the
-Neumann–Zagier cusp modulus `τ ∝ √−3` — proved exactly, generic field.
+Neumann–Zagier cusp modulus `τ ∝ √−3` — proved exactly over any commutative ring.
 Archimedean: `barOdd ω = 2i·sin(π/3) = √−3`. -/
 theorem cuspShape_barOdd_sq {ω : R} (hω : IsCuspShape ω) : (barOdd ω) ^ 2 = -3 := by
   rw [cuspShape_barOdd hω]
@@ -144,8 +146,8 @@ theorem goldenShape_sq {ω : R} (hω : IsGoldenShape ω) : ω ^ 2 = ω + 1 := by
   linear_combination hp
 
 /-- Golden inverse in shape coordinates: `ω⁻¹ = ω − 1`. -/
-theorem goldenShape_inv {ω : R} (hω : IsGoldenShape ω) : ω⁻¹ = ω - 1 := by
-  refine inv_eq_of_mul_eq_one_right ?_
+theorem goldenShape_inv {ω : R} (hω : IsGoldenShape ω) : Ring.inverse ω = ω - 1 := by
+  refine Ring.inverse_eq_of_mul_eq_one ?_
   have h2 := goldenShape_sq hω
   linear_combination h2
 
@@ -162,4 +164,4 @@ theorem goldenShape_barEven_sq {ω : R} (hω : IsGoldenShape ω) : (barEven ω) 
   have h2 := goldenShape_sq hω
   linear_combination 4 * h2
 
-end QOU.QBeta.CuspShapeBarParity
+end CuspShapeBarParity

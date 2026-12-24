@@ -1,0 +1,1205 @@
+{
+ "note": "exact; no measured value; independent of the Lean file (SSYT route, hook-content dims)",
+ "p_shell": [
+  {
+   "m": 0,
+   "orbital": [
+    0,
+    0,
+    0
+   ],
+   "spin_isospin": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "dim_su3": 1,
+   "dim_su4": 1,
+   "casimir_x4": 0,
+   "content": 0,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 1,
+   "orbital": [
+    1,
+    0,
+    0
+   ],
+   "spin_isospin": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "dim_su3": 3,
+   "dim_su4": 4,
+   "casimir_x4": 15,
+   "content": 0,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 2,
+   "orbital": [
+    1,
+    1,
+    0
+   ],
+   "spin_isospin": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "dim_su3": 3,
+   "dim_su4": 10,
+   "casimir_x4": 36,
+   "content": 1,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 3,
+   "orbital": [
+    1,
+    1,
+    1
+   ],
+   "spin_isospin": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "dim_su3": 1,
+   "dim_su4": 20,
+   "casimir_x4": 63,
+   "content": 3,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     3,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 2,
+   "orbital": [
+    2,
+    0,
+    0
+   ],
+   "spin_isospin": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "dim_su3": 6,
+   "dim_su4": 6,
+   "casimir_x4": 20,
+   "content": -1,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     2,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 3,
+   "orbital": [
+    2,
+    1,
+    0
+   ],
+   "spin_isospin": [
+    2,
+    1,
+    0,
+    0
+   ],
+   "dim_su3": 8,
+   "dim_su4": 20,
+   "casimir_x4": 39,
+   "content": 0,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     3,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 4,
+   "orbital": [
+    2,
+    1,
+    1
+   ],
+   "spin_isospin": [
+    3,
+    1,
+    0,
+    0
+   ],
+   "dim_su3": 3,
+   "dim_su4": 45,
+   "casimir_x4": 64,
+   "content": 2,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     2,
+     4,
+     1
+    ],
+    [
+     4,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 4,
+   "orbital": [
+    2,
+    2,
+    0
+   ],
+   "spin_isospin": [
+    2,
+    2,
+    0,
+    0
+   ],
+   "dim_su3": 6,
+   "dim_su4": 20,
+   "casimir_x4": 48,
+   "content": 0,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     4,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     4,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 5,
+   "orbital": [
+    2,
+    2,
+    1
+   ],
+   "spin_isospin": [
+    3,
+    2,
+    0,
+    0
+   ],
+   "dim_su3": 3,
+   "dim_su4": 60,
+   "casimir_x4": 71,
+   "content": 2,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     3,
+     1
+    ],
+    [
+     1,
+     5,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ],
+    [
+     3,
+     3,
+     1
+    ],
+    [
+     5,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 6,
+   "orbital": [
+    2,
+    2,
+    2
+   ],
+   "spin_isospin": [
+    3,
+    3,
+    0,
+    0
+   ],
+   "dim_su3": 1,
+   "dim_su4": 50,
+   "casimir_x4": 84,
+   "content": 3,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     6,
+     1
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     4,
+     1
+    ],
+    [
+     4,
+     2,
+     1
+    ],
+    [
+     6,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 3,
+   "orbital": [
+    3,
+    0,
+    0
+   ],
+   "spin_isospin": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "dim_su3": 10,
+   "dim_su4": 4,
+   "casimir_x4": 15,
+   "content": -3,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 4,
+   "orbital": [
+    3,
+    1,
+    0
+   ],
+   "spin_isospin": [
+    2,
+    1,
+    1,
+    0
+   ],
+   "dim_su3": 15,
+   "dim_su4": 15,
+   "casimir_x4": 32,
+   "content": -2,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 5,
+   "orbital": [
+    3,
+    1,
+    1
+   ],
+   "spin_isospin": [
+    3,
+    1,
+    1,
+    0
+   ],
+   "dim_su3": 6,
+   "dim_su4": 36,
+   "casimir_x4": 55,
+   "content": 0,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     3,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ],
+    [
+     3,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 5,
+   "orbital": [
+    3,
+    2,
+    0
+   ],
+   "spin_isospin": [
+    2,
+    2,
+    1,
+    0
+   ],
+   "dim_su3": 15,
+   "dim_su4": 20,
+   "casimir_x4": 39,
+   "content": -2,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     3,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 6,
+   "orbital": [
+    3,
+    2,
+    1
+   ],
+   "spin_isospin": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "dim_su3": 8,
+   "dim_su4": 64,
+   "casimir_x4": 60,
+   "content": 0,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     4,
+     1
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     2,
+     4,
+     1
+    ],
+    [
+     4,
+     0,
+     1
+    ],
+    [
+     4,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 7,
+   "orbital": [
+    3,
+    2,
+    2
+   ],
+   "spin_isospin": [
+    3,
+    3,
+    1,
+    0
+   ],
+   "dim_su3": 3,
+   "dim_su4": 60,
+   "casimir_x4": 71,
+   "content": 1,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     3,
+     1
+    ],
+    [
+     1,
+     5,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ],
+    [
+     3,
+     3,
+     1
+    ],
+    [
+     5,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 6,
+   "orbital": [
+    3,
+    3,
+    0
+   ],
+   "spin_isospin": [
+    2,
+    2,
+    2,
+    0
+   ],
+   "dim_su3": 10,
+   "dim_su4": 10,
+   "casimir_x4": 36,
+   "content": -3,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 7,
+   "orbital": [
+    3,
+    3,
+    1
+   ],
+   "spin_isospin": [
+    3,
+    2,
+    2,
+    0
+   ],
+   "dim_su3": 6,
+   "dim_su4": 36,
+   "casimir_x4": 55,
+   "content": -1,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     3,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ],
+    [
+     3,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 8,
+   "orbital": [
+    3,
+    3,
+    2
+   ],
+   "spin_isospin": [
+    3,
+    3,
+    2,
+    0
+   ],
+   "dim_su3": 3,
+   "dim_su4": 45,
+   "casimir_x4": 64,
+   "content": 0,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     2,
+     4,
+     1
+    ],
+    [
+     4,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 9,
+   "orbital": [
+    3,
+    3,
+    3
+   ],
+   "spin_isospin": [
+    3,
+    3,
+    3,
+    0
+   ],
+   "dim_su3": 1,
+   "dim_su4": 20,
+   "casimir_x4": 63,
+   "content": 0,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     3,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 4,
+   "orbital": [
+    4,
+    0,
+    0
+   ],
+   "spin_isospin": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "dim_su3": 15,
+   "dim_su4": 1,
+   "casimir_x4": 0,
+   "content": -6,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 5,
+   "orbital": [
+    4,
+    1,
+    0
+   ],
+   "spin_isospin": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "dim_su3": 24,
+   "dim_su4": 4,
+   "casimir_x4": 15,
+   "content": -5,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 6,
+   "orbital": [
+    4,
+    1,
+    1
+   ],
+   "spin_isospin": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "dim_su3": 10,
+   "dim_su4": 10,
+   "casimir_x4": 36,
+   "content": -3,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 6,
+   "orbital": [
+    4,
+    2,
+    0
+   ],
+   "spin_isospin": [
+    2,
+    2,
+    1,
+    1
+   ],
+   "dim_su3": 27,
+   "dim_su4": 6,
+   "casimir_x4": 20,
+   "content": -5,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     2,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 7,
+   "orbital": [
+    4,
+    2,
+    1
+   ],
+   "spin_isospin": [
+    3,
+    2,
+    1,
+    1
+   ],
+   "dim_su3": 15,
+   "dim_su4": 20,
+   "casimir_x4": 39,
+   "content": -3,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     3,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 8,
+   "orbital": [
+    4,
+    2,
+    2
+   ],
+   "spin_isospin": [
+    3,
+    3,
+    1,
+    1
+   ],
+   "dim_su3": 6,
+   "dim_su4": 20,
+   "casimir_x4": 48,
+   "content": -2,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     4,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     4,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 7,
+   "orbital": [
+    4,
+    3,
+    0
+   ],
+   "spin_isospin": [
+    2,
+    2,
+    2,
+    1
+   ],
+   "dim_su3": 24,
+   "dim_su4": 4,
+   "casimir_x4": 15,
+   "content": -6,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 8,
+   "orbital": [
+    4,
+    3,
+    1
+   ],
+   "spin_isospin": [
+    3,
+    2,
+    2,
+    1
+   ],
+   "dim_su3": 15,
+   "dim_su4": 15,
+   "casimir_x4": 32,
+   "content": -4,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 9,
+   "orbital": [
+    4,
+    3,
+    2
+   ],
+   "spin_isospin": [
+    3,
+    3,
+    2,
+    1
+   ],
+   "dim_su3": 8,
+   "dim_su4": 20,
+   "casimir_x4": 39,
+   "content": -3,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     3,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 10,
+   "orbital": [
+    4,
+    3,
+    3
+   ],
+   "spin_isospin": [
+    3,
+    3,
+    3,
+    1
+   ],
+   "dim_su3": 3,
+   "dim_su4": 10,
+   "casimir_x4": 36,
+   "content": -3,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 8,
+   "orbital": [
+    4,
+    4,
+    0
+   ],
+   "spin_isospin": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "dim_su3": 15,
+   "dim_su4": 1,
+   "casimir_x4": 0,
+   "content": -8,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 9,
+   "orbital": [
+    4,
+    4,
+    1
+   ],
+   "spin_isospin": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "dim_su3": 10,
+   "dim_su4": 4,
+   "casimir_x4": 15,
+   "content": -6,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 10,
+   "orbital": [
+    4,
+    4,
+    2
+   ],
+   "spin_isospin": [
+    3,
+    3,
+    2,
+    2
+   ],
+   "dim_su3": 6,
+   "dim_su4": 6,
+   "casimir_x4": 20,
+   "content": -5,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     2,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 11,
+   "orbital": [
+    4,
+    4,
+    3
+   ],
+   "spin_isospin": [
+    3,
+    3,
+    3,
+    2
+   ],
+   "dim_su3": 3,
+   "dim_su4": 4,
+   "casimir_x4": 15,
+   "content": -5,
+   "branching_2S_2T_mult": [
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 12,
+   "orbital": [
+    4,
+    4,
+    4
+   ],
+   "spin_isospin": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "dim_su3": 1,
+   "dim_su4": 1,
+   "casimir_x4": 0,
+   "content": -6,
+   "branching_2S_2T_mult": [
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  }
+ ],
+ "howe_totals": {
+  "0": 1,
+  "1": 12,
+  "2": 66,
+  "3": 220,
+  "4": 495,
+  "5": 792,
+  "6": 924,
+  "7": 792,
+  "8": 495,
+  "9": 220,
+  "10": 66,
+  "11": 12,
+  "12": 1
+ }
+}

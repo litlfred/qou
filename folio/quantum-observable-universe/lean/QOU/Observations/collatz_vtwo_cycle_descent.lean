@@ -13,7 +13,7 @@ domain-stable cone `D∞`:
 
 This file supplies the positive side on the known `D∞` element — the fundamental
 cycle `{q⁻¹, 1+q⁻¹}` (with `q⁻¹` the attractor). Using the merged Laurent
-valuation (`QOU.MathlibExt.LaurentTwoValuation`, cycle values `v(q⁻¹)=0`,
+valuation (`LaurentTwoValuation`, cycle values `v(q⁻¹)=0`,
 `v(1+q⁻¹)=1`):
 
 * the even branch sends the **non-attractor** point `1+q⁻¹` to the attractor
@@ -29,7 +29,7 @@ element's orbit is not analysed here. Base ring `ℤ[q^{±1}]` (§7c: fibre leve
 
 namespace QOU.AppendixSurreals
 
-open QOU.MathlibExt.LaurentTwoValuation
+open LaurentTwoValuation
 
 open LaurentPolynomial in
 /-- **Even-branch step of the fundamental cycle (sorry-free).**  `q⁻¹·[2]_q =

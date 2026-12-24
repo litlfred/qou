@@ -37,11 +37,13 @@ import mpmath as mp
 from sympy import QQ, simplify
 from sympy.polys.fields import field
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "computations" / "qbeta"))
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
+import qbeta_e0  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
@@ -138,12 +140,13 @@ def main() -> int:
         seq = [int(c) for c in nm if c.isdigit()]
         r = trace(x + sum((V(s) for s in seq), []), n, Q0, one) / t0
         digits = len(val.split(".")[1])
-        k1.append(abs(r - mp.mpf(val)) < mp.mpf(10) ** (-digits) / 2 * 1.0001)
+        k1.append(abs(r - mp.mpf(val)) < mp.mpf(10) ** (-digits) / 2 * (1 + 1e-4))
     check("K1_reproduces_corpus_gg_deuteron_table", all(k1), "6 rows of PR #9426 results.md")
 
-    # K2/K3 and the table, all pure-junction words of 1..6 vertices
-    hbar = 1 - 1 / Q0
-    E0 = mp.mpf(str(M_E_MEV)) / (Q0 * (Q0 - 1)) / (1 - hbar**2)
+    # K2/K3 and the table, all pure-junction words of 1..6 vertices.
+    # Routed explicitly through single-source `qbeta_e0` (bean qou-b7w0): evaluates the
+    # tower-summed backup E_0 = m_e / (q(q - 1)) / (1 - hbar^2) (not the U-1 canonical class_unit).
+    E0 = qbeta_e0.tower_summed_scaled(mp.mpf(str(M_E_MEV)), Q0)
     ln2 = mp.log(2)
     rows, k2, maxdef = [], True, 0
     fr1 = Fraction(1)

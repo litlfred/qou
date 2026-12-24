@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "futer-kalfagianni-purcell2008",
+  "type": "article-journal",
+  "title": "Dehn filling, volume, and the Jones polynomial",
+  "author": [
+    {
+      "family": "Futer",
+      "given": "David"
+    },
+    {
+      "family": "Kalfagianni",
+      "given": "Efstratia"
+    },
+    {
+      "family": "Purcell",
+      "given": "Jessica S."
+    }
+  ],
+  "container-title": "Journal of Differential Geometry",
+  "volume": "78",
+  "issue": "3",
+  "URL": "https://arxiv.org/abs/math/0612138",
+  "page": "429-464",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-04; cited for the effective Dehn-filling volume bound (slope length > 2π)."
+}

@@ -1,3 +1,4 @@
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Algebra.Module.Pi
@@ -91,22 +92,20 @@ theorem odd_mul_of_anti {S : Type*} [CommRing S] (σ : S →+* S) (h g : S)
   rw [map_mul, hh]; ring
 
 /-- Convention-D one-letter intertwining: `tr(σ⁻¹) = z − h` at `q` equals `tr(σ) = z`
-at `q⁻¹`, for `z = z_D = q³/(q²+1)`. -/
-theorem zD_bar_shift {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) = q⁻¹ ^ 3 / (q⁻¹ ^ 2 + 1) := by
-  have h' : q⁻¹ ^ 2 + 1 ≠ 0 := by
-    rw [inv_pow]; intro h
-    apply hq2
-    have : ((q ^ 2)⁻¹ + 1) * q ^ 2 = 0 := by rw [h, zero_mul]
-    rw [add_mul, inv_mul_cancel₀ (pow_ne_zero 2 hq)] at this
-    linear_combination this
-  have h3 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  field_simp
-  ring
+at `q⁻¹`, for `z = z_D = q³/(q²+1)`. Here `z`, `z'` are given by their defining equations
+`(q²+1)·z = q³` and `(q⁻²+1)·z' = q⁻³`; `q²+1` only has to be a non-zero-divisor. -/
+theorem zD_bar_shift {R : Type*} [CommRing R] (q : Rˣ) {z z' : R}
+    (hq2 : (q : R) ^ 2 + 1 ∈ nonZeroDivisors R)
+    (hz : ((q : R) ^ 2 + 1) * z = q ^ 3) (hz' : ((↑q⁻¹ : R) ^ 2 + 1) * z' = (↑q⁻¹ : R) ^ 3) :
+    z - ((q : R) - ↑q⁻¹) = z' := by
+  have h := q.mul_inv
+  rw [← sub_eq_zero, ← mul_left_mem_nonZeroDivisors_eq_zero_iff hq2]
+  linear_combination hz - (q : R) ^ 2 * hz'
+    + ((q : R) * ↑q⁻¹ + 1) * z' * h - (↑q⁻¹ : R) * ((q : R) * ↑q⁻¹ + 1) * h + q * h
 
 /-- The ruled `Q_β` trace at `z_D` on `nuc11_interleaved`, as a rational function
 (probe `qbeta_bar_parity_split_gap_probe.py`, check `base_f_matches_recorded_closed_form`). -/
-noncomputable def ruledTrace (q : ℚ) : ℚ :=
+def ruledTrace (q : ℚ) : ℚ :=
   (q ^ 2 - 1) * (q ^ 4 + 1) *
     (2 * q ^ 12 - 6 * q ^ 10 + 3 * q ^ 8 - 6 * q ^ 6 + 5 * q ^ 4 - 5 * q ^ 2 + 2) /
     (4 * q ^ 7 * (q ^ 2 + 1) ^ 2)
@@ -150,7 +149,7 @@ theorem no_F_with_ruledTrace_odd :
 
 /-- The context trace `g` of the ruled cell: `f = h·g`, with `h = q − q⁻¹` the n − p
 letter difference (probe check `f_equals_h_times_g`). -/
-noncomputable def ruledContext (q : ℚ) : ℚ :=
+def ruledContext (q : ℚ) : ℚ :=
   (q ^ 4 + 1) *
     (2 * q ^ 12 - 6 * q ^ 10 + 3 * q ^ 8 - 6 * q ^ 6 + 5 * q ^ 4 - 5 * q ^ 2 + 2) /
     (4 * q ^ 6 * (q ^ 2 + 1) ^ 2)

@@ -1,6 +1,4 @@
 import QOU.Core.MarkovBondRule
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
@@ -16,7 +14,7 @@ Two defects besides the projection:
 
 * claim (i) pinned the Markov parameter to `1/(√q₀ + 1/√q₀)`, which is
   **convention C**, excised on 2026-08-15. Convention D, `z = q³/(q² + 1)`, is
-  now used, stated over a generic field per §7c. The parameter is
+  now used, stated over any commutative ring per §7c. The parameter is
   `QOU.MathlibExt.MarkovBondRule.markovZ`, reused rather than restated: a local
   `QOU.BraidKnot.markovZD` here collided by name with the `ℝ`-valued one in
   `MarkovConventionSeparation` and `QBetaCanonicalMarkovWeightsDerived`, so no
@@ -42,32 +40,31 @@ supplied.
 
 namespace QOU.BraidKnot
 
-/-- The convention-D defining relation `z · (q + q⁻¹) = q²`, for the shared
+/-- The convention-D defining relation `z · (q + q⁻¹) = q²` where `q` and `q² + 1` are units, for the shared
 convention-D parameter `QOU.MathlibExt.MarkovBondRule.markovZ`. -/
-theorem markovZ_mul_qtwo {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) :
-    QOU.MathlibExt.MarkovBondRule.markovZ q * (q + q⁻¹) = q ^ 2 := by
-  unfold QOU.MathlibExt.MarkovBondRule.markovZ
-  field_simp
+theorem markovZ_mul_qtwo {R : Type*} [CommRing R] {q : R} (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1)) :
+    QOU.MathlibExt.MarkovBondRule.markovZ q * (q + Ring.inverse q) = q ^ 2 := by
+  linear_combination Ring.inverse q * QOU.MathlibExt.MarkovBondRule.markovZ_mul_qsq_add_one hq2 -
+    (QOU.MathlibExt.MarkovBondRule.markovZ q * q - q ^ 2) * Ring.mul_inverse_cancel q hq
 
 /-- **Conjecture (Jones route).** The substrate evaluation `Vol β` of the
 algebraic quantum volume is a fixed nonzero multiple of the Jones value `J β`,
 uniformly in the braid `β`. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/algebraic-quantum-volume
 -- Ref: [jones1987] Jones, "Hecke algebra representations of braid groups and link polynomials", Ann. Math. 126 (1987)
-class AlgebraicQuantumVolumeSpecialization {Braid R : Type*} [Field R]
+class AlgebraicQuantumVolumeSpecialization {Braid R : Type*} [CommRing R]
     (Vol J : Braid → R) : Prop where
   jones_route : ∃ c : R, c ≠ 0 ∧ ∀ β, Vol β = c * J β
 
-/-- A Jones route and an Alexander route holding together, β-uniformly, force the
+/-- A Jones route and an Alexander route holding together, β-uniformly and with a unit constant for the latter, force the
 Jones and Alexander values to be proportional on every braid. -/
-theorem jones_alexander_proportional {Braid R : Type*} [Field R]
-    {Vol J Δ : Braid → R} {c₁ c₂ : R} (hc₂ : c₂ ≠ 0)
+theorem jones_alexander_proportional {Braid R : Type*} [CommRing R]
+    {Vol J Δ : Braid → R} {c₁ c₂ : R} (hc₂ : IsUnit c₂)
     (hJ : ∀ β, Vol β = c₁ * J β) (hΔ : ∀ β, Vol β = c₂ * Δ β) :
-    ∀ β, Δ β = (c₁ / c₂) * J β := by
+    ∀ β, Δ β = (c₁ * Ring.inverse c₂) * J β := by
   intro β
   have h := (hΔ β).symm.trans (hJ β)
-  field_simp
-  rw [mul_comm]; exact h
+  linear_combination Ring.inverse c₂ * h - Δ β * Ring.mul_inverse_cancel c₂ hc₂
 
 end QOU.BraidKnot

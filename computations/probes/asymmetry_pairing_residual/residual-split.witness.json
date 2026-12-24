@@ -1,0 +1,61 @@
+{
+  "n_rows": 2540,
+  "D1_band_mean_signed_pct": {
+    "1": "-15.6928",
+    "2-4": "-14.0602",
+    "5-10": "-12.3868",
+    "0": "-15.4691",
+    "11-20": "-15.7712",
+    ">20": "-16.2466"
+  },
+  "D1_band_n": {
+    "1": 84,
+    "2-4": 227,
+    "5-10": 329,
+    "0": 40,
+    "11-20": 593,
+    ">20": 1267
+  },
+  "D1_parity_mean_signed_pct": {
+    "oA": "-15.4275",
+    "ee": "-15.5512",
+    "oo": "-15.2178"
+  },
+  "D2_missing_asym_coeff_MeV_per_(N-Z)^2/A": "-9.9351973",
+  "D3_model_strong_asym_coeff": "-11.573059",
+  "D3_needed_strong_asym_coeff(B_AME+C)": "-21.508256",
+  "D2_isobars_used": 254,
+  "D2_missing_asym_A4-16": "-9.41256",
+  "D3_model_asym_A4-16": "-4.60890",
+  "D2_missing_asym_A17-56": "-9.60779",
+  "D3_model_asym_A17-56": "-9.34156",
+  "D2_missing_asym_A57-150": "-9.78229",
+  "D3_model_asym_A57-150": "-11.8216",
+  "D2_missing_asym_A151-300": "-10.2236",
+  "D3_model_asym_A151-300": "-12.4115",
+  "D4_sqrtA_Delta3_residual_median": {
+    "N_odd": "6.95371410802518",
+    "N_even": "11.5224906977583",
+    "Z_odd": "8.03672569345153",
+    "Z_even": "13.0071999977510"
+  },
+  "D4_sqrtA_Delta3_AME_median": {
+    "N_odd": "9.76764856106083",
+    "N_even": "12.5593414824796",
+    "Z_odd": "9.15296413687350",
+    "Z_even": "16.3962552212168"
+  },
+  "D4_n": {
+    "N_odd": 1149,
+    "N_even": 1108,
+    "Z_odd": 1096,
+    "Z_even": 1070
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:52:40.926952+00:00",
+  "scriptFile": "residual_split_probe.py",
+  "scriptHash": "4ee762120763",
+  "commitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d"
+}

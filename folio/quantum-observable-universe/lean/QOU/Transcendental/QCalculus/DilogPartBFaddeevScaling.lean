@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.DilogPartBWP1Capstone
 import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit
+import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit.Wp1OuterTendsto
 
 /-!
 # Dilog Part-B W-P1 — the Faddeev-scaling positive (unconditional cusp-reaching limit)
@@ -47,11 +48,16 @@ substrate→archimedean wall.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md; bean qou-jplv
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
+
+Archimedean step: T2 wp1_faddeev_tendsto
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed _root_.DilogPartAConvergence _root_.DilogPartBBranchPointSum _root_.DilogReflection
+open _root_.DilogPartBIteratedLimit
+open _root_.DilogPartBWP1Capstone
 
-open Filter Topology QOU.QPochhammer
+open Filter Topology _root_.QPochhammer
 
 /-- **Faddeev-scaling W-P1 convergence (unconditional, cusp-reaching).**  For fixed
     `x ∈ (0,1)`, with the moving-target bulk index `n(q) = nOfQ x q (2−q)` (largest `n` with
@@ -97,7 +103,7 @@ theorem wp1_faddeev_tendsto {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow hupp ?_ ?_
       · filter_upwards [hq1, hq_lt] with q hq hqlt
         have hxρ : x < 2 - q := by linarith
-        exact (nOfQ_mul_pow_gt hx0 hxρ hq).le
+        exact ((div_lt_iff₀ (one_pos.trans hq)).mpr (lt_nOfQ_mul_pow_mul hx0 hxρ hq)).le
       · filter_upwards [hq1, hq_lt] with q hq hqlt
         have hxρ : x < 2 - q := by linarith
         exact nOfQ_mul_pow_le hx0 hxρ hq

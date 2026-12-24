@@ -90,15 +90,15 @@ theorem chebTrace_neg_one_add_six (x : R) :
 
 end Generic
 
-/-! ### Part 2: the sign pattern (ordered field) -/
+/-! ### Part 2: the sign pattern (ordered commutative ring) -/
 
 section Ordered
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Single-site rule in `x`: for `0 ≤ x < 1/6` and `1 ≤ k ≤ 6`,
+/-- Single-site rule in `x`: for `0 ≤ x < 1/6` (stated as `6x < 1`) and `1 ≤ k ≤ 6`,
 `chebTrace (−(1 + x)) k ≥ 0` iff `k = 3` or `k = 6`. -/
-theorem chebTrace_nonneg_iff_of_small (x : R) (hx0 : 0 ≤ x) (hx1 : x < 1 / 6)
+theorem chebTrace_nonneg_iff_of_small (x : R) (hx0 : 0 ≤ x) (hx1 : 6 * x < 1)
     (k : ℕ) (hk1 : 1 ≤ k) (hk6 : k ≤ 6) :
     0 ≤ chebTrace (-(1 + x)) k ↔ k = 3 ∨ k = 6 := by
   have h2 : 0 ≤ x ^ 2 := pow_nonneg hx0 2
@@ -106,8 +106,8 @@ theorem chebTrace_nonneg_iff_of_small (x : R) (hx0 : 0 ≤ x) (hx1 : x < 1 / 6)
   have h4 : 0 ≤ x ^ 4 := pow_nonneg hx0 4
   have h5 : 0 ≤ x ^ 5 := pow_nonneg hx0 5
   have h6 : 0 ≤ x ^ 6 := pow_nonneg hx0 6
-  have hsq : x ^ 2 ≤ x / 6 := by nlinarith
-  have hcube : x ^ 3 ≤ x ^ 2 / 6 := by nlinarith
+  have hsq : 6 * x ^ 2 ≤ x := by nlinarith
+  have hcube : 6 * x ^ 3 ≤ x ^ 2 := by nlinarith
   interval_cases k
   · rw [chebTrace_neg_one_add_one]
     simp only [show ¬ ((1 : ℕ) = 3 ∨ (1 : ℕ) = 6) by decide, iff_false, not_le]
@@ -119,7 +119,7 @@ theorem chebTrace_nonneg_iff_of_small (x : R) (hx0 : 0 ≤ x) (hx1 : x < 1 / 6)
     exact iff_of_true (by nlinarith) (by decide)
   · rw [chebTrace_neg_one_add_four]
     simp only [show ¬ ((4 : ℕ) = 3 ∨ (4 : ℕ) = 6) by decide, iff_false, not_le]
-    have : x ^ 4 ≤ x ^ 3 / 6 := by nlinarith
+    have : 6 * x ^ 4 ≤ x ^ 3 := by nlinarith
     nlinarith
   · rw [chebTrace_neg_one_add_five]
     simp only [show ¬ ((5 : ℕ) = 3 ∨ (5 : ℕ) = 6) by decide, iff_false, not_le]
@@ -128,7 +128,7 @@ theorem chebTrace_nonneg_iff_of_small (x : R) (hx0 : 0 ≤ x) (hx1 : x < 1 / 6)
     exact iff_of_true (by nlinarith) (by decide)
 
 /-- `Finset.Icc 1 6` form of `chebTrace_nonneg_iff_of_small`. -/
-theorem chebTrace_nonneg_iff_of_small_Icc (x : R) (hx0 : 0 ≤ x) (hx1 : x < 1 / 6)
+theorem chebTrace_nonneg_iff_of_small_Icc (x : R) (hx0 : 0 ≤ x) (hx1 : 6 * x < 1)
     (k : ℕ) (hk : k ∈ Finset.Icc 1 6) :
     0 ≤ chebTrace (-(1 + x)) k ↔ k = 3 ∨ k = 6 := by
   rw [Finset.mem_Icc] at hk
@@ -138,7 +138,7 @@ theorem chebTrace_nonneg_iff_of_small_Icc (x : R) (hx0 : 0 ≤ x) (hx1 : x < 1 /
 `(q − qi)² < 1/6`, among `1 ≤ k ≤ 6` the trace `tr (Vᵏ)` is nonnegative
 exactly for `k = 3` and `k = 6`. -/
 theorem photonVertex_trace_pow_nonneg_iff (q qi : R) (hq : q * qi = 1)
-    (hx : (q - qi) ^ 2 < 1 / 6) (k : ℕ) (hk1 : 1 ≤ k) (hk6 : k ≤ 6) :
+    (hx : 6 * (q - qi) ^ 2 < 1) (k : ℕ) (hk1 : 1 ≤ k) (hk6 : k ≤ 6) :
     0 ≤ (photonVertex q qi ^ k).trace ↔ k = 3 ∨ k = 6 := by
   rw [photonVertex_trace_pow_eq_chebTrace q qi hq]
   exact chebTrace_nonneg_iff_of_small _ (sq_nonneg _) hx k hk1 hk6

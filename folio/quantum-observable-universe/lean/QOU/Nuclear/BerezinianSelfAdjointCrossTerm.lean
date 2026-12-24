@@ -39,6 +39,7 @@ involution `σ : R →+* R`; no archimedean construct, no `ℝ`. Sorry-free.
 import MathlibExt.ZBarParity
 
 namespace QOU.QBeta.BerezinianSelfAdjointCrossTerm
+open _root_.ZBarParity
 
 variable {R : Type*} [CommRing R] (σ : R →+* R)
 

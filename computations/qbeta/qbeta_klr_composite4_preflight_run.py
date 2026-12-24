@@ -88,7 +88,7 @@ def main() -> int:
     # Proved targets (PR #1887 / #1900): c_2 = -1 (exact, q-independent);
     # c_3 cross-anchor — proton ≈ -2.06934, muon ≈ -2.02020 (cont. 11, 14).
     c2_target = mpf(-1)
-    c3_proton = mpf("-2.06934257711516784")
+    c3_proton = __import__("qbeta_utils").c3_proton_extracted(60)
     c3_muon = mpf("-2.02020023502125517")
 
     print("=" * 88)

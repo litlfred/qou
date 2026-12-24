@@ -3,11 +3,10 @@ import MathlibExt.CentralExtensionH2
 set_option autoImplicit false
 
 /-!
-# QOU.YekutieliLifting — lifting in the brane tower: derived and conditional parts
+# QOU.YekutieliLifting — the lifting criterion for central extensions of groups
 
-`prop:yekutieli-lifting` says that the transitions `Aₙ ↪ Aₙ₊₁` of the brane
-tower are central extensions of gerbes banded by an abelian sheaf `𝓑`, and
-that a lift exists iff the obstruction `κₙ ∈ H²(M, 𝓑)` vanishes
+`prop:yekutieli-lifting` says that, for a sequence of central extensions of gerbes banded by
+abelian sheaves `𝓑ₙ`, an object lifts iff its obstruction class `κₙ` vanishes
 (Yekutieli 2010, Thm 4.17).
 
 This file used to carry that criterion as **structure fields**
@@ -18,16 +17,17 @@ what the proposition claims. They are replaced here by:
 * `QOU.YekutieliLifting.lift_iff`: the **group-level** criterion, derived for
   any tower of central group extensions `1 → Aₙ → Eₙ → Gₙ → 1` and
   homomorphisms `φₙ : Hₙ →* Gₙ` (`φₙ` lifts iff `κ(φₙ) = 1` in
-  `H²(Hₙ, Aₙ)`), from `QOU.CentralExtension.obstructionClass_eq_one_iff`;
+  `H²(Hₙ, Aₙ)`), from `CentralExtension.obstructionClass_eq_one_iff`;
 * `QOU.YekutieliLifting.perpetual_obstruction`: the perpetual-obstruction
   argument as a **conditional**, with persistence an explicit hypothesis
   rather than a field;
 * `QOU.YekutieliLifting.no_lift_of_persistent`: the two combined.
 
-**Not formalised** (bean `qou-533l`): Thm 4.17 for gerbes over a site, and
-Steps 1–3 of `prf:yekutieli-lifting` (that jet prolongation gives a gerbe
-banded by `𝓑` whose Giraud class is `κₙ`). The torsor layer it needs is in
-`MathlibExt/StackGerbe.lean`, `CocycleTorsor.lean` and `TorsorDescent.lean`.
+The gerbe-level criterion over a site (Thm 4.17) is
+`QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff`, in `YekutieliGerbeTower.lean`.
+
+The brane tower itself has no such class: its transitions are split extensions, and every torsor
+lifts (`QOU.LiftingDescent.tower_torsor_lifting`, `prop:tangent-torsor-lifting`).
 
 ## References
 
@@ -37,7 +37,7 @@ banded by `𝓑` whose Giraud class is `κₙ`). The torsor layer it needs is in
 
 namespace QOU.YekutieliLifting
 
-open QOU.CentralExtension
+open _root_.CentralExtension
 
 section Tower
 

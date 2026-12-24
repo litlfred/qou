@@ -37,8 +37,8 @@ theorem reeb_hodge_continuum_maxwell_limit :
         X.d1.mulVec E_field + B_dot = 0 →
         X.d1.transpose.mulVec (star2.mulVec B) - star1.mulVec E_dot = J →
         X.d0.transpose.mulVec (star1.mulVec E_dot) + X.d0.transpose.mulVec J = 0 ∧
-          dotProduct E_field (X.d1.transpose.mulVec (star2.mulVec B)) -
-            dotProduct (X.d1.mulVec E_field) (star2.mulVec B) = 0 ∧
+          (∀ H : F → R, dotProduct E_field (X.d1.transpose.mulVec H) -
+            dotProduct (X.d1.mulVec E_field) H = 0) ∧
           dotProduct E_field (star1.mulVec E_dot) + dotProduct B (star2.mulVec B_dot) =
             -dotProduct E_field J) ∧
     (∀ {R : Type*} [CommRing R] (c0 c1 c2 c3 c4 x a : R),
@@ -64,7 +64,7 @@ theorem reeb_hodge_continuum_maxwell_limit :
            X.discrete_gauge_invariance φ χ χ_dot A A_dot⟩
   · intro V E F C R _ _ _ _ _ X star1 star2 hstar2 E_field E_dot J B B_dot hFar hAmp
     exact ⟨X.discrete_ampere_implies_charge_continuity star1 star2 E_dot B J hAmp,
-           X.discrete_ibp_curl E_field (star2.mulVec B),
+           fun H => X.discrete_ibp_curl E_field H,
            X.discrete_poynting_energy_balance star1 star2 hstar2 E_field E_dot J B B_dot hFar hAmp⟩
   · intro K _ ε0 μ0 γ a q hε hμ hγ ha hq hGyr cx cy cz x y z
     exact reeb_hodge_anisotropy_and_continuum_wave_error hε hμ hγ ha hq hGyr cx cy cz x y z

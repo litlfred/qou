@@ -89,7 +89,7 @@ CALIBRATION, AND A DEFECT FOUND BY IT. The Delta_L closed form reproduces the
 committed fork-pricing witness's own Q_pred to 8.5e-51 at 60 dps — byte-exact.
 It does NOT reproduce that witness's err_pct to 1e-12, and the reason is not the
 algebra: `codata_constants.Q_BETA_MEV` is carried at EIGHT significant figures
-(0.78233341) while the witness used 0.7823334093099085, a relative difference of
+(0.78233356) while the witness used 0.7823334093099085, a relative difference of
 8.8e-10. A truncated reference in a corpus that computes at 60 dps. Recorded, not
 fixed here.
 

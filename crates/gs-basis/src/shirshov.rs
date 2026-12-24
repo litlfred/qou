@@ -150,7 +150,7 @@ pub enum CriticalPairKind<G> {
         /// Ambient overlap word $w = a b c$.
         ambient_word: Word<G>,
     },
-    /// Inclusion composition on $w = \text{lhs}_1 = a\,\text{lhs}_2\,c$.
+    /// Inclusion composition on $w = \text{lhs}_1 = a\\,\text{lhs}_2\\,c$.
     Inclusion {
         /// Index of outer rule $r_1$.
         outer_rule: usize,
@@ -717,7 +717,7 @@ mod tests {
     }
 
     #[test]
-    fn truncated_nilpotent_ideal_respects_degree_bound() {
+    fn bounded_nilpotent_ideal_respects_degree_bound() {
         // Relation x y x = y^2 generates an infinite chain unless bounded or completed
         let x = FreeAlg::<usize, i64>::generator(0);
         let y = FreeAlg::<usize, i64>::generator(1);

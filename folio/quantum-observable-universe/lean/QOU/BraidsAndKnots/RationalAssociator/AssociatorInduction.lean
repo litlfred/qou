@@ -21,7 +21,8 @@ This file proves three things, all algebraic over `ℚ`.
 3. **The descent step** (`exists_rational_lift`). Let `Φ` have constant term `1` and `d ≥ 1`.
    The extensions `Φ + x`, `x ∈ FF d`, that are associators in `U4 (d + 1)` are exactly the
    solutions of an inhomogeneous `ℚ`-linear system `assocLin x = −assocDefect Φ`
-   (`assocU4_add_iff`). If that system is solvable after base change to some field `K ⊇ ℚ`
+   (`assocU4_add_iff`). If that system is solvable after base change to some nontrivial commutative
+   `ℚ`-algebra `K`
    (the named hypothesis `SolvableOver K d E Φ`), it is solvable over `ℚ`; conversely a rational
    solution gives a `K`-solution for every `K` (`solvableOver_of_lift`).
 
@@ -266,7 +267,7 @@ pentagon. -/
 abbrev AssocTarget (N : ℕ) : Type := (InvIdx N → U4 N) × U4 N × U4 N
 
 /-- The defects of the associator equations for `Φ` in `U4 N`. -/
-noncomputable def assocDefect (N : ℕ) (E Φ : FreeAlgebra ℚ (Fin 2)) : AssocTarget N :=
+def assocDefect (N : ℕ) (E Φ : FreeAlgebra ℚ (Fin 2)) : AssocTarget N :=
   (fun p => eval p.1.1 p.1.2 Φ * eval p.1.2 p.1.1 Φ - 1,
     eval (t N 1 + t N 3) 0 E - eval (t N 1) (t N 0) Φ * eval (t N 1) 0 E *
       eval (t N 3) (t N 1) Φ * eval (t N 3) 0 E * eval (t N 0) (t N 3) Φ,
@@ -275,7 +276,7 @@ noncomputable def assocDefect (N : ℕ) (E Φ : FreeAlgebra ℚ (Fin 2)) : Assoc
 
 /-- The associator equations linearised at `Φ = 1`: Drinfeld's (5.17), (5.18), (5.20) in
 `U4 N` (the hexagon with sign `−`). -/
-noncomputable def assocLin (N : ℕ) : FreeAlgebra ℚ (Fin 2) →ₗ[ℚ] AssocTarget N where
+def assocLin (N : ℕ) : FreeAlgebra ℚ (Fin 2) →ₗ[ℚ] AssocTarget N where
   toFun x :=
     (fun p => eval p.1.1 p.1.2 x + eval p.1.2 p.1.1 x,
       -(eval (t N 1) (t N 0) x + eval (t N 3) (t N 1) x + eval (t N 0) (t N 3) x),
@@ -371,7 +372,7 @@ theorem assocU4_add_iff {d : ℕ} (hd : 1 ≤ d) {E Φ x : FreeAlgebra ℚ (Fin 
   exact ⟨fun h => (add_comm _ _).trans h.2, fun h => ⟨hc, (add_comm _ _).trans h⟩⟩
 
 /-- `assocLin` on `FF d`, the unknowns of the degree-`d` step. -/
-noncomputable def linFF (d : ℕ) : FF d →ₗ[ℚ] AssocTarget (d + 1) :=
+def linFF (d : ℕ) : FF d →ₗ[ℚ] AssocTarget (d + 1) :=
   (assocLin (d + 1)).domRestrict (FF d)
 
 /-- **The named descent hypothesis.** The degree-`d` linear system for extending `Φ` is

@@ -7,7 +7,7 @@ Canonical Lean declaration for content block at
 [`quantum-observable-universe/quantum-observable-universes/categorical-reeb-exists.ts`](quantum-observable-universe/quantum-observable-universes/categorical-reeb-exists.ts).
 
 Given a quantum observable universe `(C, A, τ)` with maximal torus `T`
-and weight decomposition `(π_H, π_V)`, there exists a categorical Reeb
+and weight decomposition `(wt₀, wt_{≠0})`, there exists a categorical Reeb
 derivation `(ξ, Θ_A)` on `A` satisfying the **normalisation** condition
 `Θ_A(ξ x) = 1` for every element `x`.
 

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-casimir"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-casimir-classical-limit"
+  ],
   "cites": [
     "references/kassel1995",
     "references/lusztig1993"

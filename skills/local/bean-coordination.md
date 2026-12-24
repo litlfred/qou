@@ -6,6 +6,8 @@ description: >
   flat-file issue tracker, data under `.beans/`). Operational usage lives in
   todo-manager.md / session-intent.md; the generic coordinator/orchestrator
   logic is owned upstream by the folio-assistant repository.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Bean Coordination
@@ -29,7 +31,7 @@ how every session tracks its work-plan and how agents hand off across sessions.
 - [`epic-continuity-and-stall-handover.md`](epic-continuity-and-stall-handover.md) — write-ahead epic checkpointing at dispatch time (`checkpoint:` / `handover:` / `triage:` / `reentry:` notes on `origin/cat/cat-harness/beans`, never mutating claimed child beans) + 5-step non-destructive stall takeover and returning-agent re-entry via `scripts/swarm-handover-snapshot.py`.
 - [`prepare-merge-auto.md`](prepare-merge-auto.md) & [`integration-watcher.md`](integration-watcher.md) §5g.6 — post-merge bean reconciliation onto `origin/cat/cat-harness/beans`.
 
-**Install the CLI:** [`scripts/install-beans.sh`](../../scripts/install-beans.sh)
+**Install the CLI:** [`cat-harness-tools/scripts/install-beans.sh`](https://github.com/litlfred/cat-harness-tools/blob/main/scripts/install-beans.sh) (the platform's copy, present once `scripts/mount-fsh-guts.sh` has run)
 (idempotent; `go install github.com/hmans/beans@latest`).
 
 ## Post-Merge Bean Closure (`origin/cat/cat-harness/beans` — MANDATORY)
@@ -38,7 +40,7 @@ Because `beans` is stored on orphan branch `origin/cat/cat-harness/beans`
 (checked out at `/private/tmp/qou-beans-latest` and symlinked from `beans/`),
 merging a PR or Merge Train onto `origin/main` does **not** automatically mark
 its beans `completed`. Every `merge-steward` landing (`Process_MergeToMain` /
-`Process_MergeTrain` in `folio-assistant/cat-harness/sdlc/skills/sdlc-core/{merge-to-main,merge-queue,merge-manager-watcher}.md`)
+`Process_MergeTrain` in `cat-harness:sdlc/skills/sdlc-core/{merge-to-main,merge-queue,merge-manager-watcher}.md`)
 MUST run:
 
 ```bash
@@ -55,6 +57,29 @@ beans, open-caveat mentions, and Rule-13a zero-instance `Conjecture` / `Hypothes
 classes, updates completed leaf beans (plus any newly 100%-drained parent epics),
 runs `beans check` + `scripts/check-beans.sh`, and commits + pushes
 `origin/cat/cat-harness/beans`.
+
+### Detached-worktree `cat/cat-harness/beans` direct sync recipe (`2026-12-16` — STRICT)
+
+When reading or updating bean files directly against `origin/cat/cat-harness/beans` (outside `close-merged-pr-beans.py`):
+1. **Always fetch `--no-tags` with an explicit refspec:**
+   `nice -n 15 git fetch -q --no-tags origin '+refs/heads/cat/cat-harness/beans:refs/remotes/origin/cat/cat-harness/beans'` (never bare `git fetch origin`).
+2. **Pass `-c core.quotePath=false` whenever listing or resolving bean paths:**
+   Many bean filenames contain UTF-8 em-dashes (`—`) or Greek letters (`τ`, `α`, `β`, `Δ`); without `-c core.quotePath=false`, `git ls-tree` / `git status` wraps paths in C-style octal quotes (`"beans/defs/qou-dsmi--what-is-\317\204-..."`), breaking `git show` and Python path lookups.
+3. **Stage with `git -C "$WT" add -u` (never CWD-relative shell globs) and push `HEAD:refs/heads/cat/cat-harness/beans`:**
+   ```bash
+   (
+     set -euo pipefail
+     WT="/private/tmp/qou-beans-sync-$$"
+     trap 'git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; git worktree prune 2>/dev/null || true' EXIT
+     nice -n 15 git fetch -q --no-tags origin '+refs/heads/cat/cat-harness/beans:refs/remotes/origin/cat/cat-harness/beans'
+     git worktree add --detach "$WT" origin/cat/cat-harness/beans
+     # ... apply bean edits inside "$WT/beans/defs/..." ...
+     git -C "$WT" -c core.quotePath=false status --short
+     git -C "$WT" add -u
+     git -C "$WT" commit -m "beans: <concise update summary>"
+     nice -n 15 git -C "$WT" push origin HEAD:refs/heads/cat/cat-harness/beans
+   )
+   ```
 
 > **Ownership note — Folio-Assistant Infrastructure Migration.** The *generic*
 > coordinator/orchestrator bean-coordination logic has been decoupled from this

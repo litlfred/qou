@@ -92,11 +92,13 @@ mp.mp.dps = 50
 
 FAILURES: list[str] = []
 CHECKS = 0
+RESULTS: list[tuple[str, bool]] = []   # every check, recorded as an assertion (qou-vfy1)
 
 
 def check(label: str, ok: bool, detail: str = "") -> None:
     global CHECKS
     CHECKS += 1
+    RESULTS.append((label, bool(ok)))
     print(f"  [{'ok  ' if ok else 'FAIL'}] {label}")
     if detail:
         for line in detail.splitlines():
@@ -258,6 +260,8 @@ def main() -> int:
     print(f"{CHECKS - len(FAILURES)}/{CHECKS} checks pass")
 
     w = WitnessBuilder("dimq-regularisation-schemes", engine="mpmath")
+    for label, ok in RESULTS:
+        w.add_assertion(label, "true" if ok else "false", "true")
     out = w.save(
         {
             "q0Anchor": "proton",

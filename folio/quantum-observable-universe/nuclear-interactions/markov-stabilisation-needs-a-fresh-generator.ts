@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:markov-stabilisation-needs-a-fresh-generator",
+  proofs: ["prf:markov-stabilisation-needs-a-fresh-generator"],
   title:
     "Markov stabilisation at the interface requires a generator the word does not already use",
   lean: {
@@ -9,5 +10,5 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:content-keyed-interface-refuted"],
-  tags: ["interface-scalar", "markov-trace", "convention-d", "deuteron"],
+  tags: ["interface-scalar", "markov-trace", "two-row-markov-trace", "deuteron"],
 });

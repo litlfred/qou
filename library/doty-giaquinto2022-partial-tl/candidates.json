@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "doty-giaquinto2022-partial-tl",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2208.04296v1.pdf",
+  "sha256": "d080d57944e9d1ce355214d6fc7f1d95e94b74c6c243431e36fc98a38d044a36"
+ },
+ "provenance": {
+  "title": "The partial Temperley-Lieb algebra and its representations",
+  "year": 2022
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

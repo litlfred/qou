@@ -1,7 +1,9 @@
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadInnerGaussianProof
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadInnerGaussianProof.FinalLe
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction.VdVWhiteheadLemma4OfGaussianModel
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadMajorantRate
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev.VdvWhiteheadLinkJonesAtKashaevPoint
 
 /-!
 # The Whitehead-link volume conjecture, unconditional
@@ -31,18 +33,19 @@ instance vdVWhiteheadLemma4_holds : VdVWhiteheadLemma4 :=
 theorem whiteheadLink_volume_conjecture :
     Filter.Tendsto
       (fun N : ℕ => (2 * Real.pi / N) * Real.log ‖whiteheadLinkKashaev N‖)
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2)) :=
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) :=
   whiteheadLink_volume_of_lemma4
 
 /-- The same limit stated on vdV's generic-`t` tangle formula, evaluated at
     `t = e^{2πi/N}`.  The root-of-unity evaluation is derived, not cited
-    (`vdvWhiteheadLinkJones_at_kashaev_point`); what remains cited is the
-    tangle formula itself (Zheng's tangle functions and multiplicativity). -/
+    (`vdvWhiteheadLinkJones_at_kashaev_point`), and so is the tangle formula itself:
+    `vdvWhiteheadLinkJones_eq_braidTrace` identifies it with the normalised quantum
+    trace of the braid `σ₁⁻² σ₂ σ₁⁻¹ σ₂`, whose closure is the Whitehead link. -/
 theorem whiteheadLink_volume_conjecture_tangle :
     Filter.Tendsto
       (fun N : ℕ => (2 * Real.pi / N) *
         Real.log ‖vdvWhiteheadLinkJones (Complex.exp (((Real.pi / N : ℝ) : ℂ) * Complex.I)) N‖)
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2)) := by
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) := by
   refine whiteheadLink_volume_conjecture.congr' ?_
   filter_upwards [Filter.eventually_ge_atTop 1] with N hN
   rw [vdvWhiteheadLinkJones_at_kashaev_point hN]

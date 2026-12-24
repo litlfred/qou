@@ -143,8 +143,8 @@ theorem qBracket_eq_canonical (k : ℕ) (q : ℝ) :
     qBracket k q = QOU.QInteger.qIntBal q k := by
   unfold qBracket
   split_ifs with h
-  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, h]
-  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg,
+  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, h]
+  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, zpow_neg,
       zpow_natCast, inv_pow]
 
 /-- q-factorial `[n]_q! = Π_{k=1}^{n} [k]_q`. At `n = 0` returns 1. -/

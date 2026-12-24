@@ -99,8 +99,8 @@ theorem qDilogPartial_at_q_zero (N : ℕ) : qDilogPartial 0 N = 0 := by
 
 The `blochWignerD := 0` stub that lived here was removed 2026-08-07
 (bean `qou-ir1l`); see the file header for why. The real function is
-`QOU.Archimedean.BlochWigner_lob`, and the vanishing on the real axis is
-`QOU.Archimedean.BlochWigner_lob_real_eq_zero` — proved rather than
+`BlochWignerLobachevsky.BlochWigner_lob`, and the vanishing on the real axis is
+`BlochWignerLobachevsky.BlochWigner_lob_real_eq_zero` — proved rather than
 definitional. Nothing referenced the stub. -/
 
 /-! ## Conditional class for compact-q-dilog / Φ_q context

@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "zeeman1963-combinatorial-topology",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/zeemanpl.pdf",
+  "sha256": "475b8e74de018677b89d8b08aeae6d38e029878f1082f9011b943149d9e5a037"
+ },
+ "provenance": {
+  "title": "Seminar on combinatorial topology",
+  "year": 1963
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

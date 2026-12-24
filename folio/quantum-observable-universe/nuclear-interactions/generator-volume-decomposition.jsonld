@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-generator-volume-decomposition"
+  ],
   "tags": [
     "generator-volume",
     "chebyshev",
@@ -26,7 +29,7 @@
     "nuclear",
     "binding-energy"
   ],
-  "leanRef": "qou:QOU.Archimedean.generator_volume_decomposition",
+  "leanRef": "qou:QOU.Archimedean.generator_volume_decomposition_complete",
   "text": "generator-volume-decomposition.md",
   "leanSource": "generator-volume-decomposition.lean",
   "provenance": "authored"

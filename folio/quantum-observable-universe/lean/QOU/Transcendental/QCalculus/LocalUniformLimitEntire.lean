@@ -1,5 +1,4 @@
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import QOU.Transcendental.QCalculus.PhiBProdFactorAnalytic
+import QOU.Transcendental.QCalculus.LocalUniformLimitEntire.PhiBProdNumAnalyticOfTendsto
 
 /-!
 # Local-uniform limit of analytic functions is analytic (infinite-product-analyticity infra)
@@ -26,35 +25,16 @@ Verified `lean`-direct against the Mathlib `LocallyUniformLimit` + `Complex.Anal
 (built from pinned source) + `PhiBProd`. Sorry-free.
 
 -- Ref: [leitner2026] docs/audits/2026-07-25-faddeev-uniqueness-keystone-state.md
--/
 
+The earlier steps of this file are a chain of modules under `LocalUniformLimitEntire/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 phiBProd_den_analytic_of_tendsto
+-/
 open Set Filter Topology
 open QOU.MathlibExt.PhiBProd
 
 namespace QOU.QBeta.LocalUniformLimitEntire
-
-/-- **Local-uniform limit of analytic functions is analytic** (Weierstrass + Cauchy).
-A sequence `F n` analytic on an open `s ⊆ ℂ`, converging locally uniformly to `g`, has an
-analytic limit `g`. -/
-theorem analyticOnNhd_of_tendstoLocallyUniformlyOn
-    {F : ℕ → ℂ → ℂ} {g : ℂ → ℂ} {s : Set ℂ} (hs : IsOpen s)
-    (hF : ∀ n, AnalyticOnNhd ℂ (F n) s)
-    (hlim : TendstoLocallyUniformlyOn F g Filter.atTop s) :
-    AnalyticOnNhd ℂ g s := by
-  have hdiff : DifferentiableOn ℂ g s :=
-    hlim.differentiableOn (Filter.Eventually.of_forall fun n => (hF n).differentiableOn) hs
-  exact hdiff.analyticOnNhd hs
-
-/-- **The numerator infinite product is entire, given local-uniform convergence.** The
-partial products `∏_{k ∈ range n} numFactor b · k` are entire (`analyticOnNhd_numPartial`);
-if they converge locally uniformly to the `tprod`, that product is entire. -/
-theorem phiBProd_num_analytic_of_tendsto (b : ℂ)
-    (hconv : TendstoLocallyUniformlyOn
-      (fun n z => ∏ k ∈ Finset.range n, numFactor b z k)
-      (fun z => ∏' k, numFactor b z k) Filter.atTop univ) :
-    AnalyticOnNhd ℂ (fun z => ∏' k, numFactor b z k) univ :=
-  analyticOnNhd_of_tendstoLocallyUniformlyOn isOpen_univ
-    (fun n => PhiBProdFactorAnalytic.analyticOnNhd_numPartial b (Finset.range n)) hconv
 
 /-- **The denominator infinite product is entire, given local-uniform convergence.** -/
 theorem phiBProd_den_analytic_of_tendsto (b : ℂ)

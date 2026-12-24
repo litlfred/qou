@@ -42,6 +42,9 @@ a square. "Topologically isotopic polygonal links are C¹ ambient isotopic" is f
 
 These cover `finrank ℝ E = 3`. The statement is posed for every `E`; other dimensions are not
 claimed here.
+
+Archimedean step: T3 `AmbientIsotopic.deltaEquiv_of_moiseBing`. The remaining 1 statement(s) of this file are one per module in the `PLMoiseGap/` chain; import `QOU.Transcendental.BraidKnotOctonion.PLMoiseGap.AmbientIsotopicLinkTypeEqOfMoiseBing` for all of them.
+
 -/
 
 namespace QOU.MathlibExt.PL
@@ -51,15 +54,15 @@ variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 /-- **The Moise–Bing comparison (stated, not proved).** Topologically ambient isotopic polygonal
 links are PL ambient isotopic. Classical for `finrank ℝ E = 3` (Moise 1952, Bing 1954). -/
 def MoiseBing : Prop :=
-  ∀ L L' : PolygonalLink E, AmbientIsotopic L L' → PLAmbientIsotopic L L'
+  ∀ L L' : PolygonalLink ℝ E, AmbientIsotopic L L' → PLAmbientIsotopic L L'
 
 variable {E}
 
 /-- **Topological ambient isotopy gives Δ-equivalence, conditional on `MoiseBing E`** and on the
 converse of `DeltaEquiv.plAmbientIsotopic`. -/
 theorem AmbientIsotopic.deltaEquiv_of_moiseBing (hMB : MoiseBing E)
-    (hPL : ∀ L L' : PolygonalLink E, PLAmbientIsotopic L L' → DeltaEquiv L L')
-    {L L' : PolygonalLink E} (h : AmbientIsotopic L L') : DeltaEquiv L L' :=
+    (hPL : ∀ L L' : PolygonalLink ℝ E, PLAmbientIsotopic L L' → DeltaEquiv L L')
+    {L L' : PolygonalLink ℝ E} (h : AmbientIsotopic L L') : DeltaEquiv L L' :=
   hPL L L' (hMB L L' h)
 
 /-- **Link type** (the definition used throughout QOU): the Δ-equivalence class of a polygonal
@@ -68,21 +71,15 @@ representative; that two topologically ambient isotopic tame links have the same
 Moise–Bing comparison `MoiseBing`, which is cited, not proved here. This type is unrelated to the
 two-element toy `QOU.BraidKnot.Link` of `BraidLinkTypes.lean`. -/
 abbrev PolygonalLinkType (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] : Type _ :=
-  Quotient (deltaSetoid (E := E))
+  Quotient (deltaSetoid (𝕜 := ℝ) (E := E))
 
 /-- The link type of a polygonal link. -/
-abbrev PolygonalLink.linkType (L : PolygonalLink E) : PolygonalLinkType E :=
+abbrev PolygonalLink.linkType (L : PolygonalLink ℝ E) : PolygonalLinkType E :=
   Quotient.mk _ L
 
-theorem PolygonalLink.linkType_eq_iff {L L' : PolygonalLink E} :
+theorem PolygonalLink.linkType_eq_iff {L L' : PolygonalLink ℝ E} :
     L.linkType = L'.linkType ↔ DeltaEquiv L L' :=
   Quotient.eq (r := deltaSetoid)
 
-/-- **Topologically ambient isotopic links have the same link type**, conditional on `MoiseBing E`
-and on PL ⇒ Δ. -/
-theorem AmbientIsotopic.linkType_eq_of_moiseBing (hMB : MoiseBing E)
-    (hPL : ∀ L L' : PolygonalLink E, PLAmbientIsotopic L L' → DeltaEquiv L L')
-    {L L' : PolygonalLink E} (h : AmbientIsotopic L L') : L.linkType = L'.linkType :=
-  PolygonalLink.linkType_eq_iff.2 (h.deltaEquiv_of_moiseBing hMB hPL)
 
 end QOU.MathlibExt.PL

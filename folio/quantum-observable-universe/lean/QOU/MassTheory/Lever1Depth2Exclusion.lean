@@ -61,7 +61,7 @@ theorem dimSum_values : dimSum 2 = 2 ∧ dimSum 3 = 4 ∧ dimSum 4 = 10 ∧ dimS
 
 /-- Classical lever-1 weight `lw(c) = (1/(c+1)) · Σ_{λ ⊢ c+1} dim(λ)` (the `q → 1` limit of the
 mean quantum dimension). -/
-noncomputable def lwCl (c : ℕ) : ℚ := (dimSum (c + 1) : ℚ) / ((c : ℚ) + 1)
+def lwCl (c : ℕ) : ℚ := (dimSum (c + 1) : ℚ) / ((c : ℚ) + 1)
 
 /-- The classical lever-1 weights: `lw(1)=1`, `lw(2)=4/3`, `lw(3)=5/2`, `lw(4)=26/5`. -/
 theorem lwCl_values : lwCl 1 = 1 ∧ lwCl 2 = 4 / 3 ∧ lwCl 3 = 5 / 2 ∧ lwCl 4 = 26 / 5 := by

@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
 
@@ -25,7 +25,7 @@ it holds on the locus `D = b` (for `abc ≠ 0`). With `a = b = c` that locus is
 
 namespace QOU.GrobnerShirshov.ElectricalTL
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- Temperley–Lieb relations for two adjacent generators with loop value `d`. -/
 structure TLPair (d : K) (e₁ e₂ : A) : Prop where
@@ -56,33 +56,38 @@ theorem u2u1u2_expand {d : K} {e₁ e₂ : A} (h : TLPair d e₁ e₂) (a' b' c'
   module
 
 /-- With `a' = bc/D`, `b' = D`, `c' = ab/D`, the two sides differ by exactly
-`−d·abc·(D − b)/D² · e₂`. -/
+`−d·abc·(D − b)/D² · e₂`. Here `D` is a unit and `/D` is `Ring.inverse D`. -/
 theorem starTriangle_residue {d : K} {e₁ e₂ : A} (h : TLPair d e₁ e₂) (a b c : K)
-    (hD : a + c + d * a * c + a * b * c ≠ 0) :
+    (hD : IsUnit (a + c + d * a * c + a * b * c)) :
     let D := a + c + d * a * c + a * b * c
-    u (b * c / D) e₂ * u D e₁ * u (a * b / D) e₂ - u a e₁ * u b e₂ * u c e₁ =
-      (-(d * a * b * c * (D - b) / D ^ 2)) • e₂ := by
+    u (b * c * Ring.inverse D) e₂ * u D e₁ * u (a * b * Ring.inverse D) e₂ -
+        u a e₁ * u b e₂ * u c e₁ =
+      (-(d * a * b * c * (D - b) * Ring.inverse D ^ 2)) • e₂ := by
   intro D
-  have hD' : D ≠ 0 := hD
+  have hI : D * Ring.inverse D = 1 := Ring.mul_inverse_cancel D hD
+  have hDdef : D = a + c + d * a * c + a * b * c := rfl
   rw [u2u1u2_expand h, u1u2u1_expand h]
-  have e1 : D * (a * b / D) = a * b := by field_simp
-  have e2 : b * c / D * D = b * c := by field_simp
-  have e3 : b * c / D + a * b / D + d * (b * c / D) * (a * b / D) + b * c * (a * b / D)
-      = b - d * a * b * c * (D - b) / D ^ 2 := by
-    field_simp; simp only [D]; ring
+  have e1 : D * (a * b * Ring.inverse D) = a * b := by linear_combination (a * b) * hI
+  have e2 : b * c * Ring.inverse D * D = b * c := by linear_combination (b * c) * hI
+  have e3 : b * c * Ring.inverse D + a * b * Ring.inverse D +
+        d * (b * c * Ring.inverse D) * (a * b * Ring.inverse D) +
+        b * c * (a * b * Ring.inverse D)
+      = b - d * a * b * c * (D - b) * Ring.inverse D ^ 2 := by
+    linear_combination (b + d * a * b * c * Ring.inverse D) * hI - b * Ring.inverse D * hDdef
   rw [e1, e2, e3]
   simp only [D]
   module
 
-/-- Lam–Pylyavskyy: at `d = 0` the electrical star–triangle relation holds for all `a, b, c`. -/
+/-- Lam–Pylyavskyy: at `d = 0` the electrical star–triangle relation holds for all `a, b, c`
+with `a + c + abc` a unit. -/
 theorem electrical_starTriangle {e₁ e₂ : A} (h : TLPair (0 : K) e₁ e₂) (a b c : K)
-    (hD : a + c + a * b * c ≠ 0) :
+    (hD : IsUnit (a + c + a * b * c)) :
     u a e₁ * u b e₂ * u c e₁ =
-      u (b * c / (a + c + a * b * c)) e₂ * u (a + c + a * b * c) e₁ *
-        u (a * b / (a + c + a * b * c)) e₂ := by
-  have hD0 : a + c + 0 * a * c + a * b * c ≠ 0 := by simpa using hD
+      u (b * c * Ring.inverse (a + c + a * b * c)) e₂ * u (a + c + a * b * c) e₁ *
+        u (a * b * Ring.inverse (a + c + a * b * c)) e₂ := by
+  have hD0 : IsUnit (a + c + 0 * a * c + a * b * c) := by simpa using hD
   have := starTriangle_residue h a b c hD0
-  simp only [zero_mul, add_zero, zero_div, neg_zero, zero_smul] at this
+  simp only [zero_mul, add_zero, neg_zero, zero_smul] at this
   exact (sub_eq_zero.mp this).symm
 
 end QOU.GrobnerShirshov.ElectricalTL

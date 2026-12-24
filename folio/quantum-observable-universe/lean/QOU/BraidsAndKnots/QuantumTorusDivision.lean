@@ -64,7 +64,7 @@ by the hypothesis that the divisor's leading coefficient `IsUnit`.  No `ℝ`.
 
 noncomputable section
 
-namespace QOU.Machinery.QuantumTorus
+namespace QuantumTorus
 
 open SkewMonoidAlgebra
 
@@ -236,4 +236,4 @@ theorem exists_skew_right_division (f g : QuantumTorus A) {d : ℤ}
       push_cast; omega
     exact_mod_cast this
 
-end QOU.Machinery.QuantumTorus
+end QuantumTorus

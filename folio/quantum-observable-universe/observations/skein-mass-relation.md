@@ -23,4 +23,4 @@ $$
 \qquad 206.7683 \implies q \approx 1.10998.
 $$
 
-This relation is the second calibration: it is the equation solved for $q_0$, so it holds by construction and is not a derived mass ratio. Under the three-strand lepton assignment the muon is the closure of $\sigma_0^4\sigma_1^{-1}$, the torus link $T(2,4)$, and $4_1$ is the neutral word; no result in this paper derives the relation.
+This relation is the second calibration: it is the equation solved for $q_0$, so it holds by construction and is not a derived mass ratio. Under the three-strand lepton assignment the muon is the closure of $\sigma_0^4\sigma_1^{-1}$, the torus link $T(2,4)$, and $4_1$ is the neutral word; no result in this paper derives the relation. The two closures are different links, so $\mathrm{Vol}(4_1)$ is not the volume of the muon's own closure; $T(2,4)$ is a torus link, of hyperbolic volume $0$.

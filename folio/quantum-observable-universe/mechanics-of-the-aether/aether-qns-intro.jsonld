@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-aether-qns-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:aether-qns-intro",
+  "kind": "prose",
+  "title": "q-Navier--Stokes and vortices",
+  "text": "aether-qns-intro.md",
+  "provenance": "authored"
+}

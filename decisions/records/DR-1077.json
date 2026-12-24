@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1077",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Solve the 3 linprog producers exactly with verified dual certificates (qou-ysqm)",
+  "decides": "Should PR #13503 land: Solve the 3 linprog producers exactly with verified dual certificates (qou-ysqm)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13503",
+      "url": "https://github.com/litlfred/qou/pull/13503"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:52:49Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:52:49Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "Solve the 3 linprog producers exactly with verified dual certificates (qou-ysqm)",
+  "createdAt": "2026-12-11T15:52:49Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13503",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13503",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

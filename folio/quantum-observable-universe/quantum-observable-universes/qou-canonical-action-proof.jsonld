@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-qou-canonical-action",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:qou-canonical-action",
+  "kind": "proof",
+  "title": "Proof of the canonical action of a quantum observable universe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qou-canonical-action",
+    "papers/quantum-observable-universe/blocks/prop-categorical-action-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-lagrangian",
+    "papers/quantum-observable-universe/blocks/prop-dirac-power-expansion",
+    "papers/quantum-observable-universe/blocks/sec-categorical-action-notation"
+  ],
+  "text": "qou-canonical-action-proof.md",
+  "provenance": "authored"
+}

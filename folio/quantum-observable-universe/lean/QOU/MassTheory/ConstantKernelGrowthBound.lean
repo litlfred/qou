@@ -38,7 +38,7 @@ candidates, and the corpus does not settle between them here:
 
   (a) the identification `a_D^(n) = I n / n` (`prop:sw-classical-jet-exactness`);
   (b) `a_D^(n) = φ (M ^ n v₀)` for a fixed finite-rank `M`
-      (`prop:mi-sw-abelianisation`) — super-exponential growth cannot be the
+      (`conj:mi-sw-abelianisation`) — super-exponential growth cannot be the
       orbit of a fixed finite-rank operator, whatever `V`'s rank;
   (c) the word "`n`-independent" in the fixed-depth proposition.
 
@@ -116,7 +116,6 @@ This is the elementary form of "constant-coefficient recurrences have solutions
 growth hypothesis without needing the characteristic-root decomposition. -/
 theorem exists_exponential_bound (hd : 0 < d) (h : IsConstKernelRec d c a) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ n : ℕ, |a n| ≤ M * kernelBound c ^ n := by
-  classical
   set K := kernelBound c with hK
   have hK1 : (1 : ℝ) ≤ K := one_le_kernelBound c
   have hK0 : (0 : ℝ) < K := lt_of_lt_of_le zero_lt_one hK1

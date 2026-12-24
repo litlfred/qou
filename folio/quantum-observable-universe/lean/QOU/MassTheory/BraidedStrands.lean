@@ -182,7 +182,7 @@ theorem strand_far (f : V ⊗ V ⟶ V ⊗ V) :
         congr 1
         rw [← associator_inv_naturality_left]
       · -- `i + 1 ≥ j ≥ i + 2` is impossible
-        omega
+        exact absurd hij (by omega)
     · have hi : i ≠ n := by omega
       rw [strand_of_ne f hi, strand_of_ne f hj, ← comp_whiskerRight, ← comp_whiskerRight,
         strand_far f (n + 1) i j hij (by omega)]

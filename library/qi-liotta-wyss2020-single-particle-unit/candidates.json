@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "qi-liotta-wyss2020-single-particle-unit",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2003.00859v1.pdf",
+  "sha256": "f9d4ff29d4ecdf3e07e52852fc829d49fce6d0a8e474e38d546a36d174743f2f"
+ },
+ "provenance": {
+  "title": "The single-particle unit for alpha decay",
+  "year": 2020
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

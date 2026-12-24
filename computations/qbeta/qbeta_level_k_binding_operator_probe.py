@@ -144,7 +144,6 @@ adjudicated; no c_k value asserted. q* and the 0.13 % ratio are recorded as fact
 about the operator, never as criteria. Anchor: experimental (proton) pin.
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -159,8 +158,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "substrate"),
                 str(HERE.parent / "hecke"), str(HERE.parent / "markov")]
 import _path_bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
+set_compute_dps(max(80, mp.mp.dps))
 
 import qou_substrate.constants as CONST  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -752,16 +750,20 @@ def main() -> int:  # noqa: C901 — one linear narrative, deliberately not spli
         "durationMs": int((time.monotonic() - t_start) * 1000),
     }
     out_p = HERE / "qbeta-level-k-binding-operator.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton", q0_value=mp.nstr(Q0, 52))
-        # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
-        # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
-        json.dump(witness, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton", q0_value=mp.nstr(Q0, 52))
+    # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
+    # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if ok else 1
 

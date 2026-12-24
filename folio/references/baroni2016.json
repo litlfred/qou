@@ -1,0 +1,46 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "baroni2016",
+  "type": "article-journal",
+  "title": "Tritium β decay in chiral effective field theory",
+  "author": [
+    {
+      "family": "Baroni",
+      "given": "A."
+    },
+    {
+      "family": "Girlanda",
+      "given": "L."
+    },
+    {
+      "family": "Kievsky",
+      "given": "A."
+    },
+    {
+      "family": "Marcucci",
+      "given": "L. E."
+    },
+    {
+      "family": "Schiavilla",
+      "given": "R."
+    },
+    {
+      "family": "Viviani",
+      "given": "M."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "94",
+  "issue": "2",
+  "page": "024003",
+  "issued": {
+    "date-parts": [
+      [
+        2016,
+        8
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevC.94.024003",
+  "URL": "https://doi.org/10.1103/PhysRevC.94.024003"
+}

@@ -61,24 +61,33 @@ namespace TableauCells
 
 variable {μ : YoungDiagram}
 
-open Classical in
+/-- The `Nat.pair` codes of the cells of `μ` carrying entry `k`. -/
+def cellCodes (T : StandardYoungTableau μ) (k : ℕ) : Finset ℕ :=
+  (μ.cells.filter (fun x => T.entry x.1 x.2 = k)).image (fun c => Nat.pair c.1 c.2)
+
 /-- **The cell holding entry `k`.**  The `StandardYoungTableau` field `bijOn` makes the
 entry map a bijection from the cells onto `{1,…,|μ|}`; this is its inverse, made total by
-sending an out-of-range `k` to `(0,0)`. -/
-noncomputable def cellOf (T : StandardYoungTableau μ) (k : ℕ) : ℕ × ℕ :=
-  if h : ∃ c : ℕ × ℕ, c ∈ μ.cells ∧ T.entry c.1 c.2 = k then h.choose else (0, 0)
+sending an out-of-range `k` to `(0,0)`.  Constructive (owner card 2026-12-05, epic qou-4ljd):
+the cells carrying `k` form a finite set, and the cell is read off the largest `Nat.pair`
+code among them (the empty set gives code `0`, i.e. `(0,0)`). -/
+def cellOf (T : StandardYoungTableau μ) (k : ℕ) : ℕ × ℕ :=
+  if h : (cellCodes T k).Nonempty then
+    Nat.unpair (Nat.find (p := (· ∈ cellCodes T k)) h)
+  else (0, 0)
 
 /-- For an in-range `k`, `cellOf` really does produce a cell of `μ` carrying entry `k`. -/
 theorem cellOf_spec (T : StandardYoungTableau μ) {k : ℕ}
     (hk : k ∈ Set.Icc 1 μ.cells.card) :
     cellOf T k ∈ μ.cells ∧ T.entry (cellOf T k).1 (cellOf T k).2 = k := by
-  classical
   have hsurj := T.bijOn.surjOn hk
   obtain ⟨c, hc, hck⟩ := hsurj
-  have hex : ∃ c : ℕ × ℕ, c ∈ μ.cells ∧ T.entry c.1 c.2 = k :=
-    ⟨c, by simpa using hc, hck⟩
-  rw [cellOf, dif_pos hex]
-  exact hex.choose_spec
+  have hne : (cellCodes T k).Nonempty :=
+    ⟨Nat.pair c.1 c.2, Finset.mem_image.2 ⟨c, Finset.mem_filter.2 ⟨by simpa using hc, hck⟩, rfl⟩⟩
+  obtain ⟨d, hd, hde⟩ := Finset.mem_image.1 (Nat.find_spec hne)
+  have hcell : cellOf T k = d := by
+    rw [cellOf, dif_pos hne, ← hde, Nat.unpair_pair]
+  rw [hcell]
+  exact Finset.mem_filter.1 hd
 
 theorem cellOf_mem (T : StandardYoungTableau μ) {k : ℕ} (hk : k ∈ Set.Icc 1 μ.cells.card) :
     cellOf T k ∈ μ.cells := (cellOf_spec T hk).1

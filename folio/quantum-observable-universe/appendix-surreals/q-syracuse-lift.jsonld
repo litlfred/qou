@@ -25,7 +25,7 @@
     "periodic-cycle",
     "coprimality"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.CollatzSyracuseLift.syracuse_of_step",
+  "leanRef": "qou:QOU.AppendixSurreals.CollatzSyracuseLift.q_syracuse_lift",
   "text": "q-syracuse-lift.md",
   "provenance": "authored"
 }

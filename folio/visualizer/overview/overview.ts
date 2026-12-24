@@ -38,16 +38,22 @@ export default chapter({
       title: "Double-Slit Interferometry",
       label: "sec:viz-double-slit",
       blocks: [
-        "viz-double-slit",
         "viz-double-slit-sim",
       ],
     }),
     section({
-      title: "Evolving Particle and Vortex Networks",
+      title: "Networks and Braid Reconnection",
       label: "sec:viz-particle-network",
       blocks: [
-        "viz-particle-network",
         "viz-particle-network-sim",
+      ],
+    }),
+    section({
+      title: "Ring Mesh",
+      label: "sec:viz-ring-mesh",
+      blocks: [
+        "ring-mesh-stepper-sim",
+        "ring-mesh-slit-steps-figure",
       ],
     }),
   ],

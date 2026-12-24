@@ -1,0 +1,72 @@
+VII
+
+nn mm nn nn un un m
+
+mn nn m un un m em wm
+
+Inhalts-Verzeichniss.
+
+Kapitel IV.
+
+Das Problem der A und die Jacobi’schen Gleichungen sechsten
+
+PFP»n
+
+eanen
+
+nu_
+De
+
+E25
+
+ sononm
+
+=
+s
+
+-
+
+Grades. Seite
+Zielpunkt der folgenden Entwiekelungen. . . 2. 2222222... 211
+Substitutionen der A; invariante Formen. . . ... 22 2 2 220. 213
+Geometrische Interpretation; Normirung der invarianten Ausdrücke . 216
+Das Problem der A und seine Reduction... 2... 22 222 .20.. 219
+Ueber die einfachsten Resolventen des Problems der A... .... 221
+Die allgemeine Jacobi’sche Gleichung vom sechsten Grade... . . . 223
+Die Brioschi’sche Resolvente . .. 2.2 2. 2 m nun. 225°
+Vorbemerkungen zur rationalen Transformation unseres Problems . . 227
+Durchführung der rationalen Transformation . . .. 2.222... 229
+Gruppentheoretische Bedeutung von Cogredienz und Contragredienz . 232
+Ansatz zur Auflösung unseres Problems . ... 2.2 2222220. 234
+Zugehörige Formeln . 2... . . . m Inn 236
+
+Kapitel V.
+Die allgemeinen Gleichungen fünften Grades.
+
+Formulirung zweier Auflösungsmethoden. . .. 2.22.2222... 239
+Durchführung unserer ersten Methode. .... 22.2.2... 2. 241
+Kritik der Methoden von Bring und Hermite. . .... 22.2.2... 244
+Vorbereitungen zu unserer zweiten Auflösungsmethode . . . ... . 245
+Von den Substitutionen der A, A’. Definitive Formulirung ... . - - 247
+Die Umkehrformeln der zweiten Methode . . . . 22.22... 248
+Beziehungen zu Kronecker und Brioschi . . . 2.2.2 2220. 250
+Vergleich unserer beiden Methoden... 2... 222.2. 253
+Ueber die Nothwendigkeit der accessorischen Quadratwurzel. . . . . 254
+Specielle Gleichungen fünften Grades, welche rational auf eine Iko-
+saedergleichung zurückgeführt werden können . .. 2. ..2... 257
+Der Kronecker'sche Satz... 2.2.2 222 258
+
+Verzeichniss einiger Druckfehler.
+
+. 56: In Formel (67) muss die Determinante ein positives Vorzeichen haben.
+. 70, Z. 14 v. o.: statt Z-Kugel zu lesen z-Kugel. .
+. 73, Z. 3 v. 0.: Der Factor ist beim Ikosaeder ebenfalls gleich + 1. Da ferner-
+
+hin (Z. 13 v. 0.) derselbe Factor noch einmal wiederkehrt, so bleiben die
+Formeln (21) doch richtig.
+
+p- 79, 2. 3 v. o.: statt Z zu setzen 2.
+
+p. 121, Formel (8): statt - p? muss Zr stehen.
+
+p. 121, Z. 7 v. o.: statt Kap. II zu lesen Kap. III.

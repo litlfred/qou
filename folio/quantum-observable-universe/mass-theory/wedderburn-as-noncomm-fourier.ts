@@ -2,14 +2,14 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:wedderburn-as-noncomm-fourier",
-  uses: ["thm:markov-trace-product", "thm:wedderburn-mass-formula"],
+  uses: ["thm:jones-markov-trace", "prop:hecke-semisimple-criterion"],
+  proofs: ["prf:wedderburn-as-noncomm-fourier"],
   title:
-    "The Wedderburn--Artin mass sum is the inverse non-commutative Fourier transform on $H_n(q)$",
+    "The Markov trace is an inverse non-commutative Fourier transform on $H_n(q)$",
   lean: {
-    ref: "qou:QOU.WedderburnFourier.peter_weyl_decomposition",
+    ref: "qou:QOU.MassTheory.Backing.WedderburnAsNoncommFourier.hecke_inverse_fourier",
     validation: "not_checked",
   },
-  cites: ["jones1987", "kassel1995", "fulton1997"],
   tags: [
     "wedderburn-artin",
     "peter-weyl",
@@ -19,10 +19,16 @@ export default proposition({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-23",
+      body:
+        "Restated as a precise claim about $H_n(q)$. The statement was: \"The character expansion driving the three-invariant mass formula operates identically to the inverse non-commutative Fourier transform on the semisimple Hecke algebra $H_n(q)$.\" `lean.ref` is `hecke_inverse_fourier`, for every Markov trace on $H_{n+1}(q)$ over $\\mathbb{C}$; `markov_trace_inverse_fourier` is the same without division over any commutative ring in which the blocks separate. The last step of the proof said that $(n-1,1)$ carries a datum of the mass formula; `thm:wedderburn-mass-formula` reads only the two one-dimensional blocks, and the sentence is corrected.",
+    },
+    {
       kind: "note",
       date: "2026-08-07",
       body:
-        "**§7c base-ring note (archimedean specialisation).** " +
+        "(Superseded 2026-12-23: this describes the sibling file, not `lean.ref`.) **§7c base-ring note (archimedean specialisation).** " +
         "`NonCommFourierData` types the trace `tr`, the characters `chi`, the " +
         "quantum dimensions `dim` and the Plancherel weights `weight` over " +
         "`ℝ`. The decomposition divides by `dim lam` (guarded by " +

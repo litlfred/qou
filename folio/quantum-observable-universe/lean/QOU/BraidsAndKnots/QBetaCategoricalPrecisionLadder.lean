@@ -15,37 +15,36 @@ Each rung `k ≥ 2` is a polynomial in `(b, ℏ_q)` where `b` satisfies the Hoef
 defining quadratic `b² = (q⁴ + q² + 1) / (q² + 1)²` (`hoefsmitBSq`), and the
 `N = 1` cosine factor enters as an explicit scalar parameter `n1`.
 
-LaTeX label: `prop:q-beta-categorical-precision-ladder`
+LaTeX label: `rem:q-beta-categorical-precision-ladder`
 -/
 
 namespace QOU.BraidKnot
 
-/-- Field-generic squared Hoefsmit off-diagonal coupling
-`b² = (q⁴ + q² + 1) / (q² + 1)²` over any field `K`. -/
-def hoefsmitBSqAlg {K : Type*} [Field K] (q : K) : K :=
-  (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2
+/-- Squared Hoefsmit off-diagonal coupling `b² = (q⁴ + q² + 1) / (q² + 1)²` over any
+commutative ring. -/
+noncomputable def hoefsmitBSqAlg {K : Type*} [CommRing K] (q : K) : K :=
+  (q ^ 4 + q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2
 
-/-- `b²(q⁻¹) = b²(q)` over any field `K` (`q ≠ 0`). -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
-theorem hoefsmitBSqAlg_bar_invariant {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
-    hoefsmitBSqAlg q⁻¹ = hoefsmitBSqAlg q := by
+/-- `b²(q⁻¹) = b²(q)` at every unit `q` of a commutative ring. -/
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
+theorem hoefsmitBSqAlg_bar_invariant {K : Type*} [CommRing K] (q : Kˣ) :
+    hoefsmitBSqAlg (↑q⁻¹ : K) = hoefsmitBSqAlg (q : K) := by
+  have e := q.inv_mul
+  have hd : (↑q⁻¹ : K) ^ 2 + 1 = ↑(q⁻¹ ^ 2) * ((q : K) ^ 2 + 1) := by
+    push_cast
+    linear_combination (-(↑q⁻¹ * (q : K)) - 1) * e
+  have hi : Ring.inverse ((↑q⁻¹ : K) ^ 2 + 1) = Ring.inverse ((q : K) ^ 2 + 1) * (q : K) ^ 2 := by
+    rw [hd, Ring.mul_inverse_rev, Ring.inverse_unit]
+    simp
   unfold hoefsmitBSqAlg
-  have hq4 : q ^ 4 ≠ 0 := pow_ne_zero 4 hq
-  have hnum : (q⁻¹ ^ 4 + q⁻¹ ^ 2 + 1) * q ^ 4 = q ^ 4 + q ^ 2 + 1 := by
-    calc (q⁻¹ ^ 4 + q⁻¹ ^ 2 + 1) * q ^ 4
-        = (q⁻¹ * q) ^ 4 + (q⁻¹ * q) ^ 2 * q ^ 2 + q ^ 4 := by ring
-      _ = 1 ^ 4 + 1 ^ 2 * q ^ 2 + q ^ 4 := by rw [inv_mul_cancel₀ hq]
-      _ = q ^ 4 + q ^ 2 + 1 := by ring
-  have hden : (q⁻¹ ^ 2 + 1) ^ 2 * q ^ 4 = (q ^ 2 + 1) ^ 2 := by
-    calc (q⁻¹ ^ 2 + 1) ^ 2 * q ^ 4
-        = ((q⁻¹ * q) ^ 2 + q ^ 2) ^ 2 := by ring
-      _ = (1 ^ 2 + q ^ 2) ^ 2 := by rw [inv_mul_cancel₀ hq]
-      _ = (q ^ 2 + 1) ^ 2 := by ring
-  rw [← mul_div_mul_right _ _ hq4, hnum, hden]
+  rw [hi]
+  generalize Ring.inverse ((q : K) ^ 2 + 1) = w
+  generalize (↑q⁻¹ : K) = i at e ⊢
+  linear_combination w ^ 2 * ((i * q + 1) * (i ^ 2 * q ^ 2 + 1) + (q : K) ^ 2 * (i * q + 1)) * e
 
 /-- At the classical point `q = 1`, `hoefsmitBSqAlg 1 = 3 / 4`. -/
-theorem hoefsmitBSqAlg_one {K : Type*} [Field K] [CharZero K] :
-    hoefsmitBSqAlg (1 : K) = 3 / 4 := by
+theorem hoefsmitBSqAlg_one {K : Type*} [CommRing K] :
+    hoefsmitBSqAlg (1 : K) = 3 * Ring.inverse 2 ^ 2 := by
   unfold hoefsmitBSqAlg
   norm_num
 
@@ -53,7 +52,7 @@ theorem hoefsmitBSqAlg_one {K : Type*} [Field K] [CharZero K] :
 noncomputable def Q_beta_form_A (q m_e : ℝ) : ℝ :=
   m_e * |q ^ 2 - 2 * q - 1| * (q + 1) / (2 * q ^ 3)
 
-/-! ## Root-parameterised algebraic rungs (`[CommRing R]` / `[Field K]`) -/
+/-! ## Root-parameterised algebraic rungs over a commutative ring -/
 
 /-- Algebraic `N = 2` Kashiwara factor `1 − b² · ℏ_q⁴` over `[CommRing R]`. -/
 def N2_factor_alg {R : Type*} [CommRing R] (b hbar : R) : R :=
@@ -67,13 +66,13 @@ def N3_factor_alg {R : Type*} [CommRing R] (b hbar : R) : R :=
 def N4_factor_alg {R : Type*} [CommRing R] (b hbar : R) : R :=
   1 + (-2 : R) * b ^ 4 * b ^ 4 * hbar ^ 8
 
-/-- Algebraic `N = 5` Kashiwara + Hopf-half factor `1 + (−b² − 1/2) · b⁵ · ℏ_q¹⁰` over `[Field K]`. -/
-def N5_factor_alg {K : Type*} [Field K] (b hbar : K) : K :=
-  1 + (-b ^ 2 - 1 / 2) * b ^ 5 * hbar ^ 10
+/-- Algebraic `N = 5` Kashiwara + Hopf-half factor `1 + (−b² − 1/2) · b⁵ · ℏ_q¹⁰` over any commutative ring. -/
+noncomputable def N5_factor_alg {K : Type*} [CommRing K] (b hbar : K) : K :=
+  1 + (-b ^ 2 - Ring.inverse 2) * b ^ 5 * hbar ^ 10
 
-/-- Root-parameterised `Q_β` categorical ladder through `N = 5` over `[Field K]`,
+/-- Root-parameterised `Q_β` categorical ladder through `N = 5` over any commutative ring,
 taking Form A base `qA`, `N = 1` phase factor `n1`, Hoefsmit root `b`, and `hbar`. -/
-def Q_beta_categorical_alg {K : Type*} [Field K] (qA n1 b hbar : K) : K :=
+noncomputable def Q_beta_categorical_alg {K : Type*} [CommRing K] (qA n1 b hbar : K) : K :=
   qA * n1 * N2_factor_alg b hbar * N3_factor_alg b hbar
     * N4_factor_alg b hbar * N5_factor_alg b hbar
 
@@ -110,23 +109,23 @@ theorem precision_ladder_N5_canonical_compat_root
   unfold Q_beta_precision_ladder_root Q_beta_categorical_alg Nk_factor_root
     N2_factor_alg N3_factor_alg N4_factor_alg N5_factor_alg
   simp [Finset.prod_range_succ,
-        qBetaPrecisionLadderCoeffsCanonical, jonesHopfClassicalLimit, ← hb]
+        qBetaPrecisionLadderCoeffsCanonical, jonesHopfClassicalLimit, ← hb, Ring.inverse_eq_inv']
   ring
 
 /-- **Inductive categorical closure of `c_k`** (named conditional conjecture, §3b). -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder §"Open conjecture (N≥4)"
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder §"Open conjecture (N≥4)"
 def qbeta_inductive_categorical_closure_conjecture
     (inst : QBetaPrecisionLadderCoefficients) : Prop :=
   ∀ k : ℕ, 4 ≤ k → ∀ q : ℝ, 0 < q →
     inst.c_k_at_q k q⁻¹ = inst.c_k_at_q k q
 
 /-- Abstract true categorical `N = 3` coefficient `c_3(q)`. -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 def qBetaC3Categorical (_q : ℝ) : ℝ := jonesHopfClassicalLimit
 
 /-- **`N = 3` structural-form class for `Q_β`** (§3b-cond). -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 class QbetaC3StructuralFormClass : Prop where
   c3_is_jones_hopf :
     ∀ (q : ℝ), q > 0 → qBetaC3Categorical q = jonesHopfClassicalLimit := by
@@ -134,11 +133,11 @@ class QbetaC3StructuralFormClass : Prop where
     rfl
 
 /-- Abstract true categorical `N = 7` coefficient `c_7(q)`. -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 def qBetaC7Categorical (_q : ℝ) : ℝ := jonesHopfClassicalLimit ^ 3
 
 /-- **`N = 7` structural-form class for `Q_β`** (§3b-cond). -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 class QbetaC7StructuralFormClass : Prop where
   c7_is_jones_cubed :
     ∀ (q : ℝ), q > 0 → qBetaC7Categorical q = jonesHopfClassicalLimit ^ 3 := by

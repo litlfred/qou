@@ -67,7 +67,7 @@ P31_CODATA_LITERALS = (
     "938.27208816",   # m_p (MeV) — 10-digit variant in older scripts
     "939.565421",     # m_n (MeV)
     "939.56542",      # m_n (MeV) — short variant
-    "0.78233",        # Q_β (MeV) — covers 0.78233, 0.7823, 0.78233341
+    "0.78233",        # Q_β (MeV) — covers 0.78233, 0.7823, 0.78233356
     "206.7682830",    # m_μ / m_e
     "206.768283",     # m_μ / m_e — short variant
 )
@@ -349,7 +349,10 @@ def main() -> int:
     # anchor. It did not; see the reason string. Declaring `independent` is
     # the honest fix. A manifest entry would be the WRONG fix: it would
     # promote a false claim into a declared one.
-    w.save({"q0Anchor": "independent",
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json  # noqa: E402
+    _out_path = w._output_dir / f"{w.name}.witness.json"
+    _payload = w.build()
+    _payload.update({"q0Anchor": "independent",
             "q0AnchorReason": (
                 'Reads no substrate value. This is a STATIC SOURCE SCANNER: its'
                 'only mention of q0 is advice text inside a string literal'
@@ -359,6 +362,11 @@ def main() -> int:
                 'identical except for the q0Anchor/q0Value pair itself. Bean'
                 'qou-o922 class (ii).'
             )})
+    _payload.pop("q0Value", None)
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    atomic_write_json(_out_path, _payload)
     return 0
 
 

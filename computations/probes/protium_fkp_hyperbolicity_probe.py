@@ -81,26 +81,22 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
 
 import _path_bridge  # noqa: E402, F401
 
-from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
-
-BRAID = {"sigma", "sigma_inv"}
+from canonical_braid_crossings import atom_canonical_crossings, sign_for_ctype  # noqa: E402
 
 
 def resolutions(Z: int, N: int):
     """Every resolution of the averaged letters, as a signed-generator word.
     The producer is 0-indexed; standard braid numbering is g+1."""
     w = atom_canonical_crossings(Z, N)
-    n_avg = sum(1 for _, t in w if t not in BRAID)
+    # Canonical sign, 0 for both averaged kinds (bean qou-odkf): an unknown
+    # ctype raises here instead of being resolved as an averaged letter.
+    signs = [sign_for_ctype(t) for _, t in w]
+    n_avg = signs.count(0)
     for bits in itertools.product([1, -1], repeat=n_avg):
         it = iter(bits)
         out = []
-        for g, t in w:
-            if t == "sigma":
-                out.append(g + 1)
-            elif t == "sigma_inv":
-                out.append(-(g + 1))
-            else:
-                out.append(next(it) * (g + 1))
+        for (g, _t), s in zip(w, signs):
+            out.append((s or next(it)) * (g + 1))
         yield bits, out
 
 

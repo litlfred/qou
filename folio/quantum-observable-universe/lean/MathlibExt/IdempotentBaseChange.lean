@@ -54,7 +54,7 @@ carries all three to `A`, making `subtype.baseChange A` injective with image
 
 open TensorProduct
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 variable {R A M : Type} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup M] [Module R M]
@@ -119,4 +119,4 @@ noncomputable def rangeBaseChangeEquiv (e : Module.End R M) (he : e ∘ₗ e = e
   (LinearEquiv.ofInjective _ (baseChange_subtype_injective (A := A) e he)).trans
     (LinearEquiv.ofEq _ _ (range_baseChange_subtype (A := A) e he))
 
-end QOU.MathlibExt
+end MathlibExt

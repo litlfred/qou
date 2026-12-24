@@ -47,9 +47,9 @@ moves the theory off the single cover.
 
 universe w' w v u
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
-open CategoryTheory Opposite QOU.CentralExtension
+open CategoryTheory Opposite _root_.CentralExtension
 
 variable {C : Type u} [Category.{v} C]
 
@@ -89,6 +89,17 @@ def H2.pull : H2 U 𝒜 → H2 V 𝒜 :=
 theorem H2.pull_one : H2.pull r f (1 : H2 U 𝒜) = 1 := rfl
 
 end Pull
+
+/-- Pulling a class back twice is pulling it back along the composite. -/
+theorem H2.pull_pull {C : Type u} [Category.{v} C] {I J L : Type w'} {U : I → C} {V : J → C} {W : L → C}
+    (r : J → I) (f : ∀ j, V j ⟶ U (r j)) (r' : L → J) (f' : ∀ m, W m ⟶ V (r' m))
+    {𝒜 : Cᵒᵖ ⥤ GrpCat.{w}} (z : H2 U 𝒜) :
+    H2.pull r' f' (H2.pull r f z) = H2.pull (r ∘ r') (fun m => f' m ≫ f (r' m)) z := by
+  induction z using Quot.ind with
+  | mk c =>
+    refine congrArg (Quot.mk _) ?_
+    rcases c with ⟨⟨ev, nat⟩, hc⟩
+    simp only [TwoCocycle.pull, pullTwoCochain, Category.assoc, Function.comp_apply]
 
 /-! ### Covers of an object and their refinements -/
 
@@ -177,11 +188,11 @@ end Colimit
 
 /-! ### The lifting obstruction as a cover-independent class -/
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe
 
-namespace QOU.CentralExtension.PresheafCentralExtension
+namespace CentralExtension.PresheafCentralExtension
 
-open CategoryTheory Opposite QOU.CentralExtension QOU.CentralExtension.CechGerbe
+open CategoryTheory Opposite _root_.CentralExtension CentralExtension.CechGerbe
 
 variable {C : Type u} [Category.{v} C]
 
@@ -229,4 +240,4 @@ theorem cechObstruction_eq_one_of_lift
   change (E.obstruction γ ξ hξ).ev i j k a b d = 1 * _
   rw [hα, one_mul]
 
-end QOU.CentralExtension.PresheafCentralExtension
+end CentralExtension.PresheafCentralExtension

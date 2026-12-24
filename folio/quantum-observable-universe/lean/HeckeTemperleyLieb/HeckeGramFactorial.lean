@@ -30,10 +30,11 @@ formula — which no fabricated instance may stand in for.
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open Algebra
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
+variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
 
 /-- **`det(Gram) = c·[n]_q!` (unit `c`) + generic ⇒ semisimple
     (sorry-free).**  The final consumable form of the Wenzl criterion.

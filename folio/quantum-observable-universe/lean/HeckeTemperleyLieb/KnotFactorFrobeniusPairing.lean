@@ -37,12 +37,12 @@ LaTeX label: `conj:knot-factor-frobenius-pairing`
 
 namespace QOU.BraidKnot
 
-open QOU.MathlibExt QOU.Hecke.KnotFactor
+open _root_.MathlibExt QOU.Hecke.KnotFactor
 
 /-- **Knot-factor Frobenius pairing on a `K`-algebra `A`.**  A cyclic linear
     trace `markovTrace`, a pairing trace `pairingTrace`, and a central element
     `knotFactor` with `markovTrace x = pairingTrace (x · knotFactor)`. -/
-class KnotFactorFrobeniusPairing (K : Type*) [Field K] (A : Type*) [Ring A]
+class KnotFactorFrobeniusPairing (K : Type*) [CommRing K] (A : Type*) [Ring A]
     [Algebra K A] where
   /-- The Markov trace, as a linear functional. -/
   markovTrace : A →ₗ[K] K
@@ -58,19 +58,24 @@ class KnotFactorFrobeniusPairing (K : Type*) [Field K] (A : Type*) [Ring A]
       knot factor. -/
   factorisation_holds : ∀ x : A, markovTrace x = pairingTrace (x * knotFactor)
 
-/-- The factorisation, read off an instance. -/
-theorem markov_trace_factors {K : Type*} [Field K] {A : Type*} [Ring A] [Algebra K A]
+/-- The factorisation, read off an instance.
+
+    Not derived here: this returns the class field
+    `KnotFactorFrobeniusPairing.factorisation_holds` as it is, so the
+    content is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
+theorem markov_trace_factors {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
     [inst : KnotFactorFrobeniusPairing K A] (x : A) :
     inst.markovTrace x = inst.pairingTrace (x * inst.knotFactor) :=
   inst.factorisation_holds x
 
-/-- **The factorisation holds in `H_n(q)`** for every trace `t`, every `q ≠ 0`
+/-- **The factorisation holds in `H_n(q)`** for every trace `t`, every unit `q`
     and every splitting, with the pairing given by the symmetrizing trace `τ`.
     A `def`, not a global instance: the trace `t` is data the caller supplies. -/
-noncomputable def ofHecke {K : Type*} [Field K] {q : K} {n : ℕ}
+noncomputable def ofHecke {K : Type*} [CommRing K] {q : K} {n : ℕ}
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
-    (hq : q ≠ 0)
+    (hq : IsUnit q)
     (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (a : ∀ i, J i) (t : QOU.Hecke.IwahoriHecke K q n →ₗ[K] K)
     (ht : ∀ x y, t (x * y) = t (y * x)) :

@@ -24,11 +24,11 @@ P4 for every `n` at once — no `decide`, no RSK. The first-moment lemma is the
 exact algebraic form of "`P'(1) = 0`", i.e. the bar-even `O((q−1)²)` alien
 rigidity: the linear term of the q-deformation is forced to vanish.
 
-Ground ring: `Field K` with `q ≠ 0` for the palindromy (the exponent is a `ℤ`
+Ground ring: any commutative ring with `q` a unit for the palindromy (the exponent is a `ℤ`
 power, `q⁻¹` is algebraic — §7c wall-safe); the first-moment identity is `ℤ`-valued.
 -/
 
-namespace QOU.AntiInvolutionPalindrome
+namespace AntiInvolutionPalindrome
 
 open Finset
 
@@ -40,13 +40,13 @@ the finite set `s`, the weight `w` is `σ`-invariant, and the exponent `e` is
 invariant under `q ↦ q⁻¹`:
 `Σ_{i∈s} w i · q^{e i} = Σ_{i∈s} w i · q^{−e i}`. -/
 theorem palindromic_sum_of_antiInvolution
-    {K : Type*} [Field K] (q : K) (_hq : q ≠ 0)
+    {R : Type*} [CommRing R] (q : Rˣ)
     (s : Finset ι) (σ : ι → ι) (w : ι → ℕ) (e : ι → ℤ)
     (hmaps : ∀ i ∈ s, σ i ∈ s)
     (hinv : ∀ i ∈ s, σ (σ i) = i)
     (hw : ∀ i ∈ s, w (σ i) = w i)
     (he : ∀ i ∈ s, e (σ i) = - e i) :
-    ∑ i ∈ s, (w i : K) * q ^ (e i) = ∑ i ∈ s, (w i : K) * q ^ (-(e i)) := by
+    ∑ i ∈ s, (w i : R) * ↑(q ^ e i) = ∑ i ∈ s, (w i : R) * ↑(q ^ (-(e i))) := by
   refine Finset.sum_nbij' (fun i => σ i) (fun i => σ i) hmaps hmaps hinv hinv ?_
   intro i hi
   rw [hw i hi, he i hi, neg_neg]
@@ -76,4 +76,4 @@ theorem first_moment_zero_of_antiInvolution
     ring
   omega
 
-end QOU.AntiInvolutionPalindrome
+end AntiInvolutionPalindrome

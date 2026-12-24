@@ -48,6 +48,9 @@ z = q**3 / (q**2 + 1)
 # moved pyhecke.atom to the convention-D Markov trace z*a+b, but here that puts
 # the proton V-hat (1.2824) past the Phi_q pole at q0 and m_p/m_e = inf
 # (qou-2tuv). Kept, labelled, until the pole is resolved. No number moves.
+# OWNER CARD 2026-12-07 (option A, "Report D beside, switch nothing"): the paper's tower
+# (-Li_2^q(-x)) has no pole on convention-D volumes; only Phi_q does. The convention-D column
+# is reported beside this mixture by computations/vhat_convention_d_beside.py. No number moves.
 VHAT_WEIGHTS_LABEL = (
     "pre-convention-D mixture (q-Plancherel W_sym/W_std/W_alt), kept by owner "
     "ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; "

@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -9,11 +10,11 @@ import Mathlib.Tactic.Ring
 -- Ref: [baseilhac-benedetti2007] S. Baseilhac, R. Benedetti, *Quantum hyperbolic geometry*,
 --   Algebr. Geom. Topol. 7 (2007), §6.2, Lemma 6.3 and Thm 6.4, pp. 897–899; proof pp. 904–905.
 
-Pure combinatorial and `[CommRing R]` / `[Field K]` layer (`0` `ℝ`/`ℂ` imports, `0 sorry`) of the
+Pure combinatorial `[CommRing R]` layer (`0` `ℝ`/`ℂ` imports, `0 sorry`) of the
 cusped-manifold surgery formula:
 
 * `TriangulationComb`, `NState`: finite 3-pseudomanifold triangulation combinatorics and `N`-states.
-* `modulusField` & `modulusField_prod_eq_neg_one`: over any `[Field K]` (`w ≠ 0`, `w ≠ 1`), the
+* `modulusField` & `modulusField_prod_eq_neg_one`: over any `[CommRing K]` (`w`, `1 − w` units), the
   three cross-ratio moduli `(w, 1/(1 - w), 1 - 1/w)` satisfy `w₀ · w₁ · w₂ = -1`.
 * `RingQHGStateData`, `ringWeight`, `ringStateSum`, `EqUpToRootRing`, `ringStateSum_dec''_eq`,
   `ring_surgery_formula_of_first`: over any `[CommRing R]`, state-by-state cusp-factor
@@ -43,19 +44,21 @@ structure TriangulationComb where
 attribute [instance] TriangulationComb.tetFintype TriangulationComb.faceFintype
   TriangulationComb.faceDecEq
 
-/-- The three cross-ratio moduli `(w, 1/(1 - w), 1 - 1/w)` over any field `K`. -/
-def modulusField {K : Type*} [Field K] (w : K) : Fin 3 → K :=
-  ![w, 1 / (1 - w), 1 - 1 / w]
+/-- The three cross-ratio moduli `(w, 1/(1 - w), 1 - 1/w)` over any commutative ring `K`
+(`1/x` is `Ring.inverse x`). -/
+noncomputable def modulusField {K : Type*} [CommRing K] (w : K) : Fin 3 → K :=
+  ![w, Ring.inverse (1 - w), 1 - Ring.inverse w]
 
-/-- Algebraic product identity `w · (1/(1 - w)) · (1 - 1/w) = -1` over any field `K` (`w ≠ 0, 1`). -/
-theorem modulusField_prod_eq_neg_one {K : Type*} [Field K] {w : K}
-    (hw0 : w ≠ 0) (hw1 : w ≠ 1) :
+/-- Algebraic product identity `w · (1/(1 - w)) · (1 - 1/w) = -1` over any commutative ring `K`
+(`w`, `1 − w` units; over a field: `w ≠ 0, 1`). -/
+theorem modulusField_prod_eq_neg_one {K : Type*} [CommRing K] {w : K}
+    (hw0 : IsUnit w) (hw1 : IsUnit (1 - w)) :
     modulusField w 0 * modulusField w 1 * modulusField w 2 = -1 := by
-  have h1w : 1 - w ≠ 0 := sub_ne_zero.mpr hw1.symm
+  have e0 : w * Ring.inverse w = 1 := Ring.mul_inverse_cancel _ hw0
+  have e1 : (1 - w) * Ring.inverse (1 - w) = 1 := Ring.mul_inverse_cancel _ hw1
   simp only [modulusField, Matrix.cons_val_zero, Matrix.cons_val_one]
-  change w * (1 / (1 - w)) * (1 - 1 / w) = -1
-  field_simp
-  ring
+  change w * Ring.inverse (1 - w) * (1 - Ring.inverse w) = -1
+  linear_combination -Ring.inverse (1 - w) * e0 - e1
 
 /-- An `N`-state: a value in `{0, …, N−1}` on every 2-face. -/
 abbrev NState (K : TriangulationComb) (N : ℕ) := K.Face → Fin N

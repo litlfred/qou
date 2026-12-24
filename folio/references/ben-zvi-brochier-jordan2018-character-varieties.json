@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ben-zvi-brochier-jordan2018-character-varieties",
+  "type": "article-journal",
+  "title": "Quantum character varieties and braided module categories",
+  "author": [
+    {
+      "family": "Ben-Zvi",
+      "given": "David"
+    },
+    {
+      "family": "Brochier",
+      "given": "Adrien"
+    },
+    {
+      "family": "Jordan",
+      "given": "David"
+    }
+  ],
+  "container-title": "Selecta Mathematica, New Series",
+  "volume": "24",
+  "page": "4711-4748",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00029-018-0426-y",
+  "URL": "https://arxiv.org/abs/1606.04769",
+  "note": "arXiv:1606.04769. Theorem 1.1: every object M of a braided module category over A gives a canonical algebra map (quantum moment map) from the reflection equation algebra F_A, the coend of X^vee tensor X in A, to the internal endomorphism algebra of M; for a progenerator M the module category is the category of its modules; the annulus integral is F_A-modules in A. Theorem 1.6: torus integral of Rep_q G is quantum D-modules on G/G. Theorem 1.7: spherical DAHA (arbitrary q only for GL_2). Verified 2026-12-10 against the arXiv v3 PDF and the Springer page."
+}

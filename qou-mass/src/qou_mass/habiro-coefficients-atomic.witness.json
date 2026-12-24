@@ -7,9 +7,9 @@
     "thm:knot-mass-formula-unified",
     "prop:e-infinity-page-identifications"
   ],
-  "timestamp": "2026-09-06T12:47:30.235169+00:00",
+  "timestamp": "2026-12-23T03:12:26.689718+00:00",
   "parameters": {
-    "q_0": "1.1099785827513808",
+    "q_0": "1.1099785827513808075916690956107688798744991218736",
     "engine": "sympy Poly + sequential cyclotomic division"
   },
   "results": {
@@ -89,7 +89,7 @@
       ],
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0": "0.629328402202921905144397938208"
+      "tr_M_at_q0": "0.629328402202921918165345746778"
     },
     "n (neutron, A=1)": {
       "Z": 0,
@@ -167,7 +167,7 @@
       ],
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0": "0.475133517155682211280693507071"
+      "tr_M_at_q0": "0.475133517155682212506090232675"
     },
     "D (deuteron, A=2)": {
       "Z": 1,
@@ -551,14 +551,14 @@
       "tr_M_at_q0": "0.0585962536544363767579001662417"
     }
   },
-  "scriptHash": "f7ba1ae7ce7a",
-  "scriptCommitSha": "126edfa8929a1489af3b7466099d46492545b86f",
-  "commitSha": "647a6b4cff291f0c9c650c5a1320451745bc53fe",
+  "scriptFile": "habiro_coefficients_atomic.py",
+  "scriptHash": "f46266aacdf9",
+  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "engine": "mpmath",
-  "computedAt": "2026-09-06T12:47:31.488343+00:00",
+  "computedAt": "2026-12-23T03:12:26.706913+00:00",
   "durationMs": 0,
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "habiro_coefficients_atomic.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

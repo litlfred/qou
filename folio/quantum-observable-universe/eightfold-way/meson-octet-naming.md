@@ -1,0 +1,1 @@
+In the particle reading, the octet $\ker e$ of [the trace-splitting proposition](#prop:meson-octet-decomposition) is the :refterm[meson]{#categorical-meson} octet, and its singlet $\operatorname{im} c$ is the flavor singlet $\eta'$.

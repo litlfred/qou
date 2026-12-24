@@ -62,6 +62,9 @@ combinatorics (hook-length + Young-subgroup longest-element sign).
 Producer for: computations/delta-lambda-l1-ceiling-sign-prune.witness.json
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
 import json, math, os, hashlib, datetime
@@ -115,13 +118,13 @@ def witness_provenance(path: str) -> dict:
 
 
 # CODATA m_e; B_AME values from delta-lambda-canonical-residual.witness.json
-M_E_MEV = 0.51099895069
+M_E_MEV = _NI.M_E_MEV_11DP
 ISOTOPES = {
     # name : (chi witness, n=3A key, B_AME MeV, Z, N, A)
-    "D":   ("atom-chi-rust-d.witness.json",   "6",  2.224566, 1, 1, 2),
-    "T":   ("atom-chi-rust-t.witness.json",   "9",  8.481798, 1, 2, 3),
-    "3He": ("atom-chi-rust-3he.witness.json", "9",  7.718043, 2, 1, 3),
-    "4He": ("atom-chi-rust-4he.witness.json", "12", 28.295673, 2, 2, 4),
+    "D":   ("atom-chi-rust-d.witness.json",   "6",  _NI.AME2020_B_H2_MEV, 1, 1, 2),
+    "T":   ("atom-chi-rust-t.witness.json",   "9",  _NI.AME2020_B_H3_MEV, 1, 2, 3),
+    "3He": ("atom-chi-rust-3he.witness.json", "9",  _NI.AME2020_B_He3_MEV, 2, 1, 3),
+    "4He": ("atom-chi-rust-4he.witness.json", "12", _NI.AME2020_B_He4_MEV, 2, 2, 4),
 }
 
 
@@ -201,15 +204,22 @@ def main() -> None:
                 max(r["l1_ceiling_over_target"] for r in rows),
             ],
         },
-        "allPassed": all_below,
     }
     import sys as _sys  # noqa: E402
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    wb = WitnessBuilder.wrap_legacy(
         "delta-lambda-l1-ceiling-sign-prune", witness,
         script_path=__file__, engine="python", start_time=_T0,
-    ).save()
+    )
+    wb.add_assertion(
+        "all_isotopes_l1_ceiling_strictly_below_target",
+        computed=sum(int(r["l1_ceiling_over_target"] < 1.0) for r in rows),
+        expected=len(rows),
+        tolerance=0,
+        source="Triangle/ell1 ceiling ||c||_1 / |target| < 1 across D, T, 3He, 4He rules out sign-only re-derivation",
+    )
+    out = wb.save()
     # human-readable summary
     print(f"{'iso':>4}{'net/tgt':>9}{'‖c‖₁/tgt':>10}{'net/‖c‖₁':>10}")
     for r in rows:

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jerby2020-approximate-functional-equation-hasse-sondow",
+  "type": "article-journal",
+  "title": "An approximate functional equation for the Riemann zeta function with exponentially decaying error",
+  "author": [
+    {
+      "family": "Jerby",
+      "given": "Yochay"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "number": "arXiv:1910.05754",
+  "note": "ACCESS: arXiv open page (v2, 7 Feb 2020); owner-supplied copy read for the Hasse citations 2026-12-06; not placed in library/. UNVERIFIED: journal venue. States the Hasse-Sondow global series for zeta and records that Hasse's 1930 paper (Math. Z. 32) already contains the formula in an appendix (reference [14] there). Use: pointer to Hasse 1930, which is NOT held."
+}

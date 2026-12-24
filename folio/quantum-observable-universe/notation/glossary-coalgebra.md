@@ -1,0 +1,1 @@
+**:defterm[Coalgebra]{#coalgebra}.** A coalgebra over $R$ is an $R$-module $A$ with linear maps $\Delta \colon A \to A \otimes A$ (comultiplication) and $\varepsilon \colon A \to R$ (counit) such that $\Delta$ is coassociative and $\varepsilon$ is a two-sided counit for it.

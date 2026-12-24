@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hypercharge-glue-witt-class",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hypercharge-glue-witt-class",
+  "kind": "proposition",
+  "title": "The hypercharge glue as a Witt-class condition is blind to the sign of hypercharge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-sm-hypercharge-invariant",
+    "papers/quantum-observable-universe/blocks/prop-braid-chirality-blind-to-hypercharge-sign",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "braided-fusion",
+    "witt-group"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HyperchargeWitt.glue_sign_blind",
+  "text": "hypercharge-glue-witt-class.md",
+  "provenance": "authored"
+}

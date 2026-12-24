@@ -14,7 +14,7 @@ On the Cartan block `s = 0` this is `haarState_budget_poly`:
 
 Write `A = αγ`, `D = βδ`, `ζ = βγ`, `L = X₊ ∘ X₋` (`lap`), and `ev P = P(ζ)`.
 
-## Results (over a field `K`, `q : Kˣ`, `[n]_{q²} ≠ 0` for all `n`)
+## Results (over a commutative ring `K`, `q : Kˣ`, `[n]_{q²}` a unit for all `n`)
 
 * `ev_mul_alphaGamma`, `betaDelta_mul_ev`: `K[ζ]` moves past `A` and `D` up to a
   rescaling of the polynomial.
@@ -46,7 +46,7 @@ namespace QOU.FluidDynamics.BlockLadder
 
 open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2 QOU.FluidDynamics.HaarFieldInvariance
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -155,7 +155,7 @@ theorem tw_ev (P : Polynomial K) :
 
 /-- **Integration by parts on the weight block `B_{r+1}`.** For `a = P(ζ)(βδ)^{r+1}` and
 `b = (αγ)^{r+1} Q(ζ)`, `h(X₊ a · X₋ b) = −q^{2r} h(a · L b)`. -/
-theorem haarState_block_ibp (hq : ∀ n, qSqNum q n ≠ 0) (r : ℕ) (P Q : Polynomial K) :
+theorem haarState_block_ibp (hq : ∀ n, IsUnit (qSqNum q n)) (r : ℕ) (P Q : Polynomial K) :
     haarState q (fieldPlus q (ev q P * (β q * δ q) ^ (r + 1)) *
         fieldMinus q ((α q * γ q) ^ (r + 1) * ev q Q)) =
       -(((q : K) * q) ^ r) *
@@ -173,9 +173,9 @@ theorem haarState_block_ibp (hq : ∀ n, qSqNum q n ≠ 0) (r : ℕ) (P Q : Poly
   have h0 : haarState q (fieldPlus q (a * y)) = 0 := by
     rw [hP']; exact haarState_fieldPlus_ev_betaDelta q hq P'
   rw [hL, htw, mul_smul_comm, map_add, map_smul, smul_eq_mul] at h0
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
   have hu : ((q : K) * q) ^ r * (qi * qi) ^ r = 1 := by
-    rw [← mul_pow, qi_eq_inv]; field_simp; simp
+    rw [← mul_pow, show (q : K) * q * (qi * qi) = ((q : K) * qi) * ((q : K) * qi) by ring,
+      Units.mul_inv, one_mul, one_pow]
   linear_combination ((q : K) * q) ^ r * h0 - haarState q (fieldPlus q a * y) * hu
 
 end QOU.FluidDynamics.BlockLadder

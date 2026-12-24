@@ -15,7 +15,8 @@
   "title": "Existence of hadrons",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron",
-    "papers/quantum-observable-universe/blocks/def-crossing-energy"
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-hadron-exists"
@@ -24,7 +25,7 @@
     "existence",
     "hadron"
   ],
-  "leanRef": "qou:QOU.Hadron.exists",
+  "leanRef": "qou:QOU.HadronExists.hadron_exists_stable",
   "text": "hadron-exists.md",
   "leanSource": "hadron-exists.lean",
   "provenance": "authored"

@@ -1,0 +1,108 @@
+Inhalts-Verzeichniss.
+
+Abschnitt Il.
+Theorie der Gleichungen fünften Grades.
+
+Kapitel I.
+
+vol
+
+Ueber die historische Entwickelung der Lehre von den Gleichungen
+
+fünften Grades.
+
+Umgrenzung unserer nächsten Aufgabe. . . . 2.2... cn
+Elementares über Tschirnhaustransformation. Die Bring’sche Form
+Angaben, elliptische Functionen betreffend... .. 2.2... 0.
+Ueber Hermite’s Arbeit von 1858... 2.22 nennen
+Die Jacobi’schen Gleichungen sechsten Grades . .. . . 22.2...
+Die Kronecker'sche Methode zur Auflösung der Gleichungen fünften
+
+Grads. 2.2222 Docoocopocoone
+Ueber Kronecker’s Arbeit von 1861 . . ... 22 222er.
+Aufgabe unserer ferneren Entwickelungen . .. . 2.2.2.2...
+
+men Ur un un
+eaPpeDH
+
+un un
+=
+
+Kapitel II.
+Einführung geometrischer Hülfsmittel.
+
+Grundlage der geometrischen Deutung... . . 2.2.2202.
+Classifieation der Curven und Flächen... . 2.222220.
+Die einfachsten: Specialfälle der Gleichungen fünften Grades. . . . .
+Gleichungen fünften Grades, welche beim Ikosaeder auftreten . . . .
+Geometrische Auffassung der Tschirnhaustransformation. . . .. . -
+Specielle Anwendungen der Tschirnhaustrausformation . ......
+Geometrisches über Resolventenbildung
+Ueber Linieneoordinaten im Raume .. . 2... . 2.22 nn.
+Eine Resolvente zwanzigsten Grades der Gleichungen fünften Grades .
+10. Zur Theorie der Flächen zweiten Grades
+
+mm nm nm un m un um m
+esanenpemwn
+
+Kapitel IH.
+Die Hauptgleichungen vom fünften Grade.
+Bezeichnungen, der fundamentale Ansatz. ... 2... 222220.
+
+Bestimmung des geeigneten Parameters 2
+Bestimmung des Parameters u
+
+1
+
+2
+
+3.
+
+4.. Die Hauptresolvente der Ikosaedergleichung . .... 2.2.2.2...
+5. Auflösung der Hauptgleichungen fünften Grades... . . .
+
+6. Der Gordan’sche Ansatz
+7. Substitutionen der A, u; invariante Formen
+
+8. Allgemeines über die von uns auszuführenden Rechnungen
+9. Neuberechnung der Grösse mı > > 222mm mern
+0. Geometrische Deutung der Gordan’schen Theorie
+1. Algebraische Gesichtspunkte (nach Gordan)
+Die Normalgleichung der 1» . 2... 2.2 Co onen
+3. Die Bring'sche Transformatin ... ... Dooomacoocoon
+4. Die Normalgleichung von Hermite
+
+m m un Un m um Un m m m un en em
+
+- uno
+D
+
+Seite
+
+139
+
+. 142
+
+144
+
+182
+185
+188
+189
+
+. 191
+
+194
+197.
+
+. 199
+
+200
+201
+
+. 203
+
+206
+207
+
+. 209

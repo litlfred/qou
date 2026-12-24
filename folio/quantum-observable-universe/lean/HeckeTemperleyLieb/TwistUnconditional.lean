@@ -6,7 +6,7 @@ import HeckeTemperleyLieb.HookSumComplete
 # QOU.Common.TwistUnconditional — the balanced quantum-dimension twist, unconditional
 
 Wires the general hook-sum identity (`QOU.HookSumComplete.hookSum_eq`, proved for
-every sorted partition) into `QOU.BalancedQuantumTwist.balanced_quantum_twist`,
+every sorted partition) into `BalancedQuantumTwist.balanced_quantum_twist`,
 whose hook-exponent was previously supplied by the caller as a hypothesis. The
 adapter instantiates the abstract twist for a concrete partition `λ` (a
 weakly-decreasing `List ℕ`):
@@ -24,9 +24,9 @@ hypothesis remaining** — only the (structural) sortedness of the partition.
 
 namespace QOU.TwistUnconditional
 
-open Finset QOU.BalancedQuantumTwist QOU.HookSumComplete
+open Finset BalancedQuantumTwist QOU.HookSumComplete
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
 /-- The cells of `λ` as a sigma-Finset of `(row, col)` pairs. -/
 def cellsOf (l : List ℕ) : Finset ((_ : ℕ) × ℕ) :=
@@ -49,24 +49,24 @@ theorem card_cellsOf (l : List ℕ) : (cellsOf l).card = l.sum := by
   exact sum_range_getD l
 
 /-- **The unconditional balanced quantum-dimension twist for a partition.** For any
-weakly-decreasing `λ` (a `List ℕ`) with column bound `M`, and `q ≠ 0` over a field,
+weakly-decreasing `λ` (a `List ℕ`) with column bound `M`, and a unit `q` of a commutative ring,
 the balanced-numerator twist holds with the hook exponent given by the **proved**
 value `colSum λ M + bStat λ + l.sum = b(λ') + b(λ) + n` — the previously-hypothesised
 hook-sum is now discharged by `hookSum_eq`. -/
-theorem partition_twist (q : K) (hq : q ≠ 0) (l : List ℕ) (M : ℕ)
+theorem partition_twist (q : Rˣ) (l : List ℕ) (M : ℕ)
     (hsort : ∀ a b, a ≤ b → b < l.length → l.getD b 0 ≤ l.getD a 0)
     (hM : ∀ i ∈ Finset.range l.length, l.getD i 0 ≤ M) :
-    q ^ (∑ c ∈ Finset.range l.sum, ((c + 1 : ℕ) : ℤ))
+    ((q ^ (∑ c ∈ Finset.range l.sum, ((c + 1 : ℕ) : ℤ)) : Rˣ) : R)
         * (∏ c ∈ Finset.range l.sum,
-            (q ^ ((c + 1 : ℕ) : ℤ) - q ^ (-((c + 1 : ℕ) : ℤ))))
-        * (∏ c ∈ cellsOf l, qintU (q ^ 2) (hookLenP l c))
-      = q ^ ((colSum l M + bStat l + l.sum : ℕ) : ℤ)
+            (((q ^ ((c + 1 : ℕ) : ℤ) : Rˣ) : R) - ↑(q ^ (-((c + 1 : ℕ) : ℤ)))))
+        * (∏ c ∈ cellsOf l, qintU ((q : R) ^ 2) (hookLenP l c))
+      = ((q ^ ((colSum l M + bStat l + l.sum : ℕ) : ℤ) : Rˣ) : R)
         * (∏ c ∈ cellsOf l,
-            (q ^ ((hookLenP l c : ℕ) : ℤ) - q ^ (-((hookLenP l c : ℕ) : ℤ))))
-        * (∏ c ∈ Finset.range l.sum, qintU (q ^ 2) (c + 1)) := by
+            (((q ^ ((hookLenP l c : ℕ) : ℤ) : Rˣ) : R) - ↑(q ^ (-((hookLenP l c : ℕ) : ℤ)))))
+        * (∏ c ∈ Finset.range l.sum, qintU ((q : R) ^ 2) (c + 1)) := by
   have hcard : (Finset.range l.sum).card = (cellsOf l).card := by
     rw [Finset.card_range, card_cellsOf]
-  have htwist := balanced_quantum_twist q hq (Finset.range l.sum) (cellsOf l)
+  have htwist := balanced_quantum_twist q (Finset.range l.sum) (cellsOf l)
     (fun c => c + 1) (hookLenP l) hcard
   have hexp : (∑ c ∈ cellsOf l, ((hookLenP l c : ℕ) : ℤ))
       = ((colSum l M + bStat l + l.sum : ℕ) : ℤ) := by

@@ -59,6 +59,7 @@ to test a convention, which the proton pin presupposes.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -70,10 +71,11 @@ sys.path[:0] = [str(_COMP / "qbeta"), str(_COMP), str(_COMP / "hecke"),
                 str(_COMP / "substrate")]
 import _path_bridge  # noqa: F401,E402
 
+from _precision import set_compute_dps  # noqa: E402
 from hecke_character_symbolic import q_character_on_braid_word as chi  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(85)
 
 PARTS = [(3,), (2, 1), (1, 1, 1)]
 Q = sp.Symbol("q", positive=True)
@@ -82,7 +84,8 @@ Z = sp.Symbol("z")
 
 def borromean_symbolic():
     """(tr_M(beta_Bor)(z, q), {lambda: y_lambda(z)}, {lambda: chi^lambda(beta_Bor)})."""
-    bor = [(0, "sigma"), (1, "sigma_inv")] * 3          # (s0 s1^-1)^3
+    import named_braid_words as NBW  # noqa: E402
+    bor = NBW.borromean_core("gen_name")          # (s0 s1^-1)^3
     X = {lam: sp.cancel(sp.together(chi(lam, bor, Q))) for lam in PARTS}
     # the 3x3 normalised-Markov system: (tr 1, tr s0, tr s0s1) = (1, z, z^2)
     classes = {"1": [], "s0": [(0, "sigma")], "s0s1": [(0, "sigma"), (1, "sigma")]}
@@ -144,9 +147,10 @@ def main() -> int:
 
     b2, b3 = q0 + 1 / q0, q0 ** 2 + 1 + 1 / q0 ** 2
     trM_req = ((r_p / 2 + 6) / r_mu) / (b2 * b3 / q0 ** 3)
-    z_mass = mp.findroot(lambda zz: f(zz) - trM_req, zD)
+    z_mass = mp.findroot(lambda zz: f(zz) - trM_req, zD)  # measured-inverse: trM_req is read back from the measured m_p
 
-    z_decay = mp.mpf("0.998500302563013")
+    _req_wit = json.loads((_COMP / "qbeta" / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(encoding="utf-8"))
+    z_decay = mp.mpf(str(_req_wit["data"]["required"]["tr_M base"]["z_required"]))
     print(f"\n[4] THREE determinations of ONE parameter (muon pin, q0 = {mp.nstr(q0, 18)})")
     print(f"    z from the CAP  (y_(1^3)=0, derived) = {mp.nstr(zD, 18)}")
     print(f"    z from MASS     (measured m_p)       = {mp.nstr(z_mass, 18)}"

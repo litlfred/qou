@@ -12,7 +12,7 @@
   ],
   "label": "prf:descent-eigenspaces",
   "kind": "proof",
-  "title": "Proof of Eigenspaces of the descent involution",
+  "title": "Proof of Eigenspaces of the descent projection",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces"
   ],

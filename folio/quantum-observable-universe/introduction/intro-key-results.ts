@@ -6,21 +6,35 @@ import { introduction } from "../../schema/builders";
 export default introduction({
   label: "prose:intro-key-results",
   renamedFrom: ["sec:introduction-overview-key-results"],
+  // Plain, intuition-first voice (owner 2026-12-04); checked by skills/local/plain-voice.md.
+  tags: ["introduction", "plain-voice"],
   uses: [
-    "sec:authors-note-accuracy-dashboard",
+    "prose:accuracy-dashboard",
     "prop:koide-fibre-generation-weight",
     "sec:introduction-named-choices",
-    "prop:spectral-loop-current-scale-bridge",
     "thm:jones-markov-trace",
+    "prose:intro-sm-completeness-synopsis",
+    "thm:qou-operator-exhaustion-vs-physics-sm",
+    "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "conj:physics-sm-completeness-against-qou",
+    "prop:colour-strand-count",
+    "prop:even-strand-generation",
+    "prop:hypercharge-fermat-cubic",
+    "prop:three-generations-even-ladder",
+    "prop:quark-top-row-from-weight-symmetry",
+    "prop:transcription-fibre-rank-two",
+    "def:photon",
+    "conj:alpha-em-two-loop-bloch-schwinger",
   ],
   // Accuracy figures in the .md are Liquid references into this file, which the
   // scorecard generator writes from the same witnesses as ACCURACY.md (issue #10853).
   computation: {
     engine: "python+mpmath",
-    status: "verified",
+    status: "experimental",
     script: "scripts/generate-accuracy-scorecard.py",
     witness: "computations/accuracy/accuracy-headlines.witness.json",
-    engine: "python+mpmath",
-    status: "verified",
   },
+  authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "computation.status verified -> experimental: the witness records no check that could fail (work item qou-vfy1). Owner card tap 07:11:21Z 2026-12-23, verbatim option \"Relabel both as experimental\" on \"Relabel two 'verified' compute results whose witness checks nothing?\"." },
+  ],
 });

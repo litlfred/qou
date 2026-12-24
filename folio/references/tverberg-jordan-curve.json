@@ -1,0 +1,13 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tverberg-jordan-curve",
+  "type": "article-journal",
+  "title": "A proof of the Jordan curve theorem",
+  "author": [
+    {
+      "family": "Tverberg",
+      "given": "Helge"
+    }
+  ],
+  "note": "Referenced source (text withheld, fair use): library/tverberg-jordan-curve/. Uploaded copy: tverberg.pdf."
+}

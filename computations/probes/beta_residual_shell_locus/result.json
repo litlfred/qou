@@ -1,0 +1,13 @@
+{
+ "n": 1009,
+ "frac_near_magic": 0.46878097125867196,
+ "share_sq_resid_near_magic": 0.4315981510681739,
+ "T1_pass": false,
+ "n_into_closure": 109,
+ "mean_r_into": 0.19747751213465708,
+ "se": 0.24535082560705213,
+ "T2_pass": false,
+ "rms_r": 3.1258773076176642,
+ "rms_after_band_parity": 2.9013230005159767,
+ "mean_r_all": -0.8683323263606396
+}

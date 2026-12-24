@@ -71,13 +71,13 @@
   -- Ref: [neumann-zagier1985] §2
 -/
 import QOU.Transcendental.BraidKnotOctonion.ManifoldVolumeBridge
-import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.EdgeTwo
 import QOU.Confinement.FigureEightVolumeBridge
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeChord
 
 namespace QOU.Encounter.FiveTwoVolumeBridge
 
-open QOU.MathlibExt QOU.Archimedean QOU.Knot.FiveTwoVolume
+open QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Knot.FiveTwoVolume
 
 variable {M : Type*} [HyperbolicVolumeBridge M]
 

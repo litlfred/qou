@@ -43,12 +43,14 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from mpmath import mpf, mp
-from _precision import set_compute_dps  # noqa: E402
-from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+set_compute_dps(85)
+
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, M_E_MEV  # noqa: E402
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
 
     repo_root = Path(__file__).resolve().parent.parent.parent
     # Witness lives under computations/ (moved out of folio-assistant/
@@ -112,9 +114,9 @@ def main() -> int:
             "contribution": y_lam * chi,  # y_λ · χ^λ
         })
 
-    # AME data
+    # AME / CODATA data from registry
     B_D_MeV = AME_B_DEUTERON_MEV_VALIDATION
-    m_e_MeV = mpf("0.51099895069")
+    m_e_MeV = M_E_MEV
     target = -B_D_MeV / m_e_MeV
     closure_threshold = mpf("0.10") * B_D_MeV
 
@@ -187,13 +189,13 @@ def main() -> int:
 
         results.append({
             "rule_name": rule_name,
-            "B_pred_over_me": str(B_pred_over_me),
-            "B_pred_MeV": str(B_pred_MeV),
-            "target_signed": str(target),
-            "B_D_MeV": str(B_D_MeV),
-            "signed_residual_MeV": str(signed_residual),
-            "abs_residual_MeV": str(abs_residual),
-            "rel_error_pct": str(rel_error_pct),
+            "B_pred_over_me": fmt(B_pred_over_me),
+            "B_pred_MeV": fmt(B_pred_MeV),
+            "target_signed": fmt(target),
+            "B_D_MeV": fmt_datum(B_D_MeV, 8),
+            "signed_residual_MeV": fmt(signed_residual),
+            "abs_residual_MeV": fmt(abs_residual),
+            "rel_error_pct": fmt(rel_error_pct),
             "closes_within_10pct": bool(closes),
             "per_partition_terms": per_partition,
         })
@@ -214,14 +216,14 @@ def main() -> int:
         ),
         "scriptFile": "option_e_deuteron_delta_lambda_probe.py",
         "precisionMetadata": {
-            "compute_dps": 50,
-            "output_dps": 30,
+            "compute_dps": mp.dps,
+            "output_dps": 60,
         },
         "ame_data": {
-            "B_D_MeV": str(B_D_MeV),
-            "m_e_MeV": str(m_e_MeV),
-            "target_signed_in_m_e_units": str(target),
-            "closure_threshold_10pct_MeV": str(closure_threshold),
+            "B_D_MeV": fmt_datum(B_D_MeV, 8),
+            "m_e_MeV": fmt_datum(m_e_MeV, 11),
+            "target_signed_in_m_e_units": fmt(target),
+            "closure_threshold_10pct_MeV": fmt(closure_threshold),
         },
         "n_partitions": 11,
         "n_rules_tested": len(rules),
@@ -251,17 +253,22 @@ def main() -> int:
         / "computations"
         / "option-e-deuteron-delta-lambda-probe.witness.json"
     )
-    with out_path.open("w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_path,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
 
     print(f"Wrote {out_path}")
     print(f"Best rule: {best['rule_name']}")

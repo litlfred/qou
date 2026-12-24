@@ -1,0 +1,424 @@
+{
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact Q[h, z]; q0 never read",
+ "description": "sequential_capture_cluster_probe.py: linked-cluster (multiplicative cumulant) reading of the\nsame-receiver bond defect (exploratory; preregistered round 2 in\n/mnt/project-files/sequential-capture/preregistration.md, 2026-12-03).\n\nK(T) = prod_{U subset T} R(U)^((-1)^(|T|-|U|)),  R(U) = tr(Y g_U) / tr(Y).\nL1  K(T) = 1 exactly if T has bonds into two different receivers.\nL2  numerator of K(T) - 1 divisible by V = 1 + h z - z^2 for |T| >= 2.\nL3  h-order of K(T) - 1: 6 for |T| = 2, >= 9 for |T| = 3.\nA = 4, order ppnn, over transport. Exact over Q[h, z].",
+ "exploratory": true,
+ "order": "ppnn",
+ "variant": "over",
+ "checks": {
+  "L1_disconnected_K_eq_1": "13/15",
+  "L2_connected_divisible_by_V": "5/5",
+  "L3_h_order": "5/5"
+ },
+ "rows": [
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "receivers": [
+    2
+   ],
+   "size": 2,
+   "K_is_1": false,
+   "h_order": 6,
+   "divisible_by_V": true
+  },
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 2,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 2,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 2,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 2,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 2,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 2,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "receivers": [
+    3
+   ],
+   "size": 2,
+   "K_is_1": false,
+   "h_order": 6,
+   "divisible_by_V": true
+  },
+  {
+   "T": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "receivers": [
+    3
+   ],
+   "size": 2,
+   "K_is_1": false,
+   "h_order": 6,
+   "divisible_by_V": true
+  },
+  {
+   "T": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "receivers": [
+    3
+   ],
+   "size": 2,
+   "K_is_1": false,
+   "h_order": 6,
+   "divisible_by_V": true
+  },
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 3,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 3,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 3,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 3,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 3,
+   "K_is_1": false,
+   "h_order": 7,
+   "divisible_by_V": true
+  },
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 3,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 3,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 3,
+   "K_is_1": true
+  },
+  {
+   "T": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "receivers": [
+    2,
+    3
+   ],
+   "size": 3,
+   "K_is_1": false,
+   "h_order": 7,
+   "divisible_by_V": true
+  },
+  {
+   "T": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "receivers": [
+    3
+   ],
+   "size": 3,
+   "K_is_1": false,
+   "h_order": 9,
+   "divisible_by_V": true
+  }
+ ]
+}

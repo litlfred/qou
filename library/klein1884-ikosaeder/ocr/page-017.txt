@@ -1,0 +1,49 @@
+8 I, 1. Die regulären Körper
+
+Zwei Gruppen heissen isomorph, wenn man ihre Operationen S, 8’
+derart einander zuweisen kann, dass immer $;S$; dem 8;$; entspricht,
+sofern $; dem $;, S; dem $; entsprechend gesetzt ist.
+
+‘Die isomorphe Beziehung kann eine wechselseitig eindeutige sein;
+man spricht dann von holoedrischem Isomorphismus. Es sind in diesem
+Falle die beiden Gruppen abstract genommen überhaupt identisch, und es
+ist nur die Bedeutung der beiderseitigen Operationen, in denen eine Ver-
+schiedenheit liegen kann. Die Untergruppen der einen Gruppe liefern
+also ohne Weiteres die Untergruppen der anderen Gruppe, etc. etc.
+
+Aber die Zuordnung kann auch eine mehrdeutige sein, worauf man
+den Isomorphismus als meriedrisch bezeichnet. Auch dann noch ent-
+spricht jeder Untergruppe der $ eine solche der 8’, und umgekehrt,
+nur dass die beiderlei Untergruppen nicht denselben Grad zu besitzen
+brauchen. Zugleich liefern gleichberechtigte Untergruppen solche der
+anderen. Es werden sich also auch ausgezeichnete Untergruppen der
+einen Gruppe in solche der anderen verwandeln. Insbesondere ent-
+spricht der Identität, wenn wir sie den $ zurechnen, innerhalb der 8’
+eine ausgezeichnete Untergruppe, und umgekehrt*).
+
+In der Folge werden wir hauptsächlich mit solchen Beispielen von
+meriedrischem Isomorphismus zu thun haben, bei denen jedem $ nur
+ein 6’ entspricht, jedem 8’ aber zwei $ zugeordnet sind (so dass die
+Anzahl der $ doppelt so gross ist, als die Anzahl deg 8’). Wir wer-
+den dann schlechtweg von einem hemiedrischen Isomorphismus reden.
+
+$ 3. Die eyelischen Rotationsgruppen.
+
+Indem wir uns nunmehr zur näheren Betrachtung der Gruppen
+wenden, welche von den Drehungen gebildet werden, die eine der in
+$ 1 genannten Configurationen mit sich zur Deckung bringen, müssen
+wir die einfachsten Rotationsgruppen, diejenigen, die durch Wiederholung
+einer einzigen periodischen Rotation erzielt werden, voranstellen. Offenbar
+bleiben bei einer solchen Gruppe zwei Punkte unserer Kugel, die wir
+die beiden ‚Pole nennen wollen, ungeändert, und es besteht die Gruppe,
+wenn sie im Ganzen » Rotationen umfasst, aus den n Drehungen durch
+einen Winkel .
+
+C 2n Am 2(n — In
+I on
+
+um die die beiden Pole verbindende Axe.
+Constatiren wir zuvörderst, dass je zwei Drehungen dieser Gruppe
+
+*) Vgl. auseer den bereits genannten Publicationen insbesondere: Capelli, sopra
+Visomorfismo ...... im 16. Bande des Giornale di Matematiche (1878).

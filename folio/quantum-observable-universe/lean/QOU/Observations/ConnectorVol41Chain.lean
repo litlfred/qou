@@ -5,10 +5,10 @@ import QOU.Observations.ConnectingBraidCatMap
 import QOU.MassTheory.FigureEightGluingFromMonodromy
 
 /-!
-# From the ruled lepton words to the `m004` (`4₁`) monodromy & algebraic edge equations
+# From the words `e`, `μ`, `C0` to the `m004` (`4₁`) monodromy & algebraic edge equations
 
-Ruled words in `B₃` (generators `σ₀ σ₁`):
-`e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `τ = σ₀²σ₁⁻¹σ₀σ₁⁻¹`, `V = σ₀σ₁⁻¹`
+Words in `B₃` (generators `σ₀ σ₁`):
+`e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, the Whitehead word `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹`, `V = σ₀σ₁⁻¹`
 (`V` is the fourth term of the photon `γ = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`).
 The connecting braid is `g = μ e⁻¹`.
 
@@ -18,8 +18,8 @@ The connecting braid is `g = μ e⁻¹`.
    `ρ : B₃ →* SL(2, ℤ)`, `σ₀ ↦ R = [[1,1],[0,1]]`, `σ₁ ↦ L⁻¹ = [[1,0],[-1,1]]`, is constructed.
 2. `g = σ₀² V σ₀⁻²` in `B₃` (`g_conj_V`); `ρ g = [[4,-5],[1,-1]]`, trace `3`, and
    `ρ g = R² (RL) R⁻²` (`rho_g_conj_RL`), `RL = [[2,1],[1,1]]` the cat map; likewise for
-   `g⁻¹ = e μ⁻¹` and `e⁻¹ μ = e⁻¹ g e`, and non-Anosov trace values for `τ e⁻¹` and `τ μ⁻¹`.
-3. Over any `[Field K]`, the regular shape `z` (`z² − z + 1 = 0`) solves Thurston's integer
+   `g⁻¹ = e μ⁻¹` and `e⁻¹ μ = e⁻¹ g e`, and non-Anosov trace values for `C0 e⁻¹` and `C0 μ⁻¹`.
+3. Over any commutative ring `K`, the regular shape `z` (`z² − z + 1 = 0`) solves Thurston's integer
    `m004` edge equations (`m004_edge_equations_regular`), `RL` coincides with the Stallings
    monodromy (`RL_eq_stallings_monodromy`), and edge 0 of `m004Exp` is the inverse of the
    monodromy-derived edge equation (`m004_edge0_eq_monodromy_edge_inv`).
@@ -28,6 +28,9 @@ The connecting braid is `g = μ e⁻¹`.
 
 The Casson–Rivin volume maximisation (`2·Cl₂(π/3) = Vol(4₁)`) and `PuncturedTorusBundleCitations`
 live in `QOU.Transcendental.Observations.ConnectorVol41ChainReal`.
+(C1), that conjugate monodromies give homeomorphic bundles, is proved in
+`QOU.Observations.MappingTorus` and `QOU.Transcendental.Observations.MappingTorusHomeomorph`;
+the layered triangulation of `RL` is computed in `QOU.Observations.LayeredTriangulation`.
 
 -- Ref: [gueritaud2006] F. Guéritaud, Geom. Topol. 10 (2006) 1239-1284
 -- Ref: [thurston1978] Ch. 4
@@ -66,7 +69,7 @@ theorem braid_relation : σ0 * σ1 * σ0 = σ1 * σ0 * σ1 := by
 /-- Ruled words. -/
 def e : B3 := σ0 * σ1 * σ0
 def μ : B3 := σ0 ^ 4 * σ1⁻¹
-def τ : B3 := σ0 ^ 2 * σ1⁻¹ * σ0 * σ1⁻¹
+def c0 : B3 := σ0 ^ 2 * σ1⁻¹ * σ0 * σ1⁻¹
 /-- `V = σ₀σ₁⁻¹`, the photon's fourth term. -/
 def V : B3 := σ0 * σ1⁻¹
 /-- The connecting braid `g = μ e⁻¹`. -/
@@ -158,8 +161,8 @@ theorem coe_ρ_μ : (ρ μ : Matrix (Fin 2) (Fin 2) ℤ) = !![5, 4; 1, 1] := by
   have : ρ μ = R ^ 4 * Li⁻¹ := by simp [μ]
   rw [this]; sl2_compute
 
-theorem coe_ρ_τ : (ρ τ : Matrix (Fin 2) (Fin 2) ℤ) = !![8, 5; 3, 2] := by
-  have : ρ τ = R ^ 2 * Li⁻¹ * R * Li⁻¹ := by simp [τ]
+theorem coe_ρ_c0 : (ρ c0 : Matrix (Fin 2) (Fin 2) ℤ) = !![8, 5; 3, 2] := by
+  have : ρ c0 = R ^ 2 * Li⁻¹ * R * Li⁻¹ := by simp [c0]
   rw [this]; sl2_compute
 
 theorem coe_ρ_V : (ρ V : Matrix (Fin 2) (Fin 2) ℤ) = !![2, 1; 1, 1] := by
@@ -220,27 +223,27 @@ theorem rho_g_inv_isConj_RL : IsConj RL (ρ g⁻¹) :=
 theorem rho_einv_mu_isConj_RL : IsConj RL (ρ (e⁻¹ * μ)) :=
   rho_g_isConj_RL.trans (ρ.map_isConj einv_mu_isConj_g)
 
-/-! #### `τ`: the quotient images are not Anosov -/
+/-! #### `C0`: the quotient images are not Anosov -/
 
-/-- `ρ(τ e⁻¹) = [[5,-8],[2,-3]]`. -/
-theorem coe_ρ_τ_einv : (ρ (τ * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![5, -8; 2, -3] := by
-  rw [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, coe_ρ_τ,
+/-- `ρ(C0 e⁻¹) = [[5,-8],[2,-3]]`. -/
+theorem coe_ρ_c0_einv : (ρ (c0 * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![5, -8; 2, -3] := by
+  rw [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, coe_ρ_c0,
     coe_ρ_e, adjugate_fin_two_of]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
-/-- `tr ρ(τ e⁻¹) = 2`: parabolic. -/
-theorem trace_ρ_τ_einv : trace (ρ (τ * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 2 := by
-  rw [coe_ρ_τ_einv]; simp [trace_fin_two_of]
+/-- `tr ρ(C0 e⁻¹) = 2`: parabolic. -/
+theorem trace_ρ_c0_einv : trace (ρ (c0 * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 2 := by
+  rw [coe_ρ_c0_einv]; simp [trace_fin_two_of]
 
-/-- `ρ(τ μ⁻¹) = [[3,-7],[1,-2]]`. -/
-theorem coe_ρ_τ_muinv : (ρ (τ * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![3, -7; 1, -2] := by
-  rw [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, coe_ρ_τ,
+/-- `ρ(C0 μ⁻¹) = [[3,-7],[1,-2]]`. -/
+theorem coe_ρ_c0_muinv : (ρ (c0 * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![3, -7; 1, -2] := by
+  rw [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, coe_ρ_c0,
     coe_ρ_μ, adjugate_fin_two_of]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
-/-- `tr ρ(τ μ⁻¹) = 1`: elliptic. -/
-theorem trace_ρ_τ_muinv : trace (ρ (τ * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
-  rw [coe_ρ_τ_muinv]; simp [trace_fin_two_of]
+/-- `tr ρ(C0 μ⁻¹) = 1`: elliptic. -/
+theorem trace_ρ_c0_muinv : trace (ρ (c0 * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
+  rw [coe_ρ_c0_muinv]; simp [trace_fin_two_of]
 
 /-- Trace is a conjugacy invariant in `SL(2, ℤ)`. -/
 theorem trace_conj (A P : SpecialLinearGroup (Fin 2) ℤ) :
@@ -249,7 +252,9 @@ theorem trace_conj (A P : SpecialLinearGroup (Fin 2) ℤ) :
   rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul, Matrix.trace_mul_cycle,
     ← SpecialLinearGroup.coe_mul, inv_mul_cancel, SpecialLinearGroup.coe_one, Matrix.one_mul]
 
-/-! ### Algebraic `m004` Thurston edge equations & monodromy cross-check (`[Field K]`) -/
+/-! ### Algebraic `m004` Thurston edge equations & monodromy cross-check (`[CommRing K]`)
+
+Over a commutative ring, `x⁻¹` is `Ring.inverse x` (the inverse over a field). -/
 
 /-- SnapPy `m004` (`4₁` figure-eight knot complement) 2-tetrahedron, 2-edge integer gluing
 multiplicities (`edge₀ : 2α₁ + β₁ + α₂ + 2γ₂`, `edge₁ : β₁ + 2γ₁ + α₂ + 2β₂`). -/
@@ -257,11 +262,11 @@ def m004Exp : Fin 2 → Fin 2 → Fin 3 → ℕ :=
   ![![![2, 1, 0], ![1, 0, 2]], ![![0, 1, 2], ![1, 2, 0]]]
 
 /-- The regular shape `z` (`z² − z + 1 = 0`, all three shape parameters equal to `z`)
-solves Thurston's edge equations `∏ᵢⱼ zᵢⱼ^{m004Exp k i j} = 1` over any `[Field K]`. -/
-theorem m004_edge_equations_regular {K : Type*} [Field K] (z : K) (hz : z ^ 2 - z + 1 = 0)
+solves Thurston's edge equations `∏ᵢⱼ zᵢⱼ^{m004Exp k i j} = 1` over any commutative ring. -/
+theorem m004_edge_equations_regular {K : Type*} [CommRing K] (z : K) (hz : z ^ 2 - z + 1 = 0)
     (k : Fin 2) :
     ∏ i : Fin 2, ∏ j : Fin 3,
-      (![z, (1 - z)⁻¹, 1 - z⁻¹] j) ^ (m004Exp k i j) = 1 := by
+      (![z, Ring.inverse (1 - z), 1 - Ring.inverse z] j) ^ (m004Exp k i j) = 1 := by
   obtain ⟨_, h3, h2, h1⟩ := QOU.Observations.ConnectingBraidCatMap.fig8_shape z hz
   have h6 : z ^ 6 = 1 := by
     have : z ^ 6 = (z ^ 3) ^ 2 := by ring
@@ -278,23 +283,35 @@ theorem RL_eq_stallings_monodromy :
 
 /-- Rect form of edge 0 of `m004Exp` at shapes `a`, `b`, with the shape-parameter
 convention `(z, 1/(1−z), 1 − 1/z)` of `m004_edge_equations_regular`. -/
-theorem m004_edge0_rect {K : Type*} [Field K] (a b : K) :
+theorem m004_edge0_rect {K : Type*} [CommRing K] (a b : K) :
     ∏ i : Fin 2, ∏ j : Fin 3,
-      (![![a, (1 - a)⁻¹, 1 - a⁻¹], ![b, (1 - b)⁻¹, 1 - b⁻¹]] i j) ^ (m004Exp 0 i j)
-      = a ^ 2 * (1 - a)⁻¹ * (b * (1 - b⁻¹) ^ 2) := by
+      (![![a, Ring.inverse (1 - a), 1 - Ring.inverse a],
+        ![b, Ring.inverse (1 - b), 1 - Ring.inverse b]] i j) ^ (m004Exp 0 i j)
+      = a ^ 2 * Ring.inverse (1 - a) * (b * (1 - Ring.inverse b) ^ 2) := by
   simp [Fin.prod_univ_two, Fin.prod_univ_three, m004Exp]
 
 /-- **Edge 0 of `m004` is the inverse of the monodromy-derived edge equation**
 `z₀ z₁ (1 − z₀)(1 − z₁)` at `z₀ = 1 − 1/a`, `z₁ = 1/(1 − b)`, for all shapes
-`a ∉ {0, 1}`, `b ∉ {0, 1}`. So the two edge-0 equations have the same solution set. -/
-theorem m004_edge0_eq_monodromy_edge_inv {K : Type*} [Field K] {a b : K}
-    (ha0 : a ≠ 0) (ha1 : a ≠ 1) (hb0 : b ≠ 0) (hb1 : b ≠ 1) :
-    (a ^ 2 * (1 - a)⁻¹ * (b * (1 - b⁻¹) ^ 2)) *
-      ((1 - a⁻¹) * (1 - b)⁻¹ * (1 - (1 - a⁻¹)) * (1 - (1 - b)⁻¹)) = 1 := by
-  have h1a : (1 : K) - a ≠ 0 := sub_ne_zero.mpr (Ne.symm ha1)
-  have h1b : (1 : K) - b ≠ 0 := sub_ne_zero.mpr (Ne.symm hb1)
-  field_simp
-  ring
+`a`, `b`, `1 − a`, `1 − b` units (over a field: `a ∉ {0, 1}`, `b ∉ {0, 1}`). So the two edge-0
+equations have the same solution set. -/
+theorem m004_edge0_eq_monodromy_edge_inv {K : Type*} [CommRing K] {a b : K}
+    (ha0 : IsUnit a) (ha1 : IsUnit (1 - a)) (hb0 : IsUnit b) (hb1 : IsUnit (1 - b)) :
+    (a ^ 2 * Ring.inverse (1 - a) * (b * (1 - Ring.inverse b) ^ 2)) *
+      ((1 - Ring.inverse a) * Ring.inverse (1 - b) * (1 - (1 - Ring.inverse a)) *
+        (1 - Ring.inverse (1 - b))) = 1 := by
+  have e1 : a * Ring.inverse a = 1 := Ring.mul_inverse_cancel _ ha0
+  have e2 : (1 - a) * Ring.inverse (1 - a) = 1 := Ring.mul_inverse_cancel _ ha1
+  have e3 : b * Ring.inverse b = 1 := Ring.mul_inverse_cancel _ hb0
+  have e4 : (1 - b) * Ring.inverse (1 - b) = 1 := Ring.mul_inverse_cancel _ hb1
+  set u := Ring.inverse a; set v := Ring.inverse (1 - a)
+  set w := Ring.inverse b; set x := Ring.inverse (1 - b)
+  have hu : 1 - u = -((1 - a) * u) := by linear_combination -e1
+  have hw : 1 - w = -((1 - b) * w) := by linear_combination -e3
+  have hx : 1 - x = -(b * x) := by linear_combination -e4
+  rw [show (1 : K) - (1 - u) = u by ring, hu, hw, hx]
+  linear_combination (a * u + 1) * ((1 - a) * v) * (b * w) ^ 2 * ((1 - b) * x) ^ 2 * e1 +
+    (b * w) ^ 2 * ((1 - b) * x) ^ 2 * e2 + (b * w + 1) * ((1 - b) * x) ^ 2 * e3 +
+    ((1 - b) * x + 1) * e4
 
 /-! ### Closure of `g⁻¹` -/
 

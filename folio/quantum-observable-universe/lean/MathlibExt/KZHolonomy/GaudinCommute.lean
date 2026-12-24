@@ -16,7 +16,7 @@ commutator reduces to sums over triples, which cancel in cyclic threes by the Ar
 relation, and `3 ≠ 0` in characteristic zero.
 -/
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Equiv Finset
 
@@ -272,4 +272,4 @@ theorem kzOp_commute (ρ : Equiv.Perm (Fin n) →* R) (c : k) {z : Fin n → k}
   exact (Commute.sub_left (hAB.sub_right (Algebra.commute_algebraMap_right _ _))
     (Algebra.commute_algebraMap_left _ _)).eq
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

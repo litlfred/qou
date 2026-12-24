@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.Interactions.confinementUniversality
 
 **Canonical declaration** for content block
-[`prop:confinement-universality`](../../../quantum-observable-universe/particle-interactions/confinement-universality.md): *Confinement universality: nucleon NF independent of photon polarization*.
+[`rem:confinement-universality`](../../../quantum-observable-universe/particle-interactions/confinement-universality.md): *Confinement universality: nucleon NF independent of photon polarization*.
 
 This module states the manuscript claim conditional on the §3b hypothesis class.
 

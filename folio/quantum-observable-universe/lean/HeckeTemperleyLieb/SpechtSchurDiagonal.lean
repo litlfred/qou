@@ -9,7 +9,7 @@ scouting merged into a single construction. It converts W2
 (`SpechtAbsolutelyIrreducible.specht_end_scalar`) into the form the corpus' character
 machinery consumes.
 
-`QOU.MathlibExt.RepresentationCharacter` already carries the general identity
+`RepresentationCharacter` already carries the general identity
 
   `⅟|G| • Σ_g χ_V(g⁻¹)·χ_W(g) = dim_k Hom_G(V, W)`   (`charPairing_eq_finrank_homG`)
 
@@ -40,7 +40,7 @@ namespace QOU.BraidKnot.SpechtSchurDiagonal
 open QOU.BraidKnot
 open QOU.BraidKnot.Specht
 open QOU.BraidKnot.SpechtClassification
-open QOU.MathlibExt.RepresentationCharacter
+open RepresentationCharacter
 open Equiv (Perm)
 open Module
 
@@ -50,7 +50,6 @@ variable {k : Type} [Field k] [CharZero k]
 characteristic zero (`SpechtCrossKappa.polytabloid_ne_zero`). -/
 instance nontrivial_spechtSubmodule (μ : YoungDiagram) :
     Nontrivial (SpechtSubmodule (k := k) μ) := by
-  classical
   obtain ⟨t⟩ := nonempty_tableau μ
   refine ⟨⟨⟨polytabloid (k := k) t, polytabloid_mem_specht t⟩, 0, ?_⟩⟩
   intro h

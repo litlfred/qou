@@ -64,10 +64,17 @@ loud rather than relying on.
 **The 5_2 sum rule remains verified to 80 dps, unproved.**
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import acos, exp, fabs, im, log, mp, mpf, nstr, pi, polyroots, re, sqrt
+from mpmath import acos, exp, fabs, im, log, mp, mpf, nstr, pi, re, sqrt
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -75,6 +82,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
@@ -84,21 +92,20 @@ def phi_branch_point():
     Square-root branch point: root separation near it grows like sqrt|dphi|, so a
     truncated constant leaves the roots far further apart than its digit count
     suggests. See the G4 note in Route 19."""
-    u0 = [re(r) for r in polyroots([1, -6, 7, 6, -31], maxsteps=400, extraprec=400)
-          if fabs(im(r)) < mpf(10) ** -30 and mpf(-2) < re(r) < mpf(2)][0]
+    from exact_algebraic import real_root_in  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    u0 = real_root_in([1, -6, 7, 6, -31], -2, 2).approx()  # u0 = 2 cos phi0, unique in [-2, 2]
     return acos(u0 / 2)
 
 
 def watson_w1():
     """The largest root of w^3 - 2w^2 - w + 1 -- the level-7 ladder's own cubic."""
-    return max(re(r) for r in polyroots([1, -2, -1, 1], maxsteps=400, extraprec=400)
-               if fabs(im(r)) < mpf(10) ** -30)
+    from exact_algebraic import real_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    return real_roots_mp([1, -2, -1, 1])[-1]
 
 
 def roots_x(x):
     """The three y-branches of the GGM deformed 5_2 curve at x."""
-    return list(polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x],
-                          maxsteps=500, extraprec=1000))
+    return list(certified_poly_roots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x]))
 
 
 def dist_to_cut(z):
@@ -304,7 +311,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:86]}")
     print(f"\nwitness -> {dest}")

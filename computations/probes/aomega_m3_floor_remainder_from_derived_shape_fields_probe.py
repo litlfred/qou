@@ -32,6 +32,13 @@ field is not derived in this corpus.  Audit-only; scope-(a); no q, no anchor.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -39,8 +46,6 @@ import time
 
 import mpmath as mp
 import sympy as sp
-
-mp.mp.dps = 50
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = HERE
@@ -76,7 +81,10 @@ def embeddings(poly, dps=50):
     """All complex roots, mpmath at dps, sorted real-first then by imaginary part."""
     x = sp.symbols("x")
     coeffs = [int(c) for c in sp.Poly(poly, x).all_coeffs()]
-    roots = mp.polyroots(coeffs, maxsteps=200, extraprec=200)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    roots = all_roots_mp(coeffs, multiplicity=True)
     roots = [mp.mpc(r) for r in roots]
     # clean exact reals
     out = []
@@ -89,6 +97,11 @@ def embeddings(poly, dps=50):
 
 
 def main():
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     t0 = time.time()
     assertions = []
 
@@ -235,9 +248,7 @@ def main():
     }
     _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor=False)
     out = os.path.join(HERE, "aomega-m3-floor-remainder-from-derived-shape-fields.witness.json")
-    with open(out, "w") as fh:
-        json.dump(witness, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     nfail = sum(1 for a in assertions if not a["passed"])
     print(f"\n witness: {out}\n assertions: {len(assertions) - nfail}/{len(assertions)} passed")
     return 1 if nfail else 0

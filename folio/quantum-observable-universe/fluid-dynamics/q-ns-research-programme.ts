@@ -1,13 +1,17 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "thm:q-ns-wellposedness",
+  interprets: "conj:q-ns-wellposedness",
   label: "rem:q-ns-research-programme",
   title: "Open problems in the $q$-deformed Navier--Stokes programme",
   uses: [
+    "def:qns-unit-layers",
+    "conj:ns-obstruction-tower",
+    "conj:ns-obstruction-computation",
+    "conj:q-bkm",
     "rem:berry-vortex-moduli",
     "rem:vortex-reconnection",
-    "prop:acoustic-horizon-conditions",
+    "rem:acoustic-horizon-conditions",
     "conj:regularity-breakdown",
     "conj:levi-degeneracy",
   ],

@@ -1,0 +1,40 @@
+{
+ "premise": "0.054989291375690403796",
+ "F1_h/2": {
+  "value": "0.10453014939781965772",
+  "ratio_to_premise": "1.900918284",
+  "hit": false
+ },
+ "F2_signed_mean": {
+  "value": "0.0054484333535611498762",
+  "ratio_to_premise": "0.09908171604",
+  "hit": false
+ },
+ "F3_harmonic": {
+  "value": "0.05212308013476154117",
+  "ratio_to_premise": "0.9478769199",
+  "hit": false
+ },
+ "F4_geometric": {
+  "value": "0.10438805825918163783",
+  "ratio_to_premise": "1.898334306",
+  "hit": false
+ },
+ "F5_arith_mean": {
+  "value": "0.10453014939781965772",
+  "ratio_to_premise": "1.900918284",
+  "hit": false
+ },
+ "F6_forward_with_zero_backward": {
+  "value": "0.054989291375690403796",
+  "ratio_to_premise": "1.0",
+  "hit": true
+ },
+ "F7_weighted": {
+  "value": "0.10481413852611623309",
+  "ratio_to_premise": "1.906082728",
+  "hit": false
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

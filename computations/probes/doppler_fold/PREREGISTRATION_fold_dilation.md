@@ -1,0 +1,8 @@
+# Is folding a dilation? Preregistration (2026-12-06, frozen before fold_dilation_probe.py was run)
+Scope (a), Conditional, exact Fractions, q = 11/10, no empirical input.
+Definitions. A *fold* is a letter sigma_s^{+-1} of a folding word (QTetFoldRibbon / BetaDecayFoldingWord: side s, orientation +-). The word's readout W is the braid word; the betaFinalFold readout is (s0 s1^-1)^3 s3 s4^-1 s3 s4^-1 s4 s5^-1 on 9 strands. It acts on an irrep of H_9(q) (Young seminormal, shown valid in jm_branching_tracker_probe H0). The *dilation* is the plane-Casimir relation C T = tau T C (tau = q^-2), tested in the form X C = tau C X for fold operator X and Casimir candidate C in {L_j (Jucys-Murphy), K = sum L_j}.
+- D1 (obstruction): X invertible, C invertible on dimension N, X C = tau C X implies tau^N = 1 (determinants). Predicted: no fold or word can satisfy it for tau = q^(+-2). Proved in Lean (FoldDilation.lean).
+- D2 (letters): for each letter sigma_s the relation L_{s+1} = sigma_s L_s sigma_s holds (index shift, not conjugation); D_s = L_s^-1 L_{s+1} is diagonal with entries q^(2 dc); the dilation reading needs D_s = q^2 I. Predicted: holds only on the row-adjacent subspace; fraction reported.
+- D3 (word): X = W readout on irreps (8,1), (7,2), (3,3,3) of H_9; X L_j X^-1 = tau L_j for some tau? Predicted: no (similar matrices share spectrum).
+- D4 decoys: random invertible X also fails; the infinite l^2(Z) shift passes (C2 in contraction_dilation_probe); its finite truncation fails at the boundary.
+Verdict rule: "folding is the dilation" only if D2 holds on the whole space or D3 passes; "a different scaling" if D2 holds on a proper subspace (index shift); "neither" otherwise.

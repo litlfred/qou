@@ -1,45 +1,5 @@
-Each equation is obtained by computing
-$\delta\mathfrak{S}_q = 0$ with respect to the indicated variable, using
-the non-degeneracy of $\int_A$.
+Both items follow one pattern: compute the first-order change of the action under a small variation, write it as the pairing of the variation with some quantity, and conclude from non-degeneracy that the quantity vanishes, since it pairs to zero with every variation.
 
-*Item (1): Vary $\int_A$.*
-The statement takes the categorical Einstein equation as a hypothesis;
-the following variation indicates where it comes from.  The gravity term $\mathrm{tr}(q \cdot R_{\int})$ depends on $\int_A$
-through the Frobenius--Ricci endomorphism $R_{\int}$.  Varying
-$\int_A \mapsto \int_A + \delta\!\int_A$ and requiring
-$\delta\mathfrak{S}_q = 0$ for all $\delta\!\int_A$ gives, by
-non-degeneracy of the categorical trace,
-$R_{\int} - \tfrac{1}{2}\mathrm{tr}(R_{\int})\mathrm{id}_A = T_q[\nabla, \psi]$,
-where the stress-energy $T_q$ collects the $\int_A$-dependence of the
-gauge and matter terms.  Taking the categorical trace of both sides,
-with $\mathrm{tr}(\mathrm{id}_A) = \dim A$, gives the trace condition
-$\mathrm{tr}(T_q) = \bigl(1 - \tfrac{1}{2}\dim A\bigr)\mathrm{tr}(R_{\int})$,
-which any admissible stress-energy endomorphism must satisfy.
-The coefficient $-\tfrac12$ is not obtained from this variation; it is derived from [the trace-reversal contraction](#prop:palatini-trace-reversal), given that the gravity term is the Palatini four-form.
+*Item (1).* The matter term $\int_A(\psi^* \cdot D_\nabla \psi)$ is linear in $\psi^*$, and no other term of the action contains $\psi^*$. As for any complex field, $\psi$ and $\psi^*$ are varied independently. Because the term is linear in $\psi^*$, replacing $\psi^*$ by $\psi^* + (\delta\psi)^*$ changes it by exactly $\int_A\bigl((\delta\psi)^* \cdot D_\nabla \psi\bigr)$, with no higher-order part. If this change is zero for every $\delta\psi$, then $D_\nabla\psi$ pairs to zero with every $(\delta\psi)^*$. These range over all covectors by the positive definite dagger, so non-degeneracy of the pairing gives $D_\nabla \psi = 0$.
 
-*Item (2): Vary $\nabla$.*
-The gauge term
-$\int_A \circ \mathrm{tr}_A(F_\nabla \wedge_q \star_q F_\nabla)$
-depends on $\nabla$ through $F_\nabla = \nabla^2$, with
-$\delta F_\nabla = d_\nabla(\delta\nabla)$.  Integrating by parts
-(via non-degeneracy of $\int_A$) moves $d_\nabla$ onto
-$\star_q F_\nabla$, and the matter term contributes
-$\int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)$ by the
-definition of $J_\psi$.  Requiring the sum to vanish for every
-$\delta\nabla$ gives $d_\nabla \star_q F_\nabla = \star_q J_\psi$.
-Both sides are $(n-1)$-forms, as $\star_q$ maps $k$-forms to
-$(n-k)$-forms.  In the abelian case on a finite cochain complex this
-step is `QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange`.
-Whether a $q$-correction of degree $n-1$ is added for $q \neq 1$ is
-open: it would come from the failure of $\wedge_q$ to be graded
-commutative, and $\wedge_q$ is not defined in this setting.
-
-*Item (3): Vary $\psi$.*
-The matter term $\int_A(\psi^* \cdot D_\nabla\psi)$ is quadratic
-in the field: linear in $\psi$ and linear in $\psi^*$.  Treating
-$\psi$ and $\psi^*$ as independent variables, as for any complex field,
-the variation $\psi^* \mapsto \psi^* + (\delta\psi)^*$ changes the term
-by $\int_A\bigl((\delta\psi)^* \cdot D_\nabla\psi\bigr)$.  Requiring
-this to vanish for all $\delta\psi$ gives $D_\nabla\psi = 0$ by non-degeneracy
-of $\int_A$ and the dagger structure
-([positive definite dagger](#prop:positive-definite-dagger)).
+*Item (2).* Expand $S(A + t\,a)$. The field term $\lVert d_1(A + t a)\rVert^2$ is $\lVert d_1 A\rVert^2 + 2t\langle d_1 A, d_1 a\rangle + t^2 \lVert d_1 a\rVert^2$, using symmetry of the pairing, and the source term changes by $-2t\langle a, J\rangle$. The adjointness $\langle d_1 A, d_1 a\rangle = \langle d_1^{\mathsf T} d_1 A, a\rangle$ moves $d_1$ off the variation $a$; this is the discrete form of the Stokes property, integration by parts on the complex. Collecting terms gives the displayed expansion. The first variation is the pairing $\langle d_1^{\mathsf T} d_1 A - J, a\rangle$, the coefficient of $2t$. Taking $a$ to be each basis cochain in turn shows that it vanishes for every $a$ exactly when every component of $d_1^{\mathsf T} d_1 A - J$ is zero, which is the discrete Ampère law. Reading the first variation as the coefficient of $2t$ rather than of $t$ means no division by $2$ is needed, so the argument holds over a field of any characteristic; in characteristic $2$ the coefficient of $t$ itself vanishes identically. $\square$

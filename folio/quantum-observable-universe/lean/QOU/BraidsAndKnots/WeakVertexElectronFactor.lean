@@ -19,8 +19,10 @@ residue of `7` letters. This is the `3 + 7` crossing split of the β-decay
 block, now as an identity of braids rather than a count. The antineutrino is
 the trivial one-strand braid and takes `0` letters.
 
-The mirror statement for `β⁺`, with `e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹`, is
-`(σ₀⁻¹σ₁⁻¹)⁵ = e⁺ · (e⁺ · (σ₀⁻¹σ₁⁻¹)²)`.
+The mirror statement, with the time-reversed electron `e⁻ᵀ = σ₀⁻¹σ₁⁻¹σ₀⁻¹`, is
+`(σ₀⁻¹σ₁⁻¹)⁵ = e⁻ᵀ · (e⁻ᵀ · (σ₀⁻¹σ₁⁻¹)²)`. It is the time reversal of the identity above.
+Under Route A (owner card 2026-12-05) the positron of `β⁺` is the electron word with dual
+weights, so the `β⁺` factorisation is the first identity with dual weights, not this one.
 
 Two further facts are recorded:
 * `electron_sq_eq` — `e⁻ · e⁻ = (σ₀σ₁)³`, the full twist;
@@ -52,18 +54,19 @@ theorem braid_rel : s0 * s1 * s0 = s1 * s0 * s1 := by
 /-- The electron word `e⁻ = σ₀σ₁σ₀` (owner ruling 2026-11-21). -/
 def electron : BraidGroup 2 := s0 * s1 * s0
 
-/-- The positron word `e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹`. -/
-def positron : BraidGroup 2 := s0⁻¹ * s1⁻¹ * s0⁻¹
+/-- The time-reversed electron word `e⁻ᵀ = σ₀⁻¹σ₁⁻¹σ₀⁻¹`. Until 2026-12-05 this was called the
+positron; under Route A the positron is `σ₀σ₁σ₀` with dual strand weights. -/
+def electronTimeReversed : BraidGroup 2 := s0⁻¹ * s1⁻¹ * s0⁻¹
 
 /-- The weak vertex `β_{T(3,5)} = (σ₀σ₁)⁵`. -/
 def weakVertex : BraidGroup 2 := (s0 * s1) ^ 5
 
-/-- The mirror weak vertex `(σ₀⁻¹σ₁⁻¹)⁵` used for `β⁺`. -/
+/-- The mirror weak vertex `(σ₀⁻¹σ₁⁻¹)⁵`, the time reversal of `weakVertex`. -/
 def weakVertexMirror : BraidGroup 2 := (s0⁻¹ * s1⁻¹) ^ 5
 
-/-- `e⁺` is the inverse of `e⁻`. -/
-theorem positron_eq_inv : positron = electron⁻¹ := by
-  unfold positron electron
+/-- `e⁻ᵀ` is the inverse of `e⁻`. -/
+theorem electronTimeReversed_eq_inv : electronTimeReversed = electron⁻¹ := by
+  unfold electronTimeReversed electron
   group
 
 /-- In any group, two elements satisfying the braid relation `aba = bab` give
@@ -94,9 +97,9 @@ theorem braid_rel_inv : s0⁻¹ * s1⁻¹ * s0⁻¹ = s1⁻¹ * s0⁻¹ * s1⁻�
   simp only [mul_inv_rev] at h
   simpa only [mul_assoc] using h
 
-/-- **Mirror (β⁺).** `(σ₀⁻¹σ₁⁻¹)⁵ = e⁺ · (e⁺ · (σ₀⁻¹σ₁⁻¹)²)`. -/
-theorem weakVertexMirror_eq_positron_mul :
-    weakVertexMirror = positron * (positron * (s0⁻¹ * s1⁻¹) ^ 2) :=
+/-- **Mirror (time reversal).** `(σ₀⁻¹σ₁⁻¹)⁵ = e⁻ᵀ · (e⁻ᵀ · (σ₀⁻¹σ₁⁻¹)²)`. -/
+theorem weakVertexMirror_eq_electronTimeReversed_mul :
+    weakVertexMirror = electronTimeReversed * (electronTimeReversed * (s0⁻¹ * s1⁻¹) ^ 2) :=
   pow_five_eq_of_braid s0⁻¹ s1⁻¹ braid_rel_inv
 
 end QOU.BraidKnot.WeakVertexElectronFactor

@@ -16,7 +16,7 @@ mass splitting:
 The last factor comes from the convention-D pair Skein mass formula,
 derived in `QOU.MassTheory.PairSkeinD` (owner ruling 2026-11-27).
 
-This is the categorical lift of `conj:flavor-split-aether-mass` to
+This is the categorical lift of `ident:flavor-split-aether-mass` to
 the level of the flavor-dressing functor.
 
 LaTeX: `\label{prop:flavor-dressed-mass-from-aether-split}`
@@ -75,11 +75,11 @@ theorem pairSkeinNucleonSplit_of_nucleonMassD
     PairSkeinNucleonSplit F m_p m_n q := by
   unfold PairSkeinNucleonSplit
   rw [hp, hn]
-  exact QOU.MassTheory.PairSkeinD.neutron_sub_proton_cleared q _ _ hq.ne'
-    (by positivity)
+  exact QOU.MassTheory.PairSkeinD.neutron_sub_proton_cleared q _ _
+    (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity))
 
 /-- **Dressed-quark mass splitting, conditional on
-    `conj:flavor-split-aether-mass`** (§3b-cond).
+    `ident:flavor-split-aether-mass`** (§3b-cond).
 
     From the conjecture `[FlavorSplitSubstrateMass m_p m_n q]` and the
     nucleon form of the pair Skein mass formula, the down–up dressed-mass

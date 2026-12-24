@@ -1,0 +1,16 @@
+The figure-eight knot $4_1$ (the Higgs mass-scale motif) is amphichiral: it is isotopic to its mirror image, as tabulated by Dale Rolfsen \cite{rolfsen} and analysed in complex Chern--Simons theory by Edward Witten \cite[§5.3]{witten2011}. Consequently:
+
+1. Its colored Jones polynomials are fixed by the :refterm[bar-involution]{#bar-involution} $q \mapsto q^{-1}$:
+   $$
+     J_N(4_1; q) = J_N(4_1; q^{-1}) \qquad (\forall N).
+   $$
+   This is an identity of Laurent polynomials, so it holds over any commutative ring with a bar-involution.
+2. Its Chern--Simons invariant satisfies $2\,\mathrm{CS}(4_1) \equiv 0 \pmod{\pi^2}$. With the computed value $\mathrm{CS}(4_1) = 0$ of Walter D. Neumann and Don Zagier \cite{neumann-zagier1985,neumann2004}, its complex volume $\mathbb{V}(4_1) = \mathrm{Vol}(4_1) + i\,\mathrm{CS}(4_1)$ is real:
+   $$
+     \mathrm{CS}(4_1) = 0,
+     \qquad
+     \mathbb{V}(4_1) = \mathrm{Vol}(4_1) \approx 2.0299.
+   $$
+3. Its invariant trace field $\mathbb{Q}(\sqrt{-3})$ and invariant quaternion algebra are closed under complex conjugation, as the amphicheirality criterion of Walter D. Neumann and Alan W. Reid requires \cite[§3.2, Prop.~3.4]{neumann-reid}.
+
+Item 2 does not use the volume conjecture. The complex volume is the asymptotic growth rate of $J_N(4_1; e^{2\pi i/N})$ in the normalisation of Rinat M. Kashaev \cite{kashaev1997} and Hitoshi Murakami and Jun Murakami \cite[Theorem~4.9, Conjecture~5.1]{murakami-murakami2001}, with its complexification in \cite{murakami-murakami-okamoto-takata-yokota2002}. Under that conjecture, item 1 and item 2 are two faces of the same symmetry, but item 2 is proved here from the geometry. A reading of this result for the decay sector is in [the self-dual Higgs remark](#rem:self-dual-higgs-real-volume-reading).

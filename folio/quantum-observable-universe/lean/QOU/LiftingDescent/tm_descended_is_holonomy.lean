@@ -12,7 +12,15 @@ descended term equals the unknot-core holonomy:*
 
     MI∫_Σ τ̂ₙ(α) = Hol_{∇A}(ϱ₀; 𝔊).
 
-## Structure (hypotheses vs. derivation)
+## Main theorem
+
+`tm_descended_is_holonomy` takes the statement's premises (a)–(d) as
+hypotheses, with integrands as point functions and a local multiplicative
+integral, and derives the holonomy identity; on `Σ₀` the descended and full
+integrands agree because the transient part (c) is supported at the centres,
+which lie off `Σ₀`.
+
+## Variant from the blow-down (hypotheses vs. derivation)
 
 Everything is a **parameter**; nothing is a named constant.  The
 multiplicative integral takes values in an arbitrary (not necessarily
@@ -66,14 +74,14 @@ theorem descended_exceptional_disc_trivial
   intro i
   rw [hnat, hcollapse, hpt]
 
-/-- **Descended term = unknot-core holonomy**
-    ([`lem:topological-mass-holonomy`]).
+/-- **Descended term = unknot-core holonomy, from the blow-down**
+    (a refinement of (b)).
 
 `MI∫_Σ τ̂ₙ(α) = Hol_{∇A}(ϱ₀; 𝔊)` with `τ̂ₙ(α) = pullback β`.  *Derived*
 (not assumed): factorise over the blow-up decomposition, show each
 exceptional-disc factor is trivial from naturality and collapse, collapse
 the ordered product, then apply Stokes on the spanning disc. -/
-theorem tm_descended_is_holonomy
+theorem tm_descended_is_holonomy_of_blowdown
     (MI : Form → Surf → G) (pullback : Form → Form) (blowdown : Surf → Surf)
     (pt Sig Sig0 : Surf) (D : ℕ → Surf) (N : ℕ) (β : Form) (hol : G)
     (hfact : MI (pullback β) Sig
@@ -88,5 +96,52 @@ theorem tm_descended_is_holonomy
   have hprod : ((List.range N).map fun i => MI (pullback β) (D i)).prod = 1 := by
     simp [htriv]
   rw [hfact, hprod, mul_one, hstokes]
+
+section Premises
+
+variable {Pt 𝔤 : Type*} [AddGroup 𝔤]
+
+/-- **Descended term = unknot-core holonomy** ([`lem:topological-mass-holonomy`]),
+with the statement's premises as hypotheses.
+
+Integrands are maps `Pt → 𝔤`, surfaces are subsets of `Pt`, and the
+multiplicative integral `MI` takes values in a monoid `G` and is local
+(`hloc`: it depends only on the integrand's values on the surface).  `α` is
+the integrand, `τα = τ̂ₙ(α)`, `c i` the blow-up centres, none of which lies
+in the spanning disc `Σ₀` (`hcentre`: `c i ∈ D_i`, off `Σ₀`).
+
+* (a) `ha`: `MI∫_Σ τα = MI∫_{Σ₀} τα · Π_i MI∫_{D_i} τα` (ordered);
+* (b) `hb`: `MI∫_{D_i} τα = 1`;
+* (c) `hc`: the transient part `α − τα` vanishes off the centres;
+* (d) `hd`: non-abelian Stokes on `Σ₀`, `MI∫_{Σ₀} α = Hol_{∇A}(ϱ₀; 𝔊)`.
+
+Then `MI∫_Σ τα = Hol_{∇A}(ϱ₀; 𝔊)`. -/
+-- Ref: [leitner2026] quantum-observable-universe/mass-endomorphism/topological-mass-holonomy.md
+-- Ref: [yekutieli2015] non-abelian Stokes theorem
+theorem tm_descended_is_holonomy
+    (MI : (Pt → 𝔤) → Set Pt → G) (α τα : Pt → 𝔤) (Sig Sig0 : Set Pt)
+    (D : ℕ → Set Pt) (N : ℕ) (c : ℕ → Pt) (hol : G)
+    (hloc : ∀ (ω ω' : Pt → 𝔤) (S : Set Pt), (∀ p ∈ S, ω p = ω' p) → MI ω S = MI ω' S)
+    (hcentre : ∀ i < N, c i ∉ Sig0)
+    (ha : MI τα Sig = MI τα Sig0 * ((List.range N).map fun i => MI τα (D i)).prod)
+    (hb : ∀ i < N, MI τα (D i) = 1)
+    (hc : ∀ p, (∀ i < N, p ≠ c i) → α p - τα p = 0)
+    (hd : MI α Sig0 = hol) :
+    MI τα Sig = hol := by
+  have hprod : ((List.range N).map fun i => MI τα (D i)).prod = 1 := by
+    apply List.prod_eq_one
+    intro x hx
+    obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx
+    exact hb i (List.mem_range.mp hi)
+  have hagree : MI τα Sig0 = MI α Sig0 := by
+    apply hloc
+    intro p hp
+    have hoff : ∀ i < N, p ≠ c i := by
+      intro i hi hpc
+      exact hcentre i hi (hpc ▸ hp)
+    exact (sub_eq_zero.mp (hc p hoff)).symm
+  rw [ha, hprod, mul_one, hagree, hd]
+
+end Premises
 
 end QOU.LiftingDescent

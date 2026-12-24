@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
+import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
 
 /-!
 # The pentagon for the associator of `D_ℏ`
@@ -40,135 +41,9 @@ theorem ΦB_mul_reidx (e : L ≃ L') (S T U : Finset L') :
         rw [h, Matrix.mul_assoc, Matrix.mul_assoc, reidx_mul, Equiv.self_trans_symm, reidx_refl,
           Matrix.mul_one]
 
-omit Ψ hc in
-theorem kron_mul_one {L L' L'' M : Type*} [Fintype L'] [DecidableEq L'] [Fintype M] [DecidableEq M]
-    (A : Matrix (L → Fin 2) (L' → Fin 2) ℂ) (B : Matrix (L' → Fin 2) (L'' → Fin 2) ℂ) :
-    kron (A * B) (1 : EndL M) = kron A (1 : EndL M) * kron B (1 : EndL M) := by
-  rw [kron_mul, Matrix.one_mul]
-
-omit Ψ hc in
-theorem one_kron_mul {L L' L'' M : Type*} [Fintype L'] [DecidableEq L'] [Fintype M] [DecidableEq M]
-    (A : Matrix (L → Fin 2) (L' → Fin 2) ℂ) (B : Matrix (L' → Fin 2) (L'' → Fin 2) ℂ) :
-    kron (1 : EndL M) (A * B) = kron (1 : EndL M) A * kron (1 : EndL M) B := by
-  rw [kron_mul, Matrix.one_mul]
-
 section Pent
 
 variable (W X Y Z : Obj)
-
-/-- The four leg blocks of `((W ⊗ X) ⊗ Y) ⊗ Z`. -/
-def P1 : Finset (Leaves (tensor (tensor (tensor W X) Y) Z)) :=
-  univ.map ((Function.Embedding.inl.trans Function.Embedding.inl).trans Function.Embedding.inl)
-def P2 : Finset (Leaves (tensor (tensor (tensor W X) Y) Z)) :=
-  univ.map ((Function.Embedding.inr.trans Function.Embedding.inl).trans Function.Embedding.inl)
-def P3 : Finset (Leaves (tensor (tensor (tensor W X) Y) Z)) :=
-  univ.map (Function.Embedding.inr.trans Function.Embedding.inl)
-def P4 : Finset (Leaves (tensor (tensor (tensor W X) Y) Z)) :=
-  univ.map Function.Embedding.inr
-
-omit Ψ hc in
-theorem blk1 : (blkX W X Y).map (Function.Embedding.inl :
-    Leaves (tensor (tensor W X) Y) ↪ Leaves (tensor (tensor (tensor W X) Y) Z)) = P1 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkX, P1, Function.Embedding.trans_apply]
-
-omit Ψ hc in
-theorem blk2 : (blkY W X Y).map (Function.Embedding.inl :
-    Leaves (tensor (tensor W X) Y) ↪ Leaves (tensor (tensor (tensor W X) Y) Z)) = P2 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkY, P2, Function.Embedding.trans_apply]
-
-omit Ψ hc in
-theorem blk3 : (blkZ W X Y).map (Function.Embedding.inl :
-    Leaves (tensor (tensor W X) Y) ↪ Leaves (tensor (tensor (tensor W X) Y) Z)) = P3 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkZ, P3, Function.Embedding.trans_apply]
-
-/-- Legs of `(W ⊗ (X ⊗ Y)) ⊗ Z` from `((W ⊗ X) ⊗ Y) ⊗ Z`. -/
-def e1 : Leaves (tensor (tensor (tensor W X) Y) Z) ≃ Leaves (tensor (tensor W (tensor X Y)) Z) :=
-  Equiv.sumCongr (assocLegs W X Y) (Equiv.refl _)
-
-omit Ψ hc in
-theorem blk2X : (blkX W (tensor X Y) Z).map (e1 W X Y Z).symm.toEmbedding = P1 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkX, P1, e1, assocLegs]
-
-omit Ψ hc in
-theorem blk2Y : (blkY W (tensor X Y) Z).map (e1 W X Y Z).symm.toEmbedding =
-    P2 W X Y Z ∪ P3 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkY, P2, P3, e1, assocLegs]
-
-omit Ψ hc in
-theorem blk2Z : (blkZ W (tensor X Y) Z).map (e1 W X Y Z).symm.toEmbedding = P4 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkZ, P4, e1, assocLegs]
-
-/-- Legs of `W ⊗ ((X ⊗ Y) ⊗ Z)` from `((W ⊗ X) ⊗ Y) ⊗ Z`. -/
-def e12 : Leaves (tensor (tensor (tensor W X) Y) Z) ≃ Leaves (tensor W (tensor (tensor X Y) Z)) :=
-  (e1 W X Y Z).trans (assocLegs W (tensor X Y) Z)
-
-omit Ψ hc in
-theorem blk3X : ((blkX X Y Z).map (Function.Embedding.inr :
-    Leaves (tensor (tensor X Y) Z) ↪ Leaves (tensor W (tensor (tensor X Y) Z)))).map
-      (e12 W X Y Z).symm.toEmbedding = P2 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkX, P2, e12, e1, assocLegs]
-
-omit Ψ hc in
-theorem blk3Y : ((blkY X Y Z).map (Function.Embedding.inr :
-    Leaves (tensor (tensor X Y) Z) ↪ Leaves (tensor W (tensor (tensor X Y) Z)))).map
-      (e12 W X Y Z).symm.toEmbedding = P3 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkY, P3, e12, e1, assocLegs]
-
-omit Ψ hc in
-theorem blk3Z : ((blkZ X Y Z).map (Function.Embedding.inr :
-    Leaves (tensor (tensor X Y) Z) ↪ Leaves (tensor W (tensor (tensor X Y) Z)))).map
-      (e12 W X Y Z).symm.toEmbedding = P4 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkZ, P4, e12, e1, assocLegs]
-
-omit Ψ hc in
-theorem blk4X : blkX (tensor W X) Y Z = P1 W X Y Z ∪ P2 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkX, P1, P2]
-
-omit Ψ hc in
-theorem blk4Y : blkY (tensor W X) Y Z = P3 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkY, P3]
-
-omit Ψ hc in
-theorem blk4Z : blkZ (tensor W X) Y Z = P4 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkZ, P4]
-
-omit Ψ hc in
-theorem blk5X : (blkX W X (tensor Y Z)).map (assocLegs (tensor W X) Y Z).symm.toEmbedding =
-    P1 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkX, P1, assocLegs]
-
-omit Ψ hc in
-theorem blk5Y : (blkY W X (tensor Y Z)).map (assocLegs (tensor W X) Y Z).symm.toEmbedding =
-    P2 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkY, P2, assocLegs]
-
-omit Ψ hc in
-theorem blk5Z : (blkZ W X (tensor Y Z)).map (assocLegs (tensor W X) Y Z).symm.toEmbedding =
-    P3 W X Y Z ∪ P4 W X Y Z := by
-  ext k; rcases k with ((k | k) | k) | k <;> simp [blkZ, P3, P4, assocLegs]
-
-omit Ψ hc in
-theorem legs_pentagon :
-    (e12 W X Y Z).trans (Equiv.sumCongr (Equiv.refl _) (assocLegs X Y Z)) =
-      (assocLegs (tensor W X) Y Z).trans (assocLegs W X (tensor Y Z)) := by
-  ext k; rcases k with ((k | k) | k) | k <;> rfl
-
-omit Ψ hc in
-theorem disjP {A B : Finset (Leaves (tensor (tensor (tensor W X) Y) Z))}
-    (h : ∀ k, k ∈ A → k ∉ B) : Disjoint A B := Finset.disjoint_left.2 h
-
-/-- The four blocks of `((W ⊗ X) ⊗ Y) ⊗ Z` as a `Blocks` structure. -/
-def blocks4 : Blocks (Leaves (tensor (tensor (tensor W X) Y) Z)) where
-  X1 := P1 W X Y Z
-  X2 := P2 W X Y Z
-  X3 := P3 W X Y Z
-  X4 := P4 W X Y Z
-  d12 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P1, P2])
-  d13 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P1, P3])
-  d14 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P1, P4])
-  d23 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P2, P3])
-  d24 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P2, P4])
-  d34 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P3, P4])
 
 /-- The block pentagon in terms of `ΦB`. -/
 theorem pentagon_ΦB :

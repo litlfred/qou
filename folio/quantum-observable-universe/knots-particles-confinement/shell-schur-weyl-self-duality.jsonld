@@ -16,12 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-stable-atom",
     "papers/quantum-observable-universe/blocks/def-quantum-su2",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
-  ],
-  "cites": [
-    "references/kassel1995",
-    "references/mathas1999",
-    "references/dipper-james1986"
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "tags": [
     "schur-weyl",
@@ -32,7 +29,7 @@
     "quantum-group",
     "sigma-shell"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ShellSchurWeylSelfDuality.fixed_iff_coeff_symm",
+  "leanRef": "qou:QOU.BraidKnot.ShellSchurWeylSelfDuality.shell_schur_weyl_self_duality",
   "text": "shell-schur-weyl-self-duality.md",
   "leanSource": "shell-schur-weyl-self-duality.lean",
   "provenance": "authored"

@@ -2,27 +2,31 @@
 name: bib-qa
 roles: [reader, collaborator, owner]
 description: >
-  Bibliography quality-assurance agent — validates every reference in
-  folio/schema/references.ts against five QA checks: URL availability,
-  URL resolution, metadata completeness, citation coverage, and
-  screenshot/image evidence.  Generates bib-qa.json consumed by the
-  standalone bib-qa.html dashboard.
+  qou overlay of the folio-assistant-core `bib-qa` skill: check every entry of
+  folio/schema/references.ts for a working URL, metadata, citations, a local
+  PDF and a verification record. Use after adding or changing a reference.
+  Holds only qou's seven tags, its source ledger, its intake tools and its
+  rules for wrong or missing sources.
 allowed-tools: Read Write Edit Bash Grep Glob WebFetch Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
-# Bibliography QA Skill
+# Bibliography checks (qou overlay)
 
-## Purpose
+**Follow the core skill first:**
+[`folio-assistant-core/skills/library/cataloguing/bib-qa.md`](../../folio-assistant-core/skills/library/cataloguing/bib-qa.md)
+(`skill_fetch("bib-qa")`).
+It has the steps (generate the report, review the dashboard, fix, re-run), the
+file layout and the report format. This file holds only what is qou's; where
+the two differ on a qou rule, this file wins. Read `content/` in the core
+skill as `folio/`.
 
-Ensure every entry in the bibliography (`folio/schema/references.ts`)
-is well-formed, reachable, accurately cited, and backed by evidence.
-The skill operates at two levels:
-
-1. **Automated pipeline** — `bun run pipeline/bib-qa.ts` evaluates five
-   machine-checkable tags per reference.
-2. **Agent-assisted review** — when invoked by a collaborator or during
-   QC, the agent performs deeper checks that require network access or
-   content understanding.
+qou differs in three places. There are seven tags, not five (below). The
+dashboard is served at `/folio/bib-qa.html` when the folio server runs. And
+`library/` holds the full papers and the numerical tables (`*.mas20.txt`,
+AME 2020) that the check reads offline.
+Screenshots go in `folio/bib-qa-images/<refid>.png` (or `.jpg`, `.pdf`).
 
 ## QA Tags (per reference)
 
@@ -44,7 +48,7 @@ The **score** (0–7) is the count of passing tags.
 ### Verification status model (the source ledger)
 
 The source ledger records per-paper verification metadata. It is
-the source ledger — since 2026-10-05 the attestation store's `bib-verification` family, one file per reference under `test/attestations/bib-verification/` (rows with no reference id under `source/<file>`). Read and write it only through the platform's `folio-assistant/cat-harness/schemas/bib-attestations.ts` (Python: `scripts/lib/bib_ledger.py`, read-only); never hand-edit a store file's `position`, and never add `verified_by` to a row marked `verifier: "unknown"`. Parallel sessions that each append rows can merge into duplicate positions, which the loader refuses (and then `references.bib` cannot be regenerated); `bun run scripts/run-validate.ts` now fails on that, and the one sanctioned repair is `python3 scripts/repair-bib-attestation-positions.py --apply` (moves only the later rows' `position`). Loaded by `bib-qa.ts`
+the source ledger — since 2026-10-05 the attestation store's `bib-verification` family, one file per reference under `test/attestations/bib-verification/` (rows with no reference id under `source/<file>`). Read and write it only through the platform's `cat-harness-tools/schemas/library/bib-attestations.ts` (Python: `scripts/lib/bib_ledger.py`, read-only); never hand-edit a store file's `position`, and never add `verified_by` to a row marked `verifier: "unknown"`. Parallel sessions that each append rows can merge into duplicate positions, which the loader refuses (and then `references.bib` cannot be regenerated); `bun run scripts/run-validate.ts` now fails on that, and the one sanctioned repair is `python3 scripts/repair-bib-attestation-positions.py --apply` (moves only the later rows' `position`). Loaded by `bib-qa.ts`
 and surfaced both as the `verification_status` QA tag (#7) and in
 each entry's `.verification` field of `bib-qa.json` (which
 flows through to the standalone `bib-qa.html` dashboard).
@@ -155,7 +159,7 @@ step to a normal-network machine.
 (Notes: the legacy `mcp-scholar` entry in `.mcp.json` was removed
 on 2026-05-22 — it's broken at every PyPI version against modern
 FastMCP. Use `paper-search-mcp.search_google_scholar` instead.
-See [`docs/coordination/2026-05-22-mcp-paper-search-services.md`](../../../docs/coordination/2026-05-22-mcp-paper-search-services.md)
+See [`docs/coordination/2026-05-22-mcp-paper-search-services.md`](../../docs/coordination/2026-05-22-mcp-paper-search-services.md)
 for the design rationale and per-server feature matrix.)
 
 **Workflows that gain leverage from these servers**
@@ -197,7 +201,7 @@ on a normal-network machine). The new services are an
 accelerator, not a replacement.
 
 **Local CLI wrapper for both paths** (added 2026-05-22):
-[`scripts/bib-mcp-cli.py`](../../../scripts/bib-mcp-cli.py) drives
+[`scripts/bib-mcp-cli.py`](../../scripts/bib-mcp-cli.py) drives
 the same `paper-search-mcp` / `pyalex` libraries as a normal Python
 CLI — no MCP server needed. Designed to run from a normal-network
 machine when the Claude-Code-on-the-web allowlist blocks
@@ -268,108 +272,6 @@ that name a theorem/section number without an author or title anchor).
 Heuristic parameters (5-word prose threshold, 4-char title-word
 threshold, stopword list) are documented inline in `validate-bib.ts`.
 
-## When to Invoke
-
-- User says "validate bibliography", "check references", "bib QA"
-- During QC review of a chapter or the full paper
-- When authoring: adding a new `ref()` entry to `references.ts`
-- Before submission / publication readiness checks
-
-## Workflow
-
-### 1. Generate the QA report
-
-```bash
-cd content && bun run pipeline/bib-qa.ts
-# → writes content/bib-qa.json
-
-# With URL checking (slower, needs network):
-cd content && bun run pipeline/bib-qa.ts --check-urls
-```
-
-### 2. Review the dashboard
-
-Open `folio-assistant/ui/bib-qa.html` in a browser (served at
-`/folio/bib-qa.html` when the folio server is running).  The page
-loads `bib-qa.json` and displays:
-
-- Summary cards (total, clean, warning, failing)
-- Filterable/searchable reference list
-- Per-reference detail panel with QA tags, metadata, citations, and images
-- Lightbox for screenshot viewing
-
-### 3. Fix issues (agent workflow)
-
-For each failing reference, the agent should:
-
-1. **Missing URL**: Search for the article DOI or URL.  Use `WebFetch`
-   to verify the URL loads.  Update `references.ts` with the URL/DOI.
-
-2. **URL does not resolve**: Check if the DOI has changed.  Try
-   `https://doi.org/<DOI>` and common publisher patterns.  Update if
-   the canonical URL has moved.
-
-3. **Incomplete metadata**: Fill in missing fields (authors, year,
-   journal, publisher) from the article page or CrossRef API:
-   `https://api.crossref.org/works/<DOI>`
-
-4. **Uncited reference**: Determine if the reference is used somewhere
-   not yet scanned (e.g., a comment, a proof sketch).  If genuinely
-   orphaned, flag for author review — do NOT delete without consent.
-
-5. **Missing screenshot**: For references where the cited result
-   (theorem, figure, table) is critical to the paper's argument,
-   capture a screenshot of the relevant page/result and save it to
-   `folio/bib-qa-images/<refid>.png` (or `.jpg`, `.pdf`).
-   Multiple images: `<refid>-1.png`, `<refid>-2.png`.
-
-### 4. Re-run and verify
-
-```bash
-cd content && bun run pipeline/bib-qa.ts --check-urls
-```
-
-All references should score ≥ 4/5 (screenshot is optional for
-non-critical references).
-
-## File Layout
-
-```
-content/
-  schema/references.ts        ← Bibliography source of truth (CSL-JSON)
-  pipeline/bib-qa.ts          ← QA pipeline script (5-tag pass/fail)
-  pipeline/validate-bib.ts    ← Comprehensive correctness audit
-                                (--doi / --cross-check / --crossref /
-                                --arxiv / --pandoc)
-  pipeline/validate-references.ts  ← Key-resolution + citation cross-check
-  bib-qa.json                 ← Generated QA report (gitignored)
-  bib-qa-images/              ← Screenshot evidence
-    <refid>.png               ← Named by reference id
-    <refid>-1.png             ← Multiple images per reference
-library/                      ← Full-paper PDFs / data tables for
-                                offline citation verification.
-  <id>.pdf                    ← One file per cited paper (where
-                                publicly downloadable)
-  *.mas20.txt                 ← Numerical data tables (AME 2020, etc.)
-scripts/
-  gen-bib-papers-list.py      ← Scan references.ts → bib-papers-list.txt
-  bib-papers-list.txt         ← Generated batch-intake list
-  upload-bib-papers.sh        ← Batch download → commit-per-paper →
-                                SSH push → optional gh pr create
-  upload-to-uploads.sh        ← Single-file intake (ad-hoc additions)
-folio-assistant/
-  ui/bib-qa.html              ← Standalone QA dashboard
-```
-
-## Integration with Other Skills
-
-| Skill | Integration |
-|-------|-------------|
-| `scientific-accuracy` | Bib-QA runs as part of formalization cross-reference checks |
-| `editor` | When adding `\cite{}` to content, verify the reference exists and passes QA |
-| `content-validation` | The `uses-resolve` constraint validates `\cite{}` keys; bib-qa adds deeper checks |
-| `todo-review` | Low-scoring references can generate TodoItems for the author |
-
 ## Adding a New Reference (checklist)
 
 When authoring adds a `folio/references/<id>.json` entry (and registers `{ id: "<id>" }` in `folio/schema/references.ts`):
@@ -425,37 +327,6 @@ the canonical workflow is:
         citation site to use the right variant.
    This is an author-judgement call; the bib QA agent should propose
    a resolution but defer the choice via `AskUserQuestion`.
-
-## Output Format
-
-The `bib-qa.json` schema:
-
-```json
-{
-  "generated": "2026-04-07T...",
-  "totalRefs": 101,
-  "summary": { "pass": 380, "warn": 45, "fail": 12, "unchecked": 68 },
-  "entries": [
-    {
-      "id": "einstein1905",
-      "type": "article-journal",
-      "title": "...",
-      "authors": "Albert Einstein",
-      "year": "1905",
-      "url": "https://doi.org/...",
-      "doi": "10.1002/...",
-      "journal": "Annalen der Physik",
-      "tags": [
-        { "key": "has_url", "label": "Has URL", "status": "pass", "detail": "..." },
-        ...
-      ],
-      "citedIn": ["content/.../relativity.md"],
-      "images": ["bib-qa-images/einstein1905.png"],
-      "score": 5
-    }
-  ]
-}
-```
 
 ## Verification status rendered in PDF/HTML (added 2026-05-19)
 

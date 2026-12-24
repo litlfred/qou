@@ -1,0 +1,23 @@
+{
+ "KMAX": 12,
+ "MMAX": 4,
+ "prec_bits": 3000,
+ "theta": "2.1198182027158950901",
+ "cos_theta": "-0.52185310426626099470",
+ "n_passing_k": 4,
+ "n_feasible": 770,
+ "Z_box_q0": "1.8373903255389212386",
+ "Z_box_q0_rad": "[4.02e-901 +/- 1.07e-904]",
+ "probeB_trD_numerator": "0.83447896840055557928",
+ "probeB_trD_mean_box": "0.454165321762",
+ "probeB_numerator_tail_le": "[20.9041 +/- 4.88e-5]",
+ "m_block_ratio_le": "0.811653754365758",
+ "Z_tail_le": "[3.03665 +/- 2.99e-7]",
+ "probeB_trD_mean_certified_err_le": "[12.1277 +/- 1.57e-5]",
+ "pairs_needing_direct_scan": 0,
+ "endpoint_rechecks": 387,
+ "seconds_char_tables": "30.4",
+ "seconds_states": "19.0",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

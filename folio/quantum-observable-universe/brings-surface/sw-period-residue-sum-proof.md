@@ -1,54 +1,20 @@
-**Proof sketch.** By the [MI--SW abelianisation](#prop:mi-sw-abelianisation), the $n$-th prolonged
-Seiberg--Witten differential $\lambda_{\mathrm{SW}}^{(n)}$ is the Cartan
-component of the abelianised connection on the :refterm[exceptional divisor]{#exceptional-divisor}
-$\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$. As a connection $1$-form on a
-genus-zero curve it is meromorphic, with poles confined to the branch points
-$z_c$ (the only points where the prolonged connection degenerates).
+The identity itself is the classical residue theorem, proved here for a closed curve in the plane; the rest of the work lies in saying which cycles it applies to and what it then forces.
 
-$\mathcal{S}_c$ is compact, so $\lambda_{\mathrm{SW}}^{(n)}$ has finitely many
-poles $p_1,\dots,p_k$, all at branch points. For a cycle $\gamma$ bounding a
-region whose poles are $E \subseteq \{p_1,\dots,p_k\}$, the residue theorem gives
+**The residue-sum identity.** By hypothesis $\lambda_{\mathrm{SW}}^{(n)}$ is a meromorphic $1$-form on the $z$-line whose poles lie at the branch points $z_c$; the identification with the Cartan component of an abelianised connection belongs to the [MI--SW abelianisation conjecture](#conj:mi-sw-abelianisation) and is not used. There are finitely many of them; let $P$ be the set of poles and write the form as $f(z)\,dz$. Near each $p\in P$ the function $f$ is a principal part $\sum_{k\ge1}a_{p,k}(z-p)^{-k}$ plus a holomorphic function, and $\mathrm{Res}_p=a_{p,1}$ \cite{ahlfors1979}. The idea is that only the terms $a_{p,1}/(z-p)$ can contribute to an integral around a closed curve, because everything else is a derivative.
 
+Subtract all the principal parts from $f$. What remains has no singularity left, so it is an entire function $G$, and $f=G+\sum_{p\in P}\sum_k a_{p,k}(z-p)^{-k}$ outside $P$. An entire function has a primitive, and so has $(z-p)^{-k}$ for $k\ge2$, namely $-(z-p)^{1-k}/(k-1)$. The integral of a derivative along a closed curve is zero, so
 $$
-\oint_{\gamma}\lambda_{\mathrm{SW}}^{(n)}
-\;=\;
-2\pi i \sum_{p_j\,\in\,E}\mathrm{Res}_{p_j}\,\lambda_{\mathrm{SW}}^{(n)},
+\oint_\gamma\lambda_{\mathrm{SW}}^{(n)}=\sum_{p\in P}\mathrm{Res}_p\,\lambda_{\mathrm{SW}}^{(n)}\oint_\gamma\frac{dz}{z-p}
+=2\pi i\sum_{p\in P}n(\gamma,p)\,\mathrm{Res}_p\,\lambda_{\mathrm{SW}}^{(n)},
 $$
+where $n(\gamma,p)$ is the winding number of $\gamma$ around $p$. That $\gamma$ bounds a region containing exactly the poles in $E$ means that $n(\gamma,p)$ is $1$ for $p\in E$ and $0$ for the other poles, and this gives the displayed formula. It is the residue theorem \cite[Thm. 10.21]{forster1981}. Its right-hand side is a finite sum of local Laurent coefficients, so once $E$ is known the period $a_D^{(n)}$ is computed without any contour integration.
 
-the right-hand side being a finite sum of local residues. Identifying the
-left-hand side with the prolonged period $a_D^{(n)}$ of
-[Abelianisation of the MI integral on exceptional divisors](#prop:mi-sw-abelianisation) gives the residue-sum
-shape: the period is computed by collecting residues, with no contour
-integration — *once $E$ is known*.
+**Why $E$ must be a proper subset.** The argument needs a cycle that bounds, and it gives nothing for a cycle that does not. On the $z$-line $\mathbb{P}^1(\mathbb{C})$ this is no restriction, since $H_1(\mathbb{P}^1)=0$ and every cycle bounds; but the same fact means there is no non-bounding cycle whose period could carry independent information. In the other direction, if $\gamma$ winds once around every pole, the period is zero, because the residues at all the poles sum to zero \cite[Thm. 10.21]{forster1981}. On $\mathbb{P}^1(\mathbb{C})$ this follows from the decomposition above. The form has no pole at infinity, so $f(z)$ decays at least as fast as $z^{-2}$ and $z f(z)\to0$. Each principal part satisfies $z\sum_k a_{p,k}(z-p)^{-k}\to a_{p,1}$. So $zG(z)$ has the limit $-\sum_p\mathrm{Res}_p$, and in particular $G(z)\to0$. An entire function with limit $0$ at infinity is $0$ by Liouville's theorem, so that limit is $0$ as well. Hence a nonzero period $a_D^{(n)}$ is possible only if $E$ omits some poles. The statement therefore depends on a choice of $E$, and the identity does not single one out.
 
-**Scope.** The sum cannot range over all $k$ poles, nor can the period be
-taken over a generating cycle of $\mathcal{S}_c$. $\mathbb{P}^1(\mathbb{C})$ has
-$H_1 = 0$, so there is no generating cycle; and on a compact Riemann surface the
-residues of a meromorphic $1$-form over *all* poles **sum to zero**, which would
-give $a_D^{(n)} = 0$ at every level. Hence, whenever $a_D^{(n)} \neq 0$, the
-enclosed set $E$ is a *proper* subset of $\{p_1,\dots,p_k\}$.
+**Classical-jet vanishing.** Under the classical prolongation the level-$n$ form is $d/dz$ applied to a meromorphic function $g$, so $\lambda_{\mathrm{SW}}^{(n)}=dg$ is exact. In a local coordinate $t$ at any pole, the Laurent series of $dg/dt$ is the termwise derivative of the Laurent series of $g$, and the derivative of $t^{m}$ is $m\,t^{m-1}$, which is never a nonzero multiple of $t^{-1}$. So every individual residue vanishes, and every residue sum is zero whatever $E$ is. This is the coefficient computation in the statement: at a simple branch point $z=z_c+t^2$ the residue slot of a $z$-derivative is multiplied by $(-2)+2=0$. A nonzero period at level $n$ therefore needs a prolongation that is not a classical derivative, such as a $q$-difference operator, before any choice of $E$ can help.
 
-**Classical-jet vanishing.** Under the classical prolongation the level-$n$ form is
-$d/dz$ applied to a meromorphic function, so it is exact, $\lambda = dg$. In a local
-coordinate $t$ at any pole, the Laurent series of $g'(t)$ is the termwise derivative of
-that of $g$ and has no $t^{-1}$ term. Every residue of $\lambda$ vanishes, and so does
-every residue sum, whatever $E$ is.
+**Bar-symmetry of the branch locus.** The branch points are the zeros of the discriminant $D(z,1)=-(16z^6+24z^5+35z^4+50z^3+35z^2+24z+16)$ of the colour cubic. Its coefficients are palindromic, so $z^6D(1/z,1)=D(z,1)$ and the zero set is stable under $z\mapsto1/z$. Palindromic polynomials of even degree reduce to half the degree in $w=z+z^{-1}$: using $z^2+z^{-2}=w^2-2$ and $z^3+z^{-3}=w^3-3w$, one finds $-z^{-3}D(z,1)=C(w)=16w^3+24w^2-13w+2$. The discriminant of $C$ is $-80000<0$, so $C$ has one real root $w_0$ and a complex-conjugate pair; the sign change $C(-2)=-4<0<23=C(-1)$ places $w_0$ in $(-2,-1)$. A direct way to see that $w_0$ is the only real root: the sign change already happens on $(-2,-1.944)$, since $C(-1.944)>0$, and $C(w)-C(w_0)=(w-w_0)\,Q(w)$ with $64\,Q(w)=(32w+16w_0+24)^2+768\,w_0(w_0+1)-1408$, which is positive for real $w$ because $w_0<-1.944$ gives $w_0(w_0+1)>11/6$. Because $|w_0|<2$, the two solutions of $z+z^{-1}=w_0$ are $e^{\pm i\theta}$ with $2\cos\theta=w_0$: they lie on the unit circle, where $z\mapsto1/z$ is complex conjugation, and the involution exchanges them, so the pair is stable. For a non-real root $w$ of $C$ the two solutions of $z+z^{-1}=w$ cannot lie on the unit circle, since $|z|=1$ would make $w=z+\bar z$ real, so they form a reciprocal pair off the circle, and the conjugate root gives a second such pair. The six branch points thus split as $2+4$, two on the unit circle and four off it in two reciprocal pairs, and the unit circle runs through two poles, so it is not an admissible $\gamma$.
 
-**Bar-symmetry of the branch locus.** The sextic $D(z,1)$ has palindromic coefficients
-$[16,24,35,50,35,24,16]$, so $z^6D(1/z,1)=D(z,1)$ and its zero set is stable under
-$z\mapsto 1/z$. With $w=z+z^{-1}$, using $z^2+z^{-2}=w^2-2$ and $z^3+z^{-3}=w^3-3w$,
-$z^{-3}D(z,1)=C(w)=16w^3+24w^2-13w+2$. Its discriminant is $-80000<0$, so $C$ has one
-real root $w_0$ and a pair of complex conjugate roots; $C(-2)=-4<0<23=C(-1)$ places
-$w_0\in(-2,-1)$. The two solutions of $z+z^{-1}=w_0$ are $e^{\pm i\theta}$ with
-$2\cos\theta=w_0$, so they lie on the unit circle and are each fixed by $z\mapsto1/z$
-(which is complex conjugation there). For a non-real root $w$ of $C$ the two solutions
-of $z+z^{-1}=w$ are exchanged by $z\mapsto1/z$ and cannot lie on the unit circle, since
-$|z|=1$ forces $w=z+\bar z\in\mathbb{R}$. The six branch points therefore split as
-$2+4$, and the unit circle passes through two of them. $D(z,1)$ is squarefree, its
-discriminant in $z$ being nonzero, so there are exactly six branch points for every $n$;
-since $p(5)=7>6$, no bijection between poles and partitions of $n$ exists for $n\ge5$.
+**Six poles at every level.** $D(z,1)$ is squarefree, that is, it has six distinct roots, and the reduction to $C(w)$ shows this. No root is $z=0$, since $D(0,1)=-16$, so every root $z$ gives $w=z+z^{-1}$ with $C(w)=0$. Conversely, for each root $w$ of $C$ the roots of $D(z,1)$ over it are the two solutions of $z^2-wz+1=0$, and these are distinct because $w\neq\pm2$: $C(2)=200$ and $C(-2)=-4$ are both nonzero. Two different roots $w\neq w'$ of $C$ give disjoint pairs, since $z$ determines $w=z+z^{-1}$. The discriminant $-80000$ of $C$ is nonzero, so $C$ has three distinct roots, and they give $3\cdot2=6$ distinct roots of the degree-$6$ polynomial $D(z,1)$. These six poles do not depend on $n$; what grows with $n$ is the order of the poles, not their number. A one-to-one matching of poles with partitions $\lambda\vdash n$ would need $p(n)\le6$, which fails from $p(5)=7$ on. This bounds only a pole-by-partition bijection and says nothing about the numerical value of the six-point residue sum.
 
-The body-order grading of the residue family (that the level-$n$ residue sum is the
-$n$-body contribution, with per-block quantum-dimensional residues) and the pole-order
-growth $X^{(n)}\sim(z-z_k)^{1/2-n}$ are not derived here; they require an explicit
-formula for $\lambda_{\mathrm{SW}}^{(n)}$ on $J^nE$. $\qquad\blacksquare$
+**What is assumed.** Nothing beyond the hypotheses of the statement: the residue theorem is proved above in the form used here. The body-order reading and the pole-order growth are not part of the statement; they are recorded in the [remark](#rem:sw-period-residue-sum-body-order) that follows. $\qquad\blacksquare$

@@ -94,7 +94,7 @@ def main():
 
     t1 = any(t["exact"] and 2 * t["s"] < r["A"] - 1 for r in seqrows for t in r["trunc"])
     t2 = all(err(r, 2) < flint.arb("1e-3") for r in seqrows if r["q"] == "111/100")
-    out = {"description": "Through-strand (defect <= 2s) truncation of the sequential-capture TL sweep vs the full sweep, exact fmpq. Preregistered T1/T2 in PREREGISTRATION.md addendum.",
+    out = {"q0Anchor": "independent", "description": "Through-strand (defect <= 2s) truncation of the sequential-capture TL sweep vs the full sweep, exact fmpq. Preregistered T1/T2 in PREREGISTRATION.md addendum.",
            "q_note": "111/100 is a rational near q0, not the pin; used for error size only",
            "T1_exact_reduction": t1, "T2_controlled_s2_below_1e-3": t2, "rows": rows}
     with open(os.path.join(HERE, "through-truncation.witness.json"), "w") as f:

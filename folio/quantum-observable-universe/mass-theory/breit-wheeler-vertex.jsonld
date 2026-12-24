@@ -14,9 +14,14 @@
   "kind": "remark",
   "title": "Breit--Wheeler vertex: photon polarisation states as Hecke generators on the exceptional divisor",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-vertex-operator"
+    "papers/quantum-observable-universe/blocks/def-vertex-operator",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-polarization"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-exceptional-divisor",
+  "cites": [
+    "references/kazhdan-lusztig1979"
+  ],
   "tags": [
     "breit-wheeler",
     "photon",

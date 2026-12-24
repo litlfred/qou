@@ -121,7 +121,7 @@ theorem dk4_sphere {S : Type*} [Ring S] (x y : S) : DK4 x (-x - y) y y (-x - y) 
     s2.n12_3, s2.n13_2, s2.n23_1, s3.n12_3, s3.n13_2, s3.n23_1, s4.n12_3, s4.n13_2, s4.n23_1⟩
 
 /-- The values of the sphere family in `ℚ⟨X, Y⟩`. -/
-noncomputable def sphVals : Fin 6 → F2 :=
+def sphVals : Fin 6 → F2 :=
   ![FreeAlgebra.ι ℚ 0, -FreeAlgebra.ι ℚ 0 - FreeAlgebra.ι ℚ 1, FreeAlgebra.ι ℚ 1,
     FreeAlgebra.ι ℚ 1, -FreeAlgebra.ι ℚ 0 - FreeAlgebra.ι ℚ 1, FreeAlgebra.ι ℚ 0]
 

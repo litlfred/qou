@@ -1,7 +1,7 @@
 {
   "schema": "witness/v1",
   "name": "witness-float64-padding-audit",
-  "description": "Values serialized at high precision that are really float64 expansions \u2014 fake precision. Honest zero-padding of exact short values is not flagged.",
+  "description": "Values serialized at high precision that are really float64 expansions — fake precision. Honest zero-padding of exact short values is not flagged.",
   "data": {
     "occurrences": 0,
     "distinct_values": 0,
@@ -11,11 +11,11 @@
     "rows": []
   },
   "scriptFile": "witness_float64_padding_audit.py",
-  "scriptHash": "9248499631dc",
-  "scriptCommitSha": "907be05c023b7eb04ea84f8646997977f020bc7d",
-  "commitSha": "eac347feb075d6298a697ad0cb450143c2f72a29",
+  "scriptHash": "495568234818",
+  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
+  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
   "engine": "python",
-  "computedAt": "2026-12-03T13:25:58.606450+00:00",
+  "computedAt": "2026-12-19T16:19:07.115079+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "meinrenken-cubic-dirac-infinite",
+  "type": "article",
+  "title": "The cubic Dirac operator for infinite-dimensional Lie algebras",
+  "author": [
+    {
+      "family": "Meinrenken",
+      "given": "E."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "note": "ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. File name kmoody.pdf; dated 20 May 2010 on page 1 with no arXiv number or journal on the pages read, so URL is a placeholder and UNVERIFIED. Graded Lie algebras with dim g_i finite and an invariant form; the cubic Dirac operator exists when the Kac-Peterson class vanishes (true for symmetrizable Kac-Moody algebras), with generalised Weyl-Kac character formulas."
+}

@@ -1,6 +1,6 @@
 *Within a QOU $(\mathbf{C}, A, \tau)$.* Part A below concerns the QOU's internal $q$-Navier--Stokes flow. Part B is a statement about the classical Navier--Stokes equation on $\mathbb{R}^3$. Identifying the internal flow with the classical equation is the separate open categorical-to-classical bridge and is not asserted here.
 
-The global regularity theorem ([$q$-NS well-posedness](#thm:q-ns-wellposedness)) holds for every $q > 1$. The conjecture concerns the endpoint $q = 1$.
+The global regularity theorem ([$q$-NS well-posedness](#conj:q-ns-wellposedness)) holds for every $q > 1$. The conjecture concerns the endpoint $q = 1$.
 
 **Conjecture (regularity breakdown).**
 
@@ -28,10 +28,8 @@ The initial amplitudes $|\hat{v}_k(0)|$ are held fixed in the algebraic layer of
 
 *Viscosity vanishes.* The quantum viscosity is $\nu_q = (q - 1)/(2q)$, and $\nu_q \to 0$ as $q \to 1^+$. The formal $q \to 1$ endpoint of the $q$-family is therefore the Euler equation, not the Navier--Stokes equation with fixed viscosity. This is why Part A does not by itself say anything about Part B.
 
-*Cascade becomes continuous.* The discrete transfer rates of [the $q$-turbulence spectrum](#prop:q-turbulence-spectrum) merge into a continuous cascade at $q = 1$.
+*Cascade becomes continuous.* The discrete transfer rates of [the $q$-turbulence spectrum](#conj:q-turbulence-spectrum) merge into a continuous cascade at $q = 1$.
 
 **What $\Omega(1) = +\infty$ does and does not mean.** $\Omega(q)$ is a supremum over all $t \geq 0$. A quantity can be unbounded on $[0, \infty)$ while bounded on every $[0, T]$, so divergence of $\Omega$ is not finite-time blow-up. The analogy with a second-order phase transition, with $q$ in the role of temperature and $\Omega$ as order parameter, is a heuristic; it is not derived from the QOU axioms.
 
 **Relation to classical finite-energy regularity.** Classical three-dimensional regularity asks whether smooth finite-energy data for the unforced Navier--Stokes equation with fixed viscosity can blow up in finite time. A discretely self-similar solution with $|V| \sim |y|^{-1}$ has infinite global energy, so Part B bears on finite-energy blow-up only as a candidate local asymptotic profile near $(x_0, T^*)$; local asymptotics of this kind with profile continuous in $s$ with values in $L^3 \cap C^2$ are again excluded \cite{chae2013adss}. Part B records a local profile scenario that survives the exclusions listed above and remains open. Part A concerns an internal $q$-family whose unrescaled $q \to 1^+$ endpoint is inviscid Euler, so it does not reduce fixed-viscosity classical Navier--Stokes regularity to the limit $q \to 1^+$.
-
-**Archimedean specialisation.** What follows invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

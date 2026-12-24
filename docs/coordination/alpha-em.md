@@ -158,3 +158,4 @@ Items that would belong in such a queue:
 - `docs/coordination/1ppq-qbeta.md` — sibling c_k saga
 - AGENTS.md §Precision goals — L2 / Subgoal-1 / Subgoal-2 framing
 - AGENTS.md §Rendering Hecke-Skein convention §7a — Iwahori-Hecke H_n(q) notation
+| 2026-12-04 | Claude / `claude/gauss-mass-u1-orbit-2026-12-04` (PR #11470, stacked on #11455) | Owner: explore 4π as U(1) orbit × heat factor; resolve the radial-weight clash | **μ₁ = 1/(8π) now rests on π b₁ (b₁ = 8 from the tiling; owner card ~19:59Z).** Clause A proved (#11449) and explanatory: 4πt = 2π·2t (polar split). Exact q-walk = flat walk + mass [2]_q−2, so a₀ stays flat; the corpus Reeb Laplacian is the q-walk at the JM elements. Φ + Betti force radial weight 1 and refute the fibre-line reading for q ≠ 1. Form B opens 2 → 1. No compute change. Note `docs/audits/2026-12-04-gauss-mass-u1-orbit-conjecture.md`. |

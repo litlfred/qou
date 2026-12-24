@@ -1,0 +1,16 @@
+q0=1.10997858275138 h0=0.209060298795639
+w0=0.00346757035272748 w1=0.00795847045922069 ell_bond=0.00150396976294658
+D1 gap=E0*(w1-w0)=0.018985205452 MeV; wbar=0.00571302040597 rho=0.786081579859
+PASS D1 w reproduces edge witness (1e-40)
+PASS D1 rho = O(1) (0.5 < rho < 1)
+D2 w0: local power of h = ['3.0040113', '3.0003919', '3.0000391']; coef at smallest h = 0.3333366668
+D2 w1: local power of h = ['3.0176325', '3.0017943', '3.0001798']; coef at smallest h = 0.5555811112
+D2 dw: local power of h = ['3.0371254', '3.0038876', '3.0003907']; coef at smallest h = 0.2222444444
+D2 ell: local power of h = ['4.0001849', '4.0000019', '4.0']; coef at smallest h = 0.7500000003
+PASS D2 w0, w1, w1-w0 start at the same order in h
+D2 rho at h=2.0e-5: 0.5000337488
+PASS D2 rho tends to a finite nonzero constant
+D3 shortfall 14N gap: 121.832x; deuteron (unprojected bond): 349.884x; deuteron (S=1,T=0 channel weight): 66.1201x
+PASS D3 both shortfalls O(10^2) (30 < f < 1000)
+D3 wbar needed at the model's own rho: 0.696027 (has 0.00571302; h0^0=1, h0^1=0.2091, h0^3=0.009137)
+5/5 checks pass

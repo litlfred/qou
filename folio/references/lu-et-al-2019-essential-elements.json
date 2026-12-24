@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lu-et-al-2019-essential-elements",
+  "type": "article-journal",
+  "title": "Essential elements for nuclear binding",
+  "author": [
+    {
+      "family": "Lu",
+      "given": "Bing-Nan"
+    },
+    {
+      "family": "Li",
+      "given": "Ning"
+    },
+    {
+      "family": "Elhatisari",
+      "given": "Serdar"
+    },
+    {
+      "family": "Lee",
+      "given": "Dean"
+    },
+    {
+      "family": "Epelbaum",
+      "given": "Evgeny"
+    },
+    {
+      "family": "Meißner",
+      "given": "Ulf-G."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "number": "arXiv:1812.10928",
+  "note": "ACCESS: arXiv open page; PDF read (full text) for this ingest 2026-12-05 from an owner-supplied copy (v2, 14 Aug 2019), not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages, DOI (recalled: Phys. Lett. B 797 (2019) 134863). Pionless SU(4)-invariant lattice EFT, two-body C2 plus three-body C3 coupling, local and nonlocal smearing sL, sNL: four fitted parameters reproduce light and medium nuclei to a few percent. Verdict: comparator and context for binding (SU(4) coherence; one 3N contact), a fit, so no QOU derivation rule."
+}

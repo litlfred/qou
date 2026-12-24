@@ -77,14 +77,13 @@ theorem eq_zero_of_abs_lt_of_den {x : ℚ} {D : ℤ} (hD : 0 < D) (hden : ∃ z 
 /-- A finite sum of rationals that are each integers is an integer. -/
 theorem exists_int_sum {ι : Type*} (s : Finset ι) (f : ι → ℚ)
     (h : ∀ n ∈ s, ∃ z : ℤ, f n = (z : ℚ)) : ∃ z : ℤ, ∑ n ∈ s, f n = (z : ℚ) := by
-  classical
-  induction s using Finset.induction with
+  induction s using Finset.cons_induction with
   | empty => exact ⟨0, by simp⟩
-  | insert a s ha ih =>
-      obtain ⟨za, hza⟩ := h a (Finset.mem_insert_self a s)
-      obtain ⟨zs, hzs⟩ := ih (fun n hn => h n (Finset.mem_insert_of_mem hn))
+  | cons a s ha ih =>
+      obtain ⟨za, hza⟩ := h a (Finset.mem_cons_self a s)
+      obtain ⟨zs, hzs⟩ := ih (fun n hn => h n (Finset.mem_cons_of_mem hn))
       refine ⟨za + zs, ?_⟩
-      rw [Finset.sum_insert ha, hza, hzs]
+      rw [Finset.sum_cons, hza, hzs]
       push_cast
       ring
 

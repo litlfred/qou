@@ -46,7 +46,7 @@ What IS provable in pure ring arithmetic, and what this file proves:
 
 These are rigorous, sorry-free, and do NOT depend on any y_λ form.
 
-LaTeX label: `prop:qbeta-per-block-chi-closed-forms`
+LaTeX label: `conj:qbeta-per-block-chi-closed-forms`
 
 ## What this file does NOT claim
 

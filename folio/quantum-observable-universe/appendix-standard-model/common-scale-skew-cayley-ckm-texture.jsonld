@@ -1,0 +1,47 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-common-scale-skew-cayley-ckm-texture",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:common-scale-skew-cayley-ckm-texture",
+  "kind": "conjecture",
+  "title": "Common-scale two-sector complex skew-Cayley realization of the three-generation CKM flavor basis",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prose-sm-params-ckm",
+    "papers/quantum-observable-universe/blocks/conj-ckm-hodge-dual-coupling",
+    "papers/quantum-observable-universe/blocks/conj-ckm-three-plus-one-lines"
+  ],
+  "cites": [
+    "references/kobayashi-maskawa1973",
+    "references/wolfenstein1983",
+    "references/fritzsch-xing1995",
+    "references/fritzsch-xing2000",
+    "references/grimus-joshipura-lavoura-tanimoto2004",
+    "references/branco-emmanuel-costa-simoes2010",
+    "references/branco-lavoura-mota1989",
+    "references/lu-liu-ding2020-modular-texture-zeros",
+    "references/yao-liu-ding2021-a5-double-cover",
+    "references/ding-king-liu2019-a5-modular",
+    "references/ludl-grimus2015-quark-texture-zeros"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "ckm",
+    "cp-violation",
+    "conditional",
+    "flavor"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ComplexSkewCayleyJarlskog.ComplexSkewCayleyJarlskogClass",
+  "text": "common-scale-skew-cayley-ckm-texture.md",
+  "provenance": "authored"
+}

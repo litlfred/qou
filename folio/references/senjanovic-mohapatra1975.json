@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "senjanovic-mohapatra1975",
+  "type": "article-journal",
+  "title": "Exact left-right symmetry and spontaneous violation of parity",
+  "author": [
+    {
+      "family": "Senjanovic",
+      "given": "G."
+    },
+    {
+      "family": "Mohapatra",
+      "given": "R. N."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "volume": "12",
+  "issue": "5",
+  "page": "1502-1505",
+  "DOI": "10.1103/PhysRevD.12.1502",
+  "URL": "https://doi.org/10.1103/PhysRevD.12.1502"
+}

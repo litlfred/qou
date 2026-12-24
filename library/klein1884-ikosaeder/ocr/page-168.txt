@@ -1,0 +1,49 @@
+IT, 1. Historische Einleitung. 159
+
+Was unsere eigene Darstellung angeht, so möchte ich an der hiermit
+präcisirten Forderung im Folgenden nicht festhalten. Sicher werden wir
+untersuchen müssen, und es soll dies in ausgiebigster Weise geschehen, wie
+weit man mit Benutzung allein natürlicher Irrationalitäten gelangen kann.
+Aber hierüber hinaus entsteht nun doch die Frage, welche Bewandt-
+niss es mit den accessorischen Irrationalitäten hat, die zur ferneren
+Reduction verhelfen, welches die einfachsten Resultate sind, die man
+mit ihrer Hülfe erreicht. Die Analogie mit jenen Gleichungen, die
+durch Wurzelzeichen lösbar sind, erscheint mir nicht zwingend. Wenn
+bei letzteren der Gebrauch accessorischer Irrationalitäten überflüssig
+ist, so kann man in dem nothwendigen Auftreten dieser Irrationali-
+täten bei höheren Gleichungen ein Charakteristikum der letzteren er-
+blicken und sollte um so mehr darauf ausgehen, bei den Gleichungen
+fünften Grades, als dem niedersten Falle der höheren Gleichungen,
+Wesen und Bedeutung der erforderlichen accessorischen Irrationali-
+täten zu ergründen. Wir werden diese Untersuchungen um so weni-
+ger bei Seite lassen dürfen, als die Behandlung der natürlichen Irra-
+tionalitäten, wie wir sehen werden, durch sie in gewissem Sinne
+vermittelt werden wird.
+
+$ 8. Aufgabe unserer ferneren Entwickelungen.
+
+Wir brechen an dieser Stelle unseren historischen Bericht ab,
+insofern es zweckmässig scheint, die Besprechung der jetzt noch zu
+nennenden Arbeiten*) in die fortlaufende Darstellung der folgenden
+Kapitel zu verweben. Zweck dieser Darstellung ist es, wie wir
+
+die man erhalten hat, hinterher durch elliptische Function lösen wollen, sondern
+diese Gleichungen bilden einen Punkt, über den in keiner Weise weiter vorzu-
+dringen ist.
+
+*) Es sind dies zunächst die verschiedenen Aufsätze, welche von Herrn
+Gordan unter dem Titel: Ueber die Auflösung der Gleichungen fünften Grades
+und von mir selbst als: Weitere Untersuchungen über das Ikosaeder veröffentlicht
+worden sind. Erstere finden sich beziehungsweise in den Erlanger Berichten vom
+Juli 1877, in dem amtlichen Bericht der Naturforscherversammlung zu München
+(vom Sept. 1877) und im 13. Bande der Mathem. Annalen (1878), letztere in den
+Erlanger Berichten von Nov. 1876, Januar und Juli 1877, endlich im 12. Annalen-
+bande (1877). Man sehe auch eine Mittheilung von Brioschi än die R. Accademin
+dei Lincei vom Dec. 1876 (Transunti) und eine andere an das Istituto Lombardo
+vom April 1877 (Rendiconti (2) X). — Hierzu tritt des Weiteren Kiepert: Auf-
+lösung der Gleichungen fünften Grades in den Göttinger Nachrichten vom Juli
+1878, ausgeführt in Borchardt’s Journal t. 87 (Aug. 1878), sowie von meinen eige-
+nen Arbeiten: Ueber die Transformation der elliptischen Fumctionen und die Auf-
+lösung der Gleichungen fünften Grades (Bd. 14 der Annalen, Mai 1878) und:
+Ueber die Auflösung gewisser Gleichungen vom siebenten und achten Grade (im
+15. Annalenbande, März 1879).

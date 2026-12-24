@@ -13,6 +13,8 @@ description: >
   categorical-menu, and the §Rule-14 escalation path for off-menu
   coefficients.
 allowed-tools: Read Bash Grep Glob Edit Write AskUserQuestion Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Production vs exploratory vs numerology — the bright-line guide
@@ -88,6 +90,13 @@ Concrete locations:
 - Higher-order h^k corrections fit to close the residual gap
   to CODATA (e.g. `α = (3/4 + 1 − G)·h^4` — flagged as
   EXPLORATORY in PR #916 per user direction 2026-05-23)
+- Reading a witness built from a fitted target. Mark such a witness
+  with `WitnessBuilder.set_fit_target("<what was inverted>")` (or,
+  for an old witness, a row in `computations/fit-targets.json`);
+  `python3 scripts/check-fit-target-consumers.py` then refuses any
+  production script that reads it, or reads a witness built from
+  it. `auditOnly` does not carry this rule: it only drops a witness
+  from the wiring orphan tally (bean qou-cuur).
 
 ### EXPLORATORY
 
@@ -105,6 +114,11 @@ Concrete locations:
 - `docs/audits/2026-??-??-*-spike-*.md` (audit docs)
 
 **Discipline.** Exploratory probes:
+0. **MUST be preregistered** before they first run (owner rulings
+   2026-12-07, e.g. "each preregistered"): commit a `PREREGISTRATION.md`
+   with the expected outcome, what would refute it, the fixed inputs and a
+   literature section, in its own commit
+   ([`swarm-sibling-launch`](swarm-sibling-launch.md)).
 1. **MAY contain empirical fits** as shape-hints
    (e.g. "the residual ≈ 0.86·h^4 — what's α structurally?")
 2. **MUST clearly label themselves as exploratory** in the

@@ -49,6 +49,13 @@ SCOPE-(a) throughout: measures the construction as built, excludes no ingredient
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -59,8 +66,9 @@ sys.path.insert(0, str(_HERE.parent))
 
 import _path_bridge  # noqa: F401,E402
 from mpmath import mp, mpf  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(max(70, mp.dps))  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 import mass_at_3A_proper as M3A  # noqa: E402
 from q_parameter import Q_MP as Q  # noqa: E402
@@ -96,16 +104,25 @@ def words_by_generator(Zn: int, Nn: int) -> list:
     return by_gen
 
 
+#: Display name for each canonical ctype, as this probe's witness spells it.
+_FACTOR_NAME = {"sigma": "sigma", "sigma_inv": "sigma_inv",
+                "averaged": "avg", "averaged_weighted": "colour_avg"}
+
+
 def factor_label(d) -> str:
-    """Name a factor by which entry of the four-value template its `d` is."""
+    """Name a factor by which entry of the four-value template its `d` is.
+
+    The template is the canonical `d_for_ctype` over `CTYPES`, and an unmatched
+    `d` RAISES (bean qou-odkf). It used to fall through to `colour_avg`, so any
+    letter that matched none of the first three was silently named the
+    colour-weighted interface.
+    """
+    from canonical_braid_crossings import CTYPES, d_for_ctype  # noqa: PLC0415
     dv = mpf(str(d))
-    if abs(dv) < TOL:
-        return "sigma"
-    if abs(dv + H) < TOL:
-        return "sigma_inv"          # sigma - h = sigma^-1  (skein)
-    if abs(dv + H / 2) < TOL:
-        return "avg"                # sigma - h/2 = (sigma + sigma^-1)/2
-    return "colour_avg"             # -h(1/2 - delta/4)
+    for ct in CTYPES:
+        if abs(dv - d_for_ctype(ct, H)) < TOL:
+            return _FACTOR_NAME[ct]
+    raise ValueError(f"factor_label: d = {mp.nstr(dv, 20)} matches no canonical ctype")
 
 
 def saturation_scan() -> dict:
@@ -310,7 +327,7 @@ def main() -> int:
         payload, script_path=__file__, engine=None, q0_anchor=None)
 
     out = _HERE.parent / "tower-vhat-chain-length-pole-margin.witness.json"
-    out.write_text(json.dumps(payload, indent=2) + "\n")
+    atomic_write_json(out, payload, indent=2, ensure_ascii=True)
     print(f"\nwrote {out}")
     return 0 if ok else 1
 

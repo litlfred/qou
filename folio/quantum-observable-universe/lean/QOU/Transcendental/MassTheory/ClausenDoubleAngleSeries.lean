@@ -1,5 +1,4 @@
-import Mathlib.Analysis.PSeries
-import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries.SinSuccMulPiSub
 
 /-!
 # QOU.Archimedean.ClausenDoubleAngleSeries — `Cl₂` duplication for every real `θ`
@@ -26,43 +25,18 @@ Every series involved is absolutely summable (`|term| ≤ 1/(k+1)²`).
 -- Ref: [zagier1986] D. Zagier, *Hyperbolic manifolds and special values of Dedekind
 --   zeta-functions*, Invent. Math. 83 (1986) — Clausen duplication.
 -- Ref: [lewin1981] L. Lewin, *Polylogarithms and associated functions*, §4.2.
+
+The earlier steps of this file are a chain of modules under `ClausenDoubleAngleSeries/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 Cl_2_double_angle
 -/
 
 namespace QOU.Archimedean.ClausenDoubleAngleSeries
+open _root_.ClausenFunctionMathlibFiller
 
-open QOU.Archimedean
-
-/-- Every sequence `a k / (k+1)²` with `|a k| ≤ 1` is summable. -/
-theorem summable_bounded_div_sq (a : ℕ → ℝ) (ha : ∀ k, |a k| ≤ 1) :
-    Summable (fun k : ℕ => a k / ((k : ℝ) + 1) ^ 2) := by
-  have hsum : Summable (fun k : ℕ => 1 / ((k : ℝ) + 1) ^ 2) := by
-    have h : Summable (fun n : ℕ => 1 / (n : ℝ) ^ 2) :=
-      Real.summable_one_div_nat_pow.mpr (by norm_num)
-    exact ((summable_nat_add_iff 1).2 h).congr (fun n => by push_cast; ring)
-  refine Summable.of_norm_bounded hsum (fun k => ?_)
-  rw [Real.norm_eq_abs, abs_div, abs_of_pos (by positivity : (0 : ℝ) < ((k : ℝ) + 1) ^ 2)]
-  gcongr
-  exact ha k
-
-theorem summable_sin_term (θ : ℝ) :
-    Summable (fun k : ℕ => Real.sin (((k : ℝ) + 1) * θ) / ((k : ℝ) + 1) ^ 2) :=
-  summable_bounded_div_sq _ (fun _ => abs_le.mpr ⟨Real.neg_one_le_sin _, Real.sin_le_one _⟩)
-
-/-- `cos(nπ) = (−1)^n`. -/
-theorem cos_nat_mul_pi' (n : ℕ) : Real.cos (n * Real.pi) = (-1) ^ n := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [Nat.cast_succ, add_mul, one_mul, Real.cos_add_pi, ih, pow_succ]
-    ring
-
-/-- `sin((k+1)(π − θ)) = (−1)^k · sin((k+1)θ)`. -/
-theorem sin_succ_mul_pi_sub (k : ℕ) (θ : ℝ) :
-    Real.sin (((k : ℝ) + 1) * (Real.pi - θ)) = (-1) ^ k * Real.sin (((k : ℝ) + 1) * θ) := by
-  have hc : ((k : ℝ) + 1) * (Real.pi - θ)
-      = ((k + 1 : ℕ) : ℝ) * Real.pi - ((k : ℝ) + 1) * θ := by push_cast; ring
-  rw [hc, Real.sin_sub, Real.sin_nat_mul_pi, cos_nat_mul_pi', pow_succ]
-  ring
+open _root_.ClausenFunctionMathlibFiller
+open _root_.ClausenFunctionMathlibFiller
 
 /-- **Clausen duplication, for every real `θ`** (sorry-free, series proof):
     `Cl₂(2θ) = 2·Cl₂(θ) − 2·Cl₂(π − θ)`. -/

@@ -45,7 +45,6 @@ the #3934 front's factorized probe).
 """
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -130,8 +129,10 @@ def main():
           "covers [3, 15] on an interval [q₁₅, 1]")
 
     # V3: the dictionary endpoint q15 (image of t->0 under any monotone dictionary)
-    f15 = sp.lambdify(q, r_sym - 15, "mpmath")
-    q15 = mp.findroot(f15, mp.mpf("0.5"))
+    from exact_algebraic import real_root_in  # noqa: E402
+    _num15, _ = sp.fraction(sp.together(r_sym - 15))
+    _coeffs15 = [int(c) for c in sp.Poly(_num15, q).all_coeffs()]
+    q15 = real_root_in(_coeffs15, 3, 4).approx()
     v3 = abs(rf(q15) - 15) < mp.mpf(10) ** -25 and mp.mpf("0.6") < q15 < mp.mpf("0.65")
     check("dictionary_endpoint_q15_computed", v3,
           f"r(q₁₅) = 15 at q₁₅ = {mp.nstr(q15, 25)} (30-dps root of the exact symbolic ratio)")
@@ -225,17 +226,22 @@ def main():
         },
     }
     out = os.path.join(_here, "alpha-em-period-qdeformation.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor="proton")
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor="proton")
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("witness ->", out)
     return 0 if all_passed else 1
 

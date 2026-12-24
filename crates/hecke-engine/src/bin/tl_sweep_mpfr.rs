@@ -11,7 +11,7 @@
 //! Widths are cached across jobs in one process. Progress goes to stderr.
 
 use hecke_engine::tl_sweep_mpfr::{parse_op, Engine, Ring};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use serde_json::Value;
 use std::io::Read;
 use std::time::Instant;
@@ -35,18 +35,6 @@ struct Batch {
 
 fn default_digits() -> usize {
     60
-}
-
-#[derive(Serialize)]
-struct JobResult {
-    name: String,
-    value: String,
-    secs: f64,
-    peak_width: usize,
-    peak_dim: usize,
-    peak_terms: usize,
-    final_width: usize,
-    steps: usize,
 }
 
 fn main() {
@@ -77,16 +65,16 @@ fn main() {
         let (v, st) = eng.sweep_trace(&prog, &ring, |m| eprintln!("[tl-sweep-mpfr] {name}: {m}"), batch.log_every);
         let secs = t.elapsed().as_secs_f64();
         eprintln!("[tl-sweep-mpfr] {name}: done in {secs:.2}s (peak width {}, dim {})", st.peak_width, st.peak_dim);
-        results.push(JobResult {
-            name: job.name.clone(),
-            value: v.to_string_radix(10, Some(batch.digits)),
-            secs,
-            peak_width: st.peak_width,
-            peak_dim: st.peak_dim,
-            peak_terms: st.peak_terms,
-            final_width: st.final_width,
-            steps: st.steps,
-        });
+        results.push(serde_json::json!({
+            "name": job.name,
+            "value": v.to_string_radix(10, Some(batch.digits)),
+            "secs": secs,
+            "peak_width": st.peak_width,
+            "peak_dim": st.peak_dim,
+            "peak_terms": st.peak_terms,
+            "final_width": st.final_width,
+            "steps": st.steps,
+        }));
     }
     println!("{}", serde_json::json!({"results": results}));
 }

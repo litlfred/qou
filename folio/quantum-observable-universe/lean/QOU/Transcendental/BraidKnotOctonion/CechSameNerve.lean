@@ -22,7 +22,7 @@ re-indexing a family along an equivalence (`V j = U (e j)`).
 Bean `qou-skn4`.
 -/
 open CategoryTheory Opposite TopologicalSpace
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open CechGerbe
 
 variable {X : Type} [TopologicalSpace X]
@@ -82,4 +82,4 @@ theorem reindex_pull_bijective (e : κ ≃ ι) (hVU : ∀ j, V j = U (e j)) (hU 
   · simpa only [N3, hVU] using h
   · simpa only [N4, hVU] using h
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

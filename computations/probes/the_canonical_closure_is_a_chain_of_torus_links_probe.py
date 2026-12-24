@@ -84,18 +84,18 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import importlib.util  # noqa: E402
 
-from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
+from canonical_braid_crossings import atom_canonical_crossings, sign_for_ctype  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location(
     "tc", HERE / "total_curvature_is_the_computable_half_probe.py")
 tc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(tc)
 
-ISOTOPES = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He"), (3, 3, "6Li"),
-            (4, 4, "8Be"), (5, 5, "10B"), (6, 6, "12C")]
+ISOTOPES = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "8Be", "10B", "12C")]
 CHEAP = {"2H", "3H", "3He", "4He"}          # exact bracket affordable here
 
 
@@ -116,7 +116,9 @@ def resolve(Z, N, avg):
     log-ratio quantity, is unaffected (bean `qou-hu1f`; proved in
     `QOU.Mass.IntraOrdering.chainRatio_eq_of_intra`).
     """
-    return [(g, 1 if k == "sigma" else (-1 if k == "sigma_inv" else avg))
+    # canonical sign; both averaged kinds (sign 0) resolve to `avg`
+    # (bean qou-odkf: raises on an unknown ctype instead)
+    return [(g, sign_for_ctype(k) or avg)
             for g, k in atom_canonical_crossings(Z, N, intra_order="grouped")]
 
 

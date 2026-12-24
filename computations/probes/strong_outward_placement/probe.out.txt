@@ -1,0 +1,36 @@
+progress 0 2542 270 110
+progress 200 2542 227 91
+progress 400 2542 206 83
+progress 600 2542 187 73
+progress 800 2542 171 78
+progress 1000 2542 156 69
+progress 1200 2542 141 61
+progress 1400 2542 125 57
+progress 1600 2542 108 47
+progress 1800 2542 92 44
+progress 2000 2542 73 34
+progress 2200 2542 51 20
+progress 2400 2542 27 11
+ROW {"mean_abs_pct": "7.21041", "weighted_abs_pct": "7.47373", "signed_mean_pct_by_band": {"A_2_to_16": "-7.8689", "A_17_to_56": "-2.2823", "A_57_to_150": "-6.3208", "A_151_plus": "-8.1852"}}
+IN-own {"mean_abs_pct": "8.56103", "weighted_abs_pct": "9.26661", "signed_mean_pct_by_band": {"A_2_to_16": "-7.9186", "A_17_to_56": "-2.5007", "A_57_to_150": "-7.1661", "A_151_plus": "-10.501"}}
+OUT-own {"mean_abs_pct": "14.9634", "weighted_abs_pct": "15.6406", "signed_mean_pct_by_band": {"A_2_to_16": "-11.745", "A_17_to_56": "-8.0337", "A_57_to_150": "-13.95", "A_151_plus": "-16.569"}}
+OUT+C {"mean_abs_pct": "7.70402", "weighted_abs_pct": "8.02063", "signed_mean_pct_by_band": {"A_2_to_16": "4.2383", "A_17_to_56": "1.3139", "A_57_to_150": "-6.0582", "A_151_plus": "-9.0887"}}
+{
+ "id": "strong-outward-placement",
+ "prereg": "PREREGISTRATION.md",
+ "n": 2542,
+ "E_C_208Pb_MeV": {
+  "ROW": "781.0083",
+  "IN-own": "828.94426",
+  "OUT-own": "714.66547",
+  "OUT+C": "803.45878",
+  "uniform_on_strong_sites": "780.03588"
+ },
+ "P1_OUT_EC_208_rel_below_uniform": "0.0838",
+ "P2_OUT_strong_below_IN_fraction": "0.9906",
+ "P3_OUT_above_IN_heavy": false,
+ "P4_best_within_1_of_ROW": true,
+ "pass": false
+}
+✓ Witness: strong-outward-placement.witness.json  (1 assertions, all passed)
+/home/claude/qou/computations/probes/strong_outward_placement/strong-outward-placement.witness.json

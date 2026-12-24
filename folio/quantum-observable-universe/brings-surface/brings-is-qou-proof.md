@@ -1,57 +1,11 @@
-*Item (1).*
-The quantised coordinate ring $A = \mathcal{O}_q(\mathrm{SU}(2))$ is a
-Hopf algebra over $R[q, q^{-1}]$ with antipode $S$, counit $\varepsilon$,
-and the Haar state $h_q \colon A \to R$ furnishing a non-degenerate
-Nakayama-twisted Frobenius form $\int_A = h_q$ with $h_q(ab) = h_q(b\,\nu(a))$
-and bimodule self-duality $A^{\vee} \cong {}_1 A_\nu$ (non-degeneracy follows
-from the faithfulness of the Haar state for compact quantum groups, while
-categorical traces on representations remain untwisted via the ribbon element).  The category
-$\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$ is $R$-linear, rigid
-monoidal (duals given by contragredient representations), and the forgetful
-functor $\tau \colon \mathbf{C} \to R\text{-}\mathrm{Mod}$ is exact,
-faithful, and monoidal.  The Woronowicz left-covariant $3D$ differential
-calculus \cite{woronowicz1987-twisted-su2}
-$\Omega^1(A) = \ker(\varepsilon) / \ker(\varepsilon)^2$ is a
-$3$-dimensional $A$-bimodule in $\mathbf{C}$, providing the differential
-calculus axiom; the left-covariant (not bi-covariant) $3D$
-calculus of \cite{woronowicz1987-twisted-su2} is used throughout.
+Each item is one short computation; what ties them together is that they are data that the [definition](#def:quantum-observable-universe) and the [structural properties](#thm:qu-to-qou) of a quantum observable universe refer to, and the hypothesis $30 \in R^\times$ is what makes the arithmetic work over a general ring.
 
-*Item (2).*
-The adjoint object of $\mathbf{C}$ is $\mathrm{Ad}(A) \cong V_1$, the simple
-object of spin $1$ and dimension $3$
-([spin labels](#prop:spin-labels)).  The quantum Casimir acts on $V_j$ by
-$[j]_q[j+1]_q$, so its eigenvalues on $V_0 = \mathbf{1}$ and on $V_1$ differ by
-$[1]_q[2]_q - [0]_q[1]_q = [2]_q = q + q^{-1}$.  This difference is a unit
-whenever $q + q^{-1}$ is invertible; at $q = 1$ it equals $2$, a unit since
-$30 \in R^{\times}$.  An intertwiner
-$\mathbf{1} \to V_1$ commutes with the Casimir, hence is annihilated by this
-difference, and therefore vanishes.  Thus
-$\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$.  (The full adjoint coaction of
-$A$ on itself, by contrast, decomposes as
-$\bigoplus_j \mathrm{End}(V_j)$ and contains one trivial summand for each
-$j$; the observability condition concerns the adjoint object $V_1$, not this
-coaction.)
+*Item 1.* $30 = 2\cdot3\cdot5$, so a unit $30$ makes each of $2$, $3$, $5$ a unit (each divides a unit), hence also $6 = 2\cdot 3$ and $120 = 2^3\cdot3\cdot5$, the order of the automorphism group $S_5$ of $\Sigma_4$.
 
-*Item (3).*
-By [jet prolongation](#prop:jet-prolongation), each first-order jet space
-$J^1(A_n)$ is a split infinitesimal algebra extension of $A_n$ inside the
-tangent prolongation $T(A_n)$ (rather than a Frobenius--Hopf bialgebra),
-generating the :refterm[brane]{#brane} tower $\{A_n\}$.  Each transition
-$A_n \hookrightarrow A_{n+1}$ gives a central extension of gerbes banded by
-the centre $\mathcal{B} = Z(\mathrm{Aut}(A_n))$.  The obstruction class
-$\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$ exists by the standard gerbe
-classification theorem, verifying the :refterm[Quantum lifting condition]{#yekutieli-lifting-condition}
-([quantum lifting](#prop:yekutieli-lifting)).
+*Item 2.* A map $\varphi\colon V_0 \to V_1$ that intertwines the quantum Casimir satisfies $c_1\,\varphi(r) = \varphi(c_0\, r)$, where $c_j = [j]_q[j+1]_q$ is the Casimir scalar on $V_j$. Here $c_0 = [0]_q[1]_q = 0$ and $c_1 = [1]_q[2]_q = q + q^{-1}$, so $(c_1 - c_0)\,\varphi(1) = 0$ with $c_1 - c_0 = [2]_q$ a unit by hypothesis. Hence $\varphi(1) = 0$, and $\varphi(r) = r\,\varphi(1) = 0$ for all $r$. At $q = 1$ the gap is $2$, a unit by item 1.
 
-*Item (4).*
-The categorical Euler characteristic equals $-6$ on :refterm[Bring's surface]{#brings-surface}
-by ([Bring Euler-characteristic computation](#lem:brings-euler-characteristic)).
+*Item 3.* $\Sigma_4$ is the complete intersection of a linear, a quadric and a cubic hypersurface in $\mathbb{P}^4$. By adjunction its canonical bundle is $\mathcal{O}(1+2+3-5) = \mathcal{O}(1)$ restricted to the curve, of degree $1\cdot2\cdot3 = 6$, so $2g - 2 = 6$, $g = 4$ and $\chi = 2 - 2g = -6$, as in the [Euler-characteristic computation](#lem:brings-euler-characteristic).
 
-*Item (5).*
-A covering $\pi \colon \Sigma_4 \to \mathbb{P}(V) \cong \mathbb{P}^1$ of
-degree $4$ from the genus-$4$ source has total ramification
-$R_{\mathrm{tot}} = 14$ by
-([Riemann--Hurwitz for $\Sigma_4 \to \mathbb{P}(V)$](#lem:brings-riemann-hurwitz));
-the distribution of this ramification over $6$ branch points is the
-hypothesis of that lemma, compatible with two branch points of ramification contribution $3$ and four of contribution $2$, since $2 \cdot 3 + 4 \cdot 2 = 14$.
-$\square$
+*Item 4.* Riemann--Hurwitz for a degree-$4$ cover of $\mathbb{P}^1$ reads $2g - 2 = 4(2\cdot 0 - 2) + R_{\mathrm{tot}}$, so $R_{\mathrm{tot}} = 6 + 8 = 14$ ([Riemann--Hurwitz for $\Sigma_4\to\mathbb{P}(V)$](#lem:brings-riemann-hurwitz)).
+
+*Item 5.* Under the stated reading, the obstruction at level $n > 0$ vanishes exactly when $n \mid \chi = -6$, that is, when $n \mid 6$, and the positive divisors of $6$ are $1, 2, 3, 6$. $\square$

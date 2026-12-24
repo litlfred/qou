@@ -1,0 +1,12 @@
+{
+ "status": "unknown",
+ "searched": [
+  {
+   "where": "https://export.arxiv.org (abs page / OAI record)",
+   "result": "not reachable from the agent container (proxy refused export.arxiv.org, HTTP 403, 2026-12-04)",
+   "on": "2026-12-04"
+  }
+ ],
+ "note": "Licence not established. PDF not committed: it stays in litlfred/qou-private uploads/ (commit d98adc5f6db9, owner upload 2026-12-04; owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+ "written_by": "library intake thread 'Ingest the 13 uploaded papers into qou' (2026-12-04)"
+}

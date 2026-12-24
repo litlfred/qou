@@ -1,0 +1,2 @@
+AW base Q = q: alpha, beta solving (2.1)-(2.2) with B = D0 = D1 = 0: [{alpha: -h, beta: -1}, {alpha: -h, beta: 1}, {alpha: h, beta: -1}, {alpha: h, beta: 1}]
+AW base Q = 1/q: alpha, beta solving (2.1)-(2.2) with B = D0 = D1 = 0: [{alpha: -1/h, beta: -1}, {alpha: -1/h, beta: 1}, {alpha: 1/h, beta: -1}, {alpha: 1/h, beta: 1}]

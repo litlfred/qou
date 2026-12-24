@@ -1,0 +1,15 @@
+[PASS] C1 f_TFD(Z) in (0.90, 0.94): 0.91972, 0.90922, 0.92033, 0.92502, 0.9291
+[FAIL] C2 drift spread changes < 2 %: spread 0.1922 -> 0.1667
+[PASS] C2b 3H required c below q0^1.5 under TFD: index 1.2673 (was 2.0694)
+[PASS] C3 packing reading: 3H split in [-15 %, -5 %]: c = 1.36184, split -8.873 %
+[PASS] C4 equal-weight charge term is a function of T_z only: brute force n = 3..15 (all configurations); closed form (Q_tot^2 - sum Q_a^2)/2 for n = 3A, A <= 14
+[PASS] C5 two-body isovector term is x2 of one-body at n = 3: ratio 2
+[PASS] C5b x2 does not land within 1 % for every EM candidate: {'-0.36998': '7.816 %', '-0.61': '-10.74 %', '-0.72': '-19.25 %'}
+[PASS] C7a nucleon (S=T=1/2, symmetric) subspace has dimension 4: dim 4
+spin_flavour_swap {'S=1,T=1': '31/81', 'S=1,T=0': '-1/27', 'S=0,T=1': '-1/27', 'S=0,T=0': '7/9'}
+flavour_swap {'S=1,T=1': '5/9', 'S=1,T=0': '1/3', 'S=0,T=1': '5/9', 'S=0,T=0': '1/3'}
+spin_swap {'S=1,T=1': '5/9', 'S=1,T=0': '5/9', 'S=0,T=1': '1/3', 'S=0,T=0': '1/3'}
+[PASS] C7b spin-flavour swap = 1/4 + SS/9 + TT/9 + (100/81) SS TT, and (1,0) = (0,1) = -1/27: {'S=1,T=1': '31/81', 'S=1,T=0': '-1/27', 'S=0,T=1': '-1/27', 'S=0,T=0': '7/9'}
+[PASS] C6 Pauli map: flavour swap 1/3 (deuteron) vs 5/9; spin swap 5/9 (deuteron) vs 1/3: flavour 1/3, 5/9; spin 5/9, 1/3
+
+9/10 checks pass

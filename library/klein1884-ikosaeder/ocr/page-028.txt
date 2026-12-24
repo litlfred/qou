@@ -1,0 +1,49 @@
+und die Gruppentheorie. 19
+
+des Pentagondodekaeders*). Es finden sich also innerhalb der Iko-
+saedergruppe eo ipso jene 8 Rotationen von der Periode 3 vor, welche,
+zusammen mit den Drehungen der zu Grunde liegenden Vierergruppe,
+eine Tetraedergruppe ausmachen. — Noch wollen wir ausdrücklich
+constatiren, dass die 5 so gefundenen Tetraedergruppen gleich-
+berechtigt sind.
+
+Indem wir wieder den Beweis übergehen, dass es ausser den auf-
+gezählten keine weiteren Untergruppen der Ikosaedergruppe giebt,
+gedenken wir nur noch des Isomorphismus, der sich für die Ikosaeder-
+gruppe aus der Existenz der besprochenen 5 rechtwinkeligen Tripel
+ergiebt. Es zeigt sich, dass bei jeder Drehung von der Periode 5 diese
+Tripel je in bestimmter Reihenfolge eyelisch vertauscht werden. Bei
+jeder Drehung von der Periode 3 dagegen bleiben 2 der Tripel un-
+geändert, und nur die anderen 3 vertauschen sich im Cyelus. Endlich
+ergiebt sich, dass bei jeder Drehung von der Periode 2 eins der Tripel
+ungeändert bleibt, während die anderen 4 sich paarweise vertauschen.
+Auf solche Art erweist sich die Gruppe der 60 Ikosaederdrehungen mit
+der Gruppe der 60 geraden Vertauschungen von 5 Dingen holoedrisch
+isomorph.
+
+Wir hätten natürlich, hier wie in den früheren Fällen, den jedes-
+maligen Isomorphismus unserer Gruppen mit gewissen Gruppen von
+Buchstabenvertauschungen voranstellen und dann die Resultate, welche
+man betreffs letzterer Gruppen in den Lehrbüchern findet, auf erstere
+übertragen können. Nun wir unsere Gruppen direct, d.h. an den
+Figuren selbst, untersucht haben, wird es eine nützliche Uebung sein,
+die von uns gewonnenen Ergebnisse mit den für die isomorphen Gruppen
+bekannten Eigenschaften zu vergleichen.
+
+$ 9. Weber die Symmetrieebenen unserer Configurationen.
+
+Für den weiteren Fortgang unserer Entwicklungen ist es nützlich,
+die jedesmaligen Symmetrieebenen unserer Configurationen zu construiren,
+d. h. diejenigen Ebenen, hinsichtlich deren die Configuration ihr eigenes
+Spiegelbild ist, und dann die Kugeltheilung in Betracht zu ziehen, welche
+durch diese Ebenen vermittelt wird.
+
+Beim Dieder können wir ausser der Aequatorebene noch n weitere
+Symmetrieebenen construiren, nämlich diejenigen Ebenen, welche ausser
+der Hauptaxe noch je eine Nebenaxe enthalten. Durch diese (n + 1)
+
+*) Man sieht gelegentlich (in älteren Sammlungen) Modelle von 5 Würfeln,
+die sich derart durchdringen, dass ihre 5-8 = 40 Ecken paarweise zusammen-
+fallen und die 20 Ecken eines Pentagondodekaeders vorstellen.
+
+2*

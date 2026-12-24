@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "andersen1992",
+  "type": "article-journal",
+  "title": "Tensor products of quantized tilting modules",
+  "author": [
+    {
+      "family": "Andersen",
+      "given": "Henning Haahr"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "URL": "https://link.springer.com/article/10.1007/BF02096627",
+  "volume": "149",
+  "page": "149-159"
+}

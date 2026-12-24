@@ -27,19 +27,19 @@ Output: nv-pslq-extended-basis.witness.json
 """
 from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import json
 import math
 import time
 from pathlib import Path
 from datetime import datetime, timezone
 import mpmath as mp
 
-from q_parameter import q_at
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
 
 def main():
     DPS = 1100
-    mp.mp.dps = DPS
+    set_compute_dps(DPS)
 
     # --- substrate parameter ---------------------------------------------------
     q = q_at(DPS - 50)
@@ -135,12 +135,13 @@ def main():
         t0 = time.time()
         try:
             tol = mp.mpf(10) ** (-tol_dps)
+            # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
             rel = mp.pslq(values, tol=tol, maxcoeff=10**30)
             dt = time.time() - t0
             if rel is None:
                 print(f"  no relation  ({dt:.2f}s)")
                 relations.append({"tol_dps": tol_dps, "relation": None,
-                                  "walltime_s": dt})
+                                  "walltime_s": f"{dt:.6f}"})
                 continue
             terms = [(int(c), lab) for c, lab in zip(rel, labels) if c != 0]
             check = sum(c * v for c, v in zip(rel, values))
@@ -162,7 +163,7 @@ def main():
                 "relation":      terms,
                 "max_abs_coef":  max(abs(c) for c, _ in terms),
                 "residual":      mp.nstr(abs(check), 12),
-                "walltime_s":    dt,
+                "walltime_s":    f"{dt:.6f}",
             })
         except Exception as e:
             print(f"  EXCEPTION: {e}")
@@ -243,17 +244,22 @@ def main():
     }
 
     out_path = Path(__file__).parent / "nv-pslq-extended-basis.witness.json"
-    with open(out_path, "w", encoding="utf-8") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        out.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            out, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(out, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    out.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        out, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_path,
+        out,
+        indent=2,
+        ensure_ascii=True,
+    )
     print()
     print(f"Conclusion: {conclusion}")
     print(verdict)

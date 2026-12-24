@@ -1,0 +1,116 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-13T17:28:12.039586+00:00",
+  "commitSha": "e462b42521e5e86b4f69679aba13023357235034",
+  "assertions": [
+    {
+      "name": "prediction_P37",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D20"
+    },
+    {
+      "name": "prediction_P38",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D20"
+    },
+    {
+      "name": "prediction_P39",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D20"
+    },
+    {
+      "name": "prediction_P40",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D20"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 7,
+  "computation": "shell-coulomb-attribution-half-c-gap",
+  "scriptFile": "half_c_gap_probe.py",
+  "scriptHash": "836ced1f59d5",
+  "scriptCommitSha": "530978388ee07c9c0dd6acaf33af34278fcaf985",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/half_c_gap_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/half_c_gap_probe.py"
+  },
+  "description": "D20: S2n drop G(N) at N = 20, 28, 50, 82, 126 with the D19 k = 2 shell term at l.s coefficient C = -(q0-1), -(q0-1)/2 and 0; AME2020 comparison only; nothing wired.",
+  "data": {
+    "G_MeV": {
+      "AME": {
+        "20": "6.3768458",
+        "28": "5.1081094",
+        "50": "4.49240866667",
+        "82": "4.4744906",
+        "126": "3.62538943333"
+      },
+      "PROD": {
+        "20": "13.2139215",
+        "28": "9.909704",
+        "50": "-0.763360222222",
+        "82": "-0.275653",
+        "126": "4.2583685"
+      },
+      "H1_C_full": {
+        "20": "22.1131141851",
+        "28": "12.2171364893",
+        "50": "3.02354327525",
+        "82": "4.82500191179",
+        "126": "8.48829469884"
+      },
+      "H2_C_half": {
+        "20": "22.8471463259",
+        "28": "10.8486085501",
+        "50": "1.30930175893",
+        "82": "2.45519972219",
+        "126": "7.31215642039"
+      },
+      "H0_C_zero": {
+        "20": "23.7718231204",
+        "28": "7.90278321067",
+        "50": "-1.89343019783",
+        "82": "-1.00916980114",
+        "126": "3.74252412516"
+      }
+    },
+    "C_arms": {
+      "H1_C_full": "-0.109978582751",
+      "H2_C_half": "-0.0549892913757",
+      "H0_C_zero": "0.0"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -10,61 +10,105 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Algebraic Hoefsmit Seminormal Weights & Symmetric Quadratic Block (`[Field K]`, `0` `Real.sqrt`)
+# Algebraic Hoefsmit Seminormal Weights & Symmetric Quadratic Block (`[CommRing K]`, `0` `Real.sqrt`)
 
 -- Ref: [hoefsmit1974] P. N. Hoefsmit, *Representations of Hecke algebras of finite groups with
 --   BN-pairs of classical type*, Ph.D. thesis, Univ. British Columbia (1974), §2.2.
 
-Pure `[Field K]` and strict-ordered-field formalisation (`0` `ℝ`/`ℂ` imports, `0` `Real.sqrt`,
-`0 sorry`) of Hoefsmit's axial-distance weights:
+Commutative-ring (`q : Kˣ`, `Ring.inverse` for division) and strict-ordered-ring formalisation
+(`0` `ℝ`/`ℂ` imports, `0` `Real.sqrt`, `0 sorry`) of Hoefsmit's axial-distance weights; over a
+field every unit hypothesis below is the old nonvanishing one:
 
 * `hAField ρ q = (q - q⁻¹) / (1 - q^{-2ρ})`, `hA'Field ρ q = (q - q⁻¹) / (1 - q^{2ρ})`, and
   the rational squared off-diagonal weight `hBSqField ρ q = hAField ρ q * hA'Field ρ q + 1`.
-* `hAField_add_hA'Field`: `hAField ρ q + hA'Field ρ q = q - q⁻¹` for `q ≠ 0` and `q^{2ρ} ≠ 1`.
+* `hAField_add_hA'Field`: `hAField ρ q + hA'Field ρ q = q - q⁻¹` when `1 - q^{2ρ}` is a unit.
 * `hoefsmitBlock_quadratic_and_intertwine`: over **any `[CommRing R]`** and any root `b : R`
   satisfying `b² = a * a' + 1` with `a + a' = h`, the `2 × 2` symmetric Hoefsmit matrix
   `!![a, b; b, a']` satisfies the Hecke quadratic relation `H² = h • H + 1` and intertwines
   Young's rational seminormal block `!![a, 1; a a' + 1, a']` via `diag(b, 1)`.
 * `hBSqField_m2_pos`, `hBSqField_m3_pos`, `hBSqField_m4_pos`: strict positivity `0 < hBSqField ρ q`
-  at the `(4,2)` axial distances `ρ = -2, -3, -4` over any strict ordered field `K` (`1 < q`).
+  at the `(4,2)` axial distances `ρ = -2, -3, -4` over any strict ordered comm ring `K` (`1 < q`,
+  `1 - q^{-2ρ}` a unit).
 
-The `Real.sqrt` instantiation on `(4,2)` lives behind
-`QOU/Transcendental/MassTheory/HoefsmitOrth42Real.lean`.
+The orthogonal form on `(4,2)` with `b = √|aa′ + 1|` lives in `QOU/Core/HeckeBlockHoefsmitOrth42.lean`,
+over any ordered field with square roots of nonnegatives (`QOU.Core.EuclideanSqrt`).
 -/
 
 set_option autoImplicit false
 
 namespace QOU.Mass.HoefsmitAlgebraic
 
-/-- Hoefsmit's diagonal entry `a = (q - q⁻¹) / (1 - q^{-2ρ})` over any field `K`. -/
-def hAField {K : Type*} [Field K] (ρ : ℤ) (q : K) : K :=
-  (q - q⁻¹) / (1 - q ^ (-2 * ρ))
+/-- Hoefsmit's diagonal entry `a = (q - q⁻¹) / (1 - q^{-2ρ})` (`q` a unit; `Ring.inverse`). -/
+noncomputable def hAField {K : Type*} [CommRing K] (ρ : ℤ) (q : Kˣ) : K :=
+  ((q : K) - ↑q⁻¹) * Ring.inverse (1 - ((q ^ (-2 * ρ) : Kˣ) : K))
 
-/-- Hoefsmit's paired diagonal entry `a' = (q - q⁻¹) / (1 - q^{2ρ})` over any field `K`. -/
-def hA'Field {K : Type*} [Field K] (ρ : ℤ) (q : K) : K :=
-  (q - q⁻¹) / (1 - q ^ (2 * ρ))
+/-- Hoefsmit's paired diagonal entry `a' = (q - q⁻¹) / (1 - q^{2ρ})` (`Ring.inverse`). -/
+noncomputable def hA'Field {K : Type*} [CommRing K] (ρ : ℤ) (q : Kˣ) : K :=
+  ((q : K) - ↑q⁻¹) * Ring.inverse (1 - ((q ^ (2 * ρ) : Kˣ) : K))
 
-/-- Hoefsmit's rational squared off-diagonal weight `b² = a a' + 1` over any field `K`. -/
-def hBSqField {K : Type*} [Field K] (ρ : ℤ) (q : K) : K :=
+/-- Hoefsmit's rational squared off-diagonal weight `b² = a a' + 1`. -/
+noncomputable def hBSqField {K : Type*} [CommRing K] (ρ : ℤ) (q : Kˣ) : K :=
   hAField ρ q * hA'Field ρ q + 1
 
-/-- Trace identity `a + a' = q - q⁻¹` over any field `K` (`q ≠ 0`, `1 - q^{2ρ} ≠ 0`). -/
-theorem hAField_add_hA'Field {K : Type*} [Field K] (ρ : ℤ) {q : K}
-    (hq0 : q ≠ 0) (hρ : 1 - q ^ (2 * ρ) ≠ 0) :
-    hAField ρ q + hA'Field ρ q = q - q⁻¹ := by
+/-- `(1 - v⁻¹)⁻¹ = -v (1 - v)⁻¹` for a unit `v`, unconditionally (both sides are `0` when
+`1 - v` is not a unit). -/
+private theorem inverse_one_sub_inv {K : Type*} [CommRing K] (v : Kˣ) :
+    Ring.inverse (1 - (↑v⁻¹ : K)) = -(v : K) * Ring.inverse (1 - (v : K)) := by
+  have e : (v : K) * ↑v⁻¹ = 1 := v.mul_inv
+  have h1 : (1 : K) - ↑v⁻¹ = (1 - (v : K)) * ↑(-v⁻¹) := by
+    rw [Units.val_neg]; linear_combination (-1 : K) * e
+  rw [h1, Ring.mul_inverse_rev, Ring.inverse_unit, inv_neg, inv_inv, Units.val_neg]
+
+/-- Trace identity `a + a' = q - q⁻¹` (`1 - q^{2ρ}` a unit). -/
+theorem hAField_add_hA'Field {K : Type*} [CommRing K] (ρ : ℤ) (q : Kˣ)
+    (hρ : IsUnit (1 - ((q ^ (2 * ρ) : Kˣ) : K))) :
+    hAField ρ q + hA'Field ρ q = (q : K) - ↑q⁻¹ := by
   unfold hAField hA'Field
-  rw [show -2 * ρ = -(2 * ρ) by ring, zpow_neg]
-  set u : K := q ^ (2 * ρ)
-  have hu0 : u ≠ 0 := zpow_ne_zero (2 * ρ) hq0
-  have hu1 : 1 - u ≠ 0 := hρ
-  have hm : 1 - u⁻¹ ≠ 0 := by
-    intro h0
-    exact hu1 (by
-      have h1 : u⁻¹ = 1 := (sub_eq_zero.mp h0).symm
-      rw [inv_eq_one.mp h1, sub_self])
-  rw [div_add_div _ _ hm hu1, div_eq_iff (mul_ne_zero hm hu1)]
-  field_simp [hq0, hu0]
-  ring
+  rw [show -2 * ρ = -(2 * ρ) by ring, zpow_neg, inverse_one_sub_inv]
+  have e := Ring.mul_inverse_cancel _ hρ
+  linear_combination ((q : K) - ↑q⁻¹) * e
+
+/-- For `ρ = -n`: `b² = 1 - (q - q⁻¹)² q^{2n} ((1 - q^{2n})⁻¹)²`. -/
+private theorem hBSqField_neg_nat {K : Type*} [CommRing K] (n : ℕ) (q : Kˣ) :
+    hBSqField (-(n : ℤ)) q =
+      ((q : K) - ↑q⁻¹) * Ring.inverse (1 - (q : K) ^ (2 * n)) *
+        (((q : K) - ↑q⁻¹) * (-((q : K) ^ (2 * n)) * Ring.inverse (1 - (q : K) ^ (2 * n)))) + 1 := by
+  unfold hBSqField hAField hA'Field
+  rw [show -2 * -(n : ℤ) = ((2 * n : ℕ) : ℤ) by push_cast; ring,
+    show 2 * -(n : ℤ) = -((2 * n : ℕ) : ℤ) by push_cast; ring, zpow_neg, zpow_natCast,
+    inverse_one_sub_inv, Units.val_pow_eq_pow_val]
+
+/-- `0 < x⁻¹` for a positive unit `x` of a strict ordered comm ring. -/
+private theorem inverse_pos_of_isUnit {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {x : K} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  have e := Ring.mul_inverse_cancel x hu
+  by_contra h
+  push_neg at h
+  nlinarith
+
+/-- Cleared form of `b²` at `ρ = -n`: if `(q² - 1)² D = (1 - q^{2n})²` and `N = D - q^{2n-2}`
+then `b² · D = N` (`1 - q^{2n}` a unit). -/
+private theorem hBSqField_neg_nat_mul {K : Type*} [CommRing K] (n : ℕ) (q : Kˣ)
+    (h : IsUnit (1 - (q : K) ^ (2 * (n + 1)))) (D N : K)
+    (hD : ((q : K) ^ 2 - 1) ^ 2 * D = (1 - (q : K) ^ (2 * (n + 1))) ^ 2)
+    (hN : N = D - (q : K) ^ (2 * n)) :
+    hBSqField (-((n + 1 : ℕ) : ℤ)) q * D = N := by
+  rw [hBSqField_neg_nat, hN]
+  have hqu : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hJ := Ring.mul_inverse_cancel _ h
+  have hk : (q : K) ^ (2 * (n + 1)) = (q : K) ^ (2 * n) * (q : K) ^ 2 := by ring
+  rw [hk] at hJ hD ⊢
+  generalize Ring.inverse (1 - (q : K) ^ (2 * n) * (q : K) ^ 2) = J at *
+  have hsq : ((q : K) ^ 2 - 1) ^ 2 * D * J ^ 2 = 1 := by
+    rw [hD]; linear_combination ((1 - (q : K) ^ (2 * n) * (q : K) ^ 2) * J + 1) * hJ
+  generalize (q : K) ^ (2 * n) = P at *
+  generalize (↑q⁻¹ : K) = u at *
+  linear_combination (-P) * hsq + J ^ 2 * D * P * (2 * (q : K) ^ 2 - (q : K) * u - 1) * hqu
+
+/-- From `b² · D = N` with `D` a unit: `b² = N · D⁻¹`. -/
+private theorem eq_mul_inverse_of_mul_eq {K : Type*} [CommRing K] {b D N : K} (hu : IsUnit D)
+    (h : b * D = N) : b = N * Ring.inverse D := by
+  rw [← h, mul_assoc, Ring.mul_inverse_cancel _ hu, mul_one]
 
 /-- Symmetric `2 × 2` Hoefsmit block `!![a, b; b, a']` for any root `b` of `b² = a a' + 1`. -/
 def hoefsmitBlock {R : Type*} [CommRing R] (a a' b : R) : Matrix (Fin 2) (Fin 2) R :=
@@ -104,116 +148,81 @@ theorem hoefsmitBlock_quadratic_and_intertwine {R : Type*} [CommRing R]
     · simp [hoefsmitBlock, youngBlock, Matrix.mul_apply, Matrix.diagonal]
 
 /-- Exact cyclotomic formula & strict positivity of `hBSqField (-2) q` for `1 < q` over any strict
-ordered field `K`. -/
-theorem hBSqField_m2_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 1 < q) :
-    hBSqField (-2) q = (q ^ 2 - q + 1) * (q ^ 2 + q + 1) / (q ^ 2 + 1) ^ 2 ∧
+ordered comm ring `K` (`1 - q⁴` a unit; automatic over a field). -/
+theorem hBSqField_m2_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (q : Kˣ) (hq : 1 < (q : K)) (h4 : IsUnit (1 - (q : K) ^ 4)) :
+    hBSqField (-2) q =
+        ((q : K) ^ 2 - q + 1) * ((q : K) ^ 2 + q + 1) * Ring.inverse (((q : K) ^ 2 + 1) ^ 2) ∧
       0 < hBSqField (-2) q := by
-  have hq0 : q ≠ 0 := by positivity
-  have hq4 : (1 : K) < q ^ 4 := one_lt_pow₀ hq (by decide : 4 ≠ 0)
-  have hm4 : 1 - q ^ 4 ≠ 0 := by linarith
-  have hp4 : 1 - (q ^ 4)⁻¹ ≠ 0 := by have := inv_lt_one_of_one_lt₀ hq4; linarith
-  have hf1 : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (q - 1)]
-  have hf2 : 0 < q ^ 2 + q + 1 := by positivity
-  have hf3 : 0 < (q ^ 2 + 1) ^ 2 := by positivity
-  have hd : q ^ 2 + 1 ≠ 0 := by positivity
-  have ha : hAField (-2) q = -1 / (q * (q ^ 2 + 1)) := by
-    unfold hAField
-    rw [show (-2 : ℤ) * (-2) = (4 : ℕ) by norm_num, zpow_natCast,
-      div_eq_div_iff hm4 (mul_ne_zero hq0 hd)]
-    field_simp [hq0]
-    ring
-  have ha' : hA'Field (-2) q = q ^ 3 / (q ^ 2 + 1) := by
-    unfold hA'Field
-    rw [show (2 : ℤ) * (-2) = -(4 : ℕ) by norm_num, zpow_neg, zpow_natCast,
-      div_eq_div_iff hp4 hd]
-    field_simp [hq0]
-    ring
-  have heq : hBSqField (-2) q = (q ^ 2 - q + 1) * (q ^ 2 + q + 1) / (q ^ 2 + 1) ^ 2 := by
-    unfold hBSqField
-    have hden0 : (q * (q ^ 2 + 1)) * (q ^ 2 + 1) ≠ 0 := mul_ne_zero (mul_ne_zero hq0 hd) hd
-    rw [ha, ha', div_mul_div_comm, add_comm, one_add_div hden0, div_eq_div_iff hden0 hf3.ne']
-    ring
-  exact ⟨heq, heq ▸ div_pos (mul_pos hf1 hf2) hf3⟩
+  have hD : IsUnit (((q : K) ^ 2 + 1) ^ 2) := by
+    have h : (1 : K) - (q : K) ^ 4 = (1 - (q : K) ^ 2) * ((q : K) ^ 2 + 1) := by ring
+    exact (isUnit_of_mul_isUnit_right (h ▸ h4)).pow 2
+  have hc := hBSqField_neg_nat_mul 1 q (by simpa using h4) (((q : K) ^ 2 + 1) ^ 2)
+    (((q : K) ^ 2 - q + 1) * ((q : K) ^ 2 + q + 1)) (by ring) (by ring)
+  have heq := eq_mul_inverse_of_mul_eq hD hc
+  refine ⟨by simpa using heq, ?_⟩
+  have h1 : (0 : K) < q := by linarith
+  have hf1 : (0 : K) < (q : K) ^ 2 - q + 1 := by nlinarith [sq_nonneg ((q : K) - 1)]
+  have hf2 : (0 : K) < (q : K) ^ 2 + q + 1 := by positivity
+  have hd : (0 : K) < ((q : K) ^ 2 + 1) ^ 2 := by positivity
+  rw [show (-2 : ℤ) = -((1 + 1 : ℕ) : ℤ) by norm_num, heq]
+  exact mul_pos (mul_pos hf1 hf2) (inverse_pos_of_isUnit hd hD)
 
 /-- Exact cyclotomic formula & strict positivity of `hBSqField (-3) q` for `1 < q` over any strict
-ordered field `K`. -/
-theorem hBSqField_m3_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 1 < q) :
+ordered comm ring `K` (`1 - q⁶` a unit; automatic over a field). -/
+theorem hBSqField_m3_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (q : Kˣ) (hq : 1 < (q : K)) (h6 : IsUnit (1 - (q : K) ^ 6)) :
     hBSqField (-3) q =
-        (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / ((q ^ 2 - q + 1) ^ 2 * (q ^ 2 + q + 1) ^ 2) ∧
+        ((q : K) ^ 2 + 1) ^ 2 * ((q : K) ^ 4 + 1) *
+          Ring.inverse (((q : K) ^ 2 - q + 1) ^ 2 * ((q : K) ^ 2 + q + 1) ^ 2) ∧
       0 < hBSqField (-3) q := by
-  have hq0 : q ≠ 0 := by positivity
-  have hq6 : (1 : K) < q ^ 6 := one_lt_pow₀ hq (by decide : 6 ≠ 0)
-  have hm6 : 1 - q ^ 6 ≠ 0 := by linarith
-  have hp6 : 1 - (q ^ 6)⁻¹ ≠ 0 := by have := inv_lt_one_of_one_lt₀ hq6; linarith
-  have hf1 : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (q - 1)]
-  have hf2 : 0 < q ^ 2 + q + 1 := by positivity
-  have hnum : 0 < (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) := by positivity
-  have hden : 0 < (q ^ 2 - q + 1) ^ 2 * (q ^ 2 + q + 1) ^ 2 := by positivity
-  have hd3 : (q ^ 2 - q + 1) * (q ^ 2 + q + 1) ≠ 0 := mul_ne_zero hf1.ne' hf2.ne'
-  have ha : hAField (-3) q = -1 / (q * ((q ^ 2 - q + 1) * (q ^ 2 + q + 1))) := by
-    unfold hAField
-    rw [show (-2 : ℤ) * (-3) = (6 : ℕ) by norm_num, zpow_natCast,
-      div_eq_div_iff hm6 (mul_ne_zero hq0 hd3)]
-    field_simp [hq0]
-    ring
-  have ha' : hA'Field (-3) q = q ^ 5 / ((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
-    unfold hA'Field
-    rw [show (2 : ℤ) * (-3) = -(6 : ℕ) by norm_num, zpow_neg, zpow_natCast,
-      div_eq_div_iff hp6 hd3]
-    field_simp [hq0]
-    ring
-  have heq : hBSqField (-3) q =
-      (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / ((q ^ 2 - q + 1) ^ 2 * (q ^ 2 + q + 1) ^ 2) := by
-    unfold hBSqField
-    have hden0 : (q * ((q ^ 2 - q + 1) * (q ^ 2 + q + 1))) *
-        ((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) ≠ 0 :=
-      mul_ne_zero (mul_ne_zero hq0 hd3) hd3
-    rw [ha, ha', div_mul_div_comm, add_comm, one_add_div hden0, div_eq_div_iff hden0 hden.ne']
-    ring
-  exact ⟨heq, heq ▸ div_pos hnum hden⟩
+  have hD : IsUnit (((q : K) ^ 2 - q + 1) ^ 2 * ((q : K) ^ 2 + q + 1) ^ 2) := by
+    have h : (1 : K) - (q : K) ^ 6 =
+        (1 - (q : K) ^ 2) * (((q : K) ^ 2 - q + 1) * ((q : K) ^ 2 + q + 1)) := by ring
+    have := (isUnit_of_mul_isUnit_right (h ▸ h6)).pow 2
+    rwa [mul_pow] at this
+  have hc := hBSqField_neg_nat_mul 2 q (by simpa using h6)
+    (((q : K) ^ 2 - q + 1) ^ 2 * ((q : K) ^ 2 + q + 1) ^ 2)
+    (((q : K) ^ 2 + 1) ^ 2 * ((q : K) ^ 4 + 1)) (by ring) (by ring)
+  have heq := eq_mul_inverse_of_mul_eq hD hc
+  refine ⟨by simpa using heq, ?_⟩
+  have h1 : (0 : K) < q := by linarith
+  have hf1 : (0 : K) < (q : K) ^ 2 - q + 1 := by nlinarith [sq_nonneg ((q : K) - 1)]
+  have hf2 : (0 : K) < (q : K) ^ 2 + q + 1 := by positivity
+  have hd : (0 : K) < ((q : K) ^ 2 - q + 1) ^ 2 * ((q : K) ^ 2 + q + 1) ^ 2 := by positivity
+  have hn : (0 : K) < ((q : K) ^ 2 + 1) ^ 2 * ((q : K) ^ 4 + 1) := by positivity
+  rw [show (-3 : ℤ) = -((2 + 1 : ℕ) : ℤ) by norm_num, heq]
+  exact mul_pos hn (inverse_pos_of_isUnit hd hD)
 
 /-- Exact cyclotomic formula & strict positivity of `hBSqField (-4) q` for `1 < q` over any strict
-ordered field `K`. -/
-theorem hBSqField_m4_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 1 < q) :
+ordered comm ring `K` (`1 - q⁸` a unit; automatic over a field). -/
+theorem hBSqField_m4_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (q : Kˣ) (hq : 1 < (q : K)) (h8 : IsUnit (1 - (q : K) ^ 8)) :
     hBSqField (-4) q =
-        (q ^ 2 - q + 1) * (q ^ 2 + q + 1) * (q ^ 4 - q ^ 3 + q ^ 2 - q + 1) *
-          (q ^ 4 + q ^ 3 + q ^ 2 + q + 1) / ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) ^ 2) ∧
+        ((q : K) ^ 2 - q + 1) * ((q : K) ^ 2 + q + 1) * ((q : K) ^ 4 - q ^ 3 + q ^ 2 - q + 1) *
+          ((q : K) ^ 4 + q ^ 3 + q ^ 2 + q + 1) *
+            Ring.inverse (((q : K) ^ 2 + 1) ^ 2 * ((q : K) ^ 4 + 1) ^ 2) ∧
       0 < hBSqField (-4) q := by
-  have hq0 : q ≠ 0 := by positivity
-  have hq8 : (1 : K) < q ^ 8 := one_lt_pow₀ hq (by decide : 8 ≠ 0)
-  have hm8 : 1 - q ^ 8 ≠ 0 := by linarith
-  have hp8 : 1 - (q ^ 8)⁻¹ ≠ 0 := by have := inv_lt_one_of_one_lt₀ hq8; linarith
-  have hf1 : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (q - 1)]
-  have hf2 : 0 < q ^ 2 + q + 1 := by positivity
-  have hf3 : 0 < q ^ 4 - q ^ 3 + q ^ 2 - q + 1 := by
-    nlinarith [mul_pos (show (0 : K) < q ^ 3 by positivity) (show (0 : K) < q - 1 by linarith),
-      sq_nonneg (q - 1)]
-  have hf4 : 0 < q ^ 4 + q ^ 3 + q ^ 2 + q + 1 := by positivity
-  have hden : 0 < (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) ^ 2 := by positivity
-  have hd4 : (q ^ 2 + 1) * (q ^ 4 + 1) ≠ 0 := by positivity
-  have ha : hAField (-4) q = -1 / (q * ((q ^ 2 + 1) * (q ^ 4 + 1))) := by
-    unfold hAField
-    rw [show (-2 : ℤ) * (-4) = (8 : ℕ) by norm_num, zpow_natCast,
-      div_eq_div_iff hm8 (mul_ne_zero hq0 hd4)]
-    field_simp [hq0]
-    ring
-  have ha' : hA'Field (-4) q = q ^ 7 / ((q ^ 2 + 1) * (q ^ 4 + 1)) := by
-    unfold hA'Field
-    rw [show (2 : ℤ) * (-4) = -(8 : ℕ) by norm_num, zpow_neg, zpow_natCast,
-      div_eq_div_iff hp8 hd4]
-    field_simp [hq0]
-    ring
-  have heq : hBSqField (-4) q =
-      (q ^ 2 - q + 1) * (q ^ 2 + q + 1) * (q ^ 4 - q ^ 3 + q ^ 2 - q + 1) *
-        (q ^ 4 + q ^ 3 + q ^ 2 + q + 1) / ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) ^ 2) := by
-    unfold hBSqField
-    have hden0 : (q * ((q ^ 2 + 1) * (q ^ 4 + 1))) * ((q ^ 2 + 1) * (q ^ 4 + 1)) ≠ 0 :=
-      mul_ne_zero (mul_ne_zero hq0 hd4) hd4
-    rw [ha, ha', div_mul_div_comm, add_comm, one_add_div hden0, div_eq_div_iff hden0 hden.ne']
-    ring
-  exact ⟨heq, heq ▸ div_pos (mul_pos (mul_pos (mul_pos hf1 hf2) hf3) hf4) hden⟩
+  have hD : IsUnit (((q : K) ^ 2 + 1) ^ 2 * ((q : K) ^ 4 + 1) ^ 2) := by
+    have h : (1 : K) - (q : K) ^ 8 =
+        (1 - (q : K) ^ 2) * (((q : K) ^ 2 + 1) * ((q : K) ^ 4 + 1)) := by ring
+    have := (isUnit_of_mul_isUnit_right (h ▸ h8)).pow 2
+    rwa [mul_pow] at this
+  have hc := hBSqField_neg_nat_mul 3 q (by simpa using h8)
+    (((q : K) ^ 2 + 1) ^ 2 * ((q : K) ^ 4 + 1) ^ 2)
+    (((q : K) ^ 2 - q + 1) * ((q : K) ^ 2 + q + 1) * ((q : K) ^ 4 - q ^ 3 + q ^ 2 - q + 1) *
+      ((q : K) ^ 4 + q ^ 3 + q ^ 2 + q + 1)) (by ring) (by ring)
+  have heq := eq_mul_inverse_of_mul_eq hD hc
+  refine ⟨by simpa using heq, ?_⟩
+  have h1 : (0 : K) < q := by linarith
+  have hf1 : (0 : K) < (q : K) ^ 2 - q + 1 := by nlinarith [sq_nonneg ((q : K) - 1)]
+  have hf2 : (0 : K) < (q : K) ^ 2 + q + 1 := by positivity
+  have hf3 : (0 : K) < (q : K) ^ 4 - q ^ 3 + q ^ 2 - q + 1 := by
+    nlinarith [mul_pos (show (0 : K) < (q : K) ^ 3 by positivity)
+      (show (0 : K) < (q : K) - 1 by linarith), sq_nonneg ((q : K) - 1)]
+  have hf4 : (0 : K) < (q : K) ^ 4 + q ^ 3 + q ^ 2 + q + 1 := by positivity
+  have hd : (0 : K) < ((q : K) ^ 2 + 1) ^ 2 * ((q : K) ^ 4 + 1) ^ 2 := by positivity
+  rw [show (-4 : ℤ) = -((3 + 1 : ℕ) : ℤ) by norm_num, heq]
+  exact mul_pos (mul_pos (mul_pos (mul_pos hf1 hf2) hf3) hf4) (inverse_pos_of_isUnit hd hD)
 
 end QOU.Mass.HoefsmitAlgebraic

@@ -1,0 +1,18 @@
+subgroup, order, dim fixed space in M (nonzero classes = 3^dim - 1)
+C2 (01)                   2  dim=2  nonzero=8
+C2 (01)(23)               2  dim=4  nonzero=80
+C3                        3  dim=4  nonzero=80
+C4                        4  dim=2  nonzero=8
+C5                        5  dim=0  nonzero=0
+C6=<(012)(34)>            6  dim=2  nonzero=8
+V4 normal in A4           4  dim=2  nonzero=8
+V4 {(01),(23)}            4  dim=0  nonzero=0
+S3 on {0,1,2}             6  dim=0  nonzero=0
+S3tw=(S3xS2)^A5           6  dim=2  nonzero=8
+A4                       12  dim=2  nonzero=8
+S4                       24  dim=0  nonzero=0
+S3xS2                    12  dim=0  nonzero=0
+D5                       10  dim=0  nonzero=0
+F20                      20  dim=0  nonzero=0
+A5                       60  dim=0  nonzero=0
+S5                      120  dim=0  nonzero=0

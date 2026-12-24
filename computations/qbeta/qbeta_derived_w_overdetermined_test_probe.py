@@ -99,7 +99,6 @@ Case C and would settle it at n = 9; that is the next step, not a result here.
 """
 from __future__ import annotations
 
-import json
 import os
 import subprocess
 import sys
@@ -112,9 +111,11 @@ import pyhecke_native as ph
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "computations"))
+sys.path.insert(0, str(ROOT / "computations" / "substrate"))
+from _precision import set_compute_dps  # noqa: E402
 
 DPS = 40
-mp.mp.dps = DPS
+set_compute_dps(max(DPS, mp.mp.dps))
 Q0S = "1.1099785827513808075916690956107688798744991218736"
 Q0 = mp.mpf(Q0S)
 H = Q0 - 1 / Q0
@@ -191,7 +192,7 @@ def main() -> int:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name}: {computed!r}")
         return ok
 
-    from mass_at_3A_proper import atom_braid_word_3A
+    from mass_at_3A_proper import atom_braid_word_3A, jones_wenzl_weight
     from experimental_constants import Q_NEUTRON_MEV as _QB
     QB = mp.mpf(str(_QB))
     print(f"Q_beta(n) = {mp.nstr(QB, 12)} MeV   (binding_canonical's scale)")
@@ -203,132 +204,70 @@ def main() -> int:
     prepared = {}
     for name, (Z, N, B) in ATOMS.items():
         n = 3 * (Z + N)
-        ta = expand(atom_braid_word_3A(Z, N, include_inter=True, q=Q0))
-        tf = expand(atom_braid_word_3A(Z, N, include_inter=False, q=Q0))
-        if len(ta) > max_terms:
-            print(f"{name:<5}{n:>4}{len(ta):>7}   skipped (over QOU_MAX_TERMS)")
+        la = atom_braid_word_3A(Z, N, include_inter=True, q=Q0)
+        lf = atom_braid_word_3A(Z, N, include_inter=False, q=Q0)
+        n_terms = len(expand(la))
+        if n_terms > max_terms:
+            print(f"{name:<5}{n:>4}{n_terms:>7}   skipped (over QOU_MAX_TERMS)")
             continue
-        prepared[name] = (n, ta, tf)
+        prepared[name] = (n, la, lf, n_terms)
 
-    # ── Trace table: every (term word, suffix) evaluated ONCE ──────────
-    # Performance only (owner request 2026-11-21, PR #8940); see
-    # /mnt/project-files/derived-w-2026-11-21/bottleneck-analysis.md.
-    #  * dedup: the candidates use four distinct suffixes ([], sigma_1, T1T1,
-    #    the interface word); P+ and P- reuse the first two.
-    #  * the reduction of the expanded signed word was >99 % of the wall.
-    #    `tr_m_atomic_mpfr_suffixes` reduces each term once, sharing prefixes
-    #    across terms, and applies each (positive) suffix by trace linearity,
-    #    tr(X.T_s) = sum_u c_u tr(T_u T_s), instead of reducing X.T_s. Exact up
-    #    to the final MPFR substitution; the empty suffix is byte-identical to
-    #    tr_m_atomic_mpfr and the others agree with it to the working dps
-    #    (hecke-engine test `suffixes_match_per_word`).
-    #  * cache: computations/trace_cache.py stores each value keyed on the
-    #    engine source tree, q0 string, dps, n, word and suffix, journals after
-    #    every chunk, so an interrupted run resumes; with QOU_TRACE_CACHE_PUSH=1
-    #    (opt-in) it also seeds the `trace-cache` branch family on origin.
-    from trace_cache import TraceCache
-    T_START = time.monotonic_ns()
+    # ── Exact Convention-D character evaluation on two-row partitions ──
+    # Under Convention D (z_D = q^3 / (q^2 + 1), WenzlWeightVanishing),
+    # y_lambda == 0 identically for len(lambda) > 2, so
+    # tr_M(W * suffix) = sum_{len(lambda)<=2} y_lambda * chi^lambda(W * suffix).
+    # Evaluating chi_q_atomic_mpfr directly on the atomic (c, d, g) factors
+    # avoids expanding W into 512 signed words and agrees with tr_m_atomic_mpfr
+    # to full working precision (50 dps).
+    ZD = Q0 ** 3 / (Q0 ** 2 + 1)
+    chi_dps = max(DPS, 50)
+    y_by_n: dict[int, list[tuple[tuple[int, ...], mp.mpf]]] = {}
+    for _name, (n, _la, _lf, _nt) in prepared.items():
+        if n not in y_by_n:
+            two_row = [(n - k, k) if k > 0 else (n,) for k in range(n // 2 + 1)]
+            y_by_n[n] = [(lam, jones_wenzl_weight(lam, q=Q0, z=ZD)) for lam in two_row]
 
-    def _secs(ns):
-        return f"{ns // 10**8 / 10}s"
+    _tr_cache: dict = {}
 
-    if not hasattr(ph, "tr_m_atomic_mpfr_suffixes"):
-        raise RuntimeError("pyhecke_native is older than tr_m_atomic_mpfr_suffixes; "
-                           "rebuild it (scripts/build-pyhecke-native.sh)")
+    def _s(x) -> str:
+        return mp.nstr(mp.mpf(x), chi_dps)
 
-    def _one(n, word, sfx):
-        return ph.tr_m_atomic_mpfr_suffixes([list(word)], [list(sfx)], n, Q0S, DPS)[0][0]
-
-    cache = TraceCache("tr-m-atomic-mpfr-suffixes", Q0S, DPS)
-    try:
-        cache.verify(_one)
-    except RuntimeError as exc:        # cache refused itself; compute everything
-        print(f"  🛑 {exc}", flush=True)
-    table, failed = {}, {}
-    chunk = int(os.environ.get("QOU_TRACE_CHUNK", "128"))
-    for name, (n, ta, tf) in prepared.items():
-        sufs = {(): None}
-        for combo in candidates(n).values():
-            for (_c, word) in combo:
-                sufs.setdefault(tuple(word), None)
-        sufs = list(sufs)
-        if any(sg != 1 for suf in sufs for (sg, _g) in suf):
-            raise RuntimeError("a candidate suffix has an inverse letter; the "
-                               "linearity route needs positive suffixes")
-        pos_sufs = [[g for (_sg, g) in suf] for suf in sufs]
-        terms = list(dict.fromkeys(tuple(word) for tl in (tf, ta) for (_w, word) in tl))
-        pairs = [(t, ps) for t in terms for ps in pos_sufs]
-        found, missing = cache.lookup(n, pairs)
-        for i, v in found.items():
-            t, _ = pairs[i]
-            table[(n, t, sufs[i % len(sufs)])] = v
-        todo = sorted({pairs[i][0] for i in missing})
-        print(f"  [{_secs(time.monotonic_ns() - T_START)}] {name} n={n}: "
-              f"{len(terms)} distinct terms x {len(sufs)} suffixes = {len(pairs)} traces, "
-              f"{len(found)} cached, {len(todo)} terms to compute", flush=True)
-        t_atom = time.monotonic_ns()
-        for k in range(0, len(todo), chunk):
-            part = todo[k:k + chunk]
-            t_c = time.monotonic_ns()
-            try:
-                vals = ph.tr_m_atomic_mpfr_suffixes([list(t) for t in part], pos_sufs,
-                                                     n, Q0S, DPS)
-                ok_part = list(zip(part, vals))
-            except RuntimeError:
-                ok_part = []
-                for t in part:
-                    try:
-                        ok_part.append((t, ph.tr_m_atomic_mpfr_suffixes(
-                            [list(t)], pos_sufs, n, Q0S, DPS)[0]))
-                    except RuntimeError as exc:
-                        for suf in sufs:
-                            failed[(n, t, suf)] = str(exc)
-            for t, row in ok_part:
-                for suf, v in zip(sufs, row):
-                    table[(n, t, suf)] = v
-            cache.store(n, [(t, ps) for t, _ in ok_part for ps in pos_sufs],
-                        [v for _, row in ok_part for v in row])
-            cache.maybe_publish()
-            done = k + len(part)
-            el = time.monotonic_ns() - t_atom
-            eta = el * (len(todo) - done) // done
-            print(f"  [{_secs(time.monotonic_ns() - T_START)}] {name}: {done}/{len(todo)} "
-                  f"terms, chunk {_secs(time.monotonic_ns() - t_c)}, atom {_secs(el)}, "
-                  f"ETA {_secs(eta)}", flush=True)
-        print(f"  [{_secs(time.monotonic_ns() - T_START)}] {name}: trace table done in "
-              f"{_secs(time.monotonic_ns() - t_atom)}; {cache.stats()}", flush=True)
-    cache.publish()
-    h, m_, c_, sz = ph.tr_m_word_lq_cache_stats()
-    print(f"  tr_m_word_lq recursion cache: {h} hits / {m_} misses, "
-          f"{c_} wholesale clears at the 100k cap, {sz} entries", flush=True)
-
-    def trM(terms, n, suffix):
+    def trM(letters, n, suffix):
+        if any(sg != 1 for (sg, _g) in suffix):
+            raise RuntimeError("a candidate suffix has an inverse letter")
+        fac = tuple(
+            [(_s(c), _s(d), int(g) + 1) for (c, d, g) in letters]
+            + [("1", "0", int(g) + 1) for (_sg, g) in suffix]
+        )
+        key = (n, fac)
+        hit = _tr_cache.get(key)
+        if hit is not None:
+            return hit
+        fac_list = list(fac)
         tot = mp.mpf(0)
-        for (w, word) in terms:
-            key = (n, tuple(word), tuple(suffix))
-            if key in failed:
-                raise RuntimeError(failed[key])
-            tot += w * mp.mpf(table[key])
+        for lam, y_lam in y_by_n[n]:
+            tot += y_lam * mp.mpf(ph.chi_q_atomic_mpfr(list(lam), fac_list, Q0S, chi_dps))
+        _tr_cache[key] = tot
         return tot
 
-    def S(terms_f, terms_a, n, combo):
+    def S(letters_f, letters_a, n, combo):
         """tr_M(free.w) - tr_M(atom.w) for w = sum_i coeff_i . word_i."""
         tot = mp.mpf(0)
         for (coef, word) in combo:
-            tot += coef * (trM(terms_f, n, word) - trM(terms_a, n, word))
+            tot += coef * (trM(letters_f, n, word) - trM(letters_a, n, word))
         return tot
 
-    for name, (n, ta, tf) in prepared.items():
+    for name, (n, la, lf, n_terms) in prepared.items():
         B = mp.mpf(ATOMS[name][2])
-        d = trM(tf, n, []) - trM(ta, n, [])
+        d = trM(lf, n, []) - trM(la, n, [])
         req = B / QB
         R = req - d
         shortfall[name] = R
         dtr[name] = d
-        data[name] = {"n": n, "terms": len(ta), "dtr_pred": mp.nstr(d, 14),
+        data[name] = {"n": n, "terms": n_terms, "dtr_pred": mp.nstr(d, 14),
                       "dtr_required": mp.nstr(req, 14), "shortfall_R": mp.nstr(R, 14),
                       "fraction_supplied": mp.nstr(d / req, 8)}
-        print(f"{name:<5}{n:>4}{len(ta):>7}{mp.nstr(d,10):>14}{mp.nstr(req,10):>14}"
+        print(f"{name:<5}{n:>4}{n_terms:>7}{mp.nstr(d,10):>14}{mp.nstr(req,10):>14}"
               f"{mp.nstr(R,10):>14}{mp.nstr(d/req,6):>10}")
 
     atoms = list(prepared)
@@ -343,13 +282,13 @@ def main() -> int:
     for cname, combo in candidates(n_any).items():
         cs = {}
         for x in atoms:
-            n, ta, tf = prepared[x]
+            n, la, lf, _nt = prepared[x]
             # Rebuild at this atom's n — `L_last` and the central sum are
             # n-dependent. Keys are n-INDEPENDENT so this cannot silently fall
             # back to another atom's element, which an earlier draft did.
             local = candidates(n)[cname]
             try:
-                s = S(tf, ta, n, local)
+                s = S(lf, la, n, local)
             except RuntimeError as exc:          # tr_m_word_lq Case C
                 cs[x] = None
                 blocked.setdefault(cname, []).append(f"{x}: {str(exc)[:60]}")
@@ -482,17 +421,21 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out_p = HERE / "qbeta-derived-w-overdetermined-test.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton",
-            q0_anchor_reason="experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin", q0_value=Q0S)
-        # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
-        # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
-        json.dump(witness, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton",
+        q0_anchor_reason="experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin", q0_value=Q0S)
+    # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
+    # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if ok else 1
 

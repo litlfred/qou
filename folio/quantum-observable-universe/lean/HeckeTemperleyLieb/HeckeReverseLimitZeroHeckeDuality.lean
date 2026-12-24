@@ -65,7 +65,7 @@ structure IsTwistedHeckeFamily (φ : K₁ →+* K₂) (q₁ : K₁) (n : ℕ) (s
   commute : ∀ (i j : Fin n), (j : ℕ) + 2 ≤ (i : ℕ) → s i * s j = s j * s i
 
 /-- Universal ring homomorphism `IwahoriHecke K₁ q₁ n →+* B` twisting scalars by `φ : K₁ →+* K₂`. -/
-noncomputable def liftTwistedRingHom (φ : K₁ →+* K₂) (q₁ : K₁) (n : ℕ)
+def liftTwistedRingHom (φ : K₁ →+* K₂) (q₁ : K₁) (n : ℕ)
     (s : Fin n → B) (hs : IsTwistedHeckeFamily φ q₁ n s) :
     IwahoriHecke K₁ q₁ n →+* B := by
   letI : Algebra K₁ B := Algebra.compHom B φ
@@ -143,7 +143,7 @@ theorem hecke_ringHom_ext {B : Type*} [Ring B] {q₁ : K₁} {n : ℕ}
       simp only [map_mul, iha, ihb]
 
 /-- Universal `K₁`-algebra homomorphism out of `IwahoriHecke K₁ q₁ n`. -/
-noncomputable def liftHeckeAlgHom {A : Type*} [Ring A] [Algebra K₁ A] (q₁ : K₁) (n : ℕ)
+def liftHeckeAlgHom {A : Type*} [Ring A] [Algebra K₁ A] (q₁ : K₁) (n : ℕ)
     (s : Fin n → A)
     (hquad : ∀ i : Fin n, s i * s i = (q₁ - 1) • s i + q₁ • (1 : A))
     (hbraid : ∀ (i : Fin n) (hi : (i : ℕ) + 1 < n),
@@ -184,7 +184,7 @@ abbrev ZeroHecke (R : Type*) [CommRing R] (n : ℕ) : Type _ :=
   IwahoriHecke R 0 n
 
 /-- Generator `π_i` of `ZeroHecke R n`, satisfying `π_i² = -π_i`. -/
-noncomputable def πGen (R : Type*) [CommRing R] (n : ℕ) (i : Fin n) : ZeroHecke R n :=
+def πGen (R : Type*) [CommRing R] (n : ℕ) (i : Fin n) : ZeroHecke R n :=
   IwahoriHecke.σ R 0 n i
 
 /-- `0`-Hecke quadratic relation `π_i² = -π_i`. -/
@@ -217,14 +217,14 @@ namespace RevZeroHecke
 
 variable (R : Type*) [CommRing R] (n : ℕ)
 
-noncomputable instance : Ring (RevZeroHecke R n) :=
+instance : Ring (RevZeroHecke R n) :=
   inferInstanceAs (Ring (RingQuot (RevZeroHeckeRel R n)))
 
-noncomputable instance : Algebra R (RevZeroHecke R n) :=
+instance : Algebra R (RevZeroHecke R n) :=
   inferInstanceAs (Algebra R (RingQuot (RevZeroHeckeRel R n)))
 
 /-- Generator `πBar_i` of `RevZeroHecke R n`. -/
-noncomputable def πBar (i : Fin n) : RevZeroHecke R n :=
+def πBar (i : Fin n) : RevZeroHecke R n :=
   RingQuot.mkAlgHom R (RevZeroHeckeRel R n) (ι R i)
 
 /-- Idempotency `πBar_i² = πBar_i` in `RevZeroHecke R n`. -/
@@ -246,7 +246,7 @@ theorem πBar_commute (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) :
   simpa only [πBar, map_mul] using hr
 
 /-- Universal `R`-algebra lift out of `RevZeroHecke R n`. -/
-noncomputable def liftAlg {A : Type*} [Ring A] [Algebra R A] (s : Fin n → A)
+def liftAlg {A : Type*} [Ring A] [Algebra R A] (s : Fin n → A)
     (hidem : ∀ i : Fin n, s i * s i = s i)
     (hbraid : ∀ (i : Fin n) (hi : (i : ℕ) + 1 < n),
       s i * s ⟨(i : ℕ) + 1, hi⟩ * s i = s ⟨(i : ℕ) + 1, hi⟩ * s i * s ⟨(i : ℕ) + 1, hi⟩)
@@ -282,7 +282,7 @@ end RevZeroHecke
 /-- Canonical sign-duality isomorphism `ZeroHecke R n ≃ₐ[R] RevZeroHecke R n` (`π_i ↦ -πBar_i`),
     induced directly by the Langlands rescaling `σ_i ↦ -q⁻¹ σ_i` at the `q = 0 ↔ q⁻¹ = 0`
     boundary. -/
-noncomputable def zeroHeckeNegEquiv (R : Type*) [CommRing R] (n : ℕ) :
+def zeroHeckeNegEquiv (R : Type*) [CommRing R] (n : ℕ) :
     ZeroHecke R n ≃ₐ[R] RevZeroHecke R n :=
   AlgEquiv.ofAlgHom
     (liftHeckeAlgHom (0 : R) n (fun i => -RevZeroHecke.πBar R n i)
@@ -304,7 +304,7 @@ noncomputable def zeroHeckeNegEquiv (R : Type*) [CommRing R] (n : ℕ) :
 
 /-- Complementary idempotent isomorphism `ZeroHecke R n ≃ₐ[R] RevZeroHecke R n`
     (`π_i ↦ πBar_i - 1`), induced by the Kazhdan–Lusztig `θ` involution `(q - 1) - σ_i` at `q = 0`. -/
-noncomputable def zeroHeckeCompEquiv (R : Type*) [CommRing R] (n : ℕ) :
+def zeroHeckeCompEquiv (R : Type*) [CommRing R] (n : ℕ) :
     ZeroHecke R n ≃ₐ[R] RevZeroHecke R n :=
   AlgEquiv.ofAlgHom
     (liftHeckeAlgHom (0 : R) n (fun i => RevZeroHecke.πBar R n i - 1)
@@ -410,7 +410,7 @@ noncomputable instance : Algebra (Polynomial R) (InvPolyHecke R n) :=
   inferInstanceAs (Algebra (Polynomial R) (RingQuot (InvPolyHeckeRel R n)))
 
 /-- Rescaled generator `τ̂_i` (`= q⁻¹ σ_i`) of `InvPolyHecke R n`. -/
-noncomputable def τHat (i : Fin n) : InvPolyHecke R n :=
+def τHat (i : Fin n) : InvPolyHecke R n :=
   RingQuot.mkAlgHom (Polynomial R) (InvPolyHeckeRel R n) (ι (Polynomial R) i)
 
 /-- Quadratic relation `τ̂_i² = (1 - X) • τ̂_i + X • 1` in `InvPolyHecke R n`. -/
@@ -701,7 +701,7 @@ noncomputable def invPolyToLaurentHom (R : Type*) [CommRing R] (n : ℕ) :
         IwahoriHecke.σ_commute (LaurentPolynomial R) (LaurentPolynomial.T 1) n i j hij])).toRingHom
 
 /-- Scalar bar involution `T k ↦ T (-k)` on `LaurentPolynomial R` as an `R`-algebra equivalence. -/
-noncomputable def laurentBarEquiv (R : Type*) [CommRing R] :
+def laurentBarEquiv (R : Type*) [CommRing R] :
     LaurentPolynomial R ≃ₐ[R] LaurentPolynomial R :=
   AddMonoidAlgebra.domCongr R R (AddEquiv.neg ℤ)
 

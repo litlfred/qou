@@ -57,10 +57,9 @@ theorem tr_finset_sum (tr : A → R)
     (htr_add : ∀ p q : A, tr (p + q) = tr p + tr q) (htr_zero : tr 0 = 0)
     {ι : Type*} (s : Finset ι) (F : ι → A) :
     tr (∑ i ∈ s, F i) = ∑ i ∈ s, tr (F i) := by
-  classical
-  induction s using Finset.induction with
+  induction s using Finset.cons_induction with
   | empty => simpa using htr_zero
-  | insert i s hi ih => rw [Finset.sum_insert hi, htr_add, ih, Finset.sum_insert hi]
+  | cons i s hi ih => rw [Finset.sum_cons, htr_add, ih, Finset.sum_cons]
 
 section Algebra
 
@@ -135,7 +134,6 @@ theorem gwg_trace_cosetSum (tr : A → R) (g f : A) (z hbar : R)
     tr (x * g * (a + ∑ i ∈ s, b i * f * c i) * g * y)
       = tr (x * (a + ∑ i ∈ s, z • (b i * c i)) * y)
         + z * hbar * tr (x * (a + ∑ i ∈ s, b i * f * c i) * y) := by
-  classical
   have hL : x * g * (a + ∑ i ∈ s, b i * f * c i) * g * y
       = x * (g * a * g) * y + ∑ i ∈ s, x * (g * (b i * f * c i) * g) * y := by
     rw [mul_add, Finset.mul_sum, add_mul, Finset.sum_mul, add_mul, Finset.sum_mul]
@@ -165,7 +163,6 @@ theorem ce_trace_cosetSum (tr : A → R) (f : A) (z : R)
     (hce : ∀ i ∈ s, tr (a * (b i * f * c i)) = z * tr (a * (b i * c i))) :
     tr (a * (a' + ∑ i ∈ s, b i * f * c i))
       = tr (a * (a' + ∑ i ∈ s, z • (b i * c i))) := by
-  classical
   have hX : a * (a' + ∑ i ∈ s, b i * f * c i)
       = a * a' + ∑ i ∈ s, a * (b i * f * c i) := by
     rw [mul_add, Finset.mul_sum]

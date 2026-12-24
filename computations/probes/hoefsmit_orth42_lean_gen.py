@@ -1,4 +1,4 @@
-"""Generate `QOU/MassTheory/HoefsmitOrth42.lean`: Young's form of (4,2) is the corpus's orthogonal form.
+"""Generate `QOU/Core/HeckeBlockHoefsmitOrth42.lean` (`hecke_block_core.to_core`, bean qou-tnz3): Young's form of (4,2) is the corpus's orthogonal form.
 
 Thread "Model JWST little red dots as aeon relics", owner 2026-11-29 ("lean prove what you can").
 
@@ -25,7 +25,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import young_tl6_lean_gen as Y  # noqa: E402
 
-OUT = Y.OUT.with_name("HoefsmitOrth42.lean")
+import hecke_block_core as HC  # noqa: E402
+
+OUT = HC.CORE / "HeckeBlockHoefsmitOrth42.lean"
 q = Y.q
 RHOS = (-4, -3, -2, -1, 1, 2, 3, 4)
 BRHOS = (-4, -3, -2)
@@ -163,7 +165,8 @@ def render():
         O.append(Ok)
         vals.append(vk)
 
-    out = [f"""import QOU.MassTheory.YoungTL6
+    out = [f"""import QOU.Core.EuclideanSqrt
+import QOU.MassTheory.YoungTL6
 
 /-!
 # Young's form of `(4,2)` is Hoefsmit's orthogonal form
@@ -280,28 +283,25 @@ noncomputable def hoefsmitDInv (q : ℝ) : Matrix (Fin 9) (Fin 9) ℝ :=
                           + prf)
     out += lemmas
     for k in range(5):
-        cases = []
+        cases = []  # `simp` closes the zero entries; one line for each entry that is left
         for i in range(n):
             for j in range(n):
-                base = (f"  · simp [hoefsmitD, young42, youngP_{k + 1}, orth42, Matrix.diagonal_mul,\n"
-                        f"      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]")
                 if (i, j) in vals[k]:
                     kind, r = vals[k][(i, j)]
-                    P = YP[k][i, j]
-                    name = lem[(sp.srepr(P), kind, r)]
-                    base += f" <;>\n      linear_combination ({dstr(i)}) * {name} q hq"
-                cases.append(base)
+                    name = lem[(sp.srepr(YP[k][i, j]), kind, r)]
+                    cases.append(f"  · linear_combination ({dstr(i)}) * {name} q hq")
         out.append(OPTS + f"""/-- **Young to Hoefsmit**: `hoefsmitD · σ_{k + 1}^{{Young}} = σ_{k + 1}^{{orth}} · hoefsmitD`. -/
 theorem orth_intertwine_{k + 1} (q : ℝ) (hq : 1 < q) :
     hoefsmitD q * young42 {k} q = orth42 {k} q * hoefsmitD q := by
-  ext a b; fin_cases a <;> fin_cases b
+  ext a b; fin_cases a <;> fin_cases b <;> simp [hoefsmitD, young42, youngP_{k + 1}, orth42,
+    Matrix.diagonal_mul, Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
 """ + "\n".join(cases) + "\n")
     out.append("end QOU.Mass.HoefsmitOrth42\n")
     return "\n".join(out)
 
 
 def main():
-    src = render()
+    src = HC.to_core(render())
     if "--check" in sys.argv:
         ok = OUT.exists() and OUT.read_text() == src
         print(OUT.name, "is current" if ok else "is STALE")

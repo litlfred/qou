@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-inter-nucleon-color-tube",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:inter-nucleon-color-tube",
+  "kind": "conjecture",
+  "title": "Inter-nucleon color-tube extensive strong channel across complete $\\Lambda_{\\mathrm{FCC}}$ octahedral cavities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-color-tube-extensive-channel-and-spectral-pair-weight",
+    "papers/quantum-observable-universe/blocks/conj-inter-nucleon-channel-color-tube",
+    "papers/quantum-observable-universe/blocks/prop-ckm-web-port-cap-and-mode-sum",
+    "papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/turaev-viro1992",
+    "references/balsam2010",
+    "references/danielewicz-lee2009"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "color-tube",
+    "octahedral-voids",
+    "turaev-viro",
+    "saturation",
+    "conditional-on-class"
+  ],
+  "leanRef": "qou:QOU.Nuclear.ColorTubeExtensiveChannelAndSpectralPairWeight.InterNucleonColorTubeExtensiveChannel",
+  "text": "inter-nucleon-color-tube.md",
+  "provenance": "authored"
+}

@@ -1,11 +1,14 @@
+import QOU.Transcendental.MathlibExt.LiouvilleThird.NormExpTwoPiIMul
 import QOU.Transcendental.MathlibExt.EllipticDivisorDegree
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
+import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent.AnnulusPullbackMul
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.AnnulusDivisorSumEqZero
 
 /-!
-# QOU.Mathlib.LiouvilleThird — Liouville's third theorem, proved
+# LiouvilleThird — Liouville's third theorem, proved
 
-**Theorem** (`QOU.Mathlib.EllipticDivisorDegree.elliptic_divisor_degree_zero`). For
+**Theorem** (`EllipticDivisorDegree.elliptic_divisor_degree_zero`). For
 `f` meromorphic on `ℂ` and periodic under `ℝ`-independent `ω₁, ω₂`, the divisor of
 `f` sums to zero over the half-open fundamental parallelogram: zeros and poles in
 one cell are equinumerous with multiplicity.
@@ -16,103 +19,31 @@ Bean `qou-z4jb` (owner ruling 2026-11-20 on #8526). Route:
    (connectedness of `ℂ`), the divisor is `0` and the sum is trivially `0`;
 2. orient the second period so `p = exp (2πi ω₂'/ω₁)` has `‖p‖ > 1`;
 3. pull back along `w = exp (2πi z/ω₁)`
-   (`QOU.Mathlib.EllipticAnnulusDescent`): meromorphic on `ℂ*`, orders preserved,
+   (`EllipticAnnulusDescent`): meromorphic on `ℂ*`, orders preserved,
    and `g (p w) = g w`;
 4. choose a radius `ρ` whose circles `|w| = ρ, ‖p‖ρ` avoid every zero, pole and
    removable irregularity of `g` (`exists_clean_radius`);
 5. the annulus argument principle plus the winding identity give
    `Σ_{ρ < |w| < ‖p‖ρ} ord_w g = 0`
-   (`QOU.Mathlib.EllipticAnnulusWinding.annulus_divisor_sum_eq_zero`);
+   (`EllipticAnnulusWinding.annulus_divisor_sum_eq_zero`);
 6. `w ↦ red (ω₁/2πi · log w)` is a bijection from the annulus support onto the
    parallelogram support preserving orders (`red` = reduction modulo the lattice),
    so the two sums agree.
 
 No `sorry`, no axiom beyond Lean's three; nonconstancy of `f` is not used.
 The main proof raises `maxHeartbeats` (it is one long declaration).
+
+This file is split into a chain under `LiouvilleThird/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
 -/
 
 open Filter Topology Complex Metric
-
-namespace QOU.Mathlib.LiouvilleThird
-
-/-- A set that is locally isolated near every point of a compact set meets that
-compact set in finitely many points. -/
-theorem finite_inter_of_locally_isolated {B K : Set ℂ} (hK : IsCompact K)
-    (hloc : ∀ x ∈ K, ∀ᶠ z in 𝓝[≠] x, z ∉ B) : (K ∩ B).Finite := by
-  classical
-  have hU : ∀ x ∈ K, {z | z ≠ x → z ∉ B} ∈ 𝓝 x := by
-    intro x hx
-    have := hloc x hx
-    rw [eventually_nhdsWithin_iff] at this
-    exact this
-  obtain ⟨t, -, hcov⟩ := hK.elim_nhds_subcover (fun x => {z | z ≠ x → z ∉ B}) hU
-  refine (t.finite_toSet).subset ?_
-  rintro b ⟨hbK, hbB⟩
-  obtain ⟨x, hx, hbx⟩ := Set.mem_iUnion₂.mp (hcov hbK)
-  by_contra hbt
-  have hne : b ≠ x := fun h => hbt (h ▸ hx)
-  exact hbx hne hbB
-
-/-- **A clean radius.** If `g` is meromorphic with finite order at every point
-of `ℂ*` and `‖p‖ > 1`, there is `ρ ∈ (1, ‖p‖)` such that `g` is analytic and
-nonzero on both circles `|w| = ρ` and `|w| = ‖p‖ ρ`. -/
-theorem exists_clean_radius {g : ℂ → ℂ} {p : ℂ} (hp : 1 < ‖p‖)
-    (hmero : ∀ w, w ≠ 0 → MeromorphicAt g w)
-    (hord : ∀ w, w ≠ 0 → meromorphicOrderAt g w ≠ ⊤) :
-    ∃ ρ : ℝ, 1 < ρ ∧ ρ < ‖p‖ ∧
-      ∀ z, (‖z‖ = ρ ∨ ‖z‖ = ‖p‖ * ρ) → AnalyticAt ℂ g z ∧ g z ≠ 0 := by
-  set B : Set ℂ := {w | ¬ (AnalyticAt ℂ g w ∧ g w ≠ 0)} with hB
-  set K : Set ℂ := closedBall (0 : ℂ) (‖p‖ ^ 2) \ ball (0 : ℂ) 1 with hKdef
-  have hK : IsCompact K := (isCompact_closedBall _ _).diff isOpen_ball
-  have hK0 : ∀ x ∈ K, x ≠ 0 := by
-    intro x hx h
-    have := hx.2; rw [h] at this; simp at this
-  have hloc : ∀ x ∈ K, ∀ᶠ z in 𝓝[≠] x, z ∉ B := by
-    intro x hx
-    have hx0 := hK0 x hx
-    filter_upwards [(hmero x hx0).eventually_analyticAt,
-      ((meromorphicOrderAt_ne_top_iff_eventually_ne_zero (hmero x hx0)).mp (hord x hx0))]
-      with z h1 h2
-    simp only [hB, Set.mem_setOf_eq, not_not]
-    exact ⟨h1, h2⟩
-  have hfin : (K ∩ B).Finite := finite_inter_of_locally_isolated hK hloc
-  set F : Set ℝ := (fun w : ℂ => ‖w‖) '' (K ∩ B) with hF
-  have hFfin : F.Finite := hfin.image _
-  have hp0 : 0 < ‖p‖ := by linarith
-  set X : Set ℝ := F ∪ (fun r => r / ‖p‖) '' F with hX
-  have hXfin : X.Finite := hFfin.union (hFfin.image _)
-  obtain ⟨ρ, hρI, hρX⟩ := ((Set.Ioo_infinite hp).diff hXfin).nonempty
-  refine ⟨ρ, hρI.1, hρI.2, ?_⟩
-  intro z hz
-  by_contra hbad
-  have hzB : z ∈ B := hbad
-  have hzK : z ∈ K := by
-    rcases hz with hz | hz
-    · refine ⟨?_, ?_⟩
-      · rw [mem_closedBall, dist_zero_right, hz]; nlinarith [hρI.2]
-      · rw [mem_ball, dist_zero_right, hz]; linarith [hρI.1]
-    · refine ⟨?_, ?_⟩
-      · rw [mem_closedBall, dist_zero_right, hz, sq]
-        exact mul_le_mul_of_nonneg_left hρI.2.le hp0.le
-      · rw [mem_ball, dist_zero_right, hz]; nlinarith [hρI.1]
-  have hnF : ‖z‖ ∈ F := ⟨z, ⟨hzK, hzB⟩, rfl⟩
-  apply hρX
-  rcases hz with hz | hz
-  · exact Or.inl (hz ▸ hnF)
-  · refine Or.inr ⟨‖z‖, hnF, ?_⟩
-    simp only [hz]; field_simp
-
-/-! ### Lattice coordinates and reduction to the fundamental parallelogram -/
-
+namespace LiouvilleThird
 section Coords
-
 variable (ω₁ ω₂ : ℂ)
-
-/-- Second lattice coordinate: `z = s ω₁ + t ω₂` gives `t = Im(z/ω₁) / Im(ω₂/ω₁)`. -/
-noncomputable def tc (z : ℂ) : ℝ := (z / ω₁).im / (ω₂ / ω₁).im
-
-/-- First lattice coordinate. -/
-noncomputable def sc (z : ℂ) : ℝ := (z / ω₁).re - tc ω₁ ω₂ z * (ω₂ / ω₁).re
 
 variable {ω₁ ω₂}
 
@@ -136,10 +67,6 @@ theorem sc_lin (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (s t : ℝ) 
   have : ((s : ℂ) * ω₁ + (t : ℂ) * ω₂) / ω₁ = s + t * (ω₂ / ω₁) := by field_simp
   rw [sc, tc_lin hω him, this]
   simp
-
-/-- Reduction modulo the lattice into the half-open fundamental parallelogram. -/
-noncomputable def red (ω₁ ω₂ : ℂ) (z : ℂ) : ℂ :=
-  z - (⌊sc ω₁ ω₂ z⌋ : ℂ) * ω₁ - (⌊tc ω₁ ω₂ z⌋ : ℂ) * ω₂
 
 theorem red_eq (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (z : ℂ) :
     red ω₁ ω₂ z = ((Int.fract (sc ω₁ ω₂ z) : ℝ) : ℂ) * ω₁
@@ -170,15 +97,9 @@ theorem red_add (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (z : ℂ) (
     push_cast; ring
   rw [red_eq hω him, red_eq hω him, hz, sc_lin hω him, tc_lin hω him,
     Int.fract_add_intCast, Int.fract_add_intCast]
-
 end Coords
-
 open EllipticDivisorDegree EllipticAnnulusDescent EllipticAnnulusWinding
   ArgumentPrincipleAnnulus
-
-theorem norm_exp_two_pi_I_mul (x : ℂ) :
-    ‖exp (2 * Real.pi * I * x)‖ = Real.exp (-(2 * Real.pi * x.im)) := by
-  rw [Complex.norm_exp]; congr 1; simp
 
 /-- The divisor of a doubly periodic meromorphic function is lattice-periodic. -/
 theorem divisor_lattice {f : ℂ → ℂ} {ω₁ ω₂ : ℂ} (hf : IsElliptic f ω₁ ω₂) (z : ℂ) (m n : ℤ) :
@@ -234,7 +155,6 @@ theorem divisor_sum_eq_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ}
       {z | z ∈ fundamentalParallelogram ω₁ ω₂ ∧
         (MeromorphicOn.divisor f Set.univ) z ≠ 0}) :
     ∑ z ∈ S, (MeromorphicOn.divisor f Set.univ) z = 0 := by
-  classical
   set D := MeromorphicOn.divisor f Set.univ with hD
   have hSD : ∀ z ∈ S, z ∈ fundamentalParallelogram ω₁ ω₂ ∧ D z ≠ 0 := by
     intro z hz
@@ -300,12 +220,14 @@ theorem divisor_sum_eq_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ}
     intro w hw h
     have := (mem_closedAnnulus.mp hw).1; rw [h, norm_zero] at this; linarith
   have hKm : MeromorphicOn g K := fun w hw => (hmg w (hK0 w hw)).1
-  set S' : Finset ℂ :=
-    ((MeromorphicOn.divisor g K).finiteSupport (isCompact_closedAnnulus _ _)).toFinset.filter
-      (fun w => ρ < ‖w‖ ∧ ‖w‖ < ‖p‖ * ρ) with hS'def
+  have hS'fin : {z : ℂ | (ρ < ‖z‖ ∧ ‖z‖ < ‖p‖ * ρ) ∧
+      (MeromorphicOn.divisor g K) z ≠ 0}.Finite :=
+    ((MeromorphicOn.divisor g K).finiteSupport (isCompact_closedAnnulus _ _)).subset
+      fun _ hz => hz.2
+  set S' : Finset ℂ := hS'fin.toFinset with hS'def
   have hS' : (S' : Set ℂ) = {z | (ρ < ‖z‖ ∧ ‖z‖ < ‖p‖ * ρ) ∧
-      (MeromorphicOn.divisor g K) z ≠ 0} := by
-    ext w; simp [hS'def, Function.mem_support, and_comm]
+      (MeromorphicOn.divisor g K) z ≠ 0} :=
+    Set.Finite.coe_toFinset hS'fin
   have h0 := annulus_divisor_sum_eq_zero hp1 hρ0 (fun w hw => (hmg w hw).1) hinv S' hbd hS'
   -- the divisor of `g` on the open annulus is the divisor of `f` at the reduced point
   have hDg : ∀ w, ρ < ‖w‖ → ‖w‖ < ‖p‖ * ρ →
@@ -401,15 +323,15 @@ theorem divisor_sum_eq_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ}
     rw [hS'] at hw'
     exact hDg w hw'.1.1 hw'.1.2
 
-end QOU.Mathlib.LiouvilleThird
+end LiouvilleThird
 
-namespace QOU.Mathlib.EllipticDivisorDegree
+namespace EllipticDivisorDegree
 
 /-- **Liouville's third theorem: the degree of an elliptic divisor is zero.**
 For `f` meromorphic on `ℂ`, periodic under `ℝ`-independent `ω₁, ω₂`, and `S` the
 finite set of points of the half-open fundamental parallelogram where the divisor
 is nonzero, `Σ_{z∈S} ord_z f = 0`. Proved sorry-free; see
-`QOU.Mathlib.LiouvilleThird.divisor_sum_eq_zero`. (The earlier statement carried
+`LiouvilleThird.divisor_sum_eq_zero`. (The earlier statement carried
 a nonconstancy hypothesis; it is not needed.) -/
 -- Ref: [ahlfors1979] Ahlfors, Complex Analysis, 3rd ed., Ch. 7 §2 (Liouville's
 --   third theorem on elliptic functions).
@@ -421,8 +343,6 @@ theorem elliptic_divisor_degree_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ}
       {z | z ∈ fundamentalParallelogram ω₁ ω₂ ∧
         (MeromorphicOn.divisor f Set.univ) z ≠ 0}) :
     ∑ z ∈ S, (MeromorphicOn.divisor f Set.univ) z = 0 :=
-  QOU.Mathlib.LiouvilleThird.divisor_sum_eq_zero hf hindep S hS
+  LiouvilleThird.divisor_sum_eq_zero hf hindep S hS
 
-end QOU.Mathlib.EllipticDivisorDegree
-
-
+end EllipticDivisorDegree

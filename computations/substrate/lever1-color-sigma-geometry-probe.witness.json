@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T11:31:13.341017+00:00",
-  "commitSha": "51c09a755fb1d8c7cb19825303c4ca6a7b537b8c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T19:41:48.215207+00:00",
+  "commitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
   "assertions": [
     {
       "name": "six_singular_fibres",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 13,
   "computation": "lever1-color-sigma-geometry-probe",
   "scriptFile": "lever1_color_sigma_geometry_probe.py",
-  "scriptHash": "62be6a453f95",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "54dda0ed34c8",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,14 +66,14 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "ec613d8db16cfd3d"
   },
   "invocation": {
     "argv": [
@@ -107,8 +107,8 @@
     ],
     "residue_X_dz_at_infinity_per_sheet": [
       "3.4687482e-7",
-      "(-1.7343741e-7 + 0.31250009j)",
-      "(-1.7343741e-7 - 0.31250009j)"
+      "(-1.7343741e-7 - 0.31250009j)",
+      "(-1.7343741e-7 + 0.31250009j)"
     ],
     "verdict": "λ_SW=X dz has Res=0 at all finite branch points (holomorphic in the √-uniformizer); the only finite-residue locus is z=∞ (sheet-sum=0 by ΣX_i=−(z+1)). The asserted a_D^(n)=2πiΣRes structure therefore requires the prolonged λ_SW^(n) (n≥1) — the jet-bundle map left abstract in mi-sw-abelianisation-proof.md. CONSTRUCTION GAP, located."
   }

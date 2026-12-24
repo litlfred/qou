@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "rowell2005-unitary-mtc",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0503226v3.pdf",
+  "sha256": "2e7b6db639ebf0398e5cfe07ddcda5566e35d6a1c69e8fe42d46b4a4cb5316b1"
+ },
+ "provenance": {
+  "title": "From quantum groups to unitary modular tensor categories",
+  "year": 2005
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

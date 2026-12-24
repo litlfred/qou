@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/lewis-zagier2001",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Period functions for Maass wave forms. I",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "arXiv math/0101270v1 and the Annals of Mathematics (JSTOR) copy; licence not recorded (export.arxiv.org blocked here).",
+    "written_by": "Bost–Connes ingest thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "lewis-zagier2001",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/0101270v1.pdf",
+    "source_sha256": "2e21de5883d6498753d905c074b3897aa0f931d1c51b916d6a37c868ea9a5efa",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

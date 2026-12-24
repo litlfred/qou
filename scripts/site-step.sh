@@ -44,6 +44,9 @@
 #              (qou.json `lean-docs`), so the site never builds Lean. With
 #              QOU_LEAN_RENDERER=verso, the Verso tool once it exists (owner
 #              ruling 2026-11-24, "2 verso"; route verso/<package>/).
+#              Also /en/lean/without-blocks/: the modules no content block names,
+#              by subject (owner, 2026-12-22, DR-1177;
+#              scripts/build-lean-unlisted-pages.py).
 #   realisations (site) each library entry's cited results beside their L2 and
 #              L3 forms, assets/library/realisations/<doc-id>.json, which the
 #              library entry pages and the bibliography read (folio-assistant-sci
@@ -66,8 +69,30 @@
 #   simulations (site) the double-slit simulation, /en/simulations/double-slit/:
 #              a page plus facts.json, the values it needs read from the
 #              library entry's tables (scripts/build-double-slit-sim.py); and
-#              the photon double-slit simulator, /en/simulations/photon-double-slit/.
+#              the photon double-slit simulator, /en/simulations/photon-double-slit/;
+#              and every simulator page at /simulators/, listed on /simulators/.
+#   rust-api   (site) the Rust API, /en/rust-api/: rustdoc's pages for every
+#              library crate among the workspace's default members (cargo doc
+#              --no-deps --lib), and a hub listing every crate the tools graph
+#              registers (tool-defs/crates.json), each linked to its pages or
+#              with the reason it has none (scripts/build-rust-api-site.py).
+#              The landing links it because qou.json declares it as the crates
+#              directory's visualiser. Skipped, and said, without cargo.
+#   python-api (site) the Python API, /en/python-api/: pdoc's pages for every
+#              Python package the tools graph registers
+#              (tool-defs/python-packages.json, from scripts/gen-python-package-tools.py),
+#              and the rows of the API hub's "Python packages" table, which the
+#              rust-api step adds to the same hub (scripts/build-python-api-site.py).
+#              Runs before rust-api. Installs pdoc if absent. Issue #11252.
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
+#   deploy-exclude (final) the paths scripts/site-deploy-exclude.txt lists,
+#              removed from the built site before it is published (GitHub
+#              Pages' 1 GB limit; owner, 2026-12-13), and the excluded locales'
+#              entries from the whole search index. A final step, so the CI
+#              publish (stage-local) applies it too: until 2026-12-15 only
+#              build-site.sh did, and every CI deploy shipped them.
+#              On a preview it also leaves out the whole-site data the branch
+#              did not change (scripts/site-preview-trim.py; #17614).
 #   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
 #              branch into test/results/ (qa-store fetch --ref main), so the
 #              QA pages report the published results instead of "QA: not
@@ -104,7 +129,20 @@ PLAT=$(qou_platform_root "$ROOT") || { echo "site-step: no platform (mount the l
 TOOLS="$PLAT/cat-harness-tools/scripts"
 mkdir -p "$DIR"
 DIR=$(cd "$DIR" && pwd)
-LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases leitner2005:leitner2005-formal-groups"
+# One Lean sub-KG per Lake package. With folio-assistant-sci's lean-subkgs on the
+# pinned platform, the list is READ (root lakefile requires joined to qou.json's
+# `lean` directories), so a paper that gains Lean gains its viewer and a package
+# with no declared viewer fails here (owner, 2026-12-04: "make sure each paper in
+# a repo/folio gets its lean visualiser"; litlfred/folio-assistant-sci#268). On an
+# older pin it falls back to the hand list below.
+SUBKGS="$PLAT/folio-assistant-sci/adapters/paper/lean/lean-subkgs.ts"
+if [ -f "$SUBKGS" ]; then
+  bun run "$SUBKGS" --instance qou.json --lakefile lakefile.toml --check >/dev/null \
+    || { echo "site-step: a Lean package has no sub-KG viewer declared in qou.json (lean-subkgs --check)" >&2; exit 1; }
+  LEAN_PACKAGES=$(bun run "$SUBKGS" --instance qou.json --lakefile lakefile.toml --list | sed -E 's#^([^\t]+)\tfolio/([^/]+)/lean/\t.*#\1:\2#' | paste -sd' ')
+else
+  LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases leitner2005:leitner2005-formal-groups"
+fi
 
 # Stage the Lean sub-KGs under $1/en/lean/<package>/ from the mounted Lean store.
 # Returns 1 (and says so) when the store is not mounted.
@@ -120,9 +158,20 @@ lean_subkgs() {
   # Cited-result links into the library paper pages, once the pinned publisher knows the flag.
   local lib=()
   grep -q -- '--library-base' "$kg" && lib=(--library-base ../../cat-harness/library/qou/)
+  # The one archimedean step lives in QOU/Transcendental/ (strangler rule): flag its
+  # declarations on their Lean cards, once the pinned publisher knows the flag (qou-uiln).
+  grep -q -- '--boundary-modules' "$kg" && lib+=(--boundary-modules QOU.Transcendental)
   local repo ref pkg paper o roots sib
   repo=$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')
   ref=${SITE_COMMIT:-$(git rev-parse HEAD)}
+  if [ -f "$SUBKGS" ]; then
+    bun run "$SUBKGS" --instance qou.json --lakefile lakefile.toml --store lean --site "$dest" -- \
+      --repo "$repo" --ref "$ref" --content-prefix folio/ --content-root folio --paper-base ../../ "${lib[@]}" --no-rail | grep -v 'NOT railed' || true
+    for pair in $LEAN_PACKAGES; do
+      [ -f "$dest/en/lean/${pair%%:*}/index.html" ] || { echo "site-step: the ${pair%%:*} sub-KG was not written" >&2; exit 1; }
+    done
+    return 0
+  fi
   for pair in $LEAN_PACKAGES; do
     pkg=${pair%%:*}; paper=${pair#*:}
     roots=$(python3 -I scripts/site-extras.py --lean-roots "folio/$paper/lean/lakefile.toml")
@@ -163,7 +212,24 @@ document)
   # paper's page is en/<slug>/, so the base is one level up. Without the flag
   # every citation was plain author-year text (owner, 2026-11-29: "lots of
   # ugly unlinked citatiosn").
-  bun run "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${LEAN_INDEX[@]}" --out "$DIR"
+  # The back-matter indices, listed after the figures and tables in each
+  # paper's Contents card and in the left navbar (owner, 2026-12-15: "need
+  # indices like bibliography, glossary in the TOC and LHS nanvbar"). The
+  # bibliography is its own page; the glossary, the notation register and the
+  # index of definitions are sections of Annex F (notation/notation.ts), and a
+  # paper that holds no such section gets no row for it.
+  INDICES=(
+    --index "Bibliography=../folio-assistant-core/bibliography/references/"
+    --index "Glossary=#sec:glossary-monoidal"
+    --index "Notation register=#sec:notation-register-section"
+    --index "Index of definitions=#sec:definition-index"
+  )
+  # The platform renderer resolves `:val[…]` only through a value registry the
+  # content repository configures (scripts/preload-registry.ts). Without the
+  # preload every `:val` reached the page raw: italic letters inside math, or a
+  # red KaTeX error (owner, 2026-12-15: "need QA to check for these rendering
+  # errros"; QA criterion render-value-resolves).
+  bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${INDICES[@]}" "${LEAN_INDEX[@]}" --out "$DIR"
   ;;
 landing)
   python3 -I scripts/site-extras.py --landing-source "$DIR"
@@ -199,7 +265,7 @@ export)
     # The Word file is document-export's editing copy (`docx`; Track Changes on, one
     # bookmark per block). Its `release` review copy needs LibreOffice for its PDF,
     # which this paper does not use (the PDF is LaTeX).
-    if bun run "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
+    if bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
       --out "$PDFDIR/docx-$s" --allow-dirty >"$PDFDIR.$s.docx.log" 2>&1; then
       cp "$PDFDIR/docx-$s/$s-offline-latest.docx" "$out/$docx"
     else
@@ -210,7 +276,10 @@ export)
   done
   ;;
 accuracy)
-  python3 -c "import mpmath" >/dev/null 2>&1 || python3 -m pip install --quiet mpmath
+  # The scorecard refuses qou_substrate's float64 fallback (exit 2) unless the whole
+  # exact stack imports: mpmath, python-flint and scipy (generate-accuracy-scorecard.py).
+  python3 -c "import mpmath, flint, scipy" >/dev/null 2>&1 \
+    || python3 -m pip install --quiet mpmath python-flint scipy
   # Owner ruling 2026-11-27: no red gates except JSON-LD KG publication. The page is
   # rendered from the current witnesses; the strict --check (ACCURACY.md drift,
   # stale witnesses) is reported to QA and never stops the publish.
@@ -254,7 +323,11 @@ lean)
     for pair in $LEAN_PACKAGES; do
       pkg=${pair%%:*}; paper=${pair#*:}
       rm -rf "$DIR/en/lean/$pkg"; mv "$STAGE/en/lean/$pkg" "$DIR/en/lean/$pkg"
-      n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
+      if [ -f "$DIR/en/lean/$pkg/data/index.json" ]; then
+        n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
+      else
+        n="not yet in the Lean store"
+      fi
       title=$(python3 -I -c 'import json,sys;d=json.load(open("qou.json"));print(next((x["coverage"]["visualiser"][0]["title"] for x in d["directories"] if x["path"]==f"folio/{sys.argv[1]}/lean/"),sys.argv[1]))' "$paper")
       LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../$paper/\">its paper</a>; $n</li>"
       echo "== site-step lean: sub-KG $pkg -> /en/lean/$pkg/ ($n)"
@@ -263,10 +336,13 @@ lean)
     cat > "$DIR/en/lean/index.html" <<HTML
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lean | Quantum Observable Universe</title></head>
-<body><main><h1>Lean</h1>
+<body><main class="fa-page-main"><h1>Lean</h1>
 <p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
-<ul>$LIST</ul></main></body></html>
+<ul>$LIST</ul>
+<p>Some modules are not named by any block of a paper: <a href="without-blocks/">the list, by subject</a>.</p></main></body></html>
 HTML
+    python3 -I scripts/build-lean-unlisted-pages.py --out "$DIR/en/lean/without-blocks" \
+      --lean-site "$DIR/en/lean" --ref "${SITE_COMMIT:-$(git rev-parse HEAD)}"
     ;;
   verso)
     VERSO="$PLAT/folio-assistant-sci/tools/verso-render/verso-render.ts"
@@ -288,7 +364,11 @@ realisations)
   # the mounted audit can (--snapshots): from a PDF the library holds, else the
   # entry's open arXiv copy, fetched once into build/library-pdf/.
   SNAP=(); grep -q -- '--snapshots' "$AUDIT" && SNAP=(--snapshots --fetch-open "$ROOT/build/library-pdf")
-  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' "${SNAP[@]}" >/dev/null
+  # Every entry's results with their Lean status, not only the realised ones,
+  # once the mounted audit can (--overview; owner 2026-12-04, bean qou-uipl):
+  # the library page's "This paper's Lean" overview. Citing files link to GitHub at this commit.
+  OV=(); grep -q -- '--overview' "$AUDIT" && OV=(--overview --source-base "https://github.com/$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')/tree/${SITE_COMMIT:-$(git rev-parse HEAD)}")
+  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' "${SNAP[@]}" "${OV[@]}" >/dev/null
   echo "== site-step realisations: $(find "$OUT" -name '*.json' | wc -l) realisation file(s) -> assets/library/realisations/"
   ;;
 papers)
@@ -296,6 +376,61 @@ papers)
   ;;
 relink)
   python3 -I scripts/site-extras.py --relink "$DIR"
+  ;;
+rust-api)
+  # Owner, 2026-12-03: the Rust library's API rendered and linked from the
+  # landing as a generated page, found from what the KG declares (qou.json
+  # `crates` -> coverage.visualiser), not a hand-kept link.
+  if ! command -v cargo >/dev/null 2>&1; then
+    echo "== site-step rust-api SKIPPED: no cargo on PATH, so the site has no en/rust-api/ pages (the landing link will not resolve)."
+    exit 0
+  fi
+  TGT=${CARGO_TARGET_DIR:-/tmp/qou-shared-cargo-target}
+  rm -rf "$TGT/doc"
+  set +e
+  # Every crate gets pages (owner, 2026-12-04: "why not all crates linked?"):
+  # the whole workspace, libraries and binaries, then each crate the workspace
+  # excludes (a binding built for its own target), documented on the host from
+  # its own manifest into the same doc tree, so one search covers them all. A
+  # crate whose rustdoc fails is still listed by the hub, with that reason.
+  docrun() {
+    CARGO_TARGET_DIR="$TGT" CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2} nice -n 15 cargo doc --no-deps --keep-going "$@" 2>&1 \
+      | grep -E '^(warning: `[^`]+` \((lib|bin "[^"]+") doc\) generated|error|\s*Finished|\s*Generated)'
+    return "${PIPESTATUS[0]}"
+  }
+  docrun --workspace
+  rc=$?
+  [ "$rc" = 0 ] || echo "::warning::site-step rust-api: cargo doc --workspace exited $rc; the hub lists every crate and links only the pages that were written"
+  for m in crates/*/Cargo.toml; do
+    d=${m%/Cargo.toml}
+    grep -q "\"$d\"" Cargo.toml && ! sed -n '/^exclude/,/\]/p' Cargo.toml | grep -q "\"$d\"" && continue
+    docrun --manifest-path "$m"
+    rc=$?
+    [ "$rc" = 0 ] || echo "::warning::site-step rust-api: cargo doc for $d (outside the workspace) exited $rc"
+  done
+  set -e
+  # The functions and schema fields tied to Lean (issue #11069), from the
+  # lean-ref check's own report, linked into the site's Lean render.
+  python3 -I scripts/lean-ref-check.py --out "$TGT/lean-ref-check.json" >/dev/null \
+    || echo "::warning::site-step rust-api: lean-ref-check failed; the hub has no Lean table"
+  PYHUB="${TMPDIR:-/tmp}/qou-python-api-hub.json"
+  python3 -I scripts/build-rust-api-site.py --out "$DIR/en/rust-api" --doc "$TGT/doc" \
+    --lean-refs "$TGT/lean-ref-check.json" --lean-site "$DIR/en/lean" \
+    $( [ -f "$PYHUB" ] && printf -- '--python-packages %s' "$PYHUB" )
+  ;;
+python-api)
+  # Owner, 2026-12-04: the Python API rendered like the Rust API and listed
+  # on the same hub (issue #11252).
+  python3 -c "import pdoc" >/dev/null 2>&1 || python3 -m pip install --quiet pdoc
+  python3 -c "import mpmath" >/dev/null 2>&1 || python3 -m pip install --quiet mpmath
+  # Source-link chips on the pages (issue #11069), from the lean-ref check's report.
+  LRC="${TMPDIR:-/tmp}/qou-python-lean-ref-check.json"
+  python3 -I scripts/lean-ref-check.py --out "$LRC" >/dev/null \
+    || echo "::warning::site-step python-api: lean-ref-check failed; the pages have no source-link chips"
+  python3 scripts/build-python-api-site.py --out "$DIR/en/python-api" \
+    --hub-json "${TMPDIR:-/tmp}/qou-python-api-hub.json" \
+    $( [ -f "$LRC" ] && printf -- '--lean-refs %s --lean-site %s' "$LRC" "$DIR/en/lean" ) \
+    || echo "::warning::site-step python-api: the builder failed; the hub has no Python table"
   ;;
 repo-files)
   mkdir -p "$DIR/contributing"
@@ -316,6 +451,24 @@ simulations)
   # slit quantum photon simulator"), sim:double-slit-analytical, copied as is.
   mkdir -p "$DIR/en/simulations/photon-double-slit"
   cp simulators/double_slit_simulator.html "$DIR/en/simulations/photon-double-slit/index.html"
+  # Every simulator page, with the files beside it (the ./pkg/ WebAssembly the
+  # visualizers load), at /simulators/, and a page listing them that the
+  # landing links (issue #11098 Stage 0 follow-up).
+  python3 -I scripts/site-extras.py --simulators "$DIR"
+  ;;
+deploy-exclude)
+  while IFS= read -r pat; do
+    case "$pat" in ''|'#'*) continue;; esac
+    # shellcheck disable=SC2086
+    ( cd "$DIR" && rm -rf $pat ) || true
+  done < scripts/site-deploy-exclude.txt
+  echo "== site-step deploy-exclude: exclusions applied ($(du -sm "$DIR" | cut -f1) MB left)"
+  # The same ruling for the whole search index: drop the excluded locales'
+  # entries, so the file stays under GitHub's 100 MiB limit (GH001, 2026-12-15).
+  python3 scripts/site-search-data-trim.py --site "$DIR" --exclude scripts/site-deploy-exclude.txt
+  # A preview leaves out the whole-site data its branch did not change; the live
+  # site serves it (200 MB cap on a preview). A no-op for the main site.
+  python3 -I scripts/site-preview-trim.py --site "$DIR"
   ;;
 *) echo "site-step: unknown step $STEP" >&2; exit 2 ;;
 esac

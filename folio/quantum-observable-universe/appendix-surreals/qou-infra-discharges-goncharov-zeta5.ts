@@ -6,10 +6,10 @@ export default conjecture({
     "QOU's Hecke-NF + Bring-$S_5$ infrastructure discharges Goncharov's depth-3 conjecture at $F = \\mathbb{Q}(\\zeta_5)$",
   lean: { ref: "qou:QOU.Observations.QouInfraDischargesGoncharovZeta5", validation: "stub" },
   uses: [
-    "prop:depth-2-identification-bloch-suslin",
+    "conj:depth-2-identification-bloch-suslin",
     "rem:conway-kt-vol-injectivity-test",
   ],
-  cites: ["deligne-goncharov2005", "bloch2000", "kontsevich1995", "zagier1986", "malkin2021"],
+  cites: ["deligne-goncharov2005", "bloch2000", "kontsevich1995", "zagier1986", "malkin2021", "neumann2004"],
   tags: [
     "tier:famous",
     "goncharov-conjecture",
@@ -22,6 +22,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Chern--Simons moved from depth 3 to depth 2 (owner card 2026-12-22, \"Correct it everywhere\"; bean qou-k63a). Avenue A as described below (Jones-coincident pairs) gives weight-2 relations only, so it does not reach K_5." },
     {
       kind: "note",
       date: "2026-08-08",
@@ -38,7 +39,7 @@ This acknowledgement exists because \`check-base-ring\` flags bare \`ℚ\` in an
     },
     {
       kind: "status",
-      body: "**Open.** Both avenues require non-trivial new computation:\n\n- Avenue A: need to enumerate Jones-coincident pairs in the\n  Bring-embeddable class. The recursive atom-knot atlas already\n  has the braid words; the Hecke NF reduction would highlight\n  pairs with identical NF tail but different head. The\n  Anstee–Przytycki–Rolfsen 1989 construction provides explicit\n  examples to start from.\n- Avenue B: need to express the Goncharov 22-term relation at\n  $\\zeta_5$ as a Markov trace of an explicit Hecke element. The\n  key technical step is identifying the right $H_n(q)$ and the\n  The right braid word.\n\nBoth are concrete projects of approximately 1–2 weeks of focused\nwork for a contributor familiar with both QOU's Hecke / NF\ninfrastructure and Goncharov's depth-3 polylogarithm machinery.",
+      body: "**Open.** Both avenues require non-trivial new computation:\n\n- Avenue A: need to enumerate Jones-coincident pairs in the\n  Bring-embeddable class. The recursive atom-word atlas already\n  has the braid words; the Hecke NF reduction would highlight\n  pairs with identical NF tail but different head. The\n  Anstee–Przytycki–Rolfsen 1989 construction provides explicit\n  examples to start from.\n- Avenue B: need to express the Goncharov 22-term relation at\n  $\\zeta_5$ as a Markov trace of an explicit Hecke element. The\n  key technical step is identifying the right $H_n(q)$ and the\n  The right braid word.\n\nBoth are concrete projects of approximately 1–2 weeks of focused\nwork for a contributor familiar with both QOU's Hecke / NF\ninfrastructure and Goncharov's depth-3 polylogarithm machinery.",
     },
   ],
 });

@@ -1,0 +1,11 @@
+q0 1.10997858275
+tau_ln_q0 0.10434072032
+A {'rot_order0': '0', 'rot_order1': 'l*(-l - 1)', 'RJ_ls_coef': '-2', 'RJ_l2_part': '-l*(l + 1)', 'pass_': True}
+RJ_exact {'gap': {'closures': [2, 14, 28, 70, 76, 106, 148], 'hits': 2, 'false_pos': 5}, 'rms_heavy_before': '10.308488765', 'rms_heavy_after': '19.083622', 'dE_magic': {'28': '-0.690964764749', '50': '-0.536152464485', '82': '1.59939632355', '126': '2.4235372112'}}
+RJsub {'gap': {'closures': [2, 6, 8, 14, 28, 44, 56], 'hits': 3, 'false_pos': 4}, 'rms_heavy_before': '10.308488765', 'rms_heavy_after': '42.5159196601', 'dE_magic': {'28': '-1.99595000885', '50': '-2.67048349407', '82': '3.81899470097', '126': '7.99733867822'}}
+MHO_208Pb_comparison {'gap': {'closures': [2, 8, 20, 28, 50, 82, 126], 'hits': 7, 'false_pos': 0}, 'rms_heavy_before': '10.308488765', 'rms_heavy_after': '10.022812549', 'dE_magic': {'28': '-0.0902404287743', '50': '-0.617504720304', '82': '-1.11374173158', '126': '-0.991733645475'}}
+D_comparison {'C_RJ': '-0.208681440639', 'D_RJ': '-0.10434072032', 'C_MHO': '-0.14', 'D_MHO': '-0.024', 'C_ratio': '1.49058171885', 'D_ratio': '4.34753001331', 'CD_RJ': 2, 'CD_MHO': '5.83333333333', 'tau_over_tau_Raychev': '4.75399673408'}
+E_window {'scan': "tau' = 0.001..0.120 step 0.001", 'n_ok': 0, 'lo': None, 'hi': None, 'width_frac_of_scan': '0.0', 'ln_q0_inside': False}
+E_fine {'scan': "tau' = 0.0001..0.15 step 0.0001", 'best_hits': 5, 'best_at': ['0.0198', [2, 8, 20, 40, 70, 82, 126]], 'mu_ok_min': '0.1', 'mu_ok_max': '0.85', 'mu_1_ok': False}
+predictions {'A_pass': True, 'B_pass': False, 'C_pass': False}
+✓ Witness: spin-orbit-from-twist.witness.json  (3 assertions, all passed)

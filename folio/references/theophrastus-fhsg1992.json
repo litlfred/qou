@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "theophrastus-fhsg1992",
+  "type": "book",
+  "title": "Theophrastus of Eresus: Sources for His Life, Writings, Thought and Influence, Part One",
+  "author": [
+    {
+      "family": "Fortenbaugh",
+      "given": "William W."
+    },
+    {
+      "family": "Huby",
+      "given": "Pamela M."
+    },
+    {
+      "family": "Sharples",
+      "given": "Robert W."
+    },
+    {
+      "family": "Gutas",
+      "given": "Dimitri"
+    }
+  ],
+  "publisher": "Brill",
+  "publisher-place": "Leiden",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "ISBN": "978-90-04-09440-6",
+  "note": "Fragment 146 FHS&G (preserved in Simplicius, In Aristotelis Physicorum libros commentaria 639.13-22): relational account of place (topos) predicated of the order and position (taxis kai thesis) of bodies rather than an independent container substance."
+}

@@ -85,4 +85,21 @@ theorem mobius_apply_neg_zero_pos {ϖ : R} (hϖ : ϖ ≠ 0) :
   · simp [mobiusMap]
   · simp [mobiusMap, hϖ]
 
+/-- **`lem:colour-ratio-mobius-matrix`, bundled**: items 1–4 and, for `ϖ ≠ 0`,
+the marked values of the Möbius map; and at `t = ϖ` the bottom row of `M`
+(the denominator `-t + ϖ`) vanishes while the top row (the numerator) is `2ϖ`,
+which is the pole. -/
+theorem colour_ratio_mobius_matrix (ϖ : R) :
+    mobiusMatrix ϖ = cayleyMatrix * !![1, 0; 0, ϖ] ∧
+    (mobiusMatrix ϖ).det = 2 * ϖ ∧
+    (mobiusMatrix ϖ)ᵀ * mobiusMatrix ϖ = !![2, 0; 0, 2 * ϖ ^ 2] ∧
+    (mobiusMatrix ϖ).trace ^ 2 - 4 * (mobiusMatrix ϖ).det = ϖ ^ 2 - 6 * ϖ + 1 ∧
+    (ϖ ≠ 0 → mobiusMap ϖ (-ϖ) = 0 ∧ mobiusMap ϖ 0 = 1) ∧
+    mobiusMatrix ϖ 1 0 * ϖ + mobiusMatrix ϖ 1 1 = 0 ∧
+    mobiusMatrix ϖ 0 0 * ϖ + mobiusMatrix ϖ 0 1 = 2 * ϖ :=
+  ⟨mobiusMatrix_eq_cayley_mul_diag ϖ, det_mobiusMatrix ϖ,
+    transpose_mul_mobiusMatrix ϖ, trace_sq_sub_four_det ϖ,
+    fun hϖ => mobius_apply_neg_zero_pos hϖ,
+    by simp [mobiusMatrix], by simp [mobiusMatrix, two_mul]⟩
+
 end QOU.BringsSurface

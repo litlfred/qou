@@ -10,7 +10,6 @@ export default conjecture({
   },
   uses: [
     "rem:frobenius-packing-density",
-    "conj:symmetric-crystal-pair-production",
   ],
   cites: [
     "kashiwara1991",
@@ -27,5 +26,8 @@ export default conjecture({
     "chirality",
     "wedderburn",
     "crystal-basis-shortcut",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: TAUTOLOGICAL. ρ_F is *defined* by `if CPTSat then 2m_e else m_e` and the \"theorem\" is `if_pos`/`if_neg` of that definition. The claim that this is \"derived from crystal structure\" is not encoded.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
   ],
 });

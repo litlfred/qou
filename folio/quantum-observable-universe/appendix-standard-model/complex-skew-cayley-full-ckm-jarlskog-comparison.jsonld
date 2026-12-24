@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-complex-skew-cayley-full-ckm-jarlskog-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:complex-skew-cayley-full-ckm-jarlskog-comparison",
+  "kind": "remark",
+  "title": "Certified 85-dps three-generation CKM matrix, $|V_{ub}|$, $\\delta_{\\mathrm{CKM}}$, and Jarlskog $J_{\\mathrm{CP}}$ evaluations at common scale $\\mu_c = 2\\;\\mathrm{GeV}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
+    "papers/quantum-observable-universe/blocks/conj-common-scale-skew-cayley-ckm-texture",
+    "papers/quantum-observable-universe/blocks/prose-sm-params-ckm"
+  ],
+  "cites": [
+    "references/cabibbo1963",
+    "references/kobayashi-maskawa1973",
+    "references/wolfenstein1983",
+    "references/fritzsch-xing1995",
+    "references/fritzsch-xing2000",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "ckm",
+    "cp-violation",
+    "jarlskog-invariant",
+    "empirical-comparison"
+  ],
+  "text": "complex-skew-cayley-full-ckm-jarlskog-comparison.md",
+  "provenance": "authored"
+}

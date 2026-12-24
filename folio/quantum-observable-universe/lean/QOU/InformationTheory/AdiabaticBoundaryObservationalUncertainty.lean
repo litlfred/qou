@@ -11,6 +11,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Adiabatic Switching Boundary Errors, `[CommRing R]` Discrete Abel–Kato Telescoping, Window Saturation, & Dynamical-vs-Berry Observational Uncertainty (`qou-adbu`)
@@ -604,9 +608,10 @@ def probeGenRaise (R : Type*) [CommRing R] : Matrix (Fin 2) (Fin 2) R :=
 
 /-- **`h²` Scaling & Non-Vanishing Equivalence of Berry Commutator Holonomy (`[CommRing R]`):**
 For `wᵢ = h • Mᵢ` (`h = q - q⁻¹` in `def:observation`), `[h • M₁, h • M₂] = (h ^ 2) • [M₁, M₂]`,
-and on the canonical $2 \times 2$ probe pair `(probeGenDiag, probeGenRaise)` over an integral domain
-`R`, the Berry commutator vanishes **if and only if** `h = 0` (`q = ±1`). -/
-theorem berry_holonomy_nonvanishing_iff {R : Type*} [CommRing R] [IsDomain R] (h : R) :
+and on the canonical $2 \times 2$ probe pair `(probeGenDiag, probeGenRaise)` over any commutative
+ring `R`, the Berry commutator vanishes **if and only if** `h² = 0`; in a reduced ring this says
+`h = 0` (`pow_eq_zero_iff`). -/
+theorem berry_holonomy_nonvanishing_iff {R : Type*} [CommRing R] (h : R) :
     (∀ M₁ M₂ : Matrix (Fin 2) (Fin 2) R,
       (h • M₁) * (h • M₂) - (h • M₂) * (h • M₁) =
         (h ^ 2) • (M₁ * M₂ - M₂ * M₁)) ∧
@@ -614,7 +619,7 @@ theorem berry_holonomy_nonvanishing_iff {R : Type*} [CommRing R] [IsDomain R] (h
       (h • probeGenRaise R) * (h • probeGenDiag R)) 0 1 = h ^ 2) ∧
     (((h • probeGenDiag R) * (h • probeGenRaise R) -
       (h • probeGenRaise R) * (h • probeGenDiag R) =
-        (0 : Matrix (Fin 2) (Fin 2) R)) ↔ h = 0) := by
+        (0 : Matrix (Fin 2) (Fin 2) R)) ↔ h ^ 2 = 0) := by
   have hscale : ∀ M₁ M₂ : Matrix (Fin 2) (Fin 2) R,
       (h • M₁) * (h • M₂) - (h • M₂) * (h • M₁) =
         (h ^ 2) • (M₁ * M₂ - M₂ * M₁) := by
@@ -638,10 +643,9 @@ theorem berry_holonomy_nonvanishing_iff {R : Type*} [CommRing R] [IsDomain R] (h
       rw [hzero]
       rfl
     rw [hentry] at h0
-    exact pow_eq_zero h0
+    exact h0
   · intro hh
-    subst hh
-    simp
+    rw [hscale, hh, zero_smul]
 
 /-- Exact Laurent-polynomial squared Frobenius norm (halved) of `[h ρ(σ₀), h ρ(σ₁)]` in the 2D
 Hoefsmit representation `(2, 1)` of `H_3(q)`:
@@ -722,5 +726,52 @@ theorem observational_uncertainty_decomposition
       rw [h, zero_add]
 
 end NonAbelianObservationHolonomyAndUncertainty
+
+
+section H3BerryCommutator
+
+/-- `ρ(σ₀)` in the two-dimensional representation of `H_3(q)` (`def:observation`). -/
+def h3RhoSigma0 {R : Type*} [CommRing R] (q : Rˣ) : Matrix (Fin 2) (Fin 2) R :=
+  Matrix.of ![![(q : R), 0], ![0, -((q⁻¹ : Rˣ) : R)]]
+
+/-- `ρ(σ₁) = (q + q⁻¹)⁻¹ [[-q⁻², β], [β, q²]]`, with `s` the unit `q + q⁻¹`. -/
+def h3RhoSigma1 {R : Type*} [CommRing R] (q s : Rˣ) (β : R) : Matrix (Fin 2) (Fin 2) R :=
+  ((s⁻¹ : Rˣ) : R) • Matrix.of ![![-(((q⁻¹ : Rˣ) : R)) ^ 2, β], ![β, (q : R) ^ 2]]
+
+/-- The commutator `[ρ(σ₀), ρ(σ₁)] = [[0, β], [-β, 0]]`: the denominator `q + q⁻¹` cancels. -/
+theorem h3_rho_commutator {R : Type*} [CommRing R] (q s : Rˣ) (β : R)
+    (hs : (s : R) = q + ((q⁻¹ : Rˣ) : R)) :
+    h3RhoSigma0 q * h3RhoSigma1 q s β - h3RhoSigma1 q s β * h3RhoSigma0 q =
+      Matrix.of ![![0, β], ![-β, 0]] := by
+  have hsi : ((s⁻¹ : Rˣ) : R) * (s : R) = 1 := Units.inv_mul s
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp only [h3RhoSigma0, h3RhoSigma1, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two,
+      Matrix.smul_apply, Matrix.of_apply, smul_eq_mul] <;>
+    simp <;> ring_nf
+  · linear_combination β * hsi - ((s⁻¹ : Rˣ) : R) * β * hs
+  · linear_combination -(β * hsi) + ((s⁻¹ : Rˣ) : R) * β * hs
+
+/-- **Berry curvature floor of `H_3(q)` computed from the representation.**  With
+    `h = q − q⁻¹` and `β² = q² + 1 + q⁻²`, the squared Frobenius norm of
+    `[h ρ(σ₀), h ρ(σ₁)]` is `2 (q − q⁻¹)⁴ (q² + 1 + q⁻²) = 2 · halfH3BerryNormSq q`. -/
+theorem h3_berry_frobenius_norm_sq {R : Type*} [CommRing R] (q s : Rˣ) (β : R)
+    (hs : (s : R) = q + ((q⁻¹ : Rˣ) : R))
+    (hβ : β ^ 2 = (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2) :
+    let h : R := (q : R) - ((q⁻¹ : Rˣ) : R)
+    let C := (h • h3RhoSigma0 q) * (h • h3RhoSigma1 q s β) -
+      (h • h3RhoSigma1 q s β) * (h • h3RhoSigma0 q)
+    ∑ i : Fin 2, ∑ j : Fin 2, C i j ^ 2 = 2 * halfH3BerryNormSq q := by
+  intro h C
+  have hC : C = (h ^ 2) • (h3RhoSigma0 q * h3RhoSigma1 q s β -
+      h3RhoSigma1 q s β * h3RhoSigma0 q) := by
+    simp only [C, Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_sub, pow_two]
+  rw [hC, h3_rho_commutator q s β hs]
+  simp only [Fin.sum_univ_two, Matrix.smul_apply, Matrix.of_apply, smul_eq_mul, halfH3BerryNormSq]
+  simp
+  linear_combination (2 * h ^ 4) * hβ
+
+
+end H3BerryCommutator
 
 end QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty

@@ -170,7 +170,7 @@ section SPoly
 
 /-- Drinfeld's `s(B, C) = [B, ψ(A, B)] + [C, ψ(A, C)]` with `A = −B − C`, as an element of
 `ℚ⟨B, C⟩` (`B = ι 0`, `C = ι 1`). -/
-noncomputable def sPoly (y : FreeAlgebra ℚ (Fin 2)) : FreeAlgebra ℚ (Fin 2) :=
+def sPoly (y : FreeAlgebra ℚ (Fin 2)) : FreeAlgebra ℚ (Fin 2) :=
   let B := FreeAlgebra.ι ℚ (0 : Fin 2)
   let C := FreeAlgebra.ι ℚ (1 : Fin 2)
   (B * eval (-(B + C)) B y - eval (-(B + C)) B y * B) +

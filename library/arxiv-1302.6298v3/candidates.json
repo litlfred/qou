@@ -1,0 +1,212 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1302.6298v3",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "ea50f3161eece08cfa27656697cc1bd0e576b9da9ff85b4f189469bdb399d347",
+    "file": "arxiv-1302.6298v3.pdf"
+  },
+  "provenance": {
+    "title": "A Common Structure in PBW Bases of the Nilpotent Subalgebra of Uq(g) and Quantized Algebra of Functions ⋆",
+    "authors": "Atsuo KUNIBA †, Masato OKADO ‡ and Yasuhiko YAMADA §",
+    "arxiv": {
+      "id": "1302.6298",
+      "version": "3",
+      "primary_class": "math.QA",
+      "stamp_date": "19 Jul 2013"
+    },
+    "doi": "10.3842/SIGMA.2013.049"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statement excerpts for the results this folio formalises in Lean; no full text, no proofs. Read the source via the reference's URL.",
+  "summary": {
+    "candidates": 10,
+    "by_kind": {
+      "theorem": 5,
+      "proposition": 2,
+      "lemma": 2,
+      "example": 3,
+      "conjecture": 1,
+      "remark": 1
+    },
+    "formalization_candidates": 9
+  },
+  "candidates": [
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "1",
+      "name": null,
+      "statement": "As a Uq(g)-bimoduleAq(g) is isomorphic to ⨁",
+      "section_file": null,
+      "section_title": "Definition",
+      "pages": "4-6",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "2",
+      "name": "Theorem 2.1.12 of [16]",
+      "statement": "The right quotient ring RS exists, if and only if (Ore)",
+      "section_file": null,
+      "section_title": "Right quotient ring Aq(g)S",
+      "pages": "6-8",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[16]",
+          "locator": null
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "1",
+      "name": "Corollary 9.1.4 of [9]",
+      "statement": "Let ϕλµ be an element of Aq(g) such that kiϕλµ =",
+      "section_file": null,
+      "section_title": "Right quotient ring Aq(g)S",
+      "pages": "6-8",
+      "evidence_location": "both",
+      "external_refs": [
+        {
+          "marker": "[9]",
+          "locator": null
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "1",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Right quotient ring Aq(g)S",
+      "pages": "6-8",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "3",
+      "name": null,
+      "statement": "The right quotient ring Aq(g)S exists.",
+      "section_file": null,
+      "section_title": "Right quotient ring Aq(g)S",
+      "pages": "6-8",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "1",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Right quotient ring Aq(g)S",
+      "pages": "6-8",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "4",
+      "name": "[22, 23]",
+      "statement": "(1) For each vertex i of the Dynkin diagram of g, Aq(g) has an irreducible representation πi",
+      "section_file": null,
+      "section_title": "General remarks",
+      "pages": "9-10",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[22, 23]",
+          "locator": null
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "2",
+      "name": null,
+      "statement": "For g of rank 2, πi(σi) is invertible and the following equality is valid:",
+      "section_file": null,
+      "section_title": "Proof of Theorem 5 for rank 2 cases",
+      "pages": "14-16",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "conjecture",
+      "source_kind": "conjecture",
+      "number": "1",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Proof of Theorem 5 for rank 2 cases",
+      "pages": "14-16",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": false,
+      "formalization_note": null,
+      "route_to": null,
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "6",
+      "name": null,
+      "statement": "In Aq(g)S the following relation holds for any i, j (i⁄=j):",
+      "section_file": null,
+      "section_title": "Discussion",
+      "pages": "21-22",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    }
+  ]
+}

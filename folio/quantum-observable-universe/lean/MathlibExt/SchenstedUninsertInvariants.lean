@@ -61,7 +61,7 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- Dropping the last cell keeps a row weakly increasing. -/
 theorem sorted_dropLast {r : List ℕ} (h : r.Sorted (· ≤ ·)) : r.dropLast.Sorted (· ≤ ·) :=
@@ -222,4 +222,4 @@ theorem cornerWitness_rowsSorted_survives : RowsSorted (uninsert [[1, 3], [2, 4]
 theorem cornerWitness_noEmptyRows_survives : NoEmptyRows (uninsert [[1, 3], [2, 4]] 0).1 :=
   uninsert_noEmptyRows _ cornerWitness_noEmptyRows 0
 
-end QOU.Mathlib.Schensted
+end Schensted

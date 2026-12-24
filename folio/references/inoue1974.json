@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "inoue1974",
+  "type": "article-journal",
+  "title": "Lattice Green's function for the face centered cubic lattice",
+  "author": [
+    {
+      "family": "Inoue",
+      "given": "Michiko"
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "volume": "15",
+  "issue": "6",
+  "page": "704-707",
+  "DOI": "10.1063/1.1666714",
+  "URL": "https://doi.org/10.1063/1.1666714"
+}

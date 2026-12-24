@@ -1,4 +1,4 @@
-[The per-block closed forms](#prop:qbeta-per-block-chi-closed-forms) extend in five directions.
+[The per-block closed forms](#conj:qbeta-per-block-chi-closed-forms) extend in five directions.
 
 **Extension 1: Surrogate closed form.** One defines the non-canonical rational surrogate weights $y_\lambda^{\text{surr}}(q)$ matching the per-block dimension structure $\{q^2, q, 1\}/((1+q)(1+q+q^2))$. The resulting trace difference closed form is:
 
@@ -21,4 +21,4 @@ $$
 
 These weights are rational in $q$, so no $\sqrt q$ appears. The normalisation is the identity $(q^4+1) + 2q^2 = (q^2+1)^2$. These weights are the unique solved Markov weights at $z = q^3/(q^2+1)$.
 
-**Extension 5: $z$-recursion class.** Consider the three-term recursion $4(n+1)a_{n+1} + 6na_n + (2n-1)a_{n-1} = 0$ on the Taylor coefficients of $z(q)$ at $q = 1$, with seeds $a_0 = 1/2$ and $a_1 = 0$. Strong induction with a linear-solve step proves that its solution is unique. The same recursion appears in the $c_k$ recursion ([$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](../mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md)).
+**Extension 5: $z$-recursion class.** Consider the three-term recursion $4(n+1)a_{n+1} + 6na_n + (2n-1)a_{n-1} = 0$ on the Taylor coefficients of $z(q)$ at $q = 1$, with seeds $a_0 = 1/2$ and $a_1 = 0$. Strong induction with a linear-solve step proves that its solution is unique. The same recursion appears in the $c_k$ recursion ([$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](../mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md)).

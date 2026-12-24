@@ -27,7 +27,8 @@ the cardinality identity `Σ_{λ⊢n} (f^λ)² = n!` (`RSKBurnsideHolds n`) it f
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open YoungDiagram Finset
 
@@ -86,4 +87,4 @@ noncomputable def rskPair {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     Σ μ : YoungDiagram, StandardYoungTableau μ × StandardYoungTableau μ :=
   rskPairWord (wordOfPerm_content σ)
 
-end QOU.Mathlib.Schensted
+end Schensted

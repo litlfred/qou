@@ -1,0 +1,16 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mackenzie-moore-nicholas1962",
+  "type": "article-journal",
+  "title": "Bonds broken at atomically flat crystal surfaces—I: Face-centred and body-centred cubic crystals",
+  "author": [
+    { "family": "Mackenzie", "given": "J. K." },
+    { "family": "Moore", "given": "A. J. W." },
+    { "family": "Nicholas", "given": "J. F." }
+  ],
+  "container-title": "Journal of Physics and Chemistry of Solids",
+  "volume": "23",
+  "page": "185-196",
+  "issued": { "date-parts": [[1962]] },
+  "note": "Broken-bond surface energy of FCC and BCC crystals as a function of the surface normal. Cited by QOU/Nuclear/FCCMissingBondStiffness.lean. Light ingest: citation only."
+}

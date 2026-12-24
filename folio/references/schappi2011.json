@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schappi2011",
+  "type": "article-journal",
+  "title": "The formal theory of Tannaka duality",
+  "author": [
+    {
+      "family": "Schäppi",
+      "given": "Daniel"
+    }
+  ],
+  "container-title": "Astérisque",
+  "volume": "357",
+  "publisher": "Société Mathématique de France",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.24033/ast.924",
+  "URL": "https://arxiv.org/abs/1112.5213",
+  "note": "arXiv:1112.5213 (2011); published in Astérisque 357 (2013), Soc. Math. France (DOI 10.24033/ast.924). Establishes coalgebra and Hopf-algebroid matrix-coefficient coend reconstruction for fiber functors landing in dualizable (finitely generated projective) modules over commutative rings without assuming symmetry."
+}

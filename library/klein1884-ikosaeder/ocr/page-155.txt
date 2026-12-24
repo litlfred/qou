@@ -1,0 +1,50 @@
+146 II, 1. Historische Einleitung.
+
+Modulargleichung die Lösung auch anderer Gleichungen zu bewerk-
+stelligen. Zu dem Zwecke werden wir — den Erläuterungen zufolge,
+die wir in I, 4 gegeben haben — vor allen Dingen die Gruppe der
+Modulargleichung bestimmen müssen. Dies ist, was Galois selbst
+schon ausgeführt hat*). Den Substitutionen (9) entsprechend bezeich-
+net Galois die Wurzeln der Modulargleichung durch folgende Indices:
+(11) Vo, do, Up" moi:
+
+Sieht man sodann von blos numerischen Irrationalitäten ab**), so
+ist die Gruppe der Modulargleichung von denjenigen Vertauschungen
+der v, gebildet, welche in folgender Formel enthalten sind:
+
+(12) v= + mod. (n),
+
+die wir in speciellen Fällen bereits früher betrachtet haben (I, 4,
+8 15; I, 5, $ 7). Die Coefficienten «, ß, y, ö sind dabei übrigens be-
+liebige ganze Zahlen, welche der Bedingung («d — By) = 1 (mod. n)
+genügen.
+
+Wir specialisiren dies Resultat für n=5. Die Gruppe (12) wird
+dann, wie wir früher sahen, mit der Gruppe der 60 Ikosaederdrehungen,
+d. h., abstracter ausgedrückt, mit der Gruppe der geraden Vertauschungen
+von fünf Dingen, holoedrisch isomorph. Wir schliessen daraus, dass
+die Modulargleichung (7) Resolventen fünften Grades besitzt, deren
+Diseriminante nach Adjunction einer numerischen Irrationalität (nach .
+
+Hermite der Y5) das Quadrat einer rationalen Grösse ist. Wird es
+möglich sein, die allgemeine Gleichung fünften Grades nach Adjunetion
+der Quadratwurzel aus ihrer Diseriminante mit einer solchen Resol-
+vente durch Tschirnhaustransformation in Verbindung zu setzen? Oder
+werden wir umgekehrt nach Adjunction der Quadratwurzel aus der
+Diseriminante eine Resolvente sechsten Grades der allgemeinen Glei-
+chung fünften Grades aufstellen können, welche aus der Modular-
+gleichung (7) durch geeignete Transformation hervorgeht? Dies sind
+genau die zweierlei Ansätze zur Lösung der Gleichungen fünften
+Grades durch elliptische Functionen, welche von Hermite und Kro-
+necker beziehungsweise aufgegriffen und durchgeführt worden sind.
+Ehe wir auf die Besprechung ihrer Resultate eingehen, haben wir
+aus der Theorie der elliptischen Functionen noch Wesentliches nach-
+zutragen.
+
+*) Man sehe Oeuvres de Galois, Liouville’s Journal t. XI (1846).
+**) Nach den Untersuchungen von Hermite ist die einzige hier in Betracht
+
+n—i1
+
+kommende numerische Irrationalität (1) ? .n; vgl. die Darstellung bei
+©. Jordan, Traite des substitutions et des equations algebriques, pag. 344 ff.

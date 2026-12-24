@@ -14,9 +14,9 @@
   "kind": "example",
   "title": "Li-6: post-magic operator transition",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-nuclear-operator-regimes"
+    "papers/quantum-observable-universe/blocks/rem-nuclear-operator-regimes"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-nuclear-operator-regimes",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-nuclear-operator-regimes",
   "tags": [
     "lithium",
     "normal-form",

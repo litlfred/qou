@@ -43,9 +43,17 @@ diagonal to `1`; a *bound* does not need that, and the diagonal being merely
 nonzero is enough for independence.
 -/
 
+/- Prefer the instances that do not use Zorn's lemma (bean `qou-wb99`): `K` is free and finite
+over itself by `Module.Free.self` / `Module.Finite.self`, and a module over a division ring has
+no zero smul divisors by `GroupWithZero.toNoZeroSMulDivisors`. Otherwise instance search can
+reach these through `Module.Free.of_divisionRing` or `Module.instFiniteDimensionalOfIsReflexive`,
+which choose a basis by Zorn's lemma. -/
+attribute [local instance high] Module.Free.self Module.Finite.self
+  GroupWithZero.toNoZeroSMulDivisors
+
 open scoped BigOperators TensorProduct
 
-namespace QOU.MathlibExt.RepresentationCharacter
+namespace RepresentationCharacter
 
 open Representation LinearMap Module
 
@@ -308,11 +316,11 @@ theorem card_le_card_conjClasses_of_orthogonal {ι : Type*} [Fintype ι]
     (hoff : ∀ i j, i ≠ j → charForm k G (χ i) (χ j) = 0)
     (hdiag : ∀ i, charForm k G (χ i) (χ i) ≠ 0) :
     Fintype.card ι ≤ Fintype.card (ConjClasses G) := by
-  classical
   haveI : Module.Finite k (G → k) := Module.Finite.pi
   -- the characters are independent in `G → k` …
   have hind : LinearIndependent k χ :=
-    GramNondegenerate.linearIndependent_of_gram_diagonal (charForm k G) χ hoff hdiag
+    GramNondegenerate.linearIndependent_of_gram_diagonal (charForm k G) χ hoff
+      fun i => mem_nonZeroDivisors_of_ne_zero (hdiag i)
   -- … hence independent inside the class functions …
   have hind' : LinearIndependent k (fun i => (⟨χ i, hcf i⟩ :
       GroupAlgebraCenter.classFunctions k G)) := by
@@ -324,4 +332,4 @@ theorem card_le_card_conjClasses_of_orthogonal {ι : Type*} [Fintype ι]
 
 end Count
 
-end QOU.MathlibExt.RepresentationCharacter
+end RepresentationCharacter

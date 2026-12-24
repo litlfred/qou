@@ -4,10 +4,10 @@ export default proposition({
   label: "prop:hoefsmit-binding-amplitude",
   title:
     "Hoefsmit binding amplitude $b^2 = [3]_q / [2]_q^2$",
-  lean: { ref: "qou:QOU.BraidsAndKnots.hoefsmit_b_sq_eq_q3_over_q2sq" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.hoefsmit_block_hecke_iff" },
   uses: ["prop:frobenius-lepton-meson-bridge"],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration hoefsmit_b_sq_eq_q3_over_q2sq proves the $q$-integer identity $[3]_q/[2]_q^2 = 1 - 1/[2]_q^2$ for $[2]_q \\neq 0$; that this ratio equals the square of the off-diagonal Hoefsmit entry $b$ of the $(2,1)$ block of $H_3(q)$ is not formalised." },
+    { kind: "note", date: "2026-12-10", body: "lean.ref is `hoefsmit_block_hecke_iff`: over a commutative ring with $1 - q^4$ a unit and the seminormal diagonal entries given by their defining equations, the symmetric block `!![a₊, b; b, a₋]` satisfies $T^2 = hT + 1$ if and only if $b^2 [2]_q^2 = [3]_q$. Helpers `seminormal_diag_solve` and `seminormal_diag_trace_prod` give $a_+ + a_- = h$ and $a_+ a_- [2]_q^2 = -1$. This replaces the 2026-11-29 caveat that the identification of $b$ was not formalised (bean qou-kmab review)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean sibling states the identity in terms of $[2]_q$ alone and needs only $[2]_q \\neq 0$." },
     {
       kind: "refined-framing",

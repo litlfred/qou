@@ -1,0 +1,202 @@
+{
+ "a_kin_MeV": "8.022391591",
+ "trials": 6,
+ "nuclei": 561,
+ "scope": "diagnostic scope (a); nothing wired",
+ "results": {
+  "T0": {
+   "all": {
+    "n": 561,
+    "mean_abs": "0.44921",
+    "weighted": "0.21448",
+    "signed_weighted": "-0.20801"
+   },
+   "A16-60": {
+    "n": 500,
+    "mean_abs": "0.20373",
+    "weighted": "0.21546",
+    "signed_weighted": "-0.21286"
+   },
+   "A5-15": {
+    "n": 61,
+    "mean_abs": "2.4614",
+    "weighted": "0.16969",
+    "signed_weighted": "0.013918"
+   },
+   "|N-Z|>=4": {
+    "n": 365,
+    "mean_abs": "0.22248",
+    "weighted": "0.20929",
+    "signed_weighted": "-0.20104"
+   },
+   "|N-Z|<=1": {
+    "n": 84,
+    "mean_abs": "0.1893",
+    "weighted": "0.21472",
+    "signed_weighted": "-0.21355"
+   }
+  },
+  "T1": {
+   "all": {
+    "n": 561,
+    "mean_abs": "0.5839",
+    "weighted": "0.19321",
+    "signed_weighted": "-0.1858"
+   },
+   "A16-60": {
+    "n": 500,
+    "mean_abs": "0.17787",
+    "weighted": "0.1936",
+    "signed_weighted": "-0.19099"
+   },
+   "A5-15": {
+    "n": 61,
+    "mean_abs": "3.912",
+    "weighted": "0.17535",
+    "signed_weighted": "0.051951"
+   },
+   "|N-Z|>=4": {
+    "n": 365,
+    "mean_abs": "0.19811",
+    "weighted": "0.18664",
+    "signed_weighted": "-0.1776"
+   },
+   "|N-Z|<=1": {
+    "n": 84,
+    "mean_abs": "0.18126",
+    "weighted": "0.20723",
+    "signed_weighted": "-0.20557"
+   }
+  },
+  "T2": {
+   "all": {
+    "n": 561,
+    "mean_abs": "0.545",
+    "weighted": "0.24469",
+    "signed_weighted": "-0.2411"
+   },
+   "A16-60": {
+    "n": 500,
+    "mean_abs": "0.23075",
+    "weighted": "0.24689",
+    "signed_weighted": "-0.24638"
+   },
+   "A5-15": {
+    "n": 61,
+    "mean_abs": "3.1208",
+    "weighted": "0.14396",
+    "signed_weighted": "0.00048983"
+   },
+   "|N-Z|>=4": {
+    "n": 365,
+    "mean_abs": "0.25289",
+    "weighted": "0.25381",
+    "signed_weighted": "-0.24959"
+   },
+   "|N-Z|<=1": {
+    "n": 84,
+    "mean_abs": "0.18533",
+    "weighted": "0.21421",
+    "signed_weighted": "-0.21354"
+   }
+  },
+  "T3": {
+   "all": {
+    "n": 561,
+    "mean_abs": "0.29153",
+    "weighted": "0.25123",
+    "signed_weighted": "-0.25101"
+   },
+   "A16-60": {
+    "n": 500,
+    "mean_abs": "0.24646",
+    "weighted": "0.25344",
+    "signed_weighted": "-0.25344"
+   },
+   "A5-15": {
+    "n": 61,
+    "mean_abs": "0.66089",
+    "weighted": "0.15036",
+    "signed_weighted": "-0.1399"
+   },
+   "|N-Z|>=4": {
+    "n": 365,
+    "mean_abs": "0.25331",
+    "weighted": "0.26154",
+    "signed_weighted": "-0.26146"
+   },
+   "|N-Z|<=1": {
+    "n": 84,
+    "mean_abs": "0.19108",
+    "weighted": "0.21547",
+    "signed_weighted": "-0.21451"
+   }
+  },
+  "T4": {
+   "all": {
+    "n": 561,
+    "mean_abs": "0.31067",
+    "weighted": "0.22912",
+    "signed_weighted": "-0.2288"
+   },
+   "A16-60": {
+    "n": 500,
+    "mean_abs": "0.22061",
+    "weighted": "0.23157",
+    "signed_weighted": "-0.23157"
+   },
+   "A5-15": {
+    "n": 61,
+    "mean_abs": "1.0488",
+    "weighted": "0.11712",
+    "signed_weighted": "-0.10187"
+   },
+   "|N-Z|>=4": {
+    "n": 365,
+    "mean_abs": "0.22342",
+    "weighted": "0.2381",
+    "signed_weighted": "-0.23802"
+   },
+   "|N-Z|<=1": {
+    "n": 84,
+    "mean_abs": "0.18123",
+    "weighted": "0.20777",
+    "signed_weighted": "-0.20652"
+   }
+  },
+  "T5": {
+   "all": {
+    "n": 561,
+    "mean_abs": "0.29097",
+    "weighted": "0.28421",
+    "signed_weighted": "-0.2841"
+   },
+   "A16-60": {
+    "n": 500,
+    "mean_abs": "0.27963",
+    "weighted": "0.28696",
+    "signed_weighted": "-0.28696"
+   },
+   "A5-15": {
+    "n": 61,
+    "mean_abs": "0.38394",
+    "weighted": "0.15829",
+    "signed_weighted": "-0.15333"
+   },
+   "|N-Z|>=4": {
+    "n": 365,
+    "mean_abs": "0.30172",
+    "weighted": "0.31001",
+    "signed_weighted": "-0.31001"
+   },
+   "|N-Z|<=1": {
+    "n": 84,
+    "mean_abs": "0.18886",
+    "weighted": "0.21517",
+    "signed_weighted": "-0.2145"
+   }
+  }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

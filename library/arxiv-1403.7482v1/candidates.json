@@ -1,0 +1,48 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1403.7482v1",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "9eabd4bbf29b1dfa828006dfd00c0e77e634de093fd2bb84389df2275727dce3",
+    "file": "arxiv-1403.7482v1.pdf"
+  },
+  "provenance": {
+    "title": "Deformed Spinor Networks for Loop Gravity: Towards Hyperbolic Twisted Geometries",
+    "authors": "Ma¨ ıté Dupuis,1,∗ Florian Girelli ,1,† and Etera R. Livine 2,‡",
+    "arxiv": {
+      "id": "1403.7482",
+      "version": "1",
+      "primary_class": "gr-qc",
+      "stamp_date": "28 Mar 2014"
+    },
+    "doi": null
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statement excerpts for the results this folio formalises in Lean; no full text, no proofs. Read the source via the reference's URL.",
+  "summary": {
+    "candidates": 1,
+    "by_kind": {
+      "theorem": 1
+    },
+    "formalization_candidates": 1
+  },
+  "candidates": [
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": null,
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "V q-Deformed holonomy reconstruction",
+      "pages": "9-12",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    }
+  ]
+}

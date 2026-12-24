@@ -9,6 +9,8 @@ description: >
   mutating claimed child executor beans) paired with the 5-step non-destructive
   takeover and returning-agent re-entry reconciliation via
   `scripts/swarm-handover-snapshot.py`.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Epic Continuity & Bidirectional Stall / Re-Entry Handover
@@ -79,6 +81,10 @@ Every dispatch-time checkpoint on `origin/cat/cat-harness/beans` records:
 Run this protocol **both** when taking over cold from a stalled coordinator or
 worker **and** whenever you wake/resume on your next turn after another agent
 may have advanced the repository.
+
+### Stall threshold (owner, 2026-12-14, STRICT)
+
+Handovers are updated at least every 30 minutes. A handover (swarm work item, steward or sibling section file) last updated **more than 2 hours** ago means its agent has stalled (owner: *"Let's say anything over 2 hrs counts as stalled"*). Re-enter from that handover with the steps below; the taker records the takeover in its own work item and tells the owner. See [`swarm-sibling-launch`](swarm-sibling-launch.md) §1.
 
 ### Quick Diagnostic First (`< 2 s`, 100% Read-Only)
 

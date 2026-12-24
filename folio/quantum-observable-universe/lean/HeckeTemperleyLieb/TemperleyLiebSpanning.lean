@@ -70,7 +70,7 @@ The lower bounds do not generalise for free either, and for a different reason:
 each is a *representation exhibited by hand*, of exactly the right dimension.
 General `n` wants the diagram basis again, from the other side.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.MathlibExt.TemperleyLiebSpanning
@@ -149,6 +149,13 @@ theorem tl2_span_eq_top :
     · simpa using Submodule.subset_span (by simp : tl2e (R := R) δ ∈ _)
     · rw [tl2e, e_sq, ← Algebra.smul_def]
       exact Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
+
+/-- **Coordinates in `TL₂(δ)`**: every element is `a • 1 + b • e₀`. The element form of
+`tl2_span_eq_top`, for callers that work in the algebra rather than with submodules. -/
+theorem tl2_exists_coord (t : TL2 (R := R) δ) : ∃ a b : R, a • 1 + b • tl2e (R := R) δ = t := by
+  have hmem : t ∈ Submodule.span R ({1, tl2e (R := R) δ} : Set (TL2 (R := R) δ)) := by
+    rw [tl2_span_eq_top]; exact Submodule.mem_top
+  exact Submodule.mem_span_pair.mp hmem
 
 /-- **`{1, e₀}` is linearly independent in `TL₂(δ)`**, restated from
 `TemperleyLiebAlgebra.tl2_linearIndependent` in the `LinearIndependent` form
@@ -357,7 +364,7 @@ theorem tl3M₁_mul_tl3M₀ {δ c : R} (hc : c * δ = 1) :
 
 /-- The `2 × 2` family of `TemperleyLiebAlgebra` summed with the trivial
 representation `e_i ↦ 0`. -/
-noncomputable def tl3Fam5 (δ c : R) : Fin 2 → Matrix (Fin 2) (Fin 2) R × R :=
+def tl3Fam5 (δ c : R) : Fin 2 → Matrix (Fin 2) (Fin 2) R × R :=
   fun i => (tl3Fam δ c i, 0)
 
 theorem tl3Fam5_sq (δ c : R) (i : Fin 2) :

@@ -2,7 +2,7 @@ import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.Tactic
 
 /-!
-# QOU.Mathlib.HomotopyGroupFunctor — `π_n` of a map
+# HomotopyGroupFunctor — `π_n` of a map
 
 Bean `qou-de7r`. Mathlib defines `HomotopyGroup N X x` but **not the induced
 map**: a survey of `Mathlib.Topology.Homotopy.HomotopyGroup` by enumerating its
@@ -49,7 +49,7 @@ gratuitous restriction, and `Cube.boundary` never needed the finiteness.
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes
 -/
 
-namespace QOU.Mathlib.HomotopyGroupFunctor
+namespace HomotopyGroupFunctor
 
 open unitInterval ContinuousMap
 
@@ -164,7 +164,8 @@ def homotopyGroupHom (f : C(X, Y)) (hf : f x = y) :
     | _ a =>
       induction b using Quotient.inductionOn with
       | _ b =>
-        simp only [HomotopyGroup.mul_spec (i := Classical.arbitrary N), homotopyGroupMap_mk,
+        rcases ‹Nonempty N› with ⟨i⟩
+        simp only [HomotopyGroup.mul_spec (i := i), homotopyGroupMap_mk,
           genLoopMap_transAt]
 
 @[simp] theorem homotopyGroupHom_apply (f : C(X, Y)) (hf : f x = y) (q : HomotopyGroup N X x) :
@@ -181,4 +182,4 @@ theorem homotopyGroupHom_const :
 
 end Group
 
-end QOU.Mathlib.HomotopyGroupFunctor
+end HomotopyGroupFunctor

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bohm1952",
+  "type": "article-journal",
+  "title": "A Suggested Interpretation of the Quantum Theory in Terms of \"Hidden\" Variables. I",
+  "author": [
+    {
+      "family": "Bohm",
+      "given": "David"
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1952
+      ]
+    ]
+  },
+  "volume": "85",
+  "issue": "2",
+  "page": "166-179",
+  "DOI": "10.1103/PhysRev.85.166",
+  "URL": "https://doi.org/10.1103/PhysRev.85.166"
+}

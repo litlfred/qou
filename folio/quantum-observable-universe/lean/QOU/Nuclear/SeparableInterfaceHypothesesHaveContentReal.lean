@@ -1,7 +1,7 @@
 import QOU.Nuclear.SeparableInterfaceHypothesesHaveContent
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Order.Field.Basic
 
 /-!
@@ -48,9 +48,8 @@ still attainable. So the release of the conclusion is not an artefact of admitti
 negative or zero projector weights, which is the first objection it would meet. -/
 theorem distinct_positive_scalars_reach_any_ratio
     (μp μm r : ℝ) (hμp : 0 < μp) (hμm : 0 < μm) (hr : 0 < r) :
-    ∃ νp νm : ℝ, 0 < νp ∧ 0 < νm ∧ μp * νm = r * (μm * νp) := by
-  refine ⟨1, r * μm / μp, one_pos, div_pos (mul_pos hr hμm) hμp, ?_⟩
-  field_simp
+    ∃ νp νm : ℝ, 0 < νp ∧ 0 < νm ∧ μp * νm = r * (μm * νp) :=
+  ⟨μp, r * μm, hμp, mul_pos hr hμm, by ring⟩
 
 /-- The two-nucleon channel asymmetry the corpus measures, `≈ 33.7055`
 (`computations/probes/two_nucleon_linking_matrix_channel_blind_probe.py`, which pins it to

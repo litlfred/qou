@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.BoundedMeromorphicLiouville
+import QOU.Transcendental.MathlibExt.BoundedMeromorphicLiouville.EntireToMeromorphicNFOnOfBounded
 import QOU.Transcendental.QCalculus.FaddeevPhiUniquenessAssembly
 
 /-!
@@ -26,6 +27,8 @@ boundedness excludes it directly — no divisor matching needed.
 the conclusion: it is a growth bound the total-function class does not encode, and
 constancy/proportionality is strictly stronger than boundedness. Verified
 `lean`-direct against the Meromorphic cone (exit 0).
+
+Archimedean step: T1 faddeevPhi_proportional_of_bounded_ratio
 -/
 
 open Complex MeromorphicOn

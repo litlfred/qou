@@ -115,7 +115,7 @@ def tr_m_via_combiner(Z: int, N: int, dps: int = 50) -> dict:
     y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(n, Q0).items()}
     trM_comb = sum((y[k] * chi_comb[k] for k in chi_comb), mp.mpf(0))
 
-    tr_ref, _free, _chi, ref_wall = tr_m_atom_zn(Z, N, dps=dps)
+    tr_ref, _free, _chi, ref_wall = tr_m_atom_zn(Z, N, dps=dps, max_rows=2)
     abs_d = abs(abs(trM_comb) - abs(tr_ref))
     rel_d = abs_d / abs(tr_ref) if tr_ref != 0 else abs_d
     return {

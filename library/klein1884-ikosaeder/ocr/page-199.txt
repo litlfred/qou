@@ -1,0 +1,46 @@
+190 I, 3. Theorie der Hauptgleichungen.
+
+wo R, $8 lineare Functionen von m, n sind. Es werden also die
+Lagrange’schen Ausdrücke (die wir hier ebenfalls mit grossen Buch-
+staben bezeichnen):
+
+9) P= 52-R, B=5z:-$8,
+PR=—52,-R, P,=5,-8.
+Daher kommt einfach:
+EA R
+(25) ui 2’ ur
+
+Vor allen Dingen haben wir also: Der Parameter A stimmt mit
+der Unbekannten 2,: 2, der ursprünglichen Ikosaedergleichung überein,
+oder, geometrisch ausgedrückt: Der Punkt:
+
+(26) v—m-»(A) +n-w()- 2,04)
+biegt, was auch m und n bedeuten mögen, auf der Erzeugenden erster
+Art A. Betrachten wir hier A als eine veränderliche Grösse, so durch-
+läuft der Punkt y,, wie wir im vierten Paragraphen ‘des vorigen Ka-
+pitels sahen, eine halbreguläre, rationale Curve, die im Allgemeinen
+von der 38% Ordnung ist. Wir hatten beim Beweise die Formeln
+(26) unter Einführung eines Proportionalitätsfactors ge durch folgende
+ersetzt:
+(27) ev =m- Wr (h, A): T(A,, A,)
+
++ 120-1, (Ay, A) Wi (Ay, A) P®lAr, Ay).
+Wir erkennen jetzt erstens, wie beiläufig bemerkt sei, weshalb, geome-
+trisch zu reden, die Ordnung der solchergestalt gewonnenen Curve für
+m = 0 auf 14, für n = 0 auf 8 herabsinken kann. Es geschieht, weil
+sich von der allgemeinen Curve 38'* Ordnung das eine Mal doppeltzählend
+das Aggregat der 12 Erzeugenden erster Art f(A,, A) = 0, das andere
+Mal einfach zählend das Aggregat T(A,, A,) = 0 absondert. Uebrigens
+aber haben wir für unsere Curven (27) jetzt folgende Sätze. Wir
+finden, dass unsere Curven den Erzeugenden erster Art immer -nur ein-
+mal, den Erzeugenden zweiter Art also 37-mal begegnen. In der That
+haben wir für jede Erzeugende A nach (27) nur je einen Curvenpunkt.
+Wir finden überdies, dass durch jeden Punkt einer Erzeugenden A immer
+nur eine Curve (27) hindurchläuft, so dass die Hauptfläche von der
+Ourvenschaar (27) gerade einmal überdeckt ist. Der einzelne Punkt der
+Erzeugenden A ist nämlich durch das zugehörige u gegeben, welches
+die Erzeugende zweiter Art bestimmt, die durch den Punkt hindurch-
+läuft. Denken wir aber A, # in (25) als bekannt, so berechnet sich
+das zugehörige m :n linear.
+
+Wir knüpfen hieran noch zwei Bemerkungen, die später nützlich

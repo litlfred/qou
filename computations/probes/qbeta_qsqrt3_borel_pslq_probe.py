@@ -53,19 +53,26 @@ tier change; scope-(a) wording throughout.  Self-contained (mpmath only).
 """
 import datetime
 import hashlib
-import json
 import math
 import os
 import subprocess
 import time
 from fractions import Fraction
 
+import sys as _sys
+from pathlib import Path as _Path
+
 import mpmath as mp
+
+if str(_Path(__file__).resolve().parent.parent) not in _sys.path:
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 
 # ----------------------------------------------------------------------------
 # Configuration — extraction A reproduces the predecessor EXACTLY.
 # ----------------------------------------------------------------------------
-mp.mp.dps = 220                     # predecessor dps
+set_compute_dps(max(220, mp.mp.dps))  # predecessor dps
 
 K_A, NS_A = 9, list(range(300, 1181, 40))     # predecessor ladder (23 points)
 # Extraction B: independent truncation order AND N-window, for (i) empirical
@@ -252,18 +259,18 @@ def main():
     # --- Borel transform + boundedness (BEFORE any PSLQ). ------------------
     b_A = {m: c_A[m - 1] / mp.factorial(m) for m in range(1, K_A + 1)}
     b_B = {m: c_B[m - 1] / mp.factorial(m) for m in range(1, K_A + 1)}
-    b_ratios = {m: float(b_A[m] / b_A[m - 1]) for m in range(2, K_A + 1)}
-    c_ratios = {m: float(c_A[m - 1] / c_A[m - 2]) for m in range(2, K_A + 1)}
+    b_ratios = {m: b_A[m] / b_A[m - 1] for m in range(2, K_A + 1)}
+    c_ratios = {m: c_A[m - 1] / c_A[m - 2] for m in range(2, K_A + 1)}
     # m = 9 is the last, most truncation-contaminated coefficient (the
     # predecessor's own c_9/c_8 ratio 17.8 is a fit artifact); the bounded-
     # ness assertion covers m ≤ 8 and m = 9 is reported alongside.
     bounded_max = max(b_ratios[m] for m in range(2, 9))
-    check("borel_bm_bounded_ratio_test", bounded_max < 3.0,
-          f"max |b_m/b_(m-1)| (m=2..8) = {bounded_max:.3f} "
+    check("borel_bm_bounded_ratio_test", bounded_max < 3,
+          f"max |b_m/b_(m-1)| (m=2..8) = {mp.nstr(bounded_max, 5)} "
           f"(expected → 1/A ≈ 1.44; factorial growth removed)")
-    assert bounded_max < 3.0, "b_m not bounded — Borel premise fails, abort"
-    a_est = 1.0 / (sum(b_ratios[m] for m in (6, 7, 8)) / 3.0)
-    print(f"  ratio-test Borel radius estimate: A ≈ {a_est:.4f} "
+    assert bounded_max < 3, "b_m not bounded — Borel premise fails, abort"
+    a_est = mp.mpf(3) / sum((b_ratios[m] for m in (6, 7, 8)), mp.mpf(0))
+    print(f"  ratio-test Borel radius estimate: A ≈ {mp.nstr(a_est, 6)} "
           f"(predecessor large-order value ≈ 0.688–0.694)", flush=True)
 
     # --- Entropy-budget arithmetic spot-check (hard asserts). --------------
@@ -398,7 +405,7 @@ def main():
     verdict = (
         "C2 RESULT (Borel-transformed ℚ(√−3) PSLQ, scope-(a) wording): the "
         f"Borel transform b_m = c_m/m! is numerically bounded (max ratio "
-        f"{bounded_max:.2f}, → 1/A), removing the predecessor's stated "
+        f"{mp.nstr(bounded_max, 4)}, → 1/A), removing the predecessor's stated "
         f"entropy blocker. Under per-coefficient entropy budgets: "
         f"{n_ctrl} known-answer control(s) re-derived (m ≤ 4 exact rungs), "
         f"{n_cand} CANDIDATE(s) (reproduced at a second extraction; NOT "
@@ -446,11 +453,11 @@ def main():
         "data": {
             "c_m_extraction_A": [mp.nstr(x, 15) for x in c_A],
             "b_m": [mp.nstr(b_A[m], 15) for m in range(1, K_A + 1)],
-            "c_ratios": {str(m): round(c_ratios[m], 3)
+            "c_ratios": {str(m): mp.nstr(c_ratios[m], 15)
                          for m in sorted(c_ratios)},
-            "b_ratios": {str(m): round(b_ratios[m], 4)
+            "b_ratios": {str(m): mp.nstr(b_ratios[m], 15)
                          for m in sorted(b_ratios)},
-            "borel_radius_ratio_estimate_A": round(a_est, 4),
+            "borel_radius_ratio_estimate_A": mp.nstr(a_est, 15),
             "trusted_digits": {str(m): trust[m] for m in sorted(trust)},
             "per_order": per_order,
             "verdict": verdict,
@@ -480,17 +487,22 @@ def main():
     }
     out = os.path.join(os.path.dirname(__file__),
                        "qbeta-qsqrt3-borel-pslq.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("witness ->", out, flush=True)
     return 0
 

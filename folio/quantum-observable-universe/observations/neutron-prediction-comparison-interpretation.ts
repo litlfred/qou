@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:neutron-prediction-comparison",
+  interprets: "rem:neutron-prediction-comparison",
   label: "rem:neutron-prediction-comparison-interpretation",
   title: "Shell-structure reading of the neutron-prediction residuals",
   tags: [
@@ -11,5 +11,5 @@ export default remark({
     "shell-structure",
     "interpretation",
   ],
-  uses: ["prop:neutron-prediction-comparison"],
+  uses: ["rem:neutron-prediction-comparison"],
 });

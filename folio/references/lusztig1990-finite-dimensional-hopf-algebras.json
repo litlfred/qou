@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lusztig1990-finite-dimensional-hopf-algebras",
+  "type": "article-journal",
+  "title": "Finite dimensional Hopf algebras arising from quantized universal enveloping algebras",
+  "author": [
+    {
+      "family": "Lusztig",
+      "given": "George"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "container-title": "Journal of the American Mathematical Society",
+  "volume": "3",
+  "issue": "1",
+  "page": "257-296",
+  "DOI": "10.1090/S0894-0347-1990-1013053-9",
+  "note": "ACCESS: AMS open archive (DOI from the supplied file name; pages from the first printed page 257). Small quantum group u at a root of unity and its Frobenius kernel structure. Distinct from lusztig1990 (Canonical bases, JAMS 3, 447). Light ingest 2026-12-06; PDF not placed in library/."
+}

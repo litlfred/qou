@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Tactic
 
 /-!
-# QOU.Mathlib.EulerCharacteristic — why `Δ_λ` is proved and its magnitude is not
+# EulerCharacteristic — why `Δ_λ` is proved and its magnitude is not
 
 Bean `qou-fngs`, LES/spectral arc. `PagedSpectralSequence.lean` made collapse
 mean something. This file proves the one thing a spectral sequence gives you
@@ -64,9 +64,9 @@ the asymmetry above needs.
 -- Ref: [leitner2026] quantum-observable-universe/eightfold-way
 -/
 
-namespace QOU.Mathlib.EulerCharacteristic
+namespace EulerCharacteristic
 
-open QOU.Mathlib.SpectralSequence QOU.Mathlib.PagedSpectralSequence
+open SpectralSequence PagedSpectralSequence
 
 universe u v
 
@@ -298,4 +298,4 @@ theorem eulerChar_bump_eq (S : PagedSS K pageK) (s : Finset CellIndex)
   rw [sum_sgn_imRank_prev S s hsupp]
   ring
 
-end QOU.Mathlib.EulerCharacteristic
+end EulerCharacteristic

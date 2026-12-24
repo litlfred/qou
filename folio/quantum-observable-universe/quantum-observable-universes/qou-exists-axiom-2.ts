@@ -2,15 +2,16 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-21", body: "Lean now proves the Lie-algebra statement sorry-free: over a field with $2 \\neq 0$ the adjoint module of $\\mathfrak{sl}_2$ has no nonzero invariant vector (`maxTrivSubmodule = ⊥`), i.e. $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. The generic-$q$ step for $U_q(\\mathfrak{sl}_2)$ is cited, not formalised. The earlier class of free naturals, whose field `total_hom_dim_eq` was the conclusion, is gone (round-trip audit pass 2, C06; QA on #8888). The statement is the Lie-algebra one (title and .md say so). The other reading, the adjoint coaction of $\\mathcal{O}_q(G)$ on itself, is excluded: there the invariants are the class functions, one per dominant weight by Peter--Weyl, so the claim would be false." },
+    { kind: "status", date: "2026-12-23", body: "`UqSl2Mod.spin_one_invariants` (`lean/MathlibExt/UqSl2SpinOne.lean`) proves all four parts: the invariants over a commutative ring, the identification of the adjoint module with $V_1$ at $q = 1$, the $U_q(\\mathfrak{sl}_2)$ statement for any unit $q$, and the stable submodules and simple type-1 modules over a commutative ring in which every $q^m - 1$ is a unit. Part 1 alone, over a commutative ring, is also `exists_axiom_2_observability`; it is kept because the fibre-adjoint involution uses it. This resolves the two notes below." },
+    { kind: "caveat", date: "2026-12-08", body: "The Lean theorem proves the Lie-algebra statement over a commutative ring. The identification of the adjoint module with $V_1$ and the $U_q(\\mathfrak{sl}_2)$ statement at generic $q$ are in the remark and cited, not formalised." },
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «this quantum statement is cited; its Lean statement is pending.»" },
   ],
   label: "lem:qou-exists-axiom-2",
-  lean: { ref: "qou:QOU.Core.exists_axiom_2_observability",
-    validation: "not_checked",
+  lean: { ref: "qou:UqSl2Mod.spin_one_invariants",
+    validation: "leanok",
   },
-  title: "Axiom 2 — the adjoint representation of $\\mathfrak{sl}_2$ has no invariants",
-  tags: ["observability", "adjoint-action", "lie-algebra", "sl2"],
+  title: "Axiom 2 — the invariants of the spin-1 module, classical and quantum",
+  tags: ["observability", "adjoint-action", "lie-algebra", "sl2", "quantum-group"],
   uses: [],
   proofs: ["prf:qou-exists-axiom-2"],
-  cites: ["woronowicz1988"],
 });

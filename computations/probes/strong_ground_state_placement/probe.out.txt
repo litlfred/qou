@@ -1,0 +1,223 @@
+check0 {'4,2': {'rel_mp': '0.0', 'rel_float': '7.51e-18'}, '16,8': {'rel_mp': '2.75e-51', 'rel_float': '4.72e-16'}, '56,26': {'rel_mp': '0.0', 'rel_float': '4.15e-18'}, '208,82': {'rel_mp': '0.0', 'rel_float': '1.7e-16'}}
+progress 0 2542 270 110 iters 2
+progress 200 2542 227 91 iters 7
+progress 400 2542 206 83 iters 5
+progress 600 2542 187 73 iters 7
+progress 800 2542 171 78 iters 6
+progress 1000 2542 156 69 iters 4
+progress 1200 2542 141 61 iters 4
+progress 1400 2542 125 57 iters 4
+progress 1600 2542 108 47 iters 5
+progress 1800 2542 92 44 iters 1
+progress 2000 2542 73 34 iters 1
+progress 2200 2542 51 20 iters 3
+progress 2400 2542 27 11 iters 1
+row_p_pref {"mean_abs_pct": "4.67805", "median_abs_pct": "4.13942", "weighted_abs_pct": "4.03482", "signed_mean_pct_by_band": {"A_2_to_16": "14.836", "A_17_to_56": "1.651", "A_57_to_150": "-3.5345", "A_151_plus": "-4.1545"}, "residual_projection_MeV_diagnostic_only": {"vol": "1.4016", "surf": "-3.357", "asym": "-10.667", "coul": "-0.02651"}, "err_4He_pct": "not in the row's set"}
+S_A_average {"mean_abs_pct": "25.4511", "median_abs_pct": "26.4647", "weighted_abs_pct": "26.9576", "signed_mean_pct_by_band": {"A_2_to_16": "7.1055", "A_17_to_56": "-15.266", "A_57_to_150": "-25.309", "A_151_plus": "-28.359"}, "residual_projection_MeV_diagnostic_only": {"vol": "3.799", "surf": "-5.7271", "asym": "-17.389", "coul": "-0.0021671"}, "err_4He_pct": "not in the row's set"}
+ground_state {"mean_abs_pct": "4.4772", "median_abs_pct": "3.34665", "weighted_abs_pct": "3.25463", "signed_mean_pct_by_band": {"A_2_to_16": "26.362", "A_17_to_56": "5.1494", "A_57_to_150": "-2.6166", "A_151_plus": "-2.9997"}, "residual_projection_MeV_diagnostic_only": {"vol": "1.7855", "surf": "-4.8961", "asym": "-12.676", "coul": "-0.05043"}, "err_4He_pct": "not in the row's set"}
+{
+ "id": "strong-ground-state-placement",
+ "prereg": "PREREGISTRATION.md",
+ "check0": {
+  "4,2": {
+   "rel_mp": "0.0",
+   "rel_float": "7.51e-18"
+  },
+  "16,8": {
+   "rel_mp": "2.75e-51",
+   "rel_float": "4.72e-16"
+  },
+  "56,26": {
+   "rel_mp": "0.0",
+   "rel_float": "4.15e-18"
+  },
+  "208,82": {
+   "rel_mp": "0.0",
+   "rel_float": "1.7e-16"
+  }
+ },
+ "sets": {
+  "binding": 2542
+ },
+ "P1_NZ_A<=40_max_change_pct": "3.5295",
+ "P2_gain_MeV_by_NminusZ_decade": {
+  "-10+": "16.434",
+  "0+": "4.3319",
+  "10+": "8.8786",
+  "20+": "11.054",
+  "30+": "17.029",
+  "40+": "20.737",
+  "50+": "23.583"
+ },
+ "P5_mirror_rel_gap_max": "3.992223028593468e-16",
+ "P5_mirror_rel_gap_mean": "1.286174479029494e-16",
+ "per_conversion_strong_step_MeV": {
+  "40": {
+   "14": {
+    "row_p_pref": "3.2932",
+    "S_A_average": "4.7635",
+    "ground_state": "8.2212"
+   },
+   "15": {
+    "row_p_pref": "3.2932",
+    "S_A_average": "3.9168",
+    "ground_state": "7.356"
+   },
+   "16": {
+    "row_p_pref": "9.0297",
+    "S_A_average": "3.0585",
+    "ground_state": "3.2932"
+   },
+   "17": {
+    "row_p_pref": "7.356",
+    "S_A_average": "2.1911",
+    "ground_state": "3.2932"
+   },
+   "18": {
+    "row_p_pref": "3.2932",
+    "S_A_average": "1.3173",
+    "ground_state": "3.2932"
+   },
+   "19": {
+    "row_p_pref": "3.2932",
+    "S_A_average": "0.43953",
+    "ground_state": "3.2932"
+   },
+   "20": {
+    "row_p_pref": "-18.625",
+    "S_A_average": "-0.43953",
+    "ground_state": "-3.2932"
+   },
+   "21": {
+    "row_p_pref": "-19.123",
+    "S_A_average": "-1.3173",
+    "ground_state": "-3.2932"
+   }
+  },
+  "100": {
+   "37": {
+    "row_p_pref": "11.299",
+    "S_A_average": "4.7867",
+    "ground_state": "8.6988"
+   },
+   "38": {
+    "row_p_pref": "9.1525",
+    "S_A_average": "4.4136",
+    "ground_state": "8.6379"
+   },
+   "39": {
+    "row_p_pref": "11.544",
+    "S_A_average": "4.0381",
+    "ground_state": "8.6379"
+   },
+   "40": {
+    "row_p_pref": "6.6879",
+    "S_A_average": "3.6604",
+    "ground_state": "8.5574"
+   },
+   "41": {
+    "row_p_pref": "5.7239",
+    "S_A_average": "3.2806",
+    "ground_state": "6.906"
+   },
+   "42": {
+    "row_p_pref": "5.7239",
+    "S_A_average": "2.8989",
+    "ground_state": "6.8884"
+   },
+   "43": {
+    "row_p_pref": "5.8239",
+    "S_A_average": "2.5157",
+    "ground_state": "6.6879"
+   },
+   "44": {
+    "row_p_pref": "5.8239",
+    "S_A_average": "2.131",
+    "ground_state": "5.8239"
+   },
+   "45": {
+    "row_p_pref": "6.906",
+    "S_A_average": "1.7452",
+    "ground_state": "5.8239"
+   },
+   "46": {
+    "row_p_pref": "3.156",
+    "S_A_average": "1.3584",
+    "ground_state": "5.7239"
+   },
+   "47": {
+    "row_p_pref": "3.156",
+    "S_A_average": "0.97082",
+    "ground_state": "5.7239"
+   },
+   "48": {
+    "row_p_pref": "8.5574",
+    "S_A_average": "0.58271",
+    "ground_state": "3.156"
+   },
+   "49": {
+    "row_p_pref": "6.8884",
+    "S_A_average": "0.19427",
+    "ground_state": "3.156"
+   }
+  },
+  "208": {
+   "80": {
+    "row_p_pref": "7.6122",
+    "S_A_average": "4.5553",
+    "ground_state": "8.4214"
+   },
+   "81": {
+    "row_p_pref": "5.6233",
+    "S_A_average": "4.3657",
+    "ground_state": "8.4214"
+   },
+   "82": {
+    "row_p_pref": "5.4766",
+    "S_A_average": "4.1756",
+    "ground_state": "7.7208"
+   },
+   "83": {
+    "row_p_pref": "8.616",
+    "S_A_average": "3.9849",
+    "ground_state": "7.7093"
+   },
+   "84": {
+    "row_p_pref": "5.7542",
+    "S_A_average": "3.7937",
+    "ground_state": "7.6122"
+   },
+   "85": {
+    "row_p_pref": "5.6233",
+    "S_A_average": "3.6021",
+    "ground_state": "7.6122"
+   },
+   "86": {
+    "row_p_pref": "7.6122",
+    "S_A_average": "3.41",
+    "ground_state": "6.7092"
+   },
+   "87": {
+    "row_p_pref": "7.7093",
+    "S_A_average": "3.2174",
+    "ground_state": "6.6001"
+   },
+   "88": {
+    "row_p_pref": "16.582",
+    "S_A_average": "3.0245",
+    "ground_state": "6.5067"
+   },
+   "89": {
+    "row_p_pref": "3.23",
+    "S_A_average": "2.8312",
+    "ground_state": "5.7542"
+   }
+  }
+ },
+ "search_iterations": {
+  "max": 17,
+  "mean": "4.686"
+ }
+}
+✓ Witness: strong-ground-state-placement.witness.json  (1 assertions, FAILURES)
+/home/claude/qou/computations/probes/strong_ground_state_placement/strong-ground-state-placement.witness.json

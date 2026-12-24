@@ -20,21 +20,17 @@
 
   Archimedean (ℝ): inherits Real.log / Real.cos from FigureEightVolume (§7c).
 
+  Archimedean step: T2 kashaev_saddle_volume
+
   -- Ref: [andersen-hansen2006] https://doi.org/10.1142/S0218216506004555
   -- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
 -/
 
-import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeLiterature.LogKashaevNonneg
 
 namespace QOU.Knot.FigureEightVolume
 
 open Real
-
-/-- `log ⟨4₁⟩_N ≥ 0` for `N ≥ 1` — sorry-free glue from the `kashaev_ge_one`
-    floor: the sequence whose limit the volume conjecture asserts is
-    non-negative termwise. -/
-theorem log_kashaev_nonneg (N : ℕ) (hN : 1 ≤ N) : 0 ≤ Real.log (kashaev N) :=
-  Real.log_nonneg (kashaev_ge_one N hN)
 
 /-- **The figure-eight volume conjecture, machine-proved** (Kashaev–Murakami–
     Murakami statement for `4₁`; proved in the literature by Andersen–Hansen /
@@ -43,9 +39,9 @@ theorem log_kashaev_nonneg (N : ℕ) (hN : 1 ≤ N) : 0 ≤ Real.log (kashaev N)
 
     HISTORY. Until 2026-07-26 this instance was a cited `sorry` (the
     established-in-the-literature encoding), with two obstructions: (a) the
-    saddle asymptotic was unformalized, and (b) `VOL_4_1` was a truncated
-    rational decimal ≈ 1e-30 away from `2·Cl₂(π/3)`, making the statement
-    literally false. (b) was repaired by bean qou-yf47 (exact
+    saddle asymptotic was unformalized, and (b) `VOL_4_1` had been typed as a
+    30-digit rational literal rather than the exact closed form `2·Cl₂(π/3)` at
+    `θ* = 5π/3`, making the limit equality literally false. (b) was repaired by bean qou-yf47 (exact
     `VOL_4_1 = 2·Cl₂(π/3)`); (a) was closed by bricks E1–E5d (milestone
     qou-cpfn): E5a log-bridge, E4/E5c Riemann-sum-vs-Clausen deviation with
     k-uniform master error `E(N) → 0`, the E2/E3 Cl₂ extremum at `5π/3`, and

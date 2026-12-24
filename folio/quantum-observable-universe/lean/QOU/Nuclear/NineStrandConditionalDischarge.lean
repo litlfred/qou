@@ -93,11 +93,9 @@ and linear trace readouts fail:
   Selecting `V = Vol(𝓑₃) = 8G` among `q`-regular coefficients remains open (`NineStrandKMSScale`).
 * `c9_lambda_scale_hierarchy_rat`: certified rational separation over `ℚ` across the proton-pin
   window `q ∈ [11099/10000, 11100/10000]`: `1 < 8G < E₀^{(0)}(q) < E₀^{tower}(q)`.
-* `schwinger_slot_discrimination_commRing` and `schwinger_vs_hecke_sinh_sandwich_rat`: compares
-  multiplicative 1-loop dressing `1 + a` on the modular temperature (`+a ΔF`) versus internal Hopf
-  self-energy (`+a m_e`) versus asymptotic threshold subtraction (`−a m_e`, opposite sign), and
-  certifies over `ℚ` that the algebraic Hecke sinh excess `(q − q⁻¹)/(2 ln q) − 1` strictly
-  exceeds `a_e^{(1)} = α/(2π)`.
+* `schwinger_slot_discrimination_commRing` and `schwinger_slot_ordering`: compare the
+  multiplicative 1-loop dressing `1 + a` on the modular temperature (`+a ΔF`) with the internal Hopf
+  self-energy (`+a m_e`) and the asymptotic threshold subtraction (`−a m_e`, opposite sign).
 
 ## 4. `C9-Λ` Gaussian `ℚ(i)` Commensurability vs Eisenstein `ℚ(√−3)` Disjointness (`§5`)
 
@@ -347,12 +345,11 @@ theorem stinespring_resolves_r1_vs_hopf {Cl R K : Type*} [CommRing R] [CommRing 
     rw [← hL_rest, ← heq, hΩ0]
   have hHopf : NineStrandHopfQuantum mn mp me ΔF :=
     (hopf_iff_omega_massless mn mp me (E.restEnergy E.sixUnknots) ΔF).2 hΩ0
-  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
-    ⟨κ, kWeight q 1 3 * tc, 1, kWeight q 2 3 * tc, 1,
-      by rw [kWeight_p_eq_sq_mul_n, mul_assoc], rfl, hΔ⟩
   have hRel : ΔF = 2 * Λ * L q := by
     rw [hΔ, release_decomposition, L.map_one]
     ring
+  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
+    ⟨hRel.trans (pinned_release L Λ q).symm⟩
   have hQ : qValue mn mp me = 2 * Λ * L q :=
     @qbeta_eq_release R K _ _ L Λ q mn mp me ΔF hFact hHopf
   exact ⟨⟨hΩ0, hneq⟩, hHopf, hFact, hRel, hQ⟩
@@ -388,13 +385,11 @@ theorem neutral_lepton_pair_kms_weight_eq_one {R K : Type*} [CommRing R] [CommRi
     unfold kWeight
     change q ^ 6 * (q⁻¹) ^ 6 = 1
     rw [← mul_pow, mul_inv_cancel, one_pow]
-  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
-    ⟨κ, kWeight q 1 3 * tc, kWeight q 3 6, kWeight q 2 3 * tc,
-      kmsChargeWeight q ((1 : ℤ) + (-1 : ℤ)),
-      by rw [kWeight_p_eq_sq_mul_n, mul_assoc], by rw [hpair, hk36], hΔ⟩
   have hRel : ΔF = 2 * Λ * L q := by
     rw [hΔ, release_decomposition, hpair, hk36, L.map_one]
     ring
+  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
+    ⟨hRel.trans (pinned_release L Λ q).symm⟩
   exact ⟨hadd, hpair, hk36, hFact, hRel⟩
 
 /-- Partial trace `tr_B : Matrix (α × β) (α × β) R → Matrix α α R` across the torus cut
@@ -1259,29 +1254,8 @@ theorem schwinger_slot_ordering
   have hdiff : 0 < a * (ΔF - me) := mul_pos ha (sub_pos.mpr hΔ)
   exact ⟨by linarith, by linarith, by linarith⟩
 
-/-- **Rational Proton-Pin Sandwich (`2 ln q₀ < 2 ln q₀ (1 + α/(2π)) < q₀ − q₀⁻¹` over `ℚ`):**
-Using certified rational brackets `ln_q ∈ [104342/1000000, 104343/1000000]` for `ln q₀^{(p)}`,
-`a_e ∈ [11614/10000000, 11615/10000000]` for `α/(2π)`, and `q ∈ [1109978/1000000, 1109979/1000000]`,
-the 1-loop Schwinger-dressed factor `2 * ln_q * (1 + a_e)` lies strictly between bare `2 * ln_q`
-and the algebraic Hecke skein difference `q − q⁻¹` (`+1161.4 ppm < +1815.5 ppm`). -/
-theorem schwinger_vs_hecke_sinh_sandwich_rat (q ln_q a_e : ℚ)
-    (hq_lo : 1109978 / 1000000 ≤ q) (_hq_hi : q ≤ 1109979 / 1000000)
-    (hln_lo : 104342 / 1000000 ≤ ln_q) (hln_hi : ln_q ≤ 104343 / 1000000)
-    (hae_lo : 11614 / 10000000 ≤ a_e) (hae_hi : a_e ≤ 11615 / 10000000) :
-    2 * ln_q < 2 * ln_q * (1 + a_e) ∧
-    2 * ln_q * (1 + a_e) < q - 1 / q := by
-  have hq_pos : (0 : ℚ) < q := by linarith
-  refine ⟨by nlinarith, ?_⟩
-  have hupper : 2 * ln_q * (1 + a_e) ≤
-      2 * (104343 / 1000000 : ℚ) * (1 + 11615 / 10000000) := by nlinarith
-  have hq_diff : (1109978 / 1000000 : ℚ) - 1 / (1109978 / 1000000) ≤ q - 1 / q := by
-    have h1pos : (0 : ℚ) < 1109978 / 1000000 := by norm_num
-    have hinv : 1 / q ≤ 1 / (1109978 / 1000000 : ℚ) :=
-      one_div_le_one_div_of_le h1pos hq_lo
-    linarith
-  have hnum : 2 * (104343 / 1000000 : ℚ) * (1 + 11615 / 10000000) <
-      (1109978 / 1000000 : ℚ) - 1 / (1109978 / 1000000) := by norm_num
-  linarith
+-- `schwinger_vs_hecke_sinh_sandwich_rat` (a q₀-window sandwich with a measured a_e) is retired to
+-- the Recycle Bin: fsh-guts/deprecated/lean-q0-window-2026-12-07 (bin commit 771c48bcf); owner card 2026-12-07.
 
 end VolumeScaleVsTowerAndSchwinger
 
@@ -1467,8 +1441,14 @@ theorem weyl_balanced_gq_sinh_bar_even_commRing
     mul_pos hsq1 (by linarith)
   linarith
 
-/-- Conditional hypothesis class (`§3b-cond`) selecting the Weyl-balanced `2 sinh(τ/2)`-normalized
-finite-`q₀` quantum-dilogarithm scale `Λ = 8 * G_q^sinh * me` (pending `M_tower` normalization pin). -/
+/-- **Self-assuming placeholder, not a conditional hypothesis.** Its only field is the scale
+`Λ = 8 * G_q^sinh * me` itself, and `Gq_sinh` is a free variable with no Lean definition, so the class
+constrains nothing and fails `§3b-cond` item 5 (red team, issue #11257; owner card 2026-12-04). No
+theorem takes it as a hypothesis. The restated carrier, with the bar-invariance premise and the
+monomial normaliser form as fields and the scale as a theorem, is
+`QOU.Nuclear.WeylBalancedReleaseParity.WeylBalancedHermitianScale` (`scale_eq_of_hermitian`).
+The scale `8G·m_e` itself was selected among corpus scales, so the scorecard row that uses it is
+labelled Selected. Kept, not deleted, so existing references resolve. -/
 class WeylBalancedFiniteQDilogScale {K : Type*} [CommRing K] (Λ Gq_sinh me : K) : Prop where
   scale_eq : Λ = 8 * Gq_sinh * me
 
@@ -1582,34 +1562,42 @@ theorem fifteen_strand_tritium_qbeta_reduction {R K : Type*} [CommRing R] [CommR
     linear_combination hstrong
   exact ⟨hred, hred.trans (by rw [hq9])⟩
 
-/-- **Certified Rational Check on the Fifteen-Strand Tritium Endpoint (`ℚ`, in `keV`):**
-At the nine-strand classical Borromean release `Q₉ ∈ [78139/100, 78140/100]` (`781.39–781.40 keV`)
-and mirror Coulomb displacement `ΔE_Coul ∈ [76375/100, 76376/100]` (`763.75–763.76 keV`),
-`Q_{β⁻}(³H) = Q₉ − ΔE_Coul ∈ [1763/100, 1765/100]` (`17.63–17.65 keV > 0`, with exact nominal
-difference `78140/100 − 76376/100 = 1764/100` = `17.64 keV`). -/
-theorem tritium_qbeta_classical_coulomb_rat (Q9_keV dE_coul_keV : ℚ)
-    (hQ_lo : 78139 / 100 ≤ Q9_keV) (hQ_hi : Q9_keV ≤ 78140 / 100)
-    (hC_lo : 76375 / 100 ≤ dE_coul_keV) (hC_hi : dE_coul_keV ≤ 76376 / 100) :
-    (78140 / 100 : ℚ) - 76376 / 100 = 1764 / 100 ∧
-    1763 / 100 ≤ Q9_keV - dE_coul_keV ∧
-    Q9_keV - dE_coul_keV ≤ 1765 / 100 ∧
-    (0 : ℚ) < Q9_keV - dE_coul_keV := by
-  exact ⟨by norm_num, by linarith, by linarith, by linarith⟩
+/-- **Interval arithmetic for the fifteen-strand tritium endpoint.** If the nine-strand release
+lies in `[a, b]` and the mirror Coulomb displacement in `[c, d]`, then
+`Q_{β⁻}(³H) = Q₉ − ΔE_Coul ∈ [a − d, b − c]`, and it is positive when `d < a`. The bounds are free:
+no measured value enters the statement (the AME mirror split and the measured `Q_{β⁻}(³H)` are
+comparison columns in the scorecard, not inputs here; red team, issue #11257). The earlier
+statement with the AME literals and the `norm_num` bracket theorem on `0.78156 / 0.76375 / 0.01859`
+are kept in the Recycle Bin: branch `cat/cat-harness/fsh-guts`, folder
+`retired-decls/2026-12-04-np-qbeta-redteam/`. -/
+theorem tritium_qbeta_classical_coulomb_rat (Q9 dE a b c d : ℚ)
+    (hQ_lo : a ≤ Q9) (hQ_hi : Q9 ≤ b) (hC_lo : c ≤ dE) (hC_hi : dE ≤ d) :
+    a - d ≤ Q9 - dE ∧ Q9 - dE ≤ b - c ∧ (d < a → (0 : ℚ) < Q9 - dE) := by
+  exact ⟨by linarith, by linarith, fun h => by linarith⟩
 
-/-- **Certified Rational Brackets for `G_q^sinh` (`0.78156 MeV`) Paired with `0.76375 MeV` & `0.75783 MeV` Coulomb (`ℚ`):**
-Certifies in `ℚ` (`MeV`) both `0.78156 − 0.76375 = 0.01781 MeV` (`17.81 keV`, `−4.2%` vs `18.59 keV`)
-and `0.78156 − 0.75783 = 0.02373 MeV` (`23.73 keV`), cutting `Table 3.4a`'s `+97.50%` TM-proxy error. -/
-theorem tritium_qbeta_sinh_coulomb_brackets_rat :
-    (78156 / 100000 : ℚ) - 76375 / 100000 = 1781 / 100000 ∧
-    (78156 / 100000 : ℚ) - 75783 / 100000 = 2373 / 100000 ∧
-    |(1781 / 100000 : ℚ) - 1859 / 100000| < |(3675 / 100000 : ℚ) - 1859 / 100000| := by
-  refine ⟨by norm_num, by norm_num, ?_⟩
-  norm_num
+/-- **Conjecture: strong charge symmetry on the `K₃` triangle** (`§3b-cond`, no instance). The
+strong bond conductances of the three-nucleon triangle are charge symmetric, `χpp = χnn`.
+Owner card 2026-12-04 (16:41Z), *"Restate as χpp = χnn, re-score"*: this replaces the class
+`TritiumMirrorCoulombClosure` (`dE = E_C(³He) − E_C(³H)`), which held by naming `dE`
+(`BetaDecayConjectureAudit`). With it, `fifteen_strand_tritium_qbeta_reduction` gives
+`Q_β(³H) = Q_β(n) − ΔE_C`; the endpoint identity `Q_β(³H) = Q_β(n) − (B(³H) − B(³He))` is
+kinematic (`BetaDecayConjectureAudit.qValueTritium_eq_kinematic`). The literature puts
+charge-symmetry breaking at about 10 % of the ³He–³H binding difference (Okamoto–Nolen–Schiffer). -/
+class StrongChargeSymmetryK3 {R : Type*} [CommRing R] (χnn χpp : R) : Prop where
+  charge_symmetric : χpp = χnn
 
-/-- Conditional hypothesis class (`§3b-cond`) recording the mirror Coulomb input `ΔE_C(³He − ³H)`
-used to evaluate the 15-strand `³H → ³He` endpoint once `ΔB_{strong+Tellegen} = 0` is discharged. -/
-class TritiumMirrorCoulombClosure {K : Type*} [CommRing K] (dE_coul E_Coul_H3 E_Coul_He3 : K) : Prop where
-  coulomb_diff_eq : dE_coul = E_Coul_He3 - E_Coul_H3
+/-- **Under `StrongChargeSymmetryK3`, the tritium endpoint is the neutron release minus the Coulomb
+difference.** -/
+theorem tritium_qbeta_of_charge_symmetry {R K : Type*} [CommRing R] [CommRing K]
+    (L : UnitLog R K) (mn mp me Λ E_Coul_H3 E_Coul_He3 : K) (q : Rˣ)
+    (χnn χpp χnp : R) [hcs : StrongChargeSymmetryK3 χnn χpp]
+    (F : Matrix (Fin 2) (Fin 2) R → R → K)
+    (hq9 : qValue mn mp me = 2 * Λ * L q) :
+    qValueTritium mn mp me (F (tritiumK3Laplacian χnn χnp) (χnn * χnp * χnp) - E_Coul_H3)
+        (F (helium3K3Laplacian χpp χnp) (χpp * χnp * χnp) - E_Coul_He3) =
+      2 * Λ * L q - (E_Coul_He3 - E_Coul_H3) :=
+  (fifteen_strand_tritium_qbeta_reduction L mn mp me Λ E_Coul_H3 E_Coul_He3 q χnn χpp χnp
+    hcs.charge_symmetric F hq9).2
 
 /-- **Master Package (`nine_strand_conditional_discharge_package`, `[CommRing R]`):**
 Combines in a single verified statement:
@@ -1664,6 +1652,206 @@ theorem nine_strand_conditional_discharge_package
     simp [weylSinhHalf, weylModeDen]; ring
   exact ⟨⟨hpair, hk36, hFact⟩, ⟨hvac6, hhopf4, hlk2⟩, ⟨htrL, hptL, hClos, hHopf⟩,
     ⟨hDet, hBar, gaussian_eisenstein_quadratic_disjoint_rat.1⟩, ⟨hQ9, hTri⟩⟩
+
+/-- **Full package for `prop:nine-strand-conditional-discharge`.** Extends
+`nine_strand_conditional_discharge_package` with the remaining assertions proved in this module:
+1. the `(2,1)` half-twist `Δ₃`, its square, the braid relation, `χ_{(2,1)}(Δ₃) = 0`, post-`τ`
+   unweighted trace and non-tracial `K_q` (`partial_tau_boundary_weight_drop`); multiplicativity of
+   `χ_q` and `ΔF = 2 Λ L(q)` (`neutral_lepton_pair_kms_weight_eq_one`);
+2. zero linking of `1₆`, `1₆ ≠ V₀²V₁` (`vacuum6_vs_hopf_closure_distinct`); `tr_B(K_A ⊗ ρ₀) = K_A`
+   and a non-identity isometry (`bflp_torus_cut_partial_trace_commRing`); the Stinespring
+   whitening criterion and Born normalisation (`stinespring_seed_whitening_iff`,
+   `densityBornNormalized_trace_eq`); closure-invariant rest energy and the conditional
+   `Q_β = 2 Λ L(q)` (`ClosureInvariantRestEnergy.restEnergy_sixUnknots_eq_zero`,
+   `stinespring_resolves_r1_vs_hopf`);
+3. invertibility, traces, metric obstructions, the bar-Jimbo metric, the Hilbert–Schmidt Gram
+   trace and the ordered trace chain (`wl6MinMatrix_mul_inv`, `wl6MinInvMatrix_trace_commRing`,
+   `no_commRing_metric_isometry_wl6MinMatrix`, `no_ordered_metric_isometry_wl6MinMatrix`,
+   `bar_jimbo_metric_identity_commRing`, `wl6_hilbert_schmidt_gram_trace_commRing`,
+   `onesided_linear_fL_reverses_kms_order`);
+4. the full Gaussian/Eisenstein and Weyl-balanced statements
+   (`gaussian_torus_and_octahedral_commensurability_commRing`,
+   `gaussian_eisenstein_quadratic_disjoint_rat`, `weyl_balanced_gq_sinh_bar_even_commRing`);
+5. the symbolic classical-limit separation (`c9_lambda_vs_e0_classical_limit_commRing`);
+6. the Schwinger slot identities and ordering (`schwinger_slot_discrimination_commRing`,
+   `schwinger_slot_ordering`);
+7. the `K₃` determinants, mirror-doublet cancellation and the first tritium reduction
+   (`k3ReducedLaplacian_det_and_full_det_zero`, `mirror_doublet_k3_strong_tellegen_eq`,
+   `fifteen_strand_tritium_qbeta_reduction`). -/
+theorem nine_strand_conditional_discharge_full_package.{u}
+    {α β R K : Type u} [Fintype β] [DecidableEq β]
+    [CommRing R] [Nontrivial R] [CommRing K]
+    (L : UnitLog R K) (Λ mn mp me ΔF E_Coul_H3 E_Coul_He3 : K) (q u κ tc : Rˣ)
+    [NineStrandEnergyBalance mn mp me (0 : K) ΔF]
+    (hΔ : ΔF = kmsEnergy L Λ ((kWeight q 1 3 * tc) * kWeight q 3 6 * κ) -
+        kmsEnergy L Λ ((kWeight q 2 3 * tc) * kmsChargeWeight q ((1 : ℤ) + (-1 : ℤ)) * κ))
+    (K_A : Matrix α α R) (ρ₀ U_B : Matrix β β R) (hρ₀ : ρ₀.trace = 1) (hUB : U_Bᵀ * U_B = 1)
+    (χnn χpp χnp : R) (hcs : χpp = χnn) (F : Matrix (Fin 2) (Fin 2) R → R → K) :
+    -- the existing package
+    ((kmsChargeWeight q ((1 : ℤ) + (-1 : ℤ)) = 1 ∧ kWeight q 3 6 = 1 ∧
+      NineStrandSaddleFactorises L Λ q ΔF) ∧
+    (numComponents (wordPerm 6 vacuumWord6) = 6 ∧
+      numComponents (wordPerm 6 leptonWordV0SqV1) = 4 ∧
+      twiceSetLinking 6 leptonWordV0SqV1 hopfCompA hopfCompB = 2) ∧
+    ((U_B * ρ₀ * U_Bᵀ).trace = 1 ∧
+      partialTraceBoundary (Matrix.kroneckerMap (· * ·) K_A (U_B * ρ₀ * U_Bᵀ)) = K_A ∧
+      LeptonClosure (1 : Rˣ) (1 : Rˣ) ∧
+      NineStrandHopfQuantum mn mp me ΔF) ∧
+    ((gaussianSquareTorusBasis R).det = 1 ∧
+      weylSinhHalf u⁻¹ * weylModeDen u 1 = weylSinhHalf u * weylModeDen u⁻¹ 1 ∧
+      ∀ r : ℚ, (eisensteinFieldDiscriminant : ℚ) ≠ (gaussianFieldDiscriminant : ℚ) * r ^ 2) ∧
+    (qValue mn mp me = 2 * Λ * L q ∧
+      qValueTritium mn mp me
+        (F (tritiumK3Laplacian χnn χnp) (χnn * χnp * χnp) - E_Coul_H3)
+        (F (helium3K3Laplacian χpp χnp) (χpp * χnp * χnp) - E_Coul_He3) =
+      2 * Λ * L q - (E_Coul_He3 - E_Coul_H3))) ∧
+    -- item 1
+    ((∀ (f_lep : Matrix β β R →ₗ[R] R),
+        (∀ A B : Matrix β β R, f_lep (A * B) = f_lep (B * A)) →
+        ∀ b₀ : β, f_lep (Matrix.single b₀ b₀ 1) = 1 →
+        (rho21S1 q * rho21S2 q * rho21S1 q = rho21S2 q * rho21S1 q * rho21S2 q ∧
+          rho21Delta3 q = !![(0 : R), -1; -1, 0] ∧
+          rho21Delta3 q * rho21Delta3 q = 1) ∧
+        PartialTauBoundaryWeightDrop R β q f_lep) ∧
+      (∀ a b : ℤ, kmsChargeWeight q (a + b) = kmsChargeWeight q a * kmsChargeWeight q b) ∧
+      ΔF = 2 * Λ * L q) ∧
+    -- item 2
+    (twiceSetLinking 6 vacuumWord6 hopfCompA hopfCompB = 0 ∧
+      wordPerm 6 vacuumWord6 ≠ wordPerm 6 leptonWordV0SqV1 ∧
+      partialTraceBoundary (Matrix.kroneckerMap (· * ·) K_A ρ₀) = K_A ∧
+      (∃ W : Matrix (Fin 2) (Fin 2) R, Wᵀ * W = 1 ∧ W ≠ 1) ∧
+      (∀ {α' β' : Type u} [Fintype α'] [Fintype β'] [DecidableEq α'] [DecidableEq β']
+          (WL : Matrix β' β' R) (S0 : Matrix (α' × β') α' R),
+        (liftLepton (α := α') WL * S0)ᵀ * (liftLepton (α := α') WL * S0) = 1 ↔
+          S0ᵀ * liftLepton (α := α') (WLᵀ * WL) * S0 = 1) ∧
+      (∀ {α' β' : Type u} [Fintype α'] [Fintype β'] [DecidableEq α'] [DecidableEq β']
+          (ρ : Matrix α' α' R) (WL P0 : Matrix β' β' R) (invN : R),
+        invN * (WLᵀ * WL * P0).trace = 1 →
+        (invN • (WL * P0 * WLᵀ)).trace = 1 ∧
+          ρ.trace * (invN • (WL * P0 * WLᵀ)).trace = ρ.trace) ∧
+      (∀ {Cl : Type u} (E : ClosureInvariantRestEnergy Cl K), E.restEnergy E.sixUnknots = 0) ∧
+      (∀ {Cl : Type u} (E : ClosureInvariantRestEnergy Cl K) (L_cl : Cl) (ΔF' : K),
+        E.restEnergy L_cl = me →
+        NineStrandEnergyBalance mn mp me (E.restEnergy E.sixUnknots) ΔF' →
+        ΔF' = kmsEnergy L Λ ((kWeight q 1 3 * tc) * (1 : Rˣ) * κ) -
+          kmsEnergy L Λ ((kWeight q 2 3 * tc) * (1 : Rˣ) * κ) →
+        (E.restEnergy E.sixUnknots = 0 ∧ (me ≠ 0 → E.sixUnknots ≠ L_cl)) ∧
+        NineStrandHopfQuantum mn mp me ΔF' ∧
+        NineStrandSaddleFactorises L Λ q ΔF' ∧
+        ΔF' = 2 * Λ * L q ∧
+        qValue mn mp me = 2 * Λ * L q)) ∧
+    -- item 3
+    (wl6MinMatrix q * wl6MinInvMatrix q = 1 ∧
+      ((wl6MinMatrix q).trace =
+          3 * (((q⁻¹ : Rˣ) : R)) ^ 4 - 4 * ((q : R) - (((q⁻¹ : Rˣ) : R))) ^ 2 ∧
+        (wl6MinInvMatrix q).trace =
+          3 * (q : R) ^ 4 - 4 * ((q : R) - (((q⁻¹ : Rˣ) : R))) ^ 2 ∧
+        (wl6MinInvMatrix q).trace - (wl6MinMatrix q).trace =
+          3 * ((q : R) ^ 4 - (((q⁻¹ : Rˣ) : R)) ^ 4)) ∧
+      (3 * ((q : R) ^ 4 - (((q⁻¹ : Rˣ) : R)) ^ 4) ≠ 0 →
+        ∀ G : (Matrix WL6Idx WL6Idx R)ˣ,
+          (wl6MinMatrix q)ᵀ * (G : Matrix WL6Idx WL6Idx R) * wl6MinMatrix q ≠
+            (G : Matrix WL6Idx WL6Idx R)) ∧
+      (∀ {S : Type u} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+          (p : Sˣ), 1 < (p : S) → ∀ G : (Matrix WL6Idx WL6Idx S)ˣ,
+          (wl6MinMatrix p)ᵀ * (G : Matrix WL6Idx WL6Idx S) * wl6MinMatrix p ≠
+            (G : Matrix WL6Idx WL6Idx S)) ∧
+      ((jimboBlock (-((q : R) - (((q⁻¹ : Rˣ) : R)))))ᵀ * barJimboMetric ((q : R) - (((q⁻¹ : Rˣ) : R))) * jimboBlock ((q : R) - (((q⁻¹ : Rˣ) : R))) =
+          barJimboMetric ((q : R) - (((q⁻¹ : Rˣ) : R))) ∧
+        (barJimboMetric (-((q : R) - (((q⁻¹ : Rˣ) : R)))))ᵀ = barJimboMetric ((q : R) - (((q⁻¹ : Rˣ) : R))) ∧
+        (barJimboMetric ((q : R) - (((q⁻¹ : Rˣ) : R)))).det = ((q : R) + (((q⁻¹ : Rˣ) : R))) ^ 2) ∧
+      (((wl6MinMatrix q)ᵀ * wl6MinMatrix q).trace =
+          (((q⁻¹ : Rˣ) : R)) ^ 8 *
+            (3 * (q : R) ^ 14 - 2 * (q : R) ^ 12 + 2 * (q : R) ^ 10 + 12 * (q : R) ^ 8 -
+              7 * (q : R) ^ 6 + 10 * (q : R) ^ 4 - 6 * (q : R) ^ 2 + 3) ∧
+        ((wl6MinMatrix (1 : Rˣ))ᵀ * wl6MinMatrix (1 : Rˣ)).trace = 15 ∧
+        ((wl6MinMatrix q)ᵀ * wl6MinMatrix q) (Sum.inl (Sum.inr 3)) (Sum.inl (Sum.inr 3)) =
+          (q : R) ^ 4 - (q : R) ^ 2 + 1) ∧
+      (∀ {S : Type u} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+          (p : Sˣ), 1 < (p : S) →
+          (p : S) ^ 2 * (wl6MinMatrix p).trace < 3 ∧
+            (3 : S) < 15 ∧
+            (15 : S) < 15 * (p : S) ^ 2 ∧
+            (15 : S) < ((p : S) + (((p⁻¹ : Sˣ) : S))) ^ 5 ∧
+            ((p : S) + (((p⁻¹ : Sˣ) : S))) ^ 5 < ((p : S) + (((p⁻¹ : Sˣ) : S))) ^ 6)) ∧
+    -- item 4
+    ((∀ d2_i : R,
+        (gaussianSquareTorusBasis R).det = 1 ∧
+        2 * (4 * d2_i) = 8 * d2_i ∧
+        gaussianPairMul ((0 : R), (1 : R)) ((0 : R), (1 : R)) = (-1, 0) ∧
+        gaussianPairMul ((1 : R), (-1 : R)) ((1 : R), (1 : R)) = (2, 0)) ∧
+      ((∀ r : ℚ, (eisensteinFieldDiscriminant : ℚ) ≠ (gaussianFieldDiscriminant : ℚ) * r ^ 2) ∧
+        (∀ x y : ℚ, gaussianPairMul (x, y) (x, y) ≠ (-3, 0)) ∧
+        (∀ x y : ℚ, ¬ ((x ^ 2 - y ^ 2) + x + 1 = 0 ∧ (2 * x * y) + y = 0))) ∧
+      (∀ {S : Type u} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+          (m : ℕ) (p : Sˣ), 1 < (p : S) →
+          weylSinhHalf u⁻¹ = -weylSinhHalf u ∧
+          weylModeDen u⁻¹ m = -weylModeDen u m ∧
+          weylSinhHalf u⁻¹ * weylModeDen u m = weylSinhHalf u * weylModeDen u⁻¹ m ∧
+          ((p : S) - 1) * (1 - (p : S)) ≠ (((p⁻¹ : Sˣ) : S) - 1) * (1 - (((p⁻¹ : Sˣ) : S))))) ∧
+    -- item 5 (symbolic part)
+    (∀ (V : K) (E0 E0_tower meR : R),
+      (q : R) * ((q : R) - 1) * E0 = meR →
+      ((q : R) - 1) * (2 * (q : R) - 1) * E0_tower = (q : R) * meR →
+      2 * (V * me) * L 1 = 0 ∧
+      2 * (V * me) * ((1 : K) - 1) = 0 ∧
+      (q : R) * ((q : R) - 1) * (1 - (1 - (((q⁻¹ : Rˣ) : R))) ^ 2) =
+        (((q⁻¹ : Rˣ) : R)) * ((q : R) - 1) * (2 * (q : R) - 1) ∧
+      (q : R) * (2 * E0 * ((q : R) - 1)) = 2 * meR ∧
+      (2 * (q : R) - 1) * (2 * E0_tower * ((q : R) - 1)) = 2 * (q : R) * meR) ∧
+    -- item 6
+    ((∀ a : K, mn - mp = me + ΔF →
+        ΔF * (1 + a) - ΔF = a * ΔF ∧
+        ΔF * (1 + a) - (ΔF + a * me) = a * (ΔF - me) ∧
+        (mn - (mp + me * (1 + a))) - ΔF = -(a * me)) ∧
+      (∀ {S : Type u} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+          (me' ΔF' a : S), 0 < a → 0 < me' → me' < ΔF' →
+          ΔF' - a * me' < ΔF' ∧ ΔF' < ΔF' + a * me' ∧ ΔF' + a * me' < ΔF' * (1 + a))) ∧
+    -- item 7
+    ((∀ g01 g02 g12 : R,
+        (k3ReducedLaplacian g01 g02 g12).det = g01 * g02 + g01 * g12 + g02 * g12 ∧
+        (k3FullLaplacian g01 g02 g12).det = 0) ∧
+      (helium3K3Laplacian χpp χnp = tritiumK3Laplacian χnn χnp ∧
+        (tritiumK3Laplacian χnn χnp).det = χnp * (2 * χnn + χnp) ∧
+        (helium3K3Laplacian χpp χnp).det = (tritiumK3Laplacian χnn χnp).det ∧
+        F (helium3K3Laplacian χpp χnp) (χpp * χnp * χnp) -
+          F (tritiumK3Laplacian χnn χnp) (χnn * χnp * χnp) = 0) ∧
+      qValueTritium mn mp me
+          (F (tritiumK3Laplacian χnn χnp) (χnn * χnp * χnp) - E_Coul_H3)
+          (F (helium3K3Laplacian χpp χnp) (χpp * χnp * χnp) - E_Coul_He3) =
+        qValue mn mp me - (E_Coul_He3 - E_Coul_H3)) := by
+  have hPkg := nine_strand_conditional_discharge_package L Λ mn mp me ΔF E_Coul_H3 E_Coul_He3
+    q u κ tc hΔ K_A ρ₀ U_B hρ₀ hUB χnn χpp χnp hcs F
+  obtain ⟨hmul, _, _, _, hΔF⟩ := neutral_lepton_pair_kms_weight_eq_one L Λ ΔF q κ tc hΔ
+  obtain ⟨_, _, _, _, hlk0, _, hne⟩ := vacuum6_vs_hopf_closure_distinct
+  obtain ⟨_, hpt0, _, _, _, hW⟩ :=
+    bflp_torus_cut_partial_trace_commRing K_A ρ₀ U_B hρ₀ hUB mn mp me ΔF
+  have hQ9 : qValue mn mp me = 2 * Λ * L q := hPkg.2.2.2.2.1
+  refine ⟨hPkg,
+    ⟨fun f_lep hf b₀ hb₀ => partial_tau_boundary_weight_drop q f_lep hf b₀ hb₀, hmul, hΔF⟩,
+    ⟨hlk0, hne, hpt0, hW,
+      fun WL S0 => stinespring_seed_whitening_iff WL S0,
+      fun ρ WL P0 invN hN => densityBornNormalized_trace_eq ρ WL P0 invN hN,
+      fun E => E.restEnergy_sixUnknots_eq_zero,
+      fun E L_cl ΔF' hL hBal hΔ' =>
+        @stinespring_resolves_r1_vs_hopf _ R K _ _ E L_cl L Λ mn mp me ΔF' q κ tc hL hBal hΔ'⟩,
+    ⟨wl6MinMatrix_mul_inv q, wl6MinInvMatrix_trace_commRing q,
+      fun hq4 G => no_commRing_metric_isometry_wl6MinMatrix q hq4 G,
+      fun p hp G => no_ordered_metric_isometry_wl6MinMatrix p hp G,
+      bar_jimbo_metric_identity_commRing q,
+      wl6_hilbert_schmidt_gram_trace_commRing q,
+      fun p hp => onesided_linear_fL_reverses_kms_order p hp⟩,
+    ⟨fun d2_i => gaussian_torus_and_octahedral_commensurability_commRing d2_i,
+      gaussian_eisenstein_quadratic_disjoint_rat,
+      fun m p hp => weyl_balanced_gq_sinh_bar_even_commRing u m p hp⟩,
+    fun V E0 E0_tower meR hE0 hEtow =>
+      c9_lambda_vs_e0_classical_limit_commRing L V me q E0 E0_tower meR hE0 hEtow,
+    ⟨fun a hH => schwinger_slot_discrimination_commRing mn mp me ΔF a hH,
+      fun me' ΔF' a ha hme hlt => schwinger_slot_ordering me' ΔF' a ha hme hlt⟩,
+    ⟨fun g01 g02 g12 => k3ReducedLaplacian_det_and_full_det_zero g01 g02 g12,
+      mirror_doublet_k3_strong_tellegen_eq χnn χpp χnp hcs F,
+      (fifteen_strand_tritium_qbeta_reduction L mn mp me Λ E_Coul_H3 E_Coul_He3 q χnn χpp χnp
+        hcs F hQ9).1⟩⟩
 
 end FifteenStrandTritiumMirrorBridge
 

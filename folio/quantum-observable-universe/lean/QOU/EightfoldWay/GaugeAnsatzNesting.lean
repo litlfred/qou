@@ -75,7 +75,6 @@ restricted to assignments constant on each fibre. -/
 theorem gaugeVal_comp_of_fiberSum (φ : J → L) (A : J → ℤ) (B : L → ℤ)
     (hB : ∀ l, B l = ∑ c ∈ Finset.univ.filter (fun c => φ c = l), A c) (lam : L → G) :
     gaugeVal (fun c => lam (φ c)) A = gaugeVal lam B := by
-  classical
   have hfib :
       ∏ l : L, ∏ c ∈ Finset.univ.filter (fun c => φ c = l), lam (φ c) ^ A c
         = ∏ c : J, lam (φ c) ^ A c :=
@@ -129,7 +128,6 @@ theorem isCoboundary_torus_of_scalar {ι L G : Type*} [Fintype L] [DecidableEq L
     [CommGroup G] {A : ι → (Bool × L) → ℤ} {B : ι → L → ℤ}
     (hB : ∀ i l, B i l = A i (false, l) + A i (true, l))
     {r : ι → G} (h : IsCoboundary B r) : IsCoboundary A r := by
-  classical
   refine isCoboundary_fine_of_coarse (fun c : Bool × L => c.2) ?_ h
   intro i l
   have hfil : (Finset.univ.filter (fun c : Bool × L => c.2 = l))

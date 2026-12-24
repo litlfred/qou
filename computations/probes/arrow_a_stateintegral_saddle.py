@@ -53,6 +53,16 @@ topological; volumes are computed, not tuned); nothing wired; L2 unchanged.
 -- Ref: [manuscript] docs/audits/2026-07-24-borromean-index-bridge-invariant.md
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import hashlib
 import importlib.util
@@ -120,8 +130,10 @@ def lstsq(X, y):
 
 
 def main() -> int:
-    VOL_41 = float(2 * bloch_wigner(mp.e ** (1j * mp.pi / 3)))
-    VOL_BOR = float(8 * bloch_wigner(1j))
+    VOL_41 = 2 * bloch_wigner(mp.exp(mp.mpc(0, 1) * mp.pi / 3))
+    VOL_BOR = 8 * bloch_wigner(mp.mpc(0, 1))
+    VOL_41_EXACT = 2 * mp.clsin(2, mp.pi / 3)
+    VOL_BOR_8G = 8 * mp.catalan
 
     print("W1 arrow (A): volume-route resummation = state-integral saddle\n")
 
@@ -154,9 +166,12 @@ def main() -> int:
 
     # ── the working route: state-integral saddle = Bloch–Wigner dilog ──
     print(f"\nProper route — state-integral saddle (Bloch–Wigner dilog at the shapes):")
-    print(f"  4₁ : 2·D(e^{{iπ/3}}) = {VOL_41:.8f}   (Vol(4₁)=2.02988321, CS=0 amphichiral)")
-    print(f"  𝓑₃ : 8·D(i)         = {VOL_BOR:.8f}   (8G = Vol(𝓑₃); matches Jones #4208 + NZ #4253)")
-    ok = abs(VOL_41 - 2.0298832) < 1e-6 and abs(VOL_BOR - 7.3277247) < 1e-6
+    print(f"  4₁ : 2·D(e^{{iπ/3}}) = {float(VOL_41):.8f}   (Vol(4₁)=2.02988321, CS=0 amphichiral)")
+    print(f"  𝓑₃ : 8·D(i)         = {float(VOL_BOR):.8f}   (8G = Vol(𝓑₃); matches Jones #4208 + NZ #4253)")
+    ok = (
+        abs(VOL_41 - mp.mpf(str(_NI.VOL_4_1_7DP))) < mp.mpf("1e-6")
+        and abs(VOL_BOR - mp.mpf(str(_NI.VOL_BORROMEAN_7DP))) < mp.mpf("1e-6")
+    )
     print(f"\nVERDICT: {'CONFIRMED' if ok else 'CHECK'} — the two index-series routes fail; the "
           f"state-integral saddle (classical dilog at the symmetry-fixed shapes) gives Vol "
           f"exactly on both sides. Arrow (A)'s volume piece goes through the saddle, not the "
@@ -189,8 +204,10 @@ def main() -> int:
         "data": {
             "route1_naive_q1": "FAILS: I^tot sign-indefinite near q=1 (tail-dominated)",
             "route2_circle_method": f"FAILS: coeffs peak+decay, no exp(V/(1-q)) singularity; fit V={V_circle:.1f}",
-            "saddle_vol_4_1": VOL_41, "saddle_vol_borromean": VOL_BOR,
-            "vol_4_1_exact": 2.0298832128, "vol_borromean_8G": 7.3277247534,
+            "saddle_vol_4_1": mp.nstr(VOL_41, 30),
+            "saddle_vol_borromean": mp.nstr(VOL_BOR, 30),
+            "vol_4_1_exact": mp.nstr(VOL_41_EXACT, 30),
+            "vol_borromean_8G": mp.nstr(VOL_BOR_8G, 30),
             "verdict_saddle_gives_vol": bool(ok),
             "note": "state-integral saddle = Borel sum critical value = Bloch-Wigner D(shape); "
                     "amphichiral 4_1 CS=0 -> real saddle. Shared (Vol, torsion=64 #4253) anchor "
@@ -207,7 +224,7 @@ def main() -> int:
     wit.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         wit, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(wit, indent=2) + "\n")
+    atomic_write_json(out, wit, indent=2, ensure_ascii=True)
     print(f"\nwitness → {out.name}")
     return 0
 

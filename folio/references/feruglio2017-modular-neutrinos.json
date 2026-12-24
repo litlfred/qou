@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "feruglio2017-modular-neutrinos",
+  "type": "article",
+  "title": "Are neutrino masses modular forms?",
+  "author": [
+    {
+      "family": "Feruglio",
+      "given": "Ferruccio"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1706.08749",
+  "note": "arXiv:1706.08749. Metadata read 2026-12-07 from the arXiv abstract page by web fetch (arxiv.org is refused by this session's egress, so no full text is held; library ingest still open). Added from the outside citation review of docs/coordination/2026-12-07-open-questions-literature-leads.md; authors checked against the source. Venue not verified."
+}

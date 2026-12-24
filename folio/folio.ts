@@ -17,7 +17,7 @@ export default folio({
       // as text and cannot follow an import; an import made the README fall back
       // to the directory name (S3, bean qou-4rhu). It read "Quantum Observable
       // Universe" until 2026-10-05, the same drift identity.ts was made to end.
-      title: "The Mechanics and Elements of Quantum Observable Universes",
+      title: "The Mechanics, Elements, and Empirics of Quantum Observable Universes",
       description:
         "A framework for quantum physics via rigid monoidal categories, " +
         "higher-form symmetries, and observable algebras.",
@@ -54,6 +54,16 @@ export default folio({
         "deformation of a commutative one by a skewed-Poisson structure.",
       tags: ["formal-groups", "skew-poisson", "formalization"],
       url: "/viewer/#/view/leitner2005-formal-groups",
+    }),
+    paperRef({
+      dir: "fothleitner2003-quaternionic-flags",
+      title: "Geometry of Four-Vector Fields on Quaternionic Flag Manifolds",
+      description:
+        "Foth and Leitner, CMP 238 (2003), with errata: quatrisson " +
+        "structures, the Bruhat normal form over the quaternions, and " +
+        "the invariant 4-vector fields on HP^1.",
+      tags: ["quaternionic-flags", "quatrisson", "formalization"],
+      url: "/viewer/#/view/fothleitner2003-quaternionic-flags",
     }),
     paperRef({
       dir: "visualizer",

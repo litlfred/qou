@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bloch-group-quotient-construction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bloch-group-quotient-construction",
+  "kind": "proof",
+  "title": "Proof of the quotient construction of the Bloch group",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bloch-group-quotient-construction"
+  ],
+  "text": "bloch-group-quotient-construction-proof.md",
+  "provenance": "authored"
+}

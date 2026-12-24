@@ -14,6 +14,8 @@ description: >-
   front of a FALSE statement (§9) — so use it when planting or auditing a cited
   `sorry`. Emits per-block QA sidecar params under the `proof-no-*` criteria.
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # lean-proof-vacuity-audit
@@ -149,9 +151,9 @@ types) and instead writes a stand-alone `.lean` file that:
    or checks a boolean record flag (`s.isValid = true := rfl`).
 
 This is **fake Lean**: it is `X - X = 0` wrapped in borrowed mathematical names.
-Both `scripts/lean-borrowed-name-audit.py` (`no-import-wrapper`) and
-`scripts/lean-definition-collapsed-audit.py` (`sub-zero-tautology`) flag this
-shape as **CRITICAL**.
+The audits `borrowed-name` and
+`definition-collapsed` of `folio-assistant-sci/scripts/lean-local-definition-audits.py` flag this
+shape as `strong`.
 
 **Mandatory rule — fail honestly and document for handoff:**
 - **Never** write an `Int`/`Bool` proxy structure for a mathematical object that
@@ -212,7 +214,7 @@ trivial sibling *shadows* the real library decl. Handle each by class — never
 silently bless a bare `: True`:
 
 - **Shadow** — the ref's decl-path resolves to a real library decl. The stub is
-  pure shadowing: **delete it** (the block then resolves to the real proof). Do
+  pure shadowing: **retire it to the Recycle Bin** with `scripts/retire-to-fsh-guts.sh` (never a bare delete; owner 2026-12-03, [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md)); the block then resolves to the real proof. Do
   NOT exempt. See the **no-shadowing-stubs** directive in AGENTS.md §0a.
 - **Genuine placeholder** — no library formalisation exists. The block is an
   *unformalised* proposition asserting `: True` — **flag it** (honest fix: state
@@ -421,6 +423,26 @@ semantic and cheap:
 **Where this belongs in the workflow.** Run the small-instance check *when
 planting* a cited `sorry`, not only when auditing one — minutes then, a full
 audit later. Record it in the docstring: "checked at `k = 3, 4`".
+
+## External inputs — what `#print axioms` cannot show
+
+A cited theorem that is not proved here is carried as a `Prop` class, structure
+or `def` and passed as a hypothesis. A hypothesis is a binder, not an axiom, so
+`#print axioms` prints the same three axioms for a theorem conditional on a
+published result as for an unconditional one. When you report `#print axioms` for
+a declaration, report its external inputs beside it:
+
+```
+python3 scripts/lean-external-input-inventory.py --of <Full.Decl.Name>
+```
+
+Without `--of` the script lists every such hypothesis, its source, whether any
+declaration concludes it, and which declarations and content blocks assume it. It
+finds a hypothesis by the `Cited result: <claim id>` link of
+[`cited-result-escalation`](../../folio-assistant-sci/skills/content/folio-paper-adapter/cited-result-escalation.md);
+a class or structure that has only `Ref: [key]` is listed as `unlinked`, to be read
+and then linked or left. The match is textual and report-only. An open research
+conjecture is not an external input: it stays in `conjecture_graph`.
 
 ## Agent-inspection ledger — making agent confirmation mandatory (2026-06-28)
 

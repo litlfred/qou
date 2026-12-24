@@ -1,6 +1,20 @@
-Let $A$ be a :refterm[Frobenius--Hopf aether]{#frobenius-hopf-aether} in a :refterm[rigid monoidal category]{#rigid-monoidal-category} $\mathbf{C}$. The **:defterm[categorical Reeb derivation]{#categorical-reeb-derivation}** is the morphism $\xi_q \colon A \to A$ uniquely determined by:
+Let $A$ be a :refterm[Frobenius--Hopf aether]{#frobenius-hopf-aether} in a :refterm[rigid monoidal category]{#rigid-monoidal-category} $\mathbf{C}$, with multiplication $\mu$, unit $\eta$ and contact form $\varTheta \colon A \to \mathbf{1}$.
 
-1. **Normalization:** The derivation is compatible with the contact form $\varTheta$, satisfying $\xi_q \circ \varTheta = \varTheta$.
-2. **Derivation property:** The morphism $\xi_q$ satisfies the Leibniz rule with respect to the multiplication $\mu$ of $A$: $\xi_q \circ \mu = \mu \circ (\xi_q \otimes \mathrm{id} + \mathrm{id} \otimes \xi_q)$.
+A **Reeb step** is a morphism $\varphi_u \colon A \to A$ such that:
 
-The period of the Reeb derivation is the smallest positive integer $\Omega_q$ such that the iterated composition satisfies $\xi_q^{\Omega_q} = \mathrm{id}_A$.
+1. **Algebra automorphism:** $\varphi_u \circ \mu = \mu \circ (\varphi_u \otimes \varphi_u)$, $\varphi_u \circ \eta = \eta$, and $\varphi_u$ is invertible.
+2. **Normalization:** the step preserves the contact form, $\varTheta \circ \varphi_u = \varTheta$.
+
+The subscript $u$ names the unit by which the step acts on the weight grading: on a weight-$n$ element, $\varphi_u$ multiplies by $u^{n}$. No periodicity is required. The two definitions that follow name two specialisations: the thermal step $\varphi_{q^{-2}}$, which is never periodic on a charged element when $q > 1$, and the charge step $\varphi_\zeta$ with $\zeta$ of finite order $\Omega$, for which $\varphi_\zeta^{\Omega} = \mathrm{id}_A$.
+
+When $\mathbf{C}$ is preadditive and $\otimes$ is additive in each variable, the **:defterm[categorical Reeb derivation]{#categorical-reeb-derivation}** of $\varphi_u$ is the difference
+$$
+\xi_u = \varphi_u - \mathrm{id}_A .
+$$
+It kills the unit, $\xi_u \circ \eta = 0$, annihilates the contact form, $\varTheta \circ \xi_u = 0$, and satisfies the **twisted Leibniz rule**
+$$
+\xi_u \circ \mu = \mu \circ (\xi_u \otimes \varphi_u) + \mu \circ (\mathrm{id}_A \otimes \xi_u),
+$$
+which is the shape of a $q$-difference operator. Its iterates are $\varphi_u^{k} = (\mathrm{id}_A + \xi_u)^{k} = \varphi_{u^k}$. When a period is needed, it is the order $\Omega$ of a finite-order unit $\zeta$.
+
+The derivation is a difference, not a derivative: an untwisted Leibniz rule $\xi \circ \mu = \mu \circ (\xi \otimes \mathrm{id} + \mathrm{id} \otimes \xi)$ forces $\xi \circ \eta = 0$, so no positive iterate of such a $\xi$ returns the unit, and $\xi^{\Omega} = \mathrm{id}_A$ with $\Omega > 0$ holds only on the zero algebra. The statement needs no division in the ground ring.

@@ -37,8 +37,8 @@ noncomputable section
     diagonal is a Laurent polynomial over a positive denominator, so
     unlike its convention-C predecessor `q + q^(1/2) - 1` it needs no
     square-root extension of `R_q`. -/
-def toffoli_diag_numerator : QOU.GroundRing.R_q :=
-  QOU.GroundRing.q_param ^ 7 + QOU.GroundRing.q_param ^ 3
+def toffoli_diag_numerator : GroundRing.R_q :=
+  GroundRing.q_param ^ 7 + GroundRing.q_param ^ 3
 
 /-- The golden ratio `φ = (1 + √5) / 2`. -/
 noncomputable def phi_golden : ℝ := (1 + Real.sqrt 5) / 2

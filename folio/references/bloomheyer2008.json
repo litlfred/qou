@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bloomheyer2008",
+  "type": "article-journal",
+  "title": "Polynomial hypergroup structures and applications to probability theory",
+  "author": [
+    {
+      "family": "Bloom",
+      "given": "Walter R."
+    },
+    {
+      "family": "Heyer",
+      "given": "Herbert"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "container-title": "Publicationes Mathematicae Debrecen",
+  "volume": "72",
+  "issue": "1-2",
+  "page": "199-225",
+  "DOI": "10.5486/PMD.2008.3925",
+  "URL": "https://publi.math.unideb.hu/paper/1296/download/10_5486_PMD_2008_3925.pdf",
+  "note": "Light-ingest 2026-12-06: open access. Mentions the Chebyshev (first kind) hypergroup only in passing; the product formula is not stated in the text read. The monograph Bloom–Heyer 1995 (de Gruyter) is not open access."
+}

@@ -32,7 +32,7 @@ remaining bricks of epic `qou-nrex`. Nothing here claims them.
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- One row index per letter. -/
 theorem rowIndices_length : ∀ (T : List (List ℕ)) (w : List ℕ),
@@ -73,4 +73,4 @@ theorem insertWordRec_ne_of_ne (w w' : List ℕ) (hlen : w.length = w'.length) (
     insertWordRec w ≠ insertWordRec w' :=
   fun h => hne (word_eq_of_insertWordRec_eq w w' hlen h)
 
-end QOU.Mathlib.Schensted
+end Schensted

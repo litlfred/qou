@@ -26,7 +26,7 @@ from sympy import kronecker_product as kp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 
-Q_BETA_CODATA_STR = "0.78233341"  # comparison only
+Q_BETA_CODATA_STR = str(__import__("codata_constants").Q_BETA_MEV)  # comparison only
 
 
 def build(q):
@@ -68,7 +68,11 @@ def build(q):
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = sp.symbols("q", positive=True)
     out, commutes = build(q)
     print(f"[{'PASS' if commutes else 'FAIL'}] Delta(E) = sum E_k with K on the right commutes with s1, s2 (Jimbo)")

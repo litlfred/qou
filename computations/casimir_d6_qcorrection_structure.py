@@ -47,6 +47,9 @@ Ref: [casimir1948] https://dwc.knaw.nl/DL/publications/PU00018547.pdf
 Ref: [thurston1978] The geometry and topology of three-manifolds (Vol(4_1))
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -105,7 +108,7 @@ def main() -> int:
         # from, so `fmt` would pad 2.82812 out to 60 places of zeros and claim a
         # precision the source does not have. A float64 that round-trips its own
         # shortest repr is the honest record of a 6-significant-figure datum.
-        {"knot": "5_2", "braid": "σ₁²σ₂σ₁⁻¹σ₂", "crossings": 5, "vol": 2.82812, "hyperbolic": True, "type": "hyperbolic"},
+        {"knot": "5_2", "braid": "σ₁²σ₂σ₁⁻¹σ₂", "crossings": 5, "vol": _NI.VOL_THREE_TWIST_5DP, "hyperbolic": True, "type": "hyperbolic"},
     ]
     first_hyp = next(c for c in closures if c["hyperbolic"])
 

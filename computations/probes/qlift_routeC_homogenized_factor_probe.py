@@ -51,7 +51,7 @@ METHOD.
         - positive control ker(L_hom) (must be exactly 0 -- pipeline gate)
         - C1 solutions, ICs (b_0,b_1) in {(1,0),(0,1),(1,1)}
         - C2/GGM solutions, ICs (y_0,y_1) in {(1,0),(0,1),(1,1)}
-      Reporting at mp.dps = 50 (relative residual |R_m| / sum|terms|).
+      Reporting at 50 decimal digits (relative residual |R_m| / sum|terms|).
 
 KILL CRITERION (pre-stated). A kernel EMBEDS iff R_m == 0 EXACTLY (Fraction)
 for all m = 2..28 and both fundamental ICs (numerically: rel residual < 1e-40
@@ -72,7 +72,6 @@ Run:  python3 -u computations/probes/qlift_routeC_homogenized_factor_probe.py \
 Emits: qlift_routeC_homogenized_factor_probe.witness.json (same directory).
 """
 
-import json
 import os
 import random
 from datetime import datetime, timezone
@@ -529,7 +528,7 @@ def main():
                        "(minimality per garoufalidis-le-2005, not re-proved); "
                        "P3 homogenization L3 = (beta_{m+1} - beta_m S) o L; "
                        "P4 exact-rational solution-space membership tests with "
-                       "positive controls; reporting at mp.dps=50",
+                       "positive controls; reporting at 50 decimal digits",
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "parameters": {
             "dps": mp.dps,
@@ -575,17 +574,22 @@ def main():
     }
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                        "qlift_routeC_homogenized_factor_probe.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"witness written: {out}")
 
 

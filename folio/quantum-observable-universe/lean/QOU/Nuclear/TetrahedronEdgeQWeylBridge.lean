@@ -593,7 +593,7 @@ theorem eulerDeriv_tetBulkDilog (R : Type*) [CommRing R] [Algebra ℚ R] :
     simp only [Nat.succ_ne_zero, if_false]
     have hm : ((m + 1 : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero m)
     have hrat : (1 / ((m + 1 : ℕ) : ℚ) ^ 2) * ((m + 1 : ℕ) : ℚ) = 1 / ((m + 1 : ℕ) : ℚ) := by
-      field_simp
+      rw [one_div, one_div, pow_two, mul_inv, mul_assoc, inv_mul_cancel₀ hm, mul_one]
     have h1 : -(algebraMap ℚ R (1 / ((m + 1 : ℕ) : ℚ) ^ 2)) * ((m + 1 : ℕ) : R) =
         -algebraMap ℚ R (1 / ((m + 1 : ℕ) : ℚ)) := by
       calc -(algebraMap ℚ R (1 / ((m + 1 : ℕ) : ℚ) ^ 2)) * ((m + 1 : ℕ) : R)

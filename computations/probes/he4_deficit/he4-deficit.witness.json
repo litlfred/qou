@@ -1,0 +1,290 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T02:08:07.806088+00:00",
+  "commitSha": "ee25dedf8089a2f4f06b18dbdfad717e23979fc2",
+  "assertions": [
+    {
+      "name": "zD",
+      "computed": "0.6127",
+      "expected": "0.6127",
+      "passed": true,
+      "source": "z_D = q^3/(q^2+1) at proton pin"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "he4-deficit",
+  "scriptFile": "he4_probe.py",
+  "scriptHash": "c690e5bdd875",
+  "scriptCommitSha": "16d4066899117206c59616eb8091722895d65f15",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/he4_deficit/he4_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/he4_deficit/he4_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): 4He binding deficit decomposition, diagnostic inversions only; corpus coulomb_energy_mev; nothing wired.",
+  "results": {
+    "decomposition": {
+      "2H": {
+        "AME": "2.2245662",
+        "prod": "1.1391401",
+        "err_pct": "-48.793",
+        "edge_unc_full": "2.27828",
+        "edge_half": "1.13914",
+        "edge_capped_sum": "2.27828",
+        "face": "0.0",
+        "face_uncapped": "0.0",
+        "tet": "0.0",
+        "tet_uncapped": "0.0",
+        "hinge": "0.0",
+        "coulomb_corpus": "0.0",
+        "shell_plus_other": "0.0",
+        "counts": {
+          "n_edge": 1,
+          "n_tri": 0,
+          "n_tet": 0,
+          "n_hinge": 0
+        },
+        "caps": {
+          "edge_caps": [
+            "1.0"
+          ],
+          "tri_caps": [],
+          "tet_caps": []
+        }
+      },
+      "3H": {
+        "AME": "8.4817962",
+        "prod": "5.9563823",
+        "err_pct": "-29.775",
+        "edge_unc_full": "6.352067",
+        "edge_half": "3.176034",
+        "edge_capped_sum": "6.352067",
+        "face": "2.780349",
+        "face_uncapped": "2.780349",
+        "tet": "0.0",
+        "tet_uncapped": "0.0",
+        "hinge": "0.0",
+        "coulomb_corpus": "0.0",
+        "shell_plus_other": "0.0",
+        "counts": {
+          "n_edge": 3,
+          "n_tri": 1,
+          "n_tet": 0,
+          "n_hinge": 0
+        },
+        "caps": {
+          "edge_caps": [
+            "1.0",
+            "1.0",
+            "1.0"
+          ],
+          "tri_caps": [
+            "1.0"
+          ],
+          "tet_caps": []
+        }
+      },
+      "3He": {
+        "AME": "7.7180413",
+        "prod": "5.1867988",
+        "err_pct": "-32.796",
+        "edge_unc_full": "6.352067",
+        "edge_half": "3.176034",
+        "edge_capped_sum": "6.352067",
+        "face": "2.780349",
+        "face_uncapped": "2.780349",
+        "tet": "0.0",
+        "tet_uncapped": "0.0",
+        "hinge": "0.0",
+        "coulomb_corpus": "0.7695835",
+        "shell_plus_other": "0.0",
+        "counts": {
+          "n_edge": 3,
+          "n_tri": 1,
+          "n_tet": 0,
+          "n_hinge": 0
+        },
+        "caps": {
+          "edge_caps": [
+            "1.0",
+            "1.0",
+            "1.0"
+          ],
+          "tri_caps": [
+            "1.0"
+          ],
+          "tet_caps": []
+        }
+      },
+      "4He": {
+        "AME": "28.295662",
+        "prod": "20.167308",
+        "err_pct": "-28.727",
+        "edge_unc_full": "12.70413",
+        "edge_half": "6.352067",
+        "edge_capped_sum": "12.70413",
+        "face": "11.12139",
+        "face_uncapped": "11.12139",
+        "tet": "3.393059",
+        "tet_uncapped": "3.393059",
+        "hinge": "0.0",
+        "coulomb_corpus": "0.699213",
+        "shell_plus_other": "0.0",
+        "counts": {
+          "n_edge": 6,
+          "n_tri": 4,
+          "n_tet": 1,
+          "n_hinge": 0
+        },
+        "caps": {
+          "edge_caps": [
+            "1.0",
+            "1.0",
+            "1.0",
+            "1.0",
+            "1.0",
+            "1.0"
+          ],
+          "tri_caps": [
+            "1.0",
+            "1.0",
+            "1.0",
+            "1.0"
+          ],
+          "tet_caps": [
+            "1.0"
+          ]
+        }
+      }
+    },
+    "deficit_MeV": "8.128355",
+    "T1_edge_share": {
+      "s_star": "1.1398196",
+      "half": {
+        "B": "20.16731",
+        "err_MeV": "-8.1284",
+        "err_pct": "-28.727",
+        "within_1MeV": false
+      },
+      "zD": {
+        "B": "21.59891",
+        "err_MeV": "-6.6968",
+        "err_pct": "-23.667",
+        "within_1MeV": false
+      },
+      "one": {
+        "B": "26.51937",
+        "err_MeV": "-1.7763",
+        "err_pct": "-6.2776",
+        "within_1MeV": false
+      },
+      "cap_min1_3_over_deg": {
+        "B": "26.51937",
+        "err_MeV": "-1.7763",
+        "err_pct": "-6.2776",
+        "within_1MeV": false
+      },
+      "min1_2_over_t": {
+        "B": "26.51937",
+        "err_MeV": "-1.7763",
+        "err_pct": "-6.2776",
+        "within_1MeV": false
+      }
+    },
+    "T2_cell_weight": {
+      "w_star": "1.5600179",
+      "vs_1": "0.56002",
+      "vs_rho_q1": "1.27831",
+      "vs_zD": "2.54619",
+      "rho_q1": "1.2203717"
+    },
+    "T3_cap": {
+      "edges_capped_equals_share_1": {
+        "B": "26.51937",
+        "recovers_frac_of_deficit": "0.78147"
+      },
+      "cells_uncapped": {
+        "B": "20.16731",
+        "recovers_frac_of_deficit": "0.0"
+      },
+      "2H_shift_pct_cells_uncapped": "0.0",
+      "3H_shift_pct_cells_uncapped": "0.0"
+    },
+    "T4_singlet_residual": {
+      "b_pair_MeV": "2.27828",
+      "deficit_in_b_pair": "3.56776",
+      "after_zD_share": {
+        "residual_MeV": "6.69675",
+        "in_b_pair": "2.93939"
+      },
+      "after_no_cap_cells": {
+        "residual_MeV": "8.12835",
+        "in_b_pair": "3.56776"
+      },
+      "after_zD_and_no_cap_cells": {
+        "residual_MeV": "6.69675",
+        "in_b_pair": "2.93939"
+      }
+    },
+    "T5_coulomb": {
+      "corpus_MeV": "0.699213",
+      "B_without_coulomb": "20.86652",
+      "recovers_frac_of_deficit": "0.086021"
+    },
+    "cross_checks": {
+      "production": {
+        "D_8Be_2x4He": "4.38656",
+        "AME_D": "-0.09184",
+        "3H_err_pct": "-29.775",
+        "3He_err_pct": "-32.796",
+        "4He_err_pct": "-28.727"
+      },
+      "s_zD": {
+        "D_8Be_2x4He": "5.81817",
+        "AME_D": "-0.09184",
+        "3H_err_pct": "-21.335",
+        "3He_err_pct": "-23.522",
+        "4He_err_pct": "-23.667"
+      },
+      "cells_uncapped": {
+        "D_8Be_2x4He": "21.3359",
+        "AME_D": "-0.09184",
+        "3H_err_pct": "-29.775",
+        "3He_err_pct": "-32.796",
+        "4He_err_pct": "-28.727"
+      },
+      "s_zD_cells_uncapped": {
+        "D_8Be_2x4He": "22.7675",
+        "AME_D": "-0.09184",
+        "3H_err_pct": "-21.335",
+        "3He_err_pct": "-23.522",
+        "4He_err_pct": "-23.667"
+      },
+      "4He_only_share_1": {
+        "D_8Be_2x4He": "-8.31757",
+        "AME_D": "-0.09184"
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

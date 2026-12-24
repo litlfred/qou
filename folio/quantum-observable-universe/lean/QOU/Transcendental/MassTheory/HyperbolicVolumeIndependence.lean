@@ -1,4 +1,6 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 
 /-!
 # QOU.Archimedean.HyperbolicVolumeIndependence — conjectural witness (§3b)
@@ -29,6 +31,7 @@ represents the open conjecture itself").
 -/
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 class HyperbolicVolumeIndependenceAxiom : Prop where
   /-- The global conjectural witness for algebraic independence -/

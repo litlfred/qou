@@ -12,10 +12,9 @@
   ],
   "label": "prop:c-equals-bar-iff-all-1dim",
   "kind": "proposition",
-  "title": "Charge conjugation equals the bar involution on the characters of $H_3(q)$",
-  "cites": [
-    "references/jones1987",
-    "references/wenzl1988c"
+  "title": "Charge conjugation equals the bar involution on the characters of $H_n(q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "tags": [
     "charge-conjugation",
@@ -23,9 +22,9 @@
     "CPT",
     "standard-representation",
     "matter-antimatter",
-    "tits-deformation"
+    "seminormal-form"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.CBar.trace_conj_eq_trace_bar",
+  "leanRef": "qou:QOU.ParticleInteractions.CBar.c_equals_bar",
   "text": "c-equals-bar-iff-all-1dim.md",
   "leanSource": "c-equals-bar-iff-all-1dim.lean",
   "provenance": "authored"

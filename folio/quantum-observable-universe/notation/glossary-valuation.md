@@ -1,0 +1,1 @@
+**:defterm[Valuation]{#valuation}.** A valuation on a ring $R$ with values in a linearly ordered commutative monoid with zero $\Gamma_0$ is a map $v \colon R \to \Gamma_0$ with $v(0) = 0$, $v(1) = 1$, $v(xy) = v(x)v(y)$ and $v(x + y) \le \max(v(x), v(y))$.

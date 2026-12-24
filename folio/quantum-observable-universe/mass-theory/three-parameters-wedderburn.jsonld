@@ -12,19 +12,24 @@
   ],
   "label": "prop:three-parameters-wedderburn",
   "kind": "proposition",
-  "title": "Three calibration parameters from Wedderburn-Artin decomposition of $H_3(q)$",
+  "title": "Wedderburn-Artin decomposition of $H_3(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-calibration-inputs"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-three-parameters-wedderburn"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000"
+  ],
   "tags": [
     "wedderburn",
-    "calibration",
     "irrep",
     "hecke-algebra",
     "young-symmetrizer",
     "on-shell"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.three_parameters_wedderburn",
+  "leanRef": "qou:QOU.SchurWeyl.HeckeWedderburn3Ring.three_parameters_wedderburn_ring",
   "text": "three-parameters-wedderburn.md",
   "provenance": "authored"
 }

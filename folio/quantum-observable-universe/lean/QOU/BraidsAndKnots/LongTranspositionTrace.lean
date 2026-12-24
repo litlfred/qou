@@ -1,5 +1,5 @@
 import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -29,8 +29,8 @@ including the convention-D trace of `SchurWeyl.MarkovConventionD`.
 Bean `qou-078y` (Hecke cost bound: `(1 n)` is the transposition that attains the per-length
 maximum `M_n` below the thresholds `q*_n`).
 
-Base ring (§7c): generic `[CommRing R]`, `[Ring A] [Algebra R A]`; the convention-D value needs
-`[Field R]`.
+Base ring (§7c): generic `[CommRing R]`, `[Ring A] [Algebra R A]`; the convention-D value takes `q : Rˣ`
+with `q² + 1` a unit (over a field, `q ≠ 0` and `q² + 1 ≠ 0`).
 -/
 
 namespace QOU.Braiding.LongTransposition
@@ -60,17 +60,38 @@ theorem s_mem_H (s : ℕ → A) {j i : ℕ} (h : j < i) : s j ∈ H (R := R) s i
   Algebra.subset_adjoin ⟨j, h, rfl⟩
 
 theorem H_mono (s : ℕ → A) {i i' : ℕ} (h : i ≤ i') : H (R := R) s i ≤ H s i' :=
-  Algebra.adjoin_mono (Set.image_subset _ (Set.Iio_subset_Iio h))
+  Algebra.adjoin_mono (Set.image_mono (Set.Iio_subset_Iio h))
 
 theorem up_mem (s : ℕ → A) : ∀ m, up s m ∈ H (R := R) s m
-  | 0 => by simp [up, Subalgebra.one_mem]
+  | 0 => by simp [up]
   | m + 1 => Subalgebra.mul_mem _ (H_mono s (Nat.le_succ m) (up_mem s m)) (s_mem_H s (by omega))
 
 theorem down_mem (s : ℕ → A) : ∀ m, down s m ∈ H (R := R) s m
-  | 0 => by simp [down, Subalgebra.one_mem]
+  | 0 => by simp [down]
   | m + 1 => Subalgebra.mul_mem _ (s_mem_H s (by omega)) (H_mono s (Nat.le_succ m) (down_mem s m))
 
-variable (h z : R) (s : ℕ → A) (tr : A →ₗ[R] R)
+/-- Pre-fibre `R`-linear trace functional `A →+ R` on an `R`-algebra `A`. -/
+structure RLinearTrace (R A : Type*) [CommRing R] [Ring A] [Algebra R A] extends A →+ R where
+  map_smul' : ∀ (r : R) (x : A), toFun (r • x) = r * toFun x
+
+instance : FunLike (RLinearTrace R A) A R where
+  coe f := f.toFun
+  coe_injective' f g h := by
+    cases f
+    cases g
+    congr
+    exact DFunLike.coe_injective h
+
+instance : AddMonoidHomClass (RLinearTrace R A) A R where
+  map_add f := f.map_add'
+  map_zero f := f.map_zero'
+
+@[simp]
+theorem RLinearTrace.map_smul (tr : RLinearTrace R A) (r : R) (x : A) :
+    tr (r • x) = r * tr x :=
+  tr.map_smul' r x
+
+variable (h z : R) (s : ℕ → A) (tr : RLinearTrace R A)
 
 theorem G_succ (hquad : ∀ i, s i * s i = h • s i + 1) (m : ℕ) :
     G s (m + 1) = h • longT s m + G s m := by
@@ -87,7 +108,7 @@ theorem trace_G (hquad : ∀ i, s i * s i = h • s i + 1) (h1 : tr 1 = 1)
   induction m with
   | zero => simp [G, up, down, h1]
   | succ m ih =>
-    rw [G_succ h s hquad, map_add, map_smul, smul_eq_mul, longT,
+    rw [G_succ h s hquad, map_add, RLinearTrace.map_smul, longT,
       hmarkov m _ _ (up_mem s m) (down_mem s m), ← G, ih, pow_succ]
     ring
 
@@ -99,8 +120,10 @@ theorem trace_longTransposition (hquad : ∀ i, s i * s i = h • s i + 1) (h1 :
   rw [longT, hmarkov m _ _ (up_mem s m) (down_mem s m), ← G, trace_G h z s tr hquad h1 hmarkov]
 
 /-- At convention D, `1 + h z_D = (q⁴ + 1)/(q² + 1)`. -/
-theorem one_add_h_zD {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    1 + (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) = (q ^ 4 + 1) / (q ^ 2 + 1) := by
-  field_simp; ring
+theorem one_add_h_zD {K : Type*} [CommRing K] (q : Kˣ) (hq2 : IsUnit ((q : K) ^ 2 + 1)) :
+    1 + ((q : K) - ↑q⁻¹) * ((q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1))
+      = ((q : K) ^ 4 + 1) * Ring.inverse ((q : K) ^ 2 + 1) := by
+  have hr := Ring.mul_inverse_cancel _ hq2
+  linear_combination (-1 : K) * hr + (-((q : K) ^ 2) * Ring.inverse ((q : K) ^ 2 + 1)) * Units.mul_inv q
 
 end QOU.Braiding.LongTransposition

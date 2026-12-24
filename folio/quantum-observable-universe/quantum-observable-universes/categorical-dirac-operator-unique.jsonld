@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Uniqueness of the categorical Dirac operator",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-dirac-operator-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-dirac-operator-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-dirac-operator-unique"
@@ -23,7 +24,7 @@
     "uniqueness",
     "dirac-operator"
   ],
-  "leanRef": "qou:QOU.CategoricalDirac.unique",
+  "leanRef": "qou:QOU.CategoricalDirac.unique_of_contraction",
   "text": "categorical-dirac-operator-unique.md",
   "leanSource": "categorical-dirac-operator-unique.lean",
   "provenance": "authored"

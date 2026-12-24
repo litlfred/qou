@@ -1,0 +1,67 @@
+{
+  "q0": "1.10997858275138080759166909561",
+  "F_req": "0.824946866666",
+  "checks": {
+    "qtr_1_eq_d2cubed": true,
+    "qtr_V_eq_d2": true,
+    "braid_relation": true,
+    "qtr_V3_eq_Borromean": true,
+    "c_qtr_barV3_eq_qtr_V3": true,
+    "c_qtr_Vinv3_eq_qtr_V3": true,
+    "c_scalar_bar_invariant": true,
+    "d_WWstar_equals_eps_ps_squared": true
+  },
+  "qtr_V3": "-(q**2 + 1)*(q**12 - 3*q**10 + 2*q**8 - 4*q**6 + 2*q**4 - 3*q**2 + 1)/q**7",
+  "qtr_V3_minus_d2cubed_factored": "-(q - 1)**4*(q + 1)**4*(q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**7",
+  "ratio_qtrV3_over_d2cubed_at_q0": "0.9985621638",
+  "readings": {
+    "a_identity": {
+      "factor_exact_wo_qm2": "(q**2 + 1)**3/(8*q**3)",
+      "F_with_qm2": "0.824992892665",
+      "residual_pct": "0.00557927",
+      "residual_pct_without_qm2": "23.2121"
+    },
+    "b_V3": {
+      "factor_exact_wo_qm2": "-(q**2 + 1)*(q**12 - 3*q**10 + 2*q**8 - 4*q**6 + 2*q**4 - 3*q**2 + 1)/(8*q**7)",
+      "F_with_qm2": "0.823806688049",
+      "residual_pct": "-0.138212",
+      "residual_pct_without_qm2": "23.035"
+    },
+    "c_barV3": {
+      "factor_exact_wo_qm2": "-(q**2 + 1)*(q**12 - 3*q**10 + 2*q**8 - 4*q**6 + 2*q**4 - 3*q**2 + 1)/(8*q**7)",
+      "F_with_qm2": "0.823806688049",
+      "residual_pct": "-0.138212",
+      "residual_pct_without_qm2": "23.035"
+    },
+    "c_Vinv3": {
+      "factor_exact_wo_qm2": "-(q**2 + 1)*(q**12 - 3*q**10 + 2*q**8 - 4*q**6 + 2*q**4 - 3*q**2 + 1)/(8*q**7)",
+      "F_with_qm2": "0.823806688049",
+      "residual_pct": "-0.138212",
+      "residual_pct_without_qm2": "23.035"
+    },
+    "e_WWstar_w_plus": {
+      "factor_exact_wo_qm2": "1/q",
+      "F_with_qm2": "0.731233707549",
+      "residual_pct": "-11.3599",
+      "residual_pct_without_qm2": "9.20925"
+    },
+    "e_WWstar_w_minus": {
+      "factor_exact_wo_qm2": "q",
+      "F_with_qm2": "0.900918283956",
+      "residual_pct": "9.20925",
+      "residual_pct_without_qm2": "34.5515"
+    },
+    "d_quadratic_eps_ps": {
+      "F_with_qm2": "0.169355717119",
+      "F_without_qm2": "0.208655126904",
+      "residual_pct": "-79.4707",
+      "residual_pct_without_qm2": "-74.7068"
+    },
+    "d_quadratic_eps_share": {
+      "F_with_qm2": "0.0624815399223",
+      "F_without_qm2": "0.0769805346014",
+      "residual_pct": "-92.426",
+      "residual_pct_without_qm2": "-90.6684"
+    }
+  }
+}

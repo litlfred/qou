@@ -21,7 +21,7 @@ For $p = 6$ and $n = 8$, the 8 neutrons generate 4 $\mathfrak{n}$-$\mathfrak{n}$
 2. **Pauli asymmetry cost**: The $(n - p)^2 / (4A) = 4/56$ asymmetry penalty from the Skein binding Lagrangian ([Skein binding Lagrangian](#def:skein-binding-lagrangian)) contributes an antisymmetric product cost in the :refterm[categorical action]{#categorical-action}'s matter sector.
 3. **Hecke reduction cost**: The same-species crossings produce $\sigma_i^2$ terms. Resolving these via the Hecke relation $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$ increases the total energy.
 
-The fractional ideal volume at the converting generator ([generator volume decomposition](#prop:generator-volume-decomposition)) evaluates to $e(I)/e(R) = 0.1563$. This matches the observed Q-value of $0.156$ MeV ([hadron half-life verification](#ex:hadron-half-life-verification)).
+The fractional ideal volume at the converting generator ([ideal volume of the generator decomposition](#rem:generator-volume-decomposition-jet-reading)) evaluates to $e(I)/e(R) = 0.1563$. This matches the observed Q-value of $0.156$ MeV ([hadron half-life verification](#ex:hadron-half-life-verification)).
 
 **The transition ${}^{14}\mathrm{C} \to {}^{14}\mathrm{N}$.**
 :refterm[Beta decay]{#beta-decay-skein} converts one :refterm[neutron]{#categorical-neutron} to a :refterm[proton]{#categorical-proton}, substituting 4 mixed crossings for 4 same-species crossings. The braid word transforms from a broken alternation into perfect alternation (the maximal shortcut).

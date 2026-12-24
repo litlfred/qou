@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Net linking numbers $\\ell_{\\mathrm{net}}$ and local aether-parameter shifts $\\delta q / q_0$ for $\\beta$-emitters",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction"
+    "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction"
   ],
   "tags": [
     "extracted-table"

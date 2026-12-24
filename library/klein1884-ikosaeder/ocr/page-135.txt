@@ -1,0 +1,48 @@
+126 I, 5. Allgemeine Theoreme und Gesichtspunkte.
+
+problemen oder Gleichungssystemen mit isomorpher Gruppe bezeich-
+neten wir schon oben dasjenige als das einfachste, welches die ge-
+ringste Zahl von Variabelen besitzt. Ist also irgend eine Gleichung
+f(@) = 0 gegeben, so werden wir zunächst untersuchen, mit welcher
+kleinsten Zahl von Variabelen man eine Gruppe linearer Substitutionen
+construiren kann, die mit der Galois’schen Gruppe von f(x) = 0 iso-
+morph ist. Dann werden wir das Formenproblem, oder das Gleichungs-
+system, aufstellen, welches zu dieser Gruppe gehört, und nun ver-
+suchen, die Auflösung von f(&) = 0 auf dieses Formenproblem bez.
+Gleichungssystem zurückzuführen. —
+
+Die Umgrenzung des Stoffes, welche ich bei der gegenwärtigen
+Darstellung festhalten möchte, macht es mir unmöglich, auf den hier-
+mit bezeichneten Gesichtspunkt genauer einzugehen. Ich werde nur,
+bei der Betrachtung der Gleichungen fünften Grades, zwischendurch
+immer darauf verweisen, wie man die Gleichungen dritten und vierten
+Grades in analogem Sinne behandeln kann, indem man erstere mit
+der Diedergleichung vom Grade 6 und die letztere mit der Oktaeder-
+gleichung (bez, wenn die Quadratwurzel aus der Discriminante adjun-
+girt ist, mit der Tetraedergleichung) in Verbindung setzt. Um so mehr
+sei hier eines Aufsatzes im 15. Bande der Mathemathischen Annalen *)
+und der anschliessenden Untersuchungen von Gordan**) gedacht. Es
+sind dort die hier in Betracht kommenden Prineipien so weit ent-
+wickelt, dass eine befriedigende Theorie der Gleichungen siebenten
+und achten Grades mit einer Galois’schen Gruppe von 168 Vertau-
+schungen aufgestellt werden konnte, eine Theorie, welche als natur-
+gemässe Weiterbildung, der im Folgenden gegebenen Theorie der Glei-
+chungen fünften Grades erscheint ***).
+
+$ 6. Unmendliche Gruppen linearer Substitutionen einer
+Veränderlichen.
+Wir schreiten jetzt zur zweiten Verallgemeinerung der früheren Frage-
+stellung. Nicht die Zahl der Variabelen werden wir vermehren, aber
+
+*). Ueber die Auflösung gewisser Gleichungen vom siebenten und achten Grade
+(1879).
+
+**) Siehe insbesondere: Ueber Gleichungen siebenten Grades mit einer Gruppe
+von 168 Substitutionen im 20. Bande der Mathem. Annalen (1882).
+
+***) Wollte man die Gleichungen 6. Grades in analogem Sinne behandeln, so
+müsste man nach Adjunction der Quadratwurzel aus der Discriminante diejenige
+Gruppe von 360 linearen Raumtransformationen zu Grunde legen, welche ich in
+Bd. IV der Mathem. Annalen 1. c. aufgestellt habe und auf welche neuerdings
+Hr. Veronese von geometrischer Seite zurückgekommen ist (Susi gruppi Pyao, Ilzoo della
+figura di sei complessi lineari di rette etc, Annali di Matematica, ser. 2, t. XI, 1883).

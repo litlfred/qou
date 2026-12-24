@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:qou-flat-d4-operator-exhaustion",
+  "kind": "proposition",
+  "title": "Flat-modulus single-doublet $d \\le 4$ operator exhaustion on $\\Lambda^{\\mathrm{even}} K^5$, bijection with the $27$-term massive-neutrino Standard Model, two-operator incompleteness of the $25$-term minimal Standard Model, and $d = 5$ Weinberg uniqueness",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
+    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qou-flat-d4-operator-exhaustion"
+  ],
+  "cites": [
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/minkowski1977",
+    "references/babu-leung-pantaleone1993"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "operator-completeness",
+    "anomaly-cancellation",
+    "weinberg-operator"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison",
+  "text": "qou-flat-d4-operator-exhaustion.md",
+  "leanSource": "qou-flat-d4-operator-exhaustion.lean",
+  "provenance": "authored"
+}

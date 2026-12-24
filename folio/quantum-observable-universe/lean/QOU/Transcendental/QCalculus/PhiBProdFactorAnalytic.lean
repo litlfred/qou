@@ -1,6 +1,4 @@
-import QOU.Transcendental.QCalculus.PhiBProd
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.Analytic.Constructions
+import QOU.Transcendental.QCalculus.PhiBProdFactorAnalytic.AnalyticOnNhdNumPartial
 
 /-!
 # The `phiBProd` factors are entire; finite partial products are entire (input-1 infra)
@@ -22,52 +20,16 @@ Verified `lean`-direct against the pinned Mathlib `Complex.Analytic` cone (built
 + `PhiBProd`. Sorry-free.
 
 -- Ref: [leitner2026] docs/audits/2026-07-25-faddeev-uniqueness-keystone-state.md
--/
 
+The earlier steps of this file are a chain of modules under `PhiBProdFactorAnalytic/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 analyticOnNhd_denPartial
+-/
 open Set Complex
 open QOU.MathlibExt.PhiBProd
 
 namespace QOU.QBeta.PhiBProdFactorAnalytic
-
-/-- **Each numerator factor `1 + q^{2k+1} e^{2πbz}` is entire**: a constant plus the
-exponential of an affine function of `z`. -/
-theorem analyticOnNhd_numFactor (b : ℂ) (k : ℕ) :
-    AnalyticOnNhd ℂ (fun z => numFactor b z k) univ := by
-  unfold numFactor
-  have hlin : AnalyticOnNhd ℂ (fun z : ℂ => 2 * (Real.pi : ℂ) * b * z) univ := by
-    have h : (fun z : ℂ => 2 * (Real.pi : ℂ) * b * z)
-        = fun z : ℂ => (2 * (Real.pi : ℂ) * b) * z := by funext z; ring
-    rw [h]
-    exact AnalyticOnNhd.mul (analyticOnNhd_const (v := 2 * (Real.pi : ℂ) * b)) analyticOnNhd_id
-  have hE : AnalyticOnNhd ℂ (fun z : ℂ =>
-      (Real.pi : ℂ) * I * b ^ 2 * (2 * (k : ℂ) + 1) + 2 * (Real.pi : ℂ) * b * z) univ :=
-    AnalyticOnNhd.add (analyticOnNhd_const (v := _)) hlin
-  exact AnalyticOnNhd.add (analyticOnNhd_const (v := (1 : ℂ))) hE.cexp
-
-/-- **Each denominator (modular-dual) factor is entire.** -/
-theorem analyticOnNhd_denFactor (b : ℂ) (k : ℕ) :
-    AnalyticOnNhd ℂ (fun z => denFactor b z k) univ := by
-  unfold denFactor
-  have hlin : AnalyticOnNhd ℂ (fun z : ℂ => 2 * (Real.pi : ℂ) * z / b) univ := by
-    have h : (fun z : ℂ => 2 * (Real.pi : ℂ) * z / b)
-        = fun z : ℂ => (2 * (Real.pi : ℂ) / b) * z := by funext z; ring
-    rw [h]
-    exact AnalyticOnNhd.mul (analyticOnNhd_const (v := 2 * (Real.pi : ℂ) / b)) analyticOnNhd_id
-  have hE : AnalyticOnNhd ℂ (fun z : ℂ =>
-      -((Real.pi : ℂ) * I) / b ^ 2 * (2 * (k : ℂ) + 1) + 2 * (Real.pi : ℂ) * z / b) univ :=
-    AnalyticOnNhd.add (analyticOnNhd_const (v := _)) hlin
-  exact AnalyticOnNhd.add (analyticOnNhd_const (v := (1 : ℂ))) hE.cexp
-
-/-- **Every finite partial numerator product is entire** — a finite product of entire
-factors. The `AnalyticOnNhd` of the *infinite* product then reduces to the
-local-uniform-limit step. -/
-theorem analyticOnNhd_numPartial (b : ℂ) (N : Finset ℕ) :
-    AnalyticOnNhd ℂ (fun z => ∏ k ∈ N, numFactor b z k) univ := by
-  have heq : (fun z : ℂ => ∏ k ∈ N, numFactor b z k)
-      = ∏ n ∈ N, (fun z : ℂ => numFactor b z n) := by
-    funext z; rw [Finset.prod_apply]
-  rw [heq]
-  exact Finset.analyticOnNhd_prod N (fun k _ => analyticOnNhd_numFactor b k)
 
 /-- **Every finite partial denominator product is entire.** -/
 theorem analyticOnNhd_denPartial (b : ℂ) (N : Finset ℕ) :

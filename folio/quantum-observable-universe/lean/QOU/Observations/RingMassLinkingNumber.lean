@@ -96,6 +96,7 @@ theorem ringMass2_two (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     ringMass2 q 2 = qInt4 q / q ^ 3 := by
   rw [ringMass2_eq q hq h2]
   unfold qInt3 qInt4
+  simp only [Ring.inverse_eq_inv]
   simp only [inv_pow]
   field_simp
   ring

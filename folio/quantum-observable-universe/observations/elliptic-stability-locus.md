@@ -78,7 +78,7 @@ Identifying $X = t$, the coefficients compare as follows:
 | $X^1$ | $c^2p^2 + cp + 1$ | $0$ | never for real $cp$ (discriminant $-3$) |
 | $X^0$ | $-cp(c^2p^2 + 2cp + 2)$ | $-2p$ | only on $c^3p^2 + 2c^2p + 2c = 2$ |
 
-The constant-term condition $c^3p^2 + 2c^2p + 2c = 2$ has, at $c = \lambda_C/(2a_{\mathrm{asym}}) \approx 0.0145158337$ (the asymmetry constant of [neutron prediction comparison](#prop:neutron-prediction-comparison)), the positive root $p \approx 736.8$, far beyond the heaviest known element ($Z = 118$). The linear coefficient never agrees. So under $X = t$ the two cubics share only their quadratic coefficient.
+The constant-term condition $c^3p^2 + 2c^2p + 2c = 2$ has, at $c = \lambda_C/(2a_{\mathrm{asym}}) \approx 0.0145158337$ (the asymmetry constant of [neutron prediction comparison](#rem:neutron-prediction-comparison)), the positive root $p \approx 736.8$, far beyond the heaviest known element ($Z = 118$). The linear coefficient never agrees. So under $X = t$ the two cubics share only their quadratic coefficient.
 
 **Affine obstruction.** No other identification does better. Removing the quadratic term writes a monic cubic as $Y^3 + PY + Q$, and a change of variable $X \mapsto \alpha X + \beta$ with $\alpha, \beta \in \mathbb{C}$, $\alpha \neq 0$, sends $(P, Q) \mapsto (\alpha^2 P, \alpha^3 Q)$. Hence
 
@@ -143,6 +143,6 @@ The genus-$0$ stability cubic accounts for all stable nuclei via lattice-point e
 - The Descartes elliptic curve $\mathcal{E}_q$ exists and carries the stated invariants (exact, from the color fibration).
 - Under $X = t$ at $z = -(cp+1)$, the color cubic and the stability cubic share their quadratic coefficient; their linear coefficients never agree (exact, by the table above).
 - No substitution $X \mapsto \alpha X + \beta$ carries (S) to (C) at real $z$, since $J_C > 0 > J_S$ (proved).
-- The golden ratio degeneration at $q = 1/\varphi^2$ holds (exact, from the $(s^2 + s - 1)$ factor).
+- The golden-ratio point at $q = 1/\varphi^2$, where $r = 0$ and $j = 1728$, holds (exact, from the $(s^2 + s - 1)$ factor).
 
 The full numerical computation is carried out at 100-digit precision.

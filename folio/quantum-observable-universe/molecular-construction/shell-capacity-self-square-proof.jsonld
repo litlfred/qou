@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-shell-capacity-self-square",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:shell-capacity-self-square",
+  "kind": "proof",
+  "title": "Proof of Shell capacity $2n^2$ as the self-square of the angular $q$-dimension",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-shell-capacity-self-square",
+    "papers/quantum-observable-universe/blocks/def-electron-shell-braid-capacity"
+  ],
+  "text": "shell-capacity-self-square-proof.md",
+  "provenance": "authored"
+}

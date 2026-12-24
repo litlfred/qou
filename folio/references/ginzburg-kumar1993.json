@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ginzburg-kumar1993",
+  "type": "article-journal",
+  "title": "Cohomology of quantum groups at roots of unity",
+  "author": [
+    {
+      "family": "Ginzburg",
+      "given": "Victor"
+    },
+    {
+      "family": "Kumar",
+      "given": "Shrawan"
+    }
+  ],
+  "container-title": "Duke Mathematical Journal",
+  "volume": "69",
+  "issue": "1",
+  "page": "179-198",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "note": "The cohomology of the small quantum group u_q at an odd root of unity is the coordinate ring of the nilpotent cone; in particular Ext^1 is nonzero, unlike generic q. Cited by rem:rh-cech-patching (2026-12-04)."
+}

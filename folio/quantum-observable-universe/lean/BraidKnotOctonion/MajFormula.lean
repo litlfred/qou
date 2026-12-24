@@ -41,8 +41,9 @@ LaTeX label: `thm:maj-hook-formula`
 -/
 
 namespace QOU.Mathlib.MajFormula
+open _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
-open Finset YoungDiagram Polynomial QOU.Mathlib.MajStandardization QOU.Mathlib.RSSYTSchur
+open Finset YoungDiagram Polynomial MajStandardization QOU.Mathlib.RSSYTSchur
   QOU.Mathlib.PrincipalSchur
 
 noncomputable instance (μ : YoungDiagram) : Fintype (SYTe μ) := by

@@ -1,5 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
+import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm.PhiBRatio
 
 /-!
 # Faddeev non-compact quantum dilogarithm `Φ_b` (modular double) — T3 scaffold
@@ -23,91 +22,18 @@ input) and **derive consequences from those axioms** — nothing here constructs
 --        group", Lett. Math. Phys. 34 (1995) 249. https://doi.org/10.1007/BF01872779
 -- Ref: [faddeev1994] the quantum dilogarithm. https://doi.org/10.1007/BF02101594
 -- Ref: [leitner2026] docs/audits/2026-07-11-qbeta-c3-barodd-sleak-phib-target.md
+
+The earlier steps of this file are a chain of modules under `FaddeevQuantumDilogarithm/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 phi_b_quasiperiod
 -/
 
 namespace QOU.MathlibExt.FaddeevQuantumDilogarithm
 
 open Complex
 
-/-- **Faddeev `Φ_b` (conjecture-class, §3b).** `Φ : ℂ → ℂ` satisfies the two
-modular-double `q`-difference equations of the non-compact quantum dilogarithm
-at modular parameter `b > 0`:
-$$\Phi_b(z - \tfrac{ib}{2}) = \bigl(1 + e^{2\pi b z}\bigr)\,\Phi_b(z + \tfrac{ib}{2}),
-\qquad
-\Phi_b(z - \tfrac{i}{2b}) = \bigl(1 + e^{2\pi z/b}\bigr)\,\Phi_b(z + \tfrac{i}{2b}).$$
-The two relations are exchanged by `b ↔ 1/b` (with `Re (1/b) > 0` following
-from `Re b > 0`), encoding the **self-duality** `Φ_b = Φ_{1/b}` — the
-structural feature the compact `Φ_q` (single relation) lacks.
-
-**Total-function encoding caveat (why `shift_binv` carries a guard).** The
-true `Φ_b` is meromorphic with *poles* on the `1/b`-side (dual) lattice.  At a
-dual-lattice point (`e^{2πz/b} = −1`) an unguarded relation would force
-`Φ(z − i/(2b)) = 0 · Φ(z + i/(2b)) = 0` for ANY total `Φ`, while the intended
-object's value there is finite and non-zero — the meromorphic identity holds as
-`0 · ∞` (measured at the proton-anchor substrate `b` via the validated
-evaluator `computations/qbeta/phi_b_evaluator.py`:
-`|Φ_b(z − i/(2b))| ≈ 1.11e−6 ≠ 0` while the `k = 0` dual product factor at
-`z + i/(2b)` vanishes to `3e−34`).  An unguarded `∀ z` axiom is therefore
-unsatisfiable by any total-function encoding of `Φ_b`; the guard excludes
-exactly the dual pole lattice.  `shift_b` needs no guard: its prefactor-zero
-points are genuine *zeros* of `Φ_b` (numerator/compact half), where
-`0 = 0 · Φ(·)` holds.
-
-The `sorry`-free consequences below hold for *any* `Φ` in this class; the open
-conjecture is that the integral `Φ_b` **is** such a `Φ` (on the `Im b² > 0`
-substrate branch this is discharged by the modular-double product — see
-`QOU.MathlibExt.PhiBProd`; the `|q| = 1` fibre regime, real `b`, remains open). -/
-class FaddeevPhi (b : ℂ) (Φ : ℂ → ℂ) : Prop where
-  /-- `Re b > 0` (covers real `b > 0` — the `|q| = 1` fibre regime — and the
-  product-supported substrate branch `arg b = π/4`). -/
-  hb : 0 < b.re
-  /-- `b`-shift relation (the "compact half", same shape as `Φ_q`'s
-  `q`-difference equation).  Unguarded: its prefactor zeros are genuine zeros. -/
-  shift_b : ∀ z : ℂ,
-    Φ (z - I * (b / 2)) = (1 + Complex.exp (2 * (Real.pi : ℂ) * b * z)) * Φ (z + I * (b / 2))
-  /-- `1/b`-shift relation (the **modular-dual** half, absent from compact
-  `Φ_q`), guarded away from the dual pole lattice (see class docstring). -/
-  shift_binv : ∀ z : ℂ,
-    1 + Complex.exp (2 * (Real.pi : ℂ) * z / b) ≠ 0 →
-      Φ (z - I / (2 * b)) = (1 + Complex.exp (2 * (Real.pi : ℂ) * z / b)) * Φ (z + I / (2 * b))
-
 variable {b : ℂ} {Φ : ℂ → ℂ}
-
-/-- **Derived zero locus (`b`-lattice).** From the `b`-shift axiom alone: wherever
-the prefactor `1 + e^{2π b z}` vanishes, `Φ_b` has a zero.  This is the top edge
-of `Φ_b`'s `b`-lattice of zeros — a genuine consequence of the functional
-equation, not an assumption. -/
-theorem phi_b_zero [h : FaddeevPhi b Φ] {z : ℂ}
-    (hz : Complex.exp (2 * (Real.pi : ℂ) * b * z) = -1) :
-    Φ (z - I * (b / 2)) = 0 := by
-  rw [h.shift_b z, hz]; simp
-
-/-- **Ratio form of the `1/b`-shift** (the modular-dual companion of
-`phi_b_ratio`), valid off the dual pole lattice.
-
-**Removed lemma note (2026-07-11).** The earlier `phi_binv_zero` — "wherever
-`e^{2πz/b} = −1`, `Φ(z − i/(2b)) = 0`" — was derived from the *unguarded*
-`shift_binv` and states a **false** property of the intended `Φ_b`: at those
-points the true `Φ_b(z − i/(2b))` is finite and non-zero, and the singular
-behavior is a **pole** of `Φ_b` at `z + i/(2b)` (dual lattice), not a zero at
-`z − i/(2b)`.  Measured at the substrate anchor: `|Φ_b(z − i/(2b))| ≈ 1.11e−6`
-with the `k = 0` dual product factor at `z + i/(2b)` vanishing (see the class
-docstring).  The asymmetry with `phi_b_zero` is structural: zeros of `Φ_b`
-come from the compact (numerator) half, poles from the dual (denominator)
-half; only the zero side is expressible for total functions. -/
-theorem phi_binv_ratio [h : FaddeevPhi b Φ] (z : ℂ)
-    (hpre : 1 + Complex.exp (2 * (Real.pi : ℂ) * z / b) ≠ 0)
-    (hne : Φ (z + I / (2 * b)) ≠ 0) :
-    Φ (z - I / (2 * b)) / Φ (z + I / (2 * b))
-      = 1 + Complex.exp (2 * (Real.pi : ℂ) * z / b) := by
-  rw [h.shift_binv z hpre, mul_div_assoc, div_self hne, mul_one]
-
-/-- **Ratio form of the `b`-shift** (where `Φ` does not vanish): the defining
-quotient `Φ_b(z - ib/2) / Φ_b(z + ib/2) = 1 + e^{2π b z}`. -/
-theorem phi_b_ratio [h : FaddeevPhi b Φ] (z : ℂ) (hne : Φ (z + I * (b / 2)) ≠ 0) :
-    Φ (z - I * (b / 2)) / Φ (z + I * (b / 2)) = 1 + Complex.exp (2 * (Real.pi : ℂ) * b * z) := by
-  rw [h.shift_b z, mul_div_assoc, div_self hne, mul_one]
-
 /-- **Quasi-periodicity under the full `ib`-shift** (the `b`-shift applied at
 `z + ib/2`):
 $$\Phi_b(z) = \bigl(1 + q_b\,e^{2\pi b z}\bigr)\,\Phi_b(z + ib),

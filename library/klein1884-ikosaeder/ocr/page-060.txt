@@ -1,0 +1,53 @@
+I, 2. Einführung von x + iy. 51
+
+und Gegentetraeder, sowie den Würfel auf das neue Coordinatensystem
+bezogen dar.
+
+, $ 11. Der Formenkreis des Tetraeders.
+. Nach den Erläuterungen des $ 9 darf sich unsere ganze Betrach-
+tung der Tetraederformen nunmehr darauf beschränken: einmal die
+constanten Factoren zu bestimmen, welche die Grundformen:
+
+— . 4?
+(en +2 yet, 9) FR
+(45) Yazt-2y-late, ht rt #3
+’)
+
+tel! —a), = %
+oder die entsprechenden &', W, t (44) bei den homogenen Substitu-
+tionen des Tetraeders erfahren, sodann die lineare Identität anzugeben,
+welche ®°, WS, #? oder ®°, W°, #”? mit einander verbindet.
+
+In ersterer Beziehung erinnern wir an die Erzeugung der Tetraeder-
+gruppe, wie wir dieselbe in $ 13 des vorigen Kapitels aufgestellt und in $5
+des gegenwärtigen Kapitels bereits benutzt haben. Bei den Substitutionen
+der Vierergruppe (21) bleiben offenbar ®, Y, t überhaupt ungeändert. Da-
+gegen erhalten ® und Y bei jenen Substitutionen, die der Drehung U von der
+
+2in «int
+Periode 3 entsprechen, Factorene ® und e ® ‚während t auch bei ihnen in-
+variant bleibt. Die Folge ist, dass neben ®° und Y® auch ®Y = W fort-
+während ungeändert bleibt, ® und Y selbst aber nur bei den Substitutionen
+der Vierergruppe in sich übergehen. Was diesen letzteren Umstand an-
+geht, so erblicken wir darin die Bestätigung eines Prineips, das wir
+a priori aufstellen können. Dasselbe besagt, dass diejenigen Substitu-
+tionen einer homogenen Gruppe, welche eine zugehörige invariante Form
+überhaupt ungeändert lassen, innerhalb der Gesammtheit der Substitutionen der
+Gruppe eine ausgezeichnete Untergruppe bilden müssen. — Genau dieselben
+Bemerkungen finden natürlich bei den Formen &, W, !’, W’ ihre Stelle.
+
+Indem durch diese Bemerkungen die Existenz der in Aussicht ge-
+nommenen Identität zwischen ®®, Y®, t? etc. sichergestellt ist*), werden
+wir dieselbe in der Weise berechnen können, dass wir in den expliciten
+Ausdrücken von ®°, Y, t? nur die ersten Terme in Betracht ziehen.
+Auf solche Weise finden wir ohne Mühe:
+
+(468) 12-32-0949 -0,
+oder auch
+(46b) 1293 RR HV-0.
+
+Ueber die hiermit gewonnenen Resultate hinaus mögen hier noch
+zwei Bemerkungen ihre Stelle finden, welche sich beide auf die In-
+
+*) Da®®,Y®,f? beiden Tetraedersubstitutionen (22) gleichförmig ungeändert bleiben.
+4 *

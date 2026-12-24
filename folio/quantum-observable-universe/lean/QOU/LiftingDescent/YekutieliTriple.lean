@@ -58,7 +58,7 @@ structure YekutieliTriple (R : Type*) [Zero R] (M : Type*) where
 variable (R : Type*) [GroupWithZero R]
 
 /-- Čech 1-cocycle deviation `g_{ijk}`. -/
-noncomputable def cechDeviation {M : Type*}
+def cechDeviation {M : Type*}
     (g_ij g_jk g_ik : M → R) (p : M) : R :=
   g_ij p * g_jk p * (g_ik p)⁻¹
 
@@ -108,7 +108,7 @@ theorem yekutieli_obstruction_exists
   ylc.obstruction_exists n
 
 /-- **Cosimplicial crossed groupoid data**.
-    LaTeX: `\label{prop:cosimplicial-crossed-groupoid}` -/
+    LaTeX: `\label{conj:cosimplicial-crossed-groupoid}` -/
 structure CosimplicialCrossedGroupoid where
   tower : RecursiveBraneTower
   tripleAt : (n : ℕ) → YekutieliTriple R (tower.level n).M

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morrison2013-obstruction",
+  "type": "article-journal",
+  "title": "An obstruction to subfactor principal graphs from the graph planar algebra embedding theorem",
+  "author": [
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "number": "arXiv:1302.5148",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED). Verdict at full-read depth: States that Groebner basis algorithms unsupervised cannot draw the needed conclusions on the embedding-theorem polynomial equations. Direct evidence for the GB question; no QOU gap."
+}

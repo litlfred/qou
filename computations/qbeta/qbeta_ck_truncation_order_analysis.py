@@ -82,7 +82,7 @@ from mpmath import mpf, log10, ceil
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 set_compute_dps()
 
 from witness_base import WitnessBuilder  # noqa: E402
@@ -124,6 +124,7 @@ def main() -> int:
     q0, b, Q_N2, Q_AME = data["q0"], data["b"], data["Q_N2"], data["Q_AME"]
     hbar_q = (q0 - 1) / q0
     u = b * hbar_q**2
+    ppb_scale = mpf(10) ** 9
 
     digits_per_rung = -log10(u)
 
@@ -134,17 +135,17 @@ def main() -> int:
 
     # ── Part A: ladder step ─────────────────────────────────────
     print("  PART A: ladder step u = b·ℏ_q²")
-    print(f"    b (Hoefsmit)        = {float(b):.8f}")
-    print(f"    ℏ_q = (q-1)/q       = {float(hbar_q):.8f}")
-    print(f"    u = b·ℏ_q²          = {float(u):.10f}")
-    print(f"    1/u                 = {float(1/u):.3f}")
-    print(f"    log10(1/u)          = {float(digits_per_rung):.4f}")
-    print(f"    => each rung gains ~{float(digits_per_rung):.2f} decimal digits")
+    print(f"    b (Hoefsmit)        = {mp.nstr(b, 10)}")
+    print(f"    ℏ_q = (q-1)/q       = {mp.nstr(hbar_q, 10)}")
+    print(f"    u = b·ℏ_q²          = {mp.nstr(u, 10)}")
+    print(f"    1/u                 = {mp.nstr(1 / u, 6)}")
+    print(f"    log10(1/u)          = {mp.nstr(digits_per_rung, 6)}")
+    print(f"    => each rung gains ~{mp.nstr(digits_per_rung, 4)} decimal digits")
     print()
 
     # ── Part B: N(ε) formula ────────────────────────────────────
     print("  PART B: required truncation order N(ε)")
-    print(f"    N ≥ log10(1/ε_target) / {float(digits_per_rung):.3f} − 1")
+    print(f"    N ≥ log10(1/ε_target) / {mp.nstr(digits_per_rung, 5)} − 1")
     print()
     targets = [
         ("100× experimental (7.8 ppb)", mpf("7.8e-9")),
@@ -158,8 +159,8 @@ def main() -> int:
         nreq = -log10(eps) / digits_per_rung - 1
         n_int = int(ceil(nreq))
         n_of_eps.append({"target": name, "epsilon": mp.nstr(eps, 4),
-                         "N_lower_bound": float(nreq), "N_required": n_int})
-        print(f"    {name:32s} {float(nreq):>8.2f} {n_int:>6d}")
+                         "N_lower_bound": fmt(nreq), "N_required": n_int})
+        print(f"    {name:32s} {mp.nstr(nreq, 5):>8s} {n_int:>6d}")
     print()
 
     # ── Part C: per-rung term sizes + cumulative residual ───────
@@ -174,23 +175,30 @@ def main() -> int:
     print(f"    {'k':>2} {'c_k form':22s} {'|c_k|':>9} {'|c_k·u^k|(ppb)':>16} "
           f"{'cum.resid(ppb)':>16}")
     rung_rows = []
+    rung_rows_mp = []
     Q = Q_N2
     forms = {2: "-1 (PROVED)", 3: "J_Hopf(q=1)=-2", 4: "c_3·b⁴", 5: "c_3²·3+b"}
     # N=2 baseline residual
-    resid2 = float((Q_N2 - Q_AME) / Q_AME * 1e9)
-    print(f"    {2:>2} {forms[2]:22s} {1.0:>9.4f} {'(baseline)':>16s} "
-          f"{resid2:>+16.3f}")
+    resid2 = (Q_N2 - Q_AME) / Q_AME * ppb_scale
+    print(f"    {2:>2} {forms[2]:22s} {'1.0000':>9s} {'(baseline)':>16s} "
+          f"{mp.nstr(resid2, 10):>16s}")
+    rung_rows_mp.append({"k": 2, "c_k": "-1", "term_ppb": None,
+                         "cumulative_residual_ppb": resid2})
     rung_rows.append({"k": 2, "c_k": "-1", "term_ppb": None,
-                      "cumulative_residual_ppb": resid2})
+                      "cumulative_residual_ppb": fmt(resid2)})
     for k in [3, 4, 5]:
         term = c[k] * u**k
         Q = Q * (1 + term)
-        resid = float((Q - Q_AME) / Q_AME * 1e9)
-        print(f"    {k:>2} {forms[k]:22s} {float(abs(c[k])):>9.4f} "
-              f"{float(abs(term)*1e9):>16.3f} {resid:>+16.4f}")
+        resid = (Q - Q_AME) / Q_AME * ppb_scale
+        term_ppb = abs(term) * ppb_scale
+        print(f"    {k:>2} {forms[k]:22s} {mp.nstr(abs(c[k]), 6):>9s} "
+              f"{mp.nstr(term_ppb, 8):>16s} {mp.nstr(resid, 10):>16s}")
+        rung_rows_mp.append({"k": k, "c_k": forms[k],
+                             "term_ppb": term_ppb,
+                             "cumulative_residual_ppb": resid})
         rung_rows.append({"k": k, "c_k": forms[k],
-                          "term_ppb": float(abs(term) * 1e9),
-                          "cumulative_residual_ppb": resid})
+                          "term_ppb": fmt(term_ppb),
+                          "cumulative_residual_ppb": fmt(resid)})
     print()
     # The two residuals and the first omitted term, READ FROM THE TABLE ABOVE
     # rather than hardcoded. They were hardcoded as "+0.055" and "+0.63" ppb,
@@ -198,12 +206,12 @@ def main() -> int:
     # the substrate module is on, and under D the baseline sits ~601,000 ppb
     # away, so the printed prose disagreed with the printed table by six
     # orders of magnitude.
-    r4 = next(r["cumulative_residual_ppb"] for r in rung_rows if r["k"] == 4)
-    r5 = next(r["cumulative_residual_ppb"] for r in rung_rows if r["k"] == 5)
-    t5 = next(r["term_ppb"] for r in rung_rows if r["k"] == 5)
-    print(f"    NOTE the non-monotonicity: the N=4 residual ({r4:+.4f} ppb) is")
-    print(f"    CLOSER to the target than N=5 ({r5:+.4f} ppb) -- adding the k=5")
-    print(f"    term moves the total AWAY by {r5 - r4:+.4f} ppb.")
+    r4 = next(r["cumulative_residual_ppb"] for r in rung_rows_mp if r["k"] == 4)
+    r5 = next(r["cumulative_residual_ppb"] for r in rung_rows_mp if r["k"] == 5)
+    t5 = next(r["term_ppb"] for r in rung_rows_mp if r["k"] == 5)
+    print(f"    NOTE the non-monotonicity: the N=4 residual ({mp.nstr(r4, 10)} ppb) is")
+    print(f"    CLOSER to the target than N=5 ({mp.nstr(r5, 10)} ppb) -- adding the k=5")
+    print(f"    term moves the total AWAY by {mp.nstr(r5 - r4, 6)} ppb.")
     print()
     print("    WHAT THIS DOES AND DOES NOT SHOW. The reversal is evidence that")
     print("    c_k>=3 are q0-dependent NEAR-MATCHES rather than exact, and that")
@@ -215,7 +223,7 @@ def main() -> int:
     print("    The sound form of the argument is the SIZE MISMATCH: for an")
     print("    exact series the residual after truncating at N tracks the first")
     print(f"    OMITTED term, so the N=4 residual should sit near |c_5*u^5| =")
-    print(f"    {t5:.4f} ppb. Convention-C measured it ~10x SMALLER (0.055 vs")
+    print(f"    {mp.nstr(t5, 6)} ppb. Convention-C measured it ~10x SMALLER (0.055 vs")
     print("    0.577) -- an anomalously good landing, which is the fit")
     print("    signature. Under D the baseline swamps the comparison entirely.")
     print()
@@ -236,16 +244,17 @@ def main() -> int:
     # c_3 empirical at two q₀ anchors (values from the deep-audit record)
     from qbeta.qbeta_utils import c3_muon_extracted
     c3_muon_pin = c3_muon_extracted()   # muon-anchored q₀
-    c3_mp_pin   = mpf("-2.0693")   # m_p-anchored q₀ (current canonical)
+    c3_mp_pin   = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)   # m_p-anchored q₀ (current canonical)
     c3_nominal  = mpf("-2")        # J_Hopf(q=1)
-    swing_muon = float(abs((c3_muon_pin - c3_nominal) / c3_nominal) * 100)
-    swing_mp   = float(abs((c3_mp_pin - c3_nominal) / c3_nominal) * 100)
-    print(f"    c_3 = J_Hopf(q=1) nominal:        {float(c3_nominal):+.4f}")
-    print(f"    c_3 empirical @ muon-pin q₀:      {float(c3_muon_pin):+.4f}  "
-          f"({swing_muon:.2f}% off nominal)")
-    print(f"    c_3 empirical @ m_p-pin  q₀:      {float(c3_mp_pin):+.4f}  "
-          f"({swing_mp:.2f}% off nominal)")
-    print(f"    swing across anchors:             {abs(swing_mp - swing_muon):.2f}%")
+    swing_muon = abs((c3_muon_pin - c3_nominal) / c3_nominal) * 100
+    swing_mp   = abs((c3_mp_pin - c3_nominal) / c3_nominal) * 100
+    cross_anchor_swing = abs(swing_mp - swing_muon)
+    print(f"    c_3 = J_Hopf(q=1) nominal:        {mp.nstr(c3_nominal, 6)}")
+    print(f"    c_3 empirical @ muon-pin q₀:      {mp.nstr(c3_muon_pin, 6)}  "
+          f"({mp.nstr(swing_muon, 4)}% off nominal)")
+    print(f"    c_3 empirical @ m_p-pin  q₀:      {mp.nstr(c3_mp_pin, 6)}  "
+          f"({mp.nstr(swing_mp, 4)}% off nominal)")
+    print(f"    swing across anchors:             {mp.nstr(cross_anchor_swing, 4)}%")
     print()
     print("    A 3% cross-anchor swing >> compute precision (10⁻⁵⁰) ⟹ c_3=-2")
     print("    is a STRUCTURAL NEAR-MATCH, not a Taylor-EXACT coefficient.")
@@ -303,9 +312,9 @@ def main() -> int:
         "c3_nominal_J_Hopf": "-2",
         "c3_empirical_muon_pin": "-2.0097",
         "c3_empirical_mp_pin": "-2.0693",
-        "swing_muon_pct": swing_muon,
-        "swing_mp_pct": swing_mp,
-        "cross_anchor_swing_pct": abs(swing_mp - swing_muon),
+        "swing_muon_pct": fmt(swing_muon),
+        "swing_mp_pct": fmt(swing_mp),
+        "cross_anchor_swing_pct": fmt(cross_anchor_swing),
         "verdict": "c_3=-2 is a STRUCTURAL NEAR-MATCH (q₀-dependent), not "
                    "Taylor-exact. >>compute-precision swing ⟹ form-fitting.",
     })
@@ -328,9 +337,9 @@ def main() -> int:
 
     wb.add_assertion(
         "N3_beats_100x_experimental_target",
-        computed=round(rung_rows[1]["cumulative_residual_ppb"], 2),  # k=3 row
-        expected=6.02,
-        tolerance=0.5,
+        computed=rung_rows_mp[1]["cumulative_residual_ppb"],  # k=3 row
+        expected=mpf("6.02"),
+        tolerance=mpf("0.5"),
         source="At N=3 (c_3 = J_Hopf(q=1) = -2 near-match) the Q_β residual "
                "is +6.0 ppb < 7.8 ppb (100× experimental target). The c_3 "
                "near-match status (q₀-dependent) is a SEPARATE fact from the "

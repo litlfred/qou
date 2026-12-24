@@ -28,8 +28,8 @@ Pinning `π = λ(μ)` and `c = 1` is the induction of step E, using the two bran
 
 ## Base ring (§7c)
 
-The two abstract lemmas: any field.  The rest: a linearly ordered field, `q` not a root of
-unity (density and the Wedderburn split need it).
+The two abstract lemmas and density: any field.  The rest: a field of characteristic `0`, `q ≠ 0`
+not a root of unity (`heckeWedderburn` is stated there).
 -/
 
 namespace QOU.SchurWeyl.QuantumGL
@@ -106,7 +106,7 @@ variable {K : Type*} [Field K] {d : ℕ} [NeZero d]
 noncomputable def hwAct (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) :
     Hecke K q q⁻¹ m →ₐ[K] Module.End K (hwSpace q m μ) where
   toFun z := (Matrix.mulVecLin (jimbo d q hq m z)).restrict fun _ hv =>
-    mulVec_mem_hwSpace (jimbo_mem_commutant q hq m z) hv
+    endOf_jimbo_mem_hwSpace q hq m z hv
   map_one' := LinearMap.ext fun v => Subtype.ext (by simp)
   map_mul' x y := LinearMap.ext fun v => Subtype.ext (by simp [Matrix.mulVec_mulVec])
   map_zero' := LinearMap.ext fun v => Subtype.ext (by simp)
@@ -123,12 +123,17 @@ end Action
 
 section Specht
 
-variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
+variable {L : Type*} [Field L] [CharZero L] {d : ℕ} [NeZero d]
 
 open QOU.Mathlib (StandardYoungTableau partitionShape)
 open QOU.SchurWeyl.SeminormalRep
 
-omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+omit [CharZero L] [NeZero d] in
+theorem weightProj_mulVec_apply (μ : Fin d → ℕ) {n : ℕ} (v : (Fin n → Fin d) → L)
+    (a : Fin n → Fin d) : (weightProj μ *ᵥ v) a = if content a = μ then v a else 0 := by
+  rw [weightProj, mulVec_diagonal]; split_ifs <;> simp
+
+omit [CharZero L] [NeZero d] in
 /-- A nonzero highest-weight space has an occurring weight. -/
 theorem mem_occWeights_of_ne_bot {q : L} {m : ℕ} {μ : Fin d → ℕ} (h : hwSpace q m μ ≠ ⊥) :
     μ ∈ occWeights d m := by
@@ -141,6 +146,7 @@ theorem mem_occWeights_of_ne_bot {q : L} {m : ℕ} {μ : Fin d → ℕ} (h : hwS
   · exact Finset.mem_image.mpr ⟨a, Finset.mem_univ _, hc⟩
   · exact absurd h1.symm ha
 
+omit [CharZero L] in
 /-- **Density**, as surjectivity of the action map onto `End(HW_μ)`. -/
 theorem hwAct_surjective (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q)
     (m : ℕ) {μ : Fin d → ℕ} (hμ : μ ∈ occWeights d m) :
@@ -247,7 +253,8 @@ theorem exists_hwTrace_eq_trace (q : L) (hq : q ≠ 0)
   set ρ := hwAct (d := d) q hq m μ
   set S := StandardYoungTableau (partitionShape π)
   have hf0 : 0 < Fintype.card S := by
-    rw [← Nat.card_eq_fintype_card]; exact QOU.Mathlib.numStandardYoungTableaux_pos _
+    rw [← Nat.card_eq_fintype_card, ← QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
+    exact QOU.Mathlib.numStandardYoungTableaux_pos _
   obtain ⟨T0⟩ := Fintype.card_pos_iff.mp hf0
   -- `c` is the rank of an idempotent
   set E : Matrix S S L := Matrix.single T0 T0 1

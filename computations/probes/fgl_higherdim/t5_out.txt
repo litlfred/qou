@@ -1,0 +1,42 @@
+A1a_quadratic_and_inverse PASS
+A1b_braid_relation PASS
+A1c_trace_is_cyclic_all_36_pairs PASS
+A2_markov_stabilisation PASS
+A3_Y_degree_zero PASS
+A3_decoy_raw_trace_scales_as_lam^e PASS
+sign-idempotent direction params free: [c5]
+tr(p)=0 solutions for z: [t1, t1**2/(t1 - t2)]
+NOTE: root z=t1 is the trivial-character trace (Y==1 for all words), discarded; faithful root used
+A4a_zstar_homogeneous_degree1 PASS
+A4b_Y_at_zstar_function_of_r_only PASS
+   Y (1, -2) = 1
+   Y (1, 2) = 1
+   Y (1, 1, 1, -2) = -(r**3 + r + 1)/r**4
+   Y (1, 2, -1, -2) = 1
+   Y (1, 1, -2, -2) = (r**2 + 1)**2/r**2
+   Y (1, 2, 1, 2, 1, 2) = (r**4 + r**2 + 2)/r**6
+A4_decoy_z=2_depends_on_both PASS
+A4_decoy_z=t1+t2+1_depends_on_both PASS
+relation derived (coeffs on normal-form words): {(1, 2, 1): A - B, (2, 1): -C + D}
+A5a_derived_(A-B)s121=(C-D)s21 PASS
+A5b_obstruction_vanishes_when_A=B_and_C=D PASS
+A5: if (A,C)!=(B,D) the algebra satisfies (A-B)*s1s2s1 = (C-D)*s2s1, a relation among basis words: dimension < 6
+B2a_mixed_discrim PASS
+B2b_pure_channels_distinct_generic PASS
+B2c_kron_spectrum PASS
+B1_symmetric_a<->b PASS
+B1_decoy_asymmetric_is_not_symmetric PASS
+   B3 (1, -2) d1= 0  d2= 0
+   B3 (1, 2, -1, -2) d1= 0  d2= 0
+   B3 (1, 1, -2, -2) d1= 0  d2= -8*(s**4 + 1)**2*(s**8 - 8*s**4 - 1)/s**8
+   B3 (1, 1, 1, -2) d1= 0  d2= 4*(s**12 + 12*s**8 - 23*s**6 + 3*s**4 - 9*s**2 + 4)/s**16
+   B3 (1, 2, 1, 2, 1, 2) d1= 0  d2= 8*(s**16 + 7*s**12 + 42*s**8 + 18*s**4 + 12)/s**24
+B3a_first_derivative_zero_at_a=b PASS
+B3b_second_derivative_nonzero_some_word PASS
+B3_decoy_asymmetric_first_derivative_nonzero PASS
+B4a_T_is_NOT_function_of_ab_alone PASS
+B4b_T_is_NOT_function_of_a/b_alone PASS
+B4_decoy_function_of_ab_passes_detector PASS
+B4 note: T((1,-2)) = 1
+SUMMARY {'A1a_quadratic_and_inverse': True, 'A1b_braid_relation': True, 'A1c_trace_is_cyclic_all_36_pairs': True, 'A2_markov_stabilisation': True, 'A3_Y_degree_zero': True, 'A3_decoy_raw_trace_scales_as_lam^e': True, 'A4a_zstar_homogeneous_degree1': True, 'A4b_Y_at_zstar_function_of_r_only': True, 'A4_decoy_z=2_depends_on_both': True, 'A4_decoy_z=t1+t2+1_depends_on_both': True, 'A5a_derived_(A-B)s121=(C-D)s21': True, 'A5b_obstruction_vanishes_when_A=B_and_C=D': True, 'B2a_mixed_discrim': True, 'B2b_pure_channels_distinct_generic': True, 'B2c_kron_spectrum': True, 'B1_symmetric_a<->b': True, 'B1_decoy_asymmetric_is_not_symmetric': True, 'B3a_first_derivative_zero_at_a=b': True, 'B3b_second_derivative_nonzero_some_word': True, 'B3_decoy_asymmetric_first_derivative_nonzero': True, 'B4a_T_is_NOT_function_of_ab_alone': True, 'B4b_T_is_NOT_function_of_a/b_alone': True, 'B4_decoy_function_of_ab_passes_detector': True}
+ALL PASS

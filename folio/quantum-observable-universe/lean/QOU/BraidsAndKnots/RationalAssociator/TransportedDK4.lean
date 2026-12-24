@@ -186,7 +186,7 @@ variable {R : Type*} [Ring R] [Algebra ℚ R]
 
 /-- The fourth-strand member of the transported family, `s₁₄ = (t₁₄ + t₂₄ + t₃₄) − s₂₄ − s₃₄`:
 the outer local `t₁₄ + t₂₄ + t₃₄` of `((12)3)4` is not moved. -/
-noncomputable def transported14 (t14 t24 t34 : R) (s : R × R × R × R × R) : R :=
+def transported14 (t14 t24 t34 : R) (s : R × R × R × R × R) : R :=
   t14 + t24 + t34 - s.2.2.2.1 - s.2.2.2.2
 
 /-- **The transported family is a `DK4` family, given the far relation.** Under the hypotheses of

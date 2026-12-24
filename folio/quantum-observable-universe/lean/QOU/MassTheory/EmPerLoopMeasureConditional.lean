@@ -32,7 +32,7 @@ namespace EmPerLoopMeasureConditional
 
 open QOU.Archimedean.PerLoopMeasureShadowAssembly (pairCount)
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K]
 
 /-- The Clause-B channel count, read in `K`. -/
 def channelCount : K := ((pairCount : ℤ) : K)
@@ -46,21 +46,22 @@ class GermPeriodShare (μ₁ a₀ : K) : Prop where
   share : channelCount * μ₁ = a₀
 
 /-- Conditional on `GermPeriodShare`, the per-loop measure is half the heat-kernel
-coefficient. The `1/2` is the derived Clause-B channel count. -/
-theorem perLoop_eq_half_heatKernel (μ₁ a₀ : K) [h : GermPeriodShare μ₁ a₀] :
-    μ₁ = a₀ / 2 := by
+coefficient (`2` a unit). The `1/2` is the derived Clause-B channel count. -/
+theorem perLoop_eq_half_heatKernel (μ₁ a₀ : K) [h : GermPeriodShare μ₁ a₀] (h2 : IsUnit (2 : K)) :
+    μ₁ = Ring.inverse (2 : K) * a₀ := by
   have hs := h.share
   rw [channelCount_eq_two] at hs
-  rw [← hs]; ring
+  rw [← hs, ← mul_assoc, Ring.inverse_mul_cancel _ h2, one_mul]
 
-/-- The class does not fix `a₀`: every `a₀` has a compatible `μ₁`. -/
-theorem perLoop_share_satisfiable (a₀ : K) : GermPeriodShare (a₀ / 2) a₀ :=
-  ⟨by rw [channelCount_eq_two]; ring⟩
+/-- The class does not fix `a₀`: every `a₀` has a compatible `μ₁` (`2` a unit). -/
+theorem perLoop_share_satisfiable (a₀ : K) (h2 : IsUnit (2 : K)) :
+    GermPeriodShare (Ring.inverse (2 : K) * a₀) a₀ :=
+  ⟨by rw [channelCount_eq_two, ← mul_assoc, Ring.mul_inverse_cancel _ h2, one_mul]⟩
 
-/-- Given the share, `μ₁` is unique. -/
-theorem perLoop_unique (μ₁ μ₁' a₀ : K) [GermPeriodShare μ₁ a₀] [GermPeriodShare μ₁' a₀] :
-    μ₁ = μ₁' := by
-  rw [perLoop_eq_half_heatKernel μ₁ a₀, perLoop_eq_half_heatKernel μ₁' a₀]
+/-- Given the share, `μ₁` is unique (`2` a unit). -/
+theorem perLoop_unique (μ₁ μ₁' a₀ : K) [GermPeriodShare μ₁ a₀] [GermPeriodShare μ₁' a₀]
+    (h2 : IsUnit (2 : K)) : μ₁ = μ₁' := by
+  rw [perLoop_eq_half_heatKernel μ₁ a₀ h2, perLoop_eq_half_heatKernel μ₁' a₀ h2]
 
 end EmPerLoopMeasureConditional
 end QOU.MassTheory

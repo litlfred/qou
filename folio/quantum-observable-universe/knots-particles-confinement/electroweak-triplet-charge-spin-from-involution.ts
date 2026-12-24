@@ -8,7 +8,7 @@ export default theorem({
     ref: "qou:QOU.ParticleInteractions.ew_charge_spin_forced",
     validation: "not_checked",
   },
-  // NB: does NOT `use` conj:electroweak-higgs-torus-link-triplet, to avoid a
+  // NB: does NOT `use` ident:electroweak-higgs-torus-link-triplet, to avoid a
   // dependency cycle (that conjecture `uses` this theorem) and a false-positive
   // conjectural-propagation flag. This theorem is honestly conditional on its
   // *own* in-type postulate class `EWSectorSelection` (the §3b-cond pattern);
@@ -20,6 +20,7 @@ export default theorem({
     "prop:vdw-pskew-isolation",
   ],
   authorNotes: [
+    { kind: "refined-framing", date: "2026-12-05", body: "Route A (owner card 2026-12-05, \"weights flip\"; user tap \"Reword both blocks\"): crossing reversal is time reversal T, and the antiparticle keeps the word and dualises the whole strand weight (T3, B, Y). The Task 1′ section of the Lean sibling is reworded to T: `cInvariant_iff_writhe_zero` and `evenTwist_not_cInvariant` are statements about T-invariance (amphichirality). The step neutral ⟺ own antiparticle ⟺ T-invariant no longer holds, so the 2026-07-05 conclusion that the neutral Z is necessarily the mixed W³/B state is not forced by this argument (scope (a)). No theorem statement or number changed." },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): At the angle $c = \\cot\\theta_W \\cdot s$ of the [Weinberg-angle conjecture](#conj:weinberg-angle-categorical), $Q(Z) = 0$ holds if and only if $\\cot\\theta_W \\cdot x = y$." },
     {
       kind: "note",
@@ -79,7 +80,7 @@ export default theorem({
         "physical inputs — H ∈ A₊ and B ∈ A₋ of σ₅⁸ are FORCED, not chosen. The " +
         "only residual postulate is that both inhabit the one σ₅⁸ slot. " +
         "`conj:weinberg-angle-categorical` (reads A₋ = B) and " +
-        "`conj:electroweak-higgs-torus-link-triplet` (reads A₊ = H) agree by " +
+        "`ident:electroweak-higgs-torus-link-triplet` (reads A₊ = H) agree by " +
         "derivation. 4₁ in `prop:self-dual-higgs-real-volume` is the Higgs mass " +
         "MECHANISM (muon scale m_μ/m_e = Vol(4₁)/ℏ_q²), distinct from the " +
         "125-GeV Higgs boson H = T(2,8) = A₊ of σ₅⁸.",
@@ -100,7 +101,7 @@ export default theorem({
         "proved constraint. The paper's W=σ₁⁴ rests only on mass ordering " +
         "4<6<8 (necessary, not sufficient). What would force it: a genuine " +
         "crossing/linking→T₃ map — carried as the free-label field t3Label of " +
-        "conj:electroweak-higgs-torus-link-triplet.",
+        "ident:electroweak-higgs-torus-link-triplet.",
     },
     {
       kind: "note",

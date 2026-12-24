@@ -72,7 +72,6 @@ itself is NOT reconstructed here -- only the SL(2,Z) representative with
 j = -25/2. Stated so nobody reads more provenance into this than it has.
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -88,20 +87,25 @@ import _path_bridge  # noqa: E402, F401
 
 from q_parameter import q_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import bracket_real_root  # noqa: E402  (certified roots, bean qou-0png)
+from flint import acb, arb  # noqa: E402
 
-mp.mp.dps = 40
 
-Q0 = q_at(mp.mp.dps)
-H = Q0 - 1 / Q0
-HBAR_Q = (Q0 - 1) / Q0
-B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
-U = B_SUB * HBAR_Q ** 2
-Z_C = mp.sqrt(Q0) / (1 + Q0)
-THETA_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
+with mp.workdps(max(40, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
+    H = Q0 - 1 / Q0
+    HBAR_Q = (Q0 - 1) / Q0
+    B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
+    U = B_SUB * HBAR_Q ** 2
+    Z_C = mp.sqrt(Q0) / (1 + Q0)
+    THETA_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
 
-# Serre's curve, from the library paper's Observation.
-A_SERRE = mp.mpf(-675)
-B_SERRE = mp.mpf(-79650)
+    # Serre's curve, from the library paper's Observation.
+    A_SERRE = mp.mpf(-675)
+    B_SERRE = mp.mpf(-79650)
 
 # CM j-invariants (class number 1). Every CM j is a rational INTEGER.
 CM_J = [0, 1728, -3375, 8000, 54000, -32768, 287496, -884736, 16581375,
@@ -117,6 +121,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" Bring's associated elliptic curve as the elliptic-generator source")
@@ -133,9 +142,12 @@ def main() -> int:
           f"-25/2 is not")
 
     # tau with j(tau) = -25/2.  j real and negative forces Re tau = 1/2.
-    y0 = mp.findroot(lambda y: 1728 * mp.kleinj(mp.mpc(mp.mpf(1) / 2, y)) - j,
-                     mp.mpf("0.9"))
-    tau = mp.mpc(mp.mpf(1) / 2, y0.real)
+    # j(1/2 + iy) is real; the root is bracketed in Arb ball arithmetic between
+    # y = 0.8661 (just above rho, where j ~ 0) and y = 1, with the sign change
+    # proved (certified_roots.bracket_real_root), against the exact -25/2.
+    y0 = bracket_real_root(
+        lambda y: (acb(arb(1) / 2, y).modular_j() - arb(-25) / 2).real, "0.8661", "1")
+    tau = mp.mpc(mp.mpf(1) / 2, y0)
     print(f"\n[2] tau  (j real and negative forces Re tau = 1/2)")
     print(f"    tau = {mp.nstr(tau.real, 12)} + {mp.nstr(tau.imag, 14)} i")
     print(f"    verify 1728*kleinj(tau) = {mp.nstr((1728 * mp.kleinj(tau)).real, 16)}")
@@ -269,14 +281,18 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out = HERE / "qbeta-bring-elliptic-generator.witness.json"
-    with open(out, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if all_passed else 1
 

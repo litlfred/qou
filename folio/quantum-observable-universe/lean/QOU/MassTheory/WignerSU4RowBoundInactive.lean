@@ -67,7 +67,6 @@ def rows {n : ℕ} (p : n.Partition) : ℕ := Multiset.card p.parts
 /-- A multiset of positive naturals has at most as many elements as its sum. -/
 theorem card_le_sum_of_pos (s : Multiset ℕ) (h : ∀ x ∈ s, 0 < x) :
     Multiset.card s ≤ s.sum := by
-  classical
   induction s using Multiset.induction_on with
   | empty => simp
   | cons a s ih =>
@@ -102,7 +101,6 @@ theorem su4_inactive_of_le_four {n : ℕ} (hn : n ≤ 4) (p : n.Partition) :
 the partitions. -/
 theorem su4_filter_eq_univ {n : ℕ} (hn : n ≤ 4) [Fintype n.Partition] [DecidableEq n.Partition] :
     (Finset.univ.filter fun p : n.Partition => SU4Admissible p) = Finset.univ := by
-  classical
   refine Finset.eq_univ_of_forall fun p => ?_
   simpa using su4_inactive_of_le_four hn p
 
@@ -114,7 +112,6 @@ theorem su4_restricted_sum_eq {R : Type*} [AddCommMonoid R] {n : ℕ} (hn : n �
     [Fintype n.Partition] [DecidableEq n.Partition] (w : n.Partition → R) :
     ∑ p ∈ Finset.univ.filter (fun p : n.Partition => SU4Admissible p), w p
       = ∑ p : n.Partition, w p := by
-  classical
   rw [su4_filter_eq_univ hn]
 
 /-- **The enhancement statement.**  The SU(4) row restriction takes the *same* value —

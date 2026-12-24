@@ -1,0 +1,6 @@
+order 120
+2T 24
+conjugates 5
+left partitions 5 right partitions 5 shared 0 union 10
+pieces per partition {5} piece sizes {24}
+distinct 24-cells 25

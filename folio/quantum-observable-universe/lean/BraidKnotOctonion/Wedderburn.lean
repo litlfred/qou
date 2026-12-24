@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.Algebra
 import HeckeTemperleyLieb.Hecke.MarkovTrace
+import HeckeTemperleyLieb.FullRank
 import Mathlib.Data.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.List.Sort
@@ -35,7 +36,7 @@ where `y_λ = tr_M(π_λ) / f^λ` is the *central coefficient*, and
 
 - [thm:wedderburn-mass-formula]
 - [prop:y-lambda-recipe-from-partition]
-- Mathas (1999), Theorem 3.43.
+- Mathas (1999), Corollary 3.40.
 -/
 
 namespace QOU.Hecke
@@ -51,14 +52,6 @@ structure Partition (n : ℕ) where
   sum_eq : parts.sum = n
   positive : ∀ p ∈ parts, 0 < p
   decreasing : parts.Sorted (· ≥ ·)
-
-/-- The hook-length formula: f^λ = n! / Π hook(c). The hook lengths
-themselves are computed in `Mathlib.Combinatorics.YoungTableau` (or
-re-derived locally); this is the abstract dimension predicate. -/
-class SpechtDimension {n : ℕ} (lam : Partition n) where
-  /-- Specht module dimension f^λ. -/
-  dim : ℕ
-  positive : 0 < dim
 
 /-- **The block dimension `f^λ`, computed from the partition.**
 
@@ -99,6 +92,41 @@ theorem blockDim_eq_numSYT {n : ℕ} (lam : Partition n) :
     blockDim lam = QOU.Mathlib.SYTEnum.numSYTenum lam.parts :=
   (QOU.Mathlib.SYTEnum.numSYTenum_eq_dimHLF lam.parts lam.decreasing lam.positive).symm
 
+/-- **The block dimension is positive.** The hook-length formula
+`#SYT(λ) · ∏_c h_c = n!` (`QOU.Mathlib.SYTEnum.numSYTenum_mul_prodHooks`) has a
+nonzero right-hand side, so `#SYT(λ) ≠ 0`. -/
+theorem blockDim_pos {n : ℕ} (lam : Partition n) : 0 < blockDim lam := by
+  rw [blockDim_eq_numSYT]
+  have hmul := QOU.Mathlib.SYTEnum.numSYTenum_mul_prodHooks lam.parts lam.decreasing
+    lam.positive
+  rcases Nat.eq_zero_or_pos (QOU.Mathlib.SYTEnum.numSYTenum lam.parts) with h0 | h
+  · rw [h0, zero_mul] at hmul
+    exact absurd hmul.symm (Nat.factorial_pos _).ne'
+  · exact h
+
+/-- The Specht module dimension `f^λ` of a partition. The field `dim_eq` ties
+`dim` to the computed hook-length dimension `blockDim λ` (equal to the number of
+standard Young tableaux of shape `λ`, `blockDim_eq_numSYT`), so the class no
+longer assumes a dimension: it has exactly one inhabitant up to the proof field,
+the instance below. Bean `qou-0pe3`. -/
+class SpechtDimension {n : ℕ} (lam : Partition n) where
+  /-- Specht module dimension f^λ. -/
+  dim : ℕ
+  /-- `dim` is the hook-length dimension, the number of standard Young tableaux. -/
+  dim_eq : dim = blockDim lam
+
+/-- Positivity of `f^λ`, now a theorem: it was a field of the class. -/
+theorem SpechtDimension.positive {n : ℕ} (lam : Partition n) [S : SpechtDimension lam] :
+    0 < S.dim := S.dim_eq ▸ blockDim_pos lam
+
+/-- Every partition has its Specht dimension, `f^λ = blockDim λ`. -/
+instance instSpechtDimension {n : ℕ} (lam : Partition n) : SpechtDimension lam :=
+  ⟨blockDim lam, rfl⟩
+
+/-- Any two `SpechtDimension` structures on `λ` agree. -/
+instance {n : ℕ} (lam : Partition n) : Subsingleton (SpechtDimension lam) :=
+  ⟨fun ⟨d, hd⟩ ⟨d', hd'⟩ => by subst hd; subst hd'; rfl⟩
+
 /--
 Wedderburn–Artin decomposition of `H_n(q)`. An instance asserts:
 - For each partition λ ⊢ n, a central idempotent `pi_lambda λ`;
@@ -126,16 +154,16 @@ class WedderburnDecomp
   /-- Each `π_λ` is **central**: `π_λ ∈ Z(H_n(q))`. This was always the
   claim of this class (see the docstring above: "central idempotent
   π_λ ∈ Z(H_n(q))") and of the §9.1 partition-respecting table
-  ("Central idempotents π_λ (orthogonal, central) — asserted (class
-  axiom)"); encoding it as a field closes the docstring-vs-fields gap
-  (the `proof-claims-unencoded` pattern) and unlocks the L-3 per-λ
-  Frobenius block-orthogonality below as *derived* theorems. Its
-  discharge from the Hecke structure is the same Mathas (1999) §3.43
-  debt as `orthogonal` (§9.4 L-2). -/
+  ("Central idempotents π_λ (orthogonal, central)"); encoding it as a field
+  closes the docstring-vs-fields gap (the `proof-claims-unencoded`
+  pattern) and unlocks the L-3 per-λ Frobenius block-orthogonality below
+  as *derived* theorems. `central` and `orthogonal` are proved for
+  `H_n(q)` over a field with `q` and `q²` not roots of unity by the instance
+  `QOU.Hecke.wedderburnDecomp` (`HeckeWedderburnDecompInstance`). -/
   central : ∀ (lam : Partition n) (a : A), pi_lambda lam * a = a * pi_lambda lam
-  /-- Markov-trace central coefficient y_λ. By
-  prop:y-lambda-recipe-from-partition this is a rational function
-  in q given by `s_λ(1, Q, ..., Q^{r-1}) / Σ d_μ s_μ(...)`. -/
+  /-- Markov-trace central coefficient y_λ, the scalar of `block_scaling`.
+  In the instance `QOU.Hecke.wedderburnDecomp` it is the Ocneanu weight of
+  `λ` at the trace parameter `z`. -/
   y_lambda : Partition n → R
   /-- The complete set of partitions (all irreducible representations
   of `H_n(q)`, one for each partition `λ ⊢ n`). This equals the full
@@ -145,7 +173,7 @@ class WedderburnDecomp
   /-- **Resolution of identity (completeness).** The central idempotents
   sum to `1`: `Σ_{λ ∈ all_parts} π_λ = 1`.  This is the machine-checked
   "we account for everything" — by Wedderburn–Artin the partitions of `n`
-  index ALL irreducibles (Mathas 1999 §3.43), so the blocks exhaust the
+  index ALL irreducibles (Mathas 1999 Cor. 3.40), so the blocks exhaust the
   algebra with no residue.  `trace_exhaustive` below is the *derived*
   unweighted decomposition that rests on this partition of unity; the `y_λ`
   enter one level down, through `block_scaling`. -/
@@ -180,6 +208,16 @@ class WedderburnDecomp
   are deleted here along with the field they were about. -/
   block_scaling : ∀ (x : A) (lam : Partition n),
       MT.trace (x * pi_lambda lam) = y_lambda lam * Matrix.trace (rho lam x)
+  /-- **Full rank.** The carrier is free over `R` of rank `n!`, the Iwahori basis
+  size (`IsHeckeOfFullRank`, `HeckeTemperleyLieb/FullRank.lean`).
+
+  Without this field the class is inhabited by the one-dimensional algebra `ℚ`
+  at every `n` (`QOU.Hecke.RankOneDegeneracy`, bean `qou-hah4`), so an instance
+  would say nothing about `H_n(q)`. With it, that model survives only at
+  `n ≤ 1`, where `H_n(q)` really is one-dimensional
+  (`RankOneDegeneracy.wedderburnDecomp_rankOne_isEmpty`). Owner card 2026-12-22,
+  "Add full rank to the class". -/
+  full_rank : IsHeckeOfFullRank R n A
 
 namespace WedderburnDecomp
 
@@ -249,10 +287,9 @@ the `@[ext]` proof-irrelevance step (equal `parts` ⇒ equal `Partition`) is use
 only internally to bridge to the `parts`-keyed `orthogonal` axiom. Makes the
 block algebra directly usable.
 
-The *standing* §9.4 debt is to **discharge** the `orthogonal` axiom itself
-(and `y_lambda` uniqueness, L-1) from the algebra structure via
-character-orthogonality — Mathas (1999) §3.43, not yet in Mathlib. This lemma
-is the immediate consequence of the current axioms, not that discharge. -/
+The field `orthogonal` itself is proved for the Hecke algebra, for generic `q`,
+by the instance `QOU.Hecke.wedderburnDecomp` (`HeckeWedderburnDecompInstance`).
+This lemma is the immediate consequence of the field. -/
 theorem pi_mul_pi (lam mu : Partition n) :
     WD.pi_lambda lam * WD.pi_lambda mu
       = if lam = mu then WD.pi_lambda lam else 0 := by
@@ -326,7 +363,7 @@ elements in *distinct* simple blocks vanishes:
 theorem frobPairing_block_orthogonal (lam mu : Partition n) (h : lam ≠ mu)
     (a b : A) :
     frobPairing n q (a * WD.pi_lambda lam) (b * WD.pi_lambda mu) = (0 : R) := by
-  -- Ref: [leitner2026] def:frobenius-hopf-aether; Mathas (1999) §3.43.
+  -- Ref: [leitner2026] def:frobenius-hopf-aether; Mathas (1999) Cor. 3.40.
   unfold frobPairing
   rw [pi_mul_shift, pi_mul_pi, if_neg h, mul_zero, map_zero]
 
@@ -340,7 +377,7 @@ theorem frobPairing_block_decomp (a b : A) :
     frobPairing n q a b
       = WD.all_parts.sum (fun lam =>
           frobPairing n q (a * WD.pi_lambda lam) (b * WD.pi_lambda lam)) := by
-  -- Ref: [leitner2026] def:frobenius-hopf-aether; Mathas (1999) §3.43.
+  -- Ref: [leitner2026] def:frobenius-hopf-aether; Mathas (1999) Cor. 3.40.
   unfold frobPairing
   have h : ∀ lam : Partition n,
       (a * WD.pi_lambda lam) * (b * WD.pi_lambda lam)

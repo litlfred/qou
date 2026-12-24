@@ -1,0 +1,55 @@
+{
+ "description": "N43 brane U(1) channels: exact sympy, symbolic q; preregistered claims H1-H4",
+ "H1": {
+  "orbital_generator": "[1, -1]",
+  "equals_Gamma": true,
+  "vector": "0",
+  "scalar": "1",
+  "holds": true
+ },
+ "H2": {
+  "total_generator": "[0, 0]",
+  "vector": "0",
+  "scalar": "0",
+  "holds": true
+ },
+ "H3": {
+  "lattice_vector_part": "0",
+  "lattice_scalar_part": "a - b",
+  "with_global_phase_vector_part": "c",
+  "holds": true
+ },
+ "H4": {
+  "by_2l": {
+   "1": {
+    "casimir_value": "(q**4 + 1)/((q - 1)**2*(q + 1)**2)",
+    "scalar_on_V_l": true,
+    "dual_is_rep": true,
+    "dual_scalar": true,
+    "same_value_on_dual (C-even)": true,
+    "supertrace_on_S_l": "0"
+   },
+   "2": {
+    "casimir_value": "(q**2 + 1)*(q**4 - q**2 + 1)/(q*(q - 1)**2*(q + 1)**2)",
+    "scalar_on_V_l": true,
+    "dual_is_rep": true,
+    "dual_scalar": true,
+    "same_value_on_dual (C-even)": true,
+    "supertrace_on_S_l": "0"
+   },
+   "3": {
+    "casimir_value": "(q**8 + 1)/(q**2*(q - 1)**2*(q + 1)**2)",
+    "scalar_on_V_l": true,
+    "dual_is_rep": true,
+    "dual_scalar": true,
+    "same_value_on_dual (C-even)": true,
+    "supertrace_on_S_l": "0"
+   }
+  },
+  "holds": true
+ },
+ "all_hold": true,
+ "verdict": "The brane U(1)s feed the scalar (Gamma) channel or nothing; the Casimir is trace-channel but C-even and a function of l, not a field. The only corpus U(1) with a vector part is the global phase = strand gl(1) = writhe phase (excluded by F3). Scope (a).",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

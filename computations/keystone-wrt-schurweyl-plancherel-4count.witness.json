@@ -1,55 +1,107 @@
 {
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-19T04:21:06.496617+00:00",
+  "commitSha": "0301dad6665e96b442cf60135353a5c87169b2ff",
+  "assertions": [
+    {
+      "name": "W_lambda_matches_canonical_table",
+      "computed": "0.00000461268972130240838656205418004911305599886139334713182372466",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "5e-5",
+      "source": "q-hook W_lambda vs the 5-figure Plancherel table (2026-06-16 target-clarification doc)"
+    },
+    {
+      "name": "W_lambda_conjugation_symmetric",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-60",
+      "source": "d_q(lambda) = d_q(lambda') (hook multiset is transpose-invariant)"
+    },
+    {
+      "name": "four_distinct_W_lambda_values",
+      "computed": "4",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "0",
+      "source": "conjugation symmetry collapses 7 partitions of 5 to 4 values; 4 WRT colour components"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "keystone-wrt-schurweyl-plancherel-4count",
+  "scriptFile": "keystone_wrt_schurweyl_plancherel_4count_probe.py",
+  "scriptHash": "5202cf3baf6d",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "docs/audits/scripts/keystone_wrt_schurweyl_plancherel_4count_probe.py"
+    ],
+    "reproduce": "python3 -u docs/audits/scripts/keystone_wrt_schurweyl_plancherel_4count_probe.py"
+  },
   "description": "Schur-Weyl / q-Plancherel structural refinement of the lambda-coloured WRT handoff (#2603). Shows (A) W_lambda is the conjugation-symmetric q-Plancherel measure with only 4 distinct values on lambda|-5, so the right count comparison is 4 WRT components <-> 4 distinct W_lambda (a MATCH, refining #2603's '4!=7,4!=3'); (B) the ordered 4<->4 identification is NOT a numerical identity (no fit); (C) the #2364 SU(2) Schur-Weyl row-bound annihilates the (3,1,1) peak block. No fit; nothing wired.",
-  "computation": "docs/audits/scripts/keystone_wrt_schurweyl_plancherel_4count_probe.py",
-  "q0": "1.1099785955541805",
   "convention": "balanced q-integers [k]=(q^k-q^-k)/(q-q^-1); W_lambda=d_q(lambda)^2/[5]_q!",
   "W_lambda": {
-    "(5,)": 0.007615387159641052,
-    "(4, 1)": 0.12862000316020217,
-    "(3, 2)": 0.20754220432343184,
-    "(3, 1, 1)": 0.29466895514609304,
-    "(2, 2, 1)": 0.20754220432343184,
-    "(2, 1, 1, 1)": 0.12862000316020217,
-    "(1, 1, 1, 1, 1)": 0.007615387159641052
+    "(5,)": "0.00761538731027869759161343794581995088694400113860665286817628",
+    "(4, 1)": "0.128620004175246883935741331661958312146027478473830434982914",
+    "(3, 2)": "0.207542204505854997573774242801437198997160863128788545667301",
+    "(3, 1, 1)": "0.294668956300492897533652104548406606043154235892886299361855",
+    "(2, 2, 1)": "0.207542204505854997573774242801437198997160863128788545667301",
+    "(2, 1, 1, 1)": "0.128620004175246883935741331661958312146027478473830434982914",
+    "(1, 1, 1, 1, 1)": "0.00761538731027869759161343794581995088694400113860665286817628"
   },
-  "W_lambda_cross_check_max_abs_err_vs_canonical": 4.61284035894842e-06,
-  "plancherel_total_Z": 0.9822241444326432,
+  "W_lambda_cross_check_max_abs_err_vs_canonical": "0.00000461268972130240838656205418004911305599886139334713182372466",
+  "plancherel_total_Z": "0.982224148283254055735910129366837530103418921375337566398638",
   "conjugation_symmetry_holds": true,
   "distinct_W_lambda_values": [
-    0.294668955,
-    0.207542204,
-    0.128620003,
-    0.007615387
+    "0.294668956300492897533652104548406606043154235892886299361855",
+    "0.207542204505854997573774242801437198997160863128788545667301",
+    "0.128620004175246883935741331661958312146027478473830434982914",
+    "0.00761538731027869759161343794581995088694400113860665286817628"
   ],
   "n_distinct_W_lambda": 4,
   "wrt_colour_components": {
-    "1": 0.98999965222313,
-    "11": 0.78861465023608,
-    "19": 0.50299993214087,
-    "29": 0.04796281223285
+    "1": "0.989999650170098487057362014986447635658238104859509092919710",
+    "11": "0.788614638107113794166932989319021974500908489529625779887746",
+    "19": "0.502999922530112168544820392978947292228251356542508177116684",
+    "29": "0.0479628112693752406132171544519834608807207121128491078245459"
   },
   "n_wrt_components": 4,
   "count_match_4_to_4": true,
   "ordered_identification_normalized": {
     "wrt_norm": [
-      0.4249696972113624,
-      0.33852267359356286,
-      0.21591899388977093,
-      0.020588635305303873
+      "0.424969700846192258922695787523739469524787806308267284014476",
+      "0.338522671984506383081212168623979061465911816178145069269936",
+      "0.215918992058787249106995222583501378096391992689349321939668",
+      "0.0205886351105141088890968212687800909129083848242383247759206"
     ],
     "W_norm": [
-      0.4615405243579757,
-      0.3250737345594142,
-      0.2014577464651626,
-      0.011927994617447608
+      "0.461540524015205990464014982886262105411695705926258920403033",
+      "0.325073733675633660189644382546652982657635534528693373758989",
+      "0.201457747267224196467812595748087018386755152812367754734187",
+      "0.0119279950419361528785280388189978935439136067326799511037910"
     ],
     "rel_residuals": [
-      -0.07923643800830929,
-      0.04137196458636247,
-      0.07178302983305268,
-      0.7260768440646311
+      "-0.0792364294490614721205156205380094053765863215344260702513105",
+      "0.0413719624677286136196913538190809984703650631064852943364364",
+      "0.0717830164773007897333437953114939074937541517754221006658980",
+      "0.726076766307253627886373030189603719153842533824429749568765"
     ],
-    "max_abs_rel_residual": 0.7260768440646311
+    "max_abs_rel_residual": "0.726076766307253627886373030189603719153842533824429749568765"
   },
   "numerical_identity": false,
   "schur_weyl_2364_obstruction": {
@@ -69,5 +121,7 @@
     "peak_is_annihilated_by_su2": true
   },
   "verdict": "The #2603 counting obstruction is refined: via Plancherel conjugation symmetry the count comparison is 4<->4 (a match), so a value-level correspondence is NOT counting-forbidden. BUT the ordered identification is not a numerical identity (max rel residual reported; forcing it would be numerology), AND the #2364 SU(2) Schur-Weyl row-bound provably annihilates the (3,1,1) peak block. So the WRT->W_lambda route via fundamental SU(2) Schur-Weyl is OBSTRUCTED; the genuine open object is the derived higher-Wilson-line / colour-C^3 Schur-Weyl weighting (or the route is underdetermined).",
-  "discipline": "No fit; no component=W_lambda match asserted; c_k/Delta_lambda cal-anchored. Owner closes (bean s5bb section 4a)."
+  "discipline": "No fit; no component=W_lambda match asserted; c_k/Delta_lambda cal-anchored. Owner closes (bean s5bb section 4a).",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808"
 }

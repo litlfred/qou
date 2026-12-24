@@ -109,7 +109,12 @@ def _solve_unified_inv_cubic(qv: mp.mpf, c2_add: mp.mpf) -> tuple[mp.mpf, mp.mpf
     t0 = _em_tree_mp(qv) + mp.mpf(2) / (mp.mpf(3) * pi)
     h_norm = _qbal_mp(qv, 2) / (mp.mpf(8) * pi)
     k_const = (h * h) * h_norm - c2_add
-    a_root = mp.findroot(lambda a: a**3 - t0 * (a**2) - h_norm * a + k_const, t0)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import certified_real_root  # certified cut, perturbative branch (qou-sdx8)
+    # x^3 - t0 x^2 - H x + K = 0 near the tree value x = t0: x = t0 + H/x - K/x^2
+    _e = 4 * (abs(h_norm) + abs(k_const) / t0) / t0 ** 2
+    a_root = certified_real_root([1, -t0, -h_norm, k_const], t0 * (1 - _e), t0 * (1 + _e))
     return a_root, t0, h_norm, k_const
 
 

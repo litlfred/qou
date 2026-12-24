@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "walker-loud-carlson-miller2012",
+  "type": "article-journal",
+  "title": "Electromagnetic Self-Energy Contribution to $M_p - M_n$ and the Isovector Nucleon Magnetic Polarizability",
+  "author": [
+    {
+      "family": "Walker-Loud",
+      "given": "André"
+    },
+    {
+      "family": "Carlson",
+      "given": "Carl E."
+    },
+    {
+      "family": "Miller",
+      "given": "Gerald A."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "108",
+  "issue": "23",
+  "page": "232301",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.108.232301",
+  "URL": "https://doi.org/10.1103/PhysRevLett.108.232301"
+}

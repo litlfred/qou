@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-jet-filtration-binding-extensive",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jet-filtration-binding-extensive",
+  "kind": "proof",
+  "title": "Proof that the jet-filtration binding is extensive",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jet-filtration-binding-extensive"
+  ],
+  "text": "jet-filtration-binding-extensive-proof.md",
+  "provenance": "authored"
+}

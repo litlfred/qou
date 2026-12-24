@@ -7,8 +7,8 @@
  "traces": 240,
  "all_inside_arb_ball": true,
  "max_dev_over_radius": "0.002886",
- "seconds_arb_qtrace": 1003.1,
- "seconds_rust_incl_serialisation": 260.7,
+ "seconds_arb_qtrace": "1003.1",
+ "seconds_rust_incl_serialisation": "260.7",
  "note": "Gate only; the producer is not switched. Python time includes nothing but qtrace itself; Rust time includes building and serialising the blocks.",
  "rows": [
   {

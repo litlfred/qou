@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "bonzom-dupuis-girelli-livine2014",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 547,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-14022323v1/arxiv-1402.2323v1.pdf"
+        },
+        "id": "bonzom-dupuis-girelli-livine2014",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-14022323v1 (no arXiv stamp on the PDF, hence the slug). Source arXiv page: https://arxiv.org/abs/1402.2323. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Physics (3D loop gravity with Lambda < 0). The classical phase space SL(2,C) as Heisenberg double of SU(2) with the sl_2 r-matrix, whose Gauss constraint is the hyperbolic cosine law and whose quantisation points to U_q(su(2)) with q real. Prior art and exposition for the corpus's reading 'real q <-> hyperbolic triangles/tetrahedra'; no result enters a proof.",
+          "keyResults": [
+            {
+              "locator": "Sec. IV A 2, IV B",
+              "statement": "Closure constraint at a trivalent vertex imposes the hyperbolic cosine law; flatness glues triangles consistently in H^2.",
+              "useForFolio": "Exposition for the real-q hyperbolic reading.",
+              "targets": [
+                "prop:q-cell-fcc-deficit-closed-form"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Exposition only; cite with dupuis-girelli2013 (library/13116841v1) if the real-q hyperbolic reading gets a remark."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

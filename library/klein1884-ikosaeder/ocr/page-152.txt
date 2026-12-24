@@ -1,0 +1,51 @@
+II, 1. Historische Einleitung. 143
+
+Transformationscoöfficienten für n > 4 besagte Gleichung sechsten Grades
+durch Auflösung quadratischer Gleichungen auf eine Gleichung dritten
+Grades zurückgebracht werden kann.
+
+Man schreibt das hiermit bezeichnete Resultat gewöhnlich dem
+englischen Mathematiker Jerrard zu, welcher dasselbe im zweiten
+Theile seiner, Mathematical Researches (Bristol und London, 1834,
+Longman) bekannt ‚machte. Allein ‘dasselbe ist, soweit Gleichungen
+fünften Grades in Betracht kommen, sehr viel älteren Datums. Wie
+Hill. 1861 in den Verhandlungen der schwedischen Akademie bemerkte,
+ist dasselbe bereits 1786 von E. S. Bring in einer der Universität
+Lund unterbreiteten Promotionsschrift publieirt worden*). Ich würde
+trotzdem im Folgenden an der zur Zeit allgemein verbreiteten, auf Jerrard
+bezüglichen Bezeichnüngsweise festgehalten haben, wenn nicht Jerrard
+in seinen hierher gehörigen Schriften neben einigen interessanten Re-
+sultaten eine Menge durchaus falscher Speculationen gebracht hätte:
+er hat geglaubt (genau wie dies Tschirnhaus that), mit Hülfe seines
+Ansatzes nicht nur aus den Gleichungen fünften Grades, sondern aus
+Gleichungen beliebigen’ "Grades durch elementare Processe überhaupt
+alle intermediären Terme. wegschaffen zu können und hat diese An-
+sicht trotz eingehender Widerlegung von anderer Seite nicht fallen
+lassen**). Ich werde daher im Folgenden von der Bring'schen Glei-
+chung sprechen. Schreiben wir die Hauptgleichung fünften Grades,
+wie es fortan geschehen soll, in folgender Form:
+
+0) v+B5ay +öy+c—=0,
+
+©) Der volle Titel lautet: Meletemata quaedam mathematica circa transfor-
+mationem aequationum algebraicarum, quae praeside E. S: Bring .... modeste
+subjieit 8..G. Sommelius. — Man könnte, diesem Titel zufolge, vielleicht veran-
+lasst sein, Sommelius für den Verfasser zu halten, aber ich erfahre dureh Hrn.
+Bäcklund in Lund, dass dies jedenfalls unzutreffend sein würde, indem die Pro-
+motionsschriften damals durchgängig von den Vorsitzeflen des Exqmens verfasst
+wurden und den Examinanden nur ;als Substrat der Disputation dienten. — Die
+Hanptstellen der Bring’schen Schrift finden ich wieder abgedruckt in der bereits
+genannten Mittheilung von Hül- an die schwedische Akademie, dann weiter im
+Quarterly Journal of Mathematies, t. VI, 1863 (Harley, a contribution to the
+history ete.), endlich in Grumert's Archiv t. XLI (1864), pag. 105—112 (zusammen
+mit Bemerkungen des Herausgebers).
+
+**) Jerrard’s weitere Publicationen finden sich hauptsächlich im Philoso-
+phical Magazine: t. 7 (1835), t. 26 (1846), t. 28 (1846),.t. 3 (meue Serie,
+1852), t. 23, 24, 26 (1862, 63) etc. und sind also der Mehrzahl nach später als
+der ebenso durchsichtige, wie massvolle Bericht, den Hamilton 1836 der British
+Association for the Advancement of Science über Jerrard’s Arbeiten erstattet hat
+(Reports ‘of the British Assoeiation, t. 6, Bristol). Weiterhin sind Cockle und
+Cayley den Behauptungen Jerrard’s wiederholt entgegengetreten (Philosophical
+Magazine, t. 17—24, 1859-1862).
+

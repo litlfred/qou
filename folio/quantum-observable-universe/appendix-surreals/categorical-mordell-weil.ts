@@ -10,7 +10,7 @@ export default definition({
   title:
     "Invariant Hom-group, finite-place Euler product, and monoidal localisation kernel",
   uses: [
-    "conj:tannaka-krein-isomorphism",
+    "def:quantum-observable-universe",
     "prop:descartes-elliptic-curve",
     "def:local-q-zeta-function",
   ],

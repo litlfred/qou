@@ -1,0 +1,48 @@
+II, 2. Geometrische Interpretation. 169
+
+der Potenzsummen und der Formel (7) bei Seite liessen. In solcher
+Weise wollen wir jetzt diejenigen Curven besprechen, welche geome-
+trisch der früher sogenannten Hauptresolvente der Ikosaedergleichung zu-
+gehören (I, 4, $ 12). Für die Wurzeln Y, derselben haben wir damals
+eine Definition gegeben, die wir hier unter Einführung eines geeig-
+neten Proportionalitätsfactors g folgendermassen reprodueiren können:
+a) en, —=m-W (a, 2): T (a, 2)
+
++ 120-4, (2, 2) W (2, 2) °F? (a, 2);
+dabei ist £, die angegebene Form sechsten Grades, f und 7 sind die
+gewöhnlichen Ikosaederformen und W, ist gleich folgendem Ausdrucke:
+2) MW=— tr: + at, — Treat — Teraa
+
++ Tetra Tr re
+
+Lassen wir jetzt 2,:2, sich ändern, so durchläuft der Punkt Y ver-
+möge (11) bei wechselnden Werthen von m : n unendlich viele rationale
+Curven 38 Ordnung, unter denen, für n — 0, eine Curve achter, und,
+für m = 0, eine Curve vierzehnter Ordnung inbegriffen ist*). Alle
+diese Curven sind halbregulär. Sie werden also je von einer zweiten
+Curve derselben Ordnung begleitet, die sich aus (11) durch eine be-
+liebige ungerade Vertauschung der Y, ergibt. Erst beide Curven
+zusammen, — im Allgemeinen also eine Curve 76'* Ordnung —, sind
+das geometrische Bild der einzelnen Hauptresolvente. Uebrigens be-
+achte man, dass alle diese Curven auf der Hauptfläche gelegen sind.
+Denn es ist ja 2Y? bei der Hauptresolvente allgemein gleich Null.
+Die nähere Untersuchung, wie diese Curven auf der Hauptfläche ver-
+laufen, welche Beziehungen sich zwischen ihnen und den geradlinigen
+Erzeugenden der Hauptfläche ergeben ete., wird uns im nächsten Ka-
+pitel noch ausführlich beschäftigen.
+
+& 5. Geometrische Auffassung der Tschirnhaustransformation.
+
+Um jetzt die Tsehirnhaustransformation der Gleichungen fünften
+Grades unserer geometrischen Deutung zugänglich zu machen, wollen
+wir, der Bedingung (1) entsprechend, derzufolge die Wurzelsumme der
+zu betrachtenden Gleichungen immer verschwinden soll, folgende Be-
+zeichnungen einführen:
+
+B 8, 8 38 AL
+a) a,
+(wobei x’ natürlich nur der Gleichförmigkeit halber statt =, geschrie-
+
+*) Ich lasse einstweilen unerörtert, ob nicht noch andere Curven der ‚Schaar
+eine Reduction der Ordnung erfahren, wie auch, worin eigentlich, geometrisch zu
+reden, diese Reduction begründet ist.

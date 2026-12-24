@@ -15,6 +15,8 @@
 
   -- Ref: [macdonald1995] https://doi.org/10.1093/oso/9780198534891.001.0001
   -- Ref: [habiro2000] https://doi.org/10.1007/s002220000013
+
+Archimedean step: T2 `mpOverMe_factored`
 -/
 
 import Mathlib.Data.Nat.Choose.Basic
@@ -22,6 +24,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Tactic
 import QOU.Core.QStep
+import QOU.Core.TwoRoutesProtonMassAlgebra
 
 namespace QOU.BraidKnot.TwoRoutes
 
@@ -29,34 +32,14 @@ variable (q : ℝ) (hq : 1 < q)
 
 noncomputable section
 
-/-- The deformation parameter h = q − q⁻¹. -/
-def h : ℝ := q - 1/q
-
-/-- The substrate Planck constant `ℏ_q = 1 − q⁻¹` (`qou-6bla`). -/
-def hbarQ : ℝ := QOU.Core.QStep.stepBwd q⁻¹
-/-- Route 1: F_Bor = |tr_M(B₃)| × [3]_q!/q³.
-    The substrate identity gives m_p/m_e = 2(m_μ/m_e)F_Bor − 12. -/
-def F_Bor : ℝ := 0 -- |tr_M(borromean, q)| × [3]_q!/q³
-
-/-- The EXACT Hoefsmit Borromean character on the standard irrep
-    V_{(2,1)}: χ^{(2,1)}(B₃) = 2 − 3h⁴ − h⁶. -/
--- Ref: [ram1997] https://doi.org/10.1007/BF02677006
-def borromeanChar : ℝ := 2 - 3 * (h q) ^ 4 - (h q) ^ 6
-
 /-- Route 2: the spectral correction factor θ/(8ℏ²), where the
     spectral angle θ = arccos(χ/2) and χ = borromeanChar is the
     exact Borromean character on V_{(2,1)}. -/
 def spectralCorr : ℝ :=
   Real.arccos (borromeanChar q / 2) / (8 * (hbarQ q) ^ 2)
 
-/-- The Family-A linking weight lw_A = 5/2 + 3h²/4 (PROVED, Family A). -/
-def lwA : ℝ := 5/2 + 3 * (h q) ^ 2 / 4
-
 /-- Route 2 linking weight: lw_A × spectral correction. -/
 def lwSpectral : ℝ := lwA q * spectralCorr q
-
-/-- Geometric scale Vol(B₃)/ℏ² = 8G/ℏ² (G = Catalan, archimedean). -/
-def geomScale (G : ℝ) : ℝ := 8 * G / (hbarQ q) ^ 2
 
 /-- Route 2 decomposition of the proton mass ratio:
     m_p/m_e = (Vol(B₃)/ℏ²) · lw_A · spectralCorr = geomScale · lwSpectral.
@@ -64,11 +47,6 @@ def geomScale (G : ℝ) : ℝ := 8 * G / (hbarQ q) ^ 2
     +2.89% VolDensity gap; the derived spectralCorr factor (≈0.97112)
     closes it to ~130 ppm. -/
 def mpOverMe (G : ℝ) : ℝ := geomScale q G * lwSpectral q
-
-/-- Route 1 effective linking weight:
-    lw_eff = m_p(Route 1) / (Vol(B₃)/ℏ²).
-    This is what the substrate identity IMPLICITLY uses. -/
-def lwProduction : ℝ := 0 -- m_p_N0 / (8G/ℏ²)
 
 /- EMPIRICAL CLAIM (not a Lean theorem — see disposition note below).
 
@@ -99,15 +77,6 @@ def lwProduction : ℝ := 0 -- m_p_N0 / (8G/ℏ²)
 theorem h_eq_qp1_hbar (hq : q ≠ 0) : h q = (q + 1) * hbarQ q := by
   unfold h hbarQ
   field_simp
-  ring
-
-/-- The spectral arccos argument is exactly χ/2, where χ is the
-    Borromean character on V_{(2,1)} (χ = 2 − 3h⁴ − h⁶). Hence
-    spectralCorr's argument equals 1 − 3h⁴/2 − h⁶/2. PROVED. -/
--- Ref: [ram1997] https://doi.org/10.1007/BF02677006
-theorem borromean_char_arccos_arg :
-    borromeanChar q / 2 = 1 - 3 * (h q) ^ 4 / 2 - (h q) ^ 6 / 2 := by
-  unfold borromeanChar
   ring
 
 /-- The Borromean (2,1) character in Laurent form.  This matches the
@@ -165,46 +134,11 @@ theorem mpOverMe_factored (G : ℝ) :
 --  INTERFACE QUADRATIC STRUCTURE (binding key identity)
 -- ═══════════════════════════════════════════════════════════════
 
-/-- The averaged crossing operator σ_avg = σ − h/2 satisfies
-    σ_avg² = 1 + h²/4 = [2]_q²/4 (SCALAR — identity matrix).
-
-    Proof: from the Hecke relation σ² = hσ + 1:
-      (σ − h/2)² = σ² − hσ + h²/4 = (hσ+1) − hσ + h²/4 = 1 + h²/4.  QED
-
-    Consequence: even powers of the averaged crossing are SCALAR
-    (no operator content). Odd powers are linear in σ. For n
-    interface crossings:
-      n even: (σ−h/2)ⁿ = (1+h²/4)^{n/2} · I  (pure scalar)
-      n odd:  (σ−h/2)ⁿ = (1+h²/4)^{(n−1)/2} · (σ−h/2)  (linear)
-
-    This means the interface's quadratic terms factor out as a
-    universal scalar, and only ONE effective crossing carries the
-    operator-valued binding information. -/
--- Ref: [iwahori1964] https://doi.org/10.1007/BF01691006
-theorem averaged_crossing_squared_scalar (q : ℝ) (_hq : q ≠ 0)
-    (σ : ℝ) (hecke : σ ^ 2 = (q - 1/q) * σ + 1) :
-    (σ - (q - 1/q) / 2) ^ 2 = 1 + (q - 1/q) ^ 2 / 4 := by
-  have h_def : q - 1/q = q - 1/q := rfl
-  nlinarith [hecke]
-
 /-- The scalar value (1+h²/4) equals [2]_q²/4 = (q+q⁻¹)²/4. -/
 theorem scalar_eq_two_q_squared_over_4 (q : ℝ) (hq : q ≠ 0) :
     1 + (q - 1/q) ^ 2 / 4 = (q + 1/q) ^ 2 / 4 := by
   field_simp
   ring
-
-/-- For 5 interface crossings (deuteron):
-    (σ−h/2)⁵ = (1+h²/4)² × (σ−h/2).
-    The 5 averaged crossings reduce to ONE effective crossing
-    times the scalar (1+h²/4)² ≈ 1.022. -/
-theorem five_averaged_crossings (q : ℝ) (hq : q ≠ 0)
-    (σ : ℝ) (hecke : σ ^ 2 = (q - 1/q) * σ + 1) :
-    (σ - (q - 1/q) / 2) ^ 5 =
-    (1 + (q - 1/q) ^ 2 / 4) ^ 2 * (σ - (q - 1/q) / 2) := by
-  have sq := averaged_crossing_squared_scalar q hq σ hecke
-  calc (σ - (q - 1/q) / 2) ^ 5
-      = ((σ - (q - 1/q) / 2) ^ 2) ^ 2 * (σ - (q - 1/q) / 2) := by ring
-    _ = (1 + (q - 1/q) ^ 2 / 4) ^ 2 * (σ - (q - 1/q) / 2) := by rw [sq]
 
 end
 end QOU.BraidKnot.TwoRoutes

@@ -1,0 +1,10 @@
+dims f_T: {0: 2, 1: 3, 2: 1}
+P1: T=0: chi(T1) = q - 1/q  chi(T1T3) = (q**4 + 1)/q**2  D = f*chi(T1T3) - chi(T1)chi(T3) = (q**2 + 1)**2/q**2
+P1 PASS | D == (q+1/q)^2: True
+P2 PASS relations: True characters: True
+P3 PASS  tr_q(T1) = (q**2 + 1)**3/q  tr_q(1) = (q**2 + 1)**4/q**4
+  T=0: eps^1 = 3*q - 3/q  (|E| chi(T1) = 3*q - 3/q);  adjacent-bond connected term = (-q**4 - 1)/q**2
+  T=1: eps^1 = 6*q - 3/q  (|E| chi(T1) = 6*q - 3/q);  adjacent-bond connected term = -q**2 + 1 - 1/q**2
+  T=2: eps^1 = 3*q  (|E| chi(T1) = 3*q);  adjacent-bond connected term = 0
+P4 PASS
+P5 PASS (53 shapes)

@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# `QOU.RiemannSurface.CombinatorialMapEuler` — the Euler characteristic of a map is even
+# `CombinatorialMapEuler` — the Euler characteristic of a map is even
 
 Bean `qou-m3tr` (Bring milestone M3), step 2, parent `qou-qhcr`.
 
@@ -37,7 +37,7 @@ Ref: [farkas-kra1992] Farkas–Kra, *Riemann Surfaces*, §I.2 (Euler characteris
 triangulated surface). The sign-parity argument is standard for permutation encodings of maps.
 -/
 
-namespace QOU.RiemannSurface.CombinatorialMapEuler
+namespace CombinatorialMapEuler
 
 open Equiv Equiv.Perm
 
@@ -118,7 +118,6 @@ noncomputable def cyclesEquiv (π : Perm D) :
 
 theorem card_cycles (π : Perm D) :
     numCycles π = Fintype.card (Function.fixedPoints π) + π.cycleType.card := by
-  classical
   unfold numCycles
   rw [Fintype.card_congr (cyclesEquiv π), Fintype.card_sum]
   congr 1
@@ -186,4 +185,4 @@ theorem exists_genus (σ α : Perm D) (hinv : α * α = 1) (hfix : ∀ x, α x �
   obtain ⟨k, hk⟩ := euler_even σ α hinv hfix
   exact ⟨1 - k, by rw [hk]; ring⟩
 
-end QOU.RiemannSurface.CombinatorialMapEuler
+end CombinatorialMapEuler

@@ -36,7 +36,7 @@ Base ring generic `{R : Type*} [CommRing R]` (§7c). -/
 
 namespace QOU.Information
 
-open QOU.Machinery.BilinearTrace (IsCyclic)
+open BilinearTrace (IsCyclic)
 
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 

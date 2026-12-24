@@ -1,0 +1,33 @@
+{
+ "probe": "markov_lens_symmetry_probe",
+ "preregistration": "PREREGISTRATION.md Round 2",
+ "k_V3": "-(q**4 + 1)*(q**8 - 4*q**6 - 4*q**2 + 1)/(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)",
+ "chi3_V3": "1",
+ "checks": [
+  {
+   "check": "D0 mu_rhoD(N) = q^(2N-3)/[2]^3 on all four sectors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "D1 tr_{N=0} = tr_{N=3} = chi_(3), tr_{N=1} = tr_{N=2} on V^3 and 16 pair words",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "D2 [prereg verdict] F = k*eps with constant k (positive iff true)",
+   "pass": false,
+   "detail": "k(V3) = -(q**4 + 1)*(q**8 - 4*q**6 - 4*q**2 + 1)/(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)"
+  },
+  {
+   "check": "D3 F = -eps + (q^3 - q^-3)[3]_q chi_(3)/[2]^3 on V^3 and 16 pair words",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "D4 eps = -h * tr_{N=1}/[2]^3 = -h (chi_(3) + chi_(2,1))/[2]^3",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

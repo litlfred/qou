@@ -1,0 +1,24 @@
+{
+ "q0": "1.1099785827513808076",
+ "base_MeV": "0.9483441794",
+ "Q_codata_MeV": "0.7823335593",
+ "u": "0.0085172346",
+ "F_required": "0.8249468667",
+ "cap_1_minus_u2": "0.9999274567",
+ "P1_cap_lifted": true,
+ "alpha_req_rad": "-0.59632363",
+ "candidates_rad": {
+  "z_D": "-0.0404858",
+  "z=q": "0.0114961",
+  "z=1": "0.0"
+ },
+ "max_candidate_abs": "0.0404858",
+ "P2_ratio_req_over_max_candidate": "14.7292",
+ "P2_holds": true,
+ "P3_c2_needed": "2413.09",
+ "P3_c3_needed": "283318.0",
+ "P3_holds": false,
+ "scope": "scope (a), about this ladder with this phase ansatz; nothing wired",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

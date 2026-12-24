@@ -1,3 +1,5 @@
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume.VOL41EqVolFigure8
+
 /-
   Figure-eight (4_1 = Higgs) Kashaev invariant and the volume-conjecture saddle.
 
@@ -8,7 +10,7 @@
     * ⟨4_1⟩_N ≥ 1 for N ≥ 1 (the k=0 empty product contributes 1) — the
       base fact that it does not vanish (a torus knot's Kashaev sum would not
       grow; this is the Lean-checkable floor of the "exponential growth → Vol"
-      verification done numerically in figure_eight_kashaev_volume.py).
+      check in figure_eight_kashaev_volume.py).
 
   CARRIED AS A CONDITIONAL CLASS (and, since 2026-07-26, DISCHARGED):
     * the asymptotic limit  lim_N (2π/N)·log⟨4_1⟩_N = Vol(4_1) = 2·Cl₂(π/3)
@@ -28,7 +30,7 @@
   archimedean reading of the single Habiro element
   `QCalculus.HabiroSeries.figureEight ∈ ℤ̂[q]` (= Σ_n (q;q)_n (q⁻¹;q⁻¹)_n),
   evaluated by the ring map `evalRoot` at `ζ_N = exp(2πi/N)`. Everything that
-  does not need the embedding into ℂ (truncation, bar invariance, the
+  does not need the embedding into ℂ (finite cyclotomic quotient reduction, bar invariance, the
   per-N polynomial of TarskiSignKashaev, the q = 1 + h expansion) is proved
   about the Habiro element. The only transcendental input here is
   `ζ^j + ζ^{-j} = 2 cos(2πj/N)` (`kashaev_factor_eq`), which gives the
@@ -38,132 +40,16 @@
   -- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
-import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
-import QCalculus.HabiroCyclotomicSeries
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.RingTheory.RootsOfUnity.Complex
+/-!
+
+The earlier steps of this file are a chain of modules under `FigureEightVolume/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 saddle_eq_volume
+-/
 
 namespace QOU.Knot.FigureEightVolume
-
 open Real
-
-/-- The k-fold Kashaev product ∏_{j=1}^k (2 - 2·cos(2πj/N)). -/
-noncomputable def kashaevProd (N k : ℕ) : ℝ :=
-  ∏ j ∈ Finset.Icc 1 k, (2 - 2 * Real.cos (2 * π * j / N))
-
-/-! ### The Kashaev invariant as the archimedean reading of a Habiro element -/
-
-section HabiroReading
-
-open Polynomial Complex QCalculus.HabiroSeries
-
-/-- `ζ_N = exp(2πi/N)`. -/
-noncomputable def kashaevRoot (N : ℕ) : ℂ := Complex.exp (2 * Real.pi * I / N)
-
-theorem aeval_kashaevRoot_cyclotomic {N : ℕ} (hN : N ≠ 0) :
-    aeval (kashaevRoot N) (cyclotomic N ℤ) = 0 := by
-  have h := (Complex.isPrimitiveRoot_exp N hN).isRoot_cyclotomic (Nat.pos_of_ne_zero hN)
-  simpa [aeval_def, eval₂_eq_eval_map, IsRoot.def] using h
-
-/-- One factor: `(1 - ζ^{-j})(1 - ζ^j) = 2 - 2 cos(2πj/N)`. -/
-theorem kashaev_factor_eq (N j : ℕ) :
-    (1 - (kashaevRoot N)⁻¹ ^ j) * (1 - kashaevRoot N ^ j) =
-      ((2 - 2 * Real.cos (2 * Real.pi * j / N) : ℝ) : ℂ) := by
-  have hj : kashaevRoot N ^ j = Complex.exp ((2 * Real.pi * j / N : ℝ) * I) := by
-    rw [kashaevRoot, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
-  have hji : (kashaevRoot N)⁻¹ ^ j = Complex.exp (-(2 * Real.pi * j / N : ℝ) * I) := by
-    rw [inv_pow, hj, ← Complex.exp_neg]; congr 1; ring
-  have hprod : kashaevRoot N ^ j * (kashaevRoot N)⁻¹ ^ j = 1 := by
-    rw [hj, hji, ← Complex.exp_add]; simp
-  push_cast at hj hji ⊢
-  rw [Complex.two_cos, ← hj, ← hji]
-  linear_combination hprod
-
-/-- The value of the Habiro element `figureEight` at `ζ_N` is the real cosine sum. -/
-theorem evalRoot_figureEight_eq_sum {N : ℕ} (hN : N ≠ 0) :
-    evalRoot hN (kashaevRoot N) (aeval_kashaevRoot_cyclotomic hN) (figureEight (R := ℤ)) =
-      ((∑ k ∈ Finset.range N, kashaevProd N k : ℝ) : ℂ) := by
-  have h1 := evalRoot_q_mul_qInv hN (aeval_kashaevRoot_cyclotomic hN)
-  rw [evalRoot_figureEight, eq_inv_of_mul_eq_one_right h1]
-  push_cast
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [kashaevProd, poch, poch, ← Finset.prod_mul_distrib]
-  push_cast
-  have hIcc : Finset.Icc 1 k = Finset.Ico 1 (k + 1) := rfl
-  rw [hIcc, Finset.prod_Ico_eq_prod_range, Nat.add_sub_cancel]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  rw [kashaev_factor_eq]
-  push_cast
-  rw [add_comm (1 : ℂ) (i : ℂ)]
-
-/-- **The figure-eight Kashaev invariant** `⟨4₁⟩_N`: the real part of the Habiro
-    element `figureEight` evaluated at `ζ_N = exp(2πi/N)` (and `0` at `N = 0`). -/
-noncomputable def kashaev (N : ℕ) : ℝ :=
-  if hN : N = 0 then 0
-  else (evalRoot hN (kashaevRoot N) (aeval_kashaevRoot_cyclotomic hN)
-    (figureEight (R := ℤ))).re
-
-/-- The cosine form `⟨4₁⟩_N = Σ_{k<N} ∏_{j=1}^{k} (2 - 2 cos(2πj/N))`. -/
-theorem kashaev_eq_sum (N : ℕ) : kashaev N = ∑ k ∈ Finset.range N, kashaevProd N k := by
-  by_cases hN : N = 0
-  · subst hN; simp [kashaev]
-  · rw [kashaev, dif_neg hN, evalRoot_figureEight_eq_sum hN, Complex.ofReal_re]
-
-/-- The Habiro value is real and equals `⟨4₁⟩_N`. -/
-theorem kashaev_eq_evalRoot {N : ℕ} (hN : N ≠ 0) :
-    ((kashaev N : ℝ) : ℂ) =
-      evalRoot hN (kashaevRoot N) (aeval_kashaevRoot_cyclotomic hN) (figureEight (R := ℤ)) := by
-  rw [kashaev_eq_sum, evalRoot_figureEight_eq_sum hN]
-
-end HabiroReading
-
-/-- Each factor `2 - 2·cos x ≥ 0` (since `cos x ≤ 1`). -/
-theorem factor_nonneg (x : ℝ) : 0 ≤ 2 - 2 * Real.cos x := by
-  have h := Real.cos_le_one x; linarith
-
-/-- The Kashaev product is non-negative. -/
-theorem kashaevProd_nonneg (N k : ℕ) : 0 ≤ kashaevProd N k :=
-  Finset.prod_nonneg (fun _ _ => factor_nonneg _)
-
-/-- The empty (k = 0) product is 1. -/
-@[simp] theorem kashaevProd_zero (N : ℕ) : kashaevProd N 0 = 1 := by
-  simp [kashaevProd]
-
-/-- **The Kashaev sum is ≥ 1 for N ≥ 1** — the non-vanishing floor (the k = 0
-    term contributes 1; every other term is ≥ 0). A torus knot would have no
-    such growth; this is the Lean-checkable base of "exponential growth ⇒
-    nonzero volume rate". -/
-theorem kashaev_ge_one (N : ℕ) (hN : 1 ≤ N) : 1 ≤ kashaev N := by
-  have h0 : (0 : ℕ) ∈ Finset.range N := Finset.mem_range.mpr hN
-  calc (1 : ℝ) = kashaevProd N 0 := (kashaevProd_zero N).symm
-    _ ≤ ∑ k ∈ Finset.range N, kashaevProd N k :=
-        Finset.single_le_sum (fun k _ => kashaevProd_nonneg N k) h0
-    _ = kashaev N := (kashaev_eq_sum N).symm
-
-/-- In particular the Kashaev sum is positive, so `log ⟨4_1⟩_N` is well-defined
-    and non-negative for N ≥ 1. -/
-theorem kashaev_pos (N : ℕ) (hN : 1 ≤ N) : 0 < kashaev N :=
-  lt_of_lt_of_le one_pos (kashaev_ge_one N hN)
-
-/-- The figure-eight hyperbolic volume constant, EXACT:
-    `Vol(4_1) = 2·Cl₂(π/3) = 6·Λ(π/3) ≈ 2.0299` — twice the Clausen value at
-    the Thurston ideal-tetrahedron angle (2 regular ideal tetrahedra of shape
-    `e^{iπ/3}`, each of volume `Cl₂(π/3)`).
-
-    STATEMENT-REPAIR NOTE (2026-07-26, bean qou-yf47). This was previously
-    the rational decimal `2.029883212819307250011597804990` — which, as of the
-    2026-08-30 correction below, is now known to have been not merely truncated
-    but WRONG from its 21st significant figure. The note is left with the value
-    it actually carried; a historical record that silently adopts a later
-    correction stops being a record. -/
-noncomputable def VOL_4_1 : ℝ := 2 * QOU.Archimedean.Cl_2 (π / 3)
-
-/-- `VOL_4_1` agrees with the Clausen-filler volume carrier
-    `Vol_figure_8 = 2·Cl₂(π/3)` definitionally. -/
-theorem VOL_4_1_eq_vol_figure_8 : VOL_4_1 = QOU.Archimedean.Vol_figure_8 := rfl
 
 /-- The 30-digit decimal approximation of `Vol(4_1)`. An APPROXIMATION carrier
     only — `VOL_4_1 = 2·Cl₂(π/3)` is transcendental; no formal identity between

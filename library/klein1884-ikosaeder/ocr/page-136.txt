@@ -1,0 +1,48 @@
+I, 5. Allgemeine Theoreme und Gesichtspunkte, 127
+
+die Zahl der Substitutionen, indem wir statt endlicher Gruppen umend-
+liche Gruppen zu Grunde legen. Unter Beiseitelassung des formen-
+theoretischen Standpunktes will ich hier in functionentheoretischer
+Form nur die allereinfachsten Beispiele zur Sprache bringen*). An
+Stelle der rationalen Functionen von z (die bei den Gruppen endlich-
+vieler Substitutionen ungeändert blieben) haben wir dann transcen-
+dente, aber eindeutige Functionen.
+
+Gedenken wir in diesem Sinne zunächst der einfach - periodischen
+und der trigonometrischen Functionen.
+
+Eine periodische Function von z genügt der Functionalgleichung:
+(12) feE+ma)= fa),
+wo m jede beliebige, positive oder negative, ganze Zahl bedeuten darf.
+Hier haben wir also die Substitutionsgruppe:
+(13) 2 =z-+ma,
+mit Bezug auf welche sich die z-Ebene in wohlbekannter Weise in
+unendlich viele „äquivalente“ Parallelstreifen zerlegt, die für die
+Gruppe in dem früher geschilderten Sinne „Fundamentalbereiche“ sind.
+Die einfachste periodische Function:
+
+Zimz
+(14) et =Z
+nimmt innerhalb eines jeden solchen Streifens jeden Werth einmal an;
+in Folge dessen drücken sich alle anderen periodischen Functionen,
+welche eine endliche Anzahl von Malen im einzelnen Parallelstreifen
+jeden Werth erreichen, rational durch Z aus. Man sieht: dieses Z
+spielt gegenüber der Gruppe (13) dieselbe Rolle, wie früher, bei den
+endlichen Gruppen, die mit demselben Buchstaben bezeichnete ratio-
+nale Fundamentalfunction. Wir können auch, wie bei den endlichen
+Gruppen, von einer „Gleichung“ sprechen, die zu unserer Gruppe ge-
+hört. Es ist dies einfach Formel (14), in dem Sinne aufgefasst, dass
+wir verlangen, aus gegebenem Z das 2 zu berechnen. Beachten wir
+Zinz
+
+dabei, dass wir e * als Grenzfall einer Potenz von wachsendem Ex-
+ponenten und dementsprechend (14) als Grenzfall einer binomischen
+Gleichung betrachten können. Es genügt zu dem Zwecke, sich der
+wohlbekannten Definition zu erinnern:
+
+*) Es liegt nahe, im Texte namentlich auch die doppeliperiodischen Func-
+tionen heranzuziehen. Aber diese haben einen etwas complieirteren Charakter als
+die anderen Beispiele. Denn es gibt bei ihnen keine einzelne Fundamentalfunc-
+tion Z, durch welche sich alle anderen Functionen rational ausdrücken, vielmehr
+muss man durchaus zwei Functionen Z,, Z, (zwischen denen dann eine alge-
+braische Relation vom Geschlechte p — 1 besteht) zu Grunde legen.

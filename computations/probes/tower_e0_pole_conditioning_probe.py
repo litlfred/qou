@@ -80,6 +80,9 @@ mpmath at 50 dps so the conditioning claim does not rest on the arithmetic it
 is measuring.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import os
@@ -94,8 +97,10 @@ for _p in (_HERE.parent, _HERE.parent / "substrate"):
         sys.path.insert(0, str(_p))
 
 from _precision import set_compute_dps  # noqa: E402
+from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 import canonical_tower as CT  # noqa: E402
 from mass_at_3A_proper import (  # noqa: E402
@@ -107,7 +112,7 @@ from mass_at_3A_proper import (  # noqa: E402
 #: What the committed witness recorded, 2026-06-14.
 JUNE_E0_FULL = mp.mpf("243.5284427694042")
 JUNE_E0_ADJACENT = mp.mpf("249.4029733")
-M_P_MEV = mp.mpf("938.272")
+M_P_MEV = M_P_MEV_VALIDATION
 CAP_FRAC = mp.mpf("0.98")
 
 
@@ -168,9 +173,9 @@ def main() -> int:
     tot_prod = sum(phi_prod)
     print(f"  Φ_q(V̂) (float64, as production computes) = "
           f"{[f'{x:.6g}' for x in phi_prod]}")
-    print(f"     total = {tot_prod:.6g}  ->  E_0 = {938.272 / tot_prod:.6g}")
+    print(f"     total = {tot_prod:.6g}  ->  E_0 = {_NI.M_P_MEV_3DP / tot_prod:.6g}")
     check("phi_q_at_the_calibration_point_is_enormous", tot_prod > 1e6,
-          total=f"{tot_prod:.6g}", e0=f"{938.272 / tot_prod:.6g}",
+          total=f"{tot_prod:.6g}", e0=f"{_NI.M_P_MEV_3DP / tot_prod:.6g}",
           source="Φ_q summed over the proton's two generators exceeds 1e6, "
                  "against the ~3.85 the June witness implies")
 
@@ -263,7 +268,7 @@ def main() -> int:
             "max_V_over_q": mp.nstr(v_max / q, 12),
             "cap_fires": bool(v_max >= cap),
             "phi_q_total_float64_as_production_computes": f"{tot_prod:.12g}",
-            "e0_now": f"{938.272 / tot_prod:.12g}",
+            "e0_now": f"{_NI.M_P_MEV_3DP / tot_prod:.12g}",
             "e0_june_committed": mp.nstr(JUNE_E0_FULL, 16),
             "e0_june_adjacent_committed": mp.nstr(JUNE_E0_ADJACENT, 16),
             "relative_error_amplification": mp.nstr(amp, 10),
@@ -295,7 +300,7 @@ def main() -> int:
     w.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         w, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(w, indent=2, default=str) + "\n")
+    atomic_write_json(out, w, indent=2)
     print("\nwitness ->", out)
     return 0 if all_passed else 1
 

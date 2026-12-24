@@ -6,7 +6,7 @@ import Mathlib.Algebra.Ring.Defs
 /-!
 # QOU.FluidDynamics.observability_q_independent — observability is a base property
 
-**Theorem** ([`thm:observability-q-independent`](../../../quantum-observable-universe/fluid-dynamics/observability-q-independent.md)).
+**Theorem** ([`conj:observability-q-independent`](../../../quantum-observable-universe/fluid-dynamics/observability-q-independent.md)).
 
 *Observability `Hom(𝟏, Ad(A)) = 0` is a property of the underlying
 monoidal category, independent of the substrate section `q`: for any two
@@ -52,7 +52,7 @@ namespace QOU.FluidDynamics
     `rfl` rather than assumed (md: "the morphism space in the underlying
     monoidal category is the same for all q").
 
-    LaTeX: `\label{thm:observability-q-independent}` -/
+    LaTeX: `\label{conj:observability-q-independent}` -/
 structure ObservabilityData (C : Type*) where
   /-- The rank of `Hom(𝟏, Ad(A))`, computed in `C` (no substrate-section
       argument — `q` cannot enter). -/
@@ -69,7 +69,7 @@ def ObservabilityData.homRankAt {C R : Type*}
   obs.hom_rank
 
 /-- Observability is a base property, independent of the substrate
-    section ([`thm:observability-q-independent`]): for any two sections
+    section ([`conj:observability-q-independent`]): for any two sections
     `q₁ q₂` the Hom-rank agrees — *derived* by `rfl`, formalising the
     md's proof that `q` does not appear in the construction — and the
     observability axiom holds at every section. -/

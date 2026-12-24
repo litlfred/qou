@@ -1,19 +1,9 @@
-The jet prolongation ([jet prolongation](#prop:jet-prolongation))
-produces a central extension
-$1 \to \mathcal{B} \to \mathfrak{G}_{n+1} \to \mathfrak{G}_n \to 1$
-of gerbes, with $\mathcal{B}$ the sheaf of units. The extension is given;
-what is to be lifted is a global object $g$ of $\mathfrak{G}_n$, the
-Frobenius--Hopf object of level $n$.
+Every central extension produces a degree-$2$ obstruction, and for the same reason: lifts always exist one overlap at a time, but on triple overlaps they need not compose, and they fail by an element of the kernel. Centrality is what makes that failure a cocycle. Degree $2$ appears because the data being lifted live on double overlaps, so the first place the lifted data can fail to agree is on triple overlaps.
 
-Choose a cover $\{U_\alpha \to \mathcal{S}\}$ on which $g$ has local lifts
-$\xi_\alpha$ to $\mathfrak{G}_{n+1}$, and on double overlaps lifts $\xi_{\alpha\beta}\colon \xi_\beta \to \xi_\alpha$ of the gluing isomorphisms of $g$. On triple overlaps the composites
-$\xi_{\alpha\beta}\,\xi_{\beta\gamma}$ and $\xi_{\alpha\gamma}$ both lie over $g$,
-so they differ by a section $c_{\alpha\beta\gamma}$ of $\mathcal{B}$. This $c$ is a
-Čech $2$-cocycle, and changing the local lifts changes it by a coboundary
-\cite{yekutieli2010}. Its class is $\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$, and
-$g$ lifts to a global object of $\mathfrak{G}_{n+1}$ if and only if
-$\kappa_n = 0$ (Yekutieli, Theorem 4.17).
+*The defect lies in the kernel.* Apply $\pi$ to $c_{\alpha\beta\gamma} = \xi_{\alpha\beta}\,\xi_{\beta\gamma}\,\xi_{\alpha\gamma}^{-1}$. The result is $g_{\alpha\beta}\, g_{\beta\gamma}\, g_{\alpha\gamma}^{-1}$, which is $1$ by the cocycle identity downstairs. So $c_{\alpha\beta\gamma} \in \mathcal{B}$.
 
-The cocycle $c$ takes values in the kernel $\mathcal{B}$ of the extension, not
-in the band of $\mathfrak{G}_n$. The cocycle-level statement is proved
-for gerbes modelled by their Čech cocycle data on a fixed cover.
+*The defect is a cocycle.* On a quadruple overlap, compare $\xi_{\alpha\beta}\xi_{\beta\gamma}\xi_{\gamma\delta}$ with $\xi_{\alpha\delta}$ in two ways. Going through $\xi_{\alpha\gamma}$ gives $c_{\alpha\beta\gamma}\,c_{\alpha\gamma\delta} = \xi_{\alpha\beta}\xi_{\beta\gamma}\xi_{\gamma\delta}\xi_{\alpha\delta}^{-1}$ directly. Going through $\xi_{\beta\delta}$ gives $c_{\beta\gamma\delta}\,c_{\alpha\beta\delta} = c_{\beta\gamma\delta}\,\xi_{\alpha\beta}\xi_{\beta\delta}\xi_{\alpha\delta}^{-1}$. Here centrality is used: $c_{\beta\gamma\delta}$ lies in $\mathcal{B}$, so it can be moved to the right of $\xi_{\alpha\beta}$, where it equals $\xi_{\beta\gamma}\xi_{\gamma\delta}\xi_{\beta\delta}^{-1}$. The $\xi_{\beta\delta}$ then cancels, and both sides equal the same product. This is the Čech cocycle identity.
+
+*The defect is a coboundary exactly when $g$ lifts.* Suppose first that $c_{\alpha\beta\gamma} = \beta_{\alpha\beta}\,\beta_{\beta\gamma}\,\beta_{\alpha\gamma}^{-1}$ for a $\mathcal{B}$-valued cochain $\beta$. The corrected lifts $\xi'_{\alpha\beta} = \beta_{\alpha\beta}^{-1}\xi_{\alpha\beta}$ still lie over $g_{\alpha\beta}$, because $\pi(\beta_{\alpha\beta}) = 1$. Since every $\beta$ is central, their defect is $c_{\alpha\beta\gamma}$ divided by $\beta_{\alpha\beta}\beta_{\beta\gamma}\beta_{\alpha\gamma}^{-1}$, which is $1$. So the $\xi'$ satisfy the cocycle identity in $G'$. Conversely, suppose some lifts $\xi'$ have trivial defect. Then $\beta_{\alpha\beta} = \xi_{\alpha\beta}\,\xi'^{-1}_{\alpha\beta}$ lies over $1$, hence in $\mathcal{B}$. Expanding $c$ with $\xi = \beta\,\xi'$ and moving the central $\beta$ outward shows that $c$ is the coboundary of $\beta$.
+
+Items 1–3 together make $[c]$ a class in $\check{H}^2(I, \mathcal{B})$, and they show the class vanishes exactly when $g$ lifts. $\square$

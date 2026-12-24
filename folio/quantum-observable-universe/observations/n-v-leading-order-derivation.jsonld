@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/conj-n-v-tower-depth-ninety",
     "papers/quantum-observable-universe/blocks/ex-hadron-half-life-verification"
   ],
+  "cites": [
+    "references/codata2022"
+  ],
   "tags": [
     "n-v",
     "electroweak",

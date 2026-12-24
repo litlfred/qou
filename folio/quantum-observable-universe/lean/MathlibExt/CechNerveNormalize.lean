@@ -38,7 +38,7 @@ file (S1b) work with one value per oriented 2-face.
 Bean `qou-skn4`.
 -/
 
-namespace QOU.CentralExtension.Cech.NerveNormalize
+namespace NerveNormalize
 
 variable {ι : Type} [LinearOrder ι] {A : Type} [AddCommGroup A]
 
@@ -173,4 +173,4 @@ theorem V2_alt {a b c : ι} (ha : a ∈ ({x, y, z} : Finset ι))
 
 end Local
 
-end QOU.CentralExtension.Cech.NerveNormalize
+end NerveNormalize

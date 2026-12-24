@@ -2,8 +2,8 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:genus-from-hecke-completeness",
-  lean: { ref: "qou:HeckeTemperleyLieb.genus_from_hecke_completeness",
-    validation: "not_checked",
+  lean: { ref: "qou:QOU.Archimedean.genus_from_hecke_completeness",
+    validation: "leanok",
   },
   title: "Genus from Hecke completeness for torus knots",
   tags: ["torus-knot", "hecke-algebra", "completeness", "genus"],

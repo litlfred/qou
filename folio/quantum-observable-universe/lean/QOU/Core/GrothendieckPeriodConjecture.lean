@@ -50,7 +50,7 @@ GPC holds unconditionally are proved as `0 sorry` theorems without `[Grothendiec
 
 namespace QOU.Core.GrothendieckPeriod
 
-open Polynomial QOU.MathlibExt.MotivicPeriodFiltration
+open Polynomial MotivicPeriodFiltration
 
 /-! ## §1 — Motive Period Witness & `GrothendieckPeriodConjecture` (§3b uninstantiated class) -/
 
@@ -234,7 +234,7 @@ theorem artin_algebraic_tuple_not_independent
     (hp : ∀ i, IsAlgebraic ℚ (p i)) :
     ¬ AlgebraicIndependent ℚ p := by
   intro hind
-  let i₀ : ι := Classical.arbitrary ι
+  obtain ⟨i₀⟩ := ‹Nonempty ι›
   exact hind.transcendental i₀ (hp i₀)
 
 /-- **`(SC1c)` Unconditional Artin Algebraicity of $4_1$ Gluing Shape & Reidemeister Torsion (`0 sorry`):**

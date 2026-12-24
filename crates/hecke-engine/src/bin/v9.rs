@@ -75,111 +75,6 @@ impl LPoly {
         for (k, v) in &self.terms { r.insert(k + n, v.clone()); }
         LPoly { terms: r }
     }
-    fn eval_f64(&self, t: f64) -> f64 {
-        self.terms.iter().map(|(k, v)| {
-            let c: f64 = v.to_string().parse().unwrap_or(0.0);
-            c * t.powi(*k)
-        }).sum()
-    }
-
-    /// Evaluate F_Pauli = |num/den| at t using full BigInt rational arithmetic.
-    ///
-    /// Approximates t as a high-precision rational p_t/q_t, then evaluates
-    /// both polynomials exactly as BigInt rationals. No f64 precision loss.
-    fn eval_ratio_f64(num: &LPoly, den: &LPoly, t: f64) -> f64 {
-        if den.is_zero() { return f64::NAN; }
-        if num.is_zero() { return 0.0; }
-
-        // Approximate t = sqrt(q₀) as rational with 30-digit precision.
-        // t ≈ 1053556078... / 10^18
-        // Use 18-digit approximation: enough for ~15 digits of F_Pauli.
-        let scale = 1_000_000_000_000_000_000i128; // 10^18
-        let t_approx = (t * scale as f64).round() as i128;
-        let p_t = BigInt::from(t_approx);
-        let q_t = BigInt::from(scale);
-
-        // Evaluate poly at p_t/q_t:
-        // poly(p_t/q_t) = Σ c_k × (p_t/q_t)^k
-        // = (1/q_t^max_pow) × Σ c_k × p_t^k × q_t^(max_pow - k)
-        fn eval_rational(poly: &LPoly, p_t: &BigInt, q_t: &BigInt) -> (BigInt, BigInt) {
-            if poly.terms.is_empty() { return (BigInt::zero(), BigInt::one()); }
-            let min_exp = *poly.terms.keys().min().unwrap();
-            let max_exp = *poly.terms.keys().max().unwrap();
-
-            // poly(p/q) = Σ c_k × (p/q)^k
-            // Common denominator: p^|min_exp| × q^max_exp
-            // Numerator term k: c_k × p^(k + |min_exp|) × q^(max_exp - k)
-            let neg_min = if min_exp < 0 { (-min_exp) as usize } else { 0 };
-            let pos_max = if max_exp > 0 { max_exp as usize } else { 0 };
-
-            // Max power of p needed: max_exp + neg_min
-            // Max power of q needed: pos_max + neg_min (for most negative k)
-            let max_p_pow = (max_exp - min_exp) as usize;  // = max_exp + |min_exp|
-            let max_q_pow = (max_exp - min_exp) as usize;  // same span
-
-            let mut p_pows: Vec<BigInt> = vec![BigInt::one()];
-            let mut q_pows: Vec<BigInt> = vec![BigInt::one()];
-            for _ in 0..max_p_pow {
-                p_pows.push(p_pows.last().unwrap() * p_t);
-            }
-            for _ in 0..max_q_pow {
-                q_pows.push(q_pows.last().unwrap() * q_t);
-            }
-
-            let mut numer = BigInt::zero();
-            for (&k, coeff) in &poly.terms {
-                // p power: k - min_exp (always >= 0)
-                let p_idx = (k - min_exp) as usize;
-                // q power: max_exp - k (always >= 0)
-                let q_idx = (max_exp - k) as usize;
-                let term = coeff * &p_pows[p_idx] * &q_pows[q_idx];
-                numer += term;
-            }
-
-            // Denominator = p^neg_min × q^pos_max
-            // These indices are within the precomputed range since
-            // neg_min + pos_max ≤ max_exp - min_exp = max_p_pow
-            let p_den = if neg_min < p_pows.len() { p_pows[neg_min].clone() } else {
-                let mut r = BigInt::one();
-                for _ in 0..neg_min { r *= p_t; }
-                r
-            };
-            let q_den = if pos_max < q_pows.len() { q_pows[pos_max].clone() } else {
-                let mut r = BigInt::one();
-                for _ in 0..pos_max { r *= q_t; }
-                r
-            };
-            let denom = p_den * q_den;
-            (numer, denom)
-        }
-
-        let (n_num, n_den) = eval_rational(num, &p_t, &q_t);
-        let (d_num, d_den) = eval_rational(den, &p_t, &q_t);
-
-        // F = |n_num/n_den| / |d_num/d_den| = |n_num × d_den| / |n_den × d_num|
-        let final_num = (&n_num * &d_den).abs();
-        let final_den = (&n_den * &d_num).abs();
-
-        if final_den.is_zero() { return f64::NAN; }
-
-        // Convert BigInt ratio to f64
-        Self::bigint_ratio_f64(&final_num, &final_den)
-    }
-
-    /// Convert BigInt ratio a/b to f64.
-    fn bigint_ratio_f64(a: &BigInt, b: &BigInt) -> f64 {
-        if b.is_zero() { return f64::NAN; }
-        let a_str = a.to_string();
-        let b_str = b.to_string();
-        // Use leading 15 digits + digit count difference
-        let a_len = a_str.len();
-        let b_len = b_str.len();
-        let a_lead: f64 = a_str[..std::cmp::min(15, a_len)].parse().unwrap_or(0.0);
-        let b_lead: f64 = b_str[..std::cmp::min(15, b_len)].parse().unwrap_or(1.0);
-        let exp_diff = (a_len as i32 - std::cmp::min(15, a_len) as i32)
-                     - (b_len as i32 - std::cmp::min(15, b_len) as i32);
-        (a_lead / b_lead) * 10.0_f64.powi(exp_diff)
-    }
     /// 2-adic valuation of a BigInt: largest k such that 2^k | n.
     fn v2(n: &BigInt) -> u32 {
         if n.is_zero() { return u32::MAX; }
@@ -213,49 +108,53 @@ impl LPoly {
         LPoly { terms: r }
     }
 
-    /// Evaluate polynomial at t using mpfr with `prec` bits of precision.
-    /// Returns the result as an MpFloat.
-    fn eval_mpfr(&self, t_f64: f64, prec: u32) -> MpFloat {
-        let t = MpFloat::with_val(prec, t_f64);
-        let mut sum = MpFloat::with_val(prec, 0.0);
+    /// Evaluate polynomial at t (as an exact arbitrary-precision MpFloat)
+    /// using mpfr with `prec` bits of precision.
+    fn eval_mpfr(&self, t: &MpFloat, prec: u32) -> MpFloat {
+        let mut sum = MpFloat::with_val(prec, 0u32);
+        let inv_t = MpFloat::with_val(prec, 1u32) / t;
 
-        // Precompute powers of t for positive and negative exponents
-        let min_exp = self.terms.keys().min().copied().unwrap_or(0);
-        let max_exp = self.terms.keys().max().copied().unwrap_or(0);
-
-        // t^k for each exponent
         for (&k, v) in &self.terms {
             if v.is_zero() { continue; }
-            // Convert BigInt coefficient to MpFloat
             let c = MpFloat::with_val(prec, MpFloat::parse(v.to_string()).unwrap());
-            // Compute t^k
             let tk = if k >= 0 {
                 MpFloat::with_val(prec, t.clone().pow(k as u32))
             } else {
-                let inv_t = MpFloat::with_val(prec, 1.0) / &t;
-                MpFloat::with_val(prec, inv_t.pow((-k) as u32))
+                MpFloat::with_val(prec, inv_t.clone().pow((-k) as u32))
             };
             sum += c * tk;
         }
         sum
     }
 
-    /// Evaluate |self/other| at t using mpfr. No f64 overflow.
-    fn eval_ratio_mpfr(num: &LPoly, den: &LPoly, t_f64: f64, prec: u32) -> f64 {
-        let n = num.eval_mpfr(t_f64, prec);
-        let d = den.eval_mpfr(t_f64, prec);
-        if d.is_zero() { return f64::NAN; }
+    /// Evaluate |num/den| at t using mpfr. Returns None if den evaluates to 0.
+    fn eval_ratio_mpfr(num: &LPoly, den: &LPoly, t: &MpFloat, prec: u32) -> Option<MpFloat> {
+        let n = num.eval_mpfr(t, prec);
+        let d = den.eval_mpfr(t, prec);
+        if d.is_zero() { return None; }
         let ratio = MpFloat::with_val(prec, &n / &d);
-        ratio.to_f64().abs()
+        Some(ratio.abs())
     }
 
-    fn max_abs_coeff_log10(&self) -> f64 {
+    /// Exact integer base-10 magnitude floor(log10(max |coeff|)).
+    fn max_abs_coeff_digits(&self) -> usize {
         self.terms.values()
-            .map(|v| {
-                let s = v.abs().to_string();
-                s.len() as f64 - 1.0 + (s.chars().next().unwrap().to_digit(10).unwrap_or(1) as f64).log10()
-            })
-            .fold(0.0f64, f64::max)
+            .filter(|v| !v.is_zero())
+            .map(|v| v.abs().to_string().len().saturating_sub(1))
+            .max()
+            .unwrap_or(0)
+    }
+
+    /// High-precision base-10 log of the largest |coeff|, computed in MPFR.
+    fn max_abs_coeff_log10_mp(&self) -> MpFloat {
+        let mut best = MpFloat::with_val(64, 0u32);
+        for v in self.terms.values() {
+            if v.is_zero() { continue; }
+            let abs_v = MpFloat::with_val(64, MpFloat::parse(v.abs().to_string()).unwrap());
+            let lg = abs_v.log10();
+            if lg > best { best = lg; }
+        }
+        best
     }
     fn mem_bytes(&self) -> usize {
         self.terms.iter().map(|(_, v)| {
@@ -356,8 +255,16 @@ impl Elem {
     fn n_terms(&self) -> usize { self.terms.len() }
     fn total_poly_terms(&self) -> usize { self.terms.values().map(|c| c.n_terms()).sum() }
     fn mem_bytes(&self) -> usize { self.terms.iter().map(|(_, c)| 72 + c.mem_bytes()).sum() }
-    fn max_coeff_log10(&self) -> f64 {
-        self.terms.values().map(|c| c.max_abs_coeff_log10()).fold(0.0f64, f64::max)
+    fn max_coeff_digits(&self) -> usize {
+        self.terms.values().map(|c| c.max_abs_coeff_digits()).max().unwrap_or(0)
+    }
+    fn max_coeff_log10_mp(&self) -> MpFloat {
+        let mut best = MpFloat::with_val(64, 0u32);
+        for c in self.terms.values() {
+            let lg = c.max_abs_coeff_log10_mp();
+            if lg > best { best = lg; }
+        }
+        best
     }
 }
 
@@ -641,9 +548,9 @@ impl Eng {
                 }
             }
 
-            let mc = elem.max_coeff_log10();
-            let mb = elem.mem_bytes() as f64 / 1_048_576.0;
-            let elapsed = t0.elapsed().as_secs_f64();
+            let mc = elem.max_coeff_digits();
+            let mb = (elem.mem_bytes() + 524_288) / 1_048_576;
+            let elapsed_ms = t0.elapsed().as_millis();
 
             // Always strip at strand boundary for A > 9
             if (k + 1) > strip_after {
@@ -660,12 +567,14 @@ impl Eng {
                         *lp = lp.shift_v2(global_min_v2);
                     }
                 }
-                let mc2 = elem.max_coeff_log10();
-                eprintln!("  strand {}/{}: {} → {} words, coeff~10^{:.0}→{:.0}, {:.0}MB, {:.1}s [{}s]",
-                    k, a - 1, n_pre, elem.n_terms(), mc, mc2, mb, elapsed, total_mid_strips);
+                let mc2 = elem.max_coeff_digits();
+                eprintln!("  strand {}/{}: {} → {} words, coeff~10^{}→{}, {}MB, {}.{}s [{}s]",
+                    k, a - 1, n_pre, elem.n_terms(), mc, mc2, mb,
+                    elapsed_ms / 1000, (elapsed_ms % 1000) / 100, total_mid_strips);
             } else {
-                eprintln!("  strand {}/{}: {} words, coeff~10^{:.0}, {:.0}MB, {:.1}s",
-                    k, a - 1, elem.n_terms(), mc, mb, elapsed);
+                eprintln!("  strand {}/{}: {} words, coeff~10^{}, {}MB, {}.{}s",
+                    k, a - 1, elem.n_terms(), mc, mb,
+                    elapsed_ms / 1000, (elapsed_ms % 1000) / 100);
             }
         }
         (elem, accum)
@@ -685,7 +594,11 @@ impl Eng {
 // computations/probes/v9_markov_trace_convention_d_probe.py, which checks the
 // same recursion for cyclicity and the Markov property. Bean qou-m7py.
 
-const Q0_50: &str = "1.1099785827513808075916690956107688798744991218736";
+/// The proton pin as a 50-significant-digit decimal, SOLVED from the KG's CODATA
+/// `m_p/m_e` by [`qou_constants::q0`] (issue #11247) rather than typed.
+fn q0_50() -> String {
+    qou_constants::q0::decimal(&qou_constants::q0::proton(320), 50)
+}
 const TW_CAP: usize = 4_000_000;
 
 mod markov {
@@ -838,7 +751,7 @@ mod markov {
         let maxc = tr.iter().flat_map(|p| p.terms.values())
             .map(|v| v.to_string().len()).max().unwrap_or(1) as u32;
         let prec = 4 * (maxc + 200);
-        let q = MpFloat::with_val(prec, MpFloat::parse(super::Q0_50).unwrap());
+        let q = MpFloat::with_val(prec, MpFloat::parse(super::q0_50()).unwrap());
         let t = MpFloat::with_val(prec, q.sqrt_ref());
         let q2 = MpFloat::with_val(prec, &q * &q);
         let z = MpFloat::with_val(prec, MpFloat::with_val(prec, &q2 * &q) / (q2 + 1u32));
@@ -926,7 +839,7 @@ fn main() {
             computed, value: None, exact_z_t: None, reason: None,
             method: computed.then(|| "v9: Ocneanu recursion on the strip-free T_w expansion".to_string()),
             z: "q^3/(q^2+1)".to_string(),
-            q0: Q0_50.to_string(),
+            q0: q0_50(),
             normalisation: "divided by 2^pn_count, like the *_f64 fields".to_string(),
         };
         if mid_stripped {
@@ -966,27 +879,20 @@ fn main() {
             pre_final, post_final, pre_final - post_final);
     }
 
-    let elapsed = t0.elapsed().as_secs_f64();
-    let mc = elem.max_coeff_log10();
+    let elapsed_dur = t0.elapsed();
+    let elapsed_ms = elapsed_dur.as_millis();
+    let mc = elem.max_coeff_digits();
+    let mb_tenths = elem.mem_bytes() / 1_000_000;
 
-    eprintln!("\n  Result: {} words (expected {}), coeff~10^{:.0}, {:.0}MB, {:.1}s",
-        elem.n_terms(), z + n, mc, elem.mem_bytes() as f64 / 1e6, elapsed);
+    eprintln!("\n  Result: {} words (expected {}), coeff~10^{}, {}MB, {}.{}s",
+        elem.n_terms(), z + n, mc, mb_tenths, elapsed_ms / 1000, (elapsed_ms % 1000) / 100);
 
-    // Evaluate F_Pauli = |tr_alt/net| at q₀.
+    // Evaluate F_Pauli = |tr_alt/net| at q₀ using arbitrary-precision MPFR at
+    // the solved proton pin `qou_constants::q0::proton(prec)` (at least 320 bits).
     //
     // 2-adic normalization: the pn_count denominator is 2^891 for ⁶⁰Co.
     // Many polynomial coefficients are divisible by large powers of 2.
-    // Factor these out to reduce effective coefficient size.
-    // Substrate anchor. WAS the 5-significant-digit literal `1.10998`, which
-    // is 1277 ppb from the proton pin -- 111x the muon/proton gap the
-    // 2026-08-15 re-pin was about, and it silently set the accuracy of every
-    // `*_f64` field in the 35 certificates this binary produced. The exact
-    // symbolic `tr_alt`/`net` polynomials are unaffected (they are exact in
-    // q); only the evaluations at q0 were.
-    let q0: f64 = hecke_engine::gram::Q_0;
-    let t0_val = q0.sqrt();
-
-    // 2-adic normalization: find common factors of 2
+    // Factor these out for the 2-adic diagnostic summary.
     let v2_alt = total.tr_alt.min_v2();
     let v2_net = total.net.min_v2();
     let pn = elem.pn_count;
@@ -996,43 +902,34 @@ fn main() {
     eprintln!("    v₂(tr_alt) = {} (all coeffs divisible by 2^{})", v2_alt, v2_alt);
     eprintln!("    v₂(net)    = {} (all coeffs divisible by 2^{})", v2_net, v2_net);
 
-    // Normalize: divide out common 2-adic content
     let alt_norm = total.tr_alt.shift_v2(v2_alt);
     let net_norm = total.net.shift_v2(v2_net);
-    let alt_denom_pow = pn - v2_alt;  // remaining denominator for tr_alt
-    let net_denom_pow = pn - v2_net;  // remaining denominator for net
+    let alt_denom_pow: i64 = pn as i64 - v2_alt as i64;
+    let net_denom_pow: i64 = pn as i64 - v2_net as i64;
 
     eprintln!("    After normalization:");
-    eprintln!("      tr_alt: coeff~10^{:.0}, denom 2^{}", alt_norm.max_abs_coeff_log10(), alt_denom_pow);
-    eprintln!("      net:    coeff~10^{:.0}, denom 2^{}", net_norm.max_abs_coeff_log10(), net_denom_pow);
+    eprintln!("      tr_alt: coeff~10^{}, denom 2^{}", alt_norm.max_abs_coeff_digits(), alt_denom_pow);
+    eprintln!("      net:    coeff~10^{}, denom 2^{}", net_norm.max_abs_coeff_digits(), net_denom_pow);
 
-    // F_Pauli = |tr_alt/net| = |alt_norm / 2^alt_denom × 2^net_denom / net_norm|
-    //         = |alt_norm / net_norm| × 2^(net_denom - alt_denom)
-    let denom_diff = net_denom_pow as i64 - alt_denom_pow as i64;
-
-    // Try f64 eval on normalized polynomials (much smaller coefficients)
-    let alt_val = alt_norm.eval_f64(t0_val);
-    let net_val_raw = net_norm.eval_f64(t0_val);
-
-    let (f, tr_alt_val, net_val) = if alt_val.is_finite() && net_val_raw.is_finite() && net_val_raw.abs() > 1e-300 {
-        let raw_ratio = (alt_val / net_val_raw).abs();
-        let f = raw_ratio * 2.0_f64.powi(denom_diff as i32);
-        let ta = alt_val / 2.0_f64.powi(alt_denom_pow as i32);
-        let nv = net_val_raw / 2.0_f64.powi(net_denom_pow as i32);
-        (f, ta, nv)
+    let max_digits = mc
+        .max(total.tr_alt.max_abs_coeff_digits())
+        .max(total.net.max_abs_coeff_digits());
+    let prec: u32 = ((max_digits as u32) + 120).max(80) * 4;
+    let q0_mp = qou_constants::q0::proton(prec);
+    let t0_mp = MpFloat::with_val(prec, q0_mp.sqrt_ref());
+    let q0_str = qou_constants::q0::decimal(&q0_mp, 20);
+    let denom_mp = MpFloat::with_val(prec, MpFloat::with_val(prec, 2u32).pow(elem.pn_count));
+    let tr_alt_mp = MpFloat::with_val(prec, total.tr_alt.eval_mpfr(&t0_mp, prec) / &denom_mp);
+    let net_mp = MpFloat::with_val(prec, total.net.eval_mpfr(&t0_mp, prec) / &denom_mp);
+    let f_mp: Option<MpFloat> = if net_mp.is_zero() {
+        None
     } else {
-        // f64 overflows — use mpfr with enough precision
-        let prec = (mc as u32 + 100) * 4;  // ~4 bits per decimal digit + margin
-        eprintln!("    Using mpfr with {} bits ({:.0} digits) precision", prec, prec as f64 * 0.301);
-        let f = LPoly::eval_ratio_mpfr(&total.tr_alt, &total.net, t0_val, prec);
-        // Also get actual values via mpfr
-        let denom_mp = MpFloat::with_val(prec, 2.0).pow(elem.pn_count as u32);
-        let ta_mp = total.tr_alt.eval_mpfr(t0_val, prec) / &denom_mp;
-        let nv_mp = total.net.eval_mpfr(t0_val, prec) / &denom_mp;
-        let ta = ta_mp.to_f64();
-        let nv = nv_mp.to_f64();
-        (f, ta, nv)
+        Some(MpFloat::with_val(prec, &tr_alt_mp / &net_mp).abs())
     };
+    let f_str = f_mp
+        .as_ref()
+        .map(|v| v.to_string_radix(10, Some(12)))
+        .unwrap_or_else(|| "NaN".to_string());
 
     let sym = match z {
         1=>"H",2=>"He",3=>"Li",4=>"Be",5=>"B",6=>"C",7=>"N",8=>"O",
@@ -1042,37 +939,32 @@ fn main() {
     };
     let par = match (z%2, n%2) { (0,0)=>"ee", (1,1)=>"oo", _=>"oA" };
 
-    println!("F_Pauli({}{}) = {:.10} (exact in q, evaluated at q₀ = {})", a, sym, f, q0);
-    println!("  tr_alt(q₀) = {:.10e}", tr_alt_val);
-    println!("  net(q₀)    = {:.10e}", net_val);
+    println!("F_Pauli({}{}) = {} (exact in q, evaluated at q₀ = {}, {} bits MPFR)", a, sym, f_str, q0_str, prec);
+    println!("  tr_alt(q₀) = {}", tr_alt_mp.to_string_radix(10, Some(12)));
+    println!("  net(q₀)    = {}", net_mp.to_string_radix(10, Some(12)));
     println!("  pn_count = {} (denom = 2^{})", elem.pn_count, elem.pn_count);
-    println!("  max coeff ~10^{:.0}", mc);
-    println!("  time = {:.1}s", elapsed);
+    println!("  max coeff ~10^{}", mc);
+    println!("  time = {}.{}s", elapsed_ms / 1000, (elapsed_ms % 1000) / 100);
 
-    // Print jet bundle decomposition
+    // Print jet bundle decomposition in arbitrary-precision MPFR at the solved proton anchor.
     eprintln!("\n  Jet bundle (net by word length):");
-    // The canonical proton anchor, not the 5-digit 1.10998 literal this used
-    // to carry (1277 ppb off — the distance `classify_pin` calls
-    // "truncated-5-digit"). Safe to change: this value reaches only the
-    // stderr jet-bundle diagnostic below, never the emitted certificate, so
-    // the committed certificates are unaffected.
-    let q0_val: f64 = hecke_engine::gram::Q_0;
-    let t0_f64 = q0_val.sqrt();
-    let denom_f64 = 2.0_f64.powi(elem.pn_count as i32);
     for (k, jet) in total.net_by_len.iter().enumerate() {
         if jet.is_zero() { continue; }
-        let val = jet.eval_f64(t0_f64);
+        let val = jet.eval_mpfr(&t0_mp, prec);
+        let scaled = MpFloat::with_val(prec, &val / &denom_mp);
         let n_terms = jet.terms.len();
-        if denom_f64.is_finite() && denom_f64 > 0.0 {
-            eprintln!("    J^{}: {} terms, net^({})≈{:+.6e} (÷2^{}={:+.6e})",
-                k, n_terms, k, val, elem.pn_count, val / denom_f64);
-        } else {
-            eprintln!("    J^{}: {} terms, net^({})≈{:+.6e} (denom overflow)", k, n_terms, k, val);
-        }
+        eprintln!("    J^{}: {} terms, net^({})≈{} (÷2^{}={})",
+            k, n_terms, k,
+            val.to_string_radix(10, Some(8)),
+            elem.pn_count,
+            scaled.to_string_radix(10, Some(8)));
     }
 
-    // Write certificate JSON
+    // Write certificate JSON (projecting exact MPFR outputs once at the schema boundary).
     use hecke_engine::certificate::*;
+    let f_schema = f_mp.as_ref().map(|v| v.to_f64()).filter(|v| v.is_finite());
+    let tr_alt_schema = { let v = tr_alt_mp.to_f64(); v.is_finite().then_some(v) };
+    let net_schema = { let v = net_mp.to_f64(); v.is_finite().then_some(v) };
     let cert = WitnessCertificate {
         isotope: IsotopeInfo {
             z, n, a,
@@ -1086,7 +978,7 @@ fn main() {
             commit: option_env!("GIT_SHA").unwrap_or("unknown").to_string(),
             binary: "hecke-bigint (v9)".to_string(),
         },
-        generation: Some(hecke_engine::provenance::Generation::capture(q0)),
+        generation: Some(hecke_engine::provenance::Generation::capture(hecke_engine::provenance::Q0_PROTON)),
         tr_alt: SparsePoly::from_btree(&total.tr_alt.terms),
         net: SparsePoly::from_btree(&total.net.terms),
         observable: {
@@ -1106,14 +998,14 @@ fn main() {
         },
         jets: total.net_by_len.iter().map(|p| SparsePoly::from_btree(&p.terms)).collect(),
         pn_count: elem.pn_count,
-        f_pauli_f64: if f.is_finite() { Some(f) } else { None },
-        tr_alt_f64: if tr_alt_val.is_finite() { Some(tr_alt_val) } else { None },
-        net_f64: if net_val.is_finite() { Some(net_val) } else { None },
+        f_pauli_f64: f_schema,
+        tr_alt_f64: tr_alt_schema,
+        net_f64: net_schema,
         tr_markov_d,
         strands: Vec::new(), // TODO: collect during build
         total_words: elem.n_terms(),
-        max_coeff_log10: mc,
-        elapsed_seconds: elapsed,
+        max_coeff_log10: elem.max_coeff_log10_mp().to_f64(),
+        elapsed_seconds: elapsed_dur.as_secs_f64(),
         computed_at: String::new(), // TODO: chrono
     };
 

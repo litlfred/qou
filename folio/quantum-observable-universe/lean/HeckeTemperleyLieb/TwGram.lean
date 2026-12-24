@@ -37,9 +37,9 @@ Nothing here bears on the P≠NP wall; semisimplicity is a magnitude-axis fact.
 
 namespace QOU.Hecke.TwBasis
 
-open QOU.MathlibExt LinearMap
+open MathlibExt LinearMap
 
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
 /-- **The regular-trace Gram matrix of `H_n(q)` in the `T_w` basis.**
     Rows and columns are indexed by `S_{n+1}`, so it is `(n+1)! × (n+1)!`. -/
@@ -60,7 +60,7 @@ noncomputable def twGram :
     This is the composition the `RegTraceGram` hook was written for, and it
     could not be stated before `basisTwOfField`: without a basis there is no
     finite index set to take the determinant over. -/
-theorem isSemisimpleRing_of_twGram_det_ne_zero
+theorem isSemisimpleRing_of_twGram_det_ne_zero (K : Type*) [Field K] (q : K) (n : ℕ)
     (h : (twGram K q n).det ≠ 0) :
     IsSemisimpleRing (QOU.Hecke.IwahoriHecke K q n) :=
   isSemisimpleRing_of_regTraceGram_det_ne_zero (basisTwOfField K q n) h

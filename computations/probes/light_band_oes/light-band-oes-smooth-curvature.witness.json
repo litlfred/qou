@@ -1,0 +1,134 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-05T12:20:09.451818+00:00",
+  "commitSha": "e8060d8c325b47c33fc0e39198f8dd047aba255c",
+  "assertions": [
+    {
+      "name": "prediction_P29",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_P30",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_P31",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_P32",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 4,
+  "computation": "light-band-oes-smooth-curvature",
+  "scriptFile": "smooth_curvature_oes_probe.py",
+  "scriptHash": "55ea9a40f2a1",
+  "scriptCommitSha": "97ef924e816f9199bc39adb2a1b20543b80d8475",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/light_band_oes/smooth_curvature_oes_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/light_band_oes/smooth_curvature_oes_probe.py"
+  },
+  "description": "D18: odd-even signature of the production binding's smooth curvature (bond symmetry part + corpus Coulomb) added to D17 eps/2, against AME2020; nothing wired.",
+  "data": {
+    "A17-56": {
+      "ame_N": "0.901986730645",
+      "strong_N": "0.943956437872",
+      "coulomb_N": "0.0273598181560",
+      "model_N": "0.971316256028",
+      "n_N": 291,
+      "ame_Z": "1.57146801879",
+      "strong_Z": "0.833161229340",
+      "coulomb_Z": "0.295259938252",
+      "model_Z": "1.12842116759",
+      "n_Z": 279,
+      "eps_half_D17": "0.591693394144",
+      "model_mean": "1.04986871181",
+      "ame_mean": "1.23672737472",
+      "sum_eps_model": "1.64156210595",
+      "sum_over_ame": "1.32734355163",
+      "sum_N_over_ame_N": "1.73285215521",
+      "sum_Z_over_ame_Z": "1.09459088010",
+      "model_ZminusN": "0.157104911563",
+      "ame_ZminusN": "0.669481288149"
+    },
+    "A57-150": {
+      "ame_N": "0.331173815733",
+      "strong_N": "0.176670614947",
+      "coulomb_N": "0.0104672390810",
+      "model_N": "0.187137854028",
+      "n_N": 994,
+      "ame_Z": "0.752676979901",
+      "strong_Z": "0.123322031086",
+      "coulomb_Z": "0.198223710472",
+      "model_Z": "0.321545741558",
+      "n_Z": 960,
+      "eps_half_D17": "0.238858519532",
+      "model_mean": "0.254341797793",
+      "ame_mean": "0.541925397817",
+      "sum_eps_model": "0.493200317325",
+      "sum_over_ame": "0.910088951933",
+      "sum_N_over_ame_N": "1.28632262976",
+      "sum_Z_over_ame_Z": "0.744548160838",
+      "model_ZminusN": "0.134407887530",
+      "ame_ZminusN": "0.421503164167"
+    },
+    "A151-300": {
+      "ame_N": "0.166962947656",
+      "strong_N": "-0.00224464011534",
+      "coulomb_N": "0.00791655100895",
+      "model_N": "0.00567191089361",
+      "n_N": 921,
+      "ame_Z": "0.519423311002",
+      "strong_Z": "0.0266643948313",
+      "coulomb_Z": "0.162297559812",
+      "model_Z": "0.188961954644",
+      "n_Z": 879,
+      "eps_half_D17": "0.132097949860",
+      "model_mean": "0.0973169327686",
+      "ame_mean": "0.343193129329",
+      "sum_eps_model": "0.229414882629",
+      "sum_over_ame": "0.668471665144",
+      "sum_N_over_ame_N": "0.825152302877",
+      "sum_Z_over_ame_Z": "0.618108386173",
+      "model_ZminusN": "0.183290043750",
+      "ame_ZminusN": "0.352460363345"
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor"
+}

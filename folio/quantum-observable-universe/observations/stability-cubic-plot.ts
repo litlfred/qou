@@ -15,7 +15,7 @@ export default remark({
   uses: [
     "rem:diophantine-valley",
     "prop:beta-stability",
-    "prop:neutron-prediction-comparison",
+    "rem:neutron-prediction-comparison",
   ],
   computation: {
     engine: "python",

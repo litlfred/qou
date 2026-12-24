@@ -58,7 +58,7 @@ Archimedean (ℝ), but `strictConcaveOn_of_segments` is stated over an arbitrary
 module.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Set
 
@@ -145,7 +145,7 @@ section AffineMap
 -- sits at exactly the generality of the non-strict version it completes.
 -- (`OrderedSemiring` / `OrderedAddCommMonoid` are deprecated at the pinned rev and
 -- no longer resolve as instance binders.)
-variable {𝕜 E F β : Type*} [Field 𝕜] [LinearOrder 𝕜] [AddCommGroup E] [AddCommGroup F]
+variable {𝕜 E F β : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [AddCommGroup E] [AddCommGroup F]
   [AddCommMonoid β] [PartialOrder β] [Module 𝕜 E] [Module 𝕜 F] [SMul 𝕜 β]
 
 /-- **Strict concavity survives precomposition by an *injective* affine map.**
@@ -203,4 +203,4 @@ theorem StrictConcaveOn.restrict_segment {S : Set E} {f : E → ℝ}
 
 end Restrict
 
-end QOU.MathlibExt
+end MathlibExt

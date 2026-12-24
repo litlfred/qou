@@ -13,8 +13,10 @@ $$
 3. *The total binding energy is exactly $4 \times \mathfrak{E}_{\mathrm{bind}}^{CH}$.*
 
 *The LP dual shadow prices:*
-- *$y_{CH}$: marginal value of one C--H bond = single-bond dissociation energy*
+- *$y_{CH}$: marginal value of one C--H bond, the model's counterpart of the single-bond dissociation energy*
 - *$y_{HH}$: repulsion penalty per H--H pair (6 pairs total)*
 - *$y_{\mathrm{sym}}$: symmetry premium — the $S_4$-symmetric arrangement is lower in $\Phi_1$ than any asymmetric alternative*
 
 *The symmetry premium $y_{\mathrm{sym}} > 0$ is the braid-theoretic origin of the **regular tetrahedron**. Breaking $S_4$ symmetry (e.g., compressing one H--C--H angle) costs $\Phi_1$ through increased H--H repulsion.*
+
+**What is proved and what is conjectured.** Once every C--H bond has the same energy, the total binding energy is four times that energy; this step is unconditional. The conjecture is that the $S_4$-symmetric ordering is the minimiser and that the symmetry premium is positive.

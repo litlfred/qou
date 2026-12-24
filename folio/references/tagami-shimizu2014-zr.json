@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tagami-shimizu2014-zr",
+  "type": "article",
+  "title": "Tetrahedral symmetry in Zr nuclei: calculations of low-energy excitations with Gogny interaction",
+  "author": [
+    {
+      "family": "Tagami",
+      "given": "Shingo"
+    },
+    {
+      "family": "Shimizu",
+      "given": "Yoshifumi R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1410.6540",
+  "note": "Referenced source (text withheld, fair use): library/tagami-shimizu2014-zr/. Uploaded copy: 1410.6540v1.pdf."
+}

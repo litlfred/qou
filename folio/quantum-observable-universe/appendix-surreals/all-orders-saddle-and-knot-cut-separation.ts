@@ -15,7 +15,7 @@ export default theorem({
     "hyperbolic-volume",
   ],
   lean: {
-    ref: "qou:QOU.Core.AllOrdersSaddleAndGenericKnotCuts.five_canonical_knots_pairwise_nonisomorphic",
+    ref: "qou:QOU.Core.AllOrdersSaddleAndGenericKnotCuts.all_orders_saddle_and_knot_cut_separation",
     validation: "leanok",
   },
   computation: {

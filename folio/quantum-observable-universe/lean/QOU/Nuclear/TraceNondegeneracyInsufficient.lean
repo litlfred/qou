@@ -107,7 +107,7 @@ namespace QOU.QBeta.TraceNondegeneracyInsufficient
 open QOU.QBeta.TemperleyLiebTower
 
 /-- The ε-coefficient of a dual number, as a linear functional. -/
-noncomputable def epsCoeff : DualNumber ℚ →ₗ[ℚ] ℚ where
+def epsCoeff : DualNumber ℚ →ₗ[ℚ] ℚ where
   toFun x := TrivSqZeroExt.snd x
   map_add' _ _ := rfl
   map_smul' _ _ := rfl

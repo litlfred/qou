@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-standard-part-functor"
   ],
   "cites": [
-    "references/robinson1966"
+    "references/robinson1966",
+    "references/codata2022"
   ],
   "tags": [
     "archimedean-bridge",

@@ -1,0 +1,12 @@
+done A 265 0 265
+done A 242 25 265
+done A 217 50 265
+done A 191 75 265
+done A 167 100 265
+done A 142 125 265
+done A 115 150 265
+done A 92 175 265
+done A 67 200 265
+done A 45 225 265
+done A 16 250 265
+wrote 2717

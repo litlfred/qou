@@ -1,13 +1,12 @@
 import MathlibExt.MatrixSemisimple
 import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
-namespace QOU.MathlibExt.EndSemisimpleGeneral
+namespace EndSemisimpleGeneral
 
 /-- **`IsSemisimpleRing (Module.End R M)` for any finite semisimple module** —
 Mathlib's `proof_wanted IsSemisimpleRing.module_end`, in full.
 
-`MathlibExt.EndSemisimple.isSemisimpleRing_end` covers `M` a
-finite-dimensional vector space over a **field**. This is the general
+A finite-dimensional vector space over a field is a special case. This is the general
 statement, with the same hypotheses the `proof_wanted` carries.
 
 Three steps, each already available:
@@ -37,4 +36,4 @@ noncomputable instance instIsSemisimpleRing_end_of_isSemisimpleModule
     exact MatrixSemisimple.instIsSemisimpleRing_matrix
   exact e.symm.isSemisimpleRing
 
-end QOU.MathlibExt.EndSemisimpleGeneral
+end EndSemisimpleGeneral

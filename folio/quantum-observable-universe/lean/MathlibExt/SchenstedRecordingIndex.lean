@@ -35,7 +35,7 @@ given `Q` — inverting `qAppendSteps` — is the next step, and `rskPair` bijec
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- **Write a timestamp at the end of a row.** `qAppend Q i s` appends `s` to `Q`'s row `i`,
 reading rows with `headD`/`tail` exactly as `insertRec` does — so a row index past the end creates
@@ -100,4 +100,4 @@ theorem insertWordRec_snd_eq_qAppendSteps (w : List ℕ) :
     (insertWordRec w).2 = qAppendSteps [] (rowIndices [] w) 0 :=
   insertWordRecAux_snd_eq_qAppendSteps w 0 [] [] rfl
 
-end QOU.Mathlib.Schensted
+end Schensted

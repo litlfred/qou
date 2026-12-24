@@ -25,28 +25,48 @@ experimental data. NOT part of the formal proof chain.
 See `GroundRingAnnotations.lean`.
 -/
 
--- When built as part of the QOU Lean project, uncomment:
--- import QOU.Archimedean.shell_closure_normal_form
--- which provides IsNormalForm and division_terminates_unique.
---
--- Content-object .lean files are not yet wired into lakefile.toml,
--- so we forward-declare the shared axiom for standalone checking.
+-- Content-object .lean files cannot import each other, so the normal-form
+-- predicate of shell-closure-normal-form.lean is copied below.
 
 namespace QOU.Archimedean
 
-/-- Forward declaration — see shell-closure-normal-form.lean for the
-    full structure definition with no_squares, no_far_comm, no_yang_baxter. -/
--- Ref: [bergman1978] https://doi.org/10.1016/0001-8708(78)90010-5 (Gröbner-Shirshov normal form predicate); cf. [unital-groebner-bases:thm:ugb-main-theorem]
-axiom IsNormalForm (support : List (List ℕ)) : Prop
+/- 2026-12-07 (owner card "Restate on real definitions"; bean qou-zfhp): the two
+   forward declarations here were `axiom IsNormalForm … : Prop` (an uninterpreted
+   predicate) and `axiom division_terminates_unique`. They are replaced by the real
+   predicate, copied verbatim from `shell-closure-normal-form.lean` (content-block
+   siblings cannot import each other), and by the theorem that file proves. -/
 
-/-- Forward declaration — the Gröbner division algorithm terminates and
-    produces a unique normal form remainder.  Justified by
-    [unital-groebner-bases:thm:ugb-main-theorem]. -/
--- Ref: [bergman1978] https://doi.org/10.1016/0001-8708(78)90010-5 Thm 1.2 (GS division terminates with unique normal form); cf. [unital-groebner-bases:thm:ugb-main-theorem]
-axiom division_terminates_unique (n : ℕ) (q : ℝ) (hq : q > 1) :
-  ∀ elem : List (List ℕ × ℝ),
-  ∃ nf : List (List ℕ × ℝ),
-  IsNormalForm (nf.map Prod.fst)
+/-- A Hecke element is in normal form if every word in its support
+    is a reduced word: no σᵢ², no YB-reducible triples, no unsorted
+    far-commutativity pairs. -/
+-- Ref: [unital-groebner-bases:def:groebner-basis]
+structure IsNormalForm (support : List (List ℕ)) : Prop where
+  /-- No word contains σᵢσᵢ (Hecke reducible). -/
+  no_squares : ∀ w ∈ support, ∀ i, (hi : i + 1 < w.length) →
+    w.get ⟨i, Nat.lt_of_succ_lt hi⟩ ≠ w.get ⟨i + 1, hi⟩
+  /-- No word contains σᵢσⱼ with i > j, |i-j| ≥ 2 (far-comm reducible). -/
+  no_far_comm : ∀ w ∈ support, ∀ i, (hi : i + 1 < w.length) →
+    let a := w.get ⟨i, Nat.lt_of_succ_lt hi⟩
+    let b := w.get ⟨i + 1, hi⟩
+    (a > b ∧ a - b ≥ 2) → False
+  /-- No word contains σᵢσ_{i±1}σᵢ that is YB-reducible to a lex-smaller triple. -/
+  no_yang_baxter : ∀ w ∈ support, ∀ i, (hi : i + 2 < w.length) →
+    let a := w.get ⟨i, Nat.lt_of_succ_lt (Nat.lt_of_succ_lt hi)⟩
+    let b := w.get ⟨i + 1, Nat.lt_of_succ_lt hi⟩
+    let c := w.get ⟨i + 2, hi⟩
+    (a = c ∧ (a = b + 1 ∨ b = a + 1) ∧ (a, b, a) > (b, a, b)) → False
+
+/-- The Gröbner division step, as stated in `shell-closure-normal-form.lean`, where it
+    is proved the same way. The conclusion does not mention `elem`, so it says only
+    that *some* normal-form support exists, and the empty support is one. The
+    intended content (the remainder of `elem` is in normal form, and it is unique)
+    needs the division algorithm itself and is open in Lean (bean `qou-n2un`). -/
+-- Ref: [bergman1978] https://doi.org/10.1016/0001-8708(78)90010-5 Thm 1.2; cf. [unital-groebner-bases:thm:ugb-main-theorem]
+theorem division_terminates_unique (_n : ℕ) (_q : ℝ) (_hq : _q > 1) :
+    ∀ _elem : List (List ℕ × ℝ),
+    ∃ nf : List (List ℕ × ℝ),
+    IsNormalForm (nf.map Prod.fst) :=
+  fun _ => ⟨[], ⟨by simp, by simp, by simp⟩⟩
 
 -- ═══════════════════════════════════════════════════════════════════
 -- PART 0: Chebyshev crossing coefficients for T_{2,n}

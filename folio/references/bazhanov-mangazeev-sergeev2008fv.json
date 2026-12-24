@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bazhanov-mangazeev-sergeev2008fv",
+  "type": "article-journal",
+  "title": "Exact solution of the Faddeev-Volkov model",
+  "author": [
+    {
+      "family": "Bazhanov",
+      "given": "Vladimir V."
+    },
+    {
+      "family": "Mangazeev",
+      "given": "Vladimir V."
+    },
+    {
+      "family": "Sergeev",
+      "given": "Sergey M."
+    }
+  ],
+  "container-title": "Physics Letters A",
+  "volume": "372",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0706.3077",
+  "note": "arXiv:0706.3077v2 (10 Jul 2007); journal ref Phys. Lett. A372 (2008) 1547-1550 as recorded in library/arxiv-0706.3077v2/licence.json (not re-checked at the publisher). ACCESS: light ingest; a derived KG of this paper is already held at library/arxiv-0706.3077v2 (owner route, fair use); PDF not committed. Faddeev-Volkov model: Ising-type lattice model with continuous spins, modular double of U_q(sl2), c to infinity Thurston discrete Riemann maps, c to 1 Zamolodchikov fishing-net."
+}

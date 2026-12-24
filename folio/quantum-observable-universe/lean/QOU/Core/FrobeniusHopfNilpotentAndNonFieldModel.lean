@@ -378,8 +378,13 @@ def model (A : Obj R) : QOU.FrobeniusHopfData (Obj R) where
   antipode_anti_comul := hom_ext (by simp; idem_ring)
   antipode_unit := hom_ext (by simp; idem_ring)
   antipode_counit := hom_ext (by simp; idem_ring)
-  antipode_involutive := hom_ext (by simp; idem_ring)
   antipode_frobeniusForm := hom_ext (by simp; idem_ring)
+
+/-- `S ∘ S = 𝟙` holds on this model: a theorem about it, no longer an aether axiom
+    (axiom 5 of `def:frobenius-hopf-aether` dropped, owner 2026-12-05). -/
+theorem model_antipode_involutive (A : Obj R) :
+    (model A).antipode ≫ (model A).antipode = 𝟙 (model A).obj :=
+  hom_ext (by simp [model]; idem_ring)
 
 
 @[simp] theorem v_unitCounit (A : Obj R) : v (model A).unitCounit = A.e := by

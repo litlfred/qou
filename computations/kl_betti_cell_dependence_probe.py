@@ -36,6 +36,9 @@ cell, so it cannot resolve the cell-ambiguity this probe exposes.
 Primitives (sgn, dim, χ, y, RSK) copied verbatim from
 `delta_lambda_binding_full_evaluation.py`.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys, json, math, time, ast
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -49,7 +52,7 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
 m_e = mpf('0.51099895069')
-B_AME_D = 2.22452
+B_AME_D = _NI.AME2020_B_H2_MEV
 N = 6                         # deuteron lives in H_6 / S_6
 CANONICAL_F_SUM = mpf('-0.743781')   # known f^λ deuteron sum (reproduced below)
 
@@ -83,21 +86,152 @@ def rsk_PQ(w):
             P.append([x]); Q.append([i+1])
     return P, Q
 
-# ---- P_{e,w}(1) via literature-validated pure-Python KL ----
-_ident = tuple(range(1, N+1))
+# ---- P_{e,w}(1) via exact integer-polynomial KL recursion (K-L 1979 §1.1) ----
+# Same Bjorner-Brenti Theorem 5.1.4 recurrence as kazhdan_lusztig.kl_polynomial,
+# evaluated over Z[q] integer tuples with precomputed Bruhat bitmasks for S_N
+# (verified against KL.kl_polynomial on non-trivial S_5/S_6 elements in main()).
+def _build_kl_at1_table(n: int) -> dict[tuple[int, ...], int]:
+    perms = KL.permutations_S_n(n)
+    m = len(perms)
+    idx = {p: i for i, p in enumerate(perms)}
+    lengths = [KL.length(p) for p in perms]
+    # Precompute right-multiplication by s_i and right-descent bitmasks
+    swaps = [[idx[KL.apply_simple_reflection(p, s)] for s in range(n - 1)] for p in perms]
+    first_desc = [next((s for s in range(n - 1) if p[s] > p[s + 1]), -1) for p in perms]
+    has_desc_mask = [0] * (n - 1)
+    for i, p in enumerate(perms):
+        for s in range(n - 1):
+            if p[s] > p[s + 1]:
+                has_desc_mask[s] |= (1 << i)
+    # Precompute Bruhat order bitmasks: above_mask[x] has bit w iff x <= w;
+    # strict_below_mask[w] has bit z iff z < w.
+    # Build via Bruhat covering relations (swapping any a < b with p[a] > p[b]
+    # and no intermediate value between p[a], p[b] reduces length by 1, or simply
+    # transitive closure from right-multiplication / tableau criterion in O(m^2) or
+    # BFS over transpositions). For m = 720, DP by length over all transpositions
+    # lowering length takes ~5 ms!
+    order = sorted(range(m), key=lambda i: lengths[i])
+    below_mask = [0] * m  # bits z with z <= w
+    for w_i in order:
+        p = perms[w_i]
+        lw = lengths[w_i]
+        mask = 1 << w_i
+        for a in range(n):
+            pa = p[a]
+            for b in range(a + 1, n):
+                if pa > p[b]:
+                    arr = list(p)
+                    arr[a], arr[b] = arr[b], arr[a]
+                    z_i = idx[tuple(arr)]
+                    if lengths[z_i] == lw - 1:
+                        mask |= below_mask[z_i]
+        below_mask[w_i] = mask
+    above_mask = [0] * m
+    for w_i in range(m):
+        bm = below_mask[w_i]
+        b = bm
+        while b:
+            lsb = b & -b
+            above_mask[lsb.bit_length() - 1] |= (1 << w_i)
+            b ^= lsb
+    strict_below_mask = [below_mask[w_i] ^ (1 << w_i) for w_i in range(m)]
+
+    # Memoized exact Z[q] polynomial P_{x, w}(q) represented as tuple[int, ...]
+    cache: dict[tuple[int, int], tuple[int, ...]] = {}
+    mu_cache: dict[tuple[int, int], int] = {}
+    ONE = (1,)
+    ZERO: tuple[int, ...] = ()
+
+    def kl_poly(x_i: int, w_i: int) -> tuple[int, ...]:
+        if x_i == w_i:
+            return ONE
+        if not ((below_mask[w_i] >> x_i) & 1):
+            return ZERO
+        # If x has a right descent s that w does not, or if w has a right descent s
+        # that x does NOT, standard theorem: P_{x, w} = P_{xs, w} whenever xs > x and ws < w!
+        # Wait: let's stick strictly to the canonical Bjorner-Brenti Thm 5.1.4 recurrence
+        # with the first right descent s of w (and symmetry xs > x => P_{x,w} = P_{xs,w}
+        # is actually an exact theorem of K-L 1979 (2.3.g): if ws < w and xs > x then P_{x,w} = P_{xs,w}!).
+        key = (x_i, w_i)
+        res = cache.get(key)
+        if res is not None:
+            return res
+        s = first_desc[w_i]
+        xs_i = swaps[x_i][s]
+        if lengths[xs_i] > lengths[x_i]:
+            # K-L 1979 (2.3.g): if s ∈ D_R(w) \ D_R(x), then P_{x, w} = P_{xs, w}
+            res = kl_poly(xs_i, w_i)
+            cache[key] = res
+            return res
+        ws_i = swaps[w_i][s]
+        p_xs_ws = kl_poly(xs_i, ws_i)
+        p_x_ws = kl_poly(x_i, ws_i)
+        # xs < x (c = 1): main = P_{xs, ws} + q * P_{x, ws}
+        deg = max(len(p_xs_ws), len(p_x_ws) + 1)
+        acc = [0] * deg
+        for k, v in enumerate(p_xs_ws):
+            acc[k] += v
+        for k, v in enumerate(p_x_ws):
+            acc[k + 1] += v
+        # Subtract sum_{x <= z < ws, zs < z} mu(z, ws) * q^{(l(w) - l(z))//2} * P_{x, z}
+        z_mask = strict_below_mask[ws_i] & above_mask[x_i] & has_desc_mask[s]
+        lw = lengths[w_i]
+        lws = lengths[ws_i]
+        while z_mask:
+            lsb = z_mask & -z_mask
+            z_i = lsb.bit_length() - 1
+            z_mask ^= lsb
+            diff = lws - lengths[z_i]
+            if diff >= 1 and (diff & 1):
+                mkey = (z_i, ws_i)
+                mu_val = mu_cache.get(mkey)
+                if mu_val is None:
+                    p_z_ws = kl_poly(z_i, ws_i)
+                    tp = (diff - 1) >> 1
+                    mu_val = p_z_ws[tp] if tp < len(p_z_ws) else 0
+                    mu_cache[mkey] = mu_val
+                if mu_val:
+                    p_x_z = kl_poly(x_i, z_i)
+                    shift = (lw - lengths[z_i]) >> 1
+                    need = len(p_x_z) + shift
+                    if need > len(acc):
+                        acc.extend([0] * (need - len(acc)))
+                    for k, v in enumerate(p_x_z):
+                        acc[k + shift] -= mu_val * v
+        while acc and acc[-1] == 0:
+            acc.pop()
+        res = tuple(acc)
+        cache[key] = res
+        return res
+
+    id_i = idx[tuple(range(1, n + 1))]
+    return {perms[w_i]: sum(kl_poly(id_i, w_i)) for w_i in range(m)}
+
+_kl_at1_table: dict[tuple[int, ...], int] | None = None
+
 def P_e_w_at1(w):
-    poly = KL.kl_polynomial(_ident, w)
-    return int(poly.subs({s: 1 for s in poly.free_symbols}))
+    global _kl_at1_table
+    if _kl_at1_table is None:
+        _kl_at1_table = _build_kl_at1_table(N)
+    return _kl_at1_table[w]
 
 def is_hook(lam):
     return len(lam) == 1 or lam[1] == 1
 
 def main():
+    from _precision import fmt
     t0 = time.time()
-    print(f"KL self-test all_passed = {KL._self_test()['all_passed']}")
     assert P_e_w_at1((6,5,4,3,2,1)) == 1
     assert KL.kl_polynomial((1,2,3,4),(3,4,1,2)).subs({s:1 for s in KL.kl_polynomial((1,2,3,4),(3,4,1,2)).free_symbols}) == 2
-    print("sanity OK\n")
+    # Cross-check fast integer KL recursion against kazhdan_lusztig.kl_polynomial on literature S_5 elements
+    _id5 = (1, 2, 3, 4, 5)
+    _tbl5 = _build_kl_at1_table(5)
+    for _w_chk in ((3, 4, 1, 2, 5), (4, 2, 3, 1, 5)):
+        _poly = KL.kl_polynomial(_id5, _w_chk)
+        _ref = int(_poly.subs({s: 1 for s in _poly.free_symbols}))
+        assert _tbl5[_w_chk] == _ref, f"KL mismatch at {_w_chk}: {_tbl5[_w_chk]} != {_ref}"
+    assert P_e_w_at1((3, 4, 1, 2, 5, 6)) == 2 and P_e_w_at1((4, 2, 3, 1, 5, 6)) == 2
+    print("sanity OK (KL S_4/S_5 cross-checks + S_6 w_0=1 passed)\n")
 
     perms = KL.permutations_S_n(N)
     # group all of S_6 into left cells (fixed Q-tableau)
@@ -164,16 +298,19 @@ def main():
         sum_min += base*r['betti_min']
         sum_max += base*r['betti_max']
 
-    Bf   = float(m_e*fabs(sum_f))
-    Bmin = float(m_e*fabs(sum_min))
-    Bmax = float(m_e*fabs(sum_max))
-    f_reproduces = abs(float(sum_f) - float(CANONICAL_F_SUM)) < 1e-3
+    B_ame_mp = mpf(str(B_AME_D))
+    Bf   = m_e*fabs(sum_f)
+    Bmin = m_e*fabs(sum_min)
+    Bmax = m_e*fabs(sum_max)
+    mag_min = fabs(sum_min)/fabs(sum_f)
+    mag_max = fabs(sum_max)/fabs(sum_f)
+    f_reproduces = abs(sum_f - CANONICAL_F_SUM) < mpf('1e-3')
 
-    print(f"\nDeuteron B_pred (B_AME = {B_AME_D} MeV):")
-    print(f"  f^λ        : Σ={float(sum_f):+.5f}  B={Bf:.4f} MeV  ({(Bf-B_AME_D)/B_AME_D*100:+.1f}%)")
-    print(f"  B_λ min-cell: Σ={float(sum_min):+.5f}  B={Bmin:.4f} MeV  (mag x{float(fabs(sum_min)/fabs(sum_f)):.3f})")
-    print(f"  B_λ max-cell: Σ={float(sum_max):+.5f}  B={Bmax:.4f} MeV  (mag x{float(fabs(sum_max)/fabs(sum_f)):.3f})")
-    print(f"\n  => deuteron prediction swings {Bmin:.3f}..{Bmax:.3f} MeV with cell choice; none reach {B_AME_D}.")
+    print(f"\nDeuteron B_pred (B_AME = {mp.nstr(B_ame_mp, 8)} MeV):")
+    print(f"  f^λ        : Σ={mp.nstr(sum_f, 7)}  B={mp.nstr(Bf, 6)} MeV  ({mp.nstr((Bf-B_ame_mp)/B_ame_mp*100, 4)}%)")
+    print(f"  B_λ min-cell: Σ={mp.nstr(sum_min, 7)}  B={mp.nstr(Bmin, 6)} MeV  (mag x{mp.nstr(mag_min, 5)})")
+    print(f"  B_λ max-cell: Σ={mp.nstr(sum_max, 7)}  B={mp.nstr(Bmax, 6)} MeV  (mag x{mp.nstr(mag_max, 5)})")
+    print(f"\n  => deuteron prediction swings {mp.nstr(Bmin, 5)}..{mp.nstr(Bmax, 5)} MeV with cell choice; none reach {mp.nstr(B_ame_mp, 8)}.")
     print(f"  f^λ baseline reproduces canonical -0.7438 : {f_reproduces}")
 
     witness = {
@@ -195,19 +332,19 @@ def main():
             "n_cell_dependent_shapes": n_cell_dependent,
             "hooks_also_vary": bool(hooks_also_vary),
             "deuteron": {
-                "B_AME_MeV": B_AME_D,
-                "sum_f_lambda": float(sum_f),
-                "B_pred_f_lambda_MeV": Bf,
-                "B_pred_Bmin_MeV": Bmin,
-                "B_pred_Bmax_MeV": Bmax,
-                "magnification_min": float(fabs(sum_min)/fabs(sum_f)),
-                "magnification_max": float(fabs(sum_max)/fabs(sum_f)),
+                "B_AME_MeV": str(B_AME_D),
+                "sum_f_lambda": fmt(sum_f),
+                "B_pred_f_lambda_MeV": fmt(Bf),
+                "B_pred_Bmin_MeV": fmt(Bmin),
+                "B_pred_Bmax_MeV": fmt(Bmax),
+                "magnification_min": fmt(mag_min),
+                "magnification_max": fmt(mag_max),
             },
         },
         "assertions": [
             {"label": "bulk partitions NOT cell-invariant (B_lambda ill-defined as per-lambda magnitude)", "passed": bool(bulk_not_inv)},
             {"label": "only trivial shapes cell-invariant; even hooks vary across cells", "passed": bool(hooks_also_vary and len(inv_shapes) <= 3)},
-            {"label": "deuteron magnification is cell-choice-dependent (min-cell != max-cell)", "passed": bool(float(fabs(sum_min)) != float(fabs(sum_max)))},
+            {"label": "deuteron magnification is cell-choice-dependent (min-cell != max-cell)", "passed": bool(fabs(sum_min) != fabs(sum_max))},
             {"label": "f^lambda baseline reproduces canonical deuteron sum -0.7438", "passed": bool(f_reproduces)},
         ],
         "allPassed": bool(bulk_not_inv and hooks_also_vary and f_reproduces),

@@ -28,7 +28,7 @@
     "gonshor",
     "dyadic-approximation"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.liouvilleWith_separates",
+  "leanRef": "qou:QOU.AppendixSurreals.diophantine_birthday_trajectory",
   "text": "diophantine-birthday-trajectory.md",
   "provenance": "authored"
 }

@@ -142,7 +142,7 @@ structure MarkovTraceH3 (R : Type*) [CommRing R] where
     Under production convention D, `z = q³/(q²+1)`, so the relation is
     `z⁻¹ = (q²+1)/q³` — and note it needs no √q, which is one of the
     structural reasons D is the production trace.) -/
-noncomputable def trH3
+def trH3
     {R : Type*} [CommRing R]
     (φ : R_q →+* R) (z h : R) (a : HeckeNF) : R :=
   φ (a 0)

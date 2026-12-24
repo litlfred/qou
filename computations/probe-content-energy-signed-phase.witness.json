@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-06-22T14:23:16.761245+00:00",
-  "commitSha": "858f41202339ad977e9ea3a8352ffaeea3b40863",
+  "computedAt": "2026-12-23T02:55:43.375602+00:00",
+  "commitSha": "0170730070073a537ea20fe5dc618a3bc023e208",
   "assertions": [
     {
       "name": "no_content_energy_phase_weight_jointly_closes",
@@ -10,15 +10,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "best content_sq joint (max of abs-worst, |T/³He diff|) = 152.3%; no content-energy×phase weight jointly closes absolute + difference to 5%."
+      "source": "best content_sq joint (max of abs-worst, |T/³He diff|) = 79.91%; no content-energy×phase weight jointly closes absolute + difference to 5%."
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 17,
   "computation": "probe-content-energy-signed-phase",
   "scriptFile": "probe_content_energy_signed_phase.py",
-  "scriptHash": "eeb359e741df",
-  "scriptCommitSha": "b3c73c01b07e02b932f7ee9075ccd484af33775b",
+  "scriptHash": "b28e3d463360",
+  "scriptCommitSha": "0170730070073a537ea20fe5dc618a3bc023e208",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,74 +26,82 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probe_content_energy_signed_phase.py"
+    ],
+    "reproduce": "python3 -u computations/probe_content_energy_signed_phase.py"
   },
   "description": "EXPLORATORY: (1) which content-energy (|content|, content², Casimir) matches the binding A-growth 12.72; (2) content-energy × |Δθ_λ| (optionally × y_λ) joint test of absolute binding + T/³He difference on D/T/³He/⁴He. Searches whether w_λ^bind = content-energy × phase closes both. Δ_λ / A≥3-absolute remains open.",
   "data": {
     "content_energy_A_growth": {
       "abs_content": {
-        "S4_over_SD": 22.54,
-        "abs_diff_from_12.72": 9.819999999999999
+        "S4_over_SD": "22.54",
+        "abs_diff_from_12.72": "9.82036846015192"
       },
       "content_sq": {
-        "S4_over_SD": 36.75,
-        "abs_diff_from_12.72": 24.03
+        "S4_over_SD": "36.75",
+        "abs_diff_from_12.72": "24.0303684601519"
       },
       "casimir_c(c+1)": {
-        "S4_over_SD": 36.75,
-        "abs_diff_from_12.72": 24.03
+        "S4_over_SD": "36.75",
+        "abs_diff_from_12.72": "24.0303684601519"
       }
     },
     "joint_weights": {
       "abs_content": {
-        "worst_abs_err": 0.19933881818657712,
-        "t_he3_diff_err": -1.9009990642284287,
-        "joint": 1.9009990642284287,
+        "worst_abs_err": "1.9322817929190536135777307767",
+        "t_he3_diff_err": "-0.694765538888441585671990357515",
+        "joint": "1.9322817929190536135777307767",
         "per_isotope": {
-          "D": -0.03522440581213694,
-          "T": -0.19933881818657712,
-          "3He": -0.030947478579643403,
-          "4He": 0.016509631138680383
+          "D": "1.9322817929190536135777307767",
+          "T": "0.0167358098555242838003398657135",
+          "3He": "0.0871439101363071551937953276703",
+          "4He": "-0.0456855220120581382889493045514"
         }
       },
       "content_sq": {
-        "worst_abs_err": 0.46451364984970017,
-        "t_he3_diff_err": -1.5225413004137274,
-        "joint": 1.5225413004137274,
+        "worst_abs_err": "0.485007519819317590238439255978",
+        "t_he3_diff_err": "-0.79906365252757352831616958572",
+        "joint": "0.79906365252757352831616958572",
         "per_isotope": {
-          "D": -0.46451364984970017,
-          "T": -0.40475435124529496,
-          "3He": -0.29414141179193326,
-          "4He": 0.03724564469651829
+          "D": "0.485007519819317590238439255978",
+          "T": "-0.30077668758099935176260528516",
+          "3He": "-0.251467661451253914402758873254",
+          "4He": "0.0276835232433550969292315536262"
         }
       },
       "abs_content*y": {
-        "worst_abs_err": 3.397963634543897,
-        "t_he3_diff_err": -0.9568551005246065,
-        "joint": 3.397963634543897,
+        "worst_abs_err": "2.78109132006442830393182780434",
+        "t_he3_diff_err": "-2.73642969517895704365671493356",
+        "joint": "2.78109132006442830393182780434",
         "per_isotope": {
-          "D": 3.397963634543897,
-          "T": -0.2667986078289046,
-          "3He": -0.19851262801608494,
-          "4He": -0.9324886729273056
+          "D": "2.78109132006442830393182780434",
+          "T": "0.0832682730146334042265474171046",
+          "3He": "0.362297367838647573833536161581",
+          "4He": "-0.874404549181724345837853965525"
         }
       },
       "content_sq*y": {
-        "worst_abs_err": 3.189831174652892,
-        "t_he3_diff_err": -0.7524441620406157,
-        "joint": 3.189831174652892,
+        "worst_abs_err": "1.65263634669274296680339451364",
+        "t_he3_diff_err": "-3.05881905469476655598248395143",
+        "joint": "3.05881905469476655598248395143",
         "per_isotope": {
-          "D": 3.189831174652892,
-          "T": 0.17421053607530756,
-          "3He": 0.2659095848905793,
-          "4He": -0.8520915134211915
+          "D": "1.65263634669274296680339451364",
+          "T": "0.387847987476541713781186478978",
+          "3He": "0.72892011498278606840668876094",
+          "4He": "-0.784210322674171152872334987412"
         }
       }
     },
     "best_weight": "content_sq",
-    "target_A_growth": 12.72
+    "target_A_growth": "12.719631539848084"
   }
 }

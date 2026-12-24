@@ -26,7 +26,7 @@
     "categorical-trace",
     "mass"
   ],
-  "leanRef": "qou:QOU.MassTheory.cat_eigenspace_decomposition",
+  "leanRef": "qou:QOU.TopologicalMass.cat_eigenspace_decomposition",
   "text": "topological-mass-cat-eigenspace.md",
   "provenance": "authored"
 }

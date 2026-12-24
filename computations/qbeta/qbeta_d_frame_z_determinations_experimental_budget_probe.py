@@ -125,12 +125,22 @@ QB_ERR = mp.mpf(str(C.Q_BETA_MEV_ERR))
 # it is perturbed below. Reconstructing F rather than re-deriving it costs ~1.5e-8
 # absolute on z_decay -- 0.02 sigma against a 0.386 gap, and asserted as a
 # tolerance rather than assumed away.
-F_REQUIRED_TRM = mp.mpf("1.75923699054610623")
+_ADMISSIBLE_BASE_W = json.loads(
+    (HERE / "qbeta-d-frame-admissible-base-correction-search.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+_REQ_MARKOV_W = json.loads(
+    (HERE / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+F_REQUIRED_TRM = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_trM"]))
 
 # Committed values this probe must reproduce before its bars mean anything.
 COMMITTED_Z_CAP = mp.mpf("0.6126880506382724")
 COMMITTED_Z_MASS = mp.mpf("0.6128126508361218")
-COMMITTED_Z_DECAY = mp.mpf("0.998500302563013")
+COMMITTED_Z_DECAY = mp.mpf(str(_REQ_MARKOV_W["data"]["required"]["tr_M base"]["z_required"]))
 K_WALL_PCT = mp.mpf("6.31")          # Step 14: closest parameter-free K correction
 
 
@@ -176,7 +186,7 @@ def determinations(r_mu, r_p, me, qb) -> dict:
     # --- mass: the measured m_p read back through the symbolic trace ---
     b2, b3 = q0 + 1 / q0, q0 ** 2 + 1 + 1 / q0 ** 2
     trM_req = ((r_p / 2 + 6) / r_mu) / (b2 * b3 / q0 ** 3)
-    z_mass = mp.findroot(lambda zz: F_TR(q0, zz) - trM_req, z_cap)
+    z_mass = mp.findroot(lambda zz: F_TR(q0, zz) - trM_req, z_cap)  # measured-inverse: trM_req is read back from the measured m_p
 
     # --- decay: g is AFFINE in z, so the inversion is exact and unique ---
     g_cap = (q0 ** 4 + 1) / (q0 ** 2 + 1) ** 2    # = g(z_D), since y_(1^3) = 0
@@ -441,15 +451,19 @@ def main() -> int:
     }
 
     out = HERE / "qbeta-d-frame-z-determinations-experimental-budget.witness.json"
-    with open(out, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="sympy+mpmath",
-            q0_anchor="muon",
-            q0_value=mp.nstr(base["q0"], 30))
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="sympy+mpmath",
+        q0_anchor="muon",
+        q0_value=mp.nstr(base["q0"], 30))
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if all_passed else 1
 

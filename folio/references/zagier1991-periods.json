@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zagier1991-periods",
+  "type": "article-journal",
+  "title": "Periods of modular forms and Jacobi theta functions",
+  "author": [
+    {
+      "family": "Zagier",
+      "given": "Don"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "container-title": "Inventiones Mathematicae",
+  "volume": "104",
+  "page": "449-465",
+  "DOI": "10.1007/BF01245085",
+  "note": "Title, journal, year and DOI checked against search results (Springer DOI link, EuDML 143891) 2026-12-04; full text not reachable from the sandbox. Source of the rational Eisenstein period function used in MathlibExt.DividedPowerSL2Tower."
+}

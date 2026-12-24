@@ -55,7 +55,7 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- **Insertion above the whole row appends.** If every entry is `≤ x`, `rowInsert` finds nothing
 to bump and puts `x` at the end. -/
@@ -235,4 +235,4 @@ theorem insert_uninsert : ∀ (T : List (List ℕ)) (i : ℕ), RowsSorted T → 
               simp only
               rw [htail]
 
-end QOU.Mathlib.Schensted
+end Schensted

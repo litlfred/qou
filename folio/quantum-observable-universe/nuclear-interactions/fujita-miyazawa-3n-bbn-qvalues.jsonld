@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fujita-miyazawa-3n-bbn-qvalues",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fujita-miyazawa-3n-bbn-qvalues",
+  "kind": "proposition",
+  "title": "Simplicial three-clique Tjon-line scaling, cleared Fujita--Miyazawa $\\Delta(1232)$ two-pion-exchange propagator positivity and equilateral $S$-wave quartet trace, Ikeda $N_\\alpha$ cluster additivity, and primordial nucleosynthesis mirror-branch $Q$-value identities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-kashiwara-crystal-a3-d3-and-watson-fcc-coulomb",
+    "papers/quantum-observable-universe/blocks/prop-deuteron-and-hall-post-three-body"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fujita-miyazawa-3n-bbn-qvalues"
+  ],
+  "cites": [
+    "references/fujita-miyazawa1957",
+    "references/hall-post1967",
+    "references/machleidt-holinde-elster1987",
+    "references/ericson-weise1988"
+  ],
+  "tags": [
+    "fujita-miyazawa",
+    "three-nucleon-force",
+    "tjon-line",
+    "alpha-cluster",
+    "charge-symmetry-breaking",
+    "big-bang-nucleosynthesis"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FujitaMiyazawaThreeBodyAndBbnQValues.fujita_miyazawa_three_body_and_bbn_qvalues_package",
+  "text": "fujita-miyazawa-3n-bbn-qvalues.md",
+  "provenance": "authored"
+}

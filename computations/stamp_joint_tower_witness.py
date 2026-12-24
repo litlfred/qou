@@ -3,7 +3,7 @@
 
 This is the missing half of a two-step producer, restored as code.
 
-`tools/hecke-engine/src/bin/joint-tower-sdp` emits the certificate payload but
+`crates/hecke-engine/src/bin/joint_tower_sdp.rs` emits the certificate payload but
 cannot stamp the corpus's provenance fields: it does not know its own source
 path, the git head, or how `qou_substrate` classifies a q0 anchor. On `main`
 those fields were present anyway --
@@ -35,17 +35,26 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
 
-from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
 
 #: The Rust producer, relative to the repo root. `scriptHash` is the hash of
 #: THIS file, so an edit to the emitter shows up as witness staleness exactly
 #: as it would for a Python producer.
-PRODUCER = ROOT / "tools" / "hecke-engine" / "src" / "bin" / "joint_tower_sdp.rs"
+PRODUCER = ROOT / "crates" / "hecke-engine" / "src" / "bin" / "joint_tower_sdp.rs"
+#: The emitter moved from tools/ to crates/; a stamper pointing at the old path
+#: hashes nothing and writes `scriptCommitSha: "unknown"` (issue #11247).
+assert PRODUCER.is_file(), f"Rust producer not found at {PRODUCER}"
 
 #: The two pins a q0 can legitimately be. Neither is the producer's default.
+#: The muon pin is the CODATA-2022 derivation recorded in
+#: q-pinning-50-digit.witness.json (owner ruling 2026-08-22); the frozen
+#: 1.1099785955573347 was retired then and stays here only so an old witness
+#: is still recognised, under its own name.
 _PINS = {
     "1.1099785827513808": "physical_proton",
-    "1.1099785955573347": "ideal_muon",
+    "1.1099785956427390": "ideal_muon",
+    "1.1099785955573347": "ideal_muon_retired_pin",
 }
 
 
@@ -64,12 +73,12 @@ def q0_anchor_reason(q: float | None, anchor: str) -> str:
                 f"to within 1e-12 relative")
     if q is None:
         return "witness records no q_0_numeric, so no anchor can be resolved"
-    prot = float("1.1099785827513808")
+    prot = float(Q_50_DIGIT_STR)
     ppm = abs(prot - q) / prot * 1e6
     return (
         f"q_0 = {q} matches NEITHER canonical pin: it is {ppm:.0f} ppm from the "
         f"proton pin 1.1099785827513808 and a comparable distance from the muon "
-        f"pin 1.1099785955573347, so it is not an evaluation at either layer. "
+        f"pin 1.1099785956427390, so it is not an evaluation at either layer. "
         f"This is the producer's hardcoded default (--q0), not a substrate "
         f"determination. RESOLVABLE by re-running with `--q0 <pin>`; the "
         f"resulting eigenvalues would move, which is why it is not done "
@@ -120,7 +129,7 @@ def main(argv: list[str]) -> int:
     payload["engine"] = json.loads(path.read_text()).get("engine", "rust")
     payload["scriptFile"] = PRODUCER.name
 
-    path.write_text(json.dumps(payload, indent=2) + "\n")
+    atomic_write_json(path, payload, indent=2)
     print(f"stamped {path.name}")
     print(f"  scriptFile       {payload['scriptFile']}")
     print(f"  scriptHash       {payload['scriptHash']}")

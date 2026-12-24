@@ -24,7 +24,7 @@
     "existence",
     "resolvent"
   ],
-  "leanRef": "qou:QOU.QResolvent.exists",
+  "leanRef": "qou:QOU.QResolventExists.q_resolvent_exists",
   "text": "q-resolvent-exists.md",
   "leanSource": "q-resolvent-exists.lean",
   "provenance": "authored"

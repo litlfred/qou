@@ -1,0 +1,6 @@
+HELD   B1 z_N == q^N/[N], N=2,3,4
+HELD   B2 prediction held: cap 3/4 != singlet share, A=1..4
+HELD   B3 normalised for all tested w
+HELD   B3 positive on all shapes, 0<=w<=1
+HELD   B3 singlet weight positive iff w<1
+B3 note: w is free; no corpus derivation fixes it (not tested, stated).

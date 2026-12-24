@@ -158,96 +158,550 @@ end OneRow
 
 section H2
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
-  (q : K) (σ : A) (hq : q ≠ 0) (h2 : q + q⁻¹ ≠ 0)
-  (hecke : σ * σ = (q - q⁻¹) • σ + 1)
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
+  (q : Kˣ) (σ : A) (h2 : IsUnit ((q : K) + ↑q⁻¹))
+  (hecke : σ * σ = ((q : K) - ↑q⁻¹) • σ + 1)
 
 /-- `P₂ = [2]⁻¹ (σ + q⁻¹)`. -/
-noncomputable def P2 : A := (q + q⁻¹)⁻¹ • (σ + q⁻¹ • (1 : A))
+noncomputable def P2 : A := Ring.inverse ((q : K) + ↑q⁻¹) • (σ + (↑q⁻¹ : K) • (1 : A))
 /-- `Q₂ = [2]⁻¹ (q − σ)`. -/
-noncomputable def Q2 : A := (q + q⁻¹)⁻¹ • (q • (1 : A) - σ)
+noncomputable def Q2 : A := Ring.inverse ((q : K) + ↑q⁻¹) • ((q : K) • (1 : A) - σ)
 
-theorem P2_add_Q2 (h2 : q + q⁻¹ ≠ 0) : P2 q σ + Q2 q σ = 1 := by
+theorem P2_add_Q2 (h2 : IsUnit ((q : K) + ↑q⁻¹)) : P2 q σ + Q2 q σ = 1 := by
   unfold P2 Q2
-  rw [← smul_add, show σ + q⁻¹ • (1 : A) + (q • (1 : A) - σ) = (q + q⁻¹) • (1 : A) by module,
-    smul_smul, inv_mul_cancel₀ h2, one_smul]
+  rw [← smul_add, show σ + (↑q⁻¹ : K) • (1 : A) + ((q : K) • (1 : A) - σ) =
+      ((q : K) + ↑q⁻¹) • (1 : A) by module,
+    smul_smul, Ring.inverse_mul_cancel _ h2, one_smul]
 
-include hq hecke
+include hecke
 
-theorem sigma_P2 : σ * P2 q σ = q • P2 q σ := by
+theorem sigma_P2 : σ * P2 q σ = (q : K) • P2 q σ := by
   unfold P2
   rw [mul_smul_comm, smul_comm, mul_add, hecke, mul_smul_comm, mul_one]
   congr 1
-  rw [smul_add, smul_smul, mul_inv_cancel₀ hq]
+  rw [smul_add, smul_smul, q.mul_inv]
   module
 
-theorem sigma_Q2 : σ * Q2 q σ = (-q⁻¹) • Q2 q σ := by
+theorem sigma_Q2 : σ * Q2 q σ = (-(↑q⁻¹ : K)) • Q2 q σ := by
   unfold Q2
   rw [mul_smul_comm, smul_comm, mul_sub, hecke, mul_smul_comm, mul_one]
   congr 1
-  rw [smul_sub, smul_smul, neg_mul, inv_mul_cancel₀ hq]
+  rw [smul_sub, smul_smul, neg_mul, q.inv_mul]
   module
 
 /-- The Jucys–Murphy element `L₂ = σ²` acts by `q²` on the path `(1) → (2)`. -/
-theorem jm2_P : σ * σ * P2 q σ = q ^ 2 • P2 q σ := by
-  rw [mul_assoc, sigma_P2 q σ hq hecke, mul_smul_comm, sigma_P2 q σ hq hecke, smul_smul, sq]
+theorem jm2_P : σ * σ * P2 q σ = (q : K) ^ 2 • P2 q σ := by
+  rw [mul_assoc, sigma_P2 q σ hecke, mul_smul_comm, sigma_P2 q σ hecke, smul_smul, sq]
 
 /-- `L₂ = σ²` acts by `q⁻²` on the path `(1) → (1,1)`. -/
-theorem jm2_Q : σ * σ * Q2 q σ = (q⁻¹) ^ 2 • Q2 q σ := by
-  rw [mul_assoc, sigma_Q2 q σ hq hecke, mul_smul_comm, sigma_Q2 q σ hq hecke, smul_smul]
+theorem jm2_Q : σ * σ * Q2 q σ = (↑q⁻¹ : K) ^ 2 • Q2 q σ := by
+  rw [mul_assoc, sigma_Q2 q σ hecke, mul_smul_comm, sigma_Q2 q σ hecke, smul_smul]
   congr 1
   ring
 
 end H2
 
-/-! ## (C) `k = 2`: the two paths through `(2)` in `H₃`, computed in the corpus model -/
+/-! ## (C) `k = 2`: the two paths through `(2)` in `H₃`, computed in the corpus model
+
+Over a commutative ring with `q`, `1 + q²` and `1 + q² + q⁴` units (`Ring.inverse` for the
+normalisations; over a field these are the hypotheses `q ≠ 0`, `1 + q² ≠ 0`, `1 + q² + q⁴ ≠ 0`). -/
 
 section H3
 
 open QOU.Machinery.H3
 
-variable {K : Type*} [Field K] (q : K)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- `h = q − q⁻¹`. -/
-noncomputable def hh : K := QOU.Core.QStep.stepTwo q q⁻¹
+def hh : K := QStep.stepTwo (q : K) ↑q⁻¹
 
 /-- `N = (1 + q²)(1 + q² + q⁴) = Σ_w q^{2ℓ(w)}` over `S₃`. -/
-def N3 : K := (1 + q ^ 2) * (1 + q ^ 2 + q ^ 4)
+def N3 : K := (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4)
 
 /-- The `q`-symmetriser `P₃ = Σ_w q^{ℓ(w)} T_w / N` on the NF basis `[1, σ₀, σ₁, σ₁σ₀, σ₀σ₁, σ₀σ₁σ₀]`. -/
-noncomputable def P3v : Fin 6 → K := ![1, q, q, q ^ 2, q ^ 2, q ^ 3] / (fun _ => N3 q)
+noncomputable def P3v : Fin 6 → K :=
+  fun i => (![1, (q : K), (q : K), (q : K) ^ 2, (q : K) ^ 2, (q : K) ^ 3] : Fin 6 → K) i *
+    Ring.inverse (N3 q)
 /-- `P₂ = (1 + q σ₀)/(1 + q²)` (`= [2]⁻¹(σ₀ + q⁻¹)`). -/
-noncomputable def P2v : Fin 6 → K := ![1, q, 0, 0, 0, 0] / (fun _ => 1 + q ^ 2)
+noncomputable def P2v : Fin 6 → K :=
+  fun i => (![1, (q : K), 0, 0, 0, 0] : Fin 6 → K) i * Ring.inverse (1 + (q : K) ^ 2)
 /-- The exit path `(1)(2)(2,1)`: `Q₃ = P₂ − P₃`. -/
 noncomputable def Q3v : Fin 6 → K := P2v q - P3v q
 
 /-- `v · L₂`, `L₂ = σ₀σ₀`. -/
-noncomputable def L2 (v : Fin 6 → K) : Fin 6 → K := mulσ₀ (hh q) (mulσ₀ (hh q) v)
+def L2 (v : Fin 6 → K) : Fin 6 → K := mulσ₀ (hh q) (mulσ₀ (hh q) v)
 /-- `v · L₃`, `L₃ = σ₁σ₀σ₀σ₁` (a palindrome, so left and right actions agree). -/
-noncomputable def L3 (v : Fin 6 → K) : Fin 6 → K :=
+def L3 (v : Fin 6 → K) : Fin 6 → K :=
   mulσ₁ (hh q) (mulσ₀ (hh q) (mulσ₀ (hh q) (mulσ₁ (hh q) v)))
 
-variable (hq : q ≠ 0) (h2 : 1 + q ^ 2 ≠ 0) (h3 : 1 + q ^ 2 + q ^ 4 ≠ 0)
-include hq h2 h3
+variable (h2 : IsUnit (1 + (q : K) ^ 2)) (h3 : IsUnit (1 + (q : K) ^ 2 + (q : K) ^ 4))
+include h2 h3
 
 macro "h3calc" : tactic =>
   `(tactic| (funext i; fin_cases i <;>
-    simp [P3v, P2v, Q3v, N3, L2, L3, hh, mulNF, mulσ₀, mulσ₁, Pi.div_apply, Pi.sub_apply,
-      Pi.smul_apply] <;> field_simp <;> ring))
+    simp [P3v, P2v, Q3v, L2, L3, hh, QStep.stepTwo, mulNF, mulσ₀, mulσ₁, Pi.sub_apply,
+      Pi.smul_apply]))
 
-theorem h3_P3_idem : mulNF (hh q) (P3v q) (P3v q) = P3v q := by h3calc
-theorem h3_P2_P3 : mulNF (hh q) (P2v q) (P3v q) = P3v q := by h3calc
-theorem h3_P3_P2 : mulNF (hh q) (P3v q) (P2v q) = P3v q := by h3calc
-theorem h3_Q3_idem : mulNF (hh q) (Q3v q) (Q3v q) = Q3v q := by h3calc
+theorem N3_isUnit : IsUnit (N3 q) := h2.mul h3
+
+theorem h3_P3_idem : mulNF (hh q) (P3v q) (P3v q) = P3v q := by
+  have eN := Ring.mul_inverse_cancel _ (N3_isUnit q h2 h3)
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hN : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
+  h3calc
+  all_goals generalize N3 q = N at eN hN ⊢
+  · linear_combination (Ring.inverse N) * eN + (-Ring.inverse N^2) * hN
+  · linear_combination (-(q : K)*Ring.inverse N*((q : K)^6*Ring.inverse N
+      + 3*(q : K)^4*Ring.inverse N + 3*(q : K)^2*Ring.inverse N + 2*Ring.inverse N - 1)) * hq
+      + ((q : K)^2*(↑q⁻¹ : K)*Ring.inverse N) * eN + (-(q : K)^2*(↑q⁻¹ : K)*Ring.inverse N^2) * hN
+  · linear_combination (-(q : K)*Ring.inverse N*((q : K)^6*Ring.inverse N
+      + 3*(q : K)^4*Ring.inverse N + 3*(q : K)^2*Ring.inverse N + 2*Ring.inverse N - 1)) * hq
+      + ((q : K)^2*(↑q⁻¹ : K)*Ring.inverse N) * eN + (-(q : K)^2*(↑q⁻¹ : K)*Ring.inverse N^2) * hN
+  · linear_combination (-(q : K)^2*Ring.inverse N*((q : K)^7*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^6*Ring.inverse N + 2*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse N
+      + 4*(q : K)^4*Ring.inverse N + (q : K)^3*(↑q⁻¹ : K)*Ring.inverse N
+      + 5*(q : K)^2*Ring.inverse N + (q : K)*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*(↑q⁻¹ : K)
+      + 3*Ring.inverse N - 1)) * hq + ((q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse N) * eN
+      + (-(q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse N^2) * hN
+  · linear_combination (-(q : K)^2*Ring.inverse N*((q : K)^7*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^6*Ring.inverse N + 2*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse N
+      + 4*(q : K)^4*Ring.inverse N + (q : K)^3*(↑q⁻¹ : K)*Ring.inverse N
+      + 5*(q : K)^2*Ring.inverse N + (q : K)*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*(↑q⁻¹ : K)
+      + 3*Ring.inverse N - 1)) * hq + ((q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse N) * eN
+      + (-(q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse N^2) * hN
+  · linear_combination (-(q : K)^3*Ring.inverse N*((q : K)^8*(↑q⁻¹ : K)^2*Ring.inverse N
+      + (q : K)^7*(↑q⁻¹ : K)*Ring.inverse N + 2*(q : K)^6*(↑q⁻¹ : K)^2*Ring.inverse N
+      + (q : K)^6*Ring.inverse N + 2*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse N
+      + 2*(q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse N
+      + 5*(q : K)^4*Ring.inverse N - (q : K)^3*(↑q⁻¹ : K)*Ring.inverse N
+      + 2*(q : K)^2*(↑q⁻¹ : K)^2*Ring.inverse N - (q : K)^2*(↑q⁻¹ : K)^2
+      + 8*(q : K)^2*Ring.inverse N - 2*(q : K)*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*(↑q⁻¹ : K)
+      + 6*Ring.inverse N - 1)) * hq + ((q : K)^6*(↑q⁻¹ : K)^3*Ring.inverse N) * eN
+      + (-(q : K)^6*(↑q⁻¹ : K)^3*Ring.inverse N^2) * hN
+theorem h3_P2_P3 : mulNF (hh q) (P2v q) (P3v q) = P3v q := by
+  have eN := Ring.mul_inverse_cancel _ (N3_isUnit q h2 h3)
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hN : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
+  h3calc
+  all_goals generalize N3 q = N at eN hN ⊢
+  · linear_combination (Ring.inverse N) * e2
+  · linear_combination ((q : K)*Ring.inverse N*((q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*Ring.inverse (1 + (q : K) ^ 2)
+      + 1)) * e2 + (-(q : K)*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N*((q : K)^2
+      + 1)*((q : K)^2*Ring.inverse (1 + (q : K) ^ 2) + 2*Ring.inverse (1 + (q : K) ^ 2) - 1)) * hq
+  · linear_combination ((q : K)*Ring.inverse N) * e2
+  · linear_combination ((q : K)^2*Ring.inverse N) * e2
+  · linear_combination ((q : K)^2*Ring.inverse N*((q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*Ring.inverse (1 + (q : K) ^ 2)
+      + 1)) * e2 + (-(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N*((q : K)^2
+      + 1)*((q : K)^2*Ring.inverse (1 + (q : K) ^ 2) + 2*Ring.inverse (1 + (q : K) ^ 2) - 1)) * hq
+  · linear_combination ((q : K)^3*Ring.inverse N*((q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*Ring.inverse (1 + (q : K) ^ 2)
+      + 1)) * e2 + (-(q : K)^3*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N*((q : K)^2
+      + 1)*((q : K)^2*Ring.inverse (1 + (q : K) ^ 2) + 2*Ring.inverse (1 + (q : K) ^ 2) - 1)) * hq
+theorem h3_P3_P2 : mulNF (hh q) (P3v q) (P2v q) = P3v q := by
+  have eN := Ring.mul_inverse_cancel _ (N3_isUnit q h2 h3)
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hN : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
+  h3calc
+  all_goals generalize N3 q = N at eN hN ⊢
+  · linear_combination (Ring.inverse N) * e2
+  · linear_combination ((q : K)*Ring.inverse N*((q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*Ring.inverse (1 + (q : K) ^ 2)
+      + 1)) * e2 + (-(q : K)*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N*((q : K)^2
+      + 1)*((q : K)^2*Ring.inverse (1 + (q : K) ^ 2) + 2*Ring.inverse (1 + (q : K) ^ 2) - 1)) * hq
+  · linear_combination ((q : K)*Ring.inverse N) * e2
+  · linear_combination ((q : K)^2*Ring.inverse N*((q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*Ring.inverse (1 + (q : K) ^ 2)
+      + 1)) * e2 + (-(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N*((q : K)^2
+      + 1)*((q : K)^2*Ring.inverse (1 + (q : K) ^ 2) + 2*Ring.inverse (1 + (q : K) ^ 2) - 1)) * hq
+  · linear_combination ((q : K)^2*Ring.inverse N) * e2
+  · linear_combination ((q : K)^3*Ring.inverse N*((q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*Ring.inverse (1 + (q : K) ^ 2)
+      + 1)) * e2 + (-(q : K)^3*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N*((q : K)^2
+      + 1)*((q : K)^2*Ring.inverse (1 + (q : K) ^ 2) + 2*Ring.inverse (1 + (q : K) ^ 2) - 1)) * hq
+theorem h3_Q3_idem : mulNF (hh q) (Q3v q) (Q3v q) = Q3v q := by
+  have eN := Ring.mul_inverse_cancel _ (N3_isUnit q h2 h3)
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hN : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
+  h3calc
+  all_goals generalize N3 q = N at eN hN ⊢
+  · linear_combination (-(q : K)^8*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N^2 - 3*(q : K)^6*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N^2 - (q : K)^6*Ring.inverse N^2
+      + (q : K)^4*N^2*Ring.inverse (1
+      + (q : K) ^ 2)^3*Ring.inverse N^2 - 2*(q : K)^4*N*Ring.inverse (1
+      + (q : K) ^ 2)^2*Ring.inverse N^2 - (q : K)^4*Ring.inverse (1 + (q : K) ^ 2)^3
+      + 2*(q : K)^4*Ring.inverse (1 + (q : K) ^ 2)^2*Ring.inverse N - 4*(q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N^2 - 2*(q : K)^4*Ring.inverse N^2
+      + 2*(q : K)^2*N^2*Ring.inverse (1
+      + (q : K) ^ 2)^3*Ring.inverse N^2 - 4*(q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)^2*Ring.inverse N^2 - 2*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)^3
+      + 4*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)^2*Ring.inverse N - 3*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N^2 + (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N - 2*(q : K)^2*Ring.inverse N^2 + N^2*Ring.inverse (1
+      + (q : K) ^ 2)^3*Ring.inverse N^2 - 2*N*Ring.inverse (1
+      + (q : K) ^ 2)^2*Ring.inverse N^2 - Ring.inverse (1 + (q : K) ^ 2)^3 + 2*Ring.inverse (1
+      + (q : K) ^ 2)^2*Ring.inverse N - Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N^2
+      + Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2) - Ring.inverse N^2 - Ring.inverse N) * e2 + (-Ring.inverse (1
+      + (q : K) ^ 2)^2*((q : K)^2 + 1)^2*((q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)^2*Ring.inverse N + (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)^2 - 2*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N
+      + N*Ring.inverse (1 + (q : K) ^ 2)^2*Ring.inverse N - N*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N + Ring.inverse (1 + (q : K) ^ 2)^2 - 2*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N - Ring.inverse (1 + (q : K) ^ 2) + Ring.inverse N)) * eN
+      + (-Ring.inverse (1 + (q : K) ^ 2)^2*Ring.inverse N^2*((q : K)^2 + 1)^2) * hN
+  · linear_combination (-(q : K)*((q : K)^8*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N^2 - (q : K)^7*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N^2 + 4*(q : K)^6*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N^2
+      + (q : K)^6*Ring.inverse N^2 - (q : K)^5*N^2*Ring.inverse (1
+      + (q : K) ^ 2)^3*(↑q⁻¹ : K)*Ring.inverse N^2 + 2*(q : K)^5*N*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)*Ring.inverse N^2 - 2*(q : K)^5*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N^2 - (q : K)^5*(↑q⁻¹ : K)*Ring.inverse N^2
+      + (q : K)^4*Ring.inverse (1 + (q : K) ^ 2)^3 - 2*(q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)^2*Ring.inverse N + 6*(q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N^2
+      + 3*(q : K)^4*Ring.inverse N^2 - 2*(q : K)^3*N^2*Ring.inverse (1
+      + (q : K) ^ 2)^3*(↑q⁻¹ : K)*Ring.inverse N^2 + 4*(q : K)^3*N*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)*Ring.inverse N^2 - (q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)^3*(↑q⁻¹ : K) + 2*(q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)*Ring.inverse N - 2*(q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N^2 - (q : K)^3*(↑q⁻¹ : K)*Ring.inverse N^2
+      + 3*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)^3 - 6*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)^2*Ring.inverse N + 5*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N^2 - (q : K)^2*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N
+      + 3*(q : K)^2*Ring.inverse N^2 - (q : K)*N^2*Ring.inverse (1
+      + (q : K) ^ 2)^3*(↑q⁻¹ : K)*Ring.inverse N^2 + 2*(q : K)*N*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)*Ring.inverse N^2 - (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)^3*(↑q⁻¹ : K) + 2*(q : K)*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K) - (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N^2 + 2*(q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*(↑q⁻¹ : K)*Ring.inverse N^2
+      + 2*Ring.inverse (1 + (q : K) ^ 2)^3 - 4*Ring.inverse (1 + (q : K) ^ 2)^2*Ring.inverse N
+      + Ring.inverse (1 + (q : K) ^ 2)^2 + 2*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N^2 - 3*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N - Ring.inverse (1 + (q : K) ^ 2) + 2*Ring.inverse N^2
+      + Ring.inverse N)) * e2 + (-(q : K)*Ring.inverse (1 + (q : K) ^ 2)^2*((q : K)^2
+      + 1)^2*((q : K)^6*Ring.inverse N^2 + 3*(q : K)^4*Ring.inverse N^2
+      + (q : K)^2*Ring.inverse (1 + (q : K) ^ 2)^2 - 2*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N + 3*(q : K)^2*Ring.inverse N^2 + (q : K)*N^2*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)*Ring.inverse N^2 - 2*(q : K)*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N^2 - (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K) + 2*(q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N + 2*Ring.inverse (1
+      + (q : K) ^ 2)^2 - 4*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N - Ring.inverse (1
+      + (q : K) ^ 2) + 2*Ring.inverse N^2 + Ring.inverse N)) * hq + (-(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)*((q : K)^2 + 1)^2*((q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)^2*Ring.inverse N + (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)^2 - 2*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N - (q : K)*N*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K) + 2*(q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N + 2*N*Ring.inverse (1
+      + (q : K) ^ 2)^2*Ring.inverse N - N*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N
+      + 2*Ring.inverse (1 + (q : K) ^ 2)^2 - 4*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N - Ring.inverse (1 + (q : K) ^ 2) + Ring.inverse N)) * eN
+      + (-(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)^2*(↑q⁻¹ : K)*Ring.inverse N^2*((q : K)^2
+      + 1)^2) * hN
+  · linear_combination (-(q : K)*Ring.inverse N*((q : K)^6*Ring.inverse N
+      - (q : K)^5*(↑q⁻¹ : K)*Ring.inverse N + 3*(q : K)^4*Ring.inverse N
+      + 2*(q : K)^3*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N - (q : K)^3*(↑q⁻¹ : K)*Ring.inverse N
+      - 2*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2) + 3*(q : K)^2*Ring.inverse N
+      + 2*(q : K)*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*(↑q⁻¹ : K)*Ring.inverse N
+      - 2*Ring.inverse (1 + (q : K) ^ 2) + 2*Ring.inverse N + 1)) * e2
+      + (-(q : K)*Ring.inverse (1 + (q : K) ^ 2)*Ring.inverse N*((q : K)^2
+      + 1)*((q : K)^6*Ring.inverse N + 3*(q : K)^4*Ring.inverse N - 2*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2) + 3*(q : K)^2*Ring.inverse N - 2*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*Ring.inverse N + 1)) * hq + ((q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N*((q : K)^2 + 1)*(2*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2) + 2*Ring.inverse (1 + (q : K) ^ 2) - 1)) * eN + (-(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N^2*((q : K)^2 + 1)) * hN
+  · linear_combination (-(q : K)^2*Ring.inverse N*((q : K)^6*Ring.inverse N
+      - 2*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse N + 2*(q : K)^4*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N + (q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse N
+      + 4*(q : K)^4*Ring.inverse N - 4*(q : K)^3*(↑q⁻¹ : K)*Ring.inverse N
+      + 2*(q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N - 2*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 5*(q : K)^2*Ring.inverse N + (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*(q : K)*(↑q⁻¹ : K)*Ring.inverse N - 3*Ring.inverse (1
+      + (q : K) ^ 2) + 3*Ring.inverse N + 1)) * e2 + (-(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N*((q : K)^2 + 1)*((q : K)^7*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^6*Ring.inverse N + 2*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse N
+      + 4*(q : K)^4*Ring.inverse N - 2*(q : K)^3*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)
+      + (q : K)^3*(↑q⁻¹ : K)*Ring.inverse N - (q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N + (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - 2*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 5*(q : K)^2*Ring.inverse N - 2*(q : K)*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)
+      + (q : K)*(↑q⁻¹ : K)*Ring.inverse N + (q : K)*(↑q⁻¹ : K) - 3*Ring.inverse (1 + (q : K) ^ 2)
+      + 3*Ring.inverse N + 1)) * hq + ((q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N*((q : K)^2 + 1)*(2*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2) - (q : K)*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K) + 3*Ring.inverse (1
+      + (q : K) ^ 2) - 1)) * eN + (-(q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N^2*((q : K)^2 + 1)) * hN
+  · linear_combination (-(q : K)^2*Ring.inverse N*((q : K)^6*Ring.inverse N
+      - 2*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse N + 2*(q : K)^4*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N + (q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse N
+      + 4*(q : K)^4*Ring.inverse N - 4*(q : K)^3*(↑q⁻¹ : K)*Ring.inverse N
+      + 2*(q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N - 2*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 5*(q : K)^2*Ring.inverse N + (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*(q : K)*(↑q⁻¹ : K)*Ring.inverse N - 3*Ring.inverse (1
+      + (q : K) ^ 2) + 3*Ring.inverse N + 1)) * e2 + (-(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N*((q : K)^2 + 1)*((q : K)^7*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^6*Ring.inverse N + 2*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse N
+      + 4*(q : K)^4*Ring.inverse N - 2*(q : K)^3*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)
+      + (q : K)^3*(↑q⁻¹ : K)*Ring.inverse N - (q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N + (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - 2*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 5*(q : K)^2*Ring.inverse N - 2*(q : K)*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)
+      + (q : K)*(↑q⁻¹ : K)*Ring.inverse N + (q : K)*(↑q⁻¹ : K) - 3*Ring.inverse (1 + (q : K) ^ 2)
+      + 3*Ring.inverse N + 1)) * hq + ((q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N*((q : K)^2 + 1)*(2*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2) - (q : K)*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K) + 3*Ring.inverse (1
+      + (q : K) ^ 2) - 1)) * eN + (-(q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N^2*((q : K)^2 + 1)) * hN
+  · linear_combination (-(q : K)^3*Ring.inverse N*((q : K)^6*Ring.inverse N
+      + 2*(q : K)^5*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N - 3*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse N
+      + 3*(q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse N + 5*(q : K)^4*Ring.inverse N
+      + 2*(q : K)^3*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N - (q : K)^3*(↑q⁻¹ : K)^3*Ring.inverse N
+      - 9*(q : K)^3*(↑q⁻¹ : K)*Ring.inverse N - 2*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)
+      + 4*(q : K)^2*(↑q⁻¹ : K)^2*Ring.inverse N + 8*(q : K)^2*Ring.inverse N
+      + 2*(q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - 8*(q : K)*(↑q⁻¹ : K)*Ring.inverse N - 4*Ring.inverse (1
+      + (q : K) ^ 2) + 6*Ring.inverse N + 1)) * e2 + (-(q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*Ring.inverse N*((q : K)^2 + 1)*((q : K)^8*(↑q⁻¹ : K)^2*Ring.inverse N
+      + (q : K)^7*(↑q⁻¹ : K)*Ring.inverse N + 2*(q : K)^6*(↑q⁻¹ : K)^2*Ring.inverse N
+      + (q : K)^6*Ring.inverse N
+      + 2*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse N - 2*(q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 + 2*(q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse N
+      + 5*(q : K)^4*Ring.inverse N - 2*(q : K)^3*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N + 2*(q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3 - 2*(q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)^3*(↑q⁻¹ : K)*Ring.inverse N
+      - 2*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - 2*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2) + 2*(q : K)^2*(↑q⁻¹ : K)^2*Ring.inverse N + (q : K)^2*(↑q⁻¹ : K)^2
+      + 8*(q : K)^2*Ring.inverse N - 2*(q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*(q : K)*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)*(↑q⁻¹ : K) - 4*Ring.inverse (1 + (q : K) ^ 2) + 6*Ring.inverse N + 1)) * hq
+      + ((q : K)^6*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N*((q : K)^2
+      + 1)*(2*(q : K)^2*Ring.inverse (1 + (q : K) ^ 2) - 2*(q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) + 4*Ring.inverse (1 + (q : K) ^ 2) - 1)) * eN
+      + (-(q : K)^6*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N^2*((q : K)^2
+      + 1)) * hN
 /-- `L₂` acts by `q²` on both paths through `(2)`. -/
-theorem h3_L2_P3 : L2 q (P3v q) = q ^ 2 • P3v q := by h3calc
-theorem h3_L2_Q3 : L2 q (Q3v q) = q ^ 2 • Q3v q := by h3calc
+theorem h3_L2_P3 : L2 q (P3v q) = (q : K) ^ 2 • P3v q := by
+  have eN := Ring.mul_inverse_cancel _ (N3_isUnit q h2 h3)
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hN : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
+  h3calc
+  all_goals generalize N3 q = N at eN hN ⊢
+  · linear_combination (-Ring.inverse N) * hq
+  · linear_combination (-Ring.inverse N*(2*(q : K) - (↑q⁻¹ : K))) * hq
+  · linear_combination (-(q : K)*Ring.inverse N) * hq
+  · linear_combination (-(q : K)*Ring.inverse N*(2*(q : K) - (↑q⁻¹ : K))) * hq
+  · linear_combination (-(q : K)^2*Ring.inverse N) * hq
+  · linear_combination (-(q : K)^2*Ring.inverse N*(2*(q : K) - (↑q⁻¹ : K))) * hq
+theorem h3_L2_Q3 : L2 q (Q3v q) = (q : K) ^ 2 • Q3v q := by
+  have eN := Ring.mul_inverse_cancel _ (N3_isUnit q h2 h3)
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hN : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
+  h3calc
+  all_goals generalize N3 q = N at eN hN ⊢
+  · linear_combination ((Ring.inverse (1
+      + (q : K) ^ 2) - Ring.inverse N)*((q : K)*(↑q⁻¹ : K) - 1)) * e2 + (-Ring.inverse (1
+      + (q : K) ^ 2)*((q : K)^2 + 1)*((q : K)*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) + Ring.inverse (1 + (q : K) ^ 2) - Ring.inverse N)) * hq
+      + ((q : K)*Ring.inverse (1 + (q : K) ^ 2)^2*(↑q⁻¹ : K)*((q : K)^2
+      + 1)*((q : K)*(↑q⁻¹ : K) - 1)) * eN
+  · linear_combination ((2*(q : K) - (↑q⁻¹ : K))*(Ring.inverse (1
+      + (q : K) ^ 2) - Ring.inverse N)*((q : K)*(↑q⁻¹ : K) - 1)) * e2 + (-Ring.inverse (1
+      + (q : K) ^ 2)*(2*(q : K) - (↑q⁻¹ : K))*((q : K)^2 + 1)*((q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N - (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 + Ring.inverse (1 + (q : K) ^ 2) - Ring.inverse N)) * hq
+      + ((q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)^2*(2*(q : K) - (↑q⁻¹ : K))*((q : K)^2
+      + 1)*((q : K)*(↑q⁻¹ : K) - 1)) * eN
+  · linear_combination ((q : K)*Ring.inverse N) * hq
+  · linear_combination ((q : K)*Ring.inverse N*(2*(q : K) - (↑q⁻¹ : K))) * hq
+  · linear_combination ((q : K)^2*Ring.inverse N) * hq
+  · linear_combination ((q : K)^2*Ring.inverse N*(2*(q : K) - (↑q⁻¹ : K))) * hq
 /-- `L₃` acts by `q⁴` on `(1)(2)(3)` (content `2`). -/
-theorem h3_L3_P3 : L3 q (P3v q) = q ^ 4 • P3v q := by h3calc
+theorem h3_L3_P3 : L3 q (P3v q) = (q : K) ^ 4 • P3v q := by
+  have eN := Ring.mul_inverse_cancel _ (N3_isUnit q h2 h3)
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hN : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
+  h3calc
+  all_goals generalize N3 q = N at eN hN ⊢
+  · linear_combination (-Ring.inverse N*((q : K)^2 + 1)) * hq
+  · linear_combination (-(q : K)*Ring.inverse N*(2*(q : K)^2 - (q : K)*(↑q⁻¹ : K) + 1)) * hq
+  · linear_combination (-Ring.inverse N*(2*(q : K) - (↑q⁻¹ : K))*((q : K)^2 + 1)) * hq
+  · linear_combination (-(q : K)*Ring.inverse N*(3*(q : K)^3 - 3*(q : K)^2*(↑q⁻¹ : K)
+      + (q : K)*(↑q⁻¹ : K)^2 + 2*(q : K) - (↑q⁻¹ : K))) * hq
+  · linear_combination (-(q : K)*Ring.inverse N*(3*(q : K)^3 - 3*(q : K)^2*(↑q⁻¹ : K)
+      + (q : K)*(↑q⁻¹ : K)^2 + 3*(q : K) - 2*(↑q⁻¹ : K))) * hq
+  · linear_combination (-Ring.inverse N*(4*(q : K)^5 - 6*(q : K)^4*(↑q⁻¹ : K)
+      + 4*(q : K)^3*(↑q⁻¹ : K)^2 + 4*(q : K)^3 - (q : K)^2*(↑q⁻¹ : K)^3 - 4*(q : K)^2*(↑q⁻¹ : K)
+      + (q : K)*(↑q⁻¹ : K)^2 + (q : K) - (↑q⁻¹ : K))) * hq
 /-- `L₃` acts by `q⁻²` on `(1)(2)(2,1)` (content `−1`). -/
-theorem h3_L3_Q3 : L3 q (Q3v q) = (q⁻¹) ^ 2 • Q3v q := by h3calc
+theorem h3_L3_Q3 : L3 q (Q3v q) = (↑q⁻¹ : K) ^ 2 • Q3v q := by
+  have eN := Ring.mul_inverse_cancel _ (N3_isUnit q h2 h3)
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hN : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
+  h3calc
+  all_goals generalize N3 q = N at eN hN ⊢
+  · linear_combination ((q : K)^4*Ring.inverse N - (q : K)^3*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^2*N*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N
+      + (q : K)^2*Ring.inverse N - (q : K)*(↑q⁻¹ : K)*Ring.inverse N - N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - Ring.inverse (1 + (q : K) ^ 2) - (↑q⁻¹ : K)^2*Ring.inverse N
+      + Ring.inverse N) * e2 + (Ring.inverse (1 + (q : K) ^ 2)*((q : K)^2
+      + 1)*((q : K)^5*(↑q⁻¹ : K)*Ring.inverse N + (q : K)^4*Ring.inverse N
+      + (q : K)^2*Ring.inverse N - (q : K)*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N + (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3 - (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - N*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N
+      + Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - Ring.inverse (1 + (q : K) ^ 2)
+      + Ring.inverse N)) * hq + ((q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)^2*((q : K)^2 + 1)*((↑q⁻¹ : K) - 1)*((↑q⁻¹ : K) + 1)) * eN
+      + (Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N*((q : K) - 1)*((q : K)
+      + 1)) * hN
+  · linear_combination ((q : K)*((q : K)^4*Ring.inverse N - 2*(q : K)^3*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^2*N*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N
+      + (q : K)^2*(↑q⁻¹ : K)^2*Ring.inverse N
+      + 2*(q : K)^2*Ring.inverse N - 2*(q : K)*(↑q⁻¹ : K)*Ring.inverse N - N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - Ring.inverse (1 + (q : K) ^ 2) - (↑q⁻¹ : K)^2*Ring.inverse N
+      + Ring.inverse N)) * e2 + ((q : K)*Ring.inverse (1 + (q : K) ^ 2)*((q : K)^2
+      + 1)*((q : K)^5*(↑q⁻¹ : K)*Ring.inverse N + (q : K)^4*Ring.inverse N
+      + 2*(q : K)^2*Ring.inverse N - (q : K)*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N + (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3 - (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)*(↑q⁻¹ : K)*Ring.inverse N - N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - Ring.inverse (1 + (q : K) ^ 2) + Ring.inverse N)) * hq
+      + ((q : K)^3*Ring.inverse (1 + (q : K) ^ 2)^2*(↑q⁻¹ : K)^2*((q : K)^2
+      + 1)*((↑q⁻¹ : K) - 1)*((↑q⁻¹ : K) + 1)) * eN + ((q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N*((q : K) - 1)*((q : K) + 1)) * hN
+  · linear_combination ((q : K)^5*Ring.inverse N - 2*(q : K)^4*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^3*N*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N
+      + (q : K)^3*(↑q⁻¹ : K)^2*Ring.inverse N
+      + 2*(q : K)^3*Ring.inverse N - 3*(q : K)^2*(↑q⁻¹ : K)*Ring.inverse N
+      - (q : K)*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N - (q : K)*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (↑q⁻¹ : K)*Ring.inverse N) * e2 + (Ring.inverse (1
+      + (q : K) ^ 2)*((q : K)^2 + 1)*((q : K)^6*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^5*Ring.inverse N + 2*(q : K)^3*Ring.inverse N - (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)^2*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N + (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - (q : K)*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (↑q⁻¹ : K)*Ring.inverse N)) * hq + (-(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)^2*((q : K) - (↑q⁻¹ : K))*((q : K)^2 + 1)) * eN
+      + ((q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2*Ring.inverse N*((q : K) - 1)*((q : K) + 1)) * hN
+  · linear_combination ((q : K)*((q : K)^5*Ring.inverse N + (q : K)^4*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N - 3*(q : K)^4*(↑q⁻¹ : K)*Ring.inverse N
+      + 3*(q : K)^3*(↑q⁻¹ : K)^2*Ring.inverse N
+      + 3*(q : K)^3*Ring.inverse N - (q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N - (q : K)^2*(↑q⁻¹ : K)^3*Ring.inverse N
+      - 5*(q : K)^2*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*Ring.inverse (1 + (q : K) ^ 2)
+      + (q : K)*(↑q⁻¹ : K)^2*Ring.inverse N + 2*(q : K)*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (↑q⁻¹ : K)*Ring.inverse N)) * e2 + ((q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*((q : K)^2 + 1)*((q : K)^7*(↑q⁻¹ : K)^2*Ring.inverse N
+      + (q : K)^6*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^5*Ring.inverse N - (q : K)^3*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^2
+      + 3*(q : K)^3*Ring.inverse N - (q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N + (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3 - (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - 3*(q : K)^2*(↑q⁻¹ : K)*Ring.inverse N + (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - (q : K)*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (↑q⁻¹ : K)*Ring.inverse N)) * hq + (-(q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)^3*((q : K) - (↑q⁻¹ : K))*((q : K)^2 + 1)) * eN
+      + ((q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N*((q : K) - 1)*((q : K) + 1)) * hN
+  · linear_combination ((q : K)*((q : K)^5*Ring.inverse N + (q : K)^4*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N - 3*(q : K)^4*(↑q⁻¹ : K)*Ring.inverse N
+      + 3*(q : K)^3*(↑q⁻¹ : K)^2*Ring.inverse N
+      + 3*(q : K)^3*Ring.inverse N - (q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N - (q : K)^2*(↑q⁻¹ : K)^3*Ring.inverse N
+      - 6*(q : K)^2*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*(↑q⁻¹ : K)^2*Ring.inverse N + 3*(q : K)*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*(↑q⁻¹ : K)*Ring.inverse N)) * e2 + ((q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*((q : K)^2 + 1)*((q : K)^7*(↑q⁻¹ : K)^2*Ring.inverse N
+      + (q : K)^6*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^5*Ring.inverse N - (q : K)^3*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^2
+      + 3*(q : K)^3*Ring.inverse N - (q : K)^2*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N + (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3 - (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - 3*(q : K)^2*(↑q⁻¹ : K)*Ring.inverse N + (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - (q : K)*Ring.inverse (1 + (q : K) ^ 2)
+      + 3*(q : K)*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*(↑q⁻¹ : K)*Ring.inverse N)) * hq
+      + (-(q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)^3*((q : K) - (↑q⁻¹ : K))*((q : K)^2 + 1)) * eN
+      + ((q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3*Ring.inverse N*((q : K) - 1)*((q : K) + 1)) * hN
+  · linear_combination ((q : K)^7*N*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^4*Ring.inverse N
+      + (q : K)^7*Ring.inverse N - 4*(q : K)^6*(↑q⁻¹ : K)*Ring.inverse N
+      - (q : K)^5*N*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^4*Ring.inverse N
+      + 6*(q : K)^5*(↑q⁻¹ : K)^2*Ring.inverse N
+      + 4*(q : K)^5*Ring.inverse N - 4*(q : K)^4*(↑q⁻¹ : K)^3*Ring.inverse N
+      - 10*(q : K)^4*(↑q⁻¹ : K)*Ring.inverse N - (q : K)^3*Ring.inverse (1 + (q : K) ^ 2)
+      + (q : K)^3*(↑q⁻¹ : K)^4*Ring.inverse N + 7*(q : K)^3*(↑q⁻¹ : K)^2*Ring.inverse N
+      + 4*(q : K)^3*Ring.inverse N + 2*(q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - 2*(q : K)^2*(↑q⁻¹ : K)^3*Ring.inverse N
+      - 5*(q : K)^2*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - (q : K)*Ring.inverse (1 + (q : K) ^ 2)
+      + 2*(q : K)*(↑q⁻¹ : K)^2*Ring.inverse N + (q : K)*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (↑q⁻¹ : K)*Ring.inverse N) * e2 + (Ring.inverse (1
+      + (q : K) ^ 2)*((q : K)^2 + 1)*((q : K)^10*(↑q⁻¹ : K)^3*Ring.inverse N
+      + (q : K)^9*(↑q⁻¹ : K)^2*Ring.inverse N + (q : K)^8*(↑q⁻¹ : K)*Ring.inverse N
+      + (q : K)^7*Ring.inverse N - (q : K)^6*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3 - 2*(q : K)^5*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^4*Ring.inverse N + 2*(q : K)^5*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^4 - (q : K)^5*Ring.inverse (1 + (q : K) ^ 2)*(↑q⁻¹ : K)^2
+      + 4*(q : K)^5*Ring.inverse N + (q : K)^4*N*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^5*Ring.inverse N - (q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^5 + (q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^3 - (q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)^4*(↑q⁻¹ : K)^3*Ring.inverse N
+      - 6*(q : K)^4*(↑q⁻¹ : K)*Ring.inverse N + (q : K)^3*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^2 - (q : K)^3*Ring.inverse (1 + (q : K) ^ 2)
+      + 3*(q : K)^3*(↑q⁻¹ : K)^2*Ring.inverse N + 4*(q : K)^3*Ring.inverse N
+      + (q : K)^2*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (q : K)^2*(↑q⁻¹ : K)^3*Ring.inverse N
+      - 4*(q : K)^2*(↑q⁻¹ : K)*Ring.inverse N - (q : K)*Ring.inverse (1 + (q : K) ^ 2)
+      + (q : K)*(↑q⁻¹ : K)^2*Ring.inverse N + (q : K)*Ring.inverse N + Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K) - (↑q⁻¹ : K)*Ring.inverse N)) * hq + (-(q : K)^4*Ring.inverse (1
+      + (q : K) ^ 2)^2*(↑q⁻¹ : K)^4*((q : K) - (↑q⁻¹ : K))*((q : K)^2
+      + 1)*((q : K)^2 - (q : K)*(↑q⁻¹ : K) + 1)) * eN + ((q : K)^5*Ring.inverse (1
+      + (q : K) ^ 2)*(↑q⁻¹ : K)^4*Ring.inverse N*((q : K) - 1)*((q : K) + 1)) * hN
 
-omit hq h2 h3 in
+omit h2 h3 in
 /-- `P₂ ⊗ 1 = P₃ + Q₃`: the sum of the two GT path idempotents through `(2)`. -/
 theorem h3_P2_split : P2v q = P3v q + Q3v q := by
   unfold Q3v; abel

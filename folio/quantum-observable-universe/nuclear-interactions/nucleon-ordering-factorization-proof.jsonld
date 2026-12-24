@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Nucleon-level ordering factorization via jet-descended confinement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-nucleon-ordering-factorization"
+    "papers/quantum-observable-universe/blocks/prop-nucleon-ordering-factorization",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "text": "nucleon-ordering-factorization-proof.md",
   "provenance": "authored"

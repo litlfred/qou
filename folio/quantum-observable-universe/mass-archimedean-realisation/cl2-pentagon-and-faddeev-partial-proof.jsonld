@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cl2-pentagon-and-faddeev-partial",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cl2-pentagon-and-faddeev-partial",
+  "kind": "proof",
+  "title": "Proof of the partial closures: the $\\mathrm{Cl}_2$ pentagon and the Faddeev–Kashaev limit at the boundary",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cl2-pentagon-and-faddeev-partial",
+    "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product"
+  ],
+  "cites": [
+    "references/zagier1986"
+  ],
+  "leanRef": "qou:QOU.Archimedean.PartialClosures.partial_closures_at_boundary",
+  "text": "cl2-pentagon-and-faddeev-partial-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-torus-knot-seifert-alexander",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:torus-knot-seifert-alexander",
+  "kind": "proposition",
+  "title": "The Seifert form of $T(2, 2g+1)$ is unimodular and its continuant divides $X^{2n}-1$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-torus-knot-seifert-alexander"
+  ],
+  "tags": [
+    "knot-theory",
+    "torus-knots",
+    "seifert-form",
+    "alexander-polynomial",
+    "lean-formalised"
+  ],
+  "leanRef": "qou:QOU.Mass.TorusKnotPages.torus_knot_seifert_alexander",
+  "sorryFree": true,
+  "text": "torus-knot-seifert-alexander.md",
+  "provenance": "authored"
+}

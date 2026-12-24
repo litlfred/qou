@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-type-b-higgs-pole-split-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:type-b-higgs-pole-split-comparison",
+  "kind": "remark",
+  "title": "Strong $n\\text{--}p$ isospin splitting, proton--muon Type-B boundary counterterm, and dimensional unit audit at the comparison boundary",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-type-b-higgs-pole-split",
+    "papers/quantum-observable-universe/blocks/prop-neutron-proton-isospin-two-row-em-bridge",
+    "papers/quantum-observable-universe/blocks/rem-neutron-proton-cottingham-kms-comparison"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-type-b-higgs-pole-split",
+  "cites": [
+    "references/borsanyi-et-al-2015",
+    "references/cottingham1963",
+    "references/codata2022"
+  ],
+  "tags": [
+    "type-b-hecke",
+    "isospin",
+    "lattice-qcd",
+    "muon-mass",
+    "unit-audit",
+    "comparison-boundary"
+  ],
+  "text": "type-b-higgs-pole-split-comparison.md",
+  "provenance": "authored"
+}

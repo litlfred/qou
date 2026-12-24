@@ -30,12 +30,16 @@ Those need the 2-nucleon sub-braid trace differences (next step).
 Compares to AME. NO fit; AME used only for the final comparison.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 from math import comb
 from pathlib import Path
 
 import _path_bridge  # noqa: F401, E402 — Phase-6 bridge: flat imports from substrate/
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mpf, fabs  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
@@ -51,7 +55,7 @@ import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Pa
 E0 = _qbeta_e0.order_zero_scaled(M_E, q0)   # 𝔈₀ ≈ 4.186 MeV (calibration-fixed)
 
 # (Z, N) per isotope
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 AME_B = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
          "3He": mpf("7.7180"), "4He": AME_B_HE4_MEV_VALIDATION}
 CHI = {"D": "atom-chi-rust-d.witness.json", "T": "atom-chi-rust-t.witness.json",
@@ -120,7 +124,7 @@ def main() -> int:
     wb.add_data("per_atom", results)
     wb.add_data("bond_count_A_growth", float(g))
     wb.add_data("intensive_A_growth_for_comparison", 1.65)
-    wb.add_data("ame_A_growth", 12.72)
+    wb.add_data("ame_A_growth", _NI.AME_B_RATIO_He4_OVER_H2)
     wb.add_assertion(
         name="bond_sum_improves_A_growth_over_intensive",
         computed=str(int(g > 1.65)),

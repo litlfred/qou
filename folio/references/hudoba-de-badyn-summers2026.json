@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hudoba-de-badyn-summers2026",
+  "type": "article",
+  "title": "Optimizing weighted Hodge Laplacian flows on simplicial complexes",
+  "author": [
+    {
+      "family": "Hudoba de Badyn",
+      "given": "Mathias"
+    },
+    {
+      "family": "Summers",
+      "given": "Tyler"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2602.03763",
+  "note": "Referenced source (text withheld, fair use): library/hudoba-de-badyn-summers2026/. Uploaded copy: 2602.03763v1.pdf."
+}

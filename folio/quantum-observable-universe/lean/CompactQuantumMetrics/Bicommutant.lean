@@ -40,11 +40,19 @@ of the Hecke algebra in `End((K^d)^{⊗n})` (semisimple at generic `q`), it turn
 `B = A'` (generation, DJ4) into `B' = A''= A`, which is G3.4.
 -/
 
+/- Prefer the instances that do not use Zorn's lemma (bean `qou-wb99`): `K` is free and finite
+over itself by `Module.Free.self` / `Module.Finite.self`, and a module over a division ring has
+no zero smul divisors by `GroupWithZero.toNoZeroSMulDivisors`. Otherwise instance search can
+reach these through `Module.Free.of_divisionRing` or `Module.instFiniteDimensionalOfIsReflexive`,
+which choose a basis by Zorn's lemma. -/
+attribute [local instance high] Module.Free.self Module.Finite.self
+  GroupWithZero.toNoZeroSMulDivisors
+
 namespace QOU.MathlibExt.Bicommutant
 
 open Module
 
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+variable {K V : Type*} [CommRing K] [AddCommGroup V] [Module K V]
 
 /-- An `A`-linear endomorphism of `V`, viewed as a `K`-linear one, commutes with every
 element of `A`. -/
@@ -85,24 +93,22 @@ theorem diag_comm {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Subalgebra K (
   rw [hexp, hexp, map_sum]
   exact Finset.sum_congr rfl fun j _ => hcomm i j (x j)
 
-/-- **Bicommutant theorem (DJ0).** For a subalgebra `A` of `End_K(V)`, `V` finite-dimensional,
-with `V` semisimple as an `A`-module, the double commutant of `A` is `A`. Any field `K`. -/
-theorem centralizer_centralizer_eq [FiniteDimensional K V] (A : Subalgebra K (Module.End K V))
+/-- **Bicommutant theorem (DJ0).** For a subalgebra `A` of `End_K(V)`, `V` finitely generated over
+the commutative ring `K` and semisimple as an `A`-module, the double commutant of `A` is `A`. -/
+theorem centralizer_centralizer_eq [Module.Finite K V] (A : Subalgebra K (Module.End K V))
     [IsSemisimpleModule A V] :
     Subalgebra.centralizer K
       (Subalgebra.centralizer K (A : Set (Module.End K V)) : Set (Module.End K V)) = A := by
-  classical
   refine le_antisymm (fun f hf => ?_) (Subalgebra.le_centralizer_centralizer K)
-  let b := Module.finBasis K V
-  let v : Fin (finrank K V) → V := fun i => b i
-  let W : Submodule A (Fin (finrank K V) → V) := Submodule.span A {v}
+  obtain ⟨m, v, hspan⟩ := Module.Finite.exists_fin (R := K) (M := V)
+  let W : Submodule A (Fin m → V) := Submodule.span A {v}
   obtain ⟨C, hC⟩ := exists_isCompl W
-  let π : (Fin (finrank K V) → V) →ₗ[A] (Fin (finrank K V) → V) :=
+  let π : (Fin m → V) →ₗ[A] (Fin m → V) :=
     W.subtype ∘ₗ Submodule.linearProjOfIsCompl W C hC
   have hπv : π v = v := by
     have hv : v ∈ W := Submodule.subset_span rfl
     simp only [π, LinearMap.comp_apply]
-    rw [show v = ((⟨v, hv⟩ : W) : Fin (finrank K V) → V) from rfl,
+    rw [show v = ((⟨v, hv⟩ : W) : Fin m → V) from rfl,
       Submodule.linearProjOfIsCompl_apply_left]
     rfl
   have hmem : diag f v ∈ W := by
@@ -110,7 +116,7 @@ theorem centralizer_centralizer_eq [FiniteDimensional K V] (A : Subalgebra K (Mo
     exact Submodule.coe_mem _
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 hmem
   have : (a : Module.End K V) = f := by
-    refine b.ext fun i => ?_
+    refine LinearMap.ext_on_range hspan fun i => ?_
     exact congrFun ha i
   rw [← this]
   exact a.2

@@ -63,14 +63,22 @@ say so.
 """
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
 
-import mpmath as mp
+from pathlib import Path as _Path
 
-mp.mp.dps = 60
+_COMP = _Path(__file__).resolve().parent.parent
+if str(_COMP) not in sys.path:
+    sys.path.insert(0, str(_COMP))
+import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import certified_poly_roots  # noqa: E402
+
+import mpmath as mp  # noqa: E402
+
+set_compute_dps(60)
 
 # ---------------------------------------------------------------------------
 # reference strings from origin/main qbeta-even-borel-singularity.witness.json
@@ -162,7 +170,7 @@ def roots_of(coeffs_lowhigh):
         cl.pop()
     if len(cl) <= 1:
         return []
-    return mp.polyroots(list(reversed(cl)), maxsteps=500, extraprec=200)
+    return certified_poly_roots(list(reversed(cl)))
 
 
 def clean_poles(p, q, max_abs, doublet_tol=mp.mpf("1e-5")):
@@ -622,17 +630,22 @@ def main():
     }
     out = os.path.join(os.path.dirname(__file__),
                        "qbeta-borel-conformal-pade.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("\nVERDICT:", verdict)
     print("witness ->", out)
     return 0 if all_passed else 1

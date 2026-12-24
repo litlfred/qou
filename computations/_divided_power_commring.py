@@ -23,6 +23,7 @@ from qou_substrate.divided_power import (  # noqa: E402, F401
     q_fact_poly_int,
     qi_homog_pair,
     qi_ladder_mpf,
+    slot_e_minus_one_mpf,
     slot_f_commring_mpf,
     to_hurwitz2_int,
     to_hurwitz_int,

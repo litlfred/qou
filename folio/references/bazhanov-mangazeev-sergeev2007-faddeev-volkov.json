@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bazhanov-mangazeev-sergeev2007-faddeev-volkov",
+  "type": "article-journal",
+  "title": "Exact solution of the Faddeev-Volkov model",
+  "author": [
+    {
+      "family": "Bazhanov",
+      "given": "Vladimir V."
+    },
+    {
+      "family": "Mangazeev",
+      "given": "Vladimir V."
+    },
+    {
+      "family": "Sergeev",
+      "given": "Sergey M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "number": "arXiv:0706.3077",
+  "library": {
+    "docId": "arxiv-0706.3077v2",
+    "dir": "library/arxiv-0706.3077v2",
+    "stage": "candidates",
+    "arxiv": "0706.3077v2"
+  },
+  "note": "Library copy already held at library/arxiv-0706.3077v2 (ingested earlier; this entry adds the bibliography record). UNVERIFIED: journal venue, volume, pages, DOI. Ising-type lattice model with continuous spins and positive weights, star-triangle relation, discrete conformal transformations; companion of 0801.0129."
+}

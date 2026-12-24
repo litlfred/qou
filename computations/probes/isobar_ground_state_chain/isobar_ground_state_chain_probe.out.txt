@@ -1,0 +1,39 @@
+open chain A = 14, H0 = sum t_i.t_{i+1}; lambda = extreme eigenvalue on each T_z sector
+  T_z= 0.0 dim= 3432  lambda_min=-6.0267246618621704612 (res 2.03e-36, T=0.0)  lambda_max=3.25 (T=7.0)
+  T_z= 1.0 dim= 3003  lambda_min=-5.7804926044624116388 (res 9.03e-36, T=1.0)  lambda_max=3.25 (T=7.0)
+  T_z= 2.0 dim= 2002  lambda_min=-5.0282801760857951605 (res 2.0e-36, T=2.0)  lambda_max=3.25 (T=7.0)
+  T_z= 3.0 dim= 1001  lambda_min=-3.8550209766272533978 (res 9.32e-35, T=3.0)  lambda_max=3.25 (T=7.0)
+  T_z= 4.0 dim=  364  lambda_min=-2.3541491745262850458 (res 1.82e-35, T=4.0)  lambda_max=3.25 (T=7.0)
+  T_z= 5.0 dim=   91  lambda_min=-0.61661800783661543692 (res 9.05e-38, T=5.0)  lambda_max=3.25 (T=7.0)
+  T_z= 6.0 dim=   14  lambda_min=1.275072087818176393 (res 2.53e-51, T=6.0)  lambda_max=3.25 (T=7.0)
+  T_z= 7.0 dim=    1  lambda_min=3.25 (res 0.0, T=7.0)  lambda_max=3.25 (T=7.0)
+
+chain gap lambda_min(T=1) - lambda_min(T=0) = 0.24623205739975882241  (complete graph: 1)
+rotor check (lambda_min(T) - lambda_min(0)) / (T(T+1)/2): 1 on the complete graph
+  T= 1.0  0.2462320574
+  T= 2.0  0.332814828592
+  T= 3.0  0.361950614206
+  T= 4.0  0.367257548734
+  T= 5.0  0.360673776935
+  T= 6.0  0.347704607128
+  T= 7.0  0.331311595067
+
+14C (T_z=1) vs 14N (T_z=0) under H-add + H-var; strong dB = B(14N) - B(14C)
+  V(2)^3 [ruled B]     T(14C)=7 T(14N)=7  dB=2.00966431733e-37 MeV  kappa_eff=1.00483215867e-37 [/kappa* = 8.3154e-38]
+  e = q - s2           T(14C)=7 T(14N)=7  dB=1.85370374204e-35 MeV  kappa_eff=9.26851871021e-36 [/kappa* = 7.6701e-36]
+  T = (s2+s2^-1)/2     T(14C)=1 T(14N)=0  dB=0.53423000059 MeV  kappa_eff=0.267115000295 [/kappa* = 0.22105]
+  s2                   T(14C)=1 T(14N)=0  dB=0.430450247272 MeV  kappa_eff=0.215225123636 [/kappa* = 0.17811]
+  B10                  T(14C)=1 T(14N)=0  dB=1.328260656 MeV  kappa_eff=0.664130328002 [/kappa* = 0.54959]
+  B10 reverse          T(14C)=1 T(14N)=0  dB=0.961471751673 MeV  kappa_eff=0.480735875836 [/kappa* = 0.39783]
+
+A = 3 chain control: {'0.5': ('-1.0', '0.5'), '1.5': ('0.5', '1.5')}
+
+checks:
+  PASS  X2a: lowest state of each T_z sector has T = |T_z| (S^2 on the mpmath vector)
+  PASS  X2b: lambda_min(T) strictly increasing in T (Lieb-Mattis ordering)
+  PASS  residuals of every lambda_min below 1e-30 (Ritz values certified)
+  PASS  X1: lambda_max = 13/4 with T = 7 in every T_z sector
+  PASS  X3: chain tower is not an exact T(T+1) rotor (ratio varies by > 1e-3)
+  PASS  X1: ruled V(2)^3 gives T = 7 for 14C and 14N and strong dB = 0
+  PASS  X4: A=3 lowest state of T_z=1/2 has T=1/2 (mirror pair share it; strong dB = 0)
+EXIT 0

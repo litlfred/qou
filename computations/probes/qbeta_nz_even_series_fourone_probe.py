@@ -40,6 +40,13 @@ assumed:
 Run:  python3 -u qbeta_nz_even_series_fourone_probe.py 2>&1 | tee /tmp/nz-even-series.log
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import os
 import subprocess
@@ -54,12 +61,12 @@ import mpmath as mp
 # stay counted by the raw-float64 ratchet. Bean qou-9tqx.
 from qou_substrate.witness import declared_tolerance as _tol  # noqa: E402
 
-mp.mp.dps = 60
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "qbeta-nz-even-series-fourone.witness.json")
 
-SQRT3 = mp.sqrt(3)
+with mp.workdps(max(60, mp.mp.dps)):
+    SQRT3 = mp.sqrt(3)
 
 
 # ---------------------------------------------------------------------------
@@ -130,6 +137,11 @@ def recognize_q_sqrt_m3(x, max_num=12, max_den=12, tol=mp.mpf("1e-38")):
 
 
 def main():
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     assertions = []
     t0 = datetime.now(timezone.utc)
 
@@ -138,7 +150,7 @@ def main():
     da_at = dA_dL(mp.mpc(-1), mp.mpc(1))
     assertions.append({
         "name": "geometric_branch_L_eq_neg1_double_root_at_complete",
-        "computed": float(abs(a_at) + abs(da_at)),
+        "computed": mp.nstr(abs(a_at) + abs(da_at), 30),
         "expected": 0.0,
         "passed": bool(abs(a_at) < mp.mpf("1e-50") and abs(da_at) < mp.mpf("1e-50")),
         "tolerance": _tol(1e-50),
@@ -151,7 +163,7 @@ def main():
     samples, closure = contour_v_samples(r, N)
     assertions.append({
         "name": "tracked_sqrt_branch_closes_single_valued",
-        "computed": float(closure),
+        "computed": mp.nstr(closure, 30),
         "expected": 0.0,
         "passed": bool(closure < mp.mpf("1e-40")),
         "tolerance": _tol(1e-40),
@@ -171,7 +183,7 @@ def main():
     even_leak = max(abs(coeffs[0]), abs(coeffs[2]), abs(coeffs[4]), abs(coeffs[6]))
     assertions.append({
         "name": "even_v_coefficients_vanish_v_is_odd",
-        "computed": float(even_leak),
+        "computed": mp.nstr(even_leak, 30),
         "expected": 0.0,
         "passed": bool(even_leak < mp.mpf("1e-35")),
         "tolerance": _tol(1e-35),
@@ -195,12 +207,19 @@ def main():
 
     # ---- 4. next-order ratio + anchor evaluation (REPORT-ONLY) ------------
     ratio = v3 / (2 * tau)  # Φ₄/Φ₂ · (1/1): corr(u) = 1 + ratio·u²
+    _cusp_phase_w = json.loads(
+        open(
+            os.path.join(HERE, "..", "qbeta", "qbeta-c3-barodd-pole-cusp-phase.witness.json"),
+            encoding="utf-8",
+        ).read()
+    )
+    _ed_mag = _cusp_phase_w["data"]["ed_coord_magnitude"]
     anchors = {
-        # #3573 witness (qbeta-c3-barodd-pole-cusp-phase): coordinate values
-        "muon_z_ED": {"u": mp.mpf("0.104388058259"), "S": mp.mpf("0.00968298"),
-                      "leading_scale_sq": mp.mpf("0.00943696339002")},
+        # #3573 witness (qbeta-c3-barodd-pole-cusp-phase): coordinate values loaded live
+        "muon_z_ED": {"u": mp.mpf(str(_ed_mag["z_ED"])), "S": mp.mpf("0.00968298"),
+                      "leading_scale_sq": mp.mpf(str(_ed_mag["scale_z_ED_sq"]))},
         "proton_HA": {"u": mp.mpf("0.209060298796"), "S": mp.mpf("-0.03945936"),
-                      "leading_scale_sq": mp.mpf("0.0378506868923")},
+                      "leading_scale_sq": mp.mpf(str(_ed_mag["scale_HA_sq"]))},
     }
     anchor_report = {}
     for name, a in anchors.items():
@@ -252,22 +271,26 @@ def main():
         "allPassed": all(a["passed"] for a in assertions),
         "durationSeconds": dur,
     }
-    with open(OUT, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        out.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            out, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(out, f, indent=2)
-        f.write("\n")
-    print(json.dumps({k: out[k] for k in ("allPassed", "durationSeconds")}))
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    out.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        out, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        OUT,
+        out,
+        indent=2,
+        ensure_ascii=True,
+    )
+    print(json.dumps({k: out[k] for k in ("allPassed", "durationSeconds")}, default=_mpf_strict_json_default))
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}: "
-              f"{a['computed']:.3e}")
+              f"{a['computed']}")
     print("  tau =", mp.nstr(tau, 25), "rec:", rec_tau)
     print("  v3  =", mp.nstr(v3, 25), "rec:", rec_v3)
     print("  ratio v3/(2tau) =", mp.nstr(ratio, 20))

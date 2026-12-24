@@ -122,7 +122,7 @@ noncomputable def closure3 (w : BraidWord 3) : Link :=
   if w = borromeanBraidWord3 then Link.borromean else Link.unknot
 
 -- Ref: [leitner2026] rem:braid-group-n-strand §"n=3 Borromean"
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 /-- **The canonical Borromean braid word Markov-closes to the
     Borromean link.** Closed by `if_pos rfl` on the definition of
     `closure3`. -/
@@ -267,7 +267,7 @@ def Braid2.toBraidWord : Braid2 → BraidWord 2
   | (Int.negSucc k) => List.replicate (k + 1) ⟨(0 : Fin 1), false⟩
 
 -- Ref: [leitner2026] rem:braid-group-n-strand §"specialisations"
--- Ref: [jones1985] doi:10.2307/1971403 §"Markov braid closure"
+-- Ref: [jones1987] doi:10.2307/1971403 §"Markov braid closure"
 /-- Writhe of a constant replicate word: `k` positive crossings give
     writhe `k`. -/
 theorem writhe_replicate_pos (k : ℕ) :

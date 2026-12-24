@@ -1,0 +1,11 @@
+beta- transitions with AME Q > 0.01 MeV, Z>=1, N>=2, both nuclides tabulated: 1009
+column                   scored med% shift med% scored mean% shift mean%    exo s/sh
+m_symbolic_MeV               119.867    121.467      371.557     380.696   467/456    (n=1009)
+m_ruled_MeV                   81.991     84.644      109.443     103.431  1009/1009   (n=1009)
+m_ruled_em_MeV               293.861    301.443     1007.739    1022.521     0/0      (n=1009)
+m_ruled_em_twist_MeV         125.861    124.110     1221.906    1211.061   965/959    (n=1009)
+
+mass m_symbolic_MeV   scored   n=2542 mean|err|=0.06224% median=0.05798% mean signed MeV=+60.8089
+mass m_symbolic_MeV   shifted  n=2542 mean|err|=0.05224% median=0.04754% mean signed MeV=+47.6173
+mass m_ruled_MeV      scored   n=2542 mean|err|=0.60781% median=0.61881% mean signed MeV=+745.8208
+mass m_ruled_MeV      shifted  n=2542 mean|err|=0.59729% median=0.60826% mean signed MeV=+732.6292

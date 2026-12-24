@@ -1,1 +1,3 @@
-At high :refterm[photon]{#photon} energies, the Breit–Wheeler process $\gamma\gamma \to e^+e^-$ tests the elementary Hecke vertex where two unknotted photonic flux modes fuse into a conjugate :refterm[electron]{#electron-knot}–:refterm[positron]{#positron-knot} trefoil pair. This section computes the topological crossing-energy threshold of electron–positron conversion and compares the categorical cross-section prediction against direct relativistic heavy-ion and laser-collider Breit–Wheeler observations.
+At high photon energy two photons can create an electron–positron pair. In the model this process is the elementary :refterm[Hecke]{#hecke-algebra} vertex at which two photon modes produce a lepton word and its mirror, so it tests that vertex directly.
+
+[The pair-creation energy remark](#rem:pair-creation-energy) separates the possible meanings of "converting an electron into a positron" and the cost of each.

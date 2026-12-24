@@ -1,0 +1,52 @@
+=== q = 1
+  cubic factorisation residual        1.9914e-59
+  cot omega = cotA+cotB+cotC = 1.7320508075688772935, omega = 30.0 deg
+  S1 Brocard offsets - omega residual 7.7788e-62
+  S2 cot omega - sqrt(q+1+1/q)        1.5558e-61; per-turn spiral contraction exp(2 pi cot w) = 53252.29522
+  spiral tangent parallel residuals   lam=-cot-i: ['0.86603', '0.86603', '0.86603']  lam=-cot+i: ['3.2877e-62', '7.5945e-62', '1.9893e-62']
+  S3 |orthocentre - Brocard| (circumdiam 1) 0.0
+  S4 old-side child weights at Omega  {'ab': '-0.57735026919', 'bc': '-0.57735026919', 'ca': '-0.57735026919'}
+     parent cot weights               {'ab': '0.57735026919', 'bc': '0.57735026919', 'ca': '0.57735026919'}
+     area fractions (child on side)   {'bc': '0.333333333333333', 'ca': '0.333333333333333', 'ab': '0.333333333333333'}  closed-form residual 0.0
+     area split energy residual       0.0
+  S5 cot omega(q) - cot omega(1/q)    0.0
+=== q = 1.1
+  cubic factorisation residual        1.5558e-61
+  cot omega = cotA+cotB+cotC = 1.7346731418601341482, omega = 29.9624804371445 deg
+  S1 Brocard offsets - omega residual 7.7788e-62
+  S2 cot omega - sqrt(q+1+1/q)        1.5558e-61; per-turn spiral contraction exp(2 pi cot w) = 54136.98094
+  spiral tangent parallel residuals   lam=-cot-i: ['0.86537', '0.86537', '0.86537']  lam=-cot+i: ['1.4212e-62', '2.097e-63', '1.0457e-61']
+  S3 |orthocentre - Brocard| (circumdiam 1) 0.0243146266966
+  S4 old-side child weights at Omega  {'ab': '-0.524070435607', 'bc': '-0.576477479168', 'ca': '-0.634125227085'}
+     parent cot weights               {'ab': '0.576477479168', 'bc': '0.634125227085', 'ca': '0.524070435607'}
+     area fractions (child on side)   {'bc': '0.317939864767659', 'ca': '0.332326283987915', 'ab': '0.349733851244425'}  closed-form residual 3.8894e-62
+     area split energy residual       0.0
+  S5 cot omega(q) - cot omega(1/q)    0.0
+=== q = 2
+  cubic factorisation residual        9.9568e-60
+  cot omega = cotA+cotB+cotC = 1.8708286933869706928, omega = 28.1255057020557 deg
+  S1 Brocard offsets - omega residual 1.9447e-61
+  S2 cot omega - sqrt(q+1+1/q)        0.0; per-turn spiral contraction exp(2 pi cot w) = 127358.7719
+  spiral tangent parallel residuals   lam=-cot-i: ['0.83148', '0.83148', '0.83148']  lam=-cot+i: ['8.9344e-62', '9.1844e-62', '1.7024e-61']
+  S3 |orthocentre - Brocard| (circumdiam 1) 0.172132593165
+  S4 old-side child weights at Omega  {'ab': '-0.267261241912', 'bc': '-0.534522483825', 'ca': '-1.06904496765'}
+     parent cot weights               {'ab': '0.534522483825', 'bc': '1.06904496765', 'ca': '0.267261241912'}
+     area fractions (child on side)   {'bc': '0.238095238095238', 'ca': '0.285714285714286', 'ab': '0.476190476190476'}  closed-form residual 0.0
+     area split energy residual       7.7788e-62
+  S5 cot omega(q) - cot omega(1/q)    0.0
+=== q = 3
+  cubic factorisation residual        2.4892e-60
+  cot omega = cotA+cotB+cotC = 2.0816659994661327353, omega = 25.6589062732553 deg
+  S1 Brocard offsets - omega residual 0.0
+  S2 cot omega - sqrt(q+1+1/q)        0.0; per-turn spiral contraction exp(2 pi cot w) = 479017.889
+  spiral tangent parallel residuals   lam=-cot-i: ['0.78062', '0.78062', '0.78062']  lam=-cot+i: ['2.4841e-62', '7.1087e-62', '7.316e-62']
+  S3 |orthocentre - Brocard| (circumdiam 1) 0.237170824513
+  S4 old-side child weights at Omega  {'ab': '-0.160128153805', 'bc': '-0.480384461415', 'ca': '-1.44115338425'}
+     parent cot weights               {'ab': '0.480384461415', 'bc': '1.44115338425', 'ca': '0.160128153805'}
+     area fractions (child on side)   {'bc': '0.192307692307692', 'ca': '0.230769230769231', 'ab': '0.576923076923077'}  closed-form residual 3.8894e-62
+     area split energy residual       0.0
+  S5 cot omega(q) - cot omega(1/q)    0.0
+=== S4/S5 explicit residuals and closed forms
+q=1.1: S4 old side = -(preceding parent side) residual 1.5558e-61; area closed form residual 3.8894e-62; mirror sides residual 0.0; S5 mirror first Brocard = second Brocard residual 0.0
+q=2: S4 old side = -(preceding parent side) residual 4.6673e-61; area closed form residual 0.0; mirror sides residual 0.0; S5 mirror first Brocard = second Brocard residual 0.0
+q=3: S4 old side = -(preceding parent side) residual 3.1115e-61; area closed form residual 1.9447e-62; mirror sides residual 0.0; S5 mirror first Brocard = second Brocard residual 0.0

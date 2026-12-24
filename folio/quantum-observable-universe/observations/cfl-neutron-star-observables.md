@@ -26,7 +26,7 @@ The ratio $P_D / P_B \sim V_B / [\hbar_q^2 \cdot (q + q^{-1})] \gg 1$. The CFL p
 **Prediction**: :refterm[Neutron]{#categorical-neutron} stars with $M \gtrsim 2M_\odot$ (those with CFL cores) possess systematically larger radii at a given mass than predicted by purely hadronic equations of state. The NICER X-ray timing mission measures $R \approx 12\text{--}13$ km for $\sim 2M_\odot$ pulsars. This is consistent with stiffening but does not discriminate the mechanism.
 
 **2. Cooling anomaly: CFL gap suppresses :refterm[neutrino]{#neutrino-knot} emission.**
-The CFL gap $\Delta_{\mathrm{CFL}} \approx 2.5$ MeV ([energy crossover](#prop:borromean-hopf-energy-crossover)) suppresses the modified Urca neutrino emission process below:
+The CFL gap $\Delta_{\mathrm{CFL}} \approx 2.5$ MeV ([energy crossover](#rem:borromean-hopf-energy-crossover)) suppresses the modified Urca neutrino emission process below:
 
 $$
   T_{\mathrm{gap}}

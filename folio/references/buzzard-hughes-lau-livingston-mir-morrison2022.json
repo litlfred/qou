@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "buzzard-hughes-lau-livingston-mir-morrison2022",
+  "type": "article-journal",
+  "title": "Schemes in Lean",
+  "author": [
+    {
+      "family": "Buzzard",
+      "given": "Kevin"
+    },
+    {
+      "family": "Hughes",
+      "given": "Chris"
+    },
+    {
+      "family": "Lau",
+      "given": "Kenny"
+    },
+    {
+      "family": "Livingston",
+      "given": "Amelia"
+    },
+    {
+      "family": "Mir",
+      "given": "Ramon Fernández"
+    },
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "number": "arXiv:2101.02602",
+  "note": "ACCESS: arXiv open page; PDF read in full 2026-12-05 from an owner-supplied copy, held in qou-private, not redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages (authors, title and year from the PDF itself). Verdict: no physics gap content; relevant only to the Lean group-scheme work (three Lean formalisations of schemes, with design trade-offs). Experimental Mathematics per the author page, not checked."
+}

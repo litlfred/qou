@@ -103,7 +103,6 @@ SCOPE. Scope-(b) for both exclusions. Nothing derived, proposed, wired or
 readmitted; no convention adjudicated. Anchor: experimental (proton) pin.
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -119,9 +118,14 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "substrate")]
 import _path_bridge  # noqa: E402, F401
 
 from q_parameter import q_at  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import bracket_real_root  # noqa: E402  (certified roots, bean qou-0png)
+from flint import acb, arb  # noqa: E402
 
-mp.mp.dps = 40
-Q0 = q_at(mp.mp.dps)
+with mp.workdps(max(40, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
 J_TAU0 = Fraction(-25, 2)
 J_5TAU0 = Fraction(-5 * 29 ** 3, 32)
 
@@ -166,6 +170,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" branch 3 closure: tau_0 is not CM, and the jet tower is blind to decay")
@@ -173,9 +182,12 @@ def main() -> int:
 
     # ---- PART 1 --------------------------------------------------------
     j0 = mp.mpf(J_TAU0.numerator) / J_TAU0.denominator
-    y0 = mp.findroot(lambda y: 1728 * mp.kleinj(mp.mpc(mp.mpf(1) / 2, y)) - j0,
-                     mp.mpf("0.9"))
-    tau = mp.mpc(mp.mpf(1) / 2, y0.real)
+    # j(1/2 + iy) is real; bracketed in Arb ball arithmetic on [0.8661, 1] with the
+    # sign change proved (certified_roots.bracket_real_root), against the exact J_TAU0.
+    y0 = bracket_real_root(
+        lambda y: (acb(arb(1) / 2, y).modular_j()
+                   - arb(J_TAU0.numerator) / J_TAU0.denominator).real, "0.8661", "1")
+    tau = mp.mpc(mp.mpf(1) / 2, y0)
     roots = [("j(5*tau)", 1728 * mp.kleinj(5 * tau))] + \
             [(f"j((tau+{k})/5)", 1728 * mp.kleinj((tau + k) / 5)) for k in range(5)]
     target = mp.mpf(J_5TAU0.numerator) / J_5TAU0.denominator
@@ -349,14 +361,18 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t0) * 1000),
     }
     out = HERE / "qbeta-bring-tau0-and-jet-tower-closure.witness.json"
-    with open(out, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="mpmath",
-            q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath",
+        q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if all_passed else 1
 

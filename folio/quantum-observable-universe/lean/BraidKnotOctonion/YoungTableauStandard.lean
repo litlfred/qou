@@ -72,7 +72,7 @@ the guard is necessary rather than defensive.
 Unguarded, `branching_two_one` was **false, not merely open** — already at
 `k = 3`, where the shapes `(3)` and `(1,1,1)` each contribute a spurious `1` and
 `3 · 4 = 12 ≠ 6 = 3!`.  A `sorry` in front of a false proposition is worse than an
-open gap, so the definition is fixed rather than the statement weakened; guarded,
+open gap, so the definition is fixed rather than statement weakened; guarded,
 the identity checks out at `k = 3` and `k = 4` (arithmetic in the
 `skewSYT_nonempty_of_not_le` docstring).
 
@@ -684,7 +684,6 @@ theorem c8_superexp (k : ℕ) (hk : 3 ≤ k) [RSKIdentitiesContext] :
       ≤ (∑ p : Nat.Partition k,
             (dimSYT p : ℝ) ^ 2 * (fDimSkew (partitionShape p) mu21 : ℝ))
           / (Nat.factorial k : ℝ) := by
-  classical
   have hIkpos : 0 < involutionNumber k := involutionNumber_pos k
   -- (A) Σ f g = k!/3, from `3 · Σ = k!` cast to ℝ.
   have hA : ∑ p : Nat.Partition k,

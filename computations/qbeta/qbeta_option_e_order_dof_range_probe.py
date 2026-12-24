@@ -91,11 +91,12 @@ from sympy.utilities.iterables import multiset_permutations
 warnings.filterwarnings("ignore")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for _p in ("computations/substrate", "computations", "tools/pyhecke/python",
+for _p in ("computations/substrate", "computations/qbeta", "computations", "tools/pyhecke/python",
            "tools/qou-substrate/python"):
     sys.path.insert(0, os.path.join(ROOT, _p))
 
 import mpmath as mp  # noqa: E402
+import qbeta_e0  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
@@ -103,19 +104,19 @@ from codata_2022_source import (  # noqa: E402
     M_E_MEV, Q_BETA_MEV_AME, Q_BETA_MEV_AME_ERR as Q_BETA_ERR,
 )
 
-set_compute_dps(60)
-mp.mp.dps = 60
-
 _CEN = os.path.join(ROOT, "computations", "qbeta",
                     "qbeta_delta_candidate_census_probe.py")
 _spec = importlib.util.spec_from_file_location("_census", _CEN)
 _census = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_census)
+set_compute_dps(max(70, mp.mp.dps))
 
 Q0 = Q_MP
 H0 = Q0 - 1 / Q0
 ZD = Q0 ** 3 / (Q0 ** 2 + 1)
-E0 = mp.mpf(str(M_E_MEV)) / (Q0 * (Q0 - 1))
+# Routed explicitly through single-source `qbeta_e0` (bean qou-b7w0): deliberately keeps the
+# order-zero backup form `m_e / (q(q - 1))` so its historical calibration cells stay bit-identical.
+E0 = qbeta_e0.order_zero_scaled(mp.mpf(str(M_E_MEV)), Q0)
 QB = mp.mpf(str(Q_BETA_MEV_AME))
 TARGET = QB / E0
 

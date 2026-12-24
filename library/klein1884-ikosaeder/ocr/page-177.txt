@@ -1,0 +1,52 @@
+168 II, 2. Geometrische Interpretation.
+
+proportional, wo 2, 2% mit Z durch die Ikosaedergleichung verbun-
+den sind: .
+
+H° (a, 2) _y
+© mer, 2
+
+Ist Z beliebig veränderlich, so auch -. Wir werden also einen Be-
+
+standtheil der in Betracht kommenden Raumecurve erhalten, wenn wir,
+unter Einführung eines Proportionalitätsfactors oe, die folgenden Glei-
+chungen schreiben:
+
+(10) 0 =, (2, %)
+
+und nun 2,:2, als laufenden Parameter betrachten. Offenbar gibt
+dies eine rationale und also irreducibele Raumeurve der sechsten Ord-
+nung*). Nun sage ich, dass dieselbe halbregulär ist und also unsere
+Raumeurve zwölfter Ordnung neben (10) noch eine zweite rationale Raum-
+curve sechster Ordnung umfasst, welche aus (10) durch eine beliebige un-
+gerade Vertauschung der x, hervorgeht.
+
+Zum Beweise zeigen wir zunächst, dass die Curve (10) wirklich die
+geraden Collineationen zulässt. Dies kann wohl nicht anders sein, weil
+die Curve 12. Ordnung bei allen 120 Collineationen ungeändert bleibt und
+12=2:.6 ist, doch wollen wir es direct beweisen. Man lasse zu
+dem Zwecke 2,:2, von irgend einem Anfangswerthe aus sich derart
+continuirlich ändern, dass es successive alle 60 Werthe annimmt, die
+aus dem erwähnten Anfangswerthe durch die 60 Ikosaedersubstitutionen
+entstehen. Dann-hat sich der Punkt: x — weil es sich durchaus um ste-
+tige Aenderungen handelt — fortwährend auf derselben irredueibelen
+Raumcurve bewegt, zugleich aber haben, wie wir von früher wissen,
+die t, zuletzt alle geraden Permutationen erfahren. Die Curve geht
+also in der That vermöge der geraden Collineationen in sich über.
+
+Wir beweisen ferner, dass unsere Curve nicht, noch weitere
+Collineationen zulassen kann. Wäre dies nämlich der Fall, so würde
+Z [welches der Gleichung (6) zufolge als symmetrische Function der
+%, dargestellt werden kann] nicht nur in 60, sondern in 120 Punkten
+unserer Curve sechster Ordnung denselben Werth annehmen, während
+doch zu jedem Werthe von Z, der Ikosaedergleichung (9) entsprechend,
+nur 60 Werthe 2, :2, gehören. "
+
+Hiermit: ist unsere anfängliche Behauptung völlig erwiesen. Wir
+
+. hätten dieselbe offenbar auch in der Weise erhärten können, dass wir
+uns nur der Formeln (9) und (10) bedienten, dagegen die Betrachtung
+
+*) Die Formeln (10) können nicht etwa eine Curve niederer Ordnung mehr-
+fach zühlend vorstellen, weil man z, :z, aus der zugehörigen x, rational bes
+rechnen kann.

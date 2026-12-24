@@ -73,7 +73,7 @@ abbrev V : Type := Fin 6 → ℚ
 
 /-- Hecke off-diagonal weight `d = q − q⁻¹` (the coefficient in
 `σ_i² = (q − q⁻¹)σ_i + 1`). -/
-def d (q : ℚ) : ℚ := QOU.Core.QStep.stepTwo q q⁻¹
+def d (q : ℚ) : ℚ := QStep.stepTwo q q⁻¹
 
 /-- Matrix of **left-multiplication by `σ₁`** on the regular carrier, copied
 from `QOU.Mathlib.HeckeAlgebra.H3.mulSigma1`. Row `i` = coefficients of the

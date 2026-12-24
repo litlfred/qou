@@ -1,0 +1,1 @@
+**:defterm[Polynomial]{#polynomial}.** A polynomial in one variable $X$ over a semiring $R$ is a finite formal sum $\sum_n a_n X^n$ with $a_n \in R$; the polynomials form the semiring $R[X]$, the monoid algebra of $\mathbb{N}$ over $R$.

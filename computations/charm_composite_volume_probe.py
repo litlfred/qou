@@ -39,10 +39,10 @@ Requires SnapPy (pip install snappy_manifolds snappy). Emits a witness.
 """
 from __future__ import annotations
 
-import json
 
 import _path_bridge  # noqa: F401
-from _precision import fmt, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 
 import snappy  # noqa: E402
@@ -51,9 +51,9 @@ from mpmath import mpf  # noqa: E402
 from pathlib import Path as _PathW  # noqa: E402 — witness output root
 _HERE_W = _PathW(__file__).resolve().parent
 
-# SnapPy's volume is computed at a requested bit precision; 230 bits ~ 69 dps,
-# which covers the repo's 65-dps compute default with margin.
-BITS_PREC = 230
+# SnapPy's volume is computed at a requested bit precision; 300 bits ~ 90 dps,
+# which covers the repo's 85-dps compute default with margin.
+BITS_PREC = 300
 
 
 def vol_comps(word):
@@ -66,7 +66,7 @@ def vol_comps(word):
 
 
 def main():
-    set_compute_dps()
+    set_compute_dps(85)
 
     # Lambda_c, Lambda_b (MeV) — PDG central values, string-constructed so no
     # float64 intermediate ever exists.  The proton comes from CODATA rather
@@ -122,13 +122,13 @@ def main():
         "consumes": ["conj:complex-mass-constituent-functional"],
         "precision": {
             "engine": "snappy+mpmath",
-            "dps": set_compute_dps(),
+            "dps": set_compute_dps(85),
             "snappy_bits_prec": BITS_PREC,
         },
         "inputs": {
-            "proton_MeV": fmt(mp),
-            "Lambda_c_MeV": fmt(mLc),
-            "Lambda_b_MeV": fmt(mLb),
+            "proton_MeV": fmt_datum(mp, 11),
+            "Lambda_c_MeV": "2286.46",
+            "Lambda_b_MeV": "5619.60",
         },
         "results": {
             "uniform_power_family": {
@@ -148,17 +148,22 @@ def main():
         "scope": "(a) scope-limited negative under mass~Vol; SnapPy now available "
                  "for principled follow-up (variable-density / projection).",
     }
-    with open(_HERE_W / "charm-composite-volume.witness.json", "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        _HERE_W / "charm-composite-volume.witness.json",
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("\nwrote computations/charm-composite-volume.witness.json")
 
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brieskorn1970",
+  "type": "paper-conference",
+  "title": "Singular elements of semi-simple algebraic groups",
+  "author": [
+    {
+      "family": "Brieskorn",
+      "given": "Egbert"
+    }
+  ],
+  "container-title": "Actes du Congrès International des Mathématiciens (Nice, 1970), Tome 2",
+  "publisher": "Gauthier-Villars",
+  "publisher-place": "Paris",
+  "issued": {
+    "date-parts": [
+      [
+        1971
+      ]
+    ]
+  },
+  "page": "279-284"
+}

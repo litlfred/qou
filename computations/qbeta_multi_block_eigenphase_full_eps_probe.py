@@ -42,10 +42,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 
-try:
-    from _precision import set_compute_dps
-except ImportError:
-    def set_compute_dps(): mp.mp.dps = 50
+from _precision import set_compute_dps  # noqa: E402
+
 set_compute_dps()
 
 try:
@@ -57,7 +55,7 @@ from q_parameter import Q_50_DIGIT_STR
 from experimental_constants import M_E_MEV
 
 Q0_STALE_MUON_PIN = "1.10997859555418057528159407960950937799328227995870"
-Q_BETA_CODATA_MEV = mp.mpf("0.78233341")
+Q_BETA_CODATA_MEV = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 
 
 def per_block_chi_full(eps):
@@ -95,17 +93,17 @@ def bridge_test_full(q0_str: str, max_order: int = 6) -> dict:
     chi_full = per_block_chi_full(eps)
     if max_order < 6:
         # Re-build with explicit truncation — recompute only terms <= max_order
-        truncated = {}
+        poly_at_order = {}
         for b, full_val in chi_full.items():
-            # Reconstruct as polynomial truncated; coefficients hardcoded
+            # Reconstruct finite polynomial up to max_order <= 6
             if b == "(3)":
                 coeffs = [0, -2, -3, -3, -1, mp.mpf(-1)/2, mp.mpf(1)/4]
             elif b == "(2,1)":
                 coeffs = [0, -1, mp.mpf(1)/2, mp.mpf(-5)/2, mp.mpf(7)/2, -5, mp.mpf(27)/4]
             else:  # (1,1,1)
                 coeffs = [0, -2, 5, -11, 21, mp.mpf(-73)/2, mp.mpf(237)/4]
-            truncated[b] = sum(coeffs[k] * eps**k for k in range(min(max_order, 6) + 1))
-        chi_full = truncated
+            poly_at_order[b] = sum(coeffs[k] * eps**k for k in range(min(max_order, 6) + 1))
+        chi_full = poly_at_order
 
     alpha_eff = sum(dim_qFR[b] * chi_full[b] for b in dim_qFR) / Z_q
     Q_bridge_cos = Q_A * mp.cos(alpha_eff)
@@ -184,9 +182,9 @@ def main() -> int:
         ("1+α",  canon["err_lin_ppb"], stale["err_lin_ppb"]),
     ]:
         drift = abs(cf - sf)
-        drift_pct = float(drift / abs(cf) * 100) if cf != 0 else float("inf")
+        drift_pct = (drift / abs(cf) * 100) if cf != 0 else mp.inf
         drifts[ansatz] = drift_pct
-        print(f"  {ansatz:<8} {mp.nstr(cf, 10):<22} {mp.nstr(sf, 10):<22} {drift_pct:.5f}%")
+        print(f"  {ansatz:<8} {mp.nstr(cf, 10):<22} {mp.nstr(sf, 10):<22} {float(drift_pct):.5f}%")
     print()
 
     # Find the BEST ansatz at full ε⁶
@@ -194,29 +192,31 @@ def main() -> int:
         [("cos", canon["err_cos_ppb"]),
          ("exp", canon["err_exp_ppb"]),
          ("1+α", canon["err_lin_ppb"])],
-        key=lambda x: abs(float(x[1]))
+        key=lambda x: abs(x[1])
     )
-    abs_best_err = abs(float(best_err))
+    abs_best_err = abs(best_err)
+    _drift_thresh = mp.mpf("0.01")
+    _ruled_in_tol = mp.mpf("0.001")
 
     # Verdict
     print("=" * 78)
     print(" VERDICT")
     print("=" * 78)
-    if abs_best_err < 0.001:
+    if abs_best_err < _ruled_in_tol:
         verdict = f"RULED-IN ({best_ans} ansatz Taylor-exact at canonical q₀)"
         msg = f"""
   ✓ BREAKTHROUGH. The {best_ans} ansatz of the multi-block fundamental-
     rep eigenphase closes Q_β to {mp.nstr(best_err, 6)} ppb (< compute
-    precision) at canonical q₀, with q₀-drift {drifts[best_ans]:.5f}%.
+    precision) at canonical q₀, with q₀-drift {float(drifts[best_ans]):.5f}%.
     The Q_β bridge IS the multi-block fundamental-rep eigenphase under
     the {best_ans} ansatz. Production wiring + Lean formalisation
     follow."""
-    elif drifts[best_ans] > 0.01:
+    elif drifts[best_ans] > _drift_thresh:
         verdict = f"RULED-OUT ({best_ans}: q₀-drift > 0.01%)"
         msg = f"""
   ✗ Even at full ε⁶ none of the three ansätze (cos / exp / 1+α) reaches
     compute precision, AND the best ({best_ans}) has q₀-drift
-    {drifts[best_ans]:.5f}% > 0.01% — flagged as form-fitting per the
+    {float(drifts[best_ans]):.5f}% > 0.01% — flagged as form-fitting per the
     discipline lock §4. The multi-block fundamental-rep eigenphase is
     NOT the bridge under any of these three composition rules.
 
@@ -227,7 +227,7 @@ def main() -> int:
     else:
         verdict = f"OPEN ({best_ans}: q₀-stable but residual {mp.nstr(best_err, 4)} ppb)"
         msg = f"""
-  ◐ The {best_ans} ansatz at full ε⁶ is q₀-stable ({drifts[best_ans]:.5f}%
+  ◐ The {best_ans} ansatz at full ε⁶ is q₀-stable ({float(drifts[best_ans]):.5f}%
     drift across pins, well below the 0.01% form-fitting threshold) but
     its residual {mp.nstr(best_err, 6)} ppb is above compute precision.
     Still closer than 6 prior ruled-out mechanisms. Two reads:
@@ -263,17 +263,17 @@ def main() -> int:
     })
     builder.add_data("q0_stability", {
         ansatz: {
-            "drift_pct": drifts[ansatz],
-            "stable_under_0.01_pct": drifts[ansatz] < 0.01,
+            "drift_pct": mp.nstr(drifts[ansatz], 30),
+            "stable_under_0.01_pct": bool(drifts[ansatz] < _drift_thresh),
         } for ansatz in ("cos", "exp", "1+α")
     })
     builder.add_data("verdict", {
         "classification": verdict,
         "best_ansatz": best_ans,
         "best_err_ppb_canonical": mp.nstr(best_err, 12),
-        "best_q0_drift_pct": drifts[best_ans],
+        "best_q0_drift_pct": mp.nstr(drifts[best_ans], 30),
         "production_action": (
-            "wire" if abs_best_err < 0.001
+            "wire" if abs_best_err < _ruled_in_tol
             else "Q_β stays at Q_N2 (1279 ppb)"
         ),
     })
@@ -332,12 +332,12 @@ def main() -> int:
     )
 
     # (4) The q₀-stability gate the verdict quotes from discipline lock §4.
-    n_stable = sum(1 for a in ("cos", "exp", "1+α") if drifts[a] < 0.01)
+    n_stable = sum(1 for a in ("cos", "exp", "1+α") if drifts[a] < _drift_thresh)
     builder.add_assertion(
         "all_three_ansaetze_below_form_fitting_drift_threshold",
         computed=n_stable, expected=3, tolerance=0,
         source="drift across the canonical and stale-muon pins: "
-               + ", ".join(f"{a} {drifts[a]:.5f}%"
+               + ", ".join(f"{a} {float(drifts[a]):.5f}%"
                            for a in ("cos", "exp", "1+α"))
                + "; all under the 0.01% form-fitting threshold",
     )
@@ -347,7 +347,7 @@ def main() -> int:
     # 0.001 ppb, and the best sits ten orders above it.
     builder.add_assertion(
         "no_ansatz_reaches_compute_precision",
-        computed="1" if abs_best_err >= 0.001 else "0",
+        computed="1" if abs_best_err >= _ruled_in_tol else "0",
         expected="1", tolerance="0.5",
         source=f"best ansatz {best_ans} at {mp.nstr(best_err, 8)} ppb against "
                "the 0.001 ppb RULED-IN gate; production stays Q_N2",

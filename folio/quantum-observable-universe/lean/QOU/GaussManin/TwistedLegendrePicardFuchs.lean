@@ -74,10 +74,12 @@ theorem gauss_parameters (α lam : R) :
     (2 * α) - (α + (3 * α - 1) + 1) * lam = 2 * α * (1 - 2 * lam) := by ring
 
 /-- At `α = ½` the parameters are `(½, ½, 1)` and `ab = ¼`: the Legendre equation
-`λ(1−λ)I″ + (1 − 2λ)I′ − ¼I = 0`. -/
-theorem legendre_at_half {K : Type*} [Field K] [CharZero K] :
-    3 * (1 / 2 : K) - 1 = 1 / 2 ∧ 2 * (1 / 2 : K) = 1 ∧ (1 / 2 : K) * (3 * (1 / 2) - 1) = 1 / 4 := by
-  refine ⟨by ring, by ring, by ring⟩
+`λ(1−λ)I″ + (1 − 2λ)I′ − ¼I = 0`. Stated over any commutative ring in which `2` is
+invertible, with `½ = ⅟2` and `¼ = (⅟2)²`. -/
+theorem legendre_at_half {K : Type*} [CommRing K] [Invertible (2 : K)] :
+    3 * (⅟2 : K) - 1 = ⅟2 ∧ 2 * (⅟2 : K) = 1 ∧ (⅟2 : K) * (3 * ⅟2 - 1) = (⅟2) ^ 2 := by
+  have h : (2 : K) * ⅟2 = 1 := mul_invOf_self _
+  refine ⟨by linear_combination h, h, by linear_combination (⅟2 : K) * h⟩
 
 /-- The exponent differences `1 − c` (at `0`), `c − a − b` (at `1`) and `b − a` (at `∞`) are
 `1 − 2α`, `1 − 2α` and `−(1 − 2α)`. -/

@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-neutron-prediction-comparison",
+  "@id": "papers/quantum-observable-universe/blocks/rem-neutron-prediction-comparison",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:neutron-prediction-comparison",
-  "kind": "proposition",
+  "label": "rem:neutron-prediction-comparison",
+  "kind": "remark",
   "title": "Comparison of predicted and observed stable neutron numbers for $p \\leq 103$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-integer-stability"

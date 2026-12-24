@@ -58,9 +58,9 @@ Strict base-ring discipline: **zero `ℝ`, zero `ℂ`, zero `NormedSpace`, zero 
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.RiemannRochRational
+namespace RiemannRochRational
 
-open Polynomial QOU.RiemannSurface.CombinatorialMapEuler
+open Polynomial CombinatorialMapEuler
 
 /-! ## 1. Constructive Divisors and Riemann–Roch on `ℙ¹(K) = K ⊔ {∞}` -/
 
@@ -1043,7 +1043,7 @@ theorem sum_resAt_add_resInfty_eq_zero_of_denom_dvd [DecidableEq K] (S : Finset 
 
 /-- Algebraic `[Field K]` counterpart of `QOU.Brings.SWPeriodResidue`, carrying explicit `RatFunc K`
 meromorphic residue data over any field `K` (`0` `ℂ` / `0` `ℝ`). -/
-structure AlgSWPeriodResidue (K : Type*) [Field K] (k : ℕ) where
+structure AlgSWPeriodResidue (K : Type*) [CommRing K] (k : ℕ) where
   jetLevel : ℕ
   residues : Fin k → K
   period : K
@@ -1150,4 +1150,4 @@ theorem dartMap_riemann_hurwitz
 
 end FiniteDartMap
 
-end QOU.MathlibExt.RiemannRochRational
+end RiemannRochRational

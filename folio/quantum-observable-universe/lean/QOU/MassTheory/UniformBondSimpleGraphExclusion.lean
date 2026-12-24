@@ -24,7 +24,7 @@ a bonded pair has at least `1`, so
 
 Equality holds exactly when the triple is complete **and** the pair carries one
 bond, which is the pairwise-additive case
-(`QOU.Mass.PairwiseCumulantVanishing`). Every sparser graph is strictly negative.
+(`PairwiseCumulantVanishing`). Every sparser graph is strictly negative.
 
 ## Why this is stronger than the saturation argument
 

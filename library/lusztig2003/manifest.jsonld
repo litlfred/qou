@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/lusztig2003",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Hecke Algebras with Unequal Parameters",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "arXiv math/0208154v2 (revised 2014); licence not recorded (export.arxiv.org blocked here). Uploaded copy in litlfred/qou-private uploads/ (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "Library backlog review thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "lusztig2003",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/0208154v2.pdf",
+    "source_sha256": "6329366ceac9317cb3883c4cc8a807ff1e974fb96135e2bb5653677f1702fc1e",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

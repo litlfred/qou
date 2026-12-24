@@ -22,6 +22,13 @@ Verifies at `WORK_DPS = 95` (`OUT_DPS = 85`, `q0Anchor = "proton"`, `0 float64`,
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import argparse
 import json
 import os
@@ -40,6 +47,7 @@ for _p in (
         sys.path.insert(0, str(_p))
 
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.series_cuts import euler_qexp_value  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 WORK_DPS = 95
@@ -109,19 +117,10 @@ def dual_haar_pairing(q: mpf, a: int, m: int, p_left: list[mpf], q_right: list[m
 
 
 def q_exp_euler(Q: mpf, w: mpf) -> mpf:
-    s = mpf(0)
-    qpoch = mpf(1)
-    i = 0
-    tol = mpf(10) ** (-(mp.dps - 5))
-    while True:
-        if i > 0:
-            qpoch *= 1 - Q**i
-        term = ((-1) ** i) * (Q ** (i * (i - 1) // 2)) * (w**i) / qpoch
-        s += term
-        if i > 10 and abs(term) < tol:
-            break
-        i += 1
-    return s
+    """Euler's q-exponential ``(w; Q)_∞`` with ``mp.dps`` certified digits: the partial sum is
+    an Arb ball and the tail is bounded by ``QOU.Core.QExpEulerStep.eulerStepAll`` (bean
+    qou-sdx9), so the series stops on a proved remainder, not on a small last term."""
+    return euler_qexp_value(Q, w, mp.dps)
 
 
 def hahn_exton_phi(Q: mpf, b: mpf, z: mpf) -> mpf:
@@ -176,7 +175,11 @@ def qbessel_lattice_exact(p: mpf, t: mpf, k: int) -> mpf:
 
 
 def run_probe() -> dict[str, object]:
-    mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        return _run_probe()
+
+
+def _run_probe() -> dict[str, object]:
     q0 = q_at(WORK_DPS)
     x = q0 * q0
     y = 1 / x
@@ -353,8 +356,8 @@ def main() -> int:
             witness, script_path=str(here), engine="mpmath", q0_anchor="proton"
         )
         out_path = here.with_suffix(".witness.json")
-        out_path.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(data, indent=2))
+        atomic_write_json(out_path, witness, indent=2, ensure_ascii=True)
+    print(json.dumps(data, indent=2, default=_mpf_strict_json_default))
     return 0
 
 

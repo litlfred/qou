@@ -6,10 +6,15 @@ script mis-bucketed. All three false-positive classes have the same shape:
 `slack` is arithmetically zero or negative and the assertion is nonetheless
 fine, because the fields do not mean what the margin model assumes.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import _path_bridge  # noqa: F401, E402
+from q_parameter import Q_MUON_50_DIGIT_STR  # noqa: E402
 
 from q0_migration_tolerance_triage import (  # noqa: E402
     ANCHOR_IMPACT,
@@ -61,15 +66,15 @@ def test_the_anchor_pinned_assertion_is_caught():
     1e-18 tolerance on a quantity about to shift 1.15e-8.
     """
     a = {"name": "lambda_plus_eq_q", "tolerance": 1e-18,
-         "computed": 1.1099785955573347199,
-         "expected": 1.1099785955573347199}
+         "computed": float(Q_MUON_50_DIGIT_STR),
+         "expected": float(Q_MUON_50_DIGIT_STR)}
     assert carries_the_anchor(a)
     assert slack_of(a) < ANCHOR_IMPACT
 
 
 def test_the_proton_pin_is_not_the_muon_anchor():
     """The two pins are 11.5 ppb apart; the detector must not collapse them."""
-    a = {"computed": 1.1099785827513808, "expected": 1.1099785827513808}
+    a = {"computed": _NI.Q0_PROTON_PIN_16DP, "expected": _NI.Q0_PROTON_PIN_16DP}
     assert not carries_the_anchor(a)
 
 
@@ -80,7 +85,7 @@ def test_slack_accounts_for_margin_already_consumed():
     """
     roomy = {"tolerance": 1e-3, "computed": 1.0, "expected": 1.0}
     # 99.999% of a 1e-3 tolerance already spent -> 1e-8 left, below the move.
-    consumed = {"tolerance": 1e-3, "computed": 1.00099999, "expected": 1.0}
+    consumed = {"tolerance": 1e-3, "computed": 1.0 + 1e-3 - 1e-8, "expected": 1.0}
     assert slack_of(roomy) > ANCHOR_IMPACT
     assert slack_of(consumed) < ANCHOR_IMPACT
     # Both carry the SAME tolerance, which is the point: sorting by tolerance

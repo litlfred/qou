@@ -2,6 +2,8 @@
 name: accuracy-scorecard
 description: Redisplay, regenerate, HTML-stage, or QA-gate QOU's 80-dps observational accuracy scorecard (`ACCURACY.md`) across all 5 empirical categories and the `1 ppQ` precision floor.
 roles: [reader, collaborator, owner]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # accuracy-scorecard

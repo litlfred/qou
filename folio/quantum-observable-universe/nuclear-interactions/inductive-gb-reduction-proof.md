@@ -1,28 +1,15 @@
-**Proof.** The first nucleon normal form has $6$ terms. At each inductive step, the product $\mathcal{N}_{\leq k} \cdot C \cdot \mathfrak{N}_{k+1}$ contains at most $|\mathcal{N}_{\leq k}| \times 2 \times 6$ terms. (The crossing $C$ contains at most 2 terms; the nucleon normal form contains 6 terms.) Gröbner–Shirshov reduction eliminates all $\sigma_i^2$ factors via the Hecke relation and sorts words via Yang–Baxter. Each reduction keeps the support inside the normal-form basis, so the support after each step is bounded by the dimension $n!$ of the algebra. Induction on $k$ gives $|\mathcal{N}_{\leq k}| \leq \min(6 \cdot 12^{k-1}, n!)$. $\square$
+The bound has two parts. The cap $n!$ is the dimension of $H_n(q)$: the standard basis $\{T_w\}_{w \in S_n}$ has $n!$ elements, so no element of the algebra, reduced or not, is a combination of more basis words than that. The factor $6 \cdot 12^{k-1}$ comes from counting what each inductive step can add. Each step multiplies the current normal form by a crossing with at most $2$ terms and by a nucleon normal form with at most $6$ terms, so the count can grow by a factor of at most $12$. The point that needs care is that multiplying two basis words can produce more than one basis word, as $\sigma_i\cdot\sigma_i = (q - q^{-1})\sigma_i + 1$ shows; the no-splitting hypothesis of the statement is exactly what rules this out.
 
-The **Hecke square rule** for typed crossings enforces this bound:
-
-$$
-  C_{pp}^2 = h_{\mathrm{A}} \cdot C_{pp} + \mathbf{1}, \qquad C_{nn}^2 = -h_{\mathrm{A}} \cdot C_{nn} + \mathbf{1},
-$$
-
-where $h_{\mathrm{A}} = q - q^{-1}$. The first is the Hecke relation $\sigma_i^2 = h_{\mathrm{A}}\sigma_i + \mathbf{1}$ for $C_{pp} = \sigma_i$. The second follows for $C_{nn} = \sigma_i^{-1} = \sigma_i - h_{\mathrm{A}}$, whose square is $\sigma_i^{-2} = -h_{\mathrm{A}}\sigma_i^{-1} + \mathbf{1}$. So two consecutive same-type crossings never lengthen a word: two $pp$ crossings resolve into a linear combination of a single crossing and the identity.
-
-For mixed crossings:
+**Setting.** The first nucleon normal form $\mathcal{N}_{\le 1} = \mathfrak{N}_1$ is an element of the Hecke algebra on its three strands, which has dimension $|S_3| = 6$, so it has at most $6$ terms. The inductive step is
 
 $$
-  C_{pn}^2 = \mathbf{1} + \tfrac{1}{4}h_{\mathrm{A}}^2.
+  \mathcal{N}_{\le k+1} = r\bigl(\mathcal{N}_{\le k}\cdot C \cdot \mathfrak{N}_{k+1},\ G\bigr),
 $$
 
-For $C_{pn} = \tfrac12(\sigma_i + \sigma_i^{-1}) = \sigma_i - \tfrac12 h_{\mathrm{A}}$ the linear term cancels, so the square of a mixed crossing is a scalar. The identity channel absorbs it at each step.
+where $\mathfrak{N}_{k+1}$ is the normal form of the new nucleon on its own three strands, and $C$ is the typed crossing on the generator $\sigma_g$ that joins the new strands to the old ones. The statement's hypothesis on the scheme is that products of basis words do not split, so every word of the new normal form comes from one choice of a word of $\mathcal{N}_{\le k}$, a term of $C$ and a word of $\mathfrak{N}_{k+1}$.
 
-## Complexity bound
+**The crossing has at most two terms.** With $h_{\mathrm{A}} = q - q^{-1}$, the three typed crossings are $C_{pp} = \sigma_g$, $C_{nn} = \sigma_g^{-1} = \sigma_g - h_{\mathrm{A}}$ and $C_{pn} = \tfrac12(\sigma_g + \sigma_g^{-1}) = \sigma_g - \tfrac12 h_{\mathrm{A}}$, each a combination of $\sigma_g$ and $1$. Their squares stay in the same two-dimensional span, which is the Hecke relation at work: $C_{pp}^2 = h_{\mathrm{A}} C_{pp} + 1$, $C_{nn}^2 = -h_{\mathrm{A}} C_{nn} + 1$, and $C_{pn}^2 = 1 + \tfrac14 h_{\mathrm{A}}^2$, a scalar because the linear terms cancel. So a crossing, or a repeated crossing of the same type, never contributes more than two terms.
 
-| Mass number $A$ | Unreduced terms | Reduced NF terms (not derived) | Hecke steps |
-| :---: | :---: | :---: | :---: |
-| 2 | 12 | $\leq 2$ | 1 |
-| 4 | 432 | $\leq 8$ | $\leq 12$ |
-| 8 | $\sim 10^5$ | $\leq 32$ | $\leq 80$ |
-| 16 | $\sim 10^{10}$ | $\leq 128$ | $\leq 480$ |
+**Counting one step.** By hypothesis every basis word of $\mathcal{N}_{\le k+1}$ arises from a triple: a basis word $T_u$ of $\mathcal{N}_{\le k}$, a term of $C$ and a basis word $T_v$ of $\mathfrak{N}_{k+1}$. There are at most $|\mathcal{N}_{\le k}| \cdot 2 \cdot 6$ such triples, and different triples may give the same word, which only lowers the count. So $|\mathcal{N}_{\le k+1}| \le 12\,|\mathcal{N}_{\le k}|$. The division algorithm $r(\cdot, G)$ of the [nuclear Gröbner–Shirshov reduction](#prop:nuclear-groebner-reduction) only rewrites the product in the normal-form basis and is already accounted for in the hypothesis, which speaks of the reduced normal form.
 
-The argument above bounds only the product at each step and the dimension of the algebra. A bound $\binom{A-1}{\lfloor (A-1)/2\rfloor}$ on the reduced normal form would need a count of the normal-form words that survive the reduction, and the tabulated sizes $2, 8, 32, 128$ are not that binomial coefficient ($1, 3, 35, 6435$ at $A = 2, 4, 8, 16$), so they do not supply it.
+**Induction.** From $|\mathcal{N}_{\le 1}| \le 6$ and $|\mathcal{N}_{\le k+1}| \le 12\,|\mathcal{N}_{\le k}|$ it follows that $|\mathcal{N}_{\le k}| \le 6 \cdot 12^{k-1}$. Together with the dimension bound this gives $|\mathcal{N}_{\le k}| \le \min(6\cdot 12^{k-1},\ n!)$. $\square$

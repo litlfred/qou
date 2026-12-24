@@ -20,13 +20,41 @@ Usage:
     cd computations
     python3 hh-vertex-volume.py
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math, sys
 from pathlib import Path
 from mpmath import mp
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as q0, Q_INV as qi0, HA as h, q_int
+from _precision import set_compute_dps
+set_compute_dps()
+from q_parameter import Q_MP as q0, Q_INV_MP as qi0, HA_MP as h
 from witness_base import WitnessBuilder
 
 z = q0**3 / (q0**2 + 1)
@@ -36,22 +64,23 @@ def qint(k):
     return (q0**k - qi0**k) / h
 nf3 = qint(1)*qint(2)*qint(3)
 dim_std = qint(2)
-w_sym_raw = 1.0 / nf3
+w_sym_raw = mp.mpf(1) / nf3
 w_std_raw = dim_std**2 / nf3
-w_alt_raw = 1.0 / nf3
+w_alt_raw = mp.mpf(1) / nf3
 w_total = w_sym_raw + w_std_raw + w_alt_raw
 w_sym = w_sym_raw / w_total
 w_std = w_std_raw / w_total
 w_alt = w_alt_raw / w_total
 
 TWO_Q = q0 + qi0
-from hecke_core import alpha_em, E_MOL as E_mol
+from hecke_core import alpha_em, E_MOL as _E_MOL_RAW
+E_mol = mp.mpf(str(_E_MOL_RAW))
 
 print("=" * 70)
 print("H₂ BINDING: PER-GENERATOR 3-CHANNEL WEDDERBURN VERTEX VOLUMES")
 print("=" * 70)
-print("  w_sym = {:.6f}, w_std = {:.6f}, w_alt = {:.6f}".format(w_sym, w_std, w_alt))
-print("  E_mol = {:.4f} eV".format(E_mol))
+print("  w_sym = {:.6f}, w_std = {:.6f}, w_alt = {:.6f}".format(float(w_sym), float(w_std), float(w_alt)))
+print("  E_mol = {:.4f} eV".format(float(E_mol)))
 print()
 
 
@@ -63,8 +92,8 @@ def vertex_volume(crossings):
       std:  2×2 chain → z·a+b  standard representation
       alt:  ∏(-c/q + d)        eigenvalue -q⁻¹ for each σ
     """
-    a, b = 0.0, 1.0
-    sp_val, ap_val = 1.0, 1.0
+    a, b = mp.mpf(0), mp.mpf(1)
+    sp_val, ap_val = mp.mpf(1), mp.mpf(1)
     for c, d in crossings:
         # Standard channel: 2×2 matrix chain
         a, b = a*c*h + a*d + b*c, a*c + b*d
@@ -79,7 +108,7 @@ def vertex_volume(crossings):
 
 def Phi1_from_volumes(vols):
     """Φ₁ = Σ ln|V̂_i|"""
-    return sum(mp.log(abs(v)) for v in vols if abs(v) > 1e-300)
+    return sum(mp.log(abs(v)) for v in vols if abs(v) > mp.mpf("1e-300"))
 
 
 # ══════════════════════════════════════════════════════════════
@@ -99,17 +128,17 @@ H_gen1 = [(1,-h)]*3 + [(1,-h/2)] + [(1,-h)]             # 5 crossings (3 B₃ + 
 
 print("H atom per-generator crossings:")
 print("  Gen 0 ({} crossings): {}".format(len(H_gen0),
-    ", ".join("({},{})".format(c, "0" if d==0 else "-h/2" if abs(d+h/2)<1e-10 else "-h") for c,d in H_gen0)))
+    ", ".join("({},{})".format(c, "0" if d==0 else "-h/2" if abs(d+h/2)<mp.mpf("1e-10") else "-h") for c,d in H_gen0)))
 print("  Gen 1 ({} crossings): {}".format(len(H_gen1),
-    ", ".join("({},{})".format(c, "0" if d==0 else "-h/2" if abs(d+h/2)<1e-10 else "-h") for c,d in H_gen1)))
+    ", ".join("({},{})".format(c, "0" if d==0 else "-h/2" if abs(d+h/2)<mp.mpf("1e-10") else "-h") for c,d in H_gen1)))
 
 V0_H, sp0_H, std0_H, ap0_H = vertex_volume(H_gen0)
 V1_H, sp1_H, std1_H, ap1_H = vertex_volume(H_gen1)
 
 print("  V̂₀(H) = {:.6f}  (sym={:.6f}, std={:.6f}, alt={:.6f})".format(
-    V0_H, sp0_H, std0_H, ap0_H))
+    float(V0_H), float(sp0_H), float(std0_H), float(ap0_H)))
 print("  V̂₁(H) = {:.6f}  (sym={:.6f}, std={:.6f}, alt={:.6f})".format(
-    V1_H, sp1_H, std1_H, ap1_H))
+    float(V1_H), float(sp1_H), float(std1_H), float(ap1_H)))
 Phi_H = Phi1_from_volumes([V0_H, V1_H])
 print("  Φ₁(H) = ln|V̂₀| + ln|V̂₁| = {:.6f}".format(float(Phi_H)))
 print()
@@ -128,7 +157,7 @@ V1_ub, _, _, _ = vertex_volume(HH_gen1)
 Phi_ub = Phi1_from_volumes([V0_ub, V1_ub])
 
 print("H × H unbonded:")
-print("  V̂₀ = {:.6f}, V̂₁ = {:.6f}".format(V0_ub, V1_ub))
+print("  V̂₀ = {:.6f}, V̂₁ = {:.6f}".format(float(V0_ub), float(V1_ub)))
 print("  Φ₁(unbonded) = {:.6f}".format(float(Phi_ub)))
 print()
 
@@ -155,10 +184,10 @@ def compute_H2_bond(bond_gen0, bond_gen1, label):
     E = bind * E_mol
 
     print("  " + label)
-    print("    Gen 0: {} crossings, V̂₀ = {:.6f}".format(len(gen0), V0))
-    print("      sym={:.6f}, std={:.6f}, alt={:.6f}".format(sp0, std0, ap0))
-    print("    Gen 1: {} crossings, V̂₁ = {:.6f}".format(len(gen1), V1))
-    print("      sym={:.6f}, std={:.6f}, alt={:.6f}".format(sp1, std1, ap1))
+    print("    Gen 0: {} crossings, V̂₀ = {:.6f}".format(len(gen0), float(V0)))
+    print("      sym={:.6f}, std={:.6f}, alt={:.6f}".format(float(sp0), float(std0), float(ap0)))
+    print("    Gen 1: {} crossings, V̂₁ = {:.6f}".format(len(gen1), float(V1)))
+    print("      sym={:.6f}, std={:.6f}, alt={:.6f}".format(float(sp1), float(std1), float(ap1)))
     print("    Φ₁ = {:.6f}, binding = {:.6f}, E = {:.4f} eV".format(float(Phi), float(bind), float(E)))
     return V0, V1, Phi, bind, E
 
@@ -241,14 +270,14 @@ w.set_description(
     "V̂_full = w_sym·λ_sym + w_std·(z·a+b) + w_alt·λ_alt per generator."
 )
 w.set_content_block("def:h2-molecular-braid")
-w.add_parameter("q", q0)
-w.add_parameter("w_sym", w_sym)
-w.add_parameter("w_std", w_std)
-w.add_parameter("w_alt", w_alt)
-w.add_parameter("E_mol_eV", E_mol)
+w.add_parameter("q", mp.nstr(q0, 20))
+w.add_parameter("w_sym", mp.nstr(w_sym, 20))
+w.add_parameter("w_std", mp.nstr(w_std, 20))
+w.add_parameter("w_alt", mp.nstr(w_alt, 20))
+w.add_parameter("E_mol_eV", mp.nstr(E_mol, 20))
 w.add_data("H_gen0_n_crossings", len(H_gen0))
 w.add_data("H_gen1_n_crossings", len(H_gen1))
-w.add_data("Phi_H_isolated", float(Phi_H))
-w.add_data("Phi_HH_unbonded", float(Phi_ub))
-w.save()
+w.add_data("Phi_H_isolated", mp.nstr(Phi_H, 20))
+w.add_data("Phi_HH_unbonded", mp.nstr(Phi_ub, 20))
+_save_silent_witness(w)
 print("\nDone.")

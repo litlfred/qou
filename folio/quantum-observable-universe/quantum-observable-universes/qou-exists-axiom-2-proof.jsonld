@@ -14,10 +14,8 @@
   "kind": "proof",
   "title": "Proof of axiom 2 (observability) for QOU existence",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-2"
-  ],
-  "cites": [
-    "references/woronowicz1988"
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-2",
+    "papers/quantum-observable-universe/blocks/prop-spin-labels"
   ],
   "text": "qou-exists-axiom-2-proof.md",
   "provenance": "authored"

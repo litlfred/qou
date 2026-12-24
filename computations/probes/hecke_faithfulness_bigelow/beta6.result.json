@@ -1,0 +1,123 @@
+[
+ {
+  "element": "beta6",
+  "n": 6,
+  "word_length": 44,
+  "free_reduced_length": 44,
+  "exponent_sum": 0,
+  "burau_is_identity": true,
+  "hecke_is_identity": false,
+  "hecke_support_size": 720,
+  "hecke_coeff_of_T_e": "1*q^-15 + -9*q^-14 + 42*q^-13 + -132*q^-12 + 299*q^-11 + -472*q^-10 + 359*q^-9 + 674*q^-8 + -3600*q^-7 + 9490*q^-6 + -19029*q^-5 + 31958*q^-4 + -46734*q^-3 + 60687*q^-2 + -70730*q^-1 + 74393*q^0 + -70730*q^1 + 60687*q^2 + -46734*q^3 + 31958*q^4 + -19029*q^5 + 9490*q^6 + -3600*q^7 + 674*q^8 + 359*q^9 + -472*q^10 + 299*q^11 + -132*q^12 + 42*q^13 + -9*q^14 + 1*q^15",
+  "irreps": {
+   "(6,)": {
+    "dim": 1,
+    "relations_hold": true,
+    "is_identity": true,
+    "nonzero_entries_of_rho_minus_I": 0,
+    "first_nonzero_entry": null,
+    "trace_minus_dim": "0"
+   },
+   "(5, 1)": {
+    "dim": 5,
+    "relations_hold": true,
+    "is_identity": true,
+    "nonzero_entries_of_rho_minus_I": 0,
+    "first_nonzero_entry": null,
+    "trace_minus_dim": "0"
+   },
+   "(4, 2)": {
+    "dim": 9,
+    "relations_hold": true,
+    "is_identity": false,
+    "nonzero_entries_of_rho_minus_I": 73,
+    "first_nonzero_entry": {
+     "row": 0,
+     "col": 0,
+     "value": "(-q**21 + 4*q**20 - 9*q**19 + 13*q**18 - 13*q**17 + 6*q**16 + 4*q**15 - 11*q**14 + 13*q**13 - 8*q**12 + 5*q**11 - 5*q**10 + 9*q**9 - 14*q**8 + 12*q**7 - 6*q**6 - 4*q**5 + 11*q**4 - 12*q**3 + 9*q**2 - 4*q + 1)/(q**8 + q**7 + q**6)"
+    },
+    "trace_minus_dim": "(q**28 - 8*q**27 + 28*q**26 - 64*q**25 + 104*q**24 - 116*q**23 + 53*q**22 + 106*q**21 - 319*q**20 + 482*q**19 - 462*q**18 + 206*q**17 + 214*q**16 - 606*q**15 + 762*q**14 - 606*q**13 + 214*q**12 + 206*q**11 - 462*q**10 + 482*q**9 - 319*q**8 + 106*q**7 + 53*q**6 - 116*q**5 + 104*q**4 - 64*q**3 + 28*q**2 - 8*q + 1)/q**14"
+   },
+   "(4, 1, 1)": {
+    "dim": 10,
+    "relations_hold": true,
+    "is_identity": true,
+    "nonzero_entries_of_rho_minus_I": 0,
+    "first_nonzero_entry": null,
+    "trace_minus_dim": "0"
+   },
+   "(3, 3)": {
+    "dim": 5,
+    "relations_hold": true,
+    "is_identity": false,
+    "nonzero_entries_of_rho_minus_I": 16,
+    "first_nonzero_entry": {
+     "row": 0,
+     "col": 0,
+     "value": "(-q**26 + 5*q**25 - 15*q**24 + 34*q**23 - 62*q**22 + 94*q**21 - 119*q**20 + 123*q**19 - 94*q**18 + 29*q**17 + 62*q**16 - 157*q**15 + 229*q**14 - 256*q**13 + 229*q**12 - 157*q**11 + 62*q**10 + 29*q**9 - 94*q**8 + 123*q**7 - 119*q**6 + 94*q**5 - 62*q**4 + 34*q**3 - 15*q**2 + 5*q - 1)/q**13"
+    },
+    "trace_minus_dim": "(q**36 - 4*q**35 + 10*q**34 - 20*q**33 + 31*q**32 - 40*q**31 + 40*q**30 - 24*q**29 - 10*q**28 + 60*q**27 - 114*q**26 + 156*q**25 - 167*q**24 + 136*q**23 - 62*q**22 - 40*q**21 + 145*q**20 - 224*q**19 + 252*q**18 - 224*q**17 + 145*q**16 - 40*q**15 - 62*q**14 + 136*q**13 - 167*q**12 + 156*q**11 - 114*q**10 + 60*q**9 - 10*q**8 - 24*q**7 + 40*q**6 - 40*q**5 + 31*q**4 - 20*q**3 + 10*q**2 - 4*q + 1)/q**18"
+   },
+   "(3, 2, 1)": {
+    "dim": 16,
+    "relations_hold": true,
+    "is_identity": false,
+    "nonzero_entries_of_rho_minus_I": 224,
+    "first_nonzero_entry": {
+     "row": 0,
+     "col": 0,
+     "value": "(-q**29 + 7*q**28 - 29*q**27 + 91*q**26 - 234*q**25 + 514*q**24 - 995*q**23 + 1727*q**22 - 2721*q**21 + 3933*q**20 - 5250*q**19 + 6510*q**18 - 7527*q**17 + 8137*q**16 - 8245*q**15 + 7838*q**14 - 7000*q**13 + 5875*q**12 - 4633*q**11 + 3433*q**10 - 2387*q**9 + 1557*q**8 - 950*q**7 + 540*q**6 - 284*q**5 + 136*q**4 - 58*q**3 + 21*q**2 - 6*q + 1)/(q**16 + 2*q**15 + q**14)"
+    },
+    "trace_minus_dim": "(2*q**32 - 16*q**31 + 72*q**30 - 240*q**29 + 644*q**28 - 1472*q**27 + 2968*q**26 - 5402*q**25 + 8998*q**24 - 13870*q**23 + 19944*q**22 - 26894*q**21 + 34176*q**20 - 41046*q**19 + 46712*q**18 - 50452*q**17 + 51752*q**16 - 50452*q**15 + 46712*q**14 - 41046*q**13 + 34176*q**12 - 26894*q**11 + 19944*q**10 - 13870*q**9 + 8998*q**8 - 5402*q**7 + 2968*q**6 - 1472*q**5 + 644*q**4 - 240*q**3 + 72*q**2 - 16*q + 2)/q**16"
+   },
+   "(3, 1, 1, 1)": {
+    "dim": 10,
+    "relations_hold": true,
+    "is_identity": true,
+    "nonzero_entries_of_rho_minus_I": 0,
+    "first_nonzero_entry": null,
+    "trace_minus_dim": "0"
+   },
+   "(2, 2, 2)": {
+    "dim": 5,
+    "relations_hold": true,
+    "is_identity": false,
+    "nonzero_entries_of_rho_minus_I": 16,
+    "first_nonzero_entry": {
+     "row": 1,
+     "col": 1,
+     "value": "(q**26 - 4*q**25 + 10*q**24 - 19*q**23 + 30*q**22 - 40*q**21 + 45*q**20 - 41*q**19 + 25*q**18 + q**17 - 34*q**16 + 66*q**15 - 89*q**14 + 97*q**13 - 87*q**12 + 62*q**11 - 28*q**10 - 6*q**9 + 33*q**8 - 48*q**7 + 51*q**6 - 44*q**5 + 32*q**4 - 20*q**3 + 10*q**2 - 4*q + 1)/q**18"
+    },
+    "trace_minus_dim": "(q**36 - 4*q**35 + 10*q**34 - 20*q**33 + 31*q**32 - 40*q**31 + 40*q**30 - 24*q**29 - 10*q**28 + 60*q**27 - 114*q**26 + 156*q**25 - 167*q**24 + 136*q**23 - 62*q**22 - 40*q**21 + 145*q**20 - 224*q**19 + 252*q**18 - 224*q**17 + 145*q**16 - 40*q**15 - 62*q**14 + 136*q**13 - 167*q**12 + 156*q**11 - 114*q**10 + 60*q**9 - 10*q**8 - 24*q**7 + 40*q**6 - 40*q**5 + 31*q**4 - 20*q**3 + 10*q**2 - 4*q + 1)/q**18"
+   },
+   "(2, 2, 1, 1)": {
+    "dim": 9,
+    "relations_hold": true,
+    "is_identity": false,
+    "nonzero_entries_of_rho_minus_I": 73,
+    "first_nonzero_entry": {
+     "row": 0,
+     "col": 0,
+     "value": "(q**14 - 3*q**13 + 5*q**12 - 5*q**11 + q**10 + 5*q**9 - 11*q**8 + 13*q**7 - 9*q**6 + 2*q**5 + 5*q**4 - 8*q**3 + 7*q**2 - 4*q + 1)/q**10"
+    },
+    "trace_minus_dim": "(q**28 - 8*q**27 + 28*q**26 - 64*q**25 + 104*q**24 - 116*q**23 + 53*q**22 + 106*q**21 - 319*q**20 + 482*q**19 - 462*q**18 + 206*q**17 + 214*q**16 - 606*q**15 + 762*q**14 - 606*q**13 + 214*q**12 + 206*q**11 - 462*q**10 + 482*q**9 - 319*q**8 + 106*q**7 + 53*q**6 - 116*q**5 + 104*q**4 - 64*q**3 + 28*q**2 - 8*q + 1)/q**14"
+   },
+   "(2, 1, 1, 1, 1)": {
+    "dim": 5,
+    "relations_hold": true,
+    "is_identity": true,
+    "nonzero_entries_of_rho_minus_I": 0,
+    "first_nonzero_entry": null,
+    "trace_minus_dim": "0"
+   },
+   "(1, 1, 1, 1, 1, 1)": {
+    "dim": 1,
+    "relations_hold": true,
+    "is_identity": true,
+    "nonzero_entries_of_rho_minus_I": 0,
+    "first_nonzero_entry": null,
+    "trace_minus_dim": "0"
+   }
+  }
+ }
+]

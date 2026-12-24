@@ -74,7 +74,7 @@ for the migration roadmap and Policy B rationale.
 
     So: do not consume this as a Markov parameter. Use `markovZax_real`, which is
     convention D. -/
-def markovZax {R : Type*} [Field R] (u : R) : R := u / (u^2 + 1)
+noncomputable def markovZax {R : Type*} [CommRing R] (u : R) : R := u * Ring.inverse (u ^ 2 + 1)
 
 /-- **Archimedean specialisation** of `markovZax` over `ℝ`, in **convention D**:
     `z_D q = q³/(q² + 1) = q² · markovZax q`.
@@ -129,7 +129,7 @@ results this file advertised are proved there, for every genuine trace:
 
 /-- **k-fold Markov stabilisation**, for every genuine Markov trace `T`:
     appending `gₙ, …, gₙ₊ₖ₋₁` to `x ∈ H n` multiplies the trace by `zᵏ`. -/
--- Ref: [jones1985] doi:10.2307/1971403 (Markov axioms M1–M4)
+-- Ref: [jones1987] doi:10.2307/1971403 (Markov axioms M1–M4)
 theorem markov_iterated_stab {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
     (T : QOU.MathlibExt.OcneanuTrace.MarkovTrace R A) (n k : ℕ) (x : A) (hx : x ∈ T.H n) :
     T.tr (x * QOU.MathlibExt.OcneanuTrace.stabWord T.g n k) = T.z ^ k * T.tr x :=

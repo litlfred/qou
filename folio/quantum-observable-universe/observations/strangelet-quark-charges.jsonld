@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-strangelet-quark-charges",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:strangelet-quark-charges",
+  "kind": "remark",
+  "title": "Quark charges and binding in the strangelet: a model reading",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-strangelet-crossing-energy",
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/prop-torus-hopf-stability"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-strangelet-crossing-energy",
+  "tags": [
+    "strangelet",
+    "strange-quark-matter",
+    "quark-charge",
+    "model-reading"
+  ],
+  "text": "strangelet-quark-charges.md",
+  "provenance": "authored"
+}

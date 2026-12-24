@@ -14,6 +14,8 @@ description: >
   modes: REACTIVE (watch new commits / PR events) and IDLE-SWEEP
   (walk all existing content blocks and audit wiring).
 allowed-tools: Read Bash Grep Glob Edit Write Agent Monitor
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Compute Integration Watcher

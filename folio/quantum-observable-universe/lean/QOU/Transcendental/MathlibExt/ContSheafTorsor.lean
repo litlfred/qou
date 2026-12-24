@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.CechChernClassReal
+import QOU.Transcendental.MathlibExt.CechChernClassReal.ExistsNthRootIff
 import MathlibExt.TorsorObstruction
 import MathlibExt.TorsorDescent
 import Mathlib.CategoryTheory.Sites.Spaces
@@ -45,9 +46,9 @@ strangler-boundary audit (`scripts/transcendental-boundary-audit.py`) classes
 
 -- Ref: [manuscript] lifting-and-descent, thm:qu-to-qou item 2 (circle bundles ↔ cocycles)
 
-open CategoryTheory Opposite TopologicalSpace QOU.MathlibExt.StackGerbe
+open CategoryTheory Opposite TopologicalSpace StackGerbe
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 namespace Cech
 
@@ -183,4 +184,4 @@ end Chern
 
 end Cech
 
-end QOU.CentralExtension
+end CentralExtension

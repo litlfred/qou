@@ -18,22 +18,29 @@ import { proposition } from "../../schema/builders";
  * relayed by the qou-qs0e coordinator: adopt the SU(N) frame for color
  * observables only.
  *
- * Lean: QOU/Braiding/SlNFramingColourFactor.lean, sorry-free, nine
- * declarations. lean.ref names the forcing lemma, which is the block's
- * load-bearing claim; the exponent identities are slExp_sym_eq /
- * slExp_anti_eq / glExp_*_eq / sl_ratio_eq_two_iff in the same namespace.
- * The equality of the monodromy with q^2 is checked on explicit Jimbo
- * matrices (N = 2, 3) and by Young contents (all N) in
- * computations/probes/sl_n_framing_colour_factor_probe.py, not in Lean.
+ * Lean: BraidKnotOctonion/SlNFramingColourFactor.lean, over any commutative ring.
+ * lean.ref names items 2 to 4 (`slN_colour_framing`); item 1 is `channels` and
+ * item 5 is `forced_framing_eq_inv` with `monodromy_eq_iff`
+ * (BraidKnotOctonion/AntisymmetriserFullTwist.lean); the duality that identifies
+ * the Casimir tensor is `dual_gT` (BraidKnotOctonion/ColourChannels.lean).
  */
 export default proposition({
   label: "prop:sl-n-color-framing",
   title: "The $\\mathrm{SU}(N)$ framing reproduces the one-gluon color factors",
   uses: ["prop:color-su3-from-g2"],
-  cites: ["kassel1995", "jimbo1986"],
-  lean: { ref: "qou:QOU.Braiding.SlNFraming.forced_framing_eq_inv" },
+  cites: ["jimbo1986"],
+  lean: { ref: "qou:QOU.Braiding.SlNFraming.slN_colour_framing" },
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_heatkernel_ospos_v3framing_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-heatkernel-ospos-v3framing.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration forced_framing_eq_inv proves item 4 in the form that c^{2N}(x^N)² = 1 with c, x > 0 forces c = x⁻¹; items 1–3 appear in the same file only as exponent identities (slExp_sym_eq, slExp_anti_eq, sl_ratio_eq_two_iff), and their reading as eigenvalues of the Jimbo braiding on Sym²V and Λ²V is not formalised." },
+    { kind: "note", date: "2026-12-23", body: "Every item is proved in Lean over a commutative ring; the ribbon formula and the content formula are no longer inputs. Items 1 and 3: `channels`, `slN_colour_framing` (eigenspaces of the Jimbo braiding and the rescaled eigenvalues). Item 2: `casimir_V`, `exchange`, `casimir_VV`, `exchange_chan`, with `dual_gT` identifying the Casimir tensor. Item 5: `antisymm_mul_qJM`, $Y_m L = q^2 Y_m - (q^2-1) Y_{m+1}$, gives the monodromy (`action_monodromy`, `monodromy_eq_iff`), and `forced_framing_eq_inv` the positive scalar over an ordered ring." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The arithmetic of items 1--4 is machine-checked." },
   ],
 });

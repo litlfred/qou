@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kapovich-leeb-millson2008",
+  "type": "article-journal",
+  "title": "The generalized triangle inequalities in symmetric spaces and buildings with applications to algebra",
+  "author": [
+    {
+      "family": "Kapovich",
+      "given": "Michael"
+    },
+    {
+      "family": "Leeb",
+      "given": "Bernhard"
+    },
+    {
+      "family": "Millson",
+      "given": "John J."
+    }
+  ],
+  "container-title": "Memoirs of the American Mathematical Society",
+  "volume": "192",
+  "issue": "896",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "DOI": "10.1090/memo/0896",
+  "URL": "https://doi.org/10.1090/memo/0896",
+  "note": "Mem. Amer. Math. Soc. 192 (2008), no. 896; CrossRef-verified DOI 10.1090/memo/0896 (arXiv:math/0210256). Convex Weyl-chamber polyhedral projections and generalized Horn triangle inequalities for tensor-product and Hecke fusion multiplicities."
+}

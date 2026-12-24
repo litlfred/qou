@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:vertex-is-exceptional-divisor",
+  interprets: "conj:vertex-is-exceptional-divisor",
   label: "rem:six-operators-via-vertex-factorisation",
   title:
     "Six canonical knot operators are the named vertex-factorisation instances",

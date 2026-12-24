@@ -1,0 +1,56 @@
+1, 5. Allgemeine Theoreme und Gesichtspunkte. 119
+
+noch drei weitere Lösungssysteme, die wir in folgender Tabelle zusammen-
+stellen:
+
+N=2, v2, ,-3,1,=3;
+(6) N=4, v2, 3,1, —=4;
+
+N=60,,y 23, ,=e3,,=5.
+
+Die fünferlei so gefundenen Lösungssysteme entsprechen, wie man
+sofort sieht, genau unseren 5 Fundamentalgleichungen: der binomischen
+Gleichung, der Gleichung des Dieders, Tetraeders, Oktaeders und Iko-
+saeders. Wir werden jetzt zeigen, dass wir unsere Gleichung (I), je nach
+dem Lösungssysteme (3) oder (5) oder (6), das wir unserer diophantischen
+Gleichung beilegen wollen, in der That auf dem in Aussicht genommenen
+Wege in die jedesmal entsprechende Fundamentalgleichung überführen
+können.
+
+Nehmen wir den Fall (3) vorweg. Statt X mögen wir bei ihm
+
+> NN
+
+= -
+
+xX—X,
+
+einführen. Wir haben dann für Z= 0 und für Z= © je eine N-fache
+Wurzel &. Unsere Gleichung (1) lässt sich also folgendermassen
+
+schreiben:
+(=) - Z,
+U,
+
+und hier haben wir nur noch:
+.—a
+EZ —g
+u —
+zu setzen, um die binomische Gleichung:
+N=Z
+vor uns zu haben.
+In den anderen vier Fällen wollen wir
+X-N N-X
+Zu ee
+wählen, so dass für Z= 0 lauter v,fache, für Z = 0 lauter v,-fache,
+für Z— 1 lauter v,-fache, d. h. doppelte Wurzeln sich einstellen. In-
+dem wir mit ®,, ®,, ®, geeignete ganze Functionen von & bezeichnen,
+nimmt unsere Gleichung (1) dann folgende Gestalt an:
+
+2:2 —1:1= (2): 0% (a): 0, (m),
+wo wir für »,, v,, », eines unserer Lösungssysteme eingetragen denken
+
+müssen, Hiermit combiniren wir jetzt die entsprechende Fundamental-
+gleichung, der wir früher die Gestalt ertheilt hatten:
+
+2:2 -1:1=eFr(d:ed Fr (e): Fr (@).

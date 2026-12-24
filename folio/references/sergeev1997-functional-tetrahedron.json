@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sergeev1997-functional-tetrahedron",
+  "type": "article",
+  "title": "Solutions of the functional tetrahedron equation connected with the local Yang-Baxter equation for the ferro-electric",
+  "author": [
+    {
+      "family": "Sergeev",
+      "given": "S. M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/solv-int/9709006",
+  "note": "Referenced source (text withheld, fair use): library/sergeev1997-functional-tetrahedron/. Uploaded copy: 9709006v1.pdf."
+}

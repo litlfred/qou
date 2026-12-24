@@ -1,0 +1,10 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koelinkgraf1994",
+  "type": "article",
+  "title": "Yet another basic analogue of Graf's addition formula",
+  "author": [{"family":"Koelink","given":"H. T."}],
+  "issued": {"date-parts": [[1994]]},
+  "URL": "https://arxiv.org/abs/math/9409231",
+  "note": "ACCESS: arXiv math/9409231v1 (open); light ingest only. NOT the Duke 1994 paper (see koelink1994). Graf addition and product formula for basic Bessel functions; group of plane motions."
+}

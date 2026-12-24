@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "clementi-raimondi1963",
+  "type": "article-journal",
+  "title": "Atomic Screening Constants from SCF Functions",
+  "author": [
+    {
+      "family": "Clementi",
+      "given": "E."
+    },
+    {
+      "family": "Raimondi",
+      "given": "D. L."
+    }
+  ],
+  "container-title": "The Journal of Chemical Physics",
+  "volume": "38",
+  "issue": "11",
+  "page": "2686-2689",
+  "issued": {
+    "date-parts": [
+      [
+        1963,
+        6
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.1733573",
+  "URL": "https://doi.org/10.1063/1.1733573"
+}

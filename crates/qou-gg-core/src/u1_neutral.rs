@@ -1,15 +1,15 @@
 //! Whole-word linking-neutrality cut (`QOU/StandardModel/PhotonU1NeutralCut.lean`).
 //!
 //! For a signed Artin braid word $w$ on $n \ge 2$ strands:
-//! 1. Closing top strand position $k$ to bottom strand position $k$ decomposes $\{0, \dots, n-1\}$
+//! 1. Closing top strand position $k$ to bottom strand position $k$ decomposes $\\{0, \dots, n-1\\}$
 //!    into connected link components $C_0, \dots, C_{c-1}$.
-//! 2. Each crossing $\sigma_i^{\varepsilon}$ ($\varepsilon \in \{+1, -1\}$) between the strands
+//! 2. Each crossing $\sigma_i^{\varepsilon}$ ($\varepsilon \in \\{+1, -1\\}$) between the strands
 //!    currently at positions $(i, i+1)$ contributes $\varepsilon$ to the unordered component pair
-//!    $\{\operatorname{comp}(p_i), \operatorname{comp}(p_{i+1})\}$:
+//!    $\\{\operatorname{comp}(p_i), \operatorname{comp}(p_{i+1})\\}$:
 //!    - when the two strands belong to the **same** closure component ($a = b$), this accumulates
 //!      component self-writhe;
 //!    - when they belong to **distinct** components ($a \ne b$), this accumulates twice the
-//!      Gauss linking number $2\,\operatorname{lk}(C_a, C_b)$.
+//!      Gauss linking number $2\\,\operatorname{lk}(C_a, C_b)$.
 //! 3. A word $w$ is **linking-neutral** (`is_linking_neutral` / `is_u1_neutral`, matching
 //!    `PhotonU1NeutralCut.Neutral` and the 2026-11-22 owner wording ruling) iff every self-writhe
 //!    and every pairwise linking count vanishes. Linking neutrality implies $\operatorname{writhe}(w) = 0$
@@ -100,7 +100,7 @@ pub fn self_writhes(word: &BraidWord, num_strands: usize) -> Vec<i64> {
     component_crossing_ledger(word, num_strands).1
 }
 
-/// Symmetric $k \times k$ matrix of $2\,\operatorname{lk}(C_a, C_b)$ (off-diagonal; `0` on diagonal)
+/// Symmetric $k \times k$ matrix of $2\\,\operatorname{lk}(C_a, C_b)$ (off-diagonal; `0` on diagonal)
 /// across the closure components of `word`.
 pub fn pairwise_linkings_twice(word: &BraidWord, num_strands: usize) -> Vec<Vec<i64>> {
     component_crossing_ledger(word, num_strands).2

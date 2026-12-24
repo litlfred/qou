@@ -1,21 +1,37 @@
-We establish the four parts in order.
+The four parts are established in order.
 
 1. **Step-carrier chord identity and subtraction residual.**
    For $q \in R^\times$, multiplying $(q + 1)(1 - q^{-1})$ out using
    $q\,q^{-1} = 1$ gives $q - q^{-1} = h_q$, and expanding
    $q(1 - q^{-1})^{2} = q(1 - 2q^{-1} + q^{-2})$ with $q\,q^{-1} = 1$ yields
-   $q - 2 + q^{-1}$. Over a field $F$, expanding
-   $\mathfrak{m}_p(q, v) = 2\bigl(\mathfrak{m}_\mu(q, v)\,F_{\mathrm{Bor}}(q) - 6\bigr) = r_p$
-   gives $2\,\mathfrak{m}_\mu(q, v)\,F_{\mathrm{Bor}}(q) - 12 = r_p$.
-   Subtracting $2\,r_\mu\,F_{\mathrm{Bor}}(q) - k_{\mathrm{req}} = r_p$ leaves
+   $q - 2 + q^{-1}$.
+
+   For the residual, the point is that the proton value and the comparison
+   pair reach the same number $r_p$ by the same affine rule
+   $x \mapsto 2\,x\,F_{\mathrm{Bor}}(q) - k$, once with the predicted muon value
+   $\mathfrak{m}_\mu(q, v)$ and offset $k_{\mathrm{sub}}$, once with $r_\mu$ and
+   offset $k_{\mathrm{req}}$. Writing out the hypotheses,
+
+   $$
+     2\,\mathfrak{m}_\mu(q, v)\,F_{\mathrm{Bor}}(q) - k_{\mathrm{sub}} = r_p,
+     \qquad
+     2\,r_\mu\,F_{\mathrm{Bor}}(q) - k_{\mathrm{req}} = r_p,
+   $$
+
+   and subtracting the second from the first cancels $r_p$, leaving
 
    $$
      2\bigl(\mathfrak{m}_\mu(q, v) - r_\mu\bigr)F_{\mathrm{Bor}}(q)
-     = 12 - k_{\mathrm{req}},
+     = k_{\mathrm{sub}} - k_{\mathrm{req}}.
    $$
 
-   and dividing both sides by the nonzero product $2\,r_\mu\,F_{\mathrm{Bor}}(q)$
-   yields the stated relative residual.
+   This step uses only ring arithmetic, so it holds for any offset and in any
+   commutative ring; the unit hypotheses serve only to give $\mathfrak{m}_\mu$
+   and $F_{\mathrm{Bor}}(q)$ their denominators. A difference in the predicted muon value is therefore
+   read off directly as a difference of offsets, scaled by
+   $2F_{\mathrm{Bor}}(q)$. When $2$, $r_\mu$ and $F_{\mathrm{Bor}}(q)$ are units,
+   the product $2\,r_\mu\,F_{\mathrm{Bor}}(q)$ is a unit, and dividing both sides
+   by it gives the relative form.
 
 2. **Formal $\widehat{A}$-genus series and divided-power jet.**
    In $\mathbb{Q}[[X]]$, $\exp(X)\exp(-X) = 1$, so the chord proof from Item 1
@@ -73,4 +89,4 @@ We establish the four parts in order.
    $P_{(1^3)}^{\mathrm{Iw}}(q)$ and multiplying numerator and denominator by
    $q^{3}$ turns $q^{-3}/\bigl((1 + q^{-1})(1 + q^{-1} + q^{-2})\bigr)$ into
    $1/\bigl((q + 1)(q^{2} + q + 1)\bigr) = P_{(3)}^{\mathrm{Iw}}(q)$. At
-   $q = 1$, each denominator evaluates to $2 \cdot 3 = 6$. $\square$
+   $q = 1$, each denominator evaluates to $2 \cdot 3 = 6$, a unit. $\square$

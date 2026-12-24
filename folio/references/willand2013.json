@@ -1,0 +1,49 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "willand2013",
+  "type": "article",
+  "title": "Norm-conserving pseudopotentials with chemical accuracy compared to all-electron calculations",
+  "author": [
+    {
+      "family": "Willand",
+      "given": "Alex"
+    },
+    {
+      "family": "Kvashnin",
+      "given": "Yaroslav O."
+    },
+    {
+      "family": "Genovese",
+      "given": "Luigi"
+    },
+    {
+      "family": "Vázquez-Mayagoitia",
+      "given": "Álvaro"
+    },
+    {
+      "family": "Deb",
+      "given": "Arpan Krishna"
+    },
+    {
+      "family": "Sadeghi",
+      "given": "Ali"
+    },
+    {
+      "family": "Deutsch",
+      "given": "Thierry"
+    },
+    {
+      "family": "Goedecker",
+      "given": "Stefan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1212.6011",
+  "note": "ACCESS: light ingest. arXiv:1212.6011v2 [physics.chem-ph], 1 Mar 2013, identified from the first page; journal reference not verified here. Owner upload 2026-12-13 (conductance reviews); PDF held in litlfred/qou-private commit aef1021b4 (uploads/1212.6011v2.pdf), not committed here."
+}

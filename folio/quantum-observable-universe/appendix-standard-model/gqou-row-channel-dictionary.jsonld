@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-gqou-row-channel-dictionary",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:gqou-row-channel-dictionary",
+  "kind": "remark",
+  "title": "Reading the operator rows through the two-port transfer channels",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/quantum-observable-universe/blocks/prop-two-port-transfer-channel-calculus",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+  "tags": [
+    "appendix",
+    "standard-model",
+    "transfer-matrix",
+    "interpretation"
+  ],
+  "text": "gqou-row-channel-dictionary.md",
+  "provenance": "authored"
+}

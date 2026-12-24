@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "caradot2018",
+  "type": "article",
+  "title": "Root systems and quotients of deformations of simple singularities",
+  "author": [
+    {
+      "family": "Caradot",
+      "given": "Antoine"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "number": "arXiv:1807.09640",
+  "URL": "https://arxiv.org/abs/1807.09640"
+}

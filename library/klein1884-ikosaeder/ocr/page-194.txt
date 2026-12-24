@@ -1,0 +1,50 @@
+II, 3. ‘Theorie der Hauptgleichungen. 185
+
+$ 2. Bestimmung des geeigneten Parameters 4.
+
+Die Formeln, welche wir nunmehr für das normale A aufstellen
+wollen, sind an sich ausserordentlich einfach und leicht zu verificiren.
+Wenn ich trotzdem zu ihrer Ableitung einigen Raum gebrauche, so
+geschieht es, weil ich wiederum jedes einzelne Resultat als Folge
+einer ohne alle Rechnung anzustellenden Ueberlegung ableiten möchte.
+
+Als erzeugende Operationen der Ikosaedergruppe haben wir früher
+(I, 2, 8 6) die folgenden beiden gefunden:
+
+Sı =ez,
+
+(Cp) Tıy -ie-Hz+e@®—®)
+
+(EB) + (ee)
+Wir sahen ferner (I, 4, $ 10), dass sich diesen Substitutionen ent-
+sprechend die Oktaederformen t, folgendermassen permutiren:
+(9 | S: 6 bau , ,
+Th, attheh eh
+Dieselben Vertauschungsformeln gelten für die Wurzeln der verschie-
+denen Resolventen fünften Grades der Ikosaedergleichung, die wir da-
+mals (I, 4) aufstellten, insbesondere, worauf wir bald zurückgreifen
+werden, für die Wurzeln der Hauptresolvente. Wir werden unsere
+neuen Formeln so einzurichten wünschen, dass sie sich möglichst an die
+- damaligen anschliessen. Wir werden daher das normale A unter den
+60 überhaupt in Betracht kommenden Parameterwerthen so auswählen,
+dass es genau die Substitutionen (7) erfährt, wenn man die y den beiden
+durch (8) indieirten Permutationen unterwirft.
+
+Der Werth von A ist hiermit fixirt, keineswegs aber seine Form
+als Function der y. Erstlich haben wir noch in der Hand, welche
+Erzeugende zweiter Art wir in dem früher (II, 2, $ 10) erläuterten
+Sinne bei Einführung von A zu Grunde legen wollen. Zweitens
+
+Gleichung dritten Grades mit £x = 0 deuten wir, dem Früheren zufolge, auf einer
+geraden Linie. Bezeichnen wir dann einen beliebigen Punkt dieser Geraden in ge-
+wöhnlicher Weise durch einen Parameter A, so erfährt 4 bei sämmtlichen 6 Permuta-
+tionen der & linegre Substitutionen von Diedertypus, genügt also, richtig normirt,
+einer Diedergleichung sechsten Grades. — Bei den Gleichungen vierten Grades
+verlegen wir die geometrische Deutung in die Ebene, bedingen aber neben
+Zx=0 auch Zx°= 0, beschränken uns also auf „Hauptgleichungen“, Die
+Punkte des solchergestalt bevorzugten Kegelschnitts stellen wir wieder in ge-
+wöhnlicher Weise durch einen Parameter A dar. Dieser Parameter erfährt dann
+bei sämmtlichen ‘24 Vertauschungen der & lineare Substitutionen, genügt also,
+richtig normirt, einer Ohtaedergleichung (oder auch nach Adjunction der Quadrat-
+wurzel aus der Discriminante der Gleichung vierten Grades, einer Tetraeder-
+gleichung).

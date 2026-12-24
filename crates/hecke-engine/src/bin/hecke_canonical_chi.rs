@@ -63,8 +63,7 @@
 
 use clap::Parser;
 use hecke_engine::wenzl_lr::{
-    averaging_denominator, chi_lambda_canonical_all_partitions_f64,
-    chi_lambda_canonical_all_partitions_mpfr,
+    averaging_denominator, chi_lambda_canonical_all_partitions_mpfr,
     Crossing, CrossingPair, WenzlFactor,
 };
 use serde::{Deserialize, Serialize};
@@ -84,8 +83,7 @@ struct Args {
     out: Option<PathBuf>,
     /// MPFR precision in decimal digits.  Default 50 (matches the
     /// canonical QOU mpfr-50dps convention; per user direction
-    /// "only do arbitrary precision w/ ≥ 50 dps").  Set to 0 to
-    /// fall back to the f64 path (legacy / fast prototyping only).
+    /// "only do arbitrary precision w/ ≥ 50 dps").
     #[arg(long, default_value_t = 50)]
     dps: u32,
 }
@@ -93,11 +91,12 @@ struct Args {
 #[derive(Serialize, Deserialize, Debug)]
 struct InputSpec {
     n_strands: usize,
-    /// f64 q value (used only on the legacy `--dps 0` fallback path).
+    /// Ignored legacy JSON numeric `q` field (accepted for wire compatibility;
+    /// callers must pass `q_str` at full decimal precision).
     #[serde(default)]
-    q: f64,
-    /// 50+-dps decimal-string q value (used on the default MPFR path).
-    /// Required when `--dps > 0` (default 50).
+    #[allow(dead_code)]
+    q: Option<serde_json::Number>,
+    /// 50+-dps decimal-string q value (required).
     #[serde(default)]
     q_str: String,
     label: String,
@@ -109,8 +108,7 @@ struct InputSpec {
 #[derive(Serialize)]
 struct ChiTerm {
     lambda: Vec<usize>,
-    /// Decimal string at `dps` precision (MPFR path) or
-    /// `format!("{}", f64)` (legacy f64 path).
+    /// Decimal string at `dps` precision (MPFR path).
     chi_q_normalised: String,
     chi_q_unnormalised: String,
     precision_dps: u32,
@@ -126,7 +124,7 @@ struct Output {
     n_crossings: usize,
     n_averaged_crossings: usize,
     averaging_denominator: String,
-    q: f64,
+    q: String,
     n_partitions: usize,
     duration_ms: u128,
     chi_lambda_terms: Vec<ChiTerm>,
@@ -161,7 +159,7 @@ fn run(args: Args) -> io::Result<()> {
         word: word.clone(),
     };
     // **Direct-averaging path (2026-05-18, PR #682)**: the underlying
-    // `chi_lambda_canonical_h_n_{f64,mpfr}` now substitutes the averaged
+    // `chi_lambda_canonical_h_n_mpfr` now substitutes the averaged
     // matrix `(σ + σ⁻¹)/2 = σ - h/2 · I` directly per crossing, so the
     // χ value returned is ALREADY the half-sum-averaged χ^λ. The
     // legacy 2^k sub-word enumeration would have returned the
@@ -177,107 +175,102 @@ fn run(args: Args) -> io::Result<()> {
     let avg_denom: u64 = 1;
     let n_avg = word.iter().filter(|(c, _)| *c == Crossing::Averaged).count();
     let t0 = Instant::now();
-    // Branch: MPFR path (default, dps >= 50) vs f64 fallback (--dps 0).
     let dps = args.dps;
-    let chi_terms: Vec<ChiTerm> = if dps == 0 {
-        let chi_results = chi_lambda_canonical_all_partitions_f64(
-            spec.n_strands, &word, spec.q,
+    if dps == 0 {
+        eprintln!(
+            "hecke-canonical-chi: --dps must be > 0 (default 50); the legacy double-precision fallback has been removed."
         );
-        let denom_f = avg_denom as f64;
-        chi_results
-            .iter()
-            .map(|(lam, chi)| ChiTerm {
-                lambda: lam.clone(),
-                chi_q_unnormalised: chi.to_string(),
-                chi_q_normalised: (chi / denom_f).to_string(),
-                precision_dps: 17,  // f64 ~15-17 sig figs
-            })
-            .collect()
+        std::process::exit(2);
+    }
+    // MPFR path: q passed as decimal string; preserves the
+    // canonical 50-dps q_0 precision through the FFI.
+    let q_str = if spec.q_str.is_empty() {
+        eprintln!(
+            concat!(
+                "hecke-canonical-chi: MPFR mode (--dps {dps}) requires ",
+                "`q_str` in the JSON spec to preserve the requested ",
+                "precision."
+            ),
+            dps = dps
+        );
+        std::process::exit(2);
     } else {
-        // MPFR path: q passed as decimal string; preserves the
-        // canonical 50-dps q_0 precision through the FFI.
-        let q_str = if spec.q_str.is_empty() {
-            // Per AGENTS.md "only do arbitrary precision w/ >= 50 dps":
-            // if MPFR mode (--dps > 0) is requested but no decimal
-            // string was provided, refuse to silently downgrade to
-            // f64 (which would cap precision at ~15-17 digits).
-            // Re-run with `--dps 0` for the f64 fallback path or
-            // pass `q_str` to keep MPFR precision.
-            eprintln!(
-                "hecke-canonical-chi: MPFR mode (--dps {dps}) requires \
-                 `q_str` in the JSON spec to preserve the requested \
-                 precision. Pass `q_str` (decimal string), or re-run \
-                 with `--dps 0` for the f64 fallback path."
-            );
-            std::process::exit(2);
-        } else {
-            spec.q_str.clone()
-        };
-        let chi_results = chi_lambda_canonical_all_partitions_mpfr(
-            spec.n_strands, &word, &q_str, dps,
-        );
-        // Normalise by averaging_denominator at MPFR precision.
-        let denom_str = avg_denom.to_string();
-        let prec = (dps as f64 * 3.322 + 16.0) as u32;
-        chi_results
-            .iter()
-            .map(|(lam, chi_str)| {
-                use rug::Float;
-                // Parse failures here would corrupt the χ^λ output
-                // (returning 0 silently misrepresents non-zero values
-                // as zero downstream). Fail explicitly per
-                // AGENTS.md "fail explicitly rather than returning a
-                // default value like zero".
-                let chi = Float::parse(chi_str)
-                    .map(|p| Float::with_val(prec, p))
-                    .unwrap_or_else(|e| {
-                        panic!(
-                            "hecke-canonical-chi: failed to parse chi value \
-                             {chi_str:?} for partition {lam:?}: {e}"
-                        )
-                    });
-                let denom = Float::parse(&denom_str)
-                    .map(|p| Float::with_val(prec, p))
-                    .unwrap_or_else(|e| {
-                        panic!(
-                            "hecke-canonical-chi: failed to parse averaging \
-                             denominator {denom_str:?}: {e}"
-                        )
-                    });
-                let normalised = Float::with_val(prec, &chi / &denom);
-                ChiTerm {
-                    lambda: lam.clone(),
-                    chi_q_unnormalised: chi_str.clone(),
-                    chi_q_normalised: normalised
-                        .to_string_radix(10, Some(dps as usize)),
-                    precision_dps: dps,
-                }
-            })
-            .collect()
+        spec.q_str.clone()
     };
+    let chi_results = chi_lambda_canonical_all_partitions_mpfr(
+        spec.n_strands, &word, &q_str, dps,
+    );
+    // Normalise by averaging_denominator at MPFR precision.
+    let denom_str = avg_denom.to_string();
+    let prec = ((dps as u64 * 3322) / 1000 + 16) as u32;
+    let chi_terms: Vec<ChiTerm> = chi_results
+        .iter()
+        .map(|(lam, chi_str)| {
+            use rug::Float;
+            // Parse failures here would corrupt the χ^λ output
+            // (returning 0 silently misrepresents non-zero values
+            // as zero downstream). Fail explicitly per
+            // AGENTS.md "fail explicitly rather than returning a
+            // default value like zero".
+            let chi = Float::parse(chi_str)
+                .map(|p| Float::with_val(prec, p))
+                .unwrap_or_else(|e| {
+                    panic!(
+                        concat!(
+                            "hecke-canonical-chi: failed to parse chi value ",
+                            "{chi_str:?} for partition {lam:?}: {e}"
+                        ),
+                        chi_str = chi_str,
+                        lam = lam,
+                        e = e
+                    )
+                });
+            let denom = Float::parse(&denom_str)
+                .map(|p| Float::with_val(prec, p))
+                .unwrap_or_else(|e| {
+                    panic!(
+                        concat!(
+                            "hecke-canonical-chi: failed to parse averaging ",
+                            "denominator {denom_str:?}: {e}"
+                        ),
+                        denom_str = denom_str,
+                        e = e
+                    )
+                });
+            let normalised = Float::with_val(prec, &chi / &denom);
+            ChiTerm {
+                lambda: lam.clone(),
+                chi_q_unnormalised: chi_str.clone(),
+                chi_q_normalised: normalised
+                    .to_string_radix(10, Some(dps as usize)),
+                precision_dps: dps,
+            }
+        })
+        .collect();
     let dt = t0.elapsed().as_millis();
     let out = Output {
         computation: "hecke-canonical-chi",
-        description:
-            "COLOUR-BLIND χ^λ at H_n for an atomic braid via direct \
-             Hoefsmit seminormal evaluation with averaged-crossing \
-             expansion.  NOT the canonical convention for A >= 2: the \
-             wire format has no encoding for the colour-weighted p-n \
-             interface crossing (sigma - h*(1/2 - delta/4)) that owner \
-             ruling R3 makes canonical, so composites are off by \
-             1.41475e-4 relative (bean qou-49vn).  A = 1 is unaffected.  Default path is MPFR at `--dps` (>=50 per \
-             the QOU mpfr-50dps convention); legacy f64 fallback \
-             available via `--dps 0`.  Avoids the broken tensor- \
-             product LR composition of `hecke-tr-m-wenzl-lr`; this \
-             is the primitive used by the canonical |tr_M| consumer. \
-             Reference: docs/audits/2026-05-17-knot-fusion-step1-audit.md.",
+        description: concat!(
+            "COLOUR-BLIND χ^λ at H_n for an atomic braid via direct ",
+            "Hoefsmit seminormal evaluation with averaged-crossing ",
+            "expansion.  NOT the canonical convention for A >= 2: the ",
+            "wire format has no encoding for the colour-weighted p-n ",
+            "interface crossing (sigma - h*(1/2 - delta/4)) that owner ",
+            "ruling R3 makes canonical, so composites are off by ",
+            "1.41475e-4 relative (bean qou-49vn).  A = 1 is unaffected.  ",
+            "Runs in MPFR at `--dps` (>=50 per the QOU mpfr-50dps ",
+            "convention).  Avoids the broken tensor-product LR ",
+            "composition of `hecke-tr-m-wenzl-lr`; this is the ",
+            "primitive used by the canonical |tr_M| consumer. ",
+            "Reference: docs/audits/2026-05-17-knot-fusion-step1-audit.md."
+        ),
         schema_version: 1,
         label: spec.label,
         n_strands: spec.n_strands,
         n_crossings: word.len(),
         n_averaged_crossings: n_avg,
         averaging_denominator: avg_denom.to_string(),
-        q: spec.q,
+        q: q_str,
         n_partitions: chi_terms.len(),
         duration_ms: dt,
         chi_lambda_terms: chi_terms,

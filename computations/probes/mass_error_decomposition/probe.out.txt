@@ -1,0 +1,11 @@
+q_p 1.1099785827513808076  q_mu 1.1099785956427390467
+q0 split (muon pin minus proton pin), ppb of q: 11.61406
+dln m_mu/dln q = -18.185359
+m_mu error at proton pin (ppb): 211.20586
+  vs CODATA-2018 ratio       : 209.75496
+  muon error in sigma of the ratio: 9.4936
+implied dln m_p/dln q (from documented -243.9 ppb) = 21.0
+pin noise: sigma(q0) = 0.0008299 ppb of q -> m_mu 0.01509 ppb (100x target 0.2177)
+m_p shortfall at the muon pin = 0.00044784 m_e = 0.22884 keV (the integer 12 would be 11.99955216 )
+m_n offset = Q_pred - Q_exp = 0.16601062 MeV = 176.689 ppm of m_n
+sigma(Q_exp) ~ 3.8e-7 MeV -> 0.404 ppb of m_n (experimental floor)

@@ -3,11 +3,12 @@ import Mathlib.Tactic
 /-!
 # QOU.Archimedean.metallic_character_knot — metallic atom iff 3 incompleteness conditions
 
-**Proposition** ([`prop:metallic-character-knot`](../../../quantum-observable-universe/archimedean-universe/metallic-character-knot.md)).
+**Remark** ([`rem:metallic-character-knot`](../../../quantum-observable-universe/archimedean-universe/metallic-character-knot.md)).
 
 *An atom `𝓐(p, n)` with electron cloud `𝓔 = p · T_{2,3}` partitioned
 as `S₁ ⊔ … ⊔ S_k ⊔ R` (with `R` the residual sub-link) exhibits
-metallic character iff:*
+metallic character iff:* (descriptive criterion; the iff below is a class-field
+hypothesis, `claim_metallic_iff`, not a proved result)
 
 *(1) **Incompleteness**: `|R| < 2 · n_{k+1}²`.*
 
@@ -38,7 +39,12 @@ class MetallicCharacterContext where
     IsMetallic a ↔
       (OuterShellIncomplete a ∧ LowOuterCrossingEnergy a ∧ HasOpenSite a)
 
-/-- **Metallic character iff 3 conditions** ([`prop:metallic-character-knot`]). -/
+/-- **Metallic character iff 3 conditions — assumed, not proved**
+    ([`rem:metallic-character-knot`]). Projects the class field
+    `claim_metallic_iff`: the iff is a hypothesis carried by the
+    `MetallicCharacterContext` instance, whose predicates are abstract. The
+    block is a remark giving a descriptive criterion (condition (2), `≪`, has
+    no threshold), so there is no proposition to prove here. -/
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/metallic-character-knot.md
 theorem metallic_character_knot
     [ctx : MetallicCharacterContext] (a : ctx.Atom) :

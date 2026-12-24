@@ -307,4 +307,30 @@ theorem qCollatzConvergence_of_syracuseNoDivergence
     (h : SyracuseNoDivergence) : QCollatzConvergence :=
   qCollatzConvergence_of_syracuse evalOne evalOne_T1 h
 
+/-- **`prop:q-syracuse-lift`, items 1–3.** For a domain-stable orbit `P` with step types `w`
+and the evaluation `φ` at `q = 1`:
+1. each step projects to the Syracuse map, with step type the parity of `φ (P j)`;
+2. step types periodic with period `K` from `N` on force `P (N + K) = P N`;
+3. an eventually periodic integer trajectory puts `P N` on `{0}`, `{-q⁻²}` or
+   `{q⁻¹, 1 + q⁻¹}`. -/
+theorem q_syracuse_lift
+    (φ : LaurentPolynomial ℤ →+* ℤ) (hφ : φ (T 1) = 1)
+    (P : ℕ → LaurentPolynomial ℤ) (w : ℕ → Bool)
+    (hstep : ∀ j, Step (w j) (P j) (P (j + 1))) :
+    (∀ j, φ (P (j + 1)) = syracuse (φ (P j)) ∧ (w j = true ↔ φ (P j) % 2 = 1)) ∧
+    (∀ N K : ℕ, (∀ j, N ≤ j → w (j + K) = w j) → P (N + K) = P N) ∧
+    (∀ N K : ℕ, 1 ≤ K → syracuse^[N + K] (φ (P 0)) = syracuse^[N] (φ (P 0)) →
+      OnKnownCycle (P N)) := by
+  have hit : ∀ j, φ (P j) = syracuse^[j] (φ (P 0)) := by
+    intro j
+    induction j with
+    | zero => rfl
+    | succ j ih =>
+      rw [(syracuse_of_step φ hφ (hstep j)).1, ih, Function.iterate_succ_apply']
+  refine ⟨fun j => syracuse_of_step φ hφ (hstep j),
+    fun N K hw => periodic_of_word_periodic P w hstep N K hw, ?_⟩
+  intro N K hK hNK
+  refine reaches_cycle_of_classical_periodic φ hφ P w hstep N K hK ?_
+  rw [hit (N + K), hit N]; exact hNK
+
 end QOU.AppendixSurreals.CollatzSyracuseLift

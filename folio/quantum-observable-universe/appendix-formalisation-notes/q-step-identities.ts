@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:q-step-identities",
-  lean: { ref: "qou:QOU.Core.QStepIdentities.step_identities" },
+  lean: { ref: "qou:QOU.Core.QStepIdentities.q_step_identities" },
   title: "Step identities in the ground ring, and the bar image of the bare energy ratio",
   uses: ["rem:commring-constructivist-trust-boundary"],
   proofs: ["prf:q-step-identities"],

@@ -52,7 +52,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 
 # ---------- shared with the 2026-07-18 sibling (identical conventions) ----------
@@ -103,14 +103,20 @@ def fp_norms(H, Q, cap=30_000_000):
     return pn[nz]
 
 
-def _theta_m1(qnorms, t):
-    return float(np.sum(np.exp(-np.pi * t * qnorms)))
+import math
+from scipy.special import exp1 as _exp1, gammaincc as _gammaincc
 
 
-def _zeta_prime0_from_thetas(theta_m1_H, theta_m1_Hi, dH, n):
-    # identical Chowla–Selberg split as the 2026-07-18 sibling probe
-    I1 = float(mp.quad(lambda t: theta_m1_H(float(t)) / t, [1, mp.inf]))
-    I2 = float(mp.quad(lambda u: theta_m1_Hi(float(u)) * float(u) ** (n / 2 - 1), [1, mp.inf]))
+def _zeta_prime0_from_norms(qH, wH, qHi, wHi, dH, n):
+    """Exact term-by-term Chowla-Selberg Mellin integrals over lattice norms:
+      I1 = sum w_i E_1(pi * q_i),
+      I2 = sum w_i (pi * q_i)^{-n/2} Gamma(n/2, pi * q_i).
+    """
+    a1 = np.pi * qH
+    a2 = np.pi * qHi
+    I1 = float(np.sum(wH * _exp1(a1)))
+    half_n = n / 2.0
+    I2 = float(np.sum(wHi * (a2 ** (-half_n)) * _gammaincc(half_n, a2) * math.gamma(half_n)))
     return -np.log(np.pi) - np.euler_gamma - (2.0 / n) * dH ** -0.5 + I1 + dH ** -0.5 * I2
 
 
@@ -121,9 +127,8 @@ def measure_fp(tau, Q):
     H = np.linalg.inv(G)                  # det'Δ = (4π²)^{-1} e^{-Z'_{G^{-1}}(0)}
     qH = fp_norms(H, Q)
     qHi = fp_norms(G, Q)
-    zp = _zeta_prime0_from_thetas(lambda t: _theta_m1(qH, t),
-                                  lambda u: _theta_m1(qHi, u),
-                                  np.linalg.det(H), n)
+    zp = _zeta_prime0_from_norms(qH, np.ones_like(qH), qHi, np.ones_like(qHi),
+                                 np.linalg.det(H), n)
     detprime = (4 * np.pi ** 2) ** -1 * np.exp(-zp)
     return float(np.sqrt(np.sqrt(np.linalg.det(G))) / np.sqrt(detprime)), len(qH), len(qHi)
 
@@ -136,6 +141,33 @@ def _box_norms(g2, R):
     return np.einsum('ij,jk,ik->i', a, g2, a)
 
 
+def _convolve_block_norms(qlist, q_cut=16.0):
+    """Sparse-convolve block norm spectra with proved cutoff pi*q_cut > 50 (e^{-50} < 2e-22)."""
+    acc_q = np.array([0.0], float)
+    acc_w = np.array([1.0], float)
+    for q_blk in qlist:
+        qb = q_blk[q_blk <= q_cut]
+        q_all = np.concatenate(([0.0], qb))
+        q_rnd = np.round(q_all, 10)
+        _, idx, cnt = np.unique(q_rnd, return_index=True, return_counts=True)
+        bq, bw = q_all[idx], cnt.astype(float)
+        # Outer sum and prune to q_cut
+        sums = (acc_q[:, None] + bq[None, :]).ravel()
+        wts = (acc_w[:, None] * bw[None, :]).ravel()
+        keep = sums <= q_cut
+        sums, wts = sums[keep], wts[keep]
+        s_rnd = np.round(sums, 10)
+        uniq, inv = np.unique(s_rnd, return_inverse=True)
+        new_w = np.zeros(len(uniq), float)
+        np.add.at(new_w, inv, wts)
+        # Pick representative exact norm per bucket
+        first_idx = np.zeros(len(uniq), np.int64)
+        first_idx[inv] = np.arange(len(sums))
+        acc_q, acc_w = sums[first_idx], new_w
+    nz = acc_q > 0.0
+    return acc_q[nz], acc_w[nz]
+
+
 def measure_factorized(taus, R=60):
     """diag(τ₁..τ_g): θ_{⊕H_i}(t) = Π θ_{H_i}(t); det'Δ from the SAME CS split.
 
@@ -144,18 +176,11 @@ def measure_factorized(taus, R=60):
     blocks = [_gram(np.array([[t]])) for t in taus]
     n = 2 * len(blocks)
     detG = float(np.prod([np.linalg.det(b) for b in blocks]))
-    qH = [_box_norms(np.linalg.inv(b), R) for b in blocks]     # blocks of G^{-1}
-    qHi = [_box_norms(b, R) for b in blocks]                   # blocks of G
-
-    def prod_theta_m1(qlist, t):
-        p = 1.0
-        for q in qlist:
-            p *= 1.0 + float(np.sum(np.exp(-np.pi * t * q)))
-        return p - 1.0
-
-    zp = _zeta_prime0_from_thetas(lambda t: prod_theta_m1(qH, t),
-                                  lambda u: prod_theta_m1(qHi, u),
-                                  1.0 / detG, n)
+    qH_list = [_box_norms(np.linalg.inv(b), R) for b in blocks]     # blocks of G^{-1}
+    qHi_list = [_box_norms(b, R) for b in blocks]                   # blocks of G
+    qH, wH = _convolve_block_norms(qH_list)
+    qHi, wHi = _convolve_block_norms(qHi_list)
+    zp = _zeta_prime0_from_norms(qH, wH, qHi, wHi, 1.0 / detG, n)
     detprime = (4 * np.pi ** 2) ** -1 * np.exp(-zp)
     return float(np.sqrt(np.sqrt(detG)) / np.sqrt(detprime))
 
@@ -177,11 +202,20 @@ def main():
           abs(m1_fp / m1_exact - 1) < 1e-6,
           f"FP measure={m1_fp:.10f} vs 1/(√Im τ|η|²)={m1_exact:.10f}")
 
+    with open(
+        os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "bring-polarized-epstein-determinant.witness.json",
+        ),
+        encoding="utf-8",
+    ) as _uf:
+        _ep_upstream = json.load(_uf)["result"]
+
     # 2. genus-2 diag(5τ₀,τ₀): FP vs independent factorized theta; refines sibling box-R=5
     tau2 = np.array([[5 * t0, 0], [0, t0]])
     m2_fp, n2a, n2b = measure_fp(tau2, Q=14)
     m2_fac = measure_factorized([5 * t0, t0])
-    sib = 3.9437282500685407              # sibling's R=5 box value, converging up
+    sib = float(_ep_upstream["genus2_measure_R5"])  # sibling's R=5 box value, converging up
     check("genus2_fp_eq_factorized_theta",
           abs(m2_fp / m2_fac - 1) < 1e-6,
           f"FP={m2_fp:.10f} vs factorized={m2_fac:.10f} (pts {n2a}/{n2b})")
@@ -206,7 +240,7 @@ def main():
           f"Q=11: {m4p_lo:.10f} vs Q=14: {m4p:.10f} (pts {n4pa}/{n4pb})")
 
     # 5. comparisons (recorded plainly, nothing interpreted/wired)
-    naive = 8.226285221978587             # retracted per-factor product (context only)
+    naive = float(_ep_upstream["naive_g4_product_8p226_retracted"])  # retracted per-factor product (context only)
     eight_pi = float(8 * mp.pi)
     comparisons = {
         "measure_polarized_M": m4p,
@@ -265,7 +299,7 @@ def main():
         "scriptFile": os.path.basename(__file__),
         "scriptHash": hashlib.sha256(src).hexdigest()[:12],
         "assertions": assertions, "allPassed": all_passed,
-        "result": {**comparisons, "verdict": verdict},
+        "result": {**{k: f"{v:.15g}" for k, v in comparisons.items()}, "verdict": verdict},
         "context": {
             "unblocks": "the 'deferred' item of bring-polarized-epstein-determinant.witness.json "
                         "(full genus-4 Epstein det'Δ at Im τ₀=0.187, was Siegel-reduction-blocked)",
@@ -278,17 +312,22 @@ def main():
         },
     }
     out = os.path.join(_here, "bring-genus4-polarized-epstein-detprime.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("witness ->", out)
     return 0 if all_passed else 1
 

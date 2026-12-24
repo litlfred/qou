@@ -39,7 +39,7 @@ the one that would go upstream — and it is **not** on that result's critical p
 -- Ref: [leitner2026] bean qou-8iru.
 -/
 
-namespace QOU.MathlibExt.RingConLiftAlgHom
+namespace RingConLiftAlgHom
 
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 variable {B : Type*} [Ring B] [Algebra R B]
@@ -71,4 +71,4 @@ theorem liftAlgHom_injective (c : RingCon A) (f : A →ₐ[R] B)
   have h : f a = f b := hab
   exact Quotient.sound (Hconv a b h)
 
-end QOU.MathlibExt.RingConLiftAlgHom
+end RingConLiftAlgHom

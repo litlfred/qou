@@ -1,0 +1,50 @@
+und die Gruppentheorie. 21
+
+Kugel 120 abwechselnd congruente und symmetrische Dreiecke, deren
+Winkel 5, 4, =
+
+dekaeders zu je 6, in den Ecken des Ikosaeders zu je 10 und in den
+Endpunkten der Querlinien zu je 4 zusammenstossen.
+
+Man wolle die Aehnlichkeit der vwiererlei so erhaltenen Resultate
+beachten. Allemal handelt es sich um eine Zerlegung der Kugel in
+abwechselnd congruente und symmetrische Dreiecke*), welche zu je 2»
+in denjenigen Punkten der Kugeloberfläche zusammenstossen, die bei
+einer eyclischen Untergruppe von v Drehungen fest bleiben. Der Zahlen v
+gibt es, den Ecken des einzelnen Dreiecks entsprechend, in jedem Falle
+dreierlei. Sie erscheinen, nach ihrer Grösse geordnet, in folgender
+Tabelle zusammengefasst, welche man bei den späteren Entwicklungen
+vor Augen halten möge:
+
+betragen, und die in den Ecken des Pentagondo-
+
+- T- 7:
+Dieder 2 2 n
+Tetraeder 2 3 3
+Oktaeder 2 3 4
+Ikosaeder 2 3 5
+
+Zugleich beachte man, dass die Anzahl der Dreiecke in jedem Falle
+doppelt so gross ist als der Grad der zugehörigen Rotationsgruppe
+(den wir in der Folge N nennen werden); sie beträgt in den vier
+Fällen resp. 4n, 24, 48, 120.
+
+Wir vervollständigen diese Entwicklungen noch dadurch, dass wir
+auch bei den cyelischen Gruppen gewisse Ebenen construiren, welche
+wir ihre Symmetrieebenen nennen. Es sollen dies einfach solche n
+durch die zugehörigen Pole hindurchlaufende Ebenen sein, die durch
+die Drehungen der Gruppe auseinander hervorgehen. Diese Ebenen zer-
+legen die Kugel in 2" congruente (oder, wenn man lieber will, ab-
+wechselnd congruente und symmetrische) Zweiecke won der Winkel-
+
+öffnung ”- ‚ deren jedes sich von dem einen Pole zum anderen hinzieht.
+
+$ 10. Allgemeine Punktgruppen, Fundamentalbereiche.
+
+Wir verwenden nunmehr die Kugeltheilungen, die wir gerade ge-
+_ wonnen haben, zum näheren Studium unserer Operationsgruppen. Wir
+
+*) Wenn wir oben beim Dieder zunächst nur von congruenten Dreiecken
+sprachen, so ist dies kein Widerspruch, denn wir können auch bei ihm die Drei-
+ecke als abwechselnd congruent und symmetrisch: bezeichnen, BB es sich ja
+um gleichschenkelige Dreiecke handelt.

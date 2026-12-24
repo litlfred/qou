@@ -7,6 +7,7 @@ export default remark({
   tags: ["observation", "uncertainty"],
   uses: [
     "def:observation",
+    "rem:observation-photon-probe",
     "def:fermion-boson-decomposition",
   ],
   rendered: [

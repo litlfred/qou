@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "duval-kook-lee-martin-simplicial-resistance",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/SER.pdf",
+  "sha256": "da9c20307d36c69dd4e74ac412de1ca62c64c2cf9b0434d9a27926d40bca1d7c"
+ },
+ "provenance": {
+  "title": "Simplicial effective resistance and enumeration of spanning trees",
+  "year": null
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

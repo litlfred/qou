@@ -1,0 +1,50 @@
+246 II, 5. Die allgemeinen Gleichungen fünften Grades.
+
+fläche eingeführt haben. Es geschalı dies genau in Uebereinstimmung
+mit (8), (9), (11), nur dass wir statt X,, X,, X,, X, beziehungsweise
+Pır Par Ps, Pı geschrieben hatten, wo p, den Ausdruck des Lagrange
+bedeutete:
+
+(13) ME te ty tet tet" n.
+
+Wir können also an Gleichung (10), (12) ungeändert festhalten, sofern
+wir nur durchweg bei unserer Behandlung das Coordinatensystem von
+Lagrange zu Grunde legen.
+
+Das Letztere ist nun in II, 2, $ 9, wo wir dem Raumpunkte x
+in allgemeinster Weise einen covarianten linearen Complex zuordneten,
+keineswegs vorausgesetzt worden, vielmehr beziehen sich die damals
+angegebenen Complexcoordinaten:
+
+(14) en De m [2® a —_ 2 a)
+m
+
+[wo die c»” irgend welche rationale Funetionen der Coefficienten
+a, b, c, d und der Quadratwurzel aus der zugehörigen Disceriminante
+bezeichnen] ebenso wie die Punktcoordinaten x selbst auf das funda-
+mentale Pentaeder. Unsere nächste Aufgabe ist also eine Coordinaten-
+transformation: wir müssen die Coordinaten A,, bestimmen, welche der
+Complex (14) annimmt, wenn wir durch (13) die Ausdrücke p. einführen.
+Ich will zu dem Zwecke diejenigen p, welche den Punkten x9, x zu-
+gehören, mit 90, p" bezeichnen. Wir haben dann:
+
+j (15) a > (et rk _ eritun) (a — 2),
+nk
+
+wo rechter Hand jede Combination (i, A) (k, i) einmal auftritt.
+Wir addiren jetzt die sechs Gleichungen, die wir solchergestalt für die
+verschiedenen Combinationen (l, m) = (m, I) erhalten, nachdem wir
+jede mit c+” [Formel (41)] multiplieirt haben. So entstehen links die
+gesuchten A,,, rechter Hand aber ziehen sich je sechs Terme zu den
+a; (14) zusammen. Hiermach lauten die gesuchten Transformations-
+formeln:
+
+(16) Av D(eitrt — eita).ay.
+uk
+
+Die so gewonnenen A,, tragen wir jetzt in (10), (12) ein. Ich
+will die dabei entstehenden quadratischen Gleichungen in derjenigen
+Gestalt schreiben, die wir soeben, in II, 4, zu Grunde legten:
+an) Won + 2AyAyd; — Ad? = 0, bez.
+
+Aut 2A a — A — 0.

@@ -4,7 +4,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 # Rigidity prune for the archimedean scalar `S = Q_β/E₀`
 
 The `c_3` odd channel factors as `c_3^odd = κ_(2,1)(q)·S` with a derived pure-q
-bar-odd carrier `κ_(2,1)` (`QOU.QBeta.kappaNum/kappa21`) and a single archimedean
+bar-odd carrier `κ_(2,1)` (`ZBarParity.kappaNum/kappa21`) and a single archimedean
 scalar `S = Q_β/E₀` — "the single archimedean leak" the whole `c_k` chain carries
 (`docs/audits/2026-06-13-qbeta-heat-fmap-symbolic-and-literature.md` §2). Numerically
 `S` **swings across anchors**: `S_proton ≈ 908.4`, `S_muon ≈ 886.8`

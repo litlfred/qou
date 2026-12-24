@@ -40,7 +40,7 @@ variable {k : Type u} {A : Type w} [CommRing k] [Algebra ℚ k] [Ring A] [Algebr
 namespace CasimirData
 
 /-- The `ℚ`-submodule `c • (A ⊗ A)`. -/
-noncomputable def cIdeal (c : k) : Submodule ℚ (A ⊗[k] A) :=
+def cIdeal (c : k) : Submodule ℚ (A ⊗[k] A) :=
   LinearMap.range ((c • LinearMap.id : (A ⊗[k] A) →ₗ[k] A ⊗[k] A).restrictScalars ℚ)
 
 theorem mem_cIdeal {c : k} {x : A ⊗[k] A} : x ∈ cIdeal c ↔ ∃ y, c • y = x := by

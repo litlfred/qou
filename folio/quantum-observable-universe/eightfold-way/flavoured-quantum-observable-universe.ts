@@ -1,7 +1,7 @@
 import { definition } from "../../schema/builders";
 
 /**
- * The flavour fundamental W as an axiom datum.
+ * The rank-three (colour) fundamental W as an axiom datum.
  *
  * Owner ruling 2026-11-27 (bean qou-j3w6, option A; supersedes owner
  * decision 4d of 2026-10-10): keep condition (iii) of
@@ -14,13 +14,38 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:flavoured-quantum-observable-universe",
   title: "Flavoured quantum observable universe",
-  defines: ["flavoured-quantum-observable-universe", "flavour-fundamental"],
-  uses: ["def:quantum-observable-universe", "prop:schur-weyl-eightfold"],
+  defines: ["flavoured-quantum-observable-universe", "colour-fundamental", "colour-vacuum-ring"],
+  uses: ["def:quantum-observable-universe", "prop:schur-weyl-eightfold", "conj:fibre-polynomial-growth"],
+  cites: ["zhang1998", "greenberg1964", "dubois-violette2007-multilinear", "stephenson-zhang1997", "artin-tate-vandenbergh1991"],
   lean: {
     ref: "qou:QOU.FlavouredQuantumObservableUniverse",
   },
   tags: ["eightfold", "flavour", "axiom-datum", "volume-form"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_n3flavour_virtualreeb_bargrade_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-n3flavour-virtualreeb-bargrade.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Owner 20:29Z (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMPnfDWtLRhZr9nCJZuhVyE8, \"all\", on card \"Extend 3(b) to every fundamental generator, deriving W not self-dual?\"): clause 3 is now generator observability (the quadratic case of condition 3(b) for W); non-self-duality is derived at rank three over every non-zero commutative ring (Lean CupAlgebra.not_isNoetherianRing_of_three_le and its op form, MathlibExt/CupAlgebraNotNoetherianAll.lean, PR 15586). The Lean structure QOU.FlavouredQuantumObservableUniverse still carries the field flavour_not_selfDual; replacing it by the observability field is follow-up work. Audit docs/audits/2026-12-18-generator-observability-n34.md." },
+    { kind: "status", date: "2026-12-18", body: "Owner taps 19:33Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMDidyw9tdwpeqr7zh3yMvrw, option \"Colour ring Noetherian + Koszul\") and 19:38Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMSpFkHXJ95PtnmMnDK7xAyK, option \"Extend 3(b), retire rank clause\"): clause 4 added; rank W = 3 derived (Lean QOU.BraidsAndKnots.ColourVacuumRingGrowth); N34 keeps the volume form, non-self-duality and the braiding datum." },
+    { kind: "status", date: "2026-12-07", body: "Owner card tap 22:10:21Z 2026-12-07, verbatim \"All fixes, rely on the N46 link\" on \"Apply the rank-two fixes now that Lean derives rank two from N46?\". Under the classical count Λ³W ≅ 𝟙 is consistent only with n = 3 and Λ²V ≅ 𝟙 only with dim V = 2; the rank of V is carried by named choice N46 (conj:fibre-polynomial-growth), that of W by the datum N34. Record: docs/audits/2026-12-07-qou-ihvf-rank-two-status.md §4, fix R12." },
+    { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: Since the 2026-12-05 owner ruling > $W$ is read; (owner ruling 2026-12-05: keep shared, do not split)" },
+    {
+      kind: "refined-framing",
+      date: "2026-12-05",
+      body:
+        "Owner ruling 2026-12-05 (card option B): W is the colour fundamental; " +
+        "flavour is derived from the strand labels (u, d = weights of V; s = the " +
+        "generation-two down strand) and flavour SU(3) is approximate. The defined " +
+        "term is now 'colour fundamental' (owner card 2026-12-05, option C: reader-facing term only); " +
+        "the Lean identifiers (flavourObj, ...) keep their names until the eightfold results are re-based on the derived triple. " +
+        "Record: docs/audits/2026-12-05-colour-vs-flavour-w.md.",
+    },
     {
       kind: "status",
       date: "2026-11-27",

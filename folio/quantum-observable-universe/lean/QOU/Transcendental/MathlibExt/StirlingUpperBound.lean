@@ -18,6 +18,8 @@
   Archimedean (ℝ): genuinely archimedean — `Real.exp`, `Real.sqrt`, ordering.
 
   -- Ref: [leitner2026] bean el8w tranche 5 — Watson uniqueness brick 1
+
+Archimedean step: T2 factorial_le_stirling_upper (Stirling upper bound).
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Stirling
@@ -28,7 +30,7 @@ import Mathlib.Analysis.SpecialFunctions.Stirling
 Explicit Stirling upper bound for factorials.
 -/
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Stirling Real
 open scoped Nat
@@ -73,4 +75,4 @@ theorem factorial_le_stirling_upper {n : ℕ} (hn : 1 ≤ n) :
   have h2 : Real.sqrt 2 ≠ 0 := by positivity
   field_simp
 
-end QOU.Mathlib.Borel
+end Borel

@@ -36,7 +36,7 @@ These are supplied as `f g : ι → ℝ` sum hypotheses — the minimal irreduci
 `s5-so3-keystone.md` line 40 / #2634). Building `StandardYoungTableau` + the
 hook-length formula in Mathlib would discharge (A)/(C) too; that is the open fill.
 
-Base ring: `weighted_cs` holds over any linearly ordered field and takes no square root
+Base ring: `weighted_cs` holds over any linearly ordered commutative ring and takes no square root
 (owner ruling 2026-11-27: keep transcendental and completion operations behind the
 boundary). The C8 bound itself uses division and order and is stated on `ℝ`.
 
@@ -55,9 +55,9 @@ open Finset
 
 /-- **Weighted Cauchy–Schwarz.** For nonnegative weights `g`,
 `(Σ f g)² ≤ (Σ f² g)(Σ g)`. Proved with no square root, over any linearly ordered
-field: the double sum `Σᵢ Σⱼ gᵢ gⱼ (fᵢ − fⱼ)²` is nonnegative and equals
+commutative ring: the double sum `Σᵢ Σⱼ gᵢ gⱼ (fᵢ − fⱼ)²` is nonnegative and equals
 `2·(Σ f² g)(Σ g) − 2·(Σ f g)²` (Lagrange's identity, weighted form). -/
-theorem weighted_cs {K ι : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem weighted_cs {K ι : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (s : Finset ι) (f g : ι → K) (hg : ∀ i ∈ s, 0 ≤ g i) :
     (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2 * g i) * (∑ i ∈ s, g i) := by
   have hnn : 0 ≤ ∑ i ∈ s, ∑ j ∈ s, g i * g j * (f i - f j) ^ 2 :=
@@ -100,7 +100,7 @@ theorem c8_lower_bound {ι : Type*} (s : Finset ι) (f g : ι → ℝ) (kfac Ik 
 /-! ## Involution numbers (concrete; `I(k) = Σ_{λ⊢k} f^λ` at q=1)
 
 **This file used to define its own `involutionNumber`.** It was a second, independent
-definition of the sequence `QOU.Mass.involutionNumber` already carried — same two base cases,
+definition of the sequence `InvolutionNumbers.involutionNumber` already carried — same two base cases,
 same recurrence, no shared code. The duplication was harmless only by luck: the two constants
 were distinct, so a lemma proved about one said nothing about the other, and bridging them
 needed an explicit induction (`involutionNumber_eq_keystone`, now deleted as redundant).
@@ -113,7 +113,7 @@ every existing reference and the fully-qualified name both still work.
 `I(k) = Σ_{λ⊢k} f^λ` — the `q=1` value of the QOU na-Stokes period `S(n) = Σ_λ dim_q(λ)` — is
 proved in `QOU.Mass.sum_numSYT_eq_involutionNumber`. -/
 
-export QOU.Mass (involutionNumber involutionNumber_zero involutionNumber_one
+export InvolutionNumbers (involutionNumber involutionNumber_zero involutionNumber_one
   involutionNumber_succ_succ)
 
 /-- `I(n) ≤ n!` — the involution numbers are dominated by the factorial (so the C8

@@ -14,6 +14,9 @@ but only 5 independent (5 self-conjugate are free, 3 pair values are determined)
 Adding tritium + ³He gives 3 equations total (one per atom), which
 with bar-involution may pin the Δ_λ uniquely or nearly so.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
@@ -54,7 +57,7 @@ q0_str = Q_50_DIGIT_STR
 q0 = mpf(q0_str)
 q0f = float(q0)
 h_q = float(q0 - 1/q0)
-m_e = 0.51099895069
+m_e = _NI.M_E_MEV_11DP
 
 # ══════════════════════════════════════════════════════════════════
 #  LOAD CHI-CACHE DATA
@@ -218,7 +221,7 @@ rho_pred = rho_LO + delta_rho / abs_tr_M_D
 m_D_pred = m_e * rho_pred
 m_D_codata = mpf(M_D_MEV_VALIDATION)  # MeV (codata_constants registry)
 B_D_pred = (mpf(M_P_MEV_VALIDATION) + mpf(M_N_MEV_VALIDATION)) - m_D_pred + m_e  # Z*m_p + N*m_n - M_D + Z*m_e
-B_D_AME = 2.22452  # MeV
+B_D_AME = _NI.AME2020_B_H2_MEV  # MeV
 
 print(f"\n── Deuteron binding prediction (bar-symmetric min-norm) ──")
 print(f"  |tr_M| = {abs_tr_M_D:.10f}")
@@ -262,15 +265,21 @@ witness = {
     "allPassed": True,
 }
 
-with open(HERE / "delta-lambda-bar-involution.witness.json", "w") as f:
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-    from qou_substrate.witness import WitnessBuilder as _WB
-    import os as _os  # noqa: E402 -- provenance stamp
-    witness.setdefault("scriptFile", _os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=None)
-    json.dump(witness, f, indent=2, default=str)
+# Provenance stamp (bean qou-4un2): this producer writes its
+# witness directly, so nothing else records which script made
+# it -- and a re-run of an unstamped producer DELETES the
+# scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+from qou_substrate.witness import WitnessBuilder as _WB
+import os as _os  # noqa: E402 -- provenance stamp
+witness.setdefault("scriptFile", _os.path.basename(__file__))
+_WB.stamp_staleness_metadata(
+    witness, script_path=__file__, engine=None, q0_anchor=None)
+from qou_substrate.witness import atomic_write_json as _atomic_write_json
+_atomic_write_json(
+    HERE / "delta-lambda-bar-involution.witness.json",
+    witness,
+    indent=2,
+    ensure_ascii=True,
+    default=str,
+)
 print(f"\nWitness: delta-lambda-bar-involution.witness.json")

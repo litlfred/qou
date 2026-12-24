@@ -1,0 +1,1 @@
+**:defterm[Determinant]{#determinant}.** The determinant of a square matrix $A$ over a commutative ring is $\det A = \sum_{\sigma} \operatorname{sgn}(\sigma) \prod_i A_{\sigma(i), i}$, the sum over all permutations $\sigma$ of the index set.

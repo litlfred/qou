@@ -127,6 +127,26 @@ Whitehead link a₁ = 0, so the formula predicts a₃(τ) = −1 in the orientat
 Electron: lk = 1, a₃ = 0, so κ₃ = 0. Muon: lk = 2, a₃ = 1, so κ₃ = −2/3. This is a fit over 12
 links, not a theorem.
 
+**Lean, all colours (T(2,2k) family).** `QOU/Observations/LeptonTwoColourTorus.lean` proves,
+for every b, d, k : ℕ (colours a = b + d and b), that the exponent multiset of the two-colour
+trace of T(2,2k) has the same count and mean as the unlink multiset of [a+1][b+1]. Its second and
+third cumulants exceed the unlink's by k²·C_a·C_b/3 and −2(k³ − k)·C_a·C_b/3. Reading q = e^h
+formally, this is κ₂ = lk²/6 and κ₃ = −(lk³ − lk)/9 with lk = k, which covers e (k = 1) and
+μ (k = 2) for all colours. The proof is sorry-free, uses only the standard axioms, and is stated
+over ℚ with no exp. Two inputs are not proved there:
+- that this multiset (Clebsch–Gordan sum with twist eigenvalues) equals the R-matrix trace, which
+  is checked in sympy;
+- the Whitehead (τ) case, which is not a torus link.
+
+The sibling file `LeptonTwoColourHabiroRatio.lean` checks the Rosso–Jones form at fixed colours.
+
+**Tau as T(2,6) (owner card 2026-12-04).** With τ = σ₀⁶σ₁⁻¹, the 3-braid closure gives the same
+two-colour trace as T(2,6) through h⁴ at colour pairs (1,1), (1,2), (2,1) and (2,2) (sympy).
+So the Lean theorem with k = 3 gives κ₂ = 3/2 and κ₃ = −8/3, and all three leptons sit in the
+one family T(2,2k), k = lk = 1, 2, 3. The step from the R-matrix trace to the sum formula is
+cited to Rosso–Jones [rosso-jones1993] and not proved in Lean. The Whitehead rows above are now
+the fallback word.
+
 **Where Vol(4₁) can and cannot enter.** For each fixed colour pair, J is a Laurent polynomial in q
 with integer coefficients. So every hᵏ coefficient of log C is rational, and polynomial in the
 colours (Melvin–Morton–Rozansky). Vol(4₁) therefore cannot appear at any finite order. It can

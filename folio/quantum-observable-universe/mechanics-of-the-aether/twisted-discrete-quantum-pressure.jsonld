@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twisted-discrete-quantum-pressure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twisted-discrete-quantum-pressure",
+  "kind": "proposition",
+  "title": "Twisted discrete quantum pressure and gauge invariance",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/def-categorical-module-connection"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-twisted-discrete-quantum-pressure"
+  ],
+  "cites": [
+    "references/madelung1927",
+    "references/bohm1952"
+  ],
+  "tags": [
+    "madelung",
+    "quantum-pressure",
+    "fluid-dynamics",
+    "gauge",
+    "twist",
+    "magnetic",
+    "discrete"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.TwistedQuantumPressure.twisted_quantum_pressure",
+  "text": "twisted-discrete-quantum-pressure.md",
+  "provenance": "authored"
+}

@@ -60,9 +60,9 @@ set_option linter.unusedSectionVars false
 namespace QOU.BringsSurface.IcosahedralBranchedCoversG2
 
 open MulAction Equiv Relation
-open QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.RiemannSurface.CombinatorialMapEuler
-open QOU.RiemannSurface.MapGenusNonneg
+open CombinatorialMapQuotient
+open CombinatorialMapEuler
+open MapGenusNonneg
 open QOU.BringsSurface.IrreducibleH1ForcesGenusFour
 open QOU.BringsSurface.A5LeastHyperbolicChi
 open QOU.BringsSurface.BringMapChain (numCycles_mulRight)

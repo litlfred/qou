@@ -2,7 +2,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
 # Every order in φ of a single-crossing photon reduces to first order
@@ -55,8 +55,13 @@ theorem coulomb_of_affine (g : ℕ → ℕ → ℚ) (a b : ℚ) (hb : b ≠ 0)
     (h : CoulombShape fun za zb => a + b * g za zb) : CoulombShape g := by
   obtain ⟨c, κ, hc⟩ := h
   refine ⟨(c - a) / b, κ / b, fun za hza zb hzb => ?_⟩
-  have := hc za hza zb hzb
-  field_simp
-  linear_combination this
+  have hza_zb : a + b * g za zb = c + κ * ((za : ℚ) - 1) * ((zb : ℚ) - 1) := hc za hza zb hzb
+  apply mul_left_cancel₀ hb
+  calc
+    b * g za zb = (a + b * g za zb) - a := by ring
+    _ = (c - a) + κ * ((za : ℚ) - 1) * ((zb : ℚ) - 1) := by rw [hza_zb]; ring
+    _ = b * ((c - a) / b) + (b * (κ / b)) * ((za : ℚ) - 1) * ((zb : ℚ) - 1) := by
+          rw [mul_div_cancel₀ (c - a) hb, mul_div_cancel₀ κ hb]
+    _ = b * ((c - a) / b + κ / b * ((za : ℚ) - 1) * ((zb : ℚ) - 1)) := by ring
 
 end QOU.QBeta.HeckeSeriesCollapse

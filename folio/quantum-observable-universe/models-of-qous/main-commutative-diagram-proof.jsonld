@@ -14,9 +14,12 @@
   "kind": "proof",
   "title": "Proof of Main Commutative Diagram",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-main-commutative-diagram"
+    "papers/quantum-observable-universe/blocks/prop-main-commutative-diagram",
+    "papers/quantum-observable-universe/blocks/rem-schrodinger-jet-coaction",
+    "papers/quantum-observable-universe/blocks/prop-variational-equations",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
   ],
-  "leanRef": "qou:QOU.Core.Propositions.main_commutative_diagram",
+  "leanRef": "qou:QOU.main_commutative_diagram_square",
   "text": "main-commutative-diagram-proof.md",
   "provenance": "authored"
 }

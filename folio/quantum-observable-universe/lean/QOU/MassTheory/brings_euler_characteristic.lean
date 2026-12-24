@@ -164,18 +164,35 @@ theorem hkr_finrank_eq_hodge_sum (K : Type*) [Field K] (g : ℕ) (k : Fin 3) :
 def hochschildDegreeSign (k : Fin 3) : ℤ :=
   (((-1 : ℤˣ) ^ ((k : ℤ) - 1) : ℤˣ) : ℤ)
 
+/-- The standard basis of `CurveHochschildSpace K g k = K^{hochschildRank g k}`. -/
+noncomputable def curveHochschildBasis (K : Type*) [Semiring K] (g : ℕ) (k : Fin 3) :
+    Module.Basis (Fin (hochschildRank g k)) K (CurveHochschildSpace K g k) :=
+  Pi.basisFun K (Fin (hochschildRank g k))
+
 /-- Alternating Hochschild Euler characteristic
-    `∑_{n=−1}^1 (−1)^n · finrank_K HH_n(Σ_g)` over `Fin 3`. -/
-noncomputable def hochschildEulerChar (K : Type*) [Field K] (g : ℕ) : ℤ :=
+    `∑_{n=−1}^1 (−1)^n · dim_K HH_n(Σ_g)` over `Fin 3`. Each dimension is the
+    `Fintype.card` of the index type `Fin (hochschildRank g k)` of the explicit basis
+    `curveHochschildBasis K g k`, not `Module.finrank`, which is defined through
+    `Cardinal` and reaches Zorn's lemma (bean qou-wb9b).
+    `finrank_curveHochschildSpace_eq_card` relates the two. -/
+def hochschildEulerChar (K : Type*) [Field K] (g : ℕ) : ℤ :=
   ∑ k : Fin 3,
-    hochschildDegreeSign k * (Module.finrank K (CurveHochschildSpace K g k) : ℤ)
+    hochschildDegreeSign k * (Fintype.card (Fin (hochschildRank g k)) : ℤ)
+
+/-- Over any ring with the strong rank condition (every field, every nontrivial
+    commutative ring), `finrank_K HH_n(Σ_g)` is the size of the index
+    type of the explicit basis `curveHochschildBasis`. -/
+theorem finrank_curveHochschildSpace_eq_card (K : Type*) [Ring K] [StrongRankCondition K]
+    (g : ℕ) (k : Fin 3) :
+    Module.finrank K (CurveHochschildSpace K g k) = Fintype.card (Fin (hochschildRank g k)) :=
+  Module.finrank_eq_card_basis (curveHochschildBasis K g k)
 
 /-- **HKR Euler-characteristic formula** for any genus `g`:
     `∑_{n=−1}^1 (−1)^n dim_K HH_n(Σ_g) = −g + 2 − g = 2 − 2g`. -/
 -- Ref: [leitner2026] brings-surface/brings-euler-characteristic-proof.md
 theorem hochschild_euler_eq_two_sub_two_genus (K : Type*) [Field K] (g : ℕ) :
     hochschildEulerChar K g = 2 - 2 * (g : ℤ) := by
-  simp [hochschildEulerChar, hochschildDegreeSign, CurveHochschildSpace,
+  simp [hochschildEulerChar, hochschildDegreeSign,
     hochschildRank, Fin.sum_univ_three]
   ring
 

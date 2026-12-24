@@ -116,18 +116,13 @@ def load_atomic(u: sp.Symbol) -> dict[str, dict[int, sp.Poly]]:
 
 
 def load_helium(u: sp.Symbol) -> dict[str, dict[int, sp.Poly]]:
+    """The committed ³He and ⁴He coefficient witnesses."""
     out: dict[str, dict[int, sp.Poly]] = {}
-    for label, tmp_name, fname in (
-        ("He3", "he3.json", "habiro-coefficients-helium-3.witness.json"),
-        ("He4", "he4.json", "habiro-coefficients-helium-4.witness.json"),
-    ):
-        for p in (Path(f"/tmp/{tmp_name}"), HERE / fname):
-            if p.exists():
-                d = json.loads(p.read_text())
-                out[label] = parse_coeffs(d["habiro_coefficients"], u)
-                break
-        else:
-            raise FileNotFoundError(label)
+    for label, fname in (("He3", "habiro-coefficients-helium-3.witness.json"),
+                         ("He4", "habiro-coefficients-helium-4.witness.json")):
+        path = _pb.witness_path(fname, HERE)
+        d = record_upstream(path, _UPSTREAM_RECORDS)
+        out[label] = parse_coeffs(d["habiro_coefficients"], u)
     return out
 
 
@@ -461,7 +456,6 @@ def main() -> int:
         engine="python+sympy",
         start_time=t0,
     )
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Categorical witness of the universal cancellation "
         "S_6(ζ_8) + Δa_7(ζ_8)·(ζ_8;ζ_8)_7 = 0 across three atomic-step "
@@ -573,6 +567,7 @@ def main() -> int:
         source="Π_{k=1..n-1}(1-ζ_n^k) = n cyclotomic identity, n=8.",
     )
 
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     builder.save()
     log("\n  ✓ Witness saved: qbeta-habiro-zeta8-categorical-witness.witness.json")
     return 0

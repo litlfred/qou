@@ -2,7 +2,7 @@ import MathlibExt.CombinatorialMapQuotient
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-!
-# `QOU.RiemannSurface.VoltageLift` — the combinatorial half of the equivariant triangulation
+# `VoltageLift` — the combinatorial half of the equivariant triangulation
 
 Bean `qou-yslf` (Bring milestone M3, step 3), parent `qou-qhcr`.
 
@@ -55,9 +55,9 @@ Ref: [farkas-kra1992] Farkas–Kra, *Riemann Surfaces*, §V.1; J. L. Gross and T
 held in the library.
 -/
 
-namespace QOU.RiemannSurface.VoltageLift
+namespace VoltageLift
 
-open MulAction Equiv QOU.RiemannSurface.CombinatorialMapQuotient
+open MulAction Equiv CombinatorialMapQuotient
 
 /-! ## 1. A dart-free action has cyclic cell stabilisers -/
 
@@ -266,4 +266,4 @@ theorem lift_vertex_stabilizer_isCyclic (σ : Perm E) (ν : E → G)
 
 end Lift
 
-end QOU.RiemannSurface.VoltageLift
+end VoltageLift

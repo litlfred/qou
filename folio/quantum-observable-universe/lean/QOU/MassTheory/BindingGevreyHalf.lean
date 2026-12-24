@@ -32,6 +32,7 @@ Base ring: `ℕ` (pure combinatorial integers; no archimedean content — §7c w
 -/
 
 namespace QOU.Mass.BindingGevreyHalf
+open _root_.InvolutionNumbers
 
 open QOU.BraidKnot.KeystoneC8SuperExpBound
 

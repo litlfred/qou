@@ -1,0 +1,421 @@
+{
+ "description": "error_attribution_probe.py: where the error enters each scored computation (diagnostic, issue #11256).\n\nEvery scored row in ACCURACY.md is a model value compared with a measured one. This probe splits the\nerror of the large-N rows (binding over 2542 nuclides, rest mass, 1009-type composite Q_beta, 1051-type\nderived Q_alpha) and of the precision rows (m_mu, m_tau/m_e, alpha_EM Form B) into named sources by\nABLATION (switch one piece off, or set it to a reference value, and re-score) and by exact algebraic\nsplits where the observable is a sum of pieces. Sources:\n\n  (a) input pins and calibrations      (q0 proton pin, structural integers, scan-selected scales)\n  (b) truncation / approximation       (three-strand port cap, lattice Coulomb vs corpus Coulomb)\n  (c) numerics and constants            (AME rounding in computations/data/ame2020.json)\n  (d) missing physics                   (asymmetry, pairing, shell, surface; strong deficit)\n  (e) the data side                     (CODATA 2018 vs 2022, PDG vs CODATA, alpha measurement spread)\n\nNothing here enters a prediction, a witness consumed by the scorecard, or a proof. Measured values\n(AME2020, CODATA, PDG, alpha measurements) are comparison-side only. The reference Coulomb energies\na_C Z(Z-1)/A^(1/3) and the least-squares shapes are DIAGNOSTICS: their coefficients are fitted to the\nresidual on purpose, to measure how much of the residual a missing term of that shape could carry.\nThey are never proposed as model terms. mpmath throughout.",
+ "exploratory": true,
+ "issue": 11256,
+ "q0Anchor": "proton",
+ "n_nuclides": 2542,
+ "reproduces_production_B_pred": true,
+ "max_abs_diff_vs_witness_MeV": "4.9993e-7",
+ "binding": {
+  "production_B_pred": {
+   "n": 2542,
+   "mean_abs": "0.15922",
+   "median_abs": "0.16316",
+   "mean_signed": "-0.15428"
+  },
+  "ablation_shell_term_off": {
+   "n": 2542,
+   "mean_abs": "0.15703",
+   "median_abs": "0.16065",
+   "mean_signed": "-0.15168"
+  },
+  "ablation_coulomb_off": {
+   "n": 2542,
+   "mean_abs": "0.21847",
+   "median_abs": "0.21602",
+   "mean_signed": "0.2158"
+  },
+  "ablation_lattice_casimir_coulomb": {
+   "n": 2542,
+   "mean_abs": "0.1806",
+   "median_abs": "0.17648",
+   "mean_signed": "0.17695"
+  },
+  "ablation_port_cap_off": {
+   "n": 2542,
+   "mean_abs": "1.8416",
+   "median_abs": "1.8929",
+   "mean_signed": "1.8416"
+  },
+  "split_strong_vs_coulomb_vs_reference_coulomb": {
+   "r0_1.2fm": {
+    "a_C_MeV": "0.71998",
+    "strong_part_error": {
+     "n": 2542,
+     "mean_abs": "0.17909",
+     "median_abs": "0.18336",
+     "mean_signed": "-0.17482"
+    },
+    "coulomb_part_error": {
+     "n": 2542,
+     "mean_abs": "0.020533",
+     "median_abs": "0.019099",
+     "mean_signed": "0.020533"
+    },
+    "sum_sq_share_strong": "0.99",
+    "sum_sq_share_coulomb": "0.009997",
+    "Pb208_C_corpus_over_C_ref": "0.96746"
+   },
+   "r0_1.25fm": {
+    "a_C_MeV": "0.69118",
+    "strong_part_error": {
+     "n": 2542,
+     "mean_abs": "0.16357",
+     "median_abs": "0.16668",
+     "mean_signed": "-0.15919"
+    },
+    "coulomb_part_error": {
+     "n": 2542,
+     "mean_abs": "0.00725",
+     "median_abs": "0.0056416",
+     "mean_signed": "0.0049083"
+    },
+    "sum_sq_share_strong": "0.999",
+    "sum_sq_share_coulomb": "0.0009691",
+    "Pb208_C_corpus_over_C_ref": "1.0078"
+   }
+  },
+  "strong_scale_with_corpus_coulomb": {
+   "s_best_diagnostic": "1.13164",
+   "mean_abs_at_s_best": "0.023608",
+   "mean_abs_at_1": "0.15922"
+  },
+  "data_side_AME_sigma_over_residual": {
+   "median": "3.529e-5",
+   "max": "1.188"
+  },
+  "residual_shapes_production": {
+   "residual_rms_MeV": "199.95",
+   "share_alone": {
+    "volume": "0.9849",
+    "surface": "0.9679",
+    "asymmetry": "0.7276",
+    "coulomb": "0.9784",
+    "pairing": "0.0006567",
+    "shell": "0.7893"
+   },
+   "share_unique_given_other_five": {
+    "volume": "0.001036",
+    "surface": "0.0001589",
+    "asymmetry": "0.003356",
+    "coulomb": "3.509e-6",
+    "pairing": "8.913e-6",
+    "shell": "0.0003559"
+   },
+   "share_all_six": "0.9975",
+   "rms_after_all_six_MeV": "10.089",
+   "diagnostic_coefficients_MeV_NOT_MODEL_TERMS": {
+    "volume": "2.137",
+    "surface": "-2.629",
+    "asymmetry": "-9.6156",
+    "coulomb": "0.0088238",
+    "pairing": "7.3931",
+    "shell": "-0.50993"
+   }
+  },
+  "residual_shapes_after_strong_scale_diagnostic": {
+   "residual_rms_MeV": "22.295",
+   "share_alone": {
+    "volume": "0.01197",
+    "surface": "0.009283",
+    "asymmetry": "0.2021",
+    "coulomb": "0.003073",
+    "pairing": "0.0005584",
+    "shell": "0.03219"
+   },
+   "share_unique_given_other_five": {
+    "volume": "0.003308",
+    "surface": "0.001103",
+    "asymmetry": "0.1934",
+    "coulomb": "9.326e-5",
+    "pairing": "0.0006388",
+    "shell": "0.03704"
+   },
+   "share_all_six": "0.7398",
+   "rms_after_all_six_MeV": "11.373",
+   "diagnostic_coefficients_MeV_NOT_MODEL_TERMS": {
+    "volume": "0.42572",
+    "surface": "-0.77217",
+    "asymmetry": "-8.1393",
+    "coulomb": "0.0050718",
+    "pairing": "6.9788",
+    "shell": "-0.58001"
+   }
+  },
+  "residual_shapes_beta_column": {
+   "residual_rms_MeV": "55.581",
+   "share_alone": {
+    "volume": "0.356",
+    "surface": "0.4442",
+    "asymmetry": "0.3002",
+    "coulomb": "0.2132",
+    "pairing": "0.0002321",
+    "shell": "0.2926"
+   },
+   "share_unique_given_other_five": {
+    "volume": "0.07524",
+    "surface": "0.02558",
+    "asymmetry": "0.04273",
+    "coulomb": "0.1595",
+    "pairing": "0.0002116",
+    "shell": "0.005896"
+   },
+   "share_all_six": "0.9715",
+   "rms_after_all_six_MeV": "9.3761",
+   "diagnostic_coefficients_MeV_NOT_MODEL_TERMS": {
+    "volume": "5.0614",
+    "surface": "-9.2714",
+    "asymmetry": "-9.537",
+    "coulomb": "-0.52296",
+    "pairing": "10.012",
+    "shell": "-0.5769"
+   }
+  },
+  "by_band": {
+   "2-16": {
+    "production": {
+     "n": 65,
+     "mean_abs": "0.15642",
+     "median_abs": "0.12322",
+     "mean_signed": "-0.015849"
+    },
+    "shell_off": {
+     "n": 65,
+     "mean_abs": "0.16107",
+     "median_abs": "0.14458",
+     "mean_signed": "-0.017912"
+    },
+    "coulomb_off": {
+     "n": 65,
+     "mean_abs": "0.16101",
+     "median_abs": "0.11314",
+     "mean_signed": "0.079121"
+    },
+    "port_cap_off": {
+     "n": 65,
+     "mean_abs": "0.97071",
+     "median_abs": "0.89871",
+     "mean_signed": "0.97071"
+    },
+    "mean_C_corpus_over_S": "0.0857"
+   },
+   "17-56": {
+    "production": {
+     "n": 327,
+     "mean_abs": "0.13277",
+     "median_abs": "0.13694",
+     "mean_signed": "-0.12231"
+    },
+    "shell_off": {
+     "n": 327,
+     "mean_abs": "0.13083",
+     "median_abs": "0.13457",
+     "mean_signed": "-0.1177"
+    },
+    "coulomb_off": {
+     "n": 327,
+     "mean_abs": "0.04569",
+     "median_abs": "0.031613",
+     "mean_signed": "0.041226"
+    },
+    "port_cap_off": {
+     "n": 327,
+     "mean_abs": "1.321",
+     "median_abs": "1.3216",
+     "mean_signed": "1.321"
+    },
+    "mean_C_corpus_over_S": "0.1561"
+   },
+   "57-150": {
+    "production": {
+     "n": 1083,
+     "mean_abs": "0.15219",
+     "median_abs": "0.15475",
+     "mean_signed": "-0.15219"
+    },
+    "shell_off": {
+     "n": 1083,
+     "mean_abs": "0.14993",
+     "median_abs": "0.15275",
+     "mean_signed": "-0.14993"
+    },
+    "coulomb_off": {
+     "n": 1083,
+     "mean_abs": "0.16828",
+     "median_abs": "0.17545",
+     "mean_signed": "0.16828"
+    },
+    "port_cap_off": {
+     "n": 1083,
+     "mean_abs": "1.762",
+     "median_abs": "1.781",
+     "mean_signed": "1.762"
+    },
+    "mean_C_corpus_over_S": "0.2715"
+   },
+   "151-400": {
+    "production": {
+     "n": 1067,
+     "mean_abs": "0.17464",
+     "median_abs": "0.1749",
+     "mean_signed": "-0.17464"
+    },
+    "shell_off": {
+     "n": 1067,
+     "mean_abs": "0.17201",
+     "median_abs": "0.17219",
+     "mean_signed": "-0.17201"
+    },
+    "coulomb_off": {
+     "n": 1067,
+     "mean_abs": "0.32586",
+     "median_abs": "0.32868",
+     "mean_signed": "0.32586"
+    },
+    "port_cap_off": {
+     "n": 1067,
+     "mean_abs": "2.1351",
+     "median_abs": "2.1302",
+     "mean_signed": "2.1351"
+    },
+    "mean_C_corpus_over_S": "0.3755"
+   }
+  }
+ },
+ "rest_mass": {
+  "dm_n_MeV": "-0.0172431",
+  "sum_sq_share_neutron_mass": "5.631e-5",
+  "sum_sq_share_binding": "0.9999",
+  "median_abs_binding_fraction": "0.9926",
+  "note": "the two pieces have opposite sign for most nuclides (m_n short, B short), so they partly cancel"
+ },
+ "composite_qbeta": [
+  {
+   "binding_column": "Bp",
+   "n_transitions": 1009,
+   "as_scored": {
+    "n": 1009,
+    "mean_abs": "7.0991",
+    "median_abs": "1.8956",
+    "mean_signed": "-7.0376"
+   },
+   "if_binding_difference_exact": {
+    "n": 1009,
+    "mean_abs": "0.014975",
+    "median_abs": "0.0040781",
+    "mean_signed": "-0.014975"
+   },
+   "if_nucleon_split_exact": {
+    "n": 1009,
+    "mean_abs": "7.0848",
+    "median_abs": "1.8876",
+    "mean_signed": "-7.0226"
+   },
+   "sum_sq_share_nucleon_split": "2.851e-6",
+   "sum_sq_share_binding_difference": "1.0"
+  },
+  {
+   "binding_column": "Bb",
+   "n_transitions": 1009,
+   "as_scored": {
+    "n": 1009,
+    "mean_abs": "4.0265",
+    "median_abs": "0.59616",
+    "mean_signed": "3.689"
+   },
+   "if_binding_difference_exact": {
+    "n": 1009,
+    "mean_abs": "0.014975",
+    "median_abs": "0.0040781",
+    "mean_signed": "-0.014975"
+   },
+   "if_nucleon_split_exact": {
+    "n": 1009,
+    "mean_abs": "4.0393",
+    "median_abs": "0.59411",
+    "mean_signed": "3.7039"
+   },
+   "sum_sq_share_nucleon_split": "1.089e-5",
+   "sum_sq_share_binding_difference": "1.0"
+  }
+ ],
+ "derived_qalpha": [
+  {
+   "binding_column": "Bp",
+   "dB_4He_MeV": "-8.12835",
+   "n_transitions": 1051,
+   "as_scored": {
+    "n": 1051,
+    "mean_abs": "2.1057",
+    "median_abs": "1.2648",
+    "mean_signed": "0.033465"
+   },
+   "if_4He_exact": {
+    "n": 1051,
+    "mean_abs": "3.2183",
+    "median_abs": "1.94",
+    "mean_signed": "2.8445"
+   },
+   "sum_sq_share_4He": "0.3396",
+   "sum_sq_share_parent_daughter_difference": "0.6604"
+  },
+  {
+   "binding_column": "Bb",
+   "dB_4He_MeV": "-1.23222",
+   "n_transitions": 1051,
+   "as_scored": {
+    "n": 1051,
+    "mean_abs": "2.9878",
+    "median_abs": "2.0221",
+    "mean_signed": "-2.7417"
+   },
+   "if_4He_exact": {
+    "n": 1051,
+    "mean_abs": "2.7015",
+    "median_abs": "1.7839",
+    "mean_signed": "-2.3155"
+   },
+   "sum_sq_share_4He": "0.01279",
+   "sum_sq_share_parent_daughter_difference": "0.9872"
+  }
+ ],
+ "precision_rows": {
+  "m_mu": {
+   "model_ratio": "206.768326370674",
+   "residual_ppb_vs_CODATA2022": "211.206",
+   "residual_ppb_vs_CODATA2018": "209.755",
+   "input_floor_ppb_from_sigma_q0": "0.01509"
+  },
+  "m_tau_over_m_e": {
+   "koide_with_model_mmu": "3477.442306",
+   "koide_with_measured_mmu": "3477.441636",
+   "mmu_input_contribution_ppm": "0.19271",
+   "residual_ppm_vs_CODATA2022": "61.056",
+   "pull_vs_CODATA2022": "0.9231",
+   "residual_ppm_vs_PDG2024": "22.156",
+   "pull_vs_PDG2024": "0.4374",
+   "edition_spread_ppm": "-38.898"
+  },
+  "alpha_em_form_B": {
+   "model_alpha_inv": "137.035999126951",
+   "residual_ppb_vs_CODATA2022": "-0.36523",
+   "pull_vs_CODATA2022": "-2.383",
+   "residual_ppb_vs_CODATA2018": "0.31343",
+   "pull_vs_CODATA2018": "2.045",
+   "residual_ppb_vs_Cs_Parker2018": "0.59073",
+   "pull_vs_Cs_Parker2018": "2.998",
+   "residual_ppb_vs_Rb_Morel2020": "-0.57685",
+   "pull_vs_Rb_Morel2020": "-7.186",
+   "residual_ppb_vs_g2_Fan2023": "-0.28495",
+   "pull_vs_g2_Fan2023": "-2.603",
+   "input_floor_ppb_from_sigma_q0": "0.005672",
+   "measurement_spread_Rb_minus_Cs_ppb": "1.1676"
+  }
+ },
+ "seconds": 542,
+ "engine": "python",
+ "computedAt": "2026-12-23T09:47:26.556175+00:00",
+ "scriptFile": "error_attribution_probe.py",
+ "scriptHash": "6b452a83017e",
+ "commitSha": "8d077983be64ba82f391a43a2cd6f130a995ebf7"
+}

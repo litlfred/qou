@@ -12,9 +12,10 @@
   ],
   "label": "rem:categorical-q-ext-deriv-remark",
   "kind": "remark",
-  "title": "Action of $d_q$ on horizontal and vertical forms",
+  "title": "Horizontal and vertical components of $d_q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv"
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
   "tags": [

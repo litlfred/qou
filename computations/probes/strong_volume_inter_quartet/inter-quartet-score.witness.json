@@ -1,0 +1,55 @@
+{
+ "probe": "strong_volume_inter_quartet/score",
+ "beans": [
+  "qou-h1e0",
+  "qou-brng"
+ ],
+ "issue": 11836,
+ "preregistration_commit": "f9c5eeb8c",
+ "result": {
+  "rows_A_ge_16": 2484,
+  "b_pair_MeV": "2.278280187",
+  "Q1_R2_inter": "0.983278",
+  "Q1_R2_raw": "0.984946",
+  "Q1_R2_A": "0.981338",
+  "Q1_pass": false,
+  "w_x_MeV_measured": "0.746891",
+  "w_x_over_b_pair": "0.327831",
+  "Q2_band_R_per_X": {
+   "16-40": "0.497157",
+   "41-100": "0.796266",
+   "101-160": "0.764251",
+   "161-300": "0.74264"
+  },
+  "Q2_spread": "0.069851",
+  "Q2_pass": false,
+  "Q3_mV": "3.8574",
+  "Q3_mS": "6.82472",
+  "Q3_inter_s_over_v": "1.2336",
+  "Q3_pass": true,
+  "Q4_w_by_tiling": {
+   "000": "0.747257",
+   "001": "0.752475",
+   "010": "0.752456",
+   "011": "0.758173",
+   "100": "0.7522",
+   "101": "0.757814",
+   "110": "0.757796",
+   "111": "0.763897"
+  },
+  "Q4_spread": "0.022031",
+  "Q4_pass": true,
+  "Q5_light_mean_signed_after": "-0.41391",
+  "Q5_light_mean_signed_before": "-0.1783",
+  "mean_abs_strong_residual_over_B_before": "0.30034",
+  "mean_abs_after_w_x": "0.02526",
+  "signed_after_by_band": {
+   "17-56": "-0.045609",
+   "57-150": "0.010171",
+   "151-300": "-0.0011171"
+  },
+  "note": "w_x is measured against AME (comparison boundary), not derived. Not wired."
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

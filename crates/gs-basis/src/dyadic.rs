@@ -250,7 +250,7 @@ impl RingScalar for DyadicScalar {
 }
 
 /// Dense-window dyadic Laurent polynomial in $\mathbb{Z}\[\frac{1}{2}\]\[q, q^{-1}\]$,
-/// stored as $2^{\text{exp2}} \sum_{k=0}^{\text{coeffs.len()}-1} \text{coeffs}\[k\]\, q^{\text{min\_exp} + k}$.
+/// stored as $2^{\text{exp2}} \sum_{k=0}^{\text{coeffs.len()}-1} \text{coeffs}\[k\]\\, q^{\text{min\\_exp} + k}$.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct DyadicLaurent {
     min_exp: i32,
@@ -413,7 +413,7 @@ impl DyadicLaurent {
         self.coeffs.iter().filter(|c| !c.is_zero()).count()
     }
 
-    /// Coefficient of $q^{\text{q\_exp}}$ as a normalized [`DyadicScalar`].
+    /// Coefficient of $q^{\text{q\\_exp}}$ as a normalized [`DyadicScalar`].
     pub fn coeff(&self, q_exp: i32) -> DyadicScalar {
         if self.coeffs.is_empty() || q_exp < self.min_exp {
             return DyadicScalar::zero();

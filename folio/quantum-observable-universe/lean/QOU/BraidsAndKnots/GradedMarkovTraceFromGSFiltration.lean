@@ -130,4 +130,100 @@ theorem gradedTrace_exists_unique (ℓ : ℕ) :
 
 end GradedMarkovTraceFromGSFiltration
 
+
+/-! ### Both directions, and the non-degenerate case
+
+The structure above carries the vanishing of `tr_M` on `J^{ℓ+1}` as an input. The two theorems
+below take a single pair `J' ≤ J` of submodules of an `R`-algebra `A` and prove the full
+statement: the trace descends to `J / J'` exactly when it vanishes on `J'`; the descended map is
+unique; and when `J'` is a right ideal and the trace form `(x, y) ↦ tr(x y)` is non-degenerate,
+vanishing on `J'` happens only for `J' = 0`. -/
+
+section Descent
+
+variable {R : Type u} [CommRing R] {A : Type u} [Ring A] [Algebra R A]
+
+/-- `J'` viewed inside `J`. -/
+def innerKer (J J' : Submodule R A) : Submodule R J := J'.comap J.subtype
+
+/-- **Descent criterion.** For `J' ≤ J` and a linear `tr : A → R`, a linear map
+    `g : J / J' → R` with `g ∘ π = tr|_J` exists if and only if `tr` vanishes on `J'`. -/
+theorem trace_descends_iff (J J' : Submodule R A) (hJ : J' ≤ J) (tr : A →ₗ[R] R) :
+    (∃ g : (J ⧸ innerKer J J') →ₗ[R] R,
+        ∀ x : J, g (Submodule.Quotient.mk x) = tr (x : A)) ↔
+      ∀ x ∈ J', tr x = 0 := by
+  constructor
+  · rintro ⟨g, hg⟩ x hx
+    have hmem : (⟨x, hJ hx⟩ : J) ∈ innerKer J J' := by
+      simpa [innerKer, Submodule.mem_comap] using hx
+    have h0 : (Submodule.Quotient.mk (⟨x, hJ hx⟩ : J) : J ⧸ innerKer J J') = 0 :=
+      (Submodule.Quotient.mk_eq_zero _).mpr hmem
+    have := hg ⟨x, hJ hx⟩
+    rw [h0, map_zero] at this
+    exact this.symm
+  · intro hvan
+    refine ⟨(innerKer J J').liftQ (tr.comp J.subtype) ?_, fun x => rfl⟩
+    intro x hx
+    simp only [innerKer, Submodule.mem_comap] at hx
+    exact hvan _ hx
+
+/-- **Non-degenerate case.** If `J'` is closed under right multiplication and the trace form is
+    non-degenerate, then `tr` vanishes on `J'` if and only if `J' = 0`. -/
+theorem trace_vanishes_iff_eq_bot (J' : Submodule R A) (tr : A →ₗ[R] R)
+    (hright : ∀ x ∈ J', ∀ y : A, x * y ∈ J')
+    (hnd : ∀ x : A, (∀ y : A, tr (x * y) = 0) → x = 0) :
+    (∀ x ∈ J', tr x = 0) ↔ J' = ⊥ := by
+  constructor
+  · intro hvan
+    rw [eq_bot_iff]
+    intro x hx
+    rw [Submodule.mem_bot]
+    exact hnd x fun y => hvan _ (hright x hx y)
+  · rintro rfl x hx
+    rw [Submodule.mem_bot] at hx
+    rw [hx, map_zero]
+
+/-- **The descended map is a trace.** If `tr` is a trace (`tr(xy) = tr(yx)`) and `J` is a
+    two-sided ideal, a descended `g` satisfies `g(π(xy)) = g(π(yx))` for `x ∈ J`, `y ∈ A`. -/
+theorem descended_is_trace (J J' : Submodule R A) (tr : A →ₗ[R] R)
+    (htr : ∀ x y : A, tr (x * y) = tr (y * x))
+    (hJ2 : ∀ x ∈ J, ∀ y : A, x * y ∈ J ∧ y * x ∈ J)
+    (g : (J ⧸ innerKer J J') →ₗ[R] R)
+    (hg : ∀ x : J, g (Submodule.Quotient.mk x) = tr (x : A)) (x : J) (y : A) :
+    g (Submodule.Quotient.mk (⟨(x : A) * y, (hJ2 x x.2 y).1⟩ : J))
+      = g (Submodule.Quotient.mk (⟨y * (x : A), (hJ2 x x.2 y).2⟩ : J)) := by
+  rw [hg, hg]
+  exact htr _ _
+
+/-- **`prop:graded-markov-trace-from-gs-filtration`, bundled.** For `J' ≤ J` (in the paper
+    `J' = J^{ℓ+1} ≤ J^ℓ = J`), a descended map `g : J / J' → R` with `g ∘ π = tr|_J` exists iff
+    `tr` vanishes on `J'`; any two such maps are equal; when `tr` is a trace and `J` a two-sided
+    ideal, the descended map is again a trace; and when `J'` is a right ideal and the trace form
+    is non-degenerate, the condition holds iff `J' = 0`. -/
+theorem graded_trace_descent (J J' : Submodule R A) (hJ : J' ≤ J) (tr : A →ₗ[R] R) :
+    ((∃ g : (J ⧸ innerKer J J') →ₗ[R] R,
+        ∀ x : J, g (Submodule.Quotient.mk x) = tr (x : A)) ↔ ∀ x ∈ J', tr x = 0) ∧
+    (∀ g g' : (J ⧸ innerKer J J') →ₗ[R] R,
+        (∀ x : J, g (Submodule.Quotient.mk x) = tr (x : A)) →
+        (∀ x : J, g' (Submodule.Quotient.mk x) = tr (x : A)) → g = g') ∧
+    ((∀ x y : A, tr (x * y) = tr (y * x)) → ∀
+        (hJ2 : ∀ x ∈ J, ∀ y : A, x * y ∈ J ∧ y * x ∈ J)
+        (g : (J ⧸ innerKer J J') →ₗ[R] R),
+        (∀ x : J, g (Submodule.Quotient.mk x) = tr (x : A)) →
+        ∀ (x : J) (y : A),
+          g (Submodule.Quotient.mk (⟨(x : A) * y, (hJ2 x x.2 y).1⟩ : J))
+            = g (Submodule.Quotient.mk (⟨y * (x : A), (hJ2 x x.2 y).2⟩ : J))) ∧
+    ((∀ x ∈ J', ∀ y : A, x * y ∈ J') →
+      (∀ x : A, (∀ y : A, tr (x * y) = 0) → x = 0) →
+      ((∀ x ∈ J', tr x = 0) ↔ J' = ⊥)) := by
+  refine ⟨trace_descends_iff J J' hJ tr, ?_,
+    fun htr hJ2 g hg => descended_is_trace J J' tr htr hJ2 g hg,
+    fun hr hnd => trace_vanishes_iff_eq_bot J' tr hr hnd⟩
+  intro g g' hg hg'
+  apply Submodule.linearMap_qext
+  ext x
+  simp [hg x, hg' x]
+
+end Descent
+
 end QOU.BraidKnot

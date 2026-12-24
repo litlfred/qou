@@ -10,7 +10,7 @@ export default proposition({
     "idempotent",
     "memoryless",
   ],
-  lean: { ref: "qou:QOU.Braiding.SpectralIdempotentData",
+  lean: { ref: "qou:QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition",
     validation: "not_checked",
   },
   cites: ["diaconis-ram2000", "bufetov2020"],

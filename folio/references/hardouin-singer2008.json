@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hardouin-singer2008",
+  "type": "article-journal",
+  "title": "Differential Galois theory of linear difference equations",
+  "author": [
+    {
+      "family": "Hardouin",
+      "given": "Charlotte"
+    },
+    {
+      "family": "Singer",
+      "given": "Michael F."
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "volume": "342",
+  "issue": "2",
+  "page": "333-377",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00208-008-0238-z",
+  "note": "Parameterized difference Galois theory for linear shift and q-difference equations, providing differential-Galois criteria for differential transcendence (hypertranscendence) of solutions to first-order homogeneous and inhomogeneous difference equations (arXiv:math/0609828)."
+}

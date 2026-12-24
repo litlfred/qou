@@ -32,6 +32,9 @@ no tier change.
 Audit: docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-refute.md §Part 5
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -80,8 +83,8 @@ from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDAT
 M_E = mp.mpf(str(_M_E_MEV))  # CODATA-2022 m_e (full precision; prior literal was 8 sig figs)
 # AME2020 total binding (MeV), Z, A
 ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (float(AME_B_TRITIUM_MEV_VALIDATION), 1, 3), "3He": (float(AME_B_HE3_MEV_VALIDATION), 2, 3),
-       "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4), "6Li": (31.99464, 3, 6), "7Li": (39.24454, 3, 7),
-       "9Be": (58.16497, 4, 9), "12C": (92.16172, 6, 12)}
+       "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4), "6Li": (_NI.AME2020_B_Li6_MEV, 3, 6), "7Li": (_NI.AME2020_B_Li7_MEV, 3, 7),
+       "9Be": (_NI.AME2020_B_Be9_MEV, 4, 9), "12C": (_NI.AME2020_B_C12_MEV, 6, 12)}
 
 
 def qint(k):
@@ -161,11 +164,11 @@ def main() -> int:
             if A >= 5:
                 heavy_err[(wname, K)] = err
             print(f"  {K:<5}{A:>3}{float(bs):>10.2f}{float(bp):>15.2f}{float(err) * 100:>12.1f}%")
-        worst[wname] = float(mx) * 100
+        worst[wname] = mx * 100
         print()
 
     print("VERDICT: REFUTED (scope-a). Full-tower sum-to-A overshoots for A≥5 "
-          f"(worst |err|: {', '.join(f'{k}={v:.0f}%' for k, v in worst.items())}).")
+          f"(worst |err|: {', '.join(f'{k}={float(v):.0f}%' for k, v in worst.items())}).")
     print("  Structural: a_D^(n) super-exp vs B/A→const ⇒ bounded/amplifying body-order")
     print("  weight cannot be summed to A. ⇒ few-body truncation, not the full jet tower.")
 
@@ -179,7 +182,7 @@ def main() -> int:
             "amplifying/quadratic w_n (n², [n]_q²) overshoots for A≥5 "
             "(⁶Li~+920%..¹²C~+2e6%). Structural: a_D super-exp vs B/A→const. Redirects "
             "to few-body truncation. No fit beyond one scale.")
-        wb.add_data("worst_abs_err_pct", worst)
+        wb.add_data("worst_abs_err_pct", {k: mp.nstr(v, 30) for k, v in worst.items()})
         # Was `computed="1", expected="1"` (bean `qou-26f2`). The refutation is a
         # whole table of signed errors, none of which the constant read: it would
         # have said REFUTED just as loudly had every A≥5 prediction come in under

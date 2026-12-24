@@ -23,13 +23,13 @@
 set -u
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$ROOT" || exit 1
-ENTRY=folio-assistant/cat-harness-tools/src/index.ts
+ENTRY=cat-harness-tools/src/index.ts
 if [ ! -f "$ENTRY" ]; then
   echo "paper-assistant-mcp: $ENTRY not found: the platform is not installed or has moved. Run scripts/setup-folio-assistant.sh." >&2
   exit 1
 fi
-if ! (cd folio-assistant/cat-harness-tools/src && bun -e 'await import("@modelcontextprotocol/sdk/server/mcp.js")') >/dev/null 2>&1; then
-  echo "paper-assistant-mcp: @modelcontextprotocol/sdk does not resolve from the platform at $(readlink -f folio-assistant). That is the light platform (beans only). Run scripts/setup-folio-assistant.sh, then reconnect the server." >&2
+if ! (cd cat-harness-tools/src && bun -e 'await import("@modelcontextprotocol/sdk/server/mcp.js")') >/dev/null 2>&1; then
+  echo "paper-assistant-mcp: @modelcontextprotocol/sdk does not resolve from the platform at $(readlink -f cat-harness-tools). That is the light platform (beans only). Run scripts/setup-folio-assistant.sh, then reconnect the server." >&2
   exit 1
 fi
 exec bun run "$ENTRY" --stdio --repo "$ROOT"

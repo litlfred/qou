@@ -64,7 +64,7 @@ file proves, and it is all it proves.
 worked under bean `qou-wgnx` — where the connection matrix and `χ` are already
 built.  No determinant or Vieta relation reaches them.  (Distinct from the
 *local isoformal* moduli at `∞`, which are dimension `0` because C1 is pure
-isoclinic there — see `QOU.MathlibExt.RSZ.c1_infinity_isoformalDim_eq_zero`.
+isoclinic there — see `RSZ.c1_infinity_isoformalDim_eq_zero`.
 Two different objects share the name; only the local one is empty.)
 
 ## Provenance

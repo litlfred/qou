@@ -58,7 +58,7 @@ namespace QOU.Nuclear.QHankel
 
 open Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ### The formal q-difference equation of the Hahn–Exton series -/
 

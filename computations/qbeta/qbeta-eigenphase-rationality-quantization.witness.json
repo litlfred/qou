@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-15T20:11:05.924376+00:00",
-  "commitSha": "6898a93de88af7d81d0c34b80d3a9160e6ba9680",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T03:39:49.752055+00:00",
+  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
   "assertions": [
     {
       "name": "1. det rho(sigma_i) = -1 identically",
@@ -96,27 +96,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 35,
+  "durationMs": 5,
   "computation": "qbeta-eigenphase-rationality-quantization",
   "scriptFile": "qbeta_eigenphase_rationality_quantization_probe.py",
-  "scriptHash": "a374710295a2",
-  "scriptCommitSha": "547b78208f6bb667ec8b3580f16390a74dbb9ce4",
+  "scriptHash": "c0cf4883d687",
+  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "24ca776b0ad05497"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -156,7 +156,7 @@
         "retired_z_eq_1": "+0.170"
       },
       "stale_figure_corrected": "This probe first hardcoded Q_D = 0.4447004 (-43.157%, factor 1.7592). That cell had ALREADY MOVED when written: the scored base is nuc11_interleaved at -16.678% (factor 1.2002). Conclusion unaffected (still > 1); the number was wrong by 1.47x. Part 4 of this same probe names that failure class.",
-      "Q_codata_MeV": "0.782333409999999999999999999999999999999999999999999409829604",
+      "Q_codata_MeV": "0.78233355931",
       "required_ladder_factor_live_cell": "1.20016322219821895777825784306665706536088908091500444060392",
       "N1_cos_rung_upper_bound": "1",
       "N2_rung_at_c2_minus_1": "0.999927456715617626498201895199068388200910824829000565864302",
@@ -175,23 +175,24 @@
       "anchors": {
         "proton": {
           "q": "1.10997858275138080759166909561076887987449912187357873607281",
-          "alpha_required": "-0.0523586835189829612683390201367188553105075795678015941701873",
-          "window": "0.0000109188954779461631285168868228782960365456228657642407878528",
+          "alpha_required": "-0.0523553161061304928166179008418925757566022316558097497296714",
+          "window": "0.0000109195442428746793419719263365858049736279786141506661566694",
           "alpha_C": "-0.0523361202682288387988645268899341706130483170063913394628427",
-          "C_windows_from_required": "2.06644076772191995705195608594805334338836037573049797736072",
-          "c3_implied_by_C": "-2.06934257711516783787971951724962858902203099810343886691284"
+          "C_windows_from_required": "1.75793398283814464845821318407086185606424967752549251986265",
+          "c3_implied_by_C": "-1.76045485833244113729941248537926622785094931697142931455447"
         },
         "muon": {
           "q": "1.10997859564273904668179512938000175270006556102901155697405",
-          "alpha_required": "-0.0523581499635160434626895776333973382680583331992507089800460",
-          "window": "0.0000109190050253229102323936350853989865658702781152094102327814",
+          "alpha_required": "-0.0523547825189130403116212223786234859784829051993515140945437",
+          "window": "0.0000109196538089950162221657682336622333108292377758461510073311",
           "alpha_C": "-0.0523361261306329914387156968056517003995486652718903362771579",
-          "C_windows_from_required": "2.01701829351440454419791588205723025157869351759630925463346",
-          "c3_implied_by_C": "-2.01986031187400546349321995587646029747377592135260349078716"
+          "C_windows_from_required": "1.70851462934482008017153269700535063758973989989415172551969",
+          "c3_implied_by_C": "-1.71097277973195176697774085810501554513190946003737992355114"
         }
       }
     }
   },
   "q0Anchor": "ambiguous",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "the ladder window, required phase and convention-C distance are evaluated at BOTH the proton pin (q_at) and the live CODATA-2022 muon pin (q_muon_at) and both are recorded; Part 3's headline is at proton, the muon arm is a cross-pin robustness check"
 }

@@ -8,7 +8,7 @@ $$
   \;\;}
 $$
 
-### Derivation
+**Proof.**
 
 By [Top-channel decoration $\delta^{\mathrm{top}}_q(T_{m,p}) = q^{w} - q^{-w}$ of a torus knot](#def:torus-knot-top-channel-decoration), $\delta^{\mathrm{top}}_q(T_{m,p}) = q^{w} - q^{-w}$ with $w = (m-1)p$, the bar-odd part of the eigenvalue $q^{w}$ by which the braid $(\sigma_1\cdots\sigma_{m-1})^{p}$ acts in the trivial representation of $H_m(q)$. Both knots here are presented on their braid index ($2 \le 9$ and $3 \le 5$).
 
@@ -30,7 +30,7 @@ $$
 
 $\square$
 
-### Numerical verification
+**Numerical verification**
 
 The algebraic identity holds over $R$ at every invertible $q$ with $h = q - q^{-1}$ invertible. Evaluating both sides at the proton-pinned aether parameter $q_0 = 1.1099785828\ldots$ reproduces $\alpha_{\mathrm{EM}} = 1/(q_0\,[9]_{q_0}\,[10]_{q_0}) = 7.30870156 \times 10^{-3}$ ($q_0\,[9]_{q_0}\,[10]_{q_0} = 136.823209$), in exact agreement with [Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings](#prop:em-coupling-projection). [Table: Numerical verification of $\alpha_{EM}$ trace-ratio](#tbl:alpha-em-categorical-trace-ratio-table-data) lists the intermediate quantities at the primary proton anchor alongside the legacy muon anchor ($q_0^{(\mu)} = 1.1099785956\ldots$, where $\alpha_{\mathrm{EM}} = 7.30870098 \times 10^{-3}$, a relative shift of $7.94 \times 10^{-8}$ between anchors while the two sides of the identity agree identically at each fixed anchor).
 

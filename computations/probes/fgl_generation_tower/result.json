@@ -1,0 +1,300 @@
+{
+ "Q1": true,
+ "Q1_detail": {
+  "c1": true,
+  "c2": true,
+  "c3": true,
+  "c4": true,
+  "c5": true,
+  "c6": true,
+  "h1": true,
+  "h2": true,
+  "h3": true,
+  "h4": true,
+  "h5": true,
+  "h6": true
+ },
+ "Q2": true,
+ "Q3": true,
+ "Q23_detail": {
+  "c3": {
+   "terms": {
+    "3": 2
+   },
+   "ok": true
+  },
+  "h3": {
+   "terms": {
+    "3": 1
+   },
+   "ok": true
+  },
+  "c5": {
+   "terms": {
+    "5": 1
+   },
+   "ok": true
+  },
+  "h5": {
+   "terms": {
+    "5": 1
+   },
+   "ok": true
+  },
+  "c7": {
+   "terms": {
+    "7": 6
+   },
+   "ok": true
+  },
+  "h7": {
+   "terms": {
+    "7": 1
+   },
+   "ok": true
+  },
+  "c11": {
+   "terms": {
+    "11": 10
+   },
+   "ok": true
+  },
+  "h11": {
+   "terms": {
+    "11": 1
+   },
+   "ok": true
+  },
+  "c13": {
+   "terms": {
+    "13": 1
+   },
+   "ok": true
+  },
+  "h13": {
+   "terms": {
+    "13": 1
+   },
+   "ok": true
+  }
+ },
+ "Q4": true,
+ "Q4_detail": {
+  "c": {
+   "F_associative": true,
+   "twisted_defect_lowest_degree": 1,
+   "twisted_defect_deg1": "-2*z"
+  },
+  "h": {
+   "F_associative": true,
+   "twisted_defect_lowest_degree": 1,
+   "twisted_defect_deg1": "-2*z"
+  }
+ },
+ "Q5": true,
+ "Q5_detail": {
+  "1": null,
+  "2": 3,
+  "3": 3,
+  "4": 3,
+  "5": 3,
+  "6": 3
+ },
+ "Q6": {
+  "S5_orders": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "S5_ladder_g": [
+   1,
+   2,
+   3
+  ],
+  "A5_orders": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "A5_ladder_g": [
+   1
+  ],
+  "2I_size": 120,
+  "2I_orders": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   10
+  ],
+  "2I_ladder_g": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "S5_odd_element_orders": [
+   2,
+   4,
+   6
+  ]
+ },
+ "Q7_rungs_before_repeat": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "Q7": true,
+ "Q8": true,
+ "Q8_detail": {
+  "3": {
+   "max_2j_by_n": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "saturates_at_n": 1
+  },
+  "4": {
+   "max_2j_by_n": [
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1
+   ],
+   "saturates_at_n": 2
+  },
+  "5": {
+   "max_2j_by_n": [
+    1,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3
+   ],
+   "saturates_at_n": 3
+  },
+  "6": {
+   "max_2j_by_n": [
+    1,
+    2,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3
+   ],
+   "saturates_at_n": 4
+  },
+  "7": {
+   "max_2j_by_n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    4,
+    5,
+    4,
+    5
+   ],
+   "saturates_at_n": 5
+  },
+  "8": {
+   "max_2j_by_n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    5,
+    6,
+    5
+   ],
+   "saturates_at_n": 6
+  },
+  "9": {
+   "max_2j_by_n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    6,
+    7
+   ],
+   "saturates_at_n": 7
+  },
+  "10": {
+   "max_2j_by_n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    7
+   ],
+   "saturates_at_n": 8
+  }
+ },
+ "Q9_detail": {
+  "S5": {
+   "chief_length": 2,
+   "normal_subgroup_orders": [
+    1,
+    60,
+    120
+   ]
+  },
+  "A5": {
+   "chief_length": 1,
+   "normal_subgroup_orders": [
+    1,
+    60
+   ]
+  },
+  "2I": {
+   "chief_length": 2,
+   "normal_subgroup_orders": [
+    1,
+    2,
+    120
+   ]
+  }
+ },
+ "Q9_computed": {
+  "S5": 2,
+  "A5": 1,
+  "2I": 2
+ }
+}

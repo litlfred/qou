@@ -1,0 +1,1 @@
+**Figure (ring mesh double slit).** A frame of the [Ring Mesh Stepper](#sim:ring-mesh-stepper), exported with its provenance record. The live panel reproduces it from the same view; the screen counts shown below the canvas there are not part of the figure.

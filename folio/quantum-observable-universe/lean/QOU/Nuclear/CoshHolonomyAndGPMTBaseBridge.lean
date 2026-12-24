@@ -54,50 +54,50 @@ open QOU.BraidsAndKnots.NucleonIdempotentModifiedTrace
 
 section GPMTConventionDBridge
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Positive magnitude `|d_D(S^{(1^3)})| = -d_D(S^{(1^3)}) = q^3 / ((q^2 + 1)(q^4 + q^2 + 1))`
 of the Geer–Patureau-Mirand–Turaev modified quantum dimension on the Convention-D killed `(1^3)` sector. -/
-def dMod111Abs (q : K) : K := -dMod111 q
+noncomputable def dMod111Abs (q : K) : K := -dMod111 q
 
 /-- Explicit rational formula for `dMod111Abs q`. -/
 theorem dMod111Abs_eq_div (q : K) :
-    dMod111Abs q = q ^ 3 / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
+    dMod111Abs q = q ^ 3 * (Ring.inverse (q ^ 2 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1)) := by
   unfold dMod111Abs dMod111
   ring
 
 /-- Positive-weight GPMT-completed Convention-D trace functional. -/
-def trM_conventionD_gpmtPos (q : K) (v : Fin 6 → K) : K :=
-  trM (zD q) (q - q⁻¹) v - tMod111 q v
+noncomputable def trM_conventionD_gpmtPos (q : K) (v : Fin 6 → K) : K :=
+  trM (zD q) (q - Ring.inverse q) v - tMod111 q v
 
 /-- Signed GPMT-completed Convention-D trace functional. -/
-def trM_conventionD_gpmtSigned (q : K) (v : Fin 6 → K) : K :=
-  trM (zD q) (q - q⁻¹) v + tMod111 q v
+noncomputable def trM_conventionD_gpmtSigned (q : K) (v : Fin 6 → K) : K :=
+  trM (zD q) (q - Ring.inverse q) v + tMod111 q v
 
 /-- **Three-Block Positive-Weight Wedderburn Decomposition of `tr_M^{D,GPMT+}`.** -/
-theorem trM_conventionD_gpmtPos_eq_threeBlock_sum (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0) (v : Fin 6 → K) :
+theorem trM_conventionD_gpmtPos_eq_threeBlock_sum (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq4 : IsUnit (q ^ 4 + q ^ 2 + 1)) (v : Fin 6 → K) :
     trM_conventionD_gpmtPos q v =
-      (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 * chi3 q v +
-      q ^ 2 / (q ^ 2 + 1) ^ 2 * chi21 q v +
-      q ^ 3 / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) * chi111 q v := by
+      (q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2 * chi3 q v +
+      q ^ 2 * Ring.inverse (q ^ 2 + 1) ^ 2 * chi21 q v +
+      q ^ 3 * (Ring.inverse (q ^ 2 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1)) * chi111 q v := by
   unfold trM_conventionD_gpmtPos tMod111 dMod111
   rw [trM_conventionD_eq_twoRow_sum q hq hq2 hq4 v]
   ring
 
 /-- **Three-Block Signed Wedderburn Decomposition of `tr_M^{D,GPMT-}`.** -/
-theorem trM_conventionD_gpmtSigned_eq_threeBlock_sum (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0) (v : Fin 6 → K) :
+theorem trM_conventionD_gpmtSigned_eq_threeBlock_sum (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq4 : IsUnit (q ^ 4 + q ^ 2 + 1)) (v : Fin 6 → K) :
     trM_conventionD_gpmtSigned q v =
-      (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 * chi3 q v +
-      q ^ 2 / (q ^ 2 + 1) ^ 2 * chi21 q v -
-      q ^ 3 / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) * chi111 q v := by
+      (q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2 * chi3 q v +
+      q ^ 2 * Ring.inverse (q ^ 2 + 1) ^ 2 * chi21 q v -
+      q ^ 3 * (Ring.inverse (q ^ 2 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1)) * chi111 q v := by
   unfold trM_conventionD_gpmtSigned tMod111 dMod111
   rw [trM_conventionD_eq_twoRow_sum q hq hq2 hq4 v]
   ring
 
 /-- The 11-crossing production nucleon `(n - p)` normal-form difference vector in `H_3(q)`. -/
-def nucleonDiffCoord (h a : K) : Fin 6 → K :=
+noncomputable def nucleonDiffCoord (h a : K) : Fin 6 → K :=
   neutronCoord h a - protonCoord h a
 
 /-- Linearity of `chiNF` on vector differences `u - v`. -/
@@ -108,100 +108,103 @@ theorem chiNF_sub (x : K) (u v : Fin 6 → K) :
   ring
 
 /-- **Symmetric `(3)` Character on the 11-Crossing Nucleon Difference `n - p`.** -/
-theorem chi3_nucleonDiffCoord (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    chi3 q (nucleonDiffCoord (q - q⁻¹) (-(q - q⁻¹) / 2)) =
-      -(q ^ 2 - 1) * (q ^ 2 + 1) ^ 2 / (4 * q) := by
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
+theorem chi3_nucleonDiffCoord (q : K) (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
+    chi3 q (nucleonDiffCoord (q - Ring.inverse q) (-(q - Ring.inverse q) * Ring.inverse 2)) =
+      -(q ^ 2 - 1) * (q ^ 2 + 1) ^ 2 * (Ring.inverse 2 ^ 2 * Ring.inverse q) := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have h2u := Ring.mul_inverse_cancel _ h2
   unfold nucleonDiffCoord chi3
   rw [chiNF_sub]
-  change chi3 q (neutronCoord (q - q⁻¹) (-(q - q⁻¹) / 2)) -
-      chi3 q (protonCoord (q - q⁻¹) (-(q - q⁻¹) / 2)) = _
+  change chi3 q (neutronCoord (q - Ring.inverse q) (-(q - Ring.inverse q) * Ring.inverse 2)) -
+      chi3 q (protonCoord (q - Ring.inverse q) (-(q - Ring.inverse q) * Ring.inverse 2)) = _
   rw [chi3_neutronCoord q hq h2, chi3_protonCoord q hq h2]
-  field_simp
-  ring
+  linear_combination (q ^ 2 + 1) ^ 2 * Ring.inverse 2 ^ 2 * q * hu
 
 /-- **Antisymmetric `(1^3)` Character on the 11-Crossing Nucleon Difference `n - p`.** -/
-theorem chi111_nucleonDiffCoord (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    chi111 q (nucleonDiffCoord (q - q⁻¹) (-(q - q⁻¹) / 2)) =
-      -(q ^ 2 - 1) * (q ^ 2 + 1) ^ 2 / (4 * q ^ 5) := by
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
+theorem chi111_nucleonDiffCoord (q : K) (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
+    chi111 q (nucleonDiffCoord (q - Ring.inverse q) (-(q - Ring.inverse q) * Ring.inverse 2)) =
+      -(q ^ 2 - 1) * (q ^ 2 + 1) ^ 2 * (Ring.inverse 2 ^ 2 * Ring.inverse q ^ 5) := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have h2u := Ring.mul_inverse_cancel _ h2
   unfold nucleonDiffCoord chi111
   rw [chiNF_sub]
-  change chi111 q (neutronCoord (q - q⁻¹) (-(q - q⁻¹) / 2)) -
-      chi111 q (protonCoord (q - q⁻¹) (-(q - q⁻¹) / 2)) = _
+  change chi111 q (neutronCoord (q - Ring.inverse q) (-(q - Ring.inverse q) * Ring.inverse 2)) -
+      chi111 q (protonCoord (q - Ring.inverse q) (-(q - Ring.inverse q) * Ring.inverse 2)) = _
   rw [chi111_neutronCoord q hq h2, chi111_protonCoord q hq h2]
-  field_simp
-  ring
+  linear_combination (q ^ 2 + 1) ^ 2 * Ring.inverse 2 ^ 2 * Ring.inverse q ^ 3 * (q * Ring.inverse q + 1) * hu
 
 /-- **Same-Sign Extremal Sector Scaling on the 11-Crossing Nucleon Difference `n - p`.** -/
-theorem chi111_nucleonDiffCoord_eq_q_inv_pow_four_mul_chi3 (q : K) (hq : q ≠ 0)
-    (h2 : (2 : K) ≠ 0) :
-    chi111 q (nucleonDiffCoord (q - q⁻¹) (-(q - q⁻¹) / 2)) =
-      q⁻¹ ^ 4 * chi3 q (nucleonDiffCoord (q - q⁻¹) (-(q - q⁻¹) / 2)) := by
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
+theorem chi111_nucleonDiffCoord_eq_q_inv_pow_four_mul_chi3 (q : K) (hq : IsUnit q)
+    (h2 : IsUnit (2 : K)) :
+    chi111 q (nucleonDiffCoord (q - Ring.inverse q) (-(q - Ring.inverse q) * Ring.inverse 2)) =
+      Ring.inverse q ^ 4 * chi3 q (nucleonDiffCoord (q - Ring.inverse q) (-(q - Ring.inverse q) * Ring.inverse 2)) := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have h2u := Ring.mul_inverse_cancel _ h2
   rw [chi111_nucleonDiffCoord q hq h2, chi3_nucleonDiffCoord q hq h2]
-  field_simp
+  grind
 
 /-- The single-crossing linear generator element `Δ_S = (h^2/2)·1 - (h/2)(σ_0 + σ_1)` in `H_3(q)`. -/
-def deltaSNF (h : K) : Fin 6 → K :=
-  ![h ^ 2 / 2, -h / 2, -h / 2, 0, 0, 0]
+noncomputable def deltaSNF (h : K) : Fin 6 → K :=
+  ![h ^ 2 * Ring.inverse 2, -h * Ring.inverse 2, -h * Ring.inverse 2, 0, 0, 0]
 
 @[simp] theorem deltaSNF_5 (h : K) : deltaSNF h 5 = 0 := rfl
 
 /-- Symmetric `(3)` character of `Δ_S`: `χ_{(3)}(Δ_S) = -(q^4 - 1) / (2 q^2)`. -/
-theorem chi3_deltaSNF (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    chi3 q (deltaSNF (q - q⁻¹)) = -(q ^ 4 - 1) / (2 * q ^ 2) := by
+theorem chi3_deltaSNF (q : K) (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
+    chi3 q (deltaSNF (q - Ring.inverse q)) = -(q ^ 4 - 1) * (Ring.inverse 2 * Ring.inverse q ^ 2) := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have h2u := Ring.mul_inverse_cancel _ h2
   unfold chi3 chiNF
   rw [deltaSNF_5]
   simp only [deltaSNF, cons_val_zero, cons_val_one, cons_val_two, cons_val_three,
     cons_val_four, head_cons, tail_cons]
-  field_simp
-  ring
+  grind
 
 /-- Mixed-symmetry `(2,1)` character of `Δ_S` vanishes identically in `H_3(q)`. -/
-theorem chi21_deltaSNF_eq_zero (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : K) ≠ 0) :
-    chi21 q (deltaSNF (q - q⁻¹)) = 0 := by
+theorem chi21_deltaSNF_eq_zero (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (h2 : IsUnit (2 : K)) :
+    chi21 q (deltaSNF (q - Ring.inverse q)) = 0 := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have h2u := Ring.mul_inverse_cancel _ h2
   rw [chi21, chiM_eq_closed q hq hq2]
   unfold deltaSNF
   simp only [cons_val_zero, cons_val_one, cons_val_two, cons_val_three,
     cons_val_four, head_cons, tail_cons]
-  field_simp
-  ring
+  grind
 
 /-- Antisymmetric `(1^3)` character of `Δ_S`: `χ_{(1^3)}(Δ_S) = +(q^4 - 1) / (2 q^2)`. -/
-theorem chi111_deltaSNF (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    chi111 q (deltaSNF (q - q⁻¹)) = (q ^ 4 - 1) / (2 * q ^ 2) := by
+theorem chi111_deltaSNF (q : K) (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
+    chi111 q (deltaSNF (q - Ring.inverse q)) = (q ^ 4 - 1) * (Ring.inverse 2 * Ring.inverse q ^ 2) := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have h2u := Ring.mul_inverse_cancel _ h2
   unfold chi111 chiNF
   rw [deltaSNF_5]
   simp only [deltaSNF, cons_val_zero, cons_val_one, cons_val_two, cons_val_three,
     cons_val_four, head_cons, tail_cons]
-  field_simp
-  ring
+  grind
 
 /-- **Opposite-Sign Extremal Sector Identity on `Δ_S`:** `χ_{(1^3)}(Δ_S) = -χ_{(3)}(Δ_S)`. -/
-theorem chi111_deltaSNF_eq_neg_chi3 (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    chi111 q (deltaSNF (q - q⁻¹)) = -chi3 q (deltaSNF (q - q⁻¹)) := by
+theorem chi111_deltaSNF_eq_neg_chi3 (q : K) (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
+    chi111 q (deltaSNF (q - Ring.inverse q)) = -chi3 q (deltaSNF (q - Ring.inverse q)) := by
   rw [chi111_deltaSNF q hq h2, chi3_deltaSNF q hq h2]
   ring
 
 /-- Exact multiplicative enhancement factor of the signed GPMT trace `tr_M^{D,GPMT-}` on `Δ_S`. -/
-theorem trM_conventionD_gpmtSigned_deltaSNF_ratio (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0) (h2 : (2 : K) ≠ 0) :
-    trM_conventionD_gpmtSigned q (deltaSNF (q - q⁻¹)) =
-      (1 + q ^ 3 * (q ^ 2 + 1) / ((q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1))) *
-        trM (zD q) (q - q⁻¹) (deltaSNF (q - q⁻¹)) := by
+theorem trM_conventionD_gpmtSigned_deltaSNF_ratio (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq4 : IsUnit (q ^ 4 + q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1)) (h2 : IsUnit (2 : K)) :
+    trM_conventionD_gpmtSigned q (deltaSNF (q - Ring.inverse q)) =
+      (1 + q ^ 3 * (q ^ 2 + 1) * (Ring.inverse (q ^ 4 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1))) *
+        trM (zD q) (q - Ring.inverse q) (deltaSNF (q - Ring.inverse q)) := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hw := Ring.mul_inverse_cancel _ hq4
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have h2u := Ring.mul_inverse_cancel _ h2
   rw [trM_conventionD_gpmtSigned_eq_threeBlock_sum q hq hq2 hq4,
       trM_conventionD_eq_twoRow_sum q hq hq2 hq4,
       chi21_deltaSNF_eq_zero q hq hq2 h2,
       chi111_deltaSNF_eq_neg_chi3 q hq h2]
-  field_simp
-  ring
+  grind
 
 end GPMTConventionDBridge
 
@@ -209,33 +212,35 @@ end GPMTConventionDBridge
 
 section FullTwistHyperbolicHolonomyBridge
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The 6-crossing full-twist Kohno–Drinfeld hyperbolic character `C_KD^{(6)}(q) = (q^6 + q^{-6}) / 2`. -/
-def kdFullTwistChar (q : K) : K :=
-  (q ^ 6 + q⁻¹ ^ 6) / 2
+noncomputable def kdFullTwistChar (q : K) : K :=
+  (q ^ 6 + Ring.inverse q ^ 6) * Ring.inverse 2
 
 /-- **Full-Twist Framing Character Average Identity on `H_3(q)`.** -/
-theorem kdFullTwistChar_eq_avg_fullTwist (q : K) (hq : q ≠ 0) :
-    (chi3 q (fullTwistNF (q - q⁻¹)) + chi111 q (fullTwistNF (q - q⁻¹))) / 2 =
+theorem kdFullTwistChar_eq_avg_fullTwist (q : K) (hq : IsUnit q) :
+    (chi3 q (fullTwistNF (q - Ring.inverse q)) + chi111 q (fullTwistNF (q - Ring.inverse q))) * Ring.inverse 2 =
       kdFullTwistChar q := by
   unfold chi3 chi111 kdFullTwistChar
   rw [chi3_fullTwist q hq, chi111_fullTwist q hq]
 
 /-- `(q^6 + q^{-6}) / 2 - 1 = (q^6 - 1)^2 / (2 q^6)`. -/
-theorem kdFullTwistChar_sub_one (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    kdFullTwistChar q - 1 = (q ^ 6 - 1) ^ 2 / (2 * q ^ 6) := by
+theorem kdFullTwistChar_sub_one (q : K) (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
+    kdFullTwistChar q - 1 = (q ^ 6 - 1) ^ 2 * (Ring.inverse 2 * Ring.inverse q ^ 6) := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have h2u := Ring.mul_inverse_cancel _ h2
   unfold kdFullTwistChar
-  field_simp
-  ring
+  linear_combination h2u + (-Ring.inverse q ^ 5*q ^ 11*Ring.inverse 2 + 2*Ring.inverse q ^ 5*q ^ 5*Ring.inverse 2 - Ring.inverse q ^ 4*q ^ 10*Ring.inverse 2 + 2*Ring.inverse q ^ 4*q ^ 4*Ring.inverse 2 - Ring.inverse q ^ 3*q ^ 9*Ring.inverse 2 + 2*Ring.inverse q ^ 3*q ^ 3*Ring.inverse 2 - Ring.inverse q ^ 2*q ^ 8*Ring.inverse 2 + 2*Ring.inverse q ^ 2*q ^ 2*Ring.inverse 2 - Ring.inverse q*q ^ 7*Ring.inverse 2 + 2*Ring.inverse q*q*Ring.inverse 2 - q ^ 6*Ring.inverse 2 + 2*Ring.inverse 2) * hu
 
 /-- `C_KD^{(6)}(q) - C_KD^{(1)}(q) = (q^5 - 1) (q^7 - 1) / (2 q^6)`. -/
-theorem kdFullTwistChar_sub_singleWrap (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    kdFullTwistChar q - (q + q⁻¹) / 2 =
-      (q ^ 5 - 1) * (q ^ 7 - 1) / (2 * q ^ 6) := by
+theorem kdFullTwistChar_sub_singleWrap (q : K) (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
+    kdFullTwistChar q - (q + Ring.inverse q) * Ring.inverse 2 =
+      (q ^ 5 - 1) * (q ^ 7 - 1) * (Ring.inverse 2 * Ring.inverse q ^ 6) := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have h2u := Ring.mul_inverse_cancel _ h2
   unfold kdFullTwistChar
-  field_simp
-  ring
+  linear_combination (-Ring.inverse q ^ 5*q ^ 11*Ring.inverse 2 + Ring.inverse q ^ 5*q ^ 6*Ring.inverse 2 + Ring.inverse q ^ 5*q ^ 4*Ring.inverse 2 - Ring.inverse q ^ 4*q ^ 10*Ring.inverse 2 + Ring.inverse q ^ 4*q ^ 5*Ring.inverse 2 + Ring.inverse q ^ 4*q ^ 3*Ring.inverse 2 - Ring.inverse q ^ 3*q ^ 9*Ring.inverse 2 + Ring.inverse q ^ 3*q ^ 4*Ring.inverse 2 + Ring.inverse q ^ 3*q ^ 2*Ring.inverse 2 - Ring.inverse q ^ 2*q ^ 8*Ring.inverse 2 + Ring.inverse q ^ 2*q ^ 3*Ring.inverse 2 + Ring.inverse q ^ 2*q*Ring.inverse 2 - Ring.inverse q*q ^ 7*Ring.inverse 2 + Ring.inverse q*q ^ 2*Ring.inverse 2 + Ring.inverse q*Ring.inverse 2 - q ^ 6*Ring.inverse 2 + q*Ring.inverse 2) * hu
 
 end FullTwistHyperbolicHolonomyBridge
 
@@ -248,8 +253,12 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 /-- For every `q > 0` in a strict linear ordered field, `1 ≤ C_KD^{(6)}(q)`. -/
 theorem one_le_kdFullTwistChar {q : K} (hq : 0 < q) :
     1 ≤ kdFullTwistChar q := by
-  have hsub : kdFullTwistChar q - 1 = (q ^ 6 - 1) ^ 2 / (2 * q ^ 6) :=
-    kdFullTwistChar_sub_one q (ne_of_gt hq) two_ne_zero
+  have hsub : kdFullTwistChar q - 1 = (q ^ 6 - 1) ^ 2 / (2 * q ^ 6) := by
+    have hq0 : q ≠ 0 := ne_of_gt hq
+    unfold kdFullTwistChar
+    simp only [Ring.inverse_eq_inv']
+    field_simp
+    ring
   have hpos : 0 ≤ (q ^ 6 - 1) ^ 2 / (2 * q ^ 6) :=
     div_nonneg (sq_nonneg _) (mul_nonneg (by norm_num) (pow_nonneg hq.le 6))
   linarith
@@ -259,8 +268,12 @@ theorem kdSingleWrap_lt_kdFullTwistChar {q : K} (hq : 1 < q) :
     (q + q⁻¹) / 2 < kdFullTwistChar q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
   have hdiff : kdFullTwistChar q - (q + q⁻¹) / 2 =
-      (q ^ 5 - 1) * (q ^ 7 - 1) / (2 * q ^ 6) :=
-    kdFullTwistChar_sub_singleWrap q (ne_of_gt hq0) two_ne_zero
+      (q ^ 5 - 1) * (q ^ 7 - 1) / (2 * q ^ 6) := by
+    have hq0' : q ≠ 0 := ne_of_gt hq0
+    unfold kdFullTwistChar
+    simp only [Ring.inverse_eq_inv']
+    field_simp
+    ring
   have hq5 : 1 < q ^ 5 := one_lt_pow₀ hq (by norm_num)
   have hq7 : 1 < q ^ 7 := one_lt_pow₀ hq (by norm_num)
   have hnum : 0 < (q ^ 5 - 1) * (q ^ 7 - 1) :=

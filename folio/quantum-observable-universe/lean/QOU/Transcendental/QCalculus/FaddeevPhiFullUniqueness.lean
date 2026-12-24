@@ -60,6 +60,8 @@ single-class interface: `FaddeevPhiPhysical` packages the three requirements
 --      difference equations and of the hyperbolic gamma function G(a_+, a_-; z)
 --      under strip growth bounds.
 -- Ref: docs/coordination/delta-lambda-magnitude-derivation.md — T1/T2
+
+Archimedean step: T1 faddeevPhi_uniqueUpToScalar
 -/
 
 open Complex

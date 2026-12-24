@@ -30,9 +30,11 @@ Both stages use the SAME typed crossing operator:
 Usage:
     cd computations && python3 markov-free-energy-qvalues.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math
 import json
 import sys
 from datetime import datetime, timezone
@@ -41,19 +43,21 @@ from itertools import combinations
 from mpmath import mp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as q, Q_INV as qi, HA as h, LN_Q
-from experimental_constants import M_E_MEV, Q_TRITIUM_MEV, Q_NEUTRON_MEV
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
+
+from q_parameter import Q_MP as q, Q_INV_MP as qi, HA_MP as h, LN_Q_MP as ln_q  # noqa: E402
+from experimental_constants import M_E_MEV, Q_TRITIUM_MEV, Q_NEUTRON_MEV  # noqa: E402
 
 z = q**3 / (q**2 + 1)
-ln_q = LN_Q  # ln(q₀) ≈ 0.1044
 
 print("MARKOV CHAIN FREE ENERGY Q-VALUES")
-print(f"  q₀       = {q:.15f}")
-print(f"  ln(q₀)   = {ln_q:.15f}")
-print(f"  h = q-q⁻¹ = {h:.15f}")
-print(f"  z         = {z:.15f}")
-print(f"  m_e       = {M_E_MEV} MeV")
-print(f"  kT = ln(q)×m_e = {ln_q * M_E_MEV:.8f} MeV")
+print(f"  q₀       = {mp.nstr(q, 16)}")
+print(f"  ln(q₀)   = {mp.nstr(ln_q, 16)}")
+print(f"  h = q-q⁻¹ = {mp.nstr(h, 16)}")
+print(f"  z         = {mp.nstr(z, 16)}")
+print(f"  m_e       = {mp.nstr(M_E_MEV, 16)} MeV")
+print(f"  kT = ln(q)×m_e = {mp.nstr(ln_q * M_E_MEV, 10)} MeV")
 print("=" * 72)
 
 
@@ -69,7 +73,7 @@ def typed_d(fi, fj):
     Mixed: half amplitude.
     """
     if fi == 'u' and fj == 'u':
-        return 0.0
+        return mp.mpf(0)
     elif fi == 'd' and fj == 'd':
         return -h
     else:
@@ -98,7 +102,7 @@ def chain_vertex_volume(quark_ordering, gen_idx):
     This is the Hecke reduction σ² = h·σ + 1 applied at each step.
     """
     n = len(quark_ordering)
-    a, b = 0.0, 1.0
+    a, b = mp.mpf(0), mp.mpf(1)
     for j in range(gen_idx + 1, n):
         d = typed_d(quark_ordering[gen_idx], quark_ordering[j])
         new_a = a * h + a * d + b
@@ -120,10 +124,10 @@ def free_energy(quark_ordering):
     Convention: F > 0 means stored energy.
     """
     vols = all_vertex_volumes(quark_ordering)
-    F = 0.0
+    F = mp.mpf(0)
     for V in vols:
-        if abs(V) < 1e-300:
-            return float('inf')  # degenerate configuration
+        if abs(V) < mp.mpf("1e-300"):
+            return mp.inf  # degenerate configuration
         F -= mp.log(abs(V))
     return F
 
@@ -186,7 +190,7 @@ def find_ground_state(Z, N):
     Equivalently, MINIMIZES F = -Φ.
     """
     orderings = all_quark_orderings(Z, N)
-    best_F = float('inf')
+    best_F = mp.inf
     best_ord = None
     best_Phi = None
     for quarks in orderings:
@@ -256,11 +260,11 @@ print("=" * 72)
 def nucleon_chain_V(ordering, gen):
     """Nucleon-level vertex volume (p=proton, n=neutron)."""
     A = len(ordering)
-    a, b = 0.0, 1.0
+    a, b = mp.mpf(0), mp.mpf(1)
     for j in range(gen + 1, A):
         ti, tj = ordering[gen], ordering[j]
         if ti == 'p' and tj == 'p':
-            d = 0.0
+            d = mp.mpf(0)
         elif ti == 'n' and tj == 'n':
             d = -h
         else:
@@ -274,12 +278,12 @@ def nucleon_chain_V(ordering, gen):
 def nucleon_free_energy(ordering):
     A = len(ordering)
     vols = [nucleon_chain_V(ordering, i) for i in range(A - 1)]
-    return -sum(mp.log(abs(V)) for V in vols if abs(V) > 1e-300), vols
+    return -sum((mp.log(abs(V)) for V in vols if abs(V) > mp.mpf("1e-300")), mp.mpf(0)), vols
 
 
 def find_nucleon_gs(Z, N):
     A = Z + N
-    best_F = float('inf')
+    best_F = mp.inf
     best_ord = None
     for pp in combinations(range(A), Z):
         o = ['n'] * A
@@ -300,19 +304,20 @@ decays = [
     # (Z_par, N_par, Z_dau, N_dau, Q_exp_MeV, name)
     (0, 1, 1, 0, Q_NEUTRON_MEV,  'n→p (free neutron)'),
     (1, 2, 2, 1, Q_TRITIUM_MEV,  '³H→³He (tritium)'),
-    (2, 4, 3, 3, 3.508,          '⁶He→⁶Li'),
+    (2, 4, 3, 3, mp.mpf(str(_NI.AME2020_QBETA_He6_MEV)), '⁶He→⁶Li'),
 ]
 
 print("\n" + "=" * 72)
 print("  QUARK-LEVEL GARSIDE FREE ENERGY Q-VALUES")
 print(f"  Formula: Q = |ΔF| × ln(q) × m_e")
-print(f"         = |ΔΣ log|V̂_i|| × {ln_q:.6f} × {M_E_MEV:.5f} MeV")
+print(f"         = |ΔΣ log|V̂_i|| × {mp.nstr(ln_q, 7)} × {mp.nstr(M_E_MEV, 6)} MeV")
 print("=" * 72)
 
 results = []
 
 for Z_par, N_par, Z_dau, N_dau, Q_exp, name in decays:
     A = Z_par + N_par
+    Q_exp_mp = Q_exp if isinstance(Q_exp, mp.mpf) else mp.mpf(str(Q_exp))
 
     print(f"\n{'━' * 72}")
     print(f"  {name}  (A={A}, {Z_par}p+{N_par}n → {Z_dau}p+{N_dau}n)")
@@ -323,14 +328,14 @@ for Z_par, N_par, Z_dau, N_dau, Q_exp, name in decays:
     nuc_par, nuc_F_par = find_nucleon_gs(Z_par, N_par)
     nuc_dau, nuc_F_dau = find_nucleon_gs(Z_dau, N_dau)
     nuc_dF = nuc_F_par - nuc_F_dau
-    nuc_Q = float(abs(nuc_dF) * ln_q * M_E_MEV)
+    nuc_Q = abs(nuc_dF) * ln_q * M_E_MEV
     print(f"\n  Nucleon level (A={A} strands):")
-    print(f"    Parent:   {''.join(nuc_par)}, F = {float(nuc_F_par):+.8f}")
-    print(f"    Daughter: {''.join(nuc_dau)}, F = {float(nuc_F_dau):+.8f}")
-    print(f"    ΔF = {float(nuc_dF):+.8f}")
-    print(f"    Q_nuc = |ΔF|×ln(q)×m_e = {nuc_Q:.6f} MeV")
-    nuc_err = (nuc_Q / Q_exp - 1) * 100 if Q_exp > 0 else float('nan')
-    print(f"    vs exp {Q_exp:.6f} MeV → {nuc_err:+.1f}%")
+    print(f"    Parent:   {''.join(nuc_par)}, F = {mp.nstr(nuc_F_par, 10)}")
+    print(f"    Daughter: {''.join(nuc_dau)}, F = {mp.nstr(nuc_F_dau, 10)}")
+    print(f"    ΔF = {mp.nstr(nuc_dF, 10)}")
+    print(f"    Q_nuc = |ΔF|×ln(q)×m_e = {mp.nstr(nuc_Q, 8)} MeV")
+    nuc_err = (nuc_Q / Q_exp_mp - 1) * 100 if Q_exp_mp > 0 else mp.nan
+    print(f"    vs exp {mp.nstr(Q_exp_mp, 8)} MeV → {mp.nstr(nuc_err, 5)}%")
 
     # Quark-level computation
     r = compute_qvalue(Z_par, N_par, Z_dau, N_dau)
@@ -350,35 +355,35 @@ for Z_par, N_par, Z_dau, N_dau, Q_exp, name in decays:
     print(f"\n    {'Gen':>5s} | {'V̂_par':>12s} | {'V̂_dau':>12s} | {'log|V̂_p|':>10s} | {'log|V̂_d|':>10s}")
     print(f"    {'':->60s}")
     for i in range(n_show):
-        lp = mp.log(abs(r['V_par'][i])) if abs(r['V_par'][i]) > 1e-300 else float('-inf')
-        ld = mp.log(abs(r['V_dau'][i])) if abs(r['V_dau'][i]) > 1e-300 else float('-inf')
-        print(f"    {i:>5d} | {r['V_par'][i]:>+12.6f} | {r['V_dau'][i]:>+12.6f} | {float(lp):>+10.4f} | {float(ld):>+10.4f}")
+        lp = mp.log(abs(r['V_par'][i])) if abs(r['V_par'][i]) > mp.mpf("1e-300") else -mp.inf
+        ld = mp.log(abs(r['V_dau'][i])) if abs(r['V_dau'][i]) > mp.mpf("1e-300") else -mp.inf
+        print(f"    {i:>5d} | {mp.nstr(r['V_par'][i], 8):>12s} | {mp.nstr(r['V_dau'][i], 8):>12s} | {mp.nstr(lp, 6):>10s} | {mp.nstr(ld, 6):>10s}")
     if len(r['V_par']) > n_show:
         print(f"    ... ({len(r['V_par']) - n_show} more crossings)")
 
-    print(f"\n    Φ_par = Σ log|V̂_i| = {float(r['Phi_par']):+.8f}")
-    print(f"    Φ_dau = Σ log|V̂_i| = {float(r['Phi_dau']):+.8f}")
-    print(f"    F_par = -Φ_par     = {float(r['F_par']):+.8f}")
-    print(f"    F_dau = -Φ_dau     = {float(r['F_dau']):+.8f}")
-    print(f"    ΔF = F_par - F_dau = {float(r['dF']):+.8f}")
+    print(f"\n    Φ_par = Σ log|V̂_i| = {mp.nstr(r['Phi_par'], 10)}")
+    print(f"    Φ_dau = Σ log|V̂_i| = {mp.nstr(r['Phi_dau'], 10)}")
+    print(f"    F_par = -Φ_par     = {mp.nstr(r['F_par'], 10)}")
+    print(f"    F_dau = -Φ_dau     = {mp.nstr(r['F_dau'], 10)}")
+    print(f"    ΔF = F_par - F_dau = {mp.nstr(r['dF'], 10)}")
 
-    Q = float(r['Q_free_energy'])
-    err = (Q / Q_exp - 1) * 100 if Q_exp > 0 else float('nan')
-    print(f"\n    *** Q = |ΔF| × ln(q) × m_e = {Q:.6f} MeV")
-    print(f"    *** Q_exp                   = {Q_exp:.6f} MeV")
-    print(f"    *** Error                   = {err:+.2f}%")
+    Q = r['Q_free_energy']
+    err = (Q / Q_exp_mp - 1) * 100 if Q_exp_mp > 0 else mp.nan
+    print(f"\n    *** Q = |ΔF| × ln(q) × m_e = {mp.nstr(Q, 8)} MeV")
+    print(f"    *** Q_exp                   = {mp.nstr(Q_exp_mp, 8)} MeV")
+    print(f"    *** Error                   = {mp.nstr(err, 5)}%")
 
     # Also test alternative scales
-    Q_alt1 = float(abs(r['dF']) * h * M_E_MEV)       # scale = h = q - q⁻¹
-    Q_alt2 = float(abs(r['dF']) * z**2 * M_E_MEV)    # scale = z²
-    Q_alt3 = float(abs(r['dF']) * M_E_MEV)            # scale = 1
-    Q_alt4 = float(abs(r['dF']) * (1 - qi) * M_E_MEV)  # scale = ℏ_q
+    Q_alt1 = abs(r['dF']) * h * M_E_MEV       # scale = h = q - q⁻¹
+    Q_alt2 = abs(r['dF']) * z**2 * M_E_MEV    # scale = z²
+    Q_alt3 = abs(r['dF']) * M_E_MEV            # scale = 1
+    Q_alt4 = abs(r['dF']) * (1 - qi) * M_E_MEV  # scale = ℏ_q
 
     print(f"\n    Alternative scales:")
-    print(f"      Q(h)    = |ΔF|×h×m_e      = {Q_alt1:.6f} MeV ({(Q_alt1/Q_exp-1)*100:+.1f}%)")
-    print(f"      Q(z²)   = |ΔF|×z²×m_e     = {Q_alt2:.6f} MeV ({(Q_alt2/Q_exp-1)*100:+.1f}%)")
-    print(f"      Q(1)    = |ΔF|×m_e         = {Q_alt3:.6f} MeV ({(Q_alt3/Q_exp-1)*100:+.1f}%)")
-    print(f"      Q(ℏ_q)  = |ΔF|×ℏ_q×m_e    = {Q_alt4:.6f} MeV ({(Q_alt4/Q_exp-1)*100:+.1f}%)")
+    print(f"      Q(h)    = |ΔF|×h×m_e      = {mp.nstr(Q_alt1, 8)} MeV ({mp.nstr((Q_alt1/Q_exp_mp-1)*100, 5)}%)")
+    print(f"      Q(z²)   = |ΔF|×z²×m_e     = {mp.nstr(Q_alt2, 8)} MeV ({mp.nstr((Q_alt2/Q_exp_mp-1)*100, 5)}%)")
+    print(f"      Q(1)    = |ΔF|×m_e         = {mp.nstr(Q_alt3, 8)} MeV ({mp.nstr((Q_alt3/Q_exp_mp-1)*100, 5)}%)")
+    print(f"      Q(ℏ_q)  = |ΔF|×ℏ_q×m_e    = {mp.nstr(Q_alt4, 8)} MeV ({mp.nstr((Q_alt4/Q_exp_mp-1)*100, 5)}%)")
 
     results.append({
         'name': name,
@@ -387,16 +392,16 @@ for Z_par, N_par, Z_dau, N_dau, Q_exp, name in decays:
         'Z_dau': Z_dau, 'N_dau': N_dau,
         'n_quarks': 3 * A,
         'n_crossings': 3 * A * (3 * A - 1) // 2,
-        'Phi_par': r['Phi_par'],
-        'Phi_dau': r['Phi_dau'],
-        'dF': r['dF'],
-        'Q_free_energy': Q,
-        'Q_exp': Q_exp,
-        'error_pct': err,
+        'Phi_par': mp.nstr(r['Phi_par'], 25),
+        'Phi_dau': mp.nstr(r['Phi_dau'], 25),
+        'dF': mp.nstr(r['dF'], 25),
+        'Q_free_energy': mp.nstr(Q, 25),
+        'Q_exp': mp.nstr(Q_exp_mp, 15),
+        'error_pct': mp.nstr(err, 15),
         'ord_par': ''.join(r['ord_par']),
         'ord_dau': ''.join(r['ord_dau']),
-        'nuc_Q': nuc_Q,
-        'nuc_err_pct': nuc_err,
+        'nuc_Q': mp.nstr(nuc_Q, 25),
+        'nuc_err_pct': mp.nstr(nuc_err, 15),
     })
 
 
@@ -412,7 +417,8 @@ print(f"\n  {'Decay':>20s} | {'A':>3s} | {'nq':>4s} | {'n_x':>5s} | {'|ΔF|':>10
 print(f"  {'':->90s}")
 for r in results:
     print(f"  {r['name']:>20s} | {r['A']:>3d} | {r['n_quarks']:>4d} | {r['n_crossings']:>5d} | "
-          f"{float(abs(r['dF'])):>10.4f} | {float(r['Q_free_energy']):>10.6f} | {r['Q_exp']:>10.6f} | {float(r['error_pct']):>+7.1f}%")
+          f"{mp.nstr(abs(mp.mpf(r['dF'])), 6):>10s} | {mp.nstr(mp.mpf(r['Q_free_energy']), 8):>10s} | "
+          f"{mp.nstr(mp.mpf(r['Q_exp']), 8):>10s} | {mp.nstr(mp.mpf(r['error_pct']), 5):>7s}%")
 
 
 # ══════════════════════════════════════════════════════════════
@@ -454,12 +460,12 @@ witness = {
     'title': 'Markov chain free energy Q-values (quark-level Garside)',
     'formula': 'Q = |ΔF| × ln(q) × m_e, where F = -Σ log|V̂_i|',
     'parameters': {
-        'q': q,
-        'ln_q': ln_q,
-        'h': h,
-        'z': z,
-        'm_e_MeV': M_E_MEV,
-        'kT_MeV': ln_q * M_E_MEV,
+        'q': mp.nstr(q, 50),
+        'ln_q': mp.nstr(ln_q, 25),
+        'h': mp.nstr(h, 25),
+        'z': mp.nstr(z, 25),
+        'm_e_MeV': mp.nstr(M_E_MEV, 25),
+        'kT_MeV': mp.nstr(ln_q * M_E_MEV, 25),
     },
     'decays': results,
     'timestamp': datetime.now(timezone.utc).isoformat(),

@@ -1,43 +1,43 @@
 {
   "$schema": "cat-harness-mount-lock/v1",
-  "pinnedAt": "2026-12-02T10:59:05Z",
+  "pinnedAt": "2026-12-23T17:22:32Z",
   "mounts": [
     {
       "harness": "folio-assistant-sci",
       "repository": "litlfred/folio-assistant-sci",
-      "ref": "5497739b1115f206545e9a4186ca1f591323153f"
+      "ref": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc"
     },
     {
       "harness": "folio-assistant-core",
       "repository": "litlfred/folio-assistant-core",
-      "ref": "bebd361ffc54fdc88925674c6e7cb4a2c1a62558"
+      "ref": "a44c815c1816c2b1a151f9a5ff0bb220d5c389a8"
     },
     {
       "harness": "cat-harness",
       "repository": "litlfred/cat-harness",
-      "ref": "e6649a75c7b20b6fe9f02943fc1d5f3f0f431d3b"
+      "ref": "000d2be12299f447a124a26727910e942a8e2db3"
     },
     {
       "harness": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "ref": "5908e5d0e076ce08b310954d1626b36fecd1a81a"
+      "ref": "cbcad406e164f4934f21e9471619f0eddf64e144"
     },
     {
       "harness": "bootstrap",
       "repository": "litlfred/bootstrap",
-      "ref": "417192bef3ca2b9d6f3481b41c39f1f747cae57f"
+      "ref": "c9be9e650d45dfc779d8dff2738ce6d40d2d2f6c"
     },
     {
       "harness": "bootstrap-tools",
       "repository": "litlfred/bootstrap-tools",
-      "ref": "979b33c8ec50d1d1150b22a3ad44a9c343fb9761"
+      "ref": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b"
     }
   ],
   "instances": [
     {
       "instance": "bootstrap",
       "repository": "litlfred/bootstrap",
-      "sha": "417192bef3ca2b9d6f3481b41c39f1f747cae57f",
+      "sha": "c9be9e650d45dfc779d8dff2738ce6d40d2d2f6c",
       "upstreamRoot": "",
       "path": "bootstrap",
       "via": "bootstrap",
@@ -51,22 +51,22 @@
           "id": "*",
           "path": "bootstrap",
           "upstreamPath": ".",
-          "treeDigest": "3126ca0e2d5074ae36fb2a12bcddca63a64525cc8ce1be7d8f92a35c595375a2",
-          "files": 51
+          "treeDigest": "ea2d4962095c0e0ad8686aea7e5a5d1605d6889d2df5ed4bce004b53ad307781",
+          "files": 52
         }
       ],
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-11-24",
-        "ref": "417192bef3ca2b9d6f3481b41c39f1f747cae57f",
+        "on": "2026-12-05",
+        "ref": "c9be9e650d45dfc779d8dff2738ce6d40d2d2f6c",
         "approver": "declared"
       }
     },
     {
       "instance": "bootstrap-tools",
       "repository": "litlfred/bootstrap-tools",
-      "sha": "979b33c8ec50d1d1150b22a3ad44a9c343fb9761",
+      "sha": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b",
       "upstreamRoot": "",
       "path": "bootstrap-tools",
       "via": "bootstrap-tools",
@@ -80,37 +80,37 @@
           "id": "*",
           "path": "bootstrap-tools",
           "upstreamPath": ".",
-          "treeDigest": "6f55872e8b346457098e928d6b1dd7a50987f015fadf2b01660770e842344ba5",
-          "files": 138
+          "treeDigest": "0ec5c0054a7fec1a354c0044b713c768ad1cf091c3b9466d6c44f97a5341242e",
+          "files": 139
         }
       ],
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-12-02",
-        "ref": "979b33c8ec50d1d1150b22a3ad44a9c343fb9761",
+        "on": "2026-12-05",
+        "ref": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b",
         "approver": "declared"
       }
     },
     {
       "instance": "cat-harness",
       "repository": "litlfred/cat-harness",
-      "sha": "e6649a75c7b20b6fe9f02943fc1d5f3f0f431d3b",
+      "sha": "000d2be12299f447a124a26727910e942a8e2db3",
       "upstreamRoot": "",
       "path": "cat-harness",
       "via": "cat-harness",
       "pinnedBy": "declared",
       "declaration": {
         "file": "cat-harness.json",
-        "sha256": "0f72ba8b71ef4a5e1a0c9666eefad3d8440dfefa692cc43292bb2b7a5d59e75c"
+        "sha256": "d7edf297af2e0cf3b1f6908193ee56a4b84b365b743853729864ec9b0620ef39"
       },
       "directories": [
         {
           "id": "*",
           "path": "cat-harness",
           "upstreamPath": ".",
-          "treeDigest": "5111c35f920c4dd1670210385fd610fbe5a99f2944d46b9ade52572c5bfb1091",
-          "files": 2666,
+          "treeDigest": "9a24fd152db21559db63cafe41bd474494d39fa633fe1cb9de767e39268059d2",
+          "files": 2734,
           "except": [
             "docs/proposals",
             "docs/wireframes",
@@ -128,59 +128,59 @@
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-12-02",
-        "ref": "e6649a75c7b20b6fe9f02943fc1d5f3f0f431d3b",
+        "on": "2026-12-18",
+        "ref": "000d2be12299f447a124a26727910e942a8e2db3",
         "approver": "declared"
       }
     },
     {
       "instance": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "sha": "5908e5d0e076ce08b310954d1626b36fecd1a81a",
+      "sha": "cbcad406e164f4934f21e9471619f0eddf64e144",
       "upstreamRoot": "",
       "path": "cat-harness-tools",
       "via": "cat-harness-tools",
       "pinnedBy": "declared",
       "declaration": {
         "file": "cat-harness-tools.json",
-        "sha256": "a90c338784cf7552501275b2e5c9bf6bd1e469cba38e0172728dece7a25c2051"
+        "sha256": "6eb7c7e027ab3b0aa989d8f09a63dfa25d8eaf61f66c5b9ee60d303311d1463f"
       },
       "directories": [
         {
           "id": "*",
           "path": "cat-harness-tools",
           "upstreamPath": ".",
-          "treeDigest": "71a938aec0855f672037a715e78fffdfe51b2c2ab024ce03397f606ccd412c04",
-          "files": 5120
+          "treeDigest": "f8cac46bff409eed51b9417a195d1532e4395e1177c72159973af473f70daa06",
+          "files": 5152
         }
       ],
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-12-02",
-        "ref": "5908e5d0e076ce08b310954d1626b36fecd1a81a",
+        "on": "2026-12-23",
+        "ref": "cbcad406e164f4934f21e9471619f0eddf64e144",
         "approver": "declared"
       }
     },
     {
       "instance": "folio-assistant-core",
       "repository": "litlfred/folio-assistant-core",
-      "sha": "bebd361ffc54fdc88925674c6e7cb4a2c1a62558",
+      "sha": "a44c815c1816c2b1a151f9a5ff0bb220d5c389a8",
       "upstreamRoot": "",
       "path": "folio-assistant-core",
       "via": "folio-assistant-core",
       "pinnedBy": "declared",
       "declaration": {
         "file": "folio-assistant-core.json",
-        "sha256": "2ca5e476791cbd40bc0d0ddf0656dbbe2bda078d7d5c74a93f566a0b98b69e87"
+        "sha256": "624fd0d71c67d33f224635f4e573c14d65ef015d48f2aaab1bd9f20d51efe1c7"
       },
       "directories": [
         {
           "id": "*",
           "path": "folio-assistant-core",
           "upstreamPath": ".",
-          "treeDigest": "fe897b2ab14349a827f183cba0395fb74cc06fe46bff669bbf1c0cff5973e1c9",
-          "files": 1624,
+          "treeDigest": "ebd340de7efcb6d626ebe847897951e2222c8c727d992a8d260d57e7183e51cb",
+          "files": 1741,
           "except": [
             "board",
             "collab",
@@ -193,30 +193,30 @@
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-12-01",
-        "ref": "bebd361ffc54fdc88925674c6e7cb4a2c1a62558",
+        "on": "2026-12-23",
+        "ref": "a44c815c1816c2b1a151f9a5ff0bb220d5c389a8",
         "approver": "declared"
       }
     },
     {
       "instance": "folio-assistant-sci",
       "repository": "litlfred/folio-assistant-sci",
-      "sha": "5497739b1115f206545e9a4186ca1f591323153f",
+      "sha": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc",
       "upstreamRoot": "",
       "path": "folio-assistant-sci",
       "via": "folio-assistant-sci",
       "pinnedBy": "declared",
       "declaration": {
         "file": "folio-assistant-sci.json",
-        "sha256": "843585e1ee541186b201da3a541ae5b7df5dfcbc0d7781b4dd554d1d9e3e04d6"
+        "sha256": "491b811bd53904ed28fede1e6d2f13a4f7e5b675d2e8aa099661d34958a43055"
       },
       "directories": [
         {
           "id": "*",
           "path": "folio-assistant-sci",
           "upstreamPath": ".",
-          "treeDigest": "0d904ae2524e30a1d1fa40661373bcffaa6fd8604dd20e1275fbfdfa2e90b5f3",
-          "files": 1569,
+          "treeDigest": "ff5b16b3f87d688c9782d416bc469c24038ee1d21c0d2ee38ceead158a0277df",
+          "files": 1988,
           "except": [
             "collab"
           ]
@@ -225,8 +225,8 @@
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-12-02",
-        "ref": "5497739b1115f206545e9a4186ca1f591323153f",
+        "on": "2026-12-23",
+        "ref": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc",
         "approver": "declared"
       }
     }

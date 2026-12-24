@@ -66,7 +66,7 @@ namespace SeminormalRep
 
 variable {K : Type*} [Field K] [CharZero K]
 
-open QOU.Mathlib QOU.SchurWeyl.TableauCells QOU.SchurWeyl.HeckeInclusion
+open QOU.Mathlib _root_.PermInversion QOU.SchurWeyl.TableauCells QOU.SchurWeyl.HeckeInclusion
 
 omit [CharZero K] in
 /-- **Step 3, first half.** If the tower inclusion identifies `x` and `y`, then so does every

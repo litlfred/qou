@@ -11,6 +11,11 @@ context pinned to 466 bits (= 140 dp), NOT float64. The structural helpers
 they are pure integer / tableau combinatorics with no floating arithmetic, so
 they are backend-agnostic and need no re-validation.
 
+OUTPUT: its own witness, he4-magnus-omega2-sign-mpfr.witness.json (Plancherel arm
+only). The shared he4-magnus-omega2-sign.witness.json belongs to the sparse probe,
+which also carries the Wenzl column this backend does not compute (bean qou-fxdg).
+The A=2 / A=3 signs in sign_vs_A are read from the sibling witnesses, not hardcoded.
+
 GATE (--gate): reproduce the COMMITTED triton H₉ P_total to < 1e-30. Only then is
 the H₁₂ run trusted. Per-partition JSONL checkpoint (own file) is resumable.
 scope-(a); 0 free parameters.
@@ -353,8 +358,20 @@ def run_he4(workers, checkpoint):
     ctrl_ok = abs(C) < _EXACT
     npos = sum(1 for r in rows if mpfr(r["tr_rho_Omega2"]) > _EXACT)
     nneg = sum(1 for r in rows if mpfr(r["tr_rho_Omega2"]) < -_EXACT)
+    # A=2, A=3 baselines derived from the sibling witnesses, mirroring
+    # he4_magnus_omega2_sign_sparse_probe._sign (bean qou-fxdg). These were
+    # hardcoded -1/-1; -1 is the A=3 WENZL sign, while the triton witness's
+    # Plancherel P_total_sign (the field named here) is +1.
+    def _sibling_sign(path, field="P_total_sign"):
+        try:
+            with open(os.path.join(os.path.dirname(__file__), path)) as fh:
+                return int(json.load(fh)["results"][field])
+        except Exception:
+            return None
+    a2_sign = _sibling_sign("deuteron-magnus-omega2-sign.witness.json")
+    a3_sign = _sibling_sign("triton-magnus-omega2-sign.witness.json")
     witness = {
-        "computation": "he4-magnus-omega2-sign",
+        "computation": "he4-magnus-omega2-sign-mpfr",
         "scriptFile": "he4_magnus_mpfr_probe.py",
         "computedAt": _dt.datetime.now(_dt.timezone.utc).isoformat(),
         "engine": f"gmpy2.mpfr at {_PREC} bits (=140 dp); sparse H₁₂; 4x mpmath.mpf; 0 free params",
@@ -363,12 +380,12 @@ def run_he4(workers, checkpoint):
             "per_partition": rows, "P_total": fmt(P), "P_total_sign": P_sign,
             "P_control_rho_identity": fmt(C), "control_tr_M_Omega2_vanishes": bool(ctrl_ok),
             "n_partitions_positive": npos, "n_partitions_negative": nneg,
-            "A2_P_total_sign": -1, "A3_P_total_sign": -1,
-            "sign_vs_A": {"A2": -1, "A3": -1, "A4": P_sign},
+            "A2_P_total_sign": a2_sign, "A3_P_total_sign": a3_sign,
+            "sign_vs_A": {"A2": a2_sign, "A3": a3_sign, "A4": P_sign},
             "germ_hecke_check_worst_residual": fmt(worst),
         },
         "verdict": (f"A=4 EXACT (mpfr): P(A=4)={_fmt_decimal(P,10)}, sign={P_sign:+d}. "
-                    f"Map A2/A3/A4 = {-1}/{-1}/{P_sign}. Control tr(Ω₂)=0 holds "
+                    f"Map A2/A3/A4 = {a2_sign}/{a3_sign}/{P_sign}. Control tr(Ω₂)=0 holds "
                     f"({ctrl_ok}); per-partition {npos}+/{nneg}-. scope-(a)."),
         "scope": "scope-(a): A=4 sign of tr_M(ρ·Ω₂). No MeV; nothing wired.",
         "wired": False,
@@ -378,12 +395,16 @@ def run_he4(workers, checkpoint):
         _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor=None)
     except Exception:
         pass
-    out = os.path.join(os.path.dirname(__file__), "he4-magnus-omega2-sign.witness.json")
+    # Own path (bean qou-fxdg): he4-magnus-omega2-sign.witness.json belongs to
+    # he4_magnus_omega2_sign_sparse_probe.py, which also writes the Wenzl
+    # column (production weight, qou-q2q7) that this backend does not compute.
+    # Writing the shared path would silently delete that column.
+    out = os.path.join(os.path.dirname(__file__), "he4-magnus-omega2-sign-mpfr.witness.json")
     with open(out, "w") as f:
         json.dump(witness, f, indent=1); f.write("\n")
     print(f"\nP(A=4) = {_fmt_decimal(P,10)}   sign={P_sign:+d}   (per-partition {npos}+/{nneg}-)")
     print(f"control (must be 0) = {_fmt_decimal(C,6)} -> {ctrl_ok}")
-    print(f"sign-vs-A: A2=-1 A3=-1 A4={P_sign:+d}")
+    print(f"sign-vs-A: A2={a2_sign} A3={a3_sign} A4={P_sign:+d}")
     print(f"wrote {out}")
     assert ctrl_ok, "control must vanish"
 

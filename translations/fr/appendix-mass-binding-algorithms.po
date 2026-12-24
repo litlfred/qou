@@ -38,5 +38,14 @@ msgstr "Exemples de structure en couches et de matrices de transfert pour les at
 
 #: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
-msgid "Exact $5_2$ trace-field and Habiro star identities"
-msgstr "Identités exactes du corps de traces de $5_2$ et identités étoile de Habiro"
+msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
+msgstr "Corps de traces exact du nœud $5_2$, règle de somme aux cols et spectre de chiralité"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
+msgstr "Matrices de Stokes unimodulaires, transport de niveau sept et certificats de hauteur de collision"
+
+#~ msgctxt "title"
+#~ msgid "Exact $5_2$ trace-field and Habiro star identities"
+#~ msgstr "Identités exactes du corps de traces de $5_2$ et identités étoile de Habiro"

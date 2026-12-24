@@ -206,7 +206,8 @@ theorem lift_iff_liftSolvableOver (K : Type*) [CommRing K] [Nontrivial K] [Algeb
 /-- **A `K`-associator kills the obstruction.** If a group-like `K`-associator modulo some
 `N ≥ d + 1` agrees with `1 ⊗ Φ` modulo `FFK d`, the obstruction of `Φ` at degree `d` lies in the
 image of `obsLin d` over `ℚ`. -/
-theorem obstruction_mem_range_of_groupLikeK {K : Type*} [Field K] [Algebra ℚ K] {d N : ℕ}
+theorem obstruction_mem_range_of_groupLikeK {K : Type*} [CommRing K] [Nontrivial K] [Algebra ℚ K]
+    {d N : ℕ}
     (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {E Φ : F2} (hE : FreeAlgebra.algebraMapInv E = 1)
     (hΦ : FreeAlgebra.algebraMapInv Φ = 1) {Ψ : K ⊗[ℚ] F2} (hK : AssocK K N E Ψ)
     (hGL : GLK K N Ψ) (hm : Ψ - (1 : K) ⊗ₜ Φ ∈ FFK K d) :
@@ -223,7 +224,7 @@ not an axiom, and not proved here). For every `d ≥ 1` and every rational assoc
 degree `d` for `E` that is group-like modulo `FF2 d`, the obstruction of `Φ` at degree `d` lies
 in the image of `obsLin d` on `FF d`. By `lift_iff_obsLin` this says every group-like rational
 associator modulo `d` extends to one modulo `d + 1`; by `liftSolvableOver_iff` it is the same
-statement over any field `K ⊇ ℚ`. -/
+statement over any nontrivial commutative `ℚ`-algebra `K`. -/
 def AssociatorObstructionVanishes (E : F2) : Prop :=
   ∀ d : ℕ, 1 ≤ d → ∀ Φ : F2, AssocU4 d E Φ → GL d Φ →
     ∃ x ∈ FF d, obsLin d x = obstruction d E Φ

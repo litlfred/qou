@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import BraidKnotOctonion.Topology.PL.PolygonSample
 import QOU.Transcendental.BraidKnotOctonion.PLReachAll
 import QOU.Transcendental.BraidKnotOctonion.PLC1Uniform
 import QOU.Transcendental.BraidKnotOctonion.PLSampleBuild
@@ -40,19 +41,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace Polygon
 
-theorem carrier_eq_image_Icc (Q : Polygon E) : Q.carrier = Q.param '' Icc 0 1 := by
-  apply Subset.antisymm
-  · rw [← Q.range_param]
-    rintro _ ⟨t, rfl⟩
-    exact ⟨Int.fract t, ⟨Int.fract_nonneg t, (Int.fract_lt_one t).le⟩, Q.param_fract t⟩
-  · rw [← Q.range_param]
-    exact image_subset_range _ _
-
-theorem isCompact_carrier (Q : Polygon E) : IsCompact Q.carrier := by
+theorem isCompact_carrier (Q : Polygon ℝ E) : IsCompact Q.carrier := by
   rw [carrier_eq_image_Icc]
   exact isCompact_Icc.image Q.continuous_param
 
-lemma norm_sub_le_of_mem_edge (P : Polygon E) {i : Fin (P.n + 1)} {z : E} (hz : z ∈ P.edge i) :
+lemma norm_sub_le_of_mem_edge (P : Polygon ℝ E) {i : Fin (P.n + 1)} {z : E} (hz : z ∈ P.edge i) :
     ‖z - P.v i‖ ≤ ‖P.v (P.next i) - P.v i‖ ∧
       ‖z - P.v (P.next i)‖ ≤ ‖P.v (P.next i) - P.v i‖ := by
   obtain ⟨s, ⟨hs0, hs1⟩, rfl⟩ := (P.mem_edge_iff).mp hz
@@ -64,29 +57,9 @@ lemma norm_sub_le_of_mem_edge (P : Polygon E) {i : Fin (P.n + 1)} {z : E} (hz : 
       abs_of_nonpos (by linarith)]
     exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
 
-lemma ofList_eq_of_ofFn {P : Polygon E} {l : List E} (h : 3 ≤ l.length)
-    (hl : List.ofFn P.v = l) : ofList l h = P := by
-  subst hl; exact ofList_ofFn P
-
-lemma ofFn_orderEmbOfFin {α : Type*} (S : Finset ℝ) {m : ℕ} (hcard : S.card = m)
-    (f : ℝ → α) :
-    List.ofFn (fun k => f (S.orderEmbOfFin hcard k)) = (S.sort (· ≤ ·)).map f := by
-  apply List.ext_getElem
-  · simp [hcard]
-  · intro n h1 h2
-    rw [List.getElem_ofFn]
-    simp only [Finset.orderEmbOfFin_apply, List.getElem_map]
-    rfl
-
 section Fine
 
-variable (g : E → E) (P : Polygon E) {K : Set E} {M ε δ : ℝ}
-
-lemma v_mem_carrier' (i : Fin (P.n + 1)) : P.v i ∈ P.carrier :=
-  mem_iUnion.mpr ⟨i, left_mem_segment ℝ _ _⟩
-
-lemma v_next_mem_carrier (i : Fin (P.n + 1)) : P.v (P.next i) ∈ P.carrier :=
-  mem_iUnion.mpr ⟨i, right_mem_segment ℝ _ _⟩
+variable (g : E → E) (P : Polygon ℝ E) {K : Set E} {M ε δ : ℝ}
 
 /-- The derivative along a short edge stays close to its value at either endpoint. -/
 lemma fderiv_near_ends (hPK : P.carrier ⊆ K)
@@ -118,7 +91,7 @@ theorem isSimple_image_of_fine {d κ : ℝ} (hM : 0 ≤ M) (hinj : Function.Inje
     (fun a ha b hb => hlip a (hPK ha) b (hPK hb)) hsep hangle h4 hκ
 
 /-- **Disjointness of two inscribed polygons, from bounds on a set `K` holding both.** -/
-theorem disjoint_image_of_fine (Q : Polygon E) {d : ℝ} (hM : 0 ≤ M)
+theorem disjoint_image_of_fine (Q : Polygon ℝ E) {d : ℝ} (hM : 0 ≤ M)
     (hd : ∀ z, DifferentiableAt ℝ g z) (hPK : P.carrier ⊆ K) (hQK : Q.carrier ⊆ K)
     (hlip : ∀ a ∈ K, ∀ b ∈ K, ‖a - b‖ ≤ M * ‖g a - g b‖)
     (hlenP : ∀ i, ‖P.v (P.next i) - P.v i‖ ≤ δ) (hlenQ : ∀ i, ‖Q.v (Q.next i) - Q.v i‖ ≤ δ)
@@ -138,7 +111,7 @@ lemma eventually_div_lt (C : ℝ) {r : ℝ} (hr : 0 < r) : ∀ᶠ p : ℕ in atT
 
 /-- **Fine samples exist.** For `p` large, a finite set `R ⊆ [0, 1)` of times containing the
 vertex times extends to a sample with `γ = 1/p`, `Γ = 3/p`. -/
-theorem eventually_exists_sample (Q : Polygon E) (R : Finset ℝ)
+theorem eventually_exists_sample (Q : Polygon ℝ E) (R : Finset ℝ)
     (hR : ∀ x ∈ R, 0 ≤ x ∧ x < 1) (hV : Q.vertexTimes ⊆ R) :
     ∀ᶠ p : ℕ in atTop, ∃ (N : ℕ) (S : Finset ℝ) (hcard : S.card = N + 3), R ⊆ S ∧
       (∀ x ∈ S, 0 ≤ x ∧ x < 1) ∧
@@ -165,15 +138,20 @@ theorem eventually_exists_sample (Q : Polygon E) (R : Finset ℝ)
   have hp1' : (0 : ℝ) < 1 / p := by positivity
   refine ⟨S.card - 3, S, by omega, hRS,
     fun x hx => ⟨(hS x hx).1, (hS x hx).2.trans_lt (by linarith)⟩, ?_⟩
-  refine isSample_of_finset S _ (by positivity) hS ?_ (hV.trans hRS) hsep ?_
+  refine isSampleN_of_finset Q.n S _ (by positivity) hS ?_ (fun i => ?_) hsep ?_
   · exact hRS (hV (Finset.mem_image.mpr ⟨0, Finset.mem_univ _, by simp [vtime]⟩))
+  · have hv : QOU.Core.PLParamGeneric.vtime Q.n i = Q.vtime i := by
+      simp [Polygon.vtime, QOU.Core.PLParamGeneric.vtime, QOU.Core.PLParamGeneric.invN,
+        div_eq_mul_inv]
+    rw [hv]
+    exact hRS (hV (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
   · intro x hx
     obtain ⟨y, h1, h2, h3⟩ := hnext x hx
     exact ⟨y, h1, h2, h3⟩
 
 namespace IsSample
 
-variable {Q : Polygon E} {m : ℕ} {σ : Fin (m + 1) → ℝ} {γ Γ : ℝ} (hS : Q.IsSample σ γ Γ)
+variable {Q : Polygon ℝ E} {m : ℕ} {σ : Fin (m + 1) → ℝ} {γ Γ : ℝ} (hS : Q.IsSample σ γ Γ)
 include hS
 
 lemma carrier_subset (hm : 2 ≤ m) : (Q.sampled hm σ).carrier ⊆ Q.carrier := by
@@ -222,16 +200,16 @@ lemma exists_pos_sep_of_disjoint {A B : Set E} (hA : IsCompact A) (hB : IsCompac
   · refine ⟨1, one_pos, fun a ha b hb => absurd ⟨(a, b), ha, hb⟩ hne⟩
 
 /-- The polygon inscribed in `H t (component i)` at the sample times `S`. -/
-noncomputable def AmbientIsotopy.inscribed {L L' : PolygonalLink E} (I : AmbientIsotopy L L')
+noncomputable def AmbientIsotopy.inscribed {L L' : PolygonalLink ℝ E} (I : AmbientIsotopy L L')
     (t : unitInterval) (i : Fin L.k) (S : Finset ℝ) {N : ℕ} (hcard : S.card = N + 3) :
-    Polygon E :=
-  polyOf fun k => I.H t ((L.comp i).param (S.orderEmbOfFin hcard k))
+    Polygon ℝ E :=
+  polyOf ℝ fun k => I.H t ((L.comp i).param (S.orderEmbOfFin hcard k))
 
 /-- **Assembly.** Let `φ i` be the end reparametrizations of an ambient isotopy. Choose, for each
 component, sample times in `[0, 1)` containing the vertex times and, for each vertex of the
 partner, a time sent onto it. If the inscribed polygons form a link at every time `t`, the two
 ends are Δ-equivalent. -/
-theorem AmbientIsotopy.deltaEquiv_of_inscribed {L L' : PolygonalLink E} (I : AmbientIsotopy L L')
+theorem AmbientIsotopy.deltaEquiv_of_inscribed {L L' : PolygonalLink ℝ E} (I : AmbientIsotopy L L')
     (φ : Fin L.k → ℝ → ℝ) (hφ : ∀ i, OrientedReparam (φ i))
     (hfin : ∀ i t, I.H 1 ((L.comp i).param t) = (L'.comp (I.e i)).param (φ i t))
     (N : Fin L.k → ℕ) (S : Fin L.k → Finset ℝ) (hcard : ∀ i, (S i).card = N i + 3)
@@ -243,7 +221,7 @@ theorem AmbientIsotopy.deltaEquiv_of_inscribed {L L' : PolygonalLink E} (I : Amb
     DeltaEquiv L L' := by
   classical
   let σ : (i : Fin L.k) → Fin (N i + 3) → ℝ := fun i k => (S i).orderEmbOfFin (hcard i) k
-  let Lt : unitInterval → PolygonalLink E := fun t =>
+  let Lt : unitInterval → PolygonalLink ℝ E := fun t =>
     ⟨L.k, fun i => I.inscribed t i (S i) (hcard i), hsimple t, hdisj t⟩
   let V : unitInterval → (i : Fin L.k) → Fin (N i + 3) → E :=
     fun t i k => I.H t ((L.comp i).param (σ i k))
@@ -263,7 +241,7 @@ theorem AmbientIsotopy.deltaEquiv_of_inscribed {L L' : PolygonalLink E} (I : Amb
       exact congrArg List.ofFn (funext fun k => I.start _))] at h
     exact h
   -- the end to `L'`
-  let L3 : PolygonalLink E := ⟨L'.k, fun j => (Lt 1).comp (I.e.symm j), fun j => (Lt 1).simple _,
+  let L3 : PolygonalLink ℝ E := ⟨L'.k, fun j => (Lt 1).comp (I.e.symm j), fun j => (Lt 1).simple _,
     fun j j' h => (Lt 1).disjoint (I.e.symm.injective.ne h)⟩
   have h13 : DeltaEquiv (Lt 1) L3 :=
     Relation.EqvGen.rel _ _ (Move.relabel (Lt 1) L3 I.e (fun _ => 0) fun i => by
@@ -274,11 +252,11 @@ theorem AmbientIsotopy.deltaEquiv_of_inscribed {L L' : PolygonalLink E} (I : Amb
       (fun L'' m j hjm => ?_) L3 rfl (fun j => rfl)
     set i := I.e.symm j
     have hm' : L''.comp m = L'.comp (I.e i) := by rw [hjm, Equiv.apply_symm_apply]
-    have key : ∀ Q' : Polygon E, Q' = L'.comp (I.e i) →
+    have key : ∀ Q' : Polygon ℝ E, Q' = L'.comp (I.e i) →
         ∀ v : Fin (Q'.n + 1), ∃ s ∈ S i, Int.fract (φ i s) = Q'.vtime v := by
       rintro _ rfl v
       exact hV' i v
-    have h := PolygonalLink.reaches_reparam L'' m (S i) (hS01 i) (hφ i) (key _ hm')
+    have h := PolygonalLink.reaches_reparam L'' m (S i) (hS01 i) (hφ i).strictMono (hφ i).add_one (key _ hm')
     rw [Polygon.ofList_eq_of_ofFn (P := (Lt 1).comp i) _ (by
       rw [hm', ← Polygon.ofFn_orderEmbOfFin (S i) (hcard i)]
       exact congrArg List.ofFn (funext fun k => hfin i (σ i k)))] at h
@@ -292,19 +270,19 @@ variable [FiniteDimensional ℝ E]
 
 /-- **A C¹ ambient isotopy**: an ambient isotopy whose homeomorphisms, and their inverses, are
 C¹ with derivatives jointly continuous in time and space. -/
-structure C1AmbientIsotopy (L L' : PolygonalLink E) extends AmbientIsotopy L L' where
+structure C1AmbientIsotopy (L L' : PolygonalLink ℝ E) extends AmbientIsotopy L L' where
   /-- The family is C¹. -/
   c1 : C1Family H
 
 namespace C1AmbientIsotopy
 
-variable {L L' : PolygonalLink E}
+variable {L L' : PolygonalLink ℝ E}
 
 /-- **A C¹ ambient isotopy gives Δ-equivalence.** -/
 theorem deltaEquiv (I : C1AmbientIsotopy L L') : DeltaEquiv L L' := by
   classical
   choose φ hφ hfin using I.finish
-  set Q : Fin L.k → Polygon E := L.comp with hQdef
+  set Q : Fin L.k → Polygon ℝ E := L.comp with hQdef
   -- the times to sample: vertex times, and the times sent to vertex times at the end
   let R : Fin L.k → Finset ℝ := fun i => (Q i).vertexTimes ∪
     Finset.univ.image (fun v => Int.fract ((hφ i).toOrderIso.symm ((L'.comp (I.e i)).vtime v)))
@@ -382,7 +360,7 @@ theorem deltaEquiv (I : C1AmbientIsotopy L L') : DeltaEquiv L L' := by
   have hδη : δ < η := by rw [hδdef, ← mul_div_assoc]; exact hpη
   let σ : (i : Fin L.k) → Fin (N i + 3) → ℝ := fun i k => (S i).orderEmbOfFin (hcard i) k
   have hm : ∀ i, 2 ≤ N i + 2 := fun _ => by omega
-  let P : Fin L.k → Polygon E := fun i => (Q i).sampled (hm i) (σ i)
+  let P : Fin L.k → Polygon ℝ E := fun i => (Q i).sampled (hm i) (σ i)
   have hPK : ∀ i, (P i).carrier ⊆ K := fun i => ((hsamp i).carrier_subset (hm i)).trans (hQK i)
   have hPQ : ∀ i, (P i).carrier ⊆ (Q i).carrier := fun i => (hsamp i).carrier_subset (hm i)
   have hlen : ∀ i k, ‖(P i).v ((P i).next k) - (P i).v k‖ ≤ δ := fun i k =>

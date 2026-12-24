@@ -1202,4 +1202,104 @@ theorem neutron_proton_isospin_two_row_and_em_bridge_package
     ⟨(quarkPair_neutron_minus_proton_cleared h3).2.2.2.2.2.1,
       (quarkPair_neutron_minus_proton_cleared h3).2.2.2.2.2.2.2.2⟩⟩
 
+/-- **Full package for `prop:neutron-proton-isospin-two-row-em-bridge`.** Extends
+`neutron_proton_isospin_two_row_and_em_bridge_package` with the remaining assertions proved in this
+module: (1) all `h = 0` restorations including `Δ_S(0) = 0` (`isospin_restoration_at_h_zero`), the
+universal factorisation of each difference as `h` times a vector
+(`universal_leading_slope_h_factorization`) and `χ_{(2,1)}(h; Δ_S(h)) = 0` for every `h`
+(`chi21H_deltaS_eq_zero`); (2) cyclicity of `χ_{(2,1)}` (`chi21H_mulNF_comm`) and
+`q³ χ_{(3)}(-q⁻¹; v) = χ̃_{(1³)}(q; v)` (`unit_pow3_mul_chi111_eq_scaled`); (3) the `(3)` and
+`(1³)` eleven-crossing differences (`four_q_mul_chi3_nuc11_diff`,
+`four_q_pow5_mul_chi111_nuc11_diff`), the ordered `3/4` bound
+(`c1_v3_flavour_cap_three_quarters_orderedRing`) and the spectator cancellation
+(`spectator_twoRow_cancels_in_kms_log_ratio`); (4) the full charge table
+(`quarkPair_neutron_minus_proton_cleared`), the `ħc` cancellation (`pion_compton_em_cancels_hc`)
+and the sixth-power ratio (`fcc_vs_pion_compton_sixth_power_cleared`). -/
+theorem neutron_proton_isospin_two_row_and_em_bridge_full_package.{u}
+    {R : Type u} [CommRing R] (q : Rˣ) (z sgn : R)
+    (hz : ((q : R) ^ 2 + 1) * z = (q : R) ^ 3)
+    {inv2 inv3 : R} (h2 : (2 : R) * inv2 = 1) (h3 : (3 : R) * inv3 = 1)
+    (v : Fin 6 → R) :
+    let h : R := (q : R) - (↑q⁻¹ : R)
+    -- the existing package
+    ((nuc11NeutronCoord (0 : R) 0 - nuc11ProtonCoord (0 : R) 0 = 0 ∧
+      chi21H h (deltaSCoord h inv2) = 0) ∧
+    (((q : R) ^ 2 + 1) ^ 2 * trM z h v =
+        ((q : R) ^ 4 + 1) * chiNF (q : R) v + (q : R) ^ 2 * chi21H h v ∧
+      ((q : R) ^ 2 + 1) ^ 2 * ((q : R) ^ 4 + (q : R) ^ 2 + 1) * trM z h v +
+          sgn * ((q : R) ^ 2 + 1) * (q : R) ^ 3 * chiNF (-(↑q⁻¹ : R)) v =
+        ((q : R) ^ 4 + 1) * ((q : R) ^ 4 + (q : R) ^ 2 + 1) * chiNF (q : R) v +
+        (q : R) ^ 2 * ((q : R) ^ 4 + (q : R) ^ 2 + 1) * chi21H h v +
+        sgn * ((q : R) ^ 2 + 1) * chi111Scaled (q : R) v) ∧
+    (4 * (chi21H h (nuc11NeutronCoord h (-h * inv2)) -
+        chi21H h (nuc11ProtonCoord h (-h * inv2))) =
+        h * (h ^ 2 + 2) * (2 * h ^ 6 + 7 * h ^ 4 + 3 * h ^ 2 - 1) ∧
+      (q : R) ^ 6 * (chiNF (q : R) (borromeanV3Coord h) + chi21H h (borromeanV3Coord h)) =
+        -polyPV3 (q : R)) ∧
+    (3 * (quarkPairSum (2 * inv3) (-inv3) (-inv3) - quarkPairSum (2 * inv3) (2 * inv3) (-inv3)) = -1 ∧
+      3 * (quarkSelfSqSum (2 * inv3) (-inv3) (-inv3) - quarkSelfSqSum (2 * inv3) (2 * inv3) (-inv3)) = -1)) ∧
+    -- item 1
+    ((nuc9ProtonCoord (0 : R) 0 = ![0, 0, 1, 0, 0, 0] ∧
+      nuc9NeutronCoord (0 : R) 0 = ![0, 0, 1, 0, 0, 0] ∧
+      nuc9NeutronCoord (0 : R) 0 - nuc9ProtonCoord (0 : R) 0 = 0 ∧
+      nuc11ProtonCoord (0 : R) 0 = ![0, 0, 1, 0, 0, 0] ∧
+      nuc11NeutronCoord (0 : R) 0 = ![0, 0, 1, 0, 0, 0] ∧
+      nuc11NeutronCoord (0 : R) 0 - nuc11ProtonCoord (0 : R) 0 = 0 ∧
+      nuc11GroupedProtonCoord (0 : R) 0 = ![0, 1, 0, 0, 0, 0] ∧
+      nuc11GroupedNeutronCoord (0 : R) 0 = ![0, 1, 0, 0, 0, 0] ∧
+      nuc11GroupedNeutronCoord (0 : R) 0 - nuc11GroupedProtonCoord (0 : R) 0 = 0 ∧
+      deltaSCoord (0 : R) inv2 = 0) ∧
+      (∃ (q9 q11 qGrp : R → Fin 6 → R),
+        (∀ h : R, nuc9NeutronCoord h (-h * inv2) - nuc9ProtonCoord h (-h * inv2) = h • q9 h) ∧
+        (∀ h : R, nuc11NeutronCoord h (-h * inv2) - nuc11ProtonCoord h (-h * inv2) = h • q11 h) ∧
+        (∀ h : R, nuc11GroupedNeutronCoord h (-h * inv2) - nuc11GroupedProtonCoord h (-h * inv2) =
+          h • qGrp h) ∧
+        q9 0 = ![-inv2, 0, 0, 0, -inv2, 0] ∧
+        q11 0 = ![-inv2, 0, 0, 0, -inv2, 0] ∧
+        qGrp 0 = ![-inv2, 0, 0, 0, -inv2, 0]) ∧
+      (∀ h' : R, chi21H h' (deltaSCoord h' inv2) = 0)) ∧
+    -- item 2
+    ((∀ u w : Fin 6 → R, chi21H h (mulNF h u w) = chi21H h (mulNF h w u)) ∧
+      (q : R) ^ 3 * chiNF (-(↑q⁻¹ : R)) v = chi111Scaled (q : R) v) ∧
+    -- item 3
+    (4 * (q : R) * (chiNF (q : R) (nuc11NeutronCoord h (-h * inv2)) -
+        chiNF (q : R) (nuc11ProtonCoord h (-h * inv2))) =
+        -((q : R) ^ 2 - 1) * ((q : R) ^ 2 + 1) ^ 2 ∧
+      4 * (q : R) ^ 5 * (chiNF (-(↑q⁻¹ : R)) (nuc11NeutronCoord h (-h * inv2)) -
+        chiNF (-(↑q⁻¹ : R)) (nuc11ProtonCoord h (-h * inv2))) =
+        -((q : R) ^ 2 - 1) * ((q : R) ^ 2 + 1) ^ 2 ∧
+      (∀ {S : Type u} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] {p : S},
+        (1 : S) ≤ p → 4 * (-(p + 1) * polyPV3 p) ≤ 3 * (p ^ 3 * (2 * p - 1) * (p ^ 2 + 1) ^ 3)) ∧
+      (∀ {K : Type u} [CommRing K] (L : Rˣ → K), (∀ x y : Rˣ, L (x * y) = L x + L y) →
+        ∀ wTr : Rˣ, L (q * wTr) - L (q⁻¹ * wTr) = 2 * L q)) ∧
+    -- item 4
+    ((let qu : R := 2 * inv3
+      let qd : R := -inv3
+      quarkTotCharge qu qu qd = 1 ∧
+      quarkTotCharge qu qd qd = 0 ∧
+      (quarkTotCharge qu qd qd) ^ 2 - (quarkTotCharge qu qu qd) ^ 2 = -1 ∧
+      quarkPairSum qu qu qd = 0 ∧
+      3 * quarkPairSum qu qd qd = -1 ∧
+      3 * (quarkPairSum qu qd qd - quarkPairSum qu qu qd) = -1 ∧
+      quarkSelfSqSum qu qu qd = 1 ∧
+      3 * quarkSelfSqSum qu qd qd = 2 ∧
+      3 * (quarkSelfSqSum qu qd qd - quarkSelfSqSum qu qu qd) = -1) ∧
+      (∀ (f alpha qSplit : R) (cLen hc mPi : Rˣ),
+        let r : Rˣ := cLen * hc * mPi⁻¹
+        f * alpha * qSplit * (hc : R) * (↑r⁻¹ : R) =
+          f * alpha * qSplit * (mPi : R) * (↑cLen⁻¹ : R)) ∧
+      (∀ {piVal sqrt2 cFcc : R}, sqrt2 ^ 2 = 2 → 32 * piVal * sqrt2 * cFcc ^ 3 = 81 →
+        2048 * piVal ^ 2 * cFcc ^ 6 = 6561)) := by
+  intro h
+  exact ⟨neutron_proton_isospin_two_row_and_em_bridge_package q z sgn hz h2 h3 v,
+    ⟨isospin_restoration_at_h_zero inv2, universal_leading_slope_h_factorization h2,
+      fun h' => chi21H_deltaS_eq_zero h' inv2⟩,
+    ⟨chi21H_mulNF_comm h, unit_pow3_mul_chi111_eq_scaled q v⟩,
+    ⟨four_q_mul_chi3_nuc11_diff q h2, four_q_pow5_mul_chi111_nuc11_diff q h2,
+      fun hp => c1_v3_flavour_cap_three_quarters_orderedRing hp,
+      fun L hL wTr => (spectator_twoRow_cancels_in_kms_log_ratio L hL q wTr).1⟩,
+    ⟨quarkPair_neutron_minus_proton_cleared h3,
+      fun f alpha qSplit cLen hc mPi => pion_compton_em_cancels_hc f alpha qSplit cLen hc mPi,
+      fun hsq2 hfcc => fcc_vs_pion_compton_sixth_power_cleared hsq2 hfcc⟩⟩
+
 end QOU.Nuclear.NeutronProtonIsospinTwoRowBridge

@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Lepton universality from the $T_{3,5}$ weak vertex",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-tau-leptonic-universality"
+    "papers/quantum-observable-universe/blocks/prop-tau-leptonic-universality",
+    "papers/quantum-observable-universe/blocks/def-lepton-number-categorical"
   ],
   "text": "tau-leptonic-universality-proof.md",
   "provenance": "authored"

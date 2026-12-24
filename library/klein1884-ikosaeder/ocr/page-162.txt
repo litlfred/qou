@@ -1,0 +1,51 @@
+II, 1. Historische Einleitung. 153
+
+setzen und A: durch die resultirende quadratische Gleichung be-
+stimmen. : Wir können also durch blosse Ausziehung einer Quadratwurzel
+die allgemeine Jacobösche Gleichung sechsten Grades in eine solche mit
+A=0 verwandeln.
+
+Herr Brioschi hat später seine hier berührten Untersuchungen,
+wie auch die weiteren, sogleich zu besprechenden, die sich speciell
+auf die Theorie der Gleichungen fünften Grades beziehen, im 13. Bande
+der mathematischen Annalen zusammengefasst*), was um so willkomme-
+ner sein muss, als seine ursprünglichen mannigfach zerstreuten Publi-
+cationen vielen Mathematikern nur schwierig zugänglich sein dürften.
+Auch Herr Kronecker ist später noch einmal auf die Theorie der all-
+gemeinen Jacobi’schen Gleichungen zurückgekommen**), doch liegen
+die dort von ihm behandelten Fragen jenseits der Grenzen, welche
+uns bei der gegenwärtigen Darstellung vorgeschrieben sind.
+
+8 6. Die Kronecker’sche Methode zur Auflösung der Gleichungen
+fünften Grades.
+
+Indem wir die Theorie der Jacobi’schen Gleichungen sechsten
+Grades vorausschiekten, können wir jetzt mit Leichtigkeit das Wesen
+jener Auflösungsmethode bezeichnen, welche Herr Kronecker in seinem
+wiederholt eitirten Briefe an Hermite (Comptes Rendus t. 46, Juni
+1858) für die allgemeinen Gleichungen fünften Grades entwickelt hat:
+Die Jacobi’schen Gleichungen sechsten Grades sind auf das Engste mit
+der Theorie der elliptischen Funetionen verknüpft, aber sie repräsen-
+tiren auch, wie wir bereits bemerkten, und zwar gerade vermöge der
+Formeln (13), (14), für sich genommen einen merkwürdig einfachen
+Typus algebraischer Irrationalitäten. Herrn Kronecker’s eigentliche Ent-
+deckung ist nun diese: dass man aus der allgemeinen Gleichung fünften
+Grades nach Adjunction der Quadratwurzel aus der Discriminante rationale
+Resolventen sechsten Grades aufstellen kann, welche Jacob’sche Gleichungen
+sind. Daran schliesst sich die weitere Bemerkung, die wir schon so-
+eben vorbereiteten: dass man mit Hülfe nur einer zutretenden Quadrat-
+wurzel die betreffende Jacobi’sche Gleichung in eine solche mit A=0
+verwandeln kann, also in eine Normalform mit nur einem wesentlichen
+Parameter***), die sich durch elliptische Functionen erledigen lässt. .
+
+In Herrn Kronecker’s ursprünglicher Mittheilung sind die beiden
+hiermit getrennten Punkte allerdings nicht deutlich geschieden: Herr
+
+*) Ueber die Auflösung der Gleichungen fünften Grades (1878). .
+**) Monatsberichte der Berliner Akademie vom Jahre 1879: Zur Theorie der
+
+algebraischen Gleichungen. . La
+*#*) Man reducirt hier wieder auf nur einen Parameter, indem man z=g
+
+setzt und g zweckmüssig bestimmt.
+

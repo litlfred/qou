@@ -1,0 +1,49 @@
+1, 2. Einführung von = + iy. 55
+
+Tetraedersubstitutionen sind) sein Zeichen wechselt. Hiernach bleibt W,
+als Hesse’sche Form, und weil es sich wieder um Substitutionen von
+der Determinante 1 handelt, überhaupt ungeändert, x aber alternirt
+genau wie t im Vorzeichen, so dass das Product gt ungeändert bleibt.
+Jedenfalls werden mithin #, W®, 7? bei unseren homogenen Oktaeder-
+substitutionen überhaupt nicht geändert, und es besteht also zwischen
+ihnen die oben in Aussicht genommene lineare Relation. Inden wir
+wieder nur einige Anfangsterme der für diese Formen aus (51), (52)
+resultirenden explieiten Ausdrücke in Betracht ziehen, ergiebt sich für
+letztere:
+
+(53) . 1082 — W + =0,
+
+eine Relation, die genau so auch ‚für t’, W’, y’ besteht.
+
+Die Form t ist in der Invariantentheorie der binären Formen seit
+lange wohlbekannt, indem sie sich als Covariante 6. Grades der binären
+Formen 4. Ordnung, sofern man letztere in der kanonischen Form:
+
+as‘ + 2°) + 6ba’2,?
+
+voraussetzte, von selber einstelltee Ebenso haben die synthetischen
+Geometer sich wiederholt und eingehend mit dem Punktsysteme = (0,
+d. h. nach ihrer Redeweise: mit dem Aggregate dreier, wechselseitig
+harmonischer Punktepaare beschäftigt. Auch hat Clebsch tn seiner
+Theorie der binären algebraischen Formen die Form ? als besonderen
+Fall der allgemeinen binären Formen 6. Ordnung in Betracht gezogen *).
+Endlich, was die Relation (53) angeht, so subsumirt sich diese mit
+den ihr analogen zusammen unter eine allgemeine Formel der In-
+variantentheorie, vermöge deren man das Quadrat einer Functional-
+determinante zweier Covarianten durch ganze Functionen von Formen
+niederer Grade ausdrückt.
+
+$ 13. Der Formenkreis des Ikosaeders.
+
+Um die Form 12. Grades aufzustellen, welche gleich Null gesetzt
+die 12 Ecken des Ikosaeders repräsentirt, berechnen wir zuerst im
+Axlschlusse an unsere früheren Entwickelungen (8 6) die Argumente
+der einzelnen Ecken. Eine der Ecken hat das Argument z= 0; in-
+dem wir dasselbe in die 60 nicht homogenen Ikosadersubstitutionen
+(32) eintragen, erhalten wir für die 12 Ecken:
+
+(54) :=0, ©, ®(e+ &), & (® + ®), @=0,1,2,3, 4).
+
+*) Vergl. pag. 447 ff. Man sehe auch Brioschi, Sulla equazione del ottaedro,
+Transunti della Accademia dei N. Lincei 3, III (1879), oder Cayley: Note on the
+oktahedron function, Quarterly Journal of Mathematics, t. XV4 (1879).

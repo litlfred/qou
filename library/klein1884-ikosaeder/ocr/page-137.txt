@@ -1,0 +1,55 @@
+128 I, 5. Allgemeine Theoreme und Gesichtspunkte.
+
+(15) 8 =l(i+8)
+
+Wir finden den Uebergang zu den trigonometrischen Functionen,
+indem wir mit (13) die neue Substitution verbinden:
+(16) ‘= —2,
+und dadurch die Zahl der in Betracht zu ziehenden Substitutionen
+verdoppeln. Um geeignete, zur neuen Gruppe gehörige Fundamental-
+bereiche zu erhalten, ziehen wir die gerade Linie, welche die Punkte
+2= ma enthält, und zerlegen dadurch jeden der bislang betrachteten
+Parallelstreifen in zwei Theile. An Stelle der Exponentialfunction (14)
+tritt jetzt die folgende:
+
+2inz — Linz
+
+imn=o
+
+609) et tet 200;
+
+unsere „Gleichung“ verlangt also, aus dem Werthe des Cosinus den Werth
+des Argumentes zu berechnen. Auch diese Gleichung ist ein Grenzfall
+der früheren. Schreiben wir nämlich die Diedergleichung:
+
+Way
+
+42,” 2yn
+
+zuvörderst folgendermassen:
+#+4=—142+2,
+
+substituiren alsdann 1 + = für 2 und lassen » über alle Maassen
+
+wachsen, so verwandelt sich die linke Seite:
+
+Hal”
+in 2cosiw. —
+
+Ueber diese nächstliegenden Beispiele hinaus betrachten wir jetzt
+noch die elliptischen Modulfunctionen und gewisse andere mit ihnen ver-
+wandte Functionen, welche zuerst Hr. Schwarz in* seiner wiederholt
+genannten Abhandlung über die hypergeometrische Reihe (in Bor-
+chardt’s Journal Bd. 75, 1872) in Betracht gezogen hat. In $ 8 unseres
+dritten Kapitels haben wir, wie wir noch eben erwähnten, für die
+Wurzel 2 der Dieder-, Tetraeder-, Oktaeder- und Ikosaedergleichung
+gemeinsam die Differentialgleichung dritter u aufgestellt:
+
+a1.
+Far _ Eur —1
+
+”
+(18) Beste EPRR + ne ’
+
+wo für v,, %,, »,; resp. die Zahlenwerthe der folgenden, wiederholt
+benutzten Tabelle einzutragen waren:

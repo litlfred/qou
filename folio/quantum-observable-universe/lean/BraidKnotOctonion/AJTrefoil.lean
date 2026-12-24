@@ -67,7 +67,7 @@ a proof below needs this literal body — so the consolidation is this
 equation: same function, one canonical meaning, no proof touched. -/
 theorem qInt_eq_canonical (v : K) (k : ℕ) :
     qIntBal v k = QOU.QInteger.qIntBal v k := by
-  simp [qIntBal, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, inv_pow]
+  simp [qIntBal, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, inv_pow]
 
 /-- Twist eigenvalue of the braiding on the `V_{2j}` summand of
     `V_n ⊗ V_n`, at `w = q^{1/4}`:

@@ -1,0 +1,59 @@
+# eps_F and light/heavy band lines, baseline (<) vs shifted (>), rerun at HEAD ff303581a
+== lpes
+1,2c1,2
+< eps_F_MeV 35.01963902
+< a_kin_MeV 11.67321301
+---
+> eps_F_MeV 35.0228132
+> a_kin_MeV 11.67427107
+8,11c8,11
+< L|all {'n': 2542, 'mean_abs_pct': '11.17', 'weighted_abs_pct': '9.056', 'median_signed_pct': '-9.441', 'rms_MeV': '103.6'}
+< L|light A<=20 {'n': 95, 'mean_abs_pct': '42.74', 'weighted_abs_pct': '24.53', 'median_signed_pct': '-23.91', 'rms_MeV': '21.58'}
+< L|medium 20<A<60 {'n': 325, 'mean_abs_pct': '15.56', 'weighted_abs_pct': '15.19', 'median_signed_pct': '-15.05', 'rms_MeV': '54.63'}
+< L|heavy A>=60 {'n': 2122, 'mean_abs_pct': '9.088', 'weighted_abs_pct': '8.747', 'median_signed_pct': '-8.946', 'rms_MeV': '111.3'}
+---
+> L|all {'n': 2542, 'mean_abs_pct': '11.17', 'weighted_abs_pct': '9.057', 'median_signed_pct': '-9.442', 'rms_MeV': '103.6'}
+> L|light A<=20 {'n': 95, 'mean_abs_pct': '42.75', 'weighted_abs_pct': '24.53', 'median_signed_pct': '-23.91', 'rms_MeV': '21.59'}
+> L|medium 20<A<60 {'n': 325, 'mean_abs_pct': '15.56', 'weighted_abs_pct': '15.2', 'median_signed_pct': '-15.05', 'rms_MeV': '54.63'}
+> L|heavy A>=60 {'n': 2122, 'mean_abs_pct': '9.088', 'weighted_abs_pct': '8.748', 'median_signed_pct': '-8.946', 'rms_MeV': '111.3'}
+16,19c16,19
+< LE|all {'n': 2542, 'mean_abs_pct': '3.432', 'weighted_abs_pct': '1.975', 'median_signed_pct': '-1.464', 'rms_MeV': '25.41'}
+< LE|light A<=20 {'n': 95, 'mean_abs_pct': '27.32', 'weighted_abs_pct': '11.18', 'median_signed_pct': '-10.03', 'rms_MeV': '10.88'}
+< LE|medium 20<A<60 {'n': 325, 'mean_abs_pct': '5.949', 'weighted_abs_pct': '5.846', 'median_signed_pct': '-5.56', 'rms_MeV': '23.35'}
+< LE|heavy A>=60 {'n': 2122, 'mean_abs_pct': '1.977', 'weighted_abs_pct': '1.781', 'median_signed_pct': '-1.031', 'rms_MeV': '26.17'}
+---
+> LE|all {'n': 2542, 'mean_abs_pct': '3.432', 'weighted_abs_pct': '1.975', 'median_signed_pct': '-1.465', 'rms_MeV': '25.42'}
+> LE|light A<=20 {'n': 95, 'mean_abs_pct': '27.32', 'weighted_abs_pct': '11.18', 'median_signed_pct': '-10.04', 'rms_MeV': '10.89'}
+> LE|medium 20<A<60 {'n': 325, 'mean_abs_pct': '5.949', 'weighted_abs_pct': '5.847', 'median_signed_pct': '-5.56', 'rms_MeV': '23.35'}
+> LE|heavy A>=60 {'n': 2122, 'mean_abs_pct': '1.977', 'weighted_abs_pct': '1.782', 'median_signed_pct': '-1.031', 'rms_MeV': '26.17'}
+25,27c25,27
+< LE1|light A<=20 {'n': 95, 'mean_abs_pct': '27.32', 'weighted_abs_pct': '11.18', 'median_signed_pct': '-10.03', 'rms_MeV': '10.88'}
+< LE1|medium 20<A<60 {'n': 325, 'mean_abs_pct': '4.986', 'weighted_abs_pct': '4.665', 'median_signed_pct': '-4.36', 'rms_MeV': '18.99'}
+< LE1|heavy A>=60 {'n': 2122, 'mean_abs_pct': '4.273', 'weighted_abs_pct': '4.77', 'median_signed_pct': '4.294', 'rms_MeV': '73.35'}
+---
+> LE1|light A<=20 {'n': 95, 'mean_abs_pct': '27.32', 'weighted_abs_pct': '11.18', 'median_signed_pct': '-10.04', 'rms_MeV': '10.89'}
+> LE1|medium 20<A<60 {'n': 325, 'mean_abs_pct': '4.986', 'weighted_abs_pct': '4.666', 'median_signed_pct': '-4.36', 'rms_MeV': '18.99'}
+> LE1|heavy A>=60 {'n': 2122, 'mean_abs_pct': '4.273', 'weighted_abs_pct': '4.769', 'median_signed_pct': '4.294', 'rms_MeV': '73.35'}
+== lp1
+1c1
+< eps_F_MeV 35.01963902
+---
+> eps_F_MeV 35.0228132
+12c12
+< L1E|all {'n': 2542, 'mean_abs_pct': '5.842', 'weighted_abs_pct': '4.066', 'median_signed_pct': '-4.45', 'rms_MeV': '48.95'}
+---
+> L1E|all {'n': 2542, 'mean_abs_pct': '5.843', 'weighted_abs_pct': '4.066', 'median_signed_pct': '-4.451', 'rms_MeV': '48.96'}
+14,19c14,19
+< L1E|medium 20<A<60 {'n': 325, 'mean_abs_pct': '9.107', 'weighted_abs_pct': '8.828', 'median_signed_pct': '-8.552', 'rms_MeV': '32.95'}
+< L1E|heavy A>=60 {'n': 2122, 'mean_abs_pct': '4.121', 'weighted_abs_pct': '3.828', 'median_signed_pct': '-3.988', 'rms_MeV': '51.91'}
+< LE|all {'n': 2542, 'mean_abs_pct': '3.432', 'weighted_abs_pct': '1.975', 'median_signed_pct': '-1.464', 'rms_MeV': '25.41'}
+< LE|light A<=20 {'n': 95, 'mean_abs_pct': '27.32', 'weighted_abs_pct': '11.18', 'median_signed_pct': '-10.03', 'rms_MeV': '10.88'}
+< LE|medium 20<A<60 {'n': 325, 'mean_abs_pct': '5.949', 'weighted_abs_pct': '5.846', 'median_signed_pct': '-5.56', 'rms_MeV': '23.35'}
+< LE|heavy A>=60 {'n': 2122, 'mean_abs_pct': '1.977', 'weighted_abs_pct': '1.781', 'median_signed_pct': '-1.031', 'rms_MeV': '26.17'}
+---
+> L1E|medium 20<A<60 {'n': 325, 'mean_abs_pct': '9.108', 'weighted_abs_pct': '8.828', 'median_signed_pct': '-8.553', 'rms_MeV': '32.96'}
+> L1E|heavy A>=60 {'n': 2122, 'mean_abs_pct': '4.121', 'weighted_abs_pct': '3.828', 'median_signed_pct': '-3.988', 'rms_MeV': '51.92'}
+> LE|all {'n': 2542, 'mean_abs_pct': '3.432', 'weighted_abs_pct': '1.975', 'median_signed_pct': '-1.465', 'rms_MeV': '25.42'}
+> LE|light A<=20 {'n': 95, 'mean_abs_pct': '27.32', 'weighted_abs_pct': '11.18', 'median_signed_pct': '-10.04', 'rms_MeV': '10.89'}
+> LE|medium 20<A<60 {'n': 325, 'mean_abs_pct': '5.949', 'weighted_abs_pct': '5.847', 'median_signed_pct': '-5.56', 'rms_MeV': '23.35'}
+> LE|heavy A>=60 {'n': 2122, 'mean_abs_pct': '1.977', 'weighted_abs_pct': '1.782', 'median_signed_pct': '-1.031', 'rms_MeV': '26.17'}

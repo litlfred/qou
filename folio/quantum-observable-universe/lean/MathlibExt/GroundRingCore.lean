@@ -44,7 +44,7 @@ canonical topology. The archimedean specialisation `ι : R_q → ℝ, q ↦ q₀
 on the far side of the §7c wall and is deliberately absent here.
 -/
 
-namespace QOU.GroundRing
+namespace GroundRing
 
 /-- The ground ring for QOU formal proofs: `R_q := ℤ[q, q⁻¹]`, the Laurent
     polynomials over `ℤ`, with `q` as the indeterminate. -/
@@ -91,4 +91,4 @@ theorem q_param_mul_inv : q_param * q_inv_param = 1 := by
   rw [← LaurentPolynomial.T_add]
   norm_num
 
-end QOU.GroundRing
+end GroundRing

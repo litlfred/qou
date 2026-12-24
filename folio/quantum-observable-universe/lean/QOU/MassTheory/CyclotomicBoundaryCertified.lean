@@ -29,8 +29,9 @@ module closes that gap and extends the converse.
 
 ## What is proved (no `sorry`, no axiom)
 
-1. **Derivation from the definition** (`tail_n`, `2 ≤ n ≤ 9`).  Over a generic field `K` with
-   `q ≠ 0` and `1 + q² + ⋯ + q^{2(k−1)} ≠ 0` for `k ≤ n` (the hook denominators do not vanish), the
+1. **Derivation from the definition** (`tail_n`, `2 ≤ n ≤ 9`).  Over a commutative ring `K` with
+   `q` a unit and `1 + q² + ⋯ + q^{2(k−1)}` a unit for `k ≤ n` (the hook denominators are
+   invertible; over a field, nonzero), the
    definition above, with partitions enumerated by `partitionsList` and hook lengths computed by
    `hooksOf`, gives `q^{m_n} · D(n) = P_n(q)` for an explicit integer polynomial `P_n` with
    `P_n(0) ≠ 0`.  In particular `D(2) = D(3) = 0`.
@@ -64,8 +65,8 @@ The audit table in `computations/lever1_cyclotomic_boundary_keystone_conjecture.
 
 ## Base ring
 
-Part 1 is over a generic field `K` (division by hook brackets is genuine; genericity is the
-hypothesis `hB`).  Since the identities hold in `ℚ(q)` with `q` transcendental, `P_n` is *the*
+Part 1 is over a commutative ring `K` (division by hook brackets is `Ring.inverse`; genericity is
+the unit hypothesis `hB`, which over a field is nonvanishing).  Since the identities hold in `ℚ(q)` with `q` transcendental, `P_n` is *the*
 cleared tail, and it lies in `ℤ[q]`.  Parts 2–4 are over `ℤ[X]` and `ZMod p`.  Nothing archimedean.
 
 LaTeX label: `thm:cyclotomic-boundary-certified`
@@ -79,20 +80,25 @@ namespace QOU.Mass.CyclotomicBoundaryCertified
 
 open Polynomial
 
-/-! ## Part 1 — the definition, over a generic field -/
+/-! ## Part 1 — the definition, over a commutative ring -/
 
 section Derivation
 
-variable {K : Type*} [Field K] (q : K)
+variable {K : Type*} [CommRing K] (q : K)
 
 /-- `B_k(q) = 1 + q² + ⋯ + q^{2(k−1)}`, the numerator of the balanced quantum integer. -/
 def qb2 (k : ℕ) : K := ∑ i ∈ Finset.range k, q ^ (2 * i)
 
 /-- The balanced quantum integer `[k]_q = q^{−(k−1)} · B_k(q)`. -/
-noncomputable def qbal (k : ℕ) : K := qb2 q k / q ^ (k - 1)
+noncomputable def qbal (k : ℕ) : K := qb2 q k * Ring.inverse (q ^ (k - 1))
 
-/-- `qbal` is the corpus's canonical `qIntBalZ` on natural indices. -/
-theorem qbal_eq_qIntBalZ (hq : q ≠ 0) (h1 : q ^ 2 ≠ 1) (k : ℕ) :
+private theorem inverse_eq_of_mul_eq_one' {x y : K} (h : x * y = 1) : Ring.inverse x = y := by
+  have hx : IsUnit x := isUnit_of_mul_eq_one _ _ h
+  calc Ring.inverse x = Ring.inverse x * (x * y) := by rw [h, mul_one]
+    _ = y := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hx, one_mul]
+
+/-- `qbal` is the corpus's canonical `qIntBalZ` on natural indices (`q` and `q² − 1` units). -/
+theorem qbal_eq_qIntBalZ (hq : IsUnit q) (h1 : IsUnit (q ^ 2 - 1)) (k : ℕ) :
     qbal q k = QOU.QInteger.qIntBalZ q (k : ℤ) := by
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · simp [qbal, qb2]
@@ -101,34 +107,35 @@ theorem qbal_eq_qIntBalZ (hq : q ≠ 0) (h1 : q ^ 2 ≠ 1) (k : ℕ) :
     geom_sum_mul _ _
   have hs : qb2 q (j + 1) = ∑ i ∈ Finset.range (j + 1), (q ^ 2) ^ i := by
     simp only [qb2, ← pow_mul]
-  have hq21 : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr h1
-  have hqq : q - q⁻¹ ≠ 0 := by
-    intro h
-    apply hq21
-    have : q * (q - q⁻¹) = q ^ 2 - 1 := by field_simp
-    rw [← this, h, mul_zero]
-  rw [qbal, QOU.QInteger.qIntBalZ_def, hs, show j + 1 - 1 = j by omega]
-  rw [div_eq_div_iff (pow_ne_zero _ hq) hqq]
-  have hz : q ^ ((↑(j + 1) : ℤ)) - q ^ (-(↑(j + 1) : ℤ)) =
-      ((q ^ 2) ^ (j + 1) - 1) / q ^ (j + 1) := by
-    rw [zpow_neg, zpow_natCast]
-    field_simp
-    ring
-  rw [hz, ← hgeom]
-  field_simp
-  ring
+  have hu : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hAB : q ^ j * Ring.inverse q ^ j = 1 := by rw [← mul_pow, hu, one_pow]
+  have hI := Ring.mul_inverse_cancel _ h1
+  have hinv : Ring.inverse (q - Ring.inverse q) = q * Ring.inverse (q ^ 2 - 1) :=
+    inverse_eq_of_mul_eq_one' (by linear_combination hI - Ring.inverse (q ^ 2 - 1) * hu)
+  have hz1 : QOU.QInteger.ringZpow q ((j + 1 : ℕ) : ℤ) = q ^ (j + 1) := by
+    unfold QOU.QInteger.ringZpow
+    rw [if_pos (by omega), Int.toNat_natCast]
+  have hz2 : QOU.QInteger.ringZpow q (-((j + 1 : ℕ) : ℤ)) = Ring.inverse q ^ (j + 1) := by
+    unfold QOU.QInteger.ringZpow
+    rw [if_neg (by omega), neg_neg, Int.toNat_natCast]
+  rw [qbal, QOU.QInteger.qIntBalZ, hz1, hz2, hs, show j + 1 - 1 = j by omega, ← Ring.inverse_pow,
+    hinv]
+  generalize Ring.inverse (q ^ 2 - 1) = I at *
+  generalize (∑ i ∈ Finset.range (j + 1), (q ^ 2) ^ i) = G at *
+  generalize Ring.inverse q = u at *
+  linear_combination (-G * u ^ j) * hI + u ^ j * I * hgeom + q ^ j * q ^ 2 * I * hAB + u ^ j * I * hu
 
 /-- `dim_q(λ) = [n]_q! / ∏ [h]_q`, for a partition of `n` given by its list of hook lengths. -/
 noncomputable def dimq (n : ℕ) (hooks : List ℕ) : K :=
-  (((List.range n).map (· + 1)).map (qbal q)).prod / (hooks.map (qbal q)).prod
+  (((List.range n).map (· + 1)).map (qbal q)).prod * Ring.inverse (hooks.map (qbal q)).prod
 
 variable {q}
 
-theorem pow_mul_qbal (hq : q ≠ 0) (k : ℕ) : q ^ (k - 1) * qbal q k = qb2 q k := by
-  rw [qbal, mul_div_cancel₀ _ (pow_ne_zero _ hq)]
+theorem pow_mul_qbal (hq : IsUnit q) (k : ℕ) : q ^ (k - 1) * qbal q k = qb2 q k := by
+  rw [qbal, mul_left_comm, Ring.mul_inverse_cancel _ (hq.pow _), mul_one]
 
 /-- Clearing the `q`-powers of a product of balanced brackets. -/
-theorem pow_mul_prod_qbal (hq : q ≠ 0) (ls : List ℕ) :
+theorem pow_mul_prod_qbal (hq : IsUnit q) (ls : List ℕ) :
     q ^ (ls.map (· - 1)).sum * (ls.map (qbal q)).prod = (ls.map (qb2 q)).prod := by
   induction ls with
   | nil => simp
@@ -139,22 +146,27 @@ theorem pow_mul_prod_qbal (hq : q ≠ 0) (ls : List ℕ) :
 
 /-- **A division-free certificate for `dim_q`.**  If `[n]!_B = G · ∏_h B_h` as polynomials in `q`
 (`B_k = 1 + q² + ⋯`), then `q^e · dim_q = G`, where `e = Σ_{k ≤ n}(k−1) − Σ_h (h−1)`. -/
-theorem dimq_eq (hq : q ≠ 0) {n : ℕ} {hs : List ℕ} (hBs : ∀ h ∈ hs, qb2 q h ≠ 0) (e : ℕ) (G : K)
-    (nums : List ℕ) (hnum : (List.range n).map (· + 1) = nums)
+theorem dimq_eq (hq : IsUnit q) {n : ℕ} {hs : List ℕ} (hBs : ∀ h ∈ hs, IsUnit (qb2 q h)) (e : ℕ)
+    (G : K) (nums : List ℕ) (hnum : (List.range n).map (· + 1) = nums)
     (he : e + (hs.map (· - 1)).sum = (nums.map (· - 1)).sum)
     (hpoly : (nums.map (qb2 q)).prod = G * (hs.map (qb2 q)).prod) :
     q ^ e * dimq q n hs = G := by
   have hA := pow_mul_prod_qbal hq nums
   have hB := pow_mul_prod_qbal hq hs
-  have hBne : (hs.map (qb2 q)).prod ≠ 0 :=
-    List.prod_ne_zero (by simp only [List.mem_map, not_exists, not_and]; exact fun h hh heq => hBs h hh heq)
-  have hden : (hs.map (qbal q)).prod ≠ 0 := by
-    intro h0; rw [h0, mul_zero] at hB; exact hBne hB.symm
-  rw [dimq, hnum, mul_div_assoc', div_eq_iff hden]
-  apply mul_left_cancel₀ (pow_ne_zero (hs.map (· - 1)).sum hq)
-  have e1 : q ^ (hs.map (· - 1)).sum * (q ^ e * (nums.map (qbal q)).prod)
+  have hBu : IsUnit (hs.map (qb2 q)).prod :=
+    (List.prod_isUnit_iff (M := K)).mpr (by
+      simp only [List.mem_map, forall_exists_index, and_imp]
+      rintro _ h hh rfl; exact hBs h hh)
+  have hden : IsUnit (hs.map (qbal q)).prod := by
+    rw [← hB] at hBu; exact isUnit_of_mul_isUnit_right hBu
+  rw [dimq, hnum]
+  apply (hq.pow (hs.map (· - 1)).sum).mul_left_cancel
+  apply hden.mul_right_cancel
+  have e1 : q ^ (hs.map (· - 1)).sum * (q ^ e * ((nums.map (qbal q)).prod *
+        Ring.inverse (hs.map (qbal q)).prod)) * (hs.map (qbal q)).prod
       = q ^ (nums.map (· - 1)).sum * (nums.map (qbal q)).prod := by
-    rw [← he, pow_add]; ring
+    rw [← he, pow_add, mul_assoc, mul_assoc, mul_assoc, mul_assoc,
+      Ring.inverse_mul_cancel _ hden, mul_one]; ring
   rw [e1, hA, hpoly, ← hB]
   ring
 
@@ -187,7 +199,7 @@ theorem partitionsList_length :
 
 section Derivation2
 
-variable {K : Type*} [Field K] (q : K)
+variable {K : Type*} [CommRing K] (q : K)
 
 /-- `S(n) = Σ_{λ ⊢ n} dim_q(λ)`. -/
 noncomputable def S (n : ℕ) : K := (((partitionsList n).map hooksOf).map (dimq q n)).sum
@@ -207,14 +219,14 @@ theorem S_1 : S q 1 = 1 := by
 theorem hookTable_2 : (partitionsList 2).map hooksOf =
     [[2, 1], [2, 1]] := by decide
 
-theorem dimq_2_0 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 2 → qb2 q k ≠ 0) :
+theorem dimq_2_0 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 2 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 2 [2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_2_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 2 → qb2 q k ≠ 0) :
+theorem dimq_2_1 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 2 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 2 [2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2] (by decide) (by decide)
@@ -222,7 +234,7 @@ theorem dimq_2_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 2 → qb2 q k ≠
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
 set_option maxHeartbeats 8000000 in
-theorem S_2_0 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 2 → qb2 q k ≠ 0) :
+theorem S_2_0 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 2 → IsUnit (qb2 q k)) :
     q ^ 0 * S q 2 = q ^ 0 * (1)
       + q ^ 0 * (1) := by
   rw [S, hookTable_2]
@@ -235,21 +247,21 @@ theorem S_2_0 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 2 → qb2 q k ≠ 0)
 theorem hookTable_3 : (partitionsList 3).map hooksOf =
     [[3, 2, 1], [3, 1, 1], [3, 2, 1]] := by decide
 
-theorem dimq_3_0 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 3 → qb2 q k ≠ 0) :
+theorem dimq_3_0 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 3 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 3 [3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_3_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 3 → qb2 q k ≠ 0) :
+theorem dimq_3_1 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 3 → IsUnit (qb2 q k)) :
     q ^ 1 * dimq q 3 [3, 1, 1] = 1 + q ^ 2 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 1 _
     [1, 2, 3] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_3_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 3 → qb2 q k ≠ 0) :
+theorem dimq_3_2 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 3 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 3 [3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3] (by decide) (by decide)
@@ -257,7 +269,7 @@ theorem dimq_3_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 3 → qb2 q k ≠
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
 set_option maxHeartbeats 8000000 in
-theorem S_3_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 3 → qb2 q k ≠ 0) :
+theorem S_3_1 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 3 → IsUnit (qb2 q k)) :
     q ^ 1 * S q 3 = q ^ 1 * (1)
       + q ^ 0 * (1 + q ^ 2)
       + q ^ 1 * (1) := by
@@ -272,35 +284,35 @@ theorem S_3_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 3 → qb2 q k ≠ 0)
 theorem hookTable_4 : (partitionsList 4).map hooksOf =
     [[4, 3, 2, 1], [4, 1, 2, 1], [3, 2, 2, 1], [4, 2, 1, 1], [4, 3, 2, 1]] := by decide
 
-theorem dimq_4_0 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 4 → qb2 q k ≠ 0) :
+theorem dimq_4_0 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 4 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 4 [4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_4_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 4 → qb2 q k ≠ 0) :
+theorem dimq_4_1 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 4 → IsUnit (qb2 q k)) :
     q ^ 2 * dimq q 4 [4, 1, 2, 1] = 1 + q ^ 2 + q ^ 4 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 2 _
     [1, 2, 3, 4] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_4_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 4 → qb2 q k ≠ 0) :
+theorem dimq_4_2 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 4 → IsUnit (qb2 q k)) :
     q ^ 2 * dimq q 4 [3, 2, 2, 1] = 1 + q ^ 4 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 2 _
     [1, 2, 3, 4] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_4_3 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 4 → qb2 q k ≠ 0) :
+theorem dimq_4_3 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 4 → IsUnit (qb2 q k)) :
     q ^ 2 * dimq q 4 [4, 2, 1, 1] = 1 + q ^ 2 + q ^ 4 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 2 _
     [1, 2, 3, 4] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_4_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 4 → qb2 q k ≠ 0) :
+theorem dimq_4_4 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 4 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 4 [4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4] (by decide) (by decide)
@@ -308,7 +320,7 @@ theorem dimq_4_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 4 → qb2 q k ≠
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
 set_option maxHeartbeats 8000000 in
-theorem S_4_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 4 → qb2 q k ≠ 0) :
+theorem S_4_2 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 4 → IsUnit (qb2 q k)) :
     q ^ 2 * S q 4 = q ^ 2 * (1)
       + q ^ 0 * (1 + q ^ 2 + q ^ 4)
       + q ^ 0 * (1 + q ^ 4)
@@ -327,49 +339,49 @@ theorem S_4_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 4 → qb2 q k ≠ 0)
 theorem hookTable_5 : (partitionsList 5).map hooksOf =
     [[5, 4, 3, 2, 1], [5, 1, 3, 2, 1], [4, 2, 3, 1, 1], [5, 2, 1, 2, 1], [4, 3, 1, 2, 1], [5, 3, 2, 1, 1], [5, 4, 3, 2, 1]] := by decide
 
-theorem dimq_5_0 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0) :
+theorem dimq_5_0 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 5 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 5 [5, 4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4, 5] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_5_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0) :
+theorem dimq_5_1 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 5 → IsUnit (qb2 q k)) :
     q ^ 3 * dimq q 5 [5, 1, 3, 2, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 3 _
     [1, 2, 3, 4, 5] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_5_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0) :
+theorem dimq_5_2 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 5 → IsUnit (qb2 q k)) :
     q ^ 4 * dimq q 5 [4, 2, 3, 1, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 4 _
     [1, 2, 3, 4, 5] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_5_3 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0) :
+theorem dimq_5_3 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 5 → IsUnit (qb2 q k)) :
     q ^ 4 * dimq q 5 [5, 2, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + q ^ 6 + q ^ 8 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 4 _
     [1, 2, 3, 4, 5] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_5_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0) :
+theorem dimq_5_4 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 5 → IsUnit (qb2 q k)) :
     q ^ 4 * dimq q 5 [4, 3, 1, 2, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 4 _
     [1, 2, 3, 4, 5] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_5_5 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0) :
+theorem dimq_5_5 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 5 → IsUnit (qb2 q k)) :
     q ^ 3 * dimq q 5 [5, 3, 2, 1, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 3 _
     [1, 2, 3, 4, 5] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_5_6 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0) :
+theorem dimq_5_6 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 5 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 5 [5, 4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4, 5] (by decide) (by decide)
@@ -377,7 +389,7 @@ theorem dimq_5_6 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
 set_option maxHeartbeats 8000000 in
-theorem S_5_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0) :
+theorem S_5_4 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 5 → IsUnit (qb2 q k)) :
     q ^ 4 * S q 5 = q ^ 4 * (1)
       + q ^ 1 * (1 + q ^ 2 + q ^ 4 + q ^ 6)
       + q ^ 0 * (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8)
@@ -400,77 +412,77 @@ theorem S_5_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0)
 theorem hookTable_6 : (partitionsList 6).map hooksOf =
     [[6, 5, 4, 3, 2, 1], [6, 1, 4, 3, 2, 1], [5, 2, 4, 1, 2, 1], [4, 3, 3, 2, 2, 1], [6, 2, 1, 3, 2, 1], [5, 3, 1, 3, 1, 1], [4, 3, 2, 3, 2, 1], [6, 3, 2, 1, 2, 1], [5, 4, 2, 1, 2, 1], [6, 4, 3, 2, 1, 1], [6, 5, 4, 3, 2, 1]] := by decide
 
-theorem dimq_6_0 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_0 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 6 [6, 5, 4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_6_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_1 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 4 * dimq q 6 [6, 1, 4, 3, 2, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 4 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_6_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_2 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 6 * dimq q 6 [5, 2, 4, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + q ^ 6 + 2 * q ^ 8 + q ^ 10 + q ^ 12 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 6 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_6_3 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_3 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 6 * dimq q 6 [4, 3, 3, 2, 2, 1] = 1 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 12 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 6 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_6_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_4 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 6 * dimq q 6 [6, 2, 1, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 2 * q ^ 8 + q ^ 10 + q ^ 12 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 6 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_6_5 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_5 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 7 * dimq q 6 [5, 3, 1, 3, 1, 1] = 1 + 2 * q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 3 * q ^ 8 + 2 * q ^ 10 + 2 * q ^ 12 + q ^ 14 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 7 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_6_6 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_6 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 6 * dimq q 6 [4, 3, 2, 3, 2, 1] = 1 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 12 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 6 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_6_7 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_7 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 6 * dimq q 6 [6, 3, 2, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 2 * q ^ 8 + q ^ 10 + q ^ 12 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 6 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_6_8 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_8 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 6 * dimq q 6 [5, 4, 2, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + q ^ 6 + 2 * q ^ 8 + q ^ 10 + q ^ 12 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 6 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_6_9 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_9 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 4 * dimq q 6 [6, 4, 3, 2, 1, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 4 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_6_10 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem dimq_6_10 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 6 [6, 5, 4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4, 5, 6] (by decide) (by decide)
@@ -478,7 +490,7 @@ theorem dimq_6_10 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k �
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
 set_option maxHeartbeats 8000000 in
-theorem S_6_7 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem S_6_7 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 7 * S q 6 = q ^ 7 * (1)
       + q ^ 3 * (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8)
       + q ^ 1 * (1 + q ^ 2 + 2 * q ^ 4 + q ^ 6 + 2 * q ^ 8 + q ^ 10 + q ^ 12)
@@ -509,105 +521,105 @@ theorem S_6_7 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0)
 theorem hookTable_7 : (partitionsList 7).map hooksOf =
     [[7, 6, 5, 4, 3, 2, 1], [7, 1, 5, 4, 3, 2, 1], [6, 2, 5, 1, 3, 2, 1], [5, 3, 4, 2, 3, 1, 1], [7, 2, 1, 4, 3, 2, 1], [6, 3, 1, 4, 1, 2, 1], [5, 4, 1, 3, 2, 2, 1], [5, 3, 2, 4, 2, 1, 1], [7, 3, 2, 1, 3, 2, 1], [6, 4, 2, 1, 3, 1, 1], [5, 4, 3, 1, 3, 2, 1], [7, 4, 3, 2, 1, 2, 1], [6, 5, 3, 2, 1, 2, 1], [7, 5, 4, 3, 2, 1, 1], [7, 6, 5, 4, 3, 2, 1]] := by decide
 
-theorem dimq_7_0 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_0 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 7 [7, 6, 5, 4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_1 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 5 * dimq q 7 [7, 1, 5, 4, 3, 2, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 5 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_2 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 8 * dimq q 7 [6, 2, 5, 1, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 2 * q ^ 8 + 2 * q ^ 10 + 2 * q ^ 12 + q ^ 14 + q ^ 16 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 8 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_3 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_3 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 9 * dimq q 7 [5, 3, 4, 2, 3, 1, 1] = 1 + q ^ 2 + q ^ 4 + 2 * q ^ 6 + 2 * q ^ 8 + 2 * q ^ 10 + 2 * q ^ 12 + q ^ 14 + q ^ 16 + q ^ 18 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 9 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_4 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 8 * dimq q 7 [7, 2, 1, 4, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 2 * q ^ 10 + 2 * q ^ 12 + q ^ 14 + q ^ 16 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 8 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_5 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_5 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 10 * dimq q 7 [6, 3, 1, 4, 1, 2, 1] = 1 + 2 * q ^ 2 + 3 * q ^ 4 + 4 * q ^ 6 + 5 * q ^ 8 + 5 * q ^ 10 + 5 * q ^ 12 + 4 * q ^ 14 + 3 * q ^ 16 + 2 * q ^ 18 + q ^ 20 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 10 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_6 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_6 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 10 * dimq q 7 [5, 4, 1, 3, 2, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 3 * q ^ 12 + 2 * q ^ 14 + 2 * q ^ 16 + q ^ 18 + q ^ 20 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 10 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_7 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_7 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 10 * dimq q 7 [5, 3, 2, 4, 2, 1, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 3 * q ^ 12 + 2 * q ^ 14 + 2 * q ^ 16 + q ^ 18 + q ^ 20 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 10 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_8 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_8 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 9 * dimq q 7 [7, 3, 2, 1, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 3 * q ^ 12 + 2 * q ^ 14 + q ^ 16 + q ^ 18 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 9 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_9 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_9 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 10 * dimq q 7 [6, 4, 2, 1, 3, 1, 1] = 1 + 2 * q ^ 2 + 3 * q ^ 4 + 4 * q ^ 6 + 5 * q ^ 8 + 5 * q ^ 10 + 5 * q ^ 12 + 4 * q ^ 14 + 3 * q ^ 16 + 2 * q ^ 18 + q ^ 20 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 10 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_10 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_10 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 9 * dimq q 7 [5, 4, 3, 1, 3, 2, 1] = 1 + q ^ 2 + q ^ 4 + 2 * q ^ 6 + 2 * q ^ 8 + 2 * q ^ 10 + 2 * q ^ 12 + q ^ 14 + q ^ 16 + q ^ 18 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 9 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_11 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_11 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 8 * dimq q 7 [7, 4, 3, 2, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 2 * q ^ 10 + 2 * q ^ 12 + q ^ 14 + q ^ 16 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 8 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_12 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_12 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 8 * dimq q 7 [6, 5, 3, 2, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 2 * q ^ 8 + 2 * q ^ 10 + 2 * q ^ 12 + q ^ 14 + q ^ 16 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 8 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_13 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_13 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 5 * dimq q 7 [7, 5, 4, 3, 2, 1, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 5 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_7_14 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem dimq_7_14 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 7 [7, 6, 5, 4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4, 5, 6, 7] (by decide) (by decide)
@@ -615,7 +627,7 @@ theorem dimq_7_14 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k �
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
 set_option maxHeartbeats 8000000 in
-theorem S_7_10 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem S_7_10 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 10 * S q 7 = q ^ 10 * (1)
       + q ^ 5 * (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10)
       + q ^ 2 * (1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 2 * q ^ 8 + 2 * q ^ 10 + 2 * q ^ 12 + q ^ 14 + q ^ 16)
@@ -654,154 +666,154 @@ theorem S_7_10 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0
 theorem hookTable_8 : (partitionsList 8).map hooksOf =
     [[8, 7, 6, 5, 4, 3, 2, 1], [8, 1, 6, 5, 4, 3, 2, 1], [7, 2, 6, 1, 4, 3, 2, 1], [6, 3, 5, 2, 4, 1, 2, 1], [5, 4, 4, 3, 3, 2, 2, 1], [8, 2, 1, 5, 4, 3, 2, 1], [7, 3, 1, 5, 1, 3, 2, 1], [6, 4, 1, 4, 2, 3, 1, 1], [6, 3, 2, 5, 2, 1, 2, 1], [5, 4, 2, 4, 3, 1, 2, 1], [8, 3, 2, 1, 4, 3, 2, 1], [7, 4, 2, 1, 4, 1, 2, 1], [6, 5, 2, 1, 3, 2, 2, 1], [6, 4, 3, 1, 4, 2, 1, 1], [5, 4, 3, 2, 4, 3, 2, 1], [8, 4, 3, 2, 1, 3, 2, 1], [7, 5, 3, 2, 1, 3, 1, 1], [6, 5, 4, 2, 1, 3, 2, 1], [8, 5, 4, 3, 2, 1, 2, 1], [7, 6, 4, 3, 2, 1, 2, 1], [8, 6, 5, 4, 3, 2, 1, 1], [8, 7, 6, 5, 4, 3, 2, 1]] := by decide
 
-theorem dimq_8_0 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_0 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 8 [8, 7, 6, 5, 4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_1 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 6 * dimq q 8 [8, 1, 6, 5, 4, 3, 2, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10 + q ^ 12 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 6 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_2 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 10 * dimq q 8 [7, 2, 6, 1, 4, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 2 * q ^ 10 + 3 * q ^ 12 + 2 * q ^ 14 + 2 * q ^ 16 + q ^ 18 + q ^ 20 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 10 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_3 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_3 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 12 * dimq q 8 [6, 3, 5, 2, 4, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 4 * q ^ 12 + 3 * q ^ 14 + 3 * q ^ 16 + 2 * q ^ 18 + 2 * q ^ 20 + q ^ 22 + q ^ 24 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 12 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_4 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 12 * dimq q 8 [5, 4, 4, 3, 3, 2, 2, 1] = 1 + q ^ 4 + q ^ 6 + 2 * q ^ 8 + q ^ 10 + 2 * q ^ 12 + q ^ 14 + 2 * q ^ 16 + q ^ 18 + q ^ 20 + q ^ 24 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 12 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_5 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_5 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 10 * dimq q 8 [8, 2, 1, 5, 4, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 3 * q ^ 12 + 2 * q ^ 14 + 2 * q ^ 16 + q ^ 18 + q ^ 20 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 10 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_6 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_6 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 13 * dimq q 8 [7, 3, 1, 5, 1, 3, 2, 1] = 1 + 2 * q ^ 2 + 3 * q ^ 4 + 5 * q ^ 6 + 6 * q ^ 8 + 7 * q ^ 10 + 8 * q ^ 12 + 8 * q ^ 14 + 7 * q ^ 16 + 6 * q ^ 18 + 5 * q ^ 20 + 3 * q ^ 22 + 2 * q ^ 24 + q ^ 26 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 13 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_7 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_7 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 14 * dimq q 8 [6, 4, 1, 4, 2, 3, 1, 1] = 1 + 2 * q ^ 2 + 3 * q ^ 4 + 4 * q ^ 6 + 6 * q ^ 8 + 7 * q ^ 10 + 8 * q ^ 12 + 8 * q ^ 14 + 8 * q ^ 16 + 7 * q ^ 18 + 6 * q ^ 20 + 4 * q ^ 22 + 3 * q ^ 24 + 2 * q ^ 26 + q ^ 28 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 14 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_8 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_8 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 14 * dimq q 8 [6, 3, 2, 5, 2, 1, 2, 1] = 1 + q ^ 2 + 3 * q ^ 4 + 3 * q ^ 6 + 5 * q ^ 8 + 5 * q ^ 10 + 7 * q ^ 12 + 6 * q ^ 14 + 7 * q ^ 16 + 5 * q ^ 18 + 5 * q ^ 20 + 3 * q ^ 22 + 3 * q ^ 24 + q ^ 26 + q ^ 28 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 14 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_9 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_9 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 14 * dimq q 8 [5, 4, 2, 4, 3, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 4 * q ^ 8 + 4 * q ^ 10 + 5 * q ^ 12 + 4 * q ^ 14 + 5 * q ^ 16 + 4 * q ^ 18 + 4 * q ^ 20 + 2 * q ^ 22 + 2 * q ^ 24 + q ^ 26 + q ^ 28 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 14 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_10 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_10 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 12 * dimq q 8 [8, 3, 2, 1, 4, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 4 * q ^ 8 + 4 * q ^ 10 + 5 * q ^ 12 + 4 * q ^ 14 + 4 * q ^ 16 + 3 * q ^ 18 + 2 * q ^ 20 + q ^ 22 + q ^ 24 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 12 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_11 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_11 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 14 * dimq q 8 [7, 4, 2, 1, 4, 1, 2, 1] = 1 + 2 * q ^ 2 + 4 * q ^ 4 + 5 * q ^ 6 + 8 * q ^ 8 + 9 * q ^ 10 + 11 * q ^ 12 + 10 * q ^ 14 + 11 * q ^ 16 + 9 * q ^ 18 + 8 * q ^ 20 + 5 * q ^ 22 + 4 * q ^ 24 + 2 * q ^ 26 + q ^ 28 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 14 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_12 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_12 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 14 * dimq q 8 [6, 5, 2, 1, 3, 2, 2, 1] = 1 + q ^ 2 + 3 * q ^ 4 + 3 * q ^ 6 + 5 * q ^ 8 + 5 * q ^ 10 + 7 * q ^ 12 + 6 * q ^ 14 + 7 * q ^ 16 + 5 * q ^ 18 + 5 * q ^ 20 + 3 * q ^ 22 + 3 * q ^ 24 + q ^ 26 + q ^ 28 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 14 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_13 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_13 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 14 * dimq q 8 [6, 4, 3, 1, 4, 2, 1, 1] = 1 + 2 * q ^ 2 + 3 * q ^ 4 + 4 * q ^ 6 + 6 * q ^ 8 + 7 * q ^ 10 + 8 * q ^ 12 + 8 * q ^ 14 + 8 * q ^ 16 + 7 * q ^ 18 + 6 * q ^ 20 + 4 * q ^ 22 + 3 * q ^ 24 + 2 * q ^ 26 + q ^ 28 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 14 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_14 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_14 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 12 * dimq q 8 [5, 4, 3, 2, 4, 3, 2, 1] = 1 + q ^ 4 + q ^ 6 + 2 * q ^ 8 + q ^ 10 + 2 * q ^ 12 + q ^ 14 + 2 * q ^ 16 + q ^ 18 + q ^ 20 + q ^ 24 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 12 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_15 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_15 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 12 * dimq q 8 [8, 4, 3, 2, 1, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 4 * q ^ 8 + 4 * q ^ 10 + 5 * q ^ 12 + 4 * q ^ 14 + 4 * q ^ 16 + 3 * q ^ 18 + 2 * q ^ 20 + q ^ 22 + q ^ 24 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 12 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_16 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_16 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 13 * dimq q 8 [7, 5, 3, 2, 1, 3, 1, 1] = 1 + 2 * q ^ 2 + 3 * q ^ 4 + 5 * q ^ 6 + 6 * q ^ 8 + 7 * q ^ 10 + 8 * q ^ 12 + 8 * q ^ 14 + 7 * q ^ 16 + 6 * q ^ 18 + 5 * q ^ 20 + 3 * q ^ 22 + 2 * q ^ 24 + q ^ 26 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 13 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_17 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_17 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 12 * dimq q 8 [6, 5, 4, 2, 1, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 4 * q ^ 12 + 3 * q ^ 14 + 3 * q ^ 16 + 2 * q ^ 18 + 2 * q ^ 20 + q ^ 22 + q ^ 24 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 12 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_18 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_18 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 10 * dimq q 8 [8, 5, 4, 3, 2, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 3 * q ^ 12 + 2 * q ^ 14 + 2 * q ^ 16 + q ^ 18 + q ^ 20 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 10 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_19 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_19 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 10 * dimq q 8 [7, 6, 4, 3, 2, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 2 * q ^ 10 + 3 * q ^ 12 + 2 * q ^ 14 + 2 * q ^ 16 + q ^ 18 + q ^ 20 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 10 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_20 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_20 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 6 * dimq q 8 [8, 6, 5, 4, 3, 2, 1, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10 + q ^ 12 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 6 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_8_21 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem dimq_8_21 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 8 [8, 7, 6, 5, 4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4, 5, 6, 7, 8] (by decide) (by decide)
@@ -809,7 +821,7 @@ theorem dimq_8_21 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k �
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
 set_option maxHeartbeats 8000000 in
-theorem S_8_14 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem S_8_14 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 14 * S q 8 = q ^ 14 * (1)
       + q ^ 8 * (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10 + q ^ 12)
       + q ^ 4 * (1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 2 * q ^ 10 + 3 * q ^ 12 + 2 * q ^ 14 + 2 * q ^ 16 + q ^ 18 + q ^ 20)
@@ -862,210 +874,210 @@ theorem S_8_14 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0
 theorem hookTable_9 : (partitionsList 9).map hooksOf =
     [[9, 8, 7, 6, 5, 4, 3, 2, 1], [9, 1, 7, 6, 5, 4, 3, 2, 1], [8, 2, 7, 1, 5, 4, 3, 2, 1], [7, 3, 6, 2, 5, 1, 3, 2, 1], [6, 4, 5, 3, 4, 2, 3, 1, 1], [9, 2, 1, 6, 5, 4, 3, 2, 1], [8, 3, 1, 6, 1, 4, 3, 2, 1], [7, 4, 1, 5, 2, 4, 1, 2, 1], [6, 5, 1, 4, 3, 3, 2, 2, 1], [7, 3, 2, 6, 2, 1, 3, 2, 1], [6, 4, 2, 5, 3, 1, 3, 1, 1], [5, 4, 3, 4, 3, 2, 3, 2, 1], [9, 3, 2, 1, 5, 4, 3, 2, 1], [8, 4, 2, 1, 5, 1, 3, 2, 1], [7, 5, 2, 1, 4, 2, 3, 1, 1], [7, 4, 3, 1, 5, 2, 1, 2, 1], [6, 5, 3, 1, 4, 3, 1, 2, 1], [6, 4, 3, 2, 5, 3, 2, 1, 1], [9, 4, 3, 2, 1, 4, 3, 2, 1], [8, 5, 3, 2, 1, 4, 1, 2, 1], [7, 6, 3, 2, 1, 3, 2, 2, 1], [7, 5, 4, 2, 1, 4, 2, 1, 1], [6, 5, 4, 3, 1, 4, 3, 2, 1], [9, 5, 4, 3, 2, 1, 3, 2, 1], [8, 6, 4, 3, 2, 1, 3, 1, 1], [7, 6, 5, 3, 2, 1, 3, 2, 1], [9, 6, 5, 4, 3, 2, 1, 2, 1], [8, 7, 5, 4, 3, 2, 1, 2, 1], [9, 7, 6, 5, 4, 3, 2, 1, 1], [9, 8, 7, 6, 5, 4, 3, 2, 1]] := by decide
 
-theorem dimq_9_0 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_0 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 9 [9, 8, 7, 6, 5, 4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_1 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_1 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 7 * dimq q 9 [9, 1, 7, 6, 5, 4, 3, 2, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10 + q ^ 12 + q ^ 14 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 7 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_2 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 12 * dimq q 9 [8, 2, 7, 1, 5, 4, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 3 * q ^ 12 + 3 * q ^ 14 + 3 * q ^ 16 + 2 * q ^ 18 + 2 * q ^ 20 + q ^ 22 + q ^ 24 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 12 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_3 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_3 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 15 * dimq q 9 [7, 3, 6, 2, 5, 1, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 3 * q ^ 8 + 4 * q ^ 10 + 5 * q ^ 12 + 5 * q ^ 14 + 5 * q ^ 16 + 5 * q ^ 18 + 4 * q ^ 20 + 3 * q ^ 22 + 3 * q ^ 24 + 2 * q ^ 26 + q ^ 28 + q ^ 30 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 15 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_4 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 16 * dimq q 9 [6, 4, 5, 3, 4, 2, 3, 1, 1] = 1 + q ^ 2 + q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 4 * q ^ 12 + 4 * q ^ 14 + 4 * q ^ 16 + 4 * q ^ 18 + 4 * q ^ 20 + 3 * q ^ 22 + 3 * q ^ 24 + 2 * q ^ 26 + q ^ 28 + q ^ 30 + q ^ 32 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 16 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_5 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_5 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 12 * dimq q 9 [9, 2, 1, 6, 5, 4, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 4 * q ^ 12 + 3 * q ^ 14 + 3 * q ^ 16 + 2 * q ^ 18 + 2 * q ^ 20 + q ^ 22 + q ^ 24 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 12 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_6 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_6 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 16 * dimq q 9 [8, 3, 1, 6, 1, 4, 3, 2, 1] = 1 + 2 * q ^ 2 + 3 * q ^ 4 + 5 * q ^ 6 + 7 * q ^ 8 + 8 * q ^ 10 + 10 * q ^ 12 + 11 * q ^ 14 + 11 * q ^ 16 + 11 * q ^ 18 + 10 * q ^ 20 + 8 * q ^ 22 + 7 * q ^ 24 + 5 * q ^ 26 + 3 * q ^ 28 + 2 * q ^ 30 + q ^ 32 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 16 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_7 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_7 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 18 * dimq q 9 [7, 4, 1, 5, 2, 4, 1, 2, 1] = 1 + 2 * q ^ 2 + 4 * q ^ 4 + 5 * q ^ 6 + 8 * q ^ 8 + 10 * q ^ 10 + 13 * q ^ 12 + 14 * q ^ 14 + 16 * q ^ 16 + 16 * q ^ 18 + 16 * q ^ 20 + 14 * q ^ 22 + 13 * q ^ 24 + 10 * q ^ 26 + 8 * q ^ 28 + 5 * q ^ 30 + 4 * q ^ 32 + 2 * q ^ 34 + q ^ 36 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 18 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_8 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_8 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 18 * dimq q 9 [6, 5, 1, 4, 3, 3, 2, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 4 * q ^ 8 + 5 * q ^ 10 + 7 * q ^ 12 + 7 * q ^ 14 + 8 * q ^ 16 + 8 * q ^ 18 + 8 * q ^ 20 + 7 * q ^ 22 + 7 * q ^ 24 + 5 * q ^ 26 + 4 * q ^ 28 + 3 * q ^ 30 + 2 * q ^ 32 + q ^ 34 + q ^ 36 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 18 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_9 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_9 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 18 * dimq q 9 [7, 3, 2, 6, 2, 1, 3, 2, 1] = 1 + q ^ 2 + 3 * q ^ 4 + 4 * q ^ 6 + 6 * q ^ 8 + 7 * q ^ 10 + 10 * q ^ 12 + 10 * q ^ 14 + 12 * q ^ 16 + 12 * q ^ 18 + 12 * q ^ 20 + 10 * q ^ 22 + 10 * q ^ 24 + 7 * q ^ 26 + 6 * q ^ 28 + 4 * q ^ 30 + 3 * q ^ 32 + q ^ 34 + q ^ 36 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 18 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_10 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_10 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 19 * dimq q 9 [6, 4, 2, 5, 3, 1, 3, 1, 1] = 1 + 2 * q ^ 2 + 3 * q ^ 4 + 5 * q ^ 6 + 7 * q ^ 8 + 9 * q ^ 10 + 12 * q ^ 12 + 14 * q ^ 14 + 15 * q ^ 16 + 16 * q ^ 18 + 16 * q ^ 20 + 15 * q ^ 22 + 14 * q ^ 24 + 12 * q ^ 26 + 9 * q ^ 28 + 7 * q ^ 30 + 5 * q ^ 32 + 3 * q ^ 34 + 2 * q ^ 36 + q ^ 38 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 19 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_11 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_11 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 18 * dimq q 9 [5, 4, 3, 4, 3, 2, 3, 2, 1] = 1 + q ^ 4 + 2 * q ^ 6 + 2 * q ^ 8 + 2 * q ^ 10 + 4 * q ^ 12 + 3 * q ^ 14 + 4 * q ^ 16 + 4 * q ^ 18 + 4 * q ^ 20 + 3 * q ^ 22 + 4 * q ^ 24 + 2 * q ^ 26 + 2 * q ^ 28 + 2 * q ^ 30 + q ^ 32 + q ^ 36 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 18 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_12 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_12 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 15 * dimq q 9 [9, 3, 2, 1, 5, 4, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 4 * q ^ 8 + 5 * q ^ 10 + 6 * q ^ 12 + 6 * q ^ 14 + 6 * q ^ 16 + 6 * q ^ 18 + 5 * q ^ 20 + 4 * q ^ 22 + 3 * q ^ 24 + 2 * q ^ 26 + q ^ 28 + q ^ 30 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 15 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_13 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_13 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 18 * dimq q 9 [8, 4, 2, 1, 5, 1, 3, 2, 1] = 1 + 2 * q ^ 2 + 4 * q ^ 4 + 6 * q ^ 6 + 9 * q ^ 8 + 12 * q ^ 10 + 15 * q ^ 12 + 17 * q ^ 14 + 19 * q ^ 16 + 19 * q ^ 18 + 19 * q ^ 20 + 17 * q ^ 22 + 15 * q ^ 24 + 12 * q ^ 26 + 9 * q ^ 28 + 6 * q ^ 30 + 4 * q ^ 32 + 2 * q ^ 34 + q ^ 36 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 18 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_14 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_14 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 19 * dimq q 9 [7, 5, 2, 1, 4, 2, 3, 1, 1] = 1 + 2 * q ^ 2 + 4 * q ^ 4 + 6 * q ^ 6 + 9 * q ^ 8 + 12 * q ^ 10 + 15 * q ^ 12 + 18 * q ^ 14 + 20 * q ^ 16 + 21 * q ^ 18 + 21 * q ^ 20 + 20 * q ^ 22 + 18 * q ^ 24 + 15 * q ^ 26 + 12 * q ^ 28 + 9 * q ^ 30 + 6 * q ^ 32 + 4 * q ^ 34 + 2 * q ^ 36 + q ^ 38 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 19 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_15 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_15 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 19 * dimq q 9 [7, 4, 3, 1, 5, 2, 1, 2, 1] = 1 + 2 * q ^ 2 + 4 * q ^ 4 + 6 * q ^ 6 + 9 * q ^ 8 + 12 * q ^ 10 + 15 * q ^ 12 + 18 * q ^ 14 + 20 * q ^ 16 + 21 * q ^ 18 + 21 * q ^ 20 + 20 * q ^ 22 + 18 * q ^ 24 + 15 * q ^ 26 + 12 * q ^ 28 + 9 * q ^ 30 + 6 * q ^ 32 + 4 * q ^ 34 + 2 * q ^ 36 + q ^ 38 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 19 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_16 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_16 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 19 * dimq q 9 [6, 5, 3, 1, 4, 3, 1, 2, 1] = 1 + 2 * q ^ 2 + 3 * q ^ 4 + 5 * q ^ 6 + 7 * q ^ 8 + 9 * q ^ 10 + 12 * q ^ 12 + 14 * q ^ 14 + 15 * q ^ 16 + 16 * q ^ 18 + 16 * q ^ 20 + 15 * q ^ 22 + 14 * q ^ 24 + 12 * q ^ 26 + 9 * q ^ 28 + 7 * q ^ 30 + 5 * q ^ 32 + 3 * q ^ 34 + 2 * q ^ 36 + q ^ 38 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 19 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_17 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_17 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 18 * dimq q 9 [6, 4, 3, 2, 5, 3, 2, 1, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 4 * q ^ 8 + 5 * q ^ 10 + 7 * q ^ 12 + 7 * q ^ 14 + 8 * q ^ 16 + 8 * q ^ 18 + 8 * q ^ 20 + 7 * q ^ 22 + 7 * q ^ 24 + 5 * q ^ 26 + 4 * q ^ 28 + 3 * q ^ 30 + 2 * q ^ 32 + q ^ 34 + q ^ 36 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 18 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_18 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_18 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 16 * dimq q 9 [9, 4, 3, 2, 1, 4, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 5 * q ^ 8 + 5 * q ^ 10 + 7 * q ^ 12 + 7 * q ^ 14 + 8 * q ^ 16 + 7 * q ^ 18 + 7 * q ^ 20 + 5 * q ^ 22 + 5 * q ^ 24 + 3 * q ^ 26 + 2 * q ^ 28 + q ^ 30 + q ^ 32 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 16 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_19 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_19 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 18 * dimq q 9 [8, 5, 3, 2, 1, 4, 1, 2, 1] = 1 + 2 * q ^ 2 + 4 * q ^ 4 + 6 * q ^ 6 + 9 * q ^ 8 + 12 * q ^ 10 + 15 * q ^ 12 + 17 * q ^ 14 + 19 * q ^ 16 + 19 * q ^ 18 + 19 * q ^ 20 + 17 * q ^ 22 + 15 * q ^ 24 + 12 * q ^ 26 + 9 * q ^ 28 + 6 * q ^ 30 + 4 * q ^ 32 + 2 * q ^ 34 + q ^ 36 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 18 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_20 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_20 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 18 * dimq q 9 [7, 6, 3, 2, 1, 3, 2, 2, 1] = 1 + q ^ 2 + 3 * q ^ 4 + 4 * q ^ 6 + 6 * q ^ 8 + 7 * q ^ 10 + 10 * q ^ 12 + 10 * q ^ 14 + 12 * q ^ 16 + 12 * q ^ 18 + 12 * q ^ 20 + 10 * q ^ 22 + 10 * q ^ 24 + 7 * q ^ 26 + 6 * q ^ 28 + 4 * q ^ 30 + 3 * q ^ 32 + q ^ 34 + q ^ 36 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 18 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_21 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_21 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 18 * dimq q 9 [7, 5, 4, 2, 1, 4, 2, 1, 1] = 1 + 2 * q ^ 2 + 4 * q ^ 4 + 5 * q ^ 6 + 8 * q ^ 8 + 10 * q ^ 10 + 13 * q ^ 12 + 14 * q ^ 14 + 16 * q ^ 16 + 16 * q ^ 18 + 16 * q ^ 20 + 14 * q ^ 22 + 13 * q ^ 24 + 10 * q ^ 26 + 8 * q ^ 28 + 5 * q ^ 30 + 4 * q ^ 32 + 2 * q ^ 34 + q ^ 36 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 18 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_22 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_22 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 16 * dimq q 9 [6, 5, 4, 3, 1, 4, 3, 2, 1] = 1 + q ^ 2 + q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 4 * q ^ 12 + 4 * q ^ 14 + 4 * q ^ 16 + 4 * q ^ 18 + 4 * q ^ 20 + 3 * q ^ 22 + 3 * q ^ 24 + 2 * q ^ 26 + q ^ 28 + q ^ 30 + q ^ 32 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 16 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_23 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_23 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 15 * dimq q 9 [9, 5, 4, 3, 2, 1, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 4 * q ^ 8 + 5 * q ^ 10 + 6 * q ^ 12 + 6 * q ^ 14 + 6 * q ^ 16 + 6 * q ^ 18 + 5 * q ^ 20 + 4 * q ^ 22 + 3 * q ^ 24 + 2 * q ^ 26 + q ^ 28 + q ^ 30 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 15 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_24 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_24 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 16 * dimq q 9 [8, 6, 4, 3, 2, 1, 3, 1, 1] = 1 + 2 * q ^ 2 + 3 * q ^ 4 + 5 * q ^ 6 + 7 * q ^ 8 + 8 * q ^ 10 + 10 * q ^ 12 + 11 * q ^ 14 + 11 * q ^ 16 + 11 * q ^ 18 + 10 * q ^ 20 + 8 * q ^ 22 + 7 * q ^ 24 + 5 * q ^ 26 + 3 * q ^ 28 + 2 * q ^ 30 + q ^ 32 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 16 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_25 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_25 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 15 * dimq q 9 [7, 6, 5, 3, 2, 1, 3, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 3 * q ^ 6 + 3 * q ^ 8 + 4 * q ^ 10 + 5 * q ^ 12 + 5 * q ^ 14 + 5 * q ^ 16 + 5 * q ^ 18 + 4 * q ^ 20 + 3 * q ^ 22 + 3 * q ^ 24 + 2 * q ^ 26 + q ^ 28 + q ^ 30 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 15 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_26 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_26 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 12 * dimq q 9 [9, 6, 5, 4, 3, 2, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 4 * q ^ 12 + 3 * q ^ 14 + 3 * q ^ 16 + 2 * q ^ 18 + 2 * q ^ 20 + q ^ 22 + q ^ 24 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 12 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_27 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_27 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 12 * dimq q 9 [8, 7, 5, 4, 3, 2, 1, 2, 1] = 1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 3 * q ^ 12 + 3 * q ^ 14 + 3 * q ^ 16 + 2 * q ^ 18 + 2 * q ^ 20 + q ^ 22 + q ^ 24 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 12 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_28 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_28 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 7 * dimq q 9 [9, 7, 6, 5, 4, 3, 2, 1, 1] = 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10 + q ^ 12 + q ^ 14 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 7 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
     (by simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, qb2,
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
-theorem dimq_9_29 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem dimq_9_29 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 0 * dimq q 9 [9, 8, 7, 6, 5, 4, 3, 2, 1] = 1 :=
   dimq_eq hq (fun h hh => hB h (by simp at hh; omega) (by simp at hh; omega)) 0 _
     [1, 2, 3, 4, 5, 6, 7, 8, 9] (by decide) (by decide)
@@ -1073,7 +1085,7 @@ theorem dimq_9_29 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k �
           Finset.sum_range_succ, Finset.sum_range_zero]; ring)
 
 set_option maxHeartbeats 8000000 in
-theorem S_9_19 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem S_9_19 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 19 * S q 9 = q ^ 19 * (1)
       + q ^ 12 * (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10 + q ^ 12 + q ^ 14)
       + q ^ 7 * (1 + q ^ 2 + 2 * q ^ 4 + 2 * q ^ 6 + 3 * q ^ 8 + 3 * q ^ 10 + 3 * q ^ 12 + 3 * q ^ 14 + 3 * q ^ 16 + 2 * q ^ 18 + 2 * q ^ 20 + q ^ 22 + q ^ 24)
@@ -1140,7 +1152,7 @@ theorem S_9_19 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0
 
 set_option maxHeartbeats 8000000 in
 /-- The cleared Habiro tail at `n = 2`, derived from the definition: `q^0 · D(2) = P_2(q)`. -/
-theorem tail_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 2 → qb2 q k ≠ 0) :
+theorem tail_2 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 2 → IsUnit (qb2 q k)) :
     q ^ 0 * D q 2 = 0 := by
   have hS00 := S_2_0 hq hB
   have hS0 := (show q ^ 0 * S q 2 = q ^ 0 * (q ^ 0 * S q 2) by ring).trans
@@ -1149,13 +1161,13 @@ theorem tail_2 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 2 → qb2 q k ≠ 0
   have hS2 : q ^ 0 * S q 0 = q ^ 0 := by rw [S_0, mul_one]
   have hb := pow_mul_qbal hq (q := q) 1
   simp only [qb2, Finset.sum_range_succ, Finset.sum_range_zero] at hb
-  apply mul_left_cancel₀ (pow_ne_zero 0 hq)
+  apply (hq.pow 0).mul_left_cancel
   rw [D, show (2 : ℕ) - 1 = 1 from rfl, show (2 : ℕ) - 2 = 0 from rfl]
   linear_combination hS0 - hS1 - (q ^ 0 * S q 0) * hb - (1) * hS2
 
 set_option maxHeartbeats 8000000 in
 /-- The cleared Habiro tail at `n = 3`, derived from the definition: `q^0 · D(3) = P_3(q)`. -/
-theorem tail_3 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 3 → qb2 q k ≠ 0) :
+theorem tail_3 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 3 → IsUnit (qb2 q k)) :
     q ^ 0 * D q 3 = 0 := by
   have hS00 := S_3_1 hq hB
   have hS0 := (show q ^ 1 * S q 3 = q ^ 0 * (q ^ 1 * S q 3) by ring).trans
@@ -1166,13 +1178,13 @@ theorem tail_3 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 3 → qb2 q k ≠ 0
   have hS2 : q ^ 0 * S q 1 = q ^ 0 := by rw [S_1, mul_one]
   have hb := pow_mul_qbal hq (q := q) 2
   simp only [qb2, Finset.sum_range_succ, Finset.sum_range_zero] at hb
-  apply mul_left_cancel₀ (pow_ne_zero 1 hq)
+  apply (hq.pow 1).mul_left_cancel
   rw [D, show (3 : ℕ) - 1 = 2 from rfl, show (3 : ℕ) - 2 = 1 from rfl]
   linear_combination hS0 - hS1 - (q ^ 0 * S q 1) * hb - (1 + q ^ 2) * hS2
 
 set_option maxHeartbeats 8000000 in
 /-- The cleared Habiro tail at `n = 4`, derived from the definition: `q^2 · D(4) = P_4(q)`. -/
-theorem tail_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 4 → qb2 q k ≠ 0) :
+theorem tail_4 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 4 → IsUnit (qb2 q k)) :
     q ^ 2 * D q 4 = 1 - q - q ^ 3 + q ^ 4 := by
   have hS00 := S_4_2 hq hB
   have hS0 := (show q ^ 2 * S q 4 = q ^ 0 * (q ^ 2 * S q 4) by ring).trans
@@ -1185,13 +1197,13 @@ theorem tail_4 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 4 → qb2 q k ≠ 0
     (congrArg (q ^ 0 * ·) hS20)
   have hb := pow_mul_qbal hq (q := q) 3
   simp only [qb2, Finset.sum_range_succ, Finset.sum_range_zero] at hb
-  apply mul_left_cancel₀ (pow_ne_zero 0 hq)
+  apply (hq.pow 0).mul_left_cancel
   rw [D, show (4 : ℕ) - 1 = 3 from rfl, show (4 : ℕ) - 2 = 2 from rfl]
   linear_combination hS0 - hS1 - (q ^ 0 * S q 2) * hb - (1 + q ^ 2 + q ^ 4) * hS2
 
 set_option maxHeartbeats 8000000 in
 /-- The cleared Habiro tail at `n = 5`, derived from the definition: `q^4 · D(5) = P_5(q)`. -/
-theorem tail_5 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0) :
+theorem tail_5 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 5 → IsUnit (qb2 q k)) :
     q ^ 4 * D q 5 = 2 - 2 * q ^ 2 - 2 * q ^ 6 + 2 * q ^ 8 := by
   have hS00 := S_5_4 hq hB
   have hS0 := (show q ^ 4 * S q 5 = q ^ 0 * (q ^ 4 * S q 5) by ring).trans
@@ -1204,13 +1216,13 @@ theorem tail_5 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 5 → qb2 q k ≠ 0
     (congrArg (q ^ 0 * ·) hS20)
   have hb := pow_mul_qbal hq (q := q) 4
   simp only [qb2, Finset.sum_range_succ, Finset.sum_range_zero] at hb
-  apply mul_left_cancel₀ (pow_ne_zero 0 hq)
+  apply (hq.pow 0).mul_left_cancel
   rw [D, show (5 : ℕ) - 1 = 4 from rfl, show (5 : ℕ) - 2 = 3 from rfl]
   linear_combination hS0 - hS1 - (q ^ 1 * S q 3) * hb - (1 + q ^ 2 + q ^ 4 + q ^ 6) * hS2
 
 set_option maxHeartbeats 8000000 in
 /-- The cleared Habiro tail at `n = 6`, derived from the definition: `q^7 · D(6) = P_6(q)`. -/
-theorem tail_6 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0) :
+theorem tail_6 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 6 → IsUnit (qb2 q k)) :
     q ^ 7 * D q 6 = 1 + 3 * q + 2 * q ^ 2 - 4 * q ^ 3 - q ^ 5 + q ^ 6 - 4 * q ^ 7 + q ^ 8 - q ^ 9 - 4 * q ^ 11 + 2 * q ^ 12 + 3 * q ^ 13 + q ^ 14 := by
   have hS00 := S_6_7 hq hB
   have hS0 := (show q ^ 7 * S q 6 = q ^ 0 * (q ^ 7 * S q 6) by ring).trans
@@ -1223,13 +1235,13 @@ theorem tail_6 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 6 → qb2 q k ≠ 0
     (congrArg (q ^ 1 * ·) hS20)
   have hb := pow_mul_qbal hq (q := q) 5
   simp only [qb2, Finset.sum_range_succ, Finset.sum_range_zero] at hb
-  apply mul_left_cancel₀ (pow_ne_zero 0 hq)
+  apply (hq.pow 0).mul_left_cancel
   rw [D, show (6 : ℕ) - 1 = 5 from rfl, show (6 : ℕ) - 2 = 4 from rfl]
   linear_combination hS0 - hS1 - (q ^ 3 * S q 4) * hb - (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8) * hS2
 
 set_option maxHeartbeats 8000000 in
 /-- The cleared Habiro tail at `n = 7`, derived from the definition: `q^10 · D(7) = P_7(q)`. -/
-theorem tail_7 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0) :
+theorem tail_7 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 7 → IsUnit (qb2 q k)) :
     q ^ 10 * D q 7 = 4 + 8 * q ^ 2 - 4 * q ^ 3 + 4 * q ^ 4 - 8 * q ^ 5 + 8 * q ^ 6 - 8 * q ^ 7 + 4 * q ^ 8 - 12 * q ^ 9 + 8 * q ^ 10 - 12 * q ^ 11 + 4 * q ^ 12 - 8 * q ^ 13 + 8 * q ^ 14 - 8 * q ^ 15 + 4 * q ^ 16 - 4 * q ^ 17 + 8 * q ^ 18 + 4 * q ^ 20 := by
   have hS00 := S_7_10 hq hB
   have hS0 := (show q ^ 10 * S q 7 = q ^ 0 * (q ^ 10 * S q 7) by ring).trans
@@ -1242,13 +1254,13 @@ theorem tail_7 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 7 → qb2 q k ≠ 0
     (congrArg (q ^ 1 * ·) hS20)
   have hb := pow_mul_qbal hq (q := q) 6
   simp only [qb2, Finset.sum_range_succ, Finset.sum_range_zero] at hb
-  apply mul_left_cancel₀ (pow_ne_zero 0 hq)
+  apply (hq.pow 0).mul_left_cancel
   rw [D, show (7 : ℕ) - 1 = 6 from rfl, show (7 : ℕ) - 2 = 5 from rfl]
   linear_combination hS0 - hS1 - (q ^ 5 * S q 5) * hb - (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10) * hS2
 
 set_option maxHeartbeats 8000000 in
 /-- The cleared Habiro tail at `n = 8`, derived from the definition: `q^14 · D(8) = P_8(q)`. -/
-theorem tail_8 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0) :
+theorem tail_8 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 8 → IsUnit (qb2 q k)) :
     q ^ 14 * D q 8 = 6 + q + 9 * q ^ 2 + q ^ 3 + 10 * q ^ 4 - 2 * q ^ 5 + q ^ 6 - q ^ 7 + 6 * q ^ 8 - 5 * q ^ 9 - 3 * q ^ 10 - 8 * q ^ 11 - 2 * q ^ 12 - 8 * q ^ 13 - 10 * q ^ 14 - 8 * q ^ 15 - 2 * q ^ 16 - 8 * q ^ 17 - 3 * q ^ 18 - 5 * q ^ 19 + 6 * q ^ 20 - q ^ 21 + q ^ 22 - 2 * q ^ 23 + 10 * q ^ 24 + q ^ 25 + 9 * q ^ 26 + q ^ 27 + 6 * q ^ 28 := by
   have hS00 := S_8_14 hq hB
   have hS0 := (show q ^ 14 * S q 8 = q ^ 0 * (q ^ 14 * S q 8) by ring).trans
@@ -1261,13 +1273,13 @@ theorem tail_8 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 8 → qb2 q k ≠ 0
     (congrArg (q ^ 1 * ·) hS20)
   have hb := pow_mul_qbal hq (q := q) 7
   simp only [qb2, Finset.sum_range_succ, Finset.sum_range_zero] at hb
-  apply mul_left_cancel₀ (pow_ne_zero 0 hq)
+  apply (hq.pow 0).mul_left_cancel
   rw [D, show (8 : ℕ) - 1 = 7 from rfl, show (8 : ℕ) - 2 = 6 from rfl]
   linear_combination hS0 - hS1 - (q ^ 8 * S q 6) * hb - (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10 + q ^ 12) * hS2
 
 set_option maxHeartbeats 8000000 in
 /-- The cleared Habiro tail at `n = 9`, derived from the definition: `q^19 · D(9) = P_9(q)`. -/
-theorem tail_9 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0) :
+theorem tail_9 (hq : IsUnit q) (hB : ∀ k, 1 ≤ k → k ≤ 9 → IsUnit (qb2 q k)) :
     q ^ 19 * D q 9 = 4 + 9 * q + 4 * q ^ 2 + 14 * q ^ 3 + 4 * q ^ 4 + 22 * q ^ 5 - 4 * q ^ 6 + 25 * q ^ 7 - 12 * q ^ 8 + 30 * q ^ 9 - 24 * q ^ 10 + 38 * q ^ 11 - 40 * q ^ 12 + 34 * q ^ 13 - 52 * q ^ 14 + 33 * q ^ 15 - 64 * q ^ 16 + 33 * q ^ 17 - 72 * q ^ 18 + 36 * q ^ 19 - 72 * q ^ 20 + 33 * q ^ 21 - 64 * q ^ 22 + 33 * q ^ 23 - 52 * q ^ 24 + 34 * q ^ 25 - 40 * q ^ 26 + 38 * q ^ 27 - 24 * q ^ 28 + 30 * q ^ 29 - 12 * q ^ 30 + 25 * q ^ 31 - 4 * q ^ 32 + 22 * q ^ 33 + 4 * q ^ 34 + 14 * q ^ 35 + 4 * q ^ 36 + 9 * q ^ 37 + 4 * q ^ 38 := by
   have hS00 := S_9_19 hq hB
   have hS0 := (show q ^ 19 * S q 9 = q ^ 0 * (q ^ 19 * S q 9) by ring).trans
@@ -1280,7 +1292,7 @@ theorem tail_9 (hq : q ≠ 0) (hB : ∀ k, 1 ≤ k → k ≤ 9 → qb2 q k ≠ 0
     (congrArg (q ^ 2 * ·) hS20)
   have hb := pow_mul_qbal hq (q := q) 8
   simp only [qb2, Finset.sum_range_succ, Finset.sum_range_zero] at hb
-  apply mul_left_cancel₀ (pow_ne_zero 0 hq)
+  apply (hq.pow 0).mul_left_cancel
   rw [D, show (9 : ℕ) - 1 = 8 from rfl, show (9 : ℕ) - 2 = 7 from rfl]
   linear_combination hS0 - hS1 - (q ^ 12 * S q 7) * hb - (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 + q ^ 10 + q ^ 12 + q ^ 14) * hS2
 
@@ -1373,7 +1385,7 @@ noncomputable def P4 : ℤ[X] :=
   1 - X - X ^ 3 + X ^ 4
 
 set_option maxHeartbeats 4000000 in
-theorem P4_map_eval {K : Type*} [Field K] (q : K) :
+theorem P4_map_eval {K : Type*} [CommRing K] (q : K) :
     (P4.map (Int.castRingHom K)).eval q = 1 - q - q ^ 3 + q ^ 4 := by
   simp only [P4, Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
     Polynomial.map_X, Polynomial.map_ofNat, Polynomial.map_one, Polynomial.map_neg,
@@ -1385,7 +1397,7 @@ noncomputable def P5 : ℤ[X] :=
   2 - 2 * X ^ 2 - 2 * X ^ 6 + 2 * X ^ 8
 
 set_option maxHeartbeats 4000000 in
-theorem P5_map_eval {K : Type*} [Field K] (q : K) :
+theorem P5_map_eval {K : Type*} [CommRing K] (q : K) :
     (P5.map (Int.castRingHom K)).eval q = 2 - 2 * q ^ 2 - 2 * q ^ 6 + 2 * q ^ 8 := by
   simp only [P5, Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
     Polynomial.map_X, Polynomial.map_ofNat, Polynomial.map_one, Polynomial.map_neg,
@@ -1397,7 +1409,7 @@ noncomputable def P6 : ℤ[X] :=
   1 + 3 * X + 2 * X ^ 2 - 4 * X ^ 3 - X ^ 5 + X ^ 6 - 4 * X ^ 7 + X ^ 8 - X ^ 9 - 4 * X ^ 11 + 2 * X ^ 12 + 3 * X ^ 13 + X ^ 14
 
 set_option maxHeartbeats 4000000 in
-theorem P6_map_eval {K : Type*} [Field K] (q : K) :
+theorem P6_map_eval {K : Type*} [CommRing K] (q : K) :
     (P6.map (Int.castRingHom K)).eval q = 1 + 3 * q + 2 * q ^ 2 - 4 * q ^ 3 - q ^ 5 + q ^ 6 - 4 * q ^ 7 + q ^ 8 - q ^ 9 - 4 * q ^ 11 + 2 * q ^ 12 + 3 * q ^ 13 + q ^ 14 := by
   simp only [P6, Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
     Polynomial.map_X, Polynomial.map_ofNat, Polynomial.map_one, Polynomial.map_neg,
@@ -1409,7 +1421,7 @@ noncomputable def P7 : ℤ[X] :=
   4 + 8 * X ^ 2 - 4 * X ^ 3 + 4 * X ^ 4 - 8 * X ^ 5 + 8 * X ^ 6 - 8 * X ^ 7 + 4 * X ^ 8 - 12 * X ^ 9 + 8 * X ^ 10 - 12 * X ^ 11 + 4 * X ^ 12 - 8 * X ^ 13 + 8 * X ^ 14 - 8 * X ^ 15 + 4 * X ^ 16 - 4 * X ^ 17 + 8 * X ^ 18 + 4 * X ^ 20
 
 set_option maxHeartbeats 4000000 in
-theorem P7_map_eval {K : Type*} [Field K] (q : K) :
+theorem P7_map_eval {K : Type*} [CommRing K] (q : K) :
     (P7.map (Int.castRingHom K)).eval q = 4 + 8 * q ^ 2 - 4 * q ^ 3 + 4 * q ^ 4 - 8 * q ^ 5 + 8 * q ^ 6 - 8 * q ^ 7 + 4 * q ^ 8 - 12 * q ^ 9 + 8 * q ^ 10 - 12 * q ^ 11 + 4 * q ^ 12 - 8 * q ^ 13 + 8 * q ^ 14 - 8 * q ^ 15 + 4 * q ^ 16 - 4 * q ^ 17 + 8 * q ^ 18 + 4 * q ^ 20 := by
   simp only [P7, Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
     Polynomial.map_X, Polynomial.map_ofNat, Polynomial.map_one, Polynomial.map_neg,
@@ -1421,7 +1433,7 @@ noncomputable def P8 : ℤ[X] :=
   6 + X + 9 * X ^ 2 + X ^ 3 + 10 * X ^ 4 - 2 * X ^ 5 + X ^ 6 - X ^ 7 + 6 * X ^ 8 - 5 * X ^ 9 - 3 * X ^ 10 - 8 * X ^ 11 - 2 * X ^ 12 - 8 * X ^ 13 - 10 * X ^ 14 - 8 * X ^ 15 - 2 * X ^ 16 - 8 * X ^ 17 - 3 * X ^ 18 - 5 * X ^ 19 + 6 * X ^ 20 - X ^ 21 + X ^ 22 - 2 * X ^ 23 + 10 * X ^ 24 + X ^ 25 + 9 * X ^ 26 + X ^ 27 + 6 * X ^ 28
 
 set_option maxHeartbeats 4000000 in
-theorem P8_map_eval {K : Type*} [Field K] (q : K) :
+theorem P8_map_eval {K : Type*} [CommRing K] (q : K) :
     (P8.map (Int.castRingHom K)).eval q = 6 + q + 9 * q ^ 2 + q ^ 3 + 10 * q ^ 4 - 2 * q ^ 5 + q ^ 6 - q ^ 7 + 6 * q ^ 8 - 5 * q ^ 9 - 3 * q ^ 10 - 8 * q ^ 11 - 2 * q ^ 12 - 8 * q ^ 13 - 10 * q ^ 14 - 8 * q ^ 15 - 2 * q ^ 16 - 8 * q ^ 17 - 3 * q ^ 18 - 5 * q ^ 19 + 6 * q ^ 20 - q ^ 21 + q ^ 22 - 2 * q ^ 23 + 10 * q ^ 24 + q ^ 25 + 9 * q ^ 26 + q ^ 27 + 6 * q ^ 28 := by
   simp only [P8, Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
     Polynomial.map_X, Polynomial.map_ofNat, Polynomial.map_one, Polynomial.map_neg,
@@ -1433,7 +1445,7 @@ noncomputable def P9 : ℤ[X] :=
   4 + 9 * X + 4 * X ^ 2 + 14 * X ^ 3 + 4 * X ^ 4 + 22 * X ^ 5 - 4 * X ^ 6 + 25 * X ^ 7 - 12 * X ^ 8 + 30 * X ^ 9 - 24 * X ^ 10 + 38 * X ^ 11 - 40 * X ^ 12 + 34 * X ^ 13 - 52 * X ^ 14 + 33 * X ^ 15 - 64 * X ^ 16 + 33 * X ^ 17 - 72 * X ^ 18 + 36 * X ^ 19 - 72 * X ^ 20 + 33 * X ^ 21 - 64 * X ^ 22 + 33 * X ^ 23 - 52 * X ^ 24 + 34 * X ^ 25 - 40 * X ^ 26 + 38 * X ^ 27 - 24 * X ^ 28 + 30 * X ^ 29 - 12 * X ^ 30 + 25 * X ^ 31 - 4 * X ^ 32 + 22 * X ^ 33 + 4 * X ^ 34 + 14 * X ^ 35 + 4 * X ^ 36 + 9 * X ^ 37 + 4 * X ^ 38
 
 set_option maxHeartbeats 4000000 in
-theorem P9_map_eval {K : Type*} [Field K] (q : K) :
+theorem P9_map_eval {K : Type*} [CommRing K] (q : K) :
     (P9.map (Int.castRingHom K)).eval q = 4 + 9 * q + 4 * q ^ 2 + 14 * q ^ 3 + 4 * q ^ 4 + 22 * q ^ 5 - 4 * q ^ 6 + 25 * q ^ 7 - 12 * q ^ 8 + 30 * q ^ 9 - 24 * q ^ 10 + 38 * q ^ 11 - 40 * q ^ 12 + 34 * q ^ 13 - 52 * q ^ 14 + 33 * q ^ 15 - 64 * q ^ 16 + 33 * q ^ 17 - 72 * q ^ 18 + 36 * q ^ 19 - 72 * q ^ 20 + 33 * q ^ 21 - 64 * q ^ 22 + 33 * q ^ 23 - 52 * q ^ 24 + 34 * q ^ 25 - 40 * q ^ 26 + 38 * q ^ 27 - 24 * q ^ 28 + 30 * q ^ 29 - 12 * q ^ 30 + 25 * q ^ 31 - 4 * q ^ 32 + 22 * q ^ 33 + 4 * q ^ 34 + 14 * q ^ 35 + 4 * q ^ 36 + 9 * q ^ 37 + 4 * q ^ 38 := by
   simp only [P9, Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
     Polynomial.map_X, Polynomial.map_ofNat, Polynomial.map_one, Polynomial.map_neg,
@@ -1850,8 +1862,8 @@ theorem cyclotomic_boundary (n : ℕ) (h2 : 2 ≤ n) (hN : n ≤ 20) :
     | (simp only [tailPoly]; exact iff_of_false P20_not_cyclo (by norm_num))
 
 /-- `tailPoly n` really is the cleared tail of the definition, for `2 ≤ n ≤ 9`. -/
-theorem tailPoly_spec {K : Type*} [Field K] {q : K} (hq : q ≠ 0) (n : ℕ) (h2 : 2 ≤ n)
-    (hN : n ≤ 9) (hB : ∀ k, 1 ≤ k → k ≤ n → qb2 q k ≠ 0) :
+theorem tailPoly_spec {K : Type*} [CommRing K] {q : K} (hq : IsUnit q) (n : ℕ) (h2 : 2 ≤ n)
+    (hN : n ≤ 9) (hB : ∀ k, 1 ≤ k → k ≤ n → IsUnit (qb2 q k)) :
     ∃ m : ℕ, q ^ m * D q n = ((tailPoly n).map (Int.castRingHom K)).eval q := by
   interval_cases n
   · refine ⟨0, ?_⟩
@@ -1866,5 +1878,14 @@ theorem tailPoly_spec {K : Type*} [Field K] {q : K} (hq : q ≠ 0) (n : ℕ) (h2
   · exact ⟨10, by rw [tail_7 hq hB]; simp only [tailPoly]; rw [P7_map_eval]⟩
   · exact ⟨14, by rw [tail_8 hq hB]; simp only [tailPoly]; rw [P8_map_eval]⟩
   · exact ⟨19, by rw [tail_9 hq hB]; simp only [tailPoly]; rw [P9_map_eval]⟩
+
+/-- **`prop:habiro-tail-cyclotomic-iff-n-le-5`.**  For `2 ≤ n ≤ 9` the Habiro tail `D(n)`,
+cleared of a power of `q`, is the integer polynomial `tailPoly n` evaluated at `q`, and that
+polynomial is `c · X^j · ∏ Φ_k` exactly when `n ≤ 5`. -/
+theorem habiro_tail_cyclotomic_iff_n_le_5 {K : Type*} [CommRing K] {q : K} (hq : IsUnit q)
+    (n : ℕ) (h2 : 2 ≤ n) (hN : n ≤ 9) (hB : ∀ k, 1 ≤ k → k ≤ n → IsUnit (qb2 q k)) :
+    (∃ m : ℕ, q ^ m * D q n = ((tailPoly n).map (Int.castRingHom K)).eval q) ∧
+      (IsCycloProduct (tailPoly n) ↔ n ≤ 5) :=
+  ⟨tailPoly_spec hq n h2 hN hB, cyclotomic_boundary n h2 (by omega)⟩
 
 end QOU.Mass.CyclotomicBoundaryCertified

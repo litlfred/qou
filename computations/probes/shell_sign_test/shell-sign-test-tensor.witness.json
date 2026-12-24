@@ -1,0 +1,85 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-13T17:39:18.865525+00:00",
+  "commitSha": "e462b42521e5e86b4f69679aba13023357235034",
+  "assertions": [
+    {
+      "name": "prediction_T1",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum T"
+    },
+    {
+      "name": "prediction_T2",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum T"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 5,
+  "computation": "shell-sign-test-tensor",
+  "scriptFile": "tensor_arm.py",
+  "scriptHash": "abe21c4b2f07",
+  "scriptCommitSha": "530978388ee07c9c0dd6acaf33af34278fcaf985",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_sign_test/tensor_arm.py",
+      "--extended"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_sign_test/tensor_arm.py --extended"
+  },
+  "description": "Addendum T: single-frequency Dirac tensor reading C_T = -2 (q0 - 1) against the corpus C and zero, extended detrend basis; AME2020 comparison only; nothing wired.",
+  "data": {
+    "scores": {
+      "ZERO": {
+        "rms_M": "12.6095",
+        "rms_O": "11.7244",
+        "rms_all": "12.0584",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "0.0"
+      },
+      "KR(C)": {
+        "rms_M": "11.9147",
+        "rms_O": "10.5863",
+        "rms_all": "11.0947",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "1.41481"
+      },
+      "KR(C_T)": {
+        "rms_M": "12.8267",
+        "rms_O": "11.8384",
+        "rms_all": "12.2121",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "0.443216"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

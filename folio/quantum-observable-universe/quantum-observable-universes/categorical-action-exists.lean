@@ -1,69 +1,135 @@
-import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
-
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Contraction
 
 /-!
-# QOU.CategoricalAction.exists — existence of the categorical action 𝒮_Φ
+# QOU.CategoricalActionExists — the categorical action is the trace, basis-free
 
-For a Lagrangian endomorphism `Φ ∈ End(A)` in a rigid monoidal category, the
-categorical action is the scalar `𝒮_Φ : 𝟙 ⟶ 𝟙` obtained as the composite
+For a finitely generated free module `M` over a commutative ring `R`, the
+coevaluation `coev_M ∈ M ⊗ M^∨` is the element that the canonical map
+`M ⊗ M^∨ → End_R(M)`, `m ⊗ f ↦ (x ↦ f(x) m)`, sends to `id_M`. That map is a
+bijection for finite free `M` (`dualTensorHomEquiv`), so `coev_M` is defined
+without choosing a basis, and it is the only element with that image.
 
-  𝒮_Φ = η_ ≫ (Φ ▷ Aᘁ) ≫ swap ≫ ε_
-
-where `(η_, ε_)` is the exact pairing exhibiting `Aᘁ` as the right dual of
-`A`, and `swap : A ⊗ Aᘁ ⟶ Aᘁ ⊗ A` is the transposition arranged by the
-`id_{Aᘁ} ⊗ Φ` factor (Definition `def:categorical-action`). This composite
-always exists (it is a morphism in `C`); the content of the existence claim
-is that it is a *well-defined* endomorphism of the unit, and it **is** the
-categorical trace `tr(Φ)` by definition.
-
-LaTeX: `\label{prop:categorical-action-exists}`
+The categorical action of `Φ ∈ End_R(M)` is `ev ∘ swap ∘ (Φ ⊗ id) ∘ coev`; the
+theorem `categorical_action_exists` shows it is the module trace of `Φ`. The
+basis formula `coev_M = Σᵢ bᵢ ⊗ bᵢ^∨` is a lemma (`coev_eq_sum_basis`), for
+every finite basis, so the earlier basis statement
+(`categorical_action_exists_of_basis`) is a corollary.
 
 ## References
 
 - [leitner2026] §2-quantum-observable-universes/categorical-action-exists
-- [kelly1982] Basic Concepts of Enriched Category Theory
-- [stolz-teichner-2012]
 -/
 
-open CategoryTheory MonoidalCategory
+namespace QOU.CategoricalActionExists
 
-namespace QOU
+open TensorProduct
 
-universe v u
+section Canonical
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
+variable (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
+  [Module.Free R M] [Module.Finite R M]
 
-/-- **Categorical action** `𝒮_Φ : 𝟙 ⟶ 𝟙` of a Lagrangian endomorphism `Φ : A ⟶ A`.
+/-- The coevaluation `coev_M ∈ M ⊗ M^∨`: the swap of the element of `M^∨ ⊗ M`
+that `dualTensorHom` sends to `id_M`. No basis is chosen. -/
+noncomputable def coev : M ⊗[R] Module.Dual R M :=
+  TensorProduct.comm R (Module.Dual R M) M ((dualTensorHomEquiv R M M).symm LinearMap.id)
 
-    `𝒮_Φ = η_ ≫ (Φ ▷ Aᘁ) ≫ swap ≫ ε_`, the composite
-    `ev_A ∘ (id_{Aᘁ} ⊗ Φ) ∘ coev_A` of the manuscript, with `swap` the
-    transposition `A ⊗ Aᘁ ⟶ Aᘁ ⊗ A` supplied alongside the pairing.
-    This is, by definition, the categorical trace `tr(Φ)`. -/
--- Ref: [kelly1982]
-noncomputable def categoricalAction {A Ad : C} [ExactPairing A Ad]
-    (Φ : A ⟶ A) (swap : A ⊗ Ad ⟶ Ad ⊗ A) : (𝟙_ C) ⟶ (𝟙_ C) :=
-  η_ A Ad ≫ (Φ ▷ Ad) ≫ swap ≫ ε_ A Ad
+variable {R M}
 
-/-- **The categorical action of the identity is the bare pairing loop.**
+/-- The categorical action `ev ∘ swap ∘ (Φ ⊗ id) ∘ coev`. -/
+noncomputable def action (Φ : Module.End R M) : R :=
+  contractLeft R M (TensorProduct.comm R M (Module.Dual R M)
+    (TensorProduct.map Φ LinearMap.id (coev R M)))
 
-    For the identity endomorphism the whiskered factor drops out, so
-    `𝒮_{𝟙} = η_ ≫ swap ≫ ε_` — the categorical trace of `𝟙`, i.e. the
-    categorical dimension of `A` relative to `swap`.
+/-- `coev_M` is sent to `id_M` by `m ⊗ f ↦ (x ↦ f(x) m)`. -/
+theorem dualTensorHom_comm_coev :
+    dualTensorHom R M M (TensorProduct.comm R M (Module.Dual R M) (coev R M)) =
+      LinearMap.id := by
+  have hcc : ∀ t : Module.Dual R M ⊗[R] M,
+      TensorProduct.comm R M (Module.Dual R M) (TensorProduct.comm R (Module.Dual R M) M t) = t := by
+    intro t
+    induction t using TensorProduct.induction_on with
+    | zero => simp
+    | tmul f m => simp
+    | add x y hx hy => simp only [map_add, hx, hy]
+  rw [coev, hcc]
+  exact (dualTensorHomEquiv R M M).apply_symm_apply LinearMap.id
 
-    **Why this statement and not "the action exists".** The previous form
-    was `∃ S : 𝟙 ⟶ 𝟙, S = categoricalAction Φ swap`, discharged by
-    `⟨categoricalAction Φ swap, rfl⟩`. Its own docstring conceded that
-    *"'exists' and 'equals tr(Φ)' hold by construction"* — which is the
-    point: `∃ S, S = e` is provable by `⟨e, rfl⟩` for any `e`, so it made
-    no claim about `categoricalAction`. Existence of a named composite is
-    not a theorem; the definition above already supplies it. This
-    replacement is falsifiable — it would fail if whiskering by `𝟙` did
-    not act as the identity. -/
--- Ref: [kelly1982]
-theorem CategoricalAction.exists {A Ad : C} [ExactPairing A Ad]
-    (swap : A ⊗ Ad ⟶ Ad ⊗ A) :
-    categoricalAction (𝟙 A) swap = η_ A Ad ≫ swap ≫ ε_ A Ad := by
-  unfold categoricalAction
-  simp
+/-- `coev_M` is the only element of `M ⊗ M^∨` sent to `id_M`. -/
+theorem eq_coev_of_dualTensorHom (t : M ⊗[R] Module.Dual R M)
+    (ht : dualTensorHom R M M (TensorProduct.comm R M (Module.Dual R M) t) = LinearMap.id) :
+    t = coev R M := by
+  apply (TensorProduct.comm R M (Module.Dual R M)).injective
+  apply (dualTensorHomEquiv R M M).injective
+  change dualTensorHom R M M _ = dualTensorHom R M M _
+  rw [ht, dualTensorHom_comm_coev]
 
-end QOU
+end Canonical
+
+section Lemmas
+
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+
+/-- Post-composing with `Φ` acts on the second tensor factor:
+`dualTensorHom ((id ⊗ Φ) t) = Φ ∘ dualTensorHom t`. -/
+theorem dualTensorHom_map_id (Φ : Module.End R M) (t : Module.Dual R M ⊗[R] M) :
+    dualTensorHom R M M (TensorProduct.map LinearMap.id Φ t) =
+      Φ ∘ₗ dualTensorHom R M M t := by
+  induction t using TensorProduct.induction_on with
+  | zero => simp
+  | tmul f m =>
+    ext x
+    simp [dualTensorHom_apply]
+  | add x y hx hy => simp [map_add, hx, hy, LinearMap.comp_add]
+
+end Lemmas
+
+section Theorem
+
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+  [Module.Free R M] [Module.Finite R M]
+
+/-- **Existence of the categorical action** (basis-free): for a finitely
+generated free module `M` and every `Φ ∈ End_R(M)`, the composite
+`ev ∘ swap ∘ (Φ ⊗ id) ∘ coev` is a scalar and equals the trace of `Φ`. -/
+theorem categorical_action_exists (Φ : Module.End R M) :
+    action Φ = LinearMap.trace R M Φ := by
+  set c := (dualTensorHomEquiv R M M).symm LinearMap.id with hc
+  have hswap : TensorProduct.comm R M (Module.Dual R M)
+      (TensorProduct.map Φ LinearMap.id (coev R M)) = TensorProduct.map LinearMap.id Φ c := by
+    rw [coev, ← hc]
+    induction c using TensorProduct.induction_on with
+    | zero => simp
+    | tmul f m => simp
+    | add x y hx hy => simp only [map_add, hx, hy]
+  have hid : dualTensorHom R M M c = LinearMap.id :=
+    (dualTensorHomEquiv R M M).apply_symm_apply LinearMap.id
+  rw [action, hswap, ← LinearMap.trace_eq_contract_apply, dualTensorHom_map_id, hid,
+    LinearMap.comp_id]
+
+/-- The coevaluation in any finite basis `(bᵢ)` with dual basis `(bᵢ^∨)`:
+`coev_M = Σᵢ bᵢ ⊗ bᵢ^∨`. -/
+theorem coev_eq_sum_basis {ι : Type*} [Fintype ι] (b : Module.Basis ι R M) :
+    coev R M = ∑ i, b i ⊗ₜ b.coord i := by
+  symm
+  apply eq_coev_of_dualTensorHom
+  ext x
+  simp only [map_sum, TensorProduct.comm_tmul, dualTensorHom_apply, LinearMap.coeFn_sum,
+    Finset.sum_apply, LinearMap.id_apply, Module.Basis.coord_apply]
+  exact b.sum_repr x
+
+/-- The basis form of the statement: with `coev_M = Σᵢ bᵢ ⊗ bᵢ^∨` for a chosen
+finite basis, the composite is the trace; in particular it does not depend on
+the basis. -/
+theorem categorical_action_exists_of_basis {ι : Type*} [Fintype ι]
+    (b : Module.Basis ι R M) (Φ : Module.End R M) :
+    contractLeft R M (TensorProduct.comm R M (Module.Dual R M)
+      (TensorProduct.map Φ LinearMap.id (∑ i, b i ⊗ₜ b.coord i))) =
+      LinearMap.trace R M Φ := by
+  rw [← coev_eq_sum_basis b]
+  exact categorical_action_exists Φ
+
+end Theorem
+
+end QOU.CategoricalActionExists

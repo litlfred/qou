@@ -27,8 +27,8 @@ export default theorem({
     "generator-volume",
     "nuclear",
   ],
-  lean: { ref: "qou:QOU.Hecke.markov_trace_product",
-    validation: "not_checked",
+  lean: { ref: "qou:QOU.MathlibExt.OcneanuTrace.MarkovTrace.tr_chainWord",
+    validation: "leanok",
   },
   uses: ["prop:generator-volume-decomposition"],
 });

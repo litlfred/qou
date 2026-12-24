@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Physical roles of the observation components",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observation"
+    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/rem-observation-photon-probe"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-observation",
   "tags": [

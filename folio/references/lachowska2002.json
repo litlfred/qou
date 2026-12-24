@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lachowska2002",
+  "type": "article",
+  "title": "On the center of the small quantum group",
+  "author": [
+    {
+      "family": "Lachowska",
+      "given": "Anna"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0107098",
+  "note": "arXiv:math/0107098"
+}

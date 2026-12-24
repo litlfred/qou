@@ -1,0 +1,118 @@
+{
+ "A": [
+  {
+   "n": 2,
+   "|G|": 6,
+   "ord_beta_Bor": 1,
+   "ord_electron": 2,
+   "|C_G(electron)|": 2,
+   "|C_G(beta_Bor)|": 6,
+   "n_order12_subgroups": 0,
+   "n_order12_inside_C_G(electron)": 0,
+   "n_order12_containing_beta_Bor": 0,
+   "element_orders_of_order12_subgroups": []
+  },
+  {
+   "n": 3,
+   "|G|": 24,
+   "ord_beta_Bor": 4,
+   "ord_electron": 4,
+   "|C_G(electron)|": 4,
+   "|C_G(beta_Bor)|": 4,
+   "n_order12_subgroups": 0,
+   "n_order12_inside_C_G(electron)": 0,
+   "n_order12_containing_beta_Bor": 0,
+   "element_orders_of_order12_subgroups": []
+  },
+  {
+   "n": 4,
+   "|G|": 48,
+   "ord_beta_Bor": 1,
+   "ord_electron": 4,
+   "|C_G(electron)|": 8,
+   "|C_G(beta_Bor)|": 48,
+   "n_order12_subgroups": 5,
+   "n_order12_inside_C_G(electron)": 0,
+   "n_order12_containing_beta_Bor": 5,
+   "element_orders_of_order12_subgroups": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     3,
+     4,
+     6
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "|G|": 144,
+   "ord_beta_Bor": 4,
+   "ord_electron": 4,
+   "|C_G(electron)|": 8,
+   "|C_G(beta_Bor)|": 24,
+   "n_order12_subgroups": 19,
+   "n_order12_inside_C_G(electron)": 0,
+   "n_order12_containing_beta_Bor": 1,
+   "element_orders_of_order12_subgroups": [
+    [
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    [
+     1,
+     2,
+     3,
+     4,
+     6,
+     12
+    ],
+    [
+     1,
+     2,
+     3,
+     6
+    ]
+   ]
+  }
+ ],
+ "B": {
+  "X(q_mu)": "11.9995522354199",
+  "X(q_p)": "12.0",
+  "dq": "1.2891358e-8",
+  "needed_slope_dC_dq": "-34733.7",
+  "candidates_at_q_p": {
+   "12(p+ + p-)": "12.0",
+   "24 p+": "13.2475645206",
+   "24 p-": "10.7524354794",
+   "12(p+^2 + p-^2)": "6.06485071805",
+   "12 [2]^-1 (q+1/q) /2": "12.0",
+   "12 (p+ - p-) [2]/[2]": "1.24756452063"
+  },
+  "candidate_minus12_at_q_p": {
+   "12(p+ + p-)": "0.0",
+   "24 p+": "1.24756",
+   "24 p-": "-1.24756",
+   "12(p+^2 + p-^2)": "-5.93515",
+   "12 [2]^-1 (q+1/q) /2": "0.0",
+   "12 (p+ - p-) [2]/[2]": "-10.7524"
+  },
+  "candidate_slope_at_q_p": {
+   "12(p+ + p-)": "0.0",
+   "24 p+": "10.6942",
+   "24 p-": "-10.6942",
+   "12(p+^2 + p-^2)": "1.11181",
+   "12 [2]^-1 (q+1/q) /2": "0.0",
+   "12 (p+ - p-) [2]/[2]": "10.6942"
+  },
+  "sigma_X_note": "sigma_X = 4.7e-5 at q_mu (rgb_twelve audit); at q_p tolerance 1e-6 used for 'equals 12'"
+ }
+}

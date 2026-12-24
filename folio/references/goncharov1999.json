@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goncharov1999",
+  "type": "article-journal",
+  "title": "Volumes of hyperbolic manifolds and mixed Tate motives",
+  "author": [
+    {
+      "family": "Goncharov",
+      "given": "Alexander B."
+    }
+  ],
+  "container-title": "Journal of the American Mathematical Society",
+  "volume": "12",
+  "issue": "2",
+  "page": "569-618",
+  "DOI": "10.1090/S0894-0347-99-00293-3",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "note": "Volumes of odd-dimensional hyperbolic manifolds as Li_n periods of mixed Tate motives."
+}

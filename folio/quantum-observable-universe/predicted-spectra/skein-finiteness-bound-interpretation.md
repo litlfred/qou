@@ -1,6 +1,6 @@
 The number of stable nuclear configurations at a given :refterm[aether parameter]{#aether-parameter} $q$ is finite. The stability boundary precisely traces the zero locus of the Skein polynomial $P_{\mathcal{N}(p,n)}(q)$.
 
-## The nuclear chart lattice
+**The nuclear chart lattice**
 
 The set of stable configurations forms a finite lattice in the $(p, n)$ plane:
 
@@ -16,11 +16,11 @@ $$
 Three boundaries constrain this lattice:
 - The beta-stability line $p^*(A)$ ([beta stability](#prop:beta-stability)). This defines the minimum-energy proton count at each $A$.
 - The Skein polynomial zero $P(q) = 0$. This defines the drip line where the Skein polynomial changes sign.
-- The shell closures ([shell closure](#prop:shell-closure-normal-form)). These form islands of enhanced stability where the palindromic Poincaré distribution maximizes binding.
+- The shell closures ([shell closure](#prop:shell-closure-normal-form)). These are read as islands of enhanced stability; the palindromic word-length histogram has been computed at $A = 4$ and $A = 6$.
 
 The lattice $\mathcal{L}(q)$ at $q = q_0$ reproduces the experimental nuclear chart. Stable isotopes cluster tightly along the valley of stability. They are anchored by magic-number shell closures at $N, Z \in \{2, 8, 20, 28, 50, 82, 126\}$.
 
-## Particle finiteness
+**Particle finiteness**
 
 The identical argument restricts elementary particles. A knot $K$ on the Bring surface ($\chi = -6$, genus $4$) must satisfy two conditions:
 

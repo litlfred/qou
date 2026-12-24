@@ -30,7 +30,7 @@
     "entanglement",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ClosureUnseen.unseen_iff",
+  "leanRef": "qou:QOU.BraidsAndKnots.ClosureUnseen.closure_unseen_subword",
   "text": "closure-unseen-subword.md",
   "provenance": "authored"
 }

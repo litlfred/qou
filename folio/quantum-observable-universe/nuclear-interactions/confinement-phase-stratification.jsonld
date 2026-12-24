@@ -29,7 +29,7 @@
     "sdp-feasibility",
     "local-constancy"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ConfinementPhaseStratification",
+  "leanRef": "qou:QOU.BraidKnot.ConfinementPhaseStratification",
   "text": "confinement-phase-stratification.md",
   "leanSource": "confinement-phase-stratification.lean",
   "provenance": "authored"

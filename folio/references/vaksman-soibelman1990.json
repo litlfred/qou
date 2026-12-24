@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vaksman-soibelman1990",
+  "type": "article-journal",
+  "title": "Algebra of functions on the quantum group SU(n+1), and odd-dimensional quantum spheres",
+  "author": [
+    {
+      "family": "Vaksman",
+      "given": "Leonid L."
+    },
+    {
+      "family": "Soibelman",
+      "given": "Yan S."
+    }
+  ],
+  "container-title": "Algebra i Analiz",
+  "volume": "2",
+  "issue": "5",
+  "page": "101-120",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "note": "Russian original: Algebra i Analiz 2(5) (1990), 101-120; English translation: Leningrad Mathematical Journal 2(5) (1991), 1023-1042. Introduces the odd-dimensional quantum spheres S_q^{2n+1} as Z-graded quantum homogeneous spaces of SU_q(n+1) (Rostov quantum sphere school, bean qou-5p5s)."
+}

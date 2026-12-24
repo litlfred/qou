@@ -493,3 +493,33 @@ theorem towerTr_shift_commutator (Y : HeckeTower R h) :
 end HSquared
 
 end QOU.LightNucleiBond
+
+/-! ### The statement of `prop:light-nuclei-a2-bond-tail`, in one declaration -/
+
+namespace QOU.LightNucleiBond
+
+/-- **`prop:light-nuclei-a2-bond-tail`.**  Over any field with `2 ≠ 0`, for every
+Markov parameter `z` and every `h`: the two free four-strand tail traces, the two
+bond terms, and the vanishing of both bond terms on `z² − h z − 1 = 0`.  The trace
+`tail` is the Markov trace on `H₄` (`tail_eq_trWord`, `isMarkovTrace_eq_trWord`);
+`protonW h 1 = V³₁ S₁ A₁ A₂ S₁ S₁`, `neutronW h 1 = V³₁ A₁ A₁ I₂ S₁ S₁` and
+`V3w h 0 = V³₀`. -/
+theorem light_nuclei_a2_bond_tail {K : Type*} [Field K] (z h : K) (h2 : (2 : K) ≠ 0) :
+    4 * tail z h (protonW h 1) =
+        -(-h^10*z + h^9*z^2 - h^9 - 5*h^8*z + 5*h^7*z^2 - 5*h^7 - 9*h^6*z + 9*h^5*z^2
+          - 9*h^5 - 5*h^4*z + 4*h^3*z^2 - 5*h^3 + h^2*z - 6*h*z^2 + 2*h - 4*z) ∧
+    4 * tail z h (neutronW h 1) =
+        -(h^2+4)*(-h^8*z + h^7*z^2 - h^7 - 3*h^6*z + 3*h^5*z^2 - 3*h^5 - 2*h^4*z
+          + 2*h^3*z^2 - 2*h^3 + h^2*z - h*z^2 + h - z) ∧
+    4 * (tail z h (protonW h 1 ++ V3w h 0) - tail z h (protonW h 1)) =
+        h^4*(z^2-h*z-1)*(-h^7+h^6*z-4*h^5+3*h^4*z-6*h^3+2*h^2*z-3*h-2*z) ∧
+    4 * (tail z h (neutronW h 1 ++ V3w h 0) - tail z h (neutronW h 1)) =
+        h^5*(h^2+1)*(h^2+4)*(h*z-h^2-1)*(z^2-h*z-1) ∧
+    (z ^ 2 - h * z - 1 = 0 →
+      tail z h (protonW h 1 ++ V3w h 0) = tail z h (protonW h 1) ∧
+        tail z h (neutronW h 1 ++ V3w h 0) = tail z h (neutronW h 1)) :=
+  ⟨proton_free z h h2, neutron_free z h h2, bond_into_proton z h h2,
+    bond_into_neutron z h h2,
+    fun hz => ⟨bond_into_proton_vanishes z h h2 hz, bond_into_neutron_vanishes z h h2 hz⟩⟩
+
+end QOU.LightNucleiBond

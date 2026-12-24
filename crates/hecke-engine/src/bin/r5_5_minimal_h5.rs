@@ -34,7 +34,7 @@ fn svec_pack(m: &[Vec<f64>]) -> Vec<f64> {
 }
 
 fn main() {
-    let q = 1.1097;
+    let q = hecke_engine::gram::Q_0; // solved proton pin (was 1.1097, 251 ppm off)
     println!("══════════════════════════════════════════════════════════════════════");
     println!("  Minimal H_5 SDP test — single free var c_e, no objective");
     println!("══════════════════════════════════════════════════════════════════════");

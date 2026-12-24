@@ -1,0 +1,1 @@
+**:defterm[Partition]{#partition}.** A partition of a natural number $n$ is a finite multiset of positive integers whose sum is $n$; written in weakly decreasing order, $\lambda = (\lambda_1 \ge \lambda_2 \ge \cdots)$, and $\lambda \vdash n$.

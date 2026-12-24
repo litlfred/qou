@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-motivic-perpetual-obstruction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:motivic-perpetual-obstruction",
+  "kind": "proof",
+  "title": "Proof of the motivic perpetual obstruction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-motivic-perpetual-obstruction",
+    "papers/quantum-observable-universe/blocks/def-motivic-galois-character"
+  ],
+  "text": "motivic-perpetual-obstruction-proof.md",
+  "provenance": "authored"
+}

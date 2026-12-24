@@ -51,7 +51,7 @@
  * folio-assistant fix (bean `qou-cite`), not a corpus one.
  */
 
-import { configureReferenceRegistry } from "../folio-assistant/cat-harness-tools/pipeline/references-registry-di";
+import { configureReferenceRegistry } from "../cat-harness-tools/pipeline/references-registry-di";
 
 const bib = await import("../folio/schema/references");
 
@@ -79,4 +79,4 @@ if (!process.argv.includes("--paper")) {
 }
 
 // Dynamic, and after configuration — see the note above.
-await import("../folio-assistant/folio-assistant-sci/pipeline/validate-references");
+await import("../folio-assistant-sci/pipeline/validate-references");

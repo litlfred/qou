@@ -1,0 +1,48 @@
+232 II, 4. Das Problem der A.
+
+Wir behandeln endlich 2, (44) und erhalten nach Subtraction geeig-
+neter Multipla von A?- F, und A- Rz:
+(AT) FR—=2A, (32A PAPA? — AA (AP + A) — 16A,A,PA,»
++ 3A,A,(A+A,N)
++ A/(—32A A? +48A,' A? —32A PA, AP— AA FAtA,
++ 14 A, A, PA — 3A PAR—A,”)
++ Ay (—32A PA? +48A,A,P—B2A A PA,—4A,2A,A,t
++ 14A,AA®— 3A RAP—A,').
+Indem wir die so gewonnenen F,, F,, F, in (39) und hierdurch in
+
+(38) eintragen, ist auch im contragredienten Falle unserer Aufgabe
+vollkommen entsprochen.
+
+$ 10. Gruppentheoretische Bedeutung von Cogredienz und
+Contragredienz.
+
+Wir kehren jetzt zu der gruppentheoretischen Frage zurück, zu
+der wir bei Beginn von $ 8 geführt wurden. Die linearen Substitu-
+tionen der B sind denen der A jedenfalls holoedrisch isomorph; es
+handelt sich also in letzter Linie um die Aufgabe, zu untersuchen, auf
+wie viel verschiedene Weisen man eine Gruppe von 60 Ikosaedersub-
+stitutionen:
+
+(48) UT DE FF
+
+holoedrisch isomorph sich selbst zuordnen kann. Zwei Arten dieser
+Zuordnung sind durch Cogredienz und Contragredienz gegeben; wir
+wollen zeigen, dass auf sie alle anderen im Wesentlichen zurück-
+kommen.
+
+Ich muss dabei von vorneherein sagen, welche Umordnungen von
+(48) als unwesentlich betrachtet werden sollen. Es sind diejenigen
+Umordnungen, welche im Sinne unserer früheren Erläuterungen (I, 1,
+8 2) durch Transformation entstehen, welche also Y; je durch V’-1y,V’
+ersetzen, unter V’ eine beliebige Operation von (48) verstanden. Bei
+den Anwendungen, die wir zu machen haben, können wir nämlich
+eine solche Umordnung immer als blosse Aenderung des Coordinaten-
+systems deuten. Man ersetze die Variable 2, die den Ikosaedersub-
+stitutionen (48) unterworfen wird, durch 2’ = V’(z), so wird an Stelle
+der Operation Y; durchweg V’-!YV;V’ treten. Analog, wenn wir die
+Y; als die ternären Substitutionen unserer A,, A,, A, deuten.
+
+Wir recurriren jetzt, indem wir uns vornehmen, wiederholt das
+gerade formulirte „Transformationsprineip“ zu verwenden, auf die Er-
+zeugung der Ikosaedergruppe aus zwei Operationen $ und 7’, von
+denen die erste die Periode 5, die zweite die Periode 2 besitzt (I, 1,

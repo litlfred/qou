@@ -1,0 +1,322 @@
+[
+ {
+  "file": "computations/probes/mixed_cluster_count_probe.py",
+  "line": 144,
+  "lit": "13.5598",
+  "sig": 6,
+  "dps": 30,
+  "class": "D"
+ },
+ {
+  "file": "computations/m_sym_error_budget.py",
+  "line": 54,
+  "lit": "931.49410372",
+  "sig": 11,
+  "dps": 60,
+  "class": "R"
+ },
+ {
+  "file": "computations/probes/repulsive_strength_from_network/network_conductance_probe.py",
+  "line": 47,
+  "lit": "2.987793",
+  "sig": 7,
+  "dps": 40,
+  "class": "D"
+ },
+ {
+  "file": "computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py",
+  "line": 367,
+  "lit": "0.661657",
+  "sig": 6,
+  "dps": 95,
+  "class": "L"
+ },
+ {
+  "file": "computations/probes/takata_twist_knot_colored_jones_probe.py",
+  "line": 220,
+  "lit": "1.16116273813391007312872008056",
+  "sig": 30,
+  "dps": 60,
+  "class": "D"
+ },
+ {
+  "file": "computations/probes/the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe.py",
+  "line": 162,
+  "lit": "0.752702113",
+  "sig": 9,
+  "dps": 40,
+  "class": "L"
+ },
+ {
+  "file": "computations/qbeta/qbeta_dladder_ecalle_phib_resummation.py",
+  "line": 88,
+  "lit": "-0.03945936",
+  "sig": 7,
+  "dps": 60,
+  "class": "D"
+ },
+ {
+  "file": "computations/probes/input_alignment_averaging/input_alignment_round2_probe.py",
+  "line": 71,
+  "lit": "1.15231061899392",
+  "sig": 15,
+  "dps": 40,
+  "class": "D"
+ },
+ {
+  "file": "computations/probes/type_b_higgs_pole_split_probe.py",
+  "line": 769,
+  "lit": "0.22987316284847097994",
+  "sig": 20,
+  "dps": 95,
+  "class": "L"
+ },
+ {
+  "file": "computations/qbeta/qbeta_dladder_ecalle_phib_resummation.py",
+  "line": 88,
+  "lit": "0.00968298",
+  "sig": 6,
+  "dps": 60,
+  "class": "D"
+ },
+ {
+  "file": "computations/mass_table_comprehensive.py",
+  "line": 198,
+  "lit": "2.22452",
+  "sig": 6,
+  "dps": 85,
+  "class": "R"
+ },
+ {
+  "file": "computations/probes/allpairs_decay_turnover_exclusion_probe.py",
+  "line": 319,
+  "lit": "0.1218526500000021",
+  "sig": 16,
+  "dps": 50,
+  "class": "L"
+ },
+ {
+  "file": "computations/deltalambda/helium_four_body_cluster_probe.py",
+  "line": 114,
+  "lit": "13.0316",
+  "sig": 6,
+  "dps": 30,
+  "class": "R"
+ },
+ {
+  "file": "computations/probes/xq_habiro_2param_probe.py",
+  "line": 61,
+  "lit": "137.035999084",
+  "sig": 12,
+  "dps": 60,
+  "class": "R"
+ },
+ {
+  "file": "computations/probes/bond_stiffness_at_d/bond_stiffness_probe.py",
+  "line": 30,
+  "lit": "1.4746198",
+  "sig": 8,
+  "dps": 50,
+  "class": "D"
+ },
+ {
+  "file": "computations/eightfold_way/kaon_pion_selection_and_completeness_probe.py",
+  "line": 384,
+  "lit": "2808.391",
+  "sig": 7,
+  "dps": 95,
+  "class": "R"
+ },
+ {
+  "file": "computations/probes/uniform_bond_limit_saturation/light_end_orbit_entropy_probe.py",
+  "line": 60,
+  "lit": "-0.0014388708415464",
+  "sig": 14,
+  "dps": 50,
+  "class": "D"
+ },
+ {
+  "file": "computations/probes/coulomb_cell_radius_routes/coulomb_cell_radius_routes_probe.py",
+  "line": 51,
+  "lit": "0.156476",
+  "sig": 6,
+  "dps": 50,
+  "class": "R"
+ },
+ {
+  "file": "computations/chemistry/row2_coulson_bent_probe.py",
+  "line": 228,
+  "lit": "90.2500",
+  "sig": 6,
+  "dps": 95,
+  "class": "L"
+ },
+ {
+  "file": "computations/probes/binding_physics_readings/binding_physics_readings_probe.py",
+  "line": 125,
+  "lit": "1.29333",
+  "sig": 6,
+  "dps": 50,
+  "class": "D"
+ },
+ {
+  "file": "computations/standard_model/ckm_full_3gen_jarlskog_probe.py",
+  "line": 489,
+  "lit": "0.999118",
+  "sig": 6,
+  "dps": 95,
+  "class": "L"
+ },
+ {
+  "file": "computations/probes/xq_habiro_derivative_probe2.py",
+  "line": 16,
+  "lit": "137.035999084",
+  "sig": 12,
+  "dps": 50,
+  "class": "R"
+ },
+ {
+  "file": "computations/lambda_scale_derivation_probes_123.py",
+  "line": 60,
+  "lit": "1115.683",
+  "sig": 7,
+  "dps": 100,
+  "class": "R"
+ },
+ {
+  "file": "computations/qbeta/qbeta_ladder_uniform_coefficient_bound_probe.py",
+  "line": 137,
+  "lit": "12.8676",
+  "sig": 6,
+  "dps": 60,
+  "class": "L"
+ },
+ {
+  "file": "computations/probes/twisted_torsion_gap_exploration_probe.py",
+  "line": 121,
+  "lit": "1.32472",
+  "sig": 6,
+  "dps": 95,
+  "class": "L"
+ },
+ {
+  "file": "computations/qbeta/qbeta_c3_imq_linear_response_probe.py",
+  "line": 70,
+  "lit": "1.1099785827513808075916690956107688798744991218736",
+  "sig": 50,
+  "dps": 70,
+  "class": "L"
+ },
+ {
+  "file": "computations/probes/pn_writhe_is_not_an_exponent_probe.py",
+  "line": 276,
+  "lit": "28.2957",
+  "sig": 6,
+  "dps": 50,
+  "class": "R"
+ },
+ {
+  "file": "computations/probes/qmobius_contact_tower_borel_action_probe.py",
+  "line": 69,
+  "lit": "13.094774926381671947",
+  "sig": 20,
+  "dps": 80,
+  "class": "D"
+ },
+ {
+  "file": "computations/qbeta/gap_a4_numeric_search.py",
+  "line": 27,
+  "lit": "105.6583755",
+  "sig": 10,
+  "dps": 60,
+  "class": "R"
+ },
+ {
+  "file": "computations/mass_table_comprehensive.py",
+  "line": 205,
+  "lit": "224.952",
+  "sig": 6,
+  "dps": 85,
+  "class": "R"
+ },
+ {
+  "file": "computations/probes/qbeta_energy_map/qbeta_energy_map_probe.py",
+  "line": 73,
+  "lit": "0.408718179341",
+  "sig": 12,
+  "dps": 60,
+  "class": "L"
+ },
+ {
+  "file": "computations/probes/higgs_algebraic_invariants_audit_probe.py",
+  "line": 240,
+  "lit": "91.1876",
+  "sig": 6,
+  "dps": 105,
+  "class": "R"
+ },
+ {
+  "file": "computations/probes/coulomb_cell_radius_routes/coulomb_cell_radius_routes_probe.py",
+  "line": 26,
+  "lit": "0.51099895069",
+  "sig": 11,
+  "dps": 50,
+  "class": "R"
+ },
+ {
+  "file": "computations/deltalambda/deuteron_trefoil_qinvariant_closed_form_probe.py",
+  "line": 85,
+  "lit": "2.22452",
+  "sig": 6,
+  "dps": 60,
+  "class": "R"
+ },
+ {
+  "file": "computations/probes/the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py",
+  "line": 129,
+  "lit": "0.2090603219955937",
+  "sig": 16,
+  "dps": 50,
+  "class": "L"
+ },
+ {
+  "file": "computations/deltalambda/deltalambda_damping_nonmonotone_wall_probe.py",
+  "line": 68,
+  "lit": "13.0316",
+  "sig": 6,
+  "dps": 60,
+  "class": "R"
+ },
+ {
+  "file": "computations/qbeta/qbeta_y3_four_routes_probe.py",
+  "line": 15,
+  "lit": "139.57039",
+  "sig": 8,
+  "dps": 40,
+  "class": "R"
+ },
+ {
+  "file": "computations/qbeta/qbeta_c3_barodd_determined_solve_probe.py",
+  "line": 173,
+  "lit": "0.00968298",
+  "sig": 6,
+  "dps": 80,
+  "class": "D"
+ },
+ {
+  "file": "computations/mirror_pair_em_isolation_probe.py",
+  "line": 272,
+  "lit": "0.7823334093099085",
+  "sig": 16,
+  "dps": 50,
+  "class": "D"
+ },
+ {
+  "file": "computations/probes/bond_rules_length_bound/bond_rules_length_bound_probe.py",
+  "line": 238,
+  "lit": "4.2274833556290305503",
+  "sig": 20,
+  "dps": 40,
+  "class": "D"
+ }
+]

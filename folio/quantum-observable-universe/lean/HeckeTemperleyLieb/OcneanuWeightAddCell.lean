@@ -37,7 +37,7 @@ next brick and it has no two-row counterpart.
 
 ## Scope (§7c)
 
-Generic `[Field R]` — no ordering, nothing archimedean, no `ℝ`.
+Everything holds over any commutative ring. No ordering, no `ℝ`.
 
 LaTeX label: `thm:ocneanu-weight-add-cell`
 -/
@@ -46,7 +46,7 @@ namespace QOU.SchurWeyl
 
 open QOU.Mathlib YoungDiagram
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The numerator of `ocneanuWeight`, as its own object. -/
 noncomputable def ocneanuNumProd (q z : R) (mu : YoungDiagram) : R :=
@@ -56,8 +56,10 @@ noncomputable def ocneanuNumProd (q z : R) (mu : YoungDiagram) : R :=
 noncomputable def ocneanuDenProd (q : R) (mu : YoungDiagram) : R :=
   ∏ c ∈ mu.cells, (q ^ (2 * hookLength mu c) - 1)
 
+/-- The weight is the numerator over the denominator. -/
 theorem ocneanuWeight_eq_numProd_div_denProd (q z : R) (mu : YoungDiagram) :
-    ocneanuWeight q z mu = ocneanuNumProd q z mu / ocneanuDenProd q mu := rfl
+    ocneanuWeight q z mu = ocneanuNumProd q z mu * Ring.inverse (ocneanuDenProd q mu) :=
+  rfl
 
 /-- **The numerator gains exactly one factor.**  Each factor depends only on its own cell, so
 adding a cell is `Finset.prod_insert` and nothing more. -/

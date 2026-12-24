@@ -64,9 +64,6 @@ from fractions import Fraction
 
 import mpmath as mp
 
-mp.mp.dps = 60
-
-import json
 import os
 import subprocess
 
@@ -104,11 +101,17 @@ def log_q_abs(x: int, q: int) -> int:
 
 def _rat(fr: Fraction) -> dict:
     """An exact rational as both "p/q" and a 50-digit decimal (see qborel probe)."""
-    return {"exact": f"{fr.numerator}/{fr.denominator}",
-            "decimal": mp.nstr(mp.mpf(fr.numerator) / mp.mpf(fr.denominator), 50)}
+    with mp.workdps(max(60, mp.mp.dps)):
+        dec = mp.nstr(mp.mpf(fr.numerator) / mp.mpf(fr.denominator), 50)
+    return {"exact": f"{fr.numerator}/{fr.denominator}", "decimal": dec}
 
 
 def main() -> None:
+    with mp.workdps(max(60, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     a, b, prod = build_witness(Q, N)
 
     product_is_unit = prod[0] == 1 and all(v == 0 for v in prod[1:])
@@ -193,18 +196,22 @@ def main() -> None:
         "is_fit": False,
     }
     out = os.path.join(here, "cauchymul-order-cancellation-witness.witness.json")
-    with open(out, "w") as fh:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, fh, indent=2)
-        fh.write("\n")
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"witness -> {os.path.relpath(out)}")
 
 

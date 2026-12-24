@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yang2015icosahedron",
+  "type": "article",
+  "title": "Icosahedron, exceptional singularities and modular forms",
+  "author": [
+    {
+      "family": "Yang",
+      "given": "Lei"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "number": "arXiv:1511.05278",
+  "URL": "https://arxiv.org/abs/1511.05278"
+}

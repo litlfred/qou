@@ -1,0 +1,23 @@
+octahedra 4 0
+octahedra 8 1
+octahedra 16 4
+octahedra 40 16
+octahedra 56 22
+octahedra 208 111
+progress 0 2548
+progress 400 2548
+progress 800 2548
+progress 1200 2548
+progress 1600 2548
+progress 2000 2548
+progress 2400 2548
+production TF {"mean_pct": "3.60039", "weighted_pct": "2.12191", "mean_signed_MeV": "-9.94661", "mean_pct_A<=20": "21.7814", "mean_pct_21-59": "7.71024", "mean_pct_A>=60": "2.10559", "err_4He_pct": "-24.741", "residual_projection_MeV": {"vol": "1.7097", "surf": "-1.9684", "asym": "-9.8018", "coul": "-0.19064"}}
+one_density TF {"mean_pct": "13.0067", "weighted_pct": "13.1294", "mean_signed_MeV": "-139.253", "mean_pct_A<=20": "22.4448", "mean_pct_21-59": "11.2788", "mean_pct_A>=60": "12.8221", "err_4He_pct": "-24.291", "residual_projection_MeV": {"vol": "1.5858", "surf": "-2.3561", "asym": "-8.6186", "coul": "0.035496"}}
+production OV {"mean_pct": "3.52952", "weighted_pct": "2.2009", "mean_signed_MeV": "-2.93713", "mean_pct_A<=20": "21.8519", "mean_pct_21-59": "7.21683", "mean_pct_A>=60": "2.0927", "err_4He_pct": "-24.741", "residual_projection_MeV": {"vol": "1.7797", "surf": "-2.2131", "asym": "-10.832", "coul": "-0.19948"}}
+one_density OV {"mean_pct": "12.4224", "weighted_pct": "12.4782", "mean_signed_MeV": "-132.242", "mean_pct_A<=20": "22.441", "mean_pct_21-59": "10.7109", "mean_pct_A>=60": "12.2077", "err_4He_pct": "-24.291", "residual_projection_MeV": {"vol": "1.6562", "surf": "-2.6019", "asym": "-9.6484", "coul": "0.02663"}}
+production OV-any {"mean_pct": "7.92063", "weighted_pct": "8.51333", "mean_signed_MeV": "89.0014", "mean_pct_A<=20": "22.9501", "mean_pct_21-59": "4.21294", "mean_pct_A>=60": "7.77314", "err_4He_pct": "-24.741", "residual_projection_MeV": {"vol": "0.71795", "surf": "-0.21102", "asym": "-10.522", "coul": "-0.20348"}}
+one_density OV-any {"mean_pct": "4.98044", "weighted_pct": "4.01348", "mean_signed_MeV": "-40.263", "mean_pct_A<=20": "23.0872", "mean_pct_21-59": "6.20692", "mean_pct_A>=60": "3.93078", "err_4He_pct": "-24.291", "residual_projection_MeV": {"vol": "0.59607", "surf": "-0.60739", "asym": "-9.3273", "coul": "0.022459"}}
+production O4 {"mean_pct": "3.72406", "weighted_pct": "2.66187", "mean_signed_MeV": "8.87901", "mean_pct_A<=20": "22.5272", "mean_pct_21-59": "6.51727", "mean_pct_A>=60": "2.4013", "err_4He_pct": "-24.741", "residual_projection_MeV": {"vol": "1.8977", "surf": "-2.6252", "asym": "-12.569", "coul": "-0.21437"}}
+one_density O4 {"mean_pct": "11.4718", "weighted_pct": "11.3854", "mean_signed_MeV": "-120.424", "mean_pct_A<=20": "22.9723", "mean_pct_21-59": "9.85535", "mean_pct_A>=60": "11.1719", "err_4He_pct": "-24.291", "residual_projection_MeV": {"vol": "1.7746", "surf": "-3.0156", "asym": "-11.384", "coul": "0.011696"}}
+✓ Witness: octahedral-cells.witness.json  (1 assertions, all passed)
+/home/claude/qou/computations/probes/octahedral_cells/octahedral-cells.witness.json

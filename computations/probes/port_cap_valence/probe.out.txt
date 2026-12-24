@@ -1,0 +1,13 @@
+A=4 E=6 S=6.0 S/(3A/2)=1.0 maxL=3.0 L>3: 0/4 interior=0 P1=n/a
+A=8 E=18 S=11.7265371376 S/(3A/2)=0.97721143 maxL=3.6220311 L>3: 4/8 interior=0 P1=n/a
+A=16 E=48 S=23.533126292 S/(3A/2)=0.98054693 maxL=3.6832816 L>3: 4/16 interior=0 P1=n/a
+A=28 E=96 S=41.0879310463 S/(3A/2)=0.97828407 maxL=3.875856 L>3: 4/28 interior=0 P1=n/a
+A=40 E=150 S=59.0734773097 S/(3A/2)=0.98455796 maxL=3.4640313 L>3: 16/40 interior=0 P1=n/a
+A=56 E=222 S=82.1241118795 S/(3A/2)=0.977668 maxL=3.5611104 L>3: 24/56 interior=0 P1=n/a
+A=80 E=330 S=117.549427676 S/(3A/2)=0.97957856 maxL=3.5159949 L>3: 32/80 interior=0 P1=n/a
+A=140 E=624 S=206.848622012 S/(3A/2)=0.98499344 maxL=3.5550627 L>3: 76/140 interior=4 P1=True
+A=208 E=961 S=307.436602176 S/(3A/2)=0.98537372 maxL=3.4543679 L>3: 117/208 interior=16 P1=True
+exploratory face load
+A=16 faces=44 max edge+face port load=12.7847 mean face load=7.66384 (budget 3)
+A=80 faces=364 max edge+face port load=14.0575 mean face load=9.10365 (budget 3)
+A=208 faces=1122 max edge+face port load=14.4686 mean face load=9.8465 (budget 3)

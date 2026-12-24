@@ -32,14 +32,17 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevAsymptotic.lean
   -- Ref: [leitner2026] QOU/Knot/LobTaylorSaddle.lean
+
+Archimedean step: T2 log_kashaevProd_saddle (the log of the peak term).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
-import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle.NegTwoCl2AtFiveSixths
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
+import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle.AbsLobTaylorSaddle
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-- **The join.**  `log(kashaevProd N k)` is twice the log-sine sum, so the
 Euler–Maclaurin expansion of the latter doubles into an expansion of the

@@ -181,9 +181,11 @@ from fivetwo_saddle_values import saddle_roots  # noqa: E402
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
+# witness-copy-intentional: unexplained historical corpus saddle literal whose provenance this probe forensically tests against GGM conventions
 LEGACY_IM_V1 = mp.mpf("1.3790860299")
+# witness-copy-intentional: unexplained historical corpus saddle literal whose provenance this probe forensically tests against GGM conventions
 LEGACY_V3 = mp.mpf("-2.7580990292")
 
 EXACT_TOL = mp.mpf("1e-35")     # identity gates, at 50 dps
@@ -196,7 +198,7 @@ def saddle_V(y, branch):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     y1, y2, y3 = saddle_roots()
     V1, V2, V3 = saddle_V(y1, -1), saddle_V(y2, +1), saddle_V(y3, +1)
     shift = mp.pi ** 2 / 2
@@ -252,7 +254,27 @@ def main() -> int:
          best_trunc > mp.mpf("1e-6"),
          f"   best over N=3..59 is {mp.nstr(best_trunc, 4)}")
 
-    y_imp = mp.findroot(lambda y: mp.re(saddle_V(y, 1)) + shift - LEGACY_V3, y3)
+    # Bracketed root in the rational interval [431/1000, 450/1000] (> saddle y3 = 0.43016...)
+    # with proved sign change (sdx8)
+    _fn_r2 = lambda y: mp.re(saddle_V(y, 1)) + shift - LEGACY_V3
+    _x0, _x1 = mp.mpf(431) / 1000, mp.mpf(450) / 1000
+    _f0, _f1 = _fn_r2(_x0), _fn_r2(_x1)
+    assert (_f0 < 0 < _f1) or (_f1 < 0 < _f0), "no proved sign change on [431/1000, 450/1000]"
+    _up = _f0 < 0
+    _tol_r2 = mp.mpf(10) ** -(mp.mp.dps - 2)
+    while _x1 - _x0 > _tol_r2:
+        _m = (_x0 + _x1) / 2
+        if _m == _x0 or _m == _x1:
+            break
+        _fm = _fn_r2(_m)
+        if _fm == 0:
+            _x0 = _x1 = _m
+            break
+        if (_fm > 0) == _up:
+            _x1 = _m
+        else:
+            _x0 = _m
+    y_imp = (_x0 + _x1) / 2
     cubic_res = abs(y_imp ** 3 - 2 * y_imp ** 2 + 3 * y_imp - 1)
     gate("R2", "the root implying legacy sigma3 is NOT a cubic root",
          cubic_res > mp.mpf("1e-6"),
@@ -273,10 +295,10 @@ def main() -> int:
     print("\n  [S1] specificity controls (same shape, different cubic):")
     devs = []
     for nm, c in controls:
-        rts = mp.polyroots(c, maxsteps=300, extraprec=300)
-        r3 = next(r for r in rts if abs(mp.im(r)) < mp.mpf(10) ** (-15))
-        r1 = next(r for r in rts if mp.im(r) > 0)
-        r2 = next(r for r in rts if mp.im(r) < 0)
+        import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+        _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+        from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+        r3, r1, r2 = all_roots_mp(c)  # real, then Im > 0, then its conjugate
         s = sum(mp.re(saddle_V(y, b)) for y, b in zip([r1, r2, r3], [-1, 1, 1]))
         devs.append((nm, abs(s - tgt)))
         print(f"        {nm:16s} sum ReV = {mp.nstr(s, 15):>20s}   "

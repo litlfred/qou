@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "garcia-redondo-et-al2025-effective-resistance",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2511.10749v2.pdf",
+  "sha256": "8eb0bad4ce7c74d4b7cb4fbe4061cfddc3d7ecb29a6a954fcb78a185710ff26f"
+ },
+ "provenance": {
+  "title": "Effective resistance in simplicial complexes: generalizations and properties",
+  "year": 2025
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

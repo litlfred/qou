@@ -1,7 +1,8 @@
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
@@ -33,28 +34,42 @@ Scope: `ℚ`/field algebra; §7c does not apply. No measured value is used.
 
 namespace QOU.Nuclear.SymmetryEnergyShape
 
-/-- All-pairs bond counts: `C(Z,2)` pp, `C(N,2)` nn, `Z·N` pn, written over a field. -/
-theorem complete_graph_bonds {K : Type*} [Field K] [CharZero K] (Z N b bpn : K) :
-    b * (Z * (Z - 1) / 2 + N * (N - 1) / 2) + bpn * (Z * N)
-      = (b + bpn) * (Z + N) ^ 2 / 4 - b * (Z + N) / 2 + (b - bpn) * (N - Z) ^ 2 / 4 := by
-  field_simp
-  ring
+local notation "inv" => Ring.inverse
+
+/-- All-pairs bond counts: `C(Z,2)` pp, `C(N,2)` nn, `Z·N` pn, written over a commutative ring in
+which `2` is a unit (`inv 2 = 1/2`). -/
+theorem complete_graph_bonds {K : Type*} [CommRing K] (h2 : IsUnit (2 : K)) (Z N b bpn : K) :
+    b * (Z * (Z - 1) * inv 2 + N * (N - 1) * inv 2) + bpn * (Z * N)
+      = (b + bpn) * (Z + N) ^ 2 * inv 4 - b * (Z + N) * inv 2 +
+        (b - bpn) * (N - Z) ^ 2 * inv 4 := by
+  have h4 : IsUnit (4 : K) := by simpa [show (4 : K) = 2 * 2 by norm_num] using h2.mul h2
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e4 := Ring.mul_inverse_cancel _ h4
+  apply h4.mul_right_cancel
+  linear_combination (2 * b * (Z ^ 2 + N ^ 2)) * e2 +
+    (-2 * (b * Z ^ 2 + b * N ^ 2 + 2 * Z * N * bpn)) * e4
 
 /-- The `(N−Z)²` coefficient of the all-pairs binding is `(b − b_pn)/4`, whatever `A` is. -/
-theorem complete_graph_sym_coeff {K : Type*} [Field K] [CharZero K] (Z N b bpn : K) :
-    (b * (Z * (Z - 1) / 2 + N * (N - 1) / 2) + bpn * (Z * N))
-      - ((b + bpn) * (Z + N) ^ 2 / 4 - b * (Z + N) / 2)
-      = (b - bpn) / 4 * (N - Z) ^ 2 := by
-  field_simp
-  ring
+theorem complete_graph_sym_coeff {K : Type*} [CommRing K] (h2 : IsUnit (2 : K)) (Z N b bpn : K) :
+    (b * (Z * (Z - 1) * inv 2 + N * (N - 1) * inv 2) + bpn * (Z * N))
+      - ((b + bpn) * (Z + N) ^ 2 * inv 4 - b * (Z + N) * inv 2)
+      = (b - bpn) * inv 4 * (N - Z) ^ 2 := by
+  rw [complete_graph_bonds h2]; ring
 
 /-- The normalised slot ratio does not see the normaliser of the state. -/
-theorem normalised_ratio_scale_invariant {K : Type*} [Field K]
-    (c one ww w : K) (hc : c ≠ 0) :
-    (c * one) * (c * ww) / (c * w) ^ 2 = one * ww / w ^ 2 := by
-  by_cases hw : w = 0
-  · simp [hw]
-  · field_simp
+theorem normalised_ratio_scale_invariant {K : Type*} [CommRing K]
+    (c one ww w : K) (hc : IsUnit c) :
+    (c * one) * (c * ww) * inv ((c * w) ^ 2) = one * ww * inv (w ^ 2) := by
+  by_cases hw : IsUnit w
+  · have hcw : IsUnit ((c * w) ^ 2) := (hc.mul hw).pow 2
+    have e1 := Ring.mul_inverse_cancel _ hcw
+    have e2 := Ring.mul_inverse_cancel _ (hw.pow 2)
+    apply hcw.mul_right_cancel
+    linear_combination (c ^ 2 * one * ww) * e1 - (one * ww * c ^ 2) * e2
+  · have h1 : ¬ IsUnit ((c * w) ^ 2) := fun h =>
+      hw (isUnit_of_mul_isUnit_right (isUnit_pow_iff (n := 2) (by norm_num) |>.mp h))
+    have h2 : ¬ IsUnit (w ^ 2) := fun h => hw ((isUnit_pow_iff (n := 2) (by norm_num)).mp h)
+    rw [Ring.inverse_non_unit _ h1, Ring.inverse_non_unit _ h2]; ring
 
 /-- The braid-channel coefficient `κ e/(N(N−1))`, `N = 3A`, is at least `c/A` iff
 `e ≥ c·3·(3A−1)/κ` (for `κ > 0`, `A ≥ 1`). -/

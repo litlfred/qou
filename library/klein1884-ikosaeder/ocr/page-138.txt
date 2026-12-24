@@ -1,0 +1,50 @@
+5. Allgemeine Theoreme und Gesichtspunkte, 129
+
+- 1= T=
+Dieder 2 | n
+Tetraeder 2 3 3
+Oktaeder 2 3 4
+Ikosaeder 2 3 .|5
+
+und zwar sind dies, wie wir soeben (in $ 2) zeigten, die einzigen Zahl-
+werthe, für welche . + En + F >1 ist. Die Functionen des Hrn.
+Schwarz erwachsen, indem wir in (18) für ie 9 v; irgend drei andere
+ganze Zahlen einsetzen (wobei dann — +4 _ +, -<1 sein wird).
+
+Um von dem Verlaufe diesen Funetionen eine Vorstellung zu
+‚geben, sei Folgendes bemerkt. Im dritten Kapitel haben wir gesehen,
+dass vermöge unserer Fundamentalgleichungen die Halbebene Z auf
+Kreisbogendreiecke der z-Kugel abgebildet wird, deren Winkel bez.
+
+n n
+
+,—, _ betragen. Genau dasselbe findet bei den jetzt in Rede
+3
+
+v,’%
+
+stehenden Functionen statt, sobald wir die Partieularlösung von (18)
+fixirt haben, die wir in Betracht ziehen wollen, und diese nun analy-
+tisch fortsetzen. Während aber damals, dem algebraischen Charakter
+der Fundamentalgleichungen entsprechend, eine endliche Zahl von Kreis-
+bogendreiecken genügte, um die 2+Kugel zu überdecken, so lagert sich
+jetzt eine unendliche Zahl solcher Dreiecke (von denen keines mit dem
+andern „Midirt) neben einander. Man muss dabei unterscheiden, ob
+— ıı — Ir — =1 oder <1 ist. Im ersteren Falle laufen die Kreis-
+en as die Dreiecke begrenzen, verlängert gedacht, sämmtlich
+durch einen festen Punkt der z-Kugel, und diesem festen Punkte
+strebt man immer mehr zu, je mehr man die aufeinander folgenden
+Dreiecke vervielfältigt, ohne ihn doch je zu erreichen. Die Function
+Z(e) hat überall, ausser in diesem Puncte, einen bestimmten Werth.
+— Im andern Falle haben die begrenzenden Kreislinien einen gemein-
+samen Orthogonalkreis, und es bildet dieser Kreis die Grenze, der man
+durch Vermehrung der Kreisbogendreiecke beliebig näher kommt,
+ohne sie doch jemals zu überschreiten. Die Function Z(2) existirt
+daher nur auf der einen Seite des Orthogonalkreises, der Orthogonal-
+kreis ist für sie dasjenige, was man als natürliche Grenze bezeichnet”).
+— Was die zugehörige Gruppe linearer Substitutionen angeht, so
+denke man sich die besprochenen Kreisbogendreiecke abwechselnd
+
+*) Vergl. durchweg die eitirte Abhandlung von Schwarz, in der auch bezüg-
+liche Figuren gegeben Sind.
+Klein, Gleichungen 5. Grades. 9

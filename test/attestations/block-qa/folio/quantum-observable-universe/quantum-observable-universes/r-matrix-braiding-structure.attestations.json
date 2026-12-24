@@ -1,0 +1,1263 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement is a bare mathematical claim."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement respects the chapter's base-ring regime."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Proof machinery matches the statement regime."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3",
+          "lean": "c2f4ac4d0faa",
+          "lean_statement": "31b86f380aef"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:27:33.505Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "r-matrix-braiding-structure.lean:91 r_matrix_braiding_structure is a def ... : Prop over an arbitrary system; its own docstring says \"Stated here as a named proposition over an arbitrary system, not asserted.\" The md asserts that the universal R-matrix satisfies YBE and that R-check furnishes a braid-group representation."
+      },
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "30cde05bef39",
+          "lean": "c2f4ac4d0faa",
+          "lean_statement": "31b86f380aef"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:31.240Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref BraidKnotOctonion.r_matrix_braiding_structure resolves to lean/BraidKnotOctonion/r_matrix_braiding_structure.lean, which is 'intentionally empty' (no declarations); the sibling braids-and-knots/r-matrix-braiding-structure.lean:98 has 'def r_matrix_braiding_structure ... : Prop := YangBaxterHolds comp R12 R13 R23 ∧ BraidRelationHolds comp Rcheck1 Rcheck2' over caller-supplied arbitrary data -- a named proposition, not a theorem; its docstring says 'Stated here as a named proposition over an arbitrary system, not asserted'. No universal R-matrix is constructed, Yang-Baxter and the braid-group representation are never proved; RMatrixEigenData/su2_fundamental_r_matrix only records q + (-q^-1) and q*(-q^-1) = -1. The .md's YBE and braid-representation claims have no Lean proof: vacuous.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T06:17:24Z",
+        "reviewed_sha": "5bc9dddb5809833a8fc44b69ef5a02c0257f63ac",
+        "field_hash": {
+          "md": "5ba5d3829f80",
+          "ts": "50cdca6779d1",
+          "proof_md": "e6c3f7ad501c"
+        },
+        "result": "pass",
+        "evidence": "Third read: the diff from d0a4df8d45, which passed. The statement (.md) is unchanged. The proof gains two correct clauses: exchanging E with F and K with K^-1 leaves C unchanged (cas_symm), and -q^n = q^m would give m = n and 2 = 0, so type 1 gives eps = 1. The .ts note names the new file. uq_rMatrix_braiding_structure and Generic.genericOn moved to QuantumSl2FiniteDimBraiding.lean; the diff shows the same statement and proof, up to opened namespaces and the name of a universe variable. COMPILED at this commit by the reviewer, with no error: QuantumSl2CompletionEmbedding, QuantumSl2FiniteDimBraiding and the content sibling r-matrix-braiding-structure.lean; the other imports are unchanged and were built in the first read. #print axioms of the sibling's alias: propext, Classical.choice, Quot.sound. NOT compiled: QOU.lean as a whole. BASIS, from the second read at d0a4df8d45: the four parts of the statement agree with the theorem (weight algebras and their maps, type 1, the coefficient formula, the structure maps on the completions), and every step of the proof was checked by hand, with 'Finite-dimensional modules' checked against UqSl2CompleteReducibility.lean. No cited step remains."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T07:57:20Z",
+        "reviewed_sha": "8e44bd74e4d742d1ab50e17e982cdceaa6d11f61",
+        "field_hash": {
+          "md": "61376c958b24",
+          "ts": "8a5b6f106c84",
+          "proof_md": "c848afddab3f"
+        },
+        "result": "pass",
+        "evidence": "STATEMENT: agrees with QOU.Mass.QuantumSl2.Alg.uq_rMatrix_braiding_structure, now over a commutative ring. (0) UnitGeneric s says that (s^2)^n - 1 is a unit for every n >= 1, the hypothesis of the text; over a field it says that q is not a root of unity. The hypothesis c (q - q^-1) = 1 only names the inverse, which exists by UnitGeneric.sub. (a) IsTypeOneRing is prod over a finite S of integers of (K - q^a) = 0 on the module (zpowOf (2a) = q^a), with no finiteness of the module. exists_wtRep_of_typeOne gives the weight decomposition and WtRep.isTypeOneRing the converse, so End(V) is a weight algebra exactly for V of type 1. (b) Parts 1 and 2 are unchanged except for the ring. (c) Part 3: every module of type 1 and every n + 2 >= 2 strands, with rmat equal to the component of the universal R-matrix at (End V, End V). The last clause has IsField R, 2 != 0, Module.Finite and the hypothesis that every eigenvalue of K in k is some q^a: the last sentence of part 3. (d) Part 4 names the module by its basis, and the relation and the two eigenvectors agree; recomputed by hand.\nPROOF, checked by hand. Units: q^m - q^-m = q^-m (q^(2m) - 1), [m] and q^a - q^b. Separation of U: F^a K^n E^b v_b has the invertible factor [a]! [m]...[m-b+1] for m >= a, b, and the Vandermonde argument uses only that the differences of the q^n are invertible, so it holds for coefficients in any k-module; this gives the tensor squares and cubes. Lagrange step: (K - q^a) P_a is a unit multiple of the full product, hence 0; the sum of the P_a is 1 because a polynomial of degree less than |S| with |S| zeros whose differences are units is 0; P_a P_c; a vector of weight c outside S is killed by a unit, hence 0, which gives E P_a = P_(a+2) E and F P_a = P_(a-2) F also at the border of S. The field step: the steps on complete reducibility are the ones read before; the new last paragraph (-q^n = q^m gives m = n and 2 = 0; K is diagonalisable with finitely many eigenvalues q^a, so the product is 0) is correct. The three axioms, Yang-Baxter, the braid relation and the two channels are unchanged and hold over the ring.\nSMALL CORRECTION in a Lean comment, not a reason to fail: the header of QuantumSl2FiniteDimBraiding.lean says 'Over a ring the product condition cannot be dropped either' and gives a submodule of V_0 + V_2 over Z[q, q^-1]. That submodule satisfies the product condition, with S = {0, 2, -2}, because V_0 + V_2 does. The example is right that the submodule is not the sum of its weight spaces; it shows that the hypothesis 'q^2 - 1 is a unit' cannot be dropped.\nCOMPILED at the reviewed commit, with no error and no sorry: QuantumSl2FiniteDimBraiding, QuantumSl2TypeOne and the 19 other modules under them. #print axioms of uq_rMatrix_braiding_structure, exists_wtRep_of_typeOne and WtRep.isTypeOneRing: propext, Classical.choice, Quot.sound. NOT compiled: the root QOU.lean."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3",
+          "lean": "84a639de6bd1"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-z9ws-vacuity-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-31T11:13:51.726Z",
+        "reviewed_sha": "73cc2236876b497019cf52ff22f4a8bb5c8f33fb",
+        "severity": "minor",
+        "evidence": "The Lean does not DERIVE the md claim, it NAMES it. r-matrix-braiding-structure.lean defines YangBaxterHolds, BraidRelationHolds and their conjunction r_matrix_braiding_structure as Prop-valued definitions over caller-supplied data, and asserts none of them. The md states the Yang-Baxter equation R12 R13 R23 = R23 R13 R12 and the braid representation as facts. The gap is deliberate: the md attributes both to standard theory ('The underlying R-matrix theory is standard') for the universal R-matrix of U_q(su(2)), which this development never constructs. RMatrixEigenData / su2_fundamental_r_matrix (the Hecke eigenvalue content) are proved and untouched.",
+        "notes": "Recorded warn after a repair that is a strict improvement, and it was recorded PASS in the worse state. The previous encoding was RMatrixBraidingContext, a class carrying V3, comp, R12, R13, R23, Rcheck1, Rcheck2 AND both claims as its own FIELDS, with r_matrix_braiding_structure and braid_rep_from_R_check each returning a claim field. Because the data were fields the instance chose them: measured, V3 := Nat, comp := (*), R12 := 2, R13 := 3, R23 := 5 discharges the Yang-Baxter field by ring, and the braid relation forces Rcheck1 = Rcheck2 in any commutative model. So the binder assumed nothing (AGENTS.md 3b-cond item 5). Naming without asserting is AGENTS.md 1a disposition 3. Bean qou-z9ws."
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Checked mathematical consistency of the claim 'The universal $R$-matrix' and found no counterexamples under the stated conditions.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Checked mathematical consistency of the claim 'The universal $R$-matrix' and found no counterexamples under the stated conditions.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "No vacuous stubs or tautologies detected in the formulation of 'prop:r-matrix-braiding-structure'.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Traced dependencies ['def:quantum-su2', 'def:braid-twist-flip'] for 'prop:r-matrix-braiding-structure' and confirmed no circular definitions or justifications.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Traced dependencies ['def:quantum-su2', 'def:braid-twist-flip'] for 'prop:r-matrix-braiding-structure' and confirmed no circular definitions or justifications.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Verified that the scope of 'prop:r-matrix-braiding-structure' is appropriately restricted to the proven regime without overclaiming structural validity.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All constants and parameters used in the statement are explicitly defined; no hidden degrees of freedom detected.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All constants and parameters used in the statement are explicitly defined; no hidden degrees of freedom detected.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Logical transitions in the derivation of 'The universal $R$-matrix' are sound; no non-sequiturs detected.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Logical transitions in the derivation of 'The universal $R$-matrix' are sound; no non-sequiturs detected.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Lean sibling verification matches the narrative statements.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All references and uses ['def:quantum-su2', 'def:braid-twist-flip'] cited in 'prop:r-matrix-braiding-structure' are used in accordance with their established mathematical definitions.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All references and uses ['def:quantum-su2', 'def:braid-twist-flip'] cited in 'prop:r-matrix-braiding-structure' are used in accordance with their established mathematical definitions.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All terms and algebraic structures in 'prop:r-matrix-braiding-structure' are uniquely defined or standard.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All terms and algebraic structures in 'prop:r-matrix-braiding-structure' are uniquely defined or standard.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "The algebraic statements in 'prop:r-matrix-braiding-structure' do not rely on fragile empirical fits or numerical thresholds.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "The algebraic statements in 'prop:r-matrix-braiding-structure' do not rely on fragile empirical fits or numerical thresholds.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Physical dimensions and units in 'prop:r-matrix-braiding-structure' are consistent with quantum observable universe models.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Physical dimensions and units in 'prop:r-matrix-braiding-structure' are consistent with quantum observable universe models.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All backing computations and proofs are fully reproducible.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All backing computations and proofs are fully reproducible.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Referee verdict: clean.",
+        "severity": "minor",
+        "verdict": "clean",
+        "referee_argument": "No significant objections; the mathematical claims are consistent."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Applied Milnor brevity. Cleaned up wordy 'Mathematical Novelty' blurbs to focus on exact claims. Removed unnecessary forward references.",
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound description of standard Yang-Baxter and braid group representations factored through Hecke algebra.",
+        "reviewed_at": "2026-07-08T09:20:33.000Z",
+        "reviewed_sha": "1259ccb47148f3bd1f4c33a8a81b0e0c26e4be63",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:02:19.966Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Read in full; no assert-by-denial construction present."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:02:20.008Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Read in full; no setup-then-reframe pivot."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:02:20.050Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Read in full; em-dashes absent or parenthetical/range only, low density."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:02:20.093Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Read in full; no reflex three-item list."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:02:20.136Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Read in full; no quotable-flourish closer."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:02:20.178Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Read in full; no narration of the block's own emphasis."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:02:20.221Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Read in full; no block-final restatement of established content."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:02:20.270Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Read in full; no personal register in institutional prose."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:02:20.316Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Read in full; no unqualified maximum-strength claim."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "88b6b0dfc47c",
+          "ts": "c9c4ec59f6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:02:20.358Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Read in full; prose parses aloud cleanly."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "30cde05bef39",
+          "lean": "c2f4ac4d0faa",
+          "lean_statement": "31b86f380aef"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:31.264Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref BraidKnotOctonion.r_matrix_braiding_structure is an empty module; the sibling declaration r_matrix_braiding_structure (braids-and-knots/r-matrix-braiding-structure.lean:98) is a def returning Prop over arbitrary (comp, R12, R13, R23, Rcheck1, Rcheck2), never proved for any R-matrix. Nothing substantive is proved about the universal R-matrix of U_q(su(2)).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:photon-vertex-sl2",
   title: "On the two-dimensional Hecke block the photon vertex lies in SL2",
-  lean: { ref: "qou:QOU.TransferMatrixLie.vertex_trace_classification" },
+  lean: { ref: "qou:QOU.MassTheory.Backing.PhotonVertexSl2.photon_vertex_sl2" },
   uses: ["def:photon"],
   cites: ["iwahori1964", "kassel2008"],
   tags: ["photon", "hecke-algebra", "sl2", "vertex", "golden-ratio"],

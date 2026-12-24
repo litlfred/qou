@@ -144,6 +144,40 @@ theorem common_unit_conj_comm {k₁ k₂ : A}
     _ = ↑u * (k₂ * ((↑u⁻¹ * ↑u) * k₁)) * ↑u⁻¹ := by rw [hu, one_mul]
     _ = (↑u * k₂ * ↑u⁻¹) * (↑u * k₁ * ↑u⁻¹) := by noncomm_ring
 
+/-! ## What the class says, measured (`bean qou-undc`)
+
+The existential in `conj_kz` puts no condition on `k` beyond the Hecke quadratic: `k` is not tied
+to any connection, representation or KZ object. Taking `k := T.g i` and `u := 1` therefore shows
+the class is **equivalent** to the Hecke quadratic on every generator (`iff_quad`), which is the
+`quad` field of `HeckeMonodromy`. Consequently every `HeckeMonodromy` instance yields the class
+(`of_heckeMonodromy`), and the rank-one Laurent model `HeckeMonodromy.LaurentModel.tower` inhabits
+it (`laurentModel`). The open mathematical content named in the module docstring, that the
+substrate connection *is* the pulled-back `𝔰𝔩₂` KZ connection, is therefore **not encoded** in this
+type. These are statements about the class, not an instance for the substrate tower. The
+strengthened class that names the KZ monodromy generators is
+`QOU.Mass.KZPullbackKZ.KZPullbackGeneratorsKZ` (owner ruling 2026-12-04). -/
+
+/-- **The class is equivalent to the Hecke quadratic on every generator.** -/
+theorem iff_quad :
+    KZPullbackGenerators T q ↔ ∀ i, T.g i * T.g i = ((q : R) - ↑q⁻¹) • T.g i + 1 := by
+  constructor
+  · intro h
+    exact fun i => quad_of_kz T q i
+  · intro h
+    exact ⟨fun i => ⟨T.g i, h i, 1, by simp⟩⟩
+
+/-- Every `HeckeMonodromy` instance gives the class: its `quad` field is all the class asks. -/
+theorem of_heckeMonodromy {B : Type*} [Ring B] (ε : A →+* B) [HeckeMonodromy T q ε] :
+    KZPullbackGenerators T q :=
+  (iff_quad T q).2 (HeckeMonodromy.quad (ε := ε))
+
+/-- **Inhabitation witness.** The rank-one Laurent tower over `ℤ[q, q⁻¹]` (commutative, one
+generator `q`) satisfies the class. It is a model of the axioms, not the substrate tower, and it
+is stated as a theorem rather than registered as an instance. -/
+theorem laurentModel :
+    KZPullbackGenerators HeckeMonodromy.LaurentModel.tower HeckeMonodromy.LaurentModel.qU :=
+  of_heckeMonodromy _ _ HeckeMonodromy.LaurentModel.evalOne
+
 end KZPullbackGenerators
 
 end QOU.Mass

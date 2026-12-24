@@ -32,6 +32,8 @@ hypotheses, *none axiomatised*:
 So the leg is reduced to exactly these three named analytic facts about the
 concrete `Φ_b` — the maximal reduction achievable at the class level. Verified
 `lean`-direct against the Meromorphic cone (exit 0).
+
+Archimedean step: T1 faddeevPhi_proportional_of_same_divisor
 -/
 
 open Complex MeromorphicOn

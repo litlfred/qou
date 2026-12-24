@@ -11,7 +11,8 @@ proves it is a genuine class function (cyclic), by pure representation
 theory — the trace of an algebra representation is cyclic
 (`Matrix.trace_mul_comm`), no `Fin 6` computation needed.
 
-Contents (all sorry-free over a field `K`):
+Contents (all sorry-free over a commutative ring `K`, with `IsUnit q` and
+`IsUnit (q^2+1)` where an inverse occurs; owner, 2026-12-07: "No fractions"):
 
 * `chiM` — the 2-dim character `χ_M(x) = tr(blockOf x)`.
 * `chiM_add` / `chiM_smul` — linearity.
@@ -32,7 +33,7 @@ namespace QOU.Machinery.H3
 
 open Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The **2-dimensional Wedderburn character** of `H₃(q)`: the trace of the
 `(2,1)`-block seminormal representation on NF coordinates. -/
@@ -62,8 +63,8 @@ theorem chiM_smul (q c : K) (v : Fin 6 → K) :
 multiplicativity of the block representation (`blockOf_mulNF`) and the
 cyclicity of the matrix trace (`Matrix.trace_mul_comm`). Pure representation
 theory — no `Fin 6` expansion. -/
-theorem chiM_cyclic (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (u v : Fin 6 → K) :
-    chiM q (mulNF (q - q⁻¹) u v) = chiM q (mulNF (q - q⁻¹) v u) := by
+theorem chiM_cyclic (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (u v : Fin 6 → K) :
+    chiM q (mulNF (q - Ring.inverse q) u v) = chiM q (mulNF (q - Ring.inverse q) v u) := by
   unfold chiM
   rw [blockOf_mulNF q hq h2, blockOf_mulNF q hq h2, Matrix.trace_mul_comm]
 
@@ -74,36 +75,40 @@ theorem chiM_gamma (q : K) : chiM q (Pi.single 0 1) = 2 := by
   simp [chiM, blockOf]
 
 /-- `χ_M(σ₀) = q − q⁻¹ = h` (`tr S₀`, `S₀ = diag(q, −q⁻¹)`). -/
-theorem chiM_sigma0 (q : K) : chiM q (Pi.single 1 1) = q - q⁻¹ := by
+theorem chiM_sigma0 (q : K) : chiM q (Pi.single 1 1) = q - Ring.inverse q := by
   simp [chiM, blockOf, Matrix.trace_fin_two, S0]
   ring
 
 /-- `χ_M(σ₁) = q − q⁻¹ = h` (`tr S₁`; conjugate to `S₀`). -/
-theorem chiM_sigma1 (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    chiM q (Pi.single 2 1) = q - q⁻¹ := by
+theorem chiM_sigma1 (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    chiM q (Pi.single 2 1) = q - Ring.inverse q := by
   simp [chiM, blockOf, Matrix.trace_fin_two, S1]
-  field_simp
-  ring
+  have hu := Ring.mul_inverse_cancel q hq
+  have hv := Ring.mul_inverse_cancel _ h2
+  grind
 
 /-- `χ_M(σ₁σ₀) = −1` (`tr(S₁S₀)`). -/
-theorem chiM_L (q : K) (_hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+theorem chiM_L (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
     chiM q (Pi.single 3 1) = -1 := by
   simp [chiM, blockOf, Matrix.trace_fin_two, S0, S1]
-  field_simp
-  ring
+  have hu := Ring.mul_inverse_cancel q hq
+  have hv := Ring.mul_inverse_cancel _ h2
+  grind
 
 /-- `χ_M(σ₀σ₁) = −1` (`tr(S₀S₁)`). -/
-theorem chiM_L' (q : K) (_hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+theorem chiM_L' (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
     chiM q (Pi.single 4 1) = -1 := by
   simp [chiM, blockOf, Matrix.trace_fin_two, S0, S1]
-  field_simp
-  ring
+  have hu := Ring.mul_inverse_cancel q hq
+  have hv := Ring.mul_inverse_cancel _ h2
+  grind
 
 /-- `χ_M(σ₀σ₁σ₀) = 0` (`tr(S₀S₁S₀)`; the top word is trace-free). -/
-theorem chiM_top (q : K) (_hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+theorem chiM_top (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
     chiM q (Pi.single 5 1) = 0 := by
   simp [chiM, blockOf, Matrix.trace_fin_two, S0, S1]
-  field_simp
-  ring
+  have hu := Ring.mul_inverse_cancel q hq
+  have hv := Ring.mul_inverse_cancel _ h2
+  grind
 
 end QOU.Machinery.H3

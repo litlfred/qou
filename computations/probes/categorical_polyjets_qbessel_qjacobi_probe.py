@@ -63,7 +63,6 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 WORK_DPS = 110
 OUT_DPS = 85
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 
 def fmt85(val: mp.mpf) -> str:
@@ -156,12 +155,12 @@ def measure_filtration_and_bombieri_transfer() -> dict[str, object]:
     # Explicit BombieriSiegelCertificate instance on expSeries at x = 1/10, M = 8, d = 1:
     # Test linear form L(y) = 11 * y - 12 (checking exp(1/10) != 12/11 = 1.090909...)
     x_rat = Fraction(1, 10)
-    m_trunc = 8
-    d_m = int(sp.factorial(m_trunc))  # 8! = 40320 clears 0..8
+    m_degree = 8
+    d_m = int(sp.factorial(m_degree))  # 8! = 40320 clears 0..8
     q_den = 10
-    s_m_exp = sum((jets["rung_inf_exp"][k] * (x_rat**k) for k in range(m_trunc + 1)), Fraction(0, 1))
+    s_m_exp = sum((jets["rung_inf_exp"][k] * (x_rat**k) for k in range(m_degree + 1)), Fraction(0, 1))
     l_approx = 11 * s_m_exp - 12
-    cleared_scale = Fraction(d_m * (q_den**m_trunc), 1)
+    cleared_scale = Fraction(d_m * (q_den**m_degree), 1)
     cleared_num = cleared_scale * l_approx
     # Remainder bound |exp(1/10) - S_8(1/10)| <= (1/10)^9 / (9! * (1 - 1/10))
     err_bound = Fraction(1, (10**9) * int(sp.factorial(9))) * Fraction(10, 9)
@@ -256,7 +255,10 @@ def measure_kummer_and_transcendence_ledger(q0: mp.mpf) -> dict[str, object]:
     vol_41 = mp.mpf(2) * mp.im(li2_omega6)
     re_li2_omega6_res = abs(mp.re(li2_omega6) - (mp.pi**2) / mp.mpf(36))
     catalan_g = mp.catalan
-    z_52 = mp.findroot(lambda z: z**3 - z**2 + 1, mp.mpc("0.8774388331", "0.7448617666"))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    z_52 = all_roots_mp([1, -1, 0, 1])[1]  # root of z^3 - z^2 + 1 with Im > 0
     vol_52 = mp.mpf(3) * (mp.im(mp.polylog(2, z_52)) + mp.arg(1 - z_52) * mp.log(abs(z_52)))
 
     # Proton-pin algebraic lock (cds1): m_p/m_e = 2 * (Vol(4_1)/(1 - q0^{-1})^2) * F_Bor(q0) - 12
@@ -308,7 +310,7 @@ def measure_kummer_and_transcendence_ledger(q0: mp.mpf) -> dict[str, object]:
 # ---------------------------------------------------------------------------
 # 3. Bi-Graded q = 1 + eps_0 Perturbation Series: Little q-Jacobi & q-Bessel
 # ---------------------------------------------------------------------------
-def poly_mul_trunc(a: list[Fraction], b: list[Fraction], m_max: int) -> list[Fraction]:
+def poly_mul_mod(a: list[Fraction], b: list[Fraction], m_max: int) -> list[Fraction]:
     out = [Fraction(0, 1)] * (m_max + 1)
     for i, ai in enumerate(a):
         if ai == 0:
@@ -319,7 +321,7 @@ def poly_mul_trunc(a: list[Fraction], b: list[Fraction], m_max: int) -> list[Fra
     return out
 
 
-def poly_inv_trunc(a: list[Fraction], m_max: int) -> list[Fraction]:
+def poly_inv_mod(a: list[Fraction], m_max: int) -> list[Fraction]:
     inv = [Fraction(0, 1)] * (m_max + 1)
     a0 = a[0]
     inv[0] = Fraction(1, 1) / a0
@@ -347,7 +349,7 @@ def measure_qbessel_and_qjacobi_perturbations(q0: mp.mpf) -> dict[str, object]:
         for _ in range(count):
             for i in range(m_max + 1):
                 acc[i] += pw[i]
-            pw = poly_mul_trunc(pw, base, m_max)
+            pw = poly_mul_mod(pw, base, m_max)
         return acc
 
     qjacobi_lean_coeffs_ok = True
@@ -356,7 +358,7 @@ def measure_qbessel_and_qjacobi_perturbations(q0: mp.mpf) -> dict[str, object]:
     for n in (1, 2, 3, 4):
         bn = qbracket_series(neg_sq, n)
         an1 = qbracket_series(pos_sq, n + 1)
-        lam_coeffs = poly_mul_trunc(bn, an1, m_max)
+        lam_coeffs = poly_mul_mod(bn, an1, m_max)
         c0_exp = Fraction(n * (n + 1), 1)
         c1_exp = Fraction(n * (n + 1), 1)
         c2_exp = Fraction(n * (n + 1) * (2 * n * n + 2 * n - 1), 6)
@@ -376,36 +378,38 @@ def measure_qbessel_and_qjacobi_perturbations(q0: mp.mpf) -> dict[str, object]:
     r_eps_58 = mp.mpf(2) * mp.sin(mp.pi / mp.mpf(58))
     habiro_pinch_k57 = bool(r_eps_58 < eps0 < r_eps_57)
 
-    # Precompute [k]_{1+eps}! and its inverse series in Q[[eps]] up to m_bessel = 80 for k = 0..24
-    # At x_test = 1/1000, (-1)^k x^k / (k! (nu+k)!) reaches < 10^{-110} by k = 20, where all poles satisfy
-    # |eps| >= 2*sin(pi/21) = 0.29808 > 2.71 * eps_0 (geometric convergence rate (0.10998/0.29808)^M ~ 0.369^M)!
-    # Even better: for the q-exponential / q-Bessel polynomial truncation or at eps_small = (q0 - 1)/10,
-    # let's measure BOTH exact proton-pin eps_0 (M = 12 and M = 80) AND Horner evaluation speedup!
+    # Certified Leibniz alternating cut order for J_0(eps, x_b) at x_b = 1/100 (eps >= 0):
+    # Since [j]_{1+eps} >= j for eps >= 0, the alternating series terms decrease strictly in
+    # magnitude and |tail after K terms| <= x_b^{K+1} / ((K+1)!)^2. Choose least K with
+    # proved rational tail bound < 10^{-90} (gives K = 22, tail <= 1.2e-91 << 10^{-85}; qou-sdx9).
+    x_b = Fraction(1, 100)
     m_bessel = 80
-    k_trunc = 22
+    k_order = 0
+    while (x_b ** (k_order + 1)) / Fraction(int(sp.factorial(k_order + 1)) ** 2, 1) >= Fraction(1, 10**90):
+        k_order += 1
     qfact_polys: list[list[Fraction]] = [[Fraction(1, 1)] + [Fraction(0, 1)] * m_bessel]
-    for j in range(1, k_trunc + 2):
+    for j in range(1, k_order + 2):
         # [j]_{1+eps} = sum_{r=0}^{j-1} (1 + eps)^r = sum_{m=0}^{j-1} C(j, m+1) eps^m
         qnum_j = [
             Fraction(int(sp.binomial(j, m + 1)), 1) if m < j else Fraction(0, 1)
             for m in range(m_bessel + 1)
         ]
-        qfact_polys.append(poly_mul_trunc(qfact_polys[-1], qnum_j, m_bessel))
+        qfact_polys.append(poly_mul_mod(qfact_polys[-1], qnum_j, m_bessel))
 
-    inv_qfact = [poly_inv_trunc(qf, m_bessel) for qf in qfact_polys]
+    inv_qfact = [poly_inv_mod(qf, m_bessel) for qf in qfact_polys]
 
     # Verify Lean theorems qFact_eps_zero_eq_factorial, qFact_eps_one_coeff, and coeffEps_one_qBesselPerturbJet
     qfact_lean_ok = True
     qbessel_eps1_lean_ok = True
-    for k in range(k_trunc + 1):
+    for k in range(k_order + 1):
         kf = Fraction(int(sp.factorial(k)), 1)
         if qfact_polys[k][0] != kf:
             qfact_lean_ok = False
         if 4 * qfact_polys[k][1] != kf * k * (k - 1):
             qfact_lean_ok = False
     for nu in (0, 1):
-        for k in range(k_trunc):
-            prod_inv = poly_mul_trunc(inv_qfact[k], inv_qfact[nu + k], 2)
+        for k in range(k_order):
+            prod_inv = poly_mul_mod(inv_qfact[k], inv_qfact[nu + k], 2)
             c0_k = Fraction((-1) ** k, 1) * prod_inv[0]
             c1_k = Fraction((-1) ** k, 1) * prod_inv[1]
             c0_lean = Fraction((-1) ** k, int(sp.factorial(k) * sp.factorial(nu + k)))
@@ -413,29 +417,33 @@ def measure_qbessel_and_qjacobi_perturbations(q0: mp.mpf) -> dict[str, object]:
             if c0_k != c0_lean or c1_k != c1_lean:
                 qbessel_eps1_lean_ok = False
 
-    # Evaluate rescaled Jackson q-Bessel J_0(eps_0, x_b) at x_b = 1/100 (where X^{22}/(22!)^2 ~ 7.9e-88 < 10^{-85}!)
+    # Evaluate rescaled Jackson q-Bessel J_0(eps_0, x_b) at x_b = 1/100 (certified tail < 10^{-90})
     # Assemble exact rational [eps^m] scalar coefficients J_0^{(m)}(1/100) for m = 0..80:
-    x_b = Fraction(1, 100)
     j0_eps_modes = [Fraction(0, 1)] * (m_bessel + 1)
-    for k in range(k_trunc + 1):
+    for k in range(k_order + 1):
         term_xk = Fraction((-1) ** k, 1) * (x_b**k)
-        inv_sq = poly_mul_trunc(inv_qfact[k], inv_qfact[k], m_bessel)
+        inv_sq = poly_mul_mod(inv_qfact[k], inv_qfact[k], m_bessel)
         for m in range(m_bessel + 1):
             j0_eps_modes[m] += term_xk * inv_sq[m]
 
     j0_modes_mpf = [frac_to_mpf(c) for c in j0_eps_modes]
 
-    # Exact direct q_0^{(p)} evaluation of J_0(eps_0, 1/100) summing k = 0..45:
-    def direct_qbessel_j0(q_val: mp.mpf, x_val: mp.mpf, k_lim: int = 45) -> mp.mpf:
+    # Exact direct q_0^{(p)} evaluation of J_0(eps_0, 1/100) via proved Leibniz alternating stop:
+    def direct_qbessel_j0(q_val: mp.mpf, x_val: mp.mpf) -> mp.mpf:
+        tol = mp.mpf(10) ** (-(mp.mp.dps + 5))
         q_fact = mp.mpf(1)
         total = mp.mpf(1)
         xk = mp.mpf(1)
-        for k in range(1, k_lim + 1):
+        k = 0
+        while True:
+            k += 1
             q_num = (q_val**k - mp.mpf(1)) / (q_val - mp.mpf(1))
             q_fact *= q_num
             xk *= -x_val
-            total += xk / (q_fact * q_fact)
-        return total
+            term = xk / (q_fact * q_fact)
+            total += term
+            if abs(term) < tol:
+                return total
 
     exact_j0_q0 = direct_qbessel_j0(q0, mp.mpf(1) / mp.mpf(100))
     j0_approx_m12 = sum(j0_modes_mpf[m] * (eps0**m) for m in range(13))
@@ -450,7 +458,7 @@ def measure_qbessel_and_qjacobi_perturbations(q0: mp.mpf) -> dict[str, object]:
     test_qs = [q0 + mp.mpf(r) / mp.mpf(10000) for r in range(-12, 13)]
     t0 = time.perf_counter()
     for qt in test_qs:
-        _ = direct_qbessel_j0(qt, mp.mpf(1) / mp.mpf(100), k_lim=45)
+        _ = direct_qbessel_j0(qt, mp.mpf(1) / mp.mpf(100))
     t_direct = mp.mpf(str(time.perf_counter() - t0))
 
     t1 = time.perf_counter()
@@ -487,6 +495,11 @@ def measure_qbessel_and_qjacobi_perturbations(q0: mp.mpf) -> dict[str, object]:
 
 
 def main() -> int:
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = q_at(WORK_DPS)
     sec1 = measure_filtration_and_bombieri_transfer()
     sec2 = measure_kummer_and_transcendence_ledger(q0)

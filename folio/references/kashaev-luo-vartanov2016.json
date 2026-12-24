@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kashaev-luo-vartanov2016",
+  "type": "article-journal",
+  "title": "A TQFT of Turaev–Viro Type on Shaped Triangulations",
+  "author": [
+    {
+      "family": "Kashaev",
+      "given": "Rinat"
+    },
+    {
+      "family": "Luo",
+      "given": "Feng"
+    },
+    {
+      "family": "Vartanov",
+      "given": "Grigory"
+    }
+  ],
+  "container-title": "Annales Henri Poincaré",
+  "volume": "17",
+  "issue": "5",
+  "page": "1109-1143",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00023-015-0427-8"
+}

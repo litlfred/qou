@@ -1,0 +1,382 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1606.01978v2",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "51cd3cea6735e04e674a9af2c97729a83208e7331b072fe1d6dc13127c521ecf",
+    "file": "arxiv-1606.01978v2.pdf"
+  },
+  "provenance": {
+    "title": "COMBINATORIAL DESCRIPTIONS OF THE CRYSTAL STRUCTURE ON CERTAIN PBW BASES",
+    "authors": "BEN SALISBURY, ADAM SCHULTZE, AND PETER TINGLEY",
+    "arxiv": {
+      "id": "1606.01978",
+      "version": "2",
+      "primary_class": "math.QA",
+      "stamp_date": "10 Mar 2017"
+    },
+    "doi": null
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statement excerpts for the results this folio formalises in Lean; no full text, no proofs. Read the source via the reference's URL.",
+  "summary": {
+    "candidates": 20,
+    "by_kind": {
+      "proposition": 2,
+      "corollary": 1,
+      "theorem": 3,
+      "lemma": 14,
+      "example": 10,
+      "remark": 8
+    },
+    "formalization_candidates": 20
+  },
+  "candidates": [
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "2.2",
+      "name": null,
+      "statement": "For all b ∈ B(∞) and all i ⁄= j in I, we have",
+      "section_file": null,
+      "section_title": "Crystals",
+      "pages": "3-4",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "corollary",
+      "source_kind": "corollary",
+      "number": "2.3",
+      "name": "[21, Cor. 1.5]",
+      "statement": null,
+      "section_file": null,
+      "section_title": "Crystals",
+      "pages": "3-4",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[21]",
+          "locator": "Cor. 1.5"
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "2.5",
+      "name": "[16]",
+      "statement": "There is a bijection between R(w0) and convex orders on Φ +: if",
+      "section_file": null,
+      "section_title": "Reduced expressions and convex orders",
+      "pages": "4-5",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[16]",
+          "locator": null
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "2.6",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Reduced expressions and convex orders",
+      "pages": "4-5",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "2.9",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Reduced expressions and convex orders",
+      "pages": "4-5",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "2.12",
+      "name": "[19]",
+      "statement": "For i ∈ R(w0), SpanA(Bi) = L(∞) and Bi + qL(∞) = B(∞).",
+      "section_file": null,
+      "section_title": "PBW bases and enumerations of B() by Kostant partitions",
+      "pages": "5-9",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[19]",
+          "locator": null
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "2.15",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "PBW bases and enumerations of B() by Kostant partitions",
+      "pages": "5-9",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "2.17",
+      "name": "[1, Thm. 3.1]",
+      "statement": "For B2 (α1 long), the Lusztig data for the other reduced word is given by an explicit piecewise-linear transition (via quantities π1, π2 defined by min expressions); quoted from [1, Thm. 3.1].",
+      "section_file": null,
+      "section_title": "PBW bases and enumerations of B() by Kostant partitions",
+      "pages": "5-9",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[1]",
+          "locator": "Thm. 3.1"
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "2.18",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "PBW bases and enumerations of B() by Kostant partitions",
+      "pages": "5-9",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "4.5",
+      "name": null,
+      "statement": "Fix i ∈ I and assume i ∈ R(w0) simply braided for i. Then, for any",
+      "section_file": null,
+      "section_title": "Simply braided words and bracketing rules",
+      "pages": "11-13",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.10",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Existence of simply braided words",
+      "pages": "13-16",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.12",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Existence of simply braided words",
+      "pages": "13-16",
+      "evidence_location": "elsewhere",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "4.15",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Existence of simply braided words",
+      "pages": "13-16",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.16",
+      "name": "[13, Lemma 3.2]",
+      "statement": null,
+      "section_file": null,
+      "section_title": "Existence of simply braided words",
+      "pages": "13-16",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[13]",
+          "locator": "Lemma 3.2"
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.17",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Existence of simply braided words",
+      "pages": "13-16",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.12",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Existence of simply braided words",
+      "pages": "13-16",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.19",
+      "name": null,
+      "statement": "For sl3 and i = (1,2,1), the crystal operator f2 on an i-Lusztig datum is computed by a bracketing rule on a string of c_{α1+α2} right, c_{α1} left and c_{α2} right brackets.",
+      "section_file": null,
+      "section_title": "Bracketing rules in rank 2",
+      "pages": "16-19",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "2.16",
+      "name": null,
+      "statement": "Rank-2 change of reduced word for Lusztig data of b ∈ B(∞): for sl2×sl2 the two data agree (order reversed); for sl3 they are related by the piecewise-linear tropical Plücker (min) formula. Quoted from Lusztig [14, §2.1].",
+      "section_file": null,
+      "section_title": "Bracketing rules in rank 2",
+      "pages": "16-19",
+      "evidence_location": "elsewhere",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.20",
+      "name": null,
+      "statement": "For B2 (α2 short) and i = (1,2,1,2), f2 on an i-Lusztig datum is computed by a bracketing rule on a five-block bracket string.",
+      "section_file": null,
+      "section_title": "Bracketing rules in rank 2",
+      "pages": "16-19",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.21",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Bracketing rules in rank 2",
+      "pages": "16-19",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    }
+  ]
+}

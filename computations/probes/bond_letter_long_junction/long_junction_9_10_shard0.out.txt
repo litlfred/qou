@@ -1,0 +1,73 @@
+L=9 0 words, 3s
+L=9 32 words, 25s
+L=9 64 words, 43s
+L=9 96 words, 62s
+L=9 128 words, 82s
+L=9 160 words, 100s
+L=9 192 words, 119s
+{'word': '122121111', 'len': 9, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.000798580486096', 'min_q1': '0', 'min_grid': '-0.00605558907911'}
+L=9 224 words, 139s
+L=9 256 words, 158s
+L=9 288 words, 177s
+L=9 320 words, 195s
+L=9 352 words, 213s
+L=9 384 words, 233s
+{'word': '221211111', 'len': 9, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.00276609068982', 'min_q1': '0', 'min_grid': '-0.00661871070993'}
+L=9 416 words, 253s
+L=9 448 words, 273s
+L=9 480 words, 292s
+L=10 0 words, 312s
+L=10 32 words, 333s
+{'word': '1111211211', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0728162209311', 'min_q1': '0', 'min_grid': '-0.000800280689102'}
+L=10 64 words, 354s
+{'word': '1112112111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0728162209311', 'min_q1': '0', 'min_grid': '-0.000800280689102'}
+L=10 96 words, 375s
+L=10 128 words, 395s
+{'word': '1121121111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0684782852687', 'min_q1': '0', 'min_grid': '-0.000535452759704'}
+L=10 160 words, 416s
+{'word': '1121212211', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.103963776898', 'min_q1': '-1', 'min_grid': '-0.977912323696'}
+L=10 192 words, 435s
+{'word': '1122121211', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0875667817941', 'min_q1': '-1', 'min_grid': '-0.977912650444'}
+L=10 224 words, 455s
+L=10 256 words, 476s
+{'word': '1211111211', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.00474850079599', 'min_q1': '0', 'min_grid': '-0.00506097452953'}
+{'word': '1211211111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0759643839458', 'min_q1': '0', 'min_grid': '-0.000798347312499'}
+L=10 288 words, 495s
+{'word': '1211222211', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0402206579944', 'min_q1': '0', 'min_grid': '-0.00160993104439'}
+L=10 320 words, 515s
+{'word': '1212122111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.175248881506', 'min_q1': '-1', 'min_grid': '-0.97785242376'}
+L=10 352 words, 532s
+L=10 384 words, 552s
+L=10 416 words, 570s
+{'word': '1221212111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.213534695926', 'min_q1': '-1', 'min_grid': '-0.977852002952'}
+L=10 448 words, 591s
+L=10 480 words, 612s
+{'word': '1222211211', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0367835482623', 'min_q1': '0', 'min_grid': '-0.00162490010939'}
+L=10 512 words, 632s
+{'word': '2111112111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.00179345283426', 'min_q1': '0', 'min_grid': '-0.0053020252003'}
+L=10 544 words, 654s
+{'word': '2112111111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0699058118714', 'min_q1': '0', 'min_grid': '-0.000802205615689'}
+L=10 576 words, 674s
+{'word': '2112122211', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0447614932178', 'min_q1': '0', 'min_grid': '-0.00155506412294'}
+L=10 608 words, 694s
+{'word': '2112222111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0341028402082', 'min_q1': '0', 'min_grid': '-0.00163642609799'}
+L=10 640 words, 716s
+L=10 672 words, 737s
+{'word': '2121221111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0282669867749', 'min_q1': '-1', 'min_grid': '-0.977972386525'}
+L=10 704 words, 756s
+L=10 736 words, 776s
+L=10 768 words, 799s
+L=10 800 words, 820s
+L=10 832 words, 840s
+{'word': '2212121111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0162802107412', 'min_q1': '-1', 'min_grid': '-0.97797239374'}
+L=10 864 words, 860s
+L=10 896 words, 881s
+L=10 928 words, 904s
+{'word': '2221211211', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.047909670008', 'min_q1': '0', 'min_grid': '-0.00154319218895'}
+L=10 960 words, 926s
+{'word': '2222112111', 'len': 10, 'identity_q1': False, 'pass_q0': True, 'min_q0': '0.0372792932992', 'min_q1': '0', 'min_grid': '-0.00162155764421'}
+L=10 992 words, 949s
+summary {9: {'words': 128, 'pass_q0': 16, 'nontrivial_pass_q0': 2}, 10: {'words': 256, 'pass_q0': 44, 'nontrivial_pass_q0': 19}}
+non-trivial words passing at q0, q = 1 and the grid: []
+PASS P1 no non-trivial word passes at q = 1 and on the grid
+PASS P2 some non-trivial word passes at q0

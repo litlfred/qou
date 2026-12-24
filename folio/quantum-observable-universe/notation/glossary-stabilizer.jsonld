@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-stabilizer",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-stabilizer",
+  "kind": "remark",
+  "title": "Stabilizer",
+  "tags": [
+    "glossary",
+    "group-theory"
+  ],
+  "defines": [
+    "stabilizer"
+  ],
+  "text": "glossary-stabilizer.md",
+  "provenance": "authored"
+}

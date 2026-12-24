@@ -1,0 +1,1 @@
+**:defterm[Young tableau]{#young-tableau}.** A semistandard Young tableau of shape $\mu$ is a filling of the cells of the Young diagram $\mu$ with natural numbers that weakly increase along rows and strictly increase down columns.

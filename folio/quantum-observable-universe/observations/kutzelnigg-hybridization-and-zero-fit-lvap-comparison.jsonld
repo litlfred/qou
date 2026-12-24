@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-kutzelnigg-hybridization-and-zero-fit-lvap-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:kutzelnigg-hybridization-and-zero-fit-lvap-comparison",
+  "kind": "remark",
+  "title": "Zero-fit water latent heat, Group-16 hydride angles, and Woronowicz $3\\mathrm{D}$ Bloch-$B_3$ benchmarks at $85$ dps",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kutzelnigg-hybridization-and-zero-fit-lvap",
+    "papers/quantum-observable-universe/blocks/def-h2o-molecular-braid",
+    "papers/quantum-observable-universe/blocks/prop-symmetric-block-domain-weight"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-kutzelnigg-hybridization-and-zero-fit-lvap",
+  "cites": [
+    "references/codata2022",
+    "references/kutzelnigg1984",
+    "references/pauling1931",
+    "references/pauling1932",
+    "references/woronowicz1987",
+    "references/suslin1991",
+    "references/goncharov1995"
+  ],
+  "tags": [
+    "water-latent-heat",
+    "H2S",
+    "hybridization",
+    "kutzelnigg",
+    "fine-structure-constant",
+    "bloch-group",
+    "empirical-comparison"
+  ],
+  "text": "kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md",
+  "provenance": "authored"
+}

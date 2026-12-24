@@ -58,6 +58,7 @@ HERE = Path(__file__).parent
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_int_at as _q_int_at  # noqa: E402
+from qou_substrate.series_cuts import euler_qexp_value  # noqa: E402
 
 # Substrate: categorical q0>1; the |q|<1 image used by E_q(2) harmonic analysis.
 Q0 = Q_MP
@@ -93,14 +94,10 @@ def qint(n, q=Q):
     return _q_int_at(n, q, mp.mp.dps)
 
 
-def qpoch_inf(a, q=Q, terms=400):
-    """(a;q)_∞ = Π_{j≥0}(1 - a q^j); |q|<1 converges (q≈0.9 → ~300 terms)."""
-    p = mpf(1)
-    qp = mpf(1)
-    for _ in range(terms):
-        p *= (1 - a * qp)
-        qp *= q
-    return p
+def qpoch_inf(a, q=Q):
+    """(a;q)_∞ = E_q(a), Euler's series, with mp.dps certified digits: the tail is bounded by
+    QOU.Core.QExpEulerStep.eulerStepAll (bean qou-sdx9), not cut at a fixed 400 factors."""
+    return euler_qexp_value(q, a, mp.mp.dps)
 
 
 def qpoch_k(a, k, q=Q):

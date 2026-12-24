@@ -1,0 +1,46 @@
+250 II, 5. Die allgemeinen Gleichungen fünften Grades.
+
+benutzten Uebertragungsprocesse unterwerfen. Auf solche Weise kommt
+eine in den A, A’ bilineare Form:
+(24) m = 2A, (A, + EA) + A (— 2A, + 8” A, — EA,)
++ Ay (- 28", — &® AA + E’A,).
+Als weitere Functionen derselben Eigenschaft wollen wir die Potenzen
+42, 2%, x verwenden, wobei wir aber beachten müssen, dass keine der
+Wurzelsummen 27°, Ey’, &y* identisch verschwindet. Wir werden
+also die Formel, welche (22), (23) entspricht, am besten mit einem
+Zusatzgliede t” folgendermaassen schreiben:
+(25) ver tltrt tar.
+Hier sind 9”, 9”, 7”, s”, £” zuvörderst wieder rationale Funetionen der
+a, b, e, d und der Quadratwurzel aus der Discriminante. Uebrigens
+können wir auch erreichen, dass sie blosse rationale Functionen der
+a, b, c, d werden. Wir müssen dann .nur in dem ursprünglichen An-
+satze (14) die c"” ihrerseits allein von den a, b, c, d rational ab-
+hängen lassen. —
+
+Ich habe diese Angaben ohne ausführliche Begründung zusammen-
+gestellt, da sie sich aus den früheren Entwickelungen sozusagen mit
+Nothwendigkeit ergeben. Am zweckmässigsten erscheint mir ohne
+Zweifel die dritte Art des Ansatzes. Indem dieselbe die Berechnung
+der x, in nicht weniger als.drei getrennte Schritte zerlegt, benutzt sie
+dreimal dieselben Grundsätze der typischen Darstellung, welche wir
+unter wechselnden Formen in den drei voraufgehenden Kapiteln kennen
+gelernt haben.
+
+$ 7. Beziehungen zu Kronecker und Brioschi.
+
+Unsere zweite Auflösungsmethode ist, wie wir schon öfter sagten,
+nur eine Modificatim und Weiterentwickelung der Kronecker’schen Me-
+thode. In der 'That haben wir ja in II, 4 ausführlich gesehen, dass
+das Problem der A in dem dort näher erläuterten Sinne durch seine
+einfachste Resolvente sechsten Grades, die Jacobi’sche Gleichung,
+ersetzt werden kann. Im Einzelnen bieten sich dann freilich mannig-
+fache Abweichungen. Ich will hier nur auf zwei derselben aufmerk-
+sam machen, von denen die zweite die wichtigere ist.
+
+Wir bemerken zunächst, dass die Art, vermöge deren Hr. Kronecker
+in seiner ersten Mittheilung an Hermite*) die allgemeine Jacobi’sche
+Gleichung sechsten Grades auf den Fall A=0, oder, wie wir hier
+sagen, auf eine Ikosaedergleichung, redueirt, von der im vorigen
+Kapitel angewandten Methode verschieden ist. Hr. Kronecker formulirt
+
+*) Siehe II, 1, $ 6.

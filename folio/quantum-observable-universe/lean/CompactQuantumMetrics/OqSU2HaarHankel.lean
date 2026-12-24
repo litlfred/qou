@@ -27,7 +27,7 @@ block. No empirical value enters.
 
 namespace QOU.AlgebraicSubstrate.OqSU2
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- The `N × N` Hankel matrix of Haar moments, `(H_N)_{jk} = haarMoment (j + k)`. -/
 noncomputable def haarHankel (N : ℕ) : Matrix (Fin N) (Fin N) K :=
@@ -39,9 +39,9 @@ theorem haarHankel_eq_gram (N : ℕ) (j k : Fin N) :
   rw [← pow_add, haarState_zeta_pow]
   rfl
 
-/-- `det H₂ = q⁴ / ([2]²_{q²} [3]_{q²})`, when `[2]_{q²}` and `[3]_{q²}` are non-zero. -/
-theorem haarHankel_det_two (h2 : qSqNum q 1 ≠ 0) (h3 : qSqNum q 2 ≠ 0) :
-    (haarHankel q 2).det = (q : K) ^ 4 / (qSqNum q 1 ^ 2 * qSqNum q 2) := by
+/-- `det H₂ = q⁴ / ([2]²_{q²} [3]_{q²})`, when `[2]_{q²}` and `[3]_{q²}` are units. -/
+theorem haarHankel_det_two (h2 : IsUnit (qSqNum q 1)) (h3 : IsUnit (qSqNum q 2)) :
+    (haarHankel q 2).det = (q : K) ^ 4 * Ring.inverse (qSqNum q 1 ^ 2 * qSqNum q 2) := by
   rw [Matrix.det_fin_two]
   simp only [haarHankel, Matrix.of_apply, Fin.val_zero, Fin.val_one, haarMoment]
   have e1 : qSqNum q 1 = 1 + (q : K) ^ 2 := by
@@ -49,8 +49,15 @@ theorem haarHankel_det_two (h2 : qSqNum q 1 ≠ 0) (h3 : qSqNum q 2 ≠ 0) :
   have e2 : qSqNum q 2 = 1 + (q : K) ^ 2 + (q : K) ^ 4 := by
     simp [qSqNum, Finset.sum_range_succ]
   have e0 : qSqNum q 0 = 1 := by simp [qSqNum]
-  simp only [Nat.add_zero, Nat.zero_add, show (1 : ℕ) + 1 = 2 from rfl, e0, e1, e2] at h2 h3 ⊢
-  field_simp
-  ring
+  simp only [Nat.add_zero, Nat.zero_add, show (1 : ℕ) + 1 = 2 from rfl, e0, Ring.inverse_one,
+    Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  have ha := Ring.mul_inverse_cancel _ h2
+  have hb := Ring.mul_inverse_cancel _ h3
+  set a := Ring.inverse (qSqNum q 1)
+  set b := Ring.inverse (qSqNum q 2)
+  rw [e1] at ha
+  rw [e2] at hb
+  linear_combination (q : K) ^ 2 * a ^ 2 * hb
+    - (q : K) ^ 2 * b * ((1 + (q : K) ^ 2) * a + 1) * ha
 
 end QOU.AlgebraicSubstrate.OqSU2
