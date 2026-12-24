@@ -97,7 +97,7 @@ of neighbours would have to reach 1 at three neighbours, with k = 1, and 1/[2] i
 endpoints of s_k are 0.6127 and 0.4973, so a form q^(a − bk) with s = 1 at k = 1 and s = 1/[2] at k = 4 needs
 q^(3b) = [2], about q^6.7. Nothing in the corpus has that exponent. The pairing work found that bulk bonds may not
 count as net binding at r0 = 1.172 fm (`docs/audits/2026-12-24-finer-spacing.md`, branch
-`claude/project-thread-tlhozq`). That question is open with the owner, so this section assumes neither reading.
+`claude/project-thread-tlhozq`). The owner has since ruled, as a working conjecture, that bond energies are net: they already include the nucleons' motion. Only the change of the motion energy with N − Z may be added, and it must be derived (card 2026-12-24 07:09Z; row in PR 18747). Nothing in this audit adds motion energy, so the ruling changes none of its counts.
 
 **Result.** The share has no derivation in the model now. Both its bulk value and its value at three neighbours
 are open, and the second cannot come from the first. Deriving the share is the gap, not choosing a rule for it.
