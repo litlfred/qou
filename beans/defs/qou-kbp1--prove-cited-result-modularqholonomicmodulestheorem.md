@@ -2,7 +2,7 @@
 # qou-kbp1
 $schema: bean/1.0.0
 title: Prove cited result modularqholonomicmodules#theorem:1.4 (garoufalidis-wheeler-modular) in Lean
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -29,3 +29,5 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 
 ## lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23: read, not started
 The monodromy formula (18), the modular law (6) and Ω_U = Ω_V on the convergence locus are proved (GaroufalidisWheelerHypergeometricConnection, ...Modular, cocycles_eq_of_monodromy). What remains is modularity off the convergence locus: the analytic continuation in τ through the state integrals of §3.3, which needs Faddeev's Φ_b at complex arguments. That is a complex-analytic foundation, not a ring statement.
+
+2026-12-24, claimed by "Prove cited information and knot results in Lean" (lane R5-N7): the analytic continuation of the cocycle in τ to the cut plane, through the state integral of §3.3.
