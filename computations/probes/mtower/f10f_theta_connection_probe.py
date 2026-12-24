@@ -41,11 +41,13 @@ def E(x):
 
 
 def theta(x):
-    return mp.nsum(lambda n: q ** (-n * n) * x ** n, [-mp.inf, mp.inf])
+    """Exact Jacobi theta_3 closed form for sum_{n in Z} q^{-n^2} x^n (qou-sdx9)."""
+    return mp.re(mp.jtheta(3, -mp.j * mp.log(x) / 2, 1 / q))
 
 
 def T(u):
-    return mp.nsum(lambda k: mp.exp(-mp.pi ** 2 * k * k / L) * mp.cos(mp.pi * k * u / L), [-mp.inf, mp.inf])
+    """Exact Jacobi theta_3 closed form for sum_{k in Z} exp(-pi^2 k^2 / L) cos(pi k u / L) (qou-sdx9)."""
+    return mp.jtheta(3, mp.pi * u / (2 * L), mp.exp(-mp.pi ** 2 / L))
 
 
 def g(x):

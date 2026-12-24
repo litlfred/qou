@@ -28,6 +28,13 @@ from fractions import Fraction
 
 from pathlib import Path as _PathW  # noqa: E402 — witness output root
 _HERE_W = _PathW(__file__).resolve().parent
+for _p in (str(_HERE_W.parent), str(_HERE_W.parent / "substrate")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+
+set_compute_dps()
 
 N_MAX = 30
 
@@ -83,6 +90,7 @@ def M(nu, a):
 def main():
     t0 = time.time()
     rows = []
+    ratios_exact = []
     for n in range(3, N_MAX + 1):
         nu = nu_exact(n)
         vs = sorted(nu)
@@ -97,7 +105,7 @@ def main():
         while a < -1e-9:
             m = M(nu, a)
             if prev_m is not None and prev_m * m < 0:
-                neg_zeros.append(round((prev_a + a) / 2, 3))
+                neg_zeros.append(fmt((mp.mpf(str(prev_a)) + mp.mpf(str(a))) / 2))
             prev_a, prev_m = a, m
             a += 0.05
         # tail-positivity threshold: least T with nu_v > 0 for all v >= T
@@ -108,19 +116,23 @@ def main():
             else:
                 break
         nu1_neg = signs[0] < 0 if vs[0] == 1 else None
+        t_over_n = Fraction(T, n)
+        ratios_exact.append(t_over_n)
+        t_over_n_str = fmt(mp.mpf(t_over_n.numerator) / t_over_n.denominator)
         rows.append({
             "n": n, "sign_changes": changes, "pattern": pattern,
             "v_max": vs[-1], "neg_axis_zeros": neg_zeros,
-            "tail_pos_from": T, "tail_over_n": T / n, "nu1_negative": nu1_neg,
+            "tail_pos_from": T, "tail_over_n": t_over_n_str, "nu1_negative": nu1_neg,
         })
         print(f"n={n:3d} changes={changes} tail_pos_from={T:3d} (T/n={T/n:.2f}) "
               f"neg_zeros={neg_zeros} nu1<0={nu1_neg}", flush=True)
+    max_ratio = max(ratios_exact)
     verdict = {
         "descartes_route": "INSUFFICIENT as-is: sign changes 5..9, not <= 2",
         "single_real_zero_observed": all(not r["neg_axis_zeros"] for r in rows),
         "nu1_always_negative": all(r["nu1_negative"] for r in rows),
         "tail_positivity": {
-            "max_T_over_n": max(r["tail_over_n"] for r in rows),
+            "max_T_over_n": fmt(mp.mpf(max_ratio.numerator) / max_ratio.denominator),
             "statement": "nu_v > 0 for all v >= T(n), with T(n)/n bounded (~<= 0.72 observed)",
         },
         "interpretation": (

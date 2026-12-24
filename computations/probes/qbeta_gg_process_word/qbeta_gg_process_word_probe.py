@@ -30,15 +30,16 @@ for _p in ("computations", "computations/qbeta", "computations/substrate",
 
 import mpmath as mp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+set_compute_dps()
 _GG = _ROOT / "computations/probes/qbeta_gg_lepton_pair/qbeta_gg_lepton_pair_probe.py"
 _spec = importlib.util.spec_from_file_location("_gg", _GG)
 gg = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gg)
 
-mp.mp.dps = 60
 Q0 = mp.mpf(Q_50_DIGIT_STR)
 D2 = Q0 + 1 / Q0
 WINDOW = (mp.mpf("0.33174"), mp.mpf("0.40872"))
@@ -70,6 +71,58 @@ def sector_trace(word, n, basis, q):
     return tot
 
 
+def _junction_matrix_4(word_4, q):
+    """Exact 16x16 matrix of junction word X shifted onto strands 0..3 (originally strands 1..4)."""
+    zero = mp.mpf(0)
+    cols = []
+    for c in range(16):
+        v = {c: mp.mpf(1)}
+        for (i, s) in reversed(word_4):
+            v = gg.apply_crossing(v, 4, i, s, q)
+        cols.append(v)
+    # Return sparse list of (row, col, val) entries A[row, col]
+    entries = []
+    for col, v in enumerate(cols):
+        for row, val in v.items():
+            if val != zero:
+                entries.append((row, col, val))
+    return entries
+
+
+def _contracted_nucleon_beta(beta, q):
+    """M_beta[p', p] = sum_{u: popcount(u,p)==1} K_3(u,p) * B_beta[(u,p'), (u,p)], 4x4."""
+    M = [[mp.mpf(0) for _ in range(4)] for _ in range(4)]
+    for b in range(8):
+        if bin(b).count("1") != 1:
+            continue
+        u = (b >> 2) & 1
+        p = b & 3
+        kw = q ** (3 - 2 * bin(b).count("1"))
+        v = {b: mp.mpf(1)}
+        for (i, s) in reversed(beta):
+            v = gg.apply_crossing(v, 3, i, s, q)
+        for bp, val in v.items():
+            if ((bp >> 2) & 1) == u:
+                M[bp & 3][p] += kw * val
+    return M
+
+
+def _contracted_lepton_word(lw, basis6, q):
+    """M_lw[r', r] = sum_{w: (r,w) in basis6} K_6(r,w) * B_lw[(r',w), (r,w)], 4x4."""
+    M = [[mp.mpf(0) for _ in range(4)] for _ in range(4)]
+    for b in basis6:
+        r = (b >> 4) & 3
+        w = b & 0xF
+        kw = q ** (6 - 2 * bin(b).count("1"))
+        v = {b: mp.mpf(1)}
+        for (i, s) in reversed(lw):
+            v = gg.apply_crossing(v, 6, i, s, q)
+        for bp, val in v.items():
+            if (bp & 0xF) == w:
+                M[(bp >> 4) & 3][r] += kw * val
+    return M
+
+
 def perm_identity(word, n):
     pos = list(range(n))
     for (i, _s) in word:
@@ -78,6 +131,11 @@ def perm_identity(word, n):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     beta = gg.gg_word((0, 0, 0))
     b3 = [b for b in range(8) if bin(b).count("1") == 1]
     eps_p = sector_trace(beta, 3, b3, Q0) / D2 ** 3
@@ -116,17 +174,26 @@ def main() -> int:
     print(f"  junction words with identity permutation: {len(juncs)}")
 
     n = 9
-    P = [b for b in range(2 ** n)
-         if downs(b, n, range(3)) == 1 and downs(b, n, range(3, 9)) == 4]
     b6 = [b for b in range(64) if bin(b).count("1") == 4]
+    M_beta = _contracted_nucleon_beta(beta, Q0)
+    junc_mats = [
+        (X, _junction_matrix_4(shift(gg.gg_word(X), -1), Q0))
+        for X in juncs
+    ]
+    d2_6 = D2 ** 6
+    d2_n = D2 ** n
     rows = []
     fac_ok = True
     for lv, m in leps:
         lw = gg.gg_word(lv)
-        f_L = sector_trace(lw, 6, b6, Q0) / D2 ** 6
-        for X in juncs:
-            W = gg.gg_word(X) + beta + shift(lw, 3)
-            x = sector_trace(W, n, P, Q0) / D2 ** n
+        M_lw = _contracted_lepton_word(lw, b6, Q0)
+        f_L = mp.fsum(M_lw[r][r] for r in range(4)) / d2_6
+        for X, A_entries in junc_mats:
+            tr_val = mp.fsum(
+                aval * M_beta[(col >> 2) & 3][(row >> 2) & 3] * M_lw[col & 3][row & 3]
+                for row, col, aval in A_entries
+            )
+            x = tr_val / d2_n
             if not X:
                 fac_ok &= abs(x - eps_p * f_L) < mp.mpf("1e-40")
             rows.append({"lepton": "".join(f"V{i+3}" for i in lv), "lepton_kind": m,

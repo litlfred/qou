@@ -49,6 +49,7 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _Path, _bridge
 
 import math
@@ -58,8 +59,7 @@ import mass_binding_dashboard as mbd
 
 # N = Z isobaric chain (d = 0) — the alpha-conjugate line, where the theorem's
 # c1/c2 take their simplest form. Plus a mid/high pair to locate the peak.
-NZ_CHAIN = [("2H", 1, 1), ("4He", 2, 2), ("6Li", 3, 3), ("12C", 6, 6),
-            ("16O", 8, 8), ("24Mg", 12, 12), ("40Ca", 20, 20)]
+NZ_CHAIN = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "4He", "6Li", "12C", "16O", "24Mg", "40Ca")]
 PEAK_SCAN = NZ_CHAIN + [("56Fe", 26, 30), ("90Zr", 40, 50), ("208Pb", 82, 126)]
 
 
@@ -132,7 +132,7 @@ def main() -> int:
         except ImportError as exc:                     # pragma: no cover
             print(f"| {name:<4} | {A:>2} | (transfer trace unavailable: {exc}) |")
             continue
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         exact = alpha * math.log(float(tf) / float(ta))
         exact += mbd._chain_writhe_shift(Z, N, alpha)
         chain = alpha * (max(Z - 1, 0) * Lpp + (Lpn if Z >= 1 and N >= 1 else 0.0)

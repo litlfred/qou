@@ -23,13 +23,18 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+try:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+except ImportError:
+    plt = None
 import mpmath as mp
 import numpy as np
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lp_dual_solver import (  # noqa: E402
@@ -37,7 +42,7 @@ from lp_dual_solver import (  # noqa: E402
     solve_operator_selection_lp,
 )
 
-set_compute_dps()
+set_compute_dps(85)
 HERE = Path(__file__).parent
 
 
@@ -48,7 +53,7 @@ def delta_n(n: int) -> mp.mpf:
 PHI = delta_n(1)
 DELTA_SILVER = delta_n(2)
 DELTA_BRONZE = delta_n(3)
-Q0 = mp.mpf("1.1099785955541805")
+Q0 = q_at(85)
 
 
 def q_int(k: int, q: mp.mpf) -> mp.mpf:
@@ -287,43 +292,44 @@ def main() -> None:
             })
 
     # ── Plot ───────────────────────────────────────────────────────────
-    fig, axes = plt.subplots(2, 1, figsize=(12, 8), sharex=True)
+    if plt is not None:
+        fig, axes = plt.subplots(2, 1, figsize=(12, 8), sharex=True)
 
-    # Panel 1: cost coefficients t_i(q)
-    ax = axes[0]
-    for i in range(6):
-        ax.plot(qs_float, [r["t_values"][i] for r in rows],
-                lw=1.3, label=BASIS_NAMES[i])
-    ax.set_ylabel(r"$t_i(q) = \mathrm{tr}_M(b_i)$")
-    ax.set_title(r"Borromean n=3 LP cost coefficients: when do two $t_i$'s coincide?")
-    ax.legend(loc="upper left", fontsize=9, ncol=2)
-    ax.grid(alpha=0.3)
+        # Panel 1: cost coefficients t_i(q)
+        ax = axes[0]
+        for i in range(6):
+            ax.plot(qs_float, [r["t_values"][i] for r in rows],
+                    lw=1.3, label=BASIS_NAMES[i])
+        ax.set_ylabel(r"$t_i(q) = \mathrm{tr}_M(b_i)$")
+        ax.set_title(r"Borromean n=3 LP cost coefficients: when do two $t_i$'s coincide?")
+        ax.legend(loc="upper left", fontsize=9, ncol=2)
+        ax.grid(alpha=0.3)
 
-    # Panel 2: Frobenius shadow prices y_i*
-    ax = axes[1]
-    for i in range(6):
-        ax.plot(qs_float, [r["y_star"][i] for r in rows],
-                lw=1.5, label=BASIS_NAMES[i])
-    ax.axhline(0, color="gray", lw=0.5)
-    ax.set_xlabel(r"$q$ (real)")
-    ax.set_ylabel(r"shadow price $y_i^*$")
-    ax.set_title(r"Active set $\mathcal{A} = \{i : y_i^* > 0\}$ — transitions at metallic $\delta_n$?")
-    ax.legend(loc="upper left", fontsize=9, ncol=2)
-    ax.grid(alpha=0.3)
+        # Panel 2: Frobenius shadow prices y_i*
+        ax = axes[1]
+        for i in range(6):
+            ax.plot(qs_float, [r["y_star"][i] for r in rows],
+                    lw=1.5, label=BASIS_NAMES[i])
+        ax.axhline(0, color="gray", lw=0.5)
+        ax.set_xlabel(r"$q$ (real)")
+        ax.set_ylabel(r"shadow price $y_i^*$")
+        ax.set_title(r"Active set $\mathcal{A} = \{i : y_i^* > 0\}$ — transitions at metallic $\delta_n$?")
+        ax.legend(loc="upper left", fontsize=9, ncol=2)
+        ax.grid(alpha=0.3)
 
-    for ax in axes:
-        for q_special, name, color in [
-            (Q0, r"$q_0$", "tab:red"),
-            (PHI, r"$\varphi$", "goldenrod"),
-            (DELTA_SILVER, r"$\delta_2$", "silver"),
-            (DELTA_BRONZE, r"$\delta_3$", "peru"),
-        ]:
-            ax.axvline(float(q_special), color=color, lw=1.2, ls=":", alpha=0.7)
+        for ax in axes:
+            for q_special, name, color in [
+                (Q0, r"$q_0$", "tab:red"),
+                (PHI, r"$\varphi$", "goldenrod"),
+                (DELTA_SILVER, r"$\delta_2$", "silver"),
+                (DELTA_BRONZE, r"$\delta_3$", "peru"),
+            ]:
+                ax.axvline(float(q_special), color=color, lw=1.2, ls=":", alpha=0.7)
 
-    plt.tight_layout()
-    out_png = HERE / "three-quark-borromean-lp-sweep.png"
-    fig.savefig(out_png, dpi=140, bbox_inches="tight")
-    print(f"Saved plot: {out_png}", file=sys.stderr)
+        plt.tight_layout()
+        out_png = HERE / "three-quark-borromean-lp-sweep.png"
+        fig.savefig(out_png, dpi=140, bbox_inches="tight")
+        print(f"Saved plot: {out_png}", file=sys.stderr)
 
     # LP duals at the transition brackets. `solve_lp_n3` computes x_star,
     # y0_star, y_star and active_set at every sweep point and the witness
@@ -427,7 +433,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out_json.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out_json, witness, indent=2)
     print(f"Saved witness: {out_json}", file=sys.stderr)
 
     print(f"\nActive-set transitions found: {len(transitions)}")

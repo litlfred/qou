@@ -2,7 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:pre-transcription-functor-boundary-spine",
-  title: "Pre-transcription functor-boundary spine across stages T0, T1, and T2",
+  title: "Pre-transcription functor-boundary spine",
   cites: [
     "bruguieres2000",
     "bressler-nest-tsygan2002a",

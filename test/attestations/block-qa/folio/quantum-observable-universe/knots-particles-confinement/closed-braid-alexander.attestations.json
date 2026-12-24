@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/closed-braid-alexander",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/closed-braid-alexander"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b31f76eb24d9",
+          "ts": "cb5322a8af60",
+          "lean": "6a0ff81831a7",
+          "lean_statement": "b820a03cb8dd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f2f5701c798fbf4c1f0a49fd2225645278db2e1",
+        "evidence": "Read against ClosedBraid.alexander: parts 1-4 are its conjuncts (existence and uniqueness, minorIdeal, burauMinor_eq with morton, isAlexander_iff). The proof follows alex_col, alex_row, det_eq_zero_of_relation, minor_mul, minor_rows, dil_fox. Independent reading: pass, wording fixes applied. Artin's theorem is named as background and is not used."
+      }
+    ]
+  }
+}

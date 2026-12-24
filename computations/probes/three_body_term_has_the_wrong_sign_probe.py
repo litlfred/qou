@@ -157,6 +157,7 @@ does not was withdrawn as a convention artifact.)
 from __future__ import annotations
 
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
+import json
 import sys
 import warnings
 from pathlib import Path
@@ -174,6 +175,7 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
@@ -192,7 +194,7 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 30
+set_compute_dps(85)
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
 HF = float(_H)
@@ -294,7 +296,8 @@ def main() -> int:
         r1.append(trM(blks, P + att1) / tP)
     r1 = np.array(r1)
     spread1 = r1.max() - r1.min()
-    F_pp = 0.385581983466
+    _tel_wit = json.loads((HERE / "chain_telescopes_and_ordering_sensitivity_probe.witness.json").read_text(encoding="utf-8"))
+    F_pp = float(_tel_wit["data"]["transfer_scalars"]["pp"])
     ok = spread1 < 1e-12 and abs(r1.mean() - F_pp) < 1e-11
     print(f"     over {len(r1)} random prefix words, tr(P.A)/tr(P):")
     print(f"       min {r1.min():.12f}   max {r1.max():.12f}   "

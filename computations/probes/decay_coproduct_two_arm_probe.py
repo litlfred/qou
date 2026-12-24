@@ -113,7 +113,7 @@ def main():
         "B_prediction_zero": all(r["W_minus_coeff"] == "0" for r in b),
         "A_has_W_minus_component": all(r["W_minus_coeff"] != "0" for r in a),
     }
-    res = {"producer": "computations/probes/decay_coproduct_two_arm_probe.py",
+    res = {"scriptFile": "computations/probes/decay_coproduct_two_arm_probe.py",
            "bean": "qou-g0jn", "arithmetic": "exact (sympy over Q(q)); no floats",
            "q0_anchor": "none (symbolic in q)",
            "q0Anchor": "independent",

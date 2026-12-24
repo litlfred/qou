@@ -1,0 +1,34 @@
+{
+  "t_p_equals_t_n": true,
+  "t": "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**6",
+  "t_budget_form_holds": true,
+  "eps_hat": "-(q - 1)*(q + 1)*(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/(3*q**7)",
+  "eps_hat_matches_corpus_up_to_sign": "-1",
+  "P2_eps_over_h": "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/(3*q**6)",
+  "P2_eps_is_h_times_t_over_3": true,
+  "P2_mrw_over_h": "(q**2 + 1)/q**3",
+  "P2_cell_no_tower": "-(q**2 + 1)*(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/(3*q**5)",
+  "P2_cell_equals_2_q2_t_over_3": true,
+  "P3_four_sectors_sum_to_whole": true,
+  "P3_whole_space_trace": "-(q**2 + 1)*(q**12 - 3*q**10 + 2*q**8 - 4*q**6 + 2*q**4 - 3*q**2 + 1)/q**7",
+  "P3_production_split": "0 (the whole-space functional takes no sector label)",
+  "T12b_split_holds": true,
+  "P4_P5_classical_limits": {
+    "whole [4]/q^3 (literal H)": {
+      "cell_at_q1_count_1": "0",
+      "cell_at_q1_count_[2]^2": "0",
+      "order_of_zero_of_X_at_q1": 0
+    },
+    "rewrite m_rw": {
+      "cell_at_q1_count_1": "1/2",
+      "cell_at_q1_count_[2]^2": "2",
+      "order_of_zero_of_X_at_q1": 1
+    },
+    "free m_free": {
+      "cell_at_q1_count_1": "0",
+      "cell_at_q1_count_[2]^2": "0",
+      "order_of_zero_of_X_at_q1": 0
+    }
+  },
+  "eps_hat_order_of_zero_at_q1": "2"
+}

@@ -25,6 +25,10 @@ from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_V
 import f2c_gg_bond_links_probe as F2C  # noqa: E402  (q0, nucleon words, H_n engine X)
 
 import sympy as sp  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 mp, X, M = F2C.mp, F2C.X, F2C.M
 q, h = F2C.q, F2C.h
@@ -221,7 +225,7 @@ def main():
     print("     full twist): the closure of x . y . Delta_3^2, not a new coupling between two nucleons.")
 
     print("\n== (b2) R33^2 and the ratio test ==")
-    nuclei = {"2H": (1, 1), "3H": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+    nuclei = {_lab: _nuclide(_lab).zn for _lab in ("2H", "3H", "3He", "4He")}
     rho = {}
     for T in ("T1", "T2"):
         rho[T] = {}

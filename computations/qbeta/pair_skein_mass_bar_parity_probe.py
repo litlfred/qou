@@ -66,6 +66,13 @@ No float64.  float() appears nowhere.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -77,7 +84,6 @@ from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402 -- provena
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 
-mp.mp.dps = 60
 
 from substrate.q_parameter import Q_50_DIGIT_STR as Q0  # noqa: E402 -- proton pin
 
@@ -93,6 +99,11 @@ def S_odd(q, ma, mb):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(str(Q0))
     # generic distinct positives -- every claim below is mu-independent
     ma, mb = mp.mpf("0.31"), mp.mpf("0.33")
@@ -206,7 +217,7 @@ def main() -> int:
         q0_anchor_reason=_payload["q0AnchorReason"],
         q0_value=_payload["q0Value"],
     )
-    out.write_text(json.dumps(_payload, indent=2) + "\n")
+    atomic_write_json(out, _payload, indent=2, ensure_ascii=True)
     print(f"\nwitness -> {out}")
     return 0 if n == len(checks) else 1
 

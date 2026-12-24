@@ -53,9 +53,8 @@ the Reshetikhin–Turaev normalisation with quantum dimension `[2]_q` on each co
    `(2,−4,2)/9` and `(−1,−4,−1)/9`.
 
 No numerical value enters. Generic `[CommRing R]`: inverses are `Ring.inverse`, nonvanishing
-hypotheses are `IsUnit` (over a field, `x⁻¹` and `x ≠ 0`). The strand-tracked Jimbo crossing
-(§4, upstream `crossingR` is field-valued) and the field forms of the diagonal entries used by
-`NucleonSplitV3Diagonal` sit in the final `[Field R]` section.
+hypotheses are `IsUnit` (over a field, `x⁻¹` and `x ≠ 0`). Only the field forms of the diagonal
+entries used by `NucleonSplitV3Diagonal` sit in the final `[Field R]` section.
 -/
 
 noncomputable section
@@ -492,13 +491,7 @@ theorem adjacentN_diag (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
     ((Q12n + Q23n : Matrix (Fin 3) (Fin 3) R) * M) i i = ![-1, -4, -1] i * M i i := by
   fin_cases i <;> simp [Q12n, Q23n, Matrix.mul_apply, Fin.sum_univ_three] <;> (try left) <;> ring
 
-/-! ## 9. Over a field: the strand-tracked Jimbo crossing and the field forms -/
-
-section FieldForms
-
-variable {R : Type*} [Field R]
-
-/-! ### Strand-tracked crossing: a flavour-preserving part and a W-exchange part -/
+/-! ## 9. The strand-tracked Jimbo crossing: a flavour-preserving part and a W-exchange part -/
 
 /-- The position swap on `C² ⊗ C²` (basis `uu, ud, du, dd`). -/
 def swap4 : Matrix (Fin 4) (Fin 4) R := !![1, 0, 0, 0; 0, 0, 1, 0; 0, 1, 0, 0; 0, 0, 0, 1]
@@ -510,26 +503,35 @@ def eUD : Matrix (Fin 4) (Fin 4) R := !![0, 0, 0, 0; 0, 0, 1, 0; 0, 0, 0, 0; 0, 
 def eDU : Matrix (Fin 4) (Fin 4) R := !![0, 0, 0, 0; 0, 0, 0, 0; 0, 1, 0, 0; 0, 0, 0, 0]
 
 /-- Inverse Jimbo crossing. -/
-def crossingRInv (q : R) : Matrix (Fin 4) (Fin 4) R :=
-  !![q⁻¹, 0, 0, 0; 0, -(q - q⁻¹), 1, 0; 0, 1, 0, 0; 0, 0, 0, q⁻¹]
+noncomputable def crossingRInv (q : R) : Matrix (Fin 4) (Fin 4) R :=
+  !![Ring.inverse q, 0, 0, 0; 0, -(q - Ring.inverse q), 1, 0; 0, 1, 0, 0; 0, 0, 0, Ring.inverse q]
 
-theorem crossingR_mul_inv (q : R) (hq : q ≠ 0) : crossingR q * crossingRInv q = 1 := by
+theorem crossingR_mul_inv (q : R) (hq : IsUnit q) : crossingR q * crossingRInv q = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [crossingR, crossingRInv, Matrix.mul_apply, Fin.sum_univ_four] <;>
-    simp [mul_inv_cancel₀ hq]
+    simp [crossingR, crossingRInv, Matrix.mul_apply, Fin.sum_univ_four]
+  · linear_combination (1) * e
+  · linear_combination (1) * e
 
 /-- Positive crossing, labelled by strand: `R₀ = diag(q,1,1,q)` plus `h` times a W exchange. -/
 theorem strand_crossing_pos (q : R) :
-    swap4 * crossingR q = diagonal ![q, 1, 1, q] + (q - q⁻¹) • eUD := by
+    swap4 * crossingR q = diagonal ![q, 1, 1, q] + (q - Ring.inverse q) • eUD := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [swap4, crossingR, eUD, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal]
 
 /-- Negative crossing, labelled by strand: `R₀' = diag(q⁻¹,1,1,q⁻¹)` minus `h` times the opposite
 exchange. -/
 theorem strand_crossing_neg (q : R) :
-    swap4 * crossingRInv q = diagonal ![q⁻¹, 1, 1, q⁻¹] - (q - q⁻¹) • eDU := by
+    swap4 * crossingRInv q =
+      diagonal ![Ring.inverse q, 1, 1, Ring.inverse q] - (q - Ring.inverse q) • eDU := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [swap4, crossingRInv, eDU, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal]
+
+/-! ## 10. Over a field: the field forms of the diagonal entries used by `NucleonSplitV3Diagonal` -/
+
+section FieldForms
+
+variable {R : Type*} [Field R]
 
 /-! ### Field forms of the diagonal entries (`x⁻¹ = 1/x`) -/
 

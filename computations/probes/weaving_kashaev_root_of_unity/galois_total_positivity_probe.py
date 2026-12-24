@@ -15,7 +15,7 @@ w = q^{1/4}. Then, at q = e^{2 pi i a/N} with gcd(a, N) = 1,
 
 since {N+j}{N-j} = 2 - q^j - q^-j at any primitive N-th root. N <= Kmax + 1.
 
-Arithmetic: mpmath at mp.dps = 60, no float. The exact values lie in Q(zeta_N)^+;
+Arithmetic: mpmath at 60 dps, no float. The exact values lie in Q(zeta_N)^+;
 verdicts carry the imaginary-part residue and a margin. 4_1 is the control: its
 value must be positive at every conjugate (proved in Lean).
 
@@ -23,13 +23,19 @@ Run: python3 -u computations/probes/weaving_kashaev_root_of_unity/galois_total_p
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import math
 from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
 HERE = Path(__file__).resolve().parent
 
 
@@ -55,6 +61,11 @@ def kashaev_at(cs: list, N: int, a: int) -> mp.mpc:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     data = json.loads((HERE / "weaving-habiro.result.json").read_text())
     kmax = data["Kmax"]
     out = {"description": "Kashaev value at every Galois conjugate; bean qou-pc7n",
@@ -75,7 +86,9 @@ def main() -> int:
                   + (f"   NEGATIVE at a={neg}" if neg else ""), flush=True)
         out["knots"][name] = {"rows": rows,
                               "N_with_negative_conjugate": [r["N"] for r in rows if r["negative_at_a"]]}
-    (HERE / "galois-total-positivity.result.json").write_text(json.dumps(out, indent=1))
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "root-of-unity Kashaev Galois conjugate positivity; no real substrate q_0"
+    atomic_write_json(HERE / "galois-total-positivity.result.json", out, indent=1, ensure_ascii=True)
     for name, rec in out["knots"].items():
         print(name, "N with a negative conjugate:", rec["N_with_negative_conjugate"])
     return 0

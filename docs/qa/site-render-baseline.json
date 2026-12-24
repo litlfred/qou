@@ -1,0 +1,13 @@
+{
+  "$schema": "qou-site-render-baseline/v1",
+  "_comment": "Counts may only go down (qou-uirq). Lower with scripts/site-render-qa.py --write-baseline.",
+  "ghPages": "12a8f7d55a781149ca7782c48d8a51c1534f59cd",
+  "counts": {
+    "hydration": 1,
+    "missing_block_pages": 1,
+    "leaked_markers": 0,
+    "unresolved_values": 0,
+    "dead_internal_links": 2573,
+    "missing_translations": 35
+  }
+}

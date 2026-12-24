@@ -1,5 +1,4 @@
 import MathlibExt.Electrical.LadderContinuedFraction
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -42,49 +41,50 @@ they give `1` by the Casoratian identity `[2][a+1][b+1] − [a][b+1] − [a+1][b
 any two rim vertices `a, b` that were not adjacent (`fan_kron_not_ladder`). With at least three
 rim vertices the reduced network is therefore not a path, so it is not the ladder.
 
-No `sorry`, no axiom.
+Everything is over a commutative ring, with `x / y` read as `x * Ring.inverse y` for a unit `y`.
 -/
 
 namespace QOU.MassTheory.MTower.MassiveKenyonChain
 
-open MathlibExt.Electrical.Ladder
+open MathlibExt.Electrical.Ladder QOU.Core.RingInverse
 
-section Field
+section Ring
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ### G1 — the ladder is a massive discrete Laplacian -/
 
 theorem qIntBal_zero (q : K) : qIntBal q 0 = 0 := by simp [qIntBal]
 
-theorem qIntBal_one (q : K) (hq1 : q - q⁻¹ ≠ 0) : qIntBal q 1 = 1 := by
-  simp [qIntBal, div_self hq1]
+theorem qIntBal_one (q : K) (hq1 : IsUnit (q - Ring.inverse q)) : qIntBal q 1 = 1 := by
+  simp only [qIntBal, pow_one, Ring.mul_inverse_cancel _ hq1]
 
 /-- **Mass term.** `[2] − 2 = (q − 1)²/q`, the mass² of the chain. -/
-theorem mass_sq (q : K) (hq : q ≠ 0) : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by
-  field_simp
-  ring
+theorem mass_sq (q : K) (hq : IsUnit q) :
+    q + Ring.inverse q - 2 = (q - 1) ^ 2 * Ring.inverse q := by
+  linear_combination (2 - q) * Ring.mul_inverse_cancel q hq
 
 /-- **Splitting.** The ladder diagonal `[2]` is the Laplacian diagonal `2` plus `m² = [2] − 2`. -/
-theorem ladder_eq_laplacian_add_mass (q : K) : q + q⁻¹ = 2 + (q + q⁻¹ - 2) := by ring
+theorem ladder_eq_laplacian_add_mass (q : K) :
+    q + Ring.inverse q = 2 + (q + Ring.inverse q - 2) := by ring
 
 /-- **Off-diagonal rows of the Green function.** The column `i ↦ [i]` is harmonic for the
 massive Laplacian: `[2][k+1] − [k] − [k+2] = 0`. -/
-theorem green_row_off (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (k : ℕ) :
-    (q + q⁻¹) * qIntBal q (k + 1) - qIntBal q k - qIntBal q (k + 2) = 0 := by
-  rw [qIntBal_three_term q hq hq1 k]
+theorem green_row_off (q : K) (hq : IsUnit q) (k : ℕ) :
+    (q + Ring.inverse q) * qIntBal q (k + 1) - qIntBal q k - qIntBal q (k + 2) = 0 := by
+  rw [qIntBal_three_term q hq k]
   ring
 
 /-- `[a+1][b+2] − [a][b+1] = [a+b+2]`, by induction on `a` from the three-term recurrence. -/
-theorem casoratian_aux (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (a : ℕ) :
+theorem casoratian_aux (q : K) (hq : IsUnit q) (hq1 : IsUnit (q - Ring.inverse q)) (a : ℕ) :
     ∀ b : ℕ, qIntBal q (a + 1) * qIntBal q (b + 2) - qIntBal q a * qIntBal q (b + 1)
       = qIntBal q (a + b + 2) := by
   induction a with
   | zero => intro b; simp [qIntBal_one q hq1, qIntBal_zero]
   | succ a ih =>
     intro b
-    have t1 := qIntBal_three_term q hq hq1 a
-    have t2 := qIntBal_three_term q hq hq1 (b + 1)
+    have t1 := qIntBal_three_term q hq a
+    have t2 := qIntBal_three_term q hq (b + 1)
     have hb := ih (b + 1)
     have e : a + (b + 1) + 2 = a + 1 + b + 2 := by ring
     rw [e] at hb
@@ -94,43 +94,51 @@ theorem casoratian_aux (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (a : ℕ)
     linear_combination hb - qIntBal q (a + 1) * t2
 
 /-- **Casoratian identity.** `[2][a+1][b+1] − [a][b+1] − [a+1][b] = [a+b+2]`. -/
-theorem casoratian (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (a b : ℕ) :
-    (q + q⁻¹) * qIntBal q (a + 1) * qIntBal q (b + 1) - qIntBal q a * qIntBal q (b + 1)
+theorem casoratian (q : K) (hq : IsUnit q) (hq1 : IsUnit (q - Ring.inverse q)) (a b : ℕ) :
+    (q + Ring.inverse q) * qIntBal q (a + 1) * qIntBal q (b + 1) - qIntBal q a * qIntBal q (b + 1)
       - qIntBal q (a + 1) * qIntBal q b = qIntBal q (a + b + 2) := by
-  have t := qIntBal_three_term q hq hq1 b
+  have t := qIntBal_three_term q hq b
   linear_combination casoratian_aux q hq hq1 a b - qIntBal q (a + 1) * t
 
 /-- **Diagonal rows of the Green function.** With `G(i, j) = [i<][N+1−i>]/[N+1]` on `N = a + b + 1`
 sites, at `i = j = a + 1` the row `[2]G(i,i) − G(i−1,i) − G(i+1,i)` equals `1`. -/
-theorem green_row_diag (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (a b : ℕ)
-    (hN : qIntBal q (a + b + 2) ≠ 0) :
-    ((q + q⁻¹) * qIntBal q (a + 1) * qIntBal q (b + 1) - qIntBal q a * qIntBal q (b + 1)
-      - qIntBal q (a + 1) * qIntBal q b) / qIntBal q (a + b + 2) = 1 := by
-  rw [casoratian q hq hq1 a b, div_self hN]
+theorem green_row_diag (q : K) (hq : IsUnit q) (hq1 : IsUnit (q - Ring.inverse q)) (a b : ℕ)
+    (hN : IsUnit (qIntBal q (a + b + 2))) :
+    ((q + Ring.inverse q) * qIntBal q (a + 1) * qIntBal q (b + 1) - qIntBal q a * qIntBal q (b + 1)
+      - qIntBal q (a + 1) * qIntBal q b) * Ring.inverse (qIntBal q (a + b + 2)) = 1 := by
+  rw [casoratian q hq hq1 a b, Ring.mul_inverse_cancel _ hN]
 
 /-- **Infinite chain, centre row.** `g(x) = q^{−|x|}/h`: `[2] g(0) − 2 g(1) = 1`. -/
-theorem green_infinite_centre (q : K) (hq1 : q - q⁻¹ ≠ 0) :
-    (q + q⁻¹) * (1 / (q - q⁻¹)) - 2 * (q⁻¹ / (q - q⁻¹)) = 1 := by
-  have e : (q + q⁻¹) * (1 / (q - q⁻¹)) - 2 * (q⁻¹ / (q - q⁻¹)) = (q - q⁻¹) / (q - q⁻¹) := by
-    ring
-  rw [e, div_self hq1]
+theorem green_infinite_centre (q : K) (hq1 : IsUnit (q - Ring.inverse q)) :
+    (q + Ring.inverse q) * Ring.inverse (q - Ring.inverse q)
+      - 2 * (Ring.inverse q * Ring.inverse (q - Ring.inverse q)) = 1 := by
+  linear_combination Ring.mul_inverse_cancel _ hq1
 
 /-- **Infinite chain, tail rows.** `[2] q^{−(x+1)} − q^{−x} − q^{−(x+2)} = 0`. -/
-theorem green_infinite_tail (q : K) (hq : q ≠ 0) (x : ℕ) :
-    (q + q⁻¹) * q⁻¹ ^ (x + 1) - q⁻¹ ^ x - q⁻¹ ^ (x + 2) = 0 := by
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  linear_combination q⁻¹ ^ x * h
+theorem green_infinite_tail (q : K) (hq : IsUnit q) (x : ℕ) :
+    (q + Ring.inverse q) * Ring.inverse q ^ (x + 1) - Ring.inverse q ^ x
+      - Ring.inverse q ^ (x + 2) = 0 := by
+  linear_combination Ring.inverse q ^ x * Ring.mul_inverse_cancel q hq
 
 /-! ### G2 — pivot-normalised couplings and diagonal are rhombus angles (`Q = q²`) -/
 
 /-- `[n] · ((q² − 1) qⁿ) = q (Q^n − 1)`: the balanced `q`-integer in `Q`-form. -/
-theorem qIntBal_Qform (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (n : ℕ) :
+theorem qIntBal_Qform (q : K) (hq : IsUnit q) (hq1 : IsUnit (q - Ring.inverse q)) (n : ℕ) :
     qIntBal q n * ((q ^ 2 - 1) * q ^ n) = q * ((q ^ 2) ^ n - 1) := by
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have hp : q ^ n * q⁻¹ ^ n = 1 := by rw [← mul_pow, h, one_pow]
+  have h := Ring.mul_inverse_cancel q hq
+  have h1 := Ring.mul_inverse_cancel _ hq1
+  have hp : q ^ n * Ring.inverse q ^ n = 1 := by rw [← mul_pow, h, one_pow]
+  have hQ : (q ^ 2 - 1) * Ring.inverse (q - Ring.inverse q) = q := by
+    linear_combination Ring.inverse (q - Ring.inverse q) * h + q * h1
   unfold qIntBal
-  rw [div_mul_eq_mul_div, div_eq_iff hq1]
-  linear_combination ((q ^ 2) ^ n - 1) * h - (q ^ 2 - 1) * hp
+  linear_combination (q ^ n * q ^ n - q ^ n * Ring.inverse q ^ n) * hQ - q * hp
+
+/-- `q² − 1 = q (q − q⁻¹)` is a unit when `q` and `q − q⁻¹` are. -/
+theorem isUnit_sq_sub_one {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - Ring.inverse q)) :
+    IsUnit (q ^ 2 - 1) := by
+  have e : q ^ 2 - 1 = q * (q - Ring.inverse q) := by
+    linear_combination Ring.mul_inverse_cancel q hq
+  rw [e]; exact hq.mul hq1
 
 /-- Numerator of `cos β_k` over any commutative ring (as in `HyperbolicLadderAngles.lean`). -/
 theorem cosBeta_numerator {R : Type*} [CommRing R] (Q : R) (k : ℕ) :
@@ -148,79 +156,119 @@ theorem one_add_cos {R : Type*} [CommRing R] (Q : R) (k : ℕ) :
   ring
 
 /-- `cos β_k = (Q − 1)(Q^{k+1} + 1)/((Q + 1)(Q^{k+1} − 1))`. -/
-def cosBeta (Q : K) (k : ℕ) : K := (Q - 1) * (Q ^ (k + 1) + 1) / ((Q + 1) * (Q ^ (k + 1) - 1))
+noncomputable def cosBeta (Q : K) (k : ℕ) : K :=
+  (Q - 1) * (Q ^ (k + 1) + 1) * Ring.inverse ((Q + 1) * (Q ^ (k + 1) - 1))
+
+/-- Over a field `cosBeta` is the quotient. -/
+theorem cosBeta_eq_div {F : Type*} [Field F] (Q : F) (k : ℕ) :
+    cosBeta Q k = (Q - 1) * (Q ^ (k + 1) + 1) / ((Q + 1) * (Q ^ (k + 1) - 1)) := by
+  simp only [cosBeta, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **Coupling = Kenyon rhombus weight.** `tan²(β_k/2) = (1 − cos β_k)/(1 + cos β_k)` equals
 `Q(Qᵏ − 1)/(Q^{k+2} − 1)`. -/
-theorem tan_sq_half (Q : K) (k : ℕ) (h2 : (2 : K) ≠ 0) (hQ1 : Q + 1 ≠ 0)
-    (hk1 : Q ^ (k + 1) - 1 ≠ 0) (hk2 : Q ^ (k + 2) - 1 ≠ 0) :
-    (1 - cosBeta Q k) / (1 + cosBeta Q k) = Q * (Q ^ k - 1) / (Q ^ (k + 2) - 1) := by
-  have hD : (Q + 1) * (Q ^ (k + 1) - 1) ≠ 0 := mul_ne_zero hQ1 hk1
-  have hplus : 1 + cosBeta Q k = 2 * (Q ^ (k + 2) - 1) / ((Q + 1) * (Q ^ (k + 1) - 1)) := by
-    unfold cosBeta; field_simp; ring
-  have hminus : 1 - cosBeta Q k = 2 * Q * (Q ^ k - 1) / ((Q + 1) * (Q ^ (k + 1) - 1)) := by
-    unfold cosBeta; field_simp; ring
-  rw [hplus, hminus, div_div_div_cancel_right₀ hD]
-  field_simp
+theorem tan_sq_half (Q : K) (k : ℕ) (h2 : IsUnit (2 : K)) (hQ1 : IsUnit (Q + 1))
+    (hk1 : IsUnit (Q ^ (k + 1) - 1)) (hk2 : IsUnit (Q ^ (k + 2) - 1)) :
+    (1 - cosBeta Q k) * Ring.inverse (1 + cosBeta Q k)
+      = Q * (Q ^ k - 1) * Ring.inverse (Q ^ (k + 2) - 1) := by
+  have hD := Ring.mul_inverse_cancel _ (hQ1.mul hk1)
+  have e2 := Ring.mul_inverse_cancel _ hk2
+  obtain ⟨t, ht⟩ := h2.exists_right_inv
+  have hp := one_add_cos Q k
+  have hm := one_sub_cos Q k
+  unfold cosBeta
+  generalize Ring.inverse ((Q + 1) * (Q ^ (k + 1) - 1)) = i at hD ⊢
+  generalize Ring.inverse (Q ^ (k + 2) - 1) = j at e2 ⊢
+  have hplus : 1 + (Q - 1) * (Q ^ (k + 1) + 1) * i = 2 * (Q ^ (k + 2) - 1) * i := by
+    linear_combination i * hp - hD
+  have hminus : 1 - (Q - 1) * (Q ^ (k + 1) + 1) * i = 2 * Q * (Q ^ k - 1) * i := by
+    linear_combination i * hm - hD
+  rw [hplus, hminus, inverse_eq_of_mul_eq_one
+    (b := t * j * ((Q + 1) * (Q ^ (k + 1) - 1))) (by
+      linear_combination 2 * t * (Q ^ (k + 2) - 1) * j * hD + 2 * t * e2 + ht)]
+  linear_combination 2 * t * Q * (Q ^ k - 1) * j * hD + Q * (Q ^ k - 1) * j * ht
+
+/-- `[m]/[n] = (Q^m − 1) qⁿ / (q^m (Qⁿ − 1))`, cleared of the inverse of `[n]`. -/
+theorem qIntBal_ratio (q : K) (hq : IsUnit q) (hq1 : IsUnit (q - Ring.inverse q)) (k j : ℕ)
+    (hn : IsUnit ((q ^ 2) ^ (k + j) - 1)) :
+    qIntBal q k * Ring.inverse (qIntBal q (k + j))
+      = q ^ j * ((q ^ 2) ^ k - 1) * Ring.inverse ((q ^ 2) ^ (k + j) - 1) := by
+  have a := qIntBal_Qform q hq hq1 k
+  have b := qIntBal_Qform q hq hq1 (k + j)
+  have e := Ring.mul_inverse_cancel _ hn
+  have eq := Ring.mul_inverse_cancel _ hq
+  obtain ⟨w, hw⟩ := ((isUnit_sq_sub_one hq hq1).mul (hq.pow k)).exists_right_inv
+  generalize Ring.inverse ((q ^ 2) ^ (k + j) - 1) = i at e ⊢
+  generalize Ring.inverse q = s at eq
+  rw [inverse_eq_of_mul_eq_one (a := qIntBal q (k + j))
+    (b := (q ^ 2 - 1) * q ^ (k + j) * s * i) (by
+      linear_combination s * i * b + q * s * e + eq)]
+  rw [pow_add]
+  linear_combination q ^ j * s * i * a + q ^ j * ((q ^ 2) ^ k - 1) * i * eq
 
 /-- **The pivot-normalised coupling squared**, `1/(r_k r_{k+1}) = [k]/[k+2]`, is
 `tan²(β_k/2)`. -/
-theorem coupling_sq_eq_tan_sq (q : K) (k : ℕ) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0)
-    (h2 : (2 : K) ≠ 0) (hQ1 : q ^ 2 + 1 ≠ 0) (hk1 : (q ^ 2) ^ (k + 1) - 1 ≠ 0)
-    (hk2 : (q ^ 2) ^ (k + 2) - 1 ≠ 0) :
-    qIntBal q k / qIntBal q (k + 2) = (1 - cosBeta (q ^ 2) k) / (1 + cosBeta (q ^ 2) k) := by
-  rw [tan_sq_half (q ^ 2) k h2 hQ1 hk1 hk2]
-  have hs : q ^ 2 - 1 ≠ 0 := by
-    intro h0; apply hq1; field_simp; linear_combination h0
-  have a := qIntBal_Qform q hq hq1 k
-  have b := qIntBal_Qform q hq hq1 (k + 2)
-  have ek : qIntBal q k = q * ((q ^ 2) ^ k - 1) / ((q ^ 2 - 1) * q ^ k) := by
-    rw [eq_div_iff (mul_ne_zero hs (pow_ne_zero _ hq))]; exact a
-  have ek2 : qIntBal q (k + 2) = q * ((q ^ 2) ^ (k + 2) - 1) / ((q ^ 2 - 1) * q ^ (k + 2)) := by
-    rw [eq_div_iff (mul_ne_zero hs (pow_ne_zero _ hq))]; exact b
-  rw [ek, ek2]
-  field_simp
-  ring
+theorem coupling_sq_eq_tan_sq (q : K) (k : ℕ) (hq : IsUnit q) (hq1 : IsUnit (q - Ring.inverse q))
+    (h2 : IsUnit (2 : K)) (hQ1 : IsUnit (q ^ 2 + 1)) (hk1 : IsUnit ((q ^ 2) ^ (k + 1) - 1))
+    (hk2 : IsUnit ((q ^ 2) ^ (k + 2) - 1)) :
+    qIntBal q k * Ring.inverse (qIntBal q (k + 2))
+      = (1 - cosBeta (q ^ 2) k) * Ring.inverse (1 + cosBeta (q ^ 2) k) := by
+  rw [tan_sq_half (q ^ 2) k h2 hQ1 hk1 hk2, qIntBal_ratio q hq hq1 k 2 hk2]
 
 /-- **The pivot-normalised diagonal**, `[2]/r_k = [2][k]/[k+1]`, is
 `[2]² sin²(β_k/2) = [2]² (1 − cos β_k)/2`; in `Q`-form both are `(Q + 1)(Qᵏ − 1)/(Q^{k+1} − 1)`. -/
-theorem diag_eq_sin_sq (q : K) (k : ℕ) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0)
-    (h2 : (2 : K) ≠ 0) (hQ1 : q ^ 2 + 1 ≠ 0) (hk1 : (q ^ 2) ^ (k + 1) - 1 ≠ 0) :
-    (q + q⁻¹) * qIntBal q k / qIntBal q (k + 1)
-      = (q + q⁻¹) ^ 2 * ((1 - cosBeta (q ^ 2) k) / 2) := by
-  have hs : q ^ 2 - 1 ≠ 0 := by
-    intro h0; apply hq1; field_simp; linear_combination h0
-  have a := qIntBal_Qform q hq hq1 k
-  have b := qIntBal_Qform q hq hq1 (k + 1)
-  have ek : qIntBal q k = q * ((q ^ 2) ^ k - 1) / ((q ^ 2 - 1) * q ^ k) := by
-    rw [eq_div_iff (mul_ne_zero hs (pow_ne_zero _ hq))]; exact a
-  have ek1 : qIntBal q (k + 1) = q * ((q ^ 2) ^ (k + 1) - 1) / ((q ^ 2 - 1) * q ^ (k + 1)) := by
-    rw [eq_div_iff (mul_ne_zero hs (pow_ne_zero _ hq))]; exact b
-  rw [ek, ek1]
+theorem diag_eq_sin_sq (q : K) (k : ℕ) (hq : IsUnit q) (hq1 : IsUnit (q - Ring.inverse q))
+    (h2 : IsUnit (2 : K)) (hQ1 : IsUnit (q ^ 2 + 1)) (hk1 : IsUnit ((q ^ 2) ^ (k + 1) - 1)) :
+    (q + Ring.inverse q) * qIntBal q k * Ring.inverse (qIntBal q (k + 1))
+      = (q + Ring.inverse q) ^ 2 * ((1 - cosBeta (q ^ 2) k) * Ring.inverse 2) := by
+  rw [mul_assoc, qIntBal_ratio q hq hq1 k 1 hk1, pow_one]
+  have hD := Ring.mul_inverse_cancel _ (hQ1.mul hk1)
+  have e := Ring.mul_inverse_cancel _ hk1
+  have eq := Ring.mul_inverse_cancel _ hq
+  have ht := Ring.mul_inverse_cancel _ h2
+  have hm := one_sub_cos (q ^ 2) k
   unfold cosBeta
-  field_simp
-  ring
+  generalize Ring.inverse ((q ^ 2 + 1) * ((q ^ 2) ^ (k + 1) - 1)) = i at hD ⊢
+  generalize Ring.inverse ((q ^ 2) ^ (k + 1) - 1) = j at e ⊢
+  generalize Ring.inverse q = s at eq ⊢
+  generalize Ring.inverse (2 : K) = t at ht ⊢
+  generalize (q ^ 2) ^ (k + 1) = Y at *
+  generalize (q ^ 2) ^ k = X at *
+  have hij : (q ^ 2 + 1) * i = j := by linear_combination j * hD - (q ^ 2 + 1) * i * e
+  have hs : 1 - (q ^ 2 - 1) * (Y + 1) * i = 2 * q ^ 2 * (X - 1) * i := by
+    linear_combination i * hm - hD
+  have hq2 : q * (q + s) = q ^ 2 + 1 := by linear_combination eq
+  rw [hs, ← hij]
+  linear_combination -(q + s) * q * (X - 1) * i * hq2 - (q + s) ^ 2 * q ^ 2 * (X - 1) * i * ht
 
 /-! ### Rates (exact error terms) -/
 
-theorem coupling_sq_rate (Q : K) (k : ℕ) (hQ : Q ≠ 0) (hk2 : Q ^ (k + 2) - 1 ≠ 0) :
-    Q * (Q ^ k - 1) / (Q ^ (k + 2) - 1) - 1 / Q = -(Q ^ 2 - 1) / (Q * (Q ^ (k + 2) - 1)) := by
-  field_simp
-  ring
+theorem coupling_sq_rate (Q : K) (k : ℕ) (hQ : IsUnit Q) (hk2 : IsUnit (Q ^ (k + 2) - 1)) :
+    Q * (Q ^ k - 1) * Ring.inverse (Q ^ (k + 2) - 1) - Ring.inverse Q
+      = -(Q ^ 2 - 1) * Ring.inverse (Q * (Q ^ (k + 2) - 1)) := by
+  rw [inverse_mul_of_isUnit hQ hk2]
+  have e := Ring.mul_inverse_cancel _ hk2
+  have eQ := Ring.mul_inverse_cancel _ hQ
+  linear_combination Ring.inverse Q * e
+    - (Q ^ (k + 1) - Q) * Ring.inverse (Q ^ (k + 2) - 1) * eQ
 
-theorem diag_rate (Q : K) (k : ℕ) (hQ : Q ≠ 0) (hk1 : Q ^ (k + 1) - 1 ≠ 0) :
-    (Q + 1) * (Q ^ k - 1) / (Q ^ (k + 1) - 1) - (1 + 1 / Q)
-      = -(Q ^ 2 - 1) / (Q * (Q ^ (k + 1) - 1)) := by
-  field_simp
-  ring
+theorem diag_rate (Q : K) (k : ℕ) (hQ : IsUnit Q) (hk1 : IsUnit (Q ^ (k + 1) - 1)) :
+    (Q + 1) * (Q ^ k - 1) * Ring.inverse (Q ^ (k + 1) - 1) - (1 + Ring.inverse Q)
+      = -(Q ^ 2 - 1) * Ring.inverse (Q * (Q ^ (k + 1) - 1)) := by
+  rw [inverse_mul_of_isUnit hQ hk1]
+  have e := Ring.mul_inverse_cancel _ hk1
+  have eQ := Ring.mul_inverse_cancel _ hQ
+  linear_combination (1 + Ring.inverse Q) * e
+    + (Q - Q ^ k) * Ring.inverse (Q ^ (k + 1) - 1) * eQ
 
-theorem cos_rate (Q : K) (k : ℕ) (hQ1 : Q + 1 ≠ 0) (hk1 : Q ^ (k + 1) - 1 ≠ 0) :
-    cosBeta Q k - (Q - 1) / (Q + 1) = 2 * (Q - 1) / ((Q + 1) * (Q ^ (k + 1) - 1)) := by
+theorem cos_rate (Q : K) (k : ℕ) (hQ1 : IsUnit (Q + 1)) (hk1 : IsUnit (Q ^ (k + 1) - 1)) :
+    cosBeta Q k - (Q - 1) * Ring.inverse (Q + 1)
+      = 2 * (Q - 1) * Ring.inverse ((Q + 1) * (Q ^ (k + 1) - 1)) := by
   unfold cosBeta
-  field_simp
-  ring
+  rw [inverse_mul_of_isUnit hQ1 hk1]
+  have e := Ring.mul_inverse_cancel _ hk1
+  linear_combination (Q - 1) * Ring.inverse (Q + 1) * e
 
-end Field
+end Ring
 
 /-! ### G3 — the fan does not Kron-reduce to a ladder -/
 

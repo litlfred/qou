@@ -1,4 +1,4 @@
-**Proof.** The lemma is an instance of a general and elementary fact: a homomorphism from an abelian group into the centre of a group, together with the trivial action, is always a crossed module. Both axioms then reduce to commutativity. The work is to see that the data of the lemma have this shape.
+The lemma is an instance of a general and elementary fact: a homomorphism from an abelian group into the centre of a group, together with the trivial action, is always a crossed module. Both axioms then reduce to commutativity. The work is to see that the data of the lemma have this shape.
 
 Fix a level $n$ and work sectionwise, writing $G = G_n$ for the group of the statement and $H = \mathcal{O}_M^{\times}$. Recall \cite[Def. 1.2, Rem. 1.3]{yekutieli2014-descent} that a crossed module consists of a group homomorphism $\partial \colon H \to G$ and an action of $G$ on $H$ by group automorphisms such that
 $$

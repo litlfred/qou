@@ -84,6 +84,13 @@ measurement; it does not open another.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import subprocess
 import time
@@ -95,12 +102,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 40
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-HBAR_Q = (Q0 - 1)/Q0
-DELTA_LEADING = (Q0 - 1)**2 * (1 - Q0**-4)/3
-#: CODATA (m_n - m_p)/M_N, as recorded by the 2026-06-29 audit
-DELTA_CODATA = mp.mpf("0.0013774699")
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    HBAR_Q = (Q0 - 1)/Q0
+    DELTA_LEADING = (Q0 - 1)**2 * (1 - Q0**-4)/3
+    #: CODATA (m_n - m_p)/M_N, as recorded by the 2026-06-29 audit
+    DELTA_CODATA = mp.mpf("0.0013774699")
 
 
 def _head_sha() -> str:
@@ -112,6 +119,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 
@@ -215,7 +227,7 @@ def main() -> int:
                        "elapsed_s": round(time.monotonic() - t0, 3)},
     }
     out = HERE / "qbeta-flavour-split-series.witness.json"
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwitness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

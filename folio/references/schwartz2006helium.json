@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schwartz2006helium",
+  "type": "article",
+  "title": "Further Computations of the He Atom Ground State",
+  "author": [
+    {
+      "family": "Schwartz",
+      "given": "Charles"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math-ph/0605018"
+}

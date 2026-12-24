@@ -101,7 +101,8 @@ def draw_simple(ax, kind, colours, x0, y0, scale):
     XP=np.array([P[x["over"][0]][int(x["over"][1])] for x in X]) if X else np.zeros((0,2))
     for ci,Q in enumerate(P):
         cx=Q[:,0].mean(); dist=np.min(np.linalg.norm(Q[:,None]-XP[None],axis=2),axis=1) if len(XP) else np.ones(len(Q))
-        k=int(np.argmax(np.where(Q[:,0]<cx-0.3*np.ptp(Q[:,0])*0.5,dist,-1)))
+        scores = np.where(Q[:, 0] < cx - 0.3 * np.ptp(Q[:, 0]) * 0.5, dist, -1)
+        k = max(range(len(scores)), key=lambda idx: float(scores[idx]))
         a,b=Q[k],Q[(k+6)%len(Q)]
         ax.annotate("",xy=b,xytext=a,arrowprops=dict(arrowstyle="-|>",color="#222",lw=1.2,mutation_scale=16),zorder=6)
     return comps, X

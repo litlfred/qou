@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-surreals-complements-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:surreals-complements-intro",
+  "kind": "prose",
+  "title": "Birthday grading and the surreal blow-up",
+  "text": "surreals-complements-intro.md",
+  "provenance": "authored"
+}

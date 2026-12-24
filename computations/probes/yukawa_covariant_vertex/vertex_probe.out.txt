@@ -1,0 +1,329 @@
+{
+ "candidates": [
+  {
+   "classical_image": {
+    "012": 1,
+    "021": -1,
+    "102": 1,
+    "120": -1
+   },
+   "h_leading_symbol_divisor": 2,
+   "h_order": 1,
+   "leading_symbol_(q-1)": {
+    "021": 1,
+    "102": 1
+   },
+   "name": "Y1 = Pi_L(s0) Pi_R(s1)",
+   "ord_departure_q_minus_1": 1,
+   "zero_element": false
+  },
+  {
+   "classical_image": {
+    "012": 1
+   },
+   "h_leading_symbol_divisor": 2,
+   "h_order": 1,
+   "leading_symbol_(q-1)": {
+    "021": 2,
+    "102": 8,
+    "210": 2
+   },
+   "name": "Y2 = sigma0^8 J2",
+   "ord_departure_q_minus_1": 1,
+   "zero_element": false
+  },
+  {
+   "classical_image": {},
+   "h_leading_symbol_divisor": 2,
+   "h_order": 1,
+   "leading_symbol_(q-1)": {
+    "021": 8,
+    "120": 8,
+    "201": -8,
+    "210": -8
+   },
+   "name": "Y3 = Pi_L(s0) sigma1^8 Pi_R(s0)",
+   "ord_departure_q_minus_1": 1,
+   "zero_element": false
+  },
+  {
+   "classical_image": {
+    "012": 1
+   },
+   "h_leading_symbol_divisor": 2,
+   "h_order": 1,
+   "leading_symbol_(q-1)": {
+    "021": 2,
+    "210": 2
+   },
+   "name": "J2 = sigma1 sigma0^2 sigma1 (JM element)",
+   "ord_departure_q_minus_1": 1,
+   "zero_element": false
+  },
+  {
+   "classical_image": {},
+   "h_leading_symbol_divisor": 2,
+   "h_order": 1,
+   "leading_symbol_(q-1)": {
+    "021": 2,
+    "210": 2
+   },
+   "name": "D1 = J2 - 1",
+   "ord_departure_q_minus_1": 1,
+   "zero_element": false
+  },
+  {
+   "classical_image": {},
+   "h_leading_symbol_divisor": 2,
+   "h_order": 1,
+   "leading_symbol_(q-1)": {
+    "102": 2
+   },
+   "name": "D2 = sigma0^2 - 1",
+   "ord_departure_q_minus_1": 1,
+   "zero_element": false
+  },
+  {
+   "classical_image": {
+    "021": 1,
+    "102": -1
+   },
+   "h_leading_symbol_divisor": 2,
+   "h_order": 1,
+   "leading_symbol_(q-1)": {
+    "120": 2,
+    "201": -2
+   },
+   "name": "D3a = ad_V(e), e = electron",
+   "ord_departure_q_minus_1": 1,
+   "zero_element": false
+  },
+  {
+   "classical_image": {},
+   "h_leading_symbol_divisor": null,
+   "h_order": null,
+   "leading_symbol_(q-1)": {},
+   "name": "D3b = ad_V(V) (control)",
+   "ord_departure_q_minus_1": null,
+   "zero_element": true
+  },
+  {
+   "classical_image": {
+    "021": -1,
+    "102": -1,
+    "210": 2
+   },
+   "h_leading_symbol_divisor": 2,
+   "h_order": 1,
+   "leading_symbol_(q-1)": {
+    "021": 1,
+    "102": 1,
+    "120": -2,
+    "201": -2,
+    "210": -2
+   },
+   "name": "D3c = ad_V(Y1)",
+   "ord_departure_q_minus_1": 1,
+   "zero_element": false
+  },
+  {
+   "classical_image": {
+    "120": 1
+   },
+   "h_leading_symbol_divisor": 2,
+   "h_order": 1,
+   "leading_symbol_(q-1)": {
+    "102": -2
+   },
+   "name": "photon letter V (reference)",
+   "ord_departure_q_minus_1": 1,
+   "zero_element": false
+  },
+  {
+   "classical_image": {
+    "012": 1
+   },
+   "h_leading_symbol_divisor": 2,
+   "h_order": 1,
+   "leading_symbol_(q-1)": {
+    "102": 8
+   },
+   "name": "Higgs word sigma0^8 (reference)",
+   "ord_departure_q_minus_1": 1,
+   "zero_element": false
+  }
+ ],
+ "checks": {
+  "D1_leading_(q-1)": {
+   "021": 2,
+   "210": 2
+  },
+  "D1_order": 1,
+  "J2_eq_1_plus_h(s1 + s1 s0 s1)": true,
+  "J3_eq_1_plus_h(L3)_on_H4": true,
+  "PiL_1_PiR_same_crossing_zero": true,
+  "PiL_s1_PiR_zero": false,
+  "PiR_PiL_zero": true,
+  "Y3_classical_image_zero": true,
+  "Y3_eq_h_PiL_s1(s1^6+s1^4+s1^2+1)_PiR": true,
+  "chirality_sandwich_by_word": {
+   "sigma1^2": {
+    "classical_image_zero": true,
+    "plain_order": 1
+   },
+   "sigma1^4": {
+    "classical_image_zero": true,
+    "plain_order": 1
+   },
+   "sigma1^6": {
+    "classical_image_zero": true,
+    "plain_order": 1
+   },
+   "sigma1^7": {
+    "classical_image_zero": false,
+    "plain_order": 0
+   },
+   "sigma1^8": {
+    "classical_image_zero": true,
+    "plain_order": 1
+   }
+  },
+  "plain_order_Y3*V*V": 1,
+  "plain_order_Y3*s1^8*s0^8": 1,
+  "sigma_minus_inverse_is_h": true
+ },
+ "classes": [
+  {
+   "connected_order": 3,
+   "connected_zero": false,
+   "equality_holds": true,
+   "factor_orders": [
+    1,
+    1,
+    1
+   ],
+   "leading_symbol_product_zero": false,
+   "name": "psi^2 H^3 = Y1 * sigma1^8 * sigma0^8",
+   "sum_of_orders": 3
+  },
+  {
+   "connected_order": 3,
+   "connected_zero": false,
+   "equality_holds": true,
+   "factor_orders": [
+    1,
+    1,
+    1
+   ],
+   "leading_symbol_product_zero": false,
+   "name": "psi^2 X H = Y1 * V * V",
+   "sum_of_orders": 3
+  },
+  {
+   "connected_order": 3,
+   "connected_zero": false,
+   "equality_holds": true,
+   "factor_orders": [
+    1,
+    1,
+    1
+   ],
+   "leading_symbol_product_zero": false,
+   "name": "psi^2 H^3 = Y2 * sigma1^8 * sigma0^8",
+   "sum_of_orders": 3
+  },
+  {
+   "connected_order": 3,
+   "connected_zero": false,
+   "equality_holds": true,
+   "factor_orders": [
+    1,
+    1,
+    1
+   ],
+   "leading_symbol_product_zero": false,
+   "name": "psi^2 X H = Y2 * V * V",
+   "sum_of_orders": 3
+  },
+  {
+   "connected_order": 3,
+   "connected_zero": false,
+   "equality_holds": true,
+   "factor_orders": [
+    1,
+    1,
+    1
+   ],
+   "leading_symbol_product_zero": false,
+   "name": "psi^2 H^3 = Y3 * sigma1^8 * sigma0^8",
+   "sum_of_orders": 3
+  },
+  {
+   "connected_order": 3,
+   "connected_zero": false,
+   "equality_holds": true,
+   "factor_orders": [
+    1,
+    1,
+    1
+   ],
+   "leading_symbol_product_zero": false,
+   "name": "psi^2 X H = Y3 * V * V",
+   "sum_of_orders": 3
+  },
+  {
+   "connected_order": 3,
+   "connected_zero": false,
+   "equality_holds": true,
+   "factor_orders": [
+    1,
+    1,
+    1
+   ],
+   "leading_symbol_product_zero": false,
+   "name": "H^4 D^2 = J2 * J2 * sigma0^8",
+   "sum_of_orders": 3
+  },
+  {
+   "connected_order": 3,
+   "connected_zero": false,
+   "equality_holds": true,
+   "factor_orders": [
+    1,
+    1,
+    1
+   ],
+   "leading_symbol_product_zero": false,
+   "name": "psi^2 H^2 D = J2 * sigma0^8 * V",
+   "sum_of_orders": 3
+  },
+  {
+   "connected_order": 3,
+   "connected_zero": false,
+   "equality_holds": true,
+   "factor_orders": [
+    1,
+    1,
+    1
+   ],
+   "leading_symbol_product_zero": false,
+   "name": "H^4 D^2 = D2word * D2word * sigma0^8",
+   "sum_of_orders": 3
+  },
+  {
+   "connected_order": 3,
+   "connected_zero": false,
+   "equality_holds": true,
+   "factor_orders": [
+    1,
+    1,
+    1
+   ],
+   "leading_symbol_product_zero": false,
+   "name": "psi^2 H^2 D = D2word * sigma0^8 * V",
+   "sum_of_orders": 3
+  }
+ ],
+ "n": 3,
+ "preregistration": "PREREGISTRATION.md"
+}

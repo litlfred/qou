@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.21",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[D10] G.M. Dixon, Division algebras; spinors; idempotents; the algebraic structure of reality, arXiv:1012.1304 [hep.th]. [D14] G.M. Dixon, Seeable matter; unseeable antimatter, Comment. Math. Univ. Carolin. 55:3 (2014) 381-386; arXiv:1407.4818 [physics.gen-ph].",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  }
+}

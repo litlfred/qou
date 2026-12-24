@@ -4,7 +4,7 @@ Written 2026-12-13, before any run. Owner: "work vev conjecture".
 
 ## Why
 
-`conj:electroweak-vev-fixed-point` matches v_weak/m_p to −29.4 ppb (σ = 256 ppb),
+`ident:electroweak-vev-fixed-point` matches v_weak/m_p to −29.4 ppb (σ = 256 ppb),
 but it rests on three undischarged choices (the dressing exponent, the
 zero-mode coefficient, and the loop sign and normalisation). Before trying to
 derive them, check whether the match is special. If many neighbouring choices

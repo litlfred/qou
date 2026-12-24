@@ -46,14 +46,19 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 from char_fast import _compiled_sigmas, chi_lambda_fast  # noqa: E402
 from hecke_characters import standard_young_tableaux  # noqa: E402
 from lr_coefficients import partitions_of, get_lr_table  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from sublemma_2_1_h9_tritium_verify import (  # noqa: E402
     tritium_braid, _proton_body, _neutron_body, evaluate_word_matrix,
     H,
 )
+
+set_compute_dps(85)
+Q0 = q_at(85)
 
 # Canonical p-n interface offset (owner ruling 2026-08-15 R3, reaffirmed
 # 2026-08-26). `-h/2` is `strict_averaged`, the COLOUR-BLIND convention.
@@ -506,15 +511,15 @@ def main() -> int:
         .add_data("approach", "branching_basis_no_test_words")
         .add_data("n_partitions_9", len(parts_9))
         .add_data("n_verified", n_pass)
-        .add_data("max_relative_residual", max_rel)
-        .add_data("chi_path_a", {
-            str(lam): [chi_a[lam].real, chi_a[lam].imag]
+        .add_data("max_relative_residual", f64_repr_strings(max_rel))
+        .add_data("chi_path_a", f64_repr_strings({
+            str(lam): [float(chi_a[lam].real), float(chi_a[lam].imag)]
             for lam in parts_9
-        })
-        .add_data("chi_path_b", {
-            str(lam): [chi_b[lam].real, chi_b[lam].imag]
+        }))
+        .add_data("chi_path_b", f64_repr_strings({
+            str(lam): [float(chi_b[lam].real), float(chi_b[lam].imag)]
             for lam in parts_9
-        })
+        }))
         .add_assertion(
             "all_lambda_path_a_eq_path_b_machine_eps",
             computed=n_pass,

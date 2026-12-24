@@ -4,7 +4,7 @@
     "qou-xblo",
     "qou-0yqu"
   ],
-  "dps": 70,
+  "dps": 85,
   "follows": "Route 53 (the constant pinned)",
   "lean": "QOU/QBeta/FiveTwoComplexPentagon.lean -- pentagonSum_eq_pi_sq_div_two",
   "gates": [
@@ -12,43 +12,43 @@
       "gate": "G1",
       "claim": "the ONE-variable complex five-term identity: for real a in (0,1) and every w off both real cuts, the Rogers pentagon sum is exactly pi^2/2. 30 pairs, including |w| = 40, w straddling both cuts, and w within 1e-8 of the real axis. This is the numerical shadow of the Lean theorem pentagonSum_eq_pi_sq_div_two, which is unconditional and sorry-free",
       "pairs_tested": 30,
-      "max_abs_deviation": "1.4517358e-70",
+      "max_abs_deviation": "2.0687437e-85",
       "sample": [
         {
           "a": "0.05",
           "w": "(1.5 + 0.8j)",
           "w_off_both_cuts": true,
-          "abs_dev": "7.2445433e-71"
+          "abs_dev": "6.434447e-86"
         },
         {
           "a": "0.05",
           "w": "(-2.0 + 0.5j)",
           "w_off_both_cuts": true,
-          "abs_dev": "7.2445433e-71"
+          "abs_dev": "6.6324761e-86"
         },
         {
           "a": "0.05",
           "w": "(0.2 - 3.0j)",
           "w_off_both_cuts": true,
-          "abs_dev": "0.0"
+          "abs_dev": "6.434447e-86"
         },
         {
           "a": "0.05",
           "w": "(5.0 + 0.01j)",
           "w_off_both_cuts": true,
-          "abs_dev": "3.6222716e-71"
+          "abs_dev": "9.0996822e-86"
         },
         {
           "a": "0.05",
           "w": "(-40.0 - 0.001j)",
           "w_off_both_cuts": true,
-          "abs_dev": "7.2445433e-71"
+          "abs_dev": "1.8199364e-85"
         },
         {
           "a": "0.05",
           "w": "(0.5 + 1.0e-8j)",
           "w_off_both_cuts": true,
-          "abs_dev": "1.3494013e-79"
+          "abs_dev": "6.434447e-86"
         }
       ],
       "pass": true
@@ -56,7 +56,7 @@
     {
       "gate": "G2",
       "claim": "the base region is right: on the positive real square the same sum is pi^2/2, which is where the corpus's already-proved REAL five-term identity (FiveTwoAbelFiveTerm.rogersL_fiveTerm) pins the constant. Three reflections convert Abel's arguments into the pentagon's, at a cost of 3*pi^2/6",
-      "max_abs_deviation": "7.2445433e-71",
+      "max_abs_deviation": "1.2868894e-85",
       "pass": true
     },
     {
@@ -102,7 +102,7 @@
       "y_real": "0.43015970900194673409",
       "y_upper": "(0.78492014549902663296 + 1.3071412786820454805j)",
       "y_real_in_unit_interval": true,
-      "dev_mixed_pair_over_pi_sq": "(7.34025698362e-72 - 1.8350642459e-72j)",
+      "dev_mixed_pair_over_pi_sq": "(6.5194578479e-87 + 1.62986446197e-87j)",
       "dev_conjugate_pair_over_pi_sq": "(-0.327865386529 + 0.134262906747j)",
       "pass": true
     },
@@ -120,11 +120,11 @@
     "sum_rule_status": "verified to 80 dps, unproved"
   },
   "scriptFile": "qbeta_5two_route54_complex_pentagon_probe.py",
-  "scriptHash": "26dd056aefa0",
-  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
-  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "scriptHash": "7dcdace62fc9",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "engine": "python",
-  "computedAt": "2026-12-04T19:28:40.250145+00:00",
+  "computedAt": "2026-12-16T01:00:56.349510+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -1,5 +1,5 @@
 import Mathlib.Analysis.MeanInequalities
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import QOU.Core.QStep
 
@@ -94,8 +94,8 @@ theorem one_lt_balance (hq : 1 < q) : 1 < halfQuantumDim q := by
   have hq1 : (0 : ℝ) < q - 1 := by linarith
   have key : 0 < (q - 1) ^ 2 / q := div_pos (pow_pos hq1 2) hq0
   have hexp : q + q⁻¹ - 1 * 2 = (q - 1) ^ 2 / q := by
-    field_simp
-    ring
+    rw [eq_div_iff (ne_of_gt hq0)]
+    linear_combination mul_inv_cancel₀ (ne_of_gt hq0)
   linarith [hexp ▸ key]
 
 /-- **The balance rate is strictly below `q`.**  `(q + q⁻¹)/2 < q` for `q > 1`. -/
@@ -107,8 +107,8 @@ theorem balance_lt_self (hq : 1 < q) : halfQuantumDim q < q := by
     apply div_pos _ hq0
     nlinarith
   have hexp : q * 2 - (q + q⁻¹) = (q ^ 2 - 1) / q := by
-    field_simp
-    ring
+    rw [eq_div_iff (ne_of_gt hq0)]
+    linear_combination -mul_inv_cancel₀ (ne_of_gt hq0)
   linarith [hexp ▸ key]
 
 /-- **The p-n channel grows strictly slower than either like-pair channel.**
@@ -128,8 +128,9 @@ theorem growth_gap_eq (hq : 1 < q) :
     q / halfQuantumDim q = 2 * q ^ 2 / (q ^ 2 + 1) := by
   have hq0 : (0 : ℝ) < q := lt_trans zero_lt_one hq
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have hd : (q + q⁻¹) / 2 ≠ 0 := by positivity
   unfold halfQuantumDim
-  rw [div_div_eq_mul_div]
-  field_simp
+  rw [div_eq_div_iff hd h1]
+  linear_combination -q * mul_inv_cancel₀ (ne_of_gt hq0)
 
 end QOU.MassTheory.PnBalancePointSpectralGap

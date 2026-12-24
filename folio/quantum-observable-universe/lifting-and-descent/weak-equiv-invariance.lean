@@ -17,7 +17,7 @@ LaTeX label: `prop:weak-equiv-invariance`
 
 ## References
 
-- [yekutieli2010] https://doi.org/10.1016/j.aim.2009.12.006
+- [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
 - [leitner2026] §3-lifting-of-quantum-torsion/weak-equiv-invariance
 -/
 

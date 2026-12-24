@@ -15,7 +15,7 @@
   "title": "Empirical comparison of $\\bar{\\theta}_{\\mathrm{tree}} = 0$, $z_{13} \\neq 0$ triangle-loop exclusion, common-scale Jarlskog CP violation, and the Ellis--Gaillard three-loop neutron-EDM bound",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3",
-    "papers/quantum-observable-universe/blocks/conj-strong-cp-nearest-neighbor-su3-coupling"
+    "papers/quantum-observable-universe/blocks/ident-strong-cp-nearest-neighbor-su3-coupling"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3",
   "cites": [

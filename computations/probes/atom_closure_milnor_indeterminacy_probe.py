@@ -127,9 +127,12 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 
 from canonical_braid_crossings import atom_canonical_crossings, sign_for_ctype  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
-ISOTOPES = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He"),
-            (3, 3, "6Li"), (4, 4, "8Be"), (6, 6, "12C")]
+ISOTOPES = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "8Be", "12C")]
 
 
 def linking(Z: int, N: int, avg_sign: int) -> tuple[int, dict]:

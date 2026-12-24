@@ -15,7 +15,7 @@ export default conjecture({
   },
   uses: [
     "prop:inner-gamma-w-radiative-box-beta-shift",
-    "conj:electroweak-vev-fixed-point",
+    "ident:electroweak-vev-fixed-point",
     "conj:weak-axial-cabibbo-cayley",
     "conj:neutron-lifetime-weak-bridge",
     "conj:neutron-outer-radiative-dressing",

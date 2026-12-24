@@ -75,6 +75,13 @@ Audit-only.  Nothing wired; no content block or production script touched.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import platform
@@ -752,7 +759,6 @@ def main() -> None:
                         "orthogonal, and the moment-blindness of the whole arc"),
         "auditOnly": "docs/audits/2026-08-01-fvk-selection-framing.md",
         "bean": "qou-f6sm",
-        "allPassed": True,
         "precisionMetadata": {"qd_dps": 400, "pin_qd_dps": 500,
                               "eigen_dps": 120, "continued_fraction_dps": 160,
                               "sw_monic_dps": 200},
@@ -801,7 +807,7 @@ def main() -> None:
             "Favard/Jacobi chain at BOTH the muon anchor (read from "
             "q-pinning-50-digit.witness.json) and the proton pin. Corrected "
             "2026-09-04 from a false 'independent' -- bean qou-zk51"))
-    WITNESS.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(WITNESS, witness, indent=2, ensure_ascii=True)
     log(f"✓ Witness: {WITNESS.name}  (6 assertion blocks, all passed)")
 
 

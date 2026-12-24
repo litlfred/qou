@@ -1,23 +1,21 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import ToricConicOpt.LagrangianCollisionFlow
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Order.Monotone.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Algebraic Exceptional-Divisor Ray Selection & Polynomial Kernel Bounds
 
-Ordered-field core of `QOU.Optimization.EDMultiplier`:
+Core, over a linearly ordered commutative ring, of `QOU.Optimization.EDMultiplier`:
 
-* `quad_le_pow` — second-order binomial lower bound `1 + n s + n(n−1)/2 s² ≤ (1 + s)^n` for `0 ≤ s`.
+* `quad_le_pow` — second-order binomial lower bound `2 (1 + n s) + n(n−1) s² ≤ 2 (1 + s)^n` for `0 ≤ s`.
 * `kernel_upper_lt_one_of_far` and `kernel_lower_gt_one_of_near` — explicit polynomial outer/inner
-  threshold bounds from rational envelopes.
+  threshold bounds, with `s` in the role of `γ²/4` (`4 s = γ²`).
 * `ray_mem_cell_below`, `ray_mem_cell_above`, `active_le`, `dual_monotoneOn_ray` — exact cell
   membership and concavity monotonicity along the dual-optimum ray `t • μ★` over any strict
-  ordered field `K`.
+  linearly ordered commutative ring `K`.
 * `peakMultiplierOf` / `edMultiplierOf` — parameterized ray multipliers for any overlap/kernel
   weight family.
 
@@ -29,77 +27,64 @@ set_option autoImplicit false
 
 namespace QOU.Optimization.EDMultiplier
 
-open Matrix
 open QOU.Optimization.LagrangianCollisionFlow
 
-section OrderedFieldBounds
+section OrderedRingBounds
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- `(1+s)^n ≥ 1 + n s + n(n−1)/2 s²` for `s ≥ 0`. -/
+/-- `2 (1+s)^n ≥ 2 (1 + n s) + n(n−1) s²` for `s ≥ 0`. -/
 theorem quad_le_pow {s : K} (hs : 0 ≤ s) (n : ℕ) :
-    1 + (n : K) * s + (n : K) * ((n : K) - 1) / 2 * s ^ 2 ≤ (1 + s) ^ n := by
+    2 * (1 + (n : K) * s) + (n : K) * ((n : K) - 1) * s ^ 2 ≤ 2 * (1 + s) ^ n := by
   induction n with
   | zero => simp
   | succ k ih =>
-    have h1 : 0 ≤ 1 + s := by linarith
     have hkk : (0 : K) ≤ (k : K) * ((k : K) - 1) := by
       rcases Nat.eq_zero_or_pos k with h | h
       · simp [h]
       · have : (1 : K) ≤ k := by exact_mod_cast h
         nlinarith
-    have hstep := mul_le_mul_of_nonneg_right ih h1
-    have hs3 : 0 ≤ (k : K) * ((k : K) - 1) / 2 * s ^ 3 := by positivity
-    have hp : (1 + s) ^ (k + 1) = (1 + s) ^ k * (1 + s) := pow_succ (1 + s) k
+    have hstep := mul_le_mul_of_nonneg_right ih (by linarith : 0 ≤ 1 + s)
+    have hs3 := mul_nonneg hkk (pow_nonneg hs 3)
     push_cast
-    have expand : (1 + (k : K) * s + (k : K) * ((k : K) - 1) / 2 * s ^ 2) * (1 + s)
-        = 1 + ((k : K) + 1) * s + ((k : K) + 1) * ((k : K) + 1 - 1) / 2 * s ^ 2
-          + (k : K) * ((k : K) - 1) / 2 * s ^ 3 := by ring
-    linarith [hstep, hs3, expand, hp]
+    rw [pow_succ (1 + s) k]
+    linarith
 
-/-- Algebraic outer-radius bound: any kernel value `kval ≤ (n + 1)(1 + γ²/4)^{-n}` satisfies
-`kval < 1` once `32 < (n − 1) γ⁴`. -/
-theorem kernel_upper_lt_one_of_far {n : ℕ} {γ kval : K}
-    (hle : kval ≤ ((n : K) + 1) * (1 / (1 + γ ^ 2 / 4)) ^ n)
+/-- Algebraic outer-radius bound: with `4 s = γ²`, any kernel value with
+`kval (1 + s)^n ≤ n + 1` satisfies `kval < 1` once `32 < (n − 1) γ⁴`. -/
+theorem kernel_upper_lt_one_of_far {n : ℕ} {γ s kval : K} (hsγ : 4 * s = γ ^ 2)
+    (hle : kval * (1 + s) ^ n ≤ (n : K) + 1)
     (hfar : 32 < ((n : K) - 1) * γ ^ 4) : kval < 1 := by
-  set s := γ ^ 2 / 4 with hs_def
-  have hs : 0 ≤ s := by positivity
-  have hg4 : 0 ≤ γ ^ 4 := by positivity
+  have hs : 0 ≤ s := by nlinarith [sq_nonneg γ]
+  have hg4 : γ ^ 4 = 16 * s ^ 2 := by linear_combination (-(γ ^ 2) - 4 * s) * hsγ
+  rw [hg4] at hfar
+  have hs2 : 2 < ((n : K) - 1) * s ^ 2 := by linarith
   have hn1 : 0 < (n : K) - 1 := by
     by_contra h
     push_neg at h
-    nlinarith
-  have hq := quad_le_pow hs n
-  have hs2 : 2 < ((n : K) - 1) * s ^ 2 := by
-    have : s ^ 2 = γ ^ 4 / 16 := by rw [hs_def]; ring
-    rw [this]; linarith
+    nlinarith [sq_nonneg s]
+  have hn0 : (0 : K) < n := by linarith
   have hbig : (n : K) + 1 < (1 + s) ^ n := by
-    have hn0 : (0 : K) < n := by linarith
-    nlinarith [mul_nonneg hn0.le hs]
+    nlinarith [quad_le_pow hs n, mul_nonneg hn0.le hs, mul_pos hn0 (sub_pos.mpr hs2)]
   have hpos : 0 < (1 + s) ^ n := by positivity
-  calc kval ≤ ((n : K) + 1) * (1 / (1 + γ ^ 2 / 4)) ^ n := hle
-    _ = ((n : K) + 1) / (1 + s) ^ n := by rw [div_pow, one_pow, mul_one_div]
-    _ < 1 := by rw [div_lt_one hpos]; exact hbig
+  by_contra h
+  push_neg at h
+  linarith [mul_le_mul_of_nonneg_right h hpos.le]
 
-/-- Algebraic inner-radius bound: if `1 - γ²/4 ≤ p1` and `p1 ^ n ≤ pval`, then `1 ≤ n` and
-`(n + 1) γ² < 4` imply `1 < (n + 1) * pval`. -/
-theorem kernel_lower_gt_one_of_near {n : ℕ} (hn : 1 ≤ n) {γ p1 pval : K}
-    (hnear : ((n : K) + 1) * γ ^ 2 < 4)
-    (hc2 : 1 - γ ^ 2 / 4 ≤ p1)
-    (hp : p1 ^ n ≤ pval) : 1 < ((n : K) + 1) * pval := by
+/-- Algebraic inner-radius bound: with `4 s = γ²`, if `1 - s ≤ p1` and `p1 ^ n ≤ pval`, then
+`1 ≤ n` and `(n + 1) γ² < 4` imply `1 < (n + 1) * pval`. -/
+theorem kernel_lower_gt_one_of_near {n : ℕ} (hn : 1 ≤ n) {γ s p1 pval : K}
+    (hsγ : 4 * s = γ ^ 2) (hnear : ((n : K) + 1) * γ ^ 2 < 4)
+    (hc2 : 1 - s ≤ p1) (hp : p1 ^ n ≤ pval) : 1 < ((n : K) + 1) * pval := by
   have hn1 : (1 : K) ≤ n := by exact_mod_cast hn
-  have hg2 : 0 ≤ γ ^ 2 := sq_nonneg γ
-  have hg2' : γ ^ 2 < 2 := by nlinarith
-  have hb : 1 + (n : K) * (-(γ ^ 2 / 4)) ≤ (1 + -(γ ^ 2 / 4)) ^ n :=
-    one_add_mul_le_pow (by linarith) n
-  have hpow : (1 - γ ^ 2 / 4) ^ n ≤ pval :=
-    le_trans (pow_le_pow_left₀ (by linarith) hc2 n) hp
-  have hov : 1 - (n : K) * (γ ^ 2 / 4) ≤ pval := by
-    have e : (1 + -(γ ^ 2 / 4)) = 1 - γ ^ 2 / 4 := by ring
-    rw [e] at hb; linarith
-  have hpos : (0 : K) < n + 1 := by linarith
-  calc (1 : K) < ((n : K) + 1) * (1 - (n : K) * (γ ^ 2 / 4)) := by nlinarith
-    _ ≤ ((n : K) + 1) * pval := mul_le_mul_of_nonneg_left hov hpos.le
+  have hs : 0 ≤ s := by nlinarith [sq_nonneg γ]
+  have hns : ((n : K) + 1) * s < 1 := by rw [← hsγ] at hnear; linarith
+  have hs1 : s < 1 := by nlinarith
+  have hb : 1 + (n : K) * (-s) ≤ (1 + -s) ^ n := one_add_mul_le_pow (by linarith) n
+  have hpow : (1 + -s) ^ n ≤ pval :=
+    le_trans (pow_le_pow_left₀ (by linarith) (by linarith) n) hp
+  calc (1 : K) < ((n : K) + 1) * (1 + (n : K) * (-s)) := by nlinarith
+    _ ≤ ((n : K) + 1) * pval := mul_le_mul_of_nonneg_left (hb.trans hpow) (by linarith)
 
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {m : ℕ}
 
@@ -153,29 +138,18 @@ theorem active_le {c : ι → K} {x : ι → Fin m → K} {μs : Fin m → K} {i
 theorem dual_monotoneOn_ray {c : ι → K} {x : ι → Fin m → K} {μs : Fin m → K}
     (hmax : ∀ ν, dual c x ν ≤ dual c x μs) :
     MonotoneOn (fun t : K => dual c x (t • μs)) (Set.Icc 0 1) := by
-  intro t₁ ht₁ t₂ ht₂ h12
+  intro t₁ _ t₂ ht₂ h12
+  -- a word `j` active at `t₂ • μ★`; its reading `μ★ ⬝ x j` is either `≤ 0` or `≥ 0`
+  obtain ⟨j, hj⟩ := exists_active c x (t₂ • μs)
+  have h1 := dual_le c x (t₁ • μs) j
+  have h2 := (hmax (t₁ • μs)).trans (dual_le c x μs j)
   simp only
-  rcases eq_or_lt_of_le ht₁.2 with h | h
-  · have : t₂ = 1 := le_antisymm ht₂.2 (h ▸ h12)
-    rw [h, this]
-  · set a := (1 - t₂) / (1 - t₁)
-    set b := (t₂ - t₁) / (1 - t₁)
-    have hd : 0 < 1 - t₁ := by linarith
-    have ha : 0 ≤ a := div_nonneg (by linarith [ht₂.2]) hd.le
-    have hb : 0 ≤ b := div_nonneg (by linarith) hd.le
-    have hab : a + b = 1 := by
-      simp only [a, b]; field_simp; ring
-    have hv : a • (t₁ • μs) + b • μs = t₂ • μs := by
-      rw [smul_smul, ← add_smul]
-      congr 1
-      simp only [a, b]; field_simp; ring
-    have hc := dual_concave c x (t₁ • μs) μs ha hb hab
-    rw [hv] at hc
-    have hm := mul_le_mul_of_nonneg_left (hmax (t₁ • μs)) hb
-    have ha' : a = 1 - b := by linarith
-    rw [ha'] at hc
-    nlinarith
+  rw [hj]
+  rw [smul_dotProduct, smul_eq_mul] at h1 ⊢
+  rcases le_total (μs ⬝ᵥ x j) 0 with h | h
+  · nlinarith [mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr h12) h]
+  · nlinarith [mul_nonneg (sub_nonneg.mpr ht₂.2) h]
 
-end OrderedFieldBounds
+end OrderedRingBounds
 
 end QOU.Optimization.EDMultiplier

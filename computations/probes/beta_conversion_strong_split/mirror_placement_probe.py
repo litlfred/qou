@@ -20,17 +20,17 @@ def median(xs):
 
 
 def main():
-    set_compute_dps(50)
+    set_compute_dps(max(50, P.mtc.COMPUTE_DPS))
     q = P.mtc.q_at(P.mtc.COMPUTE_DPS)
     m_p = P.mtc.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"]
     set_compute_dps(max(mp.mp.dps, P.mtc.COMPUTE_DPS))
     ev = P.TetrahedralSimplicialEvaluator(q, mpf(str(P.mtc.M_E_MEV)), m_p, max_a=430)
+    shell_term = P.ShellTerm(m_p, q)
     w = json.load(open(os.path.join(ROOT, "computations/mass-table-comprehensive.witness.json")))
-    prod, ec = {}, {}
+    prod = {}
     for r in w["data"]["rows"]:
         if r.get("B_pred_MeV") and r["A"] >= 2:
             prod[(r["A"], r["Z"])] = mpf(r["B_pred_MeV"])
-            ec[(r["A"], r["Z"])] = mpf(r["E_C_corpus_MeV"]) if r.get("E_C_corpus_MeV") else mpf(0)
     ame = json.load(open(os.path.join(ROOT, "computations/data/ame2020.json")), parse_float=str)
     bame, meas = {}, {}
     for e in ame["entries"]:
@@ -41,40 +41,64 @@ def main():
             qv = mpf(str(e["beta_decay_energy_keV"])) / 1000
             if qv > mpf("0.01"):
                 meas[(A, Z)] = qv
-    cache = {}
 
-    def strong(A, Z):
-        z = min(Z, A - Z)
-        if (A, z) not in cache:
-            cache[(A, z)] = ev.evaluate(z, A - z)["b_strong_MeV"]
-        return cache[(A, z)]
+    # Determine all (A, Z) nuclides needed for the identity check and M1..M4 comparisons.
+    id_keys = [(A, Z) for (A, Z) in prod if 2 * Z <= A and A <= 60]
+    pairs = [
+        (A, Z)
+        for (A, Z) in prod
+        if Z < A - Z and (A, A - Z) in prod and (A, Z) in bame and (A, A - Z) in bame
+    ]
+    pr = [(A, Z) for (A, Z) in prod if 2 * Z > A and (A, Z) in bame and bame[(A, Z)] > 0]
+    allk = [k for k in prod if k in bame and bame[k] > 0]
+    keys = [k for k in sorted(meas) if k in prod and (k[0], k[1] + 1) in prod and k in bame and (k[0], k[1] + 1) in bame]
+
+    # Collect unique (A, Z) where production pieces (strong_contact_budget_mev - site-sum Coulomb + ShellTerm) are evaluated.
+    eval_az = set(id_keys) | set(pr) | {(A, A - Z) for A, Z in pairs}
+    for A, Z in keys:
+        if 2 * (Z + 1) > A:
+            eval_az.add((A, Z + 1))
+
+    strong_cache = {}
+    pre_cache = {}
+    shell_items = []
+    for A, Z in sorted(eval_az):
+        z_min = min(Z, A - Z)
+        if (A, z_min) not in strong_cache:
+            strong_cache[(A, z_min)] = ev.strong_contact_budget_mev(z_min, A - z_min)
+        b_pre = strong_cache[(A, z_min)] - mpf(P.coulomb_energy_mev(Z, A))
+        pre_cache[(A, Z)] = b_pre
+        shell_items.append((Z, A - Z, b_pre))
+    shell_term.prefetch(shell_items)
+
+    def b_rebuilt(A, Z):
+        b_pre = pre_cache[(A, Z)]
+        return b_pre + shell_term.delta_b(Z, A - Z, b_pre)
 
     def bm(A, Z):
-        return prod[(A, Z)] if 2 * Z <= A else strong(A, Z) - ec[(A, Z)]
+        return prod[(A, Z)] if 2 * Z <= A else b_rebuilt(A, Z)
 
     idmax = mpf(0)
-    for (A, Z) in prod:
-        if 2 * Z <= A and A <= 60:
-            idmax = max(idmax, abs(bm(A, Z) - (strong(A, Z) - ec[(A, Z)])))
+    for A, Z in id_keys:
+        idmax = max(idmax, abs(prod[(A, Z)] - b_rebuilt(A, Z)))
+    idmax_z_gt_n = mpf(0)
+    for A, Z in pr:
+        idmax_z_gt_n = max(idmax_z_gt_n, abs(prod[(A, Z)] - b_rebuilt(A, Z)))
+
     # M1 mirror pairs
-    m1p, m1m, pairs = [], [], []
-    for (A, Z) in prod:
+    m1p, m1m = [], []
+    for A, Z in pairs:
         N = A - Z
-        if Z < N and (A, N) in prod and (A, Z) in bame and (A, N) in bame:
-            d_ame = bame[(A, Z)] - bame[(A, N)]
-            m1p.append(abs(prod[(A, Z)] - prod[(A, N)] - d_ame))
-            m1m.append(abs(bm(A, Z) - bm(A, N) - d_ame))
-            pairs.append((A, Z))
+        d_ame = bame[(A, Z)] - bame[(A, N)]
+        m1p.append(abs(prod[(A, Z)] - prod[(A, N)] - d_ame))
+        m1m.append(abs(bm(A, Z) - bm(A, N) - d_ame))
     # M2 / M4
     rel = lambda b, a: abs(b - a) / a
-    pr = [(A, Z) for (A, Z) in prod if 2 * Z > A and (A, Z) in bame and bame[(A, Z)] > 0]
     m2p = median([rel(prod[k], bame[k]) for k in pr]); m2m = median([rel(bm(*k), bame[k]) for k in pr])
-    allk = [k for k in prod if k in bame and bame[k] > 0]
     m4p = median([rel(prod[k], bame[k]) for k in allk]); m4m = median([rel(bm(*k), bame[k]) for k in allk])
     # M3 composite beta- with production's model Q_n (same as composite_beta_error_split)
     t = json.load(open(os.path.join(ROOT, "computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json")))
     qn = mpf(t["data"]["downstream_composite_qbeta_1009"]["qbeta_free_neutron_qou_MeV"])
-    keys = [k for k in sorted(meas) if k in prod and (k[0], k[1] + 1) in prod and k in bame and (k[0], k[1] + 1) in bame]
     m3p = median([abs(qn + prod[(A, Z + 1)] - prod[(A, Z)] - meas[(A, Z)]) / meas[(A, Z)] for A, Z in keys])
     m3m = median([abs(qn + bm(A, Z + 1) - bm(A, Z) - meas[(A, Z)]) / meas[(A, Z)] for A, Z in keys])
     s = lambda x: nstr(x, 6)
@@ -88,9 +112,14 @@ def main():
         M2=dict(n=len(pr), median_rel_pct_production=pct(m2p), median_rel_pct_M=pct(m2m)),
         M3=dict(n=len(keys), median_rel_pct_production=pct(m3p), median_rel_pct_M=pct(m3m)),
         M4=dict(n=len(allk), median_rel_pct_production=pct(m4p), median_rel_pct_M=pct(m4m)),
-        identity_check_max_abs_MeV=nstr(idmax, 4))
-    out["predictions"] = dict(M1_lowers=bool(median(m1m) < median(m1p)),
-                              M3_unchanged_within_0p5pp=bool(abs(m3m - m3p) * 100 <= mpf("0.5")))
+        identity_check_max_abs_MeV=nstr(idmax, 4),
+        production_already_satisfies_rule_M_max_abs_MeV=nstr(idmax_z_gt_n, 4))
+    out["predictions"] = dict(
+        M1_lowers_or_already_adopted=bool(median(m1m) <= median(m1p) + mpf("1e-5")),
+        M1_lowers=bool(median(m1m) < median(m1p)),
+        M3_unchanged_within_0p5pp=bool(abs(m3m - m3p) * 100 <= mpf("0.5")),
+        production_already_incorporates_rule_M=bool(idmax_z_gt_n < mpf("1e-5")),
+    )
     for _k, _v in out.items():
         print(_k, _v)
     checks = {"production_reproduced_Z_le_N_to_1e-5": idmax < mpf("1e-5"), "n_beta_is_1009": len(keys) == 1009}

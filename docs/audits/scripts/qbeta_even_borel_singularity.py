@@ -29,7 +29,7 @@ import subprocess
 
 import mpmath as mp
 
-mp.mp.dps = 200
+WORK_DPS = 200
 
 
 def _repo_root():
@@ -55,6 +55,35 @@ def _head_sha():
 
 
 def log_kashaev_4_1(N):
+    dps = mp.mp.dps
+    try:
+        from flint import arb, acb, ctx
+        old_dps = ctx.dps
+        ctx.dps = dps + 35
+        try:
+            pi2_N = 2 * arb.pi() / N
+            r = acb(pi2_N.cos(), pi2_N.sin())
+            z = acb(1)
+            P = arb(1)
+            S = arb(1)
+            one = arb(1)
+            for j in range(1, N):
+                if (j & 1023) == 0:
+                    ang = pi2_N * j
+                    z = acb(ang.cos(), ang.sin())
+                else:
+                    z = z * r
+                dr = one - z.real
+                zi = z.imag
+                P = P * (dr * dr + zi * zi)
+                S = S + P
+            res = S.log()
+            if res.rad() < arb(10) ** (-(dps + 5)):
+                return mp.mpf(res.mid().str(dps + 15, radius=False))
+        finally:
+            ctx.dps = old_dps
+    except ImportError:
+        pass
     pi = mp.pi
     logP = mp.mpf(0)
     m = mp.mpf(0)
@@ -81,6 +110,11 @@ def poly_fit_1_over_N(Ns, ys):
 
 
 def main():
+    with mp.workdps(WORK_DPS):
+        return _main()
+
+
+def _main():
     pi = mp.pi
     Vol = 2 * mp.clsin(2, pi / 3)
     s3 = mp.sqrt(3)

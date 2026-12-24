@@ -50,6 +50,13 @@ Honest framing:
 """
 
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, subprocess
 from pathlib import Path
 
@@ -139,7 +146,7 @@ def main():
     eta_0 = mplog(q_0)
     h_0 = q_0 - 1 / q_0
     bracket_2q = 2 * mpcosh(eta_0)
-    G_catalan = mpf("0.91596559417721901505")
+    G_catalan = +mp.catalan
     vol_b3_over_4 = 2 * G_catalan
     m_W = mpf("80.379")
     m_Z = mpf("91.1876")
@@ -152,17 +159,17 @@ def main():
     P_Z_ratio = P_m_num(4) / P_m_num(3)
     six_fifths = mpf(6) / 5
 
-    print(f"  Substrate: q_0 = {q_0}, h_0 = {float(h_0):.6f}, h_0^6 = {float(h_0**6):.10f}")
-    print(f"  P_4/P_2 = {float(P_W_ratio):.10f}")
-    print(f"  P_4/P_3 = {float(P_Z_ratio):.10f}")
+    print(f"  Substrate: q_0 = {q_0}, h_0 = {mp.nstr(h_0, 8)}, h_0^6 = {mp.nstr(h_0**6, 12)}")
+    print(f"  P_4/P_2 = {mp.nstr(P_W_ratio, 12)}")
+    print(f"  P_4/P_3 = {mp.nstr(P_Z_ratio, 12)}")
     print()
     # Baseline (h^6 = 0)
     base_W = m_W * P_W_ratio * six_fifths * (1 - h_0 ** 4 * vol_b3_over_4)
     base_Z = m_Z * P_Z_ratio * six_fifths * (1 - h_0 ** 4 * vol_b3_over_4)
-    base_dev_W = float((base_W - m_H_measured) / m_H_measured * 100)
-    base_dev_Z = float((base_Z - m_H_measured) / m_H_measured * 100)
-    print(f"  Baseline (h⁶ = 0):  m_H from W = {float(base_W):.4f} ({base_dev_W:+.4f}%)")
-    print(f"                       m_H from Z = {float(base_Z):.4f} ({base_dev_Z:+.4f}%)")
+    base_dev_W = (base_W - m_H_measured) / m_H_measured * 100
+    base_dev_Z = (base_Z - m_H_measured) / m_H_measured * 100
+    print(f"  Baseline (h⁶ = 0):  m_H from W = {mp.nstr(base_W, 8)} ({mp.nstr(base_dev_W, 6)}%)")
+    print(f"                       m_H from Z = {mp.nstr(base_Z, 8)} ({mp.nstr(base_dev_Z, 6)}%)")
     print()
 
     # Augmented formula: m_H = m_anchor · (P/P) · (6/5) · (1 - h^4·2G - h^6·C_6)
@@ -178,13 +185,14 @@ def main():
 
     C6_W = required_C6(m_W, P_W_ratio)
     C6_Z = required_C6(m_Z, P_Z_ratio)
-    print(f"  Required C_6 to close W anchor: {float(C6_W):+.6f}")
-    print(f"  Required C_6 to close Z anchor: {float(C6_Z):+.6f}")
-    print(f"  Difference (W - Z):              {float(C6_W - C6_Z):+.6f}")
+    C6_diff = C6_W - C6_Z
+    print(f"  Required C_6 to close W anchor: {mp.nstr(C6_W, 10)}")
+    print(f"  Required C_6 to close Z anchor: {mp.nstr(C6_Z, 10)}")
+    print(f"  Difference (W - Z):              {mp.nstr(C6_diff, 10)}")
     print()
-    if abs(float(C6_W - C6_Z)) < 0.1:
+    if abs(C6_diff) < mpf("0.1"):
         print(f"  ✓ W and Z agree within 0.1 — could be a single C_6")
-    elif abs(float(C6_W - C6_Z)) < 1:
+    elif abs(C6_diff) < 1:
         print(f"  Mixed: differ by ~1; may need anchor-dependent correction")
     else:
         print(f"  ✗ W and Z require WIDELY DIFFERENT C_6 — single coefficient FAILS")
@@ -208,24 +216,25 @@ def main():
         ("3 · Vol(𝓑_3)/4 = 6G", 6 * G_catalan),
         ("Vol(𝓑_3)²/16 = (8G)²/16 = 4G²", 4 * G_catalan ** 2),
     ]
-    print(f"  Required C_6 from W anchor: {float(C6_W):+.6f}")
-    print(f"  Required C_6 from Z anchor: {float(C6_Z):+.6f}")
+    print(f"  Required C_6 from W anchor: {mp.nstr(C6_W, 10)}")
+    print(f"  Required C_6 from Z anchor: {mp.nstr(C6_Z, 10)}")
     print()
     print(f"  {'candidate':<55} {'value':>12} {'gap W':>10} {'gap Z':>10}")
     print(f"  {'-'*55} {'-'*12} {'-'*10} {'-'*10}")
     matches = []
+    half = mpf(1) / 2
     for name, val in candidates_h6:
         if isinstance(val, sp.Rational):
             val_num = mpf(val.p) / mpf(val.q)
         else:
-            val_num = mpf(str(val))
-        gap_W = float(val_num - C6_W)
-        gap_Z = float(val_num - C6_Z)
+            val_num = +val
+        gap_W = val_num - C6_W
+        gap_Z = val_num - C6_Z
         marker = ""
-        if abs(gap_W) < 0.5 and abs(gap_Z) < 0.5:
+        if abs(gap_W) < half and abs(gap_Z) < half:
             marker = "  ← MATCH on both"
             matches.append((name, val_num))
-        print(f"  {name:<55} {float(val_num):>+12.6f} {gap_W:>+9.4f} {gap_Z:>+9.4f}{marker}")
+        print(f"  {name:<55} {mp.nstr(val_num, 8):>12} {mp.nstr(gap_W, 6):>10} {mp.nstr(gap_Z, 6):>10}{marker}")
     print()
 
     # =====================================================================
@@ -235,12 +244,12 @@ def main():
     print("§5. Honest verdict for Path B step 1")
     print("=" * 80)
     print()
-    if abs(float(C6_W - C6_Z)) > 1:
+    if abs(C6_diff) > 1:
         print(f"  ✗ Single C_6 FAILS to close both anchors (confirms PR #1167).")
-        print(f"    Required C_6 differs by {float(C6_W - C6_Z):.4f} between W and Z.")
+        print(f"    Required C_6 differs by {mp.nstr(C6_diff, 8)} between W and Z.")
         print()
         print(f"  STRUCTURAL OBSERVATION:")
-        print(f"    The Borromean Markov h⁶ coefficient = -1/16 = {float(sp.Rational(-1,16)):.4f}.")
+        print(f"    The Borromean Markov h⁶ coefficient = -1/16 = {mp.nstr(mpf(-1) / 16, 6)}.")
         print(f"    Neither anchor's required C_6 matches this.")
         print(f"    The 16-cell (k=2) → 64-cell (k=3) refinement contributes")
         print(f"    additional h⁶ terms from cross-cell commutators in the CBH")
@@ -259,7 +268,7 @@ def main():
     elif matches:
         print(f"  Found {len(matches)} structural h⁶ candidate(s) matching both anchors:")
         for name, val in matches:
-            print(f"    - {name}: {float(val):.6f}")
+            print(f"    - {name}: {mp.nstr(val, 8)}")
         print()
         print(f"  ⚠ This is a HYPOTHESIS, not a derivation. The categorical")
         print(f"  justification requires the full k=3 CBH expansion.")
@@ -285,31 +294,29 @@ def main():
             f"h^{k}": str(coeffs_Bor[k]) for k in range(0, 13, 2)
         },
         "required_C_6": {
-            "from_W_anchor": float(C6_W),
-            "from_Z_anchor": float(C6_Z),
-            "difference": float(C6_W - C6_Z),
-            "single_coefficient_works": abs(float(C6_W - C6_Z)) < 0.1,
+            "from_W_anchor": mp.nstr(C6_W, 50),
+            "from_Z_anchor": mp.nstr(C6_Z, 50),
+            "difference": mp.nstr(C6_diff, 50),
+            "single_coefficient_works": bool(abs(C6_diff) < mpf("0.1")),
         },
         "structural_candidates_tested": [
-            {"name": name, "value": float(val_num)
-             if not isinstance(val, sp.Rational)
-             else float(mpf(val.p) / mpf(val.q))}
+            {"name": name, "value": mp.nstr(val_num, 50)}
             for name, val in candidates_h6
             for val_num in [mpf(val.p) / mpf(val.q)
                             if isinstance(val, sp.Rational)
-                            else mpf(str(val))]
+                            else +val]
         ],
         "matches_within_0_5": [
-            {"name": name, "value": float(val)} for name, val in matches
+            {"name": name, "value": mp.nstr(val, 50)} for name, val in matches
         ],
         "verdict": (
             "Single C_6 FAILS to close both anchors (confirms PR #1167). "
-            f"Required C_6 differs by {float(C6_W - C6_Z):.4f} between W "
+            f"Required C_6 differs by {mp.nstr(C6_diff, 6)} between W "
             "and Z. The structural Borromean Markov h⁶ = -1/16 does not "
             "match either anchor. Full Path B closure requires the 64-cell "
             "CBH expansion (research-grade ~1 month) to capture cross-cell "
             "h⁶ contributions beyond the bare Borromean term."
-            if abs(float(C6_W - C6_Z)) > 1
+            if abs(C6_diff) > 1
             else "Mixed result — see body for details."
         ),
         "structural_lower_bound_on_residual": (
@@ -352,7 +359,7 @@ def main():
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(witness, indent=2, sort_keys=True) + "\n")
+    out_path.write_text(json.dumps(witness, indent=2, sort_keys=True, default=_mpf_strict_json_default) + "\n")
     print(f"  Witness: {out_path.relative_to(Path.cwd())}")
 
 

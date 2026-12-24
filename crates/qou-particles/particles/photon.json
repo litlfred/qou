@@ -1,0 +1,62 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "photon",
+ "label": "def:photon",
+ "symbol": "γ",
+ "kind": "gauge-boson",
+ "leanData": [
+  "qou:QOU.Photon.photon"
+ ],
+ "element": "1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹",
+ "word": null,
+ "charge": null,
+ "antiparticle": "photon",
+ "generation": null,
+ "comparison": [],
+ "dictionary": {
+  "tex": "\\gamma",
+  "name": "photon",
+  "family": "gauge",
+  "rowKind": "operator",
+  "idStatus": "Ruled",
+  "ruling": {
+   "date": "AGENTS.md",
+   "key": "photon"
+  },
+  "note": "a sum of four words; no single closure",
+  "block": "def:photon",
+  "order": 6,
+  "terms": [
+   {
+    "coef": "1",
+    "strands": 3,
+    "letters": []
+   },
+   {
+    "coef": "phi_0",
+    "strands": 3,
+    "letters": [
+     1
+    ]
+   },
+   {
+    "coef": "phi_1",
+    "strands": 3,
+    "letters": [
+     2
+    ]
+   },
+   {
+    "coef": "phi_01",
+    "strands": 3,
+    "letters": [
+     1,
+     -2
+    ]
+   }
+  ]
+ },
+ "labels": [
+  "gauge"
+ ]
+}

@@ -51,6 +51,14 @@ from __future__ import annotations
 # working from the cluster subdirectory. The bridge module
 # also puts every other cluster subdir on sys.path so cross-
 # cluster bare-name imports resolve. Idempotent.
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -79,7 +87,7 @@ def main():
     qbra = lambda n: (q**n - q**(-n)) / (q - q**(-1))  # noqa: E731
     z = q**3 / (q**2 + 1)                    # Markov z parameter
 
-    CODATA_alpha_inv = mpf("137.035999084")            # CODATA 2018
+    CODATA_alpha_inv = _ALPHA_EM_INV            # CODATA 2022
 
     print("=" * 72)
     print(" α_EM⁻¹ via canonical T(2,9) + T(3,5) Markov-trace product")
@@ -192,7 +200,7 @@ def main():
     )
     wb.add_data("inputs", {
         "q0": mp.nstr(q, 30),
-        "CODATA_alpha_inv": "137.035999084",
+        "CODATA_alpha_inv": mp.nstr(CODATA_alpha_inv, 12),
     })
     wb.add_data("bare_ansatz", {
         "formula": "q · [9]_q · [10]_q",
@@ -213,10 +221,11 @@ def main():
         "structural_insight": "Δ₃²|_(2,1) = I ⇒ (σ₁σ₂)³|_(2,1) = I ⇒ "
                               "χ_(2,1)((σ₁σ₂)⁵) = ω+ω̄ = −1 ∀q",
     })
+    from fractions import Fraction
     wb.add_assertion(
         "framework_ansatz_residual_pinned",
         computed=round(float(err_ansatz * 1e6), 1),
-        expected=-1552.7,
+        expected=float(Fraction(-15527, 10)),
         tolerance=2.0,
         source="Bare q·[9]_q·[10]_q at full precision (q₀=1.10998…) lands at "
                "α⁻¹=136.8232, residual −1552.7 ppm vs CODATA 137.035999084. "

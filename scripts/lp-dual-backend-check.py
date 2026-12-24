@@ -5,8 +5,15 @@ in `.github/workflows/lp-dual-gate.yml` (TOOLS T7, bean `qou-4dj1`) so the
 compute-QA runner can call it by name. The code is unchanged; only its home
 moved.
 """
+import os
 import sys
 from pathlib import Path
+
+# compute-qa.py's setup step builds the MPFR binary into this shared target
+# directory, but runs this check without that environment, so the solver's
+# locator did not find the binary and fell back to scipy-highs. Look where the
+# setup step builds, unless the caller says otherwise.
+os.environ.setdefault("CARGO_TARGET_DIR", "/tmp/qou-shared-cargo-target")
 
 # The workflow job set PYTHONPATH for this code; compute-qa.py runs the script
 # bare (`python3 scripts/lp-dual-backend-check.py`), so pyhecke did not import

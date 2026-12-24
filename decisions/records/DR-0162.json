@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L188",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L188",
+      "ref": "docs/coordination/owner-rulings.md#L382",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L382",
       "quote": "Least-trace ladder (pseudo-Anosov) … Revisit the universality ruling … Work anosov … Make sure you keep the alternatives. Beat up as a fallback"
     }
   ],
@@ -63,7 +63,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 188"
+      "note": "from owner-rulings.md line 382"
     },
     {
       "at": "2026-12-11",
@@ -76,7 +76,7 @@
   "createdAt": "2026-11-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L188",
+  "targetLabel": "docs/coordination/owner-rulings.md#L382",
   "tags": {
     "roles": [
       "adjudicator",

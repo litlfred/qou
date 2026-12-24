@@ -53,6 +53,13 @@ Pin: PROTON (`qou_substrate.constants.Q`).  No cached witness read.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -62,7 +69,6 @@ from mpmath import mp
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 
-mp.dps = 60
 
 
 def z_tower(r, q):
@@ -71,10 +77,22 @@ def z_tower(r, q):
 
 
 def level_of(z_target, q, guess=2.0):
-    return mp.findroot(lambda r: z_tower(r, q) - z_target, mp.mpf(guess))
+    """The level r with z_tower(r, q) = z_target, in closed form.
+
+    With Q = q^r and h = q - 1/q, z_tower = Q^2 h / (Q^2 - 1), so Q^2 = z/(z - h)
+    and r = log(z/(z - h)) / (2 log q): no root search. ``guess`` is kept for the
+    callers' signature and is unused."""
+    z = mp.mpf(z_target)
+    h = q - 1 / q
+    return mp.log(z / (z - h)) / (2 * mp.log(q))
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     from qou_substrate.constants import Q_MP as Q_PROTON
 
     # Q_MP, not mpf(str(Q)): the f64 constant carries ~16 significant digits,
@@ -177,7 +195,7 @@ def main() -> int:
         ),
     }
     p = Path(__file__).with_name("per-channel-wenzl-level.json")
-    p.write_text(json.dumps(payload, indent=2) + "\n")
+    atomic_write_json(p, payload, indent=2, ensure_ascii=True)
     print(f"\nwrote {p.relative_to(REPO)}")
     return 0
 

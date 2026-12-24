@@ -23,5 +23,14 @@ msgstr "سلاسل هوبف الجزيئية وحلقاتها"
 
 #: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
-msgid "Carbon chains, benzene, and organic chain taxonomy"
-msgstr "سلاسل الكربون، والبنزين، وتصنيف السلاسل العضوية"
+msgid "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier"
+msgstr "السلسلة الخطية $\\mathrm{C}_6$، والبنزين، وحاجز التحلّق"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Organic chain taxonomy and the four-strand confinement toolbox"
+msgstr "تصنيف السلاسل العضوية وعدّة الحصر رباعية الخيوط"
+
+#~ msgctxt "title"
+#~ msgid "Carbon chains, benzene, and organic chain taxonomy"
+#~ msgstr "سلاسل الكربون، والبنزين، وتصنيف السلاسل العضوية"

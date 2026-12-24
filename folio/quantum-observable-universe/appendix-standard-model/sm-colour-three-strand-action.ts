@@ -25,5 +25,6 @@ export default proposition({
         "conj:sm-colour-stabilizer-action depends on reading the three-strand Hecke state space as the " +
         "tensor cube of the colour triplet; that reading is an owner decision. Bean qou-z4wf.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «**Formal statements.** Item (1) is `jimbo_three_strand_commutes`, item (2) is `qDelta2_classical` (both in `QOU.StandardModel.JimboColour`), and item (3) is the cited declaration.»" },
   ],
 });

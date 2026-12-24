@@ -20,7 +20,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:bohr-radius-categorical",
-  lean: { ref: "qou:QOU.MassTheory.bohr_radius_categorical", validation: "not_checked" },
+  lean: { ref: "qou:QOU.MassTheory.bohr_radius_categorical", validation: "leanok" },
   title:
     "Categorical Bohr radius $a_0^{\\mathrm{cat}} = \\hbar/(m_e c\\,\\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)",
   tags: [
@@ -33,7 +33,13 @@ export default conjecture({
     "transport-sketch",
     "derivation-open",
   ],
+  uses: ["prop:bohr-model-from-scale-balance", "cor:bohr-model-physical-scale", "conj:bohr-model-closure", "cor:bohr-kinetic-scale-from-dirac"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-21",
+      body: "Owner card 2026-12-21 (\"Revive 14740, then derive τ\"): the balance is reduced to the scale balance of PR #14740. Phi_kin(s) = 2τ/s², Phi_Coul(s) = κ/s; at r_1 the Lean `QOU.Observations.BohrModel.bohr_virial` gives the equality, and `bohr_physical_reading` gives m_e α c r_1 = ħ under `BohrScaleHypotheses`. Open: the four premises of conj:bohr-model-closure (beans qou-ezhl, qou-5cni, qou-okca).",
+    },
     {
       kind: "status",
       date: "2026-12-07",

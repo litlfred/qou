@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization"
   ],
   "leanRef": "qou:QOU.StandardModel.BalancedWritheNeutralState.balanced_writhe_neutral_state_package",
+  "leanVerified": true,
   "text": "balanced-writhe-neutral-state-low-strands-proof.md",
   "provenance": "authored"
 }

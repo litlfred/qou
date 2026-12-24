@@ -41,7 +41,8 @@
     "anomaly-cancellation",
     "weinberg-operator",
     "type-b-hecke",
-    "strong-cp"
+    "strong-cp",
+    "key-result"
   ],
   "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package",
   "text": "qou-operator-exhaustion-vs-physics-sm.md",

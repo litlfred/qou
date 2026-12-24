@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-10T19:46:14.344269+00:00",
-  "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:43:59.329352+00:00",
+  "commitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
   "assertions": [
     {
       "name": "additive corrections close bare residual: |resid_corrected| < 5e-5",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 19,
   "computation": "alpha-em-no-pi-correction-probe",
   "scriptFile": "alpha_em_no_pi_correction_probe.py",
-  "scriptHash": "bdb0c8bc49d5",
-  "scriptCommitSha": "ef295ba724e0bd3fafdf93709b938dabc69f5c91",
+  "scriptHash": "82ee1d17e78b",
+  "scriptCommitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,15 +39,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

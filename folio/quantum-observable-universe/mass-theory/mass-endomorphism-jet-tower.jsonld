@@ -13,6 +13,9 @@
   "label": "rem:mass-endomorphism-jet-tower",
   "kind": "remark",
   "title": "Jet-brane reformulation of the mass tower",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-bloch-group"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-mass-endomorphism",
   "tags": [
     "mass-tower",

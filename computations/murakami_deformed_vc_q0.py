@@ -36,10 +36,17 @@ Branches (see docs/audits/2026-07-17-murakami-deformed-vc-q0.md §3):
 -- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json, subprocess, hashlib, datetime, os
 import mpmath as mp
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 
 # ---------------------------------------------------------------------------
 # Inputs (documented pins — NOT fitted here; from the corpus).
@@ -56,16 +63,18 @@ mp.mp.dps = 60
 # revision with no digit edited by hand.
 from qou_substrate.witness import _q0_value_for_anchor as _q0_pin  # noqa: E402
 
-Q0_MUON = mp.mpf(_q0_pin("muon"))
-Q0_PROTON = mp.mpf(_q0_pin("proton"))
-MU_P_GAP_PPB = mp.mpf("11.5")  # the tension to be adjudicated
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q0_MUON = mp.mpf(_q0_pin("muon"))
+    Q0_PROTON = mp.mpf(_q0_pin("proton"))
+    MU_P_GAP_PPB = mp.mpf("11.5")  # the tension to be adjudicated
 
 # Vol(4₁) = 2·Cl₂(π/3), the COMPLETE-structure volume (the α=1, u=0 limit).
 def vol_41() -> mp.mpf:
     # Cl₂(θ) = Im Li₂(e^{iθ}); Vol(4₁) = 2 Cl₂(π/3).
     return 2 * mp.im(mp.polylog(2, mp.e ** (1j * mp.pi / 3)))
 
-VOL41 = vol_41()
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    VOL41 = vol_41()
 
 # ---------------------------------------------------------------------------
 # Branch B1 — the complete-structure volume is q-independent.
@@ -173,6 +182,11 @@ def file_hash() -> str:
         return hashlib.sha256(f.read()).hexdigest()[:16]
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     result = {
         "description": ("Murakami deformed-VC route to an anchor-free q0: "
                         "categorical N-selection analysis. Scope-(a) negative — "
@@ -237,9 +251,8 @@ def main() -> None:
                 "each pin is read on purpose and reported under its own key"))
     result.pop("q0Value", None)
     result["scriptFile"] = _os.path.basename(__file__)
-    with open(out, "w") as f:
-        json.dump(result, f, indent=2)
-    print(json.dumps(result, indent=2))
+    atomic_write_json(out, result, indent=2, ensure_ascii=True)
+    print(json.dumps(result, indent=2, default=_mpf_strict_json_default))
     print(f"\n[witness] wrote {out}")
 
 if __name__ == "__main__":

@@ -294,7 +294,7 @@ theorem wedderburn_weights_H3 (q : ℝ) (hq : q - q⁻¹ ≠ 0) :
 The `atom_braid_word_3A(Z, N)` Python function in
 `mass_at_3A_proper.py` constructs the canonical 3A-strand braid word
 for an atom with Z protons and N neutrons. Per
-`recursive-atom-knot-atlas.lean`, the atom knot atlas is declared
+`recursive-atom-atlas.lean`, the atom word atlas is declared
 as a list of `AtlasEntry` records with empirical word lengths
 (48, 40, 104, ...) but no Lean theorem certifies the word
 construction itself.
@@ -304,19 +304,19 @@ gives a valid braid in B_{3A}) and matches the empirical word for
 each atom in the atlas.
 -/
 
--- Ref: [leitner2026] def:atom-knot-mass-derivation
--- Ref: [leitner2026] §recursive-atom-knot-atlas
+-- Ref: [leitner2026] def:atom-word-mass-derivation
+-- Ref: [leitner2026] §recursive-atom-atlas
 /-- Well-definedness predicate for the canonical atom braid word at
     `H_{3A}` (A = Z + N).  A braid in `B_{3A}` is encoded as a finite
     list of `(generator_idx, sign)` pairs; well-definedness asks that
     every generator index is a valid `B_{3A}` generator
     (`1 ≤ idx ≤ 3A − 1`).  Content-bearing predicate (not `True`). -/
 def atomBraidWordWellDefined (Z N : ℕ) (word : List (ℕ × Bool)) : Prop :=
-  -- Ref: [leitner2026] def:atom-knot-mass-derivation §"T_w construction"
+  -- Ref: [leitner2026] def:atom-word-mass-derivation §"T_w construction"
   ∀ p ∈ word, 1 ≤ p.1 ∧ p.1 ≤ 3 * (Z + N) - 1
 
--- Ref: [leitner2026] def:atom-knot-mass-derivation
--- Ref: [leitner2026] §recursive-atom-knot-atlas
+-- Ref: [leitner2026] def:atom-word-mass-derivation
+-- Ref: [leitner2026] §recursive-atom-atlas
 /-- **Atom braid word well-definedness (named, pattern C).**
 
 For every atom `(Z, N)` with `A = Z + N ≥ 1`, the canonical
@@ -324,50 +324,38 @@ construction `atom_braid_word_3A(Z, N)` produces a well-defined braid
 word in `B_{3A}` (every generator index valid).  Names the open
 conjecture; empirically verified for `A ∈ {1, …, 7}`. -/
 def atom_braid_word_well_defined_all : Prop :=
-  -- Ref: [leitner2026] §recursive-atom-knot-atlas — empirical verification
+  -- Ref: [leitner2026] §recursive-atom-atlas — empirical verification
   -- for A ∈ {1, 2, 3, 4, 5, 6, 7} (proton, D, T, ³He, ⁴He, ⁵Li, ⁶Li, ⁷Li)
   ∀ (Z N : ℕ), Z + N ≥ 1 →
     ∃ word : List (ℕ × Bool), atomBraidWordWellDefined Z N word
 
-/-! ## Gap 8: Per-nucleon shift additive linearity (A ≥ 2)
+/-! ## Gap 8: Per-nucleon pole-order additivity (closed)
 
-The shift exponent satisfies shift(Z, N) = 18Z + 21N + 1 for A ≥ 2.
-Currently in `per-nucleon-shift-derivation.witness.json`:
-5 assertions pass empirically. No Lean theorem proves the additive
-recurrence Δshift(+p) = 18, Δshift(+n) = 21 structurally.
+For `Z, N ≥ 1` the convention-D atom trace has pole order `12Z + 20N + 14` at
+`u = 0` and `3Z + N − 1` at each root of `u⁴ + 1` (`q = u²`), and no other pole.
+Proved for every `Z, N` in `QOU.MassTheory.AtomTracePoleOrderCleared`
+(`atomTrace_cleared`, `tr_atomWord_cleared`, `atomNumerator_at_zero`,
+`atomNumerator_at_i`, `atomNumerator_ne_zero`); the affine form is
+`QOU.MassTheory.AtomTracePoleOrder.v_tr_atomWord_canonical`. This roadmap file does
+not import those modules; the arithmetic below records the increments only.
 
-The A=1 case (proton (1,0): shift=19, neutron (0,1): shift=22)
-extrapolates the formula to A=1 but is not in the empirical witness.
+The former entry here, `shiftExp = 18Z + 21N + 1` with an `A = 1` extrapolation, was
+the convention-C closed form of `computations/d_u_closed_form_proof.py`; it fails at
+the deuteron (46, not 40) and is in fsh-guts
+(`retired-lean/pole-order-18z21n/lean/QOU/Core/MassComputationChainRoadmap.lean`).
 -/
 
-/-- The shift exponent `shift(Z, N) = 18Z + 21N + 1`. -/
-def shiftExp (Z N : ℕ) : ℕ := 18 * Z + 21 * N + 1
+/-- The pole order at `u = 0`, `12Z + 20N + 14`. -/
+def poleOrderAtZero (Z N : ℕ) : ℕ := 12 * Z + 20 * N + 14
 
 -- Ref: [leitner2026] prop:per-nucleon-shift-additive-linearity
-/-- **Per-nucleon shift additive linearity (derived).**
-
-With `shift(Z, N) = 18Z + 21N + 1`, adding a proton increments the
-shift by `18` and adding a neutron by `21` — uniformly in `(Z, N)`.
-These are the genuine additive increments (`Δshift(+p) = 18`,
-`Δshift(+n) = 21`) underlying gap 8, derived here by `ring`/`omega`. -/
-theorem per_nucleon_shift_additive (Z N : ℕ) :
-    -- shift(Z+1, N) - shift(Z, N) = 18
-    -- shift(Z, N+1) - shift(Z, N) = 21
-    shiftExp (Z + 1) N = shiftExp Z N + 18 ∧
-      shiftExp Z (N + 1) = shiftExp Z N + 21 := by
-  -- Ref: [leitner2026] §per-nucleon-shift-derivation
-  unfold shiftExp
+/-- **Per-nucleon increments of the pole order at `u = 0`.** Adding a proton adds
+`12`, adding a neutron adds `20`. -/
+theorem poleOrderAtZero_succ (Z N : ℕ) :
+    poleOrderAtZero (Z + 1) N = poleOrderAtZero Z N + 12 ∧
+      poleOrderAtZero Z (N + 1) = poleOrderAtZero Z N + 20 := by
+  unfold poleOrderAtZero
   constructor <;> ring
-
-/-- **Shift extrapolation to A = 1 (derived).**
-
-The same formula `18Z + 21N + 1` extrapolated to `A = 1` gives
-`shift(1, 0) = 19` (proton) and `shift(0, 1) = 22` (neutron). -/
-theorem per_nucleon_shift_at_A1 :
-    shiftExp 1 0 = 19 ∧ shiftExp 0 1 = 22 := by
-  -- Ref: [leitner2026] prop:per-nucleon-shift-additive-linearity §"Extrapolation"
-  unfold shiftExp
-  constructor <;> rfl
 
 /-! ## Gap 9: Frobenius co-Casimir universality at H_{3A}
 

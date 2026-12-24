@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-crystal-bases-path-a-table2-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:crystal-bases-path-a-table2-data",
+  "kind": "table",
+  "title": "Pole orders at $u = 0$ of the atom trace: closed form against the exact trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-crystal-bases-path-a",
+    "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "crystal-bases-path-a-table2-data.md",
+  "provenance": "authored"
+}

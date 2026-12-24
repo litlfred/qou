@@ -24,7 +24,7 @@
     "casimir",
     "central-element"
   ],
-  "leanRef": "qou:QOU.QCasimirUnique.eq_paperCasimir_of_hwValue",
+  "leanRef": "qou:QOU.UqSl2.casimirType_unique",
   "text": "q-casimir-unique.md",
   "leanSource": "q-casimir-unique.lean",
   "provenance": "authored"

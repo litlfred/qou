@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "06afdd547979",
+          "ts": "3bedabf4e799",
+          "lean": "6d864bac71d0",
+          "lean_statement": "958f7672bc3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:12:24.308Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "Eigenvalue q^{a+b+1}+q^{-(a+b+1)} on v^a u^b = casimir_monomial; scalar on Q k = casimir_on_degree; spanning/exhaustion = monomial_span/iSup_Q; irrep scalar = casimir_irrep on V R k = R^{k+1}. Proof follows E_upow/F_vpow recursions, FE=[a+1][b], casimir_scalar, mul_mem_monos."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "06afdd547979",
+          "ts": "3bedabf4e799",
+          "lean": "6d864bac71d0",
+          "lean_statement": "958f7672bc3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:12:28.678Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "casimir_monomial derives the eigenvalue from the constructed action via quantum-integer recursions; casimir_on_degree is span induction over it; nothing holds by definition."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T20:12:28.678Z"
+}

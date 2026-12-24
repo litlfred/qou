@@ -50,6 +50,13 @@ We then compare the invariant value to C_knot=5.853.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import sys
@@ -66,12 +73,13 @@ import mpmath as mp  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 
-mp.mp.dps = 50
+_WORK_DPS = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # ── LOCKED targets (declared before any compute) ─────────────────────────────
 B_AME_DEUTERON = AME_B_DEUTERON_MEV_VALIDATION   # MeV, AME2020 — diagnostic only
-B_BARE_CATEGORICAL = mp.mpf("0.380")  # MeV, m_e·|Σ y_λ χ^λ sgn f^λ|
-C_KNOT_TARGET = mp.mpf("5.853")       # the deficit ratio to explain
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    B_BARE_CATEGORICAL = mp.mpf("0.380")  # MeV, m_e·|Σ y_λ χ^λ sgn f^λ|
+    C_KNOT_TARGET = mp.mpf("5.853")       # the deficit ratio to explain
 q0 = Q_MP
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -121,6 +129,11 @@ def jones_normalized(letters, A):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     t0 = time.perf_counter()
     out = {}
 
@@ -262,7 +275,7 @@ def main():
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    wpath.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(wpath, witness, indent=2, ensure_ascii=True)
 
     print("=" * 78)
     print("  σ₁³ deuteron NA-Stokes surface term — tessellation-independence + value")

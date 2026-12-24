@@ -8,7 +8,10 @@ export default conjecture({
     ref: "qou:QOU.BraidsAndKnots.Mirror3d3dCorrespondence",
     validation: "not_checked",
   },
-  uses: ["quantum-observable-universe:conj:borromean-bloch-group-element"],
+  uses: [
+    "quantum-observable-universe:conj:borromean-bloch-group-element",
+    "quantum-observable-universe:conj:kashaev-volume-conjecture",
+  ],
   cites: [
     "dimofte-gaiotto-gukov2014",
     "terashima-yamazaki2011",

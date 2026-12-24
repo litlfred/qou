@@ -188,6 +188,7 @@ import BraidKnotOctonion.AJFigureEightCertificate
 import BraidKnotOctonion.AJFigureEightTelescope
 import BraidKnotOctonion.AJFigureEightAnnihilation
 import BraidKnotOctonion.AJFiveTwoAnnihilation
+import BraidKnotOctonion.AJSixOneAnnihilation
 import BraidKnotOctonion.AJTrefoil
 import BraidKnotOctonion.AJTrefoilAnnihilation
 import QOU.BraidsAndKnots.DeuteronWitness
@@ -294,10 +295,8 @@ import HeckeTemperleyLieb.SytSmallShapeCounts
 -- as #SYT/2 via the seminormal count + the Frame–Robinson–Thrall HLF.
 import BraidKnotOctonion.ClambdaColumn
 -- Tier-3 (bean 60iz) general-H_n(q) completion: the arbitrary-braid-word Jones
--- value + Markov move II (conjugation invariance), on the sibling-landed
--- IwahoriHeckeAPI element algebra. Move I = IwahoriHeckeAPI.markovTrace_stab_comm;
--- the two moves together make tr_M a link invariant. (Also pulls IwahoriHeckeAPI
--- into the in-build set.)
+-- value and both Markov moves for a Markov trace family on the canonical
+-- sigma-form presentation SchurWeyl.Hecke (qou-img9).
 import HeckeTemperleyLieb.MarkovTraceLinkInvariance
 import QOU.BraidsAndKnots.YLambdaQSchur
 -- Maschke (RepresentationTheory) ⇒ k[S_n] semisimple: the *existence* half of side-2's

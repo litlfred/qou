@@ -30,7 +30,7 @@ set_option autoImplicit false
 
 namespace QOU.MassTheory.Backing.PhotonVertexSl2
 
-open QOU.QBeta.PhotonVertexEigenphase QOU.GoldmanIwahori
+open QOU.QBeta.PhotonVertexEigenphase
 open QOU.MassTheory.Backing.PauliFactorWedderburn
 
 section Ring
@@ -70,19 +70,21 @@ def spechtBlock (hq : q * q' = 1) : HeckeBlock (q - q') where
 
 /-- `σ₀ ↦ S₀`, `σ₁ ↦ S₁` is an algebra map `H₃(K, q) → Mat₂(K)`: `V_{(2,1)}` is a
 representation of `H₃`. -/
-noncomputable def spechtRep (hq : q * q' = 1) : Hecke K 2 q q' →ₐ[K] Matrix (Fin 2) (Fin 2) K :=
-  lift (fun i => if i = 0 then S0 q q' else S1 q q')
-    (fun i => by fin_cases i <;> simp [S0_sq hq, S1_sq hq])
+noncomputable def spechtRep (hq : q * q' = 1) :
+    QOU.SchurWeyl.Hecke K q q' 2 →ₐ[K] Matrix (Fin 2) (Fin 2) K :=
+  QOU.SchurWeyl.Hecke.lift K q q' 2 (fun i => if i = 0 then S0 q q' else S1 q q')
+    (fun i => by fin_cases i <;> simp [S0_sq hq, S1_sq hq, hq])
+    (fun i hi => by
+      fin_cases i
+      · simpa using specht_braid hq
+      · simp at hi)
     (fun i j h => by fin_cases i <;> fin_cases j <;> simp at h)
-    (fun i j h => by
-      fin_cases i <;> fin_cases j <;> simp at h
-      simpa using specht_braid hq)
 
 theorem spechtRep_gen0 (hq : q * q' = 1) : spechtRep hq (gen 0) = S0 q q' := by
-  simp [spechtRep]
+  simp [spechtRep, gen]
 
 theorem spechtRep_gen1 (hq : q * q' = 1) : spechtRep hq (gen 1) = S1 q q' := by
-  simp [spechtRep]
+  simp [spechtRep, gen]
 
 /-- `[3]_q = q² + 1 + q⁻²` and `tr V = 2 − [3]_q`. -/
 theorem trace_vertex_eq_two_sub_qint (hq : q * q' = 1) (B : HeckeBlock (q - q')) :

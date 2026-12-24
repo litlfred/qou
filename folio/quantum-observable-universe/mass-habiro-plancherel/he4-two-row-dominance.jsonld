@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-he4-two-row-dominance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:he4-two-row-dominance",
+  "kind": "proposition",
+  "title": "The two-row stratum carries the whole Markov trace $\\mathrm{tr}_M(\\beta_{^4\\mathrm{He}})$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-two-row-stratum",
+    "papers/quantum-observable-universe/blocks/def-atomic-braid"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-he4-two-row-dominance"
+  ],
+  "tags": [
+    "he4",
+    "doubly-magic",
+    "wedderburn-decomposition",
+    "two-row",
+    "magic-shell",
+    "su2-schur-weyl",
+    "f1-fingerprint"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.He4TwoRowDominance.he4_trace_eq_two_row_sum",
+  "text": "he4-two-row-dominance.md",
+  "leanSource": "he4-two-row-dominance.lean",
+  "provenance": "authored"
+}

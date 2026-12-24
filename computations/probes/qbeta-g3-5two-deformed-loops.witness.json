@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-24T20:42:10.753181+00:00",
-  "commitSha": "5eb42d5f4d25345685b35f7623454a9321720d75",
+  "computedAt": "2026-12-24T12:37:08.965910+00:00",
+  "commitSha": "30dc8fcbc148d4e9a55b25edeedd83a91760ceae",
   "assertions": [
     {
       "name": "engine_gates_pass",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 110,
   "computation": "qbeta-g3-5two-deformed-loops",
   "scriptFile": "qbeta_g3_5two_deformed_loops.py",
-  "scriptHash": "b922f478bee2",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "010d94cb2fe2",
+  "scriptCommitSha": "30dc8fcbc148d4e9a55b25edeedd83a91760ceae",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,22 +34,29 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_g3_5two_deformed_loops.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_g3_5two_deformed_loops.py"
   },
   "description": "W2 part 2: deformed 5_2 loop coefficients c1..c3 derived by the #4149-certified formal-Gaussian engine — 4_1 (42) regression, all nine printed 5_2 u=0 (76) trace-field integers, and u->0 continuity as gates; the corpus (238) transcription shown saddle-dependent-inconsistent and superseded; unprinted c2/c3 emitted at generic u and the substrate for the phi_odd re-extraction.",
   "contentBlock": "conj:im-q-physical-role",
   "data": {
     "gates": {
-      "A_41_regression_dev": "1.640316112e-59",
+      "A_41_regression_dev": "4.384070203e-62",
       "B_76_snaps": {
-        "c1": "1.991365577e-59",
-        "c2": "7.646841174e-57",
-        "c3": "1.921049635e-51"
+        "c1": "1.028742213e-59",
+        "c2": "1.094044978e-57",
+        "c3": "1.085912508e-53"
       },
       "C_continuity": {
         "0.0001": "1.88190504e-9",
@@ -128,6 +135,6 @@
         }
       ]
     },
-    "verdict": "DEFORMED LOOP DATA DERIVED — the certified engine (4_1 (42) regression 1.64e-59; all NINE printed 5_2 u=0 (76) trace-field integers reproduced exactly; u->0 continuity with O(u^2) even-in-u scaling) now supplies the deformed 5_2 c_1..c_3 at any x — including the previously-UNPRINTED c_2, c_3 the phi_odd derivation needs (emitted at u = 0.17, 0.30 and the substrate u_sub = 2t, all saddles). HONEST FINDING (D): the corpus (238)-transcription c1_printed FAILS the u->0 continuity gate against the (76)-certified values with SADDLE-DEPENDENT mismatch (~0.80 on sigma1, ~4.7-+2.15i on sigma2/3) — the glyph-scrambled P/delta^3 decode is implicated, the engine supersedes it, and downstream consumers (#3987 pair amplitudes, the 2c-2 multi-loop solves, hence the phi_odd = -0.004145 preliminary) are flagged for re-extraction with engine input. NEXT: re-run the sigma2/3-pair phi_odd extraction with engine c_1..c_3 (3-loop transseries). No fit; no c_k wired; scope-(a)."
+    "verdict": "DEFORMED LOOP DATA DERIVED — the certified engine (4_1 (42) regression 4.38e-62; all NINE printed 5_2 u=0 (76) trace-field integers reproduced exactly; u->0 continuity with O(u^2) even-in-u scaling) now supplies the deformed 5_2 c_1..c_3 at any x — including the previously-UNPRINTED c_2, c_3 the phi_odd derivation needs (emitted at u = 0.17, 0.30 and the substrate u_sub = 2t, all saddles). HONEST FINDING (D): the corpus (238)-transcription c1_printed FAILS the u->0 continuity gate against the (76)-certified values with SADDLE-DEPENDENT mismatch (~0.80 on sigma1, ~4.7-+2.15i on sigma2/3) — the glyph-scrambled P/delta^3 decode is implicated, the engine supersedes it, and downstream consumers (#3987 pair amplitudes, the 2c-2 multi-loop solves, hence the phi_odd = -0.004145 preliminary) are flagged for re-extraction with engine input. NEXT: re-run the sigma2/3-pair phi_odd extraction with engine c_1..c_3 (3-loop transseries). No fit; no c_k wired; scope-(a)."
   }
 }

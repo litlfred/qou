@@ -69,7 +69,6 @@ from __future__ import annotations
 import sympy as sp
 from mpmath import mp, mpf
 
-mp.dps = 60
 
 _q = sp.symbols("q", positive=True)
 _mp_sym, _mn_sym = sp.symbols("m_p m_n", positive=True)
@@ -95,6 +94,11 @@ T_FLIP = sp.Rational(1, 2) + DELTA_Q / 4       # the direct-mass alternative
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
 
     print("1. THE TWO CONVEX WEIGHTS ARE THE CROSSED MASS FRACTIONS  (exact in m_p, m_n)")

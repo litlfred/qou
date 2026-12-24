@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/writhe-normalised-markov-invariance",
+    "path": "folio/quantum-observable-universe/mass-theory/writhe-normalised-markov-invariance"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "455d82ae1346",
+          "ts": "cc429b24b1fe",
+          "lean": "c999c7cbad23",
+          "lean_statement": "02af804c36da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R10-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:46:09.115Z",
+        "reviewed_sha": "d0c7581be9feb242ccf044616fb37b6c4ab4c010",
+        "evidence": "R10 on d0c7581be9: only change since the 2026-12-15 pass (agent:independent-review-y2nen6) is the link conj: -> prop:transfer-matrix-level-independence (.md:21), which now resolves to the restored proposition. Re-checked: writhe-normalised-markov-invariance.lean compiled against a private overlay (MassEndomorphism.MarkovTraceRecursiveReducer, MarkovTraceHeckeFunctional rebuilt from branch sources); normTr_conj, normTr_stab_pos, normTr_stab_neg axioms propext, Classical.choice, Quot.sound; hypotheses ab=z, b^-1 a=z-h as in the .md."
+      }
+    ]
+  }
+}

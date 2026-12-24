@@ -36,4 +36,4 @@ exists on it. (Dimension alone excludes nothing about $3$-Sasakian structures,
 which allow $4n+3$ with $n = 0$: $S^3$ is $3$-Sasakian. It is (ii), not a
 dimension count, that excludes that reading.)
 
-Only the arithmetic of (i) is checked formally: the Euler number $-(2g-2)$ at $g = 4$ is $-6$, six times the Hopf value $-1$. The identification of the link with the circle bundle is Orlik–Wagreich's \cite{orlik-wagreich1971}; (ii) and (iii) are the standard facts quoted. This remark is why the [Reeb twist](#lem:bring-cone-reeb-quaternionic-twist) is stated on the quaternionic model and not on the link.
+Of (i), only the arithmetic is computed here: the Euler number $-(2g-2)$ at $g = 4$ is $-6$, six times the Hopf value $-1$. The identification of the link with the circle bundle is Orlik–Wagreich's \cite{orlik-wagreich1971}; (ii) and (iii) are the standard facts quoted. This remark is why the [Reeb twist](#lem:bring-cone-reeb-quaternionic-twist) is stated on the quaternionic model and not on the link.

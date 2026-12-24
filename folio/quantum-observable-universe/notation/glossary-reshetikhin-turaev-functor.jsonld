@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-reshetikhin-turaev-functor",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-reshetikhin-turaev-functor",
+  "kind": "remark",
+  "title": "Reshetikhin–Turaev functor",
+  "cites": [
+    "references/reshetikhin-turaev1990",
+    "references/turaev1994"
+  ],
+  "tags": [
+    "glossary",
+    "category-theory"
+  ],
+  "defines": [
+    "reshetikhin-turaev-functor"
+  ],
+  "text": "glossary-reshetikhin-turaev-functor.md",
+  "provenance": "authored"
+}

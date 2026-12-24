@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic
 
 /-!
@@ -32,48 +33,52 @@ Ledger: `docs/audits/2026-12-04-mass-tower-unknowns-ledger.md` (N23 route 3).
 
 namespace QOU.MassTheory.CentreAveraging
 
-open Matrix
+variable {R : Type*} [CommRing R]
+variable {M : Type*} [AddCommGroup M] [Module R M]
 
-variable {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
-
-/-- The block average: `E(A) = (tr A · dinv) · 1`, `dinv` an inverse of `d = dim M_J`. -/
-def avg (dinv : R) (A : Matrix n n R) : Matrix n n R :=
-  (A.trace * dinv) • (1 : Matrix n n R)
+/-- The block average: `E(A) = (tr A · dinv) · 1`, `dinv` an inverse of `d = rank_R M`. -/
+noncomputable def avg (dinv : R) (A : Module.End R M) : Module.End R M :=
+  (LinearMap.trace R M A * dinv) • (1 : Module.End R M)
 
 /-- **No presentation dependence**: conjugate words have the same average. -/
-theorem avg_conj (dinv : R) (A P : Matrix n n R) (hP : IsUnit P.det) :
-    avg dinv (P * A * P⁻¹) = avg dinv A := by
+theorem avg_conj (dinv : R) (A : Module.End R M) (P : (Module.End R M)ˣ) :
+    avg dinv ((P : Module.End R M) * A * (↑P⁻¹ : Module.End R M)) = avg dinv A := by
   unfold avg
-  rw [Matrix.trace_mul_cycle, Matrix.nonsing_inv_mul _ hP, Matrix.one_mul]
+  rw [LinearMap.trace_mul_comm, ← mul_assoc, P.inv_mul, one_mul]
 
 /-- `E` preserves the trace. -/
-theorem trace_avg (dinv : R) (hd : (Fintype.card n : R) * dinv = 1) (A : Matrix n n R) :
-    (avg dinv A).trace = A.trace := by
-  simp only [avg, trace_smul, trace_one, smul_eq_mul]
+theorem trace_avg [Module.Free R M] [Module.Finite R M] [Nontrivial R]
+    (dinv : R) (hd : (Module.finrank R M : R) * dinv = 1) (A : Module.End R M) :
+    LinearMap.trace R M (avg dinv A) = LinearMap.trace R M A := by
+  simp only [avg, map_smul, Module.End.one_eq_id, LinearMap.trace_id, smul_eq_mul]
   rw [mul_assoc, mul_comm dinv, hd, mul_one]
 
 /-- `E` fixes the identity. -/
-theorem avg_one (dinv : R) (hd : (Fintype.card n : R) * dinv = 1) :
-    avg dinv (1 : Matrix n n R) = 1 := by
-  simp [avg, trace_one, hd]
+theorem avg_one [Module.Free R M] [Module.Finite R M] [Nontrivial R]
+    (dinv : R) (hd : (Module.finrank R M : R) * dinv = 1) :
+    avg dinv (1 : Module.End R M) = 1 := by
+  simp [avg, Module.End.one_eq_id, LinearMap.trace_id, hd]
 
 /-- `E` is idempotent. -/
-theorem avg_idem (dinv : R) (hd : (Fintype.card n : R) * dinv = 1) (A : Matrix n n R) :
+theorem avg_idem [Module.Free R M] [Module.Finite R M] [Nontrivial R]
+    (dinv : R) (hd : (Module.finrank R M : R) * dinv = 1) (A : Module.End R M) :
     avg dinv (avg dinv A) = avg dinv A := by
-  unfold avg
-  rw [show ((A.trace * dinv) • (1 : Matrix n n R)).trace = A.trace from trace_avg dinv hd A]
+  have htr := trace_avg dinv hd A
+  unfold avg at htr ⊢
+  rw [htr]
 
 /-- `E` is linear over scalars. -/
-theorem avg_mul_scalar (dinv c : R) (A : Matrix n n R) :
+theorem avg_mul_scalar (dinv c : R) (A : Module.End R M) :
     avg dinv (c • A) = c • avg dinv A := by
-  simp only [avg, trace_smul, smul_eq_mul, smul_smul]
-  ring_nf
+  simp only [avg, map_smul, smul_eq_mul, smul_smul]
+  congr 1
+  ring
 
 /-- A central element `z • 1` (the twist on a block) passes through the average, so any
 (divided-power) series in it does too. -/
-theorem avg_central (dinv z : R) (A : Matrix n n R) :
-    avg dinv ((z • (1 : Matrix n n R)) * A) = z • avg dinv A := by
-  rw [Matrix.smul_mul, Matrix.one_mul, avg_mul_scalar]
+theorem avg_central (dinv z : R) (A : Module.End R M) :
+    avg dinv ((z • (1 : Module.End R M)) * A) = z • avg dinv A := by
+  rw [smul_mul_assoc, one_mul, avg_mul_scalar]
 
 /-- **Channel Cauchy–Schwarz** (weighted, division-free): for `a ≥ 0`,
 `(Σ a u)² ≤ (Σ a)(Σ a u²)`. With `a_J = [J+1] d_J`, `u_J = t_J / d_J` and `Σ a = [k+1]ⁿ` this is

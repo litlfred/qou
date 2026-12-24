@@ -1,6 +1,22 @@
 # Picard-Lefschetz SW Period — Deriving m_p/m_e from q₀
 
-## Status: KEY RESULT — simultaneous 3-root product yields m_p to 0.0006%
+## Status: exploratory record, not a result (re-statused 2026-12-22, bean `qou-fh47`)
+
+> **Scope.** This page used to carry the status "KEY RESULT — simultaneous 3-root product yields m_p to
+> 0.0006%". That status is withdrawn, for three reasons recorded in
+> [`2026-09-06-resurgence-arc-convention-d-reanalysis.md`](audits/2026-09-06-resurgence-arc-convention-d-reanalysis.md) §3:
+>
+> 1. **Selection against the target.** The "KEY RESULT" section below tests nine prescriptions and keeps
+>    the one whose ratio lands on 2.46. Choosing a prescription because it reproduces the measured value is
+>    a fit, even with no continuous parameter tuned ([`calibration-and-fitting`](../skills/local/calibration-and-fitting.md)).
+> 2. **The target is CODATA-derived.** `A(q₀) ≈ 2.4599` equals `(m_p/m_e)·ℏ_q²/Vol(𝔅₃)`, the quantity the
+>    May 2026 audits identified as taken from CODATA and recorded as falsified-as-derivation.
+> 3. **The target was excised.** The framework stopped claiming an absolute nucleon mass in MeV on
+>    2026-08-11, one day after this page was last changed.
+>
+> Nothing in `computations/` consumes `A(q₀)`, so this re-status moves no number. **The geometry stands:**
+> the colour-cubic discriminant locus, the complex critical points `z_c`, the thimble from `z_c` and the
+> `∂F/∂c → 0` pole are structure. Only the choice of prescription and the accuracy claimed for it are withdrawn.
 
 ## Goal
 
@@ -78,7 +94,7 @@ m_p/m_e = |Σ_σ n_σ^(baryon) × ∮_{J_σ} λ_SW^(2)|
           / |Σ_σ n_σ^(lepton) × ∮_{J_σ} λ_SW^(0)|
 ```
 
-## KEY RESULT: Simultaneous 3-root product prescription
+## The nine prescriptions (one selected against the target; see the scope note above)
 
 The baryon has 3 color channels. Rather than tracking a single root, the
 baryon integrand is the **product of all three color prolongations**:

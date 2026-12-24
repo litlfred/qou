@@ -61,7 +61,6 @@ OUT_DPS: int = 85
 Q_ORDER: int = 14  # exact integer q-series certified through q^14 (15 coefficients)
 
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 PRINTED_EQ61: list[int] = [1, -8, -9, 18, 46, 90, 62]
 PRINTED_RATIO62: list[int] = [3, 9, 75, 642, 5580, 48558, 422865]
@@ -264,7 +263,7 @@ def verify_symbolic_sector_and_bivariate() -> dict[str, object]:
             prod *= 1 - z * qs**idx
         return prod
 
-    def trunc_q(expr: sp.Expr) -> sp.Expr:
+    def mod_q_ord(expr: sp.Expr) -> sp.Expr:
         return sp.expand(sp.series(expr, qs, 0, ord_biv + 1).removeO())
 
     def j_plus(xv: sp.Expr, yv: sp.Expr) -> sp.Expr:
@@ -278,10 +277,10 @@ def verify_symbolic_sector_and_bivariate() -> dict[str, object]:
                     * qpoch_sym((qs ** (n + 1)) * yv, ord_biv + 1)
                     / qpoch_sym(qs, n)
                 )
-        return trunc_q(acc)
+        return mod_q_ord(acc)
 
     def j_minus(xv: sp.Expr, yv: sp.Expr) -> sp.Expr:
-        inv_inf = trunc_q(sp.Integer(1) / qpoch_sym(yv, ord_biv + 2))
+        inv_inf = mod_q_ord(sp.Integer(1) / qpoch_sym(yv, ord_biv + 2))
         acc = sp.Integer(0)
         for n in range(4):
             if n * (n + 1) // 2 <= ord_biv:
@@ -291,9 +290,9 @@ def verify_symbolic_sector_and_bivariate() -> dict[str, object]:
                     * ((xv / yv) ** n)
                     / (qpoch_sym(qs, n) * qpoch_sym(qs / yv, n))
                 )
-        return trunc_q(inv_inf * trunc_q(acc))
+        return mod_q_ord(inv_inf * mod_q_ord(acc))
 
-    s11_x = trunc_q(j_plus(xs, 1 / xs) * j_minus(xs, 1 / xs) + j_plus(1 / xs**2, 1 / xs) * j_minus(xs**2, xs))
+    s11_x = mod_q_ord(j_plus(xs, 1 / xs) * j_minus(xs, 1 / xs) + j_plus(1 / xs**2, 1 / xs) * j_minus(xs**2, xs))
     biv_ok = True
     laurent_polys: dict[str, str] = {}
     for j in range(ord_biv + 1):
@@ -400,6 +399,11 @@ def evaluate_substrate_95dps(q_sub: mp.mpf) -> dict[str, mp.mpf]:
 
 
 def main() -> int:
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0_proton = q_at(WORK_DPS)
     q_sub = mp.mpf(1) / q0_proton
 

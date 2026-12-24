@@ -105,6 +105,23 @@
         "reviewed_at": "2026-11-20T17:43:45.385Z",
         "reviewed_sha": "08a520eec3ff0f69f02772f35d377a90cf9e65b3",
         "evidence": "braiding_induced_ordering_holds (folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering.lean:232) = ∀n, WellFounded DegLex on List (Fin n) ∧ DegLex w w' → DegLex (u++w++v) (u++w'++v); matches the .md. Lean fixes the natural order on Fin n where the .md says 'fix a total order'; any total order on a finite alphabet is order-isomorphic to it."
+      },
+      {
+        "field_hash": {
+          "md": "28b34e652329",
+          "ts": "f954005b69bd",
+          "lean": "58d36b823784",
+          "lean_statement": "e76216b9f04f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:07:44.799Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "evidence": "[full review 2026-11-21; statement rescoped and Lean rewritten] The statement is now: degree-lex on the free monoid W_n is well-founded and compatible with concatenation. The braiding only fixes which letters are positive crossings, the letter order is a choice, so the order is not canonical, and c^2 != id is not used on words. lean.ref QOU.braiding_induced_ordering_holds proves exactly this: WellFounded (DegLex) for every Fin n alphabet (degLex_wellOrdered, via a base-n encoding, replacing an earlier false appeal to well-foundedness of List.Lex) and DegLex w w' -> DegLex (u++w++v) (u++w'++v). No braiding hypothesis appears, which matches the md. Small difference: the Lean alphabet is Fin n, not n-1 letters, but the claim holds for every finite alphabet."
       }
     ],
     "proof-statement-integrity": [

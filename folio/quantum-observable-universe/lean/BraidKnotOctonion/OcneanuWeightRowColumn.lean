@@ -135,19 +135,37 @@ theorem ocneanuWeight_col (q qi z : K) (hqi : q * qi = 1) (k : ℕ)
 
 end Ring
 
-section Field
+section WenzlRow
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **T4. The level-`r` Wenzl weight of `(k)`.** At `z_r = Q^r/(q [r]_Q)`, `Q = q²`:
-`[k]! · wenzlWeight r (q²) (k) = Π_{j<k} (1 + z_r q [j]_{q²})`. -/
-theorem wenzlWeight_row (q : K) (hq : q ≠ 0) {r : ℕ} (hB : levelBracket r (q ^ 2) ≠ 0) (k : ℕ)
-    (hden : ∀ h < k, (q ^ 2) ^ (h + 1) ≠ 1) :
-    qfact q k * wenzlWeight r (q ^ 2) (rowYD k)
-      = ∏ j ∈ range k, (1 + wenzlZ q r * q * levelBracket j (q ^ 2)) := by
-  rw [← ocneanuWeight_wenzlZ q hq hB]
-  exact ocneanuWeight_row q _ k fun h hh => (sub_ne_zero.2 (hden h hh)).isUnit
+/-- **T4. The level-`r` Wenzl weight of `(k)`, over a commutative ring.** At
+`z_r = Q^r/(q [r]_Q)`, `Q = q²` (with the ring inverse, `wenzlZR`; over a field it is `wenzlZ`
+by `wenzlZ_eq_wenzlZR`): `[k]! · wenzlWeightR r (q²) (k) = Π_{j<k} (1 + z_r q [j]_{q²})`. -/
+theorem wenzlWeight_row (q : K) (hq : IsUnit q) {r : ℕ} (hB : IsUnit (levelBracket r (q ^ 2)))
+    (k : ℕ) (hden : ∀ h < k, IsUnit ((q ^ 2) ^ (h + 1) - 1)) :
+    qfact q k * wenzlWeightR r (q ^ 2) (rowYD k)
+      = ∏ j ∈ range k, (1 + wenzlZR q r * q * levelBracket j (q ^ 2)) := by
+  rw [← ocneanuWeight_wenzlZR q hq hB]
+  exact ocneanuWeight_row q _ k hden
 
-end Field
+end WenzlRow
+
+section RingForm
+
+variable {K : Type*} [CommRing K]
+
+/-- **T4, ring form.** The level-`r` Wenzl weight of `(k)` over a commutative ring, for a unit `q`
+and a unit level bracket: `[k]! · wenzlWeightR r (q²) (k) = Π_{j<k} (1 + z_r q [j]_{q²})` with
+`z_r = wenzlZR q r`.  The field form is `wenzlWeight_row`.  Restating bean `qou-xlwq`. -/
+theorem wenzlWeightR_row (q : K) (hq : IsUnit q) {r : ℕ}
+    (hB : IsUnit (levelBracket r (q ^ 2))) (k : ℕ)
+    (hden : ∀ h < k, IsUnit ((q ^ 2) ^ (h + 1) - 1)) :
+    qfact q k * wenzlWeightR r (q ^ 2) (rowYD k)
+      = ∏ j ∈ range k, (1 + wenzlZR q r * q * levelBracket j (q ^ 2)) := by
+  rw [← ocneanuWeight_wenzlZR q hq hB]
+  exact ocneanuWeight_row q _ k hden
+
+end RingForm
 
 end QOU.SchurWeyl.RowColumnWeight

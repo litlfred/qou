@@ -133,7 +133,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402 — dps must rise before module constants
+from _precision import fmt, set_compute_dps  # noqa: E402 — dps must rise before module constants
 
 from witness_base import WitnessBuilder, record_upstream            # noqa: E402
 
@@ -149,10 +149,11 @@ BASIS = _HERE / "qbeta-5two-phi-series-engine.witness.json"
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
-V3_GGM = mp.mpf("-7.69319081986683")          # published, GGM eq 234 | x=1
-V3_LEGACY = mp.mpf("-2.7580990292")           # corpus literal, provenance unknown
+V3_GGM = saddle_values("ggm")[2]               # published, GGM eq 234 | x=1
+_PROV_WIT = record_upstream(_HERE / "qbeta-5two-saddle-sum-rule-and-provenance.witness.json", _UPSTREAM_RECORDS)
+V3_LEGACY = mp.mpf(str(_PROV_WIT["data"]["provenance"]["legacy_V3"]))  # corpus literal, provenance unknown
 
 PADE_ORDERS = [(9, 10), (10, 11), (11, 12)]
 
@@ -390,7 +391,7 @@ def main() -> int:
     # reading sound. It now fails if the ordering flips.
     w.add_assertion("favours_published_V3",
                     computed=d_ggm, expected=0.0,
-                    tolerance=float(d_leg),
+                    tolerance=fmt(d_leg),  # computed bound: carry the mpf (bean qou-hytc)
                     source="V3_measured is closer to the published GGM value "
                            "than to the legacy literal")
     w.add_data("measurement", {

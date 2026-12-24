@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:transport-material-boundary",
   interprets: "prop:incoherent-transmission-composition",
-  title: "Where transport stops being universal",
+  title: "The boundary of universal transport",
   uses: ["prop:incoherent-transmission-composition", "rem:incoherent-transmission-premise"],
   cites: ["beenakker1997", "savrasov1996", "ponce2016", "giustino2017", "willand2013", "trachenko2020", "giannozzi2009"],
   tags: ["transmission", "landauer", "material-boundary", "cited-premise"],

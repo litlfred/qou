@@ -66,7 +66,7 @@ zero-mode regularisation cannot rescue the cumulant `b₄ = -ln det`:
   determinant (cf. `ReebPnMagnitude.ss_det_no_linear_term`).
 -/
 import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 
 namespace QOU.MassTheory
@@ -142,17 +142,13 @@ end QOU.MassTheory
 
 namespace QOU.MassTheory
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- **The reduced regulator is anti-binding.**  On the pole `m·L = 1`, the
-zero-mode-reduced determinant `2(1 - m²)` exceeds `1` whenever `m² < ½` (which
-the derived magnitude satisfies: `g_reeb² ≈ 0.1996`).  A determinant `> 1` gives
-`b = -ln det < 0` — **repulsive**.  This is the Lean-proved reason the standard
-zero-mode / reduced-determinant regularisation cannot rescue the b₄ cumulant: it
-flips the sign.  Hence the binding magnitude is not a `-ln det` free energy; the
-exact zero mode is a collective coordinate (moduli volume), i.e. the geometric
-`Vol·ρ` object, not the loop determinant. -/
-theorem he4DetReduced_gt_one_at_pole (L m : F) (h : m * L = 1) (hm : m ^ 2 < 1 / 2) :
+zero-mode-reduced determinant `2(1 - m²)` exceeds `1` whenever `2 m² < 1` (which
+the derived magnitude satisfies: `2 g_reeb² ≈ 0.3992 < 1`).  A determinant `> 1` gives
+`b = -ln det < 0` — **repulsive**. -/
+theorem he4DetReduced_gt_one_at_pole (L m : F) (h : m * L = 1) (hm : 2 * m ^ 2 < 1) :
     1 < he4DetReduced L m := by
   rw [he4DetReduced_at_pole L m h]
   have e : (2 : F) * (1 - m ^ 2) = 2 - 2 * m ^ 2 := by ring

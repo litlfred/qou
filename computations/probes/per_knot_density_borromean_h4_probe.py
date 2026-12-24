@@ -33,10 +33,11 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 del _sys, _Path, _bridge
 
-import json
 import subprocess
 import sys
 from pathlib import Path
@@ -44,10 +45,6 @@ from pathlib import Path
 import mpmath as mp
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from mpmath import mpf
-
-from _precision import set_compute_dps  # noqa: E402
-
-set_compute_dps()
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -181,7 +178,7 @@ def main() -> None:
     for delta in SWEEP_DELTAS:
         s = slope_ppm_per_q(lambda q: candidate_h4_param(q, c_4_solved), Q_0, delta)
         print(f"  δ = {float(delta):.4f}: slope = {float(s):+.3e} ppm/q")
-        slopes_at_solved.append({"delta": float(delta), "slope_ppm_per_q": float(s)})
+        slopes_at_solved.append({"delta": fmt_datum(delta, 1), "slope_ppm_per_q": fmt(s)})
 
     # Predicted m_p at q_0 with solved c_4
     lw_at_q0 = candidate_h4_param(Q_0, c_4_solved)
@@ -211,8 +208,8 @@ def main() -> None:
         verdict = "PASS" if abs(s) < TOLERANCE_PPM_PER_Q else "FAIL"
         print(f"  δ = {float(delta):.4f}: slope = {float(s):+.3e} ppm/q  [{verdict}]")
         slopes_struct.append({
-            "delta": float(delta),
-            "slope_ppm_per_q": float(s),
+            "delta": fmt_datum(delta, 1),
+            "slope_ppm_per_q": fmt(s),
             "pass_q_locality": bool(abs(s) < TOLERANCE_PPM_PER_Q),
         })
 
@@ -240,42 +237,42 @@ def main() -> None:
         ),
         "parameters": {
             "precision": "mpfr",
-            "dps": 50,
-            "Q_0": str(Q_0),
-            "M_E_MEV": str(M_E_MEV),
-            "M_P_CODATA_MEV": str(M_P_CODATA_MEV),
-            "G_catalan": str(G_CATALAN),
-            "sweep_deltas": [float(d) for d in SWEEP_DELTAS],
-            "tolerance_ppm_per_q": float(TOLERANCE_PPM_PER_Q),
+            "dps": 85,
+            "Q_0": fmt(Q_0),
+            "M_E_MEV": fmt_datum(M_E_MEV, 11),
+            "M_P_CODATA_MEV": fmt_datum(M_P_CODATA_MEV, 11),
+            "G_catalan": fmt(G_CATALAN),
+            "sweep_deltas": [fmt_datum(d, 1) for d in SWEEP_DELTAS],
+            "tolerance_ppm_per_q": "1e5",
         },
         "probe_1_solve_for_c_4": {
             "candidate": "5/2 + 0·h² + c_4·h⁴",
-            "c_4_solved": float(c_4_solved),
+            "c_4_solved": fmt(c_4_solved),
             "closest_natural_value": closest_match,
-            "closest_relative_difference_pct": float(closest_diff * 100),
+            "closest_relative_difference_pct": fmt(closest_diff * 100),
             "natural_values_cross_check": {
-                k: {"value": float(v), "abs_diff": float(c_4_solved - v),
-                    "relative_diff_pct": float(abs(c_4_solved - v) / abs(v) * 100)
+                k: {"value": fmt(v), "abs_diff": fmt(c_4_solved - v),
+                    "relative_diff_pct": fmt(abs(c_4_solved - v) / abs(v) * 100)
                                           if v != 0 else None}
                 for k, v in natural_values.items()
             },
             "verification_slopes_at_solved_c_4": slopes_at_solved,
-            "linking_weight_at_q0": float(lw_at_q0),
-            "m_p_pred_MeV": float(m_p_pred_solved),
-            "gap_vs_codata_pct": float(gap_pct_solved),
+            "linking_weight_at_q0": fmt(lw_at_q0),
+            "m_p_pred_MeV": fmt(m_p_pred_solved),
+            "gap_vs_codata_pct": fmt(gap_pct_solved),
         },
         "probe_2_structural_markov_trace": {
             "candidate": "5/2 · (4 + h² − 3h⁴ − h⁶) / (h² + 4)",
-            "linking_weight_at_q0": float(lw_struct_q0),
-            "m_p_pred_MeV": float(m_p_pred_struct),
-            "gap_vs_codata_pct": float(gap_pct_struct),
+            "linking_weight_at_q0": fmt(lw_struct_q0),
+            "m_p_pred_MeV": fmt(m_p_pred_struct),
+            "gap_vs_codata_pct": fmt(gap_pct_struct),
             "q_locality_slopes": slopes_struct,
         },
         "baseline_family_a": {
             "candidate": "5/2 + (3/4)·h²",
-            "linking_weight_at_q0": float(lw_fa_q0),
-            "m_p_pred_MeV": float(m_p_pred_fa),
-            "gap_vs_codata_pct": float(gap_pct_fa),
+            "linking_weight_at_q0": fmt(lw_fa_q0),
+            "m_p_pred_MeV": fmt(m_p_pred_fa),
+            "gap_vs_codata_pct": fmt(gap_pct_fa),
         },
         "status": "exploratory",
         "tags": [
@@ -299,10 +296,11 @@ def main() -> None:
         _d = _os.path.dirname(_d)
     _sys.path.insert(0, _os.path.join(_d, "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(witness, indent=2, sort_keys=True) + "\n")
-    print(f"\nWitness: {out_path.relative_to(Path.cwd())}")
+    _atomic_write_json(out_path, witness, indent=2)
+    print(f"\nWitness: {out_path}")
 
 
 if __name__ == "__main__":

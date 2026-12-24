@@ -32,6 +32,7 @@ Usage:
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
@@ -49,10 +50,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 
-ZN = {
-    "D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2),
-    "6Li": (3, 3), "7Li": (3, 4), "9Be": (4, 5), "10B": (5, 5),
-}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He", "6Li", "7Li", "9Be", "10B")}
 
 # atom → existing FREE-config witness (for validation), where present.
 FREE_WITNESS = {
@@ -62,14 +60,16 @@ FREE_WITNESS = {
 }
 
 
+from _dps_floor import dps_floor  # noqa: E402
+
+
+@dps_floor
 def load_nucleon_chi(dps: int = 50) -> dict[str, dict[tuple, "mp.mpf"]]:
     """The 6 base nucleon characters χ^{μ⊢3}(β_{p,n}) at MPFR.
 
     Read from the chi-{proton,neutron}-h3-at-q0-50dps witnesses (the
     per-nucleon H_3 characters). Computed once; reused for every atom.
     """
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     files = {"p": "chi-proton-h3-at-q0-50dps.witness.json",
              "n": "chi-neutron-h3-at-q0-50dps.witness.json"}
     cache: dict[str, dict[tuple, mp.mpf]] = {}
@@ -81,11 +81,10 @@ def load_nucleon_chi(dps: int = 50) -> dict[str, dict[tuple, "mp.mpf"]]:
     return cache
 
 
+@dps_floor
 def chi_free_lr(Z: int, N: int, *, dps: int = 50,
                 nuc_chi: dict | None = None) -> dict[tuple, "mp.mpf"]:
     """`{λ ⊢ 3A: χ^λ(β_free)}` via the nucleon-cache + active-set LR sum."""
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     A = Z + N
     if nuc_chi is None:
         nuc_chi = load_nucleon_chi(dps)

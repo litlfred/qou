@@ -75,5 +75,10 @@
    ],
    "R7c_weights_in_Zq": false
   }
- }
+ },
+ "engine": "python",
+ "computedAt": "2026-12-23T00:27:37.639431+00:00",
+ "scriptFile": "borromean_factorisation_selection_probe.py",
+ "scriptHash": "53ff737e325e",
+ "commitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf"
 }

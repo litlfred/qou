@@ -10,5 +10,3 @@ Let $\mathfrak{S}_q$ be the :refterm[categorical action]{#categorical-action}, a
      S(A + t\,a) = S(A) + 2t\,\bigl\langle d_1^{\mathsf T} d_1 A - J,\, a\bigr\rangle + t^{2} \lVert d_1 a \rVert^{2},
    $$
    so the first variation vanishes in every direction exactly when $d_1^{\mathsf T} d_1 A = J$, the discrete Ampère law ($d \star F = \star J$ at $q = 1$).
-
-The Einstein equation from varying $\int_A$ and the Yang–Mills equation from varying $\nabla$ in the general categorical setting are [a conjecture](#conj:variational-einstein-yang-mills).

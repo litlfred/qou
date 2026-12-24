@@ -58,7 +58,7 @@ sys.path.insert(0, str(HERE.parent))
 from _precision import set_compute_dps, fmt  # noqa: E402
 set_compute_dps()
 
-from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP  # noqa: E402
+from q_parameter import Q_MP, Q_INV_MP  # noqa: E402
 from hecke_core import (  # noqa: E402
     h as h_val, z as z_mark, W_SYM, W_STD, W_ALT,
     _PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1,
@@ -67,8 +67,8 @@ from mass_endomorphism import Phi_q  # noqa: E402
 
 Q0 = Q_MP
 QI = Q_INV_MP
-H_VAL = mp.mpf(str(float(h_val)))
-Z_MARK = mp.mpf(str(float(z_mark)))
+H_VAL = Q_MP - Q_INV_MP  # exact h = q - 1/q (was an f64 round-trip, qou-b7cf)
+Z_MARK = Q_MP ** 3 / (Q_MP ** 2 + 1)  # exact z = q^3/(q^2+1) (was an f64 round-trip, qou-b7cf)
 
 
 # ── Frobenius antipode S in (c, d) form ──

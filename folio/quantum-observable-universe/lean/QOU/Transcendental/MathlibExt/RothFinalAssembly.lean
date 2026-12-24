@@ -1,3 +1,11 @@
+import QOU.Transcendental.MathlibExt.RothFinalAssembly.SelectionNormalisation
+import QOU.Transcendental.MathlibExt.RothIntegerChain
+import QOU.Transcendental.MathlibExt.RothIntegerChain.RothContradictionInt
+import QOU.Transcendental.MathlibExt.RothNormalisation
+import QOU.Transcendental.MathlibExt.RothSiegelBound
+import Mathlib.RingTheory.Localization.Integral
+import Mathlib.RingTheory.Algebraic.Integral
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 /-
 # The parameter selection, in the currency the final inequality is stated in
 
@@ -27,54 +35,14 @@ produces.
 `δ`, the approximation excess, is not a slack — it is the budget the other three are paid out of,
 which is what `slack_pos` says.
 -/
-import QOU.Transcendental.MathlibExt.RothIntegerChain
-import QOU.Transcendental.MathlibExt.RothNormalisation
-import QOU.Transcendental.MathlibExt.RothSiegelBound
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+
+set_option autoImplicit false
 
 open NumberField Finset
-
--- The same local instance Mathlib's own `SiegelsLemma` uses: `auxMatrixInt`'s sup norm, which
--- `siegelHeight` is defined from, needs a `Norm` on matrices.
 attribute [local instance] Matrix.seminormedAddCommGroup
-
 namespace MvPolynomial
-
 section Logs
 
-/-- `H^k ≤ N`, in logs.  The selection's new clause, made usable. -/
-theorem log_pow_le_log {Hh N k : ℕ} (hH : 2 ≤ Hh) (hpow : Hh ^ k ≤ N) :
-    (k : ℝ) * Real.log Hh ≤ Real.log N := by
-  have hHpos : (0 : ℝ) < (Hh : ℝ) := by
-    have : 0 < Hh := by omega
-    exact_mod_cast this
-  have hcast : ((Hh : ℝ)) ^ k ≤ (N : ℝ) := by exact_mod_cast hpow
-  have h := Real.log_le_log (by positivity) hcast
-  rwa [Real.log_pow] at h
-
-/-- **The normalisation slack is `1/k`.**  `rothDegrees_log_bounds` is two-sided to within
-`log H_h`, and the selection's `(H h)^k ≤ N` bounds that by `(1/k)·log N`.  So the degrees satisfy
-`(1 − η)·log N ≤ r_h·log H_h ≤ (1 + η)·log N` with `η = 1/k`, uniformly in `h` — which is what
-`hT` and `hL'` need, and neither can get from a one-sided estimate. -/
-theorem selection_normalisation {m : ℕ} (H : Fin m → ℕ) (N k : ℕ) (hN : N ≠ 0)
-    (hH : ∀ h, 2 ≤ H h) (hk : 0 < k) (hpow : ∀ h, (H h) ^ k ≤ N) (h : Fin m) :
-    (rothDegrees H N h : ℝ) * Real.log (H h) ≤ (1 + 1 / (k : ℝ)) * Real.log N
-      ∧ (1 - 1 / (k : ℝ)) * Real.log N ≤ (rothDegrees H N h : ℝ) * Real.log (H h) := by
-  have hkR : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
-  have hstep : Real.log (H h) ≤ (1 / (k : ℝ)) * Real.log N := by
-    have hle := log_pow_le_log (hH h) (hpow h)
-    rw [one_div, inv_mul_eq_div, le_div_iff₀ hkR]
-    linarith
-  obtain ⟨hlow, hhigh⟩ := rothDegrees_log_bounds H N hN hH h
-  constructor
-  · calc (rothDegrees H N h : ℝ) * Real.log (H h) ≤ Real.log N + Real.log (H h) := hhigh
-      _ ≤ Real.log N + (1 / (k : ℝ)) * Real.log N := by linarith
-      _ = (1 + 1 / (k : ℝ)) * Real.log N := by ring
-  · calc (1 - 1 / (k : ℝ)) * Real.log N = Real.log N - (1 / (k : ℝ)) * Real.log N := by ring
-      _ ≤ Real.log N - Real.log (H h) := by linarith
-      _ ≤ (rothDegrees H N h : ℝ) * Real.log (H h) := hlow
 
 end Logs
 
@@ -623,39 +591,6 @@ statement.  Whether `n·x` is approximable to order exactly `2 + δ` is not sett
 this file — and appealing to Roth to settle it would be circular, since Roth is what this transport
 feeds. -/
 
-/-- **The height of any representation bounds the height.**  For `b ≠ 0`, reducing `a/b` divides the
-numerator and the denominator, so `H(a/b) ≤ max(|a|, |b|)` whether or not `a/b` was in lowest
-terms.  Both scaling bounds are this lemma at a different representation. -/
-theorem height_divInt_le {a b : ℤ} (hb : b ≠ 0) :
-    max (Rat.divInt a b).num.natAbs (Rat.divInt a b).den ≤ max a.natAbs b.natAbs := by
-  have hden : (Rat.divInt a b).den ≤ b.natAbs := by
-    have hdvd : (((Rat.divInt a b).den : ℤ)) ∣ b := Rat.den_dvd a b
-    have hle := Nat.le_of_dvd (Int.natAbs_pos.mpr hb) (Int.natAbs_dvd_natAbs.mpr hdvd)
-    rwa [Int.natAbs_natCast] at hle
-  refine max_le ?_ (le_trans hden (le_max_right _ _))
-  rcases eq_or_ne a 0 with rfl | ha
-  · simp
-  · exact le_trans (Nat.le_of_dvd (Int.natAbs_pos.mpr ha)
-      (Int.natAbs_dvd_natAbs.mpr (Rat.num_dvd a hb))) (le_max_left _ _)
-
-/-- **`H(nκ) ≤ n·H(κ)`**, from the representation `nκ = (n·κ.num)/κ.den`. -/
-theorem height_nsmul_le {n : ℕ} (hn : 0 < n) (κ : ℚ) :
-    max (((n : ℚ) * κ).num.natAbs) (((n : ℚ) * κ).den)
-      ≤ n * max κ.num.natAbs κ.den := by
-  have hden0 : ((κ.den : ℕ) : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr κ.den_nz
-  have hrepr : ((n : ℚ) * κ) = Rat.divInt ((n : ℤ) * κ.num) ((κ.den : ℕ) : ℤ) := by
-    rw [Rat.divInt_eq_div]
-    conv_lhs => rw [← Rat.num_div_den κ]
-    push_cast
-    ring
-  rw [hrepr]
-  refine le_trans (height_divInt_le hden0) ?_
-  rw [Int.natAbs_mul, Int.natAbs_natCast, Int.natAbs_natCast]
-  refine max_le (Nat.mul_le_mul_left n (le_max_left _ _)) ?_
-  calc κ.den ≤ max κ.num.natAbs κ.den := le_max_right _ _
-    _ = 1 * max κ.num.natAbs κ.den := (one_mul _).symm
-    _ ≤ n * max κ.num.natAbs κ.den := Nat.mul_le_mul_right _ hn
-
 /-- **`H(κ) ≤ n·H(nκ)`**, from the representation `κ = (nκ).num / (n·(nκ).den)`.  This is the half
 that keeps the transported heights unbounded. -/
 theorem height_le_height_nsmul {n : ℕ} (hn : 0 < n) (κ : ℚ) :
@@ -681,10 +616,6 @@ theorem height_le_height_nsmul {n : ℕ} (hn : 0 < n) (κ : ℚ) :
       ≤ max (((n : ℚ) * κ).num.natAbs) (((n : ℚ) * κ).den) := le_max_left _ _
     _ = 1 * max (((n : ℚ) * κ).num.natAbs) (((n : ℚ) * κ).den) := (one_mul _).symm
     _ ≤ n * max (((n : ℚ) * κ).num.natAbs) (((n : ℚ) * κ).den) := Nat.mul_le_mul_right _ hn
-
-/-- **Every rational has height at least 1**, because its denominator does. -/
-theorem one_le_height (κ : ℚ) : 1 ≤ max κ.num.natAbs κ.den :=
-  le_trans κ.pos (le_max_right _ _)
 
 /-- **Approximability transports along an integer multiple, at a strictly smaller exponent.**  If
 `x` admits rational approximations of unbounded height to order `2 + δ`, then `n·x` admits them to
@@ -985,3 +916,5 @@ theorem finite_approximations_of_isAlgebraic {x : ℝ} (hx : IsAlgebraic ℚ x) 
 end Algebraic
 
 end MvPolynomial
+
+

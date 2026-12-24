@@ -368,12 +368,13 @@ def main():
                 "sign margin guard failed — |D(s₀)| below 1e-60, sign not decisive")
             d0_sign = 1 if v > 0 else -1
             sign_method = "80-digit-evalf-at-s0-squared-pin-margin-guarded"
-        tau_num = float(sp.N(tau_s.subs(s, sp.sqrt(sp.Float(Q_50_DIGIT_STR, 50))), 30))
+        tau_num_exact = sp.N(tau_s.subs(s, sp.sqrt(sp.Float(Q_50_DIGIT_STR, 50))), 50)
+        tau_num = str(tau_num_exact)
 
         _log(f"  D(s), q = s²  =  {str(Dfact)[:400]}")
         _log(f"  leading (q−1)-order = {lead_order}   "
              f"leading coeff (q−1) = {lead_coeff}   [(s−1) coeff = {lead_coeff_s}]")
-        _log(f"  D(q₀_rat) sign = {d0_sign} ({sign_method})   τ(q₀) ≈ {tau_num:.9f}")
+        _log(f"  D(q₀_rat) sign = {d0_sign} ({sign_method})   τ(q₀) ≈ {sp.N(tau_num_exact, 10)}")
 
         results[label] = {
             "sigma_word_length": len(word),
@@ -399,8 +400,8 @@ def main():
                     r4["leading_q_minus_1_order"] == 6)
     sign_law_ok = (r3["deficit_sign_at_q0_exact"] == +1 and
                    r4["deficit_sign_at_q0_exact"] == -1)
-    measured = 1.000145898
-    match_measured = abs(r4["tau_at_q0_numeric"] - measured) < 5e-8
+    measured = "1.000145898"
+    match_measured = abs(sp.Float(r4["tau_at_q0_numeric"], 50) - sp.Float(measured, 50)) < sp.Float("5e-8", 50)
 
     print("\n" + "=" * 88)
     print("A=4 Brunnian deficit — EXACT closed form (perblock convention, base n=4)")
@@ -410,7 +411,7 @@ def main():
           f"A4={r4['leading_q_minus_1_order']} (expect 6)  → {'OK' if order_law_ok else 'MISMATCH'}")
     print(f"  exact deficit signs at q₀: A3={r3['deficit_sign_at_q0_exact']} (+ expected), "
           f"A4={r4['deficit_sign_at_q0_exact']} (− expected)  → {'OK' if sign_law_ok else 'MISMATCH'}")
-    print(f"  τ_L₄(q₀) exact-pipeline ≈ {r4['tau_at_q0_numeric']:.9f} vs measured {measured}"
+    print(f"  τ_L₄(q₀) exact-pipeline ≈ {sp.N(sp.Float(r4['tau_at_q0_numeric'], 50), 10)} vs measured {measured}"
           f"  → {'MATCH' if match_measured else 'MISMATCH'}")
     print("=" * 88)
 
