@@ -3198,6 +3198,7 @@ import QOU.MassTheory.Mu4RhoFCluster
 import QOU.MassTheory.MuonBlochRelation
 import QOU.MassTheory.MuonConditional.FaddeevWickPairing
 import QOU.MassTheory.MuonConditional.Fig8ExactTorsion
+import QOU.MassTheory.MuonConditional.Fig8WadaKitano
 import QOU.MassTheory.MuonConditional.GoldenConeCount
 import QOU.MassTheory.MuonConditional.ParkFig8
 import QOU.MassTheory.MuonConditional.ReadoutRealQ
