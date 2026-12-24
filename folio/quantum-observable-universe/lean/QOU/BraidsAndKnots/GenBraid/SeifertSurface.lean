@@ -28,9 +28,13 @@ variable {n : ℕ} (w : BraidWord n)
 /-- The crossings of a braid word. -/
 def wordCrossings : Crossings n w.length where
   g s := (w.get s).gen.val
-  hg s := by have := (w.get s).gen.isLt; omega
+  h s := (w.get s).gen.val + 1
+  hgh s := Nat.lt_succ_self _
+  hh s := by have := (w.get s).gen.isLt; omega
   sg s := sgn s.isLt
   hsg s := by unfold sgn; split_ifs <;> simp
+  z _ := 0
+  hz _ := Or.inl ⟨rfl, rfl⟩
 
 lemma word_lo (s : Fin w.length) : (wordCrossings w).lo s = loIdx (w.get s).gen := rfl
 lemma word_hi (s : Fin w.length) : (wordCrossings w).hi s = hiIdx (w.get s).gen := rfl
@@ -47,6 +51,8 @@ lemma bd_strip (s : Fin w.length) (q : Fin n) (b : Fin 2) :
   have v : ∀ {a b c a' b' c' : ℝ}, a = a' → b = b' → c = c' → ![a, b, c] = ![a', b', c'] := by rintro _ _ _ _ _ _ rfl rfl rfl; rfl
   have hg : (D.g s : ℝ) = (w.get s).gen.val := rfl
   have hs : D.sg s = sgn s.isLt := rfl
+  have hd : (D.h s : ℝ) - D.g s = 1 := by show (((w.get s).gen.val + 1 : ℕ) : ℝ) - (w.get s).gen.val = 1; push_cast; ring
+  have hz : D.z s = 0 := rfl
   have slo : crossingSwap (w.get s) (loIdx (w.get s).gen) = D.hi s := by simp [crossingSwap, hD, word_hi]
   have shi : crossingSwap (w.get s) (hiIdx (w.get s).gen) = D.lo s := by simp [crossingSwap, hD, word_lo]
   have go : ∀ {x : Fin n × Fin (2 * w.length + 5)} {a c : Fin 8} {A B : ℝ × ℝ} {β : ℕ}, D.bd x = (D.loc s a, D.loc s c) →
@@ -56,7 +62,8 @@ lemma bd_strip (s : Fin w.length) (q : Fin n) (b : Fin 2) :
       (D.pos (D.bd x).1, D.pos (D.bd x).2) = (![(s.val : ℝ) + β / 2, A.1, A.2], ![(s.val : ℝ) + (β + 1) / 2, B.1, B.2]) := by
     rintro x a c _ _ β e h1 h2 rfl rfl
     rw [e]
-    simp only [Crossings.pos_loc, h1, h2, hg, hs]
+    simp only [Crossings.pos_loc, h1, h2, hd, hs, hz, one_mul, zero_mul, zero_add]
+    simp only [hg]
   by_cases h1 : q = loIdx (w.get s).gen
   · subst h1
     fin_cases b
@@ -187,10 +194,19 @@ theorem braidSurface_euler : (braidSurface w).euler = n - w.length := Crossings.
 
 /-- It is connected when every generator occurs. -/
 theorem braidSurface_connected (hn : 0 < n) (hw : ∀ i : Fin (n - 1), ∃ c ∈ w, c.gen = i) : (braidSurface w).Connected := by
-  refine Crossings.surface_connected _ hn fun g hg => ?_
-  obtain ⟨c, hc, h⟩ := hw ⟨g, by omega⟩
-  obtain ⟨s, rfl⟩ := List.get_of_mem hc
-  exact ⟨s, congrArg Fin.val h⟩
+  refine Crossings.surface_connected _ hn ?_
+  have key : ∀ (l : ℕ) (hl : l < n), Relation.EqvGen (fun a b => ∃ s, a = (wordCrossings w).lo s ∧ b = (wordCrossings w).hi s) ⟨l, hl⟩ ⟨0, hn⟩ := by
+    intro l
+    induction l with
+    | zero => exact fun _ => .refl _
+    | succ l ih =>
+      intro hl
+      obtain ⟨c, hc, h⟩ := hw ⟨l, by omega⟩
+      obtain ⟨s, rfl⟩ := List.get_of_mem hc
+      refine .trans _ _ _ (.symm _ _ (.rel _ _ ⟨s, ?_, ?_⟩)) (ih (by omega))
+      · exact Fin.ext (congrArg Fin.val h).symm
+      · exact Fin.ext (congrArg (fun x : Fin (n - 1) => x.val + 1) h).symm
+  exact fun l l' => .trans _ _ _ (key l l.2) (.symm _ _ (key l' l'.2))
 
 /-- **A bound for the genus of a closed braid.** -/
 theorem seifertGenus_closureLink_le (hn : 0 < n) (hw : ∀ i : Fin (n - 1), ∃ c ∈ w, c.gen = i) {g : ℕ}
