@@ -66,21 +66,24 @@ theorem proj_mem (h : IsInternal gr) (i : ι) (x : M) : proj h i x ∈ gr i := b
   · subst hij; rwa [proj_same h hx]
   · rw [proj_ne h hij hx]; exact zero_mem _
 
+/-- An element is the sum of its homogeneous parts. -/
+theorem exists_sum (h : IsInternal gr) (x : M) : ∃ s : Finset ι, x = ∑ i ∈ s, proj h i x := by
+  revert x
+  refine induction h ⟨∅, by simp⟩ ?_ ?_
+  · rintro x y ⟨s, hs⟩ ⟨t, ht⟩
+    have aux : ∀ (z : M) (s t : Finset ι), z = ∑ i ∈ s, proj h i z → z = ∑ i ∈ s ∪ t, proj h i z := by
+      intro z s t hz
+      refine hz.trans (Finset.sum_subset Finset.subset_union_left fun j _ hj => ?_)
+      rw [hz, map_sum]
+      refine Finset.sum_eq_zero fun i hi => proj_ne h ?_ (proj_mem h i z)
+      rintro rfl; exact hj hi
+    refine ⟨s ∪ t, ?_⟩
+    simp only [map_add, Finset.sum_add_distrib]
+    rw [← aux x s t hs, Finset.union_comm, ← aux y t s ht]
+  · intro i x hx; exact ⟨{i}, by rw [Finset.sum_singleton, proj_same h hx]⟩
+
 theorem eq_zero_of_proj (h : IsInternal gr) {x : M} (hx : ∀ i, proj h i x = 0) : x = 0 := by
-  have key : ∀ x : M, ∃ s : Finset ι, x = ∑ i ∈ s, proj h i x := by
-    refine induction h ⟨∅, by simp⟩ ?_ ?_
-    · rintro x y ⟨s, hs⟩ ⟨t, ht⟩
-      have aux : ∀ (z : M) (s t : Finset ι), z = ∑ i ∈ s, proj h i z → z = ∑ i ∈ s ∪ t, proj h i z := by
-        intro z s t hz
-        refine hz.trans (Finset.sum_subset Finset.subset_union_left fun j _ hj => ?_)
-        rw [hz, map_sum]
-        refine Finset.sum_eq_zero fun i hi => proj_ne h ?_ (proj_mem h i z)
-        rintro rfl; exact hj hi
-      refine ⟨s ∪ t, ?_⟩
-      simp only [map_add, Finset.sum_add_distrib]
-      rw [← aux x s t hs, Finset.union_comm, ← aux y t s ht]
-    · intro i x hx; exact ⟨{i}, by rw [Finset.sum_singleton, proj_same h hx]⟩
-  obtain ⟨s, hs⟩ := key x
+  obtain ⟨s, hs⟩ := exists_sum h x
   rw [hs]
   exact Finset.sum_eq_zero fun i _ => hx i
 
