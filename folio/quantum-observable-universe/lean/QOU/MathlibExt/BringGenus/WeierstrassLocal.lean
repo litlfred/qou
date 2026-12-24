@@ -66,7 +66,7 @@ end near
 
 section forms
 
-variable {F : Type*} [Field F] {k : Type*} [Field k] [Algebra k F] {ζ : k}
+variable {F : Type*} [CommRing F] [IsDomain F] {k : Type*} [Field k] [Algebra k F] {ζ : k}
   (hs : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) (h5 : (5 : k) ≠ 0)
 
 theorem cyclo_map (hs : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) :
