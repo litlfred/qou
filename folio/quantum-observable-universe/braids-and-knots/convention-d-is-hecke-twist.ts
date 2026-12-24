@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:convention-d-is-hecke-twist",
   title: "The two-row Markov parameter is the ribbon twist of the Hecke crossing",
   lean: { ref: "qou:QOU.ConventionDRibbon.convention_d_of_markov" },
-  uses: ["rem:exclusion-forces-convention-d", "conj:vacuum-ring-sqrt-q", "prop:temperley-lieb-sum-open-xxz-chain"],
+  uses: ["rem:exclusion-forces-convention-d", "thm:vacuum-ring-sqrt-q", "prop:temperley-lieb-sum-open-xxz-chain"],
   cites: ["turaev1994", "kassel1995", "jones1985", "goodman-delaharpe-jones1989"],
   tags: ["two-row-markov-trace", "ribbon", "twist", "markov-trace", "temperley-lieb", "vacuum-ring", "ring-first"],
   authorNotes: [
