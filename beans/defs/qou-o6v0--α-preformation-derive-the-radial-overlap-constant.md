@@ -9,7 +9,7 @@ tags:
     - alpha-decay
     - compute-accuracy
 created_at: 2026-12-20T11:05:53Z
-updated_at: 2026-12-22T11:56:13Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-myts
 ---
 
@@ -19,3 +19,7 @@ _2026-12-22T11:53:56Z_ — Claimed by claude/project-thread-y44opg (drain round 
 
 ## 2026-12-22 — duplicate merge (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Duplicate `qou-s3mt` merged in and scrapped.** Its body is the same as this bean's up to wording (quoted on `qou-s3mt`), and it had no notes beyond its claim. This is the one bean for the question, as `qou-q0gw` line 67 names it. Released to `todo`.
+
+## Progress 2026-12-24T14:25:28Z (PR #18656 merged; kept open)
+
+- **PR #18656** (`39fabd5f89`, MERGED, closes #18655): landed norm operator (`AlphaNormOperator`/`AlphaPauliWeight`) and `212Po` shortfall split; absolute radial-overlap constant `kappa` remains open.

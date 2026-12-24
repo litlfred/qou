@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:40:00Z
-updated_at: 2026-12-24T13:18:09Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-5vkl
 ---
 
@@ -428,3 +428,9 @@ Cross-checked open `todo`/`in-progress` beans (1,582 total; 211 high/critical; 9
 - **Tooling PR #18856** (OPEN, Ready, `antigravity/bstl-7ko6-beans-tooling-2026-12-24`): adds GitHub Compare API shallow-clone ancestry fallback and clause-scoped `OPEN_CAVEAT_RE` matching in `scripts/close-merged-pr-beans.py` (22/22 `--selftest`), and accelerates `scripts/check-beans.sh` (`>10m -> ~4.3s` across 8,192 bean files).
 - **11 verified leaf beans closed:** `qou-7ko6` (#18478 `0b207bbe24b` + live `schemas/lean-packages.ts`), `qou-yh62` (#18774 `7ab6766599`), `qou-dkt3` (#18705/#18817 `d8584f17d3`), `qou-vp34` (#18838 `61960b8c24`), `qou-cdhk` (#18684/#18759 `c80708b265`), `qou-vfmg` (#18717/#18767 `a4dd73c778`), `qou-hc2l` (#18723/#18769 `90a6a0b988`), `qou-3egm` (#18616/#18769 `90a6a0b988`), `qou-a3lh` (#18635 `c14cb8019e`), `qou-slck` (#18799 `02dc713b37`), `qou-x2ob` (#18840 `58b4cdf8e1`, subsumes #18823).
 - **Intentionally kept open:** `qou-hysr` (paper text #18769 merged, but linear independence / item 3 refs open), `qou-djv9` (PR #18818 only rules out scalar Helmholtz; Done-when unmet), `qou-28qh` (knot half still open), plus multi-wave trackers (`qou-sdx7`, `qou-sdx10`, `qou-6irj`, `qou-vn63`, `qou-bstl`).
+
+## Post-merge audit sweep #3 2026-12-24T14:25:28Z (37 PRs merged since 2026-12-24T13:15Z; #18856 & #18861 merged)
+
+- **Tooling PRs:** `#18856` (`52cd3e632d9`, MERGED — shallow-clone compare fallback & clause-scoped caveats in `close-merged-pr-beans.py`; accelerated `check-beans.sh`), `#18861` (`8466a96a916`, MERGED — Unicode `𝓕` under `open FourierTransform` in `transcendental-per-theorem-audit.py`), `#18863` (OPEN, Ready — KMS witness refresh + `ACCURACY.md` 3-hash sync unblocking site publish).
+- **5 verified leaf beans closed:** `qou-brx1` (#18783 `05c81ac6097`), `qou-rsff` (#18783 `05c81ac6097`), `qou-gw12` (#18740 `88d58c68f2f`), `qou-kf23` (#18738 `0eb32d229cc`), `qou-pw9z` (#18378 `341a611fc87`).
+- **Intentionally kept open (conservative guards):** `qou-vn63` (`em_linking_invariant_scoping.py` 7% shift), `qou-o6v0` (`kappa` still open after #18656), `qou-wbd3` (`Keep these 17` ruling row still absent from `main` `owner-rulings.md`), `qou-fbrh`/`qou-tnz7`/`qou-dr17`/`qou-w4la` (batch-1 / partial drains), `qou-af5p`/`qou-ii93`/`qou-x5zq`/`qou-cojh`/`qou-v0gn` (conjectures explicitly kept open), plus multi-wave trackers (`qou-sdx10`, `qou-sdx7`, `qou-6irj`, `qou-bstl`).

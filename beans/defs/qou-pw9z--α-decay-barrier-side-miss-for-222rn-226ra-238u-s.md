@@ -2,14 +2,14 @@
 # qou-pw9z
 $schema: bean/1.0.0
 title: 'α decay: barrier-side miss for 222Rn, 226Ra, 238U (S_req > 1; no preformation S ≤ 1 closes it)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - alpha-decay
     - compute-accuracy
 created_at: 2026-12-20T11:06:00Z
-updated_at: 2026-12-22T11:56:26Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-myts
 ---
 
@@ -34,3 +34,7 @@ Reported by that thread at a9c6aeb7a1 on claude/project-thread-geojmh:
 * Assault time (preregistered): with the Pauli minimum of 22 oscillator quanta, 238U goes to -0.552 dex, and none of the six emitters needs S > 1.
 * Cost: the 1/20 preformation rule for 210Po, which agreed to 0.044 dex, is then 0.74 dex too short. S is still not derived (bean qou-o6v0).
 The barrier-side miss is explained under these assumptions. Left open; close or keep when that thread's PR lands.
+
+## Closed 2026-12-24T14:25:28Z (post-merge bean hygiene sweep #3, qou-bstl)
+
+Completed via merged PR #18378 (`341a611fc87`, closes #18377, DR-2609): barrier integral (`CoulombBarrierArc`/`CoulombBarrierReal`), radius determination, and four table-row fixes landed on `origin/main`; none of the six emitters requires `S > 1` (absolute preformation derivation remains tracked on `qou-o6v0`).

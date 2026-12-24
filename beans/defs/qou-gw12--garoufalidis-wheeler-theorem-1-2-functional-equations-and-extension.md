@@ -2,14 +2,14 @@
 # qou-gw12
 $schema: bean/1.0.0
 title: 'Garoufalidis-Wheeler Theorem 1.2, parts (b) and (c): the functional equations and the extension of a cocycle'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T07:20:00Z
-updated_at: 2026-12-24T07:50:00Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-5vkl
 ---
 
@@ -60,3 +60,7 @@ I read `gw_theorem_1_2_bc` again (sha256 prefix adde64bcd90f) with `TwistedCocyc
 Reader: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
 
 2026-12-24: PR 18740 is ready and with the merge steward, head 2eeca4838f. Lane R5-N7, session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
+
+## Closed 2026-12-24T14:25:28Z (post-merge bean hygiene sweep #3, qou-bstl)
+
+Completed via merged PR #18740 (`88d58c68f2f`, closes #18739): Garoufalidis-Wheeler Theorem 1.2 parts (b) and (c) (`gw_theorem_1_2_bc`) proved, repaired, second-reader signed, and landed on `origin/main`.

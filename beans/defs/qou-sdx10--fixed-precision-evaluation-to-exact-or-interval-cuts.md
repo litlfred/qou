@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-24T13:18:09Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-sdx0
 ---
 
@@ -127,3 +127,11 @@ _2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a34081
 - **PR #18851** (`38e55a23c5`, MERGED): Batch 89 — 10 precision sites across 9 `probes/[h-p]*` scripts.
 - **PR #18852** (`b6a27999a4`, MERGED): Batch 90 — final 2 `qbeta/` H_12 scripts + 3 probes.
 - **PR #18854** (OPEN, Ready): Batch 91 — pure-precision hits & acceleration of 5 heavy probes (`qbeta_5two` & `[r-z]*`).
+
+## Progress 2026-12-24T14:25:28Z (PRs #18854, #18857-#18860 merged)
+
+- **PR #18854** (`508ed2aaaa1`, MERGED): Batch 91 — pure-precision hits & 5 heavy probe accelerations (`qbeta_5two` & `[r-z]*`).
+- **PR #18857** (`6543606176b`, MERGED): Batch 94 — final `probes/q*` heavy tail.
+- **PR #18858** (`ce603844ae0`, MERGED): Batch 87 — multi-category final boss & `k4_colour_tower_slots_k2_probe` speedup.
+- **PR #18859** (`fecac915bac`, MERGED): Batch 92 — final root `computations/*.py` heavy tail & exact TL/branching speedups.
+- **PR #18860** (`4d1354b7abf`, MERGED): Batch 85 — `mp.dps` scoping across 6 heavy `probes/[a-g]*` scripts.

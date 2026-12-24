@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-24T13:18:09Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-sdx0
 ---
 
@@ -42,3 +42,7 @@ _2026-12-22T21:41:00Z_ — Batch 4 READY PR #17673 (Refs #17640, head `d99767719
 
 - **PR #18848** (`d418f305ec`, MERGED): drained 14 non-exact hits & accelerated 5 heavy scripts (`qou-sdx7`/`qou-sdx9`).
 - **PR #18853** (OPEN, Ready): Batch 5 — drains heavy literal and truncation sites across 3 scripts (12 hits -> 0).
+
+## Progress 2026-12-24T14:25:28Z (PR #18853 merged)
+
+- **PR #18853** (`05315b7fb4a`, MERGED): Batch 5 — drained 12 heavy literal and truncation sites -> 0 across 3 scripts (`qou-sdx7`/`qou-sdx9`).

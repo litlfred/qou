@@ -2,7 +2,7 @@
 # qou-kf23
 $schema: bean/1.0.0
 title: 'Kauffman 1987 Lemma 2.3: the bracket state sum on a bigon, and the second Reidemeister move'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T06:09:58Z
-updated_at: 2026-12-24T06:21:44Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-sfms
 ---
 
@@ -28,3 +28,7 @@ Isaev-Ogievetsky, Nguyen-Tran). No scored value uses the result.
 ## Progress 2026-12-24
 
 Proved: `KauffmanStateBracket.kauffman_lemma_2_3`. PR #18738, head 44639a3fa4, with the merge steward. Close when it merges.
+
+## Closed 2026-12-24T14:25:28Z (post-merge bean hygiene sweep #3, qou-bstl)
+
+Completed via merged PR #18738 (`0eb32d229cc`): `KauffmanStateBracket.kauffman_lemma_2_3` and three locator fixes landed on `origin/main`.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:06:29Z
-updated_at: 2026-12-24T13:18:09Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-5vkl
 ---
 
@@ -60,3 +60,7 @@ The ruling of 2026-12-22 22:07:01Z ("Refresh, work items for bugs") covers moves
 
 - **PR #18855** (OPEN, Ready, `antigravity/vn63-stale-b-population`): stamps 15 baseline-grandfathered producers (`qou-6irj`) and records the complete `qou-vn63` forensic triage.
 - **Forensic finding (Worker 12):** 0 stale PRIMARY B-population producers remain; the only moved producer is `em_linking_invariant_scoping.py` (7% Coulomb value shift).
+
+## Progress 2026-12-24T14:25:28Z (PR #18855 merged; kept open for sole moved producer)
+
+- **PR #18855** (`eedceeee4d6`, MERGED): landed full `qou-vn63` forensic triage — 0 stale PRIMARY B-population producers remain; kept open solely to dispose of `em_linking_invariant_scoping.py` (7% Coulomb value shift).

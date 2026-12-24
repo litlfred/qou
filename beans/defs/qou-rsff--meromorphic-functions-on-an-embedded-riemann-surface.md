@@ -2,14 +2,14 @@
 # qou-rsff
 $schema: bean/1.0.0
 title: 'The meromorphic functions on the Riemann surface of Bring''s curve are its function field'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T06:45:00Z
-updated_at: 2026-12-24T07:50:00Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-5vkl
 ---
 
@@ -59,3 +59,7 @@ Reader: Claude, thread "Prove cited formal-group results in Lean", session_01Qmm
 The reader's five points are done: `IsCanonical.isPrincipal_sub`, the labels of 4.1 and 5.12, the docstrings, the existence of the surface (qou-brx1). GitHub issue: https://github.com/litlfred/qou/issues/18743. Branch `claude/meromorphic-functions-bring-surface-g0novz`, built on #18715, not pushed: five files on fields of functions need entries in the base-ring and pre-transcription lists, and the owner has a card for that.
 
 2026-12-24: PR 18783 is open (draft), approved by litlfred on a card at 07:33Z with five exception entries. Lane R5-N7, session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
+
+## Closed 2026-12-24T14:25:28Z (post-merge bean hygiene sweep #3, qou-bstl)
+
+Completed via merged PR #18783 (`05c81ac6097`, closes #18743, owner-approved 2026-12-24T07:33Z): all five second-reader points addressed (`IsCanonical.isPrincipal_sub`, table 4.1 & 5.12 labels, docstrings, surface existence `qou-brx1`) and landed on `origin/main`.

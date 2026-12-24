@@ -2,14 +2,14 @@
 # qou-brx1
 $schema: bean/1.0.0
 title: 'The Riemann surface of Bring''s curve exists: smooth projective curves as compact Riemann surfaces'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T07:25:00Z
-updated_at: 2026-12-24T07:50:00Z
+updated_at: 2026-12-24T14:25:28Z
 parent: qou-5vkl
 ---
 
@@ -43,3 +43,7 @@ Signed, for BringSurfaceExists 48933b50a22b, SmoothProjectiveCurve f0d8a855b0c8,
 Compiled here on main a63cb6210b: `exists_surface` and `isConnected_of_function` with everything they import (12 files); axioms propext, Classical.choice, Quot.sound. Not compiled here: `BringSurfaceExists` and its import chain of 250 files, for which I rely on the author's build.
 
 2026-12-24: PR 18783 is open (draft); the statements are signed by the second reader. Lane R5-N7, session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
+
+## Closed 2026-12-24T14:25:28Z (post-merge bean hygiene sweep #3, qou-bstl)
+
+Completed via merged PR #18783 (`05c81ac6097`, closes #18743, owner-approved 2026-12-24T07:33Z): `exists_bring_surface` and `ProjectiveZeros.exists_surface` proved in Lean, second-reader signed, and landed on `origin/main`.
