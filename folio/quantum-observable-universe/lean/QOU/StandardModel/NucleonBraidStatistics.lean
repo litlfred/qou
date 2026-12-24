@@ -19,9 +19,6 @@ The second part reads the static couplings of the symmetric nucleon.
 * The skew state has axial coupling `-2/([3] - 1)` (`skew_axial_over_charge`), of the wrong sign.
 * With each moment read per unit of conserved charge, the moment ratio is
   `(4 [3]² - [3] + 3)/(-(2 [3]² + [3] + 3))`, which is `-3/2` at `q = 1` (`moment_ratio`).
-* A quark with probability `p` of being in the component with one unit of orbital spin has its axial
-  coupling multiplied by `1 - p [2]²/[3]`. This equals the closure weight `[3]/[2]²` exactly when
-  `p [2]⁴ = [3]` (`depletion_iff_orbital_probability`).
 -/
 
 set_option autoImplicit false
@@ -166,22 +163,5 @@ theorem moment_ratio (t g r : R) (hg : g * (t * (t - 1)) = t ^ 2 + 1)
     (hr : r * (1 - 3 * g) = 1 + 3 * g) :
     r * (-(2 * t ^ 2 + t + 3)) = 4 * t ^ 2 - t + 3 := by
   linear_combination (t * (t - 1)) * hr + 3 * (r + 1) * hg
-
-/-- **Depletion as an orbital probability.** Let a quark have probability `p` of being in the
-component where its spin is coupled to one unit of orbital spin, whose axial element is `-1/[3]` of
-the free one. Its axial coupling is then `d` with `d [3] = (1 - p) [3] - p`, and `d` is the closure
-weight `[3]/[2]²` iff `p [2]⁴ = [3]`. -/
-theorem depletion_iff_orbital_probability (q : Rˣ) (p d : R)
-    (h3 : IsUnit (three q)) (hd : d * three q = (1 - p) * three q - p) :
-    d * two q ^ 2 = three q ↔ p * two q ^ 4 = three q := by
-  have ht : two q ^ 2 = three q + 1 := two_sq q
-  have ht4 : two q ^ 4 = (three q + 1) ^ 2 := by rw [← ht]; ring
-  rw [ht, ht4]
-  constructor
-  · intro h
-    linear_combination (three q + 1) * hd - three q * h
-  · intro h
-    apply h3.mul_left_cancel
-    linear_combination (three q + 1) * hd - h
 
 end QOU.StandardModel.NucleonBraidStatistics

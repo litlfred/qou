@@ -1,4 +1,4 @@
-# Weak couplings: what the remaining gaps reduce to (gap 12, qou-wk5c)
+# Weak couplings: what follows from stated assumptions, and what does not (gap 12, qou-wk5c)
 
 Continues [the premises note](2026-12-24-weak-coupling-premises.md) and corrects its section 4 (see section 2 below).
 No scored value, paper text or conjecture changes. The formulas were derived by hand and compared with the measured
@@ -13,7 +13,7 @@ Exact check: [`statistics_check.py`](../../computations/probes/nucleon_covariant
 |---|---|---|
 | Mirror braid statistics | postulate | forced, for generic q, once the spin-flavour part is symmetric |
 | Magnetic operator | undeformed operator, assumed | a reading without conventions: moments per unit of conserved charge |
-| Depletion [3]/[2]^2 | an assumed weight | one probability p, equivalently p = [3]/[2]^4; p itself is not derived |
+| Factor [3]/[2]^2 in g_A | an assumed weight | not derived; the assumptions below already fix g_A without it |
 | Mixing steps | open | still open; equal steps in a sector are excluded |
 
 ## 1. Statistics: opposite braiding is forced
@@ -52,23 +52,20 @@ The signed errors follow the scored row's convention. The reading is better foun
 the isoscalar moment is normalised by the total spin, and that u and d have magnetons in the ratio of their charges.
 Closing the row needs a further effect: a different u and d magneton, or two-strand currents.
 
-## 3. The depletion is one probability
+## 3. The axial coupling that the assumptions give is 1.650
 
-Closure-channel weights cannot give it. Weighting both currents alike cancels in g_A/g_V; weighting each by the
-channel of its own spin (0 for the charge, 1 for the axial current) gives the ratio [3], not [3]/[2]^2.
+Assumptions:
 
-A mechanism that lowers g_A and leaves the charge alone is orbital motion. A spin-1/2 coupled to one unit of orbital
-spin, with total 1/2, has axial element -1/[3] of the free one, the same number as in the nucleon calculation. If a
-quark has probability p of being in that component, then
+1. The nucleon is three strands, each with spin 1/2 and isospin 1/2, with total spin 1/2 and isospin 1/2.
+2. Colour is totally antisymmetric and the whole state is fermionic. Section 1 then fixes the braiding, and the state
+   is unique (`mirror_fixed_unique`).
+3. The axial and isospin currents are covariant operators on one strand, at the same q, and g_A is their ratio.
 
-g_A/g_V = g (1 - p [2]^2/[3]),
+These fix g_A = ([3]^2+1)/([3]([3]-1)), which is **1.65007 at q0, +30.6 % from the lattice value 1.263**. No parameter
+is left. None of the three assumptions is derived from the postulates here.
 
-and this factor is [3]/[2]^2 **exactly when p = [3]/[2]^4** (`depletion_iff_orbital_probability`), 3/16 at q = 1.
-
-- The ratio of moments does not feel p if every quark has the same magnetic factor. So the axial coupling and the
-  moments can carry different weights, and the result that one weight cannot serve both rows is no longer an obstacle.
-- p is a property of the quark's wave function. The model does not give it, and I found no derivation of
-  [3]/[2]^4. This is a restatement with a physical meaning, not a closure.
+The scored row multiplies 5/3 by [3]/[2]^2. That factor does not follow from these assumptions. It would need a
+different current or a different state, and none is proposed: looking for an expression equal to it would be a fit.
 
 ## 4. Mixing: equal steps are excluded
 
@@ -80,19 +77,12 @@ the standard texture is the ratios of quark masses, and those are not derived (q
 
 The pure-q0 steps of the paper's CKM comparison (|V_us| = 0.2203) are labelled Selected and are not a derivation.
 
-## 5. What full closure still needs
+## 5. What is not derived
 
-1. **p**, the orbital probability of a quark in the nucleon: a bound-state wave function for the three strands.
-2. **The generation steps**, equivalently m_d/m_s and m_u/m_c, and a coupling that distinguishes the generations.
-3. **The u to d magneton ratio** or two-strand currents, for the last 3 % of the moment ratio.
-
-None of these follows from the braid algebra of three strands used here. Each needs a dynamical input: 1 and 3 from the
-quark wave function, 2 from the quark mass problem.
+1. The three assumptions of section 3, and any reason for the factor [3]/[2]^2.
+2. The two steps of the mixing texture, so |V_us| and |V_ud|. A rule has to distinguish the generations.
+3. Why u and d have magnetons in the ratio of their charges, and any two-strand current.
 
 ## Literature
-- [Myhrer and Thomas, arXiv:0709.4067](https://arxiv.org/abs/0709.4067): the lower component of a confined quark is a
-  p-wave with reversed spin. For a massless quark in the bag model the factor is about 0.65, which lowers g_A to about
-  1.09. That is p of about 0.26 at q = 1, against 3/16 = 0.19 here. So a known model gives this mechanism with a
-  different p.
 - Quark-model reduction of g_A by relativistic spin effects: Brodsky and Schlumpf 1994 (`brodsky-schlumpf1994`).
 - Texture mixing from mass ratios: Gatto, Sartori and Tonin 1968 (`gatto-sartori-tonin1968`).
