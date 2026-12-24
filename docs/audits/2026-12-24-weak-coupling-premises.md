@@ -77,6 +77,9 @@ sector. For two generations (`mixing_two_generation`):
 
 ## 4. The magnetic moments exclude the covariant operator
 
+*Corrected the same day: this holds only for elements read as absolute numbers. Read per unit of isospin charge, the
+convention drops out; see [the remaining gaps](2026-12-24-weak-coupling-remaining-gaps.md), section 2.*
+
 Take the isovector moment to be the same covariant operator, and fix the charge operator by the nucleon charges 1
 and 0. Then mu_p/mu_n = (1 + 3 q^(-2) g)/(1 - 3 g), and the opposite coproduct has q^2 in place of q^(-2). At q0
 these are -1.270 and -1.797 (measured -1.4599). The answer depends on a convention with no physical meaning, because

@@ -10,6 +10,9 @@ leading order exactly when `a² + b² = (h/[2])²`, so the two conjectures share
 
 `splitting_lowers_mixing` says how the angle depends on the split: at fixed `X = a² + b² ≤ 4`, a
 nonzero step in both sectors only lowers `|V_us|²`. The single-sector rotation is the maximum.
+
+`equal_steps_equal_moduli` rules out one source of the steps: a coupling that gives every
+nearest-neighbour hop of a sector the same size forces `|V_us| = |V_cb|`.
 -/
 
 set_option autoImplicit false
@@ -29,6 +32,22 @@ theorem mixing_two_generation (a b : R) :
   rw [(ckm_v12_and_v13_exact_entries (⟨0, a⟩ : CkmGauss R) ⟨0, 0⟩ ⟨b, 0⟩ ⟨0, 0⟩).1]
   simp only [CkmGauss.normSq, CkmGauss.sub, CkmGauss.scaleReal, CkmGauss.mul, CkmGauss.conj]
   ring
+
+/-- **Equal steps force `|V_us| = |V_cb|`.** If each sector uses the same step between generations
+1, 2 and between generations 2, 3 (any complex steps `w` up and `z` down), the four nearest-neighbour
+moduli agree. -/
+theorem equal_steps_equal_moduli (w z : CkmGauss R) :
+    let V := ckmTwoSectorNumer w w z z
+    CkmGauss.normSq V.a12 = CkmGauss.normSq V.a23 ∧
+      CkmGauss.normSq V.a12 = CkmGauss.normSq V.a21 ∧
+      CkmGauss.normSq V.a12 = CkmGauss.normSq V.a32 := by
+  obtain ⟨w1, w2⟩ := w
+  obtain ⟨z1, z2⟩ := z
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp only [ckmTwoSectorNumer, cayleySectorNumer, CkmMat3.mul, CkmMat3.sum3,
+      CkmMat3.conjTranspose, CkmGauss.normSq, CkmGauss.ofReal, CkmGauss.scaleReal, CkmGauss.mul,
+      CkmGauss.add, CkmGauss.conj] <;>
+    ring
 
 end Ring
 
