@@ -107,6 +107,7 @@ import BraidKnotOctonion.HeckeWedderburnGeneral
 import BraidKnotOctonion.LevelOneKLRHecke
 import BraidKnotOctonion.ConfinementLevelOfBraids
 import MathlibExt.CrystalBase
+import MathlibExt.MisraMiwa.FockSpace
 import MathlibExt.FoxCalculusClosedBraid
 import MathlibExt.KLR.Grading
 import MathlibExt.KLR.LevelOneRelations
