@@ -32,7 +32,7 @@ section UnifiedGaugeFixedPoint
 
 
 /-- **Specialization to the Electroweak Sector (`s = ewLoopSign`, `G = 6`, `c_loop = (ewHbarQ q)²`)**:
-At `s = ewLoopSign` (`+1`, owner ruling 2026-12-19), `T_tree = ewDressedTreeComplexity q`, `G = ewSeifertGenusSum = 6`, and
+At `s = ewLoopSign` (`-1`, owner ruling 2026-12-24 22:35Z, custodial closure), `T_tree = ewDressedTreeComplexity q`, `G = ewSeifertGenusSum = 6`, and
 `c_loop = (ewHbarQ q)²`, `IsUnifiedBringFixedPoint` coincides with
 `IsElectroweakVevFixedPoint q α_v` of `QOU.StandardModel.ElectroweakBringSchwingerBridge`. -/
 theorem unified_specializes_to_ew_fixed_point (q α_v : ℝ) (hqsub : q - q⁻¹ ≠ 0) :
