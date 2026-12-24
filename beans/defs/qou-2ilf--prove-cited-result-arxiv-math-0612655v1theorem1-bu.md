@@ -42,3 +42,5 @@ First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commuta
 2026-12-24: second piece in PR #18584, on top of #18575: MathlibExt/ThreeSymmetricSkew.lean, the real forms (skew elements of an algebra with an involution) and the patterns of SU(3)/T² and Sp(2)/U(1)Sp(1) from idempotents. Next: check the hypotheses for M₃(ℂ) and M₂(ℍ) (matrix-use ratchet: no new file may use Matrix, so this needs a basis-free form or a ruling), then G₂/SU(3) through derivations of the octonions, then uniqueness (Props 2.5, 3.2, 3.3, Cor. 4.3).
 
 2026-12-24: PRs #18575 and #18584 merged. Third piece in PR #18638: MathlibExt/ThreeSymmetricUnique.lean, the metric is unique up to scale once it is diagonal on the three parts (flag algebra). Left there: Schur for the torus, and uniqueness of J.
+
+2026-12-24: PR #18638 merged. Fourth piece in PR #18801: MathlibExt/ThreeSymmetricComplex.lean, uniqueness of metric and J together for the flag algebra, among the structures that are cᵢ g and ±K on the three parts. Left there: Schur for the torus. Next: matrix examples, G₂/SU(3), Lemma 5.1, manifolds.
