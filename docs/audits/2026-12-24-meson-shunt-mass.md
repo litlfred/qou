@@ -11,7 +11,7 @@ Notation: `p0, pp, kp, k0` are the squared masses of π⁰, π⁺, K⁺, K⁰; `
 |---|---|---|
 | Two assumptions (bar-even mass, mass squared) | **Reduced to one premise**: a strand weight is a shunt of the aether operator `-Δ + m²` | `rest_mode_iff`, `mass_sq_even` |
 | Photon, kaon and pion shares | **Derived under that premise**: share 1, neutral mesons not shifted, π⁺ and π⁻ alike | `laws_of_shunts`, `defect_neutral`, `defect_conj` |
-| Photon, size of the shift | **Open.** Reduced to one number, the mean square phase of the photon on an edge | `shift_quadratic` |
+| Photon, size of the shift | **Open.** Reduced to one number, the mean square phase of the photon on an edge | `shift_quadratic`, `resonance_factor` |
 | Strange weight | **Not determined** by the operator. **Conditional** on the Georgi–Jarlskog locks it gives one relation | `strange_free`, `strange_iff`, `locks_ratio` |
 
 ## Literature
@@ -56,6 +56,11 @@ The twist of total charge `Q` is `U^Q`, because the twists of the two strands mu
   in the photon and goes with `Q²`. A vertex of first order in the photon cannot give it.
 - `E(γ)` is the photon's mean square phase on an edge. It needs the photon propagator at one edge, in units of the mass
   scale. The corpus does not derive it, so the difference between the charged and neutral pion is **not** derived here.
+- A point-like pair gives no scale for `E(γ)`. In the classical sum rule the scale comes from the resonances: with one
+  vector and one axial resonance and two sum rules as **hypotheses**, the photon average is cut off by
+  `V A / ((Q + V)(Q + A))` (`resonance_factor`), and `f_V² = 2F²` gives `A = 2V` (`axial_twice_vector`). `F` cancels. The
+  shift is then `(3α/2π) log 2 · m_ρ²`, by the cited integral, which is not formalised here. The model derives neither the
+  sum rules nor the rho mass.
 
 ## 3. The strange weight
 
@@ -80,6 +85,7 @@ PDG masses, `q₀` from the proton.
 | `S`, classical 9 | 22.97 | same | shown for reference |
 | K⁺ from K⁰, π⁺ and `S = 22.32` | 495.84 MeV | 493.68 MeV | +0.44 % |
 | K⁰ − K⁺ from the same | 1.77 MeV | 3.93 MeV | 55 % low |
+| Pion shift, resonance hypotheses, measured `m_ρ` | 1452 MeV² | 1261 MeV² | +15 %; conditional, not a model value |
 | `m_u/m_d` if the core also holds | 0.859 | 0.559 at share 1; 0.495 at share 1.79 | the two do not fit together |
 
 The 0.44 % is not a success. The K⁺ row starts from the measured K⁰, so the kaon splitting is the test, and it fails by
@@ -87,7 +93,8 @@ The 0.44 % is not a success. The K⁺ row starts from the measured K⁰, so the 
 
 ## What is left
 
-1. The photon's mean square phase on an edge, in mass units. It gives the pion splitting.
+1. The photon's mean square phase on an edge, in mass units. It gives the pion splitting. By the classical
+   route this means the rho mass and the two sum rules.
 2. The correction to equal shares. It is about 0.8 of the pion splitting in nature and zero in this model.
 3. A derivation of the Georgi–Jarlskog locks, or another source for `S`. As it stands, the one in the paper is 10 to 15 %
    high.

@@ -28,6 +28,8 @@ has the same trace on either strand, so the traced mass is `B (m_a + m_b)` at `q
 * `defect_conj`: a pair and its antiparticle are shifted equally.
 * `twist_pow`, `shift_quadratic`: averaged over the photon, the shift is `-Q² E(γ)`, with `γ` the
   divided square of the phase on an edge. `E(γ)` is not derived.
+* `resonance_factor`, `axial_twice_vector`: two sum rules, taken as hypotheses, cut the average off
+  at the resonance masses.
 * `shunts_realised`: the hypotheses of `laws_of_shunts` hold in an example.
 * `laws_of_shunts`: the four mesons satisfy the mass laws with kaon share `ε = 1`.
 
@@ -235,6 +237,22 @@ theorem shift_quadratic {A R : Type*} [CommRing A] [CommRing R] (E : A →+ R) (
     rw [twist_pow θ γ h1 h2 h3]; simp only [nsmul_eq_mul]; push_cast; ring
   rw [e, map_neg, map_add, map_nsmul, map_nsmul, hE, smul_zero, zero_add, nsmul_eq_mul]
   push_cast; ring
+
+/-- **What makes the photon average finite.** `fV`, `fA` are the squared couplings and `V`, `A` the
+squared masses of one vector and one axial resonance, `F` the squared pion constant, `Q` the squared
+photon momentum. The two sum rules `fV - fA = F` and `fV V = fA A` leave only the factor
+`F V A / ((Q + V)(Q + A))`, stated with the denominators cleared. Hypotheses, not derived. -/
+theorem resonance_factor {R : Type*} [CommRing R] (F fV fA V A Q : R) (h1 : fV - fA = F)
+    (h2 : fV * V = fA * A) :
+    F * ((Q + V) * (Q + A)) - fV * (Q * (Q + A)) + fA * (Q * (Q + V)) = F * (V * A) := by
+  linear_combination (-(Q * (Q + V + A))) * h1 + Q * h2
+
+/-- With `fV = 2 F` in addition, the axial resonance has twice the squared mass of the vector one. -/
+theorem axial_twice_vector {R : Type*} [CommRing R] (F fV fA V A : R) (h1 : fV - fA = F)
+    (h2 : fV * V = fA * A) (h3 : fV = 2 * F) : F * A = F * (2 * V) := by
+  have h4 : fA = F := by linear_combination h3 - h1
+  rw [h4, h3] at h2
+  linear_combination -h2
 
 end Photon
 
