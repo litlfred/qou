@@ -12489,3 +12489,4 @@ import QOU.StandardModel.BringCurveCKMHierarchy
 import QOU.StandardModel.YukawaGenerationSplittingBridge
 import QOU.Nuclear.CantedIsovectorRmfBindingCollapse
 import QOU.Nuclear.RelativisticMeanFieldMagicNumbers
+import QOU.StandardModel.NPTwoSectorPathwayA
