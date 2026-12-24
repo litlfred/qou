@@ -2,7 +2,7 @@
 # qou-hc2l
 $schema: bean/1.0.0
 title: 'Point Hecke blocks whose cited input is now proved on main at the Lean (seminormal irreducibility, Wedderburn blocks, seminormal σ action)'
-status: todo
+status: in-progress
 type: task
 parent: qou-1oif
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T18:50:00Z
-updated_at: 2026-12-22T21:51:00Z
+updated_at: 2026-12-24T05:05:14Z
 related: [qou-ihy2]
 ---
 
@@ -30,3 +30,6 @@ Each: a Lean bridge lemma in the block's sibling if the statement needs it, then
 2026-12-22 19:1xZ SCOPE (knot-indexed-convolution-grid-hoefsmit, left todo): ratData = hoefsmitData qX (coupling c_ρ = q⁻¹ + a_ρ, QOU/BraidsAndKnots/SeminormalGeneral). HeckeTemperleyLieb/SeminormalBridge.seminormalRepEndOf_eq_conj identifies seminormalRepEndOf with SeminormalGeneral.seminormalRep (seminormalRepData …), whose coupling is offDiag. The two couplings have the same products c(ρ)c(−ρ) = 1 + a(ρ)a(−ρ), so the reps should be conjugate by a diagonal rescaling, but that rescaling needs a consistent choice along the swap graph of SYT(λ) (a cocycle argument, using the braid relations). Estimated 1–2 days, not hours. Once it exists, irreducibility of ratData's rep follows from seminormalRepEndOf_surjective. The block's statement (trace ∈ ℚ(q)) does not depend on it; only the proof's identification with χ_λ does.
 
 2026-12-22 21:50Z: H3 item merged (PR #17608). Claim released; the knot-indexed bridge (scoped above) is the remaining item.
+
+## 2026-12-24 last item proved
+Thread "Clear stalled milestone items, part 2". Issue #18722, PR #18723 (Lean only). PROVED over any commutative ring with q and all 1 - q^m, m != 0, units: seminormalRep D mu m is onto the endomorphisms, with the character of shape mu, for every SeminormalData D, so for Hoefsmit's coupling and for ratData over Q(q) (BraidKnotOctonion/SeminormalCouplingFree.lean). No cocycle argument is needed: the rescaling is a product over all pairs of entries. Open: the proof text of prop:knot-indexed-convolution-grid-hoefsmit still cites hoefsmit1974 for this step; changing it needs the owner's card. Close after that and the merge.
