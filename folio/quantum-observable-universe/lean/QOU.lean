@@ -2156,7 +2156,6 @@ import QOU.Core.PL.VertexFunction
 import QOU.Core.PauliRadialSplit
 import QOU.Core.PLParamGeneric
 import QOU.Core.PLSampleGeneric
-import QOU.Core.PLSampleInjective
 import QOU.Core.PLSampleTimes
 import QOU.Core.PadicNatDensity
 import QOU.Core.PeriodConjectureCuts
@@ -4661,6 +4660,7 @@ import QOU.BraidsAndKnots.GenBraid.MoveVertex
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollCones
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollSimple
 import BraidKnotOctonion.Topology.PL.PieceInjectiveOfSimple
+import BraidKnotOctonion.Topology.PL.SampleInjective
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollGraded
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollRefine
 import QOU.Transcendental.BraidKnotOctonion.Braiding.UnrollPassIsotopy
