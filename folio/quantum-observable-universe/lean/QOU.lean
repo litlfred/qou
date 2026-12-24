@@ -2104,6 +2104,7 @@ import QOU.Chemistry.CoulsonBentRow2Hybridization
 import QOU.Confinement.AtomWord
 import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
 import QOU.Confinement.AtomicityFormInvariance
+import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.AtomicityBridgeFromSelfDuality
 import QOU.Confinement.AtomicityFromSelfDuality
 import QOU.Confinement.AtomicityGroupRank
@@ -3056,6 +3057,7 @@ import QOU.EightfoldWay.FanoOctonionRestrictionSeibergWittenDiscAndBringSpan
 import QOU.EightfoldWay.FermiPairWedge
 import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import QOU.EightfoldWay.FiniteFlavourCandidates
+import QOU.EightfoldWay.ConductorSevenModular
 import QOU.EightfoldWay.FlavourLevelSelection
 import QOU.EightfoldWay.FlavourEvenPartLevel
 import QOU.EightfoldWay.FlavourLevelFourConformal
