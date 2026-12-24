@@ -2,7 +2,6 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.Basic
-import Mathlib.Topology.Separation.Basic
 import Mathlib.Order.Filter.Finite
 
 /-!
@@ -183,19 +182,21 @@ theorem level_unique {x : A} {ℓ : ℕ} (h : ∀ l, ℓ < lev l → term y χ x
   le_antisymm (hmin _ fun _ hl => level_spec lev y χ hl) ((level_le_iff lev y χ).2 h)
 
 /-- **Local constancy of the level** (`prop:confinement-local-constancy`). Let the energy
-indices `lev q` and the terms `t q` depend on a parameter `q` in a topological space, the terms
-continuously, with values in a T1 space. If near `q₀` the energy indices do not change, and each
-term that vanishes at `q₀` vanishes near `q₀`, then the level is constant near `q₀`. -/
-theorem eventually_levelOf_eq {Q : Type*} [TopologicalSpace Q] [TopologicalSpace R] [T1Space R]
-    {lev : Q → Λ → ℕ} {t : Q → Λ → R} {q₀ : Q} (ht : ∀ l, ContinuousAt (fun q => t q l) q₀)
-    (hlev : ∀ l, ∀ᶠ q in nhds q₀, lev q l = lev q₀ l)
-    (hz : ∀ l, t q₀ l = 0 → ∀ᶠ q in nhds q₀, t q l = 0) :
-    ∀ᶠ q in nhds q₀, levelOf (lev q) (t q) = levelOf (lev q₀) (t q₀) := by
-  have hsupp : ∀ l, ∀ᶠ q in nhds q₀, (t q l ≠ 0 ↔ t q₀ l ≠ 0) := fun l => by
+indices `lev q` and the terms `t q` depend on a parameter `q` along a filter `F` (such as a
+punctured or punctured-open neighbourhood filter at `q₀`). If along `F` the energy indices
+stabilise at `lev q₀`, each nonzero term at `q₀` stays nonzero along `F`, and each term that
+vanishes at `q₀` vanishes along `F`, then the level is eventually equal to its value at `q₀`. -/
+theorem eventually_levelOf_eq {Q : Type*} {F : Filter Q}
+    {lev : Q → Λ → ℕ} {t : Q → Λ → R} {q₀ : Q}
+    (hne : ∀ l, t q₀ l ≠ 0 → ∀ᶠ q in F, t q l ≠ 0)
+    (hlev : ∀ l, ∀ᶠ q in F, lev q l = lev q₀ l)
+    (hz : ∀ l, t q₀ l = 0 → ∀ᶠ q in F, t q l = 0) :
+    ∀ᶠ q in F, levelOf (lev q) (t q) = levelOf (lev q₀) (t q₀) := by
+  have hsupp : ∀ l, ∀ᶠ q in F, (t q l ≠ 0 ↔ t q₀ l ≠ 0) := fun l => by
     by_cases h0 : t q₀ l = 0
     · filter_upwards [hz l h0] with q hq
       simp [hq, h0]
-    · filter_upwards [(ht l).eventually_ne h0] with q hq
+    · filter_upwards [hne l h0] with q hq
       simp [hq, h0]
   filter_upwards [Filter.eventually_all.2 hsupp, Filter.eventually_all.2 hlev] with q h1 h2
   unfold levelOf
