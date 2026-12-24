@@ -2,13 +2,13 @@
 # qou-slck
 $schema: bean/1.0.0
 title: '#7705 dispatch B: GL_n vector rep K^n with the Hecke R-matrix as a nondegenerate OS(z,t) datum; go to the trace'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - needs-worker
 created_at: 2026-10-12T18:13:10Z
-updated_at: 2026-12-24T07:45:55Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-59vq
 ---
 
@@ -73,3 +73,7 @@ Proved in Lean, not merged yet: over any commutative ring with q*qi = 1 and n <=
 ## 2026-12-24, backlog lane 2 (evening)
 
 2026-12-24 07:50Z: PR #18799 (head 6b0f84d656) handed to merge steward; closes #18622 on merge.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via merged PR #18799 (`02dc713b37`, merged 2026-12-24T13:02:13Z, closes #18622): `GLnKernelIdeal.ker_heckeAction` and `image_basis` landed on `origin/main` (completing the re-scoped `m+1 > n` kernel ideal work; the knot half remains tracked on `qou-28qh`).

@@ -2,13 +2,13 @@
 # qou-cdhk
 $schema: bean/1.0.0
 title: Prove the Composition–Diamond lemma in both directions and the Hecke Gröbner–Shirshov basis over any commutative ring
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-24T02:10:00Z
-updated_at: 2026-12-24T02:22:00Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-rtxm
 ---
 
@@ -18,3 +18,7 @@ Issue #18672. Follow-up of qou-5pw4: rem:gs-composition-diamond-converse cited B
 
 ## Done when
 The Lean and the text pull requests are merged.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via merged Lean PR #18684 (`8fa73b1331`) and merged text PR #18759 (`c80708b265`, merged 2026-12-24T13:06:21Z, closes #18672): both Lean and text PRs landed on `origin/main`.

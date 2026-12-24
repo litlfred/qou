@@ -1,7 +1,7 @@
 ---
 # qou-vp34
 title: 'van der Put math/0612592 Theorem 3.4: the irreducible q-difference modules over C({z})'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T07:50:00Z
-updated_at: 2026-12-24T07:50:00Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-sfms
 ---
 
@@ -29,3 +29,7 @@ first edge of the Newton polygon, with a geometric majorant. No scored value use
 - [ ] No sorry, standard axioms only, ratchets clean, merged
 
 PR #18838 (head 1f3537d090), handed to the merge steward 2026-12-24. All checks passed.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via merged PR #18838 (`61960b8c24`, merged 2026-12-24T12:41:56Z): van der Put Theorem 3.4 proved in Lean and landed on `origin/main`.

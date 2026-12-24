@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:06:29Z
-updated_at: 2026-12-24T00:50:23Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-5vkl
 ---
 
@@ -55,3 +55,8 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-24 no owner question left (thread "Clear stalled milestone items, part 1")
 The ruling of 2026-12-22 22:07:01Z ("Refresh, work items for bugs") covers moves that trace to an owner ruling, a constants update or run noise; PR #17734 applied it. A further moved value needs its cause traced, not a new card, unless the cause is none of these.
+
+## Progress 2026-12-24T13:18:09Z (PR #18855 open; Worker 12 forensic audit)
+
+- **PR #18855** (OPEN, Ready, `antigravity/vn63-stale-b-population`): stamps 15 baseline-grandfathered producers (`qou-6irj`) and records the complete `qou-vn63` forensic triage.
+- **Forensic finding (Worker 12):** 0 stale PRIMARY B-population producers remain; the only moved producer is `em_linking_invariant_scoping.py` (7% Coulomb value shift).

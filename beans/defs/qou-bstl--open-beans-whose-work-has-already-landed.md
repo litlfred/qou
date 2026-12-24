@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:40:00Z
-updated_at: 2026-12-24T11:41:00Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-5vkl
 ---
 
@@ -422,3 +422,9 @@ Cross-checked open `todo`/`in-progress` beans (1,582 total; 211 high/critical; 9
 ### Tooling follow-ups discovered in `scripts/close-merged-pr-beans.py`
 1. **Shallow-clone ancestry failure:** `git merge-base --is-ancestor <oid> origin/main` fails on `depth=1` clones for every merged PR except HEAD; add a GitHub Compare API (`repos/<repo>/compare/<oid>...main`) fallback when the repo is shallow.
 2. **Shared-line caveat masking:** `OPEN_CAVEAT_RE` checks the full PR-body line, so `Beans: qou-fcn8 (can close on merge), qou-jn4w and qou-5zjp (stay open...)` (PR #18352) falsely skipped `qou-fcn8`; scope caveat checks to the bean's own clause when multiple beans share a line.
+
+## Post-merge audit 2026-12-24T13:18:09Z (80 PRs merged since 2026-12-24T11:00Z + PR #18856 tooling)
+
+- **Tooling PR #18856** (OPEN, Ready, `antigravity/bstl-7ko6-beans-tooling-2026-12-24`): adds GitHub Compare API shallow-clone ancestry fallback and clause-scoped `OPEN_CAVEAT_RE` matching in `scripts/close-merged-pr-beans.py` (22/22 `--selftest`), and accelerates `scripts/check-beans.sh` (`>10m -> ~4.3s` across 8,192 bean files).
+- **11 verified leaf beans closed:** `qou-7ko6` (#18478 `0b207bbe24b` + live `schemas/lean-packages.ts`), `qou-yh62` (#18774 `7ab6766599`), `qou-dkt3` (#18705/#18817 `d8584f17d3`), `qou-vp34` (#18838 `61960b8c24`), `qou-cdhk` (#18684/#18759 `c80708b265`), `qou-vfmg` (#18717/#18767 `a4dd73c778`), `qou-hc2l` (#18723/#18769 `90a6a0b988`), `qou-3egm` (#18616/#18769 `90a6a0b988`), `qou-a3lh` (#18635 `c14cb8019e`), `qou-slck` (#18799 `02dc713b37`), `qou-x2ob` (#18840 `58b4cdf8e1`, subsumes #18823).
+- **Intentionally kept open:** `qou-hysr` (paper text #18769 merged, but linear independence / item 3 refs open), `qou-djv9` (PR #18818 only rules out scalar Helmholtz; Done-when unmet), `qou-28qh` (knot half still open), plus multi-wave trackers (`qou-sdx7`, `qou-sdx10`, `qou-6irj`, `qou-vn63`, `qou-bstl`).

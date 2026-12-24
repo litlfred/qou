@@ -2,14 +2,14 @@
 # qou-hc2l
 $schema: bean/1.0.0
 title: Point Hecke blocks whose cited input is now proved on main at the Lean (seminormal irreducibility, Wedderburn blocks, seminormal σ action)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T18:50:00Z
-updated_at: 2026-12-24T08:00:08Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-1oif
 ---
 
@@ -39,3 +39,7 @@ Thread "Clear stalled milestone items, part 2". Issue #18722, PR #18723 (Lean on
 The last item is in litlfred/qou#18723 ('Clear stalled milestone items, part 2'), which is with the merge steward. Close this bean when it merges.
 
 2026-12-24: PR 18723 MERGED; paper text is PR 18769.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via merged Lean PR #18723 and merged text PR #18769 (`90a6a0b988`, merged 2026-12-24T13:11:13Z, closes #18753): both Lean and text PRs landed on `origin/main`.

@@ -2,13 +2,13 @@
 # qou-7ko6
 $schema: bean/1.0.0
 title: 'f-a-sci should own the math/science schemas: cat-harness holds MATH_BLOCK_KINDS and DAK_BLOCK_KINDS as closed enums while its newer registries are open'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-27T05:52:03Z
-updated_at: 2026-12-23T12:47:20Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-n4r9
 ---
 
@@ -515,3 +515,7 @@ Left: the lean.ref grammar itself, schemas/lean-packages.ts, is still in cat-har
 2026-12-23 12:50Z: parts 3 and 4 written as three pull requests, merging in this order: litlfred/folio-assistant-sci#348, litlfred/folio-assistant-core#1005, litlfred/cat-harness-tools#2728. 2,061 lean.ref values of qou resolve identically before and after. On an owner card, which also asks to retire the dead migrate-lean-refs converter (copy to the qou Recycle Bin). After the merge: qou re-pin, and fix the qou skills that name the old path.
 
 2026-12-23 12:48Z: parts 3 and 4 merged (folio-assistant-sci#348, folio-assistant-core#1005, cat-harness-tools#2728; owner tap 12:46Z). Left before closing: qou re-pin, the converter script into the Recycle Bin, and the qou skills that name the old path.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via merged PR #18478 (`0b207bbe24b`, merged 2026-12-23): re-pinned `folio-assistant-sci`, `folio-assistant-core`, and `cat-harness-tools` in `index.config.json`, retired `migrate-lean-refs`, and updated qou skills to live repo-root `schemas/lean-packages.ts` (verified present on `origin/main`, so `.claude/commands/prepare-merge.md` references to `schemas/lean-packages.ts` are valid).

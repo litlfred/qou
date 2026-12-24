@@ -2,14 +2,14 @@
 # qou-a3lh
 $schema: bean/1.0.0
 title: 'OWNER CALL: is a Z-clustered SnapPy pseudo-volume the right geometric input to A(K) at all?'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-09-12T20:15:44Z
-updated_at: 2026-12-24T01:27:01Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-v2om
 ---
 
@@ -105,3 +105,7 @@ Owner call (title). No agent work until a card is answered; it needs a decision 
 
 ## 2026-12-24 01:27Z owner answer, claimed
 litlfred chose "Recompute a true volume" on the card in 'Derive the strong binding terms', and that thread is doing the work. Do not reassign.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via owner ruling ("Recompute a true volume", 2026-12-24T01:27Z) and merged PR #18635 (`c14cb8019e`, merged 2026-12-24T12:26:50Z, closes #18634): all 16 probes recomputed on true atom-word volume and audited in `docs/audits/2026-12-24-a3lh-true-volume-of-the-atom-word.md` on `origin/main`.

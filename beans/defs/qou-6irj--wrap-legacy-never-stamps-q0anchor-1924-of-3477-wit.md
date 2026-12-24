@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T03:21:09Z
-updated_at: 2026-12-24T07:33:22Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-5vkl
 ---
 
@@ -180,3 +180,7 @@ Left, with reasons:
 - no single pin: `delta-lambda-q-sweep-2row` (sweep), `q-beta-complex-q-test1-phasea-v2` (complex q), `qbeta-sp2-diagonal-crossing` (profile between the pins)
 
 The three listed separately: `qbeta_sp2_diagonal_crossing_probe` crashes on re-run (not re-run here); `charge_symmetry_bond_probe` also crashes, but its stored result already has the proton label; `knot-operator-census-group-actions` computes at a typed 1.10998 and stays unlabelled.
+
+## Progress 2026-12-24T13:18:09Z (PR #18855 open)
+
+- **PR #18855** (OPEN, Ready, `antigravity/vn63-stale-b-population`): stamps 15 baseline-grandfathered producers (`-15` unstamped `q0Anchor` witnesses) alongside full `qou-vn63` triage.

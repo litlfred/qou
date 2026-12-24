@@ -2,14 +2,14 @@
 # qou-dkt3
 $schema: bean/1.0.0
 title: Drain the pre-transcription admits of the Drinfeld associator results
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - strangler
     - lean-formalisation
 created_at: 2026-12-23T05:30:00Z
-updated_at: 2026-12-24T07:21:50Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-stm0
 ---
 
@@ -49,3 +49,7 @@ litlfred/qou#18705 (issue 18704) is with the merge steward. It drains 4 of 18 fi
 
 ## 2026-12-24 07:20Z owner ruling
 litlfred chose "Split out ring lemmas". The 14 HAdicDrinfeld files stay listed at T3, and their module-free side lemmas are split out over a ring. 'Derive electric charge from braid writhe' does this after the qou-fbrh batch.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via merged PR #18705 (`eb7e8c86ae`) and PR #18817 (`d8584f17d3`, merged 2026-12-24T12:46:49Z, closes #18815): implements the 2026-12-24 owner ruling ("Split out ring lemmas") — 14 `HAdicDrinfeld` files remain at T3 and ring-only side lemmas are split into `BMWRepMaps`, `BraidCharacters`, `EnvelopeAlgebra`, and `HalfUnit` on `origin/main`.

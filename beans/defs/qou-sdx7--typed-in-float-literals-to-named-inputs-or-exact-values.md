@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T11:52:00Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-sdx0
 ---
 
@@ -37,3 +37,8 @@ _2026-12-22T21:41:00Z_ — Batch 4 READY PR #17673 (Refs #17640, head `d99767719
 - **2026-12-23 (Post-Merge Non-Prec Batch 2, PR #18402, Ready):** Drained 19 `literal` sites across 4 scripts (`em_linking_cusp_geometry_probe` `10->0`, `tritium_h5_psd_feasibility_witness` `7->0`, `b3_is_the_deuteron_deficit_probe` `1->0`, `alpha_5_lp_dual_crystal` `1->0` sharpening `mirror_pair_invariance: 1.99e-16->0.0`; `0` overlaps, `KG-UPDATE: PASS`).
 - **2026-12-23 (Post-Merge Non-Prec Batch 3, PR #18450, Ready):** Drained 43 `literal` sites -> 0 across 3 scripts (`sdp_o3_falsifier_probe` `36->0` in `1.3s` unlocked by local `pyhecke_native.so`, `phase3c_a5_a7_knot_volume_targets` `5->0`, `derive_t_h5` `2->0`; `0` overlaps, `KG-UPDATE: PASS`).
 - **2026-12-23 (Batch 83, PR #18470, Ready):** Drained `literal: 1->0` in `qbeta_symbolic_sdp_strict_complementarity.py` (`KG-UPDATE: PASS`).
+
+## Progress 2026-12-24T13:18:09Z (PR #18848 merged; #18853 open)
+
+- **PR #18848** (`d418f305ec`, MERGED): drained 14 non-exact hits & accelerated 5 heavy scripts (`qou-sdx7`/`qou-sdx9`).
+- **PR #18853** (OPEN, Ready): Batch 5 — drains heavy literal and truncation sites across 3 scripts (12 hits -> 0).

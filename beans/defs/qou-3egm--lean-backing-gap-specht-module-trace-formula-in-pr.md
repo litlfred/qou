@@ -2,14 +2,14 @@
 # qou-3egm
 $schema: bean/1.0.0
 title: 'Lean backing gap: Specht-module trace formula in prop:nucleon-block-spectral-coordinates'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - needs-worker
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-24T08:00:08Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-j79y
 ---
 
@@ -51,3 +51,7 @@ Draft `/mnt/project-files/drain-d3-2026-12-22/qou-3egm/NucleonBlockBranching.lea
 2026-12-24 (thread Clear stalled milestone items, part 2): PROVED, PR #18616 with the merge steward (head 47af8c5090). character_nucleus_pow over any commutative ring with generic q: the block trace is the trace on the two-row Specht module of H_{3A}(q). LEFT: the remark in nucleon-block-spectral-coordinates-proof.md still says this rests on Schur-Weyl duality; that is paper text and needs an owner card.
 
 2026-12-24: PR 18616 MERGED; paper text is PR 18769.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via merged Lean PR #18616 (`49341f6c90`) and merged text PR #18769 (`90a6a0b988`, merged 2026-12-24T13:11:13Z, closes #18753): both Lean and text PRs landed on `origin/main`.

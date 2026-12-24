@@ -1,7 +1,7 @@
 ---
 # qou-yh62
 title: 'Chlouveraki HDR Theorem 6.20: the unique Markov trace on the Yokonuma-Hecke algebras'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T06:50:00Z
-updated_at: 2026-12-24T06:50:00Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-sfms
 ---
 
@@ -28,3 +28,7 @@ Target: any commutative ring in which d is invertible. No paper text, no scored 
 PR #18774, head 00346e0f86, handed to the merge steward. `YokonumaMarkov.chlouveraki_theorem_6_20` holds over any commutative
 ring R with values in any commutative R-algebra; d does not have to be invertible (quadratic relation g^2 = b + c E g).
 Axioms: propext, Classical.choice, Quot.sound. 14 ratchets clean. Close when the PR merges.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via merged PR #18774 (`7ab6766599`, merged 2026-12-24T12:59:38Z): `YokonumaMarkov.chlouveraki_theorem_6_20` landed on `origin/main`.

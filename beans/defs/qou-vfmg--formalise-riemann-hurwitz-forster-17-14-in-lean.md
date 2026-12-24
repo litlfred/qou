@@ -2,14 +2,14 @@
 # qou-vfmg
 $schema: bean/1.0.0
 title: Formalise the Riemann–Hurwitz formula (Forster Thm. 17.14) in Lean (lem:riemann-hurwitz, provedIn)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T21:30:00Z
-updated_at: 2026-12-24T04:48:26Z
+updated_at: 2026-12-24T13:18:09Z
 parent: qou-pcit
 ---
 
@@ -38,3 +38,7 @@ Lane 3 holds no version. Building the algebraic form for a finite separable exte
 - Next: Hurwitz bound |Aut| <= 84(g-1); total Weierstrass weight g^3 - g; ReyesCaroccaThm2.
 
 2026-12-24 (04:48Z, thread Clear stalled milestone items, part 1, https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): PROVED for every non-constant holomorphic map from a compact connected Riemann surface to a connected one, over any commutative Artinian ring, no triangulation: MathlibExt.RiemannHurwitzHolomorphic.riemann_hurwitz (issue #18711, PR #18717, Lean only). The text of lem:riemann-hurwitz without provedIn is on branch claude/riemann-hurwitz-text-2026-12-24 and needs a card. Close when both have merged.
+
+## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
+
+Completed via merged Lean PR #18717 (`5287d02368`) and merged text PR #18767 (`a4dd73c778`, merged 2026-12-24T13:08:51Z): both Lean and text PRs landed on `origin/main`.
