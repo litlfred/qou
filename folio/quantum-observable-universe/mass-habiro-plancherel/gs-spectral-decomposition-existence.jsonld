@@ -14,7 +14,9 @@
   "kind": "conjecture",
   "title": "Spectral decomposition of the mass into descended trace and residue sum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-gs-residue-at-root-existence"
+    "papers/quantum-observable-universe/blocks/conj-gs-residue-at-root-existence",
+    "papers/quantum-observable-universe/blocks/prop-graded-trace-block-sum",
+    "papers/quantum-observable-universe/blocks/prop-graded-trace-residue-vanishing"
   ],
   "tags": [
     "gs-filtration",
