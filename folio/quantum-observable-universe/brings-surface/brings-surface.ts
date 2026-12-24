@@ -335,6 +335,10 @@ export default chapter({
         "chi-minus-six-chain",
         "terminal-morphism-brings",
         "archimedean-yekutieli",
+        "electron-crystal-pressure",
+        "electron-photon-crystal-pressure",
+        "two-photon-crystal-pressure",
+        "electron-pair-pressure",
       ],
     }),
     section({

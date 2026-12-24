@@ -22,31 +22,31 @@ ISO = {"deuteron": (1, 1), "tritium": (1, 2), "helium-3": (2, 1), "helium-4": (2
 
 def main() -> int:
     set_compute_dps()
-    mp.mp.dps = 80
-    worst = mp.mpf(0)
-    for atom, (Z, N) in ISO.items():
-        n = 3 * (Z + N)
-        classified = m._classify_word(m.atom_braid_word_3A(Z, N))
-        for suffix, colour in (("", False), ("-colour-weighted", True)):
-            w = json.loads((COMP / f"chi-{atom}-h{n}-at-qinv-50dps{suffix}.witness.json").read_text())
-            q = mp.mpf(w["q_inv_50dps_str"])
-            h = q - 1 / q
-            blind = h / 2
-            weighted = h * (mp.mpf(1) / 2 - flavor_split_leading(q) / 4)
-            val = mp.mpf(1)
-            for sgn, _g, kind in classified:
-                if sgn == 1:
-                    val *= q
-                elif sgn == -1:
-                    val /= q
-                else:
-                    val *= q - (weighted if (kind == "weighted" and colour) else blind)
-            rec = mp.mpf([r for r in w["by_partition"] if r["partition"] == [n]][0]["chi_lambda"])
-            d = abs(val - rec) / abs(rec)
-            worst = max(worst, d)
-            print(atom, "weighted" if colour else "blind", mp.nstr(d, 3))
-    print("worst", mp.nstr(worst, 3))
-    return 0 if worst < mp.mpf("1e-45") else 1
+    with mp.workdps(max(80, mp.mp.dps)):
+        worst = mp.mpf(0)
+        for atom, (Z, N) in ISO.items():
+            n = 3 * (Z + N)
+            classified = m._classify_word(m.atom_braid_word_3A(Z, N))
+            for suffix, colour in (("", False), ("-colour-weighted", True)):
+                w = json.loads((COMP / f"chi-{atom}-h{n}-at-qinv-50dps{suffix}.witness.json").read_text())
+                q = mp.mpf(w["q_inv_50dps_str"])
+                h = q - 1 / q
+                blind = h / 2
+                weighted = h * (mp.mpf(1) / 2 - flavor_split_leading(q) / 4)
+                val = mp.mpf(1)
+                for sgn, _g, kind in classified:
+                    if sgn == 1:
+                        val *= q
+                    elif sgn == -1:
+                        val /= q
+                    else:
+                        val *= q - (weighted if (kind == "weighted" and colour) else blind)
+                rec = mp.mpf([r for r in w["by_partition"] if r["partition"] == [n]][0]["chi_lambda"])
+                d = abs(val - rec) / abs(rec)
+                worst = max(worst, d)
+                print(atom, "weighted" if colour else "blind", mp.nstr(d, 3))
+        print("worst", mp.nstr(worst, 3))
+        return 0 if worst < mp.mpf("1e-45") else 1
 
 
 if __name__ == "__main__":

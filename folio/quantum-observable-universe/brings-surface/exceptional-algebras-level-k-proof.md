@@ -1,7 +1,9 @@
 The idea is to let the category act on the paths of a Dynkin diagram. Closed paths at one vertex can be composed, and this composition is the multiplication of the algebra. The summands $V_j$ of the algebra are read from the numbers of closed paths. Commutativity is then a statement about the braiding on a few channels, and separability a statement about a sum of quantum dimensions.
 
 *Step 1: diagrams act on paths.* Let $\Gamma$ be the diagram $E_6$ for $k = 10$ and $E_8$ for $k = 28$. Its adjacency matrix has the eigenvalue $\delta$, with an eigenvector $\mu$ whose entries are invertible. The entries are built from quantum integers, and the last eigenvalue equation follows from
-$$\delta^4 - 4\delta^2 + 1 = 0 \ (E_6), \qquad \delta^8 - 7\delta^6 + 14\delta^4 - 8\delta^2 + 1 = 0 \ (E_8). \tag{1}$$
+$$
+\delta^4 - 4\delta^2 + 1 = 0 \ (E_6), \qquad \delta^8 - 7\delta^6 + 14\delta^4 - 8\delta^2 + 1 = 0 \ (E_8). \tag{1}
+$$
 The polynomial for $E_8$ is the characteristic polynomial of the diagram, and the one for $E_6$ is a factor of it. Both equations hold because the left side times invertible quantum integers is a multiple of $[k+2] = 0$. A planar diagram with $n$ points below and $m$ points above sends functions on the paths with $m$ steps to functions on the paths with $n$ steps. A cup inserts a step and its reverse. A cap sums over the ways to step from $a$ to a neighbour $x$ and back, with the weight $\mu_x / \mu_a$. A closed loop gives the sum of these weights, which is $\delta$ by the eigenvector equation. So the relations of the Temperley–Lieb category hold.
 
 *Step 2: the action passes to the semisimple quotient.* The Jones–Wenzl idempotent on $n$ strands acts on the paths from $a$ to $b$ with $n$ steps as an idempotent of constant rank. The fusion rules give a recursion for the rank, and its solution is the entry $U_n(\Gamma)_{ab}$, where $U_0 = 1$, $U_1 = \Gamma$ and $U_{n+1} = \Gamma U_n - U_{n-1}$. For both diagrams $U_{k+1}(\Gamma) = 0$, because $k + 2$ is the Coxeter number, $12$ or $30$. So the idempotent on $k + 1$ strands acts by zero. All negligible morphisms are obtained from it, by induction on the number of strands, and hence they act by zero as well.
@@ -13,7 +15,9 @@ and $0$ for every other $n$. The module is also stably free, by the fusion rules
 Let $A$ be the direct sum of the $V_n$ with $F(V_n) \neq 0$. It exists because all these $V_n$ occur in $V_{k/2} \otimes V_{k/2}$ and there are no nonzero morphisms between different ones. The identity of every object is a sum of morphisms that factor through the $V_n$, and the endomorphisms of $V_n$ are the scalars. So $F(X) = \operatorname{Hom}(X, A)$ for all $X$. By the Yoneda lemma the product of $F$ is an associative unital multiplication on $A$. Let $u_n \in F(V_n)$ be a generator. The product $u_n u_n$ restricts to the unit along some morphism $\mathbf{1} \to V_n \otimes V_n$: a closed path followed by its reverse contracts to the constant path, with an invertible weight.
 
 *Step 4: when elements commute.* The algebra is commutative exactly when, for all summands $V_i$ and $V_j$, the braiding turns $u_j u_i$ into $u_i u_j$. An element over $V_i \otimes V_j$ is determined by its restrictions along the morphisms $V_l \to V_i \otimes V_j$ with $F(V_l) \neq 0$; call these the channels in use. For $i = j \geq 1$ the braiding acts on the channel $V_{2m}$ of $V_i \otimes V_i$ by a scalar $\rho$ with
-$$\rho\, B^{i(i+2)} = (-1)^{i-m} B^{2m(m+1)}, \qquad B = \iota q. \tag{2}$$
+$$
+\rho\, B^{i(i+2)} = (-1)^{i-m} B^{2m(m+1)}, \qquad B = \iota q. \tag{2}
+$$
 This is proved by induction on $i$. The channel for $i + 1$ is obtained from the one for $i$ by adding a cup of one strand, and the double crossing of the new strand with the old ones is known from the twists of $V_{i+1}$, $V_i$ and $V_1$.
 
 The hypothesis says that $B^{2(k+2)} = -1$. For $E_6$ we have $B^{24} = -1$ and $i = 6$. The channels in use are $m = 0$ and $m = 3$, and (2) gives $\rho = 1$ for both. For $E_8$ we have $B^{60} = -1$. The channels in use are $m = 0, 5, 9$ for $i = 10$ and $i = 18$, and $m = 0$ for $i = 28$. Again (2) gives $\rho = 1$ every time. So each $u_i$ commutes with itself. Everything commutes with the unit, and this finishes the case $E_6$.
