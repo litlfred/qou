@@ -116,6 +116,18 @@ private lemma alpha_eq_zero {M α L G S h x y R0 R1 : ℝ} (hm : 0 ≤ M) (h0 : 
     have h7 : 0 ≤ M * (L * L - 1) := mul_nonneg hm (by nlinarith)
     nlinarith
 
+/-- A point of a band that does not use the middle vertices lies on a rim. -/
+lemma rim_of_mid {s : Fin m} {i : Fin 6} {t : V n m → ℝ} {c : Fin 8 → ℝ} (hz : ∀ j, (∀ k, bt i k ≠ j) → c j = 0) (hc : ∀ j, c j = t (D.loc s j))
+    (h6 : c 6 = 0) (h7 : c 7 = 0) : (∀ j, 3 ≤ j → t (D.loc s j) = 0) ∨ (∀ j, j ≤ 2 ∨ 6 ≤ j → t (D.loc s j) = 0) := by
+  rcases coef_zero hz with ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩ |
+      ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩
+  iterate 3
+    left; intro j hj; rw [← hc]
+    fin_cases j <;> first | (exfalso; revert hj; decide) | assumption
+  all_goals
+    right; intro j hj; rw [← hc]
+    fin_cases j <;> first | (exfalso; revert hj; decide) | assumption
+
 set_option maxHeartbeats 800000 in
 /-- **A band meets a cone only on the rim.** -/
 lemma band_cone {s : Fin m} {i : Fin 6} {l : Fin n} {k : Fin (2 * m + 5)} {t t' : V n m → ℝ}
@@ -132,7 +144,7 @@ lemma band_cone {s : Fin m} {i : Fin 6} {l : Fin n} {k : Fin (2 * m + 5)} {t t' 
   have hy := congrFun h 1
   have hzz := congrFun h 2
   simp only [apex, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, gz, mul_zero, zero_add, add_zero, sumX, sumY, sumZ] at hx hy hzz
+    Matrix.cons_val, gz, mul_zero, zero_add, add_zero, sumX, sumY, sumZ, sumW] at hx hy hzz
   generalize (flat n m).pt l k'.val u 0 = R0 at *
   generalize (flat n m).pt l k'.val u 1 = R1 at *
   rw [Fin.sum_univ_eight] at c1
@@ -143,6 +155,18 @@ lemma band_cone {s : Fin m} {i : Fin 6} {l : Fin n} {k : Fin (2 * m + 5)} {t t' 
   have hs : (s.val : ℝ) + 1 ≤ m := by exact_mod_cast s.isLt
   have hs0 : (0 : ℝ) ≤ s.val := Nat.cast_nonneg _
   have hg0 : (0 : ℝ) ≤ D.g s := Nat.cast_nonneg _
+  -- a band above the plane of the rims
+  rcases D.hz s with ⟨z0, hhg⟩ | hz1
+  swap
+  · have hn : 0 ≤ α * ((m + 3) * lvl l) := by positivity
+    have hZ1 : -(c 6 + c 7) ≤ D.sg s * (c 6 - c 7) := by rcases D.hsg s with h | h <;> rw [h] <;> linarith
+    have h2 : 0 ≤ (D.z s - 1) * (c 6 + c 7) := mul_nonneg (by linarith) (by linarith)
+    have h3 : (D.z s - 1) * (c 6 + c 7) ≤ 0 := by nlinarith
+    have h4 : c 6 + c 7 = 0 := (mul_eq_zero.1 (le_antisymm h3 h2)).resolve_left (by linarith)
+    exact rim_of_mid hz hc (by linarith) (by linarith)
+  have hd : (D.h s : ℝ) - D.g s = 1 := by rw [hhg]; push_cast; ring
+  rw [hd, one_mul] at hy
+  rw [z0, zero_mul, zero_add] at hzz
   -- the height of a point of the band
   have hZ : α * ((m + 3) * lvl l) = |c 6 - c 7| := by
     have hn : 0 ≤ α * ((m + 3) * lvl l) := by positivity
@@ -213,14 +237,7 @@ lemma exists_cone_of_X {s : Fin m} {i : Fin 6} {t : V n m → ℝ} (ht : IsBaryO
   have a7 := c0 7
   have h6 : c 6 = 0 := by rcases hx with hx | hx <;> linarith
   have h7 : c 7 = 0 := by rcases hx with hx | hx <;> linarith
-  rcases coef_zero hz with ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩ |
-      ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩
-  iterate 3
-    left; intro j hj; rw [← hc]
-    fin_cases j <;> first | (exfalso; revert hj; decide) | assumption
-  all_goals
-    right; intro j hj; rw [← hc]
-    fin_cases j <;> first | (exfalso; revert hj; decide) | assumption
+  exact rim_of_mid hz hc h6 h7
 
 /-- **Two bands meet only on the rims.** -/
 lemma band_band {s s' : Fin m} (hss : s < s') {i i' : Fin 6} {t t' : V n m → ℝ}
@@ -251,7 +268,11 @@ lemma band_self {s : Fin m} {i i' : Fin 6} {t t' : V n m → ℝ}
   have hzz := congrFun h' 2
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hx hy hzz
   have hs0 : D.sg s ≠ 0 := by rcases D.hsg s with h | h <;> rw [h] <;> norm_num
-  have hcc := coef_unique c0 c0' c1 c1' hz hz' (add_left_cancel hx) (by linarith) (mul_left_cancel₀ hs0 hzz)
+  have hd : (D.h s : ℝ) - D.g s ≠ 0 := by have : (D.g s : ℝ) < D.h s := by exact_mod_cast D.hgh s
+                                          linarith
+  have hY := mul_left_cancel₀ hd (sub_right_injective hy)
+  rw [sumW_eq c0 c1 hz, sumW_eq c0' c1' hz', hY] at hzz
+  have hcc := coef_unique c0 c0' c1 c1' hz hz' (add_left_cancel hx) hY (mul_left_cancel₀ hs0 (add_left_cancel hzz))
   funext v
   by_cases hv : ∃ j, D.loc s j = v
   · obtain ⟨j, rfl⟩ := hv
