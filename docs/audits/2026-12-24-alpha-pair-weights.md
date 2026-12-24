@@ -65,9 +65,9 @@ been shown to match, so this is a lead, not a result.
 
 ## What is missing, exactly
 
-1. **Pairing over orbits above shell 6.** The rule here stops at shells 5 and 6 and uses a constant gap.
-   A pairing operator whose matrix elements depend on the orbits, acting on many shells including the
-   unbound ones, is not in the repository. Its limit is a sum over `N` of `form_allowed_spread`.
+1. **A pairing operator that depends on the orbits.** The gap here is one constant. Published work uses a
+   force that couples the low orbits to many others, including unbound ones, and gains from the
+   surface. I found no such operator in the repository. More shells alone do not help (next section).
 2. **The interior speed of the α.** The needed `S` assumes a flat well. A real well changes it.
 3. **The pairing strength.** `(3/2) w_tet/√A` and `3 w_tet/√A` are both readings.
 4. **Projection to a fixed particle number.** BCS mixes numbers, and at a large gap `S` passes the limit
@@ -75,6 +75,20 @@ been shown to match, so this is a lead, not a result.
 5. **Partly filled daughter shells and deformation,** which matter from ²²²Rn upward. Left out here.
 6. **Proton-neutron interaction between shells 5 and 6.** The repository has an odd-odd pairing term
    `6 w_tet/A`, but I found no operator between these shells. Minor for Po according to the papers above.
+
+## Higher shells with the same gap add nothing
+
+Preregistered in `PREREGISTRATION-high-orbits.md`; all three predictions held. Shells up to 12 are
+included, shell pairs with equal quanta add as amplitudes with the most favourable signs, and each count
+of quanta is divided by its proved weight.
+
+| Highest shell | 6 | 7 | 8 | 10 | 12 |
+|---|---:|---:|---:|---:|---:|
+| `S(²¹²Po)` | 0.00535 | 0.00505 | 0.00501 | 0.00498 | 0.00496 |
+| `S(²¹⁴Po)` | 0.00728 | 0.00714 | 0.00712 | 0.00710 | 0.00708 |
+
+With shells up to 12, 99 % of the value sits at the lowest allowed count, 22 quanta. The orbit energies
+above the arm's 30 subshells are an extrapolation of its formula.
 
 ## Limits of this calculation
 
