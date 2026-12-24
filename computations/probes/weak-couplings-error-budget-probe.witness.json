@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-07T16:18:36.297481+00:00",
-  "commitSha": "9c4af644b5e92d602daee39c1876d677dd467173",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-19T05:15:57.600495+00:00",
+  "commitSha": "748937efa2d85f0abec00ec3718f68fcce810b8c",
   "assertions": [
     {
       "name": "budget_product_closes",
@@ -25,12 +25,12 @@
   "durationMs": 3,
   "computation": "weak-couplings-error-budget-probe",
   "scriptFile": "weak_couplings_error_budget_probe.py",
-  "scriptHash": "0858deb36a5b",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "3e18ff95bafe",
+  "scriptCommitSha": "e9d8042550f01948096c691a1b778589d6b161e1",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -38,9 +38,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -56,31 +55,31 @@
   },
   "data": {
     "tau_n_budget": {
-      "tau_n_outer_model_s": "916.044740650399",
-      "tau_n_after_inner_Delta_R_V_s": "893.990007173431",
-      "rel_err_after_inner_pct": "1.774818667",
+      "tau_n_outer_model_s": "916.044741200199",
+      "tau_n_after_inner_Delta_R_V_s": "893.990007709993",
+      "rel_err_after_inner_pct": "1.774818728",
       "tau_factor_V_ud_sq_pdg_over_model": "0.989142256658713",
       "tau_factor_1p3gA2_pdg_over_model": "1.02772048071768",
-      "tau_n_with_pdg_couplings_s": "879.425182313334",
-      "rel_err_rest_pct": "0.1167101905",
+      "tau_n_with_pdg_couplings_s": "879.425182841155",
+      "rel_err_rest_pct": "0.1167102506",
       "log_shares_of_total_miss": {
-        "inner_Delta_R_V": "0.58076235",
+        "inner_Delta_R_V": "0.58076234",
         "V_ud_squared": "-0.26015974",
-        "one_plus_3gA2": "0.65160106",
-        "rest": "0.027796334"
+        "one_plus_3gA2": "0.65160105",
+        "rest": "0.027796348"
       },
       "g_A_zero_times_1_plus_delta_RC_lambda": {
         "0.014": {
-          "tau_n_s": "873.661834483",
-          "rel_err_pct": "-0.53940864"
+          "tau_n_s": "873.661835008",
+          "rel_err_pct": "-0.53940858"
         },
         "0.020": {
-          "tau_n_s": "865.147115131",
+          "tau_n_s": "865.147115650",
           "rel_err_pct": "-1.5087528"
         },
         "0.026": {
-          "tau_n_s": "856.747976642",
-          "rel_err_pct": "-2.4649389"
+          "tau_n_s": "856.747977156",
+          "rel_err_pct": "-2.4649388"
         }
       },
       "status": "Diagnostic (labelled comparison); Delta_R^V and PDG couplings are not model outputs"

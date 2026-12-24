@@ -57,7 +57,6 @@ import sympy as sp                                        # noqa: E402
 import mpmath as mp                                       # noqa: E402
 from q_parameter import Q_50_DIGIT_STR                    # noqa: E402
 
-mp.mp.dps = 60
 
 q, z = sp.symbols("q z", positive=True)
 h = q - 1 / q
@@ -92,6 +91,11 @@ def num(e) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 74)
     print(" (D1)'s anchor, and the one criterion behind three questions")
     print("=" * 74)

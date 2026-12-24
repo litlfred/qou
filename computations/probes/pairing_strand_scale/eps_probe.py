@@ -4,6 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.pa
 sys.path.insert(0, COMPD)
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import q0_stamped
 set_compute_dps(30)
 import tetrahedral_3d_simplicial_binding as TB
 from q_parameter import q_at
@@ -20,4 +21,4 @@ r = {"dimq27": mp.nstr(d27,10), "b_pair": mp.nstr(bp,10), "w_like": mp.nstr(wl,1
 for k, e in E.items():
     L = d27*e
     r[k] = {"eps": mp.nstr(e,8), "level_MeV": mp.nstr(L,8), "in_window": bool(lo <= L <= hi)}
-print(json.dumps(r, indent=1)); json.dump(r, open("eps.witness.json","w"), indent=1)
+print(json.dumps(r, indent=1)); json.dump(q0_stamped(r, "proton"), open(os.path.join(HERE, "eps.witness.json"), "w"), indent=1)

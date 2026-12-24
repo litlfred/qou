@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T13:58:31.882030+00:00",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "computedAt": "2026-12-22T22:13:54.603242+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "proton_neq_neutron",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 167,
+  "durationMs": 512,
   "computation": "homflypt-operator-valued-probe",
   "scriptFile": "homflypt_operator_valued_probe.py",
   "scriptHash": "9b669462905f",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,14 +27,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -49,7 +49,7 @@
     "tr_M_neutron": -0.08946438230518175,
     "delta_tr_M": -0.10203156416922246,
     "ratio_p_over_n": -0.14047134222836777,
-    "E0_implied_MeV": "7.66756263789581999676576117725304802214994838221119846745016",
+    "E0_implied_MeV": "7.66756410802911866128908198670853062320809099332936065018412",
     "per_partition_precision": null,
     "per_partition_note": "averaged crossings are not representable in chi_lambda_braid word form; per-partition character traces are omitted",
     "per_partition_proton": {},

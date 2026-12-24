@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "kyed2008",
   "type": "article",
-  "title": "L^2-Betti numbers of coamenable quantum groups",
+  "title": "$L^2$-Betti numbers of coamenable quantum groups",
   "author": [
     { "family": "Kyed", "given": "David" }
   ],

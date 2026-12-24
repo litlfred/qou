@@ -12,10 +12,11 @@
   ],
   "label": "rem:ccg-cosimplicial-identities-remark",
   "kind": "remark",
-  "title": "Reduction of the cosimplicial identities to disjoint-support commutation",
+  "title": "Prolongation and descent are not a coface and a codegeneracy",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities",
-    "papers/quantum-observable-universe/blocks/lem-descent"
+    "papers/quantum-observable-universe/blocks/lem-descent",
+    "papers/quantum-observable-universe/blocks/prop-tangent-cosimplicial-group"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities",
   "text": "ccg-cosimplicial-identities-remark.md",

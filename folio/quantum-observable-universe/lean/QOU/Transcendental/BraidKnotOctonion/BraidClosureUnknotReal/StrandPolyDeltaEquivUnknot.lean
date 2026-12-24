@@ -1,7 +1,7 @@
-import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal.FlatRotate
+import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
 
 /-!
-# `BraidClosureUnknotReal`, step 9 of 12: `strandPoly_deltaEquiv_unknot`
+# `BraidClosureUnknotReal`, step 2 of 4: `strandPoly_deltaEquiv_unknot`
 
 Split from `QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal` so that each module carries one archimedean step (owner card
 2026-12-11, "Core moves, then split per precedent"). The overview is in the root file
@@ -37,12 +37,12 @@ theorem strandPoly_deltaEquiv_unknot (ha : 1 ≤ a) {S : ℕ → ℝ × ℝ} (hS
     · refine continuous_pi fun j => ?_
       fin_cases j <;> simp [St] <;> fun_prop
     · exact continuous_const
-  have hs : ∀ t, (polyOf (V t)).IsSimple := fun t => strandPoly_isSimple ha (hSt0 t) (hSty t)
+  have hs : ∀ t, (polyOf ℝ (V t)).IsSimple := fun t => strandPoly_isSimple ha (hSt0 t) (hSty t)
   have hp := single_deltaEquiv_of_path V hV hs 0 1
-  have e0 : polyOf (V 0) = strandPoly m a S := by
+  have e0 : polyOf ℝ (V 0) = strandPoly m a S := by
     show strandPoly m a (St 0) = strandPoly m a S
     congr 1; funext k; simp [St]
-  have e1 : polyOf (V 1) = strandPoly m a (flatS a) := by
+  have e1 : polyOf ℝ (V 1) = strandPoly m a (flatS a) := by
     show strandPoly m a (St 1) = strandPoly m a (flatS a)
     congr 1; funext k; simp [St, flatS, flatSK]
   rw [PolygonalLink.single_congr e0 (hs 0) (strandPoly_isSimple ha hS0 hSy)] at hp
@@ -50,14 +50,14 @@ theorem strandPoly_deltaEquiv_unknot (ha : 1 ≤ a) {S : ℕ → ℝ × ℝ} (hS
   rw [PolygonalLink.single_congr e1 (hs 1) hF] at hp
   have hrot := PolygonalLink.deltaEquiv_single_rotateBy _ hF (2 * m + 1)
   have er : (strandPoly m a (flatS a)).rotateBy (2 * m + 1) =
-      Polygon.ofList ([![(m : ℝ) + a, -a, 0], ![(m : ℝ) + a, a, 0], ![-a, a, 0], ![-a, -a, 0]] ++
+      Polygon.ofList ℝ ([![(m : ℝ) + a, -a, 0], ![(m : ℝ) + a, a, 0], ![-a, a, 0], ![-a, -a, 0]] ++
         List.ofFn fun j : Fin (2 * m + 1) => flatChain a j) (by simp) := by
-    have := Polygon.ofList_rotateBy (List.ofFn (strandPoly m a (flatS a)).v)
+    have := Polygon.ofList_rotateBy (𝕜 := ℝ) (List.ofFn (strandPoly m a (flatS a)).v)
       (by simp [strandPoly_n]) (2 * m + 1)
     rw [Polygon.ofList_ofFn] at this
     rw [this]
     exact Polygon.ofList_congr _ (flat_rotate m a)
-  have hR : (Polygon.ofList ([![(m : ℝ) + a, -a, 0], ![(m : ℝ) + a, a, 0], ![-a, a, 0],
+  have hR : (Polygon.ofList ℝ ([![(m : ℝ) + a, -a, 0], ![(m : ℝ) + a, a, 0], ![-a, a, 0],
       ![-a, -a, 0]] ++ List.ofFn fun j : Fin (2 * m + 1) => flatChain a j) (by simp)).IsSimple :=
     er ▸ (strandPoly m a (flatS a)).isSimple_rotateBy hF (2 * m + 1)
   rw [PolygonalLink.single_congr er _ hR] at hrot

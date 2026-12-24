@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1595",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Premise B is adopted as a named hypothesis: the mass² of a Dirac pair is the coupling of its Yukawa vertex times the coupling of its conjugate (bar-conjugate) block, and it is…",
+  "decides": "Premise B is adopted as a named hypothesis: the mass² of a Dirac pair is the coupling of its Yukawa vertex times the coupling of its conjugate (bar-conjugate) block, and it is…",
+  "statement": "Premise B is adopted as a named hypothesis: the mass² of a Dirac pair is the coupling of its Yukawa vertex times the coupling of its conjugate (bar-conjugate) block, and it is bar-even (lies in the bar-invariant subring). The charm-lock coefficient c₁₀ = [3]_q² is derived from B, and named factor F11 (c₁₀) is retired in favour of B (ID kept).",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "mass",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Adopt as named hypothesis",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L88",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L88",
+      "quote": "Adopt as named hypothesis"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMYC4wdzs8kvnK8yzyuSXFK2"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15476",
+      "url": "https://github.com/litlfred/qou/pull/15476"
+    },
+    {
+      "kind": "file",
+      "ref": "`appendix-standard-model/bar-even-vertex-conjugate-mass.md` (conj), `charm-lock-coefficient-from-bar-even-mass.md` (prop + proof); Lean `QOU/StandardModel/BarEvenVertexConjugateMass.lean` (class `BarEvenVertexConjugateMass`, `c10_eq_three_sq`, `charm_lock_norm_iff_lepton_square_lock`); `introduction"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 88"
+    }
+  ],
+  "summary": "Premise B is adopted as a named hypothesis: the mass² of a Dirac pair is the coupling of its Yukawa vertex times the coupling of its conjugate (bar-conjugate) block, and it is…",
+  "createdAt": "2026-12-18",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L88",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15476",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

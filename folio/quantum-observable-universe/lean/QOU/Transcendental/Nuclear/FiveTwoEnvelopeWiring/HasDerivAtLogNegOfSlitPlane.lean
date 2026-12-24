@@ -1,5 +1,6 @@
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinned
+import QOU.Transcendental.Nuclear.FiveTwoBranchPinned.LogSumAEqLog
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
 import QOU.Core.FiveTwoEnvelopeWiring
 

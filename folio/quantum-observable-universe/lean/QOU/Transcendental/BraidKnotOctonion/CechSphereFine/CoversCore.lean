@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.CechSphereFine.ReachCore
 import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes
+import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes.HemiCoreBijective
 
 /-!
 # `CechSphereFine`, step 10 of 18: `covers_core`

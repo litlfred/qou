@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuniba-maruyama-okado2016-inhomogeneous",
+  "library": {
+    "docId": "arxiv-1602.00764v1",
+    "dir": "library/arxiv-1602.00764v1",
+    "pdf": "library/arxiv-1602.00764v1/arxiv-1602.00764v1.pdf",
+    "stage": "candidates",
+    "pages": 15,
+    "sections": 11,
+    "arxiv": "1602.00764v1"
+  },
+  "type": "article-journal",
+  "title": "Inhomogeneous generalization of multispecies totally asymmetric zero range process",
+  "author": [
+    {
+      "family": "Kuniba",
+      "given": "Atsuo"
+    },
+    {
+      "family": "Maruyama",
+      "given": "Shouya"
+    },
+    {
+      "family": "Okado",
+      "given": "Masato"
+    }
+  ],
+  "container-title": "Journal of Statistical Physics",
+  "page": "952-968",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "number": "arXiv:1602.00764",
+  "DOI": "10.1007/s10955-016-1555-3",
+  "URL": "https://arxiv.org/abs/1602.00764",
+  "note": "PDF library/arxiv-1602.00764v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there. The volume number is missing from that reference."
+}

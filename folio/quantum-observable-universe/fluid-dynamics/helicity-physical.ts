@@ -4,7 +4,7 @@ export default remark({
   interprets: "conj:helicity-conservation",
   label: "rem:helicity-physical",
   title: "Helicity as quantised topological charge",
-  uses: ["conj:helicity-conservation", "rem:trefoil-vortex-chirality-flip"],
+  uses: ["conj:helicity-conservation", "rem:trefoil-vortex-chirality-flip", "thm:helicity-asymptotic-linking"],
   cites: [
     "enciso2017",
     "khesin2003",

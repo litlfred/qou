@@ -29,7 +29,7 @@
     "change-of-basis",
     "algorithm"
   ],
-  "leanRef": "leitner2005:Leitner2005.Thesis.DistMultBasis.multiplicativeBasis",
+  "leanRef": "leitner2005:Leitner2005.Thesis.ChangeOfBasis.change_of_basis",
   "text": "change-of-basis.md",
   "provenance": "authored"
 }

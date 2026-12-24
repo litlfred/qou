@@ -1,0 +1,65 @@
+{
+ "producer": "computations/deltalambda/tjon_band_position_probe.py",
+ "bean": "qou-hjnx",
+ "source": "platter2005tjon Fig. 2 (tjonalpha2.ps), digitised from PostScript coordinates",
+ "axis_check": {
+  "B_t": "8.4820",
+  "B_alpha": "28.2995",
+  "pass": true
+ },
+ "rows": [
+  {
+   "arm": "rayleigh_schrodinger_bound_gap_hbar_q",
+   "B_t_MeV": "8.651562",
+   "B_alpha_MeV": "28.316407",
+   "lower_MeV": "27.4652",
+   "upper_MeV": "30.0640",
+   "verdict": "INSIDE",
+   "position_vs_extended_lines": "between"
+  },
+  {
+   "arm": "sturm_liouville_excess_pd_hbar_q",
+   "B_t_MeV": "8.568486",
+   "B_alpha_MeV": "28.345634",
+   "lower_MeV": "27.1481",
+   "upper_MeV": "29.7350",
+   "verdict": "INSIDE",
+   "position_vs_extended_lines": "between"
+  },
+  {
+   "arm": "sturm_liouville_hall_post_triplet_pd_hbar_q",
+   "B_t_MeV": "8.607250",
+   "B_alpha_MeV": "28.512235",
+   "lower_MeV": "27.2961",
+   "upper_MeV": "29.8885",
+   "verdict": "INSIDE",
+   "position_vs_extended_lines": "between"
+  },
+  {
+   "arm": "sturm_liouville_excess_pd_nine_q_bare",
+   "B_t_MeV": "8.604856",
+   "B_alpha_MeV": "28.486461",
+   "lower_MeV": "27.2870",
+   "upper_MeV": "29.8790",
+   "verdict": "INSIDE",
+   "position_vs_extended_lines": "between"
+  },
+  {
+   "arm": "unspliced_3d",
+   "B_t_MeV": "9.132416",
+   "B_alpha_MeV": "27.063436",
+   "lower_MeV": "29.3006",
+   "upper_MeV": "31.9687",
+   "verdict": "OUT-OF-RANGE",
+   "position_vs_extended_lines": "below"
+  }
+ ],
+ "scope": "a: consistency with the LO-EFT correlation; nothing fitted or wired",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:56:22.310400+00:00",
+ "scriptFile": "tjon_band_position_probe.py",
+ "scriptHash": "0ec76af9d6fc",
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
+}

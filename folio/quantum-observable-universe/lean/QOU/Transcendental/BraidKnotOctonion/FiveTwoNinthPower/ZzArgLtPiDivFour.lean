@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower.ZzArgEqArctan
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds.FiveTwoShapeNormSqGtOne
 
 /-!
 # `FiveTwoNinthPower`, step 4 of 15: `zz_arg_lt_pi_div_four`
@@ -17,8 +18,11 @@ open QOU.Knot.FiveTwoVolume QOU.Knot.FiveTwoShapeBounds
 open Real Complex in
 /-- `arg z < π/4`, from `Im z < Re z`. -/
 theorem zz_arg_lt_pi_div_four : zz.arg < π / 4 := by
-  have hre := zz_re_pos
-  have hlt : zz.im / zz.re < 1 := (div_lt_one hre).mpr zz_im_lt_re
+  have h1 := congrArg Complex.re two_mul_zz.1
+  have h2 := congrArg Complex.im two_mul_zz.1
+  simp at h1 h2
+  have hre : 0 < zz.re := by linarith [fiveTwoRootData.x_pos]
+  have hlt : zz.im / zz.re < 1 := (div_lt_one hre).mpr (by linarith [fiveTwoRootData.y_lt_x])
   rw [zz_arg_eq_arctan, ← Real.arctan_one]
   exact Real.arctan_lt_arctan hlt
 

@@ -1,0 +1,13 @@
+{
+  "$comment": "Witnesses whose values were fitted to a measured value (an inverted target), recorded here because they predate the witness field `fitTarget` (WitnessBuilder.set_fit_target) and adding it by hand would break their scriptHash provenance. scripts/check-fit-target-consumers.py refuses any production script that reads one of these, or a witness built from one. New fitted witnesses should set the field instead of adding a row here. Bean qou-cuur item (c).",
+  "witnesses": {
+    "computations/delta-lambda-empirical-tabulation.witness.json": {
+      "fitTarget": "Delta_lambda solved from (M_CODATA - (Z m_p + N m_n)) / m_e per nucleus, equation (*) of delta_lambda_empirical_tabulation.py: CODATA nucleus masses inverted",
+      "source": "computations/delta_lambda_empirical_tabulation.py",
+      "recorded": "2026-12-21"
+    }
+  },
+  "namesWitnessesAsData": {
+    "computations/witness_provenance_audit.py": "classifies witness file names found in other scripts' source; its test fixtures quote delta-lambda-empirical-tabulation.witness.json as a string, it never reads the values"
+  }
+}

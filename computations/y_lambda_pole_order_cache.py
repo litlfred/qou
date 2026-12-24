@@ -14,7 +14,7 @@ to cache an n the upstream witness lacks is a no-op (script logs a
 "no Wenzl-bridge data, skipping" line).
 
 Runs once per n, writes `y-lambda-pole-order-cache.json`.
-Downstream consumers (`per_irrep_pole_atom_crystal.py`) read the
+Downstream consumers (`per_irrep_pole_atom_crystal.py`, retired to fsh-guts 2026-12-22, qou-g94g) read the
 cache instead of re-sympifying the long Wenzl-bridge expressions
 (which are exponentially-nested in n and require a bumped Python
 recursion limit at n ≥ 12).

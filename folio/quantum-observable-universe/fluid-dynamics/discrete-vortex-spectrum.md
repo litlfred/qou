@@ -1,29 +1,17 @@
-Let $\varrho$ denote a stable vortex filament of length $L$ in the :refterm[brane]{#brane} fluid with [aether parameter](#def:aether-parameter) $q > 1$. Its modes $z^{\pm k}$ are eigenvectors of the $q$-Laplacian $\Delta_q = (\hbar_q/L_q^2)\,E_q^2$, the square of the $q$-Euler operator, with the discrete eigenvalues $\lambda_k^{(q)} = [k]_q^2 \cdot \hbar_q / L_q^2$, where $[k]_q = (q^k - q^{-k})/(q - q^{-1})$ is the $q$-integer and $L_q$ is the $q$-deformed filament length ([Proposition](#prop:vortex-filament-q-laplacian)).
+Let $R$ be a commutative ring, $s \in R$ a unit and $q = s^2$, so that $q^{j} = s^{2j}$ is defined for every spin $j \in \tfrac12\mathbb{Z}_{\geq 0}$. For $x \in \tfrac12\mathbb{Z}$ write $[x]_q$ for an element of $R$ with $(q - q^{-1})\,[x]_q = q^{x} - q^{-x}$. For whole $x$ this is the $q$-integer; for half-odd $x$ such an element exists when $s + s^{-1}$ is a unit. Let $M$ be a module on which $\mathcal{U}_q(\mathfrak{su}(2))$ acts, let $H_q$ be a [$q$-rotor](#def:vortex-q-rotor) on $M$, and assume that $q - q^{-1}$ is not a zero divisor in $R$ or on $M$.
 
-Then:
-
-1. The spin label $j \in \frac{1}{2}\mathbb{Z}_{\geq 0}$ of the $\mathrm{SU}_q(2)$ representation carried by the holonomy around $\varrho$ indexes the **intensity levels** of the vortex. The vortex energy at level $j$ equals
+1. **Levels.** Let $w \in M$ be a highest-weight vector of spin $j$, that is $E w = 0$ and $K w = q^{2j} w$. On every vector $F^l w$ the $q$-rotor is multiplication by
 
    $$
-     E_j^{(q)} = 
-     \frac{\hbar_q}{2I_q}[j]_q[j+1]_q,
+     E_j^{(q)} = \frac{\hbar_q}{2I_q}\,[j]_q\,[j+1]_q .
    $$
 
-   where $I_q$ represents the $q$-deformed moment of inertia of the filament cross-section.
-
-2. Transitions between neighbouring intensity levels, $j \to j'$ with $|j - j'| = 1$, exchange the energy difference of the two levels. The selection rule is part of the vortex model; it is not produced by the ladder operators $E_\pm$, which change the weight $m$ within a fixed spin $j$. The energy exchanged evaluates to
+2. **Differences of neighbouring levels.**
 
    $$
-     \Delta E_{j \to j'} = 
-     \frac{\hbar_q}{2I_q}
-     \bigl([j']_q[j'+1]_q - [j]_q[j+1]_q\bigr).
+     E_{j+1}^{(q)} - E_j^{(q)} = \frac{\hbar_q}{2I_q}\,[2j+2]_q .
    $$
 
-3. In the :refterm[classical limit]{#classical-limit-functor} $q \to 1$:
-   - $[k]_q \to k$, returning the classical Kelvin-wave spectrum.
-   - $[j]_q[j+1]_q \to j(j+1)$, reducing the energy levels to the rigid-rotor spectrum of standard angular momentum.
-   - The selection rule $\Delta j = \pm 1$ has the form of the classical dipole selection rule.
+As $q \to 1$ the bracket $[x]_q$ tends to $x$, and these become the rigid-rotor values $\frac{\hbar}{2I}\,j(j+1)$ and $\frac{\hbar}{2I}\,(2j+2)$ of ordinary angular momentum.
 
-The first two limits in item 3 hold independently of items 1–2, which are the conjectural part: they are properties of the $q$-number alone. Writing $[k]_q = q^{k-1} + q^{k-3} + \cdots + q^{-(k-1)}$, a sum of $k$ powers of $q$, each term equals $1$ at $q = 1$, so $[k]_1 = k$, and since $[k]_q$ is a Laurent polynomial in $q$ this value is also its limit as $q \to 1$; applied to the factors of $[n]_q[n+1]_q$ for integer $n$ this gives the rigid-rotor values $n(n+1)$.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+That a transition of a vortex changes $j$ by one is a further assumption of the model, of the same form as the classical dipole selection rule. It does not follow from items 1 and 2: the $q$-rotor alone does not say which transitions occur, and the ladder operators $E$ and $F$ change the weight within a fixed spin. Under that assumption item 2 is the energy exchanged.

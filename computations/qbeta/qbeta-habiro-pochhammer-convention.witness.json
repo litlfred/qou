@@ -6,16 +6,16 @@
   "scope": "(b) for the discrepancy \u2014 an exact arithmetic mismatch against a stored witness, with the convention declared by the witness itself. (a) for the fix direction. Confined to the FORMALIZATION: the compute layer already used (1-u^k), so no published number was wrong, and the corrected declaration has zero external consumers.",
   "reconstruction": {
     "p (proton, A=1)": {
-      "witness_tr_M_at_q0": "0.6293284022029219051444",
+      "witness_tr_M_at_q0": "0.6293284022029219181653",
       "pochhammer_1_minus_u_k": "0.6293284022029219181653",
-      "rel_err_1_minus_u_k": "2.069e-17",
+      "rel_err_1_minus_u_k": "7.721e-31",
       "pochhammer_1_minus_u_2k": "2.892373666827665779077",
       "rel_err_1_minus_u_2k": "3.596"
     },
     "n (neutron, A=1)": {
-      "witness_tr_M_at_q0": "0.4751335171556822112807",
+      "witness_tr_M_at_q0": "0.4751335171556822125061",
       "pochhammer_1_minus_u_k": "0.4751335171556822125061",
-      "rel_err_1_minus_u_k": "2.579e-18",
+      "rel_err_1_minus_u_k": "1.221e-32",
       "pochhammer_1_minus_u_2k": "1.432438484041037834848",
       "rel_err_1_minus_u_2k": "2.015"
     }
@@ -34,12 +34,12 @@
     {
       "name": "1_minus_u_k_reproduces_the_stored_trM",
       "passed": true,
-      "detail": "p (proton, A=1): 2.069e-17; n (neutron, A=1): 2.579e-18 \u2014 both atoms reconstruct to better than 1e-15 at 60 dps, evaluating the a_m through sympy exact rationals rather than the producer's float64 path."
+      "detail": "p (proton, A=1): 7.721e-31; n (neutron, A=1): 1.221e-32 \u2014 both atoms reconstruct to better than 1e-15 at 60 dps, evaluating the a_m through sympy exact rationals rather than the producer's float64 path."
     },
     {
       "name": "1_minus_u_2k_is_off_by_hundreds_of_percent",
       "passed": true,
-      "detail": "p (proton, A=1): rel 3.596 (2.892373666827665779077 vs 0.6293284022029219051444); n (neutron, A=1): rel 2.015 (1.432438484041037834848 vs 0.4751335171556822112807) \u2014 this is what the Lean definition and the .md both specified. Not a rounding question: 507 % and 362 %."
+      "detail": "p (proton, A=1): rel 3.596 (2.892373666827665779077 vs 0.6293284022029219181653); n (neutron, A=1): rel 2.015 (1.432438484041037834848 vs 0.4751335171556822125061) \u2014 this is what the Lean definition and the .md both specified. Not a rounding question: 507 % and 362 %."
     },
     {
       "name": "it_was_also_a_notation_error_independently",
@@ -49,11 +49,11 @@
   ],
   "allPassed": true,
   "scriptFile": "qbeta_habiro_pochhammer_convention_probe.py",
-  "scriptHash": "b8de012f0ace",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
-  "commitSha": "791b6c9c21ee3e68f2b9616eefe34d1c46d30339",
+  "scriptHash": "ee08d9ab49ad",
+  "scriptCommitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
+  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "engine": "python+sympy+mpmath",
-  "computedAt": "2026-09-07T10:13:54.719112+00:00",
+  "computedAt": "2026-12-23T06:51:32.076054+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",

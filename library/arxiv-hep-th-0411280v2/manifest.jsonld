@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-hep-th-0411280v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Black Holes, q-Deformed 2d Yang-Mills, and Non-perturbative Topological Strings",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "basis": "arXiv abstract page https://arxiv.org/abs/hep-th/0411280 licence link, read 2026-12-18. Not an open licence: arXiv may distribute, this folio may not. Referenced (fair-use) entry only; PDF not committed to public qou, held in litlfred/qou-private.",
+    "written_by": "alpha-s conditional literature ingest (2026-12-18)"
+  },
+  "meta": {
+    "doc_id": "arxiv-hep-th-0411280v2",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-hep-th-0411280v2.pdf",
+    "source_sha256": "5e34113c1c727ac732a9514d28c5e40ed2b79211e5edf2840e133850c14dce5c",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

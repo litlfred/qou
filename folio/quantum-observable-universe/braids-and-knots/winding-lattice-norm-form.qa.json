@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0e454653104e",
+          "ts": "28dd5772fff6",
+          "lean": "ca400e84190a",
+          "lean_statement": "352b07eea0f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:09:53.986Z",
+        "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+        "notes": "Pell commentary restated at norm level 4 (owner card 2026-12-22); the italic statement (ring identity, two norm recursions) and the Lean are unchanged. Checked: level 4 lattice classes are +-(x_n - y_n, 2y_n)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:09:53.986Z"
+}

@@ -88,6 +88,7 @@ noncomputable def bracketZetaFamily : ZetaFamily where
 /-- The inhabitant's ζ₄ fibre is the monodromy-point modular zero. -/
 theorem bracketZetaFamily_zeta4 : bracketZetaFamily.toFun I = 0 := by
   show bracketFamily I = 0
+  rw [bracketFamily_eq_bracket]
   exact bracket_eq_zero_of_sq_eq_neg_one Complex.I_sq
 
 /-- The inhabitant's ζ₈ fibre is `√2` — the Q_β witness point. -/

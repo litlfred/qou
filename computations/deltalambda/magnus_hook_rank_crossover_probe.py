@@ -92,50 +92,50 @@ def main():
     args = ap.parse_args()
     global _WANT_DPS
     _WANT_DPS = args.dps
-    mp.mp.dps = args.dps
-    q = base.Q0
+    with mp.workdps(args.dps):
+        q = base.Q0
 
-    for A in args.A:
-        n = 3 * A
-        Z, N = A // 2, A - A // 2
-        gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
-        ngen = max(gens) + 1
-        L = len(gens)
-        sV, _ = reflection_generators(n, ngen, q)
-        _assert_dps(f"A={A}")
+        for A in args.A:
+            n = 3 * A
+            Z, N = A // 2, A - A // 2
+            gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
+            ngen = max(gens) + 1
+            L = len(gens)
+            sV, _ = reflection_generators(n, ngen, q)
+            _assert_dps(f"A={A}")
 
-        print(f"[rank] A={A} (n={n})")
-        if n <= 9:
-            # COMPLETE census is affordable here, so the hook's exact rank is available.
-            print(f"  complete census affordable — reporting the hook's EXACT RANK per level")
-            print("     b   hook rank / level size   level max      level min      hook is")
-            for b, rank, size, hi, lo in hook_rank_complete(n, gens, q, ngen):
-                where = ("MAXIMUM" if rank == 1 else
-                         "MINIMUM" if rank == size else f"rank {rank}")
-                print(f"    {b:>2}   {rank:>6} / {size:<14} {mp.nstr(hi,8):>12}   "
-                      f"{mp.nstr(lo,8):>12}   {where}")
-        else:
-            # Complete census is ~1e11 ops (Σ dim_λ² = n!). Refuting MAXIMALITY needs one shape.
-            print(f"  complete census NOT affordable (Σ_λ dim_λ² = {n}! ), so only MAXIMALITY is")
-            print(f"  decidable here — one comparison shape suffices to refute it, and no number")
-            print(f"  of shapes short of the whole level can establish MINIMALITY.")
-            print("     b   hook per-dim     two-row per-dim   hook > two-row?   decides")
-            prev = mp.mpf(0)
-            for b in range(1, n // 2 + 1):
-                hk = burau_closed_form(b, gens, q, ngen, sV, L) / math.comb(n - 1, b)
-                sec, _D = sector_majorant_sparse(n, b, gens, q)
-                d = math.comb(n, b) - math.comb(n, b - 1)
-                tr = (mp.re(sec) - prev) / d
-                prev = mp.re(sec)
-                if b == 1:
+            print(f"[rank] A={A} (n={n})")
+            if n <= 9:
+                # COMPLETE census is affordable here, so the hook's exact rank is available.
+                print(f"  complete census affordable — reporting the hook's EXACT RANK per level")
+                print("     b   hook rank / level size   level max      level min      hook is")
+                for b, rank, size, hi, lo in hook_rank_complete(n, gens, q, ngen):
+                    where = ("MAXIMUM" if rank == 1 else
+                             "MINIMUM" if rank == size else f"rank {rank}")
+                    print(f"    {b:>2}   {rank:>6} / {size:<14} {mp.nstr(hi,8):>12}   "
+                          f"{mp.nstr(lo,8):>12}   {where}")
+            else:
+                # Complete census is ~1e11 ops (Σ dim_λ² = n!). Refuting MAXIMALITY needs one shape.
+                print(f"  complete census NOT affordable (Σ_λ dim_λ² = {n}! ), so only MAXIMALITY is")
+                print(f"  decidable here — one comparison shape suffices to refute it, and no number")
+                print(f"  of shapes short of the whole level can establish MINIMALITY.")
+                print("     b   hook per-dim     two-row per-dim   hook > two-row?   decides")
+                prev = mp.mpf(0)
+                for b in range(1, n // 2 + 1):
+                    hk = burau_closed_form(b, gens, q, ngen, sV, L) / math.comb(n - 1, b)
+                    sec, _D = sector_majorant_sparse(n, b, gens, q)
+                    d = math.comb(n, b) - math.comb(n, b - 1)
+                    tr = (mp.re(sec) - prev) / d
+                    prev = mp.re(sec)
+                    if b == 1:
+                        print(f"    {b:>2}   {mp.nstr(hk,8):>14}   {mp.nstr(tr,8):>15}   "
+                              f"{'same shape':<15}   nothing (they are one shape)")
+                        continue
+                    above = hk > tr
                     print(f"    {b:>2}   {mp.nstr(hk,8):>14}   {mp.nstr(tr,8):>15}   "
-                          f"{'same shape':<15}   nothing (they are one shape)")
-                    continue
-                above = hk > tr
-                print(f"    {b:>2}   {mp.nstr(hk,8):>14}   {mp.nstr(tr,8):>15}   "
-                      f"{('yes' if above else 'NO'):<15}   "
-                      f"{'hook still could be max' if above else 'hook is NOT the level max'}")
-        print()
+                          f"{('yes' if above else 'NO'):<15}   "
+                          f"{'hook still could be max' if above else 'hook is NOT the level max'}")
+            print()
 
 
 if __name__ == "__main__":

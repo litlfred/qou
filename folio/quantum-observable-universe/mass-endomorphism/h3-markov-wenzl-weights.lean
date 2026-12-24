@@ -12,14 +12,10 @@ Jones-normalised Markov trace is chiral, not invariant under the
 sign-twist automorphism σ ↦ −q·σ⁻¹.  Caught in review.)
 
 SCOPE: these are the JONES / Temperley-Lieb weights (the Borromean
-rings' Jones polynomial), NOT the general tr_M y_λ used by the mass
-pipeline.  The pipeline uses the full-Hecke Ocneanu Markov trace
-(z = 1/(q^{1/2}+q^{-1/2}), Wenzl Schur-principal), whose y_(1^3)(q) ≠ 0
-for q ≠ 1 — proved canonical (Path A = Path B) in
-docs/audits/2026-05-05-y-lambda-tr-m-equivalence-proof.md.  The two
-traces agree at q = 1 and on writhe-0 observables (so physical masses
-are insensitive) but diverge at q ≠ 1.  See
-docs/audits/2026-06-13-wenzl-trace-normalization-prop-compute-mismatch.md.
+rings' Jones polynomial), the trace at z = q³/(q²+1) (convention D).
+The mass and binding channels use this same trace (owner ruling
+2026-08-09 excised the full-Hecke Ocneanu trace, convention C).  The
+full closed forms are proved in the Backing module named below.
 
 This file proves two structural kernels of the proposition:
 
@@ -35,14 +31,10 @@ This file proves two structural kernels of the proposition:
    Σ_λ y_λ(1) · d_λ = (1/2)·1 + (1/4)·2 + 0·1 = 1.  Proved by
    norm_num.
 
-The full categorical statement — that these ARE the Frobenius
-coefficients of the Jones-normalised Markov trace (requiring the
-Markov-trace existence/uniqueness theorem on H_n(q) and the
-TL-factorisation of the Jones polynomial) — is deferred until those
-theorems are available in Mathlib at the needed depth.  Steps 1–3 of
-the narrative proof in the `.md` give the rigorous argument; the
-Borromean closed form `prop:borromean-markov-trace-closed-form`
-pins y_(2,1)(q) = 1/[2]_q² uniquely.
+That these ARE the Frobenius coefficients of the Jones-normalised
+Markov trace, and the only ones, is proved in
+`QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights`
+(the block's lean.ref), over any commutative ring with [2]_q invertible.
 -/
 
 import Mathlib.Data.Real.Basic
@@ -84,13 +76,7 @@ theorem h3_markov_wenzl_weights :
 --  polynomials" — the Markov trace on H_n(q), its [2]_q^{c-1}
 --  closure normalisation, and the Temperley-Lieb factorisation of
 --  the Jones polynomial.)
--- Deferred full categorical statement (needs Markov-trace existence
--- + TL factorisation in Mathlib):
---
---   theorem H3MarkovWenzlWeights :
---     ∀ q ≠ 0,  wenzl_weight (3:Partition) q = qint 4 q / (qint 2 q)^3
---             ∧ wenzl_weight (2,1) q = 1 / (qint 2 q)^2
---             ∧ wenzl_weight (1,1,1) q = 0
---     := sorry
+-- The full statement is proved in
+-- `QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights`.
 
 end QOU.BraidsAndKnots

@@ -51,14 +51,14 @@ edge. Let `c x` depend continuously on `x`, with `c x₀` at ratio `r ∈ (0, 1)
 `x` near `x₀` the triangle `{v, b, c}` meets the edges `[V k, V (k+1)]` of the path `b … a`, the
 edge `[a, v]` and the segments only in `{v, b}`. -/
 theorem eventually_dropStraight {N : ℕ} {W : X → Fin (N + 3) → E} (hW : Continuous W)
-    (hP : (polyOf (W x₀)).IsSimple) {c : X → E} (hc : Continuous c) {r : ℝ} (hr0 : 0 < r)
+    (hP : (polyOf ℝ (W x₀)).IsSimple) {c : X → E} (hc : Continuous c) {r : ℝ} (hr0 : 0 < r)
     (hr1 : r < 1) (hc0 : c x₀ = ratioPt r (W x₀ (Fin.last (N + 2))) (W x₀ 0))
     {J : Type*} [Finite J] {s t : J → X → E} (hs : ∀ j, Continuous (s j))
     (ht : ∀ j, Continuous (t j))
-    (hR : ∀ j, Disjoint (segment ℝ (s j x₀) (t j x₀)) (polyOf (W x₀)).carrier) :
+    (hR : ∀ j, Disjoint (segment ℝ (s j x₀) (t j x₀)) (polyOf ℝ (W x₀)).carrier) :
     ∀ᶠ x in 𝓝 x₀,
       convexHull ℝ {W x (Fin.last (N + 2)), W x 0, c x} ∩
-        (coreSet (W x) ∪ segment ℝ (W x (iA N)) (W x (Fin.last (N + 2))) ∪
+        (coreSet ℝ (W x) ∪ segment ℝ (W x (iA N)) (W x (Fin.last (N + 2))) ∪
           ⋃ j, segment ℝ (s j x) (t j x)) ⊆ {W x (Fin.last (N + 2)), W x 0} := by
   have hWi : ∀ i, Continuous fun x => W x i := fun i => (continuous_apply i).comp hW
   set a : X → E := fun x => W x (iA N) with ha_def
@@ -72,8 +72,8 @@ theorem eventually_dropStraight {N : ℕ} {W : X → Fin (N + 3) → E} (hW : Co
   -- at `x₀` the triangle is the closing edge
   have hT0 : convexHull ℝ {v x₀, b x₀, c x₀} = segment ℝ (v x₀) (b x₀) := by
     rw [hc0]; exact convexHull_triple_ratioPt hr0.le hr1.le _ _
-  have hclose : segment ℝ (v x₀) (b x₀) ⊆ (polyOf (W x₀)).carrier := by
-    have := (polyOf (W x₀)).edge_subset_carrier (Fin.last (N + 2))
+  have hclose : segment ℝ (v x₀) (b x₀) ⊆ (polyOf ℝ (W x₀)).carrier := by
+    have := (polyOf ℝ (W x₀)).edge_subset_carrier (Fin.last (N + 2))
     rwa [polyOf_edge_last] at this
   -- the edge `[a, v]` touches the triangle only at `v`
   have hA : ∀ᶠ x in 𝓝 x₀,

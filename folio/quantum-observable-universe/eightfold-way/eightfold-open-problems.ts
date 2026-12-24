@@ -12,7 +12,7 @@ export default remark({
   title: "Open problems",
   interprets: "prop:schur-weyl-eightfold",
   lean: {
-    ref: "qou:QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10",
+    ref: "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10",
   },
   cites: ["jimbo1986", "bichon2003", "baez2002", "kleinkreisler1996", "muger2000-galois"],
   computation: {
@@ -25,11 +25,14 @@ export default remark({
   },
   uses: [
     "prop:a2-from-three-strands",
+    "prop:cauchy-decomposition",
     "prop:color-su3-from-g2",
     "prop:schur-weyl-eightfold",
     "rem:flavor-charge-assignments",
     "prop:quantum-weight-multiplicities",
+    "prop:quantum-modules-no-symmetry",
     "prop:quantum-schur-weyl-duality",
+    "prop:weyl-module-dimension",
     "conj:fibre-polynomial-growth",
   ],
   authorNotes: [

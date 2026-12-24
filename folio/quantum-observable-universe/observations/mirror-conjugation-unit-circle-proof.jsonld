@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-mirror-conjugation-unit-circle",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mirror-conjugation-unit-circle",
+  "kind": "proof",
+  "title": "Proof that the mirror is complex conjugation on the unit circle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mirror-conjugation-unit-circle"
+  ],
+  "text": "mirror-conjugation-unit-circle-proof.md",
+  "provenance": "authored"
+}

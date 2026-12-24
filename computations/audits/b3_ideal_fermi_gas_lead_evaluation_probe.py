@@ -96,7 +96,7 @@ for p in ("computations", "tools/qou-substrate/python"):
 
 from mpmath import mp  # noqa: E402
 
-mp.dps = 60
+_WORK_DPS = 60
 
 FAILURES: list[str] = []
 CHECKS = 0
@@ -276,6 +276,11 @@ def section4() -> None:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("qou-brng — the ideal-Fermi-gas lead, evaluated")
     print("=" * 72)
     section1()

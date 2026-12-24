@@ -11,7 +11,7 @@ import Mathlib.Tactic.LinearCombination
 # QOU.Mass.CyclotomicBoundaryKeystone — the Habiro-tail cyclotomic boundary at n = 5
 
 Formalizes the *finite forward direction* of `conj:cyclotomic-boundary-at-keystone`
-([`cyclotomic-boundary-at-keystone.md`](../../../mass-theory/cyclotomic-boundary-at-keystone.md))
+([`cyclotomic-boundary-at-keystone.md`](../../../mass-habiro-plancherel/cyclotomic-boundary-at-keystone.md))
 and the n = 6 non-cyclotomicity certificate, as far as is honestly provable.
 
 The binding `q`-deformation of the na-Stokes period `S(n) = Σ_{λ⊢n} dim_q(λ)`

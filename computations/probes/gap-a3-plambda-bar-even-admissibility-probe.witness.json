@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:49:29.603327+00:00",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "computedAt": "2026-12-24T01:41:22.509903+00:00",
+  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
   "assertions": [
     {
       "name": "row_count_channels_bar_inadmissible",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 36,
+  "durationMs": 40,
   "computation": "gap-a3-plambda-bar-even-admissibility-probe",
   "scriptFile": "gap_a3_plambda_bar_even_admissibility_probe.py",
-  "scriptHash": "0da042aa5461",
-  "scriptCommitSha": "0d9aedfc69c9dbd371b6575158a873eed02bc09a",
+  "scriptHash": "d4c6075a3327",
+  "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,10 +39,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -54,9 +52,9 @@
   "auditOnly": "docs/audits/2026-06-20-gap-a3-plambda-bar-even-admissibility.md",
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
-    "A_D_at_q0": "22.975451662315613206466261572364816994981714298291",
+    "A_D_at_q0": "40.967112366174112238562095314359286442785276731854",
     "tr_M_beta_D": "0.1519683392042316075926656977510661412712409646552478719212028954008668",
-    "target_after_A_factored": "-0.1894734417382284989104672294731036662590919611610931919935792110238943"
+    "target_after_A_factored": "-0.1062617707354849150887583640328235318424834928858442908637016760354276"
   },
   "data": {
     "discipline": "EXPLORATORY",
@@ -92,8 +90,8 @@
                 1
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -109,8 +107,8 @@
                 1
               ]
             ],
-            "P_lambda": 5.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "5.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -125,8 +123,8 @@
                 1
               ]
             ],
-            "P_lambda": 9.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "9.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -140,8 +138,8 @@
                 2
               ]
             ],
-            "P_lambda": 5.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "5.0",
+            "P_lambdaT": "0.0"
           }
         ]
       },
@@ -164,8 +162,8 @@
                 1
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -181,8 +179,8 @@
                 1
               ]
             ],
-            "P_lambda": 5.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "5.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -197,8 +195,8 @@
                 1
               ]
             ],
-            "P_lambda": 9.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "9.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -214,8 +212,8 @@
                 1
               ]
             ],
-            "P_lambda": 10.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "10.0",
+            "P_lambdaT": "0.0"
           }
         ]
       },
@@ -238,8 +236,8 @@
                 1
               ]
             ],
-            "P_lambda": 7.625342037132497,
-            "P_lambdaT": 0.0
+            "P_lambda": "7.62534203713249695670141762989",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -255,8 +253,8 @@
                 1
               ]
             ],
-            "P_lambda": 5.220441275326898,
-            "P_lambdaT": 0.0
+            "P_lambda": "5.22044127532689824496043325299",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -271,8 +269,8 @@
                 1
               ]
             ],
-            "P_lambda": 3.043706208532522,
-            "P_lambdaT": 0.0
+            "P_lambda": "3.04370620853252198940201933568",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -286,8 +284,8 @@
                 2
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           }
         ]
       },
@@ -310,8 +308,8 @@
                 1
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -327,8 +325,8 @@
                 1
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -343,8 +341,8 @@
                 1
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -358,8 +356,8 @@
                 2
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           }
         ]
       }
@@ -481,7 +479,25 @@
         }
       ]
     },
-    "verdict": "NARROWING. The bar-even (λ↔λᵀ) admissibility constraint rules the row-count content channels INADMISSIBLE independently of their numerical refutation: C1_sl2_schur_weyl, C2_sl3_schur_weyl, C3_sl2_qdim, C4_sl2_indicator all break P_λ = P_{λᵀ} (the `rows(λ) ≤ k` selector is not transpose-invariant — rows(λᵀ) = columns(λ)). The flat substrate weight w_λ = y_λ·χ^λ(β_D) is carrying a substantial bar-odd component (fraction 50.00%); a bar-even P_λ annihilates it, so any deviation living in the bar-odd sector is structurally unreachable. Conclusion: GAP-A-3 P_λ must be a TRANSPOSE-INVARIANT functional (e.g. of {λ,λᵀ}-symmetric statistics: n(λ)+n(λᵀ), symmetric hook/content combinations), NOT a row-count or column-count selector. This is a formalize-first refutation of the content-channel family and a constraint on the admissible family — not a new fitted P_λ (no 7th ansatz)."
+    "verdict": "NARROWING. The bar-even (λ↔λᵀ) admissibility constraint rules the row-count content channels INADMISSIBLE independently of their numerical refutation: C1_sl2_schur_weyl, C2_sl3_schur_weyl, C3_sl2_qdim, C4_sl2_indicator all break P_λ = P_{λᵀ} (the `rows(λ) ≤ k` selector is not transpose-invariant — rows(λᵀ) = columns(λ)). The flat substrate weight w_λ = y_λ·χ^λ(β_D) is carrying a substantial bar-odd component (fraction 50.00%); a bar-even P_λ annihilates it, so any deviation living in the bar-odd sector is structurally unreachable. Conclusion: GAP-A-3 P_λ must be a TRANSPOSE-INVARIANT functional (e.g. of {λ,λᵀ}-symmetric statistics: n(λ)+n(λᵀ), symmetric hook/content combinations), NOT a row-count or column-count selector. This is a formalize-first refutation of the content-channel family and a constraint on the admissible family — not a new fitted P_λ (no 7th ansatz).",
+    "upstream_witness_hashes": [
+      {
+        "path": "y-lambda-at-q0.witness.json",
+        "sha256": "3df672015f3ad4eae047acd6cc9acc5d2aa3350fd82b7189db647aae4cbd14c0",
+        "size_bytes": 48429,
+        "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+        "scriptCommitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+        "computedAt": "2026-12-23T00:41:26.634322+00:00"
+      },
+      {
+        "path": "chi-deuteron-h6-at-q0-50dps.witness.json",
+        "sha256": "5ddd21cea17da333e39700c19e1989ff7b787be217114cd3bfaa2502ab8130df",
+        "size_bytes": 5274,
+        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+        "computedAt": "2026-11-24T15:45:51.005177+00:00"
+      }
+    ]
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

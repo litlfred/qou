@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-separable-algebras-level-k",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:separable-algebras-level-k",
+  "kind": "proof",
+  "title": "Proof of the list of separable algebras at level $k$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-separable-algebras-level-k"
+  ],
+  "text": "separable-algebras-level-k-proof.md",
+  "provenance": "authored"
+}

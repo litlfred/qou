@@ -3,8 +3,8 @@ import QOU.BraidsAndKnots.GBSpectralSequenceHecke
 /-!
 # `QOU.BraidKnot.FirstPage` — Hecke structure constants exist (regular-representation construction)
 
-LaTeX label: `rem:gb-spectral-sequence-first-page` (interpreting `prop:gb-spectral-sequence`;
-bean `qou-6ks0`). `GBSpectralSequenceHecke` proves the first-page statement for any structure
+LaTeX label: `prop:gb-spectral-sequence`, part (2)
+(bean `qou-6ks0`). `GBSpectralSequenceHecke` proves the first-page statement for any structure
 constants `c` with `IsHeckeTable D h c`. This file constructs such constants, following the
 proof of the existence of the Hecke algebra in [humphreys1990] §7.1–7.3 (and
 [geckpfeiffer2000] §4.4): on functions `W → R` (coordinates in the basis `{T_w}`) let `λ_s`

@@ -991,6 +991,9 @@ def main() -> int:
     # ── 5. Evaluate All 6 Pre-Registered Zero-Fit Ablation Arms (`selected = "none"`) ──
     p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
+    # witness-copy-intentional: measured alpha-decay half-lives in seconds (NNDC),
+    # preregistered comparison inputs. coulomb-alpha-one-radius.witness.json records the
+    # same measurement for 226Ra; it is not a value that producer computed.
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
         ("210Po", 84, 126, mp.mpf("11955712.32")),
         ("212Po", 84, 128, mp.mpf("2.944e-7")),

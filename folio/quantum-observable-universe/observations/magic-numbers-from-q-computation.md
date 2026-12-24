@@ -31,9 +31,9 @@ At $q = 1$ (the classical limit), all $[\rho]_q \to \rho$, $w_\lambda \to \dim(\
 
 The second difference $\delta^2 \Phi(Z)$ is computed for $Z = 1\ldots 30$ at $K = 10$ by a block-diagonal optimised computation.
 
-**Cross-link: homological route past the $K = 12$ barrier**
+**Cross-link: the homological statement**
 
-The Hoefsmit-seminormal pipeline above terminates at $K = 10$. The [homological shell-condensation conjecture](#conj:homological-shell-condensation) provides a $K$-independent algebraic-geometry route. The magic ladder $\{2, 8, 20, 28, 50, 82, 126\}$ is read off the collapse of a Białynicki–Birula spectral sequence at $E_2$, with no matrix evaluation required.
+The Hoefsmit-seminormal pipeline above terminates at $K = 10$. The [homological shell-condensation conjecture](#conj:homological-shell-condensation) is a separate, $K$-independent statement. It proposes that a Białynicki–Birula spectral sequence collapses at $E_2$ for $n \in \{2, 8, 20, 28, 50, 82, 126\}$. It involves no matrix evaluation, and it is open.
 
 **Spin-orbit route: what one ribbon can and cannot do**
 

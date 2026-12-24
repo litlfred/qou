@@ -4,8 +4,8 @@ import QOU.BraidsAndKnots.LengthSpectralSequenceH3
 /-!
 # `QOU.BraidKnot.FirstPage` — the zeroth page of the length spectral sequence is the graded algebra's Hochschild complex
 
-LaTeX label: `rem:gb-spectral-sequence-first-page` (interpreting `prop:gb-spectral-sequence`;
-bean `qou-6ks0`). This file formalises the *argument* of the remark up to the step
+LaTeX label: `prop:gb-spectral-sequence`, part (2)
+(bean `qou-6ks0`). This file formalises the argument of part (2) up to the step
 `E₁ = H(E₀)` ([weibel1994] §5.4), which is `GBSpectralSequenceE1`.
 
 **Setting (ring-first).** `R` is a commutative ring and `W` a finite type indexing a basis
@@ -384,7 +384,7 @@ theorem nc_isLengthFiltered_and_graded :
 end LengthSpectralSequence.H3
 
 open FirstPage in
-/-- **`rem:gb-spectral-sequence-first-page`, the identification of `E₀` (bundle).** For every
+/-- **`prop:gb-spectral-sequence` (2), the identification of `E₀` (bundle).** For every
 length-filtered algebra given by structure constants `c` in a basis indexed by a finite `W`:
 
 1. `d` preserves `F^p`;

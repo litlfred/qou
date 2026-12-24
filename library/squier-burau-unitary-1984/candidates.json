@@ -57,9 +57,15 @@
    "block_id": "thm-sec-000-01",
    "block_iri": "library/squier-burau-unitary-1984/blocks/thm-sec-000-01",
    "claim_id": "squier-burau-unitary-1984#thm-sec-000-01",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SquierForm.lean:squier_1984",
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SquierForm.lean:squier_laurent",
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SquierForm.lean:squier"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved as printed over Z[t, 1/t] (squier_1984) and in the Hermitian form over Z[s, 1/s] (squier_laurent), for every number of strands; the invariance holds over every commutative ring with a homomorphism that inverts t.",
+   "lean_updated": "2026-12-23 (session_01Qmmkt6Vx9S8JDg5t5LMy6H)"
   }
  ]
 }
