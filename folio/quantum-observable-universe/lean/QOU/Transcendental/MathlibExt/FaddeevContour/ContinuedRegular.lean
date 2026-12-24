@@ -45,7 +45,7 @@ theorem analyticAt_continued {b z : ℂ × ℂ × ℂ → ℂ} {A B : ι → ℂ
       (h K 0 (Nat.zero_le _) N hN).2.2.disjoint) hb0
     (m := (Fintype.card ι + 2) * M) (k := 0) (N := 0) 0 (by omega) (by omega)
     (by
-      have := reach_base hb0 (r := Fintype.card ι) M (N := 0) hM.self_of_nhds.2.1 (by simpa using hM.self_of_nhds.2.2)
+      have := reach_base hb0 (r := Fintype.card ι) (d := ∑ j, B j y₀ - ∑ i, A i y₀) M (N := 0) hM.self_of_nhds.2.1 (by simpa using hM.self_of_nhds.2.2)
       simpa using this)
   refine key.congr ?_
   filter_upwards [hM, eventually_clear hb0 hb hz hA hB K (h K)] with y h1 h2
@@ -79,13 +79,13 @@ theorem meromorphicAt_continued {b : ℂ} {A B : ι → ℂ} (hb : 0 < b.re) (h 
         (B := fun i _ => B i) hbn cst (hz' k) (fun _ => cst) (fun _ => cst) N j).meromorphicAt)
     (fun k N hN a1 a2 => by
       have := analyticAt_stateIntegral (b := fun _ => b) (z := fun y => y.1 - k * b⁻¹) (A := fun i _ => raise b A N i)
-        (B := fun i _ => B i) (y₀ := (z₀, 0, 0)) hb analyticAt_const (by fun_prop) (fun _ => analyticAt_const)
+        (B := fun i _ => B i) (y₀ := (z₀, 0, 0)) hb analyticAt_const (analyticAt_fst.sub analyticAt_const) (fun _ => analyticAt_const)
         (fun _ => analyticAt_const) a1 a2 (h N).disjoint
       exact (AnalyticAt.comp (g := fun y : ℂ × ℂ × ℂ => stateIntegral b (y.1 - k * b⁻¹) (raise b A N) B)
         (f := fun z : ℂ => (z, (0 : ℂ), (0 : ℂ))) this (by fun_prop)).meromorphicAt) hb
     (m := (Fintype.card ι + 2) * M) (k := 0) (N := 0) 0 (by omega) (by omega)
     (by
-      have := reach_base hb (r := Fintype.card ι) M (N := 0) hM.self_of_nhds.2.1 (by simpa using hM.self_of_nhds.2.2)
+      have := reach_base hb (r := Fintype.card ι) (d := ∑ j, B j - ∑ i, A i) M (N := 0) hM.self_of_nhds.2.1 (by simpa using hM.self_of_nhds.2.2)
       simpa using this)
   refine key.congr ?_
   have hv : (cycle b B).coeff (Fintype.card ι) ≠ 0 := by

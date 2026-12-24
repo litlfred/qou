@@ -89,7 +89,7 @@ theorem descend_induction {E : Type*} (Q : (E → ℂ) → Prop) {b z : E → �
     (hmul : ∀ F G : E → ℂ, Q F → Q G → Q fun y => F y * G y)
     (hcoef : ∀ l, ∀ k ≤ K, ∀ N ≤ K, ∀ j, Q fun y => numerator (b y) (fun i => A i y) (fun i => B i y) l
       (z y - k * (b y)⁻¹, N, j) / denominator (b y) (fun i => A i y) (fun i => B i y) (z y - k * (b y)⁻¹, N, j))
-    (hleaf : ∀ k N, N ≤ K → (z y₀ - k * (b y₀)⁻¹).re < 0 → (∑ j, B j y₀ - ∑ i, raise (b y₀) (fun i => A i y₀) N i).re <
+    (hleaf : ∀ k N : ℕ, N ≤ K → (z y₀ - k * (b y₀)⁻¹).re < 0 → (∑ j, B j y₀ - ∑ i, raise (b y₀) (fun i => A i y₀) N i).re <
       (z y₀ - k * (b y₀)⁻¹).re → Q fun y => stateIntegral (b y) (z y - k * (b y)⁻¹) (raise (b y) (fun i => A i y) N)
         fun i => B i y) (hb : 0 < (b y₀).re) : ∀ {m k N : ℕ} (j : ℕ), k + Fintype.card ι * m ≤ K → N + m ≤ K →
     Reach (next (b y₀) (Fintype.card ι)) (base (b y₀) (∑ j, B j y₀ - ∑ i, A i y₀) (Fintype.card ι)) m
