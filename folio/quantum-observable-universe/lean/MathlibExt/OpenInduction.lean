@@ -12,7 +12,7 @@ some open neighbourhood `U x` of `x`, for each point `x`.
 
 * `OpenInduction.of_refinement`: a space whose open covers are refined by finite covers, closed
   under intersection, with contractible or empty members has open induction. Triangulated compact
-  spaces are examples (`MathlibExt.FibreEulerTower.openInduction_gtri`).
+  spaces are examples (`MathlibExt.FibreEulerTower.openInduction_gtri`, in the archimedean layer).
 * `OpenInduction.of_bundle`: **the total space of a fibre bundle has open induction when the base
   and the fibre do.** There is no condition on the monodromy, and the total space is not
   triangulated.
