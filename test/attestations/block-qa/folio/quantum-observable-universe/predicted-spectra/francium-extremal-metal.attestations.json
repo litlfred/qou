@@ -67,6 +67,23 @@
         },
         "severity": "major",
         "evidence": "The page says that the n = 7 electron is the most weakly bound, against its own table, where caesium has the lower ionisation energy."
+      },
+      {
+        "field_hash": {
+          "md": "6fef1c41fafc",
+          "ts": "d6adf8fd6add"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The text now agrees with its table: caesium has the lower ionisation energy, and the 1/n^2 model does not contain the effect.",
+        "reviewed_at": "2026-12-23T17:38:00.000Z",
+        "reviewed_sha": "b87672c0f9bbfdc8597d008e0446709ba28f6bfb",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-vacuous": [

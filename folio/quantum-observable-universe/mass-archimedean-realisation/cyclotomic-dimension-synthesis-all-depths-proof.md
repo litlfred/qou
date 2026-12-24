@@ -40,7 +40,7 @@ After this step: $(K - 1)/2$ candidate generators in either case.
 
 $\square$
 
-**Lower bound — Beilinson-conditional**
+**Lower bound (open)**
 
 Borel's theorem:
 for prime $K$, $\mathbb{Q}(\zeta_K)$ is totally complex with $r_2 =
@@ -52,9 +52,10 @@ for prime $K$, $\mathbb{Q}(\zeta_K)$ is totally complex with $r_2 =
   No $\zeta(n)$ subtraction (it is already Tate). All $(K - 1)/2$
   predicted.
 
-Beilinson's conjecture asserts the regulator image saturates the
-Borel rank.  Combined with the upper bound: dimensions are exactly
-as stated.
+These ranks are the numbers in the conjecture, but they do not prove it.
+Borel's theorem is about the vectors of values at all complex places; the
+conjecture says that the values at one place, as real numbers, satisfy no
+further $\mathbb{Q}$-linear relation. The period conjecture predicts this.
 
 **Depth 2**
 
@@ -72,7 +73,7 @@ The bound and the numbers that span, for small primes $K$:
 
 **Predictions at general $n \geq 3$**
 
-Beilinson-conditional:
+The values predicted by the conjecture:
 
 | Prime $K$ | $n = 3$ (odd, $(K-3)/2$) | $n = 4$ (even, $(K-1)/2$) | $n = 5$ (odd, $(K-3)/2$) |
 |---|---|---|---|

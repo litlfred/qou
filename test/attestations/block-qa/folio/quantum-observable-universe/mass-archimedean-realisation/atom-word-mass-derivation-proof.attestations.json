@@ -270,6 +270,24 @@
         },
         "severity": "major",
         "evidence": "The argument ends with B = m_e*nu*tr_M(T_w), without the tower and co-Casimir terms of the statement. The volume conjecture concerns coloured Jones polynomials at roots of unity, so it gives no equality with the volume at q_0."
+      },
+      {
+        "field_hash": {
+          "md": "9236af36a2da",
+          "ts": "a0876e9ad480",
+          "lean": "016a1cdbcc56"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The argument now claims only the trace term, says that the other two terms are not derived, and draws no equality from the volume conjecture.",
+        "reviewed_at": "2026-12-23T17:38:00.000Z",
+        "reviewed_sha": "b87672c0f9bbfdc8597d008e0446709ba28f6bfb",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

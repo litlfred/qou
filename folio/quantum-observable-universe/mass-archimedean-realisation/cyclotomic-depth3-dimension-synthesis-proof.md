@@ -63,35 +63,24 @@ $$
 
 $\square$
 
-**Lower bound — conditional on Beilinson**
+**Lower bound (open)**
 
-**Claim.** $\dim_{\mathbb{Q}} \mathcal{V}_K \geq (K - 3)/2$, conditional
-on Beilinson's conjecture at $\mathbb{Q}(\zeta_K)$.
-
-**Argument.** Borel's theorem:
-for prime $K$, $\mathbb{Q}(\zeta_K)$ is totally complex with $r_2 = (K - 1)/2$.
-For $n = 3$ (odd):
+For prime $K$ the field $\mathbb{Q}(\zeta_K)$ is totally complex with
+$r_2 = (K - 1)/2$, and Borel's theorem gives
 
 $$
   \dim_{\mathbb{Q}} K_5^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q}
   \;=\;
-  r_2 \;=\; \frac{K - 1}{2}.
+  r_2 \;=\; \frac{K - 1}{2},
 $$
 
-This $\frac{K - 1}{2}$-dim space includes the $\zeta(3)$-line
-(rank 1, traces from $K_5(\mathbb{Z}) \otimes \mathbb{Q}$); modding out
-gives a Borel-predicted **$(K - 3)/2$**-dim "genuinely-new"
-component.
-
-Beilinson's conjecture at $\mathbb{Q}(\zeta_K)$ asserts that the
-Beilinson regulator image saturates this Borel rank — i.e., the
-$(K - 3)/2$ genuinely-new dimensions are *all realised* in
-$\mathcal{V}_K$. Combined with the upper bound:
-
-$$
-  \dim_{\mathbb{Q}} \mathcal{V}_K \;=\; \frac{K - 3}{2}
-  \quad \text{(conditional on Beilinson).}
-$$
+one dimension of which, from $K_5(\mathbb{Z}) \otimes \mathbb{Q}$, is the
+$\zeta(3)$-line. The remaining $(K - 3)/2$ is the number in the conjecture.
+This does not prove the lower bound. The regulator sends a class to the
+vector of its values at all the complex places, and Borel's theorem says
+that these vectors span $\mathbb{R}^{r_2}$. The conjecture is about the
+values at one place, as real numbers, and says that they satisfy no further
+$\mathbb{Q}$-linear relation. The period conjecture predicts this.
 
 **Integer-relation search at $K = 5, 7$**
 
