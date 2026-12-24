@@ -9,7 +9,7 @@ tags:
     - statement-to-correct
     - stabilization
 created_at: 2026-12-23T17:29:33Z
-updated_at: 2026-12-23T23:50:14Z
+updated_at: 2026-12-24T00:42:58Z
 parent: qou-5vkl
 ---
 
@@ -38,3 +38,6 @@ Free quantities in the Lean: `vol` and `cs` of the manifold, `vol`, `cs`, `lam` 
 
 ## 2026-12-23 claim
 Claimed by thread "Clear stalled milestone items, part 2": correct the statement first (define volume, Chern-Simons and the surgery values), second reader against the source, then the proof.
+
+## 2026-12-24 PR 18590 (issue 18578)
+Statement corrected: QOU.HyperbolicVolume.Neumann.NeumannTheorem1, with the volume = quotientVolume, the complex length from the cusp holonomies, and Chern-Simons as a relation on special singular frame fields (Meyerhoff, Yoshida). PROVED: Riemann's bilinear relation for triangulated surfaces and Neumann Lemma 3.2 over a commutative ring, Lemmas 2.1, 2.2, 3.1, Prop 2.3, and the real part (3.6) (Surgery.volume). MISSING, exactly ChernSimonsPart: Yoshida's analyticity theorem and Dupont's theorem on the Bloch group (rationality of alpha). A second reader other than the author is still wanted. Old statement in fsh-guts/retired-lean/transcendental.
