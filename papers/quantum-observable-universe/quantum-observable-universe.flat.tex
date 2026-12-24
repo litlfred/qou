@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/b7c956777593d16f44e1b8bad57bdc724e683865}{\texttt{b7c956777}})}
+\date{2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1}{\texttt{ea4613b24}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/b7c956777593d16f44e1b8bad57bdc724e683865}{\texttt{b7c956777}})}
+{\large 2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1}{\texttt{ea4613b24}})}
 \end{center}
 
 \vspace{0.8em}
@@ -5284,7 +5284,7 @@ All six items are identities in the ring $E$, which is not commutative. The only
 \begin{proposition}[{The square of d\_q with a varying graded-central parameter}]
   \label{prop:dq-square-varying-parameter}
   \blockannot[compiled]{prop:dq-square-varying-parameter}{QOU.PreTranscription.T2DqVaryingParameter.dq_square_varying_parameter}{quantum-observable-universe/dynamics-of-the-vacuum/dq-square-varying-parameter.md}
-  \uses{def:aether-parameter, prop:categorical-dq-squared, conj:categorical-dq-squared-curvature, prop:dirac-square-varying-parameter}
+  \uses{def:aether-parameter, prop:categorical-dq-squared, prop:categorical-dq-squared-curvature, prop:dirac-square-varying-parameter}
 Let $d$ be the exterior derivative on the forms $\Omega^\bullet(A)$ of an algebra $A$, with $d \circ d = 0$, and let $\pi_V$ be a vertical splitting of the forms, $\pi_H = \mathrm{id} - \pi_V$. Let the parameter of the \hyperref[def:aether-parameter]{aether parameter} vary: replace the scalar $q$ by a unit $\hat q$ of $A$, act on forms by multiplication by $\hat q^{-1}$, and put
 
 \[
@@ -5314,7 +5314,7 @@ If moreover $\pi_V = \varTheta \wedge \iota$ for a $1$-form $\varTheta$ and an $
   d_q d_q\,\omega = T_q\Bigl( (1 - \hat q^{-1})\, d(\pi_V\, d\omega) - \hat q^{-2}\, d\hat q \wedge \pi_H\, d\omega \Bigr).
 \]
 
-The first term vanishes when $\hat q = 1$ or $d \circ \pi_V \circ d = 0$, and in general it does not: it comes from the failure of the splitting $\pi_V$ to commute with $d$, and its closed form as a contact-curvature term is the \hyperref[conj:categorical-dq-squared-curvature]{curvature conjecture}. The second term is new: it is the gradient of the parameter, wedged with the horizontal part of $d\omega$, and it vanishes when $\hat q$ is constant. Graded centrality is what turns the commutator $\ell$ into a form: without it, left and right multiplication by $\hat q^{-1}$ are different operators, and $d(\hat q^{-1}) =\allowbreak{} -\hat q^{-1}\, d\hat q\, \hat q^{-1}$ cannot be simplified further. For the \hyperref[prop:dirac-square-varying-parameter]{Dirac operator}, which has degree $0$, centrality of $\hat q$ in $A$ suffices; for $d_q$, which raises the degree, the parameter must commute with forms of positive degree as well.
+The first term vanishes when $\hat q = 1$ or $d \circ \pi_V \circ d = 0$, and in general it does not: it comes from the failure of the splitting $\pi_V$ to commute with $d$, and its closed form as a contact-curvature term is the \hyperref[prop:categorical-dq-squared-curvature]{curvature proposition}. The second term is new: it is the gradient of the parameter, wedged with the horizontal part of $d\omega$, and it vanishes when $\hat q$ is constant. Graded centrality is what turns the commutator $\ell$ into a form: without it, left and right multiplication by $\hat q^{-1}$ are different operators, and $d(\hat q^{-1}) =\allowbreak{} -\hat q^{-1}\, d\hat q\, \hat q^{-1}$ cannot be simplified further. For the \hyperref[prop:dirac-square-varying-parameter]{Dirac operator}, which has degree $0$, centrality of $\hat q$ in $A$ suffices; for $d_q$, which raises the degree, the parameter must commute with forms of positive degree as well.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified)}]
@@ -40915,6 +40915,8 @@ A $\beta^-$ transition inserts the $T_{3,5}$ braid at the converting $\mathfrak{
 \]
 
 The arrow is a reduction, not an equality of links: the closure of a braid on three strands has at most three components, fewer than the products on the right, so the emitted lepton needs strand creation, a coevaluation, beyond the inserted braid.
+
+This separation is structural rather than notational. The nucleon carrier word $V^3 = (\sigma_1\sigma_2^{-1})^3$ is the amphichiral three-strand Borromean state (hyperbolic volume $2V_{\mathrm{oct}}$, zero writhe), whereas the weak vertex word $\beta_{T_{3,5}} =\allowbreak{} (\sigma_1\sigma_2)^5$ is a chiral Sector-2 operator factoring through the electron word $e^- = \sigma_0\sigma_1\sigma_0$. The two words are neither conjugate in $B_3$ up to any central full twist nor trace-equivalent on the $I = \tfrac{1}{2}$ nucleon representation, where $\det\bigl(V^3 -\allowbreak{} \Delta^{2k}\beta_{T_{3,5}}\bigr) =\allowbreak{} q^4 -\allowbreak{} q^2 +\allowbreak{} 3 -\allowbreak{} q^{-2} +\allowbreak{} q^{-4} >\allowbreak{} 0$ for every $k \in \mathbb{N}$ and every real unit $q$. Weak decay therefore cannot live inside the three-strand amphichiral two-photon electromagnetic sector; lepton emission requires Sector-2 coevaluation $\operatorname{coev}_V : \mathbf{1} \to\allowbreak{} V \otimes V^*$ coupled to the linking-number-$3$ electron-around-nucleon morphism (with Markov ratio $r_{\mathrm{loop}}$).
 
 A $\beta^+$ transition is the mirror operation. It inserts the conjugate $T_{3,5}^{\sigma}$ braid with $q \leftrightarrow q^{-1}$:
 
