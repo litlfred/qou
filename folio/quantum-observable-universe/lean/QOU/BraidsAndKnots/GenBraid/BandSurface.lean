@@ -24,26 +24,6 @@ open QOU.BraidKnot QOU.Knot.BraidClosure Seifert GeomBraid
 
 variable {n : ℕ}
 
-/-- An arc of the closure is the boundary edge of its level. -/
-lemma bd_arc_of {m : ℕ} (D : Crossings n m) (q : Fin n) (j : Fin 5) :
-    (D.pos (D.bd (q, ⟨2 * m + j.val, by omega⟩)).1,
-      D.pos (D.bd (q, ⟨2 * m + j.val, by omega⟩)).2) =
-    (GenBraid.rotV m 1 0 (lvl q) j, GenBraid.rotV m 1 0 (lvl q) (j + 1)) := by
-  have e : D.bd (q, ⟨2 * m + j.val, by omega⟩) =
-      (rim q ⟨2 * m + j.val, by omega⟩, rim q (⟨2 * m + j.val, by omega⟩ + 1)) := by
-    unfold Crossings.bd; rw [dif_neg (by simp only; omega)]
-  have h : ¬ 2 * m + j.val < 2 * m := by omega
-  have hx : (flat n m).x (Fin.last (2 * m)) = m := by simp [flat]
-  rw [e]
-  refine Prod.ext ?_ ?_
-  · show rimPt q _ = _
-    unfold rimPt
-    rw [(flat n m).pt_arc q h, hx, Nat.add_sub_cancel_left]
-    fin_cases j <;> ext i <;> fin_cases i <;> simp [closureRect, GenBraid.rotV, flat]
-  · show rimPt q (_ + 1) = _
-    rw [rimPt_succ, (flat n m).pt_arc q h, hx, Nat.add_sub_cancel_left]
-    fin_cases j <;> ext i <;> fin_cases i <;> simp [closureRect, GenBraid.rotV, flat] <;> ring
-
 namespace Band
 
 variable (l : List (Band n))

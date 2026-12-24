@@ -117,23 +117,23 @@ lemma bd_strip (s : Fin w.length) (q : Fin n) (b : Fin 2) :
       rw [c2]; exact (p 2).trans (v (by simp) rfl rfl)
 
 /-- An arc of the closure is the boundary edge of its level. -/
-lemma bd_arc (q : Fin n) (j : Fin 5) :
-    ((wordCrossings w).pos ((wordCrossings w).bd (q, ⟨2 * w.length + j.val, by omega⟩)).1,
-      (wordCrossings w).pos ((wordCrossings w).bd (q, ⟨2 * w.length + j.val, by omega⟩)).2) =
-    (GenBraid.rotV w.length 1 0 (lvl q) j, GenBraid.rotV w.length 1 0 (lvl q) (j + 1)) := by
-  have e : (wordCrossings w).bd (q, ⟨2 * w.length + j.val, by omega⟩) =
-      (rim q ⟨2 * w.length + j.val, by omega⟩, rim q (⟨2 * w.length + j.val, by omega⟩ + 1)) := by
+lemma bd_arc_of {m : ℕ} (D : Crossings n m) (q : Fin n) (j : Fin 5) :
+    (D.pos (D.bd (q, ⟨2 * m + j.val, by omega⟩)).1,
+      D.pos (D.bd (q, ⟨2 * m + j.val, by omega⟩)).2) =
+    (GenBraid.rotV m 1 0 (lvl q) j, GenBraid.rotV m 1 0 (lvl q) (j + 1)) := by
+  have e : D.bd (q, ⟨2 * m + j.val, by omega⟩) =
+      (rim q ⟨2 * m + j.val, by omega⟩, rim q (⟨2 * m + j.val, by omega⟩ + 1)) := by
     unfold Crossings.bd; rw [dif_neg (by simp only; omega)]
-  have h : ¬ 2 * w.length + j.val < 2 * w.length := by omega
-  have hx : (flat n w.length).x (Fin.last (2 * w.length)) = w.length := by simp [flat]
+  have h : ¬ 2 * m + j.val < 2 * m := by omega
+  have hx : (flat n m).x (Fin.last (2 * m)) = m := by simp [flat]
   rw [e]
   refine Prod.ext ?_ ?_
   · show rimPt q _ = _
     unfold rimPt
-    rw [(flat n w.length).pt_arc q h, hx, Nat.add_sub_cancel_left]
+    rw [(flat n m).pt_arc q h, hx, Nat.add_sub_cancel_left]
     fin_cases j <;> ext i <;> fin_cases i <;> simp [closureRect, GenBraid.rotV, flat]
   · show rimPt q (_ + 1) = _
-    rw [rimPt_succ, (flat n w.length).pt_arc q h, hx, Nat.add_sub_cancel_left]
+    rw [rimPt_succ, (flat n m).pt_arc q h, hx, Nat.add_sub_cancel_left]
     fin_cases j <;> ext i <;> fin_cases i <;> simp [closureRect, GenBraid.rotV, flat] <;> ring
 
 /-- **The boundary edges are the edges of the closed braid.** -/
@@ -168,7 +168,7 @@ theorem closureLink_dedges : (closureLink w).dedges =
     · obtain ⟨s, b, rfl⟩ : ∃ (s : Fin w.length) (b : Fin 2), k = 2 * s.val + b.val :=
         ⟨⟨k / 2, by omega⟩, ⟨k % 2, Nat.mod_lt _ (by norm_num)⟩, by simp only; omega⟩
       exact ⟨_, (str p s b hk).trans (bd_strip w s (prefixPerm w s.val p) b).symm⟩
-    · exact ⟨_, (bd_arc w q j).symm⟩
+    · exact ⟨_, (bd_arc_of (wordCrossings w) q j).symm⟩
   · rintro ⟨⟨l, ⟨k, hk⟩⟩, rfl⟩
     by_cases h : k < 2 * w.length
     · obtain ⟨s, b, rfl⟩ : ∃ (s : Fin w.length) (b : Fin 2), k = 2 * s.val + b.val :=
@@ -184,7 +184,7 @@ theorem closureLink_dedges : (closureLink w).dedges =
       rw [Equiv.apply_symm_apply] at h2
       exact h2.trans h1.symm
     · obtain ⟨j, rfl⟩ : ∃ j : Fin 5, k = 2 * w.length + j.val := ⟨⟨k - 2 * w.length, by omega⟩, by simp only; omega⟩
-      exact ⟨Sum.inr (l, j), (bd_arc w l j).symm⟩
+      exact ⟨Sum.inr (l, j), (bd_arc_of (wordCrossings w) l j).symm⟩
 
 /-- **The Seifert surface of a closed braid**: nested cones, joined by a twisted band for each letter. -/
 noncomputable def braidSurface : SeifertSurface (closureLink w) := (wordCrossings w).surface _ (closureLink_dedges w)

@@ -199,7 +199,7 @@ namespace GeomBraid
 
 variable {n : ℕ}
 
-lemma prefixPerm_ge (w : BraidWord n) {k : ℕ} (hk : w.length ≤ k) : prefixPerm w k = endPerm w := by
+lemma prefixPerm_of_length_le (w : BraidWord n) {k : ℕ} (hk : w.length ≤ k) : prefixPerm w k = endPerm w := by
   induction k with
   | zero => have : w.length = 0 := by omega
             rw [endPerm, this]
@@ -217,7 +217,7 @@ noncomputable def wordTile (w : BraidWord n) : Tile n where
   pos_last p j h := by
     have e : ¬ j / 2 < w.length := by omega
     unfold wordPos
-    rw [prefixPerm_ge w (by omega)]
+    rw [prefixPerm_of_length_le w (by omega)]
     simp only [stripYZ, zeta, dif_neg e]
     split_ifs <;> ext <;> simp
   pos_le p j := stripYZ_fst_le w _ _ _ ⟨le_rfl, zero_lt_one⟩
