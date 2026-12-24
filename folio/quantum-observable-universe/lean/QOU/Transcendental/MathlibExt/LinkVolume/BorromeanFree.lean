@@ -1,4 +1,5 @@
 import QOU.Core.HyperbolicVolume.BorromeanHolonomy
+import QOU.Core.HyperbolicVolume.GaussianPoint
 import QOU.Transcendental.HyperbolicVolume.Generators.PoincareExtSmulH
 import QOU.Transcendental.MassTheory.KnotComplementPoincare.BorromeanFaithful
 
