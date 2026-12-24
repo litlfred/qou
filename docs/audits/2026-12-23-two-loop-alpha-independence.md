@@ -19,10 +19,15 @@ the corrected list.
 | Two-loop term | **Conjectured**; row F7 of the table of free factors, status Open |
 | The connection | **Given**: the twisted Dirac operator from the frame coaction (ruling of 2026-12-21, for the bound electron; applied to the chain on 2026-12-24) |
 | An action for the photon field | **Listed, conditional.** Row 1 of the Standard-Model table (`intro-sm-26-parameters`) is the abelian term `−¼ B²` in four dimensions, with canonical normalisation, status conditional. N64 takes the actions of rows 2, 3 and 33 as long-wavelength effective actions of the lattice; it does not name row 1. The term is not produced by the canonical action, which has no term quadratic in the curvature (`prop:qou-canonical-action`) |
-| The strength of that action | **Not independent of `α`.** Rows 16–20 carry it as `g₁`, with one parameter, `α`, taken from the fixed-point equation for `1/α`. No other statement was found that fixes it: a text search by another thread, not a proof |
+| The strength of row 1 | Rows 16–20 carry it as `g₁`, with one parameter, `α`, taken from the fixed-point equation for `1/α`. So row 1 gives no value of `α` of its own |
+| The Coulomb term between charges | **Given by ruling** (2026-11-22): the quark-charge term `S = QPair · hol` enters the Lagrangian as `−α S` and the energy as `+α S`, with `α = q⁻¹/([9][10])`. The form and the strength are ruled, not derived. A second ruling of that day says the charge coupling is to come from the paper's `α` and must not be fitted |
 
-So what is missing for a derived correction to `α` is a source for the strength of the photon field's action other than the
-formula itself, and a proof of the assumed and conjectured rows. It is not a value for `q`.
+So no rule is missing that gives the interaction of charges or its strength: the ruling gives both, with the tree value of `α`.
+What is missing is
+
+* a derivation of the ruled term, and its dependence on distance;
+* a derivation of the corrections to the tree value: the zero mode, the one-loop factor and the two-loop term. The ruling uses
+  the tree value and does not mention them.
 
 **Three assumptions of this note do not match the paper.**
 
@@ -204,7 +209,7 @@ did not adopt it. Neither reading derives the factor.
 
 **Verdict.** The first coupling is not derived. With `N = b₁`, the 8 is the average in the
 definition; `[2]/π` has no source. Both the definition and the target were inputs, so this is not
-evidence for the formula. The question to ask is the one in the first section: what fixes the strength of the photon field's action?
+evidence for the formula. The question to ask is the one in the first section: what gives corrections to the tree value of `α`?
 
 ## Lean
 
