@@ -71,7 +71,8 @@ been shown to match, so this is a lead, not a result.
 1. **An attraction strong enough to pair nucleons.** The model's bond, taken between the actual orbits,
    gives a gap 14 to 16 times smaller than the one production uses (pairing thread). Since the bond energies
    are net, they also do not say how strongly two nucleons attract. The constant gap is a reading. Strength alone is not enough: see item 2.
-2. **Something that holds ²¹⁰Po back.** No pairing strength tried here gives the contrast with ²¹²Po.
+2. **The contrast between ²¹⁰Po and ²¹²Po.** No pairing force among like nucleons can give it (section on the
+   hole pair).
 3. **The edge of the well.** The needed `S` assumes a sharp edge at the touching radius. A soft edge
    lowers it by 3.6 powers of ten per fm. The model's bond fixes a width and a place that nearly cancel
    (bond-edge test below). The depth is not derived.
@@ -191,10 +192,34 @@ fixed. So a stronger attraction can bring ²¹²Po to the right size but would t
 too large. A second mechanism has to hold ²¹⁰Po back. arXiv:1004.4523 names one: neutron holes reach fewer
 high orbits than neutron particles do.
 
+## The norm with a hole pair: pairing cannot give the contrast at all
+
+The tables above use the closed-shell norm for ²¹⁰Po too. That is not right: its neutrons come out of a filled
+shell, and the daughter ²⁰⁶Pb has two holes.
+
+* **Proved** (`QOU/Nuclear/AlphaHolePair.lean`, commutative rings): two particles added to any two-hole state of
+  a filled shell give back the filled shell and nothing else (`addPair_eq_zero`). The neutron factor then
+  cancels from the normalised formation probability (`hole_pair_share`), whatever force pairs the neutrons.
+* **Step not in Lean:** that only neutron pairs with zero angular momentum contribute, so that the proton and
+  neutron amplitudes are a product. It follows because parent and daughter both have spin 0.
+
+So `S(²¹⁰Po) = F²_p/P_p`, the proton factor alone: 0.177 for a pure 2f7/2 pair, not 0.007. For ²¹²Po the same
+proton factor is multiplied by the neutron factor and by 23/143. With the same proton pair, therefore,
+
+`S(²¹²Po)/S(²¹⁰Po) ≤ 23/143 = 0.161` for every pairing force,
+
+where 9.5 is needed. If the α from ²¹⁰Po has 20 quanta and so 10 nodes, which its neutrons from shell 5
+suggest, the needed ratio is 6.1 (exploratory, not preregistered). Either way the normalised `S` of this model
+misses by a factor of 38 or more, and in the wrong direction. **No pairing force can repair that.** The
+contrast has to come from the α's wave near the surface, from the energy of its well, or from a proton-neutron
+correlation in the parent, none of which is derived. This replaces item 2 of the list above.
+
+The value 0.0073 for ²¹⁰Po in the previous tables, which matched the needed one, came from the wrong norm.
+
 ## Limits of this calculation
 
 The needed values in the first table assume a flat interior with a sharp edge and rest on PR #18378, which is not merged. For ²¹⁰Po the
-neutrons leave a filled shell with 20 or 22 quanta; the single-pair normalisation is used there too.
+neutrons leave a filled shell with 20 or 22 quanta; the closed-shell norm used for it in the tables is corrected in the section on the hole pair.
 
 ## Sources
 

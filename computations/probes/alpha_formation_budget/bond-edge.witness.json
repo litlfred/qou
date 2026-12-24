@@ -4,7 +4,6 @@
  "prereg": "PREREGISTRATION-bond-edge.md",
  "site_spacing_fm": "2.1207254",
  "ratio_212_210": "9.46636",
- "bond_depth_MeV": "42.72",
  "rows": {
   "212Po": {
    "sharp": "0.118",
@@ -61,6 +60,11 @@
    "inner_turning_fm": "8.63045"
   }
  },
+ "exploratory_210Po_10_nodes": {
+  "needed_S": "0.01129",
+  "depth_MeV": "169.068",
+  "ratio_212_210": "6.10573"
+ },
  "checks": {
   "K1_within_1.5": true,
   "K2_spread_below_0.4": true,
@@ -70,8 +74,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-24T02:39:06.577779+00:00",
+ "computedAt": "2026-12-24T07:33:10.422884+00:00",
  "scriptFile": "bond_edge_probe.py",
- "scriptHash": "8ba3efec09de",
- "commitSha": "b6fac9262cbdb76d42d32bd20ea67f84e707daaa"
+ "scriptHash": "a89c6c050865",
+ "commitSha": "ffc58cc616ccc4d1b7fa649d7d2e9bb1ba2bdd9d"
 }

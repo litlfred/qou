@@ -23,7 +23,6 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
 
-BOND_MEV = mp.mpf("0.89")  # bond between neighbours, for the depth comparison only
 
 
 def shape(x: mp.mpf, ball: mp.mpf, d: mp.mpf) -> mp.mpf:
@@ -65,7 +64,7 @@ def main() -> int:
     def excess(z: int, a: int) -> mp.mpf:
         return mp.mpf(ame[(z, a)]["mass_excess_keV"]) / 1000
 
-    def needed(zd: int, q: mp.mpf, mu: mp.mpf, r: mp.mpf, b: mp.mpf, t_exp: mp.mpf):
+    def needed(zd: int, q: mp.mpf, mu: mp.mpf, r: mp.mpf, b: mp.mpf, t_exp: mp.mpf, phase: mp.mpf = PHASE):
         coul = 2 * zd * alpha * hc
 
         def outer(x):
@@ -83,7 +82,7 @@ def main() -> int:
             return mp.sqrt(max(wave(depth, x), mp.mpf(0)))
 
         def excess_phase(depth):
-            return sqrt_quad(lambda x: k_in(depth, x), mp.mpf(0), turning(depth)[0], False, 60) - PHASE * mp.pi
+            return sqrt_quad(lambda x: k_in(depth, x), mp.mpf(0), turning(depth)[0], False, 60) - phase * mp.pi
 
         lo, hi = mp.mpf(60), mp.mpf(900)
         for _ in range(34):
@@ -109,6 +108,9 @@ def main() -> int:
         base = gamow_wkb_half_life_s(zd, ad, q, mu, r0, alpha, hc, c_fm)
         ball = r0 * mp.cbrt(ad)
         need[name], depth, r1 = needed(zd, q, mu, ball, base["R_turn_fm"], mp.mpf(t) * mp.mpf(unit))
+        if name == "210Po":
+            # Exploratory: its two neutrons leave shell 5, so 20 quanta and 10 interior nodes.
+            po210_ten = needed(zd, q, mu, ball, base["R_turn_fm"], mp.mpf(t) * mp.mpf(unit), PHASE - 1)
         shift[name] = mp.log10(need[name] / mp.mpf(SHARP[name]))
         rows[name] = {"sharp": SHARP[name], "needed_S": mp.nstr(need[name], 6), "dex_shift": mp.nstr(shift[name], 5),
                       "depth_MeV": mp.nstr(depth, 6), "R_touch_fm": mp.nstr(base["R_touch_fm"], 6),
@@ -119,7 +121,9 @@ def main() -> int:
               "K3_ratio_11_to_18": 11 < ratio < 18, "K4_no_S_above_1": all(v <= 1 for v in need.values())}
     out = {"id": "alpha-needed-S-bond-edge", "bean": "qou-o6v0", "prereg": "PREREGISTRATION-bond-edge.md",
            "site_spacing_fm": mp.nstr(d, 8), "ratio_212_210": mp.nstr(ratio, 6),
-           "bond_depth_MeV": mp.nstr(48 * BOND_MEV, 6), "rows": rows,
+           "rows": rows,
+           "exploratory_210Po_10_nodes": {"needed_S": mp.nstr(po210_ten[0], 6), "depth_MeV": mp.nstr(po210_ten[1], 6),
+                                          "ratio_212_210": mp.nstr(need["212Po"] / po210_ten[0], 6)},
            "checks": {k: bool(v) for k, v in checks.items()}}
     (_HERE / "bond-edge.witness.json").write_text(
         json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
