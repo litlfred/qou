@@ -63,6 +63,15 @@ is included, where the old calculation was off by 10⁷.
 
 The needed values rest on the assault-time correction of pull request #18378, which is not merged.
 
+## The factor 1/20 at N = 126
+
+The paper and the scored arm set `S(²¹⁰Po) = 1/20 = 1/((2·9/2+1)(2·1/2+1))` for the pairs h9/2² and
+p1/2². The normalised overlap of exactly that configuration with the α channel is
+`21/121 · (5/11 · 1/252)/(63/256) · (1/3 · 297/1792)/(63/256) = 320/1120581`, about 1/3500. So 1/20 is
+175 times larger than the overlap it is named after. It counts substates and is not a formation
+probability in this geometry. This was computed after the probes and was not preregistered. No value
+in the paper is changed here.
+
 ## What is still missing for `S`
 
 1. **Level energies of the open orbits,** which set the weights of the pair. The scored arm uses the
