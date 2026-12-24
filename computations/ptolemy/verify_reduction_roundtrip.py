@@ -15,7 +15,8 @@ Exit 0 iff at least one reduced solution lifts with residual < 1e-20 AND every P
 coordinate is non-zero at that point.
 """
 import json, re, sys, sympy as sp, snappy, mpmath as mp
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 
 name, kcls, subfile = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 sub = json.load(open(subfile))

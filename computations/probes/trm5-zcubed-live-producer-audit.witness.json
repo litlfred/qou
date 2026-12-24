@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-31T02:59:22.674835+00:00",
-  "commitSha": "a9173247cc5fcaf665865a6da42370a2531bc6a7",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T12:12:26.377491+00:00",
+  "commitSha": "7ca7a7f4110ac4a1bf4126bfeda0a4db4ac93b17",
   "assertions": [
     {
       "name": "regression_guard_all_five_fixed",
@@ -30,8 +30,8 @@
   "durationMs": 0,
   "computation": "trm5-zcubed-live-producer-audit",
   "scriptFile": "trm5_zcubed_live_producer_audit.py",
-  "scriptHash": "37aa3a1813c2",
-  "scriptCommitSha": "f7652e4964e134b4d36b72101d062c92f1876a35",
+  "scriptHash": "1784550bc921",
+  "scriptCommitSha": "7ca7a7f4110ac4a1bf4126bfeda0a4db4ac93b17",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,14 +39,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -120,13 +119,13 @@
   },
   "corpus_scan": {
     "note": "Shape-keyed scan of the whole tree, not a file list. Added after the five-name guard printed all-clear while seven other files on the same basis still carried the bug -- two of them in spellings (`z ** 3` inside np.array, `z * z * z`) that no pattern in the guard could match.",
-    "six_vectors_found": 34,
+    "six_vectors_found": 57,
     "still_cubed": 0,
     "bug_sites": [],
     "clean_sites": [
       {
         "file": "computations/atom_mass_derived.py",
-        "line": 107,
+        "line": 111,
         "sixth_entry": "h_trm * z**2 + z"
       },
       {
@@ -136,23 +135,33 @@
       },
       {
         "file": "computations/ch-bond-writhe-lp.py",
-        "line": 35,
+        "line": 38,
         "sixth_entry": "h * z**2 + z"
       },
       {
         "file": "computations/compound_shift_nf.py",
-        "line": 323,
+        "line": 322,
         "sixth_entry": "h * z ** 2 + z"
       },
       {
         "file": "computations/electron_shell_sdp_capacity.py",
-        "line": 75,
+        "line": 79,
         "sixth_entry": "h * z * z + z"
       },
       {
         "file": "computations/electron_sigma_f_chain.py",
-        "line": 114,
+        "line": 118,
         "sixth_entry": "_h * z * z + z"
+      },
+      {
+        "file": "computations/h2o_angle_activeset_gb.py",
+        "line": 56,
+        "sixth_entry": "h * z ** 2 + z"
+      },
+      {
+        "file": "computations/h2o_angle_gb_truncation_inverse.py",
+        "line": 68,
+        "sixth_entry": "h * z ** 2 + z"
       },
       {
         "file": "computations/h3_gram/hecke_h3_markov_gram_derive.py",
@@ -161,27 +170,32 @@
       },
       {
         "file": "computations/hh-trefoil-corrected.py",
-        "line": 56,
+        "line": 85,
         "sixth_entry": "h * z**2 + z"
       },
       {
         "file": "computations/intermediate_knot_detection.py",
-        "line": 36,
+        "line": 100,
         "sixth_entry": "HA * z**2 + z"
       },
       {
+        "file": "computations/intro/intro_worked_miniature_h3.py",
+        "line": 125,
+        "sixth_entry": "z * (h * z + 1)"
+      },
+      {
         "file": "computations/jet_knot_invariants.py",
-        "line": 67,
+        "line": 98,
         "sixth_entry": "h * z**2 + z"
       },
       {
         "file": "computations/meson/operator_selection_lattice_symbolic.py",
-        "line": 232,
+        "line": 234,
         "sixth_entry": "h * z ** 2 + z"
       },
       {
         "file": "computations/molecular-frobenius-lp.py",
-        "line": 60,
+        "line": 63,
         "sixth_entry": "h * z**2 + z"
       },
       {
@@ -195,6 +209,36 @@
         "sixth_entry": "HA * z**2 + z"
       },
       {
+        "file": "computations/probes/atomic_and_hadronic_lp_stability_probe.py",
+        "line": 44,
+        "sixth_entry": "h * z**2 + z"
+      },
+      {
+        "file": "computations/probes/betas_are_forced_by_quark_content_probe.py",
+        "line": 171,
+        "sixth_entry": "h * z ** 2 + z"
+      },
+      {
+        "file": "computations/probes/binding_lp_with_inter_nucleon_bonds_probe.py",
+        "line": 289,
+        "sixth_entry": "_H * z ** 2 + z"
+      },
+      {
+        "file": "computations/probes/binding_window_is_a_dual_vertex_hysteresis_probe.py",
+        "line": 178,
+        "sixth_entry": "h * z ** 2 + z"
+      },
+      {
+        "file": "computations/probes/electron_word_gs_interactions_probe.py",
+        "line": 127,
+        "sixth_entry": "h * z**2 + z"
+      },
+      {
+        "file": "computations/probes/gA_gram_inverse_pairing/probe.py",
+        "line": 24,
+        "sixth_entry": "h * z**2 + z"
+      },
+      {
         "file": "computations/probes/gram_h3_convention_frame_probe.py",
         "line": 118,
         "sixth_entry": "h * z ** 2 + z"
@@ -206,7 +250,52 @@
       },
       {
         "file": "computations/probes/hecke_h4_nf_table_preflight.py",
-        "line": 150,
+        "line": 149,
+        "sixth_entry": "h * z ** 2 + z"
+      },
+      {
+        "file": "computations/probes/metallic_silver_coincidence_weighting_probe.py",
+        "line": 335,
+        "sixth_entry": "sp.simplify(H * z ** 2 + z)"
+      },
+      {
+        "file": "computations/probes/mtower/f4_closures_volume_probe.py",
+        "line": 148,
+        "sixth_entry": "h * z**2 + z"
+      },
+      {
+        "file": "computations/probes/nf_channel_exact_repair_options_probe.py",
+        "line": 206,
+        "sixth_entry": "h * z ** 2 + z"
+      },
+      {
+        "file": "computations/probes/nfold_ip_coupling_duality_gap_probe.py",
+        "line": 194,
+        "sixth_entry": "h * z ** 2 + z"
+      },
+      {
+        "file": "computations/probes/nucleon_chain_sets_the_transition_probe.py",
+        "line": 168,
+        "sixth_entry": "h * z ** 2 + z"
+      },
+      {
+        "file": "computations/probes/spoly_particle_table/spoly_particle_table_probe.py",
+        "line": 138,
+        "sixth_entry": "h * z**2 + z"
+      },
+      {
+        "file": "computations/probes/sprt_exact_optimal_partition/sprt_interval_q0.py",
+        "line": 70,
+        "sixth_entry": "h * z * z + z"
+      },
+      {
+        "file": "computations/probes/weak_channel_is_a_flavour_flip_probe.py",
+        "line": 325,
+        "sixth_entry": "h * z ** 2 + z"
+      },
+      {
+        "file": "computations/probes/which_functional_the_substrate_extremises_probe.py",
+        "line": 183,
         "sixth_entry": "h * z ** 2 + z"
       },
       {
@@ -221,7 +310,7 @@
       },
       {
         "file": "computations/qbeta/qbeta_admissibility_is_a_magnitude_probe.py",
-        "line": 92,
+        "line": 96,
         "sixth_entry": "z * (h * z + 1)"
       },
       {
@@ -231,22 +320,37 @@
       },
       {
         "file": "computations/qbeta/qbeta_d1_eleven_crossing_exclusion_probe.py",
-        "line": 223,
+        "line": 246,
         "sixth_entry": "z * (h * z + ONE)"
       },
       {
         "file": "computations/qbeta/qbeta_d_frame_rung_one_rederivation_probe.py",
-        "line": 185,
+        "line": 196,
         "sixth_entry": "z * (h * z + 1)"
       },
       {
         "file": "computations/qbeta/qbeta_d_frame_two_block_forced_weights_probe.py",
-        "line": 119,
+        "line": 131,
+        "sixth_entry": "z * (h * z + 1)"
+      },
+      {
+        "file": "computations/qbeta/qbeta_epsilon_chirality_reduction_probe.py",
+        "line": 105,
+        "sixth_entry": "z * hz"
+      },
+      {
+        "file": "computations/qbeta/qbeta_epsilon_chirality_reduction_probe.py",
+        "line": 113,
+        "sixth_entry": "z * hz"
+      },
+      {
+        "file": "computations/qbeta/qbeta_gamma_gamma_admissible_family_h3_probe.py",
+        "line": 226,
         "sixth_entry": "z * (h * z + 1)"
       },
       {
         "file": "computations/qbeta/qbeta_ladder_convention_dependence_is_one_phase_probe.py",
-        "line": 110,
+        "line": 111,
         "sixth_entry": "z * (h * z + 1)"
       },
       {
@@ -265,8 +369,18 @@
         "sixth_entry": "z * (h * z + 1)"
       },
       {
+        "file": "computations/qbeta/qbeta_ocneanu_trace_general_n_probe.py",
+        "line": 247,
+        "sixth_entry": "z * (h * z + 1)"
+      },
+      {
         "file": "computations/qbeta/qbeta_riesz_element_is_structurally_forced_probe.py",
         "line": 136,
+        "sixth_entry": "z * (h * z + 1)"
+      },
+      {
+        "file": "computations/qbeta/qbeta_sdp_minimality_is_degenerate_probe.py",
+        "line": 180,
         "sixth_entry": "z * (h * z + 1)"
       },
       {
@@ -281,12 +395,12 @@
       },
       {
         "file": "computations/substrate/hecke_core_symbolic.py",
-        "line": 166,
+        "line": 252,
         "sixth_entry": "h * z**2 + z"
       },
       {
         "file": "tools/pyhecke/python/pyhecke/gram.py",
-        "line": 220,
+        "line": 211,
         "sixth_entry": "h * z ** 2 + z"
       },
       {

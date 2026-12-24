@@ -2,7 +2,6 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:hyperbolic-volume-not-linear",
-  title: "Proof that the hyperbolic volume of closures is not linear on the Hecke algebra",
-  uses: ["lem:hyperbolic-volume-not-linear"],
-  cites: ["martelli2016", "thurston1978"],
+  title: "Proof that the volume of closures is linear on the Hecke algebra only for at most two strands",
+  uses: ["lem:hyperbolic-volume-not-linear", "thm:closed-braid-simplicial-volume"],
 });

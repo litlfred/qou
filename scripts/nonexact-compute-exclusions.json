@@ -833,6 +833,9 @@
   },
   "computations/probes/weaving_kashaev_root_of_unity/unit_eigen_part_probe.py": {
    "rootfind": "Slice qou-k455 batch 3 (sdx8): roots of the reconstructed trace polynomial are printed for inspection only; the exact result is the polynomial and its coefficients, which the probe reconstructs exactly"
+  },
+  "computations/probes/lamb_verma_continuum/verma_continuum_probe.py": {
+   "quadrature": "Scope (a) probe: ln k0 (Bethe logarithm) has no closed form, so its continuum moment is a quadrature; the structural facts it tests (continuation identity, threshold bound) are exact in Lean QOU/StandardModel/LambVermaContinuum.lean; nothing wired. Owner card tap 2026-12-14 20:52Z \"Admit it (exclusion line)\", PR #14383."
   }
  },
  "rust": {

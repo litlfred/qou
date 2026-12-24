@@ -68,7 +68,7 @@ seminormal determinant scaling, and the discrete `Λ_FCC` Pauli exclusion combin
      Archimedean `ℝ` evaluation and rational enclosure live in
      `QOU.Transcendental.Nuclear.FccPauliKineticSymReal`).
 
--- Ref: [ram1997] Theorem 4.1
+-- Ref: [ram1997] (3.20), Theorem 3.22
 -- Ref: [murphy1992]
 -- Ref: [wigner1937]
 -- Ref: [cook-dallacasa1987]
