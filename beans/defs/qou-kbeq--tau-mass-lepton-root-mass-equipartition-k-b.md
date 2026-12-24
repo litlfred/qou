@@ -34,8 +34,9 @@ The owner asked for derivation from first principles, not a search for terms (07
 
 - `QOU/MassTheory/ThirdLepton.lean`, note docs/audits/2026-12-24-third-lepton-from-the-mass-definition.md. With the paper's
   lepton words the mass definition gives m_mu^2 <= m_e m_tau at every real q != 0 (muon_sq_le). The measured masses violate
-  this, so the definition fails already at the muon, and the tau value rests on K-b.
-- One tower level per generation gives m_mu^2 = m_e m_tau, which also fails if mass is the trace.
+  this. This covers the trace as mass only, not the energy reading -q d/dq log m. The paper reads the muon and tau by the
+  two rules of N5; with N5 and the calibrations given, the open premise is K-b, at the tau (corrected in 2255765e1f).
+- One tower level per generation gives m_mu^2 = m_e m_tau only if the wrapped strands carry no other braiding.
 - New tau work is paused until the owner says which "level" was meant, or an energy operator is derived.
 - PR #18441 is held: its own merge card is open in the thread.
 
