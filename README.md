@@ -213,7 +213,7 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1180 | 1166 | **1166 sorry-free (98.8%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1182 | 1168 | **1168 sorry-free (98.8%)** |
 | | Conjectures (open) | 349 | 302 | **228 class-axiomatised (65.3%)** |
 | | Definitions | 357 | 350 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
@@ -449,6 +449,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.DedekindGL` | `DedekindGL.lean` |
 | `MathlibExt.DedekindLocalData` | `DedekindLocalData.lean` |
 | `MathlibExt.DedekindStability` | `DedekindStability.lean` |
+| `MathlibExt.DeligneGoncharovNumbers` | `DeligneGoncharovNumbers.lean` |
 | `MathlibExt.DemazureOperator` | `DemazureOperator.lean` |
 | `MathlibExt.DerivationConnection` | `DerivationConnection.lean` |
 | `MathlibExt.DetFin` | `DetFin.lean` |
@@ -787,6 +788,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.NumberOrderCommensurable` | `NumberOrderCommensurable.lean` |
 | `MathlibExt.OddDistribution` | `OddDistribution.lean` |
 | `MathlibExt.OfModuleAsModule` | `OfModuleAsModule.lean` |
+| `MathlibExt.OneSubPrimitiveRoot` | `OneSubPrimitiveRoot.lean` |
 | `MathlibExt.OrbitArgument` | `OrbitArgument.lean` |
 | `MathlibExt.OrbitChains` | `OrbitChains.lean` |
 | `MathlibExt.OrbitCount` | `OrbitCount.lean` |
@@ -843,6 +845,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.PlusConstruction` | `PlusConstruction.lean` |
 | `MathlibExt.PNeqNpEquivalence` | `PNeqNpEquivalence.lean` |
 | `MathlibExt.Polylogarithm` | `Polylogarithm.lean` |
+| `MathlibExt.PolylogWords` | `PolylogWords.lean` |
 | `MathlibExt.PolynomialCompCMulX` | `PolynomialCompCMulX.lean` |
 | `MathlibExt.PolytopeEdges` | `PolytopeEdges.lean` |
 | `MathlibExt.PolytopeFaces` | `PolytopeFaces.lean` |
@@ -1138,6 +1141,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TensorTraceCharacter` | `TensorTraceCharacter.lean` |
 | `MathlibExt.ThetaCharacteristicCount` | `ThetaCharacteristicCount.lean` |
 | `MathlibExt.ThreeSymmetric` | `ThreeSymmetric.lean` |
+| `MathlibExt.ThreeSymmetricSkew` | `ThreeSymmetricSkew.lean` |
 | `MathlibExt.TiltDerivativeCovariance` | `TiltDerivativeCovariance.lean` |
 | `MathlibExt.TimeSlots` | `TimeSlots.lean` |
 | `MathlibExt.TorsionFreeDependence` | `TorsionFreeDependence.lean` |
@@ -1170,6 +1174,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TruncatedEdgeProduct` | `TruncatedEdgeProduct.lean` |
 | `MathlibExt.TruncatedExpLog` | `TruncatedExpLog.lean` |
 | `MathlibExt.TruncatedLog` | `TruncatedLog.lean` |
+| `MathlibExt.TunnellCoefficients` | `TunnellCoefficients.lean` |
 | `MathlibExt.TwistedNormEquivariantVanishing` | `TwistedNormEquivariantVanishing.lean` |
 | `MathlibExt.TwistTensor` | `TwistTensor.lean` |
 | `MathlibExt.TypeACasimir` | `TypeACasimir.lean` |
@@ -1281,6 +1286,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TiltingSl2.*` | `8 files` |
 | `MathlibExt.Toric.*` | `5 files` |
 | `MathlibExt.TwistedGroupAlgebra.*` | `14 files` |
+| `MathlibExt.TwistedTorsion.*` | `6 files` |
 | `MathlibExt.WeightedGraph.*` | `1 files` |
 
 **Unital Gröbner Bases over Arbitrary Commutative Ground Rings**
