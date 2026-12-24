@@ -16,8 +16,8 @@
       },
       "slug": "claude-project-thread-c5oh9t",
       "branch": "claude/project-thread-c5oh9t",
-      "commit": "ac412bd79a795f3195b976780b339d182296c0ea",
-      "builtAt": "2026-12-24T09:00:20Z",
+      "commit": "b8a8151af078f3e40b9f927df0a466d2ee69711c",
+      "builtAt": "2026-12-24T10:18:54Z",
       "pr": 18822,
       "title": "State the generic loop value as a named hypothesis and prove when the crossing is quadratic"
     },
@@ -32,8 +32,8 @@
       },
       "slug": "claude-one-loop-torsion-proposition",
       "branch": "claude/one-loop-torsion-proposition",
-      "commit": "e9b949604a94a509c0eca48758c9943818972b50",
-      "builtAt": "2026-12-24T08:36:38Z",
+      "commit": "4a23f695e5b2c30e24a873bc7d56fcf8b851570e",
+      "builtAt": "2026-12-24T09:36:22Z",
       "pr": 18798,
       "title": "Add the proved 1-loop theorem for 2-bridge knots to the paper"
     },
