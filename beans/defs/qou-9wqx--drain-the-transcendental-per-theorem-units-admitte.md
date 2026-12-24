@@ -8,7 +8,7 @@ tags:
     - transcendental
     - strangler
 created_at: 2026-12-11T20:19:06Z
-updated_at: 2026-12-24T06:31:42Z
+updated_at: 2026-12-24T07:31:15Z
 parent: qou-tnz0
 ---
 
@@ -72,3 +72,8 @@ Measured on main a48d465dbc: 37 of the 38 files above are at 0. The last one, `B
 Not in this bean: 83 other files are above the baseline on main (BostConnes, Kesten, TypeThree, LatticeGreen, PrincipalBundle, Tauberian and others).
 
 Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o.
+
+
+
+## 2026-12-24 07:30Z
+On main, 37 of 38 files are already at 0. The last one, PLSampleGeom (2), is at 0 in litlfred/qou#18765, which is with the merge steward. Close when it merges.
