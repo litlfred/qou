@@ -7,9 +7,9 @@ C_n(a) = (-1)^{n}\sum_{k=0}^{n} a^{\,E(n,k)}\,[n,k]_{\bar q},
 \qquad E(n,k) = 3n^{2} + 5n + k^{2} - 2k - 3nk - k(n-k),
 $$
 
-with $\bar q = a^{2}$. Since $a \neq 0$ in a field, every power of $a$, $\bar q$ and $\tilde q = a^{-2}$ is defined, and $\tilde q = \bar q^{-1}$.
+with $\bar q = a^{2}$. Since $a$ is a unit, every power of $a$, $\bar q$ and $\tilde q = a^{-2}$ is defined, and $\tilde q = \bar q^{-1}$.
 
-**Step 1: inversion of the Gaussian binomial.** For $q \neq 0$,
+**Step 1: inversion of the Gaussian binomial.** For a unit $q$,
 
 $$
 [n,k]_q = q^{\,k(n-k)}\,[n,k]_{q^{-1}} .

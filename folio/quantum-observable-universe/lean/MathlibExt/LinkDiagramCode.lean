@@ -123,8 +123,8 @@ def Occurs (D : Code E) (e : E) : Prop :=
 exactly one. This is what makes a code describe a closed oriented 1-manifold. -/
 def WellFormed [DecidableEq E] (D : Code E) : Prop :=
   ∀ e : E, Occurs D e →
-    (D.xs.countP (fun x => x.uout = e ∨ x.oout = e) + D.js.countP (fun j => j.1 = e) = 1) ∧
-    (D.xs.countP (fun x => x.uin = e ∨ x.oin = e) + D.js.countP (fun j => j.2.1 = e) = 1)
+    (D.xs.countP (fun x => x.uout = e ∨ x.oout = e) + D.js.countP (fun j => j.2.1 = e) = 1) ∧
+    (D.xs.countP (fun x => x.uin = e ∨ x.oin = e) + D.js.countP (fun j => j.1 = e) = 1)
 
 end Code
 

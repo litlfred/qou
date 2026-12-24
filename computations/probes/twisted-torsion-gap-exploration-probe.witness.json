@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:31:26.390643+00:00",
-  "commitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
+  "computedAt": "2026-12-23T14:27:25.722017+00:00",
+  "commitSha": "9910e734a314ec6be5a5eedb5833f54318a72151",
   "assertions": [
     {
       "name": "fourOne_52_pretzel_dg_torsion_sister_and_euler_jacobi",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 55,
+  "durationMs": 70,
   "computation": "twisted-torsion-gap-exploration-probe",
   "scriptFile": "twisted_torsion_gap_exploration_probe.py",
-  "scriptHash": "7b8ab0e1e3d0",
-  "scriptCommitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
+  "scriptHash": "bfae875d9d95",
+  "scriptCommitSha": "9910e734a314ec6be5a5eedb5833f54318a72151",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,

@@ -94,7 +94,8 @@ import sys
 import sympy as sp
 from mpmath import mp
 
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.dps))
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 _q = sp.symbols("q", positive=True)

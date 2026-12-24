@@ -15,7 +15,7 @@ with
 logarithms at the end of the half-turn `γ_j` to those at the base point, plus `iπ` for the pair
 `{j, j+1}`, which occurs twice in the sum over `a, b` (`lift_mul_logSum`).
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 3.5, Cor. 3.6.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 3.5, Cor. 3.6.
 
 Archimedean step: T3 `BraidedResidues.monodromyRep_addWeights_σ` (exponentials of commuting sums).
 -/
@@ -32,15 +32,16 @@ variable {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpa
 variable (D : BraidedResidues m A) (κ : ℂ) {w : Fin (m + 1) → A}
 
 /-- **Twisting the monodromy.** Adding `w_a + w_b` to the residues conjugates the monodromy by a
-fixed unit and multiplies `σ_j` by `exp(2πi κ (w_j + w_{j+1}))`. -/
+fixed unit `G` and multiplies `σ_j` by `exp(2πi κ (w_j + w_{j+1}))`. Everything that commutes with all
+`w_a` commutes with `G`. -/
 theorem monodromyRep_addWeights_σ (h : D.Weights w) :
-    ∃ G : Aˣ, ∀ j : Fin m, ((D.addWeights h).monodromyRep κ (σ j) : A) =
+    ∃ G : Aˣ, (∀ c : A, (∀ a, Commute c (w a)) → Commute c (G : A)) ∧ ∀ j : Fin m, ((D.addWeights h).monodromyRep κ (σ j) : A) =
       G * (D.monodromyRep κ (σ j) * NormedSpace.exp ℂ ((2 * Real.pi * I * κ) • (w j.castSucc + w j.succ))) *
         ↑G⁻¹ := by
-  refine ⟨(NormedSpace.isUnit_exp ℂ (logSum κ w (basePt 1))).unit, fun j => ?_⟩
-  set e : A := (2 * Real.pi * I * κ) • (w j.castSucc + w j.succ) with he
   have hcl : ∀ {c : A}, (∀ a, Commute c (w a)) → ∀ z, Commute c (logSum κ w z) := fun hc z =>
     Commute.sum_right _ _ _ fun p _ => ((hc p.1).add_right (hc p.2)).smul_right _
+  refine ⟨(NormedSpace.isUnit_exp ℂ (logSum κ w (basePt 1))).unit, fun c hc => (hcl hc _).exp_right ℂ, fun j => ?_⟩
+  set e : A := (2 * Real.pi * I * κ) • (w j.castSucc + w j.succ) with he
   have hw : ∀ z, ∀ a, Commute (logSum κ w z) (w a) := fun z a =>
     (hcl (fun b => h.comm a b) z).symm
   have hTw : ∀ a, Commute (w a) ((D.cocycle κ).halfTurn j : A) := fun a =>

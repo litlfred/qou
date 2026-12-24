@@ -7,7 +7,7 @@ $$
   +  \frac{5(s^2 + s - 1)(4s^4 - s^3 - 4s^2 + s + 4)}{27s^3}
 $$
 
-which is an elliptic curve exactly when its discriminant $-16(4p^3+27r^2)$ is nonzero, with Weierstrass coefficients expressible directly in $q$:
+which is an elliptic curve exactly when its discriminant $-16(4p^3+27r^2)$ is nonzero, with Weierstrass coefficients expressible in the positive square root $s$ of the aether parameter:
 
 $$
   p(q) = 

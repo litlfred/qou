@@ -34,4 +34,5 @@ explicit ideal triangulation, and its face pairings, which generate $\Gamma$, it
 its cusp condition are proved. By Poincaré's polyhedron theorem \cite{ratcliffe}, the volume of
 $\mathbb{H}^3/\Gamma$ is then $2\,\mathrm{Cl}_2(\pi/3)$. That $\Gamma$ is the holonomy of the complete
 hyperbolic structure on $S^3 \setminus 4_1$, so that this is the volume of the complement, is
-Thurston's hyperbolisation together with Riley's theorem and Mostow rigidity; it is cited.
+Thurston's hyperbolisation together with Mostow rigidity; it is cited. That $\Gamma$ is isomorphic to the
+knot group is proved: [Riley's representation is injective](#prop:ideal-gluing-presentation).

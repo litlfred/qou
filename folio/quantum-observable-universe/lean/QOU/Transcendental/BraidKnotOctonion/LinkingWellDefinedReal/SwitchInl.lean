@@ -36,7 +36,8 @@ lemma switch_inl (a : Fin (P.n + 1)) (hs : s (some (.inl a)) = false) :
       (i3 := (s (some (.inl a)), some (.inl a))) (i4 := (true, some (.inl a)))
       (i5 := (s (some (.inl (P.next a))), some (.inl (P.next a))))
       (by simp [List.nodup_cons, hs, P.next_ne, (P.next_ne _).symm, Q.next_ne, (Q.next_ne _).symm])
-  · rw [← convexHull_pair]; simp only [sel, hs]
+  · refine not_crosses_of_disjoint (fun _ hx => hx.ne'.isUnit) ?_
+    rw [← convexHull_pair]; simp only [sel, hs]
     exact (disjoint_hulls_of_near (convex_segment _ _) (convex_segment _ _) (hε a j)
       (triple_sub (tP false a) (tP true a) (tP' _ a)) (pair_sub (tQ _ j) (tQ' _ j))).symm
   · exact genPos6_of_generalPosition hx (i0 := (s (some (.inr j)), some (.inr j)))
@@ -45,7 +46,8 @@ lemma switch_inl (a : Fin (P.n + 1)) (hs : s (some (.inl a)) = false) :
       (i4 := (s (some (.inl a)), some (.inl a))) (i5 := (true, some (.inl a)))
       (by simp [List.nodup_cons, hs, P.prev_ne, (P.prev_ne _).symm, Q.next_ne,
         (Q.next_ne _).symm])
-  · rw [← convexHull_pair]; simp only [sel, hs]
+  · refine not_crosses_of_disjoint (fun _ hx => hx.ne'.isUnit) ?_
+    rw [← convexHull_pair]; simp only [sel, hs]
     exact (disjoint_hulls_of_near (convex_segment _ _) (convex_segment _ _) (hε (P.prev a) j)
       (triple_sub (tP _ _) (tPp false a) (tPp true a)) (pair_sub (tQ _ j) (tQ' _ j))).symm
 

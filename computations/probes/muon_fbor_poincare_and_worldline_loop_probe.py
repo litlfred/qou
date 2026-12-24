@@ -9,7 +9,7 @@ substrate residual and the algebraic identities of
 Companion audit:
 `docs/audits/2026-11-24-muon-41-fbor-poincare-worldline-adjudication.md`.
 
-What this script verifies and records at 80 decimal digits (`mp.mp.dps = 80`,
+What this script verifies and records at 80 decimal digits (working precision 80 dps,
 zero `float64`, CODATA-2022 read exclusively from `qou_substrate.codata`,
 cross-anchor `q0_comparison` at both `q_p` and `q_mu`):
 
@@ -82,7 +82,6 @@ import _path_bridge  # noqa: E402, F401
 from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps(80)
-mp.mp.dps = 80
 
 from qou_substrate import codata as _codata  # noqa: E402
 from qou_substrate.constants import (  # noqa: E402

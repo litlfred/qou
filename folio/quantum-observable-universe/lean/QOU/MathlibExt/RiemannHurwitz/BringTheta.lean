@@ -241,8 +241,8 @@ order 5 such that:
 * a theta characteristic with a class that `σ` leaves invariant is equivalent to `Θ`.
 
 Cited result: s40879-023-00706-0#proposition:2.8 (part; missing: that `a`, `b`, `c` are the points
-with these names in the source, and that the meromorphic functions on the Riemann surface of Bring's
-curve are this function field)
+with these names in the source, and the statement for the Riemann surface, which is
+`RiemannSurfaceField.bring_theta`)
 
 Cited result: s40879-023-00706-0#theorem:5.11 (part; missing: the same two statements)
 
@@ -401,8 +401,8 @@ theorem IsBring.theta (hz : IsBring k z) :
 the automorphism group, every theta characteristic that `H` leaves invariant is equivalent to `Θ`.
 The automorphism group is `S₅`, so `H` is the whole group or `A₅`.
 
-Cited result: s40879-023-00706-0#corollary:5.10 (part; missing: that the meromorphic functions on
-the Riemann surface of Bring's curve are this function field) -/
+Cited result: s40879-023-00706-0#corollary:5.10 (part; missing: the statement for
+the Riemann surface, which is `RiemannSurfaceField.bring_unique_theta`) -/
 theorem IsBring.unique_theta (hz : IsBring k z) :
     ∃ K Θ : curvePoints k E →₀ ℤ, IsCanonicalDivisor k 4 K ∧ (2 : ℤ) • Θ - K ∈ principal k E ∧
       (∀ τ : E ≃ₐ[k] E, move τ Θ - Θ ∈ principal k E) ∧

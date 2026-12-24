@@ -15,6 +15,6 @@ namespace QOU.Knot.FiveTwoVolume
 open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.QBeta.FiveTwoComplexPentagon
 
 theorem one_sub_fiveTwoShape_ne_zero : (1 : ℂ) - fiveTwoShape ≠ 0 :=
-  QOU.Knot.IdealTet.one_sub_ne_zero fiveTwoShape_im_pos
+  QOU.Core.PositiveImaginaryPart.one_sub_ne_zero_of_map_pos Complex.imAddGroupHom Complex.one_im fiveTwoShape_im_pos
 
 end QOU.Knot.FiveTwoVolume
