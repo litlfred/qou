@@ -133,7 +133,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/simplicial-regime-topological-splice.witness.json", "§3.2c, §4 (B** + simplicial/JM_4 topological splice 0.75% med / 1.05% mean across 2,542 nuclides, conditional)"),
     ("computations/nuclear/otsuka-monopole-tensor-pf.witness.json", "§3.2c, §4 (Otsuka monopole tensor A=17-56 1.21% med & 56Fe +0.27%, conditional)"),
     ("computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Davies-Nix 1/r Coulomb + droplet skin 0.65% med binding, 19.9% med Q_beta, & heavy Q_alpha 159.4% -> 16.4%, conditional)"),
-    ("computations/binding-block-multiplicative.witness.json", "§3.2c (Derivation D4 Arm2B zero-fit state-keyed H_2(q) isospin + canonical -Li_2^q(-|V|) + N21 U + N44 + FCC simplicial 16-nuclide row, conditional)"),
+    ("computations/binding-block-multiplicative.witness.json", "§3.2c (Derivation D4 zero-fit state-keyed H_2(q) edges/hinges + per-pair minimal TL_4/TL_6 tets/octs + canonical -Li_2^q(-|V|) + N21 U + N44 + FCC simplicial 16-nuclide row, conditional)"),
     ("computations/chemistry/row2-coulson-bent.witness.json", "§3.3b, §4 (row-2 Coulson-Bent rehybridization NH3 -0.017 deg, H2O -0.041 deg, conditional)"),
     ("computations/probes/diatomic-re-conditional-rows.witness.json", "§3.3b, §4 (diatomic r_e from the one-sided shell sum, ratio and absolute Conditional rows)"),
     ("computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json", "§3.3b, §4 (Kutzelnigg row-3 H2S 92.41 deg & zero-fit Wedderburn L_vap(H2O) 39.99 kJ/mol, conditional)"),
@@ -2025,7 +2025,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     bbm_t_he3 = _m(bbm_d4["mirror_split_T_minus_3He_MeV"])
     bbm_avol = _m(bbm_iso["a_vol_bulk_MeV"])
     binding_3d_band_rows.append(
-        f"| **Derivation D4 (`Arm2B`) zero-fit state-keyed $H_2(q)$ isospin projectors ($\\mu_-, \\mu_+$) + canonical $-\\operatorname{{Li}}_2^q(-\\lvert V\\rvert)$ + `N21` $U = m_e/f$ + `N44` edge share + FCC simplicial cell excess (`face + tet + hinge + oct`) minus `N47` FCC point-site Coulomb** (`0` fit, exact strong charge symmetry $T - {{}}^3\\mathrm{{He}} = +{_fmt_fixed(bbm_t_he3, 3)}\\;\\mathrm{{MeV}}$ pure Coulomb, automatic bulk $a_{{\\mathrm{{vol}}}} = {_fmt_fixed(bbm_avol, 3)}\\;\\mathrm{{MeV}}$; "
+        f"| **Derivation D4 zero-fit higher-cell state-keyed projectors ($H_2(q)$ edges & shared hinges + minimal $H_3(q)$ Pauli faces + per-pair minimal $\\mathrm{{TL}}_4(q)$ tets & $\\mathrm{{TL}}_6(q)$ octs) + canonical $-\\operatorname{{Li}}_2^q(-\\lvert V\\rvert)$ + `N21` $U = m_e/f$ + `N44` edge share + FCC simplicial excess minus `N47` FCC point-site Coulomb** (`0` fit, exact strong mirror symmetry $B_{{\\mathrm{{strong}}}}(Z,N) = B_{{\\mathrm{{strong}}}}(N,Z)$, $T - {{}}^3\\mathrm{{He}} = +{_fmt_fixed(bbm_t_he3, 3)}\\;\\mathrm{{MeV}}$ pure Coulomb, automatic bulk $a_{{\\mathrm{{vol}}}} = {_fmt_fixed(bbm_avol, 3)}\\;\\mathrm{{MeV}}$; "
         f"${{}}^4\\mathrm{{He}}$ `{_fmt_fixed(_m(bbm_pa['4He']['B_MeV_with_T3']), 2)}` (`{_fmt_fixed(_m(bbm_pa['4He']['rel_err_pct_T3']), 2, signed=True)}%`), "
         f"${{}}^{{12}}\\mathrm{{C}}$ `{_fmt_fixed(_m(bbm_pa['12C']['B_MeV_with_T3']), 2)}` (`{_fmt_fixed(_m(bbm_pa['12C']['rel_err_pct_T3']), 2, signed=True)}%`), "
         f"${{}}^{{16}}\\mathrm{{O}}$ `{_fmt_fixed(_m(bbm_pa['16O']['B_MeV_with_T3']), 2)}` (`{_fmt_fixed(_m(bbm_pa['16O']['rel_err_pct_T3']), 2, signed=True)}%`), "

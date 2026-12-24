@@ -347,8 +347,28 @@ def load_state_keyed_isospin_factors(q: mp.mpf | None = None) -> dict:
         z = q**3 / (q**2 + 1)
     base = load_block_unit_factors(q)
     d2 = q + q_inv
+    n3 = _qint(3, q, q_inv)
+    n5 = _qint(5, q, q_inv)
+    n7 = _qint(7, q, q_inv)
     mu_plus = (z + q_inv) / d2
     mu_minus = (q - z) / d2
+    # Per-pair minimal Temperley-Lieb TL_k(q) projector traces:
+    #   w_k^(2/k)(I) = ([2I+1]_q / [2]_q^k)^(2/k) = [2I+1]_q^(2/k) / [2]_q^2.
+    # Strictly monotone in isospin I for all q > 0, reduces to mu_- = 1/[2]_q^2
+    # on every I = 0 singlet cell (pn edge, ppn/pnn minimal H_3, 2p2n tet, 3p3n oct),
+    # and reduces identically to H_2(q) (mu_-, mu_+) at k = 2.
+    d2_sq = d2 * d2
+    w4_pair = {
+        0: mu_minus,
+        1: (n3 ** (mp.mpf(1) / 2)) / d2_sq,
+        2: (n5 ** (mp.mpf(1) / 2)) / d2_sq,
+    }
+    w6_pair = {
+        0: mu_minus,
+        1: (n3 ** (mp.mpf(1) / 3)) / d2_sq,
+        2: (n5 ** (mp.mpf(1) / 3)) / d2_sq,
+        3: (n7 ** (mp.mpf(1) / 3)) / d2_sq,
+    }
     return {
         "v_p": base["v_p"],
         "v_n": base["v_n"],
@@ -356,10 +376,12 @@ def load_state_keyed_isospin_factors(q: mp.mpf | None = None) -> dict:
         "v_n_factors": base["v_n_factors"],
         "mu_minus": mu_minus,
         "mu_plus": mu_plus,
+        "w4_pair": w4_pair,
+        "w6_pair": w6_pair,
         "V_pp_inter": mu_plus,
         "V_nn_inter": mu_plus,
         "V_pn_inter": mu_minus,
-        "factor_mode": "state_keyed_h2_isospin_projectors",
+        "factor_mode": "state_keyed_h2_tl4_tl6_isospin_projectors",
     }
 
 
@@ -441,9 +463,12 @@ def _build_fcc_radial(max_a: int = 64) -> tuple[tuple[int, int, int], ...]:
 def fcc_simplicial_complex(Z: int, N: int) -> dict:
     """Exact 3D FCC simplicial complex (edges, faces, tets, hinges, octs, proton pairs).
 
-    Matches `#18666` `computations/probes/bulk_volume_term/bulk_volume.py` and
-    Derivation D4 (`Arm2B`): tetrahedral-centered radial FCC ordering with
-    protons assigned to alternating ``z``-even planes first.
+    Matches `#18666` `computations/probes/bulk_volume_term/bulk_volume.py` radial
+    ordering, with exact charge-symmetric minority-species parity placement:
+    when ``Z != N``, the minority species ``min(Z, N)`` is placed on the smaller
+    ``z``-parity sublattice first, guaranteeing exact strong-force mirror charge
+    symmetry ``is_p(N, Z) == [not b for b in is_p(Z, N)]`` and hence
+    ``B_strong(Z, N) == B_strong(N, Z)`` identically for every ``(Z, N)``.
     """
     A = Z + N
     if A < 2:
@@ -457,12 +482,29 @@ def fcc_simplicial_complex(Z: int, N: int) -> dict:
     pts = fcc_pts[:A]
     even_z = [i for i, p in enumerate(pts) if p[2] % 2 == 0]
     odd_z = [i for i, p in enumerate(pts) if p[2] % 2 == 1]
-    p_indices = even_z[:Z]
-    if len(p_indices) < Z:
-        p_indices += odd_z[: (Z - len(p_indices))]
-    is_p = [False] * A
-    for idx in p_indices:
-        is_p[idx] = True
+    if Z == N:
+        p_indices = even_z[:Z]
+        if len(p_indices) < Z:
+            p_indices += odd_z[: (Z - len(p_indices))]
+        is_p = [False] * A
+        for idx in p_indices:
+            is_p[idx] = True
+    else:
+        minor_sub, major_sub = (
+            (even_z, odd_z) if len(even_z) <= len(odd_z) else (odd_z, even_z)
+        )
+        m_cnt = min(Z, N)
+        minor_indices = minor_sub[:m_cnt]
+        if len(minor_indices) < m_cnt:
+            minor_indices += major_sub[: (m_cnt - len(minor_indices))]
+        if Z < N:
+            is_p = [False] * A
+            for idx in minor_indices:
+                is_p[idx] = True
+        else:
+            is_p = [True] * A
+            for idx in minor_indices:
+                is_p[idx] = False
 
     idx_of = {p: i for i, p in enumerate(pts)}
 
@@ -495,18 +537,20 @@ def fcc_simplicial_complex(Z: int, N: int) -> dict:
     edges: list[tuple[str, int, bool]] = []
     edge_counts = {"pp": 0, "nn": 0, "pn": 0}
     tris: list[tuple[bool, int]] = []
-    tets: list[tuple[bool, int]] = []
-    hinges: list[tuple[bool, int]] = []
-    oct_list: list[int] = []
+    tets: list[tuple[int, int]] = []
+    hinges: list[tuple[bool, str, int]] = []
+    oct_list: list[tuple[int, int]] = []
 
     for c in octs:
         den = 1
+        np_oct = 0
         for a in _FCC_AX:
-            den *= eff[idx_of[add_pt(c, a)]]
-        oct_list.append(den)
+            vi = idx_of[add_pt(c, a)]
+            den *= eff[vi]
+            np_oct += int(is_p[vi])
+        oct_list.append((np_oct, den))
 
     for u in range(A):
-        nb_u_set = set(nb[u])
         for v in nb[u]:
             if v <= u:
                 continue
@@ -533,11 +577,11 @@ def fcc_simplicial_complex(Z: int, N: int) -> dict:
             for a, b in edge_tets:
                 if min(a, b) > v:
                     np_tet = int(is_p[u]) + int(is_p[v]) + int(is_p[a]) + int(is_p[b])
-                    tets.append((np_tet == 2, den_uv * eff[a] * eff[b]))
+                    tets.append((np_tet, den_uv * eff[a] * eff[b]))
             for t1, t2 in itertools.combinations(edge_tets, 2):
                 np_t1 = int(is_p[t1[0]]) + int(is_p[t1[1]])
                 np_t2 = int(is_p[t2[0]]) + int(is_p[t2[1]])
-                hinges.append((np_t1 == 2 - np_uv and np_t2 == 2 - np_uv, den_uv))
+                hinges.append((np_t1 == 2 - np_uv and np_t2 == 2 - np_uv, ekind, den_uv))
 
     return {
         "A": A, "Z": Z, "N": N,
@@ -581,13 +625,18 @@ def fcc_simplicial_rel_weights(q: mp.mpf, q_inv: mp.mpf) -> dict[str, mp.mpf]:
     }
 
 
-def fcc_bulk_a_vol_mev(q: mp.mpf, q_inv: mp.mpf, z: mp.mpf) -> mp.mpf:
-    """Exact asymptotic FCC bulk saturation energy ``a_vol`` (MeV/nucleon) for Arm2B.
+def fcc_bulk_a_vol_mev(
+    q: mp.mpf, q_inv: mp.mpf, z: mp.mpf, *, higher_cell_projectors: bool = True
+) -> mp.mpf:
+    """Exact asymptotic FCC bulk saturation energy ``a_vol`` (MeV/nucleon).
 
-    Matches `#18666` `bulk_volume.py`:
-      a_vol = (2 b_like + 4 b_pn) / [2]_q
-              + (8 w_face + 2 w_tet + 6 w_hinge + w_oct) / 4,
-    using the exact interior-edge identity ``z * q^{-4/2} == 1 / [2]_q``.
+    Matches `#18666` `bulk_volume.py` with the exact interior-edge identity
+    ``z * q^{-4/2} == 1 / [2]_q``. When ``higher_cell_projectors=True``
+    (Variant D4 default), shared bulk hinges (`4 pn + 2 like` per nucleon) use
+    state-keyed ``H_2(q)`` weights `(b_pn, b_like)` and bulk `4p2n/2p4n`
+    octahedra (`I = 1`) use the per-pair minimal `TL_6(q)` projector
+    `w6_pair[1] = [3]_q^{1/3} / [2]_q^2`. Setting ``higher_cell_projectors=False``
+    reproduces the `Arm2B` (`H_2`-edges-only) bulk value `16.625 MeV`.
     """
     iso = load_state_keyed_isospin_factors(q)
     u_n21, _ = n21_energy_unit_mev(q)
@@ -596,9 +645,20 @@ def fcc_bulk_a_vol_mev(q: mp.mpf, q_inv: mp.mpf, z: mp.mpf) -> mp.mpf:
     b_like = u_n21 * (f1 - _tower_F(iso["V_pp_inter"], q, q_inv, canonical_sign=True))
     n2 = _qint(2, q, q_inv)
     rw = fcc_simplicial_rel_weights(q, q_inv)
-    cell_bulk = b_pn * (
-        8 * rw["face"] + 2 * rw["tet"] + 6 * rw["hinge"] + rw["oct"]
-    ) / 4
+    if higher_cell_projectors:
+        b_oct_i1 = u_n21 * (
+            f1 - _tower_F(iso["w6_pair"][1], q, q_inv, canonical_sign=True)
+        )
+        cell_bulk = (
+            8 * b_pn * rw["face"]
+            + 2 * b_pn * rw["tet"]
+            + (4 * b_pn + 2 * b_like) * rw["hinge"]
+            + b_oct_i1 * rw["oct"]
+        ) / 4
+    else:
+        cell_bulk = b_pn * (
+            8 * rw["face"] + 2 * rw["tet"] + 6 * rw["hinge"] + rw["oct"]
+        ) / 4
     return (2 * b_like + 4 * b_pn) / n2 + cell_bulk
 
 
@@ -667,24 +727,29 @@ def predict_binding(
     energy_unit: str = "N21",
     include_coulomb: bool = True,
     include_simplicial: bool = True,
+    higher_cell_projectors: bool = True,
 ) -> dict:
     """Closed-form ``B(Z, N)`` from the convention-D / state-keyed binding tower.
 
-    Default (Derivation D4 ``Arm2B``, ``graph_mode='fcc_simplicial_n44'``):
+    Default (Variant D4, ``graph_mode='fcc_simplicial_n44'``,
+    ``higher_cell_projectors=True``):
       - State-keyed H_2(q) isospin projector traces (``V_pn = mu_-``,
-        ``V_pp = V_nn = mu_+``) passed in ``factors``.
-      - Canonical ``Delta_canon(V) = Li_2^q(-|V|) - Li_2^q(-1)``.
-      - N44 edge share ``s_e = 1`` (lone) or ``z * q^{-k_cell/2}`` summed over
-        the 3D FCC complex (``T2_diff``).
-      - When ``include_simplicial=True`` (and ``include_t3=True``), adds the
-        ``#18666`` FCC simplicial cell excess ``face + tet + hinge + oct``
-        (port-cap weighted with ``rho = sqrt([2]_q [3]_q / [4]_q)``) in
-        ``T_cell_diff``.
-      - Multiplied by corpus N21 ``U_N21 = m_e / f`` minus N47 FCC point-site
-        Coulomb ``E_C^{FCC}(Z, N)`` (derived ``alpha_EM``).
+        ``V_pp = V_nn = mu_+``) on 2-body edges and shared hinge edges.
+      - Minimal H_3(q) ``(2,1)`` idempotent ``w_(2,1) = 1/[2]_q^2 = mu_-`` on
+        mixed ``ppn``/``pnn`` faces and Wigner ``Lambda^3(C^4)`` Pauli zero on
+        ``ppp``/``nnn`` faces.
+      - Per-pair minimal ``TL_4(q)`` projector ``w_4^{(I)} = [2I+1]_q^{1/2}/[2]_q^2``
+        on all FCC tetrahedra (reducing identically to ``mu_-`` on ``2p2n``).
+      - Per-pair minimal ``TL_6(q)`` projector ``w_6^{(I)} = [2I+1]_q^{1/3}/[2]_q^2``
+        on all FCC octahedra (reducing identically to ``mu_-`` on ``3p3n``).
+      - Canonical ``Delta_canon(V) = Li_2^q(-|V|) - Li_2^q(-1)``, N44 edge share
+        ``s_e = 1`` (lone) or ``z * q^{-k_cell/2}``, port-cap-weighted ``#18666``
+        simplicial relative weights ``rho = sqrt([2]_q [3]_q / [4]_q)``, corpus
+        N21 ``U_N21 = m_e / f``, minus N47 FCC point-site Coulomb ``E_C^{FCC}``.
 
-    Historical modes ``graph_mode='fcc_raw'`` (PR #18632 recovery) and
-    ``graph_mode='chain_1d'`` (pre-recovery & superseded per-generator) remain
+    Setting ``higher_cell_projectors=False`` reproduces the ``Arm2B`` baseline
+    (H_2 edges only, binary tets, unprojected hinges/octs) for comparison.
+    Historical modes ``graph_mode='fcc_raw'`` and ``graph_mode='chain_1d'`` remain
     supported for transparent comparison records.
     """
     v_bond = {
@@ -733,20 +798,61 @@ def predict_binding(
             for mixed, den in cx["tris"]:
                 if mixed:
                     T_cell_diff += dpn * rw["face"] * _cap_root(3, den)
-            for bal, den in cx["tets"]:
-                if bal:
-                    T_cell_diff += dpn * rw["tet"] * _cap_root(4, den)
-            for bal, den in cx["hinges"]:
-                if bal:
-                    T_cell_diff += dpn * rw["hinge"] * _cap_root(2, den)
-            for den in cx["octs"]:
-                T_cell_diff += dpn * rw["oct"] * _cap_root(6, den)
+
+            if higher_cell_projectors:
+                d2_sq = _qint(2, q, q_inv) ** 2
+                w4_p = factors.get("w4_pair") or {
+                    0: mp.mpf(1) / d2_sq,
+                    1: (_qint(3, q, q_inv) ** (mp.mpf(1) / 2)) / d2_sq,
+                    2: (_qint(5, q, q_inv) ** (mp.mpf(1) / 2)) / d2_sq,
+                }
+                w6_p = factors.get("w6_pair") or {
+                    0: mp.mpf(1) / d2_sq,
+                    1: (_qint(3, q, q_inv) ** (mp.mpf(1) / 3)) / d2_sq,
+                    2: (_qint(5, q, q_inv) ** (mp.mpf(1) / 3)) / d2_sq,
+                    3: (_qint(7, q, q_inv) ** (mp.mpf(1) / 3)) / d2_sq,
+                }
+                d4 = {
+                    i_val: F1 - _tower_F(tr, q, q_inv, canonical_sign=canonical_sign)
+                    for i_val, tr in w4_p.items()
+                }
+                d6 = {
+                    i_val: F1 - _tower_F(tr, q, q_inv, canonical_sign=canonical_sign)
+                    for i_val, tr in w6_p.items()
+                }
+                for np_tet, den in cx["tets"]:
+                    T_cell_diff += d4[abs(np_tet - 2)] * rw["tet"] * _cap_root(4, den)
+                for bal, ekind, den in cx["hinges"]:
+                    if bal:
+                        T_cell_diff += d_bond[ekind] * rw["hinge"] * _cap_root(2, den)
+                for np_oct, den in cx["octs"]:
+                    T_cell_diff += d6[abs(np_oct - 3)] * rw["oct"] * _cap_root(6, den)
+            else:
+                for np_tet, den in cx["tets"]:
+                    if np_tet == 2:
+                        T_cell_diff += dpn * rw["tet"] * _cap_root(4, den)
+                for bal, _ekind, den in cx["hinges"]:
+                    if bal:
+                        T_cell_diff += dpn * rw["hinge"] * _cap_root(2, den)
+                for _np_oct, den in cx["octs"]:
+                    T_cell_diff += dpn * rw["oct"] * _cap_root(6, den)
 
         T3_diff = mp.mpf(0)
         B_dim = T2_diff + T_cell_diff
         E_C = coulomb_fcc_point_mev(Z, N) if include_coulomb else mp.mpf(0)
         B_MeV_strong = unit_mev * B_dim
         B_MeV = B_MeV_strong - E_C
+
+        order_desc = (
+            "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + "
+            "per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + "
+            "canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}"
+            if higher_cell_projectors
+            else (
+                "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) "
+                "+ N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}"
+            )
+        )
 
         return {
             "Z": Z, "N": N, "A": Z + N,
@@ -757,8 +863,9 @@ def predict_binding(
             "n_interfaces": {"p-p": n_pp, "p-n": n_pn, "n-n": n_nn},
             "simplicial_counts": {
                 "mixed_tri": sum(1 for m, _ in cx["tris"] if m),
-                "balanced_tet": sum(1 for b, _ in cx["tets"] if b),
-                "balanced_hinge": sum(1 for b, _ in cx["hinges"] if b),
+                "balanced_tet": sum(1 for np_t, _ in cx["tets"] if np_t == 2),
+                "total_tet": len(cx["tets"]),
+                "balanced_hinge": sum(1 for b, _, _ in cx["hinges"] if b),
                 "oct": len(cx["octs"]),
             },
             "B_dim_with_T3": fmt(B_dim),
@@ -767,10 +874,7 @@ def predict_binding(
             "B_MeV_with_T3": fmt(B_MeV),
             "B_pred_sign": "+" if B_MeV > 0 else "-",
             "canonical_status": "canonical-recursive",
-            "compute_order": (
-                "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) "
-                "+ N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}"
-            ),
+            "compute_order": order_desc,
         }
 
     if graph_mode == "fcc_raw":
@@ -895,16 +999,18 @@ def main() -> int:
     set_compute_dps(85)
     builder = WitnessBuilder("binding-block-multiplicative")
     builder.set_description(
-        "Closed-form zero-fit B(K) (Derivation D4 Arm2B): state-keyed H_2(q) "
-        "isospin projectors (mu_-, mu_+, QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet), "
-        "canonical -Li_2^q(-|V|) (ident:mass-endomorphism-tower), corpus N21 "
-        "energy unit U = m_e / f, N44 edge shares on the 3D FCC complex, and "
-        "#18666 FCC simplicial cell excess (face + tet + hinge + oct) minus "
-        "N47 FCC point-site Coulomb (derived alpha_EM). No H_{3A} character sum is computed."
+        "Closed-form zero-fit B(K) (Derivation D4 higher-cell state-keyed projectors): "
+        "state-keyed H_2(q) edges & shared hinges (mu_-, mu_+), minimal H_3(q) Pauli "
+        "faces (w_(2,1) = mu_-), per-pair minimal TL_4(q) tetrahedra and TL_6(q) "
+        "octahedra (w_k^(2/k)(I) = [2I+1]_q^(2/k)/[2]_q^2), exact minority-species "
+        "mirror-symmetric FCC placement, canonical -Li_2^q(-|V|), corpus N21 "
+        "U = m_e / f, N44 edge shares, and #18666 FCC simplicial excess minus N47 "
+        "FCC point-site Coulomb (derived alpha_EM). No H_{3A} character sum is computed."
     )
     q, q_inv, z = load_q_50dps()
     U_n21, f_n21 = n21_energy_unit_mev(q)
-    a_vol_bulk = fcc_bulk_a_vol_mev(q, q_inv, z)
+    a_vol_bulk = fcc_bulk_a_vol_mev(q, q_inv, z, higher_cell_projectors=True)
+    a_vol_bulk_arm2b = fcc_bulk_a_vol_mev(q, q_inv, z, higher_cell_projectors=False)
     iso_factors = load_state_keyed_isospin_factors(q)
     factors = load_block_unit_factors(q)
     superseded = load_block_factors_from_witness()
@@ -917,28 +1023,37 @@ def main() -> int:
     builder.add_parameter("q0_50dps", fmt(q))
     builder.add_parameter("z_markov_50dps", fmt(z))
     builder.add_parameter("a_vol_bulk_MeV", fmt(a_vol_bulk))
+    builder.add_parameter("a_vol_bulk_arm2b_comparison_MeV", fmt(a_vol_bulk_arm2b))
 
     builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare AFTER the load: the call snapshots the list, so an earlier call recorded no edge (bean qou-orb6)
+    f1_canon = _tower_F(mp.mpf(1), q, q_inv, canonical_sign=True)
     builder.add_data("state_keyed_isospin_factors", {
         "mu_minus_pn_singlet": fmt(iso_factors["mu_minus"]),
         "mu_plus_pp_nn_triplet": fmt(iso_factors["mu_plus"]),
+        "w4_pair_per_pair_minimal_TL4": {
+            f"I={k}": fmt(v) for k, v in iso_factors["w4_pair"].items()
+        },
+        "w6_pair_per_pair_minimal_TL6": {
+            f"I={k}": fmt(v) for k, v in iso_factors["w6_pair"].items()
+        },
         "b_pn_MeV": fmt(
-            U_n21 * (
-                _tower_F(mp.mpf(1), q, q_inv, canonical_sign=True)
-                - _tower_F(iso_factors["mu_minus"], q, q_inv, canonical_sign=True)
-            )
+            U_n21 * (f1_canon - _tower_F(iso_factors["mu_minus"], q, q_inv, canonical_sign=True))
         ),
         "b_like_MeV": fmt(
-            U_n21 * (
-                _tower_F(mp.mpf(1), q, q_inv, canonical_sign=True)
-                - _tower_F(iso_factors["mu_plus"], q, q_inv, canonical_sign=True)
-            )
+            U_n21 * (f1_canon - _tower_F(iso_factors["mu_plus"], q, q_inv, canonical_sign=True))
+        ),
+        "b_oct_I1_MeV": fmt(
+            U_n21 * (f1_canon - _tower_F(iso_factors["w6_pair"][1], q, q_inv, canonical_sign=True))
         ),
         "a_vol_bulk_MeV": fmt(a_vol_bulk),
+        "a_vol_bulk_arm2b_comparison_MeV": fmt(a_vol_bulk_arm2b),
         "definition": (
-            "H_2(q) isospin projector traces mu_- = (q-z)/[2]_q (I=0 singlet pn) "
-            "and mu_+ = (z+q^-1)/[2]_q (I=1 triplet pp=nn), restoring exact strong "
-            "charge symmetry (QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet)"
+            "State-keyed H_2(q) projector traces mu_- = 1/[2]_q^2 (I=0 pn), "
+            "mu_+ = [3]_q/[2]_q^2 (I=1 pp=nn) on edges & shared hinges; minimal "
+            "H_3(q) w_(2,1) = mu_- on ppn/pnn faces with Wigner Lambda^3 Pauli zero "
+            "on ppp/nnn; per-pair minimal TL_4(q) w_4^(1/2)(I) = [2I+1]_q^(1/2)/[2]_q^2 "
+            "on tetrahedra and TL_6(q) w_6^(1/3)(I) = [2I+1]_q^(1/3)/[2]_q^2 on octahedra; "
+            "strictly monotone in isospin I for all q > 0 with exact strong charge symmetry."
         ),
     })
     builder.add_data("block_factors", {
@@ -955,15 +1070,18 @@ def main() -> int:
 
     print(
         f"q_0 = {mp.nstr(q, 8)},  z_M = {mp.nstr(z, 8)},  "
-        f"U_N21 = {mp.nstr(U_n21, 8)} MeV,  a_vol(bulk) = {mp.nstr(a_vol_bulk, 6)} MeV"
+        f"U_N21 = {mp.nstr(U_n21, 8)} MeV,  a_vol(D4) = {mp.nstr(a_vol_bulk, 6)} MeV "
+        f"(Arm2B: {mp.nstr(a_vol_bulk_arm2b, 6)} MeV)"
     )
     print(
-        f"State-keyed H_2(q) projectors: mu_- (pn) = {mp.nstr(iso_factors['mu_minus'], 7)}, "
-        f"mu_+ (pp=nn) = {mp.nstr(iso_factors['mu_plus'], 7)}"
+        f"State-keyed projectors: mu_- = {mp.nstr(iso_factors['mu_minus'], 7)}, "
+        f"mu_+ = {mp.nstr(iso_factors['mu_plus'], 7)}, "
+        f"w6(I=1) = {mp.nstr(iso_factors['w6_pair'][1], 7)}"
     )
     print(f"\n{'atom':<6} {'Z':>3} {'N':>3} {'E_FCC':>5} {'T2_N44':>9} "
           f"{'T_cell':>9} {'E_C':>8} {'B_MeV':>9} {'B_AME':>9} {'err%':>8}")
     results = {}
+    arm2b_h2_only = {}
     before = {}
     pre_recovery_chain = {}
     pr18632_content_keyed = {}
@@ -999,22 +1117,35 @@ def main() -> int:
             k: r_18632[k] for k in
             ("T2_diff", "T3_diff", "E_C_N47_MeV", "B_MeV_with_T3")
         }
-
-        # Primary Derivation D4 Arm2B evaluation (zero fitted parameters):
-        r_arm2b = predict_binding(
+        r_arm2b_ref = predict_binding(
             Z, N, iso_factors, q, q_inv, z,
             include_t3=True, graph_mode="fcc_simplicial_n44",
             canonical_sign=True, energy_unit="N21",
             include_coulomb=True, include_simplicial=True,
+            higher_cell_projectors=False,
+        )
+        arm2b_h2_only[atom] = {
+            k: r_arm2b_ref[k] for k in
+            ("T2_diff", "T_cell_diff", "E_C_N47_MeV", "B_MeV_with_T3")
+        }
+
+        # Primary Variant D4 evaluation (higher-cell state-keyed projectors, zero fit):
+        r_d4 = predict_binding(
+            Z, N, iso_factors, q, q_inv, z,
+            include_t3=True, graph_mode="fcc_simplicial_n44",
+            canonical_sign=True, energy_unit="N21",
+            include_coulomb=True, include_simplicial=True,
+            higher_cell_projectors=True,
         )
         r_edge_only = predict_binding(
             Z, N, iso_factors, q, q_inv, z,
             include_t3=False, graph_mode="fcc_simplicial_n44",
             canonical_sign=True, energy_unit="N21",
             include_coulomb=True, include_simplicial=False,
+            higher_cell_projectors=True,
         )
         B_AME_val = B_AME.get(atom, mp.mpf(0))
-        B_with_t3 = mp.mpf(r_arm2b["B_MeV_with_T3"])
+        B_with_t3 = mp.mpf(r_d4["B_MeV_with_T3"])
         B_first_order = mp.mpf(r_edge_only["B_MeV_with_T3"])
         ratio_t3 = (B_with_t3 / B_AME_val if B_AME_val > 0 else mp.mpf("nan"))
         ratio_no = (B_first_order / B_AME_val if B_AME_val > 0 else mp.mpf("nan"))
@@ -1026,25 +1157,30 @@ def main() -> int:
         if B_AME_val > 0:
             abs_rel_errs.append(mp.fabs(rel_err_pct))
         results[atom] = {
-            **r_arm2b,
+            **r_d4,
             "B_MeV_first_order_T1T2": fmt(B_first_order),
             "B_AME_MeV": fmt_datum(B_AME_val, AME_SIG[atom]),
             "ratio_pred_over_AME_T3": fmt(ratio_t3),
             "ratio_pred_over_AME_first_order": fmt(ratio_no),
             "rel_err_pct_T3": fmt(rel_err_pct),
         }
-        n_edges = sum(r_arm2b["n_interfaces"].values())
+        n_edges = sum(r_d4["n_interfaces"].values())
         print(
             f"  {atom:<6} {Z:>3} {N:>3} {n_edges:>5} "
-            f"{mp.nstr(mp.mpf(r_arm2b['T2_diff']), 6):>9} "
-            f"{mp.nstr(mp.mpf(r_arm2b['T_cell_diff']), 6):>9} "
-            f"{mp.nstr(mp.mpf(r_arm2b['E_C_N47_MeV']), 5):>8} "
+            f"{mp.nstr(mp.mpf(r_d4['T2_diff']), 6):>9} "
+            f"{mp.nstr(mp.mpf(r_d4['T_cell_diff']), 6):>9} "
+            f"{mp.nstr(mp.mpf(r_d4['E_C_N47_MeV']), 5):>8} "
             f"{mp.nstr(B_with_t3, 6):>9} "
             f"{mp.nstr(B_AME_val, 6):>9} "
             f"{mp.nstr(rel_err_pct, 4):>8}"
         )
 
     builder.add_data("per_atom", results)
+    builder.add_data("per_atom_arm2b_h2_only", {
+        "note": ("Arm2B baseline (H_2(q) edges only, binary tets, unprojected hinges/octs; "
+                 "4.88% median, 7.02% mean, a_vol = 16.625 MeV). Kept for comparison."),
+        "per_atom": arm2b_h2_only,
+    })
     builder.add_data("per_atom_pr18632_content_keyed_fcc", {
         "note": ("PR #18632 recovery values: content-keyed (z, z-h/2, z-h) on raw FCC edges "
                  "with T2+T3_adj and continuum N47 Coulomb (19.91% median). Kept for comparison."),
@@ -1061,6 +1197,54 @@ def main() -> int:
         "v_p_grouped": fmt(superseded["v_p_grouped"]),
         "v_n_grouped": fmt(superseded["v_n_grouped"]),
         "per_atom": before,
+    })
+
+    # Mirror-pair strong-force charge symmetry checks (T/3He, 7Li/7Be, 14C/14O):
+    r_7li = predict_binding(
+        3, 4, iso_factors, q, q_inv, z,
+        include_t3=True, graph_mode="fcc_simplicial_n44",
+        canonical_sign=True, energy_unit="N21",
+        include_coulomb=True, include_simplicial=True,
+        higher_cell_projectors=True,
+    )
+    r_7be = predict_binding(
+        4, 3, iso_factors, q, q_inv, z,
+        include_t3=True, graph_mode="fcc_simplicial_n44",
+        canonical_sign=True, energy_unit="N21",
+        include_coulomb=True, include_simplicial=True,
+        higher_cell_projectors=True,
+    )
+    r_14c = predict_binding(
+        6, 8, iso_factors, q, q_inv, z,
+        include_t3=True, graph_mode="fcc_simplicial_n44",
+        canonical_sign=True, energy_unit="N21",
+        include_coulomb=True, include_simplicial=True,
+        higher_cell_projectors=True,
+    )
+    r_14o = predict_binding(
+        8, 6, iso_factors, q, q_inv, z,
+        include_t3=True, graph_mode="fcc_simplicial_n44",
+        canonical_sign=True, energy_unit="N21",
+        include_coulomb=True, include_simplicial=True,
+        higher_cell_projectors=True,
+    )
+    builder.add_data("mirror_charge_symmetry_pairs", {
+        "T_3He": {
+            "B_strong_T_MeV": results["T"]["B_MeV_strong_with_T3"],
+            "B_strong_3He_MeV": results["3He"]["B_MeV_strong_with_T3"],
+        },
+        "7Li_7Be": {
+            "B_strong_7Li_MeV": r_7li["B_MeV_strong_with_T3"],
+            "B_strong_7Be_MeV": r_7be["B_MeV_strong_with_T3"],
+            "B_net_7Li_MeV": r_7li["B_MeV_with_T3"],
+            "B_net_7Be_MeV": r_7be["B_MeV_with_T3"],
+        },
+        "14C_14O": {
+            "B_strong_14C_MeV": r_14c["B_MeV_strong_with_T3"],
+            "B_strong_14O_MeV": r_14o["B_MeV_strong_with_T3"],
+            "B_net_14C_MeV": r_14c["B_MeV_with_T3"],
+            "B_net_14O_MeV": r_14o["B_MeV_with_T3"],
+        },
     })
 
     # Cross-atom variance & error summary (only atoms with AME data)
@@ -1107,7 +1291,7 @@ def main() -> int:
 
     if mom < mp.mpf("1.05") and signs_correct:
         verdict = (f"PASS — max/min = {mp.nstr(mom, 4)} across {len(valid)} "
-                   f"atoms (median |err| = {mp.nstr(med_err, 4)}%); Arm2B state-keyed "
+                   f"atoms (median |err| = {mp.nstr(med_err, 4)}%); D4 state-keyed "
                    "FCC simplicial tower closes the variance for ALL atoms.")
     elif mom < mp.mpf("1.5") and signs_correct:
         verdict = (f"STRONG — max/min = {mp.nstr(mom, 4)} across {len(valid)} "
@@ -1121,15 +1305,15 @@ def main() -> int:
         verdict = (f"signs_correct = {signs_correct}, "
                    f"max/min = {mp.nstr(mom, 4)}.")
     builder.add_data("verdict", verdict)
-    print(f"\n  Summary across {len(valid)} atoms (D → ⁵⁶Fe, Arm2B zero-fit):")
-    print(f"    Median |rel err|:             {mp.nstr(med_err, 4)}%")
-    print(f"    Mean   |rel err|:             {mp.nstr(mean_err, 4)}%")
+    print(f"\n  Summary across {len(valid)} atoms (D → ⁵⁶Fe, Variant D4 zero-fit):")
+    print(f"    Median |rel err|:             {mp.nstr(med_err, 4)}%  (Arm2B: 4.88%)")
+    print(f"    Mean   |rel err|:             {mp.nstr(mean_err, 4)}%  (Arm2B: 7.02%)")
     print(f"    T - 3He (pure Coulomb):       +{mp.nstr(mirror_t_he3, 5)} MeV")
-    print(f"    Bulk saturation a_vol:        {mp.nstr(a_vol_bulk, 6)} MeV")
+    print(f"    Bulk saturation a_vol:        {mp.nstr(a_vol_bulk, 6)} MeV  (Arm2B: {mp.nstr(a_vol_bulk_arm2b, 6)} MeV)")
     print(f"    Edges-only (N44 - E_C):       max/min = {mp.nstr(mom_fo, 4)}")
-    print(f"    Arm2B (+simplicial - E_C):    max/min = {mp.nstr(mom, 4)}")
-    print(f"    Arm2B, light A≤4:             max/min = {mp.nstr(mom_light, 4)}")
-    print(f"    Arm2B, medium 6≤A≤14:         max/min = {mp.nstr(mom_med, 4)}")
+    print(f"    D4 (+higher-cell proj - E_C): max/min = {mp.nstr(mom, 4)}")
+    print(f"    D4, light A≤4:                max/min = {mp.nstr(mom_light, 4)}")
+    print(f"    D4, medium 6≤A≤14:            max/min = {mp.nstr(mom_med, 4)}")
     print(f"  All signs +: {signs_correct}")
     print(f"  Verdict: {verdict}")
 
@@ -1176,10 +1360,42 @@ def main() -> int:
         tolerance=tol, unit="H_2(q) projector trace",
         source="QOU.QBeta.InterfaceScalar (mu_- + mu_+ = 1)",
     )
+    n2 = _qint(2, q, q_inv)
+    n3 = _qint(3, q, q_inv)
+    n5 = _qint(5, q, q_inv)
+    n7 = _qint(7, q, q_inv)
+    builder.add_assertion(
+        "tl4_partition_of_unity",
+        computed=fmt((n5 + 3 * n3 + 2) / (n2**4)),
+        expected=fmt(mp.mpf(1)),
+        tolerance=tol, unit="TL_4(q) central trace sum",
+        source="Temperley-Lieb TL_4(q) trace partition ([5]_q + 3[3]_q + 2) / [2]_q^4 = 1",
+    )
+    builder.add_assertion(
+        "tl6_partition_of_unity",
+        computed=fmt((n7 + 5 * n5 + 9 * n3 + 5) / (n2**6)),
+        expected=fmt(mp.mpf(1)),
+        tolerance=tol, unit="TL_6(q) central trace sum",
+        source="Temperley-Lieb TL_6(q) trace partition ([7]_q + 5[5]_q + 9[3]_q + 5) / [2]_q^6 = 1",
+    )
+    builder.add_assertion(
+        "tl4_minimal_singlet_per_pair_eq_mu_minus",
+        computed=fmt((mp.mpf(1) / (n2**4)) ** (mp.mpf(1) / 2)),
+        expected=fmt(iso_factors["mu_minus"]),
+        tolerance=tol, unit="TL_4(q) per-pair minimal trace",
+        source="Per-pair minimal TL_4(q) I=0 singlet (1/[2]_q^4)^(1/2) = 1/[2]_q^2 = mu_-",
+    )
+    builder.add_assertion(
+        "tl6_minimal_singlet_per_pair_eq_mu_minus",
+        computed=fmt((mp.mpf(1) / (n2**6)) ** (mp.mpf(1) / 3)),
+        expected=fmt(iso_factors["mu_minus"]),
+        tolerance=tol, unit="TL_6(q) per-pair minimal trace",
+        source="Per-pair minimal TL_6(q) I=0 singlet (1/[2]_q^6)^(1/3) = 1/[2]_q^2 = mu_-",
+    )
     builder.add_assertion(
         "n44_bulk_share_equals_inv_q2",
         computed=fmt(z * q ** (-2)),
-        expected=fmt(mp.mpf(1) / _qint(2, q, q_inv)),
+        expected=fmt(mp.mpf(1) / n2),
         tolerance=tol, unit="N44 interior FCC share",
         source="Exact identity z * q^(-4/2) = 1 / [2]_q on k_cell = 4 interior FCC edges",
     )
@@ -1189,6 +1405,20 @@ def main() -> int:
         expected=results["3He"]["B_MeV_strong_with_T3"],
         tolerance=tol, unit="MeV",
         source="Exact strong-force charge symmetry (V_pp = V_nn = mu_+ => T - 3He is pure Coulomb)",
+    )
+    builder.add_assertion(
+        "mirror_7Li_7Be_strong_charge_symmetry",
+        computed=r_7li["B_MeV_strong_with_T3"],
+        expected=r_7be["B_MeV_strong_with_T3"],
+        tolerance=tol, unit="MeV",
+        source="Exact minority-species FCC mirror symmetry B_strong(7Li) == B_strong(7Be)",
+    )
+    builder.add_assertion(
+        "mirror_14C_14O_strong_charge_symmetry",
+        computed=r_14c["B_MeV_strong_with_T3"],
+        expected=r_14o["B_MeV_strong_with_T3"],
+        tolerance=tol, unit="MeV",
+        source="Exact minority-species FCC mirror symmetry B_strong(14C) == B_strong(14O)",
     )
 
     builder.save()
