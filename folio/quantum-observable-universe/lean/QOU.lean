@@ -1461,6 +1461,7 @@ import MathlibExt.Smearing.SmearBounds
 import MathlibExt.Smearing.StraightFamily
 import MathlibExt.CuspChains.Alt
 import MathlibExt.CuspChains.AltHomotopy
+import MathlibExt.CuspChains.PushHomologous
 import MathlibExt.CuspChains.Depth
 import MathlibExt.CuspChains.Lift
 import MathlibExt.CuspChains.Orbits
@@ -9359,6 +9360,7 @@ import QOU.Transcendental.HyperbolicVolume.Gaussian.IsCompactBox
 import QOU.Transcendental.HyperbolicVolume.Gaussian.PtSmul
 import QOU.Transcendental.HyperbolicVolume.Ideal.Det4Infty
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolShape
+import QOU.Transcendental.HyperbolicVolume.Ideal.RepresentationVolume
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolSymmetry
 import QOU.Transcendental.HyperbolicVolume.Ideal.ParabolicFixedPoint
 import QOU.Transcendental.HyperbolicVolume.Ideal.SumIVolFaces
