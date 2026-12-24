@@ -14,15 +14,11 @@
   "kind": "proposition",
   "title": "The torus links $T(2,n)$: components, Conway polynomial and Seifert genus",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-braid-closure"
+    "papers/quantum-observable-universe/blocks/def-braid-closure",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-torus-link-t2n-genus"
-  ],
-  "cites": [
-    "references/seifert1935",
-    "references/lickorish1997",
-    "references/cromwell1989"
   ],
   "tags": [
     "torus-link",
@@ -31,7 +27,7 @@
     "seifert-surface",
     "braid-closure"
   ],
-  "leanRef": "qou:QOU.Observations.TorusLinkT2nConway.t28_facts",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.two_strand_torus",
   "text": "torus-link-t2n-genus.md",
   "provenance": "authored"
 }
