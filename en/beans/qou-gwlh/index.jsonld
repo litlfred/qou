@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gwlh",
+  "dcterms:title": "Garoufalidis-Wheeler Theorem 1.4: the extended cocycle agrees with the cocycle for |q| > 1 on the lower half plane",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T04:30:00Z",
+  "dcterms:modified": "2026-12-24T04:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gwlh--garoufalidis-wheeler-cocycle-lower-half-plane.md"
+  },
+  "dcterms:description": "`GWTheorem14` (Theorem 1.4 of arXiv 2203.17029) extends the cocycle of `U` from Im τ > 0 to the cut plane. In the source the cocycle is a function on ℂ∖ℝ (§1.3), where the solutions for |q| > 1 use the convention (x; q⁻¹)_∞ = 1/(qx; q)_∞ of §3.2. Not stated in Lean yet: on Im τ < 0 the extension equals the cocycle of those solutions.\n\nRoute: the source's Proposition 3.1 (self-duality, U(t,a,b,q)^{-T} = Q U(t,a,b,q⁻¹) diag(1,−1,…,−1)) with the residue evaluation already proved in `QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour`; the duality of the coefficients is `dual_coeff_ring` in `QOU.Core.GaroufalidisWheeler.NodeDuality`, over any commutative ring.\n\n## Done when\n- [ ] A definition of `U` for Im τ < 0 with the source's convention.\n- [ ] A theorem without `sorry` or new axioms: for each γ the function `F` of `IsModularOffResonant` equals the cocycle on both half planes."
+}

@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1616,
+      "count": 1620,
       "unit": "open beans"
     }
   },
@@ -40935,6 +40935,21 @@
       "page": "qou-bf19/"
     },
     {
+      "id": "qou-bf93",
+      "title": "Link two proved citations: Bryson-Freedman-He-Wang Theorem A and Feray-Meliot-Nikeghbali Corollary 30",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T04:40:00Z",
+      "updatedAt": "2026-12-24T04:40:00Z",
+      "preview": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim ids `arxiv-math-9301212v1#theorem:A` and `arxiv-1705.10485v2#corollary:30`. Both are proved on main but no theorem names the claim, so the audit counts them as open.\n\n## Done when\n\n- [ ] One theorem that states Theorem A in full, tagged\n- [ ] `fmnCorollary30` compared with the source and tagged\n- [ ] No sorry, st",
+      "file": "beans/defs/qou-bf93--tag-bfhw-theorem-a-and-fmn-corollary-30.md",
+      "page": "qou-bf93/"
+    },
+    {
       "id": "qou-bfdb",
       "title": "pyhecke.gram.q0 is a float64 module constant reached by ~1027 witness-writing producers",
       "status": "todo",
@@ -48101,14 +48116,14 @@
     {
       "id": "qou-dkt3",
       "title": "Drain the pre-transcription admits of the Drinfeld associator results",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-stm0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T05:30:00Z",
-      "updatedAt": "2026-12-23T05:30:00Z",
+      "updatedAt": "2026-12-24T04:17:02Z",
       "preview": "Requested by the thread \"Restate the Drinfeld associator laws\" (beans qou-tnz5, qou-kzjb, qou-3fdg; issue 12853). The 18 files below use modules, linear maps or tensor products, so `scripts/pre-transcription-audit.py` classifies them at T3. The admits are temporary (owner, 2026-12-19) and count only once litlfred approves them on the card.\n\nUnder `folio/quantum-observable-universe/lean/QOU/BraidsA",
       "file": "beans/defs/qou-dkt3--drain-the-t3-admits-of-the-drinfeld-associator-results.md",
       "page": "qou-dkt3/"
@@ -57899,6 +57914,21 @@
       "page": "qou-gwio/"
     },
     {
+      "id": "qou-gwlh",
+      "title": "Garoufalidis-Wheeler Theorem 1.4: the extended cocycle agrees with the cocycle for |q| > 1 on the lower half plane",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T04:30:00Z",
+      "updatedAt": "2026-12-24T04:30:00Z",
+      "preview": "`GWTheorem14` (Theorem 1.4 of arXiv 2203.17029) extends the cocycle of `U` from Im τ > 0 to the cut plane. In the source the cocycle is a function on ℂ∖ℝ (§1.3), where the solutions for |q| > 1 use the convention (x; q⁻¹)_∞ = 1/(qx; q)_∞ of §3.2. Not stated in Lean yet: on Im τ < 0 the extension equals the cocycle of those solutions.\n\nRoute: the source's Proposition 3.1 (self-duality, U(t,a,b,q)^{",
+      "file": "beans/defs/qou-gwlh--garoufalidis-wheeler-cocycle-lower-half-plane.md",
+      "page": "qou-gwlh/"
+    },
+    {
       "id": "qou-gwr9",
       "title": "The chain bond set is FORCED by the 3-strands-per-nucleon layout, not chosen",
       "status": "completed",
@@ -60971,7 +61001,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T11:47:36Z",
-      "updatedAt": "2026-12-23T15:47:55Z",
+      "updatedAt": "2026-12-24T04:02:17Z",
       "preview": "The lemma that the hyperbolic volume of closures is not linear on H_n(q) was split from lem:degree-one-braid-trivial-volume, whose other clauses are proved in Lean (qou-unlk). It still cites two facts.\n\n## Missing\n1. The complement of the figure-eight knot has a complete hyperbolic structure of finite nonzero volume (Thurston, two regular ideal tetrahedra).\n2. The complement of the Hopf link has n",
       "file": "beans/defs/qou-hvnl--prove-figure-eight-volume-and-hopf-not-hyperbolic.md",
       "page": "qou-hvnl--prove-figure-eight-volume-and-hopf-not-hyperbolic/"
@@ -66112,7 +66142,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T04:00:00Z",
-      "updatedAt": "2026-12-24T02:13:31Z",
+      "updatedAt": "2026-12-24T03:24:48Z",
       "preview": "Requested by the thread \"Make the conjecture carriers honest statements\". Admits are temporary (owner, 2026-12-19).\n\n1. Restate `kzBlock_conj_cabledJimbo` and `strandBraid` over `Module.End`, so that `lean/BraidKnotOctonion/JimboEndBridge.lean` (10 Matrix uses, as reported by that thread) can retire to fsh-guts.\n2. The 1 per-theorem unit in `QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRe",
       "file": "beans/defs/qou-jmb1--retire-the-jimbo-end-bridge.md",
       "page": "qou-jmb1/"
@@ -85803,6 +85833,21 @@
       "page": "qou-pp61/"
     },
     {
+      "id": "qou-pp6c",
+      "title": "Pimsner-Popa 1986 Theorem 6.1 in full: one theorem, for complex algebras",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T04:40:00Z",
+      "updatedAt": "2026-12-24T04:40:00Z",
+      "preview": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id `asens-1986-4-19-1-57-0#theorem:6.1`. The two halves are in `MathlibExt/PimsnerPopa/` for real symmetric matrices only (qou-pp61). The source is about complex von Neumann algebras.\n\n## Done when\n\n- [ ] The inequality for Hermitian matrices over R[i], R any ordered commutative ring\n- [ ] One theorem with the va",
+      "file": "beans/defs/qou-pp6c--pimsner-popa-theorem-6-1-complex-and-best-constant.md",
+      "page": "qou-pp6c/"
+    },
+    {
       "id": "qou-ppjy",
       "title": "Hygiene: subscript bare q* to q*_S in qou-82w7 bean + 2026-08-01 reeb-tetraplectic scope doc (post qou-kp9f glyph rule) + ground-check the bean's transcendental wording per qou-arvu",
       "status": "completed",
@@ -93005,6 +93050,21 @@
       "preview": "",
       "file": "beans/defs/qou-rrgk--germ-viability-probe-is-the-em-word-holonomy-germ.md",
       "page": "qou-rrgk/"
+    },
+    {
+      "id": "qou-rs38",
+      "title": "Ramis-Sauloy math/0611521 Theorem 3.8: convergent solutions of a one-level q-difference equation and the q-Borel values",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T03:30:00Z",
+      "updatedAt": "2026-12-24T03:30:00Z",
+      "preview": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-math-0611521v1#theorem:3.8`, cited in `QCalculus/QBorelKernel.lean` and `QBorelKernelLevel.lean`.\n\nThe statement needs one more condition. The source uses the Laurent coefficients `t_n` of `theta^delta` and\ntakes them to be nonzero. For `delta = 3` the coefficient `t_0` is the theta function of the hexa",
+      "file": "beans/defs/qou-rs38--ramis-sauloy-theorem-3-8.md",
+      "page": "qou-rs38/"
     },
     {
       "id": "qou-rs6t",
@@ -108544,14 +108604,14 @@
     {
       "id": "qou-wbd3",
       "title": "Drain the strangler debt admitted to land Weil's bound (22 pre-transcription files, 11 base-ring files, 4 per-theorem units)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-stm0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T04:05:00Z",
-      "updatedAt": "2026-12-23T04:05:00Z",
+      "updatedAt": "2026-12-24T04:17:07Z",
       "preview": "Drain bean for the strangler debt admitted with Weil's bound for Bring's curve (bean qou-8e6n, issue #17602): PR #17919 (lower bound) and the final Weil's-bound PR from branch claude/project-thread-q0e601. Admission is pending the owner card \"Admit the reduced strangler debt and land Weil's bound?\" (2026-12-23).\n\nDebt to drain:\n\n- pre-transcription (stage 4 in docs/audits/pre-transcription-baselin",
       "file": "beans/defs/qou-wbd3--drain-weils-bound-strangler-debt.md",
       "page": "qou-wbd3/"
@@ -125950,14 +126010,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 19,
-        "total": 747,
+        "total": 751,
         "closed": 591,
-        "open": 156,
-        "inProgress": 89,
-        "todo": 61,
+        "open": 160,
+        "inProgress": 92,
+        "todo": 62,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.7911646586345381,
+        "share": 0.7869507323568575,
         "page": "qou-5vkl/"
       },
       {
@@ -125969,8 +126029,8 @@
         "total": 147,
         "closed": 83,
         "open": 64,
-        "inProgress": 26,
-        "todo": 38,
+        "inProgress": 28,
+        "todo": 36,
         "draft": 0,
         "unclassified": 0,
         "share": 0.564625850340136,
@@ -125978,8 +126038,8 @@
       }
     ],
     "orphanOpen": 12,
-    "openTotal": 1616,
-    "coveredOpen": 1597,
+    "openTotal": 1620,
+    "coveredOpen": 1601,
     "duplicateIds": 1
   }
 }

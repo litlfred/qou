@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bf93",
+  "dcterms:title": "Link two proved citations: Bryson-Freedman-He-Wang Theorem A and Feray-Meliot-Nikeghbali Corollary 30",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T04:40:00Z",
+  "dcterms:modified": "2026-12-24T04:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bf93--tag-bfhw-theorem-a-and-fmn-corollary-30.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim ids `arxiv-math-9301212v1#theorem:A` and `arxiv-1705.10485v2#corollary:30`. Both are proved on main but no theorem names the claim, so the audit counts them as open.\n\n## Done when\n\n- [ ] One theorem that states Theorem A in full, tagged\n- [ ] `fmnCorollary30` compared with the source and tagged\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

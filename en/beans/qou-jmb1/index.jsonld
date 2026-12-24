@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-23T04:00:00Z",
-  "dcterms:modified": "2026-12-24T02:13:31Z",
+  "dcterms:modified": "2026-12-24T03:24:48Z",
   "dcterms:isPartOf": {
     "@id": "../qou-stm0/",
     "dcterms:identifier": "qou-stm0",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jmb1--retire-the-jimbo-end-bridge.md"
   },
-  "dcterms:description": "Requested by the thread \"Make the conjecture carriers honest statements\". Admits are temporary (owner, 2026-12-19).\n\n1. Restate `kzBlock_conj_cabledJimbo` and `strandBraid` over `Module.End`, so that `lean/BraidKnotOctonion/JimboEndBridge.lean` (10 Matrix uses, as reported by that thread) can retire to fsh-guts.\n2. The 1 per-theorem unit in `QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRepBlockCorner.lean` (PR 17703, DR-1912; issue 17974).\n\n## Done when\n\nThe matrix-use ratchet shows 0 for the bridge file, or the file is retired, and the per-theorem count of `BraidRepBlockCorner.lean` is 0.\n\n\n\n## 2026-12-24 02:15Z claimed\nClaimed by 'Derive electric charge from braid writhe'."
+  "dcterms:description": "Requested by the thread \"Make the conjecture carriers honest statements\". Admits are temporary (owner, 2026-12-19).\n\n1. Restate `kzBlock_conj_cabledJimbo` and `strandBraid` over `Module.End`, so that `lean/BraidKnotOctonion/JimboEndBridge.lean` (10 Matrix uses, as reported by that thread) can retire to fsh-guts.\n2. The 1 per-theorem unit in `QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRepBlockCorner.lean` (PR 17703, DR-1912; issue 17974).\n\n## Done when\n\nThe matrix-use ratchet shows 0 for the bridge file, or the file is retired, and the per-theorem count of `BraidRepBlockCorner.lean` is 0.\n\n\n\n## 2026-12-24 02:15Z claimed\nClaimed by 'Derive electric charge from braid writhe'.\n\n\n\n## 2026-12-24 03:24Z done in PR, close on merge\nlitlfred/qou#18697 (issue 18696) is with the merge steward. JimboEndBridge.lean is retired to fsh-guts/retired-lean/drinfeld-kohno/, and BraidRepBlockCorner.lean has 0 per-theorem debt. The matrix form of strandBraid keeps its name and signature because other files use it; the comparison theorems use braidEnd instead. Close when 18697 merges."
 }

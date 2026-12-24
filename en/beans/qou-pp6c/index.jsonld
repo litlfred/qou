@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pp6c",
+  "dcterms:title": "Pimsner-Popa 1986 Theorem 6.1 in full: one theorem, for complex algebras",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T04:40:00Z",
+  "dcterms:modified": "2026-12-24T04:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pp6c--pimsner-popa-theorem-6-1-complex-and-best-constant.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id `asens-1986-4-19-1-57-0#theorem:6.1`. The two halves are in `MathlibExt/PimsnerPopa/` for real symmetric matrices only (qou-pp61). The source is about complex von Neumann algebras.\n\n## Done when\n\n- [ ] The inequality for Hermitian matrices over R[i], R any ordered commutative ring\n- [ ] One theorem with the value of the constant, tagged with the claim id\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

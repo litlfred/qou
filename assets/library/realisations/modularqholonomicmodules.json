@@ -238,19 +238,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
+     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/MonodromyHolds.lean",
-      "line": 17
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/Theorem15Holds.lean",
+      "line": 22
      },
      "package": "qou",
-     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
      "description": {
       "layer": "L2",
-      "text": "**Theorem 1.5 of Garoufalidis–Wheeler, monodromy part**: `M = (1)` wherever `θ(t;q) ≠ 0`."
+      "text": "**Theorem 1.5** of Garoufalidis–Wheeler: the monodromy is `1`, and the cocycle at `S` extends to\nthe cut plane."
      },
      "usedBy": [
       {
@@ -266,19 +266,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
+     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/Theorem15Holds.lean",
-      "line": 22
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/MonodromyHolds.lean",
+      "line": 17
      },
      "package": "qou",
-     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
      "description": {
       "layer": "L2",
-      "text": "**Theorem 1.5** of Garoufalidis–Wheeler: the monodromy is `1`, and the cocycle at `S` extends to\nthe cut plane."
+      "text": "**Theorem 1.5 of Garoufalidis–Wheeler, monodromy part**: `M = (1)` wherever `θ(t;q) ≠ 0`."
      },
      "usedBy": [
       {
@@ -505,14 +505,14 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyOfJTP/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy"
      },
      {
-      "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy"
-     },
-     {
       "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15"
+     },
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy"
      }
     ]
    },
@@ -797,62 +797,62 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/QPochhammerTheta",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/QPochhammerTheta"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/QPochhammerTheta"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/stochastic-mechanics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/stochastic-mechanics"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/stochastic-mechanics"
     }
    ]
   }

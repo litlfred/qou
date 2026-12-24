@@ -311,19 +311,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Cluster.SpiderGraph.spider_hamiltonian",
+     "name": "MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderGraph.lean",
-      "line": 378
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderMove.lean",
+      "line": 226
      },
      "package": "qou",
-     "module": "MathlibExt.Cluster.QuantumSpiderGraph",
-     "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderGraph/MathlibExt.Cluster.SpiderGraph.spider_hamiltonian",
+     "module": "MathlibExt.Cluster.QuantumSpiderMove",
+     "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderMove/MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
      "description": {
       "layer": "L2",
-      "text": "**Goncharov–Kenyon, Proposition 4.9, for the Hamiltonians.** `Γ` is a bipartite ribbon graph\nwith a face with four sides `b, c, d, e`, whose two white vertices have one more edge each, `a` and\n`f`; the rest of `Γ` is arbitrary. `X` realises the quantum torus of the conjugate surface of `Γ`\nin an algebra in which the factors `1 + q ^ (2 i + 1) X_F` are units, with `F` the class of the\nface. The quantum cluster transformation of the spider move `Γ → Γ'`, which is the identification\nof the lattices followed by the mutation at `F`, sends the quantum Hamiltonians of `Γ'` to those of\n`Γ`.\n\nThe function `g` selects the homology class on the surface, in which `F` is zero. The reference\n`α` has total weight one on the four sides of the face."
+      "text": "**Goncharov–Kenyon, Proposition 4.9: the quantum spider move preserves the quantum\nHamiltonians.** The quantum mutation at the face `w` sends the quantum Hamiltonian of the graph\nafter the move to the quantum Hamiltonian of the graph before the move. The outside graph `L` is\narbitrary, and `g` selects the homology class. `X` is any realisation of the quantum torus in an\nalgebra in which the factors `1 + q ^ (2 i + 1) X_w` are units."
      },
      "usedBy": []
     },
@@ -349,19 +349,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
+     "name": "MathlibExt.Cluster.SpiderGraph.spider_hamiltonian",
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderMove.lean",
-      "line": 226
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderGraph.lean",
+      "line": 378
      },
      "package": "qou",
-     "module": "MathlibExt.Cluster.QuantumSpiderMove",
-     "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderMove/MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
+     "module": "MathlibExt.Cluster.QuantumSpiderGraph",
+     "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderGraph/MathlibExt.Cluster.SpiderGraph.spider_hamiltonian",
      "description": {
       "layer": "L2",
-      "text": "**Goncharov–Kenyon, Proposition 4.9: the quantum spider move preserves the quantum\nHamiltonians.** The quantum mutation at the face `w` sends the quantum Hamiltonian of the graph\nafter the move to the quantum Hamiltonian of the graph before the move. The outside graph `L` is\narbitrary, and `g` selects the homology class. `X` is any realisation of the quantum torus in an\nalgebra in which the factors `1 + q ^ (2 i + 1) X_w` are units."
+      "text": "**Goncharov–Kenyon, Proposition 4.9, for the Hamiltonians.** `Γ` is a bipartite ribbon graph\nwith a face with four sides `b, c, d, e`, whose two white vertices have one more edge each, `a` and\n`f`; the rest of `Γ` is arbitrary. `X` realises the quantum torus of the conjugate surface of `Γ`\nin an algebra in which the factors `1 + q ^ (2 i + 1) X_F` are units, with `F` the class of the\nface. The quantum cluster transformation of the spider move `Γ → Γ'`, which is the identification\nof the lattices followed by the mutation at `F`, sends the quantum Hamiltonians of `Γ'` to those of\n`Γ`.\n\nThe function `g` selects the homology class on the surface, in which `F` is zero. The reference\n`α` has total weight one on the four sides of the face."
      },
      "usedBy": []
     }
@@ -699,9 +699,9 @@
     "block": "prop-sec-054-01",
     "lean": [
      {
-      "name": "MathlibExt.Cluster.SpiderGraph.spider_hamiltonian",
+      "name": "MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderGraph/MathlibExt.Cluster.SpiderGraph.spider_hamiltonian"
+      "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderMove/MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq"
      },
      {
       "name": "MathlibExt.Cluster.SpiderGraph.spider_casimir",
@@ -709,9 +709,9 @@
       "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderTorus/MathlibExt.Cluster.SpiderGraph.spider_casimir"
      },
      {
-      "name": "MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
+      "name": "MathlibExt.Cluster.SpiderGraph.spider_hamiltonian",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderMove/MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq"
+      "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderGraph/MathlibExt.Cluster.SpiderGraph.spider_hamiltonian"
      }
     ]
    },
@@ -979,22 +979,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QCalculus"
     }
    ]
   }
