@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-one-loop-torsion-proposition/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-one-loop-torsion-proposition/_build-record.json"
-      },
-      "slug": "claude-one-loop-torsion-proposition",
-      "branch": "claude/one-loop-torsion-proposition",
-      "commit": "4a23f695e5b2c30e24a873bc7d56fcf8b851570e",
-      "builtAt": "2026-12-24T09:36:22Z",
-      "pr": 18798,
-      "title": "Add the proved 1-loop theorem for 2-bridge knots to the paper"
-    },
-    {
       "@id": "./claude-literature-page-wording-2026-12-24/",
       "@type": [
         "prov:Entity",

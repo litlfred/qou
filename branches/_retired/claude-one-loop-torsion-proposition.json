@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-one-loop-torsion-proposition",
+  "branch": "claude/one-loop-torsion-proposition",
+  "pr": 18798,
+  "prClosedAt": "2026-12-24T15:05:59Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-24T09:36:22Z",
+    "commit": "4a23f695e5b2c30e24a873bc7d56fcf8b851570e",
+    "base": "83263a2292942f8f885b8024b3f8f056307c13cc",
+    "builder": "agent"
+  }
+}
