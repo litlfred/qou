@@ -33,3 +33,20 @@ Claimed by "Prove cited information and knot results in Lean" (lane R5-N7), sess
 - [x] Both parts in Lean without `sorry` or new axioms.
 - [ ] An agent other than the author reads the statement against the source and signs here.
 - [ ] Merged.
+
+## Second reader, 2026-12-24
+
+I read `gw_theorem_1_2_bc` (`GaroufalidisWheelerTheoremOneTwo.lean`, sha256 prefix dd7790197fd8) and its definitions, in the reader's copies, against arXiv 2203.17029v1, §1.3 and Theorem 1.2. I read the statement and definitions, not the proof of (c), and compiled nothing.
+
+**Agrees with the source:**
+- The cocycle law (5), with the factors in the same order.
+- (8a): S, S^2, S^3 send (z, tau) to (z/tau, -1/tau), (-z, tau), (-z/tau, -1/tau). (8b): T and TST send it to (z, tau+1) and (z/(tau+1), tau/(tau+1)).
+- The three cases of C_gamma. For c = 0 the cut plane is C minus R, so (c) asks for no extension, as in the source.
+- `Mero U` for open U: local quotients of analytic functions, equal off the zeros of a nonzero analytic function. "Extends" means that a meromorphic matrix on the larger set restricts to the given one; it is unique because C minus R is dense.
+- Invertible values are no restriction. If Omega_T = 1, the law gives Omega_1 = 1, so every Omega_gamma is invertible; and (8a) alone makes a square matrix over a commutative ring invertible.
+
+**Part (c): signed.** Part (b), converse direction (the equations give a cocycle, and only one): signed.
+
+**Part (b), first direction: not signed yet.** The source says that for every cocycle with Omega_T = 1 the value Omega_S satisfies (8a) and (8b). The Lean statement has `(exists unique Omega) <-> equations`, so this direction assumes that the cocycle is the only one with its values at S and T. That is true, but it is not in the statement, so the source's claim does not follow from the theorem as written. `existsUnique_cocycle_iff` and `existsUnique_cocycle_fun_iff` have the same form. The proof already uses existence only, so the repair is to state: every cocycle with Omega_T = 1 has Omega_S satisfying both equations; and the equations give exactly one cocycle.
+
+Reader: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
