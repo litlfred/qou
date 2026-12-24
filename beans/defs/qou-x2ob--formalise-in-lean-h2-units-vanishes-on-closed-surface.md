@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T16:45:00Z
-updated_at: 2026-12-24T08:00:08Z
+updated_at: 2026-12-24T08:16:22Z
 parent: qou-pcit
 ---
 
@@ -48,3 +48,5 @@ On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20,
 2026-12-24 07:30Z: thread "Clear stalled milestone items, part 2" CLAIMS the holomorphic band: a Cech 2-cocycle of nowhere-zero holomorphic functions on a Riemann surface becomes trivial after shrinking the cover, from the inhomogeneous Cauchy-Riemann equation with compact support (Cauchy-Pompeiu) and the smooth band.
 
 2026-12-24: the holomorphic band is PROVED in Lean, PR 18823 (issue 18789), with the merge steward: `CechBand.holomorphic_pull_class_eq_one` and `holomorphic_cechClass_eq_one` (compact curve, trivial in the colimit over all covers), from `MathlibExt.Dbar.exists_dbar_eq` (Cauchy-Pompeiu). Paper text for rem:yekutieli-archimedean-band is on branch claude/holomorphic-band-text-2026-12-24, waiting for an owner card. OPEN: triangulability of closed surfaces (Rado) with stars inside charts; the comparison with derived-functor cohomology, which the text no longer needs.
+
+2026-12-24: PROVED without any hypothesis on the cover, PR 18840 (issue 18832), on top of PR 18823: `CechBand.holomorphic_cechClass_eq_one`, every holomorphic 2-cocycle on every open cover of a compact Riemann surface is trivial in the colimit. No triangulation (Rado) and no comparison with derived functors is needed: the covering dimension of a compact surface is at most two (`MathlibExt.SurfaceCover.exists_shrinking_order_three`). The paper text is in the same PR; the separate text branch is dropped. Close this bean when both PRs are merged.
