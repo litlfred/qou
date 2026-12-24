@@ -162,7 +162,7 @@ def main() -> int:
         )
     )
 
-    out = builder.save()
+    out = builder.save(extra={"q0Anchor": "independent", "q0AnchorReason": "checks algebraic Plancherel weight boundedness across parametric q values; no physical q0 pin"})
     print(f"\nWitness: {out}")
     print()
     print(f"{'n':<3} {'n!':<10} {'# parts':<8} {'Σ dim²':<10} {'Σ w_λ':<25} {'deviation':<12}")
