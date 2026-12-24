@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:44Z
-updated_at: 2026-12-23T22:29:57Z
+updated_at: 2026-12-24T00:57:51Z
 parent: qou-k3er
 ---
 
@@ -42,3 +42,5 @@ Tranche 2 (2026-12-23). In folio-assistant-sci: #363 lean-restatement-audits (se
 2026-12-23 17:58Z: 14 gates of scripts/lean-qa.py run the science-layer audits on a local branch (bundle round5 lane-R5-N4-pending/guidance-and-retire.bundle). When qou #18478 merges: rebase it, copy the 18 scripts of retire-list.txt to the Recycle Bin from a main checkout, remove them, open one PR. Kept: lean-self-assuming-audit (three probes read its output), lean-prop-field-carrier-audit (lean-prop-field-consumer-split reads it), lean-cited-not-proved-audit (no general equivalent), lean-duplicate-fqn-audit (strict ratchet). lean-ref-check.py is mostly qou's own agreement (issue #11069) and stays.
 
 2026-12-23: the 13 replaced Lean audits are copied to the Recycle Bin (retired-scripts/2026-12-23, bin commit ac4b1d20967); removal and the lean-qa.py switch follow in one pull request (issue #18554) after qou #18551 merges.
+
+2026-12-24: PR https://github.com/litlfred/qou/pull/18601 (issue 18554) carries the retirement and guidance changes; draft until the ratchets finish, then to the merge steward.

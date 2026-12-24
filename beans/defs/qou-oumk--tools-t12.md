@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-23T22:29:57Z
+updated_at: 2026-12-24T00:57:51Z
 parent: qou-k3er
 ---
 
@@ -42,3 +42,5 @@ block-manifest-audit.ts needs no port: the platform validator has the check no-u
 2026-12-23: library-propose-references, library-refresh-metadata and library-resolve-duplicates were one-time clean-ups. Measured now: 2 unregistered library documents (07243231 and 2023unat1343, both with a title read wrongly from page 1), so no port is planned. library-duplicates (core) covers finding copies. Left for this bean: the Recycle Bin step after qou #18478.
 
 2026-12-23: the four unlisted proofs are in qou #18551 (owner card "Yes, show all four"). The replaced library scripts are copied to the Recycle Bin (retired-scripts/2026-12-23, bin commit ac4b1d20967); the pull request that removes them from main opens when #18551 merges (issue #18554).
+
+2026-12-24: PR https://github.com/litlfred/qou/pull/18601 (issue 18554) carries the retirement and guidance changes; draft until the ratchets finish, then to the merge steward.
