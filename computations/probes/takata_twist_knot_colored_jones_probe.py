@@ -148,24 +148,24 @@ def jones_bracket(name):
 
 
 def kashaev_52(N, dps):
-    mp.mp.dps = dps
-    qq = mp.expjpi(mp.mpf(2) / N)
-    P = [mp.mpc(1)]
-    Pb = [mp.mpc(1)]
-    for k in range(1, N + 1):
-        P.append(P[-1] * (qq ** k - 1))
-        Pb.append(Pb[-1] * (qq ** (-k) - 1))
-    pw = [qq ** k for k in range(N)]
-    n = N
-    tot = mp.mpc(0)
-    for m1 in range(n):
-        for m2 in range(m1, n):
-            for m3 in range(m2, n):
-                e = n * (-1 - m1 + m2 - 2 * m3) + 1 - m1 * (1 + m2)
-                term = pw[e % N] * P[n - 1] * P[m3] / P[n - m3 - 1] \
-                    / (Pb[m1] * Pb[m3 - m2] * P[m2 - m1])
-                tot += -term if m3 % 2 else term
-    return tot
+    with mp.workdps(max(dps, mp.mp.dps)):
+        qq = mp.expjpi(mp.mpf(2) / N)
+        P = [mp.mpc(1)]
+        Pb = [mp.mpc(1)]
+        for k in range(1, N + 1):
+            P.append(P[-1] * (qq ** k - 1))
+            Pb.append(Pb[-1] * (qq ** (-k) - 1))
+        pw = [qq ** k for k in range(N)]
+        n = N
+        tot = mp.mpc(0)
+        for m1 in range(n):
+            for m2 in range(m1, n):
+                for m3 in range(m2, n):
+                    e = n * (-1 - m1 + m2 - 2 * m3) + 1 - m1 * (1 + m2)
+                    term = pw[e % N] * P[n - 1] * P[m3] / P[n - m3 - 1] \
+                        / (Pb[m1] * Pb[m3 - m2] * P[m2 - m1])
+                    tot += -term if m3 % 2 else term
+        return tot
 
 
 def neville0(xs, ys):
@@ -201,8 +201,8 @@ def main() -> int:
     ok &= b2
     # C
     import snappy
-    vol = mp.mpf(str(snappy.Manifold("5_2").high_precision().volume()))
-    mp.mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(60, mp.mp.dps))
     vol = mp.mpf(str(snappy.Manifold("5_2").high_precision().volume()))
     Ns = list(range(64, 121, 8))
     vals = []

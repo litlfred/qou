@@ -77,7 +77,6 @@ FOLDING_REBOUND_LEAN = "folio/quantum-observable-universe/lean/QOU/Core/Electric
 EW_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean"
 WZ_FIBRE_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/CarrierFibreSurfaceMassRatio.lean"
 SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
-U1 = "computations/u1-hypercharge-assignment.witness.json"
 BLFE = "computations/binding-log-free-energy.witness.json"
 COLOUR_FIDELITY = "docs/audits/2026-11-30-mtower-colour-fidelity-production.md"
 MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
@@ -269,7 +268,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
         "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
         "theorem rank_two_fermi_hop_sylvester",
         "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination "
-        "damping proved over CommRing R, evaluated with Weyl kinetic symmetry 13.1426 MeV and discrete FCC "
+        "damping proved over CommRing R, evaluated with Weyl kinetic symmetry 11.6823 MeV and discrete FCC "
         "Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum "
         "Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
     ),
@@ -328,8 +327,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                              "linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the "
                              "folded-Yukawa shell term (class ShellTerm)"),
     # Table 3.3a
-    "charge_Q": ("Conditional", U1, "c is NOT a free knob",
-                 "Q = writhe/2 with the fixed coupling c = 1/2; conditional: the basis witness reports match_Q false (the writhe matches I_3, not Q); the hypercharge route (CartanMaxwellContinuumLimit) rests on N34, N46, N37 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
+    "charge_Q": ("Conditional", "folio/quantum-observable-universe/lean/QOU/StandardModel/ChargeFromStrandLabels.lean",
+                 "The unit `e` stays free. Neutrality of `udd` is a hypothesis.",
+                 "charge read from the strand labels, not from the writhe; conditional on charges adding over strands and under stacking and on a neutral udd, which the stabiliser route (NucleonChargeFromStabiliser) takes from N12, N34, N46, with sign convention N37 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
     # 2026-11-28: the three classes this row used to name no longer gate it (audit
     # docs/audits/2026-11-28-form-b-alpha-premise-status.md). ArchimedeanLimit is proved
     # on (0,1), the only range used (archimedeanLimit_Ioo); BlochSuslinUniqueness is
@@ -364,7 +364,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                   "conditional on WatsonFccThomsonBlobCoulombClass"),
     # PR #10883 reworked as Conditional (owner card 2026-12-07 "Rework it as Conditional"): never Derived.
     "coulomb_3h_3he_fcc_poisson": ("Conditional", FCC_POISSON_LEAN, "class FccDiscretePoissonCoulombClass",
-                                   "zero-fit, no blob: one nearest-neighbour pair on the FCC grid of step lambda_bar_pi, "
+                                   "zero-fit, no blob: one nearest-neighbour pair on the FCC grid at spacing (3/2) lambda_bar_pi (N47), "
                                    "lattice Green function s (G(0) - 1) with Watson's origin value; "
                                    "conditional on FccDiscretePoissonCoulombClass"),
     # 2026-12-07 owner card 13:37Z ("Coulomb only, show binding cost", issue #12889): production
@@ -433,7 +433,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "beta_tm_rows": ("Conditional", FCC_GT_LEAN, "class BetaTransferMatrixPerQuarkScaleClass",
                      "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; "
                      "LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the "
-                     "three-valence-quark Habiro step scale 3 c = (1 - q^-1) m_e (BetaTransferMatrixPerQuarkScaleClass, no instance)"),
+                     "step scale 3 c = (1 - q^-1) m_e, one step per crossing of the electron word (BetaTransferMatrixPerQuarkScaleClass, no instance)"),
     # Table 3.4a, six composite emitters: the scored ground-state Q (owner card 2026-12-21,
     # "Score the binding-difference route"); the skein rows above stay as the labelled baseline.
     "beta_3d_sylvester_rows": ("Conditional", COMPOSITE_BETA_LEAN, "class CompositeBetaShapeAndBenchmarkClass",
@@ -683,7 +683,7 @@ NOT_YET: dict[str, str] = {
     "rank_two_fermi_hop_qbeta": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)",
     # 2026-12-13 owner card: the 13 former Derived rows, with the hypothesis each still needs.
     "m_tau_over_m_e": "Koide K-b, the lepton root-mass vector at sector equipartition (K-a is a term definition; class UntwistedYukawaProjectorBridge, no instance)",
-    "charge_Q": "the charge reading Q = writhe/2 (the writhe matches I_3, not Q) and named choices N34, N46, N37",
+    "charge_Q": "charges that add over strands and under stacking, a neutral udd (named choices N12, N34, N46), and the sign convention N37",
     "bbn_mass5_gap": "the saturation choice: the ground state attains the Tait cap nTait = min(C(A,2), 3 floor(A/2)) (the cap itself is proved, TaitCapBound.card_le_nTait)",
     "bbn_mass8_gap": "the saturation choice: the ground state attains the Tait cap nTait = min(C(A,2), 3 floor(A/2)) (the cap itself is proved, TaitCapBound.card_le_nTait)",
     "fusion_li6_sign": "the saturation choice: the ground state attains the Tait cap nTait = min(C(A,2), 3 floor(A/2)) (the cap itself is proved, TaitCapBound.card_le_nTait)",

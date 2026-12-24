@@ -231,6 +231,23 @@
         "severity": "critical",
         "evidence": "md:87-89 'the six idempotents e_X^pm are pairwise orthogonal as elements of H_2(q)'",
         "notes": "False: e_W^+, e_Z^+, e_{T(2,8)}^+ are all the one sym idempotent of H_2(q) (likewise the alt ones), so e_W^+ e_Z^+ = e^+ != 0; distinct eigenvalues of sigma_1^{2k} across k do not separate the blocks. authorNotes already concedes six rank-1 projectors cannot fit a 2-dim algebra. Replace 'Statement (formal)' and Step 2 by the End_R(V^{x6}) form with the eight pure-pattern projectors of (sigma_1, sigma_3, sigma_5)."
+      },
+      {
+        "field_hash": {
+          "md": "542a079cafad",
+          "ts": "c276c917b691"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The page now works in three commuting copies of H_2(q) with eight joint projectors; exhaustion and equality were checked, and the old passages are gone.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-vacuous": [
@@ -283,6 +300,23 @@
         "severity": "major",
         "evidence": "mass-theory/weak-spectral-completeness.lean:50-59 'completenessIndex : R ... weak_spectral_completeness_holds : completenessIndex = 1'",
         "notes": "lean.ref resolves to this sibling class first; any instance with completenessIndex := 1 satisfies it, and nothing ties the index to projectors. The library QOU.Conjectures.WeakSpectralCompleteness is better but still admits projector = 0 (its own comment, Conjectures/WeakSpectralCompleteness.lean:97-100). Point lean.ref at the library class, delete the sibling (no-shadowing rule), and add an exhaustion field (sum of projectors = the EW central idempotent, each nonzero)."
+      },
+      {
+        "field_hash": {
+          "md": "542a079cafad",
+          "ts": "c276c917b691"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The page now works in three commuting copies of H_2(q) with eight joint projectors; exhaustion and equality were checked, and the old passages are gone.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-circular": [
@@ -386,6 +420,23 @@
         "severity": "major",
         "evidence": "md:158-160 'G_F ... becomes derivable from (q_0, m_e) alone, closing every beta-decay half-life prediction'",
         "notes": "N_v is to be 'pinned by constrained PSLQ' (md:156), i.e. selected against data, so G_F would be fitted, not derived from (q_0, m_e). Reword: 'would reduce G_F to the single open quantity N_v'; drop 'every ... simultaneously'."
+      },
+      {
+        "field_hash": {
+          "md": "542a079cafad",
+          "ts": "c276c917b691"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The page now works in three commuting copies of H_2(q) with eight joint projectors; exhaustion and equality were checked, and the old passages are gone.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-hidden-dof": [
@@ -439,6 +490,23 @@
         "severity": "major",
         "evidence": "md:135-140 'N_v =? F([2]_q, ..., tr_pure) for some R-rational function F'",
         "notes": "F ranges over an unbounded function space chosen by PSLQ against the target: selection against the target under the no-fitting directive. State F from a derivation, or record that no F is derived and PSLQ hits are not evidence."
+      },
+      {
+        "field_hash": {
+          "md": "542a079cafad",
+          "ts": "c276c917b691"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The page now works in three commuting copies of H_2(q) with eight joint projectors; exhaustion and equality were checked, and the old passages are gone.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-non-sequitur": [
@@ -492,6 +560,23 @@
         "severity": "major",
         "evidence": "md:143-145 'since N_v is a q-independent constant when evaluated at q_0'",
         "notes": "A value at one point q_0 does not force F to be invariant under q -> 1/q at all generic q. Delete the clause or supply the lemma that N_v is a substrate-level (q-generic) quantity."
+      },
+      {
+        "field_hash": {
+          "md": "542a079cafad",
+          "ts": "c276c917b691"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The page now works in three commuting copies of H_2(q) with eight joint projectors; exhaustion and equality were checked, and the old passages are gone.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [
@@ -544,6 +629,23 @@
         "severity": "major",
         "evidence": "md:62-65 'the direct sum ... exhausts the Wedderburn-block content'; Lean (mass-theory/weak-spectral-completeness.lean) encodes only a real index equal to 1.",
         "notes": "Neither Lean class encodes exhaustion; the referenced sibling encodes no projectors at all. Fix as in da-vacuous."
+      },
+      {
+        "field_hash": {
+          "md": "542a079cafad",
+          "ts": "c276c917b691"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The page now works in three commuting copies of H_2(q) with eight joint projectors; exhaustion and equality were checked, and the old passages are gone.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-citation-misuse": [
@@ -597,6 +699,23 @@
         "severity": "minor",
         "evidence": "md:47 '(prop:even-twist-torus-link-psd-feasibility)' names no existing block; also md:117.",
         "notes": "Replace with the existing label carrying the (q^{2k}, q^{-2k}) eigenvalue fact, or cite thm:em-spectral-completeness. Lean sibling mass-theory/weak-spectral-completeness.lean:58 'Ref: braids-and-knots/weak-spectral-completeness' gives the wrong chapter."
+      },
+      {
+        "field_hash": {
+          "md": "542a079cafad",
+          "ts": "c276c917b691"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The page now works in three commuting copies of H_2(q) with eight joint projectors; exhaustion and equality were checked, and the old passages are gone.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-definitional-ambiguity": [
@@ -650,6 +769,23 @@
         "severity": "minor",
         "evidence": "md:18 'Eight pairwise-orthogonal ... projectors' vs md:60 'the six projectors live in H_2(q)'",
         "notes": "Two incompatible hosts (End_R(V^{x6}) vs H_2(q)) and counts (8 vs 6). Also the order of sym/alt patterns behind (4,2,1,3,3,1,2,4) is unstated; tr_pure matches only for sigma_5 slowest. Title says 'Plancherel completeness' while md:126 calls Plancherel legacy. Pick End_R(V^{x6}), state the pattern order, retitle."
+      },
+      {
+        "field_hash": {
+          "md": "542a079cafad",
+          "ts": "c276c917b691"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The page now works in three commuting copies of H_2(q) with eight joint projectors; exhaustion and equality were checked, and the old passages are gone.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-empirical-fragility": [
@@ -864,6 +1000,23 @@
         "severity": "critical",
         "evidence": "md:87-89 claims six pairwise-orthogonal idempotents in the 2-dim H_2(q).",
         "notes": "Verdict: major revision. Strongest objection: the formal statement is false as written, and the referenced Lean carrier is vacuous. Also md:162 archimedean banner says 'What follows' with nothing following; move it before md:128 or delete."
+      },
+      {
+        "field_hash": {
+          "md": "542a079cafad",
+          "ts": "c276c917b691"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The page now works in three commuting copies of H_2(q) with eight joint projectors; exhaustion and equality were checked, and the old passages are gone.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "proof-narrative-lean-equiv": [

@@ -1,14 +1,15 @@
+import QOU.Core.AngledGluingTangent
 import QOU.Core.GluingGauge
-import QOU.Transcendental.HyperbolicVolume.Angled.Horospheres
+import QOU.Transcendental.HyperbolicVolume.Angled.Statement
 
 /-!
-# Solutions of the equations with matching face pairings give a complete metric
+# Matching face pairings give a hyperbolic metric
 
-The converse direction of Futer–Guéritaud, Proposition 2.5, from face pairings in `SL(2, ℂ)` whose
-holonomy around every edge is `1`. The edge equations give such pairings up to signs: the holonomy
-around an edge is then `1` or `-1`. The choice of the signs is an assumption here.
+From face pairings in `SL(2, ℂ)` whose holonomy around every edge is `1`, the tetrahedra can be placed
+in `ℍ³` so that all hypotheses of Poincaré's theorem hold except the one at the cusps.
+`exists_isPairing` gives such pairings from the edge equations.
 
-Archimedean step: T3 conditions_of_pairing
+Archimedean step: T3 edgeConditions_of_pairing
 
 -- Ref: [futer-gueritaud-angled] D. Futer, F. Guéritaud, From angled triangulations to hyperbolic
 --   structures, Proposition 2.5.
@@ -31,12 +32,12 @@ structure IsPairing {n : ℕ} (G : Gluing n) (p : Fin n × Fin 3 → ℝ) (M : F
   edge : ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 →
     cycleHol G (fun x => M x.1 x.2) φ (Function.minimalPeriod G.next φ) = 1
 
-/-- **The completeness equations and matching pairings give a complete metric.** -/
-theorem conditions_of_pairing {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFormed)
+/-- **Matching pairings give a hyperbolic metric that need not be complete.** -/
+theorem edgeConditions_of_pairing {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFormed)
     (hc : ∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j)
     {p : Fin n × Fin 3 → ℝ} (hp : IsAngled G Real.pi p) {M : Fin n → Fin 4 → SL2C}
-    (hM : IsPairing G p M) (hH : CompletenessEquations G (shape p)) :
-    ∃ D : PlacedIdealGluing n, D.toGluing = G ∧ D.angleOf = p ∧ D.Conditions := by
+    (hM : IsPairing G p M) :
+    ∃ D : PlacedIdealGluing n, D.toGluing = G ∧ D.angleOf = p ∧ D.EdgeConditions := by
   obtain ⟨g, g1, g2⟩ := exists_gauge (i₀ := 0) h hM.partner (hc 0)
   let D : PlacedIdealGluing n :=
     { toGluing := G
@@ -89,7 +90,6 @@ theorem conditions_of_pairing {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFor
     fun i k => ?_, hP, fun φ hφ => ⟨Function.minimalPeriod G.next φ, hper φ,
       Function.iterate_minimalPeriod, fun m h0 hm =>
         Function.not_isPeriodicPt_of_pos_of_lt_minimalPeriod h0.ne' hm, ?_, ?_⟩,
-    exists_horospheres D h (fun i c => by rw [hD]; exact hp.pos i c) hs hV hP (by rwa [hD]),
     fun i => ⟨1, g1 i⟩, g2⟩⟩
   · change regauge G M g (G.partner i k).1 (G.partner i k).2 = (regauge G M g i k)⁻¹
     simp only [regauge, h.2.1, hM.partner]

@@ -46,7 +46,7 @@ ordered-commutative-ring formalization (`0 ℝ/ℂ`, `0 [Field]`, `0 field_simp`
 
 4. **§4 — `§3b-cond` Hypothesis Classes (`0` Global Instances + Constructive `trivialModel`s):**
    - `BetaTransferMatrixPerQuarkScaleClass`: formalizes over any strict linearly ordered
-     `[CommRing K]` the conditional per-quark scale hypothesis `3 c = ħ_q m_e` behind the six
+     `[CommRing K]` the conditional step scale hypothesis `3 c = ħ_q m_e` behind the six
      `Table 3.4a` monotone transfer-matrix skein shift rows.
    - `FccGamowTellerSelectionClass`: formalizes over any strict linearly ordered `[CommRing K]`
      the conditional cleared-denominator composite `β`-decay half-life bridge coupled to the
@@ -623,7 +623,8 @@ def ewClearedFixedPointCubicUnit {R : Type*} [CommRing R] (p : R) (q : Rˣ) (α_
 /-- **`§3b-cond` Hypothesis Class for the `Table 3.4a` Transfer-Matrix Per-Quark Scale (`0` instances):**
 `LogFormUniqueness` fixes the monotone transfer-matrix beta-decay `Q`-value functional up to an
 overall energy constant `stepScale`. This conditional class posits over any strict linearly ordered
-`[CommRing K]` the three-valence-quark partition `3 · stepScale = ħ_q · m_e` (`c = ħ_q m_e / 3`)
+`[CommRing K]` `3 · stepScale = ħ_q · m_e` (`c = ħ_q m_e / 3`; the three steps are the crossings of the electron
+word `σ₀σ₁σ₀`, see `QOU.Nuclear.BetaStepScale`, and the factor `ħ_q` is the conjecture)
 behind `Q_bare = |log_q(P_dau / P_par)| · ħ_q m_e / 3`. -/
 class BetaTransferMatrixPerQuarkScaleClass
     (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]

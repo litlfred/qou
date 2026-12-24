@@ -103,6 +103,8 @@ export default chapter({
       label: "sec:mass-geometric-face",
       blocks: [
         "mass-geometric-face-intro",
+        "torus-links-not-hyperbolic",
+        "torus-links-not-hyperbolic-proof",
         "thurston-volume-additivity",
         "archimedean-realisation-volume-compatibility",
         "flat-tetrahedron-zero-volume",
@@ -127,6 +129,8 @@ export default chapter({
         "gromov-thurston-volume-proof",
         "cusped-ideal-simplicial-norm",
         "cusped-ideal-simplicial-norm-proof",
+        "finite-volume-relative-simplicial-volume",
+        "finite-volume-relative-simplicial-volume-proof",
         "borromean-octahedral-tiling",
         "borromean-octahedral-tiling-proof",
         "rivin-concavity-one-tetrahedron",

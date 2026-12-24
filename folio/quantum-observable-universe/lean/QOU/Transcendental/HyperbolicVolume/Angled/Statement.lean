@@ -70,8 +70,8 @@ def VolumeMaximization : Prop :=
       (IsCritical G p ↔ EdgeEquations G (shape p) ∧ CompletenessEquations G (shape p))
 
 /-- **Futer–Guéritaud, Proposition 2.5**, the completeness criterion.
-Cited result: angled-survey#proposition:2.5 (part; missing: the incomplete metric that the edge
-equations alone give) -/
+Cited result: angled-survey#proposition:2.5 (part; missing: the metric that the edge equations
+alone give, which is `exists_hyperbolicAtlas`) -/
 def GluingEquations : Prop :=
   ∀ (n : ℕ) [NeZero n] (G : Gluing n), G.WellFormed →
     (∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j) →
