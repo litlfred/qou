@@ -56251,8 +56251,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 762497,
-          "size": "744.6 KB"
+          "bytes": 762781,
+          "size": "744.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Algebra/BlockDetProd.lean",
@@ -61013,6 +61013,11 @@
           "path": "quantum-observable-universe/lean/QOU/Confinement/AtomicitySelfDualToSymplectic.lean",
           "bytes": 7023,
           "size": "6.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Confinement/AtomicityTangentForm.lean",
+          "bytes": 4792,
+          "size": "4.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Confinement/BalancedIndexCharacter.lean",
@@ -66993,6 +66998,11 @@
           "path": "quantum-observable-universe/lean/QOU/EightfoldWay/CommutativeImageDegeneration.lean",
           "bytes": 7610,
           "size": "7.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/EightfoldWay/ConductorSevenModular.lean",
+          "bytes": 25012,
+          "size": "24.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/EightfoldWay/ConnectedSumAnnihilator.lean",
@@ -76700,6 +76710,11 @@
           "size": "2.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/ContactWeightWenzlTrace.lean",
+          "bytes": 15764,
+          "size": "15.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ContinuumECatIntraNucleonEM.lean",
           "bytes": 38422,
           "size": "37.5 KB"
@@ -80965,6 +80980,26 @@
           "size": "5.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0CoendCharacterCentral.lean",
+          "bytes": 5415,
+          "size": "5.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0CoendCoaction.lean",
+          "bytes": 5224,
+          "size": "5.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0CoendCoactionBraided.lean",
+          "bytes": 5380,
+          "size": "5.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0CoendCoactionCoeff.lean",
+          "bytes": 3987,
+          "size": "3.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0CurlIsTwist.lean",
           "bytes": 3163,
           "size": "3.1 KB"
@@ -80995,6 +81030,11 @@
           "size": "11.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0FreeModuleInternalEnd.lean",
+          "bytes": 3357,
+          "size": "3.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0FullTwist.lean",
           "bytes": 3479,
           "size": "3.4 KB"
@@ -81007,6 +81047,16 @@
         {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0HighestWeightFiltration.lean",
           "bytes": 4103,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0InternalEndComodule.lean",
+          "bytes": 7004,
+          "size": "6.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T0InternalEndMonoid.lean",
+          "bytes": 4062,
           "size": "4.0 KB"
         },
         {
@@ -81888,6 +81938,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BringConjugationOnGm.lean",
           "bytes": 2387,
           "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BringCurveCKMHierarchy.lean",
+          "bytes": 29471,
+          "size": "28.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean",
@@ -82805,6 +82860,11 @@
           "size": "43.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/LowQ2HadronicF3Box.lean",
+          "bytes": 12928,
+          "size": "12.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/MFWBraidedTraceDegree.lean",
           "bytes": 33168,
           "size": "32.4 KB"
@@ -83018,6 +83078,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/NucleonQTensorElement.lean",
           "bytes": 9255,
           "size": "9.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/NucleonRelativisticDiracQuenching.lean",
+          "bytes": 15484,
+          "size": "15.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/NucleonTwoSectorState.lean",

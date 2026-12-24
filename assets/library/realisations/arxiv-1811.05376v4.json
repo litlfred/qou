@@ -12,19 +12,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
-     "keyword": "def",
-     "status": "stated",
+     "name": "QOU.Mass.AndersenMistegard.andersenMistegardThm2",
+     "keyword": "theorem",
+     "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AndersenMistegardBorel/KappaSq.lean",
-      "line": 93
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AndersenMistegardBorel/AndersenMistegardThm2.lean",
+      "line": 55
      },
      "package": "qou",
-     "module": "QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
+     "module": "QOU.Transcendental.MassTheory.AndersenMistegardBorel.AndersenMistegardThm2",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.AndersenMistegardThm2/QOU.Mass.AndersenMistegard.andersenMistegardThm2",
      "description": {
       "layer": "L2",
-      "text": "**Andersen–Mistegård, Theorem 2**, relative to the data `X`: unique `Z_θ` of degree\n`≤ n − 3` and a unique `Z₀` give the full asymptotic expansion of `Z̃_k(X)`; the Borel\ntransform of `Z₀` is the explicit function of eq. (4) (corrected constant); its pole set is\n`−2πi CS*_ℂ(X)` modulo `2πiℤ`. Stated under `NoIntegralCS`: without it `CS*_ℂ(X)`, which omits `[0]`,\nmisses a pole."
+      "text": "**Andersen–Mistegård, Theorem 2**, for every Seifert fibered homology sphere with the surgery sum as its invariant."
      },
      "usedBy": [
       {
@@ -40,19 +40,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.Mass.AndersenMistegard.andersenMistegardThm2",
-     "keyword": "theorem",
-     "status": "proved",
+     "name": "QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
+     "keyword": "def",
+     "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AndersenMistegardBorel/AndersenMistegardThm2.lean",
-      "line": 55
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AndersenMistegardBorel/KappaSq.lean",
+      "line": 93
      },
      "package": "qou",
-     "module": "QOU.Transcendental.MassTheory.AndersenMistegardBorel.AndersenMistegardThm2",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.AndersenMistegardThm2/QOU.Mass.AndersenMistegard.andersenMistegardThm2",
+     "module": "QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
      "description": {
       "layer": "L2",
-      "text": "**Andersen–Mistegård, Theorem 2**, for every Seifert fibered homology sphere with the surgery sum as its invariant."
+      "text": "**Andersen–Mistegård, Theorem 2**, relative to the data `X`: unique `Z_θ` of degree\n`≤ n − 3` and a unique `Z₀` give the full asymptotic expansion of `Z̃_k(X)`; the Borel\ntransform of `Z₀` is the explicit function of eq. (4) (corrected constant); its pole set is\n`−2πi CS*_ℂ(X)` modulo `2πiℤ`. Stated under `NoIntegralCS`: without it `CS*_ℂ(X)`, which omits `[0]`,\nmisses a pole."
      },
      "usedBy": [
       {
@@ -180,14 +180,14 @@
     "block": "thm-sec-front-matter-02",
     "lean": [
      {
-      "name": "QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2"
-     },
-     {
       "name": "QOU.Mass.AndersenMistegard.andersenMistegardThm2",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.AndersenMistegardThm2/QOU.Mass.AndersenMistegard.andersenMistegardThm2"
+     },
+     {
+      "name": "QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2"
      }
     ]
    },
@@ -221,12 +221,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a95517842a10fb08d3e497e01bb4f117af381eac/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/e2085c7cb2c9cb997f7e1642de70e2d17707b0f8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a95517842a10fb08d3e497e01bb4f117af381eac/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/e2085c7cb2c9cb997f7e1642de70e2d17707b0f8/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }
