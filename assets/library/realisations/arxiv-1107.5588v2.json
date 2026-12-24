@@ -979,22 +979,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
+     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/261e207cad97b0b3c45afbc1da2b34efda2aa886/folio/quantum-observable-universe/lean/QCalculus"
     }
    ]
   }

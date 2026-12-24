@@ -212,12 +212,11 @@
         &quot;model&quot;: &quot;claude-opus-4-7&quot;
       },
       &quot;fixes_applied&quot;: 0,
-      &quot;note&quot;: &quot;Confirmed paper is &#39;Formules de Picard-Lefschetz généralisées et ramification des intégrales&#39; by F. Pham (Bull. SMF 93, 1965, pp.333-367). morse-wall-q-moduli.lean:23 cites it for &#39;generalised Picard-Lefschetz formula&#39; — paper title is verbatim the citation text. Scope match.&quot;,
+      &quot;note&quot;: &quot;Confirmed paper is &#39;Formules de Picard-Lefschetz généralisées et ramification des intégrales&#39; by F. Pham (Bull. SMF 93, 1965, pp.333-367). morse-wall-q-moduli.lean:23 cites it for &#39;generalised Picard-Lefschetz formula&#39; — paper title is verbatim the citation text. Scope match. | UPDATE 2026-12-24: uploads/pham1965.pdf is not on main. The file is at litlfred/qou@bec33d90e2d2:uploads/pham1965.pdf (SHA-256 a3b848f1c530, the hash recorded at the relevance review); its title page matches this reference. The contents were not re-read.&quot;,
       &quot;source&quot;: {
         &quot;kind&quot;: &quot;upload&quot;,
-        &quot;file&quot;: &quot;uploads/pham1965.pdf&quot;
+        &quot;file&quot;: &quot;litlfred/qou@bec33d90e2d2:uploads/pham1965.pdf&quot;
       },
-      &quot;local_pdf&quot;: &quot;uploads/pham1965.pdf&quot;,
       &quot;relevance&quot;: {
         &quot;verdict&quot;: &quot;tangential&quot;,
         &quot;rationale&quot;: &quot;INFRA: file absent from HEAD and from the working tree; exists only on origin/claude/upload-bib-papers-2026-05-19 (intake commit 31b8a4d084). Recovered from git history. Identity confirmed from the numdam cover page and the article&#39;s own preamble (generalised Picard-Lefschetz formulas, ramification of integrals, Bull. SMF t. 93) and matches the seeded key. Citation status is NOT &#39;cited&#39; in content/: the ref() entry exists (folio/schema/references.ts:5902) but grep over content/ for `\\cite{pham1965}`, `[pham1965]`, `cites: [...pham1965...]`, `Pham` and `Picard-Lefschetz` returns ZERO sites — it is a bib orphan. The 2026-05-19 verification ledger (docs/coordination/2026-05-19-bib-verification-ledger.md:58) records &#39;1 .lean&#39; citation, so a site existed once and has since been removed. The reason is documented and is the honest one: docs/audits/2026-05-18-d2a-categorical-thimble-resolution.md:188 concludes &#39;standard PL is the *wrong tool*; this is residue calculus&#39;, i.e. the corpus deliberately abandoned the Picard-Lefschetz thimble route the reference was added (line 286 of that audit) to support. So this is a reference retained for a superseded route. Scope-(a): as read, this document supplies nothing the current corpus consumes; that is not a claim that generalised Picard-Lefschetz is excluded from any future thimble treatment.&quot;,

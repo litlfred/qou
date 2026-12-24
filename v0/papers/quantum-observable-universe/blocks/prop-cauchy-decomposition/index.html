@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:cauchy-decomposition</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cauchy-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cauchy-decomposition",
+  "kind": "proposition",
+  "title": "Cauchy decomposition of symmetric tensors, and three quarks",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weyl-module-dimension"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cauchy-decomposition"
+  ],
+  "cites": [
+    "references/fulton-harris1991"
+  ],
+  "tags": [
+    "schur-weyl",
+    "symmetric-group",
+    "representation-theory",
+    "baryon",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.CauchyPairing.cauchy_decomposition",
+  "text": "cauchy-decomposition.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-cauchy-decomposition/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:cauchy-decomposition</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-cauchy-decomposition</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:cauchy-decomposition">en/quantum-observable-universe/#prop:cauchy-decomposition</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.8.20</span> <strong>Cauchy decomposition of symmetric tensors, and three quarks.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">n \ge 1</code> an integer such that <code class="language-math math-inline">n!</code> is a unit of <code class="language-math math-inline">R</code>. For a partition <code class="language-math math-inline">\lambda</code> of <code class="language-math math-inline">n</code> let <code class="language-math math-inline">V_\lambda</code> be the seminormal module of the symmetric group <code class="language-math math-inline">S_n</code> over <code class="language-math math-inline">R</code>, which is free on the standard <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-young-tableau">Young tableaux</a> of shape <code class="language-math math-inline">\lambda</code> (<a href="../../../../../en/quantum-observable-universe/#prop:hecke-semisimple-criterion">the semisimplicity criterion</a> (ii) at <code class="language-math math-inline">q = 1</code>). For an <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">A</code> put</em></p>
+<pre><code class="language-math math-display">  \mathbb{S}_\lambda(A) = \mathrm{Hom}_{S_n}\bigl(V_\lambda, A^{\otimes n}\bigr),</code></pre>
+<p><em>where <code class="language-math math-inline">S_n</code> permutes the factors of <code class="language-math math-inline">A^{\otimes n}</code>.</em></p>
+<p><em>(i) For all <code class="language-math math-inline">R</code>-modules <code class="language-math math-inline">A</code> and <code class="language-math math-inline">B</code> the symmetric tensors of <code class="language-math math-inline">A \otimes B</code>, that is, the elements of <code class="language-math math-inline">(A \otimes B)^{\otimes n}</code> fixed by <code class="language-math math-inline">S_n</code>, decompose as</em></p>
+<pre><code class="language-math math-display">  \bigl((A \otimes B)^{\otimes n}\bigr)^{S_n} \;\cong\; \bigoplus_{\lambda \vdash n} \mathbb{S}_\lambda(A) \otimes \mathbb{S}_\lambda(B),</code></pre>
+<p><em>and the isomorphisms commute with the maps induced by all <code class="language-math math-inline">R</code>-linear maps <code class="language-math math-inline">A \to A'</code> and <code class="language-math math-inline">B \to B'</code>.</em></p>
+<p><em>(ii) <code class="language-math math-inline">\mathbb{S}_\lambda(R^d)</code> is free. Its rank is the number of semistandard Young tableaux of shape <code class="language-math math-inline">\lambda</code> with entries in <code class="language-math math-inline">\{1, \dots, d\}</code>.</em></p>
+<p><em>(iii) Let <code class="language-math math-inline">n = 3</code>, let <code class="language-math math-inline">A</code> be free of rank <code class="language-math math-inline">2</code> and <code class="language-math math-inline">B</code> free of rank <code class="language-math math-inline">3</code>. The ranks of <code class="language-math math-inline">\mathbb{S}_\lambda(A)</code> and <code class="language-math math-inline">\mathbb{S}_\lambda(B)</code> are <code class="language-math math-inline">4</code> and <code class="language-math math-inline">10</code> for <code class="language-math math-inline">\lambda = (3)</code>, <code class="language-math math-inline">2</code> and <code class="language-math math-inline">8</code> for <code class="language-math math-inline">\lambda = (2,1)</code>, and <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code> for <code class="language-math math-inline">\lambda = (1^3)</code>. The symmetric tensors of <code class="language-math math-inline">(A \otimes B)^{\otimes 3}</code> have rank <code class="language-math math-inline">4 \cdot 10 + 2 \cdot 8 + 0 \cdot 1 = 56</code>.</em></p>
+<p>For <code class="language-math math-inline">\lambda = (n)</code> the module <code class="language-math math-inline">V_\lambda</code> is trivial and <code class="language-math math-inline">\mathbb{S}_\lambda(A)</code> consists of the symmetric tensors of <code class="language-math math-inline">A</code>; for <code class="language-math math-inline">\lambda = (1^n)</code> it is the sign module and <code class="language-math math-inline">\mathbb{S}_\lambda(A)</code> consists of the alternating ones. Over <code class="language-math math-inline">\mathbb{C}</code> the decomposition is classical <span class="cite" data-keys="fulton-harris1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/fulton-harris1991/">Fulton and Harris 1991</a>]</span>.</p>
+<p><strong>Three quarks.</strong> Read <code class="language-math math-inline">A</code> as the spin space of a quark and <code class="language-math math-inline">B</code> as its flavour space. Suppose, as two inputs that are not derived here, that the total wavefunction of three quarks is antisymmetric and that its colour factor is a singlet. Then the spin--flavour factor is symmetric, so it lies in the module of rank <code class="language-math math-inline">56</code>. By (iii), spin <code class="language-math math-inline">3/2</code> (rank <code class="language-math math-inline">4</code>) occurs only with the decuplet, spin <code class="language-math math-inline">1/2</code> (rank <code class="language-math math-inline">2</code>) only with the octet, and the flavour singlet does not occur, because two spin states have no alternating tensor of degree <code class="language-math math-inline">3</code>. Since the decomposition commutes with all linear maps of <code class="language-math math-inline">A</code> and of <code class="language-math math-inline">B</code>, it is one of representations of spin and of flavour, and not only a count of dimensions.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:cauchy-decomposition</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Cauchy decomposition of symmetric tensors, and three quarks</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-weyl-module-dimension</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-cauchy-decomposition</dd>
+<dt>cites</dt><dd>references/fulton-harris1991</dd>
+<dt>tags</dt><dd><ul><li>schur-weyl</li><li>symmetric-group</li><li>representation-theory</li><li>baryon</li><li>classical</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.SchurWeyl.CauchyPairing.cauchy_decomposition</dd>
+<dt>text</dt><dd>cauchy-decomposition.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

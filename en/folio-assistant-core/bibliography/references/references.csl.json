@@ -17867,6 +17867,28 @@
     "note": "Metadata verified from page 1 of held source. Held at library/qt2pf5d0mn/. Rated supporting in bean qou-xjfp non-arXiv library triage (G-crossed braided spherical fusion categories and Turaev-Viro state-sum TQFTs)."
   },
   {
+    "id": "culler1986",
+    "type": "article-journal",
+    "title": "Lifting representations to covering groups",
+    "author": [
+      {
+        "family": "Culler",
+        "given": "Marc"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "container-title": "Advances in Mathematics",
+    "volume": "59",
+    "issue": "1",
+    "page": "64-70"
+  },
+  {
     "id": "culler2024",
     "type": "webpage",
     "title": "SnapPy, a computer program for studying the geometry and topology of 3-manifolds",

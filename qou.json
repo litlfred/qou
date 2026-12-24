@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/c1edfed095b1746698561ae56ffa6b82d2f075a5",
-  "sourceCommitSha": "c1edfed095b1746698561ae56ffa6b82d2f075a5",
-  "sourceTree": "c9c83dcb22845e45a207e05849425b71e6114d63",
-  "sourceCommitAt": "2026-12-24T01:02:58Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/261e207cad97b0b3c45afbc1da2b34efda2aa886",
+  "sourceCommitSha": "261e207cad97b0b3c45afbc1da2b34efda2aa886",
+  "sourceTree": "0301df962b15b4dc7b6f4b93fde70c37e11990e6",
+  "sourceCommitAt": "2026-12-24T01:59:49Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 25,
-    "QaAttestation": 4629,
+    "QaAttestation": 4633,
     "Subgraph": 28,
     "Asset": 14,
     "Tool": 487
@@ -19166,6 +19166,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof (folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/cauchy-decomposition",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/cauchy-decomposition (folio/quantum-observable-universe/eightfold-way/cauchy-decomposition), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/chiral-quark-b3-slots-and-jarlskog-cp",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/chiral-quark-b3-slots-and-jarlskog-cp",
@@ -25499,6 +25517,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-volume-below-five-two (folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-volume-below-five-two), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-volume-below-five-two.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume (folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -47003,6 +47030,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof (folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension",
@@ -48662,7 +48698,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 44736,
+      "fileCount": 44789,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -48694,7 +48730,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2722,
+      "fileCount": 2723,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -48876,7 +48912,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4629,
+      "fileCount": 4633,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -49050,7 +49086,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 21094,
+      "fileCount": 21134,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

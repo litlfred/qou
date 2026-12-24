@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1613,
+      "count": 1616,
       "unit": "open beans"
     }
   },
@@ -25107,14 +25107,14 @@
     {
       "id": "qou-6amf",
       "title": "Algebraic Podleś: V simple implies End(V⊗V) = R×R for Hopf quotients of O_q(SL2)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "medium",
       "parent": "qou-xp08",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-14T21:25:00Z",
-      "updatedAt": "2026-12-23T16:38:15Z",
+      "updatedAt": "2026-12-24T02:34:54Z",
       "preview": "Tracks conj:fusion-from-simple-fundamental-object (PR #14406). Prove in Lean, ring-first, over a\nfield with q² ≠ 1 (or q not a root of unity): for a Hopf quotient H of O_q(SL2) with End_H(V) = k,\nEnd_H(V⊗V) = span{id, e}. Owner card 2026-12-14 \"Algebraic lemma we need\".\n\nPlan and partial results: docs/audits/2026-12-14-algebraic-podles.md (reduction to End_H(W) = k;\nBorel check; q-normaliser colla",
       "file": "beans/defs/qou-6amf--algebraic-podles-simple-v-gives-full-coaction.md",
       "page": "qou-6amf/"
@@ -37842,6 +37842,21 @@
       "page": "qou-am5t/"
     },
     {
+      "id": "qou-am97",
+      "title": "Aiston-Morton: Theorem 4.7, Theorem 5.5, Lemma 5.6, Theorem 5.7, Proposition 6.2 (idempotents of Hecke algebras)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T03:05:00Z",
+      "updatedAt": "2026-12-24T03:05:00Z",
+      "preview": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim ids\n`hecidem#theorem:4.7`, `hecidem#theorem:5.5`, `hecidem#lemma:5.6`, `hecidem#theorem:5.7`,\n`hecidem#proposition:6.2`. They are cited in `NucleonIdempotentModifiedTrace.lean` without proof for general n.\n\n## Done when\n\n- [x] 4.7: the Young symmetrisers of distinct diagrams are orthogonal, each is a quasi-idempo",
+      "file": "beans/defs/qou-am97--aiston-morton-idempotents.md",
+      "page": "qou-am97/"
+    },
+    {
       "id": "qou-amf8",
       "title": "D5: depth-1 shape data — contentSq/omega3 for two-corner shapes + their sytDim",
       "status": "todo",
@@ -41676,14 +41691,14 @@
     {
       "id": "qou-bndl--prove-that-a-bundle-of-finite-cw-complexes-has-t",
       "title": "Prove that a bundle of finite CW complexes has the product cell structure (prop:euler-char-stability)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T23:55:00Z",
-      "updatedAt": "2026-12-22T23:55:00Z",
+      "updatedAt": "2026-12-24T02:14:32Z",
       "preview": "qou-e4fb was closed while part of the result stayed cited. This bean holds that part.\n\nOwner direction, 2026-12-22 22:52Z, verbatim: \"There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories\"; and 21:59Z: \"No exceptions. Do everything as general as possible\".\n\n## Missing\n`cellEuler_eq_mul` and `cellEuler_sphere_bundle",
       "file": "beans/defs/qou-bndl--prove-that-a-bundle-of-finite-cw-complexes-has-t.md",
       "page": "qou-bndl--prove-that-a-bundle-of-finite-cw-complexes-has-t/"
@@ -43626,14 +43641,14 @@
     {
       "id": "qou-cauc--prove-the-cauchy-decomposition",
       "title": "Prove the Cauchy decomposition of three-quark spin and flavour",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T20:28:22Z",
-      "updatedAt": "2026-12-23T20:28:22Z",
+      "updatedAt": "2026-12-24T02:23:00Z",
       "preview": "Issue #18512. Item 7 of eightfold-open-problems cites the Cauchy decomposition. PROVED in Lean for every n and all modules over a commutative ring with n! a unit (BraidKnotOctonion/TensorPowerCauchy.lean), with ranks (WeylModuleSeparatedRing.lean) and the splitting of H_n(q) for every unit q with [2],...,[n] units (HeckeSplittingUniform.lean, condition on q^2-1 dropped). On branch local/cauchy, st",
       "file": "beans/defs/qou-cauc--prove-the-cauchy-decomposition.md",
       "page": "qou-cauc--prove-the-cauchy-decomposition/"
@@ -43900,6 +43915,21 @@
       "preview": "Parent: `qou-cdx1`.\n\n## Scope (measured 2026-08-15)\n\n| surface | count |\n|---|---|\n| deliberately C-named producer sites (labelled comparisons) | **9** |\n| C-marker occurrences in `ck-dk-canonical-registry.md` | **16** |\n| C-marker occurrences in `kernel-constraints-registry.json` | **5** |\n\n## Rule\n\nA reference to convention C is **fine** and should stay when it is history, a\ncomparison, or an au",
       "file": "beans/defs/qou-cdh4--h4-convention-label-hygiene-history-must-say-it-is.md",
       "page": "qou-cdh4/"
+    },
+    {
+      "id": "qou-cdhk",
+      "title": "Prove the Composition–Diamond lemma in both directions and the Hecke Gröbner–Shirshov basis over any commutative ring",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-rtxm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T02:10:00Z",
+      "updatedAt": "2026-12-24T02:22:00Z",
+      "preview": "Issue #18672. Follow-up of qou-5pw4: rem:gs-composition-diamond-converse cited Bokut–Chen–Li Theorem 4.4 for the converse, and the Hecke Gröbner–Shirshov theorem was proved over the reals only.\n\n- 2026-12-24 PROVED in Lean, no sorry, standard axioms: compositionDiamond_tfae and isGrobnerShirshovBasis_of_model (UGB), completed_isGrobnerShirshovBasis and defining_isGrobnerShirshovBasis_iff (QOU/Grob",
+      "file": "beans/defs/qou-cdhk.md",
+      "page": "qou-cdhk/"
     },
     {
       "id": "qou-cdj8",
@@ -45231,6 +45261,21 @@
       "preview": "",
       "file": "beans/defs/qou-cncc--b3-conformal-inheritance-j-conformal-class-laplaci.md",
       "page": "qou-cncc/"
+    },
+    {
+      "id": "qou-cnse",
+      "title": "Prove the canonical ring of Bring's curve and Serre duality for its powers in Lean",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-rtxm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T01:32:00Z",
+      "updatedAt": "2026-12-24T02:06:00Z",
+      "preview": "Issue #18654. Follow-up of qou-3fxj: prop:aether-classical-limit-canonical-ring and rem:quantum-gap-collapse-serre-duality cited that k[x0..x4]/(e1,e2,e3) is the canonical ring of Bring's curve, and Serre duality for the powers of the canonical sheaf.\n\n- 2026-12-24 PROVED in Lean, no sorry, standard axioms. Canonical ring (exists_canonicalEquiv, 10 invertible) and Serre duality for every integer p",
+      "file": "beans/defs/qou-cnse--canonical-ring-and-serre-duality-of-bring-s-curve.md",
+      "page": "qou-cnse/"
     },
     {
       "id": "qou-co63",
@@ -61219,14 +61264,14 @@
     {
       "id": "qou-hysr",
       "title": "Gist §3.2: Formalize Kuperberg sl_3 spider 6-cycle irreducibility, [2]_q [10 choose 2]_q = [9]_q[10]_q bigon identity, and annular blob gluing",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-o9iw",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T14:04:42Z",
-      "updatedAt": "2026-12-19T12:10:00Z",
+      "updatedAt": "2026-12-24T02:35:42Z",
       "preview": "From Gist `35e9fe5c41880fc549b66e553a6bc00b` §3.2. (1) Prove over `[CommRing R]` the `9+1=10`-strand quantum exterior-square bigon identity `[2]_q * qBinom 10 2 = [9]_q * [10]_q` backing the non-Specht `alpha_EM^{-1}` factor alongside `AlphaEmParabolicCosetDim.lean`; (2) formalize Kuperberg (`10.1007/BF02101184`) `sl_3` spider tadpole/bigon/square degree reduction showing 6-cycles are non-collapsi",
       "file": "beans/defs/qou-hysr--gist-32-formalize-kuperberg-sl-3-spider-6-cycle-ir.md",
       "page": "qou-hysr/"
@@ -66060,14 +66105,14 @@
     {
       "id": "qou-jmb1",
       "title": "Drain the admitted debt of the Drinfeld–Kohno corner step: JimboEndBridge and BraidRepBlockCorner",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-stm0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T04:00:00Z",
-      "updatedAt": "2026-12-23T04:00:00Z",
+      "updatedAt": "2026-12-24T02:13:31Z",
       "preview": "Requested by the thread \"Make the conjecture carriers honest statements\". Admits are temporary (owner, 2026-12-19).\n\n1. Restate `kzBlock_conj_cabledJimbo` and `strandBraid` over `Module.End`, so that `lean/BraidKnotOctonion/JimboEndBridge.lean` (10 Matrix uses, as reported by that thread) can retire to fsh-guts.\n2. The 1 per-theorem unit in `QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRe",
       "file": "beans/defs/qou-jmb1--retire-the-jimbo-end-bridge.md",
       "page": "qou-jmb1/"
@@ -68689,14 +68734,14 @@
     {
       "id": "qou-kfcx",
       "title": "Kauffman crossing: scalar endomorphisms and the square root of q without a chosen basis",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "medium",
       "parent": "qou-xp08",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:31:33Z",
-      "updatedAt": "2026-12-23T18:15:46Z",
+      "updatedAt": "2026-12-24T02:34:54Z",
       "preview": "Issue #18473, branch claude/kauffman-crossing-simple (stacked on claude/half-twist-root). thm:kauffman-crossing: if the braiding of V0 transcribes to a + b (cup-cap), then ab = 1 and delta = -(a^2 + a^-2), and endomorphisms are scalars when delta^2 - 4 is not a zero divisor. Lean: MathlibExt/QuantumSL2/KauffmanCrossing.lean. Independent reading passed at 762a74d693.\n\n## Follow-on\n- [ ] corollary f",
       "file": "beans/defs/qou-kfcx--kauffman-crossing-without-a-basis.md",
       "page": "qou-kfcx/"
@@ -76284,6 +76329,21 @@
       "page": "qou-mrsc/"
     },
     {
+      "id": "qou-mrt7",
+      "title": "Morita 2014, Theorem 7.1: connection formula of the divergent series 2phi0(0,0;-;q,x)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T02:35:00Z",
+      "updatedAt": "2026-12-24T02:35:00Z",
+      "preview": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-1404.2541v1#theorem:7.1`. The statement was checked by hand: Borel transform, Laplace sum, and\nthe two theta factors agree with the paper.\n\n## Done when\n\n- [ ] The q-Borel series sums to the product, and the q-Laplace sum over the spiral converges\n- [ ] The connection formula, for complex q with 0 < |q|",
+      "file": "beans/defs/qou-mrt7--morita-theorem-7-1.md",
+      "page": "qou-mrt7/"
+    },
+    {
       "id": "qou-ms5a",
       "title": "close-1ppq: attempt to close the 1 ppQ precision goal — FIRST read docs/precision-goals.md + L1/L2 dashboards to determine exact current state and what closing needs, THEN attempt the most tractable advance or report the concrete blocker (anti-fit: no fitting a number to close it)",
       "status": "completed",
@@ -80698,14 +80758,14 @@
     {
       "id": "qou-o16c",
       "title": "GAP: binding asymmetry term is about half the textbook size in the 3D tetrahedral network",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:21Z",
-      "updatedAt": "2026-12-24T00:52:22Z",
+      "updatedAt": "2026-12-24T02:07:21Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-o16c--gap-binding-asymmetry-term-is-about-half-the-textb.md",
       "page": "qou-o16c/"
@@ -91009,14 +91069,14 @@
     {
       "id": "qou-r6r0",
       "title": "GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:22Z",
-      "updatedAt": "2026-12-24T00:52:22Z",
+      "updatedAt": "2026-12-24T02:07:21Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-r6r0--gap-no-pairing-term-in-production-binding-residual.md",
       "page": "qou-r6r0/"
@@ -93191,6 +93251,21 @@
       "preview": "## 2026-09-04 opened — three routes closed on the first pass; the gap is now named\n\nOpened on owner instruction (\"sourcing a 5₂ charge lattice is worth opening\")\nafter `qou-q9ih` reduced the D1-b arrow question to one labelled hypothesis with\none test:\n\n> **H:** the D1-b quiver has `V = 3` (the three σ) and 3 arrows (the three\n> unordered pairs `{12,13,23}`), the two rays being the two orientation",
       "file": "beans/defs/qou-rutm--source-a-charge-lattice-for-the-5-2-sigma-t5-2-fla.md",
       "page": "qou-rutm/"
+    },
+    {
+      "id": "qou-rv14",
+      "title": "Rivin 2003, Lemma 1.2 and Theorem 1.4 for triangulated surfaces",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T02:15:00Z",
+      "updatedAt": "2026-12-24T02:15:00Z",
+      "preview": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim ids\n`arxiv-math-9907032v1#lemma:1.2` and `arxiv-math-9907032v1#theorem:1.4`. The repository has the sum identity\nat one abstract vertex star, and the uniqueness of a maximiser of a strictly concave function; neither is stated\nfor a triangulated surface.\n\n## Done when\n\n- [ ] A triangulated oriented surface with bo",
+      "file": "beans/defs/qou-rv14--rivin-lemma-1-2-theorem-1-4.md",
+      "page": "qou-rv14/"
     },
     {
       "id": "qou-rv41",
@@ -97235,7 +97310,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T19:55:00Z",
-      "updatedAt": "2026-12-24T01:53:34Z",
+      "updatedAt": "2026-12-24T02:04:19Z",
       "preview": "The Vol I translation refresh (qou PR #13579) found these slips. The translators could not tell what was meant, so each needs the author. Segment ids follow translations/qa/vol1-refresh-2026-12-11.md. The list is also in project files: vol1-translation-refresh-2026-12-11/source-fixes-math.md, group C.\n\nMath:\n1. descent-involution-su2.md:3 says End_C(A_1) \"has 6 dimensions (3 base + 3 fibre)\". A_1 ",
       "file": "beans/defs/qou-sz0i--vol1-source-slips-need-author.md",
       "page": "qou-sz0i/"
@@ -97387,7 +97462,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T18:40:00Z",
-      "updatedAt": "2026-12-24T01:44:14Z",
+      "updatedAt": "2026-12-24T02:40:17Z",
       "preview": "Result-completeness drain vol3, 2026-12-11. thm:embeddability-closure now states only the genus bound g(K) <= 4, provedIn seifert1935 for g(T_{p,q}) = (p-1)(q-1)/2, with the twist-knot genus (4_1, 5_2 have genus 1) and the invariance of components under Hopf linking / colour-tube threading argued in prf:embeddability-closure. The Lean sibling embeddability-closure.lean stores the genus as a struct",
       "file": "beans/defs/qou-t0no--formalise-seifert-genus-torus-twist-knots.md",
       "page": "qou-t0no/"
@@ -99437,6 +99512,21 @@
       "preview": "Fix the φ₀ formula in the references.ts note (restore the −1) and give the reference a refid-keyed citation site so the H³ kernels are reachable from the dependency graph rather than only from bibliography metadata.\n\nSource: `library/0510388v1/0510388v1.pdf` (`deturck-gluck2008`)\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledge",
       "file": "beans/defs/qou-tk1r--cite-deturck-gluck2008-at-contentschemareferencest.md",
       "page": "qou-tk1r/"
+    },
+    {
+      "id": "qou-tk22",
+      "title": "Takata math/0401068 Theorem 2.2: the saddle equations of a twist knot give its A-polynomial",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T03:20:00Z",
+      "updatedAt": "2026-12-24T04:10:00Z",
+      "preview": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-math-0401068v1#theorem:2.2`. Files `BraidKnotOctonion/TwistKnot/SaddleEquations.lean`, `Representation.lean`.\n\n## Done when\n\n- [x] Theorem 2.2 over every commutative ring with m, x, y and the denominators units\n- [x] The formula of Hoste and Shanahan that the source quotes: its zeros are the eigenvalue ",
+      "file": "beans/defs/qou-tk22--takata-twist-knot-a-polynomial.md",
+      "page": "qou-tk22/"
     },
     {
       "id": "qou-tk8a",
@@ -104984,7 +105074,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-25T03:29:34Z",
-      "updatedAt": "2026-12-24T00:50:54Z",
+      "updatedAt": "2026-12-24T02:13:09Z",
       "preview": "## Target\nProve `cov(k)=Σ_{λ⊢k}(f^λ)³(Σ_□c²−C(k,2)) ≤ 0` ⇔ `Cov_Planch(f^λ,Σc²)≤0`. Sole open input of the\nΔ_λ growth chain (Lean-proved modulo this). Verified k≤40; NOT proved.\n\n## Framework RESOLVED (2026-07-25 scaling probe): SECOND-ORDER / fluctuation scale\nTilt shift E_3[ω₃] ≈ const·σ(ω₃) (~15%), and Var_P(ln f)=O(1) (≈0.25, BOUNDED). ⇒ log-dimension has\nO(1) fluctuations, β=2→3 tilt is a fix",
       "file": "beans/defs/qou-v8t7--attack-plan-prove-delta-lambda-covariance-kernel-c.md",
       "page": "qou-v8t7/"
@@ -108656,7 +108746,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-18T18:00:00Z",
-      "updatedAt": "2026-12-24T00:52:30Z",
+      "updatedAt": "2026-12-24T02:10:54Z",
       "preview": "Citation-to-formalise bean (owner, 2026-12-11: \"external citation counts as a proof.... but then needs bean to formalize in lean\").\n\n`QOU/MassTheory/MuonConditional/Fig8ExactTorsion.lean` (PR litlfred/qou#15483) proves over any commutative ring with ω² + ω + 1 = 0 that det Φ(∂r₂/∂x) = T_N · det(Φ(z) − 1) for N = 2, 4, 6 and both spin lifts, with `Kern.det` proved equal to the Leibniz determinant. ",
       "file": "beans/defs/qou-wdkt--formalise-wada-kitano-twisted-alexander-equals-reid.md",
       "page": "qou-wdkt/"
@@ -125781,13 +125871,13 @@
         "status": "in-progress",
         "epics": 33,
         "total": 1039,
-        "closed": 556,
-        "open": 483,
+        "closed": 558,
+        "open": 481,
         "inProgress": 46,
-        "todo": 436,
+        "todo": 434,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5351299326275265,
+        "share": 0.5370548604427334,
         "page": "qou-10v9/"
       },
       {
@@ -125812,14 +125902,14 @@
         "file": "beans/defs/qou-rtxm--lean-mathlib-foundations.md",
         "status": "in-progress",
         "epics": 28,
-        "total": 853,
-        "closed": 702,
-        "open": 151,
-        "inProgress": 53,
-        "todo": 97,
+        "total": 855,
+        "closed": 703,
+        "open": 152,
+        "inProgress": 55,
+        "todo": 96,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.8229777256740914,
+        "share": 0.8222222222222222,
         "page": "qou-rtxm/"
       },
       {
@@ -125847,8 +125937,8 @@
         "total": 541,
         "closed": 342,
         "open": 199,
-        "inProgress": 34,
-        "todo": 165,
+        "inProgress": 35,
+        "todo": 164,
         "draft": 0,
         "unclassified": 0,
         "share": 0.6321626617375231,
@@ -125860,14 +125950,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 19,
-        "total": 743,
+        "total": 747,
         "closed": 591,
-        "open": 152,
-        "inProgress": 85,
+        "open": 156,
+        "inProgress": 89,
         "todo": 61,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.7954239569313594,
+        "share": 0.7911646586345381,
         "page": "qou-5vkl/"
       },
       {
@@ -125879,8 +125969,8 @@
         "total": 147,
         "closed": 83,
         "open": 64,
-        "inProgress": 25,
-        "todo": 39,
+        "inProgress": 26,
+        "todo": 38,
         "draft": 0,
         "unclassified": 0,
         "share": 0.564625850340136,
@@ -125888,8 +125978,8 @@
       }
     ],
     "orphanOpen": 12,
-    "openTotal": 1613,
-    "coveredOpen": 1594,
+    "openTotal": 1616,
+    "coveredOpen": 1597,
     "duplicateIds": 1
   }
 }

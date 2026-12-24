@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-jmb1",
   "dcterms:title": "Drain the admitted debt of the Drinfeld–Kohno corner step: JimboEndBridge and BraidRepBlockCorner",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-23T04:00:00Z",
-  "dcterms:modified": "2026-12-23T04:00:00Z",
+  "dcterms:modified": "2026-12-24T02:13:31Z",
   "dcterms:isPartOf": {
     "@id": "../qou-stm0/",
     "dcterms:identifier": "qou-stm0",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jmb1--retire-the-jimbo-end-bridge.md"
   },
-  "dcterms:description": "Requested by the thread \"Make the conjecture carriers honest statements\". Admits are temporary (owner, 2026-12-19).\n\n1. Restate `kzBlock_conj_cabledJimbo` and `strandBraid` over `Module.End`, so that `lean/BraidKnotOctonion/JimboEndBridge.lean` (10 Matrix uses, as reported by that thread) can retire to fsh-guts.\n2. The 1 per-theorem unit in `QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRepBlockCorner.lean` (PR 17703, DR-1912; issue 17974).\n\n## Done when\n\nThe matrix-use ratchet shows 0 for the bridge file, or the file is retired, and the per-theorem count of `BraidRepBlockCorner.lean` is 0."
+  "dcterms:description": "Requested by the thread \"Make the conjecture carriers honest statements\". Admits are temporary (owner, 2026-12-19).\n\n1. Restate `kzBlock_conj_cabledJimbo` and `strandBraid` over `Module.End`, so that `lean/BraidKnotOctonion/JimboEndBridge.lean` (10 Matrix uses, as reported by that thread) can retire to fsh-guts.\n2. The 1 per-theorem unit in `QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRepBlockCorner.lean` (PR 17703, DR-1912; issue 17974).\n\n## Done when\n\nThe matrix-use ratchet shows 0 for the bridge file, or the file is retired, and the per-theorem count of `BraidRepBlockCorner.lean` is 0.\n\n\n\n## 2026-12-24 02:15Z claimed\nClaimed by 'Derive electric charge from braid writhe'."
 }
