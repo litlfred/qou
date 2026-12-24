@@ -12391,5 +12391,6 @@ import QOU.Core.PlaneSpeciesCount
 import QOU.Core.AmplitudeVariance
 import QOU.Core.FirstCoupling
 import QOU.Core.TwoLoopCubicWindow
+import QOU.Nuclear.HigherCellStateKeyedProjectors
 import QOU.MathlibExt.ExtendByZero
 import QOU.MathlibExt.SequenceSpan
