@@ -44,8 +44,9 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 
 from mpmath import mp, mpf, fsum, log as mlog  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(50)
 NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 40
 
 

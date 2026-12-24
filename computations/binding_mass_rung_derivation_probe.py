@@ -127,7 +127,10 @@ def main() -> int:
                 "gives 0.7 < (B/A/m_N)/ℏ_q² < 1.1 (measured ≈0.9). Scope-(a) forward observation "
                 "under the numerology guard — the analytic dichotomy is Lean-proved, but the exact "
                 "ℏ_q² saturation value is not derived (open kernel). No fit."))
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates mass/binding hbar_q-rung derivation at canonical proton anchor q_parameter",
+    })
     print(f"\nWitness: {out.name}")
     return 0
 

@@ -79,5 +79,7 @@
       },
       "verdict": "REDUCED not derived: c=√A ⇒ binary NZ-½ normalization; A=2 (c=√2) = 1/(NZ ½), κ_shape/κ_pot=2 exact; residual 2.0→2.054 within amplification noise; clean candidates indistinguishable at the q0 pin — no high-precision identification possible. Deriving that S carries κ_shape is the open sub-obstruction (qou-yh67); asserting it would be a fit."
     }
-  }
+  },
+  "q0Anchor": "muon",
+  "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"
 }

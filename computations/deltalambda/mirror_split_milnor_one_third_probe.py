@@ -80,7 +80,7 @@ import _path_bridge  # noqa: E402, F401
 
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV, _ame_binding_mev  # noqa: E402
 # S1: the validated exact Milnor/Magnus machinery (import, do not re-derive)
@@ -238,25 +238,25 @@ def main() -> int:
             wb.add_parameter("q_0", Q_50_DIGIT_STR)
             wb.add_data("S1_borromean", {"pairwise_lk": lk, "mu_bar_123": mu123})
             wb.add_data("S2_equal_weight_check", {
-                "eps_nn_over_eps_pp": float(spread),
-                "equal_weight_limit_split_MeV": float(eqw_split),
+                "eps_nn_over_eps_pp": fmt(spread),
+                "equal_weight_limit_split_MeV": fmt(eqw_split),
                 "note": ("equal-weight fails at nucleon level (spread ≠ 1) and its "
                          "limit gives zero split; the 1/3 source is S₃ link symmetry, "
                          "not bond-extensivity-equal-weight")})
-            wb.add_data("B_pp_strong_MeV", float(B_pp))
+            wb.add_data("B_pp_strong_MeV", fmt(B_pp))
             wb.add_data("B_pp_provenance",
                         "per-block H₆ diproton, free−interacting, the exact code path of "
                         "charge_coulomb_tn3he_derived.py "
                         "(charge-coulomb-tn3he-derived.witness.json)")
-            wb.add_data("ame_split_MeV", float(split))
-            wb.add_data("split_over_Bpp", float(r))
-            wb.add_data("split_times_3_over_Bpp", float(3 * r))
-            wb.add_data("one_third_deviation", float(dev_third))
-            wb.add_data("tanh_ln_q0", float(tanh_ratio))
-            wb.add_data("coverage_tanh_route", float(cover_tanh))
-            wb.add_data("coverage_one_third_route", float(cover_third))
-            wb.add_data("coverage_sum_if_additive", float(both))
-            wb.add_data("tanh_ln_sqrt2_minus_one_third", float(id_err))
+            wb.add_data("ame_split_MeV", fmt(split))
+            wb.add_data("split_over_Bpp", fmt(r))
+            wb.add_data("split_times_3_over_Bpp", fmt(3 * r))
+            wb.add_data("one_third_deviation", fmt(dev_third))
+            wb.add_data("tanh_ln_q0", fmt(tanh_ratio))
+            wb.add_data("coverage_tanh_route", fmt(cover_tanh))
+            wb.add_data("coverage_one_third_route", fmt(cover_third))
+            wb.add_data("coverage_sum_if_additive", fmt(both))
+            wb.add_data("tanh_ln_sqrt2_minus_one_third", fmt(id_err))
             wb.add_data("classification",
                         "DATUM ONLY (scope-(a)): S1 proved, S2 structural-conditional, "
                         "S3 (derived unit Coulomb/strong coefficient at the triple "
@@ -269,18 +269,18 @@ def main() -> int:
                         "channel is structurally zero for the Borromean A=3 link"))
             wb.add_assertion(
                 name="one_third_datum_within_0p3pct",
-                computed=3 * r, expected=1.0, tolerance=0.005,
+                computed=fmt(3 * r), expected="1", tolerance=0.005,
                 source=("split·3/B_pp with B_pp recomputed per-block (H₆) and split "
                         "from AME2020 codata_constants — the guarded datum, 0.23% off"))
             wb.add_assertion(
                 name="tanh_and_one_third_routes_competing_not_additive",
-                computed=str(int(float(both) > 1.2)), expected="1", tolerance=0,
+                computed=str(int(both > mp.mpf("1.2"))), expected="1", tolerance=0,
                 source=("derived tanh(ln q₀) route covers 31.1%, 1/3 route 99.77%; "
                         "sum 130.9% > 100% ⇒ they cannot both be the full story — "
                         "the 1/3 route would have to SUPERSEDE the derived ratio"))
             wb.add_assertion(
                 name="tanh_ln_sqrt2_equals_one_third_exactly",
-                computed=id_err, expected=0.0, tolerance=1e-40,
+                computed=fmt(id_err), expected="0", tolerance=1e-40,
                 source=("numerology-guard datum: tanh(ln √2)=(2−1)/(2+1)=1/3 exact; "
                         "√2 = 1/x* (target-2 Borel coupling). Reported, not identified."))
             out = wb.save()

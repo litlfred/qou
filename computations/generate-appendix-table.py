@@ -19,7 +19,8 @@ q = Q
 hbar_q = 1.0 - 1.0 / q
 q_half = math.sqrt(q)
 
-mu_u, mu_d = 311.10, 312.39
+from decimal import Decimal as _Decimal_q  # noqa: E402
+mu_u, mu_d = float(_Decimal_q("311.10")), float(_Decimal_q("312.39"))
 
 def S(a, b):
     return (q * a + (1/q) * b) / (q_half + 1/q_half)

@@ -240,7 +240,7 @@ def main() -> int:
                 "PREDICTION is the actual derived λ(L=Hopf) value."),
     )
 
-    builder.save()
+    builder.save(extra={"q0Anchor": "proton", "q0AnchorReason": "solves tau(q0) and odd-partner a_D^(5)(q0) at canonical proton-pinned Q_0_50DPS"})
     print(f"  Witness: unified-tau-odd-partner-solve.witness.json")
     return 0 if all_pass else 1
 

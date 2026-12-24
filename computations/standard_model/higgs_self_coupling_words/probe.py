@@ -250,21 +250,21 @@ def main():
           "HHZZ/HZZ": lead["HHZZ"] / lead["HZZ"] / 2}
     # ---- comparison only (Q3): on-shell m_W^2/m_Z^2, PDG 2024 central values ----
     from mpmath import mp, mpf
-    mp.dps = 30
-    mW, mZ = mpf("80.3692"), mpf("91.1880")
-    target = mW**2 / mZ**2
-    r44 = lead["HWW"] / lead["HZZ"]
-    cmp = {}
-    for nm, val in [("leading coefficient (4/9)", r44), ("sqrt of leading (2/3)", F(2, 3))]:
-        v = mpf(val.numerator) / val.denominator
-        cmp[nm] = {"value": str(val), "rel_dev": mp.nstr((v - target) / target, 8),
-                   "within_1pct": bool(abs((v - target) / target) < mpf("0.01"))}
-    out = {"preregistration": "PREREGISTRATION.md", "vertices": res,
-           "Q2_per_extra_Higgs_leg": {k: str(v) for k, v in q2.items()},
-           "Q2_universal": len(set(q2.values())) == 1,
-           "Q3_comparison": {"mW2_over_mZ2_onshell": mp.nstr(target, 12),
-                             "inputs": "PDG 2024 mW 80.3692, mZ 91.1880 GeV (comparison only)",
-                             "readings": cmp}}
+    with mp.workdps(60):
+        mW, mZ = mpf("80.3692"), mpf("91.1880")
+        target = mW**2 / mZ**2
+        r44 = lead["HWW"] / lead["HZZ"]
+        cmp = {}
+        for nm, val in [("leading coefficient (4/9)", r44), ("sqrt of leading (2/3)", F(2, 3))]:
+            v = mpf(val.numerator) / val.denominator
+            cmp[nm] = {"value": str(val), "rel_dev": mp.nstr((v - target) / target, 8),
+                       "within_1pct": bool(abs((v - target) / target) < mpf("0.01"))}
+        out = {"preregistration": "PREREGISTRATION.md", "vertices": res,
+               "Q2_per_extra_Higgs_leg": {k: str(v) for k, v in q2.items()},
+               "Q2_universal": len(set(q2.values())) == 1,
+               "Q3_comparison": {"mW2_over_mZ2_onshell": mp.nstr(target, 12),
+                                 "inputs": "PDG 2024 mW 80.3692, mZ 91.1880 GeV (comparison only)",
+                                 "readings": cmp}}
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "probe.out.json")
     with open(path, "w") as f:
         json.dump(out, f, indent=1, sort_keys=True)

@@ -69,7 +69,6 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
 
 REPO = Path(__file__).resolve().parents[2]
 COMP = REPO / "computations"
@@ -83,7 +82,8 @@ from witness_base import WitnessBuilder  # noqa: E402
 # ---- electron mass (CODATA, MeV) -- the single dimensional input of the
 #      whole framework (CAL-1).  NOT a Delta_lambda parameter.
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-M_E = +_CODATA_M_E
+with mp.workdps(max(60, mp.mp.dps)):
+    M_E = +_CODATA_M_E
 
 # ----------------------------------------------------------------------------
 # Symmetric-group combinatorics (pure, exact)
@@ -260,8 +260,9 @@ def load_chi(atom):
     return {tuple(e["partition"]): mp.mpf(e["chi_lambda"]) for e in by}
 
 
-with open(COMP / "ame-2020-binding-energies.witness.json") as _f:
-    AME = {k: mp.mpf(str(v)) for k, v in json.load(_f)["data"].items() if isinstance(v, (str, int))}
+with mp.workdps(max(60, mp.mp.dps)):
+    with open(COMP / "ame-2020-binding-energies.witness.json") as _f:
+        AME = {k: mp.mpf(str(v)) for k, v in json.load(_f)["data"].items() if isinstance(v, (str, int))}
 
 ATOMS = [
     # (label, chi-witness key, A, Z, N, AME key)
@@ -273,6 +274,11 @@ ATOMS = [
 
 
 def main():
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     results = []
     delta_cache = {}
     print("=" * 78)

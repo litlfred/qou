@@ -27,17 +27,87 @@ import mpmath as mp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from qbeta_ohtsuki_deformed_meridian_rungs import (  # noqa: E402
-    _head_sha, _substrate_q, fit_im_channel, fit_re_channel, solve_basis,
+    _head_sha, _safe_acb_log, _substrate_q, fit_im_channel, fit_re_channel, solve_basis,
 )
 
-# AFTER the import — the sibling module sets dps=300 at import time; the tall
-# ladder needs ≈900 digits of cancellation headroom at N=524288.
-mp.mp.dps = 980
+# The tall ladder needs ≈900 digits of cancellation headroom at N=524288.
+WORK_DPS = 980
 
 
 def log_jones_deformed_progress(N, u, report_every=131072):
-    """Same streaming sum as the sibling probe, with inner progress lines for
-    the multi-minute top rungs (long-compute logging discipline)."""
+    """Same streaming sum as the sibling probe, using branch-cut-safe block-polar
+    python-flint acb ball arithmetic with inner progress lines (mpmath fallback)."""
+    dps = mp.mp.dps
+    try:
+        from flint import arb, acb, ctx
+        old_dps = ctx.dps
+        ctx.dps = dps + 60
+        try:
+            u_arb = arb(mp.nstr(mp.mpf(u), dps + 20, strip_zeros=False))
+            xi = acb(u_arb, 2 * arb.pi())
+            step_xi = xi / N
+            r = step_xi.exp()
+            r_inv = (-step_xi).exp()
+            two_cosh_u = 2 * u_arb.cosh()
+            Q = acb(1)
+            Qinv = acb(1)
+            logP_base = acb(0)
+            ref = acb(0)
+            peak = arb(0)
+            S = acb(1)
+            block = 32
+            t0 = time.time()
+            j = 1
+            while j < N:
+                end = min(N, j + block)
+                prod = acb(1)
+                bsum = acb(0)
+                bpeak = arb(0)
+                for k in range(j, end):
+                    if (k & 255) == 0:
+                        ang = step_xi * k
+                        Q = ang.exp()
+                        Qinv = (-ang).exp()
+                    else:
+                        Q = Q * r
+                        Qinv = Qinv * r_inv
+                    g = two_cosh_u - (Q + Qinv)
+                    prod = prod * g
+                    bsum = bsum + prod
+                    ap = abs(prod)
+                    if ap > bpeak:
+                        bpeak = ap
+                    if report_every and k % report_every == 0:
+                        el = time.time() - t0
+                        print(f"      … j={k}/{N} ({100 * k / N:.0f}%) elapsed={el:.0f}s "
+                              f"eta={el * (N - k) / k:.0f}s", flush=True)
+                if bpeak > 0:
+                    p_cand = logP_base.real + bpeak.log()
+                    if p_cand > peak:
+                        peak = p_cand
+                if logP_base.real > ref.real:
+                    S = S * (ref - logP_base).exp() + bsum
+                    ref = logP_base
+                else:
+                    S = S + (logP_base - ref).exp() * bsum
+                logP_base = logP_base + _safe_acb_log(prod, arb, acb)
+                j = end
+            if S.real.contains(0) and S.imag.contains(0):
+                return mp.mpc(0), mp.mpf(dps + 50)
+            logJ = ref + _safe_acb_log(S, arb, acb)
+            loss = (peak - logJ.real) / arb(10).log()
+            if (logJ.real.rad() < arb(10) ** (-40)
+                    and logJ.imag.rad() < arb(10) ** (-40)):
+                lj_mp = mp.mpc(
+                    mp.mpf(logJ.real.mid().str(dps + 15, radius=False)),
+                    mp.mpf(logJ.imag.mid().str(dps + 15, radius=False)),
+                )
+                loss_mp = mp.mpf(loss.mid().str(30, radius=False))
+                return lj_mp, loss_mp
+        finally:
+            ctx.dps = old_dps
+    except ImportError:
+        pass
     xi = mp.mpc(u, 0) + 2j * mp.pi
     r = mp.exp(xi / N)
     two_cosh_u = 2 * mp.cosh(mp.mpf(u))
@@ -71,6 +141,11 @@ def log_jones_deformed_progress(N, u, report_every=131072):
 
 
 def main():
+    with mp.workdps(WORK_DPS):
+        return _main()
+
+
+def _main():
     pi = mp.pi
     s3 = mp.sqrt(3)
     kappa1_exact_u0 = 11 * s3 * pi / 108

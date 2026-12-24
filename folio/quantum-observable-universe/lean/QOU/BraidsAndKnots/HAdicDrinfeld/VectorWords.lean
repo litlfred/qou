@@ -1,4 +1,5 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.WeightWords
+import QOU.BraidsAndKnots.HAdicDrinfeld.HalfUnit
 import BraidKnotOctonion.BMWVectorType
 import BraidKnotOctonion.TruncatedPolynomials
 
@@ -25,58 +26,6 @@ attribute [local instance 10] ratEnd
 
 variable {k : Type u} [CommRing k] [Algebra ℚ k] {N M : ℕ} {c : k} {E Φ : FreeAlgebra ℚ (Fin 2)}
   (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : AssocU4 M E Φ) (hc : c ^ M = 0)
-
-lemma expUnit_add (x y : k) :
-    expUnit hE hΦ hc (x + y) = expUnit hE hΦ hc x * expUnit hE hΦ hc y := Units.ext <| by
-  change eval (c * (x + y)) 0 E = eval (c * x) 0 E * eval (c * y) 0 E
-  rw [mul_add]
-  exact formal_add hΦ (multiples_wordsVanish hc) ⟨x, rfl⟩ ⟨y, rfl⟩ (Commute.all _ _)
-
-lemma expUnit_zero : expUnit hE hΦ hc 0 = 1 := by
-  have h := expUnit_add hE hΦ hc 0 0
-  rw [add_zero] at h
-  exact (mul_eq_left.mp h.symm)
-
-lemma expUnit_neg (x : k) : expUnit hE hΦ hc (-x) = (expUnit hE hΦ hc x)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← expUnit_add, neg_add_cancel, expUnit_zero])
-
-lemma expUnit_nat (n : ℕ) (x : k) : expUnit hE hΦ hc (n * x) = expUnit hE hΦ hc x ^ n := by
-  induction n with
-  | zero => rw [Nat.cast_zero, zero_mul, expUnit_zero, pow_zero]
-  | succ n ih => rw [Nat.cast_succ, add_mul, one_mul, expUnit_add, ih, pow_succ]
-
-/-- `s = E(c/2)`. -/
-noncomputable def halfUnit : kˣ := expUnit hE hΦ hc (algebraMap ℚ k (1 / 2))
-
-lemma halfUnit_sq : halfUnit hE hΦ hc ^ 2 = expUnit hE hΦ hc 1 := by
-  rw [halfUnit, ← expUnit_nat, Nat.cast_ofNat, ← map_ofNat (algebraMap ℚ k) 2, ← map_mul]
-  norm_num
-
-lemma halfUnit_sq_val : ((halfUnit hE hΦ hc ^ 2 : kˣ) : k) = eval c 0 E := by
-  rw [halfUnit_sq]; exact congrArg (fun x => eval x 0 E) (mul_one c)
-
-lemma halfUnit_sq_inv : (((halfUnit hE hΦ hc ^ 2)⁻¹ : kˣ) : k) = eval (-c) 0 E := by
-  rw [halfUnit_sq]; exact congrArg (fun x => eval (-x) 0 E) (mul_one c)
-
-/-- `s ≡ 1` modulo `c`. -/
-lemma halfUnit_near : ∃ y, ((halfUnit hE hΦ hc : kˣ) : k) - 1 = c * y := by
-  obtain ⟨y, hy⟩ := eval_sub_one_mem (K := k) (h := c) hE
-    (x := c * algebraMap ℚ k (1 / 2)) ⟨_, rfl⟩
-  exact ⟨y, hy⟩
-
-theorem twist_eq (t : VecType) :
-    ((t.twist N (halfUnit hE hΦ hc) : kˣ) : k) =
-      algebraMap ℚ k t.sign * eval (c * algebraMap ℚ k (t.sign - N)) 0 E := by
-  have h (x : k) : ((expUnit hE hΦ hc x : kˣ) : k) = eval (c * x) 0 E := rfl
-  have e : expUnit hE hΦ hc 1 = expUnit hE hΦ hc 1 := rfl
-  cases t
-  · rw [VecType.twist, halfUnit_sq, ← expUnit_neg, ← expUnit_nat, ← expUnit_add, h, VecType.sign]
-    rw [Int.cast_one, map_one, one_mul, map_sub, map_one, map_natCast]
-    ring_nf
-  · rw [VecType.twist, halfUnit_sq, ← expUnit_neg, ← expUnit_nat, neg_mul, ← expUnit_add,
-      Units.val_neg, h, VecType.sign]
-    rw [Int.cast_neg, Int.cast_one, map_neg, map_one, map_sub, map_neg, map_one, map_natCast]
-    ring_nf
 
 /-- The undeformed weights `±1`. -/
 noncomputable abbrev unitWeight (k : Type*) [CommRing k] (t : VecType) (N : ℕ) : Fin N → kˣ :=
