@@ -165,7 +165,7 @@
     "control_spread": "2.7275977",
     "candidates_under_5pct": [],
     "candidates_beating_control_2x": [],
-    "worst_chi_error_vs_committed": "1.11187e-48"
+    "worst_chi_error_vs_committed": "6.84228e-49"
   },
   "context": {
     "axis": "does an INTERFACE-supported w supply the binding shortfall at every atom with one shared constant?",
@@ -173,14 +173,14 @@
     "anti_fit": "No candidate is put forward and every one is reported with its spread. A small spread is a target to check a future derivation against, never a derivation.",
     "scope": "Scope-(a). No content block is edited here."
   },
-  "gitCommit": "b7ed8c7616ae31f0ef051acd06263b383a581c65",
+  "gitCommit": "30dc8fcbc148d4e9a55b25edeedd83a91760ceae",
   "durationMs": 0,
   "scriptFile": "qbeta_interface_w_deciding_test_probe.py",
-  "scriptHash": "3a6b213e15c7",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-  "commitSha": "b7ed8c7616ae31f0ef051acd06263b383a581c65",
+  "scriptHash": "44be339fd622",
+  "scriptCommitSha": "30dc8fcbc148d4e9a55b25edeedd83a91760ceae",
+  "commitSha": "30dc8fcbc148d4e9a55b25edeedd83a91760ceae",
   "engine": "mpmath+pyhecke_native",
-  "computedAt": "2026-12-23T06:47:37.162086+00:00",
+  "computedAt": "2026-12-24T12:36:45.297377+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin"
