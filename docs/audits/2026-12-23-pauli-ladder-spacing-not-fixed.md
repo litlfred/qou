@@ -39,8 +39,10 @@ energy `ε` is **not** fixed by the premises on main: every value is consistent.
 ## What is missing
 
 Exactly one number, `ε`, equivalently the pair (hop constant `ħ²/2m`, nucleon density) in a model where nucleons move.
-1. **A premise that nucleons move**, on a site spacing finer than one site per nucleon (else 5 or 8 applies).
-2. **The density.** `d = (3/2)λ̄_π` is a chosen reading, and one density does not fix it (`SpacingRatioFree.lean`).
+1. **Which sites a nucleon may use.** That nucleons may spread over several sites is given (owner ruling, 2026-12-23).
+   What is not given is a site spacing finer than one site per nucleon; without it 5 or 8 applies.
+2. **The density per site.** The spacing `d = (3/2)λ̄_π` is given by the named choice N47. It is a choice of the paper, not
+   derived (`SpacingRatioFree.lean`), and N47 does not say how many sites there are per nucleon.
 3. **That the missing binding is the ladder energy** (`correction_eq`), which by 7 can hold only to second order in `N − Z`.
 
 Scope: "every `ε` is consistent" is relative to the class fields and the level-count premises. It is not a statement
