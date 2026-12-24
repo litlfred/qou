@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/84c1b3a8d2a977c43efdd65d37aa077ba6f77544}{\texttt{84c1b3a8d}})}
+\date{2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/d596c8e6cc89a2b1ba6de8ac41881589ca33fb2a}{\texttt{d596c8e6c}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/84c1b3a8d2a977c43efdd65d37aa077ba6f77544}{\texttt{84c1b3a8d}})}
+{\large 2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/d596c8e6cc89a2b1ba6de8ac41881589ca33fb2a}{\texttt{d596c8e6c}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1401,7 +1401,7 @@ whose three factors come from the $(3,2)$ split of $K^5$ on Bring's surface, the
 
 Why only these? Every two-port step is a $2 \times 2$ matrix. A $2 \times 2$ matrix has exactly four independent channels (propagation, symmetric hopping, skein impedance and a non-reciprocal skew), so no fifth kind of coupling can arise (\hyperref[prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27]{full-tower incompleteness}).
 
-\textbf{What is still open.} One sector is not settled: closed braids with zero net writhe, which no Standard Model gauge field can see (Row 36). Either no such states exist below the second-doublet scale, and the Standard Model is complete at low energy, or some survive as gauge-silent neutral knots. That choice is \hyperref[conj:physics-sm-completeness-against-qou]{the completeness question}, with its two branches.
+\textbf{What is still open.} One sector is not settled: closed braids with zero net writhe, which no Standard Model gauge field can see (Row 36). Either no such states exist below the second-doublet scale, and the Standard Model is complete at low energy, or some survive as gauge-silent neutral knots. Read as the Hecke kernel, no such state exists on two strands and none arises from the N26 class on three (\hyperref[prop:balanced-writhe-neutral-state-low-strands]{low-strand proposition}), and none exists on three strands at all by Burau faithfulness \cite{magnus-peluso1969}; for $n \ge 4$ the question is the faithfulness of $B_n \to H_n(q)$. That choice is \hyperref[conj:physics-sm-completeness-against-qou]{the completeness question}, with its two branches.
 
 The \hyperref[prose:sm-operator-comparison-tables]{operator ledger tables} in the Standard Model appendix give each row's index, its algebraic mechanism, its physical reading and its status. Their last table, linking each family to a braid relation, a tetrahedral operation and a transfer channel, is an interpretive dictionary (\hyperref[rem:gqou-row-channel-dictionary]{row–channel dictionary}), not a proved correspondence.
 
@@ -4702,14 +4702,14 @@ For the exterior derivative and the contact projection, the expansion locates th
 \begin{definition}[{Categorical $q$-deformed connection}]
   \label{def:categorical-q-connection}
   \blockannot[compiled]{def:categorical-q-connection}{QOU.CategoricalQConnection}{quantum-observable-universe/dynamics-of-the-vacuum/categorical-q-connection.md}
-  \uses{def:categorical-q-ext-deriv, def:q-step, def:categorical-connection}
-Let $\nabla$ be a \refterm{categorical-connection}{categorical connection} on $A$, and let $(\varTheta_A, \iota_\xi)$ be a contact pair as in the \hyperref[def:categorical-q-ext-deriv]{$q$-deformed exterior derivative}; after transcription $\xi$ is the \hyperref[def:categorical-reeb]{categorical Reeb derivation}. The \textbf{\defterm{categorical-q-connection}{$q$-deformed connection}} is
+  \uses{def:q-step, def:categorical-connection}
+Let $\nabla$ be a \refterm{categorical-connection}{categorical connection} on $A$, and fix a \emph{vertical direction}: a derivation $\xi$ of $A$ with contraction $\iota_\xi$, and a $1$-form $\varTheta_A$ with $\iota_\xi\varTheta_A = 1$. The \textbf{\defterm{categorical-q-connection}{$q$-deformed connection}} is
 
 \[
   \nabla_q =  q^{-1}\nabla + (1 - q^{-1})(\iota_\xi \nabla)\varTheta_A.
 \]
 
-Its two weights are $q^{-1}$ and the backward \hyperref[def:q-step]{$q$-step} $\Delta_- = 1 - q^{-1}$, and they sum to $1$.
+Its two weights are $q^{-1}$ and the backward \hyperref[def:q-step]{$q$-step} $\Delta_- = 1 - q^{-1}$, and they sum to $1$. Only the contraction $\iota_\xi\nabla$ and multiplication by $\varTheta_A$ enter, so the definition makes sense for any vertical direction; the Reeb derivation and its contact form are the instance described in the \hyperref[rem:categorical-q-connection-remark]{remark on $\nabla_q$}.
 \end{definition}
 
 \begin{proposition}[{Existence of the categorical $q$-connection}]
@@ -8740,8 +8740,8 @@ Identify the \hyperref[def:exceptional-divisor]{exceptional divisor} $\mathcal{S
 \begin{definition}[{Categorical Reeb derivation}]
   \label{def:categorical-reeb-derivation}
   \blockannot[compiled]{def:categorical-reeb-derivation}{QOU.AlgebraicSubstrate.CategoricalReebDerivation}{quantum-observable-universe/quantum-observable-universes/categorical-reeb-derivation.md}
-  \uses{def:frobenius-hopf-aether, def:categorical-reeb}
-Let $A$ be a \refterm{frobenius-hopf-aether}{Frobenius--Hopf aether} in a \refterm{rigid-monoidal-category}{rigid monoidal category} $\mathbf{C}$, with multiplication $\mu$, unit $\eta$ and contact form $\varTheta \colon A \to \mathbf{1}$.
+  \uses{def:frobenius-hopf-aether}
+Let $A$ be a \refterm{frobenius-hopf-aether}{Frobenius--Hopf aether} in a \refterm{rigid-monoidal-category}{rigid monoidal category} $\mathbf{C}$, with multiplication $\mu$, unit $\eta$, contact form $\varTheta \colon A \to \mathbf{1}$, and a $\mathbb{Z}$-grading $A = \bigoplus_n A_n$ by algebra morphisms, the \emph{weight grading}.
 
 A \textbf{Reeb step} is a morphism $\varphi_u \colon A \to A$ such that:
 
@@ -8816,13 +8816,13 @@ Conversely, if some charge-type step $\varphi_u$ returns a nonzero $a \in A_n$ t
 \begin{definition}[{Categorical $q$-Lie bracket}]
   \label{def:categorical-q-lie-bracket}
   \blockannot[compiled]{def:categorical-q-lie-bracket}{QOU.CategoricalQLieBracket}{quantum-observable-universe/quantum-observable-universes/categorical-q-lie-bracket.md}
-  \uses{def:aether-parameter, def:categorical-reeb}
+  \uses{def:aether-parameter}
 Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum observable universe}. The \textbf{\defterm{categorical-q-lie-bracket}{$q$-deformed Lie bracket}} on derivations of $A$ is
 
 \[
   [X, Y]_q =  q^{-1}[X, Y] + (1 - q^{-1})\bigl(\varTheta_A(X)[\xi, Y] - \varTheta_A(Y)[\xi, X]\bigr),
 \]
-where $\varTheta_A$ is the canonical $1$-form dual to the Reeb derivation $\xi$.
+where $\xi$ is a fixed derivation of $A$ and $\varTheta_A$ a $1$-form dual to it, $\varTheta_A(\xi) = 1$. Only this duality enters; the Reeb derivation and its contact form are the instance used for observables.
 \end{definition}
 
 \phantomsection\label{ex:q-lie-bracket}\phantomsection\label{ex:q-reeb-vector-field}\begin{definition}[{Reeb bundle over the exceptional divisor}]
@@ -12187,19 +12187,19 @@ Let $V$ be a module over a commutative ring $R$ and $\Delta_q \colon V \to V$ an
 \begin{definition}[{Categorical Laplace transform}]
   \label{def:categorical-laplace}
   \blockannot[compiled]{def:categorical-laplace}{QOU.CategoricalLaplace}{quantum-observable-universe/quantum-observable-universes/categorical-laplace-transform.md}
-  \uses{rem:adjoint-trace, def:q-heat-equation}
+  \uses{def:q-exponential, def:categorical-trace}
 The \textbf{\defterm{categorical-laplace}{categorical Laplace transform}} is the linear map
 
 \[
   \mathcal{L}\colon \mathrm{End}_{\mathbf{C}}(A) \;\longrightarrow\; \bigl\{\, s \mapsto \mathcal{L}[f](s) \in \mathrm{End}(\mathbf{1}) \,\bigr\}
 \]
-defined by the Hopf pairing against the real exponential grouplike $\exp_q(-s\cdot) \in G(\mathcal{H}_q)$:
+defined by the Hopf pairing against the grouplike \hyperref[def:q-exponential]{$q$-exponential} $\exp_q(-s\cdot) \in G(\mathcal{H}_q)$:
 
 \[
-  \mathcal{L}[f](s) \;=\; \mathrm{tr}_M\bigl(\exp_q(-s\cdot)  \cdot  f\bigr) \;\in\; \mathrm{End}(\mathbf{1}).
+  \mathcal{L}[f](s) \;=\; \operatorname{tr}\bigl(\exp_q(-s\cdot)  \cdot  f\bigr) \;\in\; \mathrm{End}(\mathbf{1}).
 \]
 
-For each $s$ the value is a scalar, because the Markov trace $\mathrm{tr}_M$ takes $\mathrm{End}_{\mathbf{C}}(A)$ to $\mathrm{End}(\mathbf{1})$.
+For each $s$ the value is a scalar, because the \hyperref[def:categorical-trace]{categorical trace} $\operatorname{tr}$ takes $\mathrm{End}_{\mathbf{C}}(A)$ to $\mathrm{End}(\mathbf{1})$.
 \end{definition}
 
 \begin{proposition}[{Existence of the categorical Laplace transform}]
@@ -12267,13 +12267,13 @@ The characterisation has two halves. The existence half, that $\mathcal{L}$ is t
 \begin{definition}[{Categorical Fourier transform}]
   \label{def:categorical-fourier}
   \blockannot[compiled]{def:categorical-fourier}{QOU.CategoricalFourier}{quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform.md}
-  \uses{def:categorical-laplace, conj:categorical-laplace-monoidal, prop:tannaka-krein-reconstruction, rem:brings-smoothness}
+  \uses{def:categorical-laplace, conj:categorical-laplace-monoidal, def:q-exponential, def:categorical-trace}
 The \textbf{\defterm{categorical-fourier}{categorical Fourier transform}} is the linear map
 
 \[
-  \mathcal{F}\colon \mathrm{End}_{\mathbf{C}}(A) \;\longrightarrow\; \bigl\{\, \xi \mapsto \mathcal{F}[f](\xi) \in \mathrm{End}(\mathbf{1}) \,\bigr\}, \qquad \mathcal{F}[f](\xi) \;=\; \mathrm{tr}_M\bigl(\exp_q(i\xi\cdot) \cdot f\bigr),
+  \mathcal{F}\colon \mathrm{End}_{\mathbf{C}}(A) \;\longrightarrow\; \bigl\{\, \xi \mapsto \mathcal{F}[f](\xi) \in \mathrm{End}(\mathbf{1}) \,\bigr\}, \qquad \mathcal{F}[f](\xi) \;=\; \operatorname{tr}\bigl(\exp_q(i\xi\cdot) \cdot f\bigr),
 \]
-given by the pairing against the unitary grouplike $\exp_q(i\xi\cdot)$, where $\xi$ ranges over the categorical spectrum $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A^\vee)$. As for the \refterm{categorical-laplace}{categorical Laplace transform}, each value is a scalar in $\mathrm{End}(\mathbf{1})$. That $\mathcal{F}$ turns $q$-convolution $\ast_q$ into the pointwise product follows from the \hyperref[conj:categorical-laplace-monoidal]{conjectured monoidality of $\mathcal{L}$}.
+given by the pairing against the grouplike \hyperref[def:q-exponential]{$q$-exponential} $\exp_q(i\xi\cdot)$, with $\operatorname{tr}$ the \hyperref[def:categorical-trace]{categorical trace} assuming the ground ring contains a square root $i$ of $-1$, where $\xi$ ranges over the categorical spectrum $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A^\vee)$. As for the \refterm{categorical-laplace}{categorical Laplace transform}, each value is a scalar in $\mathrm{End}(\mathbf{1})$. That $\mathcal{F}$ turns $q$-convolution $\ast_q$ into the pointwise product follows from the \hyperref[conj:categorical-laplace-monoidal]{conjectured monoidality of $\mathcal{L}$}.
 \end{definition}
 
 \begin{conjecture}[{Existence of the categorical Fourier transform}]
@@ -12594,8 +12594,8 @@ The second half is proved and purely algebraic. Over any field or commutative ri
 \begin{definition}[{$q$-Dilogarithm (iterated primitive, categorical)}]
   \label{def:q-dilogarithm}
   \blockannot[compiled]{def:q-dilogarithm}{QOU.QDilogarithm}{quantum-observable-universe/quantum-observable-universes/q-dilogarithm.md}
-  \uses{def:q-logarithm, prop:tannaka-krein-reconstruction}
-A level-$k$ primitive $p_k \in \mathcal{H}_q^{\otimes k}$ satisfies the shuffle recursion $\Delta_q(p_k) =\allowbreak{} p_k \otimes 1 +\allowbreak{} 1 \otimes p_k +\allowbreak{} \sum_{i=1}^{k-1} p_i \otimes p_{k-i}$. The \textbf{\defterm{q-dilogarithm}{$q$-dilogarithm}} is a level-2 primitive $\mathrm{Li}_2^q \in \mathcal{H}_q^{\otimes 2}$ whose evaluation satisfies the pentagon relation
+  \uses{def:q-logarithm, def:q-exponential}
+In the $q$-shuffle Hopf algebra $\mathcal{H}_q$, where the \hyperref[def:q-exponential]{$q$-exponential} lives, a level-$k$ primitive $p_k \in \mathcal{H}_q^{\otimes k}$ satisfies the shuffle recursion $\Delta_q(p_k) =\allowbreak{} p_k \otimes 1 +\allowbreak{} 1 \otimes p_k +\allowbreak{} \sum_{i=1}^{k-1} p_i \otimes p_{k-i}$. The \textbf{\defterm{q-dilogarithm}{$q$-dilogarithm}} is the unique level-2 primitive $\mathrm{Li}_2^q \in \mathcal{H}_q^{\otimes 2}$ normalised by the pentagon relation
 
 \[
   \mathrm{Li}_2^q(y) + \mathrm{Li}_2^q(x) = \mathrm{Li}_2^q(xy) + \mathrm{Li}_2^q\!\left(\frac{x(1-y)}{1-xy}\right) + \mathrm{Li}_2^q\!\left(\frac{y(1-x)}{1-xy}\right).
@@ -98461,8 +98461,8 @@ The remaining statements concern the nine-strand core of neutron decay. \hyperre
 
 \begin{conjecture}[{Two-loop Bloch–Schwinger fixed point for the fine-structure constant}]
   \label{conj:alpha-em-two-loop-bloch-schwinger}
-  \blockannot[spec]{conj:alpha-em-two-loop-bloch-schwinger}{QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned}{quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md}
-At $q > 1$ the electromagnetic coupling $\alpha > 0$ satisfies the two-loop Bring–Schwinger fixed-point equation
+  \blockannot[spec]{conj:alpha-em-two-loop-bloch-schwinger}{QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow}{quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md}
+At $q > 1$ the electromagnetic coupling $\alpha > 0$ with $T\alpha \le 1$, where $T = q[9]_q[10]_q + 2g/\mathrm{Area}$, satisfies the two-loop Bring–Schwinger fixed-point equation
 $\frac{1}{\alpha} =\allowbreak{} q[9]_q[10]_q +\allowbreak{} \frac{2g}{\mathrm{Area}} +\allowbreak{} \alpha H_q\bigl(1 -\allowbreak{} h^2\alpha\bigr) +\allowbreak{} c_2\,\alpha^2,\qquad c_2 =\allowbreak{} \frac{(q+q^{-1})\,\Delta_{B_3}(q)}{64\pi^{2}},$
 on the Bring surface of genus $g = 4$, with $h = q - q^{-1}$, $H_q$ the Habiro norm, and $\Delta_{B_3}(q) =\allowbreak{} \zeta(3) -\allowbreak{} \mathrm{Li}_3(q^{-2}) \ge\allowbreak{} 0$ the weight-three Bloch defect.
 
@@ -107706,7 +107706,7 @@ Integer arithmetic gives $2(-2) + 4 = 0$. Finally, $1 < q$ implies $0 < q$, $0 <
 \phantomsection\label{rem:gqou-row-channel-dictionary}\phantomsection\label{rem:quantum-pressure-gradient-braided-origin}\begin{conjecture}[{Completeness of the Standard Model against the exhausted operator algebra}]
   \label{conj:physics-sm-completeness-against-qou}
   \blockannot[spec]{conj:physics-sm-completeness-against-qou}{QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion}{quantum-observable-universe/appendix-standard-model/physics-sm-completeness-against-qou-question.md}
-  \uses{thm:qou-operator-exhaustion-vs-physics-sm, thm:gqou-multiindex-transfer-and-quantum-pressure-unification, def:quantum-observable-universe, def:aether-parameter, def:gauge-action-groupoid, conj:gauge-hecke-realization, conj:sm-gauge-truncation}
+  \uses{thm:qou-operator-exhaustion-vs-physics-sm, thm:gqou-multiindex-transfer-and-quantum-pressure-unification, def:quantum-observable-universe, def:aether-parameter, def:gauge-action-groupoid, conj:gauge-hecke-realization, conj:sm-gauge-truncation, prop:balanced-writhe-neutral-state-low-strands}
 \textbf{Formal Question.} Under \hyperref[thm:qou-operator-exhaustion-vs-physics-sm]{the $\Lambda^{\mathrm{even}} K^5$ operator-exhaustion comparison theorem}, the $25$-term minimal massless-neutrino Physics Standard Model $\mathcal{O}_{\mathrm{SM}}^{(25)}$ is already incomplete at mass dimension $d \le 4$ by two $\Lambda^0 K^5$ operators \cite{minkowski1977,lohitsiri-tong2020-hypercharge-flt}, the $27$-term massive-neutrino Physics Standard Model $\mathcal{O}_{\mathrm{SM}}^{(27)}$ matches the leading flat-modulus, single-doublet, $d \le 4$ slice $\mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)}$ (Rows 1--27) with zero symmetric difference, and the $35$-class active algebraic tower $\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}}$ contains eight explicit beyond-Standard-Model operator terms (Rows 28--35: $\lvert\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)}\rvert =\allowbreak{} 8$). Let $\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}}$ denote the complete low-energy flat-space operator algebra obtained by projecting the full Gröbner--Shirshov normal-form basis, Wedderburn central idempotents, and genus-$4$ \refterm{brings-surface}{Bring's surface} handle homology of $(H_n(R, q), \mathrm{tr}_M, \Sigma_4, \Lambda_{\mathrm{FCC}})$ to energies $E \ll M_{H_2}(q_0)$ at constant \refterm{aether-parameter}{aether parameter} ($\nabla q = 0$) (\hyperref[def:gauge-action-groupoid]{categorical gauge action groupoid}, \hyperref[conj:gauge-hecke-realization]{Hecke realization}, \hyperref[conj:sm-gauge-truncation]{gauge truncation}), decomposed (Row 36) as
 
 \[
@@ -107723,7 +107723,7 @@ where $N_{\ker\rho_{G_{\mathrm{SM}}}} \in \mathbb{N}$ counts independent low-ene
   \item \emph{Branch II — Infrared incompleteness of the $27$-term Physics Standard Model ($\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)} \neq\allowbreak{} \emptyset$, i.e. $N_{\ker\rho_{G_{\mathrm{SM}}}} +\allowbreak{} N_{\mathrm{centre}} >\allowbreak{} 0$).} The mathematical exhaustion of $(H_n(R, q), \mathrm{tr}_M, \Sigma_4, \Lambda_{\mathrm{FCC}})$ retains at least one surviving low-energy operator below $M_{H_2}(q_0)$ at $\nabla q = 0$ — specifically a $G_{\mathrm{SM}}$-neutral closed-braid or Brunnian knot class in $\ker\rho_{G_{\mathrm{SM}}}$ carrying non-zero hyperbolic volume mass ($Q_{\mathrm{EM}} = Y = 0$, decoupled from gauge currents) or a non-Markov central projector — that the $27$-term Physics Standard Model omits.
 \end{enumerate}
 
-Settling whether $N_{\ker\rho_{G_{\mathrm{SM}}}} +\allowbreak{} N_{\mathrm{centre}}$ equals zero or is strictly positive requires determining the full kernel $\ker\rho_{G_{\mathrm{SM}}}$ across $B_n \to H_n(R, q)$ for $n \ge 5$ together with the infrared decoupling projector from the braided categorical action.
+Read with $\ker\rho_{G_{\mathrm{SM}}}$ the kernel of $B_n \to H_n(q)$ at generic $q$, no balanced-writhe neutral state exists on two strands, and the class named choice N26 selects on three strands is not one (\hyperref[prop:balanced-writhe-neutral-state-low-strands]{low-strand proposition}); since the reduced Burau representation of $B_3$ is faithful \cite{magnus-peluso1969}, no three-strand class is one; on $n \ge 4$ strands the count is the faithfulness of $B_n \to H_n(q)$, for $n = 4$ implied by a claimed proof that the Burau representation of $B_4$ is faithful \cite{bharathram-birman-brendle2026-burau4} and open for $n \ge 5$. Settling the question further requires that kernel together with $N_{\mathrm{centre}}$ and the infrared decoupling projector from the braided categorical action.
 \end{conjecture}
 
 \begin{conjecture}[{Branch I Hypothesis: Infrared Completeness of the $27$-Term Massive-Neutrino Physics Standard Model Relative to QOU's Flat Low-Energy Projection}]
@@ -107753,6 +107753,42 @@ so that $\bigl\lvert\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}}\bigr\rvert =\a
 \]
 so that $27 <\allowbreak{} \bigl\lvert\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}}\bigr\rvert$ and $\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)} \neq\allowbreak{} \emptyset$. Under this hypothesis, the $27$-term massive-neutrino Physics Standard Model omits surviving low-energy operators from the mathematical exhaustion of $(H_n(R, q), \mathrm{tr}_M, \Sigma_4, \Lambda_{\mathrm{FCC}})$ — specifically $G_{\mathrm{SM}}$-neutral closed-braid or Brunnian knot classes in $\ker\rho_{G_{\mathrm{SM}}}$ carrying zero electric charge, zero hypercharge, trivial colour and weak-isospin representations, and non-zero hyperbolic volume mass (interacting through local-$q(x)$ gravitational curvature rather than Standard Model gauge currents \cite{pdg2024}), or surviving non-Markov central projectors.
 \end{conjecture}
+
+\begin{proposition}[{No balanced-writhe neutral state on two or three strands}]
+  \label{prop:balanced-writhe-neutral-state-low-strands}
+  \blockannot[compiled]{prop:balanced-writhe-neutral-state-low-strands}{QOU.StandardModel.BalancedWritheNeutralState.balanced_writhe_neutral_state_package}{quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands.md}
+  \uses{conj:physics-sm-completeness-against-qou, conj:gauge-hecke-realization}
+Let $H_n(q)$ be the Hecke algebra over the Laurent ring $\mathbb{Z}[q, q^{-1}]$ (generic $q$) with generators $T_1, \dots, T_{n-1}$, braid relations and $T_i^2 = (q - q^{-1})\,T_i + 1$. A braid $\beta \in B_n$ lies in the \emph{Hecke kernel} when its image $\sigma_i \mapsto T_i$ in $H_n(q)$ is $1$. A \emph{balanced-writhe neutral state} on $n \ge 2$ strands is a conjugacy class of $B_n$ that lies in the Hecke kernel, consists of pure braids with writhe $0$, and has a non-split closure. This is the reading of row 36 of the \hyperref[conj:physics-sm-completeness-against-qou]{completeness table}: a pure-braid class in the sense of named choice N26 with trivial image under the Standard Model gauge representation, the gauge action being realised through $H_n(q)$ (\hyperref[conj:gauge-hecke-realization]{Hecke realization}).
+
+\begin{enumerate}
+  \item \emph{The kernel forces the writhe.} Every braid in the Hecke kernel has writhe $0$.
+  \item \emph{Two strands.} No balanced-writhe neutral state exists on two strands.
+  \item \emph{The N26 class on three strands.} The vertex cube $V^3 = (\sigma_0\sigma_1^{-1})^3$, the class N26 selects among non-split pure three-strand braids with zero pairwise linking, is not in the Hecke kernel; its image already differs from $1$ over any domain in which $q^2 \ne 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified): Proof that no balanced-writhe neutral state exists on two or three strands}]
+  \label{prf:balanced-writhe-neutral-state-low-strands}
+  \blockannot[compiled]{prf:balanced-writhe-neutral-state-low-strands}{QOU.StandardModel.BalancedWritheNeutralState.balanced_writhe_neutral_state_package}{quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands-proof.md}
+  \uses{prop:balanced-writhe-neutral-state-low-strands, conj:gauge-hecke-realization}
+\emph{Item 1.} Sending every $T_i$ to $q$ respects the Hecke relation, since $q^2 = (q - q^{-1})\,q + 1$, so it is a one-dimensional representation of $H_n(q)$. It sends a braid word to $q$ raised to its writhe, the number of positive letters minus the number of negative ones. A braid in the kernel is sent to $1$, so $q^{\mathrm{writhe}} = 1$, and because $q$ has infinite order in $\mathbb{Z}[q, q^{-1}]$ the writhe is $0$. So the writhe condition in the definition is not an extra requirement. (Nor is purity: specialising $q \mapsto 1$ turns $H_n(q)$ into the group algebra of the symmetric group, where $T_i$ is the transposition $(i\; i+1)$, so a kernel braid has trivial permutation. This remark is not part of the proposition.)
+
+\emph{Item 2.} On two strands every braid is $\sigma_0^k$, where $k$ is the writhe of any word for it. By item 1 a braid in the kernel has $k = 0$. The class of $\sigma_0^0$ closes to two unlinked circles, which is split. (Without the kernel the same conclusion holds for the writhe alone: a pure non-split class is $\sigma_0^{2j}$ with $j \ne 0$, closing to $T(2, 2j)$ with linking number $j$, and its writhe $2j$ is not $0$.)
+
+\emph{Item 3.} The reduced Burau matrices
+
+\[
+  s_0 = \begin{pmatrix} -t & 1 \\ 0 & 1 \end{pmatrix}, \qquad
+  s_1 = \begin{pmatrix} 1 & 0 \\ t & -t \end{pmatrix}
+\]
+satisfy the braid relation $s_0 s_1 s_0 = s_1 s_0 s_1$ and the quadratic relation $s_i^2 = (1 - t)\,s_i + t$ \cite{birman1974}. Take $t = q^{-2}$ and rescale, $T_i \mapsto q\,s_i$: the quadratic relation becomes $(q s_i)^2 =\allowbreak{} (q^2 -\allowbreak{} 1)\,s_i +\allowbreak{} 1 =\allowbreak{} (q -\allowbreak{} q^{-1})(q s_i) +\allowbreak{} 1$, the Hecke relation. So $T_i \mapsto q\,s_i$ is a representation of $H_3(q)$, and a braid in the Hecke kernel acts as the identity in it. The vertex $V = \sigma_0\sigma_1^{-1}$ maps to $s_0 s_1^{-1}$, since the two factors of $q$ cancel, and
+
+\[
+  s_0 s_1^{-1} = \begin{pmatrix} 1 - t & -t^{-1} \\ 1 & -t^{-1} \end{pmatrix}.
+\]
+
+Cubing, the bottom-right entry of $(s_0 s_1^{-1})^3 - 1$ is $-(t - 1)^2\, t^{-3}$. Over a domain this is non-zero as soon as $t \ne 1$, that is $q^2 \ne 1$, so $V^3$ is not in the Hecke kernel. The same conclusion for every three-strand braid, not only the N26 class, is the theorem of Magnus and Peluso that the reduced Burau representation of $B_3$ is faithful \cite{magnus-peluso1969}; it is cited in the \hyperref[conj:physics-sm-completeness-against-qou]{completeness question}, not claimed here.
+\end{proof}
 
 \phantomsection\label{prose:sm-operator-comparison-tables}
 \textbf{Four-Regime Set Comparison Between $\mathcal{O}_{\mathrm{QOU}}$ and $\mathcal{O}_{\mathrm{SM}}^{\mathrm{phys}}$}
@@ -107787,7 +107823,7 @@ Flat low-energy infrared projection ($E \ll M_{H_2}(q_0)$, $\nabla q = 0$) & Mas
 33 · $D[2, +; A_3]$ & Bar-even simplicial $2$-hinge deficit weighted by $-Q_{\mathrm{bulk}}(q)/q^2 =\allowbreak{} S_{\mathrm{cell}}(q) =\allowbreak{} (q -\allowbreak{} 1)^2 q^{-3} >\allowbreak{} 0$, unimodular $T_d$ drift cancellation $2(-2) + 4 = 0$, and $(2q - 1)^2 - q^3 > 0$ (\hyperref[thm:gqou-multiindex-transfer-and-quantum-pressure-unification]{multi-index unification}) & \textbf{\refterm{q-tetrahedral-packing-energy}{$q$-tetrahedral packing energy}} \emph{(emergent Regge gravity $S_{\mathrm{Regge}}[q(x)]$, $G_{\mathrm{Planck}} = 1$)} & Positivity \& $d_H > 1$ proved; continuum \refterm{estimate-status-open}{open} & $G_{\mathrm{Planck}} = 1$ (cell units), $Q_{\mathrm{bulk}}(q_0) \approx\allowbreak{} -0.010897$, $S_{\mathrm{cell}}(q_0) =\allowbreak{} -Q_{\mathrm{bulk}}(q_0)/q_0^2 \approx\allowbreak{} 0.0088445$, Hausdorff dimension $d_H(q_0) \approx 1.08829 > 1$ \\
 34 · $D[1, +; h_q]$ & Bar-even Euler skein-fold \& framing logarithmic derivative $\kappa_q = d_q / h_q$ ($\mathcal{E}_q(-Q_{\mathrm{bulk}}) =\allowbreak{} h_q =\allowbreak{} q -\allowbreak{} q^{-1} >\allowbreak{} 0$, $\mathcal{E}_q(h_q) =\allowbreak{} d_q =\allowbreak{} q +\allowbreak{} q^{-1} >\allowbreak{} 2$, spin-$l$ ribbon weights $2l + 1 \in \{3, 5\}$) & \textbf{\refterm{quantum-pressure-gradient}{Quantum-pressure gradient}} \emph{(non-conformal differential cusp redshift, $-\nabla Q_{\mathrm{bulk}} =\allowbreak{} h_q\,\nabla\ln q$)} & Dispersion bounds proved; galactic profile \refterm{estimate-status-conditional}{conditional} & $\kappa_{\mathrm{Hecke}}(q_0) =\allowbreak{} d_{q_0}/h_{q_0} \approx\allowbreak{} 9.61874$, $d_{q_0} -\allowbreak{} 2 =\allowbreak{} -Q_{\mathrm{bulk}}(q_0) \approx\allowbreak{} 0.010897$; velocity offset $c\,\kappa_{\mathrm{Hecke}}(q_0)\,\delta q/q_0 \approx\allowbreak{} 1441.81\;\mathrm{km/s}$ at $\delta q/q_0 = 5 \times 10^{-4}$ \\
 35 · $D[1, -; \hbar_q]$ & Bar-odd Reeb chiral factor $\hbar_q = 1 - q^{-1} > 0$ satisfying $\hbar_q \overline{\hbar_q} =\allowbreak{} Q_{\mathrm{bulk}}(q) =\allowbreak{} -q\,\hbar_q^2$ (\hyperref[prop:discrete-quantum-pressure]{discrete quantum pressure}) and $q^3 -\allowbreak{} (2q -\allowbreak{} 1) =\allowbreak{} (q -\allowbreak{} 1)(q^2 +\allowbreak{} q -\allowbreak{} 1) >\allowbreak{} 0$ ($0 < \eta_q < 1$) & \textbf{\refterm{chiral-quantum-pressure}{Chiral quantum pressure}} \emph{(weak-decay irreversibility \& arrow-of-time defect $\Delta_{\mathrm{KMS}}$)} & Quantum-pressure root \& $0 < \eta_q < 1$ proved & $\hbar_{q_0} \approx 0.0990817$, $\overline{\hbar_{q_0}} \approx\allowbreak{} -0.109979$, $c_{q_0} =\allowbreak{} 1/(q_0 -\allowbreak{} 1) \approx\allowbreak{} 9.09268$, $\eta_{q_0} \approx 0.892074$, $\chi_{q_0} =\allowbreak{} 1/(2q_0 -\allowbreak{} 1) \approx\allowbreak{} 0.819701$ \\
-36 · $Z[\ker G_{\mathrm{SM}}]$ & Gauge-quotient kernel $\ker\rho_{G_{\mathrm{SM}}} \subset H_n(q)$ ($w = 0$, $6Y = 0$, colour/weak singlet; $0$-port Kron shift $-0\cdot 0 = 0$; figure-eight $\varepsilon(4_1) = (1, -1, 1, -1)$ has $\sum\varepsilon_i = 0$, $\sum\lvert\varepsilon_i\rvert =\allowbreak{} 4 >\allowbreak{} 0$) \& non-Markov centre & \textbf{\refterm{balanced-writhe-knot-energy}{Balanced-writhe knot energy}} \emph{(zero-net-writhe $w = 2Q = 0$ gauge-silent braid rest energy)} & \refterm{estimate-status-open}{Open} formal dichotomy ($N_{\ker\rho_{G_{\mathrm{SM}}}} +\allowbreak{} N_{\mathrm{centre}} =\allowbreak{} 0$ vs $> 0$) & Flat IR count $27 +\allowbreak{} N_{\ker\rho_{G_{\mathrm{SM}}}} +\allowbreak{} N_{\mathrm{centre}}$ (full tower $35 +\allowbreak{} N_{\ker\rho_{G_{\mathrm{SM}}}} +\allowbreak{} N_{\mathrm{centre}}$): couples solely via Rows 33 \& 34; Branch I predicts $0$ sub-$M_{H_2}$ dark states \cite{pdg2024} \\
+36 · $Z[\ker G_{\mathrm{SM}}]$ & Gauge-quotient kernel $\ker\rho_{G_{\mathrm{SM}}} \subset H_n(q)$ ($w = 0$, $6Y = 0$, colour/weak singlet; $0$-port Kron shift $-0\cdot 0 = 0$; figure-eight $\varepsilon(4_1) = (1, -1, 1, -1)$ has $\sum\varepsilon_i = 0$, $\sum\lvert\varepsilon_i\rvert =\allowbreak{} 4 >\allowbreak{} 0$) \& non-Markov centre & \textbf{\refterm{balanced-writhe-knot-energy}{Balanced-writhe knot energy}} \emph{(zero-net-writhe $w = 2Q = 0$ gauge-silent braid rest energy)} & \refterm{estimate-status-open}{Open} formal dichotomy ($N_{\ker\rho_{G_{\mathrm{SM}}}} +\allowbreak{} N_{\mathrm{centre}} =\allowbreak{} 0$ vs $> 0$); read as the Hecke kernel, no state on two strands and none from the N26 class on three (\hyperref[prop:balanced-writhe-neutral-state-low-strands]{low-strand proposition}), none on three strands at all by Burau faithfulness \cite{magnus-peluso1969}, $n \ge 4$ the faithfulness of $B_n \to H_n(q)$ & Flat IR count $27 +\allowbreak{} N_{\ker\rho_{G_{\mathrm{SM}}}} +\allowbreak{} N_{\mathrm{centre}}$ (full tower $35 +\allowbreak{} N_{\ker\rho_{G_{\mathrm{SM}}}} +\allowbreak{} N_{\mathrm{centre}}$): couples solely via Rows 33 \& 34; Branch I predicts $0$ sub-$M_{H_2}$ dark states \cite{pdg2024} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -116285,7 +116321,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:transfer-matrix-level-independence]{conj} & Transfer matrix level independence & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.MarkovMoveInvariance/QOU.MathlibExt.MarkovMoveInvariance.transfer_matrix_level_independence}{\texttt{QOU.\allowbreak{}Mathlib\allowbreak{}Ext.\allowbreak{}Markov\allowbreak{}Move\allowbreak{}Invariance.\allowbreak{}transfer\_\allowbreak{}matrix\_\allowbreak{}level\_\allowbreak{}independence}} \\
 \hyperref[conj:two-filtration-bridge-general]{conj} & Two-filtration bridge map in full generality: bar-class determines iterated-integral depth (self-conj $\to$ 2, chiral pair $\to$ 3) for all partitions & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.TwoFiltrationBridgeGeneral/QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Two\allowbreak{}Filtration\allowbreak{}Bridge\allowbreak{}General.\allowbreak{}bridge\_\allowbreak{}map\_\allowbreak{}general}} \\
 \hyperref[conj:two-filtration-bridge]{conj} & Two-filtration bridge: iterated-integral depth $\leftrightarrow$ partition-cellular GB-depth via $e_\lambda$ & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.TwoFiltrationBridge}{\texttt{Braid\allowbreak{}Knot\allowbreak{}Octonion.\allowbreak{}Two\allowbreak{}Filtration\allowbreak{}Bridge}} \\
-\hyperref[conj:alpha-em-two-loop-bloch-schwinger]{conj} & Two-loop Bloch–Schwinger fixed point for the fine-structure constant & Ch 33 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent/QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Alpha\allowbreak{}Em\allowbreak{}Form\allowbreak{}CConditional\allowbreak{}Content.\allowbreak{}Form\allowbreak{}CPinned}} \\
+\hyperref[conj:alpha-em-two-loop-bloch-schwinger]{conj} & Two-loop Bloch–Schwinger fixed point for the fine-structure constant & Ch 33 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.FormCInWindowExistsUnique/QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Form\allowbreak{}CTwo\allowbreak{}Loop\allowbreak{}Independence.\allowbreak{}Form\allowbreak{}CIn\allowbreak{}Window}} \\
 \hyperref[conj:cottingham-np-split]{conj} & Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy closure for the nucleon mass difference & Ch 33 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity/QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.CottinghamTypeBNucleonSplitClass}{\texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Diquark\allowbreak{}Quadrupole\allowbreak{}Isobaric\allowbreak{}Identity.\allowbreak{}Cottingham\allowbreak{}Type\allowbreak{}BNucleon\allowbreak{}Split\allowbreak{}Class}} \\
 \hyperref[conj:type-b-folding-cpt]{conj} & Type-B Coxeter folding realises CPT via Hecke-algebra $\mathbb{Z}/2$ fixed points & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.TypeBFoldingCpt/QOU.BraidsAndKnots.TypeBFoldingCpt}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Type\allowbreak{}BFolding\allowbreak{}Cpt}} \\
 \hyperref[conj:unified-curvature-rank-mass-formula]{conj} & Unified curvature-rank mass formula (clarifies six terms + Term 7) & Ch 22 & \texttt{QOU.\allowbreak{}Wedderburn\allowbreak{}Mass.\allowbreak{}unified\_\allowbreak{}curvature\_\allowbreak{}rank\_\allowbreak{}mass} \\
@@ -117393,6 +117429,11 @@ Frits Beukers.
 \newblock {A Note on the Irrationality of $\zeta(2)$ and $\zeta(3)$}.
 \newblock {\em Bulletin of the London Mathematical Society}, 11(3):268--272,
   1979.
+
+\bibitem{bharathram-birman-brendle2026-burau4}
+Vasudha Bharathram, Joan~S. Birman, and Tara~E. Brendle.
+\newblock {The Burau representation of the braid group is faithful for n = 4}.
+\newblock 2026.
 
 \bibitem{bhowmick-mukhopadhyay2019}
 Jyotishman Bhowmick and Sugato Mukhopadhyay.
@@ -120186,6 +120227,11 @@ I.~G. Macdonald.
 Erwin Madelung.
 \newblock {Quantentheorie in hydrodynamischer Form}.
 \newblock {\em Zeitschrift f{\"u}r Physik}, 40(3-4):322--326, 1927.
+
+\bibitem{magnus-peluso1969}
+Wilhelm Magnus and Ada Peluso.
+\newblock {On a theorem of V. I. Arnol'd}.
+\newblock {\em Communications on Pure and Applied Mathematics}, 22, 1969.
 
 \bibitem{mahler1932}
 Kurt Mahler.
