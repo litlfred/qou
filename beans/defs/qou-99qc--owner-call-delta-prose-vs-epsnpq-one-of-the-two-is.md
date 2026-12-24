@@ -6,10 +6,11 @@ status: todo
 type: task
 priority: normal
 tags:
+    - needs-worker
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-08-26T07:35:22Z
-updated_at: 2026-12-04T07:40:00Z
+updated_at: 2026-12-24T01:12:14Z
 parent: qou-10v9
 ---
 
@@ -9096,3 +9097,5 @@ The n−p flavour cell 2E₀ ln q₀ fails on the baryon octet at ×1 and ×2 (s
 
 Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.
 Still an owner call. The item is over 1,000 lines; a decision card needs its own brief first, which this drain lane did not write.
+
+2026-12-24: read by thread "Close mass, binding and spectra gaps": no card needed. The premise "one of the two is wrong" failed on 2026-08-26 (two functionals shared a name); the owner chose the functional on 2026-09-08 and ruled the next routes on 2026-11-27. What is left is a derivation of the rule that fixes the decay functional. Unclaimed. Held for accuracy: ask before any pull request.
