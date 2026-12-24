@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-25T21:35:47.060949+00:00",
-  "commitSha": "3f057ab89ea120a45a049c3dc570538e755e3504",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T14:38:42.506217+00:00",
+  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "assertions": [
     {
       "name": "implementation_respects_prop2_1",
@@ -42,26 +42,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 1334,
   "computation": "meson-braid-floor-conjugacy-bound",
   "scriptFile": "meson_braid_floor_conjugacy_bound_probe.py",
-  "scriptHash": "43126c533cb6",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "8faa3a28e9e1",
+  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "c7ea7ebb0d76c4e2"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -148,5 +149,7 @@
       "what_changes": "scope (a) search -> scope (b) structural exclusion with the invariant cited. The 118097-conjugate search becomes corroboration, and it corroborates twice: no counterexample, and its raising control saturates the bound.",
       "what_does_NOT_change": "the numbers, and the reading. Ito's threshold still sits at 18 crossings and a genuinely hyperbolic knot still cannot reach it. The finding is now proved rather than sampled."
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure braid-group Dehornoy floor conjugacy bound; no q0 dependence"
 }

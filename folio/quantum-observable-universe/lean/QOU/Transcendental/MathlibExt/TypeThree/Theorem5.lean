@@ -186,7 +186,7 @@ theorem isFamily (B : HeckeBasis μ e) (hσ : IsEvolution hb μ e σ) (hβ : 0 <
     (hα : ∀ t x, α t (toGen π x) = toGen π (σ (-(β * t)) x)) {y : Env hb} {N m : ℕ}
     (hy : ∀ p : ℕ, p.Prime → (p : ZMod N) = 1 → m < p →
       Commute (ι hb (μ p)) y ∧ Commute (ι hb (star (μ p))) y) {r δ : ℝ} (hr : 0 < r) {T : Finset (ℕ × ℕ)}
-    (hT : Tauberian.IsPairs N r δ m T) :
+    (hT : Tauberian.IsPairs (fun n => Real.log n) N r δ m T) :
     IsFamily (gen π).toStarSubalgebra ω (Real.exp (β * (r + δ))) (π y) (fixedOps α) (pairList π μ β T) where
   pair x hx := by
     obtain ⟨t, ht, rfl⟩ := mem_pairList hx
@@ -222,7 +222,7 @@ theorem compress_eq_zero (B : HeckeBasis μ e) (hσ : IsEvolution hb μ e σ) (h
     {α : ℝ → Alg (gen π) →⋆ₐ[ℂ] Alg (gen π)} (hα : ∀ t x, α t (toGen π x) = toGen π (σ (-(β * t)) x))
     {E : Alg (gen π)} (hE : IsFixedProj α E) {r δ : ℝ}
     (hcon : ∀ (x : Alg (gen π)) (s : ℝ), x ≠ 0 → E * x * E = x → (∀ t : ℝ, α t x = cexp ((s * t : ℝ) * I) • x) →
-      β * δ ≤ |s + β * r|) {N m : ℕ} {T : Finset (ℕ × ℕ)} (hT : Tauberian.IsPairs N r δ m T) :
+      β * δ ≤ |s + β * r|) {N m : ℕ} {T : Finset (ℕ × ℕ)} (hT : Tauberian.IsPairs (fun n => Real.log n) N r δ m T) :
     ∀ x ∈ pairList π μ β T, ∀ Q ∈ fixedOps α,
       (E : K →L[ℂ] K) * (x.2.1 * star x.1 * Q) * (E : K →L[ℂ] K) = 0 := fun x hx Q hQ => by
   obtain ⟨t, ht, rfl⟩ := mem_pairList hx

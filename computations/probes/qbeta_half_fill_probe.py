@@ -197,7 +197,10 @@ def main() -> None:
     print("    falsification requires extending SDP-T_β extraction to")
     print("    non-n_total=11 braid recipes.")
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact combinatorial half-fill resonance probe on typed B_3 distributions; no q0 dependence",
+    })
     print()
     print(f"Witness emitted: {out.relative_to(HERE.parent.parent)}")
 

@@ -1,7 +1,7 @@
-import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Distribution.FourierSchwartz
+import QOU.Transcendental.MathlibExt.Tauberian.FourierConvolution
+import QOU.Transcendental.MathlibExt.Tauberian.FourierEven
 
 /-!
 # A band-limited minorant of an interval
@@ -9,6 +9,8 @@ import Mathlib.Analysis.Distribution.FourierSchwartz
 `exists_minorant` gives a smooth function `h` with compact support and `h(0) > 0`, whose Fourier transform is real,
 bounded above, and at most zero outside an interval `(-D, D)`. It is `h = φ + φ'' / (4 π² D²)` for `φ = ρ ⋆ ρ` with `ρ`
 an even bump: then `𝓕h(u) = (1 - u²/D²) (𝓕ρ(u))²`.
+
+Archimedean step: T3 `exists_minorant`
 -/
 
 set_option autoImplicit false
@@ -17,41 +19,6 @@ namespace Tauberian
 
 open MeasureTheory Complex FourierTransform Convolution
 open scoped ComplexConjugate
-
-/-- The Fourier transform of a convolution on the line. -/
-theorem fourier_conv {f g : ℝ → ℂ} (hf : Integrable f) (hg : Integrable g) (u : ℝ) :
-    𝓕 (f ⋆[ContinuousLinearMap.mul ℂ ℂ] g) u = 𝓕 f u * 𝓕 g u := by
-  have hi : ∀ {f : ℝ → ℂ}, Integrable f → Integrable fun v => cexp (↑(-2 * Real.pi * v * u) * I) • f v := fun h => by
-    have := (Real.fourierIntegral_convergent_iff (V := ℝ) (μ := volume) (f := _) u).2 h
-    refine this.congr (Filter.Eventually.of_forall fun v => ?_)
-    show Real.fourierChar (-(inner ℝ v u)) • _ = _
-    rw [Circle.smul_def, Real.fourierChar_apply]
-    congr 3
-    simp [mul_comm]; ring
-  rw [Real.fourierIntegral_real_eq_integral_exp_smul, Real.fourierIntegral_real_eq_integral_exp_smul,
-    Real.fourierIntegral_real_eq_integral_exp_smul]
-  have h := integral_convolution (L := ContinuousLinearMap.mul ℂ ℂ) (hi hf) (hi hg)
-  rw [ContinuousLinearMap.mul_apply'] at h
-  rw [← h]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
-  show _ • (∫ t, f t * g (v - t)) = ∫ t, (cexp (↑(-2 * Real.pi * t * u) * I) • f t) *
-    (cexp (↑(-2 * Real.pi * (v - t) * u) * I) • g (v - t))
-  rw [smul_eq_mul, ← integral_const_mul]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
-  have h1 : cexp (↑(-2 * Real.pi * v * u) * I) =
-      cexp (↑(-2 * Real.pi * t * u) * I) * cexp (↑(-2 * Real.pi * (v - t) * u) * I) := by
-    rw [← Complex.exp_add]; congr 1; push_cast; ring
-  show _ * (f t * g (v - t)) = _ • _ * _ • _
-  rw [h1, smul_eq_mul, smul_eq_mul]; ring
-
-/-- The Fourier transform of an even real function is real. -/
-theorem fourier_even_real {r : ℝ → ℝ} (h : ∀ x, r (-x) = r x) (u : ℝ) :
-    conj (𝓕 (fun x => (r x : ℂ)) u) = 𝓕 (fun x => (r x : ℂ)) u := by
-  rw [Real.fourierIntegral_real_eq_integral_exp_smul, ← integral_conj, ← integral_neg_eq_self]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
-  show conj (cexp _ • (r (-v) : ℂ)) = _ • _
-  rw [h, smul_eq_mul, smul_eq_mul, map_mul, conj_ofReal, ← Complex.exp_conj, map_mul, conj_I, conj_ofReal]
-  congr 2; push_cast; ring
 
 /-- **A minorant of an interval with a compactly supported transform.** -/
 theorem exists_minorant : ∃ (h : ℝ → ℂ) (D K : ℝ), 0 < D ∧ 0 < K ∧ Continuous h ∧ HasCompactSupport h ∧

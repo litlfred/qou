@@ -289,7 +289,10 @@ def main() -> int:
         "logsinc_is_even_and_vanishes_at_zero",
         computed="1" if ls_ok else "0", expected="1", tolerance="0.5",
         source="|logSinc(x)| < x^2 and logSinc(-x) = logSinc(x) at four x")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Kashaev figure-eight endpoint-singularity asymptotics at roots of unity q=exp(2*pi*i/N); no q0 dependence",
+    })
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

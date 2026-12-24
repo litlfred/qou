@@ -263,7 +263,10 @@ def main() -> int:
                     "out (two-row/hook truncations flip positive); Route 4 (MN-peeling) ruled out "
                     "(B(ν)>0 first at self-conjugate staircase ν=(3,2,1), k=9). Focuses the epic on "
                     "Śniady genus expansion. No fit; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "Plancherel covariance-kernel proof phase-2 checks on S_n partitions; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")
