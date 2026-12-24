@@ -122,12 +122,40 @@ end
 variable {R S T : Type u} [CommRing R] [Ring S] [Algebra R S] [Ring T] [Algebra R T] {𝒮 : ℤ → Submodule R S}
   {𝒯 : ℤ → Submodule R T} {I : BiCpx 𝒮 𝒯}
 
-/-- **`z` is homotopic to an element of `T` that divides a power of `t`.** -/
-theorem exists_divide (hS : IsInternal 𝒮) (hT : IsGradedAlg 𝒯) (hI : I.InjectiveLeft) (hb : I.Bounded)
+/-- If `t` and `b` are homogeneous of the same degree and commute with everything, and `t - b` is nilpotent, then `b` divides
+a power of `t`. -/
+theorem exists_pow_eq_mul (hT : IsGradedAlg 𝒯) {n : ℕ} {t b : T} (ht : t ∈ 𝒯 n) (htc : ∀ a : T, t * a = a * t)
+    (hbn : b ∈ 𝒯 n) (hbc : ∀ a : T, b * a = a * b) {k : ℕ} (hk : (t - b) ^ k = 0) :
+    ∃ r : ℕ, ∃ w ∈ 𝒯 (r * n : ℕ), t ^ (r + 1) = w * b := by
+  have hk1 : (t - b) ^ (k + 1) = 0 := by rw [pow_succ, hk, zero_mul]
+  obtain ⟨c, hc⟩ := Commute.sub_dvd_pow_sub_pow (x := t) (y := t - b) (htc _) (k + 1)
+  rw [hk1, sub_zero, sub_sub_cancel] at hc
+  have htp : t ^ (k + 1) ∈ 𝒯 ((n : ℤ) + (k * n : ℕ)) := by
+    have : ∀ j : ℕ, t ^ j ∈ 𝒯 (j * n : ℕ) := fun j => by
+      induction j with
+      | zero => rw [pow_zero, zero_mul]; exact hT.one_mem
+      | succ j ih =>
+        rw [pow_succ, show (((j + 1) * n : ℕ) : ℤ) = (j * n : ℕ) + n by push_cast; ring]
+        exact hT.mul_mem ih ht
+    have h4 := this (k + 1)
+    rwa [show (((k + 1) * n : ℕ) : ℤ) = n + (k * n : ℕ) by push_cast; ring] at h4
+  refine ⟨k, proj hT.internal (k * n : ℕ) c, proj_mem _ _ _, ?_⟩
+  have h5 : ∀ c : T, proj hT.internal ((n : ℤ) + (k * n : ℕ)) (b * c) = b * proj hT.internal (k * n : ℕ) c := fun c => by
+    refine LinearMap.congr_fun (hom_ext hT.internal (f := proj hT.internal ((n : ℤ) + (k * n : ℕ)) ∘ₗ LinearMap.mulLeft R b)
+      (g := LinearMap.mulLeft R b ∘ₗ proj hT.internal (k * n : ℕ)) fun i x hx => ?_) c
+    change proj hT.internal _ (b * x) = b * proj hT.internal _ x
+    by_cases hi : i = (k * n : ℕ)
+    · subst hi; rw [proj_same _ hx, proj_same _ (hT.mul_mem hbn hx)]
+    · rw [proj_ne _ hi hx, mul_zero]; exact proj_ne _ (fun e => hi (add_left_cancel e)) (hT.mul_mem hbn hx)
+  rw [← hbc, ← h5, ← hc, proj_same _ htp]
+
+/-- **`z` is homotopic to an element of `T` that divides a power of `t`, and `t` divides a power of it.** -/
+theorem exists_divide' (hS : IsInternal 𝒮) (hT : IsGradedAlg 𝒯) (hI : I.InjectiveLeft) (hb : I.Bounded)
     (hdual : I.DualLeft) {n : ℕ} {z : S} {t : T} (hz : z ∈ 𝒮 n) (hzc : ∀ a : S, z * a = a * z) (ht : t ∈ 𝒯 n)
     (htc : ∀ a : T, t * a = a * t) (h : Same I z t) :
     ∃ b ∈ 𝒯 n, (∀ a : T, b * a = a * b) ∧ (∃ ψ : I.X →ₗ[R] I.X, IsMap I I ψ (-1) n ∧
-      ∀ x, z • x = b • x + (I.d (ψ x) + ψ (I.d x))) ∧ ∃ r : ℕ, ∃ w ∈ 𝒯 (r * n : ℕ), t ^ (r + 1) = w * b := by
+      ∀ x, z • x = b • x + (I.d (ψ x) + ψ (I.d x))) ∧ (∃ r : ℕ, ∃ w ∈ 𝒯 (r * n : ℕ), t ^ (r + 1) = w * b) ∧
+      ∃ r : ℕ, ∃ w ∈ 𝒯 (r * n : ℕ), b ^ (r + 1) = w * t := by
   obtain ⟨b, hbn, ψ, h1, h2, h3⟩ := exists_right hdual hz hzc
   have h3 : ∀ x, b • x = z • x - (I.d (ψ x) + ψ (I.d x)) := fun x => by
     rw [← h3, diff_apply]; abel
@@ -146,26 +174,16 @@ theorem exists_divide (hS : IsInternal 𝒮) (hT : IsGradedAlg 𝒯) (hI : I.Inj
     obtain ⟨w, hw⟩ := h x hx
     refine ⟨ψ x - w, ?_⟩
     rw [map_sub, ← hw, diff_apply, sub_smul, h3, hx, map_zero, add_zero]; abel
-  have hk1 : (t - b) ^ (k + 1) = 0 := by rw [pow_succ, hk, zero_mul]
-  obtain ⟨c, hc⟩ := Commute.sub_dvd_pow_sub_pow (x := t) (y := t - b) (htc _) (k + 1)
-  rw [hk1, sub_zero, sub_sub_cancel] at hc
-  have htp : t ^ (k + 1) ∈ 𝒯 ((n : ℤ) + (k * n : ℕ)) := by
-    have : ∀ j : ℕ, t ^ j ∈ 𝒯 (j * n : ℕ) := fun j => by
-      induction j with
-      | zero => rw [pow_zero, zero_mul]; exact hT.one_mem
-      | succ j ih =>
-        rw [pow_succ, show (((j + 1) * n : ℕ) : ℤ) = (j * n : ℕ) + n by push_cast; ring]
-        exact hT.mul_mem ih ht
-    have h4 := this (k + 1)
-    rwa [show (((k + 1) * n : ℕ) : ℤ) = n + (k * n : ℕ) by push_cast; ring] at h4
-  refine ⟨b, hbn, hbc, ⟨ψ, ⟨h1, h2⟩, fun x => by rw [h3]; abel⟩, k, proj hT.internal (k * n : ℕ) c, proj_mem _ _ _, ?_⟩
-  have h5 : ∀ c : T, proj hT.internal ((n : ℤ) + (k * n : ℕ)) (b * c) = b * proj hT.internal (k * n : ℕ) c := fun c => by
-    refine LinearMap.congr_fun (hom_ext hT.internal (f := proj hT.internal ((n : ℤ) + (k * n : ℕ)) ∘ₗ LinearMap.mulLeft R b)
-      (g := LinearMap.mulLeft R b ∘ₗ proj hT.internal (k * n : ℕ)) fun i x hx => ?_) c
-    change proj hT.internal _ (b * x) = b * proj hT.internal _ x
-    by_cases hi : i = (k * n : ℕ)
-    · subst hi; rw [proj_same _ hx, proj_same _ (hT.mul_mem hbn hx)]
-    · rw [proj_ne _ hi hx, mul_zero]; exact proj_ne _ (fun e => hi (add_left_cancel e)) (hT.mul_mem hbn hx)
-  rw [← hbc, ← h5, ← hc, proj_same _ htp]
+  refine ⟨b, hbn, hbc, ⟨ψ, ⟨h1, h2⟩, fun x => by rw [h3]; abel⟩, exists_pow_eq_mul hT ht htc hbn hbc hk,
+    exists_pow_eq_mul hT hbn hbc ht htc (k := k) ?_⟩
+  rw [← neg_sub, neg_pow, hk, mul_zero]
+
+theorem exists_divide (hS : IsInternal 𝒮) (hT : IsGradedAlg 𝒯) (hI : I.InjectiveLeft) (hb : I.Bounded)
+    (hdual : I.DualLeft) {n : ℕ} {z : S} {t : T} (hz : z ∈ 𝒮 n) (hzc : ∀ a : S, z * a = a * z) (ht : t ∈ 𝒯 n)
+    (htc : ∀ a : T, t * a = a * t) (h : Same I z t) :
+    ∃ b ∈ 𝒯 n, (∀ a : T, b * a = a * b) ∧ (∃ ψ : I.X →ₗ[R] I.X, IsMap I I ψ (-1) n ∧
+      ∀ x, z • x = b • x + (I.d (ψ x) + ψ (I.d x))) ∧ ∃ r : ℕ, ∃ w ∈ 𝒯 (r * n : ℕ), t ^ (r + 1) = w * b := by
+  obtain ⟨b, h1, h2, h3, h4, -⟩ := exists_divide' hS hT hI hb hdual hz hzc ht htc h
+  exact ⟨b, h1, h2, h3, h4⟩
 
 end MathlibExt.DGBimodule

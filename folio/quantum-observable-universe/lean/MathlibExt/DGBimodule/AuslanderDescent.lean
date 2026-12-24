@@ -52,7 +52,7 @@ theorem IsDehom.auslanderLeft (h : IsDehom hS hT I Y δ) [IsNoetherianRing S] [I
   obtain ⟨N, hN⟩ := h.bounded hb
   obtain ⟨σ, hσ, hgen⟩ := exists_finite_ext h𝒜 hB (fun p hp => hN p () hp) (h.injectiveLeft hA hI)
     (h.swap.fgLeft hst.swap hfg) (q + N + 1).toNat M q (by omega) W (fun φ hφ => ⟨hWq φ hφ, hW.cocycle φ hφ⟩) hcob
-  obtain ⟨C, hC, π, hπ, hl, hk⟩ := exists_graded_lift hS M.X
+  obtain ⟨C, hC, π, hπ, hl, hk, -⟩ := exists_graded_lift hS M.X
   let J := {φ // φ ∈ σ}
   choose g Φ a1 a2 χ a3 a4 using fun j : J => h.exists_normal hI hb hst hd hπ hl hk (hWq _ (hσ j.2)) (hW.cocycle _ (hσ j.2))
   -- the generators, changed by coboundaries

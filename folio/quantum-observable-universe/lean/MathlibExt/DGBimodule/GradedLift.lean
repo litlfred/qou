@@ -4,7 +4,7 @@ import MathlibExt.DGBimodule.ExtFinite
 # A finitely generated module at `s = 1` comes from a graded module
 
 `exists_graded_lift`: for a finitely generated `A`-module `M` there is a finitely generated graded `S`-module `C` with
-`C / (s - 1) C = M`.
+`C / (s - 1) C = M`, on which `s` acts injectively.
 -/
 
 set_option autoImplicit false
@@ -47,7 +47,8 @@ variable {R S A : Type u} [CommRing R] [Ring S] [Algebra R S] [Ring A] [Algebra 
 /-- **A finitely generated module over `A` comes from a finitely generated graded module over `S`.** -/
 theorem exists_graded_lift (hS : IsPointOne 𝒮 s πS) (M : Type u) [AddCommGroup M] [Module R M] [Module A M]
     [IsScalarTower R A M] [Module.Finite A M] : ∃ C : GrMod 𝒮, Module.Finite S C.X ∧ ∃ π : C.X →ₗ[R] M,
-      Function.Surjective π ∧ (∀ (u : S) c, π (u • c) = πS u • π c) ∧ ∀ c, π c = 0 → ∃ c', c = s • c' - c' := by
+      Function.Surjective π ∧ (∀ (u : S) c, π (u • c) = πS u • π c) ∧ (∀ c, π c = 0 → ∃ c', c = s • c' - c') ∧
+      (∀ g, ∀ c ∈ C.gr g, π c = 0 → c = 0) ∧ ∀ g, 𝒮 g = ⊥ → C.gr g = ⊥ := by
   obtain ⟨n, p, hp⟩ := Module.Finite.exists_fin' A M
   let F := GrMod.pi hS.graded n
   -- evaluation at `s = 1`
@@ -80,7 +81,7 @@ theorem exists_graded_lift (hS : IsPointOne 𝒮 s πS) (M : Type u) [AddCommGro
     exact Finset.sum_eq_zero fun g _ => hx g
   haveI : Module.Finite S F.X := inferInstanceAs (Module.Finite S (Fin n → S))
   refine ⟨F.quot K hK, inferInstanceAs (Module.Finite S (F.X ⧸ K)), (K.restrictScalars R).liftQ e hKe, fun m => ?_,
-    fun u c => ?_, fun c hc => ?_⟩
+    fun u c => ?_, fun c hc => ?_, ?_, fun g hg => ?_⟩
   · obtain ⟨x, rfl⟩ := hes m
     exact ⟨K.mkQ x, rfl⟩
   · obtain ⟨x, rfl⟩ := K.mkQ_surjective c
@@ -116,5 +117,17 @@ theorem exists_graded_lift (hS : IsPointOne 𝒮 s πS) (M : Type u) [AddCommGro
       · rw [proj_ne _ h h1, map_zero]
     change K.mkQ _ = _
     rw [map_add, hx', zero_add, map_sub, map_smul]
+  · rintro g _ ⟨x, hx, rfl⟩ hc
+    refine (Submodule.Quotient.mk_eq_zero _).2 fun g' => ?_
+    by_cases h : g = g'
+    · subst h; rw [proj_same _ hx]; exact hc
+    · rw [proj_ne _ h hx, map_zero]
+  · rw [eq_bot_iff]
+    rintro _ ⟨x, hx, rfl⟩
+    have : x = 0 := funext fun i => by
+      have := hx i trivial
+      beta_reduce at this
+      rw [hg] at this; exact (Submodule.mem_bot R).1 this
+    rw [this]; exact zero_mem _
 
 end MathlibExt.DGBimodule
