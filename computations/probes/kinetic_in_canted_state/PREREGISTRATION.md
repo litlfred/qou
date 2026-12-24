@@ -30,3 +30,9 @@ Report the coefficient of `x²`, from `x = 0` and `x = 0.2`, for: (U) no alterna
 - **K3** The total coefficient in M is below 23.1 MeV, the bulk value of the mixed recipe `a_kin` + tilted bonds.
 
 No arm is adopted whatever the outcome.
+
+## Amendment 1 (after the first run)
+
+The first run scanned the alternating field over 61 values. The least-energy state has to reproduce its own field, so the probe now solves
+that equation from no, full, half and a tenth of the alternation, and takes the lowest solution. The states, energies and predictions are defined as
+before.

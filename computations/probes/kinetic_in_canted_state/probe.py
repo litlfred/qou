@@ -88,16 +88,29 @@ def main() -> int:
         like, unlike = 1 - (x * x + s * s), 1 - (x * x - s * s)
         return 2 * (c1 * (2 * like + 4 * unlike) / 2 + 3 * c2 * (like**2 + 2 * unlike**2) / 24)
 
+    def pull(x: float, s: float) -> float:
+        """Derivative of `bonds` in `s`: the alternating field that the bonds themselves exert."""
+        like, unlike = 1 - (x * x + s * s), 1 - (x * x - s * s)
+        return 2 * (2 * c1 * s + c2 * s * (2 * unlike - like) / 2)
+
     e1, e2 = bands(n)
-    fields = np.concatenate([[0.0], np.geomspace(0.05, 60, 60)]) * HOP
-    res: dict[str, dict] = {}
+
+    def settle(x: float, s: float) -> tuple:
+        """Follow the field exerted by the bonds until it reproduces itself, starting from `s`."""
+        for _ in range(200):
+            field = pull(x, s)
+            k, new = at_x(e1, e2, x, field)
+            if abs(new - s) < 1e-7:
+                break
+            s = new
+        return field, new, k, bonds(x, new), k - bonds(x, new)
+
     curves = {}
     for x in (0.0, X):
-        rows = []
-        for hs in fields:
-            k, s = at_x(e1, e2, x, float(hs))
-            rows.append((float(hs), s, k, bonds(x, s), k - bonds(x, s)))
-        curves[str(x)] = rows
+        k, s = at_x(e1, e2, x, 0.0)
+        full = float(np.sqrt(1 - x * x))
+        curves[str(x)] = [(0.0, s, k, bonds(x, s), k - bonds(x, s))] + [settle(x, r * full) for r in (1.0, 0.5, 0.1)]
+    res: dict[str, dict] = {}
     k0, kx = saturated(n, 0.0), saturated(n, X)
     s0, sx = 1.0, float(np.sqrt(1 - X * X))
     states = {
@@ -122,7 +135,7 @@ def main() -> int:
         "c1_MeV": c1,
         "c2_MeV": c2,
         "states": res,
-        "scan_field_alternating_kinetic_bond_total": curves,
+        "solutions_field_alternating_kinetic_bond_total": curves,
         "predictions": {
             "K1": res["S"]["coefficient_kinetic_MeV"] < 0,
             "K2": res["M"]["alternating_isospin"][0] < 0.9,
@@ -131,10 +144,11 @@ def main() -> int:
     }
     if n == 48:
         atomic_write_json(OUT, q0_stamped(out))
-    print(json.dumps({k: v for k, v in out.items() if not k.startswith("scan")}, indent=1))
-    print("scan at x = 0 (field, alternating, kinetic, bond, total)")
-    for r in curves["0.0"][::6]:
-        print([round(v, 3) for v in r])
+    print(json.dumps({k: v for k, v in out.items() if not k.startswith("solutions")}, indent=1))
+    for x, rows in curves.items():
+        print("x =", x, "(field, alternating, kinetic, bond, total), from none, full, half, a tenth")
+        for r in rows:
+            print([round(v, 4) for v in r])
     return 0
 
 
