@@ -504,7 +504,8 @@ theorem three_unit_chart_bridge {K : Type*} [Field K] (m_e q : K)
   have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
   have e := mul_inv_cancel₀ hq0
   have es := mul_inv_cancel₀ hsub
-  refine ⟨?_, ?_, rfl⟩
+  refine ⟨?_, ?_, by simp only [hadronicScaleChart,
+    QOU.CategoricalLagrangianTwoTermBridge.hadronicScale, Ring.inverse_eq_inv', div_eq_mul_inv]⟩
   · unfold lightconeSpeed planckTickChart hbarQ
     simp only [QStep.stepBwd, div_eq_mul_inv, one_mul, mul_inv, inv_inv]
     generalize (q - 1)⁻¹ = C at *

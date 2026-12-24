@@ -31,20 +31,20 @@ variable {A K L B : Type*} [CommRing A] [CommRing B] [Field K] [Field L]
 `frobCount`. `A` must not be a field. -/
 theorem exists_places_frob (hA : ¬ (⊥ : Ideal A).IsMaximal) (Ps : Finset (Ideal A))
     (hPs : ∀ P, P ∈ Ps ↔ P.IsMaximal ∧ Nat.card (A ⧸ P) = Fintype.card k) (σ : L ≃ₐ[K] L) :
-    ∃ S : Finset (HeightOneSpectrum B), (∀ v, v ∈ S ↔ IsFrobOn k σ v.asIdeal) ∧
+    ∃ S : Finset (HeightOneSpectrum B), (∀ v, v ∈ S ↔ IsFrobOn (Fintype.card k) σ v.asIdeal) ∧
       ∑ v ∈ S, primeDeg k v = frobCount k B σ := by
   letI := galAction A K L B
   haveI := smulCommClass_galAction A K L B
-  haveI := Algebra.isInvariant_of_isGalois A K L B
+  haveI := isInvariant_galAction A K L B
   haveI := Algebra.IsInvariant.isIntegral A B (L ≃ₐ[K] L)
   have hT := finite_frob k Ps hPs σ (B := B)
   have hinj : Function.Injective (HeightOneSpectrum.asIdeal (R := B)) :=
     fun v w h => HeightOneSpectrum.ext h
-  have hS : {v : HeightOneSpectrum B | IsFrobOn k σ v.asIdeal}.Finite :=
+  have hS : {v : HeightOneSpectrum B | IsFrobOn (Fintype.card k) σ v.asIdeal}.Finite :=
     (hT.preimage hinj.injOn).subset fun v hv => ⟨v.isMaximal, hv⟩
   refine ⟨hS.toFinset, fun v => by simp, ?_⟩
-  have himg : HeightOneSpectrum.asIdeal '' {v : HeightOneSpectrum B | IsFrobOn k σ v.asIdeal} =
-      {Q : Ideal B | Q.IsMaximal ∧ IsFrobOn k σ Q} := by
+  have himg : HeightOneSpectrum.asIdeal '' {v : HeightOneSpectrum B | IsFrobOn (Fintype.card k) σ v.asIdeal} =
+      {Q : Ideal B | Q.IsMaximal ∧ IsFrobOn (Fintype.card k) σ Q} := by
     ext Q
     constructor
     · rintro ⟨v, hv, rfl⟩
@@ -53,7 +53,7 @@ theorem exists_places_frob (hA : ¬ (⊥ : Ideal A).IsMaximal) (Ps : Finset (Ide
       have hne : Q ≠ ⊥ := by
         rintro rfl
         haveI := hQ
-        have h := (under_of_isFrobAt (A := A) ((isFrobAt_iff_on k σ ⊥).2 hF)).1
+        have h := (under_of_isFrobAt (A := A) ((isFrobAt_iff_on (Fintype.card k) σ ⊥).2 hF)).1
         have hinjAB : Function.Injective (algebraMap A B) :=
           NoZeroSMulDivisors.iff_algebraMap_injective.1 inferInstance
         rw [Ideal.under, Ideal.comap_bot_of_injective _ hinjAB] at h
