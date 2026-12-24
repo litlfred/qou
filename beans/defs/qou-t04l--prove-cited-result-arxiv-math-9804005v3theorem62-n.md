@@ -28,3 +28,5 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 Claimed 2026-12-23 by thread "Complete the universe chapter, blocks A–M", https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW.
 
 Finding while fixing the statement: `dehom`, described as the derived tensor A ⊗^L_Ã R̃ ⊗^L_Ã A, gives a false theorem if taken literally. For A = k, Ã = k[t] and R̃ = k[t](-1)[1] it gives, after the shift [-1], k ⊕ k[1], which is not dualizing over k. The object meant in the source is the internal degree 0 part of R̃ after t is inverted on both sides, restricted to A^e. The new statement uses that.
+
+2026-12-24: the theorem compiles on branch claude/yekutieli-zhang-rees (MathlibExt/DGBimodule/YekutieliZhang.lean, specialize_of_balanced and specialize_of_rigid; no sorry, standard axioms). Next: block and proof text, checks, card for the pull request.

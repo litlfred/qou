@@ -2,12 +2,12 @@
 # qou-6amf
 $schema: bean/1.0.0
 title: 'Algebraic Podleś: V simple implies End(V⊗V) = R×R for Hopf quotients of O_q(SL2)'
-status: in-progress
+status: completed
 type: task
 priority: medium
 parent: qou-xp08
 created_at: 2026-12-14T21:25:00Z
-updated_at: 2026-12-23T16:38:15Z
+updated_at: 2026-12-24T02:34:54Z
 ---
 
 Tracks conj:fusion-from-simple-fundamental-object (PR #14406). Prove in Lean, ring-first, over a
@@ -32,3 +32,5 @@ q⁴−1 is not a zero divisor, without assuming V₀ simple (NaturalEnd.lean, B
 
 ## 2026-12-23T16:38:15Z — ready, waits for the owner's card
 Branch claude/algebraic-podles @ 534aee2f1a: thm:fusion-from-simple-fundamental-object and thm:quantum-quotient-fusion, read independently, all merge checks pass.
+
+2026-12-24: done. The proof is on main (PR 18528).
