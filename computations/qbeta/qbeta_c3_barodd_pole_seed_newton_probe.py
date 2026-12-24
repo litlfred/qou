@@ -195,7 +195,10 @@ def main() -> int:
     wb.add_assertion("branch_bar_parity_swap", computed=fmt(mp.fabs(cusp_bo2 + 3) + mp.fabs(gold_be2 - 5)),
                      expected=0.0, tolerance=1e-20,
                      source="cusp barOdd²=−3 (√−3=CS), golden barEven²=+5 (√5, no CS); Lean-proved")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates bar-odd pole seed Newton flow at canonical proton anchor q_parameter.Q_MP",
+    })
 
     ok = conv_ok and swap_ok and gold_hits >= 1
     print(f"\n  RESULT: {'ALL OK' if ok else 'CHECK'}")

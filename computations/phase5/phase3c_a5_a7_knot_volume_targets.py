@@ -276,7 +276,10 @@ def main():
                f"Vol(𝓑₃) = 8G = {mp.nstr(8 * catalan_G, 16)}, the Borromean "
                "rings volume the ⁴He row uses",
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates A=5,6,7 target knot volumes with canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"\n  Witness: {out}")
 
 
