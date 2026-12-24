@@ -257,8 +257,8 @@ def main() -> int:
             w.add_data("A_prime_qstar", mp.nstr(A_PRIME_QSTAR, 6))
             w.add_data("slope_gap_orders", mp.nstr(slope_orders, 4))
         out = w.save(extra={
-            "q0Anchor": "muon",
-            "q0AnchorReason": "evaluates 5_2 one-instanton n-odd zero location relative to muon anchor Q0=1.10997858...",
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates 5_2 one-instanton n-odd zero location relative to canonical proton anchor Q0=1.10997858275138...",
         })
         print(f"witness → {out.name}")
     except Exception as e:  # pragma: no cover
