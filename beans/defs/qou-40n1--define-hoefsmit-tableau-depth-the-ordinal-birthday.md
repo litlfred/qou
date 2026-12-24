@@ -22,3 +22,6 @@ Thread "Work the backlog, lane 1 of 3 (evening)".
 The grading is now a definition (`QOU/Observations/TableauBirthdayGrading.lean`: `tableauBirthday`, `birthdayPart`). Every n-box tableau has birthday n - 1, so the refinement is the Jones polynomial placed in degree n - 1: it is the pair (Jones polynomial, strand number) and changes under stabilisation. Clause 2 of conj:jones-birthday is then empty and clause 3 reduces to two knots with the same Jones polynomial and different braid index. Proposed: replace the conjecture by `tableau-birthday-grading.md`. Needs an owner card.
 
 2026-12-24 00:40Z: owner card "Replace all three": replace conj:jones-birthday by the proved theorem, old block to the Recycle Bin. Handed to thread "Work the backlog, lane 1 of 3 (evening)".
+
+## 2026-12-24 01:55Z PR 18614 (lane 1 thread)
+Owner tap "Replace all three". PR https://github.com/litlfred/qou/pull/18614 (issue 18613), branch claude/chirality-birthday-replace, head 1dd99547dad, handed to the merge steward. All gates pass. Close when it merges.
