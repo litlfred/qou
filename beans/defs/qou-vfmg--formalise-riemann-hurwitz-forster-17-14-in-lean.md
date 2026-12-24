@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T21:30:00Z
-updated_at: 2026-12-23T02:25:04Z
+updated_at: 2026-12-24T04:48:26Z
 parent: qou-pcit
 ---
 
@@ -36,3 +36,5 @@ Lane 3 holds no version. Building the algebraic form for a finite separable exte
 ## Progress 2026-12-23 (PR #17900)
 - Done: conorm (deg = [E:F] deg), cotrace of Weil differentials (divisor conorm W + Diff), riemannHurwitz (abstract), tame different exponent e-1 (not_pow_dvd_differentIdeal_of_tame), Galois different and riemannHurwitz_galois, function-field forms riemannHurwitz_functionField(_galois). Modules QOU/MathlibExt/RiemannHurwitz/*.
 - Next: Hurwitz bound |Aut| <= 84(g-1); total Weierstrass weight g^3 - g; ReyesCaroccaThm2.
+
+2026-12-24 (04:48Z, thread Clear stalled milestone items, part 1, https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): PROVED for every non-constant holomorphic map from a compact connected Riemann surface to a connected one, over any commutative Artinian ring, no triangulation: MathlibExt.RiemannHurwitzHolomorphic.riemann_hurwitz (issue #18711, PR #18717, Lean only). The text of lem:riemann-hurwitz without provedIn is on branch claude/riemann-hurwitz-text-2026-12-24 and needs a card. Close when both have merged.
