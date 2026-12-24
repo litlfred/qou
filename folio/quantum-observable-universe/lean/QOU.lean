@@ -12504,3 +12504,4 @@ import QOU.StandardModel.BringCurveCKMClosure
 import QOU.StandardModel.NTableCrossRowEquivalences
 import QOU.StandardModel.BringCurvePMNSClosure
 import QOU.StandardModel.NeutronLifetimePathwayAClosure
+import QOU.StandardModel.NTableRootReductionN70F18Bridge
