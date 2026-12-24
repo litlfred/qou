@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.IdealPoincareFaceStep
-import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkData
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedVertexData
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetStar
 
 /-!
@@ -24,7 +24,7 @@ open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGlui
 
 /-- **The face forms of a placed tetrahedron are dual to its vertices**: the form of the face `k` is zero at the other
 vertices and positive at the vertex `k`. -/
-theorem face_forms_dual {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions) (i : Fin n) (k : Fin 4) :
+theorem face_forms_dual {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.EdgeConditions) (i : Fin n) (k : Fin 4) :
     (∀ m, m ≠ k → qb (pullSL (D.stdForms i k) (D.g i)⁻¹) (D.vtx (i, m)) = 0) ∧
       0 < qb (pullSL (D.stdForms i k) (D.g i)⁻¹) (D.vtx (i, k)) := by
   have hn : ∀ x : ℝ, Complex.normSq (Complex.exp (x * Complex.I)) = 1 := fun x => by
@@ -42,7 +42,7 @@ theorem face_forms_dual {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.C
     rw [orient4_stdV_exp (hC.angle_sum i)]
     refine mul_ne_zero ?_ Complex.I_ne_zero
     exact_mod_cast (by nlinarith : (8 * Real.sin (D.α i) * Real.sin (D.β i) * Real.sin (D.γ i) : ℝ) ≠ 0)
-  obtain ⟨-, hform, -⟩ := D.placed_link_data hC
+  obtain ⟨-, hform, -⟩ := D.placed_vertex_data hC
   obtain ⟨κ, hκ, hv⟩ := hform i
   obtain ⟨c, hc, hH⟩ := qb_pullSL_tetForms (D.g i) _ _ _ (hn _) (hn _) (hn _) hor κ hκ k
   have hvv : (fun x => κ x • linSL (D.g i) (stdV (Complex.exp (D.t i * Complex.I))

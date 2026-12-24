@@ -29,7 +29,7 @@ open QOU.Core.CuspChimney QOU.Core.CuspFrame QOU.Core.IdealTetSideForms
 open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGluing
 
 /-- **The developed tetrahedra round a cusp are chimneys over the developed cusp link.** -/
-theorem placed_cusp_chart {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions)
+theorem placed_cusp_chart {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.EdgeConditions)
     (j : TetIdx D.toGluing D.pair 0) (m : Fin 4) :
     ∃ G₀ : SL2C, ∃ B : LinkIdx D.toGluing D.pair (j.1.1, m) → HermForm ℝ,
       (∀ k : LinkIdx D.toGluing D.pair (j.1.1, m), LinkOriented D.vtx (G₀ * j.1.2) k) ∧
@@ -42,11 +42,10 @@ theorem placed_cusp_chart {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D
         0 < (pullSL (D.stdForms j.1.1 m) (G₀ * j.1.2 * D.g j.1.1)⁻¹).eval (emb p))) ∧
       ∀ p, p ∈ upperHalf → ∃ f, f ≠ m ∧
         0 < (pullSL (D.stdForms j.1.1 f) (G₀ * j.1.2 * D.g j.1.1)⁻¹).eval (emb p) := by
-  obtain ⟨⟨ψ, hψ0, hpvψ⟩, hform, hdet⟩ := D.placed_link_data hC
-  have hpv' : ∀ i k x, x ≠ k → ∃ d : ℂ, linSL (D.pair i k) (D.vtx (i, x)) =
-      d • D.vtx ((D.partner i k).1, D.perm i k x) ∧
-        d ^ 2 * ψ ((D.partner i k).1, D.perm i k x) = ψ (i, x) := fun i k x hx => by
-    obtain ⟨d, -, h1, h2⟩ := hpvψ i k x hx; exact ⟨d, h1, h2⟩
+  obtain ⟨hpv0, hform, hdet⟩ := D.placed_vertex_data hC
+  have hpv : ∀ i k x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (D.pair i k) (D.vtx (i, x)) =
+      d • D.vtx ((D.partner i k).1, D.perm i k x) := fun i k x hx => by
+    obtain ⟨d, hd, h1, -⟩ := hpv0 i k x hx; exact ⟨d, hd, h1⟩
   have hor0 : ∀ (i : Fin n) (H : SL2C) (m : Fin 4) (μ : ℂ), μ ≠ 0 →
       linSL H (D.vtx (i, m)) = (μ, 0) →
       0 < cross (shadow (linSL H (D.vtx (i, (linkCorners m).2.1))) -
@@ -68,7 +67,7 @@ theorem placed_cusp_chart {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D
   have hg₀ : linSL (G₀ * h) (D.vtx (i, m)) = (μ₀, 0) := by rw [linSL_mul, hG₀]
   have hinf : ∀ k : LinkIdx D.toGluing D.pair (i, m), ∃ μ : ℂ, μ ≠ 0 ∧
       linSL (G₀ * h * k.1.2) (D.vtx (k.1.1.1, k.1.1.2)) = (μ, 0) :=
-    fun k => link_cusp_inf D.vtx (G₀ * h) ψ hψ0 hpv' hμ₀ hg₀ k
+    fun k => link_cusp_inf D.vtx (G₀ * h) hpv hμ₀ hg₀ k
   refine ⟨G₀, fun k => pullSL (D.stdForms k.1.1.1 k.1.1.2) (G₀ * h * k.1.2 * D.g k.1.1.1)⁻¹,
     fun k => ?_, fun k => ?_, fun k p hp => ?_, fun p _ => ?_, fun p _ => ?_⟩
   · obtain ⟨μ, hμ, hμk⟩ := hinf k

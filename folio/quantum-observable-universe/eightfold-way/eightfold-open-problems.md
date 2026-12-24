@@ -34,7 +34,7 @@ the list cannot silently break the pointers.
 | Flavour vs. colour ($\mathrm{SU}(3)_{\mathrm{f}}$ vs. $\mathrm{SU}(3)_{\mathrm{c}}$) | **shared**: one $W$ serves both roles; $\mathrm{SU}(3)_{\mathrm{f}}$ is approximate and an exact flavour object is Open \cite{greenberg1964} | item *Flavour versus colour separation* |
 | Gell-Mann–Okubo has no discriminating power | **proved**: $4m_K^2 - 3m_\eta^2 - m_\pi^2 = 0$ identically for *any* first-order octet breaking | [meson mass splitting](#rem:meson-mass-splitting) |
 | :refterm[Meson]{#categorical-meson} mass splitting; the GMO **deviation** | **partially resolved** (sign), **open** (magnitude): rational quantum Casimir gives $(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q-1)/(q+1))^2$ (**proved**, matching both meson $+$ and baryon $-$ signs at $q_0$), but accounts for only $1.21\%$ of the $6.43\%$ meson deviation; $\eta$--$\eta'$ mixing remains open | [meson mass splitting](#rem:meson-mass-splitting), item *The Gell-Mann--Okubo deviation* |
-| Spin–flavour–colour selection of the Young symmetriser | **reduced to two labelled inputs**: given Fermi statistics and a colour singlet, the spin $\otimes$ flavour factor is forced symmetric, and at $N_c = 3$ the colour singlet is unique up to scale (**proved**). **Open**: deriving either input from the braid structure; the Cauchy pairing of spin $3/2$ with the decuplet stays cited | item *Spin--flavour--colour selection rule* |
+| Spin–flavour–colour selection of the Young symmetriser | **reduced to two labelled inputs**: given Fermi statistics and a colour singlet, the spin $\otimes$ flavour factor is forced symmetric, at $N_c = 3$ the colour singlet is unique up to scale, and symmetry of the spin $\otimes$ flavour factor pairs spin $3/2$ with the decuplet and spin $1/2$ with the octet (**proved**). **Open**: deriving either input from the braid structure | item *Spin--flavour--colour selection rule* |
 | Truncation ("freeze-out") mechanism | **open**: heuristic, no derivation; the Müger-centre reading is excluded at generic $q$ and gives only $\mathrm{SU}(2)$ at $q \to 1$ | item *Truncation mechanism* |
 | Three generations | **superseded as the generation assignment** ([named choice](#sec:introduction-named-choices) N5): the charged leptons are the even ladder $T(2,2g)$, $g = 1,2,3$, and the count of three is proved on that ladder (*Conditional* on null-homologous components). The odd-winding filter $n \in \{3,5,7\}$ from an essential Seifert boundary (former N39, retired) is kept below as a record of the earlier route; it feeds nothing current | item *Three generations* |
 
@@ -370,10 +370,12 @@ Gell-Mann--Nishijima relation.
    simultaneous permutation (Fermi statistics) and the colour factor $\chi$ is
    a nonzero colour singlet, then $\varphi$ is symmetric;
    at $N_c = 3$ the colour-singlet
-   channel is one-dimensional, spanned by the determinant.  What remains open is exactly the two
-   inputs --- Fermi statistics and colour antisymmetry are not derived from the
-   braid structure --- together with the cited Cauchy decomposition that pairs
-   spin $3/2$ with the decuplet ($4 \cdot 10 + 2 \cdot 8 + 0 \cdot 1 = 56$).
+   channel is one-dimensional, spanned by the determinant.  A symmetric
+   spin--flavour factor pairs spin $3/2$ with the decuplet and spin $1/2$ with
+   the octet ($4 \cdot 10 + 2 \cdot 8 + 0 \cdot 1 = 56$), by
+   [the Cauchy decomposition](#prop:cauchy-decomposition).  What remains open is
+   exactly the two inputs: Fermi statistics and colour antisymmetry are not
+   derived from the braid structure.
 
    **This item is where item 4's discriminator lives.**  Item 4 asks
    what separates flavour from colour and shows that no invariant of

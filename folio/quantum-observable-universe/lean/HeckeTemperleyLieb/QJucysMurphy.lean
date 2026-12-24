@@ -975,17 +975,18 @@ theorem barSymJMSum_rhoTriv :
 
 end EigenvalueGrounding
 
-/-- **`(2,1)` eigenvalue** (sorry-free, over `ℝ`): `ρ_{(2,1)}(L_1) = diag(q², q⁻²)`.
+/-- **`(2,1)` eigenvalue** (sorry-free, over any commutative ring with `q` and `q² + 1` units): `ρ_{(2,1)}(L_1) = diag(q², q⁻²)`.
 `L_1 = σ_0²` and `ρ_{(2,1)}(σ_0) = S0 = diag(q, −q⁻¹)`, so `ρ_{(2,1)}(L_1) = S0² = diag(q², q⁻²)`.
 The diagonal entries are `q^{2·(+1)}` and `q^{2·(−1)}`: the two SYT of `(2,1)` whose cell holding
 entry `2` has content `+1` (row-sharing) resp. `−1` (column-sharing).  This is the first
 *genuinely 2-dimensional* witness of the `q^{2c}` convention.  Ref: [ram1997] Thm 4.1. -/
-theorem qJM_seminormalRep21_one (q : ℝ) (hq : q ≠ 0) :
-    LinearMap.toMatrixAlgEquiv' (seminormalRep21 q hq (qJM ℝ q q⁻¹ 2 1))
-      = !![q ^ 2, 0; 0, (q⁻¹) ^ 2] := by
-  have h1 : qJM ℝ q q⁻¹ 2 1 = σ ℝ q q⁻¹ 2 0 * σ ℝ q q⁻¹ 2 0 :=
-    qJM_one ℝ q q⁻¹ 2 (by norm_num)
-  rw [h1, map_mul, seminormalRep21_σ0 q hq, T0, ← map_mul,
+theorem qJM_seminormalRep21_one {R : Type*} [CommRing R] (q qi : R)
+    (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1)) :
+    LinearMap.toMatrixAlgEquiv' (seminormalRep21 q qi hq h2 (qJM R q qi 2 1))
+      = !![q ^ 2, 0; 0, qi ^ 2] := by
+  have h1 : qJM R q qi 2 1 = σ R q qi 2 0 * σ R q qi 2 0 :=
+    qJM_one R q qi 2 (by norm_num)
+  rw [h1, map_mul, seminormalRep21_σ0 q qi hq h2, T0, ← map_mul,
     LinearMap.toMatrixAlgEquiv'_toLinAlgEquiv']
   ext i j
   fin_cases i <;> fin_cases j <;>

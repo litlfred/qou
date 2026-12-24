@@ -18,8 +18,4 @@ $$
 
 *Here, $\mu_\lambda$ is the $q$-Laplacian eigenvalue and $c_{\lambda\lambda'}$ is the coupling determined by the atom observables.*
 
-*A regime switch occurs at $(Z, N)$ values where $c_{\lambda\lambda'} \to 0$. The PSD block drops from rank 2 to rank 1, the active-constraint set of the SDP jumps, and the atom's density matrix loses coherence between $\lambda$ and $\lambda'$.*
-
-$\square$
-
-The SDP is solved numerically, with a scalar-LP fallback.
+*A regime switch is a value of $(Z, N)$ where $c_{\lambda\lambda'} = 0$. There the block is diagonal, so the condition splits into two scalar ones, $\mu_\lambda - y_0 - y_\lambda \geq 0$ and $\mu_{\lambda'} - y_0 - y_{\lambda'} \geq 0$, and $\lambda$ and $\lambda'$ are no longer coupled. The rank of the block drops to $1$ at a different place, where $c_{\lambda\lambda'}^2$ equals the product of the two diagonal entries and they are not both zero.*
