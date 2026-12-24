@@ -22,54 +22,6 @@
       "title": "Quantum 6j symbols at a root of unity: pentagon and orthogonality over commutative rings"
     },
     {
-      "@id": "./claude-aether-statements-2026-12-24/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-aether-statements-2026-12-24/_build-record.json"
-      },
-      "slug": "claude-aether-statements-2026-12-24",
-      "branch": "claude/aether-statements-2026-12-24",
-      "commit": "8327e40b90d34f960c320fce58bf94cea1566be2",
-      "builtAt": "2026-12-24T04:14:12Z",
-      "pr": 18639,
-      "title": "Correct two statements about the aether parameter"
-    },
-    {
-      "@id": "./claude-photon-polarization-2026-12-24/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-photon-polarization-2026-12-24/_build-record.json"
-      },
-      "slug": "claude-photon-polarization-2026-12-24",
-      "branch": "claude/photon-polarization-2026-12-24",
-      "commit": "c24e472192a32c2f0935902994d04eabf0b1984a",
-      "builtAt": "2026-12-24T04:11:26Z",
-      "pr": 18640,
-      "title": "The polarisation of a photon: eigenlines on the two-dimensional block, proved"
-    },
-    {
-      "@id": "./claude-project-thread-6o5ijh/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
-      },
-      "slug": "claude-project-thread-6o5ijh",
-      "branch": "claude/project-thread-6o5ijh",
-      "commit": "458bbbfe99f795c15314fe00f2131261b755b6c1",
-      "builtAt": "2026-12-24T03:19:20Z",
-      "pr": 18579,
-      "title": "Seven results over a commutative ring, and reasons for the files that keep a field"
-    },
-    {
       "@id": "./claude-homological-shell-evidence/",
       "@type": [
         "prov:Entity",

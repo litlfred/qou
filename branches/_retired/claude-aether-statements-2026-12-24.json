@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-aether-statements-2026-12-24",
+  "branch": "claude/aether-statements-2026-12-24",
+  "pr": 18639,
+  "prClosedAt": "2026-12-24T07:32:19Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-24T04:14:12Z",
+    "commit": "8327e40b90d34f960c320fce58bf94cea1566be2",
+    "base": "a48d465dbccf4581033174d263b444b1d9aa62a2",
+    "builder": "agent"
+  }
+}

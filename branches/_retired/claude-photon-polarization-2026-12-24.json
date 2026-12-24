@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-photon-polarization-2026-12-24",
+  "branch": "claude/photon-polarization-2026-12-24",
+  "pr": 18640,
+  "prClosedAt": "2026-12-24T07:33:28Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-24T04:11:26Z",
+    "commit": "c24e472192a32c2f0935902994d04eabf0b1984a",
+    "base": "a48d465dbccf4581033174d263b444b1d9aa62a2",
+    "builder": "agent"
+  }
+}
