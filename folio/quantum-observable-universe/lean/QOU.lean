@@ -12534,3 +12534,4 @@ import QOU.StandardModel.BringCurvePMNSClosure
 import QOU.StandardModel.NeutronLifetimePathwayAClosure
 import QOU.Nuclear.SuperheavyMagicAndChargeRadii
 import QOU.StandardModel.MuonLeptonRadiativeBridge
+import QOU.StandardModel.NTableWave4F16F6F2F19N63Closures
