@@ -12483,3 +12483,4 @@ import QOU.Core.ProtonMassSpectralActionBridge
 import QOU.StandardModel.JointVolumeCartanF8Bridge
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.BringCurveCKMHierarchy
+import QOU.Nuclear.CantedIsovectorRmfBindingCollapse
