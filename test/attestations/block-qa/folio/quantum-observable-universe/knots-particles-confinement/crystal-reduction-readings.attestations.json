@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/crystal-reduction-readings",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/crystal-reduction-readings"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e932ab5a5213",
+          "ts": "69f2dfe6c56a",
+          "lean": "93d7a81f94d5",
+          "lean_statement": "32b5fac78280"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane1-crystal-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "c4b5365791d328b6d74eeb9ffcd5d9caa1857187",
+        "evidence": "Lean QOU.BraidKnot.CrystalReduction.crystal_reduction_readings = not_strictReading + looseReading",
+        "notes": "Read statement, proof and Lean. Item 1 = not_strictReading: StrictReading asks a rule r(k,a), every normal form (IsNF: run k has length <= k) spells a path of defined f-tilde operators from the empty partition (Follows), and every restricted partition is reached; refuted for e not in {1,2,4} by the residues of (2) and (1,1), contents {2,-1} vs {1,-2}, as in the proof. Item 2 = looseReading (e != 1): a map onto restricted partitions with each run an f-tilde; the proof's two facts are exists_low_add and Adds.row_le_nodes."
+      }
+    ]
+  }
+}
