@@ -1,8 +1,8 @@
 {
   "engine": "python-flint-arb+mpmath+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T23:02:46.832803+00:00",
-  "commitSha": "42f36b149358ba102d3d7b5f3e7903b5a36c553d",
+  "computedAt": "2026-12-24T23:26:59.937007+00:00",
+  "commitSha": "c36e108663b772857888c542aaff63a8269256b6",
   "assertions": [
     {
       "name": "stage_t2_symbolic_n44_and_n69_zero_defects",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 63,
+  "durationMs": 56,
   "computation": "n44-n69-algebraic-closures",
   "scriptFile": "n44_n69_algebraic_closures_probe.py",
-  "scriptHash": "70eb42996de8",
-  "scriptCommitSha": "42f36b149358ba102d3d7b5f3e7903b5a36c553d",
+  "scriptHash": "42322b266f29",
+  "scriptCommitSha": "c36e108663b772857888c542aaff63a8269256b6",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
