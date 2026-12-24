@@ -12536,3 +12536,4 @@ import QOU.Nuclear.SuperheavyMagicAndChargeRadii
 import QOU.StandardModel.MuonLeptonRadiativeBridge
 import QOU.StandardModel.NTableRootReductionN70F18Bridge
 import QOU.StandardModel.BringCurveCPAndHeavyQuarkBridge
+import QOU.StandardModel.NTableWave4F16F6F2F19N63Closures
