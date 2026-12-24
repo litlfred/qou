@@ -25,11 +25,14 @@ The last two results hold for any operator on words, not only for braid operator
 * `not_commute_of_release`: an operator with different eigenvalues on a state and on its raised partner
   does not commute with the raising operator.
 
-Creating a pair of strands evades the first obstruction:
+Add a pair `c₀₁ e₀e₁ + c₁₀ e₁e₀` beside the neutron word `011`, and cross the third strand with the first
+strand of the pair. The total content is unchanged, so the first obstruction does not apply:
 
-* `emission_amplitude`: add a pair `c₀₁ e₀e₁ + c₁₀ e₁e₀` beside the neutron word `011` and cross the third strand
-  with the first strand of the pair. The amplitude to the proton word `010` beside `11` is `c₀₁`. The
-  total content is unchanged; the pair carries the difference.
+* `emission_amplitude`: by position, the amplitude to `010` beside `11` is `c₀₁`. This term only swaps
+  the two strands: the strand of the pair with letter `0` takes the third place, and no strand changes its letter.
+* `emission_tracked_pos`, `emission_tracked_neg`: following the strands instead, the third strand of the neutron
+  changes its letter from `1` to `0` with amplitude `0` at the crossing `σ` and `−(q − qi) c₀₁` at the crossing
+  `σ − (q − qi) = σ⁻¹`. This is the charged part of a crossing in `QOU/Confinement/ChargedCurrentW.lean`.
 
 Not claimed: that this pair is an electron and an antineutrino, that the term enters the evolution, or
 that any energy is released.
@@ -104,7 +107,8 @@ theorem not_commute_of_release [NoZeroDivisors R] {n : ℕ} (T E : Module.End R 
 def neutronPair (c₀₁ c₁₀ : R) : Tensor R 2 5 := fun a =>
   if a = ![0, 1, 1, 0, 1] then c₀₁ else if a = ![0, 1, 1, 1, 0] then c₁₀ else 0
 
-/-- **Pair creation and one crossing give a transition**, with amplitude the pair coefficient. -/
+/-- **The swap term**: by position, the proton word appears with the coefficient of the pair. No strand changes
+its letter. -/
 theorem emission_amplitude (q qi c₀₁ c₁₀ : R) :
     braidEnd q qi (2 : Fin 4) (neutronPair c₀₁ c₁₀) ![0, 1, 0, 1, 1] = c₀₁ := by
   have e : (![0, 1, 0, 1, 1] : Fin 5 → Fin 2) ∘ Equiv.swap (2 : Fin 4).castSucc (2 : Fin 4).succ
@@ -115,5 +119,28 @@ theorem emission_amplitude (q qi c₀₁ c₁₀ : R) :
       = (![0, 1, 0, 1, 1] : Fin 5 → Fin 2) (2 : Fin 4).succ := by decide
   rw [braidEnd_apply_word, e, if_neg h3]
   simp [neutronPair, h1, h2]
+
+/-- **The crossing `σ` does not change the letter of the neutron's strand.** After the crossing that strand is in
+the fourth place, so a change of its letter to `0` leaves the word `01101`. -/
+theorem emission_tracked_pos (q qi c₀₁ c₁₀ : R) :
+    braidEnd q qi (2 : Fin 4) (neutronPair c₀₁ c₁₀) ![0, 1, 1, 0, 1] = 0 := by
+  have e : (![0, 1, 1, 0, 1] : Fin 5 → Fin 2) ∘ Equiv.swap (2 : Fin 4).castSucc (2 : Fin 4).succ
+      = ![0, 1, 0, 1, 1] := by decide
+  have h1 : (![0, 1, 0, 1, 1] : Fin 5 → Fin 2) ≠ ![0, 1, 1, 0, 1] := by decide
+  have h2 : (![0, 1, 0, 1, 1] : Fin 5 → Fin 2) ≠ ![0, 1, 1, 1, 0] := by decide
+  have h3 : ¬ (![0, 1, 1, 0, 1] : Fin 5 → Fin 2) (2 : Fin 4).castSucc
+      = (![0, 1, 1, 0, 1] : Fin 5 → Fin 2) (2 : Fin 4).succ := by decide
+  have h4 : ¬ (![0, 1, 1, 0, 1] : Fin 5 → Fin 2) (2 : Fin 4).castSucc
+      < (![0, 1, 1, 0, 1] : Fin 5 → Fin 2) (2 : Fin 4).succ := by decide
+  rw [braidEnd_apply_word, e, if_neg h3, if_neg h4]
+  simp [neutronPair, h1, h2]
+
+/-- **The inverse crossing changes the letter of the neutron's strand**, with amplitude `−(q − qi) c₀₁`. -/
+theorem emission_tracked_neg (q qi c₀₁ c₁₀ : R) :
+    (braidEnd q qi (2 : Fin 4) - (q - qi) • 1) (neutronPair c₀₁ c₁₀) ![0, 1, 1, 0, 1]
+      = -((q - qi) * c₀₁) := by
+  rw [LinearMap.sub_apply, Pi.sub_apply, emission_tracked_pos, LinearMap.smul_apply, Module.End.one_apply,
+    Pi.smul_apply, smul_eq_mul]
+  simp [neutronPair]
 
 end QOU.SchurWeyl.BraidNoBetaTransition
