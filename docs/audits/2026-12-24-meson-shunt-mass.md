@@ -45,6 +45,29 @@ it, in the data the mass reads.* The mass reads three things, so the rule has th
 **Independence.** The first kind of rule keeps every first-generation mass and realises every value of the kaon-to-pion
 ratio (`ratio_independent`). So the definitions do not determine the ratio. Read as written, they give 1.
 
+## 0b. The braid tower and its levels
+
+litlfred, 2026-12-24: *"Are you working with all strands on the q-tower? Generations seen on level?"* Section 0 used only the
+two-strand word. The tower `H_1 ⊂ H_2 ⊂ …` with its one Markov trace follows from the braiding, so it belongs to the
+derived structure. Lean: `QOU/EightfoldWay/GenerationTowerLevel.lean`, on the repository's `MarkovTrace`, sorry-free, same axioms.
+Write `h = q - q⁻¹` and `w = 1 + h z = tr(σ_0²)`, the trace of the meson word.
+
+| Reading of "level `k`" | What it does | Exact consequence |
+|---|---|---|
+| A strand's level: it is wrapped once around all `k` strands below it (Jucys–Murphy element) | Multiplies the trace of *everything* below by `w`, whatever is there (`tr_wrap`) | `tr = w^k` (`tr_murphy`), so every step between levels has the same ratio `w` (`level_ratio_constant`) |
+| Full twists on the same two strands, as in the lepton rule *linking number = generation* | A two-term recurrence | `M_{g+2} = (h² + 2) M_{g+1} - M_g` (`twist_ladder`) |
+| The recursive brane tower `A_{n+1} = T(A_n)`, where a level adds differentials | Nothing, for a mass read at the level below | New elements have mass zero (`tangent_level_unseen`) |
+
+**So section 0 needs one correction.** No definition says that a generation is a level, but the tower already supplies an action for
+a level. The missing statement is therefore shorter: *which level a strand of generation `g` has*. With it, nothing is free.
+
+**What it would imply.** Take the pion as level 1 and the kaon as level 2, and read the mass as the trace. At the calibrated
+`q₀` the kaon-to-pion ratio is then `w = 1.128` on the first reading and `1.157` on the second. Both tend to 1 as `q → 1`. The first has two
+more consequences: a strand of level 2 needs a third strand in the kaon, against the rule of one strand per constituent (N26), and
+nothing in the tower stops at three levels. Comparison: the measured ratio of the charged masses is 3.54, so neither reading
+gives it while the mass is the trace. An energy operator that reads the level differently is not excluded, but the postulates do not select
+one (`chain.md`, section 3).
+
 ## Literature
 
 - Gell-Mann, Oakes, Renner 1968: the squared meson mass is linear in the quark masses at leading order.

@@ -2633,6 +2633,7 @@ import QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents
 import QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords
 import QOU.EightfoldWay.GellMannOkuboIdentity
 import QOU.EightfoldWay.GellMannOkuboSecondOrder
+import QOU.EightfoldWay.GenerationTowerLevel
 import QOU.EightfoldWay.HeatKernelBetaSignReflectionPositivityAndFramingV3
 import QOU.EightfoldWay.HeckeMarkovWenzlConjectureBridges
 import QOU.EightfoldWay.HeckeSignChannelIsFermi
