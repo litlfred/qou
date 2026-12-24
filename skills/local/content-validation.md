@@ -34,9 +34,6 @@ bun run scripts/run-validate.ts folio/quantum-observable-universe
 
 # TeX in one .md file, after every edit of that file
 bun run folio-assistant-sci/pipeline/validate-tex.ts --file <block>.md
-
-# Old lean.decl shape to lean.ref, first thing after a rebase or merge
-bun run cat-harness-tools/pipeline/migrate-lean-refs.ts
 ```
 
 | Sci skill | qou |

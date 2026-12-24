@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Two regular ideal tetrahedra: the $4_1$ gluing equations reduce to $w^2 - w + 1 = 0$ and the volume is $2\\,\\mathrm{Cl}_2(\\pi/3)$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ideal-gluing-presentation",
     "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity",
     "papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading"
   ],

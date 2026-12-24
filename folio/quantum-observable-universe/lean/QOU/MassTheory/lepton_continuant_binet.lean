@@ -1,5 +1,5 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -20,7 +20,7 @@ readout of `H₂(q)`, which is what answers the natural objection "use the
 Markov trace instead".  The positivity invariant that closes the one
 remaining escape lives in the companion
 `QOU.Archimedean.lepton_continuant_positivity`, split out per the §7c
-base-ring wall: this file is pure `[Field K]` algebra, that one needs an
+base-ring wall: this file is pure commutative-ring algebra, that one needs an
 *order*.
 
 ## 1. The Binet closed form
@@ -60,16 +60,16 @@ term, or a Higgs-coupling route where `n` enters through linking with
 
 namespace QOU.Archimedean
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- The Morgan–Voyce continuant evaluated in a field at the Hecke
+/-- The Morgan–Voyce continuant evaluated in a commutative ring at the Hecke
 parameter `h = q − q⁻¹`: `b 0 = 0`, `b 1 = 1`,
-`b (n+2) = h · b (n+1) + b n`.  This is the field-valued twin of
+`b (n+2) = h · b (n+1) + b n`.  This is the ring-valued twin of
 `morganVoyceB : ℕ → Polynomial ℤ`. -/
-def morganVoyceBK (q : K) : ℕ → K
+noncomputable def morganVoyceBK (q : K) : ℕ → K
   | 0 => 0
   | 1 => 1
-  | (n + 2) => (q - q⁻¹) * morganVoyceBK q (n + 1) + morganVoyceBK q n
+  | (n + 2) => (q - Ring.inverse q) * morganVoyceBK q (n + 1) + morganVoyceBK q n
 
 @[simp] lemma morganVoyceBK_zero (q : K) : morganVoyceBK q 0 = 0 := rfl
 
@@ -77,35 +77,35 @@ def morganVoyceBK (q : K) : ℕ → K
 
 lemma morganVoyceBK_succ_succ (q : K) (n : ℕ) :
     morganVoyceBK q (n + 2)
-      = (q - q⁻¹) * morganVoyceBK q (n + 1) + morganVoyceBK q n := rfl
+      = (q - Ring.inverse q) * morganVoyceBK q (n + 1) + morganVoyceBK q n := rfl
 
 /-- **Binet closed form for the Morgan–Voyce continuant.**
 
-`b_n · (q + q⁻¹) = qⁿ − (−1)ⁿ (q⁻¹)ⁿ`, for any `q ≠ 0` in a field.
+`b_n · (q + q⁻¹) = qⁿ − (−1)ⁿ q⁻¹ⁿ`, for any unit `q`.
 
 The two roots of `x² − (q − q⁻¹)x − 1` are `q` and `−q⁻¹`; this is the
 resulting Binet formula.  Its content is that the continuant is
 geometric with ratio `q` up to an alternating remainder of size
 `q⁻ⁿ` — the fact that makes `net` log-linear in the winding number. -/
-theorem morganVoyceBK_binet (q : K) (hq : q ≠ 0) (n : ℕ) :
-    morganVoyceBK q n * (q + q⁻¹) = q ^ n - (-1 : K) ^ n * (q⁻¹) ^ n := by
+theorem morganVoyceBK_binet (q : K) (hq : IsUnit q) (n : ℕ) :
+    morganVoyceBK q n * (q + Ring.inverse q) = q ^ n - (-1 : K) ^ n * Ring.inverse q ^ n := by
   induction n using Nat.twoStepInduction with
   | zero => simp
   | one => simp
   | more n ih ih' =>
       rw [morganVoyceBK_succ_succ]
       have expand :
-          ((q - q⁻¹) * morganVoyceBK q (n + 1) + morganVoyceBK q n) * (q + q⁻¹)
-            = (q - q⁻¹) * (morganVoyceBK q (n + 1) * (q + q⁻¹))
-              + morganVoyceBK q n * (q + q⁻¹) := by ring
+          ((q - Ring.inverse q) * morganVoyceBK q (n + 1) + morganVoyceBK q n) * (q + Ring.inverse q)
+            = (q - Ring.inverse q) * (morganVoyceBK q (n + 1) * (q + Ring.inverse q))
+              + morganVoyceBK q n * (q + Ring.inverse q) := by ring
       rw [expand, ih', ih]
       simp only [pow_succ]
-      field_simp
-      ring
+      linear_combination
+        ((-1 : K) ^ n * Ring.inverse q ^ n - q ^ n) * Ring.mul_inverse_cancel _ hq
 
 /-- The net normal-form coefficient `net(T(2,n)) = a_n + b_n = b_{n-1} + b_n`,
-field-valued twin of `netCoeff`. -/
-def netK (q : K) (n : ℕ) : K := morganVoyceBK q n + morganVoyceBK q (n + 1)
+ring-valued twin of `netCoeff`. -/
+noncomputable def netK (q : K) (n : ℕ) : K := morganVoyceBK q n + morganVoyceBK q (n + 1)
 
 /-- **Ratio rigidity of the multiplicative bridge class.**
 
@@ -122,13 +122,14 @@ at the substrate `q₀` — so reproducing the observed 12.3× drop demands
 `p ≈ 667`, and `p` grows like `q²ⁿ` for any further generation. -/
 theorem mass_ratio_rigidity (C g : K) (p n : ℕ) (net m : ℕ → K)
     (hm : ∀ k, m k = C * g ^ k * (net k) ^ p)
-    (hC : C ≠ 0) (hg : g ≠ 0) (hnet : net n ≠ 0) :
-    m (n + 2) / m n = g ^ 2 * (net (n + 2) / net n) ^ p := by
-  rw [hm, hm, div_pow]
-  have hCg : C * g ^ n ≠ 0 := mul_ne_zero hC (pow_ne_zero _ hg)
-  have hnp : (net n) ^ p ≠ 0 := pow_ne_zero _ hnet
-  field_simp
-  ring
+    (hC : IsUnit C) (hg : IsUnit g) (hnet : IsUnit (net n)) :
+    m (n + 2) * Ring.inverse (m n) = g ^ 2 * (net (n + 2) * Ring.inverse (net n)) ^ p := by
+  have hu : IsUnit (m n) := by
+    rw [hm]
+    exact (hC.mul (hg.pow n)).mul (hnet.pow p)
+  have e := Ring.mul_inverse_cancel _ (hnet.pow p)
+  rw [eq_comm, Ring.eq_mul_inverse_iff_mul_eq _ _ _ hu, hm, hm, mul_pow, Ring.inverse_pow]
+  linear_combination C * g ^ (n + 2) * net (n + 2) ^ p * e
 
 /-! ## 3. The exclusion is not about `net` — it is about `H₂(q)` being two-dimensional
 
@@ -160,7 +161,7 @@ not work" to "no `H₂(q)`-linear readout can work".
 With `α = φ(1)` and `β = φ(σ₀)`, this is `φ(σ₀^(n+1))`, since
 `NF(σ₀^(n+1)) = b_n · 1 + b_{n+1} · σ₀`.  The index is the *lower*
 continuant index, so winding `w` corresponds to `n = w - 1`. -/
-def linFunctionalK (α β q : K) (n : ℕ) : K :=
+noncomputable def linFunctionalK (α β q : K) (n : ℕ) : K :=
   α * morganVoyceBK q n + β * morganVoyceBK q (n + 1)
 
 /-- `net` is the linear functional with both coefficients `1`. -/
@@ -181,14 +182,14 @@ The whole two-parameter family therefore has the *same* two-term shape
 as `net`: one component growing like `qⁿ`, one decaying like `q⁻ⁿ`.
 Changing the readout only re-weights the two amplitudes; it cannot
 introduce a third scale, because there is no third basis element. -/
-theorem linFunctionalK_binet (α β q : K) (hq : q ≠ 0) (n : ℕ) :
-    linFunctionalK α β q n * (q + q⁻¹)
+theorem linFunctionalK_binet (α β q : K) (hq : IsUnit q) (n : ℕ) :
+    linFunctionalK α β q n * (q + Ring.inverse q)
       = (α + β * q) * q ^ n
-        - (-1 : K) ^ n * ((α - β * q⁻¹) * (q⁻¹) ^ n) := by
+        - (-1 : K) ^ n * ((α - β * Ring.inverse q) * Ring.inverse q ^ n) := by
   have expand :
-      (α * morganVoyceBK q n + β * morganVoyceBK q (n + 1)) * (q + q⁻¹)
-        = α * (morganVoyceBK q n * (q + q⁻¹))
-          + β * (morganVoyceBK q (n + 1) * (q + q⁻¹)) := by ring
+      (α * morganVoyceBK q n + β * morganVoyceBK q (n + 1)) * (q + Ring.inverse q)
+        = α * (morganVoyceBK q n * (q + Ring.inverse q))
+          + β * (morganVoyceBK q (n + 1) * (q + Ring.inverse q)) := by ring
   rw [linFunctionalK, expand, morganVoyceBK_binet q hq n,
       morganVoyceBK_binet q hq (n + 1)]
   simp only [pow_succ]
@@ -211,22 +212,23 @@ probe discipline).  Composed with `mass_ratio_rigidity`, it excludes
 `net`: the observed lepton tower is log-concave (log-increments 5.332
 then 2.822), while every member of this family is log-linear up to
 `O(q⁻²ⁿ)`. -/
-theorem linFunctionalK_two_step (α β q : K) (hq : q ≠ 0)
-    (hqq : q + q⁻¹ ≠ 0) (n : ℕ) :
+theorem linFunctionalK_two_step (α β q : K) (hq : IsUnit q)
+    (hqq : q + Ring.inverse q ∈ nonZeroDivisors K) (n : ℕ) :
     linFunctionalK α β q (n + 2)
       = q ^ 2 * linFunctionalK α β q n
-        + (-1 : K) ^ n * ((q - q⁻¹) * ((α - β * q⁻¹) * (q⁻¹) ^ n)) := by
+        + (-1 : K) ^ n * ((q - Ring.inverse q) * ((α - β * Ring.inverse q) * Ring.inverse q ^ n)) := by
   have h0 := linFunctionalK_binet α β q hq n
   have h2 := linFunctionalK_binet α β q hq (n + 2)
-  refine mul_right_cancel₀ hqq ?_
+  refine sub_eq_zero.mp ((mul_right_mem_nonZeroDivisors_eq_zero_iff hqq).mp ?_)
+  rw [sub_mul, sub_eq_zero]
   rw [h2]
   have expand :
       (q ^ 2 * linFunctionalK α β q n
-          + (-1 : K) ^ n * ((q - q⁻¹) * ((α - β * q⁻¹) * (q⁻¹) ^ n)))
-        * (q + q⁻¹)
-        = q ^ 2 * (linFunctionalK α β q n * (q + q⁻¹))
+          + (-1 : K) ^ n * ((q - Ring.inverse q) * ((α - β * Ring.inverse q) * Ring.inverse q ^ n)))
+        * (q + Ring.inverse q)
+        = q ^ 2 * (linFunctionalK α β q n * (q + Ring.inverse q))
           + (-1 : K) ^ n
-            * ((q - q⁻¹) * (q + q⁻¹) * ((α - β * q⁻¹) * (q⁻¹) ^ n)) := by
+            * ((q - Ring.inverse q) * (q + Ring.inverse q) * ((α - β * Ring.inverse q) * Ring.inverse q ^ n)) := by
     ring
   rw [expand, h0]
   simp only [pow_add]
@@ -240,10 +242,10 @@ recursion then becomes *exactly* geometric with ratio `q²` — no
 remainder at all, hence still log-linear.  So the one direction in the
 family that could have behaved differently is the most rigid of all:
 there is no member with a bent tower. -/
-theorem linFunctionalK_exactly_geometric (β q : K) (hq : q ≠ 0)
-    (hqq : q + q⁻¹ ≠ 0) (n : ℕ) :
-    linFunctionalK (β * q⁻¹) β q (n + 2)
-      = q ^ 2 * linFunctionalK (β * q⁻¹) β q n := by
+theorem linFunctionalK_exactly_geometric (β q : K) (hq : IsUnit q)
+    (hqq : q + Ring.inverse q ∈ nonZeroDivisors K) (n : ℕ) :
+    linFunctionalK (β * Ring.inverse q) β q (n + 2)
+      = q ^ 2 * linFunctionalK (β * Ring.inverse q) β q n := by
   rw [linFunctionalK_two_step _ _ q hq hqq n, sub_self, zero_mul, mul_zero,
     mul_zero, add_zero]
 

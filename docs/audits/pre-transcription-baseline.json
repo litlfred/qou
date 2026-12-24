@@ -4177,6 +4177,9 @@
   "QOU/Observations/MobiusLeadingCancellation.lean": {
    "stage": 3
   },
+  "QOU/Observations/PhotonPolarisationCount.lean": {
+   "stage": 3
+  },
   "QOU/Observations/QCltCut.lean": {
    "stage": 4
   },

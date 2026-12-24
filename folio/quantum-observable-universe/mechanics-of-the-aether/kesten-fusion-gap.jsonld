@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The Kesten gap of the fusion half-line is the quantum pressure",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kesten-amenability",
     "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
     "papers/quantum-observable-universe/blocks/rem-fusion-graph-reeb-laplacian"
   ],

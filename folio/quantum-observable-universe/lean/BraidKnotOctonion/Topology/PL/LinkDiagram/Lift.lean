@@ -111,7 +111,7 @@ lemma Fits.meet (hf : D.Fits A ε h) {v w : V} (hvw : v ≠ w) {z : Fin 3 → �
     rw [next_c hx] at h1; rw [next_a hx] at h2; exact hf.not_meet hx h2 h1
 
 /-- **The lifted edges close up to a link.** -/
-theorem edgeSystem_lift (hf : D.Fits A ε h) : EdgeSystem (D.lift h) (fun v => D.lift h (D.next A v)) :=
+theorem edgeSystem_lift (hf : D.Fits A ε h) : EdgeSystem ℝ (D.lift h) (fun v => D.lift h (D.next A v)) :=
   EdgeSystem.of_closed (fun v e => edge_ne (D := D) (A := A) v (congrArg pr e))
     (fun v w hvw z h1 h2 => by
       rcases hf.meet hvw h1 h2 with ⟨e, e'⟩ | ⟨e, e'⟩
