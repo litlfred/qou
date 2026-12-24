@@ -1,12 +1,11 @@
 ---
 # qou-hvfr
-$schema: bean/1.0.0
 title: Prove the Frobenius formula (2.6) for the algebra H^r_{m,n}(q), and Halverson 1995 Theorems 3.5 and 1.4
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T10:21:00Z
-updated_at: 2026-12-24T01:04:26Z
+updated_at: 2026-12-24T08:23:27Z
 parent: qou-pcit
 ---
 
@@ -31,3 +30,8 @@ Theorems 1.4 and 3.5 are Lean theorems with no hypothesis for (2.6), stated as g
 
 ## 2026-12-24 01:05Z claimed
 Claimed by 'Prove Saito's PBW crystal theorem' (also in ALLOCATION.md). Lean only, new files only: the Frobenius formula (2.6) for H^r_{m,n}(q), then Halverson 1995 Theorems 3.5 and 1.4.
+
+
+
+## 2026-12-24 08:23Z closed
+litlfred/qou#18687 merged at 07:33Z, and issue 18238 is closed.
