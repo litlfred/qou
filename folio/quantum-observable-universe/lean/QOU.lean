@@ -90,6 +90,8 @@ import BraidKnotOctonion.HeckeMurnaghanNakayama
 import BraidKnotOctonion.BrokenRimHook
 import BraidKnotOctonion.RationalSchur
 import BraidKnotOctonion.BrokenRimTableaux
+import BraidKnotOctonion.MixedTensor.Simple
+import BraidKnotOctonion.MixedTensor.TraceDetermined
 import BraidKnotOctonion.PowerSumHooks
 import BraidKnotOctonion.HeckeProductSurjective
 import BraidKnotOctonion.HeckeSemisimpleCriterion

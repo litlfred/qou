@@ -2608,6 +2608,46 @@
    "field-class": 1,
    "pr": "#18446",
    "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there; the quotient mt is defined here. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/MixedTensor/Bend.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "A step of the quantum Schur-Weyl duality for the mixed tensor space (Surjective.lean), which uses the semisimplicity over a field with q not a root of unity."
+  },
+  "BraidKnotOctonion/MixedTensor/Density.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "Semisimplicity: every family of endomorphisms of the highest-weight spaces comes from an operator that commutes with the quantum group. This is false over a ring where some [k] is not a unit."
+  },
+  "BraidKnotOctonion/MixedTensor/Frobenius.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The characters are traces on highest-weight spaces, and the formula needs that the mixed tensor space is semisimple, which holds over a field with q not a root of unity. The standard elements and the first part are over every commutative ring; the formula itself is also stated over the Laurent polynomial ring (frobenius_laurent)."
+  },
+  "BraidKnotOctonion/MixedTensor/HighestWeight.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The highest-weight spaces are shown to be nonzero with the simple modules over a field with q not a root of unity. The reversal of the letters is over every commutative ring."
+  },
+  "BraidKnotOctonion/MixedTensor/Simple.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The statement is that the modules are simple, which is a statement over a field."
+  },
+  "BraidKnotOctonion/MixedTensor/Surjective.lean": {
+   "field-class": 2,
+   "pr": "#18238",
+   "reason": "The double centralizer theorem for simple modules: over a field a nonzero vector generates a simple module. Over a ring where some [k] is not a unit the algebra need not give all operators that commute with the quantum group."
+  },
+  "BraidKnotOctonion/MixedTensor/TraceFormula.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The trace on a summand is the sum over the highest-weight spaces, with the values of the Hecke characters (hwCharStatement_all, trace_diag_eq), which are proved over a field of characteristic 0 because the tensor power is a direct sum of simple modules only there. The definitions and the lemmas before that section are over every commutative ring."
+  },
+  "BraidKnotOctonion/MixedTensor/Transpose.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "A step of the quantum Schur-Weyl duality for the mixed tensor space (Surjective.lean); it uses Bend.lean, which needs the semisimplicity over a field with q not a root of unity."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
