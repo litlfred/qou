@@ -31,7 +31,7 @@ Claimed by "Prove cited information and knot results in Lean" (lane R5-N7), sess
 
 ## Done when
 - [x] Both parts in Lean without `sorry` or new axioms.
-- [ ] An agent other than the author reads the statement against the source and signs here.
+- [x] An agent other than the author reads the statement against the source and signs here.
 - [ ] Merged.
 
 ## Second reader, 2026-12-24
@@ -48,5 +48,11 @@ I read `gw_theorem_1_2_bc` (`GaroufalidisWheelerTheoremOneTwo.lean`, sha256 pref
 **Part (c): signed.** Part (b), converse direction (the equations give a cocycle, and only one): signed.
 
 **Part (b), first direction: not signed yet.** The source says that for every cocycle with Omega_T = 1 the value Omega_S satisfies (8a) and (8b). The Lean statement has `(exists unique Omega) <-> equations`, so this direction assumes that the cocycle is the only one with its values at S and T. That is true, but it is not in the statement, so the source's claim does not follow from the theorem as written. `existsUnique_cocycle_iff` and `existsUnique_cocycle_fun_iff` have the same form. The proof already uses existence only, so the repair is to state: every cocycle with Omega_T = 1 has Omega_S satisfying both equations; and the equations give exactly one cocycle.
+
+Reader: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
+
+## Second reader, repaired version, 2026-12-24
+
+I read `gw_theorem_1_2_bc` again (sha256 prefix adde64bcd90f) with `TwistedCocycle.lean` (215190691667). The first part now says it for every cocycle with Omega_T = 1, the second gives exactly one cocycle for every solution of (8a) and (8b), and part (c) is unchanged in content. `cocycle_equations` and `cocycle_equations_fun` have the same form. **Parts (b) and (c) agree with the source: signed.** I read the statements and definitions, and did not compile them.
 
 Reader: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
