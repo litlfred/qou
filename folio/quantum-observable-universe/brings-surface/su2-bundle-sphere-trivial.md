@@ -6,4 +6,6 @@ $$
 
 is a homeomorphism over $\mathbb{P}^1(\mathbb{C})$.
 
-The case used here is $G = \mathrm{SU}(2)$. The first row of an element of $\mathrm{SU}(2)$ is a unit vector $(a, b)$ of $\mathbb{C}^2$, and every unit vector is the first row of exactly one element, with second row $(-\bar b, \bar a)$, so $\mathrm{SU}(2)$ is the unit sphere of a space of real dimension $4$. Hence every principal $\mathrm{SU}(2)$-bundle over the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c$ at a branch point of [Bring's surface](#rem:brings-smoothness) is topologically trivial.
+Suppose in addition that $G$ is a Lie group, $M$ is a smooth manifold homeomorphic to $\mathbb{P}^1(\mathbb{C})$, and $\pi : P \to M$ is a principal $G$-bundle of class $C^n$, $0 \le n \le \infty$, in the sense of [the smoothing proposition](#prop:principal-bundle-smooth-section). Then $\pi$ has a $C^n$ global section $s$, and $(x, g) \mapsto g \cdot s(x)$ is a $C^n$ diffeomorphism $M \times G \to P$ over $M$.
+
+Both statements apply to $G = \mathrm{SU}(2)$, which is a Lie group homeomorphic to the unit sphere of $\mathbb{C}^2$, a space of real dimension $4$. Hence every principal $\mathrm{SU}(2)$-bundle over the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c$ at a branch point of [Bring's surface](#rem:brings-smoothness) is trivial, and every smooth one is smoothly trivial.

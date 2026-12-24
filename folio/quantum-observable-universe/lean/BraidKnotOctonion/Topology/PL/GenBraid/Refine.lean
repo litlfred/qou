@@ -34,13 +34,12 @@ open Set
 
 section lists
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
-omit [AddCommGroup E] [Module ℝ E] in
 lemma sampleList_cons (p : E × List E) (ps : List (E × List E)) :
     sampleList (p :: ps) = p.1 :: (p.2 ++ sampleList ps) := rfl
 
-omit [AddCommGroup E] [Module ℝ E] in
 lemma sampleList_append (ps qs : List (E × List E)) :
     sampleList (ps ++ qs) = sampleList ps ++ sampleList qs := by
   simp [sampleList]
@@ -101,12 +100,12 @@ passes of `M` vertices, `f (t M + k)`, is refined by the list of `d` passes of `
 that has, in each pass `t`, a point `c t` of the open edge `(f (t M + j), f (t M + j + 1))`
 inserted after entry `j`. -/
 theorem refines_insertEach (d M j : ℕ) (hj : j + 1 < M) (f g c : ℕ → E)
-    (hc : ∀ t < d, c t ∈ openSegment ℝ (f (t * M + j)) (f (t * M + j + 1)))
+    (hc : ∀ t < d, c t ∈ openSegment 𝕜 (f (t * M + j)) (f (t * M + j + 1)))
     (hg1 : ∀ t < d, ∀ k ≤ j, g (t * (M + 1) + k) = f (t * M + k))
     (hg2 : ∀ t < d, g (t * (M + 1) + (j + 1)) = c t)
     (hg3 : ∀ t < d, ∀ k, j + 2 ≤ k → k ≤ M → g (t * (M + 1) + k) = f (t * M + (k - 1)))
     {N N' : ℕ} (hN : N = d * M) (hN' : N' = d * (M + 1)) :
-    Refines (List.ofFn fun i : Fin N => f i) (List.ofFn fun i : Fin N' => g i) := by
+    Refines 𝕜 (List.ofFn fun i : Fin N => f i) (List.ofFn fun i : Fin N' => g i) := by
   subst hN hN'
   set ps := List.ofFn fun i : Fin (d * M) =>
     (f i, if i.val % M = j then [c (i.val / M)] else []) with hps
@@ -123,7 +122,7 @@ theorem refines_insertEach (d M j : ℕ) (hj : j + 1 < M) (f g c : ℕ → E)
     exact sampleList_ofFn_insert (c t) j (fun k => f (t * M + k)) (fun k => g (t * (M + 1) + k))
       M hj (fun k hk => hg1 t t.isLt k hk) (hg2 t t.isLt)
       (fun k hk hkM => hg3 t t.isLt k hk hkM)
-  have h := refines_sampleList ps (fun k hk => ?_)
+  have h := refines_sampleList (𝕜 := 𝕜) ps (fun k hk => ?_)
   · rwa [h1, h2] at h
   · have hk' : k < d * M := by simpa [ps] using hk
     simp only [ps, List.getElem_ofFn]
@@ -145,17 +144,18 @@ end lists
 
 namespace PolygonalLink
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
 /-- **Links whose components refine those of another, one by one, are Δ-equivalent to it.** -/
-theorem deltaEquiv_of_refines (L L' : PolygonalLink ℝ E) (hk : L.k = L'.k)
+theorem deltaEquiv_of_refines [NoZeroSMulDivisors 𝕜 E] (L L' : PolygonalLink 𝕜 E) (hk : L.k = L'.k)
     (l l' : Fin L.k → List E) (hl : ∀ i, 3 ≤ (l i).length) (hl' : ∀ i, 3 ≤ (l' i).length)
-    (hL : ∀ i, L.comp i = Polygon.ofList (l i) (hl i))
-    (hL' : ∀ i, L'.comp (Fin.cast hk i) = Polygon.ofList (l' i) (hl' i))
-    (hr : ∀ i, Refines (l i) (l' i)) : DeltaEquiv L L' := by
-  have key : ∀ s ≤ L.k, ∃ M : PolygonalLink ℝ E, DeltaEquiv L M ∧ ∃ hM : L.k = M.k,
+    (hL : ∀ i, L.comp i = Polygon.ofList 𝕜 (l i) (hl i))
+    (hL' : ∀ i, L'.comp (Fin.cast hk i) = Polygon.ofList 𝕜 (l' i) (hl' i))
+    (hr : ∀ i, Refines 𝕜 (l i) (l' i)) : DeltaEquiv L L' := by
+  have key : ∀ s ≤ L.k, ∃ M : PolygonalLink 𝕜 E, DeltaEquiv L M ∧ ∃ hM : L.k = M.k,
       ∀ i, M.comp (Fin.cast hM i) =
-        if i.val < s then Polygon.ofList (l' i) (hl' i) else L.comp i := by
+        if i.val < s then Polygon.ofList 𝕜 (l' i) (hl' i) else L.comp i := by
     intro s
     induction s with
     | zero => exact fun _ => ⟨L, Relation.EqvGen.refl _, rfl, fun i => by simp⟩
@@ -163,7 +163,7 @@ theorem deltaEquiv_of_refines (L L' : PolygonalLink ℝ E) (hk : L.k = L'.k)
       intro hs
       obtain ⟨M, hd, hM, hc⟩ := ih (by omega)
       set m : Fin L.k := ⟨s, by omega⟩
-      have hm : M.comp (Fin.cast hM m) = Polygon.ofList (l m) (hl m) := by
+      have hm : M.comp (Fin.cast hM m) = Polygon.ofList 𝕜 (l m) (hl m) := by
         rw [hc]; simp [m, hL]
       obtain ⟨M', hd', hk', hc'⟩ := Reaches.of_refines M (Fin.cast hM m) (hr m) (hl m) hm
       refine ⟨M', Relation.EqvGen.trans _ _ _ hd hd', hM.trans hk', fun i => ?_⟩

@@ -152,6 +152,23 @@
           "id": "agent:independent-review-ae73965b",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "79efd579330a",
+          "ts": "bffbaae71615",
+          "lean": "2ad680e9d407",
+          "lean_statement": "34d7a0edc881"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:beta-decay-inputs-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_tree": "90b4174020405a3bdcce4dfff572fa4bd33d8ac9",
+        "evidence": "trace_ratio_observable_of_local: locality of F i in nucleons j >= i and a type change at p alone give F i t_par = F i t_dau for i > p, and the full product of squared ratios equals the product over i <= p. This is the narrative argument (which factors cancel, then square).",
+        "notes": "Reviewed by the author of the change. The step trace = product of volumes is not in this Lean declaration; the narrative cites thm:markov-trace-factorization for it. The Lean hypothesis 1 < q is not used by the argument."
       }
     ],
     "proof-statement-integrity": [

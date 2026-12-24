@@ -192,9 +192,9 @@ theorem towerι_towerΨD_inl (N : ℕ) (g : detGroup U N) :
 from an increasing union of subgroups `A N` with `F (A N) ≤ GL_N(K)`, and suppose that for
 `N ≥ N₀` the restriction `A N → GL_N(K)` factors through the group `D N U` of automorphisms
 with determinant in `U` by a map `α N` that is a homology isomorphism in degrees `≤ m`.  Then,
-for `m ≥ 2` and over a semisimple `ℚ`-algebra, `F` induces a bijection between the primitive
+for `m ≥ 2` and over a commutative `ℚ`-algebra, `F` induces a bijection between the primitive
 classes of `H_m(G)` and of `H_m(GL(K))`. -/
-theorem primitive_bijective_GL {k : Type} [CommRing k] [IsSemisimpleRing k] [Algebra ℚ k]
+theorem primitive_bijective_GL {k : Type} [CommRing k] [Algebra ℚ k]
     {G : Type} [Group G] (F : G →* stableGL K) {A : ℕ → Subgroup G}
     (hF : ∀ N, A N ≤ (levelInStable K N).comap F) (hA : Monotone A) (hAG : ⨆ N, A N = ⊤)
     (α : ∀ N, A N →* detGroup U N) (hια : ∀ N, (towerι U N).comp (α N) = towerRes F hF N)

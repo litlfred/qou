@@ -30,7 +30,7 @@ noncomputable abbrev qInteger (q : ℝ) (n : ℕ) : ℝ := QOU.QInteger.qIntBal 
 /-- [2]_q = q + q⁻¹. -/
 theorem qInteger_two (q : ℝ) (hq : q ≠ 0) (hq1 : q ≠ 1) (hqn1 : q ≠ -1) :
     qInteger q 2 = q + q⁻¹ := by
-  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal]
+  rw [qInteger, QOU.QInteger.qIntBal_def]
   have hden : q - q⁻¹ ≠ 0 := by
     intro h
     have hqq : q = q⁻¹ := by linarith

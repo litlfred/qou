@@ -13,7 +13,7 @@ value of the normalised quantum trace of `γ^p` on `V^{⊗(n+1)}`. This file spl
 trace over the weight spaces of `V^{⊗(n+1)}` (basis states with `m` ones) and computes the
 two extremal ones.
 
-## What is proved (sorry-free, over any field, `q ≠ 0`, `q² + 1 ≠ 0`)
+## What is proved (sorry-free, over any commutative ring, `q` and `q² + 1` units)
 
 * `trace_W_eq_sum_T` — `tr(W · X) = Σ_{m=0}^{n+1} q^{2m} · T_m(X)`, `T_m(X)` the plain trace
   of `X` on the weight-`m` states (any matrix `X`).
@@ -47,7 +47,7 @@ open QOU.IwahoriHecke.TensorMarkovModel QOU.IwahoriHecke.JonesNormalForm
 open QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix QOU.IwahoriHecke.QuantumTrace
 open QOU.IwahoriHecke.MarkovPeel
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The number of ones in a basis state. -/
 def ones {n : ℕ} (u : Fin n → Fin 2) : ℕ := (Finset.univ.filter (fun k => u k = 1)).card
@@ -226,9 +226,9 @@ theorem rossoJones_of_middle (q : R) (n p : ℕ) (h : MiddleWeightTraces q n p) 
 /-- **Rosso–Jones for every Markov trace with `z_D`, conditional on `MiddleWeightTraces`.**
 For any algebra with a Hecke family `(N, q − q⁻¹, 1)`, `n ≤ N`, and any normalised, cyclic
 Markov trace `t` with `z = z_D`. -/
-theorem markov_rossoJones_of_middle (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
+theorem markov_rossoJones_of_middle (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1))
     {B : Type*} [Ring B] [Algebra R B] {N : ℕ} {s : ℕ → B}
-    (hs : HeckeFamily N (q - q⁻¹) 1 s) (t : B →ₗ[R] R) (ht1 : t 1 = 1)
+    (hs : HeckeFamily N (q - Ring.inverse q) 1 s) (t : B →ₗ[R] R) (ht1 : t 1 = 1)
     (hcyc : ∀ x y : B, t (x * y) = t (y * x))
     (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), t (x * s k) = zD q * t x)
     {n : ℕ} (hn : n ≤ N) (p : ℕ) (h : MiddleWeightTraces q n p) :
@@ -237,7 +237,7 @@ theorem markov_rossoJones_of_middle (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
         - (∑ m ∈ Finset.Ioo 0 (n + 1), (q ^ 2) ^ m) * q ^ (p * n) := by
   rw [markov_cox_eq_quantumTrace' hq hq1 hs t ht1 hcyc hmark hn p, ← gam,
     ← rossoJones_of_middle q n p h]
-  have h1 : (q ^ 2 + 1) ^ (n + 1) ≠ 0 := pow_ne_zero _ hq1
-  field_simp
+  linear_combination q ^ (2 * p) * (W q (n + 1) * gam q n ^ p).trace *
+    Ring.mul_inverse_cancel _ (hq1.pow (n + 1))
 
 end QOU.Archimedean.RossoJonesGeneral

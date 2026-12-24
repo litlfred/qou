@@ -21,8 +21,8 @@ Other forms: `stokes` on the square with the least regularity, `tendsto_orderedP
 limit of ordered products, `boundary_eq_one` for zero curvature. The exact lattice form, in any
 group, is `GridStokes.boundary_eq_surface`.
 
-The class `NonAbelianStokes` assumes this identity for every 1-form and every map `σ`, smooth or not;
-this theorem proves it for the smooth ones. Not covered: surfaces that are only piecewise smooth, and
+The class `NonAbelianStokes` is instantiated from this theorem in
+`QOU.Transcendental.MathlibExt.StokesInstance`. Not covered: surfaces that are only piecewise smooth, and
 forms on manifolds.
 
 Archimedean step: T3 stokes_surface

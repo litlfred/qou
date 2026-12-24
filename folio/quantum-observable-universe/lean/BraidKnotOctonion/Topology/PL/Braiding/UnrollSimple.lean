@@ -54,8 +54,8 @@ theorem pieceInjective_of_isSimple (P : Polygon ℝ E) (h : P.IsSimple) : P.Piec
   · subst hij
     exact ⟨rfl, param_injective (hne i) heq⟩
   · have hmem : P.seg i u ∈ P.edge i ∩ P.edge j :=
-      ⟨(P.mem_edge_iff).2 ⟨u, Ico_subset_Icc_self hu, rfl⟩,
-        (P.mem_edge_iff).2 ⟨u', Ico_subset_Icc_self hu', heq.symm⟩⟩
+      ⟨(P.mem_edge_iff_seg).2 ⟨u, Ico_subset_Icc_self hu, rfl⟩,
+        (P.mem_edge_iff_seg).2 ⟨u', Ico_subset_Icc_self hu', heq.symm⟩⟩
     rw [h.2 i j hij] at hmem
     split_ifs at hmem with h1 h2
     · exact absurd (h1 ▸ (mem_singleton_iff.1 hmem)) (hone i hu)

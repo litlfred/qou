@@ -10,7 +10,7 @@ defines the **finite cyclic quantum dilogarithm** and proves its shift structure
 
 * `cyclicDenom ζ x N = ∏_{k=0}^{N-1} (1 - x·ζ^k)` — the finite q-Pochhammer
   denominator `(x;ζ)_N`. By L1 it collapses to `1 - x^N` (`cyclicDenom_eq`).
-* `cyclicDilog ζ x N = (cyclicDenom ζ x N)⁻¹` — the finite cyclic quantum dilog
+* `cyclicDilog ζ x N = Ring.inverse (cyclicDenom ζ x N)` — the finite cyclic quantum dilog
   `Φ`, the reciprocal of the denominator.
 
 ## The shift structure
@@ -36,8 +36,8 @@ is why the `(1 + qx)`-type multiplier of the *infinite* Faddeev shift is absorbe
 on the cyclic branch: the cyclic wrap-around cancels the boundary factor the
 infinite product would accumulate.
 
-All results are stated over a generic field `K` (never specialised to `ℂ`), per
-the §7c base-ring convention.
+The shift laws hold over every commutative ring `K`; only the collapse `cyclicDenom_eq`
+needs an integral domain (§7c base-ring convention).
 -/
 import MathlibExt.CyclotomicDilogCollapse
 
@@ -46,7 +46,7 @@ namespace CyclicQuantumDilog
 open Finset
 open CyclotomicDilogCollapse
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Finite q-Pochhammer denominator** `(x;ζ)_N = ∏_{k=0}^{N-1}(1 - x·ζ^k)`.
 This is the finite root-of-unity truncation of the analytic q-Pochhammer
@@ -55,9 +55,9 @@ def cyclicDenom (ζ x : K) (N : ℕ) : K :=
   ∏ k ∈ Finset.range N, (1 - x * ζ ^ k)
 
 /-- **Finite cyclic quantum dilogarithm** `Φ(x) = (x;ζ)_N⁻¹`, the reciprocal of
-the finite q-Pochhammer denominator. -/
+the finite q-Pochhammer denominator (`0` where the denominator is not a unit). -/
 noncomputable def cyclicDilog (ζ x : K) (N : ℕ) : K :=
-  (cyclicDenom ζ x N)⁻¹
+  Ring.inverse (cyclicDenom ζ x N)
 
 @[simp] theorem cyclicDenom_zero (ζ x : K) : cyclicDenom ζ x 0 = 1 := by
   simp [cyclicDenom]
@@ -70,7 +70,7 @@ theorem cyclicDenom_succ (ζ x : K) (N : ℕ) :
 /-- **Cyclotomic collapse of the denominator** (corollary of L1
 `cyclotomic_collapse`): at a primitive `N`-th root of unity `ζ` with `N > 0`,
 the finite q-Pochhammer denominator is the polynomial `1 - x^N`. -/
-theorem cyclicDenom_eq {ζ : K} {N : ℕ} (hN : 0 < N)
+theorem cyclicDenom_eq [IsDomain K] {ζ : K} {N : ℕ} (hN : 0 < N)
     (hζ : IsPrimitiveRoot ζ N) (x : K) :
     cyclicDenom ζ x N = 1 - x ^ N := by
   simpa [cyclicDenom] using cyclotomic_collapse hN hζ x
@@ -115,13 +115,16 @@ denominator invariant. Equivalently, the reindex
 
     ∏_{k<N}(1 - x·ζ^{k+1}) = ∏_{k<N}(1 - x·ζ^k)
 
-holds because `ζ^N = 1`. Proved via the collapse `cyclicDenom = 1 - x^N`:
-`(ζ·x)^N = ζ^N·x^N = x^N`. -/
+holds because `ζ^N = 1`: the two products differ only in the factor `1 - x·ζ^N = 1 - x`. -/
 theorem cyclicDenom_shift {ζ : K} {N : ℕ} (hN : 0 < N)
     (hζ : IsPrimitiveRoot ζ N) (x : K) :
     cyclicDenom ζ (ζ * x) N = cyclicDenom ζ x N := by
-  rw [cyclicDenom_eq hN hζ, cyclicDenom_eq hN hζ]
-  rw [mul_pow, hζ.pow_eq_one, one_mul]
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hN.ne'
+  rw [cyclicDenom, cyclicDenom, Finset.prod_range_succ, Finset.prod_range_succ']
+  congr 1
+  · exact Finset.prod_congr rfl fun k _ => by ring
+  · rw [Nat.succ_eq_add_one] at hζ
+    linear_combination (-x) * hζ.pow_eq_one
 
 /-- The N-periodicity as an explicit `Finset.prod` reindex statement:
 `∏_{k<N}(1 - x·ζ^{k+1}) = ∏_{k<N}(1 - x·ζ^k)`. -/

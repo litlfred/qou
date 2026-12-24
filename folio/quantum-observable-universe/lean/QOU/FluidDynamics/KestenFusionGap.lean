@@ -40,8 +40,8 @@ the rate `2/(n+1)` and then its real point, are in
   The identification of the gap `[2]_q - 2` with the quantum pressure `-Q_n` is cited from
   `prop:discrete-quantum-pressure` (f), not proved here.
 * `kesten_gap_pos`: ordered ring, `0 < q`, `q * qi = 1`, `q ≠ 1`: `2 < q + qi`.
-* `kesten_ratio_sq_add`: generic ring, `q * qi = 1`:
-  `2^2 + (q - qi)^2 = (q + qi)^2`. With `ρ = 2/[2]_q` (Kesten's ratio) and
+* `kesten_ratio_sq_add`: vacuum ring, `δ = [2]` and `h² = δ² - 4`: `2^2 + h^2 = δ^2`; at
+  `δ = q + qi`, `h = q - qi` this is `2^2 + (q - qi)^2 = (q + qi)^2`. With `ρ = 2/[2]_q` (Kesten's ratio) and
   `o = (q - qi)/(q + qi)` this is `ρ^2 + o^2 = 1`; `kesten_ratio_unit` divides by an inverse
   `u` of `[2]_q`.
 
@@ -235,18 +235,19 @@ theorem kesten_gap_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrdered
     mul_nonpos_of_nonneg_of_nonpos hq.le (by linarith)
   linarith
 
-/-- Ring-first: `2^2 + (q - qi)^2 = (q + qi)^2`, i.e. `ρ^2 + o^2 = 1` for the Kesten ratio
-`ρ = 2/[2]_q` and `o = (q - qi)/(q + qi)`. -/
-theorem kesten_ratio_sq_add {R : Type*} [CommRing R] (q qi : R) (h : q * qi = 1) :
-    (2 : R) ^ 2 + (q - qi) ^ 2 = (q + qi) ^ 2 := by
-  linear_combination (-4 : R) * h
+/-- Ring-first, on the vacuum ring: for `δ = [2]` and any `h` with `h² = δ² - 4`,
+`2^2 + h^2 = δ^2`, i.e. `ρ^2 + o^2 = 1` for the Kesten ratio `ρ = 2/δ` and `o = h/δ`. No chiral
+root is needed; `δ = q + qi`, `h = q - qi` is the case `q * qi = 1`. -/
+theorem kesten_ratio_sq_add {R : Type*} [CommRing R] (δ h : R) (hh : h ^ 2 = δ ^ 2 - 4) :
+    (2 : R) ^ 2 + h ^ 2 = δ ^ 2 := by
+  linear_combination hh
 
 /-- **`ρ² + o² = 1` with the division done by a unit.** If `u` inverts `[2]_q`
 (`u * (q + qi) = 1`), then Kesten's ratio `ρ = 2u` and `o = (q - qi) u` satisfy
 `ρ^2 + o^2 = 1`. -/
 theorem kesten_ratio_unit {R : Type*} [CommRing R] (q qi u : R) (h : q * qi = 1)
     (hu : u * (q + qi) = 1) : (2 * u) ^ 2 + ((q - qi) * u) ^ 2 = 1 := by
-  have := kesten_ratio_sq_add q qi h
+  have := kesten_ratio_sq_add (q + qi) (q - qi) (by linear_combination (-4 : R) * h)
   linear_combination u ^ 2 * this + (u * (q + qi) + 1) * hu
 
 end Gap
@@ -284,7 +285,7 @@ theorem kesten_fusion_gap {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrde
   ⟨fun s N d y dX hN hsym hd hsup => schur_rayleigh s N d y dX hN hsym hd hsup,
     fun s N d e x dX hN hsym hd he hsup => schur_abs_rayleigh s N d e x dX hN hsym hd he hsup,
     path_abs_rayleigh_le_two, path_rayleigh_sharp, path_rayleigh_const, kesten_gap_mul q qi h,
-    fun hq h1 => kesten_gap_pos q qi hq h h1, kesten_ratio_sq_add q qi h,
+    fun hq h1 => kesten_gap_pos q qi hq h h1, kesten_ratio_sq_add (q + qi) (q - qi) (by linear_combination (-4 : R) * h),
     fun u hu => kesten_ratio_unit q qi u h hu⟩
 
 end Bundle

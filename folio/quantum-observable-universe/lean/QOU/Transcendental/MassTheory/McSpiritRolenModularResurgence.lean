@@ -92,6 +92,15 @@ With `−8` no power series satisfies `IsAsymptoticAt` in (c), so (c) would say 
 Asking quantum modularity for every `γ ∈ Γ₀(N)` would then be false, since `μ γ` is free for
 `d < 0`. Used: `γ ∈ Γ₀(N)` with `d > 0`. Used in `McSpiritRolenCor16a`.
 
+(f) *Cor. 1.6 (a), the L-function condition.* Fantini–Rella's definition of a modular resurgent
+series (arXiv:2404.11550v3, Defs. 3.1 and 3.2; adopted by the owner on 2026-12-23) asks the Stokes
+constants to be the coefficients of an L-function with an Euler product. For a Type-4 Eichler
+integral they are a constant times `a(m) ζ^{am}` (§3.1), so the cusp form's coefficients would
+have to be multiplicative. Tunnell's weight-`3/2` form `η(8z) η(16z) θ(2z)` on `Γ₀(128)` has
+`a(3) a(11) = -4 ≠ 4 = a(33)` (`Tunnell.not_multiplicative`, in `MathlibExt/TunnellCoefficients.lean`), so (a) is false as
+printed under that definition. Owner ruling 2026-12-24: record this, then prove (a) under the
+definition without the Euler product. `ResurgenceTheory.ModularResurgent` stays abstract here.
+
 ## Provenance
 
 Source: McSpirit–Rolen, arXiv:2505.00799v2, from the TeX source held at

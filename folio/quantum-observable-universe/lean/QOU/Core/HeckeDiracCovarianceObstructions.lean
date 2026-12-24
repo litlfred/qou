@@ -23,9 +23,10 @@ hold whatever datum is chosen. None of them constructs a datum.
   pattern), covariance forces `A = 0` (`reeb_eq_zero_of_horizontal_eq_zero`,
   `not_covariant_of_nabla_eq_zero`).
 * **F3, a single coupling cannot produce the `q`-dependence.** If the three traces are
-  `s² A₀, s² B₀, s² C₀` with `A₀, B₀, C₀` independent of `q` and all `q`-dependence in a non-zero
-  coupling `s` (the KZ form `β Σ w_ab (s_ab - c)` of Bridge A with a `q`-independent trace and
-  fixed shift `c`), covariance at two cone speeds with `c₁² ≠ c₂²` forces `A₀ = C₀ = 0`
+  `s² A₀, s² B₀, s² C₀` with `A₀, B₀, C₀` independent of `q` and all `q`-dependence in a
+  coupling `s` that is not a zero divisor (the KZ form `β Σ w_ab (s_ab - c)` of Bridge A with a
+  `q`-independent trace and fixed shift `c`), covariance at two cone speeds with `c₁² - c₂²` not a
+  zero divisor forces `A₀ = C₀ = 0`
   (`homogeneous_covariant_two_speeds_trivial`).
 * **F5, the evaluation trace has no horizontal part.** Any Leibniz map kills `1`, so under the
   evaluation trace `τ f = φ (f 1)` (the trace of the holonomy mass) every horizontal part has
@@ -153,127 +154,132 @@ theorem reeb_trace_eq_zero_of_central_ad {R A : Type*} [CommRing R] [Ring A] [Al
 
 end CommRing
 
-section Field
+section Units
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `c_q = q⁻¹ / ℏ_q` with `ℏ_q = 1 - q⁻¹` is `1 / (q - 1)`. -/
-theorem lightconeSpeed_eq_qinv_div_hbar {q qinv : K} (hq : q * qinv = 1) (h1 : q - 1 ≠ 0) :
-    qinv / (1 - qinv) = 1 / (q - 1) := by
-  have hq0 : q ≠ 0 := left_ne_zero_of_mul_eq_one hq
-  have hqi : qinv = q⁻¹ := eq_inv_of_mul_eq_one_right hq
-  subst hqi
-  have h2 : 1 - q⁻¹ ≠ 0 := by
-    intro h
-    apply h1
-    have : q⁻¹ = 1 := by linear_combination -h
-    rw [inv_eq_one] at this
-    rw [this]; ring
-  field_simp
+/-- `c_q = q⁻¹ / ℏ_q` with `ℏ_q = 1 - q⁻¹` is `1 / (q - 1)`, for every unit `q`. -/
+theorem lightconeSpeed_eq_qinv_div_hbar {q qinv : K} (hq : q * qinv = 1) :
+    qinv * Ring.inverse (1 - qinv) = Ring.inverse (q - 1) := by
+  have hu : IsUnit qinv := isUnit_of_mul_eq_one qinv q (by rw [mul_comm, hq])
+  rw [show 1 - qinv = (q - 1) * qinv by linear_combination -hq, Ring.mul_inverse_rev,
+    ← mul_assoc, Ring.mul_inverse_cancel _ hu, one_mul]
 
 /-- **F1.** If the traced square is covariant at `c = q⁻¹/ℏ_q`, it vanishes at the categorical
 Dirac weights `(Ω_R, Ω_H) = (ℏ_q, q⁻¹)`: `τ(𝒟²) = 0`. -/
-theorem tracedSq_dirac_weights_eq_zero {A B C qinv : K} (hh : 1 - qinv ≠ 0)
-    (hcov : IsCovariant A B C (qinv / (1 - qinv))) :
+theorem tracedSq_dirac_weights_eq_zero {A B C qinv : K} (hh : IsUnit (1 - qinv))
+    (hcov : IsCovariant A B C (qinv * Ring.inverse (1 - qinv))) :
     tracedSq A B C (1 - qinv) qinv = 0 := by
   obtain ⟨k, hk⟩ := hcov
   rw [hk]
-  field_simp
-  ring
+  linear_combination k * qinv ^ 2 * ((1 - qinv) * Ring.inverse (1 - qinv) + 1)
+    * Ring.mul_inverse_cancel _ hh
 
 /-- **F1, clock form.** Scaling the Reeb weight by a clock rate `ω`, a covariant traced square is
 `k q⁻² (ω² - 1)`: no linear term in `ω`, vanishing at the unit rate. -/
-theorem tracedSq_clock_eq {A B C qinv k : K} (hh : 1 - qinv ≠ 0)
-    (hk : ∀ ΩR ΩH : K, tracedSq A B C ΩR ΩH = k * ((qinv / (1 - qinv)) ^ 2 * ΩR ^ 2 - ΩH ^ 2))
-    (ω : K) :
+theorem tracedSq_clock_eq {A B C qinv k : K} (hh : IsUnit (1 - qinv))
+    (hk : ∀ ΩR ΩH : K, tracedSq A B C ΩR ΩH =
+      k * ((qinv * Ring.inverse (1 - qinv)) ^ 2 * ΩR ^ 2 - ΩH ^ 2)) (ω : K) :
     tracedSq A B C ((1 - qinv) * ω) qinv = k * qinv ^ 2 * ω ^ 2 - k * qinv ^ 2 := by
   rw [hk]
-  field_simp
+  linear_combination k * qinv ^ 2 * ω ^ 2 * ((1 - qinv) * Ring.inverse (1 - qinv) + 1)
+    * Ring.mul_inverse_cancel _ hh
 
-/-- **F3.** If all `q`-dependence of the traces sits in a non-zero coupling `s` entering as `s²`,
-covariance at two cone speeds with `c₁² ≠ c₂²` forces `A₀ = C₀ = 0`. -/
+open nonZeroDivisors in
+/-- **F3.** If all `q`-dependence of the traces sits in a coupling `s` entering as `s²`, and `s` is
+not a zero divisor, then covariance at two cone speeds with `c₁² - c₂²` not a zero divisor forces
+`A₀ = C₀ = 0`. -/
 theorem homogeneous_covariant_two_speeds_trivial {A₀ B₀ C₀ s₁ s₂ c₁ c₂ : K}
-    (hs₁ : s₁ ≠ 0) (hs₂ : s₂ ≠ 0) (hc : c₁ ^ 2 ≠ c₂ ^ 2)
+    (hs₁ : s₁ ∈ K⁰) (hs₂ : s₂ ∈ K⁰) (hc : c₁ ^ 2 - c₂ ^ 2 ∈ K⁰)
     (h₁ : IsCovariant (s₁ ^ 2 * A₀) (s₁ ^ 2 * B₀) (s₁ ^ 2 * C₀) c₁)
     (h₂ : IsCovariant (s₂ ^ 2 * A₀) (s₂ ^ 2 * B₀) (s₂ ^ 2 * C₀) c₂) :
     A₀ = 0 ∧ C₀ = 0 := by
-  obtain ⟨-, hA₁⟩ := (covariant_iff' _ _ _ c₁).mp h₁
-  obtain ⟨-, hA₂⟩ := (covariant_iff' _ _ _ c₂).mp h₂
-  have e₁ : A₀ = -(c₁ ^ 2) * C₀ := by
-    have : s₁ ^ 2 * (A₀ + c₁ ^ 2 * C₀) = 0 := by linear_combination hA₁
-    have := (mul_eq_zero.mp this).resolve_left (pow_ne_zero 2 hs₁)
-    linear_combination this
-  have e₂ : A₀ = -(c₂ ^ 2) * C₀ := by
-    have : s₂ ^ 2 * (A₀ + c₂ ^ 2 * C₀) = 0 := by linear_combination hA₂
-    have := (mul_eq_zero.mp this).resolve_left (pow_ne_zero 2 hs₂)
-    linear_combination this
-  have hC : (c₁ ^ 2 - c₂ ^ 2) * C₀ = 0 := by linear_combination e₁ - e₂
-  have hC0 : C₀ = 0 := (mul_eq_zero.mp hC).resolve_left (sub_ne_zero.mpr hc)
-  exact ⟨by rw [e₁, hC0]; ring, hC0⟩
+  have key : ∀ {s c : K}, s ∈ K⁰ → IsCovariant (s ^ 2 * A₀) (s ^ 2 * B₀) (s ^ 2 * C₀) c →
+      A₀ + c ^ 2 * C₀ = 0 := fun {s c} hs h => by
+    obtain ⟨-, hA⟩ := (covariant_iff' _ _ _ c).mp h
+    exact (mul_left_mem_nonZeroDivisors_eq_zero_iff (pow_mem hs 2)).mp
+      (by linear_combination hA)
+  have hC : C₀ = 0 := (mul_left_mem_nonZeroDivisors_eq_zero_iff hc).mp
+    (by linear_combination key hs₁ h₁ - key hs₂ h₂)
+  exact ⟨by linear_combination key hs₁ h₁ - c₁ ^ 2 * hC, hC⟩
 
 /-- **F4, rescaling.** `(m, t)` and `(m λ, t / λ)` give the same worldline Lagrangian, so only the
 product of the einbein mass and `√k` is fixed by the Lagrangian. -/
-theorem einbein_value_rescale (m t r l : K) (hl : l ≠ 0) :
-    -(m * t) * r = -((m * l) * (t / l)) * r := by
-  field_simp
+theorem einbein_value_rescale (m t r l : K) (hl : IsUnit l) :
+    -(m * t) * r = -((m * l) * (t * Ring.inverse l)) * r := by
+  linear_combination m * t * r * Ring.mul_inverse_cancel l hl
+
+open nonZeroDivisors in
+/-- **F4.** With the traced square `Q = k P`, `k = t²`, cone form `P = r²` and stationary einbein
+`e = t r / m` (`m e = t r`), the einbein Lagrangian `L = -Q / (2 e) - e m² / 2` has the value
+`-(m t) r`. The equation for `L` is cleared of its denominator `2 e`, which must not be a zero
+divisor. -/
+theorem einbein_value_of_scaled_cone {t r m e L : K} (he : m * e = t * r)
+    (h2e : 2 * e ∈ K⁰) (hL : 2 * e * L = -((t * t) * (r * r)) - (e * m) ^ 2) :
+    L = -(m * t) * r := by
+  refine sub_eq_zero.mp ((mul_left_mem_nonZeroDivisors_eq_zero_iff h2e).mp ?_)
+  linear_combination hL + (t * r - m * e) * he
 
 /-- **M2, photon vertex on `V_(2,1)`.** Orthogonal seminormal form: `σ₁ = diag(q, -q⁻¹)` and
 `σ₂ = [[a, b], [b, h - a]]` with `h = q - q⁻¹`, `a = -1/(q(q²+1))`, `b² = (q⁴+q²+1)/(q²+1)²`. Using
 `σ₂⁻¹ = σ₂ - h` (Hecke quadratic), the photon vertex `M = σ₁σ₂⁻¹` has entries
-`[[q(a - h), q b], [-q⁻¹ b, q⁻¹ a]]`. Its skew part `k = (M₀₁ - M₁₀)/2` and symmetric traceless part
-`p = ((M₀₀ - M₁₁)/2, (M₀₁ + M₁₀)/2)` satisfy `p₁₁² + p₁₂² = h² k²`: the `sl₂(ℝ)` axis velocity is
-exactly `h = q - q⁻¹`, not `1/c_q = q - 1`. -/
-theorem photonVertex_velocity_sq {q b : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hb : b ^ 2 = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2) :
-    let h := q - q⁻¹
-    let a := -1 / (q * (q ^ 2 + 1))
-    let m00 := q * (a - h); let m01 := q * b; let m10 := -(q⁻¹ * b); let m11 := q⁻¹ * a
-    ((m00 - m11) / 2) ^ 2 + ((m01 + m10) / 2) ^ 2 = h ^ 2 * ((m01 - m10) / 2) ^ 2 := by
-  intro h a m00 m01 m10 m11
+`[[q(a - h), q b], [-q⁻¹ b, q⁻¹ a]]`. Twice its skew part, `2k = M₀₁ - M₁₀`, and twice its symmetric
+traceless part, `2p = (M₀₀ - M₁₁, M₀₁ + M₁₀)`, satisfy `(2p₁₁)² + (2p₁₂)² = h² (2k)²`: the
+`sl₂(ℝ)` axis velocity is exactly `h = q - q⁻¹`, not `1/c_q = q - 1`. The factor `2` is kept, so
+that `2` need not be a unit. -/
+theorem photonVertex_velocity_sq {q b : K} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hb : b ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1) :
+    let p := Ring.inverse q
+    let h := q - p
+    let a := -(p * Ring.inverse (q ^ 2 + 1))
+    let m00 := q * (a - h); let m01 := q * b; let m10 := -(p * b); let m11 := p * a
+    (m00 - m11) ^ 2 + (m01 + m10) ^ 2 = h ^ 2 * (m01 - m10) ^ 2 := by
+  intro p h a m00 m01 m10 m11
+  have hp : q * p = 1 := Ring.mul_inverse_cancel q hq
+  have hs := Ring.mul_inverse_cancel _ hq2
   simp only [h, a, m00, m01, m10, m11]
-  have hb' : b ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1 := by
-    rw [hb]; field_simp
-  field_simp
-  linear_combination (-(q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 2 - q + 1) * (q ^ 2 + q + 1) / 4) * hb'
+  generalize p = p at hp ⊢
+  generalize Ring.inverse (q ^ 2 + 1) = s at hs ⊢
+  have hb2 : b ^ 2 = (q ^ 4 + q ^ 2 + 1) * s ^ 2 := by
+    linear_combination s ^ 2 * hb - b ^ 2 * ((q ^ 2 + 1) * s + 1) * hs
+  linear_combination (-(p - q)^2*(p + q - 1)*(p + q + 1)) * hb2 + (p^3*q^11*s^2 - p^3*q^7 -
+    2*p^3*q^5*s^2 - 2*p^3*q^5*s + 2*p^3*q^5 - 2*p^3*q^3*s^2 + 4*p^3*q^3*s - p^3*q^3 + p^3*q*s^2 -
+    2*p^3*q*s + p^2*q^10*s^2 - p^2*q^6 - 2*p^2*q^4*s^2 - 2*p^2*q^4*s + 2*p^2*q^4 - 2*p^2*q^2*s^2 +
+    4*p^2*q^2*s - p^2*q^2 - p^2*s^2 + p*q^9*s^2 + 2*p*q^5*s^2 - p*q^5 + p*q^3*s^2 - 2*p*q^3*s +
+    2*p*q^3 + 2*p*q*s^2 + q^8*s^2 - q^4 - q^2*s^2) * hp + (-p^4*q^2*(q - 1)^2*(q + 1)^2*(q^4*s +
+    q^2*s + q^2 + 2*s)) * hs
 
 /-- The `σ₂` of `photonVertex_velocity_sq` satisfies the Hecke quadratic `σ₂² = h σ₂ + 1` (its two
 diagonal entries; the off-diagonal entry `b (a + (h - a)) = h b` is immediate), which is what makes
 `σ₂⁻¹ = σ₂ - h`. -/
-theorem photonVertex_sigma2_hecke {q b : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hb : b ^ 2 = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2) :
-    let h := q - q⁻¹
-    let a := -1 / (q * (q ^ 2 + 1))
+theorem photonVertex_sigma2_hecke {q b : K} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hb : b ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1) :
+    let h := q - Ring.inverse q
+    let a := -(Ring.inverse q * Ring.inverse (q ^ 2 + 1))
     a ^ 2 + b ^ 2 = h * a + 1 ∧ b ^ 2 + (h - a) ^ 2 = h * (h - a) + 1 := by
   intro h a
+  have hp := Ring.mul_inverse_cancel q hq
+  have hs := Ring.mul_inverse_cancel _ hq2
   simp only [h, a]
-  rw [hb]
-  constructor <;> (field_simp; ring)
+  generalize Ring.inverse q = p at hp ⊢
+  generalize Ring.inverse (q ^ 2 + 1) = s at hs ⊢
+  have hb2 : b ^ 2 = (q ^ 4 + q ^ 2 + 1) * s ^ 2 := by
+    linear_combination s ^ 2 * hb - b ^ 2 * ((q ^ 2 + 1) * s + 1) * hs
+  have h1 : (p * s) ^ 2 + b ^ 2 = (q - p) * -(p * s) + 1 := by
+    linear_combination (1) * hb2 + (-p*q^5*s^2 - p*q^3*s^2 - p*q*s^2 - p*q*s + p*q - q^4*s^2 -
+      q^2*s^2 - s^2 + 1) * hp + (p^2*(q^4*s + q^2 + s)) * hs
+  exact ⟨by linear_combination h1, by linear_combination h1⟩
 
-end Field
+end Units
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- **F4.** With the traced square `Q = k P`, `k = t²`, cone form `P = r²`, `t, r, m > 0`, the
-einbein Lagrangian's stationary value is `-(m t) r`. -/
-theorem einbein_value_of_scaled_cone {t r m : K} (ht : 0 < t) (hr : 0 < r) (hm : 0 < m) :
-    -((t * t) * (r * r)) / (2 * ((t * r) / m)) - ((t * r) / m) * m ^ 2 / 2 = -(m * t) * r := by
-  have h := (QOU.Core.ReebWorldlineSignature.einbein_stationary_value
-    (Q := (t * r) * (t * r)) (mul_pos ht hr) hm rfl).2
-  rw [show (t * t) * (r * r) = (t * r) * (t * r) by ring, h]
-  ring
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **M1, compact form.** For a real skew matrix `Z`, `tr(Z²) = -Σ Z_ij² ≤ 0`. -/
 theorem trace_sq_nonpos_of_skew {n : Type*} [Fintype n] {Z : Matrix n n K}
-    (hZ : Matrix.transpose Z = -Z) : (Z * Z).trace ≤ 0 := by
-  rw [QOU.Core.ReebWorldlineSignature.trace_mul_self_eq]
-  have hji : ∀ i j, Z j i = -Z i j := fun i j => by
-    have := congrFun (congrFun hZ i) j
-    simpa [Matrix.transpose_apply] using this
-  have : ∀ i j, Z i j * Z j i = -(Z i j * Z i j) := fun i j => by rw [hji]; ring
-  simp only [this, Finset.sum_neg_distrib, neg_nonpos]
-  exact Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun j _ => mul_self_nonneg _))
+    (hZ : Matrix.transpose Z = -Z) : (Z * Z).trace ≤ 0 :=
+  QOU.Core.ReebWorldlineSignature.trace_sq_nonpos_of_skew hZ
 
 /-- **M1.** With the compact real form (`su(2)`, `ex:reeb-su2`), both the Reeb part `ι` and the
 horizontal part `∇` are skew. Then `A = tr(ι²) ≤ 0` and `C = tr(∇²) ≤ 0`, so covariance
@@ -285,8 +291,9 @@ theorem compact_form_covariant_trivial {n : Type*} [Fintype n] {ι D : Matrix n 
   obtain ⟨-, hA⟩ := (covariant_iff' _ _ _ c).mp hcov
   have hAι := trace_sq_nonpos_of_skew hι
   have hCD := trace_sq_nonpos_of_skew hD
-  have hc2 : 0 < c ^ 2 := by positivity
-  have hC : (D * D).trace = 0 := by nlinarith
+  have hc2 : 0 < c ^ 2 := lt_of_le_of_ne (sq_nonneg c) (pow_ne_zero 2 hc).symm
+  have hC : (D * D).trace = 0 := le_antisymm hCD
+    (le_of_mul_le_mul_left (by rw [mul_zero]; linarith) hc2)
   exact ⟨by rw [hA, hC]; ring, hC⟩
 
 end Ordered

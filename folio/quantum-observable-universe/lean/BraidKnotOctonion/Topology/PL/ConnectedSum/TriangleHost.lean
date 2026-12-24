@@ -262,7 +262,7 @@ theorem deltaEquiv_of_apex (hT : IsTangle s t p q) (hP : Placed a b p q) (hab : 
 
 /-- The triangle `a, b, x` as a host. -/
 theorem triangleSystem (hab : a ≠ b) {ψ : E →ₗ[ℝ] ℝ} {d : ℝ} (ha : ψ a = d) (hb : ψ b = d)
-    (hx : ψ x ≠ d) : EdgeSystem (fun o : Option Bool => o.elim a fun k => if k then b else x)
+    (hx : ψ x ≠ d) : EdgeSystem ℝ (fun o : Option Bool => o.elim a fun k => if k then b else x)
       (fun o => o.elim b fun k => if k then x else a) := by
   have hax : a ≠ x := fun e => hx (e ▸ ha)
   have hbx : b ≠ x := fun e => hx (e ▸ hb)
