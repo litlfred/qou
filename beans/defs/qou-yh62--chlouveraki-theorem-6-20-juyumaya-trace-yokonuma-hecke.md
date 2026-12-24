@@ -22,3 +22,9 @@ Target: any commutative ring in which d is invertible. No paper text, no scored 
 
 - [ ] The algebras are defined by the source's presentation, and existence and uniqueness are proved
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+## Progress 2026-12-24 07:30Z
+
+PR #18774, head 00346e0f86, handed to the merge steward. `YokonumaMarkov.chlouveraki_theorem_6_20` holds over any commutative
+ring R with values in any commutative R-algebra; d does not have to be invertible (quadratic relation g^2 = b + c E g).
+Axioms: propext, Classical.choice, Quot.sound. 14 ratchets clean. Close when the PR merges.

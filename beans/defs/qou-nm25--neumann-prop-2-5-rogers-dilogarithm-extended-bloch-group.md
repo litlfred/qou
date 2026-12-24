@@ -24,3 +24,9 @@ the extended pre-Bloch group. Pure mathematics: no paper text, no scored value, 
 - [ ] The cover, the lifted five-term relation (with the component in the source's definition) and the group are defined
 - [ ] Well-definedness, both functional equations, the most-general-lift clause and the homomorphism are proved
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+## Progress 2026-12-24 07:30Z
+
+Proved on branch `claude/neumann-extended-bloch-rogers`. The per-theorem ratchet wants one analytic statement per module, so the
+proof is a chain of 70 small files under `QOU/Transcendental/QCalculus/ExtendedBloch/`, and the algebra of the five arguments is in
+`BraidKnotOctonion/FiveTermArguments.lean`. 14 ratchets clean.
