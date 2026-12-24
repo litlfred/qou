@@ -19,9 +19,6 @@
   "QOU/BraidsAndKnots/AppliedDeuteronRealSDP.lean": {
    "stage": 4
   },
-  "QOU/BraidsAndKnots/AssociatorLaws/StrandWordsCap.lean": {
-   "stage": 3
-  },
   "QOU/BraidsAndKnots/BlockResiduesAlgebra.lean": {
    "stage": 4
   },
@@ -466,9 +463,6 @@
   "QOU/BraidsAndKnots/RationalAssociator/ExplicitLevelFour.lean": {
    "stage": 3
   },
-  "QOU/BraidsAndKnots/RationalAssociator/FormalSeries.lean": {
-   "stage": 3
-  },
   "QOU/BraidsAndKnots/RationalAssociator/Friedrichs.lean": {
    "stage": 3
   },
@@ -524,12 +518,6 @@
    "stage": 3
   },
   "QOU/BraidsAndKnots/RationalAssociator/NaturalDenominatorsLink.lean": {
-   "stage": 3
-  },
-  "QOU/BraidsAndKnots/RationalAssociator/NilAssociator.lean": {
-   "stage": 3
-  },
-  "QOU/BraidsAndKnots/RationalAssociator/NilOfAssociator.lean": {
    "stage": 3
   },
   "QOU/BraidsAndKnots/RationalAssociator/NilpotentUnits.lean": {
