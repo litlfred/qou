@@ -2,13 +2,13 @@
 # qou-4waf
 $schema: bean/1.0.0
 title: 'Nolen-Schiffer: QOU breaks charge symmetry in the TOPOLOGICAL channel, not the flavour channel'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T10:23:06Z
-updated_at: 2026-12-22T11:24:54Z
+updated_at: 2026-12-24T17:29:00Z
 parent: qou-10v9
 ---
 
@@ -188,3 +188,6 @@ _2026-12-22T11:12:58Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Open, released.** No work on main since its last recorded section; what remains is a derivation, a re-scope of content, or a new probe, which needs the owner's pick under the ask-before-changing rule. The owner's lane card (2026-12-22, "Fix the three defects, keep rest") keeps research beans open with a note.
 Checked against qou `main` at `7411057e3e`.
+
+## 2026-12-20 — completed (backlog drain, thread "Review main and update sibling threads")
+PR #13998 merged 2026-12-18 18:57Z and closes this bean (issue #13997): preregistered scope-(a) sign test. Law H and L2 overshoot the mirror splitting (8/8 and 6/8), the opposite of the Nolen-Schiffer sign; the production c = q₀² matches ³H/³He to +0.76 %, so the bean's +0.083 MeV requirement has no room at the corpus radius. Negative, nothing wired.
