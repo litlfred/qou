@@ -15,7 +15,8 @@ intersection of distinct members is `e ∘ L` with `L` regular there, then every
 
 **Why.** Normalise the cocycle to an alternating one, lift it through `e` on distinct triples, and
 extend the lift by alternation. With no quadruple intersections the lift is a cocycle, and its
-average against `ρ` is a primitive.
+average against `ρ` is a primitive. The last step is a hypothesis of `exists_primitive_of_solve`, so
+that classes without partitions of unity, such as holomorphic functions, are covered as well.
 
 No topology on `E` or `A`, and no condition on `X`, is used beyond the partition of unity.
 `QOU.Transcendental.LiftingDescent.CechBand.class_eq_one` is the case of continuous functions.
@@ -71,6 +72,77 @@ theorem GermClass.altExtend (𝓔 : GermClass X E) {l : I → I → I → X → 
   exacts [hl _ _ _ hi hj hk, hl _ _ _ hk hi hj, 𝓔.neg (hl _ _ _ hi hk hj), 𝓔.zero x,
     𝓔.neg (hl _ _ _ hj hi hk), 𝓔.neg (hl _ _ _ hk hj hi), hl _ _ _ hj hk hi, 𝓔.zero x, 𝓔.zero x]
 
+/-- **From an additive primitive to a multiplicative one.** Let `V` refine `U` by shrinking its
+members. If every regular function on a triple intersection of `U` is `e ∘ L` with `L` regular there,
+and every alternating regular `E`-valued cochain on `U` is the coboundary of a regular 1-cochain on
+`V`, then every regular 2-cocycle on `U` is the coboundary of a regular 1-cochain on `V`. -/
+theorem exists_primitive_of_solve {V : I → Opens X} (hVU : ∀ i, V i ≤ U i) (𝓔 : GermClass X E)
+    (𝓖 : GermClass X A)
+    (hsolve : ∀ l : I → I → I → X → E,
+      (∀ i j k x, x ∈ U i → x ∈ U j → x ∈ U k → 𝓔.At (l i j k) x) →
+      ∃ a : I → I → X → E, (∀ i j x, x ∈ V i → x ∈ V j → 𝓔.At (a i j) x) ∧
+        ∀ i j k x, x ∈ V i → x ∈ V j → x ∈ V k →
+          cob (fun b c => a b c x) i j k = Cech.altExtend (fun b c d => l b c d x) i j k)
+    (e : E →+ A) (he : ∀ L x, 𝓔.At L x → 𝓖.At (fun y => e (L y)) x)
+    (hlift : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ f : X → A,
+      (∀ x, x ∈ U i ∧ x ∈ U j ∧ x ∈ U k → 𝓖.At f x) →
+      ∃ L : X → E, ∀ x, x ∈ U i ∧ x ∈ U j ∧ x ∈ U k → 𝓔.At L x ∧ e (L x) = f x)
+    (c : I → I → I → X → A)
+    (hcr : ∀ i j k x, x ∈ U i → x ∈ U j → x ∈ U k → 𝓖.At (c i j k) x)
+    (hcc : ∀ x, IsCocycle (fun s => ∀ i ∈ s, x ∈ U i) fun i j k => c i j k x) :
+    ∃ g : I → I → X → A, (∀ i j x, x ∈ V i → x ∈ V j → 𝓖.At (g i j) x) ∧
+      ∀ i j k x, x ∈ V i → x ∈ V j → x ∈ V k → c i j k x = g i j x + g j k x - g i k x := by
+  let W : I → I → X → A := fun i j x =>
+    w1 (fun a b d => c a b d x) i j + w2 (fun a b d => c a b d x) i j
+  have hWr : ∀ i j x, x ∈ U i → x ∈ U j → 𝓖.At (W i j) x := by
+    intro i j x hi hj
+    refine 𝓖.add (hcr i i j x hi hi hj) ?_
+    unfold w2
+    split_ifs
+    · exact 𝓖.zero x
+    · unfold V1 cob w1
+      exact 𝓖.sub (hcr j i j x hj hi hj) (𝓖.sub (𝓖.add (hcr j j i x hj hj hi)
+        (hcr i i j x hi hi hj)) (hcr j j j x hj hj hj))
+  let N : I → I → I → X → A := fun i j k x => V2 (fun a b d => c a b d x) i j k
+  have hN : ∀ i j k x, N i j k x = c i j k x - cob (fun a b => W a b x) i j k := fun i j k x =>
+    V2_eq_sub_cob i j k
+  have hNr : ∀ i j k x, x ∈ U i → x ∈ U j → x ∈ U k → 𝓖.At (N i j k) x := by
+    intro i j k x hi hj hk
+    rw [show N i j k = _ from funext (hN i j k)]
+    exact 𝓖.sub (hcr i j k x hi hj hk) (𝓖.sub (𝓖.add (hWr i j x hi hj) (hWr j k x hj hk))
+      (hWr i k x hi hk))
+  have hl : ∀ i j k, ∃ L : X → E, ∀ x, x ∈ U i ∧ x ∈ U j ∧ x ∈ U k → 𝓔.At L x ∧
+      (i ≠ j → j ≠ k → i ≠ k → e (L x) = N i j k x) := by
+    intro i j k
+    by_cases h : i ≠ j ∧ j ≠ k ∧ i ≠ k
+    · obtain ⟨L, h1⟩ := hlift i j k h.1 h.2.1 h.2.2 (N i j k)
+        fun x hx => hNr i j k x hx.1 hx.2.1 hx.2.2
+      exact ⟨L, fun x hx => ⟨(h1 x hx).1, fun _ _ _ => (h1 x hx).2⟩⟩
+    · exact ⟨fun _ => 0, fun x _ => ⟨𝓔.zero x, fun h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h⟩⟩
+  choose l hl using hl
+  obtain ⟨a, har, ha⟩ := hsolve l fun i j k x hi hj hk => (hl i j k x ⟨hi, hj, hk⟩).1
+  refine ⟨fun i j x => e (a i j x) + W i j x, fun i j x hi hj => 𝓖.add (he _ x (har i j x hi hj))
+    (hWr i j x (hVU i hi) (hVU j hj)), fun i j k x hi hj hk => ?_⟩
+  have h1 := ha i j k x hi hj hk
+  replace hi := hVU i hi
+  replace hj := hVU j hj
+  replace hk := hVU k hk
+  have hQ : Simplicial fun s : Finset I => ∀ i ∈ s, x ∈ U i :=
+    ⟨fun hts hs i hi => hs i (hts hi)⟩
+  have h2 : e (altExtend (fun a b d => l a b d x) i j k) = N i j k x := by
+    refine map_altExtend e _ (fun a b d => N a b d x) (fun a => x ∈ U a)
+      (fun a b d ha hb hd h h' h'' => (hl a b d x ⟨ha, hb, hd⟩).2 h h' h'')
+      (fun a b d ha hb hd => ?_) hi hj hk
+    refine V2_alt hQ (hcc x) (x := a) (y := b) (z := d) ?_ (by simp) (by simp) (by simp)
+    intro t ht
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl | rfl <;> assumption
+  rw [← h1, hN] at h2
+  simp only [cob, map_add, map_sub] at h2
+  change c i j k x = (e (a i j x) + W i j x) + (e (a j k x) + W j k x) -
+    (e (a i k x) + W i k x)
+  linear_combination (norm := abel) -h2
+
 variable [Module ℝ E]
 
 /-- The average of a regular cochain against a partition of unity is regular. -/
@@ -110,52 +182,8 @@ theorem exists_primitive (𝓔 : GermClass X E) (𝓖 : GermClass X A) (ρ : Par
     (hVc : ∀ x, IsCocycle (fun s => ∀ i ∈ s, x ∈ U i) fun i j k => V i j k x) :
     ∃ g : I → I → X → A, (∀ i j x, x ∈ U i → x ∈ U j → 𝓖.At (g i j) x) ∧
       ∀ i j k x, x ∈ U i → x ∈ U j → x ∈ U k → V i j k x = g i j x + g j k x - g i k x := by
-  let W : I → I → X → A := fun i j x =>
-    w1 (fun a b d => V a b d x) i j + w2 (fun a b d => V a b d x) i j
-  have hWr : ∀ i j x, x ∈ U i → x ∈ U j → 𝓖.At (W i j) x := by
-    intro i j x hi hj
-    refine 𝓖.add (hVr i i j x hi hi hj) ?_
-    unfold w2
-    split_ifs
-    · exact 𝓖.zero x
-    · unfold V1 cob w1
-      exact 𝓖.sub (hVr j i j x hj hi hj) (𝓖.sub (𝓖.add (hVr j j i x hj hj hi)
-        (hVr i i j x hi hi hj)) (hVr j j j x hj hj hj))
-  let N : I → I → I → X → A := fun i j k x => V2 (fun a b d => V a b d x) i j k
-  have hN : ∀ i j k x, N i j k x = V i j k x - cob (fun a b => W a b x) i j k := fun i j k x =>
-    V2_eq_sub_cob i j k
-  have hNr : ∀ i j k x, x ∈ U i → x ∈ U j → x ∈ U k → 𝓖.At (N i j k) x := by
-    intro i j k x hi hj hk
-    rw [show N i j k = _ from funext (hN i j k)]
-    exact 𝓖.sub (hVr i j k x hi hj hk) (𝓖.sub (𝓖.add (hWr i j x hi hj) (hWr j k x hj hk))
-      (hWr i k x hi hk))
-  have hl : ∀ i j k, ∃ L : X → E, ∀ x, x ∈ U i ∧ x ∈ U j ∧ x ∈ U k → 𝓔.At L x ∧
-      (i ≠ j → j ≠ k → i ≠ k → e (L x) = N i j k x) := by
-    intro i j k
-    by_cases h : i ≠ j ∧ j ≠ k ∧ i ≠ k
-    · obtain ⟨L, h1⟩ := hlift i j k h.1 h.2.1 h.2.2 (N i j k)
-        fun x hx => hNr i j k x hx.1 hx.2.1 hx.2.2
-      exact ⟨L, fun x hx => ⟨(h1 x hx).1, fun _ _ _ => (h1 x hx).2⟩⟩
-    · exact ⟨fun _ => 0, fun x _ => ⟨𝓔.zero x, fun h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h⟩⟩
-  choose l hl using hl
-  refine ⟨fun i j x => e (average ρ l i j x) + W i j x, fun i j x hi hj => 𝓖.add (he _ x
-    (𝓔.average ρ hρ hsmul (fun a b c ha hb hc => (hl a b c x ⟨ha, hb, hc⟩).1) hi hj))
-    (hWr i j x hi hj), fun i j k x hi hj hk => ?_⟩
-  have h1 := cob_average ρ hρ h4 l hi hj hk
-  have hQ : Simplicial fun s : Finset I => ∀ i ∈ s, x ∈ U i :=
-    ⟨fun hts hs i hi => hs i (hts hi)⟩
-  have h2 : e (altExtend (fun a b d => l a b d x) i j k) = N i j k x := by
-    refine map_altExtend e _ (fun a b d => N a b d x) (fun a => x ∈ U a)
-      (fun a b d ha hb hd h h' h'' => (hl a b d x ⟨ha, hb, hd⟩).2 h h' h'')
-      (fun a b d ha hb hd => ?_) hi hj hk
-    refine V2_alt hQ (hVc x) (x := a) (y := b) (z := d) ?_ (by simp) (by simp) (by simp)
-    intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl <;> assumption
-  rw [← h1, hN] at h2
-  simp only [cob, map_add, map_sub] at h2
-  change V i j k x = (e (average ρ l i j x) + W i j x) + (e (average ρ l j k x) + W j k x) -
-    (e (average ρ l i k x) + W i k x)
-  linear_combination (norm := abel) -h2
+  exact exists_primitive_of_solve (fun _ => le_rfl) 𝓔 𝓖 (fun l hl => ⟨average ρ l,
+    fun i j x hi hj => 𝓔.average ρ hρ hsmul (fun a b c ha hb hc => hl a b c x ha hb hc) hi hj,
+    fun i j k x hi hj hk => cob_average ρ hρ h4 l hi hj hk⟩) e he hlift V hVr hVc
 
 end CentralExtension.Cech
