@@ -40,3 +40,6 @@ base-ring-audit after a trial --shrink (not kept): 399 algebraic-side files abov
 
 ## 2026-12-24 06:35Z claimed
 Claimed by 'Complete the surreals appendix results' (06:30Z refill).
+
+## 2026-12-24 batch 1
+PR #18744 (branch claude/base-ring-units-batch-1): ten files without importers restated over commutative rings (units, regular elements, ordered rings, cleared denominators). Next: files without importers in /BraidKnotOctonion and /QOU/Nuclear, then those with importers.
