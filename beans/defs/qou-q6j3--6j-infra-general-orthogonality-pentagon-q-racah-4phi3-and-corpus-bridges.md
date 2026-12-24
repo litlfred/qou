@@ -2,14 +2,14 @@
 # qou-q6j3
 $schema: bean/1.0.0
 title: '6j infra: general orthogonality, Biedenharn-Elliott pentagon, q-Racah 4phi3 identification, and bridges to the existing corpus'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - mathlibext
     - six-j
 created_at: 2026-12-17T17:46:42Z
-updated_at: 2026-12-17T17:46:42Z
+updated_at: 2026-12-24T07:40:18Z
 parent: qou-q6ji
 ---
 
@@ -37,3 +37,9 @@ Items 1 and 2. Plan: symmetric form of Biedenharn-Elliott in the Racah sums, sum
 - 2026-12-23: PR #18457 merged 17:55:46Z as a225642d3c (items 1-4). Item 5 (root of unity) waits for the owner's card.
 
 2026-12-24: in PR https://github.com/litlfred/qou/pull/18703 (head b75f04ee7a), handed to the merge steward. Close when it merges.
+
+## Closed
+
+Merged in https://github.com/litlfred/qou/pull/18703 (head b75f04ee7a, 2026-12-24 07:35Z). On main a63cb6210b the Lean files of the pull request are the same blobs as at that head (QOU.lean, the module list, apart), where they compiled with the axioms propext, Classical.choice, Quot.sound only.
+
+Item 5, the root-of-unity case, is `MathlibExt.QuantumSixJ.quantum_sixJ_identities_root`. Items 1-4 merged in PR 18457.
