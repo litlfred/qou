@@ -49,34 +49,21 @@ use different q-integer conventions; the Hecke setting requires the
 symmetric form $[n]_q$, so $\mathrm{Li}_2^q$ is the correct
 identification.*
 
-The NF basis of $H_n(R, q)$ decomposes by generator content.  Each
-subset $S \subseteq \{0,\dots,n-2\}$ contributes a blow-up centre
-with spectral coordinate $\prod_{i\in S}\hat{V}_i$ and Markov
-weight $z^{|S|}$; triples and higher generator subsets are not
-independent at level $n$ (they ascend to jet level $n+1$ via the
-pentagon closure of $\Phi_q$, see
-[quantum Bloch group](#def:quantum-bloch-group)).  The independent
-order-1 and order-2 subsets enumerate exactly the singleton and
-pair sums above.
+The formula attaches a blow-up centre to each non-empty subset
+$S \subseteq \{0,\dots,n-2\}$ of generators, with spectral coordinate
+$\prod_{i\in S}\hat{V}_i$ and weight $z^{|S|}$, and keeps the subsets of
+size one and two. This is a choice of the model:
 
-For the adjacent pair $\{i, i+1\}$ the NF elements
-$\sigma_i\sigma_{i+1}$ and $\sigma_{i+1}\sigma_i$ share the same
-spectral support $\hat{V}_i\hat{V}_{i+1}$ (the same blow-up centre,
-distinct elements of $H_n(R, q)$ modulo Yang--Baxter); their combined
-weight is $z^2$, not $2z^2$.  For a non-adjacent pair
-$\{i, j\}$ with $\lvert i-j\rvert\geq 2$ far-commutativity gives
-$\sigma_i\sigma_j = \sigma_j\sigma_i$ and
-$\mathrm{tr}_M(\sigma_i\sigma_j) = z \cdot z = z^2$ — a single NF
-element supporting a single blow-up centre.  In every case the
-combined pair weight is $z^2$.  Summing over all pairs $i<j$ gives
-the claimed quadratic term.
-
-The element $\sigma_0\sigma_1\sigma_0$ is not an independent blow-up
-centre: it decomposes as $\sigma_1\sigma_0\sigma_1$ via Yang--Baxter,
-the same transient support as the adjacent pair.  Higher-order
-subsets of size $\geq 3$ are similarly subsumed — not into level-$n$
-singletons and pairs, but into the level-$(n{+}1)$ jet contribution
-via the pentagon identity of the quantum dilogarithm (for the
-explicit ascension see [jet-tower reformulation](#rem:mass-endomorphism-jet-tower)).
+- *Pairs.* For $i < j$, $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$. When
+  $|i-j| \geq 2$ the two generators commute and there is one element
+  $\sigma_i\sigma_j$. When $j = i+1$ there are two distinct elements
+  $\sigma_i\sigma_{i+1}$ and $\sigma_{i+1}\sigma_i$, each of trace $z^2$;
+  the model counts them as one centre, because their spectral coordinates agree.
+- *Triples and larger subsets.* The elements they give, such as
+  $\sigma_0\sigma_1\sigma_2$, belong to the standard basis of $H_n(R, q)$ and
+  are linearly independent of the shorter ones. The model leaves them out. They would be
+  accounted for at level $n+1$ if the pentagon identity of the quantum
+  dilogarithm absorbed them, as proposed in the
+  [jet-tower reformulation](#rem:mass-endomorphism-jet-tower); that is not proved.
 
 Only the integral identity is proved. The evaluation of $\mathfrak{m}(\varrho)$ additionally needs the localisation of the transient trace to blow-up centres, which is the content of the open [topological decomposition](#conj:topological-mass), and a proof that generator subsets of size at least $3$ contribute nothing at level $n$; the formula is therefore at best conditional on that conjecture.

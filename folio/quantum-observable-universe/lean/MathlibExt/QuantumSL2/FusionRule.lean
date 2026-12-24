@@ -6,7 +6,7 @@ import Mathlib.CategoryTheory.Linear.LinearFunctor
 
 Let `F` be a monoidal functor from a braided `R`-linear category to the modules over a commutative ring `R`, as in
 `MathlibExt.QuantumSL2.BraidedFibre`, that is injective on the endomorphisms of `X ⊗ X`. Let `ev : X ⊗ X ⟶ 𝟙` and
-`coev : 𝟙 ⟶ X ⊗ X` have the loop value `δ`, a unit. If `q⁴ - 1` is not a zero divisor, then `End (X ⊗ X)` is isomorphic
+`coev : 𝟙 ⟶ X ⊗ X` have the loop value `δ`, a unit. If `q² - 1` is not a zero divisor, then `End (X ⊗ X)` is isomorphic
 to `R × R`, and the cup-cap `ev ≫ coev` corresponds to `(δ, 0)` (`exists_algEquiv_prod`).
 -/
 
@@ -117,16 +117,16 @@ theorem exists_column_row {d : R} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶
     conv_rhs => rw [← (b.tensorProduct b).sum_repr (B' 1), map_sum]
     simp only [map_smul, smul_eq_mul, mul_comm]
 
-/-- **Fusion rule.** If the braiding of `X` has the matrix `r • braiding q`, `q⁴ - 1` is not a zero divisor, the loop value
+/-- **Fusion rule.** If the braiding of `X` has the matrix `r • braiding q`, `q² - 1` is not a zero divisor, the loop value
 `d` is a unit and `F` is injective on the endomorphisms of `X ⊗ X`, then these form the algebra `R × R`, in which the
 cup-cap is `(d, 0)`. -/
 theorem exists_algEquiv_prod [BraidedCategory C] [F.Additive] {q r : Rˣ}
-    (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q) (h4 : (q : R) ^ 4 - 1 ∈ nonZeroDivisors R)
+    (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q) (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R)
     (hF : ∀ f g : X ⊗ X ⟶ X ⊗ X, F.map f = F.map g → f = g) {d : Rˣ} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶ X ⊗ X)
     (h : coev ≫ ev = (d : R) • 𝟙 (𝟙_ C)) :
     ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (ev ≫ coev : X ⊗ X ⟶ X ⊗ X) = ((d : R), 0) := by
   obtain ⟨v, w, hvw, htr⟩ := exists_column_row (F := F) (b := b) ev coev h
-  obtain ⟨s, t, hst⟩ := exists_fibreCoeff_eq hc h4 (ev ≫ coev)
+  obtain ⟨s, t, hst⟩ := exists_fibreCoeff_eq hc h2 (ev ≫ coev)
   have he : (ev ≫ coev) ≫ ev ≫ coev = (d : R) • (ev ≫ coev) := by
     rw [Category.assoc, ← Category.assoc coev, h, Linear.smul_comp, Category.id_comp, Linear.comp_smul]
   have m1 : ∀ x y, v x * w y = s * (if x = y then 1 else 0) + t * (vol q⁻¹ x * vol q⁻¹ y) := fun x y => by
@@ -165,7 +165,7 @@ theorem exists_algEquiv_prod [BraidedCategory C] [F.Additive] {q r : Rˣ}
     rw [fibreCoeff_add, fibreCoeff_smul, fibreCoeff_smul, fibreCoeff_one, hst, smul_smul]
   refine exists_algEquiv_prod_of_span (A := End (X ⊗ X)) (e := (ev ≫ coev : X ⊗ X ⟶ X ⊗ X)) he (fun f => ?_)
     fun x y hxy => ?_
-  · obtain ⟨x, y, hxy⟩ := exists_fibreCoeff_eq hc h4 f
+  · obtain ⟨x, y, hxy⟩ := exists_fibreCoeff_eq hc h2 f
     refine ⟨x, y * t', fibreCoeff_injective (b := b) hF ?_⟩
     refine hxy.trans (Eq.trans ?_ (hM x (y * t')).symm)
     rw [mul_assoc, ht', mul_one]
