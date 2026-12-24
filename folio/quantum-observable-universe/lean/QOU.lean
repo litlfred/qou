@@ -2630,6 +2630,7 @@ import QOU.EightfoldWay.StrangeDownRatioAnyWord
 import QOU.EightfoldWay.StrangeDownRatioFromGenerationWords
 import QOU.EightfoldWay.StrangeDownRatioSumOfWords
 import QOU.EightfoldWay.StrangeFusionPairSelectionAndDashenShift
+import QOU.EightfoldWay.RadiativeRemainders
 import QOU.EightfoldWay.Su3ColourK0K4LevelThreeChannelAndStrongCpFraming
 import QOU.EightfoldWay.ColourTransportSignTwist
 import QOU.EightfoldWay.SubgroupExtensionObstruction
@@ -4920,6 +4921,16 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevSaddleWindow.AngleMemWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevSaddleWindow.AbsSumKashaevProdSaddleWindowLe
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand.Vol41MemSharpLevelCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevThreeHalvesBand
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand.EtaLe
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand.LowerFactor
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand.UpperFactor
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand.Centre
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand.PeakErr
+import QOU.Transcendental.BraidKnotOctonion.BorromeanConnectedPartBounds
+import QOU.BraidsAndKnots.BorromeanConnectedPart
+import QOU.Transcendental.EightfoldWay.RadiativeLogRemainder
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowAssembly
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowAssembly.AbsSumKashaevProdWindowSubModelLe
@@ -8441,6 +8452,7 @@ import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.OneSubCosHalfDeficitPos
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.OneSubCosHalfDeficitQ
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.HalfDeficitQPos
+import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.DeficitArcsin
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic.SinSaddle
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic.SinSaddlePrime

@@ -3,6 +3,7 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm
+import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.DeficitArcsin
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.HalfDeficitQPos
 import QOU.Transcendental.MathlibExt.HyperbolicAngle
 import QOU.Transcendental.MathlibExt.HyperbolicAngle.Napier
@@ -17,7 +18,8 @@ over any commutative ring), `[2]_{q²} = [3]_q − 1` and `[3]_q − 3 = h²`
 (`qInt2Sq_eq_qInt3_sub_one`, `qInt3_sub_three`), the polynomial identity (`key_identity`), the
 half-deficit as `π − θ_T − θ_O` (`halfDeficit_eq_pi_sub_dihedrals`, below), the deficit identity
 (`one_sub_cos_half_deficit`, `one_sub_cos_half_deficit_q`), `D(3) = 32`
-(`D_three`) and positivity of the deficit (`halfDeficit_q_pos`).
+(`D_three`), positivity of the deficit (`halfDeficit_q_pos`) and its arcsine form
+(`deficit_eq_four_arcsin`).
 
 The dihedral angles are those of actual cells: `cells_dihedral` takes any regular tetrahedron and
 octahedron of edge `ℓ = 2 log |q|` in hyperbolic three-space (hyperboloid model,
@@ -212,7 +214,10 @@ theorem q_cell_fcc_deficit_closed_form_full :
       1 - cos (halfDeficit (qInt3 q)) = (q - q⁻¹) ^ 4 / (2 * D (qInt3 q))) ∧
     D 3 = 32 ∧
     -- The deficit is positive away from `q = ±1`.
-    (∀ q : ℝ, q ≠ 0 → q ^ 2 ≠ 1 → 0 < halfDeficit (qInt3 q)) :=
+    (∀ q : ℝ, q ≠ 0 → q ^ 2 ≠ 1 → 0 < halfDeficit (qInt3 q)) ∧
+    -- The deficit `δ = 2 · halfDeficit` as an arcsine.
+    (∀ q : ℝ, q ≠ 0 →
+      2 * halfDeficit (qInt3 q) = 4 * arcsin ((q - q⁻¹) ^ 2 / (2 * √(D (qInt3 q))))) :=
   ⟨fun hq hq1 => ⟨cells_exist finrank_euclideanSpace_fin hq hq1,
       fun _ _ hT hV _ _ _ _ a b c d e f _ _ _ a' b' c' ε δ =>
         cells_dihedral finrank_euclideanSpace_fin hq hq1 hT hV a b c d e f a' b' c' ε δ⟩,
@@ -223,6 +228,7 @@ theorem q_cell_fcc_deficit_closed_form_full :
     fun x hx => one_sub_cos_half_deficit x hx,
     fun q hq => one_sub_cos_half_deficit_q q hq,
     D_three,
-    fun q hq hq1 => halfDeficit_q_pos q hq hq1⟩
+    fun q hq hq1 => halfDeficit_q_pos q hq hq1,
+    fun q hq => deficit_eq_four_arcsin q hq⟩
 
 end QOU.Nuclear.QTetFccDeficitClosedForm
