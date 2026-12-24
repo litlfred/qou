@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T07:15:40.682550+00:00",
-  "commitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "computedAt": "2026-12-23T14:41:54.808258+00:00",
+  "commitSha": "10e88b47b6b44da3cf4fe6adfd77548e8bf784a9",
   "assertions": [
     {
       "name": "onray_reproduces_committed_resummation",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 33,
   "computation": "qbeta-c3-deformed-median-discontinuity",
   "scriptFile": "qbeta_c3_deformed_median_discontinuity_probe.py",
-  "scriptHash": "d8f183e3b817",
-  "scriptCommitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "scriptHash": "a8ca5abbe191",
+  "scriptCommitSha": "10e88b47b6b44da3cf4fe6adfd77548e8bf784a9",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

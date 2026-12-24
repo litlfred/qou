@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T17:36:16.878000+00:00",
-  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "computedAt": "2026-12-23T12:41:40.726323+00:00",
+  "commitSha": "14a2de87d690f98f93caf7d3c57e22d2529a4b8b",
   "assertions": [
     {
       "name": "seminormal_relations_ok",
@@ -60,11 +60,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 210,
   "computation": "level3-su3-channel",
   "scriptFile": "level3_su3_channel_probe.py",
-  "scriptHash": "4857bf0d7198",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "918040e9e5c3",
+  "scriptCommitSha": "14a2de87d690f98f93caf7d3c57e22d2529a4b8b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -72,8 +72,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",

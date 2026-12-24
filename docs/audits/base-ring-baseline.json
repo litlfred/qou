@@ -27,9 +27,6 @@
   "BraidKnotOctonion/BWVacuumRowStokesMonodromy.lean": {
    "field-tactic": 2
   },
-  "BraidKnotOctonion/BarTransport.lean": {
-   "field-class": 2
-  },
   "BraidKnotOctonion/BondChiralitySixStrand/CaseGLeft.lean": {
    "field-class": 1,
    "field-tactic": 1
@@ -442,9 +439,6 @@
   },
   "BraidKnotOctonion/RegularRepBlockTrace.lean": {
    "field-class": 2
-  },
-  "BraidKnotOctonion/RevBoundedExcessAssembly.lean": {
-   "field-class": 4
   },
   "BraidKnotOctonion/RibbonHeckeDimension.lean": {
    "field-class": 1
@@ -1382,14 +1376,8 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/Core/HiggsVacuumResidual.lean": {
-   "field-class": 3
-  },
   "QOU/Core/MarkovBondRule.lean": {
    "field-class": 1
-  },
-  "QOU/Core/NSymTraceAlgebra.lean": {
-   "field-class": 3
   },
   "QOU/Core/OctonionSU3BracketClosure.lean": {
    "field-class": 1
@@ -1597,11 +1585,7 @@
    "field-class": 7
   },
   "QOU/MassTheory/ColourCubicProjectiveIso.lean": {
-   "field-class": 2,
-   "field-tactic": 1
-  },
-  "QOU/MassTheory/CompositionFeasibilityProgram.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/MassTheory/CoordinationSaturation.lean": {
    "field-tactic": 2
@@ -1735,10 +1719,6 @@
   "QOU/MassTheory/PairwiseChainLeadingOrder.lean": {
    "field-tactic": 1
   },
-  "QOU/MassTheory/PalindromicInvolutionLift.lean": {
-   "field-class": 2,
-   "field-tactic": 3
-  },
   "QOU/MassTheory/PhotonBarClosure.lean": {
    "field-class": 1,
    "field-tactic": 2
@@ -1765,10 +1745,6 @@
   },
   "QOU/MassTheory/PsdDetOneTrace.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/QGaugeSpectralRigidity.lean": {
-   "field-class": 2,
-   "field-tactic": 2
   },
   "QOU/MassTheory/RossoJonesH4.lean": {
    "field-class": 1
@@ -1865,9 +1841,6 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/Nuclear/BringLatticeRanks.lean": {
-   "field-class": 2
-  },
   "QOU/Nuclear/C1DeterminantRelation.lean": {
    "field-class": 1,
    "field-tactic": 1
@@ -1943,9 +1916,6 @@
   "QOU/Nuclear/Fig8CyclotomicBarInvariance.lean": {
    "field-class": 7,
    "field-tactic": 1
-  },
-  "QOU/Nuclear/FiveTwoCuspShapeBarParity.lean": {
-   "field-class": 2
   },
   "QOU/Nuclear/FiveTwoDiscriminant.lean": {
    "field-tactic": 1
