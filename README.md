@@ -326,6 +326,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.BraidPeriodConjecture` | `BraidPeriodConjecture.lean` |
 | `MathlibExt.BranchedCoverRiemannHurwitz` | `BranchedCoverRiemannHurwitz.lean` |
 | `MathlibExt.BranchLocusSymmetry` | `BranchLocusSymmetry.lean` |
+| `MathlibExt.BrickTiling` | `BrickTiling.lean` |
 | `MathlibExt.BringCanonicalUniqueness` | `BringCanonicalUniqueness.lean` |
 | `MathlibExt.BringContactOrder` | `BringContactOrder.lean` |
 | `MathlibExt.BringCyclicFixedPoints` | `BringCyclicFixedPoints.lean` |
@@ -388,6 +389,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CitedLatticeCounts` | `CitedLatticeCounts.lean` |
 | `MathlibExt.CitedLatticeCubBonds` | `CitedLatticeCubBonds.lean` |
 | `MathlibExt.CitedPBWCrystal` | `CitedPBWCrystal.lean` |
+| `MathlibExt.ClosedSwelling` | `ClosedSwelling.lean` |
 | `MathlibExt.CoalgebraExp` | `CoalgebraExp.lean` |
 | `MathlibExt.CobdDuality` | `CobdDuality.lean` |
 | `MathlibExt.CocycleTorsor` | `CocycleTorsor.lean` |
@@ -412,6 +414,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ConnectedGroupoidGerbe` | `ConnectedGroupoidGerbe.lean` |
 | `MathlibExt.ConstantGroupScheme` | `ConstantGroupScheme.lean` |
 | `MathlibExt.ContactForms` | `ContactForms.lean` |
+| `MathlibExt.ContMDiffChart` | `ContMDiffChart.lean` |
 | `MathlibExt.ConvolutionAlgebra` | `ConvolutionAlgebra.lean` |
 | `MathlibExt.CoordinateTransvections` | `CoordinateTransvections.lean` |
 | `MathlibExt.CopiesChains` | `CopiesChains.lean` |
@@ -755,6 +758,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.MagnusChenAndAssociatorConjugation` | `MagnusChenAndAssociatorConjugation.lean` |
 | `MathlibExt.MajStandardization` | `MajStandardization.lean` |
 | `MathlibExt.ManifoldLocalHomology` | `ManifoldLocalHomology.lean` |
+| `MathlibExt.ManifoldRestrictScalars` | `ManifoldRestrictScalars.lean` |
 | `MathlibExt.MapGenusNonneg` | `MapGenusNonneg.lean` |
 | `MathlibExt.MatrixCoefficientBialgebra` | `MatrixCoefficientBialgebra.lean` |
 | `MathlibExt.MatrixSemisimple` | `MatrixSemisimple.lean` |
@@ -1321,6 +1325,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.Polylog.*` | `7 files` |
 | `MathlibExt.QBorel.*` | `1 files` |
 | `MathlibExt.QBorelLevel.*` | `1 files` |
+| `MathlibExt.QDifferenceModule.*` | `7 files` |
 | `MathlibExt.QHolonomic.*` | `3 files` |
 | `MathlibExt.QuantumCasimir.*` | `34 files` |
 | `MathlibExt.QuantumExterior.*` | `7 files` |
