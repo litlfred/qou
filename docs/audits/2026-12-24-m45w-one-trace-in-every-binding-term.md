@@ -160,3 +160,57 @@ blow-up completely; medium `6 ≤ A ≤ 14` ratio spread `max/min = 1.126`).
    the exact relation between the canonical alternating sign and `N44`
    edge-share damping remains open.
 
+## Derivation D4 upgrade (2026-12-24, state-keyed `Arm2B`)
+
+All three gaps isolated above close simultaneously with **zero fitted
+parameters** by uniting three existing corpus results at 85 dps:
+
+1. **State-keyed `H_2(q)` isospin projectors (`isospin-singlet-binds-more.md`,
+   `QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet`).** Replacing the
+   content-keyed `(z, z - h/2, z - h)` bond traces with the exact `H_2(q)`
+   isospin projector traces `V_pn = μ_- = (q_0 - z)/[2]_q = 0.247298` (`I = 0`
+   singlet) and `V_pp = V_nn = μ_+ = (z + q_0^{-1})/[2]_q = 0.752702` (`I = 1`
+   triplet) eliminates the inverted `b_nn > b_pn > b_pp` ordering and restores
+   exact strong-force charge symmetry (`B_strong(T) == B_strong(3He)` to `1e-40`),
+   so `T - 3He = +0.679 MeV` is pure Coulomb.
+2. **Canonical `Δ_canon(V)` + `N21` `U` + `N44` edge share.** On the 3D FCC
+   complex (`#18666` `bulk_volume.py`), each bond contributes
+   `U_N21 · Δ_canon(V)` with `Δ_canon(V) = Li_2^q(-|V|) - Li_2^q(-1)`
+   (`b_pn = 2.653 MeV`, `b_like = 0.801 MeV`) weighted by the `N44` edge share
+   `s_e = 1` (lone) or `z · q_0^{-k_cell/2}`. On interior bulk FCC edges
+   (`k_cell = 4`: `2` tets + `2` octs), the exact algebraic identity
+   `z · q_0^{-2} = q_0 / (q_0² + 1) = 1 / [2]_q` holds identically.
+3. **`#18666` FCC simplicial cell excess minus `N47` FCC point-site Coulomb.**
+   Adding the port-cap-weighted simplicial cells (`face + tet + hinge + oct`
+   with `ρ = √([2]_q [3]_q / [4]_q)`) closes the `4He` `K_4` tetrahedral excess
+   (`28.436` vs `28.296 MeV`, `+0.50%`), yields an automatic zero-fit bulk
+   saturation energy `a_vol = 16.625 MeV/nucleon`, and — after subtracting the
+   exact `N47` FCC point-site Coulomb at `d_nn = (3/2) λ̄_π` (derived `α_EM`) —
+   reduces 16-nuclide (`D`–`56Fe`) error from **`19.91% → 4.88%` median
+   (`20.33% → 7.02%` mean, `max/min = 1.261`)**.
+
+| Nuclide | `E_FCC` | `#18632` (`19.91%` med) | `Arm2B` (`4.88%` med) | Measured (AME) | `Arm2B` rel. err |
+|---|---:|---:|---:|---:|---:|
+| D | 1 | 2.422 | 2.653 | 2.225 | +19.26% |
+| T | 3 | 7.715 | 9.344 | 8.482 | +10.17% |
+| 3He | 3 | 5.981 | 8.665 | 7.718 | +12.27% |
+| 4He | 6 | 13.748 | 28.436 | 28.296 | +0.50% |
+| 6Li | 11 | 24.530 | 39.474 | 31.994 | +23.38% |
+| 7Li | 14 | 32.773 | 41.598 | 39.245 | +6.00% |
+| 9Be | 21 | 47.993 | 61.902 | 58.165 | +6.43% |
+| 10B | 25 | 54.427 | 72.164 | 64.751 | +11.45% |
+| 12C | 32 | 68.777 | 90.430 | 92.162 | -1.88% |
+| 14N | 39 | 82.763 | 102.368 | 104.660 | -2.19% |
+| 16O | 48 | 101.224 | 130.489 | 127.619 | +2.25% |
+| 20Ne | 63 | 127.531 | 166.948 | 160.645 | +3.92% |
+| 24Mg | 79 | 157.436 | 203.229 | 198.257 | +2.51% |
+| 28Si | 96 | 191.037 | 242.527 | 236.537 | +2.53% |
+| 40Ca | 150 | 278.258 | 362.009 | 342.052 | +5.83% |
+| 56Fe | 222 | 422.987 | 501.175 | 492.254 | +1.81% |
+
+`binding_via_interface_knot.py` remains unified bit-for-bit with
+`binding_block_multiplicative.py` (verified to `1e-50` by witness assertions):
+`D = 2.653 MeV`, `T = 9.344 MeV`, `3He = 8.665 MeV` (`T - 3He = +0.679 MeV`
+pure Coulomb, `max/min = 1.083`).
+
+
