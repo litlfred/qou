@@ -70,6 +70,7 @@ import BraidKnotOctonion.SiteReversal
 import MathlibExt.Polylog.DepthTwo
 import MathlibExt.SymmetricCasimir
 import MathlibExt.BringHodgeSplitting
+import MathlibExt.ThreeSymmetric
 import MathlibExt.UqRankTwoFibre
 import MathlibExt.TranscriptionFibreRankTwo
 import MathlibExt.TiltingSl2.Summand
