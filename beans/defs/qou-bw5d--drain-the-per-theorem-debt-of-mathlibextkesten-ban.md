@@ -16,3 +16,5 @@ Claimed 2026-12-24 07:31Z by 'Prove cited formal-group results in Lean'.
 
 ## Done when
 transcendental-per-theorem-audit.py --check shows the Kesten files at 0, with the baseline not raised.
+
+LatticeGreen is claimed by "Prove all temporarily approved results", PrincipalBundle by "Prove so(N) and sp(N) braid relations", and Tauberian by "Prove Halverson's Frobenius formula and theorems" (2026-12-24 07:40Z).

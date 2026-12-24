@@ -1,14 +1,13 @@
 ---
 # qou-t3d1
-$schema: bean/1.0.0
 title: 'Drain the 15844 admit: split PhaseBoundaryMinorZeros (matrix-use 2, per-theorem 3)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - strangler-admit
 created_at: 2026-12-19T15:00:00Z
-updated_at: 2026-12-19T15:00:00Z
+updated_at: 2026-12-24T07:33:23Z
 parent: qou-t3cf
 ---
 
@@ -29,3 +28,8 @@ Drain, once the other PRs have landed:
 - The per-theorem admit is down from 3 to 2. The two principal-minor theorems stay in the Transcendental module, now stated over a generic domain.
 - A first attempt (c4185b2bfb) moved them to Core too. The pre-transcription ratchet then flagged the module as new post-transcription T4 (0 -> 4), so it was reverted.
 - What is left: debt 2 and matrix-use type 2. Clearing either needs a Matrix-free statement of the minors, or an owner ruling that T4 Gram-minor modules may sit outside the boundary.
+
+
+
+## 2026-12-24 07:40Z claimed
+Claimed by 'Build knot-theory Lean layer' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.

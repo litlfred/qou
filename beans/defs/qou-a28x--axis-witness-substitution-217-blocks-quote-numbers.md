@@ -1,14 +1,13 @@
 ---
 # qou-a28x
-$schema: bean/1.0.0
 title: 'AXIS: witness-substitution -- 217 blocks quote numbers no declared witness carries'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T03:43:44Z
-updated_at: 2026-12-23T03:52:37Z
+updated_at: 2026-12-24T07:33:22Z
 parent: qou-5vkl
 ---
 
@@ -506,3 +505,8 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 ## 2026-12-23 — re-measured on main (thread "Drain the stability backlog chores")
 
 `bun folio/pipeline/witness-substitution-audit.ts` on origin/main: 4872 blocks scanned, 453 quote high-precision literals, **358 failing** (was 217 of 2705 on 2026-08-10): unsourced-literal 79 blocks (9841 literals), no-witness-declared 279 blocks, externally-attributed 42 (reported, not failing). The 2026-08-16 conclusion stands: number matching cannot close this; the general fix is provenance at the source (a substitution mechanism that renders a quoted value from a named witness field, or producers declaring consuming blocks). That is a platform design change, so it is not drained block by block here.
+
+
+
+## 2026-12-24 07:40Z claimed
+Claimed by 'Drain the open-conjectures backlog lane' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.

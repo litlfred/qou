@@ -1,14 +1,13 @@
 ---
 # qou-1qsw
-$schema: bean/1.0.0
 title: pyhecke.atom carries THREE inconsistent nucleon constructions (nets differ by 24%) and different consumers read different ones
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T16:24:57Z
-updated_at: 2026-12-19T12:45:00Z
+updated_at: 2026-12-24T07:33:21Z
 parent: qou-5vkl
 ---
 
@@ -1103,3 +1102,8 @@ Next step, which needs no owner call (exemption 1, a precision increase): route 
 
 ## 2026-12-19 resolved: the 4.8e-5 gap is the q source
 nf_channel_exact read _TR_M_FRAC at q = 111/100 while build_nucleon_nf's coefficients are at q0. Read at q0 the two paths agree to 1e-17 (0.62932840220292199); the block weights were never the cause. Fixed in PR 15798 commit ccc2818f6a: nf_channel_exact(nf, q=None) reads non-Fraction NFs at the proton q0 and refuses float q. The canonical-word question (qou-99qc) is unchanged, so this bean stays open for that.
+
+
+
+## 2026-12-24 07:40Z claimed
+Claimed by 'Prove the n-body action sector is local' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.

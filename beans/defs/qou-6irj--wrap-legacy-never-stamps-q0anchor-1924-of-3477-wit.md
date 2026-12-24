@@ -1,14 +1,13 @@
 ---
 # qou-6irj
-$schema: bean/1.0.0
 title: 'wrap_legacy never stamps q0Anchor: 1,924 of 3,477 witnesses (55.3%) are invisible to every q0-anchor audit; 384 of them carry a q0 value'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T03:21:09Z
-updated_at: 2026-12-22T23:10:33Z
+updated_at: 2026-12-24T07:33:22Z
 parent: qou-5vkl
 ---
 
@@ -166,3 +165,8 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 slice merged, claim released
 PR #17570 is on main. 24 witnesses declare their q0 anchor. Still open: the live witnesses with a q0 value and no q0Anchor key (75 before this PR), including charge_symmetry_bond_probe and qbeta_sp2_diagonal_crossing_probe, which crash on re-run, and knot-operator-census-group-actions, which computes at a typed 1.10998.
+
+
+
+## 2026-12-24 07:40Z claimed
+Claimed by 'Drain the exposition backlog lane' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.
