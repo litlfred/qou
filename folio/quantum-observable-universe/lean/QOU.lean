@@ -2630,6 +2630,7 @@ import QOU.EightfoldWay.StrangeDownRatioAnyWord
 import QOU.EightfoldWay.StrangeDownRatioFromGenerationWords
 import QOU.EightfoldWay.StrangeDownRatioSumOfWords
 import QOU.EightfoldWay.StrangeFusionPairSelectionAndDashenShift
+import QOU.EightfoldWay.RadiativeRemainders
 import QOU.EightfoldWay.Su3ColourK0K4LevelThreeChannelAndStrongCpFraming
 import QOU.EightfoldWay.ColourTransportSignTwist
 import QOU.EightfoldWay.SubgroupExtensionObstruction
@@ -3006,6 +3007,7 @@ import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
 import QOU.MassTheory.DeuteronNaiveZMagnitude
 import QOU.MassTheory.DiagonalInsertionExpansionCommRing
 import QOU.MassTheory.DoorVParityNoIdentity
+import QOU.MassTheory.ElectronPionRelations
 import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.MassTheory.EmGermMomentVanishing
 import QOU.MassTheory.EquidistantCoordinationCap
@@ -3535,6 +3537,7 @@ import QOU.Nuclear.BerezinianCrossTermParity
 import QOU.Nuclear.BetaAnalogIsospinSplit
 import QOU.Nuclear.BetaAverageVsArranged
 import QOU.Nuclear.BetaDifferenceIsospinSlope
+import QOU.Nuclear.BetaStepScale
 import QOU.Nuclear.BirkhoffAmplitudeE
 import QOU.Nuclear.BirkhoffAmplitudeWellPosed
 import QOU.Nuclear.BirkhoffBarOddPythagorasBridge
@@ -3932,12 +3935,14 @@ import QOU.Nuclear.UniversalScaleMinimax
 import QOU.Nuclear.WignerCoefficientFromChannelSplit
 import QOU.Nuclear.NucleonPairSums
 import QOU.Nuclear.FrobeniusTwoRow
+import QOU.Nuclear.LatticeStepLength
 import QOU.Nuclear.QHaarChannelSplit
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
 import QOU.Nuclear.V23GapOrder
 import QOU.Nuclear.VertexAverageIdentities
+import QOU.Nuclear.VolumeRatioReciprocity
 import QOU.Nuclear.WeakAmplitudeWeightTrace
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.Nuclear.WeightShiftZeroTrace
@@ -4920,6 +4925,16 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevSaddleWindow.AngleMemWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevSaddleWindow.AbsSumKashaevProdSaddleWindowLe
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand.Vol41MemSharpLevelCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevThreeHalvesBand
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand.EtaLe
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand.LowerFactor
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand.UpperFactor
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand.Centre
+import QOU.Transcendental.BraidKnotOctonion.BorromeanThreeHalvesBand.PeakErr
+import QOU.Transcendental.BraidKnotOctonion.BorromeanConnectedPartBounds
+import QOU.BraidsAndKnots.BorromeanConnectedPart
+import QOU.Transcendental.EightfoldWay.RadiativeLogRemainder
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowAssembly
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowAssembly.AbsSumKashaevProdWindowSubModelLe
@@ -8441,6 +8456,7 @@ import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.OneSubCosHalfDeficitPos
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.OneSubCosHalfDeficitQ
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.HalfDeficitQPos
+import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.DeficitArcsin
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic.SinSaddle
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic.SinSaddlePrime
@@ -9790,6 +9806,12 @@ import MathlibExt.QuantumSL2.Coaction
 import MathlibExt.QuantumSL2.FusionRule
 import MathlibExt.QuantumSL2.HalfTwist
 import MathlibExt.QuantumSL2.SimpleEnd
+import MathlibExt.QuantumSL2.KauffmanCrossing
+import MathlibExt.QuantumSL2.KauffmanSquare
+import MathlibExt.QuantumSL2.StrandPower
+import MathlibExt.QuantumSL2.StrandTower
+import MathlibExt.QuantumSL2.TensorTower
+import MathlibExt.QuantumSL2.NonPlanar
 import MathlibExt.LinkDiagram.CycleParity
 import MathlibExt.LinkDiagram.PlaneParity
 import MathlibExt.LinkDiagram.CycleRank
@@ -9866,6 +9888,7 @@ import MathlibExt.LinkDiagram.PlaneIndex
 import MathlibExt.PositiveBraidWord
 import QOU.BraidsAndKnots.GenBraid.ConwayGenus
 import QOU.BraidsAndKnots.GenBraid.DiagramConway
+import QOU.BraidsAndKnots.GenBraid.GenusFormula
 import QOU.BraidsAndKnots.GenBraid.PositiveGenus
 import QOU.BraidsAndKnots.BraidClosureSurface
 import QOU.BraidsAndKnots.KashaevLinkModel

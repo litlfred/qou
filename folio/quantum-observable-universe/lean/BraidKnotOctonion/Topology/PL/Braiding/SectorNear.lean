@@ -31,11 +31,13 @@ namespace Sec
 
 open Set Filter Topology Finset
 
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
 variable {m : ℕ}
 
 section letter
 
-variable {A B : Fin (m + 1) → ℝ × ℝ}
+variable {A B : Fin (m + 1) → 𝕜 × 𝕜}
 
 lemma pq_self (x : Pr m) : pq A B x x = 0 := by unfold pq; ring
 
@@ -69,26 +71,28 @@ lemma ltr_of_SW {x : Pr m} (h : SW A B x) :
   rw [dif_pos (rk_meet h ▸ rkF_lt h)]
   simp only [rk_meet h]
 
-lemma ltr_congr {A' B' : Fin (m + 1) → ℝ × ℝ} {x y : Pr m} (h : SW A B x) (h' : SW A' B' y)
+lemma ltr_congr {A' B' : Fin (m + 1) → 𝕜 × 𝕜} {x y : Pr m} (h : SW A B x) (h' : SW A' B' y)
     (er : rkF A B x = rkF A' B' y) (eo : ov A B x = ov A' B' y) : ltr A B x = ltr A' B' y := by
   rw [ltr_of_SW h, ltr_of_SW h']
   simp only [er, eo]
 
 end letter
 
-variable {A B : ℝ → Fin (m + 1) → ℝ × ℝ} {z : ℝ}
+variable [TopologicalSpace 𝕜] [OrderTopology 𝕜]
+
+variable {A B : 𝕜 → Fin (m + 1) → 𝕜 × 𝕜} {z : 𝕜}
 
 section near
 
 /-- A continuous function positive at `z` is positive near `z`. -/
-lemma ev_pos {f : ℝ → ℝ} (hf : ContinuousAt f z) (h : 0 < f z) : ∀ᶠ s in 𝓝 z, 0 < f s :=
+lemma ev_pos {f : 𝕜 → 𝕜} (hf : ContinuousAt f z) (h : 0 < f z) : ∀ᶠ s in 𝓝 z, 0 < f s :=
   hf.eventually (Ioi_mem_nhds h)
 
-lemma ev_neg {f : ℝ → ℝ} (hf : ContinuousAt f z) (h : f z < 0) : ∀ᶠ s in 𝓝 z, f s < 0 :=
+lemma ev_neg {f : 𝕜 → 𝕜} (hf : ContinuousAt f z) (h : f z < 0) : ∀ᶠ s in 𝓝 z, f s < 0 :=
   hf.eventually (Iio_mem_nhds h)
 
 /-- A continuous function nonzero at `z` keeps its sign near `z`. -/
-lemma ev_sign {f : ℝ → ℝ} (hf : ContinuousAt f z) (h : f z ≠ 0) :
+lemma ev_sign {f : 𝕜 → 𝕜} (hf : ContinuousAt f z) (h : f z ≠ 0) :
     ∀ᶠ s in 𝓝 z, (0 < f s ↔ 0 < f z) := by
   rcases lt_or_gt_of_ne h with h | h
   · filter_upwards [ev_neg hf h] with s hs
