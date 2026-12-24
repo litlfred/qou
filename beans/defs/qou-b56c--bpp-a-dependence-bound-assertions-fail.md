@@ -1,14 +1,13 @@
 ---
 # qou-b56c
-$schema: bean/1.0.0
-title: "bpp-a-dependence-bound: 4 assertions fail on main"
+title: 'bpp-a-dependence-bound: 4 assertions fail on main'
 status: todo
 type: bug
 priority: normal
 tags:
     - stabilization
 created_at: 2026-12-22T21:40:00Z
-updated_at: 2026-12-23T10:10:00Z
+updated_at: 2026-12-24T01:27:00Z
 parent: qou-agvb
 ---
 
@@ -27,3 +26,8 @@ Found while tracing moved values for qou-agvb; details are in /mnt/project-files
 - **Already explicitly superseded** by the 2026-12-15 `qou-gcmn` owner rulings (`docs/audits/2026-12-15-bpp-rebaseline-ruled-ordering.md` #14922, `docs/audits/2026-12-15-kappa-ratio-form-markov.md`, `computations/probes/bpp_higher_a_sparse_probe.py`, `computations/probes/bpp_log_ratio_markov_probe.py` — which proved the log-ratio bond is exact & ordering-independent while withdrawing the first branch of `bpp_a_dependence_bound_probe.py`).
 - **Citations:** `0` blocks in `folio/` cite `bpp-a-dependence-bound` or `bpp_a_dependence_bound_probe.py`; only `docs/audits/2026-12-15-kappa-ratio-form-markov.md:23` (unchanged chain bond), `docs/coordination/owner-rulings.md:1836`, and 3 successor probes in `computations/`.
 - **Action taken:** Left producer & witness unmodified (zero assertion weakening). Released `in-progress -> todo` pending owner decision: **(a)** retire `bpp_a_dependence_bound_probe.py` to `fsh-guts` as superseded by `bpp_higher_a_sparse_probe.py` + `bpp_log_ratio_markov_probe.py`, or **(b)** re-baseline it to compare against the ordering-independent log-ratio bond.
+
+
+
+## 2026-12-24 01:27Z owner answer, claimed
+litlfred chose "Retire it" on the card in 'Derive the strong binding terms', and that thread is doing the work. Do not reassign.

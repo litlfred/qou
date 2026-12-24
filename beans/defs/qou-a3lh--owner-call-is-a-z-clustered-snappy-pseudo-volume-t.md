@@ -1,6 +1,5 @@
 ---
 # qou-a3lh
-$schema: bean/1.0.0
 title: 'OWNER CALL: is a Z-clustered SnapPy pseudo-volume the right geometric input to A(K) at all?'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-09-12T20:15:44Z
-updated_at: 2026-11-29T10:25:30Z
+updated_at: 2026-12-24T01:27:01Z
 parent: qou-v2om
 ---
 
@@ -100,3 +99,8 @@ Checked against main 129211883. Status unchanged (todo). OWNER CALL, unanswered 
 
 ## 2026-12-20 — triage (thread "Build a hyperbolic 3-space library in Lean", backlog drain)
 Owner call (title). No agent work until a card is answered; it needs a decision card in the binding/A(K) lane, not in the hyperbolic library.
+
+
+
+## 2026-12-24 01:27Z owner answer, claimed
+litlfred chose "Recompute a true volume" on the card in 'Derive the strong binding terms', and that thread is doing the work. Do not reassign.

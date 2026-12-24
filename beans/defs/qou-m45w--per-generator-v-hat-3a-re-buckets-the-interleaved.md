@@ -1,6 +1,5 @@
 ---
 # qou-m45w
-$schema: bean/1.0.0
 title: per_generator_V_hat_3A re-buckets the interleaved nucleon word by generator; v_p = V0·V1 is the grouped-word trace
 status: in-progress
 type: bug
@@ -8,7 +7,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-27T20:31:47Z
-updated_at: 2026-11-29T10:26:30Z
+updated_at: 2026-12-24T01:27:01Z
 parent: qou-myts
 ---
 
@@ -67,3 +66,8 @@ T1 already uses the convention-D block word traces (v_p=0.629328, v_n=0.475134).
 - T2 falls about 35-40 percent and T3 roughly halves at every A.
 - Second inconsistency: `predict_binding` hardcodes T1_atom = 0 because the witness V_pn = 0. Under convention D V_pn = 0.508 is nonzero, so that structural zero no longer holds.
 Measured only; production unchanged pending an owner card. Script: /mnt/project-files/handoff/m45w-t2t3-convD-compare-2026-12-19.py
+
+
+
+## 2026-12-24 01:27Z owner answer, claimed
+litlfred chose "Interleaved everywhere" on the card in 'Derive the strong binding terms', and that thread is doing the work. Do not reassign.
