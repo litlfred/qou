@@ -1,6 +1,5 @@
 ---
 # qou-zqp4
-$schema: bean/1.0.0
 title: 'Issue #10155: Topology infrastructure for the generation count (PL braid closures, surfaces, annuli)'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-19T06:30:00Z
+updated_at: 2026-12-24T00:55:52Z
 parent: qou-5vkl
 ---
 
@@ -60,3 +59,8 @@ Second result, same branch, head effdb4f9f4: `HeckeTemperleyLieb/ConwayDegreeBou
 2026-12-23 15:10Z: stage C results are in PR #18355 (approved, in the merge queue). The rest of stage C (deg Conway <= 1 - chi for every Seifert surface) and part of stage B (Lean Seifert surfaces, surfaces of closed braids) are with bean qou-t0no, issue #18391, branch claude/seifert-surfaces-2026-12-23. The claim here is released; stages D and E are open.
 
 2026-12-24: PR #18355 merged (136e4226df, 00:15Z).
+
+
+
+## 2026-12-24 00:55Z smearing thread (relayed)
+Stage E compiles in Lean with no cited steps. In a cusped hyperbolic 3-manifold, an annulus with boundary in the cusps and non-contractible core moves into the cusps rel boundary, and so does a π₁-injective torus; both hold for every finite-volume quotient of H³. The PR opens after PR 18565 merges. Still open: stage D (classification of annuli) and S-equivalence of the Seifert matrices of all surfaces of a link. Priority normal: after the tau ruling these stages no longer prove the generation count.
