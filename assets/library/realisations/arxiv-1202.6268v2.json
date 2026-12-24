@@ -2,7 +2,66 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-1202.6268v2",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-1202.6268v2#theorem:1.3",
+   "kind": "theorem",
+   "number": "1.3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "OneLoop.dimofte_garoufalidis_theorem_1_3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OneLoop/Independence.lean",
+      "line": 392
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.OneLoop.Independence",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.OneLoop.Independence/OneLoop.dimofte_garoufalidis_theorem_1_3",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 1.3 of Dimofte and Garoufalidis.** Let `x` be shape parameters in a commutative ring\nin which `2` is invertible, such that the gluing equations of all edges and of the curve of `c`\nhold. Let `c'` be any other choice of the quad type, of the edge that is left out, of the meridian\nloop in the isotopy class (in either direction), and of the flattening. Then the one-loop invariants\nfor `c` and `c'` differ by a factor with square `1`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:one-loop-prefactor-provenance-context",
+       "title": "Provenance of the 1-loop prefactor law: literature, measurements, closed forms and what is open",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/one-loop-prefactor-provenance-context.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:one-loop-prefactor-provenance-context"
+      }
+     ]
+    }
+   ],
+   "name": "Independence of the choices",
+   "pages": "5-6",
+   "section": "The 1-loop invariant",
+   "sectionFile": "sections/sec-003-13-the-1-loop-invariant.md",
+   "excerpt": {
+    "text": "The 1-loop invariant of a regular ideal triangulation T of a one-cusped hyperbolic 3-manifold, defined up to sign as (1/2) det(A diag(z'') + B diag(z)^(-1)) z^(f'') z''^(-f), does not depend on the quad type of T, the chosen edge of T, the choice of a meridian loop, and the choice of a combinatorial flattening.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1202.6268v2/theorem-1-3.png",
+    "page": 39,
+    "width": 1033,
+    "height": 325,
+    "truncated": false,
+    "context": [
+     3,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -88,9 +147,24 @@
     "number": "B",
     "pages": "39-40",
     "block": "lem-sec-040-04"
+   },
+   {
+    "claim": "arxiv-1202.6268v2#theorem:1.3",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1.3",
+    "pages": "5-6",
+    "lean": [
+     {
+      "name": "OneLoop.dimofte_garoufalidis_theorem_1_3",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.OneLoop.Independence/OneLoop.dimofte_garoufalidis_theorem_1_3"
+     }
+    ]
    }
   ],
   "tally": {
+   "proved": 1,
    "paper-cited": 7,
    "none": 4
   },
@@ -98,67 +172,72 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 16,
+   "files": 23,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OneLoop",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/BraidKnotOctonion/OneLoop"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/speculative-open-problems/q-geometric-langlands",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/speculative-open-problems/q-geometric-langlands"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/speculative-open-problems/q-geometric-langlands"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/observations"
     },
     {
      "path": "folio/speculative-open-problems/vol41-transcendence-framing",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/speculative-open-problems/vol41-transcendence-framing"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/speculative-open-problems/vol41-transcendence-framing"
     }
    ]
   }

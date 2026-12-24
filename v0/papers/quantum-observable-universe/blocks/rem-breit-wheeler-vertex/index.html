@@ -25,7 +25,8 @@
   "title": "Breit--Wheeler vertex: photon polarisation states as Hecke generators on the exceptional divisor",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-vertex-operator",
-    "papers/quantum-observable-universe/blocks/def-photon"
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-polarization"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-exceptional-divisor",
   "cites": [
@@ -105,7 +106,7 @@ addEventListener("DOMContentLoaded", () => {
 </tbody>
 </table>
 <p>The labels <em>horizontal</em> and <em>vertical</em> are model names for the two generators. They are not an orthogonal pair of polarisation states. In the two-dimensional block of <code class="language-math math-inline">H_3(q)</code> the <code class="language-math math-inline">q</code>-eigenlines of <code class="language-math math-inline">\sigma_0</code> and <code class="language-math math-inline">\sigma_1</code> sit at Bloch angle <code class="language-math math-inline">\cos\theta = -(q^4+1)/(q^2+1)^2</code> (<code class="language-math math-inline">120^\circ</code> at <code class="language-math math-inline">q = 1</code>), not at antipodes. No algebra automorphism of <code class="language-math math-inline">H_3(q)</code> carries <code class="language-math math-inline">(\sigma_0, \sigma_1)</code> to the generators of an orthogonal pair of polarisation lines, because generators attached to such a pair commute and <code class="language-math math-inline">\sigma_0\sigma_1 \neq \sigma_1\sigma_0</code>.</p>
-<p>The Hecke relation <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> constitutes the photon helicity equation. Its roots <code class="language-math math-inline">+q</code> and <code class="language-math math-inline">-q^{-1}</code> are the left and right circular polarisation eigenvalues. A linearly polarised photon is a superposition of these eigenstates.</p>
+<p>The Hecke relation <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> is the helicity equation of the model. Its roots <code class="language-math math-inline">+q</code> and <code class="language-math math-inline">-q^{-1}</code> are the two eigenvalues of a crossing, and <em>left</em> and <em>right</em> are model names for them. At real <code class="language-math math-inline">q</code> both eigenlines of <code class="language-math math-inline">\sigma_i</code> are real, so a photon <code class="language-math math-inline">\mathbf 1 + \varphi_i\sigma_i</code> with <code class="language-math math-inline">\varphi_i \neq 0</code> is linear in the sense of <a href="../../../../../en/quantum-observable-universe/#prop:photon-polarization">the polarisation of a photon</a>. A circular photon needs the vertex term <code class="language-math math-inline">\varphi_{01}\,\sigma_0\sigma_1^{-1}</code>.</p>
 <p><strong>The pair-creation vertex</strong></p>
 <p>The two-photon state <code class="language-math math-inline">\gamma_1 \otimes \gamma_2</code> is a word in <code class="language-math math-inline">H_n(R, q)</code>. Two primary polarisation cases arise:</p>
 <p><strong>Parallel polarisation.</strong></p>
@@ -131,7 +132,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:breit-wheeler-vertex</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Breit--Wheeler vertex: photon polarisation states as Hecke generators on the exceptional divisor</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-vertex-operator</li><li>papers/quantum-observable-universe/blocks/def-photon</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-vertex-operator</li><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/prop-photon-polarization</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-exceptional-divisor</dd>
 <dt>cites</dt><dd>references/kazhdan-lusztig1979</dd>
 <dt>tags</dt><dd><ul><li>breit-wheeler</li><li>photon</li><li>polarisation</li><li>pair-creation</li><li>exceptional-divisor</li><li>reeb-bundle</li><li>hecke-generator</li><li>trefoil</li></ul></dd>

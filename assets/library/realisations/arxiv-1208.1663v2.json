@@ -2,7 +2,35 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-1208.1663v2",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-1208.1663v2#theorem:3.2",
+   "kind": "theorem",
+   "number": "3.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.QBeta.TetIndexModule.tetrahedron_index_module",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TetrahedronIndexModule.lean",
+      "line": 37
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.TetrahedronIndexModule",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.TetrahedronIndexModule/QOU.QBeta.TetIndexModule.tetrahedron_index_module",
+     "description": {
+      "layer": "L2",
+      "text": "**Garoufalidis's theorem on tetrahedron indices**, over any commutative ring `R`. Let `V` be the\n`R((q))`-module of tetrahedron indices and `V₊` the `R[[q]]`-module of the `q`-positive ones.\n\n* (a) `V` is free of rank `2`: `f ↦ (f(0,0), f(0,1))` is an isomorphism with `R((q))²`. Every\n  `f ∈ V` is `q`-holonomic.\n* (b) `V₊` is free of rank `1`: `f ↦ f(0,0)` is an isomorphism with `R[[q]]`. Every `f ∈ V₊` is\n  `q`-holonomic, since `V₊ ⊆ V`.\n* (c) `f(m,e) = (-q^{1/2})^{-e} f(e,-e-m) = (-q^{1/2})^m f(-e-m,m)` for `f ∈ V`.\n* (d) The two three-term recursions hold for `f ∈ V`.\n\nThe paper has `R = ℤ`."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -37,22 +65,27 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 8,
+   "files": 13,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
-     "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/ToricConicOpt"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/ToricConicOpt"
     }
    ]
   }

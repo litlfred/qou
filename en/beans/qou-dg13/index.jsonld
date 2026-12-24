@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-dg13",
   "dcterms:title": "Dimofte-Garoufalidis 1202.6268 Theorem 1.3: the one-loop invariant does not depend on the choices",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-24T05:05:00Z",
-  "dcterms:modified": "2026-12-24T05:35:00Z",
+  "dcterms:modified": "2026-12-24T07:40:18Z",
   "dcterms:isPartOf": {
     "@id": "../qou-sfms/",
     "dcterms:identifier": "qou-sfms",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dg13--dimofte-garoufalidis-theorem-1-3.md"
   },
-  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-1202.6268v2#theorem:1.3`. The invariant of an ideal triangulation of a one-cusped manifold, up to sign, does\nnot depend on the quad type, the omitted edge, the meridian loop and the combinatorial flattening.\n\nThe last part needs the symplectic property of the Neumann-Zagier matrices: rows isotropic and of full rank. Both are\nto be proved for the gluings of `QOU.Core.IdealGluingCombinatorics`. PR 18590 (qou-wu04) proves the related symplectic\nrelation for tangent vectors; this work does not depend on it. No scored value uses the theorem.\n\n## Done when\n\n- [ ] The invariant is defined from a gluing, with all four choices explicit\n- [ ] It is the same up to sign for any two sets of choices\n- [ ] No sorry, standard axioms only, ratchets clean, merged\n\n## Progress 2026-12-24\n\nProved in full: `OneLoop.dimofte_garoufalidis_theorem_1_3` (commutative ring, 2 invertible, factor u with u*u = 1) and `..._domain` (sign). Figure-eight knot worked out in `OneLoop/FigureEight.lean`. PR #18727, head b65d217ddf, with the merge steward. Close when it merges."
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-1202.6268v2#theorem:1.3`. The invariant of an ideal triangulation of a one-cusped manifold, up to sign, does\nnot depend on the quad type, the omitted edge, the meridian loop and the combinatorial flattening.\n\nThe last part needs the symplectic property of the Neumann-Zagier matrices: rows isotropic and of full rank. Both are\nto be proved for the gluings of `QOU.Core.IdealGluingCombinatorics`. PR 18590 (qou-wu04) proves the related symplectic\nrelation for tangent vectors; this work does not depend on it. No scored value uses the theorem.\n\n## Done when\n\n- [x] The invariant is defined from a gluing, with all four choices explicit\n- [x] It is the same up to sign for any two sets of choices\n- [x] No sorry, standard axioms only, ratchets clean, merged\n\n## Progress 2026-12-24\n\nProved in full: `OneLoop.dimofte_garoufalidis_theorem_1_3` (commutative ring, 2 invertible, factor u with u*u = 1) and `..._domain` (sign). Figure-eight knot worked out in `OneLoop/FigureEight.lean`. PR #18727, head b65d217ddf, with the merge steward. Close when it merges.\n\n## Closed\n\nMerged in https://github.com/litlfred/qou/pull/18727 (head b65d217ddf, 2026-12-24 07:35Z). On main a63cb6210b the Lean files of the pull request are the same blobs as at that head, where they compiled with the axioms propext, Classical.choice, Quot.sound only. `cited-result-audit.py` on that main gives the rung \"proved\" for each claim:\n\n- `arxiv-1202.6268v2#theorem:1.3`: `dimofte_garoufalidis_theorem_1_3`, `BraidKnotOctonion/OneLoop/Independence.lean`"
 }

@@ -22,7 +22,7 @@
   ],
   "label": "prop:q-beta-cos-resummation",
   "kind": "proposition",
-  "title": "$\\mathfrak{Q}_\\beta$ cos-resummation at $z = q^3/(q^2+1)$: $\\mathfrak{Q}_\\beta^{\\cos} = \\mathfrak{Q}_\\beta^{\\mathrm{base}} \\cdot \\cos((z-1)h/2)$ (conditional on the transfer-matrix eigenphase identification)",
+  "title": "$\\mathfrak{Q}_\\beta$ cos-resummation at $z = q^3/(q^2+1)$: $\\mathfrak{Q}_\\beta^{\\cos} = \\mathfrak{Q}_\\beta^{\\mathrm{base}} \\cdot \\cos((z-1)h/2)$, and half the trace of any operator with eigenphases $\\pm(z-1)h/2$ on $V_{(2,1)}$",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-q-beta-cos-resummation"
   ],
@@ -77,7 +77,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-q-beta-cos-resummation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:q-beta-cos-resummation">en/quantum-observable-universe/#prop:q-beta-cos-resummation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong><code class="language-math math-inline">\mathfrak{Q}_\beta</code> cos-resummation at <code class="language-math math-inline">z = q^3/(q^2+1)</code>: <code class="language-math math-inline">\mathfrak{Q}_\beta^{\cos} = \mathfrak{Q}_\beta^{\mathrm{base}} \cdot \cos((z-1)h/2)</code> (conditional on the transfer-matrix eigenphase identification).</strong> <strong><code class="language-math math-inline">\mathfrak{Q}_\beta</code> cos-resummation (the trace identity is conditional on the spectrum of the <code class="language-math math-inline">\beta</code>-decay <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a>).</strong>
+<p><span class="fa-block-kind">Proposition</span> <strong><code class="language-math math-inline">\mathfrak{Q}_\beta</code> cos-resummation at <code class="language-math math-inline">z = q^3/(q^2+1)</code>: <code class="language-math math-inline">\mathfrak{Q}_\beta^{\cos} = \mathfrak{Q}_\beta^{\mathrm{base}} \cdot \cos((z-1)h/2)</code>, and half the trace of any operator with eigenphases <code class="language-math math-inline">\pm(z-1)h/2</code> on <code class="language-math math-inline">V_{(2,1)}</code>.</strong> <strong><code class="language-math math-inline">\mathfrak{Q}_\beta</code> cos-resummation (the trace identity holds for any operator with the eigenphases <code class="language-math math-inline">\pm\alpha</code> on <code class="language-math math-inline">V_{(2,1)}</code>; whether the <code class="language-math math-inline">\beta</code>-decay <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> is one is open).</strong>
 <em>Let <code class="language-math math-inline">z = q^3/(q^2+1)</code> be the Markov parameter and <code class="language-math math-inline">h = q - q^{-1}</code>. The cos-resummation dresses a <code class="language-math math-inline">\mathfrak{Q}_\beta</code> base by the classical cosine of the half eigenphase:</em></p>
 <pre><code class="language-math math-display">  \mathfrak{Q}_\beta^{\mathrm{cos}}
   \;:=\;
@@ -89,12 +89,13 @@ addEventListener("DOMContentLoaded", () => {
   \quad
   h = q - q^{-1}.</code></pre>
 <p><em>Since <code class="language-math math-inline">|\cos\alpha| \le 1</code>, the factor is a contraction: it can only lower <code class="language-math math-inline">|\mathfrak{Q}_\beta^{\mathrm{base}}|</code>.</em></p>
-<p>The transfer matrix <code class="language-math math-inline">M_\beta</code> is posited to have spectrum <code class="language-math math-inline">\{e^{+i\alpha},\, e^{-i\alpha}\}</code> on the <code class="language-math math-inline">2</code>-dimensional irreducible representation <code class="language-math math-inline">V_{(2,1)}</code> of <code class="language-math math-inline">H_3(q)</code>. Under that identification the Markov trace symmetrizes the two eigenphases:</p>
-<pre><code class="language-math math-display">  \tfrac12\,\mathrm{tr}\bigl(M_\beta|_{V_{(2,1)}}\bigr)
+<p>If an operator <code class="language-math math-inline">M</code> has eigenvalues <code class="language-math math-inline">e^{+i\alpha}</code> and <code class="language-math math-inline">e^{-i\alpha}</code> on the <code class="language-math math-inline">2</code>-dimensional irreducible representation <code class="language-math math-inline">V_{(2,1)}</code> of <code class="language-math math-inline">H_3(q)</code>, the Markov trace symmetrizes the two eigenphases:</p>
+<pre><code class="language-math math-display">  \tfrac12\,\mathrm{tr}\bigl(M|_{V_{(2,1)}}\bigr)
   \;=\;
   \cos\alpha
   \;=\;
   \cos\!\bigl(\tfrac{(z-1)\,h}{2}\bigr).</code></pre>
+<p>That the <code class="language-math math-inline">\beta</code>-decay transfer operator is such an <code class="language-math math-inline">M</code> is <a href="../../../../../en/quantum-observable-universe/#conj:q-beta-transfer-eigenphase">a conjecture</a>, and <a href="../../../../../en/quantum-observable-universe/#prop:q-beta-eigenphase-hecke-obstruction">no element of <code class="language-math math-inline">H_3(q)</code> with coefficients rational in <code class="language-math math-inline">q</code></a> can be.</p>
 <p><strong>Non-invariance under the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a>.</strong> Deriving an even resummation factor from <code class="language-math math-inline">q \mapsto q^{-1}</code> would require <code class="language-math math-inline">z(q^{-1}) = z(q)</code> so that <code class="language-math math-inline">\alpha \mapsto -\alpha</code>. For <code class="language-math math-inline">z(q) = q^3/(q^2+1)</code>, however, <code class="language-math math-inline">z(q^{-1}) = 1/(q^3+q) \neq z(q)</code> for every <code class="language-math math-inline">q > 0</code> with <code class="language-math math-inline">q \neq 1</code> (equality holds exactly when <code class="language-math math-inline">q^4 = 1</code>) (unlike bar-symmetric expressions such as <code class="language-math math-inline">1/(q^{1/2}+q^{-1/2})</code>). Consequently, the bar involution does not negate <code class="language-math math-inline">\alpha</code> at <code class="language-math math-inline">z = q^3/(q^2+1)</code>, and the cosine factor is stated as a tested definition rather than a consequence of bar symmetry.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -105,7 +106,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:q-beta-cos-resummation</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>$\mathfrak{Q}_\beta$ cos-resummation at $z = q^3/(q^2+1)$: $\mathfrak{Q}_\beta^{\cos} = \mathfrak{Q}_\beta^{\mathrm{base}} \cdot \cos((z-1)h/2)$ (conditional on the transfer-matrix eigenphase identification)</dd>
+<dt>title</dt><dd>$\mathfrak{Q}_\beta$ cos-resummation at $z = q^3/(q^2+1)$: $\mathfrak{Q}_\beta^{\cos} = \mathfrak{Q}_\beta^{\mathrm{base}} \cdot \cos((z-1)h/2)$, and half the trace of any operator with eigenphases $\pm(z-1)h/2$ on $V_{(2,1)}$</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-q-beta-cos-resummation</dd>
 <dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/wenzl1988</li><li>references/codata2022</li></ul></dd>
 <dt>tags</dt><dd><ul><li>q-beta</li><li>cos-resummation</li><li>eigenphase-average</li><li>markov-cyclicity</li><li>classical-decategorification</li><li>1ppb-roadmap</li><li>prediction</li></ul></dd>

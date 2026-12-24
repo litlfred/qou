@@ -2,7 +2,35 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-1208.2521v1",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-1208.2521v1#proposition:A.1",
+   "kind": "proposition",
+   "number": "A.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SpecialFunctions.QMehlerHeine.koornwinder_swarttouw_proposition_A_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QMehlerHeine/KoornwinderSwarttouw.lean",
+      "line": 26
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.SpecialFunctions.QMehlerHeine.KoornwinderSwarttouw",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.SpecialFunctions.QMehlerHeine.KoornwinderSwarttouw/QOU.SpecialFunctions.QMehlerHeine.koornwinder_swarttouw_proposition_A_1",
+     "description": {
+      "layer": "L2",
+      "text": "**[koornwinderswarttouw1992] Proposition A.1**: for `0 < q < 1`, `0 < a < q⁻¹` and\n`0 ≤ b < q⁻¹`, `₂φ₁(q⁻ⁿ, qⁿ⁺¹ab; qa; q, qⁿx) → ₁φ₁(0; qa; q, x)` as `n → ∞`, uniformly for `x` in\ncompact subsets of `ℂ`. Here `F n` and `φ` are the sums of the two series."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -69,27 +97,32 @@
    "remark": 3
   },
   "citedBy": {
-   "files": 4,
+   "files": 5,
    "places": [
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/SpecialFunctions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/SpecialFunctions"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/SpecialFunctions"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QMehlerHeine",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QMehlerHeine"
     }
    ]
   }

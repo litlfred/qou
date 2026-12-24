@@ -1,0 +1,286 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0801.0083v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-0801.0083v4#definition:4.15",
+   "kind": "definition",
+   "number": "4.15",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.FibredGerbe.CentralExtension.IsObstructionClass.unique",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe/Obstruction.lean",
+      "line": 325
+     },
+     "package": "qou",
+     "module": "MathlibExt.FibredGerbe.Obstruction",
+     "href": "en/lean/qou/#/m/MathlibExt.FibredGerbe.Obstruction/MathlibExt.FibredGerbe.CentralExtension.IsObstructionClass.unique",
+     "description": {
+      "layer": "L2",
+      "text": "**Definition 4.15 is well posed:** there is at most one obstruction class, whatever the cover, the\nlocal lift and the gluing."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Obstruction class to lifting objects",
+   "section": "4 Obstruction Classes",
+   "sectionFile": "sections/sec-004-4-obstruction-classes.md",
+   "excerpt": {
+    "text": "Let 1 -> N -> G -> H -> 1 be a central extension of gerbes on X and j a global object of H. If a 2-cocycle c with values in N can be built from local lifts of j on some open covering (Construction 4.9), then cl^2_F(j) is the class of c in the Cech cohomology H^2(X, N). By Lemma 4.12 it does not depend on the choices. Otherwise the class is undefined.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-0801.0083v4/definition-4-15.png",
+    "page": 19,
+    "width": 805,
+    "height": 377,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  },
+  {
+   "claim": "arxiv-0801.0083v4#theorem:4.17",
+   "kind": "theorem",
+   "number": "4.17",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.FibredGerbe.CentralExtension.yekutieli_theorem_4_17_opens",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe/Obstruction.lean",
+      "line": 440
+     },
+     "package": "qou",
+     "module": "MathlibExt.FibredGerbe.Obstruction",
+     "href": "en/lean/qou/#/m/MathlibExt.FibredGerbe.Obstruction/MathlibExt.FibredGerbe.CentralExtension.yekutieli_theorem_4_17_opens",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 4.17 for a topological space `Y`,** the setting of the paper. The site is that of the\nopen sets of `Y`, and `j` is a global object of `ℋ`."
+     },
+     "usedBy": [
+      {
+       "label": "prf:descent-condition",
+       "title": "Proof of Descent condition --- twisted $2$-cocycle",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/descent-condition-proof.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prf:descent-condition"
+      },
+      {
+       "label": "prop:descent-condition",
+       "title": "Descent condition --- twisted $2$-cocycle",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/descent-condition.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:descent-condition"
+      },
+      {
+       "label": "rem:quantum-characteristic-classes-gerbe",
+       "title": "The characteristic classes in gerbe form",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/quantum-characteristic-classes-gerbe.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:quantum-characteristic-classes-gerbe"
+      },
+      {
+       "label": "def:yekutieli-lifting-condition",
+       "title": "Quantum Lifting Condition",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-condition.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#def:yekutieli-lifting-condition"
+      },
+      {
+       "label": "prf:yekutieli-lifting",
+       "title": "Proof of the lifting criterion",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-proof.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prf:yekutieli-lifting"
+      },
+      {
+       "label": "prop:yekutieli-lifting",
+       "title": "Lifting criterion for central extensions of gerbes",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:yekutieli-lifting"
+      }
+     ]
+    }
+   ],
+   "name": "Obstruction to lifting objects",
+   "section": "4 Obstruction Classes",
+   "sectionFile": "sections/sec-004-4-obstruction-classes.md",
+   "excerpt": {
+    "text": "For a central extension of gerbes 1 -> N -> G -> H -> 1 on X and a global object j of H whose obstruction class cl^2_F(j) is defined: there is a global object i of G with an isomorphism F(i) -> j if and only if cl^2_F(j) = 1.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-0801.0083v4/theorem-4-17.png",
+    "page": 2,
+    "width": 805,
+    "height": 346,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0801.0083v4#definition:4.15",
+    "kind": "definition",
+    "status": "proved",
+    "number": "4.15",
+    "lean": [
+     {
+      "name": "MathlibExt.FibredGerbe.CentralExtension.IsObstructionClass.unique",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.FibredGerbe.Obstruction/MathlibExt.FibredGerbe.CentralExtension.IsObstructionClass.unique"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-0801.0083v4#theorem:4.17",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "4.17",
+    "lean": [
+     {
+      "name": "MathlibExt.FibredGerbe.CentralExtension.yekutieli_theorem_4_17_opens",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.FibredGerbe.Obstruction/MathlibExt.FibredGerbe.CentralExtension.yekutieli_theorem_4_17_opens"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 68,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lifting-and-descent",
+     "files": 23,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lifting-and-descent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
+     "files": 11,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 10,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/mass-archimedean-realisation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/climax-volume-mass",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/climax-volume-mass"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/InformationTheory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/InformationTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/brings-surface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core/Cech",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Core/Cech"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Central Extensions of Gerbes",
+  "reference": "yekutieli2010",
+  "authors": [
+   "Amnon Yekutieli"
+  ],
+  "issued": "2010",
+  "container": "Advances in Mathematics",
+  "url": "https://arxiv.org/abs/0801.0083"
+ }
+}

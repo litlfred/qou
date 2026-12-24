@@ -219,6 +219,23 @@
       &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
       &quot;evidence&quot;: &quot;QOU.Braiding.ColourRelabel.braid_commuting_fixes_singlet (lean/BraidKnotOctonion/ColourRelabel.lean:65): Field K, q!=0, q^2+1!=0, K-linear Phi on T3 K commuting with R12 q and R23 q (Jimbo braiding, JimboGl3Singlet.lean:47-54) =&gt; Phi(eps q) = Phi(eps q)(0,1,2) * eps q, exactly the main claim; the &#39;in particular&#39; q^2=1 is swap_braid_commuting_imp (same file :97) via swap01_eps_proportional. Sorry-free; cone R12_eps/R23_eps/singlet_unique are concrete fin_cases computations. Narrative proof explains the mechanism (both braidings act by -q^-1; joint eigenspace is the singlet line).&quot;,
       &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain braids-and-knots proofs&#39;, bean qou-kmab.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a6a485eca6bb&quot;,
+        &quot;ts&quot;: &quot;37c6696e8cf9&quot;,
+        &quot;lean&quot;: &quot;d4f985fd9ed5&quot;,
+        &quot;lean_statement&quot;: &quot;5aa90bcc0fba&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:commring-wording-review-2026-12-23&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;d4daecbe33c67f4ebed93869ccdc37510b05b922&quot;,
+      &quot;evidence&quot;: &quot;braid_commuting_fixes_singlet: [CommRing K], IsUnit q, IsUnit (q^2+1), Phi K-linear commuting with R12 and R23, conclusion Phi(eps) = Phi(eps)(0,1,2) * eps. swap_braid_commuting_imp gives the last claim, q^2 = 1, under the same hypotheses. The narrative step &#39;the common -q^{-1} tensors are the multiples of eps&#39; is singlet_unique, proved for units q and q^2+1.&quot;,
+      &quot;notes&quot;: &quot;Re-review after &#39;field&#39; became &#39;commutative ring&#39; and &#39;nonzero&#39; became &#39;unit&#39;. Same agent that made the wording change, so not an independent review. Lean compiled with no error on 2026-12-23.&quot;
     }
   ]
 }</pre></dd>

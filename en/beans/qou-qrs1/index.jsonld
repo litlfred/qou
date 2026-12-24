@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qrs1",
+  "dcterms:title": "The quotient of a compact Riemann surface by a finite group of biholomorphic maps is a compact Riemann surface",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T08:40:00Z",
+  "dcterms:modified": "2026-12-24T08:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qrs1--quotient-riemann-surface.md"
+  },
+  "dcterms:description": "Proposition 4.1 of Braden and Disney-Hogg (s40879-023-00706-0) is about the quotients of Bring's curve by cyclic groups. `RiemannSurfaceField.bring_fixed_points` (PR 18825, bean qou-br41) gives each quotient by its field of functions only. Missing: the quotient as a Riemann surface (charts `z ↦ z^n` at the fixed points), and that its field of meromorphic functions is the field of invariant functions.\n\nHeld by \"Prove cited information and knot results in Lean\" (lane R5-N7).\n\n## Done when\n- [ ] The quotient of a `CompactRiemannSurface` by a finite group of biholomorphic maps is constructed, with the holomorphic projection.\n- [ ] Its field of functions is the field of invariant functions, and Proposition 4.1 uses it.\n- [ ] An agent other than the author reads the statement and signs here; merged."
+}

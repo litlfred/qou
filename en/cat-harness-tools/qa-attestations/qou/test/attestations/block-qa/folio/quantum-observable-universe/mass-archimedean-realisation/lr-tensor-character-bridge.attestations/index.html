@@ -267,6 +267,39 @@
       &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;QOU.BraidsAndKnots.lr_tensor_character_bridge is conditional on a Context class whose field is the sum-over-copies identity, and iteratedLR/lrCoefficient are structural stubs (not LR coefficients; Partition unvalidated). The formal content is only &#39;sum of a constant over Fin c is c*x&#39;; the Hecke LR character rule itself is not proved.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;fa7e6bfc3314&quot;,
+        &quot;ts&quot;: &quot;2a7b944000ae&quot;,
+        &quot;lean&quot;: &quot;7f01cb78f330&quot;,
+        &quot;lean_statement&quot;: &quot;c9ed4123fbf3&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lane2-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T11:43:35.749Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;cac2fec56a02f87875ccc7f94ca81d846c7566fe&quot;,
+      &quot;evidence&quot;: &quot;Read statement against hecke_char_parabolic and hecke_char_parabolic_consecutive: field, q nonzero and not a root of unity, k factors on consecutive blocks filling n strands, coefficient = multiplicity, taken in Lean as the dimension of the image of one diagonal matrix unit per factor; the proof text says why that is the number of copies. The narrative and the Lean proof follow the same steps. Reviewed by the agent that wrote both.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bcc0e5130ea1&quot;,
+        &quot;ts&quot;: &quot;7f7fb38e13a5&quot;,
+        &quot;lean&quot;: &quot;7f01cb78f330&quot;,
+        &quot;lean_statement&quot;: &quot;c9ed4123fbf3&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;f48daa017e62ac33f252553341af6868e3fcf51d&quot;,
+      &quot;notes&quot;: &quot;Read against CharTableRing.char_parabolic: identity over the fractions of the universal ring, descent to it, then base change to R on standard basis elements; same steps.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

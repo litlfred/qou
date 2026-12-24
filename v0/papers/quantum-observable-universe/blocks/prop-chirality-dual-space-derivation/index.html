@@ -25,7 +25,7 @@
   "title": "Per-crossing chirality factor $\\prod_{c} (1 + \\mathrm{sign}(c)\\cdot h)$ from symmetric-channel trace duality",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-chirality-writhe-ribbon-derivation",
-    "papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing"
+    "papers/quantum-observable-universe/blocks/prop-chirality-self-pairing-values"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-chirality-dual-space-derivation"
@@ -86,7 +86,7 @@ addEventListener("DOMContentLoaded", () => {
   \;=\;
   1 \;+\; \mathrm{sign}(c) \cdot \bigl[\tau_{\mathrm{sym}}(\sigma) - \tau_{\mathrm{sym}}(\sigma^{-1})\bigr].</code></pre>
 <p><em>The factor <code class="language-math math-inline">a</code> is multiplicative under concatenation of braids, equals <code class="language-math math-inline">1</code> at <code class="language-math math-inline">q = 1</code>, and satisfies <code class="language-math math-inline">a(\beta) = 1 + w_{\mathrm{m}}(\beta)\,h + O(h^2)</code>, where <code class="language-math math-inline">w_{\mathrm{m}}(\beta) = \sum_c \mathrm{sign}(c)</code> is the writhe counted over the marked crossings.</em></p>
-<p>The identity requires no external phenomenological fitting. It is read as the per-crossing form of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-self-pairing-chirality">chirality factor</a> <code class="language-math math-inline">a_K</code>; that identification with the normalised Frobenius self-pairing <code class="language-math math-inline">\tau(\beta\beta^*)/\tau(1)</code> is pending (<a href="../../../../../en/quantum-observable-universe/#conj:chirality-from-frobenius-self-pairing">the Frobenius self-pairing chirality conjecture</a>). The value <code class="language-math math-inline">h</code> is forced by the algebra: <code class="language-math math-inline">\sigma - \sigma^{-1} = h</code> holds in <code class="language-math math-inline">H_3(q)</code> itself, so every one-dimensional channel gives the same difference. The symmetric channel is a normalisation, chosen because it restricts to the trivial character at <code class="language-math math-inline">q = 1</code>. This identifies the "chirality content" as the deviation from involutive crossing behaviour encoded in <code class="language-math math-inline">h</code>. All six crossing-pattern assignments tabulated in the chapter <em>Mass Analysis</em> match this formula.</p>
+<p>The identity requires no external phenomenological fitting. It is read as the per-crossing form of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-self-pairing-chirality">chirality factor</a> <code class="language-math math-inline">a_K</code>; it does not agree with the normalised Frobenius self-pairing <code class="language-math math-inline">\tau(\beta\beta^*)/\tau(1)</code> in general: by the <a href="../../../../../en/quantum-observable-universe/#prop:chirality-self-pairing-values">values of the self-pairing</a>, the first-order term of the pairing on the trefoil is <code class="language-math math-inline">0</code>, <code class="language-math math-inline">0</code> or <code class="language-math math-inline">3zh</code> under the three readings of <code class="language-math math-inline">\beta^*</code>, which is the writhe term <code class="language-math math-inline">3h</code> only when <code class="language-math math-inline">z = 1</code>. The value <code class="language-math math-inline">h</code> is forced by the algebra: <code class="language-math math-inline">\sigma - \sigma^{-1} = h</code> holds in <code class="language-math math-inline">H_3(q)</code> itself, so every one-dimensional channel gives the same difference. The symmetric channel is a normalisation, chosen because it restricts to the trivial character at <code class="language-math math-inline">q = 1</code>. This identifies the "chirality content" as the deviation from involutive crossing behaviour encoded in <code class="language-math math-inline">h</code>. All six crossing-pattern assignments tabulated in the chapter <em>Mass Analysis</em> match this formula.</p>
 </div>
 
 </section>
@@ -96,7 +96,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:chirality-dual-space-derivation</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Per-crossing chirality factor $\prod_{c} (1 + \mathrm{sign}(c)\cdot h)$ from symmetric-channel trace duality</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-chirality-writhe-ribbon-derivation</li><li>papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-chirality-writhe-ribbon-derivation</li><li>papers/quantum-observable-universe/blocks/prop-chirality-self-pairing-values</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-chirality-dual-space-derivation</dd>
 <dt>tags</dt><dd><ul><li>chirality</li><li>dual-space</li><li>wedderburn</li><li>symmetric-channel</li><li>per-crossing</li><li>term-5</li><li>derivation</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.MassTheory.Backing.ChiralityDualSpaceDerivation.chirality_dual_space_derivation</dd>

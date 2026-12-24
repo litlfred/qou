@@ -201,18 +201,6 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/nuclear-interactions/spin-from-so3-fiber&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
-  &quot;voice-branch-jargon&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-08-08T08:22:35.606Z&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;local/branch-jargon-sweep&quot;,
-        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
-      }
-    }
-  ],
   &quot;proof-narrative-lean-equiv&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -242,6 +230,69 @@
         &quot;kind&quot;: &quot;agent&quot;,
         &quot;id&quot;: &quot;agent:independent-review-a0b76a6c&quot;,
         &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a2833a849aa2&quot;,
+        &quot;ts&quot;: &quot;548818fb49b5&quot;,
+        &quot;lean&quot;: &quot;1551951cc3eb&quot;,
+        &quot;lean_statement&quot;: &quot;25d56e69704b&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T17:47:02.175Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5b123dac225f4fecc647f31547482dedc90e65fc&quot;,
+      &quot;evidence&quot;: &quot;Lean is sorry-free and non-vacuous, but two gaps are not disclosed. (1) Missing hypothesis: statement spin-from-so3-fiber.md:1 claims &#39;no non-zero SU(2)-equivariant map&#39; for any K, and md:3 says &#39;phi = 0 because (K^3)^{\\otimes k} has no 2-torsion&#39; without assuming char K != 2. Lean spin-from-so3-fiber.lean:175 takes &#39;h2 : forall m : M, m + m = 0 -&gt; m = 0&#39; as an explicit hypothesis. Proof md:9 only gives char 0 as an example (&#39;such as a vector space over a field of characteristic 0&#39;). The statement needs char K != 2 (or K = C). (2) Steps 2 and 3 (z acts as identity on tensor powers, z acts as -1 on K^2) are not formalised, and neg_one_conj (lean:165) is never connected to hypothesis hM of equivariant_zero_of_central_sign. The proof md does not say these steps are prose-only. Side note: the .ts caveat dated 2026-06-01 still says &#39;core conjecture unaffected (spin = SO(3) lift)&#39;, which contradicts the negative result.&quot;,
+      &quot;notes&quot;: &quot;Step1 -&gt; neg_one_conj ((-1)*x*(-1)=x, any Ring; lean:165-166). Step2 -&gt; no Lean (prose only). Step3 -&gt; no Lean, enters as hypothesis hN. Step4 -&gt; equivariant_zero_of_central_sign (lean:171-183): hphi at n, rewrite with hN, hM and map_neg, get phi n + phi n = 0, then h2. Matches the narrative exactly. Hypotheses hM, hN, hphi, h2 are structural and do not restate the conclusion. Axioms: neg_one_conj [propext]; equivariant_zero_of_central_sign [propext, Quot.sound]. verify-lean-direct EXIT 0, no sorry.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ebb1f74cd424&quot;,
+        &quot;ts&quot;: &quot;0f9ced8d41b4&quot;,
+        &quot;lean&quot;: &quot;1551951cc3eb&quot;,
+        &quot;lean_statement&quot;: &quot;25d56e69704b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T17:47:58.954Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5b123dac225f4fecc647f31547482dedc90e65fc&quot;,
+      &quot;notes&quot;: &quot;Step1 (z=-1 conj trivial) -&gt; neg_one_conj (lean:165); Step4 (equivariant map zero) -&gt; equivariant_zero_of_central_sign (lean:171), char 0 in statement discharges h2 (no 2-torsion); Steps 2-3 disclosed as prose, entering Lean as hypotheses hM/hN (proof.md &#39;What the Lean covers&#39;). Statement now has char 0. .ts caveat (2026-06-01) prefixed &#39;Superseded 2026-12-15&#39;, no longer contradicts. No measured values. verify-lean-direct EXIT 0.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e867578e5618&quot;,
+        &quot;ts&quot;: &quot;0cd4a656cf06&quot;,
+        &quot;lean&quot;: &quot;be9b3871c6f1&quot;,
+        &quot;lean_statement&quot;: &quot;e451e655aa59&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;16215fb626386c0509789fe6f0ce7edc1903a65a&quot;,
+      &quot;notes&quot;: &quot;Read against equivariant_zero_of_central_sign: a map between modules on which the central element acts by -1 and by 1 is zero when the target has no 2-torsion; the narrative adds that K contains the complex numbers, so 2 is a unit.&quot;
+    }
+  ],
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T08:22:35.606Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-sweep&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
       }
     }
   ],

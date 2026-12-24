@@ -2,7 +2,43 @@
  "$schema": "library-realisation/v1",
  "id": "asens-1986-4-19-1-57-0",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "asens-1986-4-19-1-57-0#theorem:6.1",
+   "kind": "theorem",
+   "number": "6.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.PimsnerPopa.pimsner_popa_theorem_6_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa/Theorem61.lean",
+      "line": 257
+     },
+     "package": "qou",
+     "module": "MathlibExt.PimsnerPopa.Theorem61",
+     "href": "en/lean/qou/#/m/MathlibExt.PimsnerPopa.Theorem61/MathlibExt.PimsnerPopa.pimsner_popa_theorem_6_1",
+     "description": {
+      "layer": "L2",
+      "text": "**Pimsner–Popa, Theorem 6.1.** Let `N ⊂ M` be finite-dimensional complex algebras with\nembedding matrix `a`, let `N` have the blocks `M_{n_k}`, and let `t_l` be the traces of the\nminimal projections of `M` and `s_k = Σ_l a_kl t_l` those of `N`. The largest `λ ≥ 0` with `E(Z) ⪰\nλ Z` for every `Z ⪰ 0` in `M` is the inverse of `max_l Σ_k min(a_kl, n_k) s_k / t_l`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "37-38",
+   "section": "In",
+   "sectionFile": "sections/sec-021-in.md",
+   "excerpt": {
+    "text": "- (^-(M, N^'^maxQ^^Sfe/^), w^r^ ^=min{a^, n^}. I k",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -183,17 +219,14 @@
    {
     "claim": "asens-1986-4-19-1-57-0#theorem:6.1",
     "kind": "theorem",
-    "status": "ingest-linked",
+    "status": "proved",
     "number": "6.1",
     "pages": "37-38",
     "lean": [
      {
-      "name": "condExp_ge_smul",
-      "status": "unconfirmed"
-     },
-     {
-      "name": "pimsnerPopaIneq_TL_iff",
-      "status": "unconfirmed"
+      "name": "MathlibExt.PimsnerPopa.pimsner_popa_theorem_6_1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.PimsnerPopa.Theorem61/MathlibExt.PimsnerPopa.pimsner_popa_theorem_6_1"
      }
     ]
    },
@@ -248,24 +281,24 @@
    }
   ],
   "tally": {
-   "ingest-linked": 1,
+   "proved": 1,
    "none": 32
   },
   "notListed": {
    "remark": 4
   },
   "citedBy": {
-   "files": 4,
+   "files": 5,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa"
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Confinement"
     }
    ]
   }

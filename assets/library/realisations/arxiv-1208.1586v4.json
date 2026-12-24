@@ -82,7 +82,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 205
+      "line": 206
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -359,7 +359,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
     }
    ]
   }

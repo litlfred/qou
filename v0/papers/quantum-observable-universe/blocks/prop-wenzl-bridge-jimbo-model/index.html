@@ -22,7 +22,7 @@
   ],
   "label": "prop:wenzl-bridge-jimbo-model",
   "kind": "proposition",
-  "title": "The Wenzl bridge for the Jimbo model $V = K^d$: the Markov trace is unique and equals the Wenzl trace",
+  "title": "The Wenzl bridge for the Jimbo model $V = R^d$: the Markov trace is unique and equals the Wenzl trace",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-wenzl-bridge-jimbo-model"
   ],
@@ -74,13 +74,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-wenzl-bridge-jimbo-model</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:wenzl-bridge-jimbo-model">en/quantum-observable-universe/#prop:wenzl-bridge-jimbo-model</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.11.235</span> <strong>The Wenzl bridge for the Jimbo model <code class="language-math math-inline">V = K^d</code>: the Markov trace is unique and equals the Wenzl trace.</strong> <em>Let <code class="language-math math-inline">K</code> be a field, <code class="language-math math-inline">d \ge 1</code>, and <code class="language-math math-inline">q \in K</code> nonzero and not a root of unity. Let the Hecke algebra <code class="language-math math-inline">H_{n+1}(K, q)</code> act on <code class="language-math math-inline">V^{\otimes (n+1)}</code>, <code class="language-math math-inline">V = K^d</code>, through Jimbo's <code class="language-math math-inline">\check R</code>-matrix for the fundamental representation of <code class="language-math math-inline">U_q(\mathfrak{gl}_d)</code>, and let <code class="language-math math-inline">K_V = \mathrm{diag}(1, q^2, \dots, q^{2(d-1)})</code>. Then:</em></p>
+<p><span class="fa-block-kind">Proposition II.11.236</span> <strong>The Wenzl bridge for the Jimbo model <code class="language-math math-inline">V = R^d</code>: the Markov trace is unique and equals the Wenzl trace.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">d \ge 1</code>, and let <code class="language-math math-inline">q</code> and <code class="language-math math-inline">[d]_{q^2} = 1 + q^2 + \dots + q^{2(d-1)}</code> be units of <code class="language-math math-inline">R</code>. Let the Hecke algebra <code class="language-math math-inline">H_{n+1}(R, q)</code> act on <code class="language-math math-inline">V^{\otimes (n+1)}</code>, <code class="language-math math-inline">V = R^d</code>, through Jimbo's <code class="language-math math-inline">\check R</code>-matrix for the fundamental representation of <code class="language-math math-inline">U_q(\mathfrak{gl}_d)</code>, and let <code class="language-math math-inline">K_V = \mathrm{diag}(1, q^2, \dots, q^{2(d-1)})</code>. Then:</em></p>
 <ol>
-<li><em>the weighted quantum trace <code class="language-math math-inline">x \mapsto \mathrm{Tr}\bigl(K_V^{\otimes (n+1)} \rho(x)\bigr) / [d]_{q^2}^{\,n+1}</code> is a normalised Markov trace on the Hecke tower, with parameter <code class="language-math math-inline">z_d = (q^2)^d / (q\,[d]_{q^2})</code>;</em></li>
-<li><em>every normalised Markov trace on the Hecke tower with parameter <code class="language-math math-inline">z_d</code> equals the Wenzl trace with weights <code class="language-math math-inline">\mathrm{wenzlWeight}(d, q^2)</code>;</em></li>
-<li><em>in particular the Jimbo trace of part 1 is this Wenzl trace.</em></li>
+<li><em>the weighted quantum trace <code class="language-math math-inline">x \mapsto \mathrm{Tr}\bigl(K_V^{\otimes (n+1)} \rho(x)\bigr) / [d]_{q^2}^{\,n+1}</code> is a normalised Markov trace on the Hecke tower, with parameter <code class="language-math math-inline">z_d = (q^2)^d / (q\,[d]_{q^2})</code>, and it is the only one with that parameter;</em></li>
+<li><em>if moreover <code class="language-math math-inline">1 - q^m</code> is a unit for every <code class="language-math math-inline">m \ge 1</code>, every normalised Markov trace on the Hecke tower with parameter <code class="language-math math-inline">z_d</code> equals the Wenzl trace with weights <code class="language-math math-inline">\mathrm{wenzlWeight}(d, q^2)</code>;</em></li>
+<li><em>in particular the Jimbo trace of part 1 is then this Wenzl trace.</em></li>
 </ol>
-<p>At <code class="language-math math-inline">d = 2</code> the parameter is <code class="language-math math-inline">z_2 = q^3/(q^2+1)</code>, the convention-D value.</p>
+<p>Over a field the condition in part 2 says that <code class="language-math math-inline">q</code> is not a root of unity. It is needed to write the Wenzl weights down, because they have the factors <code class="language-math math-inline">1 - q^{2m}</code> in the denominator; part 1 does not need it. At <code class="language-math math-inline">d = 2</code> the parameter is <code class="language-math math-inline">z_2 = q^3/(q^2+1)</code>, the convention-D value.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -90,7 +90,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:wenzl-bridge-jimbo-model</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>The Wenzl bridge for the Jimbo model $V = K^d$: the Markov trace is unique and equals the Wenzl trace</dd>
+<dt>title</dt><dd>The Wenzl bridge for the Jimbo model $V = R^d$: the Markov trace is unique and equals the Wenzl trace</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-wenzl-bridge-jimbo-model</dd>
 <dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/wenzl1988</li></ul></dd>
 <dt>tags</dt><dd><ul><li>wenzl-bridge</li><li>markov-trace</li><li>uniqueness</li><li>schur-weyl-duality</li><li>jimbo-r-matrix</li></ul></dd>

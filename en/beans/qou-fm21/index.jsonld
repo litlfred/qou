@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-fm21",
   "dcterms:title": "Prove Féray-Méliot 2012, Definition-Proposition 2.1 (the q-Plancherel process) in Lean over every commutative ring",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-23T23:03:42Z",
-  "dcterms:modified": "2026-12-23T23:03:42Z",
+  "dcterms:modified": "2026-12-24T07:40:18Z",
   "dcterms:isPartOf": {
     "@id": "../qou-sfms/",
     "dcterms:identifier": "qou-sfms",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fm21--prove-feray-meliot-q-plancherel-process.md"
   },
-  "dcterms:description": "Lane R5-N1 (issue #17388). `HeckeTemperleyLieb/CoherentBranchingFraction.lean` cites arXiv 1001.2180v2, Definition-Proposition 2.1,\nfor every level and proves only the step from level 3 to level 4.\n\n## Done when\n\n- [ ] The transition weights of the process sum to one at every Young diagram\n- [ ] The law after n steps is the q-Plancherel measure\n- [ ] The weights are nonnegative for q > 0\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+  "dcterms:description": "Lane R5-N1 (issue #17388). `HeckeTemperleyLieb/CoherentBranchingFraction.lean` cites arXiv 1001.2180v2, Definition-Proposition 2.1,\nfor every level and proves only the step from level 3 to level 4.\n\n## Done when\n\n- [x] The transition weights of the process sum to one at every Young diagram\n- [x] The law after n steps is the q-Plancherel measure\n- [x] The weights are nonnegative for q > 0\n- [x] No sorry, standard axioms only, ratchets clean, merged\n\n## Closed\n\nMerged in https://github.com/litlfred/qou/pull/18606 (head 0965a9efd2, 2026-12-24 07:24Z). On main a63cb6210b the Lean files of the pull request are the same blobs as at that head, where they compiled with the axioms propext, Classical.choice, Quot.sound only. `cited-result-audit.py` on that main gives the rung \"proved\" for each claim:\n\n- `arxiv-1001.2180v2#proposition:2.1`: `feray_meliot_proposition_2_1`, `BraidKnotOctonion/QPlancherelProcess.lean`"
 }

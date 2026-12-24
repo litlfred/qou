@@ -12,6 +12,34 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "QOU.TripleLinking.pontryagin_eq_two_milnor",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginMilnor/PontryaginEqTwoMilnor.lean",
+      "line": 31
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.TripleLinking.PontryaginMilnor.PontryaginEqTwoMilnor",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.TripleLinking.PontryaginMilnor.PontryaginEqTwoMilnor/QOU.TripleLinking.pontryagin_eq_two_milnor",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck, Gluck, Komendarczyk, Melvin, Shonkwiler, Vela-Vick, Theorem A, second statement.** For two links with the same linking numbers `p`, `q`, `r`:\nMilnor's numbers `μ`, `μ'` exist and are unique in `ℤ/d`, `d = gcd (p, q, r)`, and the numbers `n` with `ν(g_L, g_L') = n` are exactly those congruent to\n`2 (μ - μ')` modulo `2 d`."
+     },
+     "usedBy": [
+      {
+       "label": "prop:brunnian-property-of-borromean",
+       "title": "Brunnian property of $\\\\mathcal{B}_3$: every two-component sub-link is the unlink",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/knots-particles-confinement/brunnian-property-of-borromean.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:brunnian-property-of-borromean"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "QOU.TripleLinking.degrees_charMap",
      "keyword": "theorem",
      "status": "proved",
@@ -60,6 +88,11 @@
     "block": "thm-sec-000-01",
     "lean": [
      {
+      "name": "QOU.TripleLinking.pontryagin_eq_two_milnor",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.TripleLinking.PontryaginMilnor.PontryaginEqTwoMilnor/QOU.TripleLinking.pontryagin_eq_two_milnor"
+     },
+     {
       "name": "QOU.TripleLinking.degrees_charMap",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.TripleLinking.Degree.DegreesCharMap/QOU.TripleLinking.degrees_charMap"
@@ -91,77 +124,177 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 183,
+   "files": 440,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/StandardLoop",
+     "files": 37,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/StandardLoop"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking",
+     "files": 31,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Degree",
      "files": 26,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Degree"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Degree"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/EndClass",
+     "files": 24,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/EndClass"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegree",
      "files": 21,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegree"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegree"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeMul",
      "files": 21,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeMul"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeMul"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Parity",
+     "files": 20,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Parity"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/StereoInverse",
+     "files": 18,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/StereoInverse"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginClass",
      "files": 17,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginClass"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginClass"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Homotopy",
      "files": 16,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Homotopy"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Homotopy"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SolidAngle",
      "files": 16,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SolidAngle"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SolidAngle"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeCircle",
      "files": 16,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeCircle"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeCircle"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeInteger",
+     "files": 15,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeInteger"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/CompositionLaw",
+     "files": 13,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/CompositionLaw"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginLink",
      "files": 13,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginLink"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginLink"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/TorusSlices",
+     "files": 13,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/TorusSlices"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopFunctionals",
+     "files": 12,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopFunctionals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeHomotopy",
      "files": 12,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeHomotopy"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeHomotopy"
     },
     {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking",
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopLift",
      "files": 11,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopLift"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathGroup",
+     "files": 10,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathGroup"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Shift",
+     "files": 10,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Shift"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/TubeLoops",
+     "files": 10,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/TubeLoops"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopDegrees",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopDegrees"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PairCompare",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PairCompare"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/CurveApproximation",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/CurveApproximation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeLift",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeLift"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeLift"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopInvariant",
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopInvariant"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core/TripleLinking",
-     "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Core/TripleLinking"
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Core/TripleLinking"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/TorusDegree",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/TorusDegree"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PeriodicCurve",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PeriodicCurve"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginMilnor",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginMilnor"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereAverage",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereAverage"
     },
     {
      "path": "folio/quantum-observable-universe/knots-particles-confinement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/knots-particles-confinement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LinkInvariants",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LinkInvariants"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LinkInvariants"
     }
    ]
   }

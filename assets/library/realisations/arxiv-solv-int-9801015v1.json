@@ -17,14 +17,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-      "line": 195
+      "line": 219
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.CitedStarTriangle",
      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_functional_tetrahedron",
      "description": {
       "layer": "L2",
-      "text": "**KKS: the electric map solves the functional tetrahedron equation (3).** The five polynomials\nthat occur as denominators must be nonzero. KKS leave this check to the reader (\"an easy\nexercise\"); it is done here in full.\nRef: [kashaev-korepanov-sergeev1998] eqs. (3), (7)."
+      "text": "**KKS: the electric map solves the functional tetrahedron equation (3).** The five polynomials\nthat occur as denominators must be units. KKS leave this check to the reader (\"an easy\nexercise\"); it is done here in full.\nRef: [kashaev-korepanov-sergeev1998] eqs. (3), (7)."
      },
      "usedBy": []
     }
@@ -52,7 +52,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-      "line": 121
+      "line": 145
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.CitedStarTriangle",
@@ -71,14 +71,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-      "line": 127
+      "line": 151
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.CitedStarTriangle",
      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_involutive",
      "description": {
       "layer": "L2",
-      "text": "**KKS eq. (7): `R² = 1`.** Needs `D ≠ 0` and `x₂ ≠ 0` (the middle output of `R(R x)`'s `D`"
+      "text": "**KKS eq. (7): `R² = 1`.** Needs `D` and `x₂` to be units (the middle output of `R(R x)`'s `D`"
      },
      "usedBy": []
     },
@@ -167,7 +167,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     }
    ]
   }

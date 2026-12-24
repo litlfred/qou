@@ -26,7 +26,16 @@
       "layer": "L2",
       "text": "**The duality of the adjoint torsion of a link, with sign** (Dubois–Yamaguchi, Theorem 14 with equation (32)):\n`τ(t⁻¹) = (-1) ^ b t ^ m τ(t)` for a link with `b` components. For a knot the sign is `-1`, equation (33).\n\nProved in part. Missing: the three-manifolds that are not exteriors of links in the three-sphere."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "rem:adjoint-torsion-derivative-duality-prior-art",
+       "title": "Prior art: the adjoint torsion as a derivative, with a signed duality",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/adjoint-torsion-derivative-duality-prior-art.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:adjoint-torsion-derivative-duality-prior-art"
+      }
+     ]
     },
     {
      "layer": "L3",
@@ -45,30 +54,26 @@
       "layer": "L2",
       "text": "**The duality with sign** (Dubois–Yamaguchi, Theorem 14 with the sign of equation (32)) for the exterior of a closed\nbraid with `b` components, a representation `ρ` in `SL₂` over an integral domain in which `2 ≠ 0`, and a homomorphism\n`φ` to the integers that is positive on the meridians: the torsion for `-φ` is `(-1) ^ b` times the torsion for `φ`,\nup to a power of `t`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "rem:adjoint-torsion-derivative-duality-prior-art",
+       "title": "Prior art: the adjoint torsion as a derivative, with a signed duality",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/adjoint-torsion-derivative-duality-prior-art.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:adjoint-torsion-derivative-duality-prior-art"
+      }
+     ]
     }
    ],
-   "pages": "21-21",
-   "section": "Proof of Theorem",
-   "sectionFile": "sections/sec-021-73-proof-of-theorem.md",
-   "block": "rem-sec-021-01",
+   "name": "Signed duality of the polynomial torsion",
+   "pages": "23-23",
+   "section": "Reciprocality properties",
+   "sectionFile": "sections/sec-025-81-reciprocality-properties.md",
    "excerpt": {
-    "text": "In what follows the sign in the Reidemeister torsion will be not relevant; so, we will work up to sign. We let Tor(W, c∗ W , ∅) denote the (acyclic) Reidemeister torsion of the manifold W with coeﬃcients in sl2(C(t)) and computed in the appropriate geometric basis c∗ W .",
-    "truncated": false,
+    "text": "Let phi: pi_1(M) -> Z be a homomorphism and phi-bar its composition with t -> t^{-1}. Up to a factor t^k with k an integer, the polynomial torsion satisfies Delta_M^{phi x Ad rho}(t^{-1}) = Delta_M^{phi-bar x Ad rho}(t) = eps (-1)^{b(b+1)/2} Delta_M^{phi x Ad rho}(t). Here b is the number of boundary tori, and eps is the sign of the Reidemeister torsion of the long exact homology sequence of (M, b",
+    "truncated": true,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-0906.1500v4/theorem-14.png",
-    "page": 21,
-    "width": 855,
-    "height": 345,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   }
  ],
@@ -107,6 +112,25 @@
     "block": "lem-sec-018-05"
    },
    {
+    "claim": "arxiv-0906.1500v4#theorem:14",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "14",
+    "pages": "23-23",
+    "lean": [
+     {
+      "name": "TwistedTorsion.twistedTorsionDuality",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedTorsion.AdjointDuality/TwistedTorsion.twistedTorsionDuality"
+     },
+     {
+      "name": "TwistedTorsion.TwistedTorsionDuality",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedTorsion.ClosedBraid/TwistedTorsion.TwistedTorsionDuality"
+     }
+    ]
+   },
+   {
     "claim": "arxiv-0906.1500v4#lemma:15",
     "kind": "lemma",
     "status": "none",
@@ -124,6 +148,7 @@
    }
   ],
   "tally": {
+   "stated": 1,
    "none": 6
   },
   "notListed": {
@@ -135,7 +160,7 @@
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

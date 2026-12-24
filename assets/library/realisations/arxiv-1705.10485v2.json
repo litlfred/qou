@@ -2,7 +2,57 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-1705.10485v2",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-1705.10485v2#corollary:30",
+   "kind": "corollary",
+   "number": "30",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Observations.QCltFMN.fmnCorollary30",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN/Corollary30.lean",
+      "line": 28
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.Observations.QCltFMN.Corollary30",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.QCltFMN.Corollary30/QOU.Observations.QCltFMN.fmnCorollary30",
+     "description": {
+      "layer": "L2",
+      "text": "**Féray–Méliot–Nikeghbali, Corollary 30**, proved with the constant `76.36` of the source\nand only a finite moment generating function near `0`.\n\n\n-- Ref: [feray-meliot-nikeghbali2019] Corollary 30, §4.1"
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Berry-Esseen bound from uniform cumulant bounds",
+   "pages": "28-31",
+   "section": "Cumulants, zone of control and Kolmogorov bound",
+   "sectionFile": "sections/sec-017-41-cumulants-zone-of-control-and-kolmogorov-boun.md",
+   "excerpt": {
+    "text": "Let S_n be a sequence with uniform bounds on cumulants with parameters (D_n, N_n, A) (Definition 28) and let Y_n = S_n / sqrt(Var(S_n)). Then d_Kol(Y_n, N(0,1)) <= (76.36 A^3 / sigma~_n^3) sqrt(D_n / N_n), where sigma~_n^2 = Var(S_n)/(N_n D_n) (so sigma~_n^2 <= 2A^2). Remark 31 refines this to d_Kol <= 27.55 ((A/sigma~_n)^3 + A/sigma~_n) sqrt(D_n/N_n).",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1705.10485v2/corollary-30.png",
+    "page": 28,
+    "width": 1003,
+    "height": 306,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -23,23 +73,20 @@
    {
     "claim": "arxiv-1705.10485v2#corollary:30",
     "kind": "corollary",
-    "status": "ingest-linked",
+    "status": "proved",
     "number": "30",
     "pages": "28-31",
     "lean": [
      {
-      "name": "FMNCorollary30",
-      "status": "unconfirmed"
-     },
-     {
-      "name": "fmnCorollary30",
-      "status": "unconfirmed"
+      "name": "QOU.Observations.QCltFMN.fmnCorollary30",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.QCltFMN.Corollary30/QOU.Observations.QCltFMN.fmnCorollary30"
      }
     ]
    }
   ],
   "tally": {
-   "ingest-linked": 1,
+   "proved": 1,
    "none": 2
   },
   "notListed": {
@@ -51,12 +98,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN"
     }
    ]
   }

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bs21",
+  "dcterms:title": "Besser math/0006051 Proposition 2.1 and Corollary 2.2: p-adic polylogarithms reduce to finite polylogarithms",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T08:55:00Z",
+  "dcterms:modified": "2026-12-24T08:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bs21--besser-finite-and-p-adic-polylogarithms.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim ids\n`arxiv-math-0006051v1#proposition:2.1` and `arxiv-math-0006051v1#corollary:2.2`, both cited by\n`quantum-observable-universes/q-dilog-three-contexts.md`.\n\nPlan: Coleman's Li_n enters through its two defining properties, the power series on the open unit disc and a rigid\nanalytic Li_n(z) - Li_n(z^p)/p^n (a power series in 1/(1-z) with coefficients tending to zero). Comparing coefficients\nmodulo p^m gives the formula with the measure mu_z, so Coleman's formula is proved too, not assumed. No scored value uses\nthe results.\n\n## Done when\n\n- [ ] Proposition 2.1: values in W, and the reduction (1-z^p)^{-1} li_n(z)\n- [ ] Corollary 2.2: roots of unity\n- [ ] W = the Witt vectors as an instance\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

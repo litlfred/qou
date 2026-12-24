@@ -225,6 +225,58 @@
     "truncated": false,
     "layer": "L1"
    }
+  },
+  {
+   "claim": "arxiv-math-0305113v3#theorem:9.0.6",
+   "kind": "theorem",
+   "number": "9.0.6",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.TaylorWoodward.hyperbolic_asymptotics",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/TaylorWoodward/HyperbolicAsymptotics.lean",
+      "line": 34
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.TaylorWoodward.HyperbolicAsymptotics",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.TaylorWoodward.HyperbolicAsymptotics/QOU.TaylorWoodward.hyperbolic_asymptotics",
+     "usedBy": [
+      {
+       "label": "prop:q-cell-fcc-deficit-closed-form",
+       "title": "Closed form for the FCC edge deficit of regular hyperbolic $q$-cells",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/q-cell-fcc-deficit-closed-form.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:q-cell-fcc-deficit-closed-form"
+      }
+     ]
+    }
+   ],
+   "pages": "29-30",
+   "section": "The hyperbolic case",
+   "excerpt": {
+    "text": "Let jab, 1 ≤ a < b ≤ 4 be non-negative half-integers, r > 2 and",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-math-0305113v3/theorem-9-0-6.png",
+    "page": 8,
+    "width": 741,
+    "height": 206,
+    "truncated": false,
+    "context": [
+     2,
+     5
+    ],
+    "marked": true
+   }
   }
  ],
  "overview": {
@@ -362,14 +414,21 @@
    {
     "claim": "arxiv-math-0305113v3#theorem:9.0.6",
     "kind": "theorem",
-    "status": "none",
+    "status": "proved",
     "number": "9.0.6",
-    "pages": "29-30"
+    "pages": "29-30",
+    "lean": [
+     {
+      "name": "QOU.TaylorWoodward.hyperbolic_asymptotics",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.TaylorWoodward.HyperbolicAsymptotics/QOU.TaylorWoodward.hyperbolic_asymptotics"
+     }
+    ]
    }
   ],
   "tally": {
-   "proved": 1,
-   "none": 14
+   "proved": 2,
+   "none": 13
   },
   "notListed": {},
   "citedBy": {
@@ -378,12 +437,12 @@
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     }
    ]
   }

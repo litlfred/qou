@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-tk22",
   "dcterms:title": "Takata math/0401068 Theorem 2.2: the saddle equations of a twist knot give its A-polynomial",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-24T03:20:00Z",
-  "dcterms:modified": "2026-12-24T04:10:00Z",
+  "dcterms:modified": "2026-12-24T07:40:18Z",
   "dcterms:isPartOf": {
     "@id": "../qou-sfms/",
     "dcterms:identifier": "qou-sfms",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tk22--takata-twist-knot-a-polynomial.md"
   },
-  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-math-0401068v1#theorem:2.2`. Files `BraidKnotOctonion/TwistKnot/SaddleEquations.lean`, `Representation.lean`.\n\n## Done when\n\n- [x] Theorem 2.2 over every commutative ring with m, x, y and the denominators units\n- [x] The formula of Hoste and Shanahan that the source quotes: its zeros are the eigenvalue pairs (longitude, meridian) of irreducible representations of the twist knot group, over any field\n- [ ] Ratchets clean, merged\n\nNot covered: that the polynomial has no repeated factor.\n\n2026-12-24: in PR https://github.com/litlfred/qou/pull/18707 (head 3ecee693cf), handed to the merge steward. Close when it merges."
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-math-0401068v1#theorem:2.2`. Files `BraidKnotOctonion/TwistKnot/SaddleEquations.lean`, `Representation.lean`.\n\n## Done when\n\n- [x] Theorem 2.2 over every commutative ring with m, x, y and the denominators units\n- [x] The formula of Hoste and Shanahan that the source quotes: its zeros are the eigenvalue pairs (longitude, meridian) of irreducible representations of the twist knot group, over any field\n- [x] Ratchets clean, merged\n\nNot covered: that the polynomial has no repeated factor.\n\n2026-12-24: in PR https://github.com/litlfred/qou/pull/18707 (head 3ecee693cf), handed to the merge steward. Close when it merges.\n\n## Closed\n\nMerged in https://github.com/litlfred/qou/pull/18707 (head 3ecee693cf, 2026-12-24 07:35Z). On main a63cb6210b the Lean files of the pull request are the same blobs as at that head, where they compiled with the axioms propext, Classical.choice, Quot.sound only. `cited-result-audit.py` on that main gives the rung \"proved\" for each claim:\n\n- `arxiv-math-0401068v1#theorem:2.2`: `takata_theorem_2_2`, `BraidKnotOctonion/TwistKnot/SaddleEquations.lean`"
 }

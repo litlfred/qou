@@ -2,7 +2,35 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-1205.1453v2",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-1205.1453v2#theorem:1",
+   "kind": "theorem",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SpecialFunctions.QBorelLaplace.morita_theorem_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QBorelLaplace/MoritaTheorem1.lean",
+      "line": 34
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.SpecialFunctions.QBorelLaplace.MoritaTheorem1",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.SpecialFunctions.QBorelLaplace.MoritaTheorem1/QOU.SpecialFunctions.QBorelLaplace.morita_theorem_1",
+     "description": {
+      "layer": "L2",
+      "text": "**[morita2012b] Theorem 1.** Let `‖q‖ < 1`. The `q`-Borel transform of the divergent series\n`₁ψ₀(a; -; q, x)` converges for `‖ξ‖ < 1` to `borelSum q a ξ`, and the `q`-Laplace transform of that\nfunction along `λ q^ℤ` is\n\n  `(q; q)_∞ θ(aqλ) θ(ax/λ) / ((q/a; q)_∞ θ(qλ) θ(x/λ) (1/(ax); q)_∞)`  for `1 < |ax|`.\n\nThe paper takes the field `ℂ`. There the hypotheses say that `a ≠ q^{j+1}`, that `λ` is not in the spiral\n`-q^ℤ` and that `x` is not in the spiral `-λ q^ℤ`; the first two are implicit in the paper, whose\nformula divides by `(q/a; q)_∞ θ(qλ)`. Here `A` is any commutative Banach ring, and \"nonzero\" becomes\n\"unit\"."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -19,12 +47,17 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
+   "files": 2,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QBorelLaplace",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QBorelLaplace"
     }
    ]
   }

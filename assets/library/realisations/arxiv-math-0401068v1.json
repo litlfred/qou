@@ -2,7 +2,44 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-math-0401068v1",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-math-0401068v1#theorem:2.2",
+   "kind": "theorem",
+   "number": "2.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.TwistKnot.takata_theorem_2_2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TwistKnot/SaddleEquations.lean",
+      "line": 271
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.TwistKnot.SaddleEquations",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.TwistKnot.SaddleEquations/QOU.BraidKnot.TwistKnot.takata_theorem_2_2",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 2.2 of Takata.** Let `R` be a commutative ring, `p` an integer, and let `m`, `x`,\n`y` and the three denominators `1 - x / m²`, `1 - x y`, `1 - x / y` be units of `R`. If\n`f₀(1, m², x, y) = l`, `f₁(1, m², x, y) = 1` and `f₂(1, m², x, y) = 1`, that is\n\n* `x (1 - 1 / (x m²)) / (1 - x / m²) = l`,\n* `- x m² (1 - 1 / (x m²)) (1 - x / m²) (1 - x) / ((1 - x y) (1 - x / y)) = 1`,\n* `- y^{2p+1} (1 - x / y) / (1 - x y) = 1`,\n\nthen `x (m² + l) = l m² + 1` and `(y + 1) (1 - x) y^p h_p(m, x) = 0`, where `h_p` is a polynomial\nwith integer coefficients in `m² + m⁻²` and `x`. With `x = (l m² + 1) / (m² + l)` the A-polynomial\nof the twist knot is `(m² + l)^{2p-1} (m²)^p h_p(m, x)` for `p > 0` and\n`(m² + l)^{2|p|} (m²)^{|p|} h_p(m, x)` for `p ≤ 0`.\n\nAs in the source, the A-polynomial is the one of the recursion of Hoste and Shanahan\n(`hosteShanahan`). That it is the polynomial of the eigenvalues of the longitude and the meridian\nis proved in `BraidKnotOctonion/TwistKnot/Representation.lean`."
+     },
+     "usedBy": [
+      {
+       "label": "conj:phi-q-aj-machinery-identification",
+       "title": "$\\\\Phi_q$ / $\\\\mathrm{Li}_2^q$ machinery is the AJ-conjecture machinery",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:phi-q-aj-machinery-identification"
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -32,7 +69,7 @@
     {
      "path": "folio/quantum-observable-universe/stochastic-mechanics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/stochastic-mechanics"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/stochastic-mechanics"
     }
    ]
   }

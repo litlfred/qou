@@ -111,23 +111,59 @@
    {
     "claim": "1-s2-0-0097316595900136-main#theorem:3.5",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.5",
     "pages": "8-18",
-    "block": "thm-sec-000-03"
+    "block": "thm-sec-000-03",
+    "lean": [
+     {
+      "name": "chi_std_eq_tableaux",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "frobenius",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "frobenius_laurent",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "eq_sum_tableaux",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "prod_power_eq_sum",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "linearIndependent_ratSchur",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "1-s2-0-0097316595900136-main#theorem:1.4",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "1.4",
     "pages": "1-8",
-    "block": "thm-sec-front-matter-01"
+    "block": "thm-sec-front-matter-01",
+    "lean": [
+     {
+      "name": "trace_ext",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "trace_eq_zero",
+      "status": "unconfirmed"
+     }
+    ]
    }
   ],
   "tally": {
    "proved": 2,
-   "none": 2
+   "ingest-linked": 2
   },
   "notListed": {
    "remark": 2
@@ -138,7 +174,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     }
    ]
   }

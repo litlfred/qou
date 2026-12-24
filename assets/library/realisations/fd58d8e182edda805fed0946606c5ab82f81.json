@@ -2,7 +2,35 @@
  "$schema": "library-realisation/v1",
  "id": "fd58d8e182edda805fed0946606c5ab82f81",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "fd58d8e182edda805fed0946606c5ab82f81#proposition:3.1",
+   "kind": "proposition",
+   "number": "3.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MathlibExt.TemperleyLiebGrobner.kim_lee_proposition_3_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TemperleyLiebGrobnerBasis.lean",
+      "line": 544
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.TemperleyLiebGrobnerBasis",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.TemperleyLiebGrobnerBasis/QOU.MathlibExt.TemperleyLiebGrobner.kim_lee_proposition_3_1",
+     "description": {
+      "layer": "L2",
+      "text": "**Kim–Lee 2018, Proposition 3.1**, over every commutative ring and for every `δ`. Let `S` be the set of the relations\n`E_i² - δ E_i`; `E_i E_j - E_j E_i` for `i > j + 1`; `E_{i,j} E_i - E_{i-2,j} E_i` and `E_j E_{i,j} - E_j E_{i,j+2}` for `i > j`.\n\n1. The first word of each relation is its leading word, in the order by length, then lexicographically.\n2. `S` defines `TL_{m+1}(δ)`: the map from the free algebra is onto, and its kernel is the two-sided ideal that `S` spans.\n3. `S` is a Gröbner–Shirshov basis: the `S`-standard words are a basis of the algebra.\n4. The standard words are the `E_{i₁,j₁} ⋯ E_{i_p,j_p}` with `i₁ < ⋯ < i_p`, `j₁ < ⋯ < j_p`, `i_k ≥ j_k`.\n5. Their number is the Catalan number `C_{m+1}`."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -78,22 +106,22 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 4,
+   "files": 5,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/mass-endomorphism"
     }
    ]
   }

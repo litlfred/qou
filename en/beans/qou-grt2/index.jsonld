@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-grt2",
   "dcterms:title": "Lean: Garoufalidis Theorem 3.2, the module of tetrahedron indices (rank 2 and rank 1), over any commutative ring",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-24T00:10:00Z",
-  "dcterms:modified": "2026-12-24T00:10:00Z",
+  "dcterms:modified": "2026-12-24T07:40:18Z",
   "dcterms:isPartOf": {
     "@id": "../qou-sfms/",
     "dcterms:identifier": "qou-sfms",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-grt2--prove-garoufalidis-theorem-3-2-tetrahedron-index.md"
   },
-  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-1208.1663v2#theorem:3.2`, cited by `QOU/Nuclear/TetIndexTriality.lean`, which proves part (c)\nfor the one function `I_Delta` only.\n\n## Done when\n\n- [ ] (a) solutions of the two recursions with the parity condition are free of rank 2, by the values at (0,0) and (0,1), and each is q-holonomic\n- [ ] (b) the q-positive ones are free of rank 1, by the value at (0,0)\n- [ ] (c) triality for every solution; (d) the two three-term recursions for every solution\n- [ ] over R((q)) for any commutative ring R, no sorry, no new axiom"
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-1208.1663v2#theorem:3.2`, cited by `QOU/Nuclear/TetIndexTriality.lean`, which proves part (c)\nfor the one function `I_Delta` only.\n\n## Done when\n\n- [x] (a) solutions of the two recursions with the parity condition are free of rank 2, by the values at (0,0) and (0,1), and each is q-holonomic\n- [x] (b) the q-positive ones are free of rank 1, by the value at (0,0)\n- [x] (c) triality for every solution; (d) the two three-term recursions for every solution\n- [x] over R((q)) for any commutative ring R, no sorry, no new axiom\n\n## Closed\n\nMerged in https://github.com/litlfred/qou/pull/18606 (head 0965a9efd2, 2026-12-24 07:24Z). On main a63cb6210b the Lean files of the pull request are the same blobs as at that head, where they compiled with the axioms propext, Classical.choice, Quot.sound only. `cited-result-audit.py` on that main gives the rung \"proved\" for each claim:\n\n- `arxiv-1208.1663v2#theorem:3.2`: `tetrahedron_index_module`, `BraidKnotOctonion/TetrahedronIndexModule.lean`"
 }

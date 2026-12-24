@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-mor1",
   "dcterms:title": "Prove Morita 2012, Theorem 1 (q-Borel-Laplace sum of the divergent bilateral series 1psi0) in Lean over every commutative Banach ring",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-23T23:45:00Z",
-  "dcterms:modified": "2026-12-23T23:45:00Z",
+  "dcterms:modified": "2026-12-24T07:40:18Z",
   "dcterms:isPartOf": {
     "@id": "../qou-sfms/",
     "dcterms:identifier": "qou-sfms",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mor1--prove-morita-2012-theorem-1-q-borel-laplace-sum-of-1psi0.md"
   },
-  "dcterms:description": "Lane R5-N1 (issue #17388). `QBorelKernel.lean` cites arXiv 1205.1453v2, Theorem 1.\n\n## Done when\n\n- [ ] The q-Borel transform of 1psi0 is summed by Ramanujan's sum (b = 0)\n- [ ] Its q-Laplace transform along a spiral has the closed form of the paper\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+  "dcterms:description": "Lane R5-N1 (issue #17388). `QBorelKernel.lean` cites arXiv 1205.1453v2, Theorem 1.\n\n## Done when\n\n- [x] The q-Borel transform of 1psi0 is summed by Ramanujan's sum (b = 0)\n- [x] Its q-Laplace transform along a spiral has the closed form of the paper\n- [x] No sorry, standard axioms only, ratchets clean, merged\n\n## Closed\n\nMerged in https://github.com/litlfred/qou/pull/18606 (head 0965a9efd2, 2026-12-24 07:24Z). On main a63cb6210b the Lean files of the pull request are the same blobs as at that head, where they compiled with the axioms propext, Classical.choice, Quot.sound only. `cited-result-audit.py` on that main gives the rung \"proved\" for each claim:\n\n- `arxiv-1205.1453v2#theorem:1`: `morita_theorem_1`, `QOU/Transcendental/SpecialFunctions/QBorelLaplace/MoritaTheorem1.lean`"
 }

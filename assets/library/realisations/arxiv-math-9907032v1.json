@@ -2,7 +2,62 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-math-9907032v1",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-math-9907032v1#lemma:1.2",
+   "kind": "lemma",
+   "number": "1.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.AngleStructure.Triangulation.rivin_lemma_1_2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/AngleStructure/Triangulation.lean",
+      "line": 126
+     },
+     "package": "qou",
+     "module": "MathlibExt.AngleStructure.Triangulation",
+     "href": "en/lean/qou/#/m/MathlibExt.AngleStructure.Triangulation/MathlibExt.AngleStructure.Triangulation.rivin_lemma_1_2",
+     "description": {
+      "layer": "L2",
+      "text": "**Rivin 2003, Lemma 1.2.** The cone angle at an interior vertex is the sum of the exterior dihedral\nangles at the edges incident to the vertex; at a boundary vertex the boundary angle is the sum of the\nexterior dihedral angles, less `P`, where `P = π` for the angles of Euclidean triangles."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "arxiv-math-9907032v1#theorem:1.4",
+   "kind": "theorem",
+   "number": "1.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnotOctonion.RivinSimilarityStructure.rivin_theorem_1_4",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/RivinUniqueness.lean",
+      "line": 51
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.RivinUniqueness",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.RivinUniqueness/QOU.BraidKnotOctonion.RivinSimilarityStructure.rivin_theorem_1_4",
+     "description": {
+      "layer": "L2",
+      "text": "**Rivin 2003, Theorem 1.4.** Let `Δ` be an assignment of dihedral angles to the edges of a finite\ntriangulated surface `T`.\n\n1. For every holonomy `H` there is at most one singular similarity structure with dihedral angles `Δ` and\n   dilatational holonomy `H`.\n2. If the surface is connected, two singular Euclidean structures with dihedral angles `Δ` have the same\n   angles, and their lengths are proportional."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -23,27 +78,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Observations"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ConeAngleIdentityReal",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ConeAngleIdentityReal"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ConeAngleIdentityReal"
     },
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/ToricConicOpt"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/ToricConicOpt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     }
    ]
   }

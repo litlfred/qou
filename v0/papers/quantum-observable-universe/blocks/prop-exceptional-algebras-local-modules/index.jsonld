@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-exceptional-algebras-local-modules",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exceptional-algebras-local-modules",
+  "kind": "proposition",
+  "title": "The modules over the algebras of type $E_6$ and $E_8$, and the local ones",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exceptional-algebras-level-k"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-exceptional-algebras-local-modules"
+  ],
+  "cites": [
+    "references/kirillov-ostrik2002"
+  ],
+  "tags": [
+    "ade",
+    "fusion-category",
+    "separable-algebra",
+    "temperley-lieb",
+    "braided-category"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.TLPathPresheaf.modules_eight",
+  "text": "exceptional-algebras-local-modules.md",
+  "provenance": "authored"
+}

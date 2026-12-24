@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-24T01:54:34Z",
-  "dcterms:modified": "2026-12-24T01:54:34Z",
+  "dcterms:modified": "2026-12-24T08:00:08Z",
   "dcterms:isPartOf": {
     "@id": "../qou-lpep/",
     "dcterms:identifier": "qou-lpep",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-swr1--quantum-schur-weyl-duality-over-a-commutative-ring.md"
   },
-  "dcterms:description": "Thread \"Clear stalled milestone items, part 2\" (https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek). Issue #18657, PR #18658 (Lean only), head 906545d733.\n\nPROVED over any commutative ring in which q and the 1 - q^m, m != 0, are units: the images of U_q(gl_d) and H_n(q) on tensor powers are each other's commutants (DualityRing.uImage_eq_centralizer, range_eq_centralizer); the Hecke image is free of rank the sum of (f^lambda)^2 over at most d rows; ranks 6 and 23 for d = 3 on three and four strands (WebSpaceDimensions).\n\nLEFT: the paper remark rem:kuperberg-a2-web-space-dimension-readings still cites the duality (paper text, needs an owner card). Kuperberg's basis theorem for non-elliptic webs is not proved."
+  "dcterms:description": "Thread \"Clear stalled milestone items, part 2\" (https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek). Issue #18657, PR #18658 (Lean only), head 906545d733.\n\nPROVED over any commutative ring in which q and the 1 - q^m, m != 0, are units: the images of U_q(gl_d) and H_n(q) on tensor powers are each other's commutants (DualityRing.uImage_eq_centralizer, range_eq_centralizer); the Hecke image is free of rank the sum of (f^lambda)^2 over at most d rows; ranks 6 and 23 for d = 3 on three and four strands (WebSpaceDimensions).\n\nLEFT: the paper remark rem:kuperberg-a2-web-space-dimension-readings still cites the duality (paper text, needs an owner card). Kuperberg's basis theorem for non-elliptic webs is not proved.\n\n2026-12-24: PR 18658 MERGED; paper text is PR 18769."
 }

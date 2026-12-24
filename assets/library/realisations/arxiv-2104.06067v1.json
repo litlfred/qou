@@ -1,0 +1,126 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2104.06067v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-2104.06067v1#corollary:4.2",
+   "kind": "corollary",
+   "number": "4.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SymmetricFunctions.jing_liu_corollary_4_2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/SymmetricFunctions/RibbonRule.lean",
+      "line": 244
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.SymmetricFunctions.RibbonRule",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.SymmetricFunctions.RibbonRule/QOU.SymmetricFunctions.jing_liu_corollary_4_2",
+     "description": {
+      "layer": "L2",
+      "text": "**Jing and Liu 2021, Corollary 4.2.** Let `A` be the adjoint of the multiplication by `q_k(t)`, `k ≥ 1`. Then\n\n`A s_λ = ∑_μ (1 − t)^C ∏_{i=1}^{C} (−t)^{r(ξ_i) − 1} s_μ`,\n\nwhere `μ` runs over the partitions `μ ⊂ λ` such that `λ/μ` has `k` boxes and no `2 × 2` block, and `ξ_1, …, ξ_C` are the\nconnected components of `λ/μ`. With the sets of the rows with a box and of the joined rows,\n`C = #rows − #joined` and `∑ (r(ξ_i) − 1) = #joined`; see the head of the file. This holds for every `t` in every\ncommutative ring."
+     },
+     "usedBy": [
+      {
+       "label": "prop:q-hecke-seminormal-character-closure",
+       "title": "Partition-sum form of $\\\\mathrm{tr}_M$ via Wenzl $y_\\\\lambda$ and ",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:q-hecke-seminormal-character-closure"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "arxiv-2104.06067v1#theorem:2.9",
+   "kind": "theorem",
+   "number": "2.9",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SymmetricFunctions.jing_liu_theorem_2_9",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/SymmetricFunctions/HookCharacters.lean",
+      "line": 237
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.SymmetricFunctions.HookCharacters",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.SymmetricFunctions.HookCharacters/QOU.SymmetricFunctions.jing_liu_theorem_2_9",
+     "description": {
+      "layer": "L2",
+      "text": "**Jing and Liu 2021, Theorem 2.9.** Let `μ = (μ_1, …, μ_r)` be positive integers with the sum `N = n + 1`, and let\n`k ≥ 1`. The irreducible character of the Hecke algebra at the hook `(k, 1^{N−k})` is\n\n`χ_μ^{(k, 1^{N−k})}(Q) = (−1)^{N − k + ℓ(μ)} ∑_{i=k}^{N} a_i(μ; Q) Q^i`,\n\nwith `a_i(μ; t) = (1 − t)^{−ℓ(μ)} ∑_{τ ⊂ μ, |τ| = i} (1 − t)^{ℓ(μ − τ)} (1 − t⁻¹)^{ℓ(τ)}` (`aCoef`).\n\nThe paper takes generators `T_i` with `T_i² = (Q − 1) T_i + Q`. The generators `σ_i` here satisfy\n`σ_i² = (q − q⁻¹) σ_i + 1`, so `Q = q²` and `T_i = q σ_i` (`sq_generator`). The product over the blocks `μ` has\n`N − ℓ(μ)` generators, which gives the factor `q^{N − ℓ(μ)}` on the left. The hook is given as a diagram `ρ` with `N`\nboxes whose second row has at most one box, and `k` is the length of its first row. The ring `K` is commutative, and\n`1 − q^m` is a unit for `m ≠ 0`; over a field this says that `q ≠ 0` is not a root of unity."
+     },
+     "usedBy": [
+      {
+       "label": "prop:q-hecke-seminormal-character-closure",
+       "title": "Partition-sum form of $\\\\mathrm{tr}_M$ via Wenzl $y_\\\\lambda$ and ",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:q-hecke-seminormal-character-closure"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "arxiv-2104.06067v1#theorem:4.1",
+   "kind": "theorem",
+   "number": "4.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SymmetricFunctions.jing_liu_theorem_4_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/SymmetricFunctions/RibbonRule.lean",
+      "line": 142
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.SymmetricFunctions.RibbonRule",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.SymmetricFunctions.RibbonRule/QOU.SymmetricFunctions.jing_liu_theorem_4_1",
+     "description": {
+      "layer": "L2",
+      "text": "**Jing and Liu 2021, Theorem 4.1.** Let `A` be the adjoint, for the form with orthonormal Schur functions, of\nthe multiplication by `q_k(t)`. For a partition `λ` with `l` rows\n\n`A s_λ = ∑_μ (1 − t)^l det M(λ/μ; t) s_μ`,\n\nwhere `μ` runs over the partitions `μ ⊂ λ` with `|λ/μ| = k`, and `M(λ/μ; t)` is the `l × l` matrix with the entry\n`1` where `λ_i − i > μ_j − j`, `1/(1 − t)` where `λ_i − i = μ_j − j`, and `0` elsewhere. Here `t` is an element\nof a commutative ring such that `1 − t` is a unit with the inverse `u`; `qStar_schur_eq_sum` is the form without\nan inverse, for all `t`."
+     },
+     "usedBy": [
+      {
+       "label": "prop:q-hecke-seminormal-character-closure",
+       "title": "Partition-sum form of $\\\\mathrm{tr}_M$ via Wenzl $y_\\\\lambda$ and ",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:q-hecke-seminormal-character-closure"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": {
+  "title": "On irreducible characters of the Iwahori-Hecke algebra in type A",
+  "reference": "jing-liu-2021",
+  "authors": [
+   "Naihuan Jing",
+   "Ning Liu"
+  ],
+  "issued": "2021",
+  "container": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2104.06067"
+ }
+}

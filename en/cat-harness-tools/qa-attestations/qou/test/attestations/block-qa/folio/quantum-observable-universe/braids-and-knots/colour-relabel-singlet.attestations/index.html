@@ -219,6 +219,23 @@
       &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
       &quot;evidence&quot;: &quot;lean.ref QOU.Braiding.ColourRelabel.swap01_eps_proportional_iff (lean/BraidKnotOctonion/ColourRelabel.lean:56): over a Field K with q ≠ 0, &#39;(∃ c : K, swapT (eps q) = fun a b d =&gt; c * eps q a b d) ↔ q ^ 2 = 1&#39;. Same hypotheses (field, q unit), same normalisation (eps q 0 1 2 = 1), same swap of colours 0,1 acting on all three slots. eps is the explicit q-antisymmetric vector, shown to be the singlet of Jimbo&#39;s braiding by R12_eps/R23_eps and singlet_unique (JimboGl3Singlet.lean). Both directions proved sorry-free by entry evaluation and fin_cases; the scalar -q⁻¹ is the witness of the reverse direction (swap01_eps_of_sq_eq_one, line 47) and is forced by the (0,1,2) entry. Narrative proof (prf:colour-relabel-singlet) is the same entry computation, explained.&quot;,
       &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain braids-and-knots proofs&#39;, bean qou-kmab.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;013fab8d5c3c&quot;,
+        &quot;ts&quot;: &quot;b12c5f06c724&quot;,
+        &quot;lean&quot;: &quot;d4f985fd9ed5&quot;,
+        &quot;lean_statement&quot;: &quot;5aa90bcc0fba&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:commring-wording-review-2026-12-23&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;d4daecbe33c67f4ebed93869ccdc37510b05b922&quot;,
+      &quot;evidence&quot;: &quot;swap01_eps_proportional_iff (lean/BraidKnotOctonion/ColourRelabel.lean): [CommRing K], IsUnit q, (exists c, swapT (eps q) = c * eps q) iff q^2 = 1. Same hypotheses as the text. Scalar -Ring.inverse q in swap01_eps_of_sq_eq_one is the text&#39;s -q^{-1}. The narrative argument compares entries only and never cancels a non-unit, so it is valid over a commutative ring.&quot;,
+      &quot;notes&quot;: &quot;Re-review after &#39;field&#39; became &#39;commutative ring&#39; and &#39;nonzero&#39; became &#39;unit&#39;. Same agent that made the wording change, so not an independent review. Lean compiled with no error on 2026-12-23.&quot;
     }
   ]
 }</pre></dd>

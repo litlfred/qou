@@ -2,7 +2,44 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-math-9804015v2",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-math-9804015v2#theorem:6.1",
+   "kind": "theorem",
+   "number": "6.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CompactQuantumGroup.amenable_iff_mem_spectrum",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten/SpectrumOfCharacter.lean",
+      "line": 42
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.Kesten.SpectrumOfCharacter",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.Kesten.SpectrumOfCharacter/MathlibExt.CompactQuantumGroup.amenable_iff_mem_spectrum",
+     "description": {
+      "layer": "L2",
+      "text": "**Banica 1998, Theorem 6.1 (Skandalis).** The spectrum of `Re χ(u)` in the reduced C*-algebra is in\n`[-n, n]`, and the quantum group is amenable exactly when `n` is in it. The last part says that this is also the definition through the counit that\n`CompactQuantumGroup.banica` uses."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "G. Skandalis",
+   "pages": "33-37",
+   "section": "Amenability",
+   "sectionFile": "sections/sec-006-6-amenability.md",
+   "excerpt": {
+    "text": "Assume that (A,u ) satisﬁes (w1-3) with u ∈",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -282,9 +319,16 @@
    {
     "claim": "arxiv-math-9804015v2#theorem:6.1",
     "kind": "theorem",
-    "status": "none",
+    "status": "proved",
     "number": "6.1",
-    "pages": "33-37"
+    "pages": "33-37",
+    "lean": [
+     {
+      "name": "MathlibExt.CompactQuantumGroup.amenable_iff_mem_spectrum",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.Kesten.SpectrumOfCharacter/MathlibExt.CompactQuantumGroup.amenable_iff_mem_spectrum"
+     }
+    ]
    },
    {
     "claim": "arxiv-math-9804015v2#theorem:6.2",
@@ -316,23 +360,29 @@
    }
   ],
   "tally": {
-   "none": 45
+   "proved": 1,
+   "none": 44
   },
   "notListed": {
    "remark": 4
   },
   "citedBy": {
-   "files": 3,
+   "files": 7,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten"
+    },
     {
      "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/mechanics-of-the-aether"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/mechanics-of-the-aether"
     },
     {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten",
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a48d465dbccf4581033174d263b444b1d9aa62a2/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten"
+     "href": "https://github.com/litlfred/qou/tree/9100bbe9060da97c339c7f17fcd81bbc2a182eb6/folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum"
     }
    ]
   }

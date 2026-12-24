@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-wl21",
   "dcterms:title": "Prove Wenzl 1988, Lemma 2.1 (i)-(vi) in Lean",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-23T23:07:48Z",
-  "dcterms:modified": "2026-12-23T23:07:48Z",
+  "dcterms:modified": "2026-12-24T07:40:18Z",
   "dcterms:isPartOf": {
     "@id": "../qou-sfms/",
     "dcterms:identifier": "qou-sfms",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wl21--prove-wenzl-lemma-2-1.md"
   },
-  "dcterms:description": "Lane R5-N1 (issue #17388). `BraidKnotOctonion/WenzlPath/Corollary.lean` cites Lemma 2.1 on the coefficients a_d(q); the parts it\nuses are proved there, the full statement is not.\n\n## Done when\n\n- [ ] (i), (ii), (iii), (vi) over a commutative ring\n- [ ] (iv) over an ordered field, (v) for q on the unit circle\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+  "dcterms:description": "Lane R5-N1 (issue #17388). `BraidKnotOctonion/WenzlPath/Corollary.lean` cites Lemma 2.1 on the coefficients a_d(q); the parts it\nuses are proved there, the full statement is not.\n\n## Done when\n\n- [x] (i), (ii), (iii), (vi) over a commutative ring\n- [x] (iv) over an ordered field, (v) for q on the unit circle\n- [x] No sorry, standard axioms only, ratchets clean, merged\n\n## Closed\n\nMerged in https://github.com/litlfred/qou/pull/18606 (head 0965a9efd2, 2026-12-24 07:24Z). On main a63cb6210b the Lean files of the pull request are the same blobs as at that head, where they compiled with the axioms propext, Classical.choice, Quot.sound only. `cited-result-audit.py` on that main gives the rung \"proved\" for each claim:\n\n- `wenzl1988#lemma:2.1`: `wenzl_lemma_2_1`, `QOU/Transcendental/BraidKnotOctonion/WenzlPath/LemmaTwoOne.lean`"
 }
