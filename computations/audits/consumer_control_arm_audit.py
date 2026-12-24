@@ -126,6 +126,15 @@ WRITE_METHODS = {"write_text", "write_bytes", "dump", "save", "emit",
 WITNESS_BUILDER_CALLS = {"wrap_legacy", "write_witness", "emit_witness",
                          "build_witness", "WitnessBuilder"}
 
+# Write FUNCTIONS whose first argument is the output path. The substrate's
+# `atomic_write_json(path, doc, ...)` is the corpus's standard witness writer
+# (1,218 files under computations/ call it) and is neither a method on the path nor an `open`, so
+# without this the module's own output reads as a foreign input. Measured
+# 2026-12-20: two of the five convention-C "foreign reads" on main were
+# probes writing their own witness this way, one of them through an import
+# alias (`atomic_write_json as _atomic_write_json`), so aliases are resolved.
+WRITE_FUNCTIONS = {"atomic_write_json"}
+
 # A3 only. Name-based by nature; reported, never decisive.
 CANONICAL_ANCHOR_NAMES = {
     "Q_50_DIGIT_STR", "q_at", "q_parameter", "qou_substrate", "constants",
@@ -135,6 +144,19 @@ CANONICAL_ANCHOR_NAMES = {
 SELF_WITNESS_NAME = "consumer-control-arm-audit.witness.json"
 KNOWN_POSITIVE_CONSUMER = "computations/h4_markov_weights_closed_form.py"
 KNOWN_POSITIVE_WITNESS = "computations/alpha-k-jones-markov-h4.witness.json"
+
+# The known positive as it was when this audit was built (commit 615b5553363a).
+# Both files were migrated to convention D in December 2026 (witness 2026-12-16,
+# consumer 2026-12-19), after which a self-test reading the live tree failed
+# for a reason that had nothing to do with the detector. The self-test now lays
+# these verbatim copies over the live tree in memory; see the fixture README.
+FIXTURE_DIR = HERE / "fixtures" / "consumer-control-arm"
+KNOWN_POSITIVE_FIXTURE = {
+    KNOWN_POSITIVE_CONSUMER:
+        FIXTURE_DIR / "h4_markov_weights_closed_form.py.615b5553363a.txt",
+    KNOWN_POSITIVE_WITNESS:
+        FIXTURE_DIR / "alpha-k-jones-markov-h4.witness.json.615b5553363a.txt",
+}
 
 
 # ---------------------------------------------------------------- decimals
@@ -199,8 +221,12 @@ def witness_values(raw: str) -> set[str]:
     return out
 
 
-def build_witness_index():
-    """path -> (frame_tag, value_set), plus a basename index and a value census."""
+def build_witness_index(overlay: dict[str, str] | None = None):
+    """path -> (frame_tag, value_set), plus a basename index and a value census.
+
+    `overlay` maps repo-relative paths to text read in place of the file on
+    disk (the self-test's historical fixture); `None` reads the tree as it is.
+    """
     raw_by_path: dict[Path, str] = {}
     for p in sorted(REPO.rglob("*.witness.json")):
         if any(x in p.parts for x in SKIP):
@@ -218,6 +244,9 @@ def build_witness_index():
             raw_by_path[p] = p.read_text(encoding="utf-8", errors="replace")
         except Exception:  # noqa: BLE001
             continue
+    for rel, text in (overlay or {}).items():
+        if rel.endswith(".witness.json"):
+            raw_by_path[REPO / rel] = text
 
     values = {p: witness_values(r) for p, r in raw_by_path.items()}
 
@@ -355,6 +384,12 @@ def written_witness_names(tree: ast.AST, by_base) -> set[str]:
     self-writing probes were reported as foreign transcribers.
     """
     inv = _bindings(tree, by_base)
+    write_fn_names = set(WRITE_FUNCTIONS)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom):
+            for a in node.names:
+                if a.name in WRITE_FUNCTIONS and a.asname:
+                    write_fn_names.add(a.asname)
 
     def names_reachable(node: ast.AST) -> set[str]:
         found: set[str] = set()
@@ -382,6 +417,13 @@ def written_witness_names(tree: ast.AST, by_base) -> set[str]:
                     mode = str(kw.value.value)
             if any(ch in mode for ch in "wax") and node.args:
                 out |= names_reachable(node.args[0])
+        elif name in write_fn_names:
+            # The path is the first argument (or `path=`); the payload is not
+            # a path and is not searched.
+            first = node.args[:1] + [k.value for k in node.keywords
+                                     if k.arg in ("path", "out_path")]
+            for arg in first:
+                out |= names_reachable(arg)
         elif name in WITNESS_BUILDER_CALLS:
             # The stem is a positional argument to the facade; the path is built
             # inside the library and never appears in this module.
@@ -411,8 +453,9 @@ def references_canonical_anchor(tree: ast.AST) -> bool:
 
 
 # ---------------------------------------------------------------- scan
-def scan():
-    values, frame, by_base, census = build_witness_index()
+def scan(overlay: dict[str, str] | None = None):
+    overlay = overlay or {}
+    values, frame, by_base, census = build_witness_index(overlay)
     edges = []          # one per (consumer, resolved stale-frame witness) pair
     c_reads = []        # every foreign READ of a convention-C witness
     stats = {
@@ -429,7 +472,9 @@ def scan():
     }
 
     self_path = Path(__file__).resolve()
-    for path in sorted(REPO.rglob("*.py")):
+    py_paths = set(REPO.rglob("*.py")) | {
+        REPO / rel for rel in overlay if rel.endswith(".py")}
+    for path in sorted(py_paths):
         if any(x in path.parts for x in SKIP):
             continue
         # Self-exclude. This module names the known positive's witness as a
@@ -439,8 +484,9 @@ def scan():
         # it."
         if path.resolve() == self_path:
             continue
+        rel = str(path.relative_to(REPO))
         try:
-            src = path.read_text(encoding="utf-8")
+            src = overlay[rel] if rel in overlay else path.read_text(encoding="utf-8")
         except Exception:  # noqa: BLE001
             continue
         stats["python_files_scanned"] += 1
@@ -690,9 +736,13 @@ def main(argv=None) -> int:
                     help="write consumer-control-arm-audit.witness.json")
     args = ap.parse_args(argv)
 
-    edges, stats, c_reads = scan()
-
     if args.selftest:
+        # Scan with the historical known positive laid over the live tree. The
+        # live files are convention D now, so reading them can only say that
+        # the corpus moved, not whether the detector still works.
+        overlay = {rel: p.read_text(encoding="utf-8")
+                   for rel, p in KNOWN_POSITIVE_FIXTURE.items()}
+        edges, stats, c_reads = scan(overlay)
         hit = [e for e in edges
                if e["consumer"] == KNOWN_POSITIVE_CONSUMER
                and e["witness"] == KNOWN_POSITIVE_WITNESS
@@ -705,13 +755,15 @@ def main(argv=None) -> int:
                   "measuring itself, not the corpus.")
             return 1
         e = hit[0]
-        print("SELFTEST PASS: known positive detected.")
+        print("SELFTEST PASS: known positive detected "
+              "(historical fixture, commit 615b5553363a).")
         print(f"  {e['consumer']}")
         print(f"    -> {e['witness']} [frame {e['witness_frame']}]")
         print(f"    {len(e['specific_values'])} specific transcribed value(s): "
               f"{e['specific_values'][:6]}")
         return 0
 
+    edges, stats, c_reads = scan()
     _print_report(edges, stats, c_reads)
     if args.witness:
         out = _write_witness(edges, stats, c_reads)

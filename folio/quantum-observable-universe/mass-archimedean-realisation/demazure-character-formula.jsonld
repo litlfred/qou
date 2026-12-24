@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-demazure-character-formula",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:demazure-character-formula",
+  "kind": "proposition",
+  "title": "Demazure's character formula over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-demazure-standard-columns",
+    "papers/quantum-observable-universe/blocks/prop-demazure-fiber-markov-trace"
+  ],
+  "cites": [
+    "references/kashiwara1990-duke",
+    "references/lakshmibai-seshadri1991"
+  ],
+  "tags": [
+    "demazure",
+    "bruhat-order",
+    "standard-monomial"
+  ],
+  "leanRef": "qou:QOU.MassArchimedean.DemazureCharacterFormula.demazure_character",
+  "text": "demazure-character-formula.md",
+  "leanSource": "demazure-character-formula.lean",
+  "provenance": "authored"
+}

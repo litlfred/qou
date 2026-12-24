@@ -14,7 +14,6 @@
   "kind": "conjecture",
   "title": "Empirical double-magic isotopes satisfy $|\\Delta i| \\leq 1$ across Bring shell indices",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion",
     "papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding"
   ],
   "cites": [
@@ -24,7 +23,6 @@
   "tags": [
     "tier:E",
     "double-magic",
-    "lr-fusion",
     "bring-shell",
     "delta-i",
     "compatibility",

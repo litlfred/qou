@@ -1,6 +1,6 @@
 The idea is that the genus bound is a bound on a product, and a product of two positive integers can only stay small if both factors do. So the bound confines $(m, n)$ to a finite box, and at $g = 4$ that box is small enough to list.
 
-**Step 1: the genus formula is exact.** The Seifert genus of $T_{m,n}$ is $(m-1)(n-1)/2$, and for coprime $m, n$ this involves no rounding. Coprime integers cannot both be even, so one of $m-1$ and $n-1$ is even and $(m-1)(n-1)$ is even. Hence $2\,g(T_{m,n}) = (m-1)(n-1)$, and the embedding condition $g(T_{m,n}) \le g$ in the statement is the same as $(m-1)(n-1) \le 2g$.
+**Step 1: the genus formula is exact.** The Seifert genus of $T_{m,n}$ is [$(m-1)(n-1)/2$](#prop:positive-braid-genus), and for coprime $m, n$ this involves no rounding. Coprime integers cannot both be even, so one of $m-1$ and $n-1$ is even and $(m-1)(n-1)$ is even. Hence $2\,g(T_{m,n}) = (m-1)(n-1)$, and the embedding condition $g(T_{m,n}) \le g$ in the statement is the same as $(m-1)(n-1) \le 2g$.
 
 **Step 2: the product bound boxes both parameters.** Since $m \ge 2$, the factor $m - 1$ is at least $1$, so $n - 1 \le (m-1)(n-1) \le 2g$. With $m < n$ this gives $2 \le m < n \le 2g + 1$. Every admissible pair therefore lies in the square $[2, 2g+1]^2$, which is finite, and so the set of admissible pairs is finite for every genus $g$, not only for $g = 4$.
 

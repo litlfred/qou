@@ -5,16 +5,23 @@ export default proposition({
   title:
     "The $(-2,3,7)$ pretzel saddle is the $5_2$ unit, and its class is minus the $5_2$ class minus a reflection element",
   lean: {
-    ref: "qou:QOU.Archimedean.PretzelBloch.pretzel_bloch_class_statement",
+    ref: "qou:QOU.Archimedean.PretzelFiveTwoComparison.pretzel_five_two_statement",
     validation: "not_checked",
   },
   uses: [
     "prop:pre-archimedean-five-two-bloch-class",
     "prop:pre-archimedean-figure-eight-bloch-class",
+    "cor:five-two-triangulation-classes-agree",
   ],
   cites: ["suslin1991", "zagier-dilogarithm", "garoufalidis-zagier-2024", "dupont-sah1982"],
   tags: ["bloch-group", "pretzel-knot", "five-two-knot", "pre-archimedean", "dilogarithm", "state-integral"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body:
+        "Item 5 added: the reflection element vanishes when x^2 - x + 1 and x^2 + 1 have roots, and does not vanish over the trace field. Lean: `QOU/MassTheory/PretzelFiveTwoComparison.lean` (`pretzel_five_two_statement`, all five items). Standard axioms only. The remark had left this open.",
+    },
     {
       kind: "status",
       date: "2026-12-18",

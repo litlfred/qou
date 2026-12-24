@@ -267,7 +267,8 @@ try:
     import mpmath as mp
     from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP
 
-    mp.mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(60, mp.mp.dps))
     q0 = Q_MP
     check(
         "|q_0| > 1, so q_0^n != 1 for every n >= 1: q_0 is NOT a root of unity",
@@ -314,11 +315,20 @@ print("         rather than a property of this particular D.")
 #      reported so the reader can see the margin rather than trust a tolerance.
 try:
     import itertools
+    import sys as _w1_sys
+    from pathlib import Path as _w1_Path
 
     import mpmath as mp
 
-    mp.mp.dps = 120
-    roots = mp.polyroots([mp.mpf(c) for c in coeffs], maxsteps=200, extraprec=400)
+    _comp_dir = str(_w1_Path(__file__).resolve().parent.parent)
+    if _comp_dir not in _w1_sys.path:
+        _w1_sys.path.insert(0, _comp_dir)
+    from exact_algebraic import all_roots_mp
+
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(120, mp.mp.dps))
+    # Exact algebraic roots of the integer sextic D over Q (exact_algebraic, sdx8)
+    roots = all_roots_mp([int(c) for c in coeffs])
     check("D has 6 roots at 120 dps", len(roots) == 6, f"{len(roots)} roots")
 
     def crn(p, q, r, s):

@@ -149,7 +149,7 @@ def tr_m_atom_zn(Z: int, N: int, *, m_pp: int = 1, m_pn: int = 1,
             return sum((y[l] * chi[l] for l in y if l in chi), zero)
         return _tr(chi_atom), _tr(chi_free), chi_atom, wall
     if mp.mp.dps < dps:
-        mp.mp.dps = dps
+        set_compute_dps(dps)
     n = 3 * (Z + N)
     # q=None → canonical q₀: y_λ at Q0 and χ at the 50-digit Q_50_DIGIT_STR
     # (chi_all_lambda's own default — NOT the ~16-digit float Q0, which
@@ -292,7 +292,10 @@ def main() -> int:
     w.add_data("rows", rows)
     w.add_data("convention", "bring_color_weighted")
     w.add_data("q_str", str(Q0))
-    w.add_data("host", host_info())
+    _host = host_info()
+    if isinstance(_host.get("cpu"), dict) and isinstance(_host["cpu"].get("mhz"), float):
+        _host["cpu"]["mhz"] = round(_host["cpu"]["mhz"])
+    w.add_data("host", _host)
     if by_partition:
         w.add_data("by_partition", by_partition)
     if d_check is not None:

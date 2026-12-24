@@ -43,6 +43,7 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from closed_form_tau_M import compute_tau_M_nucleon_H3, closed_form_tau_M  # noqa: E402
@@ -65,17 +66,15 @@ from codata_constants import (  # noqa: E402
     M_HE4_MEV_VALIDATION as M_HE4_MEV,
 )
 
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
-VOL_PHASE4_Z1 = mp.mpf("12.776")
-VOL_PHASE4_Z2 = mp.mpf("12.554")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 
 LIGHT_SERIES = [
     ("p",   1, 0, M_P_MEV,   VOL_BORROMEAN_8G),
     ("n",   0, 1, m_n_derived_3input,   VOL_BORROMEAN_8G),
-    ("D",   1, 1, M_D_MEV,   VOL_PHASE4_Z1),
-    ("T",   1, 2, M_T_MEV,   VOL_PHASE4_Z1),
-    ("3He", 2, 1, M_HE3_MEV, VOL_PHASE4_Z2),
-    ("4He", 2, 2, M_HE4_MEV, VOL_PHASE4_Z2),
+    ("D",   1, 1, M_D_MEV,   atom_volume(1, 1)),
+    ("T",   1, 2, M_T_MEV,   atom_volume(1, 2)),
+    ("3He", 2, 1, M_HE3_MEV, atom_volume(2, 1)),
+    ("4He", 2, 2, M_HE4_MEV, atom_volume(2, 2)),
 ]
 
 

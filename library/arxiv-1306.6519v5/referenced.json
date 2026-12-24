@@ -1,0 +1,95 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Construction of KMS States in Perturbative QFT and Renormalized Hamiltonian Dynamics",
+    "version": "v5",
+    "document_number": "arXiv:1306.6519v5",
+    "date": "2014",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1306.6519v5.pdf",
+    "sha256": "a47b1551b21d977fa42a253fdeb5506e38b1ae769f9163111d9472038abc3bdb",
+    "bytes": 693918,
+    "mtime": "2026-12-19T03:28:25Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 Introduction",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "2 Perturbed dynamics",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "3 Time averaged Hamiltonian description of the dynamics",
+      "page": 7
+    },
+    {
+      "level": 1,
+      "title": "4 KMS states for the interacting dynamics: General discussion",
+      "page": 13
+    },
+    {
+      "level": 2,
+      "title": "4.1 The case of finite volume",
+      "page": 13
+    },
+    {
+      "level": 2,
+      "title": "4.2 The case of infinite volume",
+      "page": 17
+    },
+    {
+      "level": 1,
+      "title": "5 Cluster properties of the massive scalar field",
+      "page": 19
+    },
+    {
+      "level": 2,
+      "title": "5.1 Vacuum state",
+      "page": 20
+    },
+    {
+      "level": 2,
+      "title": "5.2 Thermal equilibrium states",
+      "page": 23
+    },
+    {
+      "level": 1,
+      "title": "6 Conclusion",
+      "page": 29
+    },
+    {
+      "level": 1,
+      "title": "A Proof of the KMS condition",
+      "page": 31
+    },
+    {
+      "level": 1,
+      "title": "B Propositions for the adiabatic limit",
+      "page": 34
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1306.6519"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld: arXiv non-exclusive distribution licence (arxiv.org/licenses/nonexclusive-distrib/1.0/, read 2026-12-19), so fair use only under the owner's light-ingest ruling (2026-12-04, 'Light ingest unless a particular result then snapshot'). The KG holds identity, outline and short paraphrased statements of the results the folio cites, each linked back to the source."
+  }
+}

@@ -27,6 +27,7 @@ export default theorem({
     "dashen-theorem",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "2026-12-23: the remainders after the cubic jets of item 5 are written out after the proof. Lean, outside the package theorem: `sqrt_remainder`, `pade_remainder` in `QOU/EightfoldWay/RadiativeRemainders.lean` (commutative ring) and `log_one_add_cubic_bounds` in `QOU/Transcendental/EightfoldWay/RadiativeLogRemainder.lean`." },
     {
       kind: "status",
       date: "2026-12-09",

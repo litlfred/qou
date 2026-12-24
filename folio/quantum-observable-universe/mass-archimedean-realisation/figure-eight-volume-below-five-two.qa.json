@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e43e0d4648ad",
+          "ts": "b40351134d9c",
+          "lean": "00ec7d937bfa",
+          "lean_statement": "2cf40c524538"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T00:46:06.843Z",
+        "reviewed_sha": "c9d78411f65b6e4f3687dd251a566fa98c2ccbed",
+        "evidence": "Statement and proof unchanged and in agreement with VOL_4_1_lt_VOL_5_2. The edit is in the closing context paragraph: both identifications with volumes of H^3/Gamma are proved, by quotientVolume_figureEight_proved and quotientVolume_fiveTwo_proved.",
+        "notes": "Reviewed by the session that made the edit; not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T00:46:06.843Z"
+}

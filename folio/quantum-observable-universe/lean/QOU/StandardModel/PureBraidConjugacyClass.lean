@@ -37,8 +37,8 @@ residue of N26 is "the particle link has braid index equal to its number of comp
 
 The four pure, pairwise `lk = 0`, non-identity words of length six are the cubes of the four
 neutral vertices (`ThreeStrandPureBraidMilnor.length_six_classification`). Here they are shown to
-lie in **one** conjugacy class of `B₃`, by comparing Artin actions (faithful: Artin 1925; Birman
-1974, ch. 1): conjugating by `Δ = σ₀σ₁σ₀` and by single letters carries each cube to each other.
+lie in **one** conjugacy class of `B₃`, by comparing Artin actions (`BraidWordEquality.sameBraid_iff`
+and `vertexCubes_isConj` give the equalities in `B₃`): conjugating by `Δ = σ₀σ₁σ₀` and by single letters carries each cube to each other.
 So "the class of least word length" names one class, and which cube is written is a convention.
 The selection by length is not empty: `V⁶` is also pure, pairwise `lk = 0` and non-split
 (`μ̄(123) = 2`), a different class, excluded only by length. The selector is the conjugacy

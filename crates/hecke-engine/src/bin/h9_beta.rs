@@ -29,658 +29,705 @@
 //!   3. Also: insert T₃,₅ = (σ₃σ₄)⁵ weak vertex and reduce
 
 #![allow(dead_code)]
-use rustc_hash::FxHashMap;
-use std::collections::BinaryHeap;
-use std::cmp::Ordering;
-use std::time::Instant;
+#[cfg(feature = "mpfr")]
+mod imp {
+    use hecke_engine::kg::dec;
+    use num_rational::BigRational;
+    use qou_constants::codata;
+    use rug::ops::Pow;
+    use rug::Float;
+    use rustc_hash::FxHashMap;
+    use std::cmp::Ordering;
+    use std::collections::BinaryHeap;
+    use std::time::Instant;
 
-type Word = Vec<u8>;
+    const PREC: u32 = 192;
+    type Word = Vec<u8>;
 
-// ════════════════════════════════════════════════════════════════
-// Hecke element with priority-queue reduction (from main.rs)
-// ════════════════════════════════════════════════════════════════
-
-#[derive(Clone)]
-struct PriWord(Word, f64);
-impl PartialEq for PriWord { fn eq(&self, o: &Self) -> bool { self.0.len() == o.0.len() } }
-impl Eq for PriWord {}
-impl PartialOrd for PriWord { fn partial_cmp(&self, o: &Self) -> Option<Ordering> { Some(self.cmp(o)) } }
-impl Ord for PriWord { fn cmp(&self, o: &Self) -> Ordering { self.0.len().cmp(&o.0.len()) } }
-
-struct HeckeElement {
-    reduced: FxHashMap<Word, f64>,
-    unreduced: BinaryHeap<PriWord>,
-}
-
-impl HeckeElement {
-    fn new() -> Self { Self { reduced: FxHashMap::default(), unreduced: BinaryHeap::new() } }
-    fn identity() -> Self { let mut h = Self::new(); h.reduced.insert(vec![], 1.0); h }
-    fn n_terms(&self) -> usize { self.reduced.len() }
-    fn histogram(&self) -> Vec<usize> {
-        let mx = self.reduced.keys().map(|w| w.len()).max().unwrap_or(0);
-        let mut h = vec![0usize; mx + 1];
-        for w in self.reduced.keys() { h[w.len()] += 1; }
-        h
-    }
-}
-
-struct HeckeEngine {
-    ha: f64, _s: f64, z: f64, q: f64, qi: f64,
-}
-
-impl HeckeEngine {
-    fn new(q: f64) -> Self {
-        let qi = 1.0 / q;
-        // z: trace convention D (SU(2)/Temperley-Lieb), z = q^3/(q^2+1),
-        // matching gram::markov_z. C excised 2026-08-09.
-        Self { ha: q - qi, _s: q.sqrt() - qi.sqrt(), z: q * q * q / (q * q + 1.0), q, qi }
+    fn fi(v: i64) -> Float {
+        Float::with_val(PREC, v)
     }
 
-    #[inline]
-    fn find_reduction(word: &[u8]) -> Option<(usize, u8)> {
-        let len = word.len();
-        if len < 2 { return None; }
-        for pos in 0..len - 1 {
-            let a = word[pos];
-            let b = word[pos + 1];
-            if a == b { return Some((pos, 0)); }                    // Hecke σ²
-            if (a as i16 - b as i16) >= 2 { return Some((pos, 1)); } // Far-comm
-            if pos + 2 < len {
-                let c = word[pos + 2];
-                if a == c && (a as i16 - b as i16).abs() == 1 && b < a {
-                    return Some((pos, 2)); // Yang-Baxter
+    fn fparse(s: &str) -> Float {
+        Float::with_val(PREC, Float::parse(s).expect("valid decimal string"))
+    }
+
+    fn fpow10(exp: i32) -> Float {
+        Float::with_val(PREC, fi(10).pow(exp))
+    }
+
+    fn fpowi(base: &Float, k: i32) -> Float {
+        Float::with_val(PREC, base.pow(k))
+    }
+
+    fn fstr(v: &Float, digits: usize) -> String {
+        v.to_string_radix(10, Some(digits))
+    }
+
+    fn rational_to_mpfr(r: &BigRational) -> Float {
+        let num = fparse(&r.numer().to_string());
+        let den = fparse(&r.denom().to_string());
+        Float::with_val(PREC, num / den)
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // Hecke element with priority-queue reduction
+    // ════════════════════════════════════════════════════════════════
+
+    #[derive(Clone)]
+    struct PriWord(Word, Float);
+    impl PartialEq for PriWord {
+        fn eq(&self, o: &Self) -> bool {
+            self.0.len() == o.0.len()
+        }
+    }
+    impl Eq for PriWord {}
+    impl PartialOrd for PriWord {
+        fn partial_cmp(&self, o: &Self) -> Option<Ordering> {
+            Some(self.cmp(o))
+        }
+    }
+    impl Ord for PriWord {
+        fn cmp(&self, o: &Self) -> Ordering {
+            self.0.len().cmp(&o.0.len())
+        }
+    }
+
+    struct HeckeElement {
+        reduced: FxHashMap<Word, Float>,
+        unreduced: BinaryHeap<PriWord>,
+    }
+
+    impl HeckeElement {
+        fn new() -> Self {
+            Self {
+                reduced: FxHashMap::default(),
+                unreduced: BinaryHeap::new(),
+            }
+        }
+        fn identity() -> Self {
+            let mut h = Self::new();
+            h.reduced.insert(vec![], fi(1));
+            h
+        }
+        fn n_terms(&self) -> usize {
+            self.reduced.len()
+        }
+        fn histogram(&self) -> Vec<usize> {
+            let mx = self.reduced.keys().map(|w| w.len()).max().unwrap_or(0);
+            let mut h = vec![0usize; mx + 1];
+            for w in self.reduced.keys() {
+                h[w.len()] += 1;
+            }
+            h
+        }
+    }
+
+    struct HeckeEngine {
+        ha: Float,
+        neg_ha: Float,
+        neg_half_ha: Float,
+        _s: Float,
+        z: Float,
+        q: Float,
+        qi: Float,
+        eps: Float,
+    }
+
+    impl HeckeEngine {
+        fn new(q: Float) -> Self {
+            let qi = Float::with_val(PREC, fi(1) / &q);
+            let ha = Float::with_val(PREC, &q - &qi);
+            let neg_ha = Float::with_val(PREC, -&ha);
+            let neg_half_ha: Float = Float::with_val(PREC, -&ha) / 2;
+            let _s = Float::with_val(PREC, q.clone().sqrt() - qi.clone().sqrt());
+            let q2 = Float::with_val(PREC, &q * &q);
+            let q3 = Float::with_val(PREC, &q2 * &q);
+            let q2_p1 = Float::with_val(PREC, &q2 + 1);
+            // z: trace convention D (SU(2)/Temperley-Lieb), z = q^3/(q^2+1).
+            let z = Float::with_val(PREC, &q3 / &q2_p1);
+            Self {
+                ha,
+                neg_ha,
+                neg_half_ha,
+                _s,
+                z,
+                q,
+                qi,
+                eps: fpow10(-40),
+            }
+        }
+
+        #[inline]
+        fn find_reduction(word: &[u8]) -> Option<(usize, u8)> {
+            let len = word.len();
+            if len < 2 {
+                return None;
+            }
+            for pos in 0..len - 1 {
+                let a = word[pos];
+                let b = word[pos + 1];
+                if a == b {
+                    return Some((pos, 0));
                 }
-            }
-        }
-        None
-    }
-
-    fn add_term(elem: &mut HeckeElement, word: Word, coeff: f64) {
-        if coeff.abs() < 1e-15 { return; }
-        let len = word.len();
-        let needs_check = if len >= 2 {
-            let a = word[len - 2];
-            let b = word[len - 1];
-            a == b
-                || (a as i16 - b as i16) >= 2
-                || (len >= 3 && {
-                    let c = word[len - 3];
-                    c == b && (c as i16 - a as i16).abs() == 1 && a < c
-                })
-        } else {
-            false
-        };
-        if needs_check || Self::find_reduction(&word).is_some() {
-            elem.unreduced.push(PriWord(word, coeff));
-        } else {
-            *elem.reduced.entry(word).or_insert(0.0) += coeff;
-        }
-    }
-
-    fn drain_unreduced(&self, elem: &mut HeckeElement) {
-        while !elem.unreduced.is_empty() {
-            let mut batch: FxHashMap<Word, f64> = FxHashMap::default();
-            while let Some(PriWord(w, c)) = elem.unreduced.pop() {
-                *batch.entry(w).or_insert(0.0) += c;
-            }
-            for (word, coeff) in batch {
-                if coeff.abs() < 1e-15 { continue; }
-                if let Some((pos, rule)) = Self::find_reduction(&word) {
-                    match rule {
-                        0 => {
-                            // Hecke: σᵢ² = HA·σᵢ + 1
-                            let i = word[pos];
-                            let mut w1 = Vec::with_capacity(word.len() - 1);
-                            w1.extend_from_slice(&word[..pos]);
-                            w1.push(i);
-                            w1.extend_from_slice(&word[pos + 2..]);
-                            let mut w2 = Vec::with_capacity(word.len() - 2);
-                            w2.extend_from_slice(&word[..pos]);
-                            w2.extend_from_slice(&word[pos + 2..]);
-                            Self::add_term(elem, w1, coeff * self.ha);
-                            Self::add_term(elem, w2, coeff);
-                        }
-                        1 => {
-                            // Far-comm: σᵢσⱼ = σⱼσᵢ when |i-j| ≥ 2
-                            let mut w = word;
-                            w.swap(pos, pos + 1);
-                            Self::add_term(elem, w, coeff);
-                        }
-                        2 => {
-                            // Yang-Baxter: σᵢσⱼσᵢ = σⱼσᵢσⱼ
-                            let mut w = word;
-                            let (a, b) = (w[pos], w[pos + 1]);
-                            w[pos] = b;
-                            w[pos + 1] = a;
-                            w[pos + 2] = b;
-                            Self::add_term(elem, w, coeff);
-                        }
-                        _ => unreachable!(),
+                if (a as i16 - b as i16) >= 2 {
+                    return Some((pos, 1));
+                }
+                if pos + 2 < len {
+                    let c = word[pos + 2];
+                    if a == c && (a as i16 - b as i16).abs() == 1 && b < a {
+                        return Some((pos, 2));
                     }
-                } else {
-                    *elem.reduced.entry(word).or_insert(0.0) += coeff;
                 }
             }
+            None
         }
-        elem.reduced.retain(|_, c| c.abs() > 1e-15);
-    }
 
-    /// Multiply element by (c·σ_gen + d·1) and reduce.
-    fn multiply_and_reduce(&self, elem: &mut HeckeElement, gen: u8, c: f64, d: f64) {
-        let old: Vec<(Word, f64)> = elem.reduced.drain().collect();
-        for (w, coeff) in old {
-            if d.abs() > 1e-15 {
-                *elem.reduced.entry(w.clone()).or_insert(0.0) += coeff * d;
+        fn add_term(&self, elem: &mut HeckeElement, word: Word, coeff: Float) {
+            if coeff.clone().abs() < self.eps {
+                return;
             }
-            if c.abs() > 1e-15 {
-                let mut wg = w;
-                wg.push(gen);
-                Self::add_term(elem, wg, coeff * c);
+            let len = word.len();
+            let needs_check = if len >= 2 {
+                let a = word[len - 2];
+                let b = word[len - 1];
+                a == b
+                    || (a as i16 - b as i16) >= 2
+                    || (len >= 3 && {
+                        let c = word[len - 3];
+                        c == b && (c as i16 - a as i16).abs() == 1 && a < c
+                    })
+            } else {
+                false
+            };
+            if needs_check || Self::find_reduction(&word).is_some() {
+                elem.unreduced.push(PriWord(word, coeff));
+            } else {
+                elem.reduced
+                    .entry(word)
+                    .and_modify(|e| *e += &coeff)
+                    .or_insert(coeff);
             }
         }
-        self.drain_unreduced(elem);
-    }
 
-    /// Crossing coefficients (c, d) for T(c,d) = c·σ + d·𝟙.
-    /// From the Hecke inverse relation σ⁻¹ = σ − (q − q⁻¹):
-    ///   pp(uu) → σ:          c = 1,   d = 0
-    ///   nn(dd) → σ⁻¹:        c = 1,   d = −HA
-    ///   pn(ud) → ½(σ+σ⁻¹): c = 1,   d = −HA/2
-    fn crossing_coeffs(&self, ti: u8, tj: u8) -> (f64, f64) {
-        match (ti, tj) {
-            (b'p', b'p') => (1.0, 0.0),
-            (b'n', b'n') => (1.0, -self.ha),
-            _ => (1.0, -self.ha / 2.0),
-        }
-    }
-
-    /// Multiply element by a raw generator σ_gen (c=1, d=0).
-    fn multiply_by_gen(&self, elem: &mut HeckeElement, gen: u8) {
-        self.multiply_and_reduce(elem, gen, 1.0, 0.0);
-    }
-
-    /// Multiply element by the Hecke inverse σ_gen⁻¹ = σ_gen − HA.
-    fn multiply_by_gen_inv(&self, elem: &mut HeckeElement, gen: u8) {
-        self.multiply_and_reduce(elem, gen, 1.0, -self.ha);
-    }
-
-    /// Multiply by a typed crossing: the quark types at the two strands
-    /// connected by σ_gen determine whether it's σ, σ⁻¹, or ½(σ+σ⁻¹).
-    fn multiply_typed(&self, elem: &mut HeckeElement, gen: u8, type_left: u8, type_right: u8) {
-        let (c, d) = self.crossing_coeffs(type_left, type_right);
-        self.multiply_and_reduce(elem, gen, c, d);
-    }
-
-    /// Build the Borromean confinement braid B₃(a, quark_types) = (T_a · T_{a+1})³
-    /// where each crossing uses the type-dependent Hecke coefficient.
-    ///
-    /// For proton (u,u,d) at strands (a, a+1, a+2):
-    ///   σ_a crosses u-u → (1, 0)  [positive]
-    ///   σ_{a+1} crosses u-d → (1, -HA/2)  [mixed]
-    ///
-    /// For neutron (u,d,d) at strands (a, a+1, a+2):
-    ///   σ_a crosses u-d → (1, -HA/2)  [mixed]
-    ///   σ_{a+1} crosses d-d → (1, -HA)  [negative / Hecke inverse]
-    fn borromean_braid_typed(&self, elem: &mut HeckeElement, a: u8, quark_types: &[u8; 3]) {
-        let b = a + 1;
-        let (c_a, d_a) = self.crossing_coeffs(quark_types[0], quark_types[1]);
-        let (c_b, d_b) = self.crossing_coeffs(quark_types[1], quark_types[2]);
-        for _ in 0..3 {
-            self.multiply_and_reduce(elem, a, c_a, d_a);
-            self.multiply_and_reduce(elem, b, c_b, d_b);
-        }
-    }
-
-    /// Build the full nuclear braid for a 3-nucleon system with typed crossings.
-    ///
-    /// nucleon_types[i] = b'p' for proton, b'n' for neutron
-    ///
-    /// Quark content:
-    ///   proton  → [u,u,d] = [p,p,n]
-    ///   neutron → [u,d,d] = [p,n,n]
-    ///
-    /// Braid = B₃(nuc₀) · Hopf(2→3) · B₃(nuc₁) · Hopf(5→6) · B₃(nuc₂)
-    fn build_nuclear_braid_typed(&self, nucleon_types: &[u8; 3]) -> HeckeElement {
-        let mut elem = HeckeElement::identity();
-
-        // Build quark type array: 9 entries
-        let quark_types: Vec<u8> = nucleon_types.iter().flat_map(|&nt| {
-            if nt == b'p' { vec![b'p', b'p', b'n'] }  // proton = uud
-            else { vec![b'p', b'n', b'n'] }             // neutron = udd
-        }).collect();
-
-        // Nucleon 0 (strands 0,1,2): B₃ with quark types [q0,q1,q2]
-        let qt0 = [quark_types[0], quark_types[1], quark_types[2]];
-        self.borromean_braid_typed(&mut elem, 0, &qt0);
-        eprintln!("  After B₃(0,1) [{},{}]: {} terms",
-            qt0[0] as char, qt0[1] as char, elem.n_terms());
-
-        // Inter-nucleon Hopf: σ₂ (between strand 2 and strand 3)
-        // Quark types: strand 2 = quark_types[2], strand 3 = quark_types[3]
-        self.multiply_typed(&mut elem, 2, quark_types[2], quark_types[3]);
-        eprintln!("  After Hopf σ₂ ({}-{}): {} terms",
-            quark_types[2] as char, quark_types[3] as char, elem.n_terms());
-
-        // Nucleon 1 (strands 3,4,5): B₃ with quark types [q3,q4,q5]
-        let qt1 = [quark_types[3], quark_types[4], quark_types[5]];
-        self.borromean_braid_typed(&mut elem, 3, &qt1);
-        eprintln!("  After B₃(3,4) [{},{}]: {} terms",
-            qt1[0] as char, qt1[1] as char, elem.n_terms());
-
-        // Inter-nucleon Hopf: σ₅ (between strand 5 and strand 6)
-        self.multiply_typed(&mut elem, 5, quark_types[5], quark_types[6]);
-        eprintln!("  After Hopf σ₅ ({}-{}): {} terms",
-            quark_types[5] as char, quark_types[6] as char, elem.n_terms());
-
-        // Nucleon 2 (strands 6,7,8): B₃ with quark types [q6,q7,q8]
-        let qt2 = [quark_types[6], quark_types[7], quark_types[8]];
-        self.borromean_braid_typed(&mut elem, 6, &qt2);
-        eprintln!("  After B₃(6,7) [{},{}]: {} terms",
-            qt2[0] as char, qt2[1] as char, elem.n_terms());
-
-        elem
-    }
-
-    /// Insert T_{2,n} = (σ_a · σ_{a+1})^n at generator a.
-    fn insert_torus_knot(&self, elem: &mut HeckeElement, a: u8, n: usize) {
-        let b = a + 1;
-        for _ in 0..n {
-            self.multiply_by_gen(elem, a);
-            self.multiply_by_gen(elem, b);
-        }
-    }
-
-    /// Build the Borromean braid B₃ = (σ·σ⁻¹)³ (type-independent, for reference).
-    #[allow(dead_code)]
-    fn borromean_braid_untyped(&self, elem: &mut HeckeElement, a: u8) {
-        let b = a + 1;
-        for _ in 0..3 {
-            self.multiply_by_gen(elem, a);
-            self.multiply_by_gen_inv(elem, b);
-        }
-    }
-
-    /// Compute Pauli traces from a reduced element.
-    fn pauli_traces(&self, elem: &HeckeElement) -> (f64, f64, f64) {
-        let mut tr_alt = 0.0f64;
-        let mut tr_sym = 0.0f64;
-        let mut net = 0.0f64;
-        for (w, &c) in &elem.reduced {
-            let l = w.len() as i32;
-            tr_alt += c * (-self.qi).powi(l);
-            tr_sym += c * self.q.powi(l);
-            net += c;
-        }
-        (tr_alt, tr_sym, net)
-    }
-
-    /// Transfer-matrix generator volumes for an explicit type array.
-    fn generator_volumes_typed(&self, types: &[u8]) -> Vec<f64> {
-        let a = types.len();
-        (0..a - 1)
-            .map(|i| {
-                let mut m = [[1.0, 0.0], [0.0, 1.0]];
-                for j in (i + 1)..a {
-                    let (c, d) = match (types[i], types[j]) {
-                        (b'p', b'p') => (1.0, 0.0),
-                        (b'n', b'n') => (1.0, -self.ha),
-                        _ => (1.0, -self.ha / 2.0),
-                    };
-                    let t = [[c * self.ha + d, c], [c, d]];
-                    m = [
-                        [
-                            m[0][0] * t[0][0] + m[0][1] * t[1][0],
-                            m[0][0] * t[0][1] + m[0][1] * t[1][1],
-                        ],
-                        [
-                            m[1][0] * t[0][0] + m[1][1] * t[1][0],
-                            m[1][0] * t[0][1] + m[1][1] * t[1][1],
-                        ],
-                    ];
+        fn drain_unreduced(&self, elem: &mut HeckeElement) {
+            while !elem.unreduced.is_empty() {
+                let mut batch: FxHashMap<Word, Float> = FxHashMap::default();
+                while let Some(PriWord(w, c)) = elem.unreduced.pop() {
+                    batch
+                        .entry(w)
+                        .and_modify(|e| *e += &c)
+                        .or_insert(c);
                 }
-                self.z * m[0][0] + m[1][0]
-            })
-            .collect()
+                for (word, coeff) in batch {
+                    if coeff.clone().abs() < self.eps {
+                        continue;
+                    }
+                    if let Some((pos, rule)) = Self::find_reduction(&word) {
+                        match rule {
+                            0 => {
+                                let i = word[pos];
+                                let mut w1 = Vec::with_capacity(word.len() - 1);
+                                w1.extend_from_slice(&word[..pos]);
+                                w1.push(i);
+                                w1.extend_from_slice(&word[pos + 2..]);
+                                let mut w2 = Vec::with_capacity(word.len() - 2);
+                                w2.extend_from_slice(&word[..pos]);
+                                w2.extend_from_slice(&word[pos + 2..]);
+                                let c_ha = Float::with_val(PREC, &coeff * &self.ha);
+                                self.add_term(elem, w1, c_ha);
+                                self.add_term(elem, w2, coeff);
+                            }
+                            1 => {
+                                let mut w = word;
+                                w.swap(pos, pos + 1);
+                                self.add_term(elem, w, coeff);
+                            }
+                            2 => {
+                                let mut w = word;
+                                let (a, b) = (w[pos], w[pos + 1]);
+                                w[pos] = b;
+                                w[pos + 1] = a;
+                                w[pos + 2] = b;
+                                self.add_term(elem, w, coeff);
+                            }
+                            _ => unreachable!(),
+                        }
+                    } else {
+                        elem.reduced
+                            .entry(word)
+                            .and_modify(|e| *e += &coeff)
+                            .or_insert(coeff);
+                    }
+                }
+            }
+            elem.reduced.retain(|_, c| c.clone().abs() > self.eps);
+        }
+
+        fn multiply_and_reduce(&self, elem: &mut HeckeElement, gen: u8, c: &Float, d: &Float) {
+            let old: Vec<(Word, Float)> = elem.reduced.drain().collect();
+            let d_nz = d.clone().abs() > self.eps;
+            let c_nz = c.clone().abs() > self.eps;
+            for (w, coeff) in old {
+                if d_nz {
+                    let cd = Float::with_val(PREC, &coeff * d);
+                    elem.reduced
+                        .entry(w.clone())
+                        .and_modify(|e| *e += &cd)
+                        .or_insert(cd);
+                }
+                if c_nz {
+                    let mut wg = w;
+                    wg.push(gen);
+                    let cc = Float::with_val(PREC, &coeff * c);
+                    self.add_term(elem, wg, cc);
+                }
+            }
+            self.drain_unreduced(elem);
+        }
+
+        fn crossing_coeffs(&self, ti: u8, tj: u8) -> (Float, Float) {
+            match (ti, tj) {
+                (b'p', b'p') => (fi(1), fi(0)),
+                (b'n', b'n') => (fi(1), self.neg_ha.clone()),
+                _ => (fi(1), self.neg_half_ha.clone()),
+            }
+        }
+
+        fn multiply_by_gen(&self, elem: &mut HeckeElement, gen: u8) {
+            self.multiply_and_reduce(elem, gen, &fi(1), &fi(0));
+        }
+
+        fn multiply_by_gen_inv(&self, elem: &mut HeckeElement, gen: u8) {
+            self.multiply_and_reduce(elem, gen, &fi(1), &self.neg_ha);
+        }
+
+        fn multiply_typed(
+            &self,
+            elem: &mut HeckeElement,
+            gen: u8,
+            type_left: u8,
+            type_right: u8,
+        ) {
+            let (c, d) = self.crossing_coeffs(type_left, type_right);
+            self.multiply_and_reduce(elem, gen, &c, &d);
+        }
+
+        fn borromean_braid_typed(&self, elem: &mut HeckeElement, a: u8, quark_types: &[u8; 3]) {
+            let b = a + 1;
+            let (c_a, d_a) = self.crossing_coeffs(quark_types[0], quark_types[1]);
+            let (c_b, d_b) = self.crossing_coeffs(quark_types[1], quark_types[2]);
+            for _ in 0..3 {
+                self.multiply_and_reduce(elem, a, &c_a, &d_a);
+                self.multiply_and_reduce(elem, b, &c_b, &d_b);
+            }
+        }
+
+        fn build_nuclear_braid_typed(&self, nucleon_types: &[u8; 3]) -> HeckeElement {
+            let mut elem = HeckeElement::identity();
+
+            let quark_types: Vec<u8> = nucleon_types
+                .iter()
+                .flat_map(|&nt| {
+                    if nt == b'p' {
+                        vec![b'p', b'p', b'n']
+                    } else {
+                        vec![b'p', b'n', b'n']
+                    }
+                })
+                .collect();
+
+            let qt0 = [quark_types[0], quark_types[1], quark_types[2]];
+            self.borromean_braid_typed(&mut elem, 0, &qt0);
+            eprintln!(
+                "  After B₃(0,1) [{},{}]: {} terms",
+                qt0[0] as char,
+                qt0[1] as char,
+                elem.n_terms()
+            );
+
+            self.multiply_typed(&mut elem, 2, quark_types[2], quark_types[3]);
+            eprintln!(
+                "  After Hopf σ₂ ({}-{}): {} terms",
+                quark_types[2] as char,
+                quark_types[3] as char,
+                elem.n_terms()
+            );
+
+            let qt1 = [quark_types[3], quark_types[4], quark_types[5]];
+            self.borromean_braid_typed(&mut elem, 3, &qt1);
+            eprintln!(
+                "  After B₃(3,4) [{},{}]: {} terms",
+                qt1[0] as char,
+                qt1[1] as char,
+                elem.n_terms()
+            );
+
+            self.multiply_typed(&mut elem, 5, quark_types[5], quark_types[6]);
+            eprintln!(
+                "  After Hopf σ₅ ({}-{}): {} terms",
+                quark_types[5] as char,
+                quark_types[6] as char,
+                elem.n_terms()
+            );
+
+            let qt2 = [quark_types[6], quark_types[7], quark_types[8]];
+            self.borromean_braid_typed(&mut elem, 6, &qt2);
+            eprintln!(
+                "  After B₃(6,7) [{},{}]: {} terms",
+                qt2[0] as char,
+                qt2[1] as char,
+                elem.n_terms()
+            );
+
+            elem
+        }
+
+        fn insert_torus_knot(&self, elem: &mut HeckeElement, a: u8, n: usize) {
+            let b = a + 1;
+            for _ in 0..n {
+                self.multiply_by_gen(elem, a);
+                self.multiply_by_gen(elem, b);
+            }
+        }
+
+        #[allow(dead_code)]
+        fn borromean_braid_untyped(&self, elem: &mut HeckeElement, a: u8) {
+            let b = a + 1;
+            for _ in 0..3 {
+                self.multiply_by_gen(elem, a);
+                self.multiply_by_gen_inv(elem, b);
+            }
+        }
+
+        fn pauli_traces(&self, elem: &HeckeElement) -> (Float, Float, Float) {
+            let mut tr_alt = fi(0);
+            let mut tr_sym = fi(0);
+            let mut net = fi(0);
+            let neg_qi = Float::with_val(PREC, -&self.qi);
+            for (w, c) in &elem.reduced {
+                let l = w.len() as i32;
+                tr_alt += Float::with_val(PREC, c * fpowi(&neg_qi, l));
+                tr_sym += Float::with_val(PREC, c * fpowi(&self.q, l));
+                net += c;
+            }
+            (tr_alt, tr_sym, net)
+        }
+
+        fn generator_volumes_typed(&self, types: &[u8]) -> Vec<Float> {
+            let a = types.len();
+            (0..a - 1)
+                .map(|i| {
+                    let mut m00 = fi(1);
+                    let mut m01 = fi(0);
+                    let mut m10 = fi(0);
+                    let mut m11 = fi(1);
+                    for j in (i + 1)..a {
+                        let (c, d) = self.crossing_coeffs(types[i], types[j]);
+                        let t00 = Float::with_val(PREC, &c * &self.ha) + &d;
+                        let t01 = c.clone();
+                        let t10 = c;
+                        let t11 = d;
+                        let n00 = Float::with_val(PREC, &m00 * &t00) + Float::with_val(PREC, &m01 * &t10);
+                        let n01 = Float::with_val(PREC, &m00 * &t01) + Float::with_val(PREC, &m01 * &t11);
+                        let n10 = Float::with_val(PREC, &m10 * &t00) + Float::with_val(PREC, &m11 * &t10);
+                        let n11 = Float::with_val(PREC, &m10 * &t01) + Float::with_val(PREC, &m11 * &t11);
+                        m00 = n00;
+                        m01 = n01;
+                        m10 = n10;
+                        m11 = n11;
+                    }
+                    Float::with_val(PREC, &self.z * &m00) + &m10
+                })
+                .collect()
+        }
     }
-}
 
-// ════════════════════════════════════════════════════════════════
-// Word label for display
-// ════════════════════════════════════════════════════════════════
-
-fn word_label(w: &[u8]) -> String {
-    if w.is_empty() {
-        return "𝟙 (identity/ν)".to_string();
+    fn word_label(w: &[u8]) -> String {
+        if w.is_empty() {
+            return "𝟙 (identity/ν)".to_string();
+        }
+        let gens: Vec<String> = w.iter().map(|&g| format!("σ{}", g)).collect();
+        gens.join("·")
     }
-    let gens: Vec<String> = w.iter().map(|&g| format!("σ{}", g)).collect();
-    gens.join("·")
-}
 
-fn print_nf_sorted(label: &str, terms: &FxHashMap<Word, f64>) {
-    println!("{} ({} terms):", label, terms.len());
-    let mut sorted: Vec<(&Word, &f64)> = terms.iter().collect();
-    sorted.sort_by(|a, b| {
-        a.0.len().cmp(&b.0.len()).then_with(|| a.0.cmp(b.0))
-    });
-    for (w, &c) in &sorted {
-        let sign = if c > 0.0 { "+" } else { "−" };
-        println!("  {} {:.10} · {}", sign, c.abs(), word_label(w));
+    fn print_nf_sorted(label: &str, terms: &FxHashMap<Word, Float>) {
+        println!("{} ({} terms):", label, terms.len());
+        let mut sorted: Vec<(&Word, &Float)> = terms.iter().collect();
+        sorted.sort_by(|a, b| a.0.len().cmp(&b.0.len()).then_with(|| a.0.cmp(b.0)));
+        for &(w, c) in &sorted {
+            let sign = if *c > 0 { "+" } else { "−" };
+            println!("  {} {} · {}", sign, fstr(&c.clone().abs(), 12), word_label(w));
+        }
     }
-}
 
-// ════════════════════════════════════════════════════════════════
-// Main
-// ════════════════════════════════════════════════════════════════
+    pub fn run() {
+        let q = qou_constants::q0::proton(PREC);
+        let engine = HeckeEngine::new(q.clone());
 
-fn main() {
-    // Substrate anchor from the crate constant (PROTON pin); the previous
-    // truncated 5-digit muon `1.10998` was 1277 ppb off.
-    let q: f64 = hecke_engine::gram::Q_0;
-    let engine = HeckeEngine::new(q);
-
-    let q_neutron_mev = 0.78233355931_f64;  // Q(n→p e⁻ ν̄) = m_n − m_p − m_e, CODATA 2022 (was 0.78233341, the 2018 value labelled 2022)
-
-    println!("╔══════════════════════════════════════════════════════════════╗");
-    println!("║  H₉(q) BORROMEAN β-DECAY OF ³H AT QUARK LEVEL             ║");
-    println!("╚══════════════════════════════════════════════════════════════╝");
-    println!();
-    println!("  q₀ = {:.10}", q);
-    println!("  HA = q − q⁻¹ = {:.10}", engine.ha);
-    // Label was convention C's formula `1/(q^½ + q^−½)` while `engine.z`
-    // has computed convention D since the 2026-08-09 excision — a reader
-    // trusting the label would be off by 23%.
-    println!("  z  = q³/(q² + 1) = {:.10}", engine.z);
-    println!("  9 strands = 3 nucleons × 3 quarks");
-    println!();
-
-    // ── 0. Free neutron calibration: derive E₀ ─────────────────
-    //
-    // Single nucleon = 3 strands, Borromean braid B₃ only (no Hopf links).
-    // E₀ = Q_neutron / |Δnet|  where Δnet = net(neutron) − net(proton).
-    // This is degree 1 in E₀, so one CODATA point suffices.
-
-    println!("═══ FREE NEUTRON CALIBRATION ═══");
-    println!("  Single nucleon: 3 strands, B₃ = (T_σ₀ · T_σ₁)³");
-    println!("  Q(n → p e⁻ ν̄) = {:.5} MeV  (CODATA 2022)", q_neutron_mev);
-    println!();
-
-    let mut nf_free_n = HeckeElement::identity();
-    engine.borromean_braid_typed(&mut nf_free_n, 0, &[b'p', b'n', b'n']);
-    let (_, _, net_free_n) = engine.pauli_traces(&nf_free_n);
-
-    let mut nf_free_p = HeckeElement::identity();
-    engine.borromean_braid_typed(&mut nf_free_p, 0, &[b'p', b'p', b'n']);
-    let (_, _, net_free_p) = engine.pauli_traces(&nf_free_p);
-
-    let delta_net_free = net_free_n - net_free_p;
-    let e0 = q_neutron_mev / delta_net_free.abs();
-
-    println!("  NF(neutron): {} terms, net = {:.10}", nf_free_n.n_terms(), net_free_n);
-    println!("  NF(proton):  {} terms, net = {:.10}", nf_free_p.n_terms(), net_free_p);
-    println!("  Δnet(free)  = {:.10}", delta_net_free);
-    println!("  E₀ = Q_neutron / |Δnet| = {:.6} MeV", e0);
-    println!();
-
-    // ── 1. Build NF(parent ³H) ─────────────────────────────────
-
-    println!("═══ PARENT ³H: [p,n,n] = proton + neutron + neutron ═══");
-    println!("  Quark types: [u,u,d | u,d,d | u,d,d] = [p,p,n | p,n,n | p,n,n]");
-    println!("  Nuclear braid: B₃(σ₀,σ₁) · σ₂ · B₃(σ₃,σ₄) · σ₅ · B₃(σ₆,σ₇)");
-    println!("  B₃ uses TYPE-DEPENDENT crossings:");
-    println!("    Proton  B₃: σ₀[uu→(1,0)] · σ₁[ud→(1,−HA/2)] repeated 3×");
-    println!("    Neutron B₃: σ₃[ud→(1,−HA/2)] · σ₄[dd→(1,−HA)] repeated 3×");
-    println!();
-
-    let t0 = Instant::now();
-    let nf_parent = engine.build_nuclear_braid_typed(&[b'p', b'n', b'n']);
-    let ms_par = t0.elapsed().as_millis();
-
-    let (tr_alt_p, tr_sym_p, net_p) = engine.pauli_traces(&nf_parent);
-    let hist_p = nf_parent.histogram();
-
-    println!();
-    println!("  NF(³H parent): {} terms, {:.0}ms", nf_parent.n_terms(), ms_par);
-    println!("  Histogram: {:?}", hist_p);
-    println!("  net = {:.10}", net_p);
-    println!("  tr_alt = {:.10}", tr_alt_p);
-    println!("  tr_sym = {:.10}", tr_sym_p);
-    println!();
-    print_nf_sorted("  NF(³H parent)", &nf_parent.reduced);
-
-    // ── 2. Build NF(daughter ³He) ──────────────────────────────
-
-    println!();
-    println!("═══ DAUGHTER ³He: [p,p,n] = proton + proton + neutron ═══");
-    println!("  Converting neutron₁ → proton₂");
-    println!("  Quark types: [u,u,d | u,u,d | u,d,d] = [p,p,n | p,p,n | p,n,n]");
-    println!("  TYPE-DEPENDENT crossings change for nucleon 1:");
-    println!("    Proton₂ B₃: σ₃[uu→(1,0)] · σ₄[ud→(1,−HA/2)] repeated 3×");
-    println!("    (was:  σ₃[ud→(1,−HA/2)] · σ₄[dd→(1,−HA)])");
-    println!();
-
-    let t0 = Instant::now();
-    let nf_daughter = engine.build_nuclear_braid_typed(&[b'p', b'p', b'n']);
-    let ms_dau = t0.elapsed().as_millis();
-
-    let (tr_alt_d, tr_sym_d, net_d) = engine.pauli_traces(&nf_daughter);
-    let hist_d = nf_daughter.histogram();
-
-    println!();
-    println!("  NF(³He daughter): {} terms, {:.0}ms", nf_daughter.n_terms(), ms_dau);
-    println!("  Histogram: {:?}", hist_d);
-    println!("  net = {:.10}", net_d);
-    println!("  tr_alt = {:.10}", tr_alt_d);
-    println!("  tr_sym = {:.10}", tr_sym_d);
-    println!();
-    print_nf_sorted("  NF(³He daughter)", &nf_daughter.reduced);
-
-    // ── 3. Q-value from NF comparison ──────────────────────────
-
-    println!();
-    println!("═══ Q-VALUE ANALYSIS ═══");
-    println!();
-
-    let delta_net = net_p - net_d;
-    let delta_tr_alt = tr_alt_p - tr_alt_d;
-    let ln_q = q.ln();
-
-    println!("  Δnet       = net(par) − net(dau) = {:.10}", delta_net);
-    println!("  Δtr_alt    = tr_alt(par) − tr_alt(dau) = {:.10}", delta_tr_alt);
-    println!("  |Δnet|     = {:.10}", delta_net.abs());
-    println!("  |Δtr_alt|  = {:.10}", delta_tr_alt.abs());
-    println!();
-
-    // E₀ calibrated Q-values
-    let q_e0 = delta_net.abs() * e0;
-    let q_alt_e0 = delta_tr_alt.abs() * e0;
-    println!("  E₀ (from free neutron)        = {:.6} MeV", e0);
-    println!("  Q(E₀)     = |Δnet| × E₀      = {:.6} MeV", q_e0);
-    println!("  Q(tr_alt) = |Δtr_alt| × E₀   = {:.6} MeV", q_alt_e0);
-    println!("  Q_exp(³H) = 0.01861 MeV");
-    println!("  err(E₀)   = {:+.1}%", (q_e0 - 0.01861) / 0.01861 * 100.0);
-    println!();
-
-    // ── 4. Transfer-matrix comparison (flat L1 for reference) ──
-
-    println!("═══ TRANSFER-MATRIX COMPARISON (flat L1, no confinement) ═══");
-    println!();
-
-    let types_par_flat: Vec<u8> = vec![b'p', b'p', b'n', b'p', b'n', b'n', b'p', b'n', b'n'];
-    let types_dau_flat: Vec<u8> = vec![b'p', b'p', b'n', b'p', b'p', b'n', b'p', b'n', b'n'];
-    let vp = engine.generator_volumes_typed(&types_par_flat);
-    let vd = engine.generator_volumes_typed(&types_dau_flat);
-
-    println!("  Parent  types: {:?}", types_par_flat.iter().map(|&t| t as char).collect::<Vec<_>>());
-    println!("  Daughter types: {:?}", types_dau_flat.iter().map(|&t| t as char).collect::<Vec<_>>());
-    println!();
-    println!("  Generator volumes (parent → daughter → ratio):");
-    let mut log_q_sum = 0.0f64;
-    for i in 0..8 {
-        let ratio = if vp[i].abs() > 1e-30 && vd[i].abs() > 1e-30 {
-            vd[i] / vp[i]
-        } else {
-            f64::NAN
-        };
-        let lr = if ratio.is_finite() && ratio > 0.0 {
-            ratio.ln() / ln_q
-        } else {
-            0.0
-        };
-        log_q_sum += lr;
-        println!(
-            "    V̂_{}: par={:+.6} dau={:+.6} ratio={:.6} log_q={:+.4}",
-            i, vp[i], vd[i], ratio, lr
+        let q_neutron_mev = rational_to_mpfr(
+            &(dec(codata::M_N_MEV.value) - dec(codata::M_P_MEV.value) - dec(codata::M_E_MEV.value)),
         );
-    }
-    println!();
-    println!("  Σ log_q = {:.6}", log_q_sum);
-    println!("  Q(flat L1, E₀) = |Σ log_q| × E₀ = {:.6} MeV", log_q_sum.abs() * e0);
+        let q_tritium_exp_mev = fparse("0.01861");
+        let nz_floor = fpow10(-30);
+        let diff_floor = fpow10(-12);
 
-    // ── 5. Per-word comparison ──────────────────────────────────
+        println!("╔══════════════════════════════════════════════════════════════╗");
+        println!("║  H₉(q) BORROMEAN β-DECAY OF ³H AT QUARK LEVEL (192-bit MPFR) ║");
+        println!("╚══════════════════════════════════════════════════════════════╝");
+        println!();
+        println!("  q₀ = {}", fstr(&q, 16));
+        println!("  HA = q − q⁻¹ = {}", fstr(&engine.ha, 16));
+        println!("  z  = q³/(q² + 1) = {}", fstr(&engine.z, 16));
+        println!("  9 strands = 3 nucleons × 3 quarks");
+        println!();
 
-    println!();
-    println!("═══ WORD-BY-WORD COMPARISON (parent vs daughter) ═══");
-    println!();
+        println!("═══ FREE NEUTRON CALIBRATION ═══");
+        println!("  Single nucleon: 3 strands, B₃ = (T_σ₀ · T_σ₁)³");
+        println!("  Q(n → p e⁻ ν̄) = {} MeV  (CODATA 2022)", fstr(&q_neutron_mev, 10));
+        println!();
 
-    let all_words: std::collections::BTreeSet<Word> = nf_parent
-        .reduced
-        .keys()
-        .chain(nf_daughter.reduced.keys())
-        .cloned()
-        .collect();
+        let mut nf_free_n = HeckeElement::identity();
+        engine.borromean_braid_typed(&mut nf_free_n, 0, &[b'p', b'n', b'n']);
+        let (_, _, net_free_n) = engine.pauli_traces(&nf_free_n);
 
-    let mut n_changed = 0;
-    let mut delta_sum = 0.0f64;
-    for w in &all_words {
-        let cp = nf_parent.reduced.get(w).copied().unwrap_or(0.0);
-        let cd = nf_daughter.reduced.get(w).copied().unwrap_or(0.0);
-        let delta = cp - cd;
-        if delta.abs() > 1e-12 {
-            n_changed += 1;
-            delta_sum += delta;
-            let sign = if delta > 0.0 { "+" } else { "−" };
+        let mut nf_free_p = HeckeElement::identity();
+        engine.borromean_braid_typed(&mut nf_free_p, 0, &[b'p', b'p', b'n']);
+        let (_, _, net_free_p) = engine.pauli_traces(&nf_free_p);
+
+        let delta_net_free = Float::with_val(PREC, &net_free_n - &net_free_p);
+        let e0 = Float::with_val(PREC, &q_neutron_mev / delta_net_free.clone().abs());
+
+        println!("  NF(neutron): {} terms, net = {}", nf_free_n.n_terms(), fstr(&net_free_n, 14));
+        println!("  NF(proton):  {} terms, net = {}", nf_free_p.n_terms(), fstr(&net_free_p, 14));
+        println!("  Δnet(free)  = {}", fstr(&delta_net_free, 14));
+        println!("  E₀ = Q_neutron / |Δnet| = {} MeV", fstr(&e0, 12));
+        println!();
+
+        println!("═══ PARENT ³H: [p,n,n] = proton + neutron + neutron ═══");
+        let t0 = Instant::now();
+        let nf_parent = engine.build_nuclear_braid_typed(&[b'p', b'n', b'n']);
+        let ms_par = t0.elapsed().as_millis();
+
+        let (tr_alt_p, tr_sym_p, net_p) = engine.pauli_traces(&nf_parent);
+        let hist_p = nf_parent.histogram();
+
+        println!();
+        println!("  NF(³H parent): {} terms, {}ms", nf_parent.n_terms(), ms_par);
+        println!("  Histogram: {:?}", hist_p);
+        println!("  net = {}", fstr(&net_p, 14));
+        println!("  tr_alt = {}", fstr(&tr_alt_p, 14));
+        println!("  tr_sym = {}", fstr(&tr_sym_p, 14));
+        println!();
+        print_nf_sorted("  NF(³H parent)", &nf_parent.reduced);
+
+        println!();
+        println!("═══ DAUGHTER ³He: [p,p,n] = proton + proton + neutron ═══");
+        let t0 = Instant::now();
+        let nf_daughter = engine.build_nuclear_braid_typed(&[b'p', b'p', b'n']);
+        let ms_dau = t0.elapsed().as_millis();
+
+        let (tr_alt_d, tr_sym_d, net_d) = engine.pauli_traces(&nf_daughter);
+        let hist_d = nf_daughter.histogram();
+
+        println!();
+        println!("  NF(³He daughter): {} terms, {}ms", nf_daughter.n_terms(), ms_dau);
+        println!("  Histogram: {:?}", hist_d);
+        println!("  net = {}", fstr(&net_d, 14));
+        println!("  tr_alt = {}", fstr(&tr_alt_d, 14));
+        println!("  tr_sym = {}", fstr(&tr_sym_d, 14));
+        println!();
+        print_nf_sorted("  NF(³He daughter)", &nf_daughter.reduced);
+
+        println!();
+        println!("═══ Q-VALUE ANALYSIS ═══");
+        println!();
+
+        let delta_net = Float::with_val(PREC, &net_p - &net_d);
+        let delta_tr_alt = Float::with_val(PREC, &tr_alt_p - &tr_alt_d);
+        let ln_q = q.clone().ln();
+
+        println!("  Δnet       = net(par) − net(dau) = {}", fstr(&delta_net, 14));
+        println!("  Δtr_alt    = tr_alt(par) − tr_alt(dau) = {}", fstr(&delta_tr_alt, 14));
+        println!("  |Δnet|     = {}", fstr(&delta_net.clone().abs(), 14));
+        println!("  |Δtr_alt|  = {}", fstr(&delta_tr_alt.clone().abs(), 14));
+        println!();
+
+        let q_e0 = Float::with_val(PREC, delta_net.clone().abs() * &e0);
+        let q_alt_e0 = Float::with_val(PREC, delta_tr_alt.clone().abs() * &e0);
+        let dq = Float::with_val(PREC, &q_e0 - &q_tritium_exp_mev);
+        let err_pct: Float = Float::with_val(PREC, &dq / &q_tritium_exp_mev) * 100;
+        println!("  E₀ (from free neutron)        = {} MeV", fstr(&e0, 12));
+        println!("  Q(E₀)     = |Δnet| × E₀      = {} MeV", fstr(&q_e0, 12));
+        println!("  Q(tr_alt) = |Δtr_alt| × E₀   = {} MeV", fstr(&q_alt_e0, 12));
+        println!("  Q_exp(³H) = 0.01861 MeV");
+        println!("  err(E₀)   = {}%", fstr(&err_pct, 6));
+        println!();
+
+        println!("═══ TRANSFER-MATRIX COMPARISON (flat L1, no confinement) ═══");
+        println!();
+
+        let types_par_flat: Vec<u8> = vec![b'p', b'p', b'n', b'p', b'n', b'n', b'p', b'n', b'n'];
+        let types_dau_flat: Vec<u8> = vec![b'p', b'p', b'n', b'p', b'p', b'n', b'p', b'n', b'n'];
+        let vp = engine.generator_volumes_typed(&types_par_flat);
+        let vd = engine.generator_volumes_typed(&types_dau_flat);
+
+        println!("  Generator volumes (parent → daughter → ratio):");
+        let mut log_q_sum = fi(0);
+        for i in 0..8 {
+            let ratio_opt = if vp[i].clone().abs() > nz_floor && vd[i].clone().abs() > nz_floor {
+                Some(Float::with_val(PREC, &vd[i] / &vp[i]))
+            } else {
+                None
+            };
+            let lr = match &ratio_opt {
+                Some(r) if *r > 0 => Float::with_val(PREC, r.clone().ln() / &ln_q),
+                _ => fi(0),
+            };
+            log_q_sum += &lr;
             println!(
-                "  {} {:.10} · {}  (par={:+.10}, dau={:+.10})",
-                sign,
-                delta.abs(),
-                word_label(w),
-                cp,
-                cd
+                "    V̂_{}: par={} dau={} ratio={} log_q={}",
+                i,
+                fstr(&vp[i], 10),
+                fstr(&vd[i], 10),
+                ratio_opt.as_ref().map(|r| fstr(r, 10)).unwrap_or_else(|| "NaN".to_string()),
+                fstr(&lr, 8)
             );
         }
+        let q_flat_l1 = Float::with_val(PREC, log_q_sum.clone().abs() * &e0);
+        println!();
+        println!("  Σ log_q = {}", fstr(&log_q_sum, 10));
+        println!("  Q(flat L1, E₀) = |Σ log_q| × E₀ = {} MeV", fstr(&q_flat_l1, 10));
+
+        println!();
+        println!("═══ WORD-BY-WORD COMPARISON (parent vs daughter) ═══");
+        println!();
+
+        let all_words: std::collections::BTreeSet<Word> = nf_parent
+            .reduced
+            .keys()
+            .chain(nf_daughter.reduced.keys())
+            .cloned()
+            .collect();
+
+        let zero = fi(0);
+        let mut n_changed = 0;
+        let mut delta_sum = fi(0);
+        for w in &all_words {
+            let cp = nf_parent.reduced.get(w).unwrap_or(&zero);
+            let cd = nf_daughter.reduced.get(w).unwrap_or(&zero);
+            let delta = Float::with_val(PREC, cp - cd);
+            if delta.clone().abs() > diff_floor {
+                n_changed += 1;
+                delta_sum += &delta;
+                let sign = if delta > 0 { "+" } else { "−" };
+                println!(
+                    "  {} {} · {}  (par={}, dau={})",
+                    sign,
+                    fstr(&delta.clone().abs(), 12),
+                    word_label(w),
+                    fstr(cp, 12),
+                    fstr(cd, 12)
+                );
+            }
+        }
+        println!();
+        println!("  {} words differ, Σ(delta) = {}", n_changed, fstr(&delta_sum, 14));
+
+        println!();
+        println!("═══ T₃,₅ WEAK VERTEX INSERTION ═══");
+        println!("  T₃,₅ = (σ₃σ₄)⁵ at converting nucleon (strands 3,4,5)");
+        println!();
+
+        let t0 = Instant::now();
+        let mut nf_parent_t35 = engine.build_nuclear_braid_typed(&[b'p', b'n', b'n']);
+        engine.insert_torus_knot(&mut nf_parent_t35, 3, 5);
+        let ms_t35 = t0.elapsed().as_millis();
+
+        let (tr_alt_pt, _, net_pt) = engine.pauli_traces(&nf_parent_t35);
+
+        println!("  NF(³H × T₃,₅): {} terms, {}ms", nf_parent_t35.n_terms(), ms_t35);
+        println!("  net = {}", fstr(&net_pt, 14));
+        println!("  tr_alt = {}", fstr(&tr_alt_pt, 14));
+        println!();
+
+        let form_factor_net = if net_d.clone().abs() > nz_floor {
+            Some(Float::with_val(PREC, &net_pt / &net_d))
+        } else {
+            None
+        };
+        let form_factor_alt = if tr_alt_d.clone().abs() > nz_floor {
+            Some(Float::with_val(PREC, &tr_alt_pt / &tr_alt_d))
+        } else {
+            None
+        };
+        println!(
+            "  Form factor (net): net(par×T₃,₅) / net(dau) = {}",
+            form_factor_net.as_ref().map(|v| fstr(v, 14)).unwrap_or_else(|| "NaN".to_string())
+        );
+        println!(
+            "  Form factor (alt): tr_alt(par×T₃,₅) / tr_alt(dau) = {}",
+            form_factor_alt.as_ref().map(|v| fstr(v, 14)).unwrap_or_else(|| "NaN".to_string())
+        );
+        println!();
+
+        let delta_t35 = Float::with_val(PREC, &net_pt - &net_d);
+        let q_t35 = Float::with_val(PREC, delta_t35.clone().abs() * &e0);
+        println!("  Δnet(T₃,₅) = net(par×T₃,₅) − net(dau) = {}", fstr(&delta_t35, 14));
+        println!("  Q(T₃,₅) = |Δnet(T₃,₅)| × E₀ = {} MeV", fstr(&q_t35, 12));
+
+        println!();
+        println!("╔══════════════════════════════════════════════════════════════╗");
+        println!("║  SUMMARY                                                    ║");
+        println!("╚══════════════════════════════════════════════════════════════╝");
+        println!();
+        println!("  Q_exp(³H → ³He) = 0.01861 MeV");
+        println!("  E₀ (free neutron) = {} MeV", fstr(&e0, 10));
+        println!("  Q(Borromean, E₀) = {} MeV  (err {}%)", fstr(&q_e0, 10), fstr(&err_pct, 6));
+        println!("  Q(flat L1, E₀)   = {} MeV  (for comparison)", fstr(&q_flat_l1, 10));
+        println!("  Q(T₃,₅, E₀)     = {} MeV", fstr(&q_t35, 10));
+
+        let out = serde_json::json!({
+            "computation": "h9_beta_borromean",
+            "precision_bits": PREC,
+            "q0": fstr(&q, 20),
+            "HA": fstr(&engine.ha, 20),
+            "parent": {
+                "nucleons": "p,n,n",
+                "nf_terms": nf_parent.n_terms(),
+                "net": fstr(&net_p, 20),
+                "tr_alt": fstr(&tr_alt_p, 20),
+            },
+            "daughter": {
+                "nucleons": "p,p,n",
+                "nf_terms": nf_daughter.n_terms(),
+                "net": fstr(&net_d, 20),
+                "tr_alt": fstr(&tr_alt_d, 20),
+            },
+            "delta_net": fstr(&delta_net, 20),
+            "E0_MeV": fstr(&e0, 20),
+            "Q_borromean_E0_MeV": fstr(&q_e0, 20),
+            "Q_flat_L1_E0_MeV": fstr(&q_flat_l1, 20),
+            "Q_T35_E0_MeV": fstr(&q_t35, 20),
+            "Q_exp_MeV": "0.01861",
+            "free_neutron": {
+                "net_neutron": fstr(&net_free_n, 20),
+                "net_proton": fstr(&net_free_p, 20),
+                "delta_net": fstr(&delta_net_free, 20),
+                "Q_observed_MeV": fstr(&q_neutron_mev, 20),
+            },
+        });
+        println!("\n{}", serde_json::to_string_pretty(&out).unwrap());
     }
-    println!();
-    println!(
-        "  {} words differ, Σ(delta) = {:.10}",
-        n_changed, delta_sum
-    );
+}
 
-    // ── 6. With T₃,₅ weak vertex insertion ─────────────────────
+#[cfg(feature = "mpfr")]
+fn main() {
+    imp::run();
+}
 
-    println!();
-    println!("═══ T₃,₅ WEAK VERTEX INSERTION ═══");
-    println!("  T₃,₅ = (σ₃σ₄)⁵ at converting nucleon (strands 3,4,5)");
-    println!();
-
-    let t0 = Instant::now();
-    let mut nf_parent_t35 = engine.build_nuclear_braid_typed(&[b'p', b'n', b'n']);
-    engine.insert_torus_knot(&mut nf_parent_t35, 3, 5);
-    let ms_t35 = t0.elapsed().as_millis();
-
-    let (tr_alt_pt, _, net_pt) = engine.pauli_traces(&nf_parent_t35);
-
-    println!(
-        "  NF(³H × T₃,₅): {} terms, {:.0}ms",
-        nf_parent_t35.n_terms(),
-        ms_t35
-    );
-    println!("  net = {:.10}", net_pt);
-    println!("  tr_alt = {:.10}", tr_alt_pt);
-    println!();
-
-    // Form factor: |tr(parent × T₃,₅)| / |tr(daughter)|
-    let form_factor_net = if net_d.abs() > 1e-30 {
-        net_pt / net_d
-    } else {
-        f64::NAN
-    };
-    let form_factor_alt = if tr_alt_d.abs() > 1e-30 {
-        tr_alt_pt / tr_alt_d
-    } else {
-        f64::NAN
-    };
-    println!(
-        "  Form factor (net): net(par×T₃,₅) / net(dau) = {:.10}",
-        form_factor_net
-    );
-    println!(
-        "  Form factor (alt): tr_alt(par×T₃,₅) / tr_alt(dau) = {:.10}",
-        form_factor_alt
-    );
-    println!();
-
-    let delta_t35 = net_pt - net_d;
-    let q_t35 = delta_t35.abs() * e0;
-    println!(
-        "  Δnet(T₃,₅) = net(par×T₃,₅) − net(dau) = {:.10}",
-        delta_t35
-    );
-    println!("  Q(T₃,₅) = |Δnet(T₃,₅)| × E₀ = {:.6} MeV", q_t35);
-
-    // ── Summary ────────────────────────────────────────────────
-
-    println!();
-    println!("╔══════════════════════════════════════════════════════════════╗");
-    println!("║  SUMMARY                                                    ║");
-    println!("╚══════════════════════════════════════════════════════════════╝");
-    println!();
-    println!("  Q_exp(³H → ³He) = 0.01861 MeV");
-    println!("  E₀ (free neutron) = {:.6} MeV", e0);
-    println!("  Q(Borromean, E₀) = {:.6} MeV  (err {:+.1}%)", q_e0, (q_e0 - 0.01861) / 0.01861 * 100.0);
-    println!("  Q(flat L1, E₀)   = {:.6} MeV  (for comparison)", log_q_sum.abs() * e0);
-    println!("  Q(T₃,₅, E₀)     = {:.6} MeV", q_t35);
-    println!();
-    println!(
-        "  Borromean NF terms: parent={}, daughter={}",
-        nf_parent.n_terms(),
-        nf_daughter.n_terms()
-    );
-    println!();
-    println!("  The Borromean confinement braid B₃ = (σ·σ⁻¹)³ introduces");
-    println!("  the ACCEPTING crossings (σ⁻¹ = σ − HA) that suppress the");
-    println!("  amplitude. Without B₃, the flat L1 model treats all quark");
-    println!("  crossings equally and overshoots by ~1500%.");
-
-    // ── JSON output ────────────────────────────────────────────
-
-    println!();
-    println!("{{");
-    println!("  \"computation\": \"h9_beta_borromean\",");
-    println!("  \"q0\": {:.10},", q);
-    println!("  \"HA\": {:.10},", engine.ha);
-    println!("  \"parent\": {{");
-    println!("    \"nucleons\": \"p,n,n\",");
-    println!("    \"nf_terms\": {},", nf_parent.n_terms());
-    println!("    \"net\": {:.10},", net_p);
-    println!("    \"tr_alt\": {:.10}", tr_alt_p);
-    println!("  }},");
-    println!("  \"daughter\": {{");
-    println!("    \"nucleons\": \"p,p,n\",");
-    println!("    \"nf_terms\": {},", nf_daughter.n_terms());
-    println!("    \"net\": {:.10},", net_d);
-    println!("    \"tr_alt\": {:.10}", tr_alt_d);
-    println!("  }},");
-    println!("  \"delta_net\": {:.10},", delta_net);
-    println!("  \"E0_MeV\": {:.10},", e0);
-    println!("  \"Q_borromean_E0_MeV\": {:.10},", q_e0);
-    println!("  \"Q_flat_L1_E0_MeV\": {:.10},", log_q_sum.abs() * e0);
-    println!("  \"Q_T35_E0_MeV\": {:.10},", q_t35);
-    println!("  \"Q_exp_MeV\": 0.01861,");
-    println!("  \"free_neutron\": {{");
-    println!("    \"net_neutron\": {:.10},", net_free_n);
-    println!("    \"net_proton\": {:.10},", net_free_p);
-    println!("    \"delta_net\": {:.10},", delta_net_free);
-    println!("    \"Q_observed_MeV\": {:.10}", q_neutron_mev);
-    println!("  }}");
-    println!("}}");
+#[cfg(not(feature = "mpfr"))]
+fn main() {
+    eprintln!("h9_beta requires the `mpfr` feature");
+    std::process::exit(2);
 }

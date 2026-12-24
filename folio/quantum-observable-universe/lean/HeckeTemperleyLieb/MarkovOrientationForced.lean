@@ -1,5 +1,5 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -23,53 +23,32 @@ No numerical value enters.
 
 namespace QOU.BraidsAndKnots.MarkovOrientationForced
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Diagonal entries of `tr₂((1⊗K)Ř)` agree iff `a = b q²`. -/
-theorem positive_crossing_markov_iff (q a b : R) (hq : q ≠ 0) :
-    a * q = a * (q - q⁻¹) + b * q ↔ a = b * q ^ 2 := by
-  constructor
-  · intro h
-    have h1 : a * q⁻¹ = b * q := by linear_combination h
-    have := congrArg (· * q) h1
-    simp only [mul_assoc, inv_mul_cancel₀ hq, mul_one] at this
-    linear_combination this
-  · intro h
-    subst h
-    field_simp
-    ring
+theorem positive_crossing_markov_iff (q : Rˣ) (a b : R) :
+    a * q = a * ((q : R) - ↑q⁻¹) + b * q ↔ a = b * (q : R) ^ 2 := by
+  constructor <;> intro h
+  · linear_combination (q : R) * h - a * q.mul_inv
+  · linear_combination (↑q⁻¹ : R) * h + b * q * q.mul_inv
 
 /-- Diagonal entries of `tr₂((1⊗K)Ř⁻¹)` agree iff `a = b q²` — the same condition. -/
-theorem negative_crossing_markov_iff (q a b : R) (hq : q ≠ 0) :
-    a * q⁻¹ - b * (q - q⁻¹) = b * q⁻¹ ↔ a = b * q ^ 2 := by
-  constructor
-  · intro h
-    have h1 : a * q⁻¹ = b * q := by linear_combination h
-    have := congrArg (· * q) h1
-    simp only [mul_assoc, inv_mul_cancel₀ hq, mul_one] at this
-    linear_combination this
-  · intro h
-    subst h
-    field_simp
-    ring
+theorem negative_crossing_markov_iff (q : Rˣ) (a b : R) :
+    a * ↑q⁻¹ - b * ((q : R) - ↑q⁻¹) = b * ↑q⁻¹ ↔ a = b * (q : R) ^ 2 := by
+  constructor <;> intro h
+  · linear_combination (q : R) * h - a * q.mul_inv
+  · linear_combination (↑q⁻¹ : R) * h + b * q * q.mul_inv
 
 /-- Both crossing signs impose the same condition on `K`. -/
-theorem same_condition_both_signs (q a b : R) (hq : q ≠ 0) :
-    (a * q = a * (q - q⁻¹) + b * q) ↔ (a * q⁻¹ - b * (q - q⁻¹) = b * q⁻¹) := by
-  rw [positive_crossing_markov_iff q a b hq, negative_crossing_markov_iff q a b hq]
-
-/-- With `a b = 1`, the Markov condition gives `a² = q²`. -/
-theorem markov_normalised (q a b : R) (hab : a * b = 1) (h : a = b * q ^ 2) :
-    a ^ 2 = q ^ 2 := by
-  calc a ^ 2 = (a * b) * q ^ 2 := by rw [h]; ring
-    _ = q ^ 2 := by rw [hab, one_mul]
+theorem same_condition_both_signs (q : Rˣ) (a b : R) :
+    (a * q = a * ((q : R) - ↑q⁻¹) + b * q) ↔ (a * ↑q⁻¹ - b * ((q : R) - ↑q⁻¹) = b * ↑q⁻¹) := by
+  rw [positive_crossing_markov_iff, negative_crossing_markov_iff]
 
 /-- Level `N`: the `K = q^{2ρ}` weights of adjacent basis vectors `e_i, e_{i+1}` are
 `q^{N-1-2i}` and `q^{N-3-2i}`; their ratio is `q²` for every `N` and `i`.
 (This is the `K` half of the level-`N` weight-space ratio; the equality of the plain traces
 on permuted weight spaces is not formalised here.) -/
-theorem adjacent_weight_ratio (q : R) (hq : q ≠ 0) (m : ℤ) :
-    q ^ (m + 2) = q ^ (2 : ℤ) * q ^ m := by
-  rw [zpow_add₀ hq, mul_comm]
+theorem adjacent_weight_ratio (q : Rˣ) (m : ℤ) : q ^ (m + 2) = q ^ (2 : ℤ) * q ^ m := by
+  rw [zpow_add, mul_comm]
 
 end QOU.BraidsAndKnots.MarkovOrientationForced

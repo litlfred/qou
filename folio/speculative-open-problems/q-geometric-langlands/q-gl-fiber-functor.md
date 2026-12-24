@@ -7,7 +7,7 @@ $\mathbb{L}_q$ uniquely up to natural isomorphism:
 $$
   \mathbb{L}_q(\mathcal{M})(\mathcal{L}_q)
   \simeq
-  \mathrm{Hom}_{\mathbf{Rep}(\check{G}_q)}
+  \mathrm{Hom}_{\mathrm{Rep}(\check{G}_q)}
   \big(\tau(-),
   \mathrm{Hecke}_q(\mathcal{M}, \mathcal{L}_q)\big).
 $$

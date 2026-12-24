@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0b476de7e82e",
+          "ts": "53a8ae8067a6",
+          "lean": "562d13c1af34",
+          "lean_statement": "a90811faad01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T22:29:36.343Z",
+        "reviewed_sha": "43d9024377a484773eedb1c14f70d9271a674ffe",
+        "evidence": "Read statement, proof and TensorTowerLimit.lean side by side: injectivity, intertwining with the last factor fixed, failure of Cartan equivariance, and the span by two-row blocks of the direct limit are each a Lean declaration; tensor_tower_spans is the statement of item 2.",
+        "notes": "Direct limit starts at V^{⊗1} in Lean (n = m + 1)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T22:29:36.343Z"
+}

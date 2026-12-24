@@ -57,5 +57,9 @@
       "detail": "this probe establishes the TARGET only. Fitting a weight over 5 particles would be numerology; the anti-fit discipline forbids presenting one as a derivation"
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "computedAt": "2026-12-23T06:42:05.373677+00:00",
+  "scriptFile": "decay_as_computational_time_probe.py",
+  "scriptHash": "6f30927f60a9",
+  "commitSha": "7269f5dee1480df4d4a0e6c4e7bf6a9e14943df9"
 }

@@ -12,9 +12,10 @@
   ],
   "label": "rem:confinement-level-properties",
   "kind": "remark",
-  "title": "$q$-dependence, magic gaps, and the KLR grading of the confinement filtration",
+  "title": "$q$-dependence, magic gaps, and dependence on the braid",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-confinement-level"
+    "papers/quantum-observable-universe/blocks/def-confinement-level",
+    "papers/quantum-observable-universe/blocks/prop-confinement-level-all-braids"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-confinement-level",
   "tags": [

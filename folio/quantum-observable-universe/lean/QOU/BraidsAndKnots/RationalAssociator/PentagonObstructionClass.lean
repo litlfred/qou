@@ -57,14 +57,14 @@ open TensorProduct Friedrichs
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-! ### 1. The whole degree-`d` step from one associator one degree up -/
 
 /-- **One group-like `K`-associator for `E` modulo `d + 1` kills the lifting obstruction at
 degree `d`**, for every `d ≥ 1`. -/
-theorem obstructionVanishesAt_of_exists_assocK {E : F2} (hE : FreeAlgebra.algebraMapInv E = 1)
-    {d : ℕ} (hd : 1 ≤ d) {Ψ : K ⊗[ℚ] F2} (hK : AssocK K (d + 1) E Ψ)
+theorem obstructionVanishesAt_of_exists_assocK [Nontrivial K] {E : F2}
+    (hE : FreeAlgebra.algebraMapInv E = 1) {d : ℕ} (hd : 1 ≤ d) {Ψ : K ⊗[ℚ] F2} (hK : AssocK K (d + 1) E Ψ)
     (hGL : GLK K (d + 1) Ψ) : ObstructionVanishesAt E d := by
   intro Φ hA hG
   obtain ⟨hΦ, Ψ', hK', hGL', hm⟩ := levelInvAt_of_assoc hE hK hGL hd (by omega) hA hG

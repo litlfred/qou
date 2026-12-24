@@ -42,7 +42,7 @@ open QOU.MassTheory.PhotonPairReachability
 set_option linter.unusedSimpArgs false
 set_option linter.unusedVariables false
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- The γγ word `V0V0V1`. -/
 def w0 : List (ℕ × Bool) := [(0, true), (1, false), (0, true), (1, false), (1, true), (2, false)]

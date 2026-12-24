@@ -15,7 +15,7 @@ w = q^{1/4}. Then, at q = e^{2 pi i a/N} with gcd(a, N) = 1,
 
 since {N+j}{N-j} = 2 - q^j - q^-j at any primitive N-th root. N <= Kmax + 1.
 
-Arithmetic: mpmath at mp.dps = 60, no float. The exact values lie in Q(zeta_N)^+;
+Arithmetic: mpmath at 60 dps, no float. The exact values lie in Q(zeta_N)^+;
 verdicts carry the imaginary-part residue and a margin. 4_1 is the control: its
 value must be positive at every conjugate (proved in Lean).
 
@@ -36,7 +36,6 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
 HERE = Path(__file__).resolve().parent
 
 
@@ -62,6 +61,11 @@ def kashaev_at(cs: list, N: int, a: int) -> mp.mpc:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     data = json.loads((HERE / "weaving-habiro.result.json").read_text())
     kmax = data["Kmax"]
     out = {"description": "Kashaev value at every Galois conjugate; bean qou-pc7n",

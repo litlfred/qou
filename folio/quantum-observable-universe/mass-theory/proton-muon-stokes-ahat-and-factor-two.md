@@ -13,8 +13,9 @@ algebraic identities that require no analytic completion.
      q\,\hbar_q^{2} = q + q^{-1} - 2.
    $$
 
-   Over any field $F$, let $\mathfrak{m}_\mu(q, v) = v / \hbar_q^{2}$ and, for an
-   arbitrary offset $k_{\mathrm{sub}} \in F$, let
+   For $v \in R$ and a unit $q \in R^\times$ with $\hbar_q$ and $h_q^{2} + 4$ units,
+   let $\mathfrak{m}_\mu(q, v) = v / \hbar_q^{2}$ and, for an
+   arbitrary offset $k_{\mathrm{sub}} \in R$, let
    $\mathfrak{m}_p(q, v; k_{\mathrm{sub}}) = 2\,\mathfrak{m}_\mu(q, v)\,F_{\mathrm{Bor}}(q) - k_{\mathrm{sub}}$
    with $F_{\mathrm{Bor}}(q) = \mathrm{tr}_M(\beta_{\mathrm{Bor}})\,[3]_q! / q^{3}$.
    Whenever $\mathfrak{m}_p(q, v; k_{\mathrm{sub}}) = r_p$ and a comparison pair
@@ -26,7 +27,7 @@ algebraic identities that require no analytic completion.
      = k_{\mathrm{sub}} - k_{\mathrm{req}},
    $$
 
-   and, when $2 \neq 0$ in $F$, $r_\mu \neq 0$ and $F_{\mathrm{Bor}}(q) \neq 0$, the
+   and, when $2$, $r_\mu$ and $F_{\mathrm{Bor}}(q)$ are units of $R$, the
    relative muon discrepancy equals
 
    $$
@@ -93,7 +94,7 @@ algebraic identities that require no analytic completion.
    carries $2 \times 6 = 12$ crossings.
 
 4. **$H_3(q)$ Iwahori--Hecke Plancherel partition and bar duality.**
-   Over any field $F$ with $q \neq 0$ and $(1 + q)(1 + q + q^{2}) \neq 0$,
+   Over any commutative ring $R$ in which $q$, $1 + q$ and $1 + q + q^{2}$ are units,
    the generic-degree Plancherel weights of the asymmetric Iwahori--Hecke
    algebra $H_3(q)$ ($(T_i - q)(T_i + 1) = 0$),
 
@@ -113,7 +114,7 @@ algebraic identities that require no analytic completion.
      P_{(1^3)}^{\mathrm{Iw}}(q^{-1}) = P_{(3)}^{\mathrm{Iw}}(q),
    $$
 
-   and at $q = 1$ (when $2 \neq 0$ and $3 \neq 0$ in $F$) all four
+   and at $q = 1$ (when $2$ and $3$ are units of $R$) all four
    one-dimensional weights $P_{(1^3)}^{\mathrm{Iw}}(1)$,
    $P_{(1^3)}^{\mathrm{quad}}(1) = 1/\bigl((1+1)(1+1+1)\bigr)$,
    $1/[3]_1!$, and $P_{(3)}^{\mathrm{Iw}}(1)$ equal $1/|S_3| = 1/6$.

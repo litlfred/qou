@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-rogers-five-term-one-complex-argument",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:rogers-five-term-one-complex-argument",
+  "kind": "theorem",
+  "title": "The five-term relation with one complex argument",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-rogers-abel-five-term",
+    "papers/quantum-observable-universe/blocks/lem-rogers-dilogarithm-reflection"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-rogers-five-term-one-complex-argument"
+  ],
+  "cites": [
+    "references/abel1826",
+    "references/rogers1907",
+    "references/lewin1981"
+  ],
+  "tags": [
+    "dilogarithm",
+    "rogers",
+    "five-term",
+    "complex",
+    "five-two"
+  ],
+  "leanRef": "qou:QOU.QBeta.FiveTwoComplexPentagon.pentagonSum_eq_pi_sq_div_two",
+  "text": "rogers-five-term-one-complex-argument.md",
+  "provenance": "authored"
+}

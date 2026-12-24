@@ -22,6 +22,9 @@ Verified `lean`-direct against the pinned Mathlib `Log.Summable` + `InfiniteSum.
 cones + `PhiBProd`. Sorry-free.
 
 -- Ref: [leitner2026] docs/workplans/2026-07-26-faddeev-growth-estimate-epic-scope.md
+
+Archimedean step: T3 `norm_tprod_one_add_ge`. The remaining 3 statement(s) of this file are one per module in the `PhiBProdStripLowerBound/` chain; import `QOU.Transcendental.Nuclear.PhiBProdStripLowerBound.NormPhiBProdLe` for all of them.
+
 -/
 
 open Complex
@@ -55,63 +58,5 @@ theorem norm_tprod_one_add_ge {g : ℕ → ℂ} (hg : Summable (fun k => ‖g k�
   exact Real.exp_le_exp.mpr
     (Summable.tsum_le_tsum (fun k => Real.log_le_log (hpos2 k) (hge k)) hlogsum2 hlogsum1)
 
-/-- Summability of `‖denFactor − 1‖` on the branch `Im b² > 0`. -/
-private theorem summable_norm_denFactor_sub_one (b z : ℂ) (hβ : 0 < (b ^ 2).im) :
-    Summable (fun k : ℕ => ‖denFactor b z k - 1‖) := by
-  have hconv : (fun k : ℕ => ‖denFactor b z k - 1‖)
-      = fun k : ℕ => ‖Complex.exp (-((Real.pi : ℂ) * I) / b ^ 2 * (2 * (k : ℂ) + 1)
-          + 2 * (Real.pi : ℂ) * z / b)‖ := by
-    funext k; unfold denFactor; rw [add_sub_cancel_left]
-  rw [hconv]
-  have hc : (-(2 * (Real.pi : ℂ) * I) / b ^ 2).re < 0 := by
-    have h1 : (-(2 * (Real.pi : ℂ) * I) / b ^ 2).re
-        = -(2 * Real.pi * (b ^ 2).im) / Complex.normSq (b ^ 2) := by
-      simp [Complex.div_re, Complex.mul_re, Complex.mul_im, neg_div]
-    have hns : 0 < Complex.normSq (b ^ 2) :=
-      Complex.normSq_pos.mpr (fun h => by simp [h] at hβ)
-    rw [h1]; have : (0 : ℝ) < 2 * Real.pi * (b ^ 2).im := by positivity
-    exact div_neg_of_neg_of_pos (by linarith) hns
-  have hnorm : (fun k : ℕ =>
-      ‖Complex.exp (-((Real.pi : ℂ) * I) / b ^ 2 * (2 * (k : ℂ) + 1) + 2 * (Real.pi : ℂ) * z / b)‖)
-      = fun k => Real.exp (-((Real.pi : ℂ) * I) / b ^ 2 + 2 * (Real.pi : ℂ) * z / b).re
-          * Real.exp (-(2 * (Real.pi : ℂ) * I) / b ^ 2).re ^ k := by
-    funext k
-    rw [show -((Real.pi : ℂ) * I) / b ^ 2 * (2 * (k : ℂ) + 1) + 2 * (Real.pi : ℂ) * z / b
-        = (-((Real.pi : ℂ) * I) / b ^ 2 + 2 * (Real.pi : ℂ) * z / b)
-          + (k : ℂ) * (-(2 * (Real.pi : ℂ) * I) / b ^ 2) from by ring, Complex.norm_exp]
-    have hre : ((-((Real.pi : ℂ) * I) / b ^ 2 + 2 * (Real.pi : ℂ) * z / b)
-        + (k : ℂ) * (-(2 * (Real.pi : ℂ) * I) / b ^ 2)).re
-        = (-((Real.pi : ℂ) * I) / b ^ 2 + 2 * (Real.pi : ℂ) * z / b).re
-          + (k : ℝ) * (-(2 * (Real.pi : ℂ) * I) / b ^ 2).re := by
-      simp [Complex.add_re, Complex.mul_re, Complex.natCast_re, Complex.natCast_im]
-    rw [hre, Real.exp_add, Real.exp_nat_mul]
-  rw [hnorm]
-  exact (summable_geometric_of_lt_one (Real.exp_pos _).le
-    (Real.exp_lt_one_iff.mpr hc)).mul_left _
-
-/-- **G2 (denominator lower bound).** In the deep-strip regime where every
-`‖denFactorₖ − 1‖ < 1`, the denominator product is bounded below by
-`exp(∑' log(1 − ‖denFactorₖ − 1‖)) > 0`. -/
-theorem norm_tprod_denFactor_ge (b z : ℂ) (hβ : 0 < (b ^ 2).im)
-    (hsmall : ∀ k, ‖denFactor b z k - 1‖ < 1) :
-    Real.exp (∑' k, Real.log (1 - ‖denFactor b z k - 1‖)) ≤ ‖∏' k, denFactor b z k‖ := by
-  have hg : Summable (fun k => ‖(fun j => denFactor b z j - 1) k‖) := by
-    simpa using summable_norm_denFactor_sub_one b z hβ
-  have hkey := norm_tprod_one_add_ge hg (g := fun k => denFactor b z k - 1)
-    (by simpa using hsmall)
-  simpa [add_sub_cancel] using hkey
-
-/-- **G3 (unconditional `phiBProd` strip bound).** In the deep-strip regime (numerator off
-its zero lattice, denominator factors `< 1` in norm), `phiBProd = num/den` obeys the explicit
-two-sided-product strip bound with **no carried `δ`** — the denominator lower bound G2
-supplies it. -/
-theorem norm_phiBProd_le (b z : ℂ) (hβ : 0 < (b ^ 2).im)
-    (hnum_nz : ∀ k, numFactor b z k ≠ 0)
-    (hden_small : ∀ k, ‖denFactor b z k - 1‖ < 1) :
-    ‖phiBProd b z‖
-      ≤ Real.exp (∑' k, ‖numFactor b z k - 1‖)
-        / Real.exp (∑' k, Real.log (1 - ‖denFactor b z k - 1‖)) := by
-  exact norm_phiBProd_le_of_den_lower b z hβ hnum_nz (Real.exp_pos _)
-    (norm_tprod_denFactor_ge b z hβ hden_small)
 
 end QOU.QBeta.PhiBProdStripLowerBound

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T21:40:13.069757+00:00",
-  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
+  "computedAt": "2026-12-22T09:30:32.987144+00:00",
+  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
   "assertions": [
     {
       "name": "bbn_mass5_and_mass8_tait_excess_zero_matches_unbound",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 3,
   "computation": "collision_and_network_predictions_scorecard",
   "scriptFile": "collision_and_network_predictions_scorecard.py",
-  "scriptHash": "c8db4468c3d9",
-  "scriptCommitSha": "0b418637bdd8c2ae7cfb88e8491d97c575a6e356",
+  "scriptHash": "8c32f836a30a",
+  "scriptCommitSha": "811c6d141c6bfc690cf484d0e7166fb520f33e06",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -58,15 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -100,7 +100,7 @@
         "Sn_5He_unc_MeV": "0.0200000000054024999992703248439471035015154780208191110281870",
         "Sp_5Li_AME2020_MeV": "-1.96500006600000000000000000000000000000000000000000000000000",
         "Sp_5Li_unc_MeV": "0.0500000000002266899999994861164390023298452888485961842867818",
-        "lean_theorem": "QOU.Optimization.FusionResonance.tait_five_gap"
+        "lean_theorem": "ToricConicOpt.FusionResonance.tait_five_gap"
       },
       "mass8_gap": {
         "n_tait_8": 12,
@@ -110,7 +110,7 @@
         "Q_alpha_8Be_AME2020_MeV": "0.0918402600000000000000000000000000000000000000000000000000000",
         "Q_alpha_8Be_unc_MeV": "0.0000350012856906714213917144423804557140730098094658221071914227",
         "B_minus_2Balpha_MeV": "-0.0918402600000000000000000000000000000000000000000000000000000",
-        "lean_theorem": "QOU.Optimization.FusionResonance.tait_eight_gap"
+        "lean_theorem": "ToricConicOpt.FusionResonance.tait_eight_gap"
       },
       "li6_excess": {
         "n_tait_6": 9,
@@ -120,7 +120,7 @@
         "bound_predicted": true,
         "Sd_6Li_AME2020_MeV": "1.47375832500000000000000000000000000000000000000000000000000",
         "Sd_6Li_unc_MeV": "0.00000144786912391970013996705407072369107754451967654649309250307",
-        "lean_theorem": "QOU.Optimization.FusionResonance.tait_six"
+        "lean_theorem": "ToricConicOpt.FusionResonance.tait_six"
       },
       "twelve_fuel_reactions": {
         "n_reactions": 12,
@@ -204,7 +204,7 @@
             "Q_AME2020_MeV": "23.8465299200000000000000000000000000000000000000000000000000"
           }
         ],
-        "lean_theorem": "QOU.Optimization.FusionResonance.taitQ_table"
+        "lean_theorem": "ToricConicOpt.FusionResonance.taitQ_table"
       },
       "dd_mirror_branch_splitting": {
         "Q_dd_to_tp_AME2020_MeV": "4.03266382600000000000000000000000000000000000000000000000000",
@@ -220,7 +220,7 @@
         "delta_Q_dd_mirror_sphere_MeV": "0.769583493391705493969078973296352446628449855869794104975408",
         "mirror_ratio_3He3He_tt_over_dd_pred": "2",
         "mirror_ratio_3He3He_tt_over_dd_AME": "2.00000000000000000000000000000000000000000000000000000000000",
-        "lean_theorem": "QOU.Optimization.FusionResonance.gap_branch_symm"
+        "lean_theorem": "ToricConicOpt.FusionResonance.gap_branch_symm"
       }
     },
     "group_b_rebound_scattering_polarizability_and_8be_width": {

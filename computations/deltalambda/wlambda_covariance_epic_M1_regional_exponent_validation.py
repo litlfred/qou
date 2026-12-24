@@ -34,7 +34,7 @@ from __future__ import annotations
 import sys
 import mpmath as mp
 
-mp.mp.dps = 40
+_WORK_DPS = 40
 
 
 def bessel_table(theta, M):
@@ -84,6 +84,11 @@ def variances(theta, M):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     thetas = [int(t) for t in (sys.argv[1:] or ["40", "80", "160", "320", "640"])]
     print(f"# (CS)-ingredient convergence rate of the descent-DPP; dps={mp.mp.dps}; NO float64")
     print(f"# {'theta':>6} {'M':>4} {'VA/th^2':>12} {'VS2/th^3':>12} {'P/th^2.5':>12} {'tailfrac':>10}")

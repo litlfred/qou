@@ -3,12 +3,12 @@
   "description": "u-dependence of the 4\u2081 Ohtsuki rungs at the substrate meridian u=2 ln q\u2080 from the exact deformed Habiro sum (2cosh u \u2212 2cosh(\u03bej/N) term; Murakami-theorem regime): Re/Im \u03ba\u0303\u2081(u), template \u03b2=1/2, geometry cross-check vs the gluing Newton Vol(u), anchor-blindness, and the finite-b bar-odd S lead t\u00b7Re \u03ba\u0303\u2081(u_sub). Route 2 of the bar-odd-S program (#3654 open item).",
   "audit_only": true,
   "tier": "numerical (deformed-rung extraction + structural checks)",
-  "computedAt": "2026-08-21T14:59:08.664721+00:00",
-  "commitSha": "8ba73cc915af09920d0345ede34ec1de63f65bbe",
+  "computedAt": "2026-12-23T12:51:23.616302+00:00",
+  "commitSha": "6f9a6d5a7bbc87b93f2efdd8a00edd3d87ee0d61",
   "engine": "mpmath",
   "engineVersion": "1.3.0",
   "scriptFile": "qbeta_ohtsuki_deformed_meridian_rungs.py",
-  "scriptHash": "1ffadcd51016",
+  "scriptHash": "6bfdac2411a0",
   "assertions": [
     {
       "name": "V1_u0_reproduces_kappa1_exact",

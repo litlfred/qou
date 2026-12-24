@@ -129,6 +129,7 @@ def main() -> int:
     matches = []
     for name, val in basis.items():
         try:
+            # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
             rel = mp.pslq([standard_piece, val], tol=mp.mpf("1e-15"), maxcoeff=100000)
             if rel and rel[0] != 0:
                 ratio = -mp.mpf(rel[1]) / mp.mpf(rel[0])

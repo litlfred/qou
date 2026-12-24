@@ -48,7 +48,6 @@ os.environ.setdefault("QOU_OUTPUT_DPS", "50")
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(65)
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 65
 import sympy as sp  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
@@ -342,7 +341,7 @@ def main() -> int:
     builder.add_data("u_substrate_proton", str(u_p))
     builder.add_data("u_substrate_muon", str(u_m))
     builder.add_data("cross_anchor_shift_relative", str(rel_shift))
-    builder.add_data("cross_anchor_shift_ppb", float(rel_shift) * 1e9)
+    builder.add_data("cross_anchor_shift_ppb", str(rel_shift * mp.mpf("1e9")))
     builder.add_data("fibre_level_tolerance", str(GATE_TOLERANCE))
     builder.add_data("ck_canonical_source",
                      "PR #1824 probe 6.a bias-corrected (also in PR #1839 cross-check)")

@@ -6289,8 +6289,8 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.lean",
-          "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.lean",
-          "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean"
+          "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists.lean",
+          "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -6310,8 +6310,8 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean",
-          "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean",
-          "folio/quantum-observable-universe/predicted-spectra/categorical-proton-exists.lean"
+          "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean",
+          "folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -8166,7 +8166,7 @@
         "resolved_via": "lake_parent"
       },
       {
-        "path": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.ts",
         "ref": "qou:QOU.BraidKnot.atomicMassGBNF",
         "kind": "proposition",
         "pkg": "qou",
@@ -8177,7 +8177,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean"
+          "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -18750,7 +18750,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/observations/algebraic-gns-embedding.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/algebraic-gns-embedding.ts",
         "ref": "qou:QOU.Observations.AlgebraicGnsEmbedding.markov_gns_null_ideal",
         "kind": "proposition",
         "pkg": "qou",
@@ -18788,7 +18788,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts",
+        "path": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.ts",
         "ref": "qou:QOU.Observations.brane_tower_q_laplacian_decay",
         "kind": "proposition",
         "pkg": "qou",
@@ -18807,7 +18807,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/observations/centered-hecke-variance-positive.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/centered-hecke-variance-positive.ts",
         "ref": "qou:QOU.Observations.centeredVariance_pos",
         "kind": "proposition",
         "pkg": "qou",
@@ -18864,7 +18864,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/observations/cp-violation-spectral-form.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/cp-violation-spectral-form.ts",
         "ref": "qou:QOU.Observations.CPViolationSpectralForm",
         "kind": "conjecture",
         "pkg": "qou",
@@ -18903,7 +18903,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/observations/crossing-energy-pair-cancellation.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-pair-cancellation.ts",
         "ref": "qou:QOU.Braiding.pair_cancellation",
         "kind": "proposition",
         "pkg": "qou",
@@ -18980,7 +18980,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/observations/double-slit-q-phase.ts",
+        "path": "folio/quantum-observable-universe/measurement-observation/double-slit-q-phase.ts",
         "ref": "qou:QOU.Experimental.double_slit_q_phase",
         "kind": "definition",
         "pkg": "qou",
@@ -18991,7 +18991,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/observations/double-slit-q-phase.lean"
+          "folio/quantum-observable-universe/measurement-observation/double-slit-q-phase.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -19247,7 +19247,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.ts",
         "ref": "qou:QOU.NeutronProtonSplitting.splitting_value",
         "kind": "proposition",
         "pkg": "qou",
@@ -19258,7 +19258,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean"
+          "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -19672,7 +19672,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/bar-apply-transfer.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/bar-apply-transfer.ts",
         "ref": "qou:QOU.Archimedean.BarApplyTransfer.bar_apply_transfer",
         "kind": "proposition",
         "pkg": "qou",
@@ -19683,7 +19683,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/bar-apply-transfer.lean"
+          "folio/quantum-observable-universe/mass-theory/bar-apply-transfer.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -19866,7 +19866,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists.ts",
         "ref": "qou:QOU.CategoricalNeutron.exists",
         "kind": "proposition",
         "pkg": "qou",
@@ -19889,7 +19889,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.ts",
         "ref": "qou:QOU.CategoricalNeutron.unique_up_to_isotopy",
         "kind": "proposition",
         "pkg": "qou",
@@ -19900,7 +19900,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean"
+          "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -19908,7 +19908,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-exists.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/categorical-proton-exists.ts",
         "ref": "qou:QOU.CategoricalProton.exists",
         "kind": "proposition",
         "pkg": "qou",
@@ -19931,7 +19931,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.ts",
         "ref": "qou:QOU.CategoricalProton.unique_up_to_isotopy",
         "kind": "proposition",
         "pkg": "qou",
@@ -19942,7 +19942,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean"
+          "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -19950,7 +19950,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/chebyshev-torus-coefficients.ts",
         "ref": "qou:QOU.Archimedean.chebyshevTorusCoefficients",
         "kind": "definition",
         "pkg": "qou",
@@ -19961,7 +19961,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.lean"
+          "folio/quantum-observable-universe/knots-particles-confinement/chebyshev-torus-coefficients.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -19969,7 +19969,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/cl2-pentagon-and-faddeev-partial.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/cl2-pentagon-and-faddeev-partial.ts",
         "ref": "qou:QOU.Archimedean.PartialClosures.partial_closures_at_boundary",
         "kind": "proposition",
         "pkg": "qou",
@@ -19980,7 +19980,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/cl2-pentagon-and-faddeev-partial.lean"
+          "folio/quantum-observable-universe/mass-theory/cl2-pentagon-and-faddeev-partial.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20140,7 +20140,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/em-coupling-projection.ts",
         "ref": "qou:QOU.Archimedean.isEmCoupling_iff",
         "kind": "proposition",
         "pkg": "qou",
@@ -20197,7 +20197,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/gauge-conformal-invariance.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/gauge-conformal-invariance.ts",
         "ref": "qou:QOU.Archimedean.gauge_conformal_invariance",
         "kind": "theorem",
         "pkg": "qou",
@@ -20208,7 +20208,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/gauge-conformal-invariance.lean"
+          "folio/quantum-observable-universe/mass-theory/gauge-conformal-invariance.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20235,7 +20235,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/golden-quartet-galois.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/golden-quartet-galois.ts",
         "ref": "qou:QOU.Archimedean.GoldenQuartetGalois.golden_quartet_galois",
         "kind": "proposition",
         "pkg": "qou",
@@ -20246,7 +20246,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/golden-quartet-galois.lean"
+          "folio/quantum-observable-universe/mass-theory/golden-quartet-galois.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20273,7 +20273,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/gs-quotient-ideals-i8-i9.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/gs-quotient-ideals-i8-i9.ts",
         "ref": "qou:QOU.OptimalNF.GSQuotientIdealsI8I9",
         "kind": "definition",
         "pkg": "qou",
@@ -20284,7 +20284,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/gs-quotient-ideals-i8-i9.lean"
+          "folio/quantum-observable-universe/mass-theory/gs-quotient-ideals-i8-i9.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20292,7 +20292,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.ts",
+        "path": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.ts",
         "ref": "qou:QOU.Archimedean.hadron_half_life",
         "kind": "proposition",
         "pkg": "qou",
@@ -20303,7 +20303,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean"
+          "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20311,7 +20311,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.ts",
+        "path": "folio/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction.ts",
         "ref": "qou:QOU.Archimedean.hadron_q_self_correction",
         "kind": "proposition",
         "pkg": "qou",
@@ -20322,7 +20322,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.lean"
+          "folio/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20349,7 +20349,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/integer-stability.ts",
+        "path": "folio/quantum-observable-universe/nuclear-interactions/integer-stability.ts",
         "ref": "qou:QOU.Archimedean.integer_stability",
         "kind": "proposition",
         "pkg": "qou",
@@ -20361,7 +20361,7 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/quantum-observable-universe/lean/QOU/Archimedean/integer_stability.lean",
-          "folio/quantum-observable-universe/predicted-spectra/integer-stability.lean"
+          "folio/quantum-observable-universe/nuclear-interactions/integer-stability.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": true,
@@ -20369,7 +20369,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/inter-shell-operator.ts",
+        "path": "folio/quantum-observable-universe/nuclear-interactions/inter-shell-operator.ts",
         "ref": "qou:QOU.Archimedean.InterShellOperator",
         "kind": "definition",
         "pkg": "qou",
@@ -20380,7 +20380,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/inter-shell-operator.lean"
+          "folio/quantum-observable-universe/nuclear-interactions/inter-shell-operator.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20388,7 +20388,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/knot-operator-selection.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/knot-operator-selection.ts",
         "ref": "qou:QOU.Archimedean.knot_operator_selection",
         "kind": "proposition",
         "pkg": "qou",
@@ -20407,7 +20407,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.ts",
         "ref": "qou:QOU.Archimedean.lepton_continuant_recurrence",
         "kind": "proposition",
         "pkg": "qou",
@@ -20419,7 +20419,7 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/quantum-observable-universe/lean/QOU/Archimedean/lepton_continuant_recurrence.lean",
-          "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.lean"
+          "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": true,
@@ -20465,7 +20465,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/moduli-symmetry-d4.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/moduli-symmetry-d4.ts",
         "ref": "qou:QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4",
         "kind": "proposition",
         "pkg": "qou",
@@ -20476,7 +20476,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/moduli-symmetry-d4.lean"
+          "folio/quantum-observable-universe/mass-theory/moduli-symmetry-d4.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20561,7 +20561,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.ts",
         "ref": "qou:QOU.Archimedean.parity_violation_skein",
         "kind": "proposition",
         "pkg": "qou",
@@ -20573,7 +20573,7 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/quantum-observable-universe/lean/QOU/Archimedean/parity_violation_skein.lean",
-          "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean"
+          "folio/quantum-observable-universe/particles-defined/parity-violation-skein.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": true,
@@ -20681,7 +20681,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/rj-canonical-inner-product.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/rj-canonical-inner-product.ts",
         "ref": "qou:QOU.Archimedean.rj_canonical_inner_product",
         "kind": "proposition",
         "pkg": "qou",
@@ -20719,7 +20719,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.ts",
+        "path": "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.ts",
         "ref": "qou:QOU.Archimedean.SchwingerMeasureUnit.density",
         "kind": "definition",
         "pkg": "qou",
@@ -20732,7 +20732,7 @@
         "grep_hits": [
           ".lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/Density.lean",
           "folio/quantum-observable-universe/lean/QOU/Torsion/MassTraceIdentity.lean",
-          "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.lean"
+          "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20854,7 +20854,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.ts",
         "ref": "qou:QOU.Archimedean.spectrahedral_phase_collapse",
         "kind": "proposition",
         "pkg": "qou",
@@ -20866,7 +20866,7 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/quantum-observable-universe/lean/QOU/Archimedean/spectrahedral_phase_collapse.lean",
-          "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean"
+          "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": true,
@@ -20874,7 +20874,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.ts",
         "ref": "qou:QOU.Archimedean.spectral_decomposition_qvalue",
         "kind": "corollary",
         "pkg": "qou",
@@ -20885,7 +20885,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.lean"
+          "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20969,7 +20969,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/torus-hopf-stability.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/torus-hopf-stability.ts",
         "ref": "qou:QOU.Archimedean.torus_hopf_stability",
         "kind": "proposition",
         "pkg": "qou",
@@ -20980,7 +20980,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/torus-hopf-stability.lean"
+          "folio/quantum-observable-universe/knots-particles-confinement/torus-hopf-stability.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -21026,7 +21026,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/trace-ratio-observable.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/trace-ratio-observable.ts",
         "ref": "qou:QOU.Archimedean.trace_ratio_observable",
         "kind": "proposition",
         "pkg": "qou",
@@ -21037,7 +21037,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/trace-ratio-observable.lean"
+          "folio/quantum-observable-universe/mass-theory/trace-ratio-observable.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -21064,7 +21064,7 @@
         "resolved_via": "grep_under_lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/weak-vertex-left-projector.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/weak-vertex-left-projector.ts",
         "ref": "qou:QOU.QuarkState.WeakVertexLeftProjector.weakVertex_sub_letter",
         "kind": "proposition",
         "pkg": "qou",
