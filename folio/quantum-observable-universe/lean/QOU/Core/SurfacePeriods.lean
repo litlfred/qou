@@ -290,10 +290,9 @@ theorem pairing_mul (r : R) (u c g : D → R) :
 theorem pairing_sum {ι : Type*} (s : Finset ι) (u c : ι → D → R) (g : D → R) :
     S.pairing (fun e => ∑ i ∈ s, u i e) (fun e => ∑ i ∈ s, c i e) g =
       ∑ i ∈ s, S.pairing (u i) (c i) g := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp [pairing, area, vertexArea]
-  | insert a s ha ih => simp only [sum_insert ha, pairing_add, ih]
+  | cons a s ha ih => simp only [sum_cons, pairing_add, ih]
 
 theorem pairing_congr {u u' c g : D → R} (h : S.IsPotential u c) (h' : S.IsPotential u' c)
     (hg : S.IsClosed g) : S.pairing u c g = S.pairing u' c g := by
@@ -442,7 +441,6 @@ theorem IsSymplecticBasis.bilinear {ι : Type*} [Fintype ι] {l m : ι → S.Cur
     (hg : S.IsClosed g) :
     4 * S.pairing u c g =
       24 * ∑ j, ((m j).eval c * (l j).eval g - (l j).eval c * (m j).eval g) := by
-  classical
   -- the closed cochain without periods
   let k : ι → D → R := fun j e => -(m j).eval c * ((l j).flux e : R) + (l j).eval c * ((m j).flux e : R)
   let h : D → R := fun e => 2 * c e + ∑ j, k j e

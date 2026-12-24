@@ -64,6 +64,11 @@ def deformations (G : Gluing n) : Set (Fin n → ℂ) :=
   {z | (∀ i, 0 < (z i).im) ∧
     ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → edgeSum G (logParam z) φ = 2 * Real.pi * I}
 
+/-- The `a`-th ideal vertex of the `i`-th tetrahedron, as a vector in `ℂ²`. -/
+noncomputable def vertex {Γ : Subgroup SL2C} (T : IdealTiling Γ (Fin n)) (i : Fin n) (a : Fin 4) :
+    Fin 2 → ℂ :=
+  stdVertexOf (T.place i) (T.base i) (tetAngle₁ (T.shape i)) (tetAngle₃ (T.shape i)) a
+
 /-- **A hyperbolic Dehn surgery** on the manifold triangulated by `G`. -/
 structure Surgery {h : G.WellFormed} {ι : Type*} (B : Cusps h ι) where
   /-- The fundamental group. -/
@@ -74,12 +79,9 @@ structure Surgery {h : G.WellFormed} {ι : Type*} (B : Cusps h ι) where
   /-- The tetrahedra. -/
   tiling : IdealTiling Γ (Fin n)
   /-- The faces are glued by elements of `Γ`, as `G` says. -/
-  pair : ∀ i k, ∃ γ ∈ Γ, ∀ a, a ≠ k → ∃ c : ℂ,
-    (γ : Matrix (Fin 2) (Fin 2) ℂ).mulVec (stdVertexOf (tiling.place i) (tiling.base i)
-      (tetAngle₁ (tiling.shape i)) (tetAngle₃ (tiling.shape i)) a) =
-    c • stdVertexOf (tiling.place (G.partner i k).1) (tiling.base (G.partner i k).1)
-      (tetAngle₁ (tiling.shape (G.partner i k).1)) (tetAngle₃ (tiling.shape (G.partner i k).1))
-      (G.perm i k a)
+  pair : ∀ i k, ∃ γ ∈ Γ, ∀ a, a ≠ k → ∃ c : ℂ, ∀ e : Fin 2,
+    γ e 0 * vertex tiling i a 0 + γ e 1 * vertex tiling i a 1 =
+      c * vertex tiling (G.partner i k).1 (G.perm i k a) e
   mem : tiling.shape ∈ deformations G
   /-- The complex length of the geodesic added at a cusp, `0` if the cusp is complete. -/
   lam : ι → ℂ

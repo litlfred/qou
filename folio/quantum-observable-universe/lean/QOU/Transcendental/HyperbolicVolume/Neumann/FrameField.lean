@@ -38,7 +38,7 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
-open MeasureTheory Set Matrix
+open MeasureTheory Set
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume
 open QOU.Archimedean.HyperbolicManifoldVolume
 
@@ -50,50 +50,58 @@ noncomputable section
 def origin : Fin 3 → ℝ := ![0, 0, 1]
 
 /-- The rotation of `e₂`, `e₃` by twice the argument of `u`. -/
-def rotation (u : Circle) : SL2C :=
-  ⟨!![(u : ℂ), 0; 0, star (u : ℂ)], by
-    have := Complex.mul_conj (u : ℂ)
-    simp [Matrix.det_fin_two, this, Complex.normSq_eq_norm_sq]⟩
+def rotation (u : Circle) : SL2C := slMk (u : ℂ) 0 0 (star (u : ℂ)) (by
+  have := Complex.mul_conj (u : ℂ)
+  simp [this, Complex.normSq_eq_norm_sq])
 
 /-- The geodesic flow in the direction of `e₂`. -/
 def boost₂ (r : ℝ) : SL2C :=
-  ⟨!![Complex.cosh (r / 2), Complex.sinh (r / 2); Complex.sinh (r / 2), Complex.cosh (r / 2)], by
-    have := Complex.cosh_sq_sub_sinh_sq (r / 2 : ℂ)
-    rw [Matrix.det_fin_two_of]
-    linear_combination this⟩
+  slMk (Complex.cosh (r / 2)) (Complex.sinh (r / 2)) (Complex.sinh (r / 2)) (Complex.cosh (r / 2)) (by
+    linear_combination Complex.cosh_sq_sub_sinh_sq (r / 2 : ℂ))
 
 /-- The geodesic flow in the direction of `e₃`. -/
 def boost₃ (r : ℝ) : SL2C :=
-  ⟨!![Complex.cosh (r / 2), Complex.I * Complex.sinh (r / 2);
-      -(Complex.I * Complex.sinh (r / 2)), Complex.cosh (r / 2)], by
-    have := Complex.cosh_sq_sub_sinh_sq (r / 2 : ℂ)
-    rw [Matrix.det_fin_two_of]
-    linear_combination this + Complex.sinh (r / 2) ^ 2 * Complex.I_sq⟩
+  slMk (Complex.cosh (r / 2)) (Complex.I * Complex.sinh (r / 2))
+    (-(Complex.I * Complex.sinh (r / 2))) (Complex.cosh (r / 2)) (by
+    linear_combination Complex.cosh_sq_sub_sinh_sq (r / 2 : ℂ) +
+      Complex.sinh (r / 2) ^ 2 * Complex.I_sq)
 
 /-- The linear frame `(t ∂t, t ∂x, t ∂y)` at the point `(x, y, t)`, `t > 0`. -/
 def linearFrame (x y t : ℝ) (ht : 0 < t) : SL2C :=
-  ⟨!![(Real.sqrt t : ℂ), (x + y * Complex.I) / Real.sqrt t; 0, 1 / Real.sqrt t], by
+  slMk (Real.sqrt t : ℂ) ((x + y * Complex.I) / Real.sqrt t) 0 (1 / Real.sqrt t) (by
     have : (Real.sqrt t : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 ht).ne'
-    rw [Matrix.det_fin_two_of]
     field_simp
-    simp⟩
+    simp)
 
 /-- Two elements of `SL(2, ℂ)` give the same frame. -/
 def SameFrame (g g' : SL2C) : Prop := g = g' ∨ g = -g'
 
 /-- A map to `SL(2, ℂ)` is smooth on `U`. -/
 def SmoothOn (β : (Fin 3 → ℝ) → SL2C) (U : Set (Fin 3 → ℝ)) : Prop :=
-  ∀ i j, ContDiffOn ℝ (⊤ : ℕ∞) (fun q => (β q).1 i j) U
+  ∀ i j, ContDiffOn ℝ (⊤ : ℕ∞) (fun q => β q i j) U
 
-/-- `β⁻¹ dβ` in the direction `v`. -/
-def logDeriv (β : (Fin 3 → ℝ) → SL2C) (p v : Fin 3 → ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  (β p)⁻¹.1 * Matrix.of fun i j => fderiv ℝ (fun q => (β q).1 i j) p v
+/-- The entry `h` of `g⁻¹ dg = (h, e; f, -h)`, where `g` has the derivative `g'`. -/
+def formH (g : SL2C) (g' : Fin 2 → Fin 2 → ℂ) : ℂ := g 1 1 * g' 0 0 - g 0 1 * g' 1 0
+
+/-- The entry `e` of `g⁻¹ dg`. -/
+def formE (g : SL2C) (g' : Fin 2 → Fin 2 → ℂ) : ℂ := g 1 1 * g' 0 1 - g 0 1 * g' 1 1
+
+/-- The entry `f` of `g⁻¹ dg`. -/
+def formF (g : SL2C) (g' : Fin 2 → Fin 2 → ℂ) : ℂ := g 0 0 * g' 1 0 - g 1 0 * g' 0 0
+
+/-- The derivative of `β` in the direction of the `k`-th coordinate. -/
+def partialDeriv (β : (Fin 3 → ℝ) → SL2C) (p : Fin 3 → ℝ) (k : Fin 3) (i j : Fin 2) : ℂ :=
+  fderiv ℝ (fun q => β q i j) p (Pi.single k 1)
 
 /-- The density of `h ∧ e ∧ f` for `dx ∧ dy ∧ dt`. -/
 def density (β : (Fin 3 → ℝ) → SL2C) (p : Fin 3 → ℝ) : ℂ :=
-  Matrix.det (Matrix.of fun k : Fin 3 =>
-    ![logDeriv β p (Pi.single k 1) 0 0, logDeriv β p (Pi.single k 1) 0 1,
-      logDeriv β p (Pi.single k 1) 1 0])
+  let H := fun k => formH (β p) (partialDeriv β p k)
+  let E := fun k => formE (β p) (partialDeriv β p k)
+  let F := fun k => formF (β p) (partialDeriv β p k)
+  H 0 * (E 1 * F 2 - E 2 * F 1) - H 1 * (E 0 * F 2 - E 2 * F 0) + H 2 * (E 0 * F 1 - E 1 * F 0)
+
+/-- The derivative of a path in `SL(2, ℂ)`. -/
+def pathDeriv (c : ℝ → SL2C) (x : ℝ) (i j : Fin 2) : ℂ := deriv (fun x => c x i j) x
 
 /-- **A closed curve in `ℍ³/Γ`** with a frame along it whose first vector is tangent. -/
 structure ClosedCurve (Γ : Subgroup SL2C) where
@@ -102,10 +110,10 @@ structure ClosedCurve (Γ : Subgroup SL2C) where
   /-- The element of `Γ` that closes the curve. -/
   deck : SL2C
   deck_mem : deck ∈ Γ
-  smooth : ∀ i j, ContDiff ℝ (⊤ : ℕ∞) fun x => (frame x).1 i j
+  smooth : ∀ i j, ContDiff ℝ (⊤ : ℕ∞) fun x => frame x i j
   closed : ∀ x, SameFrame (frame (x + 1)) (deck * frame x)
-  tangent : ∀ x, let A := (frame x)⁻¹.1 * Matrix.of fun i j => deriv (fun x => (frame x).1 i j) x
-    0 < (A 0 0).re ∧ A 0 1 + star (A 1 0) = 0
+  tangent : ∀ x, 0 < (formH (frame x) (pathDeriv frame x)).re ∧
+    formE (frame x) (pathDeriv frame x) + star (formF (frame x) (pathDeriv frame x)) = 0
 
 namespace ClosedCurve
 
@@ -115,8 +123,7 @@ variable {Γ : Subgroup SL2C} (K : ClosedCurve Γ)
 def point (x : ℝ) : Fin 3 → ℝ := K.frame x • origin
 
 /-- **The length plus `i` times the torsion.** -/
-def torsion : ℂ := 2 * ∫ x in (0 : ℝ)..1,
-  ((K.frame x)⁻¹.1 * Matrix.of fun i j => deriv (fun x => (K.frame x).1 i j) x) 0 0
+def torsion : ℂ := 2 * ∫ x in (0 : ℝ)..1, formH (K.frame x) (pathDeriv K.frame x)
 
 end ClosedCurve
 
@@ -148,8 +155,8 @@ structure FrameField (Γ : Subgroup SL2C) where
     ∀ q ∈ U \ link, ∃ u : Circle, (u : ℂ) ^ 2 * ‖w q‖ = w q ∧ SameFrame (s q) (β q * rotation u)
   /-- If `g • ∞` is the fixed point of a parabolic element of `Γ`, the frame is linear in a
   horoball there. -/
-  cusp : ∀ g : SL2C, (∃ b : ℂ, b ≠ 0 ∧ ∃ γ ∈ Γ, γ.1 = g.1 * !![1, b; 0, 1] * g⁻¹.1 ∨
-      γ.1 = -(g.1 * !![1, b; 0, 1] * g⁻¹.1)) →
+  cusp : ∀ g : SL2C, (∃ b : ℂ, b ≠ 0 ∧ ∃ γ ∈ Γ,
+      SameFrame γ (g * slMk 1 b 0 1 (by simp) * g⁻¹)) →
     ∃ (T : ℝ) (u : Circle), ∀ (x y t : ℝ) (ht : 0 < t), T < t →
       g • ![x, y, t] ∉ link ∧ SameFrame (s (g • ![x, y, t])) (g * linearFrame x y t ht * rotation u)
 
