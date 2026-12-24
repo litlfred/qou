@@ -1,0 +1,1 @@
+Let $k$ be a field and $L = \bigoplus_{n \ge 0} L_n$ a graded $k$-algebra that is noetherian on the left, with $L_0 = k$ and every $L_n$ finite-dimensional. Then every [balanced dualizing complex](#def:graded-dualizing-complexes) over $L$ is rigid, so it is a rigid dualizing complex.
