@@ -343,6 +343,7 @@ import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2ConjugateStar
+import QOU.Nuclear.AlphaHolePair
 import QOU.StandardModel.ConjugateSectorMass
 import QOU.StandardModel.OrderingFlipNeedsRankTwo
 import QOU.StandardModel.QuarkMassOperatorRank
