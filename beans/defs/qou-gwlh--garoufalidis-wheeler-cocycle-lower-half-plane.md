@@ -31,3 +31,19 @@ The weights on the lower half plane are `(0, -1, ..., -1)`, not `(0, 1, ..., 1)`
 ## Done when
 - [ ] A definition of `U` for Im τ < 0 with the source's convention.
 - [ ] A theorem without `sorry` or new axioms: for each γ the function `F` of `IsModularOffResonant` equals the cocycle on both half planes.
+
+## Second reader, 2026-12-24
+
+I read the statement of `modular_both` in the version for every gamma (sha256 a85e8563a0eb) and the definitions of the lower solutions (sha256 21ac9535333d) against arXiv 2203.17029v1, eqs. (4), (11)-(15), Definition 1.1, Theorem 1.4 and Sections 3.2-3.3. I did not read the proof or compile it.
+
+**It agrees with the source for the cocycle of U on both half planes.**
+
+- `pochLow`, `thetaLow`, `BconstLow`, `fSolLow` are (14), (15) under the conventions of Section 3.2. The series converges for |t a_1...a_r/(b_0...b_{r-1})| < 1, which is what `ULowLocus` asks.
+- Weights (0, -1, ..., -1) for Im tau < 0: correct. The self-duality (Prop. 3.1) gives U(q)^{-T} = Q U(q^{-1}) diag(1, -1, ..., -1), and inverse transpose changes the sign of a weight. Numerical check for r = 2, gamma = S, 30 digits: the cocycle continued across the positive real axis agrees with the weight -1 cocycle to about 7 digits (the accuracy of the extrapolation) and not with the weight +1 cocycle. The solutions for |q| > 1 satisfy (11) to 1e-28.
+
+Two points, neither changes the Lean statement:
+
+1. The comment on `ULowLocus` gives the argument of the series upside down. It should read t a_1...a_r/(b_0...b_{r-1}).
+2. Theorem 1.4 also says that the cocycles of U and V are equal. For |q| > 1 this statement does not mention V, so that half stays open and should be named where the theorem is called complete. The resonant tau are left out, as already recorded in `IsModularOffResonant`.
+
+Signed: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
