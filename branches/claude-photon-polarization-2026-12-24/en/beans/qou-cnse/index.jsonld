@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cnse",
+  "dcterms:title": "Prove the canonical ring of Bring's curve and Serre duality for its powers in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T01:32:00Z",
+  "dcterms:modified": "2026-12-24T02:06:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cnse--canonical-ring-and-serre-duality-of-bring-s-curve.md"
+  },
+  "dcterms:description": "Issue #18654. Follow-up of qou-3fxj: prop:aether-classical-limit-canonical-ring and rem:quantum-gap-collapse-serre-duality cited that k[x0..x4]/(e1,e2,e3) is the canonical ring of Bring's curve, and Serre duality for the powers of the canonical sheaf.\n\n- 2026-12-24 PROVED in Lean, no sorry, standard axioms. Canonical ring (exists_canonicalEquiv, 10 invertible) and Serre duality for every integer power (serre_duality, every commutative ring): CompactQuantumMetrics/BringCanonicalRing/. Branch claude/bring-serre-duality-1798077769 (Lean), claude/bring-serre-duality-text-1798077831 (text, waits for the owner's card).\n\n## Done when\nBoth pull requests are merged."
+}

@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-braid-closure.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/photon-polarization-2026-12-24",
+    "sha": "6d8422d2b9d1d07145677fb198290cd9dbcf2c3c",
+    "pr": "claude/photon-polarization-2026-12-24",
+    "run": "51485588229"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-braid-closure",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-braid-closure",
+      "path": "simulators/braid_closure.html",
+      "assetRole": "simulator"
+    }
+  ]
+}
