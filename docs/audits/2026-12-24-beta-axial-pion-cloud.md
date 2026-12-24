@@ -42,7 +42,7 @@ on g_A.
 | measured (comparison only) | 0.858 % | 0.857 % | −1.40 %, −1.41 % |
 | typed crossing (16.5 % of the measured one) | 0.142 % | 0.142 % | −0.23 % |
 
-| sum rule with the corpus vector scale (added after the first run) | 0.965 % | 0.963 % | −1.57 %, −1.41 % |
+| sum rule with the corpus vector scale (added after the first run) | 0.965 % | 0.963 % | −1.57 %, −1.58 % |
 
 With the measured difference the two inner-box lifetimes, after the elastic factor, would move from 890.8 s to about
 878 s and from 874.2 s to about 862 s. That puts the first near the measured 878.4 s and the second further away. This is **not evidence for the
