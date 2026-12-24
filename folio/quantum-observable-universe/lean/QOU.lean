@@ -2581,6 +2581,7 @@ import QOU.Core.SimplexGluingFlip
 import QOU.Core.GroupoidLoops
 import QOU.Core.TetrahedraPotential
 import QOU.Core.TwoBridgeSpaceGlue
+import QOU.Core.WenzlWeightsAreYLambda
 import QOU.Core.WordRow
 import QOU.Core.FigureEightTable
 import QOU.Core.TetrahedronLayer
