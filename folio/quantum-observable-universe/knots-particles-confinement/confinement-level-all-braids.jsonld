@@ -12,7 +12,7 @@
   ],
   "label": "prop:confinement-level-all-braids",
   "kind": "proposition",
-  "title": "All braids on $n$ strands have the same confinement level",
+  "title": "All braids on $n$ strands lie in the same filtration levels",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-confinement-level",
     "papers/quantum-observable-universe/blocks/prop-confinement-level-exists"
