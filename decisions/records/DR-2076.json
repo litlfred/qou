@@ -55,7 +55,7 @@
       "note": "from owner-rulings.md line 1908"
     }
   ],
-  "summary": "State and prove seven results over a commutative ring instead of a field (Markov trace weights, characters of braids side by side, Jimbo's trace, the three-strand Casimir, Plancherel weights, the length spectral sequence, spin one half), record a hand-reviewed reason for each file that keeps a field, and merge when the checks pass",
+  "summary": "State and prove seven more results over a commutative ring",
   "createdAt": "2026-12-24",
   "priority": "medium",
   "origin": "human",
