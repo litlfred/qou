@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 71311,
+ "pages": 71312,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -137,6 +137,30 @@
   {
    "page": "en/beans/qou-brx1/index.html",
    "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-bs21/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-bs21/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-bs21/index.html",
+   "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-bs21/index.html",
+   "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-bs21/index.html",
+   "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-bs21/index.html",
+   "href": "../qou-sfms/"
   },
   {
    "page": "en/beans/qou-bw5d/index.html",

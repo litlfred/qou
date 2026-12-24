@@ -225,6 +225,22 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
       },
       &quot;reviewed_tree&quot;: &quot;8a12c7f9b85f6a2ecadd0768c979c919462010b4&quot;,
       &quot;evidence&quot;: &quot;PASS. Second reading, of the difference to the texts in hecke-quadratic-generic-loop-verdict-2026-12-24.json; that reading (statement, four proof steps, Lean closure compiled at e956bfca77, axioms propext, Classical.choice, Quot.sound) stands. The proof differs from the one read there in one sentence of the Setup only, checked by restoring it and comparing the hash; the Lean block is unchanged. The new sentence is right: in rank one the snake identities make w after d the identity, so T(B) = B and (2) gives B = B^-1. The title and the sentence after item 2 now carry p^4 != 1 and agree with the Lean. The operator example is right: for delta = 2, E^2 = 2E gives (i(id - E))^2 = -id; dB = -i d, so the second root is -s^-1 = -i and the quadratic is (B - i)(B + i); T(B) = B^-1 and B != B^-1 hold as well. The text claims it for operators only. The sentence in bridge-a-factorizable-action.md is right. OPTIONAL: say that the example also slides past the volume form, B^-1 = T(B), since that is why it bears on the theorem.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;8d78cf548990&quot;,
+        &quot;ts&quot;: &quot;62611213da89&quot;,
+        &quot;lean&quot;: &quot;3a5b6b84e636&quot;,
+        &quot;lean_statement&quot;: &quot;b020440710bd&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-24&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;b2be193d18726d88f8e6329b35ab5d57480ce350&quot;,
+      &quot;evidence&quot;: &quot;PASS. Third reading, of the difference to hecke-quadratic-generic-loop-verdict-2026-12-24-second.json. Proof (hash unchanged) and Lean block unchanged, so the earlier reading, compile and axiom check at e956bfca77 stand and were not repeated. (1) The two new sentences after &#39;the braid relation is not used&#39; are right, compared with thm:kauffman-crossing and thm:kauffman-fusion on main at 31ec8cde0e: item 2 gives the form of the braiding that they assume; V is free of rank two by conditions 3(b) and 5 of the definition; over a domain delta^2 != 4 means that delta^2 - 4 is not a zero divisor; the action of endomorphisms on V and V (x) V needs only their first conclusions, so neither linearity nor faithfulness of tau. This is a consequence of the three theorems, not part of hecke_quadratic_iff_generic_loop, and the text presents it so. (2) The operator example is right with the condition 2 != 0 in R: E^2 = 2E gives B^2 = -id, so B^-1 = -B != B, and T(B) = i(E - id) = B^-1. The condition was added at this reviewer&#39;s request; without it the claim B != B^-1 fails in characteristic 2, which the second verdict overlooked. (3) The .ts lists both theorems under uses; neither lists this one. The .jsonld has the same two entries. The text read is the .md in the project folder; PR 18822 at ac412bd79a still had the previous .md.&quot;
     }
   ]
 }</pre></dd>
