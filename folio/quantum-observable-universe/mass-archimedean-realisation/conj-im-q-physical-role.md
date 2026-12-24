@@ -95,7 +95,7 @@ $\mathcal{W}(1) = 1/4$. So the missing object is **not** the rate.
 
 This re-scopes candidate (iii) rather than discharging it, and it re-scopes it
 *against* the candidate. Every factor above is real for real $q$: a modulus
-squared, $[2]_q = q + q^{-1}$, a trace ratio, and $Q^5$. The framework therefore
+squared, $[2]_q = q + q^{-1}$, a squared matrix element, and $Q^5$. The framework therefore
 produces a decay width with **no $\mathrm{Im}\,q$ anywhere** — the same posture
 the mass formula takes. What (iii) needs is not a width the framework lacks but
 a reason a width should require $\mathrm{Im}\,q$ when the framework's own does
