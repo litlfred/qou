@@ -241,6 +241,8 @@ export default chapter({
         "degree-one-braid-trivial-volume-proof",
         "closed-braid-simplicial-volume",
         "closed-braid-simplicial-volume-proof",
+        "torus-link-simplicial-volume-zero",
+        "torus-link-simplicial-volume-zero-proof",
         "hyperbolic-volume-not-linear",
         "hyperbolic-volume-not-linear-proof",
         "pieri-photon-shift",
