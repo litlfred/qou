@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi"
   ],
   "cites": [
-    "references/baez-huerta2010"
+    "references/baez-huerta2010",
+    "references/furey2018"
   ],
   "tags": [
     "appendix",
