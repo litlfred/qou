@@ -1979,6 +1979,7 @@ import QOU.Core.AlternatingSeriesStep
 import QOU.Core.AntitoneWeightedTail
 import QOU.Core.ArchimedeanStep
 import QOU.Core.ArgAtlas
+import QOU.Core.AtomMassFullHeckeWeights
 import QOU.Core.AtomicLpStabilityRealBridge
 import QOU.Core.B3AggSecantCharacterisation
 import QOU.Core.BaezDuarteTower
