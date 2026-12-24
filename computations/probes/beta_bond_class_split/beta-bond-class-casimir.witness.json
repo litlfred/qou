@@ -14,35 +14,42 @@
         "n": 1009,
         "mean_d_strong_shift_MeV": "1.34396",
         "recovered_fraction": "0.22141",
-        "composite_beta_median": "1.10316",
-        "composite_beta_mean": "3.48088",
-        "parent_binding_mean_rel_err": "0.145297"
+        "composite_beta_median": "1.58575",
+        "composite_beta_mean": "6.03243",
+        "parent_binding_mean_rel_err": "0.224538"
       },
       "c4 counted ratio 1/2 (1/2,0.31722)": {
         "n": 1009,
         "mean_d_strong_shift_MeV": "0.982598",
         "recovered_fraction": "0.16188",
-        "composite_beta_median": "1.10494",
-        "composite_beta_mean": "3.54513",
-        "parent_binding_mean_rel_err": "0.121472"
+        "composite_beta_median": "1.65718",
+        "composite_beta_mean": "6.29108",
+        "parent_binding_mean_rel_err": "0.200683"
       },
       "c5 SU4 Casimir 7/8 (1/2,0.55518)": {
         "n": 1009,
         "mean_d_strong_shift_MeV": "-0.296394",
         "recovered_fraction": "-0.048829",
-        "composite_beta_median": "1.26667",
-        "composite_beta_mean": "3.92618",
-        "parent_binding_mean_rel_err": "0.0433622"
+        "composite_beta_median": "1.97256",
+        "composite_beta_mean": "7.35234",
+        "parent_binding_mean_rel_err": "0.118295"
       },
       "M0 committed (1/2,1/2)": {
         "n": 1009,
         "mean_d_strong_shift_MeV": "0.0",
         "recovered_fraction": "0.0",
-        "composite_beta_median": "1.22076",
-        "composite_beta_mean": "3.81483",
-        "parent_binding_mean_rel_err": "0.0583853"
+        "composite_beta_median": "1.89564",
+        "composite_beta_mean": "7.09909",
+        "parent_binding_mean_rel_err": "0.137016"
       }
     },
     "P21_note": "see table"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T16:03:30.170957+00:00",
+  "scriptFile": "beta_bond_class_casimir_probe.py",
+  "scriptHash": "2035f0d62c7b",
+  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
 }

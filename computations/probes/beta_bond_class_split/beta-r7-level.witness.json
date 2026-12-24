@@ -6,29 +6,36 @@
   },
   "data": {
     "committed": {
-      "parent_err_all": "0.0583853",
-      "parent_err_A_ge_91": "0.0402239",
+      "parent_err_all": "0.137016",
+      "parent_err_A_ge_91": "0.143054",
       "level_constant_MeV_per_nucleon": "0.0"
     },
     "committed + level constant": {
-      "parent_err_all": "0.0333179",
-      "parent_err_A_ge_91": "0.0201956",
-      "level_constant_MeV_per_nucleon": "-0.418883"
+      "parent_err_all": "0.0340371",
+      "parent_err_A_ge_91": "0.0186581",
+      "level_constant_MeV_per_nucleon": "-1.06507"
     },
     "R7": {
-      "parent_err_all": "0.0767064",
-      "parent_err_A_ge_91": "0.0526062",
+      "parent_err_all": "0.156028",
+      "parent_err_A_ge_91": "0.15582",
       "level_constant_MeV_per_nucleon": "0.0"
     },
     "R7 + level constant": {
-      "parent_err_all": "0.0309033",
-      "parent_err_A_ge_91": "0.0236275",
-      "level_constant_MeV_per_nucleon": "-0.59994"
+      "parent_err_all": "0.0168501",
+      "parent_err_A_ge_91": "0.0113533",
+      "level_constant_MeV_per_nucleon": "-1.24613"
     },
-    "beta_median_committed": "1.22076",
-    "beta_median_R7": "0.432716",
+    "beta_median_committed": "1.89564",
+    "beta_median_R7": "0.865893",
     "P49": true,
     "P50": true,
-    "P51": true
-  }
+    "P51": false
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T16:03:47.643069+00:00",
+  "scriptFile": "beta_r7_level_probe.py",
+  "scriptHash": "f133e62ed05a",
+  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
 }

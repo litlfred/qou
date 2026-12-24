@@ -6,8 +6,8 @@
   },
   "data": {
     "level_constant": {
-      "committed": "-0.418883",
-      "R7": "-0.59994"
+      "committed": "-1.06507",
+      "R7": "-1.24613"
     },
     "identity_R7_const_minus_committed_const": "-0.18105719",
     "identity_mean_dB_over_A": "-0.18105719",
@@ -16,69 +16,76 @@
       {
         "band": "0-39",
         "n": 127,
-        "committed_err": "0.09678",
-        "committed_+const_err": "0.09065",
-        "committed_signed_per_nucleon": "-0.2554",
-        "R7_err": "0.1571",
-        "R7_+const_err": "0.06884",
-        "R7_signed_per_nucleon": "-0.9881"
+        "committed_err": "0.1085",
+        "committed_+const_err": "0.1341",
+        "committed_signed_per_nucleon": "-0.3734",
+        "R7_err": "0.1724",
+        "R7_+const_err": "0.04416",
+        "R7_signed_per_nucleon": "-1.106"
       },
       {
         "band": "40-90",
         "n": 239,
-        "committed_err": "0.08684",
-        "committed_+const_err": "0.03815",
-        "committed_signed_per_nucleon": "-0.7421",
-        "R7_err": "0.0988",
-        "R7_+const_err": "0.03032",
-        "R7_signed_per_nucleon": "-0.8401"
+        "committed_err": "0.1359",
+        "committed_+const_err": "0.02223",
+        "committed_signed_per_nucleon": "-1.162",
+        "R7_err": "0.1479",
+        "R7_+const_err": "0.01713",
+        "R7_signed_per_nucleon": "-1.26"
       },
       {
         "band": "91-150",
         "n": 350,
-        "committed_err": "0.05097",
-        "committed_+const_err": "0.0137",
-        "committed_signed_per_nucleon": "-0.4296",
-        "R7_err": "0.065",
-        "R7_+const_err": "0.0113",
-        "R7_signed_per_nucleon": "-0.5463"
+        "committed_err": "0.1329",
+        "committed_+const_err": "0.01751",
+        "committed_signed_per_nucleon": "-1.117",
+        "R7_err": "0.147",
+        "R7_+const_err": "0.01034",
+        "R7_signed_per_nucleon": "-1.234"
       },
       {
         "band": "151-220",
         "n": 204,
-        "committed_err": "0.03565",
-        "committed_+const_err": "0.01856",
-        "committed_signed_per_nucleon": "-0.2874",
-        "R7_err": "0.04288",
-        "R7_+const_err": "0.03201",
-        "R7_signed_per_nucleon": "-0.3437"
+        "committed_err": "0.1553",
+        "committed_+const_err": "0.02244",
+        "committed_signed_per_nucleon": "-1.244",
+        "R7_err": "0.1625",
+        "R7_+const_err": "0.01317",
+        "R7_signed_per_nucleon": "-1.301"
       },
       {
         "band": ">220",
         "n": 89,
-        "committed_err": "0.008441",
-        "committed_+const_err": "0.04952",
-        "committed_signed_per_nucleon": "-0.04349",
-        "R7_err": "0.02615",
-        "R7_+const_err": "0.05288",
-        "R7_signed_per_nucleon": "-0.1992"
+        "committed_err": "0.1548",
+        "committed_+const_err": "0.01452",
+        "committed_signed_per_nucleon": "-1.175",
+        "R7_err": "0.1753",
+        "R7_+const_err": "0.01115",
+        "R7_signed_per_nucleon": "-1.331"
       }
     ],
     "diagnostic_two_term": {
       "committed": {
-        "alpha_MeV_per_nucleon": "-0.34971",
-        "beta_MeV_per_nucleon_x_A13": "-0.30769",
-        "parent_err_two_term": "0.032865"
+        "alpha_MeV_per_nucleon": "-2.0306",
+        "beta_MeV_per_nucleon_x_A13": "4.2944",
+        "parent_err_two_term": "0.027641"
       },
       "R7": {
-        "alpha_MeV_per_nucleon": "0.32021",
-        "beta_MeV_per_nucleon_x_A13": "-4.0928",
-        "parent_err_two_term": "0.016354"
+        "alpha_MeV_per_nucleon": "-1.3606",
+        "beta_MeV_per_nucleon_x_A13": "0.50936",
+        "parent_err_two_term": "0.016275"
       }
     },
-    "P52_R7_band_spread_MeV": "0.7889",
-    "P52": true,
-    "P53": true,
-    "P54": false
-  }
+    "P52_R7_band_spread_MeV": "0.225",
+    "P52": false,
+    "P53": false,
+    "P54": true
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T16:03:39.617702+00:00",
+  "scriptFile": "beta_level_anatomy_probe.py",
+  "scriptHash": "777e2db158fa",
+  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
 }

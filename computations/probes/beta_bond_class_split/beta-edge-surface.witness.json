@@ -46,5 +46,12 @@
     "P55": true,
     "P56": false,
     "P57": false
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T16:03:34.201915+00:00",
+  "scriptFile": "beta_edge_surface_probe.py",
+  "scriptHash": "8ccafd0db1f6",
+  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
 }

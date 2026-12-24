@@ -25,11 +25,18 @@
     "edge_share_of_total": "0.093535",
     "f_double_count": "1.0",
     "candidate_B_pred_plus_(1-f)S2": {
-      "composite_beta_median": "1.22076",
-      "parent_binding_mean_rel_err": "0.0583853"
+      "composite_beta_median": "1.89564",
+      "parent_binding_mean_rel_err": "0.137016"
     },
     "P29": false,
     "P30": true,
     "P31": false
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T16:05:20.981882+00:00",
+  "scriptFile": "beta_strong_isospin_split_probe.py",
+  "scriptHash": "43d345af1515",
+  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
 }
