@@ -79,8 +79,6 @@ section Counit
 
 variable {k' L' : Type*} [CommRing k'] [LieRing L'] [LieAlgebra k' L'] {ρ : k →+* k'} (φ : SemiLieHom ρ L L')
 
-theorem counit_ι (x : L) : counit k L (ιU x) = 0 := UniversalEnvelopingAlgebra.lift_ι_apply k _ x
-
 theorem envMap_uword {A : Type u} (B : Module.Basis A k L) (B' : Module.Basis A k' L')
     (h : ∀ a, φ.toFun (B a) = B' a) (w : List A) : envMap φ (uword B w) = uword B' w := by
   induction w with
