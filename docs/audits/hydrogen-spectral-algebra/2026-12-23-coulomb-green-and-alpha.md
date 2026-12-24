@@ -77,7 +77,9 @@ contain 4π, or the source has to be normalised with 4π from the start.
 All files compile with no `sorry`. All theorems depend only on `propext`, `Classical.choice`,
 `Quot.sound`. The four-dimensional case of the general theorem gives 1/(4√5 π²|x|²) for the full star lattice. That
 agrees with the constant found by hand in the N64 report; the specialisation was done by hand, not in Lean.
-`green_asymptotic` uses the lattice Green function of PR 18199, which has not merged.
+`green_asymptotic` uses the lattice Green function of PR 18199, merged on 2026-12-23. That merge also
+brought `lattice_green_decay`: the same leading term and constant, as a limit without a rate, with uniqueness. The
+two proofs were found independently. This one adds the uniform error bound O(|v|^(−d)).
 
 ## Literature
 

@@ -20,6 +20,9 @@ the inverse transpose of `T`.  Then for every `v ≠ 0`
 with one constant `C` (`green_asymptotic`).  The leading term is the Green function of the continuous
 operator `|T k|²` and the relative error is of order `|v|⁻²`.
 
+The limit without a rate, uniqueness of the Green function, and the cubic and face-centred cubic cases are in
+`LatticeWalk.Decay.lattice_green_decay`.  This file adds the uniform error bound.
+
 Proof: the Green function is the time integral of the heat kernel.  The heat kernel is compared with the
 Gaussian after a shift of the frequency by `i v / (|v| √t)`, which gives the factor `e^{-2π|v|/√t}`.
 
