@@ -526,7 +526,8 @@ theorem runProd_blocks (a c : R) (l : List ℕ) (n : ℕ) (hl : size l = n + 1) 
 
 /-- **The Frobenius formula for the characters of the Hecke algebra** (Ram 1991, Thm. 4.14): on
 blocks with `m_1, …, m_ℓ` consecutive generators, that is with `μ_i = m_i + 1` strands,
-`∑_{λ ⊢ n+1} χ^λ(γ_μ) s_λ(x) = ∏_i q̃_{μ_i}(x)`. -/
+`∑_{λ ⊢ n+1} χ^λ(γ_μ) s_λ(x) = ∏_i q̃_{μ_i}(x)`.
+Cited result: ram1991-frobenius-formula#theorem:4.14 -/
 theorem frobenius_formula_blocks (left : ℕ → Bool) (l : List ℕ) (n : ℕ) (hl : size l = n + 1) (x : Fin N → K) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
         character qi hqi hq n L.2 (word q qi left (bits l) n) * bsum L.1 N x =

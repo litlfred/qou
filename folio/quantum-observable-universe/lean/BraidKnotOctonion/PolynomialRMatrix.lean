@@ -16,7 +16,7 @@ Let `P_N` be the polynomials of degree at most `N` in `x₀, …, x_n`, with its
 
 Base ring: any commutative ring with `s` a unit, `q = s²`.
 
--- Ref: [toledanolaredo2002] §5–6.
+-- Ref: [toledano-laredo2000] §5–6.
 -/
 
 set_option autoImplicit false

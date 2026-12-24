@@ -14,6 +14,7 @@ export default conjecture({
   },
   uses: ["conj:two-filtration-bridge-general", "prop:cyclotomic-dimension-upper-bound"],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-23", body: "Bean qsb4: the equality was attributed to Beilinson's conjecture. For number fields the statement about the regulator lattice is Borel's theorem, and it does not give Q-linear independence of the individual values; the period conjecture predicts that. The conjectured number is unchanged. (Supersedes the attribution in the 2026-11-21 note.)" },
     { kind: "status", date: "2026-12-18", body: "Split (bean qou-skf0): the upper bound, for the real realisation (span of Re and Im of Li_n at the K-th roots modulo Q pi^n + Q zeta(n)), is now `prop:cyclotomic-dimension-upper-bound` with Lean. Missing step: Q-linear independence of the surviving right-parity values modulo that line, which is open." },
     {
       kind: "status",
@@ -27,7 +28,7 @@ export default conjecture({
         "lean.ref named a declaration that does not exist and is removed.",
     },
   ],
-  cites: ["bloch2000", "zagier1986"],
+  cites: ["bloch2000", "zagier1986", "kontsevich1995"],
   tags: [
     "cyclotomic",
     "depth-3-dimension",

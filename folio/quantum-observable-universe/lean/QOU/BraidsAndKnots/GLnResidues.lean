@@ -19,7 +19,8 @@ Consequently, if the roots are integer multiples of `c` and `c ∉ ℚ`, then `A
 (`nonResonant_of_int_roots`).
 
 Base ring (§7c): the statements on annihilating polynomials hold over any commutative ring `K`;
-`nonResonant_of_int_roots` divides, so it is over a field. Sorry-free.
+`nonResonant_of_isUnit_sub` asks for the indicial values to be units, over any commutative ring;
+`nonResonant_of_int_roots` gets those units from `c ∉ ℚ`, which needs a field. Sorry-free.
 
 -- Ref: [leitner2026] beans/defs/qou-zoyv (stage S1)
 -/
@@ -166,7 +167,7 @@ end Annihilator
 
 section FieldAnnihilator
 
-variable {K E : Type*} [Field K] [Ring E] [Algebra K E]
+variable {K E : Type*} [CommRing K] [Ring E] [Algebra K E]
 
 /-- **Annihilator of `ad_A`.** If `∏_i (A − a_i) = 0`, then
 `∏_j ∏_i (ad_A − (a_i − a_j)) = 0`. -/
@@ -177,9 +178,20 @@ theorem aeval_adL_eq_zero {ι : Type*} [Fintype ι] (a : ι → K) (A : E)
     (by rw [aeval_mulLeft, hA, LinearMap.mulLeft_zero_eq_zero])
     (by rw [aeval_mulRight, hA, LinearMap.mulRight_zero_eq_zero])
 
+/-- **Non-resonance over a commutative ring.** If `∏_i (A − a_i) = 0` and every
+`k − (a_i − a_j)` with `k ≥ 1` is a unit, then `A` is non-resonant. -/
+theorem nonResonant_of_isUnit_sub {ι : Type*} [Fintype ι] (a : ι → K) (A : E)
+    (hA : aeval A (∏ i, (X - C (a i))) = 0)
+    (hu : ∀ k : ℕ, 0 < k → ∀ i j, IsUnit ((k : K) - (a i - a j))) : NonResonant A := by
+  refine nonResonant_of_aeval_of_isUnit (K := K) A _ (aeval_adL_eq_zero _ A hA) fun k hk => ?_
+  simp only [eval_prod, eval_sub, eval_X, eval_C]
+  exact IsUnit.prod_univ_iff.2 fun j => IsUnit.prod_univ_iff.2 fun i => hu k hk i j
+
 /-- **Non-resonance from integer roots and an irrational coupling.** If `A` is killed by
-`∏_i (X − m_i c)` with `m_i ∈ ℤ` and `c ∉ ℚ`, then `A` is non-resonant. -/
-theorem nonResonant_of_int_roots [CharZero K] {ι : Type*} [Fintype ι] (m : ι → ℤ) (c : K)
+`∏_i (X − m_i c)` with `m_i ∈ ℤ` and `c ∉ ℚ`, then `A` is non-resonant. Over a field, where
+"nonzero" gives the units that `nonResonant_of_isUnit_sub` asks for. -/
+theorem nonResonant_of_int_roots {K E : Type*} [Field K] [Ring E] [Algebra K E] [CharZero K]
+    {ι : Type*} [Fintype ι] (m : ι → ℤ) (c : K)
     (hc : ∀ r : ℚ, (r : K) ≠ c) (A : E)
     (hA : aeval A (∏ i, (X - C ((m i : K) * c))) = 0) : NonResonant A := by
   refine nonResonant_of_aeval (K := K) A _ (aeval_adL_eq_zero _ A hA) fun k hk => ?_

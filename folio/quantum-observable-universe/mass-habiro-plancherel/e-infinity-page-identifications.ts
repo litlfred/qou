@@ -11,7 +11,7 @@ export default conjecture({
   },
   uses: [
     "def:jet-prefix-block-idempotent",
-    "conj:chirality-from-frobenius-self-pairing",
+    "prop:chirality-self-pairing-values",
     "prop:gb-spectral-sequence",
   ],
   tags: [

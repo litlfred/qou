@@ -133,13 +133,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from mpmath import mp, mpf, matrix, nstr, eigsy, cos, pi, acos, log, norm  # noqa: E402
+from mpmath.matrices import eigen_symmetric as _mp_es  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 
-mp.dps = 50
+try:
+    import flint as _flint
+    _HAS_FLINT_ARB = hasattr(_flint, "arb_mat") and hasattr(_flint, "arb")
+except ImportError:
+    _flint = None
+    _HAS_FLINT_ARB = False
 
-# the diagonalisation floor, measured below and reported with every comparison
-TOL = mpf(10) ** (-40)
-
+WORK_DPS = 50
 T0 = time.monotonic()
 
 
@@ -237,8 +241,142 @@ def h_tl_sector(N, m, q, periodic=False):
     return H, basis
 
 
+def _mpf_to_arb(x):
+    mx = x if hasattr(x, "_mpf_") else mpf(x)
+    sign, man, exp, _bc = mx._mpf_
+    if man == 0:
+        return _flint.arb(0)
+    signed_man = -int(man) if sign else int(man)
+    return _flint.arb(signed_man) * (_flint.arb(2) ** int(exp))
+
+
+def _spec_block_flint(H_sub):
+    """Exact real-symmetric eigenvalues via high-guard flint Householder
+    tridiagonalization + mpmath implicit QL (`tridiag_eigen`).
+    """
+    n = H_sub.rows
+    if n == 0:
+        return []
+    if n == 1:
+        return [H_sub[0, 0]]
+    if n <= 18 or not _HAS_FLINT_ARB:
+        return sorted(eigsy(H_sub, eigvals_only=True))
+
+    target_dps = int(mp.dps)
+    guard = max(target_dps + 45, 95)
+    old_dps = _flint.ctx.dps
+    try:
+        _flint.ctx.dps = guard
+        arb = _flint.arb
+        zero = arb(0)
+        two = arb(2)
+        A = _flint.arb_mat(n, n)
+        for i in range(n):
+            for j in range(n):
+                v = H_sub[i, j]
+                if v != 0:
+                    A[i, j] = _mpf_to_arb(v)
+        A = A.mid()
+        d_out = [zero] * n
+        e_out = [zero] * n
+        for k in range(n - 2):
+            sigma = zero
+            for i in range(k + 1, n):
+                ai = A[i, k]
+                sigma = sigma + ai * ai
+            if sigma == 0:
+                d_out[k] = A[k, k]
+                e_out[k] = zero
+                continue
+            norm_x = sigma.sqrt().mid()
+            ak1 = A[k + 1, k]
+            alpha = -norm_x if ak1 >= 0 else norm_x
+            v = _flint.arb_mat(n, 1)
+            v[k + 1, 0] = (ak1 - alpha).mid()
+            for i in range(k + 2, n):
+                v[i, 0] = A[i, k]
+            vtv = (v.transpose() * v)[0, 0].mid()
+            beta = (two / vtv).mid()
+            p = ((A * v) * beta).mid()
+            for i in range(k + 1):
+                p[i, 0] = zero
+            kappa = ((beta / 2) * (v.transpose() * p)[0, 0]).mid()
+            w = (p - v * kappa).mid()
+            A = (A - v * w.transpose() - w * v.transpose()).mid()
+            d_out[k] = A[k, k]
+            e_out[k] = alpha
+            A[k + 1, k] = alpha
+            A[k, k + 1] = alpha
+            for i in range(k + 2, n):
+                A[i, k] = zero
+                A[k, i] = zero
+        d_out[n - 2] = A[n - 2, n - 2]
+        d_out[n - 1] = A[n - 1, n - 1]
+        e_out[n - 2] = A[n - 1, n - 2]
+        d_strs = [x.str(target_dps + 22, radius=False) for x in d_out]
+        e_strs = [x.str(target_dps + 22, radius=False) for x in e_out]
+    finally:
+        _flint.ctx.dps = old_dps
+
+    with mp.workdps(target_dps + 25):
+        d_mp = [mpf(s) for s in d_strs]
+        e_mp = [mpf(s) for s in e_strs]
+        _mp_es.tridiag_eigen(mp, d_mp, e_mp, False)
+    return sorted(+v for v in d_mp)
+
+
 def spec(H):
-    return sorted(eigsy(H, eigvals_only=True))
+    """Exact eigenvalues of real-symmetric H, exploiting exact connected-component
+    block-diagonality before Householder tridiagonalization."""
+    n = H.rows
+    if n <= 18:
+        return sorted(eigsy(H, eigvals_only=True))
+    # Exact connected components of the nonzero graph of H (zero approximation)
+    adj = [[] for _ in range(n)]
+    data = getattr(H, "_matrix__data", None)
+    if data is None:
+        data = getattr(H, "_data", None)
+    if isinstance(data, dict):
+        for (i, j), v in data.items():
+            if i != j and v != 0:
+                adj[i].append(j)
+                adj[j].append(i)
+    else:
+        for i in range(n):
+            for j in range(i + 1, n):
+                if H[i, j] != 0 or H[j, i] != 0:
+                    adj[i].append(j)
+                    adj[j].append(i)
+    seen = [False] * n
+    comps = []
+    for start in range(n):
+        if seen[start]:
+            continue
+        comp = []
+        stack = [start]
+        seen[start] = True
+        while stack:
+            u = stack.pop()
+            comp.append(u)
+            for nb in adj[u]:
+                if not seen[nb]:
+                    seen[nb] = True
+                    stack.append(nb)
+        comp.sort()
+        comps.append(comp)
+    if len(comps) == 1:
+        return _spec_block_flint(H)
+    evs = []
+    for comp in comps:
+        m = len(comp)
+        sub = matrix(m, m)
+        for ii, r in enumerate(comp):
+            for jj, c in enumerate(comp):
+                v = H[r, c]
+                if v != 0:
+                    sub[ii, jj] = v
+        evs.extend(_spec_block_flint(sub))
+    return sorted(evs)
 
 
 def multiset_minus(big, small):
@@ -277,6 +415,13 @@ def one_magnon_levels(N, Delta):
 # ------------------------------------------------------------------------ main
 
 def main():
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
+    # the diagonalisation floor, measured below and reported with every comparison
+    TOL = mpf(10) ** (-40)
     checks, failures = 0, []
 
     def check(name, ok, detail=""):
@@ -288,7 +433,7 @@ def main():
             failures.append(name)
 
     print(__doc__.split("## The gap")[0].strip())
-    print(f"\nmp.dps = {mp.dps}; eigenvalue comparisons at {nstr(TOL, 3)}\n")
+    print(f"\nworking dps = {mp.dps}; eigenvalue comparisons at {nstr(TOL, 3)}\n")
 
     q_p, q_m = q_at(mp.dps), q_muon_at(mp.dps)
     ANCHORS = [("proton pin (production default)", q_p),

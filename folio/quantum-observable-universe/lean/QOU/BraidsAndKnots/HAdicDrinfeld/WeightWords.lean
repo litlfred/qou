@@ -1,4 +1,5 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.WeightForm
+import QOU.BraidsAndKnots.HAdicDrinfeld.BMWRepMaps
 import QOU.BraidsAndKnots.AssociatorLaws.StrandWordsCap
 
 /-!
@@ -22,19 +23,6 @@ open HeckeTemperleyLieb.YangBaxterBraidAction (TPow)
 open scoped TensorProduct
 
 universe u w
-
-/-- A homomorphism of algebras preserves the Birman–Murakami–Wenzl relations. -/
-theorem isBMWRep_map {K A B : Type*} [CommRing K] [Ring A] [Algebra K A] [Ring B] [Algebra K B]
-    (φ : A →ₐ[K] B) {m : ℕ} {z r r' δ : K} {t e : Fin m → A} (H : IsBMWRep m z r r' δ t e) :
-    IsBMWRep m z r r' δ (fun i => φ (t i)) fun i => φ (e i) := by
-  constructor
-  case skein => exact fun i => by rw [← map_mul, H.skein]; simp
-  case te => exact fun i => by rw [← map_mul, H.te, map_smul]
-  case et => exact fun i => by rw [← map_mul, H.et, map_smul]
-  case ee => exact fun i => by rw [← map_mul, H.ee, map_smul]
-  all_goals intro i j h; simp only [← map_mul, ← map_smul]; congr 1
-  exacts [H.tt_far i j h, H.te_far i j h, H.et_far i j h, H.ee_far i j h, H.braid i j h, H.eee i j h,
-    H.eee' i j h, H.tte i j h, H.tte' i j h, H.ett i j h, H.ett' i j h, H.ete i j h, H.ete' i j h]
 
 /-- Endomorphisms of a module over a `ℚ`-algebra are a `ℚ`-algebra. -/
 @[reducible] noncomputable def ratEnd (k W : Type*) [CommRing k] [Algebra ℚ k] [AddCommGroup W]

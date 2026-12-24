@@ -20,20 +20,6 @@ universe u
 
 attribute [local instance 10] ratEnd
 
-/-- The series `exp(x/2)` has a nonzero linear term. -/
-lemma expHalfTrunc_linear {M : ℕ} (hM : 2 ≤ M) :
-    (eval (Polynomial.X : Polynomial ℚ) 0 (expHalfTrunc M)).coeff 1 ≠ 0 := by
-  have h (n : ℕ) : (eval (Polynomial.X : Polynomial ℚ) 0
-      (((2 ^ n * n.factorial : ℕ) : ℚ)⁻¹ • FreeAlgebra.ι ℚ 0 ^ n)).coeff 1 =
-        if 1 = n then (((2 ^ n * n.factorial : ℕ) : ℚ)⁻¹) else 0 := by
-    have h0 : eval (Polynomial.X : Polynomial ℚ) 0 (FreeAlgebra.ι ℚ 0) = Polynomial.X := by
-      simp [eval]
-    rw [map_smul, map_pow, h0, Polynomial.coeff_smul, Polynomial.coeff_X_pow, smul_eq_mul, mul_ite,
-      mul_one, mul_zero]
-  rw [expHalfTrunc, map_sum, Polynomial.finset_sum_coeff, Finset.sum_congr rfl fun n _ => h n,
-    Finset.sum_ite_eq, if_pos (Finset.mem_range.mpr (by omega))]
-  norm_num
-
 /-- **Conjugacy modulo `c^5`**, for the explicit associator `phi9Poly`. -/
 theorem exists_conjugate_ten {N : ℕ} {t : VecType} (ht : t.Valid N) (hN : N ≠ 0) {k : Type u}
     [CommRing k] [Algebra ℚ k] {c : k} (hc : c ^ 5 = 0) :

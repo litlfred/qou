@@ -59,7 +59,7 @@ as the `zpow` `q ^ (-(k : ℤ))`; `qIntBal` writes `q⁻¹ ^ k`. Equal, but not
 definitionally, so the consolidation is this equation. -/
 theorem qInteger_eq_canonical (k : ℕ) (q : ℝ) :
     qInteger k q = QOU.QInteger.qIntBal q k := by
-  simp [qInteger, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal,
+  simp [qInteger, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div,
     zpow_neg, zpow_natCast, inv_pow]
 
 /-- **Step (1) base lemma**: `[k]_{q^{-1}} = [k]_q` for `q > 0, q ≠ 1`.

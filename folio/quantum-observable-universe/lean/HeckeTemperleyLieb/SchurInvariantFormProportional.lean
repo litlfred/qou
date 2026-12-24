@@ -41,7 +41,7 @@ namespace QOU.Archimedean.SchurInvariantFormProportional
 
 open Matrix
 
-variable {n : Type*} [Fintype n] [DecidableEq n] {k : Type*} [Field k]
+variable {n : Type*} [Fintype n] [DecidableEq n] {k : Type*} [CommRing k]
 variable {G : Type*}
 
 /-- Invariance of a bilinear-form matrix `M` under `ρ s`: the transpose-sandwich
