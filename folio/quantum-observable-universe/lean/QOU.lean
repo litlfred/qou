@@ -12502,3 +12502,4 @@ import QOU.Nuclear.RelativisticMeanFieldMagicNumbers
 import QOU.StandardModel.NPTwoSectorPathwayA
 import QOU.StandardModel.BringCurveCKMClosure
 import QOU.StandardModel.NTableCrossRowEquivalences
+import QOU.StandardModel.BringCurvePMNSClosure
