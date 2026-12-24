@@ -174,7 +174,8 @@ variable {R S T A : Type u} [CommRing R] [Ring S] [Algebra R S] [Ring T] [Algebr
 
 /-- **A finitely generated subcomplex with the same cohomology.** -/
 theorem exists_finite_subcomplex (hS : IsPointOne 𝒮 s πS) [IsNoetherianRing S] {X : BiCpx 𝒮 𝒯} (hb : X.Bounded)
-    (hX : X.FGLeft) : ∃ C : BiCpx 𝒮 (gr₁ R), Module.Finite S C.X ∧ ∃ ι : BiCpx.Hom C (X.viaS hS), ι.IsQuasiIso := by
+    (hX : X.FGLeft) : ∃ C : BiCpx 𝒮 (gr₁ R), Module.Finite S C.X ∧
+      (∀ c : C.X, t₁ R • c = s • c) ∧ ∃ ι : BiCpx.Hom C (X.viaS hS), ι.IsQuasiIso := by
   obtain ⟨n, hn⟩ := hb
   obtain ⟨K, hK⟩ := exists_subOK hS.graded.internal hn hX (2 * n + 1).toNat
   let gr : ℤ × ℤ → Submodule R K := fun i => (X.gr i).comap (K.subtype.restrictScalars R)
@@ -195,7 +196,9 @@ theorem exists_finite_subcomplex (hS : IsPointOne 𝒮 s πS) [IsNoetherianRing 
   let ι : BiCpx.Hom C (X.viaS hS) :=
     { f := K.subtype.restrictScalars R, left := fun _ _ => rfl, right := fun _ _ => rfl, mem := fun h => h
       comm := fun _ => rfl }
-  refine ⟨C, Module.Finite.iff_fg.2 hK.fg, ι, BiCpx.Hom.isQuasiIso_of_homogeneous _ (fun i y hy hd => ?_)
+  refine ⟨C, Module.Finite.iff_fg.2 hK.fg, fun c => by
+    change aev s (t₁ R) • (show K from c) = _
+    rw [aev_t], ι, BiCpx.Hom.isQuasiIso_of_homogeneous _ (fun i y hy hd => ?_)
     fun i x hx hd hz => ?_⟩
   · obtain ⟨y', h1, h2, w, hw⟩ := hK.rep y hd
     exact ⟨⟨y', h1⟩, Subtype.ext h2, w, hw⟩
