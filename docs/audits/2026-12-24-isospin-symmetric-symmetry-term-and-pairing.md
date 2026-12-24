@@ -35,6 +35,11 @@ production term is unchanged.
 A negative residual means the nucleus is bound too strongly. The row in bold rests on the premise in point 4;
 the row "Kinetic `D²` + bonds" does not. Either should be judged together with the exact volume, surface, curvature and radius terms, which also act on heavy nuclei.
 
+**Together with the other derived terms** (run by the evaluation thread, not preregistered here; volume, surface, curvature and
+the Coulomb energy at one radius replaced as well): binding, beta and alpha are 4.17, 33.7 and 59.1 with production's symmetry
+term, 3.45, 55.7 and 61.1 with kinetic `D²` + bonds, and 3.91, 47.2 and 59.2 with the kinetic linear part added. So the symmetry
+energy built here is too soft for the beta energies in both settings.
+
 Preregistered predictions (`computations/probes/isospin_symmetric_symmetry_term/PREREGISTRATION.md`, committed first):
 P2, P3 and P4 held. **P1 failed:** the bonds give 27 % of production's linear part (median), not under 15 %.
 The first run used a wrong `ħ` (`q − 1/q` in place of `1 − 1/q`), which made the bonds 9.4 times too small. It was found by

@@ -1353,8 +1353,8 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-24T01:56:38.172516+00:00",
+  "computedAt": "2026-12-24T02:16:56.410063+00:00",
   "scriptFile": "probe.py",
-  "scriptHash": "bd35e3d83b2e",
-  "commitSha": "4a92b8022aef68312582846a48d90926f39af03c"
+  "scriptHash": "24efbd005f44",
+  "commitSha": "221e7a2a896ec107fc98177d9a033aeb028ce1bc"
 }

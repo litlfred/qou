@@ -4,9 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Module
+import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
 
 /-!
 # Isospin-symmetric pairing costs `T(T+1)`
@@ -166,36 +165,34 @@ theorem invariant_comm (h : PairAlgebra Ω c₁ c₂ c₃ p₁ p₂ p₃ L₁ L�
   | add x y _ _ hx hy => exact hx.add_right hy
   | mul x y _ _ hx hy => exact hx.mul_right hy
 
-variable {M : Type*} [AddCommGroup M] [Module E M]
-
 /-- **Pairing energy.** On a state `Φ v` made of pairs over an empty state `v`, with `m` pairs and
-`T² = τ`, the pairing sum has the value `m (2Ω + 3 - m) - τ` (twice it, to avoid halves). -/
+`T² = τ`, the pairing sum has the value `m (2Ω + 3 - m) - τ` (twice it, to avoid halves). States are
+elements of `E` acted on from the left, as in `QuasiSpinSeniorityStaggering`. -/
 theorem pairing_energy (h : PairAlgebra Ω c₁ c₂ c₃ p₁ p₂ p₃ L₁ L₂ L₃ K) {Φ : E}
-    (hΦ : Φ ∈ Algebra.adjoin R ({c₁, c₂, c₃} : Set E)) {v : M}
-    (hp₁ : p₁ • v = 0) (hp₂ : p₂ • v = 0) (hp₃ : p₃ • v = 0)
-    (hL₁ : L₁ • v = 0) (hL₂ : L₂ • v = 0) (hL₃ : L₃ • v = 0) (hK : K • v = 0) {m τ : R}
-    (hm : K • Φ • v = algebraMap R E m • Φ • v)
-    (hτ : isoSq L₁ L₂ L₃ • Φ • v = algebraMap R E τ • Φ • v) :
-    (2 * pairSum c₁ c₂ c₃ p₁ p₂ p₃) • Φ • v
-      = algebraMap R E (m * (2 * Ω + 3 - m) - τ) • Φ • v := by
-  have h0 : invariant Ω c₁ c₂ c₃ p₁ p₂ p₃ L₁ L₂ L₃ K • Φ • v = 0 := by
-    rw [← mul_smul, (invariant_comm h hΦ).eq, mul_smul]
-    simp [invariant, pairSum, isoSq, sub_smul, add_smul, neg_smul, mul_smul, hp₁, hp₂, hp₃, hL₁,
-      hL₂, hL₃, hK]
-  have hKK : (K * K) • Φ • v = algebraMap R E (m * m) • Φ • v := by
-    rw [mul_smul, hm, ← mul_smul, ← Algebra.commutes, mul_smul, hm, ← mul_smul, ← map_mul]
-  have hΩK : ((2 * algebraMap R E Ω + 3) * K) • Φ • v
-      = algebraMap R E ((2 * Ω + 3) * m) • Φ • v := by
-    rw [mul_smul, hm, ← mul_smul]
+    (hΦ : Φ ∈ Algebra.adjoin R ({c₁, c₂, c₃} : Set E)) {v : E}
+    (hp₁ : p₁ * v = 0) (hp₂ : p₂ * v = 0) (hp₃ : p₃ * v = 0)
+    (hL₁ : L₁ * v = 0) (hL₂ : L₂ * v = 0) (hL₃ : L₃ * v = 0) (hK : K * v = 0) {m τ : R}
+    (hm : K * (Φ * v) = algebraMap R E m * (Φ * v))
+    (hτ : isoSq L₁ L₂ L₃ * (Φ * v) = algebraMap R E τ * (Φ * v)) :
+    2 * pairSum c₁ c₂ c₃ p₁ p₂ p₃ * (Φ * v)
+      = algebraMap R E (m * (2 * Ω + 3 - m) - τ) * (Φ * v) := by
+  have h0 : invariant Ω c₁ c₂ c₃ p₁ p₂ p₃ L₁ L₂ L₃ K * (Φ * v) = 0 := by
+    rw [← mul_assoc, (invariant_comm h hΦ).eq, mul_assoc]
+    simp [invariant, pairSum, isoSq, sub_mul, add_mul, mul_assoc, hp₁, hp₂, hp₃, hL₁, hL₂, hL₃, hK]
+  have hKK : K * K * (Φ * v) = algebraMap R E (m * m) * (Φ * v) := by
+    rw [mul_assoc, hm, ← mul_assoc, ← Algebra.commutes, mul_assoc, hm, ← mul_assoc, ← map_mul]
+  have hΩK : (2 * algebraMap R E Ω + 3) * K * (Φ * v)
+      = algebraMap R E ((2 * Ω + 3) * m) * (Φ * v) := by
+    rw [mul_assoc, hm, ← mul_assoc]
     simp only [map_mul, map_add, map_ofNat]
-  have hs : invariant Ω c₁ c₂ c₃ p₁ p₂ p₃ L₁ L₂ L₃ K • Φ • v
-      = (2 * pairSum c₁ c₂ c₃ p₁ p₂ p₃) • Φ • v
-        + algebraMap R E (τ + m * m - (2 * Ω + 3) * m) • Φ • v := by
-    rw [invariant, sub_smul, add_smul, add_smul, hτ, hKK, hΩK, map_sub, map_add, sub_smul,
-      add_smul]
+  have hs : invariant Ω c₁ c₂ c₃ p₁ p₂ p₃ L₁ L₂ L₃ K * (Φ * v)
+      = 2 * pairSum c₁ c₂ c₃ p₁ p₂ p₃ * (Φ * v)
+        + algebraMap R E (τ + m * m - (2 * Ω + 3) * m) * (Φ * v) := by
+    rw [invariant, sub_mul, add_mul, add_mul, hτ, hKK, hΩK, map_sub, map_add, sub_mul, add_mul,
+      add_mul]
     abel
   rw [h0] at hs
-  rw [eq_neg_of_add_eq_zero_left hs.symm, ← neg_smul, ← map_neg]
+  rw [eq_neg_of_add_eq_zero_left hs.symm, ← neg_mul, ← map_neg]
   congr 2
   ring
 

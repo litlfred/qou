@@ -26,17 +26,18 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     build_fcc_shell_ordering,
     compute_k2_slot1_invariants,
 )
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
 from unified_bstarstar_joint_probe import build_tfcg_oct_complex  # noqa: E402
 
 DPS = 40
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 OUT = HERE / "isospin-symmetric-symmetry-term.witness.json"
 
 
 def shares(a: int) -> tuple[int, float, float, float]:
     """Edge shares, triangle caps and tetrahedron caps summed over the ball of `a` sites."""
-    mp.mp.dps = DPS
+    set_compute_dps(DPS)
     q = q_at(DPS)
     z = q**3 / (q**2 + 1)
     c = build_tfcg_oct_complex(a, build_fcc_shell_ordering(340), {})
