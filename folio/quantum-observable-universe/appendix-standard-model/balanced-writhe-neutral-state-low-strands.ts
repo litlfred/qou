@@ -1,0 +1,35 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:balanced-writhe-neutral-state-low-strands",
+  lean: {
+    ref: "qou:QOU.StandardModel.BalancedWritheNeutralState.balanced_writhe_neutral_state_package",
+    validation: "leanok",
+  },
+  title:
+    "No balanced-writhe neutral state on two or three strands",
+  uses: [
+    "conj:physics-sm-completeness-against-qou",
+    "conj:gauge-hecke-realization",
+  ],
+  cites: [
+    "magnus-peluso1969",
+    "birman1974",
+  ],
+  proofs: ["prf:balanced-writhe-neutral-state-low-strands"],
+  tags: [
+    "appendix",
+    "standard-model",
+    "hecke-kernel",
+    "pure-braid",
+    "burau",
+  ],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-14",
+      body:
+        "Owner card 2026-12-14 (thread \"Settle SM row 36\"): restate row 36 as the Hecke kernel and prove the two- and three-strand cases. Proved over `[CommRing R]` (no `sorry`, no custom axioms, no `Matrix`, no fractions) in `QOU/StandardModel/BalancedWritheNeutralState.lean`: `wordChar_eq_zpow`, `writhe_eq_zero_of_char_eq_one`, `trivial_char_hecke_quadratic`, `two_strand_kernel_trivial`, `burau_braid`, `burau_quadratic₀`, `burau_quadratic₁`, `hecke_rescale`, `vertex_cube_entry`, `vertex_cube_ne_one`, bundled as `balanced_writhe_neutral_state_package`. The proposition is narrowed to what the Lean proves (writhe forced, two strands, the N26 class V^3); the statement for every three-strand braid cites Burau faithfulness on B_3 (magnus-peluso1969) in conj:physics-sm-completeness-against-qou. Preregistered probe and results: /mnt/project-files/sm-row36-2026-12-14/ (PREREG.md, FINDINGS.md), copied to docs/audits/2026-12-14-sm-row-36-hecke-kernel.md.",
+    },
+  ],
+});

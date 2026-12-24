@@ -59,8 +59,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_LI6_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
+
+set_compute_dps(60)
 
 # Atom → (Z, N, A) — limited to the AME light atoms covered by
 # shell-closure-nf-term-count
@@ -81,16 +85,16 @@ ATOMS = [
 # codata_constants AME table (validation only — not consumed for
 # prediction).
 B_AME = {
-    "2H":    float(AME_B_DEUTERON_MEV_VALIDATION),
-    "3H":    float(AME_B_TRITIUM_MEV_VALIDATION),
-    "3He":   float(AME_B_HE3_MEV_VALIDATION),
-    "4He":  float(AME_B_HE4_MEV_VALIDATION),
-    "6Li":  float(AME_B_LI6_MEV_VALIDATION),
-    "7Li":  _NI.AME2020_B_Li7_MEV,
-    "8Be":  _NI.AME2020_B_Be8_MEV,
-    "12C":  _NI.AME2020_B_C12_MEV,
-    "16O": _NI.AME2020_B_O16_MEV,
-    "20Ne": _NI.AME2020_B_Ne20_MEV,
+    "2H":   mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)),
+    "3H":   mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),
+    "3He":  mp.mpf(str(AME_B_HE3_MEV_VALIDATION)),
+    "4He":  mp.mpf(str(AME_B_HE4_MEV_VALIDATION)),
+    "6Li":  mp.mpf(str(AME_B_LI6_MEV_VALIDATION)),
+    "7Li":  mp.mpf(str(_NI.AME2020_B_Li7_MEV)),
+    "8Be":  mp.mpf(str(_NI.AME2020_B_Be8_MEV)),
+    "12C":  mp.mpf(str(_NI.AME2020_B_C12_MEV)),
+    "16O":  mp.mpf(str(_NI.AME2020_B_O16_MEV)),
+    "20Ne": mp.mpf(str(_NI.AME2020_B_Ne20_MEV)),
 }
 
 # Kashaev law B_pred via the production rule (per mass_table_ppb.py
@@ -99,13 +103,13 @@ B_AME = {
 # covered by mass_table_ppb's ATOM_ASSIGN (5Li, 6Li, 7Li gap), use
 # None.
 # Read live from committed `mass-table-ppb.witness.json` (B_pred_kashaev_only_MeV).
-def _load_kashaev_s_shell() -> dict[str, float]:
+def _load_kashaev_s_shell() -> dict[str, mp.mpf]:
     import json as _json
     from pathlib import Path as _Path
     w_path = _Path(__file__).resolve().parent / "mass-table-ppb.witness.json"
     rows = _json.loads(w_path.read_text(encoding="utf-8"))["data"]["rows"]
     return {
-        r["sym"]: float(r["B_pred_kashaev_only_MeV"])
+        r["sym"]: mp.mpf(str(r["B_pred_kashaev_only_MeV"]))
         for r in rows
         if r["sym"] in ("2H", "3H", "3He", "4He")
     }
@@ -162,22 +166,22 @@ SHELL_REGIME = {
 #                shell structure (n_α · B(⁴He) + n_pairs · c_αα);
 #                ε_shell ≈ 0 (the rule is the L3 correction).
 EPSILON_SHELL_PROTOTYPE_MEV = {
-    "2H":   0.0,                # plain p-shell pair — no shell correction
-    "3H":   0.0,                # plain p-shell mid — no correction
-    "3He":  0.0,
-    "4He": -1.66,               # ⁴He saturated-shell correction (negative —
+    "2H":   mp.mpf(0),          # plain p-shell pair — no shell correction
+    "3H":   mp.mpf(0),          # plain p-shell mid — no correction
+    "3He":  mp.mpf(0),
+    "4He":  mp.mpf("-1.66"),    # ⁴He saturated-shell correction (negative —
                                 # reduces the magic A·8G over-prediction back
                                 # toward AME 28.30)
     "6Li":  None,               # A=5,6,7 gap — ε_shell provides full L3 binding
     "7Li":  None,
-    "8Be":  0.0,                # α-cluster rule captures shell structure
-    "12C":  0.0,
-    "16O":  0.0,
-    "20Ne": 0.0,
+    "8Be":  mp.mpf(0),          # α-cluster rule captures shell structure
+    "12C":  mp.mpf(0),
+    "16O":  mp.mpf(0),
+    "20Ne": mp.mpf(0),
 }
 
 
-def compute_delta_e_gs_estimate(sym: str) -> float | None:
+def compute_delta_e_gs_estimate(sym: str) -> mp.mpf | None:
     """Conceptual ΔE_GS(Z, N) estimate from ε_shell.
 
     Returns the shell-binding correction in MeV (positive = additional
@@ -186,6 +190,10 @@ def compute_delta_e_gs_estimate(sym: str) -> float | None:
     correction.
     """
     return EPSILON_SHELL_PROTOTYPE_MEV.get(sym)
+
+
+def _fmt_opt(val: mp.mpf | None) -> str | None:
+    return fmt(val) if val is not None else None
 
 
 def main() -> int:
@@ -197,21 +205,22 @@ def main() -> int:
         residual = (b_ame - b_pred) if (b_ame is not None and b_pred is not None) else None
         l3_corrected = (b_pred + eps_shell) if (b_pred is not None and eps_shell is not None) else None
         l3_residual = (b_ame - l3_corrected) if l3_corrected is not None else None
+        l3_residual_pct = (
+            l3_residual / b_ame * 100
+            if (l3_residual is not None and b_ame > 0) else None
+        )
 
         rows.append({
             "atom": atom,
             "Z": Z, "N": N, "A": A,
             "shell_regime": SHELL_REGIME[atom],
-            "epsilon_shell_MeV": eps_shell,
-            "B_AME_MeV": b_ame,
-            "B_pred_Kashaev_MeV": b_pred,
-            "kashaev_residual_MeV": residual,
-            "B_pred_L3_corrected_MeV": l3_corrected,
-            "l3_residual_MeV": l3_residual,
-            "l3_residual_pct": (
-                l3_residual / b_ame * 100.0
-                if (l3_residual is not None and b_ame > 0) else None
-            ),
+            "epsilon_shell_MeV": _fmt_opt(eps_shell),
+            "B_AME_MeV": _fmt_opt(b_ame),
+            "B_pred_Kashaev_MeV": _fmt_opt(b_pred),
+            "kashaev_residual_MeV": _fmt_opt(residual),
+            "B_pred_L3_corrected_MeV": _fmt_opt(l3_corrected),
+            "l3_residual_MeV": _fmt_opt(l3_residual),
+            "l3_residual_pct": _fmt_opt(l3_residual_pct),
         })
 
     w = WitnessBuilder("prototype-gs-nf-shell-binding", engine="python")
@@ -252,12 +261,11 @@ def main() -> int:
         "sub_shell_opening": ["6Li", "7Li"],
         "alpha_cluster": ["8Be", "12C", "16O", "20Ne"],
     })
+    he4_kash_res = (B_AME["4He"] - B_PRED_KASHAEV["4He"]) / B_AME["4He"] * 100
+    he4_l3_res = (B_AME["4He"] - (B_PRED_KASHAEV["4He"] + EPSILON_SHELL_PROTOTYPE_MEV["4He"])) / B_AME["4He"] * 100
     w.add_data("headline_test", {
-        "4He_kashaev_residual_pct":
-            (B_AME["4He"] - B_PRED_KASHAEV["4He"]) / B_AME["4He"] * 100.0,
-        "4He_l3_corrected_residual_pct":
-            (B_AME["4He"] - (B_PRED_KASHAEV["4He"] + EPSILON_SHELL_PROTOTYPE_MEV["4He"]))
-            / B_AME["4He"] * 100.0,
+        "4He_kashaev_residual_pct": fmt(he4_kash_res),
+        "4He_l3_corrected_residual_pct": fmt(he4_l3_res),
         "interpretation":
             "Production Kashaev law over-predicts ⁴He by +5.87%; the "
             "prototype L3 correction ε_shell(⁴He) = -1.66 MeV brings "
@@ -296,12 +304,10 @@ def main() -> int:
     out = w.save()
     print(f"Witness emitted: {out.name}")
     print()
-    print(f"  L3-corrected ⁴He: B_AME = {B_AME['4He']:.4f} MeV vs "
-          f"corrected = {B_PRED_KASHAEV['4He'] + EPSILON_SHELL_PROTOTYPE_MEV['4He']:.4f} MeV")
-    print(f"    Kashaev-only residual:     "
-          f"{(B_AME['4He'] - B_PRED_KASHAEV['4He']) / B_AME['4He'] * 100.0:+.4f}%")
-    print(f"    L3-corrected residual:     "
-          f"{(B_AME['4He'] - (B_PRED_KASHAEV['4He'] + EPSILON_SHELL_PROTOTYPE_MEV['4He'])) / B_AME['4He'] * 100.0:+.4f}%")
+    print(f"  L3-corrected ⁴He: B_AME = {mp.nstr(B_AME['4He'], 7)} MeV vs "
+          f"corrected = {mp.nstr(B_PRED_KASHAEV['4He'] + EPSILON_SHELL_PROTOTYPE_MEV['4He'], 7)} MeV")
+    print(f"    Kashaev-only residual:     {mp.nstr(he4_kash_res, 5)}%")
+    print(f"    L3-corrected residual:     {mp.nstr(he4_l3_res, 5)}%")
     print()
     print(f"  Sub-shell-opening (A=6,7): 6Li ε_shell = None (gap)")
     print(f"  α-cluster (A=8+): ε_shell = 0 (α-cluster rule captures shell already)")

@@ -24,6 +24,8 @@ export default chapter({
             "grothendieck-period-proton-pin-bridge",
             "grothendieck-period-proton-pin-bridge-proof",
             "k-theory-period-rosetta",
+            "borel-rank-theorem",
+            "borel-rank-theorem-proof",
             "borel-partial-resolution",
             "borel-partial-resolution-proof",
             "borel-partial-resolution-table2-data",

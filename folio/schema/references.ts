@@ -3843,6 +3843,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "vanrietvelde-hohn-giroud-castro-ruiz2020" },
   { id: "toen-vaquie2009" },
   { id: "bigelow1999" },
+  { id: "magnus-peluso1969" },
   { id: "cooper-long1997" },
   // Electrical networks, Kramers/Bovier metastability, & reactance (collision open issues, 2026-12-01)
   { id: "doyle-snell1984" },
@@ -4478,6 +4479,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "lande1921" },
   { id: "dirac1928" },
   { id: "foldy-wouthuysen1950" },
+  { id: "aharonov-bohm1959" },
+  { id: "lawson-michelsohn1989" },
   // 2026-12-18: alpha_s conditional literature ingest (referenced entries under library/).
   { id: "deur-brodsky-deteramond2015-lfh" },
   { id: "connes-kreimer2001" },
@@ -4749,6 +4752,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "szigeti2007jordan" },
 
   { id: "du-parshall-scott1998" },
+  { id: "inoue-kabaya2010" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

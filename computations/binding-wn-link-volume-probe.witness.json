@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:34:08.020865+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T17:30:56.629528+00:00",
+  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "assertions": [
     {
       "name": "wn_link_volume_refuted_or_closes",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 23,
   "computation": "binding-wn-link-volume-probe",
   "scriptFile": "binding_wn_link_volume_probe.py",
-  "scriptHash": "19e005fe86bb",
-  "scriptCommitSha": "fb39d3cc28efc5375b9113956cca732ba7a290fa",
+  "scriptHash": "bebb186e51f5",
+  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -65,5 +63,7 @@
       "note": "7.2% near-miss; Catalan-multiple coincidence; conflicts with Hopf registry"
     },
     "verdict": "REFUTED. (b) The LITERAL option #1 (w_n = hyperbolic volume of the n-body sub-link of the Borromean atom 𝓑_K) is STRUCTURALLY EXCLUDED at n=2: the 2-body sub-link is non-hyperbolic (Vol=0) — the Borromean rings are Brunnian, so removing any one component leaves the 2-component unlink, and the SDP binding-link registry independently assigns the deuteron bond to the Hopf link (Seifert-fibred, Vol=0). Either way the n=2 volume vanishes, but the extracted w_2 = 4.353 > 0. Cited invariant: Brunnian / Seifert-fibred non-hyperbolicity (Vol=0). (a) Re-choosing the links (Whitehead for n=2, Borromean for n=3) gives the parameter-free 1:2 Catalan ratio vs observed w_3/w_2 = 2.143 — a 7.2% NEAR-MISS, not a closure, AND it contradicts the registry's Hopf assignment for the deuteron bond, so the match is a numerical coincidence of Catalan multiples, not a derivation. Net: the volume route does not supply w_n. Consistent with the companion probe (w_n is the gated W_λ multiplier, sub-geometric); the na-Stokes kernel a_D^(n) stays permanent. No production touch; no value wired; no tier change."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "hyperbolic link-volume comparison for jet-filtration weights w_n(K); no q0 dependence"
 }

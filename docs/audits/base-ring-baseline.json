@@ -111,9 +111,6 @@
   "BraidKnotOctonion/ConditionalClasses.lean": {
    "field-tactic": 1
   },
-  "BraidKnotOctonion/ContentProductRows.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/CoxeterCarrierEquiv.lean": {
    "field-class": 2
   },
@@ -141,61 +138,13 @@
   "BraidKnotOctonion/HconvConventionBridge.lean": {
    "field-tactic": 1
   },
-  "BraidKnotOctonion/HeckeAdditiveJucysMurphy.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeBoundedAdditiveJM.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeBoundedFullTwist.lean": {
-   "field-class": 2
-  },
-  "BraidKnotOctonion/HeckeBoundedGenerators.lean": {
-   "field-class": 4,
-   "field-tactic": 1
-  },
-  "BraidKnotOctonion/HeckeBoundedJMComm.lean": {
-   "field-class": 2
-  },
-  "BraidKnotOctonion/HeckeBoundedJucysMurphy.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeBoundedSeminormalWeight.lean": {
-   "field-class": 2
-  },
-  "BraidKnotOctonion/HeckeBoundedTheta.lean": {
-   "field-class": 2,
-   "field-tactic": 1
-  },
-  "BraidKnotOctonion/HeckeBoundedTransposition.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/HeckeCarrierSemisimple.lean": {
    "field-class": 2
   },
   "BraidKnotOctonion/HeckeColimitFaithful.lean": {
    "field-class": 1
   },
-  "BraidKnotOctonion/HeckeFullTwistProduct.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/HeckeInclInjective.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeIwahoriConventionBridge.lean": {
-   "field-class": 2,
-   "field-tactic": 3
-  },
-  "BraidKnotOctonion/HeckeJucysMurphyAdjacentNormalForm.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeJucysMurphyCommutation.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeJucysMurphyElements.lean": {
-   "field-class": 2
-  },
-  "BraidKnotOctonion/HeckeJucysMurphyReduction.lean": {
    "field-class": 1
   },
   "BraidKnotOctonion/HeckeMurphyYoung.lean": {
@@ -220,10 +169,6 @@
   "BraidKnotOctonion/HeckeSemisimpleGeneral.lean": {
    "field-class": 2
   },
-  "BraidKnotOctonion/HeckeStableScalarCascade.lean": {
-   "field-class": 3,
-   "field-tactic": 5
-  },
   "BraidKnotOctonion/HeckeStandardBasisIndep.lean": {
    "field-class": 1
   },
@@ -232,12 +177,6 @@
   },
   "BraidKnotOctonion/HeckeTowerWitnessStrict.lean": {
    "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeTranspositionExpansion.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/HeckeTypeAInstance.lean": {
-   "field-class": 2
   },
   "BraidKnotOctonion/HeckeWedderburnAnyChar.lean": {
    "field-class": 1
@@ -283,18 +222,11 @@
   "BraidKnotOctonion/JucysMurphyOV.lean": {
    "field-class": 10
   },
-  "BraidKnotOctonion/KeystoneC8SuperExpBound.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/KeystoneHeckeRootsForceTwist.lean": {
    "field-class": 1
   },
   "BraidKnotOctonion/KeystoneJucysMurphyTwist.lean": {
    "field-class": 2
-  },
-  "BraidKnotOctonion/KeystoneLRModulusFold.lean": {
-   "field-class": 1,
-   "field-tactic": 3
   },
   "BraidKnotOctonion/KeystoneMcKayValueMap.lean": {
    "field-class": 1
@@ -336,9 +268,6 @@
   },
   "BraidKnotOctonion/MolienBalancedForm.lean": {
    "field-class": 1,
-   "field-tactic": 3
-  },
-  "BraidKnotOctonion/MolienFakeDegree.lean": {
    "field-tactic": 3
   },
   "BraidKnotOctonion/MolienSymmetrisingTrace.lean": {
@@ -386,9 +315,6 @@
   "BraidKnotOctonion/PolynomialShadowRigidity.lean": {
    "field-class": 6,
    "field-tactic": 2
-  },
-  "BraidKnotOctonion/QHookProduct.lean": {
-   "field-class": 1
   },
   "BraidKnotOctonion/QPlancherelPartitionInstance.lean": {
    "field-class": 1
@@ -504,9 +430,6 @@
    "field-class": 1,
    "field-tactic": 4
   },
-  "BraidKnotOctonion/StructuralRank.lean": {
-   "field-class": 7
-  },
   "BraidKnotOctonion/TLCarrierBridge.lean": {
    "field-class": 2
   },
@@ -615,7 +538,7 @@
    "field-class": 1
   },
   "CompactQuantumMetrics/FiniteRieffelQuantumMetric.lean": {
-   "field-class": 3
+   "field-class": 2
   },
   "CompactQuantumMetrics/SDPEmptyConstraints.lean": {
    "field-class": 1
@@ -630,9 +553,6 @@
    "field-class": 1,
    "field-tactic": 4
   },
-  "HeckeTemperleyLieb/CrossingConvexity.lean": {
-   "field-class": 2
-  },
   "HeckeTemperleyLieb/DiagonalSeparation.lean": {
    "field-class": 1
   },
@@ -644,13 +564,6 @@
   },
   "HeckeTemperleyLieb/GenericParameter.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/GeometricTailBound.lean": {
-   "field-tactic": 1
-  },
-  "HeckeTemperleyLieb/H2KaehlerDegrees.lean": {
-   "field-class": 2,
-   "field-tactic": 4
   },
   "HeckeTemperleyLieb/H2TraceForm.lean": {
    "field-class": 1
@@ -670,10 +583,6 @@
   },
   "HeckeTemperleyLieb/HeckeGramFactorial.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean": {
-   "field-class": 2,
-   "field-tactic": 2
   },
   "HeckeTemperleyLieb/HeckeLinearReduction.lean": {
    "field-class": 1
@@ -707,7 +616,6 @@
    "field-tactic": 1
   },
   "HeckeTemperleyLieb/MarkovTraceClassicalLimit.lean": {
-   "field-class": 3,
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/MarkovZFullBarCondition.lean": {
@@ -729,9 +637,6 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeight.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/OcneanuWeightAddCell.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightBranching.lean": {
@@ -763,9 +668,6 @@
   "HeckeTemperleyLieb/PiBlockSeparation.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/QGaussianBinomialPascal.lean": {
-   "field-tactic": 1
-  },
   "HeckeTemperleyLieb/QHookDimension.lean": {
    "field-class": 1
   },
@@ -776,10 +678,6 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/QIntegerCanonical.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "HeckeTemperleyLieb/QIntegerHomogeneous.lean": {
    "field-class": 1,
    "field-tactic": 1
   },
@@ -835,9 +733,6 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtClassification.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/SpechtCrossKappa.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtFinrankWired.lean": {
@@ -915,19 +810,12 @@
   "MathlibExt/H4VertexEnergy.lean": {
    "field-class": 1
   },
-  "MathlibExt/HomogeneousCoordinates.lean": {
-   "field-class": 2
-  },
   "MathlibExt/KZHolonomy/GaudinCommute.lean": {
    "field-class": 1,
    "field-tactic": 1
   },
   "MathlibExt/LagrangeCoeffSum.lean": {
    "field-class": 1
-  },
-  "MathlibExt/LagrangeCornerNodeSum.lean": {
-   "field-class": 1,
-   "field-tactic": 4
   },
   "MathlibExt/MatrixSemisimple.lean": {
    "field-class": 1
@@ -943,9 +831,6 @@
    "field-tactic": 1
   },
   "MathlibExt/QuadraticIrrationalBadlyApproximable.lean": {
-   "field-class": 1
-  },
-  "MathlibExt/QuantumTorus.lean": {
    "field-class": 1
   },
   "MathlibExt/RegTraceGram.lean": {
@@ -1001,9 +886,6 @@
   "MathlibExt/TraceLeDim.lean": {
    "field-class": 2
   },
-  "MathlibExt/VandermondeUpdateRatio.lean": {
-   "field-class": 2
-  },
   "MathlibExt/ZBarParity.lean": {
    "field-class": 2,
    "field-tactic": 2
@@ -1011,15 +893,9 @@
   "QCalculus/FaddeevPhiEllipticFreedom.lean": {
    "field-tactic": 1
   },
-  "QCalculus/HabiroEvaluationTrichotomy.lean": {
-   "field-class": 2
-  },
   "QCalculus/QDifferenceConfluentObstruction.lean": {
    "field-class": 1,
    "field-tactic": 1
-  },
-  "QCalculus/QHeatKernelHabiroExpansion.lean": {
-   "field-class": 1
   },
   "QCalculus/ThomaeJacksonCalculus.lean": {
    "field-class": 1
@@ -1071,10 +947,7 @@
    "field-tactic": 1
   },
   "QOU/BraidsAndKnots/HeckePresentationBridge.lean": {
-   "field-class": 4
-  },
-  "QOU/BraidsAndKnots/HeckeReebHolonomyLaplacian.lean": {
-   "field-class": 1
+   "field-class": 2
   },
   "QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean": {
    "field-class": 2,
@@ -1192,9 +1065,6 @@
    "field-class": 1
   },
   "QOU/BringsSurface/DescentComptonOrthogonalSplit.lean": {
-   "field-class": 1
-  },
-  "QOU/BringsSurface/DominationTowers.lean": {
    "field-class": 1
   },
   "QOU/BringsSurface/OhtsukiKappaFormal.lean": {
@@ -1360,14 +1230,6 @@
   "QOU/Core/CutLimit.lean": {
    "field-class": 1
   },
-  "QOU/Core/FeffermanLorentzianHorizonEntropy.lean": {
-   "field-class": 17,
-   "field-tactic": 13
-  },
-  "QOU/Core/HeckeGoldmanIwahori.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "QOU/Core/MarkovBondRule.lean": {
    "field-class": 1
   },
@@ -1382,10 +1244,6 @@
   },
   "QOU/Core/ReebHamiltonianChartBridge.lean": {
    "field-class": 1
-  },
-  "QOU/Core/ReebLengthTimeAndLightConeEntropy.lean": {
-   "field-class": 8,
-   "field-tactic": 13
   },
   "QOU/Core/TarskiSign.lean": {
    "field-class": 2,
@@ -1476,8 +1334,7 @@
    "field-class": 1
   },
   "QOU/InformationTheory/UnifiedClockScaleLayers.lean": {
-   "field-class": 3,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean": {
    "field-class": 6,
@@ -1506,10 +1363,6 @@
   "QOU/MassTheory/BarParitySplitGap.lean": {
    "field-tactic": 1
   },
-  "QOU/MassTheory/BindingScalarKernelParityExclusion.lean": {
-   "field-class": 7,
-   "field-tactic": 1
-  },
   "QOU/MassTheory/BindingTauAnchorClosure.lean": {
    "field-tactic": 1
   },
@@ -1521,9 +1374,6 @@
   },
   "QOU/MassTheory/BondChannelTzParity.lean": {
    "field-tactic": 6
-  },
-  "QOU/MassTheory/BorelProperTimeMoment.lean": {
-   "field-class": 1
   },
   "QOU/MassTheory/BorromeanA4TightSlice.lean": {
    "field-tactic": 1
@@ -1550,10 +1400,6 @@
   "QOU/MassTheory/BrunnianWordN3TwoRow.lean": {
    "field-class": 1
   },
-  "QOU/MassTheory/C1FormalSolutionGrowth.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "QOU/MassTheory/C1KernelAsShiftSum.lean": {
    "field-class": 1
   },
@@ -1572,9 +1418,6 @@
   "QOU/MassTheory/ChainTraceFactor.lean": {
    "field-class": 2,
    "field-tactic": 1
-  },
-  "QOU/MassTheory/ClassicalTraceFloorParity.lean": {
-   "field-class": 7
   },
   "QOU/MassTheory/ColourCubicProjectiveIso.lean": {
    "field-class": 1
@@ -1735,9 +1578,6 @@
    "field-class": 7,
    "field-tactic": 1
   },
-  "QOU/MassTheory/PsdDetOneTrace.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/RossoJonesH4.lean": {
    "field-class": 1
   },
@@ -1750,15 +1590,8 @@
   "QOU/MassTheory/SelfConjugateStratumVanishes.lean": {
    "field-class": 1
   },
-  "QOU/MassTheory/SelfMutualPartition.lean": {
-   "field-tactic": 1
-  },
   "QOU/MassTheory/SkewHoweProtonSchurNorm.lean": {
    "field-class": 1,
-   "field-tactic": 2
-  },
-  "QOU/MassTheory/SubsetCumulantRecursion.lean": {
-   "field-class": 2,
    "field-tactic": 2
   },
   "QOU/MassTheory/TauS5EquivarianceReduction.lean": {
@@ -1792,9 +1625,6 @@
   "QOU/MassTheory/YLambdaSignThreshold.lean": {
    "field-tactic": 1
   },
-  "QOU/MassTheory/YangMillsVacuumFlat.lean": {
-   "field-class": 4
-  },
   "QOU/MassTheory/brings_euler_characteristic.lean": {
    "field-class": 4
   },
@@ -1816,10 +1646,6 @@
   },
   "QOU/Nuclear/AfreeThetaConstraint.lean": {
    "field-tactic": 4
-  },
-  "QOU/Nuclear/BarInvolutionDomainObstruction.lean": {
-   "field-class": 4,
-   "field-tactic": 1
   },
   "QOU/Nuclear/BirkhoffAmplitudeE.lean": {
    "field-class": 7,
@@ -1851,10 +1677,6 @@
   "QOU/Nuclear/ColourReconnectionStokesAssembly.lean": {
    "field-class": 4,
    "field-tactic": 4
-  },
-  "QOU/Nuclear/ConventionDAdmissibleRoots.lean": {
-   "field-class": 6,
-   "field-tactic": 1
   },
   "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": {
    "field-class": 1,
@@ -1900,10 +1722,6 @@
   "QOU/Nuclear/ECatRadicalShadowPriceEvaluation.lean": {
    "field-class": 2,
    "field-tactic": 4
-  },
-  "QOU/Nuclear/Fig8CyclotomicBarInvariance.lean": {
-   "field-class": 7,
-   "field-tactic": 1
   },
   "QOU/Nuclear/FiveTwoDiscriminant.lean": {
    "field-tactic": 1
@@ -2035,10 +1853,6 @@
   },
   "QOU/Nuclear/ParityMapCandidates.lean": {
    "field-class": 4,
-   "field-tactic": 2
-  },
-  "QOU/Nuclear/PauliLockSpinIsospinDiagnostic.lean": {
-   "field-class": 15,
    "field-tactic": 2
   },
   "QOU/Nuclear/PhibSaddleA1Formal.lean": {
@@ -2283,9 +2097,6 @@
   },
   "ToricConicOpt/SymmetryReducedDualCertificate.lean": {
    "field-class": 5
-  },
-  "TwistedFrobeniusHopf/FrobeniusSchurExpectationCancellation.lean": {
-   "field-class": 4
   },
   "TwistedFrobeniusHopf/JetNoBialgebra.lean": {
    "field-class": 1

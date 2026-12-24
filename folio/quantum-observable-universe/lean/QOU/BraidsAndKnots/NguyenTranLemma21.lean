@@ -42,7 +42,8 @@ in a commutative ring. This needs `m ≥ 1`, which holds in the source's one use
 `σ : T →+* T`. `L, M` are units of `C`, and `Poly` is the subset of `V` playing `ℛ[M^{±1}]`. The
 two cited lemmas of Tran are hypotheses. No property of the knot or of `t` is assumed.
 
--- Ref: [nguyen-tran-2021] Lemma 2.1, §2, p. 3; [tran2014] Lemmas 3.2, 3.3, §2, pp. 4–5
+-- Ref: [nguyen-tran-2021] Lemma 2.1, §2, p. 3
+-- Ref: [tran2014] Lemmas 3.2, 3.3, §2, pp. 4–5
 -/
 
 namespace QOU.BraidsAndKnots.NguyenTran

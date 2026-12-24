@@ -1,5 +1,4 @@
 {
- "schema": "pre-transcription-audit/v1",
  "files": {
   "QOU/Algebra/BlockDetProd.lean": {
    "stage": 3
@@ -747,6 +746,9 @@
   },
   "QOU/BringsSurface/ConstructiveRRAndCellularHodgeBridge.lean": {
    "stage": 3
+  },
+  "QOU/BringsSurface/DescartesTheorem.lean": {
+   "stage": 4
   },
   "QOU/BringsSurface/DescentComptonOrthogonalSplit.lean": {
    "stage": 4
@@ -3133,6 +3135,9 @@
   "QOU/MathlibExt/BringGenus/CanonicalMap.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/BringGenus/CurveOfModel.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/BringGenus/EqualCoordinates.lean": {
    "stage": 4
   },
@@ -3170,6 +3175,9 @@
    "stage": 4
   },
   "QOU/MathlibExt/BringGenus/SectionDegree.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/BringGenus/SymmetricFive.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/BringGenus/WeierstrassCanonical.lean": {
@@ -3274,6 +3282,18 @@
   "QOU/MathlibExt/EndComodule.lean": {
    "stage": 3
   },
+  "QOU/MathlibExt/FunctionPoints/Basic.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/FunctionPoints/Finite.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/FunctionPoints/Points.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/FunctionPoints/Separates.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/HasseWeil/CoprimeForms.lean": {
    "stage": 4
   },
@@ -3322,6 +3342,12 @@
   "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringOrbitsAndQuotients.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringPoints.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean": {
    "stage": 4
   },
@@ -3329,6 +3355,12 @@
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/BringTheta.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CanonicalEmbedding.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CoordinateDifferential.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/CyclicCover.lean": {
@@ -3341,6 +3373,9 @@
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/DoubleCover.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/EqualGenus.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean": {
@@ -3379,10 +3414,16 @@
   "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/KleinQuartic.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/Lewittes.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/PlaceOrbits.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PlaceOverPoint.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/PointDivisors.lean": {
@@ -3394,14 +3435,47 @@
   "QOU/MathlibExt/RiemannHurwitz/QuadraticOverLine.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticCanonical.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticCurves.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticDifferentials.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticFamily.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticFlexes.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticOrbit.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticPoints.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticSymmetricPoints.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/QuotientByGroup.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/RamifiedOrders.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/SeparatingSubfield.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/Signature.lean": {
    "stage": 2
+  },
+  "QOU/MathlibExt/RiemannHurwitz/SimpleWeights.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/SymmetricFourAction.lean": {
+   "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean": {
    "stage": 4
@@ -3410,6 +3484,9 @@
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/TransitiveOrders.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveQuartics.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/TransitiveSignature.lean": {
@@ -3468,6 +3545,9 @@
   },
   "QOU/MathlibExt/RiemannRoch/WeilDifferential.lean": {
    "stage": 4
+  },
+  "QOU/MathlibExt/SequenceSpan.lean": {
+   "stage": 3
   },
   "QOU/MathlibExt/Stepanov/LevelSet.lean": {
    "stage": 4
@@ -4603,5 +4683,6 @@
   "QOU/VariationalBicomplex/WeylAveraging.lean": {
    "stage": 3
   }
- }
+ },
+ "schema": "pre-transcription-audit/v1"
 }

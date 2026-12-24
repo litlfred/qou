@@ -2,6 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import QOU.Core.GaroufalidisWheeler.LevelsAndLines
+import QOU.Core.GaroufalidisWheeler.LowerHalfPlane
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour.CocycleRelation.ContOne
 
 set_option autoImplicit false

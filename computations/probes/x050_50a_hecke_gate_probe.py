@@ -535,7 +535,10 @@ def main():
                "equations are twist-sloppy (identified via j over C only) — "
                "no printed equation pins the Cremona label offline.",
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic Hecke-algebra gate probe; no q0 parameter dependence",
+    })
     print("\nwitness saved; all assertions passed.")
 
 

@@ -116,7 +116,7 @@ structure CategoricalLagrangian (R : Type*) [CommRing R]
     encode `q⁻¹` without needing an inverse in the Laurent ring `R_q`). -/
 -- Ref: [connes1994] Noncommutative Geometry
 structure CategoricalQConnection (C : Type u) [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    [CategoryTheory.MonoidalCategory C]
     [CategoryTheory.Preadditive C] [CategoryTheory.Linear Archimedean.R_q C] where
   /-- The Frobenius–Hopf object `A`. -/
   A : C

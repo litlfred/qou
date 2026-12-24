@@ -110,5 +110,5 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
     "z2bn-pf-monodromy-synthesis", out,
     script_path=__file__, engine="sympy", start_time=_T0,
-))
+), extra={"q0Anchor": "proton", "q0AnchorReason": "evaluates PF monodromy tau(q0) and eigenvalues at proton-anchored q_at(dps)"})
 print("witness ->", wpath)

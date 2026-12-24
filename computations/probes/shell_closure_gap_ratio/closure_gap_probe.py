@@ -17,7 +17,20 @@ T.K.SBAR.update({A: float(mp.fsum(v) / len(v)) for A, v in acc.items()})
 dB = T.H.shell_dB_C(rows, 1.2, T.F.LAM / 2, float(-(T.P.Q0 - 1)))
 O = [i for i, r in enumerate(rows) if T.d(r["Z"]) >= 3 and T.d(r["N"]) >= 3]
 X = [T.basis(rows[i]) for i in O]
-c = T.P.lstsq(X, [rows[i]["Ba"] - rows[i]["B0"] for i in O])
+def _normal_solve(X, y):
+    k = len(X[0])
+    G = mp.matrix(k, k)
+    b = mp.matrix(k, 1)
+    for row, yi in zip(X, y):
+        for i in range(k):
+            b[i] += row[i] * yi
+            for j in range(k):
+                G[i, j] += row[i] * row[j]
+    sol = mp.lu_solve(G, b)
+    return [sol[i] for i in range(k)]
+
+
+c = _normal_solve(X, [rows[i]["Ba"] - rows[i]["B0"] for i in O])
 t = [rows[i]["Ba"] - rows[i]["B0"] - mp.fsum(ci * x for ci, x in zip(c, T.basis(rows[i]))) for i in range(len(rows))]
 out = {}
 for sp in ("N", "Z"):

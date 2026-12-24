@@ -139,6 +139,23 @@
         "reviewed_at": "2026-12-07T18:40:34.893Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "New sorry-free QOU.Archimedean.spectral_decomposition_qvalue_genus_four in spectral-decomposition-qvalue.lean: shell-product collapse to the active factor when every other shell is non-embeddable or unchanged (Steps 2-3, part iv), genus_le_four_iff (for 2<=r<s coprime, (r-1)(s-1)<=8 iff (r,s) is one of the six labels; Step 4), degree_three_not_on_genus_four (Step 4/6, part v). Requires lean.ref repoint from spectral_decomposition_qvalue."
+      },
+      {
+        "field_hash": {
+          "md": "18d6745ef198",
+          "ts": "9a962394eee6",
+          "lean": "5d7383f2a283",
+          "lean_statement": "f882d97318fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-steward-verify-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T18:36:56.000Z",
+        "reviewed_sha": "1c90695a46b8868828ddd9107c7ed4c4874f91d7",
+        "notes": "Independently verified PR #18663 diff on spectral-decomposition-qvalue.md and -proof.md against QOU.Archimedean.spectral_decomposition_qvalue_genus_four in spectral-decomposition-qvalue.lean: the change updates only part (i)/Step 1 readout from z*M[0][0]+M[1][0] to the ruled second-row readout z*M[1][0]+M[1][1], leaving parts (iv)-(v) and Steps 2-4/6 (shell_product_collapse, genus_le_four_iff, degree_three_not_on_genus_four) unchanged and matching the existing authorNotes caveat."
       }
     ],
     "milnor-amalgamated-flow": [

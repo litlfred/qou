@@ -361,7 +361,10 @@ def _run_main():
     wb.add_data("odd_clean_even_drifts", odd_clean_even_drifts)
     wb.add_data("interleave_hypothesis_confirmed", both_confirmed)
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates D-ladder parity-split resummation at canonical proton anchor q_parameter.Q_MP",
+    })
     return 0
 
 
