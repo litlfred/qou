@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.Kesten.Banica
 import QOU.Transcendental.MathlibExt.Kesten.Group
+import QOU.Transcendental.MathlibExt.Kesten.HalfLine
 import QOU.Transcendental.MathlibExt.Kesten.SUq2
 
 /-!
@@ -15,8 +16,9 @@ set_option autoImplicit false
 
 namespace QOU.FluidDynamics
 
-open MathlibExt MathlibExt.WeightedGraph MathlibExt.CompactQuantumGroup
+open MathlibExt MathlibExt.WeightedGraph MathlibExt.PositiveHaarAlgebra
 open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2.SpinCorep
+open QOU.AlgebraicSubstrate.OqSU2.CompactQuantumGroup
 
 universe u v w
 
@@ -49,29 +51,28 @@ theorem kesten_amenability (𝕜 : Type*) [RCLike 𝕜] :
         (cayley w h0 hs).l2op 𝕜 x g = ∑ s ∈ w.support, (w s : 𝕜) * x (g * s)) ∧
       (‖(cayley w h0 hs).l2op 𝕜‖ = (w.sum fun _ n => n) ↔
         ∃ μ : Mean Γ, ∀ (s : Γ) (f : Γ → ℝ), Bdd f → μ.toFun (fun g => f (s * g)) = μ.toFun f)) ∧
-    (∀ (q : ℝ) (hq : 0 < q), ‖(halfLine q hq).l2op 𝕜‖ = 2 ∧ ((halfLine q hq).Amenable ↔ q = 1)) ∧
+    (∀ (q : ℝˣ) (hq : 0 < (q : ℝ)), ‖(halfLine q hq).l2op 𝕜‖ = 2 ∧ ((halfLine q hq).Amenable ↔ q = 1)) ∧
     (∀ (A : Type u) [Ring A] [StarRing A] [Bialgebra ℂ A] [StarModule ℂ A]
         (G : CompactQuantumGroup.{u, v, w} A) (ι : Type w) [Fintype ι] [DecidableEq ι]
-        (U : UnitaryCorep A ι) (hχ : star U.character = U.character), Generates U →
+        (U : UnitaryCorep ℂ A ι) (hχ : star U.character = U.character), Generates U →
       (G.Coamenable ↔ ‖(G.fusionGraph hχ).l2op 𝕜‖ = Fintype.card ι) ∧
       (Fintype.card ι = 2 → ∀ e : G.Irr ≃ ℕ, (∀ a b, (G.fusionGraph hχ).N a b =
         if e a = e b + 1 ∨ e b = e a + 1 then 1 else 0) → G.Coamenable)) ∧
-    (∀ Q : GenericReal, ∃ (G : CompactQuantumGroup.{0, 0, 0} (OqSU2 ℂ (SUq2.qC Q)))
-        (U : UnitaryCorep (OqSU2 ℂ (SUq2.qC Q)) (Fin 2)) (hχ : star U.character = U.character)
-        (e : G.Irr ≃ ℕ), G.haar = QOU.AlgebraicSubstrate.OqSU2.haarState (SUq2.qC Q) ∧
+    (∀ Q : GenericReal, ∃ (G : CompactQuantumGroup.{0, 0, 0} (OqSU2 ℂ (SUq2.param Q).q))
+        (U : UnitaryCorep ℂ (OqSU2 ℂ (SUq2.param Q).q) (Fin 2)) (hχ : star U.character = U.character)
+        (e : G.Irr ≃ ℕ), G.haar = QOU.AlgebraicSubstrate.OqSU2.haarState (SUq2.param Q).q ∧
       (∀ a, Fintype.card (G.J a) = e a + 1) ∧ (∀ a, e a = 1 → G.chi a = U.character) ∧
       Generates U ∧
       (∀ a b, (G.fusionGraph hχ).N a b = if e a = e b + 1 ∨ e b = e a + 1 then 1 else 0) ∧
       ‖(G.fusionGraph hχ).l2op 𝕜‖ = 2 ∧ G.Coamenable) :=
-  ⟨fun _ _ _ G => ⟨⟨G.isLUB_quotients, G.norm_le_D⟩, G.norm_eq_iff,
-      G.norm_eq_iff.trans amenable_iff_mean⟩,
-    fun _ _ _ _ _ _ hgen => ⟨cayley_l2op_apply, kesten_group hgen⟩,
+  ⟨fun _ _ _ G => ⟨G.kesten_norm.1, G.kesten_norm.2, G.kesten_norm.2.trans amenable_iff_mean⟩,
+    fun _ _ _ _ _ _ hgen => kesten_group hgen,
     fun _ hq => ⟨halfLine_norm 𝕜 hq, halfLine_amenable_iff hq⟩,
     fun _ _ _ _ _ G _ _ _ _ hχ hU => ⟨G.banica 𝕜 hU hχ,
       fun h2 e he => G.coamenable_of_halfLine hU hχ h2 e he⟩,
-    fun Q => ⟨SUq2.suq2 Q, SUq2.spin Q 1, SUq2.star_character Q, Equiv.refl ℕ, rfl,
+    fun Q => ⟨SUq2.suq2 Q, spin (SUq2.param Q) 1, star_character _, Equiv.refl ℕ, rfl,
       fun a => Fintype.card_fin _, fun a ha => by
         change (a : ℕ) = (1 : ℕ) at ha; subst ha; rfl,
-      SUq2.generates Q, SUq2.suq2_fusion Q, SUq2.suq2_norm Q 𝕜, SUq2.suq2_coamenable Q⟩⟩
+      generates _, fusion _ _ _ _, SUq2.suq2_norm Q 𝕜, coamenable _ _ _ _⟩⟩
 
 end QOU.FluidDynamics

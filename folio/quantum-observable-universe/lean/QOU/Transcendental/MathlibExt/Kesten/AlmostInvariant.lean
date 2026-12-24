@@ -29,6 +29,8 @@ open Finset TensorProduct Coalgebra MathlibExt.CompactQuantum
 
 namespace MathlibExt.CompactQuantumGroup
 
+open PositiveHaarAlgebra
+
 universe u v w
 
 variable {A : Type u} [Ring A] [StarRing A] [Bialgebra ℂ A] [StarModule ℂ A]
@@ -37,7 +39,7 @@ variable {G : CompactQuantumGroup.{u, v, w} A}
 /-- If `L²` has almost invariant vectors for a corepresentation that generates `A`, every
 *-representation of `A` is bounded by the regular one. -/
 theorem norm_le_norm_lam (V : G.GNS) {ι : Type w} [Fintype ι] [DecidableEq ι]
-    {u : UnitaryCorep A ι} (hu : Generates u) (h : ∀ δ > 0, ∃ x : A, x ≠ 0 ∧
+    {u : UnitaryCorep ℂ A ι} (hu : Generates u) (h : ∀ δ > 0, ∃ x : A, x ≠ 0 ∧
       Fintype.card ι * G.nsq x - G.re x (u.character * x) ≤ δ * G.nsq x)
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (a : A) : ‖π a‖ ≤ ‖V.lam a‖ := by
