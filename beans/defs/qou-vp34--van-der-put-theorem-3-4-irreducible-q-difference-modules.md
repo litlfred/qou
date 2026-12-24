@@ -27,3 +27,5 @@ first edge of the Newton polygon, with a geometric majorant. No scored value use
 - [ ] E(c1 z^{t/n}) and E(c2 z^{t/n}) are isomorphic if and only if c1^n = c2^n, for |q|^{1/n} < |c| <= 1
 - [ ] Every irreducible q-difference module is one of them
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+PR #18838 (head 1f3537d090), handed to the merge steward 2026-12-24. All checks passed.

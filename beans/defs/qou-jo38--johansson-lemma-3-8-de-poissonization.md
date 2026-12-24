@@ -25,3 +25,5 @@ Only the lemma; the open rate statement of qou-k5r5 stays open.
 - [ ] No sorry, standard axioms only, ratchets clean, merged
 
 2026-12-24: proved; it imports a file of PR 18606, so its pull request opens after that one merges.
+
+PR #18816 (head 0f002adc52), handed to the merge steward 2026-12-24. All checks passed.
