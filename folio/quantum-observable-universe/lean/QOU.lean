@@ -1231,6 +1231,7 @@ import QOU.Transcendental.BraidsAndKnots.BraidVolume.Step
 import QOU.Transcendental.BraidsAndKnots.BraidVolume.TwoStrands
 import QOU.Transcendental.BraidsAndKnots.BraidVolume.Values
 import QOU.Transcendental.BraidsAndKnots.BraidVolume.NotLinear
+import QOU.Transcendental.BraidsAndKnots.BraidVolume.HopfBinding
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanFree
 import QOU.Transcendental.MathlibExt.LinkVolume.IdealLowerBound
 import QOU.Transcendental.MathlibExt.LinkVolume.LeOfReps
