@@ -15,7 +15,7 @@ COMP = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate"), os.path.join(COMP, "..", "tools", "qou-substrate", "python")]
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 import tetrahedral_3d_simplicial_binding as T  # noqa: E402
 from coulomb_energy import coulomb_energy_mev  # noqa: E402
 from q_parameter import q_at  # noqa: E402

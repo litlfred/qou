@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/kesten-amenability",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/kesten-amenability"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b4a67cf6c65f",
+          "ts": "a79b00ef0d2f",
+          "lean": "6a70cc168a8c",
+          "lean_statement": "3e1ee4ddea41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e5d072cb73ac14e93e4f4bbe85dd1498ff455c90",
+        "evidence": "Independent reading 2026-12-23 (thread of the spectral-unit fix) and author's reading: the seven clauses of kesten_amenability cover parts 1 to 6 (LUB of Rayleigh quotients, norm = D iff amenable iff reversible mean, groups, half-line, Banica's theorem, SU_q(2)); hypotheses agree, nothing vacuous; the narrative steps match norm_le_iff, amenable_iff_mean, kesten_group, halfLine lemmas, coamenable_of_norm and norm_of_coamenable, SUq2."
+      }
+    ]
+  }
+}

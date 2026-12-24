@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-knot-indexed-convolution-grid-hoefsmit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:knot-indexed-convolution-grid-hoefsmit",
+  "kind": "proof",
+  "title": "Proof that the Hoefsmit pairing has placement depth 0",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid-hoefsmit",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "cites": [
+    "references/hoefsmit1974"
+  ],
+  "text": "knot-indexed-convolution-grid-hoefsmit-proof.md",
+  "provenance": "authored"
+}

@@ -70,14 +70,17 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]
                         / "tools" / "qou-substrate" / "python"))
 from qou_substrate.witness import _q0_value_for_anchor as _q0_for  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
+
+from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
+from q_parameter import q_at as _q_at  # noqa: E402
 
 ANCHORS = {
-    "proton": mp.mpf("1.10997858275138080759166909561076887987449912187357873607281"),
+    "proton": _q_at(85),
     "muon": mp.mpf(_q0_for("muon")),
 }
-M_E = mp.mpf("0.51099895069")
-Q_CODATA = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
+M_E = M_E_MEV
+Q_CODATA = mp.mpf(str(Q_BETA_MEV))
 
 
 def substrate(q: mp.mpf) -> dict:
@@ -129,7 +132,7 @@ def main() -> int:
         d_swap = dev((s["z_D"] - 1) * h / 2)
         d_odd = dev((s["z_D"] - 1) * h / 2 - h**2 / 4)
         ok &= d_odd < d_swap / 10
-        ok &= d_odd > mp.mpf("0.01")      # and it is still ~3 %, NOT a closure
+        ok &= d_odd > (mp.mpf(1) / mp.mpf(100))      # and it is still ~3 %, NOT a closure
 
     print("IDENTITY: c_2 + 1 = (F_required - F_N2) / (F_N1 * u^2)   [exact]")
     print("  => the c_k coordinates magnify F-errors by 1/u^k, a FIXED factor")

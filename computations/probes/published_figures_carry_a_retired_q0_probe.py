@@ -94,13 +94,14 @@ sys.path.insert(0, str(COMP / "substrate"))
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(85)
 
 Q_RETIRED = "1.1099785955541805752815940796095093779932822799587"
-Q_PROTON = "1.1099785827513808075916690956107688798744991218736"
-Q_MUON = ("1.10997859564273904668179512938000175270006556102901"
-          "1556974045769999095")
+Q_PROTON = Q_50_DIGIT_STR
+Q_MUON = mp.nstr(q_muon_at(90), 70, strip_zeros=True)
 
 
 def qint(n, q):

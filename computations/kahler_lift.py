@@ -329,14 +329,15 @@ if __name__ == "__main__":
     # Level 0 (no lift)
     V_a_0 = a_lift["V0"]
     V_f_0 = f_lift["V0"]
+    z_markov = 1.0 / (math.sqrt(Q0) + 1.0 / math.sqrt(Q0))
     for pair_mode in ["adjacent", "full"]:
         print(f"\n--- pair_mode = {pair_mode} ---")
         # canonical unchanged (computed separately)
         # Tower contribution at level 1 with different lifts
         for lift_name, V_a_lift, V_f_lift in [
                 ("Markov-stab (z·V)",
-                 [0.499320 * v for v in V_a_0],
-                 [0.499320 * v for v in V_f_0]),
+                 [z_markov * v for v in V_a_0],
+                 [z_markov * v for v in V_f_0]),
                 ("Kähler-1st (V+ℏq·qdV/dq)",
                  a_lift["V1"], f_lift["V1"]),
                 ("Kähler-2nd (+ℏq²·(q²d²+qdV)/2)",
@@ -364,8 +365,8 @@ if __name__ == "__main__":
           f"{'B_total':>10}{'|Δm/m|%':>10}{'ε':>12}")
     for lift_name, V_a_lift, V_f_lift, eps_order in [
             ("Markov-stab (z·V)",
-             [0.499320 * v for v in V_a_0],
-             [0.499320 * v for v in V_f_0], 3),
+             [z_markov * v for v in V_a_0],
+             [z_markov * v for v in V_f_0], 3),
             ("Kähler-1st (V+ℏq·qdV/dq)",
              a_lift["V1"], f_lift["V1"], 4),
             ("Kähler-2nd (+ℏq²·(q²d²+qdV)/2)",

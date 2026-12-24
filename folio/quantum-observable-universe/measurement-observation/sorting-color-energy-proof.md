@@ -1,4 +1,4 @@
-**Proof.** The energy of one sort is the
+The energy of one sort is the
 [sorting energy](#def:sorting-color-energy-gap), defined as the gap
 between the eigenvalue $q$ of the symmetric (ordered) channel and the
 eigenvalue $-q^{-1}$ of the antisymmetric (disordered) channel.  The

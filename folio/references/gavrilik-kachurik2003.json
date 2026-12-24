@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gavrilik-kachurik2003",
+  "type": "article",
+  "title": "Linking the parameters of diquark-quark model to the Cabibbo angle",
+  "author": [
+    {
+      "family": "Gavrilik",
+      "given": "A. M."
+    },
+    {
+      "family": "Kachurik",
+      "given": "I. I."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-ph/0301020",
+  "note": "VERIFIED 2026-12-18 by web search (SM-conditional S2 dossier docs/audits/2026-12-18-sm-conditional-vud-ga.md): title, authors and arXiv id hep-ph/0301020 (January 2003) from the arXiv abstract page; no journal reference listed. Deformation parameter a primitive 14th root of unity, Cabibbo angle pi over 14. Light ingest: abstract and setup read."
+}

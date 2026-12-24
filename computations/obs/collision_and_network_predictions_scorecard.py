@@ -606,7 +606,7 @@ def main() -> int:
                     "Sn_5He_unc_MeV": fmt(sn_5he_unc_mev, dps=OUT_DPS),
                     "Sp_5Li_AME2020_MeV": fmt(sp_5li_mev, dps=OUT_DPS),
                     "Sp_5Li_unc_MeV": fmt(sp_5li_unc_mev, dps=OUT_DPS),
-                    "lean_theorem": "QOU.Optimization.FusionResonance.tait_five_gap",
+                    "lean_theorem": "ToricConicOpt.FusionResonance.tait_five_gap",
                 },
                 "mass8_gap": {
                     "n_tait_8": n_tait(8),
@@ -616,7 +616,7 @@ def main() -> int:
                     "Q_alpha_8Be_AME2020_MeV": fmt(q_alpha_8be_mev, dps=OUT_DPS),
                     "Q_alpha_8Be_unc_MeV": fmt(q_alpha_8be_unc_mev, dps=OUT_DPS),
                     "B_minus_2Balpha_MeV": fmt(b_2alpha_8be_mev, dps=OUT_DPS),
-                    "lean_theorem": "QOU.Optimization.FusionResonance.tait_eight_gap",
+                    "lean_theorem": "ToricConicOpt.FusionResonance.tait_eight_gap",
                 },
                 "li6_excess": {
                     "n_tait_6": n_tait(6),
@@ -626,7 +626,7 @@ def main() -> int:
                     "bound_predicted": True,
                     "Sd_6Li_AME2020_MeV": fmt(sd_6li_mev, dps=OUT_DPS),
                     "Sd_6Li_unc_MeV": fmt(sd_6li_unc_mev, dps=OUT_DPS),
-                    "lean_theorem": "QOU.Optimization.FusionResonance.tait_six",
+                    "lean_theorem": "ToricConicOpt.FusionResonance.tait_six",
                 },
                 "twelve_fuel_reactions": {
                     "n_reactions": len(PREREGISTERED_FUSION_REACTIONS),
@@ -637,7 +637,7 @@ def main() -> int:
                     "spearman_tait_vs_AME": fmt(rho_spearman_tait, dps=OUT_DPS),
                     "spearman_chain_vs_AME": fmt(rho_spearman_chain, dps=OUT_DPS),
                     "reactions": reaction_rows,
-                    "lean_theorem": "QOU.Optimization.FusionResonance.taitQ_table",
+                    "lean_theorem": "ToricConicOpt.FusionResonance.taitQ_table",
                 },
                 "dd_mirror_branch_splitting": {
                     "Q_dd_to_tp_AME2020_MeV": fmt(q_dd_tp_ame, dps=OUT_DPS),
@@ -653,7 +653,7 @@ def main() -> int:
                     "delta_Q_dd_mirror_sphere_MeV": fmt(dq_dd_mirror_sphere_mev, dps=OUT_DPS),
                     "mirror_ratio_3He3He_tt_over_dd_pred": "2",
                     "mirror_ratio_3He3He_tt_over_dd_AME": fmt(mirror_33_over_dd_ame, dps=OUT_DPS),
-                    "lean_theorem": "QOU.Optimization.FusionResonance.gap_branch_symm",
+                    "lean_theorem": "ToricConicOpt.FusionResonance.gap_branch_symm",
                 },
             },
         )

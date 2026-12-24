@@ -26,8 +26,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(max(60, mp.mp.dps))
 T0 = time.monotonic()
 q = sp.Symbol("q", positive=True)
 h = q - 1 / q

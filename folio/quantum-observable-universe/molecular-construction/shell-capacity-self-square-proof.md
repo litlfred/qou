@@ -1,6 +1,6 @@
-The sub-shells of shell $n$ have sizes $1, 3, 5, \ldots, 2n-1$, and odd numbers stack into squares: an $n \times n$ square of cells becomes an $(n+1)\times(n+1)$ square when we add an L-shaped border of $2n+1$ cells. The orbital count $n^2$ is this picture, the capacity $2n^2$ is the same count with each orbital holding two spin states, and the $q$-integers carry the identical bookkeeping before $q$ is set to $1$.
+The sub-shells of shell $n$ have sizes $1, 3, 5, \ldots, 2n-1$, and odd numbers stack into squares: an $n \times n$ square of cells becomes an $(n+1)\times(n+1)$ square when an L-shaped border of $2n+1$ cells is added. The orbital count $n^2$ is this picture, the capacity $2n^2$ is the same count with each orbital holding two spin states, and the $q$-integers carry the identical bookkeeping before $q$ is set to $1$.
 
-**Orbital count.** We argue by induction on $n$. For $n = 0$ the sum is empty and equals $0 = 0^2$. If $\sum_{\ell=0}^{n-1}(2\ell+1) = n^2$, then adding the next sub-shell $\ell = n$ gives
+**Orbital count.** The argument is by induction on $n$. For $n = 0$ the sum is empty and equals $0 = 0^2$. If $\sum_{\ell=0}^{n-1}(2\ell+1) = n^2$, then adding the next sub-shell $\ell = n$ gives
 $$
   n^2 + (2n+1) \;=\; (n+1)^2 ,
 $$
@@ -18,7 +18,7 @@ and each monomial equals $1$ at $q = 1$, so $[m]_1 = m$. With $q = e^{t}$ this i
 $$
   S(n)^2 \;=\; \sum_{\ell=0}^{n-1} x^{\,n-1-\ell}\, S(2\ell+1),
 $$
-a statement about polynomials in $x$ that makes sense in every commutative ring. We prove it by induction on $n$; for $n = 0$ both sides are $0$. Passing from $n$ to $n+1$ multiplies every old term on the right by $x$ and adds the new term $S(2n+1)$, so by the induction hypothesis the right side becomes $x\,S(n)^2 + S(2n+1)$. On the left, $S(n+1) = S(n) + x^{n}$. Splitting $S(2n+1) = S(n) + x^{n}S(n+1)$ into its first $n$ and last $n+1$ terms, the two sides differ by
+a statement about polynomials in $x$ that makes sense in every commutative ring. It is proved by induction on $n$; for $n = 0$ both sides are $0$. Passing from $n$ to $n+1$ multiplies every old term on the right by $x$ and adds the new term $S(2n+1)$, so by the induction hypothesis the right side becomes $x\,S(n)^2 + S(2n+1)$. On the left, $S(n+1) = S(n) + x^{n}$. Splitting $S(2n+1) = S(n) + x^{n}S(n+1)$ into its first $n$ and last $n+1$ terms, the two sides differ by
 $$
   S(n)\bigl((1-x)\,S(n) - (1 - x^{n})\bigr),
 $$

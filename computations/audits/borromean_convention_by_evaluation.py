@@ -58,6 +58,13 @@ No float64: mpmath at the module default dps; values compared as mpf.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import subprocess
 import sys
@@ -112,7 +119,8 @@ out = {"file": rel, "symbol": sym}
 try:
     from mpmath import mp
     from qou_substrate.constants import Q_50_DIGIT_STR
-    mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(60)
     q0 = mp.mpf(Q_50_DIGIT_STR)
     import importlib.util
     p = Path(root) / rel
@@ -156,9 +164,9 @@ def main() -> int:
     reg = json.loads(REGISTRY.read_text())
     ref = {c["id"]: c.get("value_at_beta_bor") for c in reg["conventions"]}
     from mpmath import mp
-    mp.dps = 60
-    refC, refD = mp.mpf(ref["C"]), mp.mpf(ref["D"])
-    tol = mp.mpf("1e-12")
+    with mp.workdps(max(60, mp.dps)):
+        refC, refD = mp.mpf(ref["C"]), mp.mpf(ref["D"])
+        tol = mp.mpf("1e-12")
 
     worker = Path(ROOT / "computations/audits/_borromean_conv_worker.py")
     worker.write_text(WORKER)
@@ -203,7 +211,7 @@ def main() -> int:
     print("\ntally:", tally)
 
     out = ROOT / "computations/audits/borromean-convention-by-evaluation.json"
-    out.write_text(json.dumps({
+    atomic_write_json(out, {
         "schema": "borromean-convention-by-evaluation/v1",
         "bean": "qou-yk03",
         "reference_values": {"C": str(refC), "D": str(refD)},
@@ -219,7 +227,7 @@ def main() -> int:
                   "discovery.exempt, which is a registry edit, not a source one.",
         "tally": tally,
         "rows": rows,
-    }, indent=2) + "\n")
+    }, indent=2, ensure_ascii=True)
     print(f"wrote {out.relative_to(ROOT)}")
     return 0
 

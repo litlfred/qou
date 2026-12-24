@@ -29,12 +29,12 @@ the hypothesis) and proves two structural consequences:
 Standard reference recurrence (Rogers–Szegő):
 `H_{n+1}(t;q) = (1+t)·H_n(t;q) − (1−q^n)·t·H_{n−1}(t;q)`.
 
-Ground ring: a generic field (the family is **fibre-level / q-formal**, §7c — no archimedean
-evaluation). The recurrence is the conjectural/definitional input; the consequences are derived. -/
+Ground ring: a generic commutative ring (the family is **fibre-level / q-formal**, §7c — no
+archimedean evaluation, and no division: the recurrence and its consequences are ring identities). The recurrence is the conjectural/definitional input; the consequences are derived. -/
 
 namespace BindingQHermiteOscillator
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **The Rogers–Szegő / continuous q-Hermite three-term recurrence, as a class.** `H n` is the
 `n`-th polynomial value `H_n(t;q)`; the field is the standard recurrence (shifted to avoid `n−1`):

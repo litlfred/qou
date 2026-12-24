@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b91d46772798",
+          "ts": "1eb858ac4f01",
+          "lean": "1bf6a984afb4",
+          "lean_statement": "b37a386711c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:30:02.684Z",
+        "reviewed_sha": "9fc2b56d460c8d7d54c2b333b591d8e97f04d7a4",
+        "notes": "Statement matches DiracCoulombReduction.first_order_hamiltonian exactly. Checked by hand: (sigma.p)^2 = P^2; sandwich = sum p_a V p_a + SO via p_aVp_b - p_bVp_a = d_a p_b - d_b p_a; Darwin 2 p V p = p^2 V + V p^2 - e; H_1 = V + jP^2 - 2kP^2(V + jP^2) + 2k SVS after the k^2 term vanishes; with Omega = 1 + kP^2, Omega H_1 = V + jP^2 + kVP^2 - kjP^4 - k sum e + 2k SO = H Omega (P^2V: -2k + k + k = 0; P^4: -2kj + kj both sides). Proof follows the Lean route. Physical reading labelled; FW terms checked (-p^4/(8m^3c^2), hbar^2 Lap V/(8m^2c^2), hbar sigma.(grad V x p)/(4m^2c^2) using sigma_0 sigma_1 = i sigma_2). No measured value. Nit: 'the large-component equation with its remainder dropped' holds under the dictionary T = c sigma.p, j = c^2 u, 2k = c^2 u^2; stating it would help."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T14:30:02.684Z"
+}

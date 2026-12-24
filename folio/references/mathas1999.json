@@ -5,9 +5,9 @@
     "docId": "hecke-alg",
     "dir": "library/hecke-alg",
     "pdf": "library/hecke-alg/hecke_alg.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 78,
-    "sections": 1
+    "sections": 78
   },
   "note": "PDF library/hecke-alg/ — the copy's own title page drops the 'Iwahori-' prefix this entry carries ('Hecke algebras and Schur algebras of the symmetric group'), which is why a title match does not join them.",
   "type": "book",

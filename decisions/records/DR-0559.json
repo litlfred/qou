@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L716",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L716"
+      "ref": "docs/coordination/owner-rulings.md#L913",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L913"
     }
   ],
   "effects": [
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 716"
+      "note": "from owner-rulings.md line 913"
     }
   ],
   "summary": "Bond words may use only the two junction vertices V(1), V(2) (option 2 of the bond-letter comparison); ¹⁴C moves to the T3 graph (option 4)",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L716",
+  "targetLabel": "docs/coordination/owner-rulings.md#L913",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,10 +3,10 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:cal2-carrier-stokes-relation",
   title:
-    "The CAL-2 carrier $\\mathrm{Vol}(4_1)/\\hbar_q^{2}$ and the Stokes form $\\mathrm{Vol}(4_1)\\,q/(\\ln q)^{2}$",
+    "The $\\mathrm{Cal}_q$ carrier $\\mathrm{Vol}(4_1)/\\hbar_q^{2}$ and the Stokes form $\\mathrm{Vol}(4_1)\\,q/(\\ln q)^{2}$",
   interprets: "rem:calibration-inputs",
   uses: ["rem:calibration-inputs", "def:aether-parameter"],
-  tags: ["cal-2", "muon", "stokes", "figure-eight", "bernoulli", "open-derivation"],
+  tags: ["cal-q", "muon", "stokes", "figure-eight", "bernoulli", "open-derivation"],
   authorNotes: [
     {
       kind: "note",

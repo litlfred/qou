@@ -103,7 +103,6 @@ class more than `r'` when `a, b` are `r`-inequivalent, and the same number other
 theorem card_quot_of_key [Finite α] {r' : Setoid α} (hle : ∀ z w, r z w → r' z w)
     (hab : r' a b) (hkey : ∀ z w, r' z w → key r a b z = key r a b w) :
     Nat.card (Quotient r) = Nat.card (Quotient r') + if r a b then 0 else 1 := by
-  classical
   let kbar : Quotient r' → Quotient r := Quotient.lift (key r a b) hkey
   have hkbar : ∀ z, kbar ⟦z⟧ = key r a b z := fun _ => rfl
   have hinj : Function.Injective kbar := by
@@ -195,7 +194,6 @@ theorem numCycles_one : numCycles (1 : Perm α) = Nat.card α := by
 /-- Merging step: `a, b` in different cycles of `π` lie in one cycle of `swap a b * π`. -/
 theorem sameCycle_swap_mul_of_not {π : Perm α} {a b : α} (h : ¬ SameCycle π a b) :
     SameCycle (swap a b * π) a b := by
-  classical
   have hex : ∃ k, 0 < k ∧ (π ^ k) b = b :=
     ⟨orderOf π, orderOf_pos π, by rw [pow_orderOf_eq_one]; rfl⟩
   have hk0 : 0 < Nat.find hex := (Nat.find_spec hex).1
@@ -224,7 +222,6 @@ theorem sameCycle_swap_mul_of_not {π : Perm α} {a b : α} (h : ¬ SameCycle π
 /-- Splitting step: `a ≠ b` in one cycle of `π` lie in different cycles of `swap a b * π`. -/
 theorem not_sameCycle_swap_mul_of_sameCycle {π : Perm α} {a b : α} (hne : a ≠ b)
     (h : SameCycle π a b) : ¬ SameCycle (swap a b * π) a b := by
-  classical
   have hex : ∃ n, (π ^ n) a = b := by
     obtain ⟨i, hi⟩ := h
     refine ⟨(i % (orderOf π : ℤ)).toNat, ?_⟩

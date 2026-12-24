@@ -104,7 +104,7 @@ theorem exists_tl_idempotent {q δ : K} (hq : IsUnit q) (hδ : δ = -(q + Ring.i
     convert hcomp using 1
     funext u u'
     exact coeff_ofCoeff _ u u'
-  exact (isComod_iff_exists hq hδ hp (N b') (N b) (fun k _ => hg k) _).1 hcomod
+  exact (isComod_iff_exists hq hδ hp (N b') (N b) _).1 hcomod
 
 /-! ## Non-vacuity over `ℚ` at `q = 2` -/
 

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lieb-narnhofer1975",
+  "type": "article-journal",
+  "title": "The Thermodynamic Limit for Jellium",
+  "author": [
+    {
+      "family": "Lieb",
+      "given": "Elliott H."
+    },
+    {
+      "family": "Narnhofer",
+      "given": "Heide"
+    }
+  ],
+  "container-title": "Journal of Statistical Physics",
+  "volume": "12",
+  "issue": "4",
+  "page": "291-310",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01012066",
+  "note": "Existence of the thermodynamic limit for jellium (point charges in a uniform neutralising background). Background for the A^(-2/3) Madelung coefficient in prop:fcc-site-sum-ball-limit."
+}

@@ -103,7 +103,10 @@ def main():
     wb.add_data("combinations", hits)
     wb.add_data("forced_unique", forced)
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "enumerates dimensionless combinations of {1/(4*pi), b1=8, g=4, P=2}; no q0 dependence",
+    })
     return 0
 
 

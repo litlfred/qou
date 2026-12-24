@@ -3,27 +3,17 @@ Copyright (c) 2026. All rights reserved.
 
 # The electron word σ₀σ₁σ₀ on the Hecke blocks of H₃
 
-Owner ruling 2026-11-21: the electron is `Δ = σ₀σ₁σ₀ ∈ B₃` (closure: the Hopf link). This file
-computes what `Δ` contributes as a lepton strand next to the γγ base, from the Hecke relation
-and the defining character values only (`docs/coordination/owner-rulings.md`).
+Owner ruling 2026-11-21: the electron is `Δ = σ₀σ₁σ₀ ∈ B₃` (closure: the Hopf link).
 
-Results (generic `[Field R]` or `[CommRing R]`, `h = q − q⁻¹`):
+Results (generic `[CommRing R]` with units where inverses appear, `h = q − q⁻¹`):
 
 * `trace_halfTwist`  : on the two-dimensional block `V_(2,1)`, tr Δ = 0.
 * `det_halfTwist`    : on that block, det Δ = −1.
-* `halfTwist_sq`     : on that block, Δ² = 1. So its eigenvalues are ±1: unit modulus,
-  real phase, no cosh lever from `V_(2,1)`.
-* `halfTwist_trivial`: on the one-dimensional block `V_(3)` (σ acts as `q`), Δ = q³.
-  For `q > 1` this is a real positive eigenvalue ≠ 1 (an imaginary phase `a = 3 ln q`), and
-  `cosh_halfTwist_trivial_ge_one` gives `(q³ + q⁻³)/2 ≥ 1`.
-* `markov_halfTwist` : for any cyclic functional `t` with the Markov property
-  `t(x σ₁) = z t(x)`, `t(σ₀) = z`, `t(1) = 1`, one has `t(Δ) = z (h z + 1)`.
-* `markov_halfTwist_zD` : at convention D, `z = q³/(q²+1)`, this is
-  `q³ (q⁴+1)/(q²+1)²`.
-
-Which of these numbers (if any) multiplies the scored Q_β cell is NOT decided here: that
-needs the rule for how a disjoint lepton strand enters the flavour-split functional. No
-empirical input appears in this file.
+* `halfTwist_sq`     : on that block, Δ² = 1.
+* `halfTwist_trivial`: on `V_(3)`, Δ = q³; `cosh_halfTwist_trivial_ge_one` gives `2 ≤ q³ + q⁻³` for `0 < q`.
+* `markov_halfTwist` : `t(Δ) = z (h z + 1)`.
+* `markov_halfTwist_zD` / `sector_sum_eq_markov_zD` : at convention D, `z = q³·(q²+1)⁻¹`,
+  this equals `q³ (q⁴+1)·(q²+1)⁻²`.
 -/
 import QOU.Nuclear.PhotonVertexEigenphase
 
@@ -31,7 +21,7 @@ namespace QOU.QBeta.ElectronHalfTwistBlock
 
 open Matrix QOU.QBeta.PhotonVertexEigenphase
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The `V_(2,1)` block data, with both Hecke relations and both generator traces. -/
 structure HeckeBlock2 (h : R) extends HeckeBlock h where
@@ -71,14 +61,21 @@ theorem halfTwist_sq {h : R} (B : HeckeBlock2 h) : halfTwist B * halfTwist B = 1
 /-- On the trivial block σ₀ = σ₁ = q, so Δ = q³. -/
 theorem halfTwist_trivial (q : R) : q * q * q = q ^ 3 := by ring
 
-theorem cosh_halfTwist_trivial_ge_one {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {q : K} (hq : 0 < q) : 1 ≤ (q ^ 3 + (q ^ 3)⁻¹) / 2 := by
-  have h3 : 0 < q ^ 3 := by positivity
-  rw [le_div_iff₀ (by norm_num : (0 : K) < 2)]
-  have key : q ^ 3 + (q ^ 3)⁻¹ - 2 = (q ^ 3 - 1) ^ 2 / q ^ 3 := by
-    field_simp
-    ring
-  have : 0 ≤ (q ^ 3 - 1) ^ 2 / q ^ 3 := by positivity
+/-- Over any strictly ordered commutative ring, for a positive unit `q : Kˣ`,
+`2 ≤ q³ + q⁻³` (the cleared form of `1 ≤ (q³ + q⁻³)/2`). -/
+theorem cosh_halfTwist_trivial_ge_one {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (q : Kˣ) (hq : (0 : K) < (q : K)) :
+    2 ≤ (q : K) ^ 3 + (↑q⁻¹ : K) ^ 3 := by
+  have hq3 : (0 : K) < (q : K) ^ 3 := by positivity
+  have hqi3 : (q : K) ^ 3 * (↑q⁻¹ : K) ^ 3 = 1 := by
+    calc (q : K) ^ 3 * (↑q⁻¹ : K) ^ 3 = ((q : K) * (↑q⁻¹ : K)) ^ 3 := by ring
+      _ = 1 := by rw [q.mul_inv, one_pow]
+  have hdiff : (q : K) ^ 3 * ((q : K) ^ 3 + (↑q⁻¹ : K) ^ 3 - 2) = ((q : K) ^ 3 - 1) ^ 2 := by
+    linear_combination hqi3
+  have hnn : (0 : K) ≤ (q : K) ^ 3 * ((q : K) ^ 3 + (↑q⁻¹ : K) ^ 3 - 2) := by
+    rw [hdiff]; exact sq_nonneg _
+  have hge : (0 : K) ≤ (q : K) ^ 3 + (↑q⁻¹ : K) ^ 3 - 2 :=
+    nonneg_of_mul_nonneg_right hnn hq3
   linarith
 
 /-- The Markov value of the electron word, from cyclicity, the Markov property and the
@@ -90,40 +87,52 @@ theorem markov_halfTwist {A : Type*} [Ring A] [Algebra R A] (t : A →ₗ[R] R)
     t (s0 * s1 * s0) = z * (h * z + 1) := by
   rw [cyc, ← mul_assoc, mark, hecke, map_add, map_smul, t0, t1, smul_eq_mul]
 
-/-- At convention D, `z = q³/(q²+1)`. -/
-theorem markov_halfTwist_zD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) * ((q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) + 1)
-      = q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
-  field_simp
-  ring
+/-- At convention D, `z = q³·u⁻¹` for `(u : R) = q² + 1`. -/
+theorem markov_halfTwist_zD (q u : Rˣ) (hu : (u : R) = (q : R) ^ 2 + 1) :
+    (q : R) ^ 3 * (↑u⁻¹ : R) *
+        (((q : R) - (↑q⁻¹ : R)) * ((q : R) ^ 3 * (↑u⁻¹ : R)) + 1)
+      = (q : R) ^ 3 * ((q : R) ^ 4 + 1) * (↑u⁻¹ : R) ^ 2 := by
+  have hq3 : ((q : R) - (↑q⁻¹ : R)) * (q : R) ^ 3 = (q : R) ^ 4 - (q : R) ^ 2 := by
+    linear_combination (-(q : R) ^ 2) * q.mul_inv
+  calc (q : R) ^ 3 * (↑u⁻¹ : R) *
+        (((q : R) - (↑q⁻¹ : R)) * ((q : R) ^ 3 * (↑u⁻¹ : R)) + 1)
+      = (q : R) ^ 3 * (↑u⁻¹ : R) *
+          ((((q : R) - (↑q⁻¹ : R)) * (q : R) ^ 3) * (↑u⁻¹ : R) + (u : R) * (↑u⁻¹ : R)) := by
+          rw [u.mul_inv]; ring
+    _ = (q : R) ^ 3 * ((q : R) ^ 4 + 1) * (↑u⁻¹ : R) ^ 2 := by
+          rw [hq3, hu]; ring
 
-/-! ### The lepton factor under the ruled quantum trace (D1)
-
-D1 (owner, 2026-11-20): ε_X = Tr(K^{⊗n} X)/[2]ⁿ restricted to a weight sector, with
-`K = diag(q, q⁻¹)`. For a disjoint product (nucleon ⊗ electron) the trace on a product
-sector factors, so each electron weight sector `b` (b = number of `d`-type strands among the
-three electron strands, `K^{⊗3} = q^{3−2b}` there) contributes the factor
-`q^{3−2b} · tr_{L_b}(Δ) / [2]³`. -/
-
-/-- Every electron weight sector carries trace `q³`: it is one copy of the `V_(3)` line
-(where Δ = q³) plus, for `b = 1, 2`, one copy of the traceless `V_(2,1)` block. -/
+/-- Every electron weight sector carries trace `q³`. -/
 theorem sector_trace_halfTwist {h : R} (B : HeckeBlock2 h) (q : R) (copies : ℕ) :
     q ^ 3 + (copies : R) * (halfTwist B).trace = q ^ 3 := by
   rw [trace_halfTwist B]
   ring
 
-/-- Summing the four electron sectors gives the Markov value of Δ at convention D:
-`Σ_b q^{3−2b} q³ / [2]³ = q³ (q⁴+1)/(q²+1)²`. So the full quantum trace of the electron is
-the convention-D Markov value, and a single sector `b` gives `q^{6−2b}/[2]³`. -/
-theorem sector_sum_eq_markov_zD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) * q ^ 3 / (q + q⁻¹) ^ 3
-      = q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
-  have h2 : q + q⁻¹ ≠ 0 := by
-    intro h0
-    apply hq2
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rw [← this, h0, mul_zero]
-  field_simp
-  ring
+/-- Summing the four electron sectors gives the Markov value of Δ at convention D
+(`(s : R) = q + q⁻¹`, `(u : R) = q² + 1`). -/
+theorem sector_sum_eq_markov_zD (q u s : Rˣ) (hu : (u : R) = (q : R) ^ 2 + 1)
+    (hs : (s : R) = (q : R) + (↑q⁻¹ : R)) :
+    ((q : R) ^ 3 + (q : R) + (↑q⁻¹ : R) + (↑q⁻¹ : R) ^ 3) * (q : R) ^ 3 * (↑s⁻¹ : R) ^ 3
+      = (q : R) ^ 3 * ((q : R) ^ 4 + 1) * (↑u⁻¹ : R) ^ 2 := by
+  have hqi : (q : R) * (↑q⁻¹ : R) = 1 := q.mul_inv
+  have hsinv : (↑s⁻¹ : R) = (q : R) * (↑u⁻¹ : R) := by
+    have hsu : (s : R) * (q : R) = (u : R) := by
+      rw [hs, hu]; linear_combination hqi
+    calc (↑s⁻¹ : R) = (↑s⁻¹ : R) * ((u : R) * (↑u⁻¹ : R)) := by rw [u.mul_inv, mul_one]
+      _ = ((↑s⁻¹ : R) * (s : R)) * ((q : R) * (↑u⁻¹ : R)) := by rw [← hsu]; ring
+      _ = (q : R) * (↑u⁻¹ : R) := by rw [s.inv_mul, one_mul]
+  have h4 : ((q : R) ^ 3 + (q : R) + (↑q⁻¹ : R) + (↑q⁻¹ : R) ^ 3) * (q : R) ^ 3 =
+      ((q : R) ^ 4 + 1) * (u : R) := by
+    rw [hu]
+    linear_combination
+      (((q : R) ^ 2 * (↑q⁻¹ : R) ^ 2 + (q : R) * (↑q⁻¹ : R) + 1) + (q : R) ^ 2) * hqi
+  rw [hsinv]
+  calc ((q : R) ^ 3 + (q : R) + (↑q⁻¹ : R) + (↑q⁻¹ : R) ^ 3) * (q : R) ^ 3 *
+        ((q : R) * (↑u⁻¹ : R)) ^ 3
+      = (((q : R) ^ 3 + (q : R) + (↑q⁻¹ : R) + (↑q⁻¹ : R) ^ 3) * (q : R) ^ 3) *
+          (q : R) ^ 3 * (↑u⁻¹ : R) ^ 3 := by ring
+    _ = (q : R) ^ 3 * ((q : R) ^ 4 + 1) * ((u : R) * (↑u⁻¹ : R)) * (↑u⁻¹ : R) ^ 2 := by
+          rw [h4]; ring
+    _ = (q : R) ^ 3 * ((q : R) ^ 4 + 1) * (↑u⁻¹ : R) ^ 2 := by rw [u.mul_inv, mul_one]
 
 end QOU.QBeta.ElectronHalfTwistBlock

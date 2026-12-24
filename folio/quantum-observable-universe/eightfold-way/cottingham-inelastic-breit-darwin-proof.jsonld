@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-constituent-magnetic-moment"
   ],
   "leanRef": "qou:QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin.cottingham_inelastic_and_breit_darwin_package",
+  "leanVerified": true,
   "text": "cottingham-inelastic-breit-darwin-proof.md",
   "provenance": "authored"
 }

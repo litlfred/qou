@@ -1,6 +1,6 @@
 The Gram weights $w_k^G$ arise from the eigenstructure of the Gram matrix $G$ on $H_A(q)$. They reflect the decomposition of $H_A(q)$ into irreducible representations.
 
-## Eigendecomposition
+**Eigendecomposition**
 
 The Gram matrix $G$ on the NF subspace of $H_A(q)$ has the eigendecomposition:
 
@@ -10,7 +10,7 @@ $$
 
 The Gram matrix is not positive definite: it has both positive and negative eigenvalues.
 
-## Projection of the conversion difference
+**Projection of the conversion difference**
 
 The difference element $\delta_k = \mathcal{G}_{\mathrm{par}} - \mathcal{G}_{\mathrm{dau}}^{(k)}$ decomposes as:
 
@@ -28,11 +28,11 @@ $$
 
 The physical Frobenius norm $\lVert \delta_k \rVert_F = \sqrt{|\sum_\alpha \lambda_\alpha c_{k\alpha}^2|}$ is the absolute magnitude.
 
-## Boundary vs interior suppression
+**Boundary vs interior suppression**
 
 The boundary neutrons have larger Frobenius norms than the interior neutrons. This non-uniformity manifests the adjoint character of the Frobenius algebra. The Gram inner product weights each conversion channel by the geometric distance between parent and daughter in $H_A(q)$.
 
-## Connection to the Markov trace decomposition
+**Connection to the Markov trace decomposition**
 
 The Markov trace decomposes over irreps as:
 

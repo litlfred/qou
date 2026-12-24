@@ -1,0 +1,30 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "ar",
+ "official": false,
+ "note": "Refresh 2026-12-16 (Issue #15269 tau factorization diagram paragraph in prose:intro-functor-boundary-architecture, 1 new segment). Agent translation back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.md",
+   "line": 23,
+   "segment": "F01",
+   "locale": "ar",
+   "backTranslation": "In this commutative diagram, the pre-fibre transcription functor $\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\to \\mathbf{D}_R$ factors canonically through the observational quotient $\\pi_\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\twoheadrightarrow \\mathbf{C}_\\tau$ and the faithful braided embedding $\\bar{\\tau} \\colon \\mathbf{C}_\\tau \\hookrightarrow \\mathbf{D}_R$, so that $\\tau = \\bar{\\tau} \\circ \\pi_\\tau$. Composition with the faithful $R$-linear monoidal fibre functor $\\omega \\colon \\mathbf{D}_R \\to R\\text{-}\\mathbf{Mod}$ yields the module-valued transcription composite $\\omega \\circ \\tau = (\\omega \\circ \\bar{\\tau}) \\circ \\pi_\\tau$ prior to the choice of coordinates ($\\text{basis}$) and Archimedean evaluation ($\\text{cut}$).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All 6 inline mathematical formulas (tau, pi_tau, bar{tau}, tau = bar{tau} o pi_tau, omega, omega o tau = (omega o bar{tau}) o pi_tau, basis, cut) and all categorical qualifiers (pre-fibre, canonical factorization, observable quotient, faithful braided embedding, faithful R-linear monoidal fibre functor, module-valued composite) survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  }
+ ]
+}

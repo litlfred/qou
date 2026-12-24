@@ -10,13 +10,20 @@ computations/probes/weaving_link_rmatrix_state_sum_vs_borromean_tower_probe.py
 (conv (True, True, False, 1, 1, 1)); that probe checks it against the corpus
 Habiro tower for 4_1 exactly (n = 1, 2, 3).
 
-Arithmetic: mpmath complex, mp.dps = 60. NOT exact; verdicts carry margins.
+Arithmetic: mpmath complex, 60 dps. NOT exact; verdicts carry margins.
 No float anywhere in the computation.
 
 Run: python3 -u computations/probes/weaving_kashaev_root_of_unity/weaving_kashaev_probe.py [Nmax]
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 import time
@@ -24,7 +31,8 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 HERE = Path(__file__).resolve().parent
 
 # Volumes: SnapPy high-precision (numerical, not certified), computed 2026-11-27,
@@ -250,9 +258,11 @@ def main() -> int:
             print(f"Q3 N={N:2d} m={2*k} {NAME[2*k]:5s} terms={tw['n_terms']} neg={tw['n_negative_real']}"
                   f" nonreal={tw['n_nonreal']} rho=sum|T|/|sum T|={s(rho,8)}"
                   f" (1/N)log rho={rec['log_rho_over_N'][:10]}  [{time.time()-t0:.0f}s]", flush=True)
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "root-of-unity Kashaev invariant of weaving knots W(3,m); no real substrate q_0"
     out["Q0_all_ok"] = bool(q0_ok)
     out["elapsed_s"] = round(time.time() - t0)
-    (HERE / f"weaving-kashaev{tag}.result.json").write_text(json.dumps(out, indent=1))
+    atomic_write_json(HERE / f"weaving-kashaev{tag}.result.json", out, indent=1, ensure_ascii=True)
     print("Q0 calibration:", "PASS" if q0_ok else "FAIL")
     return 0 if q0_ok else 1
 

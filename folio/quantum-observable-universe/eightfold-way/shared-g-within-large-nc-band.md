@@ -1,4 +1,4 @@
-**Conjecture.** Let $G_{\mathrm{mag}}$ be the spin-isospin element read by the magnetic operator and $G_{\mathrm{ax}}$ the one read by the axial operator, and let $\varepsilon = 1/N_c^2$ with $N_c = 3$. Then
+Let $G_{\mathrm{mag}}$ be the spin-isospin element read by the magnetic operator and $G_{\mathrm{ax}}$ the one read by the axial operator, and let $\varepsilon = 1/N_c^2$ with $N_c = 3$. Then
 $$
 |G_{\mathrm{mag}} - G_{\mathrm{ax}}| \le \varepsilon\,|G_{\mathrm{ax}}|.
 $$

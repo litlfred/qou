@@ -323,6 +323,15 @@ include hq0 in
 theorem isHash_hashMap : IsHash q n (hashMap q hq0 n) :=
   ⟨fun i => by simp [hashMap]⟩
 
+include hq0 in
+/-- The sign twist sends `σ_i⁻¹` to `−σ_i`, so on a word it inverts every letter up to one
+sign per letter. -/
+theorem hashMap_σInv (i : Fin n) :
+    hashMap q hq0 n (Hecke.σInv K q q⁻¹ n i) = -Hecke.σ K q q⁻¹ n i := by
+  have h := (isHash_hashMap q hq0 n).map_sigma i
+  rw [Hecke.σInv, map_sub, map_smul, map_one, h, Hecke.σInv]
+  abel
+
 include hq0 hq2 in
 /-- **Unconditional: the sign twist `σ_i ↦ −σ_i⁻¹` sends `e_λ` to `e_λ'`** for every `λ ⊢ n+1`,
 at generic `q`, in any characteristic. -/

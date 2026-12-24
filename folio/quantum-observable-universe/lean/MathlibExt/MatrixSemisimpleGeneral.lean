@@ -52,7 +52,6 @@ exist:
 instance instIsSemisimpleRing_matrix_of_isSemisimpleRing
     {R : Type*} [Ring R] [IsSemisimpleRing R] :
     IsSemisimpleRing (Matrix m m R) := by
-  classical
   obtain ⟨N, D, d, _, _, ⟨e⟩⟩ :=
     IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing R
   have hblock : ∀ i, IsSemisimpleRing (Matrix m m (Matrix (Fin (d i)) (Fin (d i)) (D i))) :=

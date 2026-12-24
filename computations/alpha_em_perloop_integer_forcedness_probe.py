@@ -27,6 +27,14 @@ is unchanged: derive `per-loop measure = 1/(π · dim H¹)` from the RT/heat-ker
 zero-mode measure (the reassessment's rule: the value must be FORCED by the
 physics, never reverse-engineered from CODATA). No c_k wired; no tier change.
 """
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import datetime
 import hashlib
 import os
@@ -39,7 +47,7 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
 
 set_compute_dps()
 
-CODATA_ALPHA_INV = mp.mpf("137.035999084")
+CODATA_ALPHA_INV = _ALPHA_EM_INV
 SIGMA_ALPHA_INV = mp.mpf("0.000000021")          # CODATA 2018 σ on 1/α
 # Both pins read BY NAME (bean qou-4bef, 2026-09-03); the muon literal this carried was the
 # pin RETIRED 2026-08-22/28.

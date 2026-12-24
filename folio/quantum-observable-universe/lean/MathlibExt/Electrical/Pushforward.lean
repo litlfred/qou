@@ -34,7 +34,7 @@ namespace MathlibExt.Electrical
 open Finset
 
 variable {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 namespace Network
 
@@ -66,6 +66,8 @@ theorem sum_pos_pairs (N : Network V K) (A B : Finset V) (f : V → V → K)
   · rfl
   · exact hf x hx y hy h
 
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
 /-- **Effective resistance decreases along maps of networks** that do not lose conductance
 between fibres. -/
 theorem effRes_map_le [Nonempty V] (N : Network V K) (N' : Network W K) (π : V → W)
@@ -73,7 +75,7 @@ theorem effRes_map_le [Nonempty V] (N : Network V K) (N' : Network W K) (π : V 
       ∑ x ∈ univ with π x = u, ∑ y ∈ univ with π y = v, N.c x y ≤ N'.c u v)
     (hL : N.Liouville) (hL' : N'.Liouville) (a b : V) :
     N'.effRes (π a) (π b) ≤ N.effRes a b := by
-  haveI : Nonempty W := ⟨π (Classical.arbitrary V)⟩
+  haveI : Nonempty W := ⟨π a⟩
   obtain ⟨φ, hφ⟩ := N.exists_unit_potential hL a b
   set I := N.current φ with hI
   have hIa : Antisymm I := N.current_antisymm' φ

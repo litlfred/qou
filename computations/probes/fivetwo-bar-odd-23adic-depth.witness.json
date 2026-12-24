@@ -1,8 +1,8 @@
 {
   "engine": "python-fractions",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-19T13:42:08.468503+00:00",
-  "commitSha": "0afc0097f695b204d88ed9191b7f3236a6f57876",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:17:01.923031+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "bar_odd_projection_is_never_23adically_shallower",
@@ -24,25 +24,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 11,
   "computation": "fivetwo-bar-odd-23adic-depth",
   "scriptFile": "fivetwo_bar_odd_23adic_depth_probe.py",
   "scriptHash": "c0ac581ddcd5",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/fivetwo_bar_odd_23adic_depth_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/fivetwo_bar_odd_23adic_depth_probe.py"
   },
   "description": "Measures whether the 5_2 bar-odd projection is 23-adically shallower than the full trace-field element. It is not: depth is preserved at 22 of 24 orders and never reduced. Scope-(a) negative on the SHAPE of a bar-odd closed form; no value computed.",
   "auditOnly": "docs/audits/2026-08-19-5two-bar-odd-23adic-depth-negative.md",

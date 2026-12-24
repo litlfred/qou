@@ -14,7 +14,8 @@
   "kind": "prose",
   "title": "Notation: the forgetful functor $\\tau$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model"
   ],
   "tags": [
     "notation",

@@ -51,7 +51,7 @@ from mpmath import mp, mpf, fabs, log, catalan, clsin, pi
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -91,7 +91,7 @@ def main():
     cases = [("D", 1, 1, Bd), ("T", 1, 2, Bt), ("3He", 2, 1, B3), ("4He", 2, 2, B4)]
     data = {}
     for iso, Z, N, ame in cases:
-        r = binding_canonical(Z, N, Q_beta_n_mev=float(Q_BETA_MEV),
+        r = binding_canonical(Z, N, Q_beta_n_mev=Q_BETA_MEV,
                               use_closed_form=True, verbose=False)
         tf = fabs(_real(r["tr_M_free"]))
         ta = fabs(_real(r["tr_M_atom"]))
@@ -111,11 +111,14 @@ def main():
     print(f"{'κ':16s} {'MeV':>9s} | " + "  ".join(f"{i:>6s}" for i in data))
     cand_results = {}
     for name, k in cands.items():
-        errs = {iso: float((k * d["log_ratio"] - d["ame"]) / d["ame"] * 100)
-                for iso, d in data.items()}
-        cand_results[name] = {"kappa_MeV": mp.nstr(k, 8), "err_pct": errs}
-        print(f"{name:16s} {float(k):>9.4f} | "
-              + "  ".join(f"{errs[i]:>+5.0f}%" for i in data))
+        errs_mp = {iso: (k * d["log_ratio"] - d["ame"]) / d["ame"] * 100
+                   for iso, d in data.items()}
+        cand_results[name] = {
+            "kappa_MeV": mp.nstr(k, 8),
+            "err_pct": {iso: fmt(v) for iso, v in errs_mp.items()},
+        }
+        print(f"{name:16s} {mp.nstr(k, 6):>9s} | "
+              + "  ".join(f"{mp.nstr(errs_mp[i], 3):>5s}%" for i in data))
 
     # κ needed per isotope — constant ⟹ derivable
     print()
@@ -127,13 +130,13 @@ def main():
         needed[iso] = {"kappa_needed_MeV": mp.nstr(k_need, 8),
                        "B_per_A_MeV": mp.nstr(b_per_a, 6),
                        "log_per_A": mp.nstr(d["log_ratio"] / d["A"], 6)}
-        print(f"  {iso:4s}: κ_need={float(k_need):.3f}  "
-              f"B/A={float(b_per_a):.2f}  log/A={float(d['log_ratio']/d['A']):.3f}")
+        print(f"  {iso:4s}: κ_need={mp.nstr(k_need, 5)}  "
+              f"B/A={mp.nstr(b_per_a, 4)}  log/A={mp.nstr(d['log_ratio']/d['A'], 4)}")
 
-    ks = [float(d["ame"] / d["log_ratio"]) for d in data.values()]
+    ks = [d["ame"] / d["log_ratio"] for d in data.values()]
     spread = (max(ks) / min(ks) - 1) * 100
     print()
-    print(f"κ_needed spread = {min(ks):.2f}–{max(ks):.2f} MeV ({spread:.0f}%).")
+    print(f"κ_needed spread = {mp.nstr(min(ks), 4)}–{mp.nstr(max(ks), 4)} MeV ({mp.nstr(spread, 4)}%).")
     print("NOT constant ⟹ no single derived κ closes the LOG observable.")
     print("κ_need tracks B/A; the SCALAR log-ratio collapses the per-λ shell")
     print("structure (recoverable from per-λ χ^λ). Refinement 2026-05-29:")
@@ -143,7 +146,7 @@ def main():
     wb.set_description(
         "Tests whether a DERIVED scale κ closes A≥3 binding with the "
         "log-observable B = κ·log(tr_free/tr_atom). Negative for this SCALAR "
-        f"observable: κ_needed spans {min(ks):.2f}–{max(ks):.2f} MeV ({spread:.0f}% "
+        f"observable: κ_needed spans {mp.nstr(min(ks), 4)}–{mp.nstr(max(ks), 4)} MeV ({mp.nstr(spread, 4)}% "
         "spread), tracking B/A. Refinement (2026-05-29 shell review): the shell "
         "structure is NOT missing — it is recoverable per-λ (χ^λ Wedderburn, "
         "self-conjugate/magic, staircase λ_shell, torus-knot q^{2n_s} gap); the "
@@ -153,7 +156,7 @@ def main():
     )
     wb.add_data("derived_scale_tests", cand_results)
     wb.add_data("kappa_needed", needed)
-    wb.add_data("kappa_spread_pct", spread)
+    wb.add_data("kappa_spread_pct", fmt(spread))
     wb.add_data("conclusion", {
         "scalar_log_scale_derivable": False,
         "reason": "no single κ closes the SCALAR log-observable (313% spread); κ tracks B/A",
@@ -164,9 +167,9 @@ def main():
     })
     wb.add_assertion(
         "no_derived_scale_closes_A3",
-        computed=round(spread, 1),
-        expected=313.0,
-        tolerance=1.0,
+        computed=spread,
+        expected=mpf("313.0"),
+        tolerance=mpf("1.0"),
         source="κ_needed spread ≫ 0 ⟹ no single derived scale works",
     )
     # Lean SDP-uniqueness cross-reference (post-#1537 wiring).

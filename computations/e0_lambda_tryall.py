@@ -34,6 +34,13 @@ no 6th fit (the Δ_λ gate already killed six).
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — bridge: reads a witness that co-moved into a cluster subdir
 from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -64,7 +71,8 @@ Q0 = mpf(Q_50_DIGIT_STR)
 QI0 = mpf(1) / Q0
 H = Q0 - QI0  # h = q − q⁻¹
 HBAR_Q = 1 - QI0  # ℏ_q
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 
 # Observed masses (CODATA) — the ANCHORS (falsification targets, not fit data).
 ANCHORS_MEV = {
@@ -475,7 +483,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\n{'=' * 90}")
     print("SUMMARY: " + "  ".join(f"{r['candidate']}={r['verdict']}"
                                    for r in results))

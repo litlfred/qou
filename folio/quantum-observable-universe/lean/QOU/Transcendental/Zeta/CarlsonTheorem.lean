@@ -1,4 +1,4 @@
-import QOU.Transcendental.Zeta.CarlsonTheorem.NormSGe
+import QOU.Transcendental.Zeta.CarlsonTheorem.EventuallySNe
 
 /-!
 # Carlson's theorem
@@ -40,26 +40,6 @@ The other archimedean statements of this file are one per module in the `Carlson
 
 open Complex Filter Topology Set Asymptotics Bornology
 namespace QOU.Transcendental.Zeta.CarlsonTheorem
-
-theorem S_eq_zero_iff {w : ℂ} : S w = 0 ↔ ∃ k : ℤ, w = k := by
-  constructor
-  · intro h
-    obtain ⟨k, hk⟩ := Complex.sin_eq_zero_iff.1 h
-    refine ⟨k, ?_⟩
-    have hpi : (↑Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-    apply mul_left_cancel₀ hpi
-    rw [hk]; ring
-  · rintro ⟨k, rfl⟩
-    rw [S, mul_comm]; exact Complex.sin_int_mul_pi k
-
-theorem eventually_S_ne (k : ℤ) : ∀ᶠ z in 𝓝 (k : ℂ), z ≠ (k : ℂ) → S z ≠ 0 := by
-  filter_upwards [Metric.ball_mem_nhds (k : ℂ) (by norm_num : (0 : ℝ) < 1 / 2)] with z hz hzk hS
-  obtain ⟨m, rfl⟩ := S_eq_zero_iff.1 hS
-  rw [Metric.mem_ball, Complex.dist_eq, ← Int.cast_sub, Complex.norm_intCast] at hz
-  have hmk : m - k ≠ 0 := fun h => hzk (by rw [sub_eq_zero.1 h])
-  have : (1 : ℝ) ≤ |((m - k : ℤ) : ℝ)| := by
-    rw [← Int.cast_abs]; exact_mod_cast Int.one_le_abs hmk
-  linarith
 
 theorem hasDerivAt_S (w : ℂ) : HasDerivAt S (cos (↑Real.pi * w) * (↑Real.pi * 1)) w :=
   ((hasDerivAt_id w).const_mul (↑Real.pi : ℂ)).csin

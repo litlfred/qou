@@ -214,7 +214,6 @@ theorem eulerTheta_one : eulerTheta (1 : LaurentPolynomial R) = 0 := by
 @[simp]
 theorem eulerTheta_C_mul (r : R) (f : LaurentPolynomial R) :
     eulerTheta (C r * f) = C r * eulerTheta f := by
-  classical
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add g h ihg ihh => rw [mul_add, eulerTheta_add, eulerTheta_add, ihg, ihh, mul_add]
@@ -239,7 +238,6 @@ theorem eulerTheta_sub (f g : LaurentPolynomial R) :
 /-- Operator relation `ϑ_z(f) = (df/dz) · z` and `(df/dz) = ϑ_z(f) · z⁻¹`. -/
 theorem eulerTheta_eq_laurentDeriv_mul_T (f : LaurentPolynomial R) :
     eulerTheta f = laurentDeriv f * T 1 := by
-  classical
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add g h ihg ihh => rw [eulerTheta_add, laurentDeriv_add, add_mul, ihg, ihh]
@@ -255,7 +253,6 @@ theorem laurentDeriv_eq_eulerTheta_mul_T_neg_one (f : LaurentPolynomial R) :
 /-- Coefficient formula for `eulerTheta`: `coeff_m(ϑ_z f) = m * coeff_m(f)`. -/
 theorem laurentCoeff_eulerTheta (f : LaurentPolynomial R) (m : ℤ) :
     laurentCoeff (eulerTheta f) m = (m : R) * laurentCoeff f m := by
-  classical
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add g h ihg ihh =>
@@ -293,7 +290,6 @@ theorem algebraicResidue_laurentDeriv_eq_zero (f : LaurentPolynomial R) :
 /-- **Leibniz Derivation Law for `eulerTheta` (`ϑ_z(f g) = (ϑ_z f) g + f (ϑ_z g)`):** -/
 theorem eulerTheta_mul (f g : LaurentPolynomial R) :
     eulerTheta (f * g) = eulerTheta f * g + f * eulerTheta g := by
-  classical
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add f₁ f₂ ih₁ ih₂ =>

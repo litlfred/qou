@@ -2,7 +2,7 @@
   "q0Anchor": "independent",
   "q0AnchorReason": "Reads no q0. The family exclusion is decided by the sign of a divided difference over AME2020 data; no substrate quantity enters. Established by import-cone trace (cone=1, no q0 import) and by computations/audits/producer_baked_pin_audit.py, which finds no q0-valued literal in the source. The witness carries no q0 field.",
   "schema": "witness/v1",
-  "computedAt": "2026-09-05T18:03:07.099368+00:00",
+  "computedAt": "2026-12-19T05:15:31.006521+00:00",
   "description": "Two zero-fit consistency tests from QOU.MassTheory.AggregatorFamilyExclusions, run against the AME2020 light-nucleus grid. Result: the volume-minus-surface two-parameter family -- the canonical member of the convex class that survived AggregatorConvexityDichotomy -- is EXCLUDED, as is every other correction shape tried, and no pure power law fits either. The surviving aggregator must be convex with an accelerating local exponent, which neither route supplies.",
   "q0_pin": "not applicable -- consumes no framework quantity",
   "free_parameters": 0,
@@ -164,9 +164,10 @@
     "probes/mayer-threebody-sign-threshold.witness.json"
   ],
   "source": "AME2020 total nuclear binding energies",
-  "scriptHash": "30abe965e1c2",
-  "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
-  "commitSha": "7082789bfa658c72514e259dd82955acae1bafdb",
+  "scriptFile": "aggregator_family_exclusion_probe.py",
+  "scriptHash": "1f92fe2072e3",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "0b7b1f8e2ea2faff36f3c9ce280bae24823f6fcc",
   "engine": "python",
   "durationMs": 0
 }

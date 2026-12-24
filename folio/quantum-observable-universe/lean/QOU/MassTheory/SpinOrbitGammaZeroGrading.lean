@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Carl Leitner. Released under CC BY 4.0.
+Copyright (c) 2026 Frederick Leitner. Released under CC BY 4.0.
 
 # N43: the γ⁰ grading of the corpus spinor object, and the scalar/vector split of the well
 

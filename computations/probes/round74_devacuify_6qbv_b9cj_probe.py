@@ -16,6 +16,13 @@ Verifies the 5 theorems added across:
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
@@ -29,10 +36,14 @@ import subprocess
 from mpmath import mp
 from codata_constants import M_E_MEV  # noqa: E402
 
-mp.dps = 80
 
 
 def main() -> None:
+    with mp.workdps(max(80, mp.dps)):
+        _run_main()
+
+
+def _run_main() -> None:
     script_path = pathlib.Path(__file__).resolve()
     repo_root = script_path.parents[2]
     script_rel = str(script_path.relative_to(repo_root))
@@ -172,7 +183,7 @@ def main() -> None:
                           "deficit identity, cluster ordering, truth table, polynomial growth); no "
                           "q appears and q0 is never read",
         "probe": "round74_devacuify_6qbv_b9cj_probe",
-        "scriptPath": script_rel,
+        "scriptFile": script_rel,
         "scriptCommitSha": commit_sha,
         "scriptHash": script_sha256,
         "scriptSha256": script_sha256,
@@ -184,7 +195,7 @@ def main() -> None:
     }
 
     out_path = repo_root / "computations" / "probes" / "round74-devacuify-6qbv-b9cj.witness.json"
-    out_path.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(out_path, witness, indent=2, ensure_ascii=True)
     print(f"Wrote witness to {out_path} (scriptCommitSha={commit_sha}, sha256={script_sha256})")
 
 

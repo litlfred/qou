@@ -1,114 +1,104 @@
 {
-  "baseline_family_a": {
-    "candidate": "5/2 + (3/4)\u00b7h\u00b2",
-    "gap_vs_codata_pct": 2.960520231766939,
-    "linking_weight_at_q0": 2.5327796563993914,
-    "m_p_pred_MeV": 966.0498244665976
-  },
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
   "compute": "per_knot_density_borromean_h4_probe",
-  "computedAt": "2026-08-23T09:26:06.110386+00:00",
-  "description": "h\u2074 probe for Borromean linking weight. Per docs/audits/2026-05-24-h4-coefficient-source-trace-and-so3-gap.md, the exact Markov trace closed form has h\u00b2 = 0 and h\u2074 = \u22123/4. This probe (1) solves c_4 such that 5/2 + c_4\u00b7h\u2074 is q-local at q_0, and (2) tests the structural candidate 5/2 \u00b7 tr_M(\u03b2_Bor, q) directly.",
-  "durationMs": 0,
-  "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
+  "description": "h⁴ probe for Borromean linking weight. Per docs/audits/2026-05-24-h4-coefficient-source-trace-and-so3-gap.md, the exact Markov trace closed form has h² = 0 and h⁴ = −3/4. This probe (1) solves c_4 such that 5/2 + c_4·h⁴ is q-local at q_0, and (2) tests the structural candidate 5/2 · tr_M(β_Bor, q) directly.",
   "parameters": {
-    "G_catalan": "0.915965594177219015054603514932384110774149374281672134266498119621763",
-    "M_E_MEV": "0.5109989506900000000000000000000000000000000000000005654434719000544678",
-    "M_P_CODATA_MEV": "938.2720894299999999999999999999999999999999999999994592249096324098442",
-    "Q_0": "1.1099785827513808075916690956107688798744991218736",
-    "dps": 50,
     "precision": "mpfr",
+    "dps": 85,
+    "Q_0": "1.10997858275138080759166909561076887987449912187360000000000",
+    "M_E_MEV": "0.51099895069",
+    "M_P_CODATA_MEV": "938.27208943",
+    "G_catalan": "0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694794",
     "sweep_deltas": [
-      0.001,
-      0.01,
-      0.05
+      "0.001",
+      "0.01",
+      "0.05"
     ],
-    "tolerance_ppm_per_q": 100000.0
+    "tolerance_ppm_per_q": "1e5"
   },
   "probe_1_solve_for_c_4": {
-    "c_4_solved": 413.74936196798757,
-    "candidate": "5/2 + 0\u00b7h\u00b2 + c_4\u00b7h\u2074",
-    "closest_natural_value": "\u22123/4 \u00b7 5/2 = \u221215/8  (Markov trace h\u2074 scaled by 5/2)",
-    "closest_relative_difference_pct": 22166.63263829267,
-    "gap_vs_codata_pct": 33.75696690979919,
-    "linking_weight_at_q0": 3.2903575460596923,
-    "m_p_pred_MeV": 1255.0042881827665,
+    "candidate": "5/2 + 0·h² + c_4·h⁴",
+    "c_4_solved": "413.749361967987569028872954085296203573593102900707372828279",
+    "closest_natural_value": "−3/4 · 5/2 = −15/8  (Markov trace h⁴ scaled by 5/2)",
+    "closest_relative_difference_pct": "22166.6326382926703482065575512157975239249654880377265508416",
     "natural_values_cross_check": {
-      "+3/4 (Family A's h\u00b2 coefficient, lifted to h\u2074 slot)": {
-        "abs_diff": 412.99936196798757,
-        "relative_diff_pct": 55066.58159573167,
-        "value": 0.75
+      "−3/4 · 5/2 = −15/8  (Markov trace h⁴ scaled by 5/2)": {
+        "value": "-1.87500000000000000000000000000000000000000000000000000000000",
+        "abs_diff": "415.624361967987569028872954085296203573593102900707372828279",
+        "relative_diff_pct": "22166.6326382926703482065575512157975239249654880377265508416"
       },
-      "\u22122G  (Yekutieli k=2 doubled-cell)": {
-        "abs_diff": 415.581293156342,
-        "relative_diff_pct": 22685.420489491455,
-        "value": -1.831931188354438
+      "−2G  (Yekutieli k=2 doubled-cell)": {
+        "value": "-1.83193118835443803010920702986476822154829874856334426853300",
+        "abs_diff": "415.581293156342007058982161115160971795141401649270717096812",
+        "relative_diff_pct": "22685.4204894914562453553366029545628516066389997898347050918"
       },
-      "\u22123/4 (bare Markov trace h\u2074 unscaled)": {
-        "abs_diff": 414.49936196798757,
-        "relative_diff_pct": 55266.58159573167,
-        "value": -0.75
+      "−G   (Yekutieli k=1 scaled to h⁴)": {
+        "value": "-0.915965594177219015054603514932384110774149374281672134266498",
+        "abs_diff": "414.665327562164788043927557600228587684367252274989044962546",
+        "relative_diff_pct": "45270.8409789829124907106732059091257032132779995796694101837"
       },
-      "\u22123/4 \u00b7 5/2 = \u221215/8  (Markov trace h\u2074 scaled by 5/2)": {
-        "abs_diff": 415.62436196798757,
-        "relative_diff_pct": 22166.63263829267,
-        "value": -1.875
+      "−3/4 (bare Markov trace h⁴ unscaled)": {
+        "value": "-0.750000000000000000000000000000000000000000000000000000000000",
+        "abs_diff": "414.499361967987569028872954085296203573593102900707372828279",
+        "relative_diff_pct": "55266.5815957316758705163938780394938098124137200943163771039"
       },
-      "\u2212G   (Yekutieli k=1 scaled to h\u2074)": {
-        "abs_diff": 414.6653275621648,
-        "relative_diff_pct": 45270.84097898291,
-        "value": -0.915965594177219
+      "−G/2 (Yekutieli k=1 halved)": {
+        "value": "-0.457982797088609507527301757466192055387074687140836067133249",
+        "abs_diff": "414.207344765076178536400255842762395628980177587848208895413",
+        "relative_diff_pct": "90441.6819579658249814213464118182514064265559991593388203673"
       },
-      "\u2212G/2 (Yekutieli k=1 halved)": {
-        "abs_diff": 414.2073447650762,
-        "relative_diff_pct": 90441.68195796582,
-        "value": -0.4579827970886095
+      "+3/4 (Family A's h² coefficient, lifted to h⁴ slot)": {
+        "value": "0.750000000000000000000000000000000000000000000000000000000000",
+        "abs_diff": "412.999361967987569028872954085296203573593102900707372828279",
+        "relative_diff_pct": "55066.5815957316758705163938780394938098124137200943163771039"
       }
     },
     "verification_slopes_at_solved_c_4": [
       {
-        "delta": 0.001,
-        "slope_ppm_per_q": -3921954.9684153404
+        "delta": "0.001",
+        "slope_ppm_per_q": "-3921954.96841534045394384076240284363487642375993368052047906"
       },
       {
-        "delta": 0.01,
-        "slope_ppm_per_q": -3860451.7380921245
+        "delta": "0.01",
+        "slope_ppm_per_q": "-3860451.73809212435024054925003427381425847796400012679916407"
       },
       {
-        "delta": 0.05,
-        "slope_ppm_per_q": -2376474.1240253905
+        "delta": "0.05",
+        "slope_ppm_per_q": "-2376474.12402539055821085862707411326208736776436635769940221"
       }
-    ]
+    ],
+    "linking_weight_at_q0": "3.29035754605969226971334418666069841629789612102265310749652",
+    "m_p_pred_MeV": "1255.00428818276653825407096187092553723073965626615069873621",
+    "gap_vs_codata_pct": "33.7569669097991873167543893985406255452425555868376374257474"
   },
   "probe_2_structural_markov_trace": {
-    "candidate": "5/2 \u00b7 (4 + h\u00b2 \u2212 3h\u2074 \u2212 h\u2076) / (h\u00b2 + 4)",
-    "gap_vs_codata_pct": 1.4818636242454393,
-    "linking_weight_at_q0": 2.496405409591968,
-    "m_p_pred_MeV": 952.1760022197108,
+    "candidate": "5/2 · (4 + h² − 3h⁴ − h⁶) / (h² + 4)",
+    "linking_weight_at_q0": "2.49640540959196816487803283786662550523506470014852504385607",
+    "m_p_pred_MeV": "952.176002219710807480801831309429986227555567861663877409937",
+    "gap_vs_codata_pct": "1.48186362424543930950784599951435285949807791477661043121979",
     "q_locality_slopes": [
       {
-        "delta": 0.001,
-        "pass_q_locality": false,
-        "slope_ppm_per_q": -16194183.099942876
+        "delta": "0.001",
+        "slope_ppm_per_q": "-16194183.0999428755738342368107074422171066311271474346465000",
+        "pass_q_locality": false
       },
       {
-        "delta": 0.01,
-        "pass_q_locality": false,
-        "slope_ppm_per_q": -16184008.878858013
+        "delta": "0.01",
+        "slope_ppm_per_q": "-16184008.8788580122952925294066426723968469532810362796679624",
+        "pass_q_locality": false
       },
       {
-        "delta": 0.05,
-        "pass_q_locality": false,
-        "slope_ppm_per_q": -15936219.269109735
+        "delta": "0.05",
+        "slope_ppm_per_q": "-15936219.2691097355803993556828031891337918194654429222950733",
+        "pass_q_locality": false
       }
     ]
   },
-  "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
-  "scriptFile": "per_knot_density_borromean_h4_probe.py",
-  "scriptHash": "fc4cce2b5af6",
+  "baseline_family_a": {
+    "candidate": "5/2 + (3/4)·h²",
+    "linking_weight_at_q0": "2.53277965639939149205151450175804123232616047053514166218214",
+    "m_p_pred_MeV": "966.049824466597535657977931039374097346676181794608916473623",
+    "gap_vs_codata_pct": "2.96052023176693883956939211790043039846881037097470687721078"
+  },
   "status": "exploratory",
   "tags": [
     "h4-coefficient",
@@ -117,5 +107,15 @@
     "borromean",
     "so3-lift",
     "yekutieli-mi-k2"
-  ]
+  ],
+  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptFile": "per_knot_density_borromean_h4_probe.py",
+  "scriptHash": "cb45da34fe93",
+  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "engine": "mpmath",
+  "computedAt": "2026-12-16T01:58:13.300270+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

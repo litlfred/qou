@@ -103,6 +103,7 @@ Bean `qou-brng`.
 -/
 
 import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryLogBound
+import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryLogBound.EnergySlopeConvexLeTwoLog
 import QOU.BraidsAndKnots.BondCutSymmetryFibreTower
 import QOU.Core.BondCutSymmetryFibreTowerBound
 

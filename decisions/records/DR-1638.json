@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1638",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before…",
+  "decides": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before…",
+  "statement": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before touching clause 1.",
+  "topics": [
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Try derivation or no-go first",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1529",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1529",
+      "quote": "Neutrino is not self-conjugate under your Dec 7 ruling. How to treat the seesaw? … Try derivation or no-go first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMBGturjPqsDxxWT7WCiSvam"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-18-sm-conditional-pmns.md` §7"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1529"
+    }
+  ],
+  "summary": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1529",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

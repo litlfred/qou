@@ -52,11 +52,24 @@ multiplicities `[2,2,1]`. The S3 in this subject is the anharmonic group
 **The 5_2 sum rule remains verified to 80 dps, unproved.**
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
 from mpmath import (arg, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog,
-                    polyroots, pslq, re)
+                    pslq, re)
+
+if str(pathlib.Path(__file__).resolve().parent.parent) not in _qou_sys.path:
+    _qou_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 Y_CUBIC = [1, -2, 3, -1]
 PLASTIC = [1, 0, -1, -1]
@@ -72,12 +85,13 @@ def pentagon(x, y):
 
 
 def main() -> int:
-    mp.dps = 60
+    set_compute_dps()
     gates = []
 
-    rs = polyroots(Y_CUBIC, maxsteps=900, extraprec=3500)
+    # Exact algebraic roots over Q (exact_algebraic, sdx8)
+    rs = all_roots_mp(Y_CUBIC)
     y1 = [r for r in rs if im(r) > mpf(10) ** -45][0]
-    rr = polyroots(PLASTIC, maxsteps=800, extraprec=3000)
+    rr = all_roots_mp(PLASTIC)
     rho1 = [r for r in rr if im(r) > mpf(10) ** -45][0]
     Th = arg(rho1)
 
@@ -216,7 +230,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:72]}")
     print(f"\nwitness -> {dest}")

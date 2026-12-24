@@ -1,0 +1,8 @@
+F = (-x*(8*x + 3) + (2*x + 1)*(4*x + 3)*log(2*x + 1)/2)/(x**2*(2*x + 1))
+F' - f simplifies to 0
+lim_{x->0+} F = -1 ; lim_{x->oo} F = 0
+I exact = 1
+lim g/x^2 at 0+ = 4
+lim g/ln x at oo = -2
+kappa = alpha/(2*pi)
+C_a = 3/8

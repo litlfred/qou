@@ -36,7 +36,7 @@ $$
 
 The ingredients at $q_0$ evaluate as follows.
 
-### Numerical evaluation
+**Numerical evaluation**
 
 *Two isolated H atoms (dressed):*
 

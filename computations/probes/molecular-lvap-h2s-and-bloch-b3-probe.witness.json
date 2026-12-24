@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath-85dps",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-09T01:12:08.855288+00:00",
-  "commitSha": "17512756514167e9821596b6258d2fde843b5e85",
+  "computedAt": "2026-12-16T21:45:57.771127+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "closed_form_viete_cubic_residuals_below_1e_80",
@@ -66,11 +66,11 @@
   "computation": "molecular-lvap-h2s-and-bloch-b3-probe",
   "scriptFile": "molecular_lvap_h2s_and_bloch_b3_probe.py",
   "scriptHash": "31aa2d8b56bc",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "77b8aacf755294fa4b8c720ef0aa5c4b55299b80",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {

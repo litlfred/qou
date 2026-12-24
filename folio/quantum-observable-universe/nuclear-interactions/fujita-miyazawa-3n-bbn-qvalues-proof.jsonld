@@ -12,6 +12,7 @@
   ],
   "label": "prf:fujita-miyazawa-3n-bbn-qvalues",
   "kind": "proof",
+  "leanVerified": true,
   "text": "fujita-miyazawa-3n-bbn-qvalues-proof.md",
   "provenance": "authored"
 }

@@ -27,8 +27,9 @@ Formalizes Problem 4 (`qou-5p4m`) across two strict pre-transcription functor-bo
      `σ₀⁻² * (β_μ * β_e⁻¹) * σ₀² = V = σ₀ * σ₁⁻¹` (`conj_muonElectronConnector_eq_V`).
    - Deduces power conjugation `σ₀⁻² * (β_μ * β_e⁻¹)^n * σ₀² = V^n` for all `n : ℕ`, connecting the
      quadratic propagator square (`n = 2`) directly to the figure-eight word `W_{4_1} = V²` and the
-     baryonic cube (`n = 3`) to the Borromean nucleon core `W_Bor = V³`, alongside the Whitehead `τ`
-     factorizations `β_μ = σ₀³ * V`, `β_τ = σ₀ * V²`, and `σ₀⁻¹ * (β_τ * β_μ⁻¹) * σ₀³ = V`, plus
+     baryonic cube (`n = 3`) to the Borromean nucleon core `W_Bor = V³`, alongside the factorizations
+     `β_μ = σ₀³ * V` and, for the ruled tau word `β_τ = σ₀⁶ σ₁⁻¹` (`T(2,6)`), `β_τ = σ₀² * β_μ`, so the
+     tau–muon connector is the pure two-strand full twist `β_τ * β_μ⁻¹ = σ₀²`, plus
      combinatorial `ℕ`-crossing balance (`4 = 4`).
    - Instantiates `ArtinB3Target` concretely at Stage `T0` both on the universal presented 3-strand
      Artin braid group `ArtinB3Group` (`PresentedGroup`) and on `Aut ((X ⊗ X) ⊗ X)` for every object
@@ -99,8 +100,9 @@ def figureEightBraid : G := B.pseudoAnosovV ^ 2
 /-- Borromean nucleon core 3-strand braid word `W_Bor = V³ = (σ₀ σ₁⁻¹)³`. -/
 def borromeanCoreBraid : G := B.pseudoAnosovV ^ 3
 
-/-- Tau 3-strand Whitehead braid word `β_τ = σ₀² σ₁⁻¹ σ₀ σ₁⁻¹` (Named Choice N5). -/
-def tauBraid : G := B.σ₀ ^ 2 * B.σ₁⁻¹ * B.σ₀ * B.σ₁⁻¹
+/-- Tau 3-strand braid word `β_τ = σ₀⁶ σ₁⁻¹`, closing to the torus link `T(2,6)` (owner rulings
+2026-11-29, 2026-12-04). -/
+def tauBraid : G := B.σ₀ ^ 6 * B.σ₁⁻¹
 
 /-- Relative muon–electron transition connector `γ_{μe} = β_μ β_e⁻¹`. -/
 def muonElectronConnector : G := B.muonBraid * (B.electronBraid)⁻¹
@@ -114,10 +116,11 @@ theorem muonBraid_eq_sig0_cube_mul_V :
   unfold muonBraid pseudoAnosovV
   group
 
-/-- Word factorization `β_τ = σ₀ · W_{4_1} = σ₀ · V²` in `G`. -/
-theorem tauBraid_eq_sig0_mul_figureEight :
-    B.tauBraid = B.σ₀ * B.figureEightBraid := by
-  simp only [tauBraid, figureEightBraid, pseudoAnosovV, sq, mul_assoc]
+/-- Word factorization `β_τ = σ₀² · β_μ` in `G`. -/
+theorem tauBraid_eq_sig0_sq_mul_muon :
+    B.tauBraid = B.σ₀ ^ 2 * B.muonBraid := by
+  unfold tauBraid muonBraid
+  group
 
 /-- **Theorem 4.2(1) — Exact reduction of the N5 muon–electron connector in `B_3`:**
 `γ_{μe} = β_μ β_e⁻¹ = σ₀³ σ₁⁻¹ σ₀⁻²`. -/
@@ -163,18 +166,11 @@ theorem conj_muonElectronConnector_cube_eq_borromean :
     (B.σ₀ ^ 2)⁻¹ * (B.muonElectronConnector ^ 3) * B.σ₀ ^ 2 = B.borromeanCoreBraid :=
   B.conj_muonElectronConnector_pow 3
 
-/-- Asymmetric shift relation for the tau–muon connector `γ_{τμ} = β_τ β_μ⁻¹`:
-`γ_{τμ} = σ₀ · V · σ₀⁻³`, so `σ₀⁻¹ · (β_τ β_μ⁻¹) · σ₀³ = V`. -/
-theorem tauMuonConnector_shifted_eq_V :
-    B.tauMuonConnector = B.σ₀ * B.pseudoAnosovV * (B.σ₀ ^ 3)⁻¹ ∧
-    B.σ₀⁻¹ * B.tauMuonConnector * B.σ₀ ^ 3 = B.pseudoAnosovV := by
-  have h1 : B.tauMuonConnector = B.σ₀ * B.pseudoAnosovV * (B.σ₀ ^ 3)⁻¹ := by
-    unfold tauMuonConnector
-    rw [B.tauBraid_eq_sig0_mul_figureEight, B.muonBraid_eq_sig0_cube_mul_V]
-    unfold figureEightBraid
-    group
-  refine ⟨h1, ?_⟩
-  rw [h1]
+/-- The tau–muon connector `γ_{τμ} = β_τ β_μ⁻¹` is the pure two-strand full twist `σ₀²`. -/
+theorem tauMuonConnector_eq_sig0_sq :
+    B.tauMuonConnector = B.σ₀ ^ 2 := by
+  unfold tauMuonConnector
+  rw [B.tauBraid_eq_sig0_sq_mul_muon]
   group
 
 end ArtinB3Target
@@ -593,8 +589,8 @@ end StageT2FrechetJacobian
 /-- **Bundled Stage-`T0` / Stage-`T2` Package Theorem for `thm:muon-n5-connector-and-frechet`:**
 Combines:
 1. Stage-`T0` Artin `B_3` reduction and conjugation `σ₀⁻² (β_μ β_e⁻¹) σ₀² = V`, propagator square
-   `σ₀⁻² (β_μ β_e⁻¹)² σ₀² = W_{4_1}`, cube `σ₀⁻² (β_μ β_e⁻¹)³ σ₀² = W_Bor`, and Whitehead `τ`
-   shift `σ₀⁻¹ (β_τ β_μ⁻¹) σ₀³ = V` in any group `G` carrying `ArtinB3Target G`;
+   `σ₀⁻² (β_μ β_e⁻¹)² σ₀² = W_{4_1}`, cube `σ₀⁻² (β_μ β_e⁻¹)³ σ₀² = W_Bor`, and the tau–muon
+   connector `β_τ β_μ⁻¹ = σ₀²` in any group `G` carrying `ArtinB3Target G`;
 2. Stage-`T2` `[CommRing R]` `DualJet R` muon-carrier differential `(q - 1)(q(q - 1) dM_μ + 2 M_μ dq) = 0`,
    implicit proton-pin Fréchet Jacobian `(r_{pe} + K₁₂)(2 C_p - q(q - 1) C_p')(K₁₂ dM_μ) = (2 K₁₂ C_p)(M_μ dK₁₂)`,
    canonical Borromean carrier anchor `C_p(1) = 12`, and cleared Type-B Markov trace identity
@@ -615,7 +611,7 @@ theorem muon_n5_connector_and_frechet_package
      (B.σ₀ ^ 2)⁻¹ * B.muonElectronConnector * B.σ₀ ^ 2 = B.pseudoAnosovV ∧
      (B.σ₀ ^ 2)⁻¹ * (B.muonElectronConnector ^ 2) * B.σ₀ ^ 2 = B.figureEightBraid ∧
      (B.σ₀ ^ 2)⁻¹ * (B.muonElectronConnector ^ 3) * B.σ₀ ^ 2 = B.borromeanCoreBraid ∧
-     B.σ₀⁻¹ * B.tauMuonConnector * B.σ₀ ^ 3 = B.pseudoAnosovV) ∧
+     B.tauMuonConnector = B.σ₀ ^ 2) ∧
     (qv * (qv - 1) * dmMu = -(2 * mMu * dq) ∧
      mMu * cP = rpe + k12 ∧
      (2 * cP - qv * (qv - 1) * cPDeriv) * dmMu = 2 * dk12 ∧
@@ -632,7 +628,7 @@ theorem muon_n5_connector_and_frechet_package
           B.conj_muonElectronConnector_eq_V,
           B.conj_muonElectronConnector_sq_eq_figureEight,
           B.conj_muonElectronConnector_cube_eq_borromean,
-          B.tauMuonConnector_shifted_eq_V.2⟩,
+          B.tauMuonConnector_eq_sig0_sq⟩,
          ⟨hlog, hfre.1, hfre.2.1, hfre.2.2, hbor.1, htb⟩⟩
 
 end QOU.MassTheory.MuonN5ConnectorAndFrechet

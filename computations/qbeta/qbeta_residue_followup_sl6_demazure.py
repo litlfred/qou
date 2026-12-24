@@ -24,10 +24,17 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+if str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
 import _path_bridge  # noqa: E402, F401
-from q0_stamp import pin_value_for_anchor  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
+set_compute_dps(85)
+
+from q0_stamp import pin_value_for_anchor  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 import mpmath as mp  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 # Reuse the PR #1787 real-D_i Demazure machinery verbatim.
@@ -38,12 +45,9 @@ from qbeta_chain4_demazure_fund_weights import (  # noqa: E402
     report_proximity,
     witness_safe,
 )
-from _precision import set_compute_dps  # noqa: E402
-
-set_compute_dps()
 
 RESIDUE_A = mp.mpf("1.804e-15")
-Q_PROTON_50 = mp.mpf("1.10997858275138080759166909561")
+Q_PROTON_50 = q_at(85)
 # q0 comes from the pin table, never a literal. This held
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
 # neither current pin, so nothing could compare it against
@@ -183,7 +187,13 @@ def main() -> int:
                "Default expectation: no sl_6 Demazure character reaches "
                "NEAR-1PCT either.",
     )
-    out = w.save()
+    _payload = w.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(Q_PROTON_50)
+    out = atomic_write_json(
+        Path(__file__).with_name("qbeta-residue-followup-sl6-demazure.witness.json"),
+        _payload,
+    )
     print(f"  Witness: {out.name}")
     return 0
 

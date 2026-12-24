@@ -135,14 +135,20 @@ impl L {
         r.trim();
         r
     }
-    fn eval_f64(&self, t: f64) -> f64 {
+    fn eval_mpfr(&self, t: &rug::Float) -> rug::Float {
+        use rug::ops::Pow;
+        let prec = t.prec();
         let hp = P / 2;
-        let mut sum = 0.0_f64;
+        let mut sum = rug::Float::with_val(prec, 0);
         for (i, &v) in self.c.iter().enumerate() {
             if v == 0 { continue; }
             let deg = self.min_deg + i as i32;
-            let coeff = if v > hp { -((P - v) as f64) } else { v as f64 };
-            sum += coeff * t.powi(deg);
+            let coeff = if v > hp {
+                -rug::Float::with_val(prec, P - v)
+            } else {
+                rug::Float::with_val(prec, v)
+            };
+            sum += coeff * rug::Float::with_val(prec, t.pow(deg));
         }
         sum
     }
@@ -373,29 +379,40 @@ fn main() {
     acc_alt = acc_alt.add(&ra); acc_net = acc_net.add(&rn);
 
     let elapsed = t0.elapsed().as_secs_f64();
-    // Certificate anchor: the PROTON pin, read from `gram::Q_0`. This was a
-    // local literal `1.10998`, which the 2026-08-15 re-pin never reached
-    // (the same defect v10_crt had), while `generation` below already
-    // recorded `gram::Q_0` -- so the certificate disagreed with itself.
-    let t_val = hecke_engine::gram::Q_0.sqrt();
-    let div = 2.0_f64.powi(pn as i32);
-    let alt_f = acc_alt.eval_f64(t_val) / div;
-    let net_f = acc_net.eval_f64(t_val) / div;
-    let fp = if net_f.abs() > 1e-30 { (alt_f / net_f).abs() } else { 0.0 };
+    // Certificate anchor: solved PROTON pin at 256-bit MPFR via qou_constants::q0::proton.
+    use rug::ops::Pow;
+    use rug::Float;
+    const PREC: u32 = 256;
+    let q0 = qou_constants::q0::proton(PREC);
+    let t_val = q0.sqrt();
+    let div = Float::with_val(PREC, 2u32).pow(pn);
+    let alt_f = acc_alt.eval_mpfr(&t_val) / &div;
+    let net_f = acc_net.eval_mpfr(&t_val) / &div;
+    let eps = Float::with_val(PREC, 10u32).pow(-30i32);
+    let fp = if net_f.clone().abs() > eps {
+        Float::with_val(PREC, &alt_f / &net_f).abs()
+    } else {
+        Float::with_val(PREC, 0)
+    };
 
     // L¹ norm: Σ|c_w(q₀)| — evaluate each word's coefficient and take absolute value
-    let mut l1_norm: f64 = 0.0;
+    let mut l1_norm = Float::with_val(PREC, 0);
     for (_w, c) in &terms {
-        l1_norm += c.eval_f64(t_val).abs();
+        l1_norm += c.eval_mpfr(&t_val).abs();
     }
-    l1_norm /= div;
+    l1_norm /= &div;
+
+    let fp_out = fp.to_f64();
+    let alt_out = alt_f.to_f64();
+    let net_out = net_f.to_f64();
+    let l1_out = l1_norm.to_f64();
 
     let sym = match z { 1=>"h",2=>"he",3=>"li",4=>"be",5=>"b",6=>"c",7=>"n",8=>"o",
         9=>"f",10=>"ne",11=>"na",12=>"mg",13=>"al",14=>"si",15=>"p",16=>"s",
         17=>"cl",18=>"ar",19=>"k",20=>"ca",_=>"?" };
-    println!("f_pauli({}{}) = {:.10}", a, sym, fp);
-    println!("  tr_alt = {:.10e}, net = {:.10e}", alt_f, net_f);
-    println!("  l1_norm = {:.10e}", l1_norm);
+    println!("f_pauli({}{}) = {:.10}", a, sym, fp_out);
+    println!("  tr_alt = {:.10e}, net = {:.10e}", alt_out, net_out);
+    println!("  l1_norm = {:.10e}", l1_out);
     println!("  {} words, pn={}, {:.2}s", terms.len(), pn, elapsed);
 
     // Write minimal cert
@@ -403,7 +420,7 @@ fn main() {
         "isotope": {"z": z, "n": n, "a": a, "symbol": sym},
         "engine": {"name": "hecke-modular", "version": "0.11.0"},
         "generation": hecke_engine::provenance::Generation::capture(hecke_engine::gram::Q_0),
-        "f_pauli_f64": fp, "tr_alt_f64": alt_f, "net_f64": net_f, "l1_norm_f64": l1_norm,
+        "f_pauli_f64": fp_out, "tr_alt_f64": alt_out, "net_f64": net_out, "l1_norm_f64": l1_out,
         "elapsed_seconds": elapsed,
     });
     let fname = format!("certificate-{}{}.json", a, sym);

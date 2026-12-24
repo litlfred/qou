@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.NonZeroDivisors
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -95,13 +96,14 @@ theorem prod_one_sub (x y₁ y₂ y₃ : R)
     x * ((1 - y₁) * (1 - y₂) * (1 - y₃)) = x := by
   linear_combination -h₁ + h₂ - x * h₃
 
-/-- The field form of `prod_one_sub`. -/
-theorem prod_one_sub' {K : Type*} [Field K] (x y₁ y₂ y₃ : K) (hx : x ≠ 0)
+/-- `prod_one_sub` with `x` cancelled, over any commutative ring: `x` only needs to be a
+non-zero-divisor (over a field, `x ≠ 0`). -/
+theorem prod_one_sub' {K : Type*} [CommRing K] (x y₁ y₂ y₃ : K) (hx : x ∈ nonZeroDivisors K)
     (h₁ : x * (y₁ + y₂ + y₃) = x ^ 2 + 1)
     (h₂ : x * (y₁ * y₂ + y₁ * y₃ + y₂ * y₃) = x ^ 2 + x + 1)
     (h₃ : y₁ * y₂ * y₃ = 1) :
     (1 - y₁) * (1 - y₂) * (1 - y₃) = 1 :=
-  mul_left_cancel₀ hx (by rw [prod_one_sub x y₁ y₂ y₃ h₁ h₂ h₃, mul_one])
+  (mul_cancel_left_mem_nonZeroDivisors hx).1 (by rw [prod_one_sub x y₁ y₂ y₃ h₁ h₂ h₃, mul_one])
 
 /-! ### The saddle condition is the curve -/
 

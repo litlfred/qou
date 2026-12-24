@@ -23,10 +23,14 @@ msgstr "بروتوكول المعايرة، وانتشار الخطأ وفق ف�
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
-msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
-msgstr "سجل النويدات ($Z = 0\\ldots 118$) ومخططات عقد الذرات الخفيفة"
+msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams"
+msgstr "سجلّ النويدات ($Z = 0\\ldots 118$) ومخططات كلمات الذرات الخفيفة"
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
 msgid "Knot-centric periodic table and interactive visualisations"
 msgstr "الجدول الدوري المتمحور حول العقد والتصويرات التفاعلية"
+
+#~ msgctxt "title"
+#~ msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
+#~ msgstr "سجل النويدات ($Z = 0\\ldots 118$) ومخططات عقد الذرات الخفيفة"

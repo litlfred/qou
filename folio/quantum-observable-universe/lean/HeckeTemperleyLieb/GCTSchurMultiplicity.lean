@@ -67,7 +67,6 @@ namespace QOU.Information
 
 open QOU.MathlibExt.QPartitionCombinatorics
 open QOU.MathlibExt.WenzlSchurElement
-open scoped Classical
 
 /-- **GCT multiplicity indicator.**  `1` if the Wedderburn block `λ` is present
     (Schur element nonzero), `0` if dropped (Schur element zero) — the block's

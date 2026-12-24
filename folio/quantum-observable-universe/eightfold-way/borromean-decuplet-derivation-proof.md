@@ -1,4 +1,4 @@
-**Proof.** The decuplet is the block of $V^{\otimes 3}$ on which every braid
+The decuplet is the block of $V^{\otimes 3}$ on which every braid
 generator acts by the same scalar $q$, so that the three strands can be
 exchanged freely. Two descriptions of that block meet here: on the flavour side
 it is the space of symmetric cubic polynomials in three variables, which is why

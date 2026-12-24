@@ -3,7 +3,7 @@
   "tool": {
     "id": "crate-qou-shaders",
     "title": "Rust crate qou-shaders (crates/qou-shaders)",
-    "description": "Skeleton: WGSL shaders shared by the browser (WebGPU) and native (wgpu) renderers of the GPU engine, with CPU reference kernels that are the shaders' test oracles. No GPU dependency. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-shaders/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+    "description": "WGSL shaders shared by the browser (WebGPU) and native (wgpu) renderers of the GPU engine, with CPU reference kernels that are the shaders' test oracles. No GPU dependency. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/qou-shaders/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
     "install": {
       "none": true
     },

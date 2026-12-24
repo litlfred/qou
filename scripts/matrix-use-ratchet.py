@@ -13,6 +13,12 @@ It counts, per Lean file and after comments and strings are stripped:
   type      the identifier `Matrix` (type, `Matrix.mul_apply`, `open Matrix`, ...)
   literal   a matrix literal `!![` (an entry-by-entry coordinate definition)
 
+Not counted: the declarations of the `![…]` vector notation (Fin-indexed tuples,
+not matrices), that is the `Matrix` namespace of Mathlib's `Data/Fin/VecNotation`
+(`cons_val*`, `vecCons`, `vecHead`, `vecTail`, `head_cons`, `tail_cons`,
+`empty_val'`, `range_cons`, ...) and of `Algebra/Group/Fin/Tuple` (`cons_add_cons`,
+`cons_sub_cons`, `cons_eq_zero_iff`, `smul_cons`, ...). See `VEC_NOTATION`.
+
 Blind spots, by design: `Fin n → Fin n → R` written without `Matrix`; `Mat`
 abbreviations defined elsewhere; matrices reached only through a Mathlib lemma.
 
@@ -44,8 +50,29 @@ _tba = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_tba)
 strip_comments = _tba.strip_comments
 
+# Mathlib declarations in namespace `Matrix` that are about `![…]` vectors, not
+# matrices: `Mathlib/Data/Fin/VecNotation.lean` and `Mathlib/Algebra/Group/Fin/Tuple.lean`.
+# `vecMul`, `vecMulVec`, `mulVec`, `dotProduct` are matrix-vector products and stay counted.
+VEC_NOTATION = [re.escape(n) for n in sorted("""
+cons_fin_one cons_head_tail cons_vecAlt0 cons_vecAlt1 cons_vecAppend
+cons_vec_bit0_eq_alt0 cons_vec_bit1_eq_alt1 const_fin1_eq empty_eq empty_val'
+empty_vecAlt0 empty_vecAlt1 empty_vecAppend head_cons head_fin_const range_cons
+range_cons_cons_empty range_cons_empty range_empty tail_cons vecAlt0
+vecAlt0_vecAppend vecAlt1 vecAlt1_vecAppend vecAppend vecAppend_apply_zero
+vecAppend_empty vecAppend_eq_ite vecCons vecCons_const vecCons_inj vecEmpty
+vecHead vecHead_vecAlt0 vecHead_vecAlt1 vecTail vec_single_eq_const
+smul_empty smul_cons empty_add_empty cons_add add_cons cons_add_cons head_add
+tail_add empty_sub_empty cons_sub sub_cons cons_sub_cons head_sub tail_sub
+zero_empty cons_zero_zero head_zero tail_zero cons_eq_zero_iff cons_nonzero_iff
+neg_empty neg_cons head_neg tail_neg
+""".split(), key=len, reverse=True)]
+
 RX = {
-    "type": re.compile(r"(?<![\w.'])Matrix(?![\w'])"),
+    # The `![…]` vector notation (Fin-indexed tuples, not matrices) is not counted.
+    "type": re.compile(
+        r"(?<![\w.'])Matrix(?![\w'])"
+        r"(?!\.(?:cons_val[\w']*|" + "|".join(VEC_NOTATION) + r")(?![\w']))"
+    ),
     "literal": re.compile(r"!!\["),
 }
 KINDS = list(RX)
@@ -80,6 +107,12 @@ def selftest() -> int:
         ("-- Matrix\n/- Matrix -/\ndef s := \"Matrix\"", {}),
         ("def m := MatrixX 3\ndef n := x.Matrixy", {}),
         ("variable (f : Module.End R M)\n#check LinearMap.trace", {}),
+        ("simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val']", {}),
+        ("simp [Matrix.vecCons, Matrix.vecHead, Matrix.vecTail]", {}),
+        ("simp [Matrix.cons_val_zero, Matrix.mul_apply]", {"type": 1}),
+        ("simp [Matrix.head_cons, Matrix.tail_cons, Matrix.empty_val', Matrix.cons_sub_cons]", {}),
+        ("simp [Matrix.cons_eq_zero_iff, Matrix.range_empty, Matrix.head_fin_const]", {}),
+        ("simp [Matrix.vecMul, Matrix.head_consX]", {"type": 2}),
     ]
     bad = 0
     for src, want in cases:

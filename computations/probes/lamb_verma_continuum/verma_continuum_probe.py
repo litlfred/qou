@@ -74,4 +74,7 @@ for q in ["1.01", "1.001", "1.0001"]:
     res[f"main q={q}"] = row(f"main q={q}", mp.log(mp.mpf(q)) / 2)
 res["main q0"] = row("main q0", mp.log(Q_MP) / 2)
 res["secondary q0"] = row("secondary q0 (a = ln q)", mp.log(Q_MP))
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
+res["scriptFile"] = Path(__file__).name
+_WB.stamp_staleness_metadata(res, script_path=__file__, engine="mpmath", q0_anchor="proton")
 atomic_write_json(Path(__file__).with_name("verma-continuum.witness.json"), res)

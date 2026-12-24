@@ -1,0 +1,333 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T06:15:09.974141+00:00",
+  "commitSha": "d56e126c88e0e80174906b3ed59959252d72c902",
+  "assertions": [
+    {
+      "name": "maximal_torus_weight_completeness_iff_rank_two",
+      "computed": "[2]|[3, 5, 9]|[3, 6]",
+      "expected": "[2]|[3, 5, 9]|[3, 6]",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MaximalTorusWeightCompletenessAndSl3ModularN46.maximal_torus_weight_completeness_iff_rank_two"
+    },
+    {
+      "name": "rank_two_multiplicity_free_vs_rank_three_fibonacci_dark_growth",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MaximalTorusWeightCompletenessAndSl3ModularN46.rank_three_exponential_dark_multiplicity_all_levels"
+    },
+    {
+      "name": "companion_sl3_unimodular_snakes_tl_and_yang_baxter_symbolic",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MaximalTorusWeightCompletenessAndSl3ModularN46.companionE_three_strand_tl_and_yang_baxter"
+    },
+    {
+      "name": "companion_sl3_multi_patch_27x27_yang_baxter_85dps",
+      "computed": "2.247204650252255197034807718652164753559211202621207991841834617852983972803519831754e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "MaximalTorusWeightCompletenessAndSl3ModularN46.companionE_three_strand_tl_and_yang_baxter"
+    },
+    {
+      "name": "modular_charpoly_fixed_vec_and_universal_character_commutation",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MaximalTorusWeightCompletenessAndSl3ModularN46.companionModularM_spectrum_and_fixed_vector"
+    },
+    {
+      "name": "kms_hecke_haar_q1_and_pbw_k2_uniquely_select_rank_two",
+      "computed": "True|[(2, -1)]|[2]",
+      "expected": "True|[(2, -1)]|[2]",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MaximalTorusWeightCompletenessAndSl3ModularN46.haar_tracial_at_classical_point_iff_rank_two"
+    },
+    {
+      "name": "intrinsic_kms_clock_degree5_collapse_and_csco_completeness_iff_rank_two",
+      "computed": "True|[2]|True",
+      "expected": "True|[2]|True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MaximalTorusWeightCompletenessAndSl3ModularN46.csco_process_times_clock_complete_iff_rank_two"
+    },
+    {
+      "name": "vandermonde_triplet_det_and_reeb_neutral_vector_obstruction",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MaximalTorusWeightCompletenessAndSl3ModularN46.reeb_neutral_vector_on_fundamental_strand"
+    },
+    {
+      "name": "n46_polynomial_fibre_growth_premise_uninstantiated_no_fit",
+      "computed": "none",
+      "expected": "none",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MaximalTorusWeightCompletenessAndSl3ModularN46.N46PolynomialFibreGrowthPremise"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "ntable-n46-torus-weight-sl3-modular",
+  "scriptFile": "ntable_n46_torus_weight_sl3_modular_probe.py",
+  "scriptHash": "662e57ba3703",
+  "scriptCommitSha": "d56e126c88e0e80174906b3ed59959252d72c902",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_n46_torus_weight_sl3_modular_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_n46_torus_weight_sl3_modular_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe for N46 (qou-jenr): Option 4 2-strand maximal-torus tomographic weight-completeness theorem (d_2 = n^2 - 1 <= n(n+1)/2 iff n = 2, opposite-paired bounds 3 / <=5 / <=9, dark multiplicity >= 3 at n = 3 and >= 6 at n = 4), Option 1 division-free companion form E in SL_3(Z[q, q^{-1}]) independence witness (det E = 1, planar snakes, 9x9 TL/Hecke relations, 27x27 Jones-TL and Yang-Baxter equations, Fibonacci ranks F_{2k+2}), and Options 5 & 3 modular matrix M_E = E^{-1} E^T spectrum, universal character-modular commutation, KMS-Hecke thermal alignment, q = 1 Haar non-traciality, and PBW k = 2 symmetric-tensor rank identity.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "probe": "ntable-n46-torus-weight-sl3-modular",
+    "target": "N46 Complete Formalization Package (qou-jenr): 2-Strand Maximal-Torus & Intrinsic KMS-Clock CSCO Completeness, Division-Free SL_3(Z[q, q^{-1}]) Independence Witness, and Modular KMS/PBW/Reeb Spin-Statistics Diagnostics",
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MaximalTorusWeightCompletenessAndSl3ModularN46.lean",
+    "work_dps": 95,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "substrate_field_note": "q(x) > 1 is a locally varying substrate deformation field across cosmic and gravitational patches; q_0 is solely our local solar/galactic ambient patch benchmark.",
+    "local_ambient_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "all_invariants_exact": true,
+    "section_1_maximal_torus_weight_completeness": {
+      "all_exact": true,
+      "surviving_ranks_general_n_2_to_15": [
+        2
+      ],
+      "surviving_ranks_self_dual_n_2_to_15": [
+        2
+      ],
+      "n2_n3_n4_opposite_bounds": [
+        3,
+        5,
+        9
+      ],
+      "n3_n4_self_dual_min_dark_states": [
+        3,
+        6
+      ],
+      "rank2_all_levels_multiplicity_free_k_0_to_8": true,
+      "rank3_all_k_ge_2_dark_positive_k_0_to_8": true,
+      "rank_ledger_n_2_to_6": [
+        {
+          "rank_n": 2,
+          "d2_adjoint_rank": 3,
+          "unordered_pair_bound": 3,
+          "opposite_paired_bound": 3,
+          "min_dark_states_general": 0,
+          "min_dark_states_self_dual": 0
+        },
+        {
+          "rank_n": 3,
+          "d2_adjoint_rank": 8,
+          "unordered_pair_bound": 6,
+          "opposite_paired_bound": 5,
+          "min_dark_states_general": 2,
+          "min_dark_states_self_dual": 3
+        },
+        {
+          "rank_n": 4,
+          "d2_adjoint_rank": 15,
+          "unordered_pair_bound": 10,
+          "opposite_paired_bound": 9,
+          "min_dark_states_general": 5,
+          "min_dark_states_self_dual": 6
+        },
+        {
+          "rank_n": 5,
+          "d2_adjoint_rank": 24,
+          "unordered_pair_bound": 15,
+          "opposite_paired_bound": 13,
+          "min_dark_states_general": 9,
+          "min_dark_states_self_dual": 11
+        },
+        {
+          "rank_n": 6,
+          "d2_adjoint_rank": 35,
+          "unordered_pair_bound": 21,
+          "opposite_paired_bound": 19,
+          "min_dark_states_general": 14,
+          "min_dark_states_self_dual": 16
+        }
+      ],
+      "rank3_level_ledger_k_0_to_8": [
+        {
+          "level_k": 0,
+          "rank3_simple_dim_F_2k_plus_2": 1,
+          "rank3_multiset_weight_bound": 1,
+          "rank3_min_dark_states": 0
+        },
+        {
+          "level_k": 1,
+          "rank3_simple_dim_F_2k_plus_2": 3,
+          "rank3_multiset_weight_bound": 3,
+          "rank3_min_dark_states": 0
+        },
+        {
+          "level_k": 2,
+          "rank3_simple_dim_F_2k_plus_2": 8,
+          "rank3_multiset_weight_bound": 6,
+          "rank3_min_dark_states": 2
+        },
+        {
+          "level_k": 3,
+          "rank3_simple_dim_F_2k_plus_2": 21,
+          "rank3_multiset_weight_bound": 10,
+          "rank3_min_dark_states": 11
+        },
+        {
+          "level_k": 4,
+          "rank3_simple_dim_F_2k_plus_2": 55,
+          "rank3_multiset_weight_bound": 15,
+          "rank3_min_dark_states": 40
+        },
+        {
+          "level_k": 5,
+          "rank3_simple_dim_F_2k_plus_2": 144,
+          "rank3_multiset_weight_bound": 21,
+          "rank3_min_dark_states": 123
+        },
+        {
+          "level_k": 6,
+          "rank3_simple_dim_F_2k_plus_2": 377,
+          "rank3_multiset_weight_bound": 28,
+          "rank3_min_dark_states": 349
+        },
+        {
+          "level_k": 7,
+          "rank3_simple_dim_F_2k_plus_2": 987,
+          "rank3_multiset_weight_bound": 36,
+          "rank3_min_dark_states": 951
+        },
+        {
+          "level_k": 8,
+          "rank3_simple_dim_F_2k_plus_2": 2584,
+          "rank3_multiset_weight_bound": 45,
+          "rank3_min_dark_states": 2539
+        }
+      ]
+    },
+    "section_2_companion_sl3_independence_witness": {
+      "all_exact": true,
+      "det_E_eq_1": true,
+      "E_mul_Einv_eq_I3": true,
+      "loop_trace_eq_minus_q_plus_qi": true,
+      "ev_surjective_and_snakes_exact": true,
+      "two_strand_tl_hecke_chirality_exact": true,
+      "three_strand_27x27_tl_and_ybe_exact": true,
+      "fibonacci_simple_dims_k_0_to_5": [
+        1,
+        3,
+        8,
+        21,
+        55,
+        144
+      ],
+      "max_27x27_ybe_residual_across_patches_85dps": "2.247204650252255197034807718652164753559211202621207991841834617852983972803519831754e-95",
+      "multi_patch_evaluations": [
+        {
+          "patch": "near_horizon_1001_over_1000",
+          "q_value_85dps": "1.001000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "tl_loop_delta_85dps": "-2.000000999000999000999000999000999000999000999000999000999000999000999000999000999001",
+          "chirality_gap_q_minus_qi_85dps": "0.001999000999000999000999000999000999000999000999000999000999000999000999000999000999001",
+          "max_27x27_ybe_residual_85dps": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95"
+        },
+        {
+          "patch": "local_ambient_q0",
+          "q_value_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "tl_loop_delta_85dps": "-2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "chirality_gap_q_minus_qi_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "max_27x27_ybe_residual_85dps": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95"
+        },
+        {
+          "patch": "gravitational_cusp_3_over_2",
+          "q_value_85dps": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "tl_loop_delta_85dps": "-2.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "chirality_gap_q_minus_qi_85dps": "0.8333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "max_27x27_ybe_residual_85dps": "2.247204650252255197034807718652164753559211202621207991841834617852983972803519831754e-95"
+        }
+      ]
+    },
+    "section_3_modular_spectrum_kms_and_pbw": {
+      "all_exact": true,
+      "M_E_rows_verified": true,
+      "char_poly_factorization_and_cayley_hamilton_exact": true,
+      "fixed_vector_1_1_1_eigenvalue_plus_one_exact": true,
+      "universal_character_point_and_commutation_exact": true,
+      "rank2_kms_hecke_aligned_and_rank3_violated": true,
+      "haar_tracial_q1_survivors_n_2_to_20": [
+        {
+          "rank_n": 2,
+          "scalar_eps": -1
+        }
+      ],
+      "pbw_k2_survivors_n_2_to_30": [
+        2
+      ],
+      "ambient_q0_M_E_eigenvalues_85dps": {
+        "lambda_fixed": "1",
+        "lambda_quadratic_plus": "-0.3801151558367662848650365629234848784143318294246894658314197821947878270442797425545",
+        "lambda_quadratic_minus": "-2.630781710870356014887455415168377937474908919059443450932512643709834201186436397353",
+        "trace_sum_residual": "0.0",
+        "det_product_residual": "0.0"
+      },
+      "classical_q1_M_E_nontracial_eigenvalues_85dps": {
+        "lambda_fixed": "1",
+        "lambda_golden_plus": "-0.3819660112501051517954131656343618822796908201942371378645513772947395371810975502928",
+        "lambda_golden_minus": "-2.618033988749894848204586834365638117720309179805762862135448622705260462818902449707"
+      }
+    },
+    "section_4_intrinsic_kms_clock_csco_and_reeb_obstruction": {
+      "all_exact": true,
+      "universal_rank3_clock_degree5_collapse_exact": true,
+      "csco_process_times_clock_complete_ranks_n_2_to_30": [
+        2
+      ],
+      "csco_deficit_factorization_verified": true,
+      "vandermonde_triplet_det_symbolic_and_positive": true,
+      "ambient_q0_triplet_vandermonde_det_85dps": "0.01837403324030387326062706544826601791502890727567887362270569052701242118428002033480",
+      "ambient_q0_triplet_vandermonde_residual_85dps": "5.559490671196985513497571178957178426774090214818092688150372101459205141050374583765e-97",
+      "gelfand_tsetlin_times_clock_resolves_2_pow_m_strands_0_to_16": true,
+      "reeb_neutral_vector_at_n3_and_zero_kernel_at_n2": true,
+      "ambient_q0_rank2_clock_minus_id_det_85dps": "4.010896866707122299752491978091862815889240748484132916763932425904622028230716139908"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -51,7 +51,7 @@ import glob
 import json
 import re
 import sys
-from decimal import Decimal, getcontext
+from decimal import Decimal, localcontext
 from pathlib import Path
 from typing import Optional
 
@@ -78,7 +78,7 @@ assert Q0_SHAPE.match(Q_50_DIGIT_STR), (
     f"q₀ basin drift: current q₀ {Q_50_DIGIT_STR!r} does not match the "
     f"derived basin pattern {Q0_SHAPE.pattern!r}; widen _BASIN.")
 
-getcontext().prec = 80
+_DECIMAL_PREC = 80
 
 
 # ── Compare at the RECORDED value's own precision ────────────────────
@@ -138,8 +138,10 @@ def matches_live_q0(recorded: str, live: str = Q_50_DIGIT_STR,
     (`_assert_tolerance_cannot_mask_a_pin_flip`).
     """
     try:
-        tol = max(_tolerance_for(recorded, max_sig), _tolerance_for(live))
-        return abs(Decimal(recorded) - Decimal(live)) <= tol
+        with localcontext() as ctx:
+            ctx.prec = _DECIMAL_PREC
+            tol = max(_tolerance_for(recorded, max_sig), _tolerance_for(live))
+            return abs(Decimal(recorded) - Decimal(live)) <= tol
     except ArithmeticError:
         return False
 
@@ -155,10 +157,12 @@ def _assert_tolerance_cannot_mask_a_pin_flip() -> None:
         return  # anchors unreadable in this container; nothing to check
     if not (muon and proton):
         return
-    gap = abs(Decimal(muon) - Decimal(proton))
-    # Shortest string the basin regex can match => loosest tolerance granted.
-    shortest = _BASIN + "0" * 6
-    loosest = _tolerance_for(shortest)
+    with localcontext() as ctx:
+        ctx.prec = _DECIMAL_PREC
+        gap = abs(Decimal(muon) - Decimal(proton))
+        # Shortest string the basin regex can match => loosest tolerance granted.
+        shortest = _BASIN + "0" * 6
+        loosest = _tolerance_for(shortest)
     assert loosest * 100 < gap, (
         f"q₀ staleness tolerance {loosest} is within 100x of the muon/proton "
         f"separation {gap}; the comparator could now accept a flipped pin. "
@@ -364,7 +368,8 @@ def _selftest() -> int:
         "q0Anchor": "independent",
         "q0AnchorReason": "derives q from Vol(4_1) and m_mu/m_e; reads no pin",
         "assertions": [{"name": "substrate q", "computed": float(_SELFTEST_STALE),
-                        "expected": 1.10997, "tolerance": 1e-3}],
+                        # reference-literal-intentional: _selftest() fixture mirroring knot-volumes.py's independent derived-output 5-sig-fig range check.
+                        "expected": float(_SELFTEST_STALE[:7]), "tolerance": 1e-3}],
     }
 
     def case(label, doc, want):

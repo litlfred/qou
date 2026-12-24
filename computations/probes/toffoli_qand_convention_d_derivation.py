@@ -169,8 +169,15 @@ def main() -> int:
     no_extra_root = (len(real_roots) == 0)
     print(f"\n  sextic real roots: {real_roots}   -> Phi_D vanishes only at q = 1: {no_extra_root}")
 
-    # The C threshold, and what D says there.
-    q_phi = mp.findroot(lambda x: mp.sqrt(x) ** 3 + mp.sqrt(x) - 1, mp.mpf("0.47"))
+    # The C threshold, and what D says there: y = sqrt(q) > 0 solves y^3 + y - 1 = 0 (Cardano).
+    _wdps = max(int(mp.mp.dps), 85)
+    with mp.workdps(_wdps + 20):
+        _third = mp.mpf(1) / 3
+        _s93 = mp.sqrt(mp.mpf(93)) / 18
+        _y_phi = (mp.mpf(1) / 2 + _s93) ** _third - (-mp.mpf(1) / 2 + _s93) ** _third
+        assert abs(_y_phi ** 3 + _y_phi - 1) < mp.mpf("1e-70")
+        _q_phi_raw = _y_phi ** 2
+    q_phi = +mp.mpf(_q_phi_raw)
     print(f"\n  convention-C threshold q_Phi = {mp.nstr(q_phi, 18)}")
     print(f"    Phi_C(q_Phi) = {mp.nstr(phi_C(q_phi), 8)}   (zero — the phase reversal)")
     print(f"    Phi_D(q_Phi) = {mp.nstr(phi_D(q_phi), 12)}   (not zero — no reversal under D)")

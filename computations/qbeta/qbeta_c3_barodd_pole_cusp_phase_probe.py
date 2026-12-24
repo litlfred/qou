@@ -58,20 +58,29 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+if str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
 import _path_bridge as _bridge  # noqa: E402, F401
 
-from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
+
+from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 # --- measured targets (anchor-blind witness) ---
 # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 36 digits, correct to 17 (qou-ckbv)
 VOL_4_1 = 2 * mp.clsin(2, mp.pi / 3)
 S_MUON = mp.mpf("0.00968298")
 S_PROTON = mp.mpf("-0.03945936")
-# substrate anchors (muon-canonical q0 for computations/ layer; proton pin nearby)
-Q0_MUON = mp.mpf("1.10997858275138080759166909561076887987")
+# substrate proton anchor (the prior variable name Q0_MUON held the 40-digit proton pin)
+Q0_MUON = q_at(85)
 
 Z0 = mp.e ** (mp.mpc(0, 1) * mp.pi / 3)  # complete cusp shape e^{iπ/3}
 
@@ -83,7 +92,12 @@ def gluing_residual(z, m):
 
 
 def solve_shape(m, seed=Z0):
-    return mp.findroot(lambda z: gluing_residual(z, m), seed)
+    """The geometric-branch shape: the root of the gluing quartic
+    m^4 z^4 - (m^4 + m^2) z^3 + m^2 z^2 - 1 nearest the complete shape ``seed``,
+    from the certified roots of the quartic (certified_roots.poly_roots)."""
+    m2 = m * m
+    return min(poly_roots([m2 * m2, -(m2 * m2 + m2), m2, 0, -1]),
+               key=lambda r: abs(r - seed))
 
 
 def bloch_wigner(z):
@@ -172,14 +186,14 @@ def main() -> int:
     vol1 = vol_of_m(mp.mpf(1))
     err = mp.fabs(vol1 - VOL_4_1)
     print(f"  Newton at m=1: Vol = {mp.nstr(vol1,12)}  (|Δ vs Vol(4₁)| = {float(err):.2e})")
-    h = mp.mpf("1e-6")
+    h = mp.mpf(10) ** (-6)
     # small real meridian perturbation m = e^{u/2}, u real small
     dvol = (vol_of_m(mp.e ** (h / 2)) - vol_of_m(mp.e ** (-h / 2))) / h
     print(f"  dVol/du at complete (real u) = {mp.nstr(dvol,6)}  (≈0: Vol extremal at complete ✓)")
     print("  The steep observable-sensitivity lives in the IMAGINARY (CS) direction:")
     print("  a complex meridian perturbation moves S at O(1/Δq) — the dc3/dq≈4.66e6 wall")
     print("  (PR #1821). So φ(q0) is the near-singular pole-seeded Newton, not smooth.")
-    solver_ok = err < mp.mpf("1e-9") and mp.fabs(dvol) < mp.mpf("1e-3")
+    solver_ok = err < (mp.mpf(10) ** (-9)) and mp.fabs(dvol) < (mp.mpf(10) ** (-3))
 
     # ---- verdict ----
     sep("VERDICT")
@@ -207,15 +221,21 @@ def main() -> int:
         "geometric_condition": "q* with real meridian (S=0) is well-posed",
         "next": "seed gluing Newton with substrate pole q0^{-k}; not a fit"})
     wb.add_assertion("cusp_barEven_eq_one", computed=fmt(mp.fabs(barEven - 1)),
-                     expected=0.0, tolerance=1e-20,
+                     expected="0", tolerance="1e-20",
                      source="ω=e^{iπ/3}: barEven ω = 1 (Lean CuspShapeBarParity)")
     wb.add_assertion("cusp_barOdd_sq_eq_neg3", computed=fmt(mp.fabs(barOdd**2 + 3)),
-                     expected=0.0, tolerance=1e-20,
+                     expected="0", tolerance="1e-20",
                      source="ω=e^{iπ/3}: (barOdd ω)² = −3 (Lean CuspShapeBarParity)")
-    wb.add_assertion("gluing_newton_vol_and_extremal", computed=float(err),
-                     expected=0.0, tolerance=1e-9,
+    wb.add_assertion("gluing_newton_vol_and_extremal", computed=fmt(err),
+                     expected="0", tolerance="1e-9",
                      source="Newton at m=1 recovers Vol(4₁); Vol extremal at complete")
-    wb.save()
+    _payload = wb.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = fmt(Q0_MUON)
+    atomic_write_json(
+        Path(__file__).with_name("qbeta-c3-barodd-pole-cusp-phase.witness.json"),
+        _payload,
+    )
 
     ok = be_ok and bo_ok and solver_ok
     print(f"\n  RESULT: {'ALL OK' if ok else 'CHECK'}")

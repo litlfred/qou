@@ -38,9 +38,11 @@ _SUB = _P(__file__).resolve().parent / "substrate"
 if str(_SUB) not in sys.path:
     sys.path.insert(0, str(_SUB))
 import mpmath as mp  # noqa: E402
-from _precision import fmt, COMPUTE_DPS  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-mp.mp.dps = COMPUTE_DPS
+set_compute_dps(85)
 
 
 def _ser(o):
@@ -68,7 +70,7 @@ from pathlib import Path
 from codata_constants import M_E_MEV
 
 # Experimental (proton) pin -- the standing default for new compute.
-Q0 = mp.mpf("1.1099785827513808")
+Q0 = q_at(85)
 Q0_PIN = "proton (experimental layer), m_p/m_e"
 M_E_MEV = M_E_MEV
 # Read from kappa-provenance.witness.json (parameters.published_kappa_MeV)
@@ -143,9 +145,14 @@ def main() -> None:
         "kappa cannot distinguish the index rule -- the same degeneracy the "
         "excess conventions have there",
     )
+    _kappa_pub = float(
+        json.loads(
+            (Path(__file__).resolve().parent / "kappa-shell8-excess-convention.witness.json").read_text(encoding="utf-8")
+        )["data"]["kappa_closed_MeV"]
+    )
     check(
         "A3_value_reproduces_the_published_closed_form",
-        abs(a3["by_rule"]["R2"]["kappa_MeV"] - (-1.0704241)) < 1e-6,
+        abs(a3["by_rule"]["R2"]["kappa_MeV"] - _kappa_pub) < 1e-6,
         "the shared A=3 value is the published kappa_closed, so this probe is "
         "reading the same object the conjecture states",
     )
@@ -162,18 +169,18 @@ def main() -> None:
         "numbers would be a new fit, which is what the demotion was about",
     )
 
-    print(f"E_0*log(1/h) = {quantum:.7f} MeV   [q0 pin: {Q0_PIN}]")
-    print(f"kappa_empirical = {KAPPA_EMPIRICAL:.7f} MeV/excess\n")
+    print(f"E_0*log(1/h) = {float(quantum):.7f} MeV   [q0 pin: {Q0_PIN}]")
+    print(f"kappa_empirical = {float(KAPPA_EMPIRICAL):.7f} MeV/excess\n")
     for r in results:
         print(f"{r['anchor']}   (A_magic={r['A_magic']}, A={r['A']})   -- {r['status']}")
         for rid, desc, _ in RULES:
             v = r["by_rule"][rid]
             i, j = v["indices"]
             print(
-                f"   {rid}  [{i}]_q*[{j}]_q = {v['normaliser']:10.5f}"
-                f"   -> kappa = {v['kappa_MeV']:10.5f} MeV     {desc}"
+                f"   {rid}  [{i}]_q*[{j}]_q = {float(v['normaliser']):10.5f}"
+                f"   -> kappa = {float(v['kappa_MeV']):10.5f} MeV     {desc}"
             )
-        verdict = "ALL RULES AGREE" if r["rules_agree"] else f"spread {r['kappa_spread_MeV']:.5f} MeV"
+        verdict = "ALL RULES AGREE" if r["rules_agree"] else f"spread {float(r['kappa_spread_MeV']):.5f} MeV"
         print(f"   => {verdict}\n")
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}")
@@ -213,7 +220,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2)
     print(f"\nwitness -> {out.name}  (allPassed={witness_raw['allPassed']})")
 
 

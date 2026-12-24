@@ -69,11 +69,13 @@ for _p in (_ROOT, _ROOT / "substrate",
            _ROOT.parent / "tools" / "qou-substrate" / "python"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
-from qou_substrate.witness import WitnessBuilder   # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
+from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import WitnessBuilder, atomic_write_json   # noqa: E402
 
-mp.dps = 40
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
-Q0 = mp.mpf("1.1099785827513808")
+Q0 = q_at(85)
 N_TOP_GAPS = 7
 
 
@@ -174,7 +176,7 @@ def main() -> int:
                     len(bad), 0, tolerance=0,
                     source="symbolic over Fractions, l = 1..12")
     w.add_assertion("scale_is_NOT_predicted_window_is_wide",
-                    1 if frac > mp.mpf("0.25") else 0, 1, tolerance=0,
+                    1 if frac > (mp.mpf(1) / mp.mpf(4)) else 0, 1, tolerance=0,
                     source=f"{frac:.1%} of the scanned coupling range works")
     w.add_caveat(
         "Closures are the 7 largest energy gaps with false positives counted. "
@@ -188,7 +190,13 @@ def main() -> int:
         "positive and unaffected; it says the ribbon twist supplies the right "
         "l-dependence without a parameter."
     )
-    w.save()
+    _payload = w.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(Q0)
+    atomic_write_json(
+        Path(__file__).with_name("framing-spin-orbit-magic.witness.json"),
+        _payload,
+    )
     return 0
 
 

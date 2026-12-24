@@ -25,7 +25,7 @@ open Matrix
 open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The flip `u ↔ d` as a matrix: reversal of `Fin 3`. -/
 def Flip : Matrix (Fin 3) (Fin 3) R := !![0, 0, 1; 0, 1, 0; 1, 0, 0]
@@ -49,12 +49,15 @@ theorem flip_A₂Inv_one : Flip * A₂Inv (1 : R) * Flip = B₂Inv 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [Flip, A₂Inv, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
 
-/-- At `q = 2` the flip does NOT intertwine `σ₀` (characteristic ≠ 2, 3 suffices; here `CharZero`). -/
-theorem flip_A₁_two_ne [CharZero R] : Flip * A₁ (2 : R) * Flip ≠ B₁ 2 := by
-  intro h
-  have := congrFun (congrFun h 0) 0
-  simp [Flip, A₁, B₁, Matrix.mul_apply, Fin.sum_univ_three] at this
-  norm_num at this
+/-- The flip intertwines `σ₀` only where `q = q⁻¹`: its corner entry moves. For `q = 2` over `ℚ`
+it fails. -/
+theorem sub_inverse_eq_zero_of_flip_A₁ (q : R) (h : Flip * A₁ q * Flip = B₁ q) :
+    q - Ring.inverse q = 0 := by
+  have h1 := congrFun (congrFun h 1) 1
+  have h2 := congrFun (congrFun h 2) 2
+  have h3 := congrFun (congrFun h 0) 0
+  simp [Flip, A₁, B₁, Matrix.mul_apply, Fin.sum_univ_three] at h1 h2 h3
+  grind
 
 /-- Conjugation by the involution `Flip` is multiplicative, so it carries any product of
 generators on `W_p` to the same product on `W_n`. -/
@@ -91,7 +94,9 @@ theorem pair_charge_equal_iff (u d : R) :
     u ^ 2 + 2 * u * d = 2 * u * d + d ^ 2 ↔ u ^ 2 = d ^ 2 := by
   constructor <;> intro h <;> linear_combination h
 
-/-- The Standard Model values break it. -/
-theorem sm_charges_not_mirror [CharZero R] : (2 / 3 : R) ^ 2 ≠ (-1 / 3) ^ 2 := by norm_num
+/-- The Standard Model values break it. In third-units `u = 2`, `d = −1`, over any ring with
+`3 ≠ 0`. -/
+theorem sm_charges_not_mirror (h3 : (3 : R) ≠ 0) : (2 : R) ^ 2 ≠ (-1) ^ 2 := fun h =>
+  h3 (by linear_combination h)
 
 end QOU.MassTheory.QOneFlipSymmetry

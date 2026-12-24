@@ -10,7 +10,7 @@ lattice (primary/dependent per §3b-tax, dependency threaded through
 `[instance]` binders) sitting on top of a **provable** genus / enumeration /
 far-commuting / bar-parity core.
 
-LaTeX label (of the top node): `conj:electroweak-higgs-torus-link-triplet`.
+LaTeX label (of the top node): `ident:electroweak-higgs-torus-link-triplet`.
 
 ## The lattice (narrowed 2026-07-05)
 

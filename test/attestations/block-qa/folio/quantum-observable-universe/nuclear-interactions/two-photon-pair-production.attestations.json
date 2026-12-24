@@ -1,0 +1,811 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/two-photon-pair-production",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/two-photon-pair-production"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. Third-person scholarly voice throughout; no second-person or lecturer cadence. The ruling/status parenthetical was removed from the prose in this PR."
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. No status-update tells or filler intensifiers."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:03.000Z",
+        "reviewed_sha": "a8471b2db90a0df8dae88a0212a62731fc9c3e14",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:13:07.137Z",
+        "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
+        "evidence": "Full read (remark interpreting conj:symmetric-crystal-pair-production, ~2.2kB). 'The photon is the empty knot, distinct from the unknot representing the neutrino' is load-bearing disambiguation of two objects a reader would otherwise conflate - the false-positive class, kept. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' is a substantive three-property enumeration. The block closes on a genuine falsifier ('Observation of this channel without a recoiling external boundary falsifies it'), which is a testable condition rather than a quotable line. All ten categories clean."
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. 'distinct from the unknot 0₁ representing the neutrino' is a mathematical contrast that is the claim; passes with this note."
+      },
+      {
+        "field_hash": {
+          "md": "a8e662790b04",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after the follow-up fixes on PR #8829 (commit 74699c47f). 'distinct from the unknot 0₁' is the claim, not a rhetorical contrast."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:13:07.195Z",
+        "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
+        "evidence": "Full read (remark interpreting conj:symmetric-crystal-pair-production, ~2.2kB). 'The photon is the empty knot, distinct from the unknot representing the neutrino' is load-bearing disambiguation of two objects a reader would otherwise conflate - the false-positive class, kept. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' is a substantive three-property enumeration. The block closes on a genuine falsifier ('Observation of this channel without a recoiling external boundary falsifies it'), which is a testable condition rather than a quotable line. All ten categories clean."
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a8e662790b04",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after the follow-up fixes on PR #8829 (commit 74699c47f). No instance."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:13:07.238Z",
+        "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
+        "evidence": "Full read (remark interpreting conj:symmetric-crystal-pair-production, ~2.2kB). 'The photon is the empty knot, distinct from the unknot representing the neutrino' is load-bearing disambiguation of two objects a reader would otherwise conflate - the false-positive class, kept. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' is a substantive three-property enumeration. The block closes on a genuine falsifier ('Observation of this channel without a recoiling external boundary falsifies it'), which is a testable condition rather than a quotable line. All ten categories clean."
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. Only the compound 'energy–momentum' (en dash); no stylistic dashes."
+      },
+      {
+        "field_hash": {
+          "md": "a8e662790b04",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after the follow-up fixes on PR #8829 (commit 74699c47f). Only the compound 'energy–momentum'."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:13:07.313Z",
+        "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
+        "evidence": "Full read (remark interpreting conj:symmetric-crystal-pair-production, ~2.2kB). 'The photon is the empty knot, distinct from the unknot representing the neutrino' is load-bearing disambiguation of two objects a reader would otherwise conflate - the false-positive class, kept. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' is a substantive three-property enumeration. The block closes on a genuine falsifier ('Observation of this channel without a recoiling external boundary falsifies it'), which is a testable condition rather than a quotable line. All ten categories clean."
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' lists three distinct properties the argument uses; substantive."
+      },
+      {
+        "field_hash": {
+          "md": "a8e662790b04",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after the follow-up fixes on PR #8829 (commit 74699c47f). 'zero crossings, zero graded Hecke energy, and strict bar-invariance' lists three properties the argument uses."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:13:07.414Z",
+        "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
+        "evidence": "Full read (remark interpreting conj:symmetric-crystal-pair-production, ~2.2kB). 'The photon is the empty knot, distinct from the unknot representing the neutrino' is load-bearing disambiguation of two objects a reader would otherwise conflate - the false-positive class, kept. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' is a substantive three-property enumeration. The block closes on a genuine falsifier ('Observation of this channel without a recoiling external boundary falsifies it'), which is a testable condition rather than a quotable line. All ten categories clean."
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a8e662790b04",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after the follow-up fixes on PR #8829 (commit 74699c47f). No instance."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:13:07.490Z",
+        "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
+        "evidence": "Full read (remark interpreting conj:symmetric-crystal-pair-production, ~2.2kB). 'The photon is the empty knot, distinct from the unknot representing the neutrino' is load-bearing disambiguation of two objects a reader would otherwise conflate - the false-positive class, kept. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' is a substantive three-property enumeration. The block closes on a genuine falsifier ('Observation of this channel without a recoiling external boundary falsifies it'), which is a testable condition rather than a quotable line. All ten categories clean."
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a8e662790b04",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after the follow-up fixes on PR #8829 (commit 74699c47f). No instance."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:13:07.578Z",
+        "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
+        "evidence": "Full read (remark interpreting conj:symmetric-crystal-pair-production, ~2.2kB). 'The photon is the empty knot, distinct from the unknot representing the neutrino' is load-bearing disambiguation of two objects a reader would otherwise conflate - the false-positive class, kept. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' is a substantive three-property enumeration. The block closes on a genuine falsifier ('Observation of this channel without a recoiling external boundary falsifies it'), which is a testable condition rather than a quotable line. All ten categories clean."
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a8e662790b04",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after the follow-up fixes on PR #8829 (commit 74699c47f). No instance."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:13:07.622Z",
+        "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
+        "evidence": "Full read (remark interpreting conj:symmetric-crystal-pair-production, ~2.2kB). 'The photon is the empty knot, distinct from the unknot representing the neutrino' is load-bearing disambiguation of two objects a reader would otherwise conflate - the false-positive class, kept. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' is a substantive three-property enumeration. The block closes on a genuine falsifier ('Observation of this channel without a recoiling external boundary falsifies it'), which is a testable condition rather than a quotable line. All ten categories clean."
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a8e662790b04",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after the follow-up fixes on PR #8829 (commit 74699c47f). No instance."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:13:07.685Z",
+        "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
+        "evidence": "Full read (remark interpreting conj:symmetric-crystal-pair-production, ~2.2kB). 'The photon is the empty knot, distinct from the unknot representing the neutrino' is load-bearing disambiguation of two objects a reader would otherwise conflate - the false-positive class, kept. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' is a substantive three-property enumeration. The block closes on a genuine falsifier ('Observation of this channel without a recoiling external boundary falsifies it'), which is a testable condition rather than a quotable line. All ten categories clean."
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "severity": "minor",
+        "evidence": "'The only admissible step is the paired operator' and 'forbids any single-photon pair-production channel'. After the migration the no-crossings argument covers only the φ=0 term γ(0)=1; a general photon γ(φ) has crossings (φ₀σ₀, φ₁σ₁, φ₀₁σ₀σ₁⁻¹), so 'any' single-photon channel is not covered by the stated argument. Also note: at φ=ψ=0 the σ₀σ₁σ₀ coefficient of NF(γγ) is φ₀₁ψ₀+φ₁ψ₀₁=0, so the paired crystal step is not the Gröbner–Shirshov γγ→e⁻ coordinate. PROPOSED: scope 'forbids' to γ(0), or supply the general-φ argument; flagged, not fixed (claim-bearing).",
+        "notes": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹."
+      },
+      {
+        "field_hash": {
+          "md": "a8e662790b04",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after the follow-up fixes on PR #8829 (commit 74699c47f). Resolved: the exclusion is now stated for the polarisation-free state γ(0) only ('For this polarisation-free state … admits no unimodal lowering step'; falsification handle scoped to γ(0) → e⁻e⁺, and the remark says it makes no claim for φ ≠ 0). 'The only admissible step' is now 'The admissible step'."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "39487a360d68",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:13:07.777Z",
+        "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
+        "evidence": "Full read (remark interpreting conj:symmetric-crystal-pair-production, ~2.2kB). 'The photon is the empty knot, distinct from the unknot representing the neutrino' is load-bearing disambiguation of two objects a reader would otherwise conflate - the false-positive class, kept. 'zero crossings, zero graded Hecke energy, and strict bar-invariance' is a substantive three-property enumeration. The block closes on a genuine falsifier ('Observation of this channel without a recoiling external boundary falsifies it'), which is a testable condition rather than a quotable line. All ten categories clean."
+      },
+      {
+        "field_hash": {
+          "md": "884e72b46ddc",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the electron/photon migration (PR #8829): photon stated as γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, remark scoped to φ=0, e⁻=σ₀σ₁σ₀, e⁺=σ₀⁻¹σ₁⁻¹σ₀⁻¹. 'highest-weight node of the trivial component of Cryst^sym(so_{2n+1})' is dense but reads aloud; with n=3 strands this is so₇."
+      },
+      {
+        "field_hash": {
+          "md": "a8e662790b04",
+          "ts": "4a96e264849a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after the follow-up fixes on PR #8829 (commit 74699c47f). No instance."
+      }
+    ]
+  }
+}

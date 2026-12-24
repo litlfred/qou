@@ -7,7 +7,7 @@
     "pdf": "library/roth-lemma/roth_lemma.pdf",
     "stage": "candidates",
     "pages": 21,
-    "sections": 4
+    "sections": 2
   },
   "type": "chapter",
   "title": "Roth's Lemma",

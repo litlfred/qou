@@ -90,6 +90,75 @@ def word_image(shape, word, q: arb, signed_one_based: bool = True):
     return M
 
 
+def pin_fraction() -> Fraction:
+    """The pin q as the exact rational Q_50_DIGIT_STR."""
+    from q_parameter import Q_50_DIGIT_STR
+    return Fraction(Q_50_DIGIT_STR)
+
+
+def young_fmpq(shape, q: Fraction):
+    """Young's rational seminormal σ_1..σ_{n-1} for λ = shape at a rational q,
+    as fmpq_mat. Same basis and diagonal as `hoefsmit_arb`; each swap pair's
+    off-diagonal (b, b) with b = √(a a' + 1) is gauged to (1, a a' + 1), which
+    is rational. Gauge conjugation keeps traces, characteristic polynomials and
+    the relation σ_i⁻¹ = σ_i − h."""
+    from flint import fmpq_mat
+    n = sum(shape)
+    syts, cells, contents = standard_young_tableaux(shape)
+    dim = len(syts)
+    if dim == 0:
+        return [], 0
+    index = {tuple(sorted(t.items())): i for i, t in enumerate(syts)}
+    qf = fmpq(q.numerator, q.denominator)
+    h = qf - 1 / qf
+    mats = []
+    for k in range(1, n):
+        M = fmpq_mat(dim, dim)
+        done = set()
+        for i in range(dim):
+            if i in done:
+                continue
+            ck, ck1 = syts[i][k], syts[i][k + 1]
+            rho = contents[ck1] - contents[ck]
+            a = h / (1 - qf ** (-2 * rho))
+            swap = dict(syts[i])
+            swap[k], swap[k + 1] = ck1, ck
+            j = index.get(tuple(sorted(swap.items())))
+            if j is None or j == i:
+                M[i, i] = a
+                done.add(i)
+            else:
+                ap = h / (1 - qf ** (2 * rho))
+                M[i, i] = a
+                M[j, j] = ap
+                M[i, j] = 1
+                M[j, i] = a * ap + 1
+                done.update((i, j))
+        mats.append(M)
+    return mats, dim
+
+
+def exact_word_trace(shape, word, q: Fraction) -> Fraction:
+    """tr ρ_λ(β) exactly at a rational q: the word multiplied out over Q in
+    Young's form (signed 1-based generators, σ_g⁻¹ = σ_g − h). The trace is a
+    gauge invariant, so it equals the trace of the orthogonal-form image."""
+    from flint import fmpq_mat
+    mats, dim = young_fmpq(shape, q)
+    if dim == 0:
+        return Fraction(0)
+    qf = fmpq(q.numerator, q.denominator)
+    h = qf - 1 / qf
+    I = fmpq_mat(dim, dim)
+    for i in range(dim):
+        I[i, i] = 1
+    M = I
+    for g in word:
+        idx = abs(g) - 1
+        M = M * (mats[idx] if g > 0 else mats[idx] - h * I)
+    t = sum((M[i, i] for i in range(dim)), fmpq(0))
+    return Fraction(int(t.p), int(t.q))
+
+
 def certified_sym_eigs(S: arb_mat) -> list:
     """Rigorous enclosures of the eigenvalues of a symmetric arb_mat, ascending,
     including multiple and clustered ones.
@@ -165,6 +234,32 @@ def _selftest() -> int:
                         for i in range(dim) for j in range(dim))
                 assert d < mpf(10) ** -45, (shape, d)
     print("certified_spectra selftest: arb Hoefsmit == mpmath Hoefsmit to 1e-45 (4 shapes)")
+    # Young's rational form: Hecke relations hold exactly over Q at the pin,
+    # and the exact trace of a word lies in the ball trace of the arb image.
+    from flint import fmpq_mat
+    qf = pin_fraction()
+    qq = fmpq(qf.numerator, qf.denominator)
+    h = qq - 1 / qq
+    word = [1, 2, -1, 3, 2, -3, 1, 4, -2]
+    for shape in [(2, 1), (3, 2, 1), (4, 2), (3, 3, 2, 1)]:
+        ys, dim = young_fmpq(shape, qf)
+        I = fmpq_mat(dim, dim)
+        for i in range(dim):
+            I[i, i] = 1
+        Z = fmpq_mat(dim, dim)
+        for i, Y in enumerate(ys):
+            assert (Y - qq * I) * (Y + I / qq) == Z, ("quadratic", shape, i)
+            if i + 1 < len(ys):
+                Y2 = ys[i + 1]
+                assert Y * Y2 * Y == Y2 * Y * Y2, ("braid", shape, i)
+            for j in range(i + 2, len(ys)):
+                assert Y * ys[j] == ys[j] * Y, ("far commute", shape, i, j)
+        w = [g for g in word if abs(g) < sum(shape)]
+        t = exact_word_trace(shape, w, qf)
+        Mb = word_image(shape, w, q)
+        tb = sum((Mb[i, i] for i in range(dim)), arb(0))
+        assert tb.contains(arb(fmpq(t.numerator, t.denominator))), (shape, t, tb)
+    print("certified_spectra selftest: Young rational form exact relations + trace in ball (4 shapes)")
     return 0
 
 

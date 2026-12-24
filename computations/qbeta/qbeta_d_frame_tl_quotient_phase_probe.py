@@ -56,15 +56,16 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
 from qbeta_net_trace_invariance_probe import (  # noqa: E402
     q, h, N, BASIS, LEFT, L, R, ONE, basis_vec, vec, net, reg_char, length,
 )
 
-set_compute_dps(50)
+set_compute_dps(85)
 
 Z = sp.Symbol("z")
 Z_C = sp.sqrt(q) / (q + 1)
@@ -255,7 +256,7 @@ def main() -> int:
     for c in cands:
         w.add_data(f"candidate_{c['candidate'].split()[0]}_{len(w.build().get('data', {}))}"
                    if False else c["candidate"].replace(" ", "_"), c)
-    w.add_data("z_star_anchor_inverted_NOT_derived", fmt(Z_STAR))
+    w.add_data("z_star_anchor_inverted_NOT_derived", fmt_datum(Z_STAR, 7))
     w.add_data("z_star_provenance",
                "quoted from qou-cds1 / PR #5748; it is what the N=2 ladder "
                "demands of z to reproduce CODATA, i.e. anchor-inverted")
