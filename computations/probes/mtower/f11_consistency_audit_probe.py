@@ -29,7 +29,8 @@ ONE, ZERO = mp.mpf(1), mp.mpf(0)
 fcode = M.tower_term_li2q            # production f, takes |x|
 KMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 EN = G.Engine(q)
-E0 = mp.mpf("0.78233340931")         # E_0_CALIBRATION_MEV as binding_3A_tower uses it (f3b probe header)
+from qou_substrate.constants import Q_NEUTRON_MEV_STR as _Q_N_STR  # noqa: E402  Q_beta(n) = m_n - m_p - m_e, one source (bean qou-q5pf)
+E0 = mp.mpf(_Q_N_STR)         # E_0_CALIBRATION_MEV as binding_3A_tower uses it (f3b probe header)
 
 
 def e(v, d=12):

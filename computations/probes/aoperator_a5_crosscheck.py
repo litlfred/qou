@@ -136,9 +136,20 @@ def diag_rho_float(xi, q_str, word, batch=BATCH):
     return diag, d
 
 
+def _word_key(word) -> str:
+    """Stable fingerprint of a (c, d, gen) word, exact to the printed digits."""
+    import hashlib
+    txt = "|".join(f"{mp.nstr(mp.mpf(c), 40)},{mp.nstr(mp.mpf(d), 40)},{g}" for (c, d, g) in word)
+    return hashlib.sha256(txt.encode()).hexdigest()[:16]
+
+
 def all_diags(parts, q_str, W_inner, label):
     """All `diag(ρ_ξ(W_inner))` (float64), checkpointed to `/tmp` per container."""
-    key = (len(W_inner), q_str[:14])
+    # Key on the WORD ITSELF, not its length: the grouped and the alternating
+    # (β_Bor) intra orders have the same letters in a different order, so a
+    # length key silently restored grouped-word diagonals on a β_Bor run
+    # (bean qou-8vvq).
+    key = (_word_key(W_inner), q_str)
     if DIAG_CACHE.exists():
         blob = pickle.loads(DIAG_CACHE.read_bytes())
         if blob.get("key") == key:
@@ -319,9 +330,17 @@ def main() -> int:
 
     # combiner over all λ⊢15, with progress + checkpoint (resume on reclaim).
     chi_comb: dict = {}
+    # The checkpoint carries the word and q it was computed for, and is ignored
+    # on any mismatch. Before 2026-12-19 it carried neither, so a run on β_Bor
+    # resumed all 176 λ from a grouped-word run (bean qou-8vvq).
+    ckpt_key = f"{_word_key(w5)}:{q_str}"
     if CHI_CKPT.exists():
-        chi_comb = {tuple(eval(k)): v for k, v in json.loads(CHI_CKPT.read_text()).items()}
-        print(f"[A5] resumed {len(chi_comb)} λ from checkpoint", flush=True)
+        blob = json.loads(CHI_CKPT.read_text())
+        if isinstance(blob, dict) and blob.get("key") == ckpt_key:
+            chi_comb = {tuple(eval(k)): v for k, v in blob["chi"].items()}
+            print(f"[A5] resumed {len(chi_comb)} λ from checkpoint", flush=True)
+        else:
+            print("[A5] checkpoint is for another word or q: ignored", flush=True)
     lams = [tuple(l) for l in partitions_of(15)]
     t0 = time.time()
     for i, lam in enumerate(lams):
@@ -333,7 +352,9 @@ def main() -> int:
             el = time.time() - t0
             eta = el / done * (len(lams) - done) if done else 0
             print(f"   λ {done}/{len(lams)}  elapsed {float(el):.0f}s  ETA {float(eta):.0f}s", flush=True)
-            atomic_write_json(CHI_CKPT, {str(k): v for k, v in chi_comb.items()}, indent=2, ensure_ascii=True)
+            atomic_write_json(CHI_CKPT, {"key": ckpt_key,
+                                         "chi": {str(k): v for k, v in chi_comb.items()}},
+                              indent=2, ensure_ascii=True)
     comb_secs = time.time() - t0
     print(f"[A5] combiner all-λ χ (float64): {float(comb_secs):.0f}s", flush=True)
 

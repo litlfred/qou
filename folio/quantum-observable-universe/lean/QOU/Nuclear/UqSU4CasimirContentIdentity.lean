@@ -96,7 +96,8 @@ of `q` it names; the class says it is `weightPairing`. -/
 class RibbonExponentFormula (N : ℤ) (ribbonExp : List ℕ → ℤ) : Prop where
   eq_pairing : ∀ lam : List ℕ, ribbonExp lam = weightPairing N 0 lam
 
-/-- **Cited fact 2 (hypothesis, not proved here).** The Hecke full twist acts on the
+/-- **Fact 2 (a hypothesis of this file; proved for the seminormal representation in
+`QOU.SchurWeyl.SeminormalRep.seminormalRep_fullTwist`).** The Hecke full twist acts on the
 irreducible of shape `lam` by `v^(2 x(lam))`, `x` the total content (Elias-Hogancamp,
 arXiv 1801.00191, section 1.2 and Eq. (1.11)).  `twistExp` is the exponent. -/
 class HeckeFullTwistFormula (twistExp : List ℕ → ℤ) : Prop where

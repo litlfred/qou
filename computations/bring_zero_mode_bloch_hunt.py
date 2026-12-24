@@ -142,10 +142,21 @@ def main() -> int:
         [{"angle": n, "cl2_value": mp.nstr(v, 30)} for n, v in cl2_values],
     )
 
-    # Numerical single-point inversion: find θ_* ∈ (π/3, π) with Cl_2(θ_*) = target
-    theta_star = mp.findroot(
+    # Numerical single-point inversion: find θ_* ∈ (π/3, π) with Cl_2(θ_*) = target.
+    # Transcendental root, bracketed (bean qou-y3xi): Cl_2(θ) − 2/(3π) changes
+    # sign on the rational interval [14/5, 29/10], proved in Arb ball arithmetic
+    # (Cl_2(θ) = Im Li_2(e^{iθ})), and its derivative −log(2 sin(θ/2)) is proved
+    # negative there, so the root is unique; the secant value must land inside.
+    from fractions import Fraction
+    from flint import acb, arb
+    from rational_bracket import certify_bracket
+    theta_bracket = certify_bracket(
+        lambda t: acb(0, t).exp().polylog(2).imag - 2 / (3 * arb.pi()),
+        Fraction(14, 5), Fraction(29, 10),
+        dg=lambda t: -(2 * (t / 2).sin()).log())
+    theta_star = theta_bracket.require(mp.findroot(
         lambda t: cl2(t) - target, mp.mpf("2.85"),
-    )
+    ))
     theta_star_over_pi = theta_star / mp.pi
     # Programmatically compute the closest rational p/q with q ≤ 30
     # via continued fractions — PR #952 review (Gemini r3292598290)

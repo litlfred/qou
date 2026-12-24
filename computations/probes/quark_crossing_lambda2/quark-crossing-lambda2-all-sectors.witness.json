@@ -1,5 +1,7 @@
 {
  "description": "Addendum 1: all 70 weight sectors",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact rational algebra at q = 2 and q = 3/2; never reads q0",
  "runs": [
   {
    "q": "2",

@@ -59,6 +59,43 @@
         "reviewed_at": "2026-12-08T00:41:53.613Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "kron-reduction.lean:31-117 kron_reduction_full states items 1-6 and the ring paragraph conjunct by conjunct with the .md hypotheses: item 1 existence/uniqueness/'0 <= hext' and 'hext <= 1'; item 2 kronC symm/nonneg, kron_lap response map, Schur complement 'with any left inverse M' of the UU block; item 3 kron Connected, effRes equal, 'N.c a b <= (N.kron ..).c a b'; item 4 kron_trans; item 5 kron_erase and kron_independent ('N.c u v = 0' off S, positive degree); item 6 effRes_map_le, rayleigh, effRes_embed_le, effRes_le_restrict; rings: starMesh_map, isUnit_degree_of_constantCoeff, elim_map, explicit pivot inverse 'p + p*L u v*q*L v u*p' and elim_comm'. Item 6 assumes N.Liouville (weaker than the md's connected), not stronger. Sorry-free, axioms propext/Classical.choice/Quot.sound (lean-verify + #print axioms). Narrative kron-reduction-proof.md explains each item (energy injectivity, minimum principle, Green identity, left-inverse Schur derivation, Thomson pushforward, pivot expansion)."
+      },
+      {
+        "field_hash": {
+          "md": "979946d465ed",
+          "ts": "b7f5d698ba31",
+          "lean": "98ae6c4f4ebf"
+        },
+        "result": "fail",
+        "evidence": "Minor class B in item 5 (simultaneous elimination): QOU.QuantumNetworks.kron_reduction_full (via StellarMany.kron_independent) assumes ∀ u v ∉ S, c u v = 0, which with u = v also forbids self-loops at interior vertices, and uses d_u = ∑_y c(u,y); the narrative ('no two vertices outside S are joined', d_u = ∑_{y≠u}) allows loops, which def:electrical-network permits. Items 1–4, the one-vertex step (kron_erase), item 6 (effRes_map_le, rayleigh, effRes_embed_le, effRes_le_restrict) and the ring paragraph (starMesh_map, isUnit_degree_of_constantCoeff, elim_map, elim_comm', pivot swap) match, sorry-free.",
+        "reviewed_at": "2026-12-20T17:21:54.000Z",
+        "reviewed_sha": "809d3fa1b3f3ad357718de8246382f384e18ac95",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-equiv-review-2026-12-20",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-20"
+        },
+        "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "979946d465ed",
+          "ts": "b7f5d698ba31",
+          "lean": "d45452f87282"
+        },
+        "result": "pass",
+        "evidence": "QOU.QuantumNetworks.kron_reduction_full re-checked whole: item 5 simultaneous elimination now uses kron_independent_loops (StellarMany.lean, sorry-free) with hind for u != v only and d_u = sum over univ.erase u, matching 'If no two vertices outside S are joined ... c_S(a,b) = c(a,b) + sum_{u notin S} c(a,u)c(u,b)/d_u' with d_u = sum_{y != u}; items 1-4, 6 and the rings paragraph match (left-inverse Schur complement, Liouville from connected). Note: kron-reduction.ts provenance still cites kron_independent, not kron_independent_loops.",
+        "reviewed_at": "2026-12-20T17:29:58.000Z",
+        "reviewed_sha": "02b234d9c281f694e4218d3a4a8c09beb6af9c9a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-equiv-review-2026-12-20",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-20"
+        }
       }
     ]
   }

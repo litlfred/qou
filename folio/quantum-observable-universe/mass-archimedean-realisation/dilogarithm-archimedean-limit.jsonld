@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-dilogarithm-archimedean-limit",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:dilogarithm-archimedean-limit",
+  "kind": "theorem",
+  "title": "The rescaled logarithm of the $q$-Pochhammer partial product tends to $\\mathrm{Li}_2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dilogarithm-archimedean-limit"
+  ],
+  "cites": [
+    "references/faddeev1994",
+    "references/kashaev1997",
+    "references/zagier1986"
+  ],
+  "tags": [
+    "tier:keystone",
+    "q-pochhammer",
+    "dilogarithm",
+    "bloch-wigner",
+    "archimedean",
+    "saddle-point"
+  ],
+  "leanRef": "qou:QOU.Archimedean.dilogarithm_limit",
+  "text": "dilogarithm-archimedean-limit.md",
+  "leanSource": "dilogarithm-archimedean-limit.lean",
+  "provenance": "authored"
+}

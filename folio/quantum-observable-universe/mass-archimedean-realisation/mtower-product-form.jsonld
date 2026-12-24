@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mtower-product-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mtower-product-form",
+  "kind": "proposition",
+  "title": "The product form of $-\\mathrm{Li}_2^q(-x)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mtower-q-base"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mtower-product-form"
+  ],
+  "tags": [
+    "mass-tower",
+    "q-dilogarithm"
+  ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.MtowerProductForm.product_form",
+  "text": "mtower-product-form.md",
+  "provenance": "authored"
+}

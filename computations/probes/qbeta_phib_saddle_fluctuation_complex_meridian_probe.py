@@ -65,8 +65,6 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 100
-
 # exact real-saddle ladder (C6 derivation, this branch) for the mu=0 control.
 KAPPA_EXACT_FORMS = {
     1: lambda: mp.mpf(11) / 108 * mp.sqrt(3) * mp.pi,
@@ -228,11 +226,9 @@ def ladder_at_saddle(sstar, kmax, eps_order):
 
 
 def saddle_of_mu(mu, seed=None):
-    """s*(mu): 2 sin(pi s) = exp(-mu/2), branch near s=5/6."""
-    if seed is None:
-        seed = mp.mpf(5) / 6
+    """s*(mu): 2 sin(pi s) = exp(-mu/2), branch near s=5/6 (exact closed form)."""
     target = mp.exp(-mu / 2)
-    return mp.findroot(lambda s: 2 * mp.sin(mp.pi * s) - target, seed)
+    return 1 - mp.asin(target / 2) / mp.pi
 
 
 def V_leading(mu):
@@ -254,6 +250,11 @@ def control_stirling_numeric():
 
 
 def main():
+    with mp.workdps(100):
+        return _main_impl()
+
+
+def _main_impl():
     assertions = []
 
     def check(name, passed, **kw):

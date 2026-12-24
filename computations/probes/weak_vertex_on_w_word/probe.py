@@ -22,7 +22,7 @@ def tr(letters, zval, project=False):
     return ypv * tp + ymv * ts
 
 zD = q**3 / (q**2 + 1)
-out = {'W_word': 'sigma0^4 in B_2', 'y_minus_at_zD': str(sp.factor(ym.subs(z, zD))),
+out = {'W_word': 'sigma0^4 in B_2', 'q0Anchor': 'independent', 'q0AnchorReason': 'purely symbolic in formal q; never reads q0', 'y_minus_at_zD': str(sp.factor(ym.subs(z, zD))),
        'y_minus_at_z_eq_q': str(sp.simplify(ym.subs(z, q)))}
 base = ['s'] * 4
 res = {}

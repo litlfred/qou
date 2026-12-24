@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "conj:q-ns-nonlinear-uniqueness",
     "prop:quantum-peter-weyl",
-    "conj:quantum-peter-weyl-casimir",
+    "prop:quantum-peter-weyl-casimir",
   ],
   tags: ["proof-strategy", "regularity", "enstrophy", "UV-damping"],
 });

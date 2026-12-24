@@ -93,6 +93,8 @@ def run(q):
 
 if __name__ == "__main__":
     res = {"description": "Quark crossing vs gl5 Lambda^2 braiding; exact sympy; scope (a)",
+           "q0Anchor": "independent",
+           "q0AnchorReason": "exact rational algebra at q = 2 and q = 3/2; never reads q0",
            "runs": [run(sp.Integer(2)), run(sp.Rational(3, 2))]}
     p = Path(__file__).with_name("quark-crossing-lambda2.witness.json")
     p.write_text(json.dumps(res, indent=1) + "\n")

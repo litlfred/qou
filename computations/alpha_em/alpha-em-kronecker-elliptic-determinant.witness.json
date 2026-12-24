@@ -3,12 +3,12 @@
   "description": "Kronecker-limit prune-or-proceed on the \u03b1_EM 1/(8\u03c0) wall: the properly zero-mode-integrated boson 1-loop measure on E=Bring/S\u2084 is Z=1/(\u221aIm \u03c4|\u03b7|\u00b2) \u2014 scale-free + modular (escapes the #3848 covolume/1-Area prune, K1/K2), but \u03c0-free (the reciprocal \u03c0 is the RT (2\u03c0)-normalization, extends #3842, K3). Reduces 1/(8\u03c0) to [\u03b7-modular value at \u03c4_Bring] \u00d7 [RT prescription]; open sub-step j(E)/\u03c4_Bring. Refines #3848's 'no abelian normalization' scope (covolume pruned, modular determinant not). No 8\u03c0 manufactured; nothing wired.",
   "auditOnly": "docs/audits/2026-07-17-alpha-em-kronecker-elliptic-determinant.md",
   "tier": "symbolic-exact structural (mpmath; Ray\u2013Singer/OPS det'\u0394 + Kronecker limit + modular-invariance checks to 1e-28..1e-30)",
-  "computedAt": "2026-08-23T08:49:16.327543+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-20T21:33:16.508580+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "mpmath",
-  "engineVersion": "1.4.1",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "alpha_em_kronecker_elliptic_determinant_probe.py",
-  "scriptHash": "df4031ece0dd",
+  "scriptHash": "03def2cbd760",
   "assertions": [
     {
       "name": "kronecker_shape_modular_invariant",
@@ -51,5 +51,9 @@
     "open_substep": "j(E)/\u03c4_Bring \u2014 the fixed-field/period computation flagged bounded-open in 2026-06-24-keystone-bring-jacobian-E4-elliptic-W-plane.md \u00a7Explicit j(E)",
     "hands_to_front2": "the reciprocal \u03c0 (the RT (2\u03c0)/framing prescription) \u2014 consistent with the #3842 \u03bc-sector prune and the 4c70433c1 shared-wall acceptance gate",
     "scope_guard": "does NOT derive q\u2080 or \u03c4_Bring, does NOT manufacture 8\u03c0, wires nothing, no tier change; scope-(a) structural measurement"
-  }
+  },
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

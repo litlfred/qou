@@ -1,5 +1,7 @@
 {
  "description": "Quark crossing vs gl5 Lambda^2 braiding; exact sympy; scope (a)",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact rational algebra at q = 2 and q = 3/2; never reads q0",
  "runs": [
   {
    "q": "2",

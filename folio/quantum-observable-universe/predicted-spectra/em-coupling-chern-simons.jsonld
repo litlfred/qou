@@ -28,7 +28,7 @@
     "conjecture",
     "kappa-unproved"
   ],
-  "leanRef": "qou:QOU.MassTheory.ArchimedeanUniverse.ChernSimonsCorrectionConjecture",
+  "leanRef": "qou:QOU.ArchimedeanUniverse.ChernSimonsCorrectionConjecture",
   "text": "em-coupling-chern-simons.md",
   "leanSource": "em-coupling-chern-simons.lean",
   "provenance": "authored"

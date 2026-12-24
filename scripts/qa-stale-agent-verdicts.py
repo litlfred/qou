@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Triage QA sidecar verdicts whose quoted evidence cannot be found in the block.
+"""Triage QA verdicts whose quoted evidence cannot be found in the block.
 
 `qa-sweep` recomputes `script`-kind criteria on every run. It does **not**
 recompute `agent`-kind ones — an agent verdict persists until an agent replaces
@@ -76,7 +76,12 @@ in the current bucket; the pre-fix figures were 393 against 166).
 Usage:  python3 scripts/qa-stale-agent-verdicts.py [--list] [--criterion NAME]
 """
 from __future__ import annotations
-import argparse, collections, glob, hashlib, json, re, sys
+import argparse, collections, hashlib, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+import block_qa_store  # noqa: E402
 
 FIELDS = ("md", "ts", "lean")
 MIN_QUOTE_CHARS = 25
@@ -130,28 +135,28 @@ def main() -> int:
     ap.add_argument("--list", action="store_true",
                     help="print every unfindable verdict, not just the counts")
     ap.add_argument("--criterion", help="restrict to one criterion id")
-    ap.add_argument("--root", default="content", help="tree to scan")
+    ap.add_argument("--root", default="folio",
+                    help="tree to scan, relative to the repository")
     args = ap.parse_args()
 
     counts: collections.Counter[str] = collections.Counter()
     per_criterion: collections.Counter[str] = collections.Counter()
     hits: list[tuple[str, str, str, str]] = []
 
-    for sidecar in glob.glob(f"{args.root}/**/*.qa.json", recursive=True):
-        stem = sidecar[: -len(".qa.json")]
+    scanned = 0
+    for block, data in block_qa_store.iter_blocks(args.root):
+        scanned += 1
+        stem = str(ROOT / block)
         current = {f: file_hash(f"{stem}.{f}") for f in FIELDS}
         body = prose_words("\n".join(read(f"{stem}.{f}") for f in FIELDS))
-        try:
-            with open(sidecar, encoding="utf-8") as fh:
-                data = json.load(fh)
-        except (OSError, json.JSONDecodeError) as exc:
-            print(f"  ! unreadable {sidecar}: {exc}", file=sys.stderr)
-            continue
 
         for crit, entries in (data.get("criteria") or {}).items():
             if not entries or (args.criterion and crit != args.criterion):
                 continue
-            entry = entries[-1]
+            # The verdict in force is the latest judgement; a script entry of the
+            # same criterion is recomputed by qa-sweep and does not replace it.
+            judged = [e for e in entries if block_qa_store.is_judgement(e)]
+            entry = (judged or entries)[-1]
             if entry.get("result") != "fail":
                 continue
             kind = (entry.get("reviewer") or {}).get("kind")
@@ -180,10 +185,14 @@ def main() -> int:
             elif all(f" {run} " not in body for run in runs):
                 counts[f"{bucket}_unfindable"] += 1
                 per_criterion[crit] += 1
-                hits.append((bucket, stem, crit, runs[0]))
+                hits.append((bucket, block, crit, runs[0]))
             else:
                 counts[f"{bucket}_present"] += 1
 
+    if not scanned:
+        print(f"no QA record under {args.root!r}: nothing was checked", file=sys.stderr)
+        return 2
+    print(f"blocks with a QA record  : {scanned}")
     print(f"agent-kind FAIL verdicts : {counts['stale'] + counts['current']}")
     for bucket, label in (("stale", "STALE (hash mismatch/absent)"),
                           ("current", "current (hash matches disk)")):

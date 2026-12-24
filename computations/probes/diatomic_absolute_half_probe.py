@@ -23,7 +23,7 @@ for nm, al in (("alpha_CODATA", alpha), ("alpha_derived", a_der)):
     e = {m: (b*Cf(p)-rho*(alpha/al))/(rho*(alpha/al))*100 for m, (p, rho) in d.items()}
     res[nm] = sum(abs(v) <= 15 for v in e.values())
     print("T1", nm, res[nm], "/13")
-U = (q-1)**2/q * ce.HBAR_C_MEV_FM / M_E_MEV
+U = (q-1)**2/q * ce.HBAR_C_MEV_FM / M_E_MEV / alpha**2  # Hartree length unit (corrected 2026-12-12; was Compton, off by alpha^-2)
 print("U fm", mp.nstr(U, 6))
 R = {"He4": "1.6755", "C12": "2.4702", "O16": "2.6991", "Ca40": "3.4776", "Pb208": "5.5012"}
 hits = {}

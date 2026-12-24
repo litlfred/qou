@@ -1,5 +1,7 @@
 {
  "W_word": "sigma0^4 in B_2",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "purely symbolic in formal q; never reads q0",
  "y_minus_at_zD": "q**2/(q**2 + 1)**2",
  "y_minus_at_z_eq_q": "0",
  "tests": {

@@ -1,12 +1,26 @@
-The [Taylor series of $\exp_q$](#prop:q-exponential-taylor) is proved to converge for real $q > 1$ only. Its behaviour in other regimes of $q$ is described here without proof.
+Let $q \in \mathbb{C}$, and write $[n]_q = 1 + q + \cdots + q^{n-1}$, $[n]_q! = [1]_q \cdots [n]_q$ and
+$(q;q)_\infty = \prod_{k \geq 1} (1 - q^k)$. When no $[n]_q$ with $n \geq 1$ is zero, that is when $q$ is not a root of unity
+other than $1$, let $\rho(q) \in [0, \infty]$ be the radius of convergence of
+$\exp_q(x) = \sum_{n \geq 0} x^n / [n]_q!$.
 
-The radius of convergence is $\rho = \liminf_n \lvert [n]_q! \rvert^{1/n}$. For $\lvert q\rvert > 1$, $\lvert [k]_q\rvert \geq (\lvert q\rvert^k - 1)/\lvert q - 1\rvert$ grows geometrically, so $[n]_q!$ grows faster than geometrically and the series should be entire. For $\lvert q\rvert < 1$, $[k]_q \to 1/(1-q)$, so $\lvert [n]_q!\rvert^{1/n} \to \lvert 1 - q\rvert^{-1}$ and the radius is $\lvert 1 - q\rvert^{-1}$. For $q = e^{2\pi i\theta}$ with $\theta$ irrational, $\lvert [n]_q!\rvert = \prod_{k=1}^n \lvert 2\sin(\pi k\theta)\rvert / \lvert 1-q\rvert^n$; for Diophantine $\theta$ the geometric mean of $\lvert 2\sin(\pi k\theta)\rvert$ should tend to $\exp\int_0^1 \log\lvert 2\sin \pi x\rvert\,dx = 1$, giving radius $\lvert 1-q\rvert^{-1}$, while for suitable Liouville $\theta$ the radius can be $0$.
+1. *If $\lvert q \rvert > 1$, then $\rho(q) = \infty$, and $\exp_q$ has order $0$: for every $\varepsilon > 0$ there is $C$ with*
+   $$
+     \sum_{n \geq 0} \Bigl\lvert \frac{x^n}{[n]_q!} \Bigr\rvert \;\leq\; C\, e^{\lvert x \rvert^{\varepsilon}}
+     \qquad (x \in \mathbb{C}).
+   $$
+2. *If $\lvert q \rvert < 1$, then $\rho(q) = \lvert 1 - q \rvert^{-1}$. Moreover $(q;q)_\infty \neq 0$ and
+   $(1-q)^n\, [n]_q! = (q;q)_\infty + O(q^n)$.*
+3. *If $\lvert q \rvert = 1$ and $q$ is not a root of unity, then*
+   $$
+     \rho(q) \;=\; \frac{1}{\lvert 1 - q \rvert}\; \liminf_{n \to \infty}\, \lvert 1 - q^n \rvert^{1/n}
+     \;\leq\; \frac{1}{\lvert 1 - q \rvert} .
+   $$
+4. *Let $q = e^{2\pi i \theta}$. If $\theta$ is Diophantine, that is if there are $c > 0$ and $\tau$ with
+   $\lvert n\theta - m \rvert \geq c\, n^{-\tau}$ for all integers $n \geq 1$ and $m$, then
+   $\rho(q) = \lvert 1 - q \rvert^{-1}$. On the other hand, the irrational $\theta$ with $\rho(q) = 0$ are dense in
+   $\mathbb{R}$.*
+5. *For $q \neq 0$, $[n]_q! = q^{\binom n2}\, [n]_{q^{-1}}!$. For real $q \to \infty$, $[n]_q! \sim q^{\binom n2}$ for each $n$.
+   At $q = 1$, $[n]_1! = n!$ and $\exp_1 = \exp$.*
 
-| Regime | $[n]_q!$ asymptotic | $\exp_q(x)$ behaviour |
-|--------|---------------------|---------------------|
-| $q = 1$ | $n!$ (classical) | $\exp_q(x) = e^x$ (ordinary exponential) |
-| $0 < q < 1$ | $(q;q)_\infty\,(1 - q)^{-n}\,(1 + O(q^n))$ | radius $1/(1-q)$ |
-| $q > 1$ | $q^{\binom{n}{2}}\,[n]_{q^{-1}}!$ | entire |
-| $q \to \infty$ | $q^{\binom{n}{2}}$ | entire, of order $0$ |
-
-The row $q = 1$ is proved, since $[n]_1! = n!$. The existence of the series over $\mathbb{C}$ is a statement about the $\mathbb{C}$-fibre of the grouplikes over $\mathbb{Z}[q, q^{-1}]$, not a redefinition of $\exp_q$.
+So on the unit circle convergence depends on how well $\theta$ is approximated by rational numbers, not only on whether
+it is irrational.

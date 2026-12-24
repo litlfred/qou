@@ -1,5 +1,5 @@
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic
 
 /-!
@@ -34,7 +34,7 @@ fusion category being the one whose PF eigenvector is the *Hecke* `d_q`), which 
 open content (narrow Subgoal-2 reversal, #2503/#2524).  A `Unit`-block model instance over any ordered
 field witnesses non-vacuity (the conditional results are not conditional-on-`False`).
 
-Base ring: an ordered field `[Field R] [LinearOrder R] [IsStrictOrderedRing R]` — positivity of the
+Base ring: an ordered commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` — positivity of the
 quantum dimensions (`0 < d i`) is genuinely archimedean (§7c); the `d_q` numerical evaluation at `q₀`
 lives downstream.  (`LinearOrderedField` is deprecated as a class binder in Mathlib v4.24.0.)
 
@@ -58,7 +58,7 @@ conjectural field — that **any** positive eigenvector at `rho` is a scalar mul
 up-to-scale uniqueness).  Primary conjecture (binds no other conjecture class); the content is the
 parameter-quantified `pf_proportional`, not a `True`/empty marker. -/
 class PerronFrobeniusGroundState {ι R : Type*} [Fintype ι] [DecidableEq ι]
-    [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (N : Matrix ι ι R) (rho : R) (d : ι → R) : Prop where
   /-- `N` is entrywise non-negative (the Markov / fusion structure). -/
   N_nonneg : ∀ i j, 0 ≤ N i j
@@ -73,7 +73,7 @@ class PerronFrobeniusGroundState {ι R : Type*} [Fintype ι] [DecidableEq ι]
 
 namespace PerronFrobeniusGroundState
 
-variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
   {N : Matrix ι ι R} {rho : R} {d : ι → R} [self : PerronFrobeniusGroundState N rho d]
 
 /-- **The pin (derived, sorry-free): a normalised positive ground eigenvector equals `d_q`.**
@@ -107,13 +107,13 @@ end PerronFrobeniusGroundState
 
 /-! ## Non-vacuity: the class is inhabited (single-block `Unit` model) -/
 
-/-- **Non-vacuity — the `Unit`-block model over any ordered field.**  One fusion block (`ι = Unit`),
+/-- **Non-vacuity — the `Unit`-block model over any ordered commutative ring.**  One fusion block (`ι = Unit`),
 `N = 1` (the `1×1` identity), `rho = 1`, `d = 1`.  Every positive `v` on `Unit` is `(v ()) • d`, so
-`pf_proportional` holds.  Witnesses that `PerronFrobeniusGroundState` is inhabitable over any ordered
-field, so `eq_d_of_normalized` / `ground_state_unique` are not conditional-on-`False`.  The OPEN
+`pf_proportional` holds.  Witnesses that `PerronFrobeniusGroundState` is inhabitable over any
+ordered commutative ring, so `eq_d_of_normalized` / `ground_state_unique` are not conditional-on-`False`.  The OPEN
 content is the *physical* instance where `N` is the actual Hecke fusion operator and `d` the Hecke
 `d_q`. -/
-instance pfGroundState_unit {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] :
+instance pfGroundState_unit {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
     PerronFrobeniusGroundState (1 : Matrix Unit Unit R) 1 (fun _ => 1) where
   N_nonneg := fun i j => by fin_cases i; fin_cases j; simp [Matrix.one_apply_eq]
   d_pos := fun _ => one_pos

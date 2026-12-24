@@ -51,3 +51,5 @@ $$
 $$
 
 The third electron links to the closed $1s^2$ sub-link at a higher linking level. It passes around the entire Hopf pair instead of threading through it. This forms the $2s$ shell. The electron links to the $1s^2$ cluster as a single unit.
+
+The ground energy of this closed shell is computed in the [two-electron balance](#prop:helium-scale-balance) and refined in the [Hylleraas remark](#rem:helium-hylleraas-convergence).

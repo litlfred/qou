@@ -289,8 +289,14 @@ def test_native_build_atom_nf_matches_python(z, n):
 
     py = hecke_core.build_atom_nf(z, n)
     rs = pyhecke_native.build_atom_nf(z, n)
-    diff = np.max(np.abs(np.array(py) - np.array(rs)))
-    assert diff < 1e-12, f"Z={z} N={n}: max diff {diff}"
+    # RELATIVE, not absolute (bean qou-mt4n, 2026-12-19). Both sides are f64
+    # kernels and the NF entries grow to ~4e15 at Z = N = 20, so an absolute
+    # 1e-12 bound demands agreement far below one ulp there. Measured: the two
+    # agree to ~3e-15 relative at every (Z, N) listed; the absolute diff at
+    # (20, 20) was 12.0 on entries of size 3.8e15. This test had never run
+    # anywhere (module skipped without the wheel), so the bound was never hit.
+    diff = np.max(np.abs(np.array(py) - np.array(rs))) / np.max(np.abs(np.array(py)))
+    assert diff < 1e-12, f"Z={z} N={n}: max relative diff {diff}"
 
 
 def test_native_build_atom_nf_vacuum():

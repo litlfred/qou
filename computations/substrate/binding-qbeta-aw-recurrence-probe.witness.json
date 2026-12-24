@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:00.838012+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2026-12-22T22:17:07.883431+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "durationMs": 0,
   "computation": "binding-qbeta-aw-recurrence-probe",
   "scriptFile": "binding_qbeta_aw_recurrence_probe.py",
   "scriptHash": "68d271cd3755",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,7 +15,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
+    "python": "3.13.18",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -23,7 +23,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -48,7 +48,7 @@
     "q_inv": "0.900918283955741492160822882481093936014741626610554180691118",
     "eta_0": "0.104340720319519512315906279973072397053744280828984303250862",
     "E0_MeV": "4.18598136329447589694506215875900841014348689087960498278367",
-    "Q_beta_codata_MeV": "0.78233340931",
+    "Q_beta_codata_MeV": "0.78233355931",
     "ref_2cosh_10eta0": "3.19112561185023426372171586469903920445669970110245098566604",
     "ref_2cosh_668eta0": "2.50579177791496466459672148435573591727279154303685361901952"
   },

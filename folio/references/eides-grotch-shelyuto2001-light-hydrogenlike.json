@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "eides-grotch-shelyuto2001-light-hydrogenlike",
+  "type": "article-journal",
+  "title": "Theory of light hydrogenlike atoms",
+  "author": [
+    {
+      "family": "Eides",
+      "given": "Michael I."
+    },
+    {
+      "family": "Grotch",
+      "given": "Howard"
+    },
+    {
+      "family": "Shelyuto",
+      "given": "Valery A."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "number": "arXiv:hep-ph/0002158",
+  "note": "ACCESS: arXiv open page; owner-supplied text copy 2026-12-13, not placed in library/ (reference only, per light-ingest ruling 2026-12-04). UNVERIFIED: recalled Phys. Rep. 342 (2001) 63-261. Relevance: review of hydrogen Lamb-shift theory; Bethe logarithm defined as a normalised infinite sum, values tabulated, no closed form."
+}

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-19T05:44:46.405494+00:00",
-  "commitSha": "8345871d519c51603387ffd431a4a36bf84511fe",
+  "computedAt": "2026-12-22T18:17:10.196138+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "mp_path_and_f64_path_are_now_the_same_convention",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 14,
   "computation": "gram-mp-path-convention-d-migration",
   "scriptFile": "gram_mp_path_convention_d_migration_probe.py",
   "scriptHash": "4780f438e3f8",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,13 +58,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
-    "sympy": "1.12",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/gram_mp_path_convention_d_migration_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/gram_mp_path_convention_d_migration_probe.py"
   },
   "description": "pyhecke.gram carried a convention straddle inside one module: the float64 z moved to convention D on 2026-08-15 while the mpmath mirror (z_mp, tr_m_mp, gram_matrix_mp) stayed on C, 22.70 % apart, with both docstrings asserting lockstep and gram_matrix_mp claiming a ~1e-15 agreement with G whose true gap was 0.172. The C spelling was the detector-blind 1/(sqrt(q)+1/sqrt(q)) = sqrt(q)/(q+1) catalogued in PR #5124. Migrated to D, float64-free. It is NOT a one-line swap: under D the mp Gram is exactly singular and mp.lu_solve does not raise -- swept 20..120 dps it returned max|x| ~ 10^dps with residual ~1e-3 at every precision, the mpmath analogue of the numpy behaviour that blocked this migration originally. Adds the float64-free quotient API mirroring the f64 side: radical_mp (the proved q-antisymmetriser), gram_quotient_solve_mp (minimum-norm solve on H_3(q)/rad, returning the unreachable radical component rather than hiding it), and gram_inverse_mp (raises, like gram_inverse). SEPARATE FINDING, not repaired: qbeta_braid_nf_sdp_offset_probe assumes G is invertible (rank 6); under D both its anchors carry a 47 % radical component, so G x = nf is UNSATISFIABLE and its question is ill-posed -- re-solving on the quotient and reporting an angle would launder that. NOT RUN: the 19 witness-emitting downstream producers whose committed values are C-frame and all move; that is a scoped bulk sweep. No value wired, no tier moved.",
   "data": {
