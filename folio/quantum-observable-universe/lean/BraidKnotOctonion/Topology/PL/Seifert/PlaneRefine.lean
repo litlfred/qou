@@ -36,10 +36,11 @@ structure Refined (S : SeifertSurface L) (S' : SeifertSurface L') : Prop where
   euler : S'.euler = S.euler
   range : Set.range S.pos ⊆ Set.range S'.pos
   hull : ∀ i, ∃ j, ∀ k, S'.pos (S'.tri i k) ∈ convexHull ℝ (Set.range fun l => S.pos (S.tri j l))
+  cover : ∀ j, ∀ z ∈ convexHull ℝ (Set.range fun l => S.pos (S.tri j l)), ∃ i, z ∈ convexHull ℝ (Set.range fun k => S'.pos (S'.tri i k))
 
 lemma Refined.refl {S : SeifertSurface L} (hs : S.Simple) : Refined S S :=
   ⟨Relation.EqvGen.refl _, ⟨fun _ he => ⟨_, he⟩, fun e he => ⟨e.1, e.2, he, 0, 1, le_rfl, one_pos, le_rfl,
-    (pt_zero).symm, (pt_one).symm⟩⟩, hs, id, rfl, subset_rfl, fun i => ⟨i, fun k => subset_convexHull ℝ _ ⟨k, rfl⟩⟩⟩
+    (pt_zero).symm, (pt_one).symm⟩⟩, hs, id, rfl, subset_rfl, fun i => ⟨i, fun k => subset_convexHull ℝ _ ⟨k, rfl⟩⟩, fun j _ h => ⟨j, h⟩⟩
 
 lemma Refined.trans {S : SeifertSurface L} {S' : SeifertSurface L'} {S'' : SeifertSurface L''} (h : Refined S S') (h' : Refined S' S'') :
     Refined S S'' where
@@ -54,6 +55,8 @@ lemma Refined.trans {S : SeifertSurface L} {S' : SeifertSurface L'} {S'' : Seife
     obtain ⟨l, hl⟩ := h.hull j
     refine ⟨l, fun k => convexHull_min ?_ (convex_convexHull ℝ _) (hj k)⟩
     rintro _ ⟨r, rfl⟩; exact hl r
+  cover j z hz := by
+    obtain ⟨i, hi⟩ := h.cover j z hz; exact h'.cover i z hi
 
 /-- Each triangle lies on one side of the plane `φ = c`. -/
 def OneSide (S : SeifertSurface L) (φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) (c : ℝ) : Prop :=
@@ -87,8 +90,8 @@ theorem exists_insert (S : SeifertSurface L) (hs : S.Simple) {a b : Fin 3 → �
   obtain ⟨t, k, e⟩ := h
   rw [Prod.mk.injEq] at e
   obtain ⟨rfl, rfl⟩ := e
-  obtain ⟨L', S', g1, g2, g3, g4, g5, g6, g7, g8⟩ := exists_bisect hs (mem_dir.2 ⟨t, k, rfl, rfl⟩) h0 h1
-  exact ⟨L', S', ⟨g1, g2, g3, g4, g5, g6 ▸ Set.subset_insert _ _, g7⟩, g6, g8⟩
+  obtain ⟨L', S', g1, g2, g3, g4, g5, g6, g7, g9, g8⟩ := exists_bisect hs (mem_dir.2 ⟨t, k, rfl, rfl⟩) h0 h1
+  exact ⟨L', S', ⟨g1, g2, g3, g4, g5, g6 ▸ Set.subset_insert _ _, g7, g9⟩, g6, g8⟩
 
 /-- **Every surface has a subdivision whose triangles lie on one side of a plane.** The new vertices lie in the plane. -/
 theorem exists_oneSide (φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) (c : ℝ) (S : SeifertSurface L) (hs : S.Simple) :
