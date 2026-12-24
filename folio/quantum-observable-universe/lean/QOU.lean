@@ -7257,6 +7257,8 @@ import QOU.Transcendental.LiftingDescent.YekutieliGerbeTowerSurface
 import QOU.Transcendental.LiftingDescent.YekutieliGerbeTowerSurface.ClassEqOneUnits
 import QOU.Transcendental.LiftingDescent.YekutieliGerbeTowerSurface.ComplexLogOfContractible
 import QOU.Transcendental.LiftingDescent.YekutieliGerbeTowerSurface.ContinuousExpUnits
+import QOU.Transcendental.MassTheory.AmplitudeVarianceReal
+import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence
 import QOU.Transcendental.MassTheory.HyperbolicSurfaceLaw.AffineOverAffineNotSurfaceTerm
 import QOU.Transcendental.MassTheory.HyperbolicSurfaceLaw.EucFractionEq
 import QOU.Transcendental.MassTheory.HyperbolicSurfaceLaw.EucFractionTendstoZero
@@ -12193,3 +12195,7 @@ import QOU.Core.FormCModeCountAndBringRatio
 import QOU.StandardModel.Branch2Option4TypeBBridge
 import QOU.Core.ClassicalRankCommRing
 import QOU.PreTranscription.T2BraidingEigenvalue
+import QOU.Core.PlaneSpeciesCount
+import QOU.Core.AmplitudeVariance
+import QOU.Core.FirstCoupling
+import QOU.Core.TwoLoopCubicWindow
