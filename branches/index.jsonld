@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-sixj-root-of-unity/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-sixj-root-of-unity/_build-record.json"
-      },
-      "slug": "claude-sixj-root-of-unity",
-      "branch": "claude/sixj-root-of-unity",
-      "commit": "b75f04ee7a7d4515164e030d6550b3ae0d1107e1",
-      "builtAt": "2026-12-24T05:30:49Z",
-      "pr": 18703,
-      "title": "Quantum 6j symbols at a root of unity: pentagon and orthogonality over commutative rings"
-    },
-    {
       "@id": "./claude-homological-shell-evidence/",
       "@type": [
         "prov:Entity",

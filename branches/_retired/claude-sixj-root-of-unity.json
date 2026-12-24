@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-sixj-root-of-unity",
+  "branch": "claude/sixj-root-of-unity",
+  "pr": 18703,
+  "prClosedAt": "2026-12-24T07:35:12Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-24T05:30:49Z",
+    "commit": "b75f04ee7a7d4515164e030d6550b3ae0d1107e1",
+    "base": "a48d465dbccf4581033174d263b444b1d9aa62a2",
+    "builder": "agent"
+  }
+}
