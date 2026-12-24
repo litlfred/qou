@@ -6,6 +6,70 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-g0novz/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-g0novz/_build-record.json"
+      },
+      "slug": "claude-project-thread-g0novz",
+      "branch": "claude/project-thread-g0novz",
+      "commit": "61d65a6b7457559383efbe9d9379e65db3171822",
+      "builtAt": "2026-12-24T00:01:17Z",
+      "pr": 18548,
+      "title": "The fibre rank two result over commutative rings, without citations"
+    },
+    {
+      "@id": "./claude-project-thread-eqj6vt/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-eqj6vt/_build-record.json"
+      },
+      "slug": "claude-project-thread-eqj6vt",
+      "branch": "claude/project-thread-eqj6vt",
+      "commit": "d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6",
+      "builtAt": "2026-12-23T23:54:34Z",
+      "pr": 18384,
+      "title": "Beta decay inputs: what is proved about the step scale, the volume ratio and the \u00b3H/\u00b3He lattice step"
+    },
+    {
+      "@id": "./claude-torus-genus-paper-2026-12-23/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-torus-genus-paper-2026-12-23/_build-record.json"
+      },
+      "slug": "claude-torus-genus-paper-2026-12-23",
+      "branch": "claude/torus-genus-paper-2026-12-23",
+      "commit": "4201e94d74e6b8f7c44f832e50e83b9216784024",
+      "builtAt": "2026-12-23T23:28:18Z",
+      "pr": 18560,
+      "title": "Prove the genus of torus links and positive braids in the paper"
+    },
+    {
+      "@id": "./claude-project-thread-8unp5j/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-8unp5j/_build-record.json"
+      },
+      "slug": "claude-project-thread-8unp5j",
+      "branch": "claude/project-thread-8unp5j",
+      "commit": "768761747d47990bd14d54e39e5486c1659b5784",
+      "builtAt": "2026-12-23T23:26:01Z",
+      "pr": 18551,
+      "title": "Show four written proofs the paper left out"
+    },
+    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
@@ -20,22 +84,6 @@
       "builtAt": "2026-12-23T22:22:24Z",
       "pr": 18525,
       "title": "Lean: the sums for 4\u2081 and the Borromean rings are the coloured Jones invariants"
-    },
-    {
-      "@id": "./claude-project-thread-eqj6vt/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-eqj6vt/_build-record.json"
-      },
-      "slug": "claude-project-thread-eqj6vt",
-      "branch": "claude/project-thread-eqj6vt",
-      "commit": "e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a",
-      "builtAt": "2026-12-23T20:17:34Z",
-      "pr": 18384,
-      "title": "Beta decay inputs: what is proved about the step scale, the volume ratio and the \u00b3H/\u00b3He lattice step"
     },
     {
       "@id": "./claude-status-notes-prose/",
