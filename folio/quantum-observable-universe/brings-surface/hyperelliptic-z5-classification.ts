@@ -13,7 +13,7 @@ export default theorem({
     {
       kind: "status",
       date: "2026-12-24",
-      body: "Lean, nothing cited (issue #18698, bean qou-9dai): `RiemannRoch.Hyperelliptic.hyperelliptic_z5_curves` (QOU/MathlibExt/Hyperelliptic/Classification.lean) bundles, over any algebraically closed field with $2, 5 \\neq 0$: the least genus and the model $y^2 = x^5z - z^6$ (`BraidKnotOctonion.HyperellipticZ5.hyperelliptic_z5_classification`); every function field of degree 2 over $k(x)$ with an automorphism of order 5 preserving $k(x)$ is $y^2 = G(x, 1)$ with $G$ a curve of its genus with a faithful $\\mathbb{Z}_5$-symmetry (`exists_z5`, from `exists_hyperelliptic_eq`, `genus_hyperelliptic`, `exists_mobius`, `exists_curveIso`); and every function field of genus 2 with an automorphism of order 5 is $k(x', y')$, $y'^2 = x'^5 - 1$ (`bolza_of_genus_two`). Axioms propext, Classical.choice, Quot.sound.",
+      body: "Lean, nothing cited (issue #18698, bean qou-9dai): `RiemannRoch.Hyperelliptic.hyperelliptic_z5_curves` (QOU/MathlibExt/Hyperelliptic/GenusTwo.lean) bundles, over any algebraically closed field with $2, 5 \\neq 0$: the least genus and the model $y^2 = x^5z - z^6$ (`BraidKnotOctonion.HyperellipticZ5.hyperelliptic_z5_classification`); every function field of degree 2 over $k(x)$ with an automorphism of order 5 preserving $k(x)$ is $y^2 = G(x, 1)$ with $G$ a curve of its genus with a faithful $\\mathbb{Z}_5$-symmetry (`exists_z5`, from `exists_hyperelliptic_eq`, `genus_hyperelliptic`, `exists_mobius`, `exists_curveIso`); and every function field of genus 2 with an automorphism of order 5 is $k(x', y')$, $y'^2 = x'^5 - 1$ (`bolza_of_genus_two`). Axioms propext, Classical.choice, Quot.sound.",
     },
     {
       kind: "note",
