@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T22:51:15Z
+updated_at: 2026-12-24T00:45:34Z
 parent: qou-5vkl
 ---
 
@@ -40,3 +40,8 @@ Places that cite it:
 
 
 2026-12-23 22:52Z: half done in PR 18537 (with the steward). The growth rate of the 6j-symbols is proved, and the cited statement is shown equivalent to Ushijima's volume formula for truncated tetrahedra. That formula stays cited: it needs Schläfli's differential formula, which is not in Mathlib.
+
+
+
+## 2026-12-24 00:45Z volume additivity (relayed)
+The exact simplicial volume of the Borromean rings, 8G/v₃, is proved in Lean as borromean_linkVol: litlfred/qou#18592 (issue #18589), with the merge steward and not merged yet. For this block, the upper bound that the audit note listed as cited is now proved.
