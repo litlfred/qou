@@ -116,3 +116,27 @@ spacings from its own spectrum and has no special case at N = 126.
   gives 0.229 for α + ¹⁶O.
 * arXiv:2610.39036 states that the kernel tends to 1 at large separation.
 * No source was looked for beyond these for `(2n+1)/((2i+1)(2j+1))`; no novelty is claimed.
+
+## Full 30-subshell spectrum-weighted BCS, `N43` RMF coupling & 507-emitter sweep (2026-12-24, Gap #4)
+
+Backed by `QOU/Nuclear/AlphaSpectrumPreformation.lean` (16 pure `[CommRing R]` / `[IsStrictOrderedRing R]`
+theorems, zero `sorry`) and certified 95/85-dps witness `computations/nuclear/alpha-spectrum-preformation.witness.json`:
+
+1. **Retiring hardcoded `N = 126 → 1/20` and `(27/26, 33/26)`:** Solving the BCS pair-condensation
+   factor $S_\alpha^{\mathrm{BCS}} = (\max_m 4 u_m^2 v_m^2)_p (\max_n 4 u_n^2 v_n^2)_n$ across all
+   30 spherical subshells ($N_{\mathrm{osc}} = 0\dots 7$) of QOU's own zero-fit spectrum
+   `(1, C_K(q_0), D_Thomas(q_0))` (and `N43` RMF $C_{\mathrm{SO}}^{\mathrm{RMF}} = W_{\mathrm{SO}} / (16 M_N M^*) \cdot (\hbar c / r_0)^2 / \hbar\omega_{\mathrm{unit}} = 0.069423$ from $W_{\mathrm{SO}} = 796.49\;\mathrm{MeV}$, $M^*/M_N = 0.5341$, reproducing all `7/7` magic gaps and matching $C_K = 0.067107$ within `+3.45%`) automatically suppresses `210Po` ($N = 126$) by `5.3×` (`S = 0.0779`, `-0.149 dex` under `C_K`; `S = 0.0853`, `-0.189 dex` under `RMF`) with **zero** `1/20` special case.
+2. **Full AME2020 + NUBASE2020 measured ground-state $\alpha$-emitter benchmark (`n = 507` total, `149` even-even, `358` odd-$A$/odd-odd; `0` fit, Froman prolate $\Lambda_{\mathrm{FCC}}$ WKB):**
+
+| Cohort | $n$ | Bare WKB (med/mean dex) | 30-sub BCS `C_K` (no `1/20`) | 30-sub BCS `N43 RMF` (no `1/20`) | `AlphaNormOperator` `C_K` |
+|---|---:|---:|---:|---:|---:|
+| Canonical 6 (`Po`–`U`) | 6 | `0.264 / 0.394` | **`0.119 / 0.166`** | **`0.111 / 0.157`** | `2.002 / 1.887` |
+| 12-emitter (24.2 decades) | 12 | `0.181 / 0.265` | **`0.157 / 0.222`** | **`0.175 / 0.220`** | `2.009 / 1.998` |
+| All even-even | 149 | `0.374 / 0.670` | `0.395 / 0.677` | `0.386 / 0.672` | `1.822 / 1.878` |
+| Even-even trans-Pb ($Z\ge 82, N\ge 126$) | 68 | `0.541 / 0.798` | `0.542 / 0.754` | `0.546 / 0.750` | `1.883 / 1.804` |
+| Odd-$A$ & odd-odd | 358 | `1.136 / 1.447` | **`0.873 / 1.219`** | **`0.879 / 1.216`** | `1.046 / 1.181` |
+| **ALL measured ground-state $\alpha$-emitters** | **507** | `0.835 / 1.218` | **`0.674 / 1.059`** | **`0.674 / 1.056`** | `1.317 / 1.386` |
+
+   - Key individual signed residuals under `BCS_RMF` (`0` fit, no `1/20`): `210Po = -0.189 dex`, `212Po = +0.034 dex`, `214Po = +0.034 dex`, `222Rn = +0.406 dex`, `226Ra = +0.249 dex`, `238U = -0.029 dex` (`6.8%` over `4.47 Gyr`).
+   - **Honest `AlphaNormOperator` ceiling diagnosis (`alpha_norm_single_orbit_ceiling`):** Under QOU's weak Kramers gap $\Delta \approx 0.35\;\mathrm{MeV} \ll 9(C_K - 2D)\hbar\omega_0 \approx 1.47\;\mathrm{MeV}$, BCS concentrates onto a single orbit where $4(u_j v_j)^2 \le 1$, capping $S_\alpha^{\mathrm{norm}}(^{212}\mathrm{Po}) \approx 0.0066$ (`+1.83 dex` in `Froman` WKB), `~24×` below the uncorrelated shell ceiling `23/143`.
+
