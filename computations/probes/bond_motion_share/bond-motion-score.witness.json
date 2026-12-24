@@ -1,0 +1,59 @@
+{
+  "status": "diagnostic, nothing wired",
+  "cell_factors_pair_triangle_tetrahedron": {
+    "40": [
+      0.6791715398282333,
+      0.7286007882288656,
+      0.5063652037525179
+    ],
+    "100": [
+      0.7627275775508758,
+      0.776229513578994,
+      0.6932393618012799
+    ],
+    "208": [
+      0.813102035879801,
+      0.8205413793561622,
+      0.7283505142651087
+    ]
+  },
+  "scores": {
+    "production": {
+      "binding_pct": 0.5448461722307647,
+      "beta_pct": 11.974571504824455,
+      "alpha_pct": 17.930777585289732,
+      "mean_residual_MeV_A_ge_200": -30.37979275895211
+    },
+    "spin-blind count, 16.9": {
+      "binding_pct": 1.8986943281425381,
+      "beta_pct": 51.40893283927513,
+      "alpha_pct": 16.240935498692476,
+      "mean_residual_MeV_A_ge_200": -63.58534255448707
+    },
+    "touching, pairs only": {
+      "binding_pct": 0.5937054497623963,
+      "beta_pct": 56.10770038035897,
+      "alpha_pct": 22.247876435873216,
+      "mean_residual_MeV_A_ge_200": -8.24460556261246
+    },
+    "touching, all cells": {
+      "binding_pct": 2.3119026251402364,
+      "beta_pct": 173.60036157345786,
+      "alpha_pct": 37.153875128148066,
+      "mean_residual_MeV_A_ge_200": 56.899624115118165
+    },
+    "touching, all cells, no surface factor": {
+      "binding_pct": 3.2300535250681897,
+      "beta_pct": 222.8949422144237,
+      "alpha_pct": 44.403900779221146,
+      "mean_residual_MeV_A_ge_200": 78.6431747709565
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T07:40:17.686981+00:00",
+  "scriptFile": "score.py",
+  "scriptHash": "931b7be31303",
+  "commitSha": "e753de5e3a594a493568270cb7bc1189ced82b47"
+}

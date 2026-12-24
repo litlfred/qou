@@ -3,13 +3,16 @@
 Bean `qou-o16c`; issue #18350. Follows `2026-12-24-finer-spacing.md`. Premise: the owner's ruling of 2026-12-24, 07:09:53Z, that the nuclear bond
 energies are net. It is a working conjecture. Nothing is run against data, nothing is wired, no parameter is chosen.
 
+**Status, later the same day: not a derivation.** The values below differ by the rule for which nucleons share a bond, and nothing in the model fixes
+it. The assumptions are listed in `2026-12-24-symmetry-term-assumptions.md`.
+
 ## Result
 
 The coefficient of `(N − Z)²/A` in uniform matter depends on how much motion each bond holds.
 
 | Picture | Coefficient (MeV) | Status |
 |---|---|---|
-| **Inside the nucleus, bonds and cells at the neighbour distance** | **16.9** | **the model's own counting; first order** |
+| **Inside the nucleus, bonds and cells at the neighbour distance** | **16.9** | **production's counting; first order** |
 | The same, with the fillings of the levels held fixed | 17.8 | approximation |
 | Inside the nucleus, bond law spread over all distances, all pairs | 15.9 | needs premise B1 |
 | The same, only pairs alike in space | 20.2 | needs premise B1; does not fit the pair traces |
