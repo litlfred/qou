@@ -2512,6 +2512,7 @@ import QOU.Core.WeightTwoPeriodEval
 import QOU.Core.WeightedBorelCoeff
 import QOU.Core.WeightedKernelSign
 import QOU.Core.WhiteheadDeformationCurve
+import QOU.Core.WhiteheadWindowAlgebra
 import QOU.Core.WholeWordRatioBound
 import QOU.Core.WoronowiczHeckeWedge
 import QOU.Core.YoungDiagramCellsBridges
