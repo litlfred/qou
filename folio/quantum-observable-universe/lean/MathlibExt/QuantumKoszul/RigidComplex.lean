@@ -10,10 +10,10 @@ import MathlibExt.RigidDual.ExtVanishing
 `IsRigidDualizing R A W d` says that the complex with the bimodule `W` in degree `-d` and zero elsewhere is a rigid
 dualizing complex of the `R`-algebra `A`: finite injective dimension on both sides, a rigidifying isomorphism, and the
 dualizing property. The complex `RHom (A, W[d] ⊗ W[d])` has the group `Extⁱ (A, W ⊗ W)` in degree `i - 2 d`, so it is
-`W[d]` when these groups vanish for `i ≠ d` and `Extᵈ` is `W`. The groups are the right ones when `R` is semisimple, for
-example a field, since then `W ⊗ W` is also the derived tensor product.
+`W[d]` when these groups vanish for `i ≠ d` and `Extᵈ` is `W`. The groups are the right ones when `W` is flat over `R`,
+since then `W ⊗ W` is also the derived tensor product.
 
-* `canon_isRigidDualizing`: the bimodule `Canon σ`, when it is rigid and `A` has finite global dimension.
+* `canon_isRigidDualizing`: the bimodule `Canon σ`, when it is rigid and has finite injective dimension on both sides.
 * `omega_isRigidDualizing`: the dual of a finite algebra, with `d = 0`.
 -/
 
@@ -92,20 +92,20 @@ theorem canon_dual_right (f : Canon σ →ₗ[Aᵐᵒᵖ] Canon σ) : ∃! x : A
     exact congrArg ((show A from f (show Canon σ from (1 : A))) * ·) (σ.symm_apply_apply (show A from m))
   · exact ((hx (show Canon σ from (1 : A))).trans (mul_one x)).symm
 
-/-- **`Canon σ` in degree `-d` is a rigid dualizing complex**, if it is rigid and all modules have projective dimension
-less than `n`. -/
-theorem canon_isRigidDualizing {d n : ℕ} [HasExt.{w} (ModuleCat.{u} (A ⊗[R] Aᵐᵒᵖ))]
+/-- **`Canon σ` in degree `-d` is a rigid dualizing complex**, if it is rigid and has finite injective dimension on both
+sides. -/
+theorem canon_isRigidDualizing {d : ℕ} [HasExt.{w} (ModuleCat.{u} (A ⊗[R] Aᵐᵒᵖ))]
     [HasExt.{w₁} (ModuleCat.{u} A)] [HasExt.{w₂} (ModuleCat.{u} Aᵐᵒᵖ)]
-    (hl : ∀ Y : ModuleCat.{u} A, HasProjectiveDimensionLT Y n)
-    (hr : ∀ Y : ModuleCat.{u} Aᵐᵒᵖ, HasProjectiveDimensionLT Y n)
+    (hl : ∃ n, HasInjectiveDimensionLT (ModuleCat.of A (Canon σ)) n)
+    (hr : ∃ n, HasInjectiveDimensionLT (ModuleCat.of Aᵐᵒᵖ (Canon σ)) n)
     (h : (∀ i, i ≠ d → ∀ x : Ext (ModuleCat.of (A ⊗[R] Aᵐᵒᵖ) (Env R A A))
       (ModuleCat.of (A ⊗[R] Aᵐᵒᵖ) (Outer R (Canon σ) A)) i, x = 0) ∧
       ∃ Ψ : Ext (ModuleCat.of (A ⊗[R] Aᵐᵒᵖ) (Env R A A)) (ModuleCat.of (A ⊗[R] Aᵐᵒᵖ) (Outer R (Canon σ) A)) d ≃+
         Canon σ, ∀ (z : _) (x y : A),
           Ψ (z.comp (Ext.mk₀ (ModuleCat.ofHom (innerMap (Canon σ) x y))) (add_zero d)) = x • op y • Ψ z) :
     IsRigidDualizing R A (Canon σ) d where
-  injective_left := ⟨n, injectiveDimension_of_projectiveDimension hl _⟩
-  injective_right := ⟨n, injectiveDimension_of_projectiveDimension hr _⟩
+  injective_left := hl
+  injective_right := hr
   rigid_vanish := h.1
   rigid := h.2
   dual_left_vanish i x := by

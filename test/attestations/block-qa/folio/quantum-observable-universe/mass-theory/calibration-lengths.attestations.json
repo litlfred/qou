@@ -10,6 +10,23 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "5949b63fca9f",
+          "ts": "4010f93f4ca7",
+          "lean": "57619eb2527d",
+          "lean_statement": "311b75157700"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T14:55:12.984Z",
+        "reviewed_sha": "3dcc183203bf325916133e11a06d36c3937fdd67",
+        "evidence": "Proof items 1-3 match calibration_lengths_statement: integer system, cleared trace identity 4q^5(q^2+1)^2 tr = -(q^2-1)S16 with f(q+1)S16 = 4q^6(q^2+1)^2 (calTwo_mul_trace, trace_zD_delta), and 5f-4 = (q-1)C/((q+1)S16) with C(1) = -264, (q+1)S16(1) = 20 (calTwo_sub_four_fifths, calTwo_slope_data). Reviewed 2026-12-22."
+      },
+      {
+        "field_hash": {
           "md": "c9b0ec98347a",
           "ts": "e00e832654e7",
           "lean": "5979aeca5acc",
@@ -93,6 +110,22 @@
         "reviewed_at": "2026-12-18T14:43:09.142510Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Statement items 1-4 vs lean/QOU/FluidDynamics/CalibrationLengths.lean calibration_lengths_statement (bundles length_exponents_two_masses, trace_zD_delta_short, calTwo_sub_one, calTwo_hbar_form+calTwo_first_order, calTwo_bar, calTwo_mul_trace). t = h^2-2hz is twice tr_M(Delta_S), so q^2(q^2+1)t = -(q^2-1)(q^4+1) is item 2; f_beta is carried by its defining equation f(q+1)(q^4+1)=2q^3(q^2+1) and the f|tr| and bar identities hold up to the factor (q+1)(q^4+1)q^2(q^2+1), nonzero for q>1 as the statement assumes. Checked f-1 factorisation by hand. Narrative proof explains each item (dimension count, substitution, factor q-1 and slope 6/4, q->1/q clearing). No measured value in Lean or proof (the 443.73 fm comparison is an author note only). Compiled lean-direct 2026-12-18 clean, no sorry; axioms propext/Classical.choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "7941aa6a911e",
+          "ts": "c7f632c0d960",
+          "lean": "0309906ea95d",
+          "lean_statement": "875589f9dc80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exact-error-bounds-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
+        "evidence": "Items 1-3 against calibration_lengths_statement, which now has a further conjunct, 25 f - (20 - 66(q-1)) = 2(q-1)^2 N(q-1)/((q+1)S16) cleared; coefficients of N compared term by term with the display. The strict inequality for q>1 is argued in the proof (positive coefficients, S16>0) and is not in Lean. Reviewed by the thread that made the edit, not independently."
       }
     ],
     "proof-substantive": [

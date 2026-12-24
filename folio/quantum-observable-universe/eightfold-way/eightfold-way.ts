@@ -43,6 +43,8 @@ export default chapter({
       blocks: [
         "q-deformed-flavor-charges-intro",
         "quantum-weight-multiplicities",
+        "quantum-modules-no-symmetry",
+        "quantum-modules-no-symmetry-proof",
         "q-deformation-weight-lattice",
         "flavor-charge-assignments",
       ],
@@ -73,6 +75,7 @@ export default chapter({
         "color-su3-from-g2",
         "color-su3-from-g2-proof",
         "sl-n-color-framing",
+        "sl-n-color-framing-proof",
         "sl-n-color-frame-scope",
         "garside-amphichirality-and-strong-cp-vanishing",
         "garside-amphichirality-and-strong-cp-vanishing-proof",

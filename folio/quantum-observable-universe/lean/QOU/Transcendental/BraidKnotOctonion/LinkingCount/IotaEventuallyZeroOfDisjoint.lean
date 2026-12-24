@@ -28,7 +28,7 @@ theorem iota_eventually_zero_of_disjoint {X : Type*} [TopologicalSpace X]
     (ha : ContinuousAt a t₀) (hb : ContinuousAt b t₀) (hc : ContinuousAt c t₀)
     (h : Disjoint (segment ℝ (p t₀) (q t₀)) (convexHull ℝ {a t₀, b t₀, c t₀})) :
     ∀ᶠ t in 𝓝 t₀, iota (p t) (q t) (a t) (b t) (c t) = 0 := by
-  obtain ⟨δ, hδ, hd⟩ := h.exists_thickenings (isCompact_segment' _ _)
+  obtain ⟨δ, hδ, hd⟩ := h.exists_thickenings (isCompact_segment₃ _ _)
     (isCompact_hull3 _ _ _).isClosed
   have near : ∀ {f : X → E3}, ContinuousAt f t₀ → ∀ {S : Set E3}, f t₀ ∈ S →
       ∀ᶠ t in 𝓝 t₀, f t ∈ thickening δ S := fun hf S hS =>
@@ -39,7 +39,7 @@ theorem iota_eventually_zero_of_disjoint {X : Type*} [TopologicalSpace X]
     near hb (subset_convexHull ℝ {a t₀, b t₀, c t₀} (Set.mem_insert_of_mem _ (Set.mem_insert _ _))),
     near hc (subset_convexHull ℝ {a t₀, b t₀, c t₀}
       (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))] with t h1 h2 h3 h4 h5
-  apply iota_eq_zero_of_disjoint
+  refine iota_eq_zero_of_disjoint (fun _ hx => hx.ne'.isUnit) ?_
   have key := disjoint_hulls_of_near (convex_segment _ _) (convex_convexHull ℝ _) hd
     (s := {p t, q t}) (t := {a t, b t, c t}) (pair_sub h1 h2) (triple_sub h3 h4 h5)
   rwa [convexHull_pair] at key

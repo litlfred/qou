@@ -32,7 +32,7 @@ theorem homologyMap_bijective_of_bijective {G H : Type u} [Group G] [Group H] (f
   · rw [← homologyMap_comp, show f.comp e.symm.toMonoidHom = MonoidHom.id H from
       MonoidHom.ext fun g => e.apply_symm_apply g, homologyMap_id]
 
-variable {E T G Q : Type u} [Group E] [Group T] [Group G] [Group Q] [IsSemisimpleRing k]
+variable {E T G Q : Type u} [Group E] [Group T] [Group G] [Group Q] [SSet.SplitChains k]
 
 /-- **An extension is split up to homology.** -/
 theorem homologyMap_bijective_of_split {j : E →* G} {π : G →* Q} (hj : Function.Injective j)

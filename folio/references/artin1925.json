@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "artin1925",
+  "type": "article-journal",
+  "title": "Theorie der Zöpfe",
+  "author": [
+    {
+      "family": "Artin",
+      "given": "Emil"
+    }
+  ],
+  "container-title": "Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg",
+  "issued": {
+    "date-parts": [
+      [
+        1925
+      ]
+    ]
+  },
+  "volume": "4",
+  "page": "47-72",
+  "DOI": "10.1007/BF02950718"
+}

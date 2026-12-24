@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The $5_2$ volume constant $3\\,D(y_1)$: angle and dilogarithm forms, a three-tetrahedron triangulation, and edge equations equal to the saddle cubic",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ideal-gluing-presentation",
     "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity",
     "papers/quantum-observable-universe/blocks/prop-ideal-tetrahedron-relabelling-invariance",
     "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines"

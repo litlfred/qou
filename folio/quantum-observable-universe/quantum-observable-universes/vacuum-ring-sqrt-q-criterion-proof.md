@@ -10,4 +10,4 @@ For item 3, in a domain $\varepsilon^2 = 1$ means $(\varepsilon - 1)(\varepsilon
 
 Item 4 is the expansion $-(A \mp A^{-1})^2 = -A^2 \pm 2 - A^{-2}$. The element $-A^2$ is a root of $x^2 - \delta x + 1$ because $-A^2$ and $-A^{-2}$ have product $1$ and sum $\delta$.
 
-For item 5, over $\mathbb{Q}$ the relation $\varepsilon^2 = 1$ gives $\varepsilon = \pm 1$, so $t^2 = \delta + 2\varepsilon \le -17/4 + 2 < 0$, which is impossible. This is why the Kauffman model over an ordered field never supplies a square root of $q$: both $\delta + 2$ and $\delta - 2$ are minus a square.
+For item 5, over $\mathbb{Q}$ the relation $\varepsilon^2 = 1$ gives $\varepsilon = \pm 1$, so $t^2 = \delta + 2\varepsilon \le -17/4 + 2 < 0$, which is impossible. This is why the Kauffman model over an ordered field never supplies a square root of the root $q = -A^2$ of item 4: both $\delta + 2$ and $\delta - 2$ are minus a square.
