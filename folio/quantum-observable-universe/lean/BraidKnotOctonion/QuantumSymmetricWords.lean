@@ -24,7 +24,7 @@ of degree `r ≤ N` becomes a `q`-symmetric tensor in the first `r` factors.
 
 No factorial is divided out. Base ring: any commutative ring.
 
--- Ref: [jimbo1986]; [toledanolaredo2002] §5.
+-- Ref: [jimbo1986]; [toledano-laredo2000] §5.
 -/
 
 set_option autoImplicit false

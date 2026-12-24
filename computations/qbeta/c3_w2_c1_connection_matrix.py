@@ -154,7 +154,8 @@ def h_coeffs(p, T, n):
 
 
 def build(dps=DPS, ng=NG, nh=NH, qstr=Q_STR):
-    mp.mp.dps = dps
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(dps, mp.mp.dps))
     q = mp.mpf(qstr)
     p = mp.sqrt(q)
     disc = (q - 1) ** 2 - 4 * (q - 1)

@@ -214,6 +214,7 @@ export default chapter({
         "qbeta-c8-c10-silver-rationals-proof",
         "coloured-jones-q-holonomic",
         "coloured-jones-twist-knots",
+        "coloured-jones-borromean-rings",
         "q-beta-c-k-recursion-from-habiro-q-difference",
       ],
     }),

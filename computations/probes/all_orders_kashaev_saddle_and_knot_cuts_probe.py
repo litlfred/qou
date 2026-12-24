@@ -56,7 +56,6 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 WORK_DPS = 220
 OUT_DPS = 80
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 
 def fmt80(val: mp.mpf) -> str:
@@ -92,17 +91,28 @@ def derive_symbolic_four_one_loop_coefficients(k_max: int = 9) -> dict[str, obje
                 * (eps ** (4 * r - 2 + j))
             )
 
+    max_eps = 2 * k_max
     exp_pert_p = sp.Poly(sp.expand(exp_pert), eps)
-    pert_mod_eps = sum(exp_pert_p.nth(m) * (eps**m) for m in range(1, 2 * k_max + 1))
+    pert_coeffs = [sp.Integer(0)] + [sp.expand(exp_pert_p.nth(m)) for m in range(1, max_eps + 1)]
 
-    density_poly = sp.Integer(1)
-    term_pow = sp.Integer(1)
-    for n_pow in range(1, 2 * k_max + 1):
-        term_pow = sp.Poly(sp.expand(term_pow * pert_mod_eps), eps)
-        term_pow = sum(term_pow.nth(m) * (eps**m) for m in range(n_pow, 2 * k_max + 1))
-        density_poly = sp.expand(density_poly + term_pow / sp.factorial(n_pow))
+    density_coeffs = [sp.Integer(1)] + [sp.Integer(0)] * max_eps
+    term_coeffs = [sp.Integer(1)] + [sp.Integer(0)] * max_eps
+    for n_pow in range(1, max_eps + 1):
+        nxt_coeffs = [sp.Integer(0)] * (max_eps + 1)
+        for i in range(n_pow - 1, max_eps):
+            ci = term_coeffs[i]
+            if ci == 0:
+                continue
+            for j in range(1, max_eps - i + 1):
+                pj = pert_coeffs[j]
+                if pj != 0:
+                    nxt_coeffs[i + j] += ci * pj
+        inv_fact = sp.Rational(1, sp.factorial(n_pow))
+        term_coeffs = [sp.expand(c) if c != 0 else sp.Integer(0) for c in nxt_coeffs]
+        for m in range(n_pow, max_eps + 1):
+            if term_coeffs[m] != 0:
+                density_coeffs[m] = sp.expand(density_coeffs[m] + term_coeffs[m] * inv_fact)
 
-    density_by_eps = sp.Poly(density_poly, eps)
     a_gauss = sp.pi * s3
 
     def gauss_moment(deg_y: int) -> sp.Expr:
@@ -112,8 +122,8 @@ def derive_symbolic_four_one_loop_coefficients(k_max: int = 9) -> dict[str, obje
         return sp.factorial(deg_y) / (sp.factorial(m) * ((4 * a_gauss) ** m))
 
     z_ratio = sp.Integer(1)
-    for m_eps in range(2, 2 * k_max + 1, 2):
-        poly_y = sp.Poly(density_by_eps.nth(m_eps), y)
+    for m_eps in range(2, max_eps + 1, 2):
+        poly_y = sp.Poly(density_coeffs[m_eps], y)
         z_ratio += (
             sp.simplify(sum(poly_y.nth(d) * gauss_moment(d) for d in range(poly_y.degree() + 1)))
             * (eps**m_eps)
@@ -126,54 +136,64 @@ def derive_symbolic_four_one_loop_coefficients(k_max: int = 9) -> dict[str, obje
         t_n,
     )
 
-    mp.mp.dps = WORK_DPS
-    coeff_rows: list[dict[str, object]] = []
-    omega_mp: dict[int, mp.mpf] = {}
-    galois_parity_verified = True
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        coeff_rows: list[dict[str, object]] = []
+        omega_mp: dict[int, mp.mpf] = {}
+        galois_parity_verified = True
 
-    for k in range(1, k_max + 1):
-        wk = sp.simplify(log_z_poly.nth(k))
-        rk = sp.simplify(wk / ((sp.pi / s3) ** k))
-        dk_gz = sp.simplify(z_poly.nth(k) / ((2 * sp.pi / s3) ** k))
-        if not rk.is_rational or not dk_gz.is_rational:
-            galois_parity_verified = False
-        wk_mp = mp.mpf(str(sp.N(wk, WORK_DPS + 15)))
-        omega_mp[k] = wk_mp
-        coeff_rows.append(
-            {
-                "k": k,
-                "omega_k_symbolic": str(wk),
-                "rational_prefactor_over_pi_div_sqrt3_pow_k": str(rk),
-                "garoufalidis_zagier_unlogged_D_k": str(dk_gz),
-                "galois_sqrt3_parity_sign": (-1) ** k,
-                "has_sqrt3_factor": bool(k % 2 == 1),
-                "omega_k_80dps": fmt80(wk_mp),
-            }
-        )
+        for k in range(1, k_max + 1):
+            wk = sp.simplify(log_z_poly.nth(k))
+            rk = sp.simplify(wk / ((sp.pi / s3) ** k))
+            dk_gz = sp.simplify(z_poly.nth(k) / ((2 * sp.pi / s3) ** k))
+            if not rk.is_rational or not dk_gz.is_rational:
+                galois_parity_verified = False
+            wk_mp = mp.mpf(str(sp.N(wk, WORK_DPS + 15)))
+            omega_mp[k] = wk_mp
+            coeff_rows.append(
+                {
+                    "k": k,
+                    "omega_k_symbolic": str(wk),
+                    "rational_prefactor_over_pi_div_sqrt3_pow_k": str(rk),
+                    "garoufalidis_zagier_unlogged_D_k": str(dk_gz),
+                    "galois_sqrt3_parity_sign": (-1) ** k,
+                    "has_sqrt3_factor": bool(k % 2 == 1),
+                    "omega_k_80dps": fmt80(wk_mp),
+                }
+            )
 
-    return {
-        "galois_parity_all_r_k_rational": galois_parity_verified,
-        "omega_mp": omega_mp,
-        "coefficients_k1_to_9": coeff_rows,
-    }
+        return {
+            "galois_parity_all_r_k_rational": galois_parity_verified,
+            "omega_mp": omega_mp,
+            "coefficients_k1_to_9": coeff_rows,
+        }
 
 
 def eval_ln_j_n_four_one(n: int) -> mp.mpf:
-    mp.mp.dps = WORK_DPS
-    pi_val = mp.pi
-    tot = mp.mpf(1)
-    prod = mp.mpf(1)
-    for j in range(1, n):
-        s = mp.sin(pi_val * j / n)
-        prod *= 4 * s * s
-        tot += prod
-    return mp.log(tot)
+    with mp.workdps(max(WORK_DPS, mp.mp.dps) + 10):
+        step = mp.exp(mp.mpc(0, mp.pi / n))
+        z = mp.mpc(1, 0)
+        tot = mp.mpf(1)
+        prod = mp.mpf(1)
+        for _ in range(1, n):
+            z *= step
+            s = mp.im(z)
+            prod *= 4 * s * s
+            tot += prod
+        res = mp.log(tot)
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return +res
 
 
 def measure_asymptotic_orders_and_richardson(
     omega_mp: dict[int, mp.mpf],
 ) -> tuple[mp.mpf, dict[str, object]]:
-    mp.mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _measure_asymptotic_orders_and_richardson_inner(omega_mp)
+
+
+def _measure_asymptotic_orders_and_richardson_inner(
+    omega_mp: dict[int, mp.mpf],
+) -> tuple[mp.mpf, dict[str, object]]:
     omega6 = mp.exp(mp.mpc(0, 1) * mp.pi / 3)
     vol_41 = 2 * mp.im(mp.polylog(2, omega6))
     vol_over_2pi = vol_41 / (2 * mp.pi)
@@ -268,11 +288,15 @@ def bloch_wigner(z: mp.mpc) -> mp.mpf:
 
 
 def measure_five_knot_staged_cuts(vol_41: mp.mpf) -> dict[str, object]:
-    mp.mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _measure_five_knot_staged_cuts_inner(vol_41)
+
+
+def _measure_five_knot_staged_cuts_inner(vol_41: mp.mpf) -> dict[str, object]:
     import sys as _sx; from pathlib import Path as _Px  # noqa: E401
     _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
-    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
-    z52 = all_roots_mp([1, -2, 3, -1])[1]  # the root with Im > 0
+    from exact_algebraic import upper_half_root  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    z52 = upper_half_root([1, -2, 3, -1]).approx()  # the root with Im > 0
     vol_52 = 3 * abs(bloch_wigner(z52))
     catalan_g = mp.catalan
     vol_whitehead = 4 * catalan_g
@@ -319,8 +343,12 @@ def measure_five_knot_staged_cuts(vol_41: mp.mpf) -> dict[str, object]:
 
 
 def main() -> None:
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     q0 = q_at(WORK_DPS)
-    mp.mp.dps = WORK_DPS
     hbar_q0 = mp.log(q0)
 
     sym_res = derive_symbolic_four_one_loop_coefficients(k_max=9)
