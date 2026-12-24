@@ -70,22 +70,6 @@
       "title": "Show four written proofs the paper left out"
     },
     {
-      "@id": "./claude-project-thread-7qhxct/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-7qhxct/_build-record.json"
-      },
-      "slug": "claude-project-thread-7qhxct",
-      "branch": "claude/project-thread-7qhxct",
-      "commit": "b0ba1609dd7ad63fce1f7927ddf9f4a12ac49f06",
-      "builtAt": "2026-12-23T22:22:24Z",
-      "pr": 18525,
-      "title": "Lean: the sums for 4\u2081 and the Borromean rings are the coloured Jones invariants"
-    },
-    {
       "@id": "./claude-status-notes-prose/",
       "@type": [
         "prov:Entity",
