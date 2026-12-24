@@ -27,12 +27,28 @@ An additive charge is an infinitesimal gauge automorphism of the fibres. It acts
 
 ## What is missing, exactly
 
-One change of postulate removes the obstruction: Λ²V and Λ³W are each isomorphic to one invertible object L, with Λ²V ⊗ (Λ³W)* ≅ 𝟙, instead of each to 𝟙. This is the condition that the two existing files use. The cup–cap on V ⊗ V then factors through L, and its loop value is still a scalar, so I expect the Hecke relation to survive. That expectation is not proved here.
+One change of postulate removes the obstruction: Λ²V and Λ³W are each isomorphic to one invertible object L, with Λ²V ⊗ (Λ³W)* ≅ 𝟙, instead of each to 𝟙. This is the condition that the two existing files use.
 
-Even then, two things stay open:
+What is proved about that change (`QOU/EightfoldWay/JointVolumeForm.lean`):
+
+| Statement | Lean |
+|---|---|
+| The cup–cap through L keeps e² = δe | `cupcap_sq` |
+| The crossing a + b·e keeps its quadratic relation and both eigenvalues | `crossing_quadratic` |
+| A charge of weight w on the volume form of the fibre is diag(x, w − x) | `fibre_charge_weight` |
+| The joint form allows proton h + 3y and neutron −h + 3y for every h, y; if the neutron is neutral, the proton has 6y | `nucleon_joint` |
+
+What the change would cost, read from the blocks and not proved:
+
+* The gauge group of the fibre becomes GL(2) instead of SL(2), so `thm:su2-emergence` would need the joint form.
+* V is no longer isomorphic to its dual, only to its dual times L. Every argument that turns an open strand around without marking it needs a check.
+* Balancing gives θ_L = s²c², with s the twist of a strand and c the crossing on Λ²V. With L = 𝟙 this is 1 and ties s to c up to sign. With L free, s is one more unit, unless θ_L = 1 is asked separately.
+
+Even then, three things stay open:
 
 1. The state ψ : 𝟙 → A is neutral (`state_neutral`). A charged particle needs a state ψ : X → A from a charged object X.
-2. The scale of the charge is free. The two existing files fix it by asking for one neutral lepton.
+2. The neutron is allowed to be neutral but not forced to be: that is the condition h = 3y.
+3. The scale of the charge is free. The two existing files fix it by asking for one neutral lepton.
 
 Whether to change the postulate is the author's choice. Nothing here changes the paper.
 
