@@ -87,7 +87,8 @@ end points
 
 /-- `P` is the point of the curve at the place `ν`: the values of the coordinates, after division by
 a common factor. -/
-def HasPoint {F : Type*} [Field F] {k : Type*} [Field k] [Algebra k F] (ν : F → ℤ) (z : Fin 5 → F)
+def HasPoint {F : Type*} [Field F] {k : Type*} [CommRing k] [IsDomain k] [Algebra k F] (ν : F → ℤ)
+    (z : Fin 5 → F)
     (P : Fin 5 → k) : Prop :=
   ∃ y : F, y ≠ 0 ∧ ∀ i, Near ν 1 (z i / y - algebraMap k F (P i))
 

@@ -43,7 +43,8 @@ g = sp.gcd(r1, r2)
 print("common factor of the two c-resultants:", sp.factor(g))
 R = sp.Poly(sp.resultant(sp.Poly(sp.cancel(r1/g), b), sp.Poly(sp.cancel(r2/g), b)), a)
 print("univariate eliminant in a: degree", R.degree())
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(30, mp.mp.dps))
 for f, m in sp.factor_list(R.as_expr())[1]:
     P1 = sp.Poly(f, a)
     rts = all_roots_mp([sp.Rational(x) for x in P1.all_coeffs()])  # exact cuts (qou-sdx0)
@@ -75,7 +76,7 @@ for f, m in sp.factor_list(R.as_expr())[1]:
 # Not exact: 80-digit mpmath. For each root a of the factor, find the b where both
 # c-resultants vanish, then the c that best solves all three equations. A genuine solution
 # has residual ~1e-80; a resultant artefact has residual of order 1e-2 or larger.
-mp.mp.dps = 80
+set_compute_dps(max(80, mp.mp.dps))
 r1q, r2q = sp.cancel(r1/g), sp.cancel(r2/g)
 mpc = lambda e, *v: sp.lambdify((a, b, c)[:len(v)], e, 'mpmath')(*v)
 Ef = [sp.lambdify((a, b, c), e, 'mpmath') for e in eqs]

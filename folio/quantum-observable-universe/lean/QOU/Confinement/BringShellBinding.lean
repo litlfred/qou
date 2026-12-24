@@ -1,6 +1,6 @@
 import Mathlib.Data.Set.Basic
 import Mathlib.Tactic.FinCases
-import QOU.LiftingDescent.HomologicalCondensation
+import QOU.LiftingDescent.MagicLadder
 
 /-!
 # QOU.Interactions.BringShellBinding — Bring's surface, six torus knots, and the magic ladder
@@ -17,8 +17,7 @@ This module:
 1. Records the six torus knots as concrete data.
 2. Proves the cumulative shell sizes match the magic ladder
    (assuming the shell-size assignment from `rem:torus-knot-shell-binding`).
-3. States the equivalence between Bring-shell-binding and the
-   five other magic-ladder conjectures.
+3. Checks that the six cumulative numbers lie in the magic ladder.
 
 LaTeX label: cross-cutting; cross-references
 `rem:torus-knot-shell-binding`, `def:brings-surface`,
@@ -34,7 +33,7 @@ LaTeX label: cross-cutting; cross-references
 
 namespace QOU.Interactions.BringShellBinding
 
-open QOU.LiftingDescent.HomologicalCondensation
+open QOU.LiftingDescent.MagicLadder
 
 /-! ## §1  Bring's six torus knots — concrete data -/
 
@@ -367,25 +366,12 @@ theorem shellSizes_cumulative_match_magic :
       fun h => by omega, fun h => by omega, fun h => by omega,
       fun h => by omega, fun h => by omega, fun _ => rfl⟩
 
-/-! ## §5  Six-way equivalence claim -/
+/-! ## §5  The partial ladder -/
 
-/-- **Coverage statement.** The Bring-shell-binding gives a sixth
-    characterisation of the magic ladder, equivalent (modulo the
-    open n=126 question) to the five conjectures in
-    `MagicLadderEquivalences.lean`:
-
-    (A) algebraic primality at q_0
-    (B) SDP rank-1 collapse
-    (C) homological shell condensation
-    (D) higher-cohomology contribution
-    (E) iterative brane-tower threshold
-    **(F) Bring-shell-binding via torus knots**
-
-    Per `magic_ladder_from_bring_knots`, the partial ladder
-    `{2, 8, 20, 28, 50, 82}` is unconditionally subsumed under
-    `magicLadder`. The full equivalence including n=126 awaits the
-    7th torus-knot identification. -/
--- Ref: [leitner2026] all magic-ladder conjectures
+/-- The six numbers `2, 8, 20, 28, 50, 82` lie in `magicLadder`. This is a
+    membership check on the defined set. It does not relate the torus knots
+    to any other characterisation of the magic numbers. -/
+-- Ref: [leitner2026] rem:torus-knot-shell-binding
 theorem bring_partial_subsumes_magic :
     ∀ n ∈ ({2, 8, 20, 28, 50, 82} : Set ℕ), n ∈ magicLadder := by
   intro n hn

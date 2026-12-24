@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T22:12:08.379747+00:00",
-  "commitSha": "4a93fb55fc364963cd53e4a413190449235d3edf",
+  "computedAt": "2026-12-23T12:17:08.298425+00:00",
+  "commitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
   "assertions": [
     {
       "name": "taylor_matches_numerical",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 12070,
+  "durationMs": 48190,
   "computation": "habiro-product-taylor-algebraic",
   "scriptFile": "habiro_product_taylor_algebraic.py",
-  "scriptHash": "2e795007c872",
-  "scriptCommitSha": "4a93fb55fc364963cd53e4a413190449235d3edf",
+  "scriptHash": "5c44097aaa27",
+  "scriptCommitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,9 +45,9 @@
     "taylor_order": 6,
     "c2": "29/30",
     "c4": "-1/30",
-    "c6_approx": 7.597688457983905,
-    "bridge_at_q0_from_series": 120.565461647225,
-    "bridge_exact": 127.72962348641371,
-    "residual_ppm": 7.8
+    "c6_approx": "7.59768845795842700873560904974583640188733821239457226195975",
+    "bridge_at_q0_from_series": "120.565461647225004524163890521027208332531696036148096183095",
+    "bridge_exact": "127.729623486413714099465625578943179043268835272554466697344",
+    "residual_ppm": "7.25676761953771479854862178978723526856539580656102036321667"
   }
 }

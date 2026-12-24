@@ -1,0 +1,119 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2609",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open one PR with the alpha-decay Lean results, audit note, probe and corrected table rows",
+  "decides": "Open one PR with the alpha-decay Lean results, audit note, probe and corrected table rows",
+  "statement": "Open one PR with the alpha-decay results: the exact Coulomb barrier integral, what the barrier radius follows from, the interior-speed bounds with the preregistered probe, the audit note, and the four table rows of `rem:alpha-decay-gamow-tunneling` corrected to their own witness.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "alpha-em",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Lean, note and table fix",
+      "chosen": true
+    },
+    {
+      "label": "Lean and note only",
+      "chosen": false
+    },
+    {
+      "label": "Hold",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L17",
+      "url": "https://github.com/litlfred/qou/blob/3f73b8ccf/docs/coordination/owner-rulings.md#L17",
+      "quote": "Lean, note and table fix"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgRmfNEuqKyVbLhkKJmYeZGL"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-pw9z"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-23-alpha-barrier-radius.md`; bean `qou-pw9z`"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 17"
+    },
+    {
+      "at": "2026-12-23",
+      "transition": "clean",
+      "by": "agent:ledger-keeper",
+      "note": "title shortened; chosen option added from the card"
+    }
+  ],
+  "summary": "Open one PR with the alpha-decay Lean results, audit note, probe and corrected table rows",
+  "createdAt": "2026-12-23",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L17",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
