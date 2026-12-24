@@ -1,6 +1,5 @@
 ---
 # qou-wdkt
-$schema: bean/1.0.0
 title: 'Formalise Wada–Kitano: the Wada quotient is the Reidemeister torsion (4₁ exterior, Fig8ExactTorsion)'
 status: in-progress
 type: task
@@ -10,7 +9,7 @@ tags:
     - cited-result
     - muon
 created_at: 2026-12-18T18:00:00Z
-updated_at: 2026-12-22T15:44:48Z
+updated_at: 2026-12-24T00:52:30Z
 parent: qou-sd9s
 ---
 
@@ -30,3 +29,8 @@ Blocker found: Mathlib has no basis-free block-triangular det on M x M (only det
 
 
 2026-12-22: kitano and torsion_indep proved on branch claude/two-term-torsion-2026-12-22 (523d9a84195), QOU/Algebra/TwoTermTorsion.lean, on top of qou-i7ip. Remaining for Done-when: Fig8ExactTorsion uses it, which needs a bridge Kern.det K = LinearMap.det (Kern.toEnd K); the obvious proof names Matrix.det_apply (matrix-use ratchet).
+
+
+
+## 2026-12-24 00:53Z claimed
+Claimed by 'Derive electric charge from braid writhe'. The general torsion theorem is on main (PR 17434). What is left is the bridge Kern.det K = LinearMap.det (Kern.toEnd K), proved without Matrix.det_apply, and its use in Fig8ExactTorsion.
