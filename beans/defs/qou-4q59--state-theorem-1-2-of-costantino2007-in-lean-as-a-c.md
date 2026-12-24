@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-24T04:54:00Z
+updated_at: 2026-12-24T05:08:19Z
 parent: qou-5vkl
 ---
 
@@ -48,3 +48,8 @@ The exact simplicial volume of the Borromean rings, 8G/v₃, is proved in Lean a
 
 ## 2026-12-24 PR ready
 PR #18712 (issue #18710), head 64402683ee7bbd4b10d694d01e2a3ee4105a5f6e, handed to the merge steward. PROVED: Costantino, Theorem 1.2 (`QOU.HyperbolicVolume.TruncatedTetrahedron.sixJVolume`), through the volume formula of Murakami-Yano and Ushijima for truncated hyperbolic tetrahedra (`two_mul_vol_eq_sixJRate`) and Schlaefli's formula. No sorry; axioms propext, Classical.choice, Quot.sound; 14 ratchets, KG check and preflight pass. Close when merged.
+
+
+
+## 2026-12-24 05:08Z
+litlfred/qou#18712 is with the merge steward ('Clear stalled milestone items, part 2'). Part 2 is also taking the signed-sum clause of prop:thurston-volume-additivity (francaviglia2003 §2, left cited when 6cbt and 730x closed), Lean first, recorded in ALLOCATION.md.
