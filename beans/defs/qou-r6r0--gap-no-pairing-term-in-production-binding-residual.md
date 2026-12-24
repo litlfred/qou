@@ -60,3 +60,5 @@ The hop and on-site cost result is on main: docs/audits/2026-12-23-hop-size-and-
 ## 2026-12-24 claimed again (thread "Derive the asymmetry and pairing energy", session https://claude.ai/code/session_01Qmmkt7Esad6VGmhmBH7qnK)
 The isospin-1 bond averaged over the Fermi surface gives G*A = 0.20 MeV against 13.2 needed, and the on-site cost enters with the opposite sign, so the bond cannot supply G. On one shell G also makes (G/2) T(T+1), so this gap and the linear symmetry term share one unknown. Open: an attraction longer in range than one spacing, or pairing between levels of a finite nucleus.
 Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmetric-symmetry-term-and-pairing.md; probe computations/probes/isospin_symmetric_symmetry_term/. No PR yet: owner card first.
+
+2026-12-24, later: between valence oscillator orbits at A = 208 the bond bounds the gap at 0.049 (protons) and 0.044 MeV (neutrons) against 0.706 in production, repulsion left out (computations/probes/model_pairing_force). A new attraction has to be derived; the alpha formation factor needs the same force.
