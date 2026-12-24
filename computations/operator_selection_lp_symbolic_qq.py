@@ -586,7 +586,10 @@ def main() -> int:
         "57 committed witnesses carrying a y0_star report it zero, twelve "
         "with the e_0 certificate, including one whose Gram is invertible."
     )
-    path = w.save({"q0Anchor": "independent"})
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic LP certificate over Q(q); never evaluates at any numeric q0 pin",
+    })
     print(f"\nWrote {Path(path).name}")
     print(f"{sum(1 for c in checks if c['ok'])}/{len(checks)} checks passed")
     return 0 if ok else 1

@@ -64,10 +64,10 @@ commits — Lean and narrative must move together.
      Hecke algebras, operators, differential forms, trace functionals) with
      stand-alone `Int`, `Nat`, or `Bool` record fields (`structure FooDatum where trA : Int ...`),
      and **never** write definitional-subtraction tautologies of the form
-     `f d - (<body of f d>) = 0 := by dsimp [f]; omega`. Both
-     `scripts/lean-borrowed-name-audit.py` (`no-import-wrapper`) and
-     `scripts/lean-definition-collapsed-audit.py` (`sub-zero-tautology`) flag
-     these as `CRITICAL`.
+     `f d - (<body of f d>) = 0 := by dsimp [f]; omega`. The audits
+     `borrowed-name` and
+     `definition-collapsed` of `folio-assistant-sci/scripts/lean-local-definition-audits.py` flag
+     these as `strong`.
 2. **It Is OK for a Formalization Attempt to Fail — Document the Blocker for Handoff:**
    - If you cannot close a proof over the real `QOU.*` / `Mathlib.*` types after
      bounded attempts, **do not weaken or fake the statement**.

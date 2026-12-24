@@ -102,7 +102,10 @@ def _emit_witness() -> None:
     w.add_assertion("multiplicity_in_H1_is_2",
                     computed=int(m_41 == 2 and m_2111 == 2), expected=1,
                     source="multiplicity of W in H¹ = 2W is 2 ⇒ depth ≤ 2")
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact rational S_5/A_5 character inner products for Bring's curve H^1=2W; no q0 dependence",
+    })
     print(f"  Witness: {out.name}")
 
 

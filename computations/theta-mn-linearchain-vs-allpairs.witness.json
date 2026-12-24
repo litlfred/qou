@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T16:58:51.241654+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T12:05:49.834350+00:00",
+  "commitSha": "595ba100fa029d9b1ce82253e54df6c42832e4b4",
   "assertions": [
     {
       "name": "braid_is_linear_chain_not_all_pairs",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 1082,
   "computation": "theta-mn-linearchain-vs-allpairs",
   "scriptFile": "theta_mn_linearchain_vs_allpairs.py",
-  "scriptHash": "163b938e17be",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "1bd0ecaf36e5",
+  "scriptCommitSha": "595ba100fa029d9b1ce82253e54df6c42832e4b4",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -76,5 +74,7 @@
         "binom_A_2": 6
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "combinatorial count of inter-nucleon braid crossings A-1 vs binom(A,2); no q0 dependence"
 }

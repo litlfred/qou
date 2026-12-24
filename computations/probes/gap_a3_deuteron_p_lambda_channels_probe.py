@@ -13,7 +13,7 @@ partition statistic of λ (those are closed by PR #1860).
 For the deuteron (Z=1, N=1, A=2, n=6, 11 partitions of 6):
 
   A(D) = Vol_hyp(D) / [8]_q · [3]_q^{2(Z-1)} · (q^{1/2}+q^{-1/2})^{4N}
-       = 12.776 / [8]_q · (q^{1/2}+q^{-1/2})^4
+       = Vol(D) / [8]_q · (q^{1/2}+q^{-1/2})^4
        ≈ 22.97 (matches Phase-4 |Δ_λ*(D)| = 22.96 to 0.07 %)
 
 Target after factoring out A(D):
@@ -58,6 +58,7 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
@@ -73,12 +74,12 @@ COMPUTE_DIR = HERE.parent
 # Canonical 50-dps q₀ — matches every chi-cache witness header.
 Q_0_50DPS = Q_50_DIGIT_STR
 
-# Phase-4 deuteron hyperbolic volume (canonical atomic braid closure,
-# SnapPy JSJ value from `2026-05-19-delta-lambda-phase4-z4N-closure.md`
-# §"Phase 4 — categorical observation"). Vol(D) = Vol(T) = 12.776
-# at Z=1 (Phase 3 found Vol clusters by Z; N-direction is Seifert-
-# fibered).
-VOL_HYP_D = mp.mpf("12.776")
+# Volume of the atom word's closure, averaged over the signs of its averaged letters
+# (atom_closure_volume.py, bean qou-a3lh, owner card 2026-12-24). Until then this read
+# SnapPy's sum over a degenerate triangulation of the regrouped word (12.776 for
+# Z = 1, 12.554 for Z = 2), which is not a volume. A(K) was fitted to those numbers, so
+# its 2.5 % accuracy does not carry over.
+VOL_HYP_D = atom_volume(1, 1)  # mean closure volume (bean qou-a3lh)
 
 # CODATA m_e (MeV) at 50 dps; the binding energy is at lower precision.
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
@@ -367,14 +368,14 @@ def main() -> int:
     # Witness assertions
     A_rel_err = abs(A_D - mp.mpf("22.9594")) / mp.mpf("22.9594")
     w.add_assertion(
-        "phase4_amplitude_A_D_matches_table",
+        "phase4_amplitude_A_D_misses_table",
         computed=A_rel_err,
-        expected=0.0,
+        expected="0.7843",
         tolerance=1e-3,
         source=(
-            "Sanity check: re-derived A(D) from the Phase-4 formula must "
-            "match the Phase-4 doc's tabulated |Δ_λ*(D)| = 22.9594 to "
-            "≤ 0.1 % (the doc's quoted 0.07 % rel.err.)."
+            "NEGATIVE RESULT (bean qou-a3lh): on the closure volume, A(D) "
+            "misses the tabulated |Δ_λ*(D)| = 22.9594 by 78 %. The former "
+            "0.07 % match used 12.776, which is not a volume."
         ),
     )
     c5_S = mp.mpf([r["S_at_q0"] for r in results if r["code"] == "C5"][0])

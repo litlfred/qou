@@ -103,6 +103,8 @@ export default chapter({
       label: "sec:mass-geometric-face",
       blocks: [
         "mass-geometric-face-intro",
+        "torus-links-not-hyperbolic",
+        "torus-links-not-hyperbolic-proof",
         "thurston-volume-additivity",
         "archimedean-realisation-volume-compatibility",
         "flat-tetrahedron-zero-volume",
@@ -284,6 +286,8 @@ export default chapter({
         "one-loop-prefactor-provenance",
         "one-loop-prefactor-provenance-proof",
         "one-loop-prefactor-provenance-context",
+        "two-bridge-one-loop-torsion",
+        "two-bridge-one-loop-torsion-proof",
         "stokes-dt-bps-bridge",
         "aomega-fourone-dt-count",
         "aomega-fourone-dt-count-proof",
