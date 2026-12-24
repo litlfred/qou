@@ -1,4 +1,5 @@
 import QOU.FluidDynamics.TwistedQuantumPressure
+import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.LinearCombination
 
@@ -22,6 +23,13 @@ The connection on a graph is a twist `U` with `U_AB U_BA = 1`. Everything is ove
 * `square_action`: for an action `f₁ tr D + f₂ tr D² + f₃ tr D³ + f₄ tr D⁴` the coefficient of the squared
   curvature is `4 f₄ κ₀κ₁κ₂κ₃`. The choice of `f₄` is the choice of the strength, and `f₄ = 0`
   gives none.
+
+* `trace_sq_module_twist`: for the categorical Dirac operator of a module, a one-form `a` shifts the
+  operator by `h r`, with `r` the right multiplication by its contraction. The trace of the square then
+  has the terms `2h t(D r) + h² t(r²)`. They depend on `a` at a point, not on its curvature.
+
+Scope: the graph statements are for `tlap`, where the twist is a free variable. The operator read from the
+frame coaction has no free connection, so there is nothing there to vary.
 
 Not claimed: a rule that selects `f₄`. The definitions of the paper use `f₂` only.
 -/
@@ -57,6 +65,15 @@ theorem trace_sq_twist (κ U : V → V → K) (h1 : ∀ A, U A A = 1) (hU : ∀ 
     linear_combination κ A B * κ B A * hU A B
 
 end Graph
+
+/-- **The twist of a module enters the traced square without its curvature.** Here `t` is a linear
+cyclic trace on the operators and `D + h r` is the twisted Dirac operator with the same representative
+(`prop:module-connection-twist`, item 4). -/
+theorem trace_sq_module_twist {E : Type*} [Ring E] [Algebra K E] (t : E →+ K)
+    (hs : ∀ (c : K) x, t (c • x) = c * t x) (ht : ∀ x y, t (x * y) = t (y * x)) (D r : E) (h : K) :
+    t ((D + h • r) ^ 2) = t (D ^ 2) + 2 * h * t (D * r) + h ^ 2 * t (r ^ 2) := by
+  simp only [sq, add_mul, mul_add, map_add, smul_mul_assoc, mul_smul_comm, hs, ht r D]
+  ring
 
 /-! ## The square -/
 
