@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-23T14:55:00Z
-updated_at: 2026-12-23T17:20:00Z
+updated_at: 2026-12-24T08:20:00Z
 ---
 
 The m_tau_over_m_e row is Conditional on K-b alone (docs/audits/2026-12-13-muon-and-koide-premises-definition-or-choice.md).
@@ -27,7 +27,17 @@ Update, same day: the owner approved "Lean, note and conjecture" (card tap 15:55
   docs/audits/2026-12-23-koide-hecke-form.md. (q^4+q^2+1)(x^2+y^2+z^2) = 2(q^2 x+q y+z)^2. Invariance does not force equal
   norm, and the no-go for rational masses carries over. At q0 none of the twelve order and basis choices fits the measured
   masses. The coordinator chose to add these files to the PR; the owner did not answer the card.
-- PR #18441 is held from merging: it is on the owner's open card about pull requests that affect accuracy.
+
+## 2026-12-24
+
+The owner asked for derivation from first principles, not a search for terms (07:39:36Z). Head eec7d6ba5b of PR #18441 adds:
+
+- `QOU/MassTheory/ThirdLepton.lean`, note docs/audits/2026-12-24-third-lepton-from-the-mass-definition.md. With the paper's
+  lepton words the mass definition gives m_mu^2 <= m_e m_tau at every real q != 0 (muon_sq_le). The measured masses violate
+  this, so the definition fails already at the muon, and the tau value rests on K-b.
+- One tower level per generation gives m_mu^2 = m_e m_tau, which also fails if mass is the trace.
+- New tau work is paused until the owner says which "level" was meant, or an energy operator is derived.
+- PR #18441 is held: its own merge card is open in the thread.
 
 ## Done when
 
