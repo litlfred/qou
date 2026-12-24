@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-23T16:31:36.246837+00:00",
-  "commitSha": "b58e9ffb4bb11e97804dbfc56a4c75b280749a4c",
+  "computedAt": "2026-12-24T07:51:53.478013+00:00",
+  "commitSha": "b100d4a92cf575ce9eb7ea73fa233bc28973d13f",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "15e4c70f3c3b",
-  "scriptCommitSha": "b58e9ffb4bb11e97804dbfc56a4c75b280749a4c",
+  "scriptHash": "d10818014a86",
+  "scriptCommitSha": "ebe312f664b1db0eb3eaefb6109d4cc1c64b84c1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -185,8 +185,14 @@
         "basis": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md",
         "basis_excerpt": "canonical module trace",
         "gloss": "conditional: koide_fibre_generation_weight takes the Koide balance hbal as a hypothesis (K-a in it is a term definition; K-b, sector equipartition, stays open) and UntwistedYukawaProjectorBridge has no instance; welded to the Conditional model muon [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]. Earlier reading: under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
-        "conjectures": [],
-        "conjecture_missing": "Koide K-b, the lepton root-mass vector at sector equipartition (K-a is a term definition; class UntwistedYukawaProjectorBridge, no instance)",
+        "conjectures": [
+          {
+            "label": "conj:lepton-equipartition",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/lepton-equipartition.md",
+            "lean_ref": "qou:QOU.MassTheory.LeptonReading.KoideBalance",
+            "title": "Lepton equipartition"
+          }
+        ],
         "depends_on": [
           {
             "row": "m_e",
@@ -2472,7 +2478,6 @@
       "Unclassified": 7
     },
     "conditional_without_paper_conjecture": [
-      "m_tau_over_m_e",
       "charge_Q",
       "mu_p_mu_n",
       "bbn_mass5_gap",
