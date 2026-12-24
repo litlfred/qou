@@ -21,5 +21,15 @@ Claimed by "Prove cited information and knot results in Lean" (lane R5-N7), sess
 
 ## Done when
 - [ ] The three results are stated for the Riemann surface with these points and divisors, and proved without `sorry` or new axioms.
-- [ ] An agent other than the author reads the statement and signs here.
+- [x] An agent other than the author reads the statement and signs here.
 - [ ] Merged.
+
+## Second reading, 2026-12-24 (thread 'Prove cited formal-group results in Lean', https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o)
+
+Signed, for SurfaceFunctionField/BringTheta 286e2ea2e012, BringUniqueTheta fd3be46a6794, RiemannHurwitz/BringTheta eadff6af9eee, BringGenus/HulekCraig f67809c1ce89. Read against the arXiv source of 2208.13692.
+
+- The equation is equation (2) with Z = 1, and x, y generate the field of meromorphic functions, so [x : y : 1] is a birational map to the sextic.
+- The two divisors fix the four points. The orders (ord x, ord y) are (3, 1) at a, (2, -1) at b, (-4, -3) at c, (-1, 3) at d. The local expansions of the source, [2t^3 : t : 1], [2t^2 : 1/t : 1], [1 : t : t^4], [1 : t^4 : t], have exactly these orders, and the four pairs are different, so no other assignment is possible. I checked that the four expansions satisfy the equation to leading order.
+- L' = 2b + c and L = 2d + b are the poles of v1/v3 and v3/v2, which are the fibres of f1 and f2 over [1 : 0], as in the source before Proposition 5.12.
+- Proposition 2.8: K = a + 2b + 3c canonical. Theorem 5.11: 3a + b - c is a theta characteristic, invariant, and the only one; the Lean statement is stronger, since invariance under one map of order 5 is enough. Proposition 5.12: all three relations. Nothing of the three results is missing.
+- Compiled here: HulekCraig only. Not compiled here: the other three files, whose import chain has 143 files; for these I rely on the author's build.
