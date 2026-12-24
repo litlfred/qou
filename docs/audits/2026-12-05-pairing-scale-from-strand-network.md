@@ -285,3 +285,17 @@ Prereg [PREREGISTRATION_SU4.md](../../computations/probes/pairing_strand_scale/P
 | U3 | fails structurally (U1 fails) |
 
 Result: the prediction held. The y_(2)=[3]/[2]^2 identity is sl2-specific and does not lift to sl4; a single-q U_q(sl4) trace does not branch to U_q(sl2) x U_q(sl2) q-dimensions. Target for `UqSU4CasimirOfYoungShape`: the class must carry a branching rule 6 -> (1,0)+(0,0..) with weights assigning the deuteron y_(2)-type and like pair y_(1,1)-type weights, or state that they come from the sl2 factors separately. Nothing wired.
+
+## Addendum 20 — A-shape across the three bands (prereg 20, scope (a))
+
+Prereg [PREREGISTRATION_ASHAPE.md](../../computations/probes/pairing_strand_scale/PREREGISTRATION_ASHAPE.md) before [ashape_probe.py](../../computations/probes/pairing_strand_scale/ashape_probe.py). Literature (comparison only): Bohr-Mottelson 12/sqrt(A); Madland-Nix; Jensen et al.; Dobaczewski et al. A^(-1/3). Observed AME Delta3 band medians at A = 38, 108, 192: ratios to band 1 = 0.89716, 0.6862.
+
+| trial | predicted ratios (band2, band3) | max rel dev | pass (10 %) |
+|---|---|---|---|
+| S1 A^(-1/2) | 0.593, 0.445 | 35 % | no |
+| S2 A^(-1/3) | 0.706, 0.583 | 21 % | no |
+| S3 flat (Omega ~ A) | 1, 1 | 46 % | no |
+| S4 seniority gap, Delta ~ omega(A)/A (HO shell capacity, G*A const) | 0.880, 0.693 | 1.95 % | yes |
+| S5 g-thread numbers, Delta ~ g(A) | 0.701, 0.396 | 42 % | no |
+
+Result (scope (a), tentative): the structure-derived candidate S4 reproduces both band-to-band ratios to 2 %, while the literature power laws and the g-numbers miss by 21-46 %. Caveats, stated plainly: (1) two observed numbers against five trials, so the pass is weak evidence; (2) omega(A) is a step function and the pass is fragile: a post-hoc shift of all three band-median A by +10 % or more fails (0.53, 0.42; 41 % off), while -20 % to 0 % passes ([ashape_robust_posthoc.py](../../computations/probes/pairing_strand_scale/ashape_robust_posthoc.py), not preregistered); (3) the earlier finer-bin tests (Addendum 5) still show a +25 % bump at A 100-150 and a drop above 220 that S4 does not explain; (4) this fixes the shape only, the level still rests on dim_q(27) and eps (Addendum 19). Nothing wired; no Lean class.
