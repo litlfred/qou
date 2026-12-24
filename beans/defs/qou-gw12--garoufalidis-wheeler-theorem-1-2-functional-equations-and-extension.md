@@ -29,6 +29,8 @@ Proved in Lean, no `sorry`, axioms propext, Classical.choice, Quot.sound:
 
 Claimed by "Prove cited information and knot results in Lean" (lane R5-N7), session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
 
+Pull request: https://github.com/litlfred/qou/pull/18740 (draft, built on #18715), head 2eeca4838f. `gw_theorem_1_2_bc` has the three parts the second reader asked for; the group version is `TwistedCocycle.cocycle_equations`.
+
 ## Done when
 - [x] Both parts in Lean without `sorry` or new axioms.
 - [x] An agent other than the author reads the statement against the source and signs here.
