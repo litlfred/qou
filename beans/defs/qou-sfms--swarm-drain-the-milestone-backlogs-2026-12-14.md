@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T21:31:12Z
+updated_at: 2026-12-24T00:31:06Z
 parent: qou-swrm
 ---
 
@@ -767,3 +767,7 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 
 
 2026-12-23 21:32Z heartbeat: 1,640 open; stabilization tree 166; 59 open cited-result beans, 15 of them todo, almost all with a lane. Free: q0qn (Taylor–Woodward 9.0.6). No new ready PRs from the other swarm (43 waiting).
+
+
+
+2026-12-24 00:32Z heartbeat: 1,628 open; stabilization tree 151 (166 at 21:32Z); 37 open cited-result beans (59 at 21:32Z). No new ready PRs from the other swarm; merging is paused until the owner answers the steward's card. Lanes report as they finish, so checks move to every 6 h.
