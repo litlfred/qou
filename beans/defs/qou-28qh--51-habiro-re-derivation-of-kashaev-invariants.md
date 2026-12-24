@@ -8,7 +8,7 @@ tags:
     - needs-worker
     - constructive
 created_at: 2026-11-27T19:01:13Z
-updated_at: 2026-12-24T01:51:25Z
+updated_at: 2026-12-24T07:45:56Z
 parent: qou-dk7p
 ---
 
@@ -97,3 +97,8 @@ PR #17256 merged (MasbaumTwistCoefficient.lean).
 ## 2026-12-24, backlog lane 2 (evening)
 
 2026-12-24 02:40Z lane 2. Algebraic half of P6.2c proved, local branch lane2-hecke-kernel commit 925c729d30, issue #18653: exists_cyclotomic_expansion_iff (QCalculus/CyclotomicInterpolation.lean). J has a cyclotomic expansion in u_N = z^N + z^-N iff (1) it interpolates integrally in z^N and (2) Phi_r | J(r-N) - J(N). Key lemma cyclotomic_pow_dvd (QCalculus/CyclotomicTwoAdic.lean). Standard axioms only. STILL OPEN: (1) and (2) for the coloured Jones polynomial of every knot, from the state sum. Backup /mnt/project-files/lane2-bundle-2026-12-22/habiro/.
+
+
+## 2026-12-24, backlog lane 2 (evening)
+
+2026-12-24 07:50Z: algebraic half (exists_cyclotomic_expansion_iff) in PR #18799. Knot half still open.
