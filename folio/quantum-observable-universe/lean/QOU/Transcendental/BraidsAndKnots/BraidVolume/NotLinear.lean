@@ -1,6 +1,5 @@
 import HeckeTemperleyLieb.ClosedBraidLinearInvariant
 import QOU.BraidsAndKnots.LinkCarrierHomfly
-import QOU.Transcendental.BraidsAndKnots.BraidVolume.TwoStrands
 import QOU.Transcendental.BraidsAndKnots.BraidVolume.Values
 
 /-!
@@ -40,7 +39,7 @@ theorem volume_linear_iff {R M : Type*} [CommRing R] [AddCommGroup M] [Module R 
   · rintro ⟨f, hf⟩
     by_contra hm
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (show 2 ≤ m by omega)
-    refine volume_values.2.2.2.ne' ((hι _).1 (closed_three_eq_zero (ι ∘ volume)
+    refine volume_values.2.2.2.2.2.ne' ((hι _).1 (closed_three_eq_zero (ι ∘ volume)
       (fun m => (hι _).2 (volume_values.2.1 m)) k (heckeRep q qi hq (2 + k)) (fun i => ?_) f hf _))
     refine ⟨q - qi, 1, ?_⟩
     rw [heckeRep_σ, Units.val_one, Hecke.σ_quadratic_qou R q qi _ hq i, one_smul]
