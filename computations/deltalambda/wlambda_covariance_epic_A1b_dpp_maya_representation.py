@@ -218,7 +218,10 @@ def main() -> int:
                     "n<=10); occupations determinantal (BOO); poissonized Cov_theta(N_v,Sum h^2) all "
                     "positive (|lambda|-comovement dominates) ⇒ depoissonization is the real obstruction. "
                     "Structural bridge + obstruction, not a proof. No fit; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact determinantal point process Maya diagram representation on S_n partitions; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")
