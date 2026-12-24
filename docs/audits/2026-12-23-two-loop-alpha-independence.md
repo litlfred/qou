@@ -1,4 +1,4 @@
-# The two-loop form of 1/α: what is proved, what is independent, what is missing (2026-12-23)
+# The two-loop form of 1/α: what is proved, what is independent, what is missing (2026-12-23, extended 2026-12-24)
 
 Conjecture: `conj:alpha-em-two-loop-bloch-schwinger`. Beans `qou-3l2l`, `qou-l4t2`, `qou-amvo`.
 No measured value enters any statement or proof, and nothing is fitted.
@@ -30,22 +30,46 @@ The conjecture says `c = H Δ/(8π)`, where `Δ = ζ(3) − Li₃(q⁻²)`. Its 
 5. **Exactly one Bose mode.** A thermal line with log-trace weights `cₙ` gives `Σ cₙ(1 − q^{−2n})/n³`.
    One Bose mode gives `Δ`. The quantum plane gives `2Δ`, and one Fermi mode gives less than `Δ`; for
    `q > 1` both contradict the conjecture.
+6. **The mode content is forced (2026-12-24).** At any one `q > 1`, a line with `b` Bose and `f` Fermi
+   modes has slot `b Δ(q) + f (Δ(q) − Δ(q²)/4)`. This equals `Δ(q)` only for `b = 1`, `f = 0`.
+   *Why:* `0 < Δ(q²) < 2 Δ(q)`, so a Fermi mode counts more than a half and less than a whole.
+7. **A gauge field on the contact space has one mode (2026-12-24).** The line lives on a plane and the
+   Reeb direction, three directions in all. The Lorenz condition removes one and gauge removes one, so
+   a massless gauge field keeps `3 − 2 = 1`. If it is Bose, its slot is `Δ` exactly.
+8. **The second factor `1/(8π)` is a count of plane modes times `1/4` (2026-12-24).** Let `F` be the
+   change of the free energy per unit area of that Bose mode, with the usual count `d²k/(2π)²`, when
+   the weight `q⁻²` per quantum is removed. Then `F = Δ/(2π)` and `c = (H/4) F`. Outside `H` no further `π` is needed.
 
 ## What exactly is missing
 
-To derive `c = H Δ/(8π)` one needs all of these. None follows from the statements listed in item 1.
+To derive `c = H Δ/(8π)` one now needs these four statements. None follows from the statements listed in
+item 1.
 
 | Missing statement | Status |
 |---|---|
-| The α² term is the thermal sum of the Dirac zero-mode line (`DiracZeroModeLine.slot_eq`) | premise |
-| That line carries one mode, not two | premise, new here |
-| Its Fock space is the q-symmetric algebra, not the q-exterior one | premise |
-| The plane is the continuum plane with a single species | premise |
-| One factor `1/(8π)` per loop, at both loops | premise; kept by the thread "Derive the Coulomb potential and α" |
+| **A. Slot.** The α² term is a thermal free energy at all, in the form `c = r H F` | premise. The equation for `α` is not yet derived from a functional whose second order could be computed, so there is nothing to compare `F` with |
+| **B. Carrier.** The field is a Bose gauge field on the three-dimensional contact space | premise. It replaces three earlier ones: one mode, Bose statistics in place of the quantum plane, one species |
+| **C. Continuum.** The plane of momenta is the continuum plane | premise. On a lattice the sum is not `Li₃` at any fixed spacing |
+| **D. The number `r = 1/4`.** | premise. It is `1/g` for genus `g = 4` when the 8 is read as `b₁ = 2g` |
 
-The one-mode line matters because `BoseFromQSymmetric` obtains Bose statistics from the q-symmetric
-algebra of a **rank-2** space, the quantum plane, and that algebra has two modes. Used as it stands it
-gives `2Δ`. A derivation must either single out a rank-1 line or explain a factor `1/2`.
+What B replaces, and why:
+
+- *One mode.* This was a separate premise on 2026-12-23. It now follows from B by item 7.
+- *One species.* The naive first-order lattice symbol has four zeros on the plane, hence four species.
+  The Laplacian, which is the symbol of a Bose field, has one zero (`laplacian_one_zero`,
+  `naive_four_zeros`). So a Bose field needs no Wilson term.
+- *Statistics.* `BoseFromQSymmetric` takes the quantum plane, which has two modes and gives `2Δ`. That
+  route is excluded. The q-symmetric algebra of the rank-one transverse line is a polynomial ring in
+  one variable, which is one Bose mode (`bose_mode`). The sign of the braiding on that line is not
+  derived: it is part of B.
+
+**B is in tension with the Lamb shift.** `PhotonPolarisationCount` and the Lamb inputs take the photon
+on a `3 + 1`-dimensional space, with two polarisations. There a thermal sum runs over three momentum
+directions and has order `Li₄`, not `Li₃`. Two polarisations over plane momenta would give `2Δ`, which
+item 6 excludes. That is also what dimensional reduction gives: a gauge field in three dimensions plus a
+scalar. So the line of the two-loop term is not the photon of the Lamb shift taken over unchanged. Either
+something removes the component normal to the contact space, or the line is another field. Neither is
+derived.
 
 Items 3 and 4 give a choice to the owner. The 2026-12-18 electroweak ruling chose `h²` over `(1 − q⁻¹)²`
 because the law is invariant under `q ↦ q⁻¹`. If the same requirement, with smoothness at `q = 1`, is
@@ -55,12 +79,12 @@ invariant either, so the symmetry is not a property of the whole equation, and i
 refute the conjecture.
 
 The two-loop term is not read here as the exchange of a virtual photon (ruling of 2026-11-16). The
-line is a thermal line; which physical object carries it is part of the first missing statement.
+line is a thermal line; which physical object carries it is missing statement B.
 
 ## Lean
 
 Directory `QOU/Transcendental/MassTheory/FormCTwoLoopIndependence/`, and
-`QOU/Core/TwoLoopCubicWindow.lean` (over an ordered commutative ring). One analytic theorem per file.
+`QOU/Core/TwoLoopCubicWindow.lean`, `QOU/Core/ContactTransverseMode.lean` (over commutative rings). One analytic theorem per file.
 
 | Result | Theorem |
 |---|---|
@@ -73,10 +97,15 @@ Directory `QOU/Transcendental/MassTheory/FormCTwoLoopIndependence/`, and
 | odd and even parts | `deltaB3_eq_odd_add_even`, `evenPart_neg`, `evenPart_hasDerivAt` |
 | both series as located cuts, with explicit rates | `evenPart_convergesTo`, `modeSlot_convergesTo` |
 | mode count | `modeSlot_bose`, `modeSlot_qplane`, `modeSlot_fermi_lt`, `formC_excludes_two_modes_and_fermi` |
+| mode content forced | `deltaB3_sq_lt`, `modeSlot_mixed`, `mode_content_unique` |
+| one transverse mode, one species | `ContactTransverseMode.transverseEquiv`, `finrank_transverse`, `laplacian_one_zero`, `naive_four_zeros` (over commutative rings) |
+| the gauge line gives `Δ` | `gauge_line_slot` |
+| the coefficient as a free energy | `formCCoeff_eq_phase_space` |
 
 ## Literature and earlier audits
 
-DLMF §25.12 (expansion of `Li₃` near 1); Gopakumar–Vafa, hep-th/9811131, §3.1 (as cited in the
+Kapusta–Gale, *Finite-Temperature Field Theory*, ch. 2–3 (a massless boson in `D` dimensions has a
+free energy of order `Li_D`; as cited in the 2026-12-04 audit, not re-read here); DLMF §25.12 (expansion of `Li₃` near 1); Gopakumar–Vafa, hep-th/9811131, §3.1 (as cited in the
 2026-12-13 audit; not re-read here). Earlier audits:
 [`2026-12-13-formc-two-loop-coefficient.md`](2026-12-13-formc-two-loop-coefficient.md),
 [`2026-12-22-two-loop-c2-resummation-scoping.md`](2026-12-22-two-loop-c2-resummation-scoping.md).
