@@ -12458,3 +12458,5 @@ import QOU.Core.TwoLoopCubicWindow
 import QOU.Nuclear.HigherCellStateKeyedProjectors
 import QOU.MathlibExt.ExtendByZero
 import QOU.MathlibExt.SequenceSpan
+import QOU.Core.NonAbelianSquareHolonomy
+import QOU.Core.ClassicalRankTypeD
