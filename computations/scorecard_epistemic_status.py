@@ -513,9 +513,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                       "conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and "
                       "NeutronLifetimeWeakBridgeClass"),
     "tau_n_inner_sym3": ("Conditional", INNER_BOX_LEAN, "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
+                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
     "tau_n_inner_sharedg": ("Conditional", INNER_BOX_LEAN, "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
+                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
     "tau_n_outer": ("Conditional", OUTER_RC_LEAN, "class OuterRadiativeDressingClass",
                     "free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the "
                     "spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card "
@@ -910,8 +910,8 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
                    ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
     "tau_n_coulomb": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"), ("g_a_zero", True, "axial coupling at the base point"),
                       ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
-    "tau_n_inner_sym3": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V)")],
-    "tau_n_inner_sharedg": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V)"),
+    "tau_n_inner_sym3": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V), with the photon factor on g_A")],
+    "tau_n_inner_sharedg": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V), with the photon factor on g_A"),
                     ("g_a_shared_g", True, "the shared-G axial coupling")],
     "tau_n_outer": [("tau_n_coulomb", True, "the Coulomb-phase-space lifetime divided by the outer correction"),
                     ("alpha_form_b", False, "the basis says 'the model alpha' without naming the form")],
