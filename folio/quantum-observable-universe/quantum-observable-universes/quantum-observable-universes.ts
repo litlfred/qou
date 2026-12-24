@@ -75,6 +75,7 @@ export default chapter({
             "vacuum-ring-sqrt-q-criterion",
             "vacuum-ring-sqrt-q-criterion-proof",
             "vacuum-ring-sqrt-q",
+            "vacuum-ring-sqrt-q-proof",
           ],
         }),
         section({
@@ -185,6 +186,7 @@ export default chapter({
         "tannaka-krein-equivalence-proof",
         "hilbert-series-vertex-weight",
         "fundamental-object-simple",
+        "fundamental-object-simple-proof",
         "q-chiral-root-of-vacuum-loop",
         "vacuum-loop-extension",
         "vacuum-loop-extension-proof",
