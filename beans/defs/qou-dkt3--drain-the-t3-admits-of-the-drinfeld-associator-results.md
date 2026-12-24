@@ -8,7 +8,7 @@ tags:
     - strangler
     - lean-formalisation
 created_at: 2026-12-23T05:30:00Z
-updated_at: 2026-12-24T04:17:02Z
+updated_at: 2026-12-24T07:21:50Z
 parent: qou-stm0
 ---
 
@@ -43,3 +43,8 @@ Claimed by 'Derive electric charge from braid writhe'. PRs go in batches.
 
 ## 2026-12-24 04:16Z batch 1
 litlfred/qou#18705 (issue 18704) is with the merge steward. It drains 4 of 18 files: StrandWordsCap, FormalSeries, NilAssociator and NilOfAssociator. The last step of NilAssociator needs a tensor product, so it moves to KZTowerTarget.lean, which is already on the T3 list. The other 14 (HAdicDrinfeld/, theorems about representations) wait on a card in 'Derive electric charge from braid writhe' asking whether they stay at T3. Keep this bean open until that is answered.
+
+
+
+## 2026-12-24 07:20Z owner ruling
+litlfred chose "Split out ring lemmas". The 14 HAdicDrinfeld files stay listed at T3, and their module-free side lemmas are split out over a ring. 'Derive electric charge from braid writhe' does this after the qou-fbrh batch.

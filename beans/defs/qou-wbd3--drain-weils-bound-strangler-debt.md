@@ -8,7 +8,7 @@ tags:
     - strangler
     - lean-formalisation
 created_at: 2026-12-23T04:05:00Z
-updated_at: 2026-12-24T05:43:49Z
+updated_at: 2026-12-24T07:21:49Z
 parent: qou-stm0
 ---
 
@@ -42,3 +42,8 @@ litlfred/qou#18716 (lower bound, root families and constant extensions over comm
 
 ## 2026-12-24 05:43Z
 The 4 WeilRH per-theorem units are drained in litlfred/qou#18730, which is with the merge steward. The point-count criterion is proved in MathlibExt with Bernoulli's inequality and an explicit threshold. A fully finite proof is impossible, because the absolute value is archimedean. So norm_le_of_powerSum_re_le stays in Transcendental/WeilRH/PowerSumsRe with an explicit threshold, as the module's single archimedean step, and its debt is 0. What remains is only the 17 exceptions waiting on the card.
+
+
+
+## 2026-12-24 07:20Z owner ruling
+litlfred chose "Keep these 17" on the card in 'Derive electric charge from braid writhe', so the 17 Weil-bound files stay as permanent exceptions. litlfred then wrote "Fix others". The ruling is recorded in owner-rulings.md on the qou-fbrh branch. Close when PRs 18716, 18721 and 18730 merge and the exceptions entry lands.
