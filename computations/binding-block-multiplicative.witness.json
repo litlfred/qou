@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T17:30:05.586117+00:00",
-  "commitSha": "720e0c994550cb2fc1fb5d85cdc2b9e8ff34f68b",
+  "computedAt": "2026-12-24T19:03:24.393246+00:00",
+  "commitSha": "b798f4eb459dc2e2f6eecd3cc89fd5408485c28a",
   "assertions": [
     {
       "name": "block_trace_p_equals_lean_trP",
@@ -50,6 +50,42 @@
       "source": "QOU.QBeta.InterfaceScalar (mu_- + mu_+ = 1)"
     },
     {
+      "name": "tl4_partition_of_unity",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "1e-40",
+      "unit": "TL_4(q) central trace sum",
+      "source": "Temperley-Lieb TL_4(q) trace partition ([5]_q + 3[3]_q + 2) / [2]_q^4 = 1"
+    },
+    {
+      "name": "tl6_partition_of_unity",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "1e-40",
+      "unit": "TL_6(q) central trace sum",
+      "source": "Temperley-Lieb TL_6(q) trace partition ([7]_q + 5[5]_q + 9[3]_q + 5) / [2]_q^6 = 1"
+    },
+    {
+      "name": "tl4_minimal_singlet_per_pair_eq_mu_minus",
+      "computed": "0.247297886748034598406220648379763862169824401125095318673972",
+      "expected": "0.247297886748034598406220648379763862169824401125095318673972",
+      "passed": true,
+      "tolerance": "1e-40",
+      "unit": "TL_4(q) per-pair minimal trace",
+      "source": "Per-pair minimal TL_4(q) I=0 singlet (1/[2]_q^4)^(1/2) = 1/[2]_q^2 = mu_-"
+    },
+    {
+      "name": "tl6_minimal_singlet_per_pair_eq_mu_minus",
+      "computed": "0.247297886748034598406220648379763862169824401125095318673972",
+      "expected": "0.247297886748034598406220648379763862169824401125095318673972",
+      "passed": true,
+      "tolerance": "1e-40",
+      "unit": "TL_6(q) per-pair minimal trace",
+      "source": "Per-pair minimal TL_6(q) I=0 singlet (1/[2]_q^6)^(1/3) = 1/[2]_q^2 = mu_-"
+    },
+    {
       "name": "n44_bulk_share_equals_inv_q2",
       "computed": "0.497290545604915555995839231664869631848190730328513976348528",
       "expected": "0.497290545604915555995839231664869631848190730328513976348528",
@@ -66,14 +102,32 @@
       "tolerance": "1e-40",
       "unit": "MeV",
       "source": "Exact strong-force charge symmetry (V_pp = V_nn = mu_+ => T - 3He is pure Coulomb)"
+    },
+    {
+      "name": "mirror_7Li_7Be_strong_charge_symmetry",
+      "computed": "43.4365921243459786221508242628660228326871475202085464645635",
+      "expected": "43.4365921243459786221508242628660228326871475202085464645635",
+      "passed": true,
+      "tolerance": "1e-40",
+      "unit": "MeV",
+      "source": "Exact minority-species FCC mirror symmetry B_strong(7Li) == B_strong(7Be)"
+    },
+    {
+      "name": "mirror_14C_14O_strong_charge_symmetry",
+      "computed": "116.081712244105351818414725367505733653376926362984731892448",
+      "expected": "116.081712244105351818414725367505733653376926362984731892448",
+      "passed": true,
+      "tolerance": "1e-40",
+      "unit": "MeV",
+      "source": "Exact minority-species FCC mirror symmetry B_strong(14C) == B_strong(14O)"
     }
   ],
   "allPassed": true,
-  "durationMs": 2969,
+  "durationMs": 2332,
   "computation": "binding-block-multiplicative",
   "scriptFile": "binding_block_multiplicative.py",
-  "scriptHash": "dc1479977636",
-  "scriptCommitSha": "720e0c994550cb2fc1fb5d85cdc2b9e8ff34f68b",
+  "scriptHash": "aa4a2aad12df",
+  "scriptCommitSha": "b798f4eb459dc2e2f6eecd3cc89fd5408485c28a",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -95,7 +149,7 @@
     ],
     "reproduce": "python3 -u computations/binding_block_multiplicative.py"
   },
-  "description": "Closed-form zero-fit B(K) (Derivation D4 Arm2B): state-keyed H_2(q) isospin projectors (mu_-, mu_+, QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet), canonical -Li_2^q(-|V|) (ident:mass-endomorphism-tower), corpus N21 energy unit U = m_e / f, N44 edge shares on the 3D FCC complex, and #18666 FCC simplicial cell excess (face + tet + hinge + oct) minus N47 FCC point-site Coulomb (derived alpha_EM). No H_{3A} character sum is computed.",
+  "description": "Closed-form zero-fit B(K) (Derivation D4 higher-cell state-keyed projectors): state-keyed H_2(q) edges & shared hinges (mu_-, mu_+), minimal H_3(q) Pauli faces (w_(2,1) = mu_-), per-pair minimal TL_4(q) tetrahedra and TL_6(q) octahedra (w_k^(2/k)(I) = [2I+1]_q^(2/k)/[2]_q^2), exact minority-species mirror-symmetric FCC placement, canonical -Li_2^q(-|V|), corpus N21 U = m_e / f, N44 edge shares, and #18666 FCC simplicial excess minus N47 FCC point-site Coulomb (derived alpha_EM). No H_{3A} character sum is computed.",
   "parameters": {
     "m_e_CAL1_MeV": "0.51099895069",
     "f_N21": "0.113544918148185595554565771953799465666118182197320743208480",
@@ -104,16 +158,30 @@
     "Q_beta_comparison_only_MeV": "0.78233355931",
     "q0_50dps": "1.10997858275138080759166909561076887987449912187357873607281",
     "z_markov_50dps": "0.612688037146465251595829863945899248026308391545064759724287",
-    "a_vol_bulk_MeV": "16.6248813464820671412208552740609211526082915790924585756614"
+    "a_vol_bulk_MeV": "16.2360033255907587124392913852217213416922575888119698751809",
+    "a_vol_bulk_arm2b_comparison_MeV": "16.6248813464820671412208552740609211526082915790924585756614"
   },
   "data": {
     "state_keyed_isospin_factors": {
       "mu_minus_pn_singlet": "0.247297886748034598406220648379763862169824401125095318673972",
       "mu_plus_pp_nn_triplet": "0.752702113251965401593779351620236137830175598874904681326028",
+      "w4_pair_per_pair_minimal_TL4": {
+        "I=0": "0.247297886748034598406220648379763862169824401125095318673972",
+        "I=1": "0.431441354019281341497062943402212483703678738478886216019657",
+        "I=2": "0.565033259681180140546666565857867188872534326919971088852768"
+      },
+      "w6_pair_per_pair_minimal_TL6": {
+        "I=0": "0.247297886748034598406220648379763862169824401125095318673972",
+        "I=1": "0.358388981123621083655847911868038880926817850803448462043642",
+        "I=2": "0.428998865242472136060574650857643779142468735394829351618454",
+        "I=3": "0.486750995184222253684920952409666661745721625177711124070371"
+      },
       "b_pn_MeV": "2.65299532602542844624364104469862015564926799813123162374995",
       "b_like_MeV": "0.800554473452900059462152167957812747052810503519298483521458",
-      "a_vol_bulk_MeV": "16.6248813464820671412208552740609211526082915790924585756614",
-      "definition": "H_2(q) isospin projector traces mu_- = (q-z)/[2]_q (I=0 singlet pn) and mu_+ = (z+q^-1)/[2]_q (I=1 triplet pp=nn), restoring exact strong charge symmetry (QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet)"
+      "b_oct_I1_MeV": "2.21590775847561160198716566594542947815681190350310643387601",
+      "a_vol_bulk_MeV": "16.2360033255907587124392913852217213416922575888119698751809",
+      "a_vol_bulk_arm2b_comparison_MeV": "16.6248813464820671412208552740609211526082915790924585756614",
+      "definition": "State-keyed H_2(q) projector traces mu_- = 1/[2]_q^2 (I=0 pn), mu_+ = [3]_q/[2]_q^2 (I=1 pp=nn) on edges & shared hinges; minimal H_3(q) w_(2,1) = mu_- on ppn/pnn faces with Wigner Lambda^3 Pauli zero on ppp/nnn; per-pair minimal TL_4(q) w_4^(1/2)(I) = [2I+1]_q^(1/2)/[2]_q^2 on tetrahedra and TL_6(q) w_6^(1/3)(I) = [2I+1]_q^(1/3)/[2]_q^2 on octahedra; strictly monotone in isospin I for all q > 0 with exact strong charge symmetry."
     },
     "block_factors": {
       "v_p": "0.629328402202921918165345746778485927600219400634332259631857",
@@ -141,6 +209,7 @@
         "simplicial_counts": {
           "mixed_tri": 0,
           "balanced_tet": 0,
+          "total_tet": 0,
           "balanced_hinge": 0,
           "oct": 0
         },
@@ -150,7 +219,7 @@
         "B_MeV_with_T3": "2.65299532602542844624364104469862015564926799813123162374995",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "2.65299532602542844624364104469862015564926799813123162374995",
         "B_AME_MeV": "2.2245662",
         "ratio_pred_over_AME_T3": "1.19258996474253202545450930824113939861590452922067755221218",
@@ -174,6 +243,7 @@
         "simplicial_counts": {
           "mixed_tri": 1,
           "balanced_tet": 0,
+          "total_tet": 0,
           "balanced_hinge": 0,
           "oct": 0
         },
@@ -183,7 +253,7 @@
         "B_MeV_with_T3": "9.34418557891882603718436721421051307335503465085592552112806",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "6.10654512550375695194943425735505305835134649978176173102136",
         "B_AME_MeV": "8.4817962",
         "ratio_pred_over_AME_T3": "1.10167532425723999795990938973639959344402010636095282755415",
@@ -207,6 +277,7 @@
         "simplicial_counts": {
           "mixed_tri": 1,
           "balanced_tet": 0,
+          "total_tet": 0,
           "balanced_hinge": 0,
           "oct": 0
         },
@@ -216,7 +287,7 @@
         "B_MeV_with_T3": "8.66518903248115218430809633187948410253510734136435121052170",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "5.42754857906608309907316337502402408753141919029018742041500",
         "B_AME_MeV": "7.71804132",
         "ratio_pred_over_AME_T3": "1.12271866309225099928696628588138785742275701386946593990529",
@@ -240,6 +311,7 @@
         "simplicial_counts": {
           "mixed_tri": 4,
           "balanced_tet": 1,
+          "total_tet": 1,
           "balanced_hinge": 0,
           "oct": 0
         },
@@ -249,7 +321,7 @@
         "B_MeV_with_T3": "28.4357803478745630275733267833338194963954423442112605626618",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "11.5340937045698400510225976323790771458827656900719491514364",
         "B_AME_MeV": "28.2956624",
         "ratio_pred_over_AME_T3": "1.00495192322744715202614683384594733843005712226094627714606",
@@ -273,6 +345,7 @@
         "simplicial_counts": {
           "mixed_tri": 8,
           "balanced_tet": 2,
+          "total_tet": 2,
           "balanced_hinge": 1,
           "oct": 0
         },
@@ -282,7 +355,7 @@
         "B_MeV_with_T3": "39.4743616963692227836216636955346138502653673489433634522916",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "12.9658355923553092977005466708366197353027241536379936844706",
         "B_AME_MeV": "31.9939872",
         "ratio_pred_over_AME_T3": "1.23380563509037169282925960836586862953628259715448543569748",
@@ -306,6 +379,7 @@
         "simplicial_counts": {
           "mixed_tri": 10,
           "balanced_tet": 2,
+          "total_tet": 2,
           "balanced_hinge": 1,
           "oct": 0
         },
@@ -315,7 +389,7 @@
         "B_MeV_with_T3": "41.5984759690823052163484039882130277237289401062496211908422",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "13.3519473678226951109426330516319854795657286234605341705667",
         "B_AME_MeV": "39.2453",
         "ratio_pred_over_AME_T3": "1.05996070788304090467771692376445148141889449453181963676777",
@@ -329,7 +403,7 @@
         "T1_free": "0.00379828604679480233563757074506534000013624945616226537616636",
         "T1_atom": "0.000000000000546553346387353594476779693886624286441188186200819222401772",
         "T2_diff": "5.73872958338564458119231235970314394694384512322292667989580",
-        "T_cell_diff": "8.70538226841799902383541863083727604798221067797702013416944",
+        "T_cell_diff": "8.57768320271597759408954483892399826437561493765621509137114",
         "T3_diff": "0.0",
         "n_interfaces": {
           "p-p": 2,
@@ -339,21 +413,22 @@
         "simplicial_counts": {
           "mixed_tri": 16,
           "balanced_tet": 2,
+          "total_tet": 2,
           "balanced_hinge": 1,
           "oct": 1
         },
-        "B_dim_with_T3": "14.4441118518036436050277309905404199949260558011999468140652",
-        "B_MeV_strong_with_T3": "65.0044592069539401561147235523638045509029208268530559127652",
+        "B_dim_with_T3": "14.3164127861016221752818571986271422113194600608791417712669",
+        "B_MeV_strong_with_T3": "64.4297607559614942715051363844607479379125752129379451151530",
         "E_C_N47_MeV": "3.10227689538123356567169291254184378418830000647642000218634",
-        "B_MeV_with_T3": "61.9021823115727065904430306398219607667146208203766359105789",
+        "B_MeV_with_T3": "61.3274838605802607058334434719189041537242752064615251129667",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "22.7243725331435006884288087931556960445570286083224583225122",
         "B_AME_MeV": "58.165",
-        "ratio_pred_over_AME_T3": "1.06425139364863245234149455239099047136103534462953040334529",
+        "ratio_pred_over_AME_T3": "1.05437090794430088035473985166197720542808003449602897125362",
         "ratio_pred_over_AME_first_order": "0.390688086188317728675815504051503413471280471216753345182020",
-        "rel_err_pct_T3": "6.42513936486324523414945523909904713610353446295304033452918"
+        "rel_err_pct_T3": "5.43709079443008803547398516619772054280800344960289712536182"
       },
       "10B": {
         "Z": 5,
@@ -362,7 +437,7 @@
         "T1_free": "0.00239036928893902566614892953341796515386033205062584293322653",
         "T1_atom": "0.0000000000000119178240956867463223924650162450505748525137209793463850138",
         "T2_diff": "6.51511570920073416032872182410601391556813518071571659998311",
-        "T_cell_diff": "10.6929605624306423456524568212905671821358114472143447752725",
+        "T_cell_diff": "10.4440404908539864975543852874414986349310773973981307073699",
         "T3_diff": "0.0",
         "n_interfaces": {
           "p-p": 4,
@@ -372,21 +447,22 @@
         "simplicial_counts": {
           "mixed_tri": 20,
           "balanced_tet": 2,
+          "total_tet": 2,
           "balanced_hinge": 1,
           "oct": 2
         },
-        "B_dim_with_T3": "17.2080762716313765059811786453965810977039466279300613752557",
-        "B_MeV_strong_with_T3": "77.4434387871161147923356691169803158533536067433347795020322",
+        "B_dim_with_T3": "16.9591562000547206578831071115475125504992125781138473073530",
+        "B_MeV_strong_with_T3": "76.3231958255126112181260259165414136214256142445793495675978",
         "E_C_N47_MeV": "5.27989132386374389791224862836035337855647107518113243121085",
-        "B_MeV_with_T3": "72.1635474632523708944234204886199624747971356681536470708213",
+        "B_MeV_with_T3": "71.0433045016488673202137772881810602428691431693982171363870",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "24.0408158052796659946599267201012616480596614274013575650175",
         "B_AME_MeV": "64.7508",
-        "ratio_pred_over_AME_T3": "1.11448117186586684480227920718539326888312014165313242571244",
+        "ratio_pred_over_AME_T3": "1.09718033602131351767412568320671034555355521737798169499662",
         "ratio_pred_over_AME_first_order": "0.371282143313745405379700740687393231405012160890697220189056",
-        "rel_err_pct_T3": "11.4481171865866844802279207185393268883120141653132425712444"
+        "rel_err_pct_T3": "9.71803360213135176741256832067103455535552173779816949966178"
       },
       "12C": {
         "Z": 6,
@@ -395,7 +471,7 @@
         "T1_free": "0.000714756314009738640383148867392143319662514572188757663164768",
         "T1_atom": "0.00000000000000000186740392661775645854928879192931355184034228892167852328576",
         "T2_diff": "8.37540132610623825030003912975262661036525971533118514268436",
-        "T_cell_diff": "13.3791647657368762084152910754137922085282011552784385490923",
+        "T_cell_diff": "13.1294732386611935913399962216012445008885382790172295355007",
         "T3_diff": "0.0",
         "n_interfaces": {
           "p-p": 5,
@@ -405,21 +481,22 @@
         "simplicial_counts": {
           "mixed_tri": 27,
           "balanced_tet": 4,
+          "total_tet": 4,
           "balanced_hinge": 3,
           "oct": 2
         },
-        "B_dim_with_T3": "21.7545660918431144587153302051664188188934608706096236917766",
-        "B_MeV_strong_with_T3": "97.9045176741423724263890266389173194613186009040669713146004",
+        "B_dim_with_T3": "21.5048745647674318416400353513538711112537979943484146781850",
+        "B_MeV_strong_with_T3": "96.7808028446918884311006468341017195281219111762636289813282",
         "E_C_N47_MeV": "7.47418453163764388850499073959596946148634130911767111111935",
-        "B_MeV_with_T3": "90.4303331425047285378840358993213499998322595949493002034810",
+        "B_MeV_with_T3": "89.3066183130542445425956560945057500666355698671459578702089",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "30.2185749423037458848836824508485573465195653233799001531206",
         "B_AME_MeV": "92.16175",
-        "ratio_pred_over_AME_T3": "0.981213281459007978232661987205335727672621880497595805238952",
+        "ratio_pred_over_AME_T3": "0.969020426728596674244962319991816019841589052585763159555986",
         "ratio_pred_over_AME_first_order": "0.327886297105944124160876746056238703654385526787196425340454",
-        "rel_err_pct_T3": "-1.87867185409920217673380127946642723273781195024041947610478"
+        "rel_err_pct_T3": "-3.09795732714033257550376800081839801584109474142368404440139"
       },
       "14N": {
         "Z": 7,
@@ -428,7 +505,7 @@
         "T1_free": "0.000213722871516451998361835750879607170387960560500615708333054",
         "T1_atom": "2.71072227551944719533214933930435398186424661196060027367209e-21",
         "T2_diff": "9.66404618994211550951598281767804865931148344081233706426682",
-        "T_cell_diff": "15.3697897613675867947377390774703357621630387063272815387909",
+        "T_cell_diff": "15.3780792391007021296444823061102979233774465368216245037206",
         "T3_diff": "0.0",
         "n_interfaces": {
           "p-p": 7,
@@ -438,21 +515,22 @@
         "simplicial_counts": {
           "mixed_tri": 33,
           "balanced_tet": 4,
+          "total_tet": 5,
           "balanced_hinge": 3,
           "oct": 3
         },
-        "B_dim_with_T3": "25.0338359513097023042537218951483844214745221471396186030577",
-        "B_MeV_strong_with_T3": "112.662584213323256531148319037673708106565375795593283078357",
+        "B_dim_with_T3": "25.0421254290428176391604651237883465826889299776339615679874",
+        "B_MeV_strong_with_T3": "112.699890281199071405717315927629752917975612371486928884130",
         "E_C_N47_MeV": "10.2949537202034374285024421103791732466902326085207122189592",
-        "B_MeV_with_T3": "102.367630493119819102645876927294534859875143187072570859397",
+        "B_MeV_with_T3": "102.404936560995633977214873817250579671285379762966216665171",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "33.1972389998194611481727276287488538993763480617981935318184",
         "B_AME_MeV": "104.66",
-        "ratio_pred_over_AME_T3": "0.978096985411043561080124946754199645135439931082290950309545",
+        "ratio_pred_over_AME_T3": "0.978453435514959239224296520325344732192675136279058061008704",
         "ratio_pred_over_AME_first_order": "0.317191276512702667190643298573942804312787579417143068333828",
-        "rel_err_pct_T3": "-2.19030145889564389198750532458003548645600689177090496904548"
+        "rel_err_pct_T3": "-2.15465644850407607757034796746552678073248637209419389912956"
       },
       "16O": {
         "Z": 8,
@@ -461,7 +539,7 @@
         "T1_free": "0.0000639063480992425174596519641030668112536643552947852501598952",
         "T1_atom": "2.59756923274303818014214658274388545307049622161225539963129e-26",
         "T2_diff": "12.0758703160559531635714335425744264633283618451810187253936",
-        "T_cell_diff": "19.8764231736460862695942255650298948228864409415777473477465",
+        "T_cell_diff": "19.4476632385759358104344559796503033366920076458398198165477",
         "T3_diff": "0.0",
         "n_interfaces": {
           "p-p": 8,
@@ -471,21 +549,22 @@
         "simplicial_counts": {
           "mixed_tri": 44,
           "balanced_tet": 7,
+          "total_tet": 7,
           "balanced_hinge": 6,
           "oct": 4
         },
-        "B_dim_with_T3": "31.9522934897020394331656591076043212862148027867587660731401",
-        "B_MeV_strong_with_T3": "143.798495887484763678837194211606420669627297330798591115872",
+        "B_dim_with_T3": "31.5235335546318889740058895222247298000203694910208385419414",
+        "B_MeV_strong_with_T3": "141.868899385131210441960528392592369591750169280287752609647",
         "E_C_N47_MeV": "13.3091263920609625240339535768790356175160497187922146066151",
-        "B_MeV_with_T3": "130.489369495423801154803240634727385052111247612006376509257",
+        "B_MeV_with_T3": "128.559772993070247917926574815713333974234119561495538003032",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "41.0372693851569813157917010898835535912158513372493547884637",
         "B_AME_MeV": "127.6193",
-        "ratio_pred_over_AME_T3": "1.02248930604872304702191001388291100994999383018090818950783",
+        "ratio_pred_over_AME_T3": "1.00736936335703336343269846187616868274809624846316770271450",
         "ratio_pred_over_AME_first_order": "0.321560057022385966039554370615444165508005852854931462470517",
-        "rel_err_pct_T3": "2.24893060487230470219100138829110099499938301809081895078331"
+        "rel_err_pct_T3": "0.736936335703336343269846187616868274809624846316770271449538"
       },
       "20Ne": {
         "Z": 10,
@@ -494,7 +573,7 @@
         "T1_free": "0.00000571386533750286317089405398320338800711579272645722660255730",
         "T1_atom": "4.80034952074209785003590203551514719773329258559098439943740e-34",
         "T2_diff": "15.8259828496517471388997968635337826959694291294504312335266",
-        "T_cell_diff": "25.7587227693804824539832203659878642247632919493619304622633",
+        "T_cell_diff": "25.2784723338008869869378013988390619816869742472769007112317",
         "T3_diff": "0.0",
         "n_interfaces": {
           "p-p": 10,
@@ -504,21 +583,22 @@
         "simplicial_counts": {
           "mixed_tri": 60,
           "balanced_tet": 12,
+          "total_tet": 12,
           "balanced_hinge": 17,
           "oct": 4
         },
-        "B_dim_with_T3": "41.5847056190322295928830172295216469207327210788123616957899",
-        "B_MeV_strong_with_T3": "187.148322290790069702246333704142141049256042474468943721275",
+        "B_dim_with_T3": "41.1044551834526341258375982623728446776564033767273319447582",
+        "B_MeV_strong_with_T3": "184.986997304591114541892668658959980476574632456627548649971",
         "E_C_N47_MeV": "20.2005109749463633985216803647798612333715898597164157057549",
-        "B_MeV_with_T3": "166.947811315843706303724653339362279815884452614752528015520",
+        "B_MeV_with_T3": "164.786486329644751143370988294180119243203042596911132944216",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "51.0229375219356343227907319116863457999472373870219837044638",
         "B_AME_MeV": "160.6448",
-        "ratio_pred_over_AME_T3": "1.03923570084959927930268924571079972595368448038624672579206",
+        "ratio_pred_over_AME_T3": "1.02578163955288158187112803087420270835534696794985665856732",
         "ratio_pred_over_AME_first_order": "0.317613377600368230548332295297988766520592246913824684673664",
-        "rel_err_pct_T3": "3.92357008495992793026892457107997259536844803862467257920580"
+        "rel_err_pct_T3": "2.57816395528815818711280308742027083553469679498566585673237"
       },
       "24Mg": {
         "Z": 12,
@@ -527,7 +607,7 @@
         "T1_free": "0.000000510876588416788105407356905457478601362087978998925207366806",
         "T1_atom": "2.19380990972883251180053072756884068834787187738672687615850e-42",
         "T2_diff": "19.9378938209414693198850168640600907152400982365679760374602",
-        "T_cell_diff": "31.5999400821359552320863992782819351510802086745344550513523",
+        "T_cell_diff": "31.0924910724785621839824910781387155886121884291191989277301",
         "T3_diff": "0.0",
         "n_interfaces": {
           "p-p": 13,
@@ -537,21 +617,22 @@
         "simplicial_counts": {
           "mixed_tri": 77,
           "balanced_tet": 17,
+          "total_tet": 17,
           "balanced_hinge": 28,
           "oct": 4
         },
-        "B_dim_with_T3": "51.5378339030774245519714161423420258663203069111024310888125",
-        "B_MeV_strong_with_T3": "231.941503634162484119590345493633226424390430820278091596306",
+        "B_dim_with_T3": "51.0303848934200315038675079421988063038522866656871749651904",
+        "B_MeV_strong_with_T3": "229.657773849574576224257342107587577364842296788131846472125",
         "E_C_N47_MeV": "28.7120258731872473620349737333164597903945257592981644802481",
-        "B_MeV_with_T3": "203.229477760975236757555371760316766633995905060979927116058",
+        "B_MeV_with_T3": "200.945747976387328862222368374271117574447771028833681991877",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "61.0167174966676526674258631762539078409030346768207369346186",
         "B_AME_MeV": "198.2570",
-        "ratio_pred_over_AME_T3": "1.02508096945366487315734310395253013328152804219260821618434",
+        "ratio_pred_over_AME_T3": "1.01356193212036563078338907768336612363975935794869125424009",
         "ratio_pred_over_AME_first_order": "0.307765766135206588758156651095567409175479477026388661861213",
-        "rel_err_pct_T3": "2.50809694536648731573431039525301332815280421926082161843365"
+        "rel_err_pct_T3": "1.35619321203656307833890776833661236397593579486912542400874"
       },
       "28Si": {
         "Z": 14,
@@ -560,7 +641,7 @@
         "T1_free": "0.0000000456774658092378489138803336287944367251341014685080473158835",
         "T1_atom": "7.54654668417868897232673119420058015579538771197809093155377e-51",
         "T2_diff": "24.0758027331280730175571389437000424706715089805038628870220",
-        "T_cell_diff": "38.3159490880961577398287240420829180303117762433685358705322",
+        "T_cell_diff": "37.7299818506665778801550157420716853948389653112535174221451",
         "T3_diff": "0.0",
         "n_interfaces": {
           "p-p": 16,
@@ -570,21 +651,22 @@
         "simplicial_counts": {
           "mixed_tri": 96,
           "balanced_tet": 23,
+          "total_tet": 23,
           "balanced_hinge": 42,
           "oct": 4
         },
-        "B_dim_with_T3": "62.3917518212242307573858629857829605009832852238723987575542",
-        "B_MeV_strong_with_T3": "280.788609761888691713376055451649965311500058106172434848313",
+        "B_dim_with_T3": "61.8057845837946508977121546857717278655104742917573803091671",
+        "B_MeV_strong_with_T3": "278.151515576181022889146962138167670880579581631051457841563",
         "E_C_N47_MeV": "38.2613019335065355495664279042730461982000734057247168701149",
-        "B_MeV_with_T3": "242.527307828382156163809627547376919113299984700447717978198",
+        "B_MeV_with_T3": "239.890213642674487339580534233894624682379508225326740971448",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "70.0897377633279459982698628506758515969111117036915342492615",
         "B_AME_MeV": "236.5371",
-        "ratio_pred_over_AME_T3": "1.02532460163070468084630118297458165807097484792215562792559",
+        "ratio_pred_over_AME_T3": "1.01417584659097658396750672192182378443964819144788171061304",
         "ratio_pred_over_AME_first_order": "0.296316044135689268187822810251228460976781704450132914664387",
-        "rel_err_pct_T3": "2.53246016307046808463011829745816580709748479221556279255897"
+        "rel_err_pct_T3": "1.41758465909765839675067219218237844396481914478817106130413"
       },
       "40Ca": {
         "Z": 20,
@@ -593,7 +675,7 @@
         "T1_free": "0.0000000000326482570951167084521037560767068604507297722308396439747453",
         "T1_atom": "4.64576551337094911724053968526942388012346617957740109622997e-78",
         "T2_diff": "36.6625722969367591141688611497654386404232124655207996955510",
-        "T_cell_diff": "59.6515462743272919940259271847993805380834885411304224198073",
+        "T_cell_diff": "58.1062019119035040104307897406082007384705614841173551913197",
         "T3_diff": "0.0",
         "n_interfaces": {
           "p-p": 25,
@@ -603,21 +685,22 @@
         "simplicial_counts": {
           "mixed_tri": 156,
           "balanced_tet": 29,
+          "total_tet": 29,
           "balanced_hinge": 48,
           "oct": 16
         },
-        "B_dim_with_T3": "96.3141185712640511081947883345648191785067010066512221153583",
-        "B_MeV_strong_with_T3": "433.453247659368114156742024197380947792966519284496818918593",
+        "B_dim_with_T3": "94.7687742088402631245996508903736393788937739496381548868707",
+        "B_MeV_strong_with_T3": "426.498560822369576592286531876779585136647779163307171897482",
         "E_C_N47_MeV": "71.4445669371176313158611170192540414367739345329949493472062",
-        "B_MeV_with_T3": "362.008680722250482840880907178126906356192584751501869571387",
+        "B_MeV_with_T3": "355.053993885251945276425414857525543699873844630312222550276",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "93.5521258156202219849041096759636137548157785139984277074140",
         "B_AME_MeV": "342.052",
-        "ratio_pred_over_AME_T3": "1.05834399659189387239624649812931047430271591673634964733838",
+        "ratio_pred_over_AME_T3": "1.03801174641648622220137702705297891460910576353978992243950",
         "ratio_pred_over_AME_first_order": "0.273502642333973261331330059979078075131312720036714966459527",
-        "rel_err_pct_T3": "5.83439965918938723962464981293104743027159167363496473383784"
+        "rel_err_pct_T3": "3.80117464164862222013770270529789146091057635397899224395004"
       },
       "56Fe": {
         "Z": 26,
@@ -626,7 +709,7 @@
         "T1_free": "0.00000000000000118927057392555320978781495978313758436270680691982116811438",
         "T1_atom": "1.19020994398821517918777564535963712773212823057260007160922e-112",
         "T2_diff": "52.9954499509713470939726622354239047475872631849886224991946",
-        "T_cell_diff": "83.7857457919064692287904848068342516178131497848480522708013",
+        "T_cell_diff": "82.6659965286922616049240395350572333416081753071719704765913",
         "T3_diff": "0.0",
         "n_interfaces": {
           "p-p": 33,
@@ -636,21 +719,123 @@
         "simplicial_counts": {
           "mixed_tri": 234,
           "balanced_tet": 47,
+          "total_tet": 51,
           "balanced_hinge": 92,
           "oct": 22
         },
-        "B_dim_with_T3": "136.781195742877816322763147042258156365400412969836674769996",
-        "B_MeV_strong_with_T3": "615.571781094731057833015559131025879155752144423486382164372",
+        "B_dim_with_T3": "135.661446479663608698896701770481138089195438492160592975786",
+        "B_MeV_strong_with_T3": "610.532447693727552847703649939419591099943781136314016869601",
         "E_C_N47_MeV": "114.397104706678938173617682739326307646407360450409633128052",
-        "B_MeV_with_T3": "501.174676388052119659397876391699571509344783973076749036320",
+        "B_MeV_with_T3": "496.135342987048614674085967200093283453536420685904383741549",
         "B_pred_sign": "+",
         "canonical_status": "canonical-recursive",
-        "compute_order": "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 edge shares + #18666 FCC simplicial cell excess - E_C^{FCC}",
+        "compute_order": "D4: state-keyed H_2(q) edges/hinges + minimal H_3(q) Pauli faces + per-pair minimal TL_4(q) tets + per-pair minimal TL_6(q) octs + canonical -Li_2^q(-|V|) + N21 U=m_e/f + N44 shares + #18666 FCC simplicial - E_C^{FCC}",
         "B_MeV_first_order_T1T2": "124.104272175272764300991117020438545858440354192274188383035",
         "B_AME_MeV": "492.254",
-        "ratio_pred_over_AME_T3": "1.01812210035480081352187666609453568992703926016462385076875",
+        "ratio_pred_over_AME_T3": "1.00788483788257406679089650302505065160168616341544077598465",
         "ratio_pred_over_AME_first_order": "0.252114299071765316891261659672523830905265074925290984701059",
-        "rel_err_pct_T3": "1.81221003548008135218766660945356899270392601646238507687495"
+        "rel_err_pct_T3": "0.788483788257406679089650302505065160168616341544077598465223"
+      }
+    },
+    "per_atom_arm2b_h2_only": {
+      "note": "Arm2B baseline (H_2(q) edges only, binary tets, unprojected hinges/octs; 4.88% median, 7.02% mean, a_vol = 16.625 MeV). Kept for comparison.",
+      "per_atom": {
+        "D": {
+          "T2_diff": "0.589500500410658154876453276431662881103341032821999837984544",
+          "T_cell_diff": "0.0",
+          "E_C_N47_MeV": "0.0",
+          "B_MeV_with_T3": "2.65299532602542844624364104469862015564926799813123162374995"
+        },
+        "T": {
+          "T2_diff": "1.35688569518053743227860338026379428877426537700560637747534",
+          "T_cell_diff": "0.719409736125437831333410257340487739643199801102999596921160",
+          "E_C_N47_MeV": "0.0",
+          "B_MeV_with_T3": "9.34418557891882603718436721421051307335503465085592552112806"
+        },
+        "3He": {
+          "T2_diff": "1.35688569518053743227860338026379428877426537700560637747534",
+          "T_cell_diff": "0.719409736125437831333410257340487739643199801102999596921160",
+          "E_C_N47_MeV": "0.678996546437673852876270882331028970819927309491574310606358",
+          "B_MeV_with_T3": "8.66518903248115218430809633187948410253510734136435121052170"
+        },
+        "4He": {
+          "T2_diff": "2.71377139036107486455720676052758857754853075401121275495068",
+          "T_cell_diff": "3.75558623728867156531485069680469026931544101653259897449709",
+          "E_C_N47_MeV": "0.678996546437673852876270882331028970819927309491574310606358",
+          "B_MeV_with_T3": "28.4357803478745630275733267833338194963954423442112605626618"
+        },
+        "6Li": {
+          "T2_diff": "3.28946563820406128473225653832652169013335710394547537439672",
+          "T_cell_diff": "5.89024385009995176907133677436750183587617889566812038837747",
+          "E_C_N47_MeV": "1.83811615526367340580242027465299510895820741395892527372133",
+          "B_MeV_with_T3": "39.4743616963692227836216636955346138502653673489433634522916"
+        },
+        "7Li": {
+          "T2_diff": "3.37526039352067505873069205927967907360250023125472881500983",
+          "T_cell_diff": "6.27643124055278045732888905911474418864799370748031193211238",
+          "E_C_N47_MeV": "1.83811615526367340580242027465299510895820741395892527372133",
+          "B_MeV_with_T3": "41.5984759690823052163484039882130277237289401062496211908422"
+        },
+        "9Be": {
+          "T2_diff": "5.73872958338564458119231235970314394694384512322292667989580",
+          "T_cell_diff": "8.70538226841799902383541863083727604798221067797702013416944",
+          "E_C_N47_MeV": "3.10227689538123356567169291254184378418830000647642000218634",
+          "B_MeV_with_T3": "61.9021823115727065904430306398219607667146208203766359105789"
+        },
+        "10B": {
+          "T2_diff": "6.51511570920073416032872182410601391556813518071571659998311",
+          "T_cell_diff": "10.6929605624306423456524568212905671821358114472143447752725",
+          "E_C_N47_MeV": "5.27989132386374389791224862836035337855647107518113243121085",
+          "B_MeV_with_T3": "72.1635474632523708944234204886199624747971356681536470708213"
+        },
+        "12C": {
+          "T2_diff": "8.37540132610623825030003912975262661036525971533118514268436",
+          "T_cell_diff": "13.3791647657368762084152910754137922085282011552784385490923",
+          "E_C_N47_MeV": "7.47418453163764388850499073959596946148634130911767111111935",
+          "B_MeV_with_T3": "90.4303331425047285378840358993213499998322595949493002034810"
+        },
+        "14N": {
+          "T2_diff": "9.66404618994211550951598281767804865931148344081233706426682",
+          "T_cell_diff": "15.3697897613675867947377390774703357621630387063272815387909",
+          "E_C_N47_MeV": "10.2949537202034374285024421103791732466902326085207122189592",
+          "B_MeV_with_T3": "102.367630493119819102645876927294534859875143187072570859397"
+        },
+        "16O": {
+          "T2_diff": "12.0758703160559531635714335425744264633283618451810187253936",
+          "T_cell_diff": "19.8764231736460862695942255650298948228864409415777473477465",
+          "E_C_N47_MeV": "13.3091263920609625240339535768790356175160497187922146066151",
+          "B_MeV_with_T3": "130.489369495423801154803240634727385052111247612006376509257"
+        },
+        "20Ne": {
+          "T2_diff": "15.8259828496517471388997968635337826959694291294504312335266",
+          "T_cell_diff": "25.7587227693804824539832203659878642247632919493619304622633",
+          "E_C_N47_MeV": "20.2005109749463633985216803647798612333715898597164157057549",
+          "B_MeV_with_T3": "166.947811315843706303724653339362279815884452614752528015520"
+        },
+        "24Mg": {
+          "T2_diff": "19.9378938209414693198850168640600907152400982365679760374602",
+          "T_cell_diff": "31.5999400821359552320863992782819351510802086745344550513523",
+          "E_C_N47_MeV": "28.7120258731872473620349737333164597903945257592981644802481",
+          "B_MeV_with_T3": "203.229477760975236757555371760316766633995905060979927116058"
+        },
+        "28Si": {
+          "T2_diff": "24.0758027331280730175571389437000424706715089805038628870220",
+          "T_cell_diff": "38.3159490880961577398287240420829180303117762433685358705322",
+          "E_C_N47_MeV": "38.2613019335065355495664279042730461982000734057247168701149",
+          "B_MeV_with_T3": "242.527307828382156163809627547376919113299984700447717978198"
+        },
+        "40Ca": {
+          "T2_diff": "36.6625722969367591141688611497654386404232124655207996955510",
+          "T_cell_diff": "59.6515462743272919940259271847993805380834885411304224198073",
+          "E_C_N47_MeV": "71.4445669371176313158611170192540414367739345329949493472062",
+          "B_MeV_with_T3": "362.008680722250482840880907178126906356192584751501869571387"
+        },
+        "56Fe": {
+          "T2_diff": "52.9954499509713470939726622354239047475872631849886224991946",
+          "T_cell_diff": "83.7857457919064692287904848068342516178131497848480522708013",
+          "E_C_N47_MeV": "114.397104706678938173617682739326307646407360450409633128052",
+          "B_MeV_with_T3": "501.174676388052119659397876391699571509344783973076749036320"
+        }
       }
     },
     "per_atom_pr18632_content_keyed_fcc": {
@@ -990,12 +1175,30 @@
         }
       }
     },
+    "mirror_charge_symmetry_pairs": {
+      "T_3He": {
+        "B_strong_T_MeV": "9.34418557891882603718436721421051307335503465085592552112806",
+        "B_strong_3He_MeV": "9.34418557891882603718436721421051307335503465085592552112806"
+      },
+      "7Li_7Be": {
+        "B_strong_7Li_MeV": "43.4365921243459786221508242628660228326871475202085464645635",
+        "B_strong_7Be_MeV": "43.4365921243459786221508242628660228326871475202085464645635",
+        "B_net_7Li_MeV": "41.5984759690823052163484039882130277237289401062496211908422",
+        "B_net_7Be_MeV": "39.7603598138186318105459837135600326147707326922906959171208"
+      },
+      "14C_14O": {
+        "B_strong_14C_MeV": "116.081712244105351818414725367505733653376926362984731892448",
+        "B_strong_14O_MeV": "116.081712244105351818414725367505733653376926362984731892448",
+        "B_net_14C_MeV": "108.519165360467536981318797777759988143360471731048743266863",
+        "B_net_14O_MeV": "102.772585852044389294380771790626698035860876644192517285833"
+      }
+    },
     "max_over_min_T1T2_only_all_atoms": "4.73035432394517475737714515551642453476479769187445454672134",
     "max_over_min_with_T3_light_atoms_only_A_le_4": "1.18671345084098857014636077638005305249527265019541542033801",
-    "max_over_min_with_T3_medium_atoms_A_6_to_14": "1.26143486125955803389631911372741181904794742666347871005039",
-    "max_over_min_with_T3_all_16_atoms": "1.26143486125955803389631911372741181904794742666347871005039",
-    "median_abs_rel_err_pct_all_16_atoms": "4.87898487207465758494678719200551001282001985612981865652182",
-    "mean_abs_rel_err_pct_all_16_atoms": "7.02325744916698185194913678872944598618716197302510000193201",
+    "max_over_min_with_T3_medium_atoms_A_6_to_14": "1.27325038880314138400441270580275410001520191546750877136121",
+    "max_over_min_with_T3_all_16_atoms": "1.27325038880314138400441270580275410001520191546750877136121",
+    "median_abs_rel_err_pct_all_16_atoms": "3.44956598439447739782073535305814473837583554770133814417572",
+    "mean_abs_rel_err_pct_all_16_atoms": "6.41603103709536691150694291762694977005581011982728212204740",
     "mirror_split_T_minus_3He_MeV": "0.678996546437673852876270882331028970819927309491574310606360",
     "atoms_evaluated": [
       "D",
@@ -1015,9 +1218,9 @@
       "40Ca",
       "56Fe"
     ],
-    "max_over_min_abs_first_order": "1.26143486125955803389631911372741181904794742666347871005039",
+    "max_over_min_abs_first_order": "1.27325038880314138400441270580275410001520191546750877136121",
     "all_signs_correct_first_order": true,
-    "verdict": "STRONG — max/min = 1.261 across 16 atoms (median |err| = 4.879%, mean = 7.023%, T-3He = +0.679 MeV pure Coulomb, a_vol = 16.625 MeV), all signs correct, zero fit.",
+    "verdict": "STRONG — max/min = 1.273 across 16 atoms (median |err| = 3.45%, mean = 6.416%, T-3He = +0.679 MeV pure Coulomb, a_vol = 16.236 MeV), all signs correct, zero fit.",
     "upstream_witness_hashes": [
       {
         "path": "binding-via-interface-knot.witness.json",
