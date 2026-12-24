@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T14:00:10.996627+00:00",
-  "commitSha": "61e488304ab14fd48a78a66016a110d30f58ff6d",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T14:47:39.553712+00:00",
+  "commitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
   "assertions": [
     {
       "name": "handbuild_chi_matches_repo_symbolic_route",
@@ -54,26 +54,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1932,
+  "durationMs": 11191,
   "computation": "qbeta-hoefsmit-chi-cross-anchor-stability-probe",
   "scriptFile": "qbeta_hoefsmit_chi_cross_anchor_stability_probe.py",
-  "scriptHash": "cd806931d3af",
-  "scriptCommitSha": "ee772cd282cfcbbf33fc3d2e41e5f6b772d3db08",
+  "scriptHash": "231f9be3b809",
+  "scriptCommitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
-    "guard_digits": 10,
+    "guard_digits": 15,
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "9916510690677ea8"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -191,7 +190,7 @@
         "recorded": true,
         "measured": {
           "pyhecke_native_importable": true,
-          "pyhecke_native_version": "0.9.0",
+          "pyhecke_native_version": "unknown",
           "rust_chi_available_in_hecke_characters": true
         }
       }
