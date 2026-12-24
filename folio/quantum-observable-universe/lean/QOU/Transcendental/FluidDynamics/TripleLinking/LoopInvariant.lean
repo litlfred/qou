@@ -42,15 +42,38 @@ structure IsZeta (X Y : ℝ → S3) (b : S3) (r : ℤ) (D : (E3 → ℍ[ℝ]) �
 lemma LoopDegs.ends {D : (E3 → ℍ[ℝ]) → ℤ} (hD : IsDegree D) {X Y : ℝ → S3} (h : CurvePair X Y) {b : S3} {c : ℝ → S3} (hc : BaseLoop X Y b c) {r p q : ℤ}
     (hp : LoopDegs X Y r c p q) {a : Fin 3 → ℤ} {W : pathGroup (chB X Y b)} (hW : LoopLift X Y b c a W) : a = ![-q, p, 0] := hW.ends hD h hc hp
 
+lemma LoopLift.conj_quot {X Y : ℝ → S3} {b : S3} {c c' : ℝ → S3} {a a' : Fin 3 → ℤ} {W W' : pathGroup (chB X Y b)} (hW : LoopLift X Y b c a W)
+    (hc : PerCurve c) (hc' : PerCurve c') (hW' : LoopLift X Y b c' a' W') (x : E3) :
+    closeUp (W * W'⁻¹).1 x * charQ X Y c' x = charQ X Y c x * closeUp (W * W'⁻¹).1 x := by
+  have a1 := congrFun (hW.conjLoop_eq hc) x
+  have a2 := congrFun (hW'.conjLoop_eq hc') x
+  rw [conjLoop] at a1 a2
+  rw [← a1, ← a2]
+  show closeUp W.1 x * star (closeUp W'.1 x) * _ = _ * (closeUp W.1 x * star (closeUp W'.1 x))
+  have s1 : star (closeUp W.1 x) * closeUp W.1 x = 1 := star_mul_self_of_norm (UQ.norm _)
+  have s2 : star (closeUp W'.1 x) * closeUp W'.1 x = 1 := star_mul_self_of_norm (UQ.norm _)
+  calc _ = closeUp W.1 x * (star (closeUp W'.1 x) * closeUp W'.1 x) * chB X Y b x * star (closeUp W'.1 x) := by noncomm_ring
+    _ = closeUp W.1 x * chB X Y b x * (star (closeUp W.1 x) * closeUp W.1 x) * star (closeUp W'.1 x) := by rw [s1, s2]; noncomm_ring
+    _ = _ := by noncomm_ring
+
 lemma expU_div {f : E3 → ℍ[ℝ]} (hf : ∀ x, IsUI (f x)) (z : E3) (a u v : Fin 3 → ℤ) (q p : ℤ) :
     expU hf z (Multiplicative.ofAdd a) * (expU hf z (Multiplicative.ofAdd u) ^ q * expU hf z (Multiplicative.ofAdd v) ^ p)⁻¹ =
       expU hf z (Multiplicative.ofAdd (a - (q • u + p • v))) := by
   rw [ofAdd_sub, ofAdd_add, ofAdd_zsmul, ofAdd_zsmul, map_div, map_mul, map_zpow, map_zpow, div_eq_mul_inv]
 
-/-- **The integer `ζ` exists.** -/
-theorem exists_zeta {D : (E3 → ℍ[ℝ]) → ℤ} (hD : IsDegree D) {X Y : ℝ → S3} (h : CurvePair X Y) {b : S3} {r : ℤ} (hr : IsLink X Y r)
+lemma mul_pow_cancel_left {P : Type*} [Group P] (x y : P) : x * (x ^ (1 : ℤ) * y ^ (0 : ℤ))⁻¹ = 1 := by group
+
+lemma mul_pow_cancel_right {P : Type*} [Group P] (x y : P) : y * (x ^ (0 : ℤ) * y ^ (1 : ℤ))⁻¹ = 1 := by group
+
+lemma ends_add (p q p' q' : ℤ) : (![-q, p, 0] + ![-q', p', 0] : Fin 3 → ℤ) = ![-(q + q'), p + p', 0] := by
+  ext i; fin_cases i <;> simp; ring
+
+/-- **The integer `ζ` exists**, with the lifts `x`, `y` of the two loops and a lift of every loop that computes it. -/
+theorem exists_zeta_lift {D : (E3 → ℍ[ℝ]) → ℤ} (hD : IsDegree D) {X Y : ℝ → S3} (h : CurvePair X Y) {b : S3} {r : ℤ} (hr : IsLink X Y r)
     {cx cy : ℝ → S3} (bx : BaseLoop X Y b cx) (dx : LoopDegs X Y r cx 0 1) (by' : BaseLoop X Y b cy) (dy : LoopDegs X Y r cy 1 0) :
-    ∃ ζ, IsZeta X Y b r D ζ ∧ 2 * r ∣ ζ cx ∧ 2 * r ∣ ζ cy := by
+    ∃ (ζ : (ℝ → S3) → ℤ) (x y : pathGroup (chB X Y b)), IsZeta X Y b r D ζ ∧ 2 * r ∣ ζ cx ∧ 2 * r ∣ ζ cy ∧ LoopLift X Y b cx ![-1, 0, 0] x ∧
+      LoopLift X Y b cy ![0, 1, 0] y ∧ ∀ {c : ℝ → S3} {p q : ℤ}, BaseLoop X Y b c → LoopDegs X Y r c p q →
+        ∃ W, LoopLift X Y b c ![-q, p, 0] W ∧ W * (x ^ q * y ^ p)⁻¹ ∈ loopGroup (chB X Y b) ∧ ζ c = D (closeUp (W * (x ^ q * y ^ p)⁻¹).1) := by
   have hb := bx.mem
   have uf := isUI_chB h hb
   have cd := isCommDeg_pathGroup hD uf
@@ -93,11 +116,12 @@ theorem exists_zeta {D : (E3 → ℍ[ℝ]) → ℤ} (hD : IsDegree D) {X Y : ℝ
     have := degree_commutator hD (hasDegs_chB hD h hb hr) (W := y) (V := x) (p := ![1, 0, r]) (b := ![-1, 0, 0])
       (by rw [hy.conjLoop_eq by'.per]; exact dy) hy.start hx.stop
     rw [this]; simp [Fin.sum_univ_three]
-  refine ⟨ζ, ⟨fun {c c' e p q p' q'} hc hc' he hp hp' hcon => ?_, fun {c c'} hc hc' H => ?_, fun {c c' p q} hc hc' hp hp' => ?_⟩, ?_, ?_⟩
+  refine ⟨ζ, x, y, ⟨fun {c c' e p q p' q'} hc hc' he hp hp' hcon => ?_, fun {c c'} hc hc' H => ?_, fun {c c' p q} hc hc' hp hp' => ?_⟩, ?_, ?_, hx,
+    by rw [neg_zero] at hy; exact hy, fun hc hp => by obtain ⟨W, hW, e⟩ := ev hc hp; exact ⟨W, hW, mem hW, e⟩⟩
   · obtain ⟨W, hW, e1⟩ := ev hc hp
     obtain ⟨W', hW', e2⟩ := ev hc' hp'
     obtain ⟨V, hV, hVM⟩ := hW.trans hD h hb hW' hcon.1 hcon.2
-    have ea : (![-q, p, 0] + ![-q', p', 0] : Fin 3 → ℤ) = ![-(q + q'), p + p', 0] := by ext i; fin_cases i <;> simp; ring
+    have ea := ends_add p q p' q'
     rw [ea] at hV
     obtain ⟨p'', q'', hd⟩ := dg he
     have e3 := hd.ends hD h he hV
@@ -150,21 +174,19 @@ theorem exists_zeta {D : (E3 → ℍ[ℝ]) → ℤ} (hD : IsDegree D) {X Y : ℝ
     rw [cd.inv m', g] at mm
     rw [g] at mg
     refine ⟨closeUp (W * W'⁻¹).1, uMap_closeUp (W * W'⁻¹).2.1 fun x => (mg.1 x).trans (mg.2 x).symm, by rw [mm, e1, e2]; ring, fun x => ?_⟩
-    have a1 := congrFun (hW.conjLoop_eq hc.per) x
-    have a2 := congrFun (hW'.conjLoop_eq hc'.per) x
-    rw [conjLoop] at a1 a2
-    rw [← a1, ← a2]
-    show closeUp W.1 x * star (closeUp W'.1 x) * _ = _ * (closeUp W.1 x * star (closeUp W'.1 x))
-    have s1 : star (closeUp W.1 x) * closeUp W.1 x = 1 := star_mul_self_of_norm (UQ.norm _)
-    have s2 : star (closeUp W'.1 x) * closeUp W'.1 x = 1 := star_mul_self_of_norm (UQ.norm _)
-    calc _ = closeUp W.1 x * (star (closeUp W'.1 x) * closeUp W'.1 x) * chB X Y b x * star (closeUp W'.1 x) := by noncomm_ring
-      _ = closeUp W.1 x * chB X Y b x * (star (closeUp W.1 x) * closeUp W.1 x) * star (closeUp W'.1 x) := by rw [s1, s2]; noncomm_ring
-      _ = _ := by noncomm_ring
+    exact hW.conj_quot hc.per hc'.per hW' x
   · have := cmp bx dx hx
-    rw [show x * M 0 1 = 1 by simp [M], cd.one, zero_sub] at this
+    rw [mul_pow_cancel_left, cd.one, zero_sub] at this
     exact (dvd_neg).1 this
   · have := cmp by' dy hy
-    rw [show y * M 1 0 = 1 by simp [M], cd.one, zero_sub] at this
+    rw [mul_pow_cancel_right, cd.one, zero_sub] at this
     exact (dvd_neg).1 this
+
+/-- **The integer `ζ` exists.** -/
+theorem exists_zeta {D : (E3 → ℍ[ℝ]) → ℤ} (hD : IsDegree D) {X Y : ℝ → S3} (h : CurvePair X Y) {b : S3} {r : ℤ} (hr : IsLink X Y r)
+    {cx cy : ℝ → S3} (bx : BaseLoop X Y b cx) (dx : LoopDegs X Y r cx 0 1) (by' : BaseLoop X Y b cy) (dy : LoopDegs X Y r cy 1 0) :
+    ∃ ζ, IsZeta X Y b r D ζ ∧ 2 * r ∣ ζ cx ∧ 2 * r ∣ ζ cy := by
+  obtain ⟨ζ, -, -, h1, h2, h3, -⟩ := exists_zeta_lift hD h hr bx dx by' dy
+  exact ⟨ζ, h1, h2, h3⟩
 
 end QOU.TripleLinking

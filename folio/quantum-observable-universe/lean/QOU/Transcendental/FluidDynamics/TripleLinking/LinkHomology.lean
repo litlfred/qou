@@ -1,4 +1,5 @@
 import QOU.Transcendental.FluidDynamics.TripleLinking.LoopFunctionals
+import QOU.Transcendental.FluidDynamics.TripleLinking.RingKnot
 import QOU.Transcendental.FluidDynamics.TripleLinking.PathGoursat
 import QOU.Transcendental.FluidDynamics.TripleLinking.StereoInverse
 import QOU.Transcendental.FluidDynamics.TripleLinking.TubeOfCurve
@@ -43,7 +44,7 @@ lemma ring3_add_one (x₀ N M : E3) (ρ s : ℝ) : ring3 x₀ N M ρ (s + 1) = r
 /-- **The loops near a knot.** -/
 theorem exists_local {X Y : ℝ → S3} (h : KnotPair X Y) {U : Set S3} (hU : U = Off X Y) (s₀ : ℝ) :
     ∃ O ∈ 𝓝 (X s₀), ∀ V ∈ 𝓝 (X s₀), ∃ (a : U) (m : Path a a), (∀ t, (m t : S3) ∈ V) ∧
-      (∃ c : ℝ → S3, S3.ClosedCurve 1 c ∧ (∀ t : unitInterval, c t = m t) ∧ IsLink c X 1 ∧ IsLink c Y 0) ∧
+      (∃ c : ℝ → S3, Knot c ∧ (∀ t : unitInterval, c t = m t) ∧ IsLink c X 1 ∧ IsLink c Y 0) ∧
       ∀ (a' : U) (γ : Path a' a'), (∀ t, (γ t : S3) ∈ O) → ∃ n : ℤ, ∀ {A : Type} [AddCommGroup A] (F : PathHom U A), F.val γ = n • F.val m := by
   subst hU
   have cX := closedCurve_of_smooth h.hX.smooth h.hX.periodic
@@ -87,7 +88,7 @@ theorem exists_local {X Y : ℝ → S3} (h : KnotPair X Y) {U : Set S3} (hU : U 
   refine ⟨_, (t.circle ρ').map cj, fun s => ?_, ⟨fun s => unst p (ring3 (ξ s₀) t.N t.M ρ s), ?_, fun s => (mv s).symm, ?_⟩, fun a' γ hγ => ?_⟩
   · rw [mv]
     exact hb (by rw [Metric.mem_ball, dist_eq_norm]; exact (norm_ring3_sub _ _ _ ρ0.le _).trans_lt r2)
-  · exact closedCurve_of_smooth ((contDiff_unstV p.v).comp ((contDiff_ring3 _ _ _).comp (contDiff_prodMk_right ρ))) fun s => by rw [ring3_add_one]
+  · exact knot_ring p _ t.det ρ0
   · have cc : S3.ClosedCurve 1 fun s => unst p (ring3 (ξ s₀) t.N t.M ρ s) :=
       closedCurve_of_smooth ((contDiff_unstV p.v).comp ((contDiff_ring3 _ _ _).comp (contDiff_prodMk_right ρ))) fun s => by rw [ring3_add_one]
     have off := fun s => jm ⟨_, t.ring_off ρ0 (r1.trans_le hr) s⟩
@@ -216,12 +217,12 @@ lemma exists_coeff_near {X Y : ℝ → S3} {U : Set S3} (h : KnotPair X Y) (hU :
       ∀ V ∈ 𝓝 (X s), ∃ (a : U) (m : Path a a), (∀ t, (m t : S3) ∈ V) ∧ Q.val m = 1 := fun s => by
     obtain ⟨O, hO, hl⟩ := exists_local h hU s
     obtain ⟨a, m, -, ⟨c, c1, c2, c3, c4⟩, hm⟩ := hl univ univ_mem
-    obtain ⟨m1, m2⟩ := HL a m c c1 c2 c3 c4
+    obtain ⟨m1, m2⟩ := HL a m c c1.closedCurve c2 c3 c4
     refine ⟨F.val m, O, hO, fun a' γ hγ => ?_, fun V hV => ?_⟩
     · obtain ⟨n, hn⟩ := hm a' γ hγ
       rw [hn F, hn Q, hn P, m1, m2]; simp
     · obtain ⟨a, m, h1, ⟨c, c1, c2, c3, c4⟩, -⟩ := hl V hV
-      exact ⟨a, m, h1, (HL a m c c1 c2 c3 c4).2⟩
+      exact ⟨a, m, h1, (HL a m c c1.closedCurve c2 c3 c4).2⟩
   choose α O hO hα hm using H
   have cX : Continuous X := isEmbedding_v.continuous_iff.2 h.hX.smooth.continuous
   have lc : IsLocallyConstant α := by
@@ -291,10 +292,16 @@ theorem exists_meridians {X Y : ℝ → S3} (h : KnotPair X Y) {r : ℤ} (hr : I
   obtain ⟨_, _, h2⟩ := exists_local h.symm sw 0
   obtain ⟨a, m, -, ⟨c, c1, c2, c3, c4⟩, -⟩ := h1 univ univ_mem
   obtain ⟨a', m', -, ⟨c', c1', c2', c3', c4'⟩, -⟩ := h2 univ univ_mem
-  obtain ⟨e1, e2⟩ := H.of_link h hr m c1 c2 c4 c3
-  obtain ⟨e1', e2'⟩ := H.of_link h hr m' c1' c2' c3' c4'
+  obtain ⟨e1, e2⟩ := H.of_link h hr m c1.closedCurve c2 c4 c3
+  obtain ⟨e1', e2'⟩ := H.of_link h hr m' c1'.closedCurve c2' c3' c4'
   obtain ⟨d, d1, d2⟩ := mv m
   obtain ⟨d', d1', d2'⟩ := mv m'
   exact ⟨⟨d, d1.trans e1, d2.trans e2⟩, d', d1'.trans e1', d2'.trans e2'⟩
+
+/-- **There is a knot in the complement that links `X` once and does not link `Y`.** -/
+theorem exists_ring {X Y : ℝ → S3} (h : KnotPair X Y) : ∃ m : ℝ → S3, Knot m ∧ (∀ s, m s ∈ Off X Y) ∧ IsLink m X 1 ∧ IsLink m Y 0 := by
+  obtain ⟨_, _, h1⟩ := exists_local h rfl 0
+  obtain ⟨a, m, -, ⟨c, c1, c2, c3, c4⟩, -⟩ := h1 univ univ_mem
+  exact ⟨c, c1, fun s => by rw [eq_fract c1.periodic]; exact c2 ⟨_, fract_mem s⟩ ▸ (m _).2, c3, c4⟩
 
 end QOU.TripleLinking
