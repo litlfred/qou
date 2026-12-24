@@ -123,35 +123,29 @@ conic Carathéodory the cone is the finite union, over linearly independent
 subsets, of injective linear images of closed orthants. -/
 theorem genCone_isClosed [FiniteDimensional ℝ E] (a : ι → E) :
     IsClosed (genCone a : Set E) := by
-  classical
-  have heq : (genCone a : Set E) = ⋃ S : Finset ι,
-      if LinearIndepOn ℝ a (S : Set ι) then
-        (Fintype.linearCombination ℝ (fun i : S => a i)) '' {v | ∀ i, 0 ≤ v i}
-      else ∅ := by
+  obtain ⟨_, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
+  letI : DecidableEq ι := e.decidableEq
+  have heq : (genCone a : Set E) =
+      ⋃ S : {S : Finset ι // LinearIndepOn ℝ a (S : Set ι)},
+        (Fintype.linearCombination ℝ (fun i : S.1 => a i)) '' {v | ∀ i, 0 ≤ v i} := by
     ext c
-    simp only [SetLike.mem_coe, Set.mem_iUnion]
+    simp only [SetLike.mem_coe, Set.mem_iUnion, Subtype.exists]
     constructor
     · intro hc
       obtain ⟨u, hu, rfl⟩ := mem_genCone.mp hc
       obtain ⟨S, hS, v, hv, hx⟩ :=
         exists_linearIndepOn_rep a (∑ i, u i • a i) Finset.univ u hu rfl
-      refine ⟨S, ?_⟩
-      rw [if_pos hS]
-      refine ⟨fun i => v i, fun i => hv i, ?_⟩
+      refine ⟨S, hS, fun i => v i, fun i => hv i, ?_⟩
+      dsimp only
       rw [Fintype.linearCombination_apply, hx]
       exact Finset.sum_coe_sort S (fun i => v i • a i)
-    · rintro ⟨S, hS⟩
-      split_ifs at hS with h
-      · obtain ⟨v, hv, rfl⟩ := hS
-        rw [Fintype.linearCombination_apply]
-        exact Submodule.sum_mem _ fun i _ =>
-          (genCone a).smul_mem (hv i) (Submodule.subset_span ⟨(i : ι), rfl⟩)
-      · exact absurd hS (Set.notMem_empty c)
+    · rintro ⟨S, _, v, hv, rfl⟩
+      dsimp only
+      rw [Fintype.linearCombination_apply]
+      exact Submodule.sum_mem _ fun i _ =>
+        (genCone a).smul_mem (hv i) (Submodule.subset_span ⟨(i : ι), rfl⟩)
   rw [heq]
-  refine isClosed_iUnion_of_finite fun S => ?_
-  split_ifs with h
-  · exact isClosed_orthant_image a S h
-  · exact isClosed_empty
+  exact isClosed_iUnion_of_finite fun S => isClosed_orthant_image a S.1 S.2
 
 /-- **Homogeneous Farkas lemma**, given closedness of the generated cone. -/
 theorem farkas_of_isClosed [FiniteDimensional ℝ E] (a : ι → E) (c : E)
