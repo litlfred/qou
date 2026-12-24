@@ -73,7 +73,7 @@ been shown to match, so this is a lead, not a result.
    surface. I found no such operator in the repository. More shells alone do not help (next section).
 2. **The edge of the well.** The needed `S` assumes a sharp edge at the touching radius. A soft edge
    lowers it by 3.6 powers of ten per fm. The model's bond fixes a width and a place that nearly cancel
-   (bond-edge test below), but it is 4.3 times too weak to give the depth.
+   (bond-edge test below), but the isospin-1 bond alone is 4.3 times too weak to give the depth.
 3. **The pairing strength.** `(3/2) w_tet/√A` and `3 w_tet/√A` are both readings.
 4. **Projection to a fixed particle number.** BCS mixes numbers, and at a large gap `S` passes the limit
    of a single pair (0.247 against 0.161 at six times the gap), so large-gap values are not trustworthy.
@@ -145,7 +145,8 @@ sampling. The depth comes from the 11 nodes.
 * So the touching radius is not an extra assumption about the barrier's size: the bond's reach gives the
   same half-lives to within a factor 1.7. This is a numerical agreement, not a proof.
 * **The depth does not come out.** The 11 nodes require 184 to 191 MeV; four nucleons with twelve bonds
-  of 0.89 MeV give 43. The bond is 4.3 times too weak, or the well is not a plain sum of bonds.
+  of 0.89 MeV give 43, 4.3 times less. The 0.89 MeV is the bond in the spin-0, isospin-1 channel only;
+  the stronger proton-neutron channel is not included, so 4.3 overstates the gap by an unknown amount.
 * The α is assumed to keep its shape, and blocking and exchange are left out.
 
 ## Limits of this calculation
