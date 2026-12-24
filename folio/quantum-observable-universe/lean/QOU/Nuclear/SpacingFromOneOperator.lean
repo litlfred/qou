@@ -8,21 +8,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# One lattice operator does not fix the spacing of its sources
+# The scalar lattice Helmholtz operator does not fix the spacing of its sources
 
-`LatticeGreensPoleAndCorrelationLengthN65` solves the lattice Helmholtz equation `-Δ G + m² G = 0` with `m² = q + q⁻¹ - 2`: the
-solution falls by `q⁻¹` per step, so range and step are tied by `q`. This file asks what that says about the spacing of two
-sources, measured in the same steps.
+The operator here is the scalar one of `LatticeGreensPoleAndCorrelationLengthN65`, `-Δ + m²` along one axis with
+`m² = q + q⁻¹ - 2`. Its solution falls by `q⁻¹` per step. It is not the twisted categorical Dirac operator of the frame coaction,
+and its Green function is not the nucleon bond `e = q - σ`. The nuclear spacing is given by named choice N47. This file only shows
+that the scalar operator could not replace that choice.
 
 * `mass_fixes_decay`: the mass per step fixes the decay per step up to inversion, `(x - x')(x x' - 1) = 0`.
 * `sublattice_mode`: sources `k` steps apart see the decay `q⁻ᵏ`, which solves the same equation on the lattice of `k`-steps, with
   mass `qᵏ + q⁻ᵏ - 2`. Every `k` occurs, so the operator does not single one out.
 * `attraction_increases`: an attraction `-g q⁻ⁿ` with `1 < q` and `0 < g` rises strictly with the separation `n`.
 * `least_at_smallest`, `no_interior_minimum`: among separations `n ≥ k` the least energy is at `k`, and no separation `n ≥ 1` is a
-  minimum among its neighbours. The spacing is therefore the smallest separation that exclusion allows, and not a property of
-  the operator.
-
-What stays open is that smallest separation: how many steps apart two nucleons must be. No statement here decides it.
+  minimum among its neighbours.
 -/
 
 namespace QOU.Nuclear.SpacingFromOneOperator
@@ -56,7 +54,7 @@ section Ordered
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {q qi g : R}
 
-/-- The energy of an attractive pair at separation `n` steps. -/
+/-- An attraction `-g q⁻ⁿ` at separation `n` steps. It is a test function, not the nucleon bond. -/
 def pairEnergy (g qi : R) (n : ℕ) : R := -(g * qi ^ n)
 
 /-- The attraction gets weaker at every step. -/
