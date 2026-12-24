@@ -106,7 +106,10 @@ def main() -> int:
         "DT-count identification only; internal categorical derivation of 3 "
         "(qou-qnnq) and the value→observable normalization (qou-2cvs) stay open.")
     wb.add_data("scope", "(a)")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact integer matrix identity for W_{-1}(0) and S^+(0) at q->0; no q0 dependence",
+    })
     print("wrote", out)
     return 0 if all_ok else 1
 

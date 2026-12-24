@@ -146,7 +146,10 @@ def main() -> int:
                     "(q0^{n^2/2}/Gamma(n/2+1)->inf, n<=40) while the q-Borel divisor q0^{n^2/2} tames it; "
                     "the full-transseries negative resummed the q=1 shadow with the classical transform, "
                     "so it does not close the substrate deuteron resummation. Mis-scope; no fit."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates deuteron-wall transform diagnostic at canonical proton anchor q_at()",
+        })
         print(f"\n Witness: {out}")
     except ImportError as e:
         print(f"\n (witness skipped — witness_base unavailable: {e})")

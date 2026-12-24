@@ -206,7 +206,10 @@ def main() -> None:
         computed=by["deuteron"]["branches"], expected=32, tolerance=0,
         unit="count",
         source="2^(2A+1) at A=2, against the sibling's 32/32 SnapPy sweep.")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates atom-branch convexity bound using canonical proton anchor q_parameter",
+    })
 
     print(f"{'iso':>9} {'A':>2} {'letters':>8} {'avg':>4} {'2A+1':>5} "
           f"{'branches':>9} {'sum|w|':>8} {'convex':>7} {'all homog':>10}")

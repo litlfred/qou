@@ -259,7 +259,10 @@ def main() -> int:
         computed=1.0 if exact_ok else 0.0, expected=1.0, tolerance=0.5,
         source="numeric D_Ê₈(ζ^m)²=10±2√5, D_MTC(ζ^m)²=5±√5, D_Ê₈²=2·D_MTC² to <1e-35 — matches "
                "the exact ℚ(√5) values #3822 established (corpus-fixed data reused, not re-derived)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "spectral-zeta D_zeta shared-wall structural test on genus-4 surface; no q0 dependence",
+    })
     print("\n  witness saved. Shared wall FALSIFIED on the fibre side (scope-(a)); both sides now closed.")
     return 0
 

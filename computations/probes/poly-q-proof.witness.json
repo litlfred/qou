@@ -7,7 +7,7 @@
     "prop:rho-k-graded-expansion",
     "prop:hecke-branching-trace-decomposition"
   ],
-  "computedAt": "2026-09-14T19:56:18.155151+00:00",
+  "computedAt": "2026-12-24T12:02:04.803014+00:00",
   "claimed_polynomial": "q^20 + q^18 + 2*q^12 - 2*q^8 - q^2 - 1",
   "claimed_denominator": "12 * q^10",
   "numerical_verification": [
@@ -24,10 +24,10 @@
       "rel_diff": "3.38761764819267599434205701986616610881047005034510191523895"
     },
     {
-      "q": "1.10997858275138080759166909561076887987449912187357763605672",
-      "tr_M_numeric": "1.88431946725497502509029472310815626347249744177148556611060",
-      "tr_M_pr546_closed_form": "0.433133893251912340723848509813272267037465222613183681328995",
-      "rel_diff": "3.35043181014478487056941684484815458700572948418164172810804"
+      "q": "1.10997858275138080759166909561076887987449912187357873607281",
+      "tr_M_numeric": "1.88431946725497502509029472310815626347249744177150663436123",
+      "tr_M_pr546_closed_form": "0.433133893251912340723848509813272267037465222613188800919645",
+      "rel_diff": "3.35043181014478487056941684484815458700572948418163894795299"
     },
     {
       "q": "1.15000000000000000000000000000000000000000000000000000000000",
@@ -64,12 +64,12 @@
   "roots_real_count": 1,
   "roots_complex_count": 0,
   "scriptFile": "poly_q_proof_probe.py",
-  "scriptHash": "ce0052f32f08",
-  "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
-  "commitSha": "0e3c358a52b334b1a344b7bd34433ffa6ff2bd97",
+  "scriptHash": "3c02fe7bd55f",
+  "scriptCommitSha": "eaac2dba3fe499b6c3732a3bf3c021ae77b7b7c8",
+  "commitSha": "eaac2dba3fe499b6c3732a3bf3c021ae77b7b7c8",
   "engine": "mpmath",
   "durationMs": 0,
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

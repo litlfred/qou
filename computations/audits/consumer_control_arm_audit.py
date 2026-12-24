@@ -691,6 +691,11 @@ def _write_witness(edges, stats, c_reads) -> Path:
         ),
         "status": "audit",
         "bean": "qou-okkz",
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "compares literals in source files with stored witness values; the q0 "
+            "digits are search patterns and quoted values, not inputs"
+        ),
         "arithmetic": (
             "decimal.Decimal end to end; source literals recovered as text via "
             "a pre-split line index and witnesses parsed with parse_float=Decimal, "

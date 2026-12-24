@@ -100,14 +100,33 @@ def log_kashaev_4_1(N: int) -> mp.mpf:
 
     Independent of any corpus witness — the raw Kashaev sum, log-sum-exp stable.
     """
-    pi = mp.pi
-    logterms = [mp.mpf(0)]
-    logP = mp.mpf(0)
-    for k in range(1, N):
-        logP += 2 * mp.log(2 * mp.sin(pi * k / N))
-        logterms.append(logP)
-    m = max(logterms)
-    return m + mp.log(mp.fsum(mp.exp(t - m) for t in logterms))
+    from flint import arb, ctx as flint_ctx
+
+    old_dps = flint_ctx.dps
+    try:
+        flint_ctx.dps = max(95, mp.mp.dps + 15)
+        pi_over_N = arb.pi() / N
+        # Exploit sin(pi*k/N) == sin(pi*(N-k)/N) to halve trig evaluations.
+        half = N // 2
+        step_logs = [None] * (half + 1)
+        for k in range(1, half + 1):
+            step_logs[k] = 2 * (2 * (pi_over_N * k).sin()).log()
+        logterms = [arb(0)] * N
+        logP = arb(0)
+        m = arb(0)
+        for k in range(1, N):
+            idx = k if k <= half else N - k
+            logP = logP + step_logs[idx]
+            logterms[k] = logP
+            if logP > m:
+                m = logP
+        s = arb(0)
+        for t in logterms:
+            s = s + (t - m).exp()
+        res = m + s.log()
+        return mp.mpf(res.mid().str(mp.mp.dps + 10, radius=False))
+    finally:
+        flint_ctx.dps = old_dps
 
 
 def richardson_kappa(Ns, Vol):
@@ -229,8 +248,34 @@ def main() -> int:
     # resummed) is SMOOTH; test that it CANNOT straddle zero / give 4.075.
     def S_of(qq):
         return c3_target_at(qq, Qc, me) + Vol41
-    # Find q* (S zero) near q₀.
-    qstar = mp.findroot(S_of, q)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
+
+    # Enclose q* (the S zero near q₀) rigorously in [110/100, 112/100] with Arb.
+    from fractions import Fraction
+    from flint import acb, arb, fmpq
+    from certified_roots import bracket_real_root
+
+    me_frac = Fraction(str(M_E_MEV))
+    Qc_frac = Fraction(str(Q_BETA_MEV))
+
+    def _S_of_arb(qq):
+        sq_a = qq.sqrt()
+        h_a = qq - 1 / qq
+        hq_a = (qq - 1) / qq
+        b_a = ((h_a * h_a + 3) / (h_a * h_a + 4)).sqrt()
+        u_a = b_a * hq_a * hq_a
+        z_a = 1 / (sq_a + 1 / sq_a)
+        alpha_a = (z_a - 1) * h_a / 2
+        qa_over_me = abs(qq * qq - 2 * qq - 1) * (qq + 1) / (2 * qq ** 3)
+        me_a = arb(fmpq(me_frac.numerator, me_frac.denominator))
+        Qc_a = arb(fmpq(Qc_frac.numerator, Qc_frac.denominator))
+        Q_A = me_a * qa_over_me
+        Q_N1 = Q_A * (alpha_a - b_a * hq_a * hq_a / 2).cos()
+        Q_N2 = Q_N1 * (1 - u_a * u_a)
+        c3_a = (Qc_a / Q_N2 - 1) / (u_a ** 3)
+        vol_a = 2 * acb(arb(1) / 2, arb(3).sqrt() / 2).polylog(2).imag
+        return c3_a + vol_a
+
+    qstar = bracket_real_root(_S_of_arb, Fraction(110, 100), Fraction(112, 100), dps=mp.mp.dps)
     print(f"  S(q) = c₃-target(q) + Vol(4₁);  S-zero  q* = {mp.nstr(qstar, 20)}")
     dS = mp.diff(S_of, q)
     print(f"  S(q₀) = {mp.nstr(S_of(q), 8)}   dS/dq|q₀ = {mp.nstr(dS, 8)}  "

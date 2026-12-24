@@ -284,6 +284,7 @@ export default chapter({
         "electroweak-higgs-torus-link-triplet",
         "three-generations-even-ladder",
         "three-generations-even-ladder-proof",
+        "rem-colour-invariant-h1-vanishes",
         "lepton-boson-strand-label",
         "hoefsmit-ew-cell-content-context",
         "hoefsmit-ew-cell-content-table1-data",

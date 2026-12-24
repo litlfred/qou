@@ -1,12 +1,12 @@
 {
   "engine": "python+rust",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-24T15:48:03.060571+00:00",
-  "commitSha": "2113267792aa2622cd2bead23a39156c3e36595b",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T16:49:43.370886+00:00",
+  "commitSha": "fbd1819a8937afa8760f330bdbaceaae4838446d",
   "assertions": [
     {
       "name": "id_trace_matches_binding_canonical",
-      "computed": "4.76533228264396525299999999999999999999998971805758501768652e-32",
+      "computed": "9.99999999999999999999973115532257754381912850589320646157656e-52",
       "expected": "0.0",
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-30",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2569,
+  "durationMs": 12652,
   "computation": "averaged-block-swap-binding",
   "scriptFile": "averaged_block_swap_binding.py",
-  "scriptHash": "0e70f2fa49b8",
-  "scriptCommitSha": "88e5c03283573c8d2bcc97669c86807d08915e1b",
+  "scriptHash": "008789d28692",
+  "scriptCommitSha": "fbd1819a8937afa8760f330bdbaceaae4838446d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -47,40 +46,40 @@
   },
   "data": {
     "atom_traces": {
-      "id": "0.160974145442407381825873440980716853923607354133440000000000",
-      "swap_p": "0.0739325925517561802134500696385138935310538267366200000000000",
-      "swap_n": "0.0417982062925259720076535875238227691706728539035380000000000",
-      "swap_pn": "0.0191971806821934015399540012805507689180789897604770000000000"
+      "id": "0.0112374176597674215641995493744106072696626960812620000000000",
+      "swap_p": "0.0228251901604448296073873260141176588760029741928730000000000",
+      "swap_n": "0.0320969863315483616686659748788837681350571199284630000000000",
+      "swap_pn": "0.0651946771737193514787910630493388148334207891202050000000000"
     },
     "free_traces": {
-      "id": "1.28078315152864641063633786713365184627591156910050000000000",
-      "swap_p": "0.700134446774151800550349590838650013204600087940930000000000",
-      "swap_n": "0.727961479890973569472201132335669804782176373092340000000000",
-      "swap_pn": "0.397936924285781523502110621733632369922403280605460000000000"
+      "id": "0.0894099805019306003820475658198856570482413752171860000000000",
+      "swap_p": "0.121055481672454332515165558321788583729888019534000000000000",
+      "swap_n": "0.157569049807833233703442998777388257941194549802530000000000",
+      "swap_pn": "0.213338568178597560102364584581778061756435033300730000000000"
     },
-    "S_atom": "0.459549147093856587408036771501143916520486103639183856362490",
-    "S_free": "0.606428964725896702971223083314969290879465206222399823805420",
-    "S_free_scalar_frobenius": "1.98642239409776446946130968118631951508396571950881355656521",
-    "exact_over_scalar_ratio": "0.305287015756453700069576892866849790501369115679777423560375",
-    "binding_signal_log_Sfree_over_Satom": "0.277341704393756491389917608999770387088276318528127166745070",
+    "S_atom": "2.92225214240632254937976173053861126489864564677385379034239",
+    "S_free": "1.62558216906294462416432967741325762937422460649847623258773",
+    "S_free_scalar_frobenius": "7.39608620164808374823525916266644850237717122272287402196786",
+    "exact_over_scalar_ratio": "0.219789510930891138500596727035000943565377550410817458938002",
+    "binding_signal_log_Sfree_over_Satom": "-0.586488591133795969272444289271409684350475771346416254733739",
     "signonly_signal_task1": "-0.357903000000000000000000000000000000000000000000000000000000",
     "open_question": "whether the plain ¼Σβ_σ average is the q-correct q-Young projection, or whether q-weighted symmetrizers shift the number.",
     "upstream_witness_hashes": [
       {
         "path": "symmetrized-constituent-general.witness.json",
-        "sha256": "3d2d1effa67a47425e2fdbde3be315fcca50983ccd2c495fc98fc95061ff62fc",
-        "size_bytes": 7164,
-        "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
-        "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
-        "computedAt": "2026-08-23T09:58:30.534376+00:00"
+        "sha256": "8804de847a401e789ef5f55b94a62bbfa82d4c2313970df2ee31727a08d5e28d",
+        "size_bytes": 10381,
+        "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+        "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+        "computedAt": "2026-12-22T16:59:04.460077+00:00"
       },
       {
         "path": "binding-canonical.witness.json",
-        "sha256": "141cd06d2a6b9a36fc8cb0c922025d29785651eb00331e67f0444cb3ff55fe39",
-        "size_bytes": 6536,
-        "commitSha": "ed819c29934a44bf7d752a800291f5a01ea1742d",
-        "scriptCommitSha": "77e4e68b75e65453004511c059a6613daee5ee0d",
-        "computedAt": "2026-08-22T19:30:53.367121+00:00"
+        "sha256": "e31b83da29a141667826a8b4cf942018f32fc364b2dda2c0a27333c53c36b75d",
+        "size_bytes": 8533,
+        "commitSha": "1f19ad09f4e6aa1da2c3b892e3be88c2dcf38521",
+        "scriptCommitSha": "a3db1b01f2fa03eaad2d90e40099a94e8f50ed5e",
+        "computedAt": "2026-12-22T22:55:16.566497+00:00"
       }
     ]
   },

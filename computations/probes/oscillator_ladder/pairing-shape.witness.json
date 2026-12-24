@@ -7,8 +7,8 @@
   "q0Anchor": "proton",
   "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own",
   "engine": "python",
-  "computedAt": "2026-12-22T09:46:29.094150+00:00",
+  "computedAt": "2026-12-23T06:52:28.148445+00:00",
   "scriptFile": "pairing_shape_probe.py",
-  "scriptHash": "b6b84f480164",
-  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2"
+  "scriptHash": "78c19e20942d",
+  "commitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d"
 }

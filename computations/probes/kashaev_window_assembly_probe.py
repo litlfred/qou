@@ -25,7 +25,8 @@ Run:  python3 computations/probes/kashaev_window_assembly_probe.py
 
 from mpmath import mp, mpf, sin, cos, log, pi, sqrt, exp
 
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.dps))
 
 FAILURES = []
 TOL = mpf(10) ** (-30)
