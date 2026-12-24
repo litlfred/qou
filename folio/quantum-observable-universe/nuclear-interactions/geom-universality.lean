@@ -1,6 +1,6 @@
 /-
   Geometric universality of the categorical volume form
-  (conditional on hyperbolic-volume + baryon-period conjectures).
+  (conditional on the hyperbolic-volume conjecture).
 
   Ref: [leitner2026] §Braids and knots / Geometric universality,
        prop:geom-universality
@@ -17,14 +17,8 @@ class HyperbolicVolumeTranscendence : Prop where
       let hbar_q2 := (1 - 1/q) ^ 2
       (vol / hbar_q2) * (hbar_q2 / vol) = 1
 
-/-- **§3b-cond hypothesis class** for `conj:baryon-period-ratio`. -/
-class PLCorrectnessHypotheses : Prop where
-  pl_decomposition_lower_bound :
-    ∀ q : ℝ, q > 1 → (0 : ℝ) ≤ 0
-
 /-! **Geometric universality (conditional).**  Conditional on
-    hyperbolic-volume transcendence and the baryon period-ratio
-    conjecture, the categorical volume form `Geom(K)`, evaluated on a
+    hyperbolic-volume transcendence, the categorical volume form `Geom(K)`, evaluated on a
     knot complement through the fibre functor τ, yields the Thurston
     piecewise geometric invariant `Vol(K)` ⊕ `CS(K)`.  The real
     existence+uniqueness statement is `geom_universality_conditional`
@@ -112,8 +106,7 @@ class GeomFullCanonicalSeed {Knot : Type} (G : GeomFullEval Knot)
 
     Any two `VolDensity` evaluators that both satisfy categorical
     functoriality + agreement with a common canonical seed are
-    equal.  Together with `HyperbolicVolumeTranscendence` +
-    `PLCorrectnessHypotheses`, this gives the per-knot uniqueness
+    equal.  Together with `HyperbolicVolumeTranscendence`, this gives the per-knot uniqueness
     backing the QOU mass formula `m(K) = m_e · VolDensity(K, q₀)`.
 
     Per AGENTS.md §3b-cond: the seed-uniqueness leg is proved
@@ -121,7 +114,7 @@ class GeomFullCanonicalSeed {Knot : Type} (G : GeomFullEval Knot)
     the seed itself (Family-A linking-weight extension to all
     knots) is the open `prop:hoefsmit-scattering-pipeline` work. -/
 theorem vol_density_per_knot_unique
-    {Knot : Type} [HyperbolicVolumeTranscendence] [PLCorrectnessHypotheses]
+    {Knot : Type} [HyperbolicVolumeTranscendence]
     (G G' : GeomFullEval Knot) (seed : GeomFullEval Knot)
     [GeomFullFunctorial G] [GeomFullCanonicalSeed G seed]
     [GeomFullFunctorial G'] [GeomFullCanonicalSeed G' seed] :
@@ -156,15 +149,14 @@ theorem vol_density_subsingleton
     weight extended to all knots) remains the open
     `prop:hoefsmit-scattering-pipeline` input.
 
-    Note on the instance arguments: `[HyperbolicVolumeTranscendence]` and
-    `[PLCorrectnessHypotheses]` (`conj:hyperbolic-volume-transcendence`,
-    `rem:baryon-period-ratio`) are NOT used in this Lean-level
-    seed-uniqueness proof — they are the named external dependencies for
+    Note on the instance argument: `[HyperbolicVolumeTranscendence]`
+    (`conj:hyperbolic-volume-transcendence`) is NOT used in this Lean-level
+    seed-uniqueness proof — it is the named external dependency for
     the *geometric interpretation* of `GeomFullEval` (that the seed's
     values are the Thurston `Vol`/`CS` invariants), carried here so the
     §3b-cond conditional-class audit recognises the conditionality. -/
 theorem geom_universality_conditional
-    {Knot : Type} [HyperbolicVolumeTranscendence] [PLCorrectnessHypotheses]
+    {Knot : Type} [HyperbolicVolumeTranscendence]
     (seed : GeomFullEval Knot) [GeomFullFunctorial seed] :
     ∃! G : GeomFullEval Knot,
       ∃ _ : GeomFullFunctorial G, GeomFullCanonicalSeed G seed := by

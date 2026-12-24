@@ -12,10 +12,10 @@
   ],
   "label": "prop:jones-markov-weights-unique",
   "kind": "proposition",
-  "title": "The Jones--Markov weights $y_\\lambda$ are unique at generic $q$",
+  "title": "The Jones--Markov weights $y_\\lambda$ are unique where the quantum integers are units",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers",
     "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "proofs": [
@@ -32,7 +32,7 @@
     "wedderburn",
     "hecke"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.markov_eq_sum_iff",
+  "leanRef": "qou:QOU.SchurWeyl.CharTableRing.markov_weights_unique_ring",
   "text": "jones-markov-weights-unique.md",
   "provenance": "authored"
 }
