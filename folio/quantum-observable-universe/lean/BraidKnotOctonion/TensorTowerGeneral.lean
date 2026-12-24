@@ -20,7 +20,9 @@ set_option autoImplicit false
 
 namespace QOU.SchurWeyl.TwoRow
 
-open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.SemisimpleCriterion
+open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.UniformSplitting
+open QOU.SchurWeyl.SemisimpleCriterion hiding rep rep_σ rep_qJM repAll repAll_apply repAll_bijective
+  repAll_surjective diagAlg isUnit_coupling single_elem_mem single_elem_self_mem
 open QOU.SchurWeyl.QuantumGLRing (Tensor braidEnd rhoGL weightEnd weightEnd_apply cartanEnd
   raiseEnd lowerEnd kSl2 sl2GensEnd uqGensCartan content_zero_add_content_one)
 open QOU.SchurWeyl.QuantumGL (content)
@@ -115,13 +117,13 @@ theorem weight_isUnit (hq : ∀ k : ℕ, 0 < k → k ≤ m + 2 → IsUnit ((q : 
 /-- The character of `S_λ`. -/
 def character (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1)) :
     Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m →ₗ[R] R where
-  toFun x := ∑ T, rep h (partitionShape lam) x (Pi.single T 1) T
+  toFun x := ∑ T, rep h.qIntUnits (partitionShape lam) x (Pi.single T 1) T
   map_add' x y := by simp [Finset.sum_add_distrib]
   map_smul' r x := by simp [Finset.mul_sum]
 
 theorem character_apply (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1))
     (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) :
-    character h lam x = ∑ T, rep h (partitionShape lam) x (Pi.single T 1) T := rfl
+    character h lam x = ∑ T, rep h.qIntUnits (partitionShape lam) x (Pi.single T 1) T := rfl
 
 theorem character_one (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1)) :
     character h lam 1
@@ -157,26 +159,26 @@ theorem Kop_act_single (h : SeparatedUpTo (R := R) q (m + 1))
     {Φ : (Π lam : Nat.Partition (m + 1), SeminormalGeneral.SYT (partitionShape lam) (m + 1) →
         mult (R := R) q lam) ≃ₗ[R] Tensor R 2 (m + 1)}
     (h3 : ∀ (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) f, act 2 m q x (Φ f) = Φ fun lam S =>
-        ∑ T, rep h (partitionShape lam) x (Pi.single T 1) S • f lam T)
+        ∑ T, rep h.qIntUnits (partitionShape lam) x (Pi.single T 1) S • f lam T)
     (h4 : ∀ u : Module.End R (Tensor R 2 (m + 1)), (∀ x, act 2 m q x * u = u * act 2 m q x) →
         ∀ f g, (∀ lam S, (g lam S : Tensor R 2 (m + 1)) = u (f lam S)) → u (Φ f) = Φ g)
     (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) (lam : Nat.Partition (m + 1))
     (S : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) (v : mult (R := R) q lam) (c : R)
     (hv : Kop q (m + 1) (v : Tensor R 2 (m + 1)) = c • (v : Tensor R 2 (m + 1))) :
     (Kop q (m + 1) * act 2 m q x) (Φ (Pi.single lam (Pi.single S v))) = Φ (Pi.single lam fun T =>
-      (c * rep h (partitionShape lam) x (Pi.single S 1) T) • v) := by
+      (c * rep h.qIntUnits (partitionShape lam) x (Pi.single S 1) T) • v) := by
   rw [Module.End.mul_apply, h3]
   refine h4 _ Kop_comm _ _ fun mu T => ?_
   by_cases hmu : mu = lam
   · subst hmu
-    have e1 := sum_smul_single (fun U => rep h (partitionShape mu) x (Pi.single U 1) T) S v
+    have e1 := sum_smul_single (fun U => rep h.qIntUnits (partitionShape mu) x (Pi.single U 1) T) S v
     have e2 : (Pi.single mu (Pi.single S v) : Π nu : Nat.Partition (m + 1),
         SeminormalGeneral.SYT (partitionShape nu) (m + 1) → mult (R := R) q nu) mu
           = Pi.single S v := Pi.single_eq_same _ _
     rw [Pi.single_eq_same, e2, e1, Submodule.coe_smul, Submodule.coe_smul, map_smul, hv, smul_smul,
       mul_comm]
   · have e1 := sum_smul_zero (M := mult (R := R) q mu)
-      (fun U => rep h (partitionShape mu) x (Pi.single U 1) T)
+      (fun U => rep h.qIntUnits (partitionShape mu) x (Pi.single U 1) T)
     have e2 : (Pi.single lam (Pi.single S v) : Π nu : Nat.Partition (m + 1),
         SeminormalGeneral.SYT (partitionShape nu) (m + 1) → mult (R := R) q nu) mu
           = 0 := Pi.single_eq_of_ne hmu _
@@ -246,7 +248,7 @@ def markovFamily (q : Rˣ) (u : Rˣ) (hu : (u : R) = (q : R) + ((q⁻¹ : Rˣ) :
 /-- The projection of the tensor power onto its `λ`-summand: the action of the central idempotent of
 `H_{m+1}(q)` that is `1` on `S_λ` and `0` on the other `S_μ`. -/
 def proj (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1)) :
-    Module.End R (Tensor R 2 (m + 1)) := act 2 m q ((heckeSplitting h).symm (Pi.single lam 1))
+    Module.End R (Tensor R 2 (m + 1)) := act 2 m q ((splitting h.qIntUnits).symm (Pi.single lam 1))
 
 theorem sum_proj (h : SeparatedUpTo (R := R) q (m + 1)) (v : Tensor R 2 (m + 1)) :
     ∑ lam, proj h lam v = v := by
@@ -262,11 +264,11 @@ theorem proj_isotypic (h : SeparatedUpTo (R := R) q (m + 1))
     {Φ : (Π lam : Nat.Partition (m + 1), SeminormalGeneral.SYT (partitionShape lam) (m + 1) →
         mult (R := R) q lam) ≃ₗ[R] Tensor R 2 (m + 1)}
     (hΦ : ∀ (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) f, act 2 m q x (Φ f) = Φ fun lam S =>
-        ∑ T, rep h (partitionShape lam) x (Pi.single T 1) S • f lam T)
+        ∑ T, rep h.qIntUnits (partitionShape lam) x (Pi.single T 1) S • f lam T)
     (lam : Nat.Partition (m + 1)) (f) : proj h lam (Φ f) = Φ (Pi.single lam (f lam)) := by
-  have e : ∀ nu, rep h (partitionShape nu) ((heckeSplitting h).symm (Pi.single lam 1))
+  have e : ∀ nu, rep h.qIntUnits (partitionShape nu) ((splitting h.qIntUnits).symm (Pi.single lam 1))
       = (Pi.single lam 1 : Blocks R m) nu := fun nu =>
-    congrFun ((heckeSplitting h).apply_symm_apply (Pi.single lam 1)) nu
+    congrFun ((splitting h.qIntUnits).apply_symm_apply (Pi.single lam 1)) nu
   rw [proj, hΦ]
   refine congrArg Φ (funext fun mu => funext fun S => ?_)
   rw [e]
@@ -295,7 +297,7 @@ theorem knot_eigenbasis_general (hq : ∀ k : ℕ, 0 < k → k ≤ m + 2 →
     (∃ Φ : (Π lam : Nat.Partition (m + 1), SeminormalGeneral.SYT (partitionShape lam) (m + 1) →
         mult (R := R) q lam) ≃ₗ[R] Tensor R 2 (m + 1),
       (∀ (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) f, act 2 m q x (Φ f) = Φ fun lam S =>
-        ∑ T, rep h (partitionShape lam) x (Pi.single T 1) S • f lam T) ∧
+        ∑ T, rep h.qIntUnits (partitionShape lam) x (Pi.single T 1) S • f lam T) ∧
       (∀ u ∈ slAlg (R := R) q m, ∀ f g,
         (∀ lam S, (g lam S : Tensor R 2 (m + 1)) = u (f lam S)) → u (Φ f) = Φ g) ∧
       ∀ lam f, proj h lam (Φ f) = Φ (Pi.single lam (f lam))) ∧

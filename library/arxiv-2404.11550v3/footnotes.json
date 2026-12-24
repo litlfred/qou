@@ -1,0 +1,2051 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "arxiv-2404.11550v3",
+ "status": "determined",
+ "body_size": 10.9,
+ "footnotes": [
+  {
+   "id": "fn-p005-1",
+   "page": 5,
+   "mark": "1",
+   "text": "Byslightabuseofnotation,wealsodenoteasˆϕtheanalyticcontinuationoftheBoreltransform.",
+   "marks": [
+    {
+     "page": 5,
+     "context": "around ζ= ζωof the Borel transform in Eq. (2.3) has the form"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-001"
+  },
+  {
+   "id": "fn-p006-1",
+   "page": 6,
+   "mark": "2",
+   "text": "Werequirethatˆϕ(ζ)growsatmostexponentiallyinatubularneighbourhoodoftheBorelplanecontainingthe angle θ [27, Section 5.6].",
+   "marks": [
+    {
+     "page": 6,
+     "context": "atanangle0≤θ<2πintheBorelplane,"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-002"
+  },
+  {
+   "id": "fn-p008-1",
+   "page": 8,
+   "mark": "3",
+   "text": "NotethatCγ= C \\ (−∞;−d/c]whenc > 0andCγ= C \\ [−d/c;+∞)whenc < 0.",
+   "marks": [
+    {
+     "page": 8,
+     "context": "holomorphicallyto"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-003"
+  },
+  {
+   "id": "fn-p010-1",
+   "page": 10,
+   "mark": "4",
+   "text": "If the coefficients are completely multiplicative, i.e., Amn= AmAnfor all m, n, one has F(s) =Q",
+   "marks": [
+    {
+     "page": 10,
+     "context": "theEulerproductexpansion"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-005"
+  },
+  {
+   "id": "fn-p012-1",
+   "page": 12,
+   "mark": "5",
+   "text": "ThepropertiesoftheMellintransformconstraintheasymptoticbehavioroftheq-seriesf.Specifically,wehave ) for t →0+ and f(±it) = O(t−∞) for t →+∞. that f(±it) = O(t−α′",
+   "marks": [
+    {
+     "page": 12,
+     "context": "Mellininversiontheorem,wehavethat"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-005"
+  },
+  {
+   "id": "fn-p013-1",
+   "page": 13,
+   "mark": "6",
+   "text": "NoticethatthefullasymptoticexpansioncontainsanadditionalRiemannintegralterm,whichwedonotconsider here. See [33, Section 6.7 by Zagier].",
+   "marks": [
+    {
+     "page": 13,
+     "context": "betheasymptoticseries"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-005"
+  },
+  {
+   "id": "fn-p017-1",
+   "page": 17,
+   "mark": "7",
+   "text": "In the case of the Kontsevich–Zagier series, the resurgent structure has a half-tower of fractional power singularities, and not simple poles, contrary to what occurs in the examples discussed in this paper.",
+   "marks": [
+    {
+     "page": 17,
+     "context": "isgivenbytheKontsevich–Zagierseries"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-006"
+  },
+  {
+   "id": "fn-p018-1",
+   "page": 18,
+   "mark": "8",
+   "text": "Thestudyoftheresurgentstructureofσandσ∗waspresentedin[35,frommin.21.55].",
+   "marks": [
+    {
+     "page": 18,
+     "context": "theseriesσandσ∗,whoseL-functionwasfirststudiedbyCohenin[34]."
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-006"
+  },
+  {
+   "id": "fn-p018-2",
+   "page": 18,
+   "mark": "9",
+   "text": "ThefermionicspectraltracesZX(N, ℏ),N∈ZgX ,provideanon-perturbativedefinitionoftopologicalstring theory on a toric CY threefold X according to the topological string/spectral theory (TS/ST) correspondence [36, 37]. Here, gX is the genus of the mirror curve to X. The Planck constant ℏsatisfies a strong-weak coupling duality ℏ∝g−1",
+   "marks": [
+    {
+     "page": 18,
+     "context": "itive-definiteandoftraceclass.Thefirstfermionicspectraltrace"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-006"
+  },
+  {
+   "id": "fn-p024-1",
+   "page": 24,
+   "mark": "10",
+   "text": "ThefunctionψinEq.(4.34)istheso-calledperiodofthefunctionfinEq.(4.24)andsatisfiesathree-terms functional equation. See [25] for details.",
+   "marks": [
+    {
+     "page": 24,
+     "context": "ψ:C′→Csuchthat"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-009"
+  },
+  {
+   "id": "fn-p026-1",
+   "page": 26,
+   "mark": "11",
+   "text": "ThenotationinEq.(4.45)wassuggestedbyM.Kontsevichasthefunctione1playsasimilarroleinvarious examples (e.g., the case of σ, σ∗in [35, from min. 21.55] and the spectral trace of local P2 in [22]).",
+   "marks": [
+    {
+     "page": 26,
+     "context": "rewehaveintroducedtheanalyticfunctione1 :C \\ iR≥0→Cdefinedby"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-009"
+  },
+  {
+   "id": "fn-p027-1",
+   "page": 27,
+   "mark": "13",
+   "text": "WerecallthattheBorel–Laplacesumofanasymptoticseriesϕ ∈C[[y]]satisfiesthepropertysθ[yϕ ] = y sθ[ϕ].",
+   "marks": [
+    {
+     "page": 27,
+     "context": "heRHSoftheformulaforthemedianresummationinEq.(4.41),weobtain"
+    }
+   ],
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-009"
+  }
+ ],
+ "uncalled_notes": [
+  {
+   "id": "fn-p010-2",
+   "page": 10,
+   "mark": "p",
+   "text": "∈P(1−Ap/ps)−1 for ℜ(s) > α.",
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-005"
+  },
+  {
+   "id": "fn-p018-3",
+   "page": 18,
+   "mark": "s",
+   "text": ", where gs is the string coupling constant.",
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-006"
+  },
+  {
+   "id": "fn-p026-2",
+   "page": 26,
+   "mark": "12",
+   "text": "ThesameformulainEq.(4.49)holdsfory∈H−withachangeofsignintheconstantc∗.",
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-009"
+  },
+  {
+   "id": "fn-p031-1",
+   "page": 31,
+   "mark": "10",
+   "text": "1007/978-3-642-51447-0.",
+   "block": "library/arxiv-2404.11550v3/blocks/prose-sec-012"
+  }
+ ],
+ "unlinked_marks": [
+  {
+   "page": 1,
+   "mark": "a",
+   "context": "VeronicaFantini"
+  },
+  {
+   "page": 1,
+   "mark": "b",
+   "context": "VeronicaFantiniaandClaudiaRella"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "race of the toric Calabi–Yau (CY) threefold known as local P"
+  },
+  {
+   "page": 3,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 3,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "eequalsthegeneratingq-seriesf(y)oftheStokesconstantswithq= e"
+  },
+  {
+   "page": 3,
+   "mark": "i",
+   "context": "qualsthegeneratingq-seriesf(y)oftheStokesconstantswithq= e2π"
+  },
+  {
+   "page": 3,
+   "mark": "y",
+   "context": "ualsthegeneratingq-seriesf(y)oftheStokesconstantswithq= e2πi"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "rongcouplingperturbativeexpansionsofthespectraltraceoflocalP"
+  },
+  {
+   "page": 3,
+   "mark": "s",
+   "context": "±(s),"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "iagram below, where f(y) and g(y) are the q-series with q= e"
+  },
+  {
+   "page": 3,
+   "mark": "i",
+   "context": "gram below, where f(y) and g(y) are the q-series with q= e2π"
+  },
+  {
+   "page": 3,
+   "mark": "y",
+   "context": "ram below, where f(y) and g(y) are the q-series with q= e2πi"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "Conjecture(Conj.1).Letg:H→Cbeaq-serieswhereq=e"
+  },
+  {
+   "page": 4,
+   "mark": "i",
+   "context": "Conjecture(Conj.1).Letg:H→Cbeaq-serieswhereq=e2π"
+  },
+  {
+   "page": 4,
+   "mark": "y",
+   "context": "Conjecture(Conj.1).Letg:H→Cbeaq-serieswhereq=e2πi"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "Conjecture(Conj. 2).Letg:H →Cbeaq-serieswhereq= e"
+  },
+  {
+   "page": 4,
+   "mark": "i",
+   "context": "Conjecture(Conj. 2).Letg:H →Cbeaq-serieswhereq= e2π"
+  },
+  {
+   "page": 4,
+   "mark": "y",
+   "context": "Conjecture(Conj. 2).Letg:H →Cbeaq-serieswhereq= e2πi"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "BeyondtheoriginalexampleofthespectraltraceoflocalP"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "exampleofthespectraltraceoflocalP"
+  },
+  {
+   "page": 5,
+   "mark": "n",
+   "context": "B[z"
+  },
+  {
+   "page": 5,
+   "mark": "n",
+   "context": "B[zn−α] :=ζ"
+  },
+  {
+   "page": 5,
+   "mark": "n",
+   "context": "anz"
+  },
+  {
+   "page": 5,
+   "mark": "k",
+   "context": "Γ(k −α)ζ"
+  },
+  {
+   "page": 5,
+   "mark": "i",
+   "context": "Cθω= e"
+  },
+  {
+   "page": 5,
+   "mark": "k",
+   "context": "ˆak,ωζ"
+  },
+  {
+   "page": 6,
+   "mark": "n",
+   "context": "an,ωz"
+  },
+  {
+   "page": 6,
+   "mark": "e",
+   "context": "Z"
+  },
+  {
+   "page": 6,
+   "mark": "i",
+   "context": "Ze"
+  },
+  {
+   "page": 6,
+   "mark": "e",
+   "context": "Z"
+  },
+  {
+   "page": 6,
+   "mark": "i",
+   "context": "Ze"
+  },
+  {
+   "page": 6,
+   "mark": "i",
+   "context": "Definition2.3.ThediscontinuityacrossanarbitraryrayCθ= e"
+  },
+  {
+   "page": 7,
+   "mark": "i",
+   "context": "across an arbitraryrayCθ= e"
+  },
+  {
+   "page": 7,
+   "mark": "2",
+   "context": "2Z with respect to a subgroup Γ ⊆SL"
+  },
+  {
+   "page": 8,
+   "mark": "b",
+   "context": "\u0000 a"
+  },
+  {
+   "page": 8,
+   "mark": "2",
+   "context": "q= e"
+  },
+  {
+   "page": 8,
+   "mark": "i",
+   "context": "q= e2π"
+  },
+  {
+   "page": 8,
+   "mark": "y",
+   "context": "q= e2πi"
+  },
+  {
+   "page": 8,
+   "mark": "1",
+   "context": "g(y) := q"
+  },
+  {
+   "page": 8,
+   "mark": "2",
+   "context": "(1 −q)(1 −q"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "(1 −q)(1 −q2) . . . (1 −q"
+  },
+  {
+   "page": 8,
+   "mark": "q",
+   "context": "k=1χ(k)"
+  },
+  {
+   "page": 8,
+   "mark": "k",
+   "context": "k=1χ(k)q"
+  },
+  {
+   "page": 8,
+   "mark": "2",
+   "context": "k=1χ(k)qk"
+  },
+  {
+   "page": 8,
+   "mark": "1",
+   "context": "whereη(y)=q"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "n=1(1−q"
+  },
+  {
+   "page": 8,
+   "mark": "k",
+   "context": "kχ(k)q"
+  },
+  {
+   "page": 8,
+   "mark": "2",
+   "context": "kχ(k)qk"
+  },
+  {
+   "page": 8,
+   "mark": "a",
+   "context": "2Zfor"
+  },
+  {
+   "page": 8,
+   "mark": "2",
+   "context": "2ZforasubgroupΓ⊆SL"
+  },
+  {
+   "page": 8,
+   "mark": "h",
+   "context": "2ZforasubgroupΓ⊆SL2(Z)ifthecocycle"
+  },
+  {
+   "page": 8,
+   "mark": "b",
+   "context": "\u0000 a"
+  },
+  {
+   "page": 9,
+   "mark": "24",
+   "context": "∆(y) := η(y)"
+  },
+  {
+   "page": 9,
+   "mark": "n",
+   "context": "(1 −q"
+  },
+  {
+   "page": 9,
+   "mark": "24",
+   "context": "(1 −qn)"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "q= e"
+  },
+  {
+   "page": 9,
+   "mark": "i",
+   "context": "q= e2π"
+  },
+  {
+   "page": 9,
+   "mark": "y",
+   "context": "q= e2πi"
+  },
+  {
+   "page": 9,
+   "mark": "11",
+   "context": "˜∆(y) = −(2πi)"
+  },
+  {
+   "page": 9,
+   "mark": "10",
+   "context": "∆(t)(y −t)"
+  },
+  {
+   "page": 9,
+   "mark": "11",
+   "context": "hγ[ ˜∆](y) =(2πi)"
+  },
+  {
+   "page": 9,
+   "mark": "10",
+   "context": "∆(t)(y −t)"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "featuresoftheresurgenceofthespectraltraceoflocalP"
+  },
+  {
+   "page": 10,
+   "mark": "2",
+   "context": "IntheexampleofthespectraltraceoflocalP"
+  },
+  {
+   "page": 10,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 10,
+   "mark": "e",
+   "context": "Ap"
+  },
+  {
+   "page": 10,
+   "mark": "a",
+   "context": "n=1"
+  },
+  {
+   "page": 10,
+   "mark": "n",
+   "context": "n=1a"
+  },
+  {
+   "page": 10,
+   "mark": "y",
+   "context": "n=1an"
+  },
+  {
+   "page": 10,
+   "mark": "n",
+   "context": "n=1any"
+  },
+  {
+   "page": 10,
+   "mark": "a",
+   "context": "n=1anyn∈C[[y]]be"
+  },
+  {
+   "page": 10,
+   "mark": "n",
+   "context": "ζ"
+  },
+  {
+   "page": 10,
+   "mark": "m",
+   "context": "whereζ"
+  },
+  {
+   "page": 10,
+   "mark": "m",
+   "context": "whereζm,S"
+  },
+  {
+   "page": 10,
+   "mark": "n",
+   "context": "m|<∞forall"
+  },
+  {
+   "page": 10,
+   "mark": "m",
+   "context": "m∈Z̸=0|S"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "Γ(n)ζ"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "ζ"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "ζ"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "m"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "2πi A"
+  },
+  {
+   "page": 11,
+   "mark": "a",
+   "context": "n=1"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "n=1a"
+  },
+  {
+   "page": 11,
+   "mark": "y",
+   "context": "n=1an"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "n=1any"
+  },
+  {
+   "page": 11,
+   "mark": "a",
+   "context": "n=1anyn∈C[[y]]be"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "m| < ∞forall"
+  },
+  {
+   "page": 11,
+   "mark": "a",
+   "context": "m| < ∞foralln ∈Z>0.Then,thecoefficients"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "m| < ∞foralln ∈Z>0.Then,thecoefficientsa"
+  },
+  {
+   "page": 11,
+   "mark": "m",
+   "context": "m∈Z̸=0|S"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "2πi A"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "2πi An(L+(n) −(−1)"
+  },
+  {
+   "page": 11,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 11,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 12,
+   "mark": "m",
+   "context": "m∈Z̸=0|S"
+  },
+  {
+   "page": 12,
+   "mark": "m",
+   "context": "m∈Z̸=0|Sm"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "iesL±(s)inEq.(3.12)convergeabsolutelyin{ℜ(s) > α} ⊂C.Letq= e"
+  },
+  {
+   "page": 12,
+   "mark": "i",
+   "context": "sL±(s)inEq.(3.12)convergeabsolutelyin{ℜ(s) > α} ⊂C.Letq= e2π"
+  },
+  {
+   "page": 12,
+   "mark": "y",
+   "context": "L±(s)inEq.(3.12)convergeabsolutelyin{ℜ(s) > α} ⊂C.Letq= e2πi"
+  },
+  {
+   "page": 12,
+   "mark": "m",
+   "context": "Smq"
+  },
+  {
+   "page": 12,
+   "mark": "m",
+   "context": "Smq"
+  },
+  {
+   "page": 12,
+   "mark": "m",
+   "context": "bethegeneratingseriesofthecomplexnumbersS"
+  },
+  {
+   "page": 12,
+   "mark": "s",
+   "context": "t"
+  },
+  {
+   "page": 12,
+   "mark": "m",
+   "context": "sgn(m)S"
+  },
+  {
+   "page": 12,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 12,
+   "mark": "s",
+   "context": "(−m)"
+  },
+  {
+   "page": 12,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 12,
+   "mark": "s",
+   "context": "(−m)"
+  },
+  {
+   "page": 13,
+   "mark": "y",
+   "context": "n"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "ny"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "= L±(−n)(2πi)"
+  },
+  {
+   "page": 13,
+   "mark": "m",
+   "context": "seriesexpansionofq"
+  },
+  {
+   "page": 13,
+   "mark": "2",
+   "context": "seriesexpansionofqm= e"
+  },
+  {
+   "page": 13,
+   "mark": "i",
+   "context": "seriesexpansionofqm= e2π"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "(2πi)"
+  },
+  {
+   "page": 13,
+   "mark": "2",
+   "context": "Sme"
+  },
+  {
+   "page": 13,
+   "mark": "i",
+   "context": "Sme2π"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "m"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "mny"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "(2πi)"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "L+(−n)(2πi)"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "y"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "y"
+  },
+  {
+   "page": 14,
+   "mark": "m",
+   "context": "m∈Z̸=0|S"
+  },
+  {
+   "page": 14,
+   "mark": "m",
+   "context": "m∈Z̸=0|Sm"
+  },
+  {
+   "page": 14,
+   "mark": "n",
+   "context": "m∈Z̸=0|Smm−n|<∞forall"
+  },
+  {
+   "page": 14,
+   "mark": "a",
+   "context": "m∈Z̸=0|Smm−n|<∞foralln∈Z>0.ByProposition3.1,˜g(y)is"
+  },
+  {
+   "page": 14,
+   "mark": "m",
+   "context": "m∈Z̸=0|R"
+  },
+  {
+   "page": 14,
+   "mark": "m",
+   "context": "m∈Z̸=0|Rm"
+  },
+  {
+   "page": 14,
+   "mark": "n",
+   "context": "m∈Z̸=0|Rmm−n|< ∞forall"
+  },
+  {
+   "page": 14,
+   "mark": "n",
+   "context": "±(−n)for"
+  },
+  {
+   "page": 16,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 16,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 16,
+   "mark": "2",
+   "context": "Conjecture1.Letg:H →Cbeaq-serieswhereq= e"
+  },
+  {
+   "page": 16,
+   "mark": "i",
+   "context": "Conjecture1.Letg:H →Cbeaq-serieswhereq= e2π"
+  },
+  {
+   "page": 16,
+   "mark": "y",
+   "context": "Conjecture1.Letg:H →Cbeaq-serieswhereq= e2πi"
+  },
+  {
+   "page": 16,
+   "mark": "2",
+   "context": "Conjecture2.Letg:H→Cbeaq-serieswhereq=e"
+  },
+  {
+   "page": 16,
+   "mark": "i",
+   "context": "Conjecture2.Letg:H→Cbeaq-serieswhereq=e2π"
+  },
+  {
+   "page": 16,
+   "mark": "y",
+   "context": "Conjecture2.Letg:H→Cbeaq-serieswhereq=e2πi"
+  },
+  {
+   "page": 16,
+   "mark": "2",
+   "context": "Conjecture3.Letg:Q →Cbeaq-serieswhereq= e"
+  },
+  {
+   "page": 16,
+   "mark": "i",
+   "context": "Conjecture3.Letg:Q →Cbeaq-serieswhereq= e2π"
+  },
+  {
+   "page": 16,
+   "mark": "y",
+   "context": "Conjecture3.Letg:Q →Cbeaq-serieswhereq= e2πi"
+  },
+  {
+   "page": 17,
+   "mark": "2",
+   "context": "Conjecture4.Letg:Q→Cbeaq-serieswhereq=e"
+  },
+  {
+   "page": 17,
+   "mark": "i",
+   "context": "Conjecture4.Letg:Q→Cbeaq-serieswhereq=e2π"
+  },
+  {
+   "page": 17,
+   "mark": "y",
+   "context": "Conjecture4.Letg:Q→Cbeaq-serieswhereq=e2πi"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "eredin[22,Section3]oncespecializedtothespectraltraceoflocalP"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "thespectraltraceoflocalP"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "quantizing the mirror curve to local P"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "urve to local P2gives rise to a quantum operator acting on L"
+  },
+  {
+   "page": 19,
+   "mark": "2",
+   "context": "a2nℏ"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "a2nℏ2"
+  },
+  {
+   "page": 19,
+   "mark": "2",
+   "context": "b2nτ"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "b2nτ2"
+  },
+  {
+   "page": 19,
+   "mark": "2",
+   "context": "whereA0=4π"
+  },
+  {
+   "page": 19,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 19,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 19,
+   "mark": "s",
+   "context": "iπ"
+  },
+  {
+   "page": 19,
+   "mark": "s",
+   "context": "π"
+  },
+  {
+   "page": 19,
+   "mark": "i",
+   "context": "˜f0(y) = −π"
+  },
+  {
+   "page": 19,
+   "mark": "i",
+   "context": "Γ(1/3)−log(−6π"
+  },
+  {
+   "page": 19,
+   "mark": "y",
+   "context": "Γ(1/3)−log(−6πi"
+  },
+  {
+   "page": 20,
+   "mark": "2",
+   "context": "Li2(e"
+  },
+  {
+   "page": 20,
+   "mark": "i",
+   "context": "Li2(e2π"
+  },
+  {
+   "page": 20,
+   "mark": "y",
+   "context": "n"
+  },
+  {
+   "page": 20,
+   "mark": "n",
+   "context": "ny"
+  },
+  {
+   "page": 20,
+   "mark": "y",
+   "context": "nyn∈CJ"
+  },
+  {
+   "page": 20,
+   "mark": "0",
+   "context": "c"
+  },
+  {
+   "page": 20,
+   "mark": "n",
+   "context": "n,"
+  },
+  {
+   "page": 20,
+   "mark": "0",
+   "context": "theperturbativecoefficientsc"
+  },
+  {
+   "page": 20,
+   "mark": "0",
+   "context": "n= L"
+  },
+  {
+   "page": 20,
+   "mark": "n",
+   "context": "n= L0(−n)(2πi)"
+  },
+  {
+   "page": 20,
+   "mark": "0",
+   "context": "c"
+  },
+  {
+   "page": 20,
+   "mark": "s",
+   "context": "L0(−s) = −2i3"
+  },
+  {
+   "page": 20,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 20,
+   "mark": "s",
+   "context": "π2"
+  },
+  {
+   "page": 20,
+   "mark": "n",
+   "context": "2n=0,"
+  },
+  {
+   "page": 20,
+   "mark": "0",
+   "context": "ofthegammafunctioninthedenominator.Thus,wesetc"
+  },
+  {
+   "page": 20,
+   "mark": "n",
+   "context": "π"
+  },
+  {
+   "page": 20,
+   "mark": "n",
+   "context": "η"
+  },
+  {
+   "page": 20,
+   "mark": "n",
+   "context": "2n+1,"
+  },
+  {
+   "page": 20,
+   "mark": "0",
+   "context": "ApplyingEq.(4.10),thenon-trivialperturbativecoefficientsc"
+  },
+  {
+   "page": 20,
+   "mark": "n",
+   "context": "2n+1= −2Γ(2"
+  },
+  {
+   "page": 20,
+   "mark": "0",
+   "context": "c"
+  },
+  {
+   "page": 20,
+   "mark": "2",
+   "context": "η"
+  },
+  {
+   "page": 20,
+   "mark": "n",
+   "context": "η2"
+  },
+  {
+   "page": 21,
+   "mark": "y",
+   "context": "n"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "ny"
+  },
+  {
+   "page": 21,
+   "mark": "y",
+   "context": "nyn∈CJ"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "n,"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "n= L∞(−n)(2πi)"
+  },
+  {
+   "page": 21,
+   "mark": "s",
+   "context": "L∞(−s) =3"
+  },
+  {
+   "page": 21,
+   "mark": "s",
+   "context": "L∞(−s) =3s"
+  },
+  {
+   "page": 21,
+   "mark": "0",
+   "context": "\u00012L"
+  },
+  {
+   "page": 21,
+   "mark": "2",
+   "context": "2iπ"
+  },
+  {
+   "page": 21,
+   "mark": "s",
+   "context": "2iπ2"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "2n+1=0,"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "iπ"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "iπn!(n −1)!(−2π)"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "ζ"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "2n,"
+  },
+  {
+   "page": 21,
+   "mark": "2",
+   "context": "2n= 2(2π)"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "2n= 2(2π)2"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "2n= 2(2π)2n Γ(2"
+  },
+  {
+   "page": 21,
+   "mark": "2",
+   "context": "= 2(2π)"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "= 2(2π)2"
+  },
+  {
+   "page": 21,
+   "mark": "2",
+   "context": "ζ"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "ζ2"
+  },
+  {
+   "page": 21,
+   "mark": "0",
+   "context": " discussion above,we have not considered the term of order y"
+  },
+  {
+   "page": 21,
+   "mark": "0",
+   "context": "0= L"
+  },
+  {
+   "page": 21,
+   "mark": "i",
+   "context": "0= L0(0) = −π"
+  },
+  {
+   "page": 21,
+   "mark": "0",
+   "context": "c"
+  },
+  {
+   "page": 21,
+   "mark": "2",
+   "context": "cal P"
+  },
+  {
+   "page": 22,
+   "mark": "2",
+   "context": "utionstothetotalgrandpotentialofthetopologicalstringonlocalP"
+  },
+  {
+   "page": 22,
+   "mark": "2",
+   "context": "ThesefunctionsrepresentabasisforL"
+  },
+  {
+   "page": 22,
+   "mark": "s",
+   "context": "4π"
+  },
+  {
+   "page": 22,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 22,
+   "mark": "s",
+   "context": "4π"
+  },
+  {
+   "page": 22,
+   "mark": "2",
+   "context": "Ame"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "Ame2π"
+  },
+  {
+   "page": 22,
+   "mark": "2",
+   "context": "Ame"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "Ame2π"
+  },
+  {
+   "page": 23,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 23,
+   "mark": "0",
+   "context": "ms=L"
+  },
+  {
+   "page": 23,
+   "mark": "1",
+   "context": "ms=L0(s) + L"
+  },
+  {
+   "page": 23,
+   "mark": "1",
+   "context": "=L"
+  },
+  {
+   "page": 23,
+   "mark": "0",
+   "context": "=L1(s) −L"
+  },
+  {
+   "page": 23,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "L+(−n)(2πi)"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "y"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "L−(−n)(2πi)"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "y"
+  },
+  {
+   "page": 23,
+   "mark": "1",
+   "context": "γ(1 −n)L"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "γ(1 −n)L1(n + 1) = −2−2"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "π2n+2 Γ(n + 1)"
+  },
+  {
+   "page": 23,
+   "mark": "1",
+   "context": "π2n+2 Γ(n + 1)2L"
+  },
+  {
+   "page": 23,
+   "mark": "0",
+   "context": "γ(−n)L"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "γ(−n)L0(n + 1) =2−2"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "π2n+2 Γ(n + 1)"
+  },
+  {
+   "page": 23,
+   "mark": "0",
+   "context": "π2n+2 Γ(n + 1)2L"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "−2−2"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 23,
+   "mark": "1",
+   "context": "π2n+2n! L"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2n+2n! L1(n + 1) = −2−2"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "m"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "2−2"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 23,
+   "mark": "0",
+   "context": "π2n+2n! L"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2n+2n! L0(n + 1) =2−2"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "m"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "=2−2"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "(−m)"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "m"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "=2−2"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "(−m)"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "−2−2"
+  },
+  {
+   "page": 24,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 24,
+   "mark": "1",
+   "context": "π2n+2n! L"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2n+2n! L1(n + 1) = −2−2"
+  },
+  {
+   "page": 24,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "m"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "−2−2"
+  },
+  {
+   "page": 24,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 24,
+   "mark": "0",
+   "context": "π2n+2n! L"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2n+2n! L0(n + 1) = −2−2"
+  },
+  {
+   "page": 24,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "m"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "= −2−2"
+  },
+  {
+   "page": 24,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "m"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "(−m)"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "= −2−2"
+  },
+  {
+   "page": 24,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "π2n+2"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "m"
+  },
+  {
+   "page": 24,
+   "mark": "2",
+   "context": "(−4π"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "(−4π2m)"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "(−4π2m)n+1 (2πi)"
+  },
+  {
+   "page": 24,
+   "mark": "y",
+   "context": "(−4π2m)n+1 (2πi)n"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "(−4π2m)n+1 (2πi)ny"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "y"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "(2πim)"
+  },
+  {
+   "page": 24,
+   "mark": "2",
+   "context": "(4π"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "(4π2m)"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "(4π2m)n+1 (2πi)"
+  },
+  {
+   "page": 24,
+   "mark": "y",
+   "context": "(4π2m)n+1 (2πi)n"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "(4π2m)n+1 (2πi)ny"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "y"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "(2πim)"
+  },
+  {
+   "page": 24,
+   "mark": "f",
+   "context": "y"
+  },
+  {
+   "page": 25,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "L±(s) =L"
+  },
+  {
+   "page": 25,
+   "mark": "2",
+   "context": "y"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "y2"
+  },
+  {
+   "page": 25,
+   "mark": "2",
+   "context": "ρ"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "ρ2"
+  },
+  {
+   "page": 25,
+   "mark": "2",
+   "context": "ζ"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "ζ2"
+  },
+  {
+   "page": 25,
+   "mark": "2",
+   "context": "ρ"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "ρ2"
+  },
+  {
+   "page": 26,
+   "mark": "e",
+   "context": "2πi"
+  },
+  {
+   "page": 26,
+   "mark": "2",
+   "context": "2πie"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "2πie2π"
+  },
+  {
+   "page": 26,
+   "mark": "z",
+   "context": "2πie2πi"
+  },
+  {
+   "page": 26,
+   "mark": "2",
+   "context": "2πie2πiz Γ(0,"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "2πie2πiz Γ(0, 2π"
+  },
+  {
+   "page": 26,
+   "mark": "z",
+   "context": "2πie2πiz Γ(0, 2πi"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "Ame−2π"
+  },
+  {
+   "page": 26,
+   "mark": "1",
+   "context": "yψ"
+  },
+  {
+   "page": 26,
+   "mark": "1",
+   "context": "πiψ"
+  },
+  {
+   "page": 26,
+   "mark": "1",
+   "context": "πiψ"
+  },
+  {
+   "page": 27,
+   "mark": "1",
+   "context": "πiψ"
+  },
+  {
+   "page": 27,
+   "mark": "1",
+   "context": "πiψ"
+  },
+  {
+   "page": 27,
+   "mark": "1",
+   "context": "fory∈C \\ R,andL"
+  },
+  {
+   "page": 27,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 27,
+   "mark": "a",
+   "context": "msistheonlynon-trivialL-function.Moreover,weexpect"
+  },
+  {
+   "page": 27,
+   "mark": "2",
+   "context": "2ZforSL"
+  },
+  {
+   "page": 27,
+   "mark": "g",
+   "context": "2"
+  },
+  {
+   "page": 27,
+   "mark": "1",
+   "context": "wheree"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "(−1)"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "(2πiz)"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "(2πim)"
+  },
+  {
+   "page": 28,
+   "mark": "y",
+   "context": "(2πim)n+1"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "(2πim)n+1 y"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "(2πim)"
+  },
+  {
+   "page": 28,
+   "mark": "y",
+   "context": "(2πim)n Γ(n)"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "(2πim)n Γ(n)y"
+  },
+  {
+   "page": 28,
+   "mark": "s",
+   "context": "m"
+  },
+  {
+   "page": 28,
+   "mark": "i",
+   "context": "Zie"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "(2πim)"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "(2πim)n ζ"
+  },
+  {
+   "page": 28,
+   "mark": "i",
+   "context": "Ame−2π"
+  },
+  {
+   "page": 28,
+   "mark": "i",
+   "context": "Zie"
+  },
+  {
+   "page": 28,
+   "mark": "g",
+   "context": "2"
+  },
+  {
+   "page": 28,
+   "mark": "g",
+   "context": "2"
+  },
+  {
+   "page": 28,
+   "mark": "m",
+   "context": "t −i"
+  },
+  {
+   "page": 29,
+   "mark": "2",
+   "context": "oflocalP"
+  },
+  {
+   "page": 29,
+   "mark": "2",
+   "context": "spectraltraceoflocalP"
+  },
+  {
+   "page": 30,
+   "mark": "b",
+   "context": "[9]M.C.N.Cheng,I.Coman,D.PassaroandG.Sgroi,QuantumModular"
+  },
+  {
+   "page": 31,
+   "mark": "2",
+   "context": "onlocalP"
+  }
+ ]
+}

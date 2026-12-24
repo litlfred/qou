@@ -33,7 +33,9 @@ set_option autoImplicit false
 
 namespace QOU.SchurWeyl.TwoRow
 
-open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.SemisimpleCriterion
+open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.UniformSplitting
+open QOU.SchurWeyl.SemisimpleCriterion hiding rep rep_σ rep_qJM repAll repAll_apply repAll_bijective
+  repAll_surjective diagAlg isUnit_coupling single_elem_mem single_elem_self_mem
 open QOU.SchurWeyl.QuantumGLRing (Tensor braidEnd rhoGL rhoGL_σ raiseEnd lowerEnd weightEnd
   weightEnd_apply cartanEnd kSl2 sl2GensEnd lagrangeDen smul_weightEnd_mem_adjoin_kSl2
   content_zero_add_content_one pow_mul_prod_kSl2)
@@ -259,39 +261,39 @@ theorem exists_isotypic (h : SeparatedUpTo (R := R) q (m + 1)) :
     ∃ Φ : (Π lam : Nat.Partition (m + 1), SeminormalGeneral.SYT (partitionShape lam) (m + 1) →
         mult (R := R) q lam) ≃ₗ[R] Tensor R 2 (m + 1),
       (∀ (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) f, act 2 m q x (Φ f) = Φ fun lam S =>
-        ∑ T, rep h (partitionShape lam) x (Pi.single T 1) S • f lam T) ∧
+        ∑ T, rep h.qIntUnits (partitionShape lam) x (Pi.single T 1) S • f lam T) ∧
       ∀ u : Module.End R (Tensor R 2 (m + 1)), (∀ x, act 2 m q x * u = u * act 2 m q x) →
         ∀ f g, (∀ lam S, (g lam S : Tensor R 2 (m + 1)) = u (f lam S)) → u (Φ f) = Φ g := by
   have hb : ∀ lam : Nat.Partition (m + 1),
       ∃ T : SeminormalGeneral.SYT (partitionShape lam) (m + 1),
-        LinearMap.range (E (wed h) (act 2 m q) lam T T) = mult q lam := by
+        LinearMap.range (E (wed h.qIntUnits) (act 2 m q) lam T T) = mult q lam := by
     intro lam
     by_cases hl : (partitionShape lam).colLen 0 ≤ 2
     · exact ⟨colTab hl, by rw [mult_eq hl]; exact range_E_cupTab h (twoRows hl)⟩
     · obtain ⟨T⟩ := nonempty_SYT lam
       refine ⟨T, ?_⟩
       rw [mult_eq_bot (by omega), LinearMap.range_eq_bot]
-      exact LinearMap.ext fun x => E_eq_zero h (by omega) T T x
+      exact LinearMap.ext fun x => E_eq_zero h.qIntUnits (by omega) T T x
   choose b hb using hb
   let e := LinearEquiv.piCongrRight fun lam : Nat.Partition (m + 1) =>
     LinearEquiv.piCongrRight fun _ : SeminormalGeneral.SYT (partitionShape lam) (m + 1) =>
       LinearEquiv.ofEq _ _ (hb lam).symm
-  refine ⟨e.trans (isotypicEquiv (wed h) (act 2 m q) b), fun x f => ?_,
+  refine ⟨e.trans (isotypicEquiv (wed h.qIntUnits) (act 2 m q) b), fun x f => ?_,
     fun u hu f g hg => ?_⟩
   swap
-  · have e1 : ∀ f, (e.trans (isotypicEquiv (wed h) (act 2 m q) b)) f
-        = ∑ lam, ∑ S, E (wed h) (act 2 m q) lam S (b lam) (f lam S) := fun f => rfl
+  · have e1 : ∀ f, (e.trans (isotypicEquiv (wed h.qIntUnits) (act 2 m q) b)) f
+        = ∑ lam, ∑ S, E (wed h.qIntUnits) (act 2 m q) lam S (b lam) (f lam S) := fun f => rfl
     rw [e1, e1, map_sum]
     refine Finset.sum_congr rfl fun lam _ => ?_
     rw [map_sum]
     refine Finset.sum_congr rfl fun S _ => ?_
     rw [hg]
-    exact (LinearMap.congr_fun (hu (unitA (wed h) lam S (b lam))) (f lam S : Tensor R 2 (m + 1))).symm
-  refine (rep_isotypicEquiv (wed h) (act 2 m q) b x (e f)).trans ?_
-  refine congrArg (isotypicEquiv (wed h) (act 2 m q) b) ?_
+    exact (LinearMap.congr_fun (hu (unitA (wed h.qIntUnits) lam S (b lam))) (f lam S : Tensor R 2 (m + 1))).symm
+  refine (rep_isotypicEquiv (wed h.qIntUnits) (act 2 m q) b x (e f)).trans ?_
+  refine congrArg (isotypicEquiv (wed h.qIntUnits) (act 2 m q) b) ?_
   funext lam S
   refine Subtype.ext ?_
-  change _ = ((∑ T, rep h (partitionShape lam) x (Pi.single T 1) S • f lam T :
+  change _ = ((∑ T, rep h.qIntUnits (partitionShape lam) x (Pi.single T 1) S • f lam T :
     mult (R := R) q lam) : Tensor R 2 (m + 1))
   simp only [AddSubmonoidClass.coe_finset_sum, Submodule.coe_smul, wed_apply]
   rfl
@@ -406,29 +408,29 @@ theorem mult_hom_eq_zero (h : SeparatedUpTo (R := R) q (m + 1))
   exact h4 mu hne.symm _ (T x).2
 
 /-- Every `H_{m+1}(q)`-stable submodule of `S_λ` is `I · S_λ` for an ideal `I` of `R`. -/
-theorem seminormal_simple (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1))
+theorem seminormal_simple (h : QIntUnits (R := R) q (m + 1)) (lam : Nat.Partition (m + 1))
     (N : Submodule R (SeminormalGeneral.SYT (partitionShape lam) (m + 1) → R))
     (hN : ∀ x, ∀ v ∈ N, rep h (partitionShape lam) x v ∈ N) :
     ∃ I : Ideal R, N = I • ⊤ := by
   refine exists_ideal_of_stable (Pi.basisFun R _) N fun f v hv => ?_
-  have e := congrFun ((heckeSplitting h).apply_symm_apply (Pi.single lam f)) lam
+  have e := congrFun ((splitting h).apply_symm_apply (Pi.single lam f)) lam
   rw [Pi.single_eq_same] at e
-  have e' : rep h (partitionShape lam) ((heckeSplitting h).symm (Pi.single lam f)) = f := e
+  have e' : rep h (partitionShape lam) ((splitting h).symm (Pi.single lam f)) = f := e
   rw [← e']
   exact hN _ v hv
 
 /-- There is no nonzero `H_{m+1}(q)`-map between different `S_λ`. -/
-theorem seminormal_hom_eq_zero (h : SeparatedUpTo (R := R) q (m + 1))
+theorem seminormal_hom_eq_zero (h : QIntUnits (R := R) q (m + 1))
     {lam mu : Nat.Partition (m + 1)} (hne : lam ≠ mu)
     (T : (SeminormalGeneral.SYT (partitionShape lam) (m + 1) → R) →ₗ[R]
       (SeminormalGeneral.SYT (partitionShape mu) (m + 1) → R))
     (hT : ∀ x v, T (rep h (partitionShape lam) x v) = rep h (partitionShape mu) x (T v)) :
     T = 0 := by
-  have e : ∀ nu, rep h (partitionShape nu) ((heckeSplitting h).symm (Pi.single lam 1))
+  have e : ∀ nu, rep h (partitionShape nu) ((splitting h).symm (Pi.single lam 1))
       = (Pi.single lam 1 : Blocks R m) nu := fun nu =>
-    congrFun ((heckeSplitting h).apply_symm_apply (Pi.single lam 1)) nu
+    congrFun ((splitting h).apply_symm_apply (Pi.single lam 1)) nu
   refine LinearMap.ext fun v => ?_
-  have h1 := hT ((heckeSplitting h).symm (Pi.single lam 1)) v
+  have h1 := hT ((splitting h).symm (Pi.single lam 1)) v
   rw [e, e, Pi.single_eq_same, Pi.single_eq_of_ne hne.symm] at h1
   exact h1
 
@@ -441,7 +443,7 @@ theorem tensor_tower_decomposition (hq : ∀ k : ℕ, 0 < k → k ≤ max (m + 1
     ∃ h : SeparatedUpTo (R := R) q (m + 1),
     -- `H_n(q)` is the product of the matrix algebras `End(S_λ)`
     (Function.Bijective fun (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m)
-        (lam : Nat.Partition (m + 1)) => rep h (partitionShape lam) x) ∧
+        (lam : Nat.Partition (m + 1)) => rep h.qIntUnits (partitionShape lam) x) ∧
     -- the action factors through the quotient `TL_n`, which is the commutant of `U_q(sl₂)`
     (Function.Surjective (heckeToTL (R := R) q m) ∧
       ∃ φ : TLFin R ((q : R) + ((q⁻¹ : Rˣ) : R)) m ≃ₐ[R] Subalgebra.centralizer R
@@ -451,7 +453,7 @@ theorem tensor_tower_decomposition (hq : ∀ k : ℕ, 0 < k → k ≤ max (m + 1
     (∃ Φ : (Π lam : Nat.Partition (m + 1), SeminormalGeneral.SYT (partitionShape lam) (m + 1) →
         mult (R := R) q lam) ≃ₗ[R] Tensor R 2 (m + 1),
       (∀ (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) f, act 2 m q x (Φ f) = Φ fun lam S =>
-        ∑ T, rep h (partitionShape lam) x (Pi.single T 1) S • f lam T) ∧
+        ∑ T, rep h.qIntUnits (partitionShape lam) x (Pi.single T 1) S • f lam T) ∧
       ∀ u ∈ slAlg (R := R) q m, ∀ f g,
         (∀ lam S, (g lam S : Tensor R 2 (m + 1)) = u (f lam S)) → u (Φ f) = Φ g) ∧
     (∀ lam : Nat.Partition (m + 1), 2 < (partitionShape lam).colLen 0 →
@@ -491,7 +493,7 @@ theorem tensor_tower_decomposition (hq : ∀ k : ℕ, 0 < k → k ≤ max (m + 1
       linear_combination (1 - (q : R) ^ 2) * this
     rw [e] at h3
     exact isUnit_of_mul_isUnit_left h3
-  exact ⟨h, repAll_bijective h, ⟨heckeToTL_surjective, tlEquivCommutant h h2, tlAct_heckeToTL⟩,
+  exact ⟨h, repAll_bijective h.qIntUnits, ⟨heckeToTL_surjective, tlEquivCommutant h h2, tlAct_heckeToTL⟩,
     (exists_isotypic h).imp fun _ hΦ => ⟨hΦ.1, fun u hu => hΦ.2 u (comm_sl hu)⟩,
     fun lam hl => mult_eq_bot hl, fun lam hl => exists_weight_basis h h2 hl,
     exists_act_mult h h2⟩

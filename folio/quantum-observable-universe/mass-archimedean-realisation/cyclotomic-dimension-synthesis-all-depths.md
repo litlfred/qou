@@ -9,4 +9,4 @@ $$
   \end{cases}
 $$
 
-This extends the count to every depth. The Tate-rationality clears the wrong-parity parts. The orbit sum handles the classical $\zeta(n)$ contributions. The counting gives these values as upper bounds; equality is Beilinson's prediction and is open.
+This extends the count to every depth. The Tate-rationality clears the wrong-parity parts. The orbit sum handles the classical $\zeta(n)$ contributions. The counting gives these values as upper bounds; equality needs that the remaining values satisfy no further $\mathbb{Q}$-linear relation, which is open. The period conjecture predicts it \cite{kontsevich1995}, and it does not follow from Borel's theorem, which gives the rank of the regulator lattice in $\mathbb{R}^{(K-1)/2}$ and not the independence of the individual coordinates.

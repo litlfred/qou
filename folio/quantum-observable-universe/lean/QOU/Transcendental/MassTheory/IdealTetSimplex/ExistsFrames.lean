@@ -39,8 +39,8 @@ theorem exists_frames {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Con
       w_pos := fun m => hw _
       vdet_ne := hdet i
       horiz := hβ i
-      face := fun k => (face_forms_dual D hC i k).1
-      pos := fun k => (face_forms_dual D hC i k).2 }
+      face := fun k => (face_forms_dual D hC.toEdgeConditions i k).1
+      pos := fun k => (face_forms_dual D hC.toEdgeConditions i k).2 }
   refine ⟨T, fun i k => ⟨(T i).scale k, (T i).scale_pos k, fun p => ?_⟩, fun i k m hm => ?_⟩
   · rw [← (T i).eval_eq, faceVal, one_mul]
   · obtain ⟨d, hd, h1, h2⟩ := hpv i k m hm

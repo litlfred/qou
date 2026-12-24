@@ -37,7 +37,7 @@ theorem placed_wandering {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.
     obtain rfl : z = ⟨y, hy⟩ := he
     exact ⟨j, hz⟩
   obtain ⟨j, hj⟩ := hsurj x hx
-  obtain ⟨St, U, hU, hxU, -, hcov, -, hcl, -⟩ := placed_tet_star D hC j x hj
+  obtain ⟨St, U, hU, hxU, -, hcov, -, hcl, -⟩ := placed_tet_star D hC.toEdgeConditions j x hj
   -- the finitely many elements that can move `U` to a set meeting `U`
   let S : Set SL2C := (fun q : TetIdx D.toGluing D.pair 0 × TetIdx D.toGluing D.pair 0 => q.2.1.2 * q.1.1.2⁻¹) ''
     ((St : Set _) ×ˢ (St : Set _))
