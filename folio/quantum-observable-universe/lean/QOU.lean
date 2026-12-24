@@ -836,6 +836,7 @@ import MathlibExt.MvPolynomialHeight
 import MathlibExt.MirrorComplex
 import MathlibExt.NegligibleMorphisms
 import MathlibExt.OfModuleAsModule
+import MathlibExt.OpenInduction
 import MathlibExt.OrthonormalExpansion
 import MathlibExt.OverlapCount
 import MathlibExt.PermutationLengthOverlap
@@ -7701,6 +7702,13 @@ import QOU.Transcendental.MathlibExt.SurfaceEulerNumber
 import QOU.Transcendental.MathlibExt.SimplexBoundarySphere
 import QOU.Transcendental.MathlibExt.SphereEuler
 import QOU.Transcendental.MathlibExt.SphereBundleEuler
+import QOU.Transcendental.MathlibExt.FibreEulerTower
+import QOU.Transcendental.MathlibExt.FibreEulerTower.EulerMul
+import QOU.Transcendental.MathlibExt.FibreEulerTower.EulerSphereBundle
+import QOU.Transcendental.MathlibExt.FibreEulerTower.EulerSphereTower
+import QOU.Transcendental.MathlibExt.FibreEulerTower.OpenInductionGtri
+import QOU.Transcendental.MathlibExt.FibreEulerTower.OpenInductionSphere
+import QOU.Transcendental.MathlibExt.BringTowerEuler
 import QOU.Transcendental.MathlibExt.SingularAffine
 import QOU.Transcendental.MathlibExt.SingularChainsBridge
 import QOU.Transcendental.MathlibExt.SingularExcision
