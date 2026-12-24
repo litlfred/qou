@@ -119,3 +119,33 @@ That is 2.7 % of a_vol, and it is larger than the whole remaining bulk residual 
 A nucleus with A ≤ 5 has no octahedron, so the choice does not touch the alpha particle. The residual is a
 diagnosis and does not choose between the readings. Deriving the vertex-by-vertex rule, or ruling it out, would
 settle a term four times the size of the remaining bulk gap.
+
+### Can the vertex-by-vertex hypothesis be derived? Which premise is missing
+
+Literature and corpus first. Three routes are on record, and none of them gives `ShellingProductWeight`:
+
+| Route | Where | What it gives for the octahedron |
+|---|---|---|
+| Kenyon ladder, the one derived ratio, continued by telescoping | `computations/probes/octahedral_weight_derivation/PREREGISTRATION.md` A3 | b √([3][5]/[7]) = 3.289 MeV. Its tetrahedron is b [3]/√[5] = 3.035, not bρ² = 3.393 |
+| Cable cut law | same, A4 | no constant factor per vertex: the ratios [2][k+1]/[k+2] increase strictly |
+| Turaev–Viro state sum | `docs/audits/2026-12-05-octahedral-turaev-viro-weight.md` | 1.7 to 3.0 tetrahedron weights, depending on the labels, in units of a 6j tetrahedron that is not the production one |
+
+A Turaev–Viro sum is invariant under Pachner moves. So it cannot charge a constant factor for each added vertex,
+which is what the shelling hypothesis does. The one state sum in the corpus therefore argues against the
+hypothesis, not for it. Even that is weak, because the labels on the edges are not yet tied to the nucleons.
+
+**The missing premise.** It sits one step earlier than the octahedron. Only the face factor ρ is derived (the
+Kenyon ratio). The tetrahedron's ρ² is an ansatz (`docs/audits/2026-12-06-binding-term-origins.md`, rows 5 and 6),
+and the only derived continuation, the Kenyon ladder, does not give it. The shelling theorem takes the
+tetrahedron's ρ² as input. A derivation of bρ⁴ would need two things:
+
+1. a reason why each vertex adds the same factor whatever it attaches to (the shelling hypothesis), and
+2. a reason why that factor is ρ for the tetrahedron, where the ladder gives [3]/(ρ√[5]) instead.
+
+Neither has a route in the corpus now. The next derivable step on record is the one the Turaev–Viro audit names:
+the rule that gives a pair of nucleons its edge labels.
+
+**Size, for scale only.** If the derived Kenyon ladder replaced both the tetrahedron and the octahedron, with the
+hinge following the tetrahedron, the volume energy would change by −0.677 MeV per nucleon. That is a
+counterfactual, not a proposal. It shows that the bulk energy depends on the undecided cell rule at five times the
+size of the remaining residual.
