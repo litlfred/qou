@@ -28,4 +28,4 @@ $$Z_q(t) = \sum_{\lambda \in \Lambda} d_\lambda(q) \cdot \exp_q(-\mu_\lambda(q) 
 
 The $q$-difference equation for $F(q)$ derives from the depth-1 Jackson equations of each mode. The net partition function satisfies a $q$-difference equation of depth $|\Lambda|$. The $c_k(q)$ are specialised at $q_0$ only at the comparison with measurement.
 
-If, at the fibre level, $Z_q$ is a Hahn--Exton $q$-Bessel function (a hypothesis, pending), then the $c_k(q)$ obey the $q$-Bessel second-order $q$-difference equation. The identification would apply at the fibre level only. Archimedean closure of $c_3$ via an aether-fixed q-Bessel is refuted. The q-Bessel object lives in the brane-tower limit.
+If, at the fibre level, $Z_q$ is a Hahn--Exton $q$-Bessel function (a hypothesis, pending), then its coefficients obey a recurrence whose coefficients depend on $k$ through $q^k$, and [no recurrence of the conjectured form](#rem:q-bessel-c-k-recurrence-cfinite). So that hypothesis is an alternative to the conjecture, not support for it. Archimedean closure of $c_3$ via an aether-fixed q-Bessel is refuted. The q-Bessel object lives in the brane-tower limit.

@@ -1,19 +1,12 @@
 *Proof sketch.*
-By Schur–Weyl duality at level $n = 3$ in three dimensions ([Schur–Weyl mass decomposition](#prop:schur-weyl-mass-decomposition)), the $\mathrm{S}_3$-module
+The three velocities span the permutation module of the sheets,
 
 $$
-  V \;:=\; \bigotimes_{k=1}^{3}\, T_{c_k}\mathbf{C}
-  \;\cong\; R\,\langle dc_1/dz,\ dc_2/dz,\ dc_3/dz\rangle
+  V \;:=\; R\,\langle dc_1/dz,\ dc_2/dz,\ dc_3/dz\rangle
+  \;\cong\; V_{(3)} \;\oplus\; V_{(2,1)},
 $$
 
-decomposes into isotypic components labelled by partitions of $3$:
-
-$$
-  V \;\cong\; V_{(3)} \;\oplus\; V_{(1,1,1)} \;\oplus\; V_{(2,1)}
-  \;=\; \mathrm{Sym}^3 \;\oplus\; \mathrm{Alt}^3 \;\oplus\; \mathrm{Std}^{\oplus 2}.
-$$
-
-The dimensions are $\dim_R V_{(3)} = 1$, $\dim_R V_{(1,1,1)} = 1$, $\dim_R V_{(2,1)} = 2$, summing to $4$. However, since $V$ is the rank-$3$ permutation representation of $\mathrm{S}_3$, $V \cong V_{(3)} \oplus V_{(2,1)}$. The rank-$1$ alternating piece sits inside the exterior cube $\Lambda^3 V$. The relevant isotype is therefore the top exterior power.
+of rank $3 = 1 + 2$, where $6$ is invertible. The sign representation does not occur in $V$ itself. It occurs in the exterior cube $\Lambda^3 V$, of rank $1$, and in the polynomial functions of the velocities, which is where the integrand lives.
 
 By the Frobenius character formula ([Frobenius universal](#thm:frobenius-codim-universal)) applied to $\mathrm{S}_3$, the projector onto the sign isotype of any $\mathrm{S}_3$-module $W$ is
 

@@ -11,6 +11,7 @@ export default proof({
   title: "Hook-weight conjecture",
   uses: ["conj:hook-weight-derivation"],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Bean qsb4: [2,2] is not a hook partition; the trace with weights w_λ is not the Markov trace at z = q^3/(q^2+1); the factor 1/2 is a convention. The character of [2,2] on a generator was given as [2]_q − 2; it is q − q^{-1}, so the reason given for the negative sign does not hold. The fit to measured masses is removed from the argument. Former text: \"Evaluated at the auxiliary loop parameter z_aux = 1/(q^{1/2}+q^{-1/2}) across Z = 1–20, adding this fourth channel shifts the mean mass-formula error from 0.074% to 0.072% (per-atom shifts: Be 0.192% → 0.108%, C 0.081% → 0.002%; at the canonical Markov parameter z = q^3/(q^2+1), the three-invariant baseline mean error across Z = 1–20 is 0.183%, see Comparison with semi-empirical mass formula).\"" },
     { kind: "status", date: "2026-12-18", body: "Sketch, not a proof (bean qou-skf0 triage, 2026-12-18). It relies on `conj:shell-transition-knot`; in addition the beta_4 scale is not derived." },
   ],
 });

@@ -135,6 +135,7 @@ export default chapter({
           blocks: [
             "skein-particle-generation-knot-particle-generation-intro",
             "knot-particle-correspondence",
+            "knot-particle-correspondence-proof",
             "knot-particle-dictionary",
             "knot-particle-dictionary-table1-data",
             "knot-particle-dictionary-table2-data",
@@ -183,6 +184,7 @@ export default chapter({
         "borromean-reidemeister-intro",
         "borromean-topological-confinement",
         "brunnian-property-of-borromean",
+        "brunnian-property-of-borromean-proof",
         "typed-crossing-operator",
         "nucleon-hecke-element",
         "colour-factor-nucleon-blind",
@@ -220,6 +222,7 @@ export default chapter({
         "confinement-level-exists",
         "confinement-level-exists-proof",
         "confinement-level-unique",
+        "confinement-level-unique-proof",
         "confinement-level-all-braids",
         "confinement-level-all-braids-proof",
         "cemetery-group",

@@ -14,34 +14,18 @@ $\mathrm{Li}_3$ values give:
 Total: $(K - 1)/2$ real parts $+$ $(K - 1)/2$ imaginary parts =
 $K - 1$ candidate generators.
 
-*Step 2 (eliminate imaginary parts via Theorem A).* By
-[Trilogarithm imaginary part at $\zeta_n$: closed form $(n - 1)(n - 2)\pi^3 / (3 n^3)$ for every root of unity](#prop:cyclotomic-trilog-imaginary-closed-form):
+*Step 2 (the imaginary parts are Tate).* For $1 \leq j \leq K - 1$ the Fourier series $\sum_{m \geq 1} \sin(m\theta)/m^3 = \pi^2\theta/6 - \pi\theta^2/4 + \theta^3/12$ on $[0, 2\pi]$, evaluated at $\theta = 2\pi j/K$, gives
 
 $$
   \mathrm{Im}\,\mathrm{Li}_3(\zeta_K^j)
   \;=\;
-  \frac{(jK - 1)(jK - 2)\,\pi^3}{3\,(jK)^3}
-  \quad \text{(?)}
+  \frac{j\,(K - j)(K - 2j)\,\pi^3}{3\,K^3},
 $$
 
-Wait — the formula applies at $\zeta_n$ with $n = K/\gcd(j, K)$.
-For prime $K$ and $1 \leq j \leq K - 1$, $\gcd(j, K) = 1$, so
-$\zeta_K^j$ is itself a primitive $K$th root. Apply Theorem A
-at $n = K$:
-
-$$
-  \mathrm{Im}\,\mathrm{Li}_3(\zeta_K^j)
-  \;=\;
-  \mathrm{sign}(\ldots) \cdot
-  \frac{(K - 1)(K - 2)\,\pi^3}{3\,K^3} \cdot (\text{sign from } j).
-$$
-
-More precisely: $\mathrm{Im}\,\mathrm{Li}_3(\zeta_K^j) = S_3(2\pi j/K)$
-where $S_3$ is bounded in magnitude by the closed-form expression
-$(K - 1)(K - 2)\pi^3/(3K^3)$ at the principal angle. By the
-multi-angle Tate-rational structure (Step 1 above), **every imaginary
-part is a $\mathbb{Q}$-linear combination of $\pi^3$** — i.e., lies in
-the 1-dim Tate-line $\pi^3 \mathbb{Q} \subset \mathcal{P}_3$.
+which at $j = 1$ is the closed form of
+[Trilogarithm imaginary part at $\zeta_n$: closed form $(n - 1)(n - 2)\pi^3 / (3 n^3)$ for every root of unity](#prop:cyclotomic-trilog-imaginary-closed-form).
+So **every imaginary part is a rational multiple of $\pi^3$**: it lies in
+the one-dimensional Tate line $\pi^3 \mathbb{Q} \subset \mathcal{P}_3$.
 
 Under the Beilinson regulator quotient $\mathcal{P}_3 \to \mathcal{P}_3 / \mathrm{Tate}$,
 **all $(K - 1)/2$ imaginary parts collapse to zero**. They contribute
@@ -79,48 +63,33 @@ $$
 
 $\square$
 
-**Lower bound — conditional on Beilinson**
+**Lower bound (open)**
 
-**Claim.** $\dim_{\mathbb{Q}} \mathcal{V}_K \geq (K - 3)/2$, conditional
-on Beilinson's conjecture at $\mathbb{Q}(\zeta_K)$.
-
-**Argument.** Borel's theorem:
-for prime $K$, $\mathbb{Q}(\zeta_K)$ is totally complex with $r_2 = (K - 1)/2$.
-For $n = 3$ (odd):
+For prime $K$ the field $\mathbb{Q}(\zeta_K)$ is totally complex with
+$r_2 = (K - 1)/2$, and Borel's theorem gives
 
 $$
   \dim_{\mathbb{Q}} K_5^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q}
   \;=\;
-  r_2 \;=\; \frac{K - 1}{2}.
+  r_2 \;=\; \frac{K - 1}{2},
 $$
 
-This $\frac{K - 1}{2}$-dim space includes the $\zeta(3)$-line
-(rank 1, traces from $K_5(\mathbb{Z}) \otimes \mathbb{Q}$); modding out
-gives a Borel-predicted **$(K - 3)/2$**-dim "genuinely-new"
-component.
+one dimension of which, from $K_5(\mathbb{Z}) \otimes \mathbb{Q}$, is the
+$\zeta(3)$-line. The remaining $(K - 3)/2$ is the number in the conjecture.
+This does not prove the lower bound. The regulator sends a class to the
+vector of its values at all the complex places, and Borel's theorem says
+that these vectors span $\mathbb{R}^{r_2}$. The conjecture is about the
+values at one place, as real numbers, and says that they satisfy no further
+$\mathbb{Q}$-linear relation. The period conjecture predicts this.
 
-Beilinson's conjecture at $\mathbb{Q}(\zeta_K)$ asserts that the
-Beilinson regulator image saturates this Borel rank — i.e., the
-$(K - 3)/2$ genuinely-new dimensions are *all realised* in
-$\mathcal{V}_K$. Combined with the upper bound:
-
-$$
-  \dim_{\mathbb{Q}} \mathcal{V}_K \;=\; \frac{K - 3}{2}
-  \quad \text{(conditional on Beilinson).}
-$$
-
-**canonical PSLQ certification at $K = 5, 7$**
-
-the canonical formalism:
+**Integer-relation search at $K = 5, 7$**
 
 See [Table 1](#tbl:cyclotomic-depth3-dimension-synthesis-table1-data).
 
-The $K = 7$ certificate verifies the dimension prediction one prime
-beyond the Bring-natural $K = 5$ case.
+The search finds no integer relation with coefficients up to the bound in the
+table, which is what the conjecture predicts. It is evidence and not a proof:
+a relation with larger coefficients is not excluded.
 
 **Predictions at higher primes**
 
 See [Table 2](#tbl:cyclotomic-depth3-dimension-synthesis-table2-data).
-
-Extending the PSLQ certificate to $K \geq 11$ is straightforward (the
-same formalism works); each test takes ~30 seconds at 50 dps.

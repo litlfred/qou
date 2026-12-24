@@ -27,13 +27,13 @@ open QOU.Core.TetFaceCorners
 
 /-- **The faces of the developed tetrahedra through a point of `ℍ³`**: a tetrahedron has a face away from the point besides
 any given one, and crossing a face through the point carries the faces through the point to faces through the point. -/
-theorem faces_through_point {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions) {y : Fin 3 → ℝ}
+theorem faces_through_point {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.EdgeConditions) {y : Fin 3 → ℝ}
     (hy : y ∈ upperHalf) :
     (∀ (t : Fin n × SL2C) (m : Fin 4), ∃ k, k ≠ m ∧ 0 < faceVal D y t k) ∧
       ∀ (t : Fin n × SL2C) (k l : Fin 4), k ≠ l → faceVal D y t k = 0 → faceVal D y t l = 0 →
         faceVal D y ((D.partner t.1 k).1, t.2 * (D.pair t.1 k)⁻¹) (D.perm t.1 k l) = 0 := by
   have hwf := hC.wellFormed
-  obtain ⟨⟨ψ, hψ0, hpvψ⟩, hform, hdet⟩ := D.placed_link_data hC
+  obtain ⟨hpv0, hform, hdet⟩ := D.placed_vertex_data hC
   have hβ : ∀ i k, Horiz (D.stdForms i k).β := fun i k => horiz_tetForms_β _ _ _ k
   have hlin0 : ∀ (H : SL2C) i m, linSL H (D.vtx (i, m)) ≠ 0 := by
     intro H i m h0
@@ -106,7 +106,7 @@ theorem faces_through_point {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
     have hcar : ∀ x, x ≠ k → ∃ e : ℂ, e ≠ 0 ∧
         linSL (A * t'.2) (D.vtx (t'.1, D.perm t.1 k x)) = e • linSL (A * t.2) (D.vtx (t.1, x)) := by
       intro x hx
-      obtain ⟨e, he, h1, -⟩ := hpvψ t.1 k x hx
+      obtain ⟨e, he, h1, -⟩ := hpv0 t.1 k x hx
       refine ⟨e⁻¹, inv_ne_zero he, ?_⟩
       have h2 : D.vtx (t'.1, D.perm t.1 k x) = e⁻¹ • linSL (D.pair t.1 k) (D.vtx (t.1, x)) := by
         rw [h1, smul_smul, inv_mul_cancel₀ he, one_smul]
