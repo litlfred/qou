@@ -16,6 +16,6 @@ namespace QOU.MassTheory
 /-- The geometric mean never exceeds the max, at `ℝ`. -/
 theorem sqrt_mul_le_max {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     Real.sqrt (x * y) ≤ max x y :=
-  le_max_of_sq_eq_mul hx hy (Real.sqrt_nonneg _) (Real.sq_sqrt (mul_nonneg hx hy))
+  le_max_of_sq_eq_mul hx hy (Real.sq_sqrt (mul_nonneg hx hy))
 
 end QOU.MassTheory

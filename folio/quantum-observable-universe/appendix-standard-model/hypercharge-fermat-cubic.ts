@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.StandardModel.AnomalyFreeHypercharge.gaugeAnomalyFree_iff_rat" },
   uses: ["conj:sm-hypercharge-invariant"],
   cites: ["lohitsiri-tong2020-hypercharge-flt", "geng-marshak1989", "minahan-ramond-warner1990"],
-  tags: ["appendix", "standard-model", "hypercharge", "anomaly", "number-theory"],
+  tags: ["appendix", "standard-model", "hypercharge", "anomaly", "number-theory", "key-result"],
   proofs: ["prf:hypercharge-fermat-cubic"],
   authorNotes: [
     {

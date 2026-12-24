@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T15:56:21.192515+00:00",
-  "commitSha": "90fc6f76a00660d6b13f7d9e3db7939d6404b8a4",
+  "computedAt": "2026-12-19T16:31:37.038258+00:00",
+  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
   "assertions": [
     {
       "name": "no_missing_provenance",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "witness-provenance-audit",
   "scriptFile": "witness_provenance_audit.py",
   "scriptHash": "b84ce2008b2c",
-  "scriptCommitSha": "842a23229e0b89d15b30dec4f449800d9d47fb28",
+  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,12 +27,11 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -57,14 +56,14 @@
   },
   "data": {
     "counts": {
-      "total_scanned": 4624,
+      "total_scanned": 4625,
       "prov_ok": 3735,
       "prov_audit_exempt": 105,
-      "prov_exempt_no_reader": 699,
+      "prov_exempt_no_reader": 700,
       "prov_exempt_acknowledged": 0,
       "prov_missing": 85,
       "prov_parse_error": 0,
-      "completeness_ratio": "0.981617647058823529411764705882352941176470588235294117647059"
+      "completeness_ratio": "0.981621621621621621621621621621621621621621621621621621621622"
     },
     "by_verdict": {
       "PROV_OK": [
@@ -19519,6 +19518,14 @@
           "witness": "pressure-radius-growth.witness.json",
           "missing_fields": [
             "engine",
+            "commitSha"
+          ]
+        },
+        {
+          "witness": "q-dirac-curvature-twist-defect.witness.json",
+          "missing_fields": [
+            "engine",
+            "scriptFile",
             "commitSha"
           ]
         },

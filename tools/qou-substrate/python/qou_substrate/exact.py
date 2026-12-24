@@ -230,7 +230,9 @@ def to_fraction(x) -> Fraction:
 
         if isinstance(x, _mp.mpf):
             sign, m, e, _bc = x._mpf_
-            v = Fraction(m) * (Fraction(2) ** e)
+            # int(): mpmath on the gmpy2 backend hands back a gmpy2.mpz
+            # mantissa, which fmpq refuses downstream (bean qou-1qsw).
+            v = Fraction(int(m)) * (Fraction(2) ** int(e))
             return -v if sign else v
     except ImportError:
         pass

@@ -1,5 +1,6 @@
-import QOU.MassTheory.RacahSchultenGordonRing
+import Mathlib.Algebra.Polynomial.Laurent
 import MathlibExt.QuantumSixJ.Racah
+import QOU.MassTheory.RacahSchultenGordon
 
 /-!
 # The balanced Racah sum is the loop-variable Racah sum at `δ = q + q⁻¹`
@@ -27,7 +28,78 @@ set_option autoImplicit false
 
 namespace QOU.MassTheory.RacahSchultenGordon
 
-open Finset MathlibExt.QuantumSixJ
+open Finset LaurentPolynomial MathlibExt.QuantumSixJ
+
+/-! ## Ring maps and the generic unit -/
+
+section Map
+
+variable {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (q : Rˣ)
+
+/-- The image unit `f q`. -/
+abbrev mapU : Sˣ := Units.map (f : R →* S) q
+
+theorem map_qintB : ∀ n, f (qintB q n) = qintB (mapU f q) n
+  | 0 => by simp [qintB]
+  | n + 1 => by
+    simp only [qintB, map_add, map_mul, map_pow, map_qintB n, mapU, Units.coe_map,
+      Units.coe_map_inv, MonoidHom.coe_coe]
+
+theorem map_qfactB : ∀ n, f (qfactB q n) = qfactB (mapU f q) n
+  | 0 => by simp [qfactB]
+  | n + 1 => by rw [qfactB_succ, qfactB_succ, map_mul, map_qintB, map_qfactB n]
+
+theorem map_gaussB : ∀ a b, f (gaussB q a b) = gaussB (mapU f q) a b
+  | 0, _ => by simp [gaussB]
+  | _ + 1, 0 => by simp [gaussB]
+  | a + 1, b + 1 => by
+    simp only [gaussB, map_add, map_mul, map_pow, map_gaussB a (b + 1), map_gaussB (a + 1) b,
+      mapU, Units.coe_map, Units.coe_map_inv, MonoidHom.coe_coe]
+
+theorem map_qmultB : ∀ ps : List ℕ, f (qmultB q ps) = qmultB (mapU f q) ps
+  | [] => by simp [qmultB]
+  | p :: ps => by simp only [qmultB, map_mul, map_gaussB, map_qmultB ps]
+
+end Map
+
+section Generic
+
+/-- The generic unit `T ∈ ℤ[T, T⁻¹]`. -/
+noncomputable def genT : (LaurentPolynomial ℤ)ˣ := (isUnit_T 1).unit
+
+/-- Evaluation `ℤ[T, T⁻¹] → R`, `T ↦ q`. -/
+noncomputable abbrev evalAt {R : Type*} [CommRing R] (q : Rˣ) : LaurentPolynomial ℤ →+* R :=
+  LaurentPolynomial.eval₂ (Int.castRingHom R) q
+
+theorem mapU_evalAt_genT {R : Type*} [CommRing R] (q : Rˣ) : mapU (evalAt q) genT = q := by
+  ext
+  simp [mapU, genT, evalAt]
+
+/-- At `q = 2 ∈ ℚ`, every `[n]`, `n ≥ 1`, is positive. -/
+private theorem qintB_two_pos : ∀ n, 0 < n → 0 < qintB (Units.mk0 (2 : ℚ) two_ne_zero) n
+  | 0, h => absurd h (lt_irrefl 0)
+  | n + 1, _ => by
+    have h0 : ∀ m, 0 ≤ qintB (Units.mk0 (2 : ℚ) two_ne_zero) m := by
+      intro m
+      induction m with
+      | zero => simp [qintB]
+      | succ m ih =>
+        simp only [qintB, Units.val_mk0, Units.val_inv_eq_inv_val]
+        positivity
+    simp only [qintB, Units.val_mk0, Units.val_inv_eq_inv_val]
+    have := h0 n
+    positivity
+
+/-- The generic `[n]_T`, `n ≥ 1`, is non-zero. -/
+theorem qintB_genT_ne_zero (n : ℕ) (hn : 0 < n) : qintB genT n ≠ 0 := by
+  intro h
+  have h2 := congrArg (evalAt (Units.mk0 (2 : ℚ) two_ne_zero)) h
+  rw [map_qintB, mapU_evalAt_genT, map_zero] at h2
+  exact (qintB_two_pos n hn).ne' h2
+
+end Generic
+
+/-! ## The comparison -/
 
 variable {R : Type*} [CommRing R]
 

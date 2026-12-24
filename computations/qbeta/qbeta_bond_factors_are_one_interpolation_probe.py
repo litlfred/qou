@@ -66,7 +66,6 @@ from __future__ import annotations
 import sympy as sp
 from mpmath import mp, mpf
 
-mp.dps = 60
 
 _q = sp.symbols("q", positive=True)
 
@@ -96,6 +95,11 @@ def bond(t):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
 
     print("1. THE THREE BOND CONSTANTS AGAINST b(t) = z - h*t  (symbolic over q)")

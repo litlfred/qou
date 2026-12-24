@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-2305.18229v1/blocks/prose-sec-019",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "The Hydrogenlike Atom in Quantum Mechanics; Eigenstates of the Inverse of the Coupling Constant",
+  "pageStart": 26,
+  "pageEnd": 27,
+  "text": "../sections/sec-019-the-hydrogenlike-atom-in-quantum-mechanics-eigen.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2305.18229v1",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2305.18229v1",
+  "provenance": "ingested"
+}

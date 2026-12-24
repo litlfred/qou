@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-max-plus-composition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:max-plus-composition",
+  "kind": "proof",
+  "title": "Proof that the degree turns composition into max-plus composition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-max-plus-composition",
+    "papers/quantum-observable-universe/blocks/lem-degree-max-plus-homomorphism"
+  ],
+  "text": "max-plus-composition-proof.md",
+  "provenance": "authored"
+}

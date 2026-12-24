@@ -91,6 +91,9 @@ positions rather than labels. `hopf_C` would fail at `0` or `1`. Axioms: see §6
 **Scope limits, stated plainly.**
 - Component linking for **non-pure** braids is not treated. That needs a sum over
   closure cycles plus conjugation (Markov I) invariance, and neither is proved here.
+  (Update 2026-12-22: both Markov moves are now proved, in
+  `HeckeTemperleyLieb/VortexLinkMarkov.lean` (`markovI_conj`) and
+  `HeckeTemperleyLieb/VortexLinkMarkovII.lean` (`markovII`, `markovII_self`).)
 - The diagonal (self-helicity, `Wr + Tw`) is not treated. It lives in the content
   sibling `fluid-dynamics/helicity-conservation.lean`, with CWF as a hypothesis.
 - Nothing here touches the PDE. The step from (F1) to "a smooth Euler flow realises
@@ -141,6 +144,9 @@ positions rather than labels. `hopf_C` would fail at `0` or `1`. Axioms: see §6
 
 1. Prove Markov-I invariance and the component-linking sum for non-pure braids. This
    makes `lk` a genuine link invariant of the closure, not just of pure braids.
+   **Done**, with Markov II as well (2026-12-22): the sum over two different components
+   is unchanged by both moves. That these moves generate isotopy of closed braids is
+   Markov's theorem, which stays cited.
 2. If wanted, state the viscous inequality of §4 as a Lean lemma over abstract
    `ℝ`-valued functions (FTC + Cauchy–Schwarz hypothesis). It is cheap and honest,
    but it is a bookkeeping identity, not NS content.

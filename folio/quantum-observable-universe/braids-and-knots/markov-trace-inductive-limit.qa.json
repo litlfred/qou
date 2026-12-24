@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ed383d63bb5c",
+          "ts": "2c7b1abb19ae",
+          "lean": "bf7de7db6449",
+          "lean_statement": "5cd98e7fd588"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:16:05.856Z",
+        "reviewed_sha": "5a90f8489ace1c74ee4cb9b74887a50fc132286d",
+        "evidence": "Read against the Lean: IsLimitTrace / existsUnique_limitTrace; deltaQ, ker_deltaQ_of_field, deltaQ_surjective, existsUnique_trace_eq_of_field. Hypotheses and conclusions agree."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:16:05.856Z"
+}

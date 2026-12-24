@@ -17,14 +17,17 @@ $$
   \beta_{T_{3,5}} =  (\sigma_1 \sigma_2)^5
 $$
 
-This word has $10$ crossings. In the Iwahori–Hecke algebra $H_3(q)$, the Hecke reduction of $(\sigma_1 \sigma_2)^5$ eliminates squares via $T^2 = (q - q^{-1})T + 1$. This produces a polynomial in the reduced basis of $H_3(q)$. The Markov trace of this polynomial is the weak vertex form factor:
+This word has $10$ crossings. In the Iwahori–Hecke algebra $H_3(q)$, the Hecke reduction of $(\sigma_1 \sigma_2)^5$ eliminates squares via $T^2 = (q - q^{-1})T + 1$. This produces a polynomial in the reduced basis of $H_3(q)$. Under the Markov parameter $z = q^3/(q^2 + 1)$ (with weights $y_{(3)} = (q^4 + 1)/(q^2 + 1)^2$, $y_{(2,1)} = q^2/(q^2 + 1)^2$, $y_{(1,1,1)} = 0$, and irreducible characters $\chi_{(3)} = q^{10}$, $\chi_{(2,1)} = -1$), the Markov trace of this polynomial is the rational weak vertex form factor:
 
 $$
   \mathcal{W}(q)
    := 
   \mathrm{tr}_{\mathrm{Markov}}\bigl((\sigma_1 \sigma_2)^5\bigr)
-   \in  \mathbb{Z}[q^{\pm 1/2}]
+   = \frac{q^2(q^{12} + q^8 - 1)}{(q^2 + 1)^2}
+   \in \mathbb{Z}\bigl[q^{\pm 1}, (q^2 + 1)^{-1}\bigr] .
 $$
+
+Because the denominator $(q^2 + 1)^2$ is not a monomial in $q$, $\mathcal{W}(q)$ does not lie in $\mathbb{Z}[q^{\pm 1/2}]$.
 
 The single-crossing Skein amplitude $s = q^{1/2} - q^{-1/2}$ appears as the coupling at each crossing of the $T_{3,5}$ braid. The full vertex factor is the Markov trace $\mathcal{W}(q)$ of all $10$ crossings, not $s^2$.
 

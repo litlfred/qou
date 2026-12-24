@@ -79,8 +79,7 @@ import unicodedata
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(REPO, "library")
-PRODUCER = os.path.join(os.path.dirname(REPO), "folio-assistant",
-                        "scripts", "pdf-structure.py")
+PRODUCER = os.path.join(REPO, "cat-harness-tools", "scripts", "pdf-structure.py")
 
 # `title_lines` matters as much as `title`: it is what lets a consumer
 # split a byline off, and omitting it here silently withheld the fix
@@ -176,7 +175,7 @@ def main() -> int:
 
     if not os.path.exists(PRODUCER):
         sys.exit(f"producer not found: {PRODUCER}\n"
-                 "run scripts/setup-folio-assistant.sh first")
+                 "mount the platform first: bash .github/mount-from-lock.sh")
 
     docs = sorted(os.listdir(LIB))
     if args.only:

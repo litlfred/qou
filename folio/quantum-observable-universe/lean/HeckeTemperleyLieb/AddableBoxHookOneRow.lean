@@ -31,13 +31,8 @@ So the one-row (B) is already corpus infrastructure; `oneRow_addable_hook_recurr
 direct proof, recorded as the base case and as documentation that the small-row cases are not the
 open content.
 
-**What is NOT here (honest scope, bean `qou-ognw`).** The `≥2`-row cases of (B) do **not** reduce to
-`qBracket_add`: adding the *new-row* box to a two-row `μ=(a,b)` produces a **three-row** `(a,b,1)`
-shape, so even two-row (B) needs a three-row hook product. The general (B) is a q-hook-length-formula
-identity; the clean route is the **content / partial-fraction** expansion (the addable- and
-removable-box contents of `μ` interlace, and (B) is the residue identity over the content variable —
-`QOU.SchurWeyl.QJucysMurphyEigen` gives the contents as q-JM eigenvalues). That is a genuine
-multi-lemma formalisation, tracked in `qou-ognw`; this file lands only the one-row brick.
+**The general case.** Identity (B) for every Young diagram is `HookProductAddBox.sum_balanced` in
+`BraidKnotOctonion/HookProductAddBox.lean`, proved from the branching rule of the Wenzl weights.
 
 Base ring: generic `[Field R]` with the standard non-degeneracy `q ≠ 0`, `q − q⁻¹ ≠ 0` (§7c —
 purely algebraic, no ordering).

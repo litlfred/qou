@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T21:23:53.915357+00:00",
-  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:03:36.300514+00:00",
+  "commitSha": "e80f10c18ddf6c0c45324a6c288e550ec37665ec",
   "assertions": [
     {
       "name": "kernel_square_law_inverse",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 16,
   "computation": "wlambda-covariance-kernel-square-law-inverse",
   "scriptFile": "wlambda_covariance_kernel_square_law_inverse.py",
-  "scriptHash": "cfed2d881fc7",
-  "scriptCommitSha": "c90ec094e487f351b8b1e62045336e79320204d0",
+  "scriptHash": "77cb739a4630",
+  "scriptCommitSha": "e80f10c18ddf6c0c45324a6c288e550ec37665ec",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,7 +26,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

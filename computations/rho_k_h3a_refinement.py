@@ -165,22 +165,22 @@ def chi_numeric(shape, crossings, q_mp):
 # Worker for multiprocessing — top-level so Pool can pickle it.
 def _per_partition_numeric(args):
     lam, crossings, q_str_50dps, dps = args
-    mp.mp.dps = dps
-    q_mp = mp.mpf(q_str_50dps)
-    chi = chi_numeric(lam, crossings, q_mp)
-    # str(mpf) truncates to ~16 digits (Python repr); use nstr for full dps.
-    return lam, mp.nstr(chi, dps, strip_zeros=False)
+    with mp.workdps(max(dps, mp.mp.dps)):
+        q_mp = mp.mpf(q_str_50dps)
+        chi = chi_numeric(lam, crossings, q_mp)
+        # str(mpf) truncates to ~16 digits (Python repr); use nstr for full dps.
+        return lam, mp.nstr(chi, dps, strip_zeros=False)
 
 
 def _per_partition_symbolic(args):
     lam, crossings, q_str_50dps, dps = args
-    mp.mp.dps = dps
-    chi_sym = chi_lambda_symbolic(lam, crossings)
-    sub = chi_sym.subs(Q_SYM, sp.sympify(q_str_50dps))
-    return lam, str(sub.evalf(dps))
+    with mp.workdps(max(dps, mp.mp.dps)):
+        chi_sym = chi_lambda_symbolic(lam, crossings)
+        sub = chi_sym.subs(Q_SYM, sp.sympify(q_str_50dps))
+        return lam, str(sub.evalf(dps))
 
 # ── Calibration anchors (CODATA) — centralised in codata_constants ──
-from codata_constants import M_E_MEV, M_P_MEV, M_N_MEV, M_D_MEV  # noqa: E402
+from codata_constants import M_E_MEV, M_P_MEV_VALIDATION as M_P_MEV, M_N_MEV_VALIDATION as M_N_MEV, M_D_MEV_VALIDATION as M_D_MEV  # noqa: E402  validation-only masses (qdzu)
 from experimental_constants import m_n_derived_3input  # noqa: E402
 
 # ── Deuteron braid word (3A=6 strands) ─────────────────────────

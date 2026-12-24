@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L296",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L296"
+      "ref": "docs/coordination/owner-rulings.md#L493",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L493"
     }
   ],
   "effects": [
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 296"
+      "note": "from owner-rulings.md line 493"
     }
   ],
   "summary": "Clearing unlabelled q0 witnesses: re-run, never hand-label; repair broken producers rather than retire them",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L296",
+  "targetLabel": "docs/coordination/owner-rulings.md#L493",
   "tags": {
     "roles": [
       "adjudicator",

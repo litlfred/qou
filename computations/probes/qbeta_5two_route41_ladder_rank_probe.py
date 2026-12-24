@@ -61,7 +61,7 @@ from fractions import Fraction as Fr
 from itertools import product
 
 import sympy as sp
-from mpmath import arg, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog, polyroots, quad
+from mpmath import arg, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog, quad
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -69,6 +69,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 x = sp.symbols('x')
@@ -230,7 +231,7 @@ def galois_sum_li2(co):
 def main() -> int:
     set_compute_dps(85)
     gates = []
-    rc = polyroots([1, 1, 0, -1], maxsteps=500, extraprec=1500)
+    rc = certified_poly_roots([1, 1, 0, -1])
 
     # ---- G1: the pentagon form, and the wrong form failing -------------------
     pts = [(mpf(3) / 10, mpf(4) / 10), (mpf(1) / 7, mpf(2) / 9), (mpf(3) / 5, mpf(1) / 4)]
@@ -260,7 +261,7 @@ def main() -> int:
     for co in [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 2, -3), (2, -1, 5), (-3, 1, 1), (7, -2, 4)]:
         worst_cubic = max(worst_cubic,
                           fabs(sum(BW(co[0] + co[1] * r + co[2] * r ** 2) for r in rc)))
-    rq = polyroots([1, 0, 0, -1, -1], maxsteps=500, extraprec=1500)
+    rq = certified_poly_roots([1, 0, 0, -1, -1])
     worst_quartic = mpf(0)
     for co in [(0, 1, 0, 0), (1, 2, -3, 1), (2, -1, 5, 0)]:
         worst_quartic = max(worst_quartic, fabs(sum(

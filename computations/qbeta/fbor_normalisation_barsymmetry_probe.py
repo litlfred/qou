@@ -106,7 +106,7 @@ def main() -> int:
     cur_mu = VOL41 / ((Q0 - 1) / Q0) ** 2
     cur_err = (cur_mu / target_mu - 1) * mp.mpf(10) ** 9
 
-    q_sym = mp.findroot(lambda q: m_p_barsym(q) - M_P_MEV_VALIDATION,
+    q_sym = mp.findroot(lambda q: m_p_barsym(q) - M_P_MEV_VALIDATION,  # measured-inverse: target is the measured proton mass
                         (mp.mpf("1.10"), mp.mpf("1.15")),
                         solver="bisect", tol=mp.mpf("1e-40"))
     sym_mu = VOL41 / (q_sym - 2 + 1 / q_sym)

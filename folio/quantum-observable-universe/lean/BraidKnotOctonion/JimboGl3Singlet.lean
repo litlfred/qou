@@ -14,9 +14,9 @@ over `ℚ(q)`, i.e. at generic `q`), with no numerical input.
 
 **Conventions** (the ones `computations/probes/hopf_colour_singlet/singlet_eigen_probe.py` uses).
 Tensors in `V^{⊗2}` and `V^{⊗3}` are functions on index tuples. Jimbo's braiding is
-`Ř(e_x ⊗ e_x) = q·e_x ⊗ e_x`, and for `x ≠ y`, `Ř(e_x ⊗ e_y) = e_y ⊗ e_x + [x > y](q − q⁻¹)·e_x ⊗ e_y`.
-`U_q(gl₃)` acts on `V` by `E_i = e_{i,i+1}`, `F_i = e_{i+1,i}`, `K_i = q^{e_{ii} − e_{i+1,i+1}}`,
-`L_j = q^{e_{jj}}`, with coproduct `Δ E = E ⊗ K + 1 ⊗ E`, `Δ F = F ⊗ 1 + K⁻¹ ⊗ F`,
+`Ř(e_x ⊗ e_x) = q·e_x ⊗ e_x`, and for `x ≠ y`, `Ř(e_x ⊗ e_y) = e_y ⊗ e_x + [x > y](q − q⁻¹)·e_x ⊗
+e_y`. `U_q(gl₃)` acts on `V` by `E_i = e_{i,i+1}`, `F_i = e_{i+1,i}`, `K_i = q^{e_{ii} −
+e_{i+1,i+1}}`, `L_j = q^{e_{jj}}`, with coproduct `Δ E = E ⊗ K + 1 ⊗ E`, `Δ F = F ⊗ 1 + K⁻¹ ⊗ F`,
 `Δ L = L ⊗ L` (iterated coassociatively on `V^{⊗3}`).
 
 **Proved here.**
@@ -27,16 +27,17 @@ Tensors in `V^{⊗2}` and `V^{⊗3}` are functions on index tuples. Jimbo's brai
 * `R12_eps`, `R23_eps`: both braid generators act on the `q`-antisymmetric vector `ε_q` by `−q⁻¹`.
   This is the "`Ř` acts on `ε` by `−q⁻¹`" input.
   Everything up to `singlet_unique` holds over any commutative ring with `q` a unit
-  (`q⁻¹ = Ring.inverse q`); only the bundle below is stated over a field.
+  (`q⁻¹ = Ring.inverse q`).
 * `E_eps`, `F_eps`, `L_eps`: `Δ²E_i ε_q = 0`, `Δ²F_i ε_q = 0`, `Δ²L_j ε_q = q·ε_q`. So the line
   `K·ε_q` is a `U_q(gl₃)`-submodule (the `q`-determinant), and on it `U_q(sl₃)` acts trivially.
 * `singlet_unique`: if `q` and `q² + 1` are units, every `w` with `Ř₁₂ w = −q⁻¹ w` and
   `Ř₂₃ w = −q⁻¹ w` is a multiple of `ε_q`. So the colour singlet is one-dimensional.
 
 **Bundle.** `colour_singlet_flavour_generator` conjoins the above with the sector identity and
-the trace scaling of `HopfColourTensorBraid` (`singlet_sector`, `trace_word_scale`): the statement of
-`prop:colour-singlet-flavour-generator`. NOT proved: the braiding on `(K³)^{⊗n}` for `n ≥ 4`, and
-that the joint kernel of `Δ²E_i`, `Δ²F_i` in `V^{⊗3}` is the line `K·ε_q` (for generic `q`).
+the trace scaling of `HopfColourTensorBraid` (`singlet_sector`, `trace_word_scale`): the statement
+of `prop:colour-singlet-flavour-generator`. Not here: the braiding on `(K³)^{⊗n}` for `n ≥ 4`
+(`JimboCoproductCommute`, in the reversed colour order, over a commutative ring), and that the joint
+kernel of `Δ²E_i`, `Δ²F_i` in `V^{⊗3}` is the line `K·ε_q` (`JimboGl3Invariants`).
 
 What is **not** claimed: anything about flavour, masses or measurement. Those enter downstream
 of `HopfColourTensorBraid`, never here.
@@ -311,23 +312,18 @@ theorem singlet_unique (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (w : T3
   fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [eps, z12, z23, z010, z020, z121, z101,
     z202, z212, p102, p021, p120, p201, p210] <;> ring
 
-end RingLevel
-
-section FieldLevel
-
-variable [Field K]
-
 open QOU.Braiding.HopfColourTensorBraid in
-/-- **`prop:colour-singlet-flavour-generator`, bundled.** Over a field `K` with `q ≠ 0` and
-`q² + 1 ≠ 0`: (1) Jimbo's `Ř` is Hecke on `V ⊗ V`, satisfies the braid relation on `V^{⊗3}`, and
-commutes with `Δ E_i`, `Δ F_i`, `Δ L_j`; (2) `ε_q` spans a line killed by `Δ²E_i`, `Δ²F_i`, on which
-`Δ²L_j` acts by `q` and both braid generators by `−q⁻¹`, and every joint `−q⁻¹`-eigenvector of
-`Ř₁₂`, `Ř₂₃` lies on it; (3) in any `K`-algebra, `X = (−q⁻¹)·b` is Hecke at `(X + 1)(X − q⁻²) = 0`
-and `(−q)·X = b`; (4) scaling the generators by `−q⁻¹` multiplies every linear functional on a
-braid word by `(−q⁻¹)^{e(w)}`, and the rescaled generators `(−q)(−q⁻¹)·g` give the unscaled value. -/
-theorem colour_singlet_flavour_generator (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+/-- **`prop:colour-singlet-flavour-generator`, bundled.** Over a commutative ring `K` in which `q`
+and `q² + 1` are units, with `q⁻¹ = Ring.inverse q`: (1) Jimbo's `Ř` is Hecke on `V ⊗ V`, satisfies
+the braid relation on `V^{⊗3}`, and commutes with `Δ E_i`, `Δ F_i`, `Δ L_j`; (2) `ε_q` spans a line
+killed by `Δ²E_i`, `Δ²F_i`, on which `Δ²L_j` acts by `q` and both braid generators by `−q⁻¹`, and
+every joint `−q⁻¹`-eigenvector of `Ř₁₂`, `Ř₂₃` lies on it; (3) in any `K`-algebra, `X = (−q⁻¹)·b` is
+Hecke at `(X + 1)(X − q⁻²) = 0` and `(−q)·X = b`; (4) scaling the generators by `−q⁻¹` multiplies
+every linear functional on a braid word by `(−q⁻¹)^{e(w)}`, and the rescaled generators
+`(−q)(−q⁻¹)·g` give the unscaled value. -/
+theorem colour_singlet_flavour_generator (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
     -- (1)
-    ((∀ v : T2 K, R q (R q v) = fun a b => (q - q⁻¹) * R q v a b + v a b) ∧
+    ((∀ v : T2 K, R q (R q v) = fun a b => (q - Ring.inverse q) * R q v a b + v a b) ∧
       (∀ w : T3 K, R12 q (R23 q (R12 q w)) = R23 q (R12 q (R23 q w))) ∧
       (∀ (i : Fin 2) (v : T2 K), R q (DE q i v) = DE q i (R q v)) ∧
       (∀ (i : Fin 2) (v : T2 K), R q (DF q i v) = DF q i (R q v)) ∧
@@ -335,51 +331,38 @@ theorem colour_singlet_flavour_generator (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 
     -- (2)
     ((∀ i : Fin 2, DE3 q i (eps q) = 0) ∧ (∀ i : Fin 2, DF3 q i (eps q) = 0) ∧
       (∀ j : Fin 3, DL3 q j (eps q) = fun a b c => q * eps q a b c) ∧
-      R12 q (eps q) = (fun a b c => -q⁻¹ * eps q a b c) ∧
-      R23 q (eps q) = (fun a b c => -q⁻¹ * eps q a b c) ∧
-      (∀ w : T3 K, R12 q w = (fun a b c => -q⁻¹ * w a b c) →
-        R23 q w = (fun a b c => -q⁻¹ * w a b c) → w = fun a b c => w 0 1 2 * eps q a b c)) ∧
+      R12 q (eps q) = (fun a b c => -Ring.inverse q * eps q a b c) ∧
+      R23 q (eps q) = (fun a b c => -Ring.inverse q * eps q a b c) ∧
+      (∀ w : T3 K, R12 q w = (fun a b c => -Ring.inverse q * w a b c) →
+        R23 q w = (fun a b c => -Ring.inverse q * w a b c) →
+        w = fun a b c => w 0 1 2 * eps q a b c)) ∧
     -- (3)
-    (∀ (A : Type) [Ring A] [Algebra K A] (b : A),
-      (b - algebraMap K A q) * (b + algebraMap K A q⁻¹) = 0 →
-      (algebraMap K A (-q⁻¹) * b + 1) * (algebraMap K A (-q⁻¹) * b - algebraMap K A (q⁻¹ ^ 2))
-          = 0 ∧
-        algebraMap K A (-q) * (algebraMap K A (-q⁻¹) * b) = b) ∧
+    (∀ (A : Type*) [Ring A] [Algebra K A] (b : A),
+      (b - algebraMap K A q) * (b + algebraMap K A (Ring.inverse q)) = 0 →
+      (algebraMap K A (-Ring.inverse q) * b + 1) *
+          (algebraMap K A (-Ring.inverse q) * b - algebraMap K A (Ring.inverse q ^ 2)) = 0 ∧
+        algebraMap K A (-q) * (algebraMap K A (-Ring.inverse q) * b) = b) ∧
     -- (4)
-    (∀ (A : Type) [Ring A] [Algebra K A] (ι : Type) (τ : A →ₗ[K] K) (g : ι → Aˣ)
+    (∀ (A : Type*) [Ring A] [Algebra K A] (ι : Type*) (τ : A →ₗ[K] K) (g : ι → Aˣ)
         (w : List (ι × Bool)),
-      τ ((wordEval (fun i =>
-          Units.map (algebraMap K A).toMonoidHom (Units.mk0 (-q⁻¹) (by simpa using hq)) * g i) w
+      τ ((wordEval (fun i => Units.map (algebraMap K A).toMonoidHom (-hq.unit⁻¹) * g i) w
             : Aˣ) : A)
-        = (-q⁻¹) ^ expSum w * τ ((wordEval g w : Aˣ) : A) ∧
-      τ ((wordEval (fun i =>
-          Units.map (algebraMap K A).toMonoidHom (Units.mk0 (-q) (by simpa using hq)) *
-            (Units.map (algebraMap K A).toMonoidHom (Units.mk0 (-q⁻¹) (by simpa using hq)) * g i))
-            w : Aˣ) : A)
+        = (((-hq.unit⁻¹) ^ expSum w : Kˣ) : K) * τ ((wordEval g w : Aˣ) : A) ∧
+      τ ((wordEval (fun i => Units.map (algebraMap K A).toMonoidHom (-hq.unit) *
+            (Units.map (algebraMap K A).toMonoidHom (-hq.unit⁻¹) * g i)) w : Aˣ) : A)
         = τ ((wordEval g w : Aˣ) : A)) := by
-  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have hu := isUnit_iff_ne_zero.mpr hq
-  refine ⟨⟨fun v => by simpa only [Ring.inverse_eq_inv'] using hecke q hu v, braid q hu,
-      comm_E q hu, comm_F q hu, comm_L q⟩,
-    ⟨E_eps q hu, F_eps q hu, L_eps q, by simpa [Ring.inverse_eq_inv] using R12_eps q hu,
-      by simpa [Ring.inverse_eq_inv] using R23_eps q hu,
-      fun w h12 h23 => singlet_unique q hu (isUnit_iff_ne_zero.mpr h2) w
-        (by simpa only [Ring.inverse_eq_inv'] using h12)
-        (by simpa only [Ring.inverse_eq_inv'] using h23)⟩,
-    fun A _ _ b hb => singlet_sector q q⁻¹ hqi b hb, ?_⟩
+  refine ⟨⟨hecke q hq, braid q hq, comm_E q hq, comm_F q hq, comm_L q⟩,
+    ⟨E_eps q hq, F_eps q hq, L_eps q, R12_eps q hq, R23_eps q hq, singlet_unique q hq h2⟩,
+    fun A _ _ b hb => singlet_sector q (Ring.inverse q) (Ring.mul_inverse_cancel q hq) b hb, ?_⟩
   intro A _ _ ι τ g w
   constructor
-  · rw [trace_word_scale τ _ g w, Units.val_zpow_eq_zpow_val, Units.val_mk0, smul_eq_mul]
-  · have e : (fun i => Units.map (algebraMap K A).toMonoidHom (Units.mk0 (-q) (by simpa using hq)) *
-          (Units.map (algebraMap K A).toMonoidHom (Units.mk0 (-q⁻¹) (by simpa using hq)) * g i))
-        = g := by
+  · rw [trace_word_scale τ _ g w, smul_eq_mul]
+  · have e : (fun i => Units.map (algebraMap K A).toMonoidHom (-hq.unit) *
+          (Units.map (algebraMap K A).toMonoidHom (-hq.unit⁻¹) * g i)) = g := by
       funext i
-      rw [← mul_assoc, ← map_mul]
-      have : Units.mk0 (-q) (by simpa using hq) * Units.mk0 (-q⁻¹) (by simpa using hq) = 1 := by
-        ext; simp [hqi]
-      rw [this, map_one, one_mul]
+      rw [← mul_assoc, ← map_mul, neg_mul_neg, mul_inv_cancel, map_one, one_mul]
     rw [e]
 
-end FieldLevel
+end RingLevel
 
 end QOU.Braiding.JimboGl3Singlet

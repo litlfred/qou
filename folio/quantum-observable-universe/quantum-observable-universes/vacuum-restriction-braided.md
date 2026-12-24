@@ -1,4 +1,4 @@
-*Let $\mathbf{C}$ be a braided monoidal category with braiding $\beta$, let $X, Y$ be objects, and suppose $Y$ has a split vacuum: morphisms $\eta \colon \mathbb{1} \to Y$ and $\varepsilon \colon Y \to \mathbb{1}$ with $\varepsilon \circ \eta = \mathrm{id}_{\mathbb{1}}$. Write $\iota = (\mathrm{id}_X \otimes \eta) \circ \rho_X^{-1} \colon X \to X \otimes Y$ and $\pi = \rho_X \circ (\mathrm{id}_X \otimes \varepsilon) \colon X \otimes Y \to X$, and define the* vacuum restriction
+*Let $\mathbf{C}$ be a braided monoidal category with braiding $\beta$, let $X, Y$ be objects, and suppose $Y$ has a split vacuum: morphisms $\eta \colon \mathbf{1} \to Y$ and $\varepsilon \colon Y \to \mathbf{1}$ with $\varepsilon \circ \eta = \mathrm{id}_{\mathbf{1}}$. Write $\iota = (\mathrm{id}_X \otimes \eta) \circ \rho_X^{-1} \colon X \to X \otimes Y$ and $\pi = \rho_X \circ (\mathrm{id}_X \otimes \varepsilon) \colon X \otimes Y \to X$, and define the* vacuum restriction
 
 $$
   r \colon \mathrm{End}(X \otimes Y) \to \mathrm{End}(X), \qquad r(F) = \pi \circ F \circ \iota .
