@@ -566,6 +566,9 @@
    "field-class": 1,
    "field-tactic": 4
   },
+  "HeckeTemperleyLieb/CrossingConvexity.lean": {
+   "field-class": 2
+  },
   "HeckeTemperleyLieb/DiagonalSeparation.lean": {
    "field-class": 1
   },
@@ -1666,6 +1669,9 @@
   },
   "QOU/MassTheory/YLambdaSignThreshold.lean": {
    "field-tactic": 1
+  },
+  "QOU/MassTheory/YangMillsVacuumFlat.lean": {
+   "field-class": 4
   },
   "QOU/MassTheory/brings_euler_characteristic.lean": {
    "field-class": 4
