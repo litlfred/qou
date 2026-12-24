@@ -2701,6 +2701,9 @@
   "QOU/MassTheory/MobiusEnergy.lean": {
    "stage": 4
   },
+  "QOU/MassTheory/MuonConditional/Fig8WadaKitano.lean": {
+   "stage": 3
+  },
   "QOU/MassTheory/NaStokesKeystone.lean": {
    "stage": 4
   },
