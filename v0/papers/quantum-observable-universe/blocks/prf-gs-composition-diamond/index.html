@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:gs-composition-diamond</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gs-composition-diamond",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gs-composition-diamond",
+  "kind": "proof",
+  "title": "Proof of the five descriptions of a Gröbner--Shirshov basis",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
+    "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis"
+  ],
+  "text": "gs-composition-diamond-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-gs-composition-diamond/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:gs-composition-diamond</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-gs-composition-diamond</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:gs-composition-diamond">en/quantum-observable-universe/#prf:gs-composition-diamond</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the five descriptions of a Gröbner--Shirshov basis.</strong> Two facts about reduction are used throughout. Every element has a normal form, because the leading coefficients are units, so that any word containing a leading word can be reduced, and because the order is a well-order, so that reduction ends. And one step subtracts a multiple of some <code class="language-math math-inline">a\,s\,b</code> with <code class="language-math math-inline">s \in S</code>, so an element and its normal form differ by an element of <code class="language-math math-inline">I</code>.</p>
+<p><strong>1 implies 5</strong> is the <a href="../../../../../en/quantum-observable-universe/#prop:gs-normal-form-basis">normal-form basis</a>, and <strong>5 implies 4</strong> is clear.</p>
+<p><strong>4 implies 3.</strong> Let <code class="language-math math-inline">x = \sum_u c_u\,u</code> be a combination of normal-form words that lies in <code class="language-math math-inline">I</code>. Its class is <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">\sum_u c_u\,[u] = 0</code> is a linear relation between the classes of these words. By independence every <code class="language-math math-inline">c_u</code> is <code class="language-math math-inline">0</code>.</p>
+<p><strong>3 implies 1.</strong> A composition of two rules is a combination of two products <code class="language-math math-inline">a\,s\,b</code>, so it lies in <code class="language-math math-inline">I</code>. Its normal form lies in <code class="language-math math-inline">I</code> too, and is a combination of normal-form words. By 3 it is <code class="language-math math-inline">0</code>. So every composition reduces to zero.</p>
+<p><strong>3 implies 2.</strong> Let <code class="language-math math-inline">f \in I</code> have greatest word <code class="language-math math-inline">w</code>, with coefficient <code class="language-math math-inline">c \neq 0</code>, and suppose that <code class="language-math math-inline">w</code> is a normal-form word. No step in the reduction of <code class="language-math math-inline">f</code> acts at <code class="language-math math-inline">w</code>. Each step acts at a smaller word <code class="language-math math-inline">a\,\mathrm{lm}(s)\,b</code> and subtracts a multiple of <code class="language-math math-inline">a\,s\,b</code>, whose words are all at most <code class="language-math math-inline">a\,\mathrm{lm}(s)\,b</code> because the order is compatible with multiplication. So the coefficient of <code class="language-math math-inline">w</code> never changes, and the normal form of <code class="language-math math-inline">f</code> has the coefficient <code class="language-math math-inline">c \neq 0</code> at <code class="language-math math-inline">w</code>. But this normal form is a combination of normal-form words in <code class="language-math math-inline">I</code>, which is <code class="language-math math-inline">0</code> by 3. This is a contradiction, so <code class="language-math math-inline">w</code> contains a leading word.</p>
+<p><strong>2 implies 3.</strong> A nonzero combination of normal-form words has a greatest word, which is one of them and contains no leading word. By 2 the combination is not in <code class="language-math math-inline">I</code>.</p>
+<p><strong>The criterion with an algebra <code class="language-math math-inline">A</code>.</strong> Since the relations of <code class="language-math math-inline">S</code> hold in <code class="language-math math-inline">A</code>, replacing each <code class="language-math math-inline">x</code> by <code class="language-math math-inline">\varphi(x)</code> gives a linear map <code class="language-math math-inline">R\langle X\rangle / I \to A</code>. It sends the class of a word to the product of <code class="language-math math-inline">\varphi</code> along the word. A linear relation between the classes of normal-form words would be carried to a linear relation between their images. If the images are independent, so are the classes, and 4 holds. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:gs-composition-diamond</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the five descriptions of a Gröbner--Shirshov basis</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-gs-composition-diamond</li><li>papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis</li></ul></dd>
+<dt>text</dt><dd>gs-composition-diamond-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

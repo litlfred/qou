@@ -2,7 +2,53 @@
  "$schema": "library-realisation/v1",
  "id": "hdr",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "hdr#theorem:6.20",
+   "kind": "theorem",
+   "number": "6.20",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "YokonumaMarkov.chlouveraki_theorem_6_20",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov/Union.lean",
+      "line": 371
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.YokonumaMarkov.Union",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.YokonumaMarkov.Union/YokonumaMarkov.chlouveraki_theorem_6_20",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 6.20 of Chlouveraki** (Juyumaya's trace): for each choice of the parameters\n`z, x_1, …, x_{d-1}` there is one and only one Markov trace on the union of the Yokonuma–Hecke\nalgebras. The base `R` and the ring of values `K` are any commutative rings."
+     },
+     "usedBy": [
+      {
+       "label": "conj:wenzl-bridge-applicability-qou",
+       "title": "Applicability of the Wenzl-bridge $y_\\\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-applicability-qou.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:wenzl-bridge-applicability-qou"
+      }
+     ]
+    }
+   ],
+   "name": "The Markov trace on the Yokonuma-Hecke algebras",
+   "pages": "57-68",
+   "section": "Knot invariants",
+   "sectionFile": "sections/sec-028-knot-invariants.md",
+   "excerpt": {
+    "text": "For indeterminates z, x_1, ..., x_{d-1} there is a unique linear Markov trace tr_d on the union of the algebras Y_{d,n}(q), with values in R[z, x_1, ..., x_{d-1}], such that tr(ab) = tr(ba), tr(1) = 1, tr(a g_n) = z tr(a) and tr(a t_{n+1}^k) = x_k tr(a) for a in Y_{d,n}(q) and 1 <= k <= d-1. For d = 1 it is the Ocneanu trace.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -318,6 +364,20 @@
     "block": "prop-sec-026-05"
    },
    {
+    "claim": "hdr#theorem:6.20",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "6.20",
+    "pages": "57-68",
+    "lean": [
+     {
+      "name": "YokonumaMarkov.chlouveraki_theorem_6_20",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.YokonumaMarkov.Union/YokonumaMarkov.chlouveraki_theorem_6_20"
+     }
+    ]
+   },
+   {
     "claim": "hdr#theorem:6.23",
     "kind": "theorem",
     "status": "none",
@@ -407,18 +467,24 @@
    }
   ],
   "tally": {
+   "proved": 1,
    "none": 50
   },
   "notListed": {
    "remark": 28
   },
   "citedBy": {
-   "files": 1,
+   "files": 6,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov"
+    },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/efbce2eeb8d62f12d866e73df2e490a222807c08/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

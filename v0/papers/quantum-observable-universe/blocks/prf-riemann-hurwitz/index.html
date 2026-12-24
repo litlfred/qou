@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:riemann-hurwitz</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-riemann-hurwitz",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:riemann-hurwitz",
+  "kind": "proof",
+  "title": "Proof of the Riemann--Hurwitz formula for a holomorphic map",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz"
+  ],
+  "text": "riemann-hurwitz-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-riemann-hurwitz/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:riemann-hurwitz</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-riemann-hurwitz</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:riemann-hurwitz">en/quantum-observable-universe/#prf:riemann-hurwitz</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Riemann--Hurwitz formula for a holomorphic map.</strong> The formula is first proved over small open sets of <code class="language-math math-inline">Y</code>, where the preimage is a union of discs that can be counted, and then carried to all of <code class="language-math math-inline">Y</code> by gluing. No triangulation is needed.</p>
+<p><em>Multiplicities are finite.</em> Suppose <code class="language-math math-inline">\pi - \pi(p)</code> vanished to infinite order at some point <code class="language-math math-inline">p</code>. Then <code class="language-math math-inline">\pi</code> would be constant near <code class="language-math math-inline">p</code>. The set of points near which <code class="language-math math-inline">\pi</code> is constant is open. It is also closed: near a limit point, <code class="language-math math-inline">\pi</code> is given in coordinates by an analytic function on a disc which is constant on a smaller open set, hence constant on the disc. Since <code class="language-math math-inline">S</code> is connected, <code class="language-math math-inline">\pi</code> would be constant, which is excluded.</p>
+<p><em>Local form.</em> So near <code class="language-math math-inline">p</code>, in a coordinate of <code class="language-math math-inline">Y</code> centred at <code class="language-math math-inline">\pi(p)</code>, the map is <code class="language-math math-inline">z^{e} u(z)</code> with <code class="language-math math-inline">e = e_p</code> and <code class="language-math math-inline">u(0) \neq 0</code>. A holomorphic <code class="language-math math-inline">e</code>-th root of <code class="language-math math-inline">u</code> exists near <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">\alpha = z\, u^{1/e}</code> is a new coordinate on <code class="language-math math-inline">S</code> at <code class="language-math math-inline">p</code> in which</p>
+<pre><code class="language-math math-display">  \pi = \alpha^{e} .</code></pre>
+<p>The derivative of <code class="language-math math-inline">\alpha^e</code> is non-zero for <code class="language-math math-inline">\alpha \neq 0</code>, so every other point near <code class="language-math math-inline">p</code> has multiplicity <code class="language-math math-inline">1</code>. As <code class="language-math math-inline">S</code> is compact, finitely many such neighbourhoods cover it, so only finitely many points have <code class="language-math math-inline">e_p > 1</code>.</p>
+<p><em>Around a fibre.</em> Fix <code class="language-math math-inline">y \in Y</code>. Each point of <code class="language-math math-inline">\pi^{-1}(y)</code> is alone in its fibre near itself, by the local form, so by compactness the fibre is finite. Choose disjoint neighbourhoods of its points with coordinates <code class="language-math math-inline">\alpha_p</code> as above. The part of <code class="language-math math-inline">S</code> outside them is compact, and its image is a closed set that misses <code class="language-math math-inline">y</code>. Hence there is a neighbourhood <code class="language-math math-inline">U</code> of <code class="language-math math-inline">y</code> whose preimage lies entirely in the chosen neighbourhoods.</p>
+<p><em>The degree is constant.</em> Let <code class="language-math math-inline">y' \in U</code> have coordinate <code class="language-math math-inline">c</code>, with <code class="language-math math-inline">y</code> at <code class="language-math math-inline">c = 0</code>. If <code class="language-math math-inline">c \neq 0</code>, the points of the fibre over <code class="language-math math-inline">y'</code> near <code class="language-math math-inline">p</code> are the solutions of <code class="language-math math-inline">\alpha_p^{e_p} = c</code>. There are <code class="language-math math-inline">e_p</code> of them, each of multiplicity <code class="language-math math-inline">1</code>. If <code class="language-math math-inline">c = 0</code> there is only <code class="language-math math-inline">p</code>, with multiplicity <code class="language-math math-inline">e_p</code>. Either way the fibre has <code class="language-math math-inline">\sum_{p \in \pi^{-1}(y)} e_p</code> points counted with multiplicity. This number is therefore locally constant in <code class="language-math math-inline">y</code>, and so constant, because <code class="language-math math-inline">Y</code> is connected. Its value <code class="language-math math-inline">d</code> is at least <code class="language-math math-inline">1</code>, since some fibre is not empty. Then no fibre is empty, <code class="language-math math-inline">\pi</code> is onto, and <code class="language-math math-inline">Y</code> is compact.</p>
+<p><em>The formula over a small convex set.</em> Let <code class="language-math math-inline">W \subseteq U</code> be a non-empty open set whose image <code class="language-math math-inline">C</code> in the coordinate at <code class="language-math math-inline">y</code> is convex. Near <code class="language-math math-inline">p</code>, the preimage of <code class="language-math math-inline">W</code> is <code class="language-math math-inline">\{\alpha : \alpha^{e_p} \in C\}</code>.</p>
+<ul>
+<li>If <code class="language-math math-inline">0 \in C</code>, this set is star-shaped around <code class="language-math math-inline">0</code>, because <code class="language-math math-inline">(t\alpha)^{e} = t^{e}\alpha^{e}</code> lies on the segment from <code class="language-math math-inline">0</code> to <code class="language-math math-inline">\alpha^{e}</code>. It is one contractible piece.</li>
+<li>If <code class="language-math math-inline">0 \notin C</code>, a continuous <code class="language-math math-inline">e_p</code>-th root exists on the convex set <code class="language-math math-inline">C</code>. Its <code class="language-math math-inline">e_p</code> rotations by roots of unity have disjoint images, so the set is <code class="language-math math-inline">e_p</code> disjoint copies of <code class="language-math math-inline">C</code>.</li>
+</ul>
+<p>In the second case <code class="language-math math-inline">W</code> misses <code class="language-math math-inline">y</code>, all multiplicities over <code class="language-math math-inline">W</code> are <code class="language-math math-inline">1</code>, and there are <code class="language-math math-inline">\sum e_p = d</code> pieces. In the first case there is one piece for each <code class="language-math math-inline">p</code> in the fibre, and <code class="language-math math-inline">\sum (e_p - 1)</code> is exactly what is missing from <code class="language-math math-inline">d</code>. So in both cases</p>
+<pre><code class="language-math math-display">  \chi(\pi^{-1}(W)) + \sum_{p \in \pi^{-1}(W)} (e_p - 1) = d = d \cdot \chi(W),</code></pre>
+<p>as <code class="language-math math-inline">W</code> is contractible. Over the ring <code class="language-math math-inline">k</code>, every contractible piece contributes <code class="language-math math-inline">\ell(k)</code> instead of <code class="language-math math-inline">1</code>, and the sum is multiplied by <code class="language-math math-inline">\ell(k)</code>.</p>
+<p><em>Gluing.</em> Call an open set <code class="language-math math-inline">V \subseteq Y</code> balanced if <code class="language-math math-inline">V</code> and <code class="language-math math-inline">\pi^{-1}(V)</code> have finite homology and the displayed formula holds with <code class="language-math math-inline">V</code> for <code class="language-math math-inline">W</code>. If <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code> and <code class="language-math math-inline">A \cap B</code> are balanced, then so is <code class="language-math math-inline">A \cup B</code>. Indeed, by the Mayer--Vietoris sequence the Euler characteristic satisfies <code class="language-math math-inline">\chi(A \cup B) = \chi(A) + \chi(B) - \chi(A \cap B)</code>, in <code class="language-math math-inline">Y</code> and likewise for the preimages in <code class="language-math math-inline">S</code>, and the sum of <code class="language-math math-inline">e_p - 1</code> obeys the same rule.</p>
+<p>It remains to cover <code class="language-math math-inline">Y</code> by finitely many small sets as above whose intersections are again of this kind. Embed <code class="language-math math-inline">Y</code>, a compact smooth real surface, smoothly in a Euclidean space. If a ball of the Euclidean space with centre at a point of <code class="language-math math-inline">Y</code> is small enough, the squared distance to any nearby point is a convex function in the coordinates of <code class="language-math math-inline">Y</code>. So the trace of a small ball on <code class="language-math math-inline">Y</code> is convex in every nearby chart, and hence so is every intersection of such traces. Finitely many of them cover <code class="language-math math-inline">Y</code>. By induction on the number of sets, using <code class="language-math math-inline">(\bigcup_i V_i) \cap V = \bigcup_i (V_i \cap V)</code>, every finite union of them is balanced. For the union <code class="language-math math-inline">Y</code> this is the formula. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/riemann-hurwitz-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/riemann-hurwitz-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:riemann-hurwitz</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the Riemann--Hurwitz formula for a holomorphic map</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/lem-riemann-hurwitz</dd>
+<dt>text</dt><dd>riemann-hurwitz-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

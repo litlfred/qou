@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/efbce2eeb8d62f12d866e73df2e490a222807c08",
-  "sourceCommitSha": "efbce2eeb8d62f12d866e73df2e490a222807c08",
-  "sourceTree": "e1e11d8a15f533ea42638d8a2d0baf2dbb880901",
-  "sourceCommitAt": "2026-12-24T07:21:30-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/122e3bef8617c18026e96e2dfc4c1394303f0d5c",
+  "sourceCommitSha": "122e3bef8617c18026e96e2dfc4c1394303f0d5c",
+  "sourceTree": "06b0d036a3e7ebdb3b6ef3bdb1268e43fa6689b3",
+  "sourceCommitAt": "2026-12-24T08:12:07-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 25,
-    "QaAttestation": 4655,
+    "QaAttestation": 4662,
     "Subgraph": 28,
     "Asset": 14,
     "Tool": 487
@@ -15485,6 +15485,42 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-converse",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-converse",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-converse (folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-converse), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-converse.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-proof (folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond (folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/gs-normal-form-basis",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/gs-normal-form-basis",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/gs-normal-form-basis (folio/quantum-observable-universe/braids-and-knots/gs-normal-form-basis), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/gs-normal-form-basis.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/h3-hecke-idempotents",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/h3-hecke-idempotents",
@@ -15518,6 +15554,24 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/hecke-curvature-2-cocycle (folio/quantum-observable-universe/braids-and-knots/hecke-curvature-2-cocycle), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-curvature-2-cocycle.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis-proof (folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis (folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -24329,6 +24383,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/lifting-and-descent/reeb-primes-as-orbits (folio/quantum-observable-universe/lifting-and-descent/reeb-primes-as-orbits), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/lifting-and-descent/reeb-primes-as-orbits.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/lifting-and-descent/riemann-hurwitz-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/lifting-and-descent/riemann-hurwitz-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/lifting-and-descent/riemann-hurwitz-proof (folio/quantum-observable-universe/lifting-and-descent/riemann-hurwitz-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/lifting-and-descent/riemann-hurwitz-proof.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -48896,7 +48959,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 47176,
+      "fileCount": 47276,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -48962,7 +49025,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 16367,
+      "fileCount": 16382,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -49110,7 +49173,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4655,
+      "fileCount": 4662,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -49284,7 +49347,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 23440,
+      "fileCount": 23525,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

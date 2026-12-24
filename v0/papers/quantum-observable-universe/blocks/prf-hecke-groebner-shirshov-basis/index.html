@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-groebner-shirshov-basis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-groebner-shirshov-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-groebner-shirshov-basis",
+  "kind": "proof",
+  "title": "Proof of the Gröbner--Shirshov basis of the Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-groebner-shirshov-basis",
+    "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
+    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
+  ],
+  "text": "hecke-groebner-shirshov-basis-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hecke-groebner-shirshov-basis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-groebner-shirshov-basis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-groebner-shirshov-basis</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-groebner-shirshov-basis">en/quantum-observable-universe/#prf:hecke-groebner-shirshov-basis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Gröbner--Shirshov basis of the Hecke algebra.</strong> In each rule the left-hand side is the greatest word: the words on the right are shorter, or have the same length and a smaller first letter. So every leading coefficient is <code class="language-math math-inline">1</code>, and the <a href="../../../../../en/quantum-observable-universe/#prop:gs-composition-diamond">composition--diamond lemma</a> applies. It lets us avoid the compositions: it is enough to find an algebra in which the rules hold and the normal-form words are linearly independent.</p>
+<p><strong>The algebra.</strong> The basis of normal words is known for a Hecke algebra whose quadratic relation is split, <code class="language-math math-inline">\sigma_i^2 = (q - q')\,\sigma_i + q q'</code>. A general relation <code class="language-math math-inline">\sigma_i^2 = s\,\sigma_i + t</code> splits after a root is added. Let <code class="language-math math-inline">R' = R[x]/(x^2 - s x - t)</code>, and put <code class="language-math math-inline">q = x</code> and <code class="language-math math-inline">q' = x - s</code>. Then <code class="language-math math-inline">q - q' = s</code> and <code class="language-math math-inline">q q' = x^2 - s x = t</code>. Let <code class="language-math math-inline">H'</code> be the Hecke algebra over <code class="language-math math-inline">R'</code> with these parameters. The rules (a) and (b) are relations of <code class="language-math math-inline">H'</code>. For (c), the last <code class="language-math math-inline">\sigma_i</code> commutes with <code class="language-math math-inline">\sigma_{i-2}, \dots, \sigma_j</code>, so</p>
+<pre><code class="language-math math-display">  \sigma_i\sigma_{i-1}\sigma_{i-2}\cdots\sigma_j\,\sigma_i
+  = \sigma_i\sigma_{i-1}\sigma_i\,\sigma_{i-2}\cdots\sigma_j
+  = \sigma_{i-1}\sigma_i\sigma_{i-1}\,\sigma_{i-2}\cdots\sigma_j .</code></pre>
+<p><strong>Part 1.</strong> The words that contain no left-hand side of (a), (b), (c) are the normal words of the <a href="../../../../../en/quantum-observable-universe/#prop:shell-closure-normal-form">normal form in the Hecke algebra</a>, so their products are a basis of <code class="language-math math-inline">H'</code> over <code class="language-math math-inline">R'</code>. The polynomial <code class="language-math math-inline">x^2 - s x - t</code> is monic of degree two, so no nonzero constant is a multiple of it and <code class="language-math math-inline">R</code> is a subring of <code class="language-math math-inline">R'</code>. Products that are independent over <code class="language-math math-inline">R'</code> are independent over the subring <code class="language-math math-inline">R</code>. So the criterion of the composition--diamond lemma holds with <code class="language-math math-inline">A = H'</code>: the rules are a Gröbner--Shirshov basis over <code class="language-math math-inline">R</code>. The other two claims of part 1 are the <a href="../../../../../en/quantum-observable-universe/#prop:gs-diamond-lemma">diamond lemma</a> and the <a href="../../../../../en/quantum-observable-universe/#prop:gs-normal-form-basis">normal-form basis</a>.</p>
+<p><strong>Part 2.</strong> If <code class="language-math math-inline">n \leq 3</code> the only indices are <code class="language-math math-inline">1</code> and <code class="language-math math-inline">2</code>, so the only rule (c) is the one with <code class="language-math math-inline">i = 2</code> and <code class="language-math math-inline">j = 1</code>. Nothing has been left out, and part 1 applies.</p>
+<p>Let <code class="language-math math-inline">n \geq 4</code>. The word <code class="language-math math-inline">\sigma_3\sigma_2\sigma_3\sigma_1</code> can be rewritten in two ways: the Yang--Baxter rule on its first three letters gives <code class="language-math math-inline">\sigma_2\sigma_3\sigma_2\sigma_1</code>, and the rule <code class="language-math math-inline">\sigma_3\sigma_1 \to \sigma_1\sigma_3</code> on its last two gives <code class="language-math math-inline">\sigma_3\sigma_2\sigma_1\sigma_3</code>. So these two words are equal in the algebra. Neither contains a left-hand side of the remaining rules: no letter is repeated at once, no letter is followed by one smaller by two or more, and neither word has a subword <code class="language-math math-inline">\sigma_{i}\sigma_{i-1}\sigma_{i}</code>. They are two different normal-form words with the same class, and since <code class="language-math math-inline">R \neq 0</code> the classes of the normal-form words are linearly dependent. By the composition--diamond lemma the remaining rules are not a Gröbner--Shirshov basis. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-groebner-shirshov-basis</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the Gröbner--Shirshov basis of the Hecke algebra</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-hecke-groebner-shirshov-basis</li><li>papers/quantum-observable-universe/blocks/prop-gs-composition-diamond</li><li>papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form</li></ul></dd>
+<dt>text</dt><dd>hecke-groebner-shirshov-basis-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

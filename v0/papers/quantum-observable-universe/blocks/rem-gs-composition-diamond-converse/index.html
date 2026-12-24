@@ -24,19 +24,17 @@
   "kind": "remark",
   "title": "Without a Gröbner--Shirshov basis the normal-form words are not a basis",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis",
+    "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
+    "papers/quantum-observable-universe/blocks/prop-hecke-groebner-shirshov-basis",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis",
-  "cites": [
-    "references/bokutchenli2011"
-  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
   "tags": [
     "groebner-shirshov",
     "normal-form",
     "hecke-algebra"
   ],
-  "leanRef": "ugb:UGB.GrobnerShirshov.not_normalFormBasis_of_not_gs",
+  "leanRef": "qou:QOU.GrobnerShirshov.HeckeCommRing.defining_not_linearIndependent",
   "text": "gs-composition-diamond-converse.md",
   "provenance": "authored"
 }
@@ -72,7 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-gs-composition-diamond-converse</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:gs-composition-diamond-converse">en/quantum-observable-universe/#rem:gs-composition-diamond-converse</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Without a Gröbner--Shirshov basis the normal-form words are not a basis.</strong> The <a href="../../../../../en/quantum-observable-universe/#prop:gs-normal-form-basis">normal-form basis</a> is one half of the composition--diamond lemma. Bokut, Chen and Li <span class="cite" data-keys="bokutchenli2011">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bokutchenli2011/">Bokut et al. 2011</a>]</span>, Thm. 4.4, prove the converse in the one-object case: if the normal-form words of <code class="language-math math-inline">S</code> are a basis of <code class="language-math math-inline">R\langle X\rangle / I</code>, then <code class="language-math math-inline">S</code> is a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-groebner-shirshov-basis">Gröbner--Shirshov basis</a>. Read contrapositively, a rewriting system that fails the composition test has normal-form words that do not form a basis of the algebra it presents. The three-rule system of <a href="../../../../../en/quantum-observable-universe/#def:hecke-normal-form">Hecke normal form</a> is such a system, so its irreducible words cannot be used as a basis of <code class="language-math math-inline">H_n(q)</code>; the completed system is needed.</p>
+<p><span class="fa-block-kind">Remark</span> <strong>Without a Gröbner--Shirshov basis the normal-form words are not a basis.</strong> Read contrapositively, the <a href="../../../../../en/quantum-observable-universe/#prop:gs-composition-diamond">composition--diamond lemma</a> says that a rewriting system which fails the composition test has normal-form words that are linearly dependent in the algebra it presents. The three-rule system of <a href="../../../../../en/quantum-observable-universe/#def:hecke-normal-form">Hecke normal form</a> is such a system from four strands on, by part 2 of <a href="../../../../../en/quantum-observable-universe/#prop:hecke-groebner-shirshov-basis">the Gröbner--Shirshov basis of the Hecke algebra</a>: <code class="language-math math-inline">\sigma_2\sigma_3\sigma_2\sigma_1</code> and <code class="language-math math-inline">\sigma_3\sigma_2\sigma_1\sigma_3</code> are both irreducible and are equal in <code class="language-math math-inline">H_n(q)</code>. So its irreducible words cannot be used as a basis of <code class="language-math math-inline">H_n(q)</code>; the completed system is needed.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -83,11 +81,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:gs-composition-diamond-converse</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Without a Gröbner--Shirshov basis the normal-form words are not a basis</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis</li><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li></ul></dd>
-<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis</dd>
-<dt>cites</dt><dd>references/bokutchenli2011</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-gs-composition-diamond</li><li>papers/quantum-observable-universe/blocks/prop-hecke-groebner-shirshov-basis</li><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-gs-composition-diamond</dd>
 <dt>tags</dt><dd><ul><li>groebner-shirshov</li><li>normal-form</li><li>hecke-algebra</li></ul></dd>
-<dt>leanRef</dt><dd>ugb:UGB.GrobnerShirshov.not_normalFormBasis_of_not_gs</dd>
+<dt>leanRef</dt><dd>qou:QOU.GrobnerShirshov.HeckeCommRing.defining_not_linearIndependent</dd>
 <dt>text</dt><dd>gs-composition-diamond-converse.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

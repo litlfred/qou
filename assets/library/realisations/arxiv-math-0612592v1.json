@@ -2,7 +2,44 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-math-0612592v1",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-math-0612592v1#theorem:3.4",
+   "kind": "theorem",
+   "number": "3.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.QDifferenceModule.van_der_put_theorem_3_4",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QDifferenceModule/VanDerPut.lean",
+      "line": 56
+     },
+     "package": "qou",
+     "module": "MathlibExt.QDifferenceModule.VanDerPut",
+     "href": "en/lean/qou/#/m/MathlibExt.QDifferenceModule.VanDerPut/MathlibExt.QDifferenceModule.van_der_put_theorem_3_4",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Put 2006, Theorem 3.4**, over an algebraically closed field `k` with an absolute value\n`v`, for `|q| < 1` and any choice `r n` of the roots `q^{1/n}`. The condition `|q|^{1/n} < |c|` is\nwritten `|q| < |c|^n`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "The irreducible q-difference modules E(cz^{t/n})",
+   "pages": "5-9",
+   "section": "Towards a classification of modules",
+   "sectionFile": "sections/sec-002-towards-a-classification-of-modules.md",
+   "excerpt": {
+    "text": "Let K = C({z}), 0 < |q| < 1, (t,n) = 1 and |q|^{1/n} < |c| <= 1. The module E(cz^{t/n}) is pure, irreducible and has slope t/n. E(c_1 z^{t/n}) and E(c_2 z^{t/n}) are isomorphic if and only if c_1^n = c_2^n. Every irreducible q-difference module over K is isomorphic to some E(cz^{t/n}).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -11,29 +48,49 @@
     "status": "paper-cited",
     "pages": "2-3",
     "block": "prop-sec-000-01"
+   },
+   {
+    "claim": "arxiv-math-0612592v1#theorem:3.4",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "3.4",
+    "pages": "5-9",
+    "lean": [
+     {
+      "name": "MathlibExt.QDifferenceModule.van_der_put_theorem_3_4",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QDifferenceModule.VanDerPut/MathlibExt.QDifferenceModule.van_der_put_theorem_3_4"
+     }
+    ]
    }
   ],
   "tally": {
+   "proved": 1,
    "paper-cited": 1
   },
   "notListed": {},
   "citedBy": {
-   "files": 4,
+   "files": 11,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/QDifferenceModule",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/MathlibExt/QDifferenceModule"
+    },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/efbce2eeb8d62f12d866e73df2e490a222807c08/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/efbce2eeb8d62f12d866e73df2e490a222807c08/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/efbce2eeb8d62f12d866e73df2e490a222807c08/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

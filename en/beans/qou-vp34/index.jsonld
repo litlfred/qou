@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-vp34",
   "dcterms:title": "van der Put math/0612592 Theorem 3.4: the irreducible q-difference modules over C({z})",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-24T07:50:00Z",
-  "dcterms:modified": "2026-12-24T07:50:00Z",
+  "dcterms:modified": "2026-12-24T13:18:09Z",
   "dcterms:isPartOf": {
     "@id": "../qou-sfms/",
     "dcterms:identifier": "qou-sfms",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vp34--van-der-put-theorem-3-4-irreducible-q-difference-modules.md"
   },
-  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-math-0612592v1#theorem:3.4`, cited by `QOU/Mass/BindingScalarKernelParityExclusion.lean`. The survey defers the\nproof to van der Put and Reversat.\n\nPlan: the convergent Laurent series over a domain with an absolute value, so no analysis is needed. Irreducible and pure:\nthe valuations modulo n. Isomorphism: the operator Phi^n and one coefficient. Classification: a power series solution at the\nfirst edge of the Newton polygon, with a geometric majorant. No scored value uses the theorem.\n\n## Done when\n\n- [ ] E(c z^{t/n}) is pure of slope t/n and irreducible\n- [ ] E(c1 z^{t/n}) and E(c2 z^{t/n}) are isomorphic if and only if c1^n = c2^n, for |q|^{1/n} < |c| <= 1\n- [ ] Every irreducible q-difference module is one of them\n- [ ] No sorry, standard axioms only, ratchets clean, merged\n\nPR #18838 (head 1f3537d090), handed to the merge steward 2026-12-24. All checks passed."
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-math-0612592v1#theorem:3.4`, cited by `QOU/Mass/BindingScalarKernelParityExclusion.lean`. The survey defers the\nproof to van der Put and Reversat.\n\nPlan: the convergent Laurent series over a domain with an absolute value, so no analysis is needed. Irreducible and pure:\nthe valuations modulo n. Isomorphism: the operator Phi^n and one coefficient. Classification: a power series solution at the\nfirst edge of the Newton polygon, with a geometric majorant. No scored value uses the theorem.\n\n## Done when\n\n- [ ] E(c z^{t/n}) is pure of slope t/n and irreducible\n- [ ] E(c1 z^{t/n}) and E(c2 z^{t/n}) are isomorphic if and only if c1^n = c2^n, for |q|^{1/n} < |c| <= 1\n- [ ] Every irreducible q-difference module is one of them\n- [ ] No sorry, standard axioms only, ratchets clean, merged\n\nPR #18838 (head 1f3537d090), handed to the merge steward 2026-12-24. All checks passed.\n\n## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)\n\nCompleted via merged PR #18838 (`61960b8c24`, merged 2026-12-24T12:41:56Z): van der Put Theorem 3.4 proved in Lean and landed on `origin/main`."
 }
