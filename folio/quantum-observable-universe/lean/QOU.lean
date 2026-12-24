@@ -839,6 +839,7 @@ import MathlibExt.ChartCellGood
 import MathlibExt.DimensionZero
 import MathlibExt.DualFamily
 import MathlibExt.CoefficientChange
+import MathlibExt.CommutatorShift
 import MathlibExt.CompactVanishing
 import MathlibExt.HiggsZOrdering
 import MathlibExt.QuantumStrings
@@ -2038,6 +2039,7 @@ import QOU.Core.KashaevWindow
 import QOU.Core.KauffmanCrossingHeckeQuadratic
 import QOU.Core.KenyonChainKronRealAlgebra
 import QOU.Core.KinematicInertiaDispersion
+import QOU.Core.ConeDispersionUnique
 import QOU.Core.KowalskiWeylIndependence
 import QOU.Core.LacunaryRecurrence
 import QOU.Core.LadderConventionLocalisation
@@ -3205,6 +3207,7 @@ import QOU.MassTheory.PnInterfaceBarStructure
 import QOU.MassTheory.PnOffsetBarOddClass
 import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.ProtonBlochRelation
+import QOU.MassTheory.ProtonConstantNoGo
 import QOU.MassTheory.MappingTorusLetterPowers
 import QOU.MassTheory.MarkovTraceClosedForm
 import QOU.MassTheory.HadronTetrahedronVacuum
@@ -3526,6 +3529,7 @@ import QOU.Nuclear.BondNetworkReadout
 import QOU.Nuclear.BondNetworkTrace
 import QOU.Nuclear.BondWordOptions
 import QOU.Nuclear.BondWordReadingsTrace
+import QOU.Nuclear.BondedNucleusElement
 import QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit
 import QOU.Nuclear.BorromeanFlavourPivotalUnification
 import QOU.Nuclear.BringEllipticCurveJInvariant
@@ -4125,6 +4129,7 @@ import QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment
 import QOU.StandardModel.CarrierFibreSurfaceMassRatio
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales
+import QOU.StandardModel.CrossingDressing
 import QOU.StandardModel.ChiralFermionBraidWords
 import QOU.StandardModel.CliffordTraces
 import QOU.StandardModel.ColourBridge
@@ -4561,6 +4566,7 @@ import QOU.BraidsAndKnots.GenBraid.WordPiece
 import QOU.BraidsAndKnots.Braiding.WordAlexander
 import QOU.BraidsAndKnots.ConnectedSum.OneCrossing
 import QOU.BraidsAndKnots.ConnectedSum.ClosedBraid
+import HeckeTemperleyLieb.ConwayDegreeBound
 import QOU.BraidsAndKnots.RibbonTwistExact
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Reverse
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Tangle
