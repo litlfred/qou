@@ -275,12 +275,12 @@
           "heading": false
         },
         {
-          "term": "mirror symmetry",
-          "heading": true
-        },
-        {
           "term": "differentials col",
           "heading": false
+        },
+        {
+          "term": "mirror symmetry",
+          "heading": true
         },
         {
           "term": "row-removing differentials",

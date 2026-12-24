@@ -1423,11 +1423,11 @@
           "heading": false
         },
         {
-          "term": "knots",
+          "term": "okuda",
           "heading": false
         },
         {
-          "term": "okuda",
+          "term": "knots",
           "heading": false
         },
         {
@@ -6416,7 +6416,7 @@
           "heading": false
         },
         {
-          "term": "invariant",
+          "term": "monoidal",
           "heading": false
         }
       ],
@@ -9011,11 +9011,11 @@
           "heading": false
         },
         {
-          "term": "math",
+          "term": "ramifications",
           "heading": false
         },
         {
-          "term": "ramifications",
+          "term": "math",
           "heading": false
         }
       ],

@@ -1386,12 +1386,12 @@
           "heading": false
         },
         {
-          "term": "left handed",
-          "heading": false
-        },
-        {
           "term": "fermions",
           "heading": true
+        },
+        {
+          "term": "left handed",
+          "heading": false
         },
         {
           "term": "dirac yukawa",

@@ -63,26 +63,27 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bond-order-eq-jet-degree-sketch</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bond-order-eq-jet-degree-sketch">en/quantum-observable-universe/#prf:bond-order-eq-jet-degree-sketch</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof (sketch)</span> <strong>Argument sketch: body order equals jet degree.</strong> <em>Step 1 — the cluster sub-braid sits at its jet degree.</em> The canonical
+<p><span class="fa-block-kind">Proof (sketch)</span> <strong>Argument sketch: body order equals jet degree.</strong> <em>Heuristic (not a proof).</em> The two steps below use the word-length filtration, while the <a href="../../../../../en/quantum-observable-universe/#conj:bond-order-eq-jet-degree">conjecture</a> uses the filtration by Wedderburn blocks. No relation between the two is proved, and Step 1 is an expectation.</p>
+<p><em>Step 1 — the cluster sub-braid sits at its jet degree.</em> The canonical
 <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-atomic-braid">atomic braid</a> word builds <code class="language-math math-inline">\mathcal{B}_K</code> by concatenating one
 <code class="language-math math-inline">3</code>-strand block per nucleon and inserting the inter-nucleon crossings. Adding
 a nucleon to an <code class="language-math math-inline">(n-1)</code>-cluster appends its block and the crossings binding it
 to the cluster, raising the Gröbner--Shirshov normal-form length by a fixed
 increment (<a href="../../../../../en/quantum-observable-universe/#prop:gb-spectral-sequence">Length-filtration spectral sequence of the Hochschild complex of <code class="language-math math-inline">H_n(R, q)</code></a>). Reading
 this length through the jet-prefix order
-(<a href="../../../../../en/quantum-observable-universe/#def:jet-prefix-block-idempotent">jet-level prefix</a>) places the
-<code class="language-math math-inline">n</code>-nucleon cluster sub-word at jet vertical degree <code class="language-math math-inline">n</code>.</p>
+(<a href="../../../../../en/quantum-observable-universe/#def:jet-prefix-block-idempotent">jet-level prefix</a>) suggests placing the
+<code class="language-math math-inline">n</code>-nucleon cluster sub-word at jet vertical degree <code class="language-math math-inline">n</code>. A fixed increment of word length does not by itself give this: it would need the blocks that meet the sub-word to be the ones at level <code class="language-math math-inline">n</code>.</p>
 <p><em>Step 2 — the graded component is the cluster term.</em> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-su2-basis">standard basis</a>
 splits the length filtration, so the associated graded <code class="language-math math-inline">\mathrm{gr}_n</code> is
 spanned by exactly the normal forms of filtration degree <code class="language-math math-inline">n</code>, i.e. the <code class="language-math math-inline">n</code>-nucleon cluster contributions. No
 contribution escapes a finite cluster degree (every sub-word has finite GS
 length), so the filtration is exhaustive.</p>
-<p><em>Conclusion.</em> Summing the graded components reconstructs the binding, and by
+<p><em>What would follow.</em> Granting both steps, summing the graded components reconstructs the binding, and by
 Steps 1--2 the degree-<code class="language-math math-inline">n</code> component equals the <code class="language-math math-inline">n</code>-body term:
 <code class="language-math math-inline">\sum_n(\text{\(n\)-body term})=\sum_n\mathrm{gr}_n</code>. In
 <a href="../../../../../en/quantum-observable-universe/#conj:bond-order-eq-jet-degree">Body order equals jet degree</a> the
 graded match (Steps 1--2) and exhaustiveness are the hypotheses, and
-the body-order = jet-graded sum identity follows from them. <code class="language-math math-inline">\qquad\blacksquare</code></p>
+the body-order = jet-graded sum identity follows from them.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

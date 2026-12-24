@@ -628,11 +628,11 @@
           "heading": false
         },
         {
-          "term": "cusp area",
+          "term": "volume3braids",
           "heading": false
         },
         {
-          "term": "volume3braids",
+          "term": "cusp area",
           "heading": false
         },
         {
@@ -1176,11 +1176,11 @@
           "heading": true
         },
         {
-          "term": "cusp neighborhood",
+          "term": "disjoint disks",
           "heading": false
         },
         {
-          "term": "disjoint disks",
+          "term": "cusp neighborhood",
           "heading": false
         },
         {

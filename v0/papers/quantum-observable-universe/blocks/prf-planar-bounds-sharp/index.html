@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:planar-bounds-sharp</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-planar-bounds-sharp",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:planar-bounds-sharp",
+  "kind": "proof",
+  "title": "Proof that the conditions for planar strands cannot be weakened",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-planar-bounds-sharp",
+    "papers/quantum-observable-universe/blocks/thm-strands-are-planar"
+  ],
+  "text": "planar-bounds-sharp-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-planar-bounds-sharp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:planar-bounds-sharp</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-planar-bounds-sharp</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:planar-bounds-sharp">en/quantum-observable-universe/#prf:planar-bounds-sharp</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the conditions for planar strands cannot be weakened.</strong> We write down the map. It uses the highest tensor, the coefficient of the lowest tensor, and powers of <code class="language-math math-inline">\mathcal{F}</code>. The relation <code class="language-math math-inline">1 + q^2 + \dots + q^{2N} = 0</code> makes the sum that defines it close up at both ends.</p>
+<p><strong>Relations.</strong> Put <code class="language-math math-inline">d = q - q^{-1}</code>. Induction on the number of factors gives</p>
+<pre><code class="language-math math-display">  d\,(\mathcal{E}\mathcal{F} - \mathcal{F}\mathcal{E}) = K - K^{-1}, \qquad K\mathcal{F} = q^{-2}\,\mathcal{F}K . \tag{1}</code></pre>
+<p>Next, <code class="language-math math-inline">\mathcal{F}^{N+1} = 0</code> on every <code class="language-math math-inline">V^{\otimes m}</code>. Indeed, for <code class="language-math math-inline">v = x \otimes e_0 + y \otimes e_1</code> we have</p>
+<pre><code class="language-math math-display">  \mathcal{F}^{s} v = \mathcal{F}^{s} x \otimes e_0 + \bigl(\mathcal{F}^{s} y + (1 + q^2 + \dots + q^{2s-2})\,\mathcal{F}^{s-1}K^{-1}x\bigr) \otimes e_1 \qquad (s \ge 1). \tag{2}</code></pre>
+<p>For <code class="language-math math-inline">s = N + 1</code> the sum of powers of <code class="language-math math-inline">q^2</code> is zero, and the claim follows by induction on <code class="language-math math-inline">m</code>. Multiplying the sum by <code class="language-math math-inline">q^2 - 1</code> we also see that <code class="language-math math-inline">q^{2(N+1)} = 1</code>.</p>
+<p><strong>The map.</strong> Let <code class="language-math math-inline">t_n = e_0^{\otimes n}</code>, and let <code class="language-math math-inline">\beta \colon V^{\otimes m} \to R</code> be the coefficient of <code class="language-math math-inline">e_1^{\otimes m}</code>. Then</p>
+<pre><code class="language-math math-display">  \mathcal{E}t_n = 0, \quad K t_n = q^n t_n, \quad \beta \circ \mathcal{E} = 0, \quad \beta \circ K = q^{-m}\,\beta .</code></pre>
+<p>Define</p>
+<pre><code class="language-math math-display">  \Phi \colon V^{\otimes m} \to V^{\otimes n}, \qquad \Phi(x) = \sum_{j=0}^{N} \beta(\mathcal{F}^{j}x)\,\mathcal{F}^{N-j}t_n .</code></pre>
+<p>We claim that <code class="language-math math-inline">\Phi</code> commutes with <code class="language-math math-inline">K</code>, <code class="language-math math-inline">\mathcal{E}</code> and <code class="language-math math-inline">\mathcal{F}</code> if</p>
+<pre><code class="language-math math-display">  q^{2(n+1)} = 1 \quad \text{and} \quad q^{m+n+2} = 1 . \tag{3}</code></pre>
+<p><em>The operator <code class="language-math math-inline">\mathcal{F}</code>.</em> In <code class="language-math math-inline">\mathcal{F}\Phi(x) = \sum_j \beta(\mathcal{F}^jx)\,\mathcal{F}^{N+1-j}t_n</code> the term <code class="language-math math-inline">j = 0</code> is zero, and in <code class="language-math math-inline">\Phi(\mathcal{F}x) = \sum_j \beta(\mathcal{F}^{j+1}x)\,\mathcal{F}^{N-j}t_n</code> the term <code class="language-math math-inline">j = N</code> is zero, because <code class="language-math math-inline">\mathcal{F}^{N+1} = 0</code>. The other terms agree after a shift of <code class="language-math math-inline">j</code>.</p>
+<p><em>The operator <code class="language-math math-inline">K</code>.</em> By (1), <code class="language-math math-inline">K</code> multiplies <code class="language-math math-inline">\mathcal{F}^{N-j}t_n</code> by <code class="language-math math-inline">q^{n-2(N-j)}</code>, and <code class="language-math math-inline">\beta(\mathcal{F}^jKx) = q^{2j-m}\beta(\mathcal{F}^jx)</code>. The quotient of the two factors is <code class="language-math math-inline">q^{m+n-2N} = q^{m+n+2}\,q^{-2(N+1)} = 1</code>.</p>
+<p><em>The operator <code class="language-math math-inline">\mathcal{E}</code>.</em> Induction on <code class="language-math math-inline">i</code> with (1) gives, for <code class="language-math math-inline">i \ge 0</code>,</p>
+<pre><code class="language-math math-display">  d^2\,\mathcal{E}\mathcal{F}^{i+1}t_n = a_{n,i}\,\mathcal{F}^i t_n, \qquad d^2\,\beta(\mathcal{F}^{i+1}\mathcal{E}x) = a_{m,i}\,\beta(\mathcal{F}^ix),</code></pre>
+<p>with the same scalars <code class="language-math math-inline">a_{n,i} = (q^{i+1} - q^{-i-1})(q^{n-i} - q^{i-n})</code>. So</p>
+<pre><code class="language-math math-display">  d^2\,\mathcal{E}\Phi(x) = \sum_{j=0}^{N-1} a_{n,N-1-j}\,\beta(\mathcal{F}^jx)\,\mathcal{F}^{N-1-j}t_n, \qquad
+  d^2\,\Phi(\mathcal{E}x) = \sum_{j=0}^{N-1} a_{m,j}\,\beta(\mathcal{F}^{j}x)\,\mathcal{F}^{N-1-j}t_n .</code></pre>
+<p>By (3) we have <code class="language-math math-inline">q^{n+1} = q^{-n-1} = q^{m+1} = q^{-m-1}</code>. Call this element <code class="language-math math-inline">a</code>. Then <code class="language-math math-inline">a_{n,i} = -a\,(q^{i+1} - q^{-i-1})^2</code>, and the same holds for <code class="language-math math-inline">a_{m,i}</code>. Let <code class="language-math math-inline">c = q^{N+1} = q^{-N-1}</code>, so that <code class="language-math math-inline">c^2 = 1</code>. For <code class="language-math math-inline">i = N - 1 - j</code> we have <code class="language-math math-inline">q^{i+1} = c\,q^{-j-1}</code> and <code class="language-math math-inline">q^{-i-1} = c\,q^{j+1}</code>, so <code class="language-math math-inline">(q^{i+1} - q^{-i-1})^2 = (q^{j+1} - q^{-j-1})^2</code>. Hence <code class="language-math math-inline">a_{n,N-1-j} = a_{m,j}</code>, and <code class="language-math math-inline">d^2\,\mathcal{E}\Phi(x) = d^2\,\Phi(\mathcal{E}x)</code>. Since <code class="language-math math-inline">N \ge 1</code>, the element <code class="language-math math-inline">q^2 - 1 = q\,d</code> is not a zero divisor, and <code class="language-math math-inline">\mathcal{E}\Phi = \Phi\mathcal{E}</code>.</p>
+<p><strong>The map is not zero</strong> if <code class="language-math math-inline">n \ge N</code>. Since <code class="language-math math-inline">\mathcal{F}e_1^{\otimes m} = 0</code>, only the term <code class="language-math math-inline">j = 0</code> contributes to <code class="language-math math-inline">\Phi(e_1^{\otimes m}) = \mathcal{F}^N t_n</code>. For <code class="language-math math-inline">1 \le s \le n</code>, formula (2) with <code class="language-math math-inline">x = t_{n-1}</code> and <code class="language-math math-inline">y = 0</code> shows that the second coordinate of <code class="language-math math-inline">\mathcal{F}^s t_n</code> is a unit times <code class="language-math math-inline">(1 + q^2 + \dots + q^{2s-2})\,\mathcal{F}^{s-1}t_{n-1}</code>. If <code class="language-math math-inline">\mathcal{F}^s t_n = 0</code> with <code class="language-math math-inline">s \le N</code>, then multiplying by <code class="language-math math-inline">q^2 - 1</code> gives <code class="language-math math-inline">(q^{2s} - 1)\,\mathcal{F}^{s-1}t_{n-1} = 0</code>, so <code class="language-math math-inline">\mathcal{F}^{s-1}t_{n-1} = 0</code>. After <code class="language-math math-inline">s</code> steps we would get <code class="language-math math-inline">t_{n-s} = 0</code>, which is false because <code class="language-math math-inline">R \neq 0</code>. So <code class="language-math math-inline">\mathcal{F}^N t_n \neq 0</code>.</p>
+<p><strong>Item 1.</strong> Let <code class="language-math math-inline">m = n = 2N + 1</code>. Then (3) holds, because both exponents are <code class="language-math math-inline">4(N+1)</code> and <code class="language-math math-inline">q^{2(N+1)} = 1</code>. A planar map keeps the number of factors <code class="language-math math-inline">e_0</code> minus the number of factors <code class="language-math math-inline">e_1</code>. This number is <code class="language-math math-inline">-(2N+1)</code> for <code class="language-math math-inline">e_1^{\otimes (2N+1)}</code>, and it is <code class="language-math math-inline">(2N+1) - 2N = 1</code> for each term of the image <code class="language-math math-inline">\mathcal{F}^N t_{2N+1} \neq 0</code>. So <code class="language-math math-inline">\Phi</code> is not planar.</p>
+<p><strong>Item 2.</strong> Let <code class="language-math math-inline">m = N</code> and <code class="language-math math-inline">n = 2N + 1</code>. The exponents in (3) are <code class="language-math math-inline">4(N+1)</code> and <code class="language-math math-inline">3(N+1)</code>, so (3) follows from <code class="language-math math-inline">q^{N+1} = 1</code>. The map <code class="language-math math-inline">\Phi</code> is not zero because <code class="language-math math-inline">n \ge N</code>.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:planar-bounds-sharp</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the conditions for planar strands cannot be weakened</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-planar-bounds-sharp</li><li>papers/quantum-observable-universe/blocks/thm-strands-are-planar</li></ul></dd>
+<dt>text</dt><dd>planar-bounds-sharp-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

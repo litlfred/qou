@@ -2438,11 +2438,11 @@
           "heading": false
         },
         {
-          "term": "complex analytic",
+          "term": "complex morse",
           "heading": false
         },
         {
-          "term": "laplace integrals",
+          "term": "complex analytic",
           "heading": false
         }
       ],
@@ -5897,11 +5897,11 @@
       "heading": false
     },
     {
-      "term": "generating function",
+      "term": "stratiﬁed critical",
       "heading": false
     },
     {
-      "term": "stratiﬁed critical",
+      "term": "generating function",
       "heading": false
     },
     {

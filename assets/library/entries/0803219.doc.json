@@ -347,15 +347,15 @@
           "heading": false
         },
         {
+          "term": "volume",
+          "heading": true
+        },
+        {
           "term": "volume conjecture",
           "heading": false
         },
         {
           "term": "ﬁgure-eight knot",
-          "heading": false
-        },
-        {
-          "term": "knot groups",
           "heading": false
         }
       ],

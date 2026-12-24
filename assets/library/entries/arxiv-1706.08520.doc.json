@@ -1656,12 +1656,12 @@
           "heading": false
         },
         {
-          "term": "operators",
-          "heading": true
-        },
-        {
           "term": "tree-level",
           "heading": false
+        },
+        {
+          "term": "operators",
+          "heading": true
         },
         {
           "term": "operator basis",
@@ -2016,11 +2016,11 @@
           "heading": false
         },
         {
-          "term": "secondary invariants",
+          "term": "x1x2x3x",
           "heading": false
         },
         {
-          "term": "x1x2x3x",
+          "term": "secondary invariants",
           "heading": false
         },
         {
@@ -2152,11 +2152,11 @@
           "heading": false
         },
         {
-          "term": "secondary invariants",
+          "term": "contour integrals",
           "heading": false
         },
         {
-          "term": "contour integrals",
+          "term": "secondary invariants",
           "heading": false
         },
         {

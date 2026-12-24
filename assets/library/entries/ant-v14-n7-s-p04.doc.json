@@ -172,7 +172,7 @@
           "heading": false
         },
         {
-          "term": "l-function",
+          "term": "croatian",
           "heading": false
         }
       ],
@@ -212,12 +212,12 @@
           "heading": false
         },
         {
-          "term": "modularity",
-          "heading": true
-        },
-        {
           "term": "modular",
           "heading": false
+        },
+        {
+          "term": "modularity",
+          "heading": true
         }
       ],
       "extract": "Let p ≥3 be a prime. Write B(p) for a Borel subgroup of GL2(Fp), and Cs(p) and Cns(p) respectively for a split and nonsplit Cartan subgroup. Let C+ s (p) and C+ ns(p) respectively be their normalizers. The proof of Theorem 2 is based on the fact that a putative nonmodular curve must have small mod p images for p = 3, 5 and 7 simultaneously. We now make the conditions for each prime precise. Theorem 3. Let K be a",
@@ -336,11 +336,11 @@
           "heading": false
         },
         {
-          "term": "formal immersion",
+          "term": "derickx",
           "heading": false
         },
         {
-          "term": "derickx",
+          "term": "formal immersion",
           "heading": false
         },
         {

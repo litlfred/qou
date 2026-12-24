@@ -1002,11 +1002,11 @@
           "heading": false
         },
         {
-          "term": "abelian stokes",
+          "term": "sbf",
           "heading": false
         },
         {
-          "term": "sbf",
+          "term": "abelian stokes",
           "heading": false
         },
         {
@@ -1158,12 +1158,12 @@
           "heading": false
         },
         {
-          "term": "non-abelian stokes",
-          "heading": false
-        },
-        {
           "term": "three-dimensional",
           "heading": true
+        },
+        {
+          "term": "non-abelian stokes",
+          "heading": false
         }
       ],
       "extract": "Topological quantum field theory has recently become a fascinating and fashionable subject in mathematical physics. At present, main applications of topological field theory are in mathematics (topology of low-dimensional manifolds) rather than in physics. Its application to the issue of classification of knots and links is one of the most interesting. To approach this problem one usually tries to somehow encode the",
@@ -1268,12 +1268,12 @@
       "heading": true
     },
     {
-      "term": "stokes theorem",
-      "heading": true
-    },
-    {
       "term": "non-abelian gauge",
       "heading": false
+    },
+    {
+      "term": "stokes theorem",
+      "heading": true
     },
     {
       "term": "non-abelian version",
@@ -1284,15 +1284,15 @@
       "heading": false
     },
     {
+      "term": "non-abelian case",
+      "heading": false
+    },
+    {
       "term": "nonabelian stokes",
       "heading": false
     },
     {
       "term": "stokes formula",
-      "heading": false
-    },
-    {
-      "term": "non-abelian case",
       "heading": false
     },
     {

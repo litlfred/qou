@@ -254,11 +254,11 @@
           "heading": false
         },
         {
-          "term": "smooth",
+          "term": "taylor",
           "heading": false
         },
         {
-          "term": "taylor",
+          "term": "smooth",
           "heading": false
         }
       ],
@@ -3957,7 +3957,7 @@
       "heading": false
     },
     {
-      "term": "corresponding quantum",
+      "term": "feynman integrals",
       "heading": false
     }
   ],

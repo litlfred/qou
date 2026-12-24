@@ -352,11 +352,11 @@
           "heading": false
         },
         {
-          "term": "non-perturbative corrections",
+          "term": "frac phi",
           "heading": false
         },
         {
-          "term": "frac phi",
+          "term": "non-perturbative corrections",
           "heading": false
         },
         {
@@ -518,19 +518,19 @@
       "heading": false
     },
     {
-      "term": "leading non-perturbative",
-      "heading": false
-    },
-    {
       "term": "equiv cal",
       "heading": false
     },
     {
-      "term": "non-perturbative terms",
+      "term": "leading non-perturbative",
       "heading": false
     },
     {
       "term": "nonumber cal",
+      "heading": false
+    },
+    {
+      "term": "non-perturbative terms",
       "heading": false
     },
     {

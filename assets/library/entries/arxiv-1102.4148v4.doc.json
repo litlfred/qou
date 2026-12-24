@@ -269,6 +269,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "ˆaq ˆak",
+          "heading": false
+        },
+        {
           "term": "algebra ˆaq",
           "heading": false
         },
@@ -294,10 +298,6 @@
         },
         {
           "term": "dim ext",
-          "heading": false
-        },
-        {
-          "term": "orthogonal subcategory",
           "heading": false
         }
       ],

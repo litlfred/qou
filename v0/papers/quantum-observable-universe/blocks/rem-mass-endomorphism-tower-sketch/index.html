@@ -98,33 +98,23 @@ asymmetric q-integers <code class="language-math math-inline">(q^n - 1)</code>. 
 use different q-integer conventions; the Hecke setting requires the
 symmetric form <code class="language-math math-inline">[n]_q</code>, so <code class="language-math math-inline">\mathrm{Li}_2^q</code> is the correct
 identification.</em></p>
-<p>The NF basis of <code class="language-math math-inline">H_n(R, q)</code> decomposes by generator content.  Each
-subset <code class="language-math math-inline">S \subseteq \{0,\dots,n-2\}</code> contributes a blow-up centre
-with spectral coordinate <code class="language-math math-inline">\prod_{i\in S}\hat{V}_i</code> and Markov
-weight <code class="language-math math-inline">z^{|S|}</code>; triples and higher generator subsets are not
-independent at level <code class="language-math math-inline">n</code> (they ascend to jet level <code class="language-math math-inline">n+1</code> via the
-pentagon closure of <code class="language-math math-inline">\Phi_q</code>, see
-<a href="../../../../../en/quantum-observable-universe/#def:quantum-bloch-group">quantum Bloch group</a>).  The independent
-order-1 and order-2 subsets enumerate exactly the singleton and
-pair sums above.</p>
-<p>For the adjacent pair <code class="language-math math-inline">\{i, i+1\}</code> the NF elements
-<code class="language-math math-inline">\sigma_i\sigma_{i+1}</code> and <code class="language-math math-inline">\sigma_{i+1}\sigma_i</code> share the same
-spectral support <code class="language-math math-inline">\hat{V}_i\hat{V}_{i+1}</code> (the same blow-up centre,
-distinct elements of <code class="language-math math-inline">H_n(R, q)</code> modulo Yang--Baxter); their combined
-weight is <code class="language-math math-inline">z^2</code>, not <code class="language-math math-inline">2z^2</code>.  For a non-adjacent pair
-<code class="language-math math-inline">\{i, j\}</code> with <code class="language-math math-inline">\lvert i-j\rvert\geq 2</code> far-commutativity gives
-<code class="language-math math-inline">\sigma_i\sigma_j = \sigma_j\sigma_i</code> and
-<code class="language-math math-inline">\mathrm{tr}_M(\sigma_i\sigma_j) = z \cdot z = z^2</code> — a single NF
-element supporting a single blow-up centre.  In every case the
-combined pair weight is <code class="language-math math-inline">z^2</code>.  Summing over all pairs <code class="language-math math-inline">i&#x3C;j</code> gives
-the claimed quadratic term.</p>
-<p>The element <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> is not an independent blow-up
-centre: it decomposes as <code class="language-math math-inline">\sigma_1\sigma_0\sigma_1</code> via Yang--Baxter,
-the same transient support as the adjacent pair.  Higher-order
-subsets of size <code class="language-math math-inline">\geq 3</code> are similarly subsumed — not into level-<code class="language-math math-inline">n</code>
-singletons and pairs, but into the level-<code class="language-math math-inline">(n{+}1)</code> jet contribution
-via the pentagon identity of the quantum dilogarithm (for the
-explicit ascension see <a href="../../../../../en/quantum-observable-universe/#rem:mass-endomorphism-jet-tower">jet-tower reformulation</a>).</p>
+<p>The formula attaches a blow-up centre to each non-empty subset
+<code class="language-math math-inline">S \subseteq \{0,\dots,n-2\}</code> of generators, with spectral coordinate
+<code class="language-math math-inline">\prod_{i\in S}\hat{V}_i</code> and weight <code class="language-math math-inline">z^{|S|}</code>, and keeps the subsets of
+size one and two. This is a choice of the model:</p>
+<ul>
+<li><em>Pairs.</em> For <code class="language-math math-inline">i &#x3C; j</code>, <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i\sigma_j) = z^2</code>. When
+<code class="language-math math-inline">|i-j| \geq 2</code> the two generators commute and there is one element
+<code class="language-math math-inline">\sigma_i\sigma_j</code>. When <code class="language-math math-inline">j = i+1</code> there are two distinct elements
+<code class="language-math math-inline">\sigma_i\sigma_{i+1}</code> and <code class="language-math math-inline">\sigma_{i+1}\sigma_i</code>, each of trace <code class="language-math math-inline">z^2</code>;
+the model counts them as one centre, because their spectral coordinates agree.</li>
+<li><em>Triples and larger subsets.</em> The elements they give, such as
+<code class="language-math math-inline">\sigma_0\sigma_1\sigma_2</code>, belong to the standard basis of <code class="language-math math-inline">H_n(R, q)</code> and
+are linearly independent of the shorter ones. The model leaves them out. They would be
+accounted for at level <code class="language-math math-inline">n+1</code> if the pentagon identity of the quantum
+dilogarithm absorbed them, as proposed in the
+<a href="../../../../../en/quantum-observable-universe/#rem:mass-endomorphism-jet-tower">jet-tower reformulation</a>; that is not proved.</li>
+</ul>
 <p>Only the integral identity is proved. The evaluation of <code class="language-math math-inline">\mathfrak{m}(\varrho)</code> additionally needs the localisation of the transient trace to blow-up centres, which is the content of the open <a href="../../../../../en/quantum-observable-universe/#conj:topological-mass">topological decomposition</a>, and a proof that generator subsets of size at least <code class="language-math math-inline">3</code> contribute nothing at level <code class="language-math math-inline">n</code>; the formula is therefore at best conditional on that conjecture.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">

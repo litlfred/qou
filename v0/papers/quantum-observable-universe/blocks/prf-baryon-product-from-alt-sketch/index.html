@@ -63,13 +63,10 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:baryon-product-from-alt-sketch">en/quantum-observable-universe/#prf:baryon-product-from-alt-sketch</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof (sketch)</span> <strong>Proof sketch: baryon product from alt.</strong> <em>Proof sketch.</em>
-By Schur–Weyl duality at level <code class="language-math math-inline">n = 3</code> in three dimensions (<a href="../../../../../en/quantum-observable-universe/#prop:schur-weyl-mass-decomposition">Schur–Weyl mass decomposition</a>), the <code class="language-math math-inline">\mathrm{S}_3</code>-module</p>
-<pre><code class="language-math math-display">  V \;:=\; \bigotimes_{k=1}^{3}\, T_{c_k}\mathbf{C}
-  \;\cong\; R\,\langle dc_1/dz,\ dc_2/dz,\ dc_3/dz\rangle</code></pre>
-<p>decomposes into isotypic components labelled by partitions of <code class="language-math math-inline">3</code>:</p>
-<pre><code class="language-math math-display">  V \;\cong\; V_{(3)} \;\oplus\; V_{(1,1,1)} \;\oplus\; V_{(2,1)}
-  \;=\; \mathrm{Sym}^3 \;\oplus\; \mathrm{Alt}^3 \;\oplus\; \mathrm{Std}^{\oplus 2}.</code></pre>
-<p>The dimensions are <code class="language-math math-inline">\dim_R V_{(3)} = 1</code>, <code class="language-math math-inline">\dim_R V_{(1,1,1)} = 1</code>, <code class="language-math math-inline">\dim_R V_{(2,1)} = 2</code>, summing to <code class="language-math math-inline">4</code>. However, since <code class="language-math math-inline">V</code> is the rank-<code class="language-math math-inline">3</code> permutation representation of <code class="language-math math-inline">\mathrm{S}_3</code>, <code class="language-math math-inline">V \cong V_{(3)} \oplus V_{(2,1)}</code>. The rank-<code class="language-math math-inline">1</code> alternating piece sits inside the exterior cube <code class="language-math math-inline">\Lambda^3 V</code>. The relevant isotype is therefore the top exterior power.</p>
+The three velocities span the permutation module of the sheets,</p>
+<pre><code class="language-math math-display">  V \;:=\; R\,\langle dc_1/dz,\ dc_2/dz,\ dc_3/dz\rangle
+  \;\cong\; V_{(3)} \;\oplus\; V_{(2,1)},</code></pre>
+<p>of rank <code class="language-math math-inline">3 = 1 + 2</code>, where <code class="language-math math-inline">6</code> is invertible. The sign representation does not occur in <code class="language-math math-inline">V</code> itself. It occurs in the exterior cube <code class="language-math math-inline">\Lambda^3 V</code>, of rank <code class="language-math math-inline">1</code>, and in the polynomial functions of the velocities, which is where the integrand lives.</p>
 <p>By the Frobenius character formula (<a href="../../../../../en/quantum-observable-universe/#thm:frobenius-codim-universal">Frobenius universal</a>) applied to <code class="language-math math-inline">\mathrm{S}_3</code>, the projector onto the sign isotype of any <code class="language-math math-inline">\mathrm{S}_3</code>-module <code class="language-math math-inline">W</code> is</p>
 <pre><code class="language-math math-display">  \pi_{\mathrm{Alt}}
   \;=\;

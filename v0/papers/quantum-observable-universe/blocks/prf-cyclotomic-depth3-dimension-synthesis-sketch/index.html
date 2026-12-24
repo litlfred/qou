@@ -76,26 +76,14 @@ the orbit yields <code class="language-math math-inline">(K - 1)/2</code> pairs.
 </ul>
 <p>Total: <code class="language-math math-inline">(K - 1)/2</code> real parts <code class="language-math math-inline">+</code> <code class="language-math math-inline">(K - 1)/2</code> imaginary parts =
 <code class="language-math math-inline">K - 1</code> candidate generators.</p>
-<p><em>Step 2 (eliminate imaginary parts via Theorem A).</em> By
-<a href="../../../../../en/quantum-observable-universe/#prop:cyclotomic-trilog-imaginary-closed-form">Trilogarithm imaginary part at <code class="language-math math-inline">\zeta_n</code>: closed form <code class="language-math math-inline">(n - 1)(n - 2)\pi^3 / (3 n^3)</code> for every root of unity</a>:</p>
+<p><em>Step 2 (the imaginary parts are Tate).</em> For <code class="language-math math-inline">1 \leq j \leq K - 1</code> the Fourier series <code class="language-math math-inline">\sum_{m \geq 1} \sin(m\theta)/m^3 = \pi^2\theta/6 - \pi\theta^2/4 + \theta^3/12</code> on <code class="language-math math-inline">[0, 2\pi]</code>, evaluated at <code class="language-math math-inline">\theta = 2\pi j/K</code>, gives</p>
 <pre><code class="language-math math-display">  \mathrm{Im}\,\mathrm{Li}_3(\zeta_K^j)
   \;=\;
-  \frac{(jK - 1)(jK - 2)\,\pi^3}{3\,(jK)^3}
-  \quad \text{(?)}</code></pre>
-<p>Wait — the formula applies at <code class="language-math math-inline">\zeta_n</code> with <code class="language-math math-inline">n = K/\gcd(j, K)</code>.
-For prime <code class="language-math math-inline">K</code> and <code class="language-math math-inline">1 \leq j \leq K - 1</code>, <code class="language-math math-inline">\gcd(j, K) = 1</code>, so
-<code class="language-math math-inline">\zeta_K^j</code> is itself a primitive <code class="language-math math-inline">K</code>th root. Apply Theorem A
-at <code class="language-math math-inline">n = K</code>:</p>
-<pre><code class="language-math math-display">  \mathrm{Im}\,\mathrm{Li}_3(\zeta_K^j)
-  \;=\;
-  \mathrm{sign}(\ldots) \cdot
-  \frac{(K - 1)(K - 2)\,\pi^3}{3\,K^3} \cdot (\text{sign from } j).</code></pre>
-<p>More precisely: <code class="language-math math-inline">\mathrm{Im}\,\mathrm{Li}_3(\zeta_K^j) = S_3(2\pi j/K)</code>
-where <code class="language-math math-inline">S_3</code> is bounded in magnitude by the closed-form expression
-<code class="language-math math-inline">(K - 1)(K - 2)\pi^3/(3K^3)</code> at the principal angle. By the
-multi-angle Tate-rational structure (Step 1 above), <strong>every imaginary
-part is a <code class="language-math math-inline">\mathbb{Q}</code>-linear combination of <code class="language-math math-inline">\pi^3</code></strong> — i.e., lies in
-the 1-dim Tate-line <code class="language-math math-inline">\pi^3 \mathbb{Q} \subset \mathcal{P}_3</code>.</p>
+  \frac{j\,(K - j)(K - 2j)\,\pi^3}{3\,K^3},</code></pre>
+<p>which at <code class="language-math math-inline">j = 1</code> is the closed form of
+<a href="../../../../../en/quantum-observable-universe/#prop:cyclotomic-trilog-imaginary-closed-form">Trilogarithm imaginary part at <code class="language-math math-inline">\zeta_n</code>: closed form <code class="language-math math-inline">(n - 1)(n - 2)\pi^3 / (3 n^3)</code> for every root of unity</a>.
+So <strong>every imaginary part is a rational multiple of <code class="language-math math-inline">\pi^3</code></strong>: it lies in
+the one-dimensional Tate line <code class="language-math math-inline">\pi^3 \mathbb{Q} \subset \mathcal{P}_3</code>.</p>
 <p>Under the Beilinson regulator quotient <code class="language-math math-inline">\mathcal{P}_3 \to \mathcal{P}_3 / \mathrm{Tate}</code>,
 <strong>all <code class="language-math math-inline">(K - 1)/2</code> imaginary parts collapse to zero</strong>. They contribute
 <strong>zero dimensions</strong> to <code class="language-math math-inline">\mathcal{V}_K</code>.</p>
@@ -120,34 +108,26 @@ in <code class="language-math math-inline">\mathcal{P}_3 / (\mathcal{P}_2 + \mat
 (real parts contribute at most <code class="language-math math-inline">(K - 3)/2</code>):</p>
 <pre><code class="language-math math-display">  \dim_{\mathbb{Q}} \mathcal{V}_K \;\leq\; \frac{K - 3}{2}.</code></pre>
 <p><code class="language-math math-inline">\square</code></p>
-<p><strong>Lower bound — conditional on Beilinson</strong></p>
-<p><strong>Claim.</strong> <code class="language-math math-inline">\dim_{\mathbb{Q}} \mathcal{V}_K \geq (K - 3)/2</code>, conditional
-on Beilinson's conjecture at <code class="language-math math-inline">\mathbb{Q}(\zeta_K)</code>.</p>
-<p><strong>Argument.</strong> Borel's theorem:
-for prime <code class="language-math math-inline">K</code>, <code class="language-math math-inline">\mathbb{Q}(\zeta_K)</code> is totally complex with <code class="language-math math-inline">r_2 = (K - 1)/2</code>.
-For <code class="language-math math-inline">n = 3</code> (odd):</p>
+<p><strong>Lower bound (open)</strong></p>
+<p>For prime <code class="language-math math-inline">K</code> the field <code class="language-math math-inline">\mathbb{Q}(\zeta_K)</code> is totally complex with
+<code class="language-math math-inline">r_2 = (K - 1)/2</code>, and Borel's theorem gives</p>
 <pre><code class="language-math math-display">  \dim_{\mathbb{Q}} K_5^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q}
   \;=\;
-  r_2 \;=\; \frac{K - 1}{2}.</code></pre>
-<p>This <code class="language-math math-inline">\frac{K - 1}{2}</code>-dim space includes the <code class="language-math math-inline">\zeta(3)</code>-line
-(rank 1, traces from <code class="language-math math-inline">K_5(\mathbb{Z}) \otimes \mathbb{Q}</code>); modding out
-gives a Borel-predicted <strong><code class="language-math math-inline">(K - 3)/2</code></strong>-dim "genuinely-new"
-component.</p>
-<p>Beilinson's conjecture at <code class="language-math math-inline">\mathbb{Q}(\zeta_K)</code> asserts that the
-Beilinson regulator image saturates this Borel rank — i.e., the
-<code class="language-math math-inline">(K - 3)/2</code> genuinely-new dimensions are <em>all realised</em> in
-<code class="language-math math-inline">\mathcal{V}_K</code>. Combined with the upper bound:</p>
-<pre><code class="language-math math-display">  \dim_{\mathbb{Q}} \mathcal{V}_K \;=\; \frac{K - 3}{2}
-  \quad \text{(conditional on Beilinson).}</code></pre>
-<p><strong>canonical PSLQ certification at <code class="language-math math-inline">K = 5, 7</code></strong></p>
-<p>the canonical formalism:</p>
+  r_2 \;=\; \frac{K - 1}{2},</code></pre>
+<p>one dimension of which, from <code class="language-math math-inline">K_5(\mathbb{Z}) \otimes \mathbb{Q}</code>, is the
+<code class="language-math math-inline">\zeta(3)</code>-line. The remaining <code class="language-math math-inline">(K - 3)/2</code> is the number in the conjecture.
+This does not prove the lower bound. The regulator sends a class to the
+vector of its values at all the complex places, and Borel's theorem says
+that these vectors span <code class="language-math math-inline">\mathbb{R}^{r_2}</code>. The conjecture is about the
+values at one place, as real numbers, and says that they satisfy no further
+<code class="language-math math-inline">\mathbb{Q}</code>-linear relation. The period conjecture predicts this.</p>
+<p><strong>Integer-relation search at <code class="language-math math-inline">K = 5, 7</code></strong></p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:cyclotomic-depth3-dimension-synthesis-table1-data">Table 1</a>.</p>
-<p>The <code class="language-math math-inline">K = 7</code> certificate verifies the dimension prediction one prime
-beyond the Bring-natural <code class="language-math math-inline">K = 5</code> case.</p>
+<p>The search finds no integer relation with coefficients up to the bound in the
+table, which is what the conjecture predicts. It is evidence and not a proof:
+a relation with larger coefficients is not excluded.</p>
 <p><strong>Predictions at higher primes</strong></p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:cyclotomic-depth3-dimension-synthesis-table2-data">Table 2</a>.</p>
-<p>Extending the PSLQ certificate to <code class="language-math math-inline">K \geq 11</code> is straightforward (the
-same formalism works); each test takes ~30 seconds at 50 dps.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

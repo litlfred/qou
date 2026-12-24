@@ -316,12 +316,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hyperbolic structures",
-          "heading": true
-        },
-        {
           "term": "pinched structures",
           "heading": false
+        },
+        {
+          "term": "hyperbolic structures",
+          "heading": true
         },
         {
           "term": "cusp shape",

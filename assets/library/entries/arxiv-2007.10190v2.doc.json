@@ -992,19 +992,19 @@
       "heading": false
     },
     {
-      "term": "stokes rays",
-      "heading": true
-    },
-    {
       "term": "quantum knot",
       "heading": false
     },
     {
-      "term": "stokes constants",
-      "heading": false
+      "term": "stokes rays",
+      "heading": true
     },
     {
       "term": "perturbative series",
+      "heading": false
+    },
+    {
+      "term": "stokes constants",
       "heading": false
     },
     {

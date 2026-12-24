@@ -2442,12 +2442,12 @@
       "heading": false
     },
     {
-      "term": "quasi-hopf structure",
-      "heading": false
-    },
-    {
       "term": "category tensor",
       "heading": true
+    },
+    {
+      "term": "quasi-hopf structure",
+      "heading": false
     },
     {
       "term": "weak hopf",

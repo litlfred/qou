@@ -111,8 +111,8 @@ where <code class="language-math math-inline">y_\lambda(q) = s_{\lambda, r}(Q) /
 coefficient (<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">the Jones–Markov trace theorem</a>,
 <a href="../../../../../en/quantum-observable-universe/#conj:alpha-k-derivation-procedure">the linear-system procedure for <code class="language-math math-inline">y_\lambda</code> and <code class="language-math math-inline">\alpha_k</code></a>)
 and <code class="language-math math-inline">\chi_\lambda</code> is the <code class="language-math math-inline">q</code>-Murnaghan–Nakayama character.</p>
-<p><strong>The categorical mass invariant.</strong> Setting
-<code class="language-math math-inline">M(\mathfrak{H}) := \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) = \nu_{\mathrm{SDP}} \cdot \sum_\lambda y_\lambda(q) \chi_\lambda(T_w)</code>
+<p><strong>The trace term of the mass invariant.</strong> Setting
+<code class="language-math math-inline">M_0(\mathfrak{H}) := \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) = \nu_{\mathrm{SDP}} \cdot \sum_\lambda y_\lambda(q) \chi_\lambda(T_w)</code>
 gives an element of <code class="language-math math-inline">\mathbb{Q}(q)</code>. Every quantity is finite-sum and
 exact, because the trace is a finite sum over the Wedderburn
 blocks, so no higher analytic content (asymptotic at roots of unity, volume conjecture,
@@ -126,46 +126,30 @@ irrep <code class="language-math math-inline">\rho_\lambda</code>).</p>
 <p>The Archimedean realization functor
 (<a href="../../../../../en/quantum-observable-universe/#def:archimedean-realization-functor">archimedean realization functor <code class="language-math math-inline">\mathcal{R}_{\mathrm{top}}</code></a>)
 sends <code class="language-math math-inline">\mathbb{Q}(q) \to \mathbb{R}</code> by evaluating at <code class="language-math math-inline">q_0</code> and fixes
-the dimensional bridge so that <code class="language-math math-inline">m_e \cdot M(\mathfrak{H})|_{q = q_0}</code>
+the dimensional bridge so that <code class="language-math math-inline">m_e \cdot M_0(\mathfrak{H})|_{q = q_0}</code>
 has units of MeV:</p>
-<pre><code class="language-math math-display">B(\mathfrak{H}) \;:=\; m_e \cdot M(\mathfrak{H}) \big|_{q = q_0} \;=\; m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) \big|_{q = q_0} \;\in\; \mathbb{R}.</code></pre>
-<p>This is the binding-energy prediction.</p>
-<p><strong>Post-Archimedean naming (borrowed, not part of derivation)</strong></p>
-<p>When <code class="language-math math-inline">T_w</code> is the image of a single braid whose closure <code class="language-math math-inline">K = \widehat{T_w}</code> is hyperbolic, by the volume conjecture
-<span class="cite" data-keys="kashaev1997 murakami-murakami2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/murakami-murakami2001/">Murakami and Murakami 2001</a>]</span> the asymptotic
-<code class="language-math math-inline">2\pi \lim_{N \to \infty} (1/N) \log |J_K(\zeta_N)|</code> at roots of unity
-<code class="language-math math-inline">\zeta_N = e^{2\pi i / N}</code> equals <code class="language-math math-inline">\mathrm{Vol}_{\mathrm{hyp}}(K)</code>,
-where <code class="language-math math-inline">J_K(q) = \mathrm{tr}_M(T_w)</code> is the Jones polynomial. Combined
-with Mostow rigidity <span class="cite" data-keys="mostow1968">[<a href="../../../../../en/folio-assistant-core/bibliography/references/mostow1968/">Mostow 1968</a>]</span> and Gromov's norm theorem
-<span class="cite" data-keys="gromov1982 thurston1978">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gromov1982/">Gromov 1982</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span>, the post-Archimedean number admits
-the conventional 3-manifold-theory name <code class="language-math math-inline">\mathrm{Vol}_{\mathrm{hyp}}(K)</code>.
-An <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-atom-word">atom word</a> with averaged letters is not such an image: it is
-the mean of its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-branch-link">branch links</a>, <code class="language-math math-inline">\mathrm{tr}_M(T_w)</code> is the
-mean of their Jones polynomials, and the volume name applies only branch by branch.</p>
-<p>This is <strong>borrowed, conventional, and used only as naming</strong>. The QOU
-mass identity above does not depend on the volume conjecture in any
-way: it is a finite-sum categorical statement, terminated by the
-Archimedean realisation.</p>
-<p><strong>Concluding identity</strong></p>
-<p>Combining the categorical leg and the Archimedean realisation,</p>
-<pre><code class="language-math math-display">B(\mathfrak{H}) \;=\; m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) \big|_{q = q_0}.</code></pre>
-<p>When <code class="language-math math-inline">T_w</code> is the image of a single braid with hyperbolic closure <code class="language-math math-inline">K = \widehat{T_w}</code>, this number coincides with
-<code class="language-math math-inline">\nu_{\mathrm{SDP}} \cdot m_e \cdot \mathrm{Vol}_{\mathrm{hyp}}(K)</code> via the volume
-conjecture, which is the conventional way of writing the same
-identity. <code class="language-math math-inline">\square</code></p>
+<pre><code class="language-math math-display">B_0(\mathfrak{H}) \;:=\; m_e \cdot M_0(\mathfrak{H}) \big|_{q = q_0} \;=\; m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) \big|_{q = q_0} \;\in\; \mathbb{R}.</code></pre>
+<p>This is the trace term of the binding energy.</p>
+<p><strong>Relation to hyperbolic volume</strong></p>
+<p>When <code class="language-math math-inline">T_w</code> is the image of a single braid whose closure <code class="language-math math-inline">K</code> is hyperbolic, the volume conjecture <span class="cite" data-keys="kashaev1997 murakami-murakami2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/murakami-murakami2001/">Murakami and Murakami 2001</a>]</span>, which is open, says that the coloured Jones polynomials <code class="language-math math-inline">J_N(K; q)</code>, normalised to <code class="language-math math-inline">1</code> on the unknot, satisfy
+<code class="language-math math-inline">2\pi \lim_{N \to \infty} \tfrac1N \log \lvert J_N(K; e^{2\pi i/N})\rvert = \mathrm{Vol}(K)</code>. This is a statement about all colours <code class="language-math math-inline">N</code> at roots of unity. The number <code class="language-math math-inline">\mathrm{tr}_M(T_w)</code> at <code class="language-math math-inline">q = q_0</code> involves one colour at one real value of <code class="language-math math-inline">q</code>, and the conjecture gives no equality between it and <code class="language-math math-inline">\mathrm{Vol}(K)</code>. The mass identity does not use the volume.
+An <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-atom-word">atom word</a> with averaged letters is not the image of a braid: it is the mean of its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-branch-link">branch links</a>, and <code class="language-math math-inline">\mathrm{tr}_M(T_w)</code> is the mean of their traces, so a volume can be named only branch by branch.</p>
+<p><strong>What the argument gives</strong></p>
+<p>Combining the categorical leg and the Archimedean realisation gives the trace term of the conjecture,</p>
+<pre><code class="language-math math-display">m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) \big|_{q = q_0}.</code></pre>
+<p>The conjectured invariant has two more terms, <code class="language-math math-inline">\mathrm{tower}(T_w)</code> and <code class="language-math math-inline">\mathrm{tr}_M(C_{\dim_q})</code>. The argument does not derive them, and it does not show that they are absent. <code class="language-math math-inline">\square</code></p>
 <p><strong>Methodological preconditions</strong></p>
 <p>The proof above presumes the joint-tower SDP is constructively in
 place (step 1 of the algorithm). Within the present implementation:</p>
 <ul>
 <li>For <code>principled-derivation</code> entries (electron, proton, neutron)
-the explicit <code class="language-math math-inline">\sigma</code>-words are direct (electron <code class="language-math math-inline">\sigma_1^3</code> in
-<code class="language-math math-inline">H_2</code>, proton/neutron <code class="language-math math-inline">(\sigma_1 \sigma_2^{-1})^3</code> in <code class="language-math math-inline">B_3</code>); steps
+the explicit <code class="language-math math-inline">\sigma</code>-words are direct (electron <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> in
+<code class="language-math math-inline">B_3</code>, proton/neutron <code class="language-math math-inline">(\sigma_1 \sigma_2^{-1})^3</code> in <code class="language-math math-inline">B_3</code>); steps
 2–6 of the algorithm run end-to-end. <code class="language-math math-inline">\nu_{\mathrm{SDP}} = 1</code> by definition.</li>
 <li>For <code>manual-historical</code> entries (<code class="language-math math-inline">{}^2</code>H, <code class="language-math math-inline">{}^{3}</code>H, <code class="language-math math-inline">{}^{3}</code>He) step 1 is pending;
-the post-Archimedean naming (volume from SnapPy) is substituted
-for the categorical Markov trace, justified by the volume
-conjecture. Re-running step 1 with the joint-tower SDP would
-replace this substitution with a principled derivation.</li>
+the evaluation puts a hyperbolic volume (from SnapPy) in place of the
+Markov trace. Nothing justifies that substitution, so these entries
+are not derived.</li>
 <li>For <code>recursive-on-⁴He</code> (<code class="language-math math-inline">{}^{8}</code>Be–<code class="language-math math-inline">{}^{40}</code>Ca) the recursion factors through
 the <code class="language-math math-inline">{}^{4}</code>He magic-A formula and inherits its methodology.</li>
 <li>A volume-match search that runs <em>backwards</em> from step 6 to a
@@ -173,13 +157,8 @@ candidate knot, bypassing step 1 entirely, is excluded: it
 reverse-engineers the knot from the AME <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> target rather than deriving
 it from the categorical pipeline.</li>
 </ul>
-<p>The collapsing-spectral-sequence framing
-(<a href="../../../../../en/quantum-observable-universe/#prop:gb-spectral-sequence">the Hochschild length-filtration spectral sequence</a>,
-<a href="../../../../../en/quantum-observable-universe/#prop:spectral-sequence-collapse">collapse of the Gröbner–Shirshov spectral sequence</a>)
-is what allows step 2 (Markov trace) to be a <em>finite</em> sum: <code class="language-math math-inline">E_\infty</code>-page
-identifications recover Wedderburn after one nontrivial differential,
-so no infinite-page resolution is needed and no asymptotic content
-enters the categorical leg.</p>
+<p>The trace in the categorical leg is a <em>finite</em> sum because <code class="language-math math-inline">H_n(q)</code> is a
+finite-dimensional semisimple algebra. No spectral sequence is used.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

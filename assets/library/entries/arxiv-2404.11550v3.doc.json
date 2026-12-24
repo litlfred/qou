@@ -1,0 +1,1217 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-2404.11550v3",
+  "title": "Modular resurgent structures",
+  "variant": "pdf",
+  "pages": 31,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": null,
+      "page": 2,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Basics of resurgence and quantum modularity",
+      "number": null,
+      "page": 4,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-basics-of-resurgence-and-quantum-modularity"
+    },
+    {
+      "level": 2,
+      "title": "Resurgent asymptotic series",
+      "number": null,
+      "page": 5,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-resurgent-asymptotic-series"
+    },
+    {
+      "level": 2,
+      "title": "Quantum modular forms",
+      "number": null,
+      "page": 7,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-quantum-modular-forms"
+    },
+    {
+      "level": 1,
+      "title": "Modular resurgence",
+      "number": null,
+      "page": 9,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-modular-resurgence"
+    },
+    {
+      "level": 2,
+      "title": "New perspectives on resurgence via L-functions",
+      "number": null,
+      "page": 9,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-new-perspectives-on-resurgence-via-l-functions"
+    },
+    {
+      "level": 2,
+      "title": "Modular resurgent structures",
+      "number": null,
+      "page": 15,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-modular-resurgent-structures"
+    },
+    {
+      "level": 1,
+      "title": "Examples of modular resurgent series",
+      "number": null,
+      "page": 18,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-examples-of-modular-resurgent-series"
+    },
+    {
+      "level": 2,
+      "title": "From topological strings",
+      "number": null,
+      "page": 18,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-from-topological-strings"
+    },
+    {
+      "level": 2,
+      "title": "From Maass cusp forms",
+      "number": null,
+      "page": 22,
+      "pageLabel": "21",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-from-maass-cusp-forms"
+    },
+    {
+      "level": 2,
+      "title": "From cusp forms",
+      "number": null,
+      "page": 27,
+      "pageLabel": "26",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-from-cusp-forms"
+    },
+    {
+      "level": 1,
+      "title": "Conclusions",
+      "number": null,
+      "page": 29,
+      "pageLabel": "28",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-conclusions"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 29,
+      "pageLabel": "28",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "0",
+      "labelEnd": "1",
+      "words": 179,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "modular resurgent",
+          "heading": false
+        },
+        {
+          "term": "resurgent series",
+          "heading": false
+        },
+        {
+          "term": "stokes constants",
+          "heading": false
+        },
+        {
+          "term": "claudia",
+          "heading": false
+        },
+        {
+          "term": "resurgence",
+          "heading": false
+        },
+        {
+          "term": "forms",
+          "heading": false
+        }
+      ],
+      "extract": "Modular resurgent structures Veronica Fantinia and Claudia Rellab aIH´ES, 91440 Bures-sur-Yvette, France bD´epartement de Physique Th´eorique, Universit´e de Gen`eve, CH-1211 Gen`eve, Switzerland E-mail: fantini@ihes.fr, claudia.rella@unige.ch Abstract: The theory of resurgence uniquely associates a factorially divergent formal power series with a collection of exponentially small non-perturbative corrections paired",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-2404.11550v3/blocks/prose-sec-front-matter",
+        "library/arxiv-2404.11550v3/blocks/table-001"
+      ]
+    },
+    {
+      "id": "sec-000-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 4,
+      "labelStart": "1",
+      "labelEnd": "3",
+      "words": 1274,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "modular resurgent",
+          "heading": false
+        },
+        {
+          "term": "strong-weak resurgent",
+          "heading": false
+        },
+        {
+          "term": "modular resurgence",
+          "heading": false
+        },
+        {
+          "term": "resurgent asymptotic",
+          "heading": false
+        },
+        {
+          "term": "resurgent series",
+          "heading": false
+        },
+        {
+          "term": "maass cusp",
+          "heading": false
+        },
+        {
+          "term": "resurgent structures",
+          "heading": false
+        },
+        {
+          "term": "resurgent symmetry",
+          "heading": false
+        }
+      ],
+      "extract": "Introduction 1 2 Basics of resurgence and quantum modularity 3 2.1 Resurgent asymptotic series 4 2.2 Quantum modular forms 6 3 Modular resurgence 8 3.1 New perspectives on resurgence via L-functions 8 3.2 Modular resurgent structures 14 4 Examples of modular resurgent series 17 4.1 From topological strings 17 4.2 From Maass cusp forms 21 4.3 From cusp forms 26 5 Conclusions 28 References 29 1 Introduction",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-basics-of-resurgence-and-quantum-modularity",
+      "number": null,
+      "title": "Basics of resurgence and quantum modularity",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 5,
+      "labelStart": "3",
+      "labelEnd": "4",
+      "words": 189,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "quantum modularity",
+          "heading": true
+        },
+        {
+          "term": "resurgence",
+          "heading": true
+        },
+        {
+          "term": "modular forms",
+          "heading": false
+        },
+        {
+          "term": "basics",
+          "heading": true
+        },
+        {
+          "term": "q-series",
+          "heading": false
+        }
+      ],
+      "extract": "Basics of resurgence and quantum modularity In this section, we review the necessary background notions in resurgence and quantum modularity. On the one hand, the theory of resurgence was developed by ´Ecalle [26] in the early 1980s to investigate the properties of factorially divergent formal power series beyond classical asymptotics. In favorable circumstances, the resurgent analysis of asymptotic series unveils a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-resurgent-asymptotic-series",
+      "number": null,
+      "title": "Resurgent asymptotic series",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 7,
+      "labelStart": "4",
+      "labelEnd": "6",
+      "words": 1318,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resurgent asymptotic",
+          "heading": true
+        },
+        {
+          "term": "asymptotic series",
+          "heading": true
+        },
+        {
+          "term": "borel transform",
+          "heading": false
+        },
+        {
+          "term": "borel plane",
+          "heading": false
+        },
+        {
+          "term": "median resummation",
+          "heading": false
+        },
+        {
+          "term": "gevrey asymptotic",
+          "heading": false
+        },
+        {
+          "term": "simple resurgent",
+          "heading": false
+        },
+        {
+          "term": "ˆϕω",
+          "heading": false
+        }
+      ],
+      "extract": "Resurgent asymptotic series The Borel transform B: z−αC[[z]] →ζ−αC{ζ}, where z, ζ are formal variables and α ∈R\\Z≥0, acts on z-monomials as B[zn−α] := ζn−α−1 Γ(n −α) , n ∈Z≥0 , (2.1) where Γ(n −α) is the gamma function. The action of the Borel transform above is extended by linearity to all formal power series in z−αC[[z]], while the Borel transform of the identity is conventionally denoted with the symbol δ :=",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-quantum-modular-forms",
+      "number": null,
+      "title": "Quantum modular forms",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 9,
+      "labelStart": "6",
+      "labelEnd": "8",
+      "words": 859,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "modular forms",
+          "heading": true
+        },
+        {
+          "term": "quantum modular",
+          "heading": true
+        },
+        {
+          "term": "holomorphic quantum",
+          "heading": false
+        },
+        {
+          "term": "eichler integral",
+          "heading": false
+        },
+        {
+          "term": "holomorphic function",
+          "heading": false
+        },
+        {
+          "term": "dedekind eta",
+          "heading": false
+        },
+        {
+          "term": "hγf",
+          "heading": false
+        },
+        {
+          "term": "cocycle",
+          "heading": false
+        }
+      ],
+      "extract": "Quantum modular forms A first description of quantum modular forms was given by Zagier in [2]. Namely, a function f : Q →C is called a quantum modular form of weight ω ∈1 2Z with respect to a subgroup Γ ⊆SL2(Z) if the cocycle hγ[f](y) := (cy + d)−ωf \u0012ay + b cy + d \u0013 −f(y) (2.16) – 6 – is better behaved than f(y) for all choices of γ = \u0000 a b c d \u0001 ∈Γ. More precisely, hγ[f](y) has better ana- lytic properties than the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-modular-resurgence",
+      "number": null,
+      "title": "Modular resurgence",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 144,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "modular resurgence",
+          "heading": true
+        },
+        {
+          "term": "resurgent",
+          "heading": false
+        },
+        {
+          "term": "asymptotic series",
+          "heading": false
+        },
+        {
+          "term": "l-functions",
+          "heading": false
+        }
+      ],
+      "extract": "Modular resurgence In this section, we consider a particular class of Gevrey-1 asymptotic series that replicate the central features of the resurgence of the spectral trace of local P2, which has been extensively studied in [21, 22]. Backed by this and other examples discussed in Section 4, we propose a new perspective on the resurgent structure of these asymptotic series by taking the point of view of the q-series",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-new-perspectives-on-resurgence-via-l-functions",
+      "number": null,
+      "title": "New perspectives on resurgence via L-functions",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 15,
+      "labelStart": "8",
+      "labelEnd": "14",
+      "words": 2786,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resurgent l-functions",
+          "heading": false
+        },
+        {
+          "term": "resurgence",
+          "heading": true
+        },
+        {
+          "term": "mellin transform",
+          "heading": false
+        },
+        {
+          "term": "resurgent series",
+          "heading": false
+        },
+        {
+          "term": "stokes constants",
+          "heading": false
+        },
+        {
+          "term": "corresponding l-series",
+          "heading": false
+        },
+        {
+          "term": "inverse mellin",
+          "heading": false
+        },
+        {
+          "term": "simple resurgent",
+          "heading": false
+        }
+      ],
+      "extract": "New perspectives on resurgence via L-functions One of the main features of resurgent asymptotic series is that one can compute the non-perturbative information hidden in the divergence of their coefficients by studying the structure of singularities in the Borel plane. Namely, starting from a germ at the origin, that is, the Borel transform of the asymptotic series, and analytically continuing it to the whole",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-modular-resurgent-structures",
+      "number": null,
+      "title": "Modular resurgent structures",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 18,
+      "labelStart": "14",
+      "labelEnd": "17",
+      "words": 1572,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "modular resurgent",
+          "heading": true
+        },
+        {
+          "term": "resurgent structures",
+          "heading": true
+        },
+        {
+          "term": "modular resurgence",
+          "heading": false
+        },
+        {
+          "term": "mellin resurgence",
+          "heading": false
+        },
+        {
+          "term": "resurgence paradigm",
+          "heading": false
+        },
+        {
+          "term": "resurgent series",
+          "heading": false
+        },
+        {
+          "term": "median resummation",
+          "heading": false
+        },
+        {
+          "term": "mellin transform",
+          "heading": false
+        }
+      ],
+      "extract": "Modular resurgent structures Our previous discussion highlights the leading role of the L-functions and their functional equation in describing new features of a particular type of resurgent asymptotic series. In this section, we address the relationship between quantum modularity and resurgent structures, which will clarify our choice of name for the paradigm of modular resurgence. We start by proposing the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-examples-of-modular-resurgent-series",
+      "number": null,
+      "title": "Examples of modular resurgent series",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": "17",
+      "labelEnd": "17",
+      "words": 89,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "modular resurgent",
+          "heading": true
+        },
+        {
+          "term": "resurgent series",
+          "heading": true
+        },
+        {
+          "term": "cusp forms",
+          "heading": false
+        }
+      ],
+      "extract": "Examples of modular resurgent series In this section, we describe two complete examples of the paradigm of modular resurgence. First, we show how the exact resurgent symmetry of Section 3.1 reproduces the strong-weak symmetry discovered in [22, Section 3] once specialized to the spectral trace of local P2. Then, we prove the conjectural statements brought forward in Section 3.2 for a large class of modular resurgent",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-from-topological-strings",
+      "number": null,
+      "title": "From topological strings",
+      "level": 2,
+      "pageStart": 18,
+      "pageEnd": 22,
+      "labelStart": "17",
+      "labelEnd": "21",
+      "words": 1562,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "strong-weak resurgent",
+          "heading": false
+        },
+        {
+          "term": "resurgent l-series",
+          "heading": false
+        },
+        {
+          "term": "all-orders perturbative",
+          "heading": false
+        },
+        {
+          "term": "perturbative coefficients",
+          "heading": false
+        },
+        {
+          "term": "resurgent structure",
+          "heading": false
+        },
+        {
+          "term": "stokes constants",
+          "heading": false
+        },
+        {
+          "term": "spectral trace",
+          "heading": false
+        },
+        {
+          "term": "perturbative expansions",
+          "heading": false
+        }
+      ],
+      "extract": "From topological strings Let us compare the paradigm of modular resurgence with the strong-weak resurgent symmetry of the spectral trace of local P2 and show that the construction presented here and the one of [22, Section 3] are coincident and complementary. We start by recalling the necessary background from [21, 22]. Following the prescription of [36], quantizing the mirror curve to local P2 gives rise to a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-from-maass-cusp-forms",
+      "number": null,
+      "title": "From Maass cusp forms",
+      "level": 2,
+      "pageStart": 22,
+      "pageEnd": 27,
+      "labelStart": "21",
+      "labelEnd": "26",
+      "words": 2309,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "maass cusp",
+          "heading": true
+        },
+        {
+          "term": "cusp forms",
+          "heading": true
+        },
+        {
+          "term": "odd π2n",
+          "heading": false
+        },
+        {
+          "term": "even π2n",
+          "heading": false
+        },
+        {
+          "term": "borel laplace",
+          "heading": false
+        },
+        {
+          "term": "median resummation",
+          "heading": false
+        },
+        {
+          "term": "laplace sums",
+          "heading": false
+        },
+        {
+          "term": "completed l-functions",
+          "heading": false
+        }
+      ],
+      "extract": "From Maass cusp forms A large class of examples of MRSs can be derived from a pair of L-functions satisfying a special type of functional equation and deeply related to Maass cusp forms with spectral parameter 1/2. Recall that a Maass cusp form with spectral parameter µ ∈C is a smooth PSL2(Z)-invariant function u: H →C that satisfies the following properties: 1. u is an eigenfunction of the hyperbolic Laplacian",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-from-cusp-forms",
+      "number": null,
+      "title": "From cusp forms",
+      "level": 2,
+      "pageStart": 27,
+      "pageEnd": 29,
+      "labelStart": "26",
+      "labelEnd": "28",
+      "words": 592,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cusp",
+          "heading": true
+        },
+        {
+          "term": "πim",
+          "heading": false
+        },
+        {
+          "term": "modular resurgent",
+          "heading": false
+        },
+        {
+          "term": "cusp form",
+          "heading": false
+        },
+        {
+          "term": "ame",
+          "heading": false
+        },
+        {
+          "term": "stokes constants",
+          "heading": false
+        },
+        {
+          "term": "resurgent structure",
+          "heading": false
+        },
+        {
+          "term": "smed",
+          "heading": false
+        }
+      ],
+      "extract": "From cusp forms In this section, we consider the L-function of a general cusp form. Breaking the modular invariance of the cusp form by adding to it a function written in terms of the exponential integral e1 in Eq. (4.45), we build a holomorphic function whose asymptotic series is modular resurgent. In particular, its Stokes constants are the Fourier coefficients of the original cusp form. Additionally, we show that",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-conclusions",
+      "number": null,
+      "title": "Conclusions",
+      "level": 1,
+      "pageStart": 29,
+      "pageEnd": 30,
+      "labelStart": "28",
+      "labelEnd": "29",
+      "words": 627,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resurgence paradigm",
+          "heading": false
+        },
+        {
+          "term": "modular resurgent",
+          "heading": false
+        },
+        {
+          "term": "mrss",
+          "heading": false
+        },
+        {
+          "term": "resurgent series",
+          "heading": false
+        },
+        {
+          "term": "modular forms",
+          "heading": false
+        },
+        {
+          "term": "maass cusp",
+          "heading": false
+        },
+        {
+          "term": "stokes constants",
+          "heading": false
+        },
+        {
+          "term": "median resummation",
+          "heading": false
+        }
+      ],
+      "extract": "Conclusions In this paper, we identified and studied a special class of resurgent Gevrey-1 asymptotic series that appear in various contexts, particularly in topological string theory on toric CY threefolds and in the theory of Maass cusp forms. Motivated by the recent mathematical and physical interest, we introduced the notion of a modular resurgent series, whose Borel plane displays an infinite tower of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 30,
+      "pageEnd": 31,
+      "labelStart": "29",
+      "labelEnd": "30",
+      "words": 800,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "quantum modularity",
+          "heading": false
+        },
+        {
+          "term": "math ematiques",
+          "heading": false
+        },
+        {
+          "term": "modular forms",
+          "heading": false
+        },
+        {
+          "term": "berlin heidelberg",
+          "heading": false
+        },
+        {
+          "term": "mari",
+          "heading": false
+        },
+        {
+          "term": "resurgence",
+          "heading": false
+        },
+        {
+          "term": "quantum invariants",
+          "heading": false
+        },
+        {
+          "term": "fantini",
+          "heading": false
+        }
+      ],
+      "extract": "[1] R. Lawrence and D. Zagier, Modular forms and quantum invariants of 3-manifolds, Asian J. Math. 3 (1999) 93–107. [2] D. Zagier, Quantum modular forms, Quanta of Maths 11 (2010) 659–675. [3] K. Bringmann, K. Mahlburg and A. Milas, Quantum modular forms and plumbing graphs of 3-manifolds, J. Combin. Theor. A 170 (2020) 105145, 32, [1810.05612]. [4] K. Bringmann, K. Mahlburg and A. Milas, Higher depth quantum",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 1,
+        "items": [
+          "Introduction"
+        ]
+      },
+      "found_not_listed": {
+        "count": 0,
+        "items": []
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "modular resurgent",
+      "heading": true
+    },
+    {
+      "term": "modular resurgence",
+      "heading": true
+    },
+    {
+      "term": "resurgent series",
+      "heading": true
+    },
+    {
+      "term": "resurgent l-functions",
+      "heading": false
+    },
+    {
+      "term": "resurgent asymptotic",
+      "heading": true
+    },
+    {
+      "term": "strong-weak resurgent",
+      "heading": false
+    },
+    {
+      "term": "modular forms",
+      "heading": true
+    },
+    {
+      "term": "resurgent l-series",
+      "heading": false
+    },
+    {
+      "term": "resurgent structure",
+      "heading": false
+    },
+    {
+      "term": "resurgent function",
+      "heading": false
+    },
+    {
+      "term": "resurgence paradigm",
+      "heading": false
+    },
+    {
+      "term": "simple resurgent",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "0",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 3,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 4,
+      "label": "3",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 5,
+      "label": "4",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 6,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 7,
+      "label": "6",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 8,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 9,
+      "label": "8",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 10,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 11,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 12,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 13,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 14,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 15,
+      "label": "14",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 16,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 17,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 18,
+      "label": "17",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 19,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 20,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 21,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 22,
+      "label": "21",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 23,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 24,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 25,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 26,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 27,
+      "label": "26",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 28,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 29,
+      "label": "28",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 30,
+      "label": "29",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 31,
+      "label": "30",
+      "source": "printed",
+      "confidence": 0.85
+    }
+  ],
+  "figures": [],
+  "tables": [
+    {
+      "label": "Table 1",
+      "caption": "",
+      "pages": [
+        1
+      ],
+      "columns": [
+        {
+          "titles": ""
+        },
+        {
+          "titles": "Modular resurgent structures"
+        }
+      ],
+      "rows": [
+        [
+          "",
+          ""
+        ],
+        [
+          "6202",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "nu",
+          ""
+        ],
+        [
+          "J",
+          "Veronica Fantinia and Claudia Rellab"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "6",
+          "aIHE´S, 91440 Bures-sur-Yvette, France"
+        ],
+        [
+          "2",
+          "b"
+        ],
+        [
+          "",
+          "D´epartement de Physique Th´eorique, Universit´e de Gen`eve, CH-1211 Gen`eve, Switzerland"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "]",
+          ""
+        ],
+        [
+          "T",
+          "E-mail: fantini@ihes.fr, claudia.rella@unige.ch"
+        ],
+        [
+          "N",
+          ""
+        ],
+        [
+          ".h",
+          "Abstract: The theory of resurgence uniquely associates a factorially divergent formal power series"
+        ],
+        [
+          "ta",
+          "with a collection of exponentially small non-perturbative corrections paired with a set of complex"
+        ],
+        [
+          "m",
+          "numbers known as Stokes constants. When the Borel plane displays a single infinite tower of sin-"
+        ],
+        [
+          "[",
+          "gularities, the secondary resurgent series are trivial, and the Stokes constants are coefficients of an"
+        ],
+        [
+          "",
+          "L-function, a rich analytic number-theoretic fabric underlies the resurgent structure of the asymp-"
+        ],
+        [
+          "3",
+          ""
+        ],
+        [
+          "v",
+          "totic series. We propose a new paradigm of modular resurgence that focuses on the role of the Stokes"
+        ],
+        [
+          "0",
+          "constantsandtheinterplayoftheq-seriesactingastheirgeneratingfunctionswiththecorresponding"
+        ],
+        [
+          "55",
+          "L-functions. Guided by two pivotal examples arising from topological string theory and the theory"
+        ],
+        [
+          "1",
+          "of Maass cusp forms, we introduce the notion of modular resurgent series, which we conjecture to"
+        ],
+        [
+          "1",
+          "have specific summability properties as well as to be related to quantum modular forms."
+        ],
+        [
+          ".4042:viXra",
+          ""
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-1.csv"
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 13,
+      "note": "contents from outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 14
+    },
+    {
+      "kind": "figures",
+      "state": "none",
+      "count": 0,
+      "note": "0 caption(s) read off the pages"
+    },
+    {
+      "kind": "tables",
+      "state": "found",
+      "count": 1,
+      "note": "drafts; backend pdfplumber 0.11.10; 6 candidate(s) dropped: under two columns or no row under the header; 22 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)"
+    },
+    {
+      "kind": "references",
+      "state": "found",
+      "count": 40
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no glossary, definitions or abbreviations section in the entry's sections",
+      "count": 0
+    },
+    {
+      "kind": "footnotes",
+      "state": "found",
+      "count": 12,
+      "note": "called from the text; also kept: 4 foot-of-page line(s) no mark calls, 371 mark(s) with no note found"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 14 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-2404.11550v3"
+  }
+}

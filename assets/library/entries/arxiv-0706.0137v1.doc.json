@@ -1604,11 +1604,11 @@
           "heading": false
         },
         {
-          "term": "πim",
+          "term": "aωr",
           "heading": false
         },
         {
-          "term": "aωr",
+          "term": "πim",
           "heading": false
         }
       ],
@@ -1904,11 +1904,11 @@
           "heading": false
         },
         {
-          "term": "singularity",
+          "term": "arg",
           "heading": false
         },
         {
-          "term": "arg",
+          "term": "singularity",
           "heading": false
         },
         {
@@ -2103,12 +2103,12 @@
           "heading": false
         },
         {
-          "term": "resurgence",
-          "heading": true
-        },
-        {
           "term": "singularity",
           "heading": false
+        },
+        {
+          "term": "resurgence",
+          "heading": true
         }
       ],
       "extract": "From now on we thus set f(x, y) = −x2 and we keep using the notation (70) for the diﬀerence operators D and P. Theorem 5 The nonzero solutions x(z) ∈C[[z−1]] of the equation Px = −x2 (71) are the formal series x(z) = ˜x0(z +a), where a ∈C is arbitrary and ˜x0(z) is the unique nonzero even formal solution: ˜x0(z) = −6z−2 + 15 2 z−4 −663 40 z−6 + · · · They are resurgent and Borel summable: the formal Borel transform",
@@ -2501,6 +2501,10 @@
       "heading": true
     },
     {
+      "term": "formal solution",
+      "heading": false
+    },
+    {
       "term": "resurgent solution",
       "heading": false
     },
@@ -2534,10 +2538,6 @@
     },
     {
       "term": "simple resurgent",
-      "heading": true
-    },
-    {
-      "term": "ecalle analytic",
       "heading": true
     }
   ],

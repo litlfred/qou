@@ -883,12 +883,12 @@
           "heading": false
         },
         {
-          "term": "topological",
-          "heading": true
-        },
-        {
           "term": "epr",
           "heading": false
+        },
+        {
+          "term": "topological",
+          "heading": true
         },
         {
           "term": "tensor product",
@@ -1376,11 +1376,11 @@
       "heading": true
     },
     {
-      "term": "bipartite entanglement",
+      "term": "diagrammatic states",
       "heading": false
     },
     {
-      "term": "diagrammatic states",
+      "term": "bipartite entanglement",
       "heading": false
     },
     {

@@ -212,11 +212,11 @@
           "heading": true
         },
         {
-          "term": "trivial n-bimodule",
+          "term": "contains bimodule",
           "heading": false
         },
         {
-          "term": "contains bimodule",
+          "term": "trivial n-bimodule",
           "heading": false
         },
         {

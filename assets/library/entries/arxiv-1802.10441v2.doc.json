@@ -494,12 +494,12 @@
           "heading": false
         },
         {
-          "term": "stokes",
-          "heading": true
-        },
-        {
           "term": "subleading saddle",
           "heading": false
+        },
+        {
+          "term": "stokes",
+          "heading": true
         },
         {
           "term": "leading saddle",
@@ -578,11 +578,11 @@
           "heading": false
         },
         {
-          "term": "discθ",
+          "term": "four-fold rotation",
           "heading": false
         },
         {
-          "term": "four-fold rotation",
+          "term": "discθ",
           "heading": false
         },
         {
@@ -1102,11 +1102,11 @@
           "heading": false
         },
         {
-          "term": "instanton sectors",
+          "term": "transseries ansatz",
           "heading": false
         },
         {
-          "term": "transseries ansatz",
+          "term": "instanton sectors",
           "heading": false
         },
         {
@@ -1590,15 +1590,15 @@
           "heading": false
         },
         {
-          "term": "strong-weak coupling",
-          "heading": false
-        },
-        {
           "term": "weak-coupling asymptotic",
           "heading": false
         },
         {
           "term": "numerical borel",
+          "heading": false
+        },
+        {
+          "term": "strong-weak coupling",
           "heading": false
         },
         {
@@ -1698,11 +1698,11 @@
           "heading": false
         },
         {
-          "term": "resurgence class",
+          "term": "hep-th",
           "heading": false
         },
         {
-          "term": "hep-th",
+          "term": "schiappa",
           "heading": false
         }
       ],
@@ -1770,11 +1770,11 @@
       "heading": false
     },
     {
-      "term": "stokes discontinuities",
+      "term": "transseries solution",
       "heading": true
     },
     {
-      "term": "transseries solution",
+      "term": "stokes discontinuities",
       "heading": true
     },
     {

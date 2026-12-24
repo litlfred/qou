@@ -459,12 +459,12 @@
           "heading": false
         },
         {
-          "term": "asymptotics",
-          "heading": true
-        },
-        {
           "term": "πvol",
           "heading": false
+        },
+        {
+          "term": "asymptotics",
+          "heading": true
         },
         {
           "term": "real axis",
@@ -695,15 +695,15 @@
           "heading": true
         },
         {
-          "term": "e2πiy",
-          "heading": false
-        },
-        {
           "term": "chern simons",
           "heading": false
         },
         {
           "term": "ﬁgure knot",
+          "heading": false
+        },
+        {
+          "term": "e2πiy",
           "heading": false
         },
         {

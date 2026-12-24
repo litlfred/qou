@@ -40,19 +40,47 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/EdgeAtlas.lean",
+      "line": 29
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas/QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas",
+     "description": {
+      "layer": "L2",
+      "text": "**Futer–Guéritaud, Proposition 2.5, with the metric.** If the shapes of an angle structure solve\nthe edge equations, then the ideal tetrahedra with these angles, placed in `ℍ³` and glued along their\nfaces, have a hyperbolic structure in whose charts each tetrahedron is its ideal tetrahedron in `ℍ³`.\nThe structure is complete, that is, its developing map is a bijection to `ℍ³`, exactly when the shapes\nsolve the completeness equations.\n\nProved in part. Missing: that the glued ideal tetrahedra are the glued simplices without their vertices also when the structure is not complete."
+     },
+     "usedBy": [
+      {
+       "label": "conj:shared-denominator-cusp-holonomy",
+       "title": "Shared-denominator cusp holonomy: roots of $(x; q)_n$ enforce Thurston completeness",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "QOU.HyperbolicVolume.Angled.gluingEquations",
      "keyword": "theorem",
      "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/GluingEquations.lean",
-      "line": 23
+      "line": 24
      },
      "package": "qou",
      "module": "QOU.Transcendental.HyperbolicVolume.Angled.GluingEquations",
      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.GluingEquations/QOU.HyperbolicVolume.Angled.gluingEquations",
      "description": {
       "layer": "L2",
-      "text": "**Futer–Guéritaud, Proposition 2.5**, the completeness criterion.\n\nProved in part. Missing: the incomplete metric that the edge equations alone give."
+      "text": "**Futer–Guéritaud, Proposition 2.5**, the completeness criterion.\n\nProved in part. Missing: the metric that the edge equations alone give, which is `exists_hyperbolicAtlas`."
      },
      "usedBy": [
       {
@@ -81,6 +109,34 @@
      "description": {
       "layer": "L2",
       "text": "**The shapes of a complete metric solve the completeness equations.**\n\nProved in part. Missing: that solutions of the equations give a complete metric, which is the other direction of `GluingEquations`."
+     },
+     "usedBy": [
+      {
+       "label": "conj:shared-denominator-cusp-holonomy",
+       "title": "Shared-denominator cusp holonomy: roots of $(x; q)_n$ enforce Thurston completeness",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.Angled.completenessEquations_iff_bijective_dev",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/CompleteIffBijective.lean",
+      "line": 24
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.CompleteIffBijective",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CompleteIffBijective/QOU.HyperbolicVolume.Angled.completenessEquations_iff_bijective_dev",
+     "description": {
+      "layer": "L2",
+      "text": "**The completeness equations hold exactly when the developing map is a bijection to `ℍ³`.**\n\nProved in part. Missing: the hyperbolic structure, which is `exists_hyperbolicAtlas`."
      },
      "usedBy": [
       {
@@ -125,7 +181,7 @@
      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalComplete/QOU.HyperbolicVolume.Angled.isCritical_iff_complete",
      "description": {
       "layer": "L2",
-      "text": "**Futer–Guéritaud, Theorem 1.2.**\n\nProved in part. Missing: the quotient of `ℍ³` as a manifold, for which this states the hypotheses of Poincaré's theorem."
+      "text": "**Futer–Guéritaud, Theorem 1.2.**\n\nProved in part. Missing: the complete metric itself, for which this states the hypotheses of Poincaré's theorem; `isHyperbolic_of_isCritical` gives the metric."
      },
      "usedBy": []
     },
@@ -164,6 +220,25 @@
      "description": {
       "layer": "L2",
       "text": "**Futer–Guéritaud, Theorem 1.2**, with the metric replaced by the gluing equations."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/CriticalIsHyperbolic.lean",
+      "line": 25
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
+     "description": {
+      "layer": "L2",
+      "text": "**A critical point gives a complete hyperbolic structure.** If the volume of the angle\nstructures of a connected gluing has a critical point, then the glued tetrahedra without their\nvertices have a complete hyperbolic structure of finite volume.\n\nProved in part. Missing: the converse, that the angles of a complete metric are a critical point, which is in `isCritical_iff_complete`."
      },
      "usedBy": []
     }
@@ -211,6 +286,11 @@
       "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical"
      }
     ]
    },
@@ -252,6 +332,11 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.GluingEquations"
      },
      {
+      "name": "QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas/QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas"
+     },
+     {
       "name": "QOU.HyperbolicVolume.Angled.gluingEquations",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.GluingEquations/QOU.HyperbolicVolume.Angled.gluingEquations"
@@ -260,6 +345,11 @@
       "name": "QOU.HyperbolicVolume.Angled.completenessEquations_of_conditions",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CompleteSolves/QOU.HyperbolicVolume.Angled.completenessEquations_of_conditions"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.completenessEquations_iff_bijective_dev",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CompleteIffBijective/QOU.HyperbolicVolume.Angled.completenessEquations_iff_bijective_dev"
      }
     ]
    },
@@ -371,6 +461,11 @@
       "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical"
      }
     ]
    },
@@ -396,6 +491,11 @@
       "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical"
      }
     ]
    },
@@ -438,42 +538,42 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 20,
+   "files": 26,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled",
-     "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled"
+     "files": 12,
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

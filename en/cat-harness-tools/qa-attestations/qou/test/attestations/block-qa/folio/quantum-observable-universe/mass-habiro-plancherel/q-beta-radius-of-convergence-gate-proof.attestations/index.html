@@ -423,6 +423,23 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;evidence&quot;: &quot;S↔L: the ref `qbeta_g_simple_pole_at_u_substrate` returns the class field `pole_location_is_u_substrate : qBetaCandidatePoleLocation = u_substrate` (lean:91-92, 105), a self-assuming projection. Its subject is an unconditional `axiom qBetaCandidatePoleLocation : ℝ` (lean:66), alongside `axiom qBetaLadderCoefficients : ℕ → ℝ` (lean:57), which is never used. Nothing links the pole to the series g(u) = Σ c_k u^k, and \&quot;simple pole\&quot; is not formalised at all. `u_substrate : ℝ := 0.008517234550156142` (lean:75) is a numerical anchor; `gate_satisfied_at_exact_match` is `x = x := rfl` (lean:136-138). The ts says the class is \&quot;over `CommRing R`\&quot; (ts:46), but the file is ℝ throughout. S↔P: Steps 1-2 (rational generating function, ratio and flatness signatures) are correct mathematics. The load-bearing Step 3, though, infers an exact simple pole at u_substrate from finitely many numerically pinned coefficients: \&quot;c_2, …, c_10 exhibit exactly the simple-pole signature … within the resolution of the k ≤ 10 window\&quot; (prf:47-59). Finite data cannot determine the dominant pole, so the statement&#39;s exact claim (md:1) exceeds what is proved. The c_k come from \&quot;canonical SDP extraction\&quot; at a proton-pinned q_0 (prf:3-5, 86) and the anchor is a \&quot;proton–muon re-pin\&quot; (prf:60-62, 75-76): data-anchored inputs. The 10⁻⁶ tolerance is \&quot;calibrated\&quot; from that swing (prf:74-79), a chosen threshold presented as part of the proposition (md:3).&quot;,
       &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: exposition&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3ca598320831&quot;,
+        &quot;ts&quot;: &quot;7f6e41a4c7ba&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[qsb4 triage] The text now says that a finite window cannot determine the pole; steps 1, 2 and 4 are correct and step 4 is conditional. The meaning of the fitted exponent beta is now stated.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T17:25:38.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;03c7c84d7c6c23008c00305af16932825330874d&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-6&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-23&quot;
+      }
     }
   ],
   &quot;da-lean-narrative-divergence&quot;: [

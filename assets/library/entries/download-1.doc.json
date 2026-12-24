@@ -565,11 +565,11 @@
           "heading": false
         },
         {
-          "term": "median",
+          "term": "r-tree",
           "heading": true
         },
         {
-          "term": "r-tree",
+          "term": "median",
           "heading": true
         },
         {

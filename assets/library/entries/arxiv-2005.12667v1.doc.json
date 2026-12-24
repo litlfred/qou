@@ -1513,11 +1513,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "quanta",
+          "term": "transmon",
           "heading": false
         },
         {
-          "term": "transmon",
+          "term": "quanta",
           "heading": false
         },
         {
@@ -3733,11 +3733,11 @@
           "heading": false
         },
         {
-          "term": "same cavity",
+          "term": "cavities separated",
           "heading": false
         },
         {
-          "term": "cavities separated",
+          "term": "same cavity",
           "heading": false
         },
         {

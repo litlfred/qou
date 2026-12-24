@@ -1355,8 +1355,8 @@
           "heading": false
         },
         {
-          "term": "power formula",
-          "heading": false
+          "term": "chiral",
+          "heading": true
         }
       ],
       "extract": "Effective Lagrangians have infinitely many terms, and an unlimited number of Feynman graphs can be calculated from them. Therefore, we need a scheme that makes the theory manageable and calculable. This scheme which tells us how to distinguish between large (important) and small (unimportant) contributions is chiral perturbation theory (ChPT). In ChPT, graphs are analyzed in terms of powers of small external momenta",

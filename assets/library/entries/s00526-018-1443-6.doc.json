@@ -652,12 +652,12 @@
           "heading": false
         },
         {
-          "term": "multiple integral",
-          "heading": false
-        },
-        {
           "term": "remaining",
           "heading": true
+        },
+        {
+          "term": "multiple integral",
+          "heading": false
         }
       ],
       "extract": "We aim to transform the truncated remaining parts Rε 1 and Rε 2 of the decomposition of the Möbius energy E in Sect. 3 into multiple integrals of analytic functions of several variables. This helps us to estimate the derivatives of the orthogonal projections of Rε 1 and Rε 2 later. Let 1 2 ≥ε > 0 and x ∈[0, 1]. We start by recalling the deﬁnition of the ﬁrst remaining part (R1γ )(x) = lim ε↓0(Rε 1γ )(x) where (Rε 1γ",

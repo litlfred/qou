@@ -7,7 +7,7 @@
    "claim": "arxiv-math-0611399v4#theorem:1.2",
    "kind": "theorem",
    "number": "1.2",
-   "rung": "stated",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Statement.lean",
-      "line": 82
+      "line": 73
      },
      "package": "qou",
      "module": "QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement",
@@ -25,6 +25,34 @@
      "description": {
       "layer": "L2",
       "text": "**Costantino, Theorem 1.2**: for `θ` of hyperbolic type and admissible `bⁿ` with `bⁿ/n → θ`,\nthe growth of the `6j`-symbols of `bⁿ` at `exp(2πi/n)` is `2 Vol(T(α))` with\n`αᵢ = |2π(θᵢ - 1/2)|`."
+     },
+     "usedBy": [
+      {
+       "label": "prop:q-cell-fcc-deficit-closed-form",
+       "title": "Closed form for the FCC edge deficit of regular hyperbolic $q$-cells",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/q-cell-fcc-deficit-closed-form.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:q-cell-fcc-deficit-closed-form"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.tendsto_growth",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/SixJ/TendstoGrowth.lean",
+      "line": 33
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJ.TendstoGrowth",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJ.TendstoGrowth/QOU.HyperbolicVolume.TruncatedTetrahedron.tendsto_growth",
+     "description": {
+      "layer": "L2",
+      "text": "**The growth of the `6j`-symbols** of hyperbolic type at `exp(2πi/n)` is `sixJRate θ x`, where\n`x` is the point of `racahInterval θ` at which the phase function is largest.\n\nProved in part. Missing: the volume formula for truncated tetrahedra."
      },
      "usedBy": [
       {
@@ -66,6 +94,11 @@
       "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement/QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.tendsto_growth",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJ.TendstoGrowth/QOU.HyperbolicVolume.TruncatedTetrahedron.tendsto_growth"
      }
     ]
    },
@@ -200,17 +233,27 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 3,
+   "files": 46,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/SixJ",
+     "files": 42,
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/SixJ"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron"
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core/HyperbolicVolume",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/lean/QOU/Core/HyperbolicVolume"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/c1edfed095b1746698561ae56ffa6b82d2f075a5/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     }
    ]
   }

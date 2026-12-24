@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hk10",
+  "dcterms:title": "Hikami 2005, Theorem 10: the quantum invariant of the Poincare sphere and the Eichler integral",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T02:10:00Z",
+  "dcterms:modified": "2026-12-24T02:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hk10--hikami-theorem-10-poincare-sphere.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-math-ph-0405028v2#theorem:10`, cited by\n`QOU/Transcendental/BraidKnotOctonion/KeystoneLRAmplitudeReal.lean`. Only the theorem; nothing about the keystone.\n\nChecked numerically for N = 2..7: with the surgery presentation centre 0, legs -2, 3, 5 the\nReshetikhin-Turaev sum equals the right side of (5.5).\n\n## Done when\n\n- [ ] The invariant is defined by the surgery sum, not by formula (2.11)\n- [ ] The finite identity over a commutative ring with a root of unity\n- [ ] The value of the quadratic Gauss sum, with its phase\n- [ ] The limit of the Eichler integral at 1/N\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

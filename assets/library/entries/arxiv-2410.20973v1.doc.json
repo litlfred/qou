@@ -476,8 +476,8 @@
           "heading": false
         },
         {
-          "term": "borel",
-          "heading": true
+          "term": "frac hbar",
+          "heading": false
         }
       ],
       "extract": "\\label{sec:BL-intro} Starting with a Gevrey-1 formal power series, the process of resurgence requires convergence and then analytic continuation of the series's Borel transform~\\cite{EcalleI,diverg-resurg-i}. Recall that the Borel transform $\\calB$ is defined as the formal inverse of the Laplace transform \\be\\label{eq:laplace} \\calL^\\vartheta(\\phi):=\\int_0^{e^{i\\vartheta}\\infty} e^{-\\z/\\hbar} \\phi(\\z) \\, d\\z\\,, \\ee",

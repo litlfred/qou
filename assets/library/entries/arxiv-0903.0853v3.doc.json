@@ -3347,11 +3347,11 @@
           "heading": false
         },
         {
-          "term": "gevrey extensions",
+          "term": "field mathbf",
           "heading": false
         },
         {
-          "term": "field mathbf",
+          "term": "gevrey extensions",
           "heading": false
         },
         {
@@ -3846,12 +3846,12 @@
           "heading": false
         },
         {
-          "term": "gevrey",
-          "heading": true
-        },
-        {
           "term": "croissanceqexp label",
           "heading": false
+        },
+        {
+          "term": "gevrey",
+          "heading": true
         },
         {
           "term": "subset mathbf",
@@ -5193,11 +5193,11 @@
           "heading": false
         },
         {
-          "term": "gevrey order",
+          "term": "let lambda",
           "heading": false
         },
         {
-          "term": "let lambda",
+          "term": "gevrey order",
           "heading": false
         },
         {

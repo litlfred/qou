@@ -82,11 +82,11 @@
           "heading": false
         },
         {
-          "term": "label eichler",
+          "term": "widetilde phi",
           "heading": false
         },
         {
-          "term": "widetilde phi",
+          "term": "label eichler",
           "heading": false
         },
         {
@@ -114,19 +114,19 @@
       "heading": false
     },
     {
-      "term": "eichler integral",
-      "heading": true
-    },
-    {
       "term": "mathop mathrm",
       "heading": false
     },
     {
-      "term": "label eichler",
-      "heading": false
+      "term": "eichler integral",
+      "heading": true
     },
     {
       "term": "widetilde phi",
+      "heading": false
+    },
+    {
+      "term": "label eichler",
       "heading": false
     },
     {

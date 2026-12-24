@@ -24,15 +24,11 @@
   "kind": "proposition",
   "title": "The torus links $T(2,n)$: components, Conway polynomial and Seifert genus",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-braid-closure"
+    "papers/quantum-observable-universe/blocks/def-braid-closure",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-torus-link-t2n-genus"
-  ],
-  "cites": [
-    "references/seifert1935",
-    "references/lickorish1997",
-    "references/cromwell1989"
   ],
   "tags": [
     "torus-link",
@@ -41,7 +37,7 @@
     "seifert-surface",
     "braid-closure"
   ],
-  "leanRef": "qou:QOU.Observations.TorusLinkT2nConway.t28_facts",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.two_strand_torus",
   "text": "torus-link-t2n-genus.md",
   "provenance": "authored"
 }
@@ -79,12 +75,11 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition II.7.164</span> <strong>The torus links <code class="language-math math-inline">T(2,n)</code>: components, Conway polynomial and Seifert genus.</strong> <em>For <code class="language-math math-inline">n \ge 1</code> let <code class="language-math math-inline">T(2,n)</code> be the closure of the two-strand braid <code class="language-math math-inline">\sigma_1^{\,n} \in B_2</code>, with <code class="language-math math-inline">\sigma_1</code> a positive crossing.</em></p>
 <ol>
-<li><em><code class="language-math math-inline">T(2,n)</code> has two components if <code class="language-math math-inline">n</code> is even and one if <code class="language-math math-inline">n</code> is odd.</em></li>
-<li><em>Its Conway polynomial <code class="language-math math-inline">\nabla_n(z) \in \mathbb{Z}[z]</code> is monic of degree <code class="language-math math-inline">n - 1</code>. In particular <code class="language-math math-inline">\nabla_8(z) = z^7 + 6z^5 + 10z^3 + 4z</code>.</em></li>
-<li><em>For <code class="language-math math-inline">n = 2k</code> the Seifert genus of <code class="language-math math-inline">T(2,2k)</code> is <code class="language-math math-inline">k - 1</code>, and it is attained by the Seifert surface of the closed braid, which has Euler characteristic <code class="language-math math-inline">2 - 2k</code>.</em></li>
+<li><em><code class="language-math math-inline">T(2,n)</code> has <code class="language-math math-inline">\gcd(2,n)</code> components: two if <code class="language-math math-inline">n</code> is even and one if <code class="language-math math-inline">n</code> is odd.</em></li>
+<li><em>Its <a href="../../../../../en/quantum-observable-universe/#prop:positive-braid-genus">Conway polynomial</a> <code class="language-math math-inline">\nabla_n(z) \in \mathbb{Z}[z]</code> is given by <code class="language-math math-inline">\nabla_0 = 0</code>, <code class="language-math math-inline">\nabla_1 = 1</code> and <code class="language-math math-inline">\nabla_{n+2} = z\,\nabla_{n+1} + \nabla_n</code>. It is monic of degree <code class="language-math math-inline">n - 1</code>. In particular <code class="language-math math-inline">\nabla_8(z) = z^7 + 6z^5 + 10z^3 + 4z</code>.</em></li>
+<li><em>Its genus is <code class="language-math math-inline">\bigl(n - \gcd(2,n)\bigr)/2</code>, that is <code class="language-math math-inline">k - 1</code> for <code class="language-math math-inline">n = 2k</code> and <code class="language-math math-inline">k</code> for <code class="language-math math-inline">n = 2k + 1</code>. It is attained by the surface of the closed braid, two discs joined by <code class="language-math math-inline">n</code> bands, which has Euler characteristic <code class="language-math math-inline">2 - n</code>.</em></li>
 </ol>
-<p><em>In particular <code class="language-math math-inline">T(2,8)</code> is a two-component link of Seifert genus <code class="language-math math-inline">3</code>, with Euler characteristic <code class="language-math math-inline">\chi = 2 - 8 = -6</code> and <code class="language-math math-inline">\mu = 2</code> boundary components.</em></p>
-<p>Item 1 and the Euler-characteristic count are computations in the braid group and in the integers. Item 2 is a computation in <code class="language-math math-inline">\mathbb{Z}[z]</code> once the Conway skein relation and its normalisation are granted <span class="cite" data-keys="lickorish1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lickorish1997/">Lickorish 1997</a>]</span>. The genus needs in addition the bound of the Conway polynomial by the size of a Seifert matrix <span class="cite" data-keys="lickorish1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lickorish1997/">Lickorish 1997</a>]</span>.</p>
+<p><em>In particular <code class="language-math math-inline">T(2,8)</code> is a two-component link of genus <code class="language-math math-inline">3</code>, and the surface has <code class="language-math math-inline">\chi = 2 - 8 = -6</code>.</em></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -95,11 +90,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:torus-link-t2n-genus</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The torus links $T(2,n)$: components, Conway polynomial and Seifert genus</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-braid-closure</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-braid-closure</li><li>papers/quantum-observable-universe/blocks/prop-positive-braid-genus</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-torus-link-t2n-genus</dd>
-<dt>cites</dt><dd><ul><li>references/seifert1935</li><li>references/lickorish1997</li><li>references/cromwell1989</li></ul></dd>
 <dt>tags</dt><dd><ul><li>torus-link</li><li>genus-3</li><li>conway-polynomial</li><li>seifert-surface</li><li>braid-closure</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Observations.TorusLinkT2nConway.t28_facts</dd>
+<dt>leanRef</dt><dd>qou:QOU.MathlibExt.PL.GeomBraid.two_strand_torus</dd>
 <dt>text</dt><dd>torus-link-t2n-genus.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

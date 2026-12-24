@@ -770,7 +770,7 @@
           "heading": false
         },
         {
-          "term": "companion mathcal",
+          "term": "aligned arraycolsep",
           "heading": false
         }
       ],
@@ -1334,11 +1334,11 @@
           "heading": false
         },
         {
-          "term": "knot polynomials",
+          "term": "coloured polynomials",
           "heading": false
         },
         {
-          "term": "coloured polynomials",
+          "term": "knot polynomials",
           "heading": false
         }
       ],

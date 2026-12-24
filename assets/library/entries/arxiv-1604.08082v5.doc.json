@@ -1394,7 +1394,7 @@
           "heading": false
         },
         {
-          "term": "perturbative expansion",
+          "term": "scale dependence",
           "heading": false
         }
       ],
@@ -2941,11 +2941,11 @@
           "heading": false
         },
         {
-          "term": "strong coupling",
+          "term": "pqcd",
           "heading": false
         },
         {
-          "term": "pqcd",
+          "term": "strong coupling",
           "heading": false
         }
       ],
@@ -4180,11 +4180,11 @@
           "heading": false
         },
         {
-          "term": "qcd corrections",
+          "term": "blumlein",
           "heading": false
         },
         {
-          "term": "blumlein",
+          "term": "qcd corrections",
           "heading": false
         },
         {
@@ -5928,7 +5928,7 @@
           "heading": false
         },
         {
-          "term": "analytic approach",
+          "term": "solovtsova",
           "heading": false
         }
       ],
@@ -6024,7 +6024,7 @@
           "heading": false
         },
         {
-          "term": "nonperturbative contributions",
+          "term": "arbuzov",
           "heading": false
         }
       ],

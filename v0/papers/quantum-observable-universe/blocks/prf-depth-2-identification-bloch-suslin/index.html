@@ -65,18 +65,22 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:depth-2-identification-bloch-suslin">en/quantum-observable-universe/#prf:depth-2-identification-bloch-suslin</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Argument for the depth-2 identification (Bloch–Suslin).</strong> <strong>Argument.</strong></p>
-<p><strong>Step 1 (Bloch group, Bloch 1978).</strong> Define the Bloch group of <code class="language-math math-inline">F</code>:</p>
-<pre><code class="language-math math-display">  \mathfrak{B}(F)
+<p><strong>Step 1 (Bloch group, Bloch 1978).</strong> Define the pre-Bloch group of <code class="language-math math-inline">F</code>:</p>
+<pre><code class="language-math math-display">  \mathfrak{P}(F)
   \;:=\;
   \mathbb{Z}[F^\times \setminus \{1\}] \;/\; \bigl(\text{5-term relations, torsion}\bigr)</code></pre>
 <p>where the 5-term relations are</p>
 <pre><code class="language-math math-display">  \{x\}_2 - \{y\}_2 + \left\{\tfrac{y}{x}\right\}_2 - \left\{\tfrac{1 - x^{-1}}{1 - y^{-1}}\right\}_2 + \left\{\tfrac{1 - x}{1 - y}\right\}_2 \;=\; 0</code></pre>
-<p>for all <code class="language-math math-inline">x, y \in F^\times</code> with <code class="language-math math-inline">x, y, x/y \neq 1</code>.</p>
+<p>for all <code class="language-math math-inline">x, y \in F^\times</code> with <code class="language-math math-inline">x, y, x/y \neq 1</code>. The Bloch group is the kernel of the map to the exterior square,</p>
+<pre><code class="language-math math-display">  \mathfrak{B}(F)
+  \;:=\;
+  \ker\bigl(\mathfrak{P}(F) \to \Lambda^2 F^\times,\;\; \{x\}_2 \mapsto x \wedge (1 - x)\bigr),</code></pre>
+<p>taken modulo torsion. A single symbol <code class="language-math math-inline">\{x\}_2</code> is in general not in <code class="language-math math-inline">\mathfrak{B}(F)</code>; only the combinations whose image in <code class="language-math math-inline">\Lambda^2 F^\times</code> vanishes are.</p>
 <p>Let <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{r_2} \colon F \hookrightarrow \mathbb{C}</code> be representatives of the complex places of <code class="language-math math-inline">F</code>. For each <code class="language-math math-inline">\sigma_j</code>, the Bloch–Wigner dilogarithm <code class="language-math math-inline">D</code> extends <code class="language-math math-inline">\mathbb{Q}</code>-linearly to a <em>well-defined</em> map</p>
-<pre><code class="language-math math-display">  D \circ \sigma_j \;\colon\; \mathfrak{B}(F) \otimes \mathbb{Q} \;\longrightarrow\; \mathbb{R},
+<pre><code class="language-math math-display">  D \circ \sigma_j \;\colon\; \mathfrak{P}(F) \otimes \mathbb{Q} \;\longrightarrow\; \mathbb{R},
   \qquad \{x\}_2 \longmapsto D(\sigma_j(x)),</code></pre>
 <p>because <code class="language-math math-inline">D</code> satisfies the 5-term relation as a function on
-<code class="language-math math-inline">\mathbb{C} \setminus \{0, 1\}</code> (Wigner 1955; Bloch 1978). At a real place <code class="language-math math-inline">D</code> vanishes identically, so only the complex places contribute.</p>
+<code class="language-math math-inline">\mathbb{C} \setminus \{0, 1\}</code> (Wigner 1955; Bloch 1978). It is used below on the subgroup <code class="language-math math-inline">\mathfrak{B}(F) \otimes \mathbb{Q}</code>. At a real place <code class="language-math math-inline">D</code> vanishes identically, so only the complex places contribute.</p>
 <p><strong>Step 2 (Suslin's isomorphism).</strong> <em>Theorem (Suslin).</em>
 There is a natural isomorphism of <code class="language-math math-inline">\mathbb{Q}</code>-vector spaces</p>
 <pre><code class="language-math math-display">  K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}
@@ -126,7 +130,7 @@ to the regulator <code class="language-math math-inline">\mathrm{reg}_2</code> w
 as coordinates; the top arrow is read place by place, <code class="language-math math-inline">\tau_{\mathrm{arch}}</code>
 being taken at each embedding <code class="language-math math-inline">\sigma_j</code>.</p>
 <p><strong>Scope of the argument</strong></p>
-<p><strong>Given Step 3</strong>:</p>
+<p><strong>Given Step 3</strong>, and given that the depth-2 piece modulo <code class="language-math math-inline">\mathcal{P}_1</code> is spanned by the combinations <code class="language-math math-inline">\sum_i n_i \mathrm{Li}_2^q(z_i)</code> with <code class="language-math math-inline">\sum_i n_i\, z_i \wedge (1 - z_i) = 0</code>:</p>
 <ul>
 <li><code class="language-math math-inline">G^{(2)}(\mathcal{H}_q)\big|_F \big/ \mathcal{P}_1</code> has dimension
 <code class="language-math math-inline">\dim K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} = r_2</code> (Borel for

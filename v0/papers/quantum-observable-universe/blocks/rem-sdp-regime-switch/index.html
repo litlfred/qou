@@ -81,9 +81,7 @@ addEventListener("DOMContentLoaded", () => {
   \end{pmatrix}
   \;\succeq\; 0</code></pre>
 <p><em>Here, <code class="language-math math-inline">\mu_\lambda</code> is the <code class="language-math math-inline">q</code>-Laplacian eigenvalue and <code class="language-math math-inline">c_{\lambda\lambda'}</code> is the coupling determined by the atom observables.</em></p>
-<p><em>A regime switch occurs at <code class="language-math math-inline">(Z, N)</code> values where <code class="language-math math-inline">c_{\lambda\lambda'} \to 0</code>. The PSD block drops from rank 2 to rank 1, the active-constraint set of the SDP jumps, and the atom's density matrix loses coherence between <code class="language-math math-inline">\lambda</code> and <code class="language-math math-inline">\lambda'</code>.</em></p>
-<p><code class="language-math math-inline">\square</code></p>
-<p>The SDP is solved numerically, with a scalar-LP fallback.</p>
+<p><em>A regime switch is a value of <code class="language-math math-inline">(Z, N)</code> where <code class="language-math math-inline">c_{\lambda\lambda'} = 0</code>. There the block is diagonal, so the condition splits into two scalar ones, <code class="language-math math-inline">\mu_\lambda - y_0 - y_\lambda \geq 0</code> and <code class="language-math math-inline">\mu_{\lambda'} - y_0 - y_{\lambda'} \geq 0</code>, and <code class="language-math math-inline">\lambda</code> and <code class="language-math math-inline">\lambda'</code> are no longer coupled. The rank of the block drops to <code class="language-math math-inline">1</code> at a different place, where <code class="language-math math-inline">c_{\lambda\lambda'}^2</code> equals the product of the two diagonal entries and they are not both zero.</em></p>
 </div>
 
 </section>

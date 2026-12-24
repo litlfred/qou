@@ -217,6 +217,22 @@
       },
       &quot;result&quot;: &quot;pass&quot;,
       &quot;evidence&quot;: &quot;PASS. Statement, narrative proof and Lean agree. The defect found at 4b8375b355 is corrected: q^2 != 1 implies (r c_q)^2 != id, with equivalence when r^2 = 1 (over a domain). All paper-local imports and the block recompiled at this commit with default options; axioms: propext, Classical.choice, Quot.sound. DEFINITIONS (Coaction.lean): coact b T sends b_j to sum_i b_i x T_ij; coact2 b T sends b_k x b_l to sum b_i x b_j x T_ik T_jl; &#39;commutes&#39; is coaction o f = (f x id_H) o coaction. cupCapEnd b q^{-1} and braidingEnd b q have on the basis exactly the values the text gives for E and c_q; pairImage is mu, tau(f), delta composed, that is tau(f) on V x V. The three clauses of the Lean are items 1-3; in item 2 T is the image of the generators of O_{q^{-1}}(SU(2)), as in the text. The closing paragraph now states the condition under which item 2 applies to the coend H of prop:fusion-rule-semisimple. The translation between linear maps and coefficients is proved (commutes_coact_iff, eq_smul_one_add_iff, endCoeff_injective), so nothing is assumed there. The proof text is unchanged since the first reading, where every step was rederived. The remarks on the replaced conjecture and on non-vacuity in the first verdict still hold.&quot;
+    },
+    {
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-23&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-23T18:00:22Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f5d34e3bf7e4343d8ea38626176d43c6c1c819f0&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5d30fa4363c7&quot;,
+        &quot;ts&quot;: &quot;91d3523bda15&quot;,
+        &quot;proof_md&quot;: &quot;79a2d8fd1a27&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;PASS. Statement, narrative proof and Lean agree, with the hypothesis q^2 - 1 in nonZeroDivisors. NaturalEnd, Coaction, BraidedFibre, FusionRule, HalfTwist, SimpleEnd, KauffmanCrossing and KauffmanSquare were recompiled at e06549f9b4 with default options, then all six blocks that import them; axioms of this theorem: propext, Classical.choice, Quot.sound. STEP 1: c_q^{-1} = c_q - (q - q^{-1}) checked; the order of factors in B&#39; is right, since the inverse of beta_{V0, V0 x V0} = (id x beta)(beta x id) is (beta^{-1} x id)(id x beta^{-1}). STEP 2: recomputed symbolically. The four coefficients of (1) with third strand from e0 to e1 are the four displayed equations times q - q^{-1}. The coefficient of e0 x e1 in the image of e0 x e0 in (2), third strand from e1 to e0, is -q^{-1}(q - q^{-1})(Phi(00,00) - Phi(01,01) - q Phi(01,10)). With the first equation this gives q(Phi(10,01) - Phi(01,10)) = 0, and the remaining entries follow as written. The weight argument needs only q - 1 and q^2 - 1. LAST PARAGRAPH OF THE STATEMENT: (r c_q)^2 = id gives r^2 q^2 = 1 and, from the image of e0 x e1, q - q^{-1} = 0; so q^2 != 1 implies chirality, and for r^2 = 1 the converse holds. STEPS 3 AND 4 are unchanged; Step 4 does not use the condition on q beyond item 1. CHANGE SINCE e06549f9b4: one sentence in the proof now says that every solution is a combination of the identity and the cup-cap, which is exactly what is shown and what exists_of_slides states. No Lean file changed, so nothing was recompiled.&quot;
     }
   ]
 }</pre></dd>

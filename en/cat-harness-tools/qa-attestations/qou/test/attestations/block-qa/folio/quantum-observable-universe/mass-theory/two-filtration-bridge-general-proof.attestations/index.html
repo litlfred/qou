@@ -423,6 +423,23 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;evidence&quot;: &quot;S↔P: Step 1 is false for the Kazhdan–Lusztig bar involution. The prf claims \&quot;bar(e_λ) = e_{λ&#39;}\&quot; (prf:8-9). Exact counterexample in H_2 (balanced convention, σ⁻¹ = σ − h): e_(2) = (σ + q⁻¹)/(q + q⁻¹). Under bar (q ↦ q⁻¹, σ ↦ σ⁻¹) it maps to (σ − h + q)/(q⁻¹ + q) = (σ + q⁻¹)/(q + q⁻¹) = e_(2), not e_(1,1) (sympy difference 0). The bar involution fixes every e_λ; the involution that transposes λ is the Goldman/sign-type σ ↦ −σ⁻¹ (or its composite with bar), which the prf does not name. Steps 2-3 are heuristic pairings with no definition of \&quot;pairing with a depth-n grouplike\&quot; (prf:31-57; \&quot;non-by definition\&quot; at prf:36, 49 is garbled). d_II is defined only through conj:two-filtration-bridge (md:9-10), so the \&quot;theorem-level\&quot; claim for all partitions (md:3-4, ts tag \&quot;theorem-level\&quot;) rests on a conjecture plus a false step.&quot;,
       &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: other&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e9783b335eab&quot;,
+        &quot;ts&quot;: &quot;c1ab8f857b44&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[qsb4 triage] The argument now uses the Goldman involution for transposition, says that bar fixes every idempotent, and lists what is not proved.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T17:25:38.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;03c7c84d7c6c23008c00305af16932825330874d&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-6&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-23&quot;
+      }
     }
   ],
   &quot;da-lean-narrative-divergence&quot;: [

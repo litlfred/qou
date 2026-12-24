@@ -26,11 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-surface",
     "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus",
     "papers/quantum-observable-universe/blocks/thm-hoefsmit-ew-cell-content"
-  ],
-  "cites": [
-    "references/seifert1935",
-    "references/bennequin1983"
   ],
   "tags": [
     "electroweak",
@@ -83,7 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>Genus.</em> With <code class="language-math math-inline">c = 2k</code> and <code class="language-math math-inline">\mu = 2</code>, the equation <code class="language-math math-inline">2 - 2k = 2 - 2g - 2</code> has the single solution <code class="language-math math-inline">g = k - 1</code>. At <code class="language-math math-inline">k = 2, 3, 4</code> this gives <code class="language-math math-inline">1, 2, 3</code>.</p>
 <p><em>Order and enumeration.</em> Since <code class="language-math math-inline">g = k - 1</code> increases with <code class="language-math math-inline">k</code>, more twists give a strictly larger genus, and the largest of the three, <code class="language-math math-inline">3</code>, is at most <code class="language-math math-inline">4</code>. The genus lies in <code class="language-math math-inline">\{1, 2, 3\}</code> exactly when <code class="language-math math-inline">k \in \{2, 3, 4\}</code>. <code class="language-math math-inline">\square</code></p>
 <p><strong>Consequences proved elsewhere.</strong>
-These are not part of the proposition and are pending. The canonical surface of a positive braid closure has minimal genus <span class="cite" data-keys="bennequin1983">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bennequin1983/">Bennequin 1983</a>]</span>, so <code class="language-math math-inline">1, 2, 3</code> are the Seifert genera of the three links. By the embeddability bound <code class="language-math math-inline">g(K) \leq g(\Sigma_4) = 4</code> of <a href="../../../../../en/quantum-observable-universe/#prop:torus-embeddable-complete">the torus embeddability result</a>, the three links co-embed in the genus-<code class="language-math math-inline">4</code> Seifert fiber of Bring's surface alongside the saturating force-carriers <code class="language-math math-inline">\{T(2,9), T(3,5)\}</code>. The pairwise orthogonality of the Hoefsmit idempotents of the three cells in <code class="language-math math-inline">\mathrm{End}_R(V^{\otimes 6})</code> is item 2 of <a href="../../../../../en/quantum-observable-universe/#thm:hoefsmit-ew-cell-content">the Hoefsmit cell content of the far-commuting triple</a>.</p>
+The canonical surface of a positive braid closure in which every generator occurs has <a href="../../../../../en/quantum-observable-universe/#prop:positive-braid-genus">minimal genus</a>, so <code class="language-math math-inline">1, 2, 3</code> are the Seifert genera of the three links. By the embeddability bound <code class="language-math math-inline">g(K) \leq g(\Sigma_4) = 4</code> of <a href="../../../../../en/quantum-observable-universe/#prop:torus-embeddable-complete">the torus embeddability result</a>, the three links co-embed in the genus-<code class="language-math math-inline">4</code> Seifert fiber of Bring's surface alongside the saturating force-carriers <code class="language-math math-inline">\{T(2,9), T(3,5)\}</code>. The pairwise orthogonality of the Hoefsmit idempotents of the three cells in <code class="language-math math-inline">\mathrm{End}_R(V^{\otimes 6})</code> is item 2 of <a href="../../../../../en/quantum-observable-universe/#thm:hoefsmit-ew-cell-content">the Hoefsmit cell content of the far-commuting triple</a>.</p>
 <p><strong>Scope.</strong>
 This proposition supplies the genus count behind the electroweak torus-link story. It does not fix which link carries <code class="language-math math-inline">W^\pm</code> versus <code class="language-math math-inline">Z</code> versus <code class="language-math math-inline">H</code>. That physical identification constitutes the subsequent conjecture. This conjecture relies on the open selection, charge, and spin sub-conjectures.</p>
 </div>
@@ -96,8 +93,7 @@ This proposition supplies the genus count behind the electroweak torus-link stor
 <dt>label</dt><dd>prop:electroweak-triplet-bring-embedding</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The even-twist triplet $T(2,4), T(2,6), T(2,8)$ has canonical Seifert genera $1, 2, 3 \leq g(\Sigma_4)$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-brings-surface</li><li>papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete</li><li>papers/quantum-observable-universe/blocks/thm-hoefsmit-ew-cell-content</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/seifert1935</li><li>references/bennequin1983</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-brings-surface</li><li>papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete</li><li>papers/quantum-observable-universe/blocks/prop-positive-braid-genus</li><li>papers/quantum-observable-universe/blocks/thm-hoefsmit-ew-cell-content</li></ul></dd>
 <dt>tags</dt><dd><ul><li>electroweak</li><li>torus-link</li><li>seifert-genus</li><li>bring-embedding</li><li>provable</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.ParticleInteractions.electroweak_triplet_bring_embedding</dd>
 <dt>text</dt><dd>electroweak-triplet-bring-embedding.md</dd>

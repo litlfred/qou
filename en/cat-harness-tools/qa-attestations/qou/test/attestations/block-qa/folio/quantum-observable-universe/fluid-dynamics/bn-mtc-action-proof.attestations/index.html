@@ -424,6 +424,23 @@
       &quot;severity&quot;: &quot;critical&quot;,
       &quot;evidence&quot;: &quot;Lean: n = 2 only; ρ is a hypothesis (no construction of ρ_n for all n); needs `hV : c² ≠ id`. Statement: \&quot;for any non-trivial simple V\&quot; ρ_n does not factor through S_n. Proof only uses that some V has c² ≠ id. Counterexample: def:observable-mtc is U_q(sl₂) at q = e^{2πi/N}, simples V₀…V_{N−2}. For N = 4 the simple current V₂ has V₂⊗V₂ ≅ V₀ and c_{V₂,V₂} = ±1 (twist θ = e^{2πi·k/4} with k = 2, c² = θ⁻² = 1), so ρ_n factors through S_n. Same for every even N&quot;,
       &quot;notes&quot;: &quot;Hand review 2026-11-15 (statement vs narrative proof); issue #8020. &quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d9675aea43e7&quot;,
+        &quot;ts&quot;: &quot;ef280b6cf3fa&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[qsb4 triage] The statement now assumes c_{V,V}^2 != id and states the factoring criterion as an if and only if; the simple-current counterexample is in the statement.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-23T17:25:38.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;03c7c84d7c6c23008c00305af16932825330874d&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/devils-advocate-watcher&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-6&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-23&quot;
+      }
     }
   ],
   &quot;da-lean-narrative-divergence&quot;: [

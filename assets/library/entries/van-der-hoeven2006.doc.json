@@ -902,11 +902,11 @@
           "heading": false
         },
         {
-          "term": "grid-based summation",
+          "term": "diﬀerential newton",
           "heading": false
         },
         {
-          "term": "diﬀerential newton",
+          "term": "grid-based summation",
           "heading": false
         },
         {
@@ -3009,12 +3009,12 @@
       "heading": false
     },
     {
-      "term": "grid-based summation",
-      "heading": true
-    },
-    {
       "term": "ordered monomial",
       "heading": false
+    },
+    {
+      "term": "grid-based summation",
+      "heading": true
     },
     {
       "term": "grid-based subset",

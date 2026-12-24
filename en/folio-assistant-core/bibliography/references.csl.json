@@ -31052,6 +31052,24 @@
     "note": "arXiv:2410.20973. PROVES the Garoufalidis–Gu–Mariño conjecture that the perturbative (trivial-connection) series of the hyperbolic knots 4₁ and 5₂ are resurgent and Borel summable, and gives an algorithm computing the Borel–Laplace (median) resummation explicitly as the Andersen–Kashaev state integral, with explicit Stokes constants. Directly on-point for the QOU c₃-via-Borel route: 4₁ is the muon anchor and 5₂ is the saddle source (PR #4408 canonical saddle values, #4414 q-Borel Lean chain). The state-integral = Borel-Laplace identity is the closed-form target the median_borel_resummation probe approximates numerically; the Stokes constants are the A_ω integers of bean qou-4iy0 / qou-3s30. Registered 2026-08-01 (c₃-via-Borel literature sweep)."
   },
   {
+    "id": "arxiv-2404.11550v3",
+    "type": "article-journal",
+    "title": "Modular resurgent structures",
+    "author": [
+      {
+        "family": "Fantinia",
+        "given": "Veronica"
+      },
+      {
+        "family": "Rellab",
+        "given": "Claudia"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2404.11550",
+    "abstract": "The theory of resurgence uniquely associates a factorially divergent formal power series with a collection of exponentially small non-perturbative corrections paired with a set of complex numbers known as Stokes constants. When the Borel plane displays a single infinite tower of sin- gularities, the secondary resurgent series are trivial, and the Stokes constants are coefficients of an L-function, a rich analytic number-theoretic fabric underlies the resurgent structure of the asymp- totic series. We propose a new paradigm of modular resurgence that focuses on the role of the Stokes constants and the interplay of the q-series acting as their generating functions with the corresponding L-functions. Guided by two pivotal examples arising from topological string theory and the theory of Maass cusp forms, we introduce the notion of modular resurgent series, which we conjecture to have specific summability properties as well as to be related to quantum modular forms. arXiv:2404.11550v3 [math.NT] 26 Jun 2026",
+    "note": "arXiv:2404.11550"
+  },
+  {
     "id": "faraday-etal2026",
     "type": "article-journal",
     "title": "From Lead to Helium: Potential for a Measurement of Jet Quenching in the Smallest Collision Systems",

@@ -877,7 +877,7 @@
           "heading": false
         },
         {
-          "term": "stokes",
+          "term": "fundamental solutions",
           "heading": false
         }
       ],
@@ -1119,11 +1119,11 @@
           "heading": false
         },
         {
-          "term": "stokes factor",
+          "term": "principal g-bundle",
           "heading": false
         },
         {
-          "term": "principal g-bundle",
+          "term": "stokes factor",
           "heading": false
         },
         {

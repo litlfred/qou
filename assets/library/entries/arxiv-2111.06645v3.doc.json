@@ -1306,8 +1306,8 @@
           "heading": true
         },
         {
-          "term": "quantum modularity",
-          "heading": true
+          "term": "series widehat",
+          "heading": false
         }
       ],
       "extract": "[]{#sub.4.5 label=\"sub.4.5\"} The refinement of the quantum modularity conjecture that we have obtained so far, equation [\\[RQMC\\]](#RQMC){reference-type=\"eqref\" reference=\"RQMC\"}, has two noteworthy aspects. One is that, although we find new collections of \"Habiro-like\" functions $J^{(\\sigma,\\sigma')}$ for the asymptotic expansion as $X\\to\\infty$ of the functions $J^{(\\sigma_0,\\sigma)}(\\gamma X)$ for different",

@@ -85,10 +85,10 @@ candidates.</li>
 <ul>
 <li><em><code class="language-math math-inline">n</code> odd:</em> <code class="language-math math-inline">\sum_{k} \mathrm{Cl}_n(2\pi k/N) = (N^{1 - n} - 1)\,\zeta(n)</code>.
 This is <strong>one linear relation</strong> pulling 1 dim into the
-<code class="language-math math-inline">\zeta(n)</code>-line.  For <code class="language-math math-inline">n</code> odd, <code class="language-math math-inline">\zeta(n)</code> is <strong>not</strong> Tate-rational
-(Apéry: <code class="language-math math-inline">\zeta(3) \notin \pi^3 \mathbb{Q}</code>; conjecturally
-<code class="language-math math-inline">\zeta(2k + 1) \notin \pi^{2k + 1} \mathbb{Q}</code> for all <code class="language-math math-inline">k \geq 1</code>).
-So this relation eliminates <strong>1 dim</strong> from the genuinely-new content.</li>
+<code class="language-math math-inline">\zeta(n)</code>-line.  The genuinely new content is counted modulo that
+line, so this relation eliminates <strong>1 dim</strong>, whether or not <code class="language-math math-inline">\zeta(n)</code> is
+itself a rational multiple of <code class="language-math math-inline">\pi^n</code>. (That it is not is expected for every
+odd <code class="language-math math-inline">n \geq 3</code> and is open.)</li>
 <li><em><code class="language-math math-inline">n</code> even:</em> <code class="language-math math-inline">\sum_{k} \mathrm{Cl}_n(2\pi k/N) = 0</code>. Trivial — gives
 no relation. But also no <code class="language-math math-inline">\zeta(n)</code> subtraction is needed:
 <code class="language-math math-inline">\zeta(2k) \in \pi^{2k} \mathbb{Q}</code> is <strong>Tate-rational</strong>, hence
@@ -100,34 +100,29 @@ already in the Tate-line ignored at Step 2.</li>
 <li><code class="language-math math-inline">n</code> even: <code class="language-math math-inline">(K - 1)/2</code> genuinely-new dimensions (no subtraction).</li>
 </ul>
 <p><code class="language-math math-inline">\square</code></p>
-<p><strong>Lower bound — Beilinson-conditional</strong></p>
+<p><strong>Lower bound (open)</strong></p>
 <p>Borel's theorem:
 for prime <code class="language-math math-inline">K</code>, <code class="language-math math-inline">\mathbb{Q}(\zeta_K)</code> is totally complex with <code class="language-math math-inline">r_2 =
 (K - 1)/2</code>.</p>
 <ul>
-<li><code class="language-math math-inline">n</code> odd: <code class="language-math math-inline">\dim K_{2n - 1}^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q} = r_2 = (K - 1)/2</code>.
+<li><code class="language-math math-inline">n</code> odd: <code class="language-math math-inline">\dim K_{2n - 1}^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q} = r_1 + r_2 = (K - 1)/2</code>, since <code class="language-math math-inline">r_1 = 0</code>.
 Modding the <code class="language-math math-inline">\zeta(n)</code>-line gives <code class="language-math math-inline">(K - 3)/2</code> predicted.</li>
-<li><code class="language-math math-inline">n</code> even: <code class="language-math math-inline">\dim K_{2n - 1}^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q} = r_1 + r_2 = (K - 1)/2</code>.
+<li><code class="language-math math-inline">n</code> even: <code class="language-math math-inline">\dim K_{2n - 1}^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q} = r_2 = (K - 1)/2</code>.
 No <code class="language-math math-inline">\zeta(n)</code> subtraction (it is already Tate). All <code class="language-math math-inline">(K - 1)/2</code>
 predicted.</li>
 </ul>
-<p>Beilinson's conjecture asserts the regulator image saturates the
-Borel rank.  Combined with the upper bound: dimensions are exactly
-as stated.</p>
-<p><strong>Depth-2 case (corrected 2026-12-18)</strong></p>
-<p>The text below overstated the depth-2 case. Bloch–Suslin and Borel give the rank of the regulator lattice, a statement about vectors in <code class="language-math math-inline">\mathbb{R}^{(K-1)/2}</code>; they do not give the <code class="language-math math-inline">\mathbb{Q}</code>-linear independence of the individual values <code class="language-math math-inline">\mathrm{Cl}_2(2\pi j/K)</code>, which is open. The proved part is the upper bound, :ref[prop:cyclotomic-dimension-upper-bound].</p>
-<p><strong>Former text</strong></p>
-<p>For <code class="language-math math-inline">n = 2</code>: Bloch–Suslin
-proves the regulator image is precisely <code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}</code>
-without invoking Beilinson. So:</p>
-<pre><code class="language-math math-display">  \dim_{\mathbb{Q}} \mathcal{V}_{2, K} \;=\; (K - 1)/2
-  \quad \text{(unconditional theorem for } n = 2 \text{)}.</code></pre>
-<p>This gives concrete dimensions per prime <code class="language-math math-inline">K</code>:</p>
+<p>These ranks are the numbers in the conjecture, but they do not prove it.
+Borel's theorem is about the vectors of values at all complex places; the
+conjecture says that the values at one place, as real numbers, satisfy no
+further <code class="language-math math-inline">\mathbb{Q}</code>-linear relation. The period conjecture predicts this.</p>
+<p><strong>Depth 2</strong></p>
+<p>The upper bound <code class="language-math math-inline">\dim_{\mathbb{Q}} \mathcal{V}_{2, K} \leq (K - 1)/2</code> is proved in :ref[prop:cyclotomic-dimension-upper-bound]. Bloch–Suslin and Borel give the rank of the regulator lattice, a statement about vectors in <code class="language-math math-inline">\mathbb{R}^{(K-1)/2}</code>; they do not give the <code class="language-math math-inline">\mathbb{Q}</code>-linear independence of the individual values <code class="language-math math-inline">\mathrm{Cl}_2(2\pi j/K)</code>, so equality is open here too.</p>
+<p>The bound and the numbers that span, for small primes <code class="language-math math-inline">K</code>:</p>
 <table>
 <thead>
 <tr>
 <th><code class="language-math math-inline">K</code></th>
-<th><code class="language-math math-inline">\dim_{\mathbb{Q}} \mathcal{V}_{2, K}</code></th>
+<th><code class="language-math math-inline">\dim_{\mathbb{Q}} \mathcal{V}_{2, K} \leq</code></th>
 <th>Generators</th>
 </tr>
 </thead>
@@ -160,7 +155,7 @@ without invoking Beilinson. So:</p>
 </tbody>
 </table>
 <p><strong>Predictions at general <code class="language-math math-inline">n \geq 3</code></strong></p>
-<p>Beilinson-conditional:</p>
+<p>The values predicted by the conjecture:</p>
 <table>
 <thead>
 <tr>
@@ -173,13 +168,13 @@ without invoking Beilinson. So:</p>
 <tbody>
 <tr>
 <td>5</td>
-<td>1 (confirmed)</td>
+<td>1</td>
 <td>2</td>
 <td>1</td>
 </tr>
 <tr>
 <td>7</td>
-<td>2 (confirmed)</td>
+<td>2</td>
 <td>3</td>
 <td>2</td>
 </tr>
@@ -204,9 +199,10 @@ gave <code class="language-math math-inline">(K - 3)/2</code> at <code class="la
 <li>All odd <code class="language-math math-inline">n</code>: same <code class="language-math math-inline">(K - 3)/2</code> formula.</li>
 <li>All even <code class="language-math math-inline">n</code>: <code class="language-math math-inline">(K - 1)/2</code> — one MORE dimension than the odd case.</li>
 </ul>
-<p>The parity difference comes from <code class="language-math math-inline">\zeta(n)</code>'s Tate-rationality:
-<code class="language-math math-inline">\zeta(2k) \in \pi^{2k} \mathbb{Q}</code> is "free" at even depths;
-<code class="language-math math-inline">\zeta(2k + 1)</code> is "costly" at odd depths (subtracts one dim).</p>
+<p>The parity difference comes from the orbit sum. At even depth <code class="language-math math-inline">\zeta(2k)</code> is a
+rational multiple of <code class="language-math math-inline">\pi^{2k}</code> and the orbit sum of the imaginary parts is zero, so nothing is subtracted.
+At odd depth the orbit sum of the real parts is a non-zero rational multiple of <code class="language-math math-inline">\zeta(2k + 1)</code>, which removes
+one dimension.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

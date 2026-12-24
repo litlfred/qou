@@ -25,7 +25,8 @@
   "title": "Proof of the finiteness of the torus-knot generator set",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
-    "papers/quantum-observable-universe/blocks/def-knot-particle-generation"
+    "papers/quantum-observable-universe/blocks/def-knot-particle-generation",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "tags": [
     "torus-knot",
@@ -69,7 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:torus-knot-generators">en/quantum-observable-universe/#prf:torus-knot-generators</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of the finiteness of the torus-knot generator set.</strong> The idea is that the genus bound is a bound on a product, and a product of two positive integers can only stay small if both factors do. So the bound confines <code class="language-math math-inline">(m, n)</code> to a finite box, and at <code class="language-math math-inline">g = 4</code> that box is small enough to list.</p>
-<p><strong>Step 1: the genus formula is exact.</strong> The Seifert genus of <code class="language-math math-inline">T_{m,n}</code> is <code class="language-math math-inline">(m-1)(n-1)/2</code>, and for coprime <code class="language-math math-inline">m, n</code> this involves no rounding. Coprime integers cannot both be even, so one of <code class="language-math math-inline">m-1</code> and <code class="language-math math-inline">n-1</code> is even and <code class="language-math math-inline">(m-1)(n-1)</code> is even. Hence <code class="language-math math-inline">2\,g(T_{m,n}) = (m-1)(n-1)</code>, and the embedding condition <code class="language-math math-inline">g(T_{m,n}) \le g</code> in the statement is the same as <code class="language-math math-inline">(m-1)(n-1) \le 2g</code>.</p>
+<p><strong>Step 1: the genus formula is exact.</strong> The Seifert genus of <code class="language-math math-inline">T_{m,n}</code> is <a href="../../../../../en/quantum-observable-universe/#prop:positive-braid-genus"><code class="language-math math-inline">(m-1)(n-1)/2</code></a>, and for coprime <code class="language-math math-inline">m, n</code> this involves no rounding. Coprime integers cannot both be even, so one of <code class="language-math math-inline">m-1</code> and <code class="language-math math-inline">n-1</code> is even and <code class="language-math math-inline">(m-1)(n-1)</code> is even. Hence <code class="language-math math-inline">2\,g(T_{m,n}) = (m-1)(n-1)</code>, and the embedding condition <code class="language-math math-inline">g(T_{m,n}) \le g</code> in the statement is the same as <code class="language-math math-inline">(m-1)(n-1) \le 2g</code>.</p>
 <p><strong>Step 2: the product bound boxes both parameters.</strong> Since <code class="language-math math-inline">m \ge 2</code>, the factor <code class="language-math math-inline">m - 1</code> is at least <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">n - 1 \le (m-1)(n-1) \le 2g</code>. With <code class="language-math math-inline">m &#x3C; n</code> this gives <code class="language-math math-inline">2 \le m &#x3C; n \le 2g + 1</code>. Every admissible pair therefore lies in the square <code class="language-math math-inline">[2, 2g+1]^2</code>, which is finite, and so the set of admissible pairs is finite for every genus <code class="language-math math-inline">g</code>, not only for <code class="language-math math-inline">g = 4</code>.</p>
 <p><strong>Step 3: the list at genus four.</strong> For <code class="language-math math-inline">g = 4</code> the square is <code class="language-math math-inline">[2, 9]^2</code>. Checking its pairs with <code class="language-math math-inline">m &#x3C; n</code>, <code class="language-math math-inline">\gcd(m, n) = 1</code> and <code class="language-math math-inline">(m-1)(n-1) \le 8</code> leaves exactly</p>
 <pre><code class="language-math math-display">(2,3),\ (2,5),\ (2,7),\ (2,9),\ (3,4),\ (3,5).</code></pre>
@@ -84,7 +85,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:torus-knot-generators</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the finiteness of the torus-knot generator set</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li><li>papers/quantum-observable-universe/blocks/def-knot-particle-generation</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li><li>papers/quantum-observable-universe/blocks/def-knot-particle-generation</li><li>papers/quantum-observable-universe/blocks/prop-positive-braid-genus</li></ul></dd>
 <dt>tags</dt><dd><ul><li>torus-knot</li><li>generator</li><li>genus</li><li>finiteness</li></ul></dd>
 <dt>text</dt><dd>torus-knot-generators-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
