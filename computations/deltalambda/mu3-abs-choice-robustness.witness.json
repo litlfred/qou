@@ -1,11 +1,11 @@
 {
   "engine": "pyhecke_native",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T17:20:38.268021+00:00",
-  "commitSha": "2b5738b503ca087047dde242c80085640c77ba59",
+  "computedAt": "2026-12-22T19:02:26.599396+00:00",
+  "commitSha": "c6702fa6edcbcb70bb08d21499aa5868e83f52c0",
   "assertions": [
     {
-      "name": "baseline_gate_vs_4404",
+      "name": "gates_production_signed_baseline_abs_baseline",
       "computed": 1,
       "expected": 1,
       "passed": true
@@ -15,8 +15,8 @@
   "durationMs": 5,
   "computation": "mu3-abs-choice-robustness",
   "scriptFile": "mu3_abs_choice_robustness_probe.py",
-  "scriptHash": "8c65b41187c5",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "f328da5cf47b",
+  "scriptCommitSha": "c84500fdca63ae3408051e644305516d673b85df",
   "precisionMetadata": {
     "compute_dps": 30,
     "output_dps": 30,
@@ -42,52 +42,70 @@
     ],
     "reproduce": "python3 -u computations/deltalambda/mu3_abs_choice_robustness_probe.py"
   },
-  "description": "Recomputes the A=3 mu3 door under both the |chi| operator of #4404/#4657 and the bare chi, from identical braid words and identical y_lambda. Raw chi is negative on 15/30 blocks at n=9, so abs() is not a no-op and every Delta^2 conclusion in the arc was a priori at risk of being its artifact. Result: verdict robust (supermodular both ways, ~8% magnitude shift); per-block classification not robust.",
+  "description": "Recomputes the A=3 mu3 door on the canonical signed cyclic Markov trace tr_M = sum y_lambda chi_lambda (convention D, z = z_D) and on the |chi| comparison operator of #4404/#4657, from identical braid words and identical y_lambda. Raw chi is negative on about half the 30 blocks at n=9, so abs() is not a no-op. Result: door verdict the same both ways (supermodular); |chi| overstates the signed Delta^2 g by 77% (T) and 94% (3He); per-block classification differs.",
   "parameters": {
-    "q0": "1.1099785827513808076"
+    "q0": "1.1099785827513808076",
+    "trace_object": "signed cyclic tr_M",
+    "trace_formula": "tr_M(w) = sum_{lambda |- 9} y_lambda(q0) * chi_lambda(w)  (bare chi, no abs)",
+    "trace_convention": "D",
+    "z_D": "0.612688037146465251595829863945",
+    "weight_helper": "schur_principal_mpmath.y_lambda_at_q0_mpmath",
+    "z_helper": "closed_form_tau_M.markov_z",
+    "production_cross_check": "tr_m_wenzl_bridge_mpfr.tr_M_via_wenzl_bridge_mpfr",
+    "ruling": "owner 2026-12-22 18:07Z 'Signed cyclic, rerun under D' (bean qou-8jq2)",
+    "preregistration": "computations/deltalambda/mu3-signed-trace-rerun.prereg.md",
+    "comparison_trace_object": "|chi| per-block sum sum y_lambda |chi_lambda|"
   },
   "data": {
     "verdict_robust_to_abs": 1,
+    "door_closed_signed_both_isotopes": 1,
     "results": {
       "T": {
         "n_blocks": 30,
         "n_negative_raw_chi": 16,
+        "production_ok": true,
+        "production_max_abs_diff": "2.7364e-30",
+        "signed": {
+          "d2": "0.041666624687916328323",
+          "c3_MeV": "-0.17441571441500325834",
+          "submodular": false
+        },
         "abs": {
           "d2": "0.073589402987155901854",
           "c3_MeV": "-0.30804386944020143899",
           "submodular": false
         },
-        "raw": {
-          "d2": "0.041666624687916328323",
-          "c3_MeV": "-0.17441571441500325834",
-          "submodular": false
-        },
         "baseline_gate_ok": true,
-        "relative_shift": "0.4337958592"
+        "abs_comparison_gate_ok": true,
+        "relative_shift_abs_vs_signed": "0.7661474511",
+        "relative_shift_over_abs": "0.4337958592"
       },
       "3He": {
         "n_blocks": 30,
         "n_negative_raw_chi": 15,
+        "production_ok": true,
+        "production_max_abs_diff": "3.0815e-30",
+        "signed": {
+          "d2": "0.035842101144852218884",
+          "c3_MeV": "-0.15003436741366698652",
+          "submodular": false
+        },
         "abs": {
           "d2": "0.069581811491642747609",
           "c3_MeV": "-0.29126816612828593809",
           "submodular": false
         },
-        "raw": {
-          "d2": "0.035842101144852218884",
-          "c3_MeV": "-0.15003436741366698652",
-          "submodular": false
-        },
         "baseline_gate_ok": true,
-        "relative_shift": "0.4848926698"
+        "abs_comparison_gate_ok": true,
+        "relative_shift_abs_vs_signed": "0.9413429813",
+        "relative_shift_over_abs": "0.4848926698"
       }
     }
   },
   "caveats": [
-    "The door VERDICT is robust to abs(); the PER-BLOCK classification of #4657 is not. abs() flips the sign of a substantial fraction of the 30 blocks at n=9 (count reported per isotope in results[*].n_negative_raw_chi, measured on the baseline word; it differs on the interface-carrying words), so the split of submodular pushes into 'Frechet-violating' vs 'negative-weight' is specific to the |chi| reading.",
-    "This probe does NOT derive which reading is correct. tr_M = sum y_lambda chi_lambda uses the bare character; the |chi| operator of #4404 is a modeling choice that remains underived."
+    "The door VERDICT is the same under the canonical signed trace and the |chi| comparison; the magnitude is not, and the PER-BLOCK classification is not. abs() flips the sign of a substantial fraction of the 30 blocks at n=9 (count reported per isotope in results[*].n_negative_raw_chi, measured on the baseline word; it differs on the interface-carrying words), so the split of submodular pushes into 'Frechet-violating' vs 'negative-weight' is specific to the |chi| reading.",
+    "Canonical reading fixed by owner ruling 2026-12-22 ('Signed cyclic, rerun under D'): tr_M = sum y_lambda chi_lambda with the bare character and convention-D weights. The |chi| operator of #4404 is kept only as the comparison column."
   ],
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "q0AnchorReason": "recovered by transcription from this witness's own payload (key(s): parameters.q0). No producer was re-run and no number changed; the pin was always recorded, under a non-canonical key."
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

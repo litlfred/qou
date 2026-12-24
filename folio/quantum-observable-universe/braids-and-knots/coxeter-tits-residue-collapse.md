@@ -1,15 +1,7 @@
 Let $(W, S)$ be a Coxeter system and $s_i, s_j$ a generator pair with
-$m_{ij} = 3$ (respectively $m_{ij} = 2$). Then
+$m_{ij} = 3$ (respectively $m_{ij} = 2$). Then the word $[s_i, s_j, s_i]$ (respectively $[s_i, s_j]$) is reduced.
 
-$$
-[s_i, s_j, s_i] \text{ is reduced}
-\;\Longleftrightarrow\;
-s_i \neq s_j
-$$
-
-(respectively $[s_i, s_j]$ is reduced $\Leftrightarrow s_i \neq s_j$).
-
-The forward direction is elementary. For the converse the reflection
+Since $m_{ii} = 1$, the hypothesis $m_{ij} \in \{2, 3\}$ already gives $i \neq j$, and distinct indices give distinct simple reflections, so $s_i \neq s_j$ holds automatically. The content is the length bound. For it the reflection
 cocycle is used quantitatively: pairwise-distinct reflections $t$ with
 cocycle value $\eta(w, t) = 1$ bound the length of $w$ from below,
 because each such reflection occurs in the inversion sequence of any

@@ -184,6 +184,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "(S↔P column of prop:hadron-unique row) Lean defines \"isotopy equivalence\" as equality of all fields and then proves equality (structure ext). Proof: trace invariance gives isotopic ⇒ equal trace; the conclusion \"the NF determines the hadron up to isotopy\" needs the converse, which is not argued. The statement's second paragraph redefines uniqueness as uniqueness of the Hecke class, which makes it a tautology"
+      },
+      {
+        "field_hash": {
+          "md": "eef861febdca",
+          "ts": "7618d61d5ff1"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The claim is now only that equal normal forms give the same Hecke class and the same traces; no isotopy conclusion is drawn.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

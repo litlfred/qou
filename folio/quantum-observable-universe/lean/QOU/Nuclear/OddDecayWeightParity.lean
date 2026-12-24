@@ -101,16 +101,17 @@ theorem crossTerm_shadow_zero {S : Type*} [CommRing S]
 /-- **The classical mass content is carried by the even face.** For the graded
     split `qCubic = e + c` with `e` the bar-EVEN even/mass face (`σ e = e`) and
     `c = g · γ` the bar-ODD odd/mixing cross-term, every bar-compatible
-    evaluation `φ` into a characteristic-`≠ 2` field satisfies `φ(qCubic) = φ(e)`:
+    evaluation `φ` into a commutative ring in which `2` is a non-zero-divisor (for a field:
+    characteristic `≠ 2`) satisfies `φ(qCubic) = φ(e)`:
     the nonzero q=1 (classical) shadow of the q-cubic is sourced ENTIRELY by the
     bar-even even face, never by the pure bar-odd mixing sector. This is the
     necessary condition on the open wall `q_cubic = C1` — the mass/binding
     classical content must live on the even (C1/cosh) block. -/
-theorem classical_shadow_on_even_face {S : Type*} [Field S]
+theorem classical_shadow_on_even_face {S : Type*} [CommRing S]
     (φ : R →+* S) (hcomm : φ.comp σ = φ)
     (qCubic e g γ : R) (hsplit : qCubic = e + g * γ)
     (he : σ e = e) (hg : σ g = g) (hγ : IsOddFaceWeight σ γ)
-    (h2 : (2 : S) ≠ 0) :
+    (h2 : (2 : S) ∈ nonZeroDivisors S) :
     φ qCubic = φ e :=
   ZBarParity.shadow_carried_by_even_part σ φ hcomm qCubic e (g * γ)
     hsplit he (crossTerm_bar_odd σ g γ hg hγ) h2

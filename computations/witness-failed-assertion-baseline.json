@@ -1,5 +1,5 @@
 {
-  "count": 107,
+  "count": 106,
   "note": "Witnesses committed with a recorded assertion failure. This baseline DRAINS, never grows: fix the producer, the tolerance, or the schema misuse (see the module docstring's three categories) and re-run. Adding a file here to silence it defeats the mechanism.",
   "witnesses": {
     "computations/all-nuclides-wedderburn-spectral-v2.witness.json": 1,
@@ -55,7 +55,6 @@
     "computations/mmu-simpler-form-search-probe.witness.json": 1,
     "computations/ocneanu-cancellation-derivation.witness.json": 1,
     "computations/paper-modulus-audit-nonarchimedean.witness.json": 1,
-    "computations/per-irrep-pole-atom-crystal.witness.json": 1,
     "computations/per-irrep-pole-deuteron-h6.witness.json": 1,
     "computations/per-irrep-pole-neutron-h3.witness.json": 1,
     "computations/per-irrep-pole-proton-h3.witness.json": 1,

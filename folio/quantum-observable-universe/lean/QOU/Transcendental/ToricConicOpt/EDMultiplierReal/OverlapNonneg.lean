@@ -2,6 +2,7 @@ import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal
 import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal.OverlapLeInv
 import ToricConicOpt.EDMultiplier
 import QOU.Transcendental.ToricConicOpt.LagrangianCollisionFlowReal
+import QOU.Transcendental.ToricConicOpt.LagrangianCollisionFlowReal.SelectedLocallyConstant
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 

@@ -66,7 +66,9 @@ _spec = importlib.util.spec_from_file_location(
 _mb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mb)
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(60)
 
 ORD_Q = 34                  # q-series truncation for the exact solves
 F_CONV_REF = mp.mpf("0.9861565521")
@@ -263,12 +265,12 @@ def main() -> int:
                      if isinstance(c, sp.Rational) else mp.mpf(int(c)) * qt ** e
                      for e, c in Fq.items()])
     dev_num = abs(f_num - F_CONV_REF) / F_CONV_REF
-    # truncation bound: next omitted order
-    trunc_bound = qt ** ORD_Q * 50
-    g_num = dev_num < trunc_bound
+    # next-order consistency bound: next omitted order
+    next_order_bound = qt ** ORD_Q * 50
+    g_num = dev_num < next_order_bound
     log(f"[gate] truncated F at q̃: {mp.nstr(f_num, 12)} vs committed "
         f"{mp.nstr(F_CONV_REF, 12)} (rel {mp.nstr(dev_num, 3)} < "
-        f"truncation bound {mp.nstr(trunc_bound, 3)}): "
+        f"truncation bound {mp.nstr(next_order_bound, 3)}): "
         f"{'PASS' if g_num else 'FAIL'}")
 
     # ---- 2. the block basis at higher truncation + printed re-gate ----
@@ -362,7 +364,7 @@ def main() -> int:
 
     wb.add_assertion("truncated_series_matches_fconv",
                      computed=dev_num, expected=0.0,
-                     tolerance=trunc_bound,  # mpf, not float64 (qou-hytc)
+                     tolerance=next_order_bound,  # mpf, not float64 (qou-hytc)
                      source="exact-series truncation vs committed F_conv "
                             "within the truncation bound")
     wb.add_assertion("printed_tables_regated",

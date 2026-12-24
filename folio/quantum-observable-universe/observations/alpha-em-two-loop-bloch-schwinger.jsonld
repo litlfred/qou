@@ -16,7 +16,8 @@
   "tags": [
     "fine-structure-constant",
     "two-loop",
-    "bloch-group"
+    "bloch-group",
+    "key-result"
   ],
   "leanRef": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
   "text": "alpha-em-two-loop-bloch-schwinger.md",

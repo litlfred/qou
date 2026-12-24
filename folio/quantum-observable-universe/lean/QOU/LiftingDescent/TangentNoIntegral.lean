@@ -6,6 +6,7 @@ import Mathlib.Algebra.DualNumber
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.TensorProduct.Basic
+import QOU.LiftingDescent.TangentAlgebraSplitting
 
 /-!
 # The additive group has no invariant integral in characteristic zero
@@ -24,6 +25,8 @@ This file proves that `k[X]` with that coproduct has no nonzero left integral wh
 * `eq_zero_of_comp_derivative`: in characteristic zero, a functional killing every
   derivative is zero, since `X^n = (X^(n+1))' / (n+1)`.
 * `additive_no_integral`: the two together.
+* `jet_prolongation_proved_part`: this with the splitting of the tangent algebra, the part of
+  `prop:jet-prolongation` proved in Lean.
 
 No `sorry`, no axiom beyond Lean's three.
 
@@ -126,5 +129,18 @@ theorem additive_no_integral [IsDomain k] [CharZero k] (lam : k[X] →ₗ[k] k)
     (hint : ∀ p, LinearMap.lTensor k[X] lam (addComul p) = (1 : k[X]) ⊗ₜ[k] lam p) :
     lam = 0 :=
   eq_zero_of_comp_derivative lam (integral_comp_derivative lam hint)
+
+/-- **`prop:jet-prolongation`, the proved part.** For commutative `S` over `R`, the structure map
+`ℓ : S → T(S)` and the augmentation `r : T(S) → S` satisfy `r ∘ ℓ = id`, and `r` kills `Ω[S⁄R]`.
+Over a domain `k` of characteristic zero, a left integral on `k[X]` with `X` primitive is zero. -/
+-- Ref: [leitner2026] lifting-and-descent/jet-prolongation
+theorem jet_prolongation_proved_part :
+    (∀ (R S : Type*) [CommRing R] [CommRing S] [Algebra R S],
+      (tangentRetract R S).comp (tangentSection R S) = AlgHom.id R S ∧
+      ∀ ω : Ω[S⁄R], tangentRetract R S (SymmetricAlgebra.ι S (Ω[S⁄R]) ω) = 0) ∧
+    ∀ (k : Type*) [CommRing k] [IsDomain k] [CharZero k] (lam : k[X] →ₗ[k] k),
+      (∀ p, LinearMap.lTensor k[X] lam (addComul p) = (1 : k[X]) ⊗ₜ[k] lam p) → lam = 0 :=
+  ⟨fun R S _ _ _ => ⟨tangentRetract_comp_tangentSection R S, tangentRetract_ι R S⟩,
+    fun _ _ _ _ lam hint => additive_no_integral lam hint⟩
 
 end QOU.LiftingDescent

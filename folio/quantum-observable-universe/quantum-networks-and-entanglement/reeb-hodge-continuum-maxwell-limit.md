@@ -29,3 +29,5 @@ $$
 \Delta_{a,q}^{\mathrm{Reeb}} U(x,y,z) - \bigl(\partial_x^2 + \partial_y^2 + q^2\partial_z^2\bigr) U(x,y,z) = 2\bigl(c_{4,x} + c_{4,y} + q^2 c_{4,z}\bigr)\,a^2,
 $$
 reducing to the isotropic continuum Laplacian $\partial_x^2 + \partial_y^2 + \partial_z^2$ at $q = 1$ with zero truncation error on all cubic polynomials.
+
+Item 1 transforms the gauge field alone. A charged amplitude couples to it through a twisted Laplacian, with one unit $U_e$ per edge, and the multiplicative form $U_{AB} \mapsto g_A U_{AB} g_B^{-1}$, $a \mapsto g a$ of the gauge transformation leaves its quantum pressure unchanged ([twisted discrete quantum pressure](#prop:twisted-discrete-quantum-pressure)).

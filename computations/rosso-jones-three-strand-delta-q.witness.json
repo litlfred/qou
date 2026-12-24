@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-11T00:45:50.687571+00:00",
-  "commitSha": "c758bac90f5d94c96847ef49d34a4bad78880552",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:13:06.596014+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "delta_q(T_{m,p}) = h*[(m-1)p]_q holds symbolically for all 6 force-knots",
@@ -34,23 +34,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 58,
   "computation": "rosso-jones-three-strand-delta-q",
   "scriptFile": "rosso_jones_three_strand_delta_q.py",
   "scriptHash": "0643ecd22ce0",
-  "scriptCommitSha": "d27b00274555af33d374d2929cab883aa273ee9d",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/rosso_jones_three_strand_delta_q.py"
+    ],
+    "reproduce": "python3 -u computations/rosso_jones_three_strand_delta_q.py"
   },
   "description": "alpha_{basis-knot} step 2: the three-strand (Rosso-Jones) delta_q decoration, derived pre-archimedean (no pi).  delta_q(T_{m,p}) = q^{(m-1)p} - q^{-(m-1)p} = h*[(m-1)p]_q is the bar-odd (sinh, e_-) part of the trivial/top Wedderburn channel twist q^{(m-1)p}, where (m-1)p is the writhe of the standard positive braid (sigma_1...sigma_{m-1})^p.  This resolves the OPEN T_{3,4} exponent (w=8 -> delta_q=h[8]_q) and DERIVES the previously-asserted T_{3,5} value (w=10 -> h[10]_q).  It is the same rule as the 2-strand delta_q(T_{2,k})=h[k]_q (w=k), now with the writhe exponent w=(m-1)p, and reduces to the sorry-free Lean identity deltaQ_eq_h_qbracket.  Cross-checked against the Jones polynomials of 8_19=T_{3,4} and 10_124=T_{3,5} (leading twist -q^{2p}).  Nothing fitted.",
   "contentBlock": "prop:alpha-basis-knot-delta-q",

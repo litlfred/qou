@@ -27,6 +27,7 @@
   "tail_fit_4_5": "-0.00088128063",
   "tail_power": "-0.00089555055"
  },
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014",
  "comparison": [
   {
    "IP_fourth_order": "0.1949339628",
@@ -189,6 +190,7 @@
    "spectrum": "Ne VIII"
   }
  ],
+ "computedAt": "2026-12-22T18:57:38.551585+00:00",
  "delta_E4": {
   "2p": {
    "from": "r1_1d2_2_N6",
@@ -225,6 +227,7 @@
    "value": "-0.039668487"
   }
  },
+ "engine": "python",
  "he_E4": {
   "r1_1d2_2_N6": {
    "Lmax": 5,
@@ -266,6 +269,8 @@
   "Q5": true
  },
  "preregistration": "computations/probes/fourth_order_1overz/PREREGISTRATION.md",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: pure 1/Z Coulomb perturbation coefficients scored against NIST ASD",
  "raw_E4": {
   "2p_r1_1d2_2_N6_L1": "-0.099743933090777576123",
   "2p_r1_1d2_2_N6_L2": "-0.090574860381554221168",
@@ -320,5 +325,7 @@
   "he_r1_2_4_N8_L4": "-0.00063371653417756085218",
   "he_r1_2_4_N8_L5": "-0.00072097191313987844353",
   "he_r1_2_4_N8_L6": "-0.00076997971868799548879"
- }
+ },
+ "scriptFile": "score_fourth_order.py",
+ "scriptHash": "ed498e8583cf"
 }

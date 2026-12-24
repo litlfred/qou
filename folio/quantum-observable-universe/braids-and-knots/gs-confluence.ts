@@ -8,10 +8,10 @@ export default proposition({
     validation: "leanok",
   },
   uses: ["prop:gs-diamond-lemma"],
-  provedIn: { cite: "bergman1978", locator: "Thm. 1.2" },
   cites: ["bergman1978", "shirshov1962"],
   tags: ["groebner-shirshov", "confluence", "rewriting"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "`provedIn` removed: the statement is proved here from the diamond lemma, whose proof is now written out, and in Lean." },
     {
       kind: "status",
       date: "2026-12-19",

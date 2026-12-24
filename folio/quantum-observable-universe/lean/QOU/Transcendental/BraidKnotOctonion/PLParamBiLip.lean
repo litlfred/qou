@@ -3,7 +3,8 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Core.MinAbsLeHalf
-import QOU.Transcendental.BraidKnotOctonion.PLParamSample
+import BraidKnotOctonion.Topology.PL.PolygonSample
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicOfRelabel
 import BraidKnotOctonion.PLInscribed
 
 set_option autoImplicit false
@@ -244,9 +245,6 @@ theorem IsSimple.exists_param_lower (hQ : Q.IsSimple) :
     rwa [abs_of_nonneg (by linarith), sub_sub_cancel, min_comm]
   · simp only [sub_self, abs_zero, sub_zero]
     rw [min_eq_left zero_le_one, mul_zero]; exact norm_nonneg _
-
-lemma param_fract (x : ℝ) : Q.param (Int.fract x) = Q.param x := by
-  simp [param, Int.fract_fract]
 
 lemma param_sub_int (x : ℝ) (k : ℤ) : Q.param (x - k) = Q.param x := by
   simp [param, Int.fract_sub_intCast]

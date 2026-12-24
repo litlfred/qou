@@ -8,6 +8,6 @@ export default example({
   lean: { ref: "qou:QOU.CRManifoldData",
     validation: "leanok",
   },
-  uses: ["def:aether-parameter"],
+  uses: ["def:aether-parameter", "def:categorical-reeb", "prop:transcription-fibre-rank-two"],
   cites: ["tanaka1974", "tanaka1975", "webster1978"],
 });

@@ -268,7 +268,8 @@ mod tests {
                 // rulings (covariant unit, reading R2) that master_atlas_jacobian_80dps.py and
                 // this crate follow; those rows are asserted against master-atlas-80dps above.
                 "Q_beta" | "m_n" | "Delta_pn" => None,
-                "alpha_em_inv" => Some(("alpha_em_inv_form_b", "1e-9")),
+                // Canonical form is Form C (owner card 2026-12-15, bean qou-aemx).
+                "alpha_em_inv" => Some(("alpha_em_inv_form_c", "1e-9")),
                 "m_e" => Some(("m_e_MeV", "1e-12")),
                 "m_K/m_pi" => Some(("m_k_over_m_pi", "1e-10")),
                 _ => None,
@@ -295,7 +296,7 @@ mod tests {
         for _ in 0..10 {
             last = Some(math::vol_4_1_binary_split_certified(prec));
         }
-        let avg_us = t0.elapsed().as_micros() as f64 / 10.0;
+        let avg_us = t0.elapsed().as_micros() / 10;
         let (v41_bs, n_max, rem_num, rem_den) = last.unwrap();
 
         // Independent 1024-bit Clausen-zeta reference:
@@ -341,11 +342,11 @@ mod tests {
             bound_f.to_string_radix(10, Some(10))
         );
 
-        // 3. Speed target: < 0.3 ms (300 us) at 250 dps in release builds (allow generous 2,000 us in debug)
-        let limit_us = if cfg!(debug_assertions) { 5_000.0 } else { 300.0 };
+        // 3. Speed target: < 0.3 ms (300 us) at 250 dps in release builds (allow generous 5,000 us in debug)
+        let limit_us: u128 = if cfg!(debug_assertions) { 5_000 } else { 300 };
         assert!(
             avg_us < limit_us,
-            "Vol(4_1) 250-dps binary-splitting took {avg_us:.1} us >= {limit_us:.1} us"
+            "Vol(4_1) 250-dps binary-splitting took {avg_us} us >= {limit_us} us"
         );
 
         // 4. First-principles Lupas binary-splitting Catalan G matches MPFR Constant::Catalan to 250 dps & bit-exact

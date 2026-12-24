@@ -18,7 +18,7 @@ class was inhabited by `Unit` and zero (bean `qou-z9ws`).
 
 1. The content block's `lean.ref` is `qou:QOU.BraidKnot.knot_mass_unified`, and per AGENTS.md §0a
    resolution checks the **sibling first** — so the block already resolves to
-   [`mass-theory/knot-mass-formula-unified.lean`](../../mass-theory/knot-mass-formula-unified.lean),
+   [`mass-archimedean-realisation/knot-mass-formula-unified.lean`](../../mass-archimedean-realisation/knot-mass-formula-unified.lean),
    never to this file.
 2. That sibling carries the real formalisation: `descendedMarkov`, `braneTower`, `electronMass`, `frobeniusCoCasimirTraceFallback`, `frobeniusCoCasimirTrace`, `frobenius_codim_trace_n3`.
 3. **Nothing imports this module** and nothing else in `content/` names the

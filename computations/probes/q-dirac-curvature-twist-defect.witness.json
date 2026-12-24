@@ -3,7 +3,8 @@
   "probe": "q_dirac_curvature_twist_defect_probe.py",
   "preregistration": "computations/probes/PREREGISTRATION_q_dirac_curvature_twist_defect.md",
   "arithmetic": "exact (fractions.Fraction, sympy); no float",
-  "q0Anchor": "none (generic rational test values q = 2, 3/2; no substrate pin)",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "generic rational test values q = 2, 3/2; no substrate pin",
   "all_pass": true,
   "verdict": "[c_λ]_q² = (t_λ + t_λ⁻¹ − 2)/(q − q⁻¹)² with t_λ = q^{2c_λ} the full-twist (twist-defect) scalar on the λ block: a function of the twist defect, not the twist defect itself; zero exactly on the blocks where the defect is the identity.",
   "results": {

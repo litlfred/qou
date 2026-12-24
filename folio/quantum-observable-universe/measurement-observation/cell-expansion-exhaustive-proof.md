@@ -12,4 +12,4 @@ The map $S \mapsto S \setminus T$ is a bijection from the clusters between $T$ a
 
 **Models and residuals.** A model $X \mapsto \sum_{C \subseteq X,\ C \in \mathcal{P}} w(C)$ is of the form in part 2 with $\psi = w$ on $\mathcal{P}$ and $\psi = 0$ off it, so these are its cell terms. Cell terms are additive in the observable, being finite signed sums of its values, so the cell term of $O - \text{model}$ on a cluster outside $\mathcal{P}$ is $\varphi_O$ there.
 
-Every step is a finite rearrangement of finite sums, and the Lean proof follows these lines.
+Every step is a finite rearrangement of finite sums.

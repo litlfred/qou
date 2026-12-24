@@ -4,7 +4,7 @@
   "inputs": {
     "theta_h2o_deg": "104.719458728",
     "B_pred_2H_MeV": "56957/50000",
-    "B_pred_16O_MeV": "117685407/1000000"
+    "B_pred_16O_MeV": "58315051/500000"
   },
   "rows": [
     {
@@ -55,9 +55,9 @@
     {
       "route": "R2_production_binding",
       "obs": "O2_A(H2O)/A(D2O)",
-      "pred": "1.7985182",
+      "pred": "1.7985296",
       "target": "1.8078516",
-      "rel": "-0.005163",
+      "rel": "-0.005156",
       "bar": "0.03",
       "passed": true
     },
@@ -73,13 +73,20 @@
     {
       "route": "R2_production_binding",
       "obs": "O2_C(H2O)/C(D2O)",
-      "pred": "1.9300949",
+      "pred": "1.9300985",
       "target": "1.9162900",
-      "rel": "0.007204",
+      "rel": "0.007206",
       "bar": "0.03",
       "passed": true
     }
   ],
   "R1_all_pass": false,
-  "R2_all_pass": true
+  "R2_all_pass": true,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-23T08:09:39.171843+00:00",
+  "scriptFile": "isotopologue_rot_zf3b.py",
+  "scriptHash": "18c227874d19",
+  "commitSha": "1d08cf5f40525ccfa9e3c04dd3d16c3c73474f32"
 }

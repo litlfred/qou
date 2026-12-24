@@ -39,6 +39,7 @@ Archimedean (ℝ): `‖·‖`, inner product, `dist` — §7c.
 
 import QOU.Transcendental.MassTheory.HyperbolicGeodesic
 import QOU.Transcendental.MassTheory.GeodesicFaceH3
+import QOU.Transcendental.MassTheory.GeodesicFaceH3.NormHemisphereNormal
 import Mathlib.Geometry.Euclidean.Inversion.Basic
 
 namespace QOU.Archimedean

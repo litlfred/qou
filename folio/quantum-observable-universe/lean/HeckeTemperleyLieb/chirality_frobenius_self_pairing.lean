@@ -64,11 +64,12 @@ bridge is where this file meets it.  Of the two hypotheses the field-valued
 form carried, `q ≠ 0` is now discharged by the `Units` structure, leaving
 `q − q⁻¹ ≠ 0` — the genuine one, guarding the bracket's denominator — as the
 only hypothesis. -/
-theorem qInt3_eq_canonical {S : Type*} [Field S] (q : Sˣ)
-    (h : (q : S) - (q : S)⁻¹ ≠ 0) :
-    qInt3 q = QOU.QInteger.qIntBal (q : S) 3 := by
+theorem qInt3_eq_canonical (q : Rˣ)
+    (h : IsUnit ((q : R) - ((q⁻¹ : Rˣ) : R))) :
+    qInt3 q = QOU.QInteger.qIntBal (q : R) 3 := by
   unfold qInt3
-  rw [QOU.QInteger.qIntBal_three (q : S) q.ne_zero h, Units.val_inv_eq_inv_val]
+  rw [QOU.QInteger.qIntBal_three_of_isUnit (q : R) q.isUnit (by rwa [Ring.inverse_unit]),
+    Ring.inverse_unit]
 
 /-- **Figure-eight Fricke identity** (manuscript, amphichiral case).
 

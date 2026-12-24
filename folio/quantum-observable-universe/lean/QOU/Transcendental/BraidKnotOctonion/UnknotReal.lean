@@ -52,13 +52,13 @@ theorem tri_deltaEquiv_unknot {A B C : R3} (hd : 0 < det01 (B - A) (C - A))
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] <;> fun_prop
   have hdet : ∀ t : unitInterval, det01 ((V t 1) - V t 0) ((V t 2) - V t 0) ≠ 0 :=
     fun t => ne_of_gt (tri_det_homotopy_pos hd htr t.2.1 t.2.2)
-  have hsim : ∀ t, (polyOf (V t)).IsSimple := fun t => by
-    have : polyOf (V t) = tri (V t 0) (V t 1) (V t 2) :=
+  have hsim : ∀ t, (polyOf ℝ (V t)).IsSimple := fun t => by
+    have : polyOf ℝ (V t) = tri (V t 0) (V t 1) (V t 2) :=
       Polygon.ext' rfl fun i => by fin_cases i <;> rfl
     rw [this]; exact tri_isSimple (hdet t)
-  have e0 : polyOf (V 0) = tri A B C :=
+  have e0 : polyOf ℝ (V 0) = tri A B C :=
     Polygon.ext' rfl fun i => by fin_cases i <;> simp [V, tri, polyOf]
-  have e1' : polyOf (V 1) = stdTriangle 0 :=
+  have e1' : polyOf ℝ (V 1) = stdTriangle 0 :=
     Polygon.ext' rfl fun i => by
       fin_cases i <;> (ext j; fin_cases j <;> simp [V, polyOf, stdTriangle, e1, e2])
   have hp := single_deltaEquiv_of_path V hV hsim 0 1

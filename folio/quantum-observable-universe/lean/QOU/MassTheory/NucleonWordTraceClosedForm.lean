@@ -365,6 +365,32 @@ theorem neutronPoly_conventionD :
   field_simp
   ring
 
+/-- The proton closed form with its denominator cleared, the form
+`AtomTracePoleOrderCleared.atomTrace_cleared` takes as its hypothesis `hp`
+(the polynomial factor is `AtomTracePoleOrderCleared.Gp`). -/
+theorem protonPoly_conventionD_cleared :
+    protonPoly (q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (-(q - q⁻¹) / 2) * (4 * q ^ 9 * (q ^ 2 + 1) ^ 2)
+      = (q ^ 4 + 1) * (q ^ 18 - 3 * q ^ 16 + 7 * q ^ 14 - 8 * q ^ 12 + 10 * q ^ 10
+          - 9 * q ^ 8 + 10 * q ^ 6 - 6 * q ^ 4 + 3 * q ^ 2 - 1) := by
+  have h4 : (4 : K) ≠ 0 := by
+    have : (4 : K) = 2 * 2 := by norm_num
+    rw [this]; exact mul_ne_zero h2 h2
+  rw [protonPoly_conventionD q hq hq2 h2]
+  exact div_mul_cancel₀ _ (mul_ne_zero (mul_ne_zero h4 (pow_ne_zero 9 hq)) (pow_ne_zero 2 hq2))
+
+/-- The neutron closed form with its denominator cleared (hypothesis `hn` of
+`AtomTracePoleOrderCleared.atomTrace_cleared`; the factor is
+`AtomTracePoleOrderCleared.Gn`). -/
+theorem neutronPoly_conventionD_cleared :
+    neutronPoly (q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (-(q - q⁻¹) / 2) * (4 * q ^ 9)
+      = (q ^ 4 + 1) * (q ^ 14 - 3 * q ^ 12 + 4 * q ^ 10 - 4 * q ^ 8 + 5 * q ^ 6
+          - 4 * q ^ 4 + 3 * q ^ 2 - 1) := by
+  have h4 : (4 : K) ≠ 0 := by
+    have : (4 : K) = 2 * 2 := by norm_num
+    rw [this]; exact mul_ne_zero h2 h2
+  rw [neutronPoly_conventionD q hq hq2 h2]
+  exact div_mul_cancel₀ _ (mul_ne_zero h4 (pow_ne_zero 9 hq))
+
 end ConventionD
 
 end QOU.Mass.NucleonWordTraceClosedForm

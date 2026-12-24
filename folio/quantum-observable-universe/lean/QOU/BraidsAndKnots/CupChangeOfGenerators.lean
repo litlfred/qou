@@ -39,17 +39,18 @@ noncomputable def piece (E : Fin n → Fin n → k) (d : ℕ) :
 /-- **The Hilbert function of the cup algebra.** -/
 noncomputable def hilb (E : Fin n → Fin n → k) (d : ℕ) : ℕ := Module.finrank k (piece E d)
 
-theorem ctxSpan_singleton_smul (x : MA (Fin n) k) {c : k} (hc : c ≠ 0) :
-    ctxSpan {c • x} = ctxSpan ({x} : Set (MA (Fin n) k)) := by
-  have key : ∀ (c : k) (y : MA (Fin n) k), ctxSpan {c • y} ≤ ctxSpan ({y} : Set (MA (Fin n) k)) := by
+/-- Rescaling a relation by a unit does not change its two-sided ideal; over any commutative ring. -/
+theorem ctxSpan_singleton_smul {R : Type*} [CommRing R] (x : MA (Fin n) R) (c : Rˣ) :
+    ctxSpan {(c : R) • x} = ctxSpan ({x} : Set (MA (Fin n) R)) := by
+  have key : ∀ (c : R) (y : MA (Fin n) R), ctxSpan {c • y} ≤ ctxSpan ({y} : Set (MA (Fin n) R)) := by
     intro c y
     refine Submodule.span_le.2 ?_
     rintro _ ⟨_, rfl, a, b, rfl⟩
     rw [mul_smul_comm, smul_mul_assoc]
     exact Submodule.smul_mem _ c (Submodule.subset_span ⟨y, rfl, a, b, rfl⟩)
   refine le_antisymm (key c x) ?_
-  have := key c⁻¹ (c • x)
-  rwa [smul_smul, inv_mul_cancel₀ hc, one_smul] at this
+  have := key (↑c⁻¹ : R) ((c : R) • x)
+  rwa [smul_smul, Units.inv_mul, one_smul] at this
 
 section Bridge
 
@@ -81,7 +82,7 @@ theorem finrank_degPart_eq_hilb (d : ℕ) :
   have hI : (systemIdeal (cupData ord E a b u hlead).sys).map
       (freeAlgEquivMA (G := Fin n) (k := k)).toLinearMap = cupIdeal E := by
     rw [systemIdeal_map, sysRels_cupData ord E a b u hu hlead, cupIdeal,
-      ctxSpan_singleton_smul _ (u⁻¹).ne_zero]
+      ctxSpan_singleton_smul _ u⁻¹]
   let e := Submodule.Quotient.equiv _ _ (freeAlgEquivMA (G := Fin n) (k := k)) hI
   have hmap : (degPart (cupData ord E a b u hlead).sys d).map e.toLinearMap = piece E d := by
     rw [degPart, Submodule.map_span, piece, degW, Submodule.map_span, ← Set.range_comp,

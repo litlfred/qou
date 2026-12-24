@@ -19,5 +19,3 @@ $$
 $$
 
 Defined this way, $\rho_K$ carries no predictive content by itself; the relation becomes predictive once $\rho_K$ is specified without reference to $\mathfrak{m}(K)$, through its graded expansion.
-
-**Archimedean specialisation.** What follows operates on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluations at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical or $q$-deformation identities it employs hold over an abstract coefficient ring; only their archimedean realisation is specialised here.

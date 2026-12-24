@@ -15,6 +15,6 @@ open Real QOU.Archimedean QOU.Knot.FigureEightVolume
 theorem qPochZ_endpoint {N : ℕ} (hN : N ≠ 0) : qPochZ N (N - 1) = N := by
   unfold qPochZ
   rw [show Finset.Icc 1 (N - 1) = Finset.Ico 1 N by ext j; simp; omega]
-  exact MathlibExt.prod_one_sub_zeta_pow hN (Complex.isPrimitiveRoot_exp N hN)
+  exact RootsOfUnityProduct.prod_one_sub_pow_eq (Nat.pos_of_ne_zero hN) (Complex.isPrimitiveRoot_exp N hN)
 
 end QOU.Knot.FiveTwoHorn

@@ -152,5 +152,12 @@
       "match": true,
       "nist_ref": "WebBook ID=C12595594, Mask=1000"
     }
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: MO filling order and Hund counting on integers",
+  "engine": "python",
+  "computedAt": "2026-12-22T10:13:09.234633+00:00",
+  "scriptFile": "diatomic_multiplicity_zf1d.py",
+  "scriptHash": "bca16a51cf49",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d"
 }

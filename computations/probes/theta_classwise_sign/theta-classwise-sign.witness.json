@@ -46,5 +46,12 @@
     "C2_reproduces_lean_kernelValue_k3_to_14": true,
     "C3_odd_classes_vanish": true,
     "C4_mn_dims_equal_hook_dims": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: pure combinatorial symmetric-group classwise sign checks",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:57:31.767050+00:00",
+  "scriptFile": "theta_classwise_sign_probe.py",
+  "scriptHash": "a6d91a75892b",
+  "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
 }
