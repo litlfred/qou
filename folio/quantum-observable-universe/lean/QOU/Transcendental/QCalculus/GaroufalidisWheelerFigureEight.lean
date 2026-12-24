@@ -32,7 +32,8 @@ The equation (28) is `tq f(qt) + (1 − 2t) f(t) + tq⁻¹ f(q⁻¹t) = 0`. Ever
 `λ`). Cited result: modularqholonomicmodules#theorem:1.7. The clauses about `M` and `Av(M)` are
 proved in `GaroufalidisWheelerFigureEightModular`, and the formula `V⁻¹ U = M` in
 `GaroufalidisWheelerConnection`, so part (a) is proved (`GWTheorem17a_holds`); the modularity of
-the cocycle of `V` stays cited.
+the cocycle of `V` is proved with the state integral in `GaroufalidisWheelerStateTheorem`, which
+gives part (b) (`gwTheorem17b`) and the whole theorem (`gwTheorem17`).
 
 **Proved here.**
 
@@ -315,7 +316,7 @@ theorem M21_add_two (z u τ : ℂ) : M21 z u (τ + 2) = M21 z u τ := by
 
 theorem jfac_T2 (τ : ℂ) : jfac T2 τ = 1 := by simp [jfac, T2]
 
-theorem actT_T2 (τ : ℂ) : actT T2 τ = τ + 2 := by simp [actT, jfac, T2]
+theorem actT_T2 (τ : ℂ) : actT T2 τ = τ + 2 := by simp [actT, nfac, jfac, T2]
 
 /-- **The `T²` clause of (32)**, for every `(z, u, τ)`. -/
 theorem monodromyLaw_T2 (z u τ : ℂ) : MonodromyLawAt kappa kappa (P := ℂ) Mmat T2 z u τ := by

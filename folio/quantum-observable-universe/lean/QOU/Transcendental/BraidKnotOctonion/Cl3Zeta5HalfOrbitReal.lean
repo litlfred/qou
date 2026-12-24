@@ -41,7 +41,7 @@ theorem cl3_zeta5_half_orbit :
   rw [show Finset.Ico 1 5 = ({1, 2, 3, 4} : Finset ℕ) from by decide] at h
   rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
     Finset.sum_insert (by decide), Finset.sum_singleton] at h
-  unfold cl3OrbitSumPredicted at h
+  rw [cl3OrbitSumPredicted, Ring.inverse_eq_inv'] at h
   push_cast at h h4 h3 ⊢
   rw [h4, h3] at h
   norm_num at h ⊢

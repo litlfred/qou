@@ -2,23 +2,28 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Analysis.Convex.Combination
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
 set_option autoImplicit false
 
 /-!
-# Signed intersection of a segment with a triangle in `ℝ³`
+# Signed intersection of a segment with a triangle in `𝕜³`
 
-The first layer of the linking number. For points of `ℝ³` (as `Fin 3 → ℝ`) the orientation
+The first layer of the linking number, over a linearly ordered commutative ring `𝕜`. No division is
+used. For points of `𝕜³` (as `Fin 3 → 𝕜`) the orientation
 `det4 a b c d` is the determinant of `b − a, c − a, d − a`. A segment `pq` **crosses** the
 triangle `abc` when `p` and `q` lie on opposite sides of the plane `abc` and the three
 orientations `det4 p q a b`, `det4 p q b c`, `det4 p q c a` agree in sign. The signed
 intersection `iota p q a b c` is the sign of `det4 a b c q` on a crossing, and `0` otherwise.
+
+A nonzero signed intersection gives a point of the plane that is a combination of `p, q` and of
+`a, b, c` with nonnegative weights of the same positive total (`Crosses`, `iota_ne_zero_crosses`).
+When positive scalars are invertible, as in an ordered field, this says that the segment meets the
+triangle (`Crosses.meets`). Over a general ring it says more: over `ℤ` a segment has no points but
+its two ends, so it can cross a triangle without meeting it.
 
 ## The two-triangle identity
 
@@ -48,30 +53,32 @@ A. Björner, M. Las Vergnas, B. Sturmfels, N. White, G. Ziegler, *Oriented Matro
 
 namespace QOU.MathlibExt.PL
 
-/-- The orientation of four points of `ℝ³`: the determinant of `b − a, c − a, d − a`. -/
-def det4 (a b c d : Fin 3 → ℝ) : ℝ :=
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+/-- The orientation of four points of `𝕜³`: the determinant of `b − a, c − a, d − a`. -/
+def det4 (a b c d : Fin 3 → 𝕜) : 𝕜 :=
   (b 0 - a 0) * ((c 1 - a 1) * (d 2 - a 2) - (c 2 - a 2) * (d 1 - a 1)) -
   (b 1 - a 1) * ((c 0 - a 0) * (d 2 - a 2) - (c 2 - a 2) * (d 0 - a 0)) +
   (b 2 - a 2) * ((c 0 - a 0) * (d 1 - a 1) - (c 1 - a 1) * (d 0 - a 0))
 
 /-- **Three-term Grassmann–Plücker relation** for orientations sharing two points. -/
-theorem plucker (a b c d e f : Fin 3 → ℝ) :
+theorem plucker (a b c d e f : Fin 3 → 𝕜) :
     det4 a b c d * det4 a b e f - det4 a b c e * det4 a b d f + det4 a b c f * det4 a b d e = 0 := by
   simp only [det4]; ring
 
-/-- Whether a real number is positive, as a `Bool`. -/
-noncomputable def posB (x : ℝ) : Bool := decide (0 < x)
+/-- Whether a scalar is positive, as a `Bool`. -/
+noncomputable def posB (x : 𝕜) : Bool := decide (0 < x)
 
 /-- `+1` for `true`, `−1` for `false`. -/
 def sI (b : Bool) : ℤ := if b then 1 else -1
 
-lemma posB_neg {x : ℝ} (h : x ≠ 0) : posB (-x) = !posB x := by
+lemma posB_neg {x : 𝕜} (h : x ≠ 0) : posB (-x) = !posB x := by
   unfold posB
   rcases lt_or_gt_of_ne h with h | h
   · simp [h.le, neg_pos.mpr h]
   · simp [h, not_lt.mpr (neg_nonpos.mpr h.le)]
 
-lemma posB_mul {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) : posB (x * y) = (posB x == posB y) := by
+lemma posB_mul {x y : 𝕜} (hx : x ≠ 0) (hy : y ≠ 0) : posB (x * y) = (posB x == posB y) := by
   unfold posB
   rcases lt_or_gt_of_ne hx with hx | hx <;> rcases lt_or_gt_of_ne hy with hy | hy
   · simp [mul_pos_of_neg_of_neg hx hy, not_lt.mpr hx.le, not_lt.mpr hy.le]
@@ -79,8 +86,8 @@ lemma posB_mul {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) : posB (x * y) = (posB 
   · simp [not_lt.mpr (mul_nonpos_of_nonneg_of_nonpos hx.le hy.le), hx, not_lt.mpr hy.le]
   · simp [mul_pos hx hy, hx, hy]
 
-/-- Three nonzero reals with `p₁ − p₂ + p₃ = 0`: `p₁`, `−p₂`, `p₃` are not all of one sign. -/
-lemma gp_core {p₁ p₂ p₃ : ℝ} (h : p₁ - p₂ + p₃ = 0) (h₁ : p₁ ≠ 0) (_h₂ : p₂ ≠ 0) (_h₃ : p₃ ≠ 0) :
+/-- Three nonzero scalars with `p₁ − p₂ + p₃ = 0`: `p₁`, `−p₂`, `p₃` are not all of one sign. -/
+lemma gp_core {p₁ p₂ p₃ : 𝕜} (h : p₁ - p₂ + p₃ = 0) (h₁ : p₁ ≠ 0) (_h₂ : p₂ ≠ 0) (_h₃ : p₃ ≠ 0) :
     ¬ (posB p₁ = posB (-p₂) ∧ posB (-p₂) = posB p₃) := by
   unfold posB
   rintro ⟨e₁, e₂⟩
@@ -93,7 +100,7 @@ lemma gp_core {p₁ p₂ p₃ : ℝ} (h : p₁ - p₂ + p₃ = 0) (h₁ : p₁ �
     linarith
 
 /-- The Grassmann–Plücker relation as a sign constraint. -/
-lemma gp_real (a b c d e f : Fin 3 → ℝ) (h₁ : det4 a b c d ≠ 0) (h₂ : det4 a b e f ≠ 0)
+lemma gp_real (a b c d e f : Fin 3 → 𝕜) (h₁ : det4 a b c d ≠ 0) (h₂ : det4 a b e f ≠ 0)
     (h₃ : det4 a b c e ≠ 0) (h₄ : det4 a b d f ≠ 0) (h₅ : det4 a b c f ≠ 0)
     (h₆ : det4 a b d e ≠ 0) :
     ¬ ((posB (det4 a b c d) == posB (det4 a b e f)) =
@@ -103,95 +110,95 @@ lemma gp_real (a b c d e f : Fin 3 → ℝ) (h₁ : det4 a b c d ≠ 0) (h₂ : 
   have := gp_core (plucker a b c d e f) (mul_ne_zero h₁ h₂) (mul_ne_zero h₃ h₄) (mul_ne_zero h₅ h₆)
   rwa [posB_neg (mul_ne_zero h₃ h₄), posB_mul h₁ h₂, posB_mul h₃ h₄, posB_mul h₅ h₆] at this
 
-lemma det4_p0132 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p0132 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x0 x1 x3 x2 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p0213 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p0213 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x0 x2 x1 x3 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p0231 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p0231 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x0 x2 x3 x1 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p0312 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p0312 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x0 x3 x1 x2 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p0321 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p0321 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x0 x3 x2 x1 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p1023 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p1023 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x1 x0 x2 x3 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p1032 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p1032 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x1 x0 x3 x2 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p1203 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p1203 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x1 x2 x0 x3 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p1230 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p1230 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x1 x2 x3 x0 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p1302 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p1302 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x1 x3 x0 x2 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p1320 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p1320 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x1 x3 x2 x0 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p2013 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p2013 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x2 x0 x1 x3 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p2031 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p2031 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x2 x0 x3 x1 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p2103 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p2103 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x2 x1 x0 x3 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p2130 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p2130 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x2 x1 x3 x0 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p2301 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p2301 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x2 x3 x0 x1 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p2310 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p2310 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x2 x3 x1 x0 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p3012 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p3012 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x3 x0 x1 x2 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p3021 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p3021 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x3 x0 x2 x1 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p3102 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p3102 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x3 x1 x0 x2 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p3120 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p3120 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x3 x1 x2 x0 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p3201 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p3201 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x3 x2 x0 x1 = -det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
-lemma det4_p3210 (x0 x1 x2 x3 : Fin 3 → ℝ) :
+lemma det4_p3210 (x0 x1 x2 x3 : Fin 3 → 𝕜) :
     det4 x3 x2 x1 x0 = det4 x0 x1 x2 x3 := by
   simp only [det4]; ring
 
@@ -231,24 +238,29 @@ theorem boundary_sign_identity : ∀ x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x
   decide
 
 /-- The signed intersection of the segment `pq` with the triangle `abc`. -/
-noncomputable def iota (p q a b c : Fin 3 → ℝ) : ℤ :=
+noncomputable def iota (p q a b c : Fin 3 → 𝕜) : ℤ :=
   if posB (det4 a b c p) ≠ posB (det4 a b c q) ∧ posB (det4 p q a b) = posB (det4 p q b c) ∧
       posB (det4 p q b c) = posB (det4 p q c a) then sI (posB (det4 a b c q)) else 0
 
-lemma posB_ne {x y : ℝ} (h : posB x ≠ posB y) : (0 < x ∧ y ≤ 0) ∨ (x ≤ 0 ∧ 0 < y) := by
+lemma posB_ne {x y : 𝕜} (h : posB x ≠ posB y) : (0 < x ∧ y ≤ 0) ∨ (x ≤ 0 ∧ 0 < y) := by
   unfold posB at h
   by_cases hx : 0 < x <;> by_cases hy : 0 < y <;> simp_all [not_lt]
 
-lemma posB_eq3 {x y z : ℝ} (h₁ : posB x = posB y) (h₂ : posB y = posB z) :
+lemma posB_eq3 {x y z : 𝕜} (h₁ : posB x = posB y) (h₂ : posB y = posB z) :
     (0 < x ∧ 0 < y ∧ 0 < z) ∨ (x ≤ 0 ∧ y ≤ 0 ∧ z ≤ 0) := by
   unfold posB at h₁ h₂
   by_cases hx : 0 < x <;> by_cases hy : 0 < y <;> by_cases hz : 0 < z <;> simp_all [not_lt]
 
-set_option maxHeartbeats 1000000 in
-/-- **A crossing is an intersection.** If the signed intersection of the segment `pq` with the
-triangle `abc` is nonzero, the segment meets the triangle. -/
-theorem iota_ne_zero_meets {p q a b c : Fin 3 → ℝ} (h : iota p q a b c ≠ 0) :
-    ∃ x ∈ segment ℝ p q, x ∈ convexHull ℝ {a, b, c} := by
+/-- **The segment `pq` crosses the triangle `abc`**: a combination of `p, q` and a combination of
+`a, b, c`, with nonnegative weights of the same positive total, agree. This is a common point of the
+two with the denominators cleared. -/
+def Crosses (p q a b c : Fin 3 → 𝕜) : Prop :=
+  ∃ s t u v w : 𝕜, 0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ w ∧ 0 < s + t ∧ u + v + w = s + t ∧
+    s • p + t • q = u • a + v • b + w • c
+
+/-- **A nonzero signed intersection is a crossing.** -/
+theorem iota_ne_zero_crosses {p q a b c : Fin 3 → 𝕜} (h : iota p q a b c ≠ 0) :
+    Crosses p q a b c := by
   unfold iota at h
   split_ifs at h with hc
   swap
@@ -256,67 +268,73 @@ theorem iota_ne_zero_meets {p q a b c : Fin 3 → ℝ} (h : iota p q a b c ≠ 0
   obtain ⟨hs, ht₁, ht₂⟩ := hc
   have hS : det4 p q b c + det4 p q c a + det4 p q a b = det4 a b c q - det4 a b c p := by
     simp only [det4]; ring
-  have hv : ∀ i, det4 p q b c * a i + det4 p q c a * b i + det4 p q a b * c i =
-      det4 a b c q * p i - det4 a b c p * q i := by
-    have h0 : det4 p q b c * a 0 + det4 p q c a * b 0 + det4 p q a b * c 0 =
-        det4 a b c q * p 0 - det4 a b c p * q 0 := by unfold det4; ring
-    have h1 : det4 p q b c * a 1 + det4 p q c a * b 1 + det4 p q a b * c 1 =
-        det4 a b c q * p 1 - det4 a b c p * q 1 := by unfold det4; ring
-    have h2 : det4 p q b c * a 2 + det4 p q c a * b 2 + det4 p q a b * c 2 =
-        det4 a b c q * p 2 - det4 a b c p * q 2 := by unfold det4; ring
-    intro i; fin_cases i
-    exacts [h0, h1, h2]
+  have hv : det4 a b c q • p - det4 a b c p • q =
+      det4 p q b c • a + det4 p q c a • b + det4 p q a b • c := by
+    ext i
+    fin_cases i <;> simp [det4] <;> ring
   generalize det4 a b c p = s₁ at *
   generalize det4 a b c q = s₂ at *
   generalize det4 p q b c = d₁ at *
   generalize det4 p q c a = d₂ at *
   generalize det4 p q a b = d₃ at *
-  have hd := posB_eq3 ht₁ ht₂
-  obtain ⟨S, hSdef⟩ : ∃ S, S = s₂ - s₁ := ⟨_, rfl⟩
-  have hpos : (0 < S ∧ 0 ≤ s₂ ∧ 0 ≤ -s₁ ∧ 0 ≤ d₁ ∧ 0 ≤ d₂ ∧ 0 ≤ d₃) ∨
-      (S < 0 ∧ s₂ ≤ 0 ∧ -s₁ ≤ 0 ∧ d₁ ≤ 0 ∧ d₂ ≤ 0 ∧ d₃ ≤ 0) := by
-    rcases posB_ne hs with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rcases hd with ⟨e1, e2, e3⟩ | ⟨e1, e2, e3⟩
-    · exfalso; linarith
-    · right; refine ⟨by linarith, h2, by linarith, e2, e3, e1⟩
-    · left; refine ⟨by linarith, h2.le, by linarith, e2.le, e3.le, e1.le⟩
-    · exfalso; linarith
-  have hS0 : S ≠ 0 := by rcases hpos with h | h <;> [exact h.1.ne'; exact h.1.ne]
-  have nn : ∀ u : ℝ, (0 ≤ u ∧ 0 < S) ∨ (u ≤ 0 ∧ S < 0) → 0 ≤ u / S := by
-    rintro u (⟨hu, hS'⟩ | ⟨hu, hS'⟩)
-    · exact div_nonneg hu hS'.le
-    · exact div_nonneg_of_nonpos hu hS'.le
-  have eS : S * S⁻¹ = 1 := mul_inv_cancel₀ hS0
-  refine ⟨(s₂ / S) • p + (-s₁ / S) • q, ⟨s₂ / S, -s₁ / S, ?_, ?_, ?_, rfl⟩, ?_⟩
-  · apply nn; rcases hpos with h | h; exacts [Or.inl ⟨h.2.1, h.1⟩, Or.inr ⟨h.2.1, h.1⟩]
-  · apply nn; rcases hpos with h | h; exacts [Or.inl ⟨h.2.2.1, h.1⟩, Or.inr ⟨h.2.2.1, h.1⟩]
-  · simp only [div_eq_mul_inv]
-    linear_combination eS + (-S⁻¹) * hSdef
-  · have hw : ∀ u, (0 ≤ u ∧ 0 < S) ∨ (u ≤ 0 ∧ S < 0) → 0 ≤ u / S := nn
-    have key : (s₂ / S) • p + (-s₁ / S) • q =
-        ∑ i : Fin 3, ![d₁ / S, d₂ / S, d₃ / S] i • ![a, b, c] i := by
-      simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-      funext i
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-      simp only [div_eq_mul_inv]
-      linear_combination (-S⁻¹) * (hv i)
-    rw [key]
-    refine (convex_convexHull ℝ _).sum_mem (fun i _ => ?_) ?_ (fun i _ => ?_)
-    · fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] <;>
-        apply nn <;> rcases hpos with h | h
-      exacts [Or.inl ⟨h.2.2.2.1, h.1⟩, Or.inr ⟨h.2.2.2.1, h.1⟩, Or.inl ⟨h.2.2.2.2.1, h.1⟩,
-        Or.inr ⟨h.2.2.2.2.1, h.1⟩, Or.inl ⟨h.2.2.2.2.2, h.1⟩, Or.inr ⟨h.2.2.2.2.2, h.1⟩]
-    · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-      simp only [div_eq_mul_inv]
-      linear_combination eS + S⁻¹ * hS + (-S⁻¹) * hSdef
-    · apply subset_convexHull
-      fin_cases i <;> simp
+  rcases posB_ne hs with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
+    rcases posB_eq3 ht₁ ht₂ with ⟨e1, e2, e3⟩ | ⟨e1, e2, e3⟩
+  · exfalso; linarith
+  · refine ⟨-s₂, s₁, -d₁, -d₂, -d₃, by linarith, h1.le, by linarith, by linarith, by linarith,
+      by linarith, by linarith, ?_⟩
+    have := congrArg (- ·) hv
+    simp only [neg_sub, neg_add_rev] at this
+    simp only [neg_smul]
+    rw [neg_add_eq_sub, this]; abel
+  · refine ⟨s₂, -s₁, d₁, d₂, d₃, h2.le, by linarith, e2.le, e3.le, e1.le, by linarith,
+      by linarith, ?_⟩
+    rw [neg_smul, ← sub_eq_add_neg, hv]
+  · exfalso; linarith
 
+/-- When positive scalars are invertible, a combination of three points with nonnegative weights of
+total `1` lies in their convex hull. -/
+lemma mem_hull_of_weights (hu : ∀ x : 𝕜, 0 < x → IsUnit x) {a b c : Fin 3 → 𝕜} {u v w : 𝕜}
+    (h1 : 0 ≤ u) (h2 : 0 ≤ v) (h3 : 0 ≤ w) (h : u + v + w = 1) :
+    u • a + v • b + w • c ∈ convexHull 𝕜 {a, b, c} := by
+  have ha : a ∈ convexHull 𝕜 {a, b, c} := subset_convexHull 𝕜 _ (by simp)
+  have hb : b ∈ convexHull 𝕜 {a, b, c} := subset_convexHull 𝕜 _ (by simp)
+  have hc : c ∈ convexHull 𝕜 {a, b, c} := subset_convexHull 𝕜 _ (by simp)
+  have hC := convex_convexHull 𝕜 ({a, b, c} : Set (Fin 3 → 𝕜))
+  rcases (add_nonneg h1 h2).eq_or_lt with h0 | h0
+  · obtain rfl : u = 0 := by linarith
+    obtain rfl : v = 0 := by linarith
+    obtain rfl : w = 1 := by linarith
+    simpa using hc
+  · obtain ⟨r, hr⟩ := (hu _ h0).exists_left_inv
+    have r0 : 0 ≤ r := (pos_of_mul_pos_left (by rw [hr]; exact one_pos) h0.le).le
+    have hm := hC ha hb (mul_nonneg r0 h1) (mul_nonneg r0 h2) (by rw [← mul_add, hr])
+    have := hC hm hc h0.le h3 h
+    rwa [smul_add, smul_smul, smul_smul, show (u + v) * (r * u) = u by linear_combination u * hr,
+      show (u + v) * (r * v) = v by linear_combination v * hr] at this
+
+/-- **When positive scalars are invertible, a crossing is a common point** of the segment and the
+triangle. -/
+theorem Crosses.meets (hu : ∀ x : 𝕜, 0 < x → IsUnit x) {p q a b c : Fin 3 → 𝕜}
+    (h : Crosses p q a b c) : ∃ x ∈ segment 𝕜 p q, x ∈ convexHull 𝕜 {a, b, c} := by
+  obtain ⟨s, t, u, v, w, hs, ht, hu', hv, hw, h0, h1, e⟩ := h
+  obtain ⟨r, hr⟩ := (hu _ h0).exists_left_inv
+  have r0 : 0 ≤ r := (pos_of_mul_pos_left (by rw [hr]; exact one_pos) h0.le).le
+  refine ⟨(r * s) • p + (r * t) • q, ⟨r * s, r * t, mul_nonneg r0 hs, mul_nonneg r0 ht,
+    by rw [← mul_add, hr], rfl⟩, ?_⟩
+  have key : (r * s) • p + (r * t) • q = (r * u) • a + (r * v) • b + (r * w) • c := by
+    simp only [mul_smul, ← smul_add, e]
+  rw [key]
+  exact mem_hull_of_weights hu (mul_nonneg r0 hu') (mul_nonneg r0 hv) (mul_nonneg r0 hw)
+    (by rw [← mul_add, ← mul_add, h1, hr])
+
+/-- When positive scalars are invertible, a segment that misses a triangle does not cross it. -/
+lemma not_crosses_of_disjoint (hu : ∀ x : 𝕜, 0 < x → IsUnit x) {p q a b c : Fin 3 → 𝕜}
+    (h : Disjoint (segment 𝕜 p q) (convexHull 𝕜 {a, b, c})) : ¬ Crosses p q a b c := fun hc => by
+  obtain ⟨x, hx, hx'⟩ := hc.meets hu
+  exact Set.disjoint_left.1 h hx hx'
 
 /-- Six points in general position: no four of them coplanar. -/
-def GenPos6 (a0 a1 a2 b0 b1 b2 : Fin 3 → ℝ) : Prop :=
+def GenPos6 (a0 a1 a2 b0 b1 b2 : Fin 3 → 𝕜) : Prop :=
   det4 a0 a1 a2 b0 ≠ 0 ∧
     det4 a0 a1 a2 b1 ≠ 0 ∧
     det4 a0 a1 a2 b2 ≠ 0 ∧
@@ -336,7 +354,7 @@ def GenPos6 (a0 a1 a2 b0 b1 b2 : Fin 3 → ℝ) : Prop :=
 set_option maxHeartbeats 0 in
 /-- **The two-triangle identity.** For triangles `a₀a₁a₂` and `b₀b₁b₂` in general position,
 the signed intersection of the boundary of each with the other agree. -/
-theorem iotaBoundary_symm {a0 a1 a2 b0 b1 b2 : Fin 3 → ℝ} (h : GenPos6 a0 a1 a2 b0 b1 b2) :
+theorem iotaBoundary_symm {a0 a1 a2 b0 b1 b2 : Fin 3 → 𝕜} (h : GenPos6 a0 a1 a2 b0 b1 b2) :
     iota a0 a1 b0 b1 b2 + iota a1 a2 b0 b1 b2 + iota a2 a0 b0 b1 b2 =
       iota b0 b1 a0 a1 a2 + iota b1 b2 a0 a1 a2 + iota b2 b0 a0 a1 a2 := by
   obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩ := h

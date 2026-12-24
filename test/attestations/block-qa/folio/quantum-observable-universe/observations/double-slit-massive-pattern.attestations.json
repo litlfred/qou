@@ -405,6 +405,24 @@
         "notes": "The Lean sibling folio/quantum-observable-universe/observations/double-slit-massive-pattern.lean contains 'sorry' placeholders, rendering the formal proof vacuous.",
         "severity": "major",
         "evidence": "folio/quantum-observable-universe/observations/double-slit-massive-pattern.lean:1"
+      },
+      {
+        "field_hash": {
+          "md": "f788030794c4",
+          "ts": "271df09ee544",
+          "lean": "6f49b4013715"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The Lean theorem compares the fringe spacing with the broadened envelope for q > 1 and is not vacuous; the block is a remark.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-circular": [

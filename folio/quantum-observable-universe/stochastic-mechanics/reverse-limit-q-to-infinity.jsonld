@@ -32,7 +32,7 @@
     "partial-closure-algebraic",
     "crystal-base"
   ],
-  "leanRef": "qou:QOU.StochasticMechanics.ReverseCrystal.kashiwara_commute",
+  "leanRef": "qou:QuantumStrings.reverse_crystal",
   "text": "reverse-limit-q-to-infinity.md",
   "leanSource": "reverse-limit-q-to-infinity.lean",
   "provenance": "authored"

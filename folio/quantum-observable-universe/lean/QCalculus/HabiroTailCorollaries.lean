@@ -24,7 +24,7 @@ and are NOT proved here; they remain compute-cited
 4.6e-11 for k=1). What this file supplies is their algebraic
 skeleton: the finite-order recursion and the `q^{n+1}` transient
 factor that those limits are taken of. No archimedean construct
-appears, so everything stays pre-wall over a generic `Field R`
+appears, so everything stays pre-wall over any commutative ring
 (§7c).
 -/
 import QCalculus.HabiroTailStar
@@ -33,20 +33,20 @@ namespace QOU.QBeta.HabiroTailStar
 
 open Finset
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The right-hand side of (★), up to its sign:
 `T̂_n(q) = (q;q)_n² · Σ_{k≤n} q^{k(n+1)}·[n,k]_q`. -/
-noncomputable def That (q : R) (n : ℕ) : R :=
+def That (q : R) (n : ℕ) : R :=
   qPoch q n ^ 2 * ∑ k ∈ range (n + 1), q ^ (k * (n + 1)) * gaussBinom q n k
 
 /-- (★) restated through `That`: the Masbaum tail, normalised, is
 `(−1)ⁿ·T̂_n` at the bar-inverted argument. -/
-theorem star_That (a : R) (ha : a ≠ 0) (n : ℕ) :
-    masbaumC a n * qPoch (a ^ 2) n ^ 2 * a ^ (-(5 * (n : ℤ) ^ 2 + 7 * n))
-      = (-1) ^ n * That (a ^ 2)⁻¹ n := by
+theorem star_That (a : Rˣ) (n : ℕ) :
+    masbaumC a n * qPoch ((a : R) ^ 2) n ^ 2 * ((a ^ (-(5 * (n : ℤ) ^ 2 + 7 * n)) : Rˣ) : R)
+      = (-1) ^ n * That (((a ^ 2)⁻¹ : Rˣ) : R) n := by
   rw [That, ← mul_assoc]
-  exact star a ha n
+  exact star a n
 
 /-- The Pochhammer recursion — the finite-order step whose limit is the
 Borel residue `c∞ = (q;q)_∞²`. -/

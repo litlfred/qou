@@ -103,7 +103,7 @@ between the two Stokes/Hecke eigenvalues (`quantum_dim_is_eigenvalue_gap`). This
 the proton-channel anchor that feeds τ as `(2 + eigenvalue-gap)/3`, a direct na-Stokes datum. -/
 theorem lw2_eq_two_plus_stokes_gap (q : ℝ) (hq : 0 < q) :
     (q + 1) ^ 2 / (3 * q) = (2 + (q - (-q⁻¹))) / 3 := by
-  rw [quantum_dim_is_eigenvalue_gap q]
+  rw [quantum_dim_is_eigenvalue_gap q q⁻¹]
   have hq0 : q ≠ 0 := ne_of_gt hq
   field_simp
   ring
@@ -148,7 +148,7 @@ theorem tau_in_stokes_eigenvalue_gap
     (h3 : lw 3 = (3 * q ^ 2 + 4 + 3 * q⁻¹ ^ 2) / 4) :
     tauOf aD
       = 3 * (3 * (q - (-q⁻¹)) ^ 2 + 2) / (4 * ((q - (-q⁻¹)) + 2)) := by
-  rw [quantum_dim_is_eigenvalue_gap q, tauOf,
+  rw [quantum_dim_is_eigenvalue_gap q q⁻¹, tauOf,
     K.keystone 1, K.keystone 2, K.keystone 3, h1, h2, h3]
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hq1 : q + 1 ≠ 0 := by positivity

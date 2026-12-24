@@ -50,11 +50,15 @@ theorem weak_kms_passivity_and_neutron_lifetime
     NeutronLifetimeWeakBridgeClass.q_pos (K := K) (p := p) (q := qK)
       (α_v := α_v) (m_e := m_e) (m_p := m_p) (phaseSpace := phaseSpace) (radCorr := radCorr)
       (hbar := hbar) (tau_n := tau_n) (gamma_n := gamma_n)
-  have hcab := cabibbo_cayley_ordered_unitarity qK hqK_pos
+  have hden : IsUnit (cabibboCayleyDen (qTwoUnit qK) (hSkeinUnit qK)) :=
+    IsUnit.mk0 _ (by rw [cabibboCayleyDen_eq_five_hSkein_sq_add_four]; positivity)
+  have hcab := cabibbo_cayley_ordered_unitarity qK hqK_pos hden
   have hpass := isPassive_groundState E hord W hW
   have hstab := proton_groundState_exact_stability E hord γ
+  have hα : 0 < α_v := ElectroweakVevFixedPointClassP.alpha_v_pos p (qK : K)
   have htau :=
     neutron_lifetime_weak_bridge_derived p qK α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n
+      (IsUnit.mk0 _ hα.ne') hden
   exact ⟨⟨qTwoUnit_sq_sub_one qU, axial_reflection_depletion_cleared qU⟩,
     ⟨hcab.2.2.1, hcab.2.2.2.1, hcab.2.2.2.2⟩,
     ⟨hpass.1, hstab.1, hstab.2⟩,
@@ -101,10 +105,15 @@ theorem weak_kms_passivity_and_neutron_lifetime_full
     NeutronLifetimeWeakBridgeClass.q_pos (K := K) (p := p) (q := qK)
       (α_v := α_v) (m_e := m_e) (m_p := m_p) (phaseSpace := phaseSpace) (radCorr := radCorr)
       (hbar := hbar) (tau_n := tau_n) (gamma_n := gamma_n)
-  have hord' := cabibbo_cayley_ordered_unitarity qK hqK_pos
-  have hcab := cabibbo_cayley_unitarity qK hord'.2.1.ne' hord'.1.ne'
+  have hden : IsUnit (cabibboCayleyDen (qTwoUnit qK) (hSkeinUnit qK)) :=
+    IsUnit.mk0 _ (by rw [cabibboCayleyDen_eq_five_hSkein_sq_add_four]; positivity)
+  have hord' := cabibbo_cayley_ordered_unitarity qK hqK_pos hden
+  have hq2 := IsUnit.mk0 _ hord'.1.ne'
+  have hcab := cabibbo_cayley_unitarity qK hden hq2
   exact ⟨⟨⟨base.1.1, four_qThreeUnit_sub_three_qTwoUnit_sq qU, base.1.2⟩,
-      ⟨gAZero_eq_five_thirds_qThree_div_qTwo_sq qK hord'.1.ne', gAZero_inv_eq qK⟩⟩,
+      ⟨by
+        simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using
+          gAZero_eq_five_thirds_qThree_div_qTwo_sq qK hq2, gAZero_inv_eq qK⟩⟩,
     ⟨hcab.1, hcab.2.2, base.2.1⟩, base.2.2.1, base.2.2.2⟩
 
 end QOU.PredictedSpectra
