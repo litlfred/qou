@@ -4586,6 +4586,7 @@ import QOU.StandardModel.KoideIdempotentRankProtectionAndWhiteheadBridge
 import QOU.StandardModel.KoideQVersion
 import QOU.StandardModel.KoideSingletDoubletEquipartition
 import QOU.StandardModel.KummerRootChoiceTorsor
+import QOU.StandardModel.LambVermaContinuum
 import QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
