@@ -197,7 +197,10 @@ def _run_main() -> int:
     wb.add_assertion("four_jet_ratio_exactly_one_sixth", str(bool(h2)), "True")
     wb.add_assertion("all_orders_sign_equals_2jet_arithmetic_sign", str(bool(h3)), "True")
     wb.add_assertion("higher_jets_percent_level_at_physical_scale", str(bool(h4)), "True")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "muon",
+        "q0AnchorReason": "evaluates NZ lattice all-orders probe at muon anchor q_muon_at(50)",
+    })
     print("\nwitness → qbeta-nz-lattice-all-orders.witness.json")
     ok = all([h1, h2, h3, h4])
     print("ALL ASSERTIONS PASS" if ok else "ASSERTION FAILURE")

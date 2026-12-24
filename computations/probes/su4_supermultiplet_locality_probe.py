@@ -145,7 +145,7 @@ def main() -> int:
     wb.add_assertion("gate_vanishes_for_A_gt_4", computed=str(gate_off_gt4), expected="True")
     wb.add_assertion("measured_excess_peaks_at_A4", computed=str(bool(peak_at_4)), expected="True")
     wb.add_assertion("measured_excess_off_by_A6", computed=str(bool(off_by_6)), expected="True")
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={"auditOnly": True, "q0Anchor": "proton", "q0AnchorReason": "reads proton-anchored upstream witness probes/interface-operator-pairwise-ceiling.witness.json"})
 
     print("=== SU(4) [1^A] supermultiplet locality vs measured super-pairwise excess ===")
     print(f"  {'atom':5} {'A':>2} {'C(4,A)':>6} {'super_pairwise':>14}")

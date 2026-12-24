@@ -229,7 +229,10 @@ def main() -> int:
                      tolerance=0, source="I_Δ(-e,-m) reproduces I_Δ on grid (no prefactor)")
     wb.add_assertion("cyclic_order3_identity", computed=fmt(c3_worst), expected="0",
                      tolerance="1e-25", source="C³ prefactors multiply to 1, returns I_Δ(m,e)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "3d tetrahedron-index triality identity probe; no q0 parameter dependence",
+    })
 
     print(f"\n  RESULT: {'ALL OK — full S₃ triality pinned' if ok else 'CHECK'}")
     return 0 if ok else 1
