@@ -611,6 +611,7 @@ import MathlibExt.AffineRelativeChains
 import MathlibExt.TripleChains
 import MathlibExt.StereographicCaps
 import MathlibExt.SingularSphere
+import QOU.Transcendental.MathlibExt.AnalyticIntegral
 import QOU.Transcendental.MathlibExt.ArnoldSphere.CarriedFlow
 import QOU.Transcendental.MathlibExt.ArnoldSphere.ClosedManifold
 import QOU.Transcendental.MathlibExt.SphereCoveringLift
