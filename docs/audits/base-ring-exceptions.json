@@ -759,6 +759,11 @@
    "pr": "qou-hdp1 slice C (Hasse-Davenport absolute values)",
    "reason": "Only exists_pow_eq_one_of_lhs_eq_mul_rhs keeps [Field K] [NumberField K]: it is Kronecker's theorem (NumberField.Embeddings.pow_eq_one_of_norm_eq_one), which needs every conjugate of R, and the conjugates are the images under the embeddings K -> C only for a finite extension of Q. The finite field F is a finite integral domain (field structure derived), and every other value ring is a commutative domain."
   },
+  "MathlibExt/Hyperbolic/MoebiusOnePoint.lean": {
+   "field-class": 1,
+   "pr": "issue #14395 (hyperbolic 3-space library, milestone A1+A3)",
+   "reason": "Hand-reviewed 2026-12-14 under the ring-first rule: one file-level binder. The file is the field-level bridge from the ring-level brackets (MathlibExt/Hyperbolic/Bracket.lean, over CommRing) to the points of OnePoint K, and the statement fails over a ring: OnePoint K = K ∪ {∞} is P^1 only over a field (OnePoint.equivProjectivization needs DivisionRing); over Z the point (2:3) of P^1 is neither (t:1) nor (1:0) up to a unit, and crossRatio divides. Everything structural (shapes, Plücker, invariance, 3-transitivity, fourth vertex, edge equation) is proved over a CommRing in Bracket.lean and only transported here."
+  },
   "MathlibExt/InjectiveIntertwiner.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
