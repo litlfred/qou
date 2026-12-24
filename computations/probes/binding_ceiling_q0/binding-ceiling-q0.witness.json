@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-27T17:48:03.724246+00:00",
-  "commitSha": "0f2558848c63186e067797aafac640047798b598",
+  "computedAt": "2026-12-24T13:08:49.254027+00:00",
+  "commitSha": "37039c5d96e09afda967ab0a3982f8ba7f6633d6",
   "assertions": [
     {
       "name": "K0_free_word_passes_and_traces_agree",
@@ -18,7 +18,7 @@
       "expected": true,
       "passed": true,
       "tolerance": 0,
-      "source": "max |seminormal - Schur-Weyl| = 4.3622e-40"
+      "source": "max |seminormal - Schur-Weyl| = 0.0"
     },
     {
       "name": "K2_reproduces_corpus_count_408_of_5334_and_14_pure",
@@ -38,24 +38,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 179,
   "computation": "binding-ceiling-q0",
   "scriptFile": "binding_ceiling_q0_probe.py",
-  "scriptHash": "d237267d5905",
-  "scriptCommitSha": "520c7aadaf5bf95b645dfc0dce080dcbb7244cde",
+  "scriptHash": "4de78dce516c",
+  "scriptCommitSha": "37039c5d96e09afda967ab0a3982f8ba7f6633d6",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -82,7 +83,7 @@
       "max_minus_ln_r": "1.7720374803340654063",
       "max_word": "V1V2V1V3V2V2",
       "n_pass_above_ceiling": 0,
-      "max_seminormal_vs_schur_weyl_dev": "4.3622e-40"
+      "max_seminormal_vs_schur_weyl_dev": "0.0"
     },
     "by_merges": {
       "0": {
@@ -92,7 +93,7 @@
         "minus_ln_r_min": "-0.0352459487270219",
         "minus_ln_r_max": "0.00590224038351759",
         "min_word": "V1V2V1V2",
-        "max_word": "V2V2V2V2V2V2",
+        "max_word": "V0V0V0V1V1V1",
         "n_above_classical": 34,
         "n_above_ceiling": 0
       },
