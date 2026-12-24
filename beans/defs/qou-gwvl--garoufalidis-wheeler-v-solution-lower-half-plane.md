@@ -26,7 +26,8 @@ Follow-on of qou-gwlh, found by its second reader. Theorem 1.4 also says that th
 Claimed by "Prove cited information and knot results in Lean" (lane R5-N7), session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
 
 ## Done when
-- [ ] A theorem without `sorry` or new axioms: for |q| > 1 the cocycle of V with weight 0 equals the cocycle of U with weights (0, -1, ..., -1), for every gamma.
+- [x] A theorem without `sorry` or new axioms: one function extends the four cocycles (U with weights (0, 1, ..., 1) above and (0, -1, ..., -1) below the axis, V with weight 0 on both sides), each on its own domain, for every gamma. This is `modular_both_solutions`; it replaces the first aim, the equality on the common domain, which the second reader showed to be too weak.
+- [ ] Merged (issue #18731; stacked on #18725).
 
 ## Second reader, 2026-12-24
 
