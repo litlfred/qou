@@ -1,0 +1,94 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1491",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
+  "decides": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
+  "statement": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean qou-5m3c.",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "site",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1373",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1373"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-5m3c"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Prove the c_fcc error bound\""
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1373"
+    }
+  ],
+  "summary": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1373",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

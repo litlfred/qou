@@ -73,3 +73,14 @@ Default if nobody decides: nothing changes and the 40 rows keep claiming a check
 - `uploads/yekutieli2009.pdf` (nowhere)
 - `uploads/yekutieli2010.pdf` (nowhere)
 - `uploads/yekutieli2015.pdf` (nowhere)
+
+## Update 2026-12-22: 36 of the 40 `uploads/` rows re-pointed to arXiv
+arXiv is reachable from the container now. For 36 of the 40 rows, the title and first author in the bibliography match the arXiv API record, so their source is now `https://arxiv.org/abs/<id>` instead of the missing file. Status is unchanged; the note on each row says that the contents were not re-read.
+
+Still open: `gromov1982`, `klein1888`, `mostow1968` and `pham1965` have no arXiv record (Numdam and archive.org are not reachable from the container), and the 13 `library/` rows that exist only in qou-private are not re-pointed.
+
+## Update 2026-12-24: the last 17 rows re-pointed
+- `gromov1982`, `klein1888`, `mostow1968` and `pham1965`: the PDFs are in this repository after all, on the intake branch `claude/upload-bib-papers-2026-05-19` (commit `bec33d90e2d2`), which was never merged. The rows now cite `litlfred/qou@bec33d90e2d2:uploads/<name>.pdf`. The "nowhere" entries above looked only at main and at qou-private.
+- The 13 `library/` rows cite `litlfred/qou-private@2ee7131ba6d0:<path>`, the form already used for 5 rows.
+
+Each of the 17 files was opened. The title page matches the reference, and the SHA-256 prefix is in the row's note. For 12 of them it equals the hash recorded when the paper was assessed. The same was done for two more rows that claim a check: `boyd-vandenberghe-2004` (`fixed`, intake branch) and `thurston1978` (`partial`, qou-private). No status changed and the contents were not re-read. No `verified-clean`, `fixed` or `partial` row cites a file that cannot be found any more. Rows marked `unreviewed`, `uncited` or `pending-placement` claim no check and are unchanged.

@@ -17,8 +17,8 @@ exact-arithmetic derivation and its out-of-sample validation through `n = 6`.
 
 ## Base ring (§7c)
 
-Genuinely archimedean, and deliberately separated from the generic definition: `markovWeight0/1/2`
-are `ℝ`-valued, and the denominator non-vanishing facts (`q² + 1 ≠ 0`, `q⁴ + q² + 1 ≠ 0`,
+Stated at `ℝ`, and deliberately separated from the generic definition: `ocneanuWeight` lives over a
+field, and the denominator non-vanishing facts (`q² + 1 ≠ 0`, `q⁴ + q² + 1 ≠ 0`,
 `q⁴ + 1 ≠ 0`) are discharged by `positivity`, which needs the ordering.  Over a general field those
 would have to become hypotheses; nothing else here would change.
 
@@ -86,6 +86,7 @@ theorem ocneanuWeight_rowLens_three (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   rw [ocneanuWeight, markovWeight0,
     show (ofRowLens [3] (by decide : _)).cells = {(0, 0), (0, 1), (0, 2)} from by decide]
+  simp only [Ring.inverse_eq_inv']
   norm_num [k0, k1, k2]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination ((q*z + 1)*(q^3*z + q*z
@@ -136,6 +137,7 @@ theorem ocneanuWeight_rowLens_twoOne (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   rw [ocneanuWeight, markovWeight2,
     show (ofRowLens [2, 1] (by decide : _)).cells = {(0, 0), (0, 1), (1, 0)} from by decide]
+  simp only [Ring.inverse_eq_inv']
   norm_num [k0, k1, k2]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (q*(q - z)*(q*z + 1)*(q^2*(q ^ 2 - 1)⁻¹ - (q ^ 2 - 1)⁻¹
@@ -168,6 +170,7 @@ theorem ocneanuWeight_rowLens_oneCubed (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   rw [ocneanuWeight, markovWeight1,
     show (ofRowLens [1, 1, 1] (by decide : _)).cells = {(0, 0), (1, 0), (2, 0)} from by decide]
+  simp only [Ring.inverse_eq_inv']
   norm_num [k0, k1, k2]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (q^2*(q - z)*(q^3 - q^2*z - z)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6
@@ -226,6 +229,7 @@ theorem ocneanuWeight_normalisation_three (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
         + ocneanuWeight q z (ofRowLens [1, 1, 1] (by decide)) = 1 := by
   rw [ocneanuWeight_rowLens_three q z hq2, ocneanuWeight_rowLens_twoOne q z hq2,
     ocneanuWeight_rowLens_oneCubed q z hq2, markovWeight0, markovWeight1, markovWeight2]
+  simp only [Ring.inverse_eq_inv']
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
@@ -326,20 +330,21 @@ For every `q, z : ℝ`, `markovWeight0 q z + 2 * markovWeight2 q z + markovWeigh
 at `(q, z) = (1, 0)` the weights equal `(1/6, 1/6, 1/3)`, and at `(q, z) = (1, 1/3)` they equal `(10/27, 1/27, 8/27)`. -/
 theorem markovWeights_three_sum_and_classical_values (q z : ℝ) :
     markovWeight0 q z + 2 * markovWeight2 q z + markovWeight1 q z = 1 ∧
-      markovWeight0 1 0 = 1 / 6 ∧
-      markovWeight1 1 0 = 1 / 6 ∧
-      markovWeight2 1 0 = 1 / 3 ∧
-      markovWeight0 1 (1 / 3) = 10 / 27 ∧
-      markovWeight1 1 (1 / 3) = 1 / 27 ∧
-      markovWeight2 1 (1 / 3) = 8 / 27 := by
+      markovWeight0 (1 : ℝ) 0 = 1 / 6 ∧
+      markovWeight1 (1 : ℝ) 0 = 1 / 6 ∧
+      markovWeight2 (1 : ℝ) 0 = 1 / 3 ∧
+      markovWeight0 (1 : ℝ) (1 / 3) = 10 / 27 ∧
+      markovWeight1 (1 : ℝ) (1 / 3) = 1 / 27 ∧
+      markovWeight2 (1 : ℝ) (1 / 3) = 8 / 27 := by
   refine ⟨?_,
-    by rw [markovWeight0]; norm_num,
-    by rw [markovWeight1]; norm_num,
-    by rw [markovWeight2]; norm_num,
-    by rw [markovWeight0]; norm_num,
-    by rw [markovWeight1]; norm_num,
-    by rw [markovWeight2]; norm_num⟩
+    by rw [markovWeight0]; norm_num [Ring.inverse_eq_inv'],
+    by rw [markovWeight1]; norm_num [Ring.inverse_eq_inv'],
+    by rw [markovWeight2]; norm_num [Ring.inverse_eq_inv'],
+    by rw [markovWeight0]; norm_num [Ring.inverse_eq_inv'],
+    by rw [markovWeight1]; norm_num [Ring.inverse_eq_inv'],
+    by rw [markovWeight2]; norm_num [Ring.inverse_eq_inv']⟩
   rw [markovWeight0, markovWeight1, markovWeight2]
+  simp only [Ring.inverse_eq_inv']
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]

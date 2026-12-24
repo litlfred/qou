@@ -1,12 +1,12 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T13:11:26.949576+00:00",
-  "commitSha": "c62618ce750946241bad0f4e09d6f8ac5b374453",
+  "computedAt": "2026-12-22T12:43:30.032038+00:00",
+  "commitSha": "beace099b364c4b14392c1f3e3ffe0a0e07110b0",
   "assertions": [
     {
       "name": "em_correction_reproduces_bare12_residual_within_one_percent",
-      "computed": "0.00802925165566752054",
+      "computed": "0.00802925232887222697",
       "expected": "0",
       "passed": true,
       "tolerance": "0.01",
@@ -37,7 +37,7 @@
   "computation": "ocneanu-12-em-correction-candidate",
   "scriptFile": "ocneanu_12_em_correction_candidate.py",
   "scriptHash": "7ce16390e99b",
-  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
+  "scriptCommitSha": "6ef4d277d06c1575f41e990798b2a4309906c641",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,13 +46,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -67,13 +67,13 @@
   },
   "data": {
     "k_required": "11.99960972984508386212587",
-    "em_correction_value": "0.0003871365776286198543748385",
-    "k_predicted": "11.99961286342237138014563",
-    "residual_to_k_required_ppb": "261.139933553",
-    "improvement_over_bare_12": "124.544608001",
+    "em_correction_value": "0.0003871365773658881493069014",
+    "k_predicted": "11.99961286342263411185069",
+    "residual_to_k_required_ppb": "261.139955448",
+    "improvement_over_bare_12": "124.544597559",
     "verdict": "NEAR-MATCH (tier=near-match): k = 12 − (α_em/π)/dim H_3 closes k_required to 0.26114 ppm — a 124.545× improvement over the bare integer 12 (32 ppm). Both factors are structurally motivated: (α_em/π) is the standard EM prefactor from m_K/m_π's Bring zero-mode closure (PR #1442), and 1/dim H_3 = 1/|S_3| = 1/6 is the natural Plancherel normalization. NOT yet a derivation — the Bring-projection argument that pins the (3q²−1)/(2q²) shape in m_K/m_π hasn't been applied to the proton-mass identity. Open follow-up: derive (α_em/π)/dim H_3 from a Bring zero-mode analog. CRITICAL guard: do not promote this to production without the derivation — per production-vs-exploratory-discipline, the 0.17% precision is below the structural-identity threshold (1 ppm) but above the empirical-fit threshold (1%); it remains a tier=near-match that warrants categorical work, not wiring.",
     "tier": "near-match",
-    "em_correction_vs_residual_rel_gap": "0.00802925165567",
+    "em_correction_vs_residual_rel_gap": "0.00802925232887",
     "S3_irrep_dims": [
       1,
       2,

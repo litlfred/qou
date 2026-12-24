@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-10T10:40:02.584738+00:00",
-  "commitSha": "216256160371d79de7422af00cebefbccb89dafa",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T15:41:32.268188+00:00",
+  "commitSha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
   "assertions": [
     {
       "name": "level_2_baseline_universal_at_M_7",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 5399,
+  "durationMs": 10275,
   "computation": "qbeta-habiro-wenzl-tower-zeta-n",
   "scriptFile": "qbeta_habiro_wenzl_tower_zeta_n.py",
-  "scriptHash": "84b7f7a94b01",
-  "scriptCommitSha": "aa914b606a6de5e4f447e3746adaa687a9f608c6",
+  "scriptHash": "96a75816d2f5",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,11 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
+    "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1"
+    "mpmath": "1.3.0",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -363,6 +367,16 @@
         "verdict": "INFEASIBLE"
       }
     },
-    "tower_verdict": "FALSIFIED at levels [2, 4]; confirmed at [6]; infeasible at [8]"
+    "tower_verdict": "FALSIFIED at levels [2, 4]; confirmed at [6]; infeasible at [8]",
+    "upstream_witness_hashes": [
+      {
+        "path": "habiro-coefficients-atomic.witness.json",
+        "sha256": "f90b522202bb819694495ebc16fc44c0f09a71d73bb4be69401e153c0f28cdaf",
+        "size_bytes": 23838,
+        "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+        "scriptCommitSha": "bc6e912e5ee26d8cfb3cbdf48205f8303a7ed06e",
+        "computedAt": "2026-11-24T17:54:14.130246+00:00"
+      }
+    ]
   }
 }

@@ -417,3 +417,25 @@ Status: the crossing rule is **not proved**. One half (axial untouched) follows 
 vertex being `J`, which is itself an open identification. The other half (vector dressed by
 exactly one crossing) has no derivation; the photon's own vertex gives a different, worse
 number. Nothing is wired.
+
+## 18. The crossing rule: what is proved (Lean, 2026-12-23)
+
+`QOU/StandardModel/CrossingDressing.lean`, over an arbitrary commutative ring, sorry-free. No
+measured value enters; no number moves.
+
+- **The equality seen in §16 is a theorem.** `X + X⁻¹` acts on the proton state as the scalar
+  `q² + q⁻²`, for either crossing. This forces `⟨[X,[X,M]]⟩` to be the sum of the shifts of `⟨M⟩`
+  by the two opposite crossings, for every operator `M`. On `M_V` the two shifts are equal, so
+  P2b's `⟨E⟩` with κ = 1 is the full crossing, with no term of higher order.
+- **Closed form.** `⟨M_V⟩ = 3 − 4/[3]`. The first crossing adds `4h²q⁻²/[3]`, the second
+  `4h²q²/[3]`, so both together add `4h²(q² + q⁻²)/[3]`, which is 0.11739 at the proton pin, as in
+  §16, and 0 at q = 1.
+- **The rule itself does not follow from the operators.** The axial and the isovector magnetic
+  operators of the three strands are proportional. Every linear dressing therefore moves both in the
+  same proportion, so none can move the magnetic one and leave the axial one in place. The rule
+  "dress the vector current once, the axial current not at all" must be put in as a property of the
+  current. This closes every route that starts from a dressing of the three-strand one-body operator,
+  including the vertices of §17.
+
+What is left open: two operators that differ before dressing, for instance through a two-body or a
+time component. That is a change of the definition of the currents, not a proof of the rule.

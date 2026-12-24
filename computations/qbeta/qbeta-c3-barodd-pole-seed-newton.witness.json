@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:50:20.438868+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T01:40:14.910186+00:00",
+  "commitSha": "9bd79b76981f314aee1e02b55d951ad4ffe85ef2",
   "assertions": [
     {
       "name": "complete_convention_vol_cs",
@@ -22,7 +22,7 @@
     },
     {
       "name": "branch_bar_parity_swap",
-      "computed": "3.13697925231327879494342183906761885127522305665701035093283e-71",
+      "computed": "0.0",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-20",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 42,
+  "durationMs": 182,
   "computation": "qbeta-c3-barodd-pole-seed-newton",
   "scriptFile": "qbeta_c3_barodd_pole_seed_newton_probe.py",
-  "scriptHash": "2cb4a460cfc4",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "7b9bfb345821",
+  "scriptCommitSha": "9bd79b76981f314aee1e02b55d951ad4ffe85ef2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -69,7 +67,7 @@
       "result": "real pole q0^{-k} -> golden branch (real, Vol=0), not cusp"
     },
     "branch_bar_parity": {
-      "cusp_barOdd_sq": "(-3.0 - 3.13697925231e-71j)",
+      "cusp_barOdd_sq": "(-3.0 + 0.0j)",
       "golden_barEven_sq": "5.0",
       "lean": "QOU.QBeta.CuspShapeBarParity (cuspShape_barOdd_sq=−3, goldenShape_barEven_sq=+5)"
     },

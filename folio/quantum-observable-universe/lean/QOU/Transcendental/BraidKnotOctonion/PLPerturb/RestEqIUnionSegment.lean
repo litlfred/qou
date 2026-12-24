@@ -26,7 +26,7 @@ variable {L₀ : PolygonalLink ℝ E} {N : Fin L₀.k → ℕ}
 
 /-- **The rest as a union of segments.** -/
 theorem rest_eq_iUnion_segment (L : PolygonalLink ℝ E) (hk : L₀.k = L.k)
-    (W : (i : Fin L₀.k) → Fin (N i + 3) → E) (hc : ∀ i, L.comp (Fin.cast hk i) = polyOf (W i))
+    (W : (i : Fin L₀.k) → Fin (N i + 3) → E) (hc : ∀ i, L.comp (Fin.cast hk i) = polyOf ℝ (W i))
     (c : Fin L₀.k) :
     L.rest (Fin.cast hk c) = ⋃ j : OtherEdges N c,
       segment ℝ (W j.1.1 j.2) (W j.1.1 (finRotate _ j.2)) := by

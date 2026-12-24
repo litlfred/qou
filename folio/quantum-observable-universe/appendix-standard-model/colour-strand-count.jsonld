@@ -19,7 +19,8 @@
   ],
   "tags": [
     "appendix",
-    "standard-model"
+    "standard-model",
+    "key-result"
   ],
   "leanRef": "qou:QOU.StandardModel.ColourCount.colour_weak_split",
   "text": "colour-strand-count.md",

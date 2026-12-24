@@ -135,7 +135,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json", "§3.3b, §4 (Kutzelnigg row-3 H2S 92.41 deg & zero-fit Wedderburn L_vap(H2O) 39.99 kJ/mol, conditional)"),
     ("computations/nuclear/bcs-alpha-preformation.witness.json", "§3.5a, §4 (zero-fit BCS Kramers pair alpha-preformation 0.068 dex med on 6 emitters / 0.076 dex across 12 emitters, conditional)"),
     ("computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json", "§3.7a–b, §4 (6Li K_4 v K_3 halo 12/12 fusion & touching-2alpha dumbbell R-matrix 8Be width, conditional)"),
-    ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.6% med & composite FNS beta half-lives, conditional)"),
+    ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.2% med & composite FNS beta half-lives, conditional)"),
     ("computations/standard_model/electroweak-unitarity-triangle.witness.json", "§3.4a, §4 (3x3 skew-Cayley superallowed Ft* +57 ppm & bottle-vs-beam tau_n* 882.65 s, conditional)"),
     ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running sin^2 theta_W(M_Z): one-loop spread 0.22485-0.24442 over the 16 admissible (M_R, M_U) rows, selected = none)"),
     ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
@@ -152,13 +152,13 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json", "§3.3b, §3.4a, §4 (triton D-state + Delta(1232) axial MEC half-life +0.33% & zero-fit Slater/Clementi-Raimondi/Wedderburn H2O L_vap, conditional)"),
     ("computations/cosmology/jwst-lrd-q-throat.witness.json", "§3.7c, §4 (JWST Little Red Dots differential-q redshift & Gabriel's-horn throat co-spatial lever arm +23.2855, conditional)"),
     ("computations/chemistry/organic-toolbox-95dps.witness.json", "§3.3b, §4 (zero-fit 95-dps Organic GB Confinement Toolbox NIST B1-B8: C-C/C=C/C#C 378.07/718.67/968.45 kJ/mol, CH2 -20.49 kJ/mol, C3/C4/C6 strain 115.07/103.36/0.0, benzene ASE 142.41, D(C=O) 753.57 kJ/mol, conditional)"),
-    ("computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json", "§3.2c, §3.4a–b, §3.5b, §4 (shared-(A-4) discrete 4Z-6 single-Yukawa peel 0.5611% med / 1.150% mean 2,542 binding, 18.77% med 1,051 Q_alpha / 0.8289 dex 6-emitter octupole+Y40 WKB, signed Lande-Nordheim GM 9.727% med 1,009 Q_beta, & 6-emitter 3D Behrens-Buhring 0.3413 / 1.009 dex half-lives, conditional)"),
+    ("computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json", "§3.2c, §3.4a–b, §3.5b, §4 (shared-(A-4) discrete 4Z-6 single-Yukawa peel 0.5611% med / 1.150% mean 2,542 binding, 18.77% med 1,051 Q_alpha / 0.8289 dex 6-emitter octupole+Y40 WKB, signed Lande-Nordheim GM 9.727% med 1,009 Q_beta, & 6-emitter 3D Behrens-Buhring 0.2932 / 1.067 dex half-lives, conditional)"),
     ("computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json", "§3.1a, §3.4a, §3.7b–c, §4 (two-pion G-parity Miyazawa magnetic MEC mu_p/mu_n -1.48808 -1.930%, two-stage Sweedler M_H2 m_b(m_b) = 4.17579 GeV -0.172% -1.03 sigma, & pion-Compton Category-6 a_t/a_s/alpha_E/beta_M/T_c scales, conditional)"),
     ("computations/eightfold_way/kaon-pion-selection-and-completeness.witness.json", "§3.1a, §4 (strange (3,4) 15-pair fusion characterization, chiral Dashen downward shift vs short-distance EM +51.48 ppb, & W(A_3)/Wigner-4/S_d-Haar 3-port completeness)"),
     ("computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json", "§3.2c, §3.4b, §4 (cutoff-free 3-regime simplicial weld across all 2,548 measured A = 2..270 nuclides: 0.5604% med / 1.131% mean binding, A = 2..11 2.64% med, 1,013-transition Q_beta 9.745% med, & restored 3H -> 3He = 24.64 keV, conditional)"),
     ("computations/standard_model/sm-completeness-and-obstructions.witness.json", "§3.7c, §4 (35+1-operator QOU exhaustion vs 25/27-term Physics SM completeness, exact d <= 4 flat 1H bijection with O_SM^(27), & 85-dps Rows 28-36 beyond-SM suppression scales)"),
     ("computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json", "§3.3a, §3.4b, §3.5b, §4 (coupled 3-stage M_H2 + M_4C + M_R RG sin^2 theta_W = 0.230992, m_b = 4.17581 GeV, sqrt(Delta m^2_31) = 51.25 meV, & zero-fit Hartree-TFS neutral-atomic Q_beta 9.721%, heavy-actinide Q_alpha 6.236%, 6-emitter WKB 0.789 dex, 238U +0.428% / -0.137 dex, conditional)"),
-    ("computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection on zero-fit N43(b)+(d) raw Thomas D_Thomas(q_0) = (q_0-1)/(4 q_0^2), shared-A-core quadratic shape relaxation + spherical variational floor, & Pauli 4N-core blocking: 2,548 binding 0.5571% med, 1,051 Q_alpha 17.931% med, 1,009 Q_beta 9.586% med / 1,013 Q_beta 9.631% med, & 6-emitter derived-Q_alpha WKB 0.8939 dex DN / 1.3476 dex Y1, conditional)"),
+    ("computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection on zero-fit N43(b)+(d) raw Thomas D_Thomas(q_0) = (q_0-1)/(4 q_0^2), shared-A-core quadratic shape relaxation + spherical variational floor, & Pauli 4N-core blocking: 2,548 binding 0.5571% med, 1,051 Q_alpha 17.931% med, 1,009 Q_beta 11.98% med from the binding table (production row) and 9.586% med / 1,013 Q_beta 9.631% med from the separate isobaric-difference formula, & 6-emitter derived-Q_alpha WKB 0.8939 dex DN / 1.3476 dex Y1, conditional)"),
     ("computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json", "§3.2c, §3.5b (conditional c1bP arm: shell and LN pairing on the Delta N <= 2 deformed oscillator levels at D_Thomas, on main's arm_4 core; conj:deformed-level-pairing-shell; production unchanged)"),
     ("computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json", "§3.4b, §3.5b, §4 (two-channel symmetry-skin, Fock-Slater / 37-mirror Nolen-Schiffer audit, Strutinsky k^2 = 4 harmonic damping, & K_4 surface quartet: 1,051 Q_alpha 15.591% med, 544 mid-mass 150..209 Q_alpha 19.451% med, & A >= 210 Q_alpha 7.476% med, conditional)"),
     ("computations/probes/color-tube-extensive-channel-binding-mass.witness.json", "§3.1b (inter-nucleon colour tube, four-hinge channel, on T_d radial stars: 2,542-nuclide rest mass 0.0158 % median, selected channel)"),
@@ -540,17 +540,29 @@ def _col(hdr: list[str], *starts: str) -> int | None:
     return next((k for k, h in enumerate(hdr) if any(h.startswith(s) for s in starts)), None)
 
 
+_GLOSSARY_ES = "folio/quantum-observable-universe/notation/glossary-estimate-status.md"
+
+
+def _agree_link(slug: str, word: str) -> str:
+    """The agreement status word, linked to its glossary definition (second axis of the
+    two-axis estimate status; owner cards "Two axes" 2026-11-29 and "Do the full change
+    now" 2026-12-22, bean qou-avva)."""
+    return f"[{word}]({_GLOSSARY_ES}#estimate-status-{slug})"
+
+
 def _within(pull_cell: str, rel_cell: str) -> str:
     m = re.search(r"([+\-−]?\d+(?:\.\d+)?)σ", pull_cell)
     if not m:
-        return "exact" if rel_cell.strip("` ") in ("0", "0 %") or "exact" in rel_cell else "no σ recorded"
+        if rel_cell.strip("` ") in ("0", "0 %") or "exact" in rel_cell:
+            return "exact"
+        return f"{_agree_link('not-compared', 'not compared')}: no σ recorded"
     p = abs(Decimal(m.group(1).replace("−", "-")))
     v = m.group(1)
     if p <= 1:
-        return f"**yes**, within 1σ ({v}σ)"
+        return f"**yes**: {_agree_link('within-1-sigma', 'within 1σ')} ({v}σ)"
     if p <= 3:
-        return f"within 3σ ({v}σ)"
-    return f"no ({v}σ)"
+        return f"no: {_agree_link('within-3-sigma', 'within 3σ')} ({v}σ)"
+    return f"no: {_agree_link('discrepant', 'discrepant')} ({v}σ)"
 
 
 _KEY_ROWS = [  # (table, first-cell prefix, label)
@@ -585,7 +597,7 @@ _PROD_PAIRING_NOTE = (
     "strength $G$: a labelled reading, not derived (empirical $1/\\sqrt{A}$ form with the model $w_{\\mathrm{tet}}$ scale)"
 )
 _DLP_LABEL = "| **Deformed-level pairing arm `c1bP`** (shell and Lipkin–Nogami pairing on the $\\Delta N \\le 2$ deformed oscillator levels, $D_{\\mathrm{Thomas}}$, minimised over $(\\beta_2, \\gamma, \\beta_4)$, on the production core and its selected pairing constants; stated as conditional on [`conj:deformed-level-pairing-shell`](folio/quantum-observable-universe/nuclear-interactions/deformed-level-pairing-shell-conjecture.md); [witness](computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json)):"
-_PROD_ROW_LABEL = "**Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, raw Thomas $D_{\\mathrm{Thomas}}(q_0) = (q_0-1)/(4q_0^2)$ (`N43(b)+(d)`), selected constants N51, N52, N54; " + _PROD_PAIRING_NOTE + "; " + _PROD_WITNESS_LINK + " `arm_4`):"
+_PROD_ROW_LABEL = "**Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, raw Thomas $D_{\\mathrm{Thomas}}(q_0) = (q_0-1)/(4q_0^2)$ (`N43(b)+(d)`), selected constant N52; N51 and N54 derived from the arm's own spectrum; " + _PROD_PAIRING_NOTE + "; " + _PROD_WITNESS_LINK + " `arm_4`):"
 _KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fallback)
     ("Table 3.1b", "**Production arm", f"Nuclear rest masses, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
     ("Table 3.2b", "**Production arm", f"Nuclear binding energy, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
@@ -1136,6 +1148,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     Both come from one pass over the same witnesses, so the dashboard can never
     quote a number the scorecard does not.
     """
+    _ES_AXES.clear()
     loaded, hashes, errors = load_and_validate_upstream(root)
     tmpl_path = root / TEMPLATE_REL
     if not tmpl_path.is_file():
@@ -1155,7 +1168,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ame = loaded["computations/data/ame2020.json"]["entries"]
     g1 = loaded["computations/probes/gap1b_4he_tetrahedral_k4_flux_ring/gap1b-4he-tetrahedral-k4-flux-ring.witness.json"]["data"]
     g2 = loaded["computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json"]["data"]
-    u1 = loaded["computations/u1-hypercharge-assignment.witness.json"]["data"]
     cc = loaded["computations/charge-coulomb-tn3he-derived.witness.json"]["data"]
     mn = loaded["computations/mirror-nuclei-coulomb-systematics.witness.json"]["data"]
     r5 = loaded["computations/probes/coulomb_cell_radius_routes/coulomb-cell-radius-routes.witness.json"]["data"]["mirror_systematics_at_R5"]
@@ -1332,7 +1344,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     def _ag(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
-        return f"[{_AGREE_WORD[a]}]({gl_rel})"
+        if rid is not None:
+            # Both axes go into the headlines witness too (bean qou-avva): how the value
+            # was made, from the epistemic-status witness, and how well it agrees, from
+            # the pull this table scores it by.
+            _ES_AXES[rid] = {
+                "derivation_status": es_rows.get(rid, {}).get("derivation_status"),
+                "agreement": a,
+                "pull_sigma": None if pull is None else _fmt_fixed(
+                    abs(_m(pull)) if not isinstance(pull, mpf) else abs(pull), 4),
+            }
+        return _agree_link(a, _AGREE_WORD[a])
 
     anc = ma["anchors"]
     obs = ma["observables"]
@@ -2105,7 +2127,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`—` | `{_fmt_rel_human(mtau_rel_cod)}` (`{_fmt_rel_human(mtau_rel_p24)}` PDG-24) | "
             f"`{_fmt_ppq(mtau_rel_cod)}` | "
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
-            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}: canonical post-$\\tau$ module trace $\\operatorname{{tr}}_R$ on $\\operatorname{{End}}_R(\\tau(V)^{{\\otimes 3}})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) with proved $\\dim\\tau(V) = 2$ and rational emergent unitarity forces $Q = 2/3$ identically at every $q$; welded to $(m_e, m_\\mu^{{\\mathrm{{QOU}}}})$ at proton-pinned $q_0$ (resolvent `R2a`; measured-$m_\\mu$ resolvent `R1` shows the same `{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm` Koide residual; `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`) |"
+            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}: canonical post-$\\tau$ module trace $\\operatorname{{tr}}_R$ on $\\operatorname{{End}}_R(\\tau(V)^{{\\otimes 3}})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) with proved $\\dim\\tau(V) = 2$ and rational emergent unitarity forces $Q = 2/3$ identically at every $q$; welded to $(m_e, m_\\mu^{{\\mathrm{{QOU}}}})$ at proton-pinned $q_0$ (resolvent `R2a`; measured-$m_\\mu$ resolvent `R1` shows the same `{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm` Koide residual; `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`) |"
         ),
         _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input $\\mathrm{Cal}_\\pi$", rid="m_pi"),
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
@@ -2613,7 +2635,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # lambda_bar_pi, read from the nine-strand witness (value s (G(0) - 1), Watson origin constant).
     _tri_k = loaded["computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json"]
     _tri_k = _tri_k.get("data", _tri_k)["section6_fifteen_strand_tritium_mirror_doublet_bridge"]["kinematic_reduction_check_keV"]
-    fp_3he = _m(_tri_k["Delta_E_Coul_FccDiscretePoisson_lambda_pi_MeV"])
+    fp_3he = _m(_tri_k["Delta_E_Coul_FccDiscretePoisson_n47_spacing_MeV"])
     fp_3he_rel = fp_3he / wf_3he_ame - mpf(1)
     fp_3he_pull = (fp_3he - wf_3he_ame) / _m(wf_3b["coulomb_3He_3H_AME2020_unc_MeV"])
     wf_dd_ame = _m(wf_3b["dd_mirror_split_AME2020_MeV"])
@@ -2630,9 +2652,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     charge_rows = [
         (
-            f"| Electric charge quantization $Q(p), Q(n)$ | `+1, 0` ($c = {u1['Q1_c_structural_status']['value']}$) | "
+            f"| Electric charge quantization $Q(p), Q(n)$ | `+1, 0` | "
             f"`+1, 0` ($\\|Q_p + Q_e\\|/e < 10^{{-21}}$) | `0` (exact) | `0` | Exact | "
-            f"{_st('charge_Q')}: proved topological writhe $Q = \\tfrac{{1}}{{2}}\\operatorname{{writhe}}(H)$ |"
+            f"{_st('charge_Q')}: the sum of the strand-label charges, $(a-1)\\,e$ for $a$ up strands (`ChargeFromStrandLabels`); the braid contributes nothing |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(alpha_fc['pred']), 9)}` | "
@@ -2681,9 +2703,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq(wf_3he_cont_rel)}` | `{_fmt_fixed(wf_3he_cont_pull, 1, signed=True)}σ` | {_st('coulomb_3h_3he_watson_fcc')}: zero-fit $d_{{\\mathrm{{Bor}}}} = 8 G_q \\hbar c / m_p = {_fmt_fixed(wf_dbor, 4)}\\;\\mathrm{{fm}}$ + $q_0^{{-2}}$ annular blob (`WatsonFccThomsonBlobCoulombClass`) |"
         ),
         (
-            f"| FCC discrete-Poisson ${{}}^3\\mathrm{{He}}\\text{{--}}{{}}^3\\mathrm{{H}}$ Coulomb (grid step $\\bar\\lambda_\\pi$) | `{_fmt_fixed(fp_3he, 4)} MeV` | "
+            f"| FCC discrete-Poisson ${{}}^3\\mathrm{{He}}\\text{{--}}{{}}^3\\mathrm{{H}}$ Coulomb (spacing $\\tfrac{{3}}{{2}}\\bar\\lambda_\\pi$) | `{_fmt_fixed(fp_3he, 4)} MeV` | "
             f"`{_fmt_fixed(wf_3he_ame, 4)} MeV` | `{_fmt_fixed(fp_3he_rel * HUNDRED, 2, signed=True)}%` | "
-            f"`{_fmt_ppq(fp_3he_rel)}` | `{_fmt_fixed(fp_3he_pull, 1, signed=True)}σ` | {_st('coulomb_3h_3he_fcc_poisson')}: zero-fit, no blob; one nearest-neighbour pair, $s\\,(G(0)-1)$ with Watson's $G(0)$ and $s = \\alpha m_\\pi \\cdot 2\\pi/3$; same lattice fact as the Watson–FCC row, different length (`FccDiscretePoissonCoulombClass`) |"
+            f"`{_fmt_ppq(fp_3he_rel)}` | `{_fmt_fixed(fp_3he_pull, 1, signed=True)}σ` | {_st('coulomb_3h_3he_fcc_poisson')}: zero-fit, no blob; one nearest-neighbour pair, $s\\,(G(0)-1)$ with Watson's $G(0)$ and $s = \\tfrac{{2\\pi}}{{3}}\\alpha\\hbar c/a$, $a = 3\\bar\\lambda_\\pi/(2\\sqrt2)$ (N47); Coulomb part only, scored against the whole binding difference (published point-charge Coulomb part: `677 keV`, [nucl-th/0202037](https://arxiv.org/abs/nucl-th/0202037)); same lattice fact as the Watson–FCC row, different length (`FccDiscretePoissonCoulombClass`) |"
         ),
         (
             f"| Mirror-nuclei Coulomb, production ($N={len(mn['mirror_pairs'])}$, $A=3\\text{{--}}39$) | "
@@ -3055,12 +3077,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     )
     beta_bench_specs = [
         ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (premises H and K2) ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$, per-state normalisation $([2]_q^3/3)$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
-        ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
-        ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; `-8.11%`)"),
-        ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
-        ("${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$", "Bare monotone transfer-matrix skein shift", "qbeta_90Sr_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
-        ("${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$", "Bare monotone transfer-matrix skein shift", "qbeta_137Cs_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
-        ("${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$", "Bare monotone transfer-matrix skein shift", "qbeta_210Bi_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
+        ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Step scale $3c = \\hbar_q m_e$ per electron-word crossing (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
+        ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Step scale $3c = \\hbar_q m_e$ per electron-word crossing (`BetaTransferMatrixPerQuarkScaleClass`; `-8.11%`)"),
+        ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Step scale $3c = \\hbar_q m_e$ per electron-word crossing (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
+        ("${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$", "Bare monotone transfer-matrix skein shift", "qbeta_90Sr_MeV", "Step scale $3c = \\hbar_q m_e$ per electron-word crossing (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
+        ("${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$", "Bare monotone transfer-matrix skein shift", "qbeta_137Cs_MeV", "Step scale $3c = \\hbar_q m_e$ per electron-word crossing (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
+        ("${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$", "Bare monotone transfer-matrix skein shift", "qbeta_210Bi_MeV", "Step scale $3c = \\hbar_q m_e$ per electron-word crossing (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
     ]
     # The six composite emitters are scored on the 3D binding difference against AME2020 ground-to-ground Q
     # (owner card 2026-12-21, "Score the binding-difference route"): Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C,
@@ -3165,7 +3187,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_rel_human(tri_rel)}` | `{_fmt_ppq(tri_rel)}` | `{_fmt_fixed(tri_pull, 1, signed=True)}σ` | "
         f"{_st('q_beta_tritium_15_strand')}: strong+Tellegen determinants cancel identically (`fifteen_strand_tritium_qbeta_reduction`); "
         f"conditional on `C9-F`, `C9-H`, `WeylBalancedFiniteQDilogScale` and `TritiumMirrorCoulombClosure` (at AME2020 mirror split `0.76375 MeV`; "
-        f"Watson–FCC Thomson-blob `0.75783 MeV` gives `{_fmt_fixed(tri_wat, 5)} MeV`, `{_fmt_fixed(tri_wat_pct, 2, signed=True)}%`, and `FccDiscretePoissonCoulomb` `0.73521 MeV` gives `{_fmt_fixed(tri_fcc, 5)} MeV`, beside `+97.50%` TM); "
+        f"Watson–FCC Thomson-blob `0.75783 MeV` gives `{_fmt_fixed(tri_wat, 5)} MeV`, `{_fmt_fixed(tri_wat_pct, 2, signed=True)}%`, and `FccDiscretePoissonCoulomb` `{_fmt_fixed(_m(tri15["Delta_E_Coul_FccDiscretePoisson_n47_spacing_MeV"]), 5)} MeV` gives `{_fmt_fixed(tri_fcc, 5)} MeV`, beside `+97.50%` TM); "
         f"agreement [discrepant]({gl_rel}) |"
     )
     _nmd = json.loads((REPO_ROOT / "computations/probes/neutron_mass_decomposition/result.json").read_text())["results"]
@@ -3283,8 +3305,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"Constituent moment $\\sum_i e_i\\sigma_z^{{(i)}}$ on the spin-up $q$-CG proton: $(1+3G)/(1-3G)$, $G = 3 - 4/[3]_{{q_0}}$ | "
             f"`{_fmt_fixed(mu_pred, 5)}` | `{_fmt_fixed(mu_exp, 7)} ± {_fmt_sci(mu_unc, 1)}` | "
             f"`{_fmt_rel_human(mu_rel)}` | `{_fmt_ppq(mu_rel)}` | `{_fmt_fixed(mu_pull, 0, signed=True)}σ` | "
-            f"{_st('mu_p_mu_n')}: on `SharedSpinIsospinElement` (`QOU.StandardModel.NucleonMagneticMoment`, no instance) "
-            f"and on the spin-up member of the $q$-CG doublet; shares $G$ with $g_A$, and the two rows need "
+            f"{_st('mu_p_mu_n')}: on the undeformed one-body operator of [the constituent magnetic moment](folio/quantum-observable-universe/eightfold-way/constituent-magnetic-moment.md), "
+            f"whose neutron element is $-G$ (`twoSector_reads_one_G`), and on the spin-up member of the $q$-CG doublet; "
+            f"not on `conj:shared-spin-isospin-element`, whose neutron element is $-q^2G$. This row and $g_A$ need "
             f"$G = {_fmt_fixed(mu_G_mu, 5)}$ vs ${_fmt_fixed(mu_G_A, 5)}$ (`both_close_iff`), so they cannot both close on one $G$; "
             f"classical $-3/2$ gives `{_fmt_rel_human(mu_cl_rel)}` (`computations/probes/magnetic_moment_definition/`) |"
         ),
@@ -3381,7 +3404,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| First-forbidden unique $t_{{1/2}}({{}}^{{137}}\\mathrm{{Cs}} \\to {{}}^{{137}}\\mathrm{{Ba}}^*)$ | "
-            f"$1\\mathrm{{u}}$ $\\Delta n_{{\\mathrm{{osc}}}} = 1$ ($1h_{{11/2}} \\to 2d_{{3/2}}$), proved Mayer–Jensen $S_{{\\mathrm{{MJ}}}} = 1/48$ | "
+            f"$1\\mathrm{{u}}$ $\\Delta n_{{\\mathrm{{osc}}}} = 1$ ($1h_{{11/2}} \\to 1g_{{7/2}}$), proved Mayer–Jensen $S_{{\\mathrm{{MJ}}}} = 1/96$ | "
             f"`{_fmt_sci(tcs_pred, 4)} s` | `{_fmt_sci(tcs_exp, 3)} ± {_fmt_sci(tcs_unc, 1)} s` | "
             f"`{_fmt_rel_human(tcs_rel)}` | `{_fmt_ppq(tcs_rel)}` | `{_fmt_fixed(tcs_pull, 1, signed=True)}σ` | "
             f"{_st('t_half_137cs_1u')}: Behrens–Bühring $1\\mathrm{{u}}$ shape factor at `ENSDF` endpoint `513.97 keV` (`FccGamowTellerSelectionClass`, no instance; zero fit; `6`-nuclide cohort mean `{_fmt_fixed(gt_mean_dex, 3)} dex` / median `{_fmt_fixed(gt_med_dex, 3)} dex`) |"
@@ -3557,7 +3580,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         beta_records.append(dict(Z=z, N=n, A=a, q_pred=q_pred, q_exp=q_exp, rel=rel, exo=(q_pred > 0), pull=q_pull))
 
     beta_band_defs = [
-        ("Free Neutron ($A = 1$)", lambda a: a == 1, "Exothermic (`0.325` vs `0.782 MeV`, `-58.4%`)"),
+        ("Free Neutron ($A = 1$)", lambda a: a == 1, "Exothermic; the scored C3 neutron (Conditional on C1–C3), as in Key results"),
         ("Very Low-$A$ ($2\\text{--}16$)", lambda a: 2 <= a <= 16, "Missing 3D cluster + symmetry energy"),
         ("Low/Mid-$A$ ($17\\text{--}56$)", lambda a: 17 <= a <= 56, "Missing Pauli asymmetry + Coulomb shift"),
         ("High-$A$ Med ($57\\text{--}150$)", lambda a: 57 <= a <= 150, "Isobaric parabola absent in 1D Q-CLT chain"),
@@ -3739,9 +3762,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"{iq_cond_link}, {saog_cond_link}: [`thm:coupled-qou-beyond-sm-predictive-system`](folio/quantum-observable-universe/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.md) lowers bare-nuclear `{_fmt_fixed(_m(cb_bare_qb['median_rel_err_pct']), 3)}%` (`{_fmt_fixed(_m(cb_bare_qb['high_Z_ge_70_median_rel_err_pct']), 2)}%` on $Z\\ge 70$) to **`{_fmt_fixed(_m(cb_tietz_qb['median_rel_err_pct']), 3)}%`** Tietz (`{_fmt_fixed(_m(cb_tfsd_qb['median_rel_err_pct']), 3)}%` TFSD, `{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_median_rel_err_pct']), 2)}%` on $Z\\ge 70$ via `+{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_shift_range_keV'][0]), 2)}` to `+{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_shift_range_keV'][1]), 2)} keV` atomic shift, `0` fit, no profile selected) |"
     )
     beta_band_rows.append(
-        f"| {_PROD_ROW_LABEL} composite $Q_{{\\beta^-}}$ ($A \\ge 2$) | `1009` | `{int(prod_arm['qbeta_1013_exothermic_count'])}/1013` (unified) | `—` | "
-        f"**`{_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_pct']), 3)}%`** | `{_fmt_ppq(_m(prod_arm['qbeta_1009_canonical_median_pct']) / HUNDRED)}` | "
-        f"{ln_cond_link}: `{_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_abs_keV']), 1)} keV` median / `{_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_mean_abs_keV']), 1)} keV` mean $\\lvert\\Delta Q\\rvert$ |"
+        f"| {_PROD_ROW_LABEL} composite $Q_{{\\beta^-}}$, from the production binding table ($A \\ge 2$) | `1009` | `{int(prod_arm['qbeta_1013_two_mass_subtraction_exothermic_count'])}/1013` (unified) | `—` | "
+        f"**`{_fmt_fixed(_m(prod_arm['qbeta_1009_two_mass_subtraction_median_pct']), 3)}%`** | `{_fmt_ppq(_m(prod_arm['qbeta_1009_two_mass_subtraction_median_pct']) / HUNDRED)}` | "
+        f"{ln_cond_link}: `{_fmt_fixed(_m(prod_arm['qbeta_1009_two_mass_subtraction_median_abs_keV']), 1)} keV` median / `{_fmt_fixed(_m(prod_arm['qbeta_1009_two_mass_subtraction_mean_abs_keV']), 1)} keV` mean $\\lvert\\Delta Q\\rvert$ |"
     )
     beta_band_rows.append(
         f"| **Lipkin–Nogami Number-Projected Pairing ($\\Delta_{{\\mathrm{{LN}}}} + \\lambda_2 > 0$ at Magic Closures) + Shared-$A$-Core Quadratic Shape Relaxation Composite $Q_{{\\beta^-}}$ ($A \\ge 2$, `0` fit)** | `1009` (`1013` unified) | "
@@ -5068,26 +5091,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # Nuclear aggregate rows: production arm only. Every number reads PRODUCTION_NUCLEAR_ARM
         # (arm_4); the legacy arms stay in the ACCURACY §3 tables. N50 (11/500) is retired in favour
         # of the zero-fit N43(b)+(d) raw Thomas formula D_Thomas(q_0) = (q_0 - 1)/(4 q_0^2); the
-        # remaining typed constants are named choices N51–N54.
+        # remaining typed constant is N52 (N53 dropped 2026-12-15; N51 and N54 derived from the arm's own spectrum,
+        # owner cards 2026-12-15 "Adopt both" and 2026-12-22 "Redo it on current main").
         (
             f"| Binding, all $2{{,}}548$ measured nuclides, production arm | Lipkin--Nogami + shared-$A$-core + Pauli $4N$ | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['binding_2548_median_pct']), 3)}\\%$ (${_fmt_fixed(_m(prod_arm['binding_2548_mean_pct']), 3)}\\%$ mean) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N51](#named-choice-n51)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ (:refterm[N43]{{#named-choice-n43}}(b)+(d)), selected constant :refterm[N52]{{#named-choice-n52}} (:refterm[N51]{{#named-choice-n51}}, :refterm[N54]{{#named-choice-n54}} derived) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| Nuclear rest masses, all $2{{,}}548$ measured nuclides, production arm | $Z m_p + N m_n - B$ | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['rest_mass_2548_median_pct']), 4)}\\%$ (${_fmt_fixed(_m(prod_arm['rest_mass_2548_mean_pct']), 4)}\\%$ mean) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N51](#named-choice-n51)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ (:refterm[N43]{{#named-choice-n43}}(b)+(d)), selected constant :refterm[N52]{{#named-choice-n52}} (:refterm[N51]{{#named-choice-n51}}, :refterm[N54]{{#named-choice-n54}} derived) | {_ref('not compared', 'not-compared')} |"
         ),
         (
-            f"| $\\beta^-$ decays of nuclei, production arm | ${int(prod_arm['qbeta_1013_exothermic_count'])}$ of $1{{,}}013$ exothermic | "
-            f"$1{{,}}009$ $Q_{{\\beta^-}}${_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_pct']), 2)}\\%$ in $Q$ (${_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_abs_keV']), 0)}\\;\\mathrm{{keV}}$ median) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N51](#named-choice-n51)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
+            f"| $\\beta^-$ decays of nuclei, production arm (differences of its binding energies) | ${int(prod_arm['qbeta_1013_two_mass_subtraction_exothermic_count'])}$ of $1{{,}}013$ exothermic | "
+            f"$1{{,}}009$ $Q_{{\\beta^-}}${_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['qbeta_1009_two_mass_subtraction_median_pct']), 2)}\\%$ in $Q$ (${_fmt_fixed(_m(prod_arm['qbeta_1009_two_mass_subtraction_median_abs_keV']), 0)}\\;\\mathrm{{keV}}$ median) | "
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ (:refterm[N43]{{#named-choice-n43}}(b)+(d)), selected constant :refterm[N52]{{#named-choice-n52}} (:refterm[N51]{{#named-choice-n51}}, :refterm[N54]{{#named-choice-n54}} derived) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| $\\alpha$-decays of $1{{,}}051$ nuclei & $6$-emitter WKB half-lives, production arm | $^{{208}}\\mathrm{{Pb}}$ sub-MeV (${_fmt_fixed(_m(prod_arm['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)}$ vs $+0.517\\;\\mathrm{{MeV}}$) | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['qalpha_1051_median_pct']), 2)}\\%$ in $Q_\\alpha$ (${_fmt_fixed(_m(prod_arm['wkb_6_emitter_median_abs_dex']), 3)}\\;\\mathrm{{dex}}$ $6$-emitter WKB) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N51](#named-choice-n51)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ (:refterm[N43]{{#named-choice-n43}}(b)+(d)), selected constant :refterm[N52]{{#named-choice-n52}} (:refterm[N51]{{#named-choice-n51}}, :refterm[N54]{{#named-choice-n54}} derived) | {_ref('not compared', 'not-compared')} |"
         ),
     ]
     dash_replacements: dict[str, str] = {
@@ -5096,7 +5120,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "DASHBOARD_DIAG": _diag_dashboard_line(dg),
         "BINDING_MEDIAN_PCT": _fmt_fixed(_m(prod_arm["binding_2548_median_pct"]), 3),
         "BINDING_MEAN_PCT": _fmt_fixed(_m(prod_arm["binding_2548_mean_pct"]), 3),
-        "QBETA_MEDIAN_PCT": _fmt_fixed(_m(prod_arm["qbeta_1009_canonical_median_pct"]), 2),
+        "QBETA_MEDIAN_PCT": _fmt_fixed(_m(prod_arm["qbeta_1009_two_mass_subtraction_median_pct"]), 2),
         "QALPHA_MEDIAN_PCT": _fmt_fixed(_m(prod_arm["qalpha_1051_median_pct"]), 2),
         "MASS_MEDIAN_PCT": _fmt_fixed(_m(prod_arm["rest_mass_2548_median_pct"]), 4),
         "MASS_MEAN_PCT": _fmt_fixed(_m(prod_arm["rest_mass_2548_mean_pct"]), 4),
@@ -5232,7 +5256,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "qbeta_1009_lipkin_nogami_median_err_pct": _hv(_m(ln_a1["qbeta_1009_canonical_median_pct"])),
         # Production nuclear arm (owner card 2026-12-10): the key-table binding, Q_beta- and Q_alpha rows.
         "binding_production_median_err_pct": _hv(_m(prod_arm["binding_2548_median_pct"])),
-        "qbeta_production_median_err_pct": _hv(_m(prod_arm["qbeta_1009_canonical_median_pct"])),
+        "qbeta_production_median_err_pct": _hv(_m(prod_arm["qbeta_1009_two_mass_subtraction_median_pct"])),
         "qalpha_production_median_err_pct": _hv(_m(prod_arm["qalpha_1051_median_pct"])),
         "qbeta_1013_lipkin_nogami_median_err_pct": _hv(_m(ln_a1["qbeta_1013_unified_median_pct"])),
         "wkb_6_emitter_lipkin_nogami_pauli_dn_median_abs_dex": _hv(_m(ln_a5["wkb_6_emitter_median_abs_dex"])),
@@ -5275,6 +5299,9 @@ def dashboard_manifest() -> str:
 
 
 _HEADLINES: dict[str, Any] = {}
+# Two-axis estimate status per scored row id (derivation status, agreement), filled while
+# the tables render; written beside the headline values (bean qou-avva).
+_ES_AXES: dict[str, dict[str, Any]] = {}
 
 # qou_substrate is an in-repo package (tools/qou-substrate), not on PyPI: put it on
 # the path so the scorecard runs from a bare checkout, as the QA writer does in CI.
@@ -5322,6 +5349,17 @@ def headlines_json() -> str:
         ),
         "allPassed": True,
         "data": dict(sorted(_HEADLINES.items())),
+        "estimateStatus": {
+            "description": (
+                "The two axes of the estimate status for each scored row id: how the value "
+                "was made (derivation_status, from computations/scorecard-epistemic-status."
+                "witness.json) and how well it agrees with the measurement (agreement, read "
+                "off |pull| by the Decision_Agreement rule: by-construction, within-1-sigma, "
+                "within-3-sigma, discrepant, not-compared). Terms: "
+                + _GLOSSARY_ES
+            ),
+            "rows": dict(sorted(_ES_AXES.items())),
+        },
     }
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 

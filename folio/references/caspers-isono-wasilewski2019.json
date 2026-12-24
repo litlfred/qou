@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "caspers-isono-wasilewski2019",
+  "library": {
+    "docId": "arxiv-1905.11619v2",
+    "dir": "library/arxiv-1905.11619v2",
+    "pdf": "library/arxiv-1905.11619v2/1905.11619v2.pdf",
+    "stage": "candidates",
+    "pages": 24,
+    "sections": 17,
+    "arxiv": "1905.11619v2"
+  },
+  "type": "article",
+  "title": "$L_2$-cohomology, derivations and quantum Markov semi-groups on $q$-Gaussian algebras",
+  "author": [
+    {
+      "family": "Caspers",
+      "given": "Martijn"
+    },
+    {
+      "family": "Isono",
+      "given": "Yusuke"
+    },
+    {
+      "family": "Wasilewski",
+      "given": "Mateusz"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "number": "arXiv:1905.11619",
+  "URL": "https://arxiv.org/abs/1905.11619",
+  "note": "PDF library/arxiv-1905.11619v2/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

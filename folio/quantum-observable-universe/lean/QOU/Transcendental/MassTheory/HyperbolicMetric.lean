@@ -85,6 +85,7 @@ Archimedean step: T3 `mem_upperH`. The remaining 34 statement(s) of this file ar
 
 -/
 
+import QOU.Core.SmoothStep
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
@@ -154,25 +155,9 @@ structure IsDHIsometry (φ : E → E) where
   hheight : ∀ p ∈ upperH, (φ p) 2 = lam p * (p 2)
 
 
-/-- Smooth monotone reparametrisation profile `s(t) = 3t² − 2t³`. -/
-noncomputable def sprof (t : ℝ) : ℝ := 3 * t ^ 2 - 2 * t ^ 3
-
-theorem sprof_zero : sprof 0 = 0 := by unfold sprof; ring
-
-theorem sprof_one : sprof 1 = 1 := by unfold sprof; ring
-
-
-/-- `sprof` maps `[0,1]` into `[0,1]`: `sprof w = w²(3−2w) ≥ 0` and
-`1 − sprof w = (1−w)²(1+2w) ≥ 0`. -/
-theorem sprof_mem {w : ℝ} (hw : w ∈ Set.Icc (0:ℝ) 1) : sprof w ∈ Set.Icc (0:ℝ) 1 := by
-  obtain ⟨h0, h1⟩ := hw
-  constructor
-  · have : sprof w = w ^ 2 * (3 - 2 * w) := by unfold sprof; ring
-    rw [this]; have : (0:ℝ) ≤ 3 - 2 * w := by linarith
-    positivity
-  · have : (1:ℝ) - sprof w = (1 - w) ^ 2 * (1 + 2 * w) := by unfold sprof; ring
-    nlinarith [sq_nonneg (1 - w), h0, h1]
-
+/-! The profile `sprof t = 3t² − 2t³` and its values on `[0,1]` are ring algebra: they are in
+`QOU/Core/SmoothStep.lean`, over a commutative ring, and kept here by `export`. -/
+export QOU.Core.SmoothStep (sprof sprof_zero sprof_one sprof_mem)
 
 /-- The zero-speed reparametrised concatenation of `γ` and `δ`. -/
 noncomputable def concat (γ δ : ℝ → E) (t : ℝ) : E :=

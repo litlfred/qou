@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-21T14:51:32.156135+00:00",
-  "commitSha": "6325eb14f94e2f09a1e227571c526557f44dabe9",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:04:18.915626+00:00",
+  "commitSha": "e80f10c18ddf6c0c45324a6c288e550ec37665ec",
   "assertions": [
     {
       "name": "lw_ratio_exceeds_sl2_cap_at_top",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 63,
   "computation": "lw-growth-rate-probe",
   "scriptFile": "lw_growth_rate_probe.py",
-  "scriptHash": "c5e4e27fdda7",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "83a688955ce7",
+  "scriptCommitSha": "e80f10c18ddf6c0c45324a6c288e550ec37665ec",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,12 +34,18 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/lw_growth_rate_probe.py"
+    ],
+    "reproduce": "python3 -u computations/lw_growth_rate_probe.py"
   },
   "auditOnly": "docs/audits/2026-06-25-sw-jet-prolongation-explicit-and-fork.md",
   "parameters": {

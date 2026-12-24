@@ -1,3 +1,4 @@
+import QOU.Core.Cech.SquaredLength
 import QOU.Transcendental.BraidKnotOctonion.CechSubdivCover
 import QOU.Transcendental.BraidKnotOctonion.CechSubdivCover.ReachSubdiv
 
@@ -48,8 +49,8 @@ namespace CentralExtension.Cech.PL
 /-! ### Compactness of a realisation -/
 
 theorem real4_isCompact {V : Type} [Fintype V] [DecidableEq V] (F : Finset (Finset V)) :
-    IsCompact (Real4 F) := by
-  have e : Real4 F = (⋂ i, {p : V → ℝ | 0 ≤ p i}) ∩ {p | ∑ i, p i = 1} ∩
+    IsCompact (Real4 (K := ℝ) F) := by
+  have e : Real4 (K := ℝ) F = (⋂ i, {p : V → ℝ | 0 ≤ p i}) ∩ {p | ∑ i, p i = 1} ∩
       ⋃ f ∈ F, ⋂ i ∈ (Finset.univ.filter (· ∉ f)), {p : V → ℝ | p i ≤ 0} := by
     ext p
     simp only [Real4, Set.mem_inter_iff, Set.mem_iInter, Set.mem_setOf_eq, Set.mem_iUnion,
@@ -59,13 +60,13 @@ theorem real4_isCompact {V : Type} [Fintype V] [DecidableEq V] (F : Finset (Fins
       exact ⟨⟨h0, h1⟩, f, hf, fun i hi => not_lt.1 fun h => hi (hpf i h)⟩
     · rintro ⟨⟨h0, h1⟩, f, hf, hpf⟩
       exact ⟨h0, h1, f, hf, fun i h => by_contra fun hi => (not_lt.2 (hpf i hi)) h⟩
-  have hc : IsClosed (Real4 F) := by
+  have hc : IsClosed (Real4 (K := ℝ) F) := by
     rw [e]
     refine ((isClosed_iInter fun i => isClosed_le continuous_const (continuous_apply i)).inter
       (isClosed_eq (continuous_finset_sum _ fun i _ => continuous_apply i) continuous_const)).inter ?_
     exact F.finite_toSet.isClosed_biUnion fun f _ =>
       isClosed_biInter fun i _ => isClosed_le (continuous_apply i) continuous_const
-  have hs : Real4 F ⊆ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1) := by
+  have hs : Real4 (K := ℝ) F ⊆ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1) := by
     rintro p ⟨h0, h1, -⟩ i -
     refine ⟨h0 i, ?_⟩
     rw [← h1]
@@ -80,40 +81,6 @@ instance compactSpace_pspace {V : Type} [Fintype V] [DecidableEq V] (F : Finset 
 
 variable {n : ℕ}
 
-/-- Squared Euclidean length. -/
-def e2 (v : Fin n → ℝ) : ℝ := ∑ i, v i ^ 2
-
-theorem e2_nonneg (v : Fin n → ℝ) : 0 ≤ e2 v := Finset.sum_nonneg fun _ _ => sq_nonneg _
-
-theorem e2_sub_comm (u v : Fin n → ℝ) : e2 (u - v) = e2 (v - u) := by
-  unfold e2; congr 1; funext i; simp only [Pi.sub_apply]; ring
-
-theorem e2_self (u : Fin n → ℝ) : e2 (u - u) = 0 := by simp [e2]
-
-theorem sq_le_e2 (v : Fin n → ℝ) (i : Fin n) : v i ^ 2 ≤ e2 v :=
-  Finset.single_le_sum (f := fun j => v j ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
-
-/-- Coordinate bound from squared Euclidean length without square roots. -/
-theorem abs_le_of_e2_le {r : ℝ} (hr : 0 ≤ r) (v : Fin n → ℝ) (hv : e2 v ≤ r ^ 2) (i : Fin n) :
-    |v i| ≤ r := by
-  have hsq : v i ^ 2 ≤ r ^ 2 := (sq_le_e2 v i).trans hv
-  exact abs_le.mpr ⟨by nlinarith, by nlinarith⟩
-
-/-- **Apollonius.** -/
-theorem apollonius (a b c : Fin n → ℝ) :
-    4 * e2 ((fun i => (a i + b i) / 2) - c) =
-      2 * e2 (a - c) + 2 * e2 (b - c) - e2 (a - b) := by
-  unfold e2
-  simp only [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [Pi.sub_apply]; ring
-
-theorem e2_half (a b : Fin n → ℝ) : e2 ((fun i => (a i + b i) / 2) - a) = e2 (a - b) / 4 := by
-  unfold e2
-  rw [eq_div_iff (by norm_num : (4:ℝ) ≠ 0), Finset.sum_mul]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [Pi.sub_apply]; ring
-
 /-! ### Linear triangulations -/
 
 variable {Ω : Set (Fin n → ℝ)}
@@ -127,18 +94,6 @@ structure GTri (Ω : Set (Fin n → ℝ)) where
 namespace GTri
 
 variable (S : GTri Ω)
-
-theorem sum_hw_mul {V : Type} [Fintype V] [DecidableEq V] {a b : V} (hab : a ≠ b) (g : V → ℝ) :
-    ∑ w, hw a b w * g w = (g a + g b) / 2 := by
-  have : ∀ w, hw a b w * g w = (if w = a then g w / 2 else 0) + (if w = b then g w / 2 else 0) := by
-    intro w; unfold hw
-    by_cases h1 : w = a
-    · subst h1; simp [hab]; ring
-    · by_cases h2 : w = b
-      · subst h2; simp [h1]; ring
-      · simp [h1, h2]
-  simp only [this, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  ring
 
 /-- Subdividing an edge of a linear triangulation; the new vertex is the midpoint. -/
 noncomputable def subdiv {a b : S.T.V} (hab : a ≠ b) : GTri Ω where
@@ -155,7 +110,8 @@ noncomputable def subdiv {a b : S.T.V} (hab : a ≠ b) : GTri Ω where
     rw [add_comm]
     congr 1
     rw [show (∑ w, hw a b w * q.1 none * S.P w i) = q.1 none * ∑ w, hw a b w * S.P w i by
-      rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring, sum_hw_mul hab]
+      rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring]
+    linear_combination (q.1 none / 2) * sum_hw_mul (K := ℝ) hab fun w => S.P w i
 
 /-- Every edge has squared length at most `M`. -/
 def Bounded (M : ℝ) : Prop :=
@@ -179,10 +135,8 @@ theorem subdiv_P_none {a b : S.T.V} (hab : a ≠ b) :
 theorem e2_mid {M : ℝ} (hB : S.Bounded M) {a b : S.T.V} {f : Finset S.T.V} (hf : f ∈ S.T.F)
     (ha : a ∈ f) (hb : b ∈ f) (hl : 9 * M / 10 < e2 (S.P a - S.P b)) {v : S.T.V} (hv : v ∈ f) :
     e2 ((fun i => (S.P a i + S.P b i) / 2) - S.P v) ≤ 9 * M / 10 := by
-  have h := apollonius (S.P a) (S.P b) (S.P v)
-  have h1 := hB f hf a ha v hv
-  have h2 := hB f hf b hb v hv
-  have hM : 0 ≤ M := (e2_nonneg _).trans (hB f hf a ha a ha)
+  have := e2_mid_le (S.P a) (S.P b) (S.P v) (fun i => (S.P a i + S.P b i) / 2) (fun i => by ring)
+    ((e2_nonneg _).trans (hB f hf a ha a ha)) (hB f hf a ha v hv) (hB f hf b hb v hv) (by linarith)
   linarith
 
 

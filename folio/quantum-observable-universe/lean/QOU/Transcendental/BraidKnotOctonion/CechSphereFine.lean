@@ -18,7 +18,6 @@ whose boxes have both sides at most `η`.
 
 ## Results, all sorry-free
 
-* `H2.pull_pull'`: pulling twice is pulling along the composite.
 * `BoxData`, `BoxData.fam`, `Reach`, `Covers`.
 * `reach_split`: a split keeps a family reached.
 * `BoxData.split0`, `BoxData.split1`: halving one box in `u₀` or `u₁`.
@@ -43,15 +42,4 @@ open CategoryTheory Opposite TopologicalSpace
 namespace CentralExtension.Cech
 open CechGerbe
 
-section PullPull
-variable {X : Type} [TopologicalSpace X] {G : Type} [TopologicalSpace G] [Group G]
-  [IsTopologicalGroup G]
-
-theorem H2.pull_pull' {ι κ μ : Type} {U : ι → Opens X} {V : κ → Opens X} {W : μ → Opens X}
-    (r : κ → ι) (f : ∀ j, V j ⟶ U (r j)) (r' : μ → κ) (f' : ∀ m, W m ⟶ V (r' m))
-    (z : H2 U (contPresheaf X G)) :
-    H2.pull r' f' (H2.pull r f z) = H2.pull (r ∘ r') (fun m => f' m ≫ f (r' m)) z := by
-  induction z using Quot.ind with
-  | mk c => rfl
-end PullPull
 end CentralExtension.Cech

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:48:18.668466+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-23T02:51:19.841531+00:00",
+  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "assertions": [
     {
       "name": "phi1_equals_sqrt2_from_proved_c2",
@@ -14,18 +14,18 @@
     },
     {
       "name": "phase_roundtrip_reproduces_c3",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
       "source": "cos(Φ_1 u+Φ_2 u²) reproduces c_3 to 1.67e-06 ppm."
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 20,
   "computation": "qbeta-cosh-phase-series-reframe-probe",
   "scriptFile": "qbeta_cosh_phase_series_reframe_probe.py",
-  "scriptHash": "84ae4f2cb3ff",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "1cb07e2c17bf",
+  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,8 +33,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -50,15 +50,15 @@
   "contentBlock": "conj:qbeta-precision-ladder",
   "data": {
     "c2": "-1.00000000000000000000000000000000000000000000000000000000000",
-    "c3_proton": "-1.76045485833244113729941248537926622785094931846760078724592",
-    "c3_muon": "-1.71097277973195176697774085810501554513190946153355049220390",
+    "c3_proton": "-1.76045485833244113729941248537926622785094931697142931455447",
+    "c3_muon": "-1.71097277973195176697774085810501554513190946003737992355114",
     "phi1": "1.41421356237309504880168872420969807856967187537694807317668",
     "phi1_anchor_independent": true,
-    "phi2_proton_target": "1.24482956829967197610912266346934170450370144289613082674754",
-    "phi2_muon_target": "1.20984045497406019317111921511435241151267626055911115057709",
-    "phi2_cross_anchor_swing": "0.0349891133256117829380034483549892929910251823370196761704502",
-    "roundtrip_c2_err": 6.081336603891435e-13,
-    "roundtrip_c3_err_ppm": 1.6666666666713901e-06,
+    "phi2_proton_target": "1.24482956829967197610912266346934170450370144183817783258955",
+    "phi2_muon_target": "1.20984045497406019317111921511435241151267625950115879567099",
+    "phi2_cross_anchor_swing": "0.0349891133256117829380034483549892929910251823370190369185576",
+    "roundtrip_c2_err": "0.000000000000608133660389143437685522242319081383120604444077406234436639",
+    "roundtrip_c3_err_ppm": "0.00000166666666667139011811642825306809419141885163220271918253022",
     "verdict": "CONSISTENT_PHASE_REFRAME_PHI2_HANDOFF_TO_QDIFFERENCE",
     "handoff_to_pr": 1871,
     "interpretation": "The cosh/sinh series structure (PR #1871) is the correct framing for the c_k: they are u-Taylor coefficients of cos(Φ(u)). c_2=-1 fixes Φ_1=√2 (anchor-exact); the open coefficient Φ_2(q)=-c_3(q)/√2 is the concrete target a fibre-level q-difference recurrence must predict at both anchors. This relocates the open question from the (data-blocked, #1880) c_k level to the Φ/recurrence level (#1871's G-equation)."

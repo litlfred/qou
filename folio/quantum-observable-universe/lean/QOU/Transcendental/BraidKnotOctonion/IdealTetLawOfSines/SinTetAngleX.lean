@@ -19,8 +19,8 @@ variable {z : ℂ}
 /-- `sin θ₃ = Im z / (‖z‖ · ‖1 − z‖)`. -/
 theorem sin_tetAngle₃ (hz : 0 < z.im) :
     Real.sin (tetAngle₃ z) = z.im / (‖z‖ * ‖1 - z‖) := by
-  have hz0 : z ≠ 0 := ne_zero_of_im_pos hz
-  have h1z : (1 : ℂ) - z ≠ 0 := one_sub_ne_zero hz
+  have hz0 : z ≠ 0 := QOU.Core.PositiveImaginaryPart.ne_zero_of_map_pos Complex.imAddGroupHom hz
+  have h1z : (1 : ℂ) - z ≠ 0 := QOU.Core.PositiveImaginaryPart.one_sub_ne_zero_of_map_pos Complex.imAddGroupHom Complex.one_im hz
   have hnz : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr hz0
   have hn1 : ‖(1 : ℂ) - z‖ ≠ 0 := norm_ne_zero_iff.mpr h1z
   unfold tetAngle₃

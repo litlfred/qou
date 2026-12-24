@@ -1,5 +1,6 @@
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
 import QOU.Core.DilogArgumentMaps
+import QOU.Core.ComplexDilogDomains
 
 /-!
 # Landen's combination is locally constant — the analytic core the corpus lacks
@@ -98,32 +99,5 @@ all. The exceptional point costs nothing because `Ico t 0` already excludes it.
 noncomputable def landenCombo (z : ℂ) : ℂ :=
   cLiTwoExt z + cLiTwoExt (z / (z - 1)) + Complex.log (1 - z) ^ 2 / 2
 
-/-- `(s : ℂ) − 1 ≠ 0` for real `s ≤ 0` — used on every branch below. -/
-theorem ofReal_sub_one_ne_zero {s : ℝ} (hs : s ≤ 0) : ((s : ℂ) - 1) ≠ 0 := by
-  intro h
-  have hre : (s : ℝ) - 1 = 0 := by
-    have := congrArg Complex.re h
-    simpa using this
-  linarith
-
-/-- `s/(s-1) ∈ notCut` for real `s ≤ 0`. -/
-theorem landenArg_mem_notCut {s : ℝ} (hs : s ≤ 0) :
-    ((s : ℂ) / ((s : ℂ) - 1)) ∈ notCut := by
-  have hcast : (s : ℂ) / ((s : ℂ) - 1) = (((s / (s - 1) : ℝ)) : ℂ) := by
-    push_cast
-    ring
-  refine Or.inr ?_
-  rw [hcast, Complex.ofReal_re]
-  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using landenArg_lt_one hs
-
-/-- `(s : ℂ) ∈ notCut` for real `s ≤ 0`. -/
-theorem ofReal_mem_notCut_of_nonpos {s : ℝ} (hs : s ≤ 0) : ((s : ℂ)) ∈ notCut :=
-  Or.inr (by simpa using lt_of_le_of_lt hs zero_lt_one)
-
-/-- `1 − s` is on the slit plane for real `s ≤ 0`. -/
-theorem one_sub_ofReal_mem_slitPlane {s : ℝ} (hs : s ≤ 0) :
-    (1 - (s : ℂ)) ∈ Complex.slitPlane := by
-  refine Or.inl ?_
-  simp only [Complex.sub_re, Complex.one_re, Complex.ofReal_re]
-  linarith
+/-! The real-point membership lemmas used with it are in `QOU.Core.ComplexDilogDomains`. -/
 end QOU.MathlibExt

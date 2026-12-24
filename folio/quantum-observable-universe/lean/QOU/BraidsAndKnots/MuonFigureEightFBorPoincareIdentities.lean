@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Frederick Carl Leitner. All rights reserved.
+Copyright (c) 2026 Frederick Leitner. All rights reserved.
 -/
 import QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 import QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm

@@ -102,20 +102,16 @@ def kron_lstsq_per_block(
     X = np.array([rho_mu.T.flatten() for rho_mu in rho_mu_per_word])
     Y = np.array([rho_nu.T.flatten() for rho_nu in rho_nu_per_word])
 
-    # Step 1: solve X · B_j = chi[:, j] for each j (B_j is d_μ × d_μ flat).
-    # B has shape (d_μ², K2).
-    # X has shape (K1, d_μ²).
-    B, _, _, _ = np.linalg.lstsq(X, chi_K1_K2, rcond=None)
+    # Step 1: solve X · B_j = chi[:, j] for each j (B_j is d_μ × d_μ flat)
+    # via reduced QR factorization + exact triangular solve (sdx8).
+    # B has shape (d_μ², K2); X has shape (K1, d_μ²).
+    Qx, Rx = np.linalg.qr(X, mode="reduced")
+    B = np.linalg.solve(Rx, Qx.conj().T @ chi_K1_K2)
     # B is shape (d_μ², K2).
 
-    # Step 2: solve Y · A_unflat = B.T per column.
-    # A_unflat has shape (d_μ², d_ν²).  Solve B.T = Y · A_unflat (so
-    # A_unflat is shape (d_ν², d_μ²)) — actually:
-    #   B[a*d_μ+c, j] = Σ_p (X · M)[i, *] · Y[j, p] · A...
-    # Cleaner: vec(A) = (vec_μ ⊗ vec_ν)^{-1}; solve A_mat · Y.T = B
-    # where A_mat is (d_μ², d_ν²).  So A_mat = B · pinv(Y.T) =
-    # B · (pinv(Y).T).
-    A_mat, _, _, _ = np.linalg.lstsq(Y, B.T, rcond=None)
+    # Step 2: solve Y · A_mat = B.T via reduced QR + exact triangular solve (sdx8).
+    Qy, Ry = np.linalg.qr(Y, mode="reduced")
+    A_mat = np.linalg.solve(Ry, Qy.conj().T @ B.T)
     # A_mat is shape (d_ν², d_μ²).
 
     # Reshape: vec(A) has total size d_μ² · d_ν² = (d_μ d_ν)².

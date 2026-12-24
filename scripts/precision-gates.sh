@@ -235,6 +235,12 @@ GATES=(
   # on arrival, and widening the baseline to make it green would need a reason
   # per file. Flip to blocking once the 65 are drained or dispositioned.
   "vacuous-green witness ratchet (advisory)|computations/audits/vacuous_green_witness_audit.py||yes|no"
+  # Atom-length braid words with non-decreasing generators are the grouped
+  # (pre-2026-09-05) ordering. The detector landed on main as fe830d7abe and
+  # was in no array, so nothing ran it; the class drained 28 -> 3 by hand
+  # (bean qou-36i2). Advisory: a probe may keep the historical word as a
+  # control, so a hit is a candidate, not a verdict.
+  "grouped braid-word ordering (advisory)|computations/audits/witness_braid_word_ordering_audit.py||yes|no"
   # ADVISORY, red on arrival at 20 — same terms as the entry above, and
   # deliberately NOT blocking here because the blocking enforcement is
   # diff-scoped in `.github/workflows/word-provenance-gate.yml`. This entry

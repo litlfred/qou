@@ -141,5 +141,12 @@
       "passed": true
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: certified H2+ rovibrational levels in atomic units and CODATA 2022 constants",
+  "engine": "python",
+  "computedAt": "2026-12-23T05:20:55.175598+00:00",
+  "scriptFile": "certify_c3.py",
+  "scriptHash": "937ed45ef955",
+  "commitSha": "079c0ccf1f0e778e9c03d204fa3a4337cee6ca83"
 }

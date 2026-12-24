@@ -11,6 +11,7 @@ export default conjecture({
   uses: [
     "prop:bohr-model-from-scale-balance",
     "prop:rydberg-scale-balance",
+    "conj:e-hartree-categorical-derivation",
     "prop:rydberg-content-ladder",
     "prop:discrete-quantum-pressure",
     "prop:em-coupling-projection",
@@ -22,6 +23,7 @@ export default conjecture({
   ],
   tags: ["hydrogen", "bohr-model", "gap", "named-hypothesis", "open"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Item (4) restated as the charge premise (owner card 2026-12-22, \"Restate as charge premise\"): `CoulombReebReturn.coulombScaleGap_iff_chargeNormalisation` proves that, given kappa = e^2, `CoulombScaleGap` is equivalent to `ChargeNormalisation` (e^2 = alpha_0 hbar_q c_q hbar c). The size of e^2 is open, shared with item 3 of conj:e-hartree-categorical-derivation." },
     { kind: "status", date: "2026-12-15", body: "Items (3) and (4) are the fields `kinetic` and `coulomb` of `QOU.Observations.BohrModel.BohrScaleHypotheses`; items (1) and (2) are the open part of bean qou-ezhl (Lean so far: `RydbergScaleDegrees.reciprocal_forces_doubled_degree`, `RydbergPressureGreen.doubled_degree_iff_dim_three` under the named hypothesis `PressureGreenCoulomb`). Owner 2026-12-15: \"formal state gaps\"." },
     { kind: "status", date: "2026-12-15", body: "Restated after independent review: the old item (1) is split into the form of the balance (1) and its kinetic coefficient (2); positivity of tau and kappa is stated; the frequency rule is moved out of the conjecture into the closing remark, since the levels need only (1)-(4). Bean qou-gle4 still tracks it." },
     { kind: "status", date: "2026-12-21", body: "Item (3) reduced: `QOU.Observations.BohrKineticScale.kinetic_scale_of_dirac` derives 2mτ = ħ² from the Dirac inverse u(2mc²) = 1 (cor:bohr-kinetic-scale-from-dirac). Left in (3): the Dirac mass of the bound particle is m_e. Owner card 2026-12-21 (\"Revive 14740, then derive τ\"); bean qou-5cni." },

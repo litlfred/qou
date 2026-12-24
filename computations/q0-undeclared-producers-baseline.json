@@ -630,7 +630,6 @@
   "computations/orbit_trace_identity_proof.py",
   "computations/paper_modulus_audit_nonarchimedean.py",
   "computations/per_atom_hyperbolic_volume_witness.py",
-  "computations/per_irrep_pole_atom_crystal.py",
   "computations/per_knot_density_deuteron_perknot_probe.py",
   "computations/per_nucleon_shift_derivation.py",
   "computations/per_pair_wedderburn_enumeration.py",

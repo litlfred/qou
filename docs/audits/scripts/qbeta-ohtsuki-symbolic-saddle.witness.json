@@ -3,12 +3,12 @@
   "description": "First-principles symbolic derivation (EM + Poisson + Laplace, exact \u211a(\u221a3,\u03c0)) of the 4\u2081 Ohtsuki rungs \u03ba_1..\u03ba_8; kill-checked against the PSLQ-identified \u03ba\u2081..\u03ba\u2084 and numerical \u03ba\u2085/\u03ba\u2086.",
   "audit_only": true,
   "tier": "symbolic-exact (derivation)",
-  "computedAt": "2026-07-12T15:31:47.984572+00:00",
-  "commitSha": "ea218d3b11a07c97196e87cdfe17a349f2f6d96b",
+  "computedAt": "2026-12-22T21:59:12.235752+00:00",
+  "commitSha": "59d959e3e123a01c00a4f3ebaaa99c7036cda176",
   "engine": "sympy+mpmath",
   "engineVersion": "sympy 1.14.0, mpmath 1.3.0",
   "scriptFile": "qbeta_ohtsuki_symbolic_saddle.py",
-  "scriptHash": "0b4990e97993",
+  "scriptHash": "0ffbf9131560",
   "assertions": [
     {
       "name": "kappa1_matches_pslq_identified",

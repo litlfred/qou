@@ -72,13 +72,51 @@ def inv2(B):
     return [[d / det, -b / det], [-b / det, a / det]], det
 
 
+def _block_norms_2d(B, q_cut, R=20):
+    """Exact 2D lattice norm spectrum {q: mult} for m in [-R, R]^2 with q <= q_cut."""
+    a, b, d = B[0][0], B[0][1], B[1][1]
+    key_dps = max(25, mp.mp.dps - 5)
+    spec: dict[str, list] = {}
+    for i in range(-R, R + 1):
+        for j in range(-R, R + 1):
+            q = a * i * i + 2 * b * i * j + d * j * j
+            if q <= q_cut:
+                k = mp.nstr(q, key_dps)
+                if k in spec:
+                    spec[k][1] += 1
+                else:
+                    spec[k] = [q, 1]
+    return list(spec.values())
+
+
+def _convolve_block_specs(blocks, q_cut, R=20):
+    """Sparse-convolve 2D block norm spectra keeping all total norms q <= q_cut."""
+    key_dps = max(25, mp.mp.dps - 5)
+    acc: dict[str, list] = {mp.nstr(mp.mpf(0), key_dps): [mp.mpf(0), 1]}
+    for B in blocks:
+        blk = _block_norms_2d(B, q_cut, R=R)
+        nxt: dict[str, list] = {}
+        for q0, w0 in acc.values():
+            for dq, dw in blk:
+                q = q0 + dq
+                if q <= q_cut:
+                    k = mp.nstr(q, key_dps)
+                    if k in nxt:
+                        nxt[k][1] += w0 * dw
+                    else:
+                        nxt[k] = [q, w0 * dw]
+        acc = nxt
+    return [(q, w) for q, w in acc.values() if q > 0]
+
+
 def zeta_prime0_blockdiag(gram_blocks, n):
     """ζ'_{G⁻¹}(0) via Chowla–Selberg, for the flat torus ℝⁿ/L whose Gram is
     G = block-diag(gram_blocks). The Laplacian spectrum is 4π²·(mᵀ G⁻¹ m), so the
     Epstein form is H = G⁻¹ (mirrors the sibling `_zeta_prime0(inv(G), …)`). For a
     block-diagonal G both θ's FACTORIZE: θ_{G⁻¹}(t)=∏θ_{Gᵢ⁻¹}(t), θ_G(u)=∏θ_{Gᵢ}(u).
       ζ'(0) = −lnπ − γ − (2/n)·det(G)^{½} + I1 + det(G)^{½}·I2,   [det(G⁻¹)^{−½}=det(G)^{½}]
-      I1 = ∫₁^∞ t^{−1}(θ_{G⁻¹} − 1) dt,  I2 = ∫₁^∞ u^{n/2−1}(θ_G − 1) du."""
+      I1 = Σ_{m≠0} E_1(π Q_{G⁻¹}(m)),
+      I2 = Σ_{m≠0} (π Q_G(m))^{-n/2} Γ(n/2, π Q_G(m))  [exact elementary sum for integer n/2]."""
     detG = mp.mpf(1)
     invblocks = []
     for B in gram_blocks:
@@ -86,20 +124,28 @@ def zeta_prime0_blockdiag(gram_blocks, n):
         detG *= det
         invblocks.append(Bi)
 
-    def thetaGinv(t):                       # θ_{G⁻¹} = ∏ θ_{Gᵢ⁻¹}  (dual lattice)
-        p = mp.mpf(1)
-        for Bi in invblocks:
-            p *= theta2(Bi, t)
-        return p
+    # Proved cutoff: output serializes 15 digits (check tol 1e-10); at pi*q_cut = 70,
+    # tail e^{-70} < 4e-31 << 1e-15.
+    q_cut = mp.mpf(70) / mp.pi
+    spec_inv = _convolve_block_specs(invblocks, q_cut, R=20)
+    spec_primal = _convolve_block_specs(gram_blocks, q_cut, R=20)
 
-    def thetaG(u):                          # θ_G = ∏ θ_{Gᵢ}
-        p = mp.mpf(1)
-        for B in gram_blocks:
-            p *= theta2(B, u)
-        return p
-
-    I1 = mp.quad(lambda t: (thetaGinv(t) - 1) / t, [1, mp.inf])
-    I2 = mp.quad(lambda u: (thetaG(u) - 1) * u ** (mp.mpf(n) / 2 - 1), [1, mp.inf])
+    I1 = mp.fsum(w * mp.e1(mp.pi * q) for q, w in spec_inv)
+    g = n // 2
+    # Exact identity for integer g >= 1: a^{-g} Gamma(g, a) = (g-1)! e^{-a} sum_{j=0}^{g-1} a^{j-g} / j!
+    fact_gm1 = mp.factorial(g - 1)
+    inv_facts = [mp.mpf(1) / mp.factorial(j) for j in range(g)]
+    terms2 = []
+    for q, w in spec_primal:
+        a = mp.pi * q
+        inv_a = 1 / a
+        poly = mp.mpf(0)
+        p = inv_a ** g
+        for inv_fj in inv_facts:
+            poly += p * inv_fj
+            p *= a
+        terms2.append(w * fact_gm1 * mp.exp(-a) * poly)
+    I2 = mp.fsum(terms2)
     detG_half = detG ** mp.mpf("0.5")       # det(H)^{−1/2} with H=G⁻¹
     return -mp.log(mp.pi) - mp.euler + I1 + detG_half * I2 \
         - (mp.mpf(2) / n) * detG_half, detG

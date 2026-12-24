@@ -31,7 +31,7 @@ theorem eventually_deltaEquiv_realizes {k : ℕ} {N : Fin k → ℕ}
     {L₀ : PolygonalLink ℝ E} (h₀ : Realizes (V x₀) L₀) :
     ∀ᶠ x in 𝓝 x₀, ∀ L, Realizes (V x) L → DeltaEquiv L₀ L := by
   obtain ⟨hk, hc⟩ := h₀
-  have h₀' : ∀ i : Fin L₀.k, L₀.comp i = polyOf (V x₀ (Fin.cast hk.symm i)) := fun i => by
+  have h₀' : ∀ i : Fin L₀.k, L₀.comp i = polyOf ℝ (V x₀ (Fin.cast hk.symm i)) := fun i => by
     have := hc (Fin.cast hk.symm i)
     rwa [Fin.cast_cast] at this
   filter_upwards [eventually_deltaEquiv (N := fun i => N (Fin.cast hk.symm i))

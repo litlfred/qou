@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.CechChernClassH2
 import QOU.Transcendental.MathlibExt.CechChernClassH2.CechChernEqOneIff
-import QOU.Transcendental.MathlibExt.CechRealLiftRefinement
+import QOU.Transcendental.MathlibExt.CechRealLiftRefinement.ExistsRefinementIsRealLift
 
 /-!
 # The Čech first Chern class does not depend on the refinement

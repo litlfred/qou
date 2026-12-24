@@ -114,4 +114,96 @@ theorem X_21 (k a v : R) :
 theorem X_22 (k a v : R) (h : v ^ 2 = k ^ 2 - a ^ 2) :
     a * (-a) + (v ^ 2 - k - v * (v - 1)) * (v ^ 2 - k - v * (v + 1)) = 0 := by linear_combination (-1 : R) * h
 
+/-! ### The squared radial system, derived from the first-order pair
+
+The differentiation step of Addendum 3, written on the two components (no matrices). Let `d` be a
+derivation of `R`, `t` an element with `d t = -t^2` (the reading `t = 1/r`), and `kappa`, `alpha`, `E`
+constants. The first-order Dirac-Coulomb pair is
+`d y0 = t (-kappa y0 + alpha y1) + (E + 1) y1`, `d y1 = t (-alpha y0 + kappa y1) - (E - 1) y0`,
+i.e. `d y = (t N + C) y` with `N = [[-kappa, alpha], [-alpha, kappa]]`, `C = [[0, E + 1], [-(E - 1), 0]]`.
+Differentiating once more gives `d (d y) = (t^2 (N^2 - N) - 2 alpha E t + (1 - E^2)) y`: the cross term
+`N C + C N = -2 alpha E` and the constant term `C^2 = 1 - E^2` are scalars, so only the inverse-square
+coefficient `N^2 - N` mixes the components. -/
+
+section Squared
+
+variable (d : Derivation ℤ R R) (t kappa alpha E y0 y1 : R)
+
+/-- First component of the squared Dirac-Coulomb system. -/
+theorem squared_fst (ht : d t = -(t ^ 2)) (hk : d kappa = 0) (ha : d alpha = 0) (hE : d E = 0)
+    (h0 : d y0 = t * (-kappa * y0 + alpha * y1) + (E + 1) * y1)
+    (h1 : d y1 = t * (-alpha * y0 + kappa * y1) - (E - 1) * y0) :
+    d (d y0) = t ^ 2 * ((kappa ^ 2 - alpha ^ 2 + kappa) * y0 - alpha * y1)
+      - 2 * alpha * E * t * y0 + (1 - E ^ 2) * y0 := by
+  have h1' : d (1 : R) = 0 := Derivation.map_one_eq_zero d
+  rw [h0]
+  simp only [map_add, map_neg, Derivation.leibniz, smul_eq_mul, h0, h1, ht, hk, ha, hE, h1']
+  ring
+
+/-- Second component of the squared Dirac-Coulomb system. -/
+theorem squared_snd (ht : d t = -(t ^ 2)) (hk : d kappa = 0) (ha : d alpha = 0) (hE : d E = 0)
+    (h0 : d y0 = t * (-kappa * y0 + alpha * y1) + (E + 1) * y1)
+    (h1 : d y1 = t * (-alpha * y0 + kappa * y1) - (E - 1) * y0) :
+    d (d y1) = t ^ 2 * ((kappa ^ 2 - alpha ^ 2 - kappa) * y1 + alpha * y0)
+      - 2 * alpha * E * t * y1 + (1 - E ^ 2) * y1 := by
+  have h1' : d (1 : R) = 0 := Derivation.map_one_eq_zero d
+  rw [h1]
+  simp only [map_add, map_sub, map_neg, Derivation.leibniz, smul_eq_mul, h0, h1, ht, hk, ha, hE, h1']
+  ring
+
+/-! ### The Johnson-Lippmann rotation
+
+With `nu^2 = kappa^2 - alpha^2`, the constant change of components
+`y0 = alpha (z0 + z1)`, `y1 = (kappa + nu) z0 + (kappa - nu) z1` (determinant `-2 alpha nu`) diagonalises
+`N`, with eigenvalues `nu` and `-nu`. The squared system then becomes two scalar Coulomb equations with
+inverse-square coefficients `nu (nu - 1)` and `nu (nu + 1)`; they are stated below multiplied back by
+the rotation, so nothing is divided by `-2 alpha nu`. -/
+
+/-- **The decoupled radial equations.** With `D0 = d (d z0) - (t^2 nu (nu - 1) - 2 alpha E t + 1 - E^2) z0`
+and `D1 = d (d z1) - (t^2 nu (nu + 1) - 2 alpha E t + 1 - E^2) z1`, the rotated pair satisfies
+`alpha (D0 + D1) = 0` and `(kappa + nu) D0 + (kappa - nu) D1 = 0`. When `-2 alpha nu` is not a zero
+divisor this forces `D0 = D1 = 0`. -/
+theorem dirac_coulomb_decoupled (nu z0 z1 : R) (ht : d t = -(t ^ 2)) (hk : d kappa = 0)
+    (ha : d alpha = 0) (hE : d E = 0) (hnu : d nu = 0) (h : nu ^ 2 = kappa ^ 2 - alpha ^ 2)
+    (hy0 : y0 = alpha * (z0 + z1)) (hy1 : y1 = (kappa + nu) * z0 + (kappa - nu) * z1)
+    (h0 : d y0 = t * (-kappa * y0 + alpha * y1) + (E + 1) * y1)
+    (h1 : d y1 = t * (-alpha * y0 + kappa * y1) - (E - 1) * y0) :
+    alpha * ((d (d z0) - (t ^ 2 * (nu * (nu - 1)) - 2 * alpha * E * t + (1 - E ^ 2)) * z0)
+        + (d (d z1) - (t ^ 2 * (nu * (nu + 1)) - 2 * alpha * E * t + (1 - E ^ 2)) * z1)) = 0 ∧
+    (kappa + nu) * (d (d z0) - (t ^ 2 * (nu * (nu - 1)) - 2 * alpha * E * t + (1 - E ^ 2)) * z0)
+      + (kappa - nu) * (d (d z1) - (t ^ 2 * (nu * (nu + 1)) - 2 * alpha * E * t + (1 - E ^ 2)) * z1)
+      = 0 := by
+  have s0 := squared_fst d t kappa alpha E y0 y1 ht hk ha hE h0 h1
+  have s1 := squared_snd d t kappa alpha E y0 y1 ht hk ha hE h0 h1
+  have e0 : d (d y0) = alpha * (d (d z0) + d (d z1)) := by
+    rw [hy0]; simp only [map_add, map_zero, Derivation.leibniz, smul_eq_mul, ha]; ring
+  have e1 : d (d y1) = (kappa + nu) * d (d z0) + (kappa - nu) * d (d z1) := by
+    rw [hy1]; simp only [map_add, map_sub, map_zero, Derivation.leibniz, smul_eq_mul, hk, hnu]; ring
+  rw [e0, hy0, hy1] at s0
+  rw [e1, hy0, hy1] at s1
+  constructor
+  · linear_combination s0 + (-alpha * t ^ 2 * (z0 + z1)) * h
+  · linear_combination s1 + (-t ^ 2 * (kappa * z0 + kappa * z1 + nu * z0 - nu * z1 - z0 - z1)) * h
+
+/-! ### Where the pencil comes from: the free radial pair with the Coulomb shift
+
+The Dirac-Coulomb pencil is the free radial pair of the vacuum operator in channel `kappa`
+(Addendum 2: superpotential `kappa t`, no coupling) with the energy shifted by the Coulomb term,
+`E ↦ E + alpha t`, i.e. minimal coupling `E ↦ E - V` to `V = -alpha / r`. The two forms are the same
+equations, component by component. -/
+
+/-- The first component of the Coulomb pair is the free pair at energy `E + alpha t`. -/
+theorem pencil_fst_eq_shift (y0 y1 dy0 : R) :
+    (dy0 = t * (-kappa * y0 + alpha * y1) + (E + 1) * y1) ↔
+      (dy0 = -kappa * t * y0 + ((E + alpha * t) + 1) * y1) := by
+  constructor <;> intro h <;> rw [h] <;> ring
+
+/-- The second component of the Coulomb pair is the free pair at energy `E + alpha t`. -/
+theorem pencil_snd_eq_shift (y0 y1 dy1 : R) :
+    (dy1 = t * (-alpha * y0 + kappa * y1) - (E - 1) * y0) ↔
+      (dy1 = kappa * t * y1 - ((E + alpha * t) - 1) * y0) := by
+  constructor <;> intro h <;> rw [h] <;> ring
+
+end Squared
+
 end QOU.Core.DiracCoulombLevelReduction

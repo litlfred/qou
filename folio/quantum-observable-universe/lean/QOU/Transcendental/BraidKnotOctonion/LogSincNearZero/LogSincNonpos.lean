@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
 import QOU.Transcendental.MathlibExt.TrapezoidRule
 import QOU.Transcendental.MathlibExt.SinCubeBounds
+import QOU.Transcendental.MathlibExt.SinCubeBounds.MulCubeCosLtSinCube
 import QOU.Transcendental.MathlibExt.CompositeEulerMaclaurin
 
 /-!

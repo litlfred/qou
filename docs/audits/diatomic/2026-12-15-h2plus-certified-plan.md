@@ -282,7 +282,7 @@ Scripts: [`certify_c54_cell.py`](../../../computations/probes/h2plus/certify_c54
 
 **What exactly is proved (owner rule: no unproved or empirical step inside a proof).**
 - **Theorem C5.4.** Bounds are proved for the eigenvalues of the operator H_w. In H_w the corrections are *defined* to act on the C3 window R ∈ [3/5, 61/10] and to vanish outside it. This is a definition of the model, not an approximation inside the proof. Since 2026-12-20 the window is the whole C3 window; before, it was [1, 61/10].
-- **Hypothesis H_cut (named, not proved).** Switching the corrections on outside the C3 window, for R < 3/5 and R > 61/10, changes the v ≤ 2 levels by much less than the interval widths. This hypothesis is needed only to read Theorem C5.4 as a statement about the full effective Hamiltonian. It is tracked as open work and is not used in any proof.
+- **H_cut (proved 2026-12-22, issue 16411).** Switching the corrections on outside the C3 window, for R < 3/5 and R > 61/10, keeps every v ≤ 2 level in its certified interval. So Theorem C5.4 is a statement about the full effective Hamiltonian. The proof is IMS localisation in R (below) plus H_pos on both sides of the window.
 - **Measured value.** The measured fundamental is a comparison made after the theorem. It enters no step of any proof.
 
 **Result.** The certified Born–Oppenheimer fundamental lies 0.892 to 0.897 cm⁻¹ above the measured value. The certified corrected fundamental contains the measured value, within [−0.157, +0.145] cm⁻¹ of it. All exploratory corrected values lie inside their intervals.
@@ -314,3 +314,126 @@ The lower bounds use H_w ≥ c_min(−d²/dR²) + M′ on the whole half-line, s
 2. **Mass correction.** c(R) ≥ c_min, that is W_∥(R) ≤ μ²(1/(2μ) − c_min). Inside the window W_∥ is at most about 0.083, at R = 0.6. As R → ∞, W_∥ tends to the atomic value (reduced mass M/2 → M(M+1)/(2M+1)), which exceeds it. So c_min must be lowered by a proved global bound on W_∥, and the Kato–Temple gap re-checked. No such global bound is in hand.
 
 Item 2, and item 1 for R > 29, are research steps. Until they are done, H_cut stays a named hypothesis outside every proof.
+
+### Potential part of H_cut: proved for every R (2026-12-20, issue 16411)
+
+Script: [`certify_hcut_potential.py`](../../../computations/probes/h2plus/certify_hcut_potential.py); witness: `h2plus-hcut-potential.witness.json`. Everything is exact rationals.
+
+The crude bound ΔU ≥ −114α² (about −6.07 × 10⁻³ E_h) now holds against a Morse comparison shifted down by DC = 61/10000 E_h. Shifting Morse down keeps M_s ≤ M ≤ U~, so every C3 and C5.4c comparison stays valid. With the shift, U~ − M_s exceeds 114α² everywhere outside the window:
+
+| Region | Margin (E_h) |
+|---|---|
+| C2 cells outside the window | 0.0329 |
+| [1/5, 2/5] | 0.411 |
+| below 1/5 | 1.93 |
+| R > 29 | 0.00619 |
+
+The shift lowers the Kato–Temple gap bound, but the shifted Morse level E_{v+1} still lies above every certified level λ_{N,v} (N, v ≤ 2) by at least 6.4 × 10⁻⁴ E_h.
+
+**What is left of H_cut: the mass correction.** The lower bounds need c(R) ≥ c_min on the whole half-line, that is W_∥(R) ≤ W_glob. Lowering c_min to 1/(2μ) − W_glob/μ² rescales the Morse level offsets, about 0.03 E_h, by 2W_glob/μ. This is an estimate, still to be proved: against the 6.4 × 10⁻⁴ gap margin, even a crude W_glob of about 8 would do. The proposed route is W_∥ ≤ ‖Q∂_Rψ‖²/g, with a proved R-uniform Σ_g gap g and a proved bound on ‖∂_Rψ‖. Neither is in hand yet.
+
+### Localising the gap step: the mass correction is only needed as c ≥ 0 (2026-12-22, issue 16411)
+
+Script: [`certify_hcut_ims.py`](../../../computations/probes/h2plus/certify_hcut_ims.py); witness: `h2plus-hcut-ims.witness.json`. Everything is exact rationals.
+
+The lower bounds need only one fact about the operator H_full, which has the corrections switched on for every R: it has at most k + 1 eigenvalues below β_k = E_{k+1}(M′). The C5.4c route proves this from H ≥ c_min(−d²/dR²) + M′ on the whole half-line, and that is what forced a global bound on W_∥. An IMS localisation in R gives the same count while using W_∥ only inside the window.
+
+**Partition.** Take J_in = sin θ and J_out = cos θ. θ rises linearly from 0 to π/2 on T_lo = [3/5, 9/10], equals π/2 up to R = 4, and falls back to 0 on T_hi = [4, 61/10]. So J_in lives in the window and J_in² + J_out² = 1. For the kinetic term −(d/dR)c(d/dR), the IMS formula gives
+
+H_full = J_in H_full J_in + J_out H_full J_out − e,  with e = c θ′².
+
+Since W_∥ ≥ 0, c ≤ 1/(2μ). With π/2 < 11/7, this gives e ≤ 0.0149 E_h on T_lo and e ≤ 3.05 × 10⁻⁴ E_h on T_hi.
+
+**Inside.** J_in f lives in the window, where H_full = H_cut, c ≥ c_min and c_⊥ ≥ 0. So the comparison with h = c_min(−d²) + M′ goes through as in C5.4c, provided the potential margin U_lo + ΔU_lo − M′ also covers e on the transitions. It does, cell by cell: the smallest margin is 0.0099 E_h on T_lo and 0.0089 E_h on T_hi.
+
+**Outside.** J_out f lives in [0, 9/10] ∪ [4, ∞). If c ≥ 0 and c_⊥ ≥ 0 there, then the kinetic and rotational terms are non-negative and can be dropped. What is left is the potential, which beats the largest β (−0.5703 E_h) everywhere J_out lives:
+- by 0.024 E_h on T_hi;
+- by 0.165 E_h on T_lo;
+- by 0.053 E_h on the C2 cells off the window;
+- by 0.030 E_h beyond the C2 range.
+
+These use ΔU ≥ −114α² from the potential part above. The Morse shift DC is no longer needed, though it does no harm.
+
+**Count.** Since f ↦ (J_in f, J_out f) is an isometry, q_full(f) ≥ q_h(J_in f) + β‖J_out f‖². By min-max, H_full then has no more eigenvalues below β than h has. That is the Kato–Temple gap fact for every v ≤ 2 and N ≤ 2.
+
+The C5.4c upper bounds are unchanged, because their trial functions vanish outside the window.
+
+**What is left of H_cut.** One qualitative hypothesis remains, H_pos: c ≥ 0 and c_⊥ ≥ 0 outside the window. That is, W_∥(R) ≤ μ/2 ≈ 459 and W_⊥(R)/R² ≤ μ/2 for R < 3/5 and R > 61/10. The probe values are about 0.1. Without H_pos, the effective Hamiltonian is not bounded below, so H_pos is also the condition for the model to make sense.
+
+The earlier requirement was much stronger: W_∥ ≤ about 8 everywhere, together with a Morse shift. A proof of H_pos still needs an R-uniform gap in the Σ_g and Π_g sectors outside the window, together with a bound on ‖∂_Rψ‖. The literature search found no rigorous R-uniform bound for H2+ of this kind (2026-12-22). Two results are near but neither gives one: Gherghe, [arXiv:2407.04640](https://arxiv.org/abs/2407.04640), proves a spectral gap for bosonic neutral molecules; Mátyus, [arXiv:1811.01186](https://arxiv.org/abs/1811.01186), computes the mass correction numerically.
+
+### H_pos above the window: proved (2026-12-22, issue 16411)
+
+Script: [`certify_hpos_large.py`](../../../computations/probes/h2plus/certify_hpos_large.py); witness: `h2plus-hpos-large.witness.json`. Everything is exact rationals. Result: for every R ≥ 61/10, W_∥ ≤ 54.6 and W_⊥/R² ≤ 7.5. The limit H_pos asks for is μ/2 ≈ 459.
+
+**The identity.** Coulomb homogeneity, V(λr; λR) = V(r; R)/λ, gives r·∇V + R ∂_R V = −V. With D = r·∇ and [D, −Δ/2] = Δ, this becomes R ∂_R V = −H − T − [D, H]. Put this into first-order perturbation theory and write 𝓡 = (H − E)⁻¹Q on Σ_g. Then
+
+∂_R ψ = (1/R) [ 𝓡 Q T ψ − Q D ψ ].
+
+This is the decomposition C5.3a already uses. Since D = −([H, r²] + 3)/2, the IMS identity turns the D term into a pure expectation, with no gap in it: ⟨QDψ, 𝓡 QDψ⟩ = ⟨r²⟩/2. Hence
+
+W_∥ ≤ ( √(⟨r²⟩/2) + √(Var V / g³) )² / R².
+
+**The inputs.** All of them are proved:
+- Var V ≤ 32T − E_hi², by Hardy.
+- T ≤ (E_hi − E_lo/s)/(1 − s). This uses scaling and the monotonicity of the electronic energy in R (Lieb–Simon, as cited in C3).
+- √⟨r²⟩ ≤ (1 + √(1 + |E|(1/2 + c)))/|E|, with c = R + R²(T + |E|)/4. This comes from the IMS identity with F = min(r, n).
+- W_⊥ ≤ ⟨L²⟩/(2g_Π), with ⟨L²⟩ ≤ 1 + 2(2√⟨r²⟩ + c), because L²/r² ≤ −Δ.
+
+**The gaps.**
+- Σ_g: the cell certificate `certified_cell.gap_cell` on 46 cells from 6.1 to 29.
+- Beyond 29, for Σ_g, and for Π_g everywhere: an IMS split of electron space at the midplane, against hydrogen at each nucleus. It gives a second gerade level, and a lowest m = 1 level, of at least −1/8 − 4/R − π²/(2R²).
+
+Every tail bound is monotone in R, so its value at R = 29 covers the whole tail.
+
+**H_pos below the window, R < 3/5 (the obstacle, as first met).** There the 1/R² in the identity hurts. The Hardy-route bound W ≤ 32T/(κg²) needs a Σ_g gap of about 1.4 E_h, close to the true value. The cell gap certificate fails below R ≈ 0.3, because its radial constant grows like (R/p)², with p = R√(−β/2). The united-atom comparison H(R) ≥ (1 − 8R)T − 2/r gives a gap only for R ≲ 0.08.
+
+**Diagnosis below R ≈ 0.3 (2026-12-22).** At R = 0.2 and β = −1, the Ritz values of the separated problems already show the gap with room to spare. The radial top Ritz value is 0.75, against an angular second of −5.99, and the radial second is −0.86, against an angular top of 0.0067. What fails is the rigorous upper bound on the radial side: the residual term K/(μ − c) adds positive pivots, for every weight b in [1/16, 2] and every basis size N ≤ 40. The radial solution behaves like ξ^σ e^{−pξ} with σ = R/p − 1 = √(2/(−β)) − 1. For β ≠ −1/2 this σ is not an integer, so the polynomial × e^{−bt} basis converges only algebraically. Two consequences follow:
+- The monotonicity of Lieb–Simon (J. Phys. B 11, 1978) and of Lieb (J. Phys. B 15, 1982) covers the ground state only, so it gives no lower bound on the second Σ_g level.
+- Three routes remain open. One is a radial basis carrying the factor ξ^σ; at β = −1/2, σ = 1 and the basis stays polynomial. Another is a united-atom (spherical) Temple bound for the second gerade level. The last is exploiting that u = 𝓡QTψ − QDψ vanishes at R = 0 (the He⁺ virial), so W stays bounded as R → 0.
+
+**Route chosen for R < 0.3: repair the radial bound (2026-12-22).** The angular half of the separated certificate works at small R, and the Ritz margins are wide, so the failure is local to one inequality.
+
+*Direction of the inequalities.* The radial operator M_ξ is bounded above. `gap_cell` proves the gap by showing that its top eigenvalues lie below thresholds, `top_below` and `second_below`, and those are upper bounds. Any change that enlarges the form domain can only raise the top eigenvalues of a form bounded above, by min-max. That covers a Neumann cut, or an IMS partition X ↦ (χX, ηX), whose localisation error a·θ′² is added to the potential. So these changes give valid upper bounds. A Dirichlet cut would give lower bounds, the wrong direction, and is not used. Restricting the interior piece to functions that vanish at L is not a Dirichlet cut, because that is exactly the space χX lives in.
+
+*What was tried, and why it fails.*
+1. **Neumann cut at L, polynomial basis with v′(L) = 0.** The Ritz values are right, but the residual K is dominated by the one direction in P_{N+1} orthogonal to the basis. That direction is a boundary layer at L, and every Mv overlaps it.
+2. **IMS cut with interior X = (L − t)Y, in L²((L − t)² dt).** Here the tail operator is Jacobi P^{(2,0)}, whose eigenvalues are −(2/L)n(n+3), so the tail bound c grows quadratically. The Ritz values are 0.753 and −0.860 at R = 0.21, matching the full-line values. But M_ξ X_v / (L − t) has a pole at L, because M_ξ X_v(L) ≠ 0. Its polynomial residual grows like N⁶, against diagonal terms of order N³.
+3. **The Laguerre basis on [0, ∞).** M_ξ is pentadiagonal there and the residual grows like N⁴. The diagonal grows like −1.5N², but the proved tail bound c grows only like −4pN.
+
+*Next.* Prove a quadratic tail bound for route 3 directly. In the Laguerre basis the tail of M_ξ is an explicit banded matrix whose entries are quadratic in n. A bound on its symbol, with explicit corrections for the slowly varying coefficients, would give c ≈ −κN² and close the certificate.
+
+**Route 3 (the Laguerre tail) cannot close (2026-12-22).** At R = 0.21 and b = p, Galerkin on Laguerre indices N+1 … 60 gives lower bounds on the supremum of the form over the tail W = span{ψ_n : n > N}:
+
+| N | sup over W ≥ | proved bound c = −2p(2N+3) + k |
+|---|---|---|
+| 10 | −15.8 | −6.5 |
+| 20 | −27.4 | −12.2 |
+| 30 | −43.7 | −17.8 |
+
+The true supremum therefore grows only linearly in N. Functions in W concentrated near t = 0 keep it linear, because there the kinetic term t·X′² is weak. So no quadratic tail bound exists. The single-scalar Schur certificate needs K_NN ≤ (μ − c)(μ − M_NN). Here K_NN ~ N⁴, from the t-multiplication leakage, while (μ − c)(μ − M_NN) ~ (pN)·N². That fails for every N once p is small, which is a limit of the method, not of the basis size.
+
+**United-atom Temple: also out.** It needs a lower bound on the third gerade level, about −0.4, for R ≤ 0.3. The only proved comparison, H(R) ≥ (1 − s)T − 2/r with s ≥ 8R, requires R < 1/8.
+
+**Next route: validated Sturm–Liouville shooting.** Both separated equations are 1D. Their eigenvalue counts above μ follow from the oscillation theorem by counting zeros, through the Prüfer angle, of the solution regular at ξ = 1 (respectively η = ±1). This needs:
+- rigorous integration of a linear ODE, with exact-rational Taylor models and remainder bounds;
+- a Frobenius series at the regular singular point ξ = 1;
+- an asymptotic bound for large ξ, where the potential −p²ξ² dominates.
+
+This is standard validated numerics. It avoids basis-truncation leakage entirely.
+
+### H_pos below the window: proved (2026-12-22, issue 16411)
+
+With this, H_pos holds for every R outside the window, and H_cut is proved.
+
+**Gap.** `validated_radial.py` is a validated Sturm–Liouville integrator for the radial separated equation. It uses a Frobenius start at ξ = 1, exact-rational Taylor steps with majorant tail bounds, and the oscillation theorem (Weidmann, LNM 1258, Thm 14.10). It counts radial eigenvalues above μ exactly. It was tested first on two radial problems with known spectra (R = 4/3, p = 2/3 and R = p = 1/2): all six counts are correct. `gap_small.py` replaces the radial Schur certificate in `gap_cell` by this count. It proves a lower bound β on the second Σ_g level on 72 cells covering [1/50, 3/5] (β between −3/5 and −11/20, 499 s). Below R = 1/50 it uses the united-atom bound −1/(2(1 − 8R)) ≥ −25/42. Witness `h2plus-gap-small.witness.json`.
+
+**Energy.** `energy_small.py` proves E(R) ≥ −2p²/R² by showing f(p) < 0 for the separated eigenvalue sum. The angular side uses the Schur certificate and the radial side uses the validated count. The upper bound is a 1s trial function; E ≥ −2 is used throughout (He⁺, monotonicity).
+
+**Kinetic energy.** Taking the dilation identity's expectation, with Hellmann–Feynman, gives the virial relation T = −E − R·E′(R). Since E′ ≥ 0 (Lieb–Simon), T ≤ −E ≤ −E_lo. This replaces the scaling bound and removes about 25% from every W bound.
+
+**W bounds.** `certify_hpos_small.py`:
+- W_∥: the smaller of the Hardy route, 32T/(κg²), and the dilation route.
+- W_⊥/R²: rotating the nuclei gives L_xψ = i R_Π wψ, with |w| ≤ Σ_K (R/2)/r_K². The same Hardy chain gives W_⊥/R² ≤ 32T/(κ_Π g_Π²), with g_Π = −1/2 − E_hi from C5.3b. The ⟨L²⟩ route is used where it is smaller.
+
+The results over 0 < R ≤ 3/5, in exact rationals: max W_∥ = 364.4 and max W_⊥/R² = 270.2, both below μ/2 = 459.04. Witness `h2plus-hpos-small.witness.json`.

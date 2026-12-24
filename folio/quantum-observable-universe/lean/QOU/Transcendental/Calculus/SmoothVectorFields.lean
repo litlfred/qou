@@ -238,15 +238,5 @@ lemma span_const [FiniteDimensional 𝕜 E] :
   rw [hX]
   exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨b j, rfl⟩)
 
-lemma bracketPart_eq_zero (η : SVF 𝕜 E [⋀^Fin n]→ₗ[𝕜] SFun 𝕜 E) (v : Fin (n + 1) → SVF 𝕜 E)
-    (h : ∀ i j, ⁅v i, v j⁆ = 0) : bracketPart η v = 0 := by
-  cases n with
-  | zero => rfl
-  | succ m =>
-    show bracketSum η v = 0
-    refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
-    split_ifs
-    · rw [h, η.map_coord_zero 0 (by simp), smul_zero]
-    · rfl
 end QOU.Transcendental.SmoothVectorFields
 end

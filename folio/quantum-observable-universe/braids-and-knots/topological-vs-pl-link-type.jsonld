@@ -30,7 +30,7 @@
     "ambient-isotopy",
     "pl-topology"
   ],
-  "leanRef": "qou:MathlibExt.Core.PL.AmbientIsotopic.linkType_eq_of_moiseBing",
+  "leanRef": "qou:QOU.MathlibExt.PL.AmbientIsotopic.linkType_eq_of_moiseBing",
   "text": "topological-vs-pl-link-type.md",
   "provenance": "authored"
 }

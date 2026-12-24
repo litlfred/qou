@@ -5,7 +5,7 @@ export default proposition({
   title: "The lepton connectors share one conjugator; the tau connector is conjugate to R³L",
   lean: { ref: "qou:QOU.Observations.TauConnectorMonodromy.rho_tauR_einv_isConj_R3L" },
   uses: ["def:muon", "def:tau-lepton", "rem:vol41-from-connector"],
-  tags: ["muon", "tau", "punctured-torus-bundle", "braid-group", "ring-first"],
+  tags: ["muon", "tau", "punctured-torus-bundle", "braid-group", "ring-first", "key-result"],
   proofs: ["prf:lepton-connector-monodromy"],
   authorNotes: [
     {

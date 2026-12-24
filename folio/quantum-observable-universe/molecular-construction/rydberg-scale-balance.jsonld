@@ -14,15 +14,13 @@
   "kind": "proposition",
   "title": "Pauli's relation from the self-square and a two-term scale balance",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-discrete-quantum-pressure",
     "papers/quantum-observable-universe/blocks/prop-rydberg-content-ladder",
     "papers/quantum-observable-universe/blocks/prop-shell-capacity-self-square",
     "papers/quantum-observable-universe/blocks/prop-rydberg-qdim-ladder-not-rydberg",
     "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
-    "papers/quantum-observable-universe/blocks/rem-discrete-quantum-pressure-madelung-factor"
-  ],
-  "cites": [
-    "references/watson1939-triple",
-    "references/joyce1998"
+    "papers/quantum-observable-universe/blocks/rem-discrete-quantum-pressure-madelung-factor",
+    "papers/quantum-observable-universe/blocks/prop-lattice-green-function-decay"
   ],
   "tags": [
     "hydrogen",

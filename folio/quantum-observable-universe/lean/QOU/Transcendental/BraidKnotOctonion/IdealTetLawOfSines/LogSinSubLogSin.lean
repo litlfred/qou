@@ -26,7 +26,7 @@ theorem log_sin_sub_log_sin (hz : 0 < z.im) :
       = -Real.log ‖z‖ := by
   have h2 := sin_tetAngle₂_pos hz
   have h3 := sin_tetAngle₃_pos hz
-  have hnz : (0 : ℝ) < ‖z‖ := norm_pos_iff.mpr (ne_zero_of_im_pos hz)
+  have hnz : (0 : ℝ) < ‖z‖ := norm_pos_iff.mpr (QOU.Core.PositiveImaginaryPart.ne_zero_of_map_pos Complex.imAddGroupHom hz)
   rw [sin_tetAngle₂_eq hz, show (2 : ℝ) * (‖z‖ * Real.sin (tetAngle₃ z))
       = ‖z‖ * (2 * Real.sin (tetAngle₃ z)) by ring,
     Real.log_mul (ne_of_gt hnz) (by positivity)]

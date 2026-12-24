@@ -1,0 +1,15 @@
+validation b=1:  0.3795675795225365285665626 exact 0.3795675795225365285665626
+
+hbar = hbar_q = 0.0990817160443
+  d log|Z|/d hbar, two grids: 206.683503657926742 206.683503657926742
+  branch: e^{-V/hbar}
+  D full  = -0.00041023069  D three loops = -0.00041037125
+  D / needed = 1942.29
+  Kashaev normalisation: D = 0.072771436  / needed = -3.44545e+5
+
+hbar = log q0 = 0.104340720320
+  d log|Z|/d hbar, two grids: 186.365773066333282 186.365773066333282
+  branch: e^{-V/hbar}
+  D full  = -0.00045404882  D three loops = -0.00045422981
+  D / needed = 2149.75
+  derivative in hbar_q against V/hbar_q^2: D = 0.00045311723  / needed = -2145.34

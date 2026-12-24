@@ -40,6 +40,9 @@ thermal Bose sum at all stays the open part of `DiracZeroModeLine`; given one, t
 log-partition function.
 
 Archimedean step: T2 slot_kms_trace
+
+Archimedean step: T3 `qOscTerm_summable`. The remaining 5 statement(s) of this file are one per module in the `ModularSlotRealisation/` chain; import `QOU.Transcendental.Realisation.ModularSlotRealisation.DeltaB3EqSecondDifference` for all of them.
+
 -/
 
 set_option autoImplicit false
@@ -205,105 +208,5 @@ theorem qOscTerm_summable {x p : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) (hp0 : 0 ≤
   have : (0 : ℝ) ≤ (kn.2 : ℝ) + 1 := by positivity
   exact div_nonneg (pow_nonneg (mul_nonneg hx0 (pow_nonneg hp0 _)) _) this
 
-/-- Fibre over `k`: one factor's log. -/
-theorem qOscTerm_fibre_k {x p : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) (hp0 : 0 ≤ p) (hp1 : p < 1)
-    (k : ℕ) : HasSum (fun n : ℕ => qOscTerm x p (k, n)) (-Real.log (1 - x * p ^ k)) := by
-  have hxp : 0 ≤ x * p ^ k := mul_nonneg hx0 (pow_nonneg hp0 k)
-  have hxp1 : x * p ^ k < 1 :=
-    lt_of_le_of_lt (mul_le_of_le_one_right hx0 (pow_le_one₀ hp0 hp1.le)) hx1
-  have h := Real.hasSum_pow_div_log_of_abs_lt_one (x := x * p ^ k)
-    (by rw [abs_of_nonneg hxp]; exact hxp1)
-  show HasSum (fun n : ℕ => (x * p ^ k) ^ (n + 1) / ((n : ℝ) + 1)) _
-  exact h
-
-/-- Fibre over `n`: the geometric sum in `k`. -/
-theorem qOscTerm_fibre_n {x p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (n : ℕ) :
-    HasSum (fun k : ℕ => qOscTerm x p (k, n))
-      (x ^ (n + 1) / (((n + 1 : ℕ) : ℝ) * (1 - p ^ (n + 1)))) := by
-  have hpn0 : 0 ≤ p ^ (n + 1) := pow_nonneg hp0 _
-  have hpn1 : p ^ (n + 1) < 1 := pow_lt_one₀ hp0 hp1 (Nat.succ_ne_zero n)
-  have hgeo := (hasSum_geometric_of_lt_one hpn0 hpn1).mul_left (x ^ (n + 1) / ((n : ℝ) + 1))
-  have hne : (1 : ℝ) - p ^ (n + 1) ≠ 0 := by linarith
-  have hn1 : (n : ℝ) + 1 ≠ 0 := by positivity
-  convert hgeo using 1
-  · funext k
-    unfold qOscTerm
-    rw [mul_pow, ← pow_mul, ← pow_mul, mul_comm k (n + 1)]
-    ring
-  · push_cast
-    field_simp
-
-/-- **The q-oscillator Fock trace is the q-dilogarithm.** For `0 ≤ x < 1` and `0 ≤ p < 1`,
-`Σₙ xⁿ / (n (1 - pⁿ)) = Σₖ −log(1 − x pᵏ) = log (1/(x; p)_∞)`. With `p = λ = q⁻²` the modular
-eigenvalue, the coefficients are the corpus Li₂^q coefficients (`modular_pow_eq_qInt`). -/
-theorem qOscillator_logTrace {x p : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) (hp0 : 0 ≤ p) (hp1 : p < 1) :
-    HasSum (fun n : ℕ => x ^ (n + 1) / (((n + 1 : ℕ) : ℝ) * (1 - p ^ (n + 1))))
-      (∑' k : ℕ, -Real.log (1 - x * p ^ k)) := by
-  have hfs := qOscTerm_summable hx0 hx1 hp0 hp1
-  have hsum_k := hfs.hasSum.prod_fiberwise (qOscTerm_fibre_k hx0 hx1 hp0 hp1)
-  have hfs' : Summable (qOscTerm x p ∘ Prod.swap) := hfs.comp_injective Prod.swap_injective
-  have hsum_n := hfs'.hasSum.prod_fiberwise (fun n => qOscTerm_fibre_n (x := x) hp0 hp1 n)
-  have heq : ∑' kn : ℕ × ℕ, (qOscTerm x p ∘ Prod.swap) kn = ∑' kn, qOscTerm x p kn :=
-    (Equiv.prodComm ℕ ℕ).tsum_eq (qOscTerm x p)
-  rw [heq] at hsum_n
-  rw [hsum_k.tsum_eq]
-  exact hsum_n
-
-/-- The `n`-th term of the q-trilogarithm of the q-oscillator line,
-`Λ_λ(t) = Σₙ tⁿ / (n³ (1 − λⁿ))` (the sum is taken in the statements, as a convergent series). With `λ = q⁻²`
-its coefficients are `qⁿ / ((q − q⁻¹) n² [n]_q)`, the Li₂^q coefficients divided by `n²`
-(`modular_pow_eq_qInt`); the `1/n²` is the plane integral `∫ e^{−n w|p|} w² d²p/(2π)`. -/
-noncomputable def qTrilogTerm (l t : ℝ) (n : ℕ) : ℝ :=
-  t ^ (n + 1) / (((n + 1 : ℕ) : ℝ) ^ 3 * (1 - l ^ (n + 1)))
-
-theorem qTrilog_summable {l t : ℝ} (hl0 : 0 ≤ l) (hl1 : l < 1) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
-    Summable (qTrilogTerm l t) := by
-  unfold qTrilogTerm
-  have hs : Summable fun n : ℕ => (1 - l)⁻¹ * (1 / ((n + 1 : ℕ) : ℝ) ^ 3) :=
-    ((summable_nat_add_iff 1).2 (Real.summable_one_div_nat_pow.2 (by norm_num))).mul_left _
-  refine hs.of_nonneg_of_le (fun n => ?_) (fun n => ?_)
-  · have : 0 < 1 - l ^ (n + 1) := by
-      have h : l ^ (n + 1) < 1 := pow_lt_one₀ hl0 hl1 (Nat.succ_ne_zero n); linarith
-    positivity
-  · have hln : l ^ (n + 1) ≤ l := pow_le_of_le_one hl0 hl1.le (Nat.succ_ne_zero n)
-    have hd : 0 < 1 - l := by linarith
-    have hd' : 1 - l ≤ 1 - l ^ (n + 1) := by linarith
-    have hN : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) ^ 3 := by positivity
-    have htn : t ^ (n + 1) ≤ 1 := pow_le_one₀ ht0 ht1
-    rw [div_le_iff₀ (mul_pos hN (by linarith))]
-    have hk : (1 - l)⁻¹ * (1 / ((n + 1 : ℕ) : ℝ) ^ 3) * (((n + 1 : ℕ) : ℝ) ^ 3 * (1 - l ^ (n + 1)))
-        = (1 - l ^ (n + 1)) / (1 - l) := by field_simp
-    rw [hk, le_div_iff₀ hd]
-    nlinarith [pow_nonneg ht0 (n + 1)]
-
-/-- **The slot is the second modular difference of the q-trilogarithm.** For `q > 1`,
-`λ = q⁻²`: `δ = Λ_λ(1) − 2 Λ_λ(λ) + Λ_λ(λ²)`. Termwise this is
-`(1 − 2λⁿ + λ²ⁿ)/(1 − λⁿ) = 1 − λⁿ`. -/
-theorem deltaB3_eq_second_difference {q : ℝ} (hq : 1 < q) :
-    deltaB3 q = ∑' n, qTrilogTerm (modularEigen q) 1 n
-      - 2 * ∑' n, qTrilogTerm (modularEigen q) (modularEigen q) n
-      + ∑' n, qTrilogTerm (modularEigen q) (modularEigen q ^ 2) n := by
-  set l := modularEigen q with hl
-  have hl0 : 0 ≤ l := by rw [hl, modularEigen]; positivity
-  have hl1 : l < 1 := by
-    rw [hl, modularEigen]; apply inv_lt_one_of_one_lt₀; nlinarith
-  have s1 := qTrilog_summable hl0 hl1 zero_le_one le_rfl
-  have s2 := qTrilog_summable hl0 hl1 hl0 hl1.le
-  have s3 := qTrilog_summable hl0 hl1 (pow_nonneg hl0 2) (pow_le_one₀ hl0 hl1.le)
-  unfold deltaB3
-  rw [← tsum_mul_left, ← s1.tsum_sub (s2.mul_left 2), ← (s1.sub (s2.mul_left 2)).tsum_add s3]
-  congr 1
-  funext n
-  unfold qTrilogTerm
-  have hne : 1 - l ^ (n + 1) ≠ 0 := by
-    have h : l ^ (n + 1) < 1 := pow_lt_one₀ hl0 hl1 (Nat.succ_ne_zero n); linarith
-  have hN : ((n + 1 : ℕ) : ℝ) ≠ 0 := by positivity
-  have hsq : (l ^ 2) ^ (n + 1) = (l ^ (n + 1)) ^ 2 := by rw [← pow_mul, ← pow_mul, mul_comm]
-  rw [show (q ^ 2)⁻¹ = l from rfl, one_pow, hsq]
-  generalize l ^ (n + 1) = a at hne ⊢
-  generalize ((n + 1 : ℕ) : ℝ) = N at hN ⊢
-  have hN3 : N ^ 3 ≠ 0 := pow_ne_zero 3 hN
-  field_simp
-  ring
 
 end QOU.Transcendental.Realisation.ModularSlotRealisation

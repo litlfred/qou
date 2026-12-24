@@ -18,6 +18,7 @@ import json
 import sys
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -56,6 +57,7 @@ out = dict(bean="qou-zf1h", preregistration="computations/benchmarks/PREREGISTRA
            targets_nm={k: str(v) for k, v in TARGET.items()}, targets_source="McMurry, Organic Chemistry (OpenStax 2023), secs 14.8-14.9",
            rows=rows, sign_test_pass=all(r["sign_pass_whole_range"] for r in rows),
            magnitude_all_pass=all(r["magnitude_pass"] for r in rows))
-(HERE / "hueckel-zf1h.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "hueckel-zf1h.witness.json").write_text(json.dumps(q0_stamped(out, "independent",
+    reason="reads no value of q0: path-graph adjacency eigenvalues, exact rational cuts"), indent=2) + "\n")
 for r in rows: print(r)
 print(out["sign_test_pass"], out["magnitude_all_pass"])

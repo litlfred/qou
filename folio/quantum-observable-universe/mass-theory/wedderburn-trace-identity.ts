@@ -17,17 +17,23 @@ export default proposition({
     "partition",
   ],
   lean: {
-    ref: "qou:QOU.EightfoldWay.wedderburn_markov_trace_normalisation_finite_ring",
+    ref: "qou:QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity_ring",
     validation: "leanok",
   },
-  uses: ["prop:three-parameters-wedderburn"],
+  uses: ["prop:three-parameters-wedderburn", "prop:hecke-semisimple-criterion"],
+  proofs: ["prf:wedderburn-trace-identity"],
   cites: ["wenzl1988", "jones1987"],
-  provedIn: {
-    cite: "wenzl1988",
-    locator:
-      "§2–§3, Thm. 3.4 (Wedderburn decomposition tr_M = Σ_{λ⊢n} y_λ χ^λ of the normalised Markov trace on semisimple H_n(q), giving 1 = tr_M(1) = Σ_{λ⊢n} d_λ y_λ(q); see also jones1987, §5)",
-  },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "Clause (2) no longer asks that every $1 - q^m$ be a unit (owner, 2026-12-23: \"If a proof is over a field, reprove COMMRING r\"): $[2]_q$ and the sums $1 + q^2 + \\cdots + q^{2(k-1)}$, $k \\le n$, are enough, so $q$ may be a root of unity of large order. `lean.ref` is `wedderburn_trace_identity_ring` (`BraidKnotOctonion/WedderburnTraceIdentityRing.lean`). Axioms: propext, Classical.choice, Quot.sound.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Proved instead of cited (`qou-cw7h`). `QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity` (`BraidKnotOctonion/SchurTwoBranching.lean`) has the three clauses of the statement: (1) on any split Hecke algebra over a commutative ring, a trace with $\\tau(1) = 1$ is $\\sum y_i \\chi_i$ with $\\sum d_i y_i = 1$ (`SplitTraceWeights.lean`); (2) for $q$ not a root of unity the Markov weights are $s_\\lambda(q, q^{-1})/[2]^n$ and $\\chi^\\lambda(1) = f^\\lambda$; (3) $\\sum f^\\lambda s_\\lambda(q, q^{-1})/[2]^n = 1$ whenever $[2]$ is a unit. The earlier reference took the weights as arbitrary data in its first clause. In clause (2) the hypothesis is that every $1 - q^m$ is a unit (`GenericParameter.GenericUnits`). That the algebra splits as soon as $q^{2k} - 1$ is a unit for $1 \\le k \\le n$ is `SemisimpleCriterion.heckeSplitting`. Axioms: propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "status",
       date: "2026-12-16",

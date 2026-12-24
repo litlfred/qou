@@ -17,6 +17,7 @@ ground-shell string are kept, per Z, as cited comparison values. Integers only.
 from __future__ import annotations
 import json
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 
@@ -79,5 +80,6 @@ out = dict(bean="qou-zf2b", preregistration="computations/benchmarks/PREREGISTRA
            multiplicity_misses=[r["symbol"] for r in rows if not r["mult_match"]],
            config_misses=[r["symbol"] for r in rows if not r["config_match"]],
            L_and_J="no route (Hund 2 and 3 not in corpus); not counted", rows=rows)
-(HERE / "ground-multiplicity-zf2b.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "ground-multiplicity-zf2b.witness.json").write_text(json.dumps(q0_stamped(out, "independent",
+    reason="reads no value of q0: Madelung fill order and Hund counting on integers"), indent=2) + "\n")
 print({k: v for k, v in out.items() if k != "rows"})

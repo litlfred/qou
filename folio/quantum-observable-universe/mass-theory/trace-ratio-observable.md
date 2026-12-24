@@ -1,16 +1,12 @@
-The Markov trace of the nuclear braid is a link invariant that grows exponentially with $A$ ([Markov trace factorization](#thm:markov-trace-factorization)). The physical observable — the transition matrix element $|\mathcal{M}_q|^2$ — is the ratio of parent and daughter traces, where the exponential growth cancels.
+The Markov trace of the nuclear braid is a link invariant that grows exponentially with $A$ ([Markov trace factorization](#thm:markov-trace-factorization)). In the ratio of the parent and daughter traces of a beta decay, the growth common to both cancels.
 
-*Take as a modelling postulate that the beta-decay matrix element squared is proportional to the ratio of Markov-traced generator volumes:*
+*Let the decay convert nucleon $p$ from :refterm[neutron]{#categorical-neutron} to :refterm[proton]{#categorical-proton}, and let $\hat{V}_i = z \cdot a_i + b_i$ be the Markov-traced generator volume at $\sigma_i$, for parent and daughter. Suppose the daughter volumes are nonzero. Then $\hat{V}_i^{\mathrm{par}} = \hat{V}_i^{\mathrm{dau}}$ for every $i > p$, and the squared ratio of the two traces is a product over the generators $i \leq p$ alone:*
 
 $$
-  |\mathcal{M}_q|^2
-   \propto 
-  \prod_{i=0}^{p}
+  \left|\frac{\mathrm{tr}(\mathcal{N}(Z, N))}{\mathrm{tr}(\mathcal{N}(Z+1, N-1))}\right|^2
+  =
+  \prod_{i \leq p}
   \left|
     \frac{\hat{V}_i^{\mathrm{par}}}{\hat{V}_i^{\mathrm{dau}}}
-  \right|^2
+  \right|^2 .
 $$
-
-*where $\hat{V}_i = z \cdot a_i + b_i$ is the Markov-traced generator volume at $\sigma_i$. The product runs only over generators $i \leq p$ (those affected by the conversion of nucleon $p$ from :refterm[neutron]{#categorical-neutron} to :refterm[proton]{#categorical-proton}). Generators $i > p$ cancel exactly between parent and daughter, which is the part of the statement that follows from the trace factorisation; the identification with $|\mathcal{M}_q|^2$ is the postulate.*
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realization is specialized here.

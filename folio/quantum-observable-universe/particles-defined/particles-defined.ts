@@ -39,7 +39,7 @@ export default chapter({
     section({
       title: "The photon",
       label: "sec:particles-defined-photon",
-      blocks: ["pd-photon-guide", "photon", "particle-conjugacy-class"],
+      blocks: ["pd-photon-guide", "photon", "particle-conjugacy-class", "photon-mode-norm"],
     }),
     section({
       title: "The photon in the Hecke algebra",
@@ -50,6 +50,9 @@ export default chapter({
         "photon-cartan-split",
         "photon-cartan-split-proof",
         "photon-cartan-split-interpretation",
+        "photon-polarization",
+        "photon-polarization-proof",
+        "photon-polarization-interpretation",
         "photon-vertex-class",
         "photon-vertex-class-proof",
         "photon-gauge-blind-readout",
@@ -63,6 +66,7 @@ export default chapter({
         "photon-filtration-depth-bounds",
         "photon-stopping-depth-upper-bound",
         "photon-stopping-depth",
+        "photon-stopping-depth-proof",
         "photon-wavefront-example",
       ],
     }),

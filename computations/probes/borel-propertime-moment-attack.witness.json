@@ -1,103 +1,103 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T07:33:59.591897+00:00",
-  "commitSha": "8caaf3a73055a704de0a178b562bfda3f12ccce5",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:44:33.054950+00:00",
+  "commitSha": "1ac8f40324822557babb3fe5e9b068dde06da249",
   "assertions": [
     {
       "name": "moment_identity_gamma",
-      "computed": "0",
-      "expected": "0",
+      "computed": true,
+      "expected": true,
       "passed": true,
       "tolerance": 0,
       "source": "∫₀^∞ sⁿ e^(−s) ds/s − (n−1)! = 0 exactly (sympy), n = 1..8: the keystone-forced normalizer N(n) = (n−1)! (KeystoneBridgeC1Binding, proved n·N(n) = n!) IS the n-th moment of the unit (c = 1) Schwinger kernel e^(−s)·ds/s"
     },
     {
       "name": "n0_divergence_and_shift",
-      "computed": "0",
-      "expected": "0",
+      "computed": true,
+      "expected": true,
       "passed": true,
       "tolerance": 0,
       "source": "∫₀^∞ e^(−s) ds/s = ∞ (the ds/s kernel is an infinite measure at s = 0); the determinacy statement lives on the index-shifted FINITE measure e^(−s)·ds with Stieltjes moments m_k = k! = N(k+1) (verified exactly k = 0..7)"
     },
     {
       "name": "carleman_determinate",
-      "computed": "0",
-      "expected": "0",
+      "computed": true,
+      "expected": true,
       "passed": true,
       "tolerance": 0,
       "source": "Carleman for the Stieltjes problem of {k!}: exact Stirling limit lim (k!)^(1/(2k))/√k = e^(−1/2) (sympy), so terms (k!)^(−1/(2k)) ~ √(e/k); exact minorant k! ≤ k^(2k) (verified k = 1..200) gives (k!)^(−1/(2k)) ≥ 1/k and Σ 1/k = ∞ ⇒ Σ (k!)^(−1/(2k)) = ∞: Carleman holds, the moment problem is DETERMINATE — e^(−s)·ds is the UNIQUE positive measure on (0,∞) with moments {k!}"
     },
     {
       "name": "hankel_positive",
-      "computed": "0",
-      "expected": "0",
+      "computed": true,
+      "expected": true,
       "passed": true,
       "tolerance": 0,
       "source": "det[(i+j)!] > 0 and det[(i+j+1)!] > 0 for sizes 1..6 (exact integers): {k!} satisfies the Stieltjes positive-definiteness consistent with the unique representing measure e^(−s)·ds"
     },
     {
       "name": "unit_forced_c_eq_1",
-      "computed": "0",
-      "expected": "0",
+      "computed": true,
+      "expected": true,
       "passed": true,
       "tolerance": 0,
       "source": "with kernel c·e^(−s)·ds/s the moments are c·(n−1)!; the PROVED KeystoneBridgeC1Binding identity n·N(n) = n! forces c = 1 exactly (unique sympy solution, n = 1..8); c = 1/2 fails for every n — conditional on the identification, the Schwinger unit is pinned (r2core §5 distinguisher, re-verified)"
     },
     {
       "name": "binding_positivity_status",
-      "computed": "0",
-      "expected": "0",
+      "computed": true,
+      "expected": true,
       "passed": true,
       "tolerance": 0,
       "source": "binding-side status: (i) I(n) > 0 exact to n = 41 (Lean-proved involutionNumber_pos); (ii) the normalized C1 carrier b_n = I(n)/n! is NOT log-convex (b_2² = 1 > b_1·b_3 = 2/3; violations at m = 2..6,…) — {b_n} is NOT itself a Stieltjes moment sequence, so the reduction's positive-measure hypothesis concerns the RESUMMATION KERNEL, not the carrier coefficients; (iii) the raw periods B_n = I(n)/n ARE log-convex for 2 ≤ n ≤ 39 — the necessary Stieltjes condition PASSES for the raw series (status datum, NOT a representability proof)"
     },
     {
       "name": "bar_covariance_weight",
-      "computed": "0",
-      "expected": "0",
+      "computed": true,
+      "expected": true,
       "passed": true,
       "tolerance": 0,
       "source": "[k]_{q⁻¹} = q^(1−k)·[k]_q exactly (k = 1..8) ⇒ N_{q⁻¹}(n) = q^(−(n−1)(n−2)/2)·N_q(n) exactly (n = 1..8; weight nontrivial for every n ≥ 3): the one-sided q-Borel normalizer is bar-COVARIANT while loop proper time (s real) is bar-INVARIANT — FALSIFIER FIRES for the identification with the unbalanced kernel at q ≠ 1 (scope-(a): the stated unbalanced form only; trivial at q = 1)"
     },
     {
       "name": "balanced_bar_invariant",
-      "computed": "0",
-      "expected": "0",
+      "computed": true,
+      "expected": true,
       "passed": true,
       "tolerance": 0,
       "source": "N_q^bal(n) = q^(−(n−1)(n−2)/4)·[n−1]_q! satisfies N^bal_{q⁻¹} = N^bal_q exactly (n = 1..8) — the balanced (BalancedQuantumTwist) convention restores bar-invariance; the identification survives iff the conjecture's kernel is read balanced (the exact bar-projection caveat)"
     },
     {
       "name": "subleading_pattern_mismatch",
-      "computed": "0",
-      "expected": "0",
+      "computed": true,
+      "expected": true,
       "passed": true,
       "tolerance": 0,
       "source": "exact per-moment corrections: unbalanced q-Borel 1 + (q−1)(n−1)(n−2)/4 + O² (QUADRATIC in n); balanced 1 + 0·(q−1) + O², with h²-coefficient Σ(k²−1)/24 at q = e^h; loop heat-kernel a₁-correction (n−1)!(1 + a₁n/A) (LINEAR in n). Unbalanced matches neither loop q-independence (0) nor curvature (linear) — E1's FAIL reproduced at moment level with exact discrepancy; balanced first-order 0 matches loop q-independence — PASS (unproved); the balanced q²-order Σ(k²−1)/24 is the next-order falsifier target"
     }
   ],
   "allPassed": true,
-  "durationMs": 8664,
+  "durationMs": 24855,
   "computation": "borel-propertime-moment-attack",
   "scriptFile": "borel_propertime_moment_attack_probe.py",
-  "scriptHash": "a8a9057f08c5",
-  "scriptCommitSha": "a4d9906659a83d4afe10bab1ccd55d9d0da1224f",
+  "scriptHash": "3a3988dd0aec",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -158,12 +158,14 @@
     "upstream_witness_hashes": [
       {
         "path": "q-pinning-50-digit.witness.json",
-        "sha256": "8849a28d8b2c648f82d15ad3ea193eedce201c429353c24f394fa18a4cc67837",
-        "size_bytes": 6238,
-        "commitSha": "c3bb19806dc879a984f8f87becd4d586c4099d38",
-        "scriptCommitSha": "d1e8e0dee29ecb44a97a453f1d0d1c73443ca1ef",
-        "computedAt": "2026-08-28T20:47:21.480123+00:00"
+        "sha256": "2614db24633cfa8e1ffddb85b06245a7618947f3a79c5237a6cc02dba823d247",
+        "size_bytes": 6301,
+        "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
+        "scriptCommitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
+        "computedAt": "2026-11-24T09:08:52.109433+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

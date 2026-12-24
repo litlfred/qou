@@ -26,29 +26,6 @@ namespace QOU.Core.KashaevHabiroBridge
 
 open Polynomial Finset QCalculus.HabiroSeries QOU.Core.TarskiSignKashaev
 
-/-- Division-free Dickson identity `C_j(q + qi) = q^j + qi^j` over any `[CommRing S]`
-whenever `q * qi = 1`. -/
-theorem dicksonC_add_of_mul_eq_one {S : Type*} [CommRing S] {q qi : S}
-    (hqi : q * qi = 1) (j : ℕ) :
-    dicksonC (q + qi) j = q ^ j + qi ^ j := by
-  induction j using Nat.strong_induction_on with
-  | _ j ih =>
-    match j, ih with
-    | 0, _ => simp [dicksonC]; ring
-    | 1, _ => simp [dicksonC]
-    | m + 2, ih =>
-      rw [dicksonC_add_two, ih (m + 1) (by omega), ih m (by omega)]
-      linear_combination (q ^ m + qi ^ m) * hqi
-
-/-- Division-free Kashaev norm factor `(1 - q^j)(1 - qi^j) = 2 - C_j(q + qi)` over any
-`[CommRing S]` whenever `q * qi = 1`. -/
-theorem kashaev_factor_of_mul_eq_one {S : Type*} [CommRing S] {q qi : S}
-    (hqi : q * qi = 1) (j : ℕ) :
-    (1 - q ^ j) * (1 - qi ^ j) = 2 - dicksonC (q + qi) j := by
-  rw [dicksonC_add_of_mul_eq_one hqi]
-  have hp : q ^ j * qi ^ j = 1 := by rw [← mul_pow, hqi, one_pow]
-  linear_combination hp
-
 /-- **The bridge (`[CommRing R]`, `[CommRing S]`).** At any root `ζ : S` of `Φ_N` (`N ≠ 0`)
 in any commutative `R`-algebra `S`, the image of `figureEight` equals `kashaevFigureEight`
 evaluated at `ζ + ζ ^ (N - 1)`. -/

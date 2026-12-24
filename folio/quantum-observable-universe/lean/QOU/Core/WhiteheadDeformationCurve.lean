@@ -27,7 +27,9 @@ Gaussian integer of `TwistFillingQuadratic` (`(1+i)((1+2n) + 2n i) = 1 + (4n+1) 
 Volume (Transcendental side, `TwistFillingVolume`): the shapes `z₂, z₄` lie in the
 `D`-orbit of `w = z − 1` and `z₃` in that of `z`, so `Vol = 2D(z) + 2D(z − 1)`.
 
-Pure field algebra; no ℝ, no π. The SnapPy gluing matrix is the input (rectangular form
+Every statement holds in any commutative ring in which the shapes are defined, that is,
+where `z`, `z − 1` and `2 − z` are units; quotients are written with `Ring.inverse`, which is
+the inverse in a field. The SnapPy gluing matrix is the input (rectangular form
 `∏ zⱼ^{aⱼ}(1 − zⱼ)^{bⱼ} = 1`); this file proves the rational parameterisation solves it.
 -/
 
@@ -35,18 +37,18 @@ set_option autoImplicit false
 
 namespace QOU.Core.WhiteheadDeformationCurve
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- The four shapes along the deformation curve. -/
-def z₂ (z : F) : F := 1 / (2 - z)
-def z₃ (z : F) : F := 1 - 1 / z
-def z₄ (z : F) : F := (z - 2) / (z - 1)
+noncomputable def z₂ (z : F) : F := Ring.inverse (2 - z)
+noncomputable def z₃ (z : F) : F := 1 - Ring.inverse z
+noncomputable def z₄ (z : F) : F := (z - 2) * Ring.inverse (z - 1)
 
-/-- Generic point of the curve: `z ∉ {0, 1, 2}`. -/
+/-- Generic point of the curve: `z`, `z - 1` and `2 - z` are units. -/
 structure Generic (z : F) : Prop where
-  h0 : z ≠ 0
-  h1 : z - 1 ≠ 0
-  h2 : 2 - z ≠ 0
+  h0 : IsUnit z
+  h1 : IsUnit (z - 1)
+  h2 : IsUnit (2 - z)
 
 /-- Edge and cusp-0 gluing equations hold identically along the curve. -/
 theorem curve_solves (z : F) (g : Generic z) :
@@ -54,61 +56,75 @@ theorem curve_solves (z : F) (g : Generic z) :
     (1 - z₂ z) * (1 - z₃ z) = z₂ z * z₃ z * (1 - z) * (1 - z₄ z) ∧
     z₄ z * (1 - z₂ z) * (1 - z₃ z) = z₃ z * (1 - z₄ z) ∧
     z₄ z ^ 2 * (1 - z₂ z) ^ 2 = z ^ 2 * z₃ z ^ 2 * (1 - z₄ z) ^ 2 := by
-  have h0 := g.h0; have h1 := g.h1; have h2 := g.h2
-  have h2' : z - 2 ≠ 0 := by intro h; apply h2; linear_combination -h
+  have e0 := Ring.mul_inverse_cancel _ g.h0
+  have e1 := Ring.mul_inverse_cancel _ g.h1
+  have e2 := Ring.mul_inverse_cancel _ g.h2
   unfold z₂ z₃ z₄
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+  generalize Ring.inverse z = a at *
+  generalize Ring.inverse (z - 1) = b at *
+  generalize Ring.inverse (2 - z) = c at *
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · linear_combination (1) * e0 + (a*z) * e1 + (a*b*z) * e2
+  · linear_combination (c*(z - 1)*(b*z - 2*b - 1)) * e0 + (-a*(c*z^2 - 2*c*z + 1)) * e1 +
+    (-a*b*(z - 1)) * e2
+  · linear_combination (-b*z + 2*b + 1) * e0 + (a*(z - 1)) * e1 + (a*b) * e2
+  · linear_combination (-a*b^2*c^2*z^3 + 4*a*b^2*c^2*z^2 - 4*a*b^2*c^2*z + 2*a*b^2*c*z^3 -
+    8*a*b^2*c*z^2 + 8*a*b^2*c*z + a*b^2*z^5 - 6*a*b^2*z^4 + 11*a*b^2*z^3 - 4*a*b^2*z^2 -
+    4*a*b^2*z - 2*a*b*z^4 + 8*a*b*z^3 - 8*a*b*z^2 + a*z^3 - 2*a*z^2 - b^2*c^2*z^2 + 4*b^2*c^2*z
+    - 4*b^2*c^2 + 2*b^2*c*z^2 - 8*b^2*c*z + 8*b^2*c + b^2*z^4 - 4*b^2*z^3 + 3*b^2*z^2 + 4*b^2*z
+    - 4*b^2 - 2*b*z^3 + 4*b*z^2 + z^2) * e0 + (-a^2*z^2*(z - 1)^2*(b*z - 3*b - 1)) * e1 +
+    (-a^2*b^2*z^2*(c*z - 2*c - 2*z + 3)) * e2
 
-/-- Cusp-1 meridian holonomy `z₄(1 − z₃)`. -/
-theorem holonomy_meridian (z : F) (g : Generic z) :
-    z₄ z * (1 - z₃ z) = (z - 2) / (z * (z - 1)) := by
-  have h0 := g.h0; have h1 := g.h1
-  unfold z₃ z₄; field_simp; ring
+/-- Cusp-1 meridian holonomy on the curve. -/
+theorem holonomy_meridian (z : F) (_g : Generic z) :
+    z₄ z * (1 - z₃ z) = (z - 2) * Ring.inverse (z * (z - 1)) := by
+  rw [mul_comm z, Ring.mul_inverse_rev]
+  unfold z₃ z₄
+  ring
 
-/-- Cusp-1 longitude holonomy `z₂(1 − z₃)(1 − z₄) / (z₃(1 − z₁)(1 − z₂))`. -/
+/-- Cusp-1 longitude holonomy on the curve: `l = (z − 1)⁻⁴`. -/
 theorem holonomy_longitude (z : F) (g : Generic z) :
-    z₂ z * (1 - z₃ z) * (1 - z₄ z) / (z₃ z * (1 - z) * (1 - z₂ z)) = 1 / (z - 1) ^ 4 := by
-  have h0 := g.h0; have h1 := g.h1; have h2 := g.h2
-  have h1' : 1 - z ≠ 0 := by intro h; apply h1; linear_combination -h
-  have h3 : 1 - z ≠ 0 := h1'
+    z₂ z * (1 - z₃ z) * (1 - z₄ z) * Ring.inverse (z₃ z * (1 - z) * (1 - z₂ z)) =
+      Ring.inverse ((z - 1) ^ 4) := by
+  have e0 := Ring.mul_inverse_cancel _ g.h0
+  have e1 := Ring.mul_inverse_cancel _ g.h1
+  have e2 := Ring.mul_inverse_cancel _ g.h2
+  have hD : z₃ z * (1 - z) * (1 - z₂ z) =
+      (z - 1) ^ 3 * (Ring.inverse z * Ring.inverse (2 - z)) := by
+    unfold z₂ z₃
+    linear_combination (-(Ring.inverse (2 - z) - 1)*(z - 1)) * e0 + (Ring.inverse z*(z - 1)^2) * e2
+  have hu : IsUnit (z₃ z * (1 - z) * (1 - z₂ z)) := by
+    rw [hD]
+    exact (g.h1.pow 3).mul (g.h0.ringInverse.mul g.h2.ringInverse)
+  rw [eq_comm, Ring.eq_mul_inverse_iff_mul_eq _ _ _ hu, hD, ← Ring.inverse_pow]
   unfold z₂ z₃ z₄
-  rw [div_eq_div_iff]
-  · field_simp; ring
-  · have : (1 : F) - 1 / (2 - z) = (1 - z) / (2 - z) := by field_simp; ring
-    rw [this]
-    have : (1 : F) - 1 / z = (z - 1) / z := by field_simp
-    rw [this]
-    exact mul_ne_zero (mul_ne_zero (div_ne_zero h1 h0) h3) (div_ne_zero h3 h2)
-  · exact pow_ne_zero _ h1
+  generalize Ring.inverse z = a at *
+  generalize Ring.inverse (z - 1) = b at *
+  generalize Ring.inverse (2 - z) = c at *
+  linear_combination (a*c*(b^3*z^2 - 2*b^3*z + b^3 + b^2*z - b^2 + b + 1)) * e1
 
 /-- In `w = z − 1`: the `(1, n)` filling `m · lⁿ = 1` with `n ≥ 0` is
 `w^(4n+1)(w + 1) = w − 1`. -/
-theorem filling_iff (w : F) (hw0 : w ≠ 0) (hw1 : w + 1 ≠ 0) (n : ℕ) :
-    (w - 1) / (w * (w + 1)) * (1 / w ^ 4) ^ n = 1 ↔ w ^ (4 * n + 1) * (w + 1) = w - 1 := by
-  have hp : w ^ (4 * n + 1) ≠ 0 := pow_ne_zero _ hw0
-  rw [one_div, inv_pow, ← pow_mul]
-  constructor
-  · intro h
-    field_simp at h
-    linear_combination -h
-  · intro h
-    field_simp
-    linear_combination -h
+theorem filling_iff (w : F) (hw0 : IsUnit w) (hw1 : IsUnit (w + 1)) (n : ℕ) :
+    (w - 1) * Ring.inverse (w * (w + 1)) * Ring.inverse (w ^ 4) ^ n = 1 ↔
+      w ^ (4 * n + 1) * (w + 1) = w - 1 := by
+  rw [Ring.inverse_pow, mul_right_comm, eq_comm,
+    Ring.eq_mul_inverse_iff_mul_eq _ _ _ (hw0.mul hw1), one_mul,
+    Ring.eq_mul_inverse_iff_mul_eq _ _ _ ((hw0.pow 4).pow n)]
+  constructor <;> intro h <;> linear_combination h
 
 /-- For `n < 0`, write `n = −(k+1)`; then `4n + 1 = −(4k + 3)` and the filling is
 `(w − 1) w^(4k+3) = w + 1`. -/
-theorem filling_iff_neg (w : F) (hw0 : w ≠ 0) (hw1 : w + 1 ≠ 0) (k : ℕ) :
-    (w - 1) / (w * (w + 1)) * (w ^ 4) ^ (k + 1) = 1 ↔ (w - 1) * w ^ (4 * k + 3) = w + 1 := by
-  rw [← pow_mul]
-  have e : 4 * (k + 1) = (4 * k + 3) + 1 := by ring
-  rw [e, pow_succ]
+theorem filling_iff_neg (w : F) (hw0 : IsUnit w) (hw1 : IsUnit (w + 1)) (k : ℕ) :
+    (w - 1) * Ring.inverse (w * (w + 1)) * (w ^ 4) ^ (k + 1) = 1 ↔
+      (w - 1) * w ^ (4 * k + 3) = w + 1 := by
+  rw [mul_right_comm, eq_comm, Ring.eq_mul_inverse_iff_mul_eq _ _ _ (hw0.mul hw1), one_mul]
   constructor
   · intro h
-    field_simp at h
-    linear_combination h
+    refine hw0.mul_left_cancel ?_
+    linear_combination -h
   · intro h
-    field_simp
-    linear_combination h
+    linear_combination -w * h
 
 /-- The complete point `w = i` (`i² = −1`) solves every filling polynomial: it is the
 spurious root, `i^(4n+1) = i` and `i(i + 1) = i − 1`. -/

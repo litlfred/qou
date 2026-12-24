@@ -129,9 +129,9 @@ def main() -> int:
             "bound_geometric": str(bound_via_geometric),
             "bound_exponential": str(bound_via_exponential),
             "ratio_geom_over_exp": str(bound_ratio),
-            "bound_pct": float(bound_via_geometric * 100),
-            "bound_ppm": float(bound_via_geometric * 1e6),
-            "bound_ppb": float(bound_via_geometric * 1e9),
+            "bound_pct": fmt(bound_via_geometric * 100),
+            "bound_ppm": fmt(bound_via_geometric * mp.mpf(10) ** 6),
+            "bound_ppb": fmt(bound_via_geometric * mp.mpf(10) ** 9),
         })
 
     # ── Observed N=0 residual via the single-wrap symbolic form ──
@@ -168,7 +168,9 @@ def main() -> int:
     print("    N |       bound (%) |       bound (ppm) |       bound (ppb)")
     print("  ─────────────────────────────────────────────────────────────")
     for r in bound_rows:
-        print(f"    {r['N']} | {r['bound_pct']:>15.6f} | {r['bound_ppm']:>17.4f} | {r['bound_ppb']:>17.4f}")
+        print(f"    {r['N']} | {mp.nstr(mp.mpf(r['bound_pct']), 8):>15} | "
+              f"{mp.nstr(mp.mpf(r['bound_ppm']), 8):>17} | "
+              f"{mp.nstr(mp.mpf(r['bound_ppb']), 8):>17}")
     print()
     print(f"  Observed N=0 residual (single-wrap Q_β vs CODATA):")
     print(f"    |Q_β^A - Q_β^CODATA|/Q_β^CODATA = {mp.nstr(r_0_observed_rel, 8)}  ({float(r_0_observed_rel*100):.4f}%)")

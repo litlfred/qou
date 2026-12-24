@@ -19,12 +19,11 @@
         },
         "fixes_applied": 1,
         "fix_commit": "(this commit)",
-        "note": "1 bare-URL Ref upgraded with title+author+year form. | PDF verified: Habiro, \"A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres,\" arXiv:math/0605314. Verified.",
+        "note": "1 bare-URL Ref upgraded with title+author+year form. | PDF verified: Habiro, \"A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres,\" arXiv:math/0605314. Verified. | UPDATE 2026-12-22: uploads/habiro2004.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:math/0605314v1); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/habiro2004.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/math/0605314"
         },
-        "local_pdf": "uploads/habiro2004.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "BROKEN SOURCE JOIN: the named file does not exist. DUPLICATE-KEY DEFECT: the ids 'habiro2004' (references.ts:2113) and 'habiro2004' (references.ts:2142) name the SAME work \u2014 identical descriptive fields, identical DOI, identical preprint id \u2014 and the 2004-named id is itself registered with an issue date four years later than its own name implies. The one real source, library/arxiv-math-0605314v1/0605314v1.pdf, is joined in this same slice to 'habiro2004'. DOI CONTRADICTIONS AT SITES: no citation site uses the registered DOI. mass-theory/full-pole-structure-mass-trace.lean:31/104/145/165 and mass-theory/habiro-residue-sum-equivalence.lean:39 attach one DOI; mass-theory/q-beta-q-eq-one-shadow-gate.lean:33, q-beta-radius-of-convergence-gate.lean:36, q-beta-c-k-recursion-from-habiro-q-difference.lean:30 and q-beta-bar-even-kernel-invariant.lean:42 attach a second, different one. Three DOIs, one id. CLAIM CHECK, partially resolvable: mass-theory/full-pole-structure-mass-trace-proof.md:1-6 cites this id for the statement that the Habiro ring is by definition the inverse limit lim_n Z[q]/((q;q)_n). I verified in library/arxiv-math-0605314v1/0605314v1.pdf that its section 1.2 does state Zhat[q] = lim_n Z[q]/((q)_n), so the claim IS present in the cited work \u2014 but that work's own bibliography attributes the construction to the cyclotomic-completions paper, which this corpus registers separately as 'habiro2004cyclotomic' and whose source is present at library/arxiv-math-0209324v1/0209324v1.pdf The citation is supportable but points at the recollection rather than the source.",
