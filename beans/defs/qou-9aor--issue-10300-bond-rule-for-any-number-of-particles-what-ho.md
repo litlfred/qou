@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-23T12:47:00Z
+updated_at: 2026-12-23T00:49:00Z
 parent: qou-5vkl
 ---
 
@@ -70,3 +70,7 @@ Next: KIndependenceNearOne is stated over [Field K]; restate it over an ordered 
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 2026-12-23: local branch ring-followups bf5302345b restates KIndependenceNearOne over an ordered commutative ring (no division: the interval (0, ε) becomes 0 < x ≤ 1 with B x < |r 0|). Waiting on an owner card before a PR. The valuation gaps (item a) are not started.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+2026-12-24: the ring restatement of KIndependenceNearOne is on main (PR #18405, over an ordered commutative ring). Still open: (a) the valuation gaps behind k-independence near q = 1 (exact per-N Hecke character computations), and (b) the N = 5, 6 facts, which are evaluations at the calibrated q₀ and so stay hypotheses.

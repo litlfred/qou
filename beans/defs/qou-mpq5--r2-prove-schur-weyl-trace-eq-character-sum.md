@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T18:33:15Z
-updated_at: 2026-12-23T01:14:00Z
+updated_at: 2026-12-23T00:49:00Z
 parent: qou-59vq
 ---
 
@@ -93,3 +93,7 @@ R2-inst proved for every n, over every field of characteristic zero, q nonzero a
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 The character formula now holds over every commutative ring in which q, the 1 - q^m (m not 0) and the block-separating differences are units (issue #17828). Waits on the owner card with #17815.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Re-measured on main 2026-12-24. Proved: every Markov trace on the Hecke tower is the Ocneanu-weighted sum of seminormal characters, over a commutative ring with generic units (BraidKnotOctonion/HeckeWedderburnDataGeneral.lean, `markovTrace_eq_sum_character`, `markovWedderburnData`); for N = 2 the weights are the two-variable Schur polynomials s_λ(q, q⁻¹)/[2]^n (BraidKnotOctonion/SchurWeylMarkovWeights.lean, `markov_trace_eq_sum_schur`). Still open for this bean: the same identification for every N, i.e. that at z = z_N the Ocneanu weights are dim_q V_λ = s_λ(q^{N-1}, …, q^{1-N}) up to the normalisation, which gives tr over (C^N)^{⊗n} = Σ dim V_λ χ_λ. Stays open.

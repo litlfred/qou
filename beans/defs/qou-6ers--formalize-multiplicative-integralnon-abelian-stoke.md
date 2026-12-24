@@ -2,13 +2,13 @@
 # qou-6ers
 $schema: bean/1.0.0
 title: Formalize multiplicative-integral/non-abelian Stokes for tm_transient_localisation
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T18:18:35Z
-updated_at: 2026-12-23T01:14:00Z
+updated_at: 2026-12-23T00:49:00Z
 parent: qou-c8p8
 ---
 
@@ -47,3 +47,7 @@ On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20,
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 The class `NonAbelianStokes` is restated for smooth data and has the instance `banachStokes` for the units of a real Banach algebra, with the error of the ordered product at most M^2 exp(2M)/n (issue #17866). Waits on an owner card.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Closed with evidence (re-measured on main 2026-12-24): the class `NonAbelianStokes` in folio/quantum-observable-universe/lean/MathlibExt/NonAbelianStokes.lean:217 now asks for the identity only on smooth data (`stokes : ∀ α σ, IsSmoothCell α σ → …`), and it has the instance `banachStokes` for the units of a real Banach algebra in QOU/Transcendental/MathlibExt/StokesInstance.lean:119 (merged with PR #18405). That was the remaining item.

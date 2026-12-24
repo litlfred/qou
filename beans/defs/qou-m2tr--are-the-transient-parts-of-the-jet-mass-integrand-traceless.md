@@ -5,7 +5,7 @@ title: 'Are the transient parts of the jet mass integrand traceless? (conj:desce
 status: in-progress
 type: task
 created_at: 2026-12-04T23:45:00Z
-updated_at: 2026-12-07T14:20:00Z
+updated_at: 2026-12-23T00:49:00Z
 parent: qou-mfx2
 ---
 
@@ -21,3 +21,7 @@ Lawrence–Zagier radial limit does not apply (symmetric two-sided sum). Perturb
 ## 2026-12-07 part 3 (owner 13:58Z: assume the conjecture false; work the higher levels), commit 5b16a6311 on #12881
 
 Lean JetLevelTower: A_N = A_0(1+e)^N; transients telescope; shift-invariant infinite tower = 0. Candidate calculi E (3V0, V2, V0+V2, V1) computed: trivial E only rescales; nontrivial E is a colour walk whose normalised invariants do not settle. Open: owner's choice of E and of the readout (finite level vs normalised vs slot functional).
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Re-checked on main 2026-12-24: the question of which evaluation the conjecture uses was settled by the owner on 2026-12-11 (cards "Habiro cyclotomic evaluation" and "Open PR, restate as prop"). The block is now prop:descended-level-zero (folio/quantum-observable-universe/mass-archimedean-realisation/descended-level-zero.{ts,md}), with Lean ref QOU.Descent.HabiroTransient.even_regular_sum_eq_zero (QOU/LiftingDescent/HabiroTransientVanish.lean:70). No owner card is needed for it. What stays open under this bean: lem:descent step 2 (connection restriction) for noncommutative A, which prop:descended-counted-once records as proved for commutative A only. Draft PR #12881 is still open and predates the 12-11 restatement.
