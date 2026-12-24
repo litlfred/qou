@@ -26,7 +26,7 @@
     "papers/quantum-observable-universe/blocks/def-bundle-initial-conditions",
     "papers/quantum-observable-universe/blocks/def-operational-entropy",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
-    "papers/quantum-observable-universe/blocks/conj-crystal-graph-realization"
+    "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
   "cites": [

@@ -21,7 +21,7 @@ namespace RiemannRoch
 
 /-- The points of the curve with function field `F / k`: the normalised discrete valuations of `F`
 that are trivial on `k` (with the value `0` at `0`, which carries no information). -/
-def curvePoints (k F : Type*) [Field k] [Field F] [Algebra k F] : Set (F → ℤ) :=
+def curvePoints (k F : Type*) [CommRing k] [IsDomain k] [Field F] [Algebra k F] : Set (F → ℤ) :=
   {ν | IsNormVal ν ∧ ν 0 = 0 ∧ ∀ c : k, c ≠ 0 → ν (algebraMap k F c) = 0}
 
 /-- `ν` is a **Weierstrass point** of a curve of genus `g`: some nonconstant function has its only

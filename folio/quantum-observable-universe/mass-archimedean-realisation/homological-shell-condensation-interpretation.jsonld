@@ -12,11 +12,12 @@
   ],
   "label": "rem:homological-shell-condensation-interpretation",
   "kind": "remark",
-  "title": "Condensation terminology, conditional categorical-neutrality, and supporting evidence",
+  "title": "Condensation terminology, the categorical-neutrality conjecture, and the state of the evidence",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-homological-shell-condensation",
     "papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells",
-    "papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split"
+    "papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split",
+    "papers/quantum-observable-universe/blocks/cor-hecke-length-limit-page-vanishing"
   ],
   "foreshadows": [
     "papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells"

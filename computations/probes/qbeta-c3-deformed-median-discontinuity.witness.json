@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T07:15:40.682550+00:00",
-  "commitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "computedAt": "2026-12-24T16:25:11.378170+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "onray_reproduces_committed_resummation",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 266,
   "computation": "qbeta-c3-deformed-median-discontinuity",
   "scriptFile": "qbeta_c3_deformed_median_discontinuity_probe.py",
-  "scriptHash": "d8f183e3b817",
-  "scriptCommitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "scriptHash": "78c43ddc2efd",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,7 +39,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -56,5 +57,8 @@
     "tower_stokes_magnitude_anchor_blind": "0.65605696",
     "anchor_invariance_prune": "Lean-proved QOU.QBeta.SRigidity.no_anchor_invariant_realizes_swing (sorry-free): any anchor-invariant datum g(datum) with datum constant across anchors cannot equal an S that swings. The deformed tower + its Stokes constant are anchor-blind (proton-extracted, blind to 7.9e-9), hence excluded as the swing carrier.",
     "verdict": "DEFORMED MEDIAN RESUMMATION IS ANCHOR-BLIND (try-1 settled, directly). On-ray reproduces the committed 0.0585 |S|-scale; lateral sums around the physical ray give |S_+−S_−|≈0 — the physical resummation is single-valued (no Stokes jump), now DIRECTLY computed, not inferred. The tower's across-singularity Stokes magnitude is a fixed anchor-blind number. Excluded as the swing carrier by the Lean-proved no_anchor_invariant_realizes_swing. The swing is the 1/u³ inversion of a smooth N_odd (BarOddLadderShape); geometric origin (Im 𝔙_q→N_odd) is the open capstone — not a resummation, not a fixed knot's CS. No c_k; no fit."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates C3 deformed median discontinuity at canonical proton anchor q_at(50)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

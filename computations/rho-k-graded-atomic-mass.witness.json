@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T10:51:41.451745+00:00",
-  "commitSha": "ee095c0256a99d8304ec19ea3474cbeb85a63a5c",
+  "computedAt": "2026-12-24T16:07:22.630699+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "single_gen_mean_abs_err_pct",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 183,
   "computation": "rho-k-graded-atomic-mass",
   "scriptFile": "rho_k_graded_atomic_mass.py",
-  "scriptHash": "4321dd8f7b65",
-  "scriptCommitSha": "ee095c0256a99d8304ec19ea3474cbeb85a63a5c",
+  "scriptHash": "726f88d1ac02",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,7 +39,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -218,5 +219,8 @@
   },
   "caveats": [
     "h3_weights_legacy: atom_per_generator_volumes weights per-generator V-hats with H_3 Wedderburn weights for A>=2 (DeprecationWarning intentionally NOT suppressed); the correct H_{3A} weights are the pyhecke/atom.py Tier-2 fix (dedicated PR per docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md §7). The 0.18-0.3% single-gen accuracy here is measured WITH the published-table (H_3) weights — the same convention as the prop's Table 1; re-baseline when the Tier-2 fix lands."
-  ]
+  ],
+  "q0Anchor": "muon",
+  "q0AnchorReason": "reads LO proton and neutron masses from canonical_mass facade (muon-anchored)",
+  "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"
 }
