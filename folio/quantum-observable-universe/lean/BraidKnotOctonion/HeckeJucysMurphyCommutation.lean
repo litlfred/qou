@@ -57,14 +57,14 @@ Refs:
 
 namespace QOU.BraidKnot.Hecke
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R}
 
 /-! ## The two exchange relations -/
 
 /-- **`σᵢ L_{i+1} = h L_{i+1} + Lᵢ σᵢ`**, with `h = q − q⁻¹`.  One application of the Hecke
 relation `σᵢ² = hσᵢ + 1` to the leading `σᵢ·σᵢ`. -/
 theorem sigma_mul_jm_succ (H : HeckeGenerators R A q) (i : ℕ) :
-    H.σ i * jmRaw H (i + 1) = (q - q⁻¹) • jmRaw H (i + 1) + jmRaw H i * H.σ i := by
+    H.σ i * jmRaw H (i + 1) = (q - Ring.inverse q) • jmRaw H (i + 1) + jmRaw H i * H.σ i := by
   rw [jmRaw_succ,
     show H.σ i * (H.σ i * jmRaw H i * H.σ i) = (H.σ i * H.σ i) * jmRaw H i * H.σ i from by
       noncomm_ring,
@@ -73,7 +73,7 @@ theorem sigma_mul_jm_succ (H : HeckeGenerators R A q) (i : ℕ) :
 
 /-- **`L_{i+1} σᵢ = h L_{i+1} + σᵢ Lᵢ`** — the mirror relation, from the trailing `σᵢ·σᵢ`. -/
 theorem jm_succ_mul_sigma (H : HeckeGenerators R A q) (i : ℕ) :
-    jmRaw H (i + 1) * H.σ i = (q - q⁻¹) • jmRaw H (i + 1) + H.σ i * jmRaw H i := by
+    jmRaw H (i + 1) * H.σ i = (q - Ring.inverse q) • jmRaw H (i + 1) + H.σ i * jmRaw H i := by
   rw [jmRaw_succ,
     show H.σ i * jmRaw H i * H.σ i * H.σ i = H.σ i * jmRaw H i * (H.σ i * H.σ i) from by
       noncomm_ring,
@@ -96,7 +96,7 @@ theorem sigma_comm_add (H : HeckeGenerators R A q) (i : ℕ) :
     H.σ i * (jmRaw H i + jmRaw H (i + 1)) = (jmRaw H i + jmRaw H (i + 1)) * H.σ i := by
   have h1 := sigma_mul_jm_succ H i
   have h2 := jm_succ_mul_sigma H i
-  have hσL : H.σ i * jmRaw H i = jmRaw H (i + 1) * H.σ i - (q - q⁻¹) • jmRaw H (i + 1) := by
+  have hσL : H.σ i * jmRaw H i = jmRaw H (i + 1) * H.σ i - (q - Ring.inverse q) • jmRaw H (i + 1) := by
     rw [h2]; abel
   rw [mul_add, add_mul, hσL, h1]
   abel
@@ -110,16 +110,16 @@ theorem sigma_mul_jm_prod (H : HeckeGenerators R A q) (i : ℕ) :
     H.σ i * (jmRaw H i * jmRaw H (i + 1)) = (jmRaw H (i + 1) * jmRaw H i) * H.σ i := by
   have h1 := sigma_mul_jm_succ H i
   have h2 := jm_succ_mul_sigma H i
-  have hσL : H.σ i * jmRaw H i = jmRaw H (i + 1) * H.σ i - (q - q⁻¹) • jmRaw H (i + 1) := by
+  have hσL : H.σ i * jmRaw H i = jmRaw H (i + 1) * H.σ i - (q - Ring.inverse q) • jmRaw H (i + 1) := by
     rw [h2]; abel
   calc H.σ i * (jmRaw H i * jmRaw H (i + 1))
       = (H.σ i * jmRaw H i) * jmRaw H (i + 1) := by noncomm_ring
-    _ = (jmRaw H (i + 1) * H.σ i - (q - q⁻¹) • jmRaw H (i + 1)) * jmRaw H (i + 1) := by rw [hσL]
+    _ = (jmRaw H (i + 1) * H.σ i - (q - Ring.inverse q) • jmRaw H (i + 1)) * jmRaw H (i + 1) := by rw [hσL]
     _ = jmRaw H (i + 1) * (H.σ i * jmRaw H (i + 1))
-          - (q - q⁻¹) • (jmRaw H (i + 1) * jmRaw H (i + 1)) := by
+          - (q - Ring.inverse q) • (jmRaw H (i + 1) * jmRaw H (i + 1)) := by
         simp [sub_mul, mul_assoc]
-    _ = jmRaw H (i + 1) * ((q - q⁻¹) • jmRaw H (i + 1) + jmRaw H i * H.σ i)
-          - (q - q⁻¹) • (jmRaw H (i + 1) * jmRaw H (i + 1)) := by rw [h1]
+    _ = jmRaw H (i + 1) * ((q - Ring.inverse q) • jmRaw H (i + 1) + jmRaw H i * H.σ i)
+          - (q - Ring.inverse q) • (jmRaw H (i + 1) * jmRaw H (i + 1)) := by rw [h1]
     _ = (jmRaw H (i + 1) * jmRaw H i) * H.σ i := by
         simp [mul_add, mul_smul_comm, mul_assoc]
 

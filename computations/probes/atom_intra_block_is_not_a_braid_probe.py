@@ -81,7 +81,8 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from compound_shift_nf import hm_mp  # noqa: E402

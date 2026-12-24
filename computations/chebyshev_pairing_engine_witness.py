@@ -157,7 +157,10 @@ def main():
         tolerance=mp.nstr(TOL, 2),
         source="module constant TOL, declared before any result is computed",
     )
-    out = builder.save()
+    out = builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact algebraic Chebyshev pairing engine identities in H_2(q); no numeric q0 evaluation",
+    })
     print(f"all_ok = {all_ok}")
     for r in per_q:
         print(f"  q={r['q']:>8}  max_resid={r['max_residual']}  "

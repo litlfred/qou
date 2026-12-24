@@ -21,7 +21,8 @@ spec = importlib.util.spec_from_file_location(
     "edge", HERE.parent / "edge_isospin_channels" / "edge_isospin_channel_probe.py")
 edge = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(edge)
-mp.mp.dps = 80
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(80, mp.mp.dps))
 V, wm, ktrace = edge.V, edge.word_matrix, edge.ktrace
 N_STR = 6
 LMAX = int(os.environ.get("LMAX", "10"))

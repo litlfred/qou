@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-16T07:35:45.695530+00:00",
-  "commitSha": "d39d3fa677e7ec8e9743da91296973a07994eac1",
+  "computedAt": "2026-12-24T14:49:25.405413+00:00",
+  "commitSha": "573973e83654f50e4994968afa98ed1a7e393b58",
   "assertions": [
     {
       "name": "H4_relations_at_q0_below_1e-30",
@@ -13,23 +13,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 61,
   "computation": "gg-four-strand-pure-gap-12-17",
   "scriptFile": "gg_four_strand_pure_gap_12_17_probe.py",
-  "scriptHash": "9bae5a8942e2",
-  "scriptCommitSha": "d39d3fa677e7ec8e9743da91296973a07994eac1",
+  "scriptHash": "31d30893d27a",
+  "scriptCommitSha": "573973e83654f50e4994968afa98ed1a7e393b58",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -41,7 +43,7 @@
   "q0AnchorReason": "via h2_one_rule (cf.Q, proton pin)",
   "description": "PROBE (bean qou-a1hh, amendment 6): pure gg words of length 12-17 at q0 on 4 strands. Scope (a); nothing wired.",
   "weight_family": "markov_y_lambda_convention_D",
-  "relations_err_q0": "9.7575e-41",
+  "relations_err_q0": "4.6927e-61",
   "shortest_failing_length_found_12_17": null,
   "results": {
     "G1": {
@@ -90,5 +92,6 @@
         "argmin": "V1.B0.V1.B0.V0.B0.V0.V0.B0.V1.V0.V0.B0.B0.V1.B0.V0"
       }
     }
-  }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

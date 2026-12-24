@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T17:55:20.287478+00:00",
-  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T15:10:08.383732+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "unit_circle_canonical_basis_hypothesis_falsified",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 149,
+  "durationMs": 2400,
   "computation": "bring-zero-mode-bloch-hunt",
   "scriptFile": "bring_zero_mode_bloch_hunt.py",
-  "scriptHash": "fd79d93da7a3",
-  "scriptCommitSha": "a574ae159901881acad83aadea5fbdbe653e87d8",
+  "scriptHash": "385558c4186d",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -177,5 +175,7 @@
   },
   "caveats": [
     "NEGATIVE result. Three follow-up directions: (i) extend to z off the unit circle (D = Im(Li_2) + arg(1-z)·log|z|; candidate algebraic numbers from Bring's resolvent quintic); (ii) extend basis to higher denominators n ∈ {60, 90, 120, ...} or to algebraic combinations beyond integer coefficients; (iii) accept that the canonical identification requires a non-standard Bloch group (relative / motivic), as the em-coupling-bring-zero-mode.md docstring suggests with 'cosimplicial/Yekutieli triple structure'."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Bring's curve zero-mode Bloch-Wigner dilogarithm hunt; no q0 dependence"
 }

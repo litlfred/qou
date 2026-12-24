@@ -11,7 +11,7 @@ Companions (Lean 4, 0 sorry, [Group G] / [CommRing R] + R^x):
   2. QOU/BraidsAndKnots/LayeredFlipPtolemyStokes.lean
 
 STRICT PRECISION & CALIBRATION DISCIPLINE:
-  - Physical proton pin ONLY: q_0^(p) = q_at(95) (working precision mp.dps = 105,
+  - Physical proton pin ONLY: q_0^(p) = q_at(95) (working precision 105 dps,
     serialized at OUTPUT_DPS = 80 decimal digits; +25 guard digits).
   - ZERO float64: no float(...), no math.*, no numpy, no SnapPy float values anywhere.
     Every algebraic shape root, Bloch-Wigner dilogarithm volume, Hoefsmit V_{(2,1)}
@@ -178,8 +178,8 @@ def exact_stationary_farey_shapes(kind: str):
         # Exact Groebner polynomial for RRRRL: z^6 + 14*z^4 + 120*z^2 + 4 = 0
         # Geometric hyperbolic branch: Re(z) < 0, Im(z) > 2
         # the unique root with Re < 0 and Im > 2, exact (CRootOf isolating region)
-        zv = next(v for v in (r.approx() for r in roots([1, 0, 14, 0, 120, 0, 4]))
-                  if mp.re(v) < 0 and mp.im(v) > 2)
+        zv = next(r for r in roots([1, 0, 14, 0, 120, 0, 4])
+                  if (lambda v: mp.re(v) < 0 and mp.im(v) > 2)(r.approx(10))).approx()
         yv = (-3 * zv**4 - 11 * zv**2 + 106) / mp.mpf(151)
         xv = (-4 * zv**5 - 65 * zv**3 - 513 * zv) / mp.mpf(151)
         (x1, y1, z1), shapes = step_farey_with_shape("RRRRL", xv, yv, zv)
@@ -189,8 +189,8 @@ def exact_stationary_farey_shapes(kind: str):
         # Exact Groebner polynomial for RRLRL: z^4 - z^3 + 2*z^2 + 4*z + 8 = 0
         # Geometric hyperbolic branch: Re(z) > 1, Im(z) > 1
         # the unique root with Re > 1 and Im > 1, exact (CRootOf isolating region)
-        zv = next(v for v in (r.approx() for r in roots([1, -1, 2, 4, 8]))
-                  if mp.re(v) > 1 and mp.im(v) > 1)
+        zv = next(r for r in roots([1, -1, 2, 4, 8])
+                  if (lambda v: mp.re(v) > 1 and mp.im(v) > 1)(r.approx(10))).approx()
         # Check Im(z) != 0 and solve 56*y^2 = -5*z^6 + 5*z^5 - 17*z^4 - 13*z^3 - 26*z^2
         ysq = (-5 * zv**6 + 5 * zv**5 - 17 * zv**4 - 13 * zv**3 - 26 * zv**2) / mp.mpf(56)
         yv_cand = mp.sqrt(ysq)
@@ -798,7 +798,7 @@ def main() -> int:
         start_time=t0,
     )
     builder.set_description(
-        "80-dps proton-pinned evaluation (working mp.dps = 105, zero float64, zero free parameters) "
+        "80-dps proton-pinned evaluation (working precision 105 dps, zero float64, zero free parameters) "
         "of step-by-step layered Whitehead/Ptolemy flip tetrahedron shapes & Bloch-Wigner volumes "
         "(T_{2,3}, 4_1, 5_2, B_3, e, mu, tau) and non-abelian Yekutieli Stokes holonomy & quadratic "
         "Frobenius curvature ||Omega_2||_F^2 on H_3(q_0^(p)) V_{(2,1)} and Bring's 24-pentagon Cayley map."
