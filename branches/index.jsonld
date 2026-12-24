@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-6o5ijh/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
+      },
+      "slug": "claude-project-thread-6o5ijh",
+      "branch": "claude/project-thread-6o5ijh",
+      "commit": "2557f412e2c1f2ad61a49cdf6edb8d5b5a10418d",
+      "builtAt": "2026-12-24T01:37:03Z",
+      "pr": 18579,
+      "title": "Seven results over a commutative ring, and reasons for the files that keep a field"
+    },
+    {
       "@id": "./claude-homological-shell-evidence/",
       "@type": [
         "prov:Entity",
