@@ -9208,6 +9208,9 @@ import QOU.Transcendental.MathlibExt.BasicForms
 import QOU.Transcendental.MathlibExt.BasicFormsDimension
 import QOU.Transcendental.MathlibExt.BasicInvariants
 import QOU.Transcendental.MathlibExt.BasicMapNaturality
+import QOU.Transcendental.MathlibExt.ChartInduction.Embedded
+import QOU.Transcendental.MathlibExt.ChartInduction.Manifold
+import QOU.Transcendental.MathlibExt.ChartInduction.SmallBall
 import QOU.Transcendental.MathlibExt.SmoothVectors
 import QOU.Transcendental.MathlibExt.SmoothVectorsDense
 import QOU.Transcendental.MathlibExt.SmoothVectorsQuadratic
@@ -9322,6 +9325,7 @@ import QOU.Transcendental.MathlibExt.Smearing.SimplicialVolume
 import QOU.Transcendental.MathlibExt.Smearing.SmearedCycle
 import QOU.Transcendental.MathlibExt.Smearing.Unimodular
 import QOU.Transcendental.MathlibExt.CompactConnected
+import QOU.Transcendental.MathlibExt.ConvexSublevel
 import QOU.Transcendental.MathlibExt.CuspRank
 import QOU.Transcendental.MathlibExt.CuspSmearing.Compare
 import QOU.Transcendental.MathlibExt.CuspSmearing.Covolume
@@ -9814,6 +9818,18 @@ import QOU.Transcendental.OperatorAlgebra.HaploidAetherQSystem
 import QOU.Transcendental.OperatorAlgebra.HaploidAetherQSystemUqRep
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepScalar
 import QOU.Transcendental.MathlibExt.KZHolonomy.LinearODE.IsFundSolScalar
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.AnalyticChart
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.Degree
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.FibreCharts
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.FiniteOrder
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.Formula
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.Glue
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.LocalForm
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.PiecesEuler
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.PowerForm
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.PreimagePieces
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.RealStructure
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.RootPieces
 import QOU.Transcendental.MathlibExt.TaylorRemainderHalf
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepScalarExp
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepScalarExpRight
