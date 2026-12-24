@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/content-block-review.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-289na0",
+    "sha": "64f383274a752467f4f78f502a670f663ae3ad8d",
+    "pr": "claude/project-thread-289na0",
+    "run": "51476456029"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/content-block-review",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "content-block-review",
+      "title": "Content Block Review (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `content-block-review` skill: review content blocks for structure, Lean rules, cross-references, status and naming. Holds only the checks and severities qou adds: the three-way result status, the model rules and the `QOU.*` namespace.",
+      "instructionsPath": "skills/local/content-block-review.md",
+      "instructionLines": 46,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

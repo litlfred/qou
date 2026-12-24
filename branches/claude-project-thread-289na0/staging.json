@@ -1,0 +1,18 @@
+{
+  "branch": "claude/project-thread-289na0",
+  "sha": "64f3832",
+  "built": "2026-12-24T02:09:54Z (built locally by an agent)",
+  "pr": "18597",
+  "prUrl": "https://github.com/litlfred/qou/pull/18597",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/project-thread-289na0",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/64f383274a752467f4f78f502a670f663ae3ad8d",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/beans/qou-hvfr/index.html"
+  ]
+}

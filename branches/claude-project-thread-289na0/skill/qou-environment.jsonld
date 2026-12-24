@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-environment.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-289na0",
+    "sha": "64f383274a752467f4f78f502a670f663ae3ad8d",
+    "pr": "claude/project-thread-289na0",
+    "run": "51476456029"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-environment",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-environment",
+      "title": "QOU environment: MCP, Lean setup and caches",
+      "description": "\"Starting MCP servers on demand, Lean setup, the local Mathlib cache and the lake-cache restore recipe with its measurements, the retired remote MCP server, and the session-start hook.\"",
+      "instructionsPath": "skills/local/qou-environment.md",
+      "instructionLines": 545,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

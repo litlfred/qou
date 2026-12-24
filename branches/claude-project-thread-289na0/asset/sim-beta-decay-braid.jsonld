@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-beta-decay-braid.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-289na0",
+    "sha": "64f383274a752467f4f78f502a670f663ae3ad8d",
+    "pr": "claude/project-thread-289na0",
+    "run": "51476456029"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-beta-decay-braid",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-beta-decay-braid",
+      "path": "simulators/beta_decay_braid.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

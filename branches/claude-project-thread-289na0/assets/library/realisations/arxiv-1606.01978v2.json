@@ -1,0 +1,918 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1606.01978v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1606.01978v2#lemma:2.16",
+   "kind": "lemma",
+   "number": "2.16",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedPBWCrystal.moveA2",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
+      "line": 44
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedPBWCrystal",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2",
+     "description": {
+      "layer": "L2",
+      "text": "SST Lemma 2.16(ii), positional form.  Word `(i,j,i)` with roots `(α, α+α', α')` and Lusztig\ndatum `(a,b,c)` goes to word `(j,i,j)` with roots `(α', α+α', α)`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedPBWCrystal.moveA2_involutive",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
+      "line": 50
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedPBWCrystal",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_involutive",
+     "description": {
+      "layer": "L2",
+      "text": "The `A₂` transition map is an involution (the two words play symmetric roles).\n\nProved in part. Missing: that the map relates the Lusztig data of the two words."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedPBWCrystal.moveA2_weight",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
+      "line": 64
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedPBWCrystal",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_weight",
+     "description": {
+      "layer": "L2",
+      "text": "The transition map preserves the weight: the `α`-content `a + b` and the `α'`-content `b + c`.\n\nProved in part. Missing: that the map relates the Lusztig data of the two words."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.A1A1.isCrystalPair",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeA1A1.lean",
+      "line": 236
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.TypeA1A1",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA1A1/QuantumWeight.PBWCrystal.A1A1.isCrystalPair",
+     "description": {
+      "layer": "L2",
+      "text": "**Salisbury–Schultze–Tingley, Lemma 2.16(1)**, for `sl₂ × sl₂`. Let `K` be a commutative ring, `q` a unit of `K`, and\n`S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃₁`, `f̃₂` be Kashiwara's operators on `U_q^-(sl₂ × sl₂)`. Then the PBW\nbasis of each of the two reduced words spans `L(∞)` over `S`; its classes modulo `q L(∞)` are the elements\nof `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)` agree at each root.\n\nProved in part. Missing: the last sentence, on a braid move inside a longer reduced word."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.Lusztig.move_two",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/LusztigAction.lean",
+      "line": 286
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.LusztigAction",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_two",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.16, last sentence, 2-term move**, in types `A` to `F`: in any word, the data of two adjacent commuting letters\nare exchanged with the letters, and the other data do not change.\nthat the classes of the PBW monomials are the elements of `B(∞)`; for this see `Saito`)"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.Lusztig.move_three",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/LusztigAction.lean",
+      "line": 299
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.LusztigAction",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_three",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.16, last sentence, 3-term move**, in types `A` to `F`, with the formulas of the paper: if `(c₁, c₁₂, c₂)`\nare the data at three letters `i, j, i` of a word, those at `j, i, j` are `(c₂', c₁₂', c₁')`, and the other data do not\nchange.\nthat the classes of the PBW monomials are the elements of `B(∞)`; for this see `Saito`)"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.lemma_2_16_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/RankTwo.lean",
+      "line": 33
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.RankTwo",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_16_1",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.16(1)**, `𝔤 = sl₂ × sl₂`: the two Lusztig data of `b` agree at each root.\nsentence, on a braid move inside a longer reduced word, is in `LusztigAction`)"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.lemma_2_16_2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/RankTwo.lean",
+      "line": 43
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.RankTwo",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_16_2",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.16(2)**, `𝔤 = sl₃`, with the formulas of the paper.\nsentence, on a braid move inside a longer reduced word, is in `LusztigAction`)"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_two",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/Saito.lean",
+      "line": 586
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.Saito",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.Saito/QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_two",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.16, 2-term move**, for a reduced word of the longest element in types `A` to `F`: the data of two adjacent commuting letters\nare exchanged, and no other label changes.\n\nProved in part. Missing: the type `G`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_three",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/Saito.lean",
+      "line": 596
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.Saito",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.Saito/QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_three",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.16, 3-term move**, for a reduced word of the longest element in types `A` to `F`, with the formulas of the paper: the labels\n`(c₁, c₁₂, c₂)` of three letters `i, j, i` with a simple bond become `(c₂', c₁₂', c₁')` on `j, i, j`, and no other label changes.\n\nProved in part. Missing: the type `G`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.A2.isCrystalPair",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeA2.lean",
+      "line": 707
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.TypeA2",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA2/QuantumWeight.PBWCrystal.A2.isCrystalPair",
+     "description": {
+      "layer": "L2",
+      "text": "**Salisbury–Schultze–Tingley, Lemma 2.16(2)** (Lusztig), for `sl₃`. Let `K` be a commutative ring, `q` a unit of\n`K`, and `S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃₁`, `f̃₂` be Kashiwara's operators on\n`U_q^-(sl₃)`. Then the PBW basis of each of the two reduced words spans `L(∞)` over `S`; its classes\nmodulo `q L(∞)` are the elements of `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)`\nare related by `M`.\n\nProved in part. Missing: the last sentence, on a braid move inside a longer reduced word."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "16-19",
+   "section": "Bracketing rules in rank 2",
+   "excerpt": {
+    "text": "Rank-2 change of reduced word for Lusztig data of b ∈ B(∞): for sl2×sl2 the two data agree (order reversed); for sl3 they are related by the piecewise-linear tropical Plücker (min) formula. Quoted from Lusztig [14, §2.1].",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1606.01978v2#lemma:2.17",
+   "kind": "lemma",
+   "number": "2.17",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedPBWCrystal.moveB2",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
+      "line": 107
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedPBWCrystal",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2",
+     "description": {
+      "layer": "L2",
+      "text": "SST Lemma 2.17 (Berenstein–Zelevinsky Thm 3.1).  Input: data `(c₁, c₁₂, c₁₂₂, c₂)` on the word\n`(1,2,1,2)` (roots `α₁, α₁+α₂, α₁+2α₂, α₂`).  Output, positional on `(2,1,2,1)` (roots\n`α₂, α₁+2α₂, α₁+α₂, α₁`)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedPBWCrystal.moveB2_weight",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
+      "line": 116
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedPBWCrystal",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2_weight",
+     "description": {
+      "layer": "L2",
+      "text": "The `B₂` transition map preserves the weight `x α₁ + y α₂`.\n\nProved in part. Missing: that the map relates the Lusztig data of the two words."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.Lusztig.move_four",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/LusztigAction.lean",
+      "line": 318
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.LusztigAction",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_four",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.17, last sentence, 4-term move**, in types `B`, `C`, `F`, with the formulas of the paper: let `i` be the long\nend of a double bond and `j` the short one. If `(c₁, c₁₂, c₁₂₂, c₂)` are the data at four letters `i, j, i, j` of a word, those at\n`j, i, j, i` are `(c₂', c₁₂₂', c₁₂', c₁')`, and the other data do not change.\nthat the classes of the PBW monomials are the elements of `B(∞)`; for this see `Saito`)"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.lemma_2_17",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/RankTwo.lean",
+      "line": 56
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.RankTwo",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_17",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.17**, `𝔤 = B₂` with `α₁` the long root, with the formulas of the paper.\nsentence, on a braid move inside a longer reduced word, is in `LusztigAction`)"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.B2.isCrystalPair",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeB2.lean",
+      "line": 671
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.TypeB2",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeB2/QuantumWeight.PBWCrystal.B2.isCrystalPair",
+     "description": {
+      "layer": "L2",
+      "text": "**Salisbury–Schultze–Tingley, Lemma 2.17** (Berenstein–Zelevinsky, Theorem 3.1). Let `K` be a commutative ring,\n`q` a unit of `K`, and `S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃₁`, `f̃₂` be Kashiwara's operators\non `U_q^-(B₂)`. Then the PBW basis of each of the two reduced words spans `L(∞)` over `S`; its classes\nmodulo `q L(∞)` are the elements of `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)`\nare related by `M`.\n\nProved in part. Missing: the last sentence, on a braid move inside a longer reduced word."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.Lusztig.lemma_2_17_four",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/Saito.lean",
+      "line": 608
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.Saito",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.Saito/QuantumWeight.PBWCrystal.Lusztig.lemma_2_17_four",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.17, 4-term move**, for a reduced word of the longest element in types `B`, `C`, `F`, with the formulas of the paper: let `i` be the\nlong end of a double bond and `j` the short one. The labels `(c₁, c₁₂, c₁₂₂, c₂)` of four letters `i, j, i, j` become `(c₂', c₁₂₂', c₁₂', c₁')` on\n`j, i, j, i`, and no other label changes."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[1, Thm. 3.1]",
+   "pages": "5-9",
+   "section": "PBW bases and enumerations of B() by Kostant partitions",
+   "excerpt": {
+    "text": "For B2 (α1 long), the Lusztig data for the other reduced word is given by an explicit piecewise-linear transition (via quantities π1, π2 defined by min expressions); quoted from [1, Thm. 3.1].",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1606.01978v2#lemma:4.19",
+   "kind": "lemma",
+   "number": "4.19",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedPBWCrystal.f2Bracket",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
+      "line": 74
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedPBWCrystal",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.f2Bracket",
+     "description": {
+      "layer": "L2",
+      "text": "SST Lemma 4.19: `f₂` on `(1,2,1)`-Lusztig data `(c₁, c₁₂, c₂)`.  In the bracket string\n`)^{c₁₂} (^{c₁} )^{c₂}` an `(` stays uncanceled exactly when `c₁ > c₂`; then one `α₁` becomes an\n`α₁+α₂`, otherwise `c₂` goes up by one."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedPBWCrystal.lemma_4_19",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
+      "line": 80
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedPBWCrystal",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.lemma_4_19",
+     "description": {
+      "layer": "L2",
+      "text": "**SST Lemma 4.19.** Bracketing, then the transition map to `(2,1,2)`, adds one to the first\ncoordinate there (where `f₂` is simple, SST Prop. 2.14(i))."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedPBWCrystal.lemma_4_19'",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
+      "line": 95
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedPBWCrystal",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.lemma_4_19'",
+     "description": {
+      "layer": "L2",
+      "text": "Combined with `moveA2_involutive`: `f₂ = M ∘ (+e₁) ∘ M` on `(1,2,1)` data, which is the\nstatement of SST Lemma 4.19."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "16-19",
+   "section": "Bracketing rules in rank 2",
+   "excerpt": {
+    "text": "For sl3 and i = (1,2,1), the crystal operator f2 on an i-Lusztig datum is computed by a bracketing rule on a string of c_{α1+α2} right, c_{α1} left and c_{α2} right brackets.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1606.01978v2#lemma:4.20",
+   "kind": "lemma",
+   "number": "4.20",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedPBWCrystal.f2BracketB2",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
+      "line": 129
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedPBWCrystal",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.f2BracketB2",
+     "description": {
+      "layer": "L2",
+      "text": "SST Lemma 4.20: `f₂` on `(1,2,1,2)` data via `)^{c₁₂} (^{2c₁} )^{2c₁₂₂} (^{c₁₂} )^{c₂}`.\nReading right to left: the `c₁₂` left brackets meet the `c₂` right brackets first, leaving\n`u₄ = max(c₁₂ − c₂, 0)` uncanceled and `max(c₂ − c₁₂, 0) + 2c₁₂₂` right brackets that then meet\nthe `2c₁` left brackets, leaving `u₂ = max(2c₁ − max(c₂ − c₁₂, 0) − 2c₁₂₂, 0)`.\n(i) `u₂ > 0`: `α₁ → α₁+α₂`; (ii) else `u₄ > 0`: `α₁+α₂ → α₁+2α₂`; (iii) else `c₂ + 1`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedPBWCrystal.lemma_4_20",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedPBWCrystal.lean",
+      "line": 138
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedPBWCrystal",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.lemma_4_20",
+     "description": {
+      "layer": "L2",
+      "text": "**SST Lemma 4.20.** For all integer data (so in particular for Lusztig data), the bracketing rule followed by the transition map to\n`(2,1,2,1)` adds one to the first coordinate there (where `f₂` is simple, SST Prop. 2.14(i))."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "16-19",
+   "section": "Bracketing rules in rank 2",
+   "excerpt": {
+    "text": "For B2 (α2 short) and i = (1,2,1,2), f2 on an i-Lusztig datum is computed by a bracketing rule on a five-block bracket string.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1606.01978v2#theorem:2.12",
+   "kind": "theorem",
+   "number": "2.12",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.Lusztig.saito",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/Saito.lean",
+      "line": 475
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.Saito",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.Saito/QuantumWeight.PBWCrystal.Lusztig.saito",
+     "description": {
+      "layer": "L2",
+      "text": "**Saito's theorem.** Let `C` be of finite type without `G₂` (types `A` to `F` and sums), `K` a commutative ring, `q` a unit of `K`, and `S` a\nsubring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃_i` be Kashiwara's operators on `U_q^-(C)` and `w` a reduced word of the longest\nelement. Then the PBW monomials of `w` are linearly independent and span `U_q^-(C)`, their `S`-span is `L(∞)`, and their classes modulo\n`q L(∞)` are the elements of `B(∞)`, each once.\n\nProved in part. Missing: the type `G`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[19]",
+   "pages": "5-9",
+   "section": "PBW bases and enumerations of B() by Kostant partitions",
+   "excerpt": {
+    "text": "For i ∈ R(w0), SpanA(Bi) = L(∞) and Bi + qL(∞) = B(∞).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1606.01978v2#theorem:2.5",
+   "kind": "theorem",
+   "number": "2.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.RootSystem.Papi.papi",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/RootSystem/Papi.lean",
+      "line": 788
+     },
+     "package": "qou",
+     "module": "MathlibExt.RootSystem.Papi",
+     "href": "en/lean/qou/#/m/MathlibExt.RootSystem.Papi/MathlibExt.RootSystem.Papi.papi",
+     "description": {
+      "layer": "L2",
+      "text": "**Papi's theorem.** Let `w₀` be the longest element of the Weyl group of a finite reduced\ncrystallographic root system. For a reduced word `w₀ = s_{i₁} ⋯ s_{i_N}` the order\n`α_{i₁} ≺ s_{i₁} α_{i₂} ≺ ⋯ ≺ s_{i₁} ⋯ s_{i_{N-1}} α_{i_N}` of the positive roots is convex, and\nthis is a bijection from the reduced words of `w₀` to the convex orders of the positive roots.\nRef: [salisbury-schultze-tingley2017] Theorem 2.5; Papi 1994."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[16]",
+   "pages": "4-5",
+   "section": "Reduced expressions and convex orders",
+   "excerpt": {
+    "text": "There is a bijection between R(w0) and convex orders on Φ +: if",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1606.01978v2#theorem:4.5",
+   "kind": "theorem",
+   "number": "4.5",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.Bracketing.theorem_4_5",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/SimplyBraided.lean",
+      "line": 491
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.SimplyBraided",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.SimplyBraided/QuantumWeight.PBWCrystal.Bracketing.theorem_4_5",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 4.5.** Let `w` be a reduced word of the longest element in types `A` to `F` that is simply braided for `i`, and let `c` be labels of the positive\nroots. In `B(∞)`, Kashiwara's operator `f̃_i` maps the class of the PBW monomial of `c` to the class of the PBW monomial that the bracketing rule gives,\nand no other data on `w` have this class.\n\nProved in part. Missing: the type `G`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "11-13",
+   "section": "Simply braided words and bracketing rules",
+   "excerpt": {
+    "text": "Fix i ∈ I and assume i ∈ R(w0) simply braided for i. Then, for any",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1606.01978v2/theorem-4-5.png",
+    "page": 11,
+    "width": 920,
+    "height": 291,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1606.01978v2#proposition:2.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "3-4"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#corollary:2.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3",
+    "pages": "3-4"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#theorem:2.5",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2.5",
+    "pages": "4-5",
+    "lean": [
+     {
+      "name": "MathlibExt.RootSystem.Papi.papi",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.RootSystem.Papi/MathlibExt.RootSystem.Papi.papi"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.6",
+    "pages": "4-5"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.9",
+    "pages": "4-5"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#theorem:2.12",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "2.12",
+    "pages": "5-9",
+    "lean": [
+     {
+      "name": "QuantumWeight.PBWCrystal.Lusztig.saito",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.Saito/QuantumWeight.PBWCrystal.Lusztig.saito"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.15",
+    "pages": "5-9"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.17",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "2.17",
+    "pages": "5-9",
+    "lean": [
+     {
+      "name": "MathlibExt.CitedPBWCrystal.moveB2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.moveB2_weight",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2_weight"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.Lusztig.move_four",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_four"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.lemma_2_17",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_17"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.B2.isCrystalPair",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeB2/QuantumWeight.PBWCrystal.B2.isCrystalPair"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.Lusztig.lemma_2_17_four",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.Saito/QuantumWeight.PBWCrystal.Lusztig.lemma_2_17_four"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.18",
+    "pages": "5-9"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#theorem:4.5",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "4.5",
+    "pages": "11-13",
+    "lean": [
+     {
+      "name": "QuantumWeight.PBWCrystal.Bracketing.theorem_4_5",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.SimplyBraided/QuantumWeight.PBWCrystal.Bracketing.theorem_4_5"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.10",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.12",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#proposition:4.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.15",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.16",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.17",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.12",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.19",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "4.19",
+    "pages": "16-19",
+    "lean": [
+     {
+      "name": "MathlibExt.CitedPBWCrystal.f2Bracket",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.f2Bracket"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.lemma_4_19",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.lemma_4_19"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.lemma_4_19'",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.lemma_4_19'"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.16",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "2.16",
+    "pages": "16-19",
+    "lean": [
+     {
+      "name": "MathlibExt.CitedPBWCrystal.moveA2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.moveA2_involutive",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_involutive"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.moveA2_weight",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_weight"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.A1A1.isCrystalPair",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA1A1/QuantumWeight.PBWCrystal.A1A1.isCrystalPair"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.Lusztig.move_two",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_two"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.Lusztig.move_three",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_three"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.lemma_2_16_1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_16_1"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.lemma_2_16_2",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_16_2"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_two",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.Saito/QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_two"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_three",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.Saito/QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_three"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.A2.isCrystalPair",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA2/QuantumWeight.PBWCrystal.A2.isCrystalPair"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.20",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "4.20",
+    "pages": "16-19",
+    "lean": [
+     {
+      "name": "MathlibExt.CitedPBWCrystal.f2BracketB2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.f2BracketB2"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.lemma_4_20",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.lemma_4_20"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.21",
+    "pages": "16-19"
+   }
+  ],
+  "tally": {
+   "proved": 5,
+   "stated": 2,
+   "none": 13
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/64f383274a752467f4f78f502a670f663ae3ad8d/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/RootSystem",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/64f383274a752467f4f78f502a670f663ae3ad8d/folio/quantum-observable-universe/lean/MathlibExt/RootSystem"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Combinatorial descriptions of the crystal structure on certain PBW bases",
+  "reference": "salisbury-schultze-tingley2017",
+  "authors": [
+   "Ben Salisbury",
+   "Adam Schultze",
+   "Peter Tingley"
+  ],
+  "issued": "2017",
+  "url": "https://arxiv.org/abs/1606.01978"
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1109.1919v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1109.1919v3#proposition:1.7",
+   "kind": "proposition",
+   "number": "1.7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CrossedGroupoid.gauge_equivalence",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CrossedGroupoidDescent.lean",
+      "line": 447
+     },
+     "package": "qou",
+     "module": "MathlibExt.CrossedGroupoidDescent",
+     "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidDescent/MathlibExt.CrossedGroupoid.gauge_equivalence",
+     "description": {
+      "layer": "L2",
+      "text": "**Proposition 1.7**: gauge equivalence is an equivalence relation."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-5",
+   "section": "Introduction",
+   "sectionFile": "sections/sec-001-0-introduction.md",
+   "block": "prop-sec-001-04",
+   "excerpt": {
+    "text": "Let G be a cosimplicial crossed groupoid. The gauge transfor- mations form an equivalence relation on the set Desc(G). We call this relation gauge equivalence. Actually Desc(G) has a lot more struc- ture; see Remark 3.5.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1109.1919v3/proposition-1-7.png",
+    "page": 4,
+    "width": 805,
+    "height": 842,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  },
+  {
+   "claim": "arxiv-1109.1919v3#remark:1.3",
+   "kind": "remark",
+   "number": "1.3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CrossedGroupoid.exists_hom_ofCrossedModule",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CrossedGroupoid.lean",
+      "line": 206
+     },
+     "package": "qou",
+     "module": "MathlibExt.CrossedGroupoid",
+     "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoid/MathlibExt.CrossedGroupoid.exists_hom_ofCrossedModule",
+     "description": {
+      "layer": "L2",
+      "text": "**Yekutieli, Remark 1.3**: a crossed groupoid `G` with a single object `x` is the crossed groupoid of its crossed module\nat `x`: the morphism below is a bijection on objects, on 1-morphisms and on 2-morphisms.\n\nThis is the sentence of the remark on a single object. Its other sentence, that crossed groupoids are the same as strict\n2-groupoids, is terminology in the source and is not formalised here."
+     },
+     "usedBy": [
+      {
+       "label": "prf:ccg-crossed-module-structure",
+       "title": "Proof of the crossed-module structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure-proof.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prf:ccg-crossed-module-structure"
+      },
+      {
+       "label": "lem:ccg-crossed-module-structure",
+       "title": "Crossed-module structure on $(\\\\mathrm{SU}_{q_n}(2), \\\\mathcal{O}_M^{\\\\times})$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#lem:ccg-crossed-module-structure"
+      },
+      {
+       "label": "conj:cosimplicial-crossed-groupoid",
+       "title": "Cosimplicial crossed groupoid",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/cosimplicial-crossed-groupoid.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:cosimplicial-crossed-groupoid"
+      }
+     ]
+    }
+   ],
+   "pages": "1-5",
+   "section": "Introduction",
+   "sectionFile": "sections/sec-001-0-introduction.md",
+   "block": "rem-sec-001-03",
+   "excerpt": {
+    "text": "A crossed groupoid is better known as a strict 2-groupoid, or a crossed module over a groupoid, or a 2-truncated crossed complex; see [Bw]. When Ob(G) is a singleton then G is just a crossed module (or a crossed group). More on this in Remark 3.3. Deﬁnition 1.4. Suppose H = (H1, H2, AdH1↷H2, D) is another crossed groupoid. A morphism of crossed groupoids Φ : G →H is a pair of morphisms of groupoid",
+    "truncated": true,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1109.1919v3/remark-1-3.png",
+    "page": 2,
+    "width": 805,
+    "height": 384,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  },
+  {
+   "claim": "arxiv-1109.1919v3#theorem:0.1",
+   "kind": "theorem",
+   "number": "0.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CrossedGroupoid.descBar_bijective",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CrossedGroupoidEquivalence.lean",
+      "line": 328
+     },
+     "package": "qou",
+     "module": "MathlibExt.CrossedGroupoidEquivalence",
+     "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidEquivalence/MathlibExt.CrossedGroupoid.descBar_bijective",
+     "description": {
+      "layer": "L2",
+      "text": "**Yekutieli, Theorem 2.4 (Theorem 0.1)**: a weak equivalence `Φ : G → H` of cosimplicial crossed groupoids induces a\nbijection between the descent data in `G` and in `H` up to gauge equivalence."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Equivalence",
+   "pages": "1-5",
+   "section": "Introduction",
+   "sectionFile": "sections/sec-001-0-introduction.md",
+   "block": "thm-sec-001-01",
+   "excerpt": {
+    "text": "Let Φ : G →H be a weak equivalence between cosim- plicial crossed groupoids. Then the function Desc(Φ) : Desc(G) →Desc(H) is bijective. The various notions involved are recalled or deﬁned in Section 1. The theorem is repeated as Theorem 2.4 in Section 2, and proved there. Connections with other papers, and several remarks, are in Section 3.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1109.1919v3/theorem-0-1.png",
+    "page": 1,
+    "width": 1013,
+    "height": 778,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1109.1919v3#theorem:0.1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "0.1",
+    "pages": "1-5",
+    "block": "thm-sec-001-01",
+    "lean": [
+     {
+      "name": "MathlibExt.CrossedGroupoid.descBar_bijective",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidEquivalence/MathlibExt.CrossedGroupoid.descBar_bijective"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1109.1919v3#theorem:0.1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "0.1",
+    "pages": "1-5",
+    "block": "thm-sec-001-02",
+    "lean": [
+     {
+      "name": "MathlibExt.CrossedGroupoid.descBar_bijective",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidEquivalence/MathlibExt.CrossedGroupoid.descBar_bijective"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1109.1919v3#proposition:1.7",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "1.7",
+    "pages": "1-5",
+    "block": "prop-sec-001-04",
+    "lean": [
+     {
+      "name": "MathlibExt.CrossedGroupoid.gauge_equivalence",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidDescent/MathlibExt.CrossedGroupoid.gauge_equivalence"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 3
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 10,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lifting-and-descent",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/64f383274a752467f4f78f502a670f663ae3ad8d/folio/quantum-observable-universe/lifting-and-descent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/64f383274a752467f4f78f502a670f663ae3ad8d/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/64f383274a752467f4f78f502a670f663ae3ad8d/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/notation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/64f383274a752467f4f78f502a670f663ae3ad8d/folio/quantum-observable-universe/notation"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Combinatorial Descent Data for Gerbes",
+  "reference": "yekutieli2014-descent",
+  "authors": [
+   "Amnon Yekutieli"
+  ],
+  "issued": "2014",
+  "container": "Journal of Noncommutative Geometry",
+  "url": "https://arxiv.org/abs/1109.1919"
+ }
+}

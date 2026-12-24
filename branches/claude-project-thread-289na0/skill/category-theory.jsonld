@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/category-theory.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-289na0",
+    "sha": "64f383274a752467f4f78f502a670f663ae3ad8d",
+    "pr": "claude/project-thread-289na0",
+    "run": "51476456029"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/category-theory",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "category-theory",
+      "title": "Category Theory Formalization (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `category-theory` skill: diagram chasing, universal properties, functorial translation and whiskering in Lean 4. Holds only the paper's running example, its rule on the parameter q, the PawLei basis and the notation checks.",
+      "instructionsPath": "skills/local/category-theory.md",
+      "instructionLines": 72,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:quantum-quotient-fusion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-quantum-quotient-fusion",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:quantum-quotient-fusion",
+  "kind": "theorem",
+  "title": "Quotients of quantum SL(2) that keep the fundamental comodule simple keep its fusion rule",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quantum-quotient-fusion"
+  ],
+  "cites": [
+    "references/podles1995"
+  ],
+  "tags": [
+    "fusion",
+    "quantum-subgroup",
+    "quantum-group"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.quantum_quotient_fusion",
+  "text": "quantum-quotient-fusion.md",
+  "leanSource": "quantum-quotient-fusion.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-quantum-quotient-fusion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:quantum-quotient-fusion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-quantum-quotient-fusion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:quantum-quotient-fusion">en/quantum-observable-universe/#thm:quantum-quotient-fusion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem I.3.73</span> <strong>Quotients of quantum SL(2) that keep the fundamental comodule simple keep its fusion rule.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R^\times</code>, and let <code class="language-math math-inline">q^4 - 1</code> and <code class="language-math math-inline">q^6 - 1</code> be units of <code class="language-math math-inline">R</code>. Let <code class="language-math math-inline">V</code> be a free <code class="language-math math-inline">R</code>-module with basis <code class="language-math math-inline">e_0, e_1</code>, let <code class="language-math math-inline">\pi \colon \mathcal{O}_q(\mathrm{SU}(2)) \to H</code> be a homomorphism of <code class="language-math math-inline">R</code>-algebras, and let <code class="language-math math-inline">T = \pi(u)</code> be the image of the matrix of generators. The algebra <code class="language-math math-inline">H</code> coacts by</p>
+<pre><code class="language-math math-display">  V \to V \otimes H, \quad e_j \mapsto \sum_i e_i \otimes T_{ij}, \qquad V \otimes V \to V \otimes V \otimes H, \quad e_k \otimes e_l \mapsto \sum_{i,j} e_i \otimes e_j \otimes T_{ik}T_{jl} .</code></pre>
+<p>An endomorphism of <code class="language-math math-inline">V</code> or of <code class="language-math math-inline">V \otimes V</code> for <code class="language-math math-inline">H</code> is an <code class="language-math math-inline">R</code>-linear map that commutes with this coaction. Put <code class="language-math math-inline">v = e_0 \otimes e_1 - q\,e_1 \otimes e_0</code>, and let <code class="language-math math-inline">E</code> be the map <code class="language-math math-inline">V \otimes V \to V \otimes V</code> that sends <code class="language-math math-inline">e_0 \otimes e_1</code> to <code class="language-math math-inline">v</code>, <code class="language-math math-inline">e_1 \otimes e_0</code> to <code class="language-math math-inline">-q\,v</code>, and <code class="language-math math-inline">e_0 \otimes e_0</code> and <code class="language-math math-inline">e_1 \otimes e_1</code> to <code class="language-math math-inline">0</code>.</p>
+<p>If the only endomorphisms of <code class="language-math math-inline">V</code> for <code class="language-math math-inline">H</code> are the scalars, then the endomorphisms of <code class="language-math math-inline">V \otimes V</code> for <code class="language-math math-inline">H</code> are the maps <code class="language-math math-inline">s \cdot \mathrm{id} + t\,E</code> with <code class="language-math math-inline">s, t \in R</code>, and <code class="language-math math-inline">(s, t)</code> is determined by the map.</p>
+<p>So a quotient of quantum <code class="language-math math-inline">\mathrm{SL}_2</code> that keeps <code class="language-math math-inline">V</code> simple cannot split <code class="language-math math-inline">V \otimes V</code> further than quantum <code class="language-math math-inline">\mathrm{SL}_2</code> does. For compact quantum groups this follows from the classification by Podleś of the quantum subgroups of <code class="language-math math-inline">\mathrm{SU}_q(2)</code> <span class="cite" data-keys="podles1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/podles1995/">Podleś 1995</a>]</span>. Here <code class="language-math math-inline">H</code> is any algebra over any commutative ring in which the two elements are units. A coproduct on <code class="language-math math-inline">H</code> is not needed. At <code class="language-math math-inline">q = 1</code> the statement fails: over the complex numbers the binary dihedral groups, among them the quaternion group of order <code class="language-math math-inline">8</code>, act irreducibly on <code class="language-math math-inline">V</code>, and <code class="language-math math-inline">V \otimes V</code> has more than two summands.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/quantum-quotient-fusion.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/quantum-quotient-fusion.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:quantum-quotient-fusion</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Quotients of quantum SL(2) that keep the fundamental comodule simple keep its fusion rule</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-gauge-group</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-quantum-quotient-fusion</dd>
+<dt>cites</dt><dd>references/podles1995</dd>
+<dt>tags</dt><dd><ul><li>fusion</li><li>quantum-subgroup</li><li>quantum-group</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverses.quantum_quotient_fusion</dd>
+<dt>text</dt><dd>quantum-quotient-fusion.md</dd>
+<dt>leanSource</dt><dd>quantum-quotient-fusion.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

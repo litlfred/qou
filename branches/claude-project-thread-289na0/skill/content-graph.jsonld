@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/content-graph.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-289na0",
+    "sha": "64f383274a752467f4f78f502a670f663ae3ad8d",
+    "pr": "claude/project-thread-289na0",
+    "run": "51476456029"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/content-graph",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "content-graph",
+      "title": "Content and Lean Graph (qou overlay)",
+      "description": "qou overlay of the cat-harness `content-graph` skill: analyse how blocks, chapters and sections depend on one another and suggest moves. Holds only qou's Lean module graph rules (L1 to L6), its map from chapters to Lean subgraphs, its commands and the moves already made.",
+      "instructionsPath": "skills/local/content-graph.md",
+      "instructionLines": 139,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

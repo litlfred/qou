@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/proof-pullback-audit.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-289na0",
+    "sha": "64f383274a752467f4f78f502a670f663ae3ad8d",
+    "pr": "claude/project-thread-289na0",
+    "run": "51476456029"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/proof-pullback-audit",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "proof-pullback-audit",
+      "title": "Proof pullback audit",
+      "description": "Agent audit that asks two questions of a Lean theorem: can it be pulled back (proved at an earlier stage T0..T4, with the later statement as its image), and is there a simpler proof (a general result, one lemma for several copies, an unused hypothesis)? A script ranks what to read and stores verdicts with evidence; an agent decides. Use after changing Lean proofs, when draining the strangler, or for \"could this proof be more general, pulled back, or simpler\".",
+      "instructionsPath": "skills/local/proof-pullback-audit.md",
+      "instructionLines": 80,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
