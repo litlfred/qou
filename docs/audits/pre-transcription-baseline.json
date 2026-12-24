@@ -3247,6 +3247,18 @@
   "QOU/MathlibExt/EndComodule.lean": {
    "stage": 3
   },
+  "QOU/MathlibExt/FunctionPoints/Basic.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/FunctionPoints/Finite.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/FunctionPoints/Points.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/FunctionPoints/Separates.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/HasseWeil/CoprimeForms.lean": {
    "stage": 4
   },
@@ -3293,6 +3305,9 @@
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOrbitsAndQuotients.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean": {

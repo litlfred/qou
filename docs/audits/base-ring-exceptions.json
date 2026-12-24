@@ -2608,6 +2608,31 @@
    "field-class": 1,
    "pr": "#18446",
    "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there; the quotient mt is defined here. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "QOU/MathlibExt/FunctionPoints/Basic.lean": {
+   "field-class": 4,
+   "pr": "issue #18743 (beans qou-rsff, qou-brx1); owner approved these entries on a decision card 2026-12-24 07:33Z",
+   "reason": "Hand-reviewed 2026-12-24: field-bound in substance: a field F of functions on a complete curve and its constants k. No loss: `IsCurveOn.isField` in this file proves that a commutative ring of constants of a complete curve is a field; the functions are divided by each other in every step. Probe over [CommRing] [IsDomain]: 11 errors, first: failed to synthesize GroupWithZero k."
+  },
+  "QOU/MathlibExt/FunctionPoints/Finite.lean": {
+   "field-class": 2,
+   "pr": "issue #18743 (beans qou-rsff, qou-brx1); owner approved these entries on a decision card 2026-12-24 07:33Z",
+   "reason": "Hand-reviewed 2026-12-24: field-bound in substance: the degree of a field of functions over RatFunc k. Probe over [CommRing] [IsDomain]: 4 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/FunctionPoints/Points.lean": {
+   "field-class": 3,
+   "pr": "issue #18743 (beans qou-rsff, qou-brx1); owner approved these entries on a decision card 2026-12-24 07:33Z",
+   "reason": "Hand-reviewed 2026-12-24: field-bound in substance: Riemann's inequality and the normalised valuations of a function field. Probe over [CommRing] [IsDomain]: 9 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/FunctionPoints/Separates.lean": {
+   "field-class": 3,
+   "pr": "issue #18743 (beans qou-rsff, qou-brx1); owner approved these entries on a decision card 2026-12-24 07:33Z",
+   "reason": "Hand-reviewed 2026-12-24: field-bound in substance: Riemann's inequality for a function field inside a field of functions. Probe over [CommRing] [IsDomain]: 8 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOrbitsAndQuotients.lean": {
+   "field-class": 2,
+   "pr": "issue #18743 (beans qou-rsff, qou-brx1); owner approved these entries on a decision card 2026-12-24 07:33Z",
+   "reason": "Hand-reviewed 2026-12-24: field-bound in substance: the function field of Bring's curve, its places and quotient fields. Probe over [CommRing] [IsDomain]: 17 errors, first: failed to synthesize Field k."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
