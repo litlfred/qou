@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:41:43.877277+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "computedAt": "2026-12-23T15:20:00.722292+00:00",
+  "commitSha": "24b8426ba1740346597af70dba4977df3bb70534",
   "assertions": [
     {
       "name": "theorem3_L_equals_E_transcription",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 161,
+  "durationMs": 129,
   "computation": "qbeta-5two-theorem3-shape-u",
   "scriptFile": "qbeta_5two_theorem3_shape_u_probe.py",
-  "scriptHash": "165eb06e4493",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "4fd750d36c01",
+  "scriptCommitSha": "24b8426ba1740346597af70dba4977df3bb70534",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -64,7 +64,5 @@
     "nearest_candidate": "2pi^2/7=2.819887",
     "naive_real_u_ruled_out": true,
     "verdict": "THEOREM 3 = 5_2 DILOG CLOSED FORM (confirmed) + NAIVE ARCHIMEDEAN IDENTIFICATION RULED OUT (honest negative). (+) Theorem 3's L(u)=E(u) (verified to 20 digits) reproduces the exact 5_2 three-tetrahedron plain-Li2 sum Li2(z1)+2Li2(z2) at 3 u-branches (the three tetrahedra, apparent Q(sqrt-7)) -- so Theorem 3 IS the 5_2 closed form. (-) But the bar-odd archimedean action is NOT the naive real-u face: Re E(u) in [3.00244,3.28305] matches no clean pi^2-rational or Q(sqrt-7) constant. The h<->2pi i/N wall (Theorem 3 geometric -> archimedean rho_inf) is more subtle -- it needs the sibling M-dictionary's block/saddle sheet data (Theorem 22 three blocks, beta_A=5pi i/12, beta_B=beta_C=pi i/12). The bar-odd action stays OPEN, now localized to the block-saddle wall crossing. No fit; no c_k wired; no tier change."
-  },
-  "q0Anchor": "independent",
-  "q0AnchorReason": "5_2 knot Theorem-3 shape-parameter u-deformation identities at formal/test u; no q0 dependence"
+  }
 }

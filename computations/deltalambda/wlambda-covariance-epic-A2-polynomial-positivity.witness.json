@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T14:42:42.060346+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:03:04.336127+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "covariance_epic_A2_polynomial_positivity_reduction",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 8,
   "computation": "wlambda-covariance-epic-A2-polynomial-positivity",
   "scriptFile": "wlambda_covariance_epic_A2_polynomial_positivity.py",
-  "scriptHash": "e9b51202bf6c",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "a40d83a44421",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,13 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -54,7 +56,5 @@
     "route_b_cumulative_Sv_nonpos_has_counterexample": true,
     "route_c_R_nonneg_coeffs_has_counterexample": true,
     "open_subtarget": "prove R(x) has no nonnegative real root for general n"
-  },
-  "q0Anchor": "independent",
-  "q0AnchorReason": "polynomial positivity reduction for Plancherel covariance on S_n partitions; no q0 dependence"
+  }
 }

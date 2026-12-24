@@ -206,10 +206,7 @@ def main() -> None:
         computed=meson["max_floor_over_ENTIRE_conjugacy_class_by_prop2_2"],
         expected=2, tolerance=0, unit="floor",
         source="floor 1 + Prop 2(2) => class max 2 < 3.")
-    out = wb_.save(extra={
-        "q0Anchor": "independent",
-        "q0AnchorReason": "pure braid-group Dehornoy floor conjugacy bound; no q0 dependence",
-    })
+    out = wb_.save()
 
     print(f"{'braid':<32}{'floor':>6}{'P2(1)<':>8}{'class max':>11}  Thm 2 reachable?")
     for r in rows:

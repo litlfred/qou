@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:42:19.558702+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "computedAt": "2026-12-24T13:06:36.126005+00:00",
+  "commitSha": "713d00bdcca82b47e99a7f0997c11039099f6c4a",
   "assertions": [
     {
       "name": "gate_data_recorded_honestly",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 86,
   "computation": "qbeta-g3-5two-phiodd-engine-reextraction",
   "scriptFile": "qbeta_g3_5two_phiodd_engine_reextraction.py",
-  "scriptHash": "4b79809eb418",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "89c0fe1592b2",
+  "scriptCommitSha": "713d00bdcca82b47e99a7f0997c11039099f6c4a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -126,8 +126,5 @@
       "held_out",
       "conjugation"
     ]
-  },
-  "q0Anchor": "proton",
-  "q0AnchorReason": "evaluates 5_2 phi_odd re-extraction at t = log(q_at(50)), canonical proton anchor",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  }
 }

@@ -297,10 +297,7 @@ def main() -> int:
                      expected=1.0, tolerance=0.5,
                      source="all entries integer q-series to O(q^18); "
                             "det S+- = 1 identically")
-    wb.save(extra={
-        "q0Anchor": "independent",
-        "q0AnchorReason": "analytic 5_2 Stokes-matrix sandwich identities (GGM eqs 95a/b) at test tau; no q0 evaluation",
-    })
+    wb.save()
     return 0 if ok else 1
 
 

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:41:58.566102+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "computedAt": "2026-12-23T06:26:10.774047+00:00",
+  "commitSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
   "assertions": [
     {
       "name": "exact_reflection_holds_for_every_k",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 564,
+  "durationMs": 17,
   "computation": "kashaev-reflection",
   "scriptFile": "kashaev_reflection_probe.py",
-  "scriptHash": "4b2e5057c994",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "ea73b473e09c",
+  "scriptCommitSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -47,8 +47,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -427,7 +426,5 @@
       "measured_not_proved": "the -(pi/12N) cot term. It is standard Euler-Maclaurin, but proving it needs the singular j = 0 endpoint handled — that is where the -(1/2) log N and the additive constant come from, and it needs Stirling, not Euler-Maclaurin",
       "why_the_reflection_does_not_reach_it": "it pairs k with N-1-k, and both endpoints sit outside that pairing"
     }
-  },
-  "q0Anchor": "independent",
-  "q0AnchorReason": "Kashaev figure-eight reflection symmetry and 1/N closed-form term at roots of unity; no q0 dependence"
+  }
 }

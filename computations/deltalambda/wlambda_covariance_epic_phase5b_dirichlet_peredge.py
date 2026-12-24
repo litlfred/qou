@@ -178,10 +178,7 @@ def main() -> int:
                     "per-edge sign certificate ELIMINATED (bad edges grow with n; max-dim shape not "
                     "most balanced at finite n). Remaining path = joint Stein CLT effective error. "
                     "No fit; no c_k."))
-        out = w.save(extra={
-            "q0Anchor": "independent",
-            "q0AnchorReason": "per-edge Dirichlet form Plancherel covariance check on S_n partitions; no q0 dependence",
-        })
+        out = w.save()
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

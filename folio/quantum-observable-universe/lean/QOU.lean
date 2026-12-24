@@ -2957,7 +2957,6 @@ import QOU.FluidDynamics.CrowInstabilityDispersion
 import QOU.FluidDynamics.DECYekutieliStokes
 import QOU.FluidDynamics.DiscreteLichnerowicz
 import QOU.FluidDynamics.DiscreteQuantumPressure
-import QOU.FluidDynamics.PhotonVertexWard
 import QOU.FluidDynamics.KestenFusionGap
 import QOU.FluidDynamics.DiscreteWeylConjugation
 import QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge
@@ -4240,6 +4239,7 @@ import QOU.Nuclear.TransferMatrixNoSurfaceTerm
 import QOU.Nuclear.TritonAxialMecAndRow2BondEnergy
 import QOU.Nuclear.TurnbackTraceShare
 import QOU.Nuclear.TwoBodyIsovectorCount
+import QOU.Nuclear.TwoEndedProjectorShare
 import QOU.Nuclear.TwoRowContentSum
 import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
 import QOU.Nuclear.TwoRowRootsAndAugmentation
@@ -4560,8 +4560,6 @@ import QOU.StandardModel.EWBringDifferentialsExact
 import QOU.StandardModel.EWQuotientFibreTilingN12
 import QOU.StandardModel.EWGenusBudgetCandidates
 import QOU.StandardModel.ElectroweakSectorCanonicalCriteriaN12
-import QOU.StandardModel.QuarkCrossingVsLambdaTwo
-import QOU.StandardModel.WVertexMarkovWeights
 import QOU.StandardModel.EmExponentAbelianShift
 import QOU.StandardModel.EmExponentFromBraidParameters
 import QOU.StandardModel.QuarkCrossingMixedChannels
@@ -12047,9 +12045,6 @@ import QOU.Core.SubRealNonzero
 import QOU.Core.YoungBoundary
 import QOU.Core.YoungBoundaryExcess
 import QOU.Core.YoungContentSecondDifference
-import QOU.Core.Tauberian.Matching
-import QOU.Core.Tauberian.VerticalLine
-import QOU.Core.Tauberian.WindowPairs
 import QOU.Transcendental.MathlibExt.CauchyTransformUnique.Ext
 import QOU.Transcendental.MathlibExt.CauchyTransformUnique.Mass
 import QOU.Transcendental.MathlibExt.CauchyTransformUnique.Resolvent

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T14:42:08.582492+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "computedAt": "2026-12-24T12:37:08.965910+00:00",
+  "commitSha": "30dc8fcbc148d4e9a55b25edeedd83a91760ceae",
   "assertions": [
     {
       "name": "engine_gates_pass",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 110,
   "computation": "qbeta-g3-5two-deformed-loops",
   "scriptFile": "qbeta_g3_5two_deformed_loops.py",
-  "scriptHash": "dffb4351dae9",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "010d94cb2fe2",
+  "scriptCommitSha": "30dc8fcbc148d4e9a55b25edeedd83a91760ceae",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -136,8 +136,5 @@
       ]
     },
     "verdict": "DEFORMED LOOP DATA DERIVED — the certified engine (4_1 (42) regression 4.38e-62; all NINE printed 5_2 u=0 (76) trace-field integers reproduced exactly; u->0 continuity with O(u^2) even-in-u scaling) now supplies the deformed 5_2 c_1..c_3 at any x — including the previously-UNPRINTED c_2, c_3 the phi_odd derivation needs (emitted at u = 0.17, 0.30 and the substrate u_sub = 2t, all saddles). HONEST FINDING (D): the corpus (238)-transcription c1_printed FAILS the u->0 continuity gate against the (76)-certified values with SADDLE-DEPENDENT mismatch (~0.80 on sigma1, ~4.7-+2.15i on sigma2/3) — the glyph-scrambled P/delta^3 decode is implicated, the engine supersedes it, and downstream consumers (#3987 pair amplitudes, the 2c-2 multi-loop solves, hence the phi_odd = -0.004145 preliminary) are flagged for re-extraction with engine input. NEXT: re-run the sigma2/3-pair phi_odd extraction with engine c_1..c_3 (3-loop transseries). No fit; no c_k wired; scope-(a)."
-  },
-  "q0Anchor": "proton",
-  "q0AnchorReason": "evaluates deformed 5_2 loop coefficients at t = log(q_at(50)), canonical proton anchor",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  }
 }

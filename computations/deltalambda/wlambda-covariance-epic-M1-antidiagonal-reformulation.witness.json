@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T14:42:47.100334+00:00",
-  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "engineVersion": "python 3.11.15",
+  "computedAt": "2026-09-07T10:41:00.879143+00:00",
+  "commitSha": "320d9339725f528ed863a509653f1651c5e42242",
   "assertions": [
     {
       "name": "covariance_epic_M1_antidiagonal_reformulation",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 39,
+  "durationMs": 4,
   "computation": "wlambda-covariance-epic-M1-antidiagonal-reformulation",
   "scriptFile": "wlambda_covariance_epic_M1_antidiagonal_reformulation.py",
-  "scriptHash": "19c442c82495",
-  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
+  "scriptHash": "22cf8d4d6d17",
+  "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,14 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "pyhecke_native_build": "5df83fbc24b06f8a"
   },
   "invocation": {
     "argv": [
@@ -52,7 +53,5 @@
     ],
     "closed_form_excluded": true,
     "proof_route": "Kerov CLT: Cov = double integral of phi*psi against Gaussian profile kernel K_Delta (positive quadratic form)"
-  },
-  "q0Anchor": "independent",
-  "q0AnchorReason": "antidiagonal reformulation of first odd Plancherel moment M_1 on S_n; no q0 dependence"
+  }
 }

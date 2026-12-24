@@ -252,10 +252,7 @@ def main() -> int:
                     "negative) verified n<=15; moment tower M_1..M_8>0, M_2=|C3|; three easy-proof "
                     "certificates (single-crossing nu / cumulative S_v<=0 / R nonneg coeffs) all FALSE. "
                     "Sharpening, not a proof. No fit; no c_k."))
-        out = w.save(extra={
-            "q0Anchor": "independent",
-            "q0AnchorReason": "polynomial positivity reduction for Plancherel covariance on S_n partitions; no q0 dependence",
-        })
+        out = w.save()
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

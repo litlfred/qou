@@ -227,10 +227,7 @@ def main() -> None:
                 "statement can distinguish them, so the mixing is genuinely "
                 "extra data -- the content-bearing target."))
 
-    out = wb.save(extra={
-        "q0Anchor": "independent",
-        "q0AnchorReason": "exact SU(3) singlet-octet mixing angle arithmetic from PDG meson masses; no q0 dependence",
-    })
+    out = wb.save()
 
     print("pseudoscalar nonet (eta/eta'):")
     print(f"  eta' ss-bar probability      = {ps['heavy_ssbar_probability']}")
