@@ -47,3 +47,12 @@ Remaining:
 3. Ratchets before a PR: one archimedean theorem per module (3 files now hold about 40), locate the series gA and gB by a rate, state the reduction without Matrix where possible, and remove one r^2 = q square root.
 
 Shared work with qou-kbp1 (thread "Derive the strong binding terms"), agreed 2026-12-24: this bean builds, for several factors, the inversion relation of Complex.Faddeev.extension, its bounds on vertical lines (locally uniform in b) and the joint analyticity of the line integral, in QOU/Transcendental/MathlibExt/FaddeevStateIntegral/, and the parameter version of isModular_of_S. qou-kbp1 does the simple-pole contour shift, the factorisation (139) and the continuation in alpha, beta, z.
+
+## State 2026-12-24 01:05Z (same thread, session https://claude.ai/code/session_01Qmmkt7aMbtG5aLD7EbsJCr)
+Item 3 above is done: files restructured, one archimedean theorem per module, in the pull request that follows #18530. New there: `exists_extension_of_S` (1.2(c) with parameters), `wronskian_V`, `Complex.Faddeev.extension_mul_extension` (inversion relation), `Complex.Faddeev.extension_bound` (vertical strips, locally uniform in b), `Complex.analyticAt_integral` (written by the qou-kbp1 thread).
+
+Plan for the state integral (b = sqrt tau, Q = b + 1/b, zeta = z/b):
+1. Kernel K = extension(b,w)^2 exp(-pi i (w^2 - Q w)) exp(-+2 pi i zeta w), on Re w = h. By the inversion relation it decays like exp(-(pi Re Q - 2 pi h)|Im w|) at both ends, so the integral converges and is analytic for |Re zeta| < Re Q/2 - h. For 0 < h it has no pole on the line. Moving to -h' with h' < min(Re b, Re 1/b) adds only the double pole at w = 0 (a small circle integral) and widens the strip to more than 2 min(Re b, Re 1/b).
+2. That width is enough for the difference equation (28) with step b when |tau| < 3, and with step 1/b when |tau| > 1/3. So it extends to all zeta on each of the two domains, and the two agree by the identity theorem (domains are fibred over a convex set of b and contain zeta = 0).
+3. Identification: enough for |tau| = 1, Im tau > 0 (the arc accumulates). There z_k = z + k(1 - tau) keeps Re zeta fixed, and e(-z_k), e(-z_k/tau) both tend to 0. The difference D of the two sides solves both equations, so D = sum E_ij g~_i g_j with E elliptic. Moving the line past w = 0 shows D(z_k)/(leading term) -> 0, which gives E_11 = 0, E_01 + E_10 = 0 and E_00 + E_01(lambda - lambda~) = 0; the shift z -> z + tau changes lambda by 1 and not lambda~, so E = 0.
+Only the double pole at w = 0 is ever computed.
