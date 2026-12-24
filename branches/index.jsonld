@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-review-math-corrections/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-review-math-corrections/_build-record.json"
+      },
+      "slug": "claude-review-math-corrections",
+      "branch": "claude/review-math-corrections",
+      "commit": "f2012ff8ad0bfc5da0f94e203b2b112ddff7de79",
+      "builtAt": "2026-12-24T00:16:46Z",
+      "pr": 18562,
+      "title": "Correct eighteen pages that the adversarial review failed"
+    },
+    {
       "@id": "./claude-project-thread-g0novz/",
       "@type": [
         "prov:Entity",
