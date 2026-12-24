@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1569,
+      "count": 1570,
       "unit": "open beans"
     }
   },
@@ -59385,6 +59385,21 @@
       "preview": "The owner asked on 2026-12-19 01:39Z (verbatim): *\"merge all green and ready. start handover work item and put link here. have siblings update handover every 20 minutes with their status.\"*\n\nThis bean is the handover work item. Every active thread keeps its own section in the shared status file\n`/mnt/project-files/handover-2026-12-19/status.md` (project files) and updates it every 20 minutes.\nThe ",
       "file": "beans/defs/qou-hd19--handover-qou-swarm-state-2026-12-19.md",
       "page": "qou-hd19/"
+    },
+    {
+      "id": "qou-hd24",
+      "title": "Handover: QOU swarm state 2026-12-24 (Antigravity 10-worker accuracy & derivation swarm)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-24T19:24:00Z",
+      "updatedAt": "2026-12-24T19:56:48Z",
+      "preview": "# QOU Swarm & Merge Manager — Living Handover Document\n\n**Last Synced:** `2026-12-24T19:56:00Z` (`11:56 PST`)  \n**Remote Living Handover Bean (`origin/cat/cat-harness/beans`):** [`qou-hd24`](https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hd24--handover-qou-swarm-state-2026-12-24.md) (parent `qou-s028`, mirrored at [`beans/notes/handover-2026-12-24-antigravity-swarm.md`](",
+      "file": "beans/defs/qou-hd24--handover-qou-swarm-state-2026-12-24.md",
+      "page": "qou-hd24/"
     },
     {
       "id": "qou-hd2t",
@@ -126331,14 +126346,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 19,
-        "total": 770,
+        "total": 771,
         "closed": 633,
-        "open": 137,
-        "inProgress": 73,
+        "open": 138,
+        "inProgress": 74,
         "todo": 58,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8220779220779221,
+        "share": 0.8210116731517509,
         "page": "qou-5vkl/"
       },
       {
@@ -126359,8 +126374,8 @@
       }
     ],
     "orphanOpen": 8,
-    "openTotal": 1569,
-    "coveredOpen": 1554,
+    "openTotal": 1570,
+    "coveredOpen": 1555,
     "duplicateIds": 1
   }
 }

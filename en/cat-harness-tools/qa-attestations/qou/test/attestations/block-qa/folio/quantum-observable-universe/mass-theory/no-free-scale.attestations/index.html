@@ -322,6 +322,22 @@
       },
       &quot;reviewed_tree&quot;: &quot;1c3fe13ee52669fa5447eb290f40adb40db68d34&quot;,
       &quot;notes&quot;: &quot;RT-3 passes 31-46 fix (owner card 2026-12-23 &#39;Fix all 43, one PR&#39;): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;80429dffa3e6&quot;,
+        &quot;ts&quot;: &quot;472eae0fccb6&quot;,
+        &quot;lean&quot;: &quot;c607718dfb5c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:antigravity-w7-independent-review-2026-12-24&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-24T15:33:15.238Z&quot;,
+      &quot;evidence&quot;: &quot;Independent check of QOU/FluidDynamics/ThermalTimeCausalStep.lean::no_free_scale_causal_statement (calling CalibrationLengths.no_free_scale_statement) against no-free-scale.md: over [CommRing R], item 1 (residual_unit_torus &amp; energy weight -l), item 2 (braid_rescale_eq with explicit hfree : ∀ c, c • (s₀*s₁*s₀) = 0 → c = 0 &amp; IsUnit (l₀*l₁)), item 3 (hecke_rescale, hecke_rescale_rigid under linear independence of 1 and s, hecke_rescale_sign_of_noZeroDiv giving l=±1 and h&#39;=-h), and item 4 (τ²P = q, causalConeForm_eq_pressure C_q(ω,u) = ω² - qPu², thermalTime_sq_mul_pressure_iff_null, thermalTime_forward_null_branch q - (q-1)τ = 0) all match verbatim. 0 sorry.&quot;,
+      &quot;notes&quot;: &quot;Independent narrative-Lean verification by Antigravity W7 (did not author PR #14403); replaces removed no-free-scale.qa.json after forward-merge.&quot;
     }
   ],
   &quot;proof-substantive&quot;: [

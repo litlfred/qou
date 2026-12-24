@@ -24,7 +24,6 @@
   "kind": "definition",
   "title": "Categorical $q$-deformed connection",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
     "papers/quantum-observable-universe/blocks/def-q-step",
     "papers/quantum-observable-universe/blocks/def-categorical-connection"
   ],
@@ -72,9 +71,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-categorical-q-connection</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:categorical-q-connection">en/quantum-observable-universe/#def:categorical-q-connection</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.2.29</span> <strong>Categorical <code class="language-math math-inline">q</code>-deformed connection.</strong> Let <code class="language-math math-inline">\nabla</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-connection">categorical connection</a> on <code class="language-math math-inline">A</code>, and let <code class="language-math math-inline">(\varTheta_A, \iota_\xi)</code> be a contact pair as in the <a href="../../../../../en/quantum-observable-universe/#def:categorical-q-ext-deriv"><code class="language-math math-inline">q</code>-deformed exterior derivative</a>; after transcription <code class="language-math math-inline">\xi</code> is the <a href="../../../../../en/quantum-observable-universe/#def:categorical-reeb">categorical Reeb derivation</a>. The <strong><dfn class="defterm" id="term-categorical-q-connection"><code class="language-math math-inline">q</code>-deformed connection</dfn></strong> is</p>
+<p><span class="fa-block-kind">Definition I.2.29</span> <strong>Categorical <code class="language-math math-inline">q</code>-deformed connection.</strong> Let <code class="language-math math-inline">\nabla</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-connection">categorical connection</a> on <code class="language-math math-inline">A</code>, and fix a <em>vertical direction</em>: a derivation <code class="language-math math-inline">\xi</code> of <code class="language-math math-inline">A</code> with contraction <code class="language-math math-inline">\iota_\xi</code>, and a <code class="language-math math-inline">1</code>-form <code class="language-math math-inline">\varTheta_A</code> with <code class="language-math math-inline">\iota_\xi\varTheta_A = 1</code>. The <strong><dfn class="defterm" id="term-categorical-q-connection"><code class="language-math math-inline">q</code>-deformed connection</dfn></strong> is</p>
 <pre><code class="language-math math-display">  \nabla_q =  q^{-1}\nabla + (1 - q^{-1})(\iota_\xi \nabla)\varTheta_A.</code></pre>
-<p>Its two weights are <code class="language-math math-inline">q^{-1}</code> and the backward <a href="../../../../../en/quantum-observable-universe/#def:q-step"><code class="language-math math-inline">q</code>-step</a> <code class="language-math math-inline">\Delta_- = 1 - q^{-1}</code>, and they sum to <code class="language-math math-inline">1</code>.</p>
+<p>Its two weights are <code class="language-math math-inline">q^{-1}</code> and the backward <a href="../../../../../en/quantum-observable-universe/#def:q-step"><code class="language-math math-inline">q</code>-step</a> <code class="language-math math-inline">\Delta_- = 1 - q^{-1}</code>, and they sum to <code class="language-math math-inline">1</code>. Only the contraction <code class="language-math math-inline">\iota_\xi\nabla</code> and multiplication by <code class="language-math math-inline">\varTheta_A</code> enter, so the definition makes sense for any vertical direction; the Reeb derivation and its contact form are the instance described in the <a href="../../../../../en/quantum-observable-universe/#rem:categorical-q-connection-remark">remark on <code class="language-math math-inline">\nabla_q</code></a>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -85,7 +84,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:categorical-q-connection</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Categorical $q$-deformed connection</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv</li><li>papers/quantum-observable-universe/blocks/def-q-step</li><li>papers/quantum-observable-universe/blocks/def-categorical-connection</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-q-step</li><li>papers/quantum-observable-universe/blocks/def-categorical-connection</li></ul></dd>
 <dt>tags</dt><dd><ul><li>connection</li><li>deformation</li></ul></dd>
 <dt>defines</dt><dd>categorical-q-connection</dd>
 <dt>leanRef</dt><dd>qou:QOU.CategoricalQConnection</dd>

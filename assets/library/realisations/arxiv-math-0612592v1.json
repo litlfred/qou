@@ -75,22 +75,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/QDifferenceModule",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/MathlibExt/QDifferenceModule"
+     "href": "https://github.com/litlfred/qou/tree/a95517842a10fb08d3e497e01bb4f117af381eac/folio/quantum-observable-universe/lean/MathlibExt/QDifferenceModule"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/a95517842a10fb08d3e497e01bb4f117af381eac/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/a95517842a10fb08d3e497e01bb4f117af381eac/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/a95517842a10fb08d3e497e01bb4f117af381eac/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1",
-  "sourceCommitSha": "ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1",
-  "sourceTree": "716a2c8522ad7f000174833a62533af63a28db44",
-  "sourceCommitAt": "2026-12-24T13:06:20-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/a95517842a10fb08d3e497e01bb4f117af381eac",
+  "sourceCommitSha": "a95517842a10fb08d3e497e01bb4f117af381eac",
+  "sourceTree": "f33b26a0eba0436bede7be054f8949a5e2dab409",
+  "sourceCommitAt": "2026-12-24T14:58:42-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 25,
-    "QaAttestation": 4704,
+    "QaAttestation": 4705,
     "Subgraph": 28,
     "Asset": 14,
     "Tool": 487
@@ -13196,6 +13196,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-standard-model/a5-orbital-degeneracy-fracture (folio/quantum-observable-universe/appendix-standard-model/a5-orbital-degeneracy-fracture), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/a5-orbital-degeneracy-fracture.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands (folio/quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -49337,7 +49346,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 48073,
+      "fileCount": 48452,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -49369,7 +49378,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2727,
+      "fileCount": 2728,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -49403,7 +49412,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 16663,
+      "fileCount": 16703,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -49516,7 +49525,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 2006,
+      "fileCount": 2008,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     },
     {
@@ -49551,7 +49560,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4704,
+      "fileCount": 4705,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -49725,7 +49734,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 24093,
+      "fileCount": 24466,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -49757,7 +49766,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the leitner2005 Lake package (libraries Leitner2005 and Leitner2005Blocks; it requires qou, so its imports of QOU are cross-subgraph links). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/leitner2005/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 52,
+      "fileCount": 56,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean-leitner2005"
     },
     {

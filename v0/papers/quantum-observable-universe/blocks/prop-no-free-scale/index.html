@@ -25,6 +25,7 @@
   "title": "No free scale: one residual unit, rigid generator scalings, and thermal time from the Reeb pressure",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-calibration-lengths",
+    "papers/quantum-observable-universe/blocks/prop-first-step-causal-glide-and-spiroid-opening",
     "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
   ],
   "proofs": [
@@ -38,7 +39,7 @@
     "quantum-pressure",
     "thermal-time"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.CalibrationLengths.no_free_scale_statement",
+  "leanRef": "qou:QOU.FluidDynamics.ThermalTimeCausalStep.no_free_scale_causal_statement",
   "text": "no-free-scale.md",
   "provenance": "authored"
 }
@@ -79,7 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><em>(One residual unit.) Among rescalings of mass, length and time by integer weights <code class="language-math math-inline">(m, l, t)</code>, those fixing both <code class="language-math math-inline">\hbar</code> (weight <code class="language-math math-inline">m + 2l - t</code>) and <code class="language-math math-inline">c</code> (weight <code class="language-math math-inline">l - t</code>) are exactly <code class="language-math math-inline">(-l, l, l)</code>. So once <code class="language-math math-inline">\hbar</code> and <code class="language-math math-inline">c</code> are fixed (the Planck normalisation), one multiplicative group <code class="language-math math-inline">\mathbb G_m</code> of units survives; its element of weight <code class="language-math math-inline">l</code> acts with weight <code class="language-math math-inline">l</code> on lengths and, since an energy has dimension <code class="language-math math-inline">ML^2T^{-2}</code>, with weight <code class="language-math math-inline">-l + 2l - 2l = -l</code> on energies.</em></li>
 <li><em>(Braid rigidity.) Let <code class="language-math math-inline">\sigma_0, \sigma_1</code> in an <code class="language-math math-inline">R</code>-algebra satisfy <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1</code>, such that <code class="language-math math-inline">c\,\sigma_0\sigma_1\sigma_0 = 0</code> implies <code class="language-math math-inline">c = 0</code> for every <code class="language-math math-inline">c \in R</code>. If the rescaled generators <code class="language-math math-inline">\lambda_i\sigma_i</code> also satisfy the braid relation and <code class="language-math math-inline">\lambda_0\lambda_1</code> is a unit, then <code class="language-math math-inline">\lambda_0 = \lambda_1</code>.</em></li>
 <li><em>(Hecke rigidity.) If <code class="language-math math-inline">\sigma^2 = h\sigma + 1</code> and <code class="language-math math-inline">(\lambda\sigma)^2 = h'(\lambda\sigma) + 1</code> in an <code class="language-math math-inline">R</code>-algebra, then <code class="language-math math-inline">(\lambda^2 - 1)\cdot 1 = (\lambda h' - \lambda^2 h)\,\sigma</code>. If <code class="language-math math-inline">1</code> and <code class="language-math math-inline">\sigma</code> are linearly independent over <code class="language-math math-inline">R</code> this forces <code class="language-math math-inline">\lambda^2 = 1</code> and <code class="language-math math-inline">\lambda h' = \lambda^2 h</code>; if <code class="language-math math-inline">R</code> has no zero divisors then <code class="language-math math-inline">\lambda = \pm 1</code>, and the sign <code class="language-math math-inline">\lambda = -1</code> sends <code class="language-math math-inline">h \mapsto -h</code>: the eigenvalues <code class="language-math math-inline">(q, -q^{-1})</code> of <code class="language-math math-inline">\sigma</code> become <code class="language-math math-inline">(-q, q^{-1})</code>, that is <code class="language-math math-inline">q \mapsto -q</code>.</em></li>
-<li><em>(Thermal time and pressure.) With quantum temperature <code class="language-math math-inline">T_q = \hbar_q</code>, put <code class="language-math math-inline">\tau_q = 1/T_q</code> and let <code class="language-math math-inline">P = q + q^{-1} - 2</code> be the Reeb pressure. Then <code class="language-math math-inline">\tau_q^2\,P = q</code>.</em></li>
+<li><em>(Thermal time and pressure.) With quantum temperature <code class="language-math math-inline">T_q = \hbar_q</code>, put <code class="language-math math-inline">\tau_q = 1/T_q</code> and let <code class="language-math math-inline">P = q + q^{-1} - 2</code> be the Reeb pressure. Then <code class="language-math math-inline">\tau_q^2\,P = q</code>; equivalently, <code class="language-math math-inline">(\omega, u) = (q, \tau_q)</code> is a null vector of the <a href="../../../../../en/quantum-observable-universe/#prop:first-step-causal-glide-and-spiroid-opening">causal cone</a> <code class="language-math math-inline">C_q(\omega, u) = \omega^2 - (q-1)^2u^2 = \omega^2 - qP\,u^2</code>, on its forward branch <code class="language-math math-inline">\omega = (q-1)u</code>.</em></li>
 </ol>
 <p>Reading (not part of the statement): the braid and Hecke relations leave no continuous scale on the generators; the sign acts on the parameter by <code class="language-math math-inline">q \mapsto -q</code> and, with the bar involution <code class="language-math math-inline">q \mapsto q^{-1}</code>, generates <code class="language-math math-inline">\{q, q^{-1}, -q, -q^{-1}\}</code>. <code class="language-math math-inline">\mathrm{Cal}_e</code> fixes the residual unit, the <a href="../../../../../en/quantum-observable-universe/#prop:calibration-lengths">calibration lengths</a> are its weight-one values, and <code class="language-math math-inline">\tau_q</code> is read as the KMS thermal time.</p>
 </div>
@@ -92,10 +93,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:no-free-scale</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>No free scale: one residual unit, rigid generator scalings, and thermal time from the Reeb pressure</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-calibration-lengths</li><li>papers/quantum-observable-universe/blocks/rem-energy-scale-planck</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-calibration-lengths</li><li>papers/quantum-observable-universe/blocks/prop-first-step-causal-glide-and-spiroid-opening</li><li>papers/quantum-observable-universe/blocks/rem-energy-scale-planck</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-no-free-scale</dd>
 <dt>tags</dt><dd><ul><li>calibration</li><li>units</li><li>hecke</li><li>braid-relation</li><li>quantum-pressure</li><li>thermal-time</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.CalibrationLengths.no_free_scale_statement</dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.ThermalTimeCausalStep.no_free_scale_causal_statement</dd>
 <dt>text</dt><dd>no-free-scale.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

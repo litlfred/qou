@@ -30227,6 +30227,22 @@
       "dcterms:identifier": "https://doi.org/10.1002/cpa.3160070404"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/magnus-peluso1969",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On a theorem of V. I. Arnol'd",
+      "dcterms:creator": [
+        "Magnus, Wilhelm",
+        "Peluso, Ada"
+      ],
+      "dcterms:issued": "1969",
+      "dcterms:isPartOf": "Communications on Pure and Applied Mathematics",
+      "bibo:volume": "22",
+      "bibo:doi": "10.1002/cpa.3160220508"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/mahboubi-sibut-pinote2021",
       "@type": [
         "fabio:Work",

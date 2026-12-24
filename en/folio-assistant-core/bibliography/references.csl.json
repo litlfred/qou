@@ -62318,6 +62318,32 @@
     "note": "Original Magnus expansion expressing the fundamental operator solution Y(t) = exp(Ω(t)) of dY/dt = A(t)Y as an iterated-commutator Lie series in the tangent operator A(t) (Pillar 1, bean qou-oaex). Closed-access Wiley journal issue (OpenAlex is_oa=false; no legitimate open-access preprint/report copy located)."
   },
   {
+    "id": "magnus-peluso1969",
+    "type": "article-journal",
+    "title": "On a theorem of V. I. Arnol'd",
+    "author": [
+      {
+        "family": "Magnus",
+        "given": "Wilhelm"
+      },
+      {
+        "family": "Peluso",
+        "given": "Ada"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1969
+        ]
+      ]
+    },
+    "container-title": "Communications on Pure and Applied Mathematics",
+    "volume": "22",
+    "DOI": "10.1002/cpa.3160220508",
+    "note": "Faithfulness of the (reduced) Burau representation of B_3. Bibliographic data from the DOI record (MaRDI portal item Q5576807), 2026-12-14; pages not confirmed."
+  },
+  {
     "id": "mahboubi-sibut-pinote2021",
     "type": "article-journal",
     "title": "A formal proof of irrationality of zeta(3)",
