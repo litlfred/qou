@@ -2263,6 +2263,12 @@
   "QOU/MassTheory/BridgeADeligneTrivialCover.lean": {
    "stage": 4
   },
+  "QOU/MassTheory/BridgeAHeckeIndependence.lean": {
+   "stage": 3
+  },
+  "QOU/MassTheory/BridgeASimpleFibreNotHecke.lean": {
+   "stage": 3
+  },
   "QOU/MassTheory/BringS4LegendreFamily.lean": {
    "stage": 4
   },
