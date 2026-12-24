@@ -220,7 +220,10 @@ def main() -> int:
                  "(BarOddLadderShape); geometric origin (Im 𝔙_q→N_odd) is the open "
                  "capstone — not a resummation, not a fixed knot's CS. No c_k; no fit."
                  if ok else "INCONCLUSIVE — an assertion failed; inspect output."))
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates C3 deformed median discontinuity at canonical proton anchor q_at(50)",
+    })
     print(f"\n  assertions passed: {ok}")
     print("  witness -> computations/probes/qbeta-c3-deformed-median-discontinuity.witness.json")
     return 0 if ok else 1
