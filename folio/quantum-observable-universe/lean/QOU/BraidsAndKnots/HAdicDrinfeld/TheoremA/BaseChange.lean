@@ -345,6 +345,7 @@ theorem envMap2_s (f : T3 k U) : envMap2 φ ((envelopeData t hs ht).s f) =
 
 variable {c : k}
 
+omit [Algebra ℚ k] in
 theorem twist_mem_nearOne {F : (U ⊗[k] U)ˣ} {Φ : (T3 k U)ˣ} (hF : F ∈ nearOne c (U ⊗[k] U))
     (hΦ : Φ ∈ nearOne c (T3 k U)) : twist (comul k L) F Φ ∈ nearOne c (T3 k U) := by
   have h1 := um_mem_nearOne (k := k) (B := U ⊗[k] U) (C := T3 k U) leg23 hF

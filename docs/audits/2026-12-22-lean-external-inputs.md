@@ -28,7 +28,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `MathlibExt.Tetrahedron.KunibaOkado.KOQuantumTetrahedron` | arxiv-1208.1586v4#equation:2.40 | concluded | 0 | none |
 | `MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi` | arxiv-1302.6298v3#theorem:5 | open | 0 | none |
 | `QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36` | arxiv-hep-th-9310164v2#proposition:3.6 | concluded | 0 | none |
-| `QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA.DrinfeldKohnoCited` | drinfeld1991-quasitriangular#theorem:A | concluded | 1 | none |
+| `QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA.DrinfeldKohnoCited` | none: a comparison of braidings, not Theorem A (corrected 2026-12-24) | concluded | 1 | none |
 | `QOU.BraidsAndKnots.JohanssonBesselEdge.JohanssonLemma39` | arxiv-math-9906120v3#lemma:3.9 | open | 1 | none |
 | `QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2` | arxiv-2211.08164v2#theorem:2 | open; as stated it leaves ℓ(nP) free and fails for some choice, given a genus 3 surface with an orbit of 24 points (`QOU.BringsSurface.ReyesCaroccaWeierstrass.not_reyesCaroccaThm2`), 2026-12-23 | 1 | none |
 | `QOU.Core.YekutieliZhangReesDualizing.YekutieliZhangThm62` | arxiv-math-9804005v3#theorem:6.2 | open | 0 | none |
