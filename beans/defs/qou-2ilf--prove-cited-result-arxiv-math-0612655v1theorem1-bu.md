@@ -36,3 +36,5 @@ Thread "Complete the mass theory results, I–P", https://claude.ai/code/session
 A difference between the statement and the source: Theorem 1 also says that each of the four spaces carries an invariant nearly Kähler structure. ButruilleThm1 takes the four models as data (ButruilleTheory), so it does not assert that they exist. A full proof also needs Nonempty ButruilleTheory.
 
 First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commutative ring with an automorphism of order 3, the invariant nearly Kähler identity on the complement of the fixed subalgebra (the existence half, on the level of Lie algebras). Nothing is proved yet.
+
+2026-12-24: first piece in PR #18575 (issue #18574, which lists the pieces that follow): MathlibExt/ThreeSymmetric.lean, Proposition 1.10 and its sources on the level of Lie algebras. Theorem 1 is not proved.
