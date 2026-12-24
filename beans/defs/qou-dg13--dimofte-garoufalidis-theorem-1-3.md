@@ -1,5 +1,6 @@
 ---
 # qou-dg13
+$schema: bean/1.0.0
 title: 'Dimofte-Garoufalidis 1202.6268 Theorem 1.3: the one-loop invariant does not depend on the choices'
 status: completed
 type: task

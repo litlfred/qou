@@ -1,5 +1,6 @@
 ---
 # qou-kestv0cy
+$schema: bean/1.0.0
 title: 'Kesten''s theorem in Lean: amenable iff the norm is the dimension (groups, fusion graphs, compact quantum groups)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ywrz
+$schema: bean/1.0.0
 title: 'Futer–Guéritaud: connect the complete-metric hypotheses to the quotient manifold, and construct the incomplete metrics'
 status: completed
 type: task

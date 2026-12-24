@@ -1,5 +1,6 @@
 ---
 # qou-pgtc
+$schema: bean/1.0.0
 title: Prove cited result arxiv-2211.08164v2#theorem:2 (reyescarocca2022) in Lean
 status: in-progress
 type: task

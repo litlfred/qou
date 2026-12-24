@@ -1,5 +1,6 @@
 ---
 # qou-ctit
+$schema: bean/1.0.0
 title: State Lemma 9.2 of fortierbourque2023 in Lean as a cited result
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-jo38
+$schema: bean/1.0.0
 title: 'Johansson 2001, Lemma 3.8: de-Poissonization of the Plancherel measure'
 status: in-progress
 type: task

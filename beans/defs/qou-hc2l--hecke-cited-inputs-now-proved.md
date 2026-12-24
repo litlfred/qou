@@ -1,5 +1,6 @@
 ---
 # qou-hc2l
+$schema: bean/1.0.0
 title: Point Hecke blocks whose cited input is now proved on main at the Lean (seminormal irreducibility, Wedderburn blocks, seminormal σ action)
 status: in-progress
 type: task

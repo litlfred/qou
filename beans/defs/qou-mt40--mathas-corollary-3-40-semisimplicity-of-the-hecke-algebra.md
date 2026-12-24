@@ -1,5 +1,6 @@
 ---
 # qou-mt40
+$schema: bean/1.0.0
 title: 'Mathas 1999, Corollary 3.40: the Hecke algebra is split semisimple iff S = D for all shapes iff e > n'
 status: completed
 type: task

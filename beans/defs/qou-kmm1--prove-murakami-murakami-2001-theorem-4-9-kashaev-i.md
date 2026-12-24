@@ -1,5 +1,6 @@
 ---
 # qou-kmm1
+$schema: bean/1.0.0
 title: Prove Murakami–Murakami 2001, Theorem 4.9 in Lean (Kashaev's invariant is the coloured Jones polynomial at a root of unity)
 status: completed
 type: task

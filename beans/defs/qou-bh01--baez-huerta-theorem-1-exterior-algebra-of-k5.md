@@ -1,5 +1,6 @@
 ---
 # qou-bh01
+$schema: bean/1.0.0
 title: 'Baez-Huerta 2010, Theorem 1: F + F* is the exterior algebra of K^5 as a representation'
 status: completed
 type: task

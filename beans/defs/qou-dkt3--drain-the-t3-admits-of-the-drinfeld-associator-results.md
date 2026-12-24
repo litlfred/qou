@@ -1,5 +1,6 @@
 ---
 # qou-dkt3
+$schema: bean/1.0.0
 title: Drain the pre-transcription admits of the Drinfeld associator results
 status: in-progress
 type: task

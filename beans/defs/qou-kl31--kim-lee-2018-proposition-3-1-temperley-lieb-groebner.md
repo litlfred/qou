@@ -1,5 +1,6 @@
 ---
 # qou-kl31
+$schema: bean/1.0.0
 title: 'Kim-Lee 2018, Proposition 3.1: the Groebner-Shirshov basis of the Temperley-Lieb algebra'
 status: completed
 type: task

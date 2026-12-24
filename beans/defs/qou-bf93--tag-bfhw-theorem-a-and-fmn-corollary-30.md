@@ -1,5 +1,6 @@
 ---
 # qou-bf93
+$schema: bean/1.0.0
 title: 'Link two proved citations: Bryson-Freedman-He-Wang Theorem A and Feray-Meliot-Nikeghbali Corollary 30'
 status: completed
 type: task

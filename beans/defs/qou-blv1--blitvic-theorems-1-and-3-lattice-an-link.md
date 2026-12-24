@@ -1,5 +1,6 @@
 ---
 # qou-blv1
+$schema: bean/1.0.0
 title: 'Blitvic 2012: prove Theorems 1 and 3 (non-commutative central limit theorems); link the growth series of the lattice A_n'
 status: completed
 type: task

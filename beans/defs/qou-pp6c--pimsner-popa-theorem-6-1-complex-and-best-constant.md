@@ -1,5 +1,6 @@
 ---
 # qou-pp6c
+$schema: bean/1.0.0
 title: 'Pimsner-Popa 1986 Theorem 6.1 in full: one theorem, for complex algebras'
 status: completed
 type: task

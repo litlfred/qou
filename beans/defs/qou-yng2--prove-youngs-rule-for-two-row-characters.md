@@ -1,5 +1,6 @@
 ---
 # qou-yng2
+$schema: bean/1.0.0
 title: Prove Young's rule for two-row characters of the symmetric group in Lean
 status: completed
 type: task

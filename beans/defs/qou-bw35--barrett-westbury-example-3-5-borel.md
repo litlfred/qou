@@ -1,5 +1,6 @@
 ---
 # qou-bw35
+$schema: bean/1.0.0
 title: 'Barrett-Westbury, Spherical categories: prove Example 3.5, the Borel Hopf algebra whose two traces differ'
 status: completed
 type: task

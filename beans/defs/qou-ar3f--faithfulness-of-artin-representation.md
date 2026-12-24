@@ -1,5 +1,6 @@
 ---
 # qou-ar3f
+$schema: bean/1.0.0
 title: Faithfulness of the Artin representation B_n -> Aut(F_n)
 status: completed
 type: task

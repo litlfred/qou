@@ -1,5 +1,6 @@
 ---
 # qou-ko23
+$schema: bean/1.0.0
 title: 'Kuniba-Okado 2012, Theorem 2.3: the 3D R is the unique intertwiner of A_q(SL3)'
 status: completed
 type: task

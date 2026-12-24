@@ -1,5 +1,6 @@
 ---
 # qou-rv14
+$schema: bean/1.0.0
 title: 'Rivin 2003, Lemma 1.2 and Theorem 1.4 for triangulated surfaces'
 status: completed
 type: task

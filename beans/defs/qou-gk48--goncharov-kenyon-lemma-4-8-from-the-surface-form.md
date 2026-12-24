@@ -1,5 +1,6 @@
 ---
 # qou-gk48
+$schema: bean/1.0.0
 title: 'Goncharov-Kenyon Lemma 4.8, with the pairings (32) derived from the ribbon graph'
 status: completed
 type: task

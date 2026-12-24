@@ -1,5 +1,6 @@
 ---
 # qou-grt2
+$schema: bean/1.0.0
 title: 'Lean: Garoufalidis Theorem 3.2, the module of tetrahedron indices (rank 2 and rank 1), over any commutative ring'
 status: completed
 type: task

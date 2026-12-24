@@ -1,5 +1,6 @@
 ---
 # qou-bn61
+$schema: bean/1.0.0
 title: 'Banica 1998, Theorem 6.1 (Skandalis): a Woronowicz algebra is amenable iff n is in the spectrum of Re chi(u)'
 status: completed
 type: task

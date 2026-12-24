@@ -1,5 +1,6 @@
 ---
 # qou-mh9c
+$schema: bean/1.0.0
 title: 'Mathas 1999, nine cited results: prove Theorem 1.11, Propositions 2.7, 2.9, 3.3 and Corollary 3.4 in full, link 3.7, 3.8, 3.9, 3.14'
 status: completed
 type: task

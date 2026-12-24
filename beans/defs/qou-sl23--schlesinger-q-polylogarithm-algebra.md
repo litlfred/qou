@@ -1,5 +1,6 @@
 ---
 # qou-sl23
+$schema: bean/1.0.0
 title: 'Schlesinger math/0111022 Lemma 2 and Corollary 3: the q-deformed multiple polylogarithms form an algebra'
 status: scrapped
 type: task

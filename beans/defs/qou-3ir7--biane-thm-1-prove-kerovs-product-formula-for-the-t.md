@@ -1,5 +1,6 @@
 ---
 # qou-3ir7
+$schema: bean/1.0.0
 title: 'Biane Thm 1: prove Kerov''s product formula for the transition measure agrees with Biane''s eq. (1.1)'
 status: in-progress
 type: task

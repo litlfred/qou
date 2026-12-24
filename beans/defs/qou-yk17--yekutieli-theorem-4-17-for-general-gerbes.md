@@ -1,5 +1,6 @@
 ---
 # qou-yk17
+$schema: bean/1.0.0
 title: 'Yekutieli 0801.0083 Theorem 4.17: obstruction to lifting objects along a central extension of gerbes, in general'
 status: completed
 type: task

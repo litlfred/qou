@@ -1,5 +1,6 @@
 ---
 # qou-gpm3
+$schema: bean/1.0.0
 title: Prove Geer–Patureau-Mirand–Turaev 2009, Theorem 3 with Lemmas 1, 2, 11, 16 and Corollary 17 in Lean (re-normalized link invariants)
 status: scrapped
 type: task

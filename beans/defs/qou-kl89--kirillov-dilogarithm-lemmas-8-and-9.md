@@ -1,5 +1,6 @@
 ---
 # qou-kl89
+$schema: bean/1.0.0
 title: 'Kirillov, Dilogarithm identities: prove Lemmas 8 and 9'
 status: completed
 type: task

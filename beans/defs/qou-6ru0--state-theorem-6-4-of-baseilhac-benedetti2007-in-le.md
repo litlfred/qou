@@ -1,5 +1,6 @@
 ---
 # qou-6ru0
+$schema: bean/1.0.0
 title: State Theorem 6.4 of baseilhac-benedetti2007 in Lean as a cited result
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hdm3
+$schema: bean/1.0.0
 title: 'Hadji-Morton 2009, Corollary 1.3: the idempotent of the single row'
 status: completed
 type: task

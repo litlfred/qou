@@ -1,5 +1,6 @@
 ---
 # qou-mmlm
+$schema: bean/1.0.0
 title: 'Murakami-Murakami 2001: Lemmas 4.5, 4.7, 4.8, A.1 and Proposition 4.2, in the cited form'
 status: completed
 type: task

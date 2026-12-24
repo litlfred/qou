@@ -1,5 +1,6 @@
 ---
 # qou-4q59
+$schema: bean/1.0.0
 title: State Theorem 1.2 of costantino2007 in Lean as a cited result
 status: completed
 type: task

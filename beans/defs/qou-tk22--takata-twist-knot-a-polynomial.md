@@ -1,5 +1,6 @@
 ---
 # qou-tk22
+$schema: bean/1.0.0
 title: 'Takata math/0401068 Theorem 2.2: the saddle equations of a twist knot give its A-polynomial'
 status: completed
 type: task

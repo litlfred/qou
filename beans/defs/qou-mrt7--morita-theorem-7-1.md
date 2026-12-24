@@ -1,5 +1,6 @@
 ---
 # qou-mrt7
+$schema: bean/1.0.0
 title: 'Morita 2014, Theorem 7.1: connection formula of the divergent series 2phi0(0,0;-;q,x)'
 status: completed
 type: task

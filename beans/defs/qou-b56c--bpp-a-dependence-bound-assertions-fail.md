@@ -1,5 +1,6 @@
 ---
 # qou-b56c
+$schema: bean/1.0.0
 title: 'bpp-a-dependence-bound: 4 assertions fail on main'
 status: todo
 type: bug

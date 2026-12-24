@@ -1,5 +1,6 @@
 ---
 # qou-fbrh
+$schema: bean/1.0.0
 title: Drain the field binders of the Bring, Plücker and Riemann–Hurwitz Lean stack (PR 18168)
 status: in-progress
 type: task

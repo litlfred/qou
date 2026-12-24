@@ -1,5 +1,6 @@
 ---
 # qou-hvfr
+$schema: bean/1.0.0
 title: Prove the Frobenius formula (2.6) for the algebra H^r_{m,n}(q), and Halverson 1995 Theorems 3.5 and 1.4
 status: in-progress
 type: task

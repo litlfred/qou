@@ -1,5 +1,6 @@
 ---
 # qou-hk10
+$schema: bean/1.0.0
 title: 'Hikami 2005, Theorem 10: the quantum invariant of the Poincare sphere and the Eichler integral'
 status: completed
 type: task

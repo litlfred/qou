@@ -1,5 +1,6 @@
 ---
 # qou-kvb11dobu
+$schema: bean/1.0.0
 title: 'Transition measure: Kerov''s formula agrees with Biane''s equation (1.1)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-uw6v
+$schema: bean/1.0.0
 title: Prove cited result helicity03mmj#theorem:2.5 (khesin2003) in Lean
 status: in-progress
 type: task

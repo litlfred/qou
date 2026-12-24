@@ -1,5 +1,6 @@
 ---
 # qou-wz34
+$schema: bean/1.0.0
 title: 'Wenzl 1988, Proposition 3.3(a), Lemma 3.4 and the weights of Theorem 3.6(a) over commutative rings'
 status: completed
 type: task

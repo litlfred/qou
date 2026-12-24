@@ -1,5 +1,6 @@
 ---
 # qou-rm91
+$schema: bean/1.0.0
 title: 'Ram 1991: Theorems 3.8 and 4.14 (Frobenius formula for Hecke characters)'
 status: completed
 type: task

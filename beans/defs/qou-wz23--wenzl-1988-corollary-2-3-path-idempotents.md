@@ -1,5 +1,6 @@
 ---
 # qou-wz23
+$schema: bean/1.0.0
 title: 'Wenzl 1988, Corollary 2.3 and Theorem 2.2: path idempotents of the Hecke algebra'
 status: completed
 type: task

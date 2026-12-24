@@ -1,5 +1,6 @@
 ---
 # qou-volborocr9
+$schema: bean/1.0.0
 title: Sums for 4_1 and the Borromean rings are the coloured Jones invariants
 status: in-progress
 type: task

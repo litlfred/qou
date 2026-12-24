@@ -1,5 +1,6 @@
 ---
 # qou-evb4
+$schema: bean/1.0.0
 title: State Proposition 2.5 of futer-gueritaud-angled in Lean as a cited result
 status: completed
 type: task

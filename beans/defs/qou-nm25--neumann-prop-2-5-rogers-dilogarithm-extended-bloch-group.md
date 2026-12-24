@@ -1,5 +1,6 @@
 ---
 # qou-nm25
+$schema: bean/1.0.0
 title: 'Neumann 2004 Proposition 2.5: the Rogers dilogarithm on the extended pre-Bloch group'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-jmb1
+$schema: bean/1.0.0
 title: 'Drain the admitted debt of the Drinfeld–Kohno corner step: JimboEndBridge and BraidRepBlockCorner'
 status: in-progress
 type: task

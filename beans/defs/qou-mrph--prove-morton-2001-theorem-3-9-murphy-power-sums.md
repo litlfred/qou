@@ -1,5 +1,6 @@
 ---
 # qou-mrph
+$schema: bean/1.0.0
 title: Prove Morton 2001 (Skein theory and the Murphy operators), Theorems 3.9 and 4.1, in Lean
 status: completed
 type: task

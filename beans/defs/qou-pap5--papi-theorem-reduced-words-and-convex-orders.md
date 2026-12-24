@@ -1,5 +1,6 @@
 ---
 # qou-pap5
+$schema: bean/1.0.0
 title: 'Papi: reduced words of the longest element and convex orders'
 status: completed
 type: task

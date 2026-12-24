@@ -1,5 +1,6 @@
 ---
 # qou-gp7t
+$schema: bean/1.0.0
 title: 'Prove in Lean: Geer, Patureau-Mirand and Turaev, modified quantum dimensions (Lemmas 1, 2, 11, 16, Theorem 3, Corollary 17)'
 status: completed
 type: task

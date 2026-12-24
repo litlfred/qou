@@ -1,5 +1,6 @@
 ---
 # qou-rs38
+$schema: bean/1.0.0
 title: 'Ramis-Sauloy math/0611521 Theorem 3.8: convergent solutions of a one-level q-difference equation and the q-Borel values'
 status: completed
 type: task

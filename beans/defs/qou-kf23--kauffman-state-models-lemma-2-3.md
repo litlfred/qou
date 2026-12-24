@@ -1,5 +1,6 @@
 ---
 # qou-kf23
+$schema: bean/1.0.0
 title: 'Kauffman 1987 Lemma 2.3: the bracket state sum on a bigon, and the second Reidemeister move'
 status: in-progress
 type: task

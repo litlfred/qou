@@ -1,5 +1,6 @@
 ---
 # qou-ggm9
+$schema: bean/1.0.0
 title: Prove GGM Theorem 9 for all indices, and the q-exponential (GK 34, FG 51-54), in Lean
 status: completed
 type: task

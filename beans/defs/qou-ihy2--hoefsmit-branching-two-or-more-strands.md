@@ -1,5 +1,6 @@
 ---
 # qou-ihy2
+$schema: bean/1.0.0
 title: Formalise the Halverson–Ram branching rule for two or more strands (skew seminormal module + LR decomposition)
 status: completed
 type: task

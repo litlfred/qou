@@ -1,5 +1,6 @@
 ---
 # qou-gl43
+$schema: bean/1.0.0
 title: 'Geck-Lambropoulou math/0405508 Theorem 4.3: all Markov traces on the Hecke algebras of type B'
 status: completed
 type: task

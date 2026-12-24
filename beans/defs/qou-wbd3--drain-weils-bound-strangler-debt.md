@@ -1,5 +1,6 @@
 ---
 # qou-wbd3
+$schema: bean/1.0.0
 title: Drain the strangler debt admitted to land Weil's bound (22 pre-transcription files, 11 base-ring files, 4 per-theorem units)
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-am97
+$schema: bean/1.0.0
 title: 'Aiston-Morton: Theorem 4.7, Theorem 5.5, Lemma 5.6, Theorem 5.7, Proposition 6.2 (idempotents of Hecke algebras)'
 status: completed
 type: task
