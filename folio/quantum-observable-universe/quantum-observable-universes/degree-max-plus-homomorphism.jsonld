@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-degree-max-plus-homomorphism",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:degree-max-plus-homomorphism",
+  "kind": "lemma",
+  "title": "The degree is a max-plus homomorphism on positive leading coefficients",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-degree-max-plus-homomorphism"
+  ],
+  "tags": [
+    "least-action",
+    "tropical",
+    "dequantisation",
+    "degree",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.LeastAction.DegreeMaxPlus.natDegree_sum_of_pos",
+  "text": "degree-max-plus-homomorphism.md",
+  "leanSource": "degree-max-plus-homomorphism.lean",
+  "provenance": "authored"
+}

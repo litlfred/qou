@@ -153,6 +153,16 @@ print()
 print(f"{'atom':<8} {'σ':>4} {'σ⁻¹':>4} {'avg':>4} {'avgW':>5} {'total':>5}  "
       f"{'shift':>5} {'2·pole':>6}  {'cancel':>7}")
 
+from decimal import Decimal
+from fractions import Fraction
+
+
+def _fmt_half_int(x: Fraction):
+    if x.denominator == 1:
+        return int(x.numerator)
+    return str(Decimal(x.numerator) / Decimal(x.denominator))
+
+
 gen_counts = {}
 for (Z, N), shift in EMPIRICAL_SHIFT.items():
     crosses = atomic_braid_to_crossings(Z, N, include_inter=True)
@@ -164,12 +174,12 @@ for (Z, N), shift in EMPIRICAL_SHIFT.items():
     for gen, ctype in crosses:
         cnt[ctype] += 1
     total = sum(cnt.values())
-    pole = shift / 2.0
+    pole = Fraction(shift, 2)
     # DP-max upper bound = total (each gen contributes 1)
-    cancel = total - pole  # cancellation count
+    cancel = Fraction(total) - pole  # cancellation count
     print(f"  {ATOM_NAMES[(Z, N)]:<6} {cnt['sigma']:>4} {cnt['sigma_inv']:>4} "
           f"{cnt['averaged']:>4} {cnt['averaged_weighted']:>5} {total:>5}  "
-          f"{shift:>5} {pole:>6.1f}  {cancel:>7.1f}")
+          f"{shift:>5} {float(pole):>6.1f}  {float(cancel):>7.1f}")
     gen_counts[(Z, N)] = {
         "sigma":     cnt['sigma'],
         "sigma_inv": cnt['sigma_inv'],
@@ -186,7 +196,12 @@ for (Z, N), shift in EMPIRICAL_SHIFT.items():
     }
 
 WITNESS["data"]["per_atom_generator_counts"] = {
-    f"({Z},{N})": v for (Z, N), v in gen_counts.items()
+    f"({Z},{N})": {
+        **v,
+        "pole": _fmt_half_int(v["pole"]),
+        "cancellation": _fmt_half_int(v["cancellation"]),
+    }
+    for (Z, N), v in gen_counts.items()
 }
 
 # ──────────────────────────────────────────────────────────────────────
@@ -216,14 +231,21 @@ for (Z1, N1), (Z2, N2) in [
     dcancel = g2["cancellation"] - g1["cancellation"]
     transition = f"{ATOM_NAMES[(Z1, N1)]:>3}→{ATOM_NAMES[(Z2, N2)]:<3} (+{nuc_type[0]})"
     print(f"  {transition:<22}  {dsigma:>+3} {dsiginv:>+5} {davg:>+5} "
-          f"{dtotal:>+7}  {dpole:>+6.1f} {dcancel:>+8.1f}")
+          f"{dtotal:>+7}  {float(dpole):>+6.1f} {float(dcancel):>+8.1f}")
     new_nuc_deltas.append({
         "from": [Z1, N1], "to": [Z2, N2], "added": nuc_type,
         "d_sigma": dsigma, "d_sigma_inv": dsiginv, "d_averaged": davg,
         "d_total": dtotal, "d_pole": dpole, "d_cancellation": dcancel,
     })
 
-WITNESS["data"]["per_new_nucleon_increments"] = new_nuc_deltas
+WITNESS["data"]["per_new_nucleon_increments"] = [
+    {
+        **d,
+        "d_pole": _fmt_half_int(d["d_pole"]),
+        "d_cancellation": _fmt_half_int(d["d_cancellation"]),
+    }
+    for d in new_nuc_deltas
+]
 
 # Categorical decomposition: each new nucleon adds N_gen generators with
 # DP-max pole contribution N_gen, but Hecke σ²-cancellation reduces
@@ -242,11 +264,11 @@ print("neutron, due to averaged Ocneanu-weight contribution).")
 
 # Verify the decomposition: per-new-proton shift increment
 proton_increments_match = all(
-    d["d_total"] == 12 and d["d_pole"] == 9.0
+    d["d_total"] == 12 and d["d_pole"] == Fraction(9)
     for d in new_nuc_deltas if d["added"] == "proton"
 )
 neutron_increments_match = all(
-    d["d_total"] == 12 and d["d_pole"] == 10.5
+    d["d_total"] == 12 and d["d_pole"] == Fraction(21, 2)
     for d in new_nuc_deltas if d["added"] == "neutron"
 )
 
@@ -348,13 +370,15 @@ for (Z, N), shift in EMPIRICAL_SHIFT.items():
     # Counting the family restores the committed values (qou-8zjd).
     avg = sum(1 for g, t in crosses if t.startswith('averaged'))
     cancel = gen_counts[(Z, N)]["cancellation"]
+    avg_part = Fraction(avg, 2)
+    sigma_sq_part = cancel - avg_part
     print(f"  {ATOM_NAMES[(Z, N)]:<6} {len(crosses):>4} {adj:>7} {avg:>4}  "
-          f"cancel = {cancel}, avg_part = {0.5*avg}, σ²_part = {cancel - 0.5*avg}")
+          f"cancel = {float(cancel)}, avg_part = {float(avg_part)}, σ²_part = {float(sigma_sq_part)}")
     adjacency_analysis[(Z, N)] = {
         "sigma_sq_adjacencies": adj,
         "averaged_count": avg,
-        "predicted_avg_cancel": 0.5 * avg,
-        "implied_sigma_sq_cancel": cancel - 0.5 * avg,
+        "predicted_avg_cancel": _fmt_half_int(avg_part),
+        "implied_sigma_sq_cancel": _fmt_half_int(sigma_sq_part),
     }
 
 WITNESS["data"]["cancellation_decomposition"] = {
@@ -371,11 +395,10 @@ print("  Linear fit across atoms (exact rational least squares):")
 # solution is solved exactly from the normal equations AᵀA c = Aᵀb over Q
 # (bean qou-i9i6; was float64 np.linalg.lstsq). This is a regression on
 # computed counts, not on measured data.
-from fractions import Fraction
 _rows = [(Fraction(adjacency_analysis[k]["sigma_sq_adjacencies"]),
           Fraction(adjacency_analysis[k]["averaged_count"]))
          for k in EMPIRICAL_SHIFT]
-_rhs = [Fraction(gen_counts[k]["cancellation"]) for k in EMPIRICAL_SHIFT]
+_rhs = [gen_counts[k]["cancellation"] for k in EMPIRICAL_SHIFT]
 _s11 = sum(r[0] * r[0] for r in _rows)
 _s12 = sum(r[0] * r[1] for r in _rows)
 _s22 = sum(r[1] * r[1] for r in _rows)

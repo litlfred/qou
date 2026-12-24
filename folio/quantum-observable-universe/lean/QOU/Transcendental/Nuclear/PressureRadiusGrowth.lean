@@ -9,7 +9,11 @@ declaration names). This file keeps what needs the real place.
 
 The real place enters through `energy_nonneg` (kept with it, because their statements or proofs are analytic or use it: `energy`, `rayleighSet`, `lam0`, `bddBelow_rayleighSet`, `rayleighSet_mono`, `energy_ind`, `mem_rayleighSet_ind`, `lam0_anti`, `lam0_le_boundary`, `card_div_boundary_le_inv_lam0`, `PressureCellRadius`, `radius_mono`, …). Every declaration whose statement and proof are algebraic lives in Core.
 
-Archimedean step: T3 energy_nonneg
+This file is split into a chain under `PressureRadiusGrowth/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
+Names and namespaces are unchanged.
+
 -/
 
 set_option linter.unusedSectionVars false
@@ -55,24 +59,6 @@ theorem mem_rayleighSet_ind (w : V → V → ℝ) {S : Finset V} (hS : S.Nonempt
     boundary w S / S.card ∈ rayleighSet w S :=
   ⟨ind S, fun i hi => by simp [ind, hi], ind_ne_zero hS, by rw [energy_ind, norm2_ind]⟩
 
-/-- **Domain monotonicity.** Adding sites never raises the lowest grounded mode. -/
-theorem lam0_anti (w : V → V → ℝ) (hw : ∀ i j, 0 ≤ w i j) {S T : Finset V}
-    (hS : S.Nonempty) (h : S ⊆ T) : lam0 w T ≤ lam0 w S :=
-  csInf_le_csInf (bddBelow_rayleighSet w hw T) ⟨_, mem_rayleighSet_ind w hS⟩
-    (rayleighSet_mono w h)
-
-/-- **Test-vector bound.** `λ₀(S) ≤ ∂(S)/|S|`. -/
-theorem lam0_le_boundary (w : V → V → ℝ) (hw : ∀ i j, 0 ≤ w i j) {S : Finset V}
-    (hS : S.Nonempty) : lam0 w S ≤ boundary w S / S.card :=
-  csInf_le (bddBelow_rayleighSet w hw S) (mem_rayleighSet_ind w hS)
-
-/-- **Surface-to-volume bound on the pressure radius.** `R_Q² = 1/λ₀ ≥ |S|/∂(S)`. -/
-theorem card_div_boundary_le_inv_lam0 (w : V → V → ℝ) (hw : ∀ i j, 0 ≤ w i j)
-    {S : Finset V} (hS : S.Nonempty) (hpos : 0 < lam0 w S) :
-    (S.card : ℝ) / boundary w S ≤ 1 / lam0 w S := by
-  have h := one_div_le_one_div_of_le hpos (lam0_le_boundary w hw hS)
-  rwa [one_div_div] at h
-
 /-- **Conjecture (no instance).** The absolute Coulomb radius of the site set is one bond length
 times the pressure radius, and one bond is the cell of two divisor steps, `ℓ = q²·λ̄_π`. -/
 class PressureCellRadius (V : Type*) [Fintype V] [DecidableEq V] where
@@ -83,27 +69,4 @@ class PressureCellRadius (V : Type*) [Fintype V] [DecidableEq V] where
   lpi_pos : 0 < lpi
   radius : Finset V → ℝ
   radius_eq : ∀ S, radius S = q ^ 2 * lpi / Real.sqrt (lam0 w S)
-
-/-- Conditional on `PressureCellRadius`: the Coulomb radius grows with the site set. -/
-theorem radius_mono [h : PressureCellRadius V] {S T : Finset V} (hS : S.Nonempty) (hST : S ⊆ T)
-    (hT : 0 < lam0 h.w T) : h.radius S ≤ h.radius T := by
-  rw [h.radius_eq, h.radius_eq]
-  have hle := lam0_anti h.w h.w_nonneg hS hST
-  have hsT : 0 < Real.sqrt (lam0 h.w T) := Real.sqrt_pos.mpr hT
-  have hsle : Real.sqrt (lam0 h.w T) ≤ Real.sqrt (lam0 h.w S) := Real.sqrt_le_sqrt hle
-  have hc : 0 ≤ h.q ^ 2 * h.lpi := mul_nonneg (sq_nonneg _) h.lpi_pos.le
-  exact div_le_div_of_nonneg_left hc hsT hsle
-
-/-- Conditional on `PressureCellRadius`: a Coulomb energy `K/R` with `K ≥ 0` falls as sites are
-added. -/
-theorem coulomb_anti [h : PressureCellRadius V] {S T : Finset V} (hS : S.Nonempty) (hST : S ⊆ T)
-    (hT : 0 < lam0 h.w T) (hq : h.q ≠ 0) (K : ℝ) (hK : 0 ≤ K) :
-    K / h.radius T ≤ K / h.radius S := by
-  have hRS : 0 < h.radius S := by
-    rw [h.radius_eq]
-    have hS0 : 0 < lam0 h.w S := lt_of_lt_of_le hT (lam0_anti h.w h.w_nonneg hS hST)
-    have hq2 : 0 < h.q ^ 2 := by positivity
-    exact div_pos (mul_pos hq2 h.lpi_pos) (Real.sqrt_pos.mpr hS0)
-  exact div_le_div_of_nonneg_left hK hRS (radius_mono hS hST hT)
-
 end QOU.Nuclear.PressureRadiusGrowth

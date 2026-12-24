@@ -45,6 +45,18 @@ namespace QOU.Archimedean.CanonicalTitsIso
 
 open Matrix
 
+/-- **A proportionality that is also an equality pins the constant to `1`.** In any module `V`
+without zero-divisor scalars, if one vector `X` satisfies both `X = c • G` and `X = G` with
+`G ≠ 0`, then `c = 1`. Only the module structure is used: no basis, no entries. -/
+theorem smul_eq_self_pins_one {R V : Type*} [Ring R] [AddCommGroup V] [Module R V]
+    [NoZeroSMulDivisors R V] {X G : V} {c : R}
+    (hprop : X = c • G) (hiso : X = G) (hG : G ≠ 0) : c = 1 := by
+  have h : c • G = (1 : R) • G := by rw [← hprop, hiso, one_smul]
+  have h2 : (c - 1) • G = 0 := by rw [sub_smul, h, sub_self]
+  rcases smul_eq_zero.mp h2 with hc | hg
+  · exact sub_eq_zero.mp hc
+  · exact absurd hg hG
+
 variable {n : Type*} [Fintype n] [DecidableEq n] {k : Type*} [Field k]
 
 omit [DecidableEq n] in
@@ -53,15 +65,11 @@ realises both the Schur proportionality `Tᵀ·G_Markov·T = c•G_Hodge` and th
 `*`-isometry `Tᵀ·G_Markov·T = G_Hodge` (the defining property of the canonical Tits
 `*`-iso, both forms canonically normalised), then `c = 1`. This is the sense in
 which the canonical Tits iso removes the μ²-gauge freedom of #4192: it is the
-`c = 1` frame. -/
+`c = 1` frame. The matrix case of `smul_eq_self_pins_one`. -/
 theorem canonical_frame_c_eq_one {T G_Markov G_Hodge : Matrix n n k} {c : k}
     (hprop : Tᵀ * G_Markov * T = c • G_Hodge)
     (hiso : Tᵀ * G_Markov * T = G_Hodge)
-    (hGH : G_Hodge ≠ 0) : c = 1 := by
-  have h : c • G_Hodge = (1 : k) • G_Hodge := by rw [← hprop, hiso, one_smul]
-  have h2 : (c - 1) • G_Hodge = 0 := by rw [sub_smul, h, sub_self]
-  rcases smul_eq_zero.mp h2 with hc | hg
-  · exact sub_eq_zero.mp hc
-  · exact absurd hg hGH
+    (hGH : G_Hodge ≠ 0) : c = 1 :=
+  smul_eq_self_pins_one hprop hiso hGH
 
 end QOU.Archimedean.CanonicalTitsIso

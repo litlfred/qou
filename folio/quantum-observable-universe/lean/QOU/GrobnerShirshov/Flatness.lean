@@ -4,13 +4,14 @@ import Mathlib.Algebra.Field.Rat
 /-!
 # Flatness of the Gröbner–Shirshov Deformation
 
-This module proves that a GS basis yields a **flat deformation**:
-the quotient algebra `k⟨G⟩ / (Σ)` has the same `k`-dimension as the
-associated graded algebra `gr(k⟨G⟩ / (Σ))`.
+The normal words of a rewriting system depend only on its leading monomials
+(`normal_forms_preserved`). So if two systems with the same leading monomials are both
+Gröbner–Shirshov bases, their quotients are free on the same words.
 
-In the QOU context, this means `Dist(G)` (non-commutative) is a flat
-deformation of `Dist(H)` (commutative): no dimensions are lost or
-gained when deforming the multiplication.
+A Gröbner–Shirshov basis at one value of the deformation parameter does not make the family flat.
+For the family `B_λ` between `Dist(H)` and `Dist(G)`, `Leitner2005.Thesis.DistFlatness` proves that
+flatness over `R[[λ]]` is equivalent to the Gröbner–Shirshov property of the relations scaled by
+`λ`, and that both fail for the affine group.
 
 ## Key results
 
@@ -19,16 +20,6 @@ gained when deforming the multiplication.
   `dist_flat_deformation` are removed (2026-11-15).
 - `normal_forms_preserved`: proved (normal forms depend only on leading
   monomials).
-- `basis_preserved`: the normal-form basis of the deformed algebra
-  projects bijectively onto the PBW basis of the associated graded.
-
-## Why this matters for the QOU
-
-The flatness result is what makes the lifting theorem work: when
-passing from `Dist(H)` (char `p`, commutative) to `Dist(G)` (char `0`,
-non-commutative), the algebra does not "collapse" — the representation
-theory is preserved.  In physical terms, the Hilbert space dimension
-is unchanged under quantisation.
 
 ## References
 
@@ -132,9 +123,8 @@ theorem gs_implies_flat_false :
 
 The former theorem `dist_flat_deformation` restated `gs_implies_flat`
 verbatim (same hypotheses, same conclusion) and is removed with it
-(2026-11-15). The `Dist(G)` statement ([leitner2005, Theorem 3.15]) needs the
-Hilbert functions of `Dist(G)` and `Dist(H)`, defined from their relations;
-open in Lean. -/
+(2026-11-15). The flatness criterion for the family between them is
+`Leitner2005.Thesis.DistFlatness.blam_flat_tfae`; it fails for the affine group. -/
 
 /-! ## §4  Basis Preservation under Deformation -/
 

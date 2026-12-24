@@ -6,6 +6,7 @@ import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
 import HeckeTemperleyLieb.BraidGroup
 import QOU.Core.LawvereCut
 import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.Algebra.Order.Field.Basic
 
 /-!
 # Constructive `Ψ`-Cocycle Braid Representations, `h`-Adic Jet Cuts, and the Archimedean Comparison

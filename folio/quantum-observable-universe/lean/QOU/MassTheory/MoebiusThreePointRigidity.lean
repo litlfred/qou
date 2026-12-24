@@ -38,11 +38,11 @@ quadratics, proved here by two subtractions.
 six-point branch locus `B` is determined by its action on three of those points, so the
 map `Stab(B) → Sym(B)` is injective and `Stab(B)` is finite of order at most `6·5·4`.
 
-**Does not close:** the *group packaging* — assembling `Stab(B)` as a subgroup of
-`PGL₂` and exhibiting the injection as a group homomorphism into `S₆` — which is
-bookkeeping over Mathlib's `Matrix.GeneralLinearGroup` and is still prose. Nor does it
-touch the geometric half of the covering step (that an automorphism of `Σ` permutes `B`
-at all), which stays prose in #6769 / #7185 / #7208 and is flagged there.
+**Proved elsewhere:** the *group packaging*, `Stab(B)` acting on `B` by a homomorphism
+with only scalars in its kernel, is `ProjectiveFrame.exists_smul_of_mem_ker` in
+`MathlibExt.ProjectiveFrame`, for any dimension. The geometric half of the covering step,
+that an automorphism of `Σ` permutes `B`, is `BranchLocus.mem_branchLocus_iff` in
+`MathlibExt.BranchLocusSymmetry`.
 
 Together with `QOU.Mass.BranchLocusFiniteOrder` — which proves the scaling case of
 finiteness by pigeonhole — the two halves of "every base automorphism preserving `B` has

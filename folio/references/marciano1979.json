@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "marciano1979",
+  "type": "article-journal",
+  "title": "The weak mixing angle and grand unified gauge theories",
+  "author": [
+    {
+      "family": "Marciano",
+      "given": "William J."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1979
+      ]
+    ]
+  },
+  "volume": "20",
+  "page": "274",
+  "DOI": "10.1103/PhysRevD.20.274",
+  "URL": "https://doi.org/10.1103/PhysRevD.20.274",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

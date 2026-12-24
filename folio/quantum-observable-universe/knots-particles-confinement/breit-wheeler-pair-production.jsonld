@@ -34,7 +34,7 @@
   "defines": [
     "breit-wheeler-pair-production"
   ],
-  "leanRef": "qou:QOU.MassTheory.BreitWheelerPairProduction",
+  "leanRef": "qou:QOU.Archimedean.breitWheeler_channels",
   "text": "breit-wheeler-pair-production.md",
   "leanSource": "breit-wheeler-pair-production.lean",
   "provenance": "authored"

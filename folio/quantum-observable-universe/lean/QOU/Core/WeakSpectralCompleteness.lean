@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.Conjectures.WeakSpectralCompleteness — EW idempotent decomposition
 
 Formalisation of `prop:weak-spectral-completeness`
-(`folio/quantum-observable-universe/mass-theory/weak-spectral-completeness.md`).
+(`folio/quantum-observable-universe/mass-habiro-plancherel/weak-spectral-completeness.md`).
 
 ## What is proved, and what is conjectural
 

@@ -177,32 +177,32 @@ def main() -> int:
     committed_ok, det = False, ""
     try:
         import mpmath as mpm
-        mpm.mp.dps = 60
         from q_parameter import Q_50_DIGIT_STR as _Q50
         from pyhecke.atom import (_PROTON_G0, _PROTON_G1,
                                   _NEUTRON_G0, _NEUTRON_G1)
-        qv = mpm.mpf(str(_Q50))
-        hv = qv - 1 / qv
+        with mpm.workdps(max(60, mpm.mp.dps)):
+            qv = mpm.mpf(str(_Q50))
+            hv = qv - 1 / qv
 
-        def cl_committed(g0, g1):
-            out = []
-            for chain, gen in ((g0, 0), (g1, 1)):
-                for c, d in chain:
-                    dv = mpm.mpf(str(d))
-                    if abs(dv) < mpm.mpf("1e-40"):
-                        out.append((gen, "sigma"))
-                    elif abs(dv + hv) < mpm.mpf("1e-40"):
-                        out.append((gen, "sigma_inv"))
-                    elif abs(dv + hv / 2) < mpm.mpf("1e-40"):
-                        out.append((gen, "avg"))
-                    else:
-                        out.append((gen, "other"))
-            return tuple(out)
+            def cl_committed(g0, g1):
+                out = []
+                for chain, gen in ((g0, 0), (g1, 1)):
+                    for c, d in chain:
+                        dv = mpm.mpf(str(d))
+                        if abs(dv) < mpm.mpf("1e-40"):
+                            out.append((gen, "sigma"))
+                        elif abs(dv + hv) < mpm.mpf("1e-40"):
+                            out.append((gen, "sigma_inv"))
+                        elif abs(dv + hv / 2) < mpm.mpf("1e-40"):
+                            out.append((gen, "avg"))
+                        else:
+                            out.append((gen, "other"))
+                return tuple(out)
 
-        got_p = cl_committed(_PROTON_G0, _PROTON_G1)
-        got_n = cl_committed(_NEUTRON_G0, _NEUTRON_G1)
-        committed_ok = (got_p == sig_sym_p and got_n == sig_sym_n)
-        det = f"n: {[t for _, t in sig_sym_n]}"
+            got_p = cl_committed(_PROTON_G0, _PROTON_G1)
+            got_n = cl_committed(_NEUTRON_G0, _NEUTRON_G1)
+            committed_ok = (got_p == sig_sym_p and got_n == sig_sym_n)
+            det = f"n: {[t for _, t in sig_sym_n]}"
     except Exception as exc:
         det = f"could not run: {exc.__class__.__name__}: {exc}"
     check("committed_q0_constants_have_the_symbolic_structure",
@@ -242,21 +242,21 @@ def main() -> int:
     tie_ok, tie_detail = False, ""
     try:
         import mpmath as mpm
-        mpm.mp.dps = 50
         from q_parameter import Q_50_DIGIT_STR as Q50
         from chi_general_word import chi_all_lambda_any as chi_all_lambda
-        qv = mpm.mpf(str(Q50))
-        wpn = chains(["u", "u", "d"], qv)
-        wnn = chains(["u", "d", "d"], qv)
-        cp = chi_all_lambda([(c, d, g) for c, d, g in wpn], 3, dps=50, q=qv)
-        cn = chi_all_lambda([(c, d, g) for c, d, g in wnn], 3, dps=50, q=qv)
-        worst = mpm.mpf(0)
-        for lam in BLOCKS:
-            mine = mpm.mpf(str(sp.N(diffs[lam][0].subs(q, sp.Rational(str(qv))), 45)))
-            theirs = cn.get(tuple(lam), mpm.mpf(0)) - cp.get(tuple(lam), mpm.mpf(0))
-            worst = max(worst, abs(mine - theirs))
-        tie_ok = worst < mpm.mpf("1e-35")
-        tie_detail = f"worst |Delta| = {mpm.nstr(worst, 8)} at 50 dps"
+        with mpm.workdps(max(50, mpm.mp.dps)):
+            qv = mpm.mpf(str(Q50))
+            wpn = chains(["u", "u", "d"], qv)
+            wnn = chains(["u", "d", "d"], qv)
+            cp = chi_all_lambda([(c, d, g) for c, d, g in wpn], 3, dps=50, q=qv)
+            cn = chi_all_lambda([(c, d, g) for c, d, g in wnn], 3, dps=50, q=qv)
+            worst = mpm.mpf(0)
+            for lam in BLOCKS:
+                mine = mpm.mpf(str(sp.N(diffs[lam][0].subs(q, sp.Rational(str(qv))), 45)))
+                theirs = cn.get(tuple(lam), mpm.mpf(0)) - cp.get(tuple(lam), mpm.mpf(0))
+                worst = max(worst, abs(mine - theirs))
+            tie_ok = worst < mpm.mpf("1e-35")
+            tie_detail = f"worst |Delta| = {mpm.nstr(worst, 8)} at 50 dps"
     except Exception as exc:
         tie_detail = f"could not run: {exc.__class__.__name__}: {exc}"
     check("numeric_tieback_to_chi_all_lambda", tie_ok, tie_detail)

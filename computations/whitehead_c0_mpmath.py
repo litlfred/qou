@@ -36,11 +36,12 @@ from pathlib import Path
 import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from whitehead_colored_jones import (  # noqa: E402
     r_check_braiding, closure_invariant_fast, qint, colored_jones_4_1_exact,
 )
 
-mp.mp.dps = 60
+set_compute_dps(60)
 # Both of these have closed forms and neither needs a literal. dps is
 # raised above, so these evaluate exactly (bean qou-ckbv).
 #   VOL_WHITEHEAD: the old literal said "# 4G" in a comment while
@@ -51,15 +52,142 @@ mp.mp.dps = 60
 VOL_WHITEHEAD = 4 * mp.catalan            # = 8*Lambda(pi/4), one ideal octahedron
 VOL_4_1 = 2 * mp.clsin(2, mp.pi / 3)      # = 2*Cl_2(pi/3) = 6*Lambda(pi/3)
 WHITEHEAD = [1, -2, 1, -2, 1]
-EXTEND_N12 = "--n12" in sys.argv
+EXTEND_N12 = "--no-n12" not in sys.argv
+
+
+def _whitehead_exact_flint(N: int, delta: mp.mpf) -> mp.mpf | None:
+    """Exact weight-conserving U_q(sl_2) R-matrix closure via certified flint.acb balls.
+
+    Exploits weight conservation (a + b conserved by Ř on V⊗V, and S = a + b + c
+    conserved by the 3-strand braid WHITEHEAD = [1, -2, 1, -2, 1]) together with
+    cyclicity tr(R1 R2^-1 R1 R2^-1 R1) = tr(R1^2 R2^-1 R1 R2^-1), reducing
+    complexity from O(N^8) dense to O(N^6) blockwise in certified complex balls
+    at 140 dps (certifying radius < 10^-40 through the δ=1e-45 division).
+    Returns None if python-flint is unavailable or ball radius exceeds 10^-40.
+    """
+    try:
+        import flint
+    except ImportError:
+        return None
+
+    prev_dps = flint.ctx.dps
+    try:
+        flint.ctx.dps = 140
+        delta_arb = flint.arb(mp.nstr(delta, 60))
+        th = flint.arb.pi() * (flint.arb(1) - delta_arb) / N
+        q = (flint.acb(0, 1) * th).exp()
+        qinv = flint.acb(1) / q
+        dq = q - qinv
+        qi = [flint.acb(0)] + [(q**k - qinv**k) / dq for k in range(1, N + 1)]
+        qf = [flint.acb(1)]
+        for k in range(1, N + 1):
+            qf.append(qf[-1] * qi[k])
+
+        w_arr = [N - 1 - 2 * i for i in range(N)]
+        q_half = (flint.acb(0, 1) * th / 2).exp()
+        cn = [q_half ** (n * (n - 1)) * (dq ** n) / qf[n] for n in range(N)]
+
+        e_pow = [[flint.acb(1)] for _ in range(N)]
+        for ip in range(N):
+            cur = flint.acb(1)
+            for n in range(1, ip + 1):
+                cur = cur * qi[N - (ip - n + 1)]
+                e_pow[ip].append(cur)
+
+        f_pow = [[flint.acb(1)] for _ in range(N)]
+        for jp in range(N):
+            cur = flint.acb(1)
+            for n in range(1, N - jp):
+                cur = cur * qi[jp + n]
+                f_pow[jp].append(cur)
+
+        Rc_blk, Rci_blk = {}, {}
+        for s in range(2 * N - 1):
+            lo = max(0, s - N + 1)
+            hi = min(N - 1, s)
+            sz = hi - lo + 1
+            M = flint.acb_mat(sz, sz)
+            for r in range(sz):
+                i = lo + r
+                j = s - i
+                d_ij = q_half ** (w_arr[i] * w_arr[j])
+                p_r = sz - 1 - r
+                for c in range(r, sz):
+                    ip = lo + c
+                    jp = s - ip
+                    n = c - r
+                    M[p_r, c] = d_ij * cn[n] * e_pow[ip][n] * f_pow[jp][n]
+            Rc_blk[s] = M
+            Rci_blk[s] = M.inv()
+        Rc2_blk = {s: Rc_blk[s] * Rc_blk[s] for s in Rc_blk}
+
+        def apply_left(mat, groups, blk_map, dS):
+            out = flint.acb_mat(dS, dS)
+            for s_key, positions in groups:
+                B = blk_map[s_key]
+                sz = len(positions)
+                sub = flint.acb_mat(sz, dS)
+                for r, pos in enumerate(positions):
+                    for col in range(dS):
+                        sub[r, col] = mat[pos, col]
+                prod = B * sub
+                for r, pos in enumerate(positions):
+                    for col in range(dS):
+                        out[pos, col] = prod[r, col]
+            return out
+
+        total = flint.acb(0)
+        for S in range(3 * N - 2):
+            states = [
+                (a, b, S - a - b)
+                for a in range(N)
+                for b in range(N)
+                if 0 <= S - a - b < N
+            ]
+            dS = len(states)
+            if dS == 0:
+                continue
+            by_a: dict[int, list[tuple[int, int]]] = {}
+            by_c: dict[int, list[tuple[int, int]]] = {}
+            for pos, (a, b, c) in enumerate(states):
+                by_a.setdefault(a, []).append((b, pos))
+                by_c.setdefault(c, []).append((a, pos))
+            g_a = [(S - a, [p for _, p in sorted(v)]) for a, v in by_a.items()]
+            g_c = [(S - c, [p for _, p in sorted(v)]) for c, v in by_c.items()]
+
+            M = flint.acb_mat(dS, dS)
+            for s2, positions in g_a:
+                B = Rci_blk[s2]
+                for r, pr in enumerate(positions):
+                    for col, pc in enumerate(positions):
+                        M[pr, pc] = B[r, col]
+            M = apply_left(M, g_c, Rc_blk, dS)
+            M = apply_left(M, g_a, Rci_blk, dS)
+            tr_S = flint.acb(0)
+            for s1, positions in g_c:
+                B = Rc2_blk[s1]
+                for r, pr in enumerate(positions):
+                    for k, pk in enumerate(positions):
+                        tr_S += B[r, k] * M[pk, pr]
+            total += (q ** (3 * (N - 1) - 2 * S)) * tr_S
+
+        val = abs(total / qi[N])
+        if val.rad() >= flint.arb(10) ** (-40):
+            return None
+        return mp.mpf(val.mid().str(60, radius=False))
+    finally:
+        flint.ctx.dps = prev_dps
 
 
 def whitehead_exact(N, delta=mp.mpf("1e-45")):
-    """mpmath exact-root |J_red(N)| for the Whitehead link (fast O(N⁸) path).
+    """Exact-root |J_red(N)| for the Whitehead link via U_q(sl_2) R-matrix.
 
-    δ=1e-45 with dps=60 preserves ~15 digits through the near-root tiny/tiny
-    division (raw,[N] ~ 1e-45; abs error ~1e-60 → ~15 digits in the ratio).
+    Uses certified weight-conserving flint.acb balls (140 dps, radius < 1e-40)
+    with automatic fallback to the mpmath O(N^8) closure path.
     """
+    fast = _whitehead_exact_flint(N, delta)
+    if fast is not None:
+        return fast
     th = mp.pi * (1 - delta) / N
     q = mp.exp(mp.mpc(0, 1) * th)
     Rc, Rci = r_check_braiding(N, q)
@@ -93,7 +221,7 @@ def fit_c0(Ns, logs, vol, p=mp.mpf("1.5"), nterms=1):
 def main() -> int:
     t0 = time.monotonic()
     print("Whitehead c₀ — mpmath EXACT-ROOT ONLY (no float64)")
-    print(f"  Vol=4G fixed, p=3/2; factor prediction 2 → c₀=−0.52\n")
+    print("  Vol=4G fixed, p=3/2; factor prediction 2 → c₀=−0.52\n")
 
     # figure-eight reference c₀ (EXACT, fast) — validates the fit
     print("  figure-eight reference (exact Habiro–Le at root; target c₀=−¼ln3=−0.2747):")
@@ -114,15 +242,15 @@ def main() -> int:
             vals[int(k)] = mp.mpf(str(v))
     for N in (6, 8, 10):
         if N not in vals:
-            print(f"    computing Whitehead mpmath N={N} …", flush=True)
+            print(f"    computing Whitehead exact N={N} …", flush=True)
             vals[N] = whitehead_exact(N)
-    if EXTEND_N12:
-        print(f"    computing Whitehead mpmath N=12 (long) …", flush=True)
+    if EXTEND_N12 and 12 not in vals:
+        print("    computing Whitehead exact N=12 …", flush=True)
         vals[12] = whitehead_exact(12)
 
     Nw = sorted(vals)
     logw = [mp.log(vals[N]) for N in Nw]
-    print(f"\n  Whitehead exact anchors (mpmath):")
+    print("\n  Whitehead exact anchors (mpmath / certified flint.acb):")
     for N in Nw:
         print(f"    N={N:>3}  |J_red|={float(vals[N]):.8e}  log={float(mp.log(vals[N])):.6f}")
 
@@ -131,40 +259,43 @@ def main() -> int:
     for nt in (1, 2):
         if len(Nw) >= nt + 1:
             c0 = fit_c0(Nw, logw, VOL_WHITEHEAD, nterms=nt)
-            c0s.append(float(c0))
-            factor = mp.e ** (2 * (c0 + mp.mpf("0.87")))
-            print(f"    [{nt}-term, N={Nw}]  c₀={float(c0):+.4f}  factor={float(factor):.2f}")
+            c0s.append(c0)
+            factor_i = mp.e ** (2 * (c0 + mp.mpf("0.87")))
+            print(f"    [{nt}-term, N={Nw}]  c₀={float(c0):+.4f}  factor={float(factor_i):.2f}")
     # window: drop lowest N
     if len(Nw) >= 3:
         c0hi = fit_c0(Nw[1:], logw[1:], VOL_WHITEHEAD, nterms=1)
-        c0s.append(float(c0hi))
+        c0s.append(c0hi)
         print(f"    [1-term, N={Nw[1:]}]  c₀={float(c0hi):+.4f}  factor={float(mp.e**(2*(c0hi+mp.mpf('0.87')))):.2f}")
 
-    c0_mean = sum(c0s) / len(c0s)
+    c0_mean = mp.fsum(c0s) / len(c0s)
     c0_spread = (max(c0s) - min(c0s)) / 2
-    factor = float(mp.e ** (2 * (mp.mpf(str(c0_mean)) + mp.mpf("0.87"))))
+    factor = mp.e ** (2 * (c0_mean + mp.mpf("0.87")))
     nearest = min([1, 2, 4], key=lambda f: abs(factor - f))
-    excl = abs(c0_mean + 0.87) > 3 * c0_spread and abs(c0_mean + 0.17) > 3 * c0_spread
-    print(f"\n  ⇒ Whitehead c₀ = {c0_mean:+.3f} ± {c0_spread:.3f} (mpmath-only)  →  factor = {factor:.2f}")
+    excl = abs(c0_mean + mp.mpf("0.87")) > 3 * c0_spread and abs(c0_mean + mp.mpf("0.17")) > 3 * c0_spread
+    print(f"\n  ⇒ Whitehead c₀ = {float(c0_mean):+.3f} ± {float(c0_spread):.3f} (mpmath-only)  →  factor = {float(factor):.2f}")
     print(f"    nearest prediction: FACTOR {nearest}; excludes factor 1 & 4: {'YES' if excl else 'marginal'}")
+
+    fig8_c0_2term = fit_c0(Nf, logf, VOL_4_1, nterms=2)
+    fig8_target = -mp.log(3) / 4
 
     witness = {
         "description": "Whitehead c₀ / factor from mpmath EXACT-ROOT values only (float64 dropped per owner directive). Reconstruction of a lost session.",
         "computation": "whitehead_c0_mpmath",
         "audit_only": True,
-        "precision": "mpmath dps=40, exact-root evaluation (no float64 in the c0 determination)",
+        "precision": "mpmath dps=60 / certified flint.acb dps=140 exact-root evaluation (no float64 in the c0 determination)",
         "whitehead_braid_word": "[1,-2,1,-2,1]",
         "vol_4G": str(VOL_WHITEHEAD),
-        "p_fixed": 1.5,
-        "figure_eight_reference_c0_2term": float(fit_c0(Nf, logf, VOL_4_1, nterms=2)),
-        "figure_eight_target_minus_quarter_ln3": float(-mp.log(3) / 4),
-        "whitehead_exact_values": {str(N): float(vals[N]) for N in Nw},
-        "whitehead_c0_mean": c0_mean,
-        "whitehead_c0_spread": c0_spread,
-        "factor": factor,
+        "p_fixed": "1.5",
+        "figure_eight_reference_c0_2term": mp.nstr(fig8_c0_2term, 25),
+        "figure_eight_target_minus_quarter_ln3": mp.nstr(fig8_target, 25),
+        "whitehead_exact_values": {str(N): mp.nstr(vals[N], 25) for N in Nw},
+        "whitehead_c0_mean": mp.nstr(c0_mean, 25),
+        "whitehead_c0_spread": mp.nstr(c0_spread, 25),
+        "factor": mp.nstr(factor, 25),
         "nearest_factor": nearest,
         "excludes_factor_1_and_4": bool(excl),
-        "verdict": f"FACTOR {nearest}: c0={c0_mean:.3f}±{c0_spread:.3f} (mpmath-only)",
+        "verdict": f"FACTOR {nearest}: c0={float(c0_mean):.3f}±{float(c0_spread):.3f} (mpmath-only)",
         "wall_seconds": f"{time.monotonic() - t0:.3f}",
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }

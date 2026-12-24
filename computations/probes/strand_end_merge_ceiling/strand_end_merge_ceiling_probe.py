@@ -33,15 +33,20 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+if str(ROOT / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 sys.path.insert(0, str(HERE.parent / "binding_ceiling_q0"))
 sys.path.insert(0, str(ROOT / "computations"))
 sys.argv = [sys.argv[0], "1", "1"]          # helper module reads (L, A) from argv; A is reset below
 import binding_ceiling_q0_probe as bc  # noqa: E402
+import sys as _sq, pathlib as _pq; _sq.path.insert(0, str(next(p for p in _pq.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0  # noqa: E401,E402,E702 (bean qou-q5pf)
 
 mp = bc.mp
 Q = bc.Q
 ONE = mp.mpf(1)
-E0 = mp.mpf("4.2274833556290305503")       # tower E0, same parameter as the (3-inf) witness
+E0 = qbeta_e0.tower_summed()  # tower E0, derived; was typed to 20 digits (qou-q5pf)
 
 
 def qint(n):

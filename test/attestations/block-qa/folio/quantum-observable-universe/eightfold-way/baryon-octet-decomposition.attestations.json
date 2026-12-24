@@ -258,6 +258,40 @@
         "reviewed_at": "2026-12-18T14:53:12.388176Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Statement as narrowed by its Scope note: decomposition = cited quantum Schur-Weyl at N=3 (jimbo1986); weight table from the subtraction count in the proof; Lean starts from the table. lean/QOU/EightfoldWay/OctetWeightDegeneracy.lean: decuplet_weights_nodup, octet_weights_not_nodup, lambda_sigma0_same_weight (count (0,0)=2, dedup 7), weight_function_cannot_separate_lambda_sigma0 (any target type), isospin_not_a_function_of_weight - match the 'degeneracy is a constraint' bullets. Diquark section vs HyperbolicMesonClaspAndDiquarkSplit.lean projDiquark_complete_orthogonal_idempotents, jm2_jm3_comm_and_diquark_split, trace_projDiquark_V_and_V3_split: Lean uses [2]_q-cleared projectors, traces = [2]_q x stated (q^2, q^-2, q^6 ratio, V^3 difference with /[2]_q) - consistent. Independently re-checked the proof's sigma_2 matrix (braid + quadratic relation) and all four traces in sympy. Proof explains subtraction count, non-injectivity and projectors; measured masses are excluded from the proof. Both files compiled clean 2026-12-18 (rebuilt stale deps in a private overlay), no sorry. Suggest lean.ref name octet_weights_not_nodup or the module: the current ref target is rfl-trivial."
+      },
+      {
+        "field_hash": {
+          "md": "2e5b2034631d",
+          "ts": "b6c09e57fafa"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Given N = 3, the cube of the fundamental is 10 + 8 + 8 + 1. The weights of the 27 words are those of the decuplet, twice the octet table, and one (0,0). The octet table repeats only (0,0), the decuplet weights are distinct, no function of the weight separates Lambda from Sigma0, and isospin is not a function of the weight. On the two-dimensional Hecke module, the two diquark operators are complementary orthogonal rank-one idempotents; their traces against s1 and s2 equal those of the same projectors on the words of content uud with the symmetric part removed; J2 and J3 commute; and the listed traces of J2, V and V^3 hold. Lean: baryon_octet_decomposition: the multiset identity for the 27 weights, the single collision, the exclusion for any target type, the isospin clause and the Hecke relations for the 2x2 matrices. For q*qi = 1 and u(q + qi) = 1: orthogonal idempotents of trace one summing to 1; traces -qi and q against s1; for s1 and s2, equality of the 2x2 traces with those of the 3x3 operators on the uud words, where the Sigma0 equality is multiplied by [3] so that nothing is divided; commuting J2 and J3; and the four trace identities for J2, V and V^3. The clause that was missing is now in the theorem and in the proof, with a correct reason: the word space is S(3) + S(2,1), and the Lambda projector vanishes on S(3). The 3x3 operators were checked to be the q-symmetriser complement and the Hecke action, and all trace values were recomputed exactly at four rational q. The reason given for the commutation of J2 and J3 is right. The octet decomposition itself is conditional and linked, as the statement says. The theorem compiles and uses only propext, Classical.choice and Quot.sound.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "2e5b2034631d",
+          "ts": "b6c09e57fafa"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Given N = 3, the cube of the fundamental is 10 + 8 + 8 + 1. The weights of the 27 words are those of the decuplet, twice the octet table, and one (0,0). The octet table repeats only (0,0), the decuplet weights are distinct, no function of the weight separates Lambda from Sigma0, and isospin is not a function of the weight. On the two-dimensional Hecke module, the two diquark operators are complementary orthogonal rank-one idempotents; their traces against s1 and s2 equal those of the same projectors on the words of content uud with the symmetric part removed; J2 and J3 commute; and the listed traces of J2, V and V^3 hold. Lean: baryon_octet_decomposition: the multiset identity for the 27 weights, the single collision, the exclusion for any target type, the isospin clause and the Hecke relations for the 2x2 matrices. For q*qi = 1 and u(q + qi) = 1: orthogonal idempotents of trace one summing to 1; traces -qi and q against s1; for s1 and s2, equality of the 2x2 traces with those of the 3x3 operators on the uud words, where the Sigma0 equality is multiplied by [3] so that nothing is divided; commuting J2 and J3; and the four trace identities for J2, V and V^3. The clause that was missing is now in the theorem and in the proof, with a correct reason: the word space is S(3) + S(2,1), and the Lambda projector vanishes on S(3). The 3x3 operators were checked to be the q-symmetriser complement and the Hecke action, and all trace values were recomputed exactly at four rational q. The reason given for the commutation of J2 and J3 is right. The octet decomposition itself is conditional and linked, as the statement says. The theorem compiles and uses only propext, Classical.choice and Quot.sound.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

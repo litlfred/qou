@@ -17,18 +17,16 @@
 // Usage:
 //   hecke-tensor 1,0 1,0 --scan 6
 
-use std::time::Instant;
 use std::collections::HashMap;
+use std::time::Instant;
 
-const VOL_FIGURE_EIGHT: f64 = qou_named_inputs::VOL_4_1_15DP;
-use std::sync::LazyLock;
+use rug::ops::Pow;
+use rug::Float;
 
-/// From the KG ([`qou_constants::codata::MMU_OVER_ME`], default CODATA edition), issue #11247.
-static MASS_RATIO_MU_E: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::MMU_OVER_ME));
+const PREC: u32 = 256;
 
-fn compute_q0() -> f64 {
-    let hbar_q = (VOL_FIGURE_EIGHT / *MASS_RATIO_MU_E).sqrt();
-    1.0 / (1.0 - hbar_q)
+fn compute_q0() -> Float {
+    qou_constants::q0::muon(PREC)
 }
 
 // ════════════════════════════════════════════════════════════════
@@ -62,46 +60,57 @@ fn syt_swap(tab: &[bool], k: usize) -> Option<Vec<bool>> {
     Some(nt)
 }
 
-fn seminormal_entry(tab: &[bool], gen_k: usize, q: f64) -> (f64, Option<f64>) {
-    let k=gen_k+1; let qi=1.0/q; let ha=q-qi;
-    let d=syt_content(tab,k+1)-syt_content(tab,k);
-    if d==0 { panic!("d=0"); }
-    if d==1 { (q, None) }
-    else if d==-1 { (-qi, None) }
+fn seminormal_entry(tab: &[bool], gen_k: usize, q: &Float) -> (Float, Option<Float>) {
+    let k = gen_k + 1;
+    let qi = Float::with_val(PREC, 1) / q;
+    let ha = Float::with_val(PREC, q - &qi);
+    let d = syt_content(tab, k + 1) - syt_content(tab, k);
+    if d == 0 { panic!("d=0"); }
+    if d == 1 { (q.clone(), None) }
+    else if d == -1 { (-qi, None) }
     else {
-        let qd=q.powi(d); let qdi=q.powi(-d);
-        let diag=ha/(qd-qdi);
-        let off=(1.0-diag*diag).max(0.0).sqrt();
+        let qd = Float::with_val(PREC, q.pow(d));
+        let qdi = Float::with_val(PREC, q.pow(-d));
+        let diag = ha / (qd - qdi);
+        let rad = Float::with_val(PREC, 1) - Float::with_val(PREC, &diag * &diag);
+        let off = if rad > 0 { rad.sqrt() } else { Float::with_val(PREC, 0) };
         (diag, Some(off))
     }
 }
 
 fn apply_crossing_to_vec(
-    vec: &mut [f64], tabs: &[Vec<bool>],
+    vec: &mut [Float], tabs: &[Vec<bool>],
     tab_idx: &HashMap<Vec<bool>, usize>,
-    sweep: usize, d_coeff: f64, q: f64,
+    sweep: usize, d_coeff: &Float, q: &Float,
 ) {
-    let dim=vec.len();
-    let mut processed=vec![false;dim];
+    let dim = vec.len();
+    let mut processed = vec![false; dim];
     for j in 0..dim {
         if processed[j] { continue; }
-        let (diag_j,off_j)=seminormal_entry(&tabs[j],sweep,q);
-        let dj=diag_j+d_coeff;
-        if let Some(ov)=off_j {
-            if let Some(sw)=syt_swap(&tabs[j],sweep+1) {
-                if let Some(&j2)=tab_idx.get(&sw) {
+        let (diag_j, off_j) = seminormal_entry(&tabs[j], sweep, q);
+        let dj = Float::with_val(PREC, &diag_j + d_coeff);
+        if let Some(ov) = off_j {
+            if let Some(sw) = syt_swap(&tabs[j], sweep + 1) {
+                if let Some(&j2) = tab_idx.get(&sw) {
                     if !processed[j2] {
-                        let (dj2_raw,_)=seminormal_entry(&tabs[j2],sweep,q);
-                        let dj2=dj2_raw+d_coeff;
-                        let ov2=seminormal_entry(&tabs[j2],sweep,q).1.unwrap_or(0.0);
-                        let vj=vec[j]; let vj2=vec[j2];
-                        vec[j]=vj*dj+vj2*ov2; vec[j2]=vj*ov+vj2*dj2;
-                        processed[j]=true; processed[j2]=true; continue;
+                        let (dj2_raw, ov2_opt) = seminormal_entry(&tabs[j2], sweep, q);
+                        let dj2 = Float::with_val(PREC, &dj2_raw + d_coeff);
+                        let ov2 = ov2_opt.unwrap_or_else(|| Float::with_val(PREC, 0));
+                        let vj = vec[j].clone();
+                        let vj2 = vec[j2].clone();
+                        vec[j] = Float::with_val(PREC, &vj * &dj) + Float::with_val(PREC, &vj2 * &ov2);
+                        vec[j2] = Float::with_val(PREC, &vj * &ov) + Float::with_val(PREC, &vj2 * &dj2);
+                        processed[j] = true;
+                        processed[j2] = true;
+                        continue;
                     }
                 }
             }
         }
-        if !processed[j] { vec[j]*=dj; processed[j]=true; }
+        if !processed[j] {
+            vec[j] *= &dj;
+            processed[j] = true;
+        }
     }
 }
 
@@ -126,22 +135,23 @@ fn is_identity_crossing(ti: u8, tj: u8) -> bool {
     (ti==b'n'&&tj==b'e') || (ti==b'e'&&tj==b'n')
 }
 
-fn crossing_coeff(ti: u8, tj: u8, ha: f64) -> f64 {
-    match (ti,tj) {
-        (b'p',b'p')=>(0.0), (b'n',b'n')=>(-ha),
-        (b'p',b'n')|(b'n',b'p')=>(-ha/2.0),
-        (b'p',b'e')|(b'e',b'p')=>(-ha), // pe
-        (b'e',b'e')=>(0.0), // ee
-        _=>(0.0) // ne=identity (handled by skip)
+fn crossing_coeff(ti: u8, tj: u8, ha: &Float) -> Float {
+    match (ti, tj) {
+        (b'p', b'p') => Float::with_val(PREC, 0),
+        (b'n', b'n') => Float::with_val(PREC, -ha),
+        (b'p', b'n') | (b'n', b'p') => Float::with_val(PREC, -ha) / 2u32,
+        (b'p', b'e') | (b'e', b'p') => Float::with_val(PREC, -ha),
+        (b'e', b'e') => Float::with_val(PREC, 0),
+        _ => Float::with_val(PREC, 0),
     }
 }
 
 /// Compute per-irrep Garside trace for a single atom.
 /// Returns vec of (partition, trace) for all 2-row irreps.
-fn atom_garside_traces(z: usize, n_neut: usize, q: f64) -> Vec<((usize,usize), f64)> {
+fn atom_garside_traces(z: usize, n_neut: usize, q: &Float) -> Vec<((usize, usize), Float)> {
     let strands = atom_strands(z, n_neut);
     let n = strands.len();
-    let ha = q - 1.0/q;
+    let ha = Float::with_val(PREC, q - Float::with_val(PREC, 1) / q);
 
     let mut results = Vec::new();
     for b in 0..=n/2 {
@@ -151,27 +161,27 @@ fn atom_garside_traces(z: usize, n_neut: usize, q: f64) -> Vec<((usize,usize), f
         if dim == 0 { continue; }
 
         let mut tab_idx = HashMap::new();
-        for (i,t) in tabs.iter().enumerate() { tab_idx.insert(t.clone(),i); }
+        for (i, t) in tabs.iter().enumerate() { tab_idx.insert(t.clone(), i); }
 
         // Garside staircase: compute trace
-        let mut total_trace = 0.0f64;
+        let mut total_trace = Float::with_val(PREC, 0);
         for j in 0..dim {
-            let mut v = vec![0.0f64; dim];
-            v[j] = 1.0;
+            let mut v: Vec<Float> = (0..dim).map(|_| Float::with_val(PREC, 0)).collect();
+            v[j] = Float::with_val(PREC, 1);
 
             for level in 0..n-1 {
                 for sweep in (0..=level).rev() {
                     let ti = strands[sweep];
-                    let tj = strands[level+1];
-                    if is_identity_crossing(ti,tj) { continue; }
-                    let dc = crossing_coeff(ti,tj,ha);
-                    apply_crossing_to_vec(&mut v, &tabs, &tab_idx, sweep, dc, q);
+                    let tj = strands[level + 1];
+                    if is_identity_crossing(ti, tj) { continue; }
+                    let dc = crossing_coeff(ti, tj, &ha);
+                    apply_crossing_to_vec(&mut v, &tabs, &tab_idx, sweep, &dc, q);
                 }
             }
-            total_trace += v[j];
+            total_trace += &v[j];
         }
 
-        results.push(((a,b), total_trace));
+        results.push(((a, b), total_trace));
     }
     results
 }
@@ -180,28 +190,14 @@ fn atom_garside_traces(z: usize, n_neut: usize, q: f64) -> Vec<((usize,usize), f
 // Tensor product: atom A ⊗ atom B → molecular system
 // ════════════════════════════════════════════════════════════════
 
-/// For the unbonded molecule: tr(A⊗B) = tr(A) × tr(B)
-/// This is exact when the two atoms don't interact.
-///
-/// For the bonded molecule: we need to compute how the bond operator
-/// modifies the tensor product. The bond acts on the generator σ_{n₁-1}
-/// which connects the last strand of A to the first strand of B.
-///
-/// In the tensor product basis, this crossing mixes irreps of A and B.
-/// The Littlewood-Richardson rule determines the branching.
-///
-/// SIMPLIFICATION for now: compute the full molecular Garside trace
-/// in H_{n₁+n₂}(q) but with the FACTORED reference:
-///   binding = Σ_λ w_λ ln|tr_λ(A)| + Σ_μ w_μ ln|tr_μ(B)| - Σ_ν w_ν ln|tr_ν(A⊗bond⊗B)|
-///
-/// This uses the atom traces as reference and the full molecular
-/// trace (with bond) as the bonded state.
 fn molecular_trace_with_bond(
     strands_a: &[u8], strands_b: &[u8],
     bond_crossings: &[i32],  // positive = σ, negative = σ⁻¹
-    q: f64,
-) -> Vec<((usize,usize), f64)> {
-    let ha = q - 1.0/q;
+    q: &Float,
+) -> Vec<((usize, usize), Float)> {
+    let ha = Float::with_val(PREC, q - Float::with_val(PREC, 1) / q);
+    let neg_ha = Float::with_val(PREC, -&ha);
+    let zero = Float::with_val(PREC, 0);
     let n_a = strands_a.len();
 
     // Full molecular ordering
@@ -220,55 +216,66 @@ fn molecular_trace_with_bond(
         if dim == 0 || dim > max_dim { continue; }
 
         let mut tab_idx = HashMap::new();
-        for (i,t) in tabs.iter().enumerate() { tab_idx.insert(t.clone(),i); }
+        for (i, t) in tabs.iter().enumerate() { tab_idx.insert(t.clone(), i); }
 
-        let mut total_trace = 0.0f64;
+        let mut total_trace = Float::with_val(PREC, 0);
         for j in 0..dim {
-            let mut v = vec![0.0f64; dim];
-            v[j] = 1.0;
+            let mut v: Vec<Float> = (0..dim).map(|_| Float::with_val(PREC, 0)).collect();
+            v[j] = Float::with_val(PREC, 1);
 
             // Atom A Garside: only crossings within A's strands
             let n_a_strands = strands_a.len();
             for level in 0..n_a_strands-1 {
                 for sweep in (0..=level).rev() {
-                    let ti = mol[sweep]; let tj = mol[level+1];
-                    if is_identity_crossing(ti,tj) { continue; }
-                    let dc = crossing_coeff(ti,tj,ha);
-                    apply_crossing_to_vec(&mut v, &tabs, &tab_idx, sweep, dc, q);
+                    let ti = mol[sweep]; let tj = mol[level + 1];
+                    if is_identity_crossing(ti, tj) { continue; }
+                    let dc = crossing_coeff(ti, tj, &ha);
+                    apply_crossing_to_vec(&mut v, &tabs, &tab_idx, sweep, &dc, q);
                 }
             }
 
             // Bond crossings at the boundary
             for &gen in bond_crossings {
                 let (sweep, dc) = if gen >= 0 {
-                    (n_a - 1 + gen as usize, 0.0)
+                    (n_a - 1 + gen as usize, &zero)
                 } else {
-                    (n_a - 1 + (-gen-1) as usize, -ha)
+                    (n_a - 1 + (-gen - 1) as usize, &neg_ha)
                 };
-                if sweep < n-1 {
+                if sweep < n - 1 {
                     apply_crossing_to_vec(&mut v, &tabs, &tab_idx, sweep, dc, q);
                 }
             }
 
             // Atom B Garside: crossings within B's strands
-            // But in the molecular basis, B's strands start at index n_a
             let n_b = strands_b.len();
             for level in 0..n_b-1 {
                 for sweep in (0..=level).rev() {
                     let global_sweep = n_a + sweep;
                     let global_level = n_a + level + 1;
                     let ti = mol[global_sweep]; let tj = mol[global_level];
-                    if is_identity_crossing(ti,tj) { continue; }
-                    let dc = crossing_coeff(ti,tj,ha);
-                    apply_crossing_to_vec(&mut v, &tabs, &tab_idx, global_sweep, dc, q);
+                    if is_identity_crossing(ti, tj) { continue; }
+                    let dc = crossing_coeff(ti, tj, &ha);
+                    apply_crossing_to_vec(&mut v, &tabs, &tab_idx, global_sweep, &dc, q);
                 }
             }
 
-            total_trace += v[j];
+            total_trace += &v[j];
         }
-        results.push(((a,b), total_trace));
+        results.push(((a, b), total_trace));
     }
     results
+}
+
+fn sum_log_abs(traces: &[((usize, usize), Float)]) -> Float {
+    let floor = Float::with_val(PREC, 10u32).pow(-300i32);
+    let mut acc = Float::with_val(PREC, 0);
+    for (_, tr) in traces {
+        let a = tr.clone().abs();
+        if a > floor {
+            acc += a.ln();
+        }
+    }
+    acc
 }
 
 // ════════════════════════════════════════════════════════════════
@@ -284,55 +291,60 @@ fn main() {
     }
 
     let q0 = compute_q0();
-    let ha = q0 - 1.0/q0;
+    let ha = Float::with_val(PREC, &q0 - Float::with_val(PREC, 1) / &q0);
 
-    let parse = |s: &str| -> (usize,usize) {
+    let parse = |s: &str| -> (usize, usize) {
         let p: Vec<&str> = s.split(',').collect();
         (p[0].parse().unwrap(), p[1].parse().unwrap())
     };
 
-    let (z1,n1) = parse(&args[1]);
-    let (z2,n2) = parse(&args[2]);
+    let (z1, n1) = parse(&args[1]);
+    let (z2, n2) = parse(&args[2]);
 
     let strands_a = atom_strands(z1, n1);
     let strands_b = atom_strands(z2, n2);
 
-    let q_int = |k: i32| -> f64 { (q0.powi(k) - q0.powi(-k)) / ha };
-    let alpha_em = (1.0/q0) / (q_int(9) * q_int(10));
-    let e_hartree = 511000.0 * alpha_em * alpha_em;
-    let two_q = q0 + 1.0/q0;
-    let e_mol = e_hartree / (two_q * two_q);
+    let q_int = |k: i32| -> Float {
+        (Float::with_val(PREC, (&q0).pow(k)) - Float::with_val(PREC, (&q0).pow(-k))) / &ha
+    };
+    let alpha_em = (Float::with_val(PREC, 1) / &q0) / (q_int(9) * q_int(10));
+    let e_hartree = Float::with_val(PREC, 511_000u32) * &alpha_em * &alpha_em;
+    let two_q = Float::with_val(PREC, &q0 + Float::with_val(PREC, 1) / &q0);
+    let e_mol = e_hartree / Float::with_val(PREC, &two_q * &two_q);
 
     eprintln!("hecke-tensor v16");
     eprintln!("  A: Z={},N={} ({} strands)", z1, n1, strands_a.len());
     eprintln!("  B: Z={},N={} ({} strands)", z2, n2, strands_b.len());
-    eprintln!("  E_mol = {:.4} eV", e_mol);
+    eprintln!("  E_mol = {:.4} eV", e_mol.to_f64());
 
     // Compute atom traces
     let t0 = Instant::now();
-    let traces_a = atom_garside_traces(z1, n1, q0);
-    let traces_b = atom_garside_traces(z2, n2, q0);
+    let traces_a = atom_garside_traces(z1, n1, &q0);
+    let traces_b = atom_garside_traces(z2, n2, &q0);
 
     eprintln!("\n  Atom A irreps:");
-    for &((a,b), tr) in &traces_a {
-        let dim = generate_syt(a,b).len();
-        eprintln!("    ({},{}): dim={}, tr={:.6e}", a, b, dim, tr);
+    for ((a, b), tr) in &traces_a {
+        let dim = generate_syt(*a, *b).len();
+        eprintln!("    ({},{}): dim={}, tr={:.6e}", a, b, dim, tr.to_f64());
     }
     eprintln!("  Atom B irreps:");
-    for &((a,b), tr) in &traces_b {
-        let dim = generate_syt(a,b).len();
-        eprintln!("    ({},{}): dim={}, tr={:.6e}", a, b, dim, tr);
+    for ((a, b), tr) in &traces_b {
+        let dim = generate_syt(*a, *b).len();
+        eprintln!("    ({},{}): dim={}, tr={:.6e}", a, b, dim, tr.to_f64());
     }
 
     // Unbonded reference: factored traces
-    let phi_a: f64 = traces_a.iter().map(|&(_,tr)| if tr.abs() > 1e-300 { tr.abs().ln() } else { 0.0 }).sum();
-    let phi_b: f64 = traces_b.iter().map(|&(_,tr)| if tr.abs() > 1e-300 { tr.abs().ln() } else { 0.0 }).sum();
-    let phi_sep = phi_a + phi_b;
-    eprintln!("\n  Φ₁(A) = {:.6}, Φ₁(B) = {:.6}, Φ₁(sep) = {:.6}", phi_a, phi_b, phi_sep);
+    let phi_a = sum_log_abs(&traces_a);
+    let phi_b = sum_log_abs(&traces_b);
+    let phi_sep = Float::with_val(PREC, &phi_a + &phi_b);
+    eprintln!(
+        "\n  Φ₁(A) = {:.6}, Φ₁(B) = {:.6}, Φ₁(sep) = {:.6}",
+        phi_a.to_f64(), phi_b.to_f64(), phi_sep.to_f64()
+    );
 
     // Scan bond crossings
     let max_k: usize = args.iter().position(|a| a == "--scan")
-        .and_then(|p| args.get(p+1))
+        .and_then(|p| args.get(p + 1))
         .and_then(|s| s.parse().ok())
         .unwrap_or(6);
 
@@ -340,35 +352,36 @@ fn main() {
     eprintln!("  {:>4} {:>12} {:>12} {:>10}", "k", "Φ₁(mol)", "binding", "E(eV)");
     eprintln!("  {}", "-".repeat(42));
 
+    let d0_h2 = Float::with_val(PREC, qou_named_inputs::D0_H2_EV);
+    let half = Float::with_val(PREC, 1) / 2u32;
+
     for k in 0..=max_k {
-        // k inverse crossings at the boundary: σ_{n_a-1}⁻¹ each
-        let bond: Vec<i32> = (0..k).map(|_| -1i32).collect();  // -1 = σ₀⁻¹ at bond gen
+        let bond: Vec<i32> = (0..k).map(|_| -1i32).collect();
 
-        let mol_traces = molecular_trace_with_bond(&strands_a, &strands_b, &bond, q0);
+        let mol_traces = molecular_trace_with_bond(&strands_a, &strands_b, &bond, &q0);
+        let phi_mol = sum_log_abs(&mol_traces);
 
-        let phi_mol: f64 = mol_traces.iter()
-            .map(|&(_,tr)| if tr.abs() > 1e-300 { tr.abs().ln() } else { 0.0 })
-            .sum();
-
-        // Also compute unbonded in the SAME basis (k=0)
-        let phi_ref = if k == 0 { phi_mol } else {
-            let ref_traces = molecular_trace_with_bond(&strands_a, &strands_b, &[], q0);
-            ref_traces.iter().map(|&(_,tr)| if tr.abs()>1e-300 {tr.abs().ln()} else {0.0}).sum()
+        let phi_ref = if k == 0 {
+            phi_mol.clone()
+        } else {
+            let ref_traces = molecular_trace_with_bond(&strands_a, &strands_b, &[], &q0);
+            sum_log_abs(&ref_traces)
         };
 
-        let binding = phi_ref - phi_mol;
-        let e_ev = binding * e_mol;
+        let binding = Float::with_val(PREC, &phi_ref - &phi_mol);
+        let e_ev = Float::with_val(PREC, &binding * &e_mol);
 
-        let marker = if (e_ev - qou_named_inputs::D0_H2_EV).abs() < 0.5 { " <--" } else { "" };
-        eprintln!("  {:>4} {:>12.6} {:>12.6} {:>10.4}{}",
-            k, phi_mol, binding, e_ev, marker);
+        let marker = if Float::with_val(PREC, &e_ev - &d0_h2).abs() < half { " <--" } else { "" };
+        eprintln!(
+            "  {:>4} {:>12.6} {:>12.6} {:>10.4}{}",
+            k, phi_mol.to_f64(), binding.to_f64(), e_ev.to_f64(), marker
+        );
 
-        // Per-irrep detail for k=0 and k=3
         if k == 0 || k == 3 {
-            for &((a,b), tr) in &mol_traces {
-                let dim = generate_syt(a,b).len();
+            for ((a, b), tr) in &mol_traces {
+                let dim = generate_syt(*a, *b).len();
                 if dim > 0 {
-                    eprintln!("       ({},{}): dim={}, tr={:.6e}", a, b, dim, tr);
+                    eprintln!("       ({},{}): dim={}, tr={:.6e}", a, b, dim, tr.to_f64());
                 }
             }
         }

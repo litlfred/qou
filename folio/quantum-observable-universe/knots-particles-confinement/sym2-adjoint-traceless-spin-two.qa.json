@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "93c59e8d4dfb",
+          "ts": "7554fc8d9caa",
+          "lean": "10273a4402a4",
+          "lean_statement": "8e9370316b14"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:24:27.426Z",
+        "reviewed_sha": "78fb2e49a30c1bc95c7d6c223fb6b79f0f8ed6f0",
+        "evidence": "The narrative takes the j = 1 case of Clebsch-Gordan and the swap sign; Sl2Mod.sym2_adjoint_iso proves the same decomposition."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T19:24:27.426Z"
+}

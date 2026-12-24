@@ -41,5 +41,10 @@
   }
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "finite permutation-group computation on Bring's dessin (S5 monodromy); no q is involved"
+ "q0AnchorReason": "finite permutation-group computation on Bring's dessin (S5 monodromy); no q is involved",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:55:36.167638+00:00",
+ "scriptFile": "hurwitz.py",
+ "scriptHash": "1c37059997c0",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
 }

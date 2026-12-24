@@ -3,13 +3,14 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   label: "lem:descent",
   examples: ["ex:descent-lemma-su2"],
-  lean: { ref: "qou:QOU.descentHom_surjective", validation: "not_checked" },
+  lean: { ref: "qou:QOU.tower_descentHom_surjective", validation: "not_checked" },
   title: "Descent along the brane tower",
   tags: ["descent", "frobenius-hopf", "star-homomorphism"],
   uses: ["def:recursive-brane-tower"],
   proofs: ["prf:descent"],
   defines: ["descent"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "lean.ref moved to `QOU.tower_descentHom_surjective`: for every commutative Hopf algebra $A$ over a commutative ring the tower $A_{n+1} = T(A_n)$ is constructed (`TangentAlgebra.tower`, module `MathlibExt.TangentHopfAlgebra`) with $\\ell_n$, $r_n$ Hopf maps, and descent is a surjective algebra homomorphism on the commutant of $e_n$ at every level, with no hypothesis on the levels. `QOU.tower_descent_intertwines` is the equivariance at every level; since every level is commutative the adjoint action there is multiplication by the counit (`QOU.adEnd_of_comm`), so on the tower this is automatic, and the content is the noncommutative case `QOU.descentCompression_hopf_intertwines`. Endomorphisms are $R$-linear, as in the module realisation. This supersedes the 2026-11-22 caveat on Steps 1 to 3. Not formalised: the identification $\\mathrm{End}(X^{\\oplus k}) \\cong M_k(K)$ in the isotypic clause (Lean proves that there is no surjective algebra map $M_k(K) \\to M_j(K)$, by a dimension count where the text uses Wedderburn-Artin), and the identification $A_n = \\mathcal{O}(T^n G)$ with its semidirect product. Still not formalised: the clause at $n = 1$ that $(\\mathbf{C}, A_0, \\tau)$ is the original quantum observable universe (Lean has $A_0 = A$ as a commutative Hopf algebra, with no Frobenius form, vanishing condition or fibre functor), and the identification of the section algebras with the operator algebras (the functor tau)." },
     {
       kind: "caveat",
       date: "2026-11-22",

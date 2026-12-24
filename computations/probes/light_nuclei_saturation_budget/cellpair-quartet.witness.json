@@ -436,5 +436,7 @@
  "C2_heavy_worse": [
   "U238"
  ],
- "Q6_heavy_worse": []
+ "Q6_heavy_worse": [],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

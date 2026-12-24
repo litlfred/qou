@@ -41,8 +41,9 @@ is, in pointed braided language, the condition that the diagonal `ℤ/6 = ⟨(1,
 ## Results
 
 1. `glue_iff` — at `ℓ = 1` the diagonal `ℤ/6` is isotropic iff `n = ±5` in `ℤ/30`. Reading the
-   abelian charge as `n = 30 Y`, this is `Y_Q = ±1/6`: the same scale, and the same open sign,
-   as `neutral_lepton_iff` in `AnomalyFreeHypercharge`, reached from a different input.
+   abelian charge as `n = 30 Y`, this is `Y_Q ≡ ±1/6` modulo 1, with the same open sign as
+   `neutral_lepton_iff` in `AnomalyFreeHypercharge`. That theorem fixes the value; the glue does
+   not, since `Y_Q = ±5/6` also passes (`NeutralLineWindingCentreBlind.glue_at_winding_iff`).
 2. `glue_exists_iff_level` — some `n` glues iff `ℓ ∈ {1, 13, 37, 49}`, i.e. `ℓ ≡ 1 (mod 12)`;
    for each such `ℓ` the glue is again `n = ±5` (`glue_iff_of_level`).
 3. `perp_card`, `perp_eq_span`, `quotient_form` — `H^⊥` has 30 elements and is
@@ -118,7 +119,8 @@ def diagFamily (n : ZMod 30) (j : Fin 6) : G := (j : ℕ) • diag n
 theorem diagFamily_injective (n : ZMod 30) : Function.Injective (diagFamily n) := by
   revert n; decide
 
-/-- **Glue at `ℓ = 1`.** The diagonal `ℤ/6` is isotropic iff `n = ±5`, i.e. `Y_Q = ±1/6`. -/
+/-- **Glue at `ℓ = 1`.** The diagonal `ℤ/6` is isotropic iff `n = ±5`, i.e. `Y_Q ≡ ±1/6`
+modulo 1. -/
 theorem glue_iff (n : ZMod 30) : Isotropic (qf 1) (diagFamily n) ↔ n = 5 ∨ n = -5 := by
   unfold Isotropic; revert n; decide
 

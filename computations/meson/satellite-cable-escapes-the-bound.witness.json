@@ -1,39 +1,66 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-27T05:31:42.186323+00:00",
-  "commitSha": "1c46136815f0e1811f808af91f1c24a5ad2e4aa0",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T17:02:15.599161+00:00",
+  "commitSha": "c25128a413f47933f3e86abf85a84a3136688497",
   "assertions": [
     {
-      "name": "satellite_cable_exceeds_required_trace",
-      "computed": "4.9937848930689173797",
+      "name": "bbor_satellite_cable_ratio_below_one",
+      "computed": "0.19313881744854526893",
+      "expected": "0.193139",
+      "passed": true,
+      "tolerance": "1e-4",
+      "unit": "ratio",
+      "source": "max_b tr_M(2-cable) / sqrt(B_AME) on beta_Bor; < 1 means the necessary condition is NOT met"
+    },
+    {
+      "name": "bbor_cable_clears_requirement",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "1 iff the max-branch 2-cable reaches sqrt(B_AME) on beta_Bor"
+    },
+    {
+      "name": "grouped_satellite_cable_ratio_reproduces_record",
+      "computed": "4.9937846685853751362",
       "expected": "4.99378",
       "passed": true,
       "tolerance": "1e-4",
       "unit": "ratio",
-      "source": "max_b tr_M(2-cable) / sqrt(B_AME); >= 1 means the necessary condition is met"
+      "source": "the same quantity on the grouped intra word (comparison arm)"
     },
     {
-      "name": "control_uncabled_word_falls_short",
-      "computed": "0.68271975402849274107",
+      "name": "control_uncabled_word_falls_short_bbor",
+      "computed": "0.17738265571308708173",
+      "expected": "0.177383",
+      "passed": true,
+      "tolerance": "1e-4",
+      "unit": "ratio",
+      "source": "max_b tr_M(beta_b) / sqrt(B_AME) at n = 6, beta_Bor"
+    },
+    {
+      "name": "control_uncabled_word_falls_short_grouped",
+      "computed": "0.68271972333847464345",
       "expected": "0.68272",
       "passed": true,
       "tolerance": "1e-4",
       "unit": "ratio",
-      "source": "max_b tr_M(beta_b) / sqrt(B_AME) at n = 6"
+      "source": "max_b tr_M(beta_b) / sqrt(B_AME) at n = 6, grouped"
     },
     {
-      "name": "control_uncabled_max_matches_front2",
-      "computed": "1.0182750826938523554",
-      "expected": "1.018275083",
+      "name": "control_grouped_uncabled_max_matches_front2",
+      "computed": "5.2592884273150166157e-25",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-6",
+      "tolerance": "1e-9",
       "unit": "dimensionless",
-      "source": "two-remaining-fronts front2_max_branch_trace, via block_rep_braid_word rather than per_block_evaluation"
+      "source": "two-remaining-fronts front2_max_branch_trace = 1.01827508269385235536552"
     },
     {
       "name": "control_M1_normalisation_at_n12",
-      "computed": "1.0866814894592054841e-70",
+      "computed": "3.622271631530684947e-71",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-30",
@@ -42,7 +69,7 @@
     },
     {
       "name": "control_M1_normalisation_at_n6",
-      "computed": "5.4334074472960274205e-71",
+      "computed": "1.8111358157653424735e-71",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-30",
@@ -51,7 +78,7 @@
     },
     {
       "name": "control_identity_trace_is_one_at_n12",
-      "computed": "1.0866814894592054841e-70",
+      "computed": "3.622271631530684947e-71",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-30",
@@ -59,22 +86,40 @@
       "source": "tr_M(1) = 1 is Markov axiom M1"
     },
     {
-      "name": "control_convex_average_reproduces_atom_trace",
+      "name": "control_bbor_convex_average_reproduces_atom_trace",
+      "computed": "8.6997121660405285533e-16",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-7",
+      "unit": "dimensionless",
+      "source": "atomic-tr-m-mpfr-50dps-proton deuteron = 0.151968339204231607592665697751066141271240964655261151310301 (beta_Bor), read live"
+    },
+    {
+      "name": "control_grouped_convex_average_reproduces_atom_trace",
       "computed": "1.8519996023265282971e-9",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-7",
       "unit": "dimensionless",
-      "source": "sum_b w_b tr_M(beta_b) vs deuteron-real-sdp n_target"
+      "source": "nucleus-real-sdp-deuteron tr_M = 0.5751722457697739 (grouped), read live"
     },
     {
-      "name": "atom_convex_2cable_also_clears_the_requirement",
-      "computed": "1.1109865833030256594",
+      "name": "bbor_atom_convex_2cable_ratio",
+      "computed": "0.042990871479144223314",
+      "expected": "0.0429909",
+      "passed": true,
+      "tolerance": "1e-4",
+      "unit": "ratio",
+      "source": "sum_b w_b tr_M(2-cable of beta_b) / sqrt(B_AME), beta_Bor"
+    },
+    {
+      "name": "grouped_atom_convex_2cable_ratio",
+      "computed": "1.1109865333613063132",
       "expected": "1.11099",
       "passed": true,
       "tolerance": "1e-4",
       "unit": "ratio",
-      "source": "sum_b w_b tr_M(2-cable of beta_b) / sqrt(B_AME), the framework's own branch weights -- not the max over branches"
+      "source": "the same on the grouped word"
     },
     {
       "name": "control_cable_generators_within_h12",
@@ -87,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5691,
+  "durationMs": 9098,
   "computation": "satellite-cable-escapes-the-bound",
   "scriptFile": "satellite_cable_escapes_the_bound_probe.py",
-  "scriptHash": "048a55f2e3b5",
-  "scriptCommitSha": "7affd753c3a7eb0d9b9c0a31760e31437ecd163d",
+  "scriptHash": "422a92fd9907",
+  "scriptCommitSha": "c25128a413f47933f3e86abf85a84a3136688497",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -99,13 +144,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -113,16 +160,24 @@
     ],
     "reproduce": "python3 -u computations/meson/satellite_cable_escapes_the_bound_probe.py"
   },
-  "description": "The 2-parallel cable of the deuteron braid -- a genuine satellite -- reaches max_b tr_M = 7.448220 against the required 1.491498, i.e. 4.99x over, where the uncabled word reached only 1.018275 (0.683x). The atom's OWN convex-weighted 2-cable also clears it, at 1.657034 = 1.111x -- a thin margin. The satellite escapes the branch-convexity bound exactly as QOU.MassTheory.larger_index_set_escapes_the_bound predicted. Does NOT reproduce binding: the cost, support, Gram and LP all change at n=12 and none of that is redone; exceeding a NECESSARY condition is not sufficiency.",
+  "description": "The 2-parallel cable of the deuteron braid -- a genuine satellite -- on the canonical beta_Bor intra word reaches max_b tr_M = 0.288 against the required 1.4915 (ratio 0.193): it does NOT clear the necessary condition, and the atom's convex-weighted 2-cable reaches 0.043. On the grouped word (comparison arm) the same cable reaches 4.99x, the 2026-09 record. So the escape is a property of the grouped word, not of the satellite move. QOU.MassTheory.larger_index_set_escapes_the_bound (a larger index set CAN exceed the bound) is untouched; this 2-parallel pattern does not, on beta_Bor.",
   "data": {
     "branch_count": 32,
     "cable_word_length": 92,
-    "uncabled_max_trace": "1.01827508269385235536552",
-    "cable_min_trace": "0.14746776848583106107543",
-    "cable_max_trace": "7.44821970499603017377246",
-    "atom_2cable_trace": "1.65703416124888558080082",
-    "required_trace": "1.49149790479236007540919",
-    "ratio_cabled": "4.99378489306891737966741",
+    "uncabled_max_trace": "0.264565871235493882390483",
+    "cable_min_trace": "0.00766897589021415909317085",
+    "cable_max_trace": "0.288066154507897817040963",
+    "atom_2cable_trace": "0.0641207976187368745588255",
+    "required_trace": "1.49149797183905013850535",
+    "ratio_cabled": "0.193138817448545268929502",
+    "grouped_arm": {
+      "max_u": "1.01827508269385235536552",
+      "max_c": "7.44821970499603017377246",
+      "min_c": "0.14746776848583106107543",
+      "w_atom": "0.575172243917774297673472",
+      "cab_atom": "1.65703416124888558080082"
+    },
+    "intra_ordering_frame": "borromean (primary); grouped (comparison arm)",
     "lean_predicted_by": "qou:QOU.MassTheory.larger_index_set_escapes_the_bound"
   },
   "caveats": [

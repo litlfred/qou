@@ -202,7 +202,8 @@ def main() -> int:
     print(f"9 <= n <= {N}: cumulant test passes at {passes}")
     print(f"odd(d2) | Delta at {odd_divides}; odd(d2) > |Delta| for all {last_small + 1} <= n <= {N}")
     path = Path(__file__).with_name("cyclotomic-boundary-q1-expansion.witness.json")
-    path.write_text(json.dumps({
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    path.write_text(json.dumps(_WB_prov.stamp_staleness_metadata({
         "scriptFile": Path(__file__).name,
         "block": "conj:cyclotomic-boundary-at-keystone",
         "q0Anchor": "independent",
@@ -211,7 +212,7 @@ def main() -> int:
         "cumulant_test_passes": passes,
         "odd_d2_divides_delta": odd_divides,
         "odd_d2_exceeds_delta_from": last_small + 1,
-        "status": "closed forms checked against exact D(n) for n <= 24; proved for all n in cyclotomic_boundary_q1_proof_checks.py"},
+        "status": "closed forms checked against exact D(n) for n <= 24; proved for all n in cyclotomic_boundary_q1_proof_checks.py"}, script_path=__file__, engine=None),
         indent=1) + "\n")
     return 0
 

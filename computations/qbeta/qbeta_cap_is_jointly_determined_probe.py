@@ -83,10 +83,14 @@ from qbeta_net_trace_invariance_probe import (  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 60
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
     checks = []
 

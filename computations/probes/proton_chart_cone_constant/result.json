@@ -1,0 +1,40 @@
+{
+ "charts": [
+  {
+   "chart": "hbar",
+   "c0": "6",
+   "c1": "-18",
+   "c2": "29",
+   "first_term_constant": "2*Vol*(29)",
+   "vol_free_constant": false
+  },
+  {
+   "chart": "h",
+   "c0": "6",
+   "c1": "-18",
+   "c2": "47",
+   "first_term_constant": "2*Vol*(47)",
+   "vol_free_constant": false
+  },
+  {
+   "chart": "X",
+   "c0": "6",
+   "c1": "-18",
+   "c2": "38",
+   "first_term_constant": "2*Vol*(38)",
+   "vol_free_constant": false
+  },
+  {
+   "chart": "q_hbar_sq",
+   "c0": "6",
+   "c1": "-18",
+   "c2": "38",
+   "first_term_constant": "2*Vol*(38)",
+   "vol_free_constant": false
+  }
+ ],
+ "cone_identity_N3_exact": true,
+ "cone_boundary_terms": "F(1) - 2F(p^N) + F(p^{2N}); every term is a value of F (regulator line)",
+ "P3_hit": false,
+ "A_hit": false
+}

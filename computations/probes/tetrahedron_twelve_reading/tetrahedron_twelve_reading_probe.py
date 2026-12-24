@@ -2,11 +2,12 @@
 """Test of '12 = 3 tetrahedra x 4' in m_p/m_e = 2 (mu F_Bor) - 12. Scope (a), orientation only.
 mpmath 50 dps, no float64. Preregistered in preregistration.md. CODATA 2022 enters only as the comparison."""
 import mpmath as mp
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 with mp.workdps(50):
     S = mp.mpf
     VOL41 = 2 * mp.clsin(2, mp.pi / 3)
     V_IDEAL_TET = VOL41 / 2
-    MU_E, MP_E = S('206.7682827'), S('1836.152673426')
+    MU_E, MP_E = S('206.7682827'), S(_codata_value("proton-electron mass ratio"))
     q_mu = 1 / (1 - mp.sqrt(VOL41 / MU_E))
     qi = lambda n, q: (q**n - q**-n) / (q - 1 / q)
     def F(q):

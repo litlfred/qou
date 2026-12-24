@@ -22,5 +22,3 @@ $$
 $$
 
 *In particular, the coarsest admissible level, the least $n$ at which the witnessed partition truncation satisfies $k_{\max}(P, q, n) \le n$, is computationally sufficient. Unfolding to any deeper level is superfluous for trace-class invariants.*
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

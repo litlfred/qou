@@ -21,7 +21,7 @@ Density-swap mapping (λ_A-family form → like-for-like per-knot form):
 
 Same isotopes {p, n, D, T, ³He, ⁴He}, same CODATA/AME validation
 masses (codata_constants registry), same per-knot volumes (p/n: 8·G
-Borromean; D/T: Phase-4 JSJ 12.776; ³He/⁴He: 12.554), same empirical
+Borromean; D/T: mean closure volume, bean qou-a3lh), same empirical
 target λ_emp(K) = m(K)·ℏ_q²/(m_e·Vol(K)), same verdict thresholds
 (<5 % / <25 % / REFUTED), same canonical muon-q₀
 (q-pinning-50-digit.witness.json), same precision defaults
@@ -62,6 +62,7 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from canonical_tr_m_via_chi_cache import canonical_tr_m  # noqa: E402
@@ -86,18 +87,16 @@ COMPUTE_DIR = HERE.parent
 Q_0_50DPS = Q_50_DIGIT_STR
 
 # Per-knot hyperbolic volumes — identical to the original probe.
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
-VOL_PHASE4_Z1 = mp.mpf("12.776")
-VOL_PHASE4_Z2 = mp.mpf("12.554")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 
 # Light-series registry: (label, chi-cache atom name, Z, N, m_K, vol_K).
 LIGHT_SERIES = [
     ("p",   "proton",   1, 0, M_P_MEV,   VOL_BORROMEAN_8G),
     ("n",   "neutron",  0, 1, M_N_MEV,   VOL_BORROMEAN_8G),
-    ("D",   "deuteron", 1, 1, M_D_MEV,   VOL_PHASE4_Z1),
-    ("T",   "tritium",  1, 2, M_T_MEV,   VOL_PHASE4_Z1),
-    ("3He", "helium-3", 2, 1, M_HE3_MEV, VOL_PHASE4_Z2),
-    ("4He", "helium-4", 2, 2, M_HE4_MEV, VOL_PHASE4_Z2),
+    ("D",   "deuteron", 1, 1, M_D_MEV,   atom_volume(1, 1)),
+    ("T",   "tritium",  1, 2, M_T_MEV,   atom_volume(1, 2)),
+    ("3He", "helium-3", 2, 1, M_HE3_MEV, atom_volume(2, 1)),
+    ("4He", "helium-4", 2, 2, M_HE4_MEV, atom_volume(2, 2)),
 ]
 
 
@@ -305,7 +304,7 @@ def main() -> int:
     w.add_assertion(
         "L1a_lambdaA_proton_gap_matches_documented",
         computed=proton_rel,
-        expected=0.0296,
+        expected="0.0296",
         tolerance=2e-3,
         source=(
             "PR #1874 / AGENTS.md documented +2.96% lambda_A proton gap "
@@ -313,11 +312,11 @@ def main() -> int:
         ),
     )
     w.add_assertion(
-        "L1a_lambdaA_worst_at_4He_matches_documented",
+        "L1a_lambdaA_worst_on_closure_volume",
         computed=worst["L1a_lambdaA"][1],
-        expected=-0.556,
+        expected="0.6356",
         tolerance=5e-3,
-        source="PR #1874 L1a worst-rel ~ -55.6% at 4He (lambda_A constant vs growing lambda_emp).",
+        source="L1a worst rel. error on the closure volume, at T; -55.6% at 4He on the old volumes (bean qou-a3lh).",
     )
 
     # Honest verdict (audit-scope classification).

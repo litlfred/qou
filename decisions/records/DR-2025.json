@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2025",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and…",
+  "decides": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and…",
+  "statement": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and merge PR 17434.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1686",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1686",
+      "quote": "Admit at T3 and merge"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQ87G73hJ1ZK9aj816Npm82"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#17433",
+      "url": "https://github.com/litlfred/qou/pull/17433"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-i7ip"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-wdkt"
+    },
+    {
+      "kind": "file",
+      "ref": "beans qou-i7ip, qou-wdkt; issue #17433"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1686"
+    }
+  ],
+  "summary": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1686",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17433",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

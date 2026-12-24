@@ -64,7 +64,6 @@ from witness_base import WitnessBuilder  # noqa: E402
 set_compute_dps()
 
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
-from pyhecke.gram import h as _h_f  # noqa: E402
 from q_parameter import HA_MP  # noqa: E402 — exact mpf, not the f64 twin
 
 H = HA_MP
@@ -207,7 +206,10 @@ def main() -> None:
         computed=by["deuteron"]["branches"], expected=32, tolerance=0,
         unit="count",
         source="2^(2A+1) at A=2, against the sibling's 32/32 SnapPy sweep.")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates atom-branch convexity bound using canonical proton anchor q_parameter",
+    })
 
     print(f"{'iso':>9} {'A':>2} {'letters':>8} {'avg':>4} {'2A+1':>5} "
           f"{'branches':>9} {'sum|w|':>8} {'convex':>7} {'all homog':>10}")

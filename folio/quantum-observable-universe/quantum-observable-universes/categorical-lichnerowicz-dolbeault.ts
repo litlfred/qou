@@ -5,6 +5,7 @@ export default remark({
   label: "rem:categorical-lichnerowicz-dolbeault",
   title: "The Dolbeault reading of the categorical Dirac operator on Bring's surface",
   uses: [
+    "prop:module-connection-twist",
     "rem:categorical-lichnerowicz-reduction",
     "def:categorical-dirac-operator",
   ],

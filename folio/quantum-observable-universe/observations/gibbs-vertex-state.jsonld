@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation"
   ],
+  "cites": [
+    "references/carey-rennie-tong2008"
+  ],
   "tags": [
     "beta-decay",
     "neutron-mass",

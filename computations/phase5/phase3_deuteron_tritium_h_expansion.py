@@ -60,99 +60,99 @@ def dim_syt(shape):
 
 def yl_chi_for_atom(shape, Z, N, q_val, dps=60):
     """Compute y_λ·χ^λ(T_w_atom) at specific q for atom (Z,N)."""
-    mp.mp.dps = dps
-    q_f = float(q_val)
+    with mp.workdps(max(dps, mp.mp.dps)):
+        q_f = float(q_val)
 
-    y_val = y_lambda_wenzl_bridge_numeric(list(shape), q_val, dps=dps)
+        y_val = y_lambda_wenzl_bridge_numeric(list(shape), q_val, dps=dps)
 
-    sigmas, dim, syts = build_seminormal_matrices(shape, q=q_f)
-    if dim == 0:
-        return mp.mpf(0), mp.mpf(0), mp.mpf(0)
+        sigmas, dim, syts = build_seminormal_matrices(shape, q=q_f)
+        if dim == 0:
+            return mp.mpf(0), mp.mpf(0), mp.mpf(0)
 
-    n = sum(shape)
-    word = atom_braid_word_3A(Z, N)
-    chi_val = chi_lambda_of_word(sigmas, dim, word, n - 1)
+        n = sum(shape)
+        word = atom_braid_word_3A(Z, N)
+        chi_val = chi_lambda_of_word(sigmas, dim, word, n - 1)
 
-    return mp.mpf(y_val) * mp.mpf(chi_val), mp.mpf(y_val), mp.mpf(chi_val)
+        return mp.mpf(y_val) * mp.mpf(chi_val), mp.mpf(y_val), mp.mpf(chi_val)
 
 
 def h_expand_atom(Z, N, atom_name, q_points, h_points, n_terms=5, dps=60):
     """Per-partition h-expansion for atom (Z,N) at H_{3(Z+N)}."""
-    A = Z + N
-    n = 3 * A
-    parts = list(partitions_of(n))
+    with mp.workdps(max(dps, mp.mp.dps)):
+        A = Z + N
+        n = 3 * A
+        parts = list(partitions_of(n))
 
-    print(f"\n  {atom_name} (Z={Z}, N={N}, A={A}, n={n}, p({n})={len(parts)} partitions)")
+        print(f"\n  {atom_name} (Z={Z}, N={N}, A={A}, n={n}, p({n})={len(parts)} partitions)")
 
-    all_results = []
-    h2_total = mp.mpf(0)
+        all_results = []
+        h2_total = mp.mpf(0)
 
-    for shape_list in parts:
-        shape = tuple(shape_list)
-        d = dim_syt(shape)
+        for shape_list in parts:
+            shape = tuple(shape_list)
+            d = dim_syt(shape)
 
-        if d > 500:
-            all_results.append({
-                "partition": list(shape), "d_lambda": d,
-                "status": "skipped_too_large",
-            })
-            continue
+            if d > 500:
+                all_results.append({
+                    "partition": list(shape), "d_lambda": d,
+                    "status": "skipped_too_large",
+                })
+                continue
 
-        f_vals = []
-        y0 = chi0 = None
-        for qi_idx, qi in enumerate(q_points[:n_terms]):
-            prod_val, y_val, chi_val = yl_chi_for_atom(shape, Z, N, qi, dps=dps)
-            f_vals.append(prod_val)
-            if qi_idx == 0:
-                y0, chi0 = y_val, chi_val
+            f_vals = []
+            y0 = chi0 = None
+            for qi_idx, qi in enumerate(q_points[:n_terms]):
+                prod_val, y_val, chi_val = yl_chi_for_atom(shape, Z, N, qi, dps=dps)
+                f_vals.append(prod_val)
+                if qi_idx == 0:
+                    y0, chi0 = y_val, chi_val
 
-        mp.mp.dps = dps
-        V = mp.matrix(n_terms, n_terms)
-        for i in range(n_terms):
-            for k in range(n_terms):
-                V[i, k] = h_points[i] ** k
-        rhs = mp.matrix(n_terms, 1)
-        for i in range(n_terms):
-            rhs[i] = f_vals[i]
+            V = mp.matrix(n_terms, n_terms)
+            for i in range(n_terms):
+                for k in range(n_terms):
+                    V[i, k] = h_points[i] ** k
+            rhs = mp.matrix(n_terms, 1)
+            for i in range(n_terms):
+                rhs[i] = f_vals[i]
 
-        try:
-            coeffs = mp.lu_solve(V, rhs)
-            c2 = coeffs[2]
-            h2_total += c2
+            try:
+                coeffs = mp.lu_solve(V, rhs)
+                c2 = coeffs[2]
+                h2_total += c2
 
-            all_results.append({
-                "partition": list(shape),
-                "d_lambda": d,
-                "y_at_q0": str(mp.nstr(y0, 15)),
-                "chi_at_q0": str(mp.nstr(chi0, 12)),
-                "product_at_q0": str(mp.nstr(f_vals[0], 15)),
-                "h2_coefficient": str(mp.nstr(c2, 15)),
-            })
-        except Exception:
-            all_results.append({
-                "partition": list(shape), "d_lambda": d,
-                "status": "solve_failed",
-            })
+                all_results.append({
+                    "partition": list(shape),
+                    "d_lambda": d,
+                    "y_at_q0": str(mp.nstr(y0, 15)),
+                    "chi_at_q0": str(mp.nstr(chi0, 12)),
+                    "product_at_q0": str(mp.nstr(f_vals[0], 15)),
+                    "h2_coefficient": str(mp.nstr(c2, 15)),
+                })
+            except Exception:
+                all_results.append({
+                    "partition": list(shape), "d_lambda": d,
+                    "status": "solve_failed",
+                })
 
-    # Sort by |product| at q₀
-    evaluated = [r for r in all_results if "product_at_q0" in r]
-    evaluated.sort(key=lambda r: -abs(mp.mpf(r["product_at_q0"])))
+        # Sort by |product| at q₀
+        evaluated = [r for r in all_results if "product_at_q0" in r]
+        evaluated.sort(key=lambda r: -abs(mp.mpf(r["product_at_q0"])))
 
-    # Print top contributors
-    print(f"    Top 5 trace-dominant partitions:")
-    tr_total = sum(abs(mp.mpf(r["product_at_q0"])) for r in evaluated)
-    for rank, r in enumerate(evaluated[:5], 1):
-        pct = abs(mp.mpf(r["product_at_q0"])) / tr_total * 100 if tr_total > 0 else 0
-        print(f"      {rank}. {str(r['partition']):>20s}  d={r['d_lambda']:>4d}  "
-              f"|y·χ|={mp.nstr(abs(mp.mpf(r['product_at_q0'])), 8):>12s}  "
-              f"h²={mp.nstr(mp.mpf(r['h2_coefficient']), 8):>12s}  "
-              f"({mp.nstr(mp.mpf(str(pct)), 4)}%)")
+        # Print top contributors
+        print(f"    Top 5 trace-dominant partitions:")
+        tr_total = sum(abs(mp.mpf(r["product_at_q0"])) for r in evaluated)
+        for rank, r in enumerate(evaluated[:5], 1):
+            pct = abs(mp.mpf(r["product_at_q0"])) / tr_total * 100 if tr_total > 0 else 0
+            print(f"      {rank}. {str(r['partition']):>20s}  d={r['d_lambda']:>4d}  "
+                  f"|y·χ|={mp.nstr(abs(mp.mpf(r['product_at_q0'])), 8):>12s}  "
+                  f"h²={mp.nstr(mp.mpf(r['h2_coefficient']), 8):>12s}  "
+                  f"({mp.nstr(mp.mpf(str(pct)), 4)}%)")
 
-    print(f"\n    h² TOTAL (all partitions): {mp.nstr(h2_total, 15)}")
-    is_zero = abs(h2_total) < 1e-6
-    print(f"    h² = 0 cancellation: {'YES ✓' if is_zero else 'NO — non-zero h²'}")
+        print(f"\n    h² TOTAL (all partitions): {mp.nstr(h2_total, 15)}")
+        is_zero = abs(h2_total) < 1e-6
+        print(f"    h² = 0 cancellation: {'YES ✓' if is_zero else 'NO — non-zero h²'}")
 
-    return all_results, h2_total
+        return all_results, h2_total
 
 
 def main():

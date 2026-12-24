@@ -1,5 +1,5 @@
 import QOU.MassTheory.MTower.SuqStates
-import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassSBounds
 
 /-!
 # Archimedean `∑'` Specialisation of `SuqStates` (`ℝ`)
