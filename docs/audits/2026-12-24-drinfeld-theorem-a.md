@@ -25,8 +25,8 @@ freeness. The formal parameter is the tower `k[h]/(h^n)`, and a compatible famil
 algebra.
 
 ## Why it holds
-**Existence.** A rational associator series exists (`exists_formal_rational_associator`, already on main). Put
-`c t₁₂ + …` for its letters. Each relation of the series becomes the matching relation in `U(L)^{⊗3}` or `U(L)^{⊗4}`.
+**Existence.** A rational associator series exists (`exists_formal_rational_associator`, already on main). Substitute
+`c·(Δ⊗id)t` and `c·t₂₃` for its two letters. Each relation of the series becomes the matching relation in `U(L)^{⊗3}` or `U(L)^{⊗4}`.
 Words of length `n` vanish when `c^n = 0`, so one series gives all levels at once.
 
 **Uniqueness.** Let two solutions agree modulo `c^m`. Their difference there is a cocycle of the coproduct complex
