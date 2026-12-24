@@ -12,7 +12,7 @@
   ],
   "label": "rem:k12-barrier-bypass",
   "kind": "remark",
-  "title": "Homological framework analytically bypasses the $k \\geq 12$ matrix-evaluation barrier",
+  "title": "The homological shell statement and the $k \\geq 12$ matrix-evaluation barrier",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-homological-shell-condensation"
   ],
