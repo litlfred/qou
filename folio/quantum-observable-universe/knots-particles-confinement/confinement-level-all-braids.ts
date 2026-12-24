@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:confinement-level-all-braids",
-  title: "All braids on $n$ strands have the same confinement level",
+  title: "All braids on $n$ strands lie in the same filtration levels",
   proofs: ["prf:confinement-level-all-braids"],
   lean: {
     ref: "qou:QOU.SchurWeyl.ConfinementLevelOfBraids.braid_mem_iff",

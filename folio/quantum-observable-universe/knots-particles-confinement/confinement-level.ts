@@ -3,7 +3,7 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:confinement-level",
   defines: ["confinement-level"],
-  title: "Confinement level via shadow-price filtration",
+  title: "Confinement level read from the block terms of the trace",
   lean: { ref: "qou:QOU.HeckeTL.BlockEnergyLevel.level",
     validation: "leanok",
   },
