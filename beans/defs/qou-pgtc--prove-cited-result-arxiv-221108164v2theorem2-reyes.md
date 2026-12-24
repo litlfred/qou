@@ -50,3 +50,5 @@ The corrected statement is in litlfred/qou#18580. The proof has started on a new
 
 ## 2026-12-24 hydrogen thread
 Proved for function fields: `RiemannRoch.weierstrass_transitive_iff` (PR 18670, issue 18485). Proved for compact Riemann surfaces: `CompactSurface.reyesCaroccaThm2`, only the three standard axioms, on branch claude/compact-surface-functions-17980785804814; its pull request follows 18670.
+
+2026-12-24 08:15Z: the Riemann surface proof is PR 18830; it merges after 18670.

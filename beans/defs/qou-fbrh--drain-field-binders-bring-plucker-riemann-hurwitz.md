@@ -28,3 +28,6 @@ Claimed by 'Derive electric charge from braid writhe'.
 
 ## 2026-12-24 07:32Z PR 18670: 11 more files
 litlfred allowed (card, "Allow the 11 files") the function-field version of Reyes-Carocca's Theorem 2: `BringGenus/CurveOfModel` and `RiemannHurwitz/{KleinQuartic,QuarticCanonical,QuarticCurves,QuarticDifferentials,QuarticFamily,QuarticFlexes,QuarticOrbit,QuarticSymmetricPoints,SymmetricFourAction,TransitiveQuartics}`. Probe over `[CommRing] [IsDomain]`: none compiles.
+
+## 2026-12-24 08:05Z PR 18830: 8 more files
+litlfred allowed (card, "Open it, merge when checks pass") the Riemann surface proof of Reyes-Carocca Theorem 2: `RiemannHurwitz/{BringPoints,CanonicalEmbedding,CoordinateDifferential,PlaceOverPoint,QuarticPoints,SeparatingSubfield,SimpleWeights}` (field-bound, stage 4) and `SequenceSpan` (any ring, stage 3).
