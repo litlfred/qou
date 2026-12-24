@@ -28,7 +28,7 @@ def body (P K : Fin 4 → ℝ × ℂ × ℝ) : Set H3 :=
 variable {x : Fin 6 → ℝ}
 
 theorem two_mul_vol_frame (h : Signs x) : H3.vol (body (face x) (vert x)) ≠ ⊤ ∧
-    2 * orient x * (H3.vol (body (face x) (vert x))).toReal = triangles (zpt x) := by
+    2 * orient x * (H3.vol (body (face x) (vert x))).toReal = triangles (idealPt x) := by
   obtain ⟨w, hw₁, hw⟩ := exists_dual (det4_vert_ne_zero h)
   set c : Fin 4 → Fin 4 → ℝ := fun i j => if i = j then 1 else coshL x i j with hc
   set s : Fin 4 → Fin 4 → ℝ := fun i j => if i = j then 1 else expNeg x i j with hs
@@ -64,7 +64,7 @@ theorem two_mul_vol_frame (h : Signs x) : H3.vol (body (face x) (vert x)) ≠ �
     rw [Bf_vert_vert h.diag h.det h.pos, coshL_self h.diag h.det]
   have key := two_mul_vol_eq_surface (K := vert x) (w := w) (s := s) (c := c)
     (r := fun i j => (s i j)⁻¹) (q := liftB none) (y := y)
-    (t := fun a b c => blochD ((zpt x c - zpt x a) / (zpt x b - zpt x a)))
+    (t := fun a b c => blochD ((idealPt x c - idealPt x a) / (idealPt x b - idealPt x a)))
     (det4_vert_ne_zero h) (fun i j => (hsum i j).1)
     (fun i j => by simp only [hs, eq_comm (a := i), expNeg_symm i j]) (fun _ _ => rfl)
     (fun i j => (hsum i j).2.2.2) (fun i j => (hsum i j).2.1.trans (hsum i j).2.2.2)
@@ -82,8 +82,8 @@ theorem two_mul_vol_frame (h : Signs x) : H3.vol (body (face x) (vert x)) ≠ �
     ext p
     have h1 : ∀ i, Bf (face x i) (liftH p) = -gdet x / vnorm x i * lin (w i) (liftH p) := by
       intro i
-      conv_lhs => rw [hw₁ (liftH p), Bf_fsum]
-      simp only [Bf_symm (face x i), Bf_vert_face h.diag h.det h.pos, mul_ite, mul_zero,
+      conv_lhs => rw [hw₁ (liftH p), Bf_sum]
+      simp only [Bf_comm (face x i), Bf_vert_face h.diag h.det h.pos, mul_ite, mul_zero,
         Finset.sum_ite_eq', Finset.mem_univ, if_true]
       ring
     have h2 := fun i => Bf_vertex hw₁ hBs hB i (liftH p)

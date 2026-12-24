@@ -36,8 +36,8 @@ theorem hasDerivAt_surface {z : Fin 4 × Fin 4 → ℝ → ℂ} {z' : Fin 4 × F
       conj (nu (P (oth i j).2 s) (z (i, j) s)) = -(Real.cos (α i j s) : ℂ) +
         Complex.I * ((κ * par i j) * Real.sin (α i j s) : ℝ))
     (hd : ∀ a b, a.1 ≠ a.2 → b.1 ≠ b.2 → a ≠ b → z a t ≠ z b t)
-    (hg : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → len (z (i, j) t) (z (i, k) t) =
-      len (z (j, i) t) (z (k, i) t) + g i j + g i k) :
+    (hg : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → logDist (z (i, j) t) (z (i, k) t) =
+      logDist (z (j, i) t) (z (k, i) t) + g i j + g i k) :
     HasDerivAt (fun s => surface fun a b c => blochD ((z c s - z a s) / (z b s - z a s)))
       (κ * (α' 0 1 * (g 0 1 + g 1 0) + α' 0 2 * (g 0 2 + g 2 0) + α' 0 3 * (g 0 3 + g 3 0) +
         α' 1 2 * (g 1 2 + g 2 1) + α' 1 3 * (g 1 3 + g 3 1) + α' 2 3 * (g 2 3 + g 3 2))) t := by
@@ -46,10 +46,10 @@ theorem hasDerivAt_surface {z : Fin 4 × Fin 4 → ℝ → ℂ} {z' : Fin 4 × F
   have hpar : ∀ i j : Fin 4, i ≠ j → (par i j : ℝ) = 1 ∨ (par i j : ℝ) = -1 := by
     intro i j h
     fin_cases i <;> fin_cases j <;> first | exact absurd rfl h | exact Or.inl rfl | exact Or.inr rfl
-  have key := surface_faceTerm (L := fun a b => len (z a t) (z b t))
+  have key := surface_faceTerm (L := fun a b => logDist (z a t) (z b t))
     (Θ := fun a b => turn (z a t) (z b t) (z' a) (z' b))
     (φ := fun l a => (n l a / nu (P l t) (z a t)).im / 2) (e := fun i j => κ * α' i j / 2) (g := g)
-    (fun a b => by simp only [len, norm_sub_rev])
+    (fun a b => by simp only [logDist, norm_sub_rev])
     (fun l a b hab ⟨h2, h3, h4, h5, h6, h7⟩ => turn_eq_of_plane (hz a h2) (hz b h3)
       (hn l a h2 h4 h5) (hn l b h3 h6 h7) (h1 l) (hP l a h2 h4 h5) (hP l b h3 h6 h7)
       (hd a b h2 h3 hab))
@@ -64,7 +64,7 @@ theorem hasDerivAt_surface {z : Fin 4 × Fin 4 → ℝ → ℂ} {z' : Fin 4 × F
   have hR := surface_rel (R := fun (f : ℝ → ℝ) (d : ℝ) => HasDerivAt f (-d) t)
     (fun h h' => (HasDerivAt.add h h').congr_deriv (neg_add _ _).symm) (fun h => HasDerivAt.neg h)
     (T := fun a b c s => blochD ((z c s - z a s) / (z b s - z a s)))
-    (t := fun a b c => faceTerm (len (z a t) (z b t)) (len (z b t) (z c t)) (len (z c t) (z a t))
+    (t := fun a b c => faceTerm (logDist (z a t) (z b t)) (logDist (z b t) (z c t)) (logDist (z c t) (z a t))
       (turn (z a t) (z b t) (z' a) (z' b)) (turn (z b t) (z c t) (z' b) (z' c))
       (turn (z c t) (z a t) (z' c) (z' a)))
     (fun a b c ⟨ha, hb, hc, h1, h2, h3⟩ => hasDerivAt_blochD_triangle (hz a ha) (hz b hb) (hz c hc)

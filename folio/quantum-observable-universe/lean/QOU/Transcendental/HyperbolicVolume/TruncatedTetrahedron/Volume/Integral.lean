@@ -1,8 +1,16 @@
-import QOU.Core.HyperbolicVolume.TruncatedRel
-import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Reflect
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Integral.Defs
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Integral.HasIntAdd
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Integral.HasIntConstMul
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Integral.HasIntIte
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Integral.HasIntNeg
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Integral.HasIntOuter
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Integral.HasIntSub
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Integral.HasIntSurface
 
 /-!
 # The volume of a truncated tetrahedron is a sum over boundary triangles
+
+The other steps are in the modules of `Integral/`, one theorem in each.
 
 Archimedean step: T3 two_mul_vol_eq_surface
 -/
@@ -15,46 +23,8 @@ namespace QOU.HyperbolicVolume.TruncatedTetrahedron
 
 open TruncatedChain TruncatedRegions
 
-/-- `f` is integrable with integral `a`. -/
-def HasInt (f : H3 → ℝ) (a : ℝ) : Prop := Integrable f H3.vol ∧ ∫ p, f p ∂H3.vol = a
-
-theorem HasInt.add {f g : H3 → ℝ} {a b : ℝ} (hf : HasInt f a) (hg : HasInt g b) :
-    HasInt (fun p => f p + g p) (a + b) :=
-  ⟨hf.1.add hg.1, by rw [integral_add hf.1 hg.1, hf.2, hg.2]⟩
-
-theorem HasInt.sub {f g : H3 → ℝ} {a b : ℝ} (hf : HasInt f a) (hg : HasInt g b) :
-    HasInt (fun p => f p - g p) (a - b) :=
-  ⟨hf.1.sub hg.1, by rw [integral_sub hf.1 hg.1, hf.2, hg.2]⟩
-
-theorem HasInt.const_mul {f : H3 → ℝ} {a : ℝ} (r : ℝ) (hf : HasInt f a) :
-    HasInt (fun p => r * f p) (r * a) :=
-  ⟨hf.1.const_mul r, by rw [integral_const_mul, hf.2]⟩
-
-theorem HasInt.neg {f : H3 → ℝ} {a : ℝ} (hf : HasInt f a) : HasInt (fun p => -f p) (-a) :=
-  ⟨hf.1.neg, by rw [integral_neg, hf.2]⟩
-
 variable {T : H3 → Fin 4 × Fin 4 → Fin 4 × Fin 4 → Fin 4 × Fin 4 → ℝ}
   {t : Fin 4 × Fin 4 → Fin 4 × Fin 4 → Fin 4 × Fin 4 → ℝ}
-
-theorem hasInt_surface (h : ∀ a b c, a.1 ≠ a.2 ∧ b.1 ≠ b.2 ∧ c.1 ≠ c.2 ∧ a ≠ b ∧ b ≠ c ∧ c ≠ a →
-    HasInt (fun p => T p a b c) (t a b c)) : HasInt (fun p => surface (T p)) (surface t) :=
-  surface_rel (T := fun a b c p => T p a b c) HasInt.add HasInt.neg h
-
-theorem hasInt_outer (h : ∀ a b c, a.1 ≠ a.2 ∧ b.1 ≠ b.2 ∧ c.1 ≠ c.2 ∧ a ≠ b ∧ b ≠ c ∧ c ≠ a →
-    HasInt (fun p => T p a b c) (t a b c)) : HasInt (fun p => outer (T p)) (outer t) :=
-  outer_rel (T := fun a b c p => T p a b c) HasInt.add HasInt.neg h
-
-/-- The indicator function of a set of finite volume. -/
-theorem hasInt_ite {P : H3 → Prop} [DecidablePred P] (hm : MeasurableSet {p | P p})
-    (hfin : H3.vol {p | P p} ≠ ⊤) :
-    HasInt (fun p => if P p then 1 else 0) (H3.vol {p | P p}).toReal := by
-  have e : (fun p => if P p then (1 : ℝ) else 0) = {p | P p}.indicator 1 := by
-    funext p
-    by_cases h : P p
-    · rw [if_pos h, Set.indicator_of_mem (show p ∈ {p | P p} from h)]; rfl
-    · rw [if_neg h, Set.indicator_of_notMem (show p ∉ {p | P p} from h)]
-  rw [e]
-  exact ⟨(integrable_indicator_iff hm).2 (integrableOn_const hfin), integral_indicator_one hm⟩
 
 variable {K : Fin 4 → ℝ × ℂ × ℝ} {w : Fin 4 → Fin 4 → ℝ} {s c r : Fin 4 → Fin 4 → ℝ}
   {q : ℝ × ℂ × ℝ} {y : Fin 4 → ℝ}

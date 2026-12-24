@@ -24,7 +24,7 @@ namespace QOU.HyperbolicVolume.IdealSchlafli
 open QOU.Archimedean.FiveTermProof TruncatedChain
 
 /-- The logarithm of the distance of two points. -/
-noncomputable def len (z w : ℂ) : ℝ := Real.log ‖z - w‖
+noncomputable def logDist (z w : ℂ) : ℝ := Real.log ‖z - w‖
 
 /-- The rate of turning of the segment from `w` to `z`, when these points move with the velocities
 `z'` and `w'`. -/
@@ -35,7 +35,7 @@ theorem hasDerivAt_blochD_triangle {a b c : ℝ → ℂ} {a' b' c' : ℂ} {t : �
     (ha : HasDerivAt a a' t) (hb : HasDerivAt b b' t) (hc : HasDerivAt c c' t)
     (hab : a t ≠ b t) (hbc : b t ≠ c t) (hca : c t ≠ a t) :
     HasDerivAt (fun s => blochD ((c s - a s) / (b s - a s)))
-      (-faceTerm (len (a t) (b t)) (len (b t) (c t)) (len (c t) (a t))
+      (-faceTerm (logDist (a t) (b t)) (logDist (b t) (c t)) (logDist (c t) (a t))
         (turn (a t) (b t) a' b') (turn (b t) (c t) b' c') (turn (c t) (a t) c' a')) t := by
   have hba0 : b t - a t ≠ 0 := sub_ne_zero.2 hab.symm
   have hbc0 : b t - c t ≠ 0 := sub_ne_zero.2 hbc
@@ -52,11 +52,11 @@ theorem hasDerivAt_blochD_triangle {a b c : ℝ → ℂ} {a' b' c' : ℂ} {t : �
     rw [hw, hd', ← neg_sub b' a', ← neg_sub (b t) (a t), neg_div_neg_eq]; field_simp
   have e2 : d / (1 - w) = (a' - b') / (a t - b t) - (b' - c') / (b t - c t) := by
     rw [h1w, hd', ← neg_sub b' a', ← neg_sub (b t) (a t), neg_div_neg_eq]; field_simp; ring
-  have l1 : Real.log ‖w‖ = len (c t) (a t) - len (a t) (b t) := by
-    rw [hw, norm_div, Real.log_div (norm_ne_zero_iff.2 hca0) (norm_ne_zero_iff.2 hba0), len, len,
+  have l1 : Real.log ‖w‖ = logDist (c t) (a t) - logDist (a t) (b t) := by
+    rw [hw, norm_div, Real.log_div (norm_ne_zero_iff.2 hca0) (norm_ne_zero_iff.2 hba0), logDist, logDist,
       norm_sub_rev (a t)]
-  have l2 : Real.log ‖1 - w‖ = len (b t) (c t) - len (a t) (b t) := by
-    rw [h1w, norm_div, Real.log_div (norm_ne_zero_iff.2 hbc0) (norm_ne_zero_iff.2 hba0), len, len,
+  have l2 : Real.log ‖1 - w‖ = logDist (b t) (c t) - logDist (a t) (b t) := by
+    rw [h1w, norm_div, Real.log_div (norm_ne_zero_iff.2 hbc0) (norm_ne_zero_iff.2 hba0), logDist, logDist,
       norm_sub_rev (a t)]
   have key : cD w * d = -((Real.log ‖w‖ : ℝ) : ℂ) * (d / (1 - w)) -
       ((Real.log ‖1 - w‖ : ℝ) : ℂ) * (d / w) := by

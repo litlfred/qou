@@ -1,8 +1,10 @@
-import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Corner
-import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Lorentz
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Body.AeNeOff
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Body.ExistsDual
 
 /-!
 # The volume of the truncated tetrahedron as a sum over boundary triangles
+
+The other steps are in the modules of `Body/`, one theorem in each.
 
 Archimedean step: T3 ae_surface_eq
 -/
@@ -15,100 +17,7 @@ namespace QOU.HyperbolicVolume.TruncatedTetrahedron
 
 open TruncatedChain TruncatedRegions
 
-/-- The coordinates in a basis are given by linear functionals. -/
-theorem exists_dual {K : Fin 4 → ℝ × ℂ × ℝ} (hK : det4 K ≠ 0) : ∃ w : Fin 4 → Fin 4 → ℝ,
-    (∀ Y, Y = ∑ i, lin (w i) Y • K i) ∧ ∀ i j, lin (w i) (K j) = if j = i then 1 else 0 := by
-  have e : ∀ i Y, det4 (Function.update K i Y) = lin ![det4 (Function.update K i (1, 0, 0)),
-      det4 (Function.update K i (0, 1, 0)), det4 (Function.update K i (0, Complex.I, 0)),
-      det4 (Function.update K i (0, 0, 1))] Y := by
-    intro i Y
-    fin_cases i <;> simp only [lin, det4, d4, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
-      Function.update_self, ne_eq, Fin.reduceEq, not_false_eq_true, Function.update_of_ne,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Complex.zero_re, Complex.zero_im,
-      Complex.one_re, Complex.one_im, Complex.I_re, Complex.I_im] <;> ring
-  refine ⟨fun i m => (det4 K)⁻¹ * (![det4 (Function.update K i (1, 0, 0)),
-      det4 (Function.update K i (0, 1, 0)), det4 (Function.update K i (0, Complex.I, 0)),
-      det4 (Function.update K i (0, 0, 1))] : Fin 4 → ℝ) m, ?_, ?_⟩
-  · intro Y
-    have h : ∀ i, lin (fun m => (det4 K)⁻¹ * (![det4 (Function.update K i (1, 0, 0)),
-        det4 (Function.update K i (0, 1, 0)), det4 (Function.update K i (0, Complex.I, 0)),
-        det4 (Function.update K i (0, 0, 1))] : Fin 4 → ℝ) m) Y =
-        (det4 K)⁻¹ * det4 (Function.update K i Y) := fun i => by
-      rw [e i Y]; simp only [lin]; ring
-    simp only [h, mul_smul, ← Finset.smul_sum]
-    rw [← det4_smul_eq_sum, smul_smul, inv_mul_cancel₀ hK, one_smul]
-  · intro i j
-    have h : lin (fun m => (det4 K)⁻¹ * (![det4 (Function.update K i (1, 0, 0)),
-        det4 (Function.update K i (0, 1, 0)), det4 (Function.update K i (0, Complex.I, 0)),
-        det4 (Function.update K i (0, 0, 1))] : Fin 4 → ℝ) m) (K j) =
-        (det4 K)⁻¹ * det4 (Function.update K i (K j)) := by
-      rw [e i (K j)]; simp only [lin]; ring
-    rw [h]
-    split_ifs with hij
-    · rw [hij, Function.update_eq_self, inv_mul_cancel₀ hK]
-    · have h0 : det4 (Function.update K i (K j)) = 0 :=
-        det4_eq_zero_of_eq (Function.update K i (K j)) (Ne.symm hij) (by
-          rw [Function.update_self, Function.update_of_ne hij])
-      rw [h0, mul_zero]
-
 variable {K : Fin 4 → ℝ × ℂ × ℝ} {w : Fin 4 → Fin 4 → ℝ}
-
-/-- The planes `xᵢ = ∑ aᵢⱼ xⱼ` have volume zero. -/
-theorem ae_ne_off (hw : ∀ i j, lin (w i) (K j) = if j = i then 1 else 0) (a : Fin 4 → Fin 4 → ℝ) :
-    ∀ᵐ p ∂H3.vol, ∀ i, lin (w i) (liftH p) ≠ off a (fun j => lin (w j) (liftH p)) i := by
-  rw [ae_all_iff]
-  intro i
-  set v : Fin 4 → ℝ := fun m => w i m - ∑ j, if j = i then 0 else a i j * w j m with hv
-  have e : ∀ Y, lin v Y = lin (w i) Y - off a (fun j => lin (w j) Y) i := by
-    intro Y
-    simp only [lin, v, off, Fin.sum_univ_four]
-    split_ifs <;> ring
-  have h0 : v ≠ 0 := by
-    intro h
-    have h1 := e (K i)
-    rw [h, hw, if_pos rfl, off, Finset.sum_eq_zero] at h1
-    · simp [lin] at h1
-    · intro j _
-      split_ifs with hj
-      · rfl
-      · rw [hw, if_neg (Ne.symm hj), mul_zero]
-  filter_upwards [compl_mem_ae_iff.2 (vol_lin_null h0)] with p hp h
-  exact hp (show lin v (liftH p) = 0 by rw [e, h, sub_self])
-
-theorem corner_iff {a : Fin 4 → Fin 4 → ℝ} (ha : ∀ i j, 0 < a i j) (x : Fin 4 → ℝ) :
-    (((0 ≤ x 1 ∧ 0 ≤ x 2 ∧ 0 ≤ x 3) ∧ a 0 1 * x 1 + a 0 2 * x 2 + a 0 3 * x 3 ≤ x 0) ↔
-      (∀ j, 0 ≤ x j) ∧ off a x 0 ≤ x 0) ∧
-    (((0 ≤ x 0 ∧ 0 ≤ x 3 ∧ 0 ≤ x 2) ∧ a 1 0 * x 0 + a 1 3 * x 3 + a 1 2 * x 2 ≤ x 1) ↔
-      (∀ j, 0 ≤ x j) ∧ off a x 1 ≤ x 1) ∧
-    (((0 ≤ x 3 ∧ 0 ≤ x 0 ∧ 0 ≤ x 1) ∧ a 2 3 * x 3 + a 2 0 * x 0 + a 2 1 * x 1 ≤ x 2) ↔
-      (∀ j, 0 ≤ x j) ∧ off a x 2 ≤ x 2) ∧
-    (((0 ≤ x 2 ∧ 0 ≤ x 1 ∧ 0 ≤ x 0) ∧ a 3 2 * x 2 + a 3 1 * x 1 + a 3 0 * x 0 ≤ x 3) ↔
-      (∀ j, 0 ≤ x j) ∧ off a x 3 ≤ x 3) := by
-  have e0 : off a x 0 = a 0 1 * x 1 + a 0 2 * x 2 + a 0 3 * x 3 := by
-    simp [off, Fin.sum_univ_four]
-  have e1 : off a x 1 = a 1 0 * x 0 + a 1 3 * x 3 + a 1 2 * x 2 := by
-    simp [off, Fin.sum_univ_four]; ring
-  have e2 : off a x 2 = a 2 3 * x 3 + a 2 0 * x 0 + a 2 1 * x 1 := by
-    simp [off, Fin.sum_univ_four]; ring
-  have e3 : off a x 3 = a 3 2 * x 2 + a 3 1 * x 1 + a 3 0 * x 0 := by
-    simp [off, Fin.sum_univ_four]; ring
-  have key : ∀ i j k l : Fin 4, (0 ≤ x j ∧ 0 ≤ x k ∧ 0 ≤ x l) →
-      a i j * x j + a i k * x k + a i l * x l ≤ x i → 0 ≤ x i := by
-    rintro i j k l ⟨hj, hk, hl⟩ h
-    have := mul_nonneg (ha i j).le hj
-    have := mul_nonneg (ha i k).le hk
-    have := mul_nonneg (ha i l).le hl
-    linarith
-  rw [e0, e1, e2, e3, Fin.forall_fin_succ, Fin.forall_fin_succ, Fin.forall_fin_succ,
-    Fin.forall_fin_succ]
-  simp only [IsEmpty.forall_iff, and_true]
-  refine ⟨⟨fun h => ⟨⟨key 0 1 2 3 h.1 h.2, h.1⟩, h.2⟩, fun h => ⟨h.1.2, h.2⟩⟩,
-    ⟨fun h => ⟨⟨h.1.1, key 1 0 3 2 h.1 h.2, h.1.2.2, h.1.2.1⟩, h.2⟩,
-      fun h => ⟨⟨h.1.1, h.1.2.2.2, h.1.2.2.1⟩, h.2⟩⟩,
-    ⟨fun h => ⟨⟨h.1.2.1, h.1.2.2, key 2 3 0 1 h.1 h.2, h.1.1⟩, h.2⟩,
-      fun h => ⟨⟨h.1.2.2.2, h.1.1, h.1.2.1⟩, h.2⟩⟩,
-    ⟨fun h => ⟨⟨h.1.2.2, h.1.2.1, h.1.1, key 3 2 1 0 h.1 h.2⟩, h.2⟩,
-      fun h => ⟨⟨h.1.2.2.1, h.1.2.1, h.1.1⟩, h.2⟩⟩⟩
 
 /-- **The surface sums in coordinates.** -/
 theorem ae_surface_eq {s c r : Fin 4 → Fin 4 → ℝ} {q : ℝ × ℂ × ℝ} {y : Fin 4 → ℝ}

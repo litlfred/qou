@@ -1,12 +1,18 @@
-import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.RateForm
-import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Envelope
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.RateDerivative.DblRay
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.RateDerivative.Defs
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.RateDerivative.HasStrictDerivAtLob
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.RateDerivative.HasStrictFDerivAtRate
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.RateDerivative.QOfRay
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.RateDerivative.SqSumRay
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.RateDerivative.TriSumRay
 
 /-!
 # The derivative of the growth rate
 
 Along the segment of colours `1/2 + s v`, whose dihedral angles are `2π s |v e|`, the largest value
 of the growth rate has the derivative that Schläfli's formula gives for twice the volume.
+
+The other steps are in the modules of `RateDerivative/`, one theorem in each.
 
 Archimedean step: T3 hasDerivAt_rate
 -/
@@ -16,68 +22,6 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.TruncatedTetrahedron
 
 open Real Filter Topology BlochWignerLobachevsky
-
-theorem hasStrictDerivAt_Lob {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
-    HasStrictDerivAt Lob (-(log 2 + ls t)) t := by
-  have h1 : ∀ᶠ s in 𝓝 t, HasDerivAt Lob (-log (2 * sin s)) s := by
-    filter_upwards [Ioo_mem_nhds h0 hπ] with s hs
-    exact QOU.Archimedean.BlochWignerPositive.hasDerivAt_Lob hs.1 hs.2
-  have hs := sin_pos_of_pos_of_lt_pi h0 hπ
-  have h2 : ContinuousAt (fun s => -log (2 * sin s)) t :=
-    ((continuousAt_const.mul continuous_sin.continuousAt).log (by positivity)).neg
-  exact (hasStrictDerivAt_of_hasDerivAt_of_continuousAt h1 h2).congr_deriv (by
-    rw [log_mul two_ne_zero hs.ne', ls])
-
-/-- The strict derivative of the growth rate in the eight angles. -/
-theorem hasStrictFDerivAt_rate {a b : Fin 4 → ℝ × ℝ → ℝ} {a' b' : Fin 4 → ℝ × ℝ →L[ℝ] ℝ}
-    {p : ℝ × ℝ} (h : Split (fun i => a i p) (fun j => b j p))
-    (ha : ∀ i, HasStrictFDerivAt (a i) (a' i) p) (hb : ∀ j, HasStrictFDerivAt (b j) (b' j) p) :
-    HasStrictFDerivAt (fun q => rate (fun i => a i q) (fun j => b j q))
-      ((2 : ℝ) • (∑ i, (-(log 2 + ls (a i p))) • a' i + ∑ j, (-(log 2 + ls (b j p))) • b' j) -
-        ∑ i, ∑ j, (-(log 2 + ls (a i p + b j p))) • (a' i + b' j)) p := by
-  unfold rate
-  have h1 : ∀ i, HasStrictFDerivAt (fun q => Lob (a i q)) ((-(log 2 + ls (a i p))) • a' i) p :=
-    fun i => (hasStrictDerivAt_Lob (h.1 i) (by
-      have h3 := h.2.1 0; have h4 := h.2.2.1 i 0; simp only at h3 h4; linarith)).comp_hasStrictFDerivAt p (ha i)
-  have h2 : ∀ i, HasStrictFDerivAt (fun q => Lob (b i q)) ((-(log 2 + ls (b i p))) • b' i) p :=
-    fun i => (hasStrictDerivAt_Lob (h.2.1 i) (by
-      have h3 := h.1 0; have h4 := h.2.2.1 0 i; simp only at h3 h4; linarith)).comp_hasStrictFDerivAt p (hb i)
-  have h3 : ∀ i j, HasStrictFDerivAt (fun q => Lob (a i q + b j q))
-      ((-(log 2 + ls (a i p + b j p))) • (a' i + b' j)) p :=
-    fun i j => HasStrictDerivAt.comp_hasStrictFDerivAt (f := fun q => a i q + b j q) p
-      (hasStrictDerivAt_Lob (add_pos (h.1 i) (h.2.1 j)) (h.2.2.1 i j)) ((ha i).add (hb j))
-  exact (((HasStrictFDerivAt.fun_sum fun i (_ : i ∈ Finset.univ) => h1 i).add
-    (HasStrictFDerivAt.fun_sum fun i (_ : i ∈ Finset.univ) => h2 i)).const_mul 2).sub
-      (HasStrictFDerivAt.fun_sum fun i (_ : i ∈ Finset.univ) =>
-        HasStrictFDerivAt.fun_sum fun j (_ : j ∈ Finset.univ) => h3 i j)
-
-/-- The colours on the segment that starts at the regular octahedron. -/
-noncomputable def ray (v : Fin 6 → ℝ) (s : ℝ) (e : Fin 6) : ℝ := 1 / 2 + s * v e
-
-theorem triSum_ray (v : Fin 6 → ℝ) (s : ℝ) (i : Fin 4) :
-    triSum (ray v s) i = 3 / 2 + s * triSum v i := by
-  simp only [triSum, ray, Fin.sum_univ_three]; ring
-
-theorem sqSum_ray (v : Fin 6 → ℝ) (s : ℝ) (i : Fin 3) :
-    sqSum (ray v s) i = 2 + s * sqSum v i := by
-  simp only [sqSum, ray, Fin.sum_univ_four]; ring
-
-/-- The derivatives of the right ends of the interval. -/
-noncomputable def qVel (v : Fin 6 → ℝ) : Fin 4 → ℝ := ![sqSum v 0, sqSum v 1, sqSum v 2, 0]
-
-theorem qOf_ray (v : Fin 6 → ℝ) (s : ℝ) (j : Fin 4) : qOf (ray v s) j = 2 + s * qVel v j := by
-  fin_cases j
-  · exact sqSum_ray v s 0
-  · exact sqSum_ray v s 1
-  · exact sqSum_ray v s 2
-  · show (2 : ℝ) = 2 + s * 0; ring
-
-theorem dbl_ray (θ : Fin 6 → ℝ) (x : ℝ) (e : Fin 6) :
-    dbl (aOf θ x) (bOf θ x) e = 2 * π * θ e := by
-  fin_cases e <;>
-  · simp only [dbl, aOf, bOf, triSum, sqSum, Fin.sum_univ_four, Fin.sum_univ_three, triple, square]
-    simp
-    ring
 
 /-- **The derivative of the growth rate.** -/
 theorem hasDerivAt_rate {v : Fin 6 → ℝ} {t : ℝ} {X : ℝ → ℝ} (ht : 0 < t)

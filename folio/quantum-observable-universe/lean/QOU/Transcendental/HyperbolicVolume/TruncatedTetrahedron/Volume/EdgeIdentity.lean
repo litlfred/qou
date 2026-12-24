@@ -1,11 +1,13 @@
-import QOU.Core.HyperbolicVolume.CriticalAngles
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.EdgeIdentity.FourSines
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.EdgeIdentity.TwoSines
 
 /-!
 # The critical-point equation and the edge lengths
 
 The angles `x, y, x', y'` are the differences `π (x₀ - Tᵢ)` and `z, w, z', w'` the differences
 `π (Qₘ - x₀)` at a critical point `x₀` of the phase function.
+
+The other steps are in the modules of `EdgeIdentity/`, one theorem in each.
 
 Archimedean step: T3 edge_identity
 -/
@@ -17,32 +19,6 @@ open Real
 namespace QOU.HyperbolicVolume.TruncatedTetrahedron
 
 open TruncatedChain
-
-/-- Four sines, as a quadratic form in two cosines. -/
-theorem four_sines (x y z w : ℝ) :
-    4 * (sin (x + z) * sin (y + w) * (sin (x + w) * sin (y + z))) =
-      cos (x - y) ^ 2 + cos (z - w) ^ 2 -
-        2 * cos (x + y + (z + w)) * cos (x - y) * cos (z - w) - sin (x + y + (z + w)) ^ 2 := by
-  have h1 : 2 * (sin (x + z) * sin (y + w)) =
-      cos ((x - y) + (z - w)) - cos (x + y + (z + w)) := by
-    rw [show (x - y) + (z - w) = (x + z) - (y + w) by ring,
-      show x + y + (z + w) = (x + z) + (y + w) by ring, cos_sub, cos_add (x + z)]; ring
-  have h2 : 2 * (sin (x + w) * sin (y + z)) =
-      cos ((x - y) - (z - w)) - cos (x + y + (z + w)) := by
-    rw [show (x - y) - (z - w) = (x + w) - (y + z) by ring,
-      show x + y + (z + w) = (x + w) + (y + z) by ring, cos_sub, cos_add (x + w)]; ring
-  rw [cos_add (x - y)] at h1
-  rw [cos_sub (x - y)] at h2
-  have s1 := sin_sq_add_cos_sq (x - y)
-  have s2 := sin_sq_add_cos_sq (z - w)
-  have s3 := sin_sq_add_cos_sq (x + y + (z + w))
-  calc _ = (2 * (sin (x + z) * sin (y + w))) * (2 * (sin (x + w) * sin (y + z))) := by ring
-    _ = _ := by
-      rw [h1, h2]
-      linear_combination (-sin (z - w) ^ 2) * s1 + (cos (x - y) ^ 2 - 1) * s2 + s3
-
-theorem two_sines (x y : ℝ) : cos (x - y) = cos (x + y) + 2 * (sin x * sin y) := by
-  rw [cos_sub, cos_add]; ring
 
 /-- **The edge identity.** -/
 theorem edge_identity {x y z w x' y' z' w' : ℝ}

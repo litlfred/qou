@@ -1,5 +1,11 @@
-import QOU.Core.HyperbolicVolume.TruncatedChain
-import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.ConeSymmetry
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Pointwise.AeBd
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Pointwise.ApexFlat
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Pointwise.ApexLine
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Pointwise.ApexSwap
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Pointwise.D4EdgePt
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Pointwise.D4NeZero
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Pointwise.Defs
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Pointwise.Det4EqZeroOfPlane
 
 /-!
 # The truncated tetrahedron as a sum of signed cones
@@ -9,6 +15,8 @@ a point of the edge from `i` to `j`. Off a set of volume zero, twice the signed 
 the tetrahedron without its nearer corners, minus the indicator functions of the four prisms between
 the nearer and the farther corners, is a sum of signed cones with one vertex anywhere and the other
 three among the `u i j`. The vertices `K i` themselves do not occur in the sum.
+
+The other steps are in the modules of `Pointwise/`, one theorem in each.
 
 Archimedean step: T3 ae_surface_coneSign
 -/
@@ -21,100 +29,7 @@ namespace QOU.HyperbolicVolume.TruncatedTetrahedron
 
 open TruncatedChain
 
-/-- The point `K i + s i j • K j` of the edge from `i` to `j`. -/
-noncomputable def edgePt (K : Fin 4 → ℝ × ℂ × ℝ) (s : Fin 4 → Fin 4 → ℝ) (x : Fin 4 × Fin 4) : ℝ × ℂ × ℝ :=
-  K x.1 + s x.1 x.2 • K x.2
-
-/-- Four vectors in a hyperplane `d4 A B C = 0` have determinant zero. -/
-theorem det4_eq_zero_of_plane {A B C D : ℝ × ℂ × ℝ} (h : d4 A B C D ≠ 0)
-    {X : Fin 4 → ℝ × ℂ × ℝ} (hX : ∀ i, d4 A B C (X i) = 0) : det4 X = 0 := by
-  by_contra hne
-  obtain ⟨c, hc⟩ := exists_coords_of_det4_ne_zero hne D
-  refine h ?_
-  have e : ∀ Y, d4 A B C Y = lin ![d4 A B C (1, 0, 0), d4 A B C (0, 1, 0),
-      d4 A B C (0, Complex.I, 0), d4 A B C (0, 0, 1)] Y := by
-    intro Y
-    simp only [lin, d4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-      Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im, Complex.I_re, Complex.I_im]
-    ring
-  rw [← hc, e, lin_sum]
-  exact Finset.sum_eq_zero fun i _ => by rw [← e, hX, mul_zero]
-
 variable {K : Fin 4 → ℝ × ℂ × ℝ} {s : Fin 4 → Fin 4 → ℝ} {q : ℝ × ℂ × ℝ} {y : Fin 4 → ℝ}
-
-/-- The vertices and the points of the edges. -/
-noncomputable def pts (K : Fin 4 → ℝ × ℂ × ℝ) (s : Fin 4 → Fin 4 → ℝ) : Pt → ℝ × ℂ × ℝ :=
-  Sum.elim K (edgePt K s)
-
-/-- The signed cone with the first vertex `q`. -/
-noncomputable def apex (K : Fin 4 → ℝ × ℂ × ℝ) (s : Fin 4 → Fin 4 → ℝ) (q : ℝ × ℂ × ℝ) (p : H3)
-    (a b c : Pt) : ℝ := coneSign ![q, pts K s a, pts K s b, pts K s c] p
-
-theorem apex_swap (p : H3) (a b c : Pt) : apex K s q p a c b = -apex K s q p a b c := by
-  have e : ![q, pts K s a, pts K s c, pts K s b] =
-      ![q, pts K s a, pts K s b, pts K s c] ∘ Equiv.swap 2 3 := by
-    funext i; fin_cases i <;> rfl
-  simp only [apex, e, coneSign_swap _ (show (2 : Fin 4) ≠ 3 by decide)]
-
-theorem d4_edgePt (A B C : ℝ × ℂ × ℝ) (a b : Fin 4) :
-    d4 A B C (edgePt K s (a, b)) = d4 A B C (K a) + s a b * d4 A B C (K b) := by
-  simp only [d4, edgePt, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
-    smul_eq_mul, Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im]
-  ring
-
-theorem apex_line (p : H3) (i j : Fin 4) :
-    apex K s q p (.inl i) (.inr (i, j)) (.inr (j, i)) = 0 ∧
-      apex K s q p (.inl i) (.inr (j, i)) (.inl j) = 0 := by
-  constructor <;>
-  · refine coneSign_eq_zero ?_ p
-    simp only [det4, d4, pts, Sum.elim_inl, Sum.elim_inr, edgePt, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Prod.fst_add, Prod.snd_add, Prod.smul_fst,
-      Prod.smul_snd, smul_eq_mul, Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im]
-    ring
-
-theorem d4_ne_zero (hK : det4 K ≠ 0) {i j k : Fin 4} (h1 : i ≠ j) (h2 : i ≠ k) (h3 : j ≠ k) :
-    ∃ l, d4 (K i) (K j) (K k) (K l) ≠ 0 := by
-  by_contra h
-  push_neg at h
-  refine hK ?_
-  obtain ⟨l, h4, h5, h6⟩ := (by decide : ∀ i j k : Fin 4, ∃ l, i ≠ l ∧ j ≠ l ∧ k ≠ l) i j k
-  have hinj : Function.Injective ![i, j, k, l] := by
-    intro a b hab
-    fin_cases a <;> fin_cases b <;> simp_all
-  have := det4_perm K (Equiv.ofBijective _ (Finite.injective_iff_bijective.1 hinj))
-  rw [show det4 (K ∘ Equiv.ofBijective _ (Finite.injective_iff_bijective.1 hinj)) = 0 from h l] at this
-  rcases Int.units_eq_one_or (Equiv.Perm.sign (Equiv.ofBijective _
-    (Finite.injective_iff_bijective.1 hinj))) with h | h <;> rw [h] at this <;>
-    simpa using this.symm
-
-/-- Four points in a face: the cones over them cancel. -/
-theorem apex_flat {p : H3} (hp : ∀ a b c d : Pt, coneSign ![pts K s a, pts K s b, pts K s c,
-      pts K s d] p = bd (apex K s q p) a b c d) {i j k l : Fin 4}
-    (h : d4 (K i) (K j) (K k) (K l) ≠ 0) :
-    ∀ a ∈ {x | d4 (K i) (K j) (K k) (pts K s x) = 0},
-    ∀ b ∈ {x | d4 (K i) (K j) (K k) (pts K s x) = 0},
-    ∀ c ∈ {x | d4 (K i) (K j) (K k) (pts K s x) = 0},
-    ∀ d ∈ {x | d4 (K i) (K j) (K k) (pts K s x) = 0},
-      apex K s q p b c d - apex K s q p a c d + apex K s q p a b d - apex K s q p a b c = 0 := by
-  intro a ha b hb c hc d hd
-  refine (hp a b c d).symm.trans (coneSign_eq_zero (det4_eq_zero_of_plane h fun m => ?_) p)
-  fin_cases m
-  exacts [ha, hb, hc, hd]
-
-theorem ae_bd (hs : ∀ i j, 0 < s i j) (hy : ∀ i, 0 < lin y (K i)) (hq : 0 < lin y q) :
-    ∀ᵐ p ∂H3.vol, ∀ a b c d : Pt, coneSign ![pts K s a, pts K s b, pts K s c, pts K s d] p =
-      bd (apex K s q p) a b c d := by
-  have hW : ∀ k : Option Pt, 0 < lin y (k.elim q (pts K s)) := by
-    rintro (_ | i | x)
-    · exact hq
-    · exact hy i
-    · simp only [Option.elim, pts, Sum.elim_inr, edgePt, lin_add, lin_smul]
-      exact add_pos (hy _) (mul_pos (hs _ _) (hy _))
-  filter_upwards [ae_coneSign_cocycle hW] with p hp a b c d
-  have := hp none (some a) (some b) (some c) (some d)
-  simp only [Option.elim] at this
-  simp only [bd, apex]
-  linarith
 
 /-- **The surface sum of the signed cones.** -/
 theorem ae_surface_coneSign (hK : det4 K ≠ 0) (hs : ∀ i j, 0 < s i j)

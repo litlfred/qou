@@ -1,10 +1,12 @@
-import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Body
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Volume.Reflect.SndPosOfBfPos
 
 /-!
 # The two halves of a prism have the same volume
 
 The reflection in the truncating plane at the vertex `i` changes the coordinate `xᵢ` to
 `2 ∑ cᵢⱼ xⱼ - xᵢ` and keeps the others, so it exchanges the two halves of the prism.
+
+The other steps are in the modules of `Reflect/`, one theorem in each.
 
 Archimedean step: T3 vol_prism_halves
 -/
@@ -17,78 +19,7 @@ namespace QOU.HyperbolicVolume.TruncatedTetrahedron
 
 open TruncatedRegions
 
-/-- The reflection in the plane orthogonal to `N`, for `Bf N N = -1`. -/
-noncomputable def refl (N : ℝ × ℂ × ℝ) : ℝ × ℂ × ℝ →ₗ[ℝ] ℝ × ℂ × ℝ where
-  toFun Y := Y + (2 * Bf N Y) • N
-  map_add' X Y := by
-    have : Bf N (X + Y) = Bf N X + Bf N Y := by
-      simp only [Bf, Prod.fst_add, Prod.snd_add, Complex.add_re, Complex.add_im]; ring
-    rw [this]; module
-  map_smul' r X := by
-    have : Bf N (r • X) = r * Bf N X := by
-      simp only [Bf, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, Complex.smul_re, Complex.smul_im]
-      ring
-    rw [this, RingHom.id_apply]; module
-
-theorem refl_apply (N Y : ℝ × ℂ × ℝ) : refl N Y = Y + (2 * Bf N Y) • N := rfl
-
-theorem Bf_add_smul (A B N : ℝ × ℂ × ℝ) (a b : ℝ) :
-    Bf (A + a • N) (B + b • N) = Bf A B + b * Bf N A + a * Bf N B + a * b * Bf N N := by
-  simp only [Bf, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
-    Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im]
-  ring
-
-theorem Bf_refl {N : ℝ × ℂ × ℝ} (hN : Bf N N = -1) (X Y : ℝ × ℂ × ℝ) :
-    Bf (refl N X) (refl N Y) = Bf X Y := by
-  rw [refl_apply, refl_apply, Bf_add_smul, hN]; ring
-
-theorem refl_refl {N : ℝ × ℂ × ℝ} (hN : Bf N N = -1) (X : ℝ × ℂ × ℝ) :
-    refl N (refl N X) = X := by
-  have h : Bf N (refl N X) = -Bf N X := by
-    have := Bf_add_smul 0 X N 1 (2 * Bf N X)
-    rw [refl_apply]
-    simp only [zero_add, one_smul, hN] at this
-    rw [this]
-    simp only [Bf, Prod.fst_zero, Prod.snd_zero, Complex.zero_re, Complex.zero_im]; ring
-  rw [refl_apply (Y := refl N X), h, refl_apply]; module
-
 variable {K : Fin 4 → ℝ × ℂ × ℝ} {w : Fin 4 → Fin 4 → ℝ} {s c r : Fin 4 → Fin 4 → ℝ}
-
-/-- A timelike vector that pairs positively with a point lies in the upper sheet. -/
-theorem snd_pos_of_Bf_pos {Y : ℝ × ℂ × ℝ} (hQ : 0 < Q Y) {p : H3} (h : 0 < Bf Y (liftH p)) :
-    0 < Y.2.2 := by
-  by_contra hneg
-  have hne : Y.2.2 ≠ 0 := by
-    intro h0
-    rw [Q_eq, h0] at hQ
-    nlinarith [sq_nonneg Y.2.1.re, sq_nonneg Y.2.1.im]
-  have hlt : 0 < ((-1 : ℝ) • Y).2.2 := by
-    have := lt_of_le_of_ne (not_lt.1 hneg) hne
-    simpa using this
-  obtain ⟨p', hp', -⟩ := exists_liftH_eq (X := (-1 : ℝ) • Y) (by rw [Q_smul]; simpa using hQ) hlt
-  have h1 := Bf_liftH_pos p' p
-  rw [hp', smul_smul, show liftH p = (1 : ℝ) • liftH p by rw [one_smul], Bf_smul] at h1
-  have h2 := inv_pos.2 hlt
-  nlinarith [mul_pos h2 h]
-
-theorem Bf_vertex (hw₁ : ∀ Y, Y = ∑ i, lin (w i) Y • K i) (h₁ : ∀ i, Bf (K i) (K i) = -1)
-    (h₂ : ∀ i j, i ≠ j → Bf (K i) (K j) = c i j) (i : Fin 4) (Y : ℝ × ℂ × ℝ) :
-    Bf (K i) Y = off c (fun j => lin (w j) Y) i - lin (w i) Y := by
-  have e : ∀ (N : ℝ × ℂ × ℝ) (x : Fin 4 → ℝ), Bf N (∑ j, x j • K j) = ∑ j, x j * Bf N (K j) := by
-    intro N x
-    rw [Fin.sum_univ_four, Fin.sum_univ_four]
-    simp only [Bf, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
-      Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im]
-    ring
-  conv_lhs => rw [hw₁ Y, e]
-  have h : ∀ j, lin (w j) Y * Bf (K i) (K j) =
-      (if j = i then 0 else c i j * lin (w j) Y) - if j = i then lin (w i) Y else 0 := by
-    intro j
-    split_ifs with hj
-    · rw [hj, h₁]; ring
-    · rw [h₂ i j (Ne.symm hj)]; ring
-  rw [Finset.sum_congr rfl fun j _ => h j, Finset.sum_sub_distrib]
-  simp [off]
 
 theorem vol_prism_halves (hw₁ : ∀ Y, Y = ∑ i, lin (w i) Y • K i)
     (hw : ∀ i j, lin (w i) (K j) = if j = i then 1 else 0)
