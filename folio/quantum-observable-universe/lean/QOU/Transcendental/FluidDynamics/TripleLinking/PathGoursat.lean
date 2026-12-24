@@ -32,13 +32,18 @@ noncomputable def segP {a b : U} (h : segment ℝ (a : V) b ⊆ U) : Path a b wh
 lemma segP_mem {a b : U} (h : segment ℝ (a : V) b ⊆ U) (t : unitInterval) : (segP h t : V) ∈ segment ℝ (a : V) b := by
   rw [segment_eq_image_lineMap]; exact ⟨t, t.2, rfl⟩
 
-open Classical in
-/-- The value on a segment. -/
-noncomputable def sg (a b : U) : A := if h : segment ℝ (a : V) b ⊆ U then F.val (segP h) else 0
+/-- The value on a segment, and `0` if the segment does not lie in `U`. -/
+noncomputable def sg (a b : U) : A := ∑ᶠ h : segment ℝ (a : V) b ⊆ U, F.val (segP h)
 
 variable {F}
 
-lemma sg_eq {a b : U} (h : segment ℝ (a : V) b ⊆ U) : F.sg a b = F.val (segP h) := dif_pos h
+lemma sg_eq {a b : U} (h : segment ℝ (a : V) b ⊆ U) : F.sg a b = F.val (segP h) :=
+  letI : Unique (segment ℝ (a : V) b ⊆ U) := ⟨⟨h⟩, fun _ => rfl⟩
+  finsum_unique _
+
+lemma sg_zero {a b : U} (h : ¬ segment ℝ (a : V) b ⊆ U) : F.sg a b = 0 :=
+  haveI := isEmpty_Prop.2 h
+  finsum_of_isEmpty _
 
 lemma sg_symm (a b : U) : F.sg b a = -F.sg a b := by
   by_cases h : segment ℝ (a : V) b ⊆ U
@@ -48,7 +53,7 @@ lemma sg_symm (a b : U) : F.sg b a = -F.sg a b := by
     show AffineMap.lineMap (b : V) (a : V) (t : ℝ) = AffineMap.lineMap (a : V) (b : V) (1 - (t : ℝ))
     rw [AffineMap.lineMap_apply_one_sub]
   · have h' : ¬ segment ℝ (b : V) a ⊆ U := by rwa [segment_symm]
-    rw [sg, sg, dif_neg h, dif_neg h', neg_zero]
+    rw [sg_zero h, sg_zero h', neg_zero]
 
 /-- A path in a convex subset of `U` has the value of the segment. -/
 lemma val_eq_sg {C : Set V} (hC : Convex ℝ C) (hU : C ⊆ U) {a b : U} (γ : Path a b) (h : ∀ t, (γ t : V) ∈ C) : F.val γ = F.sg a b := by
@@ -81,23 +86,22 @@ lemma tri_convex {C : Set V} (hC : Convex ℝ C) (hU : C ⊆ U) {a b c : U} (ha 
   rw [tri_val h, F.eq_of_convex hC hU _ (Path.refl a) (triP_mem h hC ha hb hc) fun _ => ha, F.refl]
 
 /-- The points that see the points of `s` along segments in `U`. -/
-def Sees (U : Set V) (s : Finset V) : Set V := {m | ∀ a ∈ s, segment ℝ a m ⊆ U}
+def Sees (U s : Set V) : Set V := {m | ∀ a ∈ s, segment ℝ a m ⊆ U}
 
 /-- `U` is in general position: finite subsets are seen by a dense set of points. -/
-def Generic (U : Set V) : Prop := ∀ s : Finset V, (s : Set V) ⊆ U → Dense (Sees U s)
+def Generic (U : Set V) : Prop := ∀ s : Set V, s.Finite → s ⊆ U → Dense (Sees U s)
 
 /-- Near the midpoint of a segment in `U` there is a point that sees a given finite set and splits the segment. -/
-lemma exists_split (hU : IsOpen U) (gen : Generic U) {a b : U} (h : segment ℝ (a : V) b ⊆ U) (s : Finset V) (hs : (s : Set V) ⊆ U) {η : ℝ} (hη : 0 < η) :
+lemma exists_split (hU : IsOpen U) (gen : Generic U) {a b : U} (h : segment ℝ (a : V) b ⊆ U) {s : Set V} (fs : s.Finite) (hs : s ⊆ U) {η : ℝ} (hη : 0 < η) :
     ∃ m : U, (∀ x ∈ s, segment ℝ x (m : V) ⊆ U) ∧ segment ℝ (a : V) m ⊆ U ∧ segment ℝ (m : V) b ⊆ U ∧
       ‖(m : V) - (2 : ℝ)⁻¹ • ((a : V) + b)‖ ≤ η ∧ ∀ F : PathHom U A, F.sg a b = F.sg a m + F.sg m b := by
-  classical
   have cs : IsCompact (segment ℝ (a : V) b) := by
     rw [segment_eq_image_lineMap]; exact isCompact_Icc.image AffineMap.lineMap_continuous
   obtain ⟨δ, hδ, hd⟩ := cs.exists_cthickening_subset_open hU h
   have cv : Convex ℝ (Metric.cthickening δ (segment ℝ (a : V) b)) := (convex_segment _ _).cthickening δ
-  obtain ⟨m, hm, hb⟩ := (gen (insert (a : V) (insert (b : V) s)) (by
+  obtain ⟨m, hm, hb⟩ := (gen (insert (a : V) (insert (b : V) s)) ((fs.insert _).insert _) (by
     intro x hx
-    simp only [Finset.coe_insert, mem_insert_iff] at hx
+    simp only [mem_insert_iff] at hx
     rcases hx with rfl | rfl | hx
     exacts [a.2, b.2, hs hx])).exists_dist_lt ((2 : ℝ)⁻¹ • ((a : V) + b)) (lt_min hδ hη)
   have mids : (2 : ℝ)⁻¹ • ((a : V) + b) ∈ segment ℝ (a : V) b :=
@@ -119,11 +123,10 @@ def Small (d : ℝ) (a b c : U) : Prop := ‖(a : V) - b‖ ≤ d ∧ ‖(b : V)
 /-- **One step of the subdivision.** -/
 lemma tri_step (hU : IsOpen U) (gen : Generic U) {a b c : U} (h : Sides a b c) {d : ℝ} (hd : 0 < d) (hs : Small d a b c) (hF : F.tri a b c ≠ 0) :
     ∃ a' b' c' : U, Sides a' b' c' ∧ Small (3 / 4 * d) a' b' c' ∧ F.tri a' b' c' ≠ 0 ∧ ‖(a' : V) - a‖ ≤ d := by
-  classical
   have hη : 0 < d / 8 := by positivity
-  obtain ⟨p, p1, p2, p3, p4, p5⟩ := exists_split (A := A) hU gen h.1 {(c : V)} (by simp) hη
-  obtain ⟨q, q1, q2, q3, q4, q5⟩ := exists_split (A := A) hU gen h.2.1 {(p : V)} (by simp) hη
-  obtain ⟨r, r1, r2, r3, r4, r5⟩ := exists_split (A := A) hU gen h.2.2 {(p : V), (q : V)} (by simp [insert_subset_iff]) hη
+  obtain ⟨p, p1, p2, p3, p4, p5⟩ := exists_split (A := A) hU gen h.1 (s := {(c : V)}) (toFinite _) (by simp) hη
+  obtain ⟨q, q1, q2, q3, q4, q5⟩ := exists_split (A := A) hU gen h.2.1 (s := {(p : V)}) (toFinite _) (by simp) hη
+  obtain ⟨r, r1, r2, r3, r4, r5⟩ := exists_split (A := A) hU gen h.2.2 (s := {(p : V), (q : V)}) (toFinite _) (by simp [insert_subset_iff]) hη
   have pq := q1 p (by simp)
   have pr := r1 p (by simp)
   have qr := r1 q (by simp)
@@ -205,23 +208,22 @@ theorem tri_eq_zero [CompleteSpace V] (hU : IsOpen U) (gen : Generic U) (loc : L
 
 /-- **A function that vanishes on small loops vanishes on all loops.** -/
 theorem eq_zero_of_local [CompleteSpace V] (hU : IsOpen U) (gen : Generic U) (loc : LocallyZero F) (v : U) (γ : Path v v) : F.val γ = 0 := by
-  classical
-  have see : ∀ s : Finset V, (s : Set V) ⊆ U → ∃ m : U, ∀ x ∈ s, segment ℝ x (m : V) ⊆ U := fun s hs => by
-    obtain ⟨m, hm, -⟩ := (gen (insert (v : V) s) (by
+  have see : ∀ s : Set V, s.Finite → s ⊆ U → ∃ m : U, ∀ x ∈ s, segment ℝ x (m : V) ⊆ U := fun s fs hs => by
+    obtain ⟨m, hm, -⟩ := (gen (insert (v : V) s) (fs.insert _) (by
       intro x hx
-      simp only [Finset.coe_insert, mem_insert_iff] at hx
+      simp only [mem_insert_iff] at hx
       rcases hx with rfl | hx
       exacts [v.2, hs hx])).exists_dist_lt (v : V) one_pos
     exact ⟨⟨m, hm v (by simp) (right_mem_segment ℝ _ _)⟩, fun x hx => hm x (by simp [hx])⟩
   have sy : ∀ {x y : V}, segment ℝ x y ⊆ U → segment ℝ y x ⊆ U := fun h => by rwa [segment_symm]
   have T := fun {a b c : U} (h : Sides a b c) => tri_eq_zero hU gen loc h
   have ex : ∀ x : U, ∃ m : U, segment ℝ (v : V) m ⊆ U ∧ segment ℝ (x : V) m ⊆ U := fun x => by
-    obtain ⟨m, hm⟩ := see {(v : V), (x : V)} (by simp [insert_subset_iff])
+    obtain ⟨m, hm⟩ := see {(v : V), (x : V)} (toFinite _) (by simp [insert_subset_iff])
     exact ⟨m, hm _ (by simp), hm _ (by simp)⟩
   choose μ μ1 μ2 using ex
   let f : U → A := fun x => F.sg v (μ x) + F.sg (μ x) x
   have fi : ∀ {x m : U}, segment ℝ (v : V) m ⊆ U → segment ℝ (x : V) m ⊆ U → f x = F.sg v m + F.sg m x := fun {x m} h1 h2 => by
-    obtain ⟨k, hk⟩ := see {(v : V), (x : V), (m : V), (μ x : V)} (by simp [insert_subset_iff])
+    obtain ⟨k, hk⟩ := see {(v : V), (x : V), (m : V), (μ x : V)} (toFinite _) (by simp [insert_subset_iff])
     have kv := hk v (by simp)
     have kx := hk x (by simp)
     have km := hk m (by simp)
@@ -236,7 +238,7 @@ theorem eq_zero_of_local [CompleteSpace V] (hU : IsOpen U) (gen : Generic U) (lo
     show F.sg v (μ x) + F.sg (μ x) x = _
     linear_combination (norm := module) a1 + a2 - a3 - a4
   have fl : ∀ {x y : U}, segment ℝ (x : V) y ⊆ U → F.sg x y = f y - f x := fun {x y} h => by
-    obtain ⟨m, hm⟩ := see {(v : V), (x : V), (y : V)} (by simp [insert_subset_iff])
+    obtain ⟨m, hm⟩ := see {(v : V), (x : V), (y : V)} (toFinite _) (by simp [insert_subset_iff])
     have mv := hm v (by simp)
     have mx := hm x (by simp)
     have my := hm y (by simp)

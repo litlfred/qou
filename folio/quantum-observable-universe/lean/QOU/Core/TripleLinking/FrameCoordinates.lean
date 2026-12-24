@@ -40,6 +40,9 @@ theorem det3_cramer (y a b c : Fin 3 → R) : det3 y b c • a + det3 y c a • 
 def cr (a b : Fin 3 → R) : Fin 3 → R := ![a 1 * b 2 - a 2 * b 1, a 2 * b 0 - a 0 * b 2, a 0 * b 1 - a 1 * b 0]
 
 lemma det3_cr (a b : Fin 3 → R) : det3 a b (cr a b) = cr a b 0 ^ 2 + cr a b 1 ^ 2 + cr a b 2 ^ 2 := by
-  simp only [det3, cr, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; ring
+  have h0 : cr a b 0 = a 1 * b 2 - a 2 * b 1 := rfl
+  have h1 : cr a b 1 = a 2 * b 0 - a 0 * b 2 := rfl
+  have h2 : cr a b 2 = a 0 * b 1 - a 1 * b 0 := rfl
+  simp only [det3, h0, h1, h2]; ring
 
 end QOU.TripleLinking

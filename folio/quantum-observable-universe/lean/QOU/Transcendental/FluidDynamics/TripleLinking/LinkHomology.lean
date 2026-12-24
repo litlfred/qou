@@ -139,10 +139,10 @@ lemma generic_off0 {X Y : ℝ → S3} (h : KnotPair X Y) : PathHom.Generic (Off0
     have h1 : ContDiffAt ℝ 1 (fun q : ℝ × ℝ => stereo k (Y q.2)) q :=
       ContDiffAt.comp (g := fun s => stereo k (Y s)) (f := Prod.snd) q (contDiffAt_stereo h.hY.smooth (y0 _)) contDiffAt_snd
     exact (contDiffAt_const.add (contDiffAt_fst.smul (h1.sub contDiffAt_const))).contDiffWithinAt) convex_univ
-  intro s hs
+  intro s fs hs
   have hd : dimH (⋃ a ∈ s, (fX a '' (univ ×ˢ Ioo 0 1) ∪ fY a '' univ)) < Module.finrank ℝ E3 := by
     refine lt_of_le_of_lt (b := 2) ?_ (by simp; norm_num)
-    refine (dimH_bUnion s.countable_toSet fun a => (fX a '' (univ ×ˢ Ioo 0 1) ∪ fY a '' univ)).trans_le ?_
+    refine (dimH_bUnion fs.countable fun a => (fX a '' (univ ×ˢ Ioo 0 1) ∪ fY a '' univ)).trans_le ?_
     exact iSup₂_le fun a _ => by rw [dimH_union]; exact max_le (dX a) (dY a)
   refine (dense_compl_of_dimH_lt_finrank hd).mono fun m hm a ha z hz => ?_
   have cone : ∀ y, a ≠ y → y ∈ segment ℝ a m → ∃ l : ℝ, m = a + l • (y - a) := fun y hy hz => by
@@ -186,8 +186,7 @@ theorem pathConnected_off {X Y : ℝ → S3} (h : KnotPair X Y) : PathConnectedS
   refine ⟨⟨j0 X Y ⟨y, hy⟩⟩, fun a b => ?_⟩
   let a' : Off0 X Y := ⟨_, stereo_mem_off0 a⟩
   let b' : Off0 X Y := ⟨_, stereo_mem_off0 b⟩
-  classical
-  obtain ⟨m, hm, -⟩ := (gen {(a' : E3), (b' : E3)} (by simp [insert_subset_iff])).exists_dist_lt 0 one_pos
+  obtain ⟨m, hm, -⟩ := (gen {(a' : E3), (b' : E3)} (toFinite _) (by simp [insert_subset_iff])).exists_dist_lt 0 one_pos
   have h1 := hm a' (by simp)
   have h2 := hm b' (by simp)
   have ea : j0 X Y a' = a := Subtype.ext (unst_stereo (a.2.1 0).symm)
