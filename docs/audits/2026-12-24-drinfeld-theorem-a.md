@@ -18,10 +18,15 @@ Files: `QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/`. No `sorry`; axioms `propext
 | A twist of a solution is a solution | `isAssociator_twist_ofLie` |
 | The explicit twist commutes with a change of base ring | `envMap2_twistSeq` |
 | Existence of one compatible family over a tower with `c_n^n = 0` | `exists_compatible_isAssociator` |
-| Uniqueness of compatible families up to a compatible twist | `compatible_isAssociator_unique` |
+| Uniqueness of compatible families up to a compatible twist, for solutions `≡ 1` modulo `c` | `compatible_isAssociator_unique` |
+| The units of `U(L)` and of `U(L)^{⊗3}` are scalars, for `L` with a basis over a domain | `exists_algebraMap_eq_of_mul_eq_one`, `tensor_exists_algebraMap_eq` |
+| A solution is `1` modulo `c`, when `c` generates a prime ideal and `L` has a basis | `sub_one_mem_Lev` |
+| **Theorem A**: existence, uniqueness and converse, with no hypothesis on `Φ` | `theoremA_tower` |
 
-The base is any commutative ℚ-algebra, and the Lie algebra is any Lie algebra over it: no field, no basis and no
-freeness. The formal parameter is the tower `k[h]/(h^n)`, and a compatible family is an element of the completed
+The last three rows are in the Leitner package (`Leitner2005/RingTheory/GroebnerShirshov/UEAUnits.lean`,
+`UEATensorUnits.lean`, `Leitner2005/HAdic/AssociatorNormalised.lean`), because it holds the Poincaré–Birkhoff–Witt theorem.
+In the other rows the base is any commutative ℚ-algebra, and the Lie algebra is any Lie algebra over it: no field, no
+basis and no freeness. The formal parameter is the tower `k[h]/(h^n)`, and a compatible family is an element of the completed
 algebra.
 
 ## Why it holds
@@ -35,11 +40,13 @@ explicit contracting homotopy, so the difference is the coboundary of a symmetri
 the solutions agree modulo `c^(m+1)`. After `N` steps they are equal. The homotopy uses only the operations of
 `U(L)` and rational numbers, so every map of base rings carries the twist to the twist, which gives the tower.
 
+**A solution is 1 modulo `c`.** The basis of sorted words identifies `U(L)` with polynomials as a module, and a product
+of two elements has as its top part the product of the two top parts, because reordering a word only adds shorter
+words. Over a domain the degrees therefore add, so a unit has degree zero and is a scalar. The algebra `U(L)^{⊗3}` sits
+inside `U(L⊕L⊕L)`, so its units are scalars too. Modulo `c` a solution is such a unit, and the counit condition makes
+the scalar 1. This is Drinfeld's own argument (Remark, p. 831).
+
 ## What is not proved
-- **Uniqueness has one extra hypothesis:** `Φ, Φ' ≡ 1` modulo `c`. The paper derives it (Remark, p. 831): modulo `h`,
-  `Φ` is a unit of an enveloping algebra over a field, so a scalar, and the counit condition makes the scalar 1. That
-  needs the Poincaré–Birkhoff–Witt theorem and is not proved here. For this reason no theorem carries the tag of
-  Theorem A yet.
 - The completed tensor powers are not built as one object; the statement is about compatible families.
 - Theorems A″ (as stated in the paper) and B are not claimed.
 

@@ -179,7 +179,9 @@ theorem exists_compatible_isAssociator (hT : CompatibleCasimir π t)
 /-- **Theorem A along a tower, uniqueness.** Two compatible families of solutions for the same `R = exp(c t / 2)`, both
 `≡ 1` modulo `c`, differ by a compatible family of twists by symmetric invariants `≡ 1` modulo `c`. The hypotheses `h1`, `h1'` (`Φ, Φ' ≡ 1`
 modulo `c`) are not in Drinfeld's Theorem A. There they follow from the counit condition, because the units of an
-enveloping algebra over a field are scalars; that step is not proved here. -/
+enveloping algebra over a field are scalars; that step is `sub_one_mem_Lev`, and the statement with no such hypothesis is
+`theoremA_tower`, both in the package that proves the Poincaré–Birkhoff–Witt theorem
+(`Leitner2005/HAdic/AssociatorNormalised.lean`). -/
 theorem compatible_isAssociator_unique (hc : ∀ n, c n ^ n = 0)
     {R : ∀ n, ((U n) ⊗[k n] (U n))ˣ}
     (hR : ∀ n, (R n : (U n) ⊗[k n] (U n)) = rHalf (t n) (n + 2) (c n))

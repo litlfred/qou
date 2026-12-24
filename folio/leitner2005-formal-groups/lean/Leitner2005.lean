@@ -1,6 +1,7 @@
 import Leitner2005.Algebra.Lie.OrderedBiderivation
 import Leitner2005.Algebra.Lie.OrderedSymbol
 import Leitner2005.Algebra.Lie.SkewedPoisson
+import Leitner2005.HAdic.AssociatorNormalised
 import Leitner2005.RingTheory.FormalGroup.CartierDuality
 import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
 import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
@@ -13,6 +14,8 @@ import Leitner2005.RingTheory.GroebnerShirshov.OrderedNormalForm
 import Leitner2005.RingTheory.GroebnerShirshov.OrderedBasis
 import Leitner2005.RingTheory.GroebnerShirshov.PBW
 import Leitner2005.RingTheory.GroebnerShirshov.PBWUniversal
+import Leitner2005.RingTheory.GroebnerShirshov.UEATensorUnits
+import Leitner2005.RingTheory.GroebnerShirshov.UEAUnits
 import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.BiderivationRigidity
 import Leitner2005.Thesis.ChangeOfBasis
