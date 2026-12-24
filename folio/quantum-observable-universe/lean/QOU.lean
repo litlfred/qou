@@ -712,6 +712,9 @@ import QOU.Transcendental.MathlibExt.SphereChart.ExistsExtension
 import QOU.Transcendental.MathlibExt.SphereChart
 import QOU.Transcendental.BringsSurface.BringSurfaceExists
 import QOU.Transcendental.BringsSurface.BringSurfaceExists.SmoothAndConnectedBring
+import QOU.Transcendental.BringsSurface.KuribayashiKomiyaSurfaceExists
+import QOU.Transcendental.BringsSurface.KuribayashiKomiyaSurfaceExists.FinrankTangentKk
+import QOU.Transcendental.BringsSurface.KuribayashiKomiyaSurfaceExists.IsConnectedKk
 import QOU.Transcendental.BringsSurface.SmoothProjectiveCurve
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.AevalEqZero
@@ -729,8 +732,11 @@ import QOU.Transcendental.BringsSurface.SurfaceFunctionField.MdiffCoord
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.TranscendentalQuot
 import QOU.Transcendental.MathlibExt.ProjectiveZeros.ContinuousOnAff
 import QOU.Transcendental.MathlibExt.ProjectiveZeros.ContinuousOnProj
+import QOU.Transcendental.MathlibExt.ProjectiveZeros.EqEmptyOfFunction
+import QOU.Transcendental.MathlibExt.ProjectiveZeros.EqEmptyOfQuotient
 import QOU.Transcendental.MathlibExt.ProjectiveZeros.ExistsChart
 import QOU.Transcendental.MathlibExt.ProjectiveZeros.ExistsParam
+import QOU.Transcendental.MathlibExt.ProjectiveZeros.ExistsSignChange
 import QOU.Transcendental.MathlibExt.ProjectiveZeros.HasStrictFDerivAtEval
 import QOU.Transcendental.MathlibExt.ProjectiveZeros.IsCompactZeros
 import QOU.Transcendental.MathlibExt.ProjectiveZeros.IsConnectedOfFunction
@@ -1801,6 +1807,7 @@ import QOU.BraidsAndKnots.LinkCarrierLinking
 import QOU.BraidsAndKnots.LinkCarrierComponents
 import QOU.BraidsAndKnots.LinkCarrierConway
 import QOU.BringsSurface.AtomicityJetIndependence
+import QOU.BringsSurface.KuribayashiKomiyaQuartic
 import QOU.BringsSurface.BarReflectionGridSelection
 import QOU.BringsSurface.BolzaHyperellipticZ5Classification
 import QOU.BringsSurface.BringA5Action
@@ -3785,6 +3792,7 @@ import QOU.MathlibExt.FunctionPoints.Finite
 import QOU.MathlibExt.FunctionPoints.Points
 import QOU.MathlibExt.FunctionPoints.Separates
 import QOU.MathlibExt.ProjectiveZeros.Points
+import QOU.MathlibExt.ProjectiveZeros.FiniteSets
 import QOU.MathlibExt.RiemannHurwitz.BringOrbitsAndQuotients
 import QOU.MathlibExt.RiemannHurwitz.GenusFourMaximal
 import QOU.MathlibExt.Hyperelliptic.Mobius
