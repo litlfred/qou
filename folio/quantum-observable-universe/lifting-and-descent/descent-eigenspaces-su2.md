@@ -1,16 +1,16 @@
-Continuing the [descent projection for SU(2)](#ex:descent-involution-su2), one computes the [:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces) of $\hat{\tau}$ on $\mathrm{End}(J^1\mathcal{O}(\mathrm{SU}(2)))$.
+Continuing the [descent projection for SU(2)](#ex:descent-involution-su2), one computes the counterpart of the [:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces) in the Lie algebra $\mathfrak{g}_1 = \mathrm{Lie}(T\,\mathrm{SU}(2))$ of left-invariant derivations of $A_1 = \mathcal{O}(T\,\mathrm{SU}(2))$.
 
-**The splitting.** The idempotent $\hat{\tau}$ splits the $6$-dimensional endomorphism algebra into two complementary subspaces:
+**The splitting.** The idempotent $p(D_{(X, Y)}) = D_{(X, 0)}$ splits the $6$-dimensional Lie algebra into two complementary subspaces:
 
 $$
-  \mathrm{End}(J^1\mathcal{O}(\mathrm{SU}(2)))
-  =  \mathfrak{A}^{\mathrm{desc}}  \oplus  \mathfrak{A}^{\mathrm{trans}},
+  \mathfrak{g}_1
+  =  \mathfrak{g}_1^{\mathrm{desc}}  \oplus  \mathfrak{g}_1^{\mathrm{trans}},
 $$
 
-where $\mathfrak{A}^{\mathrm{desc}} = \mathrm{im}(\hat{\tau})$ is the descended (persistent) eigenspace and $\mathfrak{A}^{\mathrm{trans}} = \ker(\hat{\tau})$ is the transient eigenspace.
+where $\mathfrak{g}_1^{\mathrm{desc}} = \mathrm{im}\, p$ is the descended (persistent) part and $\mathfrak{g}_1^{\mathrm{trans}} = \ker p$ is the transient part. The transient part is also the kernel of $\hat{\tau}_0$ on $\mathfrak{g}_1$, so it is $\mathfrak{g}_1 \cap \mathcal{A}_1^{\mathrm{trans}}$.
 
-**Descended eigenspace.** $\mathfrak{A}^{\mathrm{desc}}$ is $3$-dimensional, isomorphic to $\mathrm{End}(\mathcal{O}(\mathrm{SU}(2))) \cong \mathfrak{su}(2)$ via the adjoint representation. These endomorphisms commute with $\mathrm{U}(1)$-averaging. They act exclusively on the base algebra and remain insensitive to cotangent fluctuations.
+**Descended part.** $\mathfrak{g}_1^{\mathrm{desc}} = \{D_{(X, 0)}\}$ is a $3$-dimensional Lie subalgebra. Descent maps it isomorphically onto $\mathfrak{su}(2)$, the left-invariant derivations of $\mathcal{O}(\mathrm{SU}(2))$.
 
-**Transient eigenspace.** $\mathfrak{A}^{\mathrm{trans}}$ is $3$-dimensional, isomorphic to the cotangent complement $\Omega^1(\mathrm{SU}(2)/\mathrm{U}(1)) \cong \Omega^1(\mathbb{CP}^1) \oplus \mathbb{C}$. Explicitly, $\mathfrak{A}^{\mathrm{trans}}$ is spanned by endomorphisms that act non-trivially on the fibre directions $\omega_1, \omega_2, \omega_3$ but vanish under $\mathrm{U}(1)$-averaging.
+**Transient part.** $\mathfrak{g}_1^{\mathrm{trans}} = \{D_{(0, Y)}\}$ is a $3$-dimensional abelian ideal. These derivations vanish on functions of the base and translate the fibre: $D_{(0, Y)}(\omega_a) = Y_a$.
 
-**Representation-theoretic identification.** Under the adjoint action of $\mathrm{SU}(2)$, the descended eigenspace transforms as $V_1$ (the spin-$1$ representation). The transient eigenspace also transforms as $V_1$. Their $\mathrm{U}(1)$-weights separate these two copies of $V_1$: $\mathfrak{A}^{\mathrm{desc}}$ carries weight $0$, while $\mathfrak{A}^{\mathrm{trans}}$ carries weights $\pm 1$.
+**Representation-theoretic identification.** Under the adjoint action of $\mathrm{SU}(2)$ both parts are copies of the spin-$1$ representation $V_1$, each with weights $-1, 0, 1$ for the maximal torus $\mathrm{U}(1)$ after complexification, where the weight is the spin projection (the eigenvalue of $J_3$). The weights therefore do not separate the two parts: averaging over the maximal torus $\mathrm{U}(1)$ keeps the weight-$0$ line of each and has a $2$-dimensional image. What separates them is the position in the extension, since $\mathfrak{g}_1^{\mathrm{trans}}$ is an ideal and $\mathfrak{g}_1^{\mathrm{desc}}$ is not.

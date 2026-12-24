@@ -245,6 +245,38 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "59f6c0dc7beb",
+          "ts": "2fa7770b0227",
+          "lean": "4b2f851c826a",
+          "lean_statement": "e4a489ee8d5d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt73xF9CEob4U8BtQuF",
+          "version": "v1"
+        },
+        "reviewed_tree": "68e49a221a854a5ffe03f77789a3a8c9cc5698bd",
+        "evidence": "Re-read after the normalisation was reworded to phi(id_{A_0}) = 1. That is the Lean normalisation: vacuum_functional_unique and UnitCounitTower.vacuum_state_exists_unique normalise at level 0 on the identity. Existence is alpha -> eps_n(alpha eta_n) under (H) unit_ascent and counit_retraction, uniqueness is the induction through descent compatibility with level 0 spanned by the identity; narrative and Lean agree. G_q-invariance is not in the Lean and the status note says so. Reviewer wrote the rewording; the Lean is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "954804f546b4",
+          "ts": "2fa7770b0227",
+          "lean": "0bf7483566bc",
+          "lean_statement": "e4a489ee8d5d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt73xF9CEob4U8BtQuF",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf71a490269ee3f74a943bc359d9673eb4bbb1d5",
+        "evidence": "Re-read statement, narrative proof and Lean after main renamed 'aether parameter' to 'aether deformation parameter'. Lean UnitCounitTower.vacuum_state_exists_unique: normalisation on id at level 0, functional alpha -> eps_n(alpha eta_n), descent compatibility from (H) unit_ascent and counit_retraction, uniqueness by induction from level 0 spanned by id; the narrative argues the same way. G_q-invariance is proved in the narrative only and the author note says so."
       }
     ],
     "proof-rater-strategy-clarity": [
