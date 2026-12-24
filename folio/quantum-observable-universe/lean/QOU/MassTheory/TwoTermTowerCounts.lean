@@ -10,7 +10,7 @@ import Mathlib.Tactic.LinearCombination
 
 Pure algebra; no physical reading and no measured value.
 
-`conj:mass-endomorphism-tower` evaluates a braid on `n` generators from its slot volumes
+`ident:mass-endomorphism-tower` evaluates a braid on `n` generators from its slot volumes
 `V₀, …, V_{n−2}` as
 
   `𝔪 = |∏ Vᵢ| + Σᵢ g(Vᵢ) + w · Σ_{i<j} g(Vᵢ Vⱼ)`,   `g(x) = −Li₂^q(−|x|)`, `w = z²`.

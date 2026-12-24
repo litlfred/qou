@@ -1,5 +1,7 @@
 {
  "$schema": "qou-figure-witness/v1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "illustrative q = 3/2, 2, 3 only; q0 is not read",
  "figure": "fig:affine-causal-cone",
  "generator": "computations/figures/affine_causal_cone/affine_causal_cone.py",
  "illustrative": "q = 3/2, 2, 3 are illustrative; q0 is not used",

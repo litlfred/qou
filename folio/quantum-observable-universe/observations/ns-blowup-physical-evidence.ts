@@ -10,6 +10,7 @@ export default remark({
     "sec:cmb-torsion-data",
     "rem:bec-vortex-data",
     "def:leray-profile",
+    "rem:ns-surreal-bound",
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): Finite intermittency exponents inconsistent with any surreal-order scaling disconfirm the NS-blowup reading of [NS surreal bound](#rem:ns-surreal-bound)." },

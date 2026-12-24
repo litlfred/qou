@@ -237,13 +237,13 @@ presentation, and its author flagged — correctly — that carrying it to this 
 unproved. `algEquiv` is the mechanism; these two are the carry. An `AlgEquiv` is in
 particular a linear equivalence, so it moves both the dimension and the basis. -/
 
-section FieldTransport
+section Transport
 
-variable (K : Type u) [Field K] (q : K) (n : ℕ)
+variable (K : Type u) [CommRing K] (q : K) (n : ℕ)
 
 /-- **`dim_K H_n(q) = (n+1)!` for the `HeckeAlgebra`-backed presentation**, transported
 across `algEquiv` from `QOU.Hecke.TwBasis.finrank_eq_factorial`. -/
-theorem finrank_IwahoriHeckeOfSn :
+theorem finrank_IwahoriHeckeOfSn [Nontrivial K] :
     Module.finrank K (IwahoriHeckeOfSn K q (n + 1)) = Nat.factorial (n + 1) := by
   rw [(algEquiv K q n).toLinearEquiv.finrank_eq]
   exact QOU.Hecke.TwBasis.finrank_eq_factorial K q n
@@ -254,6 +254,6 @@ noncomputable def basisTwOfSn :
     Module.Basis (Equiv.Perm (Fin (n + 1))) K (IwahoriHeckeOfSn K q (n + 1)) :=
   (QOU.Hecke.TwBasis.basisTwOfField K q n).map (algEquiv K q n).toLinearEquiv.symm
 
-end FieldTransport
+end Transport
 
 end QOU.BraidKnot.Hecke

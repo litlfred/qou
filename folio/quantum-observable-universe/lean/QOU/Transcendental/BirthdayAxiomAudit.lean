@@ -36,7 +36,7 @@ instance (priority := 100) BirthdayField.toRingBirthday (K : Type u) [BirthdayFi
   birthday_one := BirthdayField.birthday_one
   birthday_neg := BirthdayField.birthday_neg
   birthday_add_le := BirthdayField.birthday_add_le
-  birthday_midpoint_le m x y hm := by
+  birthday_midpoint_le m x y hx hy hm := by
     have h2pos : (0 : K) < 2 := by
       have h01 : (0 : K) < 1 := zero_lt_one
       linarith
@@ -45,7 +45,7 @@ instance (priority := 100) BirthdayField.toRingBirthday (K : Type u) [BirthdayFi
       apply (eq_div_iff h2ne).mpr
       exact hm
     rw [hmeq]
-    exact BirthdayField.birthday_avg_le x y
+    exact BirthdayField.birthday_avg_le x y hx hy
 
 instance (priority := 100) BirthdayFaithful.toNaturalBirthdayFaithful
     (K : Type u) [BirthdayField K] [BirthdayFaithful K] :
@@ -147,11 +147,9 @@ noncomputable def flatScalarGrading : BirthdayGrading ℝ* ℝ* where
     · simp [hα]
     · have hβ : β ≠ 0 := fun h0 => hα (le_antisymm (h0 ▸ hαβ) (Ordinal.zero_le α))
       simp [hα, hβ]
-  exhaustive := by
-    apply top_unique
-    have hmem : (⊤ : Submodule ℝ* ℝ*) ≤ ⨆ α : Ordinal, (if α = 0 then (⊥ : Submodule ℝ* ℝ*) else ⊤) := by
-      simpa using le_iSup (fun α : Ordinal => if α = 0 then (⊥ : Submodule ℝ* ℝ*) else ⊤) (1 : Ordinal)
-    exact hmem
+  exhaustive :=
+    top_unique (by
+      simpa using le_iSup (fun α : Ordinal => if α = 0 then (⊥ : Submodule ℝ* ℝ*) else ⊤) (1 : Ordinal))
 
 /-- Under `flatBirthday`, the scalar birthday grading saturates at day `1`, so
 `archimedeanPart` (`filter ω`) and `firstOrderPart` (`filter (ω + 1)`) both degenerate to `⊤`. -/

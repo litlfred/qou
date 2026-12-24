@@ -16,6 +16,15 @@ export default proof({
     ref: "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_full_tower_incompleteness_and_restrictions_package",
     validation: "leanok",
   },
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/sm_molien_kaon34_d6order_probe.py",
+    witness:
+      "computations/standard_model/sm-molien-kaon34-d6order.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

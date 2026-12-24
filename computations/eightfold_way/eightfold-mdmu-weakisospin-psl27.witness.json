@@ -1,0 +1,145 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T16:46:04.665419+00:00",
+  "commitSha": "35247199d93d2754708e6c359083a0eba00dbb36",
+  "assertions": [
+    {
+      "name": "qou_37y0_dashen_nonidentifiability_and_conventionD_dressed_split",
+      "computed": "1.097267895630983982927152206373127321073833595029886714766520809498527330470468667848e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27.dashen_light_quark_split_nonidentifiable"
+    },
+    {
+      "name": "qou_20sx_orthogonal_weak_isospin_gmn_sin2tw0_and_anomalies",
+      "computed": "120",
+      "expected": "120",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27.gellMannNishijima_hypercharge_and_anomaly_lock"
+    },
+    {
+      "name": "qou_8p1h_bruhat_gl3_f2_psl27_iwahori_convolution_and_flags",
+      "computed": "168",
+      "expected": "168",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27.iwahori_gl3_f2_psl27_hurwitz_and_local_patch_gap"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 22,
+  "computation": "eightfold-mdmu-weakisospin-psl27",
+  "scriptFile": "eightfold_mdmu_weakisospin_psl27_probe.py",
+  "scriptHash": "28ddf45c35ea",
+  "scriptCommitSha": "35247199d93d2754708e6c359083a0eba00dbb36",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_mdmu_weakisospin_psl27_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_mdmu_weakisospin_psl27_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic + finite-group probe draining Eightfold Way derivation-gap beans qou-37y0 (honest Dashen QCD+QED premise decomposition and non-identifiability of current-quark m_d - m_u without kappa_EM vs Convention-D dressed split mu_d - mu_u across locally varying patches q(x) > 1), qou-20sx (orthogonal generation-winding times weak-isospin (g, 2 T_3) grading, cleared Gell-Mann-Nishijima hypercharge lock, sin^2 theta_W^0 = 3/8, and chiral anomaly cancellation), and qou-8p1h (exact 168-element GL_3(F_2) = PSL(2,7) Bruhat 6-cell decomposition, 21 Fano flags, and Iwahori double-coset convolution).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "substrate_field_and_anchor_scope": {
+      "q0_anchor": "proton",
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "substrate_semantics": "q(x) > 1 varies locally across cosmic patches, gravitational cusps (q(x) > q_0), and horizon boundaries (q(x) -> 1+); q_0 is solely our local ambient patch benchmark.",
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "qou_37y0_dashen_premise_and_conventionD_dressed_split": {
+      "symbolic_dashen_double_diff_exact": true,
+      "symbolic_kappa_em_nonidentifiability_exact": true,
+      "nucleon_pairwise_coulomb_sign_cleared9_eq_3": true,
+      "patch_dressed_split_pos_and_monotone": true,
+      "max_95dps_cleared_factor_residual": "1.097267895630983982927152206373127321073833595029886714766520809498527330470468667848e-98",
+      "local_q0_substrate_np_split_mev_85dps": "1.291680679116288138427837639370586100327406442634741264563511452336069994233923373008",
+      "local_q0_conventionD_dressed_mu_d_minus_mu_u_mev_85dps": "1.270944238255338276735966344389674784152015334932209945592919882051746122307968283451",
+      "b0_md_minus_mu_at_dashen_kappa_1_exact_mev2": "5160.8842185121",
+      "b0_md_minus_mu_at_kappa_9_over_5_exact_mev2": "6169.80999972178",
+      "dashen_kappa_1_vs_9_over_5_relative_shift_85dps": "0.1954947521571326089029367159077014790304807556115746995530277552835606912891391995942",
+      "varying_patch_dressed_split_factors_85dps": {
+        "near_horizon_38_over_37": {
+          "q_patch_85dps": "1.027027027027027027027027027027027027027027027027027027027027027027027027027027027027",
+          "conventionD_dressed_split_factor_85dps": "0.00002460984499113440041281449868991559028012198833473254835258519654590903412589237303040"
+        },
+        "sub_ambient_41_over_37": {
+          "q_patch_85dps": "1.108108108108108108108108108108108108108108108108108108108108108108108108108108108108",
+          "conventionD_dressed_split_factor_85dps": "0.001291543553288095504504052352066579188494297040941099259800825583629005167078312162586"
+        },
+        "local_ambient_q0": {
+          "q_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "conventionD_dressed_split_factor_85dps": "0.001353625359553186159799346882709912605266602859929650661351534275216331304176346269801"
+        },
+        "moderate_cusp_8_over_7": {
+          "q_patch_85dps": "1.142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+          "conventionD_dressed_split_factor_85dps": "0.002741864720530354669187976868444776710129950086853272939158732601860199212823500956485"
+        },
+        "deep_cusp_9_over_7": {
+          "q_patch_85dps": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "conventionD_dressed_split_factor_85dps": "0.01576684911809071154014550136998554321627599472877615708388160524891468436367199595205"
+        }
+      }
+    },
+    "qou_20sx_orthogonal_weak_isospin_and_hypercharge_lock": {
+      "orthogonality_all_generation_gradings_zero": true,
+      "gell_mann_nishijima_all_24_states_exact": true,
+      "left_doublet_Y_eq_B_minus_L_exact": true,
+      "tr_two_T3_sq_per_gen": 8,
+      "tr_three_Y_sq_per_gen": 120,
+      "sin2_theta_W0_eq_3_over_8_exact": true,
+      "sin2_theta_W0_exact_rational": "3/8",
+      "chiral_anomalies_all_four_zero": true
+    },
+    "qou_8p1h_iwahori_bruhat_gl3_f2_psl27_realisation": {
+      "gl3_f2_order": 168,
+      "psl27_order_formula": 168,
+      "hurwitz_klein_genus3_bound": 168,
+      "borel_b3_f2_order": 8,
+      "fano_points": 7,
+      "fano_lines": 7,
+      "complete_fano_flags": 21,
+      "bruhat_cell_sizes": {
+        "e": 8,
+        "s1": 16,
+        "s2": 16,
+        "s1s2": 32,
+        "s2s1": 32,
+        "w0": 64
+      },
+      "bruhat_partition_exact": true,
+      "iwahori_double_coset_convolution_exact": true,
+      "fano_incidence_exact": true,
+      "prime_power_two_minus_local_q0_85dps": "0.8900214172486191924083309043892311201255008781264212639271857598182010364255169788629"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

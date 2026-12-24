@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "politzer1973",
+  "type": "article-journal",
+  "title": "Reliable Perturbative Results for Strong Interactions?",
+  "author": [
+    {
+      "family": "Politzer",
+      "given": "H. David"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1973
+      ]
+    ]
+  },
+  "volume": "30",
+  "page": "1346-1349",
+  "DOI": "10.1103/PhysRevLett.30.1346",
+  "URL": "https://doi.org/10.1103/PhysRevLett.30.1346"
+}

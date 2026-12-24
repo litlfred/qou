@@ -57,10 +57,15 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 from hecke_characters import build_seminormal_matrices  # noqa: E402
 from lr_coefficients import get_lr_table, partitions_of  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(85)
+Q0 = q_at(85)
 
 # Canonical p-n interface offset (owner ruling 2026-08-15 R3, reaffirmed
 # 2026-08-26). `-h/2` is `strict_averaged`, the COLOUR-BLIND convention: the
@@ -72,7 +77,7 @@ from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 
 
 Q_VAL = float(Q0)
-H = Q_VAL - 1.0 / Q_VAL  # h = q − q⁻¹ at q_0
+H = float(Q0 - 1 / Q0)  # h = q − q⁻¹ at q_0
 
 
 @functools.lru_cache(maxsize=4096)
@@ -313,8 +318,13 @@ def extract_A_for_split(n1: int, n2: int, *,
                     M[k, offsets[p_idx]:offsets[p_idx+1]] = p["c"] * X_flat
                 rhs[k] = chi_table[(i, j, lam)]
                 k += 1
-        # Solve.
-        sol, _, rank, _ = np.linalg.lstsq(M, rhs, rcond=None)
+        # Solve exact overdetermined consistent system via reduced QR + triangular solve (sdx8).
+        rank = int(np.linalg.matrix_rank(M))
+        if rank == n_unknowns:
+            Qm, Rm = np.linalg.qr(M, mode="reduced")
+            sol = np.linalg.solve(Rm, Qm.conj().T @ rhs)
+        else:
+            sol = np.linalg.pinv(M) @ rhs
         residual = np.abs(M @ sol - rhs)
         max_rel = float(np.max(residual)) / max(float(np.max(np.abs(rhs))), 1e-30)
         results[str(list(lam))] = {
@@ -422,11 +432,11 @@ def main() -> int:
         expected=n_in_scope,
         source="A_operator_extract_general",
     )
-    w.add_data("max_relative_residual_overall", max_residual)
+    w.add_data("max_relative_residual_overall", f64_repr_strings(max_residual))
     w.add_data("n_lambda_solved", n_solved)
     w.add_data("n_lambda_in_scope", n_in_scope)
     w.add_data("n_lambda_total", n_total_lambdas)
-    w.add_data("per_split", all_results)
+    w.add_data("per_split", f64_repr_strings(all_results))
     w.save()
     return 0 if n_solved == n_in_scope else 1
 

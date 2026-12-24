@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-27T14:45:44.705181+00:00",
-  "commitSha": "b779d27c4d2a64311789a40b3c7ae7609d35679e",
+  "computedAt": "2026-12-22T21:12:01.855943+00:00",
+  "commitSha": "cfffcbe4b3d573de948a31289a9ae90d6d69536e",
   "assertions": [
     {
       "name": "K0_markov_parameter_is_zD",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 53,
   "computation": "classical-log-binding-cycle-count",
   "scriptFile": "classical_log_binding_cycle_count_probe.py",
-  "scriptHash": "9bfb38805a68",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "bd952d3b6821",
+  "scriptCommitSha": "cfffcbe4b3d573de948a31289a9ae90d6d69536e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,8 +46,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",

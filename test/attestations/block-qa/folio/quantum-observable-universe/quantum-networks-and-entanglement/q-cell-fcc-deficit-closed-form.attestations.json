@@ -76,6 +76,58 @@
         "reviewed_at": "2026-12-14T21:12:55.639Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:16 'not separately formalised' became 'not a separate claim of the proposition': the O(h^4) expansion is still marked as outside the proposition. proof.md:11 'we have' became impersonal. q-cell-fcc-deficit-closed-form.lean:48 unchanged; the agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "b582a09fe312",
+          "ts": "c25719eac1b8",
+          "lean": "a3d617d82554",
+          "lean_statement": "4caa23233211"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:37:17.394Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "1b796fb28080",
+          "ts": "efa81e75408c",
+          "lean": "99dd7f659d69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T10:34:37.000Z",
+        "reviewed_sha": "1de500503d08fc97f5b652546731cf24a76d69fc",
+        "evidence": "Read statement, narrative proof, q-cell-fcc-deficit-closed-form.lean, HyperbolicDihedral.lean, HyperbolicAngle.lean and Napier.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. q_cell_fcc_deficit_closed_form_full: conjunct 1 existence of both cells, their two dihedral cosines along every edge and halfDeficit = pi - theta_T - theta_O, for real q nonzero with q^2 not 1; the others are the algebra, the deficit identity, D(3) = 32 and positivity as before. The edge is given through its hyperbolic cosine, so 2 log |q| and its absolute value describe the same cells. Proof paragraphs follow edgeNormal_apply, dihedral_triangles, opposite_vertices, cosh_edge, exists_isOctahedron, exists_isTetrahedron, polygon_chord, dihedral_of_chord, dihedral_star, vertex_figure, napier, one_sub_cos_half_deficit, halfDeficit_q_pos."
+      },
+      {
+        "field_hash": {
+          "md": "79e0a8418575",
+          "ts": "46249586dad9",
+          "lean": "4a2aa252db17",
+          "lean_statement": "6082e8930c4e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "exact-error-bounds",
+          "version": "v1"
+        },
+        "reviewed_tree": "41712ebeeae2ea95c23c80ddffd0a066003c10ed",
+        "evidence": "Read statement, proof, the block .lean and DeficitArcsin.lean side by side.",
+        "notes": "Reviewed by the agent that made the edit. Only change since the last pass: the expansion is replaced by delta = 4 arcsin(h^2/(2 sqrt D)), the last conjunct of q_cell_fcc_deficit_closed_form_full (deficit_eq_four_arcsin); the added proof paragraph follows its steps."
       }
     ]
   }

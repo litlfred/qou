@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L758",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L758",
+      "ref": "docs/coordination/owner-rulings.md#L956",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L956",
       "quote": "Yes, all four fixes … Apply the four honesty fixes the red team found?"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 758"
+      "note": "from owner-rulings.md line 956"
     }
   ],
   "summary": "The four red-team label fixes on the free-neutron Q_β rows are applied",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L758",
+  "targetLabel": "docs/coordination/owner-rulings.md#L956",
   "tags": {
     "roles": [
       "adjudicator",

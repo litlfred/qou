@@ -301,19 +301,30 @@ theorem tri_X_pow_mem (n : ℕ) : T (X ^ n) ∈ degreeLT K (n + 1) := by
     (Submodule.smul_mem _ (d n) (X_pow_mem (K := K) (Nat.lt_succ_self n)))
   rwa [sub_add_cancel] at h
 
+omit hT in
+private lemma degreeLT_le_of_X_pow {K : Type*} [Semiring K] {n : ℕ} {W : Submodule K K[X]}
+    (h : ∀ k < n, (X : K[X]) ^ k ∈ W) : degreeLT K n ≤ W := by
+  intro P hP
+  have hsum : P = ∑ k ∈ Finset.range n, P.coeff k • (X : K[X]) ^ k := by
+    ext j
+    simp only [finset_sum_coeff, coeff_smul, coeff_X_pow, smul_eq_mul, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq, Finset.mem_range]
+    split_ifs with hj
+    · rfl
+    · exact coeff_eq_zero_of_degree_lt
+        ((mem_degreeLT.mp hP).trans_le (by exact_mod_cast not_lt.mp hj))
+  rw [hsum]
+  exact W.sum_mem fun k hk => W.smul_mem _ (h k (Finset.mem_range.mp hk))
+
 /-- `(T − d m)` maps degree `≤ m` into degree `< m`. -/
 theorem tri_sub_mem (m : ℕ) {P : K[X]} (hP : P ∈ degreeLT K (m + 1)) :
     T P - d m • P ∈ degreeLT K m := by
-  classical
   let M : K[X] →ₗ[K] K[X] := T - d m • LinearMap.id
   have hM : ∀ R, M R = T R - d m • R := fun R => rfl
   suffices h : degreeLT K (m + 1) ≤ (degreeLT K m).comap M by
     have := h hP; rwa [Submodule.mem_comap, hM] at this
-  rw [degreeLT_eq_span_X_pow, Submodule.span_le]
-  intro x hx
-  simp only [coe_image, coe_range, Set.mem_image, Set.mem_Iio] at hx
-  obtain ⟨k, hk, rfl⟩ := hx
-  rw [SetLike.mem_coe, Submodule.mem_comap, hM]
+  refine degreeLT_le_of_X_pow fun k hk => ?_
+  rw [Submodule.mem_comap, hM]
   rcases Nat.lt_or_ge k m with hkm | hkm
   · exact Submodule.sub_mem _ ((degreeLT_mono hkm) (tri_X_pow_mem T d hT k))
       (Submodule.smul_mem _ _ (X_pow_mem hkm))
@@ -381,17 +392,13 @@ theorem coeff_triPoly_ne_zero (hd : ∀ {k n : ℕ}, k < n → d n ≠ d k) (n :
 /-- **The eigenpolynomials span `K[X]`.** -/
 theorem triPoly_span (hd : ∀ {k n : ℕ}, k < n → d n ≠ d k) :
     Submodule.span K (Set.range (triPoly T d)) = ⊤ := by
-  classical
   set S := Submodule.span K (Set.range (triPoly T d))
   have hlt : ∀ n, degreeLT K n ≤ S := by
     intro n
     induction n with
     | zero => intro P hP; rw [eq_zero_of_mem_degreeLT_zero hP]; exact S.zero_mem
     | succ n ih =>
-      rw [degreeLT_eq_span_X_pow, Submodule.span_le]
-      intro x hx
-      simp only [coe_image, coe_range, Set.mem_image, Set.mem_Iio] at hx
-      obtain ⟨k, hk, rfl⟩ := hx
+      refine degreeLT_le_of_X_pow fun k hk => ?_
       rcases Nat.lt_or_ge k n with hkn | hkn
       · exact ih (X_pow_mem hkn)
       · have hk' : k = n := by omega
@@ -410,7 +417,7 @@ theorem triPoly_span (hd : ∀ {k n : ℕ}, k < n → d n ≠ d k) :
             rw [coeff_sub, coeff_smul, coeff_X_pow, if_pos rfl, smul_eq_mul, mul_one, sub_self]
         have hx : (X ^ k : K[X]) = c⁻¹ • (triPoly T d k - (triPoly T d k - c • X ^ k)) := by
           rw [sub_sub_cancel, smul_smul, inv_mul_cancel₀ hc, one_smul]
-        rw [SetLike.mem_coe, hx]
+        rw [hx]
         exact S.smul_mem _ (S.sub_mem (Submodule.subset_span ⟨k, rfl⟩) (ih hrest))
   rw [eq_top_iff]
   intro P _

@@ -9,6 +9,6 @@ export default proposition({
     validation: "not_checked",
   },
   proofs: ["prf:energy-momentum-relation"],
-  uses: ["def:information-speed-of-light"],
+  uses: ["def:aether-parameter", "def:information-speed-of-light"],
   cites: ["landau1975"],
 });

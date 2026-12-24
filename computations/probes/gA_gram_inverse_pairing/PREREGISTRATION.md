@@ -9,7 +9,7 @@ Does the Gram-inverse dual pairing of the axial (sign, -q^-1) channel against th
 - H_3(q), NF basis {γ, σ0, σ1, σ0σ1, σ1σ0, σ0σ1σ0}, quadratic relation σ^2 = hσ + 1, h = q - 1/q (`tools/pyhecke/python/pyhecke/gram.py`).
 - Convention-D Markov trace, z = q^3/(q^2+1); trace form G_ij = tr_M(b_i b_j). G is singular, rank 5, radical spanned by the sign character (`computations/probes/gram_radical_exact_probe.py`).
 - Pairing rows: χ_V(b) = q^len(b), χ_A(b) = (-1/q)^len(b).
-- Master formula of `conj:confinement-frobenius-reciprocity`: <O>_T = u_A^T (G^-1)|_A χ_O|_A; g_A = |<O_A>| / |<O_V>|.
+- Master formula of `ident:confinement-frobenius-reciprocity`: <O>_T = u_A^T (G^-1)|_A χ_O|_A; g_A = |<O_A>| / |<O_V>|.
 
 ## Readings, fixed now
 - R1 (corpus as implemented): A = LP-active set of the proton operator-selection LP, as recorded in `computations/borromean-axial-coupling.witness.json` (A = {γ}), u = shadow prices.

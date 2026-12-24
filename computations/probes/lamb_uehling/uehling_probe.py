@@ -39,6 +39,7 @@ def bracket(slope):
     return sp.nsimplify(dE / unit)
 
 out = {
+    "q0Anchor": "independent",
     "moment_spinor_beta": str(mom_f_beta),
     "moment_spinor_s": str(sp.nsimplify(mom_f_s)),
     "slope_dispersive": str(slope_disp),

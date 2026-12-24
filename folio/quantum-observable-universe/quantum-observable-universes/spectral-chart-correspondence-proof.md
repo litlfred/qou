@@ -1,4 +1,4 @@
-**Proof.** The relation $xy = q\,yx$ says that swapping $x$ past $y$ costs a factor $q$. Inverting both sides turns it into a rule for swapping $y^{-1}$ past $x^{-1}$, and the product $zw$ contains exactly one such pair in the wrong order; moving it costs $q^{-1}$, after which everything cancels.
+The relation $xy = q\,yx$ says that swapping $x$ past $y$ costs a factor $q$. Inverting both sides turns it into a rule for swapping $y^{-1}$ past $x^{-1}$, and the product $zw$ contains exactly one such pair in the wrong order; moving it costs $q^{-1}$, after which everything cancels.
 
 *Inverting the relation.* The inverse of $xy$ is $y^{-1}x^{-1}$, and the inverse of $q\,yx$ is $q^{-1}x^{-1}y^{-1}$, because the scalar $q$ is central and a unit. Hence
 $$

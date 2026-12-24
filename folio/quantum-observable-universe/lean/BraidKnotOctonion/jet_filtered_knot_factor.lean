@@ -4,7 +4,7 @@ import HeckeTemperleyLieb.QPlancherel
 # QOU.BraidKnot.jet_filtered_knot_factor — `[CommRing]` jet-factor algebra & §3b carrier
 
 Formalisation for content block
-[`conj:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-theory/jet-filtered-knot-factor.md):
+[`conj:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.md):
 *Jet-filtered knot factor: per-level character convergence and nuclear quotient braid.*
 
 ## Architecture & Base ring (§7c — zero `Real.*`)
@@ -251,7 +251,7 @@ end OrderedFieldJetWeights
 /-! ## §3  §3b-cond Conjecture Carrier `jet_filtered_knot_factor` (no global instance) -/
 
 /-- **Jet-filtered knot factor** $a(Z, N) = J_{\bar\beta}(q)$
-    ([`conj:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-theory/jet-filtered-knot-factor.md)).
+    ([`conj:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.md)).
 
     Content-bearing §3b-cond carrier with no global instance (AGENTS.md §3b-tax,
     rule 13a): at $A = Z + N \ge 3$, `jonesQuotient` implicitly presupposes a
@@ -266,7 +266,7 @@ class jet_filtered_knot_factor (R : Type*) where
   factor_is_jones : ∀ Z N : ℕ, knotFactor Z N = jonesQuotient Z N
 
 -- Per AGENTS.md §3b-tax & rule 13a we provide NO global instance.
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/jet-filtered-knot-factor.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.ts
 
 namespace jet_filtered_knot_factor
 

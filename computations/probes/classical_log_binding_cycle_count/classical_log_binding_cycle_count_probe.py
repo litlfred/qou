@@ -37,7 +37,7 @@ import mpmath as mp
 from sympy import QQ, simplify
 from sympy.polys.fields import field
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "computations" / "qbeta"))
@@ -140,7 +140,7 @@ def main() -> int:
         seq = [int(c) for c in nm if c.isdigit()]
         r = trace(x + sum((V(s) for s in seq), []), n, Q0, one) / t0
         digits = len(val.split(".")[1])
-        k1.append(abs(r - mp.mpf(val)) < mp.mpf(10) ** (-digits) / 2 * 1.0001)
+        k1.append(abs(r - mp.mpf(val)) < mp.mpf(10) ** (-digits) / 2 * (1 + 1e-4))
     check("K1_reproduces_corpus_gg_deuteron_table", all(k1), "6 rows of PR #9426 results.md")
 
     # K2/K3 and the table, all pure-junction words of 1..6 vertices.

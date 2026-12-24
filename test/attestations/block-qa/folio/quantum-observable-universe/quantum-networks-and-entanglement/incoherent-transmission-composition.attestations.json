@@ -42,6 +42,24 @@
         "reviewed_sha": "1279d7a2d7c80a1f3f47e3dd998ee01aaed7bccb",
         "evidence": "Only change: the closing sentence keeps 'says nothing about which physical systems compose incoherently' and drops the forward link to the premise remark. Statement unchanged.",
         "notes": "Re-review after PR #14453 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "1ed211d56d93",
+          "ts": "f3aafbe07a1b",
+          "lean": "d398c5add722",
+          "lean_statement": "29da11e7aba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:37:17.365Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

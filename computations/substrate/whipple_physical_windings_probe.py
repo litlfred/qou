@@ -30,8 +30,12 @@ are the toroidal-harmonic windings), NOT a proof. auditOnly; nothing wired.
 -- Ref: [whipple1917] https://doi.org/10.1112/plms/s2-16.1.301
 -- Ref: [lebedev1965] Special Functions and Their Applications (toroidal harmonics)
 """
-import json
 import os
+import pathlib as _qou_pl, sys as _qou_sys
+_QOU_SUB_PY = str(_qou_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in _qou_sys.path:
+    _qou_sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import mpmath as mp
 
@@ -139,9 +143,7 @@ witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(
     os.path.dirname(__file__), "whipple-physical-windings-probe.witness.json"
 )
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2, ensure_ascii=False)
-    f.write("\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 
 for k, v in assertions.items():
     print(f"  {k}: {'PASS' if v else 'FAIL'}")

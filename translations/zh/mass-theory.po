@@ -22,8 +22,18 @@ msgstr "转移矩阵与拓扑质量"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Wedderburn Trace Decomposition and the Three-Calibration Discipline"
-msgstr "韦德伯恩迹分解与三标定规范"
+msgid "Hecke Mass Normal Form and the Three-Calibration Wedderburn Count"
+msgstr "Hecke 质量范式与三标定 Wedderburn 计数"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Markov-Trace Normalization, Staircase Hooks, and Error Amplification"
+msgstr "Markov 迹归一化、阶梯钩与误差放大"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Bar-Parity Energy Decomposition and the Three-Invariant Mass Formula"
+msgstr "杠宇称能量分解与三不变量质量公式"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
@@ -32,73 +42,33 @@ msgstr "手征性消失、Hoefsmit 半正规形与轻同位素分支"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Transfer Matrices, Skein Mass, and Two-Row Markov Corrections"
-msgstr "转移矩阵、斜结质量与两行马尔可夫修正"
+msgid "Transfer-Matrix Factorization, Photon Vertices, and Drinfeld–Kohno Flatness"
+msgstr "转移矩阵分解、光子顶点与 Drinfeld–Kohno 平坦性"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Transfer matrices and Skein mass"
-msgstr "转移矩阵与斜结质量"
+msgid "Transfer-Matrix Identities, Ground-State Multisets, and Skein Linking"
+msgstr "转移矩阵恒等式、基态多重集与绞接环绕"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Markov corrections, the Temperley–Lieb radical, and the Gram matrix"
-msgstr "马尔可夫修正、坦珀利–利布根与格拉姆矩阵"
+msgid "Borromean Nucleon Topology and the Aether Flavor-Split Polynomial"
+msgstr "Borromean 核子拓扑与以太味劈裂多项式"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Bi-filtration and the adelic base ring"
-msgstr "双滤过与阿代尔基环"
+msgid "Frobenius Gram Duality, Spectral Completeness, and the Borromean Trace"
+msgstr "Frobenius Gram 对偶、谱完备性与 Borromean 迹"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Hoefsmit Convergence and the $z$-Habiro Completion"
-msgstr "Hoefsmit 收敛与 $z$-叶广完备化"
+msgid "Closed-Form Wenzl Weights and the Temperley–Lieb Trace Radical"
+msgstr "闭式 Wenzl 权与 Temperley–Lieb 迹根基"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Per-Partition Brane-Tower Convergence"
-msgstr "逐分拆的膜塔收敛"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Hoefsmit Convergence: Magic-Shell Consequences and $q$-Difference Prolongation"
-msgstr "Hoefsmit 收敛：幻数壳层推论与 $q$-差分延拓"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "He-4 channel and magic-A binding"
-msgstr "He-4 通道与幻数 A 结合"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Binding generating function and closure"
-msgstr "结合生成函数与闭合"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "q-difference prolongation and periods"
-msgstr "q-差分延拓与周期"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Aether cohomology calibration"
-msgstr "以太上同调标定"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Complex-Volume Precision Ladder: $\\operatorname{Re}(\\mathfrak{V})$ and $\\operatorname{Im}(\\mathfrak{V})$"
-msgstr "复体积精度阶梯：$\\operatorname{Re}(\\mathfrak{V})$ 与 $\\operatorname{Im}(\\mathfrak{V})$"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "$\\mathfrak{Q}_\\beta$ Precision Ladder: Formalize-First Gates and the $c_k$ Recursion"
-msgstr "$\\mathfrak{Q}_\\beta$ 精度阶梯：形式化优先关卡与 $c_k$ 递推"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Gröbner–Shirshov Axiomatic Backing"
-msgstr "格罗布纳–希尔绍夫公理支撑"
+msgid "Markov–Gram Star Positivity and the Connes Kernel Obstruction"
+msgstr "Markov–Gram 星正性与 Connes 核阻碍"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
@@ -117,68 +87,88 @@ msgstr "顶点分解与费曼振幅的认同"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
+msgid "Bar Involutions, Cellular Depth Filtration, and Hecke Curvature Rank"
+msgstr "杠对合、胞腔深度滤过与 Hecke 曲率秩"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Knot-Indexed Bi-Filtration and the Adelic Base Ring"
+msgstr "纽结标引双滤过与阿代尔基环"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Hoefsmit Convergence and the $z$-Habiro Completion"
+msgstr "Hoefsmit 收敛与 $z$-叶广完备化"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Per-Partition Brane-Tower Convergence"
+msgstr "逐分拆的膜塔收敛"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Gröbner–Shirshov Axiomatic Backing"
+msgstr "格罗布纳–希尔绍夫公理支撑"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Two-Row Wedderburn Dominance and Markov-Trace Frobenius Selection"
+msgstr "双行 Wedderburn 主导性与 Markov 迹 Frobenius 选择"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Minimum-Frobenius-Norm Collapse and the Bring Resolvent"
+msgstr "最小 Frobenius 范数坍缩与 Bring 预解式"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence"
+msgstr "喷流阶结合滤过与超超越 $q$-差分递推"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Keystone Cyclotomic Tail Boundary and Extensive Brane-Tower Growth"
+msgstr "拱顶石分圆尾边界与广延膜塔增长"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Linear-Chain Bond Multiplicity and Palindromic Content Closure"
+msgstr "线性链键重数与回文内容闭合"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "$q$-Difference Kernel Prolongation and Conserved $\\mathfrak{sl}_2$ Periods"
+msgstr "$q$-差分核延拓与守恒 $\\mathfrak{sl}_2$ 周期"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Aether Cohomology and Three-Parameter Hodge Moduli"
+msgstr "以太上同调与三参数 Hodge 模空间"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Complex-Volume Precision Ladder: $\\operatorname{Re}(\\mathfrak{V})$ and $\\operatorname{Im}(\\mathfrak{V})$"
+msgstr "复体积精度阶梯：$\\operatorname{Re}(\\mathfrak{V})$ 与 $\\operatorname{Im}(\\mathfrak{V})$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Toroidal Harmonics, Classical Shadow Vanishing, and $q$-Holonomic $c_k$ Recursion"
+msgstr "环面调和函数、经典影子消没与 $q$-全纯 $c_k$ 递推"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jackson $q$-Bessel Contiguity and Modular-Double $\\Phi_b$ Uniqueness"
+msgstr "Jackson $q$-Bessel 邻接关系与模双 $\\Phi_b$ 唯一性"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Bar-Even Kernel Invariance, Shadow Gates, and Magnitude Screens"
+msgstr "杠偶核不变性、影子门与量级筛选"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
 msgid "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm"
 msgstr "柏原–琼斯晶体桥与量子双对数"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume"
-msgstr "阿基米德实现（$\\tau_{\\mathrm{arch}}$）与卡沙耶夫双曲体积"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Mass–Volume Factorisation and the Crossing-Graded Expansion"
-msgstr "质量–体积分解与交叉分次展开"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Mutant Knot Separation and Bloch-Group Closure"
-msgstr "突变纽结的区分与布洛赫群闭合"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "$\\varphi_q$ Resummation, the Lepton Mass Tower, and Schur–Weyl Positivity"
-msgstr "$\\varphi_q$ 重求和、轻子质量塔与舒尔–外尔正性"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Markov trace resummation"
-msgstr "马尔可夫迹重求和"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "The lepton mass tower"
-msgstr "轻子质量塔"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Schur–Weyl decomposition and positivity"
-msgstr "舒尔–外尔分解与正性"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "$\\varphi_q$ Resummation: Residue and Habiro Identifications"
-msgstr "$\\varphi_q$ 重求和：留数与叶广认同"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Cyclotomic Depth-3 Trilogarithm Identities"
-msgstr "分圆深度 3 三对数恒等式"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Aether Binding Setup and Frobenius Self-Duality"
-msgstr "以太结合设定与弗罗贝尼乌斯自对偶"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "The Canonical Closure as a Link: Cumulants, the Chain Form, and Trace Factorisation"
-msgstr "作为链环的典范闭合：累积量、链形式与迹分解"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "LP-Dual Invariance and Jucys–Murphy Central Elements"
-msgstr "LP 对偶不变性与尤奇斯–墨菲中心元"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
@@ -192,8 +182,133 @@ msgstr "禁闭正规形强制与每核子偏移"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Plancherel–$\\alpha$ Spectral Foundations"
-msgstr "普朗歇尔–$\\alpha$ 谱基础"
+msgid "Plancherel Measure Boundedness and Spectral-Sequence Collapse"
+msgstr "Plancherel 测度有界性与谱序列坍缩"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Hochschild $E_\\infty$ Strata, Ribbon Chirality, and Confinement LP Selection"
+msgstr "Hochschild $E_\\infty$ 层、带手征性与禁闭 LP 选择"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume"
+msgstr "阿基米德实现（$\\tau_{\\mathrm{arch}}$）与卡沙耶夫双曲体积"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Period Factorisation Through $\\tau_{\\mathrm{arch}}$ and Depth-Stratified Witnesses"
+msgstr "经由 $\\tau_{\\mathrm{arch}}$ 的周期分解与深度分层见证"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Markov-Tower Slot Ratios, Jackson Trace Logarithms, and Bilateral Rothe Identities"
+msgstr "Markov 塔槽位比、Jackson 迹对数与双边 Rothe 恒等式"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Framed Colour-Tower Invariance and $K_0$-Valued Mass States"
+msgstr "标架色塔不变性与 $K_0$-值质量态"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Ideal-Tetrahedron Gluing, Shape Fields, and Rivin Concavity"
+msgstr "理想四面体粘合、形状域与 Rivin 凹性"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Ideal Law of Sines, Figure-Eight Triangulation, and the $5_2$ Saddle Collision"
+msgstr "理想正弦定理、八字结三角剖分与 $5_2$ 鞍点碰撞"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Rogers–Abel Five-Term Identities, State-Integral Residues, and Poly-Jets"
+msgstr "Rogers–Abel 五项恒等式、态积分留数与多重喷流"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Reeb-Complement Volume, Crossing-Graded Expansion, and Cocentre Descent"
+msgstr "Reeb 补体积、交叉分次展开与余中心下降"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jet-Tower Tail Bounds, Traced Pair Commutation, and Uniform Residuals"
+msgstr "喷流塔尾界、迹对交换与一致残差"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Knot-Indexed Convolution Grid and Non-Commutative Fourier Inversion"
+msgstr "纽结标引卷积网格与非交换 Fourier 反演"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Pieri Photon Shifts, Dilogarithm Limits, and Borromean Bloch Closure"
+msgstr "Pieri 光子位移、双对数极限与 Borromean Bloch 闭合"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Markov-Trace Ratio Resummation and Recursive Ascent"
+msgstr "Markov 迹比值重求和与递归上升"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Koide Fibre Weights, the Lepton Mass Tower, and Donaldson–Thomas Parity"
+msgstr "Koide 纤维权、轻子质量塔与 Donaldson–Thomas 宇称"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Schur–Weyl Mass Positivity and Cyclotomic Residue Sums"
+msgstr "Schur–Weyl 质量正性与分圆留数和"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "$\\varphi_q$ Resummation, Cleared Pole Structure, and Graded Residue Splits"
+msgstr "$\\varphi_q$ 重求和、清极点结构与分次留数分裂"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Habiro–Residue Equivalence, Borromean $h^4$ Factorisation, and Pochhammer Bridges"
+msgstr "Habiro–留数等价、Borromean $h^4$ 分解与 Pochhammer 桥"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Cyclotomic Trilogarithm Imaginary Parts and Clausen Orbit Sums"
+msgstr "分圆三对数虚部与 Clausen 轨道和"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jonquière Tate-Rationality and All-Depth Cyclotomic Dimension Synthesis"
+msgstr "Jonquière Tate 有理性与全深度分圆维数综合"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Cyclotomic Strand Doubling and the Level-Two Verlinde Witness at $\\zeta_8$"
+msgstr "分圆股倍增与 $\\zeta_8$ 处的二阶 Verlinde 见证"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Aether Binding Setup, Trefoil Insertion, and Canonical Torus-Chain Closures"
+msgstr "以太结合设定、三叶结插入与典范环面链闭合"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jet-Filtered Knot Factors, Wigner Pairing, and Light-Isotope Mass Comparisons"
+msgstr "喷流滤过纽结因子、Wigner 配对与轻同位素质量比较"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Deformed Exchange Criticality, Wigner Factorials, and Frobenius LP-Dual Extraction"
+msgstr "形变交换临界性、Wigner 阶乘与 Frobenius LP 对偶提取"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Canonical Link Closures and Subset Cumulant Recursion"
+msgstr "典范链环闭合与子集累积量递推"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "LP-Dual Invariance and Jucys–Murphy Central Elements"
+msgstr "LP 对偶不变性与尤奇斯–墨菲中心元"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
@@ -237,13 +352,8 @@ msgstr "分拆和质子残差与对图区间"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Six-Term Mass Formula and Crystal Isospin"
-msgstr "六项质量公式与晶体同位旋"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Crystal Bases and Chirality Duality"
-msgstr "晶体基与手征对偶"
+msgid "Six-Term Mass Formula, Crystal Isospin, and Antipode Duality"
+msgstr "六项质量公式、晶体同位旋与对极对偶"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
@@ -252,5 +362,146 @@ msgstr "物理谱：强子质量、结合（$\\operatorname{Re}\\mathfrak{V}$）
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
+msgid "Hecke–Seifert Meson Ratios and the Artin $B_3$ Muon–Electron Connector"
+msgstr "Hecke–Seifert 介子比与 Artin $B_3$ μ 子–电子连接子"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Three-Channel Brane-Tower Binding and the $Z = 1$–$20$ Mass Atlas"
+msgstr "三通道膜塔结合与 $Z = 1$–$20$ 质量图谱"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
 msgid "Open Problems: Mass-Tower Structure and Crystal Basis"
 msgstr "未决问题：质量塔结构与晶体基"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les matrices de transfert: Complements on Mass Traces"
+msgstr "Compléments sur les matrices de transfert: 关于质量迹的补充"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur l'anneau de Habiro: Complements on the Habiro Ring"
+msgstr "Compléments sur l'anneau de Habiro: 关于 Habiro 环的补充"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les pièces du dilogarithme: Complements on Dilogarithms"
+msgstr "Compléments sur les pièces du dilogarithme: 关于双对数的补充"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur la filtration de Vassiliev: Complements on Mass Towers"
+msgstr "Compléments sur la filtration de Vassiliev: 关于质量塔的补充"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les éléments de Jucys-Murphy: Complements on LP Duals"
+msgstr "Compléments sur les éléments de Jucys-Murphy: 关于 LP 对偶的补充"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur la mesure de Plancherel: Complements on Spectral Bounds"
+msgstr "Compléments sur la mesure de Plancherel: 关于谱界的补充"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les bases cristallines: Complements on Crystal Bases"
+msgstr "Compléments sur les bases cristallines: 关于晶体基的补充"
+
+#~ msgctxt "title"
+#~ msgid "Wedderburn Trace Decomposition and the Three-Calibration Discipline"
+#~ msgstr "韦德伯恩迹分解与三标定规范"
+
+#~ msgctxt "title"
+#~ msgid "Transfer Matrices, Skein Mass, and Two-Row Markov Corrections"
+#~ msgstr "转移矩阵、斜结质量与两行马尔可夫修正"
+
+#~ msgctxt "title"
+#~ msgid "Transfer matrices and Skein mass"
+#~ msgstr "转移矩阵与斜结质量"
+
+#~ msgctxt "title"
+#~ msgid "Markov corrections, the Temperley–Lieb radical, and the Gram matrix"
+#~ msgstr "马尔可夫修正、坦珀利–利布根与格拉姆矩阵"
+
+#~ msgctxt "title"
+#~ msgid "Bi-filtration and the adelic base ring"
+#~ msgstr "双滤过与阿代尔基环"
+
+#~ msgctxt "title"
+#~ msgid "Hoefsmit Convergence: Magic-Shell Consequences and $q$-Difference Prolongation"
+#~ msgstr "Hoefsmit 收敛：幻数壳层推论与 $q$-差分延拓"
+
+#~ msgctxt "title"
+#~ msgid "He-4 channel and magic-A binding"
+#~ msgstr "He-4 通道与幻数 A 结合"
+
+#~ msgctxt "title"
+#~ msgid "Binding generating function and closure"
+#~ msgstr "结合生成函数与闭合"
+
+#~ msgctxt "title"
+#~ msgid "q-difference prolongation and periods"
+#~ msgstr "q-差分延拓与周期"
+
+#~ msgctxt "title"
+#~ msgid "Aether cohomology calibration"
+#~ msgstr "以太上同调标定"
+
+#~ msgctxt "title"
+#~ msgid "$\\mathfrak{Q}_\\beta$ Precision Ladder: Formalize-First Gates and the $c_k$ Recursion"
+#~ msgstr "$\\mathfrak{Q}_\\beta$ 精度阶梯：形式化优先关卡与 $c_k$ 递推"
+
+#~ msgctxt "title"
+#~ msgid "Mass–Volume Factorisation and the Crossing-Graded Expansion"
+#~ msgstr "质量–体积分解与交叉分次展开"
+
+#~ msgctxt "title"
+#~ msgid "Mutant Knot Separation and Bloch-Group Closure"
+#~ msgstr "突变纽结的区分与布洛赫群闭合"
+
+#~ msgctxt "title"
+#~ msgid "$\\varphi_q$ Resummation, the Lepton Mass Tower, and Schur–Weyl Positivity"
+#~ msgstr "$\\varphi_q$ 重求和、轻子质量塔与舒尔–外尔正性"
+
+#~ msgctxt "title"
+#~ msgid "Markov trace resummation"
+#~ msgstr "马尔可夫迹重求和"
+
+#~ msgctxt "title"
+#~ msgid "The lepton mass tower"
+#~ msgstr "轻子质量塔"
+
+#~ msgctxt "title"
+#~ msgid "Schur–Weyl decomposition and positivity"
+#~ msgstr "舒尔–外尔分解与正性"
+
+#~ msgctxt "title"
+#~ msgid "$\\varphi_q$ Resummation: Residue and Habiro Identifications"
+#~ msgstr "$\\varphi_q$ 重求和：留数与叶广认同"
+
+#~ msgctxt "title"
+#~ msgid "Cyclotomic Depth-3 Trilogarithm Identities"
+#~ msgstr "分圆深度 3 三对数恒等式"
+
+#~ msgctxt "title"
+#~ msgid "Aether Binding Setup and Frobenius Self-Duality"
+#~ msgstr "以太结合设定与弗罗贝尼乌斯自对偶"
+
+#~ msgctxt "title"
+#~ msgid "The Canonical Closure as a Link: Cumulants, the Chain Form, and Trace Factorisation"
+#~ msgstr "作为链环的典范闭合：累积量、链形式与迹分解"
+
+#~ msgctxt "title"
+#~ msgid "Plancherel–$\\alpha$ Spectral Foundations"
+#~ msgstr "普朗歇尔–$\\alpha$ 谱基础"
+
+#~ msgctxt "title"
+#~ msgid "Six-Term Mass Formula and Crystal Isospin"
+#~ msgstr "六项质量公式与晶体同位旋"
+
+#~ msgctxt "title"
+#~ msgid "Crystal Bases and Chirality Duality"
+#~ msgstr "晶体基与手征对偶"

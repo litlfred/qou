@@ -73,6 +73,24 @@
         "reviewed_at": "2026-12-11T15:39:16.432Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md items 1-4 vs lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean quaternion_conjugation_orientation_statement: star antimultiplicative, Spin(4) swap star(a p b*) = b p* a*, coord diag(1,-1,-1,-1) det -1, left-mult det = normSq^2, Gamma_i kept, Gamma_u -> i p u, anticommuting unit flips Gamma_i. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "6c3cdb4de43b",
+          "ts": "1568769d24fe",
+          "lean": "b76f8e5c9f07",
+          "lean_statement": "e37387e306ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:36:58.719Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

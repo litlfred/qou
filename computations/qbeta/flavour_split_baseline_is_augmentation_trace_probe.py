@@ -3,7 +3,7 @@
 
 WHAT THIS ESTABLISHES
 ---------------------
-`conj:flavor-split-habiro-derivation` carries the nucleon flavour split in two
+`ident:flavor-split-habiro-derivation` carries the nucleon flavour split in two
 sections that do not connect.
 
   * Its NARRATIVE half computes the crossing reversal at k = 3,
@@ -85,8 +85,6 @@ import sys
 import sympy as sp
 from mpmath import mp
 
-mp.dps = 60
-
 _q = sp.symbols("q", positive=True)
 
 H = _q - 1 / _q
@@ -114,6 +112,11 @@ def _n(expr, q0, digits=45):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
 
     from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP      # noqa: PLC0415

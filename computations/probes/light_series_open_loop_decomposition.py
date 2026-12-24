@@ -50,8 +50,8 @@ _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
 if str(_COMP) not in sys.path:
     sys.path.insert(0, str(_COMP))
-from _li_2_q_util import load_q_50dps  # noqa: E402
-from substrate._precision import set_compute_dps  # noqa: E402
+from substrate.q_parameter import q_at  # noqa: E402
+from substrate._precision import set_compute_dps, fmt  # noqa: E402
 from substrate.experimental_constants import M_E_MEV  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import (
@@ -60,7 +60,7 @@ from codata_constants import (
 )
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
 
-set_compute_dps()
+set_compute_dps(85)
 
 # (name, Z, N, B_AME MeV)
 ISOTOPES = [
@@ -133,7 +133,8 @@ def full_det(Z, N, g):
 
 def main() -> int:
     t0 = time.monotonic()
-    q, _, z = load_q_50dps()
+    q = q_at(85)
+    z = q ** 3 / (q ** 2 + 1)
     g = z / mp.sqrt(1 + z * z)
     m_e = mp.mpf(str(M_E_MEV))
     import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
@@ -191,8 +192,8 @@ def main() -> int:
         "GAP-A-4 magnitude legs. No tuning, no selection."
     )
     result = {
-        "constants": {"q0": mp.nstr(q, 12), "g": mp.nstr(g, 10),
-                      "5g": mp.nstr(five_g, 10), "E0_MeV": mp.nstr(E0, 8),
+        "constants": {"q0": fmt(q), "g": fmt(g),
+                      "5g": fmt(five_g), "E0_MeV": fmt(E0),
                       "E_unit_MeV_2H_calibrated": mp.nstr(E_unit, 8)},
         "rows": rows,
         "verdict": verdict,

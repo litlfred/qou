@@ -221,7 +221,7 @@ def main():
     print(json.dumps(res, indent=1, ensure_ascii=False))
     out = pathlib.Path(__file__).with_name("w-braid-reconcile.witness.json")
     out.write_text(json.dumps({
-        "producer": "computations/probes/w_braid_reconcile_probe.py",
+        "scriptFile": "computations/probes/w_braid_reconcile_probe.py",
         "bean": "qou-0whz",
         "arithmetic": "exact (sympy over Q(q)); no floats",
         "q0_anchor": "none (symbolic in q)",

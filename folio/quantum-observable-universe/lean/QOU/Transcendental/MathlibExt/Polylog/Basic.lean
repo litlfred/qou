@@ -64,24 +64,4 @@ noncomputable def realPolylog (s : ℕ) (x : ℝ) : ℝ :=
 /-- `Li_s z` is the sum of its terms `term s z n`. -/
 theorem polylog_eq_tsum_term (s : ℕ) (z : ℂ) : polylog s z = ∑' n, term s z n := rfl
 
-/-! ### Power series and analyticity -/
-
-/-- Every coefficient of `Li_s` has norm at most `1`. -/
-theorem norm_coeff_le_one (s n : ℕ) : ‖coeff s n‖ ≤ 1 := by
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp [coeff]
-  · have h1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
-    simp only [coeff, hn.ne', if_false, norm_div, norm_one, norm_pow, Complex.norm_natCast]
-    exact div_le_one_of_le₀ (one_le_pow₀ h1) (by positivity)
-
-/-- The power series `∑ cₙ zⁿ` of `Li_s` has radius of convergence at least `1`. -/
-theorem radius_coeff_ge_one (s : ℕ) :
-    1 ≤ (FormalMultilinearSeries.ofScalars ℂ (coeff s)).radius := by
-  have h : ∀ n : ℕ,
-      ‖FormalMultilinearSeries.ofScalars ℂ (coeff s) n‖ * ((1 : NNReal) : ℝ) ^ n ≤ 1 := by
-    intro n
-    rw [FormalMultilinearSeries.ofScalars_norm]
-    simpa using norm_coeff_le_one s n
-  simpa using FormalMultilinearSeries.le_radius_of_bound _ 1 h
-
 end Polylog

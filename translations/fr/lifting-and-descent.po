@@ -63,10 +63,28 @@ msgstr "Structure de groupoïde croisé cosimplicial"
 
 #: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
 msgctxt "title"
-msgid "Localized Knots"
-msgstr "Nœuds localisés"
+msgid "Localized knots and Archimedean specialisations"
+msgstr "Nœuds localisés et spécialisations archimédiennes"
 
 #: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
 msgctxt "title"
-msgid "Archimedean specialisations: foundations"
-msgstr "Spécialisations archimédiennes : fondements"
+msgid "The causal cone and the energy--momentum relation"
+msgstr "Le cône causal et la relation énergie–impulsion"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Задачи: descent and lifting for $\\mathrm{SU}(2)$"
+msgstr "Задачи : descente et relèvement pour $\\mathrm{SU}(2)$"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Notes et remarques: the brane tower and the direct limit algebra"
+msgstr "Notes et remarques : la tour de branes et l'algèbre limite directe"
+
+#~ msgctxt "title"
+#~ msgid "Localized Knots"
+#~ msgstr "Nœuds localisés"
+
+#~ msgctxt "title"
+#~ msgid "Archimedean specialisations: foundations"
+#~ msgstr "Spécialisations archimédiennes : fondements"

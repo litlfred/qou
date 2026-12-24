@@ -89,7 +89,7 @@ lean: { ref: "ugb:UGB.GrobnerShirshov.Basis" }
 ```
 
 - **Package prefix** must be one of `qou`, `ugb`, `leitner2005` — see
-  `folio-assistant/schemas/lean-packages.ts` for the registry and
+  `schemas/lean-packages.ts` for the registry and the
   `parseLeanRef()` helper.
 - The legacy `decl:` / `file:` shape is **removed**.  Validation fails
   on blocks that still use it.
@@ -123,44 +123,15 @@ stanza to the root `lakefile.toml`, append to `LEAN_PACKAGES` in
 
 ### 0b. Rebasing across the `lean.ref` migration — instructions for agents
 
-If you are an agent working on an older branch and you **rebase or
-merge onto a commit that contains this standardization**, your
-content blocks may still use the legacy `lean: { decl: "...", file? }`
-shape.  Zod validation will fail with a message pointing at this
-procedure.  **Run the migration, do not hand-edit each block** (it runs in
-the external `litlfred/folio-assistant` pipeline / CI — see the currency
-note below; the qou `bun run` aliases were pruned by miga):
-
-```text
-# CONCEPTUAL — runs in the folio-assistant pipeline / CI, NOT inside qou.
-# miga pruned the qou aliases; invoke from a litlfred/folio-assistant
-# checkout per that repo's docs (exact cwd/alias is defined there):
-migrate-lean-refs        # apply (writes content blocks in place)
-migrate-lean-refs --dry  # preview only (no writes)
-```
-
-The script (`migrate-lean-refs.ts`, relocated to the folio-assistant pipeline by miga)
-is **idempotent** — safe to re-run after any rebase, merge, or
-cherry-pick.  It rewrites every `lean: { decl: "<Decl>", file? }`
-into `lean: { ref: "<pkg>:<Decl>" }` using the paper directory to
-choose the Lake package prefix (see `LEAN_PACKAGES` in
-`folio-assistant/schemas/lean-packages.ts`).
-
-After the migration, re-run `bun run scripts/run-validate.ts content/<paper>`
-to confirm the schema is clean before continuing your task.  **Do not add
-`decl` back** to unblock a merge — that field was removed from the schema on
-purpose.
-
-> **Currency note (miga, 2026-06-23).** The content pipeline + schemas now live
-> in the separate `litlfred/folio-assistant` repo, wired into this checkout by
-> [`scripts/setup-folio-assistant.sh`](../../scripts/setup-folio-assistant.sh) (clones
-> the platform as a sibling + symlinks `folio-assistant/`). Run it **once** before
-> any validate / pipeline command. The former `package.json` shortcuts
-> (`bun run validate`, `migrate-lean-refs`, `validate-refs`, `export-bibtex`) were
-> dropped in the migration; only `scripts/run-validate.ts` has a standalone
-> replacement so far — the others await re-wiring (track under the `miga` epic).
-> The lean.ref migration above is corpus-complete (0 legacy `decl:` shapes
-> remain), so it is now historical.
+No block in the corpus still uses the old `lean: { decl: "...", file? }`
+shape. A branch from before the change can still bring one in, and Zod
+validation then fails on it. Rewrite each such block by hand as
+`lean: { ref: "<pkg>:<Decl>" }`, with the prefix of its paper from
+`LEAN_PACKAGES` in `schemas/lean-packages.ts`, and re-run
+`bun run scripts/run-validate.ts folio/<paper>`. **Do not add `decl` back**
+to unblock a merge: that field was removed from the schema on purpose. The
+script that did the conversion, `migrate-lean-refs.ts`, is retired to the
+Recycle Bin (owner card, 2026-12-23).
 
 If new `.lean` files were added on your branch, their content-block
 `lean.ref` URIs must use the correct `<package>:` prefix for the
@@ -250,8 +221,10 @@ use provable block kinds.
     class and the downstream block's Lean statement carries that
     class as an explicit `[Instance]` hypothesis.
 - "Proof" blocks downstream of conjectures (without conditional-
-  class) become `remark` blocks with `interprets: "conj:..."`
-  (proof *sketches*, not proofs).
+  class) are proof *sketches*, not proofs: a `proof` block with
+  `sketch: true` and `of: "conj:..."`, rendered "Proof (sketch)"
+  (owner, 2026-12-18, "Convert them back"; these were `remark`
+  blocks with `interprets` before).
 - `remark` blocks may freely interpret conjectures (they make no
   logical claims).
 
@@ -558,8 +531,8 @@ with the weakest typeclass that admits the construction:
 | Construction | Typeclass | Example |
 |--------------|-----------|---------|
 | Polynomial identity | `[CommRing R]` | `theorem foo (x : R) : (x + 1)^2 = ...` |
-| Inverse / `x⁻¹` | `[Field R]` or `[GroupWithZero R]` | `def bar (Q : R) := 1 / (1 - Q)` |
-| Negative-integer powers `x^(n : ℤ)` | `[GroupWithZero R]` | `Q ^ (contentSum λ)` |
+| Inverse / `x⁻¹` | `[CommRing R]` with a unit | `(q : Rˣ)`, `IsUnit q`, or `q qi` with `q * qi = 1` |
+| Negative-integer powers `x^(n : ℤ)` | `[CommRing R]` with a unit | `(q : Rˣ)`, `((q ^ contentSum λ : Rˣ) : R)` |
 | Square root / radical | `ℝ` | `noncomputable def hoefsmitB (q : ℝ) := …` |
 | Ordering `0 < q` | `ℝ` (or `[LinearOrderedField R]`) | `theorem bar_inv (q : ℝ) (hq : 0 < q) : …` |
 | `Real.cos`, `Real.exp`, … | `ℝ` | `noncomputable def alpha_N1 (q : ℝ) := Real.cos …` |
@@ -597,6 +570,15 @@ Why this rule exists: the 2026-12-07 double-centraliser work was first written o
 fields, following the field-based APIs it built on, and its base-ring crossings went into
 exceptions instead of being designed away. Field-first signatures spread downstream and
 cost the strangulation milestone a refactor later.
+
+**Proofs already over a field are reproved over a commutative ring (STRICT, owner 2026-12-23).**
+Owner: *"If a proof is over a field, reprove COMMRING r"*. The ring-first rule is not only
+for new files. When you touch a file with a `[Field K]` binder, restate it by steps 1 to 3
+above, and keep the old name when the new statement contains the old one. "It fails when
+`[Field K]` is replaced by `[CommRing K]`" describes the old proof, not the theorem, so it
+is not a reason for an exception. If the statement is false over a general ring, prove it
+under the weakest hypotheses that make it true, and give the counterexample in the exception
+entry.
 
 **No fractions in a ring statement; use divided powers (STRICT, owner 2026-12-07).**
 Owner, 02:09:57Z: *"Yes ... No fractions.  Lots doing divided powers.   Follow corpus"*.

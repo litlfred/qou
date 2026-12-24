@@ -57,6 +57,7 @@ import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from canonical_tr_m_via_chi_cache import canonical_tr_m  # noqa: E402
@@ -78,17 +79,15 @@ COMPUTE_DIR = HERE.parent
 
 Q_0_50DPS = Q_50_DIGIT_STR
 
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
-VOL_PHASE4_Z1 = mp.mpf("12.776")
-VOL_PHASE4_Z2 = mp.mpf("12.554")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 
 LIGHT_SERIES = [
     ("p",   "proton",   1, 0, M_P_MEV,   VOL_BORROMEAN_8G),
     ("n",   "neutron",  0, 1, M_N_MEV,   VOL_BORROMEAN_8G),
-    ("D",   "deuteron", 1, 1, M_D_MEV,   VOL_PHASE4_Z1),
-    ("T",   "tritium",  1, 2, M_T_MEV,   VOL_PHASE4_Z1),
-    ("3He", "helium-3", 2, 1, M_HE3_MEV, VOL_PHASE4_Z2),
-    ("4He", "helium-4", 2, 2, M_HE4_MEV, VOL_PHASE4_Z2),
+    ("D",   "deuteron", 1, 1, M_D_MEV,   atom_volume(1, 1)),
+    ("T",   "tritium",  1, 2, M_T_MEV,   atom_volume(1, 2)),
+    ("3He", "helium-3", 2, 1, M_HE3_MEV, atom_volume(2, 1)),
+    ("4He", "helium-4", 2, 2, M_HE4_MEV, atom_volume(2, 2)),
 ]
 
 
@@ -229,7 +228,7 @@ def main() -> int:
     w.add_assertion(
         "baseline_S_emp_proton_matches_documented",
         computed=S_p_base,
-        expected=-27.76,
+        expected="-27.76",
         tolerance=0.1,
         source=(
             "PR #1876 baseline: pred(p) = m_e*Vol(B3)/hbar_q^2*lambda_A "
@@ -251,30 +250,21 @@ def main() -> int:
     )
     pk_subleading = mp.mpf(pk["metrics"]["max_abs_S_over_mK"])
 
+    base_spread = min(
+        (mp.mpf(base["metrics"][c]["max_over_min_abs"])
+         for c in ("S_over_A_m_e", "S_over_m_e_vol_K")
+         if base["metrics"][c]["max_over_min_abs"] is not None),
+        default=mp.mpf("inf"),
+    )
     verdict = (
-        f"Scope-limited (a) on both bases. BASELINE (lambda_A, "
-        f"reproduced): S_emp sign-flips across the series "
-        f"(sign_flip={base_flips}) — negative at p/n, large positive at "
-        f"A>=2 — so no uniform-coefficient substrate form exists; the "
-        f"PR #1876 negative reproduces. PER-KNOT (tr_M(K), canonical): "
-        f"the sign-flip DISAPPEARS (sign_flip={pk_flips}; S_emp > 0 for "
-        f"all six atoms) and the best normalisation column S/(A*m_e) is "
-        f"uniform to a factor {float(pk_spread):.2f} (vs sign-flip = "
-        f"unbounded on the lambda_A base) — the p!=n-distinct canonical "
-        f"base is strictly MORE regular. HOWEVER the additive term is no "
-        f"longer sub-leading: max |S/m(K)| = {float(pk_subleading):.1%} "
-        f"(the per-knot leading term is far below the mass at A>=2), so "
-        f"'S(K) as a small closed-form correction' fails on the "
-        f"canonical base too — S absorbs most of the mass. VERDICT: the "
-        f"original hard shape of the refutation (sign-flipping, wildly "
-        f"non-uniform S) is PARTIALLY AN ARTIFACT of the lambda_A base "
-        f"(the canonical base removes the sign flip and compresses the "
-        f"spread to ~x{float(pk_spread):.1f}), but the closure itself "
-        f"remains open: no uniform-coefficient substrate form matches "
-        f"all six atoms on either base. Scope-limited negative (a) — "
-        f"constrains the additive single-term closure on these two "
-        f"bases only; not a structural exclusion of tr_M(K) or of "
-        f"richer multi-term closures."
+        f"Scope-limited (a) on both bases. "
+        f"lambda_A base: S_emp changes sign across the atoms: {base_flips}; "
+        f"smallest spread of a normalised column: x{mp.nstr(base_spread, 4)}. "
+        f"tr_M(K) base: changes sign: {pk_flips}; smallest spread: "
+        f"x{mp.nstr(pk_spread, 4)}; max |S/m(K)| = {mp.nstr(100 * pk_subleading, 4)}%, "
+        f"so S is not a small correction to the leading term. "
+        f"No uniform-coefficient substrate form matches all six atoms on either base. "
+        f"This constrains the additive single-term closure on these two bases only."
     )
     w.add_data("rerun_verdict", verdict)
     print("-" * 96)

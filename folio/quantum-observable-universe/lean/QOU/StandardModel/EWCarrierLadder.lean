@@ -32,7 +32,7 @@ theorem ladder_order {h : R} (hh : h ≠ 0) :
 
 /-- The order holds at both roots of the loop equation away from `d² = 4`. -/
 theorem ladder_order_either_root {q qi : R} (hq : q * qi = 1)
-    (hd : (-(q + qi)) ^ 2 - 4 ≠ 0) :
+    (hd : (q + qi) ^ 2 - 4 ≠ 0) :
     (twoP 2 (q - qi) < twoP 3 (q - qi) ∧ twoP 3 (q - qi) < twoP 4 (q - qi)) ∧
     (twoP 2 (qi - q) < twoP 3 (qi - q) ∧ twoP 3 (qi - q) < twoP 4 (qi - q)) :=
   ⟨⟨(charged_slot_forced_either_root 2 hq hd).1, (charged_slot_forced_either_root 3 hq hd).1⟩,
@@ -44,20 +44,22 @@ theorem ladder_mirror (m : ℕ) (q qi : R) : twoP m (q - qi) = twoP m (qi - q) :
   twoP_mirror m q qi
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
-/-- Each rung is a polynomial in the loop value `d = -(q + qi)`. -/
+/-- Each rung is a polynomial in the loop value `d = q + qi`. -/
 theorem ladder_of_loop (m : ℕ) {q qi : R} (hq : q * qi = 1) :
     twoP m (q - qi) = ∑ j ∈ Finset.range (m + 1),
-      ((m + j).choose (2 * j) : R) * ((-(q + qi)) ^ 2 - 4) ^ j :=
+      ((m + j).choose (2 * j) : R) * ((q + qi) ^ 2 - 4) ^ j :=
   twoP_of_loop m hq
 
-/-- Bundle for `prop:ew-trace-ladder-order`. -/
-theorem ladder_bundle {q qi : R} (hq : q * qi = 1) (hd : (-(q + qi)) ^ 2 - 4 ≠ 0) :
+/-- Bundle for `prop:ew-trace-ladder-order`: items 1 and 2 need only `q qi = 1`; the order
+    (item 3) needs `d² ≠ 4` with `d = q + qi`. -/
+theorem ladder_bundle {q qi : R} (hq : q * qi = 1) :
     (∀ m, twoP m (q - qi) = twoP m (qi - q)) ∧
     (∀ m, twoP m (q - qi) = ∑ j ∈ Finset.range (m + 1),
-      ((m + j).choose (2 * j) : R) * ((-(q + qi)) ^ 2 - 4) ^ j) ∧
-    (twoP 2 (q - qi) < twoP 3 (q - qi) ∧ twoP 3 (q - qi) < twoP 4 (q - qi)) ∧
-    (twoP 2 (qi - q) < twoP 3 (qi - q) ∧ twoP 3 (qi - q) < twoP 4 (qi - q)) :=
+      ((m + j).choose (2 * j) : R) * ((q + qi) ^ 2 - 4) ^ j) ∧
+    ((q + qi) ^ 2 - 4 ≠ 0 →
+      (twoP 2 (q - qi) < twoP 3 (q - qi) ∧ twoP 3 (q - qi) < twoP 4 (q - qi)) ∧
+      (twoP 2 (qi - q) < twoP 3 (qi - q) ∧ twoP 3 (qi - q) < twoP 4 (qi - q))) :=
   ⟨fun m => ladder_mirror m q qi, fun m => ladder_of_loop m hq,
-   (ladder_order_either_root hq hd).1, (ladder_order_either_root hq hd).2⟩
+   fun hd => ladder_order_either_root hq hd⟩
 
 end QOU.StandardModel.EWCarrierLadder

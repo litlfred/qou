@@ -1,0 +1,59 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0dd2f6ce9c55",
+          "ts": "d3ec08fc2b9a",
+          "lean": "4d93c4e1068f",
+          "lean_statement": "fed919f25820"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:36:21.523Z",
+        "reviewed_sha": "e8b992d5e07ae18569d5a5b4dc1e880b21ad7bee",
+        "evidence": "Narrative (sigma_1 seminormal diagonal; trace = sum of row/column contents = ((r q^2 - k)/(q^2-1))(q - q^-1)) matches QOU.SchurWeyl.SigmaOneTrace.trace_genMat_one_eq_coeff_mul and trace_genMat_one_selfConj; both compile sorry-free against Lean v4.24.0."
+      },
+      {
+        "field_hash": {
+          "md": "0dd2f6ce9c55",
+          "ts": "505c1ef45659",
+          "lean": "08663dedb694",
+          "lean_statement": "6135339f37fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:48:37.707Z",
+        "reviewed_sha": "10066d20ff0d577ccde0842029a9a87dd60311ce",
+        "evidence": "Ring-first restatement: narrative Steps 2-3 match QOU.SchurWeyl.SigmaOneTrace first_le/rho_zero_one/swap_not_std (corner argument), trace_sigmaOne (r q - k q^-1), trace_sigmaOne_mul (division-free c_lambda h), rowCount_eq_colCount and trace_sigmaOne_selfConj (c_lambda = f/2); generic CommRing, no Matrix, sorry-free on Lean v4.24.0."
+      },
+      {
+        "field_hash": {
+          "md": "04552af1a8a4",
+          "ts": "505c1ef45659",
+          "lean": "08663dedb694",
+          "lean_statement": "6135339f37fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-independent-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:58:45.272Z",
+        "reviewed_sha": "3b3ec7b864b19676fd9bdb6e8648fbf1c1d6c7ea",
+        "evidence": "Independent review on branch claude/skf0-pairs-lean: only link targets changed (conj -> prop:symbolic-character-table-pairs, target exists). trace_sigmaOne_mul is the division-free statement; Step 2 = first_le, rho_zero_one, swap_not_std, sigmaOne_single_self, trace_sigmaOne_eq_sum, trace_sigmaOne; Step 3 = tsyt, rho_tsyt, rowCount_eq_colCount, rowCount_add_colCount, trace_sigmaOne_selfConj; table values = ClambdaColumn.clambda_21/311/321/4111. No sorry/axiom/native_decide. Note: no Lean lemma bridges SigmaOneTrace.rowCount and SeminormalCharacterConnector.rowClass (pre-existing, joined in prose)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T01:58:45.272Z"
+}

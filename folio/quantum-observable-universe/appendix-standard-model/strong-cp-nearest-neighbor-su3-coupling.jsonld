@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-strong-cp-nearest-neighbor-su3-coupling",
+  "@id": "papers/quantum-observable-universe/blocks/ident-strong-cp-nearest-neighbor-su3-coupling",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Identification",
     "doco:Section"
   ],
-  "label": "conj:strong-cp-nearest-neighbor-su3-coupling",
-  "kind": "conjecture",
+  "label": "ident:strong-cp-nearest-neighbor-su3-coupling",
+  "kind": "identification",
   "title": "Bar-involution Yang--Mills parity, nearest-neighbor Bring-handle chiral quark mass factorization, and radiative Strong-CP stability without an axion",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3",

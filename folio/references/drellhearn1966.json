@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "drellhearn1966",
+  "type": "article-journal",
+  "title": "Exact sum rule for nucleon magnetic moments",
+  "author": [
+    {
+      "family": "Drell",
+      "given": "Sidney D."
+    },
+    {
+      "family": "Hearn",
+      "given": "Anthony C."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "16",
+  "issue": "20",
+  "page": "908-911",
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.16.908",
+  "URL": "https://doi.org/10.1103/PhysRevLett.16.908"
+}

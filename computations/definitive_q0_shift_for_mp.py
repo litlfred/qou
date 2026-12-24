@@ -42,7 +42,7 @@ def main():
         qf = (qv**2 + 1 + qv**(-2)) * (qv + qv**(-1))
         return 2*vol41*tM*qf / ((qv-1)**2 * qv) - 12
 
-    q_exact = mp.findroot(lambda qv: f(qv) - mp_over_me, q0, tol=mp.mpf("1e-45"))
+    q_exact = mp.findroot(lambda qv: f(qv) - mp_over_me, q0, tol=mp.mpf("1e-45"))  # measured-inverse: target is the CODATA ratio m_p/m_e
     shift = q_exact - q0
     shift_ppb = shift / q0 * 1e9
 

@@ -50,22 +50,17 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 del _sys, _Path, _bridge
 
-import json
-import os
 import subprocess
 import sys
 from pathlib import Path
 
 import mpmath as mp
 from mpmath import mpf
-
-# 50-dps compute discipline (AGENTS.md §Precision goals L1 floor)
-from _precision import set_compute_dps  # noqa: E402
-
-set_compute_dps()
 
 # Import canonical infrastructure
 sys.path.insert(0, str(Path(__file__).parent))
@@ -121,13 +116,14 @@ def slope_ppm_per_q(f, q_center: mpf, delta: mpf) -> mpf:
 
 def run_probe() -> dict:
     """Run the q-locality probe and return a witness dict."""
+    set_compute_dps(85)
     results = []
     for delta in SWEEP_DELTAS:
         slope = slope_ppm_per_q(vol_density_linking_weight, Q_0, delta)
         results.append({
-            "delta": float(delta),
-            "slope_ppm_per_q": float(slope),
-            "abs_slope_ppm_per_q": float(abs(slope)),
+            "delta": fmt_datum(delta, 1),
+            "slope_ppm_per_q": fmt(slope),
+            "abs_slope_ppm_per_q": fmt(abs(slope)),
             "pass_q_locality": bool(abs(slope) < TOLERANCE_PPM_PER_Q),
         })
 
@@ -155,8 +151,8 @@ def run_probe() -> dict:
 
     verdict = {
         "all_deltas_pass": all(r["pass_q_locality"] for r in results),
-        "max_abs_slope_ppm_per_q": float(max(abs(mpf(r["slope_ppm_per_q"]))
-                                              for r in results)),
+        "max_abs_slope_ppm_per_q": fmt(max(abs(mpf(r["slope_ppm_per_q"]))
+                                           for r in results)),
         "interpretation": (
             "PASS — VolDensity's linking weight tracks λ_p_codata locally"
             if all(r["pass_q_locality"] for r in results)
@@ -182,23 +178,23 @@ def run_probe() -> dict:
         ),
         "parameters": {
             "precision": "mpfr",
-            "dps": 50,
-            "Q_0": str(Q_0),
-            "M_E_MEV": str(M_E_MEV),
-            "M_P_CODATA_MEV": str(M_P_CODATA_MEV),
-            "tolerance_ppm_per_q": float(TOLERANCE_PPM_PER_Q),
-            "sweep_deltas": [float(d) for d in SWEEP_DELTAS],
+            "dps": 85,
+            "Q_0": fmt(Q_0),
+            "M_E_MEV": fmt_datum(M_E_MEV, 11),
+            "M_P_CODATA_MEV": fmt_datum(M_P_CODATA_MEV, 11),
+            "tolerance_ppm_per_q": "1e5",
+            "sweep_deltas": [fmt_datum(d, 1) for d in SWEEP_DELTAS],
         },
         "results": {
-            "linking_weight_at_q0": float(lw_q0),
-            "lambda_p_codata_at_q0": float(target_q0),
-            "gap_at_q0": float(gap_at_q0),
-            "gap_ppm_at_q0": float(gap_ppm),
-            "vol_density_at_q0": float(gf_q0),
-            "m_p_pred_MeV": float(m_p_pred),
-            "m_p_codata_MeV": float(M_P_CODATA_MEV),
-            "relative_error": float(relative_err),
-            "relative_error_pct": float(relative_err * 100),
+            "linking_weight_at_q0": fmt(lw_q0),
+            "lambda_p_codata_at_q0": fmt(target_q0),
+            "gap_at_q0": fmt(gap_at_q0),
+            "gap_ppm_at_q0": fmt(gap_ppm),
+            "vol_density_at_q0": fmt(gf_q0),
+            "m_p_pred_MeV": fmt(m_p_pred),
+            "m_p_codata_MeV": fmt_datum(M_P_CODATA_MEV, 11),
+            "relative_error": fmt(relative_err),
+            "relative_error_pct": fmt(relative_err * 100),
             "slopes_by_delta": results,
         },
         "verdict": verdict,
@@ -220,22 +216,22 @@ def run_probe() -> dict:
 
 def main() -> None:
     print(f"q-locality probe for per_knot_density_borromean(q) near q_0 = {Q_0}")
-    print(f"50-dps compute discipline; tolerance = {TOLERANCE_PPM_PER_Q} ppm/q")
+    print(f"85-dps compute discipline; tolerance = {TOLERANCE_PPM_PER_Q} ppm/q")
     print("---")
 
     witness = run_probe()
 
     # Pretty-print key results
-    print(f"linking_weight(q_0)  = {witness['results']['linking_weight_at_q0']:.10f}")
-    print(f"λ_p_codata(q_0)      = {witness['results']['lambda_p_codata_at_q0']:.10f}")
-    print(f"gap at q_0           = {witness['results']['gap_ppm_at_q0']:.1f} ppm")
-    print(f"m_p_pred             = {witness['results']['m_p_pred_MeV']:.4f} MeV")
-    print(f"m_p_codata           = {witness['results']['m_p_codata_MeV']:.4f} MeV")
-    print(f"relative error       = {witness['results']['relative_error_pct']:+.3f}%")
+    print(f"linking_weight(q_0)  = {float(mpf(witness['results']['linking_weight_at_q0'])):.10f}")
+    print(f"λ_p_codata(q_0)      = {float(mpf(witness['results']['lambda_p_codata_at_q0'])):.10f}")
+    print(f"gap at q_0           = {float(mpf(witness['results']['gap_ppm_at_q0'])):.1f} ppm")
+    print(f"m_p_pred             = {float(mpf(witness['results']['m_p_pred_MeV'])):.4f} MeV")
+    print(f"m_p_codata           = {float(mpf(witness['results']['m_p_codata_MeV'])):.4f} MeV")
+    print(f"relative error       = {float(mpf(witness['results']['relative_error_pct'])):+.3f}%")
     print("---")
     for r in witness['results']['slopes_by_delta']:
         verdict = "PASS" if r['pass_q_locality'] else "FAIL"
-        print(f"δ = {r['delta']:.4f}: slope = {r['slope_ppm_per_q']:+.3e} ppm/q  [{verdict}]")
+        print(f"δ = {float(mpf(r['delta'])):.4f}: slope = {float(mpf(r['slope_ppm_per_q'])):+.3e} ppm/q  [{verdict}]")
     print("---")
     print(f"Verdict: {witness['verdict']['interpretation']}")
 
@@ -247,10 +243,11 @@ def main() -> None:
         _d = _os.path.dirname(_d)
     _sys.path.insert(0, _os.path.join(_d, "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(witness, indent=2, sort_keys=True) + "\n")
-    print(f"\nWitness written to: {out_path.relative_to(Path.cwd())}")
+    _atomic_write_json(out_path, witness, indent=2)
+    print(f"\nWitness written to: {out_path}")
 
 
 if __name__ == "__main__":

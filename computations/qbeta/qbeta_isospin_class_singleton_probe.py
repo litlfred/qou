@@ -57,6 +57,13 @@ a menu.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import subprocess
 import time
@@ -68,10 +75,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 40
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-M_E = mp.mpf("0.51099895069")
-DELTA_W_EMPIRICAL = mp.mpf("6.3")   # EXTERNAL: Satula-Nazarewicz 1997
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+    _cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    M_E = +_CODATA_M_E
+    DELTA_W_EMPIRICAL = mp.mpf("6.3")   # EXTERNAL: Satula-Nazarewicz 1997
 NMAX = 14
 
 
@@ -115,6 +125,11 @@ def qint(n):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 
@@ -248,7 +263,7 @@ def main() -> int:
                        "elapsed_s": round(time.monotonic() - t0, 3)},
     }
     out = HERE / "qbeta-isospin-class-singleton.witness.json"
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwitness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

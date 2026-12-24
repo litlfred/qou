@@ -60,6 +60,9 @@
             "site:repo-files",
             "site:simulations"
           ],
+          "finalSteps": [
+            "site:deploy-exclude"
+          ],
           "links": "report",
           "coverage": "report",
           "keep": [
@@ -74,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "bafe8d30d29450a121b1251e72ea40c1da2ee920",
+          "ref": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -98,9 +101,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "bafe8d30d29450a121b1251e72ea40c1da2ee920",
-              "evidence": "litlfred 2026-12-14T16:26Z tapped \"Yes, re-pin and merge #13049\" on the card \"Re-pin sci and cat-harness-tools in qou so #13049 can merge?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgHSpRiN9zPnTRsMFuaK4FRS) in the project thread \"Finish the cat-harness migration\". Brings folio-assistant-sci #293 (qou PDF skill forks become overlays), the Lean strangler skills and #301 (their slash commands)."
+              "on": "2026-12-23",
+              "ref": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc",
+              "evidence": "science PRs 360, 362 to 366, 368 and 369 were merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PR 354 was merged on the card litlfred answered there with \"Merge all three in order\" at 14:22Z, PR 356 on the one at 15:56Z. Earlier commits up to 25ca06a3ec8f are merges litlfred approved there the same day: PR 342 (09:10Z), 344, 346 and 348 (12:15Z, 12:28Z, 12:46Z), 350 (12:51Z) and 352 (13:52Z)."
             }
           }
         }
@@ -111,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "c2d3013f889298bff702750bc18f78908a1c92e5",
+          "ref": "a44c815c1816c2b1a151f9a5ff0bb220d5c389a8",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -132,9 +135,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "c2d3013f889298bff702750bc18f78908a1c92e5",
-              "evidence": "litlfred 2026-12-14T20:23Z tapped \"Yes, re-pin after 977 merges\" on the card \"Re-pin qou to core once PR 977 merges, so the bibliography page returns?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgSJJPjABpCgzKnf1vCHNEUH) in the project thread \"Finish the library ingests blocking the site\", then 20:26Z \"Merge core PR 977\". Then 20:37Z tapped \"Merge 979, 980 and re-pin qou\" on the card \"Merge core PRs 979 and 980 and re-pin qou so the glossary page returns?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgW8v6TmpiriEzCC3wLJhSz9). Brings folio-assistant-core #977 (the bibliography duplicate-key check is scoped to its layer, so qou and folio-assistant-sci may both hold codata-2022), #979 (a term defined in a table row is given that row) and #980 (a layer glossary page past 400 A-Z terms is split by first letter)."
+              "on": "2026-12-23",
+              "ref": "a44c815c1816c2b1a151f9a5ff0bb220d5c389a8",
+              "evidence": "core PRs 1017, 1019, 1020, 1021 and 1022 were merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PRs 1009 and 1011 were merged on the card litlfred answered there with \"Merge all three in order\" at 14:22Z, PR 1013 on the one at 15:56Z, and earlier commits up to 27ec9d94f42e (PRs 1003, 1005, 1007) were approved with \"Yes, move core too\" at 13:57Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgYKEXTXwjsRvfqMSWtb7r5V)."
             }
           }
         }
@@ -145,7 +148,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "1d6c7fa73a204f32915d69d9001369a566b8ce1c",
+          "ref": "000d2be12299f447a124a26727910e942a8e2db3",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -160,9 +163,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "1d6c7fa73a204f32915d69d9001369a566b8ce1c",
-              "evidence": "litlfred 2026-12-14T22:15Z said \"merge triangle prs\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgRKhCJnfUinbFh3C8i3JW2r), then 22:17Z tapped \"Re-pin both, then merge\" on the card \"Re-pin qou to the triangle-toggle fix in cat-harness-tools and cat-harness?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgJDReMrk3RLhG5EhS4b1MN1) in the project thread \"Take over the swarm from the handover\". Brings cat-harness-tools #2666 and cat-harness #1507 (the contents-rail fold triangles are bigger, have 44px touch targets, and a row with no link toggles)."
+              "on": "2026-12-18",
+              "ref": "000d2be12299f447a124a26727910e942a8e2db3",
+              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus): merge the ready harness PRs, then repin qou to the new heads."
             }
           }
         }
@@ -173,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "20be2b2bc04ab990e3cc44889f4bf8e03ecd4cf8",
+          "ref": "cbcad406e164f4934f21e9471619f0eddf64e144",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -191,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "20be2b2bc04ab990e3cc44889f4bf8e03ecd4cf8",
-              "evidence": "litlfred 2026-12-14T22:15Z said \"merge triangle prs\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgRKhCJnfUinbFh3C8i3JW2r), then 22:17Z tapped \"Re-pin both, then merge\" on the card \"Re-pin qou to the triangle-toggle fix in cat-harness-tools and cat-harness?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgJDReMrk3RLhG5EhS4b1MN1) in the project thread \"Take over the swarm from the handover\". Brings cat-harness-tools #2666 and cat-harness #1507 (the contents-rail fold triangles are bigger, have 44px touch targets, and a row with no link toggles)."
+              "on": "2026-12-23",
+              "ref": "cbcad406e164f4934f21e9471619f0eddf64e144",
+              "evidence": "cat-harness-tools PR 2647 was merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PR 2732 was merged on the card litlfred answered with \"Merge all three in order\" at 15:56Z. Earlier commits up to 92c89553a760 (PRs 2724, 2726, 2728 and 2730) are merges litlfred approved there the same day at 11:57Z, 12:28Z, 12:46Z and 12:51Z."
             }
           }
         }

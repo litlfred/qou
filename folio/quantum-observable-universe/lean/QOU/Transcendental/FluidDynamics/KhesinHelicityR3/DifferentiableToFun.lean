@@ -9,7 +9,6 @@ Split from `QOU.Transcendental.FluidDynamics.KhesinHelicityR3` so that each modu
 Archimedean step: T1 differentiable_toFun
 -/
 
-open Matrix
 namespace QOU.FluidDynamics.KhesinHelicityR3
 
 /-- A volume-preserving `C²` diffeomorphism of `ℝ³`: a two-sided inverse pair of `C²` maps

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f99c596b29a7",
+          "ts": "10fb1fe01d4f",
+          "lean": "f60e7fc4d94f",
+          "lean_statement": "9d60b47ca6fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w1-info-theory-spine",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T13:19:58.220Z",
+        "reviewed_sha": "f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68",
+        "notes": "Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem."
+      }
+    ]
+  },
+  "updated_at": "2026-12-16T13:19:58.220Z"
+}

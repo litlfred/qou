@@ -12,7 +12,7 @@
   ],
   "label": "fig:tau-excluded-braid-closure",
   "kind": "diagram",
-  "title": "Earlier tau candidate braids and their closures",
+  "title": "Excluded tau candidate braids and their closures",
   "uses": [
     "papers/quantum-observable-universe/blocks/fig-tau-candidates-braid-closure",
     "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"

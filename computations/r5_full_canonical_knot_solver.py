@@ -43,7 +43,7 @@ Operator-selection LP (per-atom, post-search, 300-bit MPFR Clarabel):
 
 Cross-paper references:
   - prop:joint-tower-sdp-confinement (design spec)
-  - prop:atom-knot-mass-derivation   (consumer; uses canonical T_w)
+  - prop:atom-word-mass-derivation   (consumer; uses canonical T_w)
   - conj:canonical-knot-id-sdp       (target conjecture, GAP-A-1)
   - conj:rho-prefactor-structural    (target conjecture, GAP-A-4)
 
@@ -66,8 +66,7 @@ if str(_HERE) not in sys.path:
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
+set_compute_dps(max(set_compute_dps(), 80))
 
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,

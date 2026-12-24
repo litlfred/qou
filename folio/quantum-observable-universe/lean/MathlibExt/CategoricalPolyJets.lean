@@ -1275,7 +1275,6 @@ theorem no_powerSeries_eulerTheta_const_primitive {c : ℚ} (hc : c ≠ 0) :
       by_contra hall
       push_neg at hall
       exact hf (PowerSeries.ext hall)
-    classical
     let k := Nat.find hex_n
     have hk_ne : PowerSeries.coeff k f ≠ 0 := Nat.find_spec hex_n
     have hk_min : ∀ j < k, PowerSeries.coeff j f = 0 := fun j hj => by
@@ -1768,17 +1767,11 @@ theorem jetTruncEval_cleared_is_int (f : PowerSeries ℚ) (M L_M : ℕ)
     (hclear : ∀ k ≤ M, ∃ u : ℤ, (L_M : ℚ) * PowerSeries.coeff k f = (u : ℚ))
     (p : ℤ) {q : ℕ} (hq : 1 ≤ q) :
     ∃ m : ℤ, ((L_M : ℚ) * (q : ℚ) ^ M) * jetTruncEval f M ((p : ℚ) / (q : ℚ)) = (m : ℚ) := by
-  classical
-  have hall : ∀ k : ℕ,
-      ∃ u : ℤ, (if k ≤ M then (L_M : ℚ) * PowerSeries.coeff k f else 0) = (u : ℚ) := fun k => by
-    by_cases hk : k ≤ M
-    · rcases hclear k hk with ⟨u, hu⟩
-      exact ⟨u, by rw [if_pos hk, hu]⟩
-    · exact ⟨0, by simp [hk]⟩
-  choose u hu using hall
+  let u : ℕ → ℤ := fun k => ((L_M : ℚ) * PowerSeries.coeff k f).num
   have hu_le : ∀ k ≤ M, (L_M : ℚ) * PowerSeries.coeff k f = (u k : ℚ) := fun k hk => by
-    have hspec := hu k
-    rwa [if_pos hk] at hspec
+    rcases hclear k hk with ⟨u₀, hu₀⟩
+    dsimp only [u]
+    rw [hu₀, Rat.num_intCast]
   refine ⟨∑ k ∈ Finset.range (M + 1), u k * p ^ k * (q : ℤ) ^ (M - k), ?_⟩
   unfold jetTruncEval
   rw [Finset.mul_sum]

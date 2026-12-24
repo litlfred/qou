@@ -102,7 +102,10 @@ def main() -> int:
     root_C_is_golden = abs(p_at_golden_C) < TOL
     p_at_golden_D = z_D(q_golden) + d_pp(q_golden)
     root_D_is_golden = abs(p_at_golden_D) < TOL
-    root_D = mp.findroot(lambda q: z_D(q) + d_pp(q), mp.mpf("0.5"))
+    # z_D(q) + d_pp(q) = 0 <=> q^3*(q+1) + (q-1)*(q^2+1) = q^4 + 2*q^3 - q^2 + q - 1 = 0
+    from exact_algebraic import real_root_in
+    root_D = real_root_in([1, 2, -1, 1, -1], 0, 1).approx()
+    assert abs(z_D(root_D) + d_pp(root_D)) < TOL
 
     print(f"\n  1/phi^2                       = {mp.nstr(q_golden, 20)}")
     print(f"  P_77(1/phi^2), published (C)  = {mp.nstr(p_at_golden_C, 6)}"

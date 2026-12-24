@@ -1,0 +1,118 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1855",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open and merge six further sets of finished Lean proofs in one pull request",
+  "decides": "Open and merge the next six finished sets?",
+  "statement": "Six finished sets go into a pull request and merge once checks pass: the Bost-Connes system over a commutative ring (#18184); the quantum Casimir and the centre of U_q(sl_2) (#18200); the reverse crystal (#18207); the lepton links and Morton's formula, with Artin's theorem kept as cited background (#18212); two short results (#18227); three small texts (#18245). The strict checks admit four counters: UqSl2Center, UqSl2Casimir and UqSl2InvariantForm (0 to 3 each) and MtowerProductForm (8 theorems of analysis), to be drained later.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:backlog-lane-2-evening",
+      "name": "Backlog lane 2 (evening) thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open and merge all",
+      "chosen": true
+    },
+    {
+      "label": "Open, ask before merging",
+      "chosen": false
+    },
+    {
+      "label": "Only Bost–Connes for now",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVur29G5BXGJbpk58JQ8njS"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#18184",
+      "url": "https://github.com/litlfred/qou/issues/18184"
+    },
+    {
+      "kind": "issue",
+      "ref": "#18200",
+      "url": "https://github.com/litlfred/qou/issues/18200"
+    },
+    {
+      "kind": "issue",
+      "ref": "#18207",
+      "url": "https://github.com/litlfred/qou/issues/18207"
+    },
+    {
+      "kind": "issue",
+      "ref": "#18212",
+      "url": "https://github.com/litlfred/qou/issues/18212"
+    },
+    {
+      "kind": "issue",
+      "ref": "#18227",
+      "url": "https://github.com/litlfred/qou/issues/18227"
+    },
+    {
+      "kind": "issue",
+      "ref": "#18245",
+      "url": "https://github.com/litlfred/qou/issues/18245"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open and merge six further sets of finished Lean proofs in one pull request",
+  "createdAt": "2026-12-23",
+  "priority": "medium",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "backlog-lane-2-evening",
+        "displayName": "Backlog lane 2 (evening) thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

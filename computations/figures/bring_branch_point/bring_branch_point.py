@@ -97,7 +97,8 @@ def main():
                 print(f"{k}: {mine[k]} vs {page.get(k)}"); bad += 1
         print("page agrees with the exact mirror" if not bad else f"{bad} differences")
         sys.exit(1 if bad else 0)
-    witness = {"$schema": "qou-figure-witness/v1", "figure": "fig:bring-tessellation-at-branch-point",
+    witness = {"$schema": "qou-figure-witness/v1", "q0Anchor": "independent",
+         "q0AnchorReason": "exact algebraic identities with no q; q0 is not read", "figure": "fig:bring-tessellation-at-branch-point",
                "generator": "computations/figures/bring_branch_point/bring_branch_point.py",
                "construction": "p = a ramification point of z = x0/x1 on Bring's surface (x2 = x3), an edge midpoint of {5,4}",
                "illustrative": "no parameter; which of the six fixed points of (2 3) is drawn is a choice of edge",

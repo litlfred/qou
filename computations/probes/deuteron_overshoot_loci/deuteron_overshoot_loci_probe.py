@@ -31,6 +31,13 @@ q0 pin: proton (qou_substrate.constants.Q_50_DIGIT_STR).
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -42,8 +49,6 @@ for p in ("computations", "computations/substrate", "computations/qbeta",
 
 from mpmath import mp, mpf, log, sqrt, nstr  # noqa: E402
 
-mp.dps = 70
-
 import qou_substrate.constants as C  # noqa: E402
 import qbeta_e0  # noqa: E402
 from binding_canonical import binding_canonical  # noqa: E402
@@ -51,13 +56,14 @@ from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION as _BD, AME_B_TRITIUM_MEV_VALIDATION as _BT,
     AME_B_HE3_MEV_VALIDATION as _BH3, AME_B_HE4_MEV_VALIDATION as _BH4)
 
-q = mpf(C.Q_50_DIGIT_STR)
-me = mpf(str(C.M_E_MEV))
-h = q - 1 / q
-z = q ** 3 / (q ** 2 + 1)                    # convention D
-delta = (q - 1) ** 2 * (1 - q ** -4) / 3     # flavor_split_leading
-E0 = qbeta_e0.order_zero(q, me)
-E0t = qbeta_e0.tower_summed(q, me)
+with mp.workdps(max(70, mp.dps)):
+    q = mpf(C.Q_50_DIGIT_STR)
+    me = mpf(str(C.M_E_MEV))
+    h = q - 1 / q
+    z = q ** 3 / (q ** 2 + 1)                    # convention D
+    delta = (q - 1) ** 2 * (1 - q ** -4) / 3     # flavor_split_leading
+    E0 = qbeta_e0.order_zero(q, me)
+    E0t = qbeta_e0.tower_summed(q, me)
 
 NUC = [("2H", 1, 1, _BD), ("3H", 1, 2, _BT), ("3He", 2, 1, _BH3), ("4He", 2, 2, _BH4)]
 
@@ -67,6 +73,11 @@ def s(x, n=12):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     out = {"q0": s(q, 30), "E0_order_zero": s(E0, 15), "E0_tower_summed": s(E0t, 15),
            "z_D": s(z, 20), "h": s(h, 20), "delta": s(delta, 20),
            "scope": "single-crossing interface letters (superseded by 2026-11-15 gg ruling)"}
@@ -124,8 +135,8 @@ def main() -> int:
     ok = all(abs(mpf(v)) < mpf(10) ** -60 for v in out["identities_D"].values())
     out["assertions"] = {"identities_exact_to_1e-60": ok}
     dest = Path(__file__).with_name("deuteron-overshoot-loci.json")
-    dest.write_text(json.dumps(out, indent=2) + "\n")
-    print(json.dumps(out, indent=2))
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
+    print(json.dumps(out, indent=2, default=_mpf_strict_json_default))
     return 0 if ok else 1
 
 

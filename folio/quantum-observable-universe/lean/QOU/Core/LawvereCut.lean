@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.RingTheory.Ideal.Span
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -58,7 +58,7 @@ structure Cut (K : Type*) [LE K] where
   /-- Lawvere `ev`: interval soundness. -/
   ev : ∀ a b : K, lower a → upper b → a ≤ b
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 namespace Cut
 
@@ -79,16 +79,19 @@ theorem WithinResolution.mono {c : Cut K} {ε ε' : K}
   obtain ⟨a, b, ha, hb, hab⟩ := h
   exact ⟨a, b, ha, hb, hab.trans hle⟩
 
-/-- A located cut contains at most one element of `K`. -/
-theorem Located.eq_of_contains {c : Cut K} (hc : c.Located) {x y : K}
+/-- A located cut contains at most one element of a densely ordered `K`. (Density is needed: over
+`ℤ` the cut `a ≤ 0`, `1 ≤ b` is located and contains both `0` and `1`.) -/
+theorem Located.eq_of_contains [DenselyOrdered K] {c : Cut K} (hc : c.Located) {x y : K}
     (hx : c.Contains x) (hy : c.Contains y) : x = y := by
   by_contra hne
   rcases lt_or_gt_of_ne hne with h | h
-  · obtain ⟨a, b, ha, hb, hab⟩ := hc ((y - x) / 2) (half_pos (sub_pos.mpr h))
+  · obtain ⟨ε, hε, hεy⟩ := exists_between (sub_pos.mpr h)
+    obtain ⟨a, b, ha, hb, hab⟩ := hc ε hε
     have h1 := hx.1 a ha
     have h2 := hy.2 b hb
     linarith
-  · obtain ⟨a, b, ha, hb, hab⟩ := hc ((x - y) / 2) (half_pos (sub_pos.mpr h))
+  · obtain ⟨ε, hε, hεx⟩ := exists_between (sub_pos.mpr h)
+    obtain ⟨a, b, ha, hb, hab⟩ := hc ε hε
     have h1 := hy.1 a ha
     have h2 := hx.2 b hb
     linarith

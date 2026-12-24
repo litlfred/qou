@@ -1,0 +1,179 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T20:34:37.255012+00:00",
+  "commitSha": "c8d1767ef0710f9d871b28bcd376fd50dabc4d2c",
+  "assertions": [
+    {
+      "name": "qou_ys29_fano_pg22_octonion_associator_dichotomy_and_alternativity_residual",
+      "computed": "8.988818601009020788139230874608659014236844810484831967367338471411935891214079327014e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-84",
+      "source": "fanoPlane_incidence_and_gl3f2_order, Octonion8.imagUnit_sq_and_anticomm, Octonion8.octonion_left_and_right_alternative, Octonion8.fano_associator_dichotomy"
+    },
+    {
+      "name": "qou_ys29_bring_genus4_to_fano_genus3_s4_bridge_and_168_nondvd_120_check",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.0",
+      "source": "bring_to_fano_genus_and_symmetry_obstruction, BringToFanoOctonionRestrictionPremise"
+    },
+    {
+      "name": "qou_swqq_colour_curve_cleared_weierstrass_disc_and_bar_flip_residual",
+      "computed": "8.629265856968659956613661639624312653667371018065438688672644932555458455565516153934e-93",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-82",
+      "source": "colourCurve_cleared_weierstrass_disc, colourDiscNum12_bar_branch_symmetry"
+    },
+    {
+      "name": "qou_swqq_degree12_sum_of_squares_and_exact_sturm_zero_real_roots_residual",
+      "computed": "2.397018293602405543503794899895642403796491949462621857964623592376516237657087820537e-94",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-82",
+      "source": "twice_colourDiscNum12_sum_of_squares, colourDiscNum12_pos_and_no_real_roots, not_colourCurveSwPremise_over_strictOrderedRing"
+    },
+    {
+      "name": "qou_pu2x_end2_det4_eq_neg_det_comm_and_cramer_universal_span_residual",
+      "computed": "2.340838177346099163577924706929338284957511669397091658168577726930191638336999824743e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-84",
+      "source": "det4End2_id_x_y_xy_eq_neg_det_comm, end2_cramer_universal_span, end2_schur_scalar_commutant_of_comm_det_unit"
+    },
+    {
+      "name": "qou_pu2x_bring_254_commutator_det_one_sub_phi_and_unit_inverse_residual",
+      "computed": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-85",
+      "source": "bring_254_triangle_commutator_det_is_unit"
+    },
+    {
+      "name": "qou_pu2x_hyperbolic_chebyshev_power_commutator_scaling_residual",
+      "computed": "2.199273872453381495786905835833851488052896549599753405169974004499823154115328703694e-88",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-76",
+      "source": "end2_fricke_cayley_hamilton_and_affine_comm"
+    },
+    {
+      "name": "qou_pu2x_split_reeb_sl2_norm_mi_plus1_vs_mj_minus1_obstruction_residual",
+      "computed": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-86",
+      "source": "split_reeb_sl2_norm_obstruction, not_bringConeCarrierPremise_of_sl2_points_with_Mj"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 59,
+  "computation": "eightfold-fano-swcurve-bringspan",
+  "scriptFile": "eightfold_fano_swcurve_bringspan_probe.py",
+  "scriptHash": "e2b8e3666438",
+  "scriptCommitSha": "c8d1767ef0710f9d871b28bcd376fd50dabc4d2c",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_fano_swcurve_bringspan_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_fano_swcurve_bringspan_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Stage-T2 Fano/octonion genus-3 restriction obstruction (qou-ys29), colour elliptic curve E_q degree-12 Seiberg-Witten discriminant positivity and 12 non-real roots (qou-swqq), and Bring Gamma_4 End_2 spanning determinant, (2,5,4) commutator unit 1-phi, and SL_2 reduced-norm state-carrier obstruction (qou-pu2x).",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-fano-swcurve-bringspan.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/FanoOctonionRestrictionSeibergWittenDiscAndBringSpan.lean",
+    "audit_doc": "docs/audits/2026-12-16-eightfold-fano-swcurve-bringspan.md",
+    "beans_drained": [
+      "qou-ys29",
+      "qou-swqq",
+      "qou-pu2x"
+    ],
+    "epic": "qou-8lxd",
+    "tracking_issue": 15270,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "substrate_benchmark_q0": {
+      "q0Anchor": "proton",
+      "patch_locality_note": "q(x) > 1 varies locally across cosmic patches; q_0 is our local proton-pinned patch benchmark",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "sqrt_q0_85dps": "1.053555211059857464170468698670719182583882973170469125026245901613973026578032427656",
+      "skein_h_q0_minus_q0inv_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667"
+    },
+    "section1_fano_octonion_restriction_qou_ys29": {
+      "selected": "none",
+      "fano_points": 7,
+      "fano_lines": 7,
+      "gl3_f2_psl27_order": 168,
+      "bring_s5_order": 120,
+      "maximal_shared_bridge_s4_order": 24,
+      "psl27_divides_s5": false,
+      "ordered_distinct_imag_triples_collinear_associative": 42,
+      "ordered_distinct_imag_triples_noncollinear_antiassociative": 168,
+      "seifert_genus_t27": 3,
+      "handle_pinch_euler_shift": "-6 -> -4",
+      "premise_class": "BringToFanoOctonionRestrictionPremise",
+      "premise_instances": 0
+    },
+    "section2_colour_curve_sw_discriminant_qou_swqq": {
+      "selected": "none",
+      "disc_num12_degree": 12,
+      "disc_num12_squarefree_over_Q": true,
+      "sturm_chain_length": 13,
+      "sturm_sign_variations_neg_inf": 6,
+      "sturm_sign_variations_pos_inf": 6,
+      "disc_num12_real_root_count": 0,
+      "sw_su2_real_singular_fibre_count": 2,
+      "N_at_sqrt_q0_85dps": "25.91244471172782294631336389184728013063875533000569564595823898368925792206588634112",
+      "j_invariant_E_q0_85dps": "129.8603466478476057402956321019185375269330239127377174719171031137932262895452965209",
+      "premise_class": "ColourCurveSeibergWittenIdentificationPremise",
+      "premise_instances": 0
+    },
+    "section3_bring_span_and_state_carrier_qou_pu2x": {
+      "selected": "none",
+      "golden_ratio_phi_85dps": "1.618033988749894848204586834365638117720309179805762862135448622705260462818902449707",
+      "hyperbolic_trace_phi_sqrt2_85dps": "2.288245611270737190400291134321208306144613507351082450017092295391663458550672630097",
+      "commutator_det_one_minus_phi_85dps": "-0.6180339887498948482045868343656381177203091798057628621354486227052604628189024497072",
+      "commutator_det_inverse_neg_phi_85dps": "-1.618033988749894848204586834365638117720309179805762862135448622705260462818902449707",
+      "chebyshev_b_m_samples_85dps": {
+        "m=1": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "m=2": "2.288245611270737190400291134321208306144613507351082450017092295391663458550672630097",
+        "m=4": "7.404918347287664478403959717061812769428570765456061046387544066764791874025559337895",
+        "m=8": "62.73547497389188439362608737694054306572833265154502587846200276372205891255873706815"
+      },
+      "det_rightMul_Mi_on_SL2": "1",
+      "det_rightMul_Mj_on_SL2": "-1",
+      "premise_class": "BringConeChiralityStateCarrierPremise",
+      "premise_instances": 0
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

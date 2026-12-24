@@ -273,7 +273,7 @@ def main() -> int:
             ame = AME[(Z, Z + N)]
             b0, b1 = Bofr(Z, N, mp.mpf(0), mode), Bofr(Z, N, mp.mpf(1), mode)
             try:
-                r = mp.findroot(lambda x: Bofr(Z, N, x, mode) - ame, mp.mpf("0.5"))
+                r = mp.findroot(lambda x: Bofr(Z, N, x, mode) - ame, mp.mpf("0.5"))  # measured-inverse: AME 2020 binding
                 rs = fmt(r, 8)
                 if 0 <= r <= 1:
                     good.append((nm, r))

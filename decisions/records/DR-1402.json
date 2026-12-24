@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1402",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Vol(4₁) and Vol(5₂) become unconditional on main by supplying the Poincaré-polyhedron input for the two ideal fundamental domains",
+  "decides": "Make Vol(4_1) and Vol(5_2) unconditional on main?",
+  "statement": "Vol(4₁) and Vol(5₂) become unconditional on main by supplying the Poincaré-polyhedron input for the two ideal fundamental domains.",
+  "topics": [
+    "decision-cards",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Poincaré input for 2 domains",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1340",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1340",
+      "quote": "Poincaré input for 2 domains"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "IdealPoincarePolyhedron, quotientVolume_figureEight_of_poincare, fiveTwoTriangulation_of_poincare"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1340"
+    }
+  ],
+  "summary": "Vol(4₁) and Vol(5₂) become unconditional on main by supplying the Poincaré-polyhedron input for the two ideal fundamental domains",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1340",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

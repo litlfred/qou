@@ -1,39 +1,40 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T11:36:35.898484+00:00",
-  "commitSha": "d2e6d7fbc450c46335a8aa285b6382c50381a4fc",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T02:36:25.758719+00:00",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "assertions": [
     {
       "name": "tau_M_via_blocks_matches_target",
-      "computed": "0.000000019109547352052384118142552582809781894422265192389",
-      "expected": 0,
+      "computed": "0.0000000115055672238561942949908626797",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-07",
+      "tolerance": "1e-7",
       "source": "Σ y_λ · χ_λ(T_β) = τ_M(T_β) = Q_β/E_0 at q_0 (post-bug-fix)"
     }
   ],
   "allPassed": true,
-  "durationMs": 70,
+  "durationMs": 45,
   "computation": "qbeta-per-block-symbolic-decomposition",
   "scriptFile": "qbeta_per_block_symbolic.py",
-  "scriptHash": "87b4fc830274",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "3d946f22d94b",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -43,46 +44,46 @@
   },
   "description": "Symbolic per-Wedderburn-block decomposition of χ_λ(T_β)(q) for the Q_β precision ladder. Establishes the per-block characters as exact rational functions of q, identifies the V_(2,1) standard 2D rep's character as linear in h = q-1/q, and provides Taylor coefficients around q=1 for per-block c_k^(λ) extraction. Foundational data for the c_4..c_7 categorical derivation via Path B (KLR canonical-basis trace).",
   "data": {
-    "symbolic_chi_V3": "0.05145754948229722125496721*q**3 + 0.05589529219782707336605654*q**2 + 0.09122961247644714721793946*q + 0.07445029684383928925139884",
-    "symbolic_chi_V21": "0.09122961247644714721793946*q + 0.09300530148985150513674114 - 0.09122961247644714721793946/q",
-    "symbolic_chi_V111": "0.07445029684383928925139884 - 0.09122961247644714721793946/q + 0.05589529219782707336605654/q**2 - 0.05145754948229722125496721/q**3",
+    "symbolic_chi_V3": "0.05145755930308027177164821*q**3 + 0.05589530286556279014739326*q**2 + 0.09122962988781323218961473*q + 0.07445031105283720849778199",
+    "symbolic_chi_V21": "0.09122962988781323218961473*q + 0.09300531924011162684817072 - 0.09122962988781323218961473/q",
+    "symbolic_chi_V111": "0.07445031105283720849778199 - 0.09122962988781323218961473/q + 0.05589530286556279014739326/q**2 - 0.05145755930308027177164821/q**3",
     "V21_structural_form": {
       "type": "linear in h",
-      "A_constant": 0.0930053014898515,
-      "B_coefficient_of_h": 0.09122961247644715,
+      "A_constant": "0.0930053192401116268481707219826",
+      "B_coefficient_of_h": "0.0912296298878132321896147268553",
       "formula": "χ_(2,1)(T_β)(q) = A + B·h(q)",
       "interpretation": "The 2D V_(2,1) block's character is LINEAR in the Hecke parameter h = q - 1/q. The b² off-diagonal contributions from σ_1 and σ_0·σ_1 cancel exactly. This is a structurally clean form that suggests categorical underpinning."
     },
     "taylor_coeffs_around_q1": {
       "(3)": [
-        0.27303275100041074,
-        0.35739284531899296,
-        0.21026794064471874,
-        0.05145754948229722,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        "0.273032803109293502606438200000",
+        "0.357392913528179627799345900000",
+        "0.210267980774803605462337900000",
+        "0.0514575593030802717716482100000",
+        "0",
+        "0",
+        "0",
+        "0"
       ],
       "(2,1)": [
-        0.0930053014898515,
-        0.1824592249528943,
-        -0.09122961247644715,
-        0.09122961247644715,
-        -0.09122961247644715,
-        0.09122961247644715,
-        -0.09122961247644715,
-        0.09122961247644715
+        "0.0930053192401116268481707200000",
+        "0.182459259775626464379229500000",
+        "-0.0912296298878132321896147300000",
+        "0.0912296298878132321896147300000",
+        "-0.0912296298878132321896147300000",
+        "0.0912296298878132321896147300000",
+        "-0.0912296298878132321896147300000",
+        "0.0912296298878132321896147300000"
       ],
       "(1,1,1)": [
-        -0.012341572917078006,
-        0.13381167652768466,
-        -0.23228903277674925,
-        0.3822239385081111,
-        -0.5836163937217701,
-        0.8364663984177263,
-        -1.14077395259598,
-        1.4965390562565306
+        "-0.0123415752724935053160876800000",
+        "0.133811702065928467209772800000",
+        "-0.232289077109606492377324200000",
+        "0.382224011456364789316523800000",
+        "-0.583616505106203358027371600000",
+        "0.836466558059122198509867600000",
+        "-1.14077417031512131076401200000",
+        "1.49653934187420069478980400000"
       ]
     }
   }

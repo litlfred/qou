@@ -47,25 +47,9 @@ bun run cat-harness-tools/scripts/build-instance-site.ts --root . --instance qou
 rm -rf "$SITE"
 mkdir -p "$(dirname "$SITE")"
 mv "$WORK/_site" "$SITE"
-# GitHub Pages refuses a deploy artifact over 1 GB, and the site had reached
-# about 3 GB (every push to gh-pages failed "pages build and deployment" from
-# 2026-12-11, so the live site froze). Owner, 2026-12-13: stop deploying these
-# paths, in this order: branch previews (not built here), the legacy lean/ root,
-# the non-English search indexes, en/beans, en/lean. Deploy only: the sources,
-# the Lean render store and the beans branch keep everything, and the next
-# step is dedupe, not deletion. Edit scripts/site-deploy-exclude.txt, one
-# path or glob per line, relative to the site root.
-if [ -f scripts/site-deploy-exclude.txt ]; then
-  while IFS= read -r pat; do
-    case "$pat" in ''|'#'*) continue;; esac
-    # shellcheck disable=SC2086
-    ( cd "$SITE" && rm -rf $pat ) || true
-  done < scripts/site-deploy-exclude.txt
-  echo "== build-site: deploy-size exclusions applied ($(du -sm "$SITE" | cut -f1) MB left)"
-  # The same ruling for the whole search index: drop the excluded locales'
-  # entries, so the file stays under GitHub's 100 MiB limit (GH001, 2026-12-15).
-  python3 scripts/site-search-data-trim.py --site "$SITE" --exclude scripts/site-deploy-exclude.txt
-fi
+# The deploy-size exclusions (scripts/site-deploy-exclude.txt) are the
+# recipe's final step, site:deploy-exclude, so this route and the CI publish
+# apply the same list.
 # A computed-value placeholder left raw in a page shows in red to the reader.
 # Reported, not gated (owner ruling 2026-11-27: the only red publish gate is the
 # KG JSON-LD check); the source-level half is the compute-QA gate

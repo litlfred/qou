@@ -14,7 +14,7 @@ $$
   \boxed{\;\; \mu_- \;<\; \mu \;<\; \mu_+ . \;\;}
 $$
 
-## Two separations, both conditional and both checked
+**Two separations, both conditional and both checked**
 
 The upper separation says the triplet weight lies above the band's ceiling,
 $z < \mu_+$. Its reduced form $z(q+q^{-1}) < z+q^{-1}$ is, after substituting
@@ -34,7 +34,7 @@ Both hypotheses are carried explicitly rather than folded into the statement, be
 they depend on the loop parameter $z$: the band lies strictly between the two isospin
 weights *given* the reduced inequalities, which must be verified for the chosen $z$.
 
-## Dependence on the loop parameter $z$
+**Dependence on the loop parameter $z$**
 
 At $z = q^3/(q^2+1)$ both reduced inequalities hold at $q_0$: the band $[z-h,\,z]$
 contains the empirical deuteron point $B_{\mathrm{AME}}({}^2\mathrm{H})$ (attained at

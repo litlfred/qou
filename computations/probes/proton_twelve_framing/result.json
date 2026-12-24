@@ -1,0 +1,45 @@
+{
+ "m004_ImS2": [
+  "11*sqrt(3)/216",
+  "11*sqrt(3)/216",
+  "11*sqrt(3)/216"
+ ],
+ "m004_gate": true,
+ "n1": {
+  "tets": 4,
+  "ImS2": [
+   "19*sqrt(3)/216",
+   "19*sqrt(3)/216",
+   "19*sqrt(3)/216"
+  ],
+  "triangulation_independent": true
+ },
+ "n2": {
+  "tets": 8,
+  "ImS2": [
+   "3145*sqrt(3)/21168",
+   "3145*sqrt(3)/21168",
+   "3145*sqrt(3)/21168"
+  ],
+  "triangulation_independent": true
+ },
+ "n3": {
+  "tets": 12,
+  "ImS2": [
+   "143*sqrt(3)/648",
+   "143*sqrt(3)/648",
+   "143*sqrt(3)/648"
+  ],
+  "triangulation_independent": true
+ },
+ "n4": {
+  "tets": 16,
+  "ImS2": [
+   "314497*sqrt(3)/1058400",
+   "314497*sqrt(3)/1058400",
+   "314497*sqrt(3)/1058400"
+  ],
+  "triangulation_independent": true
+ },
+ "A2_pass": false
+}

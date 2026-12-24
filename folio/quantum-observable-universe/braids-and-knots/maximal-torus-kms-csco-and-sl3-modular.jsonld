@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-maximal-torus-kms-csco-and-sl3-modular",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:maximal-torus-kms-csco-and-sl3-modular",
+  "kind": "theorem",
+  "title": "Intrinsic KMS modular clock $U_* = E^{-\\mathsf{T}} E$ Cayley--Hamilton span, joint Temperley--Lieb process-times-clock CSCO rank-two completeness, Reeb spinor neutral-vector obstruction at $n = 3$, and division-free $\\mathrm{SL}_3(\\mathbb{Z}[q, q^{-1}])$ companion independence",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/thm-borromean-character-fibre"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-maximal-torus-kms-csco-and-sl3-modular"
+  ],
+  "cites": [
+    "references/temperley-lieb1971",
+    "references/woronowicz1987",
+    "references/bichon2003",
+    "references/bichon-derijdt-vaes2006",
+    "references/etingof-gelaki-nikshych-ostrik2015-tensor-categories"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "fibre-functor",
+    "kms-modular-operator",
+    "quantum-automorphism",
+    "csco-completeness"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46.csco_process_times_clock_complete_iff_rank_two",
+  "text": "maximal-torus-kms-csco-and-sl3-modular.md",
+  "provenance": "authored"
+}

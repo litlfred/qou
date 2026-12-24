@@ -55,6 +55,22 @@
         "reviewed_at": "2026-11-21T08:18:22.580Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a sentence about the Lean specialising to R removed; the Lean theorem over C still matches .md:14-15. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: lusztig-vs-hermitian-bar.lean:30-31 `theorem lusztig_eq_hermitian_iff_real (q : ℂ) (hq : q ≠ 0) : q⁻¹ = (conj q)⁻¹ ↔ q.im = 0` matches .md:14-15"
+      },
+      {
+        "field_hash": {
+          "md": "51c3b3be1832",
+          "ts": "ce63459a8724",
+          "lean": "45bb630e5649"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:43:09.262821Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Statement (italic): for q in C^x, beta_L and beta_H coincide on the parameter iff Im q = 0. lusztig-vs-hermitian-bar.lean:31 lusztig_eq_hermitian_iff_real (q != 0): q^-1 = (conj q)^-1 <-> q.im = 0 - exact match; generator action identical under both, as both md and Lean note. Proof explains q^-1 = conj(q)^-1 <-> q = conj q. Compiled clean 2026-12-18. Note (not agreement): the three-regime table in the proof and the four-channel 'Significance' decomposition are unformalised commentary; the four-channel claim is better as a remark."
       }
     ],
     "milnor-amalgamated-flow": [

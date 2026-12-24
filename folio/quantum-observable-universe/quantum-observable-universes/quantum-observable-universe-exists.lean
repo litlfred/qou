@@ -94,7 +94,7 @@ universe w
 -- Ref: [joyal1993] Joyal & Street, Braided tensor categories, Adv. Math. 102 (1993), Theorem 3.3
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 theorem QuantumObservableUniverse.exists_instance
-    (R : Type w) [CommRing R] (q qinv : R)
+    (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))

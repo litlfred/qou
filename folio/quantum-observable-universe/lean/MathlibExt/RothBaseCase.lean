@@ -53,7 +53,6 @@ variable {R : Type*} [CommRing R]
 /-- Coefficients correspond along `n ↦ Finsupp.single () n`. -/
 theorem coeff_pUnitAlgEquiv (Q : MvPolynomial Unit R) (n : ℕ) :
     (pUnitAlgEquiv R Q).coeff n = MvPolynomial.coeff (Finsupp.single () n) Q := by
-  classical
   induction Q using MvPolynomial.induction_on' with
   | monomial s r =>
       rw [pUnitAlgEquiv_monomial, Polynomial.coeff_monomial, MvPolynomial.coeff_monomial]
@@ -93,7 +92,6 @@ theorem taylor_coeff_eq_zero_of_le_index {d : ℕ} (hd : d ≠ 0) (α : R)
     (h : (((k : ℚ) / (d : ℚ) : ℚ) : WithTop ℚ) ≤ index (fun _ => d) (fun _ => α) Q)
     (hn : n < k) :
     (taylor α (pUnitAlgEquiv R Q)).coeff n = 0 := by
-  classical
   by_contra hne
   rw [← pUnitAlgEquiv_translate, coeff_pUnitAlgEquiv] at hne
   have hmem : Finsupp.single () n ∈ (translate (fun _ => α) Q).support :=
@@ -139,7 +137,6 @@ theorem exists_index_eq_div {d : ℕ} {P : ℤ[X]} (hP : P ≠ 0) (α : ℚ) :
       index (fun _ : Unit => d) (fun _ : Unit => α)
           (((pUnitAlgEquiv ℚ).symm (P.map (algebraMap ℤ ℚ))) : MvPolynomial Unit ℚ)
         = (((n₀ : ℚ) / (d : ℚ) : ℚ) : WithTop ℚ) := by
-  classical
   set Q : MvPolynomial Unit ℚ := (pUnitAlgEquiv ℚ).symm (P.map (algebraMap ℤ ℚ)) with hQdef
   have hPQ : P.map (algebraMap ℤ ℚ) ≠ 0 :=
     Polynomial.map_ne_zero_iff (algebraMap ℤ ℚ).injective_int |>.mpr hP

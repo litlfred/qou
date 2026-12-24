@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "14cb287b3c84",
+          "ts": "e2872fb2d00f",
+          "lean": "246cd6c676c2",
+          "lean_statement": "57e94489b42f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:24:26.467Z",
+        "reviewed_sha": "276af9ab3056ce19f7c6b32187aa386040dff89b",
+        "notes": "Independent agent review 2026-12-18 (not an author). Statement items 1-3 match Lean bar_gjVertex/gj_norm/bar_three_sq/gj_sq_bar_defect, conj_coupling_eq_bar/c10_eq_three_sq, charm_lock_norm_iff_lepton_square_lock/norm_forms_of_blocks in QOU/StandardModel/BarEvenVertexConjugateMass.lean; hypotheses stated in prose and Lean: CommRing R, q*qinv=1 (q unit), bar ring involution with bar q = qinv, premise B (zero-instance class, conditional status honest; partner dichotomy gC in {bar g, g} assumed in item 2), nondegeneracy (q^8-qinv^8)[3]^2 != 0. Every ring identity re-derived with an independent sympy script (bar[3]=[3], bar g = gbar, g*gbar-[3]^2 = [3]^2(q^3qinv^3+q^2qinv^2+q qinv+1)(q qinv-1), g^2-gbar^2=(q^8-qinv^8)[3]^2, the conj_coupling contradiction combination, both directions of the charm-lock iff, norm-form products, witness nondegeneracy at q=(2,1/2)). No empirical values. Narrative proof explains mechanism (q^{+-4} cancel only in the norm). Lean NOT compiled: no Lean toolchain in the review container; validation stays not_checked."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T16:24:26.467Z"
+}

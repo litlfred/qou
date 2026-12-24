@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T11:13:14.565480+00:00",
-  "commitSha": "deab6af1fc26e72bddf68132fe5d0939467d53d7",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T23:58:16.224812+00:00",
+  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "assertions": [
     {
       "name": "seminormal_braid_relation",
@@ -120,25 +120,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 4,
   "computation": "h3-gram-degeneracy-is-wedderburn-weight-vanishing",
   "scriptFile": "h3_gram_degeneracy_is_wedderburn_weight_vanishing.py",
-  "scriptHash": "2fba59ceda0d",
-  "scriptCommitSha": "3c1794bb77e45f994442675c68e2a9504af71c5d",
+  "scriptHash": "597a464cc812",
+  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -269,6 +271,6 @@
     },
     "scope": "Scope-(b) for 'the (2,1) Wedderburn weight cannot vanish at any real q under convention D', with the invariant cited: y_(2,1)(z_D) = q^2/(q^2+1)^2 is a manifestly positive rational function. Scope-(a) for 'there is no hadronic melt' — this excludes the Wedderburn / Gram-degeneracy route only; a transition from some other mechanism is untouched."
   },
-  "q0Anchor": "independent",
-  "q0AnchorReason": "No substrate pin enters this computation: neither the producer nor its transitive import cone inside computations/ references q_at, q_muon_at, Q_50_DIGIT_STR, q_parameter or resolve_q0_anchor outside comments (AST import-cone walk, 2026-09-03). The probe computes: Where the H_3(q) Gram degenerates, and whether the \"hadronic melt\" survives."
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

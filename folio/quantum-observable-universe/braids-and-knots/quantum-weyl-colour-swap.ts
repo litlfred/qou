@@ -10,6 +10,7 @@ export default proposition({
   tags: ["colour", "quantum-group", "braid-group"],
   uses: ["prop:colour-braid-commuting-singlet", "prop:colour-relabel-singlet"],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "The identification of T with Lusztig's quantum Weyl element is now proved: prop:quantum-weyl-colour-swap-is-lusztig, Lean `QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig` (PR #14954). `Tw` is now defined over any commutative ring; the theorems of this file stay over a field." },
     {
       kind: "status",
       date: "2026-12-11",

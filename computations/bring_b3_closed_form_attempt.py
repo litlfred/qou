@@ -83,8 +83,11 @@ def L3(z):
 
 
 def main() -> int:
-    q_path = HERE / "q-pinning-50-digit.witness.json"
-    q0 = mpf(json.load(q_path.open())["derived_50_digit"]["q"])
+    # q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+    # QOU_Q0_ANCHOR=muon still selects the muon pin. It read the muon anchor's
+    # definition, q-pinning-50-digit.witness.json, directly (bean qou-1c4y).
+    from q_parameter import q_at  # noqa: E402
+    q0 = q_at(mp.dps)
 
     alpha = 1 / _ALPHA_EM_INV
     codata_inv = _ALPHA_EM_INV

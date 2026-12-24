@@ -18,12 +18,11 @@
           "model": "claude-opus-4-7"
         },
         "fixes_applied": 0,
-        "note": "Confirmed paper is 'Quasi-conformal mappings in n-space and the rigidity of hyperbolic space forms' by G. D. Mostow (Publications IHES vol 34, 1968) \u2014 the canonical 'Mostow rigidity' paper. QOU .md citations in atom-knot-mass-derivation-proof.md and encounter-literature-bridge.md cite it for Mostow rigidity; title matches exactly.",
+        "note": "Confirmed paper is 'Quasi-conformal mappings in n-space and the rigidity of hyperbolic space forms' by G. D. Mostow (Publications IHES vol 34, 1968) \u2014 the canonical 'Mostow rigidity' paper. QOU .md citations in atom-knot-mass-derivation-proof.md and encounter-literature-bridge.md cite it for Mostow rigidity; title matches exactly. | UPDATE 2026-12-24: uploads/mostow1968.pdf is not on main. The file is at litlfred/qou@bec33d90e2d2:uploads/mostow1968.pdf (SHA-256 d308433ccdf8); its title page matches this reference. The contents were not re-read.",
         "source": {
           "kind": "upload",
-          "file": "uploads/mostow1968.pdf"
+          "file": "litlfred/qou@bec33d90e2d2:uploads/mostow1968.pdf"
         },
-        "local_pdf": "uploads/mostow1968.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "DOCUMENT ABSENT \u2014 cannot verify the join. Path does not exist; never committed (no deletion in `git log --diff-filter=D`); no arXiv-named substitute is possible for a document of this vintage. 16 corpus hits; the two citers named in the prior ledger row (`atom-knot-mass-derivation-proof.md`, `encounter-literature-bridge.md`) cite it for the rigidity theorem, which is a plausible reading of the registered entry on its face. But the document is unavailable, so I record no verdict on the join and no verdict on whether the rigidity attribution is correct.",

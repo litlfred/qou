@@ -35,7 +35,8 @@ def main():
         ok = page["volumeOverPi"] == vols and page["status"] == "conditional"
         print("page agrees with the exact mirror" if ok else f"differs: {page['volumeOverPi']} vs {vols}")
         sys.exit(0 if ok else 1)
-    w = {"$schema": "qou-figure-witness/v1", "figure": "fig:lrd-throat", "generator": "computations/figures/lrd_throat/lrd_throat.py",
+    w = {"$schema": "qou-figure-witness/v1", "q0Anchor": "independent",
+         "q0AnchorReason": "conjecture u-ranges only, no value of q0", "figure": "fig:lrd-throat", "generator": "computations/figures/lrd_throat/lrd_throat.py",
          "horn": "r = 1/x, x >= 1", "volumeOverPi": vols, "status": "schematic of conj:three-phase-balmer-cutoff (conditional)",
          "checks": {"volume_pi(1-1/X)": True, "volume_limit_pi": True, "area_ge_2pi_lnX_diverges": True}}
     (HERE / "lrd-throat.witness.json").write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n")

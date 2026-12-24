@@ -52,7 +52,8 @@ def main():
         ok = page["q"] == str(Q) and page["levels"] == levels
         print("page agrees with the exact mirror" if ok else f"differs: {page['levels']} vs {levels}")
         sys.exit(0 if ok else 1)
-    w = {"$schema": "qou-figure-witness/v1", "figure": "fig:jet-tower", "generator": "computations/figures/jet_tower/jet_tower.py",
+    w = {"$schema": "qou-figure-witness/v1", "q0Anchor": "independent",
+         "q0AnchorReason": "illustrative q = 3/2 only; q0 is not read", "figure": "fig:jet-tower", "generator": "computations/figures/jet_tower/jet_tower.py",
          "q": str(Q), "illustrative": "q = 3/2 is illustrative (owner card 2026-12-15); q0 is not used",
          "checks": {"truncation_prefix": True, "jackson_flow_levelwise": True}, "levels": levels}
     (HERE / "jet-tower.witness.json").write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n")

@@ -38,6 +38,13 @@ a final human-readable display of τ_4(q0); every decision uses exact rationals.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 from pathlib import Path
 
@@ -347,8 +354,7 @@ def main():
         "outcome_b_means": "D_4 genuinely depends on s=sqrt(q) (NOT the case here)",
     }
     out.update(report)
-    (HERE / "milnor-a4-deficit-h-form.witness.json").write_text(
-        json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "milnor-a4-deficit-h-form.witness.json", out, indent=1, ensure_ascii=True)
     print(f"\nOUTCOME ({outcome}).  wrote milnor-a4-deficit-h-form.witness.json")
     return 0
 

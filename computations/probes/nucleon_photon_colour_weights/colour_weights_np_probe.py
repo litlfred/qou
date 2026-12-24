@@ -22,6 +22,13 @@ Writes nucleon-photon-colour-weights-np.witness.json next to this file.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -480,8 +487,8 @@ def main() -> int:
                                      "psi": [s(t, 12) for t in tr_[-1][1][3:]]} for tr_ in tracks]
 
     path = HERE / "nucleon-photon-colour-weights-np.witness.json"
-    path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-    print(json.dumps({k: out[k] for k in ("control_8634", "R_free_summary")}, indent=1))
+    atomic_write_json(path, out, indent=1, ensure_ascii=False)
+    print(json.dumps({k: out[k] for k in ("control_8634", "R_free_summary")}, indent=1, default=_mpf_strict_json_default))
     print("points at q0:")
     for r in out["points_at_q0"]:
         print(" ", r)

@@ -36,6 +36,13 @@ map + honest scope-(a) assessment. The μ–p tension is NOT resolved here.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys
 import time
 from pathlib import Path
@@ -48,7 +55,7 @@ for p in (HERE, HERE / "substrate"):
 import _path_bridge  # noqa: F401,E402
 from mpmath import mp, mpf  # noqa: E402
 
-mp.dps = 60
+_WORK_DPS = 60
 
 from q_parameter import vol_4_1_at  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
@@ -68,8 +75,9 @@ from experimental_constants import M_E_MEV  # noqa: E402
 # should instead be proton is the `q0Anchor: independent` disposition
 # question owned by bean `qou-324i`, and is deliberately not decided here.
 from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
-Q0_MUON = mpf(mp.nstr(_q_muon_at(50), 50))     # ideal CAL-2 pin (muon ratio)
-Q0_PROTON = mpf("1.1099785827513808075916690956107688798744991218736")  # proton pin
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    Q0_MUON = mpf(mp.nstr(_q_muon_at(50), 50))     # ideal CAL-2 pin (muon ratio)
+    Q0_PROTON = mpf("1.1099785827513808075916690956107688798744991218736")  # proton pin
 
 
 # ── the chain, as pure functions of q (m_e held fixed) ──────────────────────
@@ -147,8 +155,10 @@ def m_n(q, m_e):
 
 
 # ── relative pin-sensitivity S(O) = dlogO/dlogq via central difference ──────
-def sensitivity(f, q, rel_h=mpf(10) ** (-25)):
+def sensitivity(f, q, rel_h=None):
     """S = d(log f)/d(log q) = (q/f)·df/dq via 4th-order central difference."""
+    if rel_h is None:
+        rel_h = mpf(10) ** (-25)
     h = q * rel_h
     f0 = f(q)
     fp1 = f(q + h)
@@ -202,6 +212,11 @@ def run(q0, label):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main():
     t0 = time.time()
     print("μ–p pin-sensitivity map — S(O) = dlog O / dlog q₀ (central diff, 60 dps)")
     print("Claim: sensitivity concentrates in ℏ_q² (abs anchor m_μ); ratios pin-robust.")
@@ -254,7 +269,7 @@ def main():
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwrote {out.name}  (scriptHash {script_hash}, sha {sha[:12]})")
     print(f"elapsed {time.time()-t0:.1f}s")
 

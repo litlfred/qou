@@ -242,6 +242,22 @@
         "reviewed_at": "2026-12-14T21:12:55.394Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:9,19 Scope note: 'machine-checked' became 'proved in full' and 'not in Lean' was dropped (moved to the .ts note). The note still separates the two fully proved steps (the Sym^2 gate at dimension three forces complex type, Sym2GateFSTrichotomy.lean:196 gate_forces_complex_of_dim_three; the colour triple is complex type) from the rest, which it marks as resting on a standard input, the arguments of the proof and exact-arithmetic computation. proof.md:23 'cited; its Lean statement is pending' became 'cited'. Statement and Lean unchanged; the agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "997e20372b40",
+          "ts": "1708838d1181",
+          "lean": "b199e1485ef4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15325",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T02:17:07.272Z",
+        "reviewed_sha": "af84e275b8978e8ff8aebb23d6817ac79281c312",
+        "notes": "Re-review after jargon purge (#15325): .md:108,138 replaced 'scope-(a) negative' and 'scope-(b) *structural exclusion*' with 'route-specific negative' and '*structural exclusion*'. Scope boundary, hypotheses, and QOU/EightfoldWay/Sym2GateFSTrichotomy.lean (gate_forces_complex_of_dim_three) / OctonionColourTripletComplexType.lean are unchanged; agreement holds."
       }
     ]
   }

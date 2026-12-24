@@ -32,7 +32,7 @@ open Matrix
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `Ř` on strands 1, 2, where `h` stands for `q - q⁻¹`. -/
 def s1 (q h : R) : Matrix (Fin 6) (Fin 6) R :=
@@ -216,6 +216,39 @@ theorem comm13 : s1 q h * s3 q h = s3 q h * s1 q h := by
 
 end Generic
 
+section RingWeights
+
+/-! ### Ring entry point for the Young-channel weight sums
+
+Over any commutative ring, with `D = (q² + 1)(q⁴ + 1)` inverted by `Ring.inverse`. Over a
+field these are `wInit`, `wFinal` below (`wInit_eq_ring`, `wFinal_eq_ring`). -/
+
+variable {R : Type*} [CommRing R]
+
+/-- Ring form of `wInit`. -/
+noncomputable def wInitR (q : R) : R :=
+  (q ^ 12 + q ^ 10 + 2 * q ^ 8 + 5 * q ^ 4 + q ^ 2 + 2) * Ring.inverse ((q ^ 2 + 1) * (q ^ 4 + 1))
+
+/-- Ring form of `wFinal`. -/
+noncomputable def wFinalR (q : R) : R :=
+  2 * q ^ 2 * (q ^ 6 + 3 * q ^ 4 + 2) * Ring.inverse ((q ^ 2 + 1) * (q ^ 4 + 1))
+
+theorem init_add_finalR (q : R) (hD : IsUnit ((q ^ 2 + 1) * (q ^ 4 + 1))) :
+    wInitR q + wFinalR q = q ^ 6 + 3 * q ^ 2 + 2 := by
+  have e := Ring.mul_inverse_cancel _ hD
+  unfold wInitR wFinalR
+  linear_combination (q ^ 6 + 3 * q ^ 2 + 2) * e
+
+/-- The weight difference factors through `(q² - 1)²`, over any commutative ring. -/
+theorem init_sub_finalR (q : R) :
+    wInitR q - wFinalR q =
+      (q ^ 2 - 1) ^ 2 * (q ^ 8 + 3 * q ^ 6 + 5 * q ^ 4 + q ^ 2 + 2) *
+        Ring.inverse ((q ^ 2 + 1) * (q ^ 4 + 1)) := by
+  unfold wInitR wFinalR
+  ring
+
+end RingWeights
+
 section OrderedField
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -230,19 +263,23 @@ def wFinal (q : K) : K :=
 
 /-- The two Young-channel weight sums add to `q⁶ + 3q² + 2`, the trace of
 `Σ_λ q^{c(λ)} P_λ` over multiplicities `1, 3, 2`. -/
+theorem wInit_eq_ring (q : K) : wInit q = wInitR q := by
+  simp only [wInit, wInitR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem wFinal_eq_ring (q : K) : wFinal q = wFinalR q := by
+  simp only [wFinal, wFinalR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
 theorem init_add_final (q : K) : wInit q + wFinal q = q ^ 6 + 3 * q ^ 2 + 2 := by
-  unfold wInit wFinal
   have : (q ^ 2 + 1) * (q ^ 4 + 1) ≠ 0 := by positivity
-  field_simp; ring
+  rw [wInit_eq_ring, wFinal_eq_ring]
+  exact init_add_finalR q this.isUnit
 
 /-- The weight difference factors through `(q² - 1)²`. -/
 theorem init_sub_final (q : K) :
     wInit q - wFinal q =
       (q ^ 2 - 1) ^ 2 * (q ^ 8 + 3 * q ^ 6 + 5 * q ^ 4 + q ^ 2 + 2) /
         ((q ^ 2 + 1) * (q ^ 4 + 1)) := by
-  unfold wInit wFinal
-  have : (q ^ 2 + 1) * (q ^ 4 + 1) ≠ 0 := by positivity
-  field_simp; ring
+  rw [wInit_eq_ring, wFinal_eq_ring, init_sub_finalR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- Positivity of `wFinal q` for `0 < q`. -/
 theorem wFinal_pos (q : K) (hq : 0 < q) : 0 < wFinal q := by
@@ -268,11 +305,10 @@ theorem ratio_sub_one_eq (q : K) (hq : 0 < q) :
     wInit q / wFinal q - 1 =
       (q ^ 2 - 1) ^ 2 * (q ^ 8 + 3 * q ^ 6 + 5 * q ^ 4 + q ^ 2 + 2) /
         (2 * q ^ 2 * (q ^ 6 + 3 * q ^ 4 + 2)) := by
-  unfold wInit wFinal
-  have : (q ^ 2 + 1) * (q ^ 4 + 1) ≠ 0 := by positivity
-  have : q ^ 6 + 3 * q ^ 4 + 2 ≠ 0 := by positivity
-  have : q ≠ 0 := ne_of_gt hq
-  field_simp; ring
+  have hD : (q ^ 2 + 1) * (q ^ 4 + 1) ≠ 0 := by positivity
+  rw [div_sub_one (wFinal_pos q hq).ne', init_sub_final]
+  unfold wFinal
+  rw [div_div_div_cancel_right₀ hD]
 
 /-- Cleared algebraic cell bound on `1 < q` with `q² ≤ 2`: `wInit q / wFinal q < q²`.
 (The polynomial `q⁸ - q⁶ - 3q⁴ - q² - 2` changes sign above `q² = 2`.) -/
@@ -285,7 +321,9 @@ theorem ratio_lt_sq (q : K) (hq : 1 < q) (hq2 : q ^ 2 ≤ 2) :
   have key : q ^ 2 * wFinal q - wInit q =
       (q ^ 2 - 1) * (q ^ 2 + 1) * (-(q ^ 8 - q ^ 6 - 3 * q ^ 4 - q ^ 2 - 2)) /
         ((q ^ 2 + 1) * (q ^ 4 + 1)) := by
-    unfold wInit wFinal; field_simp; ring
+    unfold wInit wFinal
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   have hg : 0 < -(q ^ 8 - q ^ 6 - 3 * q ^ 4 - q ^ 2 - 2) := by
     have e8 : q ^ 8 = (q ^ 2) ^ 4 := by ring
     have e6 : q ^ 6 = (q ^ 2) ^ 3 := by ring

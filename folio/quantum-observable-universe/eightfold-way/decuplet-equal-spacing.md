@@ -19,7 +19,7 @@ vanishes identically.  Two arbitrarily different
 breaking patterns therefore give the same answer
 .
 
-## Why the rule collapses
+**Why the rule collapses**
 
 The Gell-Mann--Okubo mass operator is *quadratic* in the hypercharge,
 
@@ -63,7 +63,7 @@ exists and the argument has nothing to act on
 data rather than asserted).  Without that contrast the result above could be
 misread as a fact about every $\mathrm{SU}(3)_{\mathrm{f}}$ multiplet.
 
-## What this means for the framework
+**What this means for the framework**
 
 The same conclusion as [the meson mass-splitting
 remark](#rem:meson-mass-splitting) reaches for Gell-Mann--Okubo, and for the

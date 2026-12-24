@@ -134,7 +134,8 @@ def trace(v):
 # ── cross-check against the corpus reducer at the proton q₀ ───────────────
 def corpus_reducer():
     import mpmath as mp
-    mp.mp.dps = 70
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(70, mp.mp.dps))
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     import _path_bridge  # noqa: F401 — substrate modules live under computations/substrate
     from q_parameter import Q_MP

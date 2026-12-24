@@ -31,19 +31,40 @@ open QOU.Mass.BorromeanPhotonFactorisation
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 variable {h : R} {a b : A}
 
-/-- **Exact trace difference across the γγ bond** `V³`, for any linear functional. -/
-theorem trace_diff_bond (H : HeckeH3Rel h a b) (τ : A →ₗ[R] R) (Y : A) :
+/-- Pre-fibre `R`-linear trace functional `A →+ R` on an `R`-algebra `A`. -/
+structure RLinearTrace (R A : Type*) [CommRing R] [Ring A] [Algebra R A] extends A →+ R where
+  map_smul' : ∀ (r : R) (x : A), toFun (r • x) = r * toFun x
+
+instance : FunLike (RLinearTrace R A) A R where
+  coe f := f.toFun
+  coe_injective' f g h := by
+    cases f
+    cases g
+    congr
+    exact DFunLike.coe_injective h
+
+instance : AddMonoidHomClass (RLinearTrace R A) A R where
+  map_add f := f.map_add'
+  map_zero f := f.map_zero'
+
+@[simp]
+theorem RLinearTrace.map_smul (τ : RLinearTrace R A) (r : R) (x : A) :
+    τ (r • x) = r * τ x :=
+  τ.map_smul' r x
+
+/-- **Exact trace difference across the γγ bond** `V³`, for any `R`-linear functional. -/
+theorem trace_diff_bond (H : HeckeH3Rel h a b) (τ : RLinearTrace R A) (Y : A) :
     τ Y - τ (Y * (vertex h a b * vertex h a b * vertex h a b))
       = h ^ 2 * (τ (Y * (b * a)) - τ (Y * (a * b)))
         + h ^ 4 * (τ Y - τ (Y * (a * b))) - h ^ 3 * τ (Y * b)
         + (h ^ 5 + h ^ 3) * τ (Y * a) := by
   rw [vertex_cube H]
-  simp only [mul_add, mul_sub, mul_smul_comm, mul_one, map_add, map_sub, map_smul,
-    smul_eq_mul, map_neg, neg_smul, mul_neg]
+  simp only [mul_add, mul_sub, mul_smul_comm, mul_one, map_add, map_sub, RLinearTrace.map_smul,
+    map_neg, neg_smul, mul_neg]
   ring
 
 /-- With `Y = 1`: the bare bond's trace deficit. -/
-theorem trace_diff_bond_one (H : HeckeH3Rel h a b) (τ : A →ₗ[R] R) :
+theorem trace_diff_bond_one (H : HeckeH3Rel h a b) (τ : RLinearTrace R A) :
     τ 1 - τ (vertex h a b * vertex h a b * vertex h a b)
       = h ^ 2 * (τ (b * a) - τ (a * b))
         + h ^ 4 * (τ 1 - τ (a * b)) - h ^ 3 * τ b + (h ^ 5 + h ^ 3) * τ a := by

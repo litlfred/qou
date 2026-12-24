@@ -1,4 +1,4 @@
-**Conjecture.** For $A \ge 16$ the binding missing from the radial FCC bond network (minus the corpus Coulomb energy) is the shell energy of one single-particle well shared by protons and neutrons,
+For $A \ge 16$ the binding missing from the radial FCC bond network (minus the corpus Coulomb energy) is the shell energy of one single-particle well shared by protons and neutrons,
 $$\delta B(Z, N) = -\bigl[\delta E_V(Z) + \delta E_V(N)\bigr],\qquad \delta E_V(n) = \sum_{i \le n} e_i - \widetilde E_V(n),$$
 where $e_i$ are the levels of the well and $\widetilde E_V$ is their Strutinsky average (width $1.2\,\hbar\omega$, $\hbar\omega = \tfrac54(\tfrac32)^{1/3}\hbar^2/(m\bar\lambda_\pi^2 A^{1/3})$, continuum removed by subtracting the free box). The well is the uniform ball of radius $\bar\lambda_\pi A^{1/3}$ folded with a Yukawa kernel of range $\bar\lambda_\pi/2$, of depth $\varepsilon_F + B_{\mathrm{place}}/A$ at the radius-law density, with spin–orbit term $C\,\hbar\omega\,\boldsymbol\ell\cdot\mathbf s$, $C = -(q_0 - 1)$.
 

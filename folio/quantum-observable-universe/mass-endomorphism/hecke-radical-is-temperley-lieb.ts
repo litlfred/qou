@@ -25,7 +25,7 @@ export default remark({
     "temperley-lieb",
     "catalan",
     "radical",
-    "convention-d",
+    "two-row-markov-trace",
     "trace-convention",
   ],
   authorNotes: [

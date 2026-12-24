@@ -21,13 +21,13 @@ and a corpus synthesis:
 is fine; its monodromy is merely evaluated in the non-compact regime at q0>1) -- only the
 COMPACT evaluation is excluded.
 """
-import json
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "tools", "qou-substrate", "python"))
 import mpmath as mp
 from qou_substrate import constants as C
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
@@ -119,8 +119,7 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "lever1-binding-monodromy-hyperbolicity.witness.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2)
+atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
 for k, v in results.items():
     print(f"  {k:32s} = {v}")

@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/photon-mode-norm",
+    "path": "folio/quantum-observable-universe/particles-defined/photon-mode-norm"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f87387e64dd1",
+          "ts": "61e51574a3ba"
+        },
+        "result": "pass",
+        "evidence": "Items 1 to 3 match ladder_comm, four_omega_sq_vacuum_variance, four_vacuum_momentum_variance, four_vacuum_energy, two_omega_vacuum_variance and bethe_prefactor_assembly with the same hypotheses; identities re-derived by hand.",
+        "notes": "Independent read by a reviewer agent that did not write the text. lean.ref names the last clause of item 2 only.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "f87387e64dd1",
+          "ts": "61e51574a3ba"
+        },
+        "result": "pass",
+        "evidence": "Items 1 to 3 match ladder_comm, four_omega_sq_vacuum_variance, four_vacuum_momentum_variance, four_vacuum_energy, two_omega_vacuum_variance and bethe_prefactor_assembly with the same hypotheses; identities re-derived by hand.",
+        "notes": "Independent read by a reviewer agent that did not write the text. lean.ref names the last clause of item 2 only.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

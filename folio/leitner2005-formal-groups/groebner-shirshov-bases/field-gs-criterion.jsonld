@@ -16,6 +16,9 @@
   "uses": [
     "papers/leitner2005-formal-groups/blocks/def-admissible-system"
   ],
+  "proofs": [
+    "papers/leitner2005-formal-groups/blocks/prf-field-gs-criterion"
+  ],
   "cites": [
     "references/leitner2005",
     "references/li2002"
@@ -23,7 +26,7 @@
   "tags": [
     "groebner-shirshov"
   ],
-  "leanRef": "leitner2005:GroebnerShirshov.isGroebnerBasis_of_LM",
+  "leanRef": "leitner2005:GroebnerShirshov.isGroebnerBasis_of_LM_divides",
   "text": "field-gs-criterion.md",
   "provenance": "authored"
 }

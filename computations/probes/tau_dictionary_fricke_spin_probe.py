@@ -198,46 +198,46 @@ def main():
     # exact next-coefficient bound (c_9 = 34390 from the same integer
     # arithmetic). The coefficients themselves are EXACT by the integer
     # series construction; this leg certifies the analytic identity.
-    mp.dps = 60
-    c9 = cusp_series_coeffs(10)[9]
-    for y_str in ("0.5", "0.3"):
-        y_mod = mpf(y_str)
-        qt_mod = exp(-2 * pi / (5 * y_mod))
-        resid = t5(mpc(0, y_mod)) / (125 * qt_mod)
-        for k in range(0, 6):
-            dev_k = abs(resid - coeffs[k])
-            assert dev_k < 2 * (coeffs[k + 1] + 1) * qt_mod, (
-                f"y={y_str}: coefficient c_{k} numeric mismatch: {mp.nstr(resid, 12)}")
-            resid = (resid - coeffs[k]) / qt_mod
-        block = coeffs[6] + coeffs[7] * qt_mod + coeffs[8] * qt_mod ** 2
-        block_dev = abs(resid - block)
-        assert block_dev < 2 * c9 * qt_mod ** 3, (
-            f"y={y_str}: c_6..c_8 block dev {mp.nstr(block_dev, 6)}")
-        print(f"  numeric peel at y={y_str} (q̃ = {mp.nstr(qt_mod, 6)}): c_0..c_5 resolved; "
-              f"c_6..c_8 block dev = {mp.nstr(block_dev, 4)} < 2·c_9·q̃³")
+    with mp.workdps(max(60, mp.dps)):
+        c9 = cusp_series_coeffs(10)[9]
+        for y_str in ("0.5", "0.3"):
+            y_mod = mpf(y_str)
+            qt_mod = exp(-2 * pi / (5 * y_mod))
+            resid = t5(mpc(0, y_mod)) / (125 * qt_mod)
+            for k in range(0, 6):
+                dev_k = abs(resid - coeffs[k])
+                assert dev_k < 2 * (coeffs[k + 1] + 1) * qt_mod, (
+                    f"y={y_str}: coefficient c_{k} numeric mismatch: {mp.nstr(resid, 12)}")
+                resid = (resid - coeffs[k]) / qt_mod
+            block = coeffs[6] + coeffs[7] * qt_mod + coeffs[8] * qt_mod ** 2
+            block_dev = abs(resid - block)
+            assert block_dev < 2 * c9 * qt_mod ** 3, (
+                f"y={y_str}: c_6..c_8 block dev {mp.nstr(block_dev, 6)}")
+            print(f"  numeric peel at y={y_str} (q̃ = {mp.nstr(qt_mod, 6)}): c_0..c_5 resolved; "
+                  f"c_6..c_8 block dev = {mp.nstr(block_dev, 4)} < 2·c_9·q̃³")
 
     # (1d) both q₀ pins at high precision: direct η-product vs cusp form.
-    mp.dps = 120
-    pin_results = {}
-    for pin, q0 in (("muon", q0_mu), ("proton", q0_p)):
-        y = log(q0) / (2 * pi)
-        t5_direct = t5(mpc(0, y))
-        t5_cusp, qt = t5_cusp_form(y, 9)
-        rel = abs(t5_direct - t5_cusp) / abs(t5_direct)
-        lead_rel = abs(t5_direct - 125 * qt) / abs(t5_direct)
-        assert abs(mp.im(t5_direct)) < mpf("1e-80"), "t5(iy) must be real"
-        assert rel < mpf("1e-60"), f"{pin}: cusp form disagrees, rel {rel}"
-        # leading-order: relative defect is 6q̃ + O(q̃²)
-        assert abs(lead_rel - 6 * qt) < 100 * qt ** 2, "leading defect is not 6q̃"
-        pin_results[pin] = {
-            "y_nome": mp.nstr(y, 40),
-            "q_tilde = exp(-4pi^2/(5 ln q0))": mp.nstr(qt, 40),
-            "t5_direct_eta_product": mp.nstr(mp.re(t5_direct), 40),
-            "t5_cusp_form_125_qt_series": mp.nstr(mp.re(t5_cusp), 40),
-            "rel_agreement": mp.nstr(rel, 6),
-        }
-        print(f"  [{pin:6s}] q̃ = {mp.nstr(qt, 25)}")
-        print(f"           t5(iy) = {mp.nstr(mp.re(t5_direct), 35)}   (rel dev vs cusp form: {mp.nstr(rel, 4)})")
+    with mp.workdps(max(120, mp.dps)):
+        pin_results = {}
+        for pin, q0 in (("muon", q0_mu), ("proton", q0_p)):
+            y = log(q0) / (2 * pi)
+            t5_direct = t5(mpc(0, y))
+            t5_cusp, qt = t5_cusp_form(y, 9)
+            rel = abs(t5_direct - t5_cusp) / abs(t5_direct)
+            lead_rel = abs(t5_direct - 125 * qt) / abs(t5_direct)
+            assert abs(mp.im(t5_direct)) < mpf("1e-80"), "t5(iy) must be real"
+            assert rel < mpf("1e-60"), f"{pin}: cusp form disagrees, rel {rel}"
+            # leading-order: relative defect is 6q̃ + O(q̃²)
+            assert abs(lead_rel - 6 * qt) < 100 * qt ** 2, "leading defect is not 6q̃"
+            pin_results[pin] = {
+                "y_nome": mp.nstr(y, 40),
+                "q_tilde = exp(-4pi^2/(5 ln q0))": mp.nstr(qt, 40),
+                "t5_direct_eta_product": mp.nstr(mp.re(t5_direct), 40),
+                "t5_cusp_form_125_qt_series": mp.nstr(mp.re(t5_cusp), 40),
+                "rel_agreement": mp.nstr(rel, 6),
+            }
+            print(f"  [{pin:6s}] q̃ = {mp.nstr(qt, 25)}")
+            print(f"           t5(iy) = {mp.nstr(mp.re(t5_direct), 35)}   (rel dev vs cusp form: {mp.nstr(rel, 4)})")
     set_compute_dps()
 
     # ══════════════════════════════════════════════════════════════════════

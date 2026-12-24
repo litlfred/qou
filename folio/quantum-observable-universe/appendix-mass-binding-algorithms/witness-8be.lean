@@ -1,19 +1,19 @@
--- Ref: [leitner2026] §7/archimedean-universe (Pauli witness computation)
--- Pauli witness for ⁸Be (Z=4, N=4, A=8), exact in q
--- Full formalization: QOU/Descartes/PauliWitness/witness-8be.lean
+import QOU.MassTheory.PauliWitness.CharacterRatio
 
--- F_Pauli(q₀) = 0.368 (diluted antisymmetric channel)
--- Gröbner NF: 5,040 terms collapsing to 8 after I₈ + I₉ quotient
--- Computed by hecke-engine 0.8.0
+/-!
+Pauli witness for 8Be (Z = N = 4): the nucleus element has 6 proton pairs,
+6 neutron pairs and 16 mixed pairs. On it the alternating and symmetric
+one-dimensional characters of H_A(q) agree, so its Pauli ratio is exactly 1.
+-/
 
--- See QOU.Archimedean.PauliWitness.tr_alt_8be for the exact Laurent polynomial.
--- See QOU.Archimedean.PauliWitness.net_8be for the net polynomial.
+namespace QOU.MassTheory.PauliWitness
 
-namespace QOU.Archimedean.PauliWitness
+/-- Pauli witness for 8Be: `χ_(1^A) = χ_(A)` on the nucleus element. -/
+theorem witness_8Be {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) :
+    ((List.replicate 6 CrossingType.pp ++ List.replicate 6 CrossingType.nn ++
+        List.replicate (2 * 8) CrossingType.pn).map (altChar q qi)).prod
+      = ((List.replicate 6 CrossingType.pp ++ List.replicate 6 CrossingType.nn ++
+        List.replicate (2 * 8) CrossingType.pn).map (symChar q qi)).prod :=
+  altChar_eq_symChar_balanced q qi hq 6 8
 
-/-- Pauli witness for ${}^8\\mathrm{Be}$ (exact in $q$) -/
-def witness_8Be   :=
-  -- Ref: [leitner2026] def:witness-8be
-  trivial
-
-end QOU.Archimedean.PauliWitness
+end QOU.MassTheory.PauliWitness

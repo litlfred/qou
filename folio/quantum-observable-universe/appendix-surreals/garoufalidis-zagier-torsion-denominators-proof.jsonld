@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-garoufalidis-zagier-torsion-denominators",
     "papers/quantum-observable-universe/blocks/thm-all-orders-saddle-and-knot-cut-separation"
   ],
+  "leanVerified": true,
   "text": "garoufalidis-zagier-torsion-denominators-proof.md",
   "provenance": "authored"
 }

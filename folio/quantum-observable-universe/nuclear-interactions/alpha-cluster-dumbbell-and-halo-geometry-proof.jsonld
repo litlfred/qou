@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
   ],
   "leanRef": "qou:QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry.alpha_cluster_dumbbell_and_halo_geometry_package",
+  "leanVerified": true,
   "text": "alpha-cluster-dumbbell-and-halo-geometry-proof.md",
   "provenance": "authored"
 }

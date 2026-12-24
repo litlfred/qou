@@ -294,7 +294,7 @@ def selftest() -> int:
         ("nonzero on a one-row block -> clear",
          {"per_lambda": [{"partition": [3], "y_lambda": 0.5054042}]}, False),
         ("no partitions at all -> clear",
-         {"data": {"mass": 938.272}}, False),
+         {"data": {"mass": 123.456}}, False),
     ]
     sym_cases = [
         ("symbolic weight with q**(3/2) -> FLAG (C uses sqrt; D is rational)",

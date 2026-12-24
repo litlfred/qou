@@ -48,30 +48,34 @@ import mpmath as mp
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
-for _p in (str(_COMP), str(_HERE)):
+for _p in (str(_COMP), str(_HERE), str(_COMP.parent / "tools" / "qou-substrate" / "python")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from _li_2_q_util import load_q_50dps  # noqa: E402
-from substrate._precision import set_compute_dps  # noqa: E402
-from substrate.experimental_constants import M_E_MEV  # noqa: E402
+from substrate._precision import set_compute_dps, fmt  # noqa: E402
+set_compute_dps(85)
+from substrate.q_parameter import q_at  # noqa: E402
+from substrate.codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_HE4_MEV_VALIDATION,
+    M_E_MEV,
+)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 from b4_1four_complete_graph_writhe_signs import (  # noqa: E402
     exchange_matrix,
     neg_log_det_I_plus_G,
 )
 
-set_compute_dps()
-
 COMP = str(_COMP)
 
-AME_B_2H = mp.mpf("2.224566")
-AME_B_4HE = mp.mpf("28.29566")
-B4_TARGET = mp.mpf("9.2431")   # connected 4-body cumulant (b4_value_cumulant_target_probe.py)
+AME_B_2H = AME_B_DEUTERON_MEV_VALIDATION
+AME_B_4HE = AME_B_HE4_MEV_VALIDATION
+B4_TARGET = mp.mpf(92431) / mp.mpf(10000)   # connected 4-body cumulant (b4_value_cumulant_target_probe.py)
 
 
 def main() -> int:
     t0 = time.monotonic()
-    q, qi, z = load_q_50dps()
+    q = q_at(85)
     m_e = mp.mpf(str(M_E_MEV))
     import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
     E0 = _qbeta_e0.order_zero_scaled(m_e, q)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
@@ -86,10 +90,10 @@ def main() -> int:
     B_det2 = E0 * (-mp.log(det2))
     B_lin = 5 * g                           # the landed linear law
     q1 = {
-        "g_reeb": mp.nstr(g, 12),
-        "det_I_plus_G2_(1-g^2)": mp.nstr(det2, 10),
-        "B_det_form_MeV_E0*(-ln det)": mp.nstr(B_det2, 8),
-        "B_linear_5g_MeV_(landed law)": mp.nstr(B_lin, 8),
+        "g_reeb": fmt(g),
+        "det_I_plus_G2_(1-g^2)": fmt(det2),
+        "B_det_form_MeV_E0*(-ln det)": fmt(B_det2),
+        "B_linear_5g_MeV_(landed law)": fmt(B_lin),
         "B_AME_2H_MeV": mp.nstr(AME_B_2H, 8),
         "err_det_form_pct": mp.nstr(100 * (B_det2 - AME_B_2H) / AME_B_2H, 5),
         "err_linear_5g_pct": mp.nstr(100 * (B_lin - AME_B_2H) / AME_B_2H, 5),
@@ -155,11 +159,11 @@ def main() -> int:
 
     result = {
         "constants": {
-            "q0": mp.nstr(q, 12),
-            "g_reeb": mp.nstr(g, 12),
-            "g_ceiling_1/sqrt5": mp.nstr(ceiling, 12),
-            "headroom_1-sqrt5*g": mp.nstr(headroom, 8),
-            "E0_MeV_m_e/(q(q-1))": mp.nstr(E0, 8),
+            "q0": fmt(q),
+            "g_reeb": fmt(g),
+            "g_ceiling_1/sqrt5": fmt(ceiling),
+            "headroom_1-sqrt5*g": fmt(headroom),
+            "E0_MeV_m_e/(q(q-1))": fmt(E0),
         },
         "q1_deuteron_reconciliation": q1,
         "q2_1four_enumeration_at_g_reeb": rows,
@@ -201,7 +205,14 @@ def main() -> int:
     # diag(1,1,−1,−1) conjugation ⇒ pn=−1 isospectral to pn=+1
     wb.add_assertion("pn_pm1_isospectral_dets_equal",
                      computed=mp.nstr(d_m, 10), expected=mp.nstr(d_p, 10))
-    wb.save(extra={"auditOnly": True})
+    _payload = wb.build()
+    _payload["auditOnly"] = True
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = fmt(q)
+    atomic_write_json(
+        os.path.join(COMP, "probes", "b4-1four-reeb-flow-magnitude.witness.json"),
+        _payload,
+    )
 
     print("=== [1⁴] exchange determinant at the landed Reeb-flow magnitude ===")
     print(f"  q0={float(q):.6f}  g_reeb={float(g):.6f}  ceiling=1/sqrt5={float(ceiling):.6f}"
@@ -209,10 +220,16 @@ def main() -> int:
     print(f"  Q1 deuteron: det-form {float(B_det2):.4f} MeV ({float(q1_err(B_det2)):+.2f}%)"
           f" vs linear 5g {float(B_lin):.4f} MeV ({float(q1_err(B_lin)):+.2f}%)  [AME 2.2246]")
     for r in rows:
-        extra = ("" if "MeV" not in r else
-                 f"  ->  {float(mp.mpf(r['MeV'])):.3f} MeV"
-                 f"  ({float(mp.mpf(r['ratio_to_b4_9.2431'])):.3f}x b4,"
-                 f" {float(mp.mpf(r['ratio_to_full_B4He_28.29566'])):.3f}x full B(4He))")
+        if "MeV" not in r:
+            extra = ""
+        else:
+            r_b4 = r["ratio_to_b4_9.2431"]
+            r_full = r["ratio_to_full_B4He_28.29566"]
+            extra = (
+                f"  ->  {float(mp.mpf(r['MeV'])):.3f} MeV"
+                f"  ({float(mp.mpf(r_b4)):.3f}x b4,"
+                f" {float(mp.mpf(r_full)):.3f}x full B(4He))"
+            )
         print(f"  w_pn={r['w_pn']:+d}  det={r['det_I_plus_G']}{extra}")
     return 0
 

@@ -1,4 +1,4 @@
-**Proposition.** *Let $R$ be a commutative ring with a strict linear order compatible with its operations. For $T_1, T_2 \in R$, say that $T_{12}$ is the* **incoherent composition** *of $T_1$ and $T_2$ when*
+*Let $R$ be a commutative ring with a strict linear order compatible with its operations. For $T_1, T_2 \in R$, say that $T_{12}$ is the* **incoherent composition** *of $T_1$ and $T_2$ when*
 
 $$
   T_{12}\,\bigl(T_1 + T_2 - T_1 T_2\bigr) = T_1 T_2 .
